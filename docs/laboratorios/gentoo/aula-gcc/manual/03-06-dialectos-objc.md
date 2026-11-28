@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial; bloque 0014, primero de los dos de la sección 3.6; pendiente de revisión humana.  
-**Original:** [gcc/doc/invoke.texi, líneas 5217–5426](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L5217-L5426) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.  
+**Estado:** texto completo de la sección según los dos bloques 0014–0015; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.  
+**Original:** [gcc/doc/invoke.texi, líneas 5217–5488](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L5217-L5488) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.  
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- @node Objective-C and Objective-C++ Dialect Options
@@ -176,10 +176,54 @@ No advierte si una propiedad de un objeto Objective-C no tiene especificada una 
 @opindex Wprotocol
 -->
 
+### -Wno-protocol (solo Objective-C y Objective-C++)
+
+Si se declara que una clase implementa un protocolo, se emite una advertencia por cada método del protocolo que la clase no implementa. El comportamiento predeterminado consiste en emitir una advertencia por cada método que no se implemente explícitamente en la clase, incluso si se hereda de la superclase una implementación del método. Si utiliza la opción `-Wno-protocol`, los métodos heredados de la superclase se consideran implementados y no se emite ninguna advertencia sobre ellos.
+
+<!-- @opindex Wobjc-root-class
+@opindex Wno-objc-root-class
+-->
+
+### -Wobjc-root-class (solo Objective-C y Objective-C++)
+
+Advierte si la interfaz de una clase carece de superclase. La mayoría de las clases heredarán, por ejemplo, de `NSObject` (o de `Object`). Al declarar clases destinadas a ser clases raíz, puede suprimirse la advertencia marcando sus interfaces con `__attribute__((objc_root_class))`.
+
+<!-- @opindex Wselector
+@opindex Wno-selector
+-->
+
+### -Wselector (solo Objective-C y Objective-C++)
+
+Advierte si durante la compilación se encuentran varios métodos de distintos tipos para el mismo selector. La comprobación se realiza sobre la lista de métodos en la etapa final de la compilación. Además, se realiza una comprobación para cada selector que aparece en una expresión `@selector(...)` y para el que se ha encontrado un método correspondiente durante la compilación. Dado que estas comprobaciones examinan la tabla de métodos únicamente al final de la compilación, no se emiten estas advertencias si no se alcanza la etapa final de la compilación, por ejemplo, porque se encuentra un error durante la compilación o porque se está utilizando la opción `-fsyntax-only`.
+
+<!-- @opindex Wstrict-selector-match
+@opindex Wno-strict-selector-match
+-->
+
+### -Wstrict-selector-match (solo Objective-C y Objective-C++)
+
+Advierte si se encuentran varios métodos con distintos tipos de argumentos y/o de retorno para un selector dado al intentar enviar un mensaje utilizando este selector a un receptor de tipo `id` o `Class`. Cuando este indicador está desactivado (que es el comportamiento predeterminado), el compilador omite tales advertencias si las diferencias encontradas se limitan a tipos que tienen el mismo tamaño y alineación.
+
+<!-- @opindex Wundeclared-selector
+@opindex Wno-undeclared-selector
+-->
+
+### -Wundeclared-selector (solo Objective-C y Objective-C++)
+
+Advierte si se encuentra una expresión `@selector(...)` que hace referencia a un selector no declarado. Un selector se considera no declarado si antes de la expresión `@selector(...)` no se ha declarado ningún método con ese nombre, ya sea explícitamente en una declaración `@interface` o `@protocol`, o implícitamente en una sección `@implementation`. Esta opción realiza siempre sus comprobaciones tan pronto como se encuentra una expresión `@selector(...)`, mientras que `-Wselector` solo realiza sus comprobaciones en la etapa final de la compilación. Esto también hace cumplir la convención de estilo de programación según la cual los métodos y los selectores deben declararse antes de utilizarse.
+
+<!-- @opindex print-objc-runtime-info -->
+
+### -print-objc-runtime-info
+
+Genera una cabecera C que describe la estructura de mayor tamaño que se pasa por valor, si existe alguna.
+
+<!-- @end table -->
+
 ---
 
-**Nota editorial (fuera de la traducción):** se conservan las referencias históricas a versiones de Mac OS X y a los entornos de ejecución GNU y NeXT tal como aparecen en el original; no constituyen una comprobación de compatibilidad con plataformas actuales. Las marcas de índice se conservan en comentarios Markdown. La tabla de opciones continúa en el siguiente fragmento.
+**Nota editorial (fuera de la traducción):** se conservan las referencias históricas a versiones de Mac OS X y a los entornos de ejecución GNU y NeXT tal como aparecen en el original; no constituyen una comprobación de compatibilidad con plataformas actuales. Las marcas de índice se conservan en comentarios Markdown. La tabla de opciones queda cerrada con el bloque 0015. Los dos intervalos de la cola cubren consecutivamente las líneas 5217–5488; la cobertura de intervalos no sustituye la revisión de fidelidad de la traducción.
 
-**Punto de continuación:** bloque `0015-03-06-invoke.texi`, líneas 5427–5488. Comienza con `@item -Wno-protocol`.
+**Punto de continuación:** sección 3.7, bloque `0016-03-07-invoke.texi`, líneas 5489–5612. Comienza con `@node OpenMP and OpenACC Options`.
 
 [Anterior: 3.5](03-05-dialecto-cpp.md) · [Índice](README.md) · 3.7 pendiente.
