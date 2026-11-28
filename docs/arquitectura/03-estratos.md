@@ -224,6 +224,14 @@ No se prescribe particionar físicamente la RAM. MMU, espacios de direcciones, c
 
 Este planteamiento se concreta con el [ejemplo de Apache](../identidad/09-dernel.md) y el [contrato experimental de observabilidad](../propuesta-tecnica/04-alfa-observabilidad-spec.md).
 
+#### Configuración semiótica como condición de coexistencia
+
+**Postulado del autor (28-11-2026):** sin una configuración de RAM semiótica no es posible la coexistencia y conmutación de filosofías operativas en la forma que propone maGNUx. La memoria semiótica permite que DebianZ sostenga servicios de continuidad, GentooZ ejecute ingeniería y SteamZ OS atienda el juego simultáneamente, bajo una misma identidad material, un mismo LinuxZ y una misma sesión. El interfaz debe reconocer bajo qué semiosis se aborda la sesión. Cambiar esa perspectiva no equivale a detener los otros dominios.
+
+La necesidad es constitutiva del modelo maGNUx, no una afirmación de que Linux no pueda ejecutar entornos concurrentes sin él. La atribución deberá relacionar objeto, identidad de dominio y actividad, contrato, autoridad, estado, respaldo material, ciclo de vida y referencias compartidas; conservar la distinción entre semiosis activas y perspectiva de interacción. No se prescribe una partición física, ni una implementación única, ni se afirma que toda página tenga un significado exclusivo. El mecanismo de identificación, la granularidad y su coste quedan abiertos.
+
+Las capas semióticas expresan los límites y compromisos; ROOT debe hacer efectivos los mecanismos materiales de aislamiento, arbitraje, protección y reserva. La negociación por demonios levantados por COMM y configurados por ADMIN no puede sobrepasarlos. Un kernel compartido conserva un dominio de fallo común; no se garantiza eternidad ni rendimiento ilimitado. Véanse [coexistencia en xGNUpeD](../identidad/07-xgnuped.md#coexistencia-de-semiosis-bajo-contrato) y [perspectiva de sesión](../identidad/08-trilobytes.md#perspectiva-semiótica-de-la-sesión).
+
 ### Desacoplamiento de las líneas de ingeniería
 
 La precisión del autor del 28-11-2026 establece como objetivo concentrar el mantenimiento del kernel en el hardware, su activación, controladores y mecanismos fundamentales. La evolución funcional que pueda expresarse sobre tales mecanismos corresponde a los estratos superiores. xGNUpeD levanta los demonios de negociación contractual en su ámbito semiótico; Dernel los configura en su ámbito administrativo. Se mantienen las garantías de ROOT, la gestión administrativa de servicios y la separación de autoridades.
