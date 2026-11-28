@@ -22,7 +22,9 @@
 | 0014 | invoke.texi, 5217–5426, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.6](03-06-dialectos-objc.md) | Traducido; revisión humana y cotejo HTML pendientes |
 | 0015 | invoke.texi, 5427–5488, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.6](03-06-dialectos-objc.md) | Traducido; sección completa según la cola; revisión humana y cotejo HTML pendientes |
 | 0016 | invoke.texi, 5489–5612, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.7](03-07-openmp-openacc.md) | Traducido; sección completa según la cola; revisión humana y cotejo HTML pendientes |
+| 0017 | invoke.texi, 5613–5855, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.8](03-08-formato-diagnosticos.md) | Traducido; revisión humana y cotejo HTML pendientes |
+| 0018 | invoke.texi, 5856–6105, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.8](03-08-formato-diagnosticos.md) | Traducido; revisión humana y cotejo HTML pendientes |
 
-**Próximo:** [0017-03-08-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-08/0017-03-08-invoke.texi), líneas 5613–5855, desde el nodo Diagnostic Message Formatting Options. La sección 3.7 queda cerrada según los rangos de la cola.
+**Próximo:** [0019-03-08-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-08/0019-03-08-invoke.texi), líneas 6106–6335, desde -fdiagnostics-path-format. Su entrada de índice se conserva al final del bloque 0018.
 
 No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La traducción se basa en el fragmento aportado por el usuario; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.

@@ -104,4 +104,4 @@ Con `-O2` y niveles superiores (pero no con `-Os` ni `-Og`), el valor predetermi
 
 **Punto de continuación:** sección 3.8, bloque `0017-03-08-invoke.texi`, líneas 5613–5855. Comienza con `@node Diagnostic Message Formatting Options`.
 
-[Anterior: 3.6](03-06-dialectos-objc.md) · [Índice](README.md) · 3.8 pendiente.
+[Anterior: 3.6](03-06-dialectos-objc.md) · [Índice](README.md) · [Siguiente: 3.8 (parcial)](03-08-formato-diagnosticos.md)
