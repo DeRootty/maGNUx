@@ -10,8 +10,8 @@ Este apartado conserva las observaciones que surgen al estudiar documentación t
 |---|---|---|
 | GCC | [Notas comunes y cuadernos por laboratorio](gcc/README.md) | Primera revisión documental: 28-11-2026; abierta a nuevas incorporaciones. |
 | Horizonte contributivo | [Kernel particular, upstream y Zalbyte](continuidad-upstream-zalbyte.md) | Hipótesis del autor: 28-11-2026; en estudio. |
-
 | xGNUpeD / COMM | [/LoaD/ y compatibilidad conmutativa](load-compatibilidad-xgnuped.md) | Precisión del autor; propuesta no implementada. |
+| ROOT / kernel | [Linux como fundamento general de maGNUx](kernel-fundamento-magnux.md) | Postulado del autor; requisitos y carencias por verificar. |
 
 ## Regla de incorporación
 

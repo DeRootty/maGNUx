@@ -28,6 +28,8 @@ Véanse [G-N11](gcc/gentoo.md), [G02](../laboratorios/gentoo/02-traza-kbuild.md)
 
 La aspiración es permitir diferentes distribuciones compatibles con una filosofía común sin obligarlas a abandonar su identidad. DebianZ es un ejemplo hipotético, no un quinto laboratorio activo. No se convierte la Z en una certificación ni se reserva el nombre de otras comunidades.
 
+La [precisión sobre Linux como fundamento general de maGNUx](kernel-fundamento-magnux.md) desarrolla los criterios para distinguir configuración, extensiones y modificaciones de fuente justificadas. No se afirma todavía la necesidad de un parche concreto.
+
 ## 4. Zalbyte — dimensión contributiva, no autoridad del kernel
 
 La denominación propuesta desarrolla la [reciprocidad económica computacional](../manifesto/03-reciprocidad-economica-computacional.md). El blockchain sería un mecanismo candidato de registro verificable; no certifica por sí mismo autoría, mérito, impacto ni financiación. Separar evidencias de contribución, evaluación contextual revisable, decisión de remuneración y recursos efectivamente disponibles. La remuneración debe ser voluntaria y compatible con las licencias libres. La participación económica no debe condicionar el arranque, la ejecución, el acceso a derechos de software libre ni la autoridad ROOT/COMM/ADMIN.

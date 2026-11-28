@@ -1,0 +1,45 @@
+# Linux como fundamento general de maGNUx
+
+> [Notas](README.md) · [Estratos](../arquitectura/03-estratos.md) · [/LoaD/](load-compatibilidad-xgnuped.md) · [Zalty](../../zalty/readme.md) · [Inicio](../../README.md)
+
+**Fecha:** 28-11-2026. **Estado:** postulado del autor y contraste técnico asistido; requisitos y modificaciones aún por determinar.
+
+## 1. Postulado del autor
+
+El kernel Linux compilado para albergar maGNUx debe recoger las generalidades del sistema, no las particularidades de las distribuciones. Debe reconocer la existencia operativa de maGNUx, tener en cuenta /LoaD/ y disponer de las condiciones necesarias para dinamizar sus interacciones. El autor prevé intervenir sobre el código del kernel cuando estén claras las especificaciones y los requisitos de base de Zalty, ampliando su compatibilidad sin pretender rehacer su estructura original.
+
+La intención se distingue de una simple personalización de la distribución. El kernel constituye el fundamento material y operativo de los estratos superiores; xGNUpeD concreta la compatibilidad distributiva y COMM la ejerce bajo contrato. Dernel conserva la competencia ADMIN y habilita Userland. El kernel no debe incorporar la lista de distribuciones ni sus políticas de paquetes ni la política monetaria.
+
+## 2. Contraste técnico
+
+Reconocer maGNUx significa poder representar y hacer respetar, cuando corresponda al kernel, estados, recursos, condiciones, relaciones y límites operativos definidos por requisitos verificables. No significa consciencia subjetiva ni una mera etiqueta de identificación.
+
+Debe distinguirse la configuración de mecanismos existentes, la incorporación de una extensión o módulo cuando sea técnicamente viable, y la modificación del árbol fuente para introducir una capacidad que no pueda obtenerse de forma suficiente y segura mediante las interfaces existentes. Compilar Linux con una configuración particular no crea una funcionalidad ausente de sus fuentes. Una modificación nueva no tiene por qué consistir en reescribir los subsistemas originales, aunque ampliar interfaces o añadir puntos de integración podría requerir cambios acotados en ellos.
+
+Linux puede montar y controlar el acceso a un directorio sin conocer la filosofía de los datos que contiene. Por ello, tener en cuenta /LoaD/ no exige necesariamente codificar su ruta literal en el kernel ni leer allí formatos de distribución o contratos de alto nivel. Una posible solución consiste en que xGNUpeD o el componente de arranque autorizado interprete y valide los recursos y registre mediante una interfaz definida las condiciones que el kernel deba aplicar. Si se requiere una garantía de control de acceso no eludible desde espacio de usuario, su cumplimiento deberá quedar respaldado por mecanismos efectivos del kernel.
+
+Se estudiarán mecanismos disponibles como LSM, capacidades, namespaces, cgroups, auditoría e interfaces de comunicación kernel–usuario; su existencia no demuestra que basten para maGNUx. Las interfaces y su cobertura deben comprobarse en el árbol y configuración reales. Véanse [LSM](https://docs.kernel.org/userspace-api/lsm.html), [Netlink](https://docs.kernel.org/userspace-api/netlink/index.html), [alternativas a nuevas llamadas de sistema](https://docs.kernel.org/process/adding-syscalls.html) e [IPE](https://docs.kernel.org/admin-guide/LSM/ipe.html), como antecedentes y no como implementaciones equivalentes.
+
+## 3. Requisitos antes de escribir un parche
+
+Para cada requisito futuro de Zalty, identificar: autoridad competente; objeto y estado; evento o interacción; condiciones de autorización y revocación; mecanismo de Linux disponible; evidencia requerida; caso negativo; carencia demostrada; impacto de una modificación; modo ordinario sin maGNUx.
+
+Clasificar cada resultado:
+- Suficiente mediante configuración e interfaces existentes.
+- Necesita una extensión compatible y acotada.
+- Necesita una modificación de código fuente por una insuficiencia demostrada.
+- Pendiente de investigación.
+
+No se declara todavía imprescindible un parche concreto, un símbolo CONFIG_MAGNUX, un nuevo LSM ni una llamada al sistema. La necesidad de modificar Linux en la materialización completa sigue siendo una hipótesis de ingeniería; no se puede resolver antes de definir y contrastar los requisitos.
+
+## 4. Continuidad y conmutación
+
+La ampliación de las distribuciones admitidas por xGNUpeD requiere recompilarlo y adecuar /LoaD/, según la [precisión constitutiva anterior](load-compatibilidad-xgnuped.md). No implica recompilar necesariamente Linux si su versión actual ya proporciona las capacidades generales requeridas. Si una nueva compatibilidad exige una capacidad ausente del kernel, será necesario evaluar su configuración, extensión o modificación y sus condiciones de despliegue. Una transición COMM ordinaria no cambia por sí sola el código estático del kernel.
+
+## 5. Método y horizonte upstream
+
+Mantener la referencia vanilla y la trazabilidad fuente → configuración → unidades seleccionadas → preprocesado → objeto → enlace. Después, cuando exista un requisito preciso, comparar la referencia sin cambio y una variante de prueba con la mínima ampliación necesaria; verificar los casos legítimos y denegados, compatibilidad ordinaria, costes y regresiones. No instalar un kernel experimental sobre el sistema activo sin un procedimiento de prueba y recuperación.
+
+El objetivo eventual de contribuir a Linux upstream requiere mecanismos de utilidad general, evidencia y revisión por mantenedores, no la imposición de una filosofía o una marca. Véase [kernel particular y contribución upstream](continuidad-upstream-zalbyte.md).
+
+No se inicia aquí un nuevo prototipo ni se fija una arquitectura de implementación. La prioridad sigue siendo [Gentoo](gcc/gentoo.md), G01/G02/G03 y el estudio GCC. LFS permanece como referencia del kernel vanilla. La cola de traducción sigue en 0020, antes de 0021.

@@ -134,6 +134,8 @@ este sistema tiene fundamento.
 
 ---
 
+La [nota sobre Linux como fundamento general](../notas/kernel-fundamento-magnux.md) recoge la precisión del autor: el kernel debe albergar las condiciones operativas generales de maGNUx, sin incorporar las particularidades distributivas de xGNUpeD. Los requisitos efectivos determinarán qué mecanismos existentes bastan y cuáles requieren ampliación; no es una capacidad ya implementada.
+
 ## COMM
 
 COMM no es solo red ni transporte entre procesos. Es el plano de mediación y coherencia.
