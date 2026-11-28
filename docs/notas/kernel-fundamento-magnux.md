@@ -55,6 +55,12 @@ El [direccionamiento semiótico de RAM](../arquitectura/03-estratos.md#direccion
 
 **P (propuesta de contraste):** ampliar el inventario CONFIG_* y el corpus de unidades preprocesadas hacia un atlas de competencias: finalidad y justificación histórica, fuente y revisión, configuración efectiva, dependencias materiales, garantías privilegiadas, interfaces disponibles, alternativa de desacoplamiento y evidencia de seguridad, latencia, atomicidad, estabilidad, compatibilidad y coste. Distinguir unidades obligatorias, compartidas y seleccionadas indirectamente; no inferir cobertura total por símbolos CONFIG_*. Mantener casos mixtos o indeterminados en estudio. No se identifica todavía ningún archivo real de Linux como bloatware ni se ordena un traslado de código.
 
+### LinuxZ como materialización neta de Linux
+
+**Rectificación del autor (28-11-2026):** no se presupone la necesidad de bifurcar Linux vanilla; se pretende disponer de los flags adecuados para que Kbuild construya el kernel neto requerido por maGNUx. LinuxZ designa provisionalmente ese resultado de construcción, no un árbol independiente ni un fork ya creado. La prioridad es utilizar los símbolos Kconfig existentes, resolver sus dependencias y observar qué unidades selecciona Kbuild; si faltan puntos de configuración, estudiar símbolos nuevos y los cambios mínimos necesarios en Kbuild y fuentes. Un símbolo por sí solo no añade ni separa funcionalidad. No se fija CONFIG_MAGNUX ni se confunden CONFIG_* con flags de GCC.
+
+Conservar íntegro el corpus legítimo, especializar el resultado por hardware y capacidades comunes, y documentar cualquier parche frente a vanilla. Si se demuestra una carencia general, procurar una contribución upstream; un fork permanente es una contingencia, no un requisito ni un objetivo. La coexistencia de semiosis de xGNUpeD debe ensayarse sobre el mismo kernel y configuración efectivos, sin cambiar opciones estáticas en caliente. Véase [direccionamiento semiótico y coexistencia](../arquitectura/03-estratos.md#configuración-semiótica-como-condición-de-coexistencia).
+
 ## 2. Contraste técnico
 
 Reconocer maGNUx significa poder representar y hacer respetar, cuando corresponda al kernel, estados, recursos, condiciones, relaciones y límites operativos definidos por requisitos verificables. No significa consciencia subjetiva ni una mera etiqueta de identificación.
