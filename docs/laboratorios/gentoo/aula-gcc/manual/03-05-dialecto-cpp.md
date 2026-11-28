@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial; bloques 0004–0009, seis de los diez de la sección 3.5; pendiente de revisión humana.  
-**Original:** [gcc/doc/invoke.texi, líneas 2990–4394](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L2990-L4394) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.  
+**Estado:** traducción parcial; bloques 0004–0010, siete de los diez de la sección 3.5; pendiente de revisión humana.  
+**Original:** [gcc/doc/invoke.texi, líneas 2990–4673](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L2990-L4673) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.  
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- @node C++ Dialect Options
@@ -1163,10 +1163,251 @@ Advierte cuando una clase tiene funciones virtuales y un destructor no virtual a
 @opindex Wno-register
 -->
 
+### -Wregister (solo C++ y Objective-C++)
+
+Advierte sobre los usos del especificador de clase de almacenamiento `register`, excepto cuando forma parte de la extensión GNU [Variables de registro explícitas (original)](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Explicit-Register-Variables.html).
+El uso de la palabra clave `register` como especificador de clase de almacenamiento quedó obsoleto en C++11 y se eliminó en C++17.
+Habilitada de manera predeterminada con `-std=c++17`.
+
+<!-- @opindex Wreorder
+@opindex Wno-reorder
+@cindex reordering, warning
+@cindex warning for reordering of member initializers
+-->
+
+### -Wreorder (solo C++ y Objective-C++)
+
+Advierte cuando el orden de los inicializadores de miembros indicado en el código no coincide con el orden en que deben ejecutarse. Por ejemplo:
+
+~~~cpp
+struct A {
+  int i;
+  int j;
+  A(): j (0), i (1) { }
+};
+~~~
+
+El compilador reordena los inicializadores de los miembros `i` y `j` para ajustarlos al orden de declaración de los miembros, emitiendo una advertencia al respecto. Esta advertencia se habilita mediante `-Wall`.
+
+<!-- @opindex Wpessimizing-move
+@opindex Wno-pessimizing-move
+-->
+
+### -Wno-pessimizing-move (solo C++ y Objective-C++)
+
+Esta advertencia avisa cuando una llamada a `std::move` impide la elisión de copia. Un caso típico en el que puede producirse la elisión de copia es el retorno desde una función cuyo tipo de retorno es una clase, cuando la expresión devuelta es el nombre de un objeto automático no volátil, no es un parámetro de la función y tiene el mismo tipo que el tipo de retorno de la función.
+
+~~~cpp
+struct T {
+...
+};
+T fn()
+{
+  T t;
+  ...
+  return std::move (t);
+}
+~~~
+
+Sin embargo, en este ejemplo la llamada a `std::move` impide la elisión de copia.
+
+Esta advertencia se habilita mediante `-Wall`.
+
+<!-- @opindex Wredundant-move
+@opindex Wno-redundant-move
+-->
+
+### -Wno-redundant-move (solo C++ y Objective-C++)
+
+Esta advertencia avisa sobre llamadas redundantes a `std::move`; es decir, cuando se habría realizado una operación de movimiento incluso sin la llamada a `std::move`. Esto ocurre porque el compilador está obligado a tratar el objeto como si fuera un valor r (*rvalue*) en determinadas situaciones, como al devolver una variable local, en las que no es aplicable la elisión de copia. Considere:
+
+~~~cpp
+struct T {
+...
+};
+T fn(T t)
+{
+  ...
+  return std::move (t);
+}
+~~~
+
+Aquí, la llamada a `std::move` es redundante. Dado que G++ implementa la cuestión 1579 del núcleo del lenguaje (*Core Issue 1579*), otro ejemplo es:
+
+~~~cpp
+struct T { // convertible to U
+...
+};
+struct U {
+...
+};
+U fn()
+{
+  T t;
+  ...
+  return std::move (t);
+}
+~~~
+
+En este ejemplo, la elisión de copia no es aplicable porque el tipo de la expresión devuelta y el tipo de retorno de la función son diferentes; aun así, G++ trata el valor devuelto como si estuviera designado por un valor r.
+
+Esta advertencia se habilita mediante `-Wextra`.
+
+<!-- @opindex Wrange-loop-construct
+@opindex Wno-range-loop-construct
+-->
+
+### -Wrange-loop-construct (solo C++ y Objective-C++)
+
+Esta advertencia avisa cuando un bucle for basado en rangos de C++ crea una copia innecesaria. Esto puede ocurrir cuando la declaración del rango no es una referencia, pero probablemente debería serlo. Por ejemplo:
+
+~~~cpp
+struct S { char arr[128]; };
+void fn () {
+  S arr[5];
+  for (const auto x : arr) { ... }
+}
+~~~
+
+No advierte cuando el tipo que se copia es un tipo trivialmente copiable cuyo tamaño es inferior a 64 bytes.
+
+Esta advertencia también avisa cuando una variable de un bucle for basado en rangos se inicializa con un valor de un tipo diferente, lo que da lugar a una copia. Por ejemplo:
+
+~~~cpp
+void fn() {
+  int arr[10];
+  for (const double &x : arr) { ... }
+}
+~~~
+
+En el ejemplo anterior, en cada iteración del bucle se crea y se destruye un valor temporal de tipo `double`, al que queda vinculada la referencia `const double &`.
+
+Esta advertencia se habilita mediante `-Wall`.
+
+<!-- @opindex Wredundant-tags
+@opindex Wno-redundant-tags
+-->
+
+### -Wredundant-tags (solo C++ y Objective-C++)
+
+Advierte sobre palabras clave de clase (*class-key*) y de enumeración (*enum-key*) redundantes en las referencias a tipos de clase y tipos enumerados, en contextos en los que la palabra clave puede eliminarse sin causar ambigüedad. Por ejemplo:
+
+~~~cpp
+struct foo;
+struct foo *p;   // warn that keyword struct can be eliminated
+~~~
+
+Por otra parte, en el siguiente ejemplo no se emite ninguna advertencia:
+
+~~~cpp
+struct foo;
+void foo ();   // "hides" struct foo
+void bar (struct foo&);  // no warning, keyword struct is necessary
+~~~
+
+<!-- @opindex Wsubobject-linkage
+@opindex Wno-subobject-linkage
+-->
+
+### -Wno-subobject-linkage (solo C++ y Objective-C++)
+
+No advierte si un tipo de clase tiene una base o un campo cuyo tipo utiliza el espacio de nombres anónimo o depende de un tipo sin vinculación (*linkage*). Si un tipo A depende de un tipo B sin vinculación o con vinculación interna, definir A en varias unidades de traducción constituiría una infracción de la regla de definición única (ODR), porque el significado de B es diferente en cada unidad de traducción. Si A solo aparece en una unidad de traducción, la mejor forma de silenciar la advertencia es darle también vinculación interna, situándolo en un espacio de nombres anónimo. El compilador no emite esta advertencia para los tipos definidos en el archivo .C principal, pues es poco probable que tengan varias definiciones.
+`-Wsubobject-linkage` está habilitada de manera predeterminada.
+
+<!-- @opindex Weffc++
+@opindex Wno-effc++
+-->
+
+### -Weffc++ (solo C++ y Objective-C++)
+
+Advierte sobre las infracciones de las siguientes directrices de estilo de la serie de libros *Effective C++* de Scott Meyers:
+
+- Defina un constructor de copia y un operador de asignación para las clases con memoria asignada dinámicamente.
+- Prefiera la inicialización a la asignación en los constructores.
+- Haga que `operator=` devuelva una referencia a `*this`.
+- No intente devolver una referencia cuando deba devolver un objeto.
+- Distinga entre las formas prefija y posfija de los operadores de incremento y decremento.
+- Nunca sobrecargue `&&`, `||` ni `,`.
+
+Esta opción también habilita `-Wnon-virtual-dtor`, que es asimismo una de las recomendaciones de *Effective C++*. No obstante, la comprobación se amplía para advertir también de la ausencia de destructor virtual en clases base accesibles no polimórficas.
+
+Al seleccionar esta opción, tenga en cuenta que las cabeceras de la biblioteca estándar no siguen todas estas directrices; utilice `grep -v` para filtrar esas advertencias.
+
+<!-- @opindex Wexceptions
+@opindex Wno-exceptions
+-->
+
+### -Wno-exceptions (solo C++ y Objective-C++)
+
+Desactiva la advertencia relativa al caso en el que un manejador de excepciones queda ocultado por otro manejador, lo que puede poner de manifiesto un orden incorrecto de los manejadores de excepciones.
+
+<!-- @opindex Wsfinae-incomplete
+@opindex Wno-sfinae-incomplete
+-->
+
+### -Wsfinae-incomplete (solo C++ y Objective-C++)
+
+Advierte sobre una clase que resulta estar incompleta, o una función con tipo de retorno auto que todavía no se ha deducido, en un contexto en el que ello provoca un fallo de sustitución en lugar de un error, cuando posteriormente se define la clase o la función en la misma unidad de traducción. Esto es problemático porque las instanciaciones de plantillas o las comprobaciones de conceptos podrían producir resultados diferentes según tengan lugar por primera vez antes o después de la definición.
+
+Esta advertencia está habilitada de manera predeterminada. `-Wsfinae-incomplete=2` añade una advertencia en el punto del fallo de sustitución, para facilitar la localización de los problemas señalados por el modo predeterminado.
+
+<!-- @opindex Wstrict-null-sentinel
+@opindex Wno-strict-null-sentinel
+-->
+
+### -Wstrict-null-sentinel (solo C++ y Objective-C++)
+
+Advierte sobre el uso de `NULL` sin conversión explícita de tipo como centinela. Cuando se compila exclusivamente con GCC, este es un centinela válido, dado que `NULL` se define como `__null`. Aunque se trata de una constante de puntero nulo y no de un puntero nulo, está garantizado que tiene el mismo tamaño que un puntero. Sin embargo, este uso no es portable entre diferentes compiladores.
+
+<!-- @opindex Wno-non-c-typedef-for-linkage
+@opindex Wnon-c-typedef-for-linkage
+-->
+
+### -Wno-non-c-typedef-for-linkage (solo C++ y Objective-C++)
+
+Desactiva la advertencia pedante (*pedwarn*) para las clases sin nombre que tienen un nombre typedef a efectos de vinculación y que contienen miembros específicos de C++, clases base, inicializadores de miembros predeterminados o expresiones lambda, incluidos los presentes en clases miembro anidadas.
+
+~~~cpp
+typedef struct {
+  int a; // non-static data members are ok
+  struct T { int b; }; // member classes too
+  enum E { E1, E2, E3 }; // member enumerations as well
+  int c = 42; // default member initializers are not ok
+  struct U : A { int c; }; // classes with base classes are not ok
+  typedef int V; // typedef is not ok
+  using W = int; // using declaration is not ok
+  decltype([](){}) x; // lambda expressions not ok
+} S;
+~~~
+
+En todos estos casos, el nombre de etiqueta S debe añadirse después de la palabra clave struct.
+
+<!-- @opindex Wno-non-template-friend
+@opindex Wnon-template-friend
+-->
+
+### -Wno-non-template-friend (solo C++ y Objective-C++)
+
+Desactiva las advertencias cuando se declaran funciones amigas que no son plantillas dentro de una plantilla. En versiones muy antiguas de GCC, anteriores a la implementación del estándar ISO, declaraciones tales como `friend int foo(int)`, en las que el nombre de la función amiga es un identificador no cualificado (*unqualified-id*), podían interpretarse como una especialización concreta de una plantilla de función; la advertencia existe para diagnosticar problemas de compatibilidad y está habilitada de manera predeterminada.
+
+<!-- @opindex Wold-style-cast
+@opindex Wno-old-style-cast
+-->
+
+### -Wold-style-cast (solo C++ y Objective-C++)
+
+Advierte si se utiliza una conversión explícita al estilo antiguo (estilo C) a un tipo distinto de void dentro de un programa C++. Las conversiones del nuevo estilo (`dynamic_cast`, `static_cast`, `reinterpret_cast` y `const_cast`) son menos propensas a producir efectos no deseados y mucho más fáciles de localizar mediante búsquedas.
+
+<!-- @opindex Woverloaded-virtual
+@opindex Wno-overloaded-virtual
+@cindex overloaded virtual function, warning
+@cindex warning for overloaded virtual function
+-->
+
 ---
 
-**Nota editorial (fuera de la traducción):** se conserva el encabezado `-fno-assume-sane-operators-new` tal como figura en el original; la descripción y las entradas de índice utilizan `-fno-assume-sane-operators-new-delete`. No se corrige silenciosamente la discrepancia. Las marcas de índice se conservan en comentarios Markdown; los ejemplos de código se mantienen en el idioma original. La tabla de opciones de compilación queda cerrada y comienza la de advertencias específicas de C++ en el bloque 0008. Se conserva literalmente `std::size len_;` en el ejemplo de Span, tal como aparece en el original; no se ha corregido ni compilado el ejemplo. En el bloque 0009 se conserva el encabezado `-Wno-elaborated-enum-base` y la descripción afirmativa del original, sin reconciliarlos; también se conserva la ausencia de punto y coma en la última sentencia del ejemplo de `initializer_list`. La tabla de advertencias continúa en el siguiente fragmento.
+**Nota editorial (fuera de la traducción):** se conserva el encabezado `-fno-assume-sane-operators-new` tal como figura en el original; la descripción y las entradas de índice utilizan `-fno-assume-sane-operators-new-delete`. No se corrige silenciosamente la discrepancia. Las marcas de índice se conservan en comentarios Markdown; los ejemplos de código se mantienen en el idioma original. La tabla de opciones de compilación queda cerrada y comienza la de advertencias específicas de C++ en el bloque 0008. Se conserva literalmente `std::size len_;` en el ejemplo de Span, tal como aparece en el original; no se ha corregido ni compilado el ejemplo. En el bloque 0009 se conserva el encabezado `-Wno-elaborated-enum-base` y la descripción afirmativa del original, sin reconciliarlos; también se conserva la ausencia de punto y coma en la última sentencia del ejemplo de `initializer_list`. En el bloque 0010 se conservan los encabezados negativos `-Wno-pessimizing-move` y `-Wno-redundant-move` y las descripciones afirmativas del original; no se reconcilian ni se modifica su sentido. La tabla de advertencias continúa en el siguiente fragmento.
 
-**Punto de continuación:** bloque `0010-03-05-invoke.texi`, líneas 4395–4673. Comienza con `@item -Wregister`.
+**Punto de continuación:** bloque `0011-03-05-invoke.texi`, líneas 4674–4914. Comienza con `@item -Woverloaded-virtual`.
 
 [Anterior: 3.4](03-04-dialecto-c.md) · [Índice](README.md) · 3.6 pendiente.
