@@ -100,6 +100,12 @@ El RAW no solo relaciona identidad, política y estado: conserva las referencias
 
 Trilobytes no asigna físicamente memoria ni dicta por sí mismo la competencia de un objeto. Consume las declaraciones y comprobaciones de ROOT, COMM y ADMIN. Alfa puede interpretar esas referencias como mapa conceptual, sin que su acceso al RAW quede limitado necesariamente a una interfaz gráfica ni ello le otorga acceso irrestricto a datos. La triple delegación para intermediación conserva su alcance específico.
 
+### Perspectiva semiótica de la sesión
+
+**Precisión del autor (28-11-2026):** el interfaz debe entender bajo qué semiosis el usuario aborda la sesión. La semiosis activa como perspectiva de interacción no es necesariamente la única semiosis operativa. DebianZ puede seguir prestando servicios, GentooZ compilando y SteamZ OS ejecutando un juego, aunque el usuario cambie su perspectiva de interacción. Su coexistencia depende de la configuración semiótica de RAM.
+
+En la metáfora RAW/RGBA, Trilobytes revela los objetos, capacidades, contratos, límites y herramientas pertinentes a la semiosis seleccionada, sin destruir ni ocultar como inexistentes las actividades que continúan en otras semiosis. No es un mero cambio de apariencia ni una nueva identidad material. La selección autorizada corresponde a COMM; la presentación no confiere ROOT ni ADMIN, ni suprime la triple delegación cuando se requiere intermediación. Queda abierto el diseño de interfaces, estados concurrentes, referencia inequívoca al contexto y tratamiento de solicitudes ambiguas o denegadas. Véase [coexistencia bajo contrato](07-xgnuped.md#coexistencia-de-semiosis-bajo-contrato).
+
 ## Trilobytes como delimitador administrativo
 
 Trilobytes actúa como delimitador administrativo porque evita que la sesión de usuario se confunda con la raíz estructural del sistema.
