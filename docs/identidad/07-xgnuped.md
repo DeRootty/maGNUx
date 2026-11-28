@@ -190,6 +190,8 @@ esto rompe el contrato.
 
 Conmutar no significa perder identidad. Significa poder intercambiar propiedades bajo una regla explícita.
 
+La precisión del autor del 28-11-2026 delimita el alcance de esa propiedad por compilación de xGNUpeD: `/LoaD/` materializa los recursos de las compatibilidades declaradas. Ampliar el conjunto admitido requiere recompilar xGNUpeD y adecuar los recursos; operar dentro del conjunto existente es una cuestión distinta de validación y autorización COMM. Véase [nota de compatibilidad conmutativa y /LoaD/](../notas/load-compatibilidad-xgnuped.md). No constituye una función ya implementada.
+
 ---
 
 ## Identidad comunicativa

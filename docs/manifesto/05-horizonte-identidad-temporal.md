@@ -27,7 +27,7 @@ El objetivo comunitario no es producir tres xGNUpeD incompatibles. Es permitir q
 | Conmutativa | Transitar entre contextos distributivos bajo contrato, sin falsear su identidad. |
 | Comunicativa | Declarar el estado, condiciones, capacidades, transiciones y evidencias en un lenguaje común. |
 
-Una interfaz común con adaptadores específicos es una posibilidad de ingeniería, no una arquitectura cerrada. La comunidad conserva autonomía de trabajo; la compatibilidad se establece con contratos y pruebas reproducibles.
+Una interfaz común con adaptadores específicos es una posibilidad de ingeniería, no una arquitectura cerrada. La comunidad conserva autonomía de trabajo; la compatibilidad se establece con contratos y pruebas reproducibles. La [precisión del autor sobre /LoaD/](../notas/load-compatibilidad-xgnuped.md) delimita además las distribuciones admitidas por cada compilación de xGNUpeD y la correspondencia con sus recursos desplegados. Las transiciones de la sección siguiente presuponen soporte compilado, recursos válidos y autorización; ampliar el conjunto exige recompilación y actualización, no una mera conmutación.
 
 ## 3. Criterio de aceptación: conmutación en caliente
 

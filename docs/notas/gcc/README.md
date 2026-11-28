@@ -57,6 +57,10 @@ Una flag puede seleccionar/eliminar una unidad completa; cambiar macros o cabece
 
 **D:** -E materializa el resultado del preprocesador por unidad; Kbuild selecciona unidades según la configuración y las reglas de construcción. **H:** formar un corpus indexado por revisión, configuración, unidad, argumentos efectivos y artefacto, sin confundir todos los .i con el kernel ni concatenarlos para recompilar. **P:** medir la cobertura de captura y contrastar objetos efectivamente incorporados; véanse [G-N11 en Gentoo](gentoo.md) y [la ampliación del autor sobre upstream y Zalbyte](../continuidad-upstream-zalbyte.md).
 
+### GCC-N14 — Compatibilidad declarada y artefactos de xGNUpeD
+
+**H:** la [propuesta /LoaD/](../load-compatibilidad-xgnuped.md) extiende al futuro xGNUpeD la pregunta sobre la relación entre configuración de construcción y artefactos desplegados. Una compilación admite un conjunto delimitado de distribuciones; añadir otra requiere recompilar y adecuar los recursos. **P:** investigar la cadena de herramientas efectiva de xGNUpeD cuando exista el prototipo correspondiente. Si se utiliza Go, no trasladar automáticamente el modelo de preprocesamiento C. Esta hipótesis no adelanta ni sustituye los ensayos GCC/Gentoo.
+
 ## Prioridad de experimentación
 
 Primero reproducir las fases y argumentos de una unidad pequeña; después comprobar el efecto del dialecto/entorno, seguir una decisión Kconfig, seguir una decisión del gestor de construcción, y por último contrastar diagnósticos estructurados con evidencias independientes. El [cuaderno Gentoo](gentoo.md) concreta las preguntas en ensayos. Los otros cuadernos se desarrollarán con sus propias fuentes cuando llegue su turno.
