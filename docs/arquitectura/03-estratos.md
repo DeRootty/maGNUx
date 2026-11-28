@@ -224,6 +224,12 @@ No se prescribe particionar físicamente la RAM. MMU, espacios de direcciones, c
 
 Este planteamiento se concreta con el [ejemplo de Apache](../identidad/09-dernel.md) y el [contrato experimental de observabilidad](../propuesta-tecnica/04-alfa-observabilidad-spec.md).
 
+### Desacoplamiento de las líneas de ingeniería
+
+La precisión del autor del 28-11-2026 establece como objetivo concentrar el mantenimiento del kernel en el hardware, su activación, controladores y mecanismos fundamentales. La evolución funcional que pueda expresarse sobre tales mecanismos corresponde a los estratos superiores. xGNUpeD levanta los demonios de negociación contractual en su ámbito semiótico; Dernel los configura en su ámbito administrativo. Se mantienen las garantías de ROOT, la gestión administrativa de servicios y la separación de autoridades.
+
+La propuesta asistida distingue tres líneas de evolución —física, semiótica y administrativa— articuladas por interfaces y contratos. Es una lectura de la hélice de continuidad, no una nueva formalización matemática ni tres hélices independientes demostradas. Véase [fundamento general, legitimidad y economía de ingeniería](../notas/kernel-fundamento-magnux.md#economía-de-ingeniería-y-ram-semiótica).
+
 ## Dominios de autoridad
 
 ROOT se expresa mediante dominios de autoridad que después se desarrollan en el bloque de identidad:
