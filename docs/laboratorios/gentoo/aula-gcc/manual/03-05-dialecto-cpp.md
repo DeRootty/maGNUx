@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial; bloques 0004–0008, cinco de los diez de la sección 3.5; pendiente de revisión humana.  
-**Original:** [gcc/doc/invoke.texi, líneas 2990–4149](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L2990-L4149) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.  
+**Estado:** traducción parcial; bloques 0004–0009, seis de los diez de la sección 3.5; pendiente de revisión humana.  
+**Original:** [gcc/doc/invoke.texi, líneas 2990–4394](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L2990-L4394) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.  
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- @node C++ Dialect Options
@@ -968,10 +968,205 @@ int k = f - e;
 @opindex Wno-deprecated-enum-float-conversion
 -->
 
+### -Wno-deprecated-enum-float-conversion (solo C++ y Objective-C++)
+
+Desactiva la advertencia relativa al caso en el que las conversiones aritméticas usuales se aplican a operandos de los cuales uno es de tipo enumerado y el otro es de tipo de coma flotante. Esta conversión quedó obsoleta en C++20. Por ejemplo:
+
+~~~cpp
+enum E1 { e };
+enum E2 { f };
+bool b = e <= 3.7;
+~~~
+
+`-Wdeprecated-enum-float-conversion` está habilitada de manera predeterminada con `-std=c++20`. En dialectos anteriores a C++20, esta advertencia puede habilitarse mediante `-Wenum-conversion` o `-Wdeprecated`.
+
+<!-- @opindex Wdeprecated-literal-operator
+@opindex Wno-deprecated-literal-operator
+-->
+
+### -Wdeprecated-literal-operator (solo C++ y Objective-C++)
+
+Advierte de que la declaración de un operador de literal definido por el usuario con un espacio antes del sufijo está obsoleta. Esta advertencia está habilitada de manera predeterminada en C++23, o al especificar explícitamente `-Wdeprecated`.
+
+~~~cpp
+string operator "" _i18n(const char*, std::size_t); // deprecated
+string operator ""_i18n(const char*, std::size_t); // preferred
+~~~
+
+<!-- @opindex Wdeprecated-variadic-comma-omission
+@opindex Wno-deprecated-variadic-comma-omission
+-->
+
+### -Wdeprecated-variadic-comma-omission (solo C++ y Objective-C++)
+
+Advierte de que la omisión de una coma antes de los argumentos variables `...` al final de la lista de parámetros de una función está obsoleta. Esta advertencia está habilitada de manera predeterminada en C++26, o al especificar explícitamente `-Wdeprecated`.
+
+~~~cpp
+void f1(int...); // deprecated
+void f1(int, ...); // preferred
+template <typename ...T>
+void f2(T...); // ok
+template <typename ...T>
+void f3(T......); // deprecated
+~~~
+
+<!-- @opindex Welaborated-enum-base
+@opindex Wno-elaborated-enum-base
+-->
+
+### -Wno-elaborated-enum-base
+
+Para C++11 y posteriores, advierte si se utiliza una base de enumeración adicional (no válida) en un especificador de tipo elaborado (*elaborated-type-specifier*). Es decir, si se utiliza una enumeración con un tipo subyacente dado y sin lista de enumeradores en una declaración que no sea simplemente una declaración independiente de la enumeración. Habilitada de manera predeterminada. Esta advertencia se convierte en un error con `-pedantic-errors`.
+
+<!-- @opindex Winit-list-lifetime
+@opindex Wno-init-list-lifetime
+-->
+
+### -Wno-init-list-lifetime (solo C++ y Objective-C++)
+
+No advierte sobre usos de `std::initializer_list` que probablemente den lugar a punteros colgantes. Puesto que el array subyacente de un `initializer_list` se trata como un objeto temporal normal de C++, es fácil conservar inadvertidamente un puntero al array más allá del final de su tiempo de vida. Por ejemplo:
+
+- Si una función devuelve un `initializer_list` temporal o una variable local de tipo `initializer_list`, el tiempo de vida del array termina al final de la sentencia return, por lo que el valor devuelto contiene un puntero colgante.
+- Si una expresión new crea un `initializer_list`, el array solo vive hasta el final de la expresión completa que lo contiene, por lo que el `initializer_list` situado en el montículo (*heap*) contiene un puntero colgante.
+- Cuando se asigna a una variable `initializer_list` una lista de inicialización entre llaves, el array temporal creado para el lado derecho de la asignación solo vive hasta el final de la expresión completa, por lo que en la siguiente sentencia la variable `initializer_list` contiene un puntero colgante.
+
+  ~~~cpp
+  // li's initial underlying array lives as long as li
+  std::initializer_list<int> li = { 1,2,3 };
+  // assignment changes li to point to a temporary array
+  li = { 4, 5 };
+  // now the temporary is gone and li has a dangling pointer
+  int i = li.begin()[0] // undefined behavior
+  ~~~
+
+- Cuando un constructor de lista almacena el puntero `begin` del argumento `initializer_list`, esto no prolonga el tiempo de vida del array; por tanto, si se construye una variable de clase a partir de un `initializer_list` temporal, el puntero queda colgante al final de la sentencia de declaración de la variable.
+
+<!-- @opindex Winvalid-constexpr
+@opindex Wno-invalid-constexpr
+-->
+
+### -Winvalid-constexpr
+
+Advierte cuando una función nunca produce una expresión constante. En C++20 y anteriores, para cada función y plantilla de función `constexpr`, debe existir al menos un conjunto de argumentos de función en al menos una instanciación tal que una invocación de la función o del constructor pueda ser una subexpresión evaluada de una expresión constante del núcleo del lenguaje (*core constant expression*). C++23 eliminó esta restricción, por lo que es posible tener una función o una plantilla de función marcada como `constexpr` para la que ninguna invocación satisfaga los requisitos de una expresión constante del núcleo del lenguaje.
+
+Esta advertencia está habilitada de manera predeterminada como advertencia pedante en C++20 y anteriores. En C++23 puede habilitarse `-Winvalid-constexpr`, en cuyo caso será una advertencia ordinaria. Por ejemplo:
+
+~~~cpp
+void f (int& i);
+constexpr void
+g (int& i)
+{
+  // Warns by default in C++20, in C++23 only with -Winvalid-constexpr.
+  f(i);
+}
+~~~
+
+<!-- @opindex Winvalid-imported-macros
+@opindex Wno-invalid-imported-macros
+-->
+
+### -Winvalid-imported-macros
+
+Verifica que todas las definiciones de macros importadas sean válidas al final de la compilación. No está habilitada de manera predeterminada, pues determinarlo requiere procesamiento adicional. Puede ser útil al preparar conjuntos de unidades de cabecera para garantizar la coherencia de las macros.
+
+<!-- @opindex Wliteral-suffix
+@opindex Wno-literal-suffix
+-->
+
+### -Wno-literal-suffix (solo C++ y Objective-C++)
+
+No advierte cuando un literal de cadena o de carácter va seguido de un sufijo definido por el usuario (*ud-suffix*) que no comienza por un guion bajo. Como extensión conforme al estándar, GCC trata dichos sufijos como elementos léxicos (*tokens*) de preprocesamiento separados para mantener la compatibilidad con código anterior que utiliza macros de formato de `<inttypes.h>`. Por ejemplo:
+
+~~~cpp
+#define __STDC_FORMAT_MACROS
+#include <inttypes.h>
+#include <stdio.h>
+
+int main() {
+  int64_t i64 = 123;
+  printf("My int64: %" PRId64"\n", i64);
+}
+~~~
+
+En este caso, `PRId64` se trata como un token de preprocesamiento separado.
+
+Esta opción también controla las advertencias cuando se declara un operador de literal definido por el usuario con un identificador de sufijo de literal que no comienza por un guion bajo. Los identificadores de sufijo de literal que no comienzan por un guion bajo están reservados para una futura normalización.
+
+Estas advertencias están habilitadas de manera predeterminada.
+
+<!-- @opindex Wnarrowing
+@opindex Wno-narrowing
+-->
+
+### -Wno-narrowing (solo C++ y Objective-C++)
+
+Para C++11 y estándares posteriores, las conversiones con estrechamiento (*narrowing conversions*) se diagnostican de manera predeterminada, tal como exige el estándar. Una conversión con estrechamiento a partir de una constante produce un error, y una conversión con estrechamiento a partir de un valor no constante produce una advertencia, pero `-Wno-narrowing` suprime el diagnóstico. Tenga en cuenta que esto no afecta al significado del código bien formado; las conversiones con estrechamiento siguen considerándose mal formadas en contextos SFINAE.
+
+Con `-Wnarrowing` en C++98, advierte cuando se produce dentro de `{ }` una conversión con estrechamiento prohibida por C++11, por ejemplo:
+
+~~~cpp
+int i = { 2.2 }; // error: narrowing from double to int
+~~~
+
+Este indicador está incluido en `-Wall` y `-Wc++11-compat`.
+
+<!-- @opindex Wnoexcept
+@opindex Wno-noexcept
+-->
+
+### -Wnoexcept (solo C++ y Objective-C++)
+
+Advierte cuando una expresión noexcept se evalúa como falsa debido a una llamada a una función que no tiene una especificación de excepciones que indique que no lanza excepciones (es decir, `throw()` o `noexcept`), pero de la que el compilador sabe que nunca lanza una excepción.
+
+<!-- @opindex Wnoexcept-type
+@opindex Wno-noexcept-type
+-->
+
+### -Wnoexcept-type (solo C++ y Objective-C++)
+
+Advierte si la característica de C++17 que hace que `noexcept` forme parte del tipo de una función cambia el nombre codificado (*mangled name*) de un símbolo respecto a C++14. Habilitada por `-Wabi` y `-Wc++17-compat`.
+
+Como ejemplo:
+
+~~~cpp
+template <class T> void f(T t) { t(); };
+void g() noexcept;
+void h() { f(g); }
+~~~
+
+En C++14, `f` llama a `f<void(*)()>`, pero en C++17 llama a `f<void(*)()noexcept>`.
+
+<!-- @opindex Wclass-memaccess
+@opindex Wno-class-memaccess
+-->
+
+### -Wclass-memaccess (solo C++ y Objective-C++)
+
+Advierte cuando el destino de una llamada a una función de acceso directo a la memoria, como `memset` o `memcpy`, es un objeto de tipo clase, y cuando escribir en dicho objeto podría eludir el constructor o la asignación de copia no triviales o eliminados de la clase, infringir la corrección respecto de const (*const-correctness*) o la encapsulación, o corromper los punteros a tablas virtuales. Modificar la representación de tales objetos puede infringir las invariantes mantenidas por las funciones miembro de la clase. Por ejemplo, la llamada a `memset` que aparece a continuación tiene un comportamiento indefinido porque modifica un objeto de clase no trivial y, por tanto, se diagnostica. La forma segura de inicializar o limpiar el almacenamiento de objetos de tales tipos consiste en utilizar el constructor o el operador de asignación adecuado, si está disponible.
+
+~~~cpp
+std::string str = "abc";
+memset (&str, 0, sizeof str);
+~~~
+
+La opción `-Wclass-memaccess` está habilitada por `-Wall`. Convertir explícitamente el puntero al objeto de clase a `void *` o a un tipo al que la función de acceso directo a la memoria pueda acceder de manera segura suprime la advertencia.
+
+<!-- @opindex Wnon-virtual-dtor
+@opindex Wno-non-virtual-dtor
+-->
+
+### -Wnon-virtual-dtor (solo C++ y Objective-C++)
+
+Advierte cuando una clase tiene funciones virtuales y un destructor no virtual accesible, ya sea en la propia clase o en una clase base polimórfica accesible; en ese caso, es posible, pero inseguro, destruir mediante delete una instancia de una clase derivada a través de un puntero a la propia clase o a la clase base. Esta advertencia se habilita automáticamente si se especifica `-Weffc++`. Debe preferirse la opción `-Wdelete-non-virtual-dtor` (habilitada por `-Wall`), porque advierte sobre los casos inseguros sin falsos positivos.
+
+<!-- @opindex Wregister
+@opindex Wno-register
+-->
+
 ---
 
-**Nota editorial (fuera de la traducción):** se conserva el encabezado `-fno-assume-sane-operators-new` tal como figura en el original; la descripción y las entradas de índice utilizan `-fno-assume-sane-operators-new-delete`. No se corrige silenciosamente la discrepancia. Las marcas de índice se conservan en comentarios Markdown; los ejemplos de código se mantienen en el idioma original. La tabla de opciones de compilación queda cerrada y comienza la de advertencias específicas de C++ en el bloque 0008. Se conserva literalmente `std::size len_;` en el ejemplo de Span, tal como aparece en el original; no se ha corregido ni compilado el ejemplo. La tabla de advertencias continúa en el siguiente fragmento.
+**Nota editorial (fuera de la traducción):** se conserva el encabezado `-fno-assume-sane-operators-new` tal como figura en el original; la descripción y las entradas de índice utilizan `-fno-assume-sane-operators-new-delete`. No se corrige silenciosamente la discrepancia. Las marcas de índice se conservan en comentarios Markdown; los ejemplos de código se mantienen en el idioma original. La tabla de opciones de compilación queda cerrada y comienza la de advertencias específicas de C++ en el bloque 0008. Se conserva literalmente `std::size len_;` en el ejemplo de Span, tal como aparece en el original; no se ha corregido ni compilado el ejemplo. En el bloque 0009 se conserva el encabezado `-Wno-elaborated-enum-base` y la descripción afirmativa del original, sin reconciliarlos; también se conserva la ausencia de punto y coma en la última sentencia del ejemplo de `initializer_list`. La tabla de advertencias continúa en el siguiente fragmento.
 
-**Punto de continuación:** bloque `0009-03-05-invoke.texi`, líneas 4150–4394. Comienza con `@item -Wno-deprecated-enum-float-conversion`.
+**Punto de continuación:** bloque `0010-03-05-invoke.texi`, líneas 4395–4673. Comienza con `@item -Wregister`.
 
 [Anterior: 3.4](03-04-dialecto-c.md) · [Índice](README.md) · 3.6 pendiente.

@@ -14,7 +14,8 @@
 | 0006 | invoke.texi, 3443–3664, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.5](03-05-dialecto-cpp.md) | Traducido; revisión humana y cotejo HTML pendientes |
 | 0007 | invoke.texi, 3665–3889, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.5](03-05-dialecto-cpp.md) | Traducido; revisión humana y cotejo HTML pendientes |
 | 0008 | invoke.texi, 3890–4149, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.5](03-05-dialecto-cpp.md) | Traducido; revisión humana y cotejo HTML pendientes |
+| 0009 | invoke.texi, 4150–4394, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.5](03-05-dialecto-cpp.md) | Traducido; revisión humana y cotejo HTML pendientes |
 
-**Próximo:** [0009-03-05-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-05/0009-03-05-invoke.texi), líneas 4150–4394, desde la opción -Wno-deprecated-enum-float-conversion. Sus entradas de índice se conservan al final del bloque 0008.
+**Próximo:** [0010-03-05-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-05/0010-03-05-invoke.texi), líneas 4395–4673, desde la opción -Wregister. Sus entradas de índice se conservan al final del bloque 0009.
 
 No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La traducción se basa en el fragmento aportado por el usuario; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
