@@ -1899,4 +1899,4 @@ No advierte sobre las conversiones entre `NULL` y tipos que no son punteros. `-W
 
 **Punto de continuación:** sección 3.6, bloque `0014-03-06-invoke.texi`, líneas 5217–5426. Comienza con `@node Objective-C and Objective-C++ Dialect Options`.
 
-[Anterior: 3.4](03-04-dialecto-c.md) · [Índice](README.md) · 3.6 pendiente.
+[Anterior: 3.4](03-04-dialecto-c.md) · [Índice](README.md) · [Siguiente: 3.6 (parcial)](03-06-dialectos-objc.md)

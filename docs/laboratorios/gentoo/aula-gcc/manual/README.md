@@ -48,7 +48,7 @@
 | 3.3 — [Compilación de programas C++](03-03-compilar-cpp.md) | Texto completo de la sección; revisión pendiente |
 | 3.4 — [Dialecto C](03-04-dialecto-c.md) | Texto completo de la sección (bloques 0001–0003); revisión pendiente |
 | 3.5 — [Dialecto C++](03-05-dialecto-cpp.md) | Texto completo de la sección (bloques 0004–0013); revisión pendiente |
-| 3.6 — Dialectos Objective-C y Objective-C++ | Pendiente |
+| 3.6 — [Dialectos Objective-C y Objective-C++](03-06-dialectos-objc.md) | Parcial: bloque 0014; revisión pendiente |
 | 3.7 — OpenMP y OpenACC | Pendiente |
 | 3.8 — Formato de diagnósticos | Pendiente |
 | 3.9 — Solicitar o suprimir advertencias | Pendiente |
@@ -67,6 +67,6 @@
 | 3.22 — Cabeceras precompiladas | Pendiente |
 | 3.23 — Módulos de C++ | Pendiente |
 
-**Continuación de la cola Texinfo:** bloque `0014-03-06-invoke.texi`. Véase el [registro de entregas](registro-bloques.md).
+**Continuación de la cola Texinfo:** bloque `0015-03-06-invoke.texi`. Véase el [registro de entregas](registro-bloques.md).
 
 Los títulos pendientes no enlazan a archivos ficticios. El [índice original completo](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/) conserva el acceso a las subdivisiones de cada capítulo. Los ejercicios y las referencias a Kbuild/Portage se encuentran en la [adaptación experimental](../integracion-gentoo.md).
