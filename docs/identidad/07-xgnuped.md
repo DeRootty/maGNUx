@@ -262,6 +262,20 @@ Para el subconjunto técnicamente definido, véase la [especificación HostID](.
 
 La meta experimental es una única implementación de xGNUpeD que reconozca Gentoo, Slackware y Arch Linux y permita a un usuario autenticado invocar COMM temporalmente para conmutar de filosofía distributiva, preservando la identidad constitutiva y la continuidad de Adminland y Userland. No se requiere invocar ADMIN para la selección distributiva; las operaciones que afecten competencias ajenas necesitan autorización y ejecutores conformes. No se confunde seleccionar un entorno con sustituir todo el userland. Los [cuatro laboratorios](../laboratorios/README.md) preparan el contraste, y el [horizonte de identidad en transformación](../manifesto/05-horizonte-identidad-temporal.md) formula criterios y límites. No es una capacidad implementada.
 
+### Coexistencia de semiosis bajo contrato
+
+**Ampliación del autor (28-11-2026):** la propiedad conmutativa permite no solo seleccionar una filosofía distributiva, sino mantener varias operativas al mismo tiempo bajo una misma sesión, gracias a la configuración semiótica de RAM. SteamZ OS designa una posible adaptación orientada al gaming; DebianZ y GentooZ ilustran respectivamente continuidad de servicio e ingeniería. Son nombres conceptuales, no adaptaciones existentes ni adhesiones de sus comunidades o de Valve.
+
+| Semiosis | Actividad y prioridad contractual ilustrativa |
+|---|---|
+| DebianZ | Servicio estable y continuo, con recursos y tolerancias previamente comprometidos. |
+| GentooZ | Ingeniería, estudio de arquitectura y compilación, con demanda variable. |
+| SteamZ OS | Juego, gráficos y latencia, dentro del presupuesto material disponible. |
+
+Un usuario ordinario solicita mediante privilegios COMM la conmutación de perspectiva o la activación de una semiosis ya admitida y autorizada. Los otros dominios pueden continuar operando. xGNUpeD levanta los demonios de negociación y coordina los contratos; Dernel configura esos demonios y conserva ADMIN; ROOT arbitra y protege materialmente. Los recursos de compatibilidad corresponden a /LoaD/ y se mantienen las condiciones de compilación, despliegue, validación y autorización. La selección de perspectiva no equivale a una nueva concesión de privilegios ni a una recompilación del kernel.
+
+**Deriva asistida:** conmutación, concurrencia, composición de capacidades y preservación de actividades son manifestaciones candidatas de la misma propiedad conmutativa, no cuatro propiedades constitutivas nuevas. Componer no significa mezclar sin control bibliotecas, bases de paquetes o espacios de nombres. Un contrato incompatible se rechaza o aplaza; ningún perfil puede garantizar potencia que el hardware no ofrece. Véanse [RAM semiótica como condición](../arquitectura/03-estratos.md#configuración-semiótica-como-condición-de-coexistencia) y [Trilobytes](08-trilobytes.md#perspectiva-semiótica-de-la-sesión).
+
 ## Relación con systemd
 
 systemd resuelve problemas reales: orden de arranque, servicios, cgroups, sesiones, logs, dependencias, activación de unidades y estado del sistema.
