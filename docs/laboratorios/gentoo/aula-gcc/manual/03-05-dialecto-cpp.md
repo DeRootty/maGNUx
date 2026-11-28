@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial; bloques 0004–0005, dos de los diez de la sección 3.5; pendiente de revisión humana.  
-**Original:** [gcc/doc/invoke.texi, líneas 2990–3442](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L2990-L3442) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.  
+**Estado:** traducción parcial; bloques 0004–0006, tres de los diez de la sección 3.5; pendiente de revisión humana.  
+**Original:** [gcc/doc/invoke.texi, líneas 2990–3664](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L2990-L3664) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.  
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- @node C++ Dialect Options
@@ -365,10 +365,216 @@ Vuelca los datos brutos del árbol interno.
 
 <!-- @opindex fdump-lang-tinst -->
 
+#### tinst
+
+Vuelca la secuencia de instanciaciones de plantillas, con sangrado para mostrar la profundidad de recursión. La opción `lineno` añade la ubicación en el código fuente donde se desencadenó la instanciación, y la opción `details` vuelca también las sustituciones previas a la instanciación, como las realizadas durante la deducción de argumentos de plantilla.
+
+Las líneas del volcado `.tinst` comienzan con `I` para una instanciación, `S` para otra sustitución y `R[IS]` para el contexto reabierto de una instanciación diferida.
+
+<!-- @end table
+@opindex fno-elide-constructors
+@opindex felide-constructors
+-->
+
+### -fno-elide-constructors
+
+El estándar C++ permite que una implementación omita la creación de un objeto temporal que solo se utiliza para inicializar otro objeto del mismo tipo. Especificar esta opción desactiva esa optimización y obliga a G++ a llamar al constructor de copia en todos los casos. Esta opción también hace que G++ llame a las funciones miembro triviales que, de otro modo, se expandirían en línea.
+
+En C++17, el compilador está obligado a omitir estos objetos temporales, pero esta opción sigue afectando a las funciones miembro triviales.
+
+<!-- @opindex fno-enforce-eh-specs
+@opindex fenforce-eh-specs
+-->
+
+### -fno-enforce-eh-specs
+
+No genera código para comprobar en tiempo de ejecución el incumplimiento de las especificaciones de excepciones. Esta opción infringe el estándar C++, pero puede resultar útil para reducir el tamaño del código en compilaciones de producción, de forma muy similar a definir `NDEBUG`. Esto no autoriza al código del usuario a lanzar excepciones que incumplan las especificaciones de excepciones; el compilador sigue optimizando basándose en dichas especificaciones, de modo que lanzar una excepción inesperada da lugar a un comportamiento indefinido en tiempo de ejecución.
+
+<!-- @opindex fextern-tls-init
+@opindex fno-extern-tls-init
+-->
+
+### -fextern-tls-init
+### -fno-extern-tls-init
+
+Los estándares C++11 y OpenMP permiten que las variables `thread_local` y `threadprivate` tengan inicialización dinámica (en tiempo de ejecución). Para admitir esto, todo uso de una variable de este tipo pasa por una función envolvente que realiza cualquier inicialización necesaria. Cuando el uso y la definición de la variable se encuentran en la misma unidad de traducción, este coste adicional puede eliminarse mediante optimización, pero cuando el uso tiene lugar en una unidad de traducción diferente existe un coste adicional considerable, incluso si la variable no necesita realmente inicialización dinámica. Si el programador puede tener la certeza de que ningún uso de la variable en una unidad de traducción (TU) distinta de aquella que la define necesita desencadenar una inicialización dinámica (bien porque la variable se inicializa estáticamente, bien porque un uso de la variable en la TU que la define se ejecutará antes de cualquier uso en otra TU), puede evitar este coste adicional mediante la opción `-fno-extern-tls-init`.
+
+En los objetivos que admiten alias de símbolos, el valor predeterminado es `-fextern-tls-init`. En los objetivos que no admiten alias de símbolos, el valor predeterminado es `-fno-extern-tls-init`.
+
+<!-- @opindex ffold-simple-inlines
+@opindex fno-fold-simple-inlines
+-->
+
+### -ffold-simple-inlines
+### -fno-fold-simple-inlines
+
+Permite que el frontal de C++ simplifique (*fold*) las llamadas a `std::move`, `std::forward`, `std::addressof`, `std::to_underlying` y `std::as_const`. A diferencia de la expansión en línea, esto significa que no se generará información de depuración para dichas llamadas. Como rara vez resulta interesante depurar estas funciones, este indicador está habilitado de manera predeterminada a menos que esté activa la opción `-fno-inline`.
+
+<!-- @opindex fno-gnu-keywords
+@opindex fgnu-keywords
+-->
+
+### -fno-gnu-keywords
+
+No reconoce `typeof` como palabra clave, de modo que el código puede utilizar esta palabra como identificador. Puede utilizar en su lugar la palabra clave `__typeof__`. Esta opción está implícita en los dialectos estrictos de ISO C++: `-ansi`, `-std=c++98`, `-std=c++11`, etc.
+
+<!-- @opindex fno-immediate-escalation
+@opindex fimmediate-escalation
+-->
+
+### -fno-immediate-escalation
+
+No habilita la escalada de funciones inmediatas, mediante la cual ciertas funciones pueden promoverse a `consteval`, tal como se especifica en P2564R3. Por ejemplo:
+
+~~~cpp
+consteval int id(int i) { return i; }
+
+constexpr int f(auto t)
+{
+  return t + id(t); // id causes f<int> to be promoted to consteval
+}
+
+void g(int i)
+{
+  f (3);
+}
+~~~
+
+Este código compila en C++20: `f` es una función susceptible de escalada inmediata (debido a `auto` es una plantilla de función y está declarada `constexpr`) y `id(t)` es una expresión de escalada inmediata, por lo que `f` se promueve a `consteval`. En consecuencia, la llamada a `id(t)` se encuentra en un contexto inmediato, por lo que no tiene que producir una constante (ese es el mecanismo que permite la composición de funciones consteval). Sin embargo, con `-fno-immediate-escalation`, `f` no se promueve a `consteval` y, como la llamada a la función consteval `id(t)` no es una expresión constante, el compilador rechaza el código.
+
+Esta opción está activada de manera predeterminada; solo tiene efecto en el modo C++20 o posterior.
+
+<!-- @opindex fimplicit-constexpr
+@opindex fno-implicit-constexpr
+-->
+
+### -fimplicit-constexpr
+
+Hace que las funciones inline sean implícitamente constexpr, si satisfacen los requisitos de una función constexpr. Esta opción puede utilizarse en el modo C++14 o posterior. Esto puede dar lugar a que la inicialización pase de dinámica a estática, así como a otras optimizaciones.
+
+<!-- @opindex fno-implicit-templates
+@opindex fimplicit-templates
+-->
+
+### -fno-implicit-templates
+
+Nunca emite código para las plantillas no inline que se instancian implícitamente (es decir, mediante su uso); solo emite código para las instanciaciones explícitas. Si utiliza esta opción, debe procurar estructurar su código de modo que incluya todas las instanciaciones explícitas necesarias para evitar obtener símbolos indefinidos en tiempo de enlace. Véase «Template Instantiation» en el [manual original](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/) para más información.
+
+<!-- @xref{Template Instantiation}
+@opindex fno-implicit-inline-templates
+@opindex fimplicit-inline-templates
+-->
+
+### -fno-implicit-inline-templates
+
+Tampoco emite código para las instanciaciones implícitas de plantillas inline. El comportamiento predeterminado es tratar las funciones inline de manera diferente, de modo que las compilaciones con y sin optimización necesiten el mismo conjunto de instanciaciones explícitas.
+
+<!-- @opindex fno-implement-inlines
+@opindex fimplement-inlines
+-->
+
+### -fno-implement-inlines
+
+Para ahorrar espacio, no emite copias fuera de línea de las funciones inline controladas por `#pragma implementation`. Esto provoca errores del enlazador si estas funciones no se expanden en línea en todos los lugares donde se las llama.
+
+<!-- @opindex fmodules
+@opindex fno-modules
+-->
+
+### -fmodules
+### -fno-modules
+
+Habilita la compatibilidad con los módulos de C++20 (véase «C++ Modules» en el [manual original](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/C_002b_002b-Modules.html)). Por lo general no es necesario indicar `-fno-modules`, puesto que ese es el comportamiento predeterminado. Aunque se trata de una característica de C++20, actualmente no se habilita implícitamente al seleccionar esa versión del estándar.
+
+<!-- @pxref{C++ Modules}
+@opindex fmodule-header
+-->
+
+### -fmodule-header
+### -fmodule-header=user
+### -fmodule-header=system
+
+Compila un archivo de cabecera para crear una unidad de cabecera importable.
+
+<!-- @opindex fmodule-implicit-inline
+@opindex fno-module-implicit-inline
+-->
+
+### -fmodule-implicit-inline
+
+Las funciones miembro definidas dentro de las definiciones de sus clases no son implícitamente inline en el código modular. Esto difiere del comportamiento tradicional de C++, por buenas razones. Sin embargo, puede ocasionar dificultades al portar código. Esta opción hace que dichas definiciones de funciones sean implícitamente inline. No obstante, genera una incompatibilidad de ABI, por lo que debe utilizarla en todas partes o en ninguna. (Dichas definiciones fuera de un módulo con nombre siguen siendo implícitamente inline, en cualquier caso).
+
+<!-- @opindex fno-module-lazy
+@opindex fmodule-lazy
+-->
+
+### -fno-module-lazy
+
+Desactiva la importación diferida de módulos y la creación diferida del mapeador de módulos.
+
+<!-- @vindex CXX_MODULE_MAPPER @r{environment variable}
+@opindex fmodule-mapper
+-->
+
+### -fmodule-mapper
+
+Formas admitidas:
+
+- `-fmodule-mapper=[hostname]:port[?ident]`
+- `-fmodule-mapper=|program[?ident] args...`
+- `-fmodule-mapper==socket[?ident]`
+- `-fmodule-mapper=<>[inout][?ident]`
+- `-fmodule-mapper=<in>out[?ident]`
+- `-fmodule-mapper=file[?ident]`
+
+Un oráculo al que consultar las correspondencias entre nombres de módulos y nombres de archivo. Si no se especifica, se utiliza la variable de entorno `CXX_MODULE_MAPPER` y, si esta no está definida, se proporciona un mecanismo predeterminado dentro del propio proceso.
+
+<!-- @opindex fmodule-only -->
+
+### -fmodule-only
+
+Emite únicamente la interfaz de módulo compilada (*Compiled Module Interface*), impidiendo la generación de cualquier archivo objeto.
+
+<!-- @opindex fms-extensions
+@opindex fno-ms-extensions
+-->
+
+### -fms-extensions
+
+Desactiva las advertencias de Wpedantic relativas a construcciones utilizadas en MFC, como el tipo int implícito y la obtención de un puntero a una función miembro mediante sintaxis no estándar.
+
+<!-- @opindex fnew-inheriting-ctors
+@opindex fno-new-inheriting-ctors
+-->
+
+### -fnew-inheriting-ctors
+
+Habilita el ajuste P0136 a la semántica de la herencia de constructores de C++11. Forma parte de C++17, pero también se considera un informe de defecto (*Defect Report*) relativo a C++11 y C++14. Este indicador está habilitado de manera predeterminada a menos que se especifique `-fabi-version=10` o un valor inferior.
+
+<!-- @opindex fnew-ttp-matching
+@opindex fno-new-ttp-matching
+-->
+
+### -fnew-ttp-matching
+
+Habilita la resolución P0522 de la cuestión 150 del núcleo del lenguaje (*Core issue 150*), relativa a los parámetros de plantilla que son a su vez plantillas y a los argumentos predeterminados: esto permite utilizar una plantilla con argumentos de plantilla predeterminados como argumento para un parámetro de plantilla de tipo plantilla con menos parámetros de plantilla. Este indicador está habilitado de manera predeterminada para `-std=c++17`.
+
+<!-- @opindex fno-nonansi-builtins
+@opindex fnonansi-builtins
+-->
+
+### -fno-nonansi-builtins
+
+Desactiva las declaraciones incorporadas de funciones que no exige ANSI/ISO C. Entre ellas se incluyen `ffs`, `alloca`, `_exit`, `index`, `bzero`, `conjf` y otras funciones relacionadas.
+
+<!-- @opindex fnothrow-opt
+@opindex fno-nothrow-opt
+-->
+
 ---
 
-**Nota editorial (fuera de la traducción):** se conserva el encabezado `-fno-assume-sane-operators-new` tal como figura en el original; la descripción y las entradas de índice utilizan `-fno-assume-sane-operators-new-delete`. No se corrige silenciosamente la discrepancia. Las marcas de índice se conservan en comentarios Markdown; los ejemplos de código se mantienen en el idioma original. La tabla exterior de opciones y la tabla interior de valores de `-fdump-lang-` continúan en el siguiente fragmento.
+**Nota editorial (fuera de la traducción):** se conserva el encabezado `-fno-assume-sane-operators-new` tal como figura en el original; la descripción y las entradas de índice utilizan `-fno-assume-sane-operators-new-delete`. No se corrige silenciosamente la discrepancia. Las marcas de índice se conservan en comentarios Markdown; los ejemplos de código se mantienen en el idioma original. La tabla interior de valores de `-fdump-lang-` queda cerrada en el bloque 0006; la tabla exterior de opciones continúa en el siguiente fragmento.
 
-**Punto de continuación:** bloque `0006-03-05-invoke.texi`, líneas 3443–3664. Comienza con `@item tinst`, dentro de los valores de `-fdump-lang-`.
+**Punto de continuación:** bloque `0007-03-05-invoke.texi`, líneas 3665–3889. Comienza con `@item -fnothrow-opt`.
 
 [Anterior: 3.4](03-04-dialecto-c.md) · [Índice](README.md) · 3.6 pendiente.
