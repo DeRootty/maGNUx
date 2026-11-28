@@ -278,6 +278,16 @@ Por eso la comparación con systemd es razonable, pero xGNUpeD es más que un ge
 
 ---
 
+## RAM semiótica y demonios de negociación
+
+**Precisión constitutiva del autor (28-11-2026):** xGNUpeD utiliza la RAM semiótica para constituir el ámbito funcional sobre los recursos materiales de ROOT. Es xGNUpeD quien levanta los demonios encargados de negociar contratos; su configuración corresponde al ámbito de Dernel/ADMIN. La finalidad es desacoplar la evolución de estas capacidades de la evolución del código del kernel.
+
+El kernel proporciona, arbitra y protege los recursos; COMM constituye y media las relaciones semióticas; ADMIN configura los demonios y gobierna la utilización administrativa dentro de los límites concedidos. No se confunde el levantamiento de los demonios de negociación con la gestión administrativa de todos los servicios. Tampoco se confunde la negociación de un contrato con la autoridad para otorgar permisos que pertenecen a otro estrato.
+
+El [direccionamiento semiótico de RAM](../arquitectura/03-estratos.md#direccionamiento-semiótico-de-ram) no prescribe una partición física de memoria ni reemplaza las garantías materiales de ROOT. Quedan por especificar las interfaces, el contrato de arranque previo a ADMIN, el ciclo de vida, la configuración, la revocación y el tratamiento de fallos. Véase [economía de ingeniería y RAM semiótica](../notas/kernel-fundamento-magnux.md#economía-de-ingeniería-y-ram-semiótica).
+
+---
+
 ## Relación con Dernel
 
 El Dernel necesita saber sobre qué host concede licencia operativa.
