@@ -18,7 +18,8 @@
 | 0010 | invoke.texi, 4395–4673, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.5](03-05-dialecto-cpp.md) | Traducido; revisión humana y cotejo HTML pendientes |
 | 0011 | invoke.texi, 4674–4914, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.5](03-05-dialecto-cpp.md) | Traducido; revisión humana y cotejo HTML pendientes |
 | 0012 | invoke.texi, 4915–5179, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.5](03-05-dialecto-cpp.md) | Traducido; revisión humana y cotejo HTML pendientes |
+| 0013 | invoke.texi, 5180–5216, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.5](03-05-dialecto-cpp.md) | Traducido; sección completa según la cola; revisión humana y cotejo HTML pendientes |
 
-**Próximo:** [0013-03-05-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-05/0013-03-05-invoke.texi), líneas 5180–5216, desde la opción -Wsuggest-final-types. Sus entradas de índice se conservan al final del bloque 0012.
+**Próximo:** [0014-03-06-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-06/0014-03-06-invoke.texi), líneas 5217–5426, desde el nodo Objective-C and Objective-C++ Dialect Options. La sección 3.5 queda cerrada según los rangos de la cola.
 
 No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La traducción se basa en el fragmento aportado por el usuario; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.

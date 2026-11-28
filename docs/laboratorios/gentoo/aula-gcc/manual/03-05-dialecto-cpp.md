@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial; bloques 0004–0012, nueve de los diez de la sección 3.5; pendiente de revisión humana.  
-**Original:** [gcc/doc/invoke.texi, líneas 2990–5179](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L2990-L5179) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.  
+**Estado:** texto completo de la sección según los diez bloques 0004–0013; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.  
+**Original:** [gcc/doc/invoke.texi, líneas 2990–5216](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L2990-L5216) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.  
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- @node C++ Dialect Options
@@ -1863,10 +1863,40 @@ o viceversa. Se habilita mediante `-Wextra` junto con `-fsized-deallocation`.
 @opindex Wsuggest-final-types
 -->
 
+### -Wsuggest-final-types
+
+Advierte sobre los tipos con métodos virtuales cuya calidad de código mejoraría si el tipo se declarase con el especificador `final` de C++11 o, si fuera posible, en un espacio de nombres anónimo. Esto permite a GCC desvirtualizar de manera más agresiva las llamadas polimórficas. Esta advertencia es más eficaz con la optimización en tiempo de enlace, donde la información sobre el grafo de la jerarquía de clases es más completa.
+
+<!-- @opindex Wno-suggest-final-methods
+@opindex Wsuggest-final-methods
+-->
+
+### -Wsuggest-final-methods
+
+Advierte sobre los métodos virtuales cuya calidad de código mejoraría si el método se declarase con el especificador `final` de C++11 o, si fuera posible, si su tipo se declarase en un espacio de nombres anónimo o con el especificador `final`. Esta advertencia es más eficaz con la optimización en tiempo de enlace, donde la información sobre el grafo de la jerarquía de clases es más completa. Se recomienda considerar primero las sugerencias de `-Wsuggest-final-types` y después volver a compilar con las nuevas anotaciones.
+
+<!-- @opindex Wsuggest-override
+@opindex Wno-suggest-override
+-->
+
+### -Wsuggest-override
+
+Advierte sobre las funciones virtuales que redefinen otras funciones virtuales y no están marcadas con la palabra clave `override`.
+
+<!-- @opindex Wconversion-null
+@opindex Wno-conversion-null
+-->
+
+### -Wno-conversion-null (solo C++ y Objective-C++)
+
+No advierte sobre las conversiones entre `NULL` y tipos que no son punteros. `-Wconversion-null` está habilitada de manera predeterminada.
+
+<!-- @end table -->
+
 ---
 
-**Nota editorial (fuera de la traducción):** se conserva el encabezado `-fno-assume-sane-operators-new` tal como figura en el original; la descripción y las entradas de índice utilizan `-fno-assume-sane-operators-new-delete`. No se corrige silenciosamente la discrepancia. Las marcas de índice se conservan en comentarios Markdown; los ejemplos de código se mantienen en el idioma original. La tabla de opciones de compilación queda cerrada y comienza la de advertencias específicas de C++ en el bloque 0008. Se conserva literalmente `std::size len_;` en el ejemplo de Span, tal como aparece en el original; no se ha corregido ni compilado el ejemplo. En el bloque 0009 se conserva el encabezado `-Wno-elaborated-enum-base` y la descripción afirmativa del original, sin reconciliarlos; también se conserva la ausencia de punto y coma en la última sentencia del ejemplo de `initializer_list`. En el bloque 0010 se conservan los encabezados negativos `-Wno-pessimizing-move` y `-Wno-redundant-move` y las descripciones afirmativas del original; no se reconcilian ni se modifica su sentido. En el bloque 0011 se conservan la ausencia de punto y coma tras la definición de D, la grafía `Wno-error=` sin guion inicial y la referencia a la herencia múltiple en la descripción de `-Wvirtual-inheritance`, tal como aparecen en el original. En el bloque 0012 se conservan los encabezados negativos `-Wno-external-tu-local`, `-Wno-vexing-parse`, `-Wno-placement-new` y `-Wno-defaulted-function-deleted` con sus descripciones afirmativas, tal como figuran en el original; no se han reconciliado. La tabla de advertencias continúa en el siguiente fragmento.
+**Nota editorial (fuera de la traducción):** se conserva el encabezado `-fno-assume-sane-operators-new` tal como figura en el original; la descripción y las entradas de índice utilizan `-fno-assume-sane-operators-new-delete`. No se corrige silenciosamente la discrepancia. Las marcas de índice se conservan en comentarios Markdown; los ejemplos de código se mantienen en el idioma original. La tabla de opciones de compilación queda cerrada y comienza la de advertencias específicas de C++ en el bloque 0008. Se conserva literalmente `std::size len_;` en el ejemplo de Span, tal como aparece en el original; no se ha corregido ni compilado el ejemplo. En el bloque 0009 se conserva el encabezado `-Wno-elaborated-enum-base` y la descripción afirmativa del original, sin reconciliarlos; también se conserva la ausencia de punto y coma en la última sentencia del ejemplo de `initializer_list`. En el bloque 0010 se conservan los encabezados negativos `-Wno-pessimizing-move` y `-Wno-redundant-move` y las descripciones afirmativas del original; no se reconcilian ni se modifica su sentido. En el bloque 0011 se conservan la ausencia de punto y coma tras la definición de D, la grafía `Wno-error=` sin guion inicial y la referencia a la herencia múltiple en la descripción de `-Wvirtual-inheritance`, tal como aparecen en el original. En el bloque 0012 se conservan los encabezados negativos `-Wno-external-tu-local`, `-Wno-vexing-parse`, `-Wno-placement-new` y `-Wno-defaulted-function-deleted` con sus descripciones afirmativas, tal como figuran en el original; no se han reconciliado. La tabla de advertencias se cierra con el bloque 0013. Los diez intervalos de la cola cubren consecutivamente las líneas 2990–5216; la cobertura de intervalos no sustituye la revisión de fidelidad de la traducción.
 
-**Punto de continuación:** bloque `0013-03-05-invoke.texi`, líneas 5180–5216. Comienza con `@item -Wsuggest-final-types`.
+**Punto de continuación:** sección 3.6, bloque `0014-03-06-invoke.texi`, líneas 5217–5426. Comienza con `@node Objective-C and Objective-C++ Dialect Options`.
 
 [Anterior: 3.4](03-04-dialecto-c.md) · [Índice](README.md) · 3.6 pendiente.
