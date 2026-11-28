@@ -24,7 +24,9 @@
 | 0016 | invoke.texi, 5489–5612, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.7](03-07-openmp-openacc.md) | Traducido; sección completa según la cola; revisión humana y cotejo HTML pendientes |
 | 0017 | invoke.texi, 5613–5855, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.8](03-08-formato-diagnosticos.md) | Traducido; revisión humana y cotejo HTML pendientes |
 | 0018 | invoke.texi, 5856–6105, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.8](03-08-formato-diagnosticos.md) | Traducido; revisión humana y cotejo HTML pendientes |
+| 0019 | invoke.texi, 6106–6335, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.8](03-08-formato-diagnosticos.md) | Traducido; revisión humana y cotejo HTML pendientes |
+| 0020 | invoke.texi, 6336–6565, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.8](03-08-formato-diagnosticos.md) | Traducido; sección completa según la cola; revisión humana y cotejo HTML pendientes |
 
-**Próximo:** [0019-03-08-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-08/0019-03-08-invoke.texi), líneas 6106–6335, desde -fdiagnostics-path-format. Su entrada de índice se conserva al final del bloque 0018.
+**Próximo:** [0021-03-09-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-09/0021-03-09-invoke.texi), líneas 6566–6791, desde el nodo Warning Options. La sección 3.8 queda cerrada según los rangos de la cola.
 
 No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La traducción se basa en el fragmento aportado por el usuario; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.

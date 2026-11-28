@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial; bloques 0017–0018, dos de los cuatro de la sección 3.8; pendiente de revisión humana.  
-**Original:** [gcc/doc/invoke.texi, líneas 5613–6105](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L5613-L6105) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.  
+**Estado:** texto completo de la sección según los cuatro bloques 0017–0020; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.  
+**Original:** [gcc/doc/invoke.texi, líneas 5613–6565](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L5613-L6565) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.  
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- @node Diagnostic Message Formatting Options
@@ -482,10 +482,426 @@ Este indicador también afecta a la salida del indicador `-fdiagnostics-show-tem
 
 <!-- @opindex fdiagnostics-path-format -->
 
+### -fdiagnostics-path-format=KIND
+
+Especifica cómo imprimir las rutas de eventos de flujo de control en los diagnósticos que tienen una ruta de este tipo asociada.
+
+*KIND* es `none`, `separate-events` o `inline-events`, que es el valor predeterminado.
+
+`none` significa que no se imprimen las rutas de diagnóstico.
+
+`separate-events` significa que se imprime un diagnóstico «note» separado por cada evento del diagnóstico. Por ejemplo:
+
+~~~text
+test.c:29:5: error: passing NULL as argument 1 to 'PyList_Append' which requires a non-NULL parameter
+test.c:25:10: note: (1) when 'PyList_New' fails, returning NULL
+test.c:27:3: note: (2) when 'i < count'
+test.c:29:5: note: (3) when calling 'PyList_Append', passing NULL from (1) as argument 1
+~~~
+
+`inline-events` significa que se imprimen los eventos «en línea» dentro del código fuente.
+Esta vista intenta consolidar los eventos en secuencias de eventos suficientemente próximos, imprimiéndolos como intervalos etiquetados dentro del código fuente.
+
+Por ejemplo, los mismos eventos anteriores podrían imprimirse así:
+
+~~~text
+  'test': events 1-3
+   25 |   list = PyList_New(0);
+      |          ^~~~~~~~~~~~~
+      |          |
+      |          (1) when 'PyList_New' fails, returning NULL
+   26 |
+   27 |   for (i = 0; i < count; i++) {
+      |   ~~~
+      |   |
+      |   (2) when 'i < count'
+   28 |     item = PyLong_FromLong(random());
+   29 |     PyList_Append(list, item);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~
+      |     |
+      |     (3) when calling 'PyList_Append', passing NULL from (1) as argument 1
+~~~
+
+El flujo de control interprocedimental se muestra agrupando los eventos por marco de pila (*stack frame*) y utilizando el sangrado para mostrar cómo se anidan, se apilan y se desapilan los marcos de pila.
+
+Por ejemplo:
+
+~~~text
+  'test': events 1-2
+    |
+    |  133 | {
+    |      | ^
+    |      | |
+    |      | (1) entering 'test'
+    |  134 |   boxed_int *obj = make_boxed_int (i);
+    |      |                    ~~~~~~~~~~~~~~~~~~
+    |      |                    |
+    |      |                    (2) calling 'make_boxed_int'
+    |
+    +--> 'make_boxed_int': events 3-4
+           |
+           |  120 | {
+           |      | ^
+           |      | |
+           |      | (3) entering 'make_boxed_int'
+           |  121 |   boxed_int *result = (boxed_int *)wrapped_malloc (sizeof (boxed_int));
+           |      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           |      |                                    |
+           |      |                                    (4) calling 'wrapped_malloc'
+           |
+           +--> 'wrapped_malloc': events 5-6
+                  |
+                  |    7 | {
+                  |      | ^
+                  |      | |
+                  |      | (5) entering 'wrapped_malloc'
+                  |    8 |   return malloc (size);
+                  |      |          ~~~~~~~~~~~~~
+                  |      |          |
+                  |      |          (6) calling 'malloc'
+                  |
+    <-------------+
+    |
+ 'test': event 7
+    |
+    |  138 |   free_boxed_int (obj);
+    |      |   ^~~~~~~~~~~~~~~~~~~~
+    |      |   |
+    |      |   (7) calling 'free_boxed_int'
+    |
+(etc)
+~~~
+
+<!-- @opindex fdiagnostics-show-path-depths
+@opindex fno-diagnostics-show-path-depths
+-->
+
+### -fdiagnostics-show-path-depths
+
+Esta opción proporciona información adicional al imprimir las rutas de flujo de control asociadas a un diagnóstico.
+
+Si se proporciona esta opción, se imprimirá la profundidad de pila de cada secuencia de eventos con `-fdiagnostics-path-format=inline-events`.
+Si se proporciona junto con `-fdiagnostics-path-format=separate-events`, se añadirán la profundidad de pila y la declaración de la función al imprimir cada evento.
+
+Está destinada a los desarrolladores de GCC y de plugins para depurar diagnósticos que informan sobre el flujo de control interprocedimental.
+
+<!-- @opindex fno-show-column
+@opindex fshow-column
+-->
+
+### -fno-show-column
+
+No imprime los números de columna en los diagnósticos. Esto puede ser necesario si los diagnósticos son examinados por un programa que no entiende los números de columna, como `dejagnu`.
+
+<!-- @opindex fdiagnostics-column-unit -->
+
+### -fdiagnostics-column-unit=UNIT
+
+Selecciona las unidades del número de columna. Esto afecta a los diagnósticos tradicionales (en ausencia de `-fno-show-column`).
+
+El valor predeterminado de *UNIT*, `display`, tiene en cuenta el número de columnas de visualización que ocupa cada carácter. Este número puede ser mayor que el número de bytes necesarios para codificar el carácter, en el caso de los tabuladores, o puede ser menor, en el caso de los caracteres multibyte.
+Por ejemplo, el carácter «GREEK SMALL LETTER PI (U+03C0)» ocupa una columna de visualización y su codificación UTF-8 requiere dos bytes; el carácter «SLIGHTLY SMILING FACE (U+1F642)» ocupa dos columnas de visualización y su codificación UTF-8 requiere cuatro bytes.
+
+Establecer *UNIT* a `byte` cambia el número de columna al recuento bruto de bytes en todos los casos, tal como se emitía tradicionalmente en GCC antes de la versión 11.1.0.
+
+<!-- @opindex fdiagnostics-column-origin -->
+
+### -fdiagnostics-column-origin=ORIGIN
+
+Selecciona el origen de los números de columna, es decir, el número de columna asignado a la primera columna. El valor predeterminado de 1 corresponde al comportamiento tradicional de GCC y a la guía de estilo de GNU. Algunas utilidades pueden funcionar mejor con un origen de 0; puede especificarse cualquier valor no negativo.
+
+<!-- @opindex fdiagnostics-escape-format -->
+
+### -fdiagnostics-escape-format=FORMAT
+
+Cuando GCC imprime las líneas de código fuente pertinentes para un diagnóstico, normalmente intenta imprimir directamente los bytes del código fuente. Sin embargo, algunos diagnósticos están relacionados con problemas de codificación en el archivo fuente, como UTF-8 mal formado o problemas con la normalización Unicode. Estos diagnósticos se marcan de modo que GCC represente mediante secuencias de escape los bytes que no son ASCII imprimibles al imprimir sus líneas de código fuente pertinentes.
+
+Esta opción controla cómo deben representarse mediante secuencias de escape dichos bytes.
+
+El valor predeterminado de *FORMAT*, `unicode`, muestra los caracteres Unicode que no son ASCII imprimibles con la forma `<U+XXXX>`, y los bytes que no corresponden a un carácter Unicode codificado válidamente en UTF-8 se muestran en hexadecimal con la forma `<XX>`.
+
+Por ejemplo, una línea de código fuente que contiene la cadena `before` seguida del carácter Unicode U+03C0 («GREEK SMALL LETTER PI», con la codificación UTF-8 0xCF 0x80), seguido del byte 0xBF (un byte de continuación UTF-8 aislado), seguido de la cadena `after`, se imprimirá para un diagnóstico de este tipo así:
+
+~~~text
+ before<U+03C0><BF>after
+~~~
+
+Establecer *FORMAT* a `bytes` mostrará todos los bytes que no sean ASCII imprimibles con la forma `<XX>`, mostrando así la codificación subyacente de los caracteres Unicode que no son ASCII. Para el ejemplo anterior, se imprimirá lo siguiente:
+
+~~~text
+ before<CF><80><BF>after
+~~~
+
+<!-- @opindex fdiagnostics-text-art-charset -->
+
+### -fdiagnostics-text-art-charset=CHARSET
+
+Algunos diagnósticos pueden contener diagramas de «arte textual»: visualizaciones creadas a partir de texto, destinadas a verse con una fuente monoespaciada.
+
+Esta opción selecciona los caracteres que deben utilizarse para imprimir tales diagramas, si se imprime alguno. *CHARSET* es `none`, `ascii`, `unicode` o `emoji`.
+
+El valor `none` suprime la impresión de tales diagramas.
+El valor `ascii` garantiza que tales diagramas sean ASCII puro («arte ASCII»). El valor `unicode` permite un uso conservador de caracteres Unicode de dibujo (como los caracteres de dibujo de recuadros). El valor `emoji` añade además la posibilidad de utilizar emoji en la salida (por ejemplo, emitir U+26A0 WARNING SIGN seguido de U+FE0F VARIATION SELECTOR-16 para seleccionar la variante emoji del carácter).
+
+El valor predeterminado es `emoji`, salvo cuando la variable de entorno `LANG` está establecida a `C`, en cuyo caso el valor predeterminado es `ascii`.
+
+<!-- @opindex fno-diagnostics-show-nesting
+@opindex fdiagnostics-show-nesting
+-->
+
+### -fno-diagnostics-show-nesting
+
+Algunos diagnósticos de GCC tienen una estructura interna en forma de árbol de subdiagnósticos anidados, como ocurre con los problemas al instanciar plantillas de C++.
+
+De manera predeterminada, GCC utiliza sangrado y viñetas en su salida de texto para mostrar la estructura de anidamiento de estos diagnósticos, traslada la información de ubicación a líneas separadas para que la estructura sea más clara y elimina la información redundante repetida.
+
+Seleccionar `-fno-diagnostics-show-nesting` suprime este sangrado, reformateo y elisión, restaurando una apariencia anterior de los diagnósticos.
+
+<!-- @opindex fno-diagnostics-show-nesting-locations
+@opindex fdiagnostics-show-nesting-locations
+-->
+
+### -fno-diagnostics-show-nesting-locations
+
+Cuando `fdiagnostics-show-nesting` está habilitada, los nombres de archivo y los números de línea y columna se muestran en líneas separadas de los mensajes. Esta información de ubicación puede desactivarse por completo con `-fno-diagnostics-show-nesting-locations`.
+Esta opción existe para uso de los desarrolladores de GCC al escribir casos de prueba de DejaGnu.
+
+<!-- @opindex fdiagnostics-show-nesting-levels
+@opindex fno-diagnostics-show-nesting-levels
+-->
+
+### -fdiagnostics-show-nesting-levels
+
+Cuando `fdiagnostics-show-nesting` está habilitada, utilice `fdiagnostics-show-nesting-levels` para mostrar también números que indiquen la profundidad del anidamiento.
+Esta opción existe para uso de los desarrolladores de GCC al depurar diagnósticos anidados, pero puede ser útil para los autores de plugins.
+
+<!-- @opindex fdiagnostics-format
+@opindex fdiagnostics-format=text
+@opindex fdiagnostics-format=sarif-stderr
+@opindex fdiagnostics-format=sarif-file
+-->
+
+<!-- Fin del bloque 0019. -->
+
+### -fdiagnostics-format=FORMAT
+
+Selecciona un formato diferente para imprimir los diagnósticos.
+*FORMAT* es `text`, `sarif-stderr` o `sarif-file`.
+
+El uso de esta opción sustituye cualquier «destino de salida» (*output sink*) adicional añadido mediante `-fdiagnostics-add-output=`, o el establecido mediante `-fdiagnostics-set-output=`.
+
+El valor predeterminado es `text`.
+
+<!-- @cindex diagnostic output formats, sarif-stderr
+@cindex diagnostic output formats, sarif-file
+-->
+
+Los formatos `sarif-stderr` y `sarif-file` emiten ambos los diagnósticos en el formato SARIF versión 2.1.0, bien a stderr, bien a un archivo denominado `source.sarif`, respectivamente.
+
+<!-- @opindex fdiagnostics-add-output -->
+
+### -fdiagnostics-add-output=DIAGNOSTICS-OUTPUT-SPEC
+
+Añade un «destino de salida» adicional para emitir diagnósticos.
+
+*DIAGNOSTICS-OUTPUT-SPEC* debe especificar un esquema, seguido opcionalmente de `:` y uno o más pares *KEY*=*VALUE*, de esta forma:
+
+~~~text
+SCHEME
+SCHEME:KEY=VALUE
+SCHEME:KEY=VALUE,KEY2=VALUE2
+~~~
+
+etc.
+
+Los esquemas, las claves o los valores con un nombre prefijado por «experimental» pueden cambiar o eliminarse sin previo aviso. Las claves pueden ser específicas de un esquema o estar relacionadas con GCC en su conjunto.
+
+*SCHEME* puede ser
+
+<!-- @table @gcctabopt
+@opindex fdiagnostics-add-output=text
+-->
+
+#### text
+
+Emite los diagnósticos a stderr utilizando el formato de salida de texto clásico de GCC.
+
+Las claves admitidas para el esquema `text` son:
+
+<!-- @table @gcctabopt -->
+
+##### color=[yes|no]
+
+Anula los ajustes de coloración de `-fdiagnostics-color` para esta salida de texto.
+
+##### show-nesting=[yes|no]
+
+Habilita un modo que enfatiza las relaciones jerárquicas dentro de los mensajes de diagnóstico, de acuerdo con `-fdiagnostics-show-nesting`.
+El valor predeterminado es `yes`.
+
+##### show-nesting-locations=[yes|no]
+
+Si `show-nesting=yes`, las ubicaciones se muestran de manera predeterminada; establezca esta clave a `no` para desactivar la impresión de tales ubicaciones.
+Esto existe para uso de los desarrolladores de GCC al escribir casos de prueba de DejaGnu.
+
+##### show-nesting-levels=[yes|no]
+
+Esta es una opción de depuración para utilizar con `show-nesting=yes`.
+Establezca esta clave a `yes` para imprimir niveles de anidamiento explícitos en la salida.
+Esto existe para uso de los desarrolladores de GCC.
+
+<!-- @end table
+@cindex SARIF file output sink
+@opindex fdiagnostics-add-output=sarif
+-->
+
+#### sarif
+
+Emite los diagnósticos a un archivo en formato SARIF.
+
+Las claves admitidas para el esquema `sarif` son:
+
+<!-- @table @gcctabopt -->
+
+##### file=FILENAME
+
+Especifica el nombre del archivo en el que se escribirá la salida SARIF, posiblemente precedido de una ruta absoluta o relativa. Si no se especifica, el valor predeterminado es `source.sarif`.
+
+##### serialization=[json]
+
+Especifica el formato de serialización que se utilizará al escribir SARIF.
+Actualmente solo puede ser `json`, pero está presente como punto de extensión para experimentar con otras serializaciones.
+
+##### version=[2.1|2.2-prerelease]
+
+Especifica la versión de SARIF que se utilizará para la salida. Si no se especifica, el valor predeterminado es 2.1. `2.2-prerelease` utiliza un borrador no oficial de la futura especificación SARIF 2.2 y solo debe utilizarse para experimentación en esta versión.
+
+<!-- @end table -->
+
+También existe esta clave destinada a los desarrolladores de GCC, en lugar de a los usuarios finales, y sujeta a cambios o eliminación sin previo aviso:
+
+<!-- @table @gcctabopt -->
+
+##### state-graphs=[yes|no]
+
+Esta es una característica de depuración y su valor predeterminado es `no`.
+Si `state-graphs=yes`, se intenta capturar información detallada de estado de `-fanalyzer` en el SARIF generado.
+
+<!-- @end table
+@opindex fdiagnostics-add-output=experimental-html
+-->
+
+#### experimental-html
+
+Emite los diagnósticos a un archivo en formato HTML. Este esquema es experimental y podría desaparecer en futuras versiones de GCC. Las claves y los detalles de la salida también están sujetos a cambios.
+
+Las claves admitidas para el esquema `experimental-html` son:
+
+<!-- @table @gcctabopt -->
+
+##### css=[yes|no]
+
+Añade un elemento `<style>` incrustado al HTML generado. El valor predeterminado es yes.
+
+##### file=FILENAME
+
+Especifica el nombre del archivo en el que se escribirá la salida HTML, posiblemente precedido de una ruta absoluta o relativa. Si no se especifica, el valor predeterminado es `source.html`.
+
+##### javascript=[yes|no]
+
+Añade un elemento `<script>` incrustado al HTML generado que proporciona una interfaz de usuario básica para ver los resultados. El valor predeterminado es yes.
+
+<!-- @end table -->
+
+También existen estas claves destinadas a los desarrolladores de GCC, en lugar de a los usuarios finales, y sujetas a cambios o eliminación sin previo aviso:
+
+<!-- @table @gcctabopt -->
+
+##### show-state-diagrams=[yes|no]
+
+Esta es una característica de depuración y su valor predeterminado es `no`.
+Si `show-state-diagrams=yes`, se intenta utilizar `dot` para generar diagramas SVG en el HTML generado, visualizando el estado en cada evento de una ruta de diagnóstico.
+Estos diagramas son visibles al pulsar «j» y «k» para avanzar y retroceder paso a paso por los eventos. Habilitar esta opción ralentizará la generación del HTML.
+
+##### show-graph-dot-src=[yes|no]
+
+Esta es una característica de depuración y su valor predeterminado es `no`.
+Si `show-graph-dot-src=yes` y además `show-state-diagrams=yes`, los diagramas de estado generados mostrarán también el código fuente .dot suministrado a GraphViz que se utilizó para el diagrama.
+
+##### show-graph-sarif=[yes|no]
+
+Esta es una característica de depuración y su valor predeterminado es `no`.
+Si `show-graph-sarif=yes` y además `show-state-diagrams=yes`, los diagramas de estado generados mostrarán también una representación SARIF del estado.
+
+<!-- @end table
+@end table
+-->
+
+Además de las claves específicas de los esquemas, la siguiente clave relacionada con GCC puede utilizarse en destinos de salida de cualquier esquema:
+
+<!-- @table @gcctabopt -->
+
+#### cfgs=[yes|no]
+
+Si `cfgs=yes` para un destino de salida, GCC intentará enviar a ese destino información sobre los grafos de flujo de control de las funciones que está compilando.
+Los destinos de texto ignoran la información. Los destinos SARIF añadirán los grafos dentro de `theRun.graphs`. Los destinos HTML generarán SVG que muestran los grafos.
+La forma precisa de la información está sujeta a cambios sin previo aviso.
+
+<!-- @end table -->
+
+Por ejemplo,
+
+~~~text
+-fdiagnostics-add-output=sarif:version=2.1,file=foo.2.1.sarif
+-fdiagnostics-add-output=sarif:version=2.2-prerelease,file=foo.2.2.sarif
+~~~
+
+añadiría un par de salidas, cada una de las cuales escribiría en un archivo diferente, utilizando las versiones 2.1 y 2.2 del estándar SARIF, respectivamente.
+
+En EBNF:
+
+~~~ebnf
+
+diagnostics-output-specifier = diagnostics-output-name
+                                   | diagnostics-output-name, ":", key-value-pairs;
+
+diagnostics-output-name = "text" | "sarif" | "experimental-html";
+
+key-value-pairs = key-value-pair
+                      | key-value-pair "," key-value-pairs;
+
+key-value-pair = key "=" value;
+
+key = ? string without a '=' ? ;
+value = ? string without a ',' ? ;
+
+~~~
+
+<!-- @opindex fdiagnostics-set-output -->
+
+### -fdiagnostics-set-output=DIAGNOSTICS-OUTPUT-SPEC
+
+Funciona de manera similar a `-fdiagnostics-add-output=`, excepto que, en lugar de añadir un «destino de salida» adicional para los diagnósticos, sustituye todos los destinos de salida existentes, como los procedentes de `-fdiagnostics-format=`, `-fdiagnostics-add-output=` o de una llamada anterior a `-fdiagnostics-set-output=`.
+
+<!-- @opindex fno-diagnostics-json-formatting
+@opindex fdiagnostics-json-formatting
+-->
+
+### -fno-diagnostics-json-formatting
+
+De manera predeterminada, cuando se emite JSON para los diagnósticos (mediante `-fdiagnostics-format=sarif-stderr` o `-fdiagnostics-format=sarif-file`), GCC añade saltos de línea y sangrado para enfatizar visualmente la estructura jerárquica de JSON.
+
+Utilice `-fno-diagnostics-json-formatting` para suprimir estos espacios en blanco.
+Debe pasarse antes de la opción a la que ha de afectar.
+
+Esto está destinado a la compatibilidad con herramientas que no esperan que la salida contenga saltos de línea, como la emitida por versiones anteriores de GCC.
+
+<!-- @end table -->
+
 ---
 
-**Nota editorial (fuera de la traducción):** los bloques 0017–0018 se han unido sin duplicar la descripción de `-fdiagnostics-urls`. Se mantienen los ejemplos de diagnóstico en su idioma y formato originales. Se conserva literalmente la ausencia de dos puntos antes de `highlight-a` en el ejemplo del valor predeterminado de GCC_COLORS y la comilla final ausente en los ejemplos de tipos de plantilla. En el ejemplo diff se conservan los delimitadores literales `@@` del archivo fuente para representar el encabezado habitual de un diff unificado, en vez de decodificarlos como un único signo de arroba; el cotejo con el HTML oficial queda pendiente. Se han preservado las marcas de índice en comentarios Markdown; no se han reconstruido los índices generales ni ejecutado los ejemplos.
+**Nota editorial (fuera de la traducción):** los bloques 0017–0018 se han unido sin duplicar la descripción de `-fdiagnostics-urls`. Se mantienen los ejemplos de diagnóstico en su idioma y formato originales. Se conserva literalmente la ausencia de dos puntos antes de `highlight-a` en el ejemplo del valor predeterminado de GCC_COLORS y la comilla final ausente en los ejemplos de tipos de plantilla. En el ejemplo diff se conservan los delimitadores literales `@@` del archivo fuente para representar el encabezado habitual de un diff unificado, en vez de decodificarlos como un único signo de arroba; el cotejo con el HTML oficial queda pendiente. Se han preservado las marcas de índice en comentarios Markdown; no se han reconstruido los índices generales ni ejecutado los ejemplos. Se conservan las grafías sin guion inicial de las opciones `fdiagnostics-show-nesting` y `fdiagnostics-show-nesting-levels` en los pasajes correspondientes del bloque 0019. Se adopta «destino de salida» para *output sink*. Los cuatro bloques de la sección cubren consecutivamente las líneas 5613–6565; la cobertura de intervalos no sustituye la revisión de fidelidad de la traducción.
 
-**Punto de continuación:** bloque `0019-03-08-invoke.texi`, líneas 6106–6335. Comienza con `@item -fdiagnostics-path-format=@var{KIND}`.
+**Punto de continuación:** sección 3.9, bloque `0021-03-09-invoke.texi`, líneas 6566–6791. Comienza con `@node Warning Options`.
 
 [Anterior: 3.7](03-07-openmp-openacc.md) · [Índice](README.md) · 3.9 pendiente.
