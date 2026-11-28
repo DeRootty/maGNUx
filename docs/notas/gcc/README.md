@@ -53,6 +53,10 @@ decisión solicitada → decisión efectiva → intérprete y versión
 
 Una flag puede seleccionar/eliminar una unidad completa; cambiar macros o cabeceras; alterar semántica sin cambiar el texto preprocesado; alterar generación de código; cambiar únicamente los diagnósticos; modificar empaquetado o dependencias sin llegar al compilador; o no tener efecto en ese contexto. Los archivos .i/.ii son una frontera de observación útil, no el único testigo ni prueba de que todo cambio sea atribuible a la entrada. No se establece una gramática de sistemas ni una ontología definitiva a partir de estas notas.
 
+### GCC-N13 — Proyección preprocesada del kernel particular
+
+**D:** -E materializa el resultado del preprocesador por unidad; Kbuild selecciona unidades según la configuración y las reglas de construcción. **H:** formar un corpus indexado por revisión, configuración, unidad, argumentos efectivos y artefacto, sin confundir todos los .i con el kernel ni concatenarlos para recompilar. **P:** medir la cobertura de captura y contrastar objetos efectivamente incorporados; véanse [G-N11 en Gentoo](gentoo.md) y [la ampliación del autor sobre upstream y Zalbyte](../continuidad-upstream-zalbyte.md).
+
 ## Prioridad de experimentación
 
 Primero reproducir las fases y argumentos de una unidad pequeña; después comprobar el efecto del dialecto/entorno, seguir una decisión Kconfig, seguir una decisión del gestor de construcción, y por último contrastar diagnósticos estructurados con evidencias independientes. El [cuaderno Gentoo](gentoo.md) concreta las preguntas en ensayos. Los otros cuadernos se desarrollarán con sus propias fuentes cuando llegue su turno.

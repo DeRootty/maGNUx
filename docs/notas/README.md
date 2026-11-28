@@ -9,6 +9,7 @@ Este apartado conserva las observaciones que surgen al estudiar documentación t
 | Área | Entrada | Estado |
 |---|---|---|
 | GCC | [Notas comunes y cuadernos por laboratorio](gcc/README.md) | Primera revisión documental: 28-11-2026; abierta a nuevas incorporaciones. |
+| Horizonte contributivo | [Kernel particular, upstream y Zalbyte](continuidad-upstream-zalbyte.md) | Hipótesis del autor: 28-11-2026; en estudio. |
 
 ## Regla de incorporación
 

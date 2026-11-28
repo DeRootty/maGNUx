@@ -79,6 +79,12 @@ La opción add-output añade un destino a los existentes; format/set-output pued
 **H:** si una herramienta del build está escrita en otro lenguaje, estudiar su cadena por separado, distinguiendo herramienta host del binario objetivo; en ausencia de esa dependencia, conservar la lectura para investigaciones posteriores. No atribuir a los mecanismos de ObjC ni a los módulos de C++ un efecto en Linux que no se haya observado.
 **P:** inventario de lenguajes de las herramientas realmente utilizadas. No hay prueba C++/Objective-C ni offload en Gentoo en esta revisión.
 
+### G-N11 — Corpus de unidades preprocesadas del kernel particular (GCC-N13)
+
+**D:** la unidad .i conserva código C tras expandir macros e inclusiones y resolver directivas condicionales; no equivale al código máquina definitivo. Kbuild selecciona las unidades de construcción y conserva órdenes en archivos .cmd.
+**H:** extender G02, después de su verificación, desde una unidad seleccionada hacia un inventario de las unidades C realmente compiladas para una configuración. Registrar la arquitectura, revisión, configuración efectiva, compilador, argumentos reales, origen, destino, pertenencia a kernel integrado/módulo/host, .i, hash y estado. Puede estudiarse -save-temps=obj en un build externo controlado para retener intermediarios; comprobar que no altera la selección ni produce colisiones o resultados no comparables. Un objetivo explícito de Kbuild como kernel/seccomp.i permite inspección puntual pero no acredita selección ordinaria; no se presupone que se pueda generar todo el corpus en una sola invocación.
+**P:** definir denominador a partir de las unidades C objetivo observadas en una construcción completa; registrar unidades no capturadas y causas, distinguir otras lenguas, ensamblador y herramientas host. Conservar marcadores de línea; medir espacio de almacenamiento. Validar por muestreo que la reproducción de las órdenes preserva el resultado; la igualdad textual de .i no garantiza equivalencia binaria o funcional. No se ha ejecutado esta extensión. Véase [nota de continuidad upstream](../continuidad-upstream-zalbyte.md).
+
 ## 3. Matriz de decisiones y evidencias
 
 | Decisión o cambio | Evidencia mínima | Qué no permite concluir |
