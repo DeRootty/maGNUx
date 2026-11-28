@@ -65,6 +65,10 @@ Una flag puede seleccionar/eliminar una unidad completa; cambiar macros o cabece
 
 **H:** el kernel compatible con maGNUx deberá proporcionar las condiciones generales de interacción y control requeridas por Zalty; las particularidades de cada distribución corresponden a xGNUpeD y los recursos de /LoaD/. **P:** una vez fijados los requisitos, distinguir las capacidades que se obtienen por configuración de las que exigen extensiones o cambios de fuente; contrastar contra la referencia vanilla mediante la traza de GCC y Kbuild. No se deduce todavía que exista una modificación imprescindible concreta. Véase [nota ROOT/kernel](../kernel-fundamento-magnux.md).
 
+### GCC-N16 — Separar fundamento común y orientación distributiva
+
+**H (autor):** la configuración base global de Linux albergará distribuciones compatibles con maGNUx; las comunidades aportarán a xGNUpeD el factor de compatibilidad y las peculiaridades trasladables. GentooZ es una denominación hipotética, no una adaptación existente. **P:** comparar la configuración y las modificaciones de una distribución con la referencia vanilla y clasificar sus diferencias: capacidad general de ROOT, particularización delegable a COMM, administración correspondiente a ADMIN, dependencia de hardware o incompatibilidad pendiente. No toda opción CONFIG_* es una política trasladable; no se infiere que un kernel genérico pueda sustituir todos los mecanismos particulares. La prueba futura de conmutación mantendrá el kernel y su configuración efectivos constantes. Véase [fundamento general y rectificación del autor](../kernel-fundamento-magnux.md).
+
 ## Prioridad de experimentación
 
 Primero reproducir las fases y argumentos de una unidad pequeña; después comprobar el efecto del dialecto/entorno, seguir una decisión Kconfig, seguir una decisión del gestor de construcción, y por último contrastar diagnósticos estructurados con evidencias independientes. El [cuaderno Gentoo](gentoo.md) concreta las preguntas en ensayos. Los otros cuadernos se desarrollarán con sus propias fuentes cuando llegue su turno.

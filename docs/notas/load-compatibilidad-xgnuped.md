@@ -53,7 +53,7 @@ Una actualización de xGNUpeD y /LoaD/ debe considerarse una unidad coherente de
 
 Se distingue el lenguaje de implementación de xGNUpeD de la filosofía de compilación: el trabajo actual de GCC investiga el kernel C. Si xGNUpeD se implementa en Go, habrá que investigar la cadena Go efectivamente utilizada; no se presupone que GCC genere un .i de ese código. El paralelismo es la relación decisión de entrada → selección de componentes → construcción → artefactos → evidencia.
 
-El [fundamento general Linux](kernel-fundamento-magnux.md) es distinto del universo de compatibilidad de xGNUpeD. Ampliar este último no exige necesariamente recompilar Linux si los mecanismos generales ya cubren los nuevos requisitos. La materialización de las garantías que correspondan a ROOT deberá contrastarse con el kernel efectivo; el formato de /LoaD/ no se impone al kernel.
+El [fundamento general Linux](kernel-fundamento-magnux.md) es distinto del universo de compatibilidad de xGNUpeD. Por precisión posterior del autor, las comunidades deberán aportar sus compatibilidades sobre la base común: la meta es ampliar xGNUpeD y /LoaD/ sin alterar el kernel por cada distribución. GentooZ designa provisionalmente una posible adaptación de Gentoo a ese principio. Si una peculiaridad requiere una capacidad no disponible, no se presume compatible; se estudia su adaptación o una evolución general de ROOT. Las garantías que correspondan al kernel se contrastarán con el kernel efectivo; el formato de /LoaD/ no se le impone.
 
 ## 5. Preguntas de ensayo
 

@@ -10,6 +10,14 @@ El kernel Linux compilado para albergar maGNUx debe recoger las generalidades de
 
 La intención se distingue de una simple personalización de la distribución. El kernel constituye el fundamento material y operativo de los estratos superiores; xGNUpeD concreta la compatibilidad distributiva y COMM la ejerce bajo contrato. Dernel conserva la competencia ADMIN y habilita Userland. El kernel no debe incorporar la lista de distribuciones ni sus políticas de paquetes ni la política monetaria.
 
+### Rectificación del autor: fundamento común y aportación comunitaria
+
+El autor precisa que la configuración de base de Linux será común a las distribuciones compatibles con maGNUx. No es el kernel el que ha de perseguir las peculiaridades de cada comunidad: son las comunidades las que aportarán el factor de compatibilidad a una identidad común de xGNUpeD. GentooZ es el ejemplo hipotético de una adaptación de Gentoo a esa base, no un proyecto existente ni una adhesión de la comunidad Gentoo.
+
+La orientación distributiva que hoy se materialice mediante configuraciones o adaptaciones específicas del kernel deberá revisarse para desplazar a xGNUpeD, bajo COMM, aquellas decisiones y peculiaridades que puedan expresarse a través de los recursos y mecanismos generales de ROOT. Los recursos de compatibilidad se materializan en /LoaD/. No se traslada por ello a COMM toda la gestión de procesos, memoria, dispositivos, aislamiento o ejecución privilegiada; tampoco se le atribuyen competencias propias de Dernel/ADMIN. Se traslada la particularización distributiva, no necesariamente la implementación material de la capacidad.
+
+La base global es un contrato común de capacidades y una configuración de referencia para un entorno de hardware y arquitectura determinados; no se ha demostrado que un único binario o un único archivo .config sirva para todas las máquinas. Tampoco equivale a habilitar indiscriminadamente todas las opciones de Linux.
+
 ## 2. Contraste técnico
 
 Reconocer maGNUx significa poder representar y hacer respetar, cuando corresponda al kernel, estados, recursos, condiciones, relaciones y límites operativos definidos por requisitos verificables. No significa consciencia subjetiva ni una mera etiqueta de identificación.
@@ -34,7 +42,9 @@ No se declara todavía imprescindible un parche concreto, un símbolo CONFIG_MAG
 
 ## 4. Continuidad y conmutación
 
-La ampliación de las distribuciones admitidas por xGNUpeD requiere recompilarlo y adecuar /LoaD/, según la [precisión constitutiva anterior](load-compatibilidad-xgnuped.md). No implica recompilar necesariamente Linux si su versión actual ya proporciona las capacidades generales requeridas. Si una nueva compatibilidad exige una capacidad ausente del kernel, será necesario evaluar su configuración, extensión o modificación y sus condiciones de despliegue. Una transición COMM ordinaria no cambia por sí sola el código estático del kernel.
+La ampliación de las distribuciones admitidas por xGNUpeD requiere recompilarlo y adecuar /LoaD/, según la [precisión constitutiva anterior](load-compatibilidad-xgnuped.md). El objetivo corregido es hacerlo sin recompilar ni particularizar el kernel común por cada distribución. La comunidad deberá adaptar sus peculiaridades al contrato de base y acreditar la compatibilidad. Si una capacidad indispensable no puede materializarse sobre esa base, la integración queda pendiente o se rediseña; una ampliación de ROOT solo se estudiará como evolución general justificada del fundamento común, no como excepción automática a favor de esa distribución. Una transición COMM ordinaria no cambia por sí sola el código estático del kernel.
+
+Esta rectificación sustituye la interpretación anterior de que añadir Gentoo podría motivar sin más un cambio del kernel para atender sus necesidades especiales. Las capacidades irreduciblemente internas al kernel no pueden trasladarse literalmente a espacio de usuario; las decisiones de política y su orquestación sí pueden separarse de los mecanismos que las ejecutan. La suficiencia de esa separación es una hipótesis que Zalty deberá contrastar.
 
 ## 5. Método y horizonte upstream
 

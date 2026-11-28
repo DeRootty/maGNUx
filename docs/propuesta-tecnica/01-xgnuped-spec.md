@@ -102,7 +102,7 @@ Los indicadores del ejemplo TOML de esta especificación son declaraciones de es
 
 ## Horizonte de compatibilidad compilada
 
-El requisito mínimo de detección de contexto del prototipo no agota la propiedad conmutativa de xGNUpeD. Según la [precisión constitutiva sobre /LoaD/](../notas/load-compatibilidad-xgnuped.md), una compilación futura declarará el conjunto distributivo admitido y su correspondencia con los recursos de compatibilidad desplegados. Ampliar el conjunto exige una nueva compilación y la actualización coherente de esos recursos. Las estructuras HostID que siguen no implementan todavía dicho requisito; se mantiene abierta la representación técnica y la validación.
+El requisito mínimo de detección de contexto del prototipo no agota la propiedad conmutativa de xGNUpeD. Según la [precisión constitutiva sobre /LoaD/](../notas/load-compatibilidad-xgnuped.md), una compilación futura declarará el conjunto distributivo admitido y su correspondencia con los recursos de compatibilidad desplegados. Ampliar el conjunto exige una nueva compilación y la actualización coherente de esos recursos. Las estructuras HostID que siguen no implementan todavía dicho requisito; se mantiene abierta la representación técnica y la validación. Cada aporte comunitario deberá ajustarse al contrato de capacidades del kernel común; no se admitirá una compatibilidad mediante una modificación distributiva unilateral del kernel. Se estudiará la separación entre política de integración bajo COMM y mecanismos de ejecución y garantías bajo ROOT. Véase [fundamento general](../notas/kernel-fundamento-magnux.md).
 
 ## Estructuras de datos propuestas
 
