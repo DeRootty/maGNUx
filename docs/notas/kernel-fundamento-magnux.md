@@ -28,6 +28,33 @@ Se formula como criterio constitutivo de maGNUx, no como una declaración de inc
 
 El criterio contrafactual propuesto es preguntar si, al desaparecer la comunidad o sustituirse su filosofía, el mecanismo conserva una función computacional propia. La respuesta debe contrastarse con el código, interfaces, dependencias, requisitos y evidencia de ejecución, no solo con su nombre ni con su presencia en una configuración.
 
+### Legitimidad de pertenencia y especialización material
+
+**Rectificación del autor (28-11-2026, posterior al [commit f14228f](https://github.com/DeRootty/maGNUx/commit/f14228f4d293543e95c90fd0868a282a531c3c18)):** no corresponde a maGNUx decidir qué código es legítimamente del kernel. La referencia es la filosofía Unix y el contexto histórico y técnico en que se ha defendido la pertenencia de los mecanismos al núcleo. La finalidad exclusivamente distributiva es un criterio de investigación, no una potestad arbitraria de maGNUx ni una norma formal única de Unix.
+
+El autor plantea un ejemplo hipotético: si Linux contiene una capacidad legítima para aprovechar NVMe como extensión de la memoria y solo openSUSE la utiliza, esa capacidad conserva su legitimidad en el corpus general. Si la máquina no dispone del hardware pertinente, su kernel particular puede prescindir de la configuración específica necesaria para activarla, sin eliminar la capacidad del árbol común. No se afirma que openSUSE disponga en exclusiva de tal función: el intercambio sobre NVMe no es RAM física y el caso sirve para distinguir la legitimidad del mecanismo de su utilización efectiva.
+
+**Síntesis asistida, acogida favorablemente por el autor:** distinguir dos operaciones:
+
+| Operación | Pregunta | Consecuencia |
+|---|---|---|
+| Especialización material | ¿Es pertinente para el hardware, la arquitectura y el uso previsto? | Configurar el kernel particular; conservar el mecanismo legítimo en el corpus común. |
+| Depuración de competencias | ¿Está justificada su ubicación en el núcleo? | Investigar el desacoplamiento de lo extrínseco hacia xGNUpeD, con respeto a ADMIN y garantías ROOT. |
+
+Se propone llamar *código latente* al legítimo no utilizado, *redundante* al que duplica innecesariamente una función, y *bloatware arquitectónico* al que carece de justificación suficiente para residir en el núcleo. El tamaño, la popularidad, la procedencia y la ausencia de demanda no demuestran esa última categoría. La especialización debe considerar también dependencias, dispositivos futuros o extraíbles, recuperación y configuración de módulos; no equivale a eliminar todo lo que no detecte un inventario instantáneo.
+
+### Economía de ingeniería y RAM semiótica
+
+**Postulado del autor:** aligerar la carga de desarrollo del kernel a lo estrictamente necesario, concentrándola en mantener el paso con el mercado de hardware, incluidos los drivers y las capacidades de despertar el hardware. El kernel debe ofrecer el fundamento computacional sobre el que xGNUpeD construye su ámbito semiótico. Los demonios que negocian contratos son levantados por xGNUpeD/COMM y configurados desde Dernel/ADMIN.
+
+**Precisión técnica asistida:** esta prioridad no exime al núcleo de mantener y mejorar planificación, memoria, aislamiento, seguridad, concurrencia, arbitraje, interfaces ni corrección de errores. Si una nueva funcionalidad puede constituirse con mecanismos existentes, no debe exigir por defecto una modificación de ROOT. Si falta un mecanismo general, se justifica y contrasta su incorporación conforme a la competencia del núcleo y a las reglas upstream. El kernel mantiene las garantías no delegables; la negociación semiótica no las sustituye.
+
+El [direccionamiento semiótico de RAM](../arquitectura/03-estratos.md#direccionamiento-semiótico-de-ram) permite concebir este desacoplamiento: el kernel proporciona y protege los recursos materiales, xGNUpeD articula objetos, significados y contratos, y Dernel administra su configuración y licencia operativa. No implica una partición física obligatoria, un nuevo tipo de memoria ni una implementación acreditada. El levantamiento de demonios de negociación por COMM no transfiere a COMM la administración de todos los servicios. El contrato de arranque, la configuración inicial anterior a ADMIN, el orden de activación, la revocación y el comportamiento ante fallo están pendientes de especificación.
+
+**Deriva asistida:** tres líneas de evolución acopladas por interfaces y contratos: ROOT (física y mecanismos fundamentales), COMM (funcional y semiótica) y ADMIN (administrativa). No son tres hélices formalmente demostradas ni una sustitución de la hélice de continuidad. La economía del esfuerzo humano se convierte en un objetivo verificable: reducir cambios del núcleo motivados exclusivamente por necesidades expresables en capas superiores. Alfa podrá aportar evidencia de suficiencia, coste y regresiones, sin resolver por sí mismo la legitimidad arquitectónica.
+
+**P (propuesta de contraste):** ampliar el inventario CONFIG_* y el corpus de unidades preprocesadas hacia un atlas de competencias: finalidad y justificación histórica, fuente y revisión, configuración efectiva, dependencias materiales, garantías privilegiadas, interfaces disponibles, alternativa de desacoplamiento y evidencia de seguridad, latencia, atomicidad, estabilidad, compatibilidad y coste. Distinguir unidades obligatorias, compartidas y seleccionadas indirectamente; no inferir cobertura total por símbolos CONFIG_*. Mantener casos mixtos o indeterminados en estudio. No se identifica todavía ningún archivo real de Linux como bloatware ni se ordena un traslado de código.
+
 ## 2. Contraste técnico
 
 Reconocer maGNUx significa poder representar y hacer respetar, cuando corresponda al kernel, estados, recursos, condiciones, relaciones y límites operativos definidos por requisitos verificables. No significa consciencia subjetiva ni una mera etiqueta de identificación.
