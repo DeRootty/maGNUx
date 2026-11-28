@@ -254,6 +254,10 @@ El contrato inicial que permite levantar esos demonios antes de la habilitación
 
 ---
 
+### Administración de semiosis concurrentes
+
+La coexistencia propuesta de DebianZ, GentooZ y SteamZ OS exige que Dernel configure los demonios de negociación levantados por xGNUpeD y establezca las condiciones administrativas de servicios, licencias, cuotas y dependencias dentro de los límites concedidos. El usuario puede solicitar la selección de una perspectiva mediante COMM sin invocar ADMIN para esa selección ordinaria; no puede por ello alterar las garantías administrativas de otro dominio. Un servicio de DebianZ no se desactiva por cambiar de perspectiva a SteamZ OS. Los cambios de configuración que excedan los contratos vigentes requieren las autorizaciones competentes. Véase [coexistencia de semiosis](07-xgnuped.md#coexistencia-de-semiosis-bajo-contrato).
+
 ## Contrato operativo
 
 El Dernel concede licencia bajo contrato.
