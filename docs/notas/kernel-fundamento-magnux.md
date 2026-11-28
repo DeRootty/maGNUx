@@ -18,6 +18,16 @@ La orientación distributiva que hoy se materialice mediante configuraciones o a
 
 La base global es un contrato común de capacidades y una configuración de referencia para un entorno de hardware y arquitectura determinados; no se ha demostrado que un único binario o un único archivo .config sirva para todas las máquinas. Tampoco equivale a habilitar indiscriminadamente todas las opciones de Linux.
 
+### Principio de competencia por finalidad distributiva
+
+**Postulado del autor (28-11-2026):** «toda parte del kernel de linux que solo tenga sentido para una comunidad, no es terreno del kernel, porque está violando la filosofia unix, es competencia de xGNUpeD».
+
+Se formula como criterio constitutivo de maGNUx, no como una declaración de incumplimiento formal de POSIX ni como una conclusión ya demostrada acerca del código Linux. Su antecedente filosófico es la separación de mecanismo y política descrita por Eric S. Raymond en [The Art of Unix Programming, capítulo 1, Rule of Separation](https://cscie26.dce.harvard.edu/lectures/lect02/6_Extras/ch01s06.html).
+
+**Precisión técnica asistida, pendiente de ratificación del autor:** «solo tenga sentido» se evalúa por la finalidad funcional, no por el número actual de usuarios ni por el origen de una contribución. Un controlador de un dispositivo singular, un mecanismo de aislamiento o una garantía que necesite ejecución privilegiada pueden corresponder a ROOT aun cuando los utilice una única comunidad. En cambio, la particularización estrictamente distributiva corresponde a xGNUpeD/COMM, respetando las competencias de Dernel/ADMIN. Una capacidad general puede haberse originado en una necesidad particular. En caso de mezcla, separar mecanismo general y política distributiva antes de proponer un traslado. Si no es posible demostrar la separación, registrar la limitación; no eliminar código ni debilitar garantías.
+
+El criterio contrafactual propuesto es preguntar si, al desaparecer la comunidad o sustituirse su filosofía, el mecanismo conserva una función computacional propia. La respuesta debe contrastarse con el código, interfaces, dependencias, requisitos y evidencia de ejecución, no solo con su nombre ni con su presencia en una configuración.
+
 ## 2. Contraste técnico
 
 Reconocer maGNUx significa poder representar y hacer respetar, cuando corresponda al kernel, estados, recursos, condiciones, relaciones y límites operativos definidos por requisitos verificables. No significa consciencia subjetiva ni una mera etiqueta de identificación.

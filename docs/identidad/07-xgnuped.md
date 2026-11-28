@@ -194,6 +194,8 @@ La precisión del autor del 28-11-2026 delimita el alcance de esa propiedad por 
 
 ---
 
+El [principio de competencia por finalidad distributiva](../notas/kernel-fundamento-magnux.md#principio-de-competencia-por-finalidad-distributiva) precisa el límite: las particularidades cuya razón de ser sea una filosofía comunitaria corresponden a xGNUpeD. La procedencia de un mecanismo o su uso minoritario no bastan para excluirlo del kernel común. La separación efectiva está pendiente de contraste y no altera las competencias ADMIN.
+
 ## Identidad comunicativa
 
 La **identidad comunicativa** dota al sistema de una forma coherente de registrar, auditar y transmitir su estado.

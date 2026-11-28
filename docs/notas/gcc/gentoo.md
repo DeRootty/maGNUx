@@ -90,6 +90,10 @@ La opción add-output añade un destino a los existentes; format/set-output pued
 **H (autor):** la comunidad aportaría su factor compatible con maGNUx, trasladando a xGNUpeD las particularidades distributivas que puedan separarse de los mecanismos generales del kernel. La meta es mantener una base global común y conmutar en vivo, no recompilar Linux al seleccionar otra filosofía. GentooZ es un nombre hipotético; no hay participación acreditada de Gentoo.
 **P:** tras G01/G02/G03, comparar fuentes y configuración vanilla con gentoo-sources y la configuración efectiva, si se obtienen y verifican. Clasificar diferencias por capacidad general de ROOT, política delegable a COMM, competencia ADMIN, requisito de hardware o incompatibilidad no resuelta. Para cada diferencia, registrar fuente, CONFIG efectivo, mecanismo, artefactos y pruebas; no dar por hecho que las diferencias se puedan mover a espacio de usuario. La futura prueba de compatibilidad deberá conservar el mismo kernel y configuración en la máquina de ensayo, y verificar continuidad y contratos. Una carencia común se evaluará como evolución general de ROOT, no como parche de GentooZ impuesto a la base. No se ha ejecutado esta comparación ni se abre un nuevo laboratorio.
 
+### G-N13 — Criterio de competencia por finalidad (GCC-N17)
+
+**H (autor):** la particularidad cuya razón de ser sea exclusivamente la filosofía Gentoo deberá recaer en xGNUpeD en una eventual GentooZ. **P:** después de G01/G02/G03, examinar diferencias concretas de configuración y fuentes verificadas; separar mecanismo general, política distributiva, competencia ADMIN, hardware/arquitectura y casos mixtos o indeterminados. Preguntar qué función permanece si se cambia de comunidad, qué interfaces permiten expresar la particularidad y qué garantías deben seguir en ROOT. Documentar la respuesta y contrastarla experimentalmente antes de recomendar cambios. No atribuir una función a Gentoo por su nombre o procedencia ni presuponer que gentoo-sources contenga código trasladable.
+
 ## 3. Matriz de decisiones y evidencias
 
 | Decisión o cambio | Evidencia mínima | Qué no permite concluir |
