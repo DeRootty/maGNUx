@@ -45,6 +45,10 @@ xGNUpeD, compilación B
 
 El conjunto del ejemplo es ilustrativo; no fija distribuciones obligatorias ni garantiza que cada par de ellas pueda conmutarse. La identidad común de xGNUpeD no se fragmenta por tener perfiles de compilación diferentes. La propiedad conmutativa especifica el alcance de cada instancia.
 
+### Coexistencia y perspectiva
+
+La ampliación del autor del 28-11-2026 permite que varios contextos previamente declarados, desplegados, validados y autorizados estén activos simultáneamente. Distinguir el conjunto admitido, el conjunto operativo, los compromisos de recursos de cada actividad y la perspectiva desde la que el usuario aborda la sesión. Una conmutación de perspectiva no implica desactivar los restantes contextos ni ampliar el conjunto compilado. /LoaD/ aporta recursos de compatibilidad, pero no sustituye la configuración de RAM semiótica, los contratos ni el aislamiento efectivo. Véase [coexistencia de semiosis](../identidad/07-xgnuped.md#coexistencia-de-semiosis-bajo-contrato).
+
 ## 4. Desarrollo técnico candidato, no formato cerrado
 
 Para preservar la correspondencia compilación–recursos, se propone estudiar un manifiesto de compatibilidad versionado, asociado a la identidad del binario y a las revisiones, hashes y requisitos de sus recursos. Los nombres de archivos, esquema, medio de almacenamiento y mecanismo de montaje quedan abiertos. /LoaD/ es una ruta propuesta bajo la raíz; no se ha decidido que deba ser una partición independiente ni un tipo de sistema de archivos determinado.
