@@ -12,7 +12,8 @@
 | 0004 | invoke.texi, 2990–3219, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.5](03-05-dialecto-cpp.md) | Traducido; revisión humana y cotejo HTML pendientes |
 | 0005 | invoke.texi, 3220–3442, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.5](03-05-dialecto-cpp.md) | Traducido; revisión humana y cotejo HTML pendientes |
 | 0006 | invoke.texi, 3443–3664, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.5](03-05-dialecto-cpp.md) | Traducido; revisión humana y cotejo HTML pendientes |
+| 0007 | invoke.texi, 3665–3889, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.5](03-05-dialecto-cpp.md) | Traducido; revisión humana y cotejo HTML pendientes |
 
-**Próximo:** [0007-03-05-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-05/0007-03-05-invoke.texi), líneas 3665–3889, desde la opción -fnothrow-opt. Sus entradas de índice se conservan al final del bloque 0006.
+**Próximo:** [0008-03-05-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-05/0008-03-05-invoke.texi), líneas 3890–4149, desde la opción -fext-numeric-literals. Sus entradas de índice se conservan al final del bloque 0007.
 
 No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La traducción se basa en el fragmento aportado por el usuario; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.

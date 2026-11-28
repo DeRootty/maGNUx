@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial; bloques 0004–0006, tres de los diez de la sección 3.5; pendiente de revisión humana.  
-**Original:** [gcc/doc/invoke.texi, líneas 2990–3664](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L2990-L3664) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.  
+**Estado:** traducción parcial; bloques 0004–0007, cuatro de los diez de la sección 3.5; pendiente de revisión humana.  
+**Original:** [gcc/doc/invoke.texi, líneas 2990–3889](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L2990-L3889) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.  
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- @node C++ Dialect Options
@@ -571,10 +571,181 @@ Desactiva las declaraciones incorporadas de funciones que no exige ANSI/ISO C. E
 @opindex fno-nothrow-opt
 -->
 
+### -fnothrow-opt
+
+Trata una especificación de excepciones `throw()` como si fuera una especificación `noexcept` para reducir o eliminar el coste adicional en tamaño de código respecto a una función sin especificación de excepciones. Si la función tiene variables locales de tipos con destructores no triviales, la especificación de excepciones hace que la función sea realmente más pequeña, porque las operaciones de limpieza asociadas al tratamiento de excepciones (EH) para esas variables pueden eliminarse mediante optimización. El efecto semántico es que una excepción que sale de una función con tal especificación de excepciones da lugar a una llamada a `terminate` en lugar de a `unexpected`.
+
+<!-- @opindex fno-operator-names
+@opindex foperator-names
+-->
+
+### -fno-operator-names
+
+No trata como palabras clave sinónimas de operadores los nombres de operador `and`, `bitand`, `bitor`, `compl`, `not`, `or` y `xor`.
+
+<!-- @opindex fno-optional-diags
+@opindex foptional-diags
+-->
+
+### -fno-optional-diags
+
+Desactiva los diagnósticos que, según el estándar, un compilador no está obligado a emitir. Actualmente, el único diagnóstico de este tipo que emite G++ es el relativo a un nombre que tiene varios significados dentro de una clase.
+
+<!-- @opindex fno-pretty-templates
+@opindex fpretty-templates
+-->
+
+### -fno-pretty-templates
+
+Cuando un mensaje de error hace referencia a una especialización de una plantilla de función, el compilador normalmente imprime la signatura de la plantilla seguida de los argumentos de plantilla y de cualquier typedef o nombre de tipo presente en la signatura (por ejemplo, `void f(T) [with T = int]` en lugar de `void f(int)`), de modo que quede claro qué plantilla está implicada. Cuando un mensaje de error hace referencia a una especialización de una plantilla de clase, el compilador omite los argumentos de plantilla que coinciden con los argumentos de plantilla predeterminados de esa plantilla. Si alguno de estos comportamientos dificulta la comprensión del mensaje de error en vez de facilitarla, puede utilizar `-fno-pretty-templates` para desactivarlos.
+
+<!-- @opindex frange-for-ext-temps
+@opindex fno-range-for-ext-temps
+-->
+
+### -frange-for-ext-temps
+
+Habilita la prolongación del tiempo de vida de los objetos temporales de los bucles for basados en rangos de C++. Con `-std=c++23` y posteriores, esto forma parte del estándar del lenguaje, por lo que, de manera predeterminada, el tiempo de vida de los objetos temporales se prolonga hasta el final del bucle. Esta opción permite habilitar ese comportamiento también en versiones anteriores del estándar.
+
+<!-- @opindex freflection -->
+
+### -freflection
+
+Habilita la reflexión (*Reflection*) experimental de C++26.
+
+<!-- @opindex fno-rtti
+@opindex frtti
+-->
+
+### -fno-rtti
+
+Desactiva la generación de información sobre cada clase con funciones virtuales para su uso por las características de identificación de tipos en tiempo de ejecución de C++ (`dynamic_cast` y `typeid`). Si no utiliza esas partes del lenguaje, puede ahorrar algo de espacio utilizando este indicador. Tenga en cuenta que el tratamiento de excepciones utiliza la misma información, pero G++ la genera según sea necesario. El operador `dynamic_cast` puede seguir utilizándose para conversiones que no requieren información de tipos en tiempo de ejecución, es decir, conversiones a `void *` o a clases base no ambiguas.
+
+Mezclar código compilado con `-frtti` y código compilado con `-fno-rtti` puede no funcionar. Por ejemplo, los programas pueden no enlazarse si una clase compilada con `-fno-rtti` se utiliza como base de una clase compilada con `-frtti`.
+
+<!-- @opindex fsized-deallocation
+@opindex fno-sized-deallocation
+-->
+
+### -fsized-deallocation
+
+Habilita las declaraciones globales incorporadas
+
+~~~cpp
+void operator delete (void *, std::size_t) noexcept;
+void operator delete[] (void *, std::size_t) noexcept;
+~~~
+
+tal como se introdujeron en C++14. Esto resulta útil para funciones de desasignación de reemplazo definidas por el usuario que, por ejemplo, utilizan el tamaño del objeto para acelerar la desasignación. Está habilitada de manera predeterminada con `-std=c++14` y posteriores. El indicador `-Wsized-deallocation` advierte de los lugares en los que podría convenir añadir una definición.
+
+<!-- @opindex fstrict-enums
+@opindex fno-strict-enums
+-->
+
+### -fstrict-enums
+
+Permite al compilador optimizar suponiendo que un valor de tipo enumerado solo puede ser uno de los valores de la enumeración (tal como se definen en el estándar C++; básicamente, un valor que puede representarse con el número mínimo de bits necesarios para representar todos los enumeradores). Esta suposición puede no ser válida si el programa utiliza una conversión explícita para convertir un valor entero arbitrario al tipo enumerado. Esta opción no tiene efecto para un tipo enumerado con un tipo subyacente fijo.
+
+<!-- @opindex fstrong-eval-order
+@opindex fno-strong-eval-order
+-->
+
+### -fstrong-eval-order
+### -fstrong-eval-order=kind
+
+Evalúa las expresiones de acceso a miembros, indexación de arrays y desplazamiento de izquierda a derecha, y evalúa las asignaciones de derecha a izquierda, tal como se adoptó para C++17. `-fstrong-eval-order` equivale a `-fstrong-eval-order=all` y está habilitada de manera predeterminada con `-std=c++17` o posterior.
+
+`-fstrong-eval-order=some` habilita únicamente la ordenación de las expresiones de acceso a miembros y desplazamiento, y es el comportamiento predeterminado para los dialectos de C++ anteriores a C++17.
+
+`-fstrong-eval-order=none` equivale a `-fno-strong-eval-order`.
+
+<!-- @opindex ftemplate-backtrace-limit -->
+
+### -ftemplate-backtrace-limit=n
+
+Establece en *n* el número máximo de notas de instanciación de plantillas para una sola advertencia o error. El valor predeterminado es 10.
+
+<!-- @opindex ftemplate-depth -->
+
+### -ftemplate-depth=n
+
+Establece en *n* la profundidad máxima de instanciación de las plantillas de clase. Es necesario un límite de profundidad de instanciación de plantillas para detectar recursiones interminables durante la instanciación de plantillas de clase. Los programas conformes a ANSI/ISO C++ no deben depender de una profundidad máxima superior a 17 (modificada a 1024 en C++11). El valor predeterminado es 900, puesto que en algunas situaciones el compilador puede agotar el espacio de pila antes de alcanzar 1024.
+
+<!-- @opindex fno-threadsafe-statics
+@opindex fthreadsafe-statics
+-->
+
+### -fno-threadsafe-statics
+
+No emite el código adicional necesario para utilizar las rutinas especificadas en la ABI de C++ para la inicialización de variables estáticas locales de forma segura entre hilos. Puede utilizar esta opción para reducir ligeramente el tamaño del código cuando este no necesita ser seguro entre hilos.
+
+<!-- @opindex fuse-cxa-atexit
+@opindex fno-use-cxa-atexit
+-->
+
+### -fuse-cxa-atexit
+
+Registra los destructores de objetos con duración de almacenamiento estática mediante la función `__cxa_atexit` en lugar de la función `atexit`. Esta opción es necesaria para un tratamiento de los destructores estáticos plenamente conforme al estándar, pero solo funciona si su biblioteca C admite `__cxa_atexit`.
+
+<!-- @opindex fno-use-cxa-get-exception-ptr
+@opindex fuse-cxa-get-exception-ptr
+-->
+
+### -fno-use-cxa-get-exception-ptr
+
+No utiliza la rutina de tiempo de ejecución `__cxa_get_exception_ptr`. Esto hace que `std::uncaught_exception` funcione incorrectamente, pero resulta necesario si la rutina de tiempo de ejecución no está disponible.
+
+<!-- @opindex fvisibility-inlines-hidden
+@opindex fno-visibility-inlines-hidden
+-->
+
+### -fvisibility-inlines-hidden
+
+Esta opción declara que el usuario no intenta comparar punteros a funciones o métodos inline cuando las direcciones de las dos funciones se obtienen en objetos compartidos diferentes.
+
+El efecto de esto es que GCC puede, en la práctica, marcar los métodos inline con `__attribute__ ((visibility ("hidden")))` para que no aparezcan en la tabla de exportación de un objeto compartido dinámico (DSO) y no requieran una indirección a través de la PLT cuando se utilicen dentro del DSO. Habilitar esta opción puede tener un efecto muy considerable sobre los tiempos de carga y enlace de un DSO, puesto que reduce enormemente el tamaño de la tabla de exportación dinámica cuando la biblioteca hace un uso intensivo de plantillas.
+
+El comportamiento de esta opción no es exactamente el mismo que el de marcar directamente los métodos como ocultos, porque no afecta a las variables estáticas locales de la función ni hace que el compilador deduzca que la función está definida en un único objeto compartido.
+
+Puede especificar explícitamente la visibilidad de un método para anular el efecto de la opción sobre ese método. Por ejemplo, si desea comparar punteros a un método inline concreto, puede marcarlo con visibilidad predeterminada. Marcar explícitamente la visibilidad de la clase que lo contiene no tiene efecto.
+
+Los métodos inline instanciados explícitamente no se ven afectados por esta opción, puesto que su vinculación podría atravesar los límites de una biblioteca compartida. Véase «Template Instantiation» en el [manual original](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Template-Instantiation.html).
+
+<!-- @xref{Template Instantiation}.
+@opindex fvisibility-ms-compat
+@opindex fno-visibility-ms-compat
+-->
+
+### -fvisibility-ms-compat
+
+Este indicador intenta utilizar los ajustes de visibilidad para hacer compatible el modelo de vinculación de C++ de GCC con el de Microsoft Visual Studio.
+
+El indicador introduce los siguientes cambios en el modelo de vinculación de GCC:
+
+1. Establece la visibilidad predeterminada en `hidden`, como `-fvisibility=hidden`.
+2. Los tipos, pero no sus miembros, no se ocultan de manera predeterminada.
+3. Se flexibiliza la regla de definición única (ODR) para los tipos sin especificaciones explícitas de visibilidad que se definen en más de un objeto compartido: esas declaraciones se permiten si están permitidas cuando no se utiliza esta opción.
+
+En código nuevo, es preferible utilizar `-fvisibility=hidden` y exportar aquellas clases que deban ser visibles externamente. Por desgracia, es posible que el código dependa, quizá accidentalmente, del comportamiento de Visual Studio.
+
+Entre las consecuencias de estos cambios se encuentran que los miembros de datos estáticos del mismo tipo y con el mismo nombre, pero definidos en objetos compartidos diferentes, son distintos, de modo que cambiar uno no modifica el otro; y que los punteros a miembros de función definidos en objetos compartidos diferentes pueden no resultar iguales al compararlos. Cuando se especifica este indicador, definir de manera diferente tipos con el mismo nombre constituye una infracción de la ODR.
+
+<!-- @opindex fno-weak
+@opindex fweak
+-->
+
+### -fno-weak
+
+No utiliza el soporte de símbolos débiles, aunque lo proporcione el enlazador. De manera predeterminada, G++ utiliza símbolos débiles si están disponibles. Esta opción existe únicamente para realizar pruebas y no debería ser utilizada por los usuarios finales; produce código de inferior calidad y no tiene ventajas. Esta opción puede eliminarse en una futura versión de G++.
+
+<!-- @opindex fext-numeric-literals
+@opindex fno-ext-numeric-literals
+-->
+
 ---
 
 **Nota editorial (fuera de la traducción):** se conserva el encabezado `-fno-assume-sane-operators-new` tal como figura en el original; la descripción y las entradas de índice utilizan `-fno-assume-sane-operators-new-delete`. No se corrige silenciosamente la discrepancia. Las marcas de índice se conservan en comentarios Markdown; los ejemplos de código se mantienen en el idioma original. La tabla interior de valores de `-fdump-lang-` queda cerrada en el bloque 0006; la tabla exterior de opciones continúa en el siguiente fragmento.
 
-**Punto de continuación:** bloque `0007-03-05-invoke.texi`, líneas 3665–3889. Comienza con `@item -fnothrow-opt`.
+**Punto de continuación:** bloque `0008-03-05-invoke.texi`, líneas 3890–4149. Comienza con `@item -fext-numeric-literals`.
 
 [Anterior: 3.4](03-04-dialecto-c.md) · [Índice](README.md) · 3.6 pendiente.
