@@ -246,6 +246,14 @@ Así, un sistema podría usar systemd, OpenRC, runit, dinit u otro supervisor, p
 
 ---
 
+## Configuración administrativa de los demonios de negociación
+
+La precisión del autor del 28-11-2026 distingue el levantamiento constitutivo de los demonios que negocian contratos, competencia de xGNUpeD/COMM, de su configuración, competencia del ámbito de Dernel/ADMIN. Dernel administra las condiciones de operación que le corresponden; no adquiere por ello soberanía sobre ROOT ni suplanta la competencia comunicativa de COMM. El permiso efectivo debe respetar las garantías de las autoridades competentes.
+
+El contrato inicial que permite levantar esos demonios antes de la habilitación de ADMIN, las interfaces de configuración y la revocación aún requieren especificación. Véanse [RAM semiótica y demonios de negociación](07-xgnuped.md#ram-semiótica-y-demonios-de-negociación) y [economía de ingeniería](../notas/kernel-fundamento-magnux.md#economía-de-ingeniería-y-ram-semiótica).
+
+---
+
 ## Contrato operativo
 
 El Dernel concede licencia bajo contrato.
