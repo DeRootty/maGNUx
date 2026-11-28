@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial; bloques 0004–0011, ocho de los diez de la sección 3.5; pendiente de revisión humana.  
-**Original:** [gcc/doc/invoke.texi, líneas 2990–4914](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L2990-L4914) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.  
+**Estado:** traducción parcial; bloques 0004–0012, nueve de los diez de la sección 3.5; pendiente de revisión humana.  
+**Original:** [gcc/doc/invoke.texi, líneas 2990–5179](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L2990-L5179) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.  
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- @node C++ Dialect Options
@@ -1603,10 +1603,270 @@ Esta advertencia está habilitada de manera predeterminada y se convierte en un 
 @opindex Wno-external-tu-local
 -->
 
+### -Wno-external-tu-local
+
+Advierte cuando se nombra una entidad local a una unidad de traducción (TU-local) fuera de la unidad de traducción en la que fue declarada. Tales declaraciones se ignorarán durante la búsqueda de nombres. Esto puede ocurrir al realizar una búsqueda dependiente de los argumentos (ADL) desde una plantilla declarada en la misma unidad de traducción que la función interna:
+
+~~~cpp
+export module M;
+template <typename T> void foo(T t) {
+  bar(t);
+}
+struct S {} s;
+static void bar(S) {}  // internal linkage
+
+// instantiating foo(s) from outside this TU can see ::bar,
+// but naming it there is ill-formed.
+~~~
+
+Esto puede evitarse haciendo que `bar` quede adscrita al módulo global mediante `extern "C++"`.
+
+Esta advertencia está habilitada de manera predeterminada y se convierte en un error mediante `-pedantic-errors`.
+
+<!-- @opindex Wterminate
+@opindex Wno-terminate
+-->
+
+### -Wno-terminate (solo C++ y Objective-C++)
+
+Desactiva la advertencia sobre una expresión throw que dará lugar inmediatamente a una llamada a `terminate`.
+
+<!-- @opindex Wvexing-parse
+@opindex Wno-vexing-parse
+-->
+
+### -Wno-vexing-parse (solo C++ y Objective-C++)
+
+Advierte sobre la ambigüedad sintáctica conocida como *most vexing parse*. Advierte de los casos en que una declaración parece una definición de variable, pero el lenguaje C++ exige que se interprete como una declaración de función. Por ejemplo:
+
+~~~cpp
+void f(double a) {
+  int i();        // extern int i (void);
+  int n(int(a));  // extern int n (int);
+}
+~~~
+
+Otro ejemplo:
+
+~~~cpp
+struct S { S(int); };
+void f(double a) {
+  S x(int(a));   // extern struct S x (int);
+  S y(int());    // extern struct S y (int (*) (void));
+  S z();         // extern struct S z (void);
+}
+~~~
+
+La advertencia sugerirá opciones para resolver tal ambigüedad; por ejemplo, puede sugerir eliminar los paréntesis o utilizar llaves en su lugar.
+
+Esta advertencia está habilitada de manera predeterminada.
+
+<!-- @opindex Wno-class-conversion
+@opindex Wclass-conversion
+-->
+
+### -Wno-class-conversion (solo C++ y Objective-C++)
+
+No advierte cuando una función de conversión convierte un objeto al mismo tipo, a una clase base de ese tipo o a void; nunca se llamará a tal función de conversión.
+
+<!-- @opindex Wvolatile
+@opindex Wno-volatile
+-->
+
+### -Wvolatile (solo C++ y Objective-C++)
+
+Advierte sobre usos obsoletos del calificador `volatile`. Esto incluye las expresiones posfijas y prefijas `++` y `--` de tipos calificados con `volatile`, el uso del valor de asignaciones simples cuyo operando izquierdo es de un tipo que no es de clase y está calificado con `volatile`, las asignaciones compuestas cuyo operando izquierdo es de un tipo que no es de clase y está calificado con `volatile`, los tipos de retorno de función calificados con `volatile`, los tipos de parámetros calificados con `volatile` y las vinculaciones estructuradas de un tipo calificado con `volatile`. Este uso quedó obsoleto en C++20.
+
+Habilitada de manera predeterminada con `-std=c++20`. Antes de `-std=c++20`, se habilita mediante la especificación explícita de `-Wdeprecated`.
+
+<!-- @opindex Waligned-new
+@opindex Wno-aligned-new
+-->
+
+### -Waligned-new
+### -Waligned-new=[none|global|all]
+
+Advierte sobre una expresión new de un tipo que requiere una alineación mayor que `alignof(std::max_align_t)`, pero que utiliza una función de asignación sin un parámetro de alineación explícito. Esta opción se habilita mediante `-Wall`.
+
+Normalmente solo advierte sobre las funciones de asignación globales, pero `-Waligned-new=all` también advierte sobre las funciones de asignación que son miembros de una clase.
+
+<!-- @opindex Wplacement-new
+@opindex Wno-placement-new
+-->
+
+### -Wno-placement-new
+### -Wplacement-new=n
+
+Advierte sobre expresiones placement new con comportamiento indefinido, como la construcción de un objeto en un búfer más pequeño que el tipo del objeto. Por ejemplo, la expresión placement new que aparece a continuación se diagnostica porque intenta construir un array de 64 enteros en un búfer de solo 64 bytes.
+
+~~~cpp
+char buf [64];
+new (buf) int[64];
+~~~
+
+Esta advertencia está habilitada de manera predeterminada.
+
+<!-- @table @gcctabopt -->
+
+#### -Wplacement-new=1
+
+Este es el nivel de advertencia predeterminado de `-Wplacement-new`. En este nivel no se emite la advertencia para algunas construcciones estrictamente indefinidas que GCC permite como extensiones por compatibilidad con código antiguo. Por ejemplo, la siguiente expresión `new` no se diagnostica en este nivel, aunque tiene un comportamiento indefinido según el estándar C++, porque escribe más allá del final del array de un elemento.
+
+~~~cpp
+struct S { int n, a[1]; };
+S *s = (S *)malloc (sizeof *s + 31 * sizeof s->a[0]);
+new (s->a)int [32]();
+~~~
+
+#### -Wplacement-new=2
+
+En este nivel, además de diagnosticar todas las mismas construcciones que en el nivel 1, también se emite un diagnóstico para las expresiones placement new que construyen un objeto en el último miembro de una estructura cuyo tipo es un array de un solo elemento y cuyo tamaño es menor que el del objeto que se está construyendo. Aunque el ejemplo anterior sería diagnosticado, la siguiente construcción utiliza la extensión de miembro de array flexible para evitar la advertencia en el nivel 2.
+
+~~~cpp
+struct S { int n, a[]; };
+S *s = (S *)malloc (sizeof *s + 32 * sizeof s->a[0]);
+new (s->a)int [32]();
+~~~
+
+<!-- @end table
+@opindex Wcatch-value
+@opindex Wno-catch-value
+-->
+
+### -Wcatch-value
+### -Wcatch-value=n (solo C++ y Objective-C++)
+
+Advierte sobre manejadores catch que no capturan por referencia.
+Con `-Wcatch-value=1` (o simplemente `-Wcatch-value`), advierte sobre los tipos de clase polimórficos que se capturan por valor.
+Con `-Wcatch-value=2`, advierte sobre todos los tipos de clase que se capturan por valor. Con `-Wcatch-value=3`, advierte sobre todos los tipos que no se capturan por referencia. `-Wcatch-value` se habilita mediante `-Wall`.
+
+<!-- @opindex Wconditionally-supported
+@opindex Wno-conditionally-supported
+-->
+
+### -Wconditionally-supported (solo C++ y Objective-C++)
+
+Advierte sobre construcciones admitidas condicionalmente (C++11 [intro.defs]).
+
+<!-- @opindex Wdefaulted-function-deleted
+@opindex Wno-defaulted-function-deleted
+-->
+
+### -Wno-defaulted-function-deleted (solo C++ y Objective-C++)
+
+Advierte cuando el compilador elimina una función explícitamente predeterminada. Esto puede ocurrir cuando el tipo declarado de la función no coincide con el tipo de la función que se habría declarado implícitamente. Esta advertencia está habilitada de manera predeterminada.
+
+<!-- @opindex Wdelete-incomplete
+@opindex Wno-delete-incomplete
+-->
+
+### -Wno-delete-incomplete (solo C++ y Objective-C++)
+
+No advierte al eliminar un objeto a través de un puntero a un tipo incompleto, lo que puede provocar un comportamiento indefinido en tiempo de ejecución. Esta advertencia está habilitada de manera predeterminada.
+
+<!-- @opindex Wextra-semi
+@opindex Wno-extra-semi
+-->
+
+### -Wextra-semi (solo C++ y Objective-C++)
+
+Advierte sobre puntos y coma redundantes. Hay varios contextos en los que puede aparecer un punto y coma adicional. Uno de ellos es un punto y coma después de las definiciones de funciones dentro de una clase, lo cual es válido en todos los dialectos de C++ (y nunca constituye una advertencia pedante):
+
+~~~cpp
+struct S {
+  void foo () {};
+};
+~~~
+
+Otro es un punto y coma adicional en el ámbito de un espacio de nombres, lo cual está permitido desde C++11 (por tanto, constituye una advertencia pedante en C++98):
+
+~~~cpp
+struct S {
+};
+;
+~~~
+
+Y otro más es un punto y coma adicional en las definiciones de clases, lo cual está permitido desde C++11 (por tanto, constituye una advertencia pedante en C++98):
+
+~~~cpp
+struct S {
+  int a;
+  ;
+};
+~~~
+
+<!-- @opindex Wno-global-module
+@opindex Wglobal-module
+-->
+
+### -Wno-global-module (solo C++ y Objective-C++)
+
+Desactiva el diagnóstico para el caso en que el fragmento de módulo global de una unidad de módulo no consta exclusivamente de directivas del preprocesador.
+
+<!-- @opindex Winaccessible-base
+@opindex Wno-inaccessible-base
+-->
+
+### -Wno-inaccessible-base (solo C++ y Objective-C++)
+
+Esta opción controla las advertencias cuando una clase base es inaccesible en una clase derivada de ella debido a una ambigüedad. La advertencia está habilitada de manera predeterminada. Tenga en cuenta que la advertencia sobre bases virtuales ambiguas se habilita mediante la opción `-Wextra`.
+
+~~~cpp
+struct A { int a; };
+
+struct B : A { };
+
+struct C : B, A { };
+~~~
+
+<!-- @opindex Winherited-variadic-ctor
+@opindex Wno-inherited-variadic-ctor
+-->
+
+### -Wno-inherited-variadic-ctor
+
+Suprime las advertencias sobre el uso de constructores heredados de C++11 cuando la clase base de la que se hereda tiene un constructor variádico de C; la advertencia está activada de manera predeterminada porque los puntos suspensivos no se heredan.
+
+<!-- @opindex Wno-invalid-offsetof
+@opindex Winvalid-offsetof
+-->
+
+### -Wno-invalid-offsetof (solo C++ y Objective-C++)
+
+Suprime las advertencias resultantes de aplicar la macro `offsetof` a un tipo que no es POD. Según el estándar ISO C++ de 2014, aplicar `offsetof` a un tipo que no tiene una disposición estándar (*standard-layout*) constituye un comportamiento indefinido. Sin embargo, en las implementaciones existentes de C++, `offsetof` suele proporcionar resultados significativos. Este indicador está destinado a usuarios que saben que están escribiendo código no portable y que han decidido deliberadamente ignorar la advertencia al respecto.
+
+Las restricciones sobre `offsetof` podrían flexibilizarse en una futura versión del estándar C++.
+
+<!-- @opindex Wsized-deallocation
+@opindex Wno-sized-deallocation
+-->
+
+### -Wsized-deallocation (solo C++ y Objective-C++)
+
+Advierte sobre una definición de una función de desasignación sin parámetro de tamaño
+
+~~~cpp
+void operator delete (void *) noexcept;
+void operator delete[] (void *) noexcept;
+~~~
+
+sin una definición de la función de desasignación correspondiente con parámetro de tamaño
+
+~~~cpp
+void operator delete (void *, std::size_t) noexcept;
+void operator delete[] (void *, std::size_t) noexcept;
+~~~
+
+o viceversa. Se habilita mediante `-Wextra` junto con `-fsized-deallocation`.
+
+<!-- @opindex Wno-suggest-final-types
+@opindex Wsuggest-final-types
+-->
+
 ---
 
-**Nota editorial (fuera de la traducción):** se conserva el encabezado `-fno-assume-sane-operators-new` tal como figura en el original; la descripción y las entradas de índice utilizan `-fno-assume-sane-operators-new-delete`. No se corrige silenciosamente la discrepancia. Las marcas de índice se conservan en comentarios Markdown; los ejemplos de código se mantienen en el idioma original. La tabla de opciones de compilación queda cerrada y comienza la de advertencias específicas de C++ en el bloque 0008. Se conserva literalmente `std::size len_;` en el ejemplo de Span, tal como aparece en el original; no se ha corregido ni compilado el ejemplo. En el bloque 0009 se conserva el encabezado `-Wno-elaborated-enum-base` y la descripción afirmativa del original, sin reconciliarlos; también se conserva la ausencia de punto y coma en la última sentencia del ejemplo de `initializer_list`. En el bloque 0010 se conservan los encabezados negativos `-Wno-pessimizing-move` y `-Wno-redundant-move` y las descripciones afirmativas del original; no se reconcilian ni se modifica su sentido. En el bloque 0011 se conservan la ausencia de punto y coma tras la definición de D, la grafía `Wno-error=` sin guion inicial y la referencia a la herencia múltiple en la descripción de `-Wvirtual-inheritance`, tal como aparecen en el original. La tabla de advertencias continúa en el siguiente fragmento.
+**Nota editorial (fuera de la traducción):** se conserva el encabezado `-fno-assume-sane-operators-new` tal como figura en el original; la descripción y las entradas de índice utilizan `-fno-assume-sane-operators-new-delete`. No se corrige silenciosamente la discrepancia. Las marcas de índice se conservan en comentarios Markdown; los ejemplos de código se mantienen en el idioma original. La tabla de opciones de compilación queda cerrada y comienza la de advertencias específicas de C++ en el bloque 0008. Se conserva literalmente `std::size len_;` en el ejemplo de Span, tal como aparece en el original; no se ha corregido ni compilado el ejemplo. En el bloque 0009 se conserva el encabezado `-Wno-elaborated-enum-base` y la descripción afirmativa del original, sin reconciliarlos; también se conserva la ausencia de punto y coma en la última sentencia del ejemplo de `initializer_list`. En el bloque 0010 se conservan los encabezados negativos `-Wno-pessimizing-move` y `-Wno-redundant-move` y las descripciones afirmativas del original; no se reconcilian ni se modifica su sentido. En el bloque 0011 se conservan la ausencia de punto y coma tras la definición de D, la grafía `Wno-error=` sin guion inicial y la referencia a la herencia múltiple en la descripción de `-Wvirtual-inheritance`, tal como aparecen en el original. En el bloque 0012 se conservan los encabezados negativos `-Wno-external-tu-local`, `-Wno-vexing-parse`, `-Wno-placement-new` y `-Wno-defaulted-function-deleted` con sus descripciones afirmativas, tal como figuran en el original; no se han reconciliado. La tabla de advertencias continúa en el siguiente fragmento.
 
-**Punto de continuación:** bloque `0012-03-05-invoke.texi`, líneas 4915–5179. Comienza con `@item -Wno-external-tu-local`.
+**Punto de continuación:** bloque `0013-03-05-invoke.texi`, líneas 5180–5216. Comienza con `@item -Wsuggest-final-types`.
 
 [Anterior: 3.4](03-04-dialecto-c.md) · [Índice](README.md) · 3.6 pendiente.
