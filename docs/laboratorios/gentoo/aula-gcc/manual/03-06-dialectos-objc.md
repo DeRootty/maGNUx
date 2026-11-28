@@ -226,4 +226,4 @@ Genera una cabecera C que describe la estructura de mayor tamaño que se pasa po
 
 **Punto de continuación:** sección 3.7, bloque `0016-03-07-invoke.texi`, líneas 5489–5612. Comienza con `@node OpenMP and OpenACC Options`.
 
-[Anterior: 3.5](03-05-dialecto-cpp.md) · [Índice](README.md) · 3.7 pendiente.
+[Anterior: 3.5](03-05-dialecto-cpp.md) · [Índice](README.md) · [Siguiente: 3.7](03-07-openmp-openacc.md)

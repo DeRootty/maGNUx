@@ -21,7 +21,8 @@
 | 0013 | invoke.texi, 5180–5216, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.5](03-05-dialecto-cpp.md) | Traducido; sección completa según la cola; revisión humana y cotejo HTML pendientes |
 | 0014 | invoke.texi, 5217–5426, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.6](03-06-dialectos-objc.md) | Traducido; revisión humana y cotejo HTML pendientes |
 | 0015 | invoke.texi, 5427–5488, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.6](03-06-dialectos-objc.md) | Traducido; sección completa según la cola; revisión humana y cotejo HTML pendientes |
+| 0016 | invoke.texi, 5489–5612, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.7](03-07-openmp-openacc.md) | Traducido; sección completa según la cola; revisión humana y cotejo HTML pendientes |
 
-**Próximo:** [0016-03-07-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-07/0016-03-07-invoke.texi), líneas 5489–5612, desde el nodo OpenMP and OpenACC Options. La sección 3.6 queda cerrada según los rangos de la cola.
+**Próximo:** [0017-03-08-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-08/0017-03-08-invoke.texi), líneas 5613–5855, desde el nodo Diagnostic Message Formatting Options. La sección 3.7 queda cerrada según los rangos de la cola.
 
 No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La traducción se basa en el fragmento aportado por el usuario; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
