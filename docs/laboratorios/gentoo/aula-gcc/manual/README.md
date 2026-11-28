@@ -10,6 +10,8 @@
 
 [Motor de traducción y flujo de GitHub Actions](../../../../../tools/traduccion-gcc/README.md). El proceso genera un inventario y borradores separados cuando se ejecuta; no se contabilizan como texto revisado ni se sustituyen los capítulos de esta edición.
 
+Las observaciones de investigación de maGNUx se registran fuera del texto traducido, en las [notas GCC y sus laboratorios](../../../../notas/gcc/README.md).
+
 ## Índice de capítulos (numeración del original)
 
 | Capítulo | Estado de traducción directa |

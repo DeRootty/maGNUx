@@ -4,6 +4,8 @@
 
 ## 🚧 En construcción
 
+[Cuaderno de notas GCC y LFS](../../notas/gcc/lfs.md) — reservado para su investigación específica.
+
 **Alcance:** Linux From Scratch como referencia para personalización, configuración y compilación del kernel Linux vanilla. No es un aula general de instalación de LFS ni una reproducción completa del libro.
 
 El objetivo es establecer una referencia de partida para comparar la orientación distributiva que se estudia en [Gentoo](../gentoo/README.md), [Slackware](../slackware/README.md) y [Arch Linux](../arch/README.md). Se propone partir de Linux 6.18.65 LTS para facilitar comparaciones, registrando la versión efectiva y compatibilidad de cada entorno.

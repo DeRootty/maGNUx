@@ -4,6 +4,8 @@
 
 ## 🚧 En construcción
 
+[Cuaderno de notas GCC y Slackware](../../notas/gcc/slackware.md) — reservado para su investigación específica.
+
 **Estado:** portada habilitada; desarrollo experimental pendiente.
 
 Este espacio está reservado al laboratorio II del programa de investigación de maGNUx, dedicado a Slackware.

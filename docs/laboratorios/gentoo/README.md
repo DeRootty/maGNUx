@@ -34,6 +34,8 @@ No todas las flags atraviesan todos los pasos. Una USE flag puede cambiar única
 
 ## Unidades experimentales
 
+[Cuaderno de notas GCC y Gentoo](../../notas/gcc/gentoo.md) — revisión documental, hipótesis contrastables y próximos ensayos.
+
 1. [G01 — Macro, cabecera y unidad de traducción](01-traza-gcc.md). Prueba pequeña reproducible sin privilegios.
 2. [G02 — Del Kconfig a la unidad de compilación](02-traza-kbuild.md). Protocolo pendiente de ejecución sobre Linux 6.18.65.
 3. [G03 — De USE a las órdenes reales de GCC](03-traza-portage.md). Protocolo pendiente de ejecución sobre Gentoo.

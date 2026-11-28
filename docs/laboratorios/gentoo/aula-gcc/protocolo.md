@@ -53,3 +53,7 @@ Las secciones 3.1 y 3.2 se han traducido en una segunda incorporación, incluida
 ## Automatización por lotes
 
 El [motor de traducción](../../../../tools/traduccion-gcc/README.md) utiliza el archivo HTML oficial generado de GCC 16.1.0 como representación desplegada de Texinfo. Mantiene separado el borrador automático de la edición editorial. La cobertura de segmentos no sustituye el cotejo de nodos, licencia y fidelidad técnica. La ejecución de pago es opt-in mediante secret y activación manual o variable de programación.
+
+## Notas de investigación vinculadas a la traducción
+
+Desde el corte 0020, en cada nueva entrega se evaluará si surgen observaciones relevantes. Las notas se incorporarán al [cuaderno GCC común](../../../notas/gcc/README.md) y al [cuaderno Gentoo](../../../notas/gcc/gentoo.md) cuando sean pertinentes, con fuente, versión, distinción documental/hipótesis/evidencia y límites. No se alterará el texto traducido para insertar interpretaciones del proyecto. Cuando se aborden Slackware, Arch y LFS, se seguirá el mismo método con sus fuentes y protocolos propios. La ausencia de una observación nueva también es válida; no se fabricará una nota por fragmento. Esta revisión no avanza el registro de entregas.

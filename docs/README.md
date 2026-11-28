@@ -78,6 +78,8 @@ La [séptima dimensión](manifesto/horizonte-arquetipado.md) continúa en el [ar
 
 ## Política de navegación
 
+Las [notas de investigación](notas/README.md) complementan el epílogo y los laboratorios. [GCC: notas comunes y por laboratorio](notas/gcc/README.md).
+
 Consulta [NAVIGATION.md](NAVIGATION.md) para el patrón de enlaces internos.
 
 ## Criterio de esta refundición

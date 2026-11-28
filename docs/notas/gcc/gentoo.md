@@ -1,0 +1,119 @@
+# GCC y Gentoo — cuaderno del laboratorio I
+
+> [Notas de maGNUx](../README.md) · [Documentación](../../README.md) · [Inicio](../../../README.md) · [Notas comunes GCC](README.md) · [Laboratorio I](../../laboratorios/gentoo/README.md)
+
+**Estado:** activo, 28-11-2026. Manual de estudio GCC 16.1.0; objetivo Linux 6.18.65 LTS y amd64. La versión real de GCC, binutils, fuentes vanilla/gentoo-sources, parches y perfil de Portage se registrará en cada ejecución. El catálogo CONFIG_* existente corresponde a 6.18.25; no se ha regenerado.
+
+## 1. Punto de partida y evidencia acreditada
+
+El [G01](../../laboratorios/gentoo/01-traza-gcc.md) documenta una prueba equivalente realizada el 27-11-2026 en **Debian, GCC 14.2.0-19, x86-64**, no en Gentoo ni con GCC 16.1.0. Al variar FEATURE de 0 a 1 se observó la inclusión de feature.h, cambio de dependencia y transformación del código resultante; se generaron volcados GIMPLE y optimized, ensamblador y objeto. No se auditó cada pasada; no se conservan aquí los artefactos brutos de aquella ejecución, ni se ha probado que el script publicado sea idéntico a lo ejecutado.
+
+[G02 — Kconfig/Kbuild](../../laboratorios/gentoo/02-traza-kbuild.md), [G03 — Portage](../../laboratorios/gentoo/03-traza-portage.md) y el [aula general](../../laboratorios/gentoo/aula-general/README.md) siguen pendientes de ejecución real. Ninguna de las notas siguientes es un resultado nuevo de laboratorio.
+
+## 2. Notas y propuestas contrastables
+
+### G-N01 — Identidad efectiva de la cadena de herramientas (GCC-N01/N03/N04/N06)
+
+**D:** GCC es una colección; la orden del driver puede invocar distintos componentes, seleccionar lenguaje por sufijo o -x y añadir opciones implícitas.
+**H:** registrar antes de cada variante `gcc -v`, `gcc -dumpmachine`, versión, ejecutable efectivo y directorio de trabajo, variables de construcción pertinentes, binutils y fuente/revisión. Guardar la orden real con sus límites de argumentos, expansión de archivos de respuesta y orden de búsqueda. `-###` permite observar una invocación prevista sin ejecutarla; `-v` permite observar una ejecución. Contrastarla con Make/Ninja/Kbuild/Portage verbosos cuando proceda.
+**P:** repetir G01 en Gentoo y contrastar el driver real con las etapas ejecutadas. No se presupone que una flag visible en CFLAGS llegue al comando final.
+
+### G-N02 — Fuente preprocesada como testigo intermedio (GCC-N03/N05/N07)
+
+**D:** -E detiene después del preprocesador, -S antes del ensamblado, -c antes del enlace. Las opciones de salida y volcados admiten nombres y directorios diferenciados.
+**H:** en G01 conservar .i ordinario, árbol de inclusiones, macros, dependencias, volcados y objetos por separado. Evitar confundir -dM o -M con .i. Compilar el .i con las opciones semánticas y de objetivo pertinentes; al cambiar de etapa conservar la receta real antes de instrumentarla. Dos directorios aislados y nombres mediante -dumpdir/-dumpbase o equivalentes comprobados.
+**P:** ampliar G01 con comparación de -O0/-O2 manteniendo FEATURE fijo. Registrar diferencias de .i e IR/s/objeto; no asumir que cambiar -O deja siempre idénticas las macros. Una traza reproducida puede diferir de la construcción normal por opciones de instrumentación, PCH, LTO o archivos generados; registrar esa limitación.
+
+### G-N03 — El contrato de lenguaje no es el contrato de autoridad (GCC-N02/N07)
+
+**D:** -ffreestanding implica -fno-builtin y cambia __STDC_HOSTED__; el manual exige ciertas funciones de soporte (memcpy, memmove, memset, memcmp) para el entorno independiente. La ausencia de main o de una biblioteca alojada no implica ausencia de dependencias.
+**H:** ensayar en una unidad mínima -std=gnu11 (control didáctico, no imposición a Linux) con y sin -ffreestanding y comparar macros y símbolos. Después examinar el dialecto y flags realmente usados por Kbuild, y las implementaciones de soporte del árbol seleccionado. Distinguir el código de una herramienta de usuario y el código destinado al kernel.
+**P:** comprobar con nm/objdump en objetos aislados y con artefactos reales; no sustituir la configuración del kernel por una recreación manual de macros.
+
+### G-N04 — Semántica, layout y ABI (GCC-N07/N08)
+
+**D:** semántica inline, builtins, signo de char/bitfields, -fstrict-flex-arrays y -fsso-struct regulan distintos aspectos de interpretación y disposición. C++ añade sus propios mecanismos ABI, RTTI, excepciones, TLS, módulos y visibilidad.
+**H:** estudiar primero C con pequeños objetos y una sola diferencia por comparación; medir `sizeof`, offsets cuando sean válidos, símbolos, secciones, instrucciones y diagnósticos según el caso. Comparar únicamente interfaces entre unidades construidas bajo contratos compatibles. No emplear opciones incompatibles en un kernel activo; no interpretar la ausencia de advertencia como seguridad.
+**P:** un ensayo sobre arrays flexibles legítimos y de longitud 0/1 con niveles documentados y una compilación aislada, sin ejecutar accesos indefinidos. Una prueba C++ de ABI se reserva a herramientas y aplicaciones que usen C++ realmente. No confundir contratos C++26 con legitimidad contractual de maGNUx.
+
+### G-N05 — De Kconfig a unidades y cabeceras (GCC-N05/N07)
+
+**D:** las opciones de GCC no son símbolos Kconfig. El manual documenta la interfaz del compilador, no la interpretación de Kconfig. -fdeps-file/-fdeps-format/-fdeps-target se refieren a dependencias estructuradas; P1689R5 no es un mapa general de Kconfig.
+**H:** seguir G02 con CONFIG_SECCOMP como candidato, confirmando antes la definición y dependencias en el árbol efectivo. Comparar .config tras olddefconfig, cabeceras generadas, lista de objetos, archivos .cmd, orden real y artefacto vmlinux. Si una unidad no se selecciona, clasificarla como omitida, no como .i vacío. Un objetivo explícito de preprocesado no demuestra que esa unidad participara en la construcción ordinaria.
+**P:** compilación aislada de las dos variantes, sin instalación ni modificación del arranque; registrar dependencias inducidas. No se ha verificado CONFIG_SECCOMP en Linux 6.18.65 durante esta revisión.
+
+### G-N06 — Portage como intérprete, no como compilador (GCC-N03/N04/N05)
+
+**D:** el manual define la sintaxis de argumentos de GCC y cómo se transmiten entre etapas. La guía G03 exige inspeccionar IUSE, ebuild, eclasses, perfil y dependencias.
+**H:** escoger un paquete y versión reales, registrar USE solicitada y efectiva, argumentos de configure y archivos generados, después la orden efectiva de cada unidad seleccionada. Un cambio de dependencia o empaquetado sin cambio en GCC es resultado válido. Capturar logs antes de su limpieza; no publicar secretos ni rutas personales sin revisar.
+**P:** elegir el paquete tras inspección real; no dar por hecho USE → CONFIG_* ni USE → -D. La conexión eventual a una API del kernel requiere evidencia adicional.
+
+### G-N07 — El ensamblador como intérprete distinto (GCC-N12)
+
+**D:** -Wa divide por comas; -Xassembler permite pasar opción y argumento por separado.
+**H:** correlacionar argumento transmitido con orden del ensamblador; comparar .s y .o, símbolos/secciones/relocaciones. Registrar si se usa una vía de ensamblado diferente y la versión de la herramienta. El kernel incluye unidades ensambladoras y C; no inferir que sus sufijos implican siempre el mismo preprocesamiento.
+**P:** prueba aislada con una opción inocua que el ensamblador efectivo admita, antes de introducirla en G02. No hay prueba de enlace nuevo; §3.16 está pendiente.
+
+### G-N08 — Diagnóstico como evidencia semiótica candidata (GCC-N11)
+
+**D:** -fdiagnostics-plain-output facilita salida estable; los metadatos de posición, opción, CWE/regla cuando existen y rutas de eventos son vistas del diagnóstico. SARIF 2.1 está documentado; -fdiagnostics-add-output=sarif y cfgs=yes permiten intentar capturar grafos de flujo de control. El HTML es experimental; SARIF 2.2-prerelease es un borrador. El ajuste cfgs no garantiza cobertura completa; los destinos de texto ignoran esos grafos.
+**H:** proponer un ensayo nuevo, **G04 — Evidencia de diagnósticos y CFG**, después de repetir G01. Primero verificar capacidades del GCC instalado con --help y una compilación mínima. En un directorio aislado, generar un diagnóstico conocido mediante fuente didáctica que no se ejecutará, conservar texto original, stderr, código de retorno y un archivo SARIF por unidad/variante. Comparar con el fuente, orden, opción responsable, rango, unidades de columna y artefactos. Probar por separado cfgs=yes en una compilación exitosa: el grafo de flujo de control no es una trayectoria efectiva de ejecución, ni árbol de dependencias, ni mapa flag→línea completo. Medir presencia y ausencia de campos, estabilidad de ubicaciones, tamaño, tiempo y coste de la captura. Si falta soporte, marcar no disponible; no simular un resultado de GCC 16.1 con la versión instalada.
+**P:** para un GCC que confirme soporte, candidato de invocación (no ejecutado):
+
+~~~sh
+gcc -c demo.c -o demo.o -Wall \
+  -fdiagnostics-add-output=sarif:version=2.1,file=demo.sarif,cfgs=yes
+~~~
+
+La opción add-output añade un destino a los existentes; format/set-output pueden sustituirlos según el manual. Evitar colisiones de archivos y registrar rutas de origen antes de normalizarlas. Validar sintaxis SARIF, relaciones a fuentes y cobertura real de campos. La salida estructurada y los fix-it son evidencia/propuestas, no órdenes a aplicar automáticamente. Revisar parches antes de introducir cambios. No implementar Alfa ni una gramática semiótica con este ensayo.
+
+### G-N09 — Objetivos y aceleradores (GCC-N10)
+
+**D:** offload puede generar código para objetivos configurados o limitarse a fallback en host; -fopenmp/-fopenacc implican -pthread. Los tripletes configurados pueden observarse bajo OFFLOAD_TARGET_NAMES con -v.
+**H:** inventariar objetivos de la herramienta real si se abre un ensayo de aplicaciones paralelas. Separar imagen host, artefactos de dispositivo, runtime y prueba de ejecución; no asumir que un cálculo correcto implica ejecución en el acelerador. No añadir estas flags al kernel ni atribuir NPU, IPU o seL4 a OpenMP.
+**P:** laboratorio de usuario diferido hasta que exista un dispositivo/objetivo compatible y una pregunta experimental concreta.
+
+### G-N10 — Lenguajes no C y alcance (GCC-N02/N06/N08/N09)
+
+**D:** diferencias de runtime, ABI, selección de lenguaje y comprobaciones tardías (por ejemplo -Wselector). El manual también cubre lenguajes que no forman parte del kernel C.
+**H:** si una herramienta del build está escrita en otro lenguaje, estudiar su cadena por separado, distinguiendo herramienta host del binario objetivo; en ausencia de esa dependencia, conservar la lectura para investigaciones posteriores. No atribuir a los mecanismos de ObjC ni a los módulos de C++ un efecto en Linux que no se haya observado.
+**P:** inventario de lenguajes de las herramientas realmente utilizadas. No hay prueba C++/Objective-C ni offload en Gentoo en esta revisión.
+
+## 3. Matriz de decisiones y evidencias
+
+| Decisión o cambio | Evidencia mínima | Qué no permite concluir |
+|---|---|---|
+| macro / cabecera | orden, inclusiones, macros, .i y comparación | equivalencia con USE/Kconfig |
+| selección Kbuild | .config efectiva, Makefile, lista y .cmd de objetos, resultado | ejecución funcional de una capacidad |
+| dialecto / builtins / ABI | orden, macros cuando apliquen, objeto y símbolos | que el fuente preprocesado siempre cambia |
+| optimización | IR, .s y .o, misma configuración y versión | que dos objetos distintos implican funcionalidad distinta |
+| diagnóstico / CFG | SARIF/texto, ruta, opciones, estado, versión, archivo de origen | trayectoria efectiva o prueba de ausencia de defectos |
+| Portage | USE efectiva, ebuild, dependencias, configuración y órdenes | relación directa universal con CONFIG_* |
+| offload | objetivo real, artefactos y prueba de ejecución | ejecución en NPU/IPU o autorización Alfa |
+
+## 4. Ficha extensible para las siguientes notas
+
+~~~yaml
+id: G-NXX
+fuente_manual: seccion_y_opcion
+revision: commit_y_version
+estado: D_H_P
+decision_solicitada: identificar
+decision_efectiva: identificar
+interprete: identificar
+etapa: identificar
+hipotesis: identificar
+control: variante_A_y_B
+evidencia: referencias_a_archivos_y_logs
+resultado: pendiente
+limite: identificar
+siguiente: identificar
+~~~
+
+Integrar evidencia real con el [registro del laboratorio](../../laboratorios/gentoo/04-registro-evidencia.md), no mantener dos resultados independientes. D/H/E/P se documentarán por afirmación. Las próximas notas se añadirán al llegar las traducciones nuevas y podrán corregir las anteriores.
+
+## 5. Incidencias editoriales a revisar
+
+El archivo [integracion-gentoo.md](../../laboratorios/gentoo/aula-gcc/integracion-gentoo.md) muestra delimitadores Markdown anómalos (backticks y signos §) en su tabla A02–A08; no se ha corregido aquí porque la revisión actual abre un cuaderno de notas, no modifica la guía de estudio. Las notas editoriales de las secciones traducidas registran discrepancias del original; comprobarlas contra el HTML oficial antes de usar ejemplos como evidencia.
+
+**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0021 cuando se reanude la cola; no se ha iniciado 3.9.

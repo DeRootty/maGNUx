@@ -4,6 +4,8 @@
 
 ## 🚧 En construcción
 
+[Cuaderno de notas GCC y Arch Linux](../../notas/gcc/arch.md) — reservado para su investigación específica.
+
 **Estado:** portada habilitada; desarrollo experimental pendiente.
 
 Este espacio está reservado al laboratorio III del programa de investigación de maGNUx, dedicado a Arch Linux.

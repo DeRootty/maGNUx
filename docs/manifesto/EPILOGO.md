@@ -11,6 +11,8 @@
 
 ## 1. Propósito
 
+El [cuaderno de notas de investigación](../notas/README.md) complementa este epílogo con observaciones técnicas separadas de los postulados del manifiesto. Su primera área es [GCC y sus laboratorios](../notas/gcc/README.md).
+
 Este epílogo conserva la memoria del proceso intelectual que ha dado forma a maGNUx (*managed GNU Linux*). No pretende clausurar el manifiesto, sino dejar constancia de cómo sus postulados han evolucionado mediante la reflexión de su autor, el contraste técnico y el diálogo asistido por inteligencia artificial.
 
 Las ideas aquí recogidas no nacieron como un cuerpo doctrinal acabado. Cada etapa ha planteado problemas cuya resolución ha permitido descubrir nuevas relaciones, revisar interpretaciones anteriores y ampliar el horizonte del proyecto. Se distinguen, por ello, los postulados del autor, las aportaciones de ChatGPT como instrumento de contraste y formalización, y las derivas conceptuales surgidas de esa interacción.

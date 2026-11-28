@@ -1,0 +1,19 @@
+# Notas de maGNUx — cuaderno de investigación
+
+> [Documentación](../README.md) · [Inicio](../../README.md) · [Epílogo y notas](../manifesto/EPILOGO.md)
+
+Este apartado conserva las observaciones que surgen al estudiar documentación técnica y al contrastarla con los laboratorios. Complementa el epílogo, que conserva la evolución conceptual del manifiesto. No modifica sus postulados ni atribuye a los autores de las fuentes técnicas las interpretaciones de maGNUx.
+
+## Áreas de estudio
+
+| Área | Entrada | Estado |
+|---|---|---|
+| GCC | [Notas comunes y cuadernos por laboratorio](gcc/README.md) | Primera revisión documental: 28-11-2026; abierta a nuevas incorporaciones. |
+
+## Regla de incorporación
+
+Las observaciones nuevas se registrarán en su área y en el laboratorio pertinente, con referencia a la fuente y a la versión examinada. No se mezclarán las notas propias con una traducción de terceros. Cada nota distinguirá lo documentado, la interpretación experimental, la pregunta pendiente y la evidencia efectivamente obtenida. Las conclusiones pueden cambiar tras los ensayos; la rectificación debe conservar la referencia a la nota anterior.
+
+La lectura técnica se organiza alrededor de una metodología común, no de cuatro copias de un mismo manual. Gentoo es el laboratorio activo; Slackware y Arch Linux tienen cuadernos reservados para su investigación propia; LFS aporta una referencia acotada al kernel vanilla. Una nota común es una pregunta o mecanismo transferible, no un resultado transferido.
+
+[Laboratorios](../laboratorios/README.md) · [Manifiesto](../manifesto/01-manifiesto.md)

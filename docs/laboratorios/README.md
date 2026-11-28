@@ -6,6 +6,8 @@ Programa de investigación sobre la configuración y compilación del kernel Lin
 
 ## Entradas a los laboratorios
 
+[Notas GCC — mecanismos comunes y cuadernos por laboratorio](../notas/gcc/README.md). Gentoo activo; Slackware, Arch y LFS con preguntas reservadas, sin resultados trasladados.
+
 | Laboratorio | Distribución | Estado | Acceso |
 |---|---|---|---|
 | I | Gentoo | En desarrollo | [Entrar](gentoo/README.md) · [Aula general](gentoo/aula-general/README.md) · [Aula de integración: GCC en español](gentoo/aula-gcc/README.md) |

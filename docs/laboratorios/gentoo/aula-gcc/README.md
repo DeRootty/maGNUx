@@ -13,12 +13,13 @@ El aula tiene una doble finalidad: estudiar en español el manual de GCC en su o
 
 No se pretende inferir todavía una arquitectura semiótica ni una gramática para otras distribuciones. Primero se debe aprender y verificar el funcionamiento de los mecanismos reales.
 
-## Dos planos de lectura
+## Planos de lectura
 
 | Plano | Contenido |
 |---|---|
 | [Manual GCC en español](manual/README.md) | Traducción directa del original inglés, capítulo por capítulo; conservar opciones, código, términos y referencias. |
 | [Adaptación experimental para Gentoo](integracion-gentoo.md) | Aplicación del conocimiento a flags, cabeceras y compilador; ejercicios y evidencias separados de la traducción. |
+| [Notas GCC y Gentoo](../../../notas/gcc/gentoo.md) · [Notas comunes y otros laboratorios](../../../notas/gcc/README.md) | Cuaderno evolutivo de observaciones, hipótesis, límites y pruebas pendientes. |
 | [Edición técnica anterior](../../../gcc/README.md) | Material comentado e histórico de consulta, no se computa como traducción íntegra del manual. |
 | [Protocolo de traducción y control](protocolo.md) | Inventario, procedencia, terminología, revisión y criterio de completitud. |
 
