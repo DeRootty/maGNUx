@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial; bloques 0004–0007, cuatro de los diez de la sección 3.5; pendiente de revisión humana.  
-**Original:** [gcc/doc/invoke.texi, líneas 2990–3889](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L2990-L3889) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.  
+**Estado:** traducción parcial; bloques 0004–0008, cinco de los diez de la sección 3.5; pendiente de revisión humana.  
+**Original:** [gcc/doc/invoke.texi, líneas 2990–4149](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L2990-L4149) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.  
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- @node C++ Dialect Options
@@ -742,10 +742,236 @@ No utiliza el soporte de símbolos débiles, aunque lo proporcione el enlazador.
 @opindex fno-ext-numeric-literals
 -->
 
+### -fext-numeric-literals (solo C++ y Objective-C++)
+
+Acepta como extensiones GNU los sufijos de literales numéricos imaginarios, de punto fijo o definidos por la máquina. Cuando esta opción está desactivada, estos sufijos se tratan como sufijos de literales numéricos definidos por el usuario de C++11.
+
+Está habilitada de manera predeterminada para todos los dialectos anteriores a C++11 y todos los dialectos GNU: `-std=c++98`, `-std=gnu++98`, `-std=gnu++11`, `-std=gnu++14`. Está desactivada de manera predeterminada para ISO C++11 y posteriores (`-std=c++11`, ...).
+
+<!-- @opindex nostdinc++ -->
+
+### -nostdinc++
+
+No busca archivos de cabecera en los directorios estándar específicos de C++, pero sigue buscando en los demás directorios estándar. (Esta opción se utiliza al construir la biblioteca C++).
+
+<!-- @opindex flang-info-include-translate
+@opindex fno-lang-info-include-translate
+@opindex flang-info-include-translate-not
+@opindex fno-lang-info-include-translate-not
+-->
+
+### -flang-info-include-translate
+### -flang-info-include-translate-not
+### -flang-info-include-translate=header
+
+Informa de los eventos de traducción de inclusiones. La primera opción indica las traducciones de inclusiones aceptadas; la segunda indica las rechazadas. La forma con *header* informa de las traducciones de inclusiones relacionadas con esa cabecera concreta. Si *header* tiene la forma `"user"` o `<system>`, se resolverá a una cabecera concreta de usuario o del sistema utilizando la ruta de búsqueda de inclusiones.
+
+<!-- @opindex flang-info-module-cmi
+@opindex fno-lang-info-module-cmi
+-->
+
+### -flang-info-module-cmi
+### -flang-info-module-cmi=module
+
+Informa de los nombres de ruta de las interfaces de módulo compiladas (CMI). La primera opción indica todos los nombres de ruta de CMI leídos. La forma con *module* indica la lectura de la CMI de un módulo concreto. *module* puede ser un módulo con nombre o una unidad de cabecera (esta última se indica mediante un nombre de ruta que contiene separadores de directorio o que está delimitado por `<>` o `""`).
+
+<!-- @opindex stdlib -->
+
+### -stdlib=libstdc++,libc++
+
+Cuando G++ está configurado para admitir esta opción, permite especificar bibliotecas de ejecución alternativas de C++. Hay dos opciones disponibles: `libstdc++` (la biblioteca de ejecución de C++ nativa de G++, que es la predeterminada) y `libc++`, que es la biblioteca de ejecución de C++ instalada en algunos sistemas operativos (por ejemplo, las versiones de Darwin a partir de Darwin11). La opción hace que G++ utilice las cabeceras de la biblioteca especificada y emita `-lstdc++` o `-lc++`, respectivamente, cuando se necesita una biblioteca de ejecución de C++ para el enlace.
+
+<!-- @end table -->
+
+Además, las siguientes opciones de advertencia solo tienen significado para programas C++:
+
+<!-- @table @gcctabopt
+@opindex Wabi-tag
+@opindex Wno-abi-tag
+-->
+
+### -Wabi-tag (solo C++ y Objective-C++)
+
+Advierte cuando se utiliza un tipo con una etiqueta ABI en un contexto que no tiene esa etiqueta ABI. Véase «C++ Attributes» en el [manual original](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/C_002b_002b-Attributes.html) para más información sobre las etiquetas ABI.
+
+<!-- @ref{C++ Attributes}
+@opindex Wabbreviated-auto-in-template-arg
+@opindex Wno-abbreviated-auto-in-template-arg
+-->
+
+### -Wno-abbreviated-auto-in-template-arg
+
+Desactiva el error relativo a un tipo marcador de posición `auto` utilizado dentro de una lista de argumentos de plantilla para declarar una plantilla de función abreviada de C++20, por ejemplo:
+
+~~~cpp
+void f(S<auto>);
+~~~
+
+Esta característica se propuso en la especificación técnica de conceptos (Concepts TS), pero no se adoptó en C++20; en el estándar, un marcador de posición en una declaración de parámetro debe aparecer como especificador de declaración (*decl-specifier*). También puede reducirse el error a una advertencia mediante `-fpermissive` o `-Wno-error=abbreviated-auto-in-template-arg`.
+
+<!-- @opindex Wcomma-subscript
+@opindex Wno-comma-subscript
+-->
+
+### -Wcomma-subscript (solo C++ y Objective-C++)
+
+Advierte sobre el uso de una expresión de coma dentro de una expresión de subíndice. Este uso quedó obsoleto en C++20 y se eliminará en C++23. Sin embargo, una expresión de coma rodeada por `( )` no está obsoleta. Ejemplo:
+
+~~~cpp
+void f(int *a, int b, int c) {
+    a[b,c];     // deprecated in C++20, invalid in C++23
+    a[(b,c)];   // OK
+}
+~~~
+
+En C++23 es válido tener expresiones separadas por comas en un subíndice cuando se encuentra un operador de subíndice sobrecargado que admite el número y los tipos de argumentos adecuados. Para el código que no es válido en C++23, pero que era válido, aunque obsoleto, en C++20, G++ aceptará la sintaxis anteriormente válida con una advertencia pedante que puede desactivarse mediante `-Wno-comma-subscript`.
+
+Está habilitada de manera predeterminada con `-std=c++20`, salvo si se especifica `-Wno-deprecated`, y a partir de `-std=c++23` independientemente de `-Wno-deprecated`. Antes de `-std=c++20`, se habilita mediante la especificación explícita de `-Wdeprecated`.
+
+Esta advertencia se convierte en un error mediante `-pedantic-errors` en modo C++23 o posterior.
+
+<!-- @opindex Wctad-maybe-unsupported
+@opindex Wno-ctad-maybe-unsupported
+-->
+
+### -Wctad-maybe-unsupported (solo C++ y Objective-C++)
+
+Advierte cuando se realiza la deducción de argumentos de plantillas de clase (CTAD) sobre un tipo que no tiene guías de deducción escritas explícitamente. Esta advertencia señala los casos en que CTAD ha tenido éxito únicamente porque el compilador ha sintetizado las guías de deducción implícitas, lo que podría no coincidir con la intención del programador. Algunas guías de estilo permiten CTAD solo en los tipos que se acogen expresamente a ella (*opt-in*); es decir, en los tipos diseñados para admitir CTAD. Esta advertencia puede suprimirse mediante el siguiente patrón:
+
+~~~cpp
+struct allow_ctad_t; // any name works
+template <typename T> struct S {
+  S(T) { }
+};
+// Guide with incomplete parameter type will never be considered.
+S(allow_ctad_t) -> S<void>;
+~~~
+
+<!-- @opindex Wctor-dtor-privacy
+@opindex Wno-ctor-dtor-privacy
+-->
+
+### -Wctor-dtor-privacy (solo C++ y Objective-C++)
+
+Advierte cuando una clase parece inutilizable porque todos sus constructores o destructores son privados y no tiene amigos ni funciones miembro estáticas públicas. También advierte si no hay métodos no privados y existe al menos una función miembro privada que no es un constructor ni un destructor.
+
+<!-- @opindex Wdangling-reference
+@opindex Wno-dangling-reference
+-->
+
+### -Wdangling-reference (solo C++ y Objective-C++)
+
+Advierte cuando una referencia está vinculada a un objeto temporal cuyo tiempo de vida ha terminado. Por ejemplo:
+
+~~~cpp
+int n = 1;
+const int& r = std::max(n - 1, n + 1); // r is dangling
+~~~
+
+En el ejemplo anterior se crean dos objetos temporales, uno por cada argumento, y se devuelve una referencia a uno de ellos. Sin embargo, ambos objetos temporales se destruyen al final de la expresión completa, por lo que la referencia `r` queda colgante. Esta advertencia también detecta referencias colgantes en las listas de inicialización de miembros:
+
+~~~cpp
+const int& f(const int& i) { return i; }
+struct S {
+  const int &r; // r is dangling
+  S() : r(f(10)) { }
+};
+~~~
+
+También se comprueban las funciones miembro, pero únicamente su argumento objeto:
+
+~~~cpp
+struct S {
+   const S& self () { return *this; }
+};
+const S& s = S().self(); // s is dangling
+~~~
+
+Ciertas funciones son seguras a este respecto, por ejemplo `std::use_facet`: reciben y devuelven una referencia, pero no devuelven uno de sus argumentos, lo que puede inducir a error a la advertencia. Tales funciones pueden excluirse de la advertencia rodeándolas con una directiva `#pragma`:
+
+~~~cpp
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdangling-reference"
+const T& foo (const T&) { ... }
+#pragma GCC diagnostic pop
+~~~
+
+La directiva `#pragma` también puede rodear la clase; en ese caso, la advertencia se desactivará para todas las funciones miembro.
+
+`-Wdangling-reference` también advierte sobre código como
+
+~~~cpp
+auto p = std::minmax(1, 2);
+~~~
+
+donde `std::minmax` devuelve `std::pair<const int&, const int&>`, y ambas referencias quedan colgantes después del final de la expresión completa que contiene la llamada a `std::minmax`.
+
+La advertencia no se emite para clases similares a `std::span`. Consideramos que las clases de la forma:
+
+~~~cpp
+template<typename T>
+struct Span {
+  T* data_;
+  std::size len_;
+};
+~~~
+
+son similares a `std::span`; es decir, la clase no es una unión, tiene un miembro de datos de tipo puntero y un destructor trivial.
+
+La advertencia puede desactivarse mediante el atributo `gnu::no_dangling` (véase «C++ Attributes» en el [manual original](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/C_002b_002b-Attributes.html)).
+
+<!-- @pxref{C++ Attributes} -->
+
+Esta advertencia se habilita mediante `-Wextra`.
+
+<!-- @opindex Wdelete-non-virtual-dtor
+@opindex Wno-delete-non-virtual-dtor
+-->
+
+### -Wdelete-non-virtual-dtor (solo C++ y Objective-C++)
+
+Advierte cuando se utiliza `delete` para destruir una instancia de una clase que tiene funciones virtuales y un destructor no virtual. No es seguro eliminar una instancia de una clase derivada a través de un puntero a una clase base si esta no tiene un destructor virtual. Esta advertencia se habilita mediante `-Wall`.
+
+<!-- @opindex Wdeprecated-copy
+@opindex Wno-deprecated-copy
+-->
+
+### -Wdeprecated-copy (solo C++ y Objective-C++)
+
+Advierte de que la declaración implícita de un constructor de copia o un operador de asignación de copia está obsoleta si la clase tiene un constructor de copia o un operador de asignación de copia proporcionado por el usuario, en C++11 y posteriores. Esta advertencia se habilita mediante `-Wextra`.
+
+<!-- @opindex Wdeprecated-copy-dtor
+@opindex Wno-deprecated-copy-dtor
+-->
+
+### -Wdeprecated-copy-dtor (solo C++ y Objective-C++)
+
+Similar a `-Wdeprecated-copy`, pero también considera obsoleta la declaración si la clase tiene un destructor proporcionado por el usuario.
+
+<!-- @opindex Wdeprecated-enum-enum-conversion
+@opindex Wno-deprecated-enum-enum-conversion
+-->
+
+### -Wno-deprecated-enum-enum-conversion (solo C++ y Objective-C++)
+
+Desactiva la advertencia relativa al caso en el que las conversiones aritméticas usuales se aplican a operandos de los cuales uno es de tipo enumerado y el otro es de un tipo enumerado diferente. Esta conversión quedó obsoleta en C++20. Por ejemplo:
+
+~~~cpp
+enum E1 { e };
+enum E2 { f };
+int k = f - e;
+~~~
+
+`-Wdeprecated-enum-enum-conversion` está habilitada de manera predeterminada con `-std=c++20`. En dialectos anteriores a C++20, esta advertencia puede habilitarse mediante `-Wenum-conversion` o `-Wdeprecated`.
+
+<!-- @opindex Wdeprecated-enum-float-conversion
+@opindex Wno-deprecated-enum-float-conversion
+-->
+
 ---
 
-**Nota editorial (fuera de la traducción):** se conserva el encabezado `-fno-assume-sane-operators-new` tal como figura en el original; la descripción y las entradas de índice utilizan `-fno-assume-sane-operators-new-delete`. No se corrige silenciosamente la discrepancia. Las marcas de índice se conservan en comentarios Markdown; los ejemplos de código se mantienen en el idioma original. La tabla interior de valores de `-fdump-lang-` queda cerrada en el bloque 0006; la tabla exterior de opciones continúa en el siguiente fragmento.
+**Nota editorial (fuera de la traducción):** se conserva el encabezado `-fno-assume-sane-operators-new` tal como figura en el original; la descripción y las entradas de índice utilizan `-fno-assume-sane-operators-new-delete`. No se corrige silenciosamente la discrepancia. Las marcas de índice se conservan en comentarios Markdown; los ejemplos de código se mantienen en el idioma original. La tabla de opciones de compilación queda cerrada y comienza la de advertencias específicas de C++ en el bloque 0008. Se conserva literalmente `std::size len_;` en el ejemplo de Span, tal como aparece en el original; no se ha corregido ni compilado el ejemplo. La tabla de advertencias continúa en el siguiente fragmento.
 
-**Punto de continuación:** bloque `0008-03-05-invoke.texi`, líneas 3890–4149. Comienza con `@item -fext-numeric-literals`.
+**Punto de continuación:** bloque `0009-03-05-invoke.texi`, líneas 4150–4394. Comienza con `@item -Wno-deprecated-enum-float-conversion`.
 
 [Anterior: 3.4](03-04-dialecto-c.md) · [Índice](README.md) · 3.6 pendiente.
