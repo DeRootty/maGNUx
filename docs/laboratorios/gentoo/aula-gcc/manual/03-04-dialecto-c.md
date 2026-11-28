@@ -401,4 +401,4 @@ Establece el orden predeterminado de almacenamiento de los escalares en estructu
 
 **Punto de continuación:** sección 3.5, bloque `0004-03-05-invoke.texi`, líneas 2990–3219, comenzando por `@node C++ Dialect Options`.
 
-[Anterior: 3.3](03-03-compilar-cpp.md) · [Índice](README.md) · 3.5 pendiente.
+[Anterior: 3.3](03-03-compilar-cpp.md) · [Índice](README.md) · [Siguiente: 3.5 (parcial)](03-05-dialecto-cpp.md)
