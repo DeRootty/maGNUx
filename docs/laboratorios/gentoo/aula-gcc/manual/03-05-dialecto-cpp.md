@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial; bloques 0004–0010, siete de los diez de la sección 3.5; pendiente de revisión humana.  
-**Original:** [gcc/doc/invoke.texi, líneas 2990–4673](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L2990-L4673) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.  
+**Estado:** traducción parcial; bloques 0004–0011, ocho de los diez de la sección 3.5; pendiente de revisión humana.  
+**Original:** [gcc/doc/invoke.texi, líneas 2990–4914](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L2990-L4914) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.  
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- @node C++ Dialect Options
@@ -1404,10 +1404,209 @@ Advierte si se utiliza una conversión explícita al estilo antiguo (estilo C) a
 @cindex warning for overloaded virtual function
 -->
 
+### -Woverloaded-virtual (solo C++ y Objective-C++)
+### -Woverloaded-virtual=n
+
+Advierte cuando una declaración de función oculta funciones virtuales de una clase base. Por ejemplo, en:
+
+~~~cpp
+struct A {
+  virtual void f();
+};
+
+struct B: public A {
+  void f(int); // does not override
+};
+~~~
+
+la versión de `f` de la clase `A` queda oculta en `B`, y código como:
+
+~~~cpp
+B* b;
+b->f();
+~~~
+
+no compila.
+
+En los casos en que las distintas signaturas no son accidentales, la solución más sencilla es añadir una declaración using a la clase derivada para dejar de ocultar la función de la clase base; por ejemplo, añadir `using A::f;` a `B`.
+
+El sufijo de nivel opcional controla el comportamiento cuando todas las declaraciones de la clase derivada redefinen funciones virtuales de la clase base, aunque no se redefinan todas las funciones de la clase base:
+
+~~~cpp
+struct C {
+  virtual void f();
+  virtual void f(int);
+};
+
+struct D: public C {
+  void f(int); // does override
+}
+~~~
+
+Es menos probable que este patrón sea un error; si D solo se utiliza virtualmente, el usuario podría haber decidido que la semántica de la clase base para algunas de las sobrecargas es adecuada.
+
+En el nivel 1, este caso no produce una advertencia; en el nivel 2, sí. `-Woverloaded-virtual` por sí sola selecciona el nivel 2. El nivel 1 está incluido en `-Wall`.
+
+<!-- @opindex Wno-pmf-conversions
+@opindex Wpmf-conversions
+-->
+
+### -Wno-pmf-conversions (solo C++ y Objective-C++)
+
+Desactiva el diagnóstico de la conversión de un puntero a función miembro vinculado a un objeto en un puntero ordinario.
+
+<!-- @opindex Wsign-promo
+@opindex Wno-sign-promo
+-->
+
+### -Wsign-promo (solo C++ y Objective-C++)
+
+Advierte cuando la resolución de sobrecargas elige una promoción desde un tipo sin signo o enumerado a un tipo con signo, en lugar de una conversión a un tipo sin signo del mismo tamaño. Las versiones anteriores de G++ intentaban conservar el carácter sin signo, pero el estándar exige el comportamiento actual.
+
+<!-- @opindex Wtemplates
+@opindex Wno-templates
+-->
+
+### -Wtemplates (solo C++ y Objective-C++)
+
+Advierte cuando se encuentra una declaración de plantilla primaria. Algunas reglas de programación no permiten las plantillas, y esta opción puede utilizarse para hacer cumplir esa regla. La advertencia está inactiva dentro de un archivo de cabecera del sistema, como los de la STL, por lo que se puede seguir utilizando la STL. También se pueden instanciar o especializar plantillas.
+
+<!-- @opindex Wmismatched-new-delete
+@opindex Wno-mismatched-new-delete
+-->
+
+### -Wmismatched-new-delete (solo C++ y Objective-C++)
+
+Advierte de las incompatibilidades entre las llamadas a `operator new` u `operator delete` y la correspondiente llamada a la función de asignación o desasignación de memoria. Esto incluye las invocaciones de `operator delete` de C++ con punteros devueltos por formas incompatibles de `operator new`, o por otras funciones que asignan objetos para los que `operator delete` no es una función de desasignación adecuada, así como las llamadas a otras funciones de desasignación con punteros devueltos por `operator new` para los que la función de desasignación no es adecuada.
+
+Por ejemplo, la expresión `delete` de la función siguiente se diagnostica porque no corresponde a la forma de array de la expresión `new` que devolvió el puntero utilizado como argumento. De manera similar, también se diagnostica la llamada a `free`.
+
+~~~cpp
+void f ()
+{
+  int *a = new int[n];
+  delete a;   // warning: mismatch in array forms of expressions
+
+  char *p = new char[n];
+  free (p);   // warning: mismatch between new and free
+}
+~~~
+
+La opción relacionada `-Wmismatched-dealloc` diagnostica incompatibilidades entre funciones de asignación y desasignación distintas de `operator new` y `operator delete`.
+
+`-Wmismatched-new-delete` está incluida en `-Wall`.
+
+<!-- @opindex Wmismatched-tags
+@opindex Wno-mismatched-tags
+-->
+
+### -Wmismatched-tags (solo C++ y Objective-C++)
+
+Advierte sobre declaraciones de estructuras, clases y plantillas de clase, y sus especializaciones, con una palabra clave de clase (*class-key*) que no coincide con la definición, o con la primera declaración si no se proporciona una definición.
+
+Por ejemplo, la declaración `struct Object` en la lista de argumentos de `draw` desencadena la advertencia. Para evitarla, elimine la palabra clave de clase redundante `struct` o sustitúyala por `class` para que coincida con su definición.
+
+~~~cpp
+class Object {
+public:
+  virtual ~Object () = 0;
+};
+void draw (struct Object*);
+~~~
+
+No es incorrecto declarar una clase con la palabra clave de clase `struct`, como muestra el ejemplo anterior. La opción `-Wmismatched-tags` pretende ayudar a conseguir un estilo coherente en las declaraciones de clases. En código destinado a ser portable a compiladores basados en Windows, la advertencia ayuda a prevenir referencias sin resolver debidas a la diferencia en la codificación de nombres (*mangling*) de los símbolos declarados con distintas palabras clave de clase. La opción puede utilizarse por sí sola o junto con `-Wredundant-tags`.
+
+<!-- @opindex Wmultiple-inheritance
+@opindex Wno-multiple-inheritance
+-->
+
+### -Wmultiple-inheritance (solo C++ y Objective-C++)
+
+Advierte cuando se define una clase con varias clases base directas. Algunas reglas de programación no permiten la herencia múltiple, y esta opción puede utilizarse para hacer cumplir esa regla. La advertencia está inactiva dentro de un archivo de cabecera del sistema, como los de la STL, por lo que se puede seguir utilizando la STL. También se pueden definir clases que utilicen indirectamente la herencia múltiple.
+
+<!-- @opindex Wvirtual-inheritance
+@opindex Wno-virtual-inheritance
+-->
+
+### -Wvirtual-inheritance
+
+Advierte cuando se define una clase con una clase base directa virtual. Algunas reglas de programación no permiten la herencia múltiple, y esta opción puede utilizarse para hacer cumplir esa regla. La advertencia está inactiva dentro de un archivo de cabecera del sistema, como los de la STL, por lo que se puede seguir utilizando la STL. También se pueden definir clases que utilicen indirectamente la herencia virtual.
+
+<!-- @opindex Wvirtual-move-assign
+@opindex Wno-virtual-move-assign
+-->
+
+### -Wno-virtual-move-assign
+
+Suprime las advertencias sobre la herencia de una clase base virtual con un operador de asignación por movimiento no trivial de C++11. Esto es peligroso porque, si se puede alcanzar la clase base virtual por más de un camino, se efectúa el movimiento varias veces, lo que puede hacer que ambos objetos terminen en el estado posterior al movimiento (*moved-from*). Si el operador de asignación por movimiento está escrito de manera que evite mover desde un objeto que ya se encuentra en ese estado, puede desactivarse esta advertencia.
+
+<!-- @opindex Wnamespaces
+@opindex Wno-namespaces
+-->
+
+### -Wnamespaces
+
+Advierte cuando se abre una definición de espacio de nombres. Algunas reglas de programación no permiten los espacios de nombres, y esta opción puede utilizarse para hacer cumplir esa regla. La advertencia está inactiva dentro de un archivo de cabecera del sistema, como los de la STL, por lo que se puede seguir utilizando la STL. También pueden utilizarse directivas using y nombres cualificados.
+
+<!-- @opindex Wtemplate-body
+@opindex Wno-template-body
+-->
+
+### -Wno-template-body (solo C++ y Objective-C++)
+
+Desactiva el diagnóstico de errores durante el análisis sintáctico de una plantilla y, en su lugar, emite un error únicamente cuando se instancia la plantilla. Este indicador también puede utilizarse para reducir tales errores a advertencias mediante `Wno-error=` o `-fpermissive`.
+
+<!-- @opindex Wtemplate-id-cdtor
+@opindex Wno-template-id-cdtor
+-->
+
+### -Wno-template-id-cdtor (solo C++ y Objective-C++)
+
+Desactiva la advertencia sobre el uso de un *simple-template-id* como *declarator-id* de un constructor o destructor, que dejó de ser válido en C++20 mediante el informe de defecto DR 2237. Por ejemplo:
+
+~~~cpp
+template<typename T> struct S {
+  S<T>(); // should be S();
+  ~S<T>();  // should be ~S();
+};
+~~~
+
+`-Wtemplate-id-cdtor` está habilitada de manera predeterminada con `-std=c++20`; también se habilita mediante `-Wc++20-compat`.
+
+<!-- @opindex Wtemplate-names-tu-local
+@opindex Wno-template-names-tu-local
+-->
+
+### -Wtemplate-names-tu-local
+
+Advierte cuando el cuerpo de una plantilla oculta una exposición de una entidad local a una unidad de traducción (*translation-unit-local*). En la mayoría de los casos, hacer referencia a una entidad local a una unidad de traducción (como una declaración con vinculación interna) dentro de una entidad que se emite en la interfaz de módulo compilada (CMI) de un módulo constituye un error. Sin embargo, dentro del inicializador de una variable o en el cuerpo de una función no inline, esto no constituye una exposición y no se emite ningún error.
+
+Esto puede hacer que las plantillas de variables o funciones se vuelvan accidentalmente inutilizables si hacen referencia a tal entidad, porque las demás unidades de traducción que importen la plantilla nunca podrán instanciarla. Esta advertencia intenta detectar los casos en los que esto podría ocurrir. La presencia de una instanciación explícita silencia la advertencia.
+
+Este indicador se habilita mediante `-Wextra`.
+
+<!-- @opindex Wexpose-global-module-tu-local
+@opindex Wno-expose-global-module-tu-local
+-->
+
+### -Wno-expose-global-module-tu-local
+
+La exposición de una entidad local a una unidad de traducción desde una interfaz de módulo no es válida, ya que puede provocar infracciones de la regla de definición única (ODR) que se manifiesten en errores de enlace u otros comportamientos inesperados. Sin embargo, muchas bibliotecas existentes declaran entidades locales a una unidad de traducción (TU-local) en su interfaz, y en algunos casos puede resultar difícil evitar la exposición de esas entidades.
+
+Como extensión, GCC permite la exposición de variables y funciones internas que se declararon en el fragmento de módulo global. Esta advertencia indica cuándo se ha producido una exposición no válida de este tipo y puede silenciarse mediante pragmas de diagnóstico, bien en el lugar de la exposición, bien en el punto de la declaración interna. Esto también se aplica a las declaraciones `export using` que nombran tales entidades.
+
+Cuando se combina con `-Wtemplate-names-tu-local`, GCC también advierte sobre las referencias a entidades TU-local que no constituyen una exposición en los cuerpos de las plantillas. Tales plantillas pueden seguir instanciándose en otras unidades de traducción, pero se aplican los riesgos antes mencionados relativos a la exposición de entidades locales a una unidad de traducción.
+
+Esta advertencia está habilitada de manera predeterminada y se convierte en un error mediante `-pedantic-errors`.
+
+<!-- @opindex Wexternal-tu-local
+@opindex Wno-external-tu-local
+-->
+
 ---
 
-**Nota editorial (fuera de la traducción):** se conserva el encabezado `-fno-assume-sane-operators-new` tal como figura en el original; la descripción y las entradas de índice utilizan `-fno-assume-sane-operators-new-delete`. No se corrige silenciosamente la discrepancia. Las marcas de índice se conservan en comentarios Markdown; los ejemplos de código se mantienen en el idioma original. La tabla de opciones de compilación queda cerrada y comienza la de advertencias específicas de C++ en el bloque 0008. Se conserva literalmente `std::size len_;` en el ejemplo de Span, tal como aparece en el original; no se ha corregido ni compilado el ejemplo. En el bloque 0009 se conserva el encabezado `-Wno-elaborated-enum-base` y la descripción afirmativa del original, sin reconciliarlos; también se conserva la ausencia de punto y coma en la última sentencia del ejemplo de `initializer_list`. En el bloque 0010 se conservan los encabezados negativos `-Wno-pessimizing-move` y `-Wno-redundant-move` y las descripciones afirmativas del original; no se reconcilian ni se modifica su sentido. La tabla de advertencias continúa en el siguiente fragmento.
+**Nota editorial (fuera de la traducción):** se conserva el encabezado `-fno-assume-sane-operators-new` tal como figura en el original; la descripción y las entradas de índice utilizan `-fno-assume-sane-operators-new-delete`. No se corrige silenciosamente la discrepancia. Las marcas de índice se conservan en comentarios Markdown; los ejemplos de código se mantienen en el idioma original. La tabla de opciones de compilación queda cerrada y comienza la de advertencias específicas de C++ en el bloque 0008. Se conserva literalmente `std::size len_;` en el ejemplo de Span, tal como aparece en el original; no se ha corregido ni compilado el ejemplo. En el bloque 0009 se conserva el encabezado `-Wno-elaborated-enum-base` y la descripción afirmativa del original, sin reconciliarlos; también se conserva la ausencia de punto y coma en la última sentencia del ejemplo de `initializer_list`. En el bloque 0010 se conservan los encabezados negativos `-Wno-pessimizing-move` y `-Wno-redundant-move` y las descripciones afirmativas del original; no se reconcilian ni se modifica su sentido. En el bloque 0011 se conservan la ausencia de punto y coma tras la definición de D, la grafía `Wno-error=` sin guion inicial y la referencia a la herencia múltiple en la descripción de `-Wvirtual-inheritance`, tal como aparecen en el original. La tabla de advertencias continúa en el siguiente fragmento.
 
-**Punto de continuación:** bloque `0011-03-05-invoke.texi`, líneas 4674–4914. Comienza con `@item -Woverloaded-virtual`.
+**Punto de continuación:** bloque `0012-03-05-invoke.texi`, líneas 4915–5179. Comienza con `@item -Wno-external-tu-local`.
 
 [Anterior: 3.4](03-04-dialecto-c.md) · [Índice](README.md) · 3.6 pendiente.
