@@ -51,6 +51,12 @@ Ensayar las seis transiciones dirigidas entre Gentoo, Slackware y Arch, incluido
 
 Una transición rechazada por incompatibilidad es un resultado válido de seguridad, pero no un éxito de conmutación. Un rollback debe recuperar el contexto anterior verificablemente; si una acción irreversible no tiene recuperación definida, no debe entrar en la prueba de continuidad. Ensayar primero en máquinas virtuales o entornos aislados y con datos desechables.
 
+### Extensión: semiosis concurrentes y perspectiva de sesión
+
+El autor amplía el objetivo: DebianZ (servicio continuo), GentooZ (ingeniería) y SteamZ OS (gaming) pueden coexistir conceptualmente en una sesión sobre LinuxZ, con perspectivas seleccionables por COMM. La configuración semiótica de RAM es condición necesaria del modelo. No se presupone que los adaptadores existan ni que haya que sustituir los laboratorios Gentoo, Slackware, Arch y LFS.
+
+**Propuesta de contraste posterior, no ensayo ejecutado:** en Zalty, después de acreditar las bases de configuración y atribución semiótica, comenzar con tres cargas representativas aisladas, no tres distribuciones completas: servicio con transacciones y objetivo de continuidad predefinido, compilación verificable, carga gráfica o de latencia reproducible. Mantener boot ID, kernel y configuración efectivos; medir identidad de sesión y dominios, referencias semióticas, contratos, recursos, tiempos de respuesta, resultados de compilación, latencia gráfica si procede, errores y recuperación. Comparar cargas aisladas, concurrentes y cambios de perspectiva; ensayar saturación controlada, denegación de una petición fuera de contrato y revocación. No confundir presentación de perfiles con compatibilidad distributiva demostrada. El criterio de éxito exige atribución verificable, protección efectiva y continuidad dentro de tolerancias fijadas de antemano, no eternidad ni ausencia total de interferencia. Un fallo del núcleo común puede afectar a todos. Véase [la condición semiótica](../arquitectura/03-estratos.md#configuración-semiótica-como-condición-de-coexistencia).
+
 ## 4. Teseo y la identidad temporal
 
 La paradoja del barco de Teseo sirve para formular una pregunta, no para resolverla por analogía: ¿qué condiciones permiten transformar componentes de una máquina sin perder la identidad de la entidad computacional? Una copia reconstruida desde piezas o estados anteriores plantea el problema adicional de la bifurcación de identidad.
