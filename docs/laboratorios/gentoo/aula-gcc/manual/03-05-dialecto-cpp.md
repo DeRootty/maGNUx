@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial; bloque 0004, primero de los diez de la sección 3.5; pendiente de revisión humana.  
-**Original:** [gcc/doc/invoke.texi, líneas 2990–3219](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L2990-L3219) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.  
+**Estado:** traducción parcial; bloques 0004–0005, dos de los diez de la sección 3.5; pendiente de revisión humana.  
+**Original:** [gcc/doc/invoke.texi, líneas 2990–3442](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L2990-L3442) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.  
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- @node C++ Dialect Options
@@ -166,10 +166,209 @@ int v5 = u8"text"_udl3;
 
 El cambio en los tipos de los literales de cadena y de carácter UTF-8 introduce incompatibilidades con ISO C++11 y estándares posteriores. Por ejemplo, el código siguiente está bien formado conforme a ISO C++11, pero está mal formado cuando se especifica `-fchar8_t`.
 
+~~~cpp
+const char *cp = u8"xx";// error: invalid conversion from
+                        //        `const char8_t*' to `const char*'
+int f(const char*);
+auto v = f(u8"xx");     // error: invalid conversion from
+                        //        `const char8_t*' to `const char*'
+std::string s{u8"xx"};  // error: no matching function for call to
+                        //        `std::basic_string<char>::basic_string()'
+using namespace std::literals;
+s = u8"xx"s;            // error: conversion from
+                        //        `basic_string<char8_t>' to non-scalar
+                        //        type `basic_string<char>' requested
+~~~
+
+<!-- @opindex fcheck-new
+@opindex fno-check-new
+-->
+
+### -fcheck-new
+
+Comprueba que el puntero devuelto por `operator new` no sea nulo antes de intentar modificar el almacenamiento asignado. Esta comprobación normalmente es innecesaria porque el estándar C++ especifica que `operator new` solo devuelve `0` si se declara con `throw()`, en cuyo caso el compilador comprueba siempre el valor devuelto, incluso sin esta opción. En todos los demás casos, cuando `operator new` tiene una especificación de excepciones no vacía, el agotamiento de la memoria se indica lanzando `std::bad_alloc`. Véase también `new (nothrow)`.
+
+<!-- @opindex fconcepts
+@opindex fno-concepts
+-->
+
+### -fconcepts
+
+Habilita la compatibilidad con la característica de conceptos (*Concepts*) de C++ para restringir los argumentos de las plantillas. Con `-std=c++20` y posteriores, los conceptos forman parte del estándar del lenguaje, por lo que `-fconcepts` está habilitada de manera predeterminada.
+
+Algunas construcciones que permitía la especificación técnica anterior *C++ Extensions for Concepts Technical Specification*, ISO 19217 (2015), pero que no se incorporaron al estándar, podían habilitarse adicionalmente mediante `-fconcepts-ts`. La opción `-fconcepts-ts` quedó obsoleta en GCC 14 y se eliminó en GCC 15; se espera que los usuarios conviertan su código a los conceptos de C++20.
+
+<!-- @opindex fconcepts-diagnostics-depth -->
+
+### -fconcepts-diagnostics-depth=n
+
+Especifica la profundidad máxima de repetición de errores durante el diagnóstico recursivo de un fallo de satisfacción de restricciones. El valor predeterminado es 1.
+
+<!-- @opindex fconstexpr-depth -->
+
+### -fconstexpr-depth=n
+
+Establece en *n* la profundidad máxima de evaluación anidada de las funciones constexpr de C++11. Es necesario un límite para detectar la recursión interminable durante la evaluación de expresiones constantes. El mínimo especificado por el estándar es 512.
+
+<!-- @opindex fconstexpr-cache-depth -->
+
+### -fconstexpr-cache-depth=n
+
+Establece en *n* el nivel máximo de profundidad de evaluación anidada de las funciones constexpr de C++11 que se almacenará en caché. Se trata de una heurística que establece un compromiso entre la velocidad de compilación (cuando la caché evita cálculos repetidos) y el consumo de memoria (cuando la caché crece mucho debido a evaluaciones altamente recursivas). El valor predeterminado es 8. Es probable que muy pocos usuarios quieran ajustarlo, pero si su código realiza cálculos constexpr intensivos, quizá desee experimentar para encontrar el valor que mejor le funcione.
+
+<!-- @opindex fconstexpr-fp-except
+@opindex fno-constexpr-fp-except
+-->
+
+### -fconstexpr-fp-except
+
+El anexo F del estándar C especifica que las excepciones de coma flotante IEC559 encontradas en tiempo de compilación no deben detener la compilación. Históricamente, los compiladores de C++ no han seguido esta indicación, sino que han tratado la división por cero en coma flotante como no constante, aunque tenga un valor bien definido. Este indicador indica al compilador que dé prioridad al anexo F sobre otras reglas que establecen que una operación concreta no está definida.
+
+~~~cpp
+constexpr float inf = 1./0.; // OK with -fconstexpr-fp-except
+~~~
+
+<!-- @opindex fconstexpr-loop-limit -->
+
+### -fconstexpr-loop-limit=n
+
+Establece en *n* el número máximo de iteraciones de un bucle en las funciones constexpr de C++14. Es necesario un límite para detectar bucles infinitos durante la evaluación de expresiones constantes. El valor predeterminado es 262144 (`1<<18`).
+
+<!-- @opindex fconstexpr-ops-limit -->
+
+### -fconstexpr-ops-limit=n
+
+Establece el número máximo de operaciones durante una sola evaluación constexpr. Incluso cuando el número de iteraciones de un único bucle está limitado por el límite anterior, si hay varios bucles anidados y cada uno tiene muchas iteraciones, aunque todavía menos que el límite anterior, o si en el cuerpo de algún bucle o incluso fuera de un bucle hay que evaluar demasiadas expresiones, la evaluación constexpr resultante podría tardar demasiado.
+
+El valor predeterminado es 33554432 (`1<<25`).
+
+<!-- @opindex fcontracts
+@opindex fno-contracts
+-->
+
+### -fcontracts
+
+Habilita la compatibilidad con la característica de contratos (*Contracts*) de C++, tal como se especifica en el borrador de trabajo de C++26 (N5003).
+
+Cuando se incumple un contrato de cumplimiento obligatorio u observado (véase `-fcontract-evaluation-semantic` más abajo), se llama a un manejador de incumplimiento; la biblioteca estándar proporciona un manejador predeterminado que emite información sobre el contrato que ha fallado.
+
+Los usuarios pueden sustituir el manejador de incumplimiento predeterminado definiendo:
+
+~~~cpp
+void
+handle_contract_violation (const std::contracts::contract_violation&);
+~~~
+
+<!-- @opindex fcontract-evaluation-semantic -->
+
+### -fcontract-evaluation-semantic=semantic
+
+Establece en *semantic* la semántica con la que se evaluarán los contratos.
+
+Los valores disponibles para el modo de evaluación son:
+
+- `ignored`: se omitirán las comprobaciones de contratos, sin añadir comprobaciones ni en tiempo de compilación ni en tiempo de ejecución.
+- `observed`: se realizan las comprobaciones de contratos (en tiempo de ejecución) y, si alguna falla, se llama a un manejador que permite acciones como registrar información o emitir advertencias en tiempo de ejecución. Cuando el manejador retorna, la ejecución del código continúa. En tiempo de compilación, se realizan las comprobaciones para las evaluaciones `constexpr`; en este caso se emite un diagnóstico si falla la comprobación.
+- `enforce`: se realizan las comprobaciones de contratos y se llama al manejador si alguna falla. Cuando el manejador retorna, se termina la ejecución del código, impidiendo que continúe más allá del caso fallido. En tiempo de compilación, las comprobaciones se aplican a `constexpr` y, si alguna falla, el programa está mal formado; se emitirá un error.
+- `quick_enforce`: se realizan las comprobaciones de contratos (en tiempo de ejecución) y, si alguna falla, la ejecución termina inmediatamente (sin llamar a ningún manejador). En tiempo de compilación no hay diferencia de comportamiento entre esta opción y el caso `enforce`, puesto que no se invoca ningún manejador en tiempo de compilación.
+
+<!-- @opindex fcontracts-conservative-ipa
+@opindex fno-contracts-conservative-ipa
+-->
+
+### -fcontracts-conservative-ipa
+
+Impide que el análisis interprocedimental actúe cuando el cuerpo de una función inline es visible en una determinada unidad de traducción (TU). Esto contempla el caso en que se permite que las condiciones de evaluación de contratos difieran entre unidades de traducción, lo que significa que tales acciones serían potencialmente incorrectas.
+
+<!-- @opindex fcontract-checks-outlined
+@opindex fno-contract-checks-outlined
+-->
+
+### -fcontract-checks-outlined
+
+De manera predeterminada, las comprobaciones de contratos correspondientes a las condiciones `pre` y `post` se expanden en línea dentro de los cuerpos de las funciones. Esta opción hace que, en su lugar, se cree una pequeña función (que contiene las comprobaciones) a la que se llama en la posición pertinente. Esto permite aplicar criterios diferentes a la compilación de las comprobaciones y a la del resto del cuerpo de la función.
+
+<!-- @opindex fcontract-disable-optimized-checks
+@opindex fno-contract-disable-optimized-checks
+-->
+
+### -fcontract-disable-optimized-checks
+
+Cuando las comprobaciones de las condiciones `pre` y `post` se extraen a funciones separadas (utilizando `-fcontract-checks-outlined`), esta opción desactiva los pasos de optimización para dichas funciones, lo que puede evitar la omisión no deseada de pasos de comprobación.
+
+<!-- @opindex fcontracts-client-check -->
+
+### -fcontracts-client-check=mode
+
+Esta opción habilita la inserción de comprobaciones en los puntos de llamada (comprobación en el lado del llamador).
+
+El valor de *mode* determina qué comprobaciones de contratos se realizan:
+
+- `none`: ninguna comprobación en el lado del llamador/cliente (valor predeterminado).
+- `pre`: las precondiciones se comprueban en el lado del llamador/cliente.
+- `all`: tanto las precondiciones como las poscondiciones se comprueban en el lado del llamador/cliente.
+
+<!-- @opindex fcontracts-definition-check -->
+
+### -fcontracts-definition-check=mode
+
+Esta opción introduce la posibilidad de desactivar las comprobaciones en el lado de la función llamada/de la definición, que de otro modo están habilitadas de manera predeterminada cuando la característica de contratos está activa.
+
+La variable *mode* tiene los valores `on` y `off`.
+
+<!-- @opindex fcoroutines
+@opindex fno-coroutines
+-->
+
+### -fcoroutines
+
+Habilita la compatibilidad con la extensión de corrutinas de C++. Con `-std=c++20` y posteriores, las corrutinas forman parte del estándar del lenguaje, por lo que `-fcoroutines` está habilitada de manera predeterminada.
+
+<!-- @opindex fdiagnostics-all-candidates
+@opindex fno-diagnostics-all-candidates
+-->
+
+### -fdiagnostics-all-candidates
+
+Permite que el frontal de C++ indique todos los candidatos cuando falla la resolución de sobrecargas, incluso cuando se selecciona una función eliminada.
+
+### -fdump-lang-
+### -fdump-lang-switch
+### -fdump-lang-switch-options
+### -fdump-lang-switch-options=filename
+
+Controla el volcado de información específica de C++. Las partes *options* y *filename* se comportan como se describe en la opción `-fdump-tree`. Se aceptan los siguientes valores de *switch*:
+
+<!-- @table @samp -->
+
+#### all
+
+Habilita todos los siguientes.
+
+<!-- @opindex fdump-lang-class -->
+
+#### class
+
+Vuelca información de la jerarquía de clases. Se emite información de las tablas virtuales a menos que se especifique `slim`.
+
+<!-- @opindex fdump-lang-module -->
+
+#### module
+
+Vuelca información de módulos. Las opciones `lineno` (ubicaciones), `graph` (alcanzabilidad), `blocks` (agrupaciones), `uid` (serialización), `alias` (fusionable), `asmname` (Elrond), `eh` (mapeador) y `vops` (macros) pueden proporcionar información adicional.
+
+<!-- @opindex fdump-lang-raw -->
+
+#### raw
+
+Vuelca los datos brutos del árbol interno.
+
+<!-- @opindex fdump-lang-tinst -->
+
 ---
 
-**Nota editorial (fuera de la traducción):** se conserva el encabezado `-fno-assume-sane-operators-new` tal como figura en el original; la descripción y las entradas de índice utilizan `-fno-assume-sane-operators-new-delete`. No se corrige silenciosamente la discrepancia. Las marcas de índice se conservan en comentarios Markdown; los ejemplos de código se mantienen en el idioma original. La tabla exterior de opciones continúa en el siguiente fragmento.
+**Nota editorial (fuera de la traducción):** se conserva el encabezado `-fno-assume-sane-operators-new` tal como figura en el original; la descripción y las entradas de índice utilizan `-fno-assume-sane-operators-new-delete`. No se corrige silenciosamente la discrepancia. Las marcas de índice se conservan en comentarios Markdown; los ejemplos de código se mantienen en el idioma original. La tabla exterior de opciones y la tabla interior de valores de `-fdump-lang-` continúan en el siguiente fragmento.
 
-**Punto de continuación:** bloque `0005-03-05-invoke.texi`, líneas 3220–3442. Comienza con el ejemplo de incompatibilidad de `char8_t` anunciado al final del bloque 0004.
+**Punto de continuación:** bloque `0006-03-05-invoke.texi`, líneas 3443–3664. Comienza con `@item tinst`, dentro de los valores de `-fdump-lang-`.
 
 [Anterior: 3.4](03-04-dialecto-c.md) · [Índice](README.md) · 3.6 pendiente.
