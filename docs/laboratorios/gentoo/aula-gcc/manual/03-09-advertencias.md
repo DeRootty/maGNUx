@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0021–0031; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 6566–9285](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L9285) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción parcial, bloques 0021–0032; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 6566–9521](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L9521) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- @node Warning Options
@@ -2015,10 +2015,186 @@ char arr2[3] __attribute__((nonstring)) = "bar"; /* No warning.  */
 
 Esta advertencia está habilitada por `-Wextra`. Si está habilitada `-Wc++-compat`, la advertencia tiene una redacción ligeramente diferente y advierte incluso si la declaración que se está inicializando tiene la advertencia `nonstring`, ya que en C++ tales inicializaciones son un error.
 
+<!-- Marcas de índice del bloque 0032
+@opindex Wno-array-parameter
+@opindex Warray-parameter
+@opindex Wattribute-alias
+@opindex Wno-attribute-alias
+@opindex Wbidi-chars=
+@opindex Wbidi-chars
+@opindex Wno-bidi-chars
+@opindex Wno-bool-compare
+@opindex Wbool-compare
+@opindex Wno-bool-operation
+@opindex Wbool-operation
+@opindex Wno-duplicated-branches
+@opindex Wduplicated-branches
+@opindex Wno-duplicated-cond
+@opindex Wduplicated-cond
+@opindex Wno-frame-address
+@opindex Wframe-address
+@opindex Wno-discarded-qualifiers
+@opindex Wdiscarded-qualifiers
+@opindex Wno-discarded-array-qualifiers
+@opindex Wdiscarded-array-qualifiers
+@opindex Wno-incompatible-pointer-types
+@opindex Wincompatible-pointer-types
+@opindex Wno-int-conversion
+@opindex Wint-conversion
+@opindex Wzero-as-null-pointer-constant
+@opindex Wno-zero-as-null-pointer-constant
+@opindex Wzero-length-bounds
+@opindex Wno-zero-length-bounds
+-->
+
+### -Warray-compare
+
+Advierte sobre comparaciones de igualdad y relacionales entre dos operandos de tipo array. Esta comparación quedó obsoleta en C++20. Por ejemplo:
+
+~~~c
+int arr1[5];
+int arr2[5];
+bool same = arr1 == arr2;
+~~~
+
+`-Warray-compare` está habilitada por `-Wall`.
+
+### -Warray-parameter / -Warray-parameter=n
+
+Advierte sobre redeclaraciones de funciones que implican parámetros de tipos array o puntero de clases o formas incoherentes, y permite detectar accesos fuera de los límites de dichos parámetros mediante advertencias como `-Warray-bounds`.
+
+Si la primera declaración de la función utiliza la forma de array para declarar un parámetro, se supone que el límite especificado en el array es el número mínimo de elementos que se espera proporcionar en las llamadas a la función y el número máximo de elementos a los que esta accede. No proporcionar argumentos de tamaño suficiente o acceder a más elementos que el máximo puede diagnosticarse mediante advertencias como `-Warray-bounds` o `-Wstringop-overflow`. En el nivel 1, la advertencia diagnostica incoherencias que implican parámetros de array declarados mediante la forma `T[static N]`.
+
+Por ejemplo, la advertencia se activa para la segunda declaración de `f` porque la primera, con la palabra clave `static`, especifica que el argumento de array debe tener al menos cuatro elementos, mientras que la segunda permite pasar a `f` un array de cualquier tamaño.
+
+~~~c
+void f (int[static 4]);
+void f (int[]);           // warning (inconsistent array form)
+
+void g (void)
+{
+  int *p = (int *)malloc (1 * sizeof (int));
+  f (p);                  // warning (array too small)
+  ...
+}
+~~~
+
+En el nivel 2, la advertencia también se activa para redeclaraciones que implican cualquier otra incoherencia en las formas de argumentos de array o puntero que denotan tamaños de arrays. Los punteros y arrays de límite no especificado se consideran equivalentes y no provocan una advertencia.
+
+~~~c
+void g (int*);
+void g (int[]);     // no warning
+void g (int[8]);    // warning (inconsistent array bound)
+~~~
+
+`-Warray-parameter=2` está incluida en `-Wall`. La opción `-Wvla-parameter` activa advertencias sobre incoherencias similares que implican argumentos de arrays de longitud variable.
+
+La forma abreviada de la opción `-Warray-parameter` equivale a `-Warray-parameter=2`. La forma negativa `-Wno-array-parameter` equivale a `-Warray-parameter=0`.
+
+### -Wattribute-alias=n / -Wno-attribute-alias
+
+Advierte sobre declaraciones que utilizan `alias` y atributos similares cuyo destino es incompatible con el tipo del alias. Véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html).
+
+#### -Wattribute-alias=1
+
+El nivel de advertencia predeterminado de la opción `-Wattribute-alias` diagnostica incompatibilidades entre el tipo de la declaración del alias y el de su destino. Tales incompatibilidades suelen indicar errores.
+
+#### -Wattribute-alias=2
+
+En este nivel, `-Wattribute-alias` también diagnostica casos en los que los atributos de la declaración del alias son más restrictivos que los atributos aplicados a su destino. Estas discrepancias pueden dar lugar a una generación incorrecta de código. En otros casos pueden ser inocuas y podrían resolverse simplemente añadiendo el atributo que falta al destino. Como comparación, véase la opción `-Wmissing-attributes`, que controla los diagnósticos cuando la declaración del alias es menos restrictiva que el destino, en lugar de más restrictiva.
+
+Entre los atributos considerados se incluyen `alloc_align`, `alloc_size`, `cold`, `const`, `hot`, `leaf`, `malloc`, `nonnull`, `noreturn`, `nothrow`, `pure`, `returns_nonnull` y `returns_twice`.
+
+`-Wattribute-alias` equivale a `-Wattribute-alias=1`. Este es el valor predeterminado. Puede deshabilitar estas advertencias mediante `-Wno-attribute-alias` o `-Wattribute-alias=0`.
+
+### -Wbidi-chars=[none|unpaired|any|ucn]
+
+Advierte sobre caracteres de control bidireccional UTF-8 potencialmente engañosos en comentarios, literales de cadena, constantes de carácter e identificadores. Tales caracteres pueden cambiar la dirección de escritura de izquierda a derecha a derecha a izquierda (y viceversa), lo que puede provocar confusión entre el orden lógico y el orden visual. Esto puede ser peligroso; por ejemplo, puede parecer que un fragmento de código no está comentado cuando en realidad sí lo está.
+
+GCC admite tres niveles de advertencia. El predeterminado es `-Wbidi-chars=unpaired`, que advierte sobre contextos bidireccionales terminados incorrectamente. `-Wbidi-chars=none` desactiva la advertencia. `-Wbidi-chars=any` advierte sobre cualquier uso de caracteres de control bidireccional.
+
+De manera predeterminada, esta advertencia no advierte sobre UCN (nombres universales de caracteres). Sin embargo, es posible activar dicha comprobación mediante `-Wbidi-chars=unpaired,ucn` o `-Wbidi-chars=any,ucn`. Utilizar `-Wbidi-chars=ucn` es válido y equivale a `-Wbidi-chars=unpaired,ucn` si no se ha especificado previamente `-Wbidi-chars=any`.
+
+### -Wbool-compare
+
+Advierte sobre una expresión booleana comparada con un valor entero distinto de `true`/`false`. Por ejemplo, la siguiente comparación siempre es falsa:
+
+~~~c
+int n = 5;
+...
+if ((n > 1) == 2) { ... }
+~~~
+
+Esta advertencia está habilitada por `-Wall`.
+
+### -Wbool-operation
+
+Advierte sobre operaciones sospechosas en expresiones de tipo booleano. Por ejemplo, la negación bit a bit de un booleano es muy probablemente un error en el programa. Para C, esta advertencia también advierte sobre el incremento o decremento de un booleano, lo que rara vez tiene sentido. (En C++, decrementar un booleano siempre es inválido. Incrementar un booleano es inválido en C++17 y está obsoleto en los demás casos).
+
+Esta advertencia está habilitada por `-Wall`.
+
+### -Wduplicated-branches
+
+Advierte cuando un if-else tiene ramas idénticas. Esta advertencia detecta casos como:
+
+~~~c
+if (p != NULL)
+  return 0;
+else
+  return 0;
+~~~
+
+No advierte cuando ambas ramas contienen únicamente una sentencia nula. Esta advertencia también advierte sobre operadores condicionales:
+
+~~~c
+  int i = x ? *p : *p;
+~~~
+
+### -Wduplicated-cond
+
+Advierte sobre condiciones duplicadas en una cadena if-else-if. Por ejemplo, advierte sobre el código siguiente:
+
+~~~c
+if (p->q != NULL) { ... }
+else if (p->q != NULL) { ... }
+~~~
+
+### -Wframe-address
+
+Advierte cuando se llama a `__builtin_frame_address` o `__builtin_return_address` con un argumento mayor que 0. Tales llamadas pueden devolver valores indeterminados o provocar la terminación anómala del programa. La advertencia está incluida en `-Wall`.
+
+### -Wno-discarded-qualifiers (solo C y Objective-C)
+
+No advierte si se descartan calificadores de tipo en punteros. Normalmente, el compilador advierte si una variable `const char *` se pasa a una función que acepta un parámetro `char *`. Esta opción puede utilizarse para suprimir dicha advertencia.
+
+### -Wno-discarded-array-qualifiers (solo C y Objective-C)
+
+No advierte si se descartan calificadores de tipo de arrays que son destinos de punteros. Normalmente, el compilador advierte si una variable `const int (*)[]` se pasa a una función que acepta un parámetro `int (*)[]`. Esta opción puede utilizarse para suprimir dicha advertencia.
+
+### -Wno-incompatible-pointer-types (solo C y Objective-C)
+
+No advierte cuando existe una conversión entre punteros que tienen tipos incompatibles. Esta advertencia es para casos no cubiertos por `-Wno-pointer-sign`, que advierte sobre el paso o la asignación de argumentos de puntero con diferente carácter con o sin signo.
+
+De manera predeterminada, en C99 y dialectos posteriores de C, GCC trata esta cuestión como un error. El error puede rebajarse a advertencia mediante `-fpermissive` (junto con determinados otros errores), o solo para este error mediante `-Wno-error=incompatible-pointer-types`.
+
+Esta advertencia se convierte en error mediante `-pedantic-errors`.
+
+### -Wno-int-conversion (solo C y Objective-C)
+
+No advierte sobre conversiones incompatibles de entero a puntero y de puntero a entero. Esta advertencia se refiere a conversiones implícitas; para conversiones explícitas pueden utilizarse las advertencias `-Wno-int-to-pointer-cast` y `-Wno-pointer-to-int-cast`.
+
+De manera predeterminada, en C99 y dialectos posteriores de C, GCC trata esta cuestión como un error. El error puede rebajarse a advertencia mediante `-fpermissive` (junto con determinados otros errores), o solo para este error mediante `-Wno-error=int-conversion`.
+
+Esta advertencia se convierte en error mediante `-pedantic-errors`.
+
+### -Wzero-as-null-pointer-constant
+
+Advierte cuando se utiliza un literal `0` como constante de puntero nulo.
+
 ---
 
-**Nota editorial (fuera de la traducción):** los bloques 0021–0028 cubren las líneas 6566–8556 de forma consecutiva. Los archivos 0025–0028 coinciden por SHA de blob con la rama de exportación. Se ha conservado la autorreferencia del texto de -Wuse-after-free=2 («As at level 2»), así como la notación @= con su variable de operador y el identificador parm en la explicación de -Wunused-but-set-variable=3. La referencia temporal al estándar C++17 en -Wsequence-point sigue la redacción del original. Se conservan las grafías `-Wc++17compat` y `-Wc++20compat`, las entradas repetidas de `-Wincompatible-pointer-types` y los ejemplos tal como aparecen en la fuente aportada, incluido `void n (S<N>) {2}` y los tamaños de búfer de 13 y 23 bytes. Los comentarios de código se conservan en inglés; las marcas Texinfo de índice quedan en comentarios Markdown, y las tablas anidadas se representan mediante encabezados de nivel inferior. No se han ejecutado ejemplos ni reconstruido índices generales. Pendientes revisión humana y cotejo completo con el HTML oficial.
+**Nota editorial (fuera de la traducción):** los bloques 0021–0032 cubren las líneas 6566–9521 de forma consecutiva. Los archivos 0029–0032 coinciden por SHA de blob con la rama de exportación. Las marcas de índice de esta tanda se conservan agrupadas por bloque en comentarios Markdown; los ejemplos se han trasladado desde el Texinfo, decodificando sus escapes y manteniendo los comentarios en inglés. Se agrupa la entrada negativa -Wno-stringop-overflow al cierre de 0029 con las positivas del 0030. Se conserva la redacción del original para -Wno-stringop-overread, el paréntesis sobrante en el límite de strncat y la mención de «advertencia nonstring» al final de 0031; quedan para cotejo editorial. Los archivos 0025–0028 coinciden por SHA de blob con la rama de exportación. Se ha conservado la autorreferencia del texto de -Wuse-after-free=2 («As at level 2»), así como la notación @= con su variable de operador y el identificador parm en la explicación de -Wunused-but-set-variable=3. La referencia temporal al estándar C++17 en -Wsequence-point sigue la redacción del original. Se conservan las grafías `-Wc++17compat` y `-Wc++20compat`, las entradas repetidas de `-Wincompatible-pointer-types` y los ejemplos tal como aparecen en la fuente aportada, incluido `void n (S<N>) {2}` y los tamaños de búfer de 13 y 23 bytes. Los comentarios de código se conservan en inglés; las marcas Texinfo de índice quedan en comentarios Markdown, y las tablas anidadas se representan mediante encabezados de nivel inferior. No se han ejecutado ejemplos ni reconstruido índices generales. Pendientes revisión humana y cotejo completo con el HTML oficial.
 
-**Punto de continuación:** bloque `0032-03-09-invoke.texi`, entrada `-Warray-compare`.
+**Punto de continuación:** bloque `0033-03-09-invoke.texi`, líneas 9522–9751; entrada `-Wzero-length-bounds`.
 
 [Anterior: 3.8](03-08-formato-diagnosticos.md) · [Índice](README.md) · 3.10 pendiente.
