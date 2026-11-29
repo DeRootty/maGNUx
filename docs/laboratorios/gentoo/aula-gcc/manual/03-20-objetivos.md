@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0095–0108; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [invoke.texi, líneas 21145–24150](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L24150), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`. GCC 16.1.0.
+**Estado:** traducción parcial, bloques 0095–0110; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [invoke.texi, líneas 21145–24664](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L24664), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`. GCC 16.1.0.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0095, invoke.texi 21145–21414 -->
@@ -3286,10 +3286,475 @@ Esta ISA está implementada por el núcleo AVR mínimo y solo se admite para ens
 
 <!-- @end table -->
 
+
+<!-- Bloque 0109, invoke.texi 24151–24384 -->
+
+<!-- @opindex mabsdata -->
+
+### -mabsdata
+
+Presupone que todos los datos con almacenamiento estático son accesibles mediante instrucciones LDS / STS. Solo tiene efecto en dispositivos Tiny reducidos como ATtiny40. Véase también el atributo de variable `absdata` (AVR Attributes).
+
+<!-- @opindex mcvt -->
+
+### -mcvt
+
+Utiliza una tabla de vectores compacta. Algunos dispositivos admiten una CVT con solo cuatro entradas: 0=Reset, 1=NMI, 2=IRQ de prioridad 1, 3=IRQ de prioridad 0. Enlaza código de arranque de `crtmcu-cvt.o` en lugar del habitual `crtmcu.o`. Además de proporcionar una tabla compacta, el código de arranque establece el bit `CPUINT_CTRLA.CPUINT_CVT`, que habilita la CVT en el dispositivo.
+
+Si no desea que el código de arranque establezca `CPUINT_CTRLA.CPUINT_CVT`, puede satisfacer el símbolo `__init_cvt` para que el código correspondiente deje de incorporarse desde `libmcu.a`. Por ejemplo, puede enlazar con `-Wl,--defsym,__init_cvt=0`.
+
+El código de arranque CVT está disponible desde [AVR-LibC v2.3](https://github.com/avrdudes/avr-libc/issues/1010).
+
+<!-- @opindex mdouble -->
+
+<!-- @opindex mlong-double -->
+
+### -mdouble=bits
+
+### -mlong-double=bits
+
+Establece el tamaño (en bits) del tipo `double` o `long double`, respectivamente. Los valores posibles de bits son 32 y 64. Que se admita un valor específico depende de las opciones de configuración `--with-double=` y `--with-long-double=` ([opciones de configuración](https://gcc.gnu.org/install/configure.html#avr)); lo mismo se aplica a los valores predeterminados.
+
+<!-- @opindex mgas-isr-prologues -->
+
+### -mgas-isr-prologues
+
+Las rutinas de servicio de interrupción (ISR) pueden utilizar la pseudoinstrucción `__gcc_isr` admitida por GNU Binutils. Si se habilita esta opción, todavía puede deshabilitarse para ISR individuales mediante el atributo de función `no_gccisr` (AVR Attributes). Se activa de manera predeterminada si está habilitada la optimización (pero no con `-Og`; véase Optimize Options) y GNU Binutils admite [PR21683](https://sourceware.org/PR21683).
+
+<!-- @opindex mint8 -->
+
+### -mint8
+
+Presupone que `int` es un entero de 8 bits. Afecta al tamaño de todos los tipos: `char` ocupa 1 byte, `int` 1 byte, `long` 2 bytes y `long long` 4 bytes. Esta opción no se ajusta a los estándares C, pero reduce el tamaño del código.
+
+<!-- @opindex mmain-is-OS_task -->
+
+### -mmain-is-OS_task
+
+No guarda registros en `main`. El efecto es el mismo que añadir el atributo `OS_task` (AVR Attributes) a `main`. Se activa de manera predeterminada si se habilita la optimización.
+
+<!-- @opindex mno-call-main -->
+
+<!-- @opindex mcall-main -->
+
+### -mno-call-main
+
+No ejecuta `main` mediante
+
+<!-- @example -->
+
+~~~text
+XCALL  main
+XJMP   exit
+~~~
+
+<!-- @end example -->
+
+En su lugar, coloca `main` en la sección [`.init9`](https://avrdudes.github.io/avr-libc/avr-libc-user-manual/mem_sections.html#sec_dot_init), de manera que no se requiere una llamada. Al establecer esta opción, el usuario afirma que `main` no retornará.
+
+Puede utilizarse en dispositivos con recursos muy limitados para ahorrar unos pocos bytes de código y espacio de pila. Funciona como se espera desde [AVR-LibC v2.3](https://github.com/avrdudes/avr-libc/issues/1012). Con versiones anteriores no habrá ganancia de rendimiento.
+
+<!-- @opindex mno-interrupts -->
+
+### -mno-interrupts
+
+El código generado no es compatible con interrupciones de hardware. El tamaño del código es menor.
+
+<!-- @opindex mrelax -->
+
+### -mrelax
+
+Intenta sustituir la instrucción `CALL` o `JMP` por la más corta `RCALL` o `RJMP`, respectivamente, cuando procede. Establecer `-mrelax` solo añade `--mlink-relax` a la línea de órdenes del ensamblador y `--relax` a la del enlazador.
+
+El enlazador efectúa la relajación de saltos porque no se conocen sus desplazamientos antes de ubicar el código. Por tanto, el ensamblador generado por el compilador es el mismo, pero las instrucciones del ejecutable pueden diferir de las del código ensamblador.
+
+Debe habilitarse la relajación si se necesitan stubs del enlazador; véase la sección sobre `EIND` y stubs más adelante.
+
+<!-- @opindex mpmem-wrap-around -->
+
+<!-- @opindex mno-pmem-wrap-around -->
+
+### -mpmem-wrap-around
+
+Habilita el retorno circular del contador de programa durante la relajación del enlace.
+
+<!-- @opindex mrodata-in-ram -->
+
+### -mrodata-in-ram
+
+### -mno-rodata-in-ram
+
+Ubica las secciones `.rodata` de datos de solo lectura en RAM o en memoria de programa, respectivamente. Para la mayoría de los dispositivos no hay elección y esta opción actúa más bien como una aserción.
+
+Desde la versión 14 y para dispositivos AVR64* y AVR128*, `.rodata` se ubica por defecto en flash, siempre que se disponga del soporte necesario de GNU Binutils ([PR31124](https://sourceware.org/PR31124)). En ese caso, `-mrodata-in-ram` permite volver a la disposición anterior con `.rodata` en RAM.
+
+<!-- @opindex mtiny-stack -->
+
+### -mtiny-stack
+
+Solo modifica los 8 bits inferiores del puntero de pila.
+
+<!-- @opindex mfract-convert-truncate -->
+
+### -mfract-convert-truncate
+
+Permite utilizar truncamiento en lugar de redondeo hacia cero para tipos fraccionarios de punto fijo.
+
+<!-- @opindex nodevicelib -->
+
+### -nodevicelib
+
+No enlaza con la biblioteca específica del dispositivo de AVR-LibC `libmcu.a`.
+
+Obsérvese que desde AVR-LibC v2.3 esa biblioteca contiene código esencial para el funcionamiento correcto de un programa. En particular, contiene partes del código de arranque como [ `__init_sp` ](https://github.com/avrdudes/avr-libc/issues/1011) para inicializar el puntero de pila con el símbolo `__stack`, [ `__init_cvt` ](https://github.com/avrdudes/avr-libc/issues/1010) para configurar el hardware para utilizar una tabla de vectores compacta con `-mcvt`, [ `__call_main` ](https://github.com/avrdudes/avr-libc/issues/1012) para llamar a `main` y `exit`, y [ `__do_flmap_init` ](https://github.com/avrdudes/avr-libc/issues/931) para configurar FLMAP según el símbolo `__flmap`.
+
+<!-- @opindex nodevicespecs -->
+
+### -nodevicespecs
+
+No añade `-specs=device-specs/specs-mcu` a la línea de órdenes del controlador. El usuario asume la responsabilidad de suministrar a los subprocesos, como el compilador propiamente dicho, el ensamblador y el enlazador, opciones apropiadas. Esto significa que debe proporcionar su archivo specs de dispositivo privado mediante `-specs=path-to-specs-file`. Ya no se necesita `-mmcu=mcu`.
+
+También puede sustituir la forma anterior de especificar archivos device-specs personalizados, que requería `-B some-path` apuntando a un directorio con una carpeta denominada `device-specs` que contenía un archivo `specs-mcu`, donde mcu se especificaba mediante `-mmcu=mcu`.
+
+<!-- @opindex Waddr-space-convert -->
+
+<!-- @opindex Wno-addr-space-convert -->
+
+### -Waddr-space-convert
+
+Advierte de conversiones entre espacios de direcciones cuando el espacio resultante no está contenido en el espacio de origen.
+
+<!-- @opindex Wmisspelled-isr -->
+
+<!-- @opindex Wno-misspelled-isr -->
+
+### -Wmisspelled-isr
+
+Advierte si la ISR está mal escrita, es decir, si carece del prefijo __vector. Habilitada por defecto.
+
+<!-- @end table -->
+
+### Opciones de optimización AVR
+
+Las opciones siguientes son puramente de optimización. Las opciones anteriores `-mgas-isr-prologues`, `-mmain-is-OS_task`, `-mno-call-main` y `-mrelax` son solo *casi* opciones de optimización, ya que en raras ocasiones importa la diferencia en generación de código.
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex maccumulate-args -->
+
+### -maccumulate-args
+
+Acumula argumentos salientes de funciones y adquiere/libera el espacio de pila necesario una sola vez en el prólogo/epílogo de la función. Sin esta opción, los argumentos salientes se introducen en la pila antes de llamar y se extraen después. Véase también `-fdefer-pop` (Optimize Options).
+
+Extraer argumentos después de llamar puede ser costoso en AVR, por lo que acumular espacio de pila puede reducir los ejecutables al no tener que retirar argumentos después de cada llamada.
+
+Puede reducir el tamaño del código de funciones que realizan varias llamadas a funciones que reciben sus argumentos en la pila, como las funciones del tipo printf.
+
+<!-- @opindex mbranch-cost -->
+
+### -mbranch-cost=cost
+
+Establece el coste de los saltos condicionales en cost. Los valores razonables son enteros pequeños no negativos. El valor predeterminado es 0.
+
+<!-- @opindex mcall-prologues -->
+
+### -mcall-prologues
+
+Los prólogos/epílogos de funciones se expanden como llamadas a subrutinas apropiadas. El tamaño del código es menor.
+
+<!-- @opindex mfuse-add -->
+
+### -mfuse-add
+
+### -mno-fuse-add
+
+### -mfuse-add=level
+
+Optimiza accesos indirectos a memoria en dispositivos Tiny reducidos. El valor predeterminado es `level=1` con `-Og` y `-O1`, y `level=2` con optimizaciones superiores. Los valores válidos son `0`, `1` y `2`.
+
+<!-- @opindex mfuse-move -->
+
+### -mfuse-move
+
+### -mno-fuse-move
+
+### -mfuse-move=level
+
+Ejecuta una pasada de optimización posterior a la recarga que intenta fusionar instrucciones de movimiento y dividir instrucciones multibyte en operaciones de 8 bits. Por defecto utiliza `level=3` con `-O1`, y `level=23` con optimizaciones superiores. Los valores válidos van de `0` a `23`, un valor de base mixta 3:2:2:2. Cada dígito controla un aspecto de la optimización.
+
+<!-- @opindex mfuse-move2 -->
+
+### -mfuse-move2
+
+Ejecuta una pasada de optimización posterior a la combinación que intenta fusionar instrucciones de movimiento.
+
+<!-- @opindex mstrict-X -->
+
+<!-- Bloque 0110, invoke.texi 24385–24664 -->
+
+### -mstrict-X
+
+Utiliza el registro de direcciones `X` de la manera propuesta por el hardware. Esto significa que solo se utiliza en direccionamiento indirecto, con postincremento o predecremento.
+
+Sin esta opción, `X` puede utilizarse de la misma manera que `Y` o `Z`, lo que se emula mediante instrucciones adicionales. Por ejemplo, cargar un valor con direccionamiento `X+const`, con una pequeña constante no negativa `const < 64`, en un registro Rn, se realiza como sigue:
+
+<!-- @example -->
+
+~~~text
+adiw r26, const   ; X += const
+ld   Rn, X        ; Rn = *X
+sbiw r26, const   ; X -= const
+~~~
+
+<!-- @end example -->
+
+<!-- @opindex msplit-bit-shift -->
+
+### -msplit-bit-shift
+
+Divide desplazamientos multibyte de desplazamiento constante en un desplazamiento de bytes y un desplazamiento residual que no es de bytes. Esta optimización se activa por defecto en `-O2` y superiores, incluido `-Os`, pero no `-Oz`. La división de desplazamientos constantes múltiplos de 8 se controla mediante `-mfuse-move`.
+
+<!-- @opindex msplit-ldst -->
+
+### -msplit-ldst
+
+Divide cargas y almacenamientos multibyte en varias cargas y almacenamientos de bytes. Se activa por defecto en `-O2` y superiores.
+
+<!-- @opindex muse-nonzero-bits -->
+
+### -muse-nonzero-bits
+
+Habilita optimizaciones que solo son posibles cuando ciertos bits de un registro son siempre cero. Se activa por defecto en `-O2` y superiores.
+
+<!-- @end table -->
+
+<!-- @anchor{eind} -->
+
+### `EIND` y dispositivos con más de 128 Ki bytes de flash
+
+<!-- @cindex @code{EIND} -->
+
+Los punteros de la implementación tienen 16 bits de anchura. La dirección de una función o etiqueta se representa como dirección de palabra, por lo que saltos y llamadas indirectos pueden dirigirse a cualquier dirección de código dentro del intervalo de 64 Ki palabras.
+
+Para facilitar saltos indirectos en dispositivos con más de 128 Ki bytes de memoria de programa existe un registro de función especial llamado `EIND`, que actúa como parte más significativa de la dirección objetivo al utilizar instrucciones `EICALL` o `EIJMP`.
+
+El compilador maneja los saltos y llamadas indirectos en estos dispositivos como sigue, con ciertas limitaciones:
+
+<!-- @itemize @bullet -->
+
+<!-- @item -->
+
+El compilador nunca establece `EIND`.
+
+<!-- @item -->
+
+El compilador utiliza `EIND` implícitamente en instrucciones `EICALL`/`EIJMP`, o puede leerlo directamente para emular una llamada/salto indirecto mediante una instrucción `RET`.
+
+<!-- @item -->
+
+El compilador presupone que `EIND` nunca cambia durante el código de arranque ni durante la aplicación. En particular, no se guarda/restaura en prólogos/epílogos de funciones o rutinas de servicio de interrupción.
+
+<!-- @item -->
+
+Para llamadas indirectas a funciones y goto calculados, el enlazador genera *stubs*. Son puntos de salto a veces llamados *trampolines*. Así, la llamada/salto indirecto se dirige a un stub, que contiene un salto directo a la dirección deseada.
+
+<!-- @item -->
+
+Debe activarse la relajación del enlazador para que genere correctamente los stubs en todas las situaciones. Véanse la opción del compilador `-mrelax` y la del enlazador `--relax`. Existen casos límite en que el enlazador debería generar stubs, pero aborta sin relajación y sin mensaje de error útil.
+
+<!-- @item -->
+
+El script de enlace predeterminado está dispuesto para código con `EIND = 0`. Si el código debe funcionar con `EIND != 0`, debe utilizarse un script de enlace personalizado para colocar las secciones cuyos nombres comienzan por `.trampolines` en el segmento al que apunta `EIND`.
+
+<!-- @item -->
+
+El código de arranque de libgcc nunca establece `EIND`. Obsérvese que el código de arranque combina código de libgcc y AVR-LibC. Para el efecto de AVR-LibC en `EIND`, véase el [manual de usuario de AVR-LibC](https://avrdudes.github.io/avr-libc/avr-libc-user-manual/).
+
+<!-- @item -->
+
+Es legítimo que código de arranque específico del usuario configure `EIND` tempranamente, por ejemplo, mediante código de inicialización situado en la sección `.init3`. Este se ejecuta antes del código general de arranque que inicializa RAM y llama a constructores, pero después de la parte de AVR-LibC que establece `EIND` en el segmento en que se ubica la tabla de vectores.
+
+<!-- @example -->
+
+~~~text
+#include <avr/io.h>
+
+static void
+__attribute__((section(".init3"),naked,used,no_instrument_function))
+init3_set_eind (void)
+{
+  __asm volatile ("ldi r24,pm_hh8(__trampolines_start)\n\t"
+                  "out %i0,r24" :: "n" (&EIND) : "r24","memory");
+}
+~~~
+
+<!-- @end example -->
+
+<!-- @noindent -->
+
+El símbolo `__trampolines_start` se define en el script de enlace.
+
+<!-- @item -->
+
+El enlazador genera automáticamente stubs si se cumplen las dos condiciones siguientes:
+
+<!-- @itemize @minus -->
+
+- Se toma la dirección de una etiqueta mediante el modificador `gs` (abreviatura de *generate stubs*) de este modo:
+
+<!-- @example -->
+
+~~~text
+LDI r24, lo8(gs(func))
+LDI r25, hi8(gs(func))
+~~~
+
+<!-- @end example -->
+
+- La ubicación final de esa etiqueta está en un segmento de código *fuera* del segmento en que están los stubs.
+
+<!-- @end itemize -->
+
+<!-- @item -->
+
+El compilador emite estos modificadores `gs` para etiquetas de código en las situaciones siguientes:
+
+<!-- @itemize @minus -->
+
+- Al tomar la dirección de una función o etiqueta de código.
+
+- Goto calculado.
+
+- Si se utiliza la función de guardado de prólogo, véase la
+
+opción de línea de órdenes.
+
+- Tablas de despacho switch/case. Si no desea tales
+
+tablas, puede especificar la opción de línea de órdenes `-fno-jump-tables`.
+
+- Constructores/destructores C y C++ llamados durante el arranque y cierre.
+
+- Si las herramientas encuentran un modificador `gs()` explicado anteriormente.
+
+<!-- @end itemize -->
+
+<!-- @item -->
+
+Los saltos a direcciones no simbólicas como el siguiente *no* se admiten:
+
+<!-- @example -->
+
+~~~text
+int main (void)
+{
+    /* Call function at word address 0x2 */
+    return ((int(*)(void)) 0x2)();
+}
+~~~
+
+<!-- @end example -->
+
+En su lugar debe configurarse un stub, es decir, debe llamarse a la función mediante un símbolo (`func_4` en el ejemplo):
+
+<!-- @example -->
+
+~~~text
+int main (void)
+{
+    extern int func_4 (void);
+
+    /* Call function at byte address 0x4 */
+    return func_4();
+}
+~~~
+
+<!-- @end example -->
+
+y enlazar la aplicación con `-Wl,--defsym,func_4=0x4`. Alternativamente puede definirse `func_4` en el script de enlace.
+
+<!-- @end itemize -->
+
+<!-- @anchor{ramp} -->
+
+### Manejo de los registros de función especial `RAMPD`, `RAMPX`, `RAMPY` y `RAMPZ`
+
+<!-- @cindex @code{RAMPD} -->
+
+<!-- @cindex @code{RAMPX} -->
+
+<!-- @cindex @code{RAMPY} -->
+
+<!-- @cindex @code{RAMPZ} -->
+
+Algunos dispositivos AVR admiten memorias mayores que el intervalo de 64 KiB accesible con punteros de 16 bits. Para acceder a ubicaciones fuera de ese intervalo se utiliza el contenido de un registro `RAMP` como parte alta de la dirección: se concatena el registro de direcciones `X`, `Y` o `Z` con el registro de función especial `RAMPX`, `RAMPY` o `RAMPZ`, respectivamente, para obtener una dirección ancha. De modo similar, `RAMPD` se utiliza junto al direccionamiento directo.
+
+<!-- @itemize -->
+
+<!-- @item -->
+
+El código de arranque inicializa los registros de función especial `RAMP` a cero.
+
+<!-- @item -->
+
+Si se utiliza un espacio de direcciones con nombre (AVR Named Address Spaces) distinto del genérico o `__flash`, se establece `RAMPZ` según sea necesario antes de la operación.
+
+<!-- @item -->
+
+Si el dispositivo admite RAM mayor de 64 KiB y el compilador necesita cambiar `RAMPZ` para realizar una operación, se restablece `RAMPZ` a cero después de ella.
+
+<!-- @item -->
+
+Si el dispositivo dispone de un registro `RAMP` específico, el prólogo/epílogo de ISR guarda/restaura ese SFR y lo inicializa a cero si el código ISR podría utilizarlo (implícitamente).
+
+<!-- @item -->
+
+GCC no admite RAM mayor de 64 KiB para objetivos AVR. Si utiliza ensamblador en línea para leer ubicaciones fuera del intervalo de direcciones de 16 bits y cambia uno de los registros `RAMP`, debe restablecerlo a cero después del acceso.
+
+<!-- @end itemize -->
+
+<!-- @anchor{avr-macros} -->
+
+### Macros incorporadas de AVR
+
+GCC define varias macros incorporadas para que el código del usuario pueda comprobar la presencia o ausencia de características. Casi todas las macros siguientes se deducen de las capacidades del dispositivo y, por tanto, se activan mediante la opción de línea de órdenes `-mmcu=`.
+
+Para más macros incorporadas específicas de AVR, véanse AVR Named Address Spaces y AVR Built-in Functions.
+
+<!-- @table @code -->
+
+### __AVR_ARCH__
+
+Macro incorporada que se resuelve en un número decimal que identifica la arquitectura y depende de `-mmcu=mcu`. Los valores posibles son:
+
+`2`, `25`, `3`, `31`, `35`, `4`, `5`, `51`, `6`
+
+para mcu=`avr2`, `avr25`, `avr3`, `avr31`, `avr35`, `avr4`, `avr5`, `avr51`, `avr6`,
+
+respectivamente, y
+
+`100`, `102`, `103`, `104`, `105`, `106`, `107`
+
+para mcu=`avrtiny`, `avrxmega2`, `avrxmega3`, `avrxmega4`, `avrxmega5`, `avrxmega6`, `avrxmega7`, respectivamente. Si mcu especifica un dispositivo, la macro se establece en consecuencia. Por ejemplo, con `-mmcu=atmega8` se define como `4`.
+
+### __AVR_Device__
+
+Establecer `-mmcu=device` define esta macro incorporada que refleja el nombre del dispositivo. Por ejemplo, `-mmcu=atmega8` define `__AVR_ATmega8__`, `-mmcu=attiny261a` define `__AVR_ATtiny261A__`, etc.
+
+Los nombres de las macros incorporadas siguen el esquema `__AVR_Device__`, donde Device es el nombre del dispositivo según el manual de usuario AVR. La diferencia entre Device en la macro y device en `-mmcu=device` es que este último siempre está en minúsculas.
+
+Si device no es un dispositivo sino únicamente una arquitectura de núcleo como `avr51`, esta macro no se define.
+
+### __AVR_DEVICE_NAME__
+
+Establecer `-mmcu=device` define esta macro incorporada con el nombre del dispositivo. Por ejemplo, con `-mmcu=atmega8` se define como `atmega8`.
+
+Si device no es un dispositivo sino únicamente una arquitectura de núcleo como `avr51`, esta macro no se define.
+
 ---
 
-**Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los ocho adjuntos coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; quedan abiertas tres tablas de ARM al final. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
+**Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los ocho adjuntos coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM queda completo en 0106; AVR continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; queda abierta la tabla de macros AVR al final. Los ocho adjuntos 0103–0110 coinciden por SHA de blob con la rama de exportación. Se incorpora avr-mmcu.texi (copyright © 2012–2026 FSF, generado automáticamente) en el punto @include; los 17 grupos y nombres de dispositivos se conservan. Se conserva la discrepancia del original entre CVE-2021-365465 en el texto y 2021-35465 en la opción, así como -fstack-protector-guard=tls y -mno-apcs-leaf-frame, pendientes de cotejo. Los ejemplos se conservan con escapes Texinfo decodificados. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
 
-**Punto de continuación:** bloque `0109-03-20-invoke.texi`, entrada -mabsdata.
+**Punto de continuación:** bloque `0111-03-20-invoke.texi`, líneas 24665–24923, macro `__AVR_CVT__`.
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md)
