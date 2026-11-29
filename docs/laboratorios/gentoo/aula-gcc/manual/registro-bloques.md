@@ -30,7 +30,11 @@
 | 0022 | invoke.texi, 6792–7072, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.9](03-09-advertencias.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 | 0023 | invoke.texi, 7073–7291, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.9](03-09-advertencias.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 | 0024 | invoke.texi, 7292–7531, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.9](03-09-advertencias.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0025 | invoke.texi, 7532–7815, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.9](03-09-advertencias.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0026 | invoke.texi, 7816–8056, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.9](03-09-advertencias.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0027 | invoke.texi, 8057–8285, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.9](03-09-advertencias.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0028 | invoke.texi, 8286–8556, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.9](03-09-advertencias.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 
-**Próximo:** [0025-03-09-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-09/0025-03-09-invoke.texi), líneas 7532–7815, desde la entrada `-Winit-self`. La sección 3.9 permanece abierta. Los cuatro archivos aportados coinciden por SHA de blob con los de la rama de exportación.
+**Próximo:** [0029-03-09-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-09/0029-03-09-invoke.texi), líneas 8557–8795, desde la entrada `-Wno-invalid-memory-model`. La sección 3.9 permanece abierta. Los ocho archivos aportados (0021–0028) coinciden por SHA de blob con los de la rama de exportación.
 
 No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La traducción se basa en el fragmento aportado por el usuario; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
