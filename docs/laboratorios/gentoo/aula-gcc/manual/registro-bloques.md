@@ -94,7 +94,11 @@
 | 0086 | invoke.texi, 19181–19455, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.18](03-18-generacion-codigo.md) | Traducido; revisión humana y cotejo HTML pendientes |
 | 0087 | invoke.texi, 19456–19633, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.18](03-18-generacion-codigo.md) | Traducido; revisión humana y cotejo HTML pendientes |
 | 0088 | invoke.texi, 19634–19713, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.18](03-18-generacion-codigo.md) | Traducido; sección completa según la cola; revisión humana y cotejo HTML pendientes |
+| 0089 | invoke.texi, 19714–20028, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.19](03-19-desarrolladores.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0090 | invoke.texi, 20029–20331, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.19](03-19-desarrolladores.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0091 | invoke.texi, 20332–20610, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.19](03-19-desarrolladores.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0092 | invoke.texi, 20611–20840, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.19](03-19-desarrolladores.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 
-**Próximo:** [0089-03-19-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-19/0089-03-19-invoke.texi), líneas 19714–20028, nodo `Developer Options`. Los cuatro adjuntos 0085–0088 coinciden por SHA de blob con la rama de exportación, comprobado mediante git hash-object. La sección 3.18 queda completa según la cola.
+**Próximo:** [0093-03-19-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-19/0093-03-19-invoke.texi), líneas 20841–21084, entrada `-ftime-report`. Los cuatro adjuntos 0089–0092 coinciden por SHA de blob con la rama de exportación, comprobado mediante git hash-object. Los marcadores de índice de -ftime-report al final de 0092 se conservan; su entrada comienza en 0093.
 
-No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La entrega 0085–0088 se basa en los fragmentos aportados por el usuario y cotejados con la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
+No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La entrega 0089–0092 se basa en los fragmentos aportados por el usuario y cotejados con la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
