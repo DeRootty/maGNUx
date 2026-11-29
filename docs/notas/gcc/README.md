@@ -277,6 +277,20 @@ Fuente: [3.12 parcial, bloques 0052–0055](../../laboratorios/gentoo/aula-gcc/m
 
 Fuente: [3.12 parcial, bloques 0056–0059](../../laboratorios/gentoo/aula-gcc/manual/03-12-optimizacion.md), invoke.texi 14327–15283. Revisión humana y cotejo HTML pendientes; no hay ensayos nuevos.
 
+### GCC-N47 — Coste previsto, observación y concurrencia (3.12, 0060–0061)
+
+**D:** -fvect-cost-model distingue modelos de rentabilidad y comprobaciones en ejecución; -fprefetch-loop-arrays puede mejorar o empeorar código según su estructura. -fno-guess-branch-probability separa heurísticas del perfil y de probabilidades declaradas. -fstrict-aliasing y su extensión IPA restringen accesos según tipos, no según autoridad. -fallow-store-data-races permite introducir carreras en escrituras sin probar ausencia de acceso concurrente.
+**H:** interés muy alto para LinuxZ y las tablas del Dernel. Diferenciar estimación, observación y garantía; una optimización rentable bajo una carga no garantiza rentabilidad bajo otra. La igualdad del valor escrito no equivale a ausencia de efectos concurrentes. Los límites de representación y acceso del lenguaje no son contratos semióticos, pero condicionan su implementación. No considerar -Ofast ni la introducción de carreras compatibles por defecto con la coexistencia de semioses.
+**P:** contrastar modelos de vectorización y disposición del código en unidades de control; registrar comprobaciones de alineación, dependencias, perfiles y resultados repetidos. Estudiar concurrencia con programas válidos y mecanismos de sincronización, sin ejecutar casos de carrera deliberadamente indefinidos. Medir antes de proponer políticas de flags.
+
+### GCC-N48 — LTO: composición, visibilidad y continuidad de artefactos (3.12, 0062–0063)
+
+**D:** -flto agrega representaciones GIMPLE de objetos participantes y permite optimización interprocedimental entre unidades e incluso lenguajes distintos. El complemento del enlazador informa sobre símbolos accesibles desde fuera. El manual especifica reglas de combinación de flags, requisitos de coincidencia ABI, diagnósticos de tipos incompatibles, estricta compatibilidad de versión del bytecode, limitaciones de portabilidad entre anfitriones y dependencias de la cadena de herramientas. Los objetos fat permiten enlace LTO y convencional; los no fat requieren herramientas compatibles. El particionado y el LTO incremental permiten distintos compromisos de construcción y caché; el límite de entradas de caché es flexible.
+**H:** relevancia muy alta para el acoplamiento ROOT–COMM y la hélice de continuidad. La unidad de fuente, de optimización, de enlace y de autorización pueden diferir. La composición técnica de representaciones no constituye integración contractual. La visibilidad para el optimizador no equivale a autorización de uso. La compatibilidad del código objeto final y la de sus representaciones intermedias deben evaluarse por separado. Una caché reutilizable de compilación no es evidencia histórica de una operativa consumida ni una reserva administrativa garantizada. No inferir que LTO permite integrar componentes arbitrarios o que el compilador verifica el cumplimiento de los contratos maGNUx.
+**P:** ampliar G01 con dos unidades C y una biblioteca estática; comparar enlaces normales y LTO, fat/no fat, símbolos y secciones ELF, órdenes de compilación y enlace, versiones y plugin. Probar particiones y caché incremental solo con soporte comprobado, registrar tamaño, tiempo y corrección de resultados. La mezcla de lenguajes requiere toolchain y bibliotecas de ejecución correspondientes; no implica que Go o Rust participen automáticamente en GCC LTO. No trasladar flags a Kbuild sin verificar soporte, restricciones y efectos.
+
+Fuente: [3.12 parcial, bloques 0060–0063](../../laboratorios/gentoo/aula-gcc/manual/03-12-optimizacion.md), invoke.texi 15284–16150. Revisión humana y cotejo HTML pendientes; no hay ensayos nuevos.
+
 ## Prioridad de experimentación
 
 Primero reproducir las fases y argumentos de una unidad pequeña; después comprobar el efecto del dialecto/entorno, seguir una decisión Kconfig, seguir una decisión del gestor de construcción, y por último contrastar diagnósticos estructurados con evidencias independientes. El [cuaderno Gentoo](gentoo.md) concreta las preguntas en ensayos. Los otros cuadernos se desarrollarán con sus propias fuentes cuando llegue su turno.
@@ -296,4 +310,5 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 - Incorporados bloques 0049–0051; cerrada la sección 3.11 según la cola. Notas GCC-N39–N40; cola 0001–0051 de 383, siguiente 0052. Sin nuevos ensayos.
 - Incorporados bloques 0052–0055; notas GCC-N41–N43; cola 0001–0055 de 383, siguiente 0056. Sin nuevos ensayos.
 - Incorporados bloques 0056–0059; notas GCC-N44–N46; cola 0001–0059 de 383, siguiente 0060. Sin nuevos ensayos.
+- Incorporados bloques 0060–0063; notas GCC-N47–N48; cola 0001–0063 de 383, siguiente 0064. Sin nuevos ensayos.
 - Próximas lecturas: resto de 3.12, 3.13–3.14, 3.16 en adelante, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
