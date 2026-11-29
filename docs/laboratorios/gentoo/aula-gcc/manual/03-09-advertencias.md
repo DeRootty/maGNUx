@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0021–0025; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 6566–7815](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L7815) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción parcial, bloques 0021–0026; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 6566–8056](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L8056) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- @node Warning Options
@@ -957,10 +957,180 @@ Esta advertencia está habilitada por `-Wall` en C y C++.
 <!-- @opindex Wmissing-attributes
 @opindex Wno-missing-attributes -->
 
+
+### -Wmissing-attributes
+
+Advierte cuando en la declaración de una función falta uno o más atributos con los que está declarada una función relacionada y cuya ausencia puede afectar negativamente a la corrección o a la eficiencia del código generado. Por ejemplo, la advertencia se emite para declaraciones de alias que utilizan atributos para especificar requisitos menos restrictivos que los de sus destinos. Esto normalmente representa una oportunidad potencial de optimización. Por el contrario, la opción `-Wattribute-alias=2` controla las advertencias emitidas cuando el alias es más restrictivo que el destino, lo que podría dar lugar a una generación incorrecta de código.
+Entre los atributos considerados se incluyen `alloc_align`, `alloc_size`, `cold`, `const`, `hot`, `leaf`, `malloc`, `nonnull`, `noreturn`, `nothrow`, `pure`, `returns_nonnull` y `returns_twice`.
+
+En C++, la advertencia se emite cuando una especialización explícita de una plantilla primaria declarada con el atributo `alloc_align`, `alloc_size`, `assume_aligned`, `format`, `format_arg`, `malloc` o `nonnull` se declara sin él. Los atributos `deprecated`, `error` y `warning` suprimen la advertencia.
+(Véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html)).
+
+Puede utilizar el atributo `copy` para aplicar a una declaración el mismo conjunto de atributos que tiene otra declaración, sin enumerar explícitamente los atributos. Este atributo puede aplicarse a declaraciones de funciones, variables o tipos. Véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html).
+
+`-Wmissing-attributes` está habilitada por `-Wall`.
+
+Por ejemplo, puesto que la declaración de la plantilla primaria de función que aparece a continuación utiliza tanto el atributo `malloc` como `alloc_size`, se emite un diagnóstico para la declaración de la especialización explícita de la plantilla porque le falta uno de los atributos.
+
+~~~cpp
+template <class T>
+T* __attribute__ ((malloc, alloc_size (1)))
+allocate (size_t);
+
+template <>
+void* __attribute__ ((malloc))   // missing alloc_size
+allocate<void> (size_t);
+~~~
+
+<!-- @opindex Wmissing-braces
+@opindex Wno-missing-braces -->
+
+### -Wmissing-braces
+
+Advierte si un inicializador de un agregado o de una unión no está completamente delimitado por llaves. En el siguiente ejemplo, el inicializador de `a` no está completamente delimitado por llaves, pero el de `b` sí lo está.
+
+~~~c
+int a[2][2] = { 0, 1, 2, 3 };
+int b[2][2] = { { 0, 1 }, { 2, 3 } };
+~~~
+
+Esta advertencia está habilitada por `-Wall`.
+
+<!-- @opindex Wmissing-include-dirs
+@opindex Wno-missing-include-dirs -->
+
+### -Wmissing-include-dirs (solo C, C++, Objective-C, Objective-C++ y Fortran)
+
+Advierte si no existe un directorio de inclusión proporcionado por el usuario. Esta opción está deshabilitada de manera predeterminada para C, C++, Objective-C y Objective-C++. Para Fortran está parcialmente habilitada de manera predeterminada, pues solo advierte para -I y -J.
+
+<!-- @opindex Wmissing-profile
+@opindex Wno-missing-profile -->
+
+### -Wno-missing-profile
+
+Esta opción controla las advertencias cuando faltan perfiles de realimentación al utilizar la opción `-fprofile-use`.
+Esta opción diagnostica aquellos casos en los que se añade una función nueva o un archivo nuevo entre la compilación con `-fprofile-generate` y la compilación con `-fprofile-use`, sin regenerar los perfiles.
+En estos casos, los archivos de datos de realimentación del perfil no contienen información de realimentación del perfil para la función o el archivo recién añadido, respectivamente. Asimismo, cuando se eliminan archivos de datos de recuento del perfil (.gcda), GCC no puede utilizar ninguna información de realimentación del perfil. En todos estos casos se emiten advertencias para informarle de que corresponde realizar una etapa de generación de perfiles.
+Ignorar la advertencia puede dar lugar a código deficientemente optimizado.
+Se puede utilizar `-Wno-missing-profile` para deshabilitar la advertencia, pero no se recomienda y solo debería hacerse cuando esté justificada la inexistencia de datos de perfil.
+
+<!-- @opindex Wmismatched-dealloc
+@opindex Wno-mismatched-dealloc -->
+
+### -Wmismatched-dealloc
+
+Advierte de llamadas a funciones de desasignación con argumentos de tipo puntero devueltos por funciones de asignación para las que las primeras no son desasignadoras adecuadas. Es posible asociar un par de funciones como asignadora y desasignadora correspondientes mediante el atributo `malloc`. Salvo que se deshabilite mediante la opción `-fno-builtin`, las funciones estándar `calloc`, `malloc`, `realloc` y `free`, así como las formas correspondientes de C++ `operator new` y `operator delete`, se asocian implícitamente como asignadoras y desasignadoras correspondientes. En el siguiente ejemplo, `mydealloc` es la función desasignadora de los punteros devueltos por `myalloc`.
+
+~~~c
+void mydealloc (void*);
+
+__attribute__ ((malloc (mydealloc, 1))) void*
+myalloc (size_t);
+
+void f (void)
+{
+  void *p = myalloc (32);
+  // ...use p...
+  free (p);   // warning: not a matching deallocator for myalloc
+  mydealloc (p);   // ok
+}
+~~~
+
+En C++, la opción relacionada `-Wmismatched-new-delete` diagnostica las discordancias que implican a `operator new` o `operator delete`.
+
+La opción `-Wmismatched-dealloc` está incluida en `-Wall`.
+
+<!-- @opindex Wmultistatement-macros
+@opindex Wno-multistatement-macros -->
+
+### -Wmultistatement-macros
+
+Advierte sobre macros inseguras de varias sentencias que parecen estar controladas por una cláusula como `if`, `else`, `for`, `switch` o `while`, en las que, tras expandirse la macro, en realidad solo está controlada la primera sentencia.
+
+Por ejemplo:
+
+~~~c
+#define DOIT x++; y++
+if (c)
+  DOIT;
+~~~
+
+incrementará `y` incondicionalmente, no solo cuando se cumpla `c`.
+Esto normalmente se puede corregir envolviendo la macro en un bucle do-while:
+
+~~~c
+#define DOIT do { x++; y++; } while (0)
+if (c)
+  DOIT;
+~~~
+
+Esta advertencia está habilitada por `-Wall` en C y C++.
+
+<!-- @opindex Wparentheses
+@opindex Wno-parentheses -->
+
+### -Wparentheses
+
+Advierte si se omiten los paréntesis en determinados contextos, como cuando hay una asignación en un contexto en el que se espera un valor de verdad, o cuando se anidan operadores cuya precedencia se confunde a menudo.
+
+También advierte si aparece una comparación como `x<=y<=z`; esto equivale a `(x<=y ? 1 : 0) <= z`, que tiene una interpretación distinta de la notación matemática ordinaria.
+
+También advierte sobre usos peligrosos de la extensión GNU de `?:` con omisión del operando intermedio. Cuando la condición del operador `?:` es una expresión booleana, el valor omitido es siempre 1. A menudo los programadores esperan que sea, en cambio, un valor calculado dentro de la expresión condicional.
+
+Para C++, esto también advierte sobre algunos casos de paréntesis innecesarios en declaraciones, que pueden indicar un intento de llamar a una función en lugar de realizar una declaración:
+
+~~~cpp
+{
+  // Declares a local variable called mymutex.
+  std::unique_lock<std::mutex> (mymutex);
+  // User meant std::unique_lock<std::mutex> lock (mymutex);
+}
+~~~
+
+Esta advertencia está habilitada por `-Wall`.
+
+<!-- @opindex Wself-move
+@opindex Wno-self-move -->
+
+### -Wno-self-move (solo C++ y Objective-C++)
+
+Esta advertencia se emite cuando un valor se mueve a sí mismo con `std::move`.
+Tal `std::move` normalmente no tiene efecto.
+
+~~~cpp
+struct T {
+...
+};
+void fn()
+{
+  T t;
+  ...
+  t = std::move (t);
+}
+~~~
+
+Esta advertencia está habilitada por `-Wall`.
+
+<!-- @opindex Wsequence-point
+@opindex Wno-sequence-point -->
+
+### -Wsequence-point
+
+Advierte sobre código que puede tener una semántica indefinida debido a infracciones de las reglas de los puntos de secuencia de los estándares de C y C++.
+
+Los estándares de C y C++ definen el orden en que se evalúan las expresiones de un programa C/C++ en términos de *puntos de secuencia*, que representan un orden parcial entre la ejecución de partes del programa: las que se ejecutan antes del punto de secuencia y las que se ejecutan después de él. Estos puntos se producen después de la evaluación de una expresión completa (una que no forma parte de una expresión mayor), después de la evaluación del primer operando de un operador `&&`, `||`, `? :` o `,` (coma), antes de llamar a una función (pero después de evaluar sus argumentos y la expresión que designa la función llamada), y en determinados otros lugares.
+Salvo lo expresado por las reglas de los puntos de secuencia, el orden de evaluación de las subexpresiones de una expresión no está especificado. Todas estas reglas describen únicamente un orden parcial y no un orden total, ya que, por ejemplo, si se llama a dos funciones dentro de una expresión sin un punto de secuencia entre ellas, no se especifica el orden en que se llama a las funciones. Sin embargo, el comité de estándares ha determinado que las llamadas a funciones no se solapan.
+
+No se especifica en qué momento entre los puntos de secuencia surten efecto las modificaciones de los valores de los objetos. Los programas cuyo comportamiento depende de esto tienen un comportamiento indefinido; los estándares de C y C++ especifican que «entre el punto de secuencia anterior y el siguiente, el valor almacenado de un objeto debe modificarse como máximo una vez mediante la evaluación de una expresión. Además, el valor anterior solo debe leerse para determinar el valor que se va a almacenar». Si un programa incumple estas reglas, los resultados en cualquier implementación concreta son totalmente impredecibles.
+
+Ejemplos de código con comportamiento indefinido son `a = a++;`, `a[n] = b[n++]` y `a[i++] = i;`. Algunos casos más complicados no son diagnosticados por esta opción, y esta puede producir ocasionalmente un resultado falso positivo, pero en general se ha comprobado que es bastante eficaz para detectar esta clase de problema en los programas.
+
+El estándar C++17 definirá el orden de evaluación de los operandos en más casos: en particular, requiere que el lado derecho de una asignación se evalúe antes que el izquierdo, de modo que los ejemplos anteriores ya no son indefinidos. Pero esta opción seguirá advirtiendo sobre ellos para ayudar a evitar la escritura de código que es indefinido en C y en revisiones anteriores de C++.
+
 ---
 
 **Nota editorial (fuera de la traducción):** los bloques 0021–0024 cubren las líneas 6566–7531 de forma consecutiva. Se conservan las grafías `-Wc++17compat` y `-Wc++20compat`, las entradas repetidas de `-Wincompatible-pointer-types` y los ejemplos tal como aparecen en la fuente aportada, incluido `void n (S<N>) {2}` y los tamaños de búfer de 13 y 23 bytes. Los comentarios de código se conservan en inglés; las marcas Texinfo de índice quedan en comentarios Markdown, y las tablas anidadas se representan mediante encabezados de nivel inferior. No se han ejecutado ejemplos ni reconstruido índices generales. Pendientes revisión humana y cotejo completo con el HTML oficial.
 
-**Punto de continuación:** bloque `0026-03-09-invoke.texi`; entrada `-Wmissing-attributes`.
+**Punto de continuación:** bloque `0027-03-09-invoke.texi`; continuación de `-Wsequence-point`.
 
 [Anterior: 3.8](03-08-formato-diagnosticos.md) · [Índice](README.md) · 3.10 pendiente.
