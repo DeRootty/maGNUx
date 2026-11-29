@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0021–0029; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 6566–8795](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L8795) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción parcial, bloques 0021–0030; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 6566–9034](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L9034) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- @node Warning Options
@@ -1693,10 +1693,159 @@ void f (char *d)
 
 `-Wstring-compare` está habilitada por `-Wextra`.
 
+<!-- Marcas de índice del bloque 0030
+@opindex Wstringop-overflow
+@opindex Wno-stringop-overflow
+@opindex Wstringop-overread
+@opindex Wno-stringop-overread
+@opindex Wstringop-truncation
+@opindex Wno-stringop-truncation
+@opindex Wstrict-flex-arrays
+@opindex Wno-strict-flex-arrays
+@opindex Wsuggest-attribute=
+@opindex Wno-suggest-attribute=
+@opindex Wsuggest-attribute=pure
+@opindex Wno-suggest-attribute=pure
+@opindex Wsuggest-attribute=const
+@opindex Wno-suggest-attribute=const
+@opindex Wsuggest-attribute=noreturn
+@opindex Wno-suggest-attribute=noreturn
+@opindex Wmissing-noreturn
+@opindex Wno-missing-noreturn
+@opindex Wsuggest-attribute=malloc
+@opindex Wno-suggest-attribute=malloc
+@opindex Wsuggest-attribute=returns_nonnull
+@opindex Wno-suggest-attribute=returns_nonnull
+@opindex Wsuggest-attribute=format
+@opindex Wmissing-format-attribute
+@opindex Wno-suggest-attribute=format
+@opindex Wno-missing-format-attribute
+@opindex Wformat
+@opindex Wno-format
+-->
+
+### -Wno-stringop-overflow / -Wstringop-overflow / -Wstringop-overflow=type
+
+Advierte sobre código del que puede determinarse estáticamente que provoca desbordamientos de búfer o accesos más allá de los límites de la memoria, como llamadas a `memcpy` y `strcpy` que desbordan el búfer de destino. El argumento opcional es uno más que el tipo de comprobación del tamaño de objetos (*Object Size Checking*) que se realiza para determinar el tamaño del destino. Véase [Object Size Checking](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Object-Size-Checking.html). El argumento solo tiene significado para funciones de cadenas que operan sobre arrays de caracteres; las funciones de memoria sin formato, como `memcpy`, siempre utilizan la comprobación de tamaño de objetos de tipo cero.
+
+La opción también advierte sobre llamadas que especifican un tamaño superior al del mayor objeto posible o, como máximo, `SIZE_MAX / 2` bytes.
+
+La opción produce los mejores resultados con la optimización habilitada, pero puede detectar un pequeño subconjunto de desbordamientos sencillos de búfer incluso sin optimización en llamadas a funciones incorporadas de GCC, como `__builtin_memcpy`, que corresponden a las funciones estándar. En cualquier caso, la opción solo advierte de un subconjunto de los desbordamientos de búfer detectados por las funciones incorporadas correspondientes de comprobación de desbordamiento, como `__builtin___memcpy_chk`, que pueden realizar comprobaciones en tiempo de ejecución si no puede identificarse el acceso como seguro en tiempo de compilación.
+
+Por ejemplo, la opción emite una advertencia para la llamada a `strcpy` que aparece a continuación porque copia al menos 5 caracteres (la cadena `"blue"`, incluido el NUL final) en el búfer de tamaño 4.
+
+~~~c
+enum Color { blue, purple, yellow };
+const char* f (enum Color clr)
+{
+  static char buf [4];
+  const char *str;
+  switch (clr)
+    {
+      case blue: str = "blue"; break;
+      case purple: str = "purple"; break;
+      case yellow: str = "yellow"; break;
+    }
+
+  return strcpy (buf, str);   // warning here
+}
+~~~
+
+El efecto de esta opción no se limita a las funciones de manipulación de cadenas o memoria. En este ejemplo se emite una advertencia porque se pasa un array de un elemento a una función que requiere un argumento de array de al menos cuatro elementos:
+
+~~~c
+void f (int[static 4]);
+
+void g (void)
+{
+  int *p = (int *) malloc (1 * sizeof(int));
+  f (p);   // warning here
+}
+~~~
+
+La opción `-Wstringop-overflow=2` está habilitada de manera predeterminada.
+
+#### -Wstringop-overflow / -Wstringop-overflow=1
+
+La opción `-Wstringop-overflow=1` utiliza la comprobación del tamaño de objetos de tipo cero para determinar los tamaños de los objetos de destino. Con este ajuste, la opción no advierte sobre escrituras más allá del extremo de subobjetos de objetos mayores a los que se accede mediante punteros, a menos que se conozca el tamaño del objeto circundante de mayor tamaño. Cuando el destino puede ser uno de varios objetos, se supone que es el mayor de ellos. En sistemas Linux, cuando está habilitada la optimización, con este ajuste la opción advierte sobre el mismo código que cuando se define la macro `_FORTIFY_SOURCE` con un valor distinto de cero.
+
+#### -Wstringop-overflow=2
+
+La opción `-Wstringop-overflow=2` utiliza la comprobación del tamaño de objetos de tipo uno para determinar los tamaños de los objetos de destino. Con este ajuste, la opción advierte sobre desbordamientos al escribir en miembros de los objetos completos de mayor tamaño cuyo tamaño exacto se conoce. Sin embargo, no advierte sobre escrituras excesivas en los mismos miembros de objetos desconocidos referenciados por punteros, ya que pueden apuntar a arrays que contengan un número desconocido de elementos. Este es el ajuste predeterminado de la opción.
+
+#### -Wstringop-overflow=3
+
+La opción `-Wstringop-overflow=3` utiliza la comprobación del tamaño de objetos de tipo dos para determinar los tamaños de los objetos de destino. Con este ajuste, la opción advierte sobre el desbordamiento del objeto o miembro de datos más pequeño. Este es el ajuste más restrictivo de la opción y puede producir advertencias sobre código seguro.
+
+#### -Wstringop-overflow=4
+
+La opción `-Wstringop-overflow=4` utiliza la comprobación del tamaño de objetos de tipo tres para determinar los tamaños de los objetos de destino. Con este ajuste, la opción advierte sobre el desbordamiento de cualquier miembro de datos y, cuando el destino es uno de varios objetos, utiliza el tamaño del mayor de ellos para decidir si emite una advertencia. Al igual que `-Wstringop-overflow=3`, este ajuste de la opción puede producir advertencias sobre código inocuo.
+
+### -Wno-stringop-overread
+
+Advierte sobre llamadas a funciones de manipulación de cadenas, como `memchr` o `strcpy`, de las que se determina que leen más allá del extremo de la secuencia de origen.
+
+La opción `-Wstringop-overread` está habilitada de manera predeterminada.
+
+### -Wno-stringop-truncation
+
+No advierte sobre llamadas a funciones acotadas de manipulación de cadenas, como `strncat`, `strncpy` y `stpncpy`, que pueden truncar la cadena copiada o dejar el destino sin cambios.
+
+En el ejemplo siguiente, la llamada a `strncat` especifica un límite inferior a la longitud de la cadena de origen. Como resultado, la copia del origen se truncará y, por ello, se diagnostica la llamada. Para evitar la advertencia utilice `bufsize - strlen (buf) - 1)` como límite.
+
+~~~c
+void append (char *buf, size_t bufsize)
+{
+  strncat (buf, ".txt", 3);
+}
+~~~
+
+Como otro ejemplo, la siguiente llamada a `strncpy` hace que solo se copien a `d` los caracteres que preceden al NUL final, sin añadir el NUL al final. Suponer que el resultado de `strncpy` es necesariamente una cadena terminada en NUL es un error común y, por ello, se diagnostica la llamada. Para evitar la advertencia cuando no se espera que el resultado esté terminado en NUL, llame a `memcpy` en su lugar.
+
+~~~c
+void copy (char *d, const char *s)
+{
+  strncpy (d, s, strlen (s));
+}
+~~~
+
+En el ejemplo siguiente, la llamada a `strncpy` especifica el tamaño del búfer de destino como límite. Si la longitud de la cadena de origen es igual o superior a este tamaño, el resultado de la copia no estará terminado en NUL. Por tanto, también se diagnostica la llamada. Para evitar la advertencia, especifique `sizeof buf - 1` como límite y establezca el último elemento del búfer en `NUL`.
+
+~~~c
+void copy (const char *s)
+{
+  char buf[80];
+  strncpy (buf, s, sizeof buf);
+  ...
+}
+~~~
+
+En situaciones en las que un array de caracteres está destinado a almacenar una secuencia de bytes sin `NUL` final, dicho array puede anotarse con el atributo `nonstring` para evitar esta advertencia. Sin embargo, tales arrays no son argumentos adecuados para funciones que esperan cadenas terminadas en `NUL`. Para ayudar a detectar usos incorrectos accidentales de dichos arrays, GCC emite advertencias a menos que pueda demostrar que el uso es seguro. Véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html).
+
+### -Wstrict-flex-arrays (solo C y C++)
+
+Advierte sobre usos incorrectos de miembros de array flexible según el *level* del atributo `strict_flex_array (level)` asociado al campo de array final de una estructura, si está disponible; en caso contrario, según el *level* de la opción `-fstrict-flex-arrays=level`. Véanse [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html) para más información sobre el atributo y [Opciones del dialecto C](03-04-dialecto-c.md) para más información sobre la opción. `-Wstrict-flex-arrays` solo es eficaz cuando *level* es mayor que 0.
+
+Cuando *level*=1, se emiten advertencias para una referencia al array final de una estructura que tenga dos o más elementos si se hace referencia al array como miembro de array flexible.
+
+Cuando *level*=2, además de *level*=1, se emiten advertencias adicionales para una referencia al array final de un elemento de una estructura si se hace referencia al array como miembro de array flexible.
+
+Cuando *level*=3, además de *level*=2, se emiten advertencias adicionales para una referencia al array final de longitud cero de una estructura si se hace referencia al array como miembro de array flexible.
+
+Esta opción es más eficaz cuando está activa `-ftree-vrp` (predeterminada para `-O2` y superiores), pero algunas advertencias pueden emitirse incluso sin optimización.
+
+### -Wsuggest-attribute=attribute-name
+
+Advierte sobre casos en los que añadir un atributo puede resultar beneficioso. Los valores de *attribute-name* admitidos actualmente se enumeran a continuación.
+
+#### -Wsuggest-attribute=pure / -Wsuggest-attribute=const / -Wsuggest-attribute=noreturn / -Wmissing-noreturn / -Wsuggest-attribute=malloc / -Wsuggest-attribute=returns_nonnull
+
+Advierte sobre funciones que podrían ser candidatas a los atributos `pure`, `const`, `noreturn`, `malloc` o `returns_nonnull`. El compilador solo advierte sobre funciones visibles en otras unidades de compilación o (en el caso de `pure` y `const`) si no puede demostrar que la función retorna normalmente. Una función retorna normalmente si no contiene un bucle infinito ni retorna de manera anómala lanzando una excepción, llamando a `abort` o provocando una trampa. Este análisis requiere la opción `-fipa-pure-const`, que está habilitada de manera predeterminada con `-O` y niveles superiores. Los niveles superiores de optimización mejoran la precisión del análisis.
+
 ---
 
 **Nota editorial (fuera de la traducción):** los bloques 0021–0028 cubren las líneas 6566–8556 de forma consecutiva. Los archivos 0025–0028 coinciden por SHA de blob con la rama de exportación. Se ha conservado la autorreferencia del texto de -Wuse-after-free=2 («As at level 2»), así como la notación @= con su variable de operador y el identificador parm en la explicación de -Wunused-but-set-variable=3. La referencia temporal al estándar C++17 en -Wsequence-point sigue la redacción del original. Se conservan las grafías `-Wc++17compat` y `-Wc++20compat`, las entradas repetidas de `-Wincompatible-pointer-types` y los ejemplos tal como aparecen en la fuente aportada, incluido `void n (S<N>) {2}` y los tamaños de búfer de 13 y 23 bytes. Los comentarios de código se conservan en inglés; las marcas Texinfo de índice quedan en comentarios Markdown, y las tablas anidadas se representan mediante encabezados de nivel inferior. No se han ejecutado ejemplos ni reconstruido índices generales. Pendientes revisión humana y cotejo completo con el HTML oficial.
 
-**Punto de continuación:** bloque `0030-03-09-invoke.texi`, entrada `-Wstringop-overflow` (la forma negativa figura al final de 0029 y se agrupa con la positiva en 0030).
+**Punto de continuación:** bloque `0031-03-09-invoke.texi`, entrada `-Wsuggest-attribute=format`.
 
 [Anterior: 3.8](03-08-formato-diagnosticos.md) · [Índice](README.md) · 3.10 pendiente.
