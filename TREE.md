@@ -1,76 +1,307 @@
-# Árbol de la rama candidata
+# Árbol del repositorio maGNUx — master
 
-> [🏠 Inicio](README.md)
+> [🏠 Inicio](README.md) · [Auditoría de publicación](docs/gestion-ramas.md)
+
+**Instantánea:** 29 de noviembre de 2026, [commit de referencia](https://github.com/DeRootty/maGNUx/commit/5d89b059830148523b0f5a3f536b553653f54e51). Árbol obtenido de GitHub sin truncamiento: 296 entradas, 240 archivos y 56 directorios. Este es un inventario de rutas en el corte, no una prueba de contenido o ejecución.
 
 ```text
 .
-├── CHECKLIST_REVISION_LOCAL.md
-├── LICENSE
-├── LINK_CHECK_REPORT.md
-├── README.md
-├── TREE.md
+├── .github/
+│   └── workflows/
+│       └── gcc-translation.yml
 ├── arch/
+│   ├── hostSoberano.md
+│   ├── readme.md
 │   └── README.md
+├── CHECKLIST_REVISION_LOCAL.md
 ├── docs/
-│   ├── NAVIGATION.md
-│   ├── README.md
+│   ├── about/
+│   │   └── author.md
 │   ├── arquitectura/
 │   │   ├── 03-estratos.md
 │   │   ├── 04-inicio-sistema.md
 │   │   ├── 05-bus-arranque.md
 │   │   ├── 06-capas-posix.md
+│   │   ├── 07-dominio-alfa.md
 │   │   └── README.md
+│   ├── contractAdmin.md
+│   ├── distro.md
 │   ├── filosofia/
 │   │   ├── 12-filosofia-unix-gnu.md
 │   │   ├── 13-hormiguero.md
 │   │   ├── 14-hardware.md
 │   │   ├── 15-hoja-maduracion.md
 │   │   └── README.md
+│   ├── gcc/
+│   │   ├── docs/
+│   │   │   ├── 00-portada-y-licencia.md
+│   │   │   ├── 01-lenguajes-soportados.md
+│   │   │   ├── 02-estandares-lenguaje.md
+│   │   │   ├── 03-opciones-linea-ordenes-intro.md
+│   │   │   ├── 04-resumen-opciones-primera-parte.md
+│   │   │   ├── 05-guia-practica-c23-gcc.md
+│   │   │   ├── 06-diagnosticos-y-advertencias.md
+│   │   │   ├── 07-analizador-estatico.md
+│   │   │   ├── 08-depuracion-y-optimizacion.md
+│   │   │   ├── 09-instrumentacion-cobertura-endurecimiento.md
+│   │   │   ├── 10-preprocesador-y-dependencias.md
+│   │   │   ├── 11-ensamblador-y-enlazador.md
+│   │   │   ├── 12-directorios-sysroot-busqueda.md
+│   │   │   ├── 13-convenciones-generacion-codigo.md
+│   │   │   ├── 14-desarrollador-y-objetivos.md
+│   │   │   ├── 15-fases-y-sufijos.md
+│   │   │   ├── 16-seleccion-lenguaje-x.md
+│   │   │   ├── 17-detener-cadena-c-s-e.md
+│   │   │   ├── 18-salidas-dumpbase-dumpdir.md
+│   │   │   ├── 19-verbose-help-wrapper-atfile.md
+│   │   │   ├── 20-compilar-cpp.md
+│   │   │   ├── 21-dialecto-c-ansi-std.md
+│   │   │   ├── 22-estandares-c-gnu.md
+│   │   │   ├── 23-keywords-builtins-hosted-freestanding.md
+│   │   │   ├── 24-inline-extensiones-dependencias.md
+│   │   │   ├── 25-signedness-flex-arrays-sso.md
+│   │   │   ├── 90-glosario-tecnico.md
+│   │   │   └── README.md
+│   │   ├── entregas/
+│   │   │   ├── entrega-02.md
+│   │   │   ├── entrega-03.md
+│   │   │   ├── entrega-04.md
+│   │   │   ├── entrega-05.md
+│   │   │   ├── entrega-06.md
+│   │   │   ├── entrega-07.md
+│   │   │   ├── entrega-08.md
+│   │   │   ├── entrega-09.md
+│   │   │   ├── entrega-10.md
+│   │   │   ├── entrega-11.md
+│   │   │   └── README.md
+│   │   ├── meta/
+│   │   │   ├── changelog.md
+│   │   │   ├── informe-optimizacion.md
+│   │   │   ├── manifiesto-continuidad.md
+│   │   │   └── protocolo-incorporacion.md
+│   │   ├── nuevos/
+│   │   │   └── _pendientes/
+│   │   │       └── readme.md
+│   │   ├── README.md
+│   │   └── scripts/
+│   │       └── build_pdf.sh
+│   ├── gestion-ramas.md
+│   ├── GNUpeD.md
+│   ├── Hurd.MD
 │   ├── identidad/
 │   │   ├── 07-xgnuped.md
 │   │   ├── 08-trilobytes.md
 │   │   ├── 09-dernel.md
 │   │   ├── 10-host-guest.md
 │   │   ├── 11-root-dominios.md
+│   │   ├── 12-usuario-alfa.md
 │   │   └── README.md
+│   ├── init_pid1/
+│   │   ├── initKernelDeps-dinit.md
+│   │   ├── initKernelDeps-openrc.md
+│   │   ├── initKernelDeps-runit.md
+│   │   ├── initKernelDeps-systemd.md
+│   │   ├── initKernelDeps-sysvinit.md
+│   │   └── README.md
+│   ├── intelASMx86_64.md
+│   ├── intro.md
+│   ├── ISOC23.md
+│   ├── kernel/
+│   │   ├── config_0-9.md
+│   │   ├── config_a.md
+│   │   ├── config_b.md
+│   │   ├── config_c.md
+│   │   ├── config_d.md
+│   │   ├── config_e.md
+│   │   ├── CONFIG-F.md
+│   │   ├── CONFIG-G.md
+│   │   ├── CONFIG-H.md
+│   │   ├── CONFIG-I.md
+│   │   ├── CONFIG-J.md
+│   │   ├── CONFIG-K.md
+│   │   ├── CONFIG-L.md
+│   │   ├── CONFIG-M.md
+│   │   ├── CONFIG-N.md
+│   │   ├── CONFIG-O.md
+│   │   ├── CONFIG-P.md
+│   │   ├── CONFIG-Q.md
+│   │   ├── CONFIG-R.md
+│   │   ├── CONFIG-S.md
+│   │   ├── CONFIG-T.md
+│   │   ├── CONFIG-U.md
+│   │   ├── CONFIG-V.md
+│   │   ├── CONFIG-W.md
+│   │   ├── CONFIG-X.md
+│   │   ├── CONFIG-Y.md
+│   │   ├── CONFIG-Z.md
+│   │   ├── init-pid1-kernel-capabilities.md
+│   │   └── README.md
+│   ├── kernelConfigCaps.md
+│   ├── laboratorios/
+│   │   ├── arch/
+│   │   │   └── README.md
+│   │   ├── gentoo/
+│   │   │   ├── 01-traza-gcc.md
+│   │   │   ├── 02-traza-kbuild.md
+│   │   │   ├── 03-traza-portage.md
+│   │   │   ├── 04-registro-evidencia.md
+│   │   │   ├── aula-gcc/
+│   │   │   │   ├── integracion-gentoo.md
+│   │   │   │   ├── manual/
+│   │   │   │   │   ├── 00-edicion-y-licencia.md
+│   │   │   │   │   ├── 01-lenguajes.md
+│   │   │   │   │   ├── 02-estandares.md
+│   │   │   │   │   ├── 03-01-resumen-opciones.md
+│   │   │   │   │   ├── 03-02-tipo-salida.md
+│   │   │   │   │   ├── 03-03-compilar-cpp.md
+│   │   │   │   │   ├── 03-04-dialecto-c.md
+│   │   │   │   │   ├── 03-05-dialecto-cpp.md
+│   │   │   │   │   ├── 03-06-dialectos-objc.md
+│   │   │   │   │   ├── 03-07-openmp-openacc.md
+│   │   │   │   │   ├── 03-08-formato-diagnosticos.md
+│   │   │   │   │   ├── 03-09-advertencias.md
+│   │   │   │   │   ├── 03-10-analisis-estatico.md
+│   │   │   │   │   ├── 03-11-depuracion.md
+│   │   │   │   │   ├── 03-12-optimizacion.md
+│   │   │   │   │   ├── 03-13-instrumentacion.md
+│   │   │   │   │   ├── 03-14-preprocesador.md
+│   │   │   │   │   ├── 03-15-ensamblador.md
+│   │   │   │   │   ├── 03-16-enlace.md
+│   │   │   │   │   ├── 03-17-directorios.md
+│   │   │   │   │   ├── 03-18-generacion-codigo.md
+│   │   │   │   │   ├── 03-19-desarrolladores.md
+│   │   │   │   │   ├── 03-20-objetivos.md
+│   │   │   │   │   ├── 03-introduccion.md
+│   │   │   │   │   ├── originales/
+│   │   │   │   │   │   ├── fdl.texi
+│   │   │   │   │   │   ├── Funding-Free-Software.md
+│   │   │   │   │   │   └── funding.texi
+│   │   │   │   │   ├── README.md
+│   │   │   │   │   └── registro-bloques.md
+│   │   │   │   ├── protocolo.md
+│   │   │   │   └── README.md
+│   │   │   ├── aula-general/
+│   │   │   │   └── README.md
+│   │   │   ├── g01/
+│   │   │   │   ├── config.h
+│   │   │   │   ├── demo.c
+│   │   │   │   ├── feature.h
+│   │   │   │   └── trace.sh
+│   │   │   └── README.md
+│   │   ├── lfs/
+│   │   │   └── README.md
+│   │   ├── README.md
+│   │   └── slackware/
+│   │       └── README.md
 │   ├── legacy/
 │   │   └── README.md
+│   ├── lookingfor.md
 │   ├── manifesto/
 │   │   ├── 01-manifiesto.md
 │   │   ├── 02-hipotesis-central.md
+│   │   ├── 03-reciprocidad-economica-computacional.md
+│   │   ├── 04-helice-alfa-continuidad.md
+│   │   ├── 05-horizonte-identidad-temporal.md
 │   │   ├── EPILOGO.md
+│   │   ├── horizonte-arquetipado.md
+│   │   ├── README.md
+│   │   ├── volumen-i-britania-roma-commonwealth.md
+│   │   └── volumen-ii-commonwealth-del-silicio.md
+│   ├── NAVIGATION.md
+│   ├── notas/
+│   │   ├── continuidad-upstream-zalbyte.md
+│   │   ├── gcc/
+│   │   │   ├── arch.md
+│   │   │   ├── gentoo.md
+│   │   │   ├── lfs.md
+│   │   │   ├── README.md
+│   │   │   └── slackware.md
+│   │   ├── kernel-fundamento-magnux.md
+│   │   ├── load-compatibilidad-xgnuped.md
 │   │   └── README.md
-│   └── propuesta-tecnica/
-│       ├── 00-resumen-ejecutivo.md
-│       ├── 01-xgnuped-spec.md
-│       ├── 02-dernel-spec.md
-│       └── README.md
+│   ├── propuesta-tecnica/
+│   │   ├── 00-resumen-ejecutivo.md
+│   │   ├── 01-xgnuped-spec.md
+│   │   ├── 02-dernel-spec.md
+│   │   ├── 03-trilobytes-mediacion-spec.md
+│   │   ├── 04-alfa-observabilidad-spec.md
+│   │   └── README.md
+│   ├── README.md
+│   ├── riscv.md
+│   ├── sovereignBoot.md
+│   ├── sysEntity.md
+│   └── sysKing.md
+├── LICENSE
+├── LINK_CHECK_REPORT.md
+├── README.md
 ├── scripts/
+│   ├── add-kernel-config-navigation.sh
 │   └── README.md
+├── tools/
+│   └── traduccion-gcc/
+│       ├── README.md
+│       ├── requirements.txt
+│       └── translate.py
+├── TREE.md
 └── zalty/
-    ├── readme.md
+    ├── capacitacion_sistemica.md
+    ├── dev/
+    │   └── dracut/
+    │       ├── 00-check-dracut-env.sh
+    │       ├── 10-install-zalty-dracut-module.sh
+    │       ├── 20-build-zalty-initramfs.sh
+    │       ├── 30-install-grub-test-entry.sh
+    │       ├── 40-verify-zalty-initramfs.sh
+    │       ├── 90-uninstall-zalty-dracut-module.sh
+    │       └── readme.md
+    ├── develop/
+    │   └── readme.md
     ├── fases/
     │   └── readme.md
-    └── initramfs/
-        ├── README.md
-        └── prototipo-hostid-v0.1/
-            ├── README.md
-            ├── scripts/
-            │   ├── build-initramfs.sh
-            │   ├── init
-            │   └── policy.conf
-            ├── src/
-            │   ├── boot/
-            │   │   ├── boot_validator.c
-            │   │   └── boot_validator.h
-            │   ├── comm/
-            │   │   ├── early_comm.c
-            │   │   └── early_comm.h
-            │   └── identity/
-            │       ├── host_identity.c
-            │       └── host_identity.h
-            └── tests/
-                └── run-qemu.sh
+    ├── identidades_zalty.md
+    ├── initramfs/
+    │   ├── examples/
+    │   │   └── boot-metal/
+    │   │       ├── contracts/
+    │   │       │   ├── dev.toml
+    │   │       │   └── readme.md
+    │   │       ├── nodes/
+    │   │       │   ├── dev/
+    │   │       │   │   ├── authority.toml
+    │   │       │   │   ├── essential.toml
+    │   │       │   │   ├── readme.md
+    │   │       │   │   └── storage.toml
+    │   │       │   └── readme.md
+    │   │       ├── policies/
+    │   │       │   └── readme.md
+    │   │       └── readme.md
+    │   ├── modules.d/
+    │   │   └── 90zalty-metal/
+    │   │       ├── metal-inventory
+    │   │       └── readme.md
+    │   ├── prototipo-hostid-v0.1/
+    │   │   ├── README.md
+    │   │   ├── scripts/
+    │   │   │   ├── build-initramfs.sh
+    │   │   │   ├── init
+    │   │   │   └── policy.conf
+    │   │   ├── src/
+    │   │   │   ├── boot/
+    │   │   │   │   ├── boot_validator.c
+    │   │   │   │   └── boot_validator.h
+    │   │   │   ├── comm/
+    │   │   │   │   ├── early_comm.c
+    │   │   │   │   └── early_comm.h
+    │   │   │   └── identity/
+    │   │   │       ├── host_identity.c
+    │   │   │       └── host_identity.h
+    │   │   └── tests/
+    │   │       └── run-qemu.sh
+    │   ├── readme.md
+    │   └── README.md
+    ├── objetivos_zalty.md
+    ├── presentacion.md
+    └── readme.md
 ```
 
-[Epílogo y notas](docs/manifesto/EPILOGO.md) · [Índice del manifiesto](docs/manifesto/README.md)
+[Árbol vivo en GitHub](https://github.com/DeRootty/maGNUx/tree/master) · [Documentación](docs/README.md) · [Manual GCC y estado editorial](docs/laboratorios/gentoo/aula-gcc/manual/README.md).
