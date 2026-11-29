@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0021–0023; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 6566–7291](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L7291) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción parcial, bloques 0021–0024; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 6566–7531](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L7531) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- @node Warning Options
@@ -535,3 +535,213 @@ Advierte sobre llamadas a funciones de entrada/salida con formato, como `sprintf
 @opindex Wformat-overflow
 @opindex Wno-format-overflow
 -->
+
+#### -Wformat-overflow / -Wformat-overflow=1
+
+El nivel *1* de `-Wformat-overflow`, habilitado por `-Wformat`, emplea un enfoque conservador que solo advierte de las llamadas que con mayor probabilidad desbordan el búfer. En este nivel se supone que los argumentos numéricos de las directivas de formato con valores desconocidos tienen el valor uno y que las cadenas de longitud desconocida están vacías. Se supone que los argumentos numéricos de los que se sabe que están limitados a un subintervalo de su tipo, o los argumentos de cadena cuya salida está limitada bien por la precisión de su directiva o bien por un conjunto finito de literales de cadena, toman el valor dentro del intervalo que da lugar al mayor número de bytes en la salida. Por ejemplo, se diagnostica la siguiente llamada a `sprintf` porque, incluso si tanto *a* como *b* son iguales a cero, el carácter NUL final (`'\0'`) que la función añade al búfer de destino se escribirá más allá de su extremo. Aumentar el tamaño del búfer en un solo byte es suficiente para evitar la advertencia, aunque puede no ser suficiente para evitar el desbordamiento.
+
+~~~c
+void f (int a, int b)
+{
+  char buf [13];
+  sprintf (buf, "a = %i, b = %i\n", a, b);
+}
+~~~
+
+#### -Wformat-overflow=2
+
+El nivel *2* advierte también de las llamadas que podrían desbordar el búfer de destino si se proporciona un argumento de longitud o magnitud suficiente. En el nivel *2*, se supone que los argumentos numéricos desconocidos tienen el valor mínimo representable para los tipos con signo con una precisión mayor que 1, y el valor máximo representable en los demás casos. Se supone que los argumentos de cadena desconocidos cuya longitud no puede considerarse limitada por la precisión de la directiva, por un conjunto finito de literales de cadena a los que pueden evaluarse o por el array de caracteres al que pueden apuntar, tienen una longitud de 1 carácter.
+
+En el nivel *2*, se vuelve a diagnosticar la llamada del ejemplo anterior, pero esta vez porque, si *a* es igual a un `INT_MIN` de 32 bits, la primera directiva `%i` escribirá algunos de sus dígitos más allá del extremo del búfer de destino. Para que la llamada sea segura independientemente de los valores de las dos variables, debe aumentarse el tamaño del búfer de destino hasta al menos 34 bytes. GCC incluye el tamaño mínimo del búfer en una nota informativa que sigue a la advertencia.
+
+Una alternativa a aumentar el tamaño del búfer de destino es restringir el intervalo de valores a los que se da formato. La longitud máxima de los argumentos de cadena puede limitarse especificando la precisión en la directiva de formato. Cuando puede suponerse que los argumentos numéricos de las directivas de formato están limitados por menos que la precisión de su tipo, elegir un modificador de longitud apropiado para el especificador de formato reducirá el tamaño necesario del búfer. Por ejemplo, si puede suponerse que *a* y *b* del ejemplo anterior están dentro de la precisión del tipo `short int`, utilizar la directiva de formato `%hi` o convertir el argumento a `short` reduce el tamaño máximo necesario del búfer a 24 bytes.
+
+~~~c
+void f (int a, int b)
+{
+  char buf [23];
+  sprintf (buf, "a = %hi, b = %i\n", a, (short)b);
+}
+~~~
+
+<!-- @end table
+@opindex Wno-format-zero-length
+@opindex Wformat-zero-length
+-->
+
+### -Wno-format-zero-length
+
+Si se especifica `-Wformat`, no advierte sobre formatos de longitud cero. El estándar C especifica que los formatos de longitud cero están permitidos.
+
+<!-- @opindex Wformat-nonliteral
+@opindex Wno-format-nonliteral
+-->
+
+### -Wformat-nonliteral
+
+Si se especifica `-Wformat`, advierte también si la cadena de formato no es un literal de cadena y, por tanto, no puede comprobarse, a menos que la función de formato reciba sus argumentos de formato como un `va_list`.
+
+<!-- @opindex Wformat-security
+@opindex Wno-format-security
+-->
+
+### -Wformat-security
+
+Si se especifica `-Wformat`, advierte también sobre usos de funciones de formato que representan posibles problemas de seguridad. En la actualidad, advierte sobre llamadas a funciones `printf` y `scanf` en las que la cadena de formato no es un literal de cadena y no hay argumentos de formato, como en `printf (foo);`. Esto puede ser un agujero de seguridad si la cadena de formato procede de una entrada no fiable y contiene `%n`. (Actualmente, esto es un subconjunto de aquello sobre lo que advierte `-Wformat-nonliteral`, pero en el futuro pueden añadirse advertencias a `-Wformat-security` que no estén incluidas en `-Wformat-nonliteral`).
+
+<!-- @opindex Wformat-signedness
+@opindex Wno-format-signedness
+-->
+
+### -Wformat-signedness
+
+Si se especifica `-Wformat`, advierte también si la cadena de formato exige un argumento sin signo y el argumento tiene signo, y viceversa.
+
+<!-- @opindex Wformat-truncation
+@opindex Wno-format-truncation
+-->
+
+### -Wformat-truncation / -Wformat-truncation=level
+
+Advierte sobre llamadas a funciones de entrada/salida con formato, como `snprintf` y `vsnprintf`, que podrían dar lugar al truncamiento de la salida. Cuando el número exacto de bytes escritos por una directiva de formato no puede determinarse en tiempo de compilación, se estima a partir de heurísticas que dependen del argumento *level* y de la optimización. Aunque habilitar la optimización mejorará en la mayoría de los casos la precisión de la advertencia, también puede dar lugar a falsos positivos. Salvo que se indique lo contrario, la opción utiliza la misma lógica que `-Wformat-overflow`.
+
+<!-- @table @gcctabopt
+@opindex Wformat-truncation
+@opindex Wno-format-truncation
+-->
+
+#### -Wformat-truncation / -Wformat-truncation=1
+
+El nivel *1* de `-Wformat-truncation`, habilitado por `-Wformat`, emplea un enfoque conservador que solo advierte sobre llamadas a funciones acotadas cuyo valor de retorno no se utiliza y que con mayor probabilidad darán lugar al truncamiento de la salida.
+
+#### -Wformat-truncation=2
+
+El nivel *2* advierte también sobre llamadas a funciones acotadas cuyo valor de retorno se utiliza y que podrían dar lugar a truncamiento si se proporciona un argumento de longitud o magnitud suficiente.
+
+<!-- @end table
+@opindex Wformat-y2k
+@opindex Wno-format-y2k
+-->
+
+### -Wformat-y2k
+
+Si se especifica `-Wformat`, advierte también sobre formatos de `strftime` que pueden producir un año de solo dos dígitos.
+
+<!-- @opindex Wnonnull
+@opindex Wno-nonnull
+-->
+
+### -Wnonnull
+
+Advierte sobre el paso de un puntero nulo para argumentos marcados como que requieren un valor no nulo mediante el atributo de función `nonnull`.
+
+`-Wnonnull` está incluida en `-Wall` y `-Wformat`. Puede deshabilitarse mediante la opción `-Wno-nonnull`.
+
+<!-- @opindex Wnonnull-compare
+@opindex Wno-nonnull-compare
+-->
+
+### -Wnonnull-compare
+
+Advierte al comparar con nulo, dentro de la función, un argumento marcado con el atributo de función `nonnull`.
+
+`-Wnonnull-compare` está incluida en `-Wall`. Puede deshabilitarse mediante la opción `-Wno-nonnull-compare`.
+
+<!-- @opindex Wnull-dereference
+@opindex Wno-null-dereference
+-->
+
+### -Wnull-dereference
+
+Advierte si el compilador detecta rutas que desencadenan un comportamiento erróneo o indefinido debido a la desreferenciación de un puntero nulo. Esta opción solo está activa cuando está activa `-fdelete-null-pointer-checks`, que se habilita mediante las optimizaciones en la mayoría de los objetivos. La precisión de las advertencias depende de las opciones de optimización utilizadas.
+
+<!-- @opindex Wno-musttail-local-addr
+@opindex Wmusttail-local-addr
+-->
+
+### -Wno-musttail-local-addr
+
+No advierte sobre el paso de un puntero (o, en C++, una referencia) a una variable local o etiqueta como argumento de una llamada `musttail`. Esas variables salen del ámbito antes de la instrucción de llamada en cola.
+
+<!-- @opindex Wmaybe-musttail-local-addr
+@opindex Wno-maybe-musttail-local-addr
+-->
+
+### -Wmaybe-musttail-local-addr
+
+Advierte cuando la dirección de una variable local puede escapar a una llamada `musttail`, a menos que ya salga del ámbito antes de la llamada `musttail`.
+
+~~~cpp
+int foo (int *);
+
+int
+bar (int *x)
+{
+  if (x[0] == 1)
+    {
+      int a = 42;
+      foo (&a);
+      /* Without the musttail attribute this call would not
+         be tail called, because address of the a variable escapes
+         and the second foo call could dereference it.  With the attribute
+         the local variables are assumed to go out of scope immediately
+         before the tail call instruction and the compiler warns about
+         this.  */
+      [[gnu::musttail]] return foo (nullptr);
+    }
+  else
+    {
+      {
+        int a = 42;
+        foo (&a);
+      }
+      /* The a variable isn't already in scope, so even when it
+         escaped, even without musttail attribute it would be
+         undefined behavior to dereference it and the compiler could
+         turn this into a tail call.  No warning is diagnosed here.  */
+      [[gnu::musttail]] return foo (nullptr);
+    }
+}
+~~~
+
+Esta advertencia está habilitada por `-Wextra`.
+
+<!-- @opindex Wnrvo
+@opindex Wno-nrvo
+-->
+
+### -Wnrvo (solo C++ y Objective-C++)
+
+Advierte si el compilador no elide la copia desde una variable local al valor de retorno de una función en un contexto donde [class.copy.elision] lo permite. Esta elisión se conoce comúnmente como optimización del valor de retorno con nombre (*Named Return Value Optimization*). Por ejemplo, en el ejemplo siguiente el compilador no puede elidir las copias tanto de v1 como de v2, por lo que no elide ninguna.
+
+~~~cpp
+std::vector<int> f()
+{
+  std::vector<int> v1, v2;
+  // ...
+  if (cond) return v1;
+  else return v2; // warning: not eliding copy
+}
+~~~
+
+<!-- @opindex Winfinite-recursion
+@opindex Wno-infinite-recursion
+-->
+
+### -Winfinite-recursion
+
+Advierte sobre llamadas infinitamente recursivas. La advertencia es eficaz en todos los niveles de optimización, pero requiere optimización para detectar recursión infinita en llamadas entre dos o más funciones. `-Winfinite-recursion` está incluida en `-Wall`.
+
+Compárese con `-Wanalyzer-infinite-recursion`, que proporciona un diagnóstico similar, pero está implementada de manera distinta (como parte de `-fanalyzer`).
+
+<!-- @opindex Winit-self
+@opindex Wno-init-self
+-->
+
+---
+
+**Nota editorial (fuera de la traducción):** los bloques 0021–0024 cubren las líneas 6566–7531 de forma consecutiva. Se conservan las grafías `-Wc++17compat` y `-Wc++20compat`, las entradas repetidas de `-Wincompatible-pointer-types` y los ejemplos tal como aparecen en la fuente aportada, incluido `void n (S<N>) {2}` y los tamaños de búfer de 13 y 23 bytes. Los comentarios de código se conservan en inglés; las marcas Texinfo de índice quedan en comentarios Markdown, y las tablas anidadas se representan mediante encabezados de nivel inferior. No se han ejecutado ejemplos ni reconstruido índices generales. Pendientes revisión humana y cotejo completo con el HTML oficial.
+
+**Punto de continuación:** bloque `0025-03-09-invoke.texi`; tras las marcas de índice de `-Winit-self`.
+
+[Anterior: 3.8](03-08-formato-diagnosticos.md) · [Índice](README.md) · 3.10 pendiente.
