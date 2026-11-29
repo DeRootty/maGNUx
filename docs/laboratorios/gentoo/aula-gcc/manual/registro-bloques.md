@@ -54,7 +54,10 @@
 | 0046 | invoke.texi, 12243–12499, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.10](03-10-analisis-estatico.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 | 0047 | invoke.texi, 12500–12752, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.10](03-10-analisis-estatico.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 | 0048 | invoke.texi, 12753–12778, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.10](03-10-analisis-estatico.md) | Traducido; sección completa según la cola; revisión humana y cotejo HTML pendientes |
+| 0049 | invoke.texi, 12779–13003, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.11](03-11-depuracion.md) | Traducido; revisión humana y cotejo HTML pendientes |
+| 0050 | invoke.texi, 13004–13225, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.11](03-11-depuracion.md) | Traducido; revisión humana y cotejo HTML pendientes |
+| 0051 | invoke.texi, 13226–13306, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.11](03-11-depuracion.md) | Traducido; sección completa según la cola; revisión humana y cotejo HTML pendientes |
 
-**Próximo:** [0049-03-11-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-11/0049-03-11-invoke.texi), líneas 12779–13003, nodo `Debugging Options`. El archivo 0048 aportado coincide por SHA de blob con la rama de exportación (`51a40f1ea816d53f6cec3e6b4bcb17cdfd2829f1`). La sección 3.10 queda completa según la cola.
+**Próximo:** [0052-03-12-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-12/0052-03-12-invoke.texi), líneas 13307–13598, nodo `Optimize Options`. Los tres archivos 0049–0051 aportados coinciden por SHA de blob con la rama de exportación. La sección 3.11 queda completa según la cola.
 
-No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La entrega 0048 se basa en el fragmento aportado por el usuario y cotejado con la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
+No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La entrega 0049–0051 se basa en los fragmentos aportados por el usuario y cotejados con la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
