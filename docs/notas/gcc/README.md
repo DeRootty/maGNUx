@@ -237,6 +237,26 @@ Fuente: [3.10, bloque 0048](../../laboratorios/gentoo/aula-gcc/manual/03-10-anal
 
 Fuente: [3.11, bloques 0049–0051](../../laboratorios/gentoo/aula-gcc/manual/03-11-depuracion.md), invoke.texi 12779–13306. Sección completa según la cola; revisión y cotejo HTML pendientes. No se han ejecutado ensayos.
 
+### GCC-N41 — Niveles de optimización y selección efectiva de pasadas (3.12, 0052)
+
+**D:** GCC diferencia niveles de optimización por coste de compilación, tamaño, rendimiento y depuración. El conjunto efectivo depende del objetivo y de la configuración; -Q --help=optimizers permite consultar los indicadores. Con -O0 y -Og se omiten pasadas aunque determinados indicadores estén habilitados. -Ofast renuncia al cumplimiento estricto de estándares; -Oz puede aumentar las instrucciones ejecutadas para reducir bytes codificados.
+**H:** para LinuxZ, distinguir configuración solicitada, indicador habilitado, pasada efectivamente ejecutada, transformación producida y prestación medida. No convertir un nivel de optimización en política universal de especialización; mayor rendimiento nominal no implica menor consumo ni cumplimiento contractual. La compatibilidad material y semántica debe verificarse por objetivo y carga.
+**P:** extender G01 con una matriz de niveles y opciones, -Q --help=optimizers, volcados de pasadas y comparación de artefactos, tamaño, coste de compilación y rendimiento repetido en programas válidos. Contrastar las órdenes efectivas de Kbuild antes de proponer cambios.
+
+### GCC-N42 — Identidad, equivalencia y vida útil bajo transformación (3.12, 0053–0055)
+
+**D:** -finline-functions puede eliminar la emisión independiente de funciones static; -fipa-sra transforma parámetros y agregados. -fmerge-all-constants puede fusionar variables cuya identidad de ubicación debe ser distinta según C/C++, produciendo comportamiento no conforme. -fno-lifetime-dse controla optimizaciones relacionadas con vida útil de objetos C++. -fgcse y DSE eliminan redundancias y escrituras; -fdelete-null-pointer-checks depende de supuestos sobre acceso a dirección cero. -ffp-contract puede fusionar operaciones de coma flotante.
+**H:** relevancia muy alta para la individuación contractual de Reaction: igualdad de valor, equivalencia computacional, identidad del objeto y significado contractual no son equivalentes. Preservar el identificador histórico no legitima reutilizar un puntero caducado. Una Action atómica no debe presumirse idéntica a una instrucción, llamada ni escritura material; si el contrato exige una observación intermedia, la implementación deberá hacerla observable con mecanismos válidos del lenguaje y del sistema. La optimización especulativa del compilador no es la valoración especulativa de un Token.
+**P:** comparar símbolos, direcciones de objetos y representaciones de código en unidades controladas, y estudiar vida útil sin ejecutar comportamiento indefinido. Contrastar resultados numéricos con y sin contracción cuando proceda. No recomendar -fmerge-all-constants ni -Ofast indiscriminadamente.
+
+### GCC-N43 — Presión de recursos, planificación y rematerialización (3.12, 0053–0055)
+
+**D:** la evitación de bloqueos por store forwarding, la expansión de operaciones de cadena, la asignación IRA/LRA y la planificación de instrucciones dependen del objetivo, los registros disponibles, la presión y los costes estimados. LRA puede recalcular un valor en vez de cargar un pseudorregistro derramado; deshabilitar la compartición de ranuras de pila aumenta los marcos. La selección de instrucciones CRC depende del polinomio y soporte material.
+**H:** interés alto para LinuxZ y xGNUpeD.environment: distinguir capacidad disponible de coste de utilización y de interferencia; una representación semiótica no exige un respaldo material inmutable. Recalcular y recuperar un dato no son necesariamente equivalentes en presencia de efectos externos o exigencias históricas. Las métricas de presión del compilador no equivalen a las tablas de asignación del Dernel.
+**P:** contrastar ensamblador, tamaños de pila y costes bajo variantes controladas de objetivo y optimización; estudiar cuándo la transformación cambia la observabilidad. Registrar hardware, GCC y condiciones, sin extrapolar resultados de userland a Kbuild.
+
+Fuente: [3.12 parcial, bloques 0052–0055](../../laboratorios/gentoo/aula-gcc/manual/03-12-optimizacion.md), invoke.texi 13307–14326. Revisión humana y cotejo HTML pendientes; no hay ensayos nuevos.
+
 ## Prioridad de experimentación
 
 Primero reproducir las fases y argumentos de una unidad pequeña; después comprobar el efecto del dialecto/entorno, seguir una decisión Kconfig, seguir una decisión del gestor de construcción, y por último contrastar diagnósticos estructurados con evidencias independientes. El [cuaderno Gentoo](gentoo.md) concreta las preguntas en ensayos. Los otros cuadernos se desarrollarán con sus propias fuentes cuando llegue su turno.
@@ -254,4 +274,5 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 - Incorporados bloques 0044–0047. Notas GCC-N36–N37; cola 0001–0047 de 383, siguiente 0048. Sin nuevos ensayos.
 - Incorporado bloque 0048; cerrada la sección 3.10 según la cola. Nota GCC-N38; cola 0001–0048 de 383, siguiente 0049. Sin nuevos ensayos.
 - Incorporados bloques 0049–0051; cerrada la sección 3.11 según la cola. Notas GCC-N39–N40; cola 0001–0051 de 383, siguiente 0052. Sin nuevos ensayos.
-- Próximas lecturas: 3.12–3.14, 3.16 en adelante, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
+- Incorporados bloques 0052–0055; notas GCC-N41–N43; cola 0001–0055 de 383, siguiente 0056. Sin nuevos ensayos.
+- Próximas lecturas: resto de 3.12, 3.13–3.14, 3.16 en adelante, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
