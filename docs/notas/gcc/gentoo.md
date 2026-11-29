@@ -166,6 +166,12 @@ La opción add-output añade un destino a los existentes; format/set-output pued
 **H:** distinguir las dependencias generadas por el compilador de las operativas y contractuales; la posibilidad de cambiar código no demuestra continuidad ni rollback seguro. La observabilidad de resultados intermedios requiere mecanismos válidos y el paralelismo admisible no equivale a rendimiento efectivo. No deducir políticas de flags globales para LinuxZ.
 **P:** ampliar G01/G02 con variantes aisladas de IPA y planificación, inspeccionar dependencias, símbolos y volcados; documentar incompatibilidad de -flive-patching con -flto. Comparar bucles y patrones de inicialización en userland, con medición y controles de validez. Investigar aparte las garantías de livepatch del kernel antes de plantear ensayos. No se han ejecutado pruebas.
 
+### G-N26 — Modelos de coste, concurrencia y composición LTO (GCC-N47–N48)
+
+**D:** [GCC 16.1.0, 3.12 parcial](../../laboratorios/gentoo/aula-gcc/manual/03-12-optimizacion.md), bloques 0060–0063: modelos de vectorización, perfiles y heurísticas, aliasing, alineación, carreras de datos, LTO, reglas de opciones, particionado y caché incremental.
+**H:** distinguir estimaciones del compilador de capacidad observada, y composición material de integración semiótica; una identidad fuente no determina por sí sola el alcance de la optimización o de una actualización. La continuidad del bytecode LTO exige compatibilidad de herramientas y no se confunde con Reaction.
+**P:** ampliar G01/G02 con variantes de modelo de coste y LTO en unidades pequeñas, registrar órdenes, símbolos, secciones, versiones, costes y corrección de resultados. Comprobar soporte de plugin y archivo fat/no fat, distinguir presupuesto de trabajos de compilación de recursos efectivos en ejecución. No ejecutar carreras ni comportamiento indefinido; no aplicar cambios de flags globales. Ensayos pendientes.
+
 ## 3. Matriz de decisiones y evidencias
 
 | Decisión o cambio | Evidencia mínima | Qué no permite concluir |
@@ -203,4 +209,4 @@ Integrar evidencia real con el [registro del laboratorio](../../laboratorios/gen
 
 El archivo [integracion-gentoo.md](../../laboratorios/gentoo/aula-gcc/integracion-gentoo.md) muestra delimitadores Markdown anómalos (backticks y signos §) en su tabla A02–A08; no se ha corregido aquí porque la revisión actual abre un cuaderno de notas, no modifica la guía de estudio. Las notas editoriales de las secciones traducidas registran discrepancias del original; comprobarlas contra el HTML oficial antes de usar ejemplos como evidencia.
 
-**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0060, sección 3.12 parcial. Las secciones 3.9 (0021–0042), 3.10 (0043–0048) y 3.11 (0049–0051) quedan completas según la cola, pendientes de revisión. G-N14–G-N25 son propuestas de contraste, no ensayos ejecutados.
+**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0064, sección 3.12 parcial. Las secciones 3.9 (0021–0042), 3.10 (0043–0048) y 3.11 (0049–0051) quedan completas según la cola, pendientes de revisión. G-N14–G-N26 son propuestas de contraste, no ensayos ejecutados.
