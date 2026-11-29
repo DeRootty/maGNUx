@@ -136,6 +136,12 @@ La opción add-output añade un destino a los existentes; format/set-output pued
 **H:** xGNUpeD.environment puede aprovechar el análisis estático como instrumento parcial de contraste, nunca como prueba de ejecución o satisfacción de un contrato. Las rutas simbólicas y las trazas operativas reales son evidencias de distinta especie. Distinguir recurso material, ID, Token, vida útil y persistencia histórica. Registrar incertidumbre y proteger los datos de las trazas.
 **P:** incorporar a la propuesta G04 una matriz C de ejemplos correctos y defectuosos, compilar con -fanalyzer y avisos explícitos de complejidad bajo -O0/-O2, registrar coste, cobertura observada y diagnósticos; no ejecutar casos inválidos. Verificar soporte del analizador en GCC efectivo de Gentoo. Los ensayos y la evaluación de integración en Kbuild quedan pendientes.
 
+### G-N21 — Ciclo de vida y representación de trazas (GCC-N36–N37)
+
+**D:** [GCC 16.1.0, 3.10 parcial](../../laboratorios/gentoo/aula-gcc/manual/03-10-analisis-estatico.md), bloques 0044–0047: descriptores, memoria, terminación, entradas no fiables, resúmenes de llamadas, fusión/purga de estados, verbosidad y volcados.
+**H:** para el banco ROOT–COMM, distinguir identidad persistente de referencia vigente, progreso de actividad, conclusión prevista de liberación efectiva y traza observada de representación simplificada. Estas son hipótesis de contraste, no garantías del kernel ni decisiones constitutivas de RAM semiótica.
+**P:** extender la propuesta G04 con pequeños programas C de control y casos defectuosos compilados sin ejecutar las rutas inválidas. Comparar opciones de análisis y volcados, registrar tiempo, memoria, diagnósticos, visibilidad y versión. No convertir estas opciones en flags globales ni inferir un mecanismo de asignación de tokens.
+
 ## 3. Matriz de decisiones y evidencias
 
 | Decisión o cambio | Evidencia mínima | Qué no permite concluir |
@@ -173,4 +179,4 @@ Integrar evidencia real con el [registro del laboratorio](../../laboratorios/gen
 
 El archivo [integracion-gentoo.md](../../laboratorios/gentoo/aula-gcc/integracion-gentoo.md) muestra delimitadores Markdown anómalos (backticks y signos §) en su tabla A02–A08; no se ha corregido aquí porque la revisión actual abre un cuaderno de notas, no modifica la guía de estudio. Las notas editoriales de las secciones traducidas registran discrepancias del original; comprobarlas contra el HTML oficial antes de usar ejemplos como evidencia.
 
-**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0044, sección 3.10. La sección 3.9 queda completa según la cola (0021–0042), pendiente de revisión. G-N14–G-N20 son propuestas de contraste, no ensayos ejecutados.
+**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0048, sección 3.10. La sección 3.9 queda completa según la cola (0021–0042), pendiente de revisión. G-N14–G-N21 son propuestas de contraste, no ensayos ejecutados.
