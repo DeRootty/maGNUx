@@ -97,6 +97,26 @@ Por indicación del autor (29-11-2026), se registrará durante la traducción la
 
 Fuente de esta entrega: [3.9 parcial, bloques 0021–0024](../../laboratorios/gentoo/aula-gcc/manual/03-09-advertencias.md), líneas 6566–7531; edición española asistida, cotejo HTML y revisión humana pendientes.
 
+### GCC-N21 — Endurecimiento efectivo, atributos y ciclo de vida de memoria (3.9, 0025–0026 y 0028)
+
+**D:** `-Whardened` advierte de opciones del conjunto de `-fhardened` que no se habilitan; no es una verificación exhaustiva del endurecimiento. `-Wno-ignored-attributes` controla la advertencia cuando se descarta un atributo; `-Wmissing-attributes` detecta atributos ausentes en declaraciones relacionadas y el texto distingue `-Wattribute-alias=2`. `-Wmismatched-dealloc` estudia la correspondencia asignación/desasignación, incluidas asociaciones expresadas mediante el atributo malloc; `-Wuse-after-free=1/2/3` diferencia usos incondicionales, condicionales y comparaciones de igualdad de punteros indeterminados. El original aconseja usar desplazamientos en memoria asignada en lugar de punteros que deban ajustarse después de una reasignación. `-Wuninitialized` y `-Winit-self` tienen condiciones distintas y resultados dependientes del contexto y, para la primera, de la optimización.
+**H:** interés teórico y práctico alto para estudiar la vigencia de referencias, el ciclo de vida de recursos y las garantías declaradas frente a las efectivas en el acoplamiento ROOT–COMM. La RAM semiótica podría requerir identidades y referencias revocables independientes de una dirección concreta; esto es una hipótesis de diseño maGNUx, no una propiedad acreditada por GCC. Un desplazamiento no proporciona por sí solo aislamiento ni legitimidad.
+**P:** comparar declaraciones y atributos realmente admitidos en unidades C aisladas, registrar diagnósticos y versiones, y contrastar el uso de referencias y su invalidación mediante pruebas seguras de ciclo de vida. No aplicar -fhardened indiscriminadamente al kernel; comprobar las opciones efectivas de Kbuild y el soporte del compilador. No ejecutar ejemplos con comportamiento indefinido.
+
+### GCC-N22 — Flujo de control, semántica y estados explícitos (3.9, 0025–0027)
+
+**D:** `-Wimplicit-fallthrough=n` tiene niveles 0–5, acepta distintos comentarios o atributos y, en el nivel 5, solo atributos; `-Wswitch-enum` advierte de enumeradores omitidos incluso con default, a diferencia de `-Wswitch`. `-Wswitch-unreachable` distingue declaraciones de sentencias inalcanzables; `-Wreturn-mismatch` y `-Wreturn-type` tienen condiciones dependientes del lenguaje. `-Wsequence-point` distingue reglas de secuenciación y cambios de dialecto; `-Wshift-overflow` depende del nivel y estándar.
+**H:** interés alto para estudiar máquinas de estados de demonios, transiciones de contratos y funciones de control. Una advertencia puede señalar una transición omitida, pero una enumeración cubierta o una anotación fallthrough no demuestran la corrección del protocolo ni su autoridad. No confundir secuenciación de expresiones C con orden de memoria entre hilos.
+**P:** ensayar en C los niveles de fallthrough, estados enumerados con y sin default y diagnósticos de retorno y desplazamientos, sin ejecutar casos indefinidos. Comparar opciones y dialecto efectivos.
+
+### GCC-N23 — Trazabilidad de cabeceras, perfiles y código sin uso (3.9, 0026–0028)
+
+**D:** `-Wmissing-include-dirs` advierte de directorios de inclusión inexistentes, y `-Wno-missing-profile` controla avisos sobre datos ausentes al usar -fprofile-use. `-Wmultistatement-macros` distingue la apariencia del código de su flujo tras expandir macros. Las variantes `-Wunused*` diferencian funciones, parámetros, resultados y variables; los niveles de -Wunused-but-set-variable y -Wunused-const-variable no tienen idéntico alcance. `-Wno-unused-result` suprime la comprobación correspondiente a warn_unused_result. 
+**H:** interés alto para el atlas de CONFIG_*, el seguimiento de fuentes y la evidencia de compilación. Que un objeto aparezca como no utilizado no demuestra que sea bloatware arquitectónico ni que su exclusión sea segura en otra configuración. Una supresión deliberada debe poder explicarse y no sustituye la trazabilidad.
+**P:** reproducir diferencias de macro antes y después del preprocesado, parámetros y cabeceras en unidades de prueba, y comprobar qué perfiles y diagnósticos existen en la cadena real. Mantener separada la decisión de Kconfig/Kbuild de las optimizaciones y diagnósticos de GCC.
+
+Fuente de esta entrega: [3.9 parcial, bloques 0025–0028](../../laboratorios/gentoo/aula-gcc/manual/03-09-advertencias.md), líneas 7532–8556; cotejo HTML y revisión humana pendientes. No se declaran nuevos resultados experimentales.
+
 ## Prioridad de experimentación
 
 Primero reproducir las fases y argumentos de una unidad pequeña; después comprobar el efecto del dialecto/entorno, seguir una decisión Kconfig, seguir una decisión del gestor de construcción, y por último contrastar diagnósticos estructurados con evidencias independientes. El [cuaderno Gentoo](gentoo.md) concreta las preguntas en ensayos. Los otros cuadernos se desarrollarán con sus propias fuentes cuando llegue su turno.
@@ -105,4 +125,5 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 
 - 2026-11-28: revisión inicial de las unidades 1, 2, 3 (introducción), 3.1–3.8 y 3.15. Se fija un esquema de fichas y la prioridad de investigar GCC como instrumento de observación y no como autoridad de interpretación. No se modifica la cola de traducción.
 - 2026-11-29: incorporados bloques 0021–0024 de 3.9; notas GCC-N18–N20, sin nuevos resultados experimentales. Cola 0001–0024 de 383, siguiente 0025.
+- 2026-11-29: incorporados bloques 0025–0028 de 3.9; notas GCC-N21–N23. Cola 0001–0028 de 383, siguiente 0029. No se han ejecutado ensayos.
 - Próximas lecturas: resto de 3.9 (advertencias), 3.10 (analizador), 3.11–3.14, 3.16 en adelante, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
