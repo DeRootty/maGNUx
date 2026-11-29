@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloque 0021; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 6566–6791](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L6791) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción parcial, bloques 0021–0022; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 6566–7072](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L7072) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- @node Warning Options
@@ -155,4 +155,211 @@ La opción `-fpermissive` es la predeterminada para los modos históricos del le
 <!-- @opindex Wall
 @opindex Wno-all
 @opindex all-warnings
+-->
+
+### -Wall / --all-warnings
+
+Habilita todas las advertencias sobre construcciones que algunos usuarios consideran cuestionables y que son fáciles de evitar (o modificar para impedir la advertencia), incluso en combinación con macros. También habilita algunas advertencias específicas del lenguaje descritas en [Opciones del dialecto C++](03-05-dialecto-cpp.md) y [Opciones de los dialectos Objective-C y Objective-C++](03-06-dialectos-objc.md).
+
+`-Wall` activa los siguientes indicadores de advertencia:
+
+~~~text
+-Waddress
+-Waligned-new (solo C++ y Objective-C++)
+-Warray-bounds=1 (solo con -O2)
+-Warray-compare
+-Warray-parameter=2
+-Wbool-compare
+-Wbool-operation
+-Wc++11-compat  -Wc++14-compat  -Wc++17compat  -Wc++20compat
+-Wcatch-value (solo C++ y Objective-C++)
+-Wchar-subscripts
+-Wclass-memaccess (solo C++ y Objective-C++)
+-Wcomment
+-Wdangling-else
+-Wdangling-pointer=2
+-Wdelete-non-virtual-dtor (solo C++ y Objective-C++)
+-Wduplicate-decl-specifier (solo C y Objective-C)
+-Wenum-compare (en C/ObjC; está activada por defecto en C++)
+-Wenum-int-mismatch (solo C y Objective-C)
+-Wformat=1
+-Wformat-contains-nul
+-Wformat-diag
+-Wformat-extra-args
+-Wformat-overflow=1
+-Wformat-truncation=1
+-Wformat-zero-length
+-Wframe-address
+-Wimplicit (solo C y Objective-C)
+-Wimplicit-function-declaration (solo C y Objective-C)
+-Wimplicit-int (solo C y Objective-C)
+-Winfinite-recursion
+-Winit-self (solo C++ y Objective-C++)
+-Wint-in-bool-context
+-Wlogical-not-parentheses
+-Wmain (solo para C/ObjC y salvo con -ffreestanding)
+-Wmaybe-uninitialized
+-Wmemset-elt-size
+-Wmemset-transposed-args
+-Wmisleading-indentation (solo para C/C++)
+-Wmismatched-dealloc
+-Wmismatched-new-delete (solo C++ y Objective-C++)
+-Wmissing-attributes
+-Wmissing-braces (solo para C/ObjC)
+-Wmultistatement-macros
+-Wnarrowing (solo C++ y Objective-C++)
+-Wnonnull
+-Wnonnull-compare
+-Wopenmp-simd (solo C y C++)
+-Woverloaded-virtual=1 (solo C++ y Objective-C++)
+-Wpacked-not-aligned
+-Wparentheses
+-Wpessimizing-move (solo C++ y Objective-C++)
+-Wpointer-sign (solo para C/ObjC)
+-Wrange-loop-construct (solo C++ y Objective-C++)
+-Wreorder (solo C++ y Objective-C++)
+-Wrestrict
+-Wreturn-type
+-Wself-move (solo C++ y Objective-C++)
+-Wsequence-point
+-Wsign-compare (solo C++ y Objective-C++)
+-Wsizeof-array-div
+-Wsizeof-pointer-div
+-Wsizeof-pointer-memaccess
+-Wstrict-aliasing
+-Wstrict-overflow=1
+-Wswitch
+-Wtautological-compare
+-Wtrigraphs
+-Wuninitialized
+-Wunknown-pragmas
+-Wunused
+-Wunused-but-set-variable
+-Wunused-const-variable=1 (solo para C/ObjC)
+-Wunused-function
+-Wunused-label
+-Wunused-local-typedefs
+-Wunused-value
+-Wunused-variable
+-Wuse-after-free=2
+-Wvla-parameter
+-Wvolatile-register-var
+-Wzero-length-bounds
+~~~
+
+Téngase en cuenta que algunos indicadores de advertencia no están implícitos en `-Wall`. Algunos advierten sobre construcciones que los usuarios generalmente no consideran cuestionables, pero que en ocasiones quizá desee comprobar; otros advierten sobre construcciones que son necesarias o difíciles de evitar en algunos casos, y no existe una manera sencilla de modificar el código para suprimir la advertencia. Algunos de ellos son habilitados por `-Wextra`, pero muchos deben habilitarse individualmente.
+
+<!-- @opindex W
+@opindex Wextra
+@opindex Wno-extra
+@opindex extra-warnings
+-->
+
+### -Wextra / --extra-warnings
+
+Habilita algunos indicadores de advertencia adicionales que no habilita `-Wall`. (Esta opción solía llamarse `-W`. El nombre antiguo sigue admitiéndose, pero el nuevo es más descriptivo).
+
+~~~text
+-Wabsolute-value (solo para C/ObjC)
+-Walloc-size
+-Wcalloc-transposed-args
+-Wcast-function-type
+-Wclobbered
+-Wdangling-reference (solo C++)
+-Wdeprecated-copy (solo C++ y Objective-C++)
+-Wempty-body
+-Wenum-conversion (solo para C/ObjC)
+-Wexpansion-to-defined
+-Wignored-qualifiers (solo para C/C++)
+-Wimplicit-fallthrough=3
+-Wmaybe-uninitialized
+-Wmissing-field-initializers
+-Wmissing-parameter-name (solo C/ObjC)
+-Wmissing-parameter-type (solo C/ObjC)
+-Wold-style-declaration (solo C/ObjC)
+-Wmultiple-parameter-fwd-decl-lists (solo C/ObjC)
+-Woverride-init (solo C/ObjC)
+-Wredundant-move (solo C++ y Objective-C++)
+-Wshift-negative-value (en C++11 a C++17 y en C99 y posteriores)
+-Wsign-compare (solo C++ y Objective-C++)
+-Wsized-deallocation (solo C++ y Objective-C++)
+-Wstring-compare
+-Wtype-limits
+-Wuninitialized
+-Wunterminated-string-initialization (solo C/ObjC)
+-Wunused-parameter (solo con -Wunused o -Wall)
+-Wunused-but-set-parameter (solo con -Wunused o -Wall)
+~~~
+
+La opción `-Wextra` también imprime mensajes de advertencia en los siguientes casos:
+
+- Se compara un puntero con el cero entero mediante `<`, `<=`, `>` o `>=`.
+- (Solo C++) En una expresión condicional aparecen tanto un enumerador como un no enumerador.
+- (Solo C++) Bases virtuales ambiguas.
+- (Solo C++) Acceder mediante un subíndice a un array que se ha declarado `register`.
+- (Solo C++) Tomar la dirección de una variable que se ha declarado `register`.
+- (Solo C++) Una clase base no se inicializa en el constructor de copia de una clase derivada.
+
+<!-- @opindex Wabi
+@opindex Wno-abi
+-->
+
+### -Wabi (solo C, Objective-C, C++ y Objective-C++)
+
+Advierte sobre código afectado por cambios en la ABI. Esto incluye código que puede no ser compatible con la ABI de C++ independiente del proveedor, así como con la psABI del objetivo particular. Estas últimas advertencias también se controlan por separado mediante `-Wpsabi`, que está implícita en `-Wabi`.
+
+Puesto que ahora G++ actualiza de manera predeterminada la ABI con cada versión principal, normalmente `-Wabi` solo advierte de problemas de compatibilidad de la ABI de C++ si se añade posteriormente una comprobación dentro de una serie de versiones para un problema de ABI descubierto desde la versión inicial. `-Wabi` advierte de más cuestiones si se selecciona una versión anterior de la ABI (con `-fabi-version=`*n*).
+
+`-Wabi` también puede utilizarse con un número de versión explícito para advertir de la compatibilidad de la ABI de C++ con un nivel concreto de `-fabi-version`; por ejemplo, `-Wabi=2` para advertir sobre cambios con respecto a `-fabi-version=2`.
+
+Si se proporciona un número de versión explícito y no se especifica `-fabi-compat-version`, el número de versión de esta opción se utiliza para los alias de compatibilidad. Si no se proporciona un número de versión explícito con esta opción, pero se especifica `-fabi-compat-version`, ese número de versión se utiliza para las advertencias de la ABI de C++.
+
+Aunque se ha hecho un esfuerzo por advertir de todos estos casos, probablemente haya algunos de los que no se advierta, aun cuando G++ genere código incompatible. También puede haber casos en los que se emitan advertencias pese a que el código generado sea compatible.
+
+Debería reescribir su código para evitar estas advertencias si le preocupa que el código generado por G++ pueda no ser compatible a nivel binario con el generado por otros compiladores.
+
+Las incompatibilidades conocidas en `-fabi-version=2` (que era el valor predeterminado de GCC 3.4 a 4.9) incluyen:
+
+- Una plantilla con un parámetro de plantilla que no es de tipo, de tipo referencia, recibía un nombre codificado incorrectamente (*name mangling*):
+
+  ~~~cpp
+  extern int N;
+  template <int &> struct S {};
+  void n (S<N>) {2}
+  ~~~
+
+  Esto se corrigió en `-fabi-version=3`.
+
+- Los tipos vectoriales SIMD declarados mediante `__attribute ((vector_size))` recibían nombres codificados de forma no estándar, lo que no permite sobrecargar funciones que reciben vectores de tamaños distintos.
+
+  La codificación de nombres se cambió en `-fabi-version=4`.
+
+- `__attribute ((const))` y `noreturn` se codificaban como calificadores de tipo, y `decltype` de una declaración simple se simplificaba hasta desaparecer.
+
+  Estos problemas de codificación de nombres se corrigieron en `-fabi-version=5`.
+
+- Los enumeradores con ámbito que se pasan como argumentos a una función variádica se promocionan como los enumeradores sin ámbito, lo que provoca una queja de `va_arg`. En la mayoría de los objetivos esto no afecta realmente a la ABI de paso de parámetros, pues no existe una forma de pasar un argumento menor que `int`.
+
+  Asimismo, la ABI cambió la codificación de nombres de los paquetes de argumentos de plantilla, `const_cast`, `static_cast`, incremento/decremento prefijo y una función con ámbito de clase utilizada como argumento de plantilla.
+
+  Estos problemas se corrigieron en `-fabi-version=6`.
+
+- Las lambdas en el ámbito de argumentos predeterminados recibían nombres codificados incorrectamente, y la ABI cambió la codificación del nombre de `nullptr_t`.
+
+  Estos problemas se corrigieron en `-fabi-version=7`.
+
+- Al codificar el nombre de un tipo de función con calificadores cv de función, el tipo de función no calificado se trataba incorrectamente como candidato a sustitución.
+
+  Esto se corrigió en `-fabi-version=8`, valor predeterminado de GCC 5.1.
+
+- `decltype(nullptr)` tenía incorrectamente una alineación de 1, lo que daba lugar a accesos no alineados. Téngase en cuenta que esto no afectaba a la ABI de una función con un parámetro `nullptr_t`, pues los parámetros tienen una alineación mínima.
+
+  Esto se corrigió en `-fabi-version=9`, valor predeterminado de GCC 5.2.
+
+- Los atributos específicos del objetivo que afectan a la identidad de un tipo, como las convenciones de llamada ia32 en un tipo de función (stdcall, regparm, etc.), no afectaban al nombre codificado, lo que daba lugar a colisiones de nombres cuando se utilizaban punteros a funciones como argumentos de plantilla.
+
+  Esto se corrigió en `-fabi-version=10`, valor predeterminado de GCC 6.1.
+
+<!-- @opindex Wpsabi
+@opindex Wno-psabi
 -->
