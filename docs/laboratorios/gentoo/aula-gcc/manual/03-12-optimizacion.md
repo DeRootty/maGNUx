@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0052–0057; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 13307–14796](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L13307-L14796) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción parcial, bloques 0052–0059; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 13307–15283](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L13307-L15283) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!--
@@ -1519,10 +1519,492 @@ El argumento *level* debe ser uno de los siguientes:
 @table @samp
 -->
 
+#### inline-clone
+
+Habilita únicamente las optimizaciones de expansión en línea y clonación, lo que incluye expansión en línea, clonación, sustitución escalar interprocedimental de agregados y expansión parcial en línea. Como resultado, al parchear una función, todos sus llamadores y los llamadores de sus clones resultan afectados y, por tanto, también deben parchearse.
+
+`-flive-patching=inline-clone` deshabilita los siguientes indicadores de optimización:
+
+~~~text
+-fwhole-program  -fipa-pta  -fipa-reference  -fipa-ra
+-fipa-icf  -fipa-icf-functions  -fipa-icf-variables
+-fipa-bit-cp  -fipa-vrp  -fipa-pure-const
+-fipa-reference-addressable
+-fipa-stack-alignment -fipa-modref
+~~~
+
+#### inline-only-static
+
+Habilita únicamente la expansión en línea de funciones estáticas. Como resultado, al parchear una función estática, todos sus llamadores resultan afectados y, por tanto, también deben parchearse.
+
+Además de todos los indicadores que deshabilita `-flive-patching=inline-clone`, `-flive-patching=inline-only-static` deshabilita los siguientes indicadores de optimización adicionales:
+
+~~~text
+-fipa-cp-clone  -fipa-sra  -fpartial-inlining  -fipa-cp
+~~~
+
+<!-- @end table -->
+
+Cuando se especifica `-flive-patching` sin ningún valor, el valor predeterminado es *inline-clone*.
+
+Este indicador está deshabilitado de manera predeterminada.
+
+Téngase en cuenta que `-flive-patching` no se admite con la optimización en tiempo de enlace (`-flto`).
+
+<!--
+@opindex fisolate-erroneous-paths-dereference
+@opindex fno-isolate-erroneous-paths-dereference
+-->
+
+### -fisolate-erroneous-paths-dereference
+
+Detecta rutas que desencadenan comportamiento erróneo o indefinido debido a la desreferenciación de un puntero nulo (con `-fdelete-null-pointer-checks` habilitada) o a una división por cero. Aísla esas rutas del flujo de control principal y convierte la sentencia con comportamiento erróneo o indefinido en una trampa (trap). Este indicador está habilitado de manera predeterminada en `-O2` y superiores.
+
+<!--
+@opindex fisolate-erroneous-paths-attribute
+@opindex fno-isolate-erroneous-paths-attribute
+-->
+
+### -fisolate-erroneous-paths-attribute
+
+Detecta rutas que desencadenan comportamiento erróneo o indefinido debido al uso de un valor nulo de una manera prohibida por un atributo `returns_nonnull` o `nonnull`. Aísla esas rutas del flujo de control principal y convierte la sentencia con comportamiento erróneo o indefinido en una trampa. Actualmente no está habilitada, pero podría habilitarse mediante `-O2` en el futuro.
+
+<!--
+@opindex ftree-sink
+@opindex fno-tree-sink
+-->
+
+### -ftree-sink
+
+Realiza desplazamiento de escrituras hacia delante sobre árboles. Este indicador está habilitado de manera predeterminada en `-O1` y superiores.
+
+<!--
+@opindex ftree-bit-ccp
+@opindex fno-tree-bit-ccp
+-->
+
+### -ftree-bit-ccp
+
+Realiza propagación condicional dispersa de constantes bit a bit sobre árboles y propaga información sobre alineación de punteros. Esta pasada solo opera sobre variables escalares locales y está habilitada de manera predeterminada en `-O1` y superiores, excepto en `-Og`. Requiere que esté habilitada `-ftree-ccp`.
+
+<!--
+@opindex ftree-ccp
+@opindex fno-tree-ccp
+-->
+
+### -ftree-ccp
+
+Realiza propagación condicional dispersa de constantes (CCP) sobre árboles. Esta pasada solo opera sobre variables escalares locales y está habilitada de manera predeterminada en `-O1` y superiores.
+
+<!--
+@opindex fssa-backprop
+@opindex fno-ssa-backprop
+-->
+
+### -fssa-backprop
+
+Propaga información sobre los usos de un valor hacia atrás por la cadena de definiciones para simplificar dichas definiciones. Por ejemplo, esta pasada elimina operaciones de signo si el signo de un valor nunca importa. El indicador está habilitado de manera predeterminada en `-O1` y superiores.
+
+<!--
+@opindex fssa-phiopt
+@opindex fno-ssa-phiopt
+-->
+
+### -fssa-phiopt
+
+Realiza búsqueda de patrones en nodos PHI de SSA para optimizar código condicional. Esta pasada está habilitada de manera predeterminada en `-O1` y superiores, excepto en `-Og`.
+
+<!--
+@opindex ftree-switch-conversion
+@opindex fno-tree-switch-conversion
+-->
+
+### -ftree-switch-conversion
+
+Realiza la conversión de inicializaciones simples en un switch a inicializaciones a partir de un array escalar. Este indicador está habilitado de manera predeterminada en `-O2` y superiores.
+
+<!--
+@opindex ftree-tail-merge
+@opindex fno-tree-tail-merge
+-->
+
+### -ftree-tail-merge
+
+Busca secuencias de código idénticas. Cuando las encuentra, sustituye una por un salto a la otra. Esta optimización se conoce como fusión de colas (tail merging) o saltos cruzados (cross jumping). Este indicador está habilitado de manera predeterminada en `-O2` y superiores. El tiempo de compilación de esta pasada puede limitarse mediante los parámetros `max-tail-merge-comparisons` y `max-tail-merge-iterations`.
+
+<!--
+@opindex ftree-cselim
+@opindex fno-tree-cselim
+-->
+
+### -ftree-cselim
+
+Realiza eliminación de escrituras condicionales sobre árboles. Este indicador está habilitado de manera predeterminada en `-O1` y superiores en los objetivos que disponen de instrucciones de movimiento condicional.
+
+<!--
+@opindex ftree-dce
+@opindex fno-tree-dce
+-->
+
+### -ftree-dce
+
+Realiza eliminación de código muerto (DCE) sobre árboles. Este indicador está habilitado de manera predeterminada en `-O1` y superiores.
+
+<!--
+@opindex ftree-builtin-call-dce
+@opindex fno-tree-builtin-call-dce
+-->
+
+### -ftree-builtin-call-dce
+
+Realiza eliminación condicional de código muerto (DCE) para llamadas a funciones incorporadas que pueden establecer `errno` pero que, por lo demás, carecen de efectos secundarios. Este indicador está habilitado de manera predeterminada en `-O2` y superiores si no se especifica también `-Os`.
+
+<!--
+@opindex ffinite-loops
+@opindex fno-finite-loops
+-->
+
+### -ffinite-loops
+
+Presupone que un bucle con salida acabará tomando esa salida y no continuará indefinidamente. Esto permite al compilador eliminar bucles que por lo demás carecen de efectos secundarios, sin considerar como tal un eventual bucle sin fin.
+
+Esta opción está habilitada de manera predeterminada en `-O2` para C++ con `-std=c++11` o superior.
+
+<!--
+@opindex ftree-dominator-opts
+@opindex fno-tree-dominator-opts
+-->
+
+### -ftree-dominator-opts
+
+Realiza diversas simplificaciones escalares sencillas (propagación de constantes y copias, eliminación de redundancias, propagación de rangos y simplificación de expresiones) basadas en un recorrido del árbol de dominadores. También realiza encadenamiento de saltos (jump threading) para reducir los saltos a otros saltos. Este indicador está habilitado de manera predeterminada en `-O1` y superiores.
+
+<!--
+@opindex ftree-dse
+@opindex fno-tree-dse
+-->
+
+### -ftree-dse
+
+Realiza eliminación de escrituras muertas (DSE) sobre árboles. Una escritura muerta es una escritura en una ubicación de memoria que posteriormente queda sobrescrita por otra escritura sin ninguna carga intermedia. En este caso puede eliminarse la escritura anterior. Este indicador está habilitado de manera predeterminada en `-O1` y superiores.
+
+<!--
+@opindex ftree-ch
+@opindex fno-tree-ch
+-->
+
+### -ftree-ch
+
+Realiza copia de cabeceras de bucles sobre árboles. Esto resulta beneficioso, ya que aumenta la eficacia de las optimizaciones de desplazamiento de código. También ahorra un salto. Este indicador está habilitado de manera predeterminada en `-O1` y superiores. No está habilitado para `-Os`, ya que normalmente aumenta el tamaño del código.
+
+<!--
+@opindex ftree-loop-optimize
+@opindex fno-tree-loop-optimize
+-->
+
+### -ftree-loop-optimize
+
+Realiza optimizaciones de bucles sobre árboles. Este indicador está habilitado de manera predeterminada en `-O1` y superiores.
+
+<!--
+@opindex ftree-loop-linear
+@opindex fno-tree-loop-linear
+@opindex floop-strip-mine
+@opindex fno-loop-strip-mine
+@opindex floop-block
+@opindex fno-loop-block
+-->
+
+### -ftree-loop-linear / -floop-strip-mine / -floop-block
+
+Realiza optimizaciones de nidos de bucles. Equivale a `-floop-nest-optimize`. Para utilizar esta transformación de código, GCC debe estar configurado con `--with-isl` para habilitar la infraestructura de transformación de bucles Graphite.
+
+<!--
+@opindex fgraphite-identity
+@opindex fno-graphite-identity
+-->
+
+### -fgraphite-identity
+
+Habilita la transformación identidad de Graphite. Para cada SCoP generamos la representación poliédrica y la transformamos de nuevo a GIMPLE. Mediante `-fgraphite-identity` podemos comprobar los costes o beneficios de la transformación GIMPLE -> GRAPHITE -> GIMPLE. El generador de código isl también realiza algunas optimizaciones mínimas, como la división de índices y la eliminación de código muerto en los bucles.
+
+<!--
+@opindex floop-nest-optimize
+@opindex fno-loop-nest-optimize
+-->
+
+### -floop-nest-optimize
+
+Habilita el optimizador de nidos de bucles basado en isl. Se trata de un optimizador genérico de nidos de bucles basado en los algoritmos de optimización Pluto. Calcula una estructura de bucles optimizada para la localidad de los datos y el paralelismo. Esta opción es experimental.
+
+<!--
+@opindex floop-parallelize-all
+@opindex fno-loop-parallelize-all
+-->
+
+### -floop-parallelize-all
+
+Utiliza el análisis de dependencias de datos de Graphite para identificar los bucles que pueden paralelizarse. Paraleliza todos los bucles para los que el análisis pueda determinar que no contienen dependencias transportadas entre iteraciones, sin comprobar si resulta rentable paralelizarlos.
+
+<!--
+@opindex ftree-coalesce-vars
+@opindex fno-tree-coalesce-vars
+-->
+
+### -ftree-coalesce-vars
+
+Al transformar el programa para salir de la representación SSA, intenta reducir las copias fusionando versiones de distintas variables definidas por el usuario, en lugar de únicamente temporales del compilador. Esto puede limitar gravemente la capacidad de depurar un programa optimizado compilado con `-fno-var-tracking-assignments`. En su forma negativa, este indicador impide la fusión SSA de variables del usuario. Esta opción está habilitada de manera predeterminada si está habilitada la optimización; en caso contrario, tiene muy poco efecto.
+
+<!--
+@opindex ftree-loop-if-convert
+@opindex fno-tree-loop-if-convert
+-->
+
+### -ftree-loop-if-convert
+
+Intenta transformar saltos condicionales en los bucles más internos en equivalentes sin saltos. La intención es eliminar el flujo de control de los bucles más internos para mejorar la capacidad de la pasada de vectorización de manejar esos bucles. Está habilitada de manera predeterminada si está habilitada la vectorización.
+
+<!--
+@opindex ftree-loop-distribution
+@opindex fno-tree-loop-distribution
+-->
+
+### -ftree-loop-distribution
+
+Realiza distribución de bucles. Este indicador puede mejorar el rendimiento de la caché en cuerpos de bucles grandes y permitir otras optimizaciones de bucles, como la paralelización o la vectorización. Por ejemplo, el bucle
+
+~~~fortran
+DO I = 1, N
+  A(I) = B(I) + C
+  D(I) = E(I) * F
+ENDDO
+~~~
+
+se transforma en
+
+~~~fortran
+DO I = 1, N
+   A(I) = B(I) + C
+ENDDO
+DO I = 1, N
+   D(I) = E(I) * F
+ENDDO
+~~~
+
+Este indicador está habilitado de manera predeterminada en `-O3`. También lo habilitan `-fprofile-use` y `-fauto-profile`.
+
+<!--
+@opindex ftree-loop-distribute-patterns
+@opindex fno-tree-loop-distribute-patterns
+-->
+
+### -ftree-loop-distribute-patterns
+
+Realiza distribución de bucles con patrones para los que puede generarse código mediante llamadas a una biblioteca. Este indicador está habilitado de manera predeterminada en `-O2` y superiores, y mediante `-fprofile-use` y `-fauto-profile`.
+
+Esta pasada distribuye los bucles de inicialización y genera una llamada a memset para poner a cero. Por ejemplo, el bucle
+
+~~~fortran
+DO I = 1, N
+  A(I) = 0
+  B(I) = A(I) + I
+ENDDO
+~~~
+
+se transforma en
+
+~~~fortran
+DO I = 1, N
+   A(I) = 0
+ENDDO
+DO I = 1, N
+   B(I) = A(I) + I
+ENDDO
+~~~
+
+y el bucle de inicialización se transforma en una llamada a memset para poner a cero.
+
+<!--
+@opindex floop-interchange
+@opindex fno-loop-interchange
+-->
+
+### -floop-interchange
+
+Realiza intercambio de bucles fuera de Graphite. Este indicador puede mejorar el rendimiento de la caché en nidos de bucles y permitir otras optimizaciones de bucles, como la vectorización. Por ejemplo, el bucle
+
+~~~c
+for (int i = 0; i < N; i++)
+  for (int j = 0; j < N; j++)
+    for (int k = 0; k < N; k++)
+      c[i][j] = c[i][j] + a[i][k]*b[k][j];
+~~~
+
+se transforma en
+
+~~~c
+for (int i = 0; i < N; i++)
+  for (int k = 0; k < N; k++)
+    for (int j = 0; j < N; j++)
+      c[i][j] = c[i][j] + a[i][k]*b[k][j];
+~~~
+
+Este indicador está habilitado de manera predeterminada en `-O3`. También lo habilitan `-fprofile-use` y `-fauto-profile`.
+
+<!--
+@opindex floop-unroll-and-jam
+@opindex fno-loop-unroll-and-jam
+-->
+
+### -floop-unroll-and-jam
+
+Aplica transformaciones de desenrollado y fusión (unroll and jam) a los bucles en los que sean factibles. En un nido de bucles, esto desenrolla el bucle externo por algún factor y fusiona los múltiples bucles internos resultantes. Este indicador está habilitado de manera predeterminada en `-O3`. También lo habilitan `-fprofile-use` y `-fauto-profile`.
+
+<!--
+@opindex ftree-loop-im
+@opindex fno-tree-loop-im
+-->
+
+### -ftree-loop-im
+
+Realiza desplazamiento de invariantes de bucle sobre árboles. Esta pasada solo desplaza invariantes difíciles de manejar en el nivel RTL (llamadas a funciones, operaciones que se expanden a secuencias de instrucciones no triviales). Con `-funswitch-loops` también desplaza fuera del bucle los operandos de condiciones invariantes, de modo que podamos utilizar únicamente un análisis trivial de invariancia al sacar condiciones fuera de los bucles (loop unswitching). La pasada también incluye desplazamiento de escrituras.
+
+<!--
+@opindex ftree-loop-ivcanon
+@opindex fno-tree-loop-ivcanon
+-->
+
+### -ftree-loop-ivcanon
+
+Crea un contador canónico del número de iteraciones en bucles para los que determinar dicho número requiere un análisis complicado. Las optimizaciones posteriores pueden entonces determinarlo fácilmente. Es útil especialmente en relación con el desenrollado.
+
+<!--
+@opindex ftree-scev-cprop
+@opindex fno-tree-scev-cprop
+-->
+
+### -ftree-scev-cprop
+
+Realiza sustitución del valor final. Si una variable se modifica en un bucle de tal modo que su valor al salir del bucle puede determinarse utilizando únicamente su valor inicial y el número de iteraciones del bucle, sustituye los usos del valor final por ese cálculo, siempre que sea suficientemente barato. Esto reduce las dependencias de datos y puede permitir otras simplificaciones. Habilitada de manera predeterminada en `-O1` y superiores.
+
+<!--
+@opindex fivopts
+@opindex fno-ivopts
+-->
+
+### -fivopts
+
+Realiza optimizaciones de variables de inducción (reducción de coste, fusión de variables de inducción y eliminación de variables de inducción) sobre árboles. Habilitada de manera predeterminada en `-O1` y superiores.
+
+<!--
+@opindex ftree-parallelize-loops
+@opindex fno-tree-parallelize-loops
+-->
+
+### -ftree-parallelize-loops / -ftree-parallelize-loops=n
+
+Paraleliza bucles, es decir, divide su espacio de iteraciones para ejecutarlo en múltiples hilos. Esto solo es posible para bucles cuyas iteraciones son independientes y pueden reordenarse arbitrariamente. La optimización solo es rentable en máquinas multiprocesador, para bucles de uso intensivo de CPU, en lugar de estar limitados, por ejemplo, por el ancho de banda de memoria. Esta opción implica `-pthread` y, por tanto, solo se admite en objetivos que dispongan de soporte para `-pthread`.
+
+Cuando se especifica un valor positivo *n*, el número de hilos queda fijado en tiempo de compilación y no puede modificarse después de compilar. El compilador genera «`#pragma omp parallel num_threads(n)`».
+
+Cuando se utiliza sin `=n` (es decir, `-ftree-parallelize-loops`), el número de hilos se determina en tiempo de ejecución del programa mediante la variable de entorno `OMP_NUM_THREADS`. Si `OMP_NUM_THREADS` no está establecida, el entorno de ejecución OpenMP detecta automáticamente el número de procesadores disponibles y utiliza ese valor. Esto permite crear binarios que se adaptan a distintas configuraciones de hardware sin recompilación.
+
+<!--
+@opindex ftree-pta
+@opindex fno-tree-pta
+-->
+
+### -ftree-pta
+
+Realiza análisis de destinos de punteros (points-to analysis) local a la función sobre árboles. Este indicador está habilitado de manera predeterminada en `-O1` y superiores, excepto en `-Og`.
+
+<!--
+@opindex ftree-sra
+@opindex fno-tree-sra
+-->
+
+### -ftree-sra
+
+Realiza sustitución escalar de agregados. Esta pasada sustituye referencias a estructuras por escalares para evitar materializar estructuras en memoria demasiado pronto. Este indicador está habilitado de manera predeterminada en `-O1` y superiores, excepto en `-Og`.
+
+<!--
+@opindex fstore-merging
+@opindex fno-store-merging
+-->
+
+### -fstore-merging
+
+Realiza fusión de escrituras estrechas en direcciones de memoria consecutivas. Esta pasada fusiona escrituras contiguas de valores inmediatos más estrechos que una palabra en un número menor de escrituras más anchas para reducir el número de instrucciones. Está habilitada de manera predeterminada en `-O2` y superiores, así como en `-Os`.
+
+<!--
+@opindex ftree-ter
+@opindex fno-tree-ter
+-->
+
+### -ftree-ter
+
+Realiza sustitución de expresiones temporales durante la fase SSA->normal. Los temporales de un solo uso y una sola definición se sustituyen en su ubicación de uso por la expresión que los define. Esto da lugar a código que no es GIMPLE, pero proporciona a los expansores árboles mucho más complejos con los que trabajar, lo que da lugar a una mejor generación de RTL. Está habilitada de manera predeterminada en `-O1` y superiores.
+
+<!--
+@opindex ftree-slsr
+@opindex fno-tree-slsr
+-->
+
+### -ftree-slsr
+
+Realiza reducción de coste en código lineal sobre árboles. Reconoce expresiones relacionadas que implican multiplicaciones y las sustituye por cálculos menos costosos cuando es posible. Está habilitada de manera predeterminada en `-O1` y superiores.
+
+<!--
+@opindex ftree-vectorize
+@opindex fno-tree-vectorize
+-->
+
+### -ftree-vectorize
+
+Realiza vectorización sobre árboles. Este indicador habilita `-ftree-loop-vectorize` y `-ftree-slp-vectorize` si no se han especificado explícitamente.
+
+<!--
+@opindex ftree-loop-vectorize
+@opindex fno-tree-loop-vectorize
+-->
+
+### -ftree-loop-vectorize
+
+Realiza vectorización de bucles sobre árboles. Este indicador está habilitado de manera predeterminada en `-O2` y mediante `-ftree-vectorize`, `-fprofile-use` y `-fauto-profile`.
+
+<!--
+@opindex ftree-slp-vectorize
+@opindex fno-tree-slp-vectorize
+-->
+
+### -ftree-slp-vectorize
+
+Realiza vectorización de bloques básicos sobre árboles. Este indicador está habilitado de manera predeterminada en `-O2` y mediante `-ftree-vectorize`, `-fprofile-use` y `-fauto-profile`.
+
+<!--
+@opindex ftrivial-auto-var-init
+-->
+
+### -ftrivial-auto-var-init=choice
+
+Inicializa variables automáticas u objetos temporales con un patrón o con ceros para aumentar la seguridad y la previsibilidad de un programa, impidiendo la divulgación y el uso de memoria no inicializada. GCC sigue considerando no inicializada una variable automática que carece de inicializador explícito; `-Wuninitialized` y `-Wanalyzer-use-of-uninitialized-value` seguirán emitiendo mensajes de advertencia sobre tales variables automáticas u objetos temporales, y el compilador realizará optimizaciones como si la variable no estuviera inicializada.
+
+Con esta opción, GCC también inicializará a cero cualquier relleno de variables automáticas u objetos temporales que sean de tipo estructura o unión. Sin embargo, la implementación actual no puede inicializar variables automáticas cuya inicialización se omite mediante una sentencia `switch` o `goto`. Utilice `-Wtrivial-auto-var-init` para informar de todos estos casos.
+
+Los tres valores de *choice* son:
+
+- `uninitialized`: no inicializa ninguna variable automática.
+- `pattern`: inicializa las variables automáticas con valores que probablemente convertirán los errores de lógica en fallos posteriores, que se reconocen fácilmente en un volcado de fallo y sin ser valores en los que los programadores puedan apoyarse para obtener una semántica útil del programa. El valor actual es un patrón de bytes repetibles con el byte «0xFE». Los valores utilizados para la inicialización con patrón podrían cambiar en el futuro.
+- `zero`: inicializa las variables automáticas con ceros.
+
+El valor predeterminado es `uninitialized`, excepto para C++26, en cuyo caso, si no se especifica en absoluto `-ftrivial-auto-var-init=`, las variables automáticas u objetos temporales se inicializan a cero, pero no se realiza la inicialización a cero de los bits de relleno.
+
+Téngase en cuenta que los valores de inicialización, ya sean `zero` o `pattern`, se refieren a la representación de datos (en memoria o en registros de máquina), y no a su interpretación como valores numéricos. Esta distinción puede ser importante en lenguajes que admiten tipos con sesgos o multiplicadores implícitos, y con extensiones como `hardbool` (véase «Atributos comunes»). Por ejemplo, una variable que utiliza 8 bits para representar cantidades (con sesgo) en el `rango 160..400` se inicializará con los patrones de bits `0x00` o `0xFE`, dependiendo de *choice*, independientemente de que esas representaciones correspondan o no a valores de ese rango; e incluso si corresponden, la interpretación del valor contenido en la variable dependerá del sesgo. Una variable `hardbool` que utiliza, por ejemplo, `0x5A` y `0xA5` para `false` y `true` respectivamente, provocará una trampa con cualquiera de las opciones de inicializador trivial; es decir, la inicialización `zero` no se convertirá en la representación de `false`, aunque sí lo haría para una variable `static` del mismo tipo. Esto significa que, por lo general, el patrón de inicialización no depende del tipo de la variable inicializada. Una excepción notable es que las variables booleanas (no endurecidas) que caben en registros se inicializan con `false` (cero), incluso cuando se solicita `pattern`.
+
 ---
 
-**Nota editorial:** se conservan las listas de opciones originales y las marcas de índice. Los cuatro fragmentos adjuntos 0052–0055 coinciden por SHA de blob con la rama de exportación. Se conserva la redacción del original sobre la región one de IRA, la lista de optimizaciones y las referencias cruzadas; pendientes de cotejo editorial. La sección continúa en 0058; no se ha realizado el cotejo completo con el HTML oficial ni la revisión humana. No se han ejecutado ensayos.
+**Nota editorial:** se conservan las listas de opciones originales y las marcas de índice. Los cuatro fragmentos adjuntos 0052–0055 coinciden por SHA de blob con la rama de exportación. Se conserva la redacción del original sobre la región one de IRA, la lista de optimizaciones y las referencias cruzadas; pendientes de cotejo editorial. Los cuatro adjuntos 0056–0059 se han cotejado mediante git hash-object con la rama de exportación. Se mantienen los ejemplos Fortran y C, las listas de indicadores de parcheo en vivo y las alternativas de inicialización. Se conserva la redacción del original sobre interposición de variables, C++26 y el rango con sesgo 160..400, pendiente de cotejo editorial. La sección continúa en 0060 dentro de la entrada -ftrivial-auto-var-init; no se ha realizado el cotejo completo con el HTML oficial ni la revisión humana. No se han ejecutado ensayos.
 
-**Punto de continuación:** bloque `0058-03-12-invoke.texi`, líneas 14797–15052; continuación de `-flive-patching`.
+**Punto de continuación:** bloque `0060-03-12-invoke.texi`, líneas 15284–15488; continuación de `-ftrivial-auto-var-init`, seguida de `-fvect-cost-model`.
 
 [Anterior: 3.11](03-11-depuracion.md) · [Índice](README.md)
