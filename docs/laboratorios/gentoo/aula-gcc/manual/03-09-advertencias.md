@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0021–0038; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 6566–10763](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L10763) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción parcial, bloques 0021–0039; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 6566–10996](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L10996) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 **Fuente incluida:** [gcc/doc/cppwarnopts.texi, líneas 1–87](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/cppwarnopts.texi#L1-L87) · blob `354336c5b9091ec7ddc45ac928b7ad3b0070e3bc` · Copyright © 1999–2026 Free Software Foundation, Inc.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
@@ -3220,10 +3220,203 @@ Advierte si una etiqueta se aplica a algo que no es una sentencia, o aparece al 
 
 Esta advertencia también está habilitada por `-Wc11-c23-compat`. Se convierte en error si se compila para una versión de C anterior a C23 mediante `-pedantic-errors`.
 
+<!-- Marcas de índice del bloque 0039
+@opindex Wstrict-prototypes
+@opindex Wno-strict-prototypes
+@opindex Wold-style-declaration
+@opindex Wno-old-style-declaration
+@opindex Wold-style-definition
+@opindex Wno-old-style-definition
+@opindex Wmultiple-parameter-fwd-decl-lists
+@opindex Wno-multiple-parameter-fwd-decl-lists
+@opindex Wdeprecated-non-prototype
+@opindex Wno-deprecated-non-prototype
+@opindex Wmissing-parameter-name
+@opindex Wno-missing-parameter-name
+@opindex Wmissing-parameter-type
+@opindex Wno-missing-parameter-type
+@opindex Wno-declaration-missing-parameter-type
+@opindex Wdeclaration-missing-parameter-type
+@opindex Wmissing-prototypes
+@opindex Wno-missing-prototypes
+@opindex Wmissing-variable-declarations
+@opindex Wno-missing-variable-declarations
+@opindex Wmissing-declarations
+@opindex Wno-missing-declarations
+@opindex Wmissing-field-initializers
+@opindex Wno-missing-field-initializers
+@opindex W
+@opindex Wextra
+@opindex Wno-extra
+@opindex Wmissing-requires
+@opindex Wno-missing-requires
+@opindex Wmissing-template-keyword
+@opindex Wno-missing-template-keyword
+@opindex Wno-multichar
+@opindex Wmultichar
+@opindex Wnormalized=
+@opindex Wnormalized
+@opindex Wno-normalized
+@cindex NFC
+@cindex NFKC
+@cindex character set, input normalization
+-->
+
+### -Wheader-guard
+
+Advierte si una protección válida del preprocesador contra inclusiones múltiples de una cabecera tiene, inmediatamente después de la directiva `#ifndef` o `#if !defined` de dicha protección, una directiva `#define` que define una macro distinta de la macro de protección, con un nombre parecido; la macro de protección real no está definida en la directiva `#ifndef` correspondiente al final de la cabecera; y la directiva `#define` define una macro de tipo objeto con una definición vacía. En tal caso, a menudo se trata simplemente de un nombre de protección mal escrito, bien en la directiva `#ifndef` o `#if !defined`, bien en la directiva `#define` posterior. Esta advertencia está habilitada por `-Wall`.
+
+### -Wstrict-prototypes (solo C y Objective-C)
+
+Advierte si se declara o define una función sin especificar los tipos de los argumentos. (Se permite una definición de función al estilo antiguo sin advertencia si está precedida por una declaración que especifica los tipos de los argumentos).
+
+### -Wold-style-declaration (solo C y Objective-C)
+
+Advierte sobre usos obsolescentes, según el estándar de C, en una declaración. Por ejemplo, advierte si los especificadores de clase de almacenamiento, como `static`, no aparecen al principio de una declaración. Esta advertencia también está habilitada por `-Wextra`.
+
+### -Wold-style-definition (solo C y Objective-C)
+
+Advierte si se utiliza una definición de función al estilo antiguo. Se emite una advertencia incluso si existe un prototipo previo. Una definición que utiliza `()` no se considera de estilo antiguo en el modo C23, porque en ese caso equivale a `(void)`, pero sí se considera de estilo antiguo para los estándares anteriores.
+
+### -Wmultiple-parameter-fwd-decl-lists (solo C y Objective-C)
+
+Advierte si aparece más de una lista de declaraciones adelantadas de parámetros en un prototipo de función.
+Esta advertencia también está habilitada por `-Wextra`.
+
+### -Wdeprecated-non-prototype (solo C y Objective-C)
+
+Advierte si se llama a una función declarada con una lista de parámetros vacía `()` con uno o más argumentos, o si después de una declaración de ese tipo se encuentra una definición de función con uno o más parámetros. Ambos casos constituyen errores en C23 y dialectos posteriores de C.
+
+Esta advertencia también está habilitada por `-Wc11-c23-compat`.
+
+### -Wmissing-parameter-name (solo C y Objective-C)
+
+Advierte si una definición de función omite el nombre de un parámetro y solo especifica su tipo. Esto puede utilizarse para documentar que un parámetro no se usa en la definición. Forma parte de C23 y dialectos posteriores de C, y está disponible como extensión de GCC en todos los demás dialectos.
+
+Esta advertencia también está habilitada por `-Wc11-c23-compat`. Se convierte en error si se compila para una versión de C anterior a C23 mediante `-pedantic-errors`.
+
+### -Wmissing-parameter-type (solo C y Objective-C)
+
+Se declara un parámetro de función sin especificador de tipo en funciones al estilo K&R:
+
+~~~c
+void foo(bar) { }
+~~~
+
+Esta advertencia también está habilitada por `-Wextra`.
+
+### -Wno-declaration-missing-parameter-type (solo C y Objective-C)
+
+No advierte si una declaración de función contiene el nombre de un parámetro sin su tipo. Tales declaraciones de función no proporcionan un prototipo e impiden la mayor parte de la comprobación de tipos en las llamadas a funciones.
+
+Esta advertencia está habilitada de manera predeterminada. En C99 y dialectos posteriores de C, se trata como un error. El error puede rebajarse a advertencia mediante `-fpermissive` (junto con determinados otros errores), o, solo para este error, mediante `-Wno-error=declaration-missing-parameter-type`.
+
+Esta advertencia se convierte en error mediante `-pedantic-errors`.
+
+### -Wmissing-prototypes (solo C y Objective-C)
+
+Advierte si se define una función global sin una declaración de prototipo previa. Esta advertencia se emite incluso si la propia definición proporciona un prototipo. Utilice esta opción para detectar funciones globales que no tienen una declaración de prototipo correspondiente en un archivo de cabecera. Esta opción no es válida para C++ porque todas las declaraciones de funciones proporcionan prototipos y una declaración que no coincide declara una sobrecarga en lugar de entrar en conflicto con una declaración anterior.
+Utilice `-Wmissing-declarations` para detectar declaraciones ausentes en C++.
+
+### -Wmissing-variable-declarations (solo C y Objective-C)
+
+Advierte si se define una variable global sin una declaración previa.
+Utilice esta opción para detectar variables globales que no tienen una declaración `extern` correspondiente en un archivo de cabecera.
+
+### -Wmissing-declarations
+
+Advierte si se define una función global sin una declaración previa.
+Lo hace incluso si la propia definición proporciona un prototipo.
+Utilice esta opción para detectar funciones globales que no están declaradas en archivos de cabecera. En C no se emiten advertencias para funciones con declaraciones previas sin prototipo; utilice `-Wmissing-prototypes` para detectar prototipos ausentes. En C++ no se emiten advertencias para plantillas de funciones, funciones `inline` ni funciones de espacios de nombres anónimos.
+
+### -Wmissing-field-initializers
+
+Advierte si faltan algunos campos en el inicializador de una estructura. Por ejemplo, el siguiente código provoca tal advertencia porque `x.h` es implícitamente cero:
+
+~~~c
+struct s { int f, g, h; };
+struct s x = { 3, 4 };
+~~~
+
+<!-- @c No está claro si este comportamiento es deseable. Véanse PR39589 y PR96868. -->
+
+En C esta opción no advierte sobre inicializadores designados, por lo que la modificación siguiente no activa ninguna advertencia:
+
+~~~c
+struct s { int f, g, h; };
+struct s x = { .f = 3, .g = 4 };
+~~~
+
+En C esta opción no advierte sobre el inicializador universal a cero `{ 0 }`:
+
+~~~c
+struct s { int f, g, h; };
+struct s x = { 0 };
+~~~
+
+Del mismo modo, en C++ esta opción no advierte sobre el inicializador vacío `{ }`, por ejemplo:
+
+~~~cpp
+struct s { int f, g, h; };
+s x = { };
+~~~
+
+Esta advertencia está incluida en `-Wextra`. Para obtener las demás advertencias de `-Wextra` sin esta, utilice `-Wextra -Wno-missing-field-initializers`.
+
+### -Wno-missing-requires
+
+De manera predeterminada, el compilador advierte sobre un identificador de concepto (*concept-id*) que aparece como requisito simple de C++20:
+
+~~~cpp
+bool satisfied = requires { C<T> };
+~~~
+
+Aquí `satisfied` será verdadero si `C<T>` es una expresión válida, lo que ocurre para todo T. Presumiblemente, el usuario pretendía escribir:
+
+~~~cpp
+bool satisfied = requires { requires C<T> };
+~~~
+
+de modo que `satisfied` solo sea verdadero si el tipo `T` satisface el concepto `C`.
+
+Esta advertencia puede deshabilitarse con `-Wno-missing-requires`.
+
+### -Wno-missing-template-keyword
+
+Los tokens de acceso a miembros `.`, `->` y `::` deben ir seguidos de la palabra clave `template` si el objeto del que dependen es dependiente y el miembro que se nombra es una plantilla.
+
+~~~cpp
+template <class X>
+void DoStuff (X x)
+{
+  x.template DoSomeOtherStuff<X>(); // Good.
+  x.DoMoreStuff<X>(); // Warning, x is dependent.
+}
+~~~
+
+En casos poco frecuentes pueden producirse falsos positivos. Para silenciar la advertencia, encierre la expresión entre paréntesis. Por ejemplo, lo siguiente se interpreta como una plantilla, incluso cuando m y N son enteros:
+
+~~~cpp
+void NotATemplate (my_class t)
+{
+  int N = 5;
+
+  bool test = t.m < N > (0); // Treated as a template.
+  test = (t.m < N) > (0); // Same meaning, but not treated as a template.
+}
+~~~
+
+Esta advertencia puede deshabilitarse con `-Wno-missing-template-keyword`.
+
+### -Wno-multichar
+
+No advierte si se utiliza una constante multicaracter (`'FOOF'`).
+Normalmente indican un error tipográfico en el código del usuario, ya que tienen valores definidos por la implementación, y no deberían utilizarse en código portable.
+
 ---
 
 **Nota editorial (fuera de la traducción):** los bloques 0021–0036 cubren invoke.texi, líneas 6566–10229, con la inclusión de cppwarnopts.texi, líneas 1–87, en el punto indicado por @include. Los archivos 0033–0036 coinciden por SHA de blob con la rama de exportación. Se mantienen los índices agrupados por bloque y los ejemplos originales con los escapes Texinfo decodificados. En 0036 se reúne la entrada duplicada de -Wc23-c2y-compat bajo un único encabezado y se explicita el encabezado -Wcast-align=strict, que en la fuente aparece mediante marcas de índice sin @item. Se conserva Alignof y la referencia al próximo ISO C++ 2026 tal como se redactan en el original. Los archivos 0029–0032 coinciden por SHA de blob con la rama de exportación. Las marcas de índice de esta tanda se conservan agrupadas por bloque en comentarios Markdown; los ejemplos se han trasladado desde el Texinfo, decodificando sus escapes y manteniendo los comentarios en inglés. Se agrupa la entrada negativa -Wno-stringop-overflow al cierre de 0029 con las positivas del 0030. Se conserva la redacción del original para -Wno-stringop-overread, el paréntesis sobrante en el límite de strncat y la mención de «advertencia nonstring» al final de 0031; quedan para cotejo editorial. Los archivos 0025–0028 coinciden por SHA de blob con la rama de exportación. Se ha conservado la autorreferencia del texto de -Wuse-after-free=2 («As at level 2»), así como la notación @= con su variable de operador y el identificador parm en la explicación de -Wunused-but-set-variable=3. La referencia temporal al estándar C++17 en -Wsequence-point sigue la redacción del original. Se conservan las grafías `-Wc++17compat` y `-Wc++20compat`, las entradas repetidas de `-Wincompatible-pointer-types` y los ejemplos tal como aparecen en la fuente aportada, incluido `void n (S<N>) {2}` y los tamaños de búfer de 13 y 23 bytes. Los comentarios de código se conservan en inglés; las marcas Texinfo de índice quedan en comentarios Markdown, y las tablas anidadas se representan mediante encabezados de nivel inferior. No se han ejecutado ejemplos ni reconstruido índices generales. Pendientes revisión humana y cotejo completo con el HTML oficial.
 
-**Punto de continuación:** bloque `0039-03-09-invoke.texi`, entrada `-Wheader-guard`.
+**Punto de continuación:** bloque `0040-03-09-invoke.texi`, entrada `-Wnormalized`.
 
 [Anterior: 3.8](03-08-formato-diagnosticos.md) · [Índice](README.md) · 3.10 pendiente.
