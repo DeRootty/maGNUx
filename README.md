@@ -66,6 +66,12 @@ La [continuidad helicoidal](docs/manifesto/horizonte-arquetipado.md) conduce aho
 | Laboratorios | [Índice de laboratorios](docs/laboratorios/README.md) | Gentoo en desarrollo; Slackware, Arch Linux y LFS en construcción. |
 | Corpus integrado | [docs/legacy/](docs/legacy/README.md) | Documentos históricos ya enlazados desde la navegación principal. |
 
+## Acceso directo al trabajo en curso
+
+- [Manual GCC 16.1.0 — índice y estado editorial](docs/laboratorios/gentoo/aula-gcc/manual/README.md) · [Registro de entregas y próximo bloque](docs/laboratorios/gentoo/aula-gcc/manual/registro-bloques.md).
+- [Cuaderno GCC](docs/notas/gcc/README.md) · [Cuaderno experimental Gentoo](docs/notas/gcc/gentoo.md).
+- [Árbol de archivos](TREE.md) · [Auditoría de publicación y ramas](docs/gestion-ramas.md). Los borradores de RGBA siguen en revisión y no se confunden con la lectura principal.
+
 ## Regla de separación
 
 ```text
@@ -75,9 +81,9 @@ docs/ explica el contrato.
 zalty/ lo baja a máquina.
 ```
 
-## Estado de master y las ramas históricas
+## Estado de publicación y ramas
 
-Esta es la rama principal `master`. La antigua rama de refundición documental ya se integró mediante el [PR #47](https://github.com/DeRootty/maGNUx/pull/47). Para la historia y el propósito de las tres ramas, consulta la [auditoría de ramas](docs/gestion-ramas.md).
+Esta es la rama principal `master`. La antigua rama de refundición documental ya se integró mediante el [PR #47](https://github.com/DeRootty/maGNUx/pull/47). Para la situación actual de las seis ramas, los borradores pendientes y las comprobaciones, consulta la [auditoría de publicación y ramas](docs/gestion-ramas.md).
 
 El criterio de esta rama es:
 
