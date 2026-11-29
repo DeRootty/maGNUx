@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0095–0112; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [invoke.texi, líneas 21145–25185](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L25185), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`. GCC 16.1.0.
+**Estado:** traducción parcial, bloques 0095–0114; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [invoke.texi, líneas 21145–25735](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L25735), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`. GCC 16.1.0.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0095, invoke.texi 21145–21414 -->
@@ -4274,10 +4274,595 @@ Aplica una solución alternativa a un defecto de las instrucciones `muls` y `mul
 
 <!-- @opindex mno-pddebug -->
 
+
+<!-- Bloque 0113, invoke.texi 25186–25496 -->
+
+### -mpdebug
+
+Habilita información detallada de depuración específica de CRIS en el código ensamblador. También desactiva el indicador de código formateado `#NO_APP` dirigido al ensamblador al principio del archivo.
+
+<!-- @opindex mcc-init -->
+
+<!-- @opindex mno-cc-init -->
+
+### -mcc-init
+
+No utiliza los resultados de códigos de condición de la instrucción anterior; emite siempre instrucciones de comparación y prueba antes de utilizar códigos de condición.
+
+<!-- @opindex mno-side-effects -->
+
+<!-- @opindex mside-effects -->
+
+### -mno-side-effects
+
+No emite instrucciones con efectos secundarios en modos de direccionamiento distintos del postincremento.
+
+<!-- @opindex mstack-align -->
+
+<!-- @opindex mno-stack-align -->
+
+<!-- @opindex mdata-align -->
+
+<!-- @opindex mno-data-align -->
+
+<!-- @opindex mconst-align -->
+
+<!-- @opindex mno-const-align -->
+
+### -mstack-align
+
+### -mno-stack-align
+
+### -mdata-align
+
+### -mno-data-align
+
+### -mconst-align
+
+### -mno-const-align
+
+Estas opciones (las formas `no-`) disponen (eliminan la disposición) para que el marco de pila, los datos individuales y las constantes estén alineados al tamaño máximo de un único acceso a datos del modelo de CPU elegido. El valor predeterminado es la alineación de 32 bits. No afectan a detalles de ABI como la disposición de estructuras.
+
+<!-- @opindex m32-bit -->
+
+<!-- @opindex m16-bit -->
+
+<!-- @opindex m8-bit -->
+
+### -m32-bit
+
+### -m16-bit
+
+### -m8-bit
+
+De manera similar a las opciones anteriores de alineación de pila, datos y constantes, estas disponen que el marco de pila, los datos escribibles y las constantes estén alineados a 32, 16 u 8 bits. El valor predeterminado es 32 bits.
+
+<!-- @opindex mno-prologue-epilogue -->
+
+<!-- @opindex mprologue-epilogue -->
+
+### -mno-prologue-epilogue
+
+### -mprologue-epilogue
+
+Con `-mno-prologue-epilogue` se omiten los prólogos y epílogos normales que establecen el marco de pila y no se generan instrucciones ni secuencias de retorno. Utilice esta opción únicamente junto con inspección visual del código compilado: no se generan advertencias ni errores cuando es necesario guardar registros preservados por las llamadas o asignar almacenamiento para variables locales.
+
+<!-- @opindex mbest-lib-options -->
+
+<!-- @opindex moverride-best-lib-options -->
+
+### -mbest-lib-options
+
+### -moverride-best-lib-options
+
+`-mbest-lib-options` selecciona las opciones que habilitan más características de las permitidas por otras opciones. No tiene forma `no-`, pero `-moverride-best-lib-options` la deshabilita independientemente del orden relativo de ambas en la línea de órdenes.
+
+<!-- @opindex mtrap-using-break8 -->
+
+<!-- @opindex mno-trap-using-break8 -->
+
+### -mtrap-using-break8
+
+Emite trampas como `break 8`. Es el valor predeterminado para CRIS v3 y posteriores. Si se deshabilita, se utilizan llamadas a `abort`.
+
+<!-- @opindex mtrap-unaligned-atomic -->
+
+<!-- @opindex mno-trap-unaligned-atomic -->
+
+### -mtrap-unaligned-atomic
+
+Emite comprobaciones que hacen que se ejecuten instrucciones `break 8` al aplicar funciones incorporadas atómicas a memoria desalineada.
+
+<!-- @opindex munaligned-atomic-may-use-library -->
+
+<!-- @opindex mno-unaligned-atomic-may-use-library -->
+
+### -munaligned-atomic-may-use-library
+
+Gestiona las funciones incorporadas atómicas que podrían aplicarse a datos no alineados llamando a funciones de biblioteca. Anula `-mtrap-unaligned-atomic`.
+
+<!-- @opindex sim -->
+
+### -sim
+
+Dispone el enlace con funciones de entrada/salida de una biblioteca de simulador. El código, los datos inicializados y los datos inicializados a cero se asignan consecutivamente.
+
+<!-- @opindex sim2 -->
+
+### -sim2
+
+Como `-sim`, pero transmite opciones al enlazador para situar los datos inicializados en 0x40000000 y los inicializados a cero en 0x80000000.
+
+<!-- @end table -->
+
+<!-- @node C-SKY Options -->
+
+## C-SKY — Opciones
+
+<!-- @cindex C-SKY Options -->
+
+GCC admite estas opciones al compilar para procesadores C-SKY V2.
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex march= -->
+
+### -march=arch
+
+Especifica la arquitectura C-SKY objetivo. Los valores válidos de arch son `ck801`, `ck802`, `ck803`, `ck807` y `ck810`. El predeterminado es `ck810`.
+
+<!-- @opindex mcpu= -->
+
+### -mcpu=cpu
+
+Especifica el procesador C-SKY objetivo. Los valores válidos de cpu son: `ck801`, `ck801t`, `ck802`, `ck802t`, `ck802j`, `ck803`, `ck803h`, `ck803t`, `ck803ht`, `ck803f`, `ck803fh`, `ck803e`, `ck803eh`, `ck803et`, `ck803eht`, `ck803ef`, `ck803efh`, `ck803ft`, `ck803eft`, `ck803efht`, `ck803r1`, `ck803hr1`, `ck803tr1`, `ck803htr1`, `ck803fr1`, `ck803fhr1`, `ck803er1`, `ck803ehr1`, `ck803etr1`, `ck803ehtr1`, `ck803efr1`, `ck803efhr1`, `ck803ftr1`, `ck803eftr1`, `ck803efhtr1`, `ck803s`, `ck803st`, `ck803se`, `ck803sf`, `ck803sef`, `ck803seft`, `ck807e`, `ck807ef`, `ck807`, `ck807f`, `ck810e`, `ck810et`, `ck810ef`, `ck810eft`, `ck810`, `ck810v`, `ck810f`, `ck810t`, `ck810fv`, `ck810tv`, `ck810ft`, `ck810ftv`.
+
+<!-- @opindex mbig-endian -->
+
+<!-- @opindex mlittle-endian -->
+
+### -mbig-endian
+
+### -mlittle-endian
+
+Selecciona código big-endian o little-endian. El valor predeterminado es little-endian.
+
+<!-- @opindex mfloat-abi -->
+
+### -mfloat-abi=name
+
+Especifica qué ABI de coma flotante se utiliza. Los valores permitidos son `soft`, `softfp` y `hard`.
+
+`soft` hace que GCC genere salida con llamadas a biblioteca para operaciones de coma flotante. `softfp` permite generar código con instrucciones hardware de coma flotante, pero sigue utilizando las convenciones de llamada soft-float. `hard` permite generar instrucciones de coma flotante y utiliza convenciones de llamada específicas de FPU.
+
+El valor predeterminado depende de la configuración específica del objetivo. Las ABI hard-float y soft-float no son compatibles en el enlace; debe compilar todo el programa con la misma ABI y enlazar con un conjunto compatible de bibliotecas.
+
+<!-- @opindex mdouble-float -->
+
+<!-- @opindex mno-double-float -->
+
+### -mdouble-float
+
+### -mno-double-float
+
+Cuando está en vigor `-mhard-float`, habilita la generación de instrucciones de coma flotante de doble precisión. Es el valor predeterminado salvo al compilar para CK803.
+
+<!-- @opindex mfdivdu -->
+
+<!-- @opindex mno-fdivdu -->
+
+### -mfdivdu
+
+### -mno-fdivdu
+
+Cuando está en vigor `-mhard-float`, habilita la generación de instrucciones `frecipd`, `fsqrtd` y `fdivd`. Es el valor predeterminado salvo al compilar para CK803.
+
+<!-- @opindex mfpu= -->
+
+### -mfpu=fpu
+
+Selecciona el procesador de coma flotante. Solo puede utilizarse con `-mhard-float`. Los valores de fpu son `fpv2_sf` (equivalente a `-mno-double-float -mno-fdivdu`), `fpv2` (`-mdouble-float -mno-divdu`) y `fpv2_divd` (`-mdouble-float -mdivdu`).
+
+<!-- @opindex melrw -->
+
+<!-- @opindex mno-elrw -->
+
+### -melrw
+
+### -mno-elrw
+
+Habilita la instrucción `lrw` extendida. Activada por defecto para CK801 y desactivada en los demás casos.
+
+<!-- @opindex mistack -->
+
+<!-- @opindex mno-istack -->
+
+### -mistack
+
+### -mno-istack
+
+Habilita instrucciones de pila de interrupciones; desactivada por defecto.
+
+Se requiere `-mistack` para gestionar los atributos de función `interrupt` e `isr` (véase Atributos C-SKY).
+
+<!-- @opindex mmp -->
+
+<!-- @opindex mno-mp -->
+
+### -mmp
+
+### -mno-mp
+
+Habilita instrucciones de multiprocesador; desactivada por defecto.
+
+<!-- @opindex mcp -->
+
+<!-- @opindex mno-cp -->
+
+### -mcp
+
+### -mno-cp
+
+Habilita instrucciones de coprocesador; desactivada por defecto.
+
+<!-- @opindex mcache -->
+
+<!-- @opindex mno-cache -->
+
+### -mcache
+
+### -mno-cache
+
+Habilita instrucciones de coprocesador; desactivada por defecto.
+
+<!-- @opindex msecurity -->
+
+<!-- @opindex mno-security -->
+
+### -msecurity
+
+### -mno-security
+
+Habilita instrucciones de seguridad C-SKY; desactivada por defecto.
+
+<!-- @opindex mtrust -->
+
+<!-- @opindex mno-trust -->
+
+### -mtrust
+
+### -mno-trust
+
+Habilita instrucciones de confianza C-SKY; desactivada por defecto.
+
+<!-- @opindex mdsp -->
+
+<!-- @opindex mno-dsp -->
+
+<!-- @opindex medsp -->
+
+<!-- @opindex mno-edsp -->
+
+<!-- @opindex mvdsp -->
+
+<!-- @opindex mno-vdsp -->
+
+### -mdsp
+
+### -mno-dsp
+
+### -medsp
+
+### -mno-edsp
+
+### -mvdsp
+
+### -mno-vdsp
+
+Habilita instrucciones C-SKY DSP, Enhanced DSP o Vector DSP, respectivamente. Todas desactivadas por defecto.
+
+<!-- @opindex mdiv -->
+
+<!-- @opindex mno-div -->
+
+### -mdiv
+
+### -mno-div
+
+Genera instrucciones de división. Desactivada por defecto.
+
+<!-- @opindex msmart -->
+
+<!-- @opindex mno-smart -->
+
+### -msmart
+
+### -mno-smart
+
+Genera código para Smart Mode, utilizando solo los registros numerados de 0 a 7 para permitir instrucciones de 16 bits. Se ignora para CK801, donde es el comportamiento requerido, y está activada por defecto para CK802. En otros objetivos está desactivada por defecto.
+
+<!-- @opindex mhigh-registers -->
+
+<!-- @opindex mno-high-registers -->
+
+### -mhigh-registers
+
+### -mno-high-registers
+
+Genera código utilizando los registros altos numerados de 16 a 31. No se admite en CK801, CK802 ni CK803 y está habilitada por defecto en otros procesadores.
+
+<!-- @opindex manchor -->
+
+<!-- @opindex mno-anchor -->
+
+### -manchor
+
+### -mno-anchor
+
+Genera código utilizando direcciones de símbolos de anclaje globales.
+
+<!-- @opindex mpushpop -->
+
+<!-- @opindex mno-pushpop -->
+
+### -mpushpop
+
+### -mno-pushpop
+
+Genera código utilizando instrucciones `push` y `pop`. Activada por defecto.
+
+<!-- @opindex mmultiple-stld -->
+
+<!-- @opindex mno-multiple-stld -->
+
+### -mmultiple-stld
+
+### -mno-multiple-stld
+
+Genera código utilizando instrucciones `stm` y `ldm`. No se admite en CK801, pero se habilita por defecto en otros procesadores.
+
+<!-- @opindex mconstpool -->
+
+<!-- @opindex mno-constpool -->
+
+### -mconstpool
+
+### -mno-constpool
+
+Crea agrupaciones de constantes en el compilador en lugar de delegarlo al ensamblador. Es el valor predeterminado y necesario para generar código correcto en CK801 y CK802, y opcional en otros procesadores.
+
+<!-- @opindex mstack-size -->
+
+<!-- @opindex mno-stack-size -->
+
+### -mstack-size
+
+### -mno-stack-size
+
+Emite directivas `.stack_size` para cada función en la salida ensamblador. Desactivada por defecto.
+
+<!-- @opindex mccrt -->
+
+<!-- @opindex mno-ccrt -->
+
+### -mccrt
+
+### -mno-ccrt
+
+Genera código para el runtime del compilador C-SKY en lugar de libgcc. Desactivada por defecto.
+
+<!-- @opindex mbranch-cost= -->
+
+### -mbranch-cost=n
+
+Establece el coste de los saltos en aproximadamente n instrucciones. El valor predeterminado es 1.
+
+<!-- @opindex msched-prolog -->
+
+<!-- Bloque 0114, invoke.texi 25497–25735 -->
+
+### -msched-prolog
+
+### -mno-sched-prolog
+
+Permite la planificación de secuencias de prólogo y epílogo de funciones. Su uso puede producir código que no cumpla los requisitos de prólogo de la ABI C-SKY V2 y que no pueda depurarse ni rastrearse hacia atrás. Deshabilitada por defecto.
+
+<!-- @opindex msim -->
+
+<!-- @opindex mno-sim -->
+
+### -msim
+
+### -mno-sim
+
+Enlaza la biblioteca libsemi.a, que es compatible con el simulador. Solo aplicable al compilador ELF.
+
+<!-- @end table -->
+
+<!-- @node Cygwin and MinGW Options -->
+
+## Cygwin and MinGW — Opciones
+
+<!-- @cindex Cygwin and MinGW Options -->
+
+<!-- @cindex Options for Cygwin and MinGW -->
+
+Estas opciones adicionales están disponibles para objetivos Microsoft Windows:
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex mconsole -->
+
+### -mconsole
+
+Especifica que se generará una aplicación de consola, indicando al enlazador que establezca el tipo de subsistema de la cabecera PE requerido para aplicaciones de consola. Disponible para objetivos Cygwin y MinGW y habilitada por defecto en ellos.
+
+<!-- @opindex mcrtdll -->
+
+### -mcrtdll=library
+
+Preprocesa, compila o enlaza con la DLL de runtime C library especificada. Ajusta las macros predefinidas `__CRTDLL__`, `__MSVCRT__`, `_UCRT` y `__MSVCRT_VERSION__` para la CRT library indicada, selecciona su archivo de arranque y enlaza con ella. Los nombres de bibliotecas CRT reconocidos para el preprocesador son: `crtdll*`, `msvcrt10*`, `msvcrt20*`, `msvcrt40*`, `msvcr40*`, `msvcrtd*`, `msvcrt-os*`, `msvcr70*`, `msvcr71*`, `msvcr80*`, `msvcr90*`, `msvcr100*`, `msvcr110*`, `msvcr120*` y `ucrt*`. Si no se especifica, se utiliza la biblioteca de importación predeterminada de MinGW `msvcrt` para el enlace y no se realiza ningún otro ajuste del preprocesador. Esta biblioteca es solo un enlace simbólico a (o una copia de) otra biblioteca de importación CRT de MinGW elegida durante la compilación de MinGW. La biblioteca de importación `msvcrt-os` corresponde a la DLL CRT del sistema Windows `msvcrt.dll` y en la mayoría de los casos es la biblioteca de importación predeterminada de MinGW. En general, cambiar la DLL CRT requiere recompilar toda la CRT de MinGW. Esta opción solo está destinada a experimentación y pruebas. Disponible para objetivos MinGW.
+
+<!-- @opindex mdll -->
+
+### -mdll
+
+Disponible para objetivos Cygwin y MinGW. Especifica que se generará una DLL (biblioteca de enlace dinámico), lo que permite seleccionar el objeto de arranque del runtime y el punto de entrada requeridos.
+
+<!-- @opindex mnop-fun-dllimport -->
+
+<!-- @opindex mno-nop-fun-dllimport -->
+
+### -mnop-fun-dllimport
+
+Disponible para objetivos Cygwin y MinGW. Especifica que debe ignorarse el atributo `dllimport`.
+
+<!-- @opindex mthreads -->
+
+### -mthreads
+
+Admite el manejo de excepciones seguro para hilos en MinGW. Los programas que dependen de él deben compilar y enlazar todo el código con `-mthreads`. Al compilar, define `-D_MT`; al enlazar, incorpora la biblioteca auxiliar de hilos `-lmingwthrd`, que limpia los datos de manejo de excepciones por hilo.
+
+<!-- @opindex municode -->
+
+<!-- @opindex mno-unicode -->
+
+### -municode
+
+Disponible para objetivos MinGW-w64. Hace que se predefina la macro `UNICODE` y selecciona código de arranque del runtime compatible con Unicode.
+
+<!-- @opindex mwin32 -->
+
+<!-- @opindex mno-win32 -->
+
+### -mwin32
+
+Disponible para objetivos Cygwin y MinGW. Establece en el preprocesador las macros predefinidas habituales de Microsoft Windows, pero no influye en la elección de biblioteca de runtime ni de código de arranque.
+
+<!-- @opindex mwindows -->
+
+<!-- @opindex mno-windows -->
+
+### -mwindows
+
+Disponible para objetivos Cygwin y MinGW. Especifica que se generará una aplicación GUI, indicando al enlazador que establezca el tipo de subsistema de la cabecera PE apropiado.
+
+<!-- @opindex fno-set-stack-executable -->
+
+<!-- @opindex fset-stack-executable -->
+
+### -fno-set-stack-executable
+
+Disponible para objetivos MinGW. Especifica que no se establece el indicador ejecutable de la pila utilizada por funciones anidadas. Es necesario para binarios que se ejecutan en modo kernel de Microsoft Windows, donde no está disponible la API User32, utilizada para establecer permisos de ejecución.
+
+<!-- @opindex fno-writable-relocated-rdata -->
+
+<!-- @opindex fwritable-relocated-rdata -->
+
+### -fwritable-relocated-rdata
+
+Disponible para objetivos MinGW y Cygwin. Especifica que los datos reubicados de una sección de solo lectura se coloquen en `.data`. Es necesario para runtimes antiguos que no admiten modificar secciones `.rdata` para pseudorreubicación.
+
+<!-- @opindex mpe-aligned-commons -->
+
+### -mpe-aligned-commons
+
+Disponible para objetivos Cygwin y MinGW. Especifica que se utilice al generar código la extensión GNU del formato PE que permite alinear correctamente variables COMMON. Se habilita por defecto si GCC detecta que el ensamblador del objetivo encontrado durante la configuración admite la característica.
+
+<!-- @opindex muse-libstdc-wrappers -->
+
+### -muse-libstdc-wrappers
+
+Utiliza envoltorios de la DLL Cygwin para admitir los operadores C++ `new` y `delete`.
+
+<!-- @end table -->
+
+Véanse también las opciones estándar en «Opciones x86».
+
+<!-- @node Darwin Options -->
+
+## Darwin — Opciones
+
+<!-- @cindex Darwin options -->
+
+Estas opciones se definen para todas las arquitecturas que ejecutan el sistema operativo Darwin.
+
+FSF GCC en Darwin no crea archivos objeto «fat»; crea un archivo objeto para la única arquitectura para la que se construyó GCC. El GCC de Apple en Darwin sí crea archivos «fat» si se utilizan varias opciones `-arch`; lo hace ejecutando varias veces el compilador o enlazador y uniendo los resultados con `lipo`.
+
+El subtipo del archivo creado (como `ppc7400`, `ppc970` o `i686`) se determina mediante los indicadores que especifican la ISA objetivo de GCC, como `-mcpu` o `-march`. Puede utilizarse `-force_cpusubtype_ALL` para anularlo.
+
+Las herramientas Darwin se comportan de manera diferente ante una discrepancia de ISA. El ensamblador `as` solo permite instrucciones válidas para el subtipo del archivo que genera, por lo que no se pueden poner instrucciones de 64 bits en un objeto `ppc750`. El enlazador de bibliotecas compartidas `/usr/bin/libtool` falla y emite un error si se solicita crear una biblioteca de subtipo menos restrictivo que sus archivos de entrada (por ejemplo, introducir un objeto `ppc970` en una biblioteca `ppc7400`). El enlazador de ejecutables `ld` asigna silenciosamente al ejecutable el subtipo más restrictivo de cualquiera de sus entradas.
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex F -->
+
+### -Fdir
+
+Añade el directorio de frameworks dir al principio de la lista de directorios donde buscar cabeceras. Estos directorios se intercalan con los especificados mediante opciones `-I` y se examinan de izquierda a derecha.
+
+Un directorio de frameworks contiene frameworks. Un framework es un directorio cuyo nombre termina en `.framework` y que contiene directamente un directorio `Headers` y/o `PrivateHeaders`. Su nombre es el nombre del directorio sin `.framework`. Las cabeceras asociadas al framework se encuentran en uno de esos directorios; se busca primero en `Headers`. Un subframework es un directorio de framework situado en el directorio `Frameworks` de un framework. Las inclusiones de cabeceras de subframeworks solo pueden aparecer en una cabecera del framework que lo contiene o de un subframework hermano. Dos subframeworks son hermanos si están en el mismo framework. Un subframework no debería tener el mismo nombre que un framework; se emite una advertencia si se incumple. Actualmente un subframework no puede contener subframeworks; en el futuro podría ampliarse el mecanismo para admitirlo. Los frameworks estándar se encuentran en `/System/Library/Frameworks` y `/Library/Frameworks`. Un ejemplo de inclusión es `#include <Framework/header.h>`, donde `Framework` es el nombre del framework y `header.h` se encuentra en `PrivateHeaders` o `Headers`.
+
+<!-- @opindex iframework -->
+
+### -iframeworkdir
+
+Como `-F`, salvo que el directorio se trata como directorio del sistema. La principal diferencia es que con `-iframework` el compilador no advierte sobre construcciones contenidas en las cabeceras encontradas mediante dir. Solo válida para la familia de lenguajes C.
+
+<!-- @opindex arch -->
+
+### -arch name
+
+Genera salida para la arquitectura name. Como se ha descrito, GCC genera salida para la arquitectura para la que se configuró, utilizando sus opciones habituales para seleccionar variantes de subarquitectura. `-arch` se acepta por compatibilidad, pero se diagnostica un error si name no coincide con la arquitectura objetivo que GCC reconoce.
+
+<!-- @opindex dependency-file -->
+
+### -dependency-file filename
+
+Alias de la opción del preprocesador `-MF filename`. Véase «Opciones del preprocesador».
+
+<!-- @opindex fapple-kext -->
+
+<!-- @opindex fno-apple-kext -->
+
+### -fapple-kext
+
+Genera código para extensiones cargables del kernel Darwin.
+
+<!-- @opindex gused -->
+
+### -gused
+
+Emite información de depuración de los símbolos utilizados. Para el formato de depuración stabs habilita `-feliminate-unused-debug-symbols`. Habilitada por defecto.
+
+<!-- @opindex gfull -->
+
+### -gfull
+
+Emite información de depuración para todos los símbolos y tipos.
+
+<!-- @opindex matt-stubs -->
+
+<!-- @opindex mno-att-stubs -->
+
+### -matt-stubs
+
+### -mno-att-stubs
+
+Habilita stubs PIC de estilo AT&T. Es el valor predeterminado cuando lo admite la arquitectura objetivo (actualmente solo x86).
+
+<!-- @opindex mconstant-cfstrings -->
+
+<!-- @opindex mno-constant-cfstrings -->
+
+<!-- @opindex fconstant-cfstrings -->
+
+<!-- @opindex fno-constant-cfstrings -->
+
 ---
 
 **Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los adjuntos 0095–0102 coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM queda completo en 0106; AVR continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; queda abierta la tabla de macros AVR al final. Los ocho adjuntos 0103–0110 coinciden por SHA de blob con la rama de exportación. Se incorpora avr-mmcu.texi (copyright © 2012–2026 FSF, generado automáticamente) en el punto @include; los 17 grupos y nombres de dispositivos se conservan. Se conserva la discrepancia del original entre CVE-2021-365465 en el texto y 2021-35465 en la opción, así como -fstack-protector-guard=tls y -mno-apcs-leaf-frame, pendientes de cotejo. Los ejemplos se conservan con escapes Texinfo decodificados. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
 
-**Punto de continuación:** bloque `0113-03-20-invoke.texi`, entrada -mpdebug (CRIS).
+**Punto de continuación:** bloque `0115-03-20-invoke.texi`, entrada -mconstant-cfstrings (Darwin).
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md)
