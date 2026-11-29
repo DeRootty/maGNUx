@@ -53,7 +53,7 @@ Las observaciones de investigación de maGNUx se registran fuera del texto tradu
 | 3.6 — [Dialectos Objective-C y Objective-C++](03-06-dialectos-objc.md) | Texto completo de la sección (bloques 0014–0015); revisión pendiente |
 | 3.7 — [OpenMP y OpenACC](03-07-openmp-openacc.md) | Texto completo de la sección (bloque 0016); revisión pendiente |
 | 3.8 — [Formato de diagnósticos](03-08-formato-diagnosticos.md) | Texto completo de la sección (bloques 0017–0020); revisión pendiente |
-| 3.9 — [Solicitar o suprimir advertencias](03-09-advertencias.md) | Parcial, bloques 0021–0032 (líneas 6566–9521); revisión pendiente |
+| 3.9 — [Solicitar o suprimir advertencias](03-09-advertencias.md) | Parcial, bloques 0021–0036 (invoke.texi, líneas 6566–10229; incluye cppwarnopts.texi, líneas 1–87); revisión pendiente |
 | 3.10 — Análisis estático | Pendiente |
 | 3.11 — Depuración | Pendiente |
 | 3.12 — Optimización | Pendiente |
@@ -69,6 +69,6 @@ Las observaciones de investigación de maGNUx se registran fuera del texto tradu
 | 3.22 — Cabeceras precompiladas | Pendiente |
 | 3.23 — Módulos de C++ | Pendiente |
 
-**Continuación de la cola Texinfo:** bloque `0033-03-09-invoke.texi`. Véase el [registro de entregas](registro-bloques.md).
+**Continuación de la cola Texinfo:** bloque `0037-03-09-invoke.texi`. Véase el [registro de entregas](registro-bloques.md).
 
 Los títulos pendientes no enlazan a archivos ficticios. El [índice original completo](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/) conserva el acceso a las subdivisiones de cada capítulo. Los ejercicios y las referencias a Kbuild/Portage se encuentran en la [adaptación experimental](../integracion-gentoo.md).
