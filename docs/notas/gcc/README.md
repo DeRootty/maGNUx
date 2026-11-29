@@ -445,6 +445,26 @@ Fuente: [3.18, bloques 0085–0088](../../laboratorios/gentoo/aula-gcc/manual/03
 
 Fuente: [3.19 parcial, bloques 0089–0092](../../laboratorios/gentoo/aula-gcc/manual/03-19-desarrolladores.md), invoke.texi 19714–20840. Revisión humana y cotejo HTML pendientes; no se han ejecutado ensayos.
 
+### GCC-N72 — Presupuesto acotado y coste de infraestructura (3.19, 0093)
+
+**D:** -ftime-report informa del tiempo de las pasadas; -ftime-report-details separa el tiempo de infraestructura. La representación SARIF/JSON puede cambiar y sus valores pueden diferir de stderr debido al punto de emisión. -fmem-report y sus variantes informan de asignación permanente de memoria, no de todo el consumo del proceso. -fstack-usage distingue static, dynamic bounded y dynamic sin cota de compilación; en este último caso la cifra solo representa la parte acotada. Los informes LTO son dependientes de versión.
+**H:** relevancia muy alta para el Dernel, Alfa y las tablas de asignación. Distinguir consumo conocido, cota superior válida bajo condiciones y componente no acotado por el mecanismo de análisis. Una cifra parcial no representa capacidad total ni autoriza a tratar lo no cuantificado como cero. El coste de infraestructura debe distinguirse del coste de la actividad. El uso de pila por función no constituye una cota global del proceso, ni del grafo de llamadas, ni de la RAM semiótica.
+**P:** extender G01/G04 con -ftime-report, -ftime-report-details, -fmem-report y -fstack-usage en unidades pequeñas válidas; registrar calificadores, alcance, objetivo, versión y condiciones; contrastar tiempo CPU/elapsed y pico de memoria mediante medidas independientes. No sumar cifras de pila sin analizar llamadas, recursión y concurrencia. No fijar una política de reservas a partir de estos informes.
+
+### GCC-N73 — Base de compatibilidad y perfil efectivo de construcción (3.19, 0093–0094)
+
+**D:** -fmultiflags permite seleccionar TFLAGS mediante specs por multilib, construyendo bibliotecas para bases portables aun cuando el compilador tenga valores predeterminados más exigentes; el controlador descarta el indicador tras procesar su self spec. Las opciones -print-multi-*, -print-file-name, -print-prog-name, -print-search-dirs, -print-sysroot, -dumpmachine, -dumpversion, -dumpfullversion y -dumpspecs permiten consultar aspectos diferentes de la configuración. Las consultas de biblioteca y programa no constituyen una compilación o enlace efectivo.
+**H:** relevancia muy alta para LinuxZ, /LoaD/ y la coexistencia de semioses. Diferenciar base de compatibilidad de las dependencias, perfil de construcción de la aplicación y capacidades efectivamente disponibles al ejecutar. Una especialización del compilador no implica que deba especializarse toda la infraestructura de bibliotecas. El mecanismo multilib es una referencia técnica, no el modelo distributivo de xGNUpeD ni una prueba de aislamiento o autoridad. Distinguir proveedor que se seleccionaría del proveedor efectivamente utilizado.
+**P:** inventariar el GCC de Gentoo con consultas no modificadoras de versión completa, objetivo, specs, multilib, rutas y biblioteca de soporte; contrastarlas con órdenes y artefactos reales de unidades de control. Estudiar -fmultiflags solo en una construcción aislada del compilador cuando proceda, sin reconstruir la toolchain de producción.
+
+### GCC-N74 — Parámetros de heurística y estabilidad contractual (3.19, 0093–0094)
+
+**D:** -fprofile-report informa de coherencia del perfil estimado y efectos de pasadas. Los contadores de depuración delimitan intervalos de invocaciones. --param permite ajustar límites y heurísticas internos; sus nombres y significados pueden cambiar sin aviso, y el manual desaconseja depender de sus ajustes para compilar correctamente.
+**H:** interés muy alto para Alfa y la hélice de continuidad. Distinguir parámetro de ajuste, regla de corrección y obligación contractual. Una interfaz uniforme de configuración no garantiza estabilidad del significado de sus parámetros. Una evaluación de insuficiencia debe indicar versión, ámbito, supuestos y naturaleza de la medida; no elevar umbrales heurísticos de GCC a contratos operativos de maGNUx.
+**P:** inventariar parámetros y soporte de la versión instalada, contrastar variantes aisladas de compilación con controles de corrección y medir efectos; no trasladar --param ni contadores de depuración a flags globales de Portage o Kbuild. No ejecutar pruebas sobre el kernel activo.
+
+Fuente: [3.19, bloques 0093–0094](../../laboratorios/gentoo/aula-gcc/manual/03-19-desarrolladores.md), invoke.texi 20841–21144. Sección completa según la cola; revisión y cotejo HTML pendientes. No se han ejecutado ensayos.
+
 ## Prioridad de experimentación
 
 Primero reproducir las fases y argumentos de una unidad pequeña; después comprobar el efecto del dialecto/entorno, seguir una decisión Kconfig, seguir una decisión del gestor de construcción, y por último contrastar diagnósticos estructurados con evidencias independientes. El [cuaderno Gentoo](gentoo.md) concreta las preguntas en ensayos. Los otros cuadernos se desarrollarán con sus propias fuentes cuando llegue su turno.
@@ -473,4 +493,5 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 - Incorporados bloques 0082–0084; cerrada la sección 3.17 según la cola, incluida cppdiropts.texi. Notas GCC-N64–N65; cola 0001–0084 de 383, siguiente 0085. Sin nuevos ensayos.
 - Incorporados bloques 0085–0088; cerrada la sección 3.18 según la cola. Notas GCC-N66–N68; cola 0001–0088 de 383, siguiente 0089. Sin nuevos ensayos.
 - Incorporados bloques 0089–0092; notas GCC-N69–N71; cola 0001–0092 de 383, siguiente 0093. Sin nuevos ensayos.
-- Próximas lecturas: resto de 3.19 y secciones posteriores, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
+- Incorporados bloques 0093–0094; cerrada la sección 3.19 según la cola. Notas GCC-N72–N74; cola 0001–0094 de 383, siguiente 0095. Sin nuevos ensayos.
+- Próximas lecturas: 3.20 en adelante, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
