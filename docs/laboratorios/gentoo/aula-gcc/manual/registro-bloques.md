@@ -116,7 +116,15 @@
 | 0108 | avr-mmcu.texi, 79–83, blob 37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 | 0109 | invoke.texi, 24151–24384, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 | 0110 | invoke.texi, 24385–24664, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0111 | invoke.texi, 24665–24923, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0112 | invoke.texi, 24924–25185, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0113 | invoke.texi, 25186–25496, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0114 | invoke.texi, 25497–25735, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0115 | invoke.texi, 25736–26025, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0116 | invoke.texi, 26026–26294, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0117 | invoke.texi, 26295–26679, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0118 | invoke.texi, 26680–27025, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 
-**Próximo:** [0111-03-20-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0111-03-20-invoke.texi), líneas 24665–24923, macro `__AVR_CVT__`. Los ocho adjuntos 0103–0110 coinciden por SHA de blob con la rama de exportación, comprobado mediante git hash-object. ARM completo según la secuencia; AVR parcial con avr-mmcu.texi incluido en su punto original.
+**Próximo:** [0119-03-20-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0119-03-20-invoke.texi), líneas 27026–27279, entrada `-mgnu-ld` (HPPA). Los ocho adjuntos 0111–0118 coinciden por SHA de blob con la rama de exportación, comprobados sobre los archivos recibidos. AVR, Blackfin, C6X, CRIS, C-SKY, Cygwin/MinGW, Darwin, DEC Alpha, eBPF, FR30, FRV, FT32, GNU/Linux y H8/300 completos según la secuencia; HPPA parcial.
 
-No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La entrega 0103–0110 se basa en los fragmentos aportados por el usuario y cotejados con la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
+No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La entrega 0111–0118 se basa en los fragmentos aportados por el usuario y cotejados con la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
