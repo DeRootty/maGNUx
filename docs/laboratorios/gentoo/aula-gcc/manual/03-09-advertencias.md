@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0021–0033; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 6566–9751](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L9751) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción parcial, bloques 0021–0034; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 6566–10002](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L10002) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- @node Warning Options
@@ -2320,10 +2320,211 @@ Advierte sobre determinadas construcciones que se comportan de manera diferente 
 
 Advierte si un prototipo provoca una conversión de tipo distinta de la que se produciría para el mismo argumento en ausencia de un prototipo. Esto incluye conversiones de coma fija a coma flotante y viceversa, y conversiones que cambian la anchura o el signo de un argumento de coma fija, excepto cuando coinciden con la promoción predeterminada.
 
+<!-- Marcas de índice del bloque 0034
+@opindex Wshadow
+@opindex Wno-shadow
+@opindex Wno-shadow-ivar
+@opindex Wshadow-ivar
+@opindex Wshadow=global
+@opindex Wno-shadow=global
+@opindex Wshadow=local
+@opindex Wno-shadow=local
+@opindex Wshadow=compatible-local
+@opindex Wno-shadow=compatible-local
+@opindex Wlarger-than=
+@opindex Wlarger-than-@var{byte-size}
+@opindex Wno-larger-than
+@opindex Wframe-larger-than=
+@opindex Wno-frame-larger-than
+@opindex Wno-frame-larger-than
+@opindex Wfree-nonheap-object
+@opindex Wno-free-nonheap-object
+@opindex Wstack-usage
+@opindex Wno-stack-usage
+@opindex Wno-stack-usage
+@opindex Wunsafe-loop-optimizations
+@opindex Wno-unsafe-loop-optimizations
+@opindex Wno-pedantic-ms-format
+@opindex Wpedantic-ms-format
+@opindex Wpointer-arith
+@opindex Wno-pointer-arith
+@opindex Wpointer-compare
+@opindex Wno-pointer-compare
+@opindex Wtsan
+@opindex Wno-tsan
+@opindex Wtype-limits
+@opindex Wno-type-limits
+@opindex Wabsolute-value
+@opindex Wno-absolute-value
+-->
+
+### -Wdeclaration-after-statement (solo C y Objective-C)
+
+Advierte cuando se encuentra una declaración después de una sentencia en un bloque. Esta construcción, conocida de C++, se introdujo con ISO C99 y GCC la permite de manera predeterminada. ISO C90 no la admite. Véase [Etiquetas y declaraciones mezcladas](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Mixed-Labels-and-Declarations.html).
+
+Esta advertencia se convierte en error mediante `-pedantic-errors`.
+
+### -Wshadow
+
+Advierte siempre que una variable local o una declaración de tipo oculta otra variable, parámetro, tipo, miembro de clase (en C++) o variable de instancia (en Objective-C), o cuando se oculta una función incorporada. Téngase en cuenta que, en C++, el compilador advierte si una variable local oculta un typedef explícito, pero no si oculta un struct, class o enum.
+
+Si esta advertencia está habilitada, también incluye todos los casos de ocultación local. Esto significa que `-Wno-shadow=local` y `-Wno-shadow=compatible-local` se ignoran cuando se utiliza `-Wshadow`.
+Equivale a `-Wshadow=global`.
+
+### -Wno-shadow-ivar (solo Objective-C)
+
+No advierte cuando una variable local oculta una variable de instancia en un método de Objective-C.
+
+### -Wshadow=global
+
+Advierte sobre cualquier ocultación.
+Equivale a `-Wshadow`.
+
+### -Wshadow=local
+
+Advierte cuando una variable local oculta otra variable local o parámetro.
+
+### -Wshadow=compatible-local
+
+Advierte cuando una variable local oculta otra variable local o parámetro cuyo tipo es compatible con el de la variable que lo oculta. En C++, la compatibilidad de tipos significa aquí que el tipo de la variable que oculta puede convertirse al de la variable ocultada. La creación de este indicador (además de `-Wshadow=local`) se basa en la idea de que, cuando una variable local oculta otra de tipo incompatible, lo más probable es que sea intencionado, y no un error de programación o tipográfico, como se muestra en el siguiente ejemplo:
+
+~~~cpp
+for (SomeIterator i = SomeObj.begin(); i != SomeObj.end(); ++i)
+{
+  for (int i = 0; i < N; ++i)
+  {
+    ...
+  }
+  ...
+}
+~~~
+
+Dado que las dos variables `i` del ejemplo anterior tienen tipos incompatibles, habilitar únicamente `-Wshadow=compatible-local` no emite una advertencia. Como sus tipos son incompatibles, si un programador utiliza accidentalmente una en lugar de la otra, se espera que la comprobación de tipos lo detecte y emita un error o una advertencia. Utilizar este indicador en lugar de `-Wshadow=local` puede reducir el número de advertencias provocadas por ocultaciones intencionadas.
+Téngase en cuenta que esto también significa que ocultar `const char *i` mediante `char *i` no emite una advertencia.
+
+Esta advertencia también está habilitada por `-Wshadow=local`.
+
+### -Wlarger-than=byte-size
+
+Advierte siempre que se define un objeto cuyo tamaño supera *byte-size*.
+`-Wlarger-than=PTRDIFF_MAX` está habilitada de manera predeterminada.
+Las advertencias controladas por esta opción pueden deshabilitarse especificando un *byte-size* de `SIZE_MAX` o superior, o mediante `-Wno-larger-than`.
+
+También advierte sobre llamadas a funciones acotadas como `memchr` o `strnlen` que especifican un límite superior al mayor objeto posible, que de manera predeterminada es de `PTRDIFF_MAX` bytes. Estas advertencias solo pueden deshabilitarse mediante `-Wno-larger-than`.
+
+### -Wno-larger-than
+
+Deshabilita las advertencias de `-Wlarger-than=`. La opción equivale a `-Wlarger-than=SIZE_MAX` o superior.
+
+### -Wframe-larger-than=byte-size
+
+Advierte si el tamaño del marco de pila de una función supera *byte-size*.
+El cálculo realizado para determinar el tamaño del marco de pila es aproximado y no conservador.
+Los requisitos reales pueden ser algo superiores a *byte-size* incluso si no recibe una advertencia. Además, el compilador no incluye el espacio asignado mediante `alloca`, arrays de longitud variable o construcciones relacionadas al determinar si debe emitir una advertencia.
+`-Wframe-larger-than=PTRDIFF_MAX` está habilitada de manera predeterminada.
+Las advertencias controladas por la opción pueden deshabilitarse especificando un *byte-size* de `SIZE_MAX` o superior, o mediante `-Wno-frame-larger-than`.
+
+### -Wno-frame-larger-than
+
+Deshabilita las advertencias de `-Wframe-larger-than=`. La opción equivale a `-Wframe-larger-than=SIZE_MAX` o superior.
+
+### -Wfree-nonheap-object
+
+Advierte cuando se intenta liberar un objeto que no se asignó en el montón (heap), o cuando se utiliza un puntero que no fue devuelto por una llamada previa a la función de asignación correspondiente. Por ejemplo, dado que la llamada a `stpcpy` devuelve un puntero al carácter nulo final y no al comienzo del objeto, se diagnostica la llamada a `free` que aparece a continuación.
+
+~~~c
+void f (char *p)
+{
+  p = stpcpy (p, "abc");
+  // ...
+  free (p);   // warning
+}
+~~~
+
+`-Wfree-nonheap-object` está incluida en `-Wall`.
+
+### -Wstack-usage=byte-size
+
+Advierte si el uso de pila de una función podría superar *byte-size*.
+El cálculo realizado para determinar el uso de pila es conservador.
+El compilador incluye todo espacio asignado mediante `alloca`, arrays de longitud variable o construcciones relacionadas al determinar si debe emitir una advertencia.
+
+El mensaje concuerda con la salida de `-fstack-usage`.
+
+- Si el uso de pila es totalmente estático, pero supera la cantidad especificada, el mensaje es:
+
+~~~text
+  warning: stack usage is 1120 bytes
+~~~
+
+- Si el uso de pila es (parcialmente) dinámico, pero está acotado, el mensaje es:
+
+~~~text
+  warning: stack usage might be 1648 bytes
+~~~
+
+- Si el uso de pila es (parcialmente) dinámico y no está acotado, el mensaje es:
+
+~~~text
+  warning: stack usage might be unbounded
+~~~
+
+`-Wstack-usage=PTRDIFF_MAX` está habilitada de manera predeterminada.
+Las advertencias controladas por la opción pueden deshabilitarse especificando un *byte-size* de `SIZE_MAX` o superior, o mediante `-Wno-stack-usage`.
+
+### -Wno-stack-usage
+
+Deshabilita las advertencias de `-Wstack-usage=`. La opción equivale a `-Wstack-usage=SIZE_MAX` o superior.
+
+### -Wunsafe-loop-optimizations
+
+Advierte si el bucle no puede optimizarse porque el compilador no puede suponer nada sobre los límites de los índices del bucle. Con `-funsafe-loop-optimizations`, advierte si el compilador realiza tales suposiciones.
+
+### -Wno-pedantic-ms-format (solo objetivos MinGW)
+
+Cuando se utiliza en combinación con `-Wformat` y `-pedantic` sin extensiones GNU, esta opción deshabilita las advertencias relativas a los especificadores de anchura de formato no ISO de `printf` / `scanf`, `I32`, `I64` e `I`, utilizados en objetivos Windows, que dependen del entorno de ejecución de MS.
+
+### -Wpointer-arith
+
+Advierte sobre todo aquello que depende del «tamaño» de un tipo de función o de `void`. GNU C asigna a estos tipos un tamaño de 1, por conveniencia en los cálculos con punteros `void *` y punteros a funciones. En C++, advierte también cuando una operación aritmética implica `NULL`. Esta advertencia también está habilitada por `-Wpedantic`.
+
+Esta advertencia se convierte en error mediante `-pedantic-errors`.
+
+### -Wno-pointer-compare
+
+No advierte si se compara un puntero con una constante de carácter cero. Esto suele significar que se pretendía desreferenciar el puntero. Por ejemplo:
+
+~~~c
+const char *p = foo ();
+if (p == '\0')
+  return 42;
+~~~
+
+Téngase en cuenta que el código anterior no es válido en C++11.
+
+Esta advertencia está habilitada de manera predeterminada.
+
+### -Wno-tsan
+
+Deshabilita las advertencias sobre características no admitidas por ThreadSanitizer.
+
+ThreadSanitizer no admite `std::atomic_thread_fence` y puede informar de falsos positivos.
+
+### -Wtype-limits
+
+Advierte si una comparación siempre es verdadera o siempre falsa debido al intervalo limitado del tipo de datos, pero no advierte para expresiones constantes. Por ejemplo, advierte si una variable sin signo se compara con cero mediante `<` o `>=`. Esta advertencia también está habilitada por `-Wextra`.
+
+### -Wabsolute-value (solo C y Objective-C)
+
+Advierte sobre llamadas a funciones estándar que calculan el valor absoluto de un argumento cuando existe una función estándar más apropiada.
+Por ejemplo, llamar a `abs(3.14)` activa la advertencia porque la función apropiada para calcular el valor absoluto de un argumento double es `fabs`. La opción también activa advertencias cuando el argumento de una llamada a una función de este tipo tiene un tipo sin signo. Esta advertencia puede suprimirse mediante una conversión explícita de tipo y también está habilitada por `-Wextra`.
+
+<!-- @include cppwarnopts.texi: se desarrolla a continuación en el bloque 0035. -->
+
 ---
 
 **Nota editorial (fuera de la traducción):** los bloques 0021–0032 cubren las líneas 6566–9521 de forma consecutiva. Los archivos 0029–0032 coinciden por SHA de blob con la rama de exportación. Las marcas de índice de esta tanda se conservan agrupadas por bloque en comentarios Markdown; los ejemplos se han trasladado desde el Texinfo, decodificando sus escapes y manteniendo los comentarios en inglés. Se agrupa la entrada negativa -Wno-stringop-overflow al cierre de 0029 con las positivas del 0030. Se conserva la redacción del original para -Wno-stringop-overread, el paréntesis sobrante en el límite de strncat y la mención de «advertencia nonstring» al final de 0031; quedan para cotejo editorial. Los archivos 0025–0028 coinciden por SHA de blob con la rama de exportación. Se ha conservado la autorreferencia del texto de -Wuse-after-free=2 («As at level 2»), así como la notación @= con su variable de operador y el identificador parm en la explicación de -Wunused-but-set-variable=3. La referencia temporal al estándar C++17 en -Wsequence-point sigue la redacción del original. Se conservan las grafías `-Wc++17compat` y `-Wc++20compat`, las entradas repetidas de `-Wincompatible-pointer-types` y los ejemplos tal como aparecen en la fuente aportada, incluido `void n (S<N>) {2}` y los tamaños de búfer de 13 y 23 bytes. Los comentarios de código se conservan en inglés; las marcas Texinfo de índice quedan en comentarios Markdown, y las tablas anidadas se representan mediante encabezados de nivel inferior. No se han ejecutado ejemplos ni reconstruido índices generales. Pendientes revisión humana y cotejo completo con el HTML oficial.
 
-**Punto de continuación:** bloque `0034-03-09-invoke.texi`, entrada `-Wdeclaration-after-statement`.
+**Punto de continuación:** bloque `0035-03-09-cppwarnopts.texi`, incluido mediante `@include`.
 
 [Anterior: 3.8](03-08-formato-diagnosticos.md) · [Índice](README.md) · 3.10 pendiente.
