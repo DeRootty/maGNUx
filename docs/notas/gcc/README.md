@@ -191,6 +191,16 @@ Fuente de esta entrega: [3.9 parcial, bloques 0037–0040](../../laboratorios/ge
 
 Fuente de esta entrega: [3.9, bloques 0041–0042](../../laboratorios/gentoo/aula-gcc/manual/03-09-advertencias.md), invoke.texi 11247–11528. Sección completa según la cola; cotejo HTML, revisión humana y experimentos pendientes.
 
+### GCC-N35 — Límites de la observación, ciclo de vida y fronteras de confianza (3.10, 0043)
+
+**D:** -fanalyzer realiza ejecución simbólica guiada por cobertura; el original declara explícitamente que no es sólido ni completo y admite falsos positivos y negativos. En esta versión solo es adecuado para C y requiere soporte habilitado al configurar GCC. -Wanalyzer-symbol-too-complex y -Wanalyzer-too-complex permiten advertir de pérdidas de precisión o de exploración incompleta que por defecto pueden ser silenciosas. La optimización puede eliminar comprobaciones antes de que el analizador las observe. Las entradas incluyen doble liberación, fuga de descriptores, fase de vida incorrecta, discordancia de modos de acceso y exposición de información; el diagnóstico de copia no inicializada a través de una frontera de confianza exige un plugin que defina la función de copia.
+
+**H:** relevancia muy alta para el análisis del acoplamiento ROOT–COMM y la RAM semiótica. Una traza simbólica de GCC no equivale a la traza operativa efectiva ni a Reaction; la ausencia de advertencia no demuestra satisfacción contractual. Distinguir límite de observación de incumplimiento observado. La liberación de recursos y las fases de vida de descriptores aportan referencias para investigar los ciclos de vida del ID material y del Token, sin equipararlos. La evidencia histórica debe poder conservarse sin perpetuar la ocupación material ni exponer datos sensibles. Las fronteras de confianza requieren definición y contraste; no deducir garantías de autoridad a partir de un atributo o aviso. La valoración por Trilobytes o Alfa debe distinguir evidencia, hipótesis y falta de observabilidad. Estas son hipótesis de investigación, no cambios constitutivos del manifiesto.
+
+**P:** preparar unidades C aisladas con asignación/liberación correcta, doble liberación, fuga de descriptor, comprobación NULL tardía y variantes de complejidad. Comparar -fanalyzer con y sin los avisos de complejidad y con -O0/-O2; registrar versión, soporte configurado, órdenes, diagnósticos, tiempo y límites. No ejecutar rutas inválidas. Estudiar por separado las fronteras de confianza y la necesidad de plugins. No convertir -fanalyzer en un flag global de Kbuild sin pruebas de coste y utilidad.
+
+Fuente: [3.10 parcial, bloque 0043](../../laboratorios/gentoo/aula-gcc/manual/03-10-analisis-estatico.md), invoke.texi 11529–11772. No hay resultados experimentales nuevos; revisión humana y cotejo HTML pendientes.
+
 ## Prioridad de experimentación
 
 Primero reproducir las fases y argumentos de una unidad pequeña; después comprobar el efecto del dialecto/entorno, seguir una decisión Kconfig, seguir una decisión del gestor de construcción, y por último contrastar diagnósticos estructurados con evidencias independientes. El [cuaderno Gentoo](gentoo.md) concreta las preguntas en ensayos. Los otros cuadernos se desarrollarán con sus propias fuentes cuando llegue su turno.
@@ -204,4 +214,5 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 - Incorporados bloques 0033–0036 de 3.9; notas GCC-N27–N29. Cola 0001–0036 de 383, siguiente 0037. No se han ejecutado ensayos.
 - Incorporados bloques 0037–0040 de 3.9; notas GCC-N30–N32. Cola 0001–0040 de 383, siguiente 0041. No se han ejecutado ensayos.
 - Incorporados bloques 0041–0042; cerrada la sección 3.9 según la cola. Notas GCC-N33–N34. Cola 0001–0042 de 383, siguiente 0043. No se han ejecutado ensayos.
-- Próximas lecturas: 3.10 (analizador), 3.11–3.14, 3.16 en adelante, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
+- Incorporado bloque 0043, inicio de 3.10. Nota GCC-N35; cola 0001–0043 de 383, siguiente 0044. Sin nuevos ensayos.
+- Próximas lecturas: resto de 3.10 (analizador), 3.11–3.14, 3.16 en adelante, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
