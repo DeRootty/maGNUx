@@ -142,6 +142,12 @@ La opción add-output añade un destino a los existentes; format/set-output pued
 **H:** para el banco ROOT–COMM, distinguir identidad persistente de referencia vigente, progreso de actividad, conclusión prevista de liberación efectiva y traza observada de representación simplificada. Estas son hipótesis de contraste, no garantías del kernel ni decisiones constitutivas de RAM semiótica.
 **P:** extender la propuesta G04 con pequeños programas C de control y casos defectuosos compilados sin ejecutar las rutas inválidas. Comparar opciones de análisis y volcados, registrar tiempo, memoria, diagnósticos, visibilidad y versión. No convertir estas opciones en flags globales ni inferir un mecanismo de asignación de tokens.
 
+### G-N22 — Formatos internos y conservación de evidencias (GCC-N38)
+
+**D:** [GCC 16.1.0, 3.10](../../laboratorios/gentoo/aula-gcc/manual/03-10-analisis-estatico.md), bloque 0048: JSON comprimido, supergrafo, purga de estados y avisos internos; los formatos y conjuntos de volcados pueden cambiar.
+**H:** para xGNUpeD.environment conviene distinguir formatos de diagnóstico dependientes de versión de interfaces y evidencias persistentes. No equiparar grafos simbólicos y feed operativo.
+**P:** añadir a G04 el inventario de archivos JSON/DOT y sus metadatos de procedencia, así como una comparación de la información preservada o descartada. No se ha ejecutado el ensayo ni se ha fijado un esquema de datos para RAM semiótica.
+
 ## 3. Matriz de decisiones y evidencias
 
 | Decisión o cambio | Evidencia mínima | Qué no permite concluir |
@@ -179,4 +185,4 @@ Integrar evidencia real con el [registro del laboratorio](../../laboratorios/gen
 
 El archivo [integracion-gentoo.md](../../laboratorios/gentoo/aula-gcc/integracion-gentoo.md) muestra delimitadores Markdown anómalos (backticks y signos §) en su tabla A02–A08; no se ha corregido aquí porque la revisión actual abre un cuaderno de notas, no modifica la guía de estudio. Las notas editoriales de las secciones traducidas registran discrepancias del original; comprobarlas contra el HTML oficial antes de usar ejemplos como evidencia.
 
-**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0048, sección 3.10. La sección 3.9 queda completa según la cola (0021–0042), pendiente de revisión. G-N14–G-N21 son propuestas de contraste, no ensayos ejecutados.
+**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0049, sección 3.11. Las secciones 3.9 (0021–0042) y 3.10 (0043–0048) quedan completas según la cola, pendientes de revisión. G-N14–G-N22 son propuestas de contraste, no ensayos ejecutados.
