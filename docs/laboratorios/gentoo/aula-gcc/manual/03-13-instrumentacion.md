@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0067–0070; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 16819–17723](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L16819-L17723) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción de la sección completa según la cola Texinfo, bloques 0067–0073; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 16819–18275](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L16819-L18275) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!--
@@ -700,10 +700,390 @@ Habilita la instrumentación de código para fuzzing guiado por flujo de datos. 
 @opindex fcf-protection
 -->
 
+### -fcf-protection=[full|branch|return|none|check] / -fcf-protection
+
+Habilita la instrumentación del código para aumentar la seguridad del programa comprobando que las direcciones de destino de las instrucciones de transferencia del flujo de control (como una llamada indirecta a función, el retorno de una función o un salto indirecto) son válidas. Esto impide desviar el flujo de control hacia un destino inesperado. Se pretende proteger frente a amenazas como la programación orientada a retornos (ROP) y, de manera similar, la programación orientada a llamadas/saltos (COP/JOP).
+
+Las palabras clave de `-fcf-protection=` se interpretan del modo siguiente.
+
+El valor `branch` indica al compilador que implemente la comprobación de la validez de la transferencia del flujo de control en el punto de las instrucciones de salto indirecto, es decir, las instrucciones call/jmp.
+
+El valor `return` implementa la comprobación de validez en el punto de retorno de una función.
+
+El valor `full` es un alias que especifica tanto `branch` como `return`.
+
+El valor `check` se utiliza para el enlace final con optimización en tiempo de enlace (LTO). Se emite un error si los archivos objeto LTO se compilaron con valores distintos de `-fcf-protection`. El valor `check` se ignora en tiempo de compilación.
+
+El valor `none` desactiva la instrumentación.
+
+`-fcf-protection` es un alias de `-fcf-protection=full`. Para anular una opción `-fcf-protection` anterior en la línea de órdenes, añada `-fcf-protection=none` y después `-fcf-protection=kind`.
+
+La macro `__CET__` se define cuando se utiliza `-fcf-protection`. El primer bit de `__CET__` se establece en 1 para el valor `branch` y el segundo bit se establece en 1 para `return`.
+
+También puede utilizar el atributo `nocf_check` para identificar qué funciones y llamadas deben quedar excluidas de la instrumentación (véase «Atributos comunes»).
+
+Actualmente el objetivo x86 GNU/Linux proporciona una implementación basada en Intel Control-flow Enforcement Technology (CET), que funciona con procesadores i686 o posteriores.
+
+<!--
+@opindex fharden-compares
+@opindex fno-harden-compares
+-->
+
+### -fharden-compares
+
+Para cada prueba lógica que sobrevive a las optimizaciones GIMPLE y que *no* constituye la condición de un salto condicional (por ejemplo, condiciones comprobadas para movimientos condicionales o para almacenar valores en variables booleanas), emite código adicional para calcular y verificar la condición inversa, y llamar a `__builtin_trap` si los resultados no concuerdan. Utilícese con `-fharden-conditional-branches` para cubrir todos los condicionales.
+
+<!--
+@opindex fharden-conditional-branches
+@opindex fno-harden-conditional-branches
+-->
+
+### -fharden-conditional-branches
+
+Para cada salto condicional no vectorizado que sobrevive a las optimizaciones GIMPLE, emite código adicional para calcular y verificar la condición inversa, y llamar a `__builtin_trap` si el resultado es inesperado. Utilícese con `-fharden-compares` para cubrir todos los condicionales.
+
+<!--
+@opindex fharden-control-flow-redundancy
+@opindex fno-harden-control-flow-redundancy
+-->
+
+### -fharden-control-flow-redundancy
+
+Emite código adicional para establecer valores booleanos al entrar en bloques básicos y, en las salidas de función, verificar y provocar una trampa cuando los valores booleanos no forman una ruta de ejecución compatible con el grafo de flujo de control.
+
+La verificación tiene lugar antes de los retornos, antes de las llamadas de cola obligatorias (véase más abajo) y, opcionalmente, antes de las excepciones que escapan de la función con `-fhardcfr-check-exceptions`, antes de las llamadas cuyo resultado se retorna con `-fhardcfr-check-returning-calls` y antes de las llamadas noreturn con `-fhardcfr-check-noreturn-calls`.
+
+La optimización de llamadas de cola tiene lugar demasiado tarde para afectar a la redundancia del flujo de control, pero las llamadas anotadas como llamadas de cola obligatorias por los frontales de los lenguajes y aquellas marcadas suficientemente pronto como posibles llamadas de cola también recibirían una verificación antes de la llamada. Sin embargo, estas posibilidades son meramente teóricas, ya que tales condiciones solo pueden cumplirse utilizando complementos personalizados del compilador.
+
+<!--
+@opindex fhardcfr-skip-leaf
+@opindex fno-hardcfr-skip-leaf
+-->
+
+### -fhardcfr-skip-leaf
+
+Deshabilita `-fharden-control-flow-redundancy` en las funciones hoja.
+
+<!--
+@opindex fhardcfr-check-exceptions
+@opindex fno-hardcfr-check-exceptions
+-->
+
+### -fhardcfr-check-exceptions
+
+Cuando `-fharden-control-flow-redundancy` está activa, comprueba la ruta de ejecución registrada frente al grafo de flujo de control en los puntos de escape de excepciones, como si el cuerpo de la función estuviera envuelto en un manejador de limpieza que realizara la comprobación y relanzara la excepción. Esta opción está habilitada de manera predeterminada; utilice `-fno-hardcfr-check-exceptions` para deshabilitarla.
+
+<!--
+@opindex fhardcfr-check-returning-calls
+@opindex fno-hardcfr-check-returning-calls
+-->
+
+### -fhardcfr-check-returning-calls
+
+Cuando `-fharden-control-flow-redundancy` está activa, comprueba la ruta de ejecución registrada frente al grafo de flujo de control antes de cualquier llamada a función seguida inmediatamente de un retorno de su resultado, si lo hay, para no impedir la optimización de llamadas de cola, independientemente de que finalmente se optimice como tal.
+
+Esta opción está habilitada de manera predeterminada siempre que estén habilitadas las optimizaciones de llamadas a funciones hermanas (véase `-foptimize-sibling-calls`), pero puede habilitarse explícitamente (o deshabilitarse utilizando su forma negativa) con independencia de las optimizaciones.
+
+<!--
+@opindex fhardcfr-check-noreturn-calls
+-->
+
+### -fhardcfr-check-noreturn-calls=[always|no-xthrow|nothrow|never]
+
+Cuando `-fharden-control-flow-redundancy` está activa, comprueba la ruta de ejecución registrada frente al grafo de flujo de control antes de las llamadas `noreturn`: bien todas ellas (`always`), aquellas que no se espera que devuelvan el control al llamador mediante una excepción (`no-xthrow`, el valor predeterminado), aquellas que tampoco pueden devolver el control al llamador mediante una excepción (`nothrow`), o ninguna de ellas (`never`).
+
+Comprobar antes de una función `noreturn` que pueda devolver el control al llamador mediante una excepción puede ocasionar que se realice la comprobación más de una vez si la excepción se captura en el llamador, ya sea mediante un manejador o una limpieza. Cuando también está habilitada `-fhardcfr-check-exceptions`, el compilador evitará asociar una llamada `noreturn` al manejador de limpieza añadido implícitamente, puesto que sería redundante con la comprobación realizada antes de la llamada. Sin embargo, otros manejadores o limpiezas de la función, si se activan, modificarán la ruta de ejecución registrada y la comprobarán de nuevo al alcanzar otro punto de comprobación. Este punto puede incluso ser otra llamada `noreturn`, de modo que la comprobación puede acabar realizándose varias veces.
+
+Diversos optimizadores pueden hacer que las llamadas se marquen como `noreturn` y/o `nothrow`, incluso en ausencia de los atributos correspondientes, lo que puede afectar a la colocación de comprobaciones antes de las llamadas, así como a la adición de manejadores de limpieza implícitos para ellas. Esta imprevisibilidad, y el hecho de que lanzar y relanzar excepciones equivale frecuentemente a llamar implícitamente a funciones `noreturn`, han hecho de `no-xthrow` el valor predeterminado de esta opción: excluye del tratamiento `noreturn` únicamente las funciones internas utilizadas para lanzar o relanzar excepciones, que no se ven afectadas por estas optimizaciones.
+
+<!--
+@opindex fhardened
+@opindex fno-hardened
+-->
+
+### -fhardened
+
+Habilita un conjunto de indicadores para C y C++ que mejoran la seguridad del código generado sin afectar a su ABI. Los indicadores concretos habilitados pueden cambiar entre versiones principales de GCC, pero actualmente son:
+
+~~~text
+-D_FORTIFY_SOURCE=3
+-D_GLIBCXX_ASSERTIONS
+-ftrivial-auto-var-init=zero
+-fPIE  -pie  -Wl,-z,relro,-z,now
+-fstack-protector-strong
+-fstack-clash-protection
+-fcf-protection=full (x86 GNU/Linux only)
+~~~
+
+La lista de opciones habilitadas por `-fhardened` puede generarse utilizando la opción `--help=hardened`.
+
+Cuando la glibc del sistema es anterior a 2.35, se utiliza en su lugar `-D_FORTIFY_SOURCE=2`.
+
+Esta opción está destinada a utilizarse en construcciones de producción, no meramente en construcciones de depuración.
+
+Actualmente `-fhardened` solo se admite en objetivos GNU/Linux.
+
+`-fhardened` solo habilita una opción concreta si no se ha especificado ya en ningún lugar de la línea de órdenes. Por ejemplo, `-fhardened -fstack-protector` solo habilitará `-fstack-protector`, pero no `-fstack-protector-strong`.
+
+<!--
+@opindex fstack-protector
+@opindex fno-stack-protector
+-->
+
+### -fstack-protector
+
+Emite código adicional para comprobar desbordamientos de búfer, como los ataques de corrupción de pila. Esto se realiza añadiendo una variable de guarda a las funciones con objetos vulnerables. Incluye las funciones que llaman a `alloca` y las funciones con búferes de tamaño mayor o igual que 8 bytes. Las guardas se inicializan al entrar en una función y se comprueban al salir. Si falla una comprobación de guarda, se imprime un mensaje de error y el programa termina. Solo se consideran las variables que realmente se asignan en la pila; no cuentan las eliminadas por optimización ni las asignadas en registros.
+
+<!--
+@opindex fstack-protector-all
+-->
+
+### -fstack-protector-all
+
+Como `-fstack-protector`, excepto que se protegen todas las funciones.
+
+<!--
+@opindex fstack-protector-strong
+-->
+
+### -fstack-protector-strong
+
+Como `-fstack-protector`, pero incluye funciones adicionales que proteger: aquellas que tienen definiciones de arrays locales o referencias a direcciones de marcos locales. Solo se consideran las variables que realmente se asignan en la pila; no cuentan las eliminadas por optimización ni las asignadas en registros.
+
+<!--
+@opindex fstack-protector-explicit
+-->
+
+### -fstack-protector-explicit
+
+Como `-fstack-protector`, pero solo protege las funciones que tienen el atributo `stack_protect`.
+
+<!--
+@opindex fstack-check
+@opindex fno-stack-check
+-->
+
+### -fstack-check
+
+Genera código para verificar que no se sobrepasan los límites de la pila. Debería especificar este indicador si trabaja en un entorno con múltiples hilos, pero rara vez necesitará especificarlo en un entorno monohilo, puesto que en casi todos los sistemas el desbordamiento de pila se detecta automáticamente cuando solo hay una pila.
+
+Obsérvese que este indicador no hace que se realice realmente la comprobación; debe realizarla el sistema operativo o el entorno de ejecución del lenguaje. El indicador hace que se genere código para garantizar que estos observen la extensión de la pila.
+
+También puede especificar un parámetro de cadena: `no` significa que no hay comprobación, `generic` significa que se fuerza la utilización de la comprobación de estilo antiguo y `specific` significa que se utiliza el mejor método de comprobación y equivale a `-fstack-check` sin parámetro.
+
+La comprobación de estilo antiguo es un mecanismo genérico que no requiere soporte específico del objetivo en el compilador, pero presenta los siguientes inconvenientes:
+
+1. Estrategia de asignación modificada para objetos grandes: siempre se asignan dinámicamente si su tamaño supera un umbral fijo. Obsérvese que esto puede cambiar la semántica de cierto código.
+2. Límite fijo para el tamaño del marco estático de las funciones: cuando una función concreta lo supera, la comprobación de pila no es fiable y el compilador emite una advertencia.
+3. Ineficiencia: tanto la estrategia de asignación modificada como la implementación genérica perjudican el rendimiento del código.
+
+Obsérvese que la comprobación de pila de estilo antiguo es también el método de reserva para `specific` si no se ha añadido soporte del objetivo al compilador.
+
+`-fstack-check=` está diseñada para las necesidades de Ada de detectar recursión infinita y desbordamientos de pila. `specific` es una excelente elección al compilar código Ada. En general no es suficiente para proteger frente a ataques de colisión de pila (stack clash). Para protegerse frente a estos se necesita `-fstack-clash-protection`.
+
+<!--
+@opindex fstack-clash-protection
+@opindex fno-stack-clash-protection
+-->
+
+### -fstack-clash-protection
+
+Genera código para impedir ataques de tipo stack clash. Cuando esta opción está habilitada, el compilador solo asignará una página de espacio de pila cada vez y accederá a cada página inmediatamente después de asignarla. De este modo impide que las asignaciones salten por encima de cualquier página de guarda de pila proporcionada por el sistema operativo.
+
+La mayoría de los objetivos no admiten completamente la protección frente a stack clash. Sin embargo, en dichos objetivos `-fstack-clash-protection` protegerá las asignaciones dinámicas de pila. `-fstack-clash-protection` también puede proporcionar protección limitada para asignaciones estáticas de pila si el objetivo admite `-fstack-check=specific`.
+
+<!--
+@opindex fstack-limit-register
+@opindex fstack-limit-symbol
+@opindex fno-stack-limit
+-->
+
+### -fstack-limit-register=reg / -fstack-limit-symbol=sym / -fno-stack-limit
+
+Genera código para garantizar que la pila no crezca más allá de un valor determinado, ya sea el valor de un registro o la dirección de un símbolo. Si se requiere una pila mayor, se genera una señal en tiempo de ejecución. Para la mayoría de los objetivos, la señal se genera antes de que la pila sobrepase el límite, por lo que es posible capturar la señal sin tomar precauciones especiales.
+
+Por ejemplo, si la pila comienza en la dirección absoluta `0x80000000` y crece hacia abajo, puede utilizar los indicadores `-fstack-limit-symbol=__stack_limit` y `-Wl,--defsym,__stack_limit=0x7ffe0000` para imponer un límite de pila de 128 KB. Obsérvese que esto quizá solo funcione con el enlazador GNU.
+
+Puede anular localmente la comprobación de límites de pila utilizando el atributo de función `no_stack_limit` (véase «Atributos comunes»).
+
+<!--
+@opindex fsplit-stack
+@opindex fno-split-stack
+-->
+
+### -fsplit-stack
+
+Genera código para dividir automáticamente la pila antes de que se desborde. El programa resultante tiene una pila discontinua que solo puede desbordarse si el programa no puede asignar más memoria. Esto resulta especialmente útil al ejecutar programas con hilos, puesto que ya no es necesario calcular un tamaño de pila adecuado para cada hilo. Actualmente solo está implementado para objetivos x86 que ejecutan GNU/Linux.
+
+Cuando el código compilado con `-fsplit-stack` llama a código compilado sin `-fsplit-stack`, puede que no haya mucho espacio de pila disponible para ejecutar este último. Si no es posible compilar todo el código, incluido el código de biblioteca, con `-fsplit-stack`, el enlazador puede ajustar estas llamadas para que el código compilado sin `-fsplit-stack` disponga siempre de una pila grande. El soporte está implementado en el enlazador gold de GNU Binutils, versión 2.21 y posteriores.
+
+<!--
+@opindex fstrub=disable
+-->
+
+### -fstrub=disable
+
+Deshabilita por completo el saneamiento de pila (stack scrubbing), ignorando cualquier atributo `strub`. Véase «Atributos comunes».
+
+<!--
+@opindex fstrub=strict
+-->
+
+### -fstrub=strict
+
+Las funciones utilizan de manera predeterminada el modo `strub` `disabled` y aplican estrictamente la restricción de que solo las funciones asociadas con modos invocables (callable) de `strub` (`at-calls`, `callable` e `internal` con `always_inline`) pueden ser llamadas por funciones con modos `strub` habilitados (`at-calls` e `internal`).
+
+<!--
+@opindex fstrub=relaxed
+-->
+
+### -fstrub=relaxed
+
+Restaura el ajuste predeterminado de saneamiento de pila (`strub`), es decir, `strub` solo se habilita según lo requieran los atributos `strub` asociados a tipos de funciones y datos. «Relajado» significa que solo se impide a los contextos strub llamar a funciones asociadas explícitamente al modo `strub` `disabled`. Esta opción solo es útil para anular otras opciones `-fstrub=*` que la precedan en la línea de órdenes.
+
+<!--
+@opindex fstrub=at-calls
+-->
+
+### -fstrub=at-calls
+
+Habilita el modo `strub` `at-calls` donde sea viable. El uso principal de esta opción es para pruebas. Ejercita el mecanismo `strub` en situaciones estrictamente locales a una unidad de traducción. Este modo `strub` modifica las interfaces de las funciones, de modo que cualquier función visible para otras unidades de traducción, o de la que se tome su dirección, *no* se verá afectada por esta opción. Las opciones de optimización también pueden afectar a la viabilidad. Véase la documentación del atributo `strub` para detalles sobre los requisitos de viabilidad y elegibilidad.
+
+<!--
+@opindex fstrub=internal
+-->
+
+### -fstrub=internal
+
+Habilita el modo `strub` `internal` donde sea viable. El uso principal de esta opción es para pruebas. Está destinada a ejercitar exhaustivamente las partes del mecanismo `strub` que implementan el modo menos eficiente, pero que conserva las interfaces. Las funciones a las que no afectaría esta opción son bastante poco comunes.
+
+<!--
+@opindex fstrub=all
+-->
+
+### -fstrub=all
+
+Habilita algún modo `strub` donde sea viable. Cuando ambos modos strub son viables, se prefiere `at-calls`. `-fdump-ipa-strubm` añade atributos de función que indican qué modo se seleccionó para cada función. El uso principal de esta opción es para pruebas, con el fin de ejercitar exhaustivamente el mecanismo `strub`.
+
+<!--
+@opindex fvtable-verify
+-->
+
+### -fvtable-verify=[std|preinit|none]
+
+Esta opción solo está disponible al compilar código C++. Activa (o desactiva, si se utiliza `-fvtable-verify=none`) la característica de seguridad que verifica en tiempo de ejecución, para cada llamada virtual, que el puntero a la tabla de funciones virtuales (vtable) a través del cual se realiza la llamada sea válido para el tipo del objeto y no haya sido corrompido ni sobrescrito. Si se detecta un puntero vtable inválido en tiempo de ejecución, se notifica un error y la ejecución del programa se detiene inmediatamente.
+
+Esta opción hace que se construyan estructuras de datos en tiempo de ejecución al iniciar el programa, que se utilizan para verificar los punteros vtable. Las opciones `std` y `preinit` controlan cuándo se construyen estas estructuras de datos. En ambos casos se construyen antes de que la ejecución alcance `main`. Utilizar `-fvtable-verify=std` hace que se construyan después de que las bibliotecas compartidas se hayan cargado e inicializado. `-fvtable-verify=preinit` hace que se construyan antes de que dichas bibliotecas se hayan cargado e inicializado.
+
+Si esta opción aparece múltiples veces en la línea de órdenes con valores diferentes, `none` tiene la máxima prioridad frente a `std` y `preinit`; `preinit` tiene prioridad frente a `std`.
+
+<!--
+@opindex fvtv-debug
+@opindex fno-vtv-debug
+-->
+
+### -fvtv-debug
+
+Cuando se utiliza junto con `-fvtable-verify=std` o `-fvtable-verify=preinit`, hace que se llamen las versiones de depuración de las funciones de ejecución de la característica de verificación de vtable. Este indicador también hace que el compilador registre información sobre los punteros vtable que encuentra para cada clase. Esta información se escribe en un archivo llamado `vtv_set_ptr_data.log` en el directorio indicado por la variable de entorno `VTV_LOGS_DIR`, si está definida, o en el directorio de trabajo actual en caso contrario.
+
+Nota: esta característica *añade* datos al archivo de registro. Si desea un archivo de registro nuevo, asegúrese de eliminar cualquier archivo existente.
+
+<!--
+@opindex fvtv-counts
+@opindex fno-vtv-counts
+-->
+
+### -fvtv-counts
+
+Este es un indicador de depuración. Cuando se utiliza junto con `-fvtable-verify=std` o `-fvtable-verify=preinit`, hace que el compilador lleve la cuenta del número total de llamadas virtuales que encuentra y del número de verificaciones que inserta. También cuenta el número de llamadas a determinadas funciones de biblioteca de ejecución que inserta y registra esta información para cada unidad de compilación. El compilador escribe esta información en un archivo llamado `vtv_count_data.log` en el directorio indicado por la variable de entorno `VTV_LOGS_DIR`, si está definida, o en el directorio de trabajo actual en caso contrario. También cuenta el tamaño de los conjuntos de punteros vtable de cada clase y escribe esta información en `vtv_class_set_sizes.log` en el mismo directorio.
+
+Nota: esta característica *añade* datos a los archivos de registro. Para obtener archivos de registro nuevos, asegúrese de eliminar los existentes.
+
+<!--
+@opindex finstrument-functions
+@opindex fno-instrument-functions
+-->
+
+### -finstrument-functions
+
+Genera llamadas de instrumentación para la entrada y salida de funciones. Justo después de entrar en una función y justo antes de salir de ella, se llama a las siguientes funciones de generación de perfiles con la dirección de la función actual y de su lugar de llamada. (En algunas plataformas, `__builtin_return_address` no funciona más allá de la función actual, por lo que, de otro modo, la información del lugar de llamada quizá no esté disponible para las funciones de perfiles).
+
+~~~c
+void __cyg_profile_func_enter (void *this_fn,
+                               void *call_site);
+void __cyg_profile_func_exit  (void *this_fn,
+                               void *call_site);
+~~~
+
+El primer argumento es la dirección del comienzo de la función actual, que puede consultarse de manera exacta en la tabla de símbolos.
+
+Esta instrumentación también se realiza para funciones expandidas en línea dentro de otras funciones. Las llamadas de generación de perfiles indican dónde, conceptualmente, se entra y se sale de la función expandida en línea. Esto significa que deben estar disponibles versiones direccionables de tales funciones. Si todos los usos de una función se expanden en línea, esto puede suponer un aumento adicional del tamaño del código. Si utiliza `extern inline` en su código C, debe proporcionar una versión direccionable de tales funciones. (Normalmente esto ocurre de todos modos, pero si tiene suerte y el optimizador siempre expande las funciones en línea, quizá haya podido prescindir de proporcionar copias estáticas).
+
+Puede asignarse a una función el atributo `no_instrument_function`, en cuyo caso no se realiza esta instrumentación. Esto puede utilizarse, por ejemplo, para las funciones de perfiles enumeradas anteriormente, rutinas de interrupción de alta prioridad y cualquier función desde la que no sea seguro llamar a las funciones de perfiles (quizá manejadores de señales, si las rutinas de perfiles generan salida o asignan memoria). Véase «Atributos comunes».
+
+<!--
+@opindex finstrument-functions-once
+@opindex fno-instrument-functions-once
+-->
+
+### -finstrument-functions-once
+
+Es similar a `-finstrument-functions`, pero las funciones de generación de perfiles se llaman una sola vez por función instrumentada, es decir, la primera función de perfiles se llama después de la primera entrada en la función instrumentada y la segunda función de perfiles se llama antes de la salida correspondiente a esta primera entrada.
+
+La definición de `once` a efectos de esta opción es algo imprecisa porque la implementación no está protegida frente a carreras de datos. Como resultado, la implementación solo garantiza que las funciones de perfiles se llaman *al menos* una vez por proceso y *como máximo* una vez por hilo, pero las llamadas siempre están emparejadas; es decir, si un hilo llama a la primera función, llamará a la segunda, salvo que nunca alcance la salida de la función instrumentada.
+
+<!--
+@opindex finstrument-functions-exclude-file-list
+-->
+
+### -finstrument-functions-exclude-file-list=file,file,...
+
+Establece la lista de funciones excluidas de la instrumentación (véase la descripción de `-finstrument-functions`). Si el archivo que contiene una definición de función coincide con uno de los valores *file*, entonces esa función no se instrumenta. La coincidencia se realiza por subcadenas: si el parámetro *file* es una subcadena del nombre de archivo, se considera una coincidencia.
+
+Por ejemplo:
+
+~~~text
+-finstrument-functions-exclude-file-list=/bits/stl,include/sys
+~~~
+
+excluye cualquier función inline definida en archivos cuyos nombres de ruta contengan `/bits/stl` o `include/sys`.
+
+Si, por alguna razón, desea incluir el carácter `,` en uno de los valores *sym*, escriba `\,`. Por ejemplo, `-finstrument-functions-exclude-file-list='\,\,tmp'` (obsérvese la comilla simple que rodea la opción).
+
+<!--
+@opindex finstrument-functions-exclude-function-list
+-->
+
+### -finstrument-functions-exclude-function-list=sym,sym,...
+
+Es similar a `-finstrument-functions-exclude-file-list`, pero esta opción establece la lista de nombres de funciones que deben excluirse de la instrumentación. El nombre de función con el que se realiza la comparación es su nombre visible para el usuario, como `vector<int> blah(const vector<int> &)`, no el nombre interno codificado (por ejemplo, `_Z4blahRSt6vectorIiSaIiEE`). La coincidencia se realiza por subcadenas: si el parámetro *sym* es una subcadena del nombre de función, se considera una coincidencia. Para identificadores extendidos de C99 y C++, el nombre de función debe proporcionarse en UTF-8, sin utilizar nombres universales de caracteres.
+
+<!--
+@opindex fpatchable-function-entry
+-->
+
+### -fpatchable-function-entry=N[,M]
+
+Genera *N* instrucciones NOP justo al comienzo de cada función, con el punto de entrada de la función antes de la *M*-ésima NOP. Si se omite *M*, su valor predeterminado es `0`, por lo que la entrada de la función apunta a la dirección justo en la primera NOP. Las instrucciones NOP reservan espacio adicional que puede utilizarse para incorporar mediante parche cualquier instrumentación deseada en tiempo de ejecución, siempre que el segmento de código sea escribible. La cantidad de espacio puede controlarse indirectamente mediante el número de NOP; la instrucción NOP utilizada corresponde a la instrucción emitida por la interfaz interna del backend de GCC `gen_nop`. Este comportamiento es específico del objetivo y también puede depender de la variante de arquitectura y/o de otras opciones de compilación.
+
+Para la identificación en tiempo de ejecución, las direcciones iniciales de estas áreas, que corresponden a sus respectivos puntos de entrada de función menos *M*, se recopilan adicionalmente en la sección `__patchable_function_entries` del binario resultante.
+
+Obsérvese que el valor de `__attribute__ ((patchable_function_entry (N,M)))` tiene prioridad sobre la opción de línea de órdenes `-fpatchable-function-entry=N,M`. Esto puede utilizarse para aumentar el tamaño del área o eliminarla por completo en una función individual. Si `N=0`, no se registra ninguna ubicación de relleno.
+
+Las instrucciones NOP se insertan en la dirección de entrada de la función, y quizá antes, dependiendo de *M*, incluso antes del prólogo. En PowerPC con la ABI ELFv2, para una función con dos puntos de entrada, el punto de entrada local es esta dirección de entrada de la función de manera predeterminada. Véase la opción `-msplit-patch-nops` para cambiar esto.
+
+El valor máximo de *N* y *M* es 65535. En PowerPC con la ABI ELFv2, para una función con dos puntos de entrada, los valores admitidos de *M* son 0, 2, 6 y 14 cuando no se utiliza `-msplit-patch-nops`.
+
+<!--
+@end table
+-->
+
 ---
 
 **Nota editorial:** se conservan marcadores, opciones y ejemplos. La entrada -fsanitize=address se reúne entre 0068 y 0069. Los cuatro adjuntos coinciden por SHA de blob calculado directamente con git hash-object y cotejado con la rama de exportación. Se conserva la aparente discrepancia sobre objetivos compatibles con HWASAN (x86-64 y AArch64 en la entrada address, solo AArch64 en la entrada hwaddress), la grafía -fsanitizer-recover= y la lista de reproducibilidad del original, pendiente de cotejo editorial. El ejemplo de desactivación de ASLR se conserva como documentación, no como recomendación para un sistema activo. Pendientes cotejo HTML y revisión humana; no se han ejecutado ensayos.
 
-**Punto de continuación:** bloque `0071-03-13-invoke.texi`, líneas 17724–17936, entrada `-fcf-protection`.
+Los adjuntos 0071–0073 coinciden exactamente con la rama de exportación, comprobados mediante git hash-object. Se conserva la redacción del original sobre i686/CET, las garantías de -finstrument-functions-once y la referencia a sym en la exclusión por archivo; pendientes de cotejo editorial. El texto de -fhardened describe el conjunto de esta versión del manual, no una política universal para Kbuild. La sección queda completa según la cola.
 
-[Anterior: 3.12](03-12-optimizacion.md) · [Índice](README.md)
+**Punto de continuación:** bloque `0074-03-14-invoke.texi`, líneas 18276–18296, nodo `Preprocessor Options` (3.14).
+
+[Anterior: 3.12](03-12-optimizacion.md) · [Índice](README.md) · 3.14 pendiente.
