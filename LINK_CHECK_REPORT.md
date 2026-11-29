@@ -2,7 +2,11 @@
 
 > [🏠 Inicio](README.md)
 
-## Revisión PR #47
+## Actualización — 29 de noviembre de 2026
+
+Se inspeccionaron 48 archivos Markdown (portadas principales, manual GCC y notas, manifiesto, arquitectura e identidad), con 656 enlaces relativos a archivos o directorios comprobados contra el árbol completo de master en el corte f3db467. No se detectaron destinos inexistentes en la muestra; no se verificaron todas las anclas, URLs externas ni el conjunto de 206 archivos Markdown. Se actualizaron puntos de continuación históricos de las secciones 3.4–3.8 y 3.14, así como las portadas y el árbol. Véase [auditoría de publicación y ramas](docs/gestion-ramas.md). La comprobación no valida fidelidad de traducción ni implementación.
+
+## Revisión histórica PR #47
 
 Se revisó el PR de refundición documental `docs/nav-final-candidate` contra `master`.
 
