@@ -42,7 +42,11 @@
 | 0034 | invoke.texi, 9752–10002, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.9](03-09-advertencias.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 | 0035 | cppwarnopts.texi, 1–87, blob 354336c5b9091ec7ddc45ac928b7ad3b0070e3bc | [3.9](03-09-advertencias.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes; inclusión de cppwarnopts.texi en 0034 |
 | 0036 | invoke.texi, 10003–10229, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.9](03-09-advertencias.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0037 | invoke.texi, 10230–10506, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.9](03-09-advertencias.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0038 | invoke.texi, 10507–10763, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.9](03-09-advertencias.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0039 | invoke.texi, 10764–10996, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.9](03-09-advertencias.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0040 | invoke.texi, 10997–11246, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.9](03-09-advertencias.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 
-**Próximo:** [0037-03-09-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-09/0037-03-09-invoke.texi), líneas 10230–10506, desde la entrada `-Wno-complain-wrong-lang`. La sección 3.9 permanece abierta. Los dieciséis archivos aportados (0021–0036) coinciden por SHA de blob con los de la rama de exportación. La inclusión de cppwarnopts.texi no interrumpe la continuidad de invoke.texi.
+**Próximo:** [0041-03-09-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-09/0041-03-09-invoke.texi), líneas 11247–11486, desde la entrada `-Wno-interference-size`, que completa la entrada positiva al cierre de 0040. La sección 3.9 permanece abierta. Los veinte archivos aportados (0021–0040) coinciden por SHA de blob con los de la rama de exportación. La inclusión de cppwarnopts.texi no interrumpe la continuidad de invoke.texi.
 
 No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La traducción se basa en el fragmento aportado por el usuario; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
