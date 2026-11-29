@@ -400,6 +400,6 @@ Estas opciones se transmiten al enlazador sin que GCC las interprete. Consulte l
 
 **Nota editorial:** los tres adjuntos coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. Se conserva la nota al pie de -shared como nota del original, las variantes de opción y las marcas de índice. Los ejemplos de órdenes se mantienen en línea, conforme a la fuente. Las afirmaciones de la fuente sobre rendimiento, soporte y bibliotecas se conservan con sus condiciones; no constituyen ensayos propios. Pendientes revisión humana y cotejo HTML.
 
-**Punto de continuación:** bloque `0082-03-17-invoke.texi`, líneas 18832–18842, nodo `Directory Options` (3.17), con inclusión de cppdiropts.texi.
+**Continuación:** [3.17 — Opciones de búsqueda de directorios](03-17-directorios.md), bloques 0082–0084.
 
-[Anterior: 3.15](03-15-ensamblador.md) · [Índice](README.md) · 3.17 pendiente.
+[Anterior: 3.15](03-15-ensamblador.md) · [Índice](README.md) · [Siguiente: 3.17](03-17-directorios.md).
