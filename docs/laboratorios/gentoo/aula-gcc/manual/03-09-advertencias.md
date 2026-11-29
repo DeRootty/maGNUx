@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0021–0028; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 6566–8556](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L8556) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción parcial, bloques 0021–0029; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 6566–8795](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L8795) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- @node Warning Options
@@ -1549,10 +1549,154 @@ struct A {
 <!-- @opindex Winvalid-memory-model
 @opindex Wno-invalid-memory-model -->
 
+<!-- Marcas de índice del bloque 0029
+@opindex Wmaybe-uninitialized
+@opindex Wno-maybe-uninitialized
+@cindex @code{longjmp} warnings
+@opindex Wunknown-pragmas
+@opindex Wno-unknown-pragmas
+@cindex warning for unknown pragmas
+@cindex unknown pragmas, warning
+@cindex pragmas, warning of unknown
+@opindex Wno-pragmas
+@opindex Wpragmas
+@opindex Wno-pragma-once-outside-header
+@opindex Wpragma-once-outside-header
+@opindex Wno-prio-ctor-dtor
+@opindex Wprio-ctor-dtor
+@opindex Wstrict-aliasing
+@opindex Wno-strict-aliasing
+@opindex Wstrict-overflow
+@opindex Wno-strict-overflow
+@opindex Wstring-compare
+@opindex Wno-string-compare
+@opindex Wstringop-overflow
+@opindex Wno-stringop-overflow
+-->
+
+### -Wno-invalid-memory-model
+
+Esta opción controla las advertencias sobre invocaciones de las [funciones incorporadas __atomic](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/_005f_005fatomic-Builtins.html), las [funciones incorporadas __sync](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/_005f_005fsync-Builtins.html) y las funciones atómicas genéricas de C11 con un argumento de consistencia de memoria que es inválido para la operación o está fuera del intervalo de valores de la enumeración `memory_order`. Por ejemplo, dado que las funciones incorporadas `__atomic_store` y `__atomic_store_n` solo están definidas para los órdenes de memoria relajado, de liberación y secuencialmente consistente, se diagnostica el código siguiente:
+
+~~~c
+void store (int *i)
+{
+  __atomic_store_n (i, 0, memory_order_consume);
+}
+~~~
+
+`-Winvalid-memory-model` está habilitada de manera predeterminada.
+
+### -Wmaybe-uninitialized
+
+Para un objeto con duración de almacenamiento automática o asignada, si existe una ruta desde la entrada de la función hasta un uso del objeto en la que este está inicializado, pero existen otras rutas en las que no está inicializado, el compilador emite una advertencia si no puede demostrar que las rutas sin inicialización no se ejecutan en tiempo de ejecución.
+
+Además, esta advertencia también diagnostica el paso de un puntero (o, en C++, una referencia) a un objeto no inicializado como argumento de función calificado con `const`. (Se emite `-Wuninitialized` para las funciones incorporadas de las que se sabe que leen el objeto). Anotar la función con el atributo `access (none)` indica que el argumento no se utiliza para acceder al objeto y evita la advertencia (véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html)).
+
+Estas advertencias solo son posibles en compilaciones con optimización, porque de lo contrario GCC no realiza un seguimiento del estado de las variables. Por otra parte, se sabe que `-Wmaybe-uninitialized` no advierte en muchas situaciones (falsos negativos), debido a optimizaciones que aprovechan el carácter indefinido de los usos sin inicializar, como la propagación de constantes.
+
+Estas advertencias se hacen opcionales porque GCC puede no ser capaz de determinar cuándo el código es correcto a pesar de que parezca contener un error. He aquí un ejemplo de cómo puede ocurrir esto:
+
+~~~c
+{
+  int x;
+  switch (y)
+    {
+    case 1: x = 1;
+      break;
+    case 2: x = 4;
+      break;
+    case 3: x = 5;
+    }
+  foo (x);
+}
+~~~
+
+Si el valor de `y` es siempre 1, 2 o 3, entonces `x` siempre está inicializada, pero GCC no lo sabe. Para suprimir la advertencia, debe proporcionar un caso predeterminado con assert(0) o código similar.
+
+Esta opción también advierte cuando una variable automática no volátil podría cambiar debido a una llamada a `longjmp`. El compilador solo ve las llamadas a `setjmp`. No puede saber dónde se llamará a `longjmp`; de hecho, un manejador de señales podría llamarla en cualquier punto del código. En consecuencia, puede recibir una advertencia incluso cuando en realidad no hay ningún problema, porque `longjmp` no puede llamarse en el lugar que lo causaría.
+
+Algunas advertencias espurias pueden evitarse si declara como `noreturn` todas las funciones que utiliza y que nunca retornan. Véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html).
+
+Esta advertencia está habilitada por `-Wall` o `-Wextra`.
+
+### -Wunknown-pragmas
+
+Advierte cuando se encuentra una directiva `#pragma` que GCC no comprende. Si se utiliza esta opción de línea de órdenes, se emiten advertencias incluso para pragmas desconocidos en los archivos de cabecera del sistema. Esto no ocurre si las advertencias solo están habilitadas por la opción de línea de órdenes `-Wall`.
+
+### -Wno-pragmas
+
+No advierte sobre usos incorrectos de pragmas, como parámetros incorrectos, sintaxis inválida o conflictos entre pragmas. Véase también `-Wunknown-pragmas`.
+
+### -Wno-pragma-once-outside-header
+
+No advierte cuando `#pragma once` se utiliza en un archivo que no es de cabecera, como un archivo principal.
+
+### -Wno-prio-ctor-dtor
+
+No advierte si se utiliza una prioridad de 0 a 100 para un constructor o destructor. El uso de atributos de constructor y destructor permite asignar una prioridad al constructor/destructor para controlar su orden de ejecución antes de llamar a `main` o después de que esta retorne. Los valores de prioridad deben ser mayores que 100, ya que el compilador reserva los valores entre 0 y 100 para la implementación.
+
+### -Wstrict-aliasing
+
+Esta opción solo está activa cuando `-fstrict-aliasing` está activa. Advierte sobre código que podría infringir las reglas de aliasing estricto que utiliza el compilador para la optimización. La advertencia no detecta todos los casos, pero intenta detectar los problemas más comunes. Está incluida en `-Wall`. Equivale a `-Wstrict-aliasing=3`.
+
+### -Wstrict-aliasing=n
+
+Esta opción solo está activa cuando `-fstrict-aliasing` está activa. Advierte sobre código que podría infringir las reglas de aliasing estricto que utiliza el compilador para la optimización. Los niveles superiores corresponden a una mayor precisión (menos falsos positivos). Los niveles superiores también corresponden a un mayor esfuerzo, de modo semejante a `-O`. `-Wstrict-aliasing` equivale a `-Wstrict-aliasing=3`.
+
+Nivel 1: el más agresivo, rápido y menos preciso. Puede resultar útil cuando los niveles superiores no advierten, pero `-fstrict-aliasing` sigue haciendo que el código falle, ya que presenta muy pocos falsos negativos. Sin embargo, presenta muchos falsos positivos. Advierte de todas las conversiones de punteros entre tipos posiblemente incompatibles, incluso si nunca se desreferencian. Solo se ejecuta en el frontal.
+
+Nivel 2: agresivo, rápido, no demasiado preciso. Puede seguir presentando muchos falsos positivos (aunque no tantos como el nivel 1), y pocos falsos negativos (pero posiblemente más que el nivel 1). A diferencia del nivel 1, solo advierte cuando se toma una dirección. Advierte sobre tipos incompletos. Solo se ejecuta en el frontal.
+
+Nivel 3 (predeterminado para `-Wstrict-aliasing`): debería presentar muy pocos falsos positivos y pocos falsos negativos. Es ligeramente más lento que los niveles 1 o 2 cuando está habilitada la optimización. En el frontal trata el patrón común de reinterpretación de tipo y desreferenciación: `*(int*)&some_float`. Si está habilitada la optimización, también se ejecuta en el backend, donde trata casos de varias sentencias utilizando información sensible al flujo sobre los objetos a los que apuntan los punteros. Solo advierte cuando el puntero convertido se desreferencia. No advierte sobre tipos incompletos.
+
+### -Wstrict-overflow / -Wstrict-overflow=n
+
+Esta opción solo está activa cuando el desbordamiento de enteros con signo es indefinido. Advierte sobre casos en los que el compilador optimiza basándose en la suposición de que no se produce desbordamiento con signo. Téngase en cuenta que no advierte sobre todos los casos en los que el código podría desbordarse: solo advierte cuando el compilador realiza alguna optimización. Por tanto, esta advertencia depende del nivel de optimización.
+
+Una optimización que supone que no se produce desbordamiento con signo es perfectamente segura si los valores de las variables implicadas son tales que, de hecho, nunca se produce un desbordamiento. Por ello, esta advertencia puede dar fácilmente un falso positivo: una advertencia sobre código que en realidad no constituye un problema. Para ayudar a centrarse en las cuestiones importantes, se definen varios niveles de advertencia. No se emiten advertencias por el uso de desbordamiento con signo indefinido al estimar cuántas iteraciones requiere un bucle, en particular al determinar si el bucle se ejecutará siquiera.
+
+#### -Wstrict-overflow=1
+
+Advierte sobre casos que son a la vez cuestionables y fáciles de evitar. Por ejemplo, el compilador simplifica `x + 1 > x` a `1`. Este nivel de `-Wstrict-overflow` está habilitado por `-Wall`; los niveles superiores no lo están y deben solicitarse explícitamente.
+
+#### -Wstrict-overflow=2
+
+También advierte sobre otros casos en los que una comparación se simplifica a una constante. Por ejemplo: `abs (x) >= 0`. Esto solo puede simplificarse cuando el desbordamiento de enteros con signo es indefinido, porque `abs (INT_MIN)` se desborda a `INT_MIN`, que es menor que cero. `-Wstrict-overflow` (sin nivel) equivale a `-Wstrict-overflow=2`.
+
+#### -Wstrict-overflow=3
+
+También advierte sobre otros casos en los que se simplifica una comparación. Por ejemplo: `x + 1 > 1` se simplifica a `x > 0`.
+
+#### -Wstrict-overflow=4
+
+También advierte sobre otras simplificaciones no cubiertas por los casos anteriores. Por ejemplo: `(x * 10) / 5` se simplifica a `x * 2`.
+
+#### -Wstrict-overflow=5
+
+También advierte sobre casos en los que el compilador reduce la magnitud de una constante implicada en una comparación. Por ejemplo: `x + 2 > y` se simplifica a `x + 1 >= y`. Esto solo se informa en el nivel de advertencia más alto porque dicha simplificación se aplica a muchas comparaciones, por lo que este nivel produce un número muy elevado de falsos positivos.
+
+### -Wstring-compare
+
+Advierte sobre llamadas a `strcmp` y `strncmp` cuyo resultado se determina que es cero o distinto de cero en pruebas de dicha igualdad, debido a que la longitud de un argumento es mayor que el tamaño del array en el que se almacena el otro argumento (o el límite en el caso de `strncmp`). Estas llamadas podrían ser errores. Por ejemplo, se diagnostica la llamada a `strcmp` que aparece a continuación porque su resultado es necesariamente distinto de cero, independientemente del contenido del array `a`.
+
+~~~c
+extern char a[4];
+void f (char *d)
+{
+  strcpy (d, "string");
+  ...
+  if (0 == strcmp (a, d))   // cannot be true
+    puts ("a and d are the same");
+}
+~~~
+
+`-Wstring-compare` está habilitada por `-Wextra`.
+
 ---
 
 **Nota editorial (fuera de la traducción):** los bloques 0021–0028 cubren las líneas 6566–8556 de forma consecutiva. Los archivos 0025–0028 coinciden por SHA de blob con la rama de exportación. Se ha conservado la autorreferencia del texto de -Wuse-after-free=2 («As at level 2»), así como la notación @= con su variable de operador y el identificador parm en la explicación de -Wunused-but-set-variable=3. La referencia temporal al estándar C++17 en -Wsequence-point sigue la redacción del original. Se conservan las grafías `-Wc++17compat` y `-Wc++20compat`, las entradas repetidas de `-Wincompatible-pointer-types` y los ejemplos tal como aparecen en la fuente aportada, incluido `void n (S<N>) {2}` y los tamaños de búfer de 13 y 23 bytes. Los comentarios de código se conservan en inglés; las marcas Texinfo de índice quedan en comentarios Markdown, y las tablas anidadas se representan mediante encabezados de nivel inferior. No se han ejecutado ejemplos ni reconstruido índices generales. Pendientes revisión humana y cotejo completo con el HTML oficial.
 
-**Punto de continuación:** bloque `0029-03-09-invoke.texi`, líneas 8557–8795; entrada `-Wno-invalid-memory-model`.
+**Punto de continuación:** bloque `0030-03-09-invoke.texi`, entrada `-Wstringop-overflow` (la forma negativa figura al final de 0029 y se agrupa con la positiva en 0030).
 
 [Anterior: 3.8](03-08-formato-diagnosticos.md) · [Índice](README.md) · 3.10 pendiente.
