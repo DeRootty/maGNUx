@@ -399,6 +399,6 @@ Establece el orden predeterminado de almacenamiento de los escalares en estructu
 
 **Nota editorial (fuera de la traducción):** en la entrada `gnu2y` se conserva la referencia a `gnu2x` del original, sin corregirla silenciosamente. Las marcas de índice originales se conservan como comentarios Markdown para la futura reconstrucción del apéndice. En el bloque 0003 se conserva la grafía `-fstrict_flex_arrays` de la referencia cruzada del original, aunque las entradas de la opción usan guiones (`-fstrict-flex-arrays`). No se ha corregido silenciosamente esta discrepancia. La tabla exterior de opciones queda cerrada.
 
-**Punto de continuación:** sección 3.5, bloque `0004-03-05-invoke.texi`, líneas 2990–3219, comenzando por `@node C++ Dialect Options`.
+**Continuación:** [3.5 — Dialecto C++](03-05-dialecto-cpp.md), bloques 0004–0013. Véase el [registro de entregas](registro-bloques.md) para el punto actual de la cola.
 
 [Anterior: 3.3](03-03-compilar-cpp.md) · [Índice](README.md) · [Siguiente: 3.5](03-05-dialecto-cpp.md)
