@@ -76,6 +76,10 @@ La [séptima dimensión](manifesto/horizonte-arquetipado.md) continúa en el [ar
 
 ---
 
+## Estado del trabajo publicado
+
+[Manual GCC 16.1.0: índice y estado](laboratorios/gentoo/aula-gcc/manual/README.md) · [Registro de entregas y continuación](laboratorios/gentoo/aula-gcc/manual/registro-bloques.md) · [Cuaderno GCC](notas/gcc/README.md) · [Gentoo](notas/gcc/gentoo.md). [Auditoría de publicación y ramas](gestion-ramas.md) · [Árbol del repositorio](../TREE.md).
+
 ## Política de navegación
 
 Las [notas de investigación](notas/README.md) complementan el epílogo y los laboratorios. [GCC: notas comunes y por laboratorio](notas/gcc/README.md).
