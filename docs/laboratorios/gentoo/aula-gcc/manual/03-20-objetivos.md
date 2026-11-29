@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0095–0104; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [invoke.texi, líneas 21145–23880](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L23880), blob `9207a021e64224b74d5019719c3d7e39a2663807`. GCC 16.1.0.
+**Estado:** traducción parcial, bloques 0095–0108; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [invoke.texi, líneas 21145–24150](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L24150), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`. GCC 16.1.0.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0095, invoke.texi 21145–21414 -->
@@ -2889,10 +2889,407 @@ Al realizar un rastreo de pila, el código puede examinar el valor de `pc` almac
 
 <!-- @opindex mthumb -->
 
+
+<!-- Bloque 0105, invoke.texi 23881–24074 -->
+
+### -mthumb
+
+### -marm
+
+Selecciona entre generar código que se ejecuta en estado ARM o Thumb. El valor predeterminado de la mayoría de configuraciones es ARM, pero puede modificarse configurando GCC con `--with-mode=`state.
+
+También puede anularse el modo ARM o Thumb por función mediante los atributos `target("thumb")` y `target("arm")` (véase ARM Attributes) o pragmas (véase Function Specific Option Pragmas).
+
+<!-- @opindex mtpcs-frame -->
+
+<!-- @opindex mno-tpcs-frame -->
+
+### -mtpcs-frame
+
+Genera un marco de pila conforme al Thumb Procedure Call Standard para todas las funciones no hoja. (Una función hoja no llama a otras funciones). El valor predeterminado es `-mno-tpcs-frame`.
+
+<!-- @opindex mtpcs-leaf-frame -->
+
+<!-- @opindex mno-tpcs-leaf-frame -->
+
+### -mtpcs-leaf-frame
+
+Genera un marco de pila conforme al Thumb Procedure Call Standard para todas las funciones hoja. (Una función hoja no llama a otras funciones). El valor predeterminado es `-mno-apcs-leaf-frame`.
+
+<!-- @opindex mcallee-super-interworking -->
+
+<!-- @opindex mno-callee-super-interworking -->
+
+### -mcallee-super-interworking
+
+Proporciona a todas las funciones visibles externamente del archivo compilado una cabecera de instrucciones ARM que cambia al modo Thumb antes de ejecutar el resto de la función. Permite llamarlas desde código que no admite interworking. Esta opción no es válida en configuraciones AAPCS porque interworking se habilita de manera predeterminada.
+
+<!-- @opindex mcaller-super-interworking -->
+
+<!-- @opindex mno-caller-super-interworking -->
+
+### -mcaller-super-interworking
+
+Permite que las llamadas a través de punteros a funciones (incluidas las funciones virtuales) se ejecuten correctamente independientemente de que el código objetivo se haya compilado para interworking. Si se habilita, hay una pequeña sobrecarga al ejecutar una llamada mediante puntero a función. Esta opción no es válida en configuraciones AAPCS porque interworking se habilita de manera predeterminada.
+
+<!-- @opindex mtp -->
+
+### -mtp=name
+
+Especifica el modelo de acceso al puntero de almacenamiento local al hilo. El modelo `soft` genera llamadas a `__aeabi_read_tp`. Otros modelos admitidos son `tpidrurw`, `tpidruro` y `tpidrprw`, que obtienen el puntero directamente del registro del sistema correspondiente (admitidos desde arm6k). Se accede a estos registros mediante la interfaz del coprocesador CP15 y se admite `cp15` como alias de conveniencia de `tpidruro`. `auto` utiliza el mejor método disponible para el procesador seleccionado. El valor predeterminado es `auto`.
+
+<!-- @opindex mtls-dialect -->
+
+### -mtls-dialect=dialect
+
+Especifica el dialecto para acceder al almacenamiento local al hilo. Se admiten dos: `gnu` y `gnu2`. El primero selecciona el esquema GNU original para los modelos TLS dinámicos locales y globales. El segundo selecciona el esquema de descriptores GNU, que proporciona mejor rendimiento para bibliotecas compartidas. Es compatible con el esquema original, pero requiere nuevo soporte de ensamblador, enlazador y bibliotecas. Los modelos TLS initial exec y local exec no se ven afectados y utilizan siempre el esquema original.
+
+<!-- @opindex mword-relocations -->
+
+<!-- @opindex mno-word-relocations -->
+
+### -mword-relocations
+
+Genera únicamente reubicaciones absolutas sobre valores del tamaño de una palabra (es decir, R_ARM_ABS32). Está habilitada de manera predeterminada en objetivos (uClinux, SymbianOS) cuyo cargador de ejecución impone esta restricción, y cuando se especifica `-fpic` o `-fPIC`. Entra en conflicto con `-mslow-flash-data`.
+
+<!-- @opindex mfix-cortex-m3-ldrd -->
+
+<!-- @opindex mno-fix-cortex-m3-ldrd -->
+
+### -mfix-cortex-m3-ldrd
+
+Algunos núcleos Cortex-M3 pueden provocar corrupción de datos al utilizar instrucciones `ldrd` con registros de destino y base solapados. Esta opción evita generarlas. Se habilita por defecto al especificar `-mcpu=cortex-m3`.
+
+<!-- @opindex mfix-cortex-a57-aes-1742098 -->
+
+<!-- @opindex mno-fix-cortex-a57-aes-1742098 -->
+
+<!-- @opindex mfix-cortex-a72-aes-1655431 -->
+
+<!-- @opindex mno-fix-cortex-a72-aes-1655431 -->
+
+### -mfix-cortex-a57-aes-1742098
+
+### -mno-fix-cortex-a57-aes-1742098
+
+### -mfix-cortex-a72-aes-1655431
+
+### -mno-fix-cortex-a72-aes-1655431
+
+Habilita (deshabilita) la mitigación de una errata de Cortex-A57 y Cortex-A72 que afecta a las instrucciones criptográficas AES. Se habilita de manera predeterminada cuando se especifica `-mcpu=cortex-a57` o `-mcpu=cortex-a72`.
+
+<!-- @opindex munaligned-access -->
+
+<!-- @opindex mno-unaligned-access -->
+
+### -munaligned-access
+
+### -mno-unaligned-access
+
+Habilita (o deshabilita) la lectura y escritura de valores de 16 y 32 bits desde direcciones no alineadas a 16 o 32 bits. De manera predeterminada, el acceso no alineado se deshabilita para todas las arquitecturas anteriores a ARMv6, todas las ARMv6-M y ARMv8-M Baseline, y se habilita para todas las demás. Si no está habilitado, se accede a las palabras de estructuras de datos empaquetadas byte a byte.
+
+El atributo ARM `Tag_CPU_unaligned_access` se establece en verdadero o falso en el archivo objeto generado según esta opción. Si se habilita el acceso no alineado, también se define el símbolo de preprocesador `__ARM_FEATURE_UNALIGNED`.
+
+<!-- @opindex mslow-flash-data -->
+
+<!-- @opindex mno-slow-flash-data -->
+
+### -mslow-flash-data
+
+Presupone que cargar datos de la memoria flash es más lento que obtener instrucciones. Por tanto, minimiza la carga de literales para mejorar el rendimiento. Solo se admite al compilar para ARMv7 M-profile y está desactivada de manera predeterminada. Entra en conflicto con `-mword-relocations`.
+
+<!-- @opindex masm-syntax-unified -->
+
+<!-- @opindex mno-asm-syntax-unified -->
+
+### -masm-syntax-unified
+
+Presupone que el ensamblador en línea utiliza sintaxis unificada. Actualmente está desactivada por defecto, lo que implica sintaxis dividida. No afecta a Thumb2, aunque esto podría cambiar en futuras versiones de GCC. La sintaxis dividida debe considerarse obsoleta.
+
+<!-- @opindex mrestrict-it -->
+
+<!-- @opindex mno-restrict-it -->
+
+### -mrestrict-it
+
+Restringe la generación de bloques IT para ajustarse a las reglas de ARMv8-A. Solo pueden contener una instrucción de 16 bits de un conjunto seleccionado. Está habilitada por defecto en modo Thumb de ARMv8-A.
+
+<!-- @opindex mpure-code -->
+
+<!-- @opindex mno-pure-code -->
+
+### -mpure-code
+
+No permite colocar datos constantes en secciones de código. Además, al compilar para formato objeto ELF, asigna a todas las secciones de texto el atributo específico del procesador `SHF_ARM_PURECODE`. Solo está disponible al generar código no PIC para objetivos M-profile.
+
+<!-- @opindex mcmse -->
+
+### -mcmse
+
+Genera código seguro conforme a «ARMv8-M Security Extensions: Requirements on Development Tools Engineering Specification», disponible en https://developer.arm.com/documentation/ecm0359818/latest/.
+
+<!-- @opindex mfix-cmse-cve-2021-35465 -->
+
+<!-- @opindex mno-fix-cmse-cve-2021-35465 -->
+
+### -mfix-cmse-cve-2021-35465
+
+Mitiga un posible problema de seguridad de la instrucción `VLLDM` en algunos dispositivos M-profile al utilizar CMSE (CVE-2021-365465). Se habilita por defecto al utilizar `-mcpu=` con `cortex-m33`, `cortex-m35p`, `cortex-m52`, `cortex-m55`, `cortex-m85` o `star-mc1`. `-mno-fix-cmse-cve-2021-35465` permite deshabilitar la mitigación.
+
+<!-- @opindex mstack-protector-guard -->
+
+<!-- @opindex mstack-protector-guard-offset -->
+
+### -mstack-protector-guard=guard
+
+### -mstack-protector-guard-offset=offset
+
+Genera código de protección de pila utilizando un canario en guard. Las ubicaciones admitidas son `global` para un canario global o `tls` para un canario accesible mediante el registro TLS. `-mstack-protector-guard-offset=` se utiliza con `-fstack-protector-guard=tls` y no está destinada a código de espacio de usuario.
+
+<!-- @opindex mfdpic -->
+
+<!-- @opindex mno-fdpic -->
+
+### -mfdpic
+
+### -mno-fdpic
+
+Selecciona la ABI FDPIC, que utiliza descriptores de función de 64 bits para representar punteros a funciones. Cuando el compilador se configura para objetivos `arm-*-uclinuxfdpiceabi`, se habilita por defecto e implica `-fPIE` si no se proporciona ninguna opción relativa a PIC/PIE. En otros objetivos solo habilita las características de generación de código específicas de FDPIC, y el usuario debe proporcionar explícitamente las opciones PIC/PIE necesarias.
+
+Obsérvese que no se admite el enlace estático porque seguiría interviniendo el enlazador dinámico cuando el programa se autorreubica. Si se acepta ese comportamiento, utilice -static y -Wl,-dynamic-linker.
+
+La opción opuesta `-mno-fdpic` resulta útil (y necesaria) para construir el kernel Linux utilizando la misma cadena de herramientas (`arm-*-uclinuxfdpiceabi`) que la empleada para construir programas de espacio de usuario.
+
+<!-- @opindex mbranch-protection -->
+
+<!-- Bloque 0106, invoke.texi 24075–24150 -->
+
+### -mbranch-protection=features
+
+Habilita las características de protección de saltos (solo armv8.1-m.main).
+
+features puede tener una de las formas siguientes:
+
+`none` genera código sin protección de saltos ni firma de direcciones de retorno.
+
+`standard` genera código con todas las características de protección de saltos habilitadas en su nivel estándar.
+
+`pac-ret` genera código con firma de direcciones de retorno en su nivel estándar: firma todas las funciones que guardan la dirección de retorno en memoria.
+
+`pac-ret+leaf` extiende la firma `pac-ret` a las funciones hoja incluso si no escriben la dirección de retorno en memoria.
+
+`bti` añade instrucciones de punto de aterrizaje en los destinos permitidos de instrucciones de salto indirecto.
+
+Si no se habilita el soporte para la extensión de arquitectura `+pacbti` (por ejemplo, mediante `-march=`), todas las operaciones de protección de saltos y firma de direcciones de retorno se limitan a instrucciones definidas en el espacio de NOP arquitectónicos. El código generado sigue siendo retrocompatible con versiones anteriores de la arquitectura, pero la seguridad adicional puede habilitarse durante la ejecución en procesadores que admitan `PACBTI`.
+
+La aplicación de restricciones de destinos de salto mediante BTI solo puede habilitarse en ejecución si todo el código de la aplicación se compiló al menos con `-mbranch-protection=bti`.
+
+Cualquier valor distinto de `none` solo se admite en armv8-m.main o posteriores.
+
+El valor predeterminado genera código sin protección de saltos ni firma de direcciones de retorno.
+
+<!-- @opindex mvectorize-with-neon-quad -->
+
+<!-- @opindex mvectorize-with-neon-double -->
+
+### -mvectorize-with-neon-quad
+
+### -mvectorize-with-neon-double
+
+Controla si la vectorización utiliza registros NEON de cuádruple o doble palabra. El valor predeterminado es `-mvectorize-with-neon-quad`.
+
+<!-- @end table -->
+
+<!-- @node AVR Options -->
+
+## AVR — Opciones
+
+<!-- @cindex AVR Options -->
+
+Estas opciones se definen para implementaciones AVR:
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex mmcu -->
+
+### -mmcu=mcu
+
+Especifica la arquitectura del conjunto de instrucciones (ISA) o el tipo de dispositivo AVR. El valor predeterminado es `avr2`.
+
+Se admiten los dispositivos e ISA AVR siguientes. **Nota:** el soporte completo de un dispositivo consta del código de arranque `crtmcu.o`, una cabecera de dispositivo `avr/io*.h`, una biblioteca de dispositivo `libmcu.a` y un archivo [device-specs](https://gcc.gnu.org/wiki/avr-gcc#spec-files) `specs-mcu`. Solo este último lo proporciona el compilador para los mcu admitidos que se enumeran a continuación. El resto lo proporciona [AVR-LibC](https://github.com/avrdudes/avr-libc/) o los archivos [atpack](https://gcc.gnu.org/wiki/avr-gcc#atpack) del fabricante del hardware.
+
+<!-- @c Auto-generated.  Re-build when new devices are added to avr-mcus.def -->
+
+<!-- @c by running "make avr-mcus" in $builddir/gcc. -->
+
+<!-- @include avr-mmcu.texi -->
+
+<!-- Bloque 0107, avr-mmcu.texi 1–78 -->
+
+<!-- @c Copyright (C) 2012-2026 Free Software Foundation, Inc. -->
+
+<!-- @c This is part of the GCC manual. -->
+
+<!-- @c For copying conditions, see the file gcc/doc/include/fdl.texi. -->
+
+<!-- @c This file is generated automatically using -->
+
+<!-- @c gcc/config/avr/gen-avr-mmcu-texi.cc from: -->
+
+<!-- @c	 gcc/config/avr/avr-arch.h -->
+
+<!-- @c	 gcc/config/avr/avr-devices.cc -->
+
+<!-- @c	 gcc/config/avr/avr-mcus.def -->
+
+<!-- @c Please do not edit manually. -->
+
+<!-- @table @code -->
+
+<!-- @anchor{avr2} -->
+
+#### avr2
+
+Dispositivos «Classic» con hasta 8 KiB de memoria de programa.
+
+**mcu =** `attiny22`, `attiny26`, `at90s2313`, `at90s2323`, `at90s2333`, `at90s2343`, `at90s4414`, `at90s4433`, `at90s4434`, `at90c8534`, `at90s8515`, `at90s8535`.
+
+<!-- @anchor{avr25} -->
+
+#### avr25
+
+Dispositivos «Classic» con hasta 8 KiB de memoria de programa y la instrucción `MOVW`.
+
+**mcu =** `attiny13`, `attiny13a`, `attiny24`, `attiny24a`, `attiny25`, `attiny261`, `attiny261a`, `attiny2313`, `attiny2313a`, `attiny43u`, `attiny44`, `attiny44a`, `attiny45`, `attiny48`, `attiny441`, `attiny461`, `attiny461a`, `attiny4313`, `attiny84`, `attiny84a`, `attiny85`, `attiny87`, `attiny88`, `attiny828`, `attiny841`, `attiny861`, `attiny861a`, `ata5272`, `ata6616c`, `at86rf401`.
+
+<!-- @anchor{avr3} -->
+
+#### avr3
+
+Dispositivos «Classic» con entre 16 y 64 KiB de memoria de programa.
+
+**mcu =** `at76c711`, `at43usb355`.
+
+<!-- @anchor{avr31} -->
+
+#### avr31
+
+Dispositivos «Classic» con 128 KiB de memoria de programa.
+
+**mcu =** `atmega103`, `at43usb320`.
+
+<!-- @anchor{avr35} -->
+
+#### avr35
+
+Dispositivos «Classic» con entre 16 y 64 KiB de memoria de programa y la instrucción `MOVW`.
+
+**mcu =** `attiny167`, `attiny1634`, `atmega8u2`, `atmega16u2`, `atmega32u2`, `ata5505`, `ata6617c`, `ata664251`, `at90usb82`, `at90usb162`.
+
+<!-- @anchor{avr4} -->
+
+#### avr4
+
+Dispositivos «Enhanced» con hasta 8 KiB de memoria de programa.
+
+**mcu =** `atmega48`, `atmega48a`, `atmega48p`, `atmega48pa`, `atmega48pb`, `atmega8`, `atmega8a`, `atmega8hva`, `atmega88`, `atmega88a`, `atmega88p`, `atmega88pa`, `atmega88pb`, `atmega8515`, `atmega8535`, `ata5795`, `ata6285`, `ata6286`, `ata6289`, `ata6612c`, `at90pwm1`, `at90pwm2`, `at90pwm2b`, `at90pwm3`, `at90pwm3b`, `at90pwm81`.
+
+<!-- @anchor{avr5} -->
+
+#### avr5
+
+Dispositivos «Enhanced» con entre 16 y 64 KiB de memoria de programa.
+
+**mcu =** `atmega16`, `atmega16a`, `atmega16hva`, `atmega16hva2`, `atmega16hvb`, `atmega16hvbrevb`, `atmega16m1`, `atmega16u4`, `atmega161`, `atmega162`, `atmega163`, `atmega164a`, `atmega164p`, `atmega164pa`, `atmega165`, `atmega165a`, `atmega165p`, `atmega165pa`, `atmega168`, `atmega168a`, `atmega168p`, `atmega168pa`, `atmega168pb`, `atmega169`, `atmega169a`, `atmega169p`, `atmega169pa`, `atmega32`, `atmega32a`, `atmega32c1`, `atmega32hvb`, `atmega32hvbrevb`, `atmega32m1`, `atmega32u4`, `atmega32u6`, `atmega323`, `atmega324a`, `atmega324p`, `atmega324pa`, `atmega324pb`, `atmega325`, `atmega325a`, `atmega325p`, `atmega325pa`, `atmega328`, `atmega328p`, `atmega328pb`, `atmega329`, `atmega329a`, `atmega329p`, `atmega329pa`, `atmega3250`, `atmega3250a`, `atmega3250p`, `atmega3250pa`, `atmega3290`, `atmega3290a`, `atmega3290p`, `atmega3290pa`, `atmega406`, `atmega64`, `atmega64a`, `atmega64c1`, `atmega64hve`, `atmega64hve2`, `atmega64m1`, `atmega64rfr2`, `atmega640`, `atmega644`, `atmega644a`, `atmega644p`, `atmega644pa`, `atmega644rfr2`, `atmega645`, `atmega645a`, `atmega645p`, `atmega649`, `atmega649a`, `atmega649p`, `atmega6450`, `atmega6450a`, `atmega6450p`, `atmega6490`, `atmega6490a`, `atmega6490p`, `ata5790`, `ata5790n`, `ata5791`, `ata6613c`, `ata6614q`, `ata5782`, `ata5831`, `ata8210`, `ata8510`, `ata5787`, `ata5835`, `ata5700m322`, `ata5702m322`, `at90pwm161`, `at90pwm216`, `at90pwm316`, `at90can32`, `at90can64`, `at90scr100`, `at90usb646`, `at90usb647`, `at94k`, `m3000`.
+
+<!-- @anchor{avr51} -->
+
+#### avr51
+
+Dispositivos «Enhanced» con 128 KiB de memoria de programa.
+
+**mcu =** `atmega128`, `atmega128a`, `atmega128rfa1`, `atmega128rfr2`, `atmega1280`, `atmega1281`, `atmega1284`, `atmega1284p`, `atmega1284rfr2`, `at90can128`, `at90usb1286`, `at90usb1287`.
+
+<!-- @anchor{avr6} -->
+
+#### avr6
+
+Dispositivos «Enhanced» con PC de 3 bytes, es decir, con más de 128 KiB de memoria de programa.
+
+**mcu =** `atmega256rfr2`, `atmega2560`, `atmega2561`, `atmega2564rfr2`.
+
+<!-- @anchor{avrxmega2} -->
+
+#### avrxmega2
+
+Dispositivos «XMEGA» con más de 8 KiB y hasta 64 KiB de memoria de programa.
+
+**mcu =** `atxmega8e5`, `atxmega16a4`, `atxmega16a4u`, `atxmega16c4`, `atxmega16d4`, `atxmega16e5`, `atxmega32a4`, `atxmega32a4u`, `atxmega32c3`, `atxmega32c4`, `atxmega32d3`, `atxmega32d4`, `atxmega32e5`, `avr64da28`, `avr64da28s`, `avr64da32`, `avr64da32s`, `avr64da48`, `avr64da48s`, `avr64da64`, `avr64da64s`, `avr64db28`, `avr64db32`, `avr64db48`, `avr64db64`, `avr64dd14`, `avr64dd20`, `avr64dd28`, `avr64dd32`, `avr64du28`, `avr64du32`, `avr64ea28`, `avr64ea32`, `avr64ea48`, `avr64sd28`, `avr64sd32`, `avr64sd48`.
+
+<!-- @anchor{avrxmega3} -->
+
+#### avrxmega3
+
+Dispositivos «XMEGA» con hasta 64 KiB de memoria de programa y RAM combinadas, y memoria de programa visible en el espacio de direcciones RAM.
+
+**mcu =** `attiny202`, `attiny204`, `attiny212`, `attiny214`, `attiny402`, `attiny404`, `attiny406`, `attiny412`, `attiny414`, `attiny416`, `attiny416auto`, `attiny417`, `attiny424`, `attiny426`, `attiny427`, `attiny804`, `attiny806`, `attiny807`, `attiny814`, `attiny816`, `attiny817`, `attiny824`, `attiny826`, `attiny827`, `attiny1604`, `attiny1606`, `attiny1607`, `attiny1614`, `attiny1616`, `attiny1617`, `attiny1624`, `attiny1626`, `attiny1627`, `attiny3214`, `attiny3216`, `attiny3217`, `attiny3224`, `attiny3226`, `attiny3227`, `atmega808`, `atmega809`, `atmega1608`, `atmega1609`, `atmega3208`, `atmega3209`, `atmega4808`, `atmega4809`, `avr16dd14`, `avr16dd20`, `avr16dd28`, `avr16dd32`, `avr16du14`, `avr16du20`, `avr16du28`, `avr16du32`, `avr16ea28`, `avr16ea32`, `avr16ea48`, `avr16eb14`, `avr16eb20`, `avr16eb28`, `avr16eb32`, `avr16la14`, `avr16la20`, `avr16la28`, `avr16la32`, `avr32da28`, `avr32da28s`, `avr32da32`, `avr32da32s`, `avr32da48`, `avr32da48s`, `avr32db28`, `avr32db32`, `avr32db48`, `avr32dd14`, `avr32dd20`, `avr32dd28`, `avr32dd32`, `avr32du14`, `avr32du20`, `avr32du28`, `avr32du32`, `avr32ea28`, `avr32ea32`, `avr32ea48`, `avr32eb14`, `avr32eb20`, `avr32eb28`, `avr32eb32`, `avr32la14`, `avr32la20`, `avr32la28`, `avr32la32`, `avr32sd20`, `avr32sd28`, `avr32sd32`.
+
+<!-- @anchor{avrxmega4} -->
+
+#### avrxmega4
+
+Dispositivos «XMEGA» con más de 64 KiB y hasta 128 KiB de memoria de programa.
+
+**mcu =** `atxmega64a3`, `atxmega64a3u`, `atxmega64a4u`, `atxmega64b1`, `atxmega64b3`, `atxmega64c3`, `atxmega64d3`, `atxmega64d4`, `avr128da28`, `avr128da28s`, `avr128da32`, `avr128da32s`, `avr128da48`, `avr128da48s`, `avr128da64`, `avr128da64s`, `avr128db28`, `avr128db32`, `avr128db48`, `avr128db64`.
+
+<!-- @anchor{avrxmega5} -->
+
+#### avrxmega5
+
+Dispositivos «XMEGA» con más de 64 KiB y hasta 128 KiB de memoria de programa y más de 64 KiB de RAM.
+
+**mcu =** `atxmega64a1`, `atxmega64a1u`.
+
+<!-- @anchor{avrxmega6} -->
+
+#### avrxmega6
+
+Dispositivos «XMEGA» con más de 128 KiB de memoria de programa.
+
+**mcu =** `atxmega128a3`, `atxmega128a3u`, `atxmega128b1`, `atxmega128b3`, `atxmega128c3`, `atxmega128d3`, `atxmega128d4`, `atxmega192a3`, `atxmega192a3u`, `atxmega192c3`, `atxmega192d3`, `atxmega256a3`, `atxmega256a3b`, `atxmega256a3bu`, `atxmega256a3u`, `atxmega256c3`, `atxmega256d3`, `atxmega384c3`, `atxmega384d3`.
+
+<!-- @anchor{avrxmega7} -->
+
+#### avrxmega7
+
+Dispositivos «XMEGA» con más de 128 KiB de memoria de programa y más de 64 KiB de RAM.
+
+**mcu =** `atxmega128a1`, `atxmega128a1u`, `atxmega128a4u`.
+
+<!-- @anchor{avrtiny} -->
+
+#### avrtiny
+
+Dispositivos de núcleo Tiny «Reduced Tiny» con solo 16 registros de propósito general y entre 512 B y 4 KiB de memoria de programa.
+
+**mcu =** `attiny4`, `attiny5`, `attiny9`, `attiny10`, `attiny102`, `attiny104`, `attiny20`, `attiny40`.
+
+<!-- Bloque 0108, avr-mmcu.texi 79–83 -->
+
+<!-- @anchor{avr1} -->
+
+#### avr1
+
+Esta ISA está implementada por el núcleo AVR mínimo y solo se admite para ensamblador.
+
+**mcu =** `attiny11`, `attiny12`, `attiny15`, `attiny28`, `at90s1200`.
+
+<!-- @end table -->
+
 ---
 
 **Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los ocho adjuntos coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; quedan abiertas tres tablas de ARM al final. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
 
-**Punto de continuación:** bloque `0105-03-20-invoke.texi`, entrada -mthumb.
+**Punto de continuación:** bloque `0109-03-20-invoke.texi`, entrada -mabsdata.
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md)
