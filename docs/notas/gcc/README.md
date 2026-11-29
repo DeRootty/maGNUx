@@ -177,6 +177,20 @@ Fuente de esta entrega: [3.9 parcial, bloques 0033–0036](../../laboratorios/ge
 
 Fuente de esta entrega: [3.9 parcial, bloques 0037–0040](../../laboratorios/gentoo/aula-gcc/manual/03-09-advertencias.md), invoke.texi 10230–11246; cotejo HTML y revisión humana pendientes. No se declaran nuevos resultados experimentales.
 
+### GCC-N33 — Interferencia de caché, ajuste al silicio y estabilidad ABI (3.9, 0041)
+
+**D:** las constantes C++17 std::hardware_destructive_interference_size y std::hardware_constructive_interference_size sirven para organizar la disposición de clases. El ejemplo usa alignas para separar dos objetos atómicos y evitar compartición falsa. Sus valores en GCC dependen del ajuste -mtune (o -mcpu); el manual exige coherencia de ajuste en las unidades que dependan de su compatibilidad ABI y desaconseja usar estas constantes en interfaces con exigencia de ABI estable.
+**H:** relevancia teórica y práctica muy alta para el acoplamiento ROOT–COMM y la concurrencia de dominios. La separación lógica de objetos no implica separación de líneas de caché; dos objetos independientes pueden competir por recursos materiales de coherencia. La separación física de líneas tampoco constituye aislamiento, reserva de caché ni autoridad contractual. LinuxZ podría especializar internamente la disposición de datos según hardware, sin variar de manera incompatible interfaces compartidas entre unidades o comunidades. No deducir de un ejemplo C++ la política de compilación del kernel C.
+**P:** preparar un ensayo comparativo en userland con dos contadores atómicos de hilos distintos, disposición adyacente y separada, fijación de afinidad, registro de topología, tamaño de línea, opciones de GCC y cargas. Medir repeticiones, tiempo y contadores de rendimiento si están disponibles; comparar con el caso de control y declarar limitaciones. Examinar sizeof, alignof y offsetof bajo diferentes ajustes antes de inferir compatibilidad. Ningún ensayo ejecutado.
+
+### GCC-N34 — Capacidad solicitada, transformación efectiva y límites dinámicos (3.9, 0041–0042)
+
+**D:** -Wvector-operation-performance avisa de operaciones no implementadas mediante SIMD y distingue implementaciones por partes, en paralelo mediante escalares más anchos y como un escalar. -Wdisabled-optimization advierte de pasadas solicitadas que no se realizan. -Wvla-larger-than depende de límites y optimización; un VLA pequeño conocido puede transformarse en array ordinario. -Wvla-parameter detecta determinadas incoherencias entre declaraciones y accesos. -Wvolatile-register-var señala que volatile no inhibe todas las optimizaciones pertinentes. -Wstack-protector solo actúa cuando -fstack-protector está activa. -Wno-lto-type-mismatch controla diagnósticos interunidad con -flto; -Wno-designated-init suprime ciertos avisos sobre inicializadores posicionales.
+**H:** relevancia alta para LinuxZ, xGNUpeD.environment y Alfa. Distinguir capacidad física declarada, selección de compilación, transformación efectivamente realizada y prestación observada. Una instrucción SIMD o una advertencia no demuestra rendimiento, disponibilidad ni cumplimiento del contrato; volatile no equivale a sincronización. Una optimización no realizada puede constituir evidencia contextual, pero no acredita por sí sola insuficiencia del hardware. Diferenciar garantías de tipos y orden de campos de las autorizaciones semióticas.
+**P:** comparar código y ensamblador de unidades aisladas con flags de objetivo, VLA y diagnósticos de protección, y documentar las condiciones reales. Examinar LTO e inicializadores designados en pruebas independientes de interfaces. No modificar flags globales del kernel por deducción del manual.
+
+Fuente de esta entrega: [3.9, bloques 0041–0042](../../laboratorios/gentoo/aula-gcc/manual/03-09-advertencias.md), invoke.texi 11247–11528. Sección completa según la cola; cotejo HTML, revisión humana y experimentos pendientes.
+
 ## Prioridad de experimentación
 
 Primero reproducir las fases y argumentos de una unidad pequeña; después comprobar el efecto del dialecto/entorno, seguir una decisión Kconfig, seguir una decisión del gestor de construcción, y por último contrastar diagnósticos estructurados con evidencias independientes. El [cuaderno Gentoo](gentoo.md) concreta las preguntas en ensayos. Los otros cuadernos se desarrollarán con sus propias fuentes cuando llegue su turno.
@@ -189,4 +203,5 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 - 2026-11-29: incorporados bloques 0029–0032 de 3.9; notas GCC-N24–N26. Cola 0001–0032 de 383, siguiente 0033. No se han ejecutado ensayos.
 - Incorporados bloques 0033–0036 de 3.9; notas GCC-N27–N29. Cola 0001–0036 de 383, siguiente 0037. No se han ejecutado ensayos.
 - Incorporados bloques 0037–0040 de 3.9; notas GCC-N30–N32. Cola 0001–0040 de 383, siguiente 0041. No se han ejecutado ensayos.
-- Próximas lecturas: resto de 3.9 (advertencias), 3.10 (analizador), 3.11–3.14, 3.16 en adelante, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
+- Incorporados bloques 0041–0042; cerrada la sección 3.9 según la cola. Notas GCC-N33–N34. Cola 0001–0042 de 383, siguiente 0043. No se han ejecutado ensayos.
+- Próximas lecturas: 3.10 (analizador), 3.11–3.14, 3.16 en adelante, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
