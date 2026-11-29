@@ -102,6 +102,6 @@ Con `-O2` y niveles superiores (pero no con `-Os` ni `-Og`), el valor predetermi
 
 **Nota editorial (fuera de la traducción):** se adopta «descarga de cómputo» para *offloading* y se mantienen los identificadores técnicos de OpenMP y OpenACC en su forma original. El bloque 0016 cubre las líneas 5489–5612 y cierra la sección. Los ejemplos no se han ejecutado. Las referencias externas y la fidelidad al HTML oficial quedan pendientes de cotejo; las marcas de índice se conservan para su reconstrucción posterior.
 
-**Punto de continuación:** sección 3.8, bloque `0017-03-08-invoke.texi`, líneas 5613–5855. Comienza con `@node Diagnostic Message Formatting Options`.
+**Continuación:** [3.8 — Formato de diagnósticos](03-08-formato-diagnosticos.md), bloques 0017–0020. Véase el [registro de entregas](registro-bloques.md) para el punto actual de la cola.
 
 [Anterior: 3.6](03-06-dialectos-objc.md) · [Índice](README.md) · [Siguiente: 3.8](03-08-formato-diagnosticos.md)
