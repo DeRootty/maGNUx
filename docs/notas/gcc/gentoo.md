@@ -130,6 +130,12 @@ La opción add-output añade un destino a los existentes; format/set-output pued
 **H:** el banco xGNUpeD.environment debe diferenciar independencia lógica de objetos, interferencia material y garantías de autoridad. Preservar la estabilidad de interfaces cuando se especialice LinuxZ; no trasladar automáticamente constantes C++17 ni opciones de userland a Kbuild. La compartición falsa puede degradar rendimiento sin que exista una carrera de datos, pero evitarla no certifica aislamiento ni estabilidad.
 **P:** diseñar ensayo userland de contadores independientes contiguos y separados, afinidad y topología registradas, mediciones repetidas y control de ruido. Comparar ajuste, layout y ensamblador; registrar versión, arquitectura, flags y disponibilidad de contadores. Complementar G01/G02 con contraste entre optimización solicitada y efectiva, y pruebas de compatibilidad de tipos con LTO. No se abre otro laboratorio ni se han ejecutado pruebas.
 
+### G-N20 — Analizador estático: cobertura, límites y vida de los recursos (GCC-N35)
+
+**D:** [GCC 16.1.0, 3.10 parcial](../../laboratorios/gentoo/aula-gcc/manual/03-10-analisis-estatico.md), bloque 0043: -fanalyzer, límites de complejidad, efecto de optimización, errores de liberación, descriptores y fronteras de confianza.
+**H:** xGNUpeD.environment puede aprovechar el análisis estático como instrumento parcial de contraste, nunca como prueba de ejecución o satisfacción de un contrato. Las rutas simbólicas y las trazas operativas reales son evidencias de distinta especie. Distinguir recurso material, ID, Token, vida útil y persistencia histórica. Registrar incertidumbre y proteger los datos de las trazas.
+**P:** incorporar a la propuesta G04 una matriz C de ejemplos correctos y defectuosos, compilar con -fanalyzer y avisos explícitos de complejidad bajo -O0/-O2, registrar coste, cobertura observada y diagnósticos; no ejecutar casos inválidos. Verificar soporte del analizador en GCC efectivo de Gentoo. Los ensayos y la evaluación de integración en Kbuild quedan pendientes.
+
 ## 3. Matriz de decisiones y evidencias
 
 | Decisión o cambio | Evidencia mínima | Qué no permite concluir |
@@ -167,4 +173,4 @@ Integrar evidencia real con el [registro del laboratorio](../../laboratorios/gen
 
 El archivo [integracion-gentoo.md](../../laboratorios/gentoo/aula-gcc/integracion-gentoo.md) muestra delimitadores Markdown anómalos (backticks y signos §) en su tabla A02–A08; no se ha corregido aquí porque la revisión actual abre un cuaderno de notas, no modifica la guía de estudio. Las notas editoriales de las secciones traducidas registran discrepancias del original; comprobarlas contra el HTML oficial antes de usar ejemplos como evidencia.
 
-**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0043, sección 3.10. La sección 3.9 queda completa según la cola (0021–0042), pendiente de revisión. G-N14–G-N19 son propuestas de contraste, no ensayos ejecutados.
+**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0044, sección 3.10. La sección 3.9 queda completa según la cola (0021–0042), pendiente de revisión. G-N14–G-N20 son propuestas de contraste, no ensayos ejecutados.
