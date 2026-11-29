@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0067–0068; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 16819–17290](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L16819-L17290) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción parcial, bloques 0067–0070; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 16819–17723](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L16819-L17723) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!--
@@ -314,10 +314,396 @@ Habilita AddressSanitizer, un detector rápido de errores de memoria. Las instru
 
 La opción no puede combinarse con `-fsanitize=thread` ni `-fsanitize=hwaddress`. Téngase en cuenta que los únicos objetivos en los que actualmente se admite `-fsanitize=hwaddress` son x86-64 (solo con las opciones `-mlam=u48` o `-mlam=u57`) y AArch64, en ambos casos únicamente en ABI con punteros de 64 bits. De manera similar, `-fsanitize=memtag-stack` actualmente solo se admite en ABI AArch64 con punteros de 64 bits.
 
+Al compilar con `-fsanitize=address`, también debería utilizar `-g` para producir una salida más significativa. Para obtener trazas de pila más precisas es posible utilizar opciones como `-O0`, `-O1` o `-Og` (que, por ejemplo, impiden la mayor parte de la expansión en línea de funciones), `-fno-optimize-sibling-calls` (que impide optimizar llamadas a funciones hermanas y recursivas de cola; esta opción es implícita para `-O0`, `-O1` o `-Og`), o `-fno-ipa-icf` (que deshabilita el plegado de código idéntico para funciones). Utilizar `-fno-omit-frame-pointer` también mejora las trazas de pila. Dado que múltiples ejecuciones del programa pueden producir trazas de retorno con direcciones diferentes debido a ASLR (aleatorización de la disposición del espacio de direcciones), puede ser deseable desactivar ASLR. En Linux, esto puede lograrse con:
+
+~~~bash
+setarch `uname -m` -R ./prog
+~~~
+
+<!--
+@opindex fsanitize=kernel-address
+-->
+
+### -fsanitize=kernel-address
+
+Habilita AddressSanitizer para el kernel Linux. Véase [kernel-sanitizers](https://github.com/google/kernel-sanitizers) para más detalles.
+
+<!--
+@opindex fsanitize=hwaddress
+-->
+
+### -fsanitize=hwaddress
+
+Habilita AddressSanitizer asistido por hardware, que utiliza una capacidad del hardware para ignorar el byte superior de un puntero y permitir la detección de errores de memoria con una sobrecarga de memoria reducida.
+
+Las instrucciones de acceso a memoria se instrumentan para detectar errores de acceso fuera de límites y de uso después de liberación. La opción habilita `-fsanitize-address-use-after-scope`. Véase [el diseño de Hardware-assisted AddressSanitizer](https://clang.llvm.org/docs/HardwareAssistedAddressSanitizerDesign.html) para más detalles. El comportamiento en tiempo de ejecución puede modificarse mediante la variable de entorno `HWASAN_OPTIONS`. Cuando se establece en `help=1`, las opciones disponibles se muestran al iniciar el programa instrumentado. La opción no puede combinarse con `-fsanitize=thread` ni `-fsanitize=address`, y actualmente solo está disponible en AArch64.
+
+<!--
+@opindex fsanitize=kernel-hwaddress
+-->
+
+### -fsanitize=kernel-hwaddress
+
+Habilita AddressSanitizer asistido por hardware para la compilación del kernel Linux. Es similar a `-fsanitize=kernel-address`, pero utiliza un método alternativo de instrumentación, y similar a `-fsanitize=hwaddress`, pero con las diferencias de instrumentación necesarias para compilar el kernel Linux. Estas diferencias tienen por objeto evitar llamadas de inicialización de la biblioteca hwasan y tener en cuenta que el puntero de pila tiene un valor diferente en su byte superior.
+
+**Nota:** esta opción tiene valores predeterminados diferentes de `-fsanitize=hwaddress`. La instrumentación de la pila y de las llamadas a alloca no está habilitada de manera predeterminada. El uso de una etiqueta aleatoria de marco no está implementado para la instrumentación del kernel.
+
+<!--
+@opindex fsanitize=memtag-stack
+-->
+
+### -fsanitize=memtag-stack
+
+Utiliza instrucciones de Memory Tagging Extension en lugar de instrumentación para permitir la detección de errores de memoria. Al igual que HWASAN, también es un método probabilístico. Esta opción solo está disponible en aquellas arquitecturas AArch64 que admiten Memory Tagging Extensions.
+
+<!--
+@opindex fsanitize=pointer-compare
+-->
+
+### -fsanitize=pointer-compare
+
+Instrumenta operaciones de comparación (<, <=, >, >=) con operandos de tipo puntero. La opción debe combinarse con `-fsanitize=kernel-address` o `-fsanitize=address`. No puede combinarse con `-fsanitize=thread`. Nota: de manera predeterminada, la comprobación está deshabilitada en tiempo de ejecución. Para habilitarla, añada `detect_invalid_pointer_pairs=2` a la variable de entorno `ASAN_OPTIONS`. Utilizar `detect_invalid_pointer_pairs=1` detecta operaciones inválidas únicamente cuando ambos punteros son distintos de NULL.
+
+<!--
+@opindex fsanitize=pointer-subtract
+-->
+
+### -fsanitize=pointer-subtract
+
+Instrumenta la resta con operandos de tipo puntero. La opción debe combinarse con `-fsanitize=kernel-address` o `-fsanitize=address`. No puede combinarse con `-fsanitize=thread`. Nota: de manera predeterminada, la comprobación está deshabilitada en tiempo de ejecución. Para habilitarla, añada `detect_invalid_pointer_pairs=2` a la variable de entorno `ASAN_OPTIONS`. Utilizar `detect_invalid_pointer_pairs=1` detecta operaciones inválidas únicamente cuando ambos punteros son distintos de NULL.
+
+<!--
+@opindex fsanitize=shadow-call-stack
+-->
+
+### -fsanitize=shadow-call-stack
+
+Habilita ShadowCallStack, un mecanismo de mejora de la seguridad utilizado para proteger programas frente a la sobrescritura de direcciones de retorno (por ejemplo, desbordamientos de búfer en la pila). Funciona guardando la dirección de retorno de una función en una pila de llamadas sombra asignada por separado en el prólogo de la función y restaurando la dirección de retorno desde dicha pila en el epílogo. La instrumentación solo se realiza en funciones que necesitan guardar la dirección de retorno en la pila.
+
+Actualmente solo admite la plataforma aarch64. Está diseñado específicamente para kernels Linux que habilitan la opción CONFIG_SHADOW_CALL_STACK. Para programas en espacio de usuario, actualmente libc y libgcc no proporcionan soporte de ejecución. Los usuarios que quieran utilizar esta característica en espacio de usuario deben proporcionar su propio soporte de ejecución. Debe tenerse en cuenta que esto puede infringir las reglas de la ABI.
+
+En aarch64, la instrumentación utiliza el registro de plataforma `x18`. Esto significa, por lo general, que cualquier código que pueda ejecutarse en el mismo hilo que código compilado con ShadowCallStack debe compilarse con `-ffixed-x18`; de lo contrario, las funciones compiladas sin `-ffixed-x18` podrían sobrescribir `x18` y corromper así el puntero de la pila sombra.
+
+Además, como no hay soporte de ejecución en espacio de usuario, el código compilado con ShadowCallStack no puede utilizar manejo de excepciones. Utilice `-fno-exceptions` para desactivar las excepciones.
+
+Véase [ShadowCallStack](https://clang.llvm.org/docs/ShadowCallStack.html) para más detalles.
+
+<!--
+@opindex fsanitize=thread
+-->
+
+### -fsanitize=thread
+
+Habilita ThreadSanitizer, un detector rápido de carreras de datos. Las instrucciones de acceso a memoria se instrumentan para detectar errores de carreras de datos. Véase [ThreadSanitizer](https://github.com/google/sanitizers/wiki#threadsanitizer) para más detalles. El comportamiento en tiempo de ejecución puede modificarse mediante la variable de entorno `TSAN_OPTIONS`; véase [la lista de opciones admitidas](https://github.com/google/sanitizers/wiki/ThreadSanitizerFlags). La opción no puede combinarse con `-fsanitize=address` ni `-fsanitize=leak`.
+
+Al compilar con `-fsanitize=thread`, también debería utilizar `-g` para producir una salida más significativa.
+
+Téngase en cuenta que las funciones incorporadas atómicas sanitizadas no pueden lanzar excepciones al operar sobre direcciones de memoria inválidas con excepciones no originadas por llamadas (`-fnon-call-exceptions`).
+
+<!--
+@opindex fsanitize=leak
+-->
+
+### -fsanitize=leak
+
+Habilita LeakSanitizer, un detector de fugas de memoria. Esta opción solo es relevante al enlazar ejecutables. El ejecutable se enlaza con una biblioteca que sustituye `malloc` y otras funciones de asignación. Véase [LeakSanitizer](https://github.com/google/sanitizers/wiki/AddressSanitizerLeakSanitizer) para más detalles. El comportamiento en tiempo de ejecución puede modificarse mediante la variable de entorno `LSAN_OPTIONS`. La opción no puede combinarse con `-fsanitize=thread`.
+
+<!--
+@opindex fsanitize=undefined
+-->
+
+### -fsanitize=undefined
+
+Habilita UndefinedBehaviorSanitizer, un detector rápido de comportamiento indefinido. Se instrumentan diversos cálculos para detectar comportamiento indefinido en tiempo de ejecución. Véase [UndefinedBehaviorSanitizer](https://clang.llvm.org/docs/UndefinedBehaviorSanitizer.html) para más detalles. El comportamiento en tiempo de ejecución puede modificarse mediante la variable de entorno `UBSAN_OPTIONS`. Las subopciones actuales son:
+
+<!--
+@table @gcctabopt
+@opindex fsanitize=shift
+-->
+
+### -fsanitize=shift
+
+Esta opción habilita la comprobación de que el resultado de una operación de desplazamiento no sea indefinido. Téngase en cuenta que lo que se considera exactamente indefinido difiere ligeramente entre C y C++, así como entre ISO C90 y C99, etc. Esta opción tiene dos subopciones, `-fsanitize=shift-base` y `-fsanitize=shift-exponent`.
+
+<!--
+@opindex fsanitize=shift-exponent
+-->
+
+### -fsanitize=shift-exponent
+
+Esta opción habilita la comprobación de que el segundo argumento de una operación de desplazamiento no sea negativo y sea menor que la precisión del primer argumento tras su promoción.
+
+<!--
+@opindex fsanitize=shift-base
+-->
+
+### -fsanitize=shift-base
+
+Si el segundo argumento de una operación de desplazamiento está dentro del rango, comprueba que el resultado de la operación no sea indefinido. Téngase en cuenta que lo que se considera exactamente indefinido difiere ligeramente entre C y C++, así como entre ISO C90 y C99, etc.
+
+<!--
+@opindex fsanitize=integer-divide-by-zero
+-->
+
+### -fsanitize=integer-divide-by-zero
+
+Detecta la división entera por cero.
+
+<!--
+@opindex fsanitize=unreachable
+-->
+
+### -fsanitize=unreachable
+
+Con esta opción, el compilador transforma la llamada a `__builtin_unreachable` en una llamada que emite un mensaje de diagnóstico. Al alcanzarse la llamada a `__builtin_unreachable`, el comportamiento es indefinido.
+
+<!--
+@opindex fsanitize=vla-bound
+-->
+
+### -fsanitize=vla-bound
+
+Esta opción indica al compilador que compruebe que el tamaño de un array de longitud variable sea positivo.
+
+<!--
+@opindex fsanitize=null
+-->
+
+### -fsanitize=null
+
+Esta opción habilita la comprobación de punteros. En particular, la aplicación construida con esta opción activada emitirá un mensaje de error cuando intente desreferenciar un puntero NULL, cuando se vincule una referencia (posiblemente una referencia a rvalue) a un puntero NULL o cuando se invoque un método sobre un objeto apuntado por un puntero NULL.
+
+<!--
+@opindex fsanitize=return
+-->
+
+### -fsanitize=return
+
+Esta opción habilita la comprobación de sentencias de retorno. Los programas construidos con esta opción activada emitirán un mensaje de error cuando se alcance el final de una función no void sin retornar realmente un valor. Esta opción solo funciona en C++.
+
+<!--
+@opindex fsanitize=signed-integer-overflow
+-->
+
+### -fsanitize=signed-integer-overflow
+
+Esta opción habilita la comprobación de desbordamiento de enteros con signo. Comprobamos que el resultado de `+`, `*` y tanto el `-` unario como el binario no desborde en la aritmética con signo. También detecta la división con signo `INT_MIN / -1`. Obsérvese que deben tenerse en cuenta las reglas de promoción de enteros. Es decir, lo siguiente no constituye un desbordamiento:
+
+~~~c
+signed char a = SCHAR_MAX;
+a++;
+~~~
+
+<!--
+@opindex fsanitize=bounds
+-->
+
+### -fsanitize=bounds
+
+Esta opción habilita la instrumentación de los límites de arrays. Se detectan diversos accesos fuera de límites. No se instrumentan los miembros de array flexible, los arrays similares a miembros de array flexible ni los inicializadores de variables con almacenamiento estático, excepto los arrays similares a miembros de array flexible para los cuales las opciones `-fstrict-flex-arrays` o `-fstrict-flex-arrays=` o los atributos `strict_flex_array` indiquen que no deben tratarse como tales.
+
+<!--
+@opindex fsanitize=bounds-strict
+-->
+
+### -fsanitize=bounds-strict
+
+Esta opción habilita la instrumentación estricta de límites de arrays. Se detecta la mayoría de los accesos fuera de límites, incluidos los de arrays similares a miembros de array flexible. No se instrumentan los inicializadores de variables con almacenamiento estático.
+
+<!--
+@opindex fsanitize=alignment
+-->
+
+### -fsanitize=alignment
+
+Esta opción habilita la comprobación de alineación de punteros al desreferenciarlos, al vincular una referencia a un destino insuficientemente alineado o al invocar un método o constructor sobre un objeto insuficientemente alineado.
+
+<!--
+@opindex fsanitize=object-size
+-->
+
+### -fsanitize=object-size
+
+Esta opción habilita la instrumentación de referencias a memoria mediante la función `__builtin_dynamic_object_size`. Se detectan diversos accesos de punteros fuera de límites.
+
+<!--
+@opindex fsanitize=float-divide-by-zero
+-->
+
+### -fsanitize=float-divide-by-zero
+
+Detecta la división de coma flotante por cero. A diferencia de otras opciones similares, `-fsanitize=float-divide-by-zero` no está habilitada por `-fsanitize=undefined`, ya que la división de coma flotante por cero puede ser una forma legítima de obtener infinitos y NaN.
+
+<!--
+@opindex fsanitize=float-cast-overflow
+-->
+
+### -fsanitize=float-cast-overflow
+
+Esta opción habilita la comprobación de conversiones de tipos de coma flotante a enteros. Comprobamos que el resultado de la conversión no desborde. A diferencia de otras opciones similares, `-fsanitize=float-cast-overflow` no está habilitada por `-fsanitize=undefined`. Esta opción no funciona bien con las excepciones `FE_INVALID` habilitadas.
+
+<!--
+@opindex fsanitize=nonnull-attribute
+-->
+
+### -fsanitize=nonnull-attribute
+
+Esta opción habilita la instrumentación de llamadas, comprobando que no se pasen valores nulos a argumentos marcados como requiriendo un valor no nulo mediante el atributo de función `nonnull`.
+
+<!--
+@opindex fsanitize=returns-nonnull-attribute
+-->
+
+### -fsanitize=returns-nonnull-attribute
+
+Esta opción habilita la instrumentación de sentencias de retorno en funciones marcadas con el atributo `returns_nonnull`, para detectar retornos de valores nulos de dichas funciones.
+
+<!--
+@opindex fsanitize=bool
+-->
+
+### -fsanitize=bool
+
+Esta opción habilita la instrumentación de cargas de bool. Si se carga un valor distinto de 0/1, se emite un error en tiempo de ejecución.
+
+<!--
+@opindex fsanitize=enum
+-->
+
+### -fsanitize=enum
+
+Esta opción habilita la instrumentación de cargas de un tipo enum. Si se carga un valor fuera del rango de valores del tipo enum, se emite un error en tiempo de ejecución.
+
+<!--
+@opindex fsanitize=vptr
+-->
+
+### -fsanitize=vptr
+
+Esta opción habilita la instrumentación de llamadas a funciones miembro de C++, accesos a miembros y algunas conversiones entre punteros a clases base y derivadas, para verificar que el objeto referenciado tenga el tipo dinámico correcto.
+
+<!--
+@opindex fsanitize=pointer-overflow
+-->
+
+### -fsanitize=pointer-overflow
+
+Esta opción habilita la instrumentación de la aritmética de punteros. Si la aritmética de punteros desborda, se emite un error en tiempo de ejecución.
+
+<!--
+@opindex fsanitize=builtin
+-->
+
+### -fsanitize=builtin
+
+Esta opción habilita la instrumentación de argumentos de determinadas funciones incorporadas. Si se pasa un valor inválido a dichos argumentos, se emite un error en tiempo de ejecución. Por ejemplo, pasar 0 como argumento a `__builtin_ctz` o `__builtin_clz` provoca comportamiento indefinido y esta opción lo diagnostica.
+
+<!-- @end table -->
+
+Téngase en cuenta que los sanitizadores tienden a aumentar la tasa de advertencias de falsos positivos, especialmente las relacionadas con `-Wmaybe-uninitialized`. Desaconsejamos combinar `-Werror` y [el uso de] sanitizadores.
+
+Mientras que `-ftrapv` hace que se emitan trampas para desbordamientos con signo, `-fsanitize=undefined` proporciona un mensaje de diagnóstico. Actualmente esto solo funciona para la familia de lenguajes C.
+
+<!--
+@opindex fno-sanitize=all
+-->
+
+### -fno-sanitize=all
+
+Esta opción deshabilita todos los sanitizadores habilitados previamente. `-fsanitize=all` no está permitido, ya que algunos sanitizadores no pueden utilizarse conjuntamente.
+
+<!--
+@opindex fasan-shadow-offset
+-->
+
+### -fasan-shadow-offset=number
+
+Esta opción fuerza a GCC a utilizar un desplazamiento sombra personalizado en las comprobaciones de AddressSanitizer. Resulta útil para experimentar con distintas disposiciones de memoria sombra en Kernel AddressSanitizer.
+
+<!--
+@opindex fsanitize-sections
+-->
+
+### -fsanitize-sections=s1,s2,...
+
+Sanitiza variables globales en secciones seleccionadas definidas por el usuario. *si* puede contener comodines.
+
+<!--
+@opindex fsanitize-recover
+@opindex fno-sanitize-recover
+-->
+
+### -fsanitize-recover[=opts]
+
+`-fsanitize-recover=` controla el modo de recuperación de errores de los sanitizadores mencionados en la lista de *opts* separados por comas. Habilitar esta opción para un componente del sanitizador hace que intente continuar ejecutando el programa como si no hubiera ocurrido ningún error. Esto significa que pueden notificarse múltiples errores en tiempo de ejecución durante una sola ejecución del programa, y el código de salida puede indicar éxito incluso cuando se han notificado errores. La opción `-fno-sanitize-recover=` puede utilizarse para modificar este comportamiento: solo se notifica el primer error detectado y el programa termina entonces con un código de salida distinto de cero.
+
+Actualmente esta característica solo funciona para `-fsanitize=undefined` (y sus subopciones excepto `-fsanitize=unreachable` y `-fsanitize=return`), `-fsanitize=float-cast-overflow`, `-fsanitize=float-divide-by-zero`, `-fsanitize=bounds-strict`, `-fsanitize=kernel-address` y `-fsanitize=address`. Para estos sanitizadores, la recuperación de errores está activada de manera predeterminada, excepto `-fsanitize=address`, para el cual esta característica es experimental. También se aceptan `-fsanitize-recover=all` y `-fno-sanitize-recover=all`: la primera habilita la recuperación para todos los sanitizadores que la admiten; la segunda la deshabilita para todos ellos.
+
+Incluso si un modo de recuperación está activado del lado del compilador, también necesita estar habilitado del lado de la biblioteca de ejecución; de lo contrario, los fallos siguen siendo fatales. La biblioteca de ejecución utiliza de manera predeterminada `halt_on_error=0` para ThreadSanitizer y UndefinedBehaviorSanitizer, mientras que el valor predeterminado para AddressSanitizer es `halt_on_error=1`. Esto puede anularse estableciendo el indicador `halt_on_error` en la variable de entorno correspondiente.
+
+La sintaxis sin parámetro *opts* explícito está obsoleta. Equivale a especificar una lista de *opts* de:
+
+~~~text
+undefined,float-cast-overflow,float-divide-by-zero,bounds-strict
+~~~
+
+<!--
+@opindex fsanitize-address-use-after-scope
+@opindex fno-sanitize-address-use-after-scope
+-->
+
+### -fsanitize-address-use-after-scope
+
+Habilita la sanitización de variables locales para detectar errores de uso después de abandonar su ámbito. La opción establece `-fstack-reuse` en `none`.
+
+<!--
+@opindex fsanitize-trap
+@opindex fno-sanitize-trap
+-->
+
+### -fsanitize-trap[=opts]
+
+La opción `-fsanitize-trap=` indica al compilador que notifique el comportamiento indefinido de los sanitizadores mencionados en la lista de *opts* separados por comas utilizando `__builtin_trap` en lugar de una rutina de la biblioteca `libubsan`. Si esta opción se habilita para determinado sanitizador, tiene prioridad sobre `-fsanitizer-recover=` para dicho sanitizador; se emitirá `__builtin_trap` y será fatal independientemente de que la recuperación esté habilitada o deshabilitada mediante `-fsanitize-recover=`.
+
+La ventaja es que la biblioteca `libubsan` no es necesaria ni se enlaza, de modo que puede utilizarse incluso en entornos autónomos (freestanding).
+
+Actualmente esta característica funciona con `-fsanitize=undefined` (y sus subopciones excepto `-fsanitize=vptr`), `-fsanitize=float-cast-overflow`, `-fsanitize=float-divide-by-zero` y `-fsanitize=bounds-strict`. También puede especificarse `-fsanitize-trap=all`, que la habilita para las subopciones de `undefined`, `-fsanitize=float-cast-overflow`, `-fsanitize=float-divide-by-zero` y `-fsanitize=bounds-strict`. Si se utiliza `-fsanitize-trap=undefined` o `-fsanitize-trap=all` y está habilitada `-fsanitize=vptr` en la línea de órdenes, se ignora silenciosamente la instrumentación, ya que esta siempre necesita soporte de `libubsan`. `-fsanitize-trap=vptr` no está permitido.
+
+<!--
+@opindex fsanitize-undefined-trap-on-error
+@opindex fno-sanitize-undefined-trap-on-error
+-->
+
+### -fsanitize-undefined-trap-on-error
+
+La opción `-fsanitize-undefined-trap-on-error` es el equivalente obsoleto de `-fsanitize-trap=all`.
+
+<!--
+@opindex fsanitize-coverage=trace-pc
+@opindex fno-sanitize-coverage=trace-pc
+-->
+
+### -fsanitize-coverage=trace-pc
+
+Habilita la instrumentación de código para fuzzing guiado por cobertura. Inserta una llamada a `__sanitizer_cov_trace_pc` en cada bloque básico.
+
+<!--
+@opindex fsanitize-coverage=trace-cmp
+@opindex fno-sanitize-coverage=trace-cmp
+-->
+
+### -fsanitize-coverage=trace-cmp
+
+Habilita la instrumentación de código para fuzzing guiado por flujo de datos. Inserta una llamada a `__sanitizer_cov_trace_cmp1`, `__sanitizer_cov_trace_cmp2`, `__sanitizer_cov_trace_cmp4` o `__sanitizer_cov_trace_cmp8` para comparaciones enteras con ambos operandos variables, o a `__sanitizer_cov_trace_const_cmp1`, `__sanitizer_cov_trace_const_cmp2`, `__sanitizer_cov_trace_const_cmp4` o `__sanitizer_cov_trace_const_cmp8` para comparaciones enteras con un operando constante, a `__sanitizer_cov_trace_cmpf` o `__sanitizer_cov_trace_cmpd` para comparaciones float o double y a `__sanitizer_cov_trace_switch` para sentencias switch.
+
+<!--
+@opindex fcf-protection
+-->
+
 ---
 
-**Nota editorial:** se conservan marcadores, opciones y ejemplos. El bloque 0068 termina dentro de -fsanitize=address; la entrada continúa en 0069. Los bloques 0067–0068 coinciden por SHA de blob con los adjuntos. Pendientes cotejo HTML y revisión humana; no se han ejecutado ensayos.
+**Nota editorial:** se conservan marcadores, opciones y ejemplos. La entrada -fsanitize=address se reúne entre 0068 y 0069. Los cuatro adjuntos coinciden por SHA de blob calculado directamente con git hash-object y cotejado con la rama de exportación. Se conserva la aparente discrepancia sobre objetivos compatibles con HWASAN (x86-64 y AArch64 en la entrada address, solo AArch64 en la entrada hwaddress), la grafía -fsanitizer-recover= y la lista de reproducibilidad del original, pendiente de cotejo editorial. El ejemplo de desactivación de ASLR se conserva como documentación, no como recomendación para un sistema activo. Pendientes cotejo HTML y revisión humana; no se han ejecutado ensayos.
 
-**Punto de continuación:** bloque `0069-03-13-invoke.texi`, líneas 17291–17502, continuación de `-fsanitize=address`.
+**Punto de continuación:** bloque `0071-03-13-invoke.texi`, líneas 17724–17936, entrada `-fcf-protection`.
 
 [Anterior: 3.12](03-12-optimizacion.md) · [Índice](README.md)
