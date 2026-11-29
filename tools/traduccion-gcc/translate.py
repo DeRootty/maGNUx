@@ -21,7 +21,7 @@ from bs4 import BeautifulSoup, Comment, NavigableString
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "docs/laboratorios/gentoo/aula-gcc/manual/automatizado"
 SOURCE = "https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/"
-ARCHIVE = SOURCE + "gcc-html.tar.gz"
+ARCHIVE = "https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc-html.tar.gz"
 POLICY = "html-es-v1"
 DEFAULT_MODEL = "gpt-5.4-mini"
 MAX_ARCHIVE = 64 * 1024 * 1024
