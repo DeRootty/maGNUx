@@ -291,6 +291,26 @@ Fuente: [3.12 parcial, bloques 0056–0059](../../laboratorios/gentoo/aula-gcc/m
 
 Fuente: [3.12 parcial, bloques 0060–0063](../../laboratorios/gentoo/aula-gcc/manual/03-12-optimizacion.md), invoke.texi 15284–16150. Revisión humana y cotejo HTML pendientes; no hay ensayos nuevos.
 
+### GCC-N49 — Realimentación, representatividad y evidencia de ejecución (3.12, 0064–0066)
+
+**D:** -fprofile-correction utiliza heurísticas para corregir incoherencias de contadores; -fprofile-partial-training evita aplicar realimentación a funciones no ejecutadas durante el entrenamiento. -fprofile-use exige perfiles previos y diagnostica incompatibilidades o ausencias. AutoFDO usa perfiles por muestreo; el manual incluye perf y create_gcov. -fbranch-probabilities vincula los recuentos con la estructura del código generado y exige coherencia de fuente y opciones.
+**H:** relevancia muy alta para Alfa, Reaction y la continuidad. Distinguir evidencia recogida, muestra, estimación corregida y expectativa. Una ruta no observada no equivale a una ruta inexistente, ilegítima o prescindible; esto es especialmente importante cuando cambian hardware y cargas. Una corrección heurística no debe sustituir silenciosamente la evidencia original. La historia de ejecuciones anteriores puede orientar futuras decisiones, sin constituir garantía de suficiencia ni cumplimiento. No equiparar perfiles PGO con feed o valoración semiótica.
+**P:** comparar compilaciones de control, PGO con entrenamiento representativo y parcial, y perfiles por muestreo si el hardware y herramientas lo permiten. Registrar fuente, versión, configuración, carga, procedencia de perfiles, cobertura y resultados. Conservar evidencia sin procesar separada de correcciones y valoraciones. No se han ejecutado ensayos.
+
+### GCC-N50 — Garantías aritméticas y significado contractual del resultado (3.12, 0064–0065)
+
+**D:** -fexcess-precision distingue precisión excedente y tipos semánticos; -ffast-math y -funsafe-math-optimizations permiten transformaciones que pueden apartarse de requisitos IEEE/ISO. Reasociación, recíprocos, signo de cero, infinitos, NaN, redondeo y excepciones tienen consecuencias específicas; -frounding-math y -fsignaling-nans se documentan como experimentales, sin garantía completa de inhibir optimizaciones pertinentes.
+**H:** interés muy alto para Action, Reaction y valoración contractual. El valor esperado debe interpretarse bajo las reglas numéricas aplicables, incluidas tolerancias cuando procedan; no confundir equivalencia algebraica con equivalencia computacional. La precisión material adicional no implica por sí sola conformidad con un tipo o contrato. Una optimización que acelera una operación puede alterar obligaciones observables. No se propone imponer aritmética estricta universal ni elegir -Ofast de manera global.
+**P:** contrastar resultados de unidades válidas con precisión excedente, redondeo y opciones matemáticas; comparar representaciones, excepciones y condiciones de ejecución. Definir controles y límites antes de evaluar rendimiento. No extrapolar a operaciones de kernel sin verificar restricciones de arquitectura y contexto.
+
+### GCC-N51 — Materialización, granularidad y limpieza de recursos (3.12, 0066)
+
+**D:** -fmalloc-dce puede eliminar asignaciones cuyo retorno solo se libera o compara con NULL según el nivel; -fmove-loop-stores cambia el momento de escrituras; -ffunction-sections/-fdata-sections y --gc-sections permiten cambios de disposición y eliminación durante enlace, con compromisos de tamaño y coste. -fsection-anchors comparte puntos de direccionamiento; -fzero-call-used-regs puede mitigar ciertas fugas a través de registros o ataques ROP.
+**H:** relevancia muy alta para RAM semiótica. Una petición declarada en fuente no demuestra que haya existido una concesión material en ejecución; registrar la concesión del Host ID requiere observar el mecanismo real. La liberación de un recurso y el saneamiento de su contenido son operaciones distintas; conservar evidencia histórica tampoco requiere conservar datos sensibles residuales. La granularidad del enlazador y la granularidad de autoridad no son equivalentes. El saneamiento de determinados registros no constituye una garantía universal de confidencialidad.
+**P:** comparar artefactos y trazas de asignaciones observables/no observables, secciones y símbolos, y efectos de opciones de saneamiento en unidades aisladas. Registrar costes y alcance. No modificar Kbuild ni ejecutar casos inválidos. Investigar separadamente mecanismos de liberación y aislamiento antes de diseñar el prototipo.
+
+Fuente: [3.12, bloques 0064–0066](../../laboratorios/gentoo/aula-gcc/manual/03-12-optimizacion.md), invoke.texi 16151–16818. Sección completa según la cola; revisión humana y cotejo HTML pendientes. No se han ejecutado ensayos.
+
 ## Prioridad de experimentación
 
 Primero reproducir las fases y argumentos de una unidad pequeña; después comprobar el efecto del dialecto/entorno, seguir una decisión Kconfig, seguir una decisión del gestor de construcción, y por último contrastar diagnósticos estructurados con evidencias independientes. El [cuaderno Gentoo](gentoo.md) concreta las preguntas en ensayos. Los otros cuadernos se desarrollarán con sus propias fuentes cuando llegue su turno.
@@ -311,4 +331,5 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 - Incorporados bloques 0052–0055; notas GCC-N41–N43; cola 0001–0055 de 383, siguiente 0056. Sin nuevos ensayos.
 - Incorporados bloques 0056–0059; notas GCC-N44–N46; cola 0001–0059 de 383, siguiente 0060. Sin nuevos ensayos.
 - Incorporados bloques 0060–0063; notas GCC-N47–N48; cola 0001–0063 de 383, siguiente 0064. Sin nuevos ensayos.
-- Próximas lecturas: resto de 3.12, 3.13–3.14, 3.16 en adelante, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
+- Incorporados bloques 0064–0066; cerrada la sección 3.12 según la cola. Notas GCC-N49–N51; cola 0001–0066 de 383, siguiente 0067. Sin nuevos ensayos.
+- Próximas lecturas: 3.13–3.14, 3.16 en adelante, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
