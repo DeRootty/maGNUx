@@ -73,6 +73,30 @@ Una flag puede seleccionar/eliminar una unidad completa; cambiar macros o cabece
 
 **H (autor):** lo que solo tenga razón de ser por la filosofía de una comunidad es competencia de xGNUpeD, no del kernel común. **Precisión técnica:** distinguir especificidad distributiva de especificidad de hardware, arquitectura o garantía privilegiada; una contribución de origen comunitario puede implementar un mecanismo general. **P:** para cada diferencia observada en fuentes, parches o CONFIG_*, registrar finalidad, dependencias, mecanismo, autoridad, alternativa y evidencia; contrastar si conserva utilidad al cambiar de filosofía. Los casos mixtos o no resueltos no se clasifican automáticamente. Véase [principio de competencia por finalidad distributiva](../kernel-fundamento-magnux.md#principio-de-competencia-por-finalidad-distributiva). No se declara que exista código particular indebido en Linux sin inspección.
 
+### GCC-N18 — Política de diagnósticos y conformidad (3.9, 0021–0022)
+
+**D:** las opciones específicas prevalecen sobre las generales; a igual especificidad prevalece la última y los pragmas actúan como si estuvieran al final. `-Werror=foo` habilita `-Wfoo`; `-Wno-error=foo` no lo habilita. `-Wall` y `-Wextra` no abarcan todas las advertencias. `-pedantic-errors` no equivale a `-Werror=pedantic`; `-fpermissive` rebaja algunos diagnósticos obligatorios. Algunas advertencias dependen de la optimización y pueden producir falsos positivos; una opción negativa desconocida puede no producir diagnóstico.
+**H:** para LinuxZ y xGNUpeD.environment, la política de aceptación debe declarar versión, dialecto, objetivo, orden efectivo, excepciones y justificación; no imponer globalmente -Werror o -Wpedantic a Linux ni confundir advertencias con violaciones de competencia. 
+**P:** comparar unidades aisladas con opciones específicas y generales, pragmas y niveles de optimización; conservar orden, diagnóstico y retorno. No hay ensayo ejecutado.
+
+### GCC-N19 — ABI y psABI como puntos de contraste de compatibilidad (3.9, 0022–0023)
+
+**D:** -Wabi y -Wpsabi advierten sobre potenciales incompatibilidades; el manual admite omisiones y falsos positivos. -Wpsabi está activa por defecto e informa sobre cambios específicos del procesador, como alineación y paso de argumentos. -Wabi puede afectar alias de compatibilidad de C++ según sus parámetros.
+**H:** interés teórico alto para diferenciar arquitectura, ABI, interfaz kernel–usuario y contratos semióticos; interés práctico alto para xGNUpeD.environment. La ausencia de avisos no acredita compatibilidad binaria; la ABI interna del kernel no se presupone estable ni se confunde con UAPI. 
+**P:** registrar triplete, arquitectura, compilador, versión de ABI cuando corresponda, símbolos y layout; comparar interfaces documentadas con pruebas reales. No extender conclusiones C++ a Linux C sin evidencia.
+
+### GCC-N20 — Cobertura, seguridad y límites de la evidencia (3.9, 0023–0024)
+
+**D:** los avisos de cobertura distinguen perfiles incompatibles, límites de términos o rutas e inconsistencias de líneas; algunos son errores por defecto. Las advertencias de formato tienen niveles y heurísticas dependientes de optimización; -ffreestanding y -fno-builtin cambian comprobaciones sin atributos explícitos. -Wnull-dereference depende de -fdelete-null-pointer-checks. -Winfinite-recursion y -Wanalyzer-infinite-recursion no usan la misma implementación.
+**H:** interés académico alto para trazabilidad, seguridad, estabilidad y evidencia Alfa. Registrar qué no se analizó y por qué; no confundir cobertura incompleta, diagnóstico ausente o advertencia silenciada con garantía. Los diagnósticos son observaciones estáticas, no telemetría de ejecución ni veredictos de autoridad.
+**P:** extender los diseños G01/G04 con pruebas aisladas de formatos, atributos y cobertura según soporte real, sin ejecutar ejemplos inseguros. Conservar código de retorno y distinguir evidencia negativa de falta de instrumento.
+
+### Índice de relevancia maGNUx — criterio acumulativo
+
+Por indicación del autor (29-11-2026), se registrará durante la traducción la relevancia académica teórica y práctica de cada unidad para LinuxZ, xGNUpeD.environment (banco de acoplamiento ROOT–COMM), RAM semiótica, compatibilidad comunitaria, Alfa y continuidad. Al concluir la traducción se refundirán las fichas en un índice transversal con sección fuente, alcance, aplicabilidad, prueba y estado de evidencia. No es todavía un estándar obligatorio para comunidades; los requisitos se separarán de recomendaciones e hipótesis. No se restringe la traducción a las secciones relevantes.
+
+Fuente de esta entrega: [3.9 parcial, bloques 0021–0024](../../laboratorios/gentoo/aula-gcc/manual/03-09-advertencias.md), líneas 6566–7531; edición española asistida, cotejo HTML y revisión humana pendientes.
+
 ## Prioridad de experimentación
 
 Primero reproducir las fases y argumentos de una unidad pequeña; después comprobar el efecto del dialecto/entorno, seguir una decisión Kconfig, seguir una decisión del gestor de construcción, y por último contrastar diagnósticos estructurados con evidencias independientes. El [cuaderno Gentoo](gentoo.md) concreta las preguntas en ensayos. Los otros cuadernos se desarrollarán con sus propias fuentes cuando llegue su turno.
@@ -80,4 +104,5 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 ## Registro evolutivo
 
 - 2026-11-28: revisión inicial de las unidades 1, 2, 3 (introducción), 3.1–3.8 y 3.15. Se fija un esquema de fichas y la prioridad de investigar GCC como instrumento de observación y no como autoridad de interpretación. No se modifica la cola de traducción.
-- Próximas lecturas: 3.9 (advertencias), 3.10 (analizador), 3.11–3.14, 3.16 en adelante, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
+- 2026-11-29: incorporados bloques 0021–0024 de 3.9; notas GCC-N18–N20, sin nuevos resultados experimentales. Cola 0001–0024 de 383, siguiente 0025.
+- Próximas lecturas: resto de 3.9 (advertencias), 3.10 (analizador), 3.11–3.14, 3.16 en adelante, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
