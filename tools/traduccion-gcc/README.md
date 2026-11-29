@@ -18,7 +18,7 @@ La salida se guarda bajo docs/laboratorios/gentoo/aula-gcc/manual/automatizado: 
 
 ## Incidencia de auditoría — 29-11-2026
 
-La [ejecución del 27-11-2026](https://github.com/DeRootty/maGNUx/actions/runs/46049029374) superó selftest pero falló en audit por HTTP 404. La URL del tarball se corrigió a [la referencia oficial de GCC 16.1](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc-html.tar.gz), distinta de la raíz de páginas HTML. El commit de corrección no certifica que el inventario completo o el flujo de traducción hayan finalizado. No se activa la API de pago con esta corrección; comprobar el resultado del job audit.
+La [ejecución del 27-11-2026](https://github.com/DeRootty/maGNUx/actions/runs/46049029374) superó selftest pero falló en audit por HTTP 404. La URL del tarball se corrigió a [la referencia oficial de GCC 16.1](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc-html.tar.gz), distinta de la raíz de páginas HTML. Las [dos ejecuciones posteriores](https://github.com/DeRootty/maGNUx/actions/runs/46300489279) terminaron con éxito. Se verificaron selftest y audit en el segundo run: 525 páginas y 44.363 segmentos inventariados, 0 procesados por el motor automático. El job translate quedó omitido; no se ha activado la API de pago. La auditoría no certifica fidelidad de traducción ni cobertura editorial.
 
 ## Control de calidad y límites
 
@@ -27,7 +27,7 @@ La [ejecución del 27-11-2026](https://github.com/DeRootty/maGNUx/actions/runs/4
 - El inventario contabiliza páginas del archivo oficial y segmentos; no demuestra que la traducción sea semánticamente completa o correcta. Se necesita cotejo de nodos y referencias con el original, revisión humana y auditoría de GFDL antes de declarar terminada la edición.
 - HTML es la referencia de fidelidad estructural. Markdown se deriva con Pandoc; la navegación a fragmentos externos puede seguir en inglés. No se garantiza equivalencia tipográfica ni se han comprobado todas las anclas.
 - Las páginas pendientes no se convierten en supuestas traducciones. Los enlaces desde los borradores a ellas llevan al original. No se publica automáticamente en therootty.online.
-- El archivo oficial puede cambiar o no estar accesible; si cambia su huella, la ejecución se detiene. El primer inventario y la prueba API real deben verificarse en Actions.
+- El archivo oficial puede cambiar o no estar accesible; si cambia su huella, la ejecución se detiene. El primer inventario ha sido verificado en Actions (29-11-2026); la prueba API real permanece pendiente.
 
 ## Ejecución local opcional
 
