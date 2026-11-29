@@ -49,7 +49,11 @@
 | 0041 | invoke.texi, 11247–11486, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.9](03-09-advertencias.md) | Traducido; revisión humana y cotejo HTML pendientes |
 | 0042 | invoke.texi, 11487–11528, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.9](03-09-advertencias.md) | Traducido; sección completa según la cola; revisión humana y cotejo HTML pendientes |
 | 0043 | invoke.texi, 11529–11772, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.10](03-10-analisis-estatico.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes; recuperado de la rama de exportación |
+| 0044 | invoke.texi, 11773–12009, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.10](03-10-analisis-estatico.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0045 | invoke.texi, 12010–12242, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.10](03-10-analisis-estatico.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0046 | invoke.texi, 12243–12499, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.10](03-10-analisis-estatico.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0047 | invoke.texi, 12500–12752, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.10](03-10-analisis-estatico.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 
-**Próximo:** [0044-03-10-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-10/0044-03-10-invoke.texi), líneas 11773–12009, entrada `-Wno-analyzer-fd-type-mismatch`. Bloque 0043 recuperado directamente de la rama de exportación; blob `1e4d658a7e4116a5592187c82b3a4a4263c6c08d`.
+**Próximo:** [0048-03-10-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-10/0048-03-10-invoke.texi), líneas 12753–12778, entrada `-fdump-analyzer-json`. Los cuatro archivos 0044–0047 aportados coinciden por SHA de blob con los de la rama de exportación.
 
-No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La entrega 0043 se basa en el fragmento recuperado de la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
+No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La entrega 0044–0047 se basa en los fragmentos aportados por el usuario y cotejados con la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
