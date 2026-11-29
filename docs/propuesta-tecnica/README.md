@@ -20,6 +20,10 @@ Esta sección abre la lectura técnica de maGNUx. Su función es condensar la hi
 
 ---
 
+## Documentación provisional en revisión
+
+La [auditoría de publicación](../gestion-ramas.md#documentación-rgba-pendiente-de-integración-selectiva) enlaza la especificación de sesión RGBA, el ADR y la matriz de refundición en su revisión original. [PR #48](https://github.com/DeRootty/maGNUx/pull/48): borrador, sin integración automática.
+
 ## Criterio de absorción
 
 Los documentos históricos dejan de ser entradas alternativas de lectura. Sus conceptos quedan refundidos en esta secuencia:
