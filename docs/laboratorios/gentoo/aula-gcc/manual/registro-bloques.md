@@ -53,7 +53,8 @@
 | 0045 | invoke.texi, 12010–12242, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.10](03-10-analisis-estatico.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 | 0046 | invoke.texi, 12243–12499, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.10](03-10-analisis-estatico.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 | 0047 | invoke.texi, 12500–12752, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.10](03-10-analisis-estatico.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0048 | invoke.texi, 12753–12778, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.10](03-10-analisis-estatico.md) | Traducido; sección completa según la cola; revisión humana y cotejo HTML pendientes |
 
-**Próximo:** [0048-03-10-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-10/0048-03-10-invoke.texi), líneas 12753–12778, entrada `-fdump-analyzer-json`. Los cuatro archivos 0044–0047 aportados coinciden por SHA de blob con los de la rama de exportación.
+**Próximo:** [0049-03-11-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-11/0049-03-11-invoke.texi), líneas 12779–13003, nodo `Debugging Options`. El archivo 0048 aportado coincide por SHA de blob con la rama de exportación (`51a40f1ea816d53f6cec3e6b4bcb17cdfd2829f1`). La sección 3.10 queda completa según la cola.
 
-No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La entrega 0044–0047 se basa en los fragmentos aportados por el usuario y cotejados con la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
+No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La entrega 0048 se basa en el fragmento aportado por el usuario y cotejado con la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
