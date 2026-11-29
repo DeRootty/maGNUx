@@ -196,6 +196,12 @@ La opción add-output añade un destino a los existentes; format/set-output pued
 **H:** separar declaración, existencia, selección y materialización; distinguir token léxico de Token semiótico, identidad de ubicación y mediación de mera transmisión. Las dependencias de compilación no constituyen contratos operativos.
 **P:** ampliar G01/G02 con matrices de opciones de macros y dependencias, .i/.d/.o y diagnósticos; registrar niveles de seguimiento y coste. Contrastar órdenes reales de Kbuild y el soporte de la versión Gentoo. No aplicar cambios globales. Ensayos pendientes.
 
+### G-N31 — Enlace, autonomía y continuidad de artefactos (GCC-N61–N63)
+
+**D:** [GCC 16.1.0, 3.16](../../laboratorios/gentoo/aula-gcc/manual/03-16-enlace.md), bloques 0079–0081: modos de salida LTO, enlace parcial, bibliotecas y archivos de arranque, PIE, enlace estático/compartido, símbolos y scripts.
+**H:** distinguir exclusión de dependencias de sustitución de sus funciones, composición de autorización, y continuidad del binario de conservación de su representación transformable. Los mapas de enlace no son tablas del Dernel. No se propone prescindir de libc o libgcc por principio ni imponer enlace estático global.
+**P:** ampliar G01/G02 con unidades C aisladas, inspeccionar órdenes reales, objetos, símbolos, mapas y dependencias; comparar variantes soportadas y registrar versión de GCC, Binutils y enlazador. Investigar freestanding por separado antes de plantear pruebas de arranque. Ensayos pendientes.
+
 ## 3. Matriz de decisiones y evidencias
 
 | Decisión o cambio | Evidencia mínima | Qué no permite concluir |
@@ -233,4 +239,4 @@ Integrar evidencia real con el [registro del laboratorio](../../laboratorios/gen
 
 El archivo [integracion-gentoo.md](../../laboratorios/gentoo/aula-gcc/integracion-gentoo.md) muestra delimitadores Markdown anómalos (backticks y signos §) en su tabla A02–A08; no se ha corregido aquí porque la revisión actual abre un cuaderno de notas, no modifica la guía de estudio. Las notas editoriales de las secciones traducidas registran discrepancias del original; comprobarlas contra el HTML oficial antes de usar ejemplos como evidencia.
 
-**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0079, sección 3.16. La sección 3.14 (0074–0078, incluida cppopts.texi) queda completa según la cola, pendiente de revisión; 3.15 ya estaba traducida. La sección 3.13 (0067–0073) queda completa según la cola, pendiente de revisión. La sección 3.12 (0052–0066) queda completa según la cola, pendiente de revisión. Las secciones 3.9 (0021–0042), 3.10 (0043–0048) y 3.11 (0049–0051) quedan completas según la cola, pendientes de revisión. G-N14–G-N30 son propuestas de contraste, no ensayos ejecutados.
+**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0082, sección 3.17. La sección 3.16 (0079–0081) queda completa según la cola, pendiente de revisión. La sección 3.14 (0074–0078, incluida cppopts.texi) queda completa según la cola, pendiente de revisión; 3.15 ya estaba traducida. La sección 3.13 (0067–0073) queda completa según la cola, pendiente de revisión. La sección 3.12 (0052–0066) queda completa según la cola, pendiente de revisión. Las secciones 3.9 (0021–0042), 3.10 (0043–0048) y 3.11 (0049–0051) quedan completas según la cola, pendientes de revisión. G-N14–G-N31 son propuestas de contraste, no ensayos ejecutados.
