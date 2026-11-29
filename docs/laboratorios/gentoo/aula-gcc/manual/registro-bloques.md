@@ -72,7 +72,11 @@
 | 0064 | invoke.texi, 16151–16358, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.12](03-12-optimizacion.md) | Traducido; revisión humana y cotejo HTML pendientes |
 | 0065 | invoke.texi, 16359–16583, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.12](03-12-optimizacion.md) | Traducido; revisión humana y cotejo HTML pendientes |
 | 0066 | invoke.texi, 16584–16818, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.12](03-12-optimizacion.md) | Traducido; sección completa según la cola; revisión humana y cotejo HTML pendientes |
+| 0067 | invoke.texi, 16819–17050, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.13](03-13-instrumentacion.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0068 | invoke.texi, 17051–17290, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.13](03-13-instrumentacion.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0069 | invoke.texi, 17291–17502, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.13](03-13-instrumentacion.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0070 | invoke.texi, 17503–17723, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.13](03-13-instrumentacion.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 
-**Próximo:** [0067-03-13-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-13/0067-03-13-invoke.texi), líneas 16819–17050, nodo `Instrumentation Options`. Los tres archivos 0064–0066 aportados coinciden por SHA de blob con la rama de exportación, verificado mediante git hash-object sobre los adjuntos. La sección 3.12 queda completa según la cola.
+**Próximo:** [0071-03-13-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-13/0071-03-13-invoke.texi), líneas 17724–17936, entrada `-fcf-protection`. Los cuatro archivos 0067–0070 aportados coinciden por SHA de blob con la rama de exportación, comprobado mediante git hash-object sobre los adjuntos.
 
-No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La entrega 0064–0066 se basa en los fragmentos aportados por el usuario y cotejados con la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
+No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La entrega 0067–0070 se basa en los fragmentos aportados por el usuario y cotejados con la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
