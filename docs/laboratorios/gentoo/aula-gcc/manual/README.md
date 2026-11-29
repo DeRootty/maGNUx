@@ -58,7 +58,7 @@ Las observaciones de investigación de maGNUx se registran fuera del texto tradu
 | 3.11 — [Depuración](03-11-depuracion.md) | Texto completo según la cola (bloques 0049–0051, líneas 12779–13306); revisión pendiente |
 | 3.12 — [Optimización](03-12-optimizacion.md) | Texto completo según la cola (bloques 0052–0066, líneas 13307–16818); revisión pendiente |
 | 3.13 — [Instrumentación](03-13-instrumentacion.md) | Texto completo según la cola (bloques 0067–0073, líneas 16819–18275); revisión pendiente |
-| 3.14 — Preprocesador | Pendiente de traducción directa |
+| 3.14 — [Preprocesador](03-14-preprocesador.md) | Texto completo según la cola (0074–0078; invoke.texi y cppopts.texi); revisión pendiente |
 | 3.15 — [Opciones para el ensamblador](03-15-ensamblador.md) | Texto completo de la sección; revisión pendiente |
 | 3.16 — Enlace | Pendiente |
 | 3.17 — Búsqueda de directorios | Pendiente |
@@ -69,6 +69,6 @@ Las observaciones de investigación de maGNUx se registran fuera del texto tradu
 | 3.22 — Cabeceras precompiladas | Pendiente |
 | 3.23 — Módulos de C++ | Pendiente |
 
-**Continuación de la cola Texinfo:** bloque `0074-03-14-invoke.texi`. Véase el [registro de entregas](registro-bloques.md).
+**Continuación de la cola Texinfo:** bloque `0079-03-16-invoke.texi`. Véase el [registro de entregas](registro-bloques.md).
 
 Los títulos pendientes no enlazan a archivos ficticios. El [índice original completo](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/) conserva el acceso a las subdivisiones de cada capítulo. Los ejercicios y las referencias a Kbuild/Portage se encuentran en la [adaptación experimental](../integracion-gentoo.md).
