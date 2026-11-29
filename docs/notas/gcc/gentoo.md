@@ -100,6 +100,12 @@ La opción add-output añade un destino a los existentes; format/set-output pued
 **H:** estudiar las opciones efectivas de GCC, Kbuild y Portage sin imponer las del manual a todo el kernel. Los avisos deben conservar su contexto de compilación y servir de evidencia candidata para el banco xGNUpeD.environment, no como prueba de legitimidad ni de estabilidad. La política de diagnósticos de herramientas de usuario puede diferir de la del kernel.
 **P:** después de reproducir G01, comparar en fuentes pequeñas las opciones generales y específicas, la forma negativa de una advertencia, -O0/-O2 y una función anotada con atributo de formato en entorno alojado e independiente; conservar orden, versión, diagnóstico, retorno y artefactos cuando existan. Para ABI/psABI, comprobar interfaces y objetivos efectivos, símbolos y layout; para cobertura, verificar soporte y registrar los límites de instrumentación. No ejecutar código de ejemplo con desbordamientos ni punteros inválidos. Incorporar resultados reales al registro de evidencia, sin sustituir G02/G03 ni abrir otro laboratorio.
 
+### G-N15 — Atributos, ciclo de vida y control de flujo (GCC-N21–N23)
+
+**D:** [GCC 16.1.0, 3.9 parcial](../../laboratorios/gentoo/aula-gcc/manual/03-09-advertencias.md), bloques 0025–0028: endurecimiento efectivo, atributos ignorados o ausentes, asignación/desasignación, niveles de uso después de liberar, inicialización, exhaustividad de estados enumerados, expansión de macros y trazabilidad de perfiles y cabeceras.
+**H:** el banco xGNUpeD.environment puede aprovechar estas categorías para formular ensayos de acoplamiento y ciclo de vida de referencias. Las advertencias del compilador no acreditan contratos semióticos, aislamiento, autorización ni ausencia de código arquitectónicamente ajeno. Las opciones efectivas del kernel se determinan mediante Kbuild y su compilador, no por una lista global impuesta al sistema.
+**P:** después de G01–G03, preparar unidades C aisladas con asignador/desasignador anotados, atributos relacionados, macro de varias sentencias, estado enumerado y niveles de variables no utilizadas. Registrar fuente original, preprocesada, compilador, dialecto, objetivo, orden efectivo, resultado y diagnóstico. Usar solo compilación para casos de comportamiento indefinido. En los ensayos de ejecución seguros, registrar la vigencia de referencias, revocación y reutilización del recurso; no afirmar que un puntero o un desplazamiento constituye por sí solo una identidad semiótica. No se abre un laboratorio nuevo ni se han ejecutado pruebas.
+
 ## 3. Matriz de decisiones y evidencias
 
 | Decisión o cambio | Evidencia mínima | Qué no permite concluir |
@@ -137,4 +143,4 @@ Integrar evidencia real con el [registro del laboratorio](../../laboratorios/gen
 
 El archivo [integracion-gentoo.md](../../laboratorios/gentoo/aula-gcc/integracion-gentoo.md) muestra delimitadores Markdown anómalos (backticks y signos §) en su tabla A02–A08; no se ha corregido aquí porque la revisión actual abre un cuaderno de notas, no modifica la guía de estudio. Las notas editoriales de las secciones traducidas registran discrepancias del original; comprobarlas contra el HTML oficial antes de usar ejemplos como evidencia.
 
-**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0025; 3.9 permanece parcial tras los bloques 0021–0024. G-N14 es una propuesta de contraste, no un ensayo ejecutado.
+**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0029; 3.9 permanece parcial tras los bloques 0021–0028. G-N14 y G-N15 son propuestas de contraste, no ensayos ejecutados.
