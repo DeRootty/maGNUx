@@ -16,6 +16,10 @@ Objetivo: procesar el manual de usuario íntegro, sin seleccionar lenguajes ni a
 
 La salida se guarda bajo docs/laboratorios/gentoo/aula-gcc/manual/automatizado: fuente.json fija la huella SHA-256 del archivo, estado/ guarda segmentos y modelos, cobertura.json registra el inventario, html/ y markdown/ contienen solo páginas con todos sus segmentos procesados. README.md se genera cuando se ejecuta la traducción. No se sobrescriben los capítulos ya escritos. Los archivos legales en inglés se preservan adicionalmente; las traducciones legales son informativas. El texto automático no sustituye al aviso original ni acredita conformidad jurídica.
 
+## Incidencia de auditoría — 29-11-2026
+
+La [ejecución del 27-11-2026](https://github.com/DeRootty/maGNUx/actions/runs/46049029374) superó selftest pero falló en audit por HTTP 404. La URL del tarball se corrigió a [la referencia oficial de GCC 16.1](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc-html.tar.gz), distinta de la raíz de páginas HTML. El commit de corrección no certifica que el inventario completo o el flujo de traducción hayan finalizado. No se activa la API de pago con esta corrección; comprobar el resultado del job audit.
+
 ## Control de calidad y límites
 
 - Se preservan etiquetas y anclas de HTML, código en elementos pre/code/samp/kbd/var/tt y nombres de opciones detectados; se comprueban marcadores e IDs de cada lote. El texto alternativo y los títulos visibles se incluyen.
