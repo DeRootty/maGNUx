@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0095–0114; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [invoke.texi, líneas 21145–25735](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L25735), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`. GCC 16.1.0.
+**Estado:** traducción parcial, bloques 0095–0116; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [invoke.texi, líneas 21145–26294](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L26294), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`. GCC 16.1.0.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0095, invoke.texi 21145–21414 -->
@@ -4859,10 +4859,659 @@ Habilita stubs PIC de estilo AT&T. Es el valor predeterminado cuando lo admite l
 
 <!-- @opindex fno-constant-cfstrings -->
 
+
+<!-- Bloque 0115, invoke.texi 25736–26025 -->
+
+### -mconstant-cfstrings
+
+### -fconstant-cfstrings
+
+Cuando se utiliza el runtime NeXT (el predeterminado en estos sistemas), anula cualquier ajuste de `-fconstant-string-class` y hace que los literales `@"..."` se dispongan como cadenas constantes CoreFoundation.
+
+`-fconstant-cfstrings` es un alias de `-mconstant-cfstrings`.
+
+<!-- @opindex mdynamic-no-pic -->
+
+<!-- @opindex mno-dynamic-no-pic -->
+
+### -mdynamic-no-pic
+
+Genera código adecuado para ejecutables (no bibliotecas compartidas). Es incompatible con `-fpic`, `-fPIC`, `-fpie` o `-fPIE`.
+
+<!-- @opindex mfix-and-continue -->
+
+<!-- @opindex mno-fix-and-continue -->
+
+<!-- @opindex ffix-and-continue -->
+
+<!-- @opindex findirect-data -->
+
+### -mfix-and-continue
+
+### -ffix-and-continue
+
+### -findirect-data
+
+Genera código adecuado para desarrollo de respuesta rápida, por ejemplo, para permitir que GDB cargue dinámicamente archivos `.o` en programas que ya están ejecutándose. `-findirect-data` y `-ffix-and-continue` se proporcionan por compatibilidad con versiones anteriores.
+
+<!-- @opindex mkernel -->
+
+<!-- @opindex mno-kernel -->
+
+### -mkernel
+
+Habilita el modo de desarrollo de kernel. `-mkernel` establece `-static`, `-fno-common`, `-fno-use-cxa-atexit`, `-fno-exceptions`, `-fno-non-call-exceptions`, `-fapple-kext`, `-fno-weak` y `-fno-rtti` donde sean aplicables. Este modo establece también `-mno-altivec`, `-msoft-float`, `-fno-builtin` y `-mlong-branch` para objetivos PowerPC.
+
+<!-- @opindex mmacosx-version-min -->
+
+<!-- @opindex asm_macosx_version_min -->
+
+### -mmacosx-version-min=version
+
+### -asm_macosx_version_min=version
+
+`-mmacosx-version-min` especifica que la versión más antigua de MacOS X en la que se ejecutará este ejecutable es version. Los valores típicos admitidos para version incluyen `12`, `10.12` y `10.5.8`.
+
+Si el compilador se construyó para utilizar por defecto las cabeceras del sistema, el valor predeterminado de esta opción es la versión del sistema en el que se ejecuta el compilador; en caso contrario, se eligen por defecto opciones compatibles con tantos sistemas y bases de código como sea posible.
+
+`-asm_macosx_version_min=version` es similar, pero el controlador GCC transmite la información de version únicamente al ensamblador.
+
+<!-- @opindex mone-byte-bool -->
+
+### -mone-byte-bool
+
+Anula los valores predeterminados de `bool` para que `sizeof(bool)==1`. Por defecto `sizeof(bool)` es `4` al compilar para Darwin/PowerPC y `1` al compilar para Darwin/x86, por lo que no tiene efecto en x86.
+
+**Advertencia:** `-mone-byte-bool` hace que GCC genere código que no es compatible binariamente con el generado sin esa opción. Su uso puede requerir recompilar todos los demás módulos de un programa, incluidas las bibliotecas del sistema. Utilícela para ajustarse a un modelo de datos no predeterminado.
+
+<!-- @opindex msymbol-stubs -->
+
+<!-- @opindex mno-symbol-stubs -->
+
+### -msymbol-stubs
+
+### -mno-symbol-stubs
+
+Fuerza la generación de stubs de indirección de símbolos externos para referencias PIC. De manera predeterminada se habilita automáticamente si la versión del enlazador objetivo (`-mtarget-linker`) es lo suficientemente antigua como para requerirlos.
+
+<!-- @opindex mtarget-linker -->
+
+### -mtarget-linker=version
+
+### -mtarget-linker version
+
+Especifica la versión de `ld64` objetivo, anulando cualquier versión especificada en la configuración de GCC. Las versiones más recientes del enlazador admiten mejoras de generación de código en algunos casos, por ejemplo, para código PIC.
+
+<!-- @opindex ObjC -->
+
+### -ObjC
+
+Equivale a `-x objective-c`; especifica que la entrada es código fuente Objective-C.
+
+<!-- @opindex ObjC++ -->
+
+### -ObjC++
+
+Equivale a `-x objective-c++`; especifica que la entrada es código fuente Objective-C++.
+
+<!-- @opindex Wnonportable-cfstrings -->
+
+<!-- @opindex Wno-nonportable-cfstrings -->
+
+### -Wnonportable-cfstrings
+
+### -Wno-nonportable-cfstrings
+
+Advierte si los objetos de cadena constante CoreFoundation contienen caracteres no portables. Esta advertencia está habilitada por defecto.
+
+<!-- @opindex all_load -->
+
+### -all_load
+
+Carga todos los miembros de las bibliotecas estáticas de archivos agrupados. Véase man ld(1) para más información.
+
+<!-- @opindex arch_errors_fatal -->
+
+### -arch_errors_fatal
+
+Hace fatales los errores relacionados con archivos de arquitectura incorrecta.
+
+<!-- @opindex bind_at_load -->
+
+### -bind_at_load
+
+Hace que el archivo de salida se marque de modo que el enlazador dinámico resuelva todas las referencias indefinidas cuando se cargue o inicie el archivo.
+
+<!-- @opindex bundle -->
+
+### -bundle
+
+Produce un archivo en formato de bundle Mach-O. Véase man ld(1) para más información.
+
+<!-- @opindex bundle_loader -->
+
+### -bundle_loader executable
+
+Especifica el ejecutable que cargará el archivo de salida de construcción que se está enlazando. Véase man ld(1) para más información.
+
+<!-- @opindex dynamiclib -->
+
+### -dynamiclib
+
+Al recibir esta opción, GCC produce una biblioteca dinámica en lugar de un ejecutable durante el enlace, utilizando la orden Darwin `libtool`.
+
+<!-- @opindex force_cpusubtype_ALL -->
+
+### -force_cpusubtype_ALL
+
+Hace que el archivo de salida de GCC tenga el subtipo `ALL`, en lugar de uno controlado por `-mcpu` o `-march`.
+
+<!-- @opindex nodefaultrpaths -->
+
+### -nodefaultrpaths
+
+No añade rutas de ejecución predeterminadas para los directorios de bibliotecas del compilador a ejecutables, módulos o bibliotecas dinámicas. En macOS 10.5 y posteriores se añade por defecto la ruta de ejecución incrustada salvo que el usuario añada `-nodefaultrpaths` a la orden de enlace. Las rutas de ejecución son necesarias (y por ello obligatorias) para construir en macOS 10.11 o posterior.
+
+<!-- @opindex nodefaultexport -->
+
+### -nodefaultexport
+
+No añade exportaciones predeterminadas de símbolos a módulos o bibliotecas dinámicas.
+
+<!-- @opindex allowable_client -->
+
+<!-- @opindex client_name -->
+
+<!-- @opindex compatibility_version -->
+
+<!-- @opindex current_version -->
+
+<!-- @opindex dead_strip -->
+
+<!-- @opindex dylib_file -->
+
+<!-- @opindex dylinker -->
+
+<!-- @opindex dylinker_install_name -->
+
+<!-- @opindex dynamic -->
+
+<!-- @opindex exported_symbols_list -->
+
+<!-- @opindex filelist -->
+
+<!-- @opindex flat_namespace -->
+
+<!-- @opindex force_flat_namespace -->
+
+<!-- @opindex framework -->
+
+<!-- @opindex headerpad_max_install_names -->
+
+<!-- @opindex image_base -->
+
+<!-- @opindex init -->
+
+<!-- @opindex install_name -->
+
+<!-- @opindex keep_private_externs -->
+
+<!-- @opindex pagezero_size -->
+
+<!-- @opindex read_only_relocs -->
+
+<!-- @opindex sectalign -->
+
+<!-- @opindex sectcreate -->
+
+<!-- @opindex seg_addr_table -->
+
+<!-- @opindex seg1addr -->
+
+<!-- @opindex segaddr -->
+
+<!-- @opindex segprot -->
+
+<!-- @opindex segs_read_only_addr -->
+
+<!-- @opindex segs_read_write_addr -->
+
+<!-- @opindex sub_library -->
+
+<!-- @opindex sub_umbrella -->
+
+<!-- @opindex twolevel_namespace -->
+
+<!-- @opindex twolevel_namespace_hints -->
+
+<!-- @opindex umbrella -->
+
+<!-- @opindex undefined -->
+
+<!-- @opindex unexported_symbols_list -->
+
+<!-- @opindex weak_framework -->
+
+<!-- @opindex weak_reference_mismatches -->
+
+<!-- @opindex whatsloaded -->
+
+<!-- @opindex whyload -->
+
+### -allowable_client  client_name
+
+### -client_name
+
+### -compatibility_version
+
+### -current_version
+
+### -dead_strip
+
+### -dylib_file
+
+### -dylinker
+
+### -dylinker_install_name
+
+### -dynamic
+
+### -exported_symbols_list
+
+### -filelist
+
+<!-- @need 800 -->
+
+### -flat_namespace
+
+### -force_flat_namespace
+
+### -framework
+
+### -headerpad_max_install_names
+
+### -image_base
+
+### -init symbol-name
+
+### -install_name
+
+### -keep_private_externs
+
+<!-- @need 800 -->
+
+### -pagezero_size
+
+### -preload
+
+<!-- @need 800 -->
+
+### -read_only_relocs
+
+### -sectalign
+
+### -sectcreate
+
+### -seg_addr_table
+
+### -seg1addr
+
+### -segaddr
+
+<!-- @need 800 -->
+
+### -segprot
+
+### -segs_read_only_addr
+
+### -segs_read_write_addr
+
+### -sub_library
+
+<!-- @need 800 -->
+
+### -sub_umbrella
+
+### -twolevel_namespace
+
+### -twolevel_namespace_hints
+
+### -umbrella
+
+### -undefined
+
+### -unexported_symbols_list
+
+### -weak_framework
+
+### -weak_reference_mismatches
+
+### -whatsloaded
+
+### -whyload
+
+Estas opciones se transmiten al enlazador Darwin. La página de manual del enlazador Darwin las describe detalladamente.
+
+<!-- @end table -->
+
+<!-- @node DEC Alpha Options -->
+
+## DEC Alpha — Opciones
+
+Estas opciones `-m` se definen para implementaciones DEC Alpha:
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex mno-soft-float -->
+
+<!-- @opindex msoft-float -->
+
+### -mno-soft-float
+
+### -msoft-float
+
+Utiliza (no utiliza) las instrucciones hardware de coma flotante para operaciones de coma flotante. Cuando se especifica `-msoft-float`, se utilizan funciones de `libgcc.a` para realizar dichas operaciones. Salvo que se sustituyan por rutinas que emulen las operaciones de coma flotante, o se compilen de modo que llamen a tales rutinas de emulación, estas rutinas emiten operaciones de coma flotante. Si compila para un Alpha sin operaciones de coma flotante, debe asegurarse de que la biblioteca se construya sin llamarlas.
+
+Obsérvese que las implementaciones Alpha sin operaciones de coma flotante deben disponer de registros de coma flotante.
+
+<!-- @opindex mfp-regs -->
+
+<!-- @opindex mno-fp-regs -->
+
+### -mfp-regs
+
+### -mno-fp-regs
+
+Genera código que utiliza (no utiliza) el conjunto de registros de coma flotante. `-mno-fp-regs` implica `-msoft-float`. Si no se utiliza el conjunto de registros de coma flotante, los operandos de coma flotante se pasan en registros enteros como si fueran enteros y los resultados se pasan en `$0` en lugar de `$f0`. Es una secuencia de llamadas no estándar, por lo que toda función con argumento o valor de retorno de coma flotante llamada por código compilado con `-mno-fp-regs` debe compilarse también con esa opción.
+
+Un uso típico es construir un kernel que no utilice registros de coma flotante y, por tanto, no necesite guardarlos ni restaurarlos.
+
+<!-- @opindex mieee -->
+
+### -mieee
+
+La arquitectura Alpha implementa hardware de coma flotante optimizado para el máximo rendimiento. Cumple en su mayor parte el estándar IEEE de coma flotante; sin embargo, para el cumplimiento íntegro necesita asistencia por software. Esta opción genera código plenamente conforme a IEEE salvo que no se mantiene el indicador de inexactitud (véase más abajo). Si se activa, se define durante la compilación la macro de preprocesador `_IEEE_FP`. El código resultante es menos eficiente, pero puede manejar correctamente números desnormalizados y valores IEEE excepcionales como NaN e infinito positivo/negativo. Otros compiladores Alpha denominan esta opción `-ieee_with_no_inexact`.
+
+<!-- @opindex mieee-with-inexact -->
+
+<!-- Bloque 0116, invoke.texi 26026–26294 -->
+
+### -mieee-with-inexact
+
+Como `-mieee`, salvo que el código generado también mantiene el indicador IEEE de inexactitud. Al activarla, el código generado implementa aritmética plenamente conforme a IEEE. Además de `_IEEE_FP`, se define la macro de preprocesador `_IEEE_FP_EXACT`. En algunas implementaciones Alpha el código resultante puede ejecutarse considerablemente más despacio que el generado por defecto. Puesto que muy poco código depende del indicador de inexactitud, normalmente no debería especificar esta opción. Otros compiladores Alpha la denominan `-ieee_with_inexact`.
+
+<!-- @opindex mfp-trap-mode -->
+
+### -mfp-trap-mode=trap-mode
+
+Controla qué trampas relacionadas con coma flotante están habilitadas. Otros compiladores Alpha denominan esta opción `-fptm trap-mode`. El modo de trampa puede tener uno de cuatro valores:
+
+<!-- @table @samp -->
+
+#### n
+
+Es el ajuste predeterminado (normal). Solo se habilitan las trampas que no pueden deshabilitarse por software (por ejemplo, división por cero).
+
+#### u
+
+Además de las trampas habilitadas por `n`, habilita las de subdesbordamiento.
+
+#### su
+
+Como `u`, pero las instrucciones se marcan para que sea seguro completarlas por software (véase el manual de arquitectura Alpha).
+
+#### sui
+
+Como `su`, pero se habilitan también las trampas de inexactitud.
+
+<!-- @end table -->
+
+<!-- @opindex mfp-rounding-mode -->
+
+### -mfp-rounding-mode=rounding-mode
+
+Selecciona el modo de redondeo IEEE. Otros compiladores Alpha denominan esta opción `-fprm rounding-mode`. rounding-mode puede ser:
+
+<!-- @table @samp -->
+
+#### n
+
+Modo de redondeo IEEE normal. Los números de coma flotante se redondean hacia el número de máquina más próximo o hacia el número de máquina par en caso de empate.
+
+#### m
+
+Redondea hacia menos infinito.
+
+#### c
+
+Modo de redondeo por truncamiento. Los números de coma flotante se redondean hacia cero.
+
+#### d
+
+Modo de redondeo dinámico. Un campo del registro de control de coma flotante (fpcr, véase el manual de referencia de arquitectura Alpha) controla el modo vigente. La biblioteca C inicializa este registro para redondear hacia más infinito. Así, salvo que su programa modifique fpcr, `d` corresponde a redondear hacia más infinito.
+
+<!-- @end table -->
+
+<!-- @opindex mtrap-precision -->
+
+### -mtrap-precision=trap-precision
+
+En la arquitectura Alpha, las trampas de coma flotante son imprecisas. Sin asistencia por software es imposible recuperarse de una trampa de coma flotante y normalmente debe terminarse la ejecución del programa. GCC puede generar código que ayude a los manejadores de trampas del sistema operativo a determinar la ubicación exacta que provocó una trampa de coma flotante. Según los requisitos de una aplicación, pueden seleccionarse distintos niveles de precisión:
+
+<!-- @table @samp -->
+
+#### p
+
+Precisión de programa. Es el valor predeterminado e implica que un manejador de trampas solo puede identificar qué programa provocó una excepción de coma flotante.
+
+#### f
+
+Precisión de función. El manejador puede determinar la función que provocó una excepción de coma flotante.
+
+#### i
+
+Precisión de instrucción. El manejador puede determinar la instrucción exacta que provocó una excepción de coma flotante.
+
+<!-- @end table -->
+
+Otros compiladores Alpha proporcionan las opciones equivalentes `-scope_safe` y `-resumption_safe`.
+
+<!-- @opindex mieee-conformant -->
+
+### -mieee-conformant
+
+Marca el código generado como conforme a IEEE. No debe utilizarse salvo que también se especifique `-mtrap-precision=i` y `-mfp-trap-mode=su` o `-mfp-trap-mode=sui`. Su único efecto es emitir la línea `.eflag 48` en el prólogo de función del archivo ensamblador generado.
+
+<!-- @opindex mbuild-constants -->
+
+### -mbuild-constants
+
+Normalmente GCC examina una constante entera de 32 o 64 bits para ver si puede construirla a partir de constantes menores en dos o tres instrucciones. Si no puede, emite la constante como literal y genera código para cargarla del segmento de datos en ejecución.
+
+Utilice esta opción para exigir que GCC construya todas las constantes enteras mediante código, aunque sean necesarias más instrucciones (el máximo es seis).
+
+Normalmente se utiliza para construir un cargador dinámico de bibliotecas compartidas. Siendo él mismo una biblioteca compartida, debe reubicarse en memoria antes de poder encontrar las variables y constantes de su propio segmento de datos.
+
+<!-- @opindex mbwx -->
+
+<!-- @opindex mno-bwx -->
+
+<!-- @opindex mcix -->
+
+<!-- @opindex mno-cix -->
+
+<!-- @opindex mfix -->
+
+<!-- @opindex mno-fix -->
+
+<!-- @opindex mmax -->
+
+<!-- @opindex mno-max -->
+
+### -mbwx
+
+### -mno-bwx
+
+### -mcix
+
+### -mno-cix
+
+### -mfix
+
+### -mno-fix
+
+### -mmax
+
+### -mno-max
+
+Indica si GCC debe generar código que utilice los conjuntos opcionales de instrucciones BWX, CIX, FIX y MAX. Por defecto utiliza los conjuntos admitidos por el tipo de CPU especificado mediante `-mcpu=` o el de la CPU en que se construyó GCC si no se especifica ninguno.
+
+<!-- @opindex msafe-bwa -->
+
+<!-- @opindex mno-safe-bwa -->
+
+### -msafe-bwa
+
+### -mno-safe-bwa
+
+Indica si, en ausencia del conjunto opcional BWX, GCC debe generar código seguro para múltiples hilos y señales asíncronas en accesos a memoria de bytes y palabras alineadas.
+
+<!-- @opindex msafe-partial -->
+
+<!-- @opindex mno-safe-partial -->
+
+### -msafe-partial
+
+### -mno-safe-partial
+
+Indica si GCC debe generar código seguro para múltiples hilos y señales asíncronas para accesos parciales a memoria, incluidos accesos por partes a datos no alineados y accesos por bloques a las partes iniciales y finales de tipos agregados u otros objetos que no comiencen y terminen, respectivamente, en un límite de datos alineado de 64 bits.
+
+<!-- @opindex mfloat-vax -->
+
+<!-- @opindex mfloat-ieee -->
+
+### -mfloat-vax
+
+### -mfloat-ieee
+
+Genera código que utiliza (no utiliza) aritmética de coma flotante VAX F y G en lugar de precisión simple y doble IEEE.
+
+<!-- @opindex mexplicit-relocs -->
+
+<!-- @opindex mno-explicit-relocs -->
+
+### -mexplicit-relocs
+
+### -mno-explicit-relocs
+
+Los ensambladores Alpha antiguos no permitían generar reubicaciones de símbolos salvo mediante macros del ensamblador. El uso de estas macros no permite una planificación óptima de instrucciones. GNU Binutils desde la versión 2.12 admite una sintaxis nueva que permite al compilador marcar explícitamente qué reubicaciones deben aplicarse a qué instrucciones. Es útil principalmente para depuración, dado que GCC detecta las capacidades del ensamblador cuando se construye y ajusta el valor predeterminado en consecuencia.
+
+<!-- @opindex msmall-data -->
+
+<!-- @opindex mlarge-data -->
+
+### -msmall-data
+
+### -mlarge-data
+
+Cuando está en vigor `-mexplicit-relocs`, se accede a datos estáticos mediante reubicaciones relativas a gp. Con `-msmall-data`, los objetos de hasta 8 bytes se colocan en una zona de datos pequeños (secciones `.sdata` y `.sbss`) y se accede mediante reubicaciones de 16 bits respecto al registro `$gp`. Esto limita el tamaño de dicha zona a 64 KB, pero permite acceder directamente a las variables mediante una sola instrucción.
+
+El valor predeterminado es `-mlarge-data`. Con esta opción, la zona de datos se limita a algo menos de 2 GB. Los programas que necesitan más de 2 GB de datos deben utilizar `malloc` o `mmap` para asignarlos en el heap en lugar del segmento de datos del programa.
+
+Al generar código para bibliotecas compartidas, `-fpic` implica `-msmall-data` y `-fPIC` implica `-mlarge-data`.
+
+<!-- @opindex msmall-text -->
+
+<!-- @opindex mlarge-text -->
+
+### -msmall-text
+
+### -mlarge-text
+
+Con `-msmall-text`, el compilador presupone que el código de todo el programa (o biblioteca compartida) cabe en 4 MB y, por tanto, es alcanzable mediante una instrucción de salto. Con `-msmall-data`, puede presuponer que todos los símbolos locales comparten el mismo valor `$gp` y reducir de 4 a 1 el número de instrucciones necesarias para una llamada de función.
+
+El valor predeterminado es `-mlarge-text`.
+
+<!-- @opindex mcpu -->
+
+### -mcpu=cpu_type
+
+Establece el conjunto de instrucciones y los parámetros de planificación de instrucciones para el tipo de máquina cpu_type. Puede especificar el nombre de estilo `EV` o el número de chip correspondiente. GCC admite parámetros de planificación para las familias EV4, EV5 y EV6 y selecciona los valores predeterminados del conjunto de instrucciones según el procesador especificado. Si no especifica ninguno, GCC utiliza por defecto el procesador en el que se construyó el compilador.
+
+Los valores admitidos de cpu_type son:
+
+<!-- @table @samp -->
+
+#### ev4
+
+#### ev45
+
+#### 21064
+
+Planifica como EV4 y no tiene extensiones del conjunto de instrucciones.
+
+#### ev5
+
+#### 21164
+
+Planifica como EV5 y no tiene extensiones del conjunto de instrucciones.
+
+#### ev56
+
+#### 21164a
+
+Planifica como EV5 y admite la extensión BWX.
+
+#### pca56
+
+#### 21164pc
+
+#### 21164PC
+
+Planifica como EV5 y admite las extensiones BWX y MAX.
+
+#### ev6
+
+#### 21264
+
+Planifica como EV6 y admite las extensiones BWX, FIX y MAX.
+
+#### ev67
+
+#### 21264a
+
+Planifica como EV6 y admite las extensiones BWX, CIX, FIX y MAX.
+
+<!-- @end table -->
+
+Las cadenas de herramientas nativas admiten también el valor `native`, que selecciona la mejor opción de arquitectura para el procesador anfitrión. `-mcpu=native` no tiene efecto si GCC no reconoce el procesador.
+
+<!-- @opindex mtune -->
+
+### -mtune=cpu_type
+
+Establece únicamente los parámetros de planificación de instrucciones para el tipo de máquina cpu_type. No cambia el conjunto de instrucciones.
+
+Las cadenas de herramientas nativas admiten también `native`, que selecciona la mejor opción de arquitectura para el procesador anfitrión. `-mtune=native` no tiene efecto si GCC no reconoce el procesador.
+
+<!-- @opindex mmemory-latency -->
+
+### -mmemory-latency=time
+
+Establece la latencia que el planificador debe presuponer para las referencias típicas a memoria tal como las percibe la aplicación. Esta cifra depende en gran medida de los patrones de acceso a memoria utilizados por la aplicación y del tamaño de la caché externa de la máquina.
+
+Las opciones válidas para time son:
+
+<!-- @table @samp -->
+
+#### number
+
+Un número decimal que representa ciclos de reloj.
+
 ---
 
 **Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los adjuntos 0095–0102 coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM queda completo en 0106; AVR continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; queda abierta la tabla de macros AVR al final. Los ocho adjuntos 0103–0110 coinciden por SHA de blob con la rama de exportación. Se incorpora avr-mmcu.texi (copyright © 2012–2026 FSF, generado automáticamente) en el punto @include; los 17 grupos y nombres de dispositivos se conservan. Se conserva la discrepancia del original entre CVE-2021-365465 en el texto y 2021-35465 en la opción, así como -fstack-protector-guard=tls y -mno-apcs-leaf-frame, pendientes de cotejo. Los ejemplos se conservan con escapes Texinfo decodificados. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
 
-**Punto de continuación:** bloque `0115-03-20-invoke.texi`, entrada -mconstant-cfstrings (Darwin).
+**Punto de continuación:** bloque `0117-03-20-invoke.texi`, continuación de -mmemory-latency (DEC Alpha).
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md)
