@@ -2,9 +2,49 @@
 
 > [🏠 Inicio](../README.md) · [📚 Documentación](README.md)
 
-**Fecha de corte:** 23 de noviembre de 2026. **Alcance:** ramas observadas del repositorio DeRootty/maGNUx y su relación con la rama predeterminada master. No se han efectuado fusiones ni eliminaciones de ramas en esta auditoría.
+**Fecha de corte histórico:** 23 de noviembre de 2026. **Actualización:** 29 de noviembre de 2026. **Alcance:** ramas observadas del repositorio DeRootty/maGNUx y su relación con la rama predeterminada master. No se han efectuado fusiones ni eliminaciones de ramas en esta auditoría.
 
-## Tres ramas; tres funciones distintas
+## Auditoría de publicación — 29 de noviembre de 2026
+
+**Corte inspeccionado:** [master, f3db467](https://github.com/DeRootty/maGNUx/commit/f3db467be1a0e4d10564d2af39c047cb50b685d5), rama predeterminada pública. Las cifras de divergencia se refieren a ese corte, no al HEAD futuro.
+
+| Rama | Commits exclusivos de la rama / de master | Situación y decisión |
+|---|---:|---|
+| master | 0 / 0 | Línea principal de publicación. |
+| docs/nav-final-candidate | 0 / 288 | Refundición ya incorporada; conservar como referencia histórica. |
+| archive/absorbed-docs-2026-05-26 | 1 / 302 | Archivo histórico; no fusionar masivamente. |
+| docs/alfa-helice-continuidad-20261125 | 16 / 242 | Rama divergente. Los documentos centrales de Alfa están en master, con ampliaciones posteriores. No se ha certificado equivalencia de todos los cambios. |
+| feature/rgba-trilobytes-alpha | 25 / 242 | [PR #48](https://github.com/DeRootty/maGNUx/pull/48) abierto en borrador; no fusionado. Requiere revisión selectiva antes de modificar el corpus principal. |
+| export-gcc-16.1.0-pendientes | 1 / 230 | Instantánea de 383 fragmentos Texinfo originales; conservar inmutable como referencia de procedencia, no fusionar con la traducción. |
+
+### Traducción y notas publicadas
+
+Los 383 fragmentos de la rama de exportación tienen numeración consecutiva, sin duplicados. Se han cotejado las 118 filas de [registro de bloques](laboratorios/gentoo/aula-gcc/manual/registro-bloques.md) con el inventario original: coinciden archivo, blob, intervalo de líneas y sección. Los ocho adjuntos 0111–0118 coinciden por hash de blob con su exportación. La última entrega está en master: 118/383 (30,81 % de la cola, no de todo el manual). La continuación es 0119 (HPPA). Las [notas GCC](notas/gcc/README.md) llegan a GCC-N83 y el [cuaderno Gentoo](notas/gcc/gentoo.md) a G-N38; no son pruebas nuevas. La revisión humana, los índices generales y el cotejo íntegro con HTML siguen pendientes.
+
+### Documentación RGBA pendiente de integración selectiva
+
+Los cuatro documentos siguientes existen en la rama de trabajo y no en sus rutas homónimas de master. Se enlazan a su revisión exacta para evitar perderlos o confundirlos con postulados aprobados:
+
+- [Constitución ecológica RGBA](https://github.com/DeRootty/maGNUx/blob/f132aa1cd6acb27a5abee8efaafa7e298fabc101/docs/manifesto/04-modelo-ecologico-rgba.md).
+- [Especificación provisional de sesión RGBA](https://github.com/DeRootty/maGNUx/blob/f132aa1cd6acb27a5abee8efaafa7e298fabc101/docs/propuesta-tecnica/04-sesion-rgba-spec.md).
+- [ADR-0001: composición y autoridad](https://github.com/DeRootty/maGNUx/blob/f132aa1cd6acb27a5abee8efaafa7e298fabc101/docs/propuesta-tecnica/adr-0001-composicion-rgba.md).
+- [Matriz de refundición](https://github.com/DeRootty/maGNUx/blob/f132aa1cd6acb27a5abee8efaafa7e298fabc101/docs/propuesta-tecnica/matriz-refundicion-rgba.md).
+
+En master se encuentran [Hélice y Alfa](manifesto/04-helice-alfa-continuidad.md), [dominio Alfa](arquitectura/07-dominio-alfa.md), [usuario Alfa](identidad/12-usuario-alfa.md) y [observabilidad](propuesta-tecnica/04-alfa-observabilidad-spec.md), con ampliaciones respecto de la rama de Alfa. Esto no equivale a afirmar que las ramas divergentes se hayan absorbido íntegramente. No se fusiona el PR #48 ni se elimina ninguna rama.
+
+### Navegación y automatización
+
+Se inspeccionó el árbol completo de master (296 entradas, 206 archivos Markdown), 48 documentos de la ruta principal, manual y notas; 656 enlaces relativos a archivos/directorios comprobados contra el árbol, sin destinos inexistentes detectados en esa muestra. No se verificaron todas las anclas ni todos los archivos Markdown. El informe histórico se conserva en [LINK_CHECK_REPORT.md](../LINK_CHECK_REPORT.md).
+
+El workflow de GCC registró un fallo HTTP 404 el 27 de noviembre, y dos ejecuciones posteriores omitidas; se ha corregido la URL del tarball a la publicada por [GCC 16.1](https://gcc.gnu.org/onlinedocs/16.1.0/). Véase [commit de corrección](https://github.com/DeRootty/maGNUx/commit/61255f47356ddd75953a6207784518da0cc1e86f) y [ejecuciones](https://github.com/DeRootty/maGNUx/actions/workflows/gcc-translation.yml). La corrección no acredita una ejecución satisfactoria, no activa traducción de pago y no cambia la edición de trabajo.
+
+### Límites de esta auditoría
+
+Se conserva la distinción entre documentación publicada, hipótesis pendientes de aprobación, experimentos no ejecutados y ramas de trabajo. No se ha hecho una comprobación semántica exhaustiva de todas las ramas ni una validación de implementación. Las conversaciones conceptuales aún no consolidadas (incluida la formulación detallada de RAM semiótica, Token, ID–Action–Reaction y feed) necesitan una revisión documental específica que preserve autoría, aportaciones asistidas y decisiones abiertas; no se dan por incorporadas al manifiesto por la sola presencia de notas GCC relacionadas. No se ha desplegado el sitio web externo ni modificado el kernel.
+
+---
+
+## Auditoría histórica: tres ramas; tres funciones distintas
 
 | Rama | Estado histórico comprobado | Uso aconsejado |
 |---|---|---|
