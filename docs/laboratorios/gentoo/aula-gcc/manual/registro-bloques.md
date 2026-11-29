@@ -48,7 +48,8 @@
 | 0040 | invoke.texi, 10997–11246, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.9](03-09-advertencias.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 | 0041 | invoke.texi, 11247–11486, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.9](03-09-advertencias.md) | Traducido; revisión humana y cotejo HTML pendientes |
 | 0042 | invoke.texi, 11487–11528, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.9](03-09-advertencias.md) | Traducido; sección completa según la cola; revisión humana y cotejo HTML pendientes |
+| 0043 | invoke.texi, 11529–11772, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.10](03-10-analisis-estatico.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes; recuperado de la rama de exportación |
 
-**Próximo:** [0043-03-10-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-10/0043-03-10-invoke.texi), líneas 11529–11772, nodo Static Analyzer Options. La sección 3.9 queda cerrada según la cola, incluida la incorporación de cppwarnopts.texi. Los archivos 0041–0042 aportados coinciden por SHA de blob con los de la rama de exportación.
+**Próximo:** [0044-03-10-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-10/0044-03-10-invoke.texi), líneas 11773–12009, entrada `-Wno-analyzer-fd-type-mismatch`. Bloque 0043 recuperado directamente de la rama de exportación; blob `1e4d658a7e4116a5592187c82b3a4a4263c6c08d`.
 
-No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La traducción se basa en el fragmento aportado por el usuario; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
+No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La entrega 0043 se basa en el fragmento recuperado de la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
