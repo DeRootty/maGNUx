@@ -84,7 +84,10 @@
 | 0076 | cppopts.texi, 254–473, blob 94490775509f4b240551d5e4b0592a721f99ad21 | [3.14](03-14-preprocesador.md) | Traducido; revisión humana y cotejo HTML pendientes |
 | 0077 | cppopts.texi, 474–636, blob 94490775509f4b240551d5e4b0592a721f99ad21 | [3.14](03-14-preprocesador.md) | Traducido; revisión humana y cotejo HTML pendientes |
 | 0078 | invoke.texi, 18297–18336, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.14](03-14-preprocesador.md) | Traducido; sección completa según la cola; revisión humana y cotejo HTML pendientes |
+| 0079 | invoke.texi, 18363–18600, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.16](03-16-enlace.md) | Traducido; revisión humana y cotejo HTML pendientes |
+| 0080 | invoke.texi, 18601–18819, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.16](03-16-enlace.md) | Traducido; revisión humana y cotejo HTML pendientes |
+| 0081 | invoke.texi, 18820–18831, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.16](03-16-enlace.md) | Traducido; sección completa según la cola; revisión humana y cotejo HTML pendientes |
 
-**Próximo:** [0079-03-16-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-16/0079-03-16-invoke.texi), líneas 18363–18600, nodo `Link Options`. Los cinco adjuntos 0074–0078 coinciden por SHA de blob con la rama de exportación, comprobado mediante git hash-object. La inclusión de cppopts.texi se conserva en su punto original; 3.15 ya estaba traducida y no forma parte de esta cola pendiente.
+**Próximo:** [0082-03-17-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-17/0082-03-17-invoke.texi), líneas 18832–18842, nodo `Directory Options`, con inclusión de cppdiropts.texi. Los tres adjuntos 0079–0081 coinciden por SHA de blob con la rama de exportación, comprobado mediante git hash-object. La sección 3.16 queda completa según la cola.
 
-No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La entrega 0074–0078 se basa en los fragmentos aportados por el usuario y cotejados con la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
+No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La entrega 0079–0081 se basa en los fragmentos aportados por el usuario y cotejados con la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
