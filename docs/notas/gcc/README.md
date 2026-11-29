@@ -371,6 +371,26 @@ Fuente: [3.13, bloques 0071–0073](../../laboratorios/gentoo/aula-gcc/manual/03
 
 Fuente: [3.14, bloques 0074–0078](../../laboratorios/gentoo/aula-gcc/manual/03-14-preprocesador.md), invoke.texi 18276–18336 y cppopts.texi 1–636 en el punto de inclusión. Sección completa según la cola; revisión y cotejo HTML pendientes. No se han ejecutado ensayos.
 
+### GCC-N61 — Enlace incremental y continuidad de representaciones (3.16, 0079)
+
+**D:** -flinker-output distingue exec, dyn, pie, rel y nolto-rel. rel conserva y preoptimiza el código intermedio; con -ffat-lto-objects también produce código para un enlace posterior no LTO. nolto-rel fuerza generación de código y elimina la representación intermedia para optimizaciones posteriores. El enlace incremental mixto requiere GNU Binutils 2.44 o posterior según el manual; si algún objeto no permite LTO, el plugin advierte y adopta nolto-rel.
+**H:** interés muy alto para LinuxZ y la hélice de continuidad. Un artefacto utilizable en el presente no conserva necesariamente las capacidades de transformación futuras de sus componentes. Distinguir continuidad de ejecución, continuidad de construcción y conservación de representaciones intermedias. La pérdida de capacidad de optimización posterior no equivale por sí sola a incumplimiento contractual. La decisión debe contrastarse con el alcance real de cada artefacto y la compatibilidad de herramientas.
+**P:** comparar enlace parcial de unidades pequeñas LTO/no LTO, rel/nolto-rel, archivos .a y objetos fat/no fat; inspeccionar secciones ELF, símbolos, avisos y resultado. Verificar versión de Binutils y plugin antes de experimentar; no extrapolar a Kbuild.
+
+### GCC-N62 — Autonomía, dependencias implícitas y compatibilidad de ejecución (3.16, 0079–0080)
+
+**D:** -nostartfiles, -nodefaultlibs, -nolibc y -nostdlib excluyen componentes diferentes. El compilador puede seguir generando referencias a memcmp, memset, memcpy, memmove y subrutinas de libgcc. El manual distingue PIE dinámico, PIE estático y enlace estático; el orden de bibliotecas influye en la resolución de símbolos. Los modos de libgcc y las bibliotecas de sanitizadores y C++ permiten elegir enlaces estáticos o compartidos selectivamente. La propagación de excepciones entre bibliotecas exige condiciones específicas de soporte.
+**H:** relevancia muy alta para el acoplamiento ROOT–COMM y xGNUpeD.environment. La exclusión de una biblioteca no elimina necesariamente la necesidad funcional que satisfacía. Diferenciar independencia de una implementación concreta, autonomía de construcción y autonomía operativa. Un binario estático no queda por ello fuera de la dependencia del kernel, ABI o recursos materiales. La relación técnica de enlace no otorga autoridad semiótica. Antes de plantear un entorno propio, identificar servicios de arranque, soporte de lenguaje y obligaciones de interfaz que siguen siendo necesarios.
+**P:** registrar órdenes efectivas, símbolos indefinidos, segmentos, dependencias dinámicas y puntos de entrada de unidades C de control; comparar exclusiones de bibliotecas y modos de enlace soportados. Verificar proveedores alternativos de funciones necesarias en un entorno freestanding aislado, sin ejecutar binarios incompletos ni modificar el arranque activo.
+
+### GCC-N63 — Disposición, exposición y resolución de símbolos (3.16, 0080–0081)
+
+**D:** -e especifica el punto de entrada, -T selecciona un script del enlazador, -u fuerza la resolución de un símbolo mediante módulos de biblioteca, -rdynamic amplía la tabla dinámica de símbolos y -s elimina información de símbolos y reubicación según la descripción del manual. -Xlinker y -Wl transmiten argumentos al enlazador; ciertas opciones se pasan sin interpretación de GCC.
+**H:** interés alto para el inventario de puntos de anclaje y la distinción entre identidad semiótica y ubicación material. La presencia o exportación de un símbolo no equivale a permiso de invocación ni a contrato vigente. Un punto de entrada material no constituye por sí mismo una autoridad. La disposición del binario y la información disponible para observarlo son dimensiones diferenciables. Un mapa de enlace describe la construcción, no las tablas administrativas de memoria semiótica del Dernel.
+**P:** comparar mapas de enlace, símbolos y secciones con opciones admitidas; identificar qué información conserva el artefacto y qué evidencia externa se necesita. Contrastar scripts en programas de control sin modificar el kernel ni su cargador.
+
+Fuente: [3.16, bloques 0079–0081](../../laboratorios/gentoo/aula-gcc/manual/03-16-enlace.md), invoke.texi 18363–18831. Sección completa según la cola; revisión y cotejo HTML pendientes. No se han ejecutado ensayos.
+
 ## Prioridad de experimentación
 
 Primero reproducir las fases y argumentos de una unidad pequeña; después comprobar el efecto del dialecto/entorno, seguir una decisión Kconfig, seguir una decisión del gestor de construcción, y por último contrastar diagnósticos estructurados con evidencias independientes. El [cuaderno Gentoo](gentoo.md) concreta las preguntas en ensayos. Los otros cuadernos se desarrollarán con sus propias fuentes cuando llegue su turno.
@@ -395,4 +415,5 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 - Incorporados bloques 0067–0070; notas GCC-N52–N54; cola 0001–0070 de 383, siguiente 0071. Sin nuevos ensayos.
 - Incorporados bloques 0071–0073; cerrada la sección 3.13 según la cola. Notas GCC-N55–N57; cola 0001–0073 de 383, siguiente 0074. Sin nuevos ensayos.
 - Incorporados bloques 0074–0078; cerrada la sección 3.14 según la cola, incluida cppopts.texi. Notas GCC-N58–N60; cola 0001–0078 de 383, siguiente 0079. Sin nuevos ensayos.
-- Próximas lecturas: 3.16 en adelante, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
+- Incorporados bloques 0079–0081; cerrada la sección 3.16 según la cola. Notas GCC-N61–N63; cola 0001–0081 de 383, siguiente 0082. Sin nuevos ensayos.
+- Próximas lecturas: 3.17 en adelante, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
