@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0043–0047; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 11529–12752](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L11529-L12752) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción de la sección completa según la cola Texinfo, bloques 0043–0048; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 11529–12778](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L11529-L12778) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- @node Static Analyzer Options
@@ -1082,10 +1082,34 @@ Vuelca detalles internos sobre la búsqueda de bucles infinitos por el analizado
 <!-- @opindex fdump-analyzer-json
 -->
 
+### -fdump-analyzer-json
+
+Vuelca una representación JSON comprimida de los componentes internos del analizador en `file.analyzer.json.gz`. El formato exacto está sujeto a cambios.
+
+<!-- @opindex fdump-analyzer-state-purge -->
+
+### -fdump-analyzer-state-purge
+
+Al igual que `-fdump-analyzer-supergraph`, vuelca una representación del «supergrafo» adecuada para visualizarla con GraphViz, pero anota el grafo con información sobre qué estado se purgará en cada nodo. El grafo se escribe en `file.state-purge.dot`.
+
+<!-- @opindex fdump-analyzer-supergraph -->
+
+### -fdump-analyzer-supergraph
+
+Vuelca representaciones del «supergrafo» adecuadas para visualizarlas con GraphViz en `file.supergraph.index.kind.dot`. Estas muestran todos los grafos de flujo de control del programa en diversas etapas del análisis. El conjunto exacto de volcados y lo que muestran está sujeto a cambios.
+
+<!-- @opindex fdump-analyzer-untracked -->
+
+### -fdump-analyzer-untracked
+
+Emite advertencias personalizadas con detalles internos destinados a los desarrolladores del analizador.
+
+<!-- @end table -->
+
 ---
 
-**Nota editorial:** se conserva la lista de opciones y los marcadores de índice de Texinfo; los bloques 0043–0047 conservan los marcadores de la próxima entrada, cuyo texto empieza en 0048. Se conservan las grafías de las funciones incorporadas del original (incluidas __builtin_alloc y __builtin_alloc_with_align), la repetición final de va_list y la advertencia sobre strtok tal como figura en la fuente; pendientes de cotejo editorial. Los archivos 0044–0047 aportados coinciden por SHA de blob con la rama de exportación. Los ejemplos se han trasladado con sus comentarios originales y escapes Texinfo decodificados. Se ha traducido «sound» por «sólido» en el sentido técnico del análisis estático. El fragmento se ha recuperado directamente de la rama de exportación, blob `1e4d658a7e4116a5592187c82b3a4a4263c6c08d`. No se han ejecutado ejemplos, reconstruido los índices generales ni realizado el cotejo completo con el HTML oficial.
+**Nota editorial:** se conserva la lista de opciones y los marcadores de índice de Texinfo; los bloques 0043–0048 completan la sección según la cola, incluido el cierre de la tabla. El bloque 0048 aportado coincide por SHA de blob con la rama de exportación (`51a40f1ea816d53f6cec3e6b4bcb17cdfd2829f1`). Se conservan las grafías de las funciones incorporadas del original (incluidas __builtin_alloc y __builtin_alloc_with_align), la repetición final de va_list y la advertencia sobre strtok tal como figura en la fuente; pendientes de cotejo editorial. Los archivos 0044–0047 aportados coinciden por SHA de blob con la rama de exportación. Los ejemplos se han trasladado con sus comentarios originales y escapes Texinfo decodificados. Se ha traducido «sound» por «sólido» en el sentido técnico del análisis estático. El fragmento se ha recuperado directamente de la rama de exportación, blob `1e4d658a7e4116a5592187c82b3a4a4263c6c08d`. No se han ejecutado ejemplos, reconstruido los índices generales ni realizado el cotejo completo con el HTML oficial.
 
-**Punto de continuación:** bloque `0048-03-10-invoke.texi`, líneas 12753–12778; entrada `-fdump-analyzer-json`.
+**Punto de continuación:** bloque `0049-03-11-invoke.texi`, líneas 12779–13003; nodo `Debugging Options` (3.11).
 
-[Anterior: 3.9](03-09-advertencias.md) · [Índice](README.md)
+[Anterior: 3.9](03-09-advertencias.md) · [Índice](README.md) · 3.11 pendiente.
