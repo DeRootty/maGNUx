@@ -124,6 +124,12 @@ La opción add-output añade un destino a los existentes; format/set-output pued
 **H:** interés muy alto para xGNUpeD.environment. Separar identidad de fuente, artefacto, interfaz material, objeto y autorización semiótica. La igualdad binaria es una evidencia de reproducibilidad bajo entradas controladas, no una certificación funcional. Los avisos de disposición y prototipos ayudan a investigar compatibilidad, pero no demuestran la autoridad ni la seguridad de la interfaz.
 **P:** comparar construcciones de prueba reproducibles, fijar y registrar entradas, entorno, GCC y órdenes; registrar hashes y diferencias. Ampliar G01/G02 con trazas de declaraciones y definiciones, guardas de cabeceras, símbolos y enlace. Examinar sizeof, _Alignof, offsetof y disposición de estructuras, diferenciando ABI interna y UAPI. Compilar sin ejecutar ejemplos inválidos; conservar resultados efectivos antes de proponer criterios para LinuxZ. No se abre un laboratorio nuevo ni se han ejecutado pruebas.
 
+### G-N19 — Interferencia de caché, ajuste al silicio y transformación efectiva (GCC-N33–N34)
+
+**D:** [GCC 16.1.0, 3.9](../../laboratorios/gentoo/aula-gcc/manual/03-09-advertencias.md), bloques 0041–0042: tamaño de interferencia C++17 dependiente de -mtune/-mcpu, SIMD, límites y declaraciones de VLA, optimizaciones deshabilitadas, protección de pila y discordancias de tipos durante LTO.
+**H:** el banco xGNUpeD.environment debe diferenciar independencia lógica de objetos, interferencia material y garantías de autoridad. Preservar la estabilidad de interfaces cuando se especialice LinuxZ; no trasladar automáticamente constantes C++17 ni opciones de userland a Kbuild. La compartición falsa puede degradar rendimiento sin que exista una carrera de datos, pero evitarla no certifica aislamiento ni estabilidad.
+**P:** diseñar ensayo userland de contadores independientes contiguos y separados, afinidad y topología registradas, mediciones repetidas y control de ruido. Comparar ajuste, layout y ensamblador; registrar versión, arquitectura, flags y disponibilidad de contadores. Complementar G01/G02 con contraste entre optimización solicitada y efectiva, y pruebas de compatibilidad de tipos con LTO. No se abre otro laboratorio ni se han ejecutado pruebas.
+
 ## 3. Matriz de decisiones y evidencias
 
 | Decisión o cambio | Evidencia mínima | Qué no permite concluir |
@@ -161,4 +167,4 @@ Integrar evidencia real con el [registro del laboratorio](../../laboratorios/gen
 
 El archivo [integracion-gentoo.md](../../laboratorios/gentoo/aula-gcc/integracion-gentoo.md) muestra delimitadores Markdown anómalos (backticks y signos §) en su tabla A02–A08; no se ha corregido aquí porque la revisión actual abre un cuaderno de notas, no modifica la guía de estudio. Las notas editoriales de las secciones traducidas registran discrepancias del original; comprobarlas contra el HTML oficial antes de usar ejemplos como evidencia.
 
-**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0041; 3.9 permanece parcial tras los bloques 0021–0040. G-N14–G-N18 son propuestas de contraste, no ensayos ejecutados.
+**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0043, sección 3.10. La sección 3.9 queda completa según la cola (0021–0042), pendiente de revisión. G-N14–G-N19 son propuestas de contraste, no ensayos ejecutados.
