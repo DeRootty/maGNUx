@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0021–0035; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 6566–10002](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L10002) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción parcial, bloques 0021–0036; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 6566–10229](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L10229) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 **Fuente incluida:** [gcc/doc/cppwarnopts.texi, líneas 1–87](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/cppwarnopts.texi#L1-L87) · blob `354336c5b9091ec7ddc45ac928b7ad3b0070e3bc` · Copyright © 1999–2026 Free Software Foundation, Inc.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
@@ -2603,10 +2603,198 @@ Esta advertencia está habilitada de manera predeterminada.
 
 <!-- Fin de la inclusión cppwarnopts.texi; se retoma invoke.texi en el bloque 0036. -->
 
+<!-- Marcas de índice del bloque 0036
+@opindex Wbad-function-cast
+@opindex Wno-bad-function-cast
+@opindex Wc90-c99-compat
+@opindex Wno-c90-c99-compat
+@opindex Wc99-c11-compat
+@opindex Wno-c99-c11-compat
+@opindex Wc11-c23-compat
+@opindex Wno-c11-c23-compat
+@opindex Wc11-c2x-compat
+@opindex Wno-c11-c2x-compat
+@opindex Wc23-c2y-compat
+@opindex Wno-c23-c2y-compat
+@opindex Wc++-compat
+@opindex Wno-c++-compat
+@opindex Wc++11-compat
+@opindex Wno-c++11-compat
+@opindex Wc++14-compat
+@opindex Wno-c++14-compat
+@opindex Wc++17-compat
+@opindex Wno-c++17-compat
+@opindex Wc++20-compat
+@opindex Wno-c++20-compat
+@opindex Wc++26-compat
+@opindex Wno-c++26-compat
+@opindex Wc++11-extensions
+@opindex Wno-c++11-extensions
+@opindex Wc++14-extensions
+@opindex Wno-c++14-extensions
+@opindex Wc++17-extensions
+@opindex Wno-c++17-extensions
+@opindex Wc++20-extensions
+@opindex Wno-c++20-extensions
+@opindex Wc++23-extensions
+@opindex Wno-c++23-extensions
+@opindex Wc++26-extensions
+@opindex Wno-c++26-extensions
+@opindex Wcast-qual
+@opindex Wno-cast-qual
+@opindex Wcast-align
+@opindex Wno-cast-align
+@opindex Wcast-align=strict
+@opindex Wno-cast-align=strict
+@opindex Wcast-function-type
+@opindex Wno-cast-function-type
+@opindex Wcast-user-defined
+@opindex Wno-cast-user-defined
+@opindex Wwrite-strings
+@opindex Wno-write-strings
+@opindex Wclobbered
+@opindex Wno-clobbered
+@opindex Wcomplain-wrong-lang
+@opindex Wno-complain-wrong-lang
+-->
+
+### -Wbad-function-cast (solo C y Objective-C)
+
+Advierte cuando se convierte una llamada a función a un tipo que no coincide.
+Por ejemplo, advierte si una llamada a una función que devuelve un tipo entero se convierte a un tipo puntero.
+
+### -Wc90-c99-compat (solo C y Objective-C)
+
+Advierte sobre características no presentes en ISO C90, pero presentes en ISO C99.
+Por ejemplo, advierte sobre el uso de arrays de longitud variable, el tipo `long long`, el tipo `bool`, literales compuestos, inicializadores designados, etc. Esta opción es independiente del modo de estándar. Las advertencias se deshabilitan en la expresión que sigue a `__extension__`.
+
+### -Wc99-c11-compat (solo C y Objective-C)
+
+Advierte sobre características no presentes en ISO C99, pero presentes en ISO C11.
+Por ejemplo, advierte sobre el uso de estructuras y uniones anónimas, el calificador de tipo `_Atomic`, el especificador de clase de almacenamiento `_Thread_local`, el especificador `_Alignas`, el operador `Alignof`, la palabra clave `_Generic`, etc. Esta opción es independiente del modo de estándar. Las advertencias se deshabilitan en la expresión que sigue a `__extension__`.
+
+### -Wc11-c23-compat / -Wc11-c2x-compat (solo C y Objective-C)
+
+Advierte sobre características no presentes en ISO C11, pero presentes en ISO C23.
+Por ejemplo, advierte sobre la omisión de la cadena en `_Static_assert`, el uso de la sintaxis `[[]]` para atributos, el uso de tipos de coma flotante decimal, etc. Esta opción es independiente del modo de estándar.
+Las advertencias se deshabilitan en la expresión que sigue a `__extension__`. El nombre `-Wc11-c2x-compat` está obsoleto.
+
+Cuando no se compila en modo C23, estas advertencias se convierten en errores mediante `-pedantic-errors`.
+
+### -Wc23-c2y-compat (solo C y Objective-C)
+
+Advierte sobre características no presentes en ISO C23, pero presentes en ISO C2Y.
+Por ejemplo, advierte sobre la selección mediante `_Generic` con un nombre de tipo en lugar de una expresión. Esta opción es independiente del modo de estándar.
+Las advertencias se deshabilitan en la expresión que sigue a `__extension__`.
+
+Cuando no se compila en modo C2Y, estas advertencias se convierten en errores mediante `-pedantic-errors`.
+
+### -Wc++-compat (solo C y Objective-C)
+
+Advierte sobre construcciones de ISO C que quedan fuera del subconjunto común de ISO C e ISO C++, por ejemplo, la solicitud de conversión implícita de `void *` a un puntero a un tipo distinto de `void`.
+
+### -Wc++11-compat (solo C++ y Objective-C++)
+
+Advierte sobre construcciones de C++ cuyo significado difiere entre ISO C++ 1998 e ISO C++ 2011; por ejemplo, identificadores de ISO C++ 1998 que son palabras clave en ISO C++ 2011. Esta advertencia activa `-Wnarrowing` y está habilitada por `-Wall`.
+
+### -Wc++14-compat (solo C++ y Objective-C++)
+
+Advierte sobre construcciones de C++ cuyo significado difiere entre ISO C++ 2011 e ISO C++ 2014. Esta advertencia está habilitada por `-Wall`.
+
+### -Wc++17-compat (solo C++ y Objective-C++)
+
+Advierte sobre construcciones de C++ cuyo significado difiere entre ISO C++ 2014 e ISO C++ 2017. Esta advertencia está habilitada por `-Wall`.
+
+### -Wc++20-compat (solo C++ y Objective-C++)
+
+Advierte sobre construcciones de C++ cuyo significado difiere entre ISO C++ 2017 e ISO C++ 2020. Esta advertencia está habilitada por `-Wall`.
+
+### -Wc++26-compat (solo C++ y Objective-C++)
+
+Advierte sobre construcciones de C++ cuyo significado difiere entre ISO C++ 2023 y el próximo ISO C++ 2026. Esta advertencia está habilitada por `-Wall`.
+
+### -Wno-c++11-extensions (solo C++ y Objective-C++)
+
+No advierte sobre construcciones de C++11 en código que se está compilando con un estándar de C++ anterior. Incluso sin esta opción, algunas construcciones de C++11 solo se diagnosticarán si se utiliza `-Wpedantic`.
+
+### -Wno-c++14-extensions (solo C++ y Objective-C++)
+
+No advierte sobre construcciones de C++14 en código que se está compilando con un estándar de C++ anterior. Incluso sin esta opción, algunas construcciones de C++14 solo se diagnosticarán si se utiliza `-Wpedantic`.
+
+### -Wno-c++17-extensions (solo C++ y Objective-C++)
+
+No advierte sobre construcciones de C++17 en código que se está compilando con un estándar de C++ anterior. Incluso sin esta opción, algunas construcciones de C++17 solo se diagnosticarán si se utiliza `-Wpedantic`.
+
+### -Wno-c++20-extensions (solo C++ y Objective-C++)
+
+No advierte sobre construcciones de C++20 en código que se está compilando con un estándar de C++ anterior. Incluso sin esta opción, algunas construcciones de C++20 solo se diagnosticarán si se utiliza `-Wpedantic`.
+
+### -Wno-c++23-extensions (solo C++ y Objective-C++)
+
+No advierte sobre construcciones de C++23 en código que se está compilando con un estándar de C++ anterior. Incluso sin esta opción, algunas construcciones de C++23 solo se diagnosticarán si se utiliza `-Wpedantic`.
+
+### -Wno-c++26-extensions (solo C++ y Objective-C++)
+
+No advierte sobre construcciones de C++26 en código que se está compilando con un estándar de C++ anterior. Incluso sin esta opción, algunas construcciones de C++26 solo se diagnosticarán si se utiliza `-Wpedantic`.
+
+### -Wcast-qual
+
+Advierte siempre que se convierte un puntero de modo que se elimina un calificador de tipo del tipo apuntado. Por ejemplo, advierte si un `const char *` se convierte a un `char *` ordinario.
+
+También advierte al realizar una conversión que introduce un calificador de tipo de manera insegura. Por ejemplo, convertir `char **` a `const char **` es inseguro, como en este ejemplo:
+
+~~~c
+  /* p is char ** value.  */
+  const char **q = (const char **) p;
+  /* Assignment of readonly string to const char * is OK.  */
+  *q = "string";
+  /* Now char** pointer points to read-only memory.  */
+  **p = 'b';
+~~~
+
+### -Wcast-align
+
+Advierte siempre que se convierte un puntero de tal manera que aumenta la alineación requerida del tipo apuntado. Por ejemplo, advierte si un `char *` se convierte a `int *` en máquinas en las que solo se puede acceder a enteros en límites de dos o cuatro bytes.
+
+### -Wcast-align=strict
+
+Advierte siempre que se convierte un puntero de tal manera que aumenta la alineación requerida del tipo apuntado. Por ejemplo, advierte si un `char *` se convierte a `int *` independientemente de la máquina objetivo.
+
+### -Wcast-function-type
+
+Advierte cuando un puntero a función se convierte a un puntero a función incompatible.
+En una conversión que implique tipos de función con una lista de argumentos variable, solo se consideran los tipos de los argumentos iniciales que se proporcionan.
+Cualquier parámetro de tipo puntero coincide con cualquier otro de tipo puntero. Se ignoran las diferencias inocuas entre tipos enteros, como `int` frente a `long` en objetivos ILP32. Del mismo modo, se ignoran los calificadores de tipo. El tipo de función `void (*) (void)` es especial y coincide con todo, lo que puede utilizarse para suprimir esta advertencia.
+En una conversión que implique tipos puntero a miembro, esta advertencia se emite siempre que la conversión cambia el tipo del puntero a miembro.
+Esta advertencia está habilitada por `-Wextra`.
+
+### -Wcast-user-defined
+
+Advierte cuando una conversión a un tipo referencia no implica una conversión definida por el usuario que el programador podría esperar que se llamara.
+
+~~~cpp
+struct A { operator const int&(); } a;
+auto r = (int&)a; // warning
+~~~
+
+Esta advertencia está habilitada de manera predeterminada.
+
+### -Wwrite-strings
+
+Al compilar C, asigna a las constantes de cadena el tipo `const char[length]` de modo que copiar la dirección de una de ellas a un puntero `char *` no `const` produzca una advertencia. Estas advertencias ayudan a encontrar en tiempo de compilación código que puede intentar escribir en una constante de cadena, pero solo si se ha tenido mucho cuidado al utilizar `const` en declaraciones y prototipos. De lo contrario, solo resulta una molestia. Por eso no hicimos que `-Wall` solicitara estas advertencias.
+
+Al compilar C++, advierte sobre la conversión obsoleta de literales de cadena a `char *`. Esta advertencia está habilitada de manera predeterminada para los programas C++.
+
+Esta advertencia se convierte en error mediante `-pedantic-errors` en modo C++11 o posterior.
+
+### -Wclobbered
+
+Advierte sobre variables que podrían ser modificadas por `longjmp` o `vfork`. Esta advertencia también está habilitada por `-Wextra`.
+
 ---
 
-**Nota editorial (fuera de la traducción):** los bloques 0021–0032 cubren las líneas 6566–9521 de forma consecutiva. Los archivos 0029–0032 coinciden por SHA de blob con la rama de exportación. Las marcas de índice de esta tanda se conservan agrupadas por bloque en comentarios Markdown; los ejemplos se han trasladado desde el Texinfo, decodificando sus escapes y manteniendo los comentarios en inglés. Se agrupa la entrada negativa -Wno-stringop-overflow al cierre de 0029 con las positivas del 0030. Se conserva la redacción del original para -Wno-stringop-overread, el paréntesis sobrante en el límite de strncat y la mención de «advertencia nonstring» al final de 0031; quedan para cotejo editorial. Los archivos 0025–0028 coinciden por SHA de blob con la rama de exportación. Se ha conservado la autorreferencia del texto de -Wuse-after-free=2 («As at level 2»), así como la notación @= con su variable de operador y el identificador parm en la explicación de -Wunused-but-set-variable=3. La referencia temporal al estándar C++17 en -Wsequence-point sigue la redacción del original. Se conservan las grafías `-Wc++17compat` y `-Wc++20compat`, las entradas repetidas de `-Wincompatible-pointer-types` y los ejemplos tal como aparecen en la fuente aportada, incluido `void n (S<N>) {2}` y los tamaños de búfer de 13 y 23 bytes. Los comentarios de código se conservan en inglés; las marcas Texinfo de índice quedan en comentarios Markdown, y las tablas anidadas se representan mediante encabezados de nivel inferior. No se han ejecutado ejemplos ni reconstruido índices generales. Pendientes revisión humana y cotejo completo con el HTML oficial.
+**Nota editorial (fuera de la traducción):** los bloques 0021–0036 cubren invoke.texi, líneas 6566–10229, con la inclusión de cppwarnopts.texi, líneas 1–87, en el punto indicado por @include. Los archivos 0033–0036 coinciden por SHA de blob con la rama de exportación. Se mantienen los índices agrupados por bloque y los ejemplos originales con los escapes Texinfo decodificados. En 0036 se reúne la entrada duplicada de -Wc23-c2y-compat bajo un único encabezado y se explicita el encabezado -Wcast-align=strict, que en la fuente aparece mediante marcas de índice sin @item. Se conserva Alignof y la referencia al próximo ISO C++ 2026 tal como se redactan en el original. Los archivos 0029–0032 coinciden por SHA de blob con la rama de exportación. Las marcas de índice de esta tanda se conservan agrupadas por bloque en comentarios Markdown; los ejemplos se han trasladado desde el Texinfo, decodificando sus escapes y manteniendo los comentarios en inglés. Se agrupa la entrada negativa -Wno-stringop-overflow al cierre de 0029 con las positivas del 0030. Se conserva la redacción del original para -Wno-stringop-overread, el paréntesis sobrante en el límite de strncat y la mención de «advertencia nonstring» al final de 0031; quedan para cotejo editorial. Los archivos 0025–0028 coinciden por SHA de blob con la rama de exportación. Se ha conservado la autorreferencia del texto de -Wuse-after-free=2 («As at level 2»), así como la notación @= con su variable de operador y el identificador parm en la explicación de -Wunused-but-set-variable=3. La referencia temporal al estándar C++17 en -Wsequence-point sigue la redacción del original. Se conservan las grafías `-Wc++17compat` y `-Wc++20compat`, las entradas repetidas de `-Wincompatible-pointer-types` y los ejemplos tal como aparecen en la fuente aportada, incluido `void n (S<N>) {2}` y los tamaños de búfer de 13 y 23 bytes. Los comentarios de código se conservan en inglés; las marcas Texinfo de índice quedan en comentarios Markdown, y las tablas anidadas se representan mediante encabezados de nivel inferior. No se han ejecutado ejemplos ni reconstruido índices generales. Pendientes revisión humana y cotejo completo con el HTML oficial.
 
-**Punto de continuación:** bloque `0036-03-09-invoke.texi`, entrada `-Wbad-function-cast`.
+**Punto de continuación:** bloque `0037-03-09-invoke.texi`, líneas 10230–10506; entrada `-Wno-complain-wrong-lang`.
 
 [Anterior: 3.8](03-08-formato-diagnosticos.md) · [Índice](README.md) · 3.10 pendiente.
