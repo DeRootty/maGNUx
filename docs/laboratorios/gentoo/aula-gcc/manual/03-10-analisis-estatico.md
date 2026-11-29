@@ -1110,6 +1110,6 @@ Emite advertencias personalizadas con detalles internos destinados a los desarro
 
 **Nota editorial:** se conserva la lista de opciones y los marcadores de índice de Texinfo; los bloques 0043–0048 completan la sección según la cola, incluido el cierre de la tabla. El bloque 0048 aportado coincide por SHA de blob con la rama de exportación (`51a40f1ea816d53f6cec3e6b4bcb17cdfd2829f1`). Se conservan las grafías de las funciones incorporadas del original (incluidas __builtin_alloc y __builtin_alloc_with_align), la repetición final de va_list y la advertencia sobre strtok tal como figura en la fuente; pendientes de cotejo editorial. Los archivos 0044–0047 aportados coinciden por SHA de blob con la rama de exportación. Los ejemplos se han trasladado con sus comentarios originales y escapes Texinfo decodificados. Se ha traducido «sound» por «sólido» en el sentido técnico del análisis estático. El fragmento se ha recuperado directamente de la rama de exportación, blob `1e4d658a7e4116a5592187c82b3a4a4263c6c08d`. No se han ejecutado ejemplos, reconstruido los índices generales ni realizado el cotejo completo con el HTML oficial.
 
-**Punto de continuación:** bloque `0049-03-11-invoke.texi`, líneas 12779–13003; nodo `Debugging Options` (3.11).
+**Continuación:** [3.11 — Opciones para depurar programas](03-11-depuracion.md), bloques 0049–0051.
 
-[Anterior: 3.9](03-09-advertencias.md) · [Índice](README.md) · 3.11 pendiente.
+[Anterior: 3.9](03-09-advertencias.md) · [Índice](README.md) · [Siguiente: 3.11](03-11-depuracion.md).
