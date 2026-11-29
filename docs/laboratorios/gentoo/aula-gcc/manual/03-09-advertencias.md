@@ -2,8 +2,9 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0021–0034; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Estado:** traducción parcial, bloques 0021–0035; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
 **Original:** [gcc/doc/invoke.texi, líneas 6566–10002](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L10002) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Fuente incluida:** [gcc/doc/cppwarnopts.texi, líneas 1–87](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/cppwarnopts.texi#L1-L87) · blob `354336c5b9091ec7ddc45ac928b7ad3b0070e3bc` · Copyright © 1999–2026 Free Software Foundation, Inc.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- @node Warning Options
@@ -2521,10 +2522,91 @@ Por ejemplo, llamar a `abs(3.14)` activa la advertencia porque la función aprop
 
 <!-- @include cppwarnopts.texi: se desarrolla a continuación en el bloque 0035. -->
 
+<!-- Marcas de índice del bloque 0035
+@opindex Wcomment
+@opindex Wno-comment
+@opindex Wcomments
+@opindex Wno-comments
+@opindex Wtrigraphs
+@opindex Wno-trigraphs
+@opindex Wundef
+@opindex Wno-undef
+@opindex Wexpansion-to-defined
+@opindex Wno-expansion-to-defined
+@opindex Wunused-macros
+@opindex Wno-unused-macros
+@opindex Wno-endif-labels
+@opindex Wendif-labels
+-->
+
+<!-- Fuente incluida: gcc/doc/cppwarnopts.texi, líneas 1–87, blob 354336c5b9091ec7ddc45ac928b7ad3b0070e3bc.
+Copyright (C) 1999-2026 Free Software Foundation, Inc.
+Forma parte de los manuales de CPP y GCC. Para las condiciones de copia, véase gcc.texi.
+Opciones que afectan a las advertencias del preprocesador.
+Si se incluye este archivo con el indicador cppmanual activado, se formatea para el manual de CPP; en caso contrario, para el manual principal de GCC.
+-->
+
+### -Wcomment / -Wcomments
+
+Advierte cuando aparece una secuencia de inicio de comentario `/*` dentro de un comentario `/*`, o cuando aparece una barra invertida seguida de un salto de línea dentro de un comentario `//`.
+Esta advertencia está habilitada por `-Wall`.
+
+<!-- @anchor{Wtrigraphs} -->
+
+### -Wtrigraphs
+
+Advierte si se encuentran trígrafos que podrían cambiar el significado del programa. No se advierte sobre los trígrafos dentro de comentarios, salvo aquellos que formarían saltos de línea escapados.
+
+Esta opción está implícita en `-Wall`. Si no se especifica `-Wall`, esta opción sigue habilitada a menos que estén habilitados los trígrafos. Para obtener la conversión de trígrafos sin advertencias, pero mantener las demás advertencias de `-Wall`, utilice `-trigraphs -Wall -Wno-trigraphs`.
+
+### -Wundef
+
+Advierte si se evalúa un identificador no definido en una directiva `#if`.
+Dichos identificadores se sustituyen por cero.
+
+### -Wexpansion-to-defined
+
+Advierte siempre que se encuentra `defined` en la expansión de una macro (incluido el caso en que la macro se expande mediante una directiva `#if`).
+Este uso no es portable.
+Esta advertencia también está habilitada por `-Wpedantic` y `-Wextra`.
+
+### -Wunused-macros
+
+Advierte sobre macros definidas en el archivo principal que no se utilizan. Una macro se considera *utilizada* si se expande o se comprueba su existencia al menos una vez.
+El preprocesador también advierte si la macro no se ha utilizado en el momento en que se redefine o se elimina su definición.
+
+No se advierte sobre las macros incorporadas, las macros definidas en la línea de órdenes ni las macros definidas en archivos incluidos.
+
+*Nota:* si una macro se utiliza realmente, pero solo en bloques condicionales omitidos, el preprocesador informa de que no se utiliza. Para evitar la advertencia en tal caso, podría mejorar el ámbito de la definición de la macro, por ejemplo, trasladándola al primer bloque omitido.
+Como alternativa, podría introducir un uso ficticio con algo como:
+
+~~~c
+#if defined the_macro_causing_the_warning
+#endif
+~~~
+
+### -Wno-endif-labels
+
+No advierte cuando un `#else` o un `#endif` van seguidos de texto.
+Esto ocurre a veces en programas antiguos con código de la forma:
+
+~~~c
+#if FOO
+...
+#else FOO
+...
+#endif FOO
+~~~
+
+El segundo y el tercer `FOO` deberían estar en comentarios.
+Esta advertencia está habilitada de manera predeterminada.
+
+<!-- Fin de la inclusión cppwarnopts.texi; se retoma invoke.texi en el bloque 0036. -->
+
 ---
 
 **Nota editorial (fuera de la traducción):** los bloques 0021–0032 cubren las líneas 6566–9521 de forma consecutiva. Los archivos 0029–0032 coinciden por SHA de blob con la rama de exportación. Las marcas de índice de esta tanda se conservan agrupadas por bloque en comentarios Markdown; los ejemplos se han trasladado desde el Texinfo, decodificando sus escapes y manteniendo los comentarios en inglés. Se agrupa la entrada negativa -Wno-stringop-overflow al cierre de 0029 con las positivas del 0030. Se conserva la redacción del original para -Wno-stringop-overread, el paréntesis sobrante en el límite de strncat y la mención de «advertencia nonstring» al final de 0031; quedan para cotejo editorial. Los archivos 0025–0028 coinciden por SHA de blob con la rama de exportación. Se ha conservado la autorreferencia del texto de -Wuse-after-free=2 («As at level 2»), así como la notación @= con su variable de operador y el identificador parm en la explicación de -Wunused-but-set-variable=3. La referencia temporal al estándar C++17 en -Wsequence-point sigue la redacción del original. Se conservan las grafías `-Wc++17compat` y `-Wc++20compat`, las entradas repetidas de `-Wincompatible-pointer-types` y los ejemplos tal como aparecen en la fuente aportada, incluido `void n (S<N>) {2}` y los tamaños de búfer de 13 y 23 bytes. Los comentarios de código se conservan en inglés; las marcas Texinfo de índice quedan en comentarios Markdown, y las tablas anidadas se representan mediante encabezados de nivel inferior. No se han ejecutado ejemplos ni reconstruido índices generales. Pendientes revisión humana y cotejo completo con el HTML oficial.
 
-**Punto de continuación:** bloque `0035-03-09-cppwarnopts.texi`, incluido mediante `@include`.
+**Punto de continuación:** bloque `0036-03-09-invoke.texi`, entrada `-Wbad-function-cast`.
 
 [Anterior: 3.8](03-08-formato-diagnosticos.md) · [Índice](README.md) · 3.10 pendiente.
