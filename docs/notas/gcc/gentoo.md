@@ -154,6 +154,12 @@ La opción add-output añade un destino a los existentes; format/set-output pued
 **H:** distinguir el objeto declarado, el objeto compilado, su ubicación observable y la evidencia del estado realmente ejecutado. Para el banco ROOT–COMM, las vistas de diagnóstico pueden facilitar la investigación, pero no son contratos ni garantizan trazabilidad completa.
 **P:** extender G04 con una matriz de -g/-Og/-O0/-O2, inspección de ELF/DWARF y depuración de programas de control; registrar disponibilidad y coste, metadatos eliminados y artefactos separados. Comprobar soporte efectivo antes de probar BTF, CTF o compresión. Ensayos pendientes.
 
+### G-N24 — Optimización efectiva, identidad y presión material (GCC-N41–N43)
+
+**D:** [GCC 16.1.0, 3.12 parcial](../../laboratorios/gentoo/aula-gcc/manual/03-12-optimizacion.md), bloques 0052–0055: niveles, dependencias de pasadas, fusión de constantes, inlining, vida útil, CRC, asignación de registros y planificación.
+**H:** separar la selección de opciones de la transformación efectiva; distinguir identidad contractual, valor, ubicación y vida útil. La presión de registros, tamaño de código y coste de compilación no constituyen por sí mismos evidencia de insuficiencia material del sistema. No deducir una política general de flags LinuxZ de estas entradas.
+**P:** ampliar G01/G02 con -Q --help=optimizers, volcados, órdenes efectivas, símbolos, ensamblador y comparación repetida de coste/rendimiento de unidades de control. Registrar arquitectura, versión y configuración. No ejecutar casos de comportamiento indefinido ni aplicar opciones globales a Kbuild sin contraste. Ensayos pendientes.
+
 ## 3. Matriz de decisiones y evidencias
 
 | Decisión o cambio | Evidencia mínima | Qué no permite concluir |
@@ -191,4 +197,4 @@ Integrar evidencia real con el [registro del laboratorio](../../laboratorios/gen
 
 El archivo [integracion-gentoo.md](../../laboratorios/gentoo/aula-gcc/integracion-gentoo.md) muestra delimitadores Markdown anómalos (backticks y signos §) en su tabla A02–A08; no se ha corregido aquí porque la revisión actual abre un cuaderno de notas, no modifica la guía de estudio. Las notas editoriales de las secciones traducidas registran discrepancias del original; comprobarlas contra el HTML oficial antes de usar ejemplos como evidencia.
 
-**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0052, sección 3.12. Las secciones 3.9 (0021–0042), 3.10 (0043–0048) y 3.11 (0049–0051) quedan completas según la cola, pendientes de revisión. G-N14–G-N23 son propuestas de contraste, no ensayos ejecutados.
+**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0056, sección 3.12 parcial. Las secciones 3.9 (0021–0042), 3.10 (0043–0048) y 3.11 (0049–0051) quedan completas según la cola, pendientes de revisión. G-N14–G-N24 son propuestas de contraste, no ensayos ejecutados.
