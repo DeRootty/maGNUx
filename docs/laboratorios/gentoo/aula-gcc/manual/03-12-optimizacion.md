@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0052–0053; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 13307–13835](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L13307-L13835) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción parcial, bloques 0052–0055; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 13307–14326](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L13307-L14326) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!--
@@ -515,10 +515,523 @@ GCC habilita esta opción de manera predeterminada. Si desea obligar al compilad
 @opindex fno-merge-constants
 -->
 
+### -fmerge-constants
+
+Intenta fusionar constantes idénticas (constantes de cadena y de coma flotante) entre unidades de compilación.
+
+Esta opción es el valor predeterminado para la compilación optimizada si el ensamblador y el enlazador la admiten. Utilice `-fno-merge-constants` para inhibir este comportamiento.
+
+Habilitada en los niveles `-O1`, `-O2`, `-O3` y `-Os`.
+
+<!--
+@opindex fmerge-all-constants
+@opindex fno-merge-all-constants
+-->
+
+### -fmerge-all-constants
+
+Intenta fusionar constantes idénticas y variables idénticas.
+
+Esta opción implica `-fmerge-constants`. Además de lo contemplado por `-fmerge-constants`, considera, por ejemplo, incluso arrays inicializados constantes o variables constantes inicializadas de tipos enteros o de coma flotante. Lenguajes como C o C++ requieren que cada variable, incluidas las múltiples instancias de una misma variable en llamadas recursivas, tenga ubicaciones distintas, por lo que utilizar esta opción produce un comportamiento no conforme.
+
+<!--
+@opindex fmodulo-sched
+@opindex fno-modulo-sched
+-->
+
+### -fmodulo-sched
+
+Realiza planificación modular oscilante (swing modulo scheduling) inmediatamente antes de la primera pasada de planificación. Esta pasada examina los bucles más internos y reordena sus instrucciones solapando distintas iteraciones.
+
+<!--
+@opindex fmodulo-sched-allow-regmoves
+@opindex fno-modulo-sched-allow-regmoves
+-->
+
+### -fmodulo-sched-allow-regmoves
+
+Realiza una planificación modular basada en SMS más agresiva, permitiendo movimientos de registros. Al establecer este indicador se eliminan determinadas aristas de antidependencia, lo que desencadena la generación de movimientos de registros basados en el análisis de intervalos de vida. Esta opción solo es efectiva con `-fmodulo-sched` habilitada.
+
+<!--
+@opindex fno-branch-count-reg
+@opindex fbranch-count-reg
+-->
+
+### -fno-branch-count-reg
+
+Deshabilita la pasada de optimización que busca oportunidades de utilizar instrucciones de «decremento y salto» sobre un registro contador en lugar de secuencias de instrucciones que decrementan un registro, lo comparan con cero y después saltan en función del resultado. Esta opción solo tiene sentido en arquitecturas que admiten tales instrucciones, entre ellas x86, PowerPC, IA-64 y S/390. Téngase en cuenta que `-fno-branch-count-reg` no elimina del flujo de instrucciones generado las instrucciones de decremento y salto introducidas por otras pasadas de optimización.
+
+El valor predeterminado es `-fbranch-count-reg` en `-O1` y superiores, excepto en `-Og`.
+
+<!--
+@opindex fno-function-cse
+@opindex ffunction-cse
+-->
+
+### -fno-function-cse
+
+No coloca direcciones de funciones en registros; hace que cada instrucción que llama a una función constante contenga explícitamente la dirección de la función.
+
+Esta opción da lugar a código menos eficiente, pero ciertos trucos poco habituales que modifican la salida ensamblador pueden verse confundidos por las optimizaciones realizadas cuando no se utiliza esta opción.
+
+El valor predeterminado es `-ffunction-cse`.
+
+<!--
+@opindex ffuse-ops-with-volatile-access
+@opindex fno-fuse-ops-with-volatile-access
+-->
+
+### -ffuse-ops-with-volatile-access
+
+Permite una optimización limitada de operaciones con acceso a memoria volatile cuando hacerlo no modifica la semántica descrita en «¿Cuándo se accede a un objeto volatile?» (Volatiles).
+
+El valor predeterminado es `-ffuse-ops-with-volatile-access`.
+
+<!--
+@opindex fno-zero-initialized-in-bss
+@opindex fzero-initialized-in-bss
+-->
+
+### -fno-zero-initialized-in-bss
+
+Si el objetivo admite una sección BSS, GCC coloca de manera predeterminada en BSS las variables inicializadas a cero. Esto puede ahorrar espacio en el código resultante.
+
+Esta opción desactiva dicho comportamiento porque algunos programas dependen explícitamente de que las variables se coloquen en la sección de datos; por ejemplo, para que el ejecutable resultante pueda encontrar el comienzo de esa sección y/o formular supuestos basados en ello.
+
+El valor predeterminado es `-fzero-initialized-in-bss`, excepto en Ada.
+
+<!--
+@opindex fthread-jumps
+@opindex fno-thread-jumps
+-->
+
+### -fthread-jumps
+
+Realiza optimizaciones que comprueban si un salto lleva a una ubicación donde se encuentra otra comparación subsumida por la primera. Si es así, se redirige el primer salto al destino del segundo o a un punto inmediatamente posterior a este, dependiendo de si se sabe que la condición es verdadera o falsa.
+
+Habilitada en los niveles `-O1`, `-O2`, `-O3` y `-Os`.
+
+<!--
+@opindex fsplit-wide-types
+@opindex fno-split-wide-types
+-->
+
+### -fsplit-wide-types
+
+Al utilizar un tipo que ocupa varios registros, como `long long` en un sistema de 32 bits, separa los registros y los asigna de manera independiente. Normalmente esto genera mejor código para esos tipos, pero puede dificultar la depuración.
+
+Habilitada en los niveles `-O1`, `-O2`, `-O3` y `-Os`.
+
+<!--
+@opindex fsplit-wide-types-early
+@opindex fno-split-wide-types-early
+-->
+
+### -fsplit-wide-types-early
+
+Divide completamente los tipos anchos en una fase temprana, en lugar de hacerlo muy tarde. Esta opción no tiene efecto a menos que `-fsplit-wide-types` esté activada.
+
+Es el valor predeterminado en algunos objetivos.
+
+<!--
+@opindex fcse-follow-jumps
+@opindex fno-cse-follow-jumps
+-->
+
+### -fcse-follow-jumps
+
+En la eliminación de subexpresiones comunes (CSE), examina a través de instrucciones de salto cuando el destino del salto no se alcanza por ninguna otra ruta. Por ejemplo, cuando CSE encuentra una sentencia `if` con una cláusula `else`, sigue el salto cuando la condición comprobada es falsa.
+
+Habilitada en los niveles `-O2`, `-O3` y `-Os`.
+
+<!--
+@opindex fcse-skip-blocks
+-->
+
+### -fcse-skip-blocks
+
+Es similar a `-fcse-follow-jumps`, pero hace que CSE siga los saltos que omiten condicionalmente bloques. Cuando CSE encuentra una sentencia `if` sencilla sin cláusula else, `-fcse-skip-blocks` hace que siga el salto que evita el cuerpo de la sentencia `if`.
+
+Habilitada en los niveles `-O2`, `-O3` y `-Os`.
+
+<!--
+@opindex frerun-cse-after-loop
+@opindex fno-rerun-cse-after-loop
+-->
+
+### -frerun-cse-after-loop
+
+Vuelve a ejecutar la eliminación de subexpresiones comunes después de realizar las optimizaciones de bucles.
+
+Habilitada en los niveles `-O2`, `-O3` y `-Os`.
+
+<!--
+@opindex fgcse
+@opindex fno-gcse
+-->
+
+### -fgcse
+
+Realiza una pasada de eliminación global de subexpresiones comunes. Esta pasada también realiza propagación global de constantes y copias.
+
+**Nota:** al compilar un programa que utiliza saltos goto calculados, una extensión de GCC, puede obtenerse un mejor rendimiento en tiempo de ejecución si se deshabilita la pasada de eliminación global de subexpresiones comunes añadiendo `-fno-gcse` a la línea de órdenes.
+
+Habilitada en los niveles `-O2`, `-O3` y `-Os`.
+
+<!--
+@opindex fgcse-lm
+@opindex fno-gcse-lm
+-->
+
+### -fgcse-lm
+
+Cuando `-fgcse-lm` está habilitada, la eliminación global de subexpresiones comunes intenta desplazar las cargas que solo quedan invalidadas por escrituras sobre sí mismas. Esto permite transformar un bucle que contiene una secuencia de carga/escritura en una carga fuera del bucle y una copia/escritura dentro de él.
+
+Habilitada de manera predeterminada cuando se habilita `-fgcse`.
+
+<!--
+@opindex fgcse-sm
+@opindex fno-gcse-sm
+-->
+
+### -fgcse-sm
+
+Cuando `-fgcse-sm` está habilitada, se ejecuta una pasada de desplazamiento de escrituras después de la eliminación global de subexpresiones comunes. Esta pasada intenta sacar escrituras de los bucles. Cuando se utiliza junto con `-fgcse-lm`, los bucles que contienen una secuencia de carga/escritura pueden transformarse en una carga antes del bucle y una escritura después.
+
+No está habilitada en ningún nivel de optimización.
+
+<!--
+@opindex fgcse-las
+@opindex fno-gcse-las
+-->
+
+### -fgcse-las
+
+Cuando `-fgcse-las` está habilitada, la pasada de eliminación global de subexpresiones comunes elimina las cargas redundantes que siguen a escrituras en la misma ubicación de memoria (tanto redundancias parciales como completas).
+
+No está habilitada en ningún nivel de optimización.
+
+<!--
+@opindex fgcse-after-reload
+@opindex fno-gcse-after-reload
+-->
+
+### -fgcse-after-reload
+
+Cuando `-fgcse-after-reload` está habilitada, se realiza una pasada de eliminación de cargas redundantes después de la recarga. El propósito de esta pasada es eliminar los derrames redundantes de registros.
+
+Habilitada por `-O3`, `-fprofile-use` y `-fauto-profile`.
+
+<!--
+@opindex faggressive-loop-optimizations
+@opindex fno-aggressive-loop-optimizations
+-->
+
+### -faggressive-loop-optimizations
+
+Esta opción indica al optimizador de bucles que utilice las restricciones del lenguaje para deducir límites para el número de iteraciones de un bucle. Esto presupone que el código del bucle no incurre en comportamiento indefinido, por ejemplo causando desbordamientos de enteros con signo o accesos a arrays fuera de límites. Los límites del número de iteraciones de un bucle se utilizan para orientar el desenrollado, el pelado de bucles y las optimizaciones de las pruebas de salida de bucle.
+
+Esta opción está habilitada de manera predeterminada.
+
+<!--
+@opindex funconstrained-commons
+@opindex fno-unconstrained-commons
+-->
+
+### -funconstrained-commons
+
+Esta opción indica al compilador que las variables declaradas en bloques comunes (por ejemplo, Fortran) pueden sustituirse posteriormente por otras con arrays finales más largos. Esto impide ciertas optimizaciones que dependen de conocer los límites del array.
+
+<!--
+@opindex fcrossjumping
+@opindex fno-crossjumping
+-->
+
+### -fcrossjumping
+
+Realiza una transformación de saltos cruzados (cross-jumping). Esta transformación unifica código equivalente y ahorra tamaño de código. El código resultante puede o no rendir mejor que sin esta transformación.
+
+Habilitada en los niveles `-O2`, `-O3` y `-Os`.
+
+<!--
+@opindex fauto-inc-dec
+@opindex fno-auto-inc-dec
+-->
+
+### -fauto-inc-dec
+
+Combina incrementos o decrementos de direcciones con accesos a memoria. Esta pasada se omite siempre en las arquitecturas que no disponen de instrucciones para admitirla. Habilitada de manera predeterminada en `-O1` y superiores en las arquitecturas que la admiten.
+
+<!--
+@opindex fdce
+@opindex fno-dce
+-->
+
+### -fdce
+
+Realiza eliminación de código muerto (DCE) en RTL. Habilitada de manera predeterminada en `-O1` y superiores.
+
+<!--
+@opindex fdse
+@opindex fno-dse
+-->
+
+### -fdse
+
+Realiza eliminación de escrituras muertas (DSE) en RTL. Habilitada de manera predeterminada en `-O1` y superiores.
+
+<!--
+@opindex fif-conversion
+@opindex fno-if-conversion
+-->
+
+### -fif-conversion
+
+Intenta transformar saltos condicionales en equivalentes sin saltos. Esto incluye el uso de instrucciones de movimiento condicional, mínimo, máximo, establecimiento de indicadores y valor absoluto, así como algunos trucos realizables mediante aritmética estándar. El uso de ejecución condicional en chips donde está disponible se controla mediante `-fif-conversion2`.
+
+Habilitada en los niveles `-O1`, `-O2`, `-O3` y `-Os`, pero no con `-Og`.
+
+<!--
+@opindex fif-conversion2
+@opindex fno-if-conversion2
+-->
+
+### -fif-conversion2
+
+Utiliza ejecución condicional (cuando está disponible) para transformar saltos condicionales en equivalentes sin saltos.
+
+Habilitada en los niveles `-O1`, `-O2`, `-O3` y `-Os`, pero no con `-Og`.
+
+<!--
+@opindex fdeclone-ctor-dtor
+@opindex fno-declone-ctor-dtor
+-->
+
+### -fdeclone-ctor-dtor
+
+La ABI de C++ requiere varios puntos de entrada para constructores y destructores: uno para un subobjeto base, otro para un objeto completo y otro para un destructor virtual que llama después a operator delete. Para una jerarquía con bases virtuales, las variantes de base y completa son clones, es decir, dos copias de la función. Con esta opción, las variantes de base y completa se transforman en thunks que llaman a una implementación común.
+
+Habilitada por `-Os`.
+
+<!--
+@opindex fdelete-null-pointer-checks
+@opindex fno-delete-null-pointer-checks
+-->
+
+### -fdelete-null-pointer-checks
+
+Presupone que los programas no pueden desreferenciar punteros nulos de forma segura y que ningún elemento de código o datos reside en la dirección cero. Esta opción habilita optimizaciones sencillas de plegado de constantes en todos los niveles de optimización. Además, otras pasadas de optimización de GCC utilizan este indicador para controlar análisis globales de flujo de datos que eliminan comprobaciones inútiles de punteros nulos; estos análisis presuponen que un acceso a memoria a la dirección cero siempre provoca una excepción (trap), de modo que, si se comprueba un puntero después de haberlo desreferenciado, no puede ser nulo.
+
+Téngase en cuenta, sin embargo, que en algunos entornos este supuesto no se cumple. Utilice `-fno-delete-null-pointer-checks` para deshabilitar esta optimización en programas que dependen de ese comportamiento.
+
+Esta opción está habilitada de manera predeterminada en la mayoría de los objetivos. En AVR y MSP430 está completamente deshabilitada.
+
+Las pasadas que utilizan la información de flujo de datos se habilitan de manera independiente en distintos niveles de optimización.
+
+<!--
+@opindex fdevirtualize
+@opindex fno-devirtualize
+-->
+
+### -fdevirtualize
+
+Intenta convertir llamadas a funciones virtuales en llamadas directas. Esto se realiza tanto dentro de un procedimiento como de manera interprocedimental, como parte de la expansión en línea indirecta (`-findirect-inlining`) y de la propagación interprocedimental de constantes (`-fipa-cp`).
+
+Habilitada en los niveles `-O2`, `-O3` y `-Os`.
+
+<!--
+@opindex fdevirtualize-speculatively
+@opindex fno-devirtualize-speculatively
+-->
+
+### -fdevirtualize-speculatively
+
+Intenta convertir llamadas a funciones virtuales en llamadas directas especulativas. Basándose en el análisis del grafo de herencia de tipos, determina para una llamada dada el conjunto de destinos probables. Si el conjunto es pequeño, preferiblemente de tamaño 1, transforma la llamada en una condición que decide entre llamadas directas e indirectas. Las llamadas especulativas permiten más optimizaciones, como la expansión en línea. Cuando parecen inútiles después de otras optimizaciones, vuelven a su forma original.
+
+<!--
+@opindex fdevirtualize-at-ltrans
+@opindex fno-devirtualize-at-ltrans
+-->
+
+### -fdevirtualize-at-ltrans
+
+Transmite información adicional necesaria para la desvirtualización agresiva cuando se ejecuta el optimizador en tiempo de enlace en modo de transformación local. Esta opción permite una mayor desvirtualización, pero aumenta considerablemente el tamaño de los datos transmitidos. Por este motivo está deshabilitada de manera predeterminada.
+
+<!--
+@opindex fexpensive-optimizations
+@opindex fno-expensive-optimizations
+-->
+
+### -fexpensive-optimizations
+
+Realiza varias optimizaciones menores que son relativamente costosas.
+
+Habilitada en los niveles `-O2`, `-O3` y `-Os`.
+
+<!--
+@opindex fext-dce
+@opindex fno-ext-dce
+-->
+
+### -fext-dce / -fno-ext-dce
+
+Realiza eliminación de código muerto en extensiones de cero y de signo, con análisis especial de flujo de datos.
+
+<!--
+@opindex free
+@opindex fno-ree
+-->
+
+### -free
+
+Intenta eliminar instrucciones de extensión redundantes. Esto es especialmente útil en la arquitectura x86-64, que extiende implícitamente con ceros los registros de 64 bits tras escribir en su mitad inferior de 32 bits.
+
+Habilitada para Alpha, AArch64, LoongArch, PowerPC, RISC-V, SPARC, h83000 y x86 en los niveles `-O2`, `-O3` y `-Os`.
+
+<!--
+@opindex fno-lifetime-dse
+@opindex flifetime-dse
+-->
+
+### -fno-lifetime-dse
+
+En C++, el valor de un objeto solo se ve afectado por cambios dentro de su vida útil: cuando comienza el constructor, el objeto tiene un valor indeterminado, y todos los cambios realizados durante la vida del objeto quedan muertos cuando este se destruye. Normalmente la eliminación de escrituras muertas aprovecha esto; si su código depende de que el valor del almacenamiento del objeto persista más allá de la vida útil del objeto, puede utilizar este indicador para deshabilitar esta optimización. Para conservar las escrituras anteriores al comienzo del constructor (por ejemplo, porque su operator new pone a cero el almacenamiento del objeto), pero seguir tratando el objeto como muerto después del destructor, puede utilizar `-flifetime-dse=1`. El comportamiento predeterminado puede seleccionarse explícitamente con `-flifetime-dse=2`. `-flifetime-dse=0` equivale a `-fno-lifetime-dse`.
+
+<!--
+@opindex flive-range-shrinkage
+@opindex fno-live-range-shrinkage
+-->
+
+### -flive-range-shrinkage
+
+Intenta reducir la presión sobre los registros acortando sus intervalos de vida. Esto es útil para procesadores rápidos con conjuntos de registros pequeños o de tamaño moderado.
+
+<!--
+@opindex fira-algorithm
+-->
+
+### -fira-algorithm=algorithm
+
+Utiliza el algoritmo de coloreado especificado para el asignador integrado de registros. El argumento *algorithm* puede ser `priority`, que especifica el coloreado por prioridades de Chow, o `CB`, que especifica el coloreado de Chaitin-Briggs. El coloreado de Chaitin-Briggs no está implementado para todas las arquitecturas, pero en los objetivos que lo admiten es el valor predeterminado porque genera mejor código.
+
+<!--
+@opindex fira-region
+-->
+
+### -fira-region=region
+
+Utiliza las regiones especificadas para el asignador integrado de registros. El argumento *region* debe ser uno de los siguientes:
+
+<!--
+@table @samp
+-->
+
+#### all
+
+Utiliza todos los bucles como regiones de asignación de registros. Esto puede ofrecer los mejores resultados en máquinas con un conjunto de registros pequeño y/o irregular.
+
+#### mixed
+
+Utiliza todos los bucles excepto aquellos con poca presión sobre los registros como regiones. Este valor suele dar los mejores resultados en la mayoría de los casos y para la mayoría de las arquitecturas, y está habilitado de manera predeterminada cuando se compila optimizando para velocidad (`-O`, `-O2`, …).
+
+#### one
+
+Utiliza todas las funciones como una única región. Esto suele dar lugar al menor tamaño de código, y está habilitado de manera predeterminada para `-Os` o `-O0`.
+
+<!--
+@end table
+@opindex fira-hoist-pressure
+@opindex fno-ira-hoist-pressure
+-->
+
+### -fira-hoist-pressure
+
+Utiliza IRA para evaluar la presión sobre los registros en la pasada de elevación de código al decidir qué expresiones elevar. Esta opción suele dar lugar a código más pequeño, pero puede ralentizar el compilador.
+
+Esta opción está habilitada en el nivel `-Os` para todos los objetivos.
+
+<!--
+@opindex fira-loop-pressure
+@opindex fno-ira-loop-pressure
+-->
+
+### -fira-loop-pressure
+
+Utiliza IRA para evaluar la presión sobre los registros en los bucles al decidir si desplazar invariantes de bucle. Esta opción suele generar código más rápido y pequeño en máquinas con bancos de registros grandes (>= 32 registros), pero puede ralentizar el compilador.
+
+Esta opción está habilitada en el nivel `-O3` para algunos objetivos.
+
+<!--
+@opindex fno-ira-share-save-slots
+@opindex fira-share-save-slots
+-->
+
+### -fno-ira-share-save-slots
+
+Deshabilita la compartición de ranuras de pila utilizadas para guardar registros físicos utilizados por la llamada que permanecen vivos a través de una llamada. Cada registro físico obtiene una ranura de pila independiente y, como consecuencia, los marcos de pila de las funciones son mayores.
+
+<!--
+@opindex fno-ira-share-spill-slots
+@opindex fira-share-spill-slots
+-->
+
+### -fno-ira-share-spill-slots
+
+Deshabilita la compartición de ranuras de pila asignadas a pseudorregistros. Cada pseudorregistro al que no se asigna un registro físico obtiene una ranura de pila independiente y, como consecuencia, los marcos de pila de las funciones son mayores.
+
+<!--
+@opindex flra-remat
+@opindex fno-lra-remat
+-->
+
+### -flra-remat
+
+Habilita la rematerialización sensible al CFG en LRA. En lugar de cargar los valores de pseudorregistros derramados, LRA intenta rematerializar (recalcular) los valores si resulta rentable.
+
+Habilitada en los niveles `-O2`, `-O3` y `-Os`.
+
+<!--
+@opindex fdelayed-branch
+@opindex fno-delayed-branch
+-->
+
+### -fdelayed-branch
+
+Si la máquina objetivo lo admite, intenta reordenar instrucciones para aprovechar las ranuras de instrucciones disponibles después de instrucciones de salto retardado.
+
+Habilitada en los niveles `-O1`, `-O2`, `-O3` y `-Os`, pero no en `-Og`.
+
+<!--
+@opindex fschedule-insns
+@opindex fno-schedule-insns
+-->
+
+### -fschedule-insns
+
+Si la máquina objetivo lo admite, intenta reordenar instrucciones para eliminar detenciones de ejecución debidas a la falta de disponibilidad de los datos requeridos. Esto ayuda a máquinas que tienen instrucciones lentas de coma flotante o de carga desde memoria al permitir emitir otras instrucciones hasta que se requiere el resultado de la carga o de la instrucción de coma flotante.
+
+Convencionalmente habilitada en los niveles de optimización `-O2` y `-O3`. Sin embargo, muchos objetivos modifican este comportamiento. Por ejemplo, en x86 está deshabilitada en todos los niveles, mientras que en AArch64 solo está habilitada en `-O3`.
+
+<!--
+@opindex fschedule-insns2
+@opindex fno-schedule-insns2
+-->
+
+### -fschedule-insns2
+
+Similar a `-fschedule-insns`, pero solicita una pasada adicional de planificación de instrucciones después de realizar la asignación de registros. Esto es especialmente útil en máquinas con un número relativamente pequeño de registros y cuyas instrucciones de carga desde memoria tardan más de un ciclo.
+
+Habilitada en los niveles `-O2`, `-O3` y `-Os`.
+
+<!--
+@opindex fno-sched-interblock
+@opindex fsched-interblock
+-->
+
 ---
 
-**Nota editorial:** se conservan las listas de opciones originales y las marcas de índice. Los fragmentos adjuntos 0052–0053 coinciden con la rama de exportación. La sección continúa en 0054; no se ha realizado el cotejo completo con el HTML oficial ni la revisión humana. No se han ejecutado ensayos.
+**Nota editorial:** se conservan las listas de opciones originales y las marcas de índice. Los cuatro fragmentos adjuntos 0052–0055 coinciden por SHA de blob con la rama de exportación. Se conserva la redacción del original sobre la región one de IRA, la lista de optimizaciones y las referencias cruzadas; pendientes de cotejo editorial. La sección continúa en 0056; no se ha realizado el cotejo completo con el HTML oficial ni la revisión humana. No se han ejecutado ensayos.
 
-**Punto de continuación:** bloque `0054-03-12-invoke.texi`, líneas 13836–14084; entrada `-fmerge-constants`.
+**Punto de continuación:** bloque `0056-03-12-invoke.texi`, líneas 14327–14552; entrada `-fno-sched-interblock`.
 
 [Anterior: 3.11](03-11-depuracion.md) · [Índice](README.md)
