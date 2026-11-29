@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0021–0026; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 6566–8056](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L8056) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción parcial, bloques 0021–0027; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 6566–8285](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L8285) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- @node Warning Options
@@ -1127,10 +1127,206 @@ Ejemplos de código con comportamiento indefinido son `a = a++;`, `a[n] = b[n++]
 
 El estándar C++17 definirá el orden de evaluación de los operandos en más casos: en particular, requiere que el lado derecho de una asignación se evalúe antes que el izquierdo, de modo que los ejemplos anteriores ya no son indefinidos. Pero esta opción seguirá advirtiendo sobre ellos para ayudar a evitar la escritura de código que es indefinido en C y en revisiones anteriores de C++.
 
+
+La redacción del estándar es confusa, por lo que existe cierto debate acerca del significado preciso de las reglas de los puntos de secuencia en casos sutiles. En la página de lecturas de GCC, en <https://gcc.gnu.org/readings.html>, pueden encontrarse enlaces a debates sobre el problema, incluidas propuestas de definiciones formales.
+
+Esta advertencia está habilitada por `-Wall` para C y C++.
+
+<!-- @opindex Wno-return-local-addr
+@opindex Wreturn-local-addr -->
+
+### -Wno-return-local-addr
+
+No advierte cuando se devuelve un puntero (o, en C++, una referencia) a una variable que sale del ámbito después de que la función retorna.
+
+<!-- @opindex Wreturn-mismatch
+@opindex Wno-return-mismatch -->
+
+### -Wreturn-mismatch
+
+Advierte sobre sentencias return sin expresión en funciones que no devuelven `void`. También advierte sobre una sentencia `return` con una expresión en una función cuyo tipo de retorno es `void`, salvo que el tipo de la expresión también sea `void`. Como extensión GNU, este último caso se acepta sin advertencia a menos que se utilice `-Wpedantic`.
+
+Intentar utilizar el valor de retorno de una función no `void` distinta de `main` cuya ejecución alcanza el final al llegar a la llave de cierre que termina la función constituye un comportamiento indefinido.
+
+Esta advertencia es específica de C y está habilitada de manera predeterminada. En C99 y dialectos posteriores del lenguaje se trata como un error. Puede rebajarse a advertencia mediante `-fpermissive` (junto con otras advertencias) o, solo para esta advertencia, mediante `-Wno-error=return-mismatch`.
+
+<!-- @opindex Wreturn-type
+@opindex Wno-return-type -->
+
+### -Wreturn-type
+
+Advierte siempre que se define una función con un tipo de retorno que es `int` de manera predeterminada (a menos que esté activa `-Wimplicit-int`, que tiene prioridad). También advierte si la ejecución puede llegar al final del cuerpo de la función o si esta no contiene ninguna sentencia return.
+
+Intentar utilizar el valor de retorno de una función no `void` distinta de `main` cuya ejecución alcanza el final al llegar a la llave de cierre que termina la función constituye un comportamiento indefinido.
+
+A diferencia de C, en C++ llegar al final de una función no `void` distinta de `main` da lugar a un comportamiento indefinido incluso cuando no se utiliza el valor de la función.
+
+Esta advertencia está habilitada de manera predeterminada en C++ y, en los demás casos, mediante `-Wall`.
+
+<!-- @opindex Wshift-count-negative
+@opindex Wno-shift-count-negative -->
+
+### -Wno-shift-count-negative
+
+Controla las advertencias cuando el número de posiciones de un desplazamiento es negativo.
+Esta advertencia está habilitada de manera predeterminada.
+
+<!-- @opindex Wshift-count-overflow
+@opindex Wno-shift-count-overflow -->
+
+### -Wno-shift-count-overflow
+
+Controla las advertencias cuando el número de posiciones de un desplazamiento es mayor o igual que la anchura en bits del tipo. Esta advertencia está habilitada de manera predeterminada.
+
+<!-- @opindex Wshift-negative-value
+@opindex Wno-shift-negative-value -->
+
+### -Wshift-negative-value
+
+Advierte si se desplaza a la izquierda un valor negativo. Esta advertencia está habilitada por `-Wextra` en los modos C99 (y posteriores) y C++11 a C++17.
+
+<!-- @opindex Wshift-overflow
+@opindex Wno-shift-overflow -->
+
+### -Wno-shift-overflow / -Wshift-overflow=n
+
+Estas opciones controlan las advertencias sobre desbordamientos de desplazamiento a la izquierda.
+
+#### -Wshift-overflow=1
+
+Este es el nivel de advertencia de `-Wshift-overflow` y está habilitado de manera predeterminada en los modos C99 y C++11 (y posteriores). Este nivel de advertencia no advierte cuando se desplaza 1 a la izquierda hasta el bit de signo. (Sin embargo, en C, dicho desbordamiento se sigue rechazando en contextos en los que se requiere una expresión constante entera). No se emite ninguna advertencia en el modo C++20 (y posteriores), ya que los desplazamientos a la izquierda de valores con signo siempre producen un resultado con ajuste modular (*wrap*).
+
+#### -Wshift-overflow=2
+
+Este nivel de advertencia también advierte sobre el desplazamiento de 1 a la izquierda hasta el bit de signo, a menos que esté activo el modo C++14 (o posterior).
+
+<!-- @opindex Wswitch
+@opindex Wno-switch -->
+
+### -Wswitch
+
+Advierte siempre que una sentencia `switch` tiene un índice de tipo enumerado y carece de un `case` para uno o más de los códigos con nombre de esa enumeración. (La presencia de una etiqueta `default` impide esta advertencia). Las etiquetas `case` que no corresponden a enumeradores también provocan advertencias cuando se utiliza esta opción, a menos que la enumeración esté marcada con el atributo `flag_enum`.
+Esta advertencia está habilitada por `-Wall`.
+
+<!-- @opindex Wswitch-default
+@opindex Wno-switch-default -->
+
+### -Wswitch-default
+
+Advierte siempre que una sentencia `switch` no tiene un caso `default`.
+
+<!-- @opindex Wswitch-enum
+@opindex Wno-switch-enum -->
+
+### -Wswitch-enum
+
+Advierte siempre que una sentencia `switch` tiene un índice de tipo enumerado y carece de un `case` para uno o más de los códigos con nombre de esa enumeración. Las etiquetas `case` que no corresponden a enumeradores también provocan advertencias cuando se utiliza esta opción, a menos que la enumeración esté marcada con el atributo `flag_enum`. La única diferencia entre `-Wswitch` y esta opción es que esta opción emite una advertencia sobre un código omitido de la enumeración incluso si existe una etiqueta `default`.
+
+<!-- @opindex Wswitch-bool
+@opindex Wno-switch-bool -->
+
+### -Wno-switch-bool
+
+No advierte cuando una sentencia `switch` tiene un índice de tipo booleano y los valores de los casos están fuera del intervalo de un tipo booleano.
+Es posible suprimir esta advertencia convirtiendo explícitamente la expresión de control a un tipo distinto de `bool`. Por ejemplo:
+
+~~~c
+switch ((int) (a == 4))
+  {
+  ...
+  }
+~~~
+
+Esta advertencia está habilitada de manera predeterminada para los programas C y C++.
+
+<!-- @opindex Wswitch-outside-range
+@opindex Wno-switch-outside-range -->
+
+### -Wno-switch-outside-range
+
+Esta opción controla las advertencias cuando un caso de `switch` tiene un valor que está fuera del intervalo de su tipo respectivo. Esta advertencia está habilitada de manera predeterminada para los programas C y C++.
+
+<!-- @opindex Wswitch-unreachable
+@opindex Wno-switch-unreachable -->
+
+### -Wno-switch-unreachable
+
+No advierte cuando una sentencia `switch` contiene sentencias entre la expresión de control y la primera etiqueta de caso, que nunca se ejecutarán. Por ejemplo:
+
+~~~c
+switch (cond)
+  {
+   i = 15;
+  ...
+   case 5:
+  ...
+  }
+~~~
+
+`-Wswitch-unreachable` no advierte si la sentencia entre la expresión de control y la primera etiqueta de caso es únicamente una declaración:
+
+~~~c
+switch (cond)
+  {
+   int i;
+  ...
+   case 5:
+   i = 5;
+  ...
+  }
+~~~
+
+Esta advertencia está habilitada de manera predeterminada para los programas C y C++.
+
+<!-- @opindex Wsync-nand
+@opindex Wno-sync-nand -->
+
+### -Wsync-nand (solo C y C++)
+
+Advierte cuando se utilizan las funciones incorporadas `__sync_fetch_and_nand` y `__sync_nand_and_fetch`. Estas funciones cambiaron de semántica en GCC 4.4.
+
+<!-- @opindex Wtrivial-auto-var-init
+@opindex Wno-trivial-auto-var-init -->
+
+### -Wtrivial-auto-var-init
+
+Advierte cuando `-ftrivial-auto-var-init` no puede inicializar la variable automática. Una situación habitual es una variable automática que se declara entre la expresión de control y la primera etiqueta de caso de una sentencia `switch`.
+
+<!-- @opindex Wunused-but-set-parameter
+@opindex Wno-unused-but-set-parameter -->
+
+### -Wunused-but-set-parameter
+
+`-Wunused-but-set-parameter` equivale a `-Wunused-but-set-parameter=3` y `-Wno-unused-but-set-parameter` equivale a `-Wunused-but-set-parameter=0`.
+
+<!-- @opindex Wunused-but-set-parameter= -->
+
+### -Wunused-but-set-parameter=n
+
+Advierte siempre que se asigna un valor a un parámetro de función, pero por lo demás no se utiliza (aparte de su declaración).
+
+Para suprimir esta advertencia, utilice el atributo `unused` (véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html)).
+
+`-Wunused-but-set-parameter=0` deshabilita la advertencia.
+Con `-Wunused-but-set-parameter=1` todos los usos, excepto la inicialización y el lado izquierdo de una asignación cuyo resultado no se utiliza posteriormente, deshabilitan la advertencia.
+Con `-Wunused-but-set-parameter=2`, adicionalmente, los usos del parámetro en los operadores `++` y `--` no cuentan como usos.
+Y, finalmente, con `-Wunused-but-set-parameter=3`, adicionalmente, los usos en *parm* `@=` *rhs* fuera de *rhs* no cuentan como usos. Véase la opción `-Wunused-but-set-variable=n` para consultar ejemplos.
+
+Esta advertencia `-Wunused-but-set-parameter=3` también está habilitada por `-Wunused` junto con `-Wextra`.
+
+<!-- @opindex Wunused-but-set-variable
+@opindex Wno-unused-but-set-variable -->
+
+### -Wunused-but-set-variable
+
+`-Wunused-but-set-variable` equivale a `-Wunused-but-set-variable=3` y `-Wno-unused-but-set-variable` equivale a `-Wunused-but-set-variable=0`.
+
+<!-- @opindex Wunused-but-set-variable= -->
+
 ---
 
 **Nota editorial (fuera de la traducción):** los bloques 0021–0024 cubren las líneas 6566–7531 de forma consecutiva. Se conservan las grafías `-Wc++17compat` y `-Wc++20compat`, las entradas repetidas de `-Wincompatible-pointer-types` y los ejemplos tal como aparecen en la fuente aportada, incluido `void n (S<N>) {2}` y los tamaños de búfer de 13 y 23 bytes. Los comentarios de código se conservan en inglés; las marcas Texinfo de índice quedan en comentarios Markdown, y las tablas anidadas se representan mediante encabezados de nivel inferior. No se han ejecutado ejemplos ni reconstruido índices generales. Pendientes revisión humana y cotejo completo con el HTML oficial.
 
-**Punto de continuación:** bloque `0027-03-09-invoke.texi`; continuación de `-Wsequence-point`.
+**Punto de continuación:** bloque `0028-03-09-invoke.texi`; entrada `-Wunused-but-set-variable=n`.
 
 [Anterior: 3.8](03-08-formato-diagnosticos.md) · [Índice](README.md) · 3.10 pendiente.
