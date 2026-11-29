@@ -184,6 +184,12 @@ La opción add-output añade un destino a los existentes; format/set-output pued
 **H:** distinguir recuentos agregados de traza temporal, falta de observación de inexistencia, atomicidad de contador de coherencia del registro, y continuidad de ejecución de restauración efectiva. Son propuestas de contraste para el demonio de coherencia e integridad, Reaction y el mapa del Dernel, no una arquitectura aprobada.
 **P:** ampliar G04 con cobertura y perfiles de unidades de control, comparar coste, alcance, métodos de actualización y datos persistidos; comprobar soporte de sanitizadores y sus modos de salida en entornos aislados. Investigar KASAN y freestanding por separado, sin alterar el kernel activo. No se han ejecutado ensayos.
 
+### G-N29 — Trayectoria, límites y anclajes de instrumentación (GCC-N55–N57)
+
+**D:** [GCC 16.1.0, 3.13](../../laboratorios/gentoo/aula-gcc/manual/03-13-instrumentacion.md), bloques 0071–0073: protección de flujo de control, redundancia, endurecimiento, límites y saneamiento de pila, verificación de vtable, instrumentación de funciones y puntos reservados para parcheo.
+**H:** distinguir validez de trayectoria compilada de cumplimiento contractual, límites declarados de límites efectivos, saneamiento de liberación, entrada observada de conclusión acreditada. Los anclajes de instrumentación pueden orientar el estudio del acoplamiento ROOT–COMM; no son Tokens ni otorgan autoridad.
+**P:** ampliar G04 con unidades de control, inspección de ELF y ensamblador, registros de entrada/salida, exclusiones y mediciones de coste; comprobar soporte de GCC y hardware. Investigar separadamente Kbuild, ABI y permisos de memoria; no aplicar cambios al kernel activo ni realizar parcheos en ejecución. Ensayos pendientes.
+
 ## 3. Matriz de decisiones y evidencias
 
 | Decisión o cambio | Evidencia mínima | Qué no permite concluir |
@@ -221,4 +227,4 @@ Integrar evidencia real con el [registro del laboratorio](../../laboratorios/gen
 
 El archivo [integracion-gentoo.md](../../laboratorios/gentoo/aula-gcc/integracion-gentoo.md) muestra delimitadores Markdown anómalos (backticks y signos §) en su tabla A02–A08; no se ha corregido aquí porque la revisión actual abre un cuaderno de notas, no modifica la guía de estudio. Las notas editoriales de las secciones traducidas registran discrepancias del original; comprobarlas contra el HTML oficial antes de usar ejemplos como evidencia.
 
-**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0071, sección 3.13 parcial. La sección 3.12 (0052–0066) queda completa según la cola, pendiente de revisión. Las secciones 3.9 (0021–0042), 3.10 (0043–0048) y 3.11 (0049–0051) quedan completas según la cola, pendientes de revisión. G-N14–G-N28 son propuestas de contraste, no ensayos ejecutados.
+**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0074, sección 3.14. La sección 3.13 (0067–0073) queda completa según la cola, pendiente de revisión. La sección 3.12 (0052–0066) queda completa según la cola, pendiente de revisión. Las secciones 3.9 (0021–0042), 3.10 (0043–0048) y 3.11 (0049–0051) quedan completas según la cola, pendientes de revisión. G-N14–G-N29 son propuestas de contraste, no ensayos ejecutados.
