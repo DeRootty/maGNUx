@@ -201,6 +201,20 @@ Fuente de esta entrega: [3.9, bloques 0041–0042](../../laboratorios/gentoo/aul
 
 Fuente: [3.10 parcial, bloque 0043](../../laboratorios/gentoo/aula-gcc/manual/03-10-analisis-estatico.md), invoke.texi 11529–11772. No hay resultados experimentales nuevos; revisión humana y cotejo HTML pendientes.
 
+### GCC-N36 — Terminación, legitimidad de uso y vida útil (3.10, 0044–0046)
+
+**D:** las advertencias del analizador distinguen descriptores no comprobados, cerrados o de tipo incorrecto; liberación incompatible, fugas, punteros a marcos caducados y accesos fuera de límites. El diagnóstico de bucle infinito exige falta de trabajo externamente visible, ausencia de salida y confianza suficiente; el de recursión utiliza una heurística sobre cambios del estado de memoria. Las comprobaciones de datos no fiables incluyen tamaños y desplazamientos. El manual enumera funciones cuyo comportamiento está incorporado al analizador.
+**H:** relevancia muy alta para el ID, el Token y la conclusión administrativa. Una identidad histórica no acredita la vigencia de su respaldo material ni de la autorización para utilizarlo. Una operativa puede estar activa sin progresar; una variación del estado tampoco demuestra que vaya a concluir. La estimación de conclusión del Dernel debería distinguir estado observado, expectativa contractual y liberación efectivamente confirmada por ROOT/COMM. Separar ausencia de autorización, falta de capacidad, defecto de ejecución y agotamiento material. No derivar de estas advertencias una política de seguridad ya implementada.
+**P:** ensayos C aislados de vida útil, cierre, fuga, límites y terminación; registrar diagnósticos y condiciones de optimización. No ejecutar casos de comportamiento indefinido. En el futuro banco de acoplamiento, contrastar solicitudes, concesiones, revocaciones y reutilización de recursos; mantener evidencia de las transiciones sin conservar referencias operativas caducadas.
+
+### GCC-N37 — Representación, reducción y observabilidad de la traza (3.10, 0047)
+
+**D:** el analizador puede resumir llamadas, filtrar rutas no factibles, fusionar estados semejantes, purgar estados considerados irrelevantes y ocultar eventos; dispone de controles de verbosidad, reconstrucción tras inlining y volcados de grafos y rutas.
+**H:** relevancia muy alta para Reaction, feed, tablas del Dernel y valoración por Trilobytes/Alfa. Una vista reducida de la traza no equivale a la historia completa. Dos estados materialmente semejantes no son necesariamente equivalentes bajo contratos distintos. Cualquier futura política de reducción histórica debe preservar las relaciones necesarias para justificar identidades, conclusiones, valoración y posibles recuperaciones, con límites explícitos; el grafo simbólico de GCC no es el feed operativo de maGNUx. Distinguir factibilidad de una ruta, ejecución efectiva y satisfacción contractual.
+**P:** contrastar diagnósticos y grafos con niveles de verbosidad, controles de fusión/purga y visibilidad de cabeceras; registrar coste y diferencias. Proponer pruebas de pérdida de información y reconstrucción en xGNUpeD.environment sin identificar todavía su mecanismo con el analizador. No adoptar opciones de depuración globales para Kbuild.
+
+Fuente: [3.10 parcial, bloques 0044–0047](../../laboratorios/gentoo/aula-gcc/manual/03-10-analisis-estatico.md), invoke.texi 11773–12752. Revisión humana y cotejo HTML pendientes; no hay ensayos nuevos.
+
 ## Prioridad de experimentación
 
 Primero reproducir las fases y argumentos de una unidad pequeña; después comprobar el efecto del dialecto/entorno, seguir una decisión Kconfig, seguir una decisión del gestor de construcción, y por último contrastar diagnósticos estructurados con evidencias independientes. El [cuaderno Gentoo](gentoo.md) concreta las preguntas en ensayos. Los otros cuadernos se desarrollarán con sus propias fuentes cuando llegue su turno.
@@ -215,4 +229,5 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 - Incorporados bloques 0037–0040 de 3.9; notas GCC-N30–N32. Cola 0001–0040 de 383, siguiente 0041. No se han ejecutado ensayos.
 - Incorporados bloques 0041–0042; cerrada la sección 3.9 según la cola. Notas GCC-N33–N34. Cola 0001–0042 de 383, siguiente 0043. No se han ejecutado ensayos.
 - Incorporado bloque 0043, inicio de 3.10. Nota GCC-N35; cola 0001–0043 de 383, siguiente 0044. Sin nuevos ensayos.
+- Incorporados bloques 0044–0047. Notas GCC-N36–N37; cola 0001–0047 de 383, siguiente 0048. Sin nuevos ensayos.
 - Próximas lecturas: resto de 3.10 (analizador), 3.11–3.14, 3.16 en adelante, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
