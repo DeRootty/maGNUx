@@ -311,6 +311,26 @@ Fuente: [3.12 parcial, bloques 0060–0063](../../laboratorios/gentoo/aula-gcc/m
 
 Fuente: [3.12, bloques 0064–0066](../../laboratorios/gentoo/aula-gcc/manual/03-12-optimizacion.md), invoke.texi 16151–16818. Sección completa según la cola; revisión humana y cotejo HTML pendientes. No se han ejecutado ensayos.
 
+### GCC-N52 — Cobertura, reconstrucción y límites de observación (3.13, 0067–0068)
+
+**D:** -fprofile-arcs instrumenta arcos fuera del árbol de expansión del grafo; -fcondition-coverage registra efectos independientes de términos booleanos; -fpath-coverage registra rutas primas y abandona la instrumentación de funciones cuyo número estimado de rutas supera el límite (250000 por defecto). El perfil se guarda en .gcda y las notas de cobertura en .gcno; la optimización modifica la correspondencia con el fuente. Se pueden seleccionar y excluir archivos.
+**H:** interés muy alto para Reaction y el feed. Un contador agregado no conserva necesariamente el orden, la identidad de cada acontecimiento ni su relación contractual. Reconstruir recuentos a partir de una observación parcial no equivale a reconstruir la historia íntegra. La ausencia de registro puede indicar ausencia de instrumentación, no ausencia de actividad. La evidencia semiótica debe declarar alcance, método y límites de observación. No identificar la cobertura de GCC con la RAM semiótica.
+**P:** comparar cobertura de arcos, condiciones y rutas en programas pequeños con controles de secuencia; registrar los archivos, versión, flags y exclusiones. Contrastar el coste de instrumentación y la pérdida de información, sin convertir la cobertura en garantía de corrección.
+
+### GCC-N53 — Persistencia, atomicidad y reproducibilidad de la evidencia (3.13, 0067–0068)
+
+**D:** -fprofile-info-section permite registrar punteros a información de perfiles en una sección para entornos freestanding sin depender de constructores/destructores o E/S de libc; se documenta un flujo serializable mediante gcov-tool merge-stream. -fprofile-update distingue single, atomic y prefer-atomic; la atomicidad es de mejor esfuerzo, depende del hardware/libatomic, y dos operaciones atómicas de 32 bits no garantizan una actualización indivisible de un contador de 64 bits. El fin de vida de hilos también condiciona la integridad. -fprofile-reproducible=parallel-runs sacrifica calidad de ciertos datos para reproducibilidad independiente del orden de transmisión.
+**H:** relevancia muy alta para el demonio de coherencia e integridad y las tablas del Dernel. La integridad del mecanismo que genera evidencia no se deduce de la integridad de la operación observada. Distinguir atomicidad material, atomicidad de una actualización compuesta, coherencia de una instantánea y conclusión contractual. La persistencia debe tener un procedimiento de conclusión verificable y no depender exclusivamente de recursos cuya liberación administra. Un perfil reproducible no es necesariamente una historia reproducible ni fiel a cada evento. La propuesta no fija mecanismos de persistencia ni privilegios del demonio.
+**P:** probar generación de perfiles en programas de control monohilo y multihilo con join, comprobar capacidad atómica efectiva y comparar datos por proceso, orden y condiciones. Investigar separadamente la modalidad freestanding antes de cualquier ensayo de arranque o kernel. Registrar avisos y costes; no aplicar flags globales.
+
+### GCC-N54 — Detección, contención y continuidad ante fallos (3.13, 0068–0070)
+
+**D:** ASan, KASAN, HWASAN, MemTag, TSan, LSan, UBSan y ShadowCallStack tienen ámbitos, requisitos y combinaciones diferentes. MemTag es probabilístico; ShadowCallStack requiere condiciones de ABI y soporte de ejecución. La comprobación de ciertos pares de punteros está deshabilitada por defecto en ejecución. -fsanitize-recover puede permitir que el programa siga ejecutándose y termine con éxito aunque se hayan emitido diagnósticos; exige soporte de compilador y biblioteca de ejecución. -fsanitize-trap puede prevalecer sobre recuperación y producir terminación fatal sin libubsan en los casos admitidos.
+**H:** relevancia muy alta para xGNUpeD.environment y la continuidad ante excepciones. Distinguir detección, notificación, contención, continuación, restauración de estado y satisfacción contractual. Continuar tras un error no equivale a repararlo; un código de salida cero no acredita por sí solo el cumplimiento. La persistencia de un diagnóstico no garantiza rollback, especialmente de efectos externos. La selección de observadores debe respetar soporte material, ABI y competencia de ROOT; no confundir etiquetas hardware de memoria con Tokens semióticos.
+**P:** contrastar instrumentación en unidades pequeñas aisladas, registrar versiones, combinaciones admitidas, diagnósticos, códigos de salida y coste. Estudiar KASAN y demás mecanismos del kernel por separado en un entorno desechable y autorizado, nunca en el sistema activo. No desactivar ASLR como política ni fijar flags de producción a partir de ejemplos.
+
+Fuente: [3.13 parcial, bloques 0067–0070](../../laboratorios/gentoo/aula-gcc/manual/03-13-instrumentacion.md), invoke.texi 16819–17723. Revisión humana y cotejo HTML pendientes; no hay ensayos nuevos.
+
 ## Prioridad de experimentación
 
 Primero reproducir las fases y argumentos de una unidad pequeña; después comprobar el efecto del dialecto/entorno, seguir una decisión Kconfig, seguir una decisión del gestor de construcción, y por último contrastar diagnósticos estructurados con evidencias independientes. El [cuaderno Gentoo](gentoo.md) concreta las preguntas en ensayos. Los otros cuadernos se desarrollarán con sus propias fuentes cuando llegue su turno.
@@ -332,4 +352,5 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 - Incorporados bloques 0056–0059; notas GCC-N44–N46; cola 0001–0059 de 383, siguiente 0060. Sin nuevos ensayos.
 - Incorporados bloques 0060–0063; notas GCC-N47–N48; cola 0001–0063 de 383, siguiente 0064. Sin nuevos ensayos.
 - Incorporados bloques 0064–0066; cerrada la sección 3.12 según la cola. Notas GCC-N49–N51; cola 0001–0066 de 383, siguiente 0067. Sin nuevos ensayos.
-- Próximas lecturas: 3.13–3.14, 3.16 en adelante, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
+- Incorporados bloques 0067–0070; notas GCC-N52–N54; cola 0001–0070 de 383, siguiente 0071. Sin nuevos ensayos.
+- Próximas lecturas: resto de 3.13 y 3.14, 3.16 en adelante, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
