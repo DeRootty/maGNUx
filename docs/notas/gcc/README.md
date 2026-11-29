@@ -157,6 +157,26 @@ Fuente de esta entrega: [3.9 parcial, bloques 0029–0032](../../laboratorios/ge
 
 Fuente de esta entrega: [3.9 parcial, bloques 0033–0036](../../laboratorios/gentoo/aula-gcc/manual/03-09-advertencias.md), invoke.texi 9522–10229 e inclusión cppwarnopts.texi 1–87; cotejo HTML y revisión humana pendientes. No se declaran nuevos resultados experimentales.
 
+### GCC-N30 — Reproducibilidad, vigencia de referencias y conversión de valores (3.9, 0037)
+
+**D:** `-Wdate-time` advierte sobre las macros __TIME__, __DATE__ y __TIMESTAMP__, que pueden impedir compilaciones idénticas bit a bit. `-Wdangling-pointer=1/2` distingue usos incondicionales y condicionales de referencias a objetos automáticos cuya vida útil ha terminado, e incluye ciertos escapes de direcciones. `-Wconversion`, `-Wsign-conversion`, `-Wfloat-conversion` y los diagnósticos de enumeraciones distinguen pérdidas de valor, signo, precisión y tipo.
+**H:** interés alto para la reproducibilidad de LinuxZ y la RAM semiótica. Una fecha incorporada al binario no es una prueba de su procedencia; separar metadatos de construcción y contenido determinista. La coincidencia bit a bit bajo entradas equivalentes no prueba por sí sola corrección, seguridad ni legitimidad. Una dirección conservada no implica que siga vigente el objeto o una autorización para usarlo.
+**P:** comparar artefactos de dos compilaciones aisladas con entradas y entorno registrados, controlar macros temporales y cambios de ruta; verificar opciones y soporte efectivo del compilador. Compilar (sin ejecutar) casos de referencias caducadas y conversiones. No silenciar advertencias mediante conversiones explícitas sin justificar la semántica y los límites.
+
+### GCC-N31 — Medida de objetos, comprobación de interfaces y preprocesado (3.9, 0038–0039)
+
+**D:** `-Wsizeof-array-div`, `-Wsizeof-pointer-div`, `-Wsizeof-pointer-memaccess` y los diagnósticos de memset distinguen tamaño del puntero, tamaño del objeto y número de elementos. `-Waddress` identifica determinados usos sospechosos de expresiones de dirección, con excepciones. `-Wbuiltin-declaration-mismatch` advierte de ciertas incompatibilidades de declaraciones de funciones incorporadas. `-Wheader-guard`, `-Wstrict-prototypes`, `-Wmissing-prototypes`, `-Wmissing-variable-declarations` y `-Wmissing-declarations` cubren condiciones distintas de las cabeceras, prototipos y declaraciones. Las advertencias tienen límites, y el dialecto puede modificar su alcance.
+**H:** interés muy alto para el atlas de CONFIG_* y los puntos de acoplamiento de xGNUpeD.environment. La referencia, la extensión y el tipo de un objeto son propiedades distintas; una declaración visible no demuestra que la implementación esté enlazada, exportada o autorizada. Identificar con evidencias separadas declaración, definición, selección por Kbuild, enlace y exposición efectiva.
+**P:** preparar unidades C aisladas con prototipos, definiciones y cabeceras correspondientes, errores deliberados de guards y tamaños de objetos; registrar diagnósticos, .i, símbolos y artefactos. No ejecutar accesos inválidos. Contrastar interfaces internas y UAPI por separado; no extrapolar la ABI de un lenguaje o compilador al contrato semiótico.
+
+### GCC-N32 — Disposición física, aliasing contractual e identidad textual (3.9, 0040)
+
+**D:** `-Wpacked`, `-Wpacked-not-aligned`, `-Wpadded` y los diagnósticos de compatibilidad de campos de bits informan de cuestiones de disposición, alineación y cambios entre versiones. `-Wrestrict` detecta determinados alias y solapamientos, especialmente con optimización. `-Wnormalized=none/id/nfc/nfkc` controla advertencias de normalización Unicode; la forma NFC es predeterminada. `-Winline` depende de heurísticas; `-Wodr` se refiere a infracciones de la regla de definición única durante LTO. Las advertencias sobre OpenMP/OpenACC no acreditan el rendimiento real.
+**H:** interés alto para la compatibilidad de estructuras y la memoria semiótica. No confundir disposición física con esquema lógico, ni normalización textual con identidad o autoridad. Reordenar campos o aplicar packed puede alterar ABI, alineación o rendimiento; no hacerlo automáticamente para reducir tamaño. restrict es un compromiso del lenguaje, no una barrera de seguridad. NFC/NFKC no resuelven todos los caracteres visualmente confundibles.
+**P:** comparar sizeof, _Alignof, offsetof y representación de estructuras de prueba por objetivo y compilador; conservar resultados y comprobar límites de los diagnósticos. Probar normalización con entradas aisladas y conservar representación en bytes; no cambiar identificadores del corpus automáticamente. Estudiar LTO, símbolos y declaraciones en su sección correspondiente. Queda abierta la entrada sobre tamaño de interferencia al comenzar 0041.
+
+Fuente de esta entrega: [3.9 parcial, bloques 0037–0040](../../laboratorios/gentoo/aula-gcc/manual/03-09-advertencias.md), invoke.texi 10230–11246; cotejo HTML y revisión humana pendientes. No se declaran nuevos resultados experimentales.
+
 ## Prioridad de experimentación
 
 Primero reproducir las fases y argumentos de una unidad pequeña; después comprobar el efecto del dialecto/entorno, seguir una decisión Kconfig, seguir una decisión del gestor de construcción, y por último contrastar diagnósticos estructurados con evidencias independientes. El [cuaderno Gentoo](gentoo.md) concreta las preguntas en ensayos. Los otros cuadernos se desarrollarán con sus propias fuentes cuando llegue su turno.
@@ -168,4 +188,5 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 - 2026-11-29: incorporados bloques 0025–0028 de 3.9; notas GCC-N21–N23. Cola 0001–0028 de 383, siguiente 0029. No se han ejecutado ensayos.
 - 2026-11-29: incorporados bloques 0029–0032 de 3.9; notas GCC-N24–N26. Cola 0001–0032 de 383, siguiente 0033. No se han ejecutado ensayos.
 - Incorporados bloques 0033–0036 de 3.9; notas GCC-N27–N29. Cola 0001–0036 de 383, siguiente 0037. No se han ejecutado ensayos.
+- Incorporados bloques 0037–0040 de 3.9; notas GCC-N30–N32. Cola 0001–0040 de 383, siguiente 0041. No se han ejecutado ensayos.
 - Próximas lecturas: resto de 3.9 (advertencias), 3.10 (analizador), 3.11–3.14, 3.16 en adelante, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
