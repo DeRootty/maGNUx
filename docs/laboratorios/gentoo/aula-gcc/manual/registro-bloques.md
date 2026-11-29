@@ -57,7 +57,11 @@
 | 0049 | invoke.texi, 12779–13003, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.11](03-11-depuracion.md) | Traducido; revisión humana y cotejo HTML pendientes |
 | 0050 | invoke.texi, 13004–13225, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.11](03-11-depuracion.md) | Traducido; revisión humana y cotejo HTML pendientes |
 | 0051 | invoke.texi, 13226–13306, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.11](03-11-depuracion.md) | Traducido; sección completa según la cola; revisión humana y cotejo HTML pendientes |
+| 0052 | invoke.texi, 13307–13598, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.12](03-12-optimizacion.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0053 | invoke.texi, 13599–13835, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.12](03-12-optimizacion.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0054 | invoke.texi, 13836–14084, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.12](03-12-optimizacion.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0055 | invoke.texi, 14085–14326, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.12](03-12-optimizacion.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 
-**Próximo:** [0052-03-12-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-12/0052-03-12-invoke.texi), líneas 13307–13598, nodo `Optimize Options`. Los tres archivos 0049–0051 aportados coinciden por SHA de blob con la rama de exportación. La sección 3.11 queda completa según la cola.
+**Próximo:** [0056-03-12-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-12/0056-03-12-invoke.texi), líneas 14327–14552, entrada `-fno-sched-interblock`. Los cuatro archivos 0052–0055 aportados coinciden por SHA de blob con la rama de exportación, verificado mediante git hash-object sobre los adjuntos.
 
-No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La entrega 0049–0051 se basa en los fragmentos aportados por el usuario y cotejados con la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
+No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La entrega 0052–0055 se basa en los fragmentos aportados por el usuario y cotejados con la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
