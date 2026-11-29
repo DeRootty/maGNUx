@@ -3902,7 +3902,7 @@ Igual que lo anterior, pero para `long double` en lugar de `double`.
 
 ### __WITH_DOUBLE_COMPARISON__
 
-Refleja la opción de configuración @code{--with-double-comparison={tristate|bool|libf7}} y se define como `2` o `3`. Véanse las [opciones de configuración](https://gcc.gnu.org/install/configure.html#avr).
+Refleja la opción de configuración `--with-double-comparison={tristate|bool|libf7}` y se define como `2` o `3`. Véanse las [opciones de configuración](https://gcc.gnu.org/install/configure.html#avr).
 
 ### __WITH_LIBF7_LIBGCC__
 
@@ -3910,7 +3910,7 @@ Refleja la opción de configuración @code{--with-double-comparison={tristate|bo
 
 ### __WITH_LIBF7_MATH_SYMBOLS__
 
-Refleja la opción de configuración @code{--with-libf7={libgcc|math|math-symbols}} ([opciones de configuración](https://gcc.gnu.org/install/configure.html#avr)).
+Refleja la opción de configuración `--with-libf7={libgcc|math|math-symbols}` ([opciones de configuración](https://gcc.gnu.org/install/configure.html#avr)).
 
 <!-- @end table -->
 
@@ -4681,7 +4681,7 @@ Enlaza la biblioteca libsemi.a, que es compatible con el simulador. Solo aplicab
 
 <!-- @node Cygwin and MinGW Options -->
 
-## Cygwin and MinGW — Opciones
+## Cygwin y MinGW — Opciones
 
 <!-- @cindex Cygwin and MinGW Options -->
 
@@ -4701,7 +4701,7 @@ Especifica que se generará una aplicación de consola, indicando al enlazador q
 
 ### -mcrtdll=library
 
-Preprocesa, compila o enlaza con la DLL de runtime C library especificada. Ajusta las macros predefinidas `__CRTDLL__`, `__MSVCRT__`, `_UCRT` y `__MSVCRT_VERSION__` para la CRT library indicada, selecciona su archivo de arranque y enlaza con ella. Los nombres de bibliotecas CRT reconocidos para el preprocesador son: `crtdll*`, `msvcrt10*`, `msvcrt20*`, `msvcrt40*`, `msvcr40*`, `msvcrtd*`, `msvcrt-os*`, `msvcr70*`, `msvcr71*`, `msvcr80*`, `msvcr90*`, `msvcr100*`, `msvcr110*`, `msvcr120*` y `ucrt*`. Si no se especifica, se utiliza la biblioteca de importación predeterminada de MinGW `msvcrt` para el enlace y no se realiza ningún otro ajuste del preprocesador. Esta biblioteca es solo un enlace simbólico a (o una copia de) otra biblioteca de importación CRT de MinGW elegida durante la compilación de MinGW. La biblioteca de importación `msvcrt-os` corresponde a la DLL CRT del sistema Windows `msvcrt.dll` y en la mayoría de los casos es la biblioteca de importación predeterminada de MinGW. En general, cambiar la DLL CRT requiere recompilar toda la CRT de MinGW. Esta opción solo está destinada a experimentación y pruebas. Disponible para objetivos MinGW.
+Preprocesa, compila o enlaza con la DLL de runtime C `library` especificada. Ajusta las macros predefinidas `__CRTDLL__`, `__MSVCRT__`, `_UCRT` y `__MSVCRT_VERSION__` para la CRT `library` indicada, selecciona su archivo de arranque y enlaza con ella. Los nombres de bibliotecas CRT reconocidos para el preprocesador son: `crtdll*`, `msvcrt10*`, `msvcrt20*`, `msvcrt40*`, `msvcr40*`, `msvcrtd*`, `msvcrt-os*`, `msvcr70*`, `msvcr71*`, `msvcr80*`, `msvcr90*`, `msvcr100*`, `msvcr110*`, `msvcr120*` y `ucrt*`. Si no se especifica, se utiliza la biblioteca de importación predeterminada de MinGW `msvcrt` para el enlace y no se realiza ningún otro ajuste del preprocesador. Esta biblioteca es solo un enlace simbólico a (o una copia de) otra biblioteca de importación CRT de MinGW elegida durante la compilación de MinGW. La biblioteca de importación `msvcrt-os` corresponde a la DLL CRT del sistema Windows `msvcrt.dll` y en la mayoría de los casos es la biblioteca de importación predeterminada de MinGW. En general, cambiar la DLL CRT requiere recompilar toda la CRT de MinGW. Esta opción solo está destinada a experimentación y pruebas. Disponible para objetivos MinGW.
 
 <!-- @opindex mdll -->
 
