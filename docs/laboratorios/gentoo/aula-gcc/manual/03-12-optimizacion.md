@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0052–0061; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 13307–15738](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L13307-L15738) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción parcial, bloques 0052–0063; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 13307–16150](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L13307-L16150) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!--
@@ -2397,10 +2397,250 @@ Habilitada de manera predeterminada.
 @opindex ftoplevel-reorder
 -->
 
+### -fno-toplevel-reorder
+
+No reordena las funciones, variables y sentencias `asm` de nivel superior. Las emite en el mismo orden en el que aparecen en el archivo de entrada. Cuando se utiliza esta opción, no se eliminan las variables estáticas sin referencias. Esta opción está destinada a admitir código existente que depende de un orden determinado. Para código nuevo, es mejor utilizar atributos cuando sea posible.
+
+`-ftoplevel-reorder` es el valor predeterminado en `-O1` y superiores, y también en `-O0` si se solicita explícitamente `-fsection-anchors`. Además, `-fno-toplevel-reorder` implica `-fno-section-anchors`.
+
+<!--
+@opindex funreachable-traps
+@opindex fno-unreachable-traps
+-->
+
+### -funreachable-traps
+
+Con esta opción, el compilador convierte las llamadas a `__builtin_unreachable` en trampas, en lugar de utilizarlas para la optimización. Esto también afecta a todas las llamadas de ese tipo generadas implícitamente por el compilador.
+
+Esta opción tiene el mismo efecto que `-fsanitize=unreachable -fsanitize-trap=unreachable`, pero no afecta a los valores de esas opciones. Si `-fsanitize=unreachable` está habilitada, esa opción tiene prioridad sobre esta.
+
+Esta opción está habilitada de manera predeterminada en `-O0` y `-Og`.
+
+<!--
+@opindex fweb
+@opindex fno-web
+-->
+
+### -fweb
+
+Construye redes (webs) como las utilizadas habitualmente para la asignación de registros y asigna a cada red un pseudorregistro individual. Esto permite a la pasada de asignación de registros operar directamente sobre los pseudorregistros, pero también refuerza otras pasadas de optimización, como CSE, el optimizador de bucles y el eliminador de código muerto trivial. Sin embargo, puede imposibilitar la depuración, dado que las variables ya no permanecen en un «registro de origen».
+
+Habilitada de manera predeterminada con `-funroll-loops`.
+
+<!--
+@opindex fwhole-program
+@opindex fno-whole-program
+-->
+
+### -fwhole-program
+
+Supone que la unidad de compilación actual representa todo el programa que se está compilando. Todas las funciones y variables públicas, con excepción de `main` y las fusionadas mediante el atributo `externally_visible`, se convierten en funciones estáticas y, en consecuencia, los optimizadores interprocedimentales las optimizan de manera más agresiva.
+
+Con `-flto` esta opción tiene una utilidad limitada. En la mayoría de los casos, la lista exacta de símbolos utilizados o exportados desde el binario se conoce por la información de resolución que el complemento del enlazador transmite al optimizador en tiempo de enlace. Sigue siendo útil si no se utiliza un complemento del enlazador o durante el paso de enlace incremental cuando se produce código final (con `-flto -flinker-output=nolto-rel`).
+
+<!--
+@opindex flto
+@opindex fno-lto
+-->
+
+### -flto[=n]
+
+Esta opción ejecuta el optimizador estándar en tiempo de enlace. Cuando se invoca con código fuente, genera GIMPLE (una de las representaciones internas de GCC) y lo escribe en secciones ELF especiales del archivo objeto. Cuando se enlazan los archivos objeto, todos los cuerpos de las funciones se leen de estas secciones ELF y se instancian como si hubieran formado parte de la misma unidad de traducción.
+
+Para utilizar el optimizador en tiempo de enlace, se deben especificar `-flto` y las opciones de optimización tanto en tiempo de compilación como durante el enlace final. Se recomienda compilar todos los archivos que participan en un mismo enlace con las mismas opciones y especificar también esas opciones en tiempo de enlace.
+
+Por ejemplo:
+
+~~~bash
+gcc -c -O2 -flto foo.c
+gcc -c -O2 -flto bar.c
+gcc -o myprog -flto -O2 foo.o bar.o
+~~~
+
+Las dos primeras invocaciones a GCC guardan una representación en bytecode de GIMPLE en secciones ELF especiales dentro de `foo.o` y `bar.o`. La invocación final lee el bytecode GIMPLE de `foo.o` y `bar.o`, fusiona ambos archivos en una única imagen interna y compila el resultado como de costumbre. Dado que tanto `foo.o` como `bar.o` se fusionan en una única imagen, todos los análisis y optimizaciones interprocedimentales de GCC funcionan entre los dos archivos como si fueran uno solo. Esto significa, por ejemplo, que el expansor en línea puede expandir funciones de `bar.o` dentro de funciones de `foo.o` y viceversa.
+
+Otra forma (más sencilla) de habilitar la optimización en tiempo de enlace es:
+
+~~~bash
+gcc -o myprog -flto -O2 foo.c bar.c
+~~~
+
+Lo anterior genera bytecode para `foo.c` y `bar.c`, los fusiona en una única representación GIMPLE y los optimiza como de costumbre para producir `myprog`.
+
+Lo importante es recordar que para habilitar las optimizaciones en tiempo de enlace es necesario utilizar el controlador de GCC para realizar el paso de enlace. GCC realiza automáticamente la optimización en tiempo de enlace si alguno de los objetos involucrados se compiló con la opción de línea de órdenes `-flto`. Siempre puede anular la decisión automática de realizar optimización en tiempo de enlace pasando `-fno-lto` a la orden de enlace.
+
+Para que la optimización de programa completo sea efectiva, es necesario formular ciertos supuestos. El compilador necesita saber a qué funciones y variables pueden acceder las bibliotecas y el entorno de ejecución desde fuera de la unidad optimizada en tiempo de enlace. Cuando el enlazador lo admite, su complemento (véase `-fuse-linker-plugin`) transmite al compilador información sobre los símbolos utilizados y visibles externamente. Cuando no está disponible el complemento del enlazador, debe utilizarse `-fwhole-program` para permitir al compilador formular estos supuestos, lo que conduce a decisiones de optimización más agresivas.
+
+Cuando se compila un archivo con `-flto` sin `-fuse-linker-plugin`, el archivo objeto generado es mayor que un archivo objeto normal porque contiene bytecodes GIMPLE y el código final habitual (véase `-ffat-lto-objects`). Esto significa que los archivos objeto con información LTO pueden enlazarse como archivos objeto normales; si se pasa `-fno-lto` al enlazador, no se aplican optimizaciones interprocedimentales. Téngase en cuenta que cuando `-fno-fat-lto-objects` está habilitada, la etapa de compilación es más rápida, pero no puede realizarse un enlace normal, sin LTO, sobre esos archivos.
+
+Al producir el binario final, GCC solo aplica optimizaciones en tiempo de enlace a los archivos que contienen bytecode. Por tanto, se pueden combinar archivos objeto y bibliotecas con bytecodes GIMPLE y código objeto final. GCC selecciona automáticamente qué archivos optimizar en modo LTO y cuáles enlazar sin procesamiento adicional.
+
+En general, las opciones especificadas en tiempo de enlace prevalecen sobre las especificadas en tiempo de compilación, aunque en algunos casos GCC intenta deducir las opciones de enlace a partir de los ajustes utilizados para compilar los archivos de entrada.
+
+Si no se especifica una opción de nivel de optimización `-O` en tiempo de enlace, GCC utiliza el nivel de optimización más alto utilizado al compilar los archivos objeto. Téngase en cuenta que, por lo general, no es efectivo especificar una opción de nivel de optimización únicamente en tiempo de enlace y no en tiempo de compilación, por dos razones. En primer lugar, compilar sin optimización suprime pasadas del compilador que recopilan información necesaria para una optimización efectiva en tiempo de enlace. En segundo lugar, algunas pasadas tempranas de optimización solo pueden realizarse en tiempo de compilación y no en tiempo de enlace.
+
+GCC conserva algunos indicadores de generación de código al generar bytecodes, ya que deben utilizarse durante el enlace final. Actualmente, las siguientes opciones y sus ajustes se toman del primer archivo objeto que las especifica explícitamente: `-fcommon`, `-fexceptions`, `-fnon-call-exceptions`, `-fgnu-tm` y todos los indicadores de objetivo `-m`.
+
+Las opciones siguientes, `-fPIC`, `-fpic`, `-fpie` y `-fPIE`, se combinan según el siguiente esquema:
+
+~~~text
+-fPIC + -fpic = -fpic
+-fPIC + -fno-pic = -fno-pic
+-fpic/-fPIC + (no option) = (no option)
+-fPIC + -fPIE = -fPIE
+-fpic + -fPIE = -fpie
+-fPIC/-fpic + -fpie = -fpie
+~~~
+
+Ciertos indicadores que modifican la ABI deben coincidir en todas las unidades de compilación, y se ignoran los intentos de anularlos en tiempo de enlace con un valor incompatible. Esto incluye opciones como `-freg-struct-return` y `-fpcc-struct-return`.
+
+Otras opciones, como `-ffp-contract`, `-fno-strict-overflow`, `-fwrapv`, `-fno-trapv` o `-fno-strict-aliasing`, se transmiten a la etapa de enlace y se fusionan de manera conservadora para las unidades de traducción con ajustes contradictorios. En concreto, `-fno-strict-overflow`, `-fwrapv` y `-fno-trapv` tienen prioridad; y, por ejemplo, `-ffp-contract=off` prevalece sobre `-ffp-contract=fast`. Pueden anularse en tiempo de enlace.
+
+Las opciones de diagnóstico, como `-Wstringop-overflow`, se transmiten a la etapa de enlace y su ajuste coincide con el de la etapa de compilación con granularidad de función. Téngase en cuenta que esto solo importa para diagnósticos emitidos durante la optimización. Obsérvese que las transformaciones de código, como la expansión en línea, pueden hacer que se habiliten o deshabiliten advertencias para regiones si el código no es coherente con el ajuste en tiempo de compilación.
+
+Cuando necesite pasar opciones al ensamblador mediante `-Wa` o `-Xassembler`, asegúrese de compilar esas unidades de traducción con `-fno-lto` o de utilizar coherentemente las mismas opciones del ensamblador en todas las unidades de traducción. Como alternativa, también puede especificar opciones del ensamblador en tiempo de enlace LTO.
+
+Para habilitar la generación de información de depuración, es necesario proporcionar `-g` en tiempo de compilación. Si alguno de los archivos de entrada en tiempo de enlace se construyó con la generación de información de depuración habilitada, el enlace habilitará también dicha generación. Cualquier ajuste elaborado de información de depuración, como el nivel DWARF `-gdwarf-5`, debe repetirse explícitamente en la línea de órdenes del enlazador y se desaconseja mezclar ajustes distintos en diferentes unidades de traducción.
+
+Si LTO encuentra objetos con enlace C declarados con tipos incompatibles en distintas unidades de traducción que deben enlazarse entre sí (comportamiento indefinido según ISO C99 6.2.7), puede emitirse un diagnóstico no fatal. El comportamiento sigue siendo indefinido en tiempo de ejecución. Pueden emitirse diagnósticos similares para otros lenguajes.
+
+Otra característica de LTO es que es posible aplicar optimizaciones interprocedimentales a archivos escritos en distintos lenguajes:
+
+~~~bash
+gcc -c -flto foo.c
+g++ -c -flto bar.cc
+gfortran -c -flto baz.f90
+g++ -o myprog -flto -O3 foo.o bar.o baz.o -lgfortran
+~~~
+
+Obsérvese que el enlace final se realiza con `g++` para obtener las bibliotecas de ejecución de C++, y se añade `-lgfortran` para obtener las bibliotecas de ejecución de Fortran. En general, al mezclar lenguajes en modo LTO, deben utilizarse las mismas opciones de enlace que al mezclar lenguajes en una compilación normal (sin LTO).
+
+Si se almacenan archivos objeto que contienen bytecode GIMPLE en un archivo de biblioteca, por ejemplo `libfoo.a`, es posible extraerlos y utilizarlos en un enlace LTO si se utiliza un enlazador con soporte de complementos. Para crear bibliotecas estáticas adecuadas para LTO, utilice `gcc-ar` y `gcc-ranlib` en lugar de `ar` y `ranlib`; para mostrar los símbolos de archivos objeto con bytecode GIMPLE, utilice `gcc-nm`. Estas órdenes requieren que `ar`, `ranlib` y `nm` se hayan compilado con soporte de complementos. En tiempo de enlace, utilice el indicador `-fuse-linker-plugin` para garantizar que la biblioteca participa en el proceso de optimización LTO:
+
+~~~bash
+gcc -o myprog -O2 -flto -fuse-linker-plugin a.o b.o -lfoo
+~~~
+
+Con el complemento del enlazador habilitado, el enlazador extrae los archivos GIMPLE necesarios de `libfoo.a` y los transmite a GCC en ejecución para integrarlos en la imagen GIMPLE agregada que se optimizará.
+
+Si no se utiliza un enlazador con soporte de complementos y/o no se habilita el complemento del enlazador, los objetos de `libfoo.a` se extraen y enlazan como de costumbre, pero no participan en el proceso de optimización LTO. Para que una biblioteca estática sea adecuada tanto para la optimización LTO como para el enlace habitual, compile sus archivos objeto con `-flto -ffat-lto-objects`.
+
+Las optimizaciones en tiempo de enlace no requieren la presencia del programa completo para funcionar. Si el programa no requiere que se exporte ningún símbolo, es posible combinar `-flto` y `-fwhole-program` para permitir que los optimizadores interprocedimentales utilicen supuestos más agresivos, lo que puede mejorar las oportunidades de optimización. No es necesario utilizar `-fwhole-program` cuando está activo el complemento del enlazador (véase `-fuse-linker-plugin`).
+
+La implementación actual de LTO no intenta generar bytecode portable entre distintos tipos de anfitriones. Los archivos de bytecode están versionados y existe una comprobación estricta de versión, por lo que los archivos generados en una versión de GCC no funcionan con una versión anterior o posterior de GCC.
+
+La optimización en tiempo de enlace no funciona bien con la generación de información de depuración en sistemas distintos de los que utilizan una combinación de ELF y DWARF.
+
+Si se especifica el argumento opcional *n*, la optimización y la generación de código realizadas en tiempo de enlace se ejecutan en paralelo mediante *n* trabajos paralelos, utilizando un programa `make` instalado. La variable de entorno `MAKE` puede utilizarse para sustituir el programa empleado.
+
+También se puede especificar `-flto=jobserver` para utilizar el modo servidor de trabajos de GNU make y determinar el número de trabajos paralelos. Esto resulta útil cuando el Makefile que llama a GCC ya se está ejecutando en paralelo. Para que funcione, debe anteponerse un `+` a la receta de la orden en el Makefile padre. Es probable que esta opción solo funcione si `MAKE` es GNU make. Incluso sin el valor de la opción, GCC intenta detectar automáticamente un servidor de trabajos de GNU make en ejecución.
+
+Utilice `-flto=auto` para utilizar el servidor de trabajos de GNU make, si está disponible, o recurrir en caso contrario a la detección automática del número de hilos de CPU presentes en su sistema.
+
+<!--
+@opindex flto-partition
+@opindex fno-lto-partition
+-->
+
+### -flto-partition=alg
+
+Especifica el algoritmo de particionado utilizado por el optimizador en tiempo de enlace. El valor puede ser `1to1` para especificar un particionado que refleje los archivos fuente originales; `balanced` para especificar un particionado en fragmentos de igual tamaño (siempre que sea posible); `max` para crear una partición nueva para cada símbolo siempre que sea posible; o `cache` para equilibrar los tamaños de los fragmentos manteniendo juntos los símbolos relacionados para mejorar el almacenamiento en caché en LTO incremental. Especificar `none` como algoritmo deshabilita completamente el particionado y la transmisión de datos.
+
+El valor predeterminado es `balanced`. Aunque `1to1` puede utilizarse como solución alternativa para diversos problemas de ordenación del código, el particionado `max` solo está destinado a pruebas internas.
+
+El valor `one` especifica que debe utilizarse exactamente una partición, mientras que `none` omite el particionado y ejecuta el paso de optimización en tiempo de enlace directamente desde la fase WPA.
+
+<!--
+@opindex flto-incremental
+@opindex fno-lto-incremental
+-->
+
+### -flto-incremental=path
+
+Habilita LTO incremental, con su caché en el directorio existente indicado. Puede acortar considerablemente los ciclos de edición y compilación con LTO.
+
+Cuando se utiliza con LTO (`-flto`), se almacena en caché la salida de las unidades de traducción dentro de LTO. Es probable que las unidades de traducción almacenadas en caché vuelvan a encontrarse al recompilar con pequeños cambios de código, reduciendo así el tiempo de recompilación.
+
+Varias instancias de GCC pueden utilizar la misma caché en paralelo.
+
+<!--
+@opindex flto-incremental-cache-size
+@opindex fno-lto-incremental-cache-size
+-->
+
+### -flto-incremental-cache-size=n
+
+Especifica el número de entradas de caché en LTO incremental a partir del cual se purgan las entradas antiguas. Es un límite flexible; temporalmente puede haber más entradas.
+
+<!--
+@opindex flto-compression-level
+-->
+
+### -flto-compression-level=n
+
+Esta opción especifica el nivel de compresión utilizado para el lenguaje intermedio escrito en los archivos objeto LTO, y solo tiene sentido junto con el modo LTO (`-flto`). Actualmente GCC admite dos algoritmos de compresión LTO. Para zstd, los valores válidos van de 0 (sin compresión) a 19 (compresión máxima), mientras que zlib admite valores de 0 a 9. Los valores fuera de este rango se limitan al mínimo o máximo de los valores admitidos. Si no se especifica la opción, se utiliza un ajuste de compresión equilibrado predeterminado.
+
+<!--
+@opindex flto-toplevel-asm-heuristics
+-->
+
+### -flto-toplevel-asm-heuristics
+
+Habilita heurísticas para encontrar símbolos utilizados en `asm` básico de nivel superior. Esto restringirá las optimizaciones en tiempo de enlace que podrían provocar el cambio de nombre o la eliminación de dichos símbolos, lo que daría lugar a errores de símbolos ausentes por parte del enlazador.
+
+Este indicador está destinado a proyectos que no han pasado a utilizar `asm` extendido de nivel superior (véase «Asm extendido»), que especifica directamente el uso sin falsos positivos.
+
+Las heurísticas son sencillas y no analizan sintácticamente el ensamblador. Las heurísticas examinan el ensamblador de nivel superior en busca de todos los identificadores posibles; si se encuentra un identificador entre los símbolos declarados, el símbolo se marcará para restringir las optimizaciones en tiempo de enlace. Los símbolos estáticos deshabilitan más optimizaciones. Los identificadores seguidos de ':' también deshabilitan más optimizaciones, porque podrían ser símbolos definidos localmente en ensamblador, incluso cuando la declaración está marcada como 'extern'.
+
+<!--
+@opindex fuse-linker-plugin
+-->
+
+### -fuse-linker-plugin
+
+Habilita el uso de un complemento del enlazador durante la optimización en tiempo de enlace. Esta opción depende del soporte de complementos del enlazador, disponible en gold o en GNU ld 2.21 o posterior.
+
+Esta opción permite extraer de los archivos de biblioteca los archivos objeto con bytecode GIMPLE. Esto mejora la calidad de la optimización al exponer más código al optimizador en tiempo de enlace. Esta información especifica a qué símbolos se puede acceder externamente (mediante objetos no LTO o durante el enlace dinámico). Las mejoras resultantes de calidad de código en binarios (y bibliotecas compartidas que utilizan visibilidad oculta) son similares a las de `-fwhole-program`. Véase `-flto` para una descripción del efecto de este indicador y de cómo utilizarlo.
+
+Esta opción está habilitada de manera predeterminada cuando el soporte LTO en GCC está habilitado y GCC se configuró para utilizar un enlazador con soporte de complementos (GNU ld 2.21 o posterior, o gold).
+
+<!--
+@opindex ffat-lto-objects
+@opindex fno-fat-lto-objects
+-->
+
+### -ffat-lto-objects
+
+Los objetos LTO gruesos (fat LTO objects) son archivos objeto que contienen tanto el lenguaje intermedio como el código objeto. Esto permite utilizarlos tanto para el enlace LTO como para el enlace normal. Esta opción solo es efectiva al compilar con `-flto` y se ignora en tiempo de enlace.
+
+`-fno-fat-lto-objects` mejora el tiempo de compilación respecto de LTO simple, pero requiere que toda la cadena de herramientas conozca LTO. Requiere un enlazador con soporte de complementos para el funcionamiento básico. Además, `nm`, `ar` y `ranlib` deben admitir complementos del enlazador para permitir un entorno de construcción con funcionalidad completa (capaz de construir bibliotecas estáticas, etc.). GCC proporciona los envoltorios `gcc-ar`, `gcc-nm` y `gcc-ranlib` para transmitir las opciones adecuadas a estas herramientas. Con LTO no grueso, es necesario modificar los Makefiles para utilizarlos.
+
+Téngase en cuenta que las versiones modernas de binutils proporcionan un mecanismo de carga automática de complementos. Instalar el complemento del enlazador en `$libdir/bfd-plugins` tiene el mismo efecto que utilizar los envoltorios de órdenes (`gcc-ar`, `gcc-nm` y `gcc-ranlib`).
+
+El valor predeterminado es `-fno-fat-lto-objects` en objetivos con soporte de complementos del enlazador.
+
+<!--
+@opindex fcompare-elim
+@opindex fno-compare-elim
+-->
+
+### -fcompare-elim
+
+Después de la asignación de registros y de la división de instrucciones posterior a la asignación de registros, identifica instrucciones aritméticas que calculan indicadores del procesador similares a los de una operación de comparación basada en esa aritmética. Si es posible, elimina la operación explícita de comparación.
+
+Esta pasada solo se aplica a determinados objetivos que no pueden representar explícitamente la operación de comparación antes de que se complete la asignación de registros.
+
+Habilitada en `-O1`, `-O2`, `-O3` y `-Os`.
+
+<!--
+@opindex ffold-mem-offsets
+@opindex fno-fold-mem-offsets
+-->
+
 ---
 
-**Nota editorial:** se conservan las listas de opciones originales y las marcas de índice. Los cuatro fragmentos adjuntos 0052–0055 coinciden por SHA de blob con la rama de exportación. Se conserva la redacción del original sobre la región one de IRA, la lista de optimizaciones y las referencias cruzadas; pendientes de cotejo editorial. Los cuatro adjuntos 0056–0059 se han cotejado mediante git hash-object con la rama de exportación. Se mantienen los ejemplos Fortran y C, las listas de indicadores de parcheo en vivo y las alternativas de inicialización. Se conserva la redacción del original sobre interposición de variables, C++26 y el rango con sesgo 160..400, pendiente de cotejo editorial. Se completa la entrada -ftrivial-auto-var-init con el comienzo de 0060. Se conservan las grafías originales «printf of fprintf», snprint, setjump/longjump y la referencia a bucles en -falign-jumps; requieren cotejo editorial. La sección continúa en 0062; no se ha realizado el cotejo completo con el HTML oficial ni la revisión humana. No se han ejecutado ensayos.
+**Nota editorial:** se conservan las listas de opciones originales y las marcas de índice. Los cuatro fragmentos adjuntos 0052–0055 coinciden por SHA de blob con la rama de exportación. Se conserva la redacción del original sobre la región one de IRA, la lista de optimizaciones y las referencias cruzadas; pendientes de cotejo editorial. Los cuatro adjuntos 0056–0059 se han cotejado mediante git hash-object con la rama de exportación. Se mantienen los ejemplos Fortran y C, las listas de indicadores de parcheo en vivo y las alternativas de inicialización. Se conserva la redacción del original sobre interposición de variables, C++26 y el rango con sesgo 160..400, pendiente de cotejo editorial. Se completa la entrada -ftrivial-auto-var-init con el comienzo de 0060. Se conservan las grafías originales «printf of fprintf», snprint, setjump/longjump y la referencia a bucles en -falign-jumps; requieren cotejo editorial. Los cuatro adjuntos 0060–0063 se cotejaron mediante git hash-object con la rama de exportación. Se ha reunido la entrada -flto que continúa de 0062 a 0063, conservando los cinco ejemplos y los supuestos del original, incluida la redacción sobre funciones y variables estáticas en -fwhole-program. Las marcas de índice finales de 0063 preceden a la entrada que empieza en 0064. La sección continúa en 0064; no se ha realizado el cotejo completo con el HTML oficial ni la revisión humana. No se han ejecutado ensayos.
 
-**Punto de continuación:** bloque `0062-03-12-invoke.texi`, líneas 15739–15946; entrada `-fno-toplevel-reorder`.
+**Punto de continuación:** bloque `0064-03-12-invoke.texi`, líneas 16151–16358; entrada `-ffold-mem-offsets`.
 
 [Anterior: 3.11](03-11-depuracion.md) · [Índice](README.md)
