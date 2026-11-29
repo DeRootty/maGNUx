@@ -100,7 +100,15 @@
 | 0092 | invoke.texi, 20611–20840, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.19](03-19-desarrolladores.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 | 0093 | invoke.texi, 20841–21084, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.19](03-19-desarrolladores.md) | Traducido; revisión humana y cotejo HTML pendientes |
 | 0094 | invoke.texi, 21085–21144, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.19](03-19-desarrolladores.md) | Traducido; sección completa según la cola; revisión humana y cotejo HTML pendientes |
+| 0095 | invoke.texi, 21145–21414, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0096 | invoke.texi, 21415–21600, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0097 | invoke.texi, 21601–21826, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0098 | invoke.texi, 21827–22089, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0099 | invoke.texi, 22090–22454, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0100 | invoke.texi, 22455–22782, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0101 | invoke.texi, 22783–23070, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0102 | invoke.texi, 23071–23395, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 
-**Próximo:** [0095-03-20-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0095-03-20-invoke.texi), líneas 21145–21414, nodo `Target-Specific Options`. Los adjuntos 0093–0094 coinciden por SHA de blob con la rama de exportación, comprobado mediante git hash-object. La sección 3.19 queda completa según la cola.
+**Próximo:** [0103-03-20-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0103-03-20-invoke.texi), líneas 23396–23662, continuación de ARM armv8.5-a, entrada `+simd`. Los ocho adjuntos 0095–0102 coinciden por SHA de blob con la rama de exportación, comprobado mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según la secuencia; ARM continúa.
 
-No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La entrega 0093–0094 se basa en los fragmentos aportados por el usuario y cotejados con la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
+No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La entrega 0095–0102 se basa en los fragmentos aportados por el usuario y cotejados con la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
