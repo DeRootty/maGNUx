@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0095–0116; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [invoke.texi, líneas 21145–26294](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L26294), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`. GCC 16.1.0.
+**Estado:** traducción parcial, bloques 0095–0118; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [invoke.texi, líneas 21145–27025](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L27025), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`. GCC 16.1.0.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0095, invoke.texi 21145–21414 -->
@@ -5508,10 +5508,892 @@ Las opciones válidas para time son:
 
 Un número decimal que representa ciclos de reloj.
 
+
+<!-- Bloque 0117, invoke.texi 26295–26679 -->
+
+#### L1
+
+#### L2
+
+#### L3
+
+#### main
+
+El compilador contiene estimaciones del número de ciclos de reloj de hardware EV4 y EV5 «típico» para las cachés de nivel 1, 2 y 3 (también llamadas Dcache, Scache y Bcache), así como para la memoria principal. Obsérvese que L3 solo es válido para EV5.
+
+<!-- @end table -->
+
+<!-- @opindex mtls-kernel -->
+
+<!-- @opindex mno-tls-kernel -->
+
+### -mtls-kernel
+
+Emite `rdval` en lugar de `rduniq` para el puntero de hilo.
+
+<!-- @opindex mtls-size -->
+
+### -mtls-size=bitsize
+
+Especifica el tamaño en bits de los desplazamientos inmediatos TLS. Los valores válidos de bitsize son 16, 32 y 64; el predeterminado es 32.
+
+<!-- @opindex mlong-double-128 -->
+
+<!-- @opindex mlong-double-64 -->
+
+### -mlong-double-128
+
+### -mlong-double-64
+
+Especifica el tamaño del tipo `long double`. Obsérvese que `-mlong-double-128` es incompatible con la coma flotante VAX.
+
+<!-- @end table -->
+
+<!-- @node eBPF Options -->
+
+## eBPF — Opciones
+
+<!-- @cindex eBPF Options -->
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex mframe-limit -->
+
+### -mframe-limit=bytes
+
+Especifica el límite estricto de tamaños de marco, en bytes. Actualmente el valor especificado debe ser menor o igual que `32767`. El predeterminado es el límite impuesto por la versión del kernel Linux objetivo.
+
+<!-- @opindex mbig-endian -->
+
+### -mbig-endian
+
+Genera código para un objetivo big-endian.
+
+<!-- @opindex mlittle-endian -->
+
+### -mlittle-endian
+
+Genera código para un objetivo little-endian. Es el valor predeterminado.
+
+<!-- @opindex mjmpext -->
+
+<!-- @opindex mno-jmpext -->
+
+### -mjmpext
+
+### -mno-jmpext
+
+Habilita o deshabilita la generación de instrucciones de salto condicional adicionales. Habilitada para CPU v2 y posteriores.
+
+<!-- @opindex mjmp32 -->
+
+<!-- @opindex mno-jmp32 -->
+
+### -mjmp32
+
+### -mno-jmp32
+
+Habilita o deshabilita la generación de instrucciones de salto de 32 bits. Habilitada para CPU v3 y posteriores.
+
+<!-- @opindex malu32 -->
+
+<!-- @opindex mno-alu32 -->
+
+### -malu32
+
+### -mno-alu32
+
+Habilita o deshabilita la generación de instrucciones ALU de 32 bits. Habilitada para CPU v3 y posteriores.
+
+<!-- @opindex mv3-atomics -->
+
+<!-- @opindex mno-v3-atomics -->
+
+### -mv3-atomics
+
+### -mno-v3-atomics
+
+Habilita o deshabilita las instrucciones de operaciones atómicas generales introducidas en CPU v3. Habilitada para CPU v3 y posteriores.
+
+<!-- @opindex mbswap -->
+
+<!-- @opindex mno-bswap -->
+
+### -mbswap
+
+### -mno-bswap
+
+Habilita o deshabilita las instrucciones de intercambio de bytes. Habilitada para CPU v4 y posteriores.
+
+<!-- @opindex msdiv -->
+
+<!-- @opindex mno-sdiv -->
+
+### -msdiv
+
+### -mno-sdiv
+
+Habilita o deshabilita las instrucciones de división y módulo con signo. Habilitada para CPU v4 y posteriores.
+
+<!-- @opindex msmov -->
+
+<!-- @opindex mno-smov -->
+
+### -msmov
+
+### -mno-smov
+
+Habilita o deshabilita las instrucciones de movimiento y carga de memoria con extensión de signo. Habilitada para CPU v4 y posteriores.
+
+<!-- @opindex mcpu -->
+
+### -mcpu=version
+
+Especifica qué versión de la ISA eBPF se utilizará como objetivo. Las versiones más recientes pueden no ser admitidas por todos los kernels. El valor predeterminado es `v4`.
+
+Los valores admitidos de version son:
+
+<!-- @table @samp -->
+
+#### v1
+
+La primera ISA eBPF estable sin características especiales ni extensiones.
+
+#### v2
+
+Admite las extensiones de salto, como en `-mjmpext`.
+
+#### v3
+
+Todas las características de v2, además de:
+
+<!-- @itemize @minus -->
+
+<!-- @item 32-bit jump operations, as in @option{-mjmp32} -->
+- Operaciones de salto de 32 bits, como en `-mjmp32`
+
+<!-- @item 32-bit ALU operations, as in @option{-malu32} -->
+- Operaciones ALU de 32 bits, como en `-malu32`
+
+<!-- @item general atomic operations, as in @option{-mv3-atomics} -->
+- Operaciones atómicas generales, como en `-mv3-atomics`
+
+<!-- @end itemize -->
+
+#### v4
+
+Todas las características de v3, además de:
+
+<!-- @itemize @minus -->
+
+<!-- @item Byte swap instructions, as in @option{-mbswap} -->
+- Instrucciones de intercambio de bytes, como en `-mbswap`
+
+<!-- @item Signed division and modulus instructions, as in @option{-msdiv} -->
+- Instrucciones de división y módulo con signo, como en `-msdiv`
+
+<!-- @item Sign-extending move and memory load instructions, as in @option{-msmov} -->
+- Instrucciones de movimiento y carga de memoria con extensión de signo, como en `-msmov`
+
+<!-- @end itemize -->
+
+<!-- @end table -->
+
+<!-- @opindex mco-re -->
+
+<!-- @opindex mno-co-re -->
+
+### -mco-re
+
+### -mno-co-re
+
+Habilita o deshabilita el soporte BPF Compile Once - Run Everywhere (CO-RE). Se habilita por defecto al generar información de depuración BTF para el objetivo BPF (`-gbtf`).
+
+<!-- @opindex mxbpf -->
+
+<!-- @opindex mno-xbpf -->
+
+### -mxbpf
+
+Genera código para una versión ampliada de BPF, que relaja algunas de las restricciones impuestas por la arquitectura BPF:
+
+<!-- @itemize @minus -->
+
+<!-- @item Save and restore callee-saved registers at function entry and -->
+- Guarda y restaura los registros preservados por la función llamada a la entrada y salida de la función, respectivamente.
+
+<!-- @end itemize -->
+
+<!-- @opindex masm=@var{dialect} -->
+
+### -masm=dialect
+
+Emite instrucciones ensamblador utilizando el dialecto eBPF seleccionado. El predeterminado es `pseudoc`.
+
+Los valores admitidos de dialect son:
+
+<!-- @table @samp -->
+
+#### normal
+
+Emite el dialecto ensamblador normal.
+
+#### pseudoc
+
+Emite el dialecto ensamblador seudo-C.
+
+<!-- @end table -->
+
+<!-- @opindex minline-memops-threshold -->
+
+### -minline-memops-threshold=bytes
+
+Especifica un umbral de tamaño en bytes, en el cual o por debajo del cual memmove, memcpy y memset se expanden siempre en línea. Las operaciones de tamaño superior tendrían que implementarse mediante una llamada de biblioteca en lugar de expansión en línea; pero como BPF no admite llamadas a bibliotecas, superar el umbral provoca un error en tiempo de compilación. El valor predeterminado es `1024` bytes.
+
+<!-- @opindex Wco-re -->
+
+### -Wco-re
+
+Habilita advertencias en situaciones en que está habilitada -mco-re, pero podría no ser posible generar código compatible con CO-RE.
+
+<!-- @end table -->
+
+<!-- @node FR30 Options -->
+
+## FR30 — Opciones
+
+<!-- @cindex FR30 Options -->
+
+Estas opciones se definen específicamente para el port FR30.
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex msmall-model -->
+
+<!-- @opindex mno-small-model -->
+
+### -msmall-model
+
+Utiliza el modelo de espacio de direcciones pequeño. Puede producir código más pequeño, pero presupone que todos los valores simbólicos y direcciones caben en un intervalo de 20 bits.
+
+<!-- @opindex mno-lsim -->
+
+### -mno-lsim
+
+Presupone que se ha proporcionado el soporte de runtime y que, por tanto, no es necesario incluir la biblioteca del simulador (`libsim.a`) en la línea de órdenes del enlazador.
+
+<!-- @end table -->
+
+<!-- @node FRV Options -->
+
+## FRV — Opciones
+
+<!-- @cindex FRV Options -->
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex mgpr-32 -->
+
+### -mgpr-32
+
+Utiliza solo los primeros 32 registros de propósito general.
+
+<!-- @opindex mgpr-64 -->
+
+### -mgpr-64
+
+Utiliza los 64 registros de propósito general.
+
+<!-- @opindex mfpr-32 -->
+
+### -mfpr-32
+
+Utiliza solo los primeros 32 registros de coma flotante.
+
+<!-- @opindex mfpr-64 -->
+
+### -mfpr-64
+
+Utiliza los 64 registros de coma flotante.
+
+<!-- @opindex mhard-float -->
+
+### -mhard-float
+
+Utiliza instrucciones hardware para operaciones de coma flotante.
+
+<!-- @opindex msoft-float -->
+
+### -msoft-float
+
+Utiliza rutinas de biblioteca para operaciones de coma flotante.
+
+<!-- @opindex malloc-cc -->
+
+### -malloc-cc
+
+Asigna dinámicamente registros de códigos de condición.
+
+<!-- @opindex mfixed-cc -->
+
+### -mfixed-cc
+
+No intenta asignar dinámicamente registros de códigos de condición; solo utiliza `icc0` y `fcc0`.
+
+<!-- @opindex mdword -->
+
+<!-- @opindex mno-dword -->
+
+### -mdword
+
+### -mno-dword
+
+Controla si la ABI utiliza instrucciones de doble palabra.
+
+<!-- @opindex mdouble -->
+
+<!-- @opindex mno-double -->
+
+### -mdouble
+
+### -mno-double
+
+Habilita o deshabilita el uso de instrucciones de coma flotante de doble precisión.
+
+<!-- @opindex mmedia -->
+
+<!-- @opindex mno-media -->
+
+### -mmedia
+
+### -mno-media
+
+Habilita o deshabilita el uso de instrucciones multimedia.
+
+<!-- @opindex mmuladd -->
+
+<!-- @opindex mno-muladd -->
+
+### -mmuladd
+
+### -mno-muladd
+
+Habilita o deshabilita el uso de instrucciones de multiplicación y suma/resta.
+
+<!-- @opindex mfdpic -->
+
+<!-- @opindex mno-fdpic -->
+
+### -mfdpic
+
+Selecciona la ABI FDPIC, que utiliza descriptores de función para representar punteros a funciones. Sin opciones relacionadas con PIC/PIE, implica `-fPIE`. Con `-fpic` o `-fpie`, presupone que las entradas GOT y los datos pequeños están dentro de un intervalo de 12 bits respecto a la dirección base de GOT; con `-fPIC` o `-fPIE`, los desplazamientos GOT se calculan con 32 bits. Con un objetivo `bfin-elf`, implica `-msim`.
+
+<!-- @opindex minline-plt -->
+
+<!-- @opindex mno-inline-plt -->
+
+### -minline-plt
+
+Habilita la expansión en línea de entradas PLT en llamadas a funciones cuyo enlace local no se conoce. No tiene efecto sin `-mfdpic`. Se habilita por defecto al optimizar para velocidad y compilar para bibliotecas compartidas (es decir, `-fPIC` o `-fpic`), o cuando está presente en la línea de órdenes una opción de optimización como `-O3` o superior.
+
+<!-- @opindex mTLS -->
+
+### -mTLS
+
+Presupone un segmento TLS grande al generar código local al hilo.
+
+<!-- @opindex mtls -->
+
+### -mtls
+
+No presupone un segmento TLS grande al generar código local al hilo.
+
+<!-- @opindex mgprel-ro -->
+
+<!-- @opindex mno-gprel-ro -->
+
+### -mgprel-ro
+
+Habilita el uso de reubicaciones `GPREL` en la ABI FDPIC para datos que se sabe que están en secciones de solo lectura. Se habilita por defecto, excepto para `-fpic` o `-fpie`: aunque puede ayudar a reducir el tamaño de la tabla global de desplazamientos, cambia una instrucción por cuatro. Con `-fPIC` o `-fPIE`, cambia tres instrucciones por cuatro, una de las cuales puede compartirse entre varios símbolos, y evita necesitar una entrada GOT para el símbolo referenciado, por lo que es más probable que sea ventajoso. Si no lo es, puede deshabilitarse con `-mno-gprel-ro`.
+
+<!-- @opindex multilib-library-pic -->
+
+### -multilib-library-pic
+
+Enlaza con las bibliotecas PIC (de biblioteca, no FD). Está implícita en `-mlibrary-pic`, así como en `-fPIC` y `-fpic` sin `-mfdpic`. Nunca debería ser necesario utilizarla explícitamente.
+
+<!-- @opindex mlinked-fp -->
+
+<!-- @opindex mno-linked-fp -->
+
+### -mlinked-fp
+
+Sigue el requisito EABI de crear siempre un puntero de marco cuando se asigna un marco de pila. Está habilitada por defecto y puede deshabilitarse con `-mno-linked-fp`.
+
+<!-- @opindex mlong-calls -->
+
+<!-- @opindex mno-long-calls -->
+
+### -mlong-calls
+
+Utiliza direccionamiento indirecto para llamar a funciones fuera de la unidad de compilación actual. Permite situarlas en cualquier lugar del espacio de direcciones de 32 bits.
+
+<!-- @opindex malign-labels -->
+
+<!-- @opindex mno-align-labels -->
+
+### -malign-labels
+
+Intenta alinear etiquetas a un límite de 8 bytes insertando NOP en el paquete anterior. Solo tiene efecto cuando se habilita el empaquetado VLIW. No crea nuevos paquetes; se limita a añadir NOP a los existentes.
+
+<!-- @opindex mlibrary-pic -->
+
+<!-- @opindex mno-library-pic -->
+
+### -mlibrary-pic
+
+Genera código EABI independiente de posición.
+
+<!-- @opindex macc-4 -->
+
+### -macc-4
+
+Utiliza solo los primeros cuatro registros acumuladores multimedia.
+
+<!-- @opindex macc-8 -->
+
+### -macc-8
+
+Utiliza los ocho registros acumuladores multimedia.
+
+<!-- @opindex mpack -->
+
+<!-- @opindex mno-pack -->
+
+### -mpack
+
+### -mno-pack
+
+Habilita o deshabilita el empaquetado de instrucciones VLIW.
+
+<!-- @opindex mno-eflags -->
+
+### -mno-eflags
+
+No marca los indicadores ABI en e_flags.
+
+<!-- @opindex mcond-move -->
+
+<!-- @opindex mno-cond-move -->
+
+<!-- Bloque 0118, invoke.texi 26680–27025 -->
+
+### -mcond-move
+
+### -mno-cond-move
+
+Habilita o deshabilita el uso de instrucciones de movimiento condicional; habilitada por defecto.
+
+Este indicador está destinado principalmente a depurar el compilador y probablemente se eliminará en una versión futura.
+
+<!-- @opindex mscc -->
+
+<!-- @opindex mno-scc -->
+
+### -mscc
+
+### -mno-scc
+
+Habilita o deshabilita el uso de instrucciones de establecimiento condicional; habilitada por defecto.
+
+Este indicador está destinado principalmente a depurar el compilador y probablemente se eliminará en una versión futura.
+
+<!-- @opindex mcond-exec -->
+
+<!-- @opindex mno-cond-exec -->
+
+### -mcond-exec
+
+### -mno-cond-exec
+
+Habilita o deshabilita el uso de ejecución condicional; habilitada por defecto.
+
+Este indicador está destinado principalmente a depurar el compilador y probablemente se eliminará en una versión futura.
+
+<!-- @opindex mvliw-branch -->
+
+<!-- @opindex mno-vliw-branch -->
+
+### -mvliw-branch
+
+### -mno-vliw-branch
+
+Habilita o deshabilita una pasada de optimización que empaqueta saltos en instrucciones VLIW; habilitada por defecto.
+
+Este indicador está destinado principalmente a depurar el compilador y probablemente se eliminará en una versión futura.
+
+<!-- @opindex mmulti-cond-exec -->
+
+<!-- @opindex mno-multi-cond-exec -->
+
+### -mmulti-cond-exec
+
+### -mno-multi-cond-exec
+
+Habilita o deshabilita la optimización de `&&` y `||` en ejecución condicional; habilitada por defecto.
+
+Este indicador está destinado principalmente a depurar el compilador y probablemente se eliminará en una versión futura.
+
+<!-- @opindex mnested-cond-exec -->
+
+<!-- @opindex mno-nested-cond-exec -->
+
+### -mnested-cond-exec
+
+### -mno-nested-cond-exec
+
+Habilita o deshabilita las optimizaciones de ejecución condicional anidada; habilitada por defecto.
+
+Este indicador está destinado principalmente a depurar el compilador y probablemente se eliminará en una versión futura.
+
+<!-- @opindex moptimize-membar -->
+
+<!-- @opindex mno-optimize-membar -->
+
+### -moptimize-membar
+
+### -mno-optimize-membar
+
+Elimina instrucciones `membar` redundantes del código generado por el compilador. Habilitada por defecto.
+
+<!-- @opindex mtomcat-stats -->
+
+<!-- @opindex mno-tomcat-stats -->
+
+### -mtomcat-stats
+
+Hace que gas imprima estadísticas de tomcat.
+
+<!-- @opindex mcpu -->
+
+### -mcpu=cpu
+
+Selecciona el tipo de procesador para el que se genera código. Los valores posibles son: `frv`, `fr550`, `tomcat`, `fr500`, `fr450`, `fr405`, `fr400`, `fr300`, `simple`.
+
+<!-- @end table -->
+
+<!-- @node FT32 Options -->
+
+## FT32 — Opciones
+
+<!-- @cindex FT32 Options -->
+
+Estas opciones se definen específicamente para el port FT32.
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex msim -->
+
+<!-- @opindex mno-sim -->
+
+### -msim
+
+Especifica que el programa se ejecutará en el simulador. Hace que se enlacen un arranque de runtime y una biblioteca alternativos. No debe utilizarse al generar programas que se ejecutarán en hardware real; debe proporcionar su propia biblioteca de runtime para las funciones de E/S necesarias.
+
+<!-- @opindex mnodiv -->
+
+<!-- @opindex mno-nodiv -->
+
+### -mnodiv
+
+No utiliza instrucciones div ni mod.
+
+<!-- @opindex mft32b -->
+
+<!-- @opindex mno-ft32b -->
+
+### -mft32b
+
+Habilita el uso de las instrucciones ampliadas del procesador FT32B.
+
+<!-- @opindex mcompress -->
+
+<!-- @opindex mno-compress -->
+
+### -mcompress
+
+Comprime todo el código mediante el esquema de compresión de código Ft32B.
+
+<!-- @opindex mnopm -->
+
+<!-- @opindex mno-nopm -->
+
+### -mnopm
+
+No genera código que lea memoria de programa.
+
+<!-- @end table -->
+
+<!-- @node GNU/Linux Options -->
+
+## GNU/Linux — Opciones
+
+Estas opciones `-m` se definen para objetivos GNU/Linux:
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex mglibc -->
+
+### -mglibc
+
+Utiliza la biblioteca C GNU. Es el valor predeterminado salvo en objetivos `*-*-linux-*uclibc*`, `*-*-linux-*musl*` y `*-*-linux-*android*`.
+
+<!-- @opindex muclibc -->
+
+### -muclibc
+
+Utiliza la biblioteca C uClibc. Es el valor predeterminado en objetivos `*-*-linux-*uclibc*`.
+
+<!-- @opindex mmusl -->
+
+### -mmusl
+
+Utiliza la biblioteca C musl. Es el valor predeterminado en objetivos `*-*-linux-*musl*`.
+
+<!-- @opindex mbionic -->
+
+### -mbionic
+
+Utiliza la biblioteca C Bionic. Es el valor predeterminado en objetivos `*-*-linux-*android*`.
+
+<!-- @opindex mandroid -->
+
+<!-- @opindex mno-android -->
+
+### -mandroid
+
+### -mno-android
+
+Compila código compatible con la plataforma Android. Es el valor predeterminado en objetivos `*-*-linux-*android*`.
+
+Al compilar, habilita `-mbionic`, `-fPIC`, `-fno-exceptions` y `-fno-rtti` por defecto. Al enlazar, hace que el controlador GCC transmita opciones específicas de Android al enlazador. Por último, hace que se defina la macro de preprocesador `__ANDROID__`.
+
+Puede deshabilitarse completamente con `-mno-android`.
+
+<!-- @opindex tno-android-cc -->
+
+### -tno-android-cc
+
+Deshabilita los efectos de compilación de `-mandroid`, es decir, no habilita `-mbionic`, `-fPIC`, `-fno-exceptions` ni `-fno-rtti` por defecto.
+
+<!-- @opindex tno-android-ld -->
+
+### -tno-android-ld
+
+Deshabilita los efectos de enlace de `-mandroid`, es decir, transmite al enlazador las opciones de enlace Linux estándar.
+
+<!-- @end table -->
+
+<!-- @node H8/300 Options -->
+
+## H8/300 — Opciones
+
+Estas opciones `-m` se definen para las implementaciones H8/300:
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex mrelax -->
+
+### -mrelax
+
+Acorta algunas referencias a direcciones en tiempo de enlace cuando es posible; utiliza la opción del enlazador `-relax`. Véase «ld y H8/300», en Using ld, para una descripción más completa.
+
+<!-- @opindex mh -->
+
+<!-- @opindex mno-h -->
+
+### -mh
+
+Genera código para H8/300H.
+
+<!-- @opindex ms -->
+
+<!-- @opindex mno-s -->
+
+### -ms
+
+Genera código para H8S.
+
+<!-- @opindex mn -->
+
+<!-- @opindex mno-n -->
+
+### -mn
+
+Genera código para H8S y H8/300H en modo normal. Debe utilizarse con `-mh` o `-ms`.
+
+<!-- @opindex msx -->
+
+<!-- @opindex mno-sx -->
+
+### -msx
+
+Genera código H8SX.
+
+<!-- @opindex ms2600 -->
+
+<!-- @opindex mno-s2600 -->
+
+### -ms2600
+
+Genera código para H8S/2600. Debe utilizarse con `-ms`.
+
+<!-- @opindex mquickcall -->
+
+<!-- @opindex mno-quickcall -->
+
+### -mquickcall
+
+Utiliza registros para pasar argumentos.
+
+<!-- @opindex mslowbyte -->
+
+### -mslowbyte
+
+Considera lentos los accesos a memoria de tamaño de byte.
+
+<!-- @opindex mexr -->
+
+<!-- @opindex mno-exr -->
+
+### -mexr
+
+### -mno-exr
+
+Almacena registros ampliados en la pila antes de ejecutar funciones con el atributo `monitor` (véase Atributos H8/300). El valor predeterminado es `-mexr`. Solo válida para objetivos H8S.
+
+<!-- @opindex mint32 -->
+
+### -mint32
+
+Hace que los datos `int` tengan 32 bits por defecto.
+
+<!-- @opindex malign-300 -->
+
+### -malign-300
+
+En H8/300H y H8S, utiliza las mismas reglas de alineación que para H8/300. El valor predeterminado en H8/300H y H8S es alinear long y float a límites de 4 bytes. `-malign-300` hace que se alineen a límites de 2 bytes. No tiene efecto en H8/300.
+
+<!-- @end table -->
+
+<!-- @node HPPA Options -->
+
+## HPPA — Opciones
+
+<!-- @cindex HPPA Options -->
+
+Estas opciones `-m` se definen para la familia de ordenadores HPPA:
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex march -->
+
+### -march=architecture-type
+
+Genera código para la arquitectura especificada. Las opciones de architecture-type son `1.0` para PA 1.0, `1.1` para PA 1.1 y `2.0` para PA 2.0. Consulte `/usr/lib/sched.models` en un sistema HP-UX para determinar la opción de arquitectura adecuada para su máquina. El código compilado para arquitecturas de número inferior se ejecuta en las de número superior, pero no al contrario.
+
+<!-- @opindex mpa-risc-1-0 -->
+
+<!-- @opindex mpa-risc-1-1 -->
+
+<!-- @opindex mpa-risc-2-0 -->
+
+### -mpa-risc-1-0
+
+### -mpa-risc-1-1
+
+### -mpa-risc-2-0
+
+Sinónimos de `-march=1.0`, `-march=1.1` y `-march=2.0`, respectivamente.
+
+<!-- @opindex matomic-libcalls -->
+
+<!-- @opindex mno-atomic-libcalls -->
+
+### -matomic-libcalls
+
+### -mno-atomic-libcalls
+
+Genera llamadas de biblioteca para cargas y almacenamientos atómicos cuando se deshabilitan las llamadas de biblioteca sync. Habilitada por defecto. Solo afecta a la generación de llamadas de biblioteca atómicas por el backend HPPA.
+
+Las implementaciones de llamadas de biblioteca sync y `libatomic` utilizan bloqueos. Por tanto, los almacenamientos del procesador no son atómicos respecto a otras operaciones atómicas. Las cargas del procesador hasta DImode son atómicas respecto a otras operaciones atómicas siempre que se implementen como un único acceso.
+
+La arquitectura PA-RISC no admite operaciones atómicas en hardware salvo la instrucción `ldcw`. Así, todo el soporte atómico se implementa mediante llamadas de biblioteca sync y atomic. El soporte de llamadas sync está en `libgcc.a`; el soporte de llamadas atomic está en `libatomic`.
+
+Genera llamadas `__atomic_exchange` para almacenamientos atómicos. Proporciona también tratamiento especial de accesos atómicos DImode en objetivos de 32 bits.
+
+<!-- @opindex mcaller-copies -->
+
+<!-- @opindex mno-caller-copies -->
+
+### -mcaller-copies
+
+El llamador copia los argumentos de función que se pasan mediante referencia oculta. Debe utilizarse con precaución, pues no es compatible con el runtime predeterminado de 32 bits. Sin embargo, solo los agregados de más de ocho bytes se pasan por referencia oculta y la opción proporciona mejor compatibilidad con OpenMP.
+
+<!-- @opindex mcoherent-ldcw -->
+
+<!-- @opindex mno-coherent-ldcw -->
+
+### -mcoherent-ldcw
+
+Utiliza la indicación de control de caché coherente ldcw/ldcd.
+
+<!-- @opindex mdisable-fpregs -->
+
+<!-- @opindex mno-disable-fpregs -->
+
+### -mdisable-fpregs
+
+Deshabilita los registros de coma flotante. Equivale a `-msoft-float`.
+
+<!-- @opindex mdisable-indexing -->
+
+<!-- @opindex mno-disable-indexing -->
+
+### -mdisable-indexing
+
+Impide al compilador utilizar modos de direccionamiento indexado. Evita algunos problemas bastante oscuros al compilar código generado por MIG bajo MACH.
+
+<!-- @opindex mfast-indirect-calls -->
+
+<!-- @opindex mno-fast-indirect-calls -->
+
+### -mfast-indirect-calls
+
+Genera código que presupone que las llamadas nunca cruzan límites de espacio. Permite a GCC emitir código que realiza llamadas indirectas más rápidas.
+
+No funciona en presencia de bibliotecas compartidas ni de funciones anidadas.
+
+<!-- @opindex mfixed-range -->
+
+### -mfixed-range=register-range
+
+Genera código tratando el intervalo de registros dado como registros fijos. Un registro fijo es uno que el asignador de registros no puede utilizar. Resulta útil al compilar código de kernel. Un intervalo se especifica como dos registros separados por un guion. Pueden especificarse varios intervalos separados por comas.
+
+<!-- @opindex mgas -->
+
+<!-- @opindex mno-gas -->
+
+### -mgas
+
+Habilita el uso de directivas del ensamblador que solo entiende GAS.
+
+<!-- @opindex mgnu-ld -->
+
 ---
 
-**Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los adjuntos 0095–0102 coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM queda completo en 0106; AVR continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; queda abierta la tabla de macros AVR al final. Los ocho adjuntos 0103–0110 coinciden por SHA de blob con la rama de exportación. Se incorpora avr-mmcu.texi (copyright © 2012–2026 FSF, generado automáticamente) en el punto @include; los 17 grupos y nombres de dispositivos se conservan. Se conserva la discrepancia del original entre CVE-2021-365465 en el texto y 2021-35465 en la opción, así como -fstack-protector-guard=tls y -mno-apcs-leaf-frame, pendientes de cotejo. Los ejemplos se conservan con escapes Texinfo decodificados. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
+**Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los adjuntos 0095–0102 coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM queda completo en 0106; AVR en 0111; Blackfin, C6X, CRIS, C-SKY, Cygwin/MinGW, Darwin, DEC Alpha, eBPF, FR30, FRV, FT32, GNU/Linux y H8/300 quedan completos según esta secuencia; HPPA continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; queda abierta la tabla de opciones HPPA al final. Los ocho adjuntos 0103–0110 coinciden por SHA de blob con la rama de exportación. Se incorpora avr-mmcu.texi (copyright © 2012–2026 FSF, generado automáticamente) en el punto @include; los 17 grupos y nombres de dispositivos se conservan. Se conserva la discrepancia del original entre CVE-2021-365465 en el texto y 2021-35465 en la opción, así como -fstack-protector-guard=tls y -mno-apcs-leaf-frame, pendientes de cotejo. Los ejemplos se conservan con escapes Texinfo decodificados. Los ocho adjuntos 0111–0118 coinciden por SHA de blob con la rama de exportación, comprobados sobre los archivos recibidos. Se mantienen los nombres de opciones, variantes y valores, incluyendo las grafías -mno-divdu/-mdivdu en C-SKY y la descripción repetida de instrucciones de coprocesador para -mcache; se conserva la referencia bfin-elf en FRV. No se corrigen las posibles erratas sin cotejo. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
 
-**Punto de continuación:** bloque `0117-03-20-invoke.texi`, continuación de -mmemory-latency (DEC Alpha).
+**Punto de continuación:** bloque `0119-03-20-invoke.texi`, líneas 27026–27279, entrada `-mgnu-ld` (HPPA).
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md)
