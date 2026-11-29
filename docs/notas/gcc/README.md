@@ -425,6 +425,26 @@ Fuente: [3.17, bloques 0082–0084](../../laboratorios/gentoo/aula-gcc/manual/03
 
 Fuente: [3.18, bloques 0085–0088](../../laboratorios/gentoo/aula-gcc/manual/03-18-generacion-codigo.md), invoke.texi 18941–19713. Sección completa según la cola; revisión y cotejo HTML pendientes. No se han ejecutado ensayos.
 
+### GCC-N69 — Observación por etapas y ámbito de los identificadores (3.19, 0089–0091)
+
+**D:** los números de pasada de los volcados reflejan el orden de registro en el gestor de pasadas, no necesariamente el de ejecución; pueden cambiar entre versiones. -fdump-passes indica pasadas activadas/desactivadas según las opciones actuales. Los volcados RTL, IPA y de árboles ofrecen vistas distintas; algunas opciones generan siempre archivos vacíos y otras ignoran detalles no aplicables. -fdump-ipa-clones documenta creación y eliminación de nodos, con identificadores únicos únicamente dentro de la unidad de compilación o del análisis de programa completo, posiblemente distintos entre fases.
+**H:** relevancia muy alta para Reaction, feed y la continuidad. Un identificador debe interpretarse junto a su ámbito y vigencia; un orden de registro no equivale a una cronología efectiva. Distinguir identidad histórica de numeración interna reutilizable y distinguir estructura de dependencias de sucesión temporal. El análisis del grafo de clones puede orientar el estudio del alcance de actualizaciones, pero no acredita por sí solo sus efectos ni sus garantías operativas.
+**P:** registrar versión, objetivo, órdenes, nombres de pasadas, identificadores y alcance; comparar volcados de unidades pequeñas bajo distintas opciones y, cuando proceda, LTO. Contrastar la presencia, contenido y orden de archivos sin inferir cronología solo de su numeración. No modificar el kernel activo.
+
+### GCC-N70 — Evidencia, granularidad y procedencia de valoraciones (3.19, 0090–0091)
+
+**D:** -fdump-statistics distingue contadores agregados por función o unidad y eventos detallados. -fopt-info distingue optimizaciones efectuadas, omitidas y notas; cada pasada selecciona información relevante. Solo un nombre de archivo de salida es admitido y puede sobrescribirse al compilar varias unidades. -fsave-optimization-record emite JSON comprimido experimental con metadatos de perfil medido o estimado, cadena de expansión en línea, ubicaciones, categorías y pasada emisora.
+**H:** relevancia muy alta para Alfa, Trilobytes y el demonio de coherencia e integridad. Una evidencia requiere procedencia, ámbito, naturaleza (observada o inferida) y reglas de conservación. No equiparar mensajes del compilador con historia de ejecución de un programa ni con Reaction. El formato interno experimental no debe convertirse sin contraste en un contrato persistente de intercambio. Una valoración puede considerar una estimación, pero esta no debe perder su condición de estimación al persistirse.
+**P:** comparar informes de optimización textuales y JSON con perfiles disponibles/no disponibles, contabilizar alcance y coste, conservar salidas por unidad y evitar sobrescrituras; contrastar metadatos y esquema efectivo de la versión. No asumir cobertura exhaustiva de todas las optimizaciones ni fijar aún un esquema de RAM semiótica.
+
+### GCC-N71 — Comprobación de coherencia, reproducibilidad y coste de observar (3.19, 0092)
+
+**D:** -fchecking activa comprobaciones internas y su nivel 2 puede afectar a la generación de código. -fcompare-debug realiza dos compilaciones y compara el RTL final, por defecto conmutando la información de depuración; la segunda conserva salidas separadas. -fdump-noaddr y -fdump-unnumbered permiten reducir diferencias de representación; -frandom-seed controla determinados nombres y marcas; -save-temps conserva intermedios. -time registra tiempo de CPU de usuario y sistema por subproceso, no tiempo de pared. Las opciones de habilitar/deshabilitar pasadas están destinadas a depurar GCC, no a establecer una política ordinaria de optimización.
+**H:** relevancia muy alta para el laboratorio Gentoo y la hélice de continuidad. La comprobación de coherencia puede modificar el proceso observado: distinguir coste de la actividad, coste de observarla y efecto de instrumentarla. Normalizar representaciones facilita compararlas, pero exige conservar el original y declarar lo descartado; la igualdad del RTL final no prueba igualdad binaria o equivalencia contractual universal. La reproducibilidad depende de condiciones y procedencia, no de una semilla aislada.
+**P:** ampliar G01/G04 con compilaciones de control, -fcompare-debug, -save-temps y comparación de artefactos; registrar tiempo CPU y tiempo de pared por separado, versiones y opciones efectivas. Conservar originales y normalizaciones separadas. Reservar la modificación explícita de pasadas a pruebas aisladas de depuración de GCC, no Kbuild.
+
+Fuente: [3.19 parcial, bloques 0089–0092](../../laboratorios/gentoo/aula-gcc/manual/03-19-desarrolladores.md), invoke.texi 19714–20840. Revisión humana y cotejo HTML pendientes; no se han ejecutado ensayos.
+
 ## Prioridad de experimentación
 
 Primero reproducir las fases y argumentos de una unidad pequeña; después comprobar el efecto del dialecto/entorno, seguir una decisión Kconfig, seguir una decisión del gestor de construcción, y por último contrastar diagnósticos estructurados con evidencias independientes. El [cuaderno Gentoo](gentoo.md) concreta las preguntas en ensayos. Los otros cuadernos se desarrollarán con sus propias fuentes cuando llegue su turno.
@@ -452,4 +472,5 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 - Incorporados bloques 0079–0081; cerrada la sección 3.16 según la cola. Notas GCC-N61–N63; cola 0001–0081 de 383, siguiente 0082. Sin nuevos ensayos.
 - Incorporados bloques 0082–0084; cerrada la sección 3.17 según la cola, incluida cppdiropts.texi. Notas GCC-N64–N65; cola 0001–0084 de 383, siguiente 0085. Sin nuevos ensayos.
 - Incorporados bloques 0085–0088; cerrada la sección 3.18 según la cola. Notas GCC-N66–N68; cola 0001–0088 de 383, siguiente 0089. Sin nuevos ensayos.
-- Próximas lecturas: 3.19 en adelante, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
+- Incorporados bloques 0089–0092; notas GCC-N69–N71; cola 0001–0092 de 383, siguiente 0093. Sin nuevos ensayos.
+- Próximas lecturas: resto de 3.19 y secciones posteriores, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
