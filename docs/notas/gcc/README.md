@@ -351,6 +351,26 @@ Fuente: [3.13 parcial, bloques 0067–0070](../../laboratorios/gentoo/aula-gcc/m
 
 Fuente: [3.13, bloques 0071–0073](../../laboratorios/gentoo/aula-gcc/manual/03-13-instrumentacion.md), invoke.texi 17724–18275. Sección completa según la cola; revisión humana y cotejo HTML pendientes. No se han ejecutado ensayos.
 
+### GCC-N58 — Declaración, selección y dependencias de preprocesamiento (3.14, 0074–0075)
+
+**D:** -D y -U se procesan en orden; -imacros y -include se procesan después, con todos los primeros antes de los segundos. -M/-MM y -MD/-MMD distinguen la generación de dependencias, su alcance y la compilación. -MG trata cabeceras ausentes como generadas y suprime el error correspondiente; -MP añade objetivos ficticios. El tipo de delimitador de #include no determina por sí solo si la cabecera figura con -MM.
+**H:** interés muy alto para LinuxZ. El orden de interpretación de declaraciones puede alterar la configuración efectiva. Una dependencia declarada, registrada o anticipada no demuestra que exista el recurso ni que se haya incorporado al artefacto. Distinguir dependencia de fuente, de construcción y de operativa contractual. Las macros de GCC no equivalen a símbolos Kconfig ni a contratos de xGNUpeD.
+**P:** extender G01/G02 con variaciones controladas de -D/-U/-imacros/-include y comparación de .i, .d, órdenes y objetos. Contrastar -M/-MM, -MD/-MMD y PCH, y verificar por separado existencia de cabeceras y selección de unidades Kbuild.
+
+### GCC-N59 — Tokenización léxica, procedencia y presupuesto de observación (3.14, 0075–0077)
+
+**D:** -fpreprocessed suprime operaciones de preprocesamiento; -fdirectives-only permite separar el tratamiento de directivas de la expansión de macros. -ftrack-macro-expansion ofrece tres niveles de seguimiento de ubicación, con pérdida de precisión o mayor consumo de memoria. -fmacro-prefix-map cambia rutas observables; -finput-charset y los conjuntos de ejecución distinguen codificaciones. -fpch-deps amplía las dependencias observadas de cabeceras precompiladas. -dM/-dD/-dN/-dI/-dU y -fdebug-cpp proporcionan vistas diferentes de macros, inclusiones y mapas de ubicación.
+**H:** relevancia muy alta para el estudio de identidad y procedencia. El token léxico de CPP es una unidad de representación de código, no el Token ID–Action–Reaction de RAM semiótica. Sirve como referencia para investigar cómo una transformación conserva o reduce información sobre el origen. Identidades semióticas distintas no deberían colapsarse por compartir una ubicación observable. El nivel de detalle de la evidencia tiene un coste material; la reducción debe declarar sus pérdidas. Una ruta remapeada no equivale a ubicación original.
+**P:** comparar salida preprocesada, mapas y diagnósticos con niveles 0/1/2 y los volcados pertinentes; medir memoria y registrar orden, versión, rutas y codificaciones. Comprobar qué datos desaparecen con cada vista. No inferir un formato de RAM semiótica de mecanismos léxicos.
+
+### GCC-N60 — Interfaces intermediadas y separación de etapas (3.14, 0078)
+
+**D:** -Wp elude la interpretación del controlador y utiliza una interfaz directa no documentada y cambiante; el manual aconseja evitarlo cuando sea posible. -Xpreprocessor transmite opciones específicas; -no-integrated-cpp separa preprocesamiento y compilación mediante dos invocaciones del frontal, y permite procesamiento adicional mediante -B o -wrapper.
+**H:** interés alto para xGNUpeD.environment. Distinguir paso directo de información, mediación interpretativa y separación de etapas. El acceso a una interfaz técnica no otorga por sí solo competencia para alterar una operativa contractual. Una etapa separada puede facilitar la observación, sin garantizar estabilidad de interfaces ni equivalencia de todos los artefactos. No identificar al controlador GCC con xGNUpeD.
+**P:** contrastar órdenes efectivas del controlador y salidas de preprocesamiento integrado/separado en unidades pequeñas; documentar versiones y alcance de interfaces, sin introducir opciones globales en Kbuild.
+
+Fuente: [3.14, bloques 0074–0078](../../laboratorios/gentoo/aula-gcc/manual/03-14-preprocesador.md), invoke.texi 18276–18336 y cppopts.texi 1–636 en el punto de inclusión. Sección completa según la cola; revisión y cotejo HTML pendientes. No se han ejecutado ensayos.
+
 ## Prioridad de experimentación
 
 Primero reproducir las fases y argumentos de una unidad pequeña; después comprobar el efecto del dialecto/entorno, seguir una decisión Kconfig, seguir una decisión del gestor de construcción, y por último contrastar diagnósticos estructurados con evidencias independientes. El [cuaderno Gentoo](gentoo.md) concreta las preguntas en ensayos. Los otros cuadernos se desarrollarán con sus propias fuentes cuando llegue su turno.
@@ -374,4 +394,5 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 - Incorporados bloques 0064–0066; cerrada la sección 3.12 según la cola. Notas GCC-N49–N51; cola 0001–0066 de 383, siguiente 0067. Sin nuevos ensayos.
 - Incorporados bloques 0067–0070; notas GCC-N52–N54; cola 0001–0070 de 383, siguiente 0071. Sin nuevos ensayos.
 - Incorporados bloques 0071–0073; cerrada la sección 3.13 según la cola. Notas GCC-N55–N57; cola 0001–0073 de 383, siguiente 0074. Sin nuevos ensayos.
-- Próximas lecturas: 3.14, 3.16 en adelante, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
+- Incorporados bloques 0074–0078; cerrada la sección 3.14 según la cola, incluida cppopts.texi. Notas GCC-N58–N60; cola 0001–0078 de 383, siguiente 0079. Sin nuevos ensayos.
+- Próximas lecturas: 3.16 en adelante, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
