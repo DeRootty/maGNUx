@@ -257,6 +257,26 @@ Fuente: [3.11, bloques 0049–0051](../../laboratorios/gentoo/aula-gcc/manual/03
 
 Fuente: [3.12 parcial, bloques 0052–0055](../../laboratorios/gentoo/aula-gcc/manual/03-12-optimizacion.md), invoke.texi 13307–14326. Revisión humana y cotejo HTML pendientes; no hay ensayos nuevos.
 
+### GCC-N44 — Planificación, dependencias y presupuestos de recursos (3.12, 0056–0057)
+
+**D:** las opciones de planificación distinguen pasadas anteriores y posteriores a la asignación de registros, presión de registros, ruta crítica, dependencias, frecuencia y movimientos especulativos. El manual declara experimental la planificación por superbloques, porque los modelos de CPU pueden ser insuficientes. -fconserve-stack intenta reducir uso de pila incluso a costa de velocidad; -fipa-pta puede aumentar excesivamente tiempo y memoria de compilación. -fsemantic-interposition distingue la posibilidad de sustituir símbolos de los supuestos de equivalencia de semántica y efectos.
+**H:** interés alto para LinuxZ y xGNUpeD.environment. La planificación del compilador, la planificación de tareas del kernel y la negociación de operativas semióticas son problemas distintos. Ruta crítica y presión son referencias para estudiar continuidad y previsión, no una arquitectura de feed ni un criterio de autoridad. Una estimación del modelo no equivale a capacidad efectiva. La sustitución de una implementación requiere preservar sus obligaciones observables, no solo el nombre de la interfaz.
+**P:** registrar objetivos, flags efectivos, dependencias y artefactos de planificación; comparar coste, tamaño y uso de pila en unidades de control. Estudiar interposición en un DSO de userland sin extrapolar sus garantías a la interfaz kernel–COMM.
+
+### GCC-N45 — Parcheo en vivo y alcance de las dependencias (3.12, 0057–0058)
+
+**D:** -flive-patching limita optimizaciones interprocedimentales para facilitar el parcheo en vivo. El manual define funciones afectadas por las optimizaciones que utilizan el cuerpo o información de otra función; sus llamadores y clones pueden requerir cambios coordinados. Los niveles inline-clone e inline-only-static deshabilitan grupos diferentes de indicadores. La opción no es compatible con -flto.
+**H:** relevancia muy alta para la hélice de continuidad y la evolución de LinuxZ. Cambiar una unidad declarada puede requerir cambiar el conjunto de artefactos afectados por optimizaciones; el alcance de una actualización no se deduce únicamente de la identidad nominal de la función. Diferenciar dependencia de compilación, dependencia operativa y dependencia contractual. El soporte de compilación para parcheo no garantiza que un parche pueda aplicarse de forma segura, que los estados sean compatibles ni que Reaction permita revertirlo. ROOT permanece fuera de la garantía de rollback semiótico.
+**P:** preparar unidades C con llamadas, clonación y expansión en línea; comparar ambos niveles de parcheo y las dependencias observables con volcados y símbolos. Investigar por separado las condiciones reales de livepatch de Linux, sincronización, consistencia y compatibilidad de estado antes de proponer políticas de actualización. No aplicar flags globales ni ejecutar parcheos en el sistema activo.
+
+### GCC-N46 — Paralelismo, representación y observabilidad de estados (3.12, 0058–0059)
+
+**D:** Graphite transforma representaciones y analiza dependencias; -floop-parallelize-all no verifica rentabilidad. -ftree-parallelize-loops admite número fijo de hilos en compilación o selección en ejecución mediante OMP_NUM_THREADS, según la documentación de esta versión. -ftree-scev-cprop puede sustituir el cálculo iterativo por el valor final; -fstore-merging combina escrituras. -ftrivial-auto-var-init distingue representación binaria de interpretación numérica, mantiene diagnósticos de falta de inicialización explícita y documenta excepciones.
+**H:** relevancia muy alta para RAM semiótica. Posibilidad de paralelizar no implica rentabilidad, autorización ni capacidad disponible. La igualdad del resultado final no acredita que se hayan materializado estados intermedios; cualquier obligación de traza debe tener una implementación observable compatible con el lenguaje y sus optimizaciones. Inicializar físicamente un patrón no constituye por sí mismo un dato semánticamente válido ni una operativa autorizada. Distinguir memoria material inicializada, identidad concedida y contrato satisfecho.
+**P:** comparar bucles secuenciales y paralelos, perfiles de CPU/memoria, volcados SSA y ensamblador; comprobar resultados válidos y registrar dependencias. Contrastar patrones de inicialización y diagnósticos con ejemplos seguros. No ejecutar comportamiento indefinido. La entrada de inicialización continúa en 0060.
+
+Fuente: [3.12 parcial, bloques 0056–0059](../../laboratorios/gentoo/aula-gcc/manual/03-12-optimizacion.md), invoke.texi 14327–15283. Revisión humana y cotejo HTML pendientes; no hay ensayos nuevos.
+
 ## Prioridad de experimentación
 
 Primero reproducir las fases y argumentos de una unidad pequeña; después comprobar el efecto del dialecto/entorno, seguir una decisión Kconfig, seguir una decisión del gestor de construcción, y por último contrastar diagnósticos estructurados con evidencias independientes. El [cuaderno Gentoo](gentoo.md) concreta las preguntas en ensayos. Los otros cuadernos se desarrollarán con sus propias fuentes cuando llegue su turno.
@@ -275,4 +295,5 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 - Incorporado bloque 0048; cerrada la sección 3.10 según la cola. Nota GCC-N38; cola 0001–0048 de 383, siguiente 0049. Sin nuevos ensayos.
 - Incorporados bloques 0049–0051; cerrada la sección 3.11 según la cola. Notas GCC-N39–N40; cola 0001–0051 de 383, siguiente 0052. Sin nuevos ensayos.
 - Incorporados bloques 0052–0055; notas GCC-N41–N43; cola 0001–0055 de 383, siguiente 0056. Sin nuevos ensayos.
+- Incorporados bloques 0056–0059; notas GCC-N44–N46; cola 0001–0059 de 383, siguiente 0060. Sin nuevos ensayos.
 - Próximas lecturas: resto de 3.12, 3.13–3.14, 3.16 en adelante, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
