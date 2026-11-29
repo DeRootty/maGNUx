@@ -215,6 +215,14 @@ Fuente: [3.10 parcial, bloque 0043](../../laboratorios/gentoo/aula-gcc/manual/03
 
 Fuente: [3.10 parcial, bloques 0044–0047](../../laboratorios/gentoo/aula-gcc/manual/03-10-analisis-estatico.md), invoke.texi 11773–12752. Revisión humana y cotejo HTML pendientes; no hay ensayos nuevos.
 
+### GCC-N38 — Volcados internos, formatos evolutivos y límites de observación (3.10, 0048)
+
+**D:** -fdump-analyzer-json produce una representación JSON comprimida de los componentes internos; su formato puede cambiar. -fdump-analyzer-state-purge anota qué estado se purgará en cada nodo. -fdump-analyzer-supergraph muestra los grafos de flujo de control en distintas etapas del análisis, con un conjunto de volcados sujeto a cambios. -fdump-analyzer-untracked emite advertencias internas para desarrolladores.
+**H:** interés alto para la persistencia histórica de Reaction y el mapa administrativo del Dernel. Una representación interna de diagnóstico no debe confundirse con un contrato de intercambio estable ni con la historia operativa real. Como propuesta derivada, distinguir los esquemas persistentes versionados de las vistas de diagnóstico evolutivas, y registrar explícitamente qué información se pierde al reducir estados. Los datos no observados no son automáticamente recursos libres ni prueba de incumplimiento.
+**P:** dentro de G04, comparar JSON y DOT generados para una unidad C de control y documentar versión, opciones, fase y campos disponibles. Antes de diseñar importadores, comprobar compatibilidad de formatos y conservación de relaciones; no tratar el JSON interno como API estable.
+
+Fuente: [3.10, bloque 0048](../../laboratorios/gentoo/aula-gcc/manual/03-10-analisis-estatico.md), invoke.texi 12753–12778. Sección completa según la cola; revisión y cotejo HTML pendientes. No se han ejecutado ensayos.
+
 ## Prioridad de experimentación
 
 Primero reproducir las fases y argumentos de una unidad pequeña; después comprobar el efecto del dialecto/entorno, seguir una decisión Kconfig, seguir una decisión del gestor de construcción, y por último contrastar diagnósticos estructurados con evidencias independientes. El [cuaderno Gentoo](gentoo.md) concreta las preguntas en ensayos. Los otros cuadernos se desarrollarán con sus propias fuentes cuando llegue su turno.
@@ -230,4 +238,5 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 - Incorporados bloques 0041–0042; cerrada la sección 3.9 según la cola. Notas GCC-N33–N34. Cola 0001–0042 de 383, siguiente 0043. No se han ejecutado ensayos.
 - Incorporado bloque 0043, inicio de 3.10. Nota GCC-N35; cola 0001–0043 de 383, siguiente 0044. Sin nuevos ensayos.
 - Incorporados bloques 0044–0047. Notas GCC-N36–N37; cola 0001–0047 de 383, siguiente 0048. Sin nuevos ensayos.
-- Próximas lecturas: resto de 3.10 (analizador), 3.11–3.14, 3.16 en adelante, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
+- Incorporado bloque 0048; cerrada la sección 3.10 según la cola. Nota GCC-N38; cola 0001–0048 de 383, siguiente 0049. Sin nuevos ensayos.
+- Próximas lecturas: 3.11–3.14, 3.16 en adelante, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
