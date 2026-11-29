@@ -230,6 +230,6 @@ Para algunos objetivos se añade un sufijo al directorio raíz especificado con 
 
 **Nota editorial:** se integra cppdiropts.texi en el lugar indicado por @include cppdiropts.texi. Se preservan las cuatro referencias exclusivas del manual CPP identificadas por cppmanual, las marcas de índice, las variantes de opción y el orden de búsqueda de seis pasos. Los tres archivos adjuntos coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. Se conserva la forma obsoleta -I- y las condiciones específicas del original. Pendientes revisión humana y cotejo HTML; no se han ejecutado ensayos.
 
-**Punto de continuación:** bloque `0085-03-18-invoke.texi`, líneas 18941–19180, nodo `Code Gen Options` (3.18).
+**Continuación:** [3.18 — Convenciones de generación de código](03-18-generacion-codigo.md), bloques 0085–0088.
 
-[Anterior: 3.16](03-16-enlace.md) · [Índice](README.md) · 3.18 pendiente.
+[Anterior: 3.16](03-16-enlace.md) · [Índice](README.md) · [Siguiente: 3.18](03-18-generacion-codigo.md).
