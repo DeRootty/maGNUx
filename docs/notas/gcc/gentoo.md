@@ -112,6 +112,12 @@ La opción add-output añade un destino a los existentes; format/set-output pued
 **H:** relevancia alta para el diseño posterior de xGNUpeD.environment y la RAM semiótica. Separar semántica del lenguaje, mecanismo material del kernel y política semiótica. No deducir el LKMM de C11 ni aplicar flags del manual como receta global de Linux. Los diagnósticos de compilación son evidencia parcial, no prueba de ausencia de carreras, aislamiento ni legitimidad contractual.
 **P:** tras G01–G03, preparar unidades C aisladas con órdenes de memoria, límites de arrays, tipos y atributos, y verificar flags efectivas, optimización, versión, código de retorno y artefactos. No ejecutar casos de acceso inválido ni de comportamiento indefinido. Posteriormente estudiar LKMM, primitivas del kernel y sincronización de userland con protocolos separados; contrastar validez de referencias, extensión de objetos, revocación y coexistencia bajo cargas. No se abre un laboratorio nuevo ni se han ejecutado pruebas.
 
+### G-N17 — Presupuestos de pila, selección por macros y compatibilidad (GCC-N27–N29)
+
+**D:** [GCC 16.1.0, 3.9 parcial](../../laboratorios/gentoo/aula-gcc/manual/03-09-advertencias.md), bloques 0033–0036: estimaciones de marcos y uso de pila, liberaciones impropias, trampolines, advertencias de preprocesador incluidas desde cppwarnopts.texi, dialectos y conversiones de tipos y alineación.
+**H:** interés alto para xGNUpeD.environment y el atlas de CONFIG_*. Una estimación de pila por función no demuestra el consumo total de un dominio. Distinguir macro ausente, macro definida a cero, macro definida a uno y selección de unidad de traducción; las macros de una configuración no acreditan el comportamiento de otras. La ABI, los calificadores y las convenciones del lenguaje no sustituyen las garantías ROOT.
+**P:** ampliar G01/G02 con una matriz de macros y procedencia, incluyendo cabecera, línea de órdenes y rama omitida; comparar órdenes reales, .i y diagnósticos. Estudiar .su y las diferencias entre -Wframe-larger-than y -Wstack-usage en fuentes aisladas, registrar arquitectura y versión, y verificar qué flags usa o admite el Kbuild efectivo. Comparar conversiones de punteros y dialectos sin ejecutar código indefinido. No se abre un laboratorio nuevo ni se han ejecutado pruebas.
+
 ## 3. Matriz de decisiones y evidencias
 
 | Decisión o cambio | Evidencia mínima | Qué no permite concluir |
@@ -149,4 +155,4 @@ Integrar evidencia real con el [registro del laboratorio](../../laboratorios/gen
 
 El archivo [integracion-gentoo.md](../../laboratorios/gentoo/aula-gcc/integracion-gentoo.md) muestra delimitadores Markdown anómalos (backticks y signos §) en su tabla A02–A08; no se ha corregido aquí porque la revisión actual abre un cuaderno de notas, no modifica la guía de estudio. Las notas editoriales de las secciones traducidas registran discrepancias del original; comprobarlas contra el HTML oficial antes de usar ejemplos como evidencia.
 
-**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0033; 3.9 permanece parcial tras los bloques 0021–0032. G-N14, G-N15 y G-N16 son propuestas de contraste, no ensayos ejecutados.
+**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0037; 3.9 permanece parcial tras los bloques 0021–0036. G-N14–G-N17 son propuestas de contraste, no ensayos ejecutados.
