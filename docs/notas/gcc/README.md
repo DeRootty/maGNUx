@@ -223,6 +223,20 @@ Fuente: [3.10 parcial, bloques 0044–0047](../../laboratorios/gentoo/aula-gcc/m
 
 Fuente: [3.10, bloque 0048](../../laboratorios/gentoo/aula-gcc/manual/03-10-analisis-estatico.md), invoke.texi 12753–12778. Sección completa según la cola; revisión y cotejo HTML pendientes. No se han ejecutado ensayos.
 
+### GCC-N39 — Identidad, ubicación y observabilidad bajo optimización (3.11, 0049–0050)
+
+**D:** -g permite depurar código optimizado; variables declaradas pueden desaparecer, sentencias desplazarse o no ejecutarse. -Og puede mejorar la depuración respecto de no solicitar optimización. -fvar-tracking calcula ubicaciones de variables, y -fvar-tracking-assignments intenta preservar anotaciones durante las transformaciones. Las vistas de ubicación pueden distinguir puntos del programa sin instrucciones correspondientes; su exactitud depende de capacidades del ensamblador y de estimaciones del compilador.
+**H:** interés alto para RAM semiótica y la relación ID–Action–Reaction. La identidad de una entidad, su ubicación física y su representación observable no son equivalentes. Los metadatos de depuración son una correspondencia parcial entre fuente y artefacto, no una prueba de ejecución ni de cumplimiento de contrato. No confundir el alcance de una observación con el de la autoridad ROOT o COMM.
+**P:** comparar una unidad C con -g -O0, -g -Og y -g -O2; examinar ubicaciones, líneas y variables optimizadas mediante GDB y herramientas ELF/DWARF. Registrar versión, opciones y límites; no inferir de una sola vista la trayectoria real.
+
+### GCC-N40 — Presupuesto y procedencia de la observabilidad (3.11, 0049–0051)
+
+**D:** DWARF, BTF, CTF y otros formatos tienen capacidades y dependencias diferentes. -gprune-btf, los niveles de depuración, eliminación de símbolos/tipos y selección de estructuras reducen información; -gsplit-dwarf separa información, -gz la comprime según soporte, -fdebug-prefix-map transforma rutas y -grecord-gcc-switches registra determinadas opciones en DW_AT_producer.
+**H:** para el diseño de xGNUpeD.environment conviene distinguir información suprimida de información comprimida, externalizada o nunca emitida. La observabilidad tiene costes y requiere procedencia; preservar identidad y relaciones necesarias para valoración, diagnóstico y posible recuperación no obliga a almacenar todo el estado. Una vista reducida no certifica que lo omitido carezca de significado contractual. No equiparar formatos de depuración con el formato de RAM semiótica.
+**P:** comparar tamaños y contenido de secciones, conservar artefactos asociados y verificar consumidores compatibles; contrastar rutas remapeadas y opciones registradas con órdenes de construcción reales. Proponer pruebas de BTF solo cuando el objetivo y las herramientas lo permitan. No adoptar opciones globales para Kbuild sin validación.
+
+Fuente: [3.11, bloques 0049–0051](../../laboratorios/gentoo/aula-gcc/manual/03-11-depuracion.md), invoke.texi 12779–13306. Sección completa según la cola; revisión y cotejo HTML pendientes. No se han ejecutado ensayos.
+
 ## Prioridad de experimentación
 
 Primero reproducir las fases y argumentos de una unidad pequeña; después comprobar el efecto del dialecto/entorno, seguir una decisión Kconfig, seguir una decisión del gestor de construcción, y por último contrastar diagnósticos estructurados con evidencias independientes. El [cuaderno Gentoo](gentoo.md) concreta las preguntas en ensayos. Los otros cuadernos se desarrollarán con sus propias fuentes cuando llegue su turno.
@@ -239,4 +253,5 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 - Incorporado bloque 0043, inicio de 3.10. Nota GCC-N35; cola 0001–0043 de 383, siguiente 0044. Sin nuevos ensayos.
 - Incorporados bloques 0044–0047. Notas GCC-N36–N37; cola 0001–0047 de 383, siguiente 0048. Sin nuevos ensayos.
 - Incorporado bloque 0048; cerrada la sección 3.10 según la cola. Nota GCC-N38; cola 0001–0048 de 383, siguiente 0049. Sin nuevos ensayos.
-- Próximas lecturas: 3.11–3.14, 3.16 en adelante, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
+- Incorporados bloques 0049–0051; cerrada la sección 3.11 según la cola. Notas GCC-N39–N40; cola 0001–0051 de 383, siguiente 0052. Sin nuevos ensayos.
+- Próximas lecturas: 3.12–3.14, 3.16 en adelante, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
