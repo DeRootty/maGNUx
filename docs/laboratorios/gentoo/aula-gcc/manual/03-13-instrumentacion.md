@@ -1084,6 +1084,6 @@ El valor máximo de *N* y *M* es 65535. En PowerPC con la ABI ELFv2, para una fu
 
 Los adjuntos 0071–0073 coinciden exactamente con la rama de exportación, comprobados mediante git hash-object. Se conserva la redacción del original sobre i686/CET, las garantías de -finstrument-functions-once y la referencia a sym en la exclusión por archivo; pendientes de cotejo editorial. El texto de -fhardened describe el conjunto de esta versión del manual, no una política universal para Kbuild. La sección queda completa según la cola.
 
-**Punto de continuación:** bloque `0074-03-14-invoke.texi`, líneas 18276–18296, nodo `Preprocessor Options` (3.14).
+**Continuación:** [3.14 — Opciones que controlan el preprocesador](03-14-preprocesador.md), bloques 0074–0078.
 
-[Anterior: 3.12](03-12-optimizacion.md) · [Índice](README.md) · 3.14 pendiente.
+[Anterior: 3.12](03-12-optimizacion.md) · [Índice](README.md) · [Siguiente: 3.14](03-14-preprocesador.md).
