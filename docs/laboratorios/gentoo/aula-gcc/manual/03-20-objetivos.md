@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0095–0110; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [invoke.texi, líneas 21145–24664](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L24664), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`. GCC 16.1.0.
+**Estado:** traducción parcial, bloques 0095–0112; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [invoke.texi, líneas 21145–25185](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L25185), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`. GCC 16.1.0.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0095, invoke.texi 21145–21414 -->
@@ -3747,10 +3747,537 @@ Establecer `-mmcu=device` define esta macro incorporada con el nombre del dispos
 
 Si device no es un dispositivo sino únicamente una arquitectura de núcleo como `avr51`, esta macro no se define.
 
+
+<!-- Bloque 0111, invoke.texi 24665–24923 -->
+
+### __AVR_CVT__
+
+El código se compila con la opción `-mcvt` para utilizar una tabla de vectores compacta.
+
+### __AVR_XMEGA__
+
+El dispositivo o arquitectura pertenece a la familia de dispositivos XMEGA.
+
+### __AVR_HAVE_ADIW__
+
+El dispositivo dispone de las instrucciones `ADIW` y `SBIW`.
+
+### __AVR_HAVE_ELPM__
+
+El dispositivo dispone de la instrucción `ELPM`.
+
+### __AVR_HAVE_ELPMX__
+
+El dispositivo dispone de las instrucciones `ELPM Rn,Z` y `ELPM Rn,Z+`.
+
+### __AVR_HAVE_LPMX__
+
+El dispositivo dispone de las instrucciones `LPM Rn,Z` y `LPM Rn,Z+`.
+
+### __AVR_HAVE_MOVW__
+
+El dispositivo dispone de la instrucción `MOVW` para realizar movimientos de 16 bits entre registros.
+
+### __AVR_HAVE_MUL__
+
+El dispositivo dispone de un multiplicador hardware.
+
+### __AVR_HAVE_JMP_CALL__
+
+El dispositivo dispone de las instrucciones `JMP` y `CALL`. Es el caso de los dispositivos con más de 8 KiB de memoria de programa.
+
+### __AVR_HAVE_EIJMP_EICALL__
+
+### __AVR_3_BYTE_PC__
+
+El dispositivo dispone de las instrucciones `EIJMP` y `EICALL`. Es el caso de dispositivos con más de 128 KiB de memoria de programa. Esto también significa que el contador de programa (PC) tiene 3 bytes de anchura.
+
+### __AVR_2_BYTE_PC__
+
+El contador de programa (PC) tiene 2 bytes de anchura. Es el caso de dispositivos con hasta 128 KiB de memoria de programa.
+
+### __AVR_HAVE_8BIT_SP__
+
+### __AVR_HAVE_16BIT_SP__
+
+El compilador trata el registro de puntero de pila (SP) como un registro de 8 o 16 bits, respectivamente. La opción `-mtiny-stack` afecta a la definición de estas macros.
+
+### __AVR_HAVE_SPH__
+
+### __AVR_SP8__
+
+El dispositivo dispone del registro de función especial SPH (parte alta del puntero de pila) o tiene un puntero de pila de 8 bits, respectivamente. La definición de estas macros se ve afectada por `-mmcu=` y, para `-mmcu=avr2` y `-mmcu=avr25`, también por `-msp8`.
+
+### __AVR_HAVE_RAMPD__
+
+### __AVR_HAVE_RAMPX__
+
+### __AVR_HAVE_RAMPY__
+
+### __AVR_HAVE_RAMPZ__
+
+El dispositivo dispone del registro de función especial `RAMPD`, `RAMPX`, `RAMPY` o `RAMPZ`, respectivamente.
+
+### __NO_INTERRUPTS__
+
+Esta macro refleja la opción de línea de órdenes `-mno-interrupts`.
+
+### __AVR_ERRATA_SKIP__
+
+### __AVR_ERRATA_SKIP_JMP_CALL__
+
+Algunos dispositivos AVR (AT90S8515, ATmega103) no deben saltar instrucciones de 32 bits debido a una errata de hardware. Las instrucciones de salto son `SBRS`, `SBRC`, `SBIS`, `SBIC` y `CPSE`. La segunda macro solo se define si también está establecida `__AVR_HAVE_JMP_CALL__`.
+
+### __AVR_ISA_RMW__
+
+El dispositivo dispone de instrucciones de lectura-modificación-escritura (XCH, LAC, LAS y LAT).
+
+### __AVR_SFR_OFFSET__=offset
+
+Las instrucciones que pueden direccionar directamente registros de función especial de E/S, como `IN`, `OUT`, `SBI`, etc., pueden utilizar una dirección diferente de la empleada por una instrucción de acceso a RAM como `LD` o `STS`. Este desplazamiento depende de la arquitectura del dispositivo y debe restarse de la dirección RAM para obtener la dirección de E/S correspondiente.
+
+### __AVR_SHORT_CALLS__
+
+Está establecida la opción de línea de órdenes `-mshort-calls`.
+
+### __AVR_PM_BASE_ADDRESS__=addr
+
+Algunos dispositivos admiten lectura de memoria flash mediante instrucciones `LD*`. La memoria flash se ve en el espacio de direcciones de datos con un desplazamiento de `__AVR_PM_BASE_ADDRESS__`. Si no se define esta macro, la característica no está disponible. Si se define, el espacio de direcciones es lineal y no es necesario colocar `.rodata` en RAM. Esto lo gestiona el archivo de descripción de enlace predeterminado y actualmente está disponible para `avrtiny` y `avrxmega3`. Aún más cómodo, no es necesario utilizar espacios de direcciones como `__flash` ni características como el atributo `progmem` y `pgm_read_*`.
+
+### __AVR_HAVE_FLMAP__
+
+Esta macro se define si se cumplen las siguientes condiciones:
+
+<!-- @itemize @bullet -->
+
+<!-- @item The device has the @code{NVMCTRL_CTRLB.FLMAP} bitfield. -->
+- El dispositivo dispone del campo de bits `NVMCTRL_CTRLB.FLMAP`.
+
+Esto se aplica a los dispositivos AVR64* y AVR128*.
+
+<!-- @item It's not known at assembler-time which emulation will be used. -->
+- No se conoce en tiempo de ensamblado qué emulación se utilizará.
+
+<!-- @end itemize -->
+
+Esto implica que el compilador se configuró con GNU Binutils que implementan [PR31124](https://sourceware.org/PR31124).
+
+### __AVR_RODATA_IN_RAM__
+
+Esta macro no está definida cuando se compila el código para una arquitectura de núcleo.
+
+Cuando se compila para un dispositivo, la macro se define como 1 si las secciones `.rodata` de datos de solo lectura se sitúan en RAM, y como 0 en caso contrario.
+
+### __WITH_AVRLIBC__
+
+El compilador está configurado para utilizarse junto con AVR-LibC. Véase la opción de configuración `--with-avrlibc`.
+
+### __HAVE_SIGNAL_N__
+
+El compilador admite los atributos de función `signal(num)` e `interrupt(num)` (véase Atributos AVR) con un argumento num que especifica el número de la rutina de servicio de interrupción.
+
+### __HAVE_DOUBLE_MULTILIB__
+
+Se define si `-mdouble=` actúa como opción multilib.
+
+### __HAVE_DOUBLE32__
+
+### __HAVE_DOUBLE64__
+
+Se define si el compilador admite double de 32 o 64 bits, respectivamente. La disposición efectiva se especifica mediante `-mdouble=`.
+
+### __DEFAULT_DOUBLE__
+
+El tamaño en bits de `double` si no se establece `-mdouble=`. Para comprobar la disposición de `double` en un programa, utilice la macro incorporada `__SIZEOF_DOUBLE__`.
+
+### __HAVE_LONG_DOUBLE32__
+
+### __HAVE_LONG_DOUBLE64__
+
+### __HAVE_LONG_DOUBLE_MULTILIB__
+
+### __DEFAULT_LONG_DOUBLE__
+
+Igual que lo anterior, pero para `long double` en lugar de `double`.
+
+### __WITH_DOUBLE_COMPARISON__
+
+Refleja la opción de configuración @code{--with-double-comparison={tristate|bool|libf7}} y se define como `2` o `3`. Véanse las [opciones de configuración](https://gcc.gnu.org/install/configure.html#avr).
+
+### __WITH_LIBF7_LIBGCC__
+
+### __WITH_LIBF7_MATH__
+
+### __WITH_LIBF7_MATH_SYMBOLS__
+
+Refleja la opción de configuración @code{--with-libf7={libgcc|math|math-symbols}} ([opciones de configuración](https://gcc.gnu.org/install/configure.html#avr)).
+
+<!-- @end table -->
+
+### Opciones internas de AVR
+
+Las opciones siguientes se utilizan internamente por el compilador y para comunicar los archivos specs de dispositivo con el compilador propiamente dicho. No es necesario establecerlas a mano; en particular, no son opciones de optimización. Utilizarlas incorrectamente puede producir código subóptimo o incorrecto. Se documentan por exhaustividad y para comprender mejor los archivos [device specs](https://gcc.gnu.org/wiki/avr-gcc#spec-files).
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex mn-flash -->
+
+### -mn-flash=num
+
+Presupone que la memoria flash tiene un tamaño de num veces 64 KiB. Esto determina qué espacios de direcciones `__flashN` están disponibles.
+
+<!-- @opindex mflmap -->
+
+### -mflmap
+
+El dispositivo dispone del campo de bits `FLMAP` situado en el registro de función especial `NVMCTRL_CTRLB`.
+
+<!-- @opindex mrmw -->
+
+### -mrmw
+
+Presupone que el dispositivo admite las instrucciones de lectura-modificación-escritura `XCH`, `LAC`, `LAS` y `LAT`.
+
+<!-- @opindex mshort-calls -->
+
+### -mshort-calls
+
+Presupone que `RJMP` y `RCALL` pueden dirigirse a toda la memoria de programa. Se utiliza para generar y seleccionar multilibs para dispositivos de arquitectura `avrxmega3`.
+
+<!-- @opindex mskip-bug -->
+
+### -mskip-bug
+
+Genera código sin saltos (`CPSE`, `SBRS`, `SBRC`, `SBIS`, `SBIC`) sobre instrucciones de 32 bits.
+
+<!-- @opindex msp8 -->
+
+### -msp8
+
+Trata el registro de puntero de pila como un registro de 8 bits, es decir, presupone que su byte alto es cero. El compilador utiliza esta opción para seleccionar y construir multilibs para arquitecturas `avr2` y `avr25`, que mezclan dispositivos con y sin `SPH`.
+
+<!-- @end table -->
+
+<!-- @node Blackfin Options -->
+
+## Blackfin — Opciones
+
+<!-- @cindex Blackfin Options -->
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex mcpu= -->
+
+### -mcpu=cpu[-sirevision]
+
+Especifica el nombre del procesador Blackfin objetivo. Actualmente cpu puede ser uno de: `bf512`, `bf514`, `bf516`, `bf518`, `bf522`, `bf523`, `bf524`, `bf525`, `bf526`, `bf527`, `bf531`, `bf532`, `bf533`, `bf534`, `bf536`, `bf537`, `bf538`, `bf539`, `bf542`, `bf544`, `bf547`, `bf548`, `bf549`, `bf542m`, `bf544m`, `bf547m`, `bf548m`, `bf549m`, `bf561`, `bf592`.
+
+La revisión de silicio opcional sirevision especifica la revisión del procesador Blackfin objetivo. Se habilitan todas las soluciones alternativas disponibles para dicha revisión. Si sirevision es `none`, no se habilita ninguna; si es `any`, se habilitan todas las del procesador objetivo. La macro `__SILICON_REVISION__` se define con dos dígitos hexadecimales que representan los números mayor y menor de revisión del silicio. Con `none` no se define; con `any` se define como `0xffff`. Si no se utiliza sirevision, GCC presupone la revisión de silicio más reciente conocida del procesador objetivo.
+
+GCC define una macro de preprocesador para la cpu especificada. Para la cadena de herramientas `bfin-elf`, esta opción hace que se enlace el BSP de hardware proporcionado por libgloss si no se indica `-msim`.
+
+Sin esta opción se utiliza `bf532` de manera predeterminada.
+
+Obsérvese que el soporte de `bf561` es incompleto. Para `bf561` solo se define la macro de preprocesador.
+
+<!-- @opindex msim -->
+
+### -msim
+
+Especifica que el programa se ejecutará en el simulador. Hace que se enlace el BSP del simulador proporcionado por libgloss. Solo tiene efecto para la cadena de herramientas `bfin-elf`. Algunas otras opciones, como `-mid-shared-library` y `-mfdpic`, implican `-msim`.
+
+<!-- @opindex momit-leaf-frame-pointer -->
+
+<!-- @opindex mno-omit-leaf-frame-pointer -->
+
+<!-- Bloque 0112, invoke.texi 24924–25185 -->
+
+### -momit-leaf-frame-pointer
+
+No conserva el puntero de marco en un registro para funciones hoja. Evita las instrucciones para guardar, establecer y restaurar punteros de marco, y deja un registro adicional disponible en funciones hoja.
+
+<!-- @opindex mspecld-anomaly -->
+
+<!-- @opindex mno-specld-anomaly -->
+
+### -mspecld-anomaly
+
+### -mno-specld-anomaly
+
+Cuando se habilita, el compilador garantiza que el código generado no contenga cargas especulativas después de instrucciones de salto. Si se utiliza esta opción, se define `__WORKAROUND_SPECULATIVE_LOADS`.
+
+<!-- @opindex mcsync-anomaly -->
+
+<!-- @opindex mno-csync-anomaly -->
+
+### -mcsync-anomaly
+
+### -mno-csync-anomaly
+
+Cuando se habilita, el compilador garantiza que el código generado no contenga instrucciones CSYNC o SSYNC demasiado pronto después de saltos condicionales. Si se utiliza, se define `__WORKAROUND_SPECULATIVE_SYNCS`.
+
+<!-- @opindex mlow64k -->
+
+<!-- @opindex mno-low64k -->
+
+### -mlow64k
+
+### -mno-low64k
+
+Cuando se habilita, el compilador puede aprovechar que el programa completo cabe en los 64k inferiores de memoria. El comportamiento predeterminado presupone que el programa tiene tamaño arbitrario (`-mno-low64k`).
+
+<!-- @opindex mstack-check-l1 -->
+
+<!-- @opindex mno-stack-check-l1 -->
+
+### -mstack-check-l1
+
+Realiza comprobación de pila utilizando información colocada por el kernel uClinux en memoria scratchpad L1.
+
+<!-- @opindex mid-shared-library -->
+
+<!-- @opindex mno-id-shared-library -->
+
+### -mid-shared-library
+
+### -mno-id-shared-library
+
+Genera código que admite bibliotecas compartidas mediante el método de ID de biblioteca. Permite ejecución in situ y bibliotecas compartidas en un entorno sin gestión de memoria virtual. Implica `-fPIC`. Con un objetivo `bfin-elf`, implica `-msim`. El valor predeterminado es `-mno-id-shared-library`, que genera código sin presuponer bibliotecas compartidas basadas en ID.
+
+<!-- @opindex mleaf-id-shared-library -->
+
+<!-- @opindex mno-leaf-id-shared-library -->
+
+### -mleaf-id-shared-library
+
+### -mno-leaf-id-shared-library
+
+Genera código que admite bibliotecas compartidas mediante el método de ID de biblioteca, pero presupone que esta biblioteca o ejecutable no se enlazará con ninguna otra biblioteca compartida basada en ID. Permite utilizar código más rápido para saltos y llamadas.
+
+El valor predeterminado es `-mno-leaf-id-shared-library`, que no presupone que el código compilado no se enlazará con bibliotecas compartidas basadas en ID. Se genera código más lento para instrucciones de salto y llamada.
+
+<!-- @opindex mshared-library-id -->
+
+### -mshared-library-id=n
+
+Especifica el número de identificación de la biblioteca compartida basada en ID que se compila. Especificar 0 genera código más compacto; otros valores fuerzan la asignación de ese número a la biblioteca actual, pero no mejoran la eficiencia espacial ni temporal respecto a omitir la opción.
+
+<!-- @opindex msep-data -->
+
+<!-- @opindex mno-sep-data -->
+
+### -msep-data
+
+### -mno-sep-data
+
+Genera código que permite situar el segmento de datos en una zona de memoria distinta del segmento de texto. Permite ejecución in situ en un entorno sin gestión de memoria virtual al eliminar reubicaciones relativas a la sección de texto. El valor predeterminado es `-mno-sep-data`, que indica a GCC que genere código que presupone que el segmento de datos sigue al de texto.
+
+<!-- @opindex mlong-calls -->
+
+<!-- @opindex mno-long-calls -->
+
+### -mlong-calls
+
+### -mno-long-calls
+
+Indica al compilador que realice llamadas a funciones cargando primero su dirección en un registro y efectuando después una llamada a subrutina mediante dicho registro. Se necesita si la función objetivo queda fuera del intervalo de direccionamiento de 24 bits de la versión de la instrucción de llamada basada en desplazamientos.
+
+No se habilita por defecto. `-mno-long-calls` restaura el comportamiento predeterminado. Estas opciones no afectan a la generación de llamadas mediante punteros a funciones.
+
+<!-- @opindex mfast-fp -->
+
+<!-- @opindex mno-fast-fp -->
+
+### -mfast-fp
+
+Enlaza con la biblioteca rápida de coma flotante. Esta relaja algunas reglas del estándar IEEE de coma flotante para comprobar entradas frente a Not-a-Number (NaN), en beneficio del rendimiento.
+
+<!-- @opindex minline-plt -->
+
+<!-- @opindex mno-inline-plt -->
+
+### -minline-plt
+
+Habilita la expansión en línea de entradas PLT en llamadas a funciones cuyo enlace local no se conoce. No tiene efecto sin `-mfdpic`.
+
+<!-- @opindex mmulticore -->
+
+<!-- @opindex mno-multicore -->
+
+### -mmulticore
+
+Construye una aplicación autónoma para procesadores Blackfin multinúcleo. Hace que se utilicen archivos de arranque y scripts de enlace adecuados para multinúcleo y define la macro `__BFIN_MULTICORE`. Solo puede utilizarse con `-mcpu=bf561[-sirevision]`.
+
+Puede utilizarse con `-mcorea` o `-mcoreb`, que seleccionan el modelo de una aplicación por núcleo. Sin ellas se utiliza el modelo de una sola aplicación y dos núcleos. En este modelo, la función principal del núcleo B debe llamarse `coreb_main`.
+
+Si no se utiliza esta opción, se emplea el modelo de aplicación de un único núcleo.
+
+<!-- @opindex mcorea -->
+
+<!-- @opindex mno-corea -->
+
+### -mcorea
+
+Construye una aplicación autónoma para el núcleo A de BF561 cuando se utiliza el modelo de una aplicación por núcleo. Se emplean archivos de arranque y scripts de enlace adecuados y se define `__BFIN_COREA`. Solo puede utilizarse junto con `-mmulticore`.
+
+<!-- @opindex mcoreb -->
+
+<!-- @opindex mno-coreb -->
+
+### -mcoreb
+
+Construye una aplicación autónoma para el núcleo B de BF561 con el modelo de una aplicación por núcleo. Se emplean archivos de arranque y scripts de enlace adecuados y se define `__BFIN_COREB`. Debe utilizarse `coreb_main` en lugar de `main`. Solo puede utilizarse junto con `-mmulticore`.
+
+<!-- @opindex msdram -->
+
+<!-- @opindex mno-sdram -->
+
+### -msdram
+
+Construye una aplicación autónoma para SDRAM. Se emplean archivos de arranque y scripts de enlace adecuados para colocar la aplicación en SDRAM y se define `__BFIN_SDRAM`. El cargador debe inicializar SDRAM antes de cargar la aplicación.
+
+<!-- @opindex micplb -->
+
+<!-- @opindex mno-icplb -->
+
+### -micplb
+
+Presupone que las ICPLB están habilitadas en ejecución. Afecta a determinadas soluciones alternativas para anomalías. Para objetivos Linux se presupone por defecto que están habilitadas; para aplicaciones autónomas el valor predeterminado es desactivado.
+
+<!-- @end table -->
+
+<!-- @node C6X Options -->
+
+## C6X — Opciones
+
+<!-- @cindex C6X Options -->
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex march -->
+
+### -march=name
+
+Especifica el nombre de la arquitectura objetivo. GCC lo utiliza para determinar qué clase de instrucciones puede emitir al generar ensamblador. Los nombres permitidos son: `c62x`, `c64x`, `c64x+`, `c67x`, `c67x+`, `c674x`.
+
+<!-- @opindex mbig-endian -->
+
+### -mbig-endian
+
+Genera código para un objetivo big-endian.
+
+<!-- @opindex mlittle-endian -->
+
+### -mlittle-endian
+
+Genera código para un objetivo little-endian. Es el valor predeterminado.
+
+<!-- @opindex msim -->
+
+### -msim
+
+Selecciona archivos de arranque y script de enlace apropiados para el simulador.
+
+<!-- @opindex msdata=default -->
+
+### -msdata=default
+
+Coloca los datos globales y estáticos pequeños en la sección `.neardata`, apuntada por el registro `B14`. Coloca los datos globales y estáticos pequeños no inicializados en `.bss`, adyacente a `.neardata`. Coloca los datos pequeños de solo lectura en `.rodata`. Las secciones correspondientes para datos grandes son `.fardata`, `.far` y `.const`.
+
+<!-- @opindex msdata=all -->
+
+### -msdata=all
+
+Coloca todos los datos, no solo los objetos pequeños, en las secciones reservadas para datos pequeños y utiliza direccionamiento relativo al registro `B14` para acceder a ellos.
+
+<!-- @opindex msdata=none -->
+
+### -msdata=none
+
+No utiliza las secciones reservadas para datos pequeños y emplea direcciones absolutas para todos los datos. Coloca todos los datos globales y estáticos inicializados en `.fardata`, los no inicializados en `.far` y todos los datos constantes en `.const`.
+
+<!-- @opindex mdsbt -->
+
+<!-- @opindex mno-dsbt -->
+
+### -mdsbt
+
+Compila para la ABI de bibliotecas compartidas DSBT. Es necesaria para compilar con `-fpic` o `-fPIC` e implica `-fpic`.
+
+<!-- @opindex mlong-calls -->
+
+<!-- @opindex mno-long-calls -->
+
+### -mlong-calls
+
+Evita generar llamadas relativas al PC; utiliza indirección en su lugar.
+
+<!-- @end table -->
+
+<!-- @node CRIS Options -->
+
+## CRIS — Opciones
+
+<!-- @cindex CRIS Options -->
+
+Estas opciones se definen específicamente para los ports CRIS.
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex march -->
+
+<!-- @opindex mcpu -->
+
+### -march=architecture-type
+
+### -mcpu=architecture-type
+
+Genera código para la arquitectura especificada. Las opciones de architecture-type son `v3`, `v8` y `v10`, para ETRAX 4, ETRAX 100 y ETRAX 100 LX, respectivamente. El valor predeterminado es `v0`.
+
+<!-- @opindex mtune -->
+
+### -mtune=architecture-type
+
+Ajusta para architecture-type todo lo aplicable al código generado salvo la ABI y el conjunto de instrucciones disponibles. Las opciones son las mismas que para `-march=architecture-type`.
+
+<!-- @opindex mmax-stackframe -->
+
+### -mmax-stackframe=n
+
+Advierte cuando el marco de pila de una función supera n bytes.
+
+<!-- @opindex metrax4 -->
+
+<!-- @opindex metrax100 -->
+
+<!-- @opindex mno-etrax4 -->
+
+<!-- @opindex mno-etrax100 -->
+
+### -metrax4
+
+### -metrax100
+
+Las opciones `-metrax4` y `-metrax100` son sinónimos de `-march=v3` y `-march=v8`, respectivamente.
+
+<!-- @opindex mmul-bug-workaround -->
+
+<!-- @opindex mno-mul-bug-workaround -->
+
+### -mmul-bug-workaround
+
+### -mno-mul-bug-workaround
+
+Aplica una solución alternativa a un defecto de las instrucciones `muls` y `mulu` en los modelos de CPU a los que afecta. Deshabilitada por defecto.
+
+<!-- @opindex mpdebug -->
+
+<!-- @opindex mno-pddebug -->
+
 ---
 
 **Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los adjuntos 0095–0102 coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM queda completo en 0106; AVR continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; queda abierta la tabla de macros AVR al final. Los ocho adjuntos 0103–0110 coinciden por SHA de blob con la rama de exportación. Se incorpora avr-mmcu.texi (copyright © 2012–2026 FSF, generado automáticamente) en el punto @include; los 17 grupos y nombres de dispositivos se conservan. Se conserva la discrepancia del original entre CVE-2021-365465 en el texto y 2021-35465 en la opción, así como -fstack-protector-guard=tls y -mno-apcs-leaf-frame, pendientes de cotejo. Los ejemplos se conservan con escapes Texinfo decodificados. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
 
-**Punto de continuación:** bloque `0111-03-20-invoke.texi`, líneas 24665–24923, macro `__AVR_CVT__`.
+**Punto de continuación:** bloque `0113-03-20-invoke.texi`, entrada -mpdebug (CRIS).
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md)
