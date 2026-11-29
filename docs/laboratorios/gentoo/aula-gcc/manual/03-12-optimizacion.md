@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0052–0063; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 13307–16150](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L13307-L16150) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción de la sección completa según la cola Texinfo, bloques 0052–0066; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 13307–16818](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L13307-L16818) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!--
@@ -2637,10 +2637,597 @@ Habilitada en `-O1`, `-O2`, `-O3` y `-Os`.
 @opindex fno-fold-mem-offsets
 -->
 
+### -ffold-mem-offsets / -fno-fold-mem-offsets
+
+Intenta eliminar instrucciones de suma incorporándolas a las cargas y escrituras de memoria.
+
+Habilitada en los niveles `-O2` y `-O3`.
+
+<!--
+@opindex fcprop-registers
+@opindex fno-cprop-registers
+-->
+
+### -fcprop-registers
+
+Después de la asignación de registros y de la división de instrucciones posterior a dicha asignación, realiza una pasada de propagación de copias para intentar reducir las dependencias de planificación y, ocasionalmente, eliminar la copia.
+
+Habilitada en los niveles `-O1`, `-O2`, `-O3` y `-Os`.
+
+<!--
+@opindex fprofile-correction
+@opindex fno-profile-correction
+-->
+
+### -fprofile-correction
+
+Los perfiles recopilados mediante un binario instrumentado para programas multihilo pueden ser incoherentes debido a actualizaciones de contadores que se han perdido. Cuando se especifica esta opción, GCC utiliza heurísticas para corregir o suavizar tales incoherencias. De manera predeterminada, GCC emite un mensaje de error cuando detecta un perfil incoherente.
+
+Esta opción está habilitada por `-fauto-profile`.
+
+<!--
+@opindex fprofile-partial-training
+@opindex fno-profile-partial-training
+-->
+
+### -fprofile-partial-training
+
+Con `-fprofile-use`, todas las partes de los programas que no se ejecutan durante las ejecuciones de entrenamiento se optimizan agresivamente para tamaño en lugar de velocidad. En algunos casos no resulta práctico entrenar todas las posibles rutas calientes del programa. (Por ejemplo, puede contener funciones específicas de un hardware determinado y el entrenamiento puede no cubrir todas las configuraciones de hardware en las que posteriormente se ejecuta el programa). Con `-fprofile-partial-training` se ignora la realimentación de perfiles para todas las funciones que no se ejecutaron durante las ejecuciones de entrenamiento, haciendo que se optimicen como si se hubiesen compilado sin realimentación de perfiles. Esto produce mejor rendimiento cuando el entrenamiento no es representativo, a costa de un tamaño de código significativamente mayor.
+
+<!--
+@opindex fprofile-use
+@opindex fno-profile-use
+-->
+
+### -fprofile-use / -fprofile-use=path
+
+Habilita optimizaciones dirigidas por realimentación de perfiles y las siguientes optimizaciones, muchas de las cuales generalmente solo son rentables cuando se dispone de realimentación de perfiles:
+
+~~~text
+-fbranch-probabilities  -fprofile-values
+-funroll-loops  -fpeel-loops  -ftracer  -fvpt
+-finline-functions  -fipa-cp  -fipa-cp-clone  -fipa-bit-cp
+-fpredictive-commoning  -fsplit-loops  -funswitch-loops
+-fgcse-after-reload  -ftree-loop-vectorize  -ftree-slp-vectorize
+-fvect-cost-model=dynamic  -ftree-loop-distribute-patterns
+-fprofile-reorder-functions
+~~~
+
+Antes de poder utilizar esta opción, debe generar información de perfiles. Véase la sección 3.13, «Opciones de instrumentación de programas», para información sobre la opción `-fprofile-generate`.
+
+De manera predeterminada, GCC emite un mensaje de error si los perfiles de realimentación no coinciden con el código fuente. Este error puede convertirse en una advertencia mediante `-Wno-error=coverage-mismatch`. Téngase en cuenta que esto puede dar lugar a código deficientemente optimizado. Además, de manera predeterminada, GCC también emite una advertencia si los perfiles de realimentación no existen (véase `-Wmissing-profile`).
+
+Si se especifica *path*, GCC busca en *path* los archivos de datos de realimentación de perfiles. Véase `-fprofile-dir`.
+
+<!--
+@opindex fauto-profile
+@opindex fno-auto-profile
+-->
+
+### -fauto-profile / -fauto-profile=path
+
+Habilita optimizaciones dirigidas por realimentación basada en muestreo y las siguientes optimizaciones, muchas de las cuales generalmente solo son rentables cuando se dispone de realimentación de perfiles:
+
+~~~text
+-fbranch-probabilities  -fprofile-values
+-funroll-loops  -fpeel-loops  -ftracer  -fvpt
+-finline-functions  -fipa-cp  -fipa-cp-clone  -fipa-bit-cp
+-fpredictive-commoning  -fsplit-loops  -funswitch-loops
+-fgcse-after-reload  -ftree-loop-vectorize  -ftree-slp-vectorize
+-fvect-cost-model=dynamic  -ftree-loop-distribute-patterns
+-fprofile-correction
+~~~
+
+*path* es el nombre de un archivo que contiene información de perfiles AutoFDO. Si se omite, el valor predeterminado es `fbdata.afdo` en el directorio actual.
+
+Para producir un archivo de datos de perfiles AutoFDO es necesario ejecutar su programa con la utilidad `perf` en un sistema objetivo GNU/Linux admitido. Para más información, véase [la documentación de perf](https://perfwiki.github.io/main/).
+
+Por ejemplo:
+
+~~~bash
+perf record -e br_inst_retired:near_taken -b -o perf.data \
+    -- your_program
+~~~
+
+A continuación, utilice la herramienta `create_gcov` para convertir los datos de perfil sin procesar a un formato que GCC pueda utilizar. También debe proporcionar a esta herramienta el binario de su programa sin despojar de símbolos. Véase [AutoFDO](https://github.com/google/autofdo).
+
+Por ejemplo:
+
+~~~bash
+create_gcov --binary=your_program.unstripped --profile=perf.data \
+    --gcov=profile.afdo
+~~~
+
+<!--
+@opindex fauto-profile-inlining
+@opindex fno-auto-profile-inlining
+-->
+
+### -fauto-profile-inlining
+
+Cuando se dispone de un perfil automático, expande en línea todas las funciones pertinentes que se expandieron en línea en la ejecución de entrenamiento, antes de leer la realimentación de perfiles. Esto mejora la sensibilidad al contexto del perfil. Habilitada de manera predeterminada.
+
+<!-- @end table -->
+
+Las siguientes opciones controlan el comportamiento del compilador respecto a la aritmética de coma flotante. Estas opciones establecen compromisos entre velocidad y corrección. Todas deben habilitarse específicamente.
+
+<!--
+@table @gcctabopt
+@opindex fexcess-precision
+-->
+
+### -fexcess-precision=style
+
+Esta opción permite controlar la precisión excedente en máquinas donde las operaciones de coma flotante tienen lugar en un formato con mayor precisión o rango que el estándar IEEE y los tipos de coma flotante de intercambio. Un ejemplo de tal objetivo es la coma flotante x87 de los procesadores x86, que utiliza internamente una representación de 80 bits en lugar del formato IEEE de 64 bits. Para la mayoría de los programas, la precisión excedente es inocua, pero algunos programas pueden depender de los requisitos de los estándares de los lenguajes C o C++ para el tratamiento de los valores IEEE.
+
+De manera predeterminada está en vigor `-fexcess-precision=fast`; esto significa que las operaciones pueden realizarse con una precisión más amplia que la de los tipos especificados en el código fuente si ello produce código más rápido, y no es predecible cuándo se realiza el redondeo a los tipos especificados en el código fuente. Al compilar C o C++, si se especifica `-fexcess-precision=standard`, la precisión excedente sigue las reglas especificadas en ISO C99 o C++; en particular, tanto las conversiones explícitas de tipo como las asignaciones hacen que los valores se redondeen a sus tipos semánticos (mientras que `-ffloat-store` solo afecta a las asignaciones). Esta opción está habilitada de manera predeterminada para C o C++ si se utiliza una opción de conformidad estricta como `-std=c99` o `-std=c++17`. `-ffast-math` habilita `-fexcess-precision=fast` de manera predeterminada, independientemente de que se utilice una opción de conformidad estricta. Si se especifica `-fexcess-precision=16`, las constantes y los resultados de expresiones de tipos `_Float16` y `__bf16` se calculan sin precisión excedente.
+
+<!-- @opindex mfpmath -->
+
+`-fexcess-precision=standard` no está implementada para lenguajes distintos de C o C++. En x86 no tiene efecto si se especifica `-mfpmath=sse` o `-mfpmath=sse+387`; en el primer caso se aplica la semántica IEEE sin precisión excedente y, en el segundo, el redondeo es impredecible.
+
+<!--
+@opindex ffloat-store
+@opindex fno-float-store
+-->
+
+### -ffloat-store
+
+No almacena variables de coma flotante en registros e inhibe otras opciones que podrían cambiar si un valor de coma flotante se obtiene de un registro o de memoria. Esta opción ha sido generalmente sustituida por `-fexcess-precision=standard`, que es más general. Si utiliza `-ffloat-store`, puede ser necesario modificar su programa para almacenar explícitamente cálculos intermedios en variables temporales, puesto que `-ffloat-store` solo realiza el redondeo al formato IEEE en las asignaciones y no en las conversiones explícitas de tipo como hace `-fexcess-precision=standard`.
+
+<!--
+@opindex ffast-math
+@opindex fno-fast-math
+-->
+
+### -ffast-math
+
+Establece las opciones `-fno-math-errno`, `-funsafe-math-optimizations`, `-ffinite-math-only`, `-fno-rounding-math`, `-fno-signaling-nans`, `-fcx-limited-range` y `-fexcess-precision=fast`.
+
+Esta opción hace que se defina la macro del preprocesador `__FAST_MATH__`.
+
+Ninguna opción `-O`, aparte de `-Ofast`, activa esta opción, ya que puede producir resultados incorrectos en programas que dependen de una implementación exacta de las reglas/especificaciones IEEE o ISO para las funciones matemáticas. Sin embargo, puede producir código más rápido para programas que no necesitan las garantías de estas especificaciones.
+
+<!--
+@opindex fno-math-errno
+@opindex fmath-errno
+-->
+
+### -fno-math-errno
+
+No establece `errno` después de llamar a funciones matemáticas que se ejecutan mediante una sola instrucción, por ejemplo, `sqrt`. Un programa que depende de las excepciones IEEE para el tratamiento de errores matemáticos puede querer utilizar este indicador para ganar velocidad manteniendo la compatibilidad con la aritmética IEEE.
+
+Ninguna opción `-O`, aparte de `-Ofast`, activa esta opción, ya que puede producir resultados incorrectos en programas que dependen de una implementación exacta de las reglas/especificaciones IEEE o ISO para las funciones matemáticas. Sin embargo, puede producir código más rápido para programas que no necesitan las garantías de estas especificaciones.
+
+El valor predeterminado es `-fmath-errno`.
+
+En sistemas Darwin, la biblioteca matemática nunca establece `errno`. Por tanto, no hay razón para que el compilador considere la posibilidad de que lo haga, y `-fno-math-errno` es el valor predeterminado.
+
+<!--
+@opindex funsafe-math-optimizations
+@opindex fno-unsafe-math-optimizations
+-->
+
+### -funsafe-math-optimizations
+
+Permite optimizaciones de aritmética de coma flotante que (a) presuponen que los argumentos y resultados son válidos y (b) pueden infringir los estándares IEEE o ANSI. Cuando se utiliza en tiempo de enlace, puede incluir bibliotecas o archivos de arranque que cambien la palabra de control predeterminada de la FPU u otras optimizaciones similares.
+
+Ninguna opción `-O`, aparte de `-Ofast`, activa esta opción, ya que puede producir resultados incorrectos para programas que dependen de una implementación exacta de las reglas/especificaciones IEEE o ISO para funciones matemáticas. Sin embargo, puede producir código más rápido para programas que no requieren las garantías de estas especificaciones. Habilita `-fno-signed-zeros`, `-fno-trapping-math`, `-fassociative-math` y `-freciprocal-math`.
+
+El valor predeterminado es `-fno-unsafe-math-optimizations`.
+
+<!--
+@opindex fassociative-math
+@opindex fno-associative-math
+-->
+
+### -fassociative-math
+
+Permite reasociar operandos en series de operaciones de coma flotante. Esto infringe el estándar de los lenguajes ISO C y C++ al poder cambiar el resultado del cálculo. NOTA: la reordenación puede cambiar el signo de cero, ignorar NaN e inhibir o crear subdesbordamientos o desbordamientos (y, por tanto, no puede utilizarse en código que dependa del comportamiento del redondeo, como `(x + 2**52) - 2**52`). También puede reordenar comparaciones de coma flotante, por lo que no debe utilizarse cuando se requieren comparaciones ordenadas. Esta opción requiere que estén en vigor tanto `-fno-signed-zeros` como `-fno-trapping-math`. Además, no tiene mucho sentido con `-frounding-math`. Para Fortran, la opción se habilita automáticamente cuando están en vigor tanto `-fno-signed-zeros` como `-fno-trapping-math`.
+
+El valor predeterminado es `-fno-associative-math`.
+
+<!--
+@opindex freciprocal-math
+@opindex fno-reciprocal-math
+-->
+
+### -freciprocal-math
+
+Permite utilizar el recíproco de un valor en lugar de dividir por el valor, si ello permite optimizaciones. Por ejemplo, `x / y` puede sustituirse por `x * (1/y)`, lo que resulta útil si `(1/y)` está sujeto a eliminación de subexpresiones comunes. Téngase en cuenta que esto pierde precisión y aumenta el número de operaciones de coma flotante sobre el valor.
+
+El valor predeterminado es `-fno-reciprocal-math`.
+
+<!--
+@opindex ffinite-math-only
+@opindex fno-finite-math-only
+-->
+
+### -ffinite-math-only
+
+Permite optimizaciones de aritmética de coma flotante que presuponen que los argumentos y los resultados no son NaN ni infinitos positivos o negativos.
+
+Ninguna opción `-O`, aparte de `-Ofast`, activa esta opción, ya que puede producir resultados incorrectos en programas que dependen de una implementación exacta de las reglas/especificaciones IEEE o ISO para las funciones matemáticas. Sin embargo, puede producir código más rápido para programas que no requieren las garantías de estas especificaciones.
+
+El valor predeterminado es `-fno-finite-math-only`.
+
+<!--
+@opindex fno-signed-zeros
+@opindex fsigned-zeros
+-->
+
+### -fno-signed-zeros
+
+Permite optimizaciones de aritmética de coma flotante que ignoran el signo de cero. La aritmética IEEE especifica el comportamiento de los valores distintos +0.0 y −0.0, lo que prohíbe simplificar expresiones como x+0.0 o 0.0*x (incluso con `-ffinite-math-only`). Esta opción implica que el signo de un resultado cero no es significativo.
+
+El valor predeterminado es `-fsigned-zeros`.
+
+<!--
+@opindex fno-trapping-math
+@opindex ftrapping-math
+-->
+
+### -fno-trapping-math
+
+Compila código presuponiendo que las operaciones de coma flotante no pueden generar trampas visibles para el usuario. Estas trampas incluyen división por cero, desbordamiento, subdesbordamiento, resultado inexacto y operación inválida. Esta opción requiere que esté en vigor `-fno-signaling-nans`. Establecer esta opción puede permitir código más rápido si, por ejemplo, se depende de la aritmética IEEE «sin interrupción» (non-stop).
+
+Ninguna opción `-O`, aparte de `-Ofast`, activa esta opción, ya que puede producir resultados incorrectos en programas que dependen de una implementación exacta de las reglas/especificaciones IEEE o ISO para funciones matemáticas.
+
+El valor predeterminado es `-ftrapping-math`.
+
+Futuras versiones de GCC pueden proporcionar un control más fino de este ajuste mediante la directiva `FENV_ACCESS` de C99. Esta opción de línea de órdenes se utilizará junto con `-frounding-math` para especificar el estado predeterminado de `FENV_ACCESS`.
+
+<!--
+@opindex frounding-math
+@opindex fno-rounding-math
+-->
+
+### -frounding-math
+
+Deshabilita transformaciones y optimizaciones que presuponen el comportamiento predeterminado de redondeo de coma flotante (redondeo al más próximo). Esta opción debe especificarse para programas que cambian dinámicamente el modo de redondeo de coma flotante o que pueden ejecutarse con un modo de redondeo no predeterminado. Esta opción deshabilita el plegado de constantes de expresiones de coma flotante en tiempo de compilación (que puede verse afectado por el modo de redondeo) y las transformaciones aritméticas que no son seguras en presencia de modos de redondeo dependientes del signo.
+
+El valor predeterminado es `-fno-rounding-math`.
+
+Esta opción es experimental y actualmente no garantiza deshabilitar todas las optimizaciones de GCC afectadas por el modo de redondeo. Futuras versiones de GCC pueden proporcionar un control más fino de este ajuste mediante la directiva `FENV_ACCESS` de C99. Esta opción de línea de órdenes se utilizará junto con `-ftrapping-math` para especificar el estado predeterminado de `FENV_ACCESS`.
+
+<!--
+@opindex fsignaling-nans
+@opindex fno-signaling-nans
+-->
+
+### -fsignaling-nans
+
+Compila código presuponiendo que los NaN señalizantes IEEE pueden generar trampas visibles para el usuario durante operaciones de coma flotante. Establecer esta opción deshabilita optimizaciones que pueden cambiar el número de excepciones visibles con NaN señalizantes. Esta opción implica `-ftrapping-math`.
+
+Esta opción hace que se defina la macro del preprocesador `__SUPPORT_SNAN__`.
+
+El valor predeterminado es `-fno-signaling-nans`.
+
+Esta opción es experimental y actualmente no garantiza deshabilitar todas las optimizaciones de GCC que afectan al comportamiento de los NaN señalizantes.
+
+<!--
+@opindex fsingle-precision-constant
+@opindex fno-single-precision-constant
+-->
+
+### -fsingle-precision-constant
+
+Trata las constantes de coma flotante como de precisión simple en lugar de convertirlas implícitamente en constantes de doble precisión.
+
+<!--
+@opindex fcx-limited-range
+@opindex fno-cx-limited-range
+-->
+
+### -fcx-limited-range
+
+Cuando se habilita, esta opción establece que no se necesita un paso de reducción de rango al realizar división compleja. Además, no se comprueba si el resultado de una multiplicación o división compleja es `NaN + I*NaN` ni se intenta recuperar la situación en ese caso. La opción está habilitada por `-ffast-math`.
+
+Esta opción controla el ajuste predeterminado de la directiva ISO C99 `CX_LIMITED_RANGE`. No obstante, la opción se aplica a todos los lenguajes.
+
+<!--
+@opindex fcx-fortran-rules
+@opindex fno-cx-fortran-rules
+-->
+
+### -fcx-fortran-rules
+
+La multiplicación y la división complejas siguen las reglas de Fortran. Se realiza reducción de rango como parte de la división compleja, pero no se comprueba si el resultado de una multiplicación o división compleja es `NaN + I*NaN` ni se intenta recuperar la situación en ese caso.
+
+<!--
+@opindex fcx-method
+-->
+
+### -fcx-method=method
+
+La multiplicación y la división complejas siguen el *method* indicado. El argumento *method* debe ser uno de `limited-range`, `fortran` o `stdc`.
+
+El valor predeterminado es respetar las restricciones específicas del lenguaje, lo que significa `fortran` para Fortran y `stdc` en los demás casos.
+
+<!-- @end table -->
+
+Las siguientes opciones controlan optimizaciones que pueden mejorar el rendimiento, pero que no están habilitadas por ninguna opción `-O`. Esta sección incluye opciones experimentales que pueden producir código defectuoso.
+
+<!--
+@table @gcctabopt
+@opindex fbranch-probabilities
+@opindex fno-branch-probabilities
+-->
+
+### -fbranch-probabilities
+
+Después de ejecutar un programa compilado con `-fprofile-arcs` (véase la sección 3.13, «Opciones de instrumentación de programas»), puede compilarlo una segunda vez utilizando `-fbranch-probabilities`, para mejorar las optimizaciones en función del número de veces que se tomó cada rama. Cuando termina un programa compilado con `-fprofile-arcs`, guarda los recuentos de ejecución de aristas en un archivo llamado `sourcename.gcda` por cada archivo fuente. La información de este archivo de datos depende mucho de la estructura del código generado, por lo que debe utilizar el mismo código fuente y las mismas opciones de optimización para ambas compilaciones. Véanse los detalles de la denominación de archivos en `-fprofile-arcs`.
+
+Con `-fbranch-probabilities`, GCC coloca una nota `REG_BR_PROB` en cada `JUMP_INSN` y `CALL_INSN`. Estas pueden utilizarse para mejorar la optimización. Actualmente solo se utilizan en un lugar: en `reorg.cc`, en lugar de adivinar qué ruta es más probable que tome un salto, se utilizan los valores `REG_BR_PROB` para determinar exactamente qué ruta se toma con mayor frecuencia.
+
+Habilitada por `-fprofile-use` y `-fauto-profile`.
+
+<!--
+@opindex fprofile-values
+@opindex fno-profile-values
+-->
+
+### -fprofile-values
+
+Si se combina con `-fprofile-arcs`, añade código para recopilar algunos datos sobre valores de expresiones del programa.
+
+Con `-fbranch-probabilities`, vuelve a leer los datos recopilados al perfilar los valores de las expresiones para utilizarlos en optimizaciones.
+
+Habilitada por `-fprofile-generate`, `-fprofile-use` y `-fauto-profile`.
+
+<!--
+@opindex fprofile-reorder-functions
+@opindex fno-profile-reorder-functions
+-->
+
+### -fprofile-reorder-functions
+
+La reordenación de funciones basada en instrumentación de perfiles recopila el momento de primera ejecución de cada función y ordena estas funciones en orden ascendente, con el fin de optimizar el arranque del programa mediante una carga más eficiente de los segmentos de texto.
+
+Habilitada con `-fprofile-use`.
+
+<!--
+@opindex fvpt
+@opindex fno-vpt
+-->
+
+### -fvpt
+
+Si se combina con `-fprofile-arcs`, esta opción indica al compilador que añada código para recopilar información sobre los valores de las expresiones.
+
+Con `-fbranch-probabilities`, vuelve a leer los datos recopilados y realiza efectivamente las optimizaciones basadas en ellos. Actualmente, las optimizaciones incluyen la especialización de operaciones de división utilizando el conocimiento sobre el valor del denominador.
+
+Habilitada con `-fprofile-use` y `-fauto-profile`.
+
+<!--
+@opindex frename-registers
+@opindex fno-rename-registers
+-->
+
+### -frename-registers
+
+Intenta evitar dependencias falsas en el código planificado utilizando registros sobrantes después de la asignación de registros. Esta optimización beneficia principalmente a procesadores con muchos registros. Sin embargo, dependiendo del formato de información de depuración adoptado por el objetivo, puede imposibilitar la depuración, puesto que las variables ya no permanecen en un «registro de origen».
+
+Habilitada de manera predeterminada con `-funroll-loops`.
+
+<!--
+@opindex fschedule-fusion
+@opindex fno-schedule-fusion
+-->
+
+### -fschedule-fusion
+
+Realiza una pasada dependiente del objetivo sobre el flujo de instrucciones para planificar juntas las instrucciones del mismo tipo, porque la máquina objetivo puede ejecutarlas de forma más eficiente si son adyacentes en el flujo de instrucciones.
+
+Habilitada en los niveles `-O2`, `-O3` y `-Os`.
+
+<!--
+@opindex fdep-fusion
+@opindex fno-dep-fusion
+-->
+
+### -fdep-fusion
+
+Detecta pares de macrooperaciones fusionables que consisten en instrucciones de un solo uso y sus usos, y coloca esos pares juntos en el flujo de instrucciones para aumentar las oportunidades de fusión en el hardware. Esta pasada se ejecuta una vez antes de la asignación de registros y otra antes del renombrado de registros.
+
+Habilitada en los niveles `-O2`, `-O3` y `-Os`.
+
+<!--
+@opindex ftracer
+@opindex fno-tracer
+-->
+
+### -ftracer
+
+Realiza duplicación de colas para aumentar el tamaño de los superbloques. Esta transformación simplifica el flujo de control de la función y permite que otras optimizaciones hagan mejor su trabajo.
+
+Habilitada por `-fprofile-use` y `-fauto-profile`.
+
+<!--
+@opindex funroll-loops
+@opindex fno-unroll-loops
+-->
+
+### -funroll-loops
+
+Desenrolla bucles cuyo número de iteraciones puede determinarse en tiempo de compilación o al entrar en el bucle. `-funroll-loops` implica `-frerun-cse-after-loop`, `-fweb` y `-frename-registers`. También activa el pelado completo de bucles (es decir, la eliminación completa de bucles con un número pequeño y constante de iteraciones). Esta opción aumenta el tamaño del código y puede o no hacer que se ejecute más rápido.
+
+Habilitada por `-fprofile-use` y `-fauto-profile`.
+
+<!--
+@opindex funroll-all-loops
+@opindex fno-unroll-all-loops
+-->
+
+### -funroll-all-loops
+
+Desenrolla todos los bucles, incluso si su número de iteraciones es incierto cuando se entra en el bucle. Esto suele hacer que los programas se ejecuten más lentamente. `-funroll-all-loops` implica las mismas opciones que `-funroll-loops`.
+
+<!--
+@opindex fpeel-loops
+@opindex fno-peel-loops
+-->
+
+### -fpeel-loops
+
+Pela bucles sobre los que existe información suficiente de que no realizan muchas iteraciones (procedente de realimentación de perfiles o análisis estático). También activa el pelado completo de bucles (es decir, la eliminación completa de bucles con un número pequeño y constante de iteraciones).
+
+Habilitada por `-O3`, `-fprofile-use` y `-fauto-profile`.
+
+<!--
+@opindex fno-malloc-dce
+@opindex fmalloc-dce
+-->
+
+### -fmalloc-dce
+
+Controla si `malloc` (y sus variantes como `calloc` o `strdup`) puede eliminarse mediante optimización, siempre que su valor de retorno solo se utilice como parámetro de una llamada a `free` o se compare con `NULL`. Si se utiliza `-fmalloc-dce=1`, solo se permiten llamadas a `free`, mientras que con `-fmalloc-dce=2` también se consideran seguras de eliminar las comparaciones con el puntero `NULL`.
+
+El valor predeterminado es `-fmalloc-dce=2`. Véase también `-fallocation-dce`.
+
+<!--
+@opindex fmove-loop-invariants
+@opindex fno-move-loop-invariants
+-->
+
+### -fmove-loop-invariants
+
+Habilita la pasada de desplazamiento de invariantes de bucle en el optimizador de bucles RTL. Habilitada en el nivel `-O1` y superiores, excepto en `-Og`.
+
+<!--
+@opindex fmove-loop-stores
+@opindex fno-move-loop-stores
+-->
+
+### -fmove-loop-stores
+
+Habilita la pasada de desplazamiento de escrituras de bucle en el optimizador de bucles GIMPLE. Esto desplaza escrituras invariantes a un punto posterior al final del bucle a cambio de mantener el valor almacenado en un registro a lo largo de la iteración. Téngase en cuenta que, para que esta opción tenga efecto, también debe estar habilitada `-ftree-loop-im`. Habilitada en el nivel `-O1` y superiores, excepto en `-Og`.
+
+<!--
+@opindex fsplit-loops
+@opindex fno-split-loops
+-->
+
+### -fsplit-loops
+
+Divide un bucle en dos si contiene una condición que es siempre verdadera para un lado del espacio de iteraciones y falsa para el otro.
+
+Habilitada por `-fprofile-use` y `-fauto-profile`.
+
+<!--
+@opindex funswitch-loops
+@opindex fno-unswitch-loops
+-->
+
+### -funswitch-loops
+
+Desplaza fuera del bucle las ramas con condiciones invariantes en el bucle, con duplicados del bucle en ambas ramas (modificados según el resultado de la condición).
+
+Habilitada por `-fprofile-use` y `-fauto-profile`.
+
+<!--
+@opindex fversion-loops-for-strides
+@opindex fno-version-loops-for-strides
+-->
+
+### -fversion-loops-for-strides
+
+Si un bucle itera sobre un array con un paso variable, crea otra versión del bucle que presupone que el paso es siempre uno. Por ejemplo:
+
+~~~c
+for (int i = 0; i < n; ++i)
+  x[i * stride] = ...;
+~~~
+
+se convierte en:
+
+~~~c
+if (stride == 1)
+  for (int i = 0; i < n; ++i)
+    x[i] = ...;
+else
+  for (int i = 0; i < n; ++i)
+    x[i * stride] = ...;
+~~~
+
+Esto resulta particularmente útil para arrays de forma asumida en Fortran, donde (por ejemplo) permite una mejor vectorización presuponiendo accesos contiguos. Este indicador está habilitado de manera predeterminada en `-O3`. También lo habilitan `-fprofile-use` y `-fauto-profile`.
+
+<!--
+@opindex ffunction-sections
+@opindex fno-function-sections
+@opindex fdata-sections
+@opindex fno-data-sections
+-->
+
+### -ffunction-sections / -fdata-sections
+
+Coloca cada función o elemento de datos en su propia sección en el archivo de salida, si el objetivo admite secciones arbitrarias. El nombre de la función o del elemento de datos determina el nombre de la sección en el archivo de salida.
+
+Utilice estas opciones en sistemas donde el enlazador pueda realizar optimizaciones para mejorar la localidad de referencia en el espacio de instrucciones. La mayoría de los sistemas que utilizan el formato de objetos ELF tienen enlazadores con tales optimizaciones. En AIX, el enlazador reorganiza secciones (CSECT) basándose en el grafo de llamadas. El efecto sobre el rendimiento varía.
+
+Junto con la recolección de basura del enlazador (opción `--gc-sections` del enlazador), estas opciones pueden producir ejecutables enlazados estáticamente de menor tamaño (después de eliminar símbolos).
+
+En sistemas ELF/DWARF, estas opciones no degradan la calidad de la información de depuración. Podría haber problemas con otros formatos de archivo objeto/información de depuración.
+
+Utilice estas opciones únicamente cuando ello aporte beneficios significativos. Cuando se especifican estas opciones, el ensamblador y el enlazador crean archivos objeto y ejecutables mayores y también son más lentos. Estas opciones afectan a la generación de código. Impiden optimizaciones por parte del compilador y del ensamblador que utilizan ubicaciones relativas dentro de una unidad de traducción, puesto que las ubicaciones se desconocen hasta el tiempo de enlace. Un ejemplo de tal optimización es la relajación de llamadas a instrucciones de llamada corta.
+
+<!--
+@opindex fstdarg-opt
+@opindex fno-stdarg-opt
+-->
+
+### -fstdarg-opt
+
+Optimiza el prólogo de funciones de argumentos variádicos respecto al uso de dichos argumentos.
+
+<!--
+@opindex fsection-anchors
+@opindex fno-section-anchors
+-->
+
+### -fsection-anchors
+
+Intenta reducir el número de cálculos de direcciones simbólicas utilizando símbolos «ancla» compartidos para direccionar objetos cercanos. Esta transformación puede ayudar a reducir el número de entradas y accesos a la GOT en algunos objetivos.
+
+Por ejemplo, la implementación de la siguiente función `foo`:
+
+~~~c
+static int a, b, c;
+int foo (void) { return a + b + c; }
+~~~
+
+normalmente calcula las direcciones de las tres variables, pero si se compila con `-fsection-anchors`, accede a las variables desde un punto de anclaje común. El efecto es similar al siguiente pseudocódigo (que no es C válido):
+
+~~~c
+int foo (void)
+{
+  register int *xr = &x;
+  return xr[&a - &x] + xr[&b - &x] + xr[&c - &x];
+}
+~~~
+
+No todos los objetivos admiten esta opción.
+
+<!--
+@opindex fzero-call-used-regs
+-->
+
+### -fzero-call-used-regs=choice
+
+Pone a cero los registros utilizados por llamadas al retornar de una función para aumentar la seguridad del programa, ya sea mitigando ataques de programación orientada a retornos (ROP) o evitando fugas de información a través de registros.
+
+Los posibles valores de *choice* son los mismos que para el atributo `zero_call_used_regs` (véase «Atributos comunes»). El valor predeterminado es `skip`.
+
+Puede controlar este comportamiento para una función concreta utilizando el atributo de función `zero_call_used_regs` (véase «Atributos comunes»).
+
+<!--
+@end table
+-->
+
 ---
 
-**Nota editorial:** se conservan las listas de opciones originales y las marcas de índice. Los cuatro fragmentos adjuntos 0052–0055 coinciden por SHA de blob con la rama de exportación. Se conserva la redacción del original sobre la región one de IRA, la lista de optimizaciones y las referencias cruzadas; pendientes de cotejo editorial. Los cuatro adjuntos 0056–0059 se han cotejado mediante git hash-object con la rama de exportación. Se mantienen los ejemplos Fortran y C, las listas de indicadores de parcheo en vivo y las alternativas de inicialización. Se conserva la redacción del original sobre interposición de variables, C++26 y el rango con sesgo 160..400, pendiente de cotejo editorial. Se completa la entrada -ftrivial-auto-var-init con el comienzo de 0060. Se conservan las grafías originales «printf of fprintf», snprint, setjump/longjump y la referencia a bucles en -falign-jumps; requieren cotejo editorial. Los cuatro adjuntos 0060–0063 se cotejaron mediante git hash-object con la rama de exportación. Se ha reunido la entrada -flto que continúa de 0062 a 0063, conservando los cinco ejemplos y los supuestos del original, incluida la redacción sobre funciones y variables estáticas en -fwhole-program. Las marcas de índice finales de 0063 preceden a la entrada que empieza en 0064. La sección continúa en 0064; no se ha realizado el cotejo completo con el HTML oficial ni la revisión humana. No se han ejecutado ensayos.
+**Nota editorial:** se conservan las listas de opciones originales y las marcas de índice. Los cuatro fragmentos adjuntos 0052–0055 coinciden por SHA de blob con la rama de exportación. Se conserva la redacción del original sobre la región one de IRA, la lista de optimizaciones y las referencias cruzadas; pendientes de cotejo editorial. Los cuatro adjuntos 0056–0059 se han cotejado mediante git hash-object con la rama de exportación. Se mantienen los ejemplos Fortran y C, las listas de indicadores de parcheo en vivo y las alternativas de inicialización. Se conserva la redacción del original sobre interposición de variables, C++26 y el rango con sesgo 160..400, pendiente de cotejo editorial. Se completa la entrada -ftrivial-auto-var-init con el comienzo de 0060. Se conservan las grafías originales «printf of fprintf», snprint, setjump/longjump y la referencia a bucles en -falign-jumps; requieren cotejo editorial. Los cuatro adjuntos 0060–0063 se cotejaron mediante git hash-object con la rama de exportación. Se ha reunido la entrada -flto que continúa de 0062 a 0063, conservando los cinco ejemplos y los supuestos del original, incluida la redacción sobre funciones y variables estáticas en -fwhole-program. Las marcas de índice finales de 0063 preceden a la entrada que empieza en 0064. Los tres adjuntos 0064–0066 coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. Se conservan las listas de opciones de PGO y AutoFDO y los seis ejemplos, incluido el pseudocódigo no válido en C identificado por el original. Se mantiene la afirmación del manual sobre reorg.cc y las opciones experimentales; queda pendiente cotejo editorial. La sección queda completa según la cola; no se ha realizado el cotejo completo con el HTML oficial ni la revisión humana. No se han ejecutado ensayos.
 
-**Punto de continuación:** bloque `0064-03-12-invoke.texi`, líneas 16151–16358; entrada `-ffold-mem-offsets`.
+**Punto de continuación:** bloque `0067-03-13-invoke.texi`, líneas 16819–17050; nodo `Instrumentation Options` (3.13).
 
-[Anterior: 3.11](03-11-depuracion.md) · [Índice](README.md)
+[Anterior: 3.11](03-11-depuracion.md) · [Índice](README.md) · 3.13 pendiente.
