@@ -2797,7 +2797,7 @@ El ajuste `auto` es el predeterminado y es especial. Hace que el compilador sele
 
 Si el hardware seleccionado incluye NEON (por ejemplo, `-mfpu=neon`), la pasada de vectorización automática de GCC no genera operaciones de coma flotante salvo que se especifique también `-funsafe-math-optimizations`. Esto se debe a que el hardware NEON no implementa completamente IEEE 754 para aritmética de coma flotante (en particular trata los valores desnormalizados como cero), de modo que usar NEON puede provocar pérdida de precisión.
 
-También puede establecerse la FPU por función mediante el atributo `target("fpu=")` (véase ARM Attributes) o pragmas (véase Function Specific Option Pragmas).
+También puede establecerse la FPU por función mediante el atributo `target("fpu=")` (véase «Atributos ARM») o pragmas (véase Function Specific Option Pragmas).
 
 <!-- @opindex mfp16-format -->
 
@@ -3512,7 +3512,7 @@ sbiw r26, const   ; X -= const
 
 ### -msplit-bit-shift
 
-Divide desplazamientos multibyte de desplazamiento constante en un desplazamiento de bytes y un desplazamiento residual que no es de bytes. Esta optimización se activa por defecto en `-O2` y superiores, incluido `-Os`, pero no `-Oz`. La división de desplazamientos constantes múltiplos de 8 se controla mediante `-mfuse-move`.
+Divide los desplazamientos de bits multibyte de magnitud constante en un desplazamiento de bytes y un desplazamiento residual de bits. Esta optimización se activa por defecto en `-O2` y superiores, incluido `-Os`, pero no `-Oz`. La división de desplazamientos constantes múltiplos de 8 se controla mediante `-mfuse-move`.
 
 <!-- @opindex msplit-ldst -->
 
@@ -3625,13 +3625,9 @@ El compilador emite estos modificadores `gs` para etiquetas de código en las si
 
 - Goto calculado.
 
-- Si se utiliza la función de guardado de prólogo, véase la
+- Si se utiliza la función de guardado de prólogo, véase la opción de línea de órdenes `-mcall-prologues`.
 
-opción de línea de órdenes.
-
-- Tablas de despacho switch/case. Si no desea tales
-
-tablas, puede especificar la opción de línea de órdenes `-fno-jump-tables`.
+- Tablas de despacho switch/case. Si no desea tales tablas, puede especificar la opción de línea de órdenes `-fno-jump-tables`.
 
 - Constructores/destructores C y C++ llamados durante el arranque y cierre.
 
@@ -3753,7 +3749,7 @@ Si device no es un dispositivo sino únicamente una arquitectura de núcleo como
 
 ---
 
-**Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los ocho adjuntos coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM queda completo en 0106; AVR continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; queda abierta la tabla de macros AVR al final. Los ocho adjuntos 0103–0110 coinciden por SHA de blob con la rama de exportación. Se incorpora avr-mmcu.texi (copyright © 2012–2026 FSF, generado automáticamente) en el punto @include; los 17 grupos y nombres de dispositivos se conservan. Se conserva la discrepancia del original entre CVE-2021-365465 en el texto y 2021-35465 en la opción, así como -fstack-protector-guard=tls y -mno-apcs-leaf-frame, pendientes de cotejo. Los ejemplos se conservan con escapes Texinfo decodificados. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
+**Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los adjuntos 0095–0102 coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM queda completo en 0106; AVR continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; queda abierta la tabla de macros AVR al final. Los ocho adjuntos 0103–0110 coinciden por SHA de blob con la rama de exportación. Se incorpora avr-mmcu.texi (copyright © 2012–2026 FSF, generado automáticamente) en el punto @include; los 17 grupos y nombres de dispositivos se conservan. Se conserva la discrepancia del original entre CVE-2021-365465 en el texto y 2021-35465 en la opción, así como -fstack-protector-guard=tls y -mno-apcs-leaf-frame, pendientes de cotejo. Los ejemplos se conservan con escapes Texinfo decodificados. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
 
 **Punto de continuación:** bloque `0111-03-20-invoke.texi`, líneas 24665–24923, macro `__AVR_CVT__`.
 
