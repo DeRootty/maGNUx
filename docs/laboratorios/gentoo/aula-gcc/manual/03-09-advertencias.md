@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0021–0040; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 6566–11246](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L11246) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción de la sección completa según la cola Texinfo, bloques 0021–0042; revisión pendiente. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 6566–11528](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L11528) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 **Fuente incluida:** [gcc/doc/cppwarnopts.texi, líneas 1–87](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/cppwarnopts.texi#L1-L87) · blob `354336c5b9091ec7ddc45ac928b7ad3b0070e3bc` · Copyright © 1999–2026 Free Software Foundation, Inc.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
@@ -3601,14 +3601,229 @@ Incluso con esta opción, el compilador no advierte sobre los casos en que no se
 
 El compilador utiliza diversas heurísticas para determinar si expande o no una función en línea. Por ejemplo, el compilador tiene en cuenta el tamaño de la función que se va a expandir en línea y la cantidad de expansiones en línea ya realizadas en la función actual. Por tanto, cambios aparentemente insignificantes en el programa fuente pueden hacer que aparezcan o desaparezcan las advertencias producidas por `-Winline`.
 
-### -Winterference-size
+### -Winterference-size / -Wno-interference-size
 
-<!-- La descripción de esta opción continúa en el bloque 0041. -->
+
+Advierte sobre usos cuestionables de las variables `constexpr` de C++17 `std::hardware_destructive_interference_size` y `std::hardware_constructive_interference_size`.
+
+Estas variables están destinadas a controlar la disposición de las clases para evitar la compartición falsa (*false sharing*) en código concurrente:
+
+~~~cpp
+struct independent_fields {
+  alignas(std::hardware_destructive_interference_size)
+    std::atomic<int> one;
+  alignas(std::hardware_destructive_interference_size)
+    std::atomic<int> two;
+};
+~~~
+
+En este caso, se pretende que `one` y `two` estén suficientemente separados para que las escrituras en uno no obliguen a recargar la línea de caché al acceder al otro.
+
+De manera predeterminada, se asignan a estas variables valores basados en la opción `-mtune` vigente, normalmente el tamaño de línea de la caché L1 de la CPU objetivo concreta, y en ocasiones un intervalo si se optimiza para un objetivo genérico. Por tanto, todas las unidades de traducción que dependan de la compatibilidad ABI para el uso de estas variables deben compilarse con la misma opción `-mtune` (o `-mcpu`).
+
+Si la estabilidad de la ABI es importante, por ejemplo, si se utilizan en una cabecera de una biblioteca, probablemente no debería utilizar en absoluto las variables de tamaño de interferencia del hardware.
+
+Estas advertencias están habilitadas de manera predeterminada.
+Si tiene la certeza de que el uso que hace de estas variables no afecta a la ABI fuera de una única construcción de su proyecto, puede desactivar la advertencia con `-Wno-interference-size`.
+
+### -Wint-in-bool-context
+
+Advierte sobre usos sospechosos de valores enteros donde se esperan valores booleanos, como expresiones condicionales (?:) que utilizan constantes enteras no booleanas en contexto booleano, por ejemplo, `if (a <= b ? 2 : 3)`. También sobre desplazamientos a la izquierda de enteros con signo en contexto booleano, como `for (a = 0; 1 << a; a++);`. De igual modo, advierte sobre todo tipo de multiplicaciones independientemente del tipo de datos.
+Esta advertencia está habilitada por `-Wall`.
+
+### -Wno-int-to-pointer-cast
+
+Suprime advertencias de conversiones a un tipo puntero desde un entero de tamaño diferente. En C++, convertir a un tipo puntero de tamaño menor constituye un error. `Wint-to-pointer-cast` está habilitada de manera predeterminada.
+
+### -Wno-pointer-to-int-cast (solo C y Objective-C)
+
+Suprime advertencias de conversiones de un puntero a un tipo entero de tamaño diferente.
+
+### -Winvalid-pch
+
+Advierte si se encuentra una cabecera precompilada (véase [Cabeceras precompiladas](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Precompiled-Headers.html)) en la ruta de búsqueda, pero no puede utilizarse.
+
+### -Winvalid-utf8
+
+Advierte si se encuentra un carácter UTF-8 no válido.
+Esta advertencia está habilitada de manera predeterminada para C++23 si se utiliza `-finput-charset=UTF-8` y se convierte en error con `-pedantic-errors`.
+
+### -Wno-unicode
+
+No diagnostica formas no válidas de secuencias de escape delimitadas o con nombre que se tratan como tokens separados. `Wunicode` está habilitada de manera predeterminada.
+
+### -Wlong-long
+
+Advierte si se utiliza el tipo `long long`. Esta advertencia está habilitada por `-Wpedantic` o por `-Wtraditional` en los modos ISO C90 y C++98. Para inhibir los mensajes de advertencia, utilice `-Wno-long-long`.
+
+Esta advertencia se convierte en error mediante `-pedantic-errors`.
+
+### -Wvariadic-macros
+
+Advierte si se utilizan macros variádicas en modo ISO C90, o si se utiliza la sintaxis alternativa de GNU en modo ISO C99. Está habilitada por `-Wpedantic` o por `-Wtraditional`. Para inhibir los mensajes de advertencia, utilice `-Wno-variadic-macros`.
+
+### -Wno-varargs
+
+No advierte sobre usos cuestionables de las macros utilizadas para manejar argumentos variables, como `va_start`. Estas advertencias están habilitadas de manera predeterminada.
+
+### -Wvector-operation-performance
+
+Advierte si una operación vectorial no se implementa mediante las capacidades SIMD de la arquitectura. Resulta útil principalmente para ajustar el rendimiento.
+Una operación vectorial puede implementarse *por partes* (`piecewise`), lo que significa que la operación escalar se realiza en cada elemento del vector; *en paralelo* (`in parallel`), lo que significa que la operación vectorial se implementa utilizando escalares de un tipo más ancho, lo que normalmente resulta más eficiente en rendimiento; y *como un único escalar* (`as a single scalar`), lo que significa que el vector cabe en un tipo escalar.
+
+### -Wvla
+
+Advierte si se utiliza un array de longitud variable en el código.
+`-Wno-vla` impide la advertencia de `-Wpedantic` sobre el array de longitud variable.
+
+Esta advertencia se convierte en error mediante `-pedantic-errors`.
+
+### -Wvla-larger-than=byte-size
+
+Si se utiliza esta opción, el compilador advierte sobre declaraciones de arrays de longitud variable cuyo tamaño no está acotado, o está acotado por un argumento que permite que el tamaño del array supere *byte-size* bytes. Esto es similar al funcionamiento de `-Walloca-larger-than=`*byte-size*, pero con arrays de longitud variable.
+
+Téngase en cuenta que GCC puede optimizar arrays pequeños de longitud variable cuyo valor se conoce convirtiéndolos en arrays ordinarios, por lo que esta advertencia podría no activarse para tales arrays.
+
+`-Wvla-larger-than=PTRDIFF_MAX` está habilitada de manera predeterminada, pero normalmente solo es eficaz cuando `-ftree-vrp` está activa (predeterminada para `-O2` y superiores).
+
+Véase también `-Walloca-larger-than=byte-size`.
+
+### -Wno-vla-larger-than
+
+Deshabilita las advertencias de `-Wvla-larger-than=`. La opción equivale a `-Wvla-larger-than=SIZE_MAX` o superior.
+
+### -Wvla-parameter
+
+Advierte sobre redeclaraciones de funciones que implican argumentos de tipos array de longitud variable (VLA) de clases o formas incoherentes, y permite detectar accesos fuera de los límites de dichos parámetros mediante advertencias como `-Warray-bounds`.
+
+Si la primera declaración de la función utiliza la forma VLA, se supone que el límite especificado en el array es el número mínimo de elementos que se espera proporcionar en las llamadas a la función y el número máximo de elementos a los que esta accede. No proporcionar argumentos de tamaño suficiente o acceder a más elementos que el máximo puede diagnosticarse.
+
+Por ejemplo, la advertencia se activa para las siguientes redeclaraciones porque la primera permite pasar a `f` un array de cualquier tamaño, mientras que la segunda especifica que el argumento de array debe tener al menos `n` elementos. Además, llamar a `f` con el parámetro asociado al límite del VLA por encima del límite real del VLA también activa una advertencia.
+
+~~~c
+void f (int n, int[n]);
+// warning: argument 2 previously declared as a VLA
+void f (int, int[]);
+
+void g (int n)
+{
+    if (n > 4)
+      return;
+    int a[n];
+    // warning: access to a by f may be out of bounds
+    f (sizeof a, a);
+  ...
+}
+~~~
+
+`-Wvla-parameter` está incluida en `-Wall`. La opción `-Warray-parameter` activa advertencias sobre problemas similares que implican argumentos de arrays ordinarios.
+
+### -Wvolatile-register-var
+
+Advierte si se declara como volatile una variable de registro. El modificador volatile no inhibe todas las optimizaciones que pueden eliminar lecturas y/o escrituras de variables de registro. Esta advertencia está habilitada por `-Wall`.
+
+### -Wno-xor-used-as-pow (solo C, C++, Objective-C y Objective-C++)
+
+Deshabilita las advertencias sobre usos de `^`, el operador OR exclusivo, cuando parece que el código pretendía realizar una exponenciación.
+En concreto, la advertencia se produce cuando el lado izquierdo es la constante decimal 2 o 10 y el lado derecho es también una constante decimal.
+
+En C y C++, `^` significa OR exclusivo, mientras que en otros lenguajes (por ejemplo, TeX y algunas versiones de BASIC) significa exponenciación.
+
+Esta advertencia puede silenciarse convirtiendo uno de los operandos a hexadecimal, así como compilando con `-Wno-xor-used-as-pow`.
+
+### -Wdisabled-optimization
+
+Advierte si se deshabilita una pasada de optimización solicitada. Por lo general, esta advertencia no indica que haya algo incorrecto en su código; simplemente indica que los optimizadores de GCC no pueden manejar el código de manera eficaz. A menudo, el problema es que el código es demasiado grande o demasiado complejo; GCC se niega a optimizar programas cuando es probable que la propia optimización requiera una cantidad de tiempo desmesurada.
+
+### -Wpointer-sign (solo C y Objective-C)
+
+Advierte sobre el paso o la asignación de argumentos de tipo puntero con distinto signo del tipo apuntado.
+Esta opción solo se admite para C y Objective-C. Está implícita en `-Wall` y en `-Wpedantic`, y puede deshabilitarse con `-Wno-pointer-sign`.
+
+Esta advertencia se convierte en error mediante `-pedantic-errors`.
+
+### -Wstack-protector
+
+Esta opción solo está activa cuando `-fstack-protector` está activa. Advierte sobre funciones que no están protegidas contra la corrupción de la pila (*stack smashing*).
+
+<!-- Marcas de índice del bloque 0041
+@opindex Wint-in-bool-context
+@opindex Wno-int-in-bool-context
+@opindex Wno-int-to-pointer-cast
+@opindex Wint-to-pointer-cast
+@opindex Wno-pointer-to-int-cast
+@opindex Wpointer-to-int-cast
+@opindex Winvalid-pch
+@opindex Wno-invalid-pch
+@opindex Winvalid-utf8
+@opindex Wno-invalid-utf8
+@opindex Wunicode
+@opindex Wno-unicode
+@opindex Wlong-long
+@opindex Wno-long-long
+@opindex Wvariadic-macros
+@opindex Wno-variadic-macros
+@opindex Wvarargs
+@opindex Wno-varargs
+@opindex Wvector-operation-performance
+@opindex Wno-vector-operation-performance
+@opindex Wvla
+@opindex Wno-vla
+@opindex Wvla-larger-than=
+@opindex Wno-vla-larger-than
+@opindex Wno-vla-larger-than
+@opindex Wvla-parameter
+@opindex Wno-vla-parameter
+@opindex Wvolatile-register-var
+@opindex Wno-volatile-register-var
+@opindex Wxor-used-as-pow
+@opindex Wno-xor-used-as-pow
+@opindex Wdisabled-optimization
+@opindex Wno-disabled-optimization
+@opindex Wpointer-sign
+@opindex Wno-pointer-sign
+@opindex Wstack-protector
+@opindex Wno-stack-protector
+@opindex Woverlength-strings
+@opindex Wno-overlength-strings
+-->
+
+### -Woverlength-strings
+
+Advierte sobre constantes de cadena más largas que la longitud «máxima mínima» especificada en el estándar de C. Los compiladores modernos generalmente permiten constantes de cadena mucho más largas que el límite mínimo del estándar, pero los programas muy portables deberían evitar utilizar cadenas más largas.
+
+El límite se aplica *después* de concatenar las constantes de cadena y no cuenta el NUL final. En C90, el límite era de 509 caracteres; en C99 se elevó a 4095. C++98 no especifica un máximo mínimo normativo, por lo que no diagnosticamos cadenas de longitud excesiva en C++.
+
+Esta opción está implícita en `-Wpedantic` y puede deshabilitarse con `-Wno-overlength-strings`.
+
+### -Wunsuffixed-float-constants (solo C y Objective-C)
+
+Emite una advertencia para cualquier constante en coma flotante que no tenga sufijo. Cuando se utiliza junto con `-Wsystem-headers`, advierte sobre tales constantes en los archivos de cabecera del sistema. Esto puede resultar útil al preparar código para utilizarlo con el pragma `FLOAT_CONST_DECIMAL64` de la extensión de coma flotante decimal de C99.
+
+### -Wno-lto-type-mismatch
+
+Durante la optimización en tiempo de enlace, no advierte sobre discordancias de tipos en declaraciones globales de distintas unidades de compilación.
+Requiere que esté habilitada `-flto`. Habilitada de manera predeterminada.
+
+### -Wno-designated-init (solo C y Objective-C)
+
+Suprime advertencias cuando se utiliza un inicializador posicional para inicializar una estructura que ha sido marcada con el atributo `designated_init`.
+
+<!-- @end table: fin de la sección 3.9. -->
+
+<!-- Marcas de índice del bloque 0042
+@opindex Wunsuffixed-float-constants
+@opindex Wno-unsuffixed-float-constants
+@opindex Wlto-type-mismatch
+@opindex Wno-lto-type-mismatch
+@opindex Wdesignated-init
+@opindex Wno-designated-init
+-->
 
 ---
 
-**Nota editorial (fuera de la traducción):** En 0037–0040 se conservan las entradas negativas cuya descripción se redacta en positivo en la fuente (por ejemplo, -Wno-odr y -Wno-openmp), la grafía -Wnopacked-bitfield-compat, la duplicación de -Wno-endif-labels y la redacción de -Wheader-guard. No se corrigen silenciosamente. Las marcas de índice se agrupan por bloque; los ejemplos se trasladan del Texinfo con sus escapes decodificados y comentarios en inglés. Los cuatro archivos coinciden por SHA de blob con la rama de exportación.  los bloques 0021–0040 cubren invoke.texi, líneas 6566–11246, con la inclusión de cppwarnopts.texi, líneas 1–87, en el punto indicado por @include. Los archivos 0033–0036 coinciden por SHA de blob con la rama de exportación. Se mantienen los índices agrupados por bloque y los ejemplos originales con los escapes Texinfo decodificados. En 0036 se reúne la entrada duplicada de -Wc23-c2y-compat bajo un único encabezado y se explicita el encabezado -Wcast-align=strict, que en la fuente aparece mediante marcas de índice sin @item. Se conserva Alignof y la referencia al próximo ISO C++ 2026 tal como se redactan en el original. Los archivos 0029–0032 coinciden por SHA de blob con la rama de exportación. Las marcas de índice de esta tanda se conservan agrupadas por bloque en comentarios Markdown; los ejemplos se han trasladado desde el Texinfo, decodificando sus escapes y manteniendo los comentarios en inglés. Se agrupa la entrada negativa -Wno-stringop-overflow al cierre de 0029 con las positivas del 0030. Se conserva la redacción del original para -Wno-stringop-overread, el paréntesis sobrante en el límite de strncat y la mención de «advertencia nonstring» al final de 0031; quedan para cotejo editorial. Los archivos 0025–0028 coinciden por SHA de blob con la rama de exportación. Se ha conservado la autorreferencia del texto de -Wuse-after-free=2 («As at level 2»), así como la notación @= con su variable de operador y el identificador parm en la explicación de -Wunused-but-set-variable=3. La referencia temporal al estándar C++17 en -Wsequence-point sigue la redacción del original. Se conservan las grafías `-Wc++17compat` y `-Wc++20compat`, las entradas repetidas de `-Wincompatible-pointer-types` y los ejemplos tal como aparecen en la fuente aportada, incluido `void n (S<N>) {2}` y los tamaños de búfer de 13 y 23 bytes. Los comentarios de código se conservan en inglés; las marcas Texinfo de índice quedan en comentarios Markdown, y las tablas anidadas se representan mediante encabezados de nivel inferior. No se han ejecutado ejemplos ni reconstruido índices generales. Pendientes revisión humana y cotejo completo con el HTML oficial.
+**Nota editorial (fuera de la traducción):** En 0041–0042 se agrupan las formas positiva y negativa de -Winterference-size, se mantienen las grafías sin guion de Wint-to-pointer-cast y Wunicode y la redacción de -Wno-lto-type-mismatch del original. Se conserva la explicación de -Wvla-parameter aunque el orden de las declaraciones del ejemplo parezca contradecirla. Los dos archivos coinciden por SHA con la rama de exportación. La sección se cierra con @end table; su cobertura no implica revisión humana ni cotejo íntegro con HTML.  En 0037–0040 se conservan las entradas negativas cuya descripción se redacta en positivo en la fuente (por ejemplo, -Wno-odr y -Wno-openmp), la grafía -Wnopacked-bitfield-compat, la duplicación de -Wno-endif-labels y la redacción de -Wheader-guard. No se corrigen silenciosamente. Las marcas de índice se agrupan por bloque; los ejemplos se trasladan del Texinfo con sus escapes decodificados y comentarios en inglés. Los cuatro archivos coinciden por SHA de blob con la rama de exportación.  los bloques 0021–0042 cubren invoke.texi, líneas 6566–11528, con la inclusión de cppwarnopts.texi, líneas 1–87, en el punto indicado por @include. Los archivos 0033–0036 coinciden por SHA de blob con la rama de exportación. Se mantienen los índices agrupados por bloque y los ejemplos originales con los escapes Texinfo decodificados. En 0036 se reúne la entrada duplicada de -Wc23-c2y-compat bajo un único encabezado y se explicita el encabezado -Wcast-align=strict, que en la fuente aparece mediante marcas de índice sin @item. Se conserva Alignof y la referencia al próximo ISO C++ 2026 tal como se redactan en el original. Los archivos 0029–0032 coinciden por SHA de blob con la rama de exportación. Las marcas de índice de esta tanda se conservan agrupadas por bloque en comentarios Markdown; los ejemplos se han trasladado desde el Texinfo, decodificando sus escapes y manteniendo los comentarios en inglés. Se agrupa la entrada negativa -Wno-stringop-overflow al cierre de 0029 con las positivas del 0030. Se conserva la redacción del original para -Wno-stringop-overread, el paréntesis sobrante en el límite de strncat y la mención de «advertencia nonstring» al final de 0031; quedan para cotejo editorial. Los archivos 0025–0028 coinciden por SHA de blob con la rama de exportación. Se ha conservado la autorreferencia del texto de -Wuse-after-free=2 («As at level 2»), así como la notación @= con su variable de operador y el identificador parm en la explicación de -Wunused-but-set-variable=3. La referencia temporal al estándar C++17 en -Wsequence-point sigue la redacción del original. Se conservan las grafías `-Wc++17compat` y `-Wc++20compat`, las entradas repetidas de `-Wincompatible-pointer-types` y los ejemplos tal como aparecen en la fuente aportada, incluido `void n (S<N>) {2}` y los tamaños de búfer de 13 y 23 bytes. Los comentarios de código se conservan en inglés; las marcas Texinfo de índice quedan en comentarios Markdown, y las tablas anidadas se representan mediante encabezados de nivel inferior. No se han ejecutado ejemplos ni reconstruido índices generales. Pendientes revisión humana y cotejo completo con el HTML oficial.
 
-**Punto de continuación:** bloque `0041-03-09-invoke.texi`, líneas 11247–11486; entrada `-Wno-interference-size`, que completa la entrada `-Winterference-size` del cierre de 0040.
+**Punto de continuación:** bloque `0043-03-10-invoke.texi`, líneas 11529–11772; inicio de 3.10, `Static Analyzer Options` (`-fanalyzer`).
 
 [Anterior: 3.8](03-08-formato-diagnosticos.md) · [Índice](README.md) · 3.10 pendiente.
