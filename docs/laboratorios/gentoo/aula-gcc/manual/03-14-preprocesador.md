@@ -609,6 +609,6 @@ Esta opción puede ser útil junto con las opciones `-B` o `-wrapper` para espec
 
 **Nota editorial:** se integra cppopts.texi en el lugar indicado por @include cppopts.texi, conservando las ramas condicionales de ambos manuales e identificando explícitamente el material exclusivo de CPP (incluidas las aserciones obsoletas). El original utiliza @item --dependencies como alias sin cuerpo propio; se presenta junto a -M. Se conservan las marcas de índice, las variantes de opción y los ejemplos, incluidos los escapes Texinfo decodificados. Los cinco adjuntos coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. Pendientes revisión humana y cotejo con el HTML oficial; no se han ejecutado ensayos.
 
-**Continuación:** [3.15 — Paso de opciones al ensamblador](03-15-ensamblador.md) (traducida previamente). Siguiente bloque de la cola: `0079-03-16-invoke.texi`, líneas 18363–18600, nodo `Link Options` (3.16).
+**Continuación:** [3.15 — Paso de opciones al ensamblador](03-15-ensamblador.md) (traducida previamente) · [3.16 — Enlace](03-16-enlace.md), bloques 0079–0081. Véase el [registro de entregas](registro-bloques.md) para el punto actual de la cola.
 
 [Anterior: 3.13](03-13-instrumentacion.md) · [Índice](README.md)
