@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0052–0059; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 13307–15283](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L13307-L15283) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción parcial, bloques 0052–0061; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 13307–15738](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L13307-L15738) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!--
@@ -2001,10 +2001,406 @@ El valor predeterminado es `uninitialized`, excepto para C++26, en cuyo caso, si
 
 Téngase en cuenta que los valores de inicialización, ya sean `zero` o `pattern`, se refieren a la representación de datos (en memoria o en registros de máquina), y no a su interpretación como valores numéricos. Esta distinción puede ser importante en lenguajes que admiten tipos con sesgos o multiplicadores implícitos, y con extensiones como `hardbool` (véase «Atributos comunes»). Por ejemplo, una variable que utiliza 8 bits para representar cantidades (con sesgo) en el `rango 160..400` se inicializará con los patrones de bits `0x00` o `0xFE`, dependiendo de *choice*, independientemente de que esas representaciones correspondan o no a valores de ese rango; e incluso si corresponden, la interpretación del valor contenido en la variable dependerá del sesgo. Una variable `hardbool` que utiliza, por ejemplo, `0x5A` y `0xA5` para `false` y `true` respectivamente, provocará una trampa con cualquiera de las opciones de inicializador trivial; es decir, la inicialización `zero` no se convertirá en la representación de `false`, aunque sí lo haría para una variable `static` del mismo tipo. Esto significa que, por lo general, el patrón de inicialización no depende del tipo de la variable inicializada. Una excepción notable es que las variables booleanas (no endurecidas) que caben en registros se inicializan con `false` (cero), incluso cuando se solicita `pattern`.
 
+Puede controlar este comportamiento para una variable concreta utilizando el atributo estándar de variable `uninitialized` (véase «Atributos comunes») o `[[indeterminate]]` de C++26.
+
+<!--
+@opindex fvect-cost-model
+@opindex fno-vect-cost-model
+-->
+
+### -fvect-cost-model=model
+
+Modifica el modelo de costes utilizado para la vectorización. El argumento *model* debe ser uno de `unlimited`, `dynamic`, `cheap` o `very-cheap`.
+
+Con el modelo `unlimited` se presupone que la ruta de código vectorizada es rentable, mientras que con el modelo `dynamic` una comprobación en tiempo de ejecución protege la ruta vectorizada para habilitarla únicamente para números de iteraciones que probablemente se ejecuten más rápidamente que el bucle escalar original. El modelo `cheap` deshabilita la vectorización de bucles cuando esta resultaría prohibitivamente costosa, por ejemplo, debido a comprobaciones necesarias en tiempo de ejecución de dependencia de datos o alineación; por lo demás, equivale al modelo `dynamic`. El modelo `very-cheap` deshabilita la vectorización de bucles cuando se requiere alguna comprobación en tiempo de ejecución de dependencia de datos o alineación; también deshabilita la vectorización de bucles de epílogo, pero por lo demás equivale al modelo `cheap`.
+
+El modelo de costes predeterminado depende de otros indicadores de optimización y es `dynamic` o `cheap`.
+
+<!--
+@opindex fsimd-cost-model
+-->
+
+### -fsimd-cost-model=model
+
+Modifica el modelo de costes utilizado para la vectorización de bucles marcados con la directiva simd de OpenMP. El argumento *model* debe ser uno de `unlimited`, `dynamic` o `cheap`. Todos los valores de *model* tienen el mismo significado descrito en `-fvect-cost-model`; de manera predeterminada se utiliza el modelo definido con `-fvect-cost-model`.
+
+<!--
+@opindex ftree-vrp
+@opindex fno-tree-vrp
+-->
+
+### -ftree-vrp
+
+Realiza propagación de rangos de valores sobre árboles. Es similar a la pasada de propagación de constantes, pero en lugar de valores se propagan rangos de valores. Esto permite a los optimizadores eliminar comprobaciones de rango innecesarias, como comprobaciones de límites de arrays y de punteros nulos. Está habilitada de manera predeterminada en `-O2` y superiores. La eliminación de comprobaciones de punteros nulos solo se realiza si está habilitada `-fdelete-null-pointer-checks`.
+
+<!--
+@opindex fsplit-paths
+@opindex fno-split-paths
+-->
+
+### -fsplit-paths
+
+Divide las rutas que conducen a las aristas de retorno de los bucles. Esto puede mejorar la eliminación de código muerto y la eliminación de subexpresiones comunes. Está habilitada de manera predeterminada en `-O3` y superiores.
+
+<!--
+@opindex fsplit-ivs-in-unroller
+@opindex fno-split-ivs-in-unroller
+-->
+
+### -fsplit-ivs-in-unroller
+
+Permite expresar los valores de las variables de inducción en iteraciones posteriores del bucle desenrollado utilizando el valor de la primera iteración. Esto rompe cadenas largas de dependencias, mejorando así la eficiencia de las pasadas de planificación.
+
+Una combinación de `-fweb` y CSE suele ser suficiente para obtener el mismo efecto. Sin embargo, esto no es fiable cuando el cuerpo del bucle es más complicado que un único bloque básico. Tampoco funciona en absoluto en algunas arquitecturas debido a restricciones de la pasada CSE.
+
+Esta optimización está habilitada de manera predeterminada.
+
+<!--
+@opindex fvariable-expansion-in-unroller
+@opindex fno-variable-expansion-in-unroller
+-->
+
+### -fvariable-expansion-in-unroller
+
+Con esta opción, el compilador crea múltiples copias de algunas variables locales al desenrollar un bucle, lo que puede producir código superior.
+
+Esta optimización está habilitada de manera predeterminada para objetivos PowerPC, pero deshabilitada de manera predeterminada en los demás.
+
+<!--
+@opindex fpartial-inlining
+@opindex fno-partial-inlining
+-->
+
+### -fpartial-inlining
+
+Expande en línea partes de funciones. Esta opción solo tiene efecto cuando la propia expansión en línea está habilitada mediante `-finline-functions` o `-finline-small-functions`.
+
+Habilitada en los niveles `-O2`, `-O3` y `-Os`.
+
+<!--
+@opindex fpredictive-commoning
+@opindex fno-predictive-commoning
+-->
+
+### -fpredictive-commoning
+
+Realiza la optimización de reutilización predictiva de cálculos (predictive commoning), es decir, reutiliza cálculos (especialmente cargas y escrituras en memoria) realizados en iteraciones anteriores de los bucles.
+
+Esta opción está habilitada en `-O3`. También la habilitan `-fprofile-use` y `-fauto-profile`.
+
+<!--
+@opindex fprefetch-loop-arrays
+@opindex fno-prefetch-loop-arrays
+-->
+
+### -fprefetch-loop-arrays
+
+Si la máquina objetivo lo admite, genera instrucciones de precarga de memoria para mejorar el rendimiento de bucles que acceden a arrays grandes.
+
+Esta opción puede generar código mejor o peor; los resultados dependen mucho de la estructura de los bucles del código fuente.
+
+Deshabilitada en `-Os`.
+
+<!--
+@opindex fno-printf-return-value
+@opindex fprintf-return-value
+-->
+
+### -fno-printf-return-value
+
+No sustituye por constantes los valores de retorno conocidos de funciones de salida con formato como `sprintf`, `snprintf`, `vsprintf` y `vsnprintf` (pero no `printf` de `fprintf`). Esta transformación permite a GCC optimizar o incluso eliminar ramas basándose en el valor de retorno conocido de estas funciones cuando se las llama con argumentos constantes o cuyos valores se sabe que están en un rango que permite determinar el valor de retorno exacto. Por ejemplo, cuando está en vigor `-fprintf-return-value`, tanto la rama como el cuerpo de la sentencia `if` (pero no la llamada a `snprint`) pueden eliminarse mediante optimización cuando `i` es un entero de 32 bits o menos, porque se garantiza que el valor de retorno sea como máximo 8.
+
+~~~c
+char buf[9];
+if (snprintf (buf, "%08x", i) >= sizeof buf)
+  ...
+~~~
+
+La opción `-fprintf-return-value` depende de otras optimizaciones y obtiene los mejores resultados con `-O2` y superiores. Funciona conjuntamente con las opciones `-Wformat-overflow` y `-Wformat-truncation`. La opción `-fprintf-return-value` está habilitada de manera predeterminada.
+
+<!--
+@opindex fno-peephole
+@opindex fpeephole
+@opindex fno-peephole2
+@opindex fpeephole2
+-->
+
+### -fno-peephole / -fno-peephole2
+
+Deshabilita cualquier optimización de mirilla (peephole) específica de la máquina. La diferencia entre `-fno-peephole` y `-fno-peephole2` reside en cómo se implementan en el compilador; algunos objetivos utilizan una, otros la otra y unos pocos ambas.
+
+`-fpeephole` está habilitada de manera predeterminada. `-fpeephole2` está habilitada en `-O2`, `-O3` y `-Os`.
+
+<!--
+@opindex fno-guess-branch-probability
+@opindex fguess-branch-probability
+-->
+
+### -fno-guess-branch-probability
+
+No estima las probabilidades de salto mediante heurísticas.
+
+GCC utiliza heurísticas para estimar las probabilidades de salto si no se proporcionan mediante realimentación de perfiles (`-fprofile-arcs`). Estas heurísticas se basan en el grafo de flujo de control. Si se especifican algunas probabilidades de salto mediante `__builtin_expect`, las heurísticas se utilizan para estimar las probabilidades del resto del grafo de flujo de control, teniendo en cuenta la información de `__builtin_expect`. Las interacciones entre las heurísticas y `__builtin_expect` pueden ser complejas y, en algunos casos, puede resultar útil deshabilitar las heurísticas para comprender más fácilmente los efectos de `__builtin_expect`.
+
+También es posible especificar la probabilidad esperada de la expresión mediante la función incorporada `__builtin_expect_with_probability`.
+
+El valor predeterminado es `-fguess-branch-probability` en `-O`, `-O2`, `-O3` y `-Os`.
+
+<!--
+@opindex freorder-blocks
+@opindex fno-reorder-blocks
+-->
+
+### -freorder-blocks
+
+Reordena los bloques básicos en la función compilada para reducir el número de saltos tomados y mejorar la localidad del código.
+
+Habilitada en `-O1`, `-O2`, `-O3` y `-Os`.
+
+<!--
+@opindex freorder-blocks-algorithm
+@opindex fno-reorder-blocks-algorithm
+-->
+
+### -freorder-blocks-algorithm=algorithm
+
+Utiliza el algoritmo especificado para reordenar bloques básicos. El argumento *algorithm* puede ser `simple`, que no aumenta el tamaño del código (excepto a veces debido a efectos secundarios como la alineación), o `stc`, el algoritmo de «caché de trazas por software», que intenta colocar junto todo el código ejecutado frecuentemente, minimizando el número de saltos ejecutados mediante copias adicionales de código.
+
+El valor predeterminado es `simple` en `-O1` y `-Os`, y `stc` en `-O2` y `-O3`.
+
+<!--
+@opindex freorder-blocks-and-partition
+@opindex fno-reorder-blocks-and-partition
+-->
+
+### -freorder-blocks-and-partition
+
+Además de reordenar los bloques básicos de la función compilada para reducir el número de saltos tomados, divide los bloques básicos calientes y fríos en secciones separadas de los archivos ensamblador y `.o`, para mejorar el rendimiento de la paginación y la localidad de caché.
+
+Esta optimización se desactiva automáticamente en presencia de manejo de excepciones o tablas de desenrollado (en objetivos que utilizan setjump/longjump o un esquema específico del objetivo), para secciones linkonce, para funciones con un atributo de sección definido por el usuario y en cualquier arquitectura que no admita secciones con nombre. Cuando se utiliza `-fsplit-stack`, esta opción no se habilita de manera predeterminada (para evitar errores del enlazador), pero puede habilitarse explícitamente (si se utiliza un enlazador que funcione).
+
+Habilitada para x86 en `-O2`, `-O3` y `-Os`.
+
+<!--
+@opindex freorder-functions
+@opindex fno-reorder-functions
+-->
+
+### -freorder-functions
+
+Reordena las funciones en el archivo objeto para mejorar la localidad del código. A diferencia de `-fipa-reorder-for-locality`, esta opción da prioridad a agrupar todas las funciones de una categoría (calientes/normales/frías/nunca ejecutadas).
+
+Esto se implementa utilizando subsecciones especiales `.text.hot` para las funciones ejecutadas con mayor frecuencia y `.text.unlikely` para las funciones de ejecución improbable. La reordenación la realiza el enlazador, por lo que el formato del archivo objeto debe admitir secciones con nombre y el enlazador debe colocarlas de manera razonable.
+
+Esta opción no es efectiva a menos que se proporcione realimentación de perfiles (véase `-fprofile-arcs` para más detalles) o se anoten manualmente las funciones con los atributos `hot` o `cold` (véase «Atributos comunes»).
+
+Habilitada en `-O2`, `-O3` y `-Os`.
+
+<!--
+@opindex fstrict-aliasing
+@opindex fno-strict-aliasing
+-->
+
+### -fstrict-aliasing
+
+Permite al compilador aplicar las reglas de aliasing más estrictas que sean aplicables al lenguaje que se compila. Para C (y C++), esto activa optimizaciones basadas en el tipo de las expresiones. En particular, no se permite acceder a un objeto de un tipo mediante una expresión de un tipo diferente, a menos que los tipos sean *tipos compatibles*, difieran únicamente en el signo o los calificadores, o la expresión sea de un tipo carácter. También se permite acceder a objetos escalares mediante un tipo vectorial correspondiente.
+
+Por ejemplo, un `unsigned int` puede ser alias de un `int`, pero no de un `void*` ni de un `double`. Un tipo carácter puede ser alias de cualquier otro tipo.
+
+<!-- @anchor{Type-punning} -->
+
+Preste especial atención a código como este:
+
+~~~c
+union a_union {
+  int i;
+  double d;
+};
+
+int f() {
+  union a_union t;
+  t.d = 3.0;
+  return t.i;
+}
+~~~
+
+La práctica de leer de un miembro de una unión diferente del último miembro escrito (denominada «type-punning», reinterpretación de tipos) es habitual. Incluso con `-fstrict-aliasing`, el type-punning está permitido en C siempre que se acceda a la memoria mediante el tipo unión. En ISO C++, el type-punning mediante un tipo unión constituye comportamiento indefinido, pero GCC lo admite como extensión. Por tanto, el código anterior funciona como se espera. Véase «Implementación de estructuras, uniones, enumeraciones y campos de bits». Sin embargo, este código podría no hacerlo:
+
+~~~c
+int f() {
+  union a_union t;
+  int* ip;
+  t.d = 3.0;
+  ip = &t.i;
+  return *ip;
+}
+~~~
+
+De manera similar, acceder tomando la dirección, convirtiendo el puntero resultante y desreferenciando el resultado tiene comportamiento indefinido, incluso si la conversión utiliza un tipo unión, por ejemplo:
+
+~~~c
+int f() {
+  double d = 3.0;
+  return ((union a_union *) &d)->i;
+}
+~~~
+
+La opción `-fstrict-aliasing` está habilitada en `-O2`, `-O3` y `-Os`.
+
+<!--
+@opindex fipa-strict-aliasing
+@opindex fno-ipa-strict-aliasing
+-->
+
+### -fipa-strict-aliasing
+
+Controla si las reglas de `-fstrict-aliasing` se aplican a través de los límites entre funciones. Téngase en cuenta que, si varias funciones se expanden en línea en una sola, ya no se considera que los accesos a memoria atraviesen un límite entre funciones.
+
+La opción `-fipa-strict-aliasing` está habilitada de manera predeterminada y solo es efectiva en combinación con `-fstrict-aliasing`.
+
+<!--
+@opindex falign-functions
+@opindex fno-align-functions
+-->
+
+### -falign-functions / -falign-functions=n / -falign-functions=n:m / -falign-functions=n:m:n2 / -falign-functions=n:m:n2:m2
+
+Alinea el comienzo de las funciones a la siguiente potencia de dos mayor o igual que *n*, saltando hasta *m*-1 bytes. Esto garantiza que la CPU pueda obtener al menos los primeros *m* bytes de la función sin atravesar un límite de alineación de *n* bytes.
+
+Esta es una optimización de rendimiento del código y la alineación se ignora para funciones consideradas frías. Si se requiere alineación para todas las funciones, utilice `-fmin-function-alignment`.
+
+Si no se especifica *m*, su valor predeterminado es *n*.
+
+Ejemplos: `-falign-functions=32` alinea las funciones al siguiente límite de 32 bytes; `-falign-functions=24` alinea al siguiente límite de 32 bytes únicamente si puede hacerse saltando 23 bytes o menos; `-falign-functions=32:7` alinea al siguiente límite de 32 bytes únicamente si puede hacerse saltando 6 bytes o menos.
+
+El segundo par de valores *n2*:*m2* permite especificar una alineación secundaria: `-falign-functions=64:7:32:3` alinea al siguiente límite de 64 bytes si puede hacerse saltando 6 bytes o menos; en caso contrario, alinea al siguiente límite de 32 bytes si puede hacerse saltando 2 bytes o menos.
+
+Si no se especifica *m2*, su valor predeterminado es *n2*.
+
+Algunos ensambladores solo admiten este indicador cuando *n* es una potencia de dos; en ese caso se redondea hacia arriba.
+
+`-fno-align-functions` y `-falign-functions=1` son equivalentes y significan que no se alinean las funciones.
+
+Si no se especifica *n* o es cero, se utiliza un valor predeterminado dependiente de la máquina. El valor máximo permitido de la opción *n* es 65536.
+
+Habilitada en `-O2` y `-O3`.
+
+<!--
+@opindex flimit-function-alignment
+@opindex fno-limit-function-alignment
+-->
+
+### -flimit-function-alignment
+
+Si se habilita esta opción, el compilador intenta evitar una alineación excesiva innecesaria de funciones. Intenta indicar al ensamblador que alinee según la cantidad especificada por `-falign-functions`, pero sin saltar más bytes que el tamaño de la función.
+
+<!--
+@opindex falign-labels
+@opindex fno-align-labels
+-->
+
+### -falign-labels / -falign-labels=n / -falign-labels=n:m / -falign-labels=n:m:n2 / -falign-labels=n:m:n2:m2
+
+Alinea todos los destinos de salto a un límite que sea potencia de dos.
+
+Los parámetros de esta opción son análogos a los de `-falign-functions`. `-fno-align-labels` y `-falign-labels=1` son equivalentes y significan que no se alinean las etiquetas.
+
+Si `-falign-loops` o `-falign-jumps` son aplicables y mayores que este valor, se utilizan sus valores en su lugar.
+
+Si no se especifica *n* o es cero, se utiliza un valor predeterminado dependiente de la máquina, que muy probablemente sea `1`, lo que significa que no hay alineación. El valor máximo permitido de la opción *n* es 65536.
+
+Habilitada en `-O2` y `-O3`.
+
+<!--
+@opindex falign-loops
+@opindex fno-align-loops
+-->
+
+### -falign-loops / -falign-loops=n / -falign-loops=n:m / -falign-loops=n:m:n2 / -falign-loops=n:m:n2:m2
+
+Alinea los bucles a un límite que sea potencia de dos. Si los bucles se ejecutan muchas veces, esto compensa cualquier ejecución de las instrucciones ficticias de relleno.
+
+Esta es una optimización de rendimiento del código y la alineación se ignora para bucles considerados fríos.
+
+Si `-falign-labels` es mayor que este valor, se utiliza su valor en su lugar.
+
+Los parámetros de esta opción son análogos a los de `-falign-functions`. `-fno-align-loops` y `-falign-loops=1` son equivalentes y significan que no se alinean los bucles. El valor máximo permitido de la opción *n* es 65536.
+
+Si no se especifica *n* o es cero, se utiliza un valor predeterminado dependiente de la máquina.
+
+Habilitada en `-O2` y `-O3`.
+
+<!--
+@opindex falign-jumps
+@opindex fno-align-jumps
+-->
+
+### -falign-jumps / -falign-jumps=n / -falign-jumps=n:m / -falign-jumps=n:m:n2 / -falign-jumps=n:m:n2:m2
+
+Alinea los destinos de salto a un límite que sea potencia de dos, para los destinos que solo pueden alcanzarse mediante un salto. En este caso no es necesario ejecutar operaciones ficticias.
+
+Esta es una optimización de rendimiento del código y la alineación se ignora para saltos considerados fríos.
+
+Si `-falign-labels` es mayor que este valor, se utiliza su valor en su lugar.
+
+Los parámetros de esta opción son análogos a los de `-falign-functions`. `-fno-align-jumps` y `-falign-jumps=1` son equivalentes y significan que no se alinean los bucles.
+
+Si no se especifica *n* o es cero, se utiliza un valor predeterminado dependiente de la máquina. El valor máximo permitido de la opción *n* es 65536.
+
+Habilitada en `-O2` y `-O3`.
+
+<!--
+@opindex fmin-function-alignment=@var{n}
+-->
+
+### -fmin-function-alignment
+
+Especifica la alineación mínima de las funciones a la siguiente potencia de dos mayor o igual que *n*. A diferencia de `-falign-functions`, esta alineación también se aplica a todas las funciones (incluso las consideradas frías). La alineación tampoco se ve afectada por `-flimit-function-alignment`.
+
+<!--
+@opindex fno-allocation-dce
+@opindex fallocation-dce
+-->
+
+### -fno-allocation-dce
+
+No elimina asignaciones de C++ no utilizadas (mediante operator `new` y operator `delete`) durante la eliminación de código muerto.
+
+Véase también `-fmalloc-dce`.
+
+<!--
+@opindex fallow-store-data-races
+@opindex fno-allow-store-data-races
+-->
+
+### -fallow-store-data-races
+
+Permite al compilador realizar optimizaciones que pueden introducir nuevas carreras de datos en escrituras, sin demostrar que la variable no pueda ser accedida concurrentemente por otros hilos. No afecta a la optimización de datos locales. Es seguro utilizar esta opción si se sabe que los datos globales no serán accedidos por múltiples hilos.
+
+Ejemplos de optimizaciones habilitadas por `-fallow-store-data-races` incluyen la elevación de código o las conversiones de condicionales que pueden hacer que un valor que ya estaba en memoria se vuelva a escribir con ese mismo valor. Tal reescritura es segura en un contexto de un solo hilo, pero puede ser insegura en un contexto multihilo. Téngase en cuenta que en algunos procesadores pueden requerirse conversiones de condicionales para habilitar la vectorización.
+
+Habilitada en `-Ofast`.
+
+<!--
+@opindex funit-at-a-time
+@opindex fno-unit-at-a-time
+-->
+
+### -funit-at-a-time
+
+Esta opción se conserva por razones de compatibilidad. `-funit-at-a-time` no tiene efecto, mientras que `-fno-unit-at-a-time` implica `-fno-toplevel-reorder` y `-fno-section-anchors`.
+
+Habilitada de manera predeterminada.
+
+<!--
+@opindex fno-toplevel-reorder
+@opindex ftoplevel-reorder
+-->
+
 ---
 
-**Nota editorial:** se conservan las listas de opciones originales y las marcas de índice. Los cuatro fragmentos adjuntos 0052–0055 coinciden por SHA de blob con la rama de exportación. Se conserva la redacción del original sobre la región one de IRA, la lista de optimizaciones y las referencias cruzadas; pendientes de cotejo editorial. Los cuatro adjuntos 0056–0059 se han cotejado mediante git hash-object con la rama de exportación. Se mantienen los ejemplos Fortran y C, las listas de indicadores de parcheo en vivo y las alternativas de inicialización. Se conserva la redacción del original sobre interposición de variables, C++26 y el rango con sesgo 160..400, pendiente de cotejo editorial. La sección continúa en 0060 dentro de la entrada -ftrivial-auto-var-init; no se ha realizado el cotejo completo con el HTML oficial ni la revisión humana. No se han ejecutado ensayos.
+**Nota editorial:** se conservan las listas de opciones originales y las marcas de índice. Los cuatro fragmentos adjuntos 0052–0055 coinciden por SHA de blob con la rama de exportación. Se conserva la redacción del original sobre la región one de IRA, la lista de optimizaciones y las referencias cruzadas; pendientes de cotejo editorial. Los cuatro adjuntos 0056–0059 se han cotejado mediante git hash-object con la rama de exportación. Se mantienen los ejemplos Fortran y C, las listas de indicadores de parcheo en vivo y las alternativas de inicialización. Se conserva la redacción del original sobre interposición de variables, C++26 y el rango con sesgo 160..400, pendiente de cotejo editorial. Se completa la entrada -ftrivial-auto-var-init con el comienzo de 0060. Se conservan las grafías originales «printf of fprintf», snprint, setjump/longjump y la referencia a bucles en -falign-jumps; requieren cotejo editorial. La sección continúa en 0062; no se ha realizado el cotejo completo con el HTML oficial ni la revisión humana. No se han ejecutado ensayos.
 
-**Punto de continuación:** bloque `0060-03-12-invoke.texi`, líneas 15284–15488; continuación de `-ftrivial-auto-var-init`, seguida de `-fvect-cost-model`.
+**Punto de continuación:** bloque `0062-03-12-invoke.texi`, líneas 15739–15946; entrada `-fno-toplevel-reorder`.
 
 [Anterior: 3.11](03-11-depuracion.md) · [Índice](README.md)
