@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0089–0090; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 19714–20331](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L19714-L20331) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción parcial, bloques 0089–0092; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 19714–20840](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L19714-L20840) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 Esta sección describe opciones de línea de órdenes que interesan principalmente a desarrolladores de GCC, incluidas las destinadas a apoyar las pruebas del compilador y la investigación de defectos y problemas de rendimiento en tiempo de compilación. Incluye opciones que producen volcados de depuración en diversos puntos de la compilación, imprimen estadísticas como el uso de memoria y tiempo de ejecución, e imprimen información sobre la configuración de GCC, como dónde busca bibliotecas. Rara vez necesitará utilizar estas opciones para tareas ordinarias de compilación y enlace.
@@ -734,10 +734,460 @@ Habilita el volcado de estadísticas diversas sobre la pasada (no todas las opci
 
 Habilita la visualización de los límites de los bloques básicos (deshabilitada en volcados sin procesar).
 
+#### graph
+
+Para cada uno de los demás archivos de volcado indicados (`-fdump-rtl-pass`), vuelca una representación del grafo de flujo de control adecuada para visualizarla con GraphViz en `file.passid.pass.dot`. Cada función del archivo se formatea como un subgrafo, de modo que GraphViz puede representarlas todas en un único gráfico.
+
+RTL siempre se vuelca en forma condensada.
+
+#### vops
+
+Habilita la visualización de operandos virtuales de cada sentencia.
+
+#### lineno
+
+Habilita la visualización de números de línea de las sentencias.
+
+#### uid
+
+Habilita la visualización del ID único (`DECL_UID`) de cada variable.
+
+#### verbose
+
+Habilita la visualización del volcado de árbol de cada sentencia.
+
+#### eh
+
+Habilita la visualización del número de región EH que contiene cada sentencia.
+
+#### scev
+
+Habilita la visualización de detalles del análisis de evolución escalar.
+
+#### optimized
+
+Habilita la visualización de información de optimización (solo disponible en determinadas pasadas).
+
+#### missed
+
+Habilita la visualización de información sobre optimizaciones no realizadas (solo disponible en determinadas pasadas).
+
+#### note
+
+Habilita otra información detallada de optimización (solo disponible en determinadas pasadas).
+
+#### folding
+
+Habilita el volcado de información sobre patrones de coincidencia y simplificación (match.pd) cuando se aplican.
+
+#### all
+
+Activa todas las opciones salvo `raw`, `slim`, `verbose` y `lineno`.
+
+#### optall
+
+Activa todas las opciones de optimización, es decir, `optimized`, `missed` y `note`.
+
+Para determinar qué volcados de árboles están disponibles o encontrar el volcado de una pasada de interés, siga los pasos siguientes.
+
+<!--
+@end table
+@enumerate
+-->
+
+**1.** Invoque GCC con `-fdump-passes` y busque en la salida de `stderr` un código correspondiente a la pasada que le interesa. Por ejemplo, los códigos `tree-evrp`, `tree-vrp1` y `tree-vrp2` corresponden a las tres pasadas de propagación de rangos de valores. El número final distingue distintas invocaciones de una misma pasada.
+
+**2.** Para habilitar la creación del archivo de volcado, añada el código de pasada al prefijo de opción `-fdump-` e invoque GCC con él. Por ejemplo, para habilitar el volcado de la pasada temprana de propagación de rangos de valores, invoque GCC con `-fdump-tree-evrp`. Opcionalmente puede especificar el nombre del archivo de volcado. Si no lo especifica, GCC lo crea como se describe a continuación.
+
+**3.** Busque el volcado de pasada en un archivo cuyo nombre se compone de tres elementos separados por un punto: el nombre del archivo fuente que GCC fue invocado para compilar, un sufijo numérico que indica el número de pasada seguido de la letra `t` para pasadas de árbol (y la letra `r` para pasadas RTL) y, finalmente, el código de pasada. Por ejemplo, el volcado de la pasada temprana VRP podría encontrarse en un archivo llamado `myfile.c.038t.evrp` en el directorio de trabajo actual. Obsérvese que los códigos numéricos no son estables y pueden cambiar de una versión de GCC a otra.
+
+<!--
+@end enumerate
+@opindex fopt-info
+@opindex fno-opt-info
+-->
+
+### -fopt-info / -fopt-info-options / -fopt-info-options=filename
+
+Controla los volcados de optimización de diversas pasadas de optimización. Si se utiliza la forma `-options`, *options* es una lista de palabras clave de opciones separadas por `-` para seleccionar los detalles del volcado y las optimizaciones.
+
+Las *options* pueden dividirse en tres grupos:
+
+<!--
+@enumerate
+-->
+
+**1.** opciones que describen qué clases de mensajes deben emitirse,
+
+**2.** opciones que describen el grado de detalle del volcado, y
+
+**3.** opciones que describen qué optimizaciones deben incluirse.
+
+Las opciones de cada grupo pueden mezclarse libremente, pues no se solapan. Sin embargo, en caso de conflicto, las opciones posteriores anulan las anteriores en la línea de órdenes.
+
+Las opciones siguientes controlan qué clases de mensajes deben emitirse:
+
+<!--
+@end enumerate
+@table @samp
+-->
+
+#### optimized
+
+Imprime información cuando se aplica satisfactoriamente una optimización. Cada pasada decide qué información es relevante. Por ejemplo, las pasadas de vectorización imprimen la ubicación en el fuente de los bucles vectorizados satisfactoriamente.
+
+#### missed
+
+Imprime información sobre optimizaciones no realizadas. Las pasadas individuales controlan qué información incluir en la salida.
+
+#### note
+
+Imprime información detallada sobre optimizaciones, como determinadas transformaciones, mensajes más detallados sobre decisiones, etc.
+
+#### all
+
+Imprime información detallada de optimización. Incluye `optimized`, `missed` y `note`.
+
+La siguiente opción controla el grado de detalle del volcado:
+
+<!--
+@end table
+@table @samp
+-->
+
+#### internals
+
+De manera predeterminada solo se emiten mensajes de «alto nivel». Esta opción habilita mensajes adicionales más detallados, que probablemente solo interesen a desarrolladores de GCC.
+
+Pueden utilizarse una o más de las siguientes palabras clave para describir un grupo de optimizaciones:
+
+<!--
+@end table
+@table @samp
+-->
+
+#### ipa
+
+Habilita volcados de todas las optimizaciones interprocedimentales.
+
+#### loop
+
+Habilita volcados de todas las optimizaciones de bucles.
+
+#### inline
+
+Habilita volcados de todas las optimizaciones de expansión en línea.
+
+#### omp
+
+Habilita volcados de todas las optimizaciones OMP (descarga de trabajo y multiprocesamiento).
+
+#### vec
+
+Habilita volcados de todas las optimizaciones de vectorización.
+
+#### optall
+
+Habilita volcados de todas las optimizaciones. Es un superconjunto de los grupos de optimización enumerados anteriormente.
+
+Si se omite *options*, su valor predeterminado es `optimized-optall`, que significa volcar mensajes sobre optimizaciones satisfactorias de todas las pasadas, omitiendo los mensajes tratados como «internos».
+
+Si se proporciona *filename*, los volcados de todas las optimizaciones aplicables se concatenan en *filename*. De lo contrario, el volcado se emite en `stderr`. Aunque se aceptan múltiples opciones `-fopt-info`, solo una puede incluir un *filename*. Si se proporcionan otros nombres de archivo, se ignoran todas esas opciones salvo la primera.
+
+Obsérvese que el archivo de salida *filename* se sobrescribe en caso de múltiples unidades de traducción. Si se desea una salida combinada de múltiples unidades de traducción, debe utilizarse `stderr`.
+
+En el siguiente ejemplo, la información de optimización se emite en `stderr`:
+
+~~~bash
+gcc -O3 -fopt-info
+~~~
+
+Este ejemplo:
+
+~~~bash
+gcc -O3 -fopt-info-missed=missed.all
+~~~
+
+emite el informe de optimizaciones no realizadas de todas las pasadas en `missed.all`, y este otro:
+
+~~~bash
+gcc -O2 -ftree-vectorize -fopt-info-vec-missed
+~~~
+
+imprime información sobre oportunidades de optimización no aprovechadas por las pasadas de vectorización en `stderr`.
+Obsérvese que `-fopt-info-vec-missed` equivale a `-fopt-info-missed-vec`. El orden de los nombres de grupos de optimización y tipos de mensajes enumerados después de `-fopt-info` no importa.
+
+Como otro ejemplo,
+
+~~~bash
+gcc -O3 -fopt-info-inline-optimized-missed=inline.txt
+~~~
+
+emite información sobre optimizaciones no realizadas, así como ubicaciones optimizadas de todas las pasadas de expansión en línea, en `inline.txt`.
+
+Por último, considere:
+
+~~~bash
+gcc -fopt-info-vec-missed=vec.miss -fopt-info-loop-optimized=loop.opt
+~~~
+
+Aquí los dos nombres de archivo de salida `vec.miss` y `loop.opt` están en conflicto, dado que solo se permite un archivo de salida. En este caso, solo tiene efecto la primera opción y las posteriores se ignoran. Por tanto, solo se produce `vec.miss`, que contiene los volcados del vectorizador sobre oportunidades no aprovechadas.
+
+<!--
+@end table
+@opindex fsave-optimization-record
+@opindex fno-save-optimization-record
+-->
+
+### -fsave-optimization-record
+
+Escribe un archivo `SRCFILE.opt-record.json.gz` que detalla qué optimizaciones se realizaron, para aquellas que admiten `-fopt-info`.
+
+Esta opción es experimental y el formato de los datos del archivo JSON comprimido está sujeto a cambios.
+
+Equivale aproximadamente a una versión legible por máquinas de `-fopt-info-all`, como una colección de mensajes con archivo fuente, número de línea y número de columna, con los siguientes datos adicionales para cada mensaje:
+
+<!--
+@itemize @bullet
+-->
+
+**1.** el recuento de ejecuciones del código que se optimiza, junto con metadatos sobre si procede de datos reales de perfil o de una mera estimación, lo que permite a los consumidores priorizar mensajes según la frecuencia de ejecución del código;
+
+**2.** el nombre de la función del código que se optimiza, cuando corresponda;
+
+**3.** la «cadena de expansión en línea» del código que se optimiza, de modo que, cuando una función se expande en línea en varios lugares distintos (que a su vez podrían estar expandidos en línea), el lector pueda distinguir las copias;
+
+**4.** objetos que identifican las partes del mensaje que hacen referencia a expresiones, sentencias o nodos de la tabla de símbolos, a cuál de estas categorías pertenecen y, cuando está disponible, su ubicación en el código fuente;
+
+**5.** la pasada de GCC que emitió el mensaje, y
+
+**6.** la ubicación en el propio código de GCC desde la que se emitió el mensaje.
+
+Además, algunos mensajes se anidan lógicamente dentro de otros mensajes, reflejando detalles de implementación de las pasadas de optimización.
+
+<!--
+@end itemize
+@opindex fsched-verbose
+-->
+
+### -fsched-verbose=n
+
+En objetivos que utilizan planificación de instrucciones, esta opción controla la cantidad de información de depuración que el planificador imprime en los archivos de volcado.
+
+Para *n* mayor que cero, `-fsched-verbose` emite la misma información que `-fdump-rtl-sched1` y `-fdump-rtl-sched2`. Para *n* mayor que uno, también emite probabilidades de bloques básicos, información detallada de la lista de instrucciones listas e información de unidades/instrucciones. Para *n* mayor que dos, incluye RTL en el punto de interrupción, información de flujo de control y regiones. Para *n* superior a cuatro, `-fsched-verbose` también incluye información de dependencias.
+
+<!--
+@opindex fdisable-
+@opindex fenable-
+-->
+
+### -fenable-kind-pass / -fdisable-kind-pass=range-list
+
+Este es un conjunto de opciones utilizadas para deshabilitar/habilitar explícitamente pasadas de optimización. Estas opciones están destinadas a la depuración de GCC. Los usuarios del compilador deberían utilizar las opciones normales de habilitación/deshabilitación de pasadas.
+
+<!--
+@table @gcctabopt
+-->
+
+### -fdisable-ipa-pass
+
+Deshabilita la pasada IPA *pass*. *pass* es el nombre de la pasada. Si la misma pasada se invoca estáticamente varias veces en el compilador, debe añadirse al nombre de pasada un número secuencial que comienza en 1.
+
+### -fdisable-rtl-pass / -fdisable-rtl-pass=range-list
+
+Deshabilita la pasada RTL *pass*. *pass* es el nombre de la pasada. Si la misma pasada se invoca estáticamente varias veces en el compilador, debe añadirse al nombre un número secuencial que comienza en 1. *range-list* es una lista de rangos de funciones o nombres de ensamblador separados por comas. Cada rango es un par de números separados por dos puntos. El rango incluye ambos extremos. Si el rango es trivial, el par puede simplificarse como un único número. Si el *uid* del nodo del grafo de llamadas de una función está dentro de uno de los rangos especificados, se deshabilita *pass* para dicha función. El *uid* se muestra en la cabecera de función de un archivo de volcado, y los nombres de pasadas pueden volcarse mediante `-fdump-passes`.
+
+### -fdisable-tree-pass / -fdisable-tree-pass=range-list
+
+Deshabilita la pasada de árbol *pass*. Véase `-fdisable-rtl` para la descripción de los argumentos de la opción.
+
+### -fenable-ipa-pass
+
+Habilita la pasada IPA *pass*. *pass* es el nombre de la pasada. Si la misma pasada se invoca estáticamente varias veces en el compilador, debe añadirse al nombre un número secuencial que comienza en 1.
+
+### -fenable-rtl-pass / -fenable-rtl-pass=range-list
+
+Habilita la pasada RTL *pass*. Véase `-fdisable-rtl` para la descripción de los argumentos y ejemplos.
+
+### -fenable-tree-pass / -fenable-tree-pass=range-list
+
+Habilita la pasada de árbol *pass*. Véase `-fdisable-rtl` para la descripción de los argumentos de la opción.
+
+A continuación se muestran ejemplos de uso de estas opciones:
+
+~~~text
+
+# disable ccp1 for all functions
+   -fdisable-tree-ccp1
+# disable complete unroll for function whose cgraph node uid is 1
+   -fenable-tree-cunroll=1
+# disable gcse2 for functions at the following ranges [1,1],
+# [300,400], and [400,1000]
+# disable gcse2 for functions foo and foo2
+   -fdisable-rtl-gcse2=foo,foo2
+# disable early inlining
+   -fdisable-tree-einline
+# disable ipa inlining
+   -fdisable-ipa-inline
+# enable tree full unroll
+   -fenable-tree-unroll
+
+~~~
+
+<!--
+@end table
+@opindex fchecking
+@opindex fno-checking
+-->
+
+### -fchecking / -fchecking=n
+
+Habilita las comprobaciones internas de coherencia. El valor predeterminado depende de la configuración del compilador. `-fchecking=2` habilita comprobaciones internas de coherencia adicionales que podrían afectar a la generación de código.
+
+<!--
+@opindex frandom-seed
+@opindex fno-random-seed
+-->
+
+### -frandom-seed=string
+
+Esta opción proporciona una semilla que GCC utiliza en lugar de números aleatorios al generar ciertos nombres de símbolos que deben ser distintos en cada archivo compilado. También se utiliza para colocar marcas únicas en archivos de datos de cobertura y los archivos objeto que los producen. Puede utilizar `-frandom-seed` para producir archivos objeto reproduciblemente idénticos.
+
+*string* puede ser un número (decimal, octal o hexadecimal) o una cadena arbitraria (en cuyo caso se convierte en un número calculando CRC32).
+
+*string* debe ser distinta para cada archivo que compile.
+
+<!--
+@opindex save-temps
+-->
+
+### -save-temps / --save-temps
+
+Conserva permanentemente los archivos intermedios «temporales» habituales; les asigna nombres como archivos de salida auxiliares, según lo descrito en `-dumpbase` y `-dumpdir`.
+
+Cuando se utiliza en combinación con la opción de línea de órdenes `-x`, `-save-temps` evita sobrescribir un archivo fuente de entrada que tenga la misma extensión que un archivo intermedio. El archivo intermedio correspondiente puede obtenerse renombrando el archivo fuente antes de utilizar `-save-temps`.
+
+<!--
+@opindex save-temps=cwd
+-->
+
+### -save-temps=cwd
+
+Equivale a `-save-temps -dumpdir ./`.
+
+<!--
+@opindex save-temps=obj
+-->
+
+### -save-temps=obj
+
+Equivale a `-save-temps -dumpdir outdir/`, donde `outdir/` es el directorio del archivo de salida especificado después de la opción `-o`, incluidos los separadores de directorio. Si no se utiliza `-o`, el indicador `-save-temps=obj` se comporta como `-save-temps=cwd`.
+
+<!--
+@opindex specs
+-->
+
+### -specs=file / --specs=file / --specs file
+
+Procesa *file* después de que el compilador lea el archivo estándar `specs`, con el fin de anular los valores predeterminados que utiliza el programa controlador `gcc` al determinar qué indicadores transmitir a `cc1`, `cc1plus`, `as`, `ld`, etc. Puede especificarse más de una opción `-specs=file` en la línea de órdenes, y se procesan en orden, de izquierda a derecha. Véase «Archivos Spec: especificación de subprocesos y los indicadores que se les transmiten», en GNU Compiler Collection (GCC) Internals, para información sobre el formato de *file*.
+
+<!--
+@opindex time
+-->
+
+### -time[=file]
+
+Informa del tiempo de CPU empleado por cada subproceso en la secuencia de compilación. Para archivos fuente C, se trata del compilador propiamente dicho y el ensamblador (más el enlazador si se realiza el enlace).
+
+Sin especificar un archivo de salida, la salida tiene este aspecto:
+
+~~~text
+# cc1 0.12 0.01
+# as 0.00 0.01
+~~~
+
+El primer número de cada línea es el «tiempo de usuario», es decir, el tiempo empleado en ejecutar el propio programa. El segundo número es el «tiempo de sistema», el tiempo empleado en ejecutar rutinas del sistema operativo en nombre del programa. Ambos números se expresan en segundos.
+
+Al especificar un archivo de salida, la salida se añade al archivo indicado y tiene este aspecto:
+
+~~~text
+0.12 0.01 cc1 options
+0.00 0.01 as options
+~~~
+
+El «tiempo de usuario» y el «tiempo de sistema» se desplazan antes del nombre del programa, y se muestran las opciones transmitidas al programa para que posteriormente pueda saberse qué archivo se estaba compilando y con qué opciones.
+
+<!--
+@opindex fdump-final-insns
+-->
+
+### -fdump-final-insns[=file]
+
+Vuelca la representación interna final (RTL) a *file*. Si se omite el argumento opcional (o si *file* es `.`), el nombre del archivo de volcado se determina añadiendo `.gkd` al nombre base de volcado; véase `-dumpbase`.
+
+<!--
+@opindex fcompare-debug
+@opindex fno-compare-debug
+-->
+
+### -fcompare-debug[=opts]
+
+Si no se produce ningún error durante la compilación, ejecuta el compilador una segunda vez añadiendo *opts* y `-fcompare-debug-second` a los argumentos transmitidos a la segunda compilación. Vuelca la representación interna final en ambas compilaciones e imprime un error si difieren.
+
+Si se omite el signo igual, se utiliza la opción predeterminada `-gtoggle`.
+
+La variable de entorno `GCC_COMPARE_DEBUG`, si está definida, no está vacía y no es cero, habilita implícitamente `-fcompare-debug`. Si `GCC_COMPARE_DEBUG` está definida como una cadena que comienza por un guion, se utiliza como *opts*; de lo contrario, se utiliza la opción predeterminada `-gtoggle`.
+
+`-fcompare-debug=`, con signo igual pero sin *opts*, equivale a `-fno-compare-debug`, que deshabilita el volcado de la representación final y la segunda compilación, impidiendo incluso que `GCC_COMPARE_DEBUG` surta efecto.
+
+Para verificar una cobertura completa durante las pruebas con `-fcompare-debug`, establezca `GCC_COMPARE_DEBUG`, por ejemplo, en `-fcompare-debug-not-overridden`, que GCC rechaza como opción inválida en cualquier compilación propiamente dicha (en lugar de preprocesamiento, ensamblado o enlace). Para obtener únicamente una advertencia, basta establecer `GCC_COMPARE_DEBUG` en `-w%n-fcompare-debug not overridden`.
+
+<!--
+@opindex fcompare-debug-second
+-->
+
+### -fcompare-debug-second
+
+Esta opción se transmite implícitamente al compilador para la segunda compilación solicitada por `-fcompare-debug`, junto con opciones para silenciar advertencias, omitiendo otras opciones que provocarían que el compilador produjera salida a archivos o a la salida estándar como efecto secundario. Los archivos de volcado y los archivos temporales conservados se renombran para que contengan la extensión adicional `.gk` durante la segunda compilación y evitar así sobrescribir los generados por la primera.
+
+Cuando esta opción se transmite al controlador del compilador, hace que se omita la *primera* compilación, por lo que apenas resulta útil para otra cosa que depurar el compilador propiamente dicho.
+
+<!--
+@opindex gtoggle
+-->
+
+### -gtoggle
+
+Desactiva la generación de información de depuración si se genera al omitir esta opción, o la activa en el nivel 2 en caso contrario. La posición de este argumento en la línea de órdenes no importa; surte efecto después de procesarse todas las demás opciones, y lo hace una sola vez, independientemente de cuántas veces se proporcione. Está destinada principalmente a utilizarse con `-fcompare-debug`.
+
+<!--
+@opindex fvar-tracking-assignments-toggle
+@opindex fno-var-tracking-assignments-toggle
+-->
+
+### -fvar-tracking-assignments-toggle
+
+Conmuta `-fvar-tracking-assignments` del mismo modo que `-gtoggle` conmuta `-g`.
+
+<!--
+@opindex Q
+-->
+
+### -Q
+
+Cuando se utiliza en la línea de órdenes antes de `--help=`, `-Q` actúa como modificador de la salida de ayuda. Véase «Opciones generales» para los detalles de `--help=`.
+
+En caso contrario, esta opción hace que el compilador imprima el nombre de cada función a medida que se compila, y algunas estadísticas sobre cada pasada al finalizar.
+
+<!--
+@opindex ftime-report
+@opindex fno-time-report
+-->
+
 ---
 
-**Nota editorial:** se conservan las marcas de índice, las listas de campos y las variantes de opción. Se mantiene la repetición de fdump-rtl-btl2 en el índice, los nombres dce1/dce2 descritos como eliminación de escrituras muertas, la referencia a -fdump-tree-all en la entrada de volcados de lenguaje, y la redacción sobre la función clonada en el registro de eliminación, conforme al original. Pendientes revisión humana y cotejo HTML. No se han ejecutado ensayos.
+**Nota editorial:** se conservan las marcas de índice, las listas de campos y las variantes de opción. Se mantiene la repetición de fdump-rtl-btl2 en el índice, los nombres dce1/dce2 descritos como eliminación de escrituras muertas, la referencia a -fdump-tree-all en la entrada de volcados de lenguaje, y la redacción sobre la función clonada en el registro de eliminación, conforme al original. Los cuatro adjuntos coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. Se conservan los ocho ejemplos, incluida la aparente contradicción entre el comentario «disable complete unroll» y -fenable-tree-cunroll=1 y el comentario de rangos sin orden correspondiente. Se mantienen los dos marcadores de índice de -ftime-report al final de 0092; su entrada comienza en 0093. Pendientes revisión humana y cotejo HTML. No se han ejecutado ensayos.
 
-**Punto de continuación:** bloque `0091-03-19-invoke.texi`, líneas 20332–20610, continuación de `-fdump-tree`.
+**Punto de continuación:** bloque `0093-03-19-invoke.texi`, líneas 20841–21084, entrada `-ftime-report`.
 
 [Anterior: 3.18](03-18-generacion-codigo.md) · [Índice](README.md)
