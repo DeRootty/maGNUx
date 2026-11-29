@@ -457,6 +457,6 @@ Normalmente, al producir salida DWARF, GCC evita generar símbolos de depuració
 
 **Nota editorial:** los archivos 0049–0051 coinciden por SHA de blob con la rama de exportación. Se mantienen los marcadores de índice, las variantes de opción y la sintaxis de especificación. Se conserva el paréntesis sobrante de la entrada -gdwarf y el valor predeterminado -femit-struct-debug-detailed=all tal como aparecen en el original; requieren cotejo editorial. La sección está completa según la cola, pero no se ha cotejado íntegramente con el HTML oficial ni realizado la revisión humana. No se han ejecutado ejemplos ni ensayos.
 
-**Punto de continuación:** bloque `0052-03-12-invoke.texi`, líneas 13307–13598; nodo `Optimize Options` (3.12).
+**Continuación:** [3.12 — Opciones que controlan la optimización](03-12-optimizacion.md), iniciada con el bloque 0052.
 
-[Anterior: 3.10](03-10-analisis-estatico.md) · [Índice](README.md) · 3.12 pendiente.
+[Anterior: 3.10](03-10-analisis-estatico.md) · [Índice](README.md) · [Siguiente: 3.12](03-12-optimizacion.md).
