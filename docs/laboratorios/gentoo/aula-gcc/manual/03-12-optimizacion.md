@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0052–0055; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 13307–14326](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L13307-L14326) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción parcial, bloques 0052–0057; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 13307–14796](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L13307-L14796) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!--
@@ -1028,10 +1028,501 @@ Habilitada en los niveles `-O2`, `-O3` y `-Os`.
 @opindex fsched-interblock
 -->
 
+### -fno-sched-interblock
+
+Deshabilita la planificación de instrucciones entre bloques básicos, que normalmente está habilitada cuando se planifica antes de la asignación de registros, es decir, con `-fschedule-insns` o en `-O2` o superior.
+
+<!--
+@opindex fno-sched-spec
+@opindex fsched-spec
+-->
+
+### -fno-sched-spec
+
+Deshabilita el desplazamiento especulativo de instrucciones que no son de carga, que normalmente está habilitado al planificar antes de la asignación de registros, es decir, con `-fschedule-insns` o en `-O2` o superior.
+
+<!--
+@opindex fsched-pressure
+@opindex fno-sched-pressure
+-->
+
+### -fsched-pressure
+
+Habilita la planificación de instrucciones sensible a la presión de registros antes de la asignación de registros. Esto solo tiene sentido cuando está habilitada la planificación anterior a la asignación de registros, es decir, con `-fschedule-insns` o en `-O2` o superior. El uso de esta opción puede mejorar el código generado y disminuir su tamaño al impedir que la presión de registros supere el número de registros físicos disponibles y se produzcan los consiguientes derrames durante la asignación de registros.
+
+<!--
+@opindex fsched-spec-load
+@opindex fno-sched-spec-load
+-->
+
+### -fsched-spec-load
+
+Permite el desplazamiento especulativo de algunas instrucciones de carga. Esto solo tiene sentido al planificar antes de la asignación de registros, es decir, con `-fschedule-insns` o en `-O2` o superior.
+
+<!--
+@opindex fsched-spec-load-dangerous
+@opindex fno-sched-spec-load-dangerous
+-->
+
+### -fsched-spec-load-dangerous
+
+Permite el desplazamiento especulativo de un mayor número de instrucciones de carga. Esto solo tiene sentido al planificar antes de la asignación de registros, es decir, con `-fschedule-insns` o en `-O2` o superior.
+
+<!--
+@opindex fsched-stalled-insns
+@opindex fno-sched-stalled-insns
+-->
+
+### -fsched-stalled-insns / -fsched-stalled-insns=n
+
+Define cuántas instrucciones (si las hay) pueden trasladarse prematuramente de la cola de instrucciones detenidas a la lista de instrucciones listas durante la segunda pasada de planificación. `-fno-sched-stalled-insns` significa que ninguna instrucción se traslada prematuramente; `-fsched-stalled-insns=0` significa que no hay límite para el número de instrucciones encoladas que pueden trasladarse prematuramente. `-fsched-stalled-insns` sin un valor equivale a `-fsched-stalled-insns=1`.
+
+<!--
+@opindex fsched-stalled-insns-dep
+@opindex fno-sched-stalled-insns-dep
+-->
+
+### -fsched-stalled-insns-dep / -fsched-stalled-insns-dep=n
+
+Define cuántos grupos de instrucciones (ciclos) se examinan en busca de una dependencia respecto de una instrucción detenida que sea candidata a retirarse prematuramente de la cola de instrucciones detenidas. Esto solo tiene efecto durante la segunda pasada de planificación y únicamente si se utiliza `-fsched-stalled-insns`. `-fno-sched-stalled-insns-dep` equivale a `-fsched-stalled-insns-dep=0`. `-fsched-stalled-insns-dep` sin un valor equivale a `-fsched-stalled-insns-dep=1`.
+
+<!--
+@opindex fsched2-use-superblocks
+@opindex fno-sched2-use-superblocks
+-->
+
+### -fsched2-use-superblocks
+
+Al planificar después de la asignación de registros, utiliza la planificación por superbloques. Esto permite el desplazamiento a través de los límites de los bloques básicos, lo que da lugar a planificaciones más rápidas. Esta opción es experimental, pues no todas las descripciones de máquinas utilizadas por GCC modelan la CPU con suficiente fidelidad para evitar resultados poco fiables del algoritmo.
+
+Esto solo tiene sentido al planificar después de la asignación de registros, es decir, con `-fschedule-insns2` o en `-O2` o superior.
+
+<!--
+@opindex fsched-group-heuristic
+@opindex fno-sched-group-heuristic
+-->
+
+### -fsched-group-heuristic
+
+Habilita la heurística de grupos en el planificador. Esta heurística favorece la instrucción que pertenece a un grupo de planificación. Está habilitada de manera predeterminada cuando se habilita la planificación, es decir, con `-fschedule-insns` o `-fschedule-insns2` o en `-O2` o superior.
+
+<!--
+@opindex fsched-critical-path-heuristic
+@opindex fno-sched-critical-path-heuristic
+-->
+
+### -fsched-critical-path-heuristic
+
+Habilita la heurística de la ruta crítica en el planificador. Esta heurística favorece las instrucciones de la ruta crítica. Está habilitada de manera predeterminada cuando se habilita la planificación, es decir, con `-fschedule-insns` o `-fschedule-insns2` o en `-O2` o superior.
+
+<!--
+@opindex fsched-spec-insn-heuristic
+@opindex fno-sched-spec-insn-heuristic
+-->
+
+### -fsched-spec-insn-heuristic
+
+Habilita la heurística de instrucciones especulativas en el planificador. Esta heurística favorece las instrucciones especulativas cuyas dependencias son más débiles. Está habilitada de manera predeterminada cuando se habilita la planificación, es decir, con `-fschedule-insns` o `-fschedule-insns2` o en `-O2` o superior.
+
+<!--
+@opindex fsched-rank-heuristic
+@opindex fno-sched-rank-heuristic
+-->
+
+### -fsched-rank-heuristic
+
+Habilita la heurística de rango en el planificador. Esta heurística favorece la instrucción perteneciente a un bloque básico de mayor tamaño o frecuencia. Está habilitada de manera predeterminada cuando se habilita la planificación, es decir, con `-fschedule-insns` o `-fschedule-insns2` o en `-O2` o superior.
+
+<!--
+@opindex fsched-last-insn-heuristic
+@opindex fno-sched-last-insn-heuristic
+-->
+
+### -fsched-last-insn-heuristic
+
+Habilita la heurística de la última instrucción en el planificador. Esta heurística favorece la instrucción que depende menos de la última instrucción planificada. Está habilitada de manera predeterminada cuando se habilita la planificación, es decir, con `-fschedule-insns` o `-fschedule-insns2` o en `-O2` o superior.
+
+<!--
+@opindex fsched-dep-count-heuristic
+@opindex fno-sched-dep-count-heuristic
+-->
+
+### -fsched-dep-count-heuristic
+
+Habilita la heurística del número de dependientes en el planificador. Esta heurística favorece la instrucción de la que dependen más instrucciones. Está habilitada de manera predeterminada cuando se habilita la planificación, es decir, con `-fschedule-insns` o `-fschedule-insns2` o en `-O2` o superior.
+
+<!--
+@opindex fspeculatively-call-stored-functions
+@opindex fno-speculatively-call-stored-functions
+-->
+
+### -fspeculatively-call-stored-functions
+
+Intenta convertir llamadas indirectas mediante punteros a funciones cargados desde un campo de una estructura cuando todas las escrituras visibles en ese campo almacenan un único candidato. Al hacerlo, convierte la llamada en una condición que decide entre la llamada directa y la indirecta original. Estas llamadas especulativas suelen permitir más optimizaciones, como la expansión en línea. Cuando parecen inútiles tras otras optimizaciones, vuelven a convertirse a su forma original.
+
+<!--
+@opindex freschedule-modulo-scheduled-loops
+@opindex fno-reschedule-modulo-scheduled-loops
+-->
+
+### -freschedule-modulo-scheduled-loops
+
+La planificación modular se realiza antes de la planificación tradicional. Si un bucle se planifica modularmente, las pasadas posteriores de planificación pueden cambiar su planificación. Utilice esta opción para controlar ese comportamiento.
+
+<!--
+@opindex fselective-scheduling
+@opindex fno-selective-scheduling
+-->
+
+### -fselective-scheduling
+
+Planifica instrucciones mediante el algoritmo de planificación selectiva. La planificación selectiva se ejecuta en lugar de la primera pasada del planificador.
+
+<!--
+@opindex fselective-scheduling2
+@opindex fno-selective-scheduling2
+-->
+
+### -fselective-scheduling2
+
+Planifica instrucciones mediante el algoritmo de planificación selectiva. La planificación selectiva se ejecuta en lugar de la segunda pasada del planificador.
+
+<!--
+@opindex fsel-sched-pipelining
+@opindex fno-sel-sched-pipelining
+-->
+
+### -fsel-sched-pipelining
+
+Habilita la segmentación por software de los bucles más internos durante la planificación selectiva. Esta opción no tiene efecto a menos que esté activada una de las opciones `-fselective-scheduling` o `-fselective-scheduling2`.
+
+<!--
+@opindex fsel-sched-pipelining-outer-loops
+@opindex fno-sel-sched-pipelining-outer-loops
+-->
+
+### -fsel-sched-pipelining-outer-loops
+
+Al aplicar segmentación a los bucles durante la planificación selectiva, también segmenta los bucles externos. Esta opción no tiene efecto a menos que esté activada `-fsel-sched-pipelining`.
+
+<!--
+@opindex fsemantic-interposition
+@opindex fno-semantic-interposition
+-->
+
+### -fsemantic-interposition
+
+Algunos formatos de objetos, como ELF, permiten la interposición de símbolos por parte del enlazador dinámico. Esto significa que, para los símbolos exportados desde el DSO, el compilador no puede realizar propagación interprocedimental, expansión en línea y otras optimizaciones, ante la posibilidad de que la función o variable en cuestión cambie. Aunque esta característica es útil, por ejemplo, para sustituir funciones de asignación de memoria por una implementación de depuración, resulta costosa en términos de calidad del código.
+
+Con `-fno-semantic-interposition`, el compilador presupone que, si se produce interposición de funciones, la función sustituta tendrá exactamente la misma semántica (y los mismos efectos secundarios). Del mismo modo, si se produce interposición de variables, el constructor de la variable será el mismo. El indicador no tiene efecto en funciones declaradas explícitamente inline (en las que nunca se permite que la interposición cambie la semántica) ni en símbolos declarados explícitamente débiles.
+
+<!--
+@opindex fshrink-wrap
+@opindex fno-shrink-wrap
+-->
+
+### -fshrink-wrap
+
+Emite los prólogos de las funciones únicamente antes de las partes de la función que los necesitan, en lugar de al comienzo de la función. Este indicador está habilitado de manera predeterminada en `-O` y superiores.
+
+<!--
+@opindex fshrink-wrap-separate
+@opindex fno-shrink-wrap-separate
+-->
+
+### -fshrink-wrap-separate
+
+Aplica shrink-wrapping por separado a distintas partes del prólogo y del epílogo, de modo que esas partes solo se ejecuten cuando sean necesarias. Esta opción está activada de manera predeterminada, pero no tiene efecto a menos que también esté activada `-fshrink-wrap` y el objetivo la admita.
+
+<!--
+@opindex fcaller-saves
+@opindex fno-caller-saves
+-->
+
+### -fcaller-saves
+
+Habilita la asignación de valores a registros cuyo contenido queda destruido por llamadas a funciones, emitiendo instrucciones adicionales para guardar y restaurar los registros en torno a dichas llamadas. Esta asignación solo se realiza cuando parece producir mejor código.
+
+Esta opción está siempre habilitada de manera predeterminada en determinadas máquinas, normalmente aquellas que no disponen de registros preservados por las llamadas que puedan utilizarse en su lugar.
+
+Habilitada en los niveles `-O2`, `-O3` y `-Os`.
+
+<!--
+@opindex fcombine-stack-adjustments
+@opindex fno-combine-stack-adjustments
+-->
+
+### -fcombine-stack-adjustments
+
+Realiza un seguimiento de los ajustes de pila (inserciones y extracciones, pushes y pops) y de las referencias a memoria de pila, e intenta encontrar formas de combinarlos.
+
+Habilitada de manera predeterminada en `-O1` y superiores.
+
+<!--
+@opindex fipa-ra
+@opindex fno-ipa-ra
+-->
+
+### -fipa-ra
+
+Utiliza registros salvados por el llamador para la asignación si ninguna función llamada utiliza esos registros. En ese caso no es necesario guardarlos y restaurarlos en torno a las llamadas. Esto solo es posible si las funciones llamadas forman parte de la misma unidad de compilación que la función actual y se compilan antes que ella.
+
+Habilitada en los niveles `-O2`, `-O3` y `-Os`; sin embargo, la opción se deshabilita si el código generado va a instrumentarse para la generación de perfiles (`-p` o `-pg`) o si no se puede conocer con exactitud el uso de registros de la función llamada (esto sucede en objetivos que no exponen prólogos y epílogos en RTL).
+
+<!--
+@opindex fconserve-stack
+@opindex fno-conserve-stack
+-->
+
+### -fconserve-stack
+
+Intenta minimizar el uso de la pila. El compilador intenta utilizar menos espacio de pila, aunque ello ralentice el programa. Esta opción implica establecer el parámetro `large-stack-frame` en 100 y el parámetro `large-stack-frame-growth` en 400.
+
+<!--
+@opindex ftree-reassoc
+@opindex fno-tree-reassoc
+-->
+
+### -ftree-reassoc
+
+Realiza reasociación sobre árboles. Este indicador está habilitado de manera predeterminada en `-O1` y superiores.
+
+<!--
+@opindex fcode-hoisting
+@opindex fno-code-hoisting
+-->
+
+### -fcode-hoisting
+
+Realiza elevación de código. La elevación de código intenta adelantar tanto como sea posible la evaluación de expresiones ejecutadas en todas las rutas hacia la salida de una función. Esto resulta especialmente útil como optimización del tamaño del código, pero a menudo también ayuda a su velocidad. Este indicador está habilitado de manera predeterminada en `-O2` y superiores.
+
+<!--
+@opindex ftree-pre
+@opindex fno-tree-pre
+-->
+
+### -ftree-pre
+
+Realiza eliminación de redundancias parciales (PRE) sobre árboles. Este indicador está habilitado de manera predeterminada en `-O2` y `-O3`.
+
+<!--
+@opindex ftree-partial-pre
+@opindex fno-tree-partial-pre
+-->
+
+### -ftree-partial-pre
+
+Hace más agresiva la eliminación de redundancias parciales (PRE). Este indicador está habilitado de manera predeterminada en `-O3`.
+
+<!--
+@opindex ftree-forwprop
+@opindex fno-tree-forwprop
+-->
+
+### -ftree-forwprop
+
+Realiza propagación hacia delante sobre árboles. Este indicador está habilitado de manera predeterminada en `-O1` y superiores.
+
+<!--
+@opindex ftree-fre
+@opindex fno-tree-fre
+-->
+
+### -ftree-fre
+
+Realiza eliminación de redundancias completas (FRE) sobre árboles. La diferencia entre FRE y PRE es que FRE solo considera expresiones que se calculan en todas las rutas que conducen al cálculo redundante. Este análisis es más rápido que PRE, aunque descubre menos redundancias. Este indicador está habilitado de manera predeterminada en `-O1` y superiores.
+
+<!--
+@opindex ftree-phiprop
+@opindex fno-tree-phiprop
+-->
+
+### -ftree-phiprop
+
+Realiza elevación de cargas desde punteros condicionales sobre árboles. Esta pasada está habilitada de manera predeterminada en `-O1` y superiores.
+
+<!--
+@opindex fhoist-adjacent-loads
+@opindex fno-hoist-adjacent-loads
+-->
+
+### -fhoist-adjacent-loads
+
+Eleva especulativamente cargas de ambas ramas de un if-then-else si las cargas proceden de ubicaciones adyacentes de la misma estructura y la arquitectura objetivo dispone de una instrucción de movimiento condicional. Este indicador está habilitado de manera predeterminada en `-O2` y superiores.
+
+<!--
+@opindex ftree-copy-prop
+@opindex fno-tree-copy-prop
+-->
+
+### -ftree-copy-prop
+
+Realiza propagación de copias sobre árboles. Esta pasada elimina operaciones de copia innecesarias. Este indicador está habilitado de manera predeterminada en `-O1` y superiores.
+
+<!--
+@opindex fipa-pure-const
+@opindex fno-ipa-pure-const
+-->
+
+### -fipa-pure-const
+
+Descubre qué funciones son puras o constantes. Habilitada de manera predeterminada en `-O1` y superiores.
+
+<!--
+@opindex fipa-reference
+@opindex fno-ipa-reference
+-->
+
+### -fipa-reference
+
+Descubre qué variables estáticas no escapan de la unidad de compilación. Habilitada de manera predeterminada en `-O1` y superiores.
+
+<!--
+@opindex fipa-reference-addressable
+@opindex fno-ipa-reference-addressable
+-->
+
+### -fipa-reference-addressable
+
+Descubre variables estáticas de solo lectura, de solo escritura y no direccionables. Habilitada de manera predeterminada en `-O1` y superiores.
+
+<!--
+@opindex fipa-reorder-for-locality
+@opindex fno-ipa-reorder-for-locality
+-->
+
+### -fipa-reorder-for-locality
+
+Agrupa cadenas de llamadas próximas entre sí en la disposición binaria para mejorar la localidad del código y minimizar las distancias de salto entre funciones llamadas frecuentemente. A diferencia de `-freorder-functions`, esta pasada considera las cadenas de llamadas entre funciones y las agrupa, en lugar de agrupar todas las funciones calientes, normales, frías o nunca ejecutadas en secciones separadas. A diferencia de `-fprofile-reorder-functions`, pretende mejorar la localidad del código durante toda la ejecución del programa, en lugar de centrarse en su arranque. Esta opción es incompatible con una opción explícita `-flto-partition=`, puesto que impone un esquema de partición personalizado.
+
+Si utiliza esta opción, se recomienda utilizar también realimentación de perfiles, pero, por lo demás, esta opción no está habilitada de manera predeterminada.
+
+<!--
+@opindex fipa-stack-alignment
+@opindex fno-ipa-stack-alignment
+-->
+
+### -fipa-stack-alignment
+
+Reduce la alineación de pila en los puntos de llamada si es posible. Habilitada de manera predeterminada.
+
+<!--
+@opindex fipa-pta
+@opindex fno-ipa-pta
+-->
+
+### -fipa-pta
+
+Realiza análisis interprocedimental de punteros y análisis interprocedimental de modificación y referencia. Esta opción puede provocar un consumo excesivo de memoria y tiempo de compilación en unidades de compilación grandes. No está habilitada de manera predeterminada en ningún nivel de optimización.
+
+<!--
+@opindex fipa-profile
+@opindex fno-ipa-profile
+-->
+
+### -fipa-profile
+
+Realiza propagación interprocedimental de perfiles. Las funciones llamadas únicamente desde funciones frías se marcan como frías. También se identifican funciones ejecutadas una sola vez (como `cold`, `noreturn`, constructores o destructores estáticos). Las funciones frías y las partes sin bucles de las funciones ejecutadas una sola vez se optimizan entonces para tamaño. Habilitada de manera predeterminada en `-O1` y superiores.
+
+<!--
+@opindex fipa-modref
+@opindex fno-ipa-modref
+-->
+
+### -fipa-modref
+
+Realiza análisis interprocedimental mod/ref. Esta optimización analiza los efectos secundarios de las funciones (ubicaciones de memoria modificadas o referenciadas) y permite una mejor optimización a través del límite de llamada a función. Este indicador está habilitado de manera predeterminada en `-O1` y superiores.
+
+<!--
+@opindex fipa-cp
+@opindex fno-ipa-cp
+-->
+
+### -fipa-cp
+
+Realiza propagación interprocedimental de constantes. Esta optimización analiza el programa para determinar cuándo los valores pasados a funciones son constantes y optimiza en consecuencia. Esta optimización puede aumentar sustancialmente el rendimiento si la aplicación pasa constantes a las funciones. Este indicador está habilitado de manera predeterminada en `-O2`, `-Os` y `-O3`. También lo habilitan `-fprofile-use` y `-fauto-profile`.
+
+<!--
+@opindex fipa-cp-clone
+@opindex fno-ipa-cp-clone
+-->
+
+### -fipa-cp-clone
+
+Realiza clonación de funciones para reforzar la propagación interprocedimental de constantes. Cuando está habilitada, la propagación interprocedimental de constantes clona funciones cuando una función visible externamente puede ser llamada con argumentos constantes. Puesto que esta optimización puede crear múltiples copias de funciones, puede aumentar significativamente el tamaño del código. Este indicador está habilitado de manera predeterminada en `-O3`. También lo habilitan `-fprofile-use` y `-fauto-profile`.
+
+<!--
+@opindex fipa-bit-cp
+@opindex fno-ipa-bit-cp
+-->
+
+### -fipa-bit-cp
+
+Cuando está habilitada, realiza propagación interprocedimental de constantes bit a bit. Este indicador está habilitado de manera predeterminada en `-O2` y mediante `-fprofile-use` y `-fauto-profile`. Requiere que esté habilitada `-fipa-cp`.
+
+<!--
+@opindex fipa-vrp
+@opindex fno-ipa-vrp
+-->
+
+### -fipa-vrp
+
+Cuando está habilitada, realiza propagación interprocedimental de rangos de valores. Este indicador está habilitado de manera predeterminada en `-O2`. Requiere que esté habilitada `-fipa-cp`.
+
+<!--
+@opindex fipa-icf
+@opindex fipa-icf-functions
+@opindex fipa-icf-variables
+@opindex fno-ipa-icf
+@opindex fno-ipa-icf-functions
+@opindex fno-ipa-icf-variables
+-->
+
+### -fipa-icf-functions / -fipa-icf-variables / -fipa-icf
+
+Realiza plegado de código idéntico (Identical Code Folding) para funciones (`-fipa-icf-functions`), variables de solo lectura (`-fipa-icf-variables`) o ambas (`-fipa-icf`).
+
+La optimización reduce el tamaño del código y puede perturbar las trazas de desenrollado de pila al sustituir una función por una equivalente con un nombre distinto. La optimización funciona de manera más efectiva con la optimización en tiempo de enlace habilitada.
+
+Aunque el comportamiento es similar a la optimización ICF del enlazador Gold, ICF de GCC funciona en niveles distintos y, por tanto, las optimizaciones no son iguales: hay equivalencias que solo encuentra GCC y equivalencias que solo encuentra Gold.
+
+`-fipa-icf` está habilitada de manera predeterminada en `-O2` y `-Os`.
+
+<!--
+@opindex flate-combine-instructions
+@opindex fno-late-combine-instructions
+-->
+
+### -flate-combine-instructions
+
+Habilita dos pasadas de combinación de instrucciones que se ejecutan relativamente tarde en el proceso de compilación. Una de las pasadas se ejecuta antes de la asignación de registros y la otra después. El objetivo principal de las pasadas es sustituir las definiciones en todos sus usos.
+
+La mayoría de los objetivos habilitan este indicador de manera predeterminada en `-O2` y `-Os`.
+
+<!--
+@opindex flive-patching
+-->
+
+### -flive-patching=level
+
+Controla las optimizaciones de GCC para producir una salida adecuada para la aplicación de parches en vivo.
+
+Si la optimización del compilador utiliza el cuerpo de una función o información extraída de su cuerpo para optimizar o cambiar otra función, esta última se denomina función afectada por la primera. Si se parchea una función, también deberían parchearse sus funciones afectadas.
+
+Las funciones afectadas están determinadas por las optimizaciones interprocedimentales del compilador. Por ejemplo, un llamador resulta afectado al expandir una función en línea en su llamador, al clonar una función y cambiar su llamador para que invoque el nuevo clon, o al extraer información sobre la pureza o constancia de una función para optimizar sus llamadores directos o indirectos, etc.
+
+Normalmente, cuantas más optimizaciones IPA se habilitan, mayor es el número de funciones afectadas por cada función. Para controlar el número de funciones afectadas y calcular más fácilmente su lista, las optimizaciones IPA pueden habilitarse parcialmente en dos niveles diferentes.
+
+El argumento *level* debe ser uno de los siguientes:
+
+<!--
+@table @samp
+-->
+
 ---
 
-**Nota editorial:** se conservan las listas de opciones originales y las marcas de índice. Los cuatro fragmentos adjuntos 0052–0055 coinciden por SHA de blob con la rama de exportación. Se conserva la redacción del original sobre la región one de IRA, la lista de optimizaciones y las referencias cruzadas; pendientes de cotejo editorial. La sección continúa en 0056; no se ha realizado el cotejo completo con el HTML oficial ni la revisión humana. No se han ejecutado ensayos.
+**Nota editorial:** se conservan las listas de opciones originales y las marcas de índice. Los cuatro fragmentos adjuntos 0052–0055 coinciden por SHA de blob con la rama de exportación. Se conserva la redacción del original sobre la región one de IRA, la lista de optimizaciones y las referencias cruzadas; pendientes de cotejo editorial. La sección continúa en 0058; no se ha realizado el cotejo completo con el HTML oficial ni la revisión humana. No se han ejecutado ensayos.
 
-**Punto de continuación:** bloque `0056-03-12-invoke.texi`, líneas 14327–14552; entrada `-fno-sched-interblock`.
+**Punto de continuación:** bloque `0058-03-12-invoke.texi`, líneas 14797–15052; continuación de `-flive-patching`.
 
 [Anterior: 3.11](03-11-depuracion.md) · [Índice](README.md)
