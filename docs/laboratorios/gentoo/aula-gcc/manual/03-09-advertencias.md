@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0021–0039; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 6566–10996](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L10996) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción parcial, bloques 0021–0040; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 6566–11246](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L11246) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 **Fuente incluida:** [gcc/doc/cppwarnopts.texi, líneas 1–87](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/cppwarnopts.texi#L1-L87) · blob `354336c5b9091ec7ddc45ac928b7ad3b0070e3bc` · Copyright © 1999–2026 Free Software Foundation, Inc.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
@@ -3413,10 +3413,202 @@ Esta advertencia puede deshabilitarse con `-Wno-missing-template-keyword`.
 No advierte si se utiliza una constante multicaracter (`'FOOF'`).
 Normalmente indican un error tipográfico en el código del usuario, ya que tienen valores definidos por la implementación, y no deberían utilizarse en código portable.
 
+<!-- Marcas de índice del bloque 0040
+@opindex Wno-attribute-warning
+@opindex Wattribute-warning
+@opindex Wno-deprecated
+@opindex Wdeprecated
+@opindex Wno-deprecated-declarations
+@opindex Wdeprecated-declarations
+@opindex Wno-deprecated-openmp
+@opindex Wdeprecated-openmp
+@opindex Wno-overflow
+@opindex Woverflow
+@opindex Wno-odr
+@opindex Wodr
+@opindex Wopenacc-parallelism
+@opindex Wno-openacc-parallelism
+@cindex OpenACC accelerator programming
+@opindex Wopenmp
+@opindex Wno-openmp
+@opindex Wopenmp-simd
+@opindex Wno-openmp-simd
+@opindex Woverride-init
+@opindex Wno-override-init
+@opindex W
+@opindex Wextra
+@opindex Wno-extra
+@opindex Woverride-init-side-effects
+@opindex Wno-override-init-side-effects
+@opindex Wpacked
+@opindex Wno-packed
+@opindex Wpacked-bitfield-compat
+@opindex Wno-packed-bitfield-compat
+@opindex Wpacked-not-aligned
+@opindex Wno-packed-not-aligned
+@opindex Wpadded
+@opindex Wno-padded
+@opindex Wredundant-decls
+@opindex Wno-redundant-decls
+@opindex Wrestrict
+@opindex Wno-restrict
+@opindex Wnested-externs
+@opindex Wno-nested-externs
+@opindex Winline
+@opindex Wno-inline
+@opindex Winterference-size
+@opindex Wno-interference-size
+-->
+
+### -Wnormalized=[none|id|nfc|nfkc]
+
+En ISO C e ISO C++, dos identificadores son diferentes si son secuencias de caracteres diferentes. Sin embargo, a veces, cuando se utilizan caracteres ajenos al juego de caracteres ASCII básico, pueden existir dos secuencias diferentes de caracteres que tienen el mismo aspecto. Para evitar confusiones, la norma ISO 10646 establece algunas *reglas de normalización* que, al aplicarse, garantizan que dos secuencias que tienen el mismo aspecto se conviertan en la misma secuencia. GCC puede advertir si se utilizan identificadores que no se han normalizado; esta opción controla dicha advertencia.
+
+GCC admite cuatro niveles de advertencia. El predeterminado es `-Wnormalized=nfc`, que advierte sobre cualquier identificador que no esté en la forma normalizada «C» de ISO 10646, *NFC*. NFC es la forma recomendada para la mayoría de los usos. Es equivalente a `-Wnormalized`.
+
+Por desgracia, hay algunos caracteres permitidos en identificadores por ISO C e ISO C++ que, al convertirse a NFC, no están permitidos en los identificadores. Es decir, no hay forma de utilizar estos símbolos en ISO C o C++ portable y tener todos los identificadores en NFC.
+`-Wnormalized=id` suprime la advertencia para estos caracteres.
+Se espera que futuras versiones de las normas implicadas corrijan esto, razón por la que esta opción no es la predeterminada.
+
+Puede desactivar la advertencia para todos los caracteres escribiendo `-Wnormalized=none` o `-Wno-normalized`. Solo debería hacerlo si utiliza algún otro esquema de normalización (como «D»), porque, de lo contrario, puede crear fácilmente errores que son literalmente imposibles de ver.
+
+Algunos caracteres de ISO 10646 tienen significados distintos, pero parecen idénticos en algunas fuentes tipográficas o métodos de presentación, especialmente una vez aplicado el formato. Por ejemplo, `\u207F`, «LETRA N MINÚSCULA LATINA EN SUPERÍNDICE», se muestra igual que una `n` ordinaria colocada en superíndice. ISO 10646 define el esquema de normalización *NFKC* para convertir también todos estos caracteres a una forma estándar, y GCC advierte si el código no está en NFKC cuando se utiliza `-Wnormalized=nfkc`. Esta advertencia es comparable a advertir sobre todo identificador que contenga la letra O porque podría confundirse con el dígito 0, por lo que no es la predeterminada, pero puede resultar útil como convención de codificación local si no se puede corregir el entorno de programación para que muestre estos caracteres de manera diferenciada.
+
+### -Wno-attribute-warning
+
+No advierte sobre el uso de funciones declaradas con el atributo `warning` (véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html)).
+De manera predeterminada, esta advertencia está habilitada. `-Wno-attribute-warning` puede utilizarse para deshabilitarla, o `-Wno-error=attribute-warning` para deshabilitar el error cuando se compila con el indicador `-Werror`.
+
+### -Wno-deprecated
+
+No advierte sobre el uso de características obsoletas. Véase [Características obsoletas](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Deprecated-Features.html).
+
+En C++, especificar explícitamente `-Wdeprecated` también habilita advertencias sobre algunas características declaradas obsoletas en estándares posteriores del lenguaje, concretamente `-Wcomma-subscript`, `-Wvolatile`, `-Wdeprecated-enum-float-conversion`, `-Wdeprecated-enum-enum-conversion`, `-Wdeprecated-literal-operator` y `-Wdeprecated-variadic-comma-omission`.
+
+### -Wno-deprecated-declarations
+
+No advierte sobre usos de funciones, variables o tipos marcados como obsoletos mediante el atributo `deprecated`. Véase [Atributos](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Attributes.html).
+
+### -Wno-deprecated-openmp
+
+No advierte sobre código OpenMP obsoleto.
+
+### -Wno-overflow
+
+No advierte sobre desbordamientos en tiempo de compilación en expresiones constantes.
+
+### -Wno-odr
+
+Advierte sobre infracciones de la regla de definición única (*One Definition Rule*, ODR) durante la optimización en tiempo de enlace.
+Habilitada de manera predeterminada.
+
+### -Wopenacc-parallelism
+
+Advierte sobre decisiones potencialmente subóptimas relacionadas con el paralelismo de OpenACC.
+
+### -Wno-openmp
+
+Advierte sobre código OpenMP sospechoso.
+
+### -Wopenmp-simd
+
+Advierte si el modelo de costes del vectorizador invalida la directiva `simd` de OpenMP establecida por el usuario. La opción `-fsimd-cost-model=unlimited` puede utilizarse para relajar el modelo de costes.
+
+### -Woverride-init (solo C y Objective-C)
+
+Advierte si se sustituye un campo inicializado sin efectos secundarios al utilizar inicializadores designados (véase [Inicializadores designados](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Designated-Inits.html)).
+
+Esta advertencia está incluida en `-Wextra`. Para obtener las demás advertencias de `-Wextra` sin esta, utilice `-Wextra -Wno-override-init`.
+
+### -Wno-override-init-side-effects (solo C y Objective-C)
+
+No advierte si se sustituye un campo inicializado con efectos secundarios al utilizar inicializadores designados (véase [Inicializadores designados](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Designated-Inits.html)). Esta advertencia está habilitada de manera predeterminada.
+
+### -Wpacked
+
+Advierte si se aplica a una estructura el atributo packed, pero el atributo packed no tiene ningún efecto sobre la disposición o el tamaño de la estructura.
+Tales estructuras pueden quedar desalineadas con escaso beneficio. Por ejemplo, en este código, la variable `f.x` de `struct bar` está desalineada aunque `struct bar` no tenga por sí misma el atributo packed:
+
+~~~c
+struct foo {
+  int x;
+  char a, b, c, d;
+} __attribute__((packed));
+struct bar {
+  char z;
+  struct foo f;
+};
+~~~
+
+### -Wnopacked-bitfield-compat
+
+Las series 4.1, 4.2 y 4.3 de GCC ignoran el atributo `packed` en campos de bits de tipo `char`. Esto se corrigió en GCC 4.4, pero el cambio puede provocar diferencias en la disposición de la estructura. GCC informa cuando el desplazamiento de uno de esos campos ha cambiado en GCC 4.4. Por ejemplo, ya no hay un relleno de 4 bits entre el campo `a` y `b` en esta estructura:
+
+~~~c
+struct foo
+{
+  char a:4;
+  char b:8;
+} __attribute__ ((packed));
+~~~
+
+Esta advertencia está habilitada de manera predeterminada. Utilice `-Wno-packed-bitfield-compat` para deshabilitarla.
+
+### -Wpacked-not-aligned (solo C, C++, Objective-C y Objective-C++)
+
+Advierte si un campo de estructura con alineación especificada explícitamente está desalineado dentro de una estructura o unión empaquetada. Por ejemplo, se emitirá una advertencia sobre `struct S`, como `warning: alignment 1 of 'struct S' is less than 8`, en este código:
+
+~~~c
+struct __attribute__ ((aligned (8))) S8 { char a[8]; };
+struct __attribute__ ((packed)) S {
+  struct S8 s8;
+};
+~~~
+
+Esta advertencia está habilitada por `-Wall`.
+
+### -Wpadded
+
+Advierte si se incluye relleno en una estructura, bien para alinear un elemento de la estructura o bien para alinear la estructura completa. A veces, cuando esto ocurre, es posible reorganizar los campos de la estructura para reducir el relleno y, de ese modo, hacer que la estructura sea más pequeña.
+
+### -Wredundant-decls
+
+Advierte si algo se declara más de una vez en el mismo ámbito, incluso en los casos en que la declaración múltiple es válida y no cambia nada.
+
+### -Wrestrict
+
+Advierte cuando un objeto al que hace referencia un parámetro calificado con `restrict` (o, en C++, con `__restrict`) tiene otro alias en otro argumento, o cuando las copias entre tales objetos se solapan. Por ejemplo, la llamada a la función `strcpy` que aparece abajo intenta truncar la cadena sustituyendo sus caracteres iniciales por los cuatro últimos. Sin embargo, puesto que la llamada escribe el NUL final en `a[4]`, las copias se solapan y se diagnostica la llamada.
+
+~~~c
+void foo (void)
+{
+  char a[] = "abcd1234";
+  strcpy (a, a + 4);
+  ...
+}
+~~~
+
+La opción `-Wrestrict` detecta algunos casos de solapamiento sencillo incluso sin optimización, pero funciona mejor con `-O2` y niveles superiores. Está incluida en `-Wall`.
+
+### -Wnested-externs (solo C y Objective-C)
+
+Advierte si se encuentra una declaración `extern` dentro de una función.
+
+### -Winline
+
+Advierte si una función declarada como inline no puede expandirse en línea.
+Incluso con esta opción, el compilador no advierte sobre los casos en que no se pueden expandir en línea las funciones declaradas en cabeceras del sistema.
+
+El compilador utiliza diversas heurísticas para determinar si expande o no una función en línea. Por ejemplo, el compilador tiene en cuenta el tamaño de la función que se va a expandir en línea y la cantidad de expansiones en línea ya realizadas en la función actual. Por tanto, cambios aparentemente insignificantes en el programa fuente pueden hacer que aparezcan o desaparezcan las advertencias producidas por `-Winline`.
+
+### -Winterference-size
+
+<!-- La descripción de esta opción continúa en el bloque 0041. -->
+
 ---
 
-**Nota editorial (fuera de la traducción):** los bloques 0021–0036 cubren invoke.texi, líneas 6566–10229, con la inclusión de cppwarnopts.texi, líneas 1–87, en el punto indicado por @include. Los archivos 0033–0036 coinciden por SHA de blob con la rama de exportación. Se mantienen los índices agrupados por bloque y los ejemplos originales con los escapes Texinfo decodificados. En 0036 se reúne la entrada duplicada de -Wc23-c2y-compat bajo un único encabezado y se explicita el encabezado -Wcast-align=strict, que en la fuente aparece mediante marcas de índice sin @item. Se conserva Alignof y la referencia al próximo ISO C++ 2026 tal como se redactan en el original. Los archivos 0029–0032 coinciden por SHA de blob con la rama de exportación. Las marcas de índice de esta tanda se conservan agrupadas por bloque en comentarios Markdown; los ejemplos se han trasladado desde el Texinfo, decodificando sus escapes y manteniendo los comentarios en inglés. Se agrupa la entrada negativa -Wno-stringop-overflow al cierre de 0029 con las positivas del 0030. Se conserva la redacción del original para -Wno-stringop-overread, el paréntesis sobrante en el límite de strncat y la mención de «advertencia nonstring» al final de 0031; quedan para cotejo editorial. Los archivos 0025–0028 coinciden por SHA de blob con la rama de exportación. Se ha conservado la autorreferencia del texto de -Wuse-after-free=2 («As at level 2»), así como la notación @= con su variable de operador y el identificador parm en la explicación de -Wunused-but-set-variable=3. La referencia temporal al estándar C++17 en -Wsequence-point sigue la redacción del original. Se conservan las grafías `-Wc++17compat` y `-Wc++20compat`, las entradas repetidas de `-Wincompatible-pointer-types` y los ejemplos tal como aparecen en la fuente aportada, incluido `void n (S<N>) {2}` y los tamaños de búfer de 13 y 23 bytes. Los comentarios de código se conservan en inglés; las marcas Texinfo de índice quedan en comentarios Markdown, y las tablas anidadas se representan mediante encabezados de nivel inferior. No se han ejecutado ejemplos ni reconstruido índices generales. Pendientes revisión humana y cotejo completo con el HTML oficial.
+**Nota editorial (fuera de la traducción):** En 0037–0040 se conservan las entradas negativas cuya descripción se redacta en positivo en la fuente (por ejemplo, -Wno-odr y -Wno-openmp), la grafía -Wnopacked-bitfield-compat, la duplicación de -Wno-endif-labels y la redacción de -Wheader-guard. No se corrigen silenciosamente. Las marcas de índice se agrupan por bloque; los ejemplos se trasladan del Texinfo con sus escapes decodificados y comentarios en inglés. Los cuatro archivos coinciden por SHA de blob con la rama de exportación.  los bloques 0021–0040 cubren invoke.texi, líneas 6566–11246, con la inclusión de cppwarnopts.texi, líneas 1–87, en el punto indicado por @include. Los archivos 0033–0036 coinciden por SHA de blob con la rama de exportación. Se mantienen los índices agrupados por bloque y los ejemplos originales con los escapes Texinfo decodificados. En 0036 se reúne la entrada duplicada de -Wc23-c2y-compat bajo un único encabezado y se explicita el encabezado -Wcast-align=strict, que en la fuente aparece mediante marcas de índice sin @item. Se conserva Alignof y la referencia al próximo ISO C++ 2026 tal como se redactan en el original. Los archivos 0029–0032 coinciden por SHA de blob con la rama de exportación. Las marcas de índice de esta tanda se conservan agrupadas por bloque en comentarios Markdown; los ejemplos se han trasladado desde el Texinfo, decodificando sus escapes y manteniendo los comentarios en inglés. Se agrupa la entrada negativa -Wno-stringop-overflow al cierre de 0029 con las positivas del 0030. Se conserva la redacción del original para -Wno-stringop-overread, el paréntesis sobrante en el límite de strncat y la mención de «advertencia nonstring» al final de 0031; quedan para cotejo editorial. Los archivos 0025–0028 coinciden por SHA de blob con la rama de exportación. Se ha conservado la autorreferencia del texto de -Wuse-after-free=2 («As at level 2»), así como la notación @= con su variable de operador y el identificador parm en la explicación de -Wunused-but-set-variable=3. La referencia temporal al estándar C++17 en -Wsequence-point sigue la redacción del original. Se conservan las grafías `-Wc++17compat` y `-Wc++20compat`, las entradas repetidas de `-Wincompatible-pointer-types` y los ejemplos tal como aparecen en la fuente aportada, incluido `void n (S<N>) {2}` y los tamaños de búfer de 13 y 23 bytes. Los comentarios de código se conservan en inglés; las marcas Texinfo de índice quedan en comentarios Markdown, y las tablas anidadas se representan mediante encabezados de nivel inferior. No se han ejecutado ejemplos ni reconstruido índices generales. Pendientes revisión humana y cotejo completo con el HTML oficial.
 
-**Punto de continuación:** bloque `0040-03-09-invoke.texi`, entrada `-Wnormalized`.
+**Punto de continuación:** bloque `0041-03-09-invoke.texi`, líneas 11247–11486; entrada `-Wno-interference-size`, que completa la entrada `-Winterference-size` del cierre de 0040.
 
 [Anterior: 3.8](03-08-formato-diagnosticos.md) · [Índice](README.md) · 3.10 pendiente.
