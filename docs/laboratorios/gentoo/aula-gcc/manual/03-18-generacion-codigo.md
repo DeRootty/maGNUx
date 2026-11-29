@@ -598,6 +598,6 @@ El valor predeterminado es `-fzero-init-padding-bits=standard`, que no proporcio
 
 **Nota editorial:** los cuatro adjuntos coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. Se conservan las variantes, marcas de índice, seis ejemplos originales (incluidos sus comentarios, escapes Texinfo decodificados y la versión histórica de GCC 7.0.0 del ejemplo ensamblador) y advertencias ABI. Se mantiene el paréntesis sin cerrar de -fpack-struct y la redacción del original sobre la vida del temporal y visibilidad, pendientes de cotejo editorial. Los ejemplos de uso fuera de ámbito son ilustraciones del original, no recomendaciones de ejecución. No se han ejecutado ensayos. Pendientes revisión humana y cotejo HTML.
 
-**Punto de continuación:** bloque `0089-03-19-invoke.texi`, líneas 19714–20028, nodo `Developer Options` (3.19).
+**Continuación:** [3.19 — Opciones para desarrolladores de GCC](03-19-desarrolladores.md), iniciada con el bloque 0089.
 
-[Anterior: 3.17](03-17-directorios.md) · [Índice](README.md) · 3.19 pendiente.
+[Anterior: 3.17](03-17-directorios.md) · [Índice](README.md) · [Siguiente: 3.19](03-19-desarrolladores.md).
