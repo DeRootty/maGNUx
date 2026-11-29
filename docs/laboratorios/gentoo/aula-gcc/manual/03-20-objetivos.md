@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0095–0096; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [invoke.texi, líneas 21145–21600](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L21600), blob `9207a021e64224b74d5019719c3d7e39a2663807`. GCC 16.1.0.
+**Estado:** traducción parcial, bloques 0095–0098; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [invoke.texi, líneas 21145–22089](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L22089), blob `9207a021e64224b74d5019719c3d7e39a2663807`. GCC 16.1.0.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0095, invoke.texi 21145–21414 -->
@@ -405,10 +405,599 @@ GCC utiliza name para determinar qué instrucciones puede emitir al generar ensa
 
 <!-- @opindex moverride -->
 
+
+<!-- Bloque 0097, invoke.texi 21601–21826 -->
+
+### -moverride=string
+
+Anula decisiones de ajuste tomadas por el backend en respuesta a `-mtune=`. No se garantiza que la sintaxis, la semántica y los valores aceptados de string sean coherentes entre versiones.
+
+Solo está destinada al desarrollo de GCC.
+
+<!-- @opindex mpc-relative-literal-loads -->
+
+<!-- @opindex mno-pc-relative-literal-loads -->
+
+### -mpc-relative-literal-loads
+
+### -mno-pc-relative-literal-loads
+
+Habilita o deshabilita cargas de literales relativas al PC. Las agrupaciones de literales se acceden mediante una sola instrucción y se emiten después de cada función. Limita el tamaño máximo de las funciones a 1 MB. Está habilitada de manera predeterminada para `-mcmodel=tiny`.
+
+<!-- @opindex msign-return-address -->
+
+### -msign-return-address=scope
+
+Selecciona el ámbito de funciones al que se aplicará la firma de direcciones de retorno. Los valores permitidos son `none` (deshabilita la firma), `non-leaf` (habilita la firma de punteros para funciones no hoja) y `all` (firma todas las funciones). El valor predeterminado es `none`. Esta opción ha quedado obsoleta en favor de `-mbranch-protection`.
+
+<!-- @opindex mbranch-protection -->
+
+### -mbranch-protection=features
+
+Selecciona las características de protección de saltos que se utilizarán. features puede tener una de las formas siguientes:
+
+`none` es el valor predeterminado y desactiva todas las protecciones de saltos.
+
+`standard` activa todos los tipos de protección de saltos. Si una característica tiene opciones de ajuste adicionales, `standard` la establece en su nivel estándar.
+
+`pac-ret` activa la firma de direcciones de retorno en su nivel estándar: firma las funciones que guardan la dirección de retorno en memoria (las funciones no hoja prácticamente siempre lo hacen), utilizando la clave A.
+
+`pac-ret+leaf` extiende la firma `pac-ret` a las funciones hoja.
+
+`pac-ret+b-key` o `pac-ret+leaf+b-key` permiten firmar las funciones con la clave B en lugar de la A.
+
+`bti` activa el mecanismo de identificación de destinos de salto.
+
+`gcs` activa la generación de código compatible con pila de control protegida.
+
+<!-- @opindex mharden-sls -->
+
+### -mharden-sls=opts
+
+Habilita el endurecimiento del compilador contra la especulación en línea recta (SLS). opts es una lista separada por comas de las siguientes opciones:
+
+<!-- @table @samp -->
+
+#### retbr
+
+#### blr
+
+<!-- @end table -->
+
+Además, `-mharden-sls=all` habilita todo el endurecimiento SLS y `-mharden-sls=none` lo deshabilita por completo.
+
+<!-- @opindex mearly-ra -->
+
+### -mearly-ra=scope
+
+Determina cuándo habilitar una pasada temprana de asignación de registros. Se ejecuta antes de la planificación de instrucciones e intenta encontrar una asignación sin derrames de registros para código de coma flotante y vectorial. También intenta aprovechar instrucciones de varios registros con paso, como LD1 y ST1 con paso de SME2.
+
+Los valores posibles de scope son all, que ejecuta la pasada en todas las funciones; strided, que la ejecuta en funciones con acceso a instrucciones de varios registros con paso; y none, que la deshabilita.
+
+`-mearly-ra=all` es el valor predeterminado para `-O2` y superiores, y para `-Os`. En los demás casos el valor predeterminado es `-mearly-ra=none`.
+
+<!-- @opindex mearly-ldp-fusion -->
+
+<!-- @opindex mno-early-ldp-fusion -->
+
+### -mearly-ldp-fusion
+
+### -mno-early-ldp-fusion
+
+Habilita la copia de la pasada AArch64 de fusión de pares de carga/almacenamiento que se ejecuta antes de asignar registros. Habilitada por defecto en `-O` y superiores.
+
+<!-- @opindex mlate-ldp-fusion -->
+
+<!-- @opindex mno-late-ldp-fusion -->
+
+### -mlate-ldp-fusion
+
+### -mno-late-ldp-fusion
+
+Habilita la copia de la pasada AArch64 de fusión de pares de carga/almacenamiento que se ejecuta después de asignar registros. Habilitada por defecto en `-O` y superiores.
+
+<!-- @opindex mnarrow-gp-writes -->
+
+### -mnarrow-gp-writes
+
+Habilita la conversión de escrituras de registros de propósito general de 64 bits en operaciones equivalentes de 32 bits cuando se sabe que los 32 bits superiores son cero. La pasada puede controlarse mediante -mnarrow-gp-writes y está activa a partir de -O2, pero no se habilita de manera predeterminada excepto para `-mcpu=olympus`.
+
+<!-- @opindex msve-vector-bits -->
+
+### -msve-vector-bits=bits
+
+Especifica el número de bits de un registro vectorial SVE. Solo tiene efecto cuando SVE está habilitado.
+
+GCC admite dos formas de generación de código SVE: salida independiente de la longitud vectorial, que funciona con cualquier tamaño de registro vectorial, y salida específica de la longitud vectorial, que permite al compilador formular supuestos sobre la longitud cuando es útil para optimizar. Los valores posibles de `bits` son `scalable`, `128`, `256`, `512`, `1024` y `2048`. `scalable` selecciona salida independiente de la longitud. Actualmente `-msve-vector-bits=128` también genera salida independiente de la longitud para objetivos big-endian. Los demás valores generan código específico de la longitud. Su comportamiento puede cambiar en futuras versiones y no debe confiarse en ningún valor salvo `scalable` para generar código portable entre distintas longitudes vectoriales SVE del hardware.
+
+El valor predeterminado es `-msve-vector-bits=scalable`, que produce código independiente de la longitud vectorial.
+
+<!-- @end table -->
+
+### `-march` and `-mcpu` — Modificadores de características
+
+<!-- @anchor{aarch64-feature-modifiers} -->
+
+<!-- @cindex @option{-march} feature modifiers -->
+
+<!-- @cindex @option{-mcpu} feature modifiers -->
+
+Los modificadores utilizados con `-march` y `-mcpu` pueden ser cualquiera de los siguientes y sus inversos `nofeature`:
+
+<!-- @table @samp -->
+
+### crc
+
+Habilita la extensión CRC. Activada por defecto para `-march=armv8.1-a`.
+
+### crypto
+
+Habilita la extensión criptográfica. También habilita instrucciones Advanced SIMD y de coma flotante.
+
+### fp
+
+Habilita instrucciones de coma flotante. Activada por defecto para todos los valores posibles de `-march` y `-mcpu`.
+
+### simd
+
+Habilita instrucciones Advanced SIMD. También habilita instrucciones de coma flotante. Activada por defecto para todos los valores posibles de `-march` y `-mcpu`.
+
+### sve
+
+Habilita instrucciones de Scalable Vector Extension. También habilita Advanced SIMD y coma flotante.
+
+### lse
+
+Habilita instrucciones Large System Extension. Activada por defecto para `-march=armv8.1-a`.
+
+### rdma
+
+Habilita instrucciones Round Double Multiply Accumulate. Activada por defecto para `-march=armv8.1-a`.
+
+### fp16
+
+Habilita la extensión FP16. También habilita instrucciones de coma flotante.
+
+### fp16fml
+
+Habilita la extensión FP16 fmla. También habilita extensiones FP16 e instrucciones de coma flotante. Activada por defecto para `-march=armv8.4-a`. No se admite en arquitecturas anteriores a Armv8.2-A.
+
+### rcpc
+
+Habilita la extensión RCpc. Permite utilizar instrucciones LDAPR con semántica atómica de carga con adquisición y transmite la extensión al ensamblador, permitiendo utilizar sus instrucciones en sentencias asm en línea.
+
+### dotprod
+
+Habilita la extensión de producto escalar. También habilita Advanced SIMD.
+
+### aes
+
+Habilita la extensión criptográfica aes y pmull de Armv8-a. También habilita Advanced SIMD.
+
+### sha2
+
+Habilita la extensión criptográfica sha2 de Armv8-a. También habilita Advanced SIMD.
+
+### sha3
+
+Habilita la extensión criptográfica sha512 y sha3. También habilita Advanced SIMD. No se admite en arquitecturas anteriores a Armv8.2-A.
+
+### sm4
+
+Habilita la extensión criptográfica sm3 y sm4. También habilita Advanced SIMD. No se admite en arquitecturas anteriores a Armv8.2-A.
+
+### profile
+
+Habilita la extensión Statistical Profiling. Solo la habilita en el ensamblador y no afecta a la generación de código.
+
+### rng
+
+Habilita las instrucciones de números aleatorios de Armv8.5-a. Solo habilita la extensión en el ensamblador y no afecta a la generación de código.
+
+### memtag
+
+Habilita las extensiones Memory Tagging de Armv8.5-a. No se admite en arquitecturas anteriores a Armv8.5-A.
+
+### sb
+
+Habilita la instrucción Speculation Barrier de Armv8-a. Solo habilita la extensión en el ensamblador y no afecta a la generación de código. Activada por defecto para `-march=armv8.5-a`.
+
+### ssbs
+
+Habilita la instrucción Speculative Store Bypass Safe de Armv8-a. Solo habilita la extensión en el ensamblador y no afecta a la generación de código. Activada por defecto para `-march=armv8.5-a`.
+
+### predres
+
+Habilita las instrucciones Execution and Data Prediction Restriction de Armv8-a. Solo habilita la extensión en el ensamblador y no afecta a la generación de código. Activada por defecto para `-march=armv8.5-a`.
+
+### sve2
+
+Habilita Scalable Vector Extension 2 de Armv8-a. También habilita instrucciones SVE.
+
+### sve2-bitperm
+
+Habilita instrucciones SVE2 bitperm. También habilita SVE2.
+
+### sve2-sm4
+
+Habilita instrucciones SVE2 sm4. También habilita SVE2.
+
+### sve2-aes
+
+Habilita instrucciones SVE2 aes. También habilita SVE2.
+
+### sve2-sha3
+
+Habilita instrucciones SVE2 sha3. También habilita SVE2.
+
+### sve2p1
+
+Habilita instrucciones SVE2.1. También habilita SVE2.
+
+### tme
+
+Habilita la extensión de memoria transaccional.
+
+### i8mm
+
+Habilita instrucciones de multiplicación matricial de enteros de 8 bits. También habilita Advanced SIMD y coma flotante. Activada por defecto para `-march=armv8.6-a`. No se admite en arquitecturas anteriores a Armv8.2-A.
+
+### f32mm
+
+Habilita instrucciones de multiplicación matricial de coma flotante de 32 bits. También habilita SVE. No se admite en arquitecturas anteriores a Armv8.2-A.
+
+### f64mm
+
+Habilita instrucciones de multiplicación matricial de coma flotante de 64 bits. También habilita SVE. No se admite en arquitecturas anteriores a Armv8.2-A.
+
+<!-- Bloque 0098, invoke.texi 21827–22089 -->
+
+### bf16
+
+Habilita instrucciones brain de coma flotante de media precisión. También habilita Advanced SIMD y coma flotante. Activada por defecto para `-march=armv8.6-a`. No se admite en arquitecturas anteriores a Armv8.2-A.
+
+### ls64
+
+Habilita instrucciones atómicas de carga y almacenamiento de 64 bytes para aceleradores.
+
+### mops
+
+Habilita instrucciones para acelerar operaciones de memoria como `memcpy`, `memmove`, `memset`. Activada por defecto para `-march=armv8.8-a`.
+
+### flagm
+
+Habilita la extensión de instrucciones Flag Manipulation.
+
+### flagm2
+
+Habilita las instrucciones FlagM2 de conversión de indicadores.
+
+### pauth
+
+Habilita la extensión Pointer Authentication.
+
+### cssc
+
+Habilita las instrucciones Common Short Sequence Compression.
+
+### cmpbr
+
+Habilita las instrucciones más cortas de comparación y salto, `cbb`, `cbh` y `cb`.
+
+### sme
+
+Habilita Scalable Matrix Extension.
+
+### sme-i16i64
+
+Habilita la extensión FEAT_SME_I16I64 de SME. También habilita instrucciones SME.
+
+### sme-f64f64
+
+Habilita la extensión FEAT_SME_F64F64 de SME. También habilita instrucciones SME.
+
+### sme2
+
+Habilita Scalable Matrix Extension 2. También habilita instrucciones SME.
+
+### sme-f8f16
+
+Habilita la extensión FEAT_SME_F8F16 de SME. También habilita instrucciones SME2 y FP8.
+
+### sme-f8f32
+
+Habilita la extensión FEAT_SME_F8F32 de SME. También habilita instrucciones SME2 y FP8.
+
+### sme-b16b16
+
+Habilita la extensión FEAT_SME_B16B16 de SME. También habilita instrucciones SME2 y SVE_B16B16.
+
+### sme-f16f16
+
+Habilita la extensión FEAT_SME_F16F16 de SME. También habilita instrucciones SME2.
+
+### sme2p1
+
+Habilita Scalable Matrix Extension versión 2.1. También habilita instrucciones SME2.
+
+### fcma
+
+Habilita extensiones SIMD para números complejos.
+
+### jscvt
+
+Habilita la instrucción de conversión JavaScript `fjcvtzs`.
+
+### frintts
+
+Habilita instrucciones de redondeo de coma flotante a valores enteros.
+
+### wfxt
+
+Habilita instrucciones `wfet` y `wfit`.
+
+### xs
+
+Habilita la extensión de atributo de memoria XS.
+
+### lse128
+
+Habilita la extensión LSE128 de instrucciones atómicas de 128 bits. También habilita LSE.
+
+### d128
+
+Habilita soporte de instrucciones de lectura/escritura de registros del sistema de 128 bits. También habilita LSE128.
+
+### gcs
+
+Habilita soporte de la extensión Guarded Control Stack de Armv9.4-a.
+
+### the
+
+Habilita soporte de la extensión de endurecimiento de traducción de Armv8.9-a/9.4-a.
+
+### rcpc2
+
+Habilita la extensión RCpc2.
+
+### rcpc3
+
+Habilita la extensión RCpc3 (Release Consistency).
+
+### fp8
+
+Habilita la extensión fp8 (coma flotante de 8 bits).
+
+### fp8fma
+
+Habilita la extensión de multiplicación-acumulación fp8 (coma flotante de 8 bits).
+
+### ssve-fp8fma
+
+Habilita la extensión de multiplicación-acumulación fp8 (coma flotante de 8 bits) en modo streaming.
+
+### fp8dot4
+
+Habilita la extensión de producto escalar de cuatro vías de fp8 (coma flotante de 8 bits) a precisión simple.
+
+### ssve-fp8dot4
+
+Habilita la extensión de producto escalar de cuatro vías de fp8 (coma flotante de 8 bits) a precisión simple en modo streaming.
+
+### fp8dot2
+
+Habilita la extensión de producto escalar de dos vías de fp8 (coma flotante de 8 bits) a media precisión.
+
+### ssve-fp8dot2
+
+Habilita la extensión de producto escalar de dos vías de fp8 (coma flotante de 8 bits) a media precisión en modo streaming.
+
+### faminmax
+
+Habilita la extensión Floating Point Absolute Maximum/Minimum.
+
+### lut
+
+Habilita la extensión Lookup Table.
+
+### sme-lutv2
+
+Habilita la extensión SME Lookup Table v2 (LUTv2).
+
+### cpa
+
+Habilita las instrucciones Checked Pointer Arithmetic.
+
+### sve-b16b16
+
+Habilita la extensión SVE de coma flotante brain (`bf16`) sin ampliación. Solo tiene efecto cuando `sve2` o `sme2` también están habilitadas.
+
+### sve-bfscale
+
+Habilita la extensión SVE_BFSCALE.
+
+### poe2
+
+Habilita Permission Overlays Extension 2.
+
+### tev
+
+Habilita TIndex Exception-like Vector Extension.
+
+### tlbid
+
+Habilita TLBI Domains Extension.
+
+### gcie
+
+Habilita la extensión de interfaz de CPU GICv5 (Generic Interrupt Controller).
+
+### mpamv2
+
+Habilita registros de sistema MPAMv2.
+
+### lscp
+
+Habilita la extensión de pares de carga con adquisición y almacenamiento con liberación.
+
+### mops-go
+
+Habilita variantes de instrucciones MOPS que operan únicamente sobre etiquetas. También habilita instrucciones de aceleración de operaciones de memoria y Memory Tagging Extensions de Armv8.5-a.
+
+### sve2p3
+
+Habilita SVE2.3. También habilita instrucciones SVE2.2.
+
+### sme2p3
+
+Habilita SME2.3. También habilita instrucciones SME2.2.
+
+### f16f32dot
+
+Habilita instrucciones f16f32dot de Armv9.7-a. También habilita Advanced SIMD, coma flotante e instrucciones FP16 de Armv8.2-a.
+
+### sve-b16mm
+
+Habilita SVE B16MM Extension. También habilita SVE, Advanced SIMD y coma flotante.
+
+### mtetc
+
+Habilita operaciones sobre bloques de etiquetas de caché de datos. También habilita Memory Tagging Extensions de Armv8.5-a.
+
+### f16f32mm
+
+Habilita instrucciones f16f32mm de Armv9.7-a. También habilita Advanced SIMD, coma flotante e instrucciones FP16 de Armv8.2-a.
+
+### f16mm
+
+Habilita instrucciones f16mm. También habilita Advanced SIMD, coma flotante e instrucciones FP16 de Armv8.2-a.
+
+<!-- @end table -->
+
+La característica `crypto` implica `aes`, `sha2` y `simd`, que implica `fp`. A la inversa, `nofp` implica `nosimd`, que implica `nocrypto`, `noaes` y `nosha2`.
+
+<!-- @node Adapteva Epiphany Options -->
+
+## Adapteva Epiphany — Opciones
+
+Estas opciones `-m` se definen para Adapteva Epiphany:
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex mhalf-reg-file -->
+
+<!-- @opindex mno-half-reg-file -->
+
+### -mhalf-reg-file
+
+### -mno-half-reg-file
+
+No asigna ningún registro del intervalo `r32`...`r63`. Permite ejecutar el código en variantes de hardware que carecen de esos registros.
+
+<!-- @opindex mprefer-short-insn-regs -->
+
+<!-- @opindex mno-prefer-short-insn-regs -->
+
+### -mprefer-short-insn-regs
+
+### -mno-prefer-short-insn-regs
+
+Asigna preferentemente registros que permiten generar instrucciones cortas. Esto puede aumentar el número de instrucciones, de modo que puede reducir o incrementar el tamaño total del código.
+
+<!-- @opindex mbranch-cost -->
+
+### -mbranch-cost=num
+
+Establece el coste de los saltos en aproximadamente num instrucciones «simples». Es únicamente una heurística y no se garantizan resultados coherentes entre versiones.
+
+<!-- @opindex mcmove -->
+
+<!-- @opindex mno-cmove -->
+
+### -mcmove
+
+### -mno-cmove
+
+Habilita la generación de movimientos condicionales.
+
+<!-- @opindex mnops -->
+
+### -mnops=num
+
+Emite num NOP antes de cada segunda instrucción generada.
+
+<!-- @opindex mno-soft-cmpsf -->
+
+<!-- @opindex msoft-cmpsf -->
+
+### -mno-soft-cmpsf
+
+### -msoft-cmpsf
+
+Para comparaciones de coma flotante de precisión simple, emite una instrucción `fsub` y comprueba los indicadores. Es más rápido que una comparación por software, pero puede producir resultados incorrectos en presencia de NaN o cuando se comparan dos números pequeños distintos cuya diferencia se calcula como cero. El valor predeterminado es `-msoft-cmpsf`, que utiliza comparaciones por software más lentas, pero conformes a IEEE.
+
+<!-- @opindex mstack-offset -->
+
+### -mstack-offset=num
+
+Establece el desplazamiento entre la parte superior de la pila y su puntero. Por ejemplo, 8 significa que los ocho bytes del intervalo `sp+0...sp+7` pueden utilizarse en funciones hoja sin asignación de pila. Valores distintos de `8` o `16` no se han probado y probablemente no funcionen. La opción cambia la ABI: compilar un programa con un desplazamiento de pila distinto del utilizado para las bibliotecas generalmente no funciona. Puede servir para evaluar si otro desplazamiento produce mejor código, pero para construir programas funcionales con otro desplazamiento se recomienda configurar la cadena de herramientas con `--with-stack-offset=num`.
+
+<!-- @opindex mno-round-nearest -->
+
+<!-- @opindex mround-nearest -->
+
+### -mno-round-nearest
+
+### -mround-nearest
+
+`-mno-round-nearest` hace que el planificador presuponga que se ha establecido el modo de redondeo por truncamiento. El valor predeterminado es `-mround-nearest`.
+
+<!-- @opindex mlong-calls -->
+
+<!-- @opindex mno-long-calls -->
+
+### -mlong-calls
+
+Salvo indicación contraria mediante un atributo, presupone que todas las llamadas pueden estar fuera del intervalo de desplazamiento de las instrucciones `b` / `bl` y, por tanto, carga la dirección de función en un registro antes de efectuar una llamada (por lo demás directa). Es el valor predeterminado.
+
+<!-- @opindex mshort-calls -->
+
+<!-- @opindex mno-short-calls -->
+
+### -mshort-calls
+
+Salvo indicación contraria mediante un atributo, presupone que todas las llamadas directas están dentro del intervalo de las instrucciones `b` / `bl`, por lo que las utiliza para llamadas directas.
+
+El valor predeterminado es `-mlong-calls`. Obsérvese que `-mlong-calls` equivale a `-mno-short-calls`, y `-mno-long-calls` equivale a `-mshort-calls`.
+
+<!-- @opindex msmall16 -->
+
+<!-- @opindex mno-small16 -->
+
+### -msmall16
+
+### -mno-small16
+
+Presupone que las direcciones pueden cargarse como valores sin signo de 16 bits. No se aplica a direcciones de funciones para las que esté en vigor la semántica de `-mlong-calls`.
+
+<!-- @opindex mfp-mode -->
+
+### -mfp-mode=mode
+
+Establece el modo predominante de la unidad de coma flotante. Determina el modo de coma flotante proporcionado y esperado al llamar y retornar de funciones. Hacer que coincida con el modo que se necesita predominantemente al inicio de funciones puede reducir el tamaño y mejorar la velocidad de los programas evitando cambios de modo innecesarios.
+
+mode puede establecerse en uno de los valores siguientes:
+
+<!-- @table @samp -->
+
+#### caller
+
+Cualquier modo al entrar en la función es válido y se conserva o restaura al retornar y al llamar a otras funciones. Es útil para compilar bibliotecas u otras unidades que podrían incorporarse a programas con distintos modos predominantes de FPU, cuando la conveniencia de utilizar un solo archivo objeto compensa la sobrecarga de tamaño y velocidad de cambios de modo adicionales frente a una elección más específica.
+
 ---
 
 **Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas conserva sus valores originales. Revisión humana y cotejo HTML pendientes.
 
-**Punto de continuación:** bloque `0097-03-20-invoke.texi`.
+**Punto de continuación:** bloque `0099-03-20-invoke.texi`, continuación de -mfp-mode (Epiphany).
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md)
