@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0095–0098; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [invoke.texi, líneas 21145–22089](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L22089), blob `9207a021e64224b74d5019719c3d7e39a2663807`. GCC 16.1.0.
+**Estado:** traducción parcial, bloques 0095–0100; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [invoke.texi, líneas 21145–22782](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L22782), blob `9207a021e64224b74d5019719c3d7e39a2663807`. GCC 16.1.0.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0095, invoke.texi 21145–21414 -->
@@ -994,10 +994,839 @@ mode puede establecerse en uno de los valores siguientes:
 
 Cualquier modo al entrar en la función es válido y se conserva o restaura al retornar y al llamar a otras funciones. Es útil para compilar bibliotecas u otras unidades que podrían incorporarse a programas con distintos modos predominantes de FPU, cuando la conveniencia de utilizar un solo archivo objeto compensa la sobrecarga de tamaño y velocidad de cambios de modo adicionales frente a una elección más específica.
 
+
+<!-- Bloque 0099, invoke.texi 22090–22454 -->
+
+#### truncate
+
+Es el modo utilizado para cálculos de coma flotante con redondeo por truncamiento (es decir, hacia cero). Incluye la conversión de coma flotante a entero.
+
+#### round-nearest
+
+Es el modo utilizado para cálculos de coma flotante con redondeo al más próximo, al par en caso de empate.
+
+#### int
+
+Es el modo utilizado para realizar cálculos de enteros en la FPU, por ejemplo, multiplicación entera o multiplicación-acumulación entera.
+
+<!-- @end table -->
+
+El valor predeterminado es `-mfp-mode=caller`.
+
+<!-- @opindex mmay-round-for-trunc -->
+
+<!-- @opindex mno-may-round-for-trunc -->
+
+### -mmay-round-for-trunc
+
+### -mno-may-round-for-trunc
+
+Permite sustituir el truncamiento de coma flotante a entero por redondeo para ahorrar cambios de modo. Deshabilitada por defecto.
+
+<!-- @opindex mfp-iarith -->
+
+<!-- @opindex mno-fp-iarith -->
+
+### -mfp-iarith
+
+### -mno-fp-iarith
+
+Habilita el uso de la unidad de coma flotante para suma y resta de enteros. Deshabilitada por defecto.
+
+<!-- @opindex mno-split-lohi -->
+
+<!-- @opindex msplit-lohi -->
+
+<!-- @opindex mno-post-inc -->
+
+<!-- @opindex mpost-inc -->
+
+<!-- @opindex mno-postmodify -->
+
+<!-- @opindex mpost-modify -->
+
+### -msplit-lohi
+
+### -mno-split-lohi
+
+### -mpost-inc
+
+### -mno-post-inc
+
+### -mpost-modify
+
+### -mno-post-modify
+
+Ajustes de generación de código que controlan respectivamente la división de cargas de 32 bits, la generación de direcciones con postincremento y la generación de direcciones con modificación posterior. Los valores predeterminados son `msplit-lohi`, `-mpost-inc` y `-mpost-modify`.
+
+<!-- @opindex mno-vect-double -->
+
+<!-- @opindex mvect-double -->
+
+### -mno-vect-double
+
+Cambia el modo SIMD preferido a SImode. El valor predeterminado es `-mvect-double`, que utiliza DImode como modo SIMD preferido.
+
+<!-- @opindex max-vect-align -->
+
+### -max-vect-align=num
+
+Alineación máxima de los tipos en modo vectorial SIMD. num puede ser 4 u 8; el valor predeterminado es 8. Obsérvese que esto cambia la ABI, aunque muchas interfaces de funciones de biblioteca no se ven afectadas si no utilizan modos vectoriales SIMD en lugares que afecten al tamaño o alineación de los tipos pertinentes.
+
+<!-- @opindex msplit-vecmove-early -->
+
+<!-- @opindex mno-split-vecmove-early -->
+
+### -msplit-vecmove-early
+
+### -mno-split-vecmove-early
+
+Divide movimientos vectoriales en movimientos de una sola palabra antes de la recarga. En teoría puede mejorar la asignación de registros, pero hasta ahora parece ocurrir generalmente lo contrario.
+
+<!-- @opindex m1reg- -->
+
+### -m1reg-reg
+
+Especifica un registro para contener la constante −1, lo que acelera la carga de constantes negativas pequeñas y ciertas máscaras de bits. Los valores permitidos de reg son `r43` y `r63`, que especifican su uso como registro fijo, y `none`, que indica que no se utiliza ningún registro para este fin. El valor predeterminado es `-m1reg-none`.
+
+<!-- @end table -->
+
+<!-- @node AMD GCN Options -->
+
+## AMD GCN — Opciones
+
+<!-- @cindex AMD GCN Options -->
+
+Estas opciones se definen específicamente para el port AMD GCN.
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex march -->
+
+<!-- @opindex mtune -->
+
+### -march=gpu
+
+### -mtune=gpu
+
+Establece el tipo de arquitectura o ajuste para gpu. Los valores admitidos de gpu son:
+
+<!-- @table @samp -->
+
+#### gfx900
+
+Compila para dispositivos GCN5 Vega 10 (gfx900).
+
+#### gfx902
+
+Compila para dispositivos GCN5 Vega gfx902. (Experimental)
+
+#### gfx904
+
+Compila para dispositivos GCN5 Vega gfx904. (Experimental)
+
+#### gfx906
+
+Compila para dispositivos GCN5 Vega 20 (gfx906).
+
+#### gfx908
+
+Compila para dispositivos de la serie CDNA1 Instinct MI100 (gfx908).
+
+#### gfx909
+
+Compila para dispositivos GCN5 Vega gfx909. (Experimental)
+
+#### gfx90a
+
+Compila para dispositivos de la serie CDNA2 Instinct MI200 (gfx90a).
+
+#### gfx90c
+
+Compila para dispositivos GCN5 Vega 7 (gfx90c).
+
+#### gfx942
+
+Compila para dispositivos de la serie CDNA3 Instinct MI300 (gfx942). (Experimental)
+
+#### gfx950
+
+Compila para dispositivos CDNA3 gfx950. (Experimental)
+
+#### gfx9-generic
+
+Compila código genérico para dispositivos Vega, ejecutable en el siguiente subconjunto de dispositivos GFX9: gfx900, gfx902, gfx904, gfx906, gfx909 y gfx90c.
+
+#### gfx9-4-generic
+
+Compila código genérico para dispositivos CDNA3, ejecutable en el siguiente subconjunto de dispositivos GFX9: gfx942 y gfx950. (Experimental)
+
+#### gfx1030
+
+Compila para dispositivos RDNA2 gfx1030 (serie GFX10).
+
+#### gfx1031
+
+Compila para dispositivos RDNA2 gfx1031 (serie GFX10). (Experimental)
+
+#### gfx1032
+
+Compila para dispositivos RDNA2 gfx1032 (serie GFX10). (Experimental)
+
+#### gfx1033
+
+Compila para dispositivos RDNA2 gfx1033 (serie GFX10). (Experimental)
+
+#### gfx1034
+
+Compila para dispositivos RDNA2 gfx1034 (serie GFX10). (Experimental)
+
+#### gfx1035
+
+Compila para dispositivos RDNA2 gfx1035 (serie GFX10). (Experimental)
+
+#### gfx1036
+
+Compila para dispositivos RDNA2 gfx1036 (serie GFX10).
+
+#### gfx10-3-generic
+
+Compila código genérico para dispositivos GFX10-3, ejecutable en gfx1030, gfx1031, gfx1032, gfx1033, gfx1034, gfx1035 y gfx1036.
+
+#### gfx1100
+
+Compila para dispositivos RDNA3 gfx1100 (serie GFX11).
+
+#### gfx1101
+
+Compila para dispositivos RDNA3 gfx1101 (serie GFX11). (Experimental)
+
+#### gfx1102
+
+Compila para dispositivos RDNA3 gfx1102 (serie GFX11). (Experimental)
+
+#### gfx1103
+
+Compila para dispositivos RDNA3 gfx1103 (serie GFX11).
+
+#### gfx1150
+
+Compila para dispositivos RDNA3 gfx1150 (serie GFX11). (Experimental)
+
+#### gfx1151
+
+Compila para dispositivos RDNA3 gfx1151 (serie GFX11). (Experimental)
+
+#### gfx1152
+
+Compila para dispositivos RDNA3 gfx1152 (serie GFX11). (Experimental)
+
+#### gfx1153
+
+Compila para dispositivos RDNA3 gfx1153 (serie GFX11). (Experimental)
+
+#### gfx11-generic
+
+Compila código genérico para dispositivos GFX11, ejecutable en gfx1100, gfx1101, gfx1102, gfx1103, gfx1150, gfx1151, gfx1152 y gfx1153.
+
+<!-- @end table -->
+
+<!-- @opindex mgang-private-size -->
+
+### -mgang-private-size=bytes
+
+Establece la cantidad de memoria local data-share (LDS) que se reservará para variables privadas de gang. El valor predeterminado es 512.
+
+<!-- @opindex msram-ecc -->
+
+### -msram-ecc=on
+
+### -msram-ecc=off
+
+### -msram-ecc=any
+
+Compila binarios adecuados para dispositivos con SRAM-ECC habilitada, deshabilitada o en cualquiera de ambos modos. En ciertos dispositivos puede habilitarse por proceso. El código compilado debe coincidir con el modo del dispositivo. El valor predeterminado es `any` para dispositivos que lo admiten.
+
+<!-- @opindex mxnack -->
+
+### -mxnack=on
+
+### -mxnack=off
+
+### -mxnack=any
+
+Compila binarios adecuados para dispositivos con XNACK habilitada, deshabilitada o en cualquiera de ambos modos. Algunos dispositivos requieren siempre XNACK y otros permiten al usuario configurarla. El código compilado debe coincidir con el modo del dispositivo. El valor predeterminado es `-mxnack=any` en dispositivos que admiten Unified Shared Memory y `-mxnack=no` en los demás.
+
+<!-- @opindex Wopenacc-dims -->
+
+<!-- @opindex Wno-openacc-dims -->
+
+### -Wopenacc-dims
+
+### -Wno-openacc-dims
+
+Controla las advertencias sobre dimensiones OpenACC inválidas.
+
+<!-- @end table -->
+
+<!-- @node ARC Options -->
+
+## ARC — Opciones
+
+<!-- @cindex ARC options -->
+
+Las opciones siguientes controlan la variante de arquitectura para la que se compila el código:
+
+<!-- @c architecture variants -->
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex mbarrel-shifter -->
+
+<!-- @opindex mno-barrel-shifter -->
+
+### -mbarrel-shifter
+
+Genera instrucciones admitidas por el desplazador de barril (barrel shifter). Es el valor predeterminado salvo que esté en vigor `-mcpu=ARC601` o `-mcpu=ARCEM`.
+
+<!-- @opindex mjli-always -->
+
+<!-- @opindex mno-mjli-always -->
+
+### -mjli-always
+
+Fuerza las llamadas a funciones mediante la instrucción jli_s. Solo es válida para ARCv2.
+
+<!-- @opindex mcpu -->
+
+### -mcpu=cpu
+
+Establece tipo de arquitectura, uso de registros y parámetros de planificación de instrucciones para cpu. Existen también opciones abreviadas como alias por compatibilidad y comodidad. Los valores admitidos son:
+
+<!-- @table @samp -->
+
+<!-- @opindex mA6 -->
+
+<!-- @opindex mARC600 -->
+
+#### arc600
+
+Compila para ARC600. Alias: `-mA6`, `-mARC600`.
+
+<!-- @opindex mARC601 -->
+
+#### arc601
+
+Compila para ARC601. Alias: `-mARC601`.
+
+<!-- @opindex mA7 -->
+
+<!-- @opindex mARC700 -->
+
+#### arc700
+
+Compila para ARC700. Alias: `-mA7`, `-mARC700`. Es el valor predeterminado si se configura con `--with-cpu=arc700`.
+
+#### arcem
+
+Compila para ARC EM.
+
+#### archs
+
+Compila para ARC HS.
+
+#### em
+
+Compila para CPU ARC EM sin extensiones de hardware.
+
+#### em4
+
+Compila para CPU ARC EM4.
+
+#### em4_dmips
+
+Compila para CPU ARC EM4 DMIPS.
+
+#### em4_fpus
+
+Compila para CPU ARC EM4 DMIPS con extensión de coma flotante de precisión simple.
+
+#### em4_fpuda
+
+Compila para CPU ARC EM4 DMIPS con instrucciones de coma flotante de precisión simple y asistencia de doble precisión.
+
+#### hs
+
+Compila para CPU ARC HS sin extensiones de hardware salvo instrucciones atómicas.
+
+#### hs34
+
+Compila para CPU ARC HS34.
+
+#### hs38
+
+Compila para CPU ARC HS38.
+
+#### hs38_linux
+
+Compila para CPU ARC HS38 con todas las extensiones de hardware activadas.
+
+#### hs4x
+
+Compila para CPU ARC HS4x.
+
+#### hs4xd
+
+Compila para CPU ARC HS4xD.
+
+#### hs4x_rel31
+
+Compila para CPU ARC HS4x versión 3.10a.
+
+#### arc600_norm
+
+Compila para CPU ARC 600 con instrucciones `norm` habilitadas.
+
+#### arc600_mul32x16
+
+Compila para CPU ARC 600 con `norm` y multiplicación de 32×16 bits habilitadas.
+
+#### arc600_mul64
+
+Compila para CPU ARC 600 con `norm` e instrucciones de la familia `mul64` habilitadas.
+
+#### arc601_norm
+
+Compila para CPU ARC 601 con instrucciones `norm` habilitadas.
+
+#### arc601_mul32x16
+
+Compila para CPU ARC 601 con `norm` y multiplicación de 32×16 bits habilitadas.
+
+#### arc601_mul64
+
+Compila para CPU ARC 601 con `norm` e instrucciones de la familia `mul64` habilitadas.
+
+#### nps400
+
+Compila para ARC 700 en chip NPS400.
+
+#### em_mini
+
+Compila para configuración minimalista ARC EM con conjunto reducido de registros.
+
+<!-- @end table -->
+
+<!-- @opindex mdpfp -->
+
+<!-- @opindex mno-dpfp -->
+
+<!-- @opindex mdpfp-compact -->
+
+<!-- @opindex mno-dpfp-compact -->
+
+### -mdpfp
+
+### -mdpfp-compact
+
+Genera instrucciones FPX de doble precisión, ajustadas para la implementación compacta.
+
+<!-- @opindex mdpfp-fast -->
+
+<!-- @opindex mno-dpfp-fast -->
+
+### -mdpfp-fast
+
+Genera instrucciones FPX de doble precisión, ajustadas para la implementación rápida.
+
+<!-- @opindex mno-dpfp-lrsr -->
+
+<!-- @opindex mdpfp-lrsr -->
+
+### -mno-dpfp-lrsr
+
+### -mdpfp-lrsr
+
+Controla si las instrucciones `lr` y `sr` utilizan registros auxiliares de la extensión FPX. Habilitada por defecto.
+
+<!-- @opindex mea -->
+
+<!-- @opindex mno-ea -->
+
+<!-- Bloque 0100, invoke.texi 22455–22782 -->
+
+### -mea
+
+Genera instrucciones aritméticas extendidas. Actualmente solo se admiten `divaw`, `adds`, `subs` y `sat16`. Solo válida para `-mcpu=ARC700`.
+
+<!-- @opindex mmul32x16 -->
+
+<!-- @opindex mno-mul32x16 -->
+
+### -mmul32x16
+
+Genera instrucciones de multiplicación y multiplicación-acumulación de 32×16 bits.
+
+<!-- @opindex mmul64 -->
+
+<!-- @opindex mno-mul64 -->
+
+### -mmul64
+
+Genera instrucciones `mul64` y `mulu64`. Solo válida para `-mcpu=ARC600`.
+
+<!-- @opindex mnorm -->
+
+<!-- @opindex mno-norm -->
+
+### -mnorm
+
+Genera instrucciones `norm`. Es el valor predeterminado si está en vigor `-mcpu=ARC700`.
+
+<!-- @opindex mspfp -->
+
+<!-- @opindex mno-spfp -->
+
+<!-- @opindex mspfp-compact -->
+
+<!-- @opindex mno-spfp-compact -->
+
+### -mspfp
+
+### -mspfp-compact
+
+Genera instrucciones FPX de precisión simple, ajustadas para la implementación compacta.
+
+<!-- @opindex mspfp-fast -->
+
+<!-- @opindex mno-spfp-fast -->
+
+### -mspfp-fast
+
+Genera instrucciones FPX de precisión simple, ajustadas para la implementación rápida.
+
+<!-- @opindex msimd -->
+
+<!-- @opindex mno-simd -->
+
+### -msimd
+
+Habilita la generación de instrucciones ARC SIMD mediante funciones incorporadas específicas del objetivo. Solo válida para `-mcpu=ARC700`.
+
+<!-- @opindex msoft-float -->
+
+### -msoft-float
+
+Esta opción se ignora; solo se proporciona por compatibilidad. De manera predeterminada se emite código de coma flotante por software, que puede anularse mediante opciones FPX: `-mspfp`, `-mspfp-compact` o `-mspfp-fast` para precisión simple, y `-mdpfp`, `-mdpfp-compact` o `-mdpfp-fast` para doble precisión.
+
+<!-- @opindex mswap -->
+
+<!-- @opindex mno-swap -->
+
+### -mswap
+
+Genera instrucciones `swap`.
+
+<!-- @opindex matomic -->
+
+<!-- @opindex mno-atomic -->
+
+### -matomic
+
+Habilita el uso de la extensión de carga bloqueada/almacenamiento condicional para implementar funciones incorporadas de memoria atómica. No disponible para núcleos ARC 6xx ni ARC EM.
+
+<!-- @opindex mdiv-rem -->
+
+<!-- @opindex mno-div-rem -->
+
+### -mdiv-rem
+
+Habilita instrucciones `div` y `rem` para núcleos ARCv2.
+
+<!-- @opindex mcode-density -->
+
+<!-- @opindex mno-code-density -->
+
+### -mcode-density
+
+### -mno-code-density
+
+Habilita instrucciones de densidad de código para ARC EM. Activada por defecto para ARC HS.
+
+<!-- @opindex mll64 -->
+
+<!-- @opindex mno-ll64 -->
+
+### -mll64
+
+Habilita operaciones dobles de carga/almacenamiento para núcleos ARC HS.
+
+<!-- @opindex mtp-regno -->
+
+### -mtp-regno=regno
+
+Especifica el número de registro del puntero de hilo.
+
+<!-- @opindex mbitops -->
+
+<!-- @opindex mno-bitops -->
+
+### -mbitops
+
+Habilita el uso de operaciones de bits NPS400.
+
+<!-- @opindex mcmem -->
+
+<!-- @opindex mno-cmem -->
+
+### -mcmem
+
+Habilita el uso de la extensión xld/xst de NPS400.
+
+<!-- @opindex mmpy-option -->
+
+### -mmpy-option=multo
+
+Compila código ARCv2 con una opción de diseño del multiplicador. Puede especificarla mediante una cadena o un valor numérico para multo. `wlh1` es el valor predeterminado. Se reconocen los valores siguientes:
+
+<!-- @table @samp -->
+
+#### 0
+
+#### none
+
+No hay multiplicador disponible.
+
+#### 1
+
+#### w
+
+Multiplicador 16×16, completamente segmentado (pipelined). Se habilitan `mpyw` y `mpyuw`.
+
+#### 2
+
+#### wlh1
+
+Multiplicador 32×32, completamente segmentado (una etapa). Se habilitan adicionalmente `mpy`, `mpyu`, `mpym`, `mpymu` y `mpy_s`.
+
+#### 3
+
+#### wlh2
+
+Multiplicador 32×32, completamente segmentado (dos etapas). Se habilitan adicionalmente `mpy`, `mpyu`, `mpym`, `mpymu` y `mpy_s`.
+
+#### 4
+
+#### wlh3
+
+Dos multiplicadores 16×16, bloqueantes y secuenciales. Se habilitan adicionalmente `mpy`, `mpyu`, `mpym`, `mpymu` y `mpy_s`.
+
+#### 5
+
+#### wlh4
+
+Un multiplicador 16×16, bloqueante y secuencial. Se habilitan adicionalmente `mpy`, `mpyu`, `mpym`, `mpymu` y `mpy_s`.
+
+#### 6
+
+#### wlh5
+
+Un multiplicador 32×4, bloqueante y secuencial. Se habilitan adicionalmente `mpy`, `mpyu`, `mpym`, `mpymu` y `mpy_s`.
+
+#### 7
+
+#### plus_dmpy
+
+Compatibilidad SIMD de ARC HS.
+
+#### 8
+
+#### plus_macd
+
+Compatibilidad SIMD de ARC HS.
+
+#### 9
+
+#### plus_qmacw
+
+Compatibilidad SIMD de ARC HS.
+
+<!-- @end table -->
+
+Esta opción solo está disponible para núcleos ARCv2.
+
+<!-- @opindex mfpu -->
+
+### -mfpu=fpu
+
+Habilita soporte de extensiones de hardware de coma flotante específicas para núcleos ARCv2. Los valores admitidos de fpu son:
+
+<!-- @table @samp -->
+
+#### fpus
+
+Habilita soporte de extensiones de hardware de coma flotante de precisión simple.
+
+#### fpud
+
+Habilita soporte de extensiones de hardware de coma flotante de doble precisión. También habilita la extensión de precisión simple. No disponible para ARC EM.
+
+#### fpuda
+
+Habilita soporte de extensiones de hardware de coma flotante de doble precisión mediante instrucciones de asistencia de doble precisión. También habilita la extensión de precisión simple. Solo disponible para ARC EM.
+
+#### fpuda_div
+
+Habilita soporte de extensiones de hardware de coma flotante de doble precisión mediante instrucciones de asistencia de doble precisión. También habilita las extensiones de coma flotante de precisión simple, raíz cuadrada y división. Solo disponible para ARC EM.
+
+#### fpuda_fma
+
+Habilita soporte de extensiones de hardware de coma flotante de doble precisión mediante instrucciones de asistencia de doble precisión. También habilita las extensiones de precisión simple y multiplicación y suma fusionadas. Solo disponible para ARC EM.
+
+#### fpuda_all
+
+Habilita soporte de extensiones de hardware de coma flotante de doble precisión mediante instrucciones de asistencia de doble precisión. También habilita todas las extensiones de hardware de precisión simple. Solo disponible para ARC EM.
+
+#### fpus_div
+
+Habilita soporte de extensiones de hardware de coma flotante de precisión simple, raíz cuadrada y división.
+
+#### fpud_div
+
+Habilita soporte de extensiones de hardware de coma flotante de doble precisión, raíz cuadrada y división. Incluye la opción `fpus_div`. No disponible para ARC EM.
+
+#### fpus_fma
+
+Habilita soporte de extensiones de hardware de coma flotante de precisión simple y multiplicación y suma fusionadas.
+
+#### fpud_fma
+
+Habilita soporte de extensiones de hardware de coma flotante de doble precisión y multiplicación y suma fusionadas. Incluye la opción `fpus_fma`. No disponible para ARC EM.
+
+#### fpus_all
+
+Habilita soporte de todas las extensiones de hardware de coma flotante de precisión simple.
+
+#### fpud_all
+
+Habilita soporte de todas las extensiones de hardware de coma flotante de precisión simple y doble. No disponible para ARC EM.
+
+<!-- @end table -->
+
+<!-- @opindex mirq-ctrl-saved -->
+
+### -mirq-ctrl-saved=register-range, blink, lp_count
+
+Especifica registros de propósito general que el procesador guarda/restaura automáticamente al entrar y salir de una interrupción. register-range se especifica como dos registros separados por un guion. El intervalo siempre comienza por `r0`, con límite superior en el registro `fp`. blink y lp_count son opcionales. Solo válida para núcleos ARC EM y ARC HS.
+
+<!-- @opindex mrgf-banked-regs -->
+
+### -mrgf-banked-regs=number
+
+Especifica el número de registros replicados en el segundo banco de registros al entrar en una interrupción rápida. Las interrupciones rápidas tienen el nivel de prioridad más alto P0. Solo guardan los registros PC y STATUS32 para evitar transacciones de memoria durante las secuencias de entrada y salida. Utilice esta opción si utiliza interrupciones rápidas en un procesador de la familia ARC V2. Valores permitidos: 4, 8, 16 y 32.
+
+<!-- @opindex mlpc-width -->
+
+### -mlpc-width=width
+
+Especifica la anchura del registro `lp_count`. Los valores válidos de width son 8, 16, 20, 24, 28 y 32 bits. La anchura predeterminada es fija de 32 bits. Si es inferior a 32, el compilador no intenta transformar los bucles del programa para utilizar el mecanismo de bucle sin retardo salvo que se sepa que `lp_count` puede contener el valor necesario del contador. Según la anchura, el compilador y la biblioteca de ejecución podrían seguir utilizando el mecanismo para diversas necesidades. Define la macro `__ARC_LPC_WIDTH__` con el valor de width.
+
+<!-- @opindex mrf16 -->
+
+<!-- @opindex mno-rf16 -->
+
+### -mrf16
+
+Indica al compilador que genere código para un banco de 16 registros. Define la macro de preprocesador `__ARC_RF16__`.
+
+<!-- @opindex mbranch-index -->
+
+<!-- @opindex mno-branch-index -->
+
+### -mbranch-index
+
+Habilita el uso de instrucciones `bi` o `bih` para implementar tablas de salto.
+
+<!-- @end table -->
+
+Las opciones siguientes se transmiten al ensamblador y también definen símbolos de macro del preprocesador.
+
+<!-- @c Flags used by the assembler, but for which we define preprocessor -->
+
+<!-- @c macro symbols as well. -->
+
+<!-- @table @gcctabopt -->
+
+<!-- @c ARC700 4.10 extension instruction -->
+
+<!-- @opindex mlock -->
+
+<!-- @opindex mno-lock -->
+
+### -mlock
+
+Se transmite al ensamblador para habilitar la extensión de carga bloqueada/almacenamiento condicional. También establece el símbolo de preprocesador `__Xlock`.
+
+<!-- @c ARC700 4.10 extension instruction -->
+
+<!-- @opindex mswape -->
+
+<!-- @opindex mno-swape -->
+
+### -mswape
+
+Se transmite al ensamblador para habilitar la instrucción de extensión de intercambio del orden de bytes. También establece el símbolo de preprocesador `__Xswape`.
+
+<!-- @opindex mxy -->
+
+<!-- @opindex mno-xy -->
+
+### -mxy
+
+Se transmite al ensamblador para habilitar la extensión de memoria XY. También establece el símbolo de preprocesador `__Xxy`.
+
+<!-- @end table -->
+
+Las opciones siguientes controlan cómo se anota el código ensamblador:
+
+<!-- @c Assembly annotation options -->
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex misize -->
+
+<!-- @opindex mno-isize -->
+
+### -misize
+
+Anota instrucciones ensamblador con direcciones estimadas.
+
+<!-- @end table -->
+
+Las opciones siguientes se transmiten al enlazador:
+
+<!-- @c options passed through to the linker -->
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex marclinux -->
+
+<!-- @opindex mno-arclinux -->
+
+### -marclinux
+
+### -mno-arclinux
+
+Se transmite al enlazador para especificar el uso de la emulación `arclinux`. Está habilitada de manera predeterminada en cadenas de herramientas construidas para objetivos `arc-linux-uclibc` y `arceb-linux-uclibc` cuando no se solicita generación de perfiles.
+
+<!-- @opindex marclinux_prof -->
+
+<!-- @opindex mno-arclinux_prof -->
+
 ---
 
 **Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas conserva sus valores originales. Revisión humana y cotejo HTML pendientes.
 
-**Punto de continuación:** bloque `0099-03-20-invoke.texi`, continuación de -mfp-mode (Epiphany).
+**Punto de continuación:** bloque `0101-03-20-invoke.texi`, entrada -marclinux_prof (ARC).
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md)
