@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0021–0030; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 6566–9034](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L9034) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción parcial, bloques 0021–0031; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 6566–9285](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L9285) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- @node Warning Options
@@ -1842,10 +1842,183 @@ Advierte sobre casos en los que añadir un atributo puede resultar beneficioso. 
 
 Advierte sobre funciones que podrían ser candidatas a los atributos `pure`, `const`, `noreturn`, `malloc` o `returns_nonnull`. El compilador solo advierte sobre funciones visibles en otras unidades de compilación o (en el caso de `pure` y `const`) si no puede demostrar que la función retorna normalmente. Una función retorna normalmente si no contiene un bucle infinito ni retorna de manera anómala lanzando una excepción, llamando a `abort` o provocando una trampa. Este análisis requiere la opción `-fipa-pure-const`, que está habilitada de manera predeterminada con `-O` y niveles superiores. Los niveles superiores de optimización mejoran la precisión del análisis.
 
+<!-- Marcas de índice del bloque 0031
+@opindex Wsuggest-attribute=cold
+@opindex Wno-suggest-attribute=cold
+@opindex Wno-alloc-size
+@opindex Walloc-size
+@opindex Wno-alloc-zero
+@opindex Walloc-zero
+@opindex Wcalloc-transposed-args
+@opindex Wno-calloc-transposed-args
+@opindex Walloc-size-larger-than=
+@opindex Wno-alloc-size-larger-than
+@opindex Wno-alloc-size-larger-than
+@opindex Wno-alloca
+@opindex Walloca
+@opindex Wno-auto-profile
+@opindex Wauto-profile
+@opindex Wcannot-profile
+@opindex Wno-cannot-profile
+@opindex Walloca-larger-than=
+@opindex Wno-alloca-larger-than
+@opindex Wno-alloca-larger-than
+@opindex Warith-conversion
+@opindex Wno-arith-conversion
+@opindex Wno-array-bounds
+@opindex Warray-bounds
+@opindex Wunterminated-string-initialization
+@opindex Wno-unterminated-string-initialization
+@opindex Warray-compare
+@opindex Wno-array-compare
+-->
+
+#### -Wsuggest-attribute=format / -Wmissing-format-attribute
+
+Advierte sobre punteros a funciones que podrían ser candidatos a atributos `format`. Téngase en cuenta que solo son posibles candidatos, no candidatos seguros. GCC supone que los punteros a funciones con atributos `format` que se utilizan en asignaciones, inicializaciones, paso de parámetros o sentencias de retorno deberían tener un atributo `format` correspondiente en el tipo resultante. Es decir, el lado izquierdo de la asignación o inicialización, el tipo de la variable parámetro o el tipo de retorno de la función que los contiene, respectivamente, también deberían tener un atributo `format` para evitar la advertencia.
+
+GCC también advierte sobre definiciones de funciones que podrían ser candidatas a atributos `format`. De nuevo, solo son posibles candidatos. GCC supone que los atributos `format` podrían ser apropiados para cualquier función que llame a una función como `vprintf` o `vscanf`, pero esto no siempre es así, y puede que no se detecten algunas funciones para las que sean apropiados los atributos `format`.
+
+#### -Wsuggest-attribute=cold
+
+Advierte sobre funciones que podrían ser candidatas al atributo `cold`. Esto se basa en la detección estática y, por lo general, solo advierte sobre funciones que siempre conducen a una llamada a otra función `cold`, como las envolturas de `throw` de C++ o las funciones de notificación de errores fatales que conducen a `abort`.
+
+### -Walloc-size
+
+Advierte sobre llamadas a funciones de asignación decoradas con el atributo `alloc_size` que especifican un tamaño insuficiente para el tipo apuntado por el puntero al que se asigna el resultado, incluidas las llamadas a las formas incorporadas de las funciones `aligned_alloc`, `alloca`, `calloc`, `malloc` y `realloc`.
+
+### -Walloc-zero
+
+Advierte sobre llamadas a funciones de asignación decoradas con el atributo `alloc_size` que especifican cero bytes, incluidas las llamadas a las formas incorporadas de las funciones `aligned_alloc`, `alloca`, `calloc`, `malloc` y `realloc`. Debido a que el comportamiento de estas funciones al llamarlas con tamaño cero difiere entre implementaciones (y, en el caso de `realloc`, ha quedado obsoleto), depender de él puede provocar errores sutiles de portabilidad y debe evitarse.
+
+### -Wcalloc-transposed-args
+
+Advierte sobre llamadas a funciones de asignación decoradas con el atributo `alloc_size` con dos argumentos, que utilizan el operador `sizeof` en el primer argumento de tamaño y no lo utilizan en el segundo. Esta es una advertencia de estilo de codificación. El primer argumento de `calloc` está documentado como el número de elementos del array, mientras que el segundo es el tamaño de cada elemento, por lo que se prefiere `calloc (n, sizeof (int))` a `calloc (sizeof (int), n)`. Si el uso de `sizeof` en el primer argumento y no en el segundo es intencionado, la advertencia puede suprimirse utilizando `calloc (sizeof (struct S) + 0, n)` o `calloc (1 * sizeof (struct S), 4)`, o utilizando también `sizeof` en el segundo argumento.
+
+### -Walloc-size-larger-than=byte-size
+
+Advierte sobre llamadas a funciones decoradas con el atributo `alloc_size` que intentan asignar objetos mayores que el número de bytes especificado, o cuando el resultado del cálculo del tamaño en un tipo entero de precisión infinita superaría el valor de `PTRDIFF_MAX` en el objetivo. `-Walloc-size-larger-than=PTRDIFF_MAX` está habilitada de manera predeterminada. Las advertencias controladas por la opción pueden deshabilitarse especificando un *byte-size* de `SIZE_MAX` o superior, o mediante `-Wno-alloc-size-larger-than`. Véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html).
+
+### -Wno-alloc-size-larger-than
+
+Deshabilita las advertencias de `-Walloc-size-larger-than=`. La opción equivale a `-Walloc-size-larger-than=SIZE_MAX` o superior.
+
+### -Walloca
+
+Esta opción advierte sobre todos los usos de `alloca` en el código fuente.
+
+### -Wauto-profile
+
+Emite advertencias sobre incoherencias de auto-profile.
+
+### -Wcannot-profile
+
+Advierte cuando se solicitó instrumentación para la generación de perfiles, pero no pudo aplicarse a una función determinada.
+
+### -Walloca-larger-than=byte-size
+
+Esta opción advierte sobre llamadas a `alloca` con un argumento entero cuyo valor es cero o que no está acotado por un predicado de control que limite su valor como máximo a *byte-size*. También advierte sobre llamadas a `alloca` en las que se desconoce el valor del límite. Los argumentos de tipos no enteros se consideran no acotados, aunque parezcan estar restringidos al intervalo esperado.
+
+Por ejemplo, un caso acotado de `alloca` podría ser:
+
+~~~c
+void func (size_t n)
+{
+  void *p;
+  if (n <= 1000)
+    p = alloca (n);
+  else
+    p = malloc (n);
+  f (p);
+}
+~~~
+
+En el ejemplo anterior, pasar `-Walloca-larger-than=1000` no emitiría una advertencia porque se sabe que la llamada a `alloca` es de 1000 bytes como máximo. Sin embargo, si se pasara `-Walloca-larger-than=500`, el compilador emitiría una advertencia.
+
+Por otra parte, los usos no acotados son usos de `alloca` sin un predicado de control que restrinja su argumento entero. Por ejemplo:
+
+~~~c
+void func ()
+{
+  void *p = alloca (n);
+  f (p);
+}
+~~~
+
+Si se pasara `-Walloca-larger-than=500`, lo anterior provocaría una advertencia, pero esta vez debido a la falta de comprobación de límites.
+
+Téngase en cuenta que incluso código aparentemente correcto que utilice enteros con signo podría provocar una advertencia:
+
+~~~c
+void func (signed int n)
+{
+  if (n < 500)
+    {
+      p = alloca (n);
+      f (p);
+    }
+}
+~~~
+
+En el ejemplo anterior, *n* podría ser negativo, lo que haría que se convirtiera implícitamente un argumento mayor de lo esperado en la llamada a `alloca`.
+
+Esta opción también advierte cuando `alloca` se utiliza en un bucle.
+
+`-Walloca-larger-than=PTRDIFF_MAX` está habilitada de manera predeterminada, pero por lo general solo es eficaz cuando `-ftree-vrp` está activa (predeterminada para `-O2` y superiores).
+
+Véase también `-Wvla-larger-than=byte-size`.
+
+### -Wno-alloca-larger-than
+
+Deshabilita las advertencias de `-Walloca-larger-than=`. La opción equivale a `-Walloca-larger-than=SIZE_MAX` o superior.
+
+### -Warith-conversion
+
+Advierte sobre conversiones implícitas procedentes de operaciones aritméticas incluso cuando la conversión de los operandos al mismo tipo no puede cambiar sus valores. Esto afecta a las advertencias de `-Wconversion`, `-Wfloat-conversion` y `-Wsign-conversion`.
+
+~~~c
+void f (char c, int i)
+{
+  c = c + i; // warns with -Wconversion
+  c = c + 1; // only warns with -Warith-conversion
+}
+~~~
+
+### -Warray-bounds / -Warray-bounds=n
+
+Advierte sobre subíndices o desplazamientos fuera de los límites de los arrays. Esta advertencia está habilitada por `-Wall`. Es más eficaz cuando `-ftree-vrp` está activa (predeterminada para `-O2` y superiores), pero se emite un subconjunto de casos incluso sin optimización.
+
+De manera predeterminada, el array final de una estructura se tratará como miembro de array flexible por `-Warray-bounds` o `-Warray-bounds=n` si se declara como miembro de array flexible según el estándar C99 en adelante (`[]`), extensión de GCC de array de longitud cero (`[0]`) o array de un elemento (`[1]`). Como resultado, no se advierte de manera predeterminada sobre subíndices o desplazamientos fuera de los límites de arrays de longitud cero o de un elemento.
+
+Puede añadir la opción `-fstrict-flex-arrays` o `-fstrict-flex-arrays=level` para controlar cómo esta opción trata el array final de una estructura como miembro de array flexible:
+
+- Cuando *level* <= 1, no cambia el comportamiento predeterminado.
+- Cuando *level*=2, se emitirán advertencias adicionales sobre subíndices o desplazamientos fuera de los límites de arrays de un elemento.
+- Cuando *level*=3, además de *level*=2, se emitirán advertencias adicionales sobre subíndices o desplazamientos fuera de los límites de arrays de longitud cero.
+
+#### -Warray-bounds=1
+
+Este es el nivel de advertencia predeterminado de `-Warray-bounds` y está habilitado por `-Wall`; los niveles superiores no lo están y deben solicitarse explícitamente.
+
+#### -Warray-bounds=2
+
+Este nivel de advertencia también advierte sobre los resultados intermedios de la aritmética de punteros que pueden producir valores fuera de los límites. Este nivel puede producir un mayor número de falsos positivos y está desactivado de manera predeterminada.
+
+### -Wunterminated-string-initialization (solo C y Objective-C)
+
+Advierte sobre arrays de caracteres inicializados como secuencias de caracteres sin terminación mediante un literal de cadena, a menos que la declaración que se está inicializando tenga el atributo `nonstring`. Por ejemplo:
+
+~~~c
+char arr[3] = "foo"; /* Warning.  */
+char arr2[3] __attribute__((nonstring)) = "bar"; /* No warning.  */
+~~~
+
+Esta advertencia está habilitada por `-Wextra`. Si está habilitada `-Wc++-compat`, la advertencia tiene una redacción ligeramente diferente y advierte incluso si la declaración que se está inicializando tiene la advertencia `nonstring`, ya que en C++ tales inicializaciones son un error.
+
 ---
 
 **Nota editorial (fuera de la traducción):** los bloques 0021–0028 cubren las líneas 6566–8556 de forma consecutiva. Los archivos 0025–0028 coinciden por SHA de blob con la rama de exportación. Se ha conservado la autorreferencia del texto de -Wuse-after-free=2 («As at level 2»), así como la notación @= con su variable de operador y el identificador parm en la explicación de -Wunused-but-set-variable=3. La referencia temporal al estándar C++17 en -Wsequence-point sigue la redacción del original. Se conservan las grafías `-Wc++17compat` y `-Wc++20compat`, las entradas repetidas de `-Wincompatible-pointer-types` y los ejemplos tal como aparecen en la fuente aportada, incluido `void n (S<N>) {2}` y los tamaños de búfer de 13 y 23 bytes. Los comentarios de código se conservan en inglés; las marcas Texinfo de índice quedan en comentarios Markdown, y las tablas anidadas se representan mediante encabezados de nivel inferior. No se han ejecutado ejemplos ni reconstruido índices generales. Pendientes revisión humana y cotejo completo con el HTML oficial.
 
-**Punto de continuación:** bloque `0031-03-09-invoke.texi`, entrada `-Wsuggest-attribute=format`.
+**Punto de continuación:** bloque `0032-03-09-invoke.texi`, entrada `-Warray-compare`.
 
 [Anterior: 3.8](03-08-formato-diagnosticos.md) · [Índice](README.md) · 3.10 pendiente.
