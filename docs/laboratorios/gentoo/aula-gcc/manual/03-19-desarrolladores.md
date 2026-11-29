@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0089–0092; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 19714–20840](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L19714-L20840) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción de la sección completa según la cola Texinfo, bloques 0089–0094; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 19714–21144](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L19714-L21144) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 Esta sección describe opciones de línea de órdenes que interesan principalmente a desarrolladores de GCC, incluidas las destinadas a apoyar las pruebas del compilador y la investigación de defectos y problemas de rendimiento en tiempo de compilación. Incluye opciones que producen volcados de depuración en diversos puntos de la compilación, imprimen estadísticas como el uso de memoria y tiempo de ejecución, e imprimen información sobre la configuración de GCC, como dónde busca bibliotecas. Rara vez necesitará utilizar estas opciones para tareas ordinarias de compilación y enlace.
@@ -1184,10 +1184,302 @@ En caso contrario, esta opción hace que el compilador imprima el nombre de cada
 @opindex fno-time-report
 -->
 
+### -ftime-report
+
+Hace que el compilador imprima en stderr algunas estadísticas sobre el tiempo consumido por cada pasada al finalizar.
+
+Si se solicitó la salida de diagnósticos SARIF mediante `-fdiagnostics-format=sarif-file` o `-fdiagnostics-format=sarif-stderr`, la información de `-ftime-report` se emite en formato JSON como parte de la salida SARIF. El formato preciso de estos datos JSON está sujeto a cambios, y los valores pueden no coincidir exactamente con los emitidos en stderr, debido a que se escriben en un punto ligeramente distinto del compilador.
+
+<!--
+@opindex ftime-report-details
+@opindex fno-time-report-details
+-->
+
+### -ftime-report-details
+
+Registra por separado, para cada pasada, el tiempo consumido por los componentes de infraestructura.
+
+<!--
+@opindex fira-verbose
+-->
+
+### -fira-verbose=n
+
+Controla el grado de detalle del archivo de volcado del asignador integrado de registros. El valor predeterminado es 5. Si el valor *n* es mayor o igual que 10, la salida del volcado se envía a stderr utilizando el mismo formato que para *n* menos 10.
+
+<!--
+@opindex flto-report
+@opindex fno-lto-report
+-->
+
+### -flto-report
+
+Imprime un informe con detalles internos del funcionamiento del optimizador en tiempo de enlace. El contenido de este informe varía de una versión a otra. Está destinado a resultar útil a los desarrolladores de GCC al procesar archivos objeto en modo LTO (mediante `-flto`).
+
+Deshabilitada de manera predeterminada.
+
+<!--
+@opindex flto-report-wpa
+@opindex fno-lto-report-wpa
+-->
+
+### -flto-report-wpa
+
+Como `-flto-report`, pero solo imprime información de la fase WPA de la optimización en tiempo de enlace.
+
+<!--
+@opindex fmem-report
+@opindex fno-mem-report
+-->
+
+### -fmem-report
+
+Hace que el compilador imprima algunas estadísticas sobre la asignación permanente de memoria al finalizar.
+
+<!--
+@opindex fmem-report-wpa
+@opindex fno-mem-report-wpa
+-->
+
+### -fmem-report-wpa
+
+Hace que el compilador imprima algunas estadísticas sobre la asignación permanente de memoria únicamente para la fase WPA.
+
+<!--
+@opindex fpre-ipa-mem-report
+@opindex fno-pre-ipa-mem-report
+@opindex fpost-ipa-mem-report
+@opindex fno-post-ipa-mem-report
+-->
+
+### -fpre-ipa-mem-report / -fpost-ipa-mem-report
+
+Hace que el compilador imprima algunas estadísticas sobre la asignación permanente de memoria antes o después de la optimización interprocedimental.
+
+<!--
+@opindex fmultiflags
+-->
+
+### -fmultiflags
+
+Esta opción permite utilizar `TFLAGS` conscientes de las variantes multilib para construir bibliotecas del objetivo con opciones distintas de las que el compilador está configurado para utilizar de manera predeterminada, mediante especificaciones (specs) establecidas por los componentes internos del compilador, por el objetivo o por quienes realizan la construcción en tiempo de configuración (véase «Archivos Spec: especificación de subprocesos y los indicadores que se les transmiten», en GNU Compiler Collection (GCC) Internals).
+
+Al igual que `TFLAGS`, esto permite construir las bibliotecas del objetivo para entornos base portables, mientras que los valores predeterminados del compilador corresponden a entornos más exigentes. Esto resulta útil porque los usuarios pueden anular fácilmente los valores predeterminados que el compilador está configurado para utilizar al construir sus propios programas, si estos no son ideales para su entorno objetivo, mientras que reconstruir las bibliotecas de ejecución normalmente no es tan fácil ni deseable.
+
+A diferencia de `TFLAGS`, el uso de specs permite seleccionar indicadores distintos para distintas variantes multilib. Para conseguirlo, construya con `make TFLAGS=-fmultiflags` después de configurar `--with-specs=%{fmultiflags:...}`.
+
+El controlador descarta esta opción una vez que termina de procesar sus propias especificaciones (driver self spec).
+
+También resulta útil para comprobar que se utiliza `TFLAGS` al construir todas las bibliotecas del objetivo: configure un compilador sin bootstrap con `--with-specs='%{!fmultiflags:%emissing TFLAGS}'` y construya el compilador y las bibliotecas del objetivo.
+
+<!--
+@opindex fprofile-report
+@opindex fno-profile-report
+-->
+
+### -fprofile-report
+
+Hace que el compilador imprima algunas estadísticas sobre la coherencia del perfil (estimado) y el efecto de las distintas pasadas.
+
+<!--
+@opindex fstack-usage
+-->
+
+### -fstack-usage
+
+Hace que el compilador emita información sobre el uso de pila del programa, por función. El nombre del archivo de volcado se obtiene añadiendo `.su` a *auxname*. *auxname* se genera a partir del nombre del archivo de salida, si se especificó explícitamente y no es un ejecutable; de lo contrario, es el nombre base del archivo fuente. Cada entrada consta de tres campos:
+
+<!-- @itemize -->
+- El nombre de la función.
+- Un número de bytes.
+- Uno o varios calificadores: `static`, `dynamic`, `bounded`.
+<!-- @end itemize -->
+
+El calificador `static` significa que la función manipula la pila de manera estática: se asigna un número fijo de bytes para el marco al entrar en la función y se liberan al salir; no se realizan otros ajustes de pila dentro de la función. El segundo campo es este número fijo de bytes.
+
+El calificador `dynamic` significa que la función manipula la pila dinámicamente: además de la asignación estática descrita anteriormente, se realizan ajustes de pila en el cuerpo de la función, por ejemplo, para introducir o extraer argumentos de la pila en torno a las llamadas a funciones. Si también está presente el calificador `bounded`, la magnitud de estos ajustes está acotada en tiempo de compilación y el segundo campo es una cota superior de la cantidad total de pila utilizada por la función. Si no está presente, la magnitud de estos ajustes no está acotada en tiempo de compilación y el segundo campo representa únicamente la parte acotada.
+
+<!--
+@opindex fstats
+@opindex fno-stats
+-->
+
+### -fstats
+
+Emite estadísticas sobre el procesamiento del frontal al finalizar la compilación. Esta opción solo está soportada por el frontal de C++, y la información generalmente solo resulta útil al equipo de desarrollo de G++.
+
+<!--
+@opindex fdbg-cnt-list
+@opindex fno-dbg-cnt-list
+-->
+
+### -fdbg-cnt-list
+
+Imprime el nombre y la cota superior de todos los contadores de depuración.
+
+<!--
+@opindex fdbg-cnt
+-->
+
+### -fdbg-cnt=counter-value-list
+
+Establece las cotas inferior y superior de los contadores internos de depuración. *counter-value-list* es una lista separada por comas de tuplas de la forma `name:lower_bound1-upper_bound1[:lower_bound2-upper_bound2...]` que establece el nombre del contador y una lista de intervalos cerrados. *lower_bound* es opcional y se inicializa a cero si no se especifica.
+
+Por ejemplo, con `-fdbg-cnt=dce:2-4:10-11,tail_call:10`, `dbg_cnt(dce)` devuelve verdadero únicamente en la segunda, tercera, cuarta, décima y undécima invocaciones. Para `dbg_cnt(tail_call)` se devuelve verdadero en las primeras diez invocaciones.
+
+<!--
+@opindex print-autofdo-gcov-version
+-->
+
+### -print-autofdo-gcov-version / --print-autofdo-gcov-version
+
+Imprime la versión actual de GCOV utilizada por la infraestructura AutoFDO.
+
+<!--
+@opindex print-file-name
+-->
+
+### -print-file-name=library / --print-file-name=library / --print-file-name library
+
+Imprime el nombre absoluto completo del archivo de biblioteca *library* que se utilizaría al enlazar, sin hacer nada más. Con esta opción, GCC no compila ni enlaza nada; solo imprime el nombre de archivo.
+
+<!--
+@opindex print-multi-directory
+-->
+
+### -print-multi-directory / --print-multi-directory
+
+Imprime el nombre de directorio correspondiente a la variante multilib seleccionada por los demás indicadores presentes en la línea de órdenes. Se supone que este directorio existe en `GCC_EXEC_PREFIX`.
+
+<!--
+@opindex print-multi-lib
+-->
+
+### -print-multi-lib / --print-multi-lib
+
+Imprime la correspondencia entre los nombres de directorio multilib y los indicadores del compilador que los habilitan. El nombre de directorio se separa de los indicadores mediante `;` y cada indicador comienza por `@` en lugar de `-`, sin espacios entre varios indicadores. Esto pretende facilitar el procesamiento desde el shell.
+
+<!--
+@opindex print-multi-os-directory
+-->
+
+### -print-multi-os-directory / --print-multi-os-directory
+
+Imprime la ruta a las bibliotecas del sistema operativo para la variante multilib seleccionada, relativa a algún subdirectorio `lib`. Si las bibliotecas del sistema operativo están presentes en el subdirectorio `lib` y no se utilizan multilibs, normalmente es simplemente `.`; si están presentes en directorios hermanos `libsuffix`, imprime, por ejemplo, `../lib64`, `../lib` o `../lib32`; o, si están presentes en subdirectorios `lib/subdir`, imprime, por ejemplo, `amd64`, `sparcv9` o `ev6`.
+
+<!--
+@opindex print-multiarch
+-->
+
+### -print-multiarch / --print-multiarch
+
+Imprime la ruta a las bibliotecas del sistema operativo para la variante multiarch seleccionada, relativa a algún subdirectorio `lib`.
+
+<!--
+@opindex print-prog-name
+-->
+
+### -print-prog-name=program / --print-prog-name=program / --print-prog-name program
+
+Como `-print-file-name`, pero busca un programa como `cpp`.
+
+<!--
+@opindex print-libgcc-file-name
+-->
+
+### -print-libgcc-file-name / --print-libgcc-file-name
+
+Equivale a `-print-file-name=libgcc.a`.
+
+Resulta útil cuando utiliza `-nostdlib` o `-nodefaultlibs`, pero sí desea enlazar con `libgcc.a`. Puede hacer lo siguiente:
+
+~~~bash
+gcc -nostdlib files... `gcc -print-libgcc-file-name`
+~~~
+
+<!--
+@opindex print-search-dirs
+-->
+
+### -print-search-dirs / --print-search-dirs
+
+Imprime el nombre del directorio de instalación configurado y una lista de los directorios de programas y bibliotecas en los que busca `gcc`, sin hacer nada más.
+
+Esto resulta útil cuando `gcc` imprime el mensaje de error `installation problem, cannot exec cpp0: No such file or directory`. Para resolverlo, debe colocar `cpp0` y los demás componentes del compilador donde `gcc` espera encontrarlos, o establecer la variable de entorno `GCC_EXEC_PREFIX` en el directorio donde los instaló. No olvide la barra `/` final.
+
+Véase «Variables de entorno».
+
+<!--
+@opindex print-sysroot
+-->
+
+### -print-sysroot / --print-sysroot
+
+Imprime el directorio sysroot del objetivo que se utiliza durante la compilación. Se trata del sysroot del objetivo especificado en tiempo de configuración o mediante la opción `--sysroot`, posiblemente con un sufijo adicional que depende de las opciones de compilación. Si no se especifica ningún sysroot del objetivo, la opción no imprime nada.
+
+<!--
+@opindex print-sysroot-headers-suffix
+-->
+
+### -print-sysroot-headers-suffix / --print-sysroot-headers-suffix
+
+Imprime el sufijo añadido al sysroot del objetivo al buscar cabeceras, o produce un error si el compilador no está configurado con tal sufijo, sin hacer nada más.
+
+<!--
+@opindex dumpmachine
+-->
+
+### -dumpmachine
+
+Imprime la máquina objetivo del compilador (por ejemplo, `i686-pc-linux-gnu`), sin hacer nada más.
+
+<!--
+@opindex dumpversion
+-->
+
+### -dumpversion
+
+Imprime la versión del compilador (por ejemplo, `3.0`, `6.3.0` o `7`), sin hacer nada más. Esta es la versión del compilador utilizada en rutas del sistema de archivos y specs. Dependiendo de cómo se haya configurado el compilador, puede ser un solo número (versión principal), dos números separados por un punto (versión principal y secundaria), o tres números separados por puntos (versión principal, secundaria y nivel de parche).
+
+<!--
+@opindex dumpfullversion
+-->
+
+### -dumpfullversion
+
+Imprime la versión completa del compilador, sin hacer nada más. La salida siempre consta de tres números separados por puntos: versión principal, secundaria y nivel de parche.
+
+<!--
+@opindex dumpspecs
+-->
+
+### -dumpspecs
+
+Imprime las especificaciones (specs) incorporadas del compilador, sin hacer nada más. (Se utiliza al construir el propio GCC).
+
+Véase «Archivos Spec: especificación de subprocesos y los indicadores que se les transmiten», en GNU Compiler Collection (GCC) Internals.
+
+<!--
+@opindex param
+-->
+
+### --param name=value / --param=name=value
+
+Por convención, GCC utiliza parámetros que pueden especificarse en la línea de órdenes en lugar de constantes fijadas en el código para representar límites arbitrarios o heurísticas del compilador. Muchos parámetros están relacionados con la optimización; por ejemplo, GCC no expande en línea funciones que contienen más de un determinado número de instrucciones. Del mismo modo, el analizador estático utiliza parámetros para limitar la complejidad, la optimización en tiempo de enlace utiliza parámetros para controlar el particionado, etc. Otros parámetros controlan aspectos de GCC que son completamente internos, como su estrategia de asignación de memoria y recolección de basura. Otros controlan comportamientos específicos del objetivo.
+
+La opción `--param` proporciona una interfaz uniforme para especificar valores de estos parámetros del compilador. Sin embargo, los nombres de parámetros concretos y el significado de sus valores están ligados a los componentes internos del compilador y están sujetos a cambios sin aviso previo en versiones futuras. No debería depender de ajustes de parámetros para la correcta compilación de su programa. Se exponen mediante la línea de órdenes para facilitar a los desarrolladores la depuración de problemas de compilación o, en algunos casos, proporcionar soluciones alternativas a defectos del compilador.
+
+Véase «Parámetros», en GNU Compiler Collection (GCC) Internals, para la documentación de estos parámetros internos.
+
+<!--
+@end table
+@anchor{Submodel Options}
+-->
+
 ---
 
-**Nota editorial:** se conservan las marcas de índice, las listas de campos y las variantes de opción. Se mantiene la repetición de fdump-rtl-btl2 en el índice, los nombres dce1/dce2 descritos como eliminación de escrituras muertas, la referencia a -fdump-tree-all en la entrada de volcados de lenguaje, y la redacción sobre la función clonada en el registro de eliminación, conforme al original. Los cuatro adjuntos coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. Se conservan los ocho ejemplos, incluida la aparente contradicción entre el comentario «disable complete unroll» y -fenable-tree-cunroll=1 y el comentario de rangos sin orden correspondiente. Se mantienen los dos marcadores de índice de -ftime-report al final de 0092; su entrada comienza en 0093. Pendientes revisión humana y cotejo HTML. No se han ejecutado ensayos.
+**Nota editorial:** se conservan las marcas de índice, las listas de campos y las variantes de opción. Se mantiene la repetición de fdump-rtl-btl2 en el índice, los nombres dce1/dce2 descritos como eliminación de escrituras muertas, la referencia a -fdump-tree-all en la entrada de volcados de lenguaje, y la redacción sobre la función clonada en el registro de eliminación, conforme al original. Los cuatro adjuntos coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. Se conservan los ocho ejemplos, incluida la aparente contradicción entre el comentario «disable complete unroll» y -fenable-tree-cunroll=1 y el comentario de rangos sin orden correspondiente. Se mantienen los dos marcadores de índice de -ftime-report al final de 0092; su entrada se completa en 0093. Los adjuntos 0093–0094 coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. Se conserva el ejemplo de enlace, los tres campos de -fstack-usage, las condiciones de -fmultiflags, las variantes de opción y el anclaje final @anchor{Submodel Options}. Las dos entradas consecutivas -fpre-ipa-mem-report y -fpost-ipa-mem-report comparten descripción y se presentan en un encabezado conjunto. La sección queda completa según la cola. Pendientes revisión humana y cotejo HTML. No se han ejecutado ensayos.
 
-**Punto de continuación:** bloque `0093-03-19-invoke.texi`, líneas 20841–21084, entrada `-ftime-report`.
+**Punto de continuación:** bloque `0095-03-20-invoke.texi`, líneas 21145–21414, nodo `Target-Specific Options` (3.20).
 
-[Anterior: 3.18](03-18-generacion-codigo.md) · [Índice](README.md)
+[Anterior: 3.18](03-18-generacion-codigo.md) · [Índice](README.md) · 3.20 pendiente.
