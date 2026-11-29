@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0021–0022; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 6566–7072](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L7072) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción parcial, bloques 0021–0023; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 6566–7291](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L7291) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- @node Warning Options
@@ -362,4 +362,176 @@ Las incompatibilidades conocidas en `-fabi-version=2` (que era el valor predeter
 
 <!-- @opindex Wpsabi
 @opindex Wno-psabi
+-->
+
+### -Wpsabi (solo C, Objective-C, C++ y Objective-C++)
+
+`-Wpsabi` habilita advertencias sobre cambios en la ABI específicos del procesador, como cambios en los requisitos de alineación o en la manera de pasar argumentos a funciones. En varios objetivos, incluidos AArch64, ARM, x86, MIPS, RS6000/PowerPC y S/390, estos detalles han cambiado entre distintas versiones de GCC y/o distintas versiones de los estándares de los lenguajes C o C++, de formas que afectan a la compatibilidad binaria del código compilado. Con `-Wpsabi`, GCC puede detectar usos potencialmente incompatibles y advertir sobre ellos.
+
+`-Wpsabi` está habilitada de manera predeterminada y también está implícita en `-Wabi`.
+
+<!-- @opindex Wchanges-meaning
+@opindex Wno-changes-meaning
+-->
+
+### -Wno-changes-meaning (solo C++ y Objective-C++)
+
+C++ exige que los usos no calificados de un nombre dentro de una clase tengan el mismo significado en el ámbito completo de la clase, de modo que declarar el nombre después de utilizarlo está mal formado:
+
+~~~cpp
+struct A;
+struct B1 { A a; typedef A A; }; // warning, 'A' changes meaning
+struct B2 { A a; struct A { }; }; // error, 'A' changes meaning
+~~~
+
+De manera predeterminada, el caso B1 es solo una advertencia porque las dos declaraciones tienen el mismo tipo, mientras que el caso B2 es un error. Ambos diagnósticos pueden deshabilitarse con `-Wno-changes-meaning`. Como alternativa, el caso de error puede rebajarse a advertencia mediante `-Wno-error=changes-meaning` o `-fpermissive`.
+
+Ambos diagnósticos también se suprimen mediante `-fms-extensions`.
+
+<!-- @opindex Wchar-subscripts
+@opindex Wno-char-subscripts
+-->
+
+### -Wchar-subscripts
+
+Advierte si un subíndice de array tiene tipo `char`. Esta es una causa común de error, ya que los programadores suelen olvidar que este tipo tiene signo en algunas máquinas. Véanse [Characters implementation](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Characters-implementation.html) y [carácter con o sin signo del tipo char](03-04-dialecto-c.md).
+
+Esta advertencia está habilitada por `-Wall`. Cuando está habilitada, se emite independientemente de que `char` sea de manera predeterminada sin signo en el objetivo, y tampoco se ve afectada por las opciones `-fsigned-char` o `-funsigned-char`.
+
+<!-- @opindex Wno-coverage-mismatch
+@opindex Wcoverage-mismatch
+-->
+
+### -Wno-coverage-mismatch
+
+Advierte si los perfiles de realimentación no coinciden al utilizar la opción `-fprofile-use`. Si se modifica un archivo fuente entre la compilación con `-fprofile-generate` y la compilación con `-fprofile-use`, los archivos con la realimentación del perfil pueden dejar de coincidir con el archivo fuente y GCC no puede utilizar la información de realimentación del perfil. De manera predeterminada, esta advertencia está habilitada y se trata como un error. Puede utilizarse `-Wno-coverage-mismatch` para deshabilitar la advertencia o `-Wno-error=coverage-mismatch` para deshabilitar el error. Deshabilitar el error de esta advertencia puede dar lugar a código mal optimizado y solo resulta útil en el caso de cambios muy pequeños, como correcciones de errores de una base de código existente. No se recomienda deshabilitar completamente la advertencia.
+
+<!-- @opindex Wno-coverage-too-many-conditions
+@opindex Wcoverage-too-many-conditions
+-->
+
+### -Wno-coverage-too-many-conditions
+
+Advierte si se utiliza `-fcondition-coverage` y una expresión tiene demasiados términos, por lo que GCC renuncia a la cobertura. Se renuncia a la cobertura cuando hay más términos en la expresión condicional que bits en un `gcov_type_unsigned`. Esta advertencia está habilitada de manera predeterminada.
+
+<!-- @opindex Wno-coverage-too-many-paths
+@opindex Wcoverage-too-many-paths
+-->
+
+### -Wno-coverage-too-many-paths
+
+Advierte si se utiliza `-fpath-coverage` y una función tiene demasiadas rutas, por lo que GCC renuncia a la cobertura. La renuncia se controla mediante `-fpath-coverage-limit`. Esta advertencia está habilitada de manera predeterminada.
+
+<!-- @opindex Wno-coverage-invalid-line-number
+@opindex Wcoverage-invalid-line-number
+-->
+
+### -Wno-coverage-invalid-line-number
+
+Advierte cuando una función termina antes de donde comienza a causa de macros de numeración de líneas no válidas. La advertencia solo se emite con `--coverage` habilitada.
+
+De manera predeterminada, esta advertencia está habilitada y se trata como un error. Puede utilizarse `-Wno-coverage-invalid-line-number` para deshabilitar la advertencia o `-Wno-error=coverage-invalid-line-number` para deshabilitar el error.
+
+<!-- @opindex Wno-cpp
+@opindex Wcpp
+-->
+
+### -Wno-cpp (solo C, Objective-C, C++, Objective-C++ y Fortran)
+
+Suprime los mensajes de advertencia emitidos por las directivas `#warning`.
+
+<!-- @opindex Wdouble-promotion
+@opindex Wno-double-promotion
+-->
+
+### -Wdouble-promotion (solo C, C++, Objective-C y Objective-C++)
+
+Emite una advertencia cuando un valor de tipo `float` se promociona implícitamente a `double`. Las CPU con una unidad de coma flotante de «precisión simple» de 32 bits implementan `float` en hardware, pero emulan `double` en software. En una máquina de este tipo, realizar cálculos utilizando valores `double` resulta mucho más costoso debido a la sobrecarga necesaria para la emulación por software.
+
+Es fácil realizar cálculos accidentalmente con `double`, porque los literales de coma flotante son implícitamente de tipo `double`. Por ejemplo, en:
+
+~~~c
+float area(float radius)
+{
+   return 3.14159 * radius * radius;
+}
+~~~
+
+el compilador realiza todo el cálculo con `double` porque el literal de coma flotante es un `double`.
+
+<!-- @opindex Wduplicate-decl-specifier
+@opindex Wno-duplicate-decl-specifier
+-->
+
+### -Wduplicate-decl-specifier (solo C y Objective-C)
+
+Advierte si una declaración tiene duplicado el especificador `const`, `volatile`, `restrict` o `_Atomic`. Esta advertencia está habilitada por `-Wall`.
+
+<!-- @opindex Wformat
+@opindex Wno-format
+@opindex ffreestanding
+@opindex fno-freestanding
+@opindex fno-builtin
+@opindex Wformat=
+-->
+
+### -Wformat / -Wformat=n
+
+Comprueba las llamadas a `printf`, `scanf`, etc., para asegurarse de que los argumentos suministrados tienen tipos apropiados para la cadena de formato especificada y de que las conversiones especificadas en la cadena de formato tienen sentido. Esto incluye las funciones estándar y otras especificadas mediante atributos de formato (véase [Common Attributes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html)), de las familias `printf`, `scanf`, `strftime` y `strfmon` (una extensión de X/Open, no incluida en el estándar C), u otras familias específicas del objetivo. Las funciones que se comprueban sin que se hayan especificado atributos de formato dependen de la versión del estándar seleccionada, y tales comprobaciones de funciones sin el atributo especificado quedan deshabilitadas mediante `-ffreestanding` o `-fno-builtin`.
+
+Los formatos se comprueban con respecto a las características de formato admitidas por GNU libc versión 2.2. Estas incluyen todas las características de ISO C90 y C99, así como características de la Single Unix Specification y algunas extensiones BSD y GNU. Otras implementaciones de bibliotecas pueden no admitir todas estas características; GCC no permite advertir sobre características que excedan las limitaciones de una biblioteca concreta. Sin embargo, si se utiliza `-Wpedantic` con `-Wformat`, se emiten advertencias sobre características de formato que no están en la versión del estándar seleccionada (pero no para formatos de `strfmon`, pues estos no están en ninguna versión del estándar C). Véase [Opciones que controlan el dialecto C](03-04-dialecto-c.md).
+
+<!-- @table @gcctabopt
+@opindex Wformat
+@opindex Wformat=1
+-->
+
+#### -Wformat=1 / -Wformat
+
+La opción `-Wformat` equivale a `-Wformat=1`, y `-Wno-format` equivale a `-Wformat=0`. Puesto que `-Wformat` comprueba también los argumentos de formato nulos para varias funciones, `-Wformat` implica asimismo `-Wnonnull`. Algunos aspectos de este nivel de comprobación de formatos pueden deshabilitarse mediante las opciones `-Wno-format-contains-nul`, `-Wno-format-diag`, `-Wno-format-extra-args` y `-Wno-format-zero-length`. `-Wformat` está habilitada por `-Wall`.
+
+<!-- @opindex Wformat=2 -->
+
+#### -Wformat=2
+
+Habilita `-Wformat` más comprobaciones adicionales de formato. Actualmente equivale a `-Wformat -Wformat-nonliteral -Wformat-security -Wformat-y2k`.
+
+<!-- @end table
+@opindex Wno-format-contains-nul
+@opindex Wformat-contains-nul
+-->
+
+### -Wno-format-contains-nul
+
+Si se especifica `-Wformat`, no advierte sobre cadenas de formato que contienen bytes NUL.
+
+<!-- @opindex Wno-format-diag
+@opindex Wformat-diag
+-->
+
+### -Wno-format-diag
+
+Si se especifica `-Wformat`, no advierte sobre cadenas de formato que no son apropiadas para los diagnósticos de GCC.
+
+<!-- @opindex Wno-format-extra-args
+@opindex Wformat-extra-args
+-->
+
+### -Wno-format-extra-args
+
+Si se especifica `-Wformat`, no advierte sobre argumentos sobrantes de una función de formato `printf` o `scanf`. El estándar C especifica que tales argumentos se ignoran.
+
+Cuando los argumentos no utilizados se encuentran entre argumentos utilizados que se especifican mediante indicaciones de número de operando `$`, normalmente se siguen emitiendo advertencias, ya que la implementación no podría saber qué tipo pasar a `va_arg` para omitir los argumentos no utilizados. Sin embargo, en el caso de los formatos de `scanf`, esta opción suprime la advertencia si todos los argumentos no utilizados son punteros, ya que la Single Unix Specification establece que tales argumentos no utilizados están permitidos.
+
+<!-- @opindex Wformat-overflow
+@opindex Wno-format-overflow
+-->
+
+### -Wformat-overflow / -Wformat-overflow=level
+
+Advierte sobre llamadas a funciones de entrada/salida con formato, como `sprintf` y `vsprintf`, que podrían desbordar el búfer de destino. Cuando el número exacto de bytes escritos por una directiva de formato no puede determinarse en tiempo de compilación, se estima a partir de heurísticas que dependen del argumento *level* y de la optimización. Aunque habilitar la optimización mejorará en la mayoría de los casos la precisión de la advertencia, también puede dar lugar a falsos positivos.
+
+<!-- @table @gcctabopt
+@opindex Wformat-overflow
+@opindex Wno-format-overflow
 -->
