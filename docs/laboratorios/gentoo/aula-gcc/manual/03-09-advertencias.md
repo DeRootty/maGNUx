@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0021–0037; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 6566–10506](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L10506) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción parcial, bloques 0021–0038; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 6566–10763](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L10763) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 **Fuente incluida:** [gcc/doc/cppwarnopts.texi, líneas 1–87](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/cppwarnopts.texi#L1-L87) · blob `354336c5b9091ec7ddc45ac928b7ad3b0070e3bc` · Copyright © 1999–2026 Free Software Foundation, Inc.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
@@ -3010,10 +3010,220 @@ Esto incluye conversiones de reales a enteros y de valores reales de mayor preci
 
 No advierte sobre construcciones sospechosas que implican un orden de almacenamiento escalar inverso.
 
+<!-- Marcas de índice del bloque 0038
+@opindex Wsizeof-pointer-div
+@opindex Wno-sizeof-pointer-div
+@opindex Wsizeof-pointer-memaccess
+@opindex Wno-sizeof-pointer-memaccess
+@opindex Wsizeof-array-argument
+@opindex Wno-sizeof-array-argument
+@opindex Wmemset-elt-size
+@opindex Wno-memset-elt-size
+@opindex Wmemset-transposed-args
+@opindex Wno-memset-transposed-args
+@opindex Waddress
+@opindex Wno-address
+@opindex Waddress-of-packed-member
+@opindex Wno-address-of-packed-member
+@opindex Wlogical-op
+@opindex Wno-logical-op
+@opindex Wlogical-not-parentheses
+@opindex Wno-logical-not-parentheses
+@opindex Waggregate-return
+@opindex Wno-aggregate-return
+@opindex Wno-aggressive-loop-optimizations
+@opindex Waggressive-loop-optimizations
+@opindex Wno-attributes
+@opindex Wattributes
+@opindex Wno-builtin-declaration-mismatch
+@opindex Wbuiltin-declaration-mismatch
+@opindex Wno-builtin-macro-redefined
+@opindex Wbuiltin-macro-redefined
+@opindex Wkeyword-macro
+@opindex Wno-keyword-macro
+@opindex Wfree-labels
+@opindex Wno-free-labels
+@opindex Wheader-guard
+@opindex Wno-header-guard
+-->
+
+### -Wsizeof-array-div
+
+Advierte sobre divisiones de dos operadores `sizeof` cuando el primero se aplica a un array y el divisor no es igual al tamaño de un elemento del array. En tal caso, el cálculo no proporcionará el número de elementos del array, que es probablemente lo que pretendía el usuario. Esta advertencia se emite, por ejemplo, en:
+
+~~~c
+int fn ()
+{
+  int arr[10];
+  return sizeof (arr) / sizeof (short);
+}
+~~~
+
+Esta advertencia está habilitada por `-Wall`.
+
+### -Wsizeof-pointer-div
+
+Advierte sobre divisiones sospechosas de dos expresiones `sizeof` que dividen el tamaño del puntero por el tamaño del elemento, que es la forma habitual de calcular el número de elementos de un array, pero que no funciona correctamente con punteros. Esta advertencia se emite, por ejemplo, para `sizeof (ptr) / sizeof (ptr[0])` si `ptr` no es un array, sino un puntero. Esta advertencia está habilitada por `-Wall`.
+
+### -Wsizeof-pointer-memaccess
+
+Advierte sobre parámetros de longitud sospechosos de determinadas funciones incorporadas de cadenas y memoria cuando el argumento utiliza `sizeof`. Esta advertencia se activa, por ejemplo, para `memset (ptr, 0, sizeof (ptr));` si `ptr` no es un array, sino un puntero, y sugiere una posible corrección, o para `memcpy (&foo, ptr, sizeof (&foo));`. `-Wsizeof-pointer-memaccess` advierte también sobre llamadas a funciones de copia acotada de cadenas como `strncat` o `strncpy` que especifican como límite una expresión `sizeof` del array de origen. Por ejemplo, en la siguiente función la llamada a `strncat` especifica como límite el tamaño de la cadena de origen. Esto es casi con seguridad un error y, por ello, se diagnostica la llamada.
+
+~~~c
+void make_file (const char *name)
+{
+  char path[PATH_MAX];
+  strncpy (path, name, sizeof path - 1);
+  strncat (path, ".text", sizeof ".text");
+  ...
+}
+~~~
+
+La opción `-Wsizeof-pointer-memaccess` está habilitada por `-Wall`.
+
+### -Wno-sizeof-array-argument
+
+No advierte cuando el operador `sizeof` se aplica a un parámetro declarado como array en una definición de función. Esta advertencia está habilitada de manera predeterminada para los programas C y C++.
+
+### -Wmemset-elt-size
+
+Advierte sobre llamadas sospechosas a la función incorporada `memset` cuando el primer argumento hace referencia a un array y el tercer argumento es un número igual al número de elementos, pero no al tamaño del array en memoria. Esto indica que el usuario ha omitido una multiplicación por el tamaño del elemento. Esta advertencia está habilitada por `-Wall`.
+
+### -Wmemset-transposed-args
+
+Advierte sobre llamadas sospechosas a la función incorporada `memset` en las que el segundo argumento no es cero y el tercero es cero. Por ejemplo, se diagnostica la llamada `memset (buf, sizeof buf, 0)` porque se pretendía escribir `memset (buf, 0, sizeof buf)`. El diagnóstico solo se emite si el tercer argumento es un cero literal. De lo contrario, si es una expresión que se reduce a cero o una conversión de cero a algún tipo, es mucho menos probable que los argumentos se hayan intercambiado por error y no se emite ninguna advertencia. Esta advertencia está habilitada por `-Wall`.
+
+### -Waddress
+
+Advierte sobre usos sospechosos de expresiones de dirección. Entre ellos se incluye comparar la dirección de una función o de un objeto declarado con la constante de puntero nulo, como en:
+
+~~~c
+void f (void);
+void g (void)
+{
+  if (!f)   // warning: expression evaluates to false
+    abort ();
+}
+~~~
+
+comparaciones de un puntero con un literal de cadena, como en:
+
+~~~c
+void f (const char *x)
+{
+  if (x == "abc")   // warning: expression evaluates to false
+    puts ("equal");
+}
+~~~
+
+y comprobaciones de igualdad con nulo de los resultados de la suma o resta de punteros, como en:
+
+~~~c
+void f (const int *p, int i)
+{
+  return p + i == NULL;
+}
+~~~
+
+Estos usos suelen indicar un error del programador: la dirección de la mayoría de las funciones y objetos se evalúa necesariamente como verdadera (la excepción son los símbolos débiles), por lo que su uso en una condición podría indicar que faltan los paréntesis de una llamada a función o la desreferenciación de una expresión de array. El subconjunto de la advertencia relativo a punteros a objetos puede suprimirse convirtiendo el operando de tipo puntero a un tipo entero como `intptr_t` o `uintptr_t`.
+Las comparaciones con literales de cadena producen un comportamiento no especificado, no son portables y sugieren que se pretendía llamar a `strcmp`.
+La advertencia se suprime si la expresión sospechosa es resultado de la expansión de una macro.
+La advertencia `-Waddress` está habilitada por `-Wall`.
+
+### -Wno-address-of-packed-member
+
+No advierte cuando se toma la dirección de un miembro empaquetado de una estructura o unión, lo que normalmente da lugar a un valor de puntero no alineado. Está habilitada de manera predeterminada.
+
+### -Wlogical-op
+
+Advierte sobre usos sospechosos de operadores lógicos en expresiones.
+Esto incluye utilizar operadores lógicos en contextos en los que probablemente se esperaba un operador bit a bit. También advierte cuando los operandos de un operador lógico son iguales:
+
+~~~c
+extern int a;
+if (a < 0 && a < 0) { ... }
+~~~
+
+### -Wlogical-not-parentheses
+
+Advierte sobre la negación lógica utilizada en el operando del lado izquierdo de una comparación. Esta opción no advierte si el operando derecho se considera una expresión booleana. Su finalidad es detectar código sospechoso como el siguiente:
+
+~~~c
+int a;
+...
+if (!a > 1) { ... }
+~~~
+
+Es posible suprimir la advertencia encerrando entre paréntesis el lado izquierdo (LHS):
+
+~~~c
+if ((!a) > 1) { ... }
+~~~
+
+Esta advertencia está habilitada por `-Wall`.
+
+### -Waggregate-return
+
+Advierte si se define o se llama a alguna función que devuelve estructuras o uniones. (En los lenguajes en los que puede devolverse un array, esto también provoca una advertencia).
+
+### -Wno-aggressive-loop-optimizations
+
+No advierte si el compilador detecta comportamiento indefinido en un bucle con un número constante de iteraciones. `-Waggressive-loop-optimizations` está habilitada de manera predeterminada.
+
+### -Wno-attributes
+
+No advierte si se utiliza un `__attribute__` inesperado, como atributos no reconocidos, atributos de función aplicados a variables, etc. Esto no impide que se produzcan errores por el uso incorrecto de atributos admitidos.
+
+Las advertencias sobre usos mal formados de atributos estándar se convierten en errores mediante `-pedantic-errors`.
+
+Además, con `-Wno-attributes=` es posible suprimir advertencias sobre atributos con ámbito desconocidos (en C++11 y C23). Por ejemplo, `-Wno-attributes=vendor::attr` deshabilita la advertencia sobre la siguiente declaración:
+
+~~~cpp
+[[vendor::attr]] void f();
+~~~
+
+También es posible deshabilitar la advertencia sobre todos los atributos de un espacio de nombres mediante `-Wno-attributes=vendor::`, lo cual evita advertencias sobre ambas declaraciones:
+
+~~~cpp
+[[vendor::safe]] void f();
+[[vendor::unsafe]] void f2();
+~~~
+
+Téngase en cuenta que `-Wno-attributes=` no implica `-Wno-attributes`.
+
+### -Wno-builtin-declaration-mismatch
+
+Advierte si una función incorporada se declara con una firma incompatible o como algo que no es una función, o cuando se llama a una función incorporada declarada con un tipo que no incluye un prototipo, con argumentos cuyos tipos promocionados no coinciden con los esperados por la función. Cuando se especifica `-Wextra`, advierte también si una función incorporada que recibe argumentos se declara sin prototipo. La advertencia `-Wbuiltin-declaration-mismatch` está habilitada de manera predeterminada. Para evitarla, incluya la cabecera apropiada para que los prototipos de las funciones incorporadas estén en el ámbito.
+
+Por ejemplo, la llamada a `memset` de abajo recibe un diagnóstico de la advertencia porque la función espera un valor de tipo `size_t` como argumento, pero el tipo de `32` es `int`. Con `-Wextra`, también se diagnostica la declaración de la función.
+
+~~~c
+extern void* memset ();
+void f (void *d)
+{
+  memset (d, '\0', 32);
+}
+~~~
+
+### -Wno-builtin-macro-redefined
+
+No advierte si se redefinen determinadas macros incorporadas. Esto suprime las advertencias por redefinir `__TIMESTAMP__`, `__TIME__`, `__DATE__`, `__FILE__` y `__BASE_FILE__`.
+
+### -Wkeyword-macro
+
+Advierte si se define una palabra clave como macro o se elimina su definición.
+En C++ también se diagnostican identificadores con significado especial o identificadores de atributos estándar. Esta advertencia está habilitada de manera predeterminada para C++26 si se especifica `-Wpedantic`, y emite en ese caso un diagnóstico pedante (pedwarn).
+
+### -Wfree-labels (solo C y Objective-C)
+
+Advierte si una etiqueta se aplica a algo que no es una sentencia, o aparece al final de una sentencia compuesta. Tales etiquetas están permitidas en C23 y dialectos posteriores de C, y están disponibles como extensión de GCC en todos los demás dialectos.
+
+Esta advertencia también está habilitada por `-Wc11-c23-compat`. Se convierte en error si se compila para una versión de C anterior a C23 mediante `-pedantic-errors`.
+
 ---
 
 **Nota editorial (fuera de la traducción):** los bloques 0021–0036 cubren invoke.texi, líneas 6566–10229, con la inclusión de cppwarnopts.texi, líneas 1–87, en el punto indicado por @include. Los archivos 0033–0036 coinciden por SHA de blob con la rama de exportación. Se mantienen los índices agrupados por bloque y los ejemplos originales con los escapes Texinfo decodificados. En 0036 se reúne la entrada duplicada de -Wc23-c2y-compat bajo un único encabezado y se explicita el encabezado -Wcast-align=strict, que en la fuente aparece mediante marcas de índice sin @item. Se conserva Alignof y la referencia al próximo ISO C++ 2026 tal como se redactan en el original. Los archivos 0029–0032 coinciden por SHA de blob con la rama de exportación. Las marcas de índice de esta tanda se conservan agrupadas por bloque en comentarios Markdown; los ejemplos se han trasladado desde el Texinfo, decodificando sus escapes y manteniendo los comentarios en inglés. Se agrupa la entrada negativa -Wno-stringop-overflow al cierre de 0029 con las positivas del 0030. Se conserva la redacción del original para -Wno-stringop-overread, el paréntesis sobrante en el límite de strncat y la mención de «advertencia nonstring» al final de 0031; quedan para cotejo editorial. Los archivos 0025–0028 coinciden por SHA de blob con la rama de exportación. Se ha conservado la autorreferencia del texto de -Wuse-after-free=2 («As at level 2»), así como la notación @= con su variable de operador y el identificador parm en la explicación de -Wunused-but-set-variable=3. La referencia temporal al estándar C++17 en -Wsequence-point sigue la redacción del original. Se conservan las grafías `-Wc++17compat` y `-Wc++20compat`, las entradas repetidas de `-Wincompatible-pointer-types` y los ejemplos tal como aparecen en la fuente aportada, incluido `void n (S<N>) {2}` y los tamaños de búfer de 13 y 23 bytes. Los comentarios de código se conservan en inglés; las marcas Texinfo de índice quedan en comentarios Markdown, y las tablas anidadas se representan mediante encabezados de nivel inferior. No se han ejecutado ejemplos ni reconstruido índices generales. Pendientes revisión humana y cotejo completo con el HTML oficial.
 
-**Punto de continuación:** bloque `0038-03-09-invoke.texi`, entrada `-Wsizeof-array-div`.
+**Punto de continuación:** bloque `0039-03-09-invoke.texi`, entrada `-Wheader-guard`.
 
 [Anterior: 3.8](03-08-formato-diagnosticos.md) · [Índice](README.md) · 3.10 pendiente.
