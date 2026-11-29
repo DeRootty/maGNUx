@@ -26,7 +26,11 @@
 | 0018 | invoke.texi, 5856–6105, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.8](03-08-formato-diagnosticos.md) | Traducido; revisión humana y cotejo HTML pendientes |
 | 0019 | invoke.texi, 6106–6335, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.8](03-08-formato-diagnosticos.md) | Traducido; revisión humana y cotejo HTML pendientes |
 | 0020 | invoke.texi, 6336–6565, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.8](03-08-formato-diagnosticos.md) | Traducido; sección completa según la cola; revisión humana y cotejo HTML pendientes |
+| 0021 | invoke.texi, 6566–6791, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.9](03-09-advertencias.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0022 | invoke.texi, 6792–7072, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.9](03-09-advertencias.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0023 | invoke.texi, 7073–7291, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.9](03-09-advertencias.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0024 | invoke.texi, 7292–7531, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.9](03-09-advertencias.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 
-**Próximo:** [0021-03-09-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-09/0021-03-09-invoke.texi), líneas 6566–6791, desde el nodo Warning Options. La sección 3.8 queda cerrada según los rangos de la cola.
+**Próximo:** [0025-03-09-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-09/0025-03-09-invoke.texi), líneas 7532–7815, desde la entrada `-Winit-self`. La sección 3.9 permanece abierta. Los cuatro archivos aportados coinciden por SHA de blob con los de la rama de exportación.
 
 No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La traducción se basa en el fragmento aportado por el usuario; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
