@@ -94,6 +94,12 @@ La opción add-output añade un destino a los existentes; format/set-output pued
 
 **H (autor):** la particularidad cuya razón de ser sea exclusivamente la filosofía Gentoo deberá recaer en xGNUpeD en una eventual GentooZ. **P:** después de G01/G02/G03, examinar diferencias concretas de configuración y fuentes verificadas; separar mecanismo general, política distributiva, competencia ADMIN, hardware/arquitectura y casos mixtos o indeterminados. Preguntar qué función permanece si se cambia de comunidad, qué interfaces permiten expresar la particularidad y qué garantías deben seguir en ROOT. Documentar la respuesta y contrastarla experimentalmente antes de recomendar cambios. No atribuir una función a Gentoo por su nombre o procedencia ni presuponer que gentoo-sources contenga código trasladable.
 
+### G-N14 — Diagnósticos, ABI y cobertura (GCC-N18–N20)
+
+**D:** [GCC 16.1.0, 3.9 parcial](../../laboratorios/gentoo/aula-gcc/manual/03-09-advertencias.md), bloques 0021–0024: precedencia de opciones, diferencias de severidad y dialecto, avisos ABI/psABI, límites de cobertura y comprobaciones de formato, punteros y recursión.
+**H:** estudiar las opciones efectivas de GCC, Kbuild y Portage sin imponer las del manual a todo el kernel. Los avisos deben conservar su contexto de compilación y servir de evidencia candidata para el banco xGNUpeD.environment, no como prueba de legitimidad ni de estabilidad. La política de diagnósticos de herramientas de usuario puede diferir de la del kernel.
+**P:** después de reproducir G01, comparar en fuentes pequeñas las opciones generales y específicas, la forma negativa de una advertencia, -O0/-O2 y una función anotada con atributo de formato en entorno alojado e independiente; conservar orden, versión, diagnóstico, retorno y artefactos cuando existan. Para ABI/psABI, comprobar interfaces y objetivos efectivos, símbolos y layout; para cobertura, verificar soporte y registrar los límites de instrumentación. No ejecutar código de ejemplo con desbordamientos ni punteros inválidos. Incorporar resultados reales al registro de evidencia, sin sustituir G02/G03 ni abrir otro laboratorio.
+
 ## 3. Matriz de decisiones y evidencias
 
 | Decisión o cambio | Evidencia mínima | Qué no permite concluir |
@@ -131,4 +137,4 @@ Integrar evidencia real con el [registro del laboratorio](../../laboratorios/gen
 
 El archivo [integracion-gentoo.md](../../laboratorios/gentoo/aula-gcc/integracion-gentoo.md) muestra delimitadores Markdown anómalos (backticks y signos §) en su tabla A02–A08; no se ha corregido aquí porque la revisión actual abre un cuaderno de notas, no modifica la guía de estudio. Las notas editoriales de las secciones traducidas registran discrepancias del original; comprobarlas contra el HTML oficial antes de usar ejemplos como evidencia.
 
-**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0021 cuando se reanude la cola; no se ha iniciado 3.9.
+**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0025; 3.9 permanece parcial tras los bloques 0021–0024. G-N14 es una propuesta de contraste, no un ensayo ejecutado.
