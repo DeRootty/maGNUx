@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0021–0032; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 6566–9521](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L9521) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción parcial, bloques 0021–0033; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 6566–9751](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L9751) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- @node Warning Options
@@ -2191,10 +2191,139 @@ Esta advertencia se convierte en error mediante `-pedantic-errors`.
 
 Advierte cuando se utiliza un literal `0` como constante de puntero nulo.
 
+<!-- Marcas de índice del bloque 0033
+@opindex Wno-div-by-zero
+@opindex Wdiv-by-zero
+@opindex Wsystem-headers
+@opindex Wno-system-headers
+@cindex warnings from system headers
+@cindex system headers, warnings from
+@opindex Wtautological-compare
+@opindex Wno-tautological-compare
+@opindex Wtrailing-whitespace
+@opindex Wno-trailing-whitespace
+@opindex Wtrailing-whitespace=
+@opindex Wleading-whitespace=
+@opindex Wtrampolines
+@opindex Wno-trampolines
+@opindex Wfloat-equal
+@opindex Wno-float-equal
+@opindex Wtraditional
+@opindex Wno-traditional
+@opindex Wtraditional-conversion
+@opindex Wno-traditional-conversion
+@opindex Wdeclaration-after-statement
+@opindex Wno-declaration-after-statement
+-->
+
+### -Wzero-length-bounds
+
+Advierte sobre accesos a elementos de miembros de array de longitud cero que podrían solaparse con otros miembros del mismo objeto. Se desaconseja declarar arrays interiores de longitud cero porque los accesos a ellos tienen comportamiento indefinido. Véase [Arrays de longitud cero](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Zero-Length.html).
+
+Por ejemplo, las dos primeras escrituras de la función `bad` se diagnostican porque los elementos del array se solapan con los miembros posteriores `b` y `c`. La tercera escritura se diagnostica mediante `-Warray-bounds` porque está fuera de los límites del objeto que contiene el array.
+
+~~~c
+struct X { int a[0]; int b, c; };
+struct X x;
+
+void bad (void)
+{
+  x.a[0] = 0;   // -Wzero-length-bounds
+  x.a[1] = 1;   // -Wzero-length-bounds
+  x.a[2] = 2;   // -Warray-bounds
+}
+~~~
+
+La opción `-Wzero-length-bounds` está habilitada por `-Warray-bounds`.
+
+### -Wno-div-by-zero
+
+No advierte sobre la división entera por cero en tiempo de compilación. No se advierte sobre la división en coma flotante por cero, ya que puede ser una forma legítima de obtener infinitos y NaN.
+
+### -Wsystem-headers
+
+Emite mensajes de advertencia sobre construcciones que se encuentran en los archivos de cabecera del sistema. Normalmente se suprimen las advertencias de las cabeceras del sistema, suponiendo que por lo general no indican problemas reales y solo dificultarían la lectura de la salida del compilador. El uso de esta opción de línea de órdenes indica a GCC que emita advertencias de las cabeceras del sistema como si se produjeran en código del usuario. Sin embargo, téngase en cuenta que utilizar `-Wall` junto con esta opción *no* produce advertencias sobre pragmas desconocidos en las cabeceras del sistema: para ello también debe utilizarse `-Wunknown-pragmas`.
+
+### -Wtautological-compare
+
+Advierte si una comparación consigo mismo siempre se evalúa como verdadera o falsa. Esta advertencia detecta diversos errores, como:
+
+~~~c
+int i = 1;
+...
+if (i > i) { ... }
+~~~
+
+Esta advertencia también advierte sobre comparaciones bit a bit que siempre se evalúan como verdaderas o falsas; por ejemplo:
+
+~~~c
+if ((a & 16) == 10) { ... }
+~~~
+
+siempre será falsa.
+
+Esta advertencia está habilitada por `-Wall`.
+
+### -Wtrailing-whitespace / -Wtrailing-whitespace=kind
+
+Advierte sobre espacios en blanco al final de las líneas, incluso dentro de comentarios, pero excluye los espacios en blanco finales de los literales de cadena sin procesar. `-Wtrailing-whitespace` equivale a `-Wtrailing-whitespace=blanks` y solo advierte sobre caracteres de espacio y tabulación horizontal al final. `-Wtrailing-whitespace=any` advierte sobre esos caracteres o sobre caracteres de avance de página o tabulación vertical al final.
+
+`-Wno-trailing-whitespace` o `-Wtrailing-whitespace=none` deshabilita la advertencia, que es el valor predeterminado.
+
+Esta es una advertencia de estilo de codificación.
+
+### -Wleading-whitespace=kind
+
+Advierte sobre cuestiones de estilo en los espacios en blanco iniciales, pero no sobre la cantidad de sangrado. Algunos proyectos utilizan estilos de codificación en los que solo se usan espacios para el sangrado; otros solo utilizan tabulaciones; otros utilizan cero o más tabulaciones (para múltiplos de `-ftabstop=n`), seguidas de cero o menos de *n* espacios. No se emiten advertencias en líneas que contienen únicamente espacios en blanco (aunque podría emitirse una advertencia de `-Wtrailing-whitespace=`), ni dentro de literales de cadena sin procesar. También se emiten advertencias sobre espacios en blanco iniciales dentro de comentarios de varias líneas.
+
+`-Wleading-whitespace=spaces` advierte sobre espacios en blanco iniciales distintos del espacio, para proyectos que desean sangrar únicamente con espacios.
+
+`-Wleading-whitespace=tabs` advierte sobre espacios en blanco iniciales distintos de las tabulaciones horizontales, para proyectos que desean sangrar únicamente con tabulaciones horizontales.
+
+`-Wleading-whitespace=blanks` advierte sobre espacios en blanco iniciales distintos de espacios y tabulaciones horizontales, o sobre una tabulación horizontal después de un espacio en los espacios en blanco iniciales, o sobre *n* o más espacios consecutivos en los espacios en blanco iniciales (donde *n* es el argumento de `-ftabstop=n`, 8 de manera predeterminada).
+
+`-Wleading-whitespace=none` deshabilita la advertencia, que es el valor predeterminado.
+
+Esta es una advertencia de estilo de codificación.
+
+### -Wtrampolines
+
+Advierte sobre trampolines generados para punteros a funciones anidadas. Un trampolín es una pequeña pieza de datos o código que se crea en tiempo de ejecución en la pila cuando se toma la dirección de una función anidada, y que se utiliza para llamar indirectamente a dicha función. Para algunos objetivos está constituido únicamente por datos y, por tanto, no requiere tratamiento especial. Pero, para la mayoría de los objetivos, está constituido por código y, por tanto, requiere que la pila sea ejecutable para que el programa funcione correctamente.
+
+### -Wfloat-equal
+
+Advierte si se utilizan valores en coma flotante en comparaciones de igualdad.
+
+La idea subyacente es que a veces resulta conveniente (para el programador) considerar los valores en coma flotante como aproximaciones de números reales de precisión infinita. Si lo hace, necesita calcular (analizando el código o de alguna otra manera) el error máximo o el máximo probable que introduce el cálculo, y tenerlo en cuenta al realizar comparaciones (y al producir resultados de salida, pero eso es un problema distinto). En particular, en lugar de comprobar la igualdad, debería comprobar si los intervalos de los dos valores se solapan; esto se realiza con los operadores relacionales, por lo que las comparaciones de igualdad probablemente sean erróneas.
+
+### -Wtraditional (solo C y Objective-C)
+
+Advierte sobre determinadas construcciones que se comportan de manera diferente en C tradicional y en ISO C. También advierte sobre construcciones de ISO C que no tienen equivalente en C tradicional y/o sobre construcciones problemáticas que deberían evitarse.
+
+- Parámetros de macro que aparecen dentro de literales de cadena en el cuerpo de la macro. En C tradicional, la sustitución de macros tiene lugar dentro de los literales de cadena, pero en ISO C no.
+- En C tradicional no existían algunas directivas del preprocesador. Los preprocesadores tradicionales solo consideraban que una línea era una directiva si el carácter `#` aparecía en la columna 1. Por tanto, `-Wtraditional` advierte sobre directivas que C tradicional entiende pero ignora porque `#` no aparece como primer carácter de la línea. También sugiere ocultar mediante sangrado directivas que C tradicional no entiende, como `#pragma`. Algunas implementaciones tradicionales no reconocen `#elif`, por lo que esta opción sugiere evitarlo por completo.
+- Una macro de tipo función que aparece sin argumentos.
+- El operador más unario.
+- El sufijo `U` de constantes enteras, o los sufijos `F` o `L` de constantes en coma flotante. (C tradicional sí admite el sufijo `L` en constantes enteras). Téngase en cuenta que estos sufijos aparecen en macros definidas en las cabeceras del sistema de la mayoría de los sistemas modernos, por ejemplo, las macros `_MIN`/`_MAX` de `<limits.h>`. El uso de estas macros en código del usuario normalmente podría producir advertencias espurias, pero el preprocesador integrado de GCC dispone de suficiente contexto para evitar advertir en estos casos.
+- Una función declarada externa en un bloque y utilizada después de que termine el bloque.
+- Una sentencia `switch` tiene un operando de tipo `long`.
+- Una declaración de función que no es `static` sigue a una que sí es `static`. Algunos compiladores de C tradicional no aceptan esta construcción.
+- El tipo ISO de una constante entera tiene una anchura o signo diferentes de los de su tipo tradicional. Esta advertencia solo se emite si la base de la constante es diez. Es decir, no se advierte sobre valores hexadecimales u octales, que típicamente representan patrones de bits.
+- Se detecta el uso de concatenación de cadenas ISO.
+- Inicialización de agregados automáticos.
+- Conflictos de identificadores con etiquetas. C tradicional carece de un espacio de nombres separado para las etiquetas.
+- Inicialización de uniones. Si el inicializador es cero, se omite la advertencia. Esto se hace suponiendo que el inicializador cero del código del usuario aparece condicionado, por ejemplo, a `__STDC__` para evitar advertencias de inicializador ausente, y se confía en la inicialización predeterminada a cero en el caso de C tradicional.
+- Conversiones mediante prototipos entre valores de coma fija y coma flotante y viceversa. La ausencia de estos prototipos al compilar con C tradicional causa problemas graves. Este es un subconjunto de las advertencias de conversión posibles; para el conjunto completo utilice `-Wtraditional-conversion`.
+- Uso de definiciones de funciones al estilo ISO C. Esta advertencia intencionadamente *no* se emite para declaraciones de prototipos ni funciones variádicas, porque estas características de ISO C aparecen en el código cuando se utilizan las macros de compatibilidad con C tradicional de libiberty, `PARAMS` y `VPARAMS`. Esta advertencia tampoco se emite para funciones anidadas porque esa característica ya es una extensión de GCC y, por tanto, no resulta pertinente para la compatibilidad con C tradicional.
+
+### -Wtraditional-conversion (solo C y Objective-C)
+
+Advierte si un prototipo provoca una conversión de tipo distinta de la que se produciría para el mismo argumento en ausencia de un prototipo. Esto incluye conversiones de coma fija a coma flotante y viceversa, y conversiones que cambian la anchura o el signo de un argumento de coma fija, excepto cuando coinciden con la promoción predeterminada.
+
 ---
 
 **Nota editorial (fuera de la traducción):** los bloques 0021–0032 cubren las líneas 6566–9521 de forma consecutiva. Los archivos 0029–0032 coinciden por SHA de blob con la rama de exportación. Las marcas de índice de esta tanda se conservan agrupadas por bloque en comentarios Markdown; los ejemplos se han trasladado desde el Texinfo, decodificando sus escapes y manteniendo los comentarios en inglés. Se agrupa la entrada negativa -Wno-stringop-overflow al cierre de 0029 con las positivas del 0030. Se conserva la redacción del original para -Wno-stringop-overread, el paréntesis sobrante en el límite de strncat y la mención de «advertencia nonstring» al final de 0031; quedan para cotejo editorial. Los archivos 0025–0028 coinciden por SHA de blob con la rama de exportación. Se ha conservado la autorreferencia del texto de -Wuse-after-free=2 («As at level 2»), así como la notación @= con su variable de operador y el identificador parm en la explicación de -Wunused-but-set-variable=3. La referencia temporal al estándar C++17 en -Wsequence-point sigue la redacción del original. Se conservan las grafías `-Wc++17compat` y `-Wc++20compat`, las entradas repetidas de `-Wincompatible-pointer-types` y los ejemplos tal como aparecen en la fuente aportada, incluido `void n (S<N>) {2}` y los tamaños de búfer de 13 y 23 bytes. Los comentarios de código se conservan en inglés; las marcas Texinfo de índice quedan en comentarios Markdown, y las tablas anidadas se representan mediante encabezados de nivel inferior. No se han ejecutado ejemplos ni reconstruido índices generales. Pendientes revisión humana y cotejo completo con el HTML oficial.
 
-**Punto de continuación:** bloque `0033-03-09-invoke.texi`, líneas 9522–9751; entrada `-Wzero-length-bounds`.
+**Punto de continuación:** bloque `0034-03-09-invoke.texi`, entrada `-Wdeclaration-after-statement`.
 
 [Anterior: 3.8](03-08-formato-diagnosticos.md) · [Índice](README.md) · 3.10 pendiente.
