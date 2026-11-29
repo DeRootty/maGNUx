@@ -106,6 +106,12 @@ La opción add-output añade un destino a los existentes; format/set-output pued
 **H:** el banco xGNUpeD.environment puede aprovechar estas categorías para formular ensayos de acoplamiento y ciclo de vida de referencias. Las advertencias del compilador no acreditan contratos semióticos, aislamiento, autorización ni ausencia de código arquitectónicamente ajeno. Las opciones efectivas del kernel se determinan mediante Kbuild y su compilador, no por una lista global impuesta al sistema.
 **P:** después de G01–G03, preparar unidades C aisladas con asignador/desasignador anotados, atributos relacionados, macro de varias sentencias, estado enumerado y niveles de variables no utilizadas. Registrar fuente original, preprocesada, compilador, dialecto, objetivo, orden efectivo, resultado y diagnóstico. Usar solo compilación para casos de comportamiento indefinido. En los ensayos de ejecución seguros, registrar la vigencia de referencias, revocación y reutilización del recurso; no afirmar que un puntero o un desplazamiento constituye por sí solo una identidad semiótica. No se abre un laboratorio nuevo ni se han ejecutado pruebas.
 
+### G-N16 — Modelos de memoria, límites de objetos y contratos de tipos (GCC-N24–N26)
+
+**D:** [GCC 16.1.0, 3.9 parcial](../../laboratorios/gentoo/aula-gcc/manual/03-09-advertencias.md), bloques 0029–0032: argumentos inválidos de orden de memoria, inicialización dependiente del flujo, aliasing estricto, desbordamiento con signo, Object Size Checking, arrays flexibles, asignaciones y conversiones, atributos de interfaces y controles bidireccionales.
+**H:** relevancia alta para el diseño posterior de xGNUpeD.environment y la RAM semiótica. Separar semántica del lenguaje, mecanismo material del kernel y política semiótica. No deducir el LKMM de C11 ni aplicar flags del manual como receta global de Linux. Los diagnósticos de compilación son evidencia parcial, no prueba de ausencia de carreras, aislamiento ni legitimidad contractual.
+**P:** tras G01–G03, preparar unidades C aisladas con órdenes de memoria, límites de arrays, tipos y atributos, y verificar flags efectivas, optimización, versión, código de retorno y artefactos. No ejecutar casos de acceso inválido ni de comportamiento indefinido. Posteriormente estudiar LKMM, primitivas del kernel y sincronización de userland con protocolos separados; contrastar validez de referencias, extensión de objetos, revocación y coexistencia bajo cargas. No se abre un laboratorio nuevo ni se han ejecutado pruebas.
+
 ## 3. Matriz de decisiones y evidencias
 
 | Decisión o cambio | Evidencia mínima | Qué no permite concluir |
@@ -143,4 +149,4 @@ Integrar evidencia real con el [registro del laboratorio](../../laboratorios/gen
 
 El archivo [integracion-gentoo.md](../../laboratorios/gentoo/aula-gcc/integracion-gentoo.md) muestra delimitadores Markdown anómalos (backticks y signos §) en su tabla A02–A08; no se ha corregido aquí porque la revisión actual abre un cuaderno de notas, no modifica la guía de estudio. Las notas editoriales de las secciones traducidas registran discrepancias del original; comprobarlas contra el HTML oficial antes de usar ejemplos como evidencia.
 
-**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0029; 3.9 permanece parcial tras los bloques 0021–0028. G-N14 y G-N15 son propuestas de contraste, no ensayos ejecutados.
+**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0033; 3.9 permanece parcial tras los bloques 0021–0032. G-N14, G-N15 y G-N16 son propuestas de contraste, no ensayos ejecutados.
