@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0095–0100; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [invoke.texi, líneas 21145–22782](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L22782), blob `9207a021e64224b74d5019719c3d7e39a2663807`. GCC 16.1.0.
+**Estado:** traducción parcial, bloques 0095–0102; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [invoke.texi, líneas 21145–23395](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L23395), blob `9207a021e64224b74d5019719c3d7e39a2663807`. GCC 16.1.0.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0095, invoke.texi 21145–21414 -->
@@ -203,7 +203,7 @@ Omite o conserva el puntero de marco en funciones hoja. El primer comportamiento
 
 Genera código de protección de pila utilizando un canario en guard. Las ubicaciones admitidas son `global` para un canario global o `sysreg` para un canario en un registro del sistema apropiado.
 
-Con la segunda elección, @option{-mstack-protector-guard-reg=reg} y @option{-mstack-protector-guard-offset=offset} especifican además qué registro del sistema sirve como base para leer el canario y desde qué desplazamiento respecto a esa base. No hay registro ni desplazamiento predeterminados, ya que está destinado exclusivamente al kernel Linux.
+Con la segunda elección, `-mstack-protector-guard-reg=reg` y `-mstack-protector-guard-offset=offset` especifican además qué registro del sistema sirve como base para leer el canario y desde qué desplazamiento respecto a esa base. No hay registro ni desplazamiento predeterminados, ya que está destinado exclusivamente al kernel Linux.
 
 <!-- @opindex mtls-dialect=desc -->
 
@@ -1823,10 +1823,673 @@ Se transmite al enlazador para especificar el uso de la emulación `arclinux`. E
 
 <!-- @opindex mno-arclinux_prof -->
 
+
+<!-- Bloque 0101, invoke.texi 22783–23070 -->
+
+### -marclinux_prof
+
+### -mno-arclinux_prof
+
+Se transmite al enlazador para especificar el uso de la emulación `arclinux_prof`. Está habilitada de manera predeterminada en cadenas de herramientas construidas para objetivos `arc-linux-uclibc` y `arceb-linux-uclibc` cuando se solicita generación de perfiles.
+
+<!-- @end table -->
+
+Las opciones siguientes controlan la semántica del código generado:
+
+<!-- @c semantically relevant code generation options -->
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex mlong-calls -->
+
+<!-- @opindex mno-long-calls -->
+
+### -mlong-calls
+
+Genera llamadas indirectas mediante registros, proporcionando así acceso a todo el intervalo de direcciones de 32 bits.
+
+<!-- @opindex mmedium-calls -->
+
+<!-- @opindex mno-medium-calls -->
+
+### -mmedium-calls
+
+### -mno-medium-calls
+
+No utiliza un intervalo de direccionamiento inferior a 25 bits para llamadas, que es el desplazamiento disponible para una instrucción incondicional de salto y enlace. Se suprime la ejecución condicional de llamadas a funciones para permitir utilizar el intervalo de 25 bits, en vez del de 21 bits del salto y enlace condicional. Es el valor predeterminado en cadenas de herramientas construidas para objetivos `arc-linux-uclibc` y `arceb-linux-uclibc`.
+
+<!-- @opindex G -->
+
+### -G num
+
+Coloca las definiciones de datos visibles externamente en una sección de datos pequeños si no superan num bytes. El valor predeterminado de num es 4 para cualquier configuración ARC, u 8 cuando se dispone de operaciones dobles de carga/almacenamiento.
+
+<!-- @opindex mno-sdata -->
+
+<!-- @opindex msdata -->
+
+### -mno-sdata
+
+No genera referencias sdata. Es el valor predeterminado en cadenas de herramientas construidas para objetivos `arc-linux-uclibc` y `arceb-linux-uclibc`.
+
+<!-- @opindex mvolatile-cache -->
+
+<!-- @opindex mno-volatile-cache -->
+
+### -mvolatile-cache
+
+### -mno-volatile-cache
+
+Controla cómo se accede a las referencias volatile. El valor predeterminado es `-mvolatile-cache`, que utiliza accesos ordinarios a memoria con caché para referencias volatile. Utilice `-mno-volatile-cache` para habilitar la elusión de caché en referencias volatile.
+
+<!-- @end table -->
+
+Las opciones siguientes ajustan con precisión la generación de código:
+
+<!-- @c code generation tuning options -->
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex mauto-modify-reg -->
+
+<!-- @opindex mno-auto-modify-reg -->
+
+### -mauto-modify-reg
+
+Habilita el uso de modificación previa/posterior con desplazamiento mediante registro.
+
+<!-- @opindex mno-brcc -->
+
+<!-- @opindex mbrcc -->
+
+### -mno-brcc
+
+### -mbrcc
+
+Controla una pasada específica del objetivo en `arc_reorg` para generar instrucciones de comparación y salto (`brcc`), habilitada de manera predeterminada. No afecta a la generación de esas instrucciones impulsada por la pasada de combinación.
+
+<!-- @opindex mcase-vector-pcrel -->
+
+<!-- @opindex mno-case-vector-pcrel -->
+
+### -mcase-vector-pcrel
+
+Utiliza tablas de casos switch relativas al PC para permitir acortar dichas tablas. Es el valor predeterminado para `-Os`.
+
+<!-- @opindex mno-cond-exec -->
+
+### -mno-cond-exec
+
+Deshabilita la pasada específica de ARCompact que genera instrucciones de ejecución condicional.
+
+Debido a la planificación de ranuras de retardo y a las interacciones entre números de operandos, tamaños de literales, longitudes de instrucciones y soporte de ejecución condicional, la pasada independiente del objetivo para generar ejecución condicional resulta a menudo insuficiente. Por ello, el port ARC conserva una pasada especial que intenta encontrar más oportunidades de generación de ejecución condicional después de la asignación de registros, el acortamiento de saltos y la planificación de ranuras de retardo. Generalmente, aunque no siempre, mejora el rendimiento y el tamaño de código a costa de tiempo adicional de compilación; de ahí la opción de desactivarla. Si las instrucciones de llamada superan su intervalo de desplazamiento permitido por hacerse condicionales, debería considerar utilizar `-mmedium-calls` en su lugar.
+
+<!-- @opindex mearly-cbranchsi -->
+
+<!-- @opindex mno-early-cbranchsi -->
+
+### -mearly-cbranchsi
+
+Habilita el uso del patrón `cbranchsi` antes de la recarga.
+
+<!-- @opindex mindexed-loads -->
+
+<!-- @opindex mno-indexed-loads -->
+
+### -mindexed-loads
+
+Habilita el uso de cargas indexadas. Puede resultar problemático porque algunos optimizadores presuponen entonces que existen almacenamientos indexados, lo cual no es cierto.
+
+<!-- @opindex mlra-priority-none -->
+
+### -mlra-priority-none
+
+No indica ninguna prioridad para los registros del objetivo.
+
+<!-- @opindex mlra-priority-compact -->
+
+### -mlra-priority-compact
+
+Indica prioridad de registros del objetivo para r0..r3 / r12..r15.
+
+<!-- @opindex mlra-priority-noncompact -->
+
+### -mlra-priority-noncompact
+
+Reduce la prioridad de registros del objetivo para r0..r3 / r12..r15.
+
+<!-- @opindex mmillicode -->
+
+<!-- @opindex mno-millicode -->
+
+### -mmillicode
+
+Al optimizar para tamaño mediante `-Os`, los prólogos y epílogos que tienen que guardar o restaurar muchos registros suelen acortarse utilizando una llamada a una función especial de libgcc; se denomina llamada millicode. Dado que estas llamadas pueden causar problemas de rendimiento o de enlace al enlazar de forma no estándar, esta opción permite activar o desactivar su generación.
+
+<!-- @opindex mcode-density-frame -->
+
+<!-- @opindex mno-code-density-frame -->
+
+### -mcode-density-frame
+
+Permite al compilador emitir instrucciones `enter` y `leave`. Solo son válidas para CPU con la característica code-density.
+
+<!-- @opindex msize-level -->
+
+### -msize-level=level
+
+Ajusta con precisión la optimización de tamaño respecto a longitudes de instrucciones y alineación. Los valores reconocidos de level son:
+
+<!-- @table @samp -->
+
+#### 0
+
+Sin optimización de tamaño. Este nivel está obsoleto y se trata como `1`.
+
+#### 1
+
+Se utilizan instrucciones cortas cuando surge la oportunidad.
+
+#### 2
+
+Además, se omite la alineación de bucles y de código después de barreras.
+
+#### 3
+
+Además, se omite la alineación opcional de datos y se habilita la opción `Os`.
+
+<!-- @end table -->
+
+El valor predeterminado es `3` cuando está en vigor `-Os`. En caso contrario, el comportamiento cuando no se establece equivale al nivel `1`.
+
+<!-- @opindex mtune -->
+
+### -mtune=cpu
+
+Establece parámetros de planificación de instrucciones para cpu, anulando los implícitos en `-mcpu=`.
+
+Los valores admitidos de cpu son:
+
+<!-- @table @samp -->
+
+#### ARC600
+
+Ajusta para CPU ARC600.
+
+#### ARC601
+
+Ajusta para CPU ARC601.
+
+#### ARC700
+
+Ajusta para CPU ARC700 con bloque multiplicador estándar.
+
+#### ARC700-xmac
+
+Ajusta para CPU ARC700 con bloque XMAC.
+
+#### ARC725D
+
+Ajusta para CPU ARC725D.
+
+#### ARC750D
+
+Ajusta para CPU ARC750D.
+
+#### core3
+
+Ajusta para CPU de tipo ARCv2 core3. Habilita el uso de la instrucción `dbnz`.
+
+#### release31a
+
+Ajusta para ARC4x versión 3.10a.
+
+<!-- @end table -->
+
+<!-- @opindex mmultcost -->
+
+### -mmultcost=num
+
+Coste supuesto de una instrucción de multiplicación, donde `4` equivale a una instrucción normal.
+
+<!-- @end table -->
+
+<!-- @node ARM Options -->
+
+## ARM — Opciones
+
+<!-- @cindex ARM options -->
+
+Estas opciones `-m` se definen para el port ARM:
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex mabi -->
+
+### -mabi=name
+
+Genera código para la ABI especificada. Los valores permitidos son `apcs-gnu`, `atpcs`, `aapcs` y `aapcs-linux`.
+
+<!-- @opindex mapcs-frame -->
+
+<!-- @opindex mno-apcs-frame -->
+
+### -mapcs-frame
+
+Genera un marco de pila conforme al ARM Procedure Call Standard para todas las funciones, incluso cuando no es estrictamente necesario para ejecutar correctamente el código. Especificar `-fomit-frame-pointer` junto con esta opción hace que no se generen marcos de pila para funciones hoja. El valor predeterminado es `-mno-apcs-frame`. Esta opción está obsoleta.
+
+<!-- @opindex mapcs -->
+
+### -mapcs
+
+Es sinónimo de `-mapcs-frame` y está obsoleta.
+
+<!-- @opindex mthumb-interwork -->
+
+<!-- @opindex mno-thumb-interwork -->
+
+### -mthumb-interwork
+
+Genera código que admite llamadas entre los conjuntos de instrucciones ARM y Thumb. Sin esta opción, en arquitecturas anteriores a v5, los dos conjuntos no pueden utilizarse de forma fiable dentro de un programa. El valor predeterminado es `-mno-thumb-interwork`, dado que `-mthumb-interwork` genera código ligeramente mayor. En configuraciones AAPCS esta opción carece de significado.
+
+<!-- @opindex msched-prolog -->
+
+<!-- @opindex mno-sched-prolog -->
+
+### -msched-prolog
+
+### -mno-sched-prolog
+
+Permite o impide reordenar instrucciones en el prólogo de función, o fusionarlas con instrucciones del cuerpo de la función. Con `-mno-sched-prolog`, todas las funciones comienzan con un conjunto reconocible de instrucciones (o, en realidad, con uno elegido de un conjunto reducido de prólogos diferentes), y esta información puede utilizarse para localizar el comienzo de las funciones dentro de una pieza de código ejecutable. El valor predeterminado es `-msched-prolog`.
+
+<!-- @opindex mfloat-abi -->
+
+### -mfloat-abi=name
+
+Especifica qué ABI de coma flotante se utiliza. Los valores permitidos son `soft`, `softfp` y `hard`.
+
+Especificar `soft` hace que GCC genere salida con llamadas a bibliotecas para operaciones de coma flotante. `softfp` permite generar código con instrucciones de hardware de coma flotante, pero sigue utilizando las convenciones de llamada soft-float. `hard` permite generar instrucciones de coma flotante y utiliza convenciones de llamada específicas de la FPU.
+
+El valor predeterminado depende de la configuración específica del objetivo. Obsérvese que las ABI hard-float y soft-float no son compatibles en el enlace; debe compilar todo el programa con la misma ABI y enlazar con un conjunto compatible de bibliotecas.
+
+<!-- @opindex mgeneral-regs-only -->
+
+### -mgeneral-regs-only
+
+Genera código que utiliza únicamente registros de propósito general. Impide al compilador utilizar registros de coma flotante y Advanced SIMD, pero no impone restricciones al ensamblador.
+
+<!-- @opindex mlittle-endian -->
+
+### -mlittle-endian
+
+Genera código para un procesador que funciona en modo little-endian. Es el valor predeterminado de todas las configuraciones estándar.
+
+<!-- @opindex mbig-endian -->
+
+### -mbig-endian
+
+Genera código para un procesador que funciona en modo big-endian; el valor predeterminado es compilar código para un procesador little-endian.
+
+<!-- @opindex mbe8 -->
+
+<!-- @opindex mbe32 -->
+
+<!-- Bloque 0102, invoke.texi 23071–23395 -->
+
+### -mbe8
+
+### -mbe32
+
+Al enlazar una imagen big-endian, selecciona entre los formatos BE8 y BE32. No tiene efecto para imágenes little-endian y se ignora. El valor predeterminado depende de la arquitectura objetivo seleccionada. Para ARMv6 y posteriores es BE8, para arquitecturas anteriores es BE32. ARM ha declarado obsoleto el formato BE32.
+
+<!-- @opindex march -->
+
+### -march=name[+extension...]
+
+Especifica el nombre de la arquitectura ARM objetivo. GCC utiliza este nombre para determinar qué instrucciones puede emitir al generar código ensamblador. Puede utilizarse conjuntamente con `-mcpu=` o en su lugar.
+
+Los nombres permitidos son: `armv4t`, `armv5t`, `armv5te`, `armv6`, `armv6j`, `armv6k`, `armv6kz`, `armv6t2`, `armv6z`, `armv6zk`, `armv7`, `armv7-a`, `armv7ve`, `armv8-a`, `armv8.1-a`, `armv8.2-a`, `armv8.3-a`, `armv8.4-a`, `armv8.5-a`, `armv8.6-a`, `armv9-a`, `armv7-r`, `armv8-r`, `armv6-m`, `armv6s-m`, `armv7-m`, `armv7e-m`, `armv8-m.base`, `armv8-m.main`, `armv8.1-m.main`, `iwmmxt`, `iwmmxt2`.
+
+Además, se reconocen las siguientes arquitecturas que carecen de soporte para el estado de ejecución Thumb, pero su soporte está obsoleto: `armv4`.
+
+Muchas arquitecturas admiten extensiones. Pueden añadirse agregando `+extension` al nombre de arquitectura. Las opciones de extensión se procesan en orden y las capacidades se acumulan. Una extensión también habilita las extensiones base necesarias de las que depende. Por ejemplo, `+crypto` habilita siempre `+simd`. La excepción a la construcción aditiva son las extensiones con prefijo `+no...`: deshabilitan la opción especificada y cualquier otra extensión que pueda depender de su presencia.
+
+Por ejemplo, `-march=armv7-a+simd+nofp+vfpv4` equivale a escribir `-march=armv7-a+vfpv4`, ya que `+simd` queda totalmente deshabilitada por `+nofp`, que aparece después.
+
+La mayoría de los nombres de extensión son genéricos, pero su efecto depende de la arquitectura a la que se aplican. Por ejemplo, `+simd` puede aplicarse tanto a `armv7-a` como a `armv8-a`, pero habilitará las extensiones Advanced SIMD (Neon) originales de ARMv7-A para `armv7-a` y la variante ARMv8-A para `armv8-a`.
+
+La tabla siguiente enumera las extensiones admitidas para cada arquitectura. Las arquitecturas no mencionadas no admiten extensiones.
+
+<!-- @table @samp -->
+
+#### armv5te
+
+#### armv6
+
+#### armv6j
+
+#### armv6k
+
+#### armv6kz
+
+#### armv6t2
+
+#### armv6z
+
+#### armv6zk
+
+<!-- @table @samp -->
+
+##### +fp
+
+Las instrucciones de coma flotante VFPv2. La extensión `+vfpv2` puede utilizarse como alias.
+
+##### +nofp
+
+Deshabilita las instrucciones de coma flotante.
+
+<!-- @end table -->
+
+#### armv7
+
+El subconjunto común de las arquitecturas ARMv7-A, ARMv7-R y ARMv7-M.
+
+<!-- @table @samp -->
+
+##### +fp
+
+Las instrucciones de coma flotante VFPv3, con 16 registros de doble precisión. `+vfpv3-d16` puede utilizarse como alias. Obsérvese que la arquitectura ARMv7-M base no admite coma flotante, pero esta es compatible tanto con ARMv7-A como con ARMv7-R.
+
+##### +nofp
+
+Deshabilita las instrucciones de coma flotante.
+
+<!-- @end table -->
+
+#### armv7-a
+
+<!-- @table @samp -->
+
+##### +mp
+
+La extensión de multiprocesamiento.
+
+##### +sec
+
+La extensión de seguridad.
+
+##### +fp
+
+Las instrucciones de coma flotante VFPv3, con 16 registros de doble precisión. `+vfpv3-d16` puede utilizarse como alias.
+
+##### +simd
+
+Advanced SIMD (Neon) v1 y las instrucciones de coma flotante VFPv3. `+neon` y `+neon-vfpv3` pueden utilizarse como alias.
+
+##### +vfpv3
+
+Las instrucciones de coma flotante VFPv3, con 32 registros de doble precisión.
+
+##### +vfpv3-d16-fp16
+
+Las instrucciones de coma flotante VFPv3, con 16 registros de doble precisión y operaciones de conversión de coma flotante de media precisión.
+
+##### +vfpv3-fp16
+
+Las instrucciones de coma flotante VFPv3, con 32 registros de doble precisión y operaciones de conversión de coma flotante de media precisión.
+
+##### +vfpv4-d16
+
+Las instrucciones de coma flotante VFPv4, con 16 registros de doble precisión.
+
+##### +vfpv4
+
+Las instrucciones de coma flotante VFPv4, con 32 registros de doble precisión.
+
+##### +neon-fp16
+
+Advanced SIMD (Neon) v1 y las instrucciones de coma flotante VFPv3, con operaciones de conversión de coma flotante de media precisión.
+
+##### +neon-vfpv4
+
+Advanced SIMD (Neon) v2 y las instrucciones de coma flotante VFPv4.
+
+##### +nosimd
+
+Deshabilita las instrucciones Advanced SIMD (no deshabilita la coma flotante).
+
+##### +nofp
+
+Deshabilita las instrucciones de coma flotante y Advanced SIMD.
+
+<!-- @end table -->
+
+#### armv7ve
+
+La versión extendida de la arquitectura ARMv7-A con soporte de virtualización.
+
+<!-- @table @samp -->
+
+##### +fp
+
+Las instrucciones de coma flotante VFPv4, con 16 registros de doble precisión. `+vfpv4-d16` puede utilizarse como alias.
+
+##### +simd
+
+Advanced SIMD (Neon) v2 y las instrucciones de coma flotante VFPv4. `+neon-vfpv4` puede utilizarse como alias.
+
+##### +vfpv3-d16
+
+Las instrucciones de coma flotante VFPv3, con 16 registros de doble precisión.
+
+##### +vfpv3
+
+Las instrucciones de coma flotante VFPv3, con 32 registros de doble precisión.
+
+##### +vfpv3-d16-fp16
+
+Las instrucciones de coma flotante VFPv3, con 16 registros de doble precisión y operaciones de conversión de coma flotante de media precisión.
+
+##### +vfpv3-fp16
+
+Las instrucciones de coma flotante VFPv3, con 32 registros de doble precisión y operaciones de conversión de coma flotante de media precisión.
+
+##### +vfpv4-d16
+
+Las instrucciones de coma flotante VFPv4, con 16 registros de doble precisión.
+
+##### +vfpv4
+
+Las instrucciones de coma flotante VFPv4, con 32 registros de doble precisión.
+
+##### +neon
+
+Advanced SIMD (Neon) v1 y las instrucciones de coma flotante VFPv3. `+neon-vfpv3` puede utilizarse como alias.
+
+##### +neon-fp16
+
+Advanced SIMD (Neon) v1 y las instrucciones de coma flotante VFPv3, con operaciones de conversión de coma flotante de media precisión.
+
+##### +nosimd
+
+Deshabilita las instrucciones Advanced SIMD (no deshabilita la coma flotante).
+
+##### +nofp
+
+Deshabilita las instrucciones de coma flotante y Advanced SIMD.
+
+<!-- @end table -->
+
+#### armv8-a
+
+<!-- @table @samp -->
+
+##### +crc
+
+Las instrucciones de comprobación de redundancia cíclica (CRC).
+
+##### +simd
+
+Las instrucciones Advanced SIMD y de coma flotante de ARMv8-A.
+
+##### +crypto
+
+Las instrucciones criptográficas.
+
+##### +nocrypto
+
+Deshabilita las instrucciones criptográficas.
+
+##### +nofp
+
+Deshabilita las instrucciones de coma flotante, Advanced SIMD y criptográficas.
+
+##### +sb
+
+Instrucción de barrera de especulación.
+
+##### +predres
+
+Instrucciones de restricción de predicción de ejecución y datos.
+
+<!-- @end table -->
+
+#### armv8.1-a
+
+<!-- @table @samp -->
+
+##### +simd
+
+Las instrucciones Advanced SIMD y de coma flotante de ARMv8.1-A.
+
+##### +crypto
+
+Las instrucciones criptográficas. También habilita las instrucciones Advanced SIMD y de coma flotante.
+
+##### +nocrypto
+
+Deshabilita las instrucciones criptográficas.
+
+##### +nofp
+
+Deshabilita las instrucciones de coma flotante, Advanced SIMD y criptográficas.
+
+##### +sb
+
+Instrucción de barrera de especulación.
+
+##### +predres
+
+Instrucciones de restricción de predicción de ejecución y datos.
+
+<!-- @end table -->
+
+#### armv8.2-a
+
+#### armv8.3-a
+
+<!-- @table @samp -->
+
+##### +fp16
+
+Las instrucciones de procesamiento de datos de coma flotante de media precisión. También habilita las instrucciones Advanced SIMD y de coma flotante.
+
+##### +fp16fml
+
+La extensión fmla de coma flotante de media precisión. También habilita la extensión de coma flotante de media precisión y las instrucciones Advanced SIMD y de coma flotante.
+
+##### +simd
+
+Las instrucciones Advanced SIMD y de coma flotante de ARMv8.1-A.
+
+##### +crypto
+
+Las instrucciones criptográficas. También habilita las instrucciones Advanced SIMD y de coma flotante.
+
+##### +dotprod
+
+Habilita la extensión de producto escalar. También habilita las instrucciones Advanced SIMD.
+
+##### +nocrypto
+
+Deshabilita la extensión criptográfica.
+
+##### +nofp
+
+Deshabilita las instrucciones de coma flotante, Advanced SIMD y criptográficas.
+
+##### +sb
+
+Instrucción de barrera de especulación.
+
+##### +predres
+
+Instrucciones de restricción de predicción de ejecución y datos.
+
+##### +i8mm
+
+Instrucciones de multiplicación matricial de enteros de 8 bits. También habilita instrucciones Advanced SIMD y de coma flotante.
+
+##### +bf16
+
+Instrucciones brain de coma flotante de media precisión. También habilita instrucciones Advanced SIMD y de coma flotante.
+
+<!-- @end table -->
+
+#### armv8.4-a
+
+<!-- @table @samp -->
+
+##### +fp16
+
+Las instrucciones de procesamiento de datos de coma flotante de media precisión. También habilita las instrucciones Advanced SIMD y de coma flotante, así como la extensión de producto escalar y la extensión fmla de coma flotante de media precisión.
+
+##### +simd
+
+Las instrucciones Advanced SIMD y de coma flotante de ARMv8.3-A, así como la extensión de producto escalar.
+
+##### +crypto
+
+Las instrucciones criptográficas. También habilita instrucciones Advanced SIMD y de coma flotante, así como la extensión de producto escalar.
+
+##### +nocrypto
+
+Deshabilita la extensión criptográfica.
+
+##### +nofp
+
+Deshabilita las instrucciones de coma flotante, Advanced SIMD y criptográficas.
+
+##### +sb
+
+Instrucción de barrera de especulación.
+
+##### +predres
+
+Instrucciones de restricción de predicción de ejecución y datos.
+
+##### +i8mm
+
+Instrucciones de multiplicación matricial de enteros de 8 bits. También habilita instrucciones Advanced SIMD y de coma flotante.
+
+##### +bf16
+
+Instrucciones brain de coma flotante de media precisión. También habilita instrucciones Advanced SIMD y de coma flotante.
+
+<!-- @end table -->
+
+#### armv8.5-a
+
+<!-- @table @samp -->
+
+##### +fp16
+
+Las instrucciones de procesamiento de datos de coma flotante de media precisión. También habilita instrucciones Advanced SIMD y de coma flotante, así como la extensión de producto escalar y la extensión fmla de coma flotante de media precisión.
+
 ---
 
-**Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas conserva sus valores originales. Revisión humana y cotejo HTML pendientes.
+**Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los ocho adjuntos coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; quedan abiertas tres tablas de ARM al final. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
 
-**Punto de continuación:** bloque `0101-03-20-invoke.texi`, entrada -marclinux_prof (ARC).
+**Punto de continuación:** bloque `0103-03-20-invoke.texi`, líneas 23396–23662, continuación de las extensiones de ARM armv8.5-a, entrada +simd.
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md)
