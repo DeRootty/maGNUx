@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0043–0045; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 11529–12242](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L11529-L12242) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción parcial, bloques 0043–0047; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 11529–12752](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L11529-L12752) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- @node Static Analyzer Options
@@ -610,10 +610,482 @@ Véase [CWE-129: Validación incorrecta del índice de un array](https://cwe.mit
 @opindex Wno-analyzer-throw-of-unexpected-type
 -->
 
+### -Wno-analyzer-throw-of-unexpected-type
+
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-throw-of-unexpected-type` para deshabilitarla.
+
+Las especificaciones dinámicas de excepciones solo están disponibles en C++14 y versiones anteriores.
+
+Este diagnóstico advierte sobre rutas a través del código en las que se lanza una excepción desde una función con una especificación dinámica de excepciones y la excepción no se ajusta a la especificación.
+
+<!-- @opindex Wanalyzer-undefined-behavior-ptrdiff
+@opindex Wno-analyzer-undefined-behavior-ptrdiff
+-->
+
+### -Wno-analyzer-undefined-behavior-ptrdiff
+
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-undefined-behavior-ptrdiff` para deshabilitarla.
+
+Este diagnóstico advierte sobre rutas a través del código en las que se produce una resta de punteros cuyos punteros hacen referencia a fragmentos distintos de memoria. Tal código depende de un comportamiento indefinido, pues la resta de punteros solo está definida para los casos en los que ambos apuntan a elementos del mismo array (o justo después de él).
+
+Véase [CWE-469: Uso de la resta de punteros para determinar el tamaño](https://cwe.mitre.org/data/definitions/469.html).
+
+<!-- @opindex Wanalyzer-undefined-behavior-strtok
+@opindex Wno-analyzer-undefined-behavior-strtok
+-->
+
+### -Wno-analyzer-undefined-behavior-strtok
+
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-undefined-behavior-strtok` para deshabilitarla.
+
+Este diagnóstico advierte sobre rutas a través del código en las que se realiza una llamada a `strtok` con comportamiento indefinido.
+
+En concreto, pasar NULL como primer parámetro de la llamada inicial a `strtok` dentro de un proceso tiene comportamiento indefinido.
+
+<!-- @opindex Wanalyzer-unsafe-call-within-signal-handler
+@opindex Wno-analyzer-unsafe-call-within-signal-handler
+-->
+
+### -Wno-analyzer-unsafe-call-within-signal-handler
+
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-unsafe-call-within-signal-handler` para deshabilitarla.
+
+Este diagnóstico advierte sobre rutas a través del código en las que se llama, desde un manejador de señales, a una función que se sabe que no es segura respecto a señales asíncronas (como `fprintf`).
+
+Véase [CWE-479: Uso de una función no reentrante en un manejador de señales](https://cwe.mitre.org/data/definitions/479.html).
+
+<!-- @opindex Wanalyzer-use-after-free
+@opindex Wno-analyzer-use-after-free
+-->
+
+### -Wno-analyzer-use-after-free
+
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-use-after-free` para deshabilitarla.
+
+Este diagnóstico advierte sobre rutas a través del código en las que se utiliza un puntero después de llamar a un liberador sobre él: ya sea `free` o un liberador referenciado por el atributo `malloc`.
+
+Véase [CWE-416: Uso después de liberar](https://cwe.mitre.org/data/definitions/416.html).
+
+<!-- @opindex Wanalyzer-use-of-pointer-in-stale-stack-frame
+@opindex Wno-analyzer-use-of-pointer-in-stale-stack-frame
+-->
+
+### -Wno-analyzer-use-of-pointer-in-stale-stack-frame
+
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-use-of-pointer-in-stale-stack-frame` para deshabilitarla.
+
+Este diagnóstico advierte sobre rutas a través del código en las que se desreferencia un puntero que apunta a una variable en un marco de pila caducado.
+
+<!-- @opindex Wanalyzer-va-arg-type-mismatch
+@opindex Wno-analyzer-va-arg-type-mismatch
+-->
+
+### -Wno-analyzer-va-arg-type-mismatch
+
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-va-arg-type-mismatch` para deshabilitarla.
+
+Este diagnóstico advierte sobre rutas interprocedimentales a través del código en las que el analizador detecta un intento de utilizar `va_arg` para extraer un valor pasado a una llamada variádica, pero se utiliza un tipo que no coincide con el de la expresión pasada a la llamada.
+
+Véase [CWE-686: Llamada a función con tipo de argumento incorrecto](https://cwe.mitre.org/data/definitions/686.html).
+
+<!-- @opindex Wanalyzer-va-list-exhausted
+@opindex Wno-analyzer-va-list-exhausted
+-->
+
+### -Wno-analyzer-va-list-exhausted
+
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-va-list-exhausted` para deshabilitarla.
+
+Este diagnóstico advierte sobre rutas interprocedimentales a través del código en las que el analizador detecta un intento de utilizar `va_arg` para acceder al siguiente valor pasado a una llamada variádica, pero ya se han consumido todos los valores de `va_list`.
+
+Véase [CWE-685: Llamada a función con número incorrecto de argumentos](https://cwe.mitre.org/data/definitions/685.html).
+
+<!-- @opindex Wanalyzer-va-list-leak
+@opindex Wno-analyzer-va-list-leak
+-->
+
+### -Wno-analyzer-va-list-leak
+
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-va-list-leak` para deshabilitarla.
+
+Este diagnóstico advierte sobre rutas interprocedimentales a través del código en las que el analizador detecta que se ha llamado a `va_start` o `va_copy` sobre un `va_list` sin la correspondiente llamada a `va_end`.
+
+<!-- @opindex Wanalyzer-va-list-use-after-va-end
+@opindex Wno-analyzer-va-list-use-after-va-end
+-->
+
+### -Wno-analyzer-va-list-use-after-va-end
+
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-va-list-use-after-va-end` para deshabilitarla.
+
+Este diagnóstico advierte sobre rutas interprocedimentales a través del código en las que el analizador detecta un intento de utilizar un `va_list` después de que se haya llamado a `va_end` sobre él.
+`va_list`.
+
+<!-- @opindex Wanalyzer-write-to-const
+@opindex Wno-analyzer-write-to-const
+-->
+
+### -Wno-analyzer-write-to-const
+
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-write-to-const` para deshabilitarla.
+
+Este diagnóstico advierte sobre rutas a través del código en las que el analizador detecta un intento de escribir a través de un puntero a un objeto `const`. Sin embargo, el analizador no da prioridad a la detección de tales rutas, por lo que los falsos negativos son más probables que con otras advertencias.
+
+<!-- @opindex Wanalyzer-write-to-string-literal
+@opindex Wno-analyzer-write-to-string-literal
+-->
+
+### -Wno-analyzer-write-to-string-literal
+
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-write-to-string-literal` para deshabilitarla.
+
+Este diagnóstico advierte sobre rutas a través del código en las que el analizador detecta un intento de escribir a través de un puntero a un literal de cadena. Sin embargo, el analizador no da prioridad a la detección de tales rutas, por lo que los falsos negativos son más probables que con otras advertencias.
+
+<!-- @opindex Wanalyzer-use-of-uninitialized-value
+@opindex Wno-analyzer-use-of-uninitialized-value
+-->
+
+### -Wno-analyzer-use-of-uninitialized-value
+
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-use-of-uninitialized-value` para deshabilitarla.
+
+Este diagnóstico advierte sobre rutas a través del código en las que se utiliza un valor no inicializado.
+
+Véase [CWE-457: Uso de variable no inicializada](https://cwe.mitre.org/data/definitions/457.html).
+
+<!-- @end table -->
+
+El analizador tiene incorporado en su código conocimiento del comportamiento de las siguientes funciones de gestión de memoria:
+
+- `alloca`
+- Las funciones incorporadas `__builtin_alloc`, `__builtin_alloc_with_align`, `__builtin_calloc`, `__builtin_free`, `__builtin_malloc`, `__builtin_memcpy`, `__builtin_memcpy_chk`, `__builtin_memset`, `__builtin_memset_chk`, `__builtin_realloc`, `__builtin_stack_restore` y `__builtin_stack_save`
+- `calloc`
+- `free`
+- `malloc`
+- `memset`
+- `operator delete`
+- `operator delete []`
+- `operator new`
+- `operator new []`
+- `realloc`
+- `strdup`
+- `strndup`
+
+de las siguientes funciones para trabajar con descriptores de archivo:
+
+- `open`
+- `close`
+- `creat`
+- `dup`, `dup2` y `dup3`
+- `isatty`
+- `pipe` y `pipe2`
+- `read`
+- `write`
+- `socket`, `bind`, `listen`, `accept` y `connect`
+
+de las siguientes funciones para trabajar con flujos de `<stdio.h>`:
+
+- Las funciones incorporadas `__builtin_fprintf`, `__builtin_fprintf_unlocked`, `__builtin_fputc`, `__builtin_fputc_unlocked`, `__builtin_fputs`, `__builtin_fputs_unlocked`, `__builtin_fwrite`, `__builtin_fwrite_unlocked`, `__builtin_printf`, `__builtin_printf_unlocked`, `__builtin_putc`, `__builtin_putchar`, `__builtin_putchar_unlocked`, `__builtin_putc_unlocked`, `__builtin_puts`, `__builtin_puts_unlocked`, `__builtin_vfprintf` y `__builtin_vprintf`
+- `fopen`
+- `fclose`
+- `ferror`
+- `fgets`
+- `fgets_unlocked`
+- `fileno`
+- `fread`
+- `getc`
+- `getchar`
+- `fprintf`
+- `printf`
+- `fwrite`
+
+y de las siguientes funciones:
+
+- Las funciones incorporadas `__builtin_expect`, `__builtin_expect_with_probability`, `__builtin_strchr`, `__builtin_strcpy`, `__builtin_strcpy_chk`, `__builtin_strlen`, `__builtin_va_copy` y `__builtin_va_start`
+- Las extensiones GNU `error` y `error_at_line`
+- `getpass`
+- `longjmp`
+- `putenv`
+- `setjmp`
+- `siglongjmp`
+- `signal`
+- `sigsetjmp`
+- `strcat`
+- `strchr`
+- `strlen`
+
+Además, diversas funciones con el prefijo `__analyzer_` tienen un significado especial para el analizador, descrito en el manual GCC Internals. Se utilizan diversos parámetros internos, configurables mediante `--param`, para controlar la exploración; también están documentados en el manual GCC Internals.
+
+Las opciones siguientes controlan el analizador.
+
+<!-- @table @gcctabopt
+@opindex fanalyzer-assume-nothrow
+@opindex fno-analyzer-assume-nothrow
+-->
+
+### -fanalyzer-assume-nothrow
+
+De manera predeterminada, si se habilita `-fexceptions`, el analizador supondrá que una llamada a cualquier función sin el atributo `nothrow` podría lanzar una excepción. Esto puede ayudar a detectar rutas de ejecución en las que se producen fugas porque las excepciones eluden el código de limpieza, pero podría ocasionar falsos positivos cuando se utilizan cabeceras a las que el autor no ha añadido el atributo `nothrow`.
+
+Si se habilita `-fanalyzer-assume-nothrow`, el analizador supondrá que las funciones externas no lanzan excepciones. Esto puede ser útil para reducir el «ruido» del analizador al habilitar `-fexceptions` en código C, pero podría ocultar problemas reales si algo a lo que llama el código C pudiera lanzar una excepción.
+
+<!-- @opindex fanalyzer-call-summaries
+@opindex fno-analyzer-call-summaries
+-->
+
+### -fanalyzer-call-summaries
+
+Simplifica el análisis interprocedimental calculando el efecto de determinadas llamadas, en lugar de explorar todas las rutas a través de la función desde el lugar de llamada hasta cada retorno posible.
+
+Si se habilita, los resúmenes de llamadas solo se utilizan para funciones que tienen más de un lugar de llamada y que son suficientemente complicadas.
+
+<!-- @opindex fanalyzer-checker
+-->
+
+### -fanalyzer-checker=name
+
+Restringe el analizador a ejecutar únicamente el comprobador indicado por su nombre y lo habilita.
+
+<!-- @opindex fanalyzer-debug-text-art
+@opindex fno-analyzer-debug-text-art
+-->
+
+### -fanalyzer-debug-text-art-headings
+
+Esta opción está destinada a desarrolladores del analizador. Si se habilita, el analizador añadirá anotaciones adicionales a los diagramas que genere.
+
+<!-- @opindex fanalyzer-feasibility
+@opindex fno-analyzer-feasibility
+-->
+
+### -fno-analyzer-feasibility
+
+Esta opción está destinada a desarrolladores del analizador.
+
+De manera predeterminada, el analizador verifica que existe una ruta de flujo de control factible para cada diagnóstico que emite: que las condiciones que se cumplen no son mutuamente excluyentes. Se rechazan los diagnósticos para los que no se encuentra ninguna ruta factible. Este filtrado puede suprimirse mediante `-fno-analyzer-feasibility`, para depurar problemas en este código.
+
+<!-- @opindex fanalyzer-fine-grained
+@opindex fno-analyzer-fine-grained
+-->
+
+### -fanalyzer-fine-grained
+
+No hace nada. Se conserva por compatibilidad con versiones anteriores.
+
+<!-- @opindex fanalyzer-show-duplicate-count
+@opindex fno-analyzer-show-duplicate-count
+-->
+
+### -fanalyzer-show-duplicate-count
+
+Esta opción está destinada a desarrolladores del analizador: si se ha detectado que varios diagnósticos son duplicados entre sí, emite una nota al comunicar el mejor diagnóstico, indicando el número de diagnósticos adicionales suprimidos por la lógica de eliminación de duplicados.
+
+<!-- @opindex fanalyzer-show-events-in-system-headers
+@opindex fno-analyzer-show-events-in-system-headers
+-->
+
+### -fanalyzer-show-events-in-system-headers
+
+De manera predeterminada, el analizador emite rutas de diagnóstico simplificadas ocultando los eventos situados íntegramente dentro de una cabecera del sistema. Con `-fanalyzer-show-events-in-system-headers` ya no se suprimen tales eventos.
+
+<!-- @opindex fanalyzer-simplify-supergraph
+@opindex fno-analyzer-simplify-supergraph
+-->
+
+### -fno-analyzer-simplify-supergraph
+
+Esta opción está destinada a desarrolladores del analizador.
+
+De manera predeterminada, el analizador realiza diversas simplificaciones del supergrafo del programa antes de analizarlo. Con `-fno-analyzer-simplify-supergraph` puede suprimirse esta simplificación, para depurar problemas relacionados con ella.
+
+<!-- @opindex fanalyzer-state-merge
+@opindex fno-analyzer-state-merge
+-->
+
+### -fno-analyzer-state-merge
+
+Esta opción está destinada a desarrolladores del analizador.
+
+De manera predeterminada, el analizador intenta simplificar el análisis fusionando estados suficientemente similares en cada punto del programa mientras construye su «grafo expandido». Con `-fno-analyzer-state-merge` puede suprimirse esta fusión, para depurar problemas de gestión de estados.
+
+<!-- @opindex fanalyzer-state-purge
+@opindex fno-analyzer-state-purge
+-->
+
+### -fno-analyzer-state-purge
+
+Esta opción está destinada a desarrolladores del analizador.
+
+De manera predeterminada, el analizador intenta simplificar el análisis eliminando aspectos del estado en un punto del programa que parecen haber dejado de ser pertinentes; por ejemplo, los valores de variables locales a los que no se accede más adelante en la función y que no son pertinentes para el análisis de fugas.
+
+Con `-fno-analyzer-state-purge` puede suprimirse esta eliminación de estado, para depurar problemas de gestión de estados.
+
+<!-- @opindex fanalyzer-suppress-followups
+@opindex fno-analyzer-suppress-followups
+-->
+
+### -fno-analyzer-suppress-followups
+
+Esta opción está destinada a desarrolladores del analizador.
+
+De manera predeterminada, el analizador dejará de explorar una ruta de ejecución tras encontrar determinados diagnósticos, para evitar emitir potencialmente una cascada de diagnósticos posteriores.
+
+Los diagnósticos que ponen fin al análisis a lo largo de una ruta son:
+
+- `-Wanalyzer-null-argument`
+- `-Wanalyzer-null-dereference`
+- `-Wanalyzer-use-after-free`
+- `-Wanalyzer-use-of-pointer-in-stale-stack-frame`
+- `-Wanalyzer-use-of-uninitialized-value`
+
+Con `-fno-analyzer-suppress-followups` el analizador seguirá explorando tales rutas incluso después de esos diagnósticos, lo que puede resultar útil para depurar problemas del analizador o para micropruebas de rendimiento destinadas a detectar comportamiento indefinido.
+
+<!-- @opindex fanalyzer-transitivity
+@opindex fno-analyzer-transitivity
+-->
+
+### -fanalyzer-transitivity
+
+Esta opción habilita la transitividad de las restricciones dentro del analizador.
+
+<!-- @opindex fanalyzer-undo-inlining
+@opindex fno-analyzer-undo-inlining
+-->
+
+### -fno-analyzer-undo-inlining
+
+Esta opción está destinada a desarrolladores del analizador.
+
+`-fanalyzer` se ejecuta relativamente tarde en comparación con otras herramientas de análisis de código y ya se han aplicado algunas optimizaciones al código. En particular, puede haberse producido expansión en línea de funciones, haciendo que las rutas de ejecución interprocedimentales emitidas por el analizador contengan marcos de función que no corresponden a los del código fuente original.
+
+De manera predeterminada, el analizador intenta reconstruir los marcos de función originales y emitir eventos que muestran las llamadas expandidas en línea.
+
+Con `-fno-analyzer-undo-inlining` puede deshabilitarse este intento de reconstruir la información de los marcos originales, lo que puede ayudar al depurar problemas del analizador.
+
+<!-- @opindex fanalyzer-verbose-edges
+@opindex fno-analyzer-verbose-edges
+-->
+
+### -fanalyzer-verbose-edges
+
+Esta opción está destinada a desarrolladores del analizador. Habilita detalles más prolijos y de menor nivel en las descripciones del flujo de control dentro de las rutas de diagnóstico.
+
+<!-- @opindex fanalyzer-verbose-state-changes
+@opindex fno-analyzer-verbose-state-changes
+-->
+
+### -fanalyzer-verbose-state-changes
+
+Esta opción está destinada a desarrolladores del analizador. Habilita detalles más prolijos y de menor nivel en las descripciones de eventos relacionados con máquinas de estados dentro de las rutas de diagnóstico.
+
+<!-- @opindex fanalyzer-verbosity
+-->
+
+### -fanalyzer-verbosity=level
+
+Esta opción controla la complejidad de las rutas de flujo de control que se emiten para los diagnósticos del analizador.
+
+El *nivel* puede ser uno de los siguientes:
+
+#### 0
+
+En este nivel se muestran los eventos de llamada y retorno interprocedimentales, junto con los eventos de cambio de estado más pertinentes para un diagnóstico. Por ejemplo, para un diagnóstico de doble `free` se mostrarán ambas llamadas a `free`.
+
+#### 1
+
+Como en el nivel anterior, pero se muestran también los eventos de entrada a cada función.
+
+#### 2
+
+Como en el nivel anterior, pero se muestran también los eventos relativos al flujo de control que son significativos para desencadenar el problema (por ejemplo, «se tomó la ruta verdadera» en una condición).
+
+Este nivel es el predeterminado.
+
+#### 3
+
+Como en el nivel anterior, pero se muestran todos los eventos de flujo de control, no solo los significativos.
+
+#### 4
+
+Este nivel está destinado a desarrolladores del analizador; añade diversos otros eventos destinados a depurarlo.
+
+<!-- @opindex fdump-analyzer
+-->
+
+### -fdump-analyzer
+
+Vuelca detalles internos sobre lo que está haciendo el analizador en `file.analyzer.txt`. `-fdump-analyzer-stderr` tiene prioridad sobre esta opción.
+
+<!-- @opindex fdump-analyzer-stderr
+-->
+
+### -fdump-analyzer-stderr
+
+Vuelca detalles internos sobre lo que está haciendo el analizador en stderr. Esta opción tiene prioridad sobre `-fdump-analyzer`.
+
+<!-- @opindex fdump-analyzer-callgraph
+-->
+
+### -fdump-analyzer-callgraph
+
+Vuelca una representación del grafo de llamadas adecuada para visualizarla con GraphViz en `file.callgraph.dot`.
+
+<!-- @opindex fdump-analyzer-exploded-graph
+-->
+
+### -fdump-analyzer-exploded-graph
+
+Vuelca una representación del «grafo expandido» adecuada para visualizarla con GraphViz en `file.eg.dot`. Los nodos se codifican por colores según los estados de las máquinas de estados para resaltar los cambios de estado.
+
+<!-- @opindex fdump-analyzer-exploded-nodes
+-->
+
+### -fdump-analyzer-exploded-nodes
+
+Emite diagnósticos que muestran dónde se encuentran los nodos del «grafo expandido» en relación con el código fuente del programa.
+
+<!-- @opindex fdump-analyzer-exploded-nodes-2
+-->
+
+### -fdump-analyzer-exploded-nodes-2
+
+Vuelca una representación textual del «grafo expandido» en `file.eg.txt`.
+
+<!-- @opindex fdump-analyzer-exploded-nodes-3
+-->
+
+### -fdump-analyzer-exploded-nodes-3
+
+Vuelca una representación textual del «grafo expandido» en un archivo de volcado por nodo, en `file.eg-id.txt`. Normalmente se genera una gran cantidad de archivos de volcado.
+
+<!-- @opindex fdump-analyzer-exploded-paths
+-->
+
+### -fdump-analyzer-exploded-paths
+
+Vuelca una representación textual de la «ruta expandida» de cada diagnóstico en `file.idx.kind.epath.txt`.
+
+<!-- @opindex fdump-analyzer-feasibility
+-->
+
+### -fdump-analyzer-feasibility
+
+Vuelca detalles internos sobre la búsqueda de rutas factibles por el analizador. Los detalles se escriben en un formato adecuado para visualizarlos con GraphViz, en nombres de archivo de la forma `file.*.fg.dot`, `file.*.tg.dot` y `file.*.fpath.txt`.
+
+<!-- @opindex fdump-analyzer-infinite-loop
+-->
+
+### -fdump-analyzer-infinite-loop
+
+Vuelca detalles internos sobre la búsqueda de bucles infinitos por el analizador. Los detalles se escriben en un formato adecuado para visualizarlos con GraphViz, en nombres de archivo de la forma `file.*.infinite-loop.dot`.
+
+<!-- @opindex fdump-analyzer-json
+-->
+
 ---
 
-**Nota editorial:** se conserva la lista de opciones y los marcadores de índice de Texinfo; los bloques 0043–0045 conservan los marcadores de la próxima entrada, cuyo texto empieza en 0046. Los ejemplos se han trasladado con sus comentarios originales y escapes Texinfo decodificados. Se ha traducido «sound» por «sólido» en el sentido técnico del análisis estático. El fragmento se ha recuperado directamente de la rama de exportación, blob `1e4d658a7e4116a5592187c82b3a4a4263c6c08d`. No se han ejecutado ejemplos, reconstruido los índices generales ni realizado el cotejo completo con el HTML oficial.
+**Nota editorial:** se conserva la lista de opciones y los marcadores de índice de Texinfo; los bloques 0043–0047 conservan los marcadores de la próxima entrada, cuyo texto empieza en 0048. Se conservan las grafías de las funciones incorporadas del original (incluidas __builtin_alloc y __builtin_alloc_with_align), la repetición final de va_list y la advertencia sobre strtok tal como figura en la fuente; pendientes de cotejo editorial. Los archivos 0044–0047 aportados coinciden por SHA de blob con la rama de exportación. Los ejemplos se han trasladado con sus comentarios originales y escapes Texinfo decodificados. Se ha traducido «sound» por «sólido» en el sentido técnico del análisis estático. El fragmento se ha recuperado directamente de la rama de exportación, blob `1e4d658a7e4116a5592187c82b3a4a4263c6c08d`. No se han ejecutado ejemplos, reconstruido los índices generales ni realizado el cotejo completo con el HTML oficial.
 
-**Punto de continuación:** bloque `0046-03-10-invoke.texi`, líneas 12243–12499; entrada `-Wno-analyzer-throw-of-unexpected-type`.
+**Punto de continuación:** bloque `0048-03-10-invoke.texi`, líneas 12753–12778; entrada `-fdump-analyzer-json`.
 
 [Anterior: 3.9](03-09-advertencias.md) · [Índice](README.md)
