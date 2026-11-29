@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0095–0102; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [invoke.texi, líneas 21145–23395](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L23395), blob `9207a021e64224b74d5019719c3d7e39a2663807`. GCC 16.1.0.
+**Estado:** traducción parcial, bloques 0095–0104; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [invoke.texi, líneas 21145–23880](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L23880), blob `9207a021e64224b74d5019719c3d7e39a2663807`. GCC 16.1.0.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0095, invoke.texi 21145–21414 -->
@@ -2486,10 +2486,413 @@ Instrucciones brain de coma flotante de media precisión. También habilita inst
 
 Las instrucciones de procesamiento de datos de coma flotante de media precisión. También habilita instrucciones Advanced SIMD y de coma flotante, así como la extensión de producto escalar y la extensión fmla de coma flotante de media precisión.
 
+
+<!-- Bloque 0103, invoke.texi 23396–23662 -->
+
+##### +simd
+
+Las instrucciones Advanced SIMD y de coma flotante de ARMv8.3-A, así como la extensión de producto escalar.
+
+##### +crypto
+
+Las instrucciones criptográficas. También habilita las instrucciones Advanced SIMD y de coma flotante, así como la extensión de producto escalar.
+
+##### +nocrypto
+
+Deshabilita la extensión criptográfica.
+
+##### +nofp
+
+Deshabilita las instrucciones de coma flotante, Advanced SIMD y criptográficas.
+
+##### +i8mm
+
+Instrucciones de multiplicación matricial de enteros de 8 bits. También habilita Advanced SIMD y coma flotante.
+
+##### +bf16
+
+Instrucciones de coma flotante brain de media precisión. También habilita Advanced SIMD y coma flotante.
+
+<!-- @end table -->
+
+#### armv8.6-a
+
+<!-- @table @samp -->
+
+##### +fp16
+
+Las instrucciones de procesamiento de datos de coma flotante de media precisión. También habilita las instrucciones Advanced SIMD y de coma flotante, así como la extensión de producto escalar y la extensión fmla de coma flotante de media precisión.
+
+##### +simd
+
+Las instrucciones Advanced SIMD y de coma flotante de ARMv8.3-A, así como la extensión de producto escalar.
+
+##### +crypto
+
+Las instrucciones criptográficas. También habilita las instrucciones Advanced SIMD y de coma flotante, así como la extensión de producto escalar.
+
+##### +nocrypto
+
+Deshabilita la extensión criptográfica.
+
+##### +nofp
+
+Deshabilita las instrucciones de coma flotante, Advanced SIMD y criptográficas.
+
+##### +i8mm
+
+Instrucciones de multiplicación matricial de enteros de 8 bits. También habilita Advanced SIMD y coma flotante.
+
+##### +bf16
+
+Instrucciones de coma flotante brain de media precisión. También habilita Advanced SIMD y coma flotante.
+
+<!-- @end table -->
+
+#### armv7-r
+
+<!-- @table @samp -->
+
+##### +fp.sp
+
+Las instrucciones de coma flotante VFPv3 de precisión simple. La extensión `+vfpv3xd` puede utilizarse como alias.
+
+##### +fp
+
+Las instrucciones VFPv3 de coma flotante con 16 registros de doble precisión. La extensión +vfpv3-d16 puede utilizarse como alias.
+
+##### +vfpv3xd-d16-fp16
+
+Las instrucciones VFPv3 de precisión simple con 16 registros de doble precisión y operaciones de conversión de coma flotante de media precisión.
+
+##### +vfpv3-d16-fp16
+
+Las instrucciones VFPv3 con 16 registros de doble precisión y operaciones de conversión de coma flotante de media precisión.
+
+##### +nofp
+
+Deshabilita la extensión de coma flotante.
+
+##### +idiv
+
+Las instrucciones de división entera en estado ARM.
+
+##### +noidiv
+
+Deshabilita la extensión de división entera en estado ARM.
+
+<!-- @end table -->
+
+#### armv7e-m
+
+<!-- @table @samp -->
+
+##### +fp
+
+Las instrucciones VFPv4 de coma flotante de precisión simple.
+
+##### +fpv5
+
+Las instrucciones FPv5 de coma flotante de precisión simple.
+
+##### +fp.dp
+
+Las instrucciones FPv5 de coma flotante de precisión simple y doble.
+
+##### +nofp
+
+Deshabilita las extensiones de coma flotante.
+
+<!-- @end table -->
+
+#### armv8.1-m.main
+
+<!-- @table @samp -->
+
+##### +dsp
+
+Las instrucciones DSP.
+
+##### +mve
+
+Las instrucciones enteras de M-Profile Vector Extension (MVE).
+
+##### +mve.fp
+
+Las instrucciones enteras y de coma flotante de precisión simple de MVE.
+
+##### +fp
+
+Las instrucciones de coma flotante de precisión simple.
+
+##### +fp.dp
+
+Las instrucciones de coma flotante de precisión simple y doble.
+
+##### +nofp
+
+Deshabilita la extensión de coma flotante.
+
+##### +cdecp0, +cdecp1, ... , +cdecp7
+
+Habilita Custom Datapath Extension (CDE) en los coprocesadores seleccionados mediante los números de las opciones, en el intervalo de 0 a 7.
+
+##### +pacbti
+
+Habilita Pointer Authentication y Branch Target Identification.
+
+<!-- @end table -->
+
+#### armv8-m.main
+
+<!-- @table @samp -->
+
+##### +dsp
+
+Las instrucciones DSP.
+
+##### +nodsp
+
+Deshabilita la extensión DSP.
+
+##### +fp
+
+Las instrucciones de coma flotante de precisión simple.
+
+##### +fp.dp
+
+Las instrucciones de coma flotante de precisión simple y doble.
+
+##### +nofp
+
+Deshabilita la extensión de coma flotante.
+
+##### +cdecp0, +cdecp1, ... , +cdecp7
+
+Habilita Custom Datapath Extension (CDE) en los coprocesadores seleccionados mediante los números de las opciones, en el intervalo de 0 a 7.
+
+<!-- @end table -->
+
+#### armv8-r
+
+<!-- @table @samp -->
+
+##### +crc
+
+Las instrucciones de comprobación de redundancia cíclica (CRC).
+
+##### +fp.sp
+
+Las instrucciones FPv5 de coma flotante de precisión simple.
+
+##### +simd
+
+Las instrucciones Advanced SIMD y de coma flotante de ARMv8-A.
+
+##### +crypto
+
+Las instrucciones criptográficas.
+
+##### +nocrypto
+
+Deshabilita las instrucciones criptográficas.
+
+##### +nofp
+
+Deshabilita las instrucciones de coma flotante, Advanced SIMD y criptográficas.
+
+<!-- @end table -->
+
+<!-- @end table -->
+
+`-march=native` hace que el compilador detecte automáticamente la arquitectura del equipo de construcción. Actualmente solo se admite en GNU/Linux y no se reconocen todas las arquitecturas. Si falla la detección automática, la opción no tiene efecto.
+
+`-march=unset` hace que el compilador ignore todas las opciones `-march=...` anteriores de la línea de órdenes y se comporte como si nunca se hubieran proporcionado. Es útil para evitar advertencias sobre opciones de CPU y arquitectura en conflicto cuando producen especificaciones distintas.
+
+<!-- @opindex mtune -->
+
+### -mtune=name
+
+Esta opción especifica el procesador ARM objetivo para el que GCC debe ajustar el rendimiento del código. En algunas implementaciones ARM permite obtener un mejor rendimiento. Los nombres permitidos son: `arm7tdmi`, `arm7tdmi-s`, `arm710t`, `arm720t`, `arm740t`, `strongarm`, `strongarm110`, `strongarm1100`, `strongarm1110`, `arm8`, `arm810`, `arm9`, `arm9e`, `arm920`, `arm920t`, `arm922t`, `arm946e-s`, `arm966e-s`, `arm968e-s`, `arm926ej-s`, `arm940t`, `arm9tdmi`, `arm10tdmi`, `arm1020t`, `arm1026ej-s`, `arm10e`, `arm1020e`, `arm1022e`, `arm1136j-s`, `arm1136jf-s`, `mpcore`, `mpcorenovfp`, `arm1156t2-s`, `arm1156t2f-s`, `arm1176jz-s`, `arm1176jzf-s`, `generic-armv7-a`, `cortex-a5`, `cortex-a7`, `cortex-a8`, `cortex-a9`, `cortex-a12`, `cortex-a15`, `cortex-a17`, `cortex-a32`, `cortex-a35`, `cortex-a53`, `cortex-a55`, `cortex-a57`, `cortex-a72`, `cortex-a73`, `cortex-a75`, `cortex-a76`, `cortex-a76ae`, `cortex-a77`, `cortex-a78`, `cortex-a78ae`, `cortex-a78c`, `cortex-a710`, `ares`, `cortex-r4`, `cortex-r4f`, `cortex-r5`, `cortex-r7`, `cortex-r8`, `cortex-r52`, `cortex-r52plus`, `cortex-m0`, `cortex-m0plus`, `cortex-m1`, `cortex-m3`, `cortex-m4`, `cortex-m7`, `cortex-m23`, `cortex-m33`, `cortex-m35p`, `cortex-m52`, `cortex-m55`, `cortex-m85`, `cortex-x1`, `cortex-x1c`, `cortex-m1.small-multiply`, `cortex-m0.small-multiply`, `cortex-m0plus.small-multiply`, `exynos-m1`, `marvell-pj4`, `neoverse-n1`, `neoverse-n2`, `neoverse-v1`, `xscale`, `iwmmxt`, `iwmmxt2`, `ep9312`, `fa526`, `fa626`, `fa606te`, `fa626te`, `fmp626`, `fa726te`, `star-mc1`, `xgene1`.
+
+Además, esta opción puede indicar que GCC ajuste el rendimiento para un sistema big.LITTLE. Los nombres permitidos son: `cortex-a15.cortex-a7`, `cortex-a17.cortex-a7`, `cortex-a57.cortex-a53`, `cortex-a72.cortex-a53`, `cortex-a72.cortex-a35`, `cortex-a73.cortex-a53`, `cortex-a75.cortex-a55`, `cortex-a76.cortex-a55`.
+
+`-mtune=generic-arch` especifica que GCC debe ajustar el rendimiento para una combinación de procesadores de la arquitectura arch. Se pretende generar código que funcione bien en los procesadores más populares del momento, equilibrando optimizaciones favorables para algunas CPU y evitando problemas de rendimiento de otras. Los efectos pueden cambiar en futuras versiones de GCC a medida que cambien los modelos de CPU.
+
+`-mtune` permite las mismas opciones de extensión que `-mcpu`, pero estas no afectan al ajuste del código generado.
+
+`-mtune=native` hace que el compilador detecte automáticamente la CPU del equipo de construcción. Actualmente solo se admite en GNU/Linux y no se reconocen todas las arquitecturas. Si falla la detección, la opción no tiene efecto.
+
+<!-- @opindex mcpu -->
+
+### -mcpu=name[+extension...]
+
+Especifica el nombre del procesador ARM objetivo. GCC lo utiliza para deducir la arquitectura ARM objetivo (como si se especificara mediante `-march`) y el tipo de procesador ARM para ajustar el rendimiento (como si se especificara mediante `-mtune`). Cuando se utiliza junto con `-march` o `-mtune`, estas prevalecen sobre la parte correspondiente.
+
+Muchas CPU admitidas implementan extensiones arquitectónicas opcionales. En tal caso suelen habilitarse de manera predeterminada. Si existen implementaciones que carecen de ellas, la sintaxis de extensiones permite deshabilitar las omitidas. Para coma flotante y Advanced SIMD (Neon), también deben considerarse `-mfloat-abi` y `-mfpu`: las instrucciones de coma flotante y Advanced SIMD solo se utilizan si `-mfloat-abi` no se establece en `soft`; cualquier valor de `-mfpu` distinto de `auto` anula las extensiones de coma flotante y SIMD disponibles.
+
+Por ejemplo, `cortex-a9` tiene tres configuraciones principales: solo enteros, con unidad de coma flotante, o con coma flotante y Advanced SIMD. De manera predeterminada se habilitan todas las instrucciones, pero `+nosimd` y `+nofp` permiten deshabilitar únicamente SIMD o tanto SIMD como coma flotante, respectivamente.
+
+Los nombres permitidos son los mismos que para `-mtune`.
+
+Las siguientes opciones de extensión son comunes a las CPU enumeradas:
+
+<!-- @table @samp -->
+
+<!-- Bloque 0104, invoke.texi 23663–23880 -->
+
+#### +nodsp
+
+Deshabilita las instrucciones DSP en `cortex-m33`, `cortex-m35p`, `cortex-m52`, `cortex-m55` y `cortex-m85`. También deshabilita las instrucciones enteras y de coma flotante de precisión simple de MVE en `cortex-m52`, `cortex-m55` y `cortex-m85`.
+
+#### +nopacbti
+
+Deshabilita Pointer Authentication y Branch Target Identification en `cortex-m52` y `cortex-m85`.
+
+#### +nomve
+
+Deshabilita las instrucciones enteras y de coma flotante de precisión simple de MVE en `cortex-m52`, `cortex-m55` y `cortex-m85`.
+
+#### +nomve.fp
+
+Deshabilita las instrucciones de coma flotante de precisión simple de MVE en `cortex-m52`, `cortex-m55` y `cortex-m85`.
+
+#### +cdecp0, +cdecp1, ... , +cdecp7
+
+Habilita CDE en los coprocesadores seleccionados mediante los números de las opciones, de 0 a 7, en `cortex-m52`, `cortex-m55`, `cortex-m85` y `star-mc1`.
+
+#### +nofp
+
+Deshabilita la coma flotante en `arm9e`, `arm946e-s`, `arm966e-s`, `arm968e-s`, `arm10e`, `arm1020e`, `arm1022e`, `arm926ej-s`, `arm1026ej-s`, `cortex-r5`, `cortex-r7`, `cortex-r8`, `cortex-m4`, `cortex-m7`, `cortex-m33`, `cortex-m35p`, `cortex-m52`, `cortex-m55` y `cortex-m85`. Deshabilita la coma flotante y SIMD en `generic-armv7-a`, `cortex-a5`, `cortex-a7`, `cortex-a8`, `cortex-a9`, `cortex-a12`, `cortex-a15`, `cortex-a17`, `cortex-a15.cortex-a7`, `cortex-a17.cortex-a7`, `cortex-a32`, `cortex-a35`, `cortex-a53` y `cortex-a55`.
+
+#### +nofp.dp
+
+Deshabilita el componente de doble precisión de la coma flotante en `cortex-r5`, `cortex-r7`, `cortex-r8`, `cortex-r52`, `cortex-r52plus`, `cortex-m7`.
+
+#### +nosimd
+
+Deshabilita SIMD (pero no coma flotante) en `generic-armv7-a`, `cortex-a5`, `cortex-a7`, `cortex-a9`.
+
+#### +crypto
+
+Habilita las instrucciones criptográficas en `cortex-a32`, `cortex-a35`, `cortex-a53`, `cortex-a55`, `cortex-a57`, `cortex-a72`, `cortex-a73`, `cortex-a75`, `exynos-m1`, `xgene1`, `cortex-a57.cortex-a53`, `cortex-a72.cortex-a53`, `cortex-a73.cortex-a35`, `cortex-a73.cortex-a53`, `cortex-a75.cortex-a55`.
+
+<!-- @end table -->
+
+Además, el pseudoobjetivo `generic-armv7-a` utiliza por defecto VFPv3 con 16 registros de doble precisión. Admite las opciones de extensión `mp`, `sec`, `vfpv3-d16`, `vfpv3`, `vfpv3-d16-fp16`, `vfpv3-fp16`, `vfpv4-d16`, `vfpv4`, `neon`, `neon-vfpv3`, `neon-fp16`, `neon-vfpv4`. Sus significados son los mismos que para las extensiones de `-march=armv7-a`.
+
+`-mcpu=generic-arch` también se admite y equivale a `-march=arch -mtune=generic-arch`. Véase `-mtune` para más información.
+
+`-mcpu=native` hace que el compilador detecte automáticamente la CPU del equipo de construcción. Actualmente solo se admite en GNU/Linux y no se reconocen todas las arquitecturas. Si falla la detección, la opción no tiene efecto.
+
+`-mcpu=unset` hace que el compilador ignore todas las opciones `-mcpu=...` anteriores y se comporte como si nunca se hubieran proporcionado. Es útil para evitar advertencias sobre opciones de CPU y arquitectura en conflicto cuando producen especificaciones distintas.
+
+<!-- @opindex mfpu -->
+
+### -mfpu=name
+
+Especifica qué hardware de coma flotante (o emulación de hardware) está disponible en el objetivo. Los nombres permitidos son `auto`, `vfpv2`, `vfpv3`, `vfpv3-fp16`, `vfpv3-d16`, `vfpv3-d16-fp16`, `vfpv3xd`, `vfpv3xd-fp16`, `neon-vfpv3`, `neon-fp16`, `vfpv4`, `vfpv4-d16`, `fpv4-sp-d16`, `neon-vfpv4`, `fpv5-d16`, `fpv5-sp-d16`, `fp-armv8`, `neon-fp-armv8` y `crypto-neon-fp-armv8`. Obsérvese que `neon` es alias de `neon-vfpv3` y `vfp` de `vfpv2`.
+
+El ajuste `auto` es el predeterminado y es especial. Hace que el compilador seleccione las instrucciones de coma flotante y Advanced SIMD según `-mcpu` y `-march`.
+
+Si el hardware seleccionado incluye NEON (por ejemplo, `-mfpu=neon`), la pasada de vectorización automática de GCC no genera operaciones de coma flotante salvo que se especifique también `-funsafe-math-optimizations`. Esto se debe a que el hardware NEON no implementa completamente IEEE 754 para aritmética de coma flotante (en particular trata los valores desnormalizados como cero), de modo que usar NEON puede provocar pérdida de precisión.
+
+También puede establecerse la FPU por función mediante el atributo `target("fpu=")` (véase ARM Attributes) o pragmas (véase Function Specific Option Pragmas).
+
+<!-- @opindex mfp16-format -->
+
+### -mfp16-format=name
+
+Especifica el formato del tipo de coma flotante de media precisión `__fp16`. Los nombres permitidos son `none`, `ieee` y `alternative`; el predeterminado es `none`, en cuyo caso no se define el tipo `__fp16`. Véase Half-Precision para más información.
+
+<!-- @opindex mstructure-size-boundary -->
+
+### -mstructure-size-boundary=n
+
+Los tamaños de todas las estructuras y uniones se redondean hacia arriba a un múltiplo del número de bits establecido. Los valores permitidos son 8, 32 y 64. El predeterminado varía según la cadena de herramientas. Para COFF es 8. Solo se permite 64 si la ABI subyacente lo admite.
+
+Un número mayor puede producir código más rápido y eficiente, pero también aumentar el tamaño del programa. Los valores diferentes son potencialmente incompatibles. No puede esperarse necesariamente que código compilado con un valor funcione con código o bibliotecas compilados con otro si intercambian información mediante estructuras o uniones.
+
+Esta opción está obsoleta.
+
+<!-- @opindex mabort-on-noreturn -->
+
+<!-- @opindex mno-abort-on-noreturn -->
+
+### -mabort-on-noreturn
+
+Genera una llamada a `abort` al final de una función `noreturn`. Se ejecuta si la función intenta retornar.
+
+<!-- @opindex mlong-calls -->
+
+<!-- @opindex mno-long-calls -->
+
+### -mlong-calls
+
+### -mno-long-calls
+
+Indica al compilador que efectúe llamadas a funciones cargando primero su dirección en un registro y realizando después una llamada a subrutina mediante dicho registro. Se necesita si la función objetivo queda fuera del intervalo de direccionamiento de 64 megabytes de la instrucción de llamada basada en desplazamientos.
+
+Incluso si se activa, no todas las llamadas se convierten en llamadas largas. La heurística es que las funciones estáticas, las que tienen el atributo `short_call`, las situadas en el ámbito de `#pragma no_long_calls` y las ya compiladas dentro de la unidad actual no se convierten. Las excepciones son las definiciones débiles, las funciones con atributos `long_call` o `section` y las situadas dentro del ámbito de `#pragma long_calls`, que siempre se convierten.
+
+No se habilita por defecto. `-mno-long-calls` restaura el comportamiento predeterminado, igual que situar las llamadas en el ámbito de `#pragma long_calls_off`. Estas opciones no afectan a la generación de llamadas mediante punteros a funciones.
+
+<!-- @opindex msingle-pic-base -->
+
+<!-- @opindex mno-single-pic-base -->
+
+### -msingle-pic-base
+
+Trata el registro utilizado para direccionamiento PIC como de solo lectura, en lugar de cargarlo en el prólogo de cada función. El sistema de ejecución es responsable de inicializarlo con un valor apropiado antes de que comience la ejecución.
+
+<!-- @opindex mpic-register -->
+
+### -mpic-register=reg
+
+Especifica el registro de direccionamiento PIC. Para una base PIC estándar se utiliza cualquier registro apropiado elegido por el compilador. Para una base PIC única, el predeterminado es `R9` si el objetivo se basa en EABI o está habilitada la comprobación de pila; en caso contrario, `R10`.
+
+<!-- @opindex mpic-data-is-text-relative -->
+
+<!-- @opindex mno-pic-data-is-text-relative -->
+
+### -mpic-data-is-text-relative
+
+Presupone que el desplazamiento entre segmentos de texto y datos es fijo en tiempo de enlace estático. Permite utilizar direccionamiento relativo al PC para datos que se sabe que residen en el segmento de datos. Para objetivos distintos de VxWorks RTP se habilita por defecto. Si se deshabilita en esos objetivos, habilita `-msingle-pic-base` de manera predeterminada.
+
+<!-- @opindex mpoke-function-name -->
+
+<!-- @opindex mno-poke-function-name -->
+
+### -mpoke-function-name
+
+Escribe el nombre de cada función en la sección de texto, inmediatamente antes del prólogo. El código generado es similar a este:
+
+<!-- @smallexample -->
+
+~~~asm
+     t0
+         .ascii "arm_poke_function_name", 0
+         .align
+     t1
+         .word 0xff000000 + (t1 - t0)
+     arm_poke_function_name
+         mov     ip, sp
+         stmfd   sp!, {fp, ip, lr, pc}
+         sub     fp, ip, #4
+~~~
+
+<!-- @end smallexample -->
+
+Al realizar un rastreo de pila, el código puede examinar el valor de `pc` almacenado en `fp + 0`. Si la función de rastreo examina entonces `pc - 12` y los 8 bits superiores están establecidos, sabemos que hay un nombre de función incrustado inmediatamente antes de esa ubicación, de longitud `((pc[-3]) & 0xff000000)`.
+
+<!-- @opindex marm -->
+
+<!-- @opindex mthumb -->
+
 ---
 
 **Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los ocho adjuntos coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; quedan abiertas tres tablas de ARM al final. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
 
-**Punto de continuación:** bloque `0103-03-20-invoke.texi`, líneas 23396–23662, continuación de las extensiones de ARM armv8.5-a, entrada +simd.
+**Punto de continuación:** bloque `0105-03-20-invoke.texi`, entrada -mthumb.
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md)
