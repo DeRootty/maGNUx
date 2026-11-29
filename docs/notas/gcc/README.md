@@ -391,6 +391,20 @@ Fuente: [3.14, bloques 0074–0078](../../laboratorios/gentoo/aula-gcc/manual/03
 
 Fuente: [3.16, bloques 0079–0081](../../laboratorios/gentoo/aula-gcc/manual/03-16-enlace.md), invoke.texi 18363–18831. Sección completa según la cola; revisión y cotejo HTML pendientes. No se han ejecutado ensayos.
 
+### GCC-N64 — Prioridad de búsqueda, procedencia y clasificación de recursos (3.17, 0082–0083)
+
+**D:** -iquote, -I, -isystem y -idirafter configuran ámbitos y prioridades distintos. La búsqueda entre comillas incluye primero el directorio del archivo actual. La duplicación de un directorio de sistema mediante -I no altera su clasificación ni posición normal. -nostdinc excluye los directorios estándar de cabeceras; #embed no tiene directorios predeterminados.
+**H:** interés alto para LinuxZ y /LoaD/. Existencia, localización, selección, procedencia y legitimidad contractual de un recurso son dimensiones diferentes. La prioridad de búsqueda no confiere autoridad semiótica; una sustitución de cabecera puede modificar la construcción sin modificar su nombre de inclusión. Conviene estudiar resolución determinista y registro del proveedor efectivo de cada recurso, sin equiparar el mecanismo de inclusión de GCC a /LoaD/ ni deducir su política de resolución.
+**P:** comparar cabeceras homónimas en directorios controlados con -I/-iquote/-isystem/-idirafter, ambas formas de include y -nostdinc; registrar órdenes, salidas -E/-H y dependencias. Comprobar la resolución de #embed en una unidad compatible con la versión instalada. No sustituir cabeceras del sistema activo.
+
+### GCC-N65 — Raíz lógica, cadena de herramientas y límites de aislamiento (3.17, 0083–0084)
+
+**D:** --sysroot cambia la raíz lógica de búsqueda de cabeceras y bibliotecas; -isysroot afecta solo a las cabeceras salvo Darwin, y puede coexistir con --sysroot para separar ambas búsquedas. El soporte de bibliotecas depende del enlazador. -B selecciona prefijos de ejecutables y se traduce también en opciones de búsqueda de bibliotecas y cabeceras; existen rutas de reserva y reglas específicas para libgcc.a. -no-canonical-prefixes conserva determinadas formas de rutas. -iplugindir es una opción interna transmitida por el controlador.
+**H:** interés muy alto para xGNUpeD.environment, /LoaD/ y coexistencia de semioses. Una raíz lógica de resolución de recursos no constituye aislamiento de ejecución ni una autoridad sobre el host. La independencia de un entorno de construcción exige contrastar la procedencia de herramientas, cabeceras y bibliotecas efectivamente seleccionadas, no solo el prefijo declarado. La equivalencia de dos rutas requiere identificar sus destinos y contexto de resolución; la identidad semiótica no debe reducirse a una cadena de ruta. No identificar sysroot con /boot/metal, /LoaD/ ni una VM.
+**P:** preparar dos árboles de prueba no privilegiados, inspeccionar órdenes del controlador (-###), rutas de búsqueda (-print-search-dirs y -v), resolución de libgcc y archivos de cabecera; contrastar --sysroot, -isysroot y -B con herramientas conocidas y registrar cualquier resolución fuera del árbol esperado. Verificar soporte del enlazador y separar este ensayo de pruebas de aislamiento real con mecanismos del kernel. No alterar rutas de producción ni introducir flags globales.
+
+Fuente: [3.17, bloques 0082–0084](../../laboratorios/gentoo/aula-gcc/manual/03-17-directorios.md), invoke.texi 18832–18940 y cppdiropts.texi 1–200 en su punto de inclusión. Sección completa según la cola; revisión y cotejo HTML pendientes. No se han ejecutado ensayos.
+
 ## Prioridad de experimentación
 
 Primero reproducir las fases y argumentos de una unidad pequeña; después comprobar el efecto del dialecto/entorno, seguir una decisión Kconfig, seguir una decisión del gestor de construcción, y por último contrastar diagnósticos estructurados con evidencias independientes. El [cuaderno Gentoo](gentoo.md) concreta las preguntas en ensayos. Los otros cuadernos se desarrollarán con sus propias fuentes cuando llegue su turno.
@@ -416,4 +430,5 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 - Incorporados bloques 0071–0073; cerrada la sección 3.13 según la cola. Notas GCC-N55–N57; cola 0001–0073 de 383, siguiente 0074. Sin nuevos ensayos.
 - Incorporados bloques 0074–0078; cerrada la sección 3.14 según la cola, incluida cppopts.texi. Notas GCC-N58–N60; cola 0001–0078 de 383, siguiente 0079. Sin nuevos ensayos.
 - Incorporados bloques 0079–0081; cerrada la sección 3.16 según la cola. Notas GCC-N61–N63; cola 0001–0081 de 383, siguiente 0082. Sin nuevos ensayos.
-- Próximas lecturas: 3.17 en adelante, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
+- Incorporados bloques 0082–0084; cerrada la sección 3.17 según la cola, incluida cppdiropts.texi. Notas GCC-N64–N65; cola 0001–0084 de 383, siguiente 0085. Sin nuevos ensayos.
+- Próximas lecturas: 3.18 en adelante, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
