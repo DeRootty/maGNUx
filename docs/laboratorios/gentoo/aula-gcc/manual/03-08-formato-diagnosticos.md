@@ -904,4 +904,4 @@ Esto está destinado a la compatibilidad con herramientas que no esperan que la 
 
 **Punto de continuación:** sección 3.9, bloque `0021-03-09-invoke.texi`, líneas 6566–6791. Comienza con `@node Warning Options`.
 
-[Anterior: 3.7](03-07-openmp-openacc.md) · [Índice](README.md) · 3.9 pendiente.
+[Anterior: 3.7](03-07-openmp-openacc.md) · [Índice](README.md) · [Siguiente: 3.9 (parcial)](03-09-advertencias.md).
