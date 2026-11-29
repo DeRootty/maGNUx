@@ -22,4 +22,4 @@ Si quiere transmitir una opción que acepta un argumento, debe utilizar `-Xassem
 
 [Anterior: 3.14](03-14-preprocesador.md) · [Índice del capítulo 3](README.md) · [Adaptación experimental](../integracion-gentoo.md)
 
-**Continuación de la cola:** bloque `0079-03-16-invoke.texi`, líneas 18363–18600, nodo `Link Options`.
+**Continuación:** [3.16 — Opciones de enlace](03-16-enlace.md), bloques 0079–0081.
