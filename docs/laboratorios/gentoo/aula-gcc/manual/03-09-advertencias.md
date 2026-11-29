@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0021–0036; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 6566–10229](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L10229) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción parcial, bloques 0021–0037; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 6566–10506](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L10506) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 **Fuente incluida:** [gcc/doc/cppwarnopts.texi, líneas 1–87](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/cppwarnopts.texi#L1-L87) · blob `354336c5b9091ec7ddc45ac928b7ad3b0070e3bc` · Copyright © 1999–2026 Free Software Foundation, Inc.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
@@ -2791,10 +2791,229 @@ Esta advertencia se convierte en error mediante `-pedantic-errors` en modo C++11
 
 Advierte sobre variables que podrían ser modificadas por `longjmp` o `vfork`. Esta advertencia también está habilitada por `-Wextra`.
 
+<!-- Marcas de índice del bloque 0037
+@opindex Wcompare-distinct-pointer-types
+@opindex Wno-compare-distinct-pointer-types
+@opindex Wconversion
+@opindex Wno-conversion
+@opindex Wdangling-else
+@opindex Wno-dangling-else
+@opindex Wdangling-pointer
+@opindex Wno-dangling-pointer
+@opindex Wdate-time
+@opindex Wno-date-time
+@opindex Wempty-body
+@opindex Wno-empty-body
+@opindex Wendif-labels
+@opindex Wno-endif-labels
+@opindex Wenum-compare
+@opindex Wno-enum-compare
+@opindex Wenum-conversion
+@opindex Wno-enum-conversion
+@opindex Wenum-int-mismatch
+@opindex Wno-enum-int-mismatch
+@opindex Wjump-misses-init
+@opindex Wno-jump-misses-init
+@opindex Wsign-compare
+@opindex Wno-sign-compare
+@cindex warning for comparison of signed and unsigned values
+@cindex comparison of signed and unsigned values, warning
+@cindex signed and unsigned values, comparison warning
+@opindex Wsign-conversion
+@opindex Wno-sign-conversion
+@opindex Wflex-array-member-not-at-end
+@opindex Wno-flex-array-member-not-at-end
+@opindex Wfloat-conversion
+@opindex Wno-float-conversion
+@opindex Wno-scalar-storage-order
+@opindex Wscalar-storage-order
+@opindex Wsizeof-array-div
+@opindex Wno-sizeof-array-div
+-->
+
+### -Wno-complain-wrong-lang
+
+De manera predeterminada, los frontales de los lenguajes emiten un diagnóstico cuando una opción de línea de órdenes es válida, pero no resulta aplicable a ese frontal.
+Esto puede deshabilitarse con `-Wno-complain-wrong-lang`, lo cual resulta útil principalmente cuando se invoca un único controlador del compilador para varios archivos fuente escritos en distintos lenguajes, por ejemplo:
+
+~~~text
+$ g++ -fno-rtti a.cc b.f90
+~~~
+
+El controlador `g++` invoca el frontal de C++ para compilar `a.cc` y el frontal de Fortran para compilar `b.f90`.
+Este último frontal emite el diagnóstico `f951: Warning: command-line option '-fno-rtti' is valid for C++/D/ObjC++ but not for Fortran`, que puede deshabilitarse con `-Wno-complain-wrong-lang`.
+
+Esta opción también puede utilizarse para deshabilitar advertencias como `cc1plus: note: CTF debug info requested, but not supported for 'GNU C++20' frontend`, producidas por `-gctf` o `-gsctf` para lenguajes no admitidos.
+
+### -Wcompare-distinct-pointer-types (solo C y Objective-C)
+
+Advierte si se comparan punteros de tipos distintos sin una conversión explícita. Esta advertencia está habilitada de manera predeterminada.
+
+### -Wconversion
+
+Advierte sobre conversiones implícitas que pueden alterar un valor. Esto incluye conversiones entre reales y enteros, como `abs (x)` cuando `x` es `double`; conversiones entre tipos con signo y sin signo, como `unsigned ui = -1`; y conversiones a tipos más pequeños, como `sqrtf (M_PI)`. No advierte sobre conversiones explícitas como `abs ((int) x)` y `ui = (unsigned) -1`, ni si la conversión no modifica el valor, como en `abs (2.0)`. Las advertencias sobre conversiones entre enteros con signo y sin signo pueden deshabilitarse mediante `-Wno-sign-conversion`.
+
+Para C++, advierte también sobre resoluciones de sobrecarga confusas para conversiones definidas por el usuario y sobre conversiones que nunca utilizan un operador de conversión de tipo: conversiones a `void`, al mismo tipo, a una clase base o a una referencia a ellos. Las advertencias sobre conversiones entre enteros con signo y sin signo están deshabilitadas de manera predeterminada en C++, salvo que se habilite explícitamente `-Wsign-conversion`.
+
+Las advertencias sobre conversiones del resultado de operaciones aritméticas en un tipo pequeño de vuelta a ese tipo solo se emiten con `-Warith-conversion`.
+
+### -Wdangling-else
+
+Advierte sobre construcciones en las que puede existir confusión acerca de a qué sentencia `if` pertenece una rama `else`. He aquí un ejemplo:
+
+~~~c
+{
+  if (a)
+    if (b)
+      foo ();
+  else
+    bar ();
+}
+~~~
+
+En C/C++, cada rama `else` pertenece a la sentencia `if` más interna posible, que en este ejemplo es `if (b)`. A menudo esto no es lo que esperaba el programador, como ilustra el sangrado que eligió en el ejemplo anterior. Cuando existe la posibilidad de esta confusión, GCC emite una advertencia si se especifica este indicador. Para eliminarla, añada llaves explícitas alrededor de la sentencia `if` más interna, de modo que el `else` no pueda pertenecer al `if` que la contiene. El código resultante tiene este aspecto:
+
+~~~c
+{
+  if (a)
+    {
+      if (b)
+        foo ();
+      else
+        bar ();
+    }
+}
+~~~
+
+Esta advertencia está habilitada por `-Wparentheses`.
+
+### -Wdangling-pointer / -Wdangling-pointer=n
+
+Advierte sobre usos de punteros (o referencias de C++) a objetos con duración de almacenamiento automática después de que haya terminado su vida útil. Esto incluye variables locales declaradas en bloques anidados, literales compuestos y otros objetos temporales sin nombre. Además, advierte sobre el almacenamiento de la dirección de tales objetos en punteros que escapan de su ámbito. La advertencia está habilitada en todos los niveles de optimización, pero puede producir resultados diferentes con y sin optimización.
+
+#### -Wdangling-pointer=1
+
+En el nivel 1, la advertencia solo diagnostica usos incondicionales de punteros colgantes.
+
+#### -Wdangling-pointer=2
+
+En el nivel 2, además de usos incondicionales, la advertencia diagnostica también usos condicionales de punteros colgantes.
+
+La forma abreviada `-Wdangling-pointer` equivale a `-Wdangling-pointer=2`, mientras que `-Wno-dangling-pointer` y `-Wdangling-pointer=0` tienen el mismo efecto de deshabilitar las advertencias.
+`-Wdangling-pointer=2` está incluida en `-Wall`.
+
+Este ejemplo activa la advertencia en el nivel 1; se hace referencia incondicionalmente a la dirección del objeto temporal sin nombre fuera de su ámbito.
+
+~~~c
+char f (char c1, char c2, char c3)
+{
+  char *p;
+  {
+    p = (char[]) { c1, c2, c3 };
+  }
+  // warning: using dangling pointer 'p' to an unnamed temporary
+  return *p;
+}
+~~~
+
+En la siguiente función, el almacenamiento de la dirección de la variable local `x` en el puntero escapado `*p` activa la advertencia en el nivel 1.
+
+~~~c
+void g (int **p)
+{
+  int x = 7;
+  // warning: storing the address of local variable 'x' in '*p'
+  *p = &x;
+}
+~~~
+
+En este ejemplo, el array *a* está fuera de su ámbito cuando se utiliza el puntero *s*. Puesto que el código que establece `s` es condicional, la advertencia se activa en el nivel 2.
+
+~~~c
+extern void frob (const char *);
+void h (char *s)
+{
+  if (!s)
+    {
+      char a[12] = "tmpname";
+      s = a;
+    }
+  // warning: dangling pointer 's' to 'a' may be used
+  frob (s);
+}
+~~~
+
+### -Wdate-time
+
+Advierte cuando se encuentran las macros `__TIME__`, `__DATE__` o `__TIMESTAMP__`, ya que podrían impedir compilaciones reproducibles idénticas bit a bit.
+
+### -Wempty-body
+
+Advierte si aparece un cuerpo vacío en una sentencia `if`, `else` o `do while`. Esta advertencia también está habilitada por `-Wextra`.
+
+### -Wno-endif-labels
+
+No advierte sobre tokens sobrantes después de `#else` y `#endif`.
+
+### -Wenum-compare
+
+Advierte sobre una comparación entre valores de distintos tipos enumerados.
+En C++ también se diagnostican las discordancias de tipos enumerados en expresiones condicionales, y la advertencia está habilitada de manera predeterminada. En C, esta advertencia está habilitada por `-Wall`.
+
+### -Wenum-conversion
+
+Advierte cuando un valor de tipo enumerado se convierte implícitamente a otro tipo enumerado. Esta advertencia está habilitada por `-Wextra` en C.
+
+### -Wenum-int-mismatch (solo C y Objective-C)
+
+Advierte sobre discordancias entre un tipo enumerado y un tipo entero en declaraciones. Por ejemplo:
+
+~~~c
+enum E { l = -1, z = 0, g = 1 };
+int foo(void);
+enum E foo(void);
+~~~
+
+En C, un tipo enumerado es compatible con `char`, un tipo entero con signo o un tipo entero sin signo. Sin embargo, puesto que la elección del tipo subyacente de un tipo enumerado está definida por la implementación, tales discordancias pueden ocasionar problemas de portabilidad. En C++, tales discordancias constituyen un error. En C, esta advertencia está habilitada por `-Wall` y `-Wc++-compat`.
+
+### -Wjump-misses-init (solo C y Objective-C)
+
+Advierte si una sentencia `goto` o una sentencia `switch` salta hacia delante pasando por encima de la inicialización de una variable, o salta hacia atrás hasta una etiqueta situada después de que la variable haya sido inicializada. Solo advierte sobre variables que se inicializan cuando se declaran. Esta advertencia solo se admite para C y Objective-C; en C++ esta clase de salto constituye en cualquier caso un error.
+
+`-Wjump-misses-init` está incluida en `-Wc++-compat`. Puede deshabilitarse con la opción `-Wno-jump-misses-init`.
+
+### -Wsign-compare
+
+Advierte cuando una comparación entre valores con signo y sin signo podría producir un resultado incorrecto al convertir el valor con signo a uno sin signo.
+En C++, esta advertencia también está habilitada por `-Wall`. En C, también está habilitada por `-Wextra`.
+
+### -Wsign-conversion
+
+Advierte sobre conversiones implícitas que pueden cambiar el signo de un valor entero, como asignar una expresión de entero con signo a una variable de entero sin signo. Una conversión explícita silencia la advertencia. En C, esta opción también está habilitada por `-Wconversion`.
+
+### -Wflex-array-member-not-at-end (solo C y C++)
+
+Advierte cuando una estructura que contiene como último campo un miembro de array flexible de C99 no se encuentra al final de otra estructura.
+Esta advertencia diagnostica, por ejemplo:
+
+~~~c
+struct flex  { int length; char data[]; };
+struct mid_flex { int m; struct flex flex_data; int n; };
+~~~
+
+### -Wfloat-conversion
+
+Advierte sobre conversiones implícitas que reducen la precisión de un valor real.
+Esto incluye conversiones de reales a enteros y de valores reales de mayor precisión a valores reales de menor precisión. Esta opción también está habilitada por `-Wconversion`.
+
+### -Wno-scalar-storage-order
+
+No advierte sobre construcciones sospechosas que implican un orden de almacenamiento escalar inverso.
+
 ---
 
 **Nota editorial (fuera de la traducción):** los bloques 0021–0036 cubren invoke.texi, líneas 6566–10229, con la inclusión de cppwarnopts.texi, líneas 1–87, en el punto indicado por @include. Los archivos 0033–0036 coinciden por SHA de blob con la rama de exportación. Se mantienen los índices agrupados por bloque y los ejemplos originales con los escapes Texinfo decodificados. En 0036 se reúne la entrada duplicada de -Wc23-c2y-compat bajo un único encabezado y se explicita el encabezado -Wcast-align=strict, que en la fuente aparece mediante marcas de índice sin @item. Se conserva Alignof y la referencia al próximo ISO C++ 2026 tal como se redactan en el original. Los archivos 0029–0032 coinciden por SHA de blob con la rama de exportación. Las marcas de índice de esta tanda se conservan agrupadas por bloque en comentarios Markdown; los ejemplos se han trasladado desde el Texinfo, decodificando sus escapes y manteniendo los comentarios en inglés. Se agrupa la entrada negativa -Wno-stringop-overflow al cierre de 0029 con las positivas del 0030. Se conserva la redacción del original para -Wno-stringop-overread, el paréntesis sobrante en el límite de strncat y la mención de «advertencia nonstring» al final de 0031; quedan para cotejo editorial. Los archivos 0025–0028 coinciden por SHA de blob con la rama de exportación. Se ha conservado la autorreferencia del texto de -Wuse-after-free=2 («As at level 2»), así como la notación @= con su variable de operador y el identificador parm en la explicación de -Wunused-but-set-variable=3. La referencia temporal al estándar C++17 en -Wsequence-point sigue la redacción del original. Se conservan las grafías `-Wc++17compat` y `-Wc++20compat`, las entradas repetidas de `-Wincompatible-pointer-types` y los ejemplos tal como aparecen en la fuente aportada, incluido `void n (S<N>) {2}` y los tamaños de búfer de 13 y 23 bytes. Los comentarios de código se conservan en inglés; las marcas Texinfo de índice quedan en comentarios Markdown, y las tablas anidadas se representan mediante encabezados de nivel inferior. No se han ejecutado ejemplos ni reconstruido índices generales. Pendientes revisión humana y cotejo completo con el HTML oficial.
 
-**Punto de continuación:** bloque `0037-03-09-invoke.texi`, líneas 10230–10506; entrada `-Wno-complain-wrong-lang`.
+**Punto de continuación:** bloque `0038-03-09-invoke.texi`, entrada `-Wsizeof-array-div`.
 
 [Anterior: 3.8](03-08-formato-diagnosticos.md) · [Índice](README.md) · 3.10 pendiente.
