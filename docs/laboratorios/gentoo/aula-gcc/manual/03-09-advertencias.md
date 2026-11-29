@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0021–0027; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 6566–8285](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L8285) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción parcial, bloques 0021–0028; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 6566–8556](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L8556) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- @node Warning Options
@@ -1323,10 +1323,236 @@ Esta advertencia `-Wunused-but-set-parameter=3` también está habilitada por `-
 
 <!-- @opindex Wunused-but-set-variable= -->
 
+
+### -Wunused-but-set-variable=n
+
+Advierte siempre que se asigna un valor a una variable local, pero por lo demás no se utiliza (aparte de su declaración).
+Esta advertencia `-Wunused-but-set-variable=3` está habilitada por `-Wall`.
+
+Para suprimir esta advertencia, utilice el atributo `unused` (véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html)).
+
+`-Wunused-but-set-variable=0` deshabilita la advertencia.
+Con `-Wunused-but-set-variable=1` todos los usos, excepto la inicialización y el lado izquierdo de una asignación cuyo resultado no se utiliza posteriormente, deshabilitan la advertencia.
+Con `-Wunused-but-set-variable=2`, adicionalmente, los usos de la variable en los operadores `++` y `--` no cuentan como usos.
+Y, finalmente, con `-Wunused-but-set-variable=3`, adicionalmente, los usos en *parm* `@=` *rhs* fuera de *rhs* no cuentan como usos.
+
+Esta advertencia `-Wunused-but-set-variable=3` también está habilitada por `-Wunused`, que está habilitada por `-Wall`.
+
+~~~c
+void foo (void)
+{
+  int a = 1; // -Wunused-variable warning
+  int b = 0; // Warning for n >= 1
+  b = 1; b = 2;
+  int c = 0; // Warning for n >= 2
+  ++c; c--; --c; c++;
+  int d = 0; // Warning for n >= 3
+  d += 4;
+  int e = 0; // No warning, cast to void
+  (void) e;
+  int f = 0; // No warning, f used
+  int g = f = 5;
+  (void) g;
+  int h = 0; // No warning, preincrement used
+  int i = ++h;
+  (void) i;
+  int j = 0; // No warning, postdecrement used
+  int k = j--;
+  (void) k;
+  int l = 0; // No warning, l used
+  int m = l |= 2;
+  (void) m;
+}
+~~~
+
+<!-- @opindex Wunused-function
+@opindex Wno-unused-function -->
+
+### -Wunused-function
+
+Advierte siempre que una función estática se declara pero no se define, o que no se utiliza una función estática no inline.
+Esta advertencia está habilitada por `-Wall`.
+
+<!-- @opindex Wunused-label
+@opindex Wno-unused-label -->
+
+### -Wunused-label
+
+Advierte siempre que una etiqueta se declara pero no se utiliza.
+Esta advertencia está habilitada por `-Wall`.
+
+Para suprimir esta advertencia, utilice el atributo `unused` (véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html)).
+
+<!-- @opindex Wunused-local-typedefs
+@opindex Wno-unused-local-typedefs -->
+
+### -Wunused-local-typedefs (solo C, Objective-C, C++ y Objective-C++)
+
+Advierte cuando no se utiliza un typedef definido localmente en una función.
+Esta advertencia está habilitada por `-Wall`.
+
+<!-- @opindex Wunused-parameter
+@opindex Wno-unused-parameter -->
+
+### -Wunused-parameter
+
+Advierte siempre que un parámetro de función no se utiliza aparte de su declaración.
+Esta opción no está habilitada por `-Wunused` a menos que también se especifique `-Wextra`.
+
+Para suprimir esta advertencia, utilice el atributo `unused` (véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html)).
+
+<!-- @opindex Wunused-result
+@opindex Wno-unused-result -->
+
+### -Wno-unused-result
+
+No advierte si quien llama a una función marcada con el atributo `warn_unused_result` (véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html)) no utiliza su valor de retorno. El valor predeterminado es `-Wunused-result`.
+
+<!-- @opindex Wunused-variable
+@opindex Wno-unused-variable -->
+
+### -Wunused-variable
+
+Advierte siempre que una variable local o estática no se utiliza aparte de su declaración. Esta opción implica `-Wunused-const-variable=1` para C, pero no para C++. Esta advertencia está habilitada por `-Wall`.
+
+Para suprimir esta advertencia, utilice el atributo `unused` (véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html)).
+
+<!-- @opindex Wunused-const-variable
+@opindex Wno-unused-const-variable -->
+
+### -Wunused-const-variable / -Wunused-const-variable=n
+
+Advierte siempre que una variable estática constante no se utiliza aparte de su declaración.
+
+Para suprimir esta advertencia, utilice el atributo `unused` (véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html)).
+
+#### -Wunused-const-variable=1
+
+Advierte sobre variables const estáticas no utilizadas definidas en la unidad de compilación principal, pero no sobre variables const estáticas declaradas en ninguna de las cabeceras incluidas.
+
+`-Wunused-const-variable=1` está habilitada por `-Wunused-variable` o `-Wunused` para C, pero no para C++. En C esto declara almacenamiento de variables, pero en C++ esto no es un error, puesto que las variables const ocupan el lugar de las directivas `#define`.
+
+#### -Wunused-const-variable=2
+
+Este nivel de advertencia también advierte sobre variables estáticas constantes no utilizadas en cabeceras (excluidas las cabeceras del sistema). Equivale a la forma corta `-Wunused-const-variable`. Este nivel debe solicitarse explícitamente tanto en C como en C++, porque podría resultar difícil limpiar todas las cabeceras incluidas.
+
+<!-- @opindex Wunused-value
+@opindex Wno-unused-value -->
+
+### -Wunused-value
+
+Advierte siempre que una sentencia calcula un resultado que explícitamente no se utiliza. Para suprimir esta advertencia, convierta explícitamente la expresión no utilizada a `void`. Esto incluye una sentencia de expresión o el lado izquierdo de una expresión con coma que no contiene efectos secundarios. Por ejemplo, una expresión como `x[i,j]` provoca una advertencia, mientras que `x[(void)i,j]` no lo hace.
+
+Esta advertencia está habilitada por `-Wall`.
+
+<!-- @opindex Wunused
+@opindex Wno-unused -->
+
+### -Wunused
+
+Combina todas las opciones `-Wunused` anteriores, excepto aquellas para las que se documenta que deben especificarse explícitamente.
+
+Para obtener una advertencia sobre un parámetro de función no utilizado, debe especificar `-Wextra -Wunused` (téngase en cuenta que `-Wall` implica `-Wunused`), o especificar por separado `-Wunused-parameter` y/o `-Wunused-but-set-parameter`.
+
+`-Wunused` solo habilita `-Wunused-const-variable=1`, no `-Wunused-const-variable`, y únicamente para C, no para C++.
+
+<!-- @opindex Wuse-after-free
+@opindex Wno-use-after-free -->
+
+### -Wuse-after-free / -Wuse-after-free=n (solo C, Objective-C, C++ y Objective-C++)
+
+Advierte sobre usos de punteros a objetos asignados dinámicamente que han quedado indeterminados debido a una llamada a una función de desasignación.
+La advertencia está habilitada en todos los niveles de optimización, pero puede producir resultados diferentes con optimización que sin ella.
+
+#### -Wuse-after-free=1
+
+En el nivel 1, la advertencia intenta diagnosticar únicamente usos incondicionales de punteros que han quedado indeterminados por una llamada de desasignación o una llamada a `realloc` que ha tenido éxito, independientemente de si la llamada ha producido o no una reasignación efectiva de memoria. Esto incluye tanto las llamadas dobles a `free` como los usos en expresiones aritméticas y relacionales. Aunque son indefinidos, los usos de punteros indeterminados en expresiones de igualdad (o desigualdad) no se diagnostican en este nivel.
+
+#### -Wuse-after-free=2
+
+En el nivel 2, además de los usos incondicionales, la advertencia también diagnostica usos condicionales de punteros que han quedado indeterminados por una llamada de desasignación.
+Al igual que en el nivel 2, no se diagnostican los usos en expresiones de igualdad (o desigualdad). Por ejemplo, la segunda llamada a `free` de la siguiente función se diagnostica en este nivel:
+
+~~~c
+struct A { int refcount; void *data; };
+
+void release (struct A *p)
+{
+  int refcount = --p->refcount;
+  free (p);
+  if (refcount == 0)
+    free (p->data);   // warning: p may be used after free
+}
+~~~
+
+#### -Wuse-after-free=3
+
+En el nivel 3, la advertencia también diagnostica usos de punteros indeterminados en expresiones de igualdad. Todos los usos de punteros indeterminados son indefinidos, pero a veces aparecen pruebas de igualdad después de llamadas a `realloc` como intento de determinar si la llamada ha provocado la reubicación del objeto en una dirección diferente. Se diagnostican en un nivel separado para facilitar la transición gradual de código heredado hacia alternativas seguras. Por ejemplo, la prueba de igualdad de la función siguiente se diagnostica en este nivel:
+
+~~~c
+void adjust_pointers (int**, int);
+
+void grow (int **p, int n)
+{
+  int **q = (int**)realloc (p, n *= 2);
+  if (q == p)
+    return;
+  adjust_pointers ((int**)q, n);
+}
+~~~
+
+Para evitar la advertencia en este nivel, almacene desplazamientos dentro de la memoria asignada en lugar de punteros. Este enfoque elimina la necesidad de ajustar los punteros almacenados después de una reasignación.
+
+`-Wuse-after-free=2` está incluida en `-Wall`.
+
+<!-- @opindex Wuseless-cast
+@opindex Wno-useless-cast -->
+
+### -Wuseless-cast (solo C, Objective-C, C++ y Objective-C++)
+
+Advierte cuando una expresión se convierte explícitamente a su propio tipo. Esta advertencia no se produce cuando un objeto de clase se convierte a un tipo que no es de referencia, ya que esa es una forma de crear un objeto temporal:
+
+~~~cpp
+struct S { };
+void g (S&&);
+void f (S&& arg)
+{
+  g (S(arg)); // make arg prvalue so that it can bind to S&&
+}
+~~~
+
+<!-- @opindex Wuninitialized
+@opindex Wno-uninitialized -->
+
+### -Wuninitialized
+
+Advierte si un objeto con duración de almacenamiento automática o asignada se utiliza sin haber sido inicializado. En C++, también advierte si aparece una referencia no estática o un miembro `const` no estático en una clase sin constructores.
+
+Además, esta advertencia también diagnostica el paso de un puntero (o, en C++, de una referencia) a un objeto no inicializado como argumento calificado con `const` de una función incorporada de la que se sabe que lee el objeto. (Para las funciones ordinarias se emite `-Wmaybe-uninitialized`).
+
+Si desea que se advierta sobre código que utiliza el valor no inicializado de una variable en su propio inicializador, utilice la opción `-Winit-self`.
+
+Estas advertencias se producen tanto para elementos individuales no inicializados de variables de tipo estructura, unión o array como para variables que no están inicializadas en su conjunto. No se producen para variables o elementos declarados `volatile`. Debido a que estas advertencias dependen de la optimización, las variables o elementos concretos para los que hay advertencias dependen de las opciones precisas de optimización y de la versión de GCC utilizada.
+
+Téngase en cuenta que puede no haber una advertencia sobre una variable que se utiliza únicamente para calcular un valor que a su vez nunca se utiliza, porque dichos cálculos pueden eliminarse mediante el análisis del flujo de datos antes de que se impriman las advertencias.
+
+En C++, esta advertencia también advierte sobre el uso de objetos no inicializados en listas de inicialización de miembros. Por ejemplo, GCC advierte de que `b` está sin inicializar en el siguiente fragmento:
+
+~~~cpp
+struct A {
+  int a;
+  int b;
+  A() : a(b) { }
+};
+~~~
+
+<!-- @opindex Winvalid-memory-model
+@opindex Wno-invalid-memory-model -->
+
 ---
 
-**Nota editorial (fuera de la traducción):** los bloques 0021–0024 cubren las líneas 6566–7531 de forma consecutiva. Se conservan las grafías `-Wc++17compat` y `-Wc++20compat`, las entradas repetidas de `-Wincompatible-pointer-types` y los ejemplos tal como aparecen en la fuente aportada, incluido `void n (S<N>) {2}` y los tamaños de búfer de 13 y 23 bytes. Los comentarios de código se conservan en inglés; las marcas Texinfo de índice quedan en comentarios Markdown, y las tablas anidadas se representan mediante encabezados de nivel inferior. No se han ejecutado ejemplos ni reconstruido índices generales. Pendientes revisión humana y cotejo completo con el HTML oficial.
+**Nota editorial (fuera de la traducción):** los bloques 0021–0028 cubren las líneas 6566–8556 de forma consecutiva. Los archivos 0025–0028 coinciden por SHA de blob con la rama de exportación. Se ha conservado la autorreferencia del texto de -Wuse-after-free=2 («As at level 2»), así como la notación @= con su variable de operador y el identificador parm en la explicación de -Wunused-but-set-variable=3. La referencia temporal al estándar C++17 en -Wsequence-point sigue la redacción del original. Se conservan las grafías `-Wc++17compat` y `-Wc++20compat`, las entradas repetidas de `-Wincompatible-pointer-types` y los ejemplos tal como aparecen en la fuente aportada, incluido `void n (S<N>) {2}` y los tamaños de búfer de 13 y 23 bytes. Los comentarios de código se conservan en inglés; las marcas Texinfo de índice quedan en comentarios Markdown, y las tablas anidadas se representan mediante encabezados de nivel inferior. No se han ejecutado ejemplos ni reconstruido índices generales. Pendientes revisión humana y cotejo completo con el HTML oficial.
 
-**Punto de continuación:** bloque `0028-03-09-invoke.texi`; entrada `-Wunused-but-set-variable=n`.
+**Punto de continuación:** bloque `0029-03-09-invoke.texi`, líneas 8557–8795; entrada `-Wno-invalid-memory-model`.
 
 [Anterior: 3.8](03-08-formato-diagnosticos.md) · [Índice](README.md) · 3.10 pendiente.
