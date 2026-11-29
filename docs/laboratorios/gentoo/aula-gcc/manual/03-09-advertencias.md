@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0021–0024; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [gcc/doc/invoke.texi, líneas 6566–7531](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L7531) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
+**Estado:** traducción parcial, bloques 0021–0025; sección abierta. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [gcc/doc/invoke.texi, líneas 6566–7815](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L6566-L7815) · GCC 16.1.0 · blob `9207a021e64224b74d5019719c3d7e39a2663807`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- @node Warning Options
@@ -738,10 +738,229 @@ Compárese con `-Wanalyzer-infinite-recursion`, que proporciona un diagnóstico 
 @opindex Wno-init-self
 -->
 
+
+### -Winit-self (solo C, C++, Objective-C y Objective-C++)
+
+Advierte sobre variables no inicializadas que se inicializan consigo mismas.
+Téngase en cuenta que esta opción solo puede utilizarse con la opción `-Wuninitialized`.
+
+Por ejemplo, GCC advierte de que `i` no está inicializada en el siguiente fragmento solo cuando se ha especificado `-Winit-self`:
+
+~~~c
+int f()
+{
+  int i = i;
+  return i;
+}
+~~~
+
+Esta advertencia está habilitada por `-Wall` en C++.
+
+<!-- @opindex Wimplicit-int
+@opindex Wno-implicit-int -->
+
+### -Wno-implicit-int (solo C y Objective-C)
+
+Esta opción controla las advertencias cuando una declaración no especifica un tipo. Esta advertencia está habilitada de manera predeterminada como error en C99 y dialectos posteriores de C, y también por `-Wall`. El error puede rebajarse a advertencia mediante `-fpermissive` (junto con determinados otros errores), o solo para este error mediante `-Wno-error=implicit-int`.
+
+Esta advertencia se convierte en error mediante `-pedantic-errors`.
+
+<!-- @opindex Wimplicit-function-declaration
+@opindex Wno-implicit-function-declaration -->
+
+### -Wno-implicit-function-declaration (solo C y Objective-C)
+
+Esta opción controla las advertencias cuando se utiliza una función antes de declararla. Esta advertencia está habilitada de manera predeterminada como error en C99 y dialectos posteriores de C, y también por `-Wall`. El error puede rebajarse a advertencia mediante `-fpermissive` (junto con determinados otros errores), o solo para este error mediante `-Wno-error=implicit-function-declaration`.
+
+Esta advertencia se convierte en error mediante `-pedantic-errors`.
+
+<!-- @opindex Wimplicit
+@opindex Wno-implicit -->
+
+### -Wimplicit (solo C y Objective-C)
+
+Equivale a `-Wimplicit-int` y `-Wimplicit-function-declaration`. Esta advertencia está habilitada por `-Wall`.
+
+<!-- @opindex Whardened
+@opindex Wno-hardened -->
+
+### -Whardened
+
+Advierte cuando `-fhardened` no ha habilitado una opción de su conjunto (para el que debe consultarse `-fhardened`). Por ejemplo, utilizar `-fhardened` y `-fstack-protector` al mismo tiempo en la línea de órdenes hace que `-Whardened` emita una advertencia, porque `-fstack-protector-strong` no será habilitada por `-fhardened`.
+
+Esta advertencia está habilitada de manera predeterminada y solo tiene efecto cuando `-fhardened` está habilitada.
+
+<!-- @opindex Wimplicit-fallthrough
+@opindex Wno-implicit-fallthrough -->
+
+### -Wimplicit-fallthrough
+
+`-Wimplicit-fallthrough` equivale a `-Wimplicit-fallthrough=3` y `-Wno-implicit-fallthrough` equivale a `-Wimplicit-fallthrough=0`.
+
+<!-- @opindex Wimplicit-fallthrough= -->
+
+### -Wimplicit-fallthrough=n
+
+Advierte cuando la ejecución de un caso de una sentencia switch continúa en el siguiente caso. Por ejemplo:
+
+~~~c
+switch (cond)
+  {
+  case 1:
+    a = 1;
+    break;
+  case 2:
+    a = 2;
+  case 3:
+    a = 3;
+    break;
+  }
+~~~
+
+Esta advertencia no se emite cuando la última sentencia de un caso no puede continuar en el siguiente, por ejemplo, cuando hay una sentencia return o una llamada a una función declarada con el atributo noreturn. `-Wimplicit-fallthrough=` también tiene en cuenta las sentencias de flujo de control, como las sentencias if, y solo advierte cuando procede. Por ejemplo:
+
+~~~c
+switch (cond)
+  {
+  case 1:
+    if (i > 3) {
+      bar (5);
+      break;
+    } else if (i < 1) {
+      bar (0);
+    } else
+      return;
+  default:
+    ...
+  }
+~~~
+
+Puesto que en ocasiones es deseable que un caso de switch continúe en el siguiente, GCC proporciona un atributo, `__attribute__ ((fallthrough))`, que debe utilizarse junto con una sentencia nula para suprimir la advertencia que normalmente se produciría:
+
+~~~c
+switch (cond)
+  {
+  case 1:
+    bar (0);
+    __attribute__ ((fallthrough));
+  default:
+    ...
+  }
+~~~
+
+C++17 y C23 proporcionan una forma estándar de suprimir la advertencia `-Wimplicit-fallthrough` mediante `[[fallthrough]];` en lugar del atributo GNU. En C++11 o C++14 los usuarios pueden utilizar `[[gnu::fallthrough]];`, que es una extensión GNU. En lugar de estos atributos, también es posible añadir un comentario de continuación de caso para silenciar la advertencia. Todo el cuerpo del comentario de estilo C o C++ debe coincidir con las expresiones regulares que se enumeran a continuación. El argumento *n* de la opción especifica qué clases de comentarios se aceptan:
+
+- `-Wimplicit-fallthrough=0` deshabilita por completo la advertencia.
+- `-Wimplicit-fallthrough=1` coincide con la expresión regular `.*`; cualquier comentario se utiliza como comentario de continuación de caso.
+- `-Wimplicit-fallthrough=2` coincide, sin distinguir mayúsculas de minúsculas, con la expresión regular `.*falls?[ \t-]*thr(ough|u).*`.
+- `-Wimplicit-fallthrough=3` coincide, distinguiendo mayúsculas de minúsculas, con una de las expresiones regulares siguientes:
+
+~~~text
+-fallthrough
+@fallthrough@
+lint -fallthrough[ \t]*
+[ \t.!]*(ELSE,? |INTENTIONAL(LY)? )?FALL(S | |-)?THR(OUGH|U)[ \t.!]*(-[^\n\r]*)?
+[ \t.!]*(Else,? |Intentional(ly)? )?Fall((s | |-)[Tt]|t)hr(ough|u)[ \t.!]*(-[^\n\r]*)?
+[ \t.!]*([Ee]lse,? |[Ii]ntentional(ly)? )?fall(s | |-)?thr(ough|u)[ \t.!]*(-[^\n\r]*)?
+~~~
+
+- `-Wimplicit-fallthrough=4` coincide, distinguiendo mayúsculas de minúsculas, con una de las expresiones regulares siguientes:
+
+~~~text
+-fallthrough
+@fallthrough@
+lint -fallthrough[ \t]*
+[ \t]*FALLTHR(OUGH|U)[ \t]*
+~~~
+
+- `-Wimplicit-fallthrough=5` no reconoce ningún comentario como comentario de continuación de caso; solo los atributos deshabilitan la advertencia.
+
+Después del comentario, tras espacios en blanco opcionales y otros comentarios, deben aparecer las palabras clave `case` o `default`, o una etiqueta del usuario que preceda a alguna etiqueta `case` o `default`.
+
+~~~c
+switch (cond)
+  {
+  case 1:
+    bar (0);
+    /* FALLTHRU */
+  default:
+    ...
+  }
+~~~
+
+La advertencia `-Wimplicit-fallthrough=3` está habilitada por `-Wextra`.
+
+<!-- @opindex Wif-not-aligned
+@opindex Wno-if-not-aligned -->
+
+### -Wno-if-not-aligned (solo C, C++, Objective-C y Objective-C++)
+
+Controla si deben emitirse las advertencias provocadas por el atributo `warn_if_not_aligned`. Estas advertencias están habilitadas de manera predeterminada.
+
+<!-- @opindex Wignored-qualifiers
+@opindex Wno-ignored-qualifiers -->
+
+### -Wignored-qualifiers (solo C y C++)
+
+Advierte si el tipo de retorno de una función tiene un calificador de tipo como `const`. Para ISO C, dicho calificador de tipo no tiene efecto, ya que el valor devuelto por una función no es un lvalue. Para C++, la advertencia solo se emite para tipos escalares o `void`. ISO C prohíbe tipos de retorno `void` calificados en las definiciones de funciones, por lo que estos tipos de retorno siempre reciben una advertencia, incluso sin esta opción.
+
+Esta advertencia también está habilitada por `-Wextra`.
+
+<!-- @opindex Wignored-attributes
+@opindex Wno-ignored-attributes -->
+
+### -Wno-ignored-attributes (solo C y C++)
+
+Esta opción controla las advertencias cuando se ignora un atributo. Es distinta de la opción `-Wattributes` porque advierte siempre que el compilador decide descartar un atributo, no cuando el atributo es desconocido, se utiliza en un lugar incorrecto, etc. Esta advertencia está habilitada de manera predeterminada.
+
+<!-- @opindex Wmain
+@opindex Wno-main -->
+
+### -Wmain
+
+Advierte si el tipo de `main` resulta sospechoso. `main` debe ser una función con enlace externo, que devuelve int y recibe cero, dos o tres argumentos de los tipos apropiados. Esta advertencia está habilitada de manera predeterminada en C++ y también se habilita mediante `-Wall` o `-Wpedantic`.
+
+Esta advertencia se convierte en error mediante `-pedantic-errors`.
+
+<!-- @opindex Wmisleading-indentation
+@opindex Wno-misleading-indentation -->
+
+### -Wmisleading-indentation (solo C y C++)
+
+Advierte cuando el sangrado del código no refleja la estructura de los bloques. En concreto, se emite una advertencia para cláusulas `if`, `else`, `while` y `for` con una sentencia controlada que no utiliza llaves, seguida de una sentencia no controlada con el mismo sangrado.
+
+En el ejemplo siguiente, la llamada a «bar» tiene un sangrado engañoso, como si estuviera controlada por la condición «if».
+
+~~~c
+  if (some_condition ())
+    foo ();
+    bar ();  /* Gotcha: this is not guarded by the "if".  */
+~~~
+
+Cuando se mezclan tabuladores y espacios, la advertencia utiliza la opción `-ftabstop=` para determinar si las sentencias están alineadas (el valor predeterminado es 8).
+
+La advertencia no se emite para código que contiene lógica del preprocesador de varias líneas, como en el ejemplo siguiente.
+
+~~~c
+  if (flagA)
+    foo (0);
+#if SOME_CONDITION_THAT_DOES_NOT_HOLD
+  if (flagB)
+#endif
+    foo (1);
+~~~
+
+La advertencia no se emite después de una directiva `#line`, pues normalmente indica código generado automáticamente y no pueden hacerse suposiciones acerca de la disposición del archivo al que se refiere la directiva.
+
+Esta advertencia está habilitada por `-Wall` en C y C++.
+
+<!-- @opindex Wmissing-attributes
+@opindex Wno-missing-attributes -->
+
 ---
 
 **Nota editorial (fuera de la traducción):** los bloques 0021–0024 cubren las líneas 6566–7531 de forma consecutiva. Se conservan las grafías `-Wc++17compat` y `-Wc++20compat`, las entradas repetidas de `-Wincompatible-pointer-types` y los ejemplos tal como aparecen en la fuente aportada, incluido `void n (S<N>) {2}` y los tamaños de búfer de 13 y 23 bytes. Los comentarios de código se conservan en inglés; las marcas Texinfo de índice quedan en comentarios Markdown, y las tablas anidadas se representan mediante encabezados de nivel inferior. No se han ejecutado ejemplos ni reconstruido índices generales. Pendientes revisión humana y cotejo completo con el HTML oficial.
 
-**Punto de continuación:** bloque `0025-03-09-invoke.texi`; tras las marcas de índice de `-Winit-self`.
+**Punto de continuación:** bloque `0026-03-09-invoke.texi`; entrada `-Wmissing-attributes`.
 
 [Anterior: 3.8](03-08-formato-diagnosticos.md) · [Índice](README.md) · 3.10 pendiente.
