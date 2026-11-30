@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0095–0153; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [invoke.texi, líneas 21145–34815](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L34815), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`; [riscv-ext.texi, líneas 1–753](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-ext.texi#L1-L753), blob `36b4dff31ff4d58e45aa3a1a9730d3fd5a75ba7e`; [riscv-mcpu.texi, líneas 1–97](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mcpu.texi#L1-L97), blob `f7b03a8f40fb14652322fd4d2df5e6b38f74bd75`; [riscv-mtune.texi, líneas 1–67](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mtune.texi#L1-L67), blob `6865bd6fbf708f36e4cfe41c20876fbca2991922`. GCC 16.1.0.
+**Estado:** traducción parcial, bloques 0095–0156; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [invoke.texi, líneas 21145–35511](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L35511), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`; [riscv-ext.texi, líneas 1–753](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-ext.texi#L1-L753), blob `36b4dff31ff4d58e45aa3a1a9730d3fd5a75ba7e`; [riscv-mcpu.texi, líneas 1–97](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mcpu.texi#L1-L97), blob `f7b03a8f40fb14652322fd4d2df5e6b38f74bd75`; [riscv-mtune.texi, líneas 1–67](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mtune.texi#L1-L67), blob `6865bd6fbf708f36e4cfe41c20876fbca2991922`. GCC 16.1.0.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0095, invoke.texi 21145–21414 -->
@@ -14392,6 +14392,521 @@ Deshabilita el enlace diferido de llamadas a funciones. Es el valor predetermina
 <!-- @end table -->
 
 
+
+<!-- Bloque 0154, invoke.texi 34816–35052 -->
+
+<!-- @node x86 Options -->
+
+## Opciones de x86
+
+<!-- @cindex x86 Options -->
+
+Esta sección documenta las opciones `-m` disponibles para la familia de ordenadores x86.
+
+El siguiente grupo de opciones permite orientar la compilación a un procesador específico.
+
+<!-- @table @gcctabopt -->
+<!-- @opindex march -->
+
+### -march=cpu-type
+
+Genera instrucciones para el tipo de máquina *cpu-type*. A diferencia de `-mtune=cpu-type`, que únicamente ajusta el código generado para el *cpu-type* especificado, `-march=cpu-type` permite a GCC generar código que puede no ejecutarse en absoluto en procesadores distintos del indicado. Especificar `-march=cpu-type` implica `-mtune=cpu-type`, salvo donde se indique lo contrario.
+
+Las elecciones para *cpu-type* son:
+
+<!-- @table @samp -->
+
+#### native
+
+Selecciona la CPU para la que se generará código en tiempo de compilación determinando el tipo de procesador de la máquina que compila. Utilizar `-march=native` habilita todos los subconjuntos de instrucciones admitidos por la máquina local (por tanto, el resultado podría no ejecutarse en otras máquinas). Utilizar `-mtune=native` produce código optimizado para la máquina local dentro de las restricciones del conjunto de instrucciones seleccionado.
+
+#### x86-64
+
+CPU genérica con soporte de extensiones de 64 bits y conjuntos de instrucciones MMX, SSE, SSE2 y FXSR.
+
+#### x86-64-v2
+
+#### x86-64-v3
+
+#### x86-64-v4
+
+Estas elecciones de *cpu-type* seleccionan el nivel de microarquitectura correspondiente de la psABI x86-64. En ABI distintas de la psABI x86-64 seleccionan las mismas características de CPU que esta documenta para el nivel de microarquitectura concreto.
+
+Dado que estos valores de *cpu-type* no tienen un ajuste `-mtune` correspondiente, utilizar `-march` con ellos habilita el ajuste genérico. Puede habilitarse un ajuste específico utilizando `-mtune=other-cpu-type` con un valor apropiado de *other-cpu-type*.
+
+#### i386
+
+CPU Intel i386 original.
+
+#### i486
+
+CPU Intel i486. (No se ha implementado planificación para este chip.)
+
+#### i586
+
+#### pentium
+
+CPU Intel Pentium sin soporte MMX.
+
+#### lakemont
+
+MCU Intel Lakemont, basado en la CPU Intel Pentium.
+
+#### pentium-mmx
+
+CPU Intel Pentium MMX, basada en el núcleo Pentium con soporte del conjunto de instrucciones MMX.
+
+#### pentiumpro
+
+CPU Intel Pentium Pro sin soporte MMX.
+
+#### i686
+
+Cuando se utiliza con `-march`, se utiliza el conjunto de instrucciones Pentium Pro, de modo que el código se ejecuta en todos los chips de la familia i686. Cuando se utiliza con `-mtune`, tiene el mismo significado que `generic`.
+
+#### pentium2
+
+CPU Intel Pentium II, basada en el núcleo Pentium Pro con soporte de los conjuntos de instrucciones MMX y FXSR.
+
+#### pentium3
+
+#### pentium3m
+
+CPU Intel Pentium III, basada en el núcleo Pentium Pro con soporte de los conjuntos de instrucciones MMX, FXSR y SSE.
+
+#### pentium-m
+
+Intel Pentium M; versión de bajo consumo de la CPU Intel Pentium III con soporte de los conjuntos de instrucciones MMX, SSE, SSE2 y FXSR. Utilizada por portátiles Centrino.
+
+#### pentium4
+
+#### pentium4m
+
+CPU Intel Pentium 4 con soporte de MMX, SSE, SSE2 y FXSR del conjunto de instrucciones.
+
+#### prescott
+
+Versión mejorada de la CPU Intel Pentium 4 con soporte de los conjuntos de instrucciones MMX, SSE, SSE2, SSE3 y FXSR.
+
+#### nocona
+
+Versión mejorada de la CPU Intel Pentium 4 con soporte de extensiones de 64 bits y conjuntos de instrucciones MMX, SSE, SSE2, SSE3, CX16 y FXSR.
+
+#### core2
+
+CPU Intel Core 2 con soporte de extensiones de 64 bits, MMX, SSE, SSE2, SSE3, SSSE3, CX16, SAHF y FXSR del conjunto de instrucciones.
+
+#### nehalem
+
+#### corei7
+
+CPU Intel Nehalem con soporte de extensiones de 64 bits, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, SAHF y FXSR del conjunto de instrucciones.
+
+#### westmere
+
+CPU Intel Westmere con soporte de extensiones de 64 bits, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, SAHF, FXSR y PCLMUL del conjunto de instrucciones.
+
+#### sandybridge
+
+#### corei7-avx
+
+CPU Intel Sandy Bridge con soporte de extensiones de 64 bits, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, SAHF, FXSR, AVX, XSAVE y PCLMUL del conjunto de instrucciones.
+
+#### ivybridge
+
+#### core-avx-i
+
+CPU Intel Ivy Bridge con soporte de extensiones de 64 bits, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, SAHF, FXSR, AVX, XSAVE, PCLMUL, FSGSBASE, RDRND y F16C del conjunto de instrucciones.
+
+#### haswell
+
+#### core-avx2
+
+CPU Intel Haswell con soporte de extensiones de 64 bits, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, SAHF, FXSR, AVX, XSAVE, PCLMUL, FSGSBASE, RDRND, F16C, AVX2, BMI, BMI2, LZCNT, FMA, MOVBE y HLE del conjunto de instrucciones.
+
+#### broadwell
+
+CPU Intel Broadwell con soporte de extensiones de 64 bits, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, SAHF, FXSR, AVX, XSAVE, PCLMUL, FSGSBASE, RDRND, F16C, AVX2, BMI, BMI2, LZCNT, FMA, MOVBE, HLE, RDSEED, ADCX y PREFETCHW del conjunto de instrucciones.
+
+#### skylake
+
+CPU Intel Skylake con soporte de extensiones de 64 bits, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, SAHF, FXSR, AVX, XSAVE, PCLMUL, FSGSBASE, RDRND, F16C, AVX2, BMI, BMI2, LZCNT, FMA, MOVBE, HLE, RDSEED, ADCX, PREFETCHW, AES, CLFLUSHOPT, XSAVEC, XSAVES y SGX del conjunto de instrucciones.
+
+#### skylake-avx512
+
+CPU Intel Skylake Server con soporte de extensiones de 64 bits, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, SAHF, FXSR, AVX, XSAVE, PCLMUL, FSGSBASE, RDRND, F16C, AVX2, BMI, BMI2, LZCNT, FMA, MOVBE, HLE, RDSEED, ADCX, PREFETCHW, AES, CLFLUSHOPT, XSAVEC, XSAVES, SGX, AVX512F, CLWB, AVX512VL, AVX512BW, AVX512DQ y AVX512CD del conjunto de instrucciones.
+
+#### cascadelake
+
+CPU Intel Cascade Lake con soporte de extensiones de 64 bits, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, SAHF, FXSR, AVX, XSAVE, PCLMUL, FSGSBASE, RDRND, F16C, AVX2, BMI, BMI2, LZCNT, FMA, MOVBE, HLE, RDSEED, ADCX, PREFETCHW, AES, CLFLUSHOPT, XSAVEC, XSAVES, SGX, AVX512F, CLWB, AVX512VL, AVX512BW, AVX512DQ, AVX512CD y AVX512VNNI del conjunto de instrucciones.
+
+#### cannonlake
+
+CPU Intel Cannon Lake Server con soporte de extensiones de 64 bits, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, SAHF, FXSR, AVX, XSAVE, PCLMUL, FSGSBASE, RDRND, F16C, AVX2, BMI, BMI2, LZCNT, FMA, MOVBE, HLE, RDSEED, ADCX, PREFETCHW, AES, CLFLUSHOPT, XSAVEC, XSAVES, SGX, AVX512F, AVX512VL, AVX512BW, AVX512DQ, AVX512CD, PKU, AVX512VBMI, AVX512IFMA y SHA del conjunto de instrucciones.
+
+#### cooperlake
+
+CPU Intel Cooper Lake con soporte de extensiones de 64 bits, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, SAHF, FXSR, AVX, XSAVE, PCLMUL, FSGSBASE, RDRND, F16C, AVX2, BMI, BMI2, LZCNT, FMA, MOVBE, HLE, RDSEED, ADCX, PREFETCHW, AES, CLFLUSHOPT, XSAVEC, XSAVES, SGX, AVX512F, CLWB, AVX512VL, AVX512BW, AVX512DQ, AVX512CD, AVX512VNNI y AVX512BF16 del conjunto de instrucciones.
+
+#### icelake-client
+
+CPU Intel Ice Lake Client con soporte de extensiones de 64 bits, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, SAHF, FXSR, AVX, XSAVE, PCLMUL, FSGSBASE, RDRND, F16C, AVX2, BMI, BMI2, LZCNT, FMA, MOVBE, HLE, RDSEED, ADCX, PREFETCHW, AES, CLFLUSHOPT, XSAVEC, XSAVES, SGX, AVX512F, AVX512VL, AVX512BW, AVX512DQ, AVX512CD, PKU, AVX512VBMI, AVX512IFMA, SHA, AVX512VNNI, GFNI, VAES, AVX512VBMI2 , VPCLMULQDQ, AVX512BITALG, RDPID y AVX512VPOPCNTDQ del conjunto de instrucciones.
+
+#### icelake-server
+
+CPU Intel Ice Lake Server con soporte de extensiones de 64 bits, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, SAHF, FXSR, AVX, XSAVE, PCLMUL, FSGSBASE, RDRND, F16C, AVX2, BMI, BMI2, LZCNT, FMA, MOVBE, HLE, RDSEED, ADCX, PREFETCHW, AES, CLFLUSHOPT, XSAVEC, XSAVES, SGX, AVX512F, AVX512VL, AVX512BW, AVX512DQ, AVX512CD, PKU, AVX512VBMI, AVX512IFMA, SHA, AVX512VNNI, GFNI, VAES, AVX512VBMI2 , VPCLMULQDQ, AVX512BITALG, RDPID, AVX512VPOPCNTDQ, PCONFIG, WBNOINVD y CLWB del conjunto de instrucciones.
+
+#### tigerlake
+
+CPU Intel Tiger Lake con soporte de extensiones de 64 bits, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, SAHF, FXSR, AVX, XSAVE, PCLMUL, FSGSBASE, RDRND, F16C, AVX2, BMI, BMI2, LZCNT, FMA, MOVBE, HLE, RDSEED, ADCX, PREFETCHW, AES, CLFLUSHOPT, XSAVEC, XSAVES, SGX, AVX512F, AVX512VL, AVX512BW, AVX512DQ, AVX512CD PKU, AVX512VBMI, AVX512IFMA, SHA, AVX512VNNI, GFNI, VAES, AVX512VBMI2, VPCLMULQDQ, AVX512BITALG, RDPID, AVX512VPOPCNTDQ, MOVDIRI, MOVDIR64B, CLWB, AVX512VP2INTERSECT y KEYLOCKER del conjunto de instrucciones.
+
+#### rocketlake
+
+CPU Intel Rocket Lake con soporte de extensiones de 64 bits, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, SAHF, FXSR, AVX, XSAVE, PCLMUL, FSGSBASE, RDRND, F16C, AVX2, BMI, BMI2, LZCNT, FMA, MOVBE, HLE, RDSEED, ADCX, PREFETCHW, AES, CLFLUSHOPT, XSAVEC, XSAVES, AVX512F, AVX512VL, AVX512BW, AVX512DQ, AVX512CD PKU, AVX512VBMI, AVX512IFMA, SHA, AVX512VNNI, GFNI, VAES, AVX512VBMI2, VPCLMULQDQ, AVX512BITALG, RDPID y AVX512VPOPCNTDQ del conjunto de instrucciones.
+
+#### alderlake
+
+#### raptorlake
+
+#### meteorlake
+
+#### gracemont
+
+CPU Intel Alder Lake/Raptor Lake/Meteor Lake/Gracemont con soporte de extensiones de 64 bits, MOVBE, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, AES, PREFETCHW, PCLMUL, RDRND, XSAVE, XSAVEC, XSAVES, XSAVEOPT, FSGSBASE, PTWRITE, RDPID, SGX, GFNI-SSE, CLWB, MOVDIRI, MOVDIR64B, WAITPKG, ADCX, AVX, AVX2, BMI, BMI2, F16C, FMA, LZCNT, PCONFIG, PKU, VAES, VPCLMULQDQ, SERIALIZE, HRESET, KL, WIDEKL y AVX-VNNI del conjunto de instrucciones.
+
+#### arrowlake
+
+CPU Intel Arrow Lake con soporte de extensiones de 64 bits, MOVBE, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, AES, PREFETCHW, PCLMUL, RDRND, XSAVE, XSAVEC, XSAVES, XSAVEOPT, FSGSBASE, PTWRITE, RDPID, SGX, GFNI-SSE, CLWB, MOVDIRI, MOVDIR64B, WAITPKG, ADCX, AVX, AVX2, BMI, BMI2, F16C, FMA, LZCNT, PCONFIG, PKU, VAES, VPCLMULQDQ, SERIALIZE, HRESET, KL, WIDEKL, AVX-VNNI, UINTR, AVXIFMA, AVXVNNIINT8, AVXNECONVERT y CMPCCXADD del conjunto de instrucciones.
+
+#### arrowlake-s
+
+#### lunarlake
+
+CPU Intel Arrow Lake S/Lunar Lake con soporte de extensiones de 64 bits, MOVBE, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, AES, PREFETCHW, PCLMUL, RDRND, XSAVE, XSAVEC, XSAVES, XSAVEOPT, FSGSBASE, PTWRITE, RDPID, SGX, GFNI-SSE, CLWB, MOVDIRI, MOVDIR64B, WAITPKG, ADCX, AVX, AVX2, BMI, BMI2, F16C, FMA, LZCNT, PCONFIG, PKU, VAES, VPCLMULQDQ, SERIALIZE, HRESET, KL, WIDEKL, AVX-VNNI, UINTR, AVXIFMA, AVXVNNIINT8, AVXNECONVERT, CMPCCXADD, AVXVNNIINT16, SHA512, SM3 y SM4 del conjunto de instrucciones.
+
+<!-- Bloque 0155, invoke.texi 35053–35261 -->
+
+#### pantherlake
+
+#### wildcatlake
+
+CPU Intel Panther Lake/Wildcat Lake con soporte de extensiones de 64 bits, MOVBE, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, AES, PREFETCHW, PCLMUL, RDRND, XSAVE, XSAVEC, XSAVES, XSAVEOPT, FSGSBASE, PTWRITE, RDPID, SGX, GFNI-SSE, CLWB, MOVDIRI, MOVDIR64B, WAITPKG, ADCX, AVX, AVX2, BMI, BMI2, F16C, FMA, LZCNT, PCONFIG, PKU, VAES, VPCLMULQDQ, SERIALIZE, HRESET, AVX-VNNI, UINTR, AVXIFMA, AVXVNNIINT8, AVXNECONVERT, CMPCCXADD, AVXVNNIINT16, SHA512, SM3 y SM4 del conjunto de instrucciones.
+
+#### novalake
+
+CPU Intel Nova Lake con soporte de extensiones de 64 bits, MOVBE, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, AES, PREFETCHW, PCLMUL, RDRND, XSAVE, XSAVEC, XSAVES, XSAVEOPT, FSGSBASE, PTWRITE, RDPID, SGX, GFNI-SSE, CLWB, MOVDIRI, MOVDIR64B, WAITPKG, ADCX, AVX, AVX2, BMI, BMI2, F16C, FMA, LZCNT, PCONFIG, PKU, VAES, VPCLMULQDQ, SERIALIZE, HRESET, AVX-VNNI, UINTR, AVXIFMA, AVXVNNIINT8, AVXNECONVERT, CMPCCXADD, AVXVNNIINT16, SHA512, SM3, SM4, PREFETCHI, APX_F, AVX10.1, AVX10.2 y MOVRS del conjunto de instrucciones.
+
+#### sapphirerapids
+
+#### emeraldrapids
+
+CPU Intel Sapphire Rapids/Emerald Rapids con soporte de extensiones de 64 bits, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, SAHF, FXSR, AVX, XSAVE, PCLMUL, FSGSBASE, RDRND, F16C, AVX2, BMI, BMI2, LZCNT, FMA, MOVBE, HLE, RDSEED, ADCX, PREFETCHW, AES, CLFLUSHOPT, XSAVEC, XSAVES, SGX, AVX512F, AVX512VL, AVX512BW, AVX512DQ, AVX512CD, PKU, AVX512VBMI, AVX512IFMA, SHA, AVX512VNNI, GFNI, VAES, AVX512VBMI2, VPCLMULQDQ, AVX512BITALG, RDPID, AVX512VPOPCNTDQ, PCONFIG, WBNOINVD, CLWB, MOVDIRI, MOVDIR64B, ENQCMD, CLDEMOTE, PTWRITE, WAITPKG, SERIALIZE, TSXLDTRK, UINTR, AMX-BF16, AMX-TILE, AMX-INT8, AVX-VNNI, AVX512-FP16 y AVX512BF16 del conjunto de instrucciones.
+
+#### graniterapids
+
+CPU Intel Granite Rapids con soporte de extensiones de 64 bits, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, SAHF, FXSR, AVX, XSAVE, PCLMUL, FSGSBASE, RDRND, F16C, AVX2, BMI, BMI2, LZCNT, FMA, MOVBE, HLE, RDSEED, ADCX, PREFETCHW, AES, CLFLUSHOPT, XSAVEC, XSAVES, SGX, AVX512F, AVX512VL, AVX512BW, AVX512DQ, AVX512CD, PKU, AVX512VBMI, AVX512IFMA, SHA, AVX512VNNI, GFNI, VAES, AVX512VBMI2, VPCLMULQDQ, AVX512BITALG, RDPID, AVX512VPOPCNTDQ, PCONFIG, WBNOINVD, CLWB, MOVDIRI, MOVDIR64B, ENQCMD, CLDEMOTE, PTWRITE, WAITPKG, SERIALIZE, TSXLDTRK, UINTR, AMX-BF16, AMX-TILE, AMX-INT8, AVX-VNNI, AVX512-FP16, AVX512BF16, AMX-FP16 y PREFETCHI del conjunto de instrucciones.
+
+#### graniterapids-d
+
+CPU Intel Granite Rapids D con soporte de extensiones de 64 bits, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, SAHF, FXSR, AVX, XSAVE, PCLMUL, FSGSBASE, RDRND, F16C, AVX2, BMI, BMI2, LZCNT, FMA, MOVBE, HLE, RDSEED, ADCX, PREFETCHW, AES, CLFLUSHOPT, XSAVEC, XSAVES, SGX, AVX512F, AVX512VL, AVX512BW, AVX512DQ, AVX512CD, PKU, AVX512VBMI, AVX512IFMA, SHA, AVX512VNNI, GFNI, VAES, AVX512VBMI2, VPCLMULQDQ, AVX512BITALG, RDPID, AVX512VPOPCNTDQ, PCONFIG, WBNOINVD, CLWB, MOVDIRI, MOVDIR64B, ENQCMD, CLDEMOTE, PTWRITE, WAITPKG, SERIALIZE, TSXLDTRK, UINTR, AMX-BF16, AMX-TILE, AMX-INT8, AVX-VNNI, AVX512FP16, AVX512BF16, AMX-FP16, PREFETCHI y AMX-COMPLEX del conjunto de instrucciones.
+
+#### diamondrapids
+
+CPU Intel Diamond Rapids con soporte de extensiones de 64 bits, MOVBE, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, SAHF, FXSR, AVX, XSAVE, PCLMUL, FSGSBASE, RDRND, F16C, AVX2, BMI, BMI2, LZCNT, FMA, MOVBE, HLE, RDSEED, ADCX, PREFETCHW, AES, CLFLUSHOPT, XSAVEC, XSAVES, SGX, AVX512F, AVX512VL, AVX512BW, AVX512DQ, AVX512CD, PKU, AVX512VBMI, AVX512IFMA, SHA, AVX512VNNI, GFNI, VAES, AVX512VBMI2, VPCLMULQDQ, AVX512BITALG, RDPID, AVX512VPOPCNTDQ, PCONFIG, WBNOINVD, CLWB, MOVDIRI, MOVDIR64B, ENQCMD, CLDEMOTE, PTWRITE, WAITPKG, SERIALIZE, TSXLDTRK, UINTR, AMX-BF16, AMX-TILE, AMX-INT8, AVX-VNNI, AVX512FP16, AVX512BF16, AMX-FP16, PREFETCHI, AMX-COMPLEX, AVX10.1-512, AVX-IFMA, AVX-NE-CONVERT, AVX-VNNI-INT16, AVX-VNNI-INT8, CMPccXADD, SHA512, SM3, SM4, AVX10.2-512, APX_F, AMX-AVX512, AMX-FP8, AMX-TF32, MOVRS y AMX-MOVRS del conjunto de instrucciones.
+
+#### bonnell
+
+#### atom
+
+CPU Intel Bonnell con soporte de extensiones de 64 bits, MOVBE, MMX, SSE, SSE2, SSE3, SSSE3 y CX16 del conjunto de instrucciones.
+
+#### silvermont
+
+#### slm
+
+CPU Intel Silvermont con soporte de extensiones de 64 bits, MOVBE, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, SAHF, FXSR, PCLMUL, PREFETCHW y RDRND del conjunto de instrucciones.
+
+#### goldmont
+
+CPU Intel Goldmont con soporte de extensiones de 64 bits, MOVBE, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, SAHF, FXSR, PCLMUL, PREFETCHW, RDRND, AES, SHA, RDSEED, XSAVE, XSAVEC, XSAVES, XSAVEOPT, CLFLUSHOPT y FSGSBASE del conjunto de instrucciones.
+
+#### goldmont-plus
+
+CPU Intel Goldmont Plus con soporte de extensiones de 64 bits, MOVBE, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, SAHF, FXSR, PCLMUL, PREFETCHW, RDRND, AES, SHA, RDSEED, XSAVE, XSAVEC, XSAVES, XSAVEOPT, CLFLUSHOPT, FSGSBASE, PTWRITE, RDPID y SGX del conjunto de instrucciones.
+
+#### tremont
+
+CPU Intel Tremont con soporte de extensiones de 64 bits, MOVBE, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, SAHF, FXSR, PCLMUL, PREFETCHW, RDRND, AES, SHA, RDSEED, XSAVE, XSAVEC, XSAVES, XSAVEOPT, CLFLUSHOPT, FSGSBASE, PTWRITE, RDPID, SGX, CLWB, GFNI-SSE, MOVDIRI, MOVDIR64B, CLDEMOTE y WAITPKG del conjunto de instrucciones.
+
+#### sierraforest
+
+CPU Intel Sierra Forest con soporte de extensiones de 64 bits, MOVBE, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, AES, PREFETCHW, PCLMUL, RDRND, XSAVE, XSAVEC, XSAVES, XSAVEOPT, FSGSBASE, PTWRITE, RDPID, SGX, GFNI-SSE, CLWB, MOVDIRI, MOVDIR64B, CLDEMOTE, WAITPKG, ADCX, AVX, AVX2, BMI, BMI2, F16C, FMA, LZCNT, PCONFIG, PKU, VAES, VPCLMULQDQ, SERIALIZE, HRESET, KL, WIDEKL, AVX-VNNI, AVXIFMA, AVXVNNIINT8, AVXNECONVERT, CMPCCXADD, ENQCMD y UINTR del conjunto de instrucciones.
+
+#### grandridge
+
+CPU Intel Grand Ridge con soporte de extensiones de 64 bits, MOVBE, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, AES, PREFETCHW, PCLMUL, RDRND, XSAVE, XSAVEC, XSAVES, XSAVEOPT, FSGSBASE, PTWRITE, RDPID, SGX, GFNI-SSE, CLWB, MOVDIRI, MOVDIR64B, CLDEMOTE, WAITPKG, ADCX, AVX, AVX2, BMI, BMI2, F16C, FMA, LZCNT, PCONFIG, PKU, VAES, VPCLMULQDQ, SERIALIZE, HRESET, KL, WIDEKL, AVX-VNNI, AVXIFMA, AVXVNNIINT8, AVXNECONVERT, CMPCCXADD, ENQCMD y UINTR del conjunto de instrucciones.
+
+#### clearwaterforest
+
+CPU Intel Clearwater Forest con soporte de extensiones de 64 bits, MOVBE, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, CX16, AES, PREFETCHW, PCLMUL, RDRND, XSAVE, XSAVEC, XSAVES, XSAVEOPT, FSGSBASE, PTWRITE, RDPID, SGX, GFNI-SSE, CLWB, MOVDIRI, MOVDIR64B, CLDEMOTE, WAITPKG, ADCX, AVX, AVX2, BMI, BMI2, F16C, FMA, LZCNT, PCONFIG, PKU, VAES, VPCLMULQDQ, SERIALIZE, HRESET, AVX-VNNI, ENQCMD, UINTR, AVXIFMA, AVXVNNIINT8, AVXNECONVERT, CMPCCXADD, AVXVNNIINT16, SHA512, SM3, SM4, USER_MSR y PREFETCHI del conjunto de instrucciones.
+
+#### k6
+
+CPU AMD K6 con soporte de MMX del conjunto de instrucciones.
+
+#### k6-2
+
+#### k6-3
+
+Versiones mejoradas de la CPU AMD K6 con soporte de los conjuntos de instrucciones MMX y 3DNow!.
+
+#### athlon
+
+#### athlon-tbird
+
+CPU AMD Athlon con soporte de las instrucciones MMX, 3dNOW!, 3DNow! mejorado y de precarga SSE.
+
+#### athlon-4
+
+#### athlon-xp
+
+#### athlon-mp
+
+CPU AMD Athlon mejorada con soporte de MMX, 3DNow!, 3DNow! mejorado y del conjunto completo de instrucciones SSE.
+
+#### k8
+
+#### opteron
+
+#### athlon64
+
+#### athlon-fx
+
+Procesadores basados en el núcleo AMD K8 con soporte del conjunto de instrucciones x86-64, incluidos los procesadores AMD Opteron, Athlon 64 y Athlon 64 FX. (Esto comprende MMX, SSE, SSE2, 3DNow!, 3DNow! mejorado y extensiones del conjunto de instrucciones de 64 bits).
+
+#### k8-sse3
+
+#### opteron-sse3
+
+#### athlon64-sse3
+
+Versiones mejoradas de los núcleos AMD K8 con soporte del conjunto de instrucciones SSE3.
+
+#### amdfam10
+
+#### barcelona
+
+CPU basadas en núcleos AMD de la familia 10h con soporte del conjunto de instrucciones x86-64. (Esto comprende CX16, MMX, SSE, SSE2, SSE3, SSE4A, 3DNow!, enhanced 3DNow!, ABM y extensiones del conjunto de instrucciones de 64 bits).
+
+#### bdver1
+
+CPU basadas en núcleos AMD de la familia 15h con soporte del conjunto de instrucciones x86-64. (Esto comprende FMA4, AVX, XOP, LWP, AES, PCLMUL, CX16, MMX, SSE, SSE2, SSE3, SSE4A, SSSE3, SSE4.1, SSE4.2, ABM y extensiones del conjunto de instrucciones de 64 bits).
+
+#### bdver2
+
+CPU basadas en núcleos AMD de la familia 15h con soporte del conjunto de instrucciones x86-64. (Esto comprende BMI, TBM, F16C, FMA, FMA4, AVX, XOP, LWP, AES, PCLMUL, CX16, MMX, SSE, SSE2, SSE3, SSE4A, SSSE3, SSE4.1, SSE4.2, ABM y extensiones del conjunto de instrucciones de 64 bits).
+
+#### bdver3
+
+CPU basadas en núcleos AMD de la familia 15h con soporte del conjunto de instrucciones x86-64. (Esto comprende BMI, TBM, F16C, FMA, FMA4, FSGSBASE, AVX, XOP, LWP, AES, PCLMUL, CX16, MMX, SSE, SSE2, SSE3, SSE4A, SSSE3, SSE4.1, SSE4.2, ABM y extensiones del conjunto de instrucciones de 64 bits).
+
+#### bdver4
+
+CPU basadas en núcleos AMD de la familia 15h con soporte del conjunto de instrucciones x86-64. (Esto comprende BMI, BMI2, TBM, F16C, FMA, FMA4, FSGSBASE, AVX, AVX2, XOP, LWP, AES, PCLMUL, CX16, MOVBE, MMX, SSE, SSE2, SSE3, SSE4A, SSSE3, SSE4.1, SSE4.2, ABM y extensiones del conjunto de instrucciones de 64 bits).
+
+#### znver1
+
+CPU basadas en núcleos AMD de la familia 17h con soporte del conjunto de instrucciones x86-64. (Esto comprende BMI, BMI2, F16C, FMA, FSGSBASE, AVX, AVX2, ADCX, RDSEED, MWAITX, SHA, CLZERO, AES, PCLMUL, CX16, MOVBE, MMX, SSE, SSE2, SSE3, SSE4A, SSSE3, SSE4.1, SSE4.2, ABM, XSAVEC, XSAVES, CLFLUSHOPT, POPCNT, y extensiones del conjunto de instrucciones de 64 bits).
+
+#### znver2
+
+CPU basadas en núcleos AMD de la familia 17h con soporte del conjunto de instrucciones x86-64. (Esto comprende BMI, BMI2, CLWB, F16C, FMA, FSGSBASE, AVX, AVX2, ADCX, RDSEED, MWAITX, SHA, CLZERO, AES, PCLMUL, CX16, MOVBE, MMX, SSE, SSE2, SSE3, SSE4A, SSSE3, SSE4.1, SSE4.2, ABM, XSAVEC, XSAVES, CLFLUSHOPT, POPCNT, RDPID, WBNOINVD, y extensiones del conjunto de instrucciones de 64 bits).
+
+#### znver3
+
+CPU basadas en núcleos AMD de la familia 19h con soporte del conjunto de instrucciones x86-64. (Esto comprende BMI, BMI2, CLWB, F16C, FMA, FSGSBASE, AVX, AVX2, ADCX, RDSEED, MWAITX, SHA, CLZERO, AES, PCLMUL, CX16, MOVBE, MMX, SSE, SSE2, SSE3, SSE4A, SSSE3, SSE4.1, SSE4.2, ABM, XSAVEC, XSAVES, CLFLUSHOPT, POPCNT, RDPID, WBNOINVD, PKU, VPCLMULQDQ, VAES, y extensiones del conjunto de instrucciones de 64 bits).
+
+<!-- Bloque 0156, invoke.texi 35262–35511 -->
+
+#### znver4
+
+CPU basadas en núcleos AMD de la familia 19h con soporte del conjunto de instrucciones x86-64. (Esto comprende BMI, BMI2, CLWB, F16C, FMA, FSGSBASE, AVX, AVX2, ADCX, RDSEED, MWAITX, SHA, CLZERO, AES, PCLMUL, CX16, MOVBE, MMX, SSE, SSE2, SSE3, SSE4A, SSSE3, SSE4.1, SSE4.2, ABM, XSAVEC, XSAVES, CLFLUSHOPT, POPCNT, RDPID, WBNOINVD, PKU, VPCLMULQDQ, VAES, AVX512F, AVX512DQ, AVX512IFMA, AVX512CD, AVX512BW, AVX512VL, AVX512BF16, AVX512VBMI, AVX512VBMI2, AVX512VNNI, AVX512BITALG, AVX512VPOPCNTDQ, GFNI y extensiones del conjunto de instrucciones de 64 bits).
+
+#### znver5
+
+CPU basadas en núcleos AMD de la familia 1ah con soporte del conjunto de instrucciones x86-64. (Esto comprende BMI, BMI2, CLWB, F16C, FMA, FSGSBASE, AVX, AVX2, ADCX, RDSEED, MWAITX, SHA, CLZERO, AES, PCLMUL, CX16, MOVBE, MMX, SSE, SSE2, SSE3, SSE4A, SSSE3, SSE4.1, SSE4.2, ABM, XSAVEC, XSAVES, CLFLUSHOPT, POPCNT, RDPID, WBNOINVD, PKU, VPCLMULQDQ, VAES, AVX512F, AVX512DQ, AVX512IFMA, AVX512CD, AVX512BW, AVX512VL, AVX512BF16, AVX512VBMI, AVX512VBMI2, AVX512VNNI, AVX512BITALG, AVX512VPOPCNTDQ, GFNI, AVXVNNI, MOVDIRI, MOVDIR64B, AVX512VP2INTERSECT, PREFETCHI y extensiones del conjunto de instrucciones de 64 bits).
+
+#### znver6
+
+CPU basadas en núcleos AMD de la familia 1ah con soporte del conjunto de instrucciones x86-64. (Esto comprende BMI, BMI2, CLWB, F16C, FMA, FSGSBASE, AVX, AVX2, ADCX, RDSEED, MWAITX, SHA, CLZERO, AES, PCLMUL, CX16, MOVBE, MMX, SSE, SSE2, SSE3, SSE4A, SSSE3, SSE4.1, SSE4.2, ABM, XSAVEC, XSAVES, CLFLUSHOPT, POPCNT, RDPID, WBNOINVD, PKU, VPCLMULQDQ, VAES, AVX512F, AVX512DQ, AVX512IFMA, AVX512CD, AVX512BW, AVX512VL, AVX512BF16, AVX512VBMI, AVX512VBMI2, AVX512VNNI, AVX512BITALG, AVX512VPOPCNTDQ, GFNI, AVXVNNI, MOVDIRI, MOVDIR64B, AVX512VP2INTERSECT, PREFETCHI, AVXVNNIINT8, AVXIFMA, AVX512FP16, AVXNECONVERT, AVX512BMM y extensiones del conjunto de instrucciones de 64 bits).
+
+#### btver1
+
+CPU basadas en núcleos AMD de la familia 14h con soporte del conjunto de instrucciones x86-64. (Esto comprende MMX, SSE, SSE2, SSE3, SSSE3, SSE4A, CX16, ABM y extensiones del conjunto de instrucciones de 64 bits).
+
+#### btver2
+
+CPU basadas en núcleos AMD de la familia 16h con soporte del conjunto de instrucciones x86-64. Esto incluye MOVBE, F16C, BMI, AVX, PCLMUL, AES, SSE4.2, SSE4.1, CX16, ABM, SSE4A, SSSE3, SSE3, SSE2, SSE, MMX y extensiones del conjunto de instrucciones de 64 bits.
+
+#### winchip-c6
+
+CPU IDT WinChip C6, tratada del mismo modo que i486 con soporte adicional del conjunto de instrucciones MMX.
+
+#### winchip2
+
+CPU IDT WinChip 2, tratada del mismo modo que i486 con soporte adicional de los conjuntos de instrucciones MMX y 3DNow!.
+
+#### c3
+
+CPU VIA C3 con soporte de MMX y 3DNow! del conjunto de instrucciones. (No se ha implementado planificación para este chip.)
+
+#### c3-2
+
+CPU VIA C3-2 (Nehemiah/C5XL) con soporte de MMX y SSE del conjunto de instrucciones. (No se ha implementado planificación para este chip.)
+
+#### c7
+
+CPU VIA C7 (Esther) con soporte de MMX, SSE, SSE2 y SSE3 del conjunto de instrucciones. (No se ha implementado planificación para este chip.)
+
+#### samuel-2
+
+CPU VIA Eden Samuel 2 con soporte de MMX y 3DNow! del conjunto de instrucciones. (No se ha implementado planificación para este chip.)
+
+#### nehemiah
+
+CPU VIA Eden Nehemiah con soporte de MMX y SSE del conjunto de instrucciones. (No se ha implementado planificación para este chip.)
+
+#### esther
+
+CPU VIA Eden Esther con soporte de MMX, SSE, SSE2 y SSE3 del conjunto de instrucciones. (No se ha implementado planificación para este chip.)
+
+#### eden-x2
+
+CPU VIA Eden X2 con soporte de x86-64, MMX, SSE, SSE2 y SSE3 del conjunto de instrucciones. (No se ha implementado planificación para este chip.)
+
+#### eden-x4
+
+CPU VIA Eden X4 con soporte de x86-64, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX y AVX2 del conjunto de instrucciones. (No se ha implementado planificación para este chip.)
+
+#### nano
+
+CPU genérica VIA Nano con soporte de x86-64, MMX, SSE, SSE2, SSE3 y SSSE3 del conjunto de instrucciones. (No se ha implementado planificación para este chip.)
+
+#### nano-1000
+
+CPU VIA Nano 1xxx con soporte de x86-64, MMX, SSE, SSE2, SSE3 y SSSE3 del conjunto de instrucciones. (No se ha implementado planificación para este chip.)
+
+#### nano-2000
+
+CPU VIA Nano 2xxx con soporte de x86-64, MMX, SSE, SSE2, SSE3 y SSSE3 del conjunto de instrucciones. (No se ha implementado planificación para este chip.)
+
+#### nano-3000
+
+CPU VIA Nano 3xxx con soporte de x86-64, MMX, SSE, SSE2, SSE3, SSSE3 y SSE4.1 del conjunto de instrucciones. (No se ha implementado planificación para este chip.)
+
+#### nano-x2
+
+CPU VIA Nano Dual Core con soporte de x86-64, MMX, SSE, SSE2, SSE3, SSSE3 y SSE4.1 del conjunto de instrucciones. (No se ha implementado planificación para este chip.)
+
+#### nano-x4
+
+CPU VIA Nano Quad Core con soporte de x86-64, MMX, SSE, SSE2, SSE3, SSSE3 y SSE4.1 del conjunto de instrucciones. (No se ha implementado planificación para este chip.)
+
+#### lujiazui
+
+CPU ZHAOXIN lujiazui con soporte de x86-64, MOVBE, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, POPCNT, AES, PCLMUL, RDRND, XSAVE, XSAVEOPT, FSGSBASE, CX16, ABM, BMI, BMI2, FXSR, RDSEED del conjunto de instrucciones. Aunque las CPU sí admiten AVX y F16C, `-march=lujiazui` no los habilita por motivos de rendimiento.
+
+#### yongfeng
+
+CPU ZHAOXIN yongfeng con soporte de x86-64, MOVBE, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, POPCNT, AES, PCLMUL, RDRND, XSAVE, XSAVEOPT, FSGSBASE, CX16, ABM, BMI, BMI2, F16C, FXSR, RDSEED, AVX2, FMA, SHA, LZCNT del conjunto de instrucciones.
+
+#### shijidadao
+
+CPU ZHAOXIN shijidadao con soporte de x86-64, MOVBE, MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, POPCNT, AES, PCLMUL, RDRND, XSAVE, XSAVEOPT, FSGSBASE, CX16, ABM, BMI, BMI2, F16C, FXSR, RDSEED, AVX2, FMA, SHA, LZCNT del conjunto de instrucciones.
+
+#### geode
+
+Procesador empotrado AMD Geode con soporte de los conjuntos de instrucciones MMX y 3DNow!.
+
+<!-- @end table -->
+<!-- @opindex mtune -->
+
+### -mtune=cpu-type
+
+Ajusta a *cpu-type* todo lo aplicable del código generado, excepto la ABI y el conjunto de instrucciones disponibles. Aunque seleccionar un *cpu-type* específico planifica las instrucciones adecuadamente para ese chip particular, el compilador no genera código que no pueda ejecutarse en el tipo de máquina predeterminado, salvo que utilice `-march=cpu-type`. Por ejemplo, si GCC está configurado para i686-pc-linux-gnu, `-mtune=pentium4` genera código ajustado para Pentium 4 pero que sigue ejecutándose en máquinas i686.
+
+Las elecciones para *cpu-type* son las mismas que para `-march`. Además, `-mtune` admite dos elecciones adicionales:
+
+<!-- @table @samp -->
+
+#### generic
+
+Produce código optimizado para los procesadores IA32/AMD64/EM64T más comunes. Si conoce la CPU en la que se ejecutará su código, debe utilizar la opción `-mtune` o `-march` correspondiente en lugar de `-mtune=generic`. Pero, si no sabe exactamente qué CPU tendrán los usuarios de su aplicación, debe utilizar esta opción.
+
+A medida que se introducen nuevos procesadores en el mercado, cambia el comportamiento de esta opción. Por tanto, si actualiza a una versión más reciente de GCC, la generación de código controlada por esta opción cambiará para reflejar los procesadores más comunes en el momento de publicación de esa versión.
+
+No existe la opción `-march=generic` porque `-march` indica el conjunto de instrucciones que puede utilizar el compilador y no existe un conjunto de instrucciones genérico aplicable a todos los procesadores. En cambio, `-mtune` indica el procesador (o, en este caso, conjunto de procesadores) para el que se optimiza el código.
+
+#### intel
+
+Produce código optimizado para los procesadores Intel más actuales, que son Haswell y Silvermont para esta versión de GCC. Si conoce la CPU en la que se ejecutará su código, debe utilizar la opción `-mtune` o `-march` correspondiente en lugar de `-mtune=intel`. Pero, si desea que su aplicación funcione mejor tanto en Diamond Rapids como en Clearwater Forest, debe utilizar esta opción.
+
+A medida que se introducen nuevos procesadores Intel en el mercado, cambia el comportamiento de esta opción. Por tanto, si actualiza a una versión más reciente de GCC, la generación de código controlada por esta opción cambiará para reflejar los procesadores Intel más actuales en el momento de publicación de esa versión.
+
+No existe la opción `-march=intel` porque `-march` indica el conjunto de instrucciones que puede utilizar el compilador y no existe un conjunto de instrucciones común aplicable a todos los procesadores. En cambio, `-mtune` indica el procesador (o, en este caso, conjunto de procesadores) para el que se optimiza el código.
+
+<!-- @end table -->
+<!-- @end table -->
+
+Las siguientes opciones permiten un control más detallado de las extensiones del conjunto de instrucciones que utiliza GCC como objetivo. Cada una tiene una opción `-mno-` correspondiente para deshabilitar el uso de estas instrucciones.
+
+Estas extensiones también están disponibles como funciones incorporadas: véase «Funciones incorporadas x86» para detalles de las funciones habilitadas y deshabilitadas por estas opciones.
+
+Estas opciones habilitan a GCC para utilizar estas instrucciones extendidas en el código generado. Las aplicaciones que realizan detección de CPU en tiempo de ejecución deben compilar archivos separados para cada arquitectura admitida, utilizando las opciones apropiadas. En particular, el archivo que contiene el código de detección de CPU debe compilarse sin estas opciones.
+
+Para controlar si se generan automáticamente instrucciones 387 o SSE/AVX para aritmética de coma flotante, véase `-mfpmath=`, más adelante.
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex mmmx -->
+<!-- @opindex mno-mmx -->
+### -mmmx
+Admite funciones incorporadas de MMX.
+
+<!-- @opindex msse -->
+<!-- @opindex mno-sse -->
+### -msse
+Admite funciones incorporadas y generación de código de MMX y SSE.
+
+<!-- @opindex msse2 -->
+<!-- @opindex mno-sse2 -->
+### -msse2
+Admite funciones incorporadas y generación de código de MMX, SSE y SSE2.
+
+<!-- @opindex msse3 -->
+<!-- @opindex mno-sse3 -->
+### -msse3
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2 y SSE3.
+
+<!-- @opindex mssse3 -->
+<!-- @opindex mno-ssse3 -->
+### -mssse3
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3 y SSSE3.
+
+<!-- @opindex msse4.1 -->
+<!-- @opindex mno-sse4.1 -->
+### -msse4.1
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3 y SSE4.1.
+
+<!-- @opindex msse4.2 -->
+<!-- @opindex mno-sse4.2 -->
+### -msse4.2
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1 y SSE4.2.
+
+<!-- @opindex msse4 -->
+<!-- @opindex mno-sse4 -->
+
+
 ---
 
 **Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los adjuntos 0095–0102 coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM queda completo en 0106; AVR en 0111; Blackfin, C6X, CRIS, C-SKY, Cygwin/MinGW, Darwin, DEC Alpha, eBPF, FR30, FRV, FT32, GNU/Linux y H8/300 quedan completos según esta secuencia; HPPA, IA-64, LM32, LoongArch, LynxOS, M32C, M32R/D, M680x0, MCore y MicroBlaze quedan completos según la secuencia; MIPS continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; queda abierta la tabla de opciones MIPS al final. Los ocho adjuntos 0103–0110 coinciden por SHA de blob con la rama de exportación. Se incorpora avr-mmcu.texi (copyright © 2012–2026 FSF, generado automáticamente) en el punto @include; los 17 grupos y nombres de dispositivos se conservan. Se conserva la discrepancia del original entre CVE-2021-365465 en el texto y 2021-35465 en la opción, así como -fstack-protector-guard=tls y -mno-apcs-leaf-frame, pendientes de cotejo. Los ejemplos se conservan con escapes Texinfo decodificados. Los ocho adjuntos 0111–0118 coinciden por SHA de blob con la rama de exportación, comprobados sobre los archivos recibidos. Se mantienen los nombres de opciones, variantes y valores, incluyendo las grafías -mno-divdu/-mdivdu en C-SKY y la descripción repetida de instrucciones de coprocesador para -mcache; se conserva la referencia bfin-elf en FRV. No se corrigen las posibles erratas sin cotejo. Los ocho adjuntos 0119–0126 coinciden por SHA de blob con la rama de exportación, comprobados con git hash-object. Se conservan las 23 filas ColdFire, los ejemplos de reubicación y las posibles erratas originales (incluidas las grafías 68832, mno-id-shared-libary, libsim.a) y la descripción de -m68020-60). El índice mpcrel del original no tiene @item; se proporciona un encabezado editorial para facilitar la navegación. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
@@ -14420,6 +14935,8 @@ Deshabilita el enlace diferido de llamadas a funciones. Es el valor predetermina
 
 **Entrega 0153:** V850, VAX, Visium, VMS y VxWorks completos según la secuencia; se conserva la aparente contradicción de `-Xbind-lazy` y `-Wl,-z,now` en la fuente; pendiente de cotejo HTML. Adjunto cotejado por SHA de blob.
 
-**Punto de continuación:** bloque `0154-03-20-invoke.texi`, líneas 34816–35052, inicio de x86.
+**Entrega 0154–0156:** x86 parcial. Catálogo de CPU traducido mediante patrones, conservando nombres, alias, listas de instrucciones y orden. Se conserva el texto de `-mtune=intel` sobre Haswell/Silvermont y Diamond Rapids/Clearwater Forest, como en la fuente; pendiente de cotejo HTML. Adjuntos cotejados por SHA de blob. Revisión humana pendiente.
+
+**Punto de continuación:** bloque `0157-03-20-invoke.texi`, líneas 35512–35924, entrada `-msse4` (x86).
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md)
