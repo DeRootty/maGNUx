@@ -145,7 +145,10 @@
 | 0137 | riscv-mcpu.texi, 1–97, blob f7b03a8f40fb14652322fd4d2df5e6b38f74bd75 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 | 0138 | invoke.texi, 31187–31190, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 | 0139 | riscv-mtune.texi, 1–67, blob 6865bd6fbf708f36e4cfe41c20876fbca2991922 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0140 | invoke.texi, 31191–31444, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0141 | invoke.texi, 31445–31701, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0142 | invoke.texi, 31702–31965, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 
-**Próximo:** [0140-03-20-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0140-03-20-invoke.texi), líneas 31191–31444, continuación de `-mtune` (RISC-V). Adjuntos 0135–0139 cotejados con la exportación mediante git hash-object; tabla de extensiones completa, RISC-V parcial.
+**Próximo:** [0143-03-20-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0143-03-20-invoke.texi), líneas 31966–32239, entrada `-mpe` (IBM RS/6000 y PowerPC). Adjuntos 0135–0142 cotejados con la exportación mediante git hash-object y publicados; RISC-V y RL78 completos según la cola; IBM RS/6000 y PowerPC parcial.
 
-No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La entrega 0135–0139 se basa en los fragmentos aportados por el usuario y cotejados con la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
+No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La entrega 0135–0142 se basa en los fragmentos aportados por el usuario y cotejados con la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.

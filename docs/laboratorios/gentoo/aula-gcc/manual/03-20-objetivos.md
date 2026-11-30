@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0095–0139; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [invoke.texi, líneas 21145–31190](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L31190), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`; [riscv-ext.texi, líneas 1–753](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-ext.texi#L1-L753), blob `36b4dff31ff4d58e45aa3a1a9730d3fd5a75ba7e`; [riscv-mcpu.texi, líneas 1–97](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mcpu.texi#L1-L97), blob `f7b03a8f40fb14652322fd4d2df5e6b38f74bd75`; [riscv-mtune.texi, líneas 1–67](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mtune.texi#L1-L67), blob `6865bd6fbf708f36e4cfe41c20876fbca2991922`. GCC 16.1.0.
+**Estado:** traducción parcial, bloques 0095–0142; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [invoke.texi, líneas 21145–31965](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L31965), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`; [riscv-ext.texi, líneas 1–753](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-ext.texi#L1-L753), blob `36b4dff31ff4d58e45aa3a1a9730d3fd5a75ba7e`; [riscv-mcpu.texi, líneas 1–97](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mcpu.texi#L1-L97), blob `f7b03a8f40fb14652322fd4d2df5e6b38f74bd75`; [riscv-mtune.texi, líneas 1–67](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mtune.texi#L1-L67), blob `6865bd6fbf708f36e4cfe41c20876fbca2991922`. GCC 16.1.0.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0095, invoke.texi 21145–21414 -->
@@ -11408,6 +11408,720 @@ Optimiza la salida para el procesador indicado, especificado mediante la microar
 Y todas las opciones válidas para `-mcpu=`.
 
 
+
+<!-- Bloque 0140, invoke.texi 31191–31444 -->
+
+Cuando no se especifica `-mtune=`, GCC utiliza la configuración de `-mcpu`. El valor predeterminado es `generic` si no se especifica ninguna de las dos.
+
+La elección `size` no está destinada a los usuarios finales. Se utiliza cuando se especifica `-Os`. Sustituye la información de costes de instrucciones proporcionada por `-mtune=`, pero no la información de la canalización. Esto ayuda a reducir el tamaño del código manteniendo un buen rendimiento.
+
+<!-- @opindex mpreferred-stack-boundary -->
+
+### -mpreferred-stack-boundary=num
+
+Intenta mantener el límite de la pila alineado a un límite de 2 elevado a *num* bytes. Si no se especifica `-mpreferred-stack-boundary`, el valor predeterminado es 4 (16 bytes o 128 bits).
+
+**Advertencia:** si utiliza esta opción, debe construir todos los módulos con el mismo valor, incluidas todas las bibliotecas. Esto incluye las bibliotecas del sistema y los módulos de inicio.
+
+<!-- @opindex msmall-data-limit -->
+
+### -msmall-data-limit=n
+
+Coloca los datos globales y estáticos menores de *n* bytes en una sección especial (en algunos objetivos).
+
+<!-- @opindex msave-restore -->
+
+<!-- @opindex mno-save-restore -->
+
+### -msave-restore
+### -mno-save-restore
+
+Utiliza (o no) código de prólogo y epílogo más pequeño, pero más lento, que emplea llamadas a funciones de biblioteca. El valor predeterminado es utilizar prólogos y epílogos rápidos en línea.
+
+<!-- @opindex mmovcc -->
+
+<!-- @opindex mno-movcc -->
+
+### -mmovcc
+### -mno-movcc
+
+Genera (o no) secuencias de código de movimiento condicional sin bifurcaciones, incluso para objetivos que no disponen de instrucciones específicas para operaciones condicionales. Si está habilitada, se producen secuencias de operaciones de ALU utilizando instrucciones de la ISA entera base cuando resulta rentable.
+
+<!-- @opindex minline-atomics -->
+
+<!-- @opindex mno-inline-atomics -->
+
+### -minline-atomics
+### -mno-inline-atomics
+
+Utiliza (o no) código de emulación de operaciones atómicas sobre unidades inferiores a una palabra, más pequeño pero más lento, que emplea llamadas a funciones de libatomic. El valor predeterminado es utilizar operaciones atómicas rápidas en línea sobre unidades inferiores a una palabra que no requieren libatomic.
+
+<!-- @opindex minline-strlen -->
+
+<!-- @opindex mno-inline-strlen -->
+
+### -minline-strlen
+### -mno-inline-strlen
+
+Intenta (o no) expandir en línea las llamadas a `strlen` cuando sea posible. La expansión en línea solo puede realizarse si la cadena está correctamente alineada y se dispone de instrucciones para el procesamiento acelerado. El valor predeterminado es expandir en línea las llamadas a `strlen`.
+
+<!-- @opindex minline-strcmp -->
+
+<!-- @opindex mno-inline-strcmp -->
+
+### -minline-strcmp
+### -mno-inline-strcmp
+
+Intenta (o no) expandir en línea las llamadas a `strcmp` cuando sea posible. La expansión en línea solo puede realizarse si las cadenas están correctamente alineadas y se dispone de instrucciones para el procesamiento acelerado. El valor predeterminado es expandir en línea las llamadas a `strcmp`.
+
+<!-- @opindex minline-strncmp -->
+
+<!-- @opindex mno-inline-strncmp -->
+
+### -minline-strncmp
+### -mno-inline-strncmp
+
+Intenta (o no) expandir en línea las llamadas a `strncmp` cuando sea posible. La expansión en línea solo puede realizarse si las cadenas están correctamente alineadas y se dispone de instrucciones para el procesamiento acelerado. El valor predeterminado es expandir en línea las llamadas a `strncmp`.
+
+<!-- @opindex mstringop-strategy -->
+
+### -mstringop-strategy=strategy
+
+Especifica una estrategia concreta para expandir en línea las operaciones de cadenas y memoria. *strategy* puede ser `auto`, `libcall`, `scalar` o `vector`.
+
+<!-- @opindex mshorten-memrefs -->
+
+<!-- @opindex mno-shorten-memrefs -->
+
+### -mshorten-memrefs
+### -mno-shorten-memrefs
+
+Intenta (o no) aprovechar más las instrucciones comprimidas de carga/almacenamiento sustituyendo una carga/almacenamiento de «registro base + desplazamiento grande» por una nueva carga/almacenamiento de «nueva base + desplazamiento pequeño». Si la nueva base se almacena en un registro que admite la codificación comprimida, la nueva carga/almacenamiento puede comprimirse. Actualmente se dirige únicamente a las cargas y almacenamientos de enteros de 32 bits.
+
+<!-- @opindex mstrict-align -->
+
+<!-- @opindex mno-strict-align -->
+
+### -mstrict-align
+### -mno-strict-align
+
+No genera (o genera) accesos no alineados a memoria. El valor predeterminado se establece en función de si el procesador para el que se optimiza admite accesos no alineados rápidos.
+
+<!-- @opindex mscalar-strict-align -->
+
+<!-- @opindex mno-scalar-strict-align -->
+
+### -mscalar-strict-align
+### -mno-scalar-strict-align
+
+No genera (o genera) accesos no alineados a memoria. El valor predeterminado se establece en función de si el procesador para el que se optimiza admite accesos no alineados rápidos. Es un alias de `-mstrict-align`.
+
+<!-- @opindex mvector-strict-align -->
+
+<!-- @opindex mno-vector-strict-align -->
+
+### -mvector-strict-align
+### -mno-vector-strict-align
+
+No genera (o genera) accesos vectoriales no alineados a memoria. El valor predeterminado está desactivado, salvo que el procesador para el que se optimiza admita explícitamente accesos vectoriales a memoria con elementos no alineados.
+
+<!-- @opindex mmax-vectorization -->
+
+<!-- @opindex mno-max-vectorization -->
+
+### -mmax-vectorization
+### -mno-max-vectorization
+
+Habilita o deshabilita una modificación del modelo de costes del vectorizador que hace que la vectorización siempre parezca rentable. A diferencia de `-fno-vect-cost-model` o `-fvect-cost-model=unlimited`, esta opción no desactiva la comparación de costes entre distintos modos vectoriales.
+
+<!-- @opindex mcmodel= -->
+
+<!-- @opindex mcmodel=medlow -->
+
+### -mcmodel=medlow
+
+Genera código para el modelo de código medio-bajo. El programa y sus símbolos definidos estáticamente deben encontrarse dentro de un único intervalo de direcciones de 2 GiB y deben situarse entre las direcciones absolutas −2 GiB y +2 GiB. Los programas pueden enlazarse estática o dinámicamente. Es el modelo de código predeterminado, salvo que GCC se haya configurado con `--with-cmodel=` especificando otro modelo predeterminado.
+
+<!-- @opindex mcmodel=medany -->
+
+### -mcmodel=medany
+
+Genera código para el modelo de código medio-cualquiera. El programa y sus símbolos definidos estáticamente deben encontrarse dentro de cualquier intervalo único de direcciones de 2 GiB. Los programas pueden enlazarse estática o dinámicamente.
+
+El código generado por el modelo medio-cualquiera es independiente de la posición, pero no se garantiza que funcione correctamente al enlazarlo en ejecutables o bibliotecas independientes de la posición.
+
+<!-- @opindex mcmodel=large -->
+
+### -mcmodel=large
+
+Genera código para un modelo de código grande, sin restricciones sobre el tamaño o la ubicación de los símbolos.
+
+<!-- @opindex mexplicit-relocs -->
+
+<!-- @opindex mno-explicit-relocs -->
+
+### -mexplicit-relocs
+### -mno-explicit-relocs
+
+Utiliza (o no) operadores de reubicación del ensamblador al tratar direcciones simbólicas. La alternativa es utilizar macros del ensamblador, lo que puede limitar la optimización.
+
+<!-- @opindex mrelax -->
+
+<!-- @opindex mno-relax -->
+
+### -mrelax
+### -mno-relax
+
+Aprovecha las relajaciones del enlazador para reducir el número de instrucciones necesarias para materializar las direcciones de los símbolos. El valor predeterminado es aprovechar las relajaciones del enlazador.
+
+<!-- @opindex mriscv-attribute -->
+
+<!-- @opindex mno-riscv-attribute -->
+
+### -mriscv-attribute
+### -mno-riscv-attribute
+
+Emite (o no) el atributo RISC-V para registrar información adicional en los objetos ELF. Esta característica requiere al menos binutils 2.32.
+
+<!-- @opindex mcsr-check -->
+
+<!-- @opindex mno-csr-check -->
+
+### -mcsr-check
+### -mno-csr-check
+
+Habilita o deshabilita la comprobación de CSR.
+
+<!-- @opindex momit-leaf-frame-pointer -->
+
+<!-- @opindex mno-omit-leaf-frame-pointer -->
+
+### -momit-leaf-frame-pointer
+
+No mantiene el puntero al marco de pila en un registro para las funciones hoja. Esto evita las instrucciones para guardar, establecer y restaurar los punteros al marco y deja disponible un registro adicional en las funciones hoja.
+
+<!-- @opindex malign-data -->
+
+### -malign-data=type
+
+Controla cómo alinea GCC las variables y constantes de tipos matriz, estructura o unión. Los valores admitidos para *type* son `xlen`, que utiliza la anchura del registro x como valor de alineación, y `natural`, que utiliza la alineación natural. `xlen` es el valor predeterminado.
+
+<!-- @opindex mbig-endian -->
+
+### -mbig-endian
+
+Genera código big-endian. Es el valor predeterminado cuando GCC está configurado para un objetivo `riscv64be-*-*` o `riscv32be-*-*`. El soporte de RISC-V big-endian es experimental. La ABI aún no es estable y podría cambiar de forma incompatible en versiones futuras.
+
+<!-- @opindex mlittle-endian -->
+
+### -mlittle-endian
+
+Genera código little-endian. Es el valor predeterminado cuando GCC está configurado para un objetivo `riscv64-*-*` o `riscv32-*-*`, pero no para un objetivo `riscv64be-*-*` o `riscv32be-*-*`.
+
+<!-- @opindex mstack-protector-guard -->
+
+<!-- @opindex mstack-protector-guard-reg -->
+
+<!-- @opindex mstack-protector-guard-offset -->
+
+### -mstack-protector-guard=guard
+### -mstack-protector-guard-reg=reg
+### -mstack-protector-guard-offset=offset
+
+Genera código de protección de la pila utilizando un canario en *guard*. Las ubicaciones admitidas son `global` para un canario global o `tls` para un canario por hilo en el bloque TLS.
+
+Con esta última elección, las opciones `-mstack-protector-guard-reg=reg` y `-mstack-protector-guard-offset=offset` especifican además qué registro se utiliza como registro base para leer el canario y desde qué desplazamiento respecto de ese registro base. No hay un registro ni un desplazamiento predeterminados, ya que esto está destinado exclusivamente al uso dentro del kernel Linux.
+
+<!-- @opindex mtls-dialect=desc -->
+
+### -mtls-dialect=desc
+
+Utiliza descriptores TLS como mecanismo de almacenamiento local al hilo para los accesos dinámicos a variables TLS.
+
+<!-- @opindex mtls-dialect=trad -->
+
+### -mtls-dialect=trad
+
+Utiliza TLS tradicional como mecanismo de almacenamiento local al hilo para los accesos dinámicos a variables TLS. Es el valor predeterminado.
+
+<!-- @opindex mrvv-vector-bits -->
+
+### -mrvv-vector-bits=value
+
+Especifica cómo se interpreta el número de bits de un registro vectorial RVV, tomado de la opción `-march=`. El parámetro *value* se especifica como una palabra clave de cadena y puede ser `scalable` o `zvl`. El valor predeterminado es `scalable`, que indica a GCC que interprete el número como un mínimo, mientras que `zvl` indica a GCC que utilice exactamente el número de bits especificado.
+
+<!-- @opindex mrvv-max-lmul -->
+
+### -mrvv-max-lmul=value
+
+Esta opción permite controlar explícitamente el multiplicador máximo de longitud (LMUL) utilizado al generar código para las extensiones vectoriales RISC-V (RVV). El parámetro *value* se especifica como una palabra clave de cadena y puede ser `m1`, `m2`, `m4`, `m8` o `dynamic`. El valor predeterminado es `m1` por compatibilidad con el hardware existente que no admite las otras opciones.
+
+<!-- @opindex madjust-lmul-cost -->
+
+<!-- @opindex mno-adjust-lmul-cost -->
+
+<!-- Bloque 0141, invoke.texi 31445–31701 -->
+
+### -madjust-lmul-cost
+### -mno-adjust-lmul-cost
+
+Esta opción ajusta el modelo de costes utilizado para planificar las instrucciones vectoriales, de modo que multiplica la latencia de las instrucciones por el multiplicador de longitud RVV, LMUL. Está deshabilitada de forma predeterminada.
+
+<!-- @opindex mautovec-segment -->
+
+<!-- @opindex mno-autovec-segment -->
+
+### -mautovec-segment
+### -mno-autovec-segment
+
+Habilita o deshabilita la generación de instrucciones vectoriales de carga/almacenamiento de segmentos. Esta opción está habilitada de forma predeterminada.
+
+<!-- @end table -->
+
+<!-- @node RL78 Options -->
+
+## Opciones de RL78
+
+<!-- @table @gcctabopt -->
+
+<!-- @cindex RL78 Options -->
+
+<!-- @opindex msim -->
+
+<!-- @opindex mno-sim -->
+
+### -msim
+
+Enlaza bibliotecas adicionales del objetivo para admitir el funcionamiento dentro de un simulador.
+
+<!-- @opindex mmul -->
+
+### -mmul=none
+### -mmul=g10
+### -mmul=g13
+### -mmul=g14
+### -mmul=rl78
+
+Especifica el tipo de soporte de multiplicación y división por hardware que se utilizará. El más simple es `none`, que utiliza software tanto para la multiplicación como para la división. Es el valor predeterminado. El valor `g13` corresponde al periférico de multiplicación/división por hardware presente en los objetivos RL78/G13 (núcleo S2). El valor `g14` selecciona el uso de las instrucciones de multiplicación y división admitidas por los componentes RL78/G14 (núcleo S3). El valor `rl78` es un alias de `g14` y el valor `mg10` es un alias de `none`.
+
+Además, se define una macro del preprocesador de C en función de la configuración de esta opción. Los valores posibles son: `__RL78_MUL_NONE__`, `__RL78_MUL_G13__` o `__RL78_MUL_G14__`.
+
+<!-- @opindex mcpu -->
+
+### -mcpu=g10
+### -mcpu=g13
+### -mcpu=g14
+### -mcpu=rl78
+
+Especifica el núcleo RL78 objetivo. El valor predeterminado es el núcleo G14, también conocido como núcleo S3 o simplemente RL78. El núcleo G13 o S2 no dispone de instrucciones de multiplicación o división; en su lugar utiliza un periférico de hardware para estas operaciones. El núcleo G10 o S1 no dispone de bancos de registros, por lo que utiliza una convención de llamadas diferente.
+
+Si se establece esta opción, también selecciona el tipo de soporte de multiplicación por hardware que se utilizará, salvo que se sustituya mediante una opción `-mmul=none` explícita en la línea de órdenes. Así, especificar `-mcpu=g13` habilita el uso del periférico de multiplicación por hardware G13 y especificar `-mcpu=g10` deshabilita por completo el uso de multiplicaciones por hardware.
+
+Obsérvese que, aunque el núcleo RL78/G14 es el objetivo predeterminado, especificar `-mcpu=g14` o `-mcpu=rl78` en la línea de órdenes sí cambia el comportamiento de la cadena de herramientas, ya que también habilita el soporte de multiplicación por hardware G14. Si estas opciones no se especifican en la línea de órdenes, se utilizan rutinas de multiplicación por software, aunque el código tenga como objetivo el núcleo RL78. Esto se hace por compatibilidad hacia atrás con cadenas de herramientas anteriores que no disponían de soporte de multiplicación y división por hardware.
+
+Además, se define una macro del preprocesador de C en función de la configuración de esta opción. Los valores posibles son: `__RL78_G10__`, `__RL78_G13__` o `__RL78_G14__`.
+
+<!-- @opindex mg10 -->
+
+<!-- @opindex mg13 -->
+
+<!-- @opindex mg14 -->
+
+<!-- @opindex mrl78 -->
+
+### -mg10
+### -mg13
+### -mg14
+### -mrl78
+
+Son alias de la opción `-mcpu=` correspondiente. Se proporcionan por compatibilidad hacia atrás.
+
+<!-- @opindex mallregs -->
+
+<!-- @opindex mno-allregs -->
+
+### -mallregs
+
+Permite al compilador utilizar todos los registros disponibles. De forma predeterminada, los registros `r24..r31` están reservados para su uso en manejadores de interrupciones. Con esta opción habilitada, estos registros también pueden utilizarse en funciones ordinarias.
+
+<!-- @opindex mrelax -->
+
+<!-- @opindex mno-relax -->
+
+### -mrelax
+### -mno-relax
+
+Habilita o deshabilita la relajación del ensamblador y del enlazador. Está habilitada de forma predeterminada con `-Os`.
+
+<!-- @opindex mes0 -->
+
+<!-- @opindex mno-es0 -->
+
+### -mes0
+
+Supone que `ES` es cero durante toda la ejecución del programa y lo utiliza para direccionar datos de solo lectura.
+
+<!-- @opindex msave-mduc-in-interrupts -->
+
+<!-- @opindex mno-save-mduc-in-interrupts -->
+
+### -msave-mduc-in-interrupts
+### -mno-save-mduc-in-interrupts
+
+Especifica que las funciones manejadoras de interrupciones deben preservar los registros MDUC. Esto solo es necesario si el código normal pudiera utilizar los registros MDUC, por ejemplo, porque realiza operaciones de multiplicación y división. El valor predeterminado es ignorar los registros MDUC, ya que esto hace que los manejadores de interrupciones sean más rápidos. Es necesario pasar la opción de objetivo `-mg13` para que esto funcione, puesto que esta característica solo está disponible en el objetivo G13 (núcleo S2). Los registros MDUC solo se guardan si el manejador de interrupciones realiza una operación de multiplicación o división o si llama a otra función.
+
+<!-- @end table -->
+
+<!-- @node RS/6000 and PowerPC Options -->
+
+## Opciones de IBM RS/6000 y PowerPC
+
+Estas opciones `-m` están definidas para IBM RS/6000 y PowerPC:
+
+<!-- @table @gcctabopt -->
+
+<!-- @cindex RS/6000 and PowerPC Options -->
+
+<!-- @cindex IBM RS/6000 and PowerPC Options -->
+
+<!-- @opindex mcpu -->
+
+### -mcpu=cpu_type
+
+Establece el tipo de arquitectura, el uso de registros y los parámetros de planificación de instrucciones para el tipo de máquina *cpu_type*. Los valores admitidos para *cpu_type* son: `401`, `403`, `405`, `405fp`, `440`, `440fp`, `464`, `464fp`, `476`, `476fp`, `505`, `601`, `602`, `603`, `603e`, `604`, `604e`, `620`, `630`, `740`, `7400`, `7450`, `750`, `801`, `821`, `823`, `860`, `970`, `8540`, `a2`, `e300c2`, `e300c3`, `e500mc`, `e500mc64`, `e5500`, `e6500`, `ec603e`, `G3`, `G4`, `G5`, `titan`, `power3`, `power4`, `power5`, `power5+`, `power6`, `power6x`, `power7`, `power8`, `power9`, `power10`, `power11`, `powerpc`, `powerpc64`, `powerpc64le`, `rs64` y `native`.
+
+`-mcpu=powerpc`, `-mcpu=powerpc64` y `-mcpu=powerpc64le` especifican tipos de máquina de arquitectura PowerPC pura de 32 bits (cualquiera de los órdenes de bytes), PowerPC de 64 bits big-endian y PowerPC de 64 bits little-endian, respectivamente, suponiendo un modelo de procesador genérico apropiado a efectos de planificación.
+
+Especificar `native` como tipo de CPU detecta y selecciona la opción de arquitectura correspondiente al procesador anfitrión del sistema que realiza la compilación. `-mcpu=native` no tiene efecto si GCC no reconoce el procesador.
+
+Las demás opciones especifican un procesador concreto. El código generado con esas opciones funciona mejor en dicho procesador y puede no funcionar en absoluto en otros.
+
+Las opciones `-mcpu` habilitan o deshabilitan automáticamente las siguientes opciones:
+
+```text
+-maltivec  -mfprnd  -mhard-float  -mmfcrf  -mmultiple
+-mpopcntb  -mpopcntd  -mpowerpc64
+-mpowerpc-gpopt  -mpowerpc-gfxopt
+-mmulhw  -mdlmzb  -mmfpgpr  -mvsx
+-mcrypto  -mhtm  -mpower8-fusion
+-mquad-memory  -mquad-memory-atomic  -mfloat128
+-mfloat128-hardware  -mprefixed  -mpcrel  -mmma
+-mrop-protect
+```
+
+Las opciones concretas establecidas para una CPU determinada varían entre versiones del compilador, en función de qué configuración parezca producir código óptimo para esa CPU; no reflejan necesariamente las capacidades reales del hardware. Si desea establecer una opción individual en un valor concreto, puede especificarla después de la opción `-mcpu`, como en `-mcpu=970 -mno-altivec`.
+
+En AIX, las opciones `-maltivec` y `-mpowerpc64` no se habilitan ni deshabilitan actualmente mediante la opción `-mcpu`, porque AIX no admite por completo estas opciones. Puede habilitarlas o deshabilitarlas individualmente si está seguro de que funcionarán en su entorno.
+
+En los demás casos, recomendamos utilizar la opción `-mcpu=cpu_type` en lugar de las opciones que controlan la generación de instrucciones específicas.
+
+<!-- @opindex mtune -->
+
+### -mtune=cpu_type
+
+Establece los parámetros de planificación de instrucciones para el tipo de máquina *cpu_type*, pero no establece el tipo de arquitectura ni el uso de registros, como hace `-mcpu=cpu_type`. Se utilizan los mismos valores de *cpu_type* para `-mtune` que para `-mcpu`. Si se especifican ambas, el código generado utiliza la arquitectura y los registros establecidos por `-mcpu`, pero los parámetros de planificación establecidos por `-mtune`.
+
+<!-- @opindex mpowerpc64 -->
+
+<!-- @opindex mno-powerpc64 -->
+
+### -mpowerpc64
+### -mno-powerpc64
+
+La opción `-mpowerpc64` permite a GCC generar las instrucciones adicionales de 64 bits presentes en la arquitectura PowerPC64 completa y tratar los GPR como cantidades de doble palabra de 64 bits. El valor predeterminado de GCC es `-mno-powerpc64`.
+
+<!-- @opindex mcmodel= -->
+
+<!-- @opindex mcmodel=small -->
+
+### -mcmodel=small
+
+Genera código PowerPC64 para el modelo pequeño: la TOC está limitada a 64k.
+
+<!-- @opindex mcmodel=medium -->
+
+### -mcmodel=medium
+
+Genera código PowerPC64 para el modelo medio: la TOC y otros datos estáticos pueden alcanzar un tamaño total de 4G. Es el valor predeterminado para Linux de 64 bits.
+
+<!-- @opindex mcmodel=large -->
+
+### -mcmodel=large
+
+Genera código PowerPC64 para el modelo grande: la TOC puede tener un tamaño de hasta 4G. Los demás datos y el código están limitados únicamente por el espacio de direcciones de 64 bits.
+
+<!-- @opindex mprofile-kernel -->
+
+<!-- @opindex mno-profile-kernel -->
+
+### -mprofile-kernel
+
+Esta opción está disponible en objetivos PowerPC64 GNU/Linux. Cuando se utiliza con `-pg`, hace que las llamadas a `mcount` se inserten antes del prólogo de la función en lugar de después.
+
+<!-- @opindex maltivec -->
+
+<!-- @opindex mno-altivec -->
+
+### -maltivec
+### -mno-altivec
+
+Genera código que utiliza (o no utiliza) instrucciones AltiVec y también habilita el uso de funciones incorporadas que permiten acceder más directamente al conjunto de instrucciones AltiVec. Es posible que también deba establecer `-mabi=altivec` para ajustar la ABI actual con las ampliaciones de ABI de AltiVec.
+
+Cuando se utiliza `-maltivec`, el orden de los elementos para los intrínsecos AltiVec, como `vec_splat`, `vec_extract` y `vec_insert`, coincide con el orden de los elementos de una matriz correspondiente al orden de bytes del objetivo. Es decir, el elemento cero identifica el elemento situado más a la izquierda en un registro vectorial cuando el objetivo es una plataforma big-endian, e identifica el situado más a la derecha cuando el objetivo es una plataforma little-endian.
+
+<!-- @opindex mpowerpc-gpopt -->
+
+<!-- @opindex mno-powerpc-gpopt -->
+
+<!-- Bloque 0142, invoke.texi 31702–31965 -->
+
+### -mpowerpc-gpopt
+### -mno-powerpc-gpopt
+
+Especificar `-mpowerpc-gpopt` permite a GCC utilizar las instrucciones opcionales de la arquitectura PowerPC del grupo de propósito general (General Purpose), incluida la raíz cuadrada de coma flotante. Especificar
+
+<!-- Nota editorial: la palabra final «Specifying» queda sin continuación en el fragmento original; se conserva sin completar la frase. -->
+
+<!-- @opindex mpowerpc-gfxopt -->
+
+<!-- @opindex mno-powerpc-gfxopt -->
+
+### -mpowerpc-gfxopt
+### -mno-powerpc-gfxopt
+
+`-mpowerpc-gfxopt` permite a GCC utilizar las instrucciones opcionales de la arquitectura PowerPC del grupo de gráficos (Graphics), incluida la selección de coma flotante.
+
+<!-- @opindex mmfcrf -->
+
+<!-- @opindex mno-mfcrf -->
+
+### -mmfcrf
+### -mno-mfcrf
+
+La opción `-mmfcrf` permite a GCC generar la instrucción de movimiento desde un campo del registro de condición, implementada en el procesador POWER4 y otros procesadores que admiten la arquitectura PowerPC V2.01.
+
+<!-- @opindex mpopcntb -->
+
+<!-- @opindex mno-popcntb -->
+
+### -mpopcntb
+### -mno-popcntb
+
+La opción `-mpopcntb` permite a GCC generar la instrucción de recuento de bits a uno y la de estimación del recíproco de coma flotante de precisión doble, implementadas en el procesador POWER5 y otros procesadores que admiten la arquitectura PowerPC V2.02.
+
+<!-- @opindex mpopcntd -->
+
+<!-- @opindex mno-popcntd -->
+
+### -mpopcntd
+### -mno-popcntd
+
+La opción `-mpopcntd` permite a GCC generar la instrucción de recuento de bits a uno implementada en el procesador POWER7 y otros procesadores que admiten la arquitectura PowerPC V2.06.
+
+<!-- @opindex mfprnd -->
+
+<!-- @opindex mno-fprnd -->
+
+### -mfprnd
+### -mno-fprnd
+
+La opción `-mfprnd` permite a GCC generar las instrucciones de redondeo de coma flotante a entero implementadas en el procesador POWER5+ y otros procesadores que admiten la arquitectura PowerPC V2.03.
+
+<!-- @opindex mcmpb -->
+
+<!-- @opindex mno-cmpb -->
+
+### -mcmpb
+### -mno-cmpb
+
+La opción `-mcmpb` permite a GCC generar la instrucción de comparación de bytes implementada en el procesador POWER6 y otros procesadores que admiten la arquitectura PowerPC V2.05.
+
+<!-- @opindex mhard-dfp -->
+
+<!-- @opindex mno-hard-dfp -->
+
+### -mhard-dfp
+### -mno-hard-dfp
+
+La opción `-mhard-dfp` permite a GCC generar las instrucciones de coma flotante decimal implementadas en algunos procesadores POWER.
+
+<!-- @opindex mvrsave -->
+
+<!-- @opindex mno-vrsave -->
+
+### -mvrsave
+### -mno-vrsave
+
+Genera instrucciones VRSAVE al generar código AltiVec.
+
+<!-- @opindex msecure-plt -->
+
+### -msecure-plt
+
+Genera código que permite a `ld` y `ld.so` construir ejecutables y bibliotecas compartidas con secciones `.plt` y `.got` no ejecutables. Es una opción de la ABI SYSV de PowerPC de 32 bits.
+
+<!-- @opindex mbss-plt -->
+
+### -mbss-plt
+
+Genera código que utiliza una sección `.plt` en BSS que `ld.so` rellena, y requiere secciones `.plt` y `.got` que sean tanto escribibles como ejecutables. Es una opción de la ABI SYSV de PowerPC de 32 bits.
+
+<!-- @opindex msplit-patch-nops -->
+
+<!-- @opindex mno-split-patch-nops -->
+
+### -msplit-patch-nops
+
+Al añadir NOP para una zona parcheable mediante la opción `-fpatchable-function-entry`, emite los NOP «anteriores» delante del punto de entrada global y los NOP «posteriores» después del punto de entrada local. Esto hace que la secuencia de NOP no sea consecutiva cuando se genera un punto de entrada global. Sin esta opción, los NOP se emiten directamente antes y después del punto de entrada local, por lo que son consecutivos, pero los puntos de entrada global y local quedan más separados. Si solo se genera un punto de entrada, esta opción no tiene efecto.
+
+<!-- @opindex misel -->
+
+<!-- @opindex mno-isel -->
+
+### -misel
+### -mno-isel
+
+Esta opción habilita o deshabilita la generación de instrucciones ISEL.
+
+<!-- @opindex mvsx -->
+
+<!-- @opindex mno-vsx -->
+
+### -mvsx
+### -mno-vsx
+
+Genera código que utiliza (o no utiliza) instrucciones vectoriales/escalares (VSX) y también habilita el uso de funciones incorporadas que permiten acceder más directamente al conjunto de instrucciones VSX.
+
+<!-- @opindex mcrypto -->
+
+<!-- @opindex mno-crypto -->
+
+### -mcrypto
+### -mno-crypto
+
+Habilita (o deshabilita) el uso de las funciones incorporadas que permiten acceder directamente a las instrucciones criptográficas añadidas en la versión 2.07 de la ISA PowerPC.
+
+<!-- @opindex mhtm -->
+
+<!-- @opindex mno-htm -->
+
+### -mhtm
+### -mno-htm
+
+Habilita (o deshabilita) el uso de las funciones incorporadas que permiten acceder directamente a las instrucciones de memoria transaccional por hardware (HTM) añadidas en la versión 2.07 de la ISA PowerPC.
+
+<!-- @opindex mpower8-fusion -->
+
+<!-- @opindex mno-power8-fusion -->
+
+### -mpower8-fusion
+### -mno-power8-fusion
+
+Genera código que mantiene (o no mantiene) adyacentes algunas operaciones enteras, de modo que las instrucciones puedan fusionarse en procesadores power8 y posteriores.
+
+<!-- @opindex mquad-memory -->
+
+<!-- @opindex mno-quad-memory -->
+
+### -mquad-memory
+### -mno-quad-memory
+
+Genera código que utiliza (o no utiliza) las instrucciones de memoria de palabra cuádruple no atómicas. La opción `-mquad-memory` requiere utilizar el modo de 64 bits.
+
+<!-- @opindex mquad-memory-atomic -->
+
+<!-- @opindex mno-quad-memory-atomic -->
+
+### -mquad-memory-atomic
+### -mno-quad-memory-atomic
+
+Genera código que utiliza (o no utiliza) las instrucciones de memoria de palabra cuádruple atómicas. La opción `-mquad-memory-atomic` requiere utilizar el modo de 64 bits.
+
+<!-- @opindex mfloat128 -->
+
+<!-- @opindex mno-float128 -->
+
+### -mfloat128
+### -mno-float128
+
+Habilita o deshabilita la palabra clave `__float128` para coma flotante IEEE de 128 bits y utiliza bien emulación por software para coma flotante IEEE de 128 bits, bien instrucciones de hardware.
+
+El conjunto de instrucciones VSX (`-mvsx`) debe estar habilitado para utilizar el soporte de coma flotante IEEE de 128 bits. La coma flotante IEEE de 128 bits solo se admite en Linux.
+
+El valor predeterminado de `-mfloat128` está habilitado en sistemas PowerPC Linux que utilizan el conjunto de instrucciones VSX y deshabilitado en otros sistemas.
+
+Si utiliza el conjunto de instrucciones ISA 3.0 (`-mcpu=power9`) en un sistema de 64 bits, el soporte de coma flotante IEEE de 128 bits también habilita la generación de instrucciones de coma flotante IEEE de 128 bits de la ISA 3.0. En caso contrario, si no especifica la generación de instrucciones de la ISA 3.0 o si el objetivo es un sistema big-endian de 32 bits, la coma flotante IEEE de 128 bits se gestiona mediante emulación por software.
+
+<!-- @opindex mfloat128-hardware -->
+
+<!-- @opindex mno-float128-hardware -->
+
+### -mfloat128-hardware
+### -mno-float128-hardware
+
+Habilita o deshabilita el uso de instrucciones de hardware de la ISA 3.0 para admitir el tipo de datos `__float128`.
+
+El valor predeterminado de `-mfloat128-hardware` está habilitado en sistemas PowerPC Linux que utilizan el conjunto de instrucciones ISA 3.0 y deshabilitado en otros sistemas.
+
+<!-- @opindex m32 -->
+
+<!-- @opindex m64 -->
+
+### -m32
+### -m64
+
+Genera código para entornos de 32 o 64 bits de objetivos Darwin y SVR4 (incluido GNU/Linux). El entorno de 32 bits establece `int`, `long` y los punteros en 32 bits y genera código que funciona en cualquier variante de PowerPC. El entorno de 64 bits establece `int` en 32 bits y `long` y los punteros en 64 bits, y genera código para PowerPC64, al igual que `-mpowerpc64`.
+
+<!-- @opindex mfull-toc -->
+
+<!-- @opindex mno-full-toc -->
+
+<!-- @opindex mfp-in-toc -->
+
+<!-- @opindex mno-fp-in-toc -->
+
+<!-- @opindex msum-in-toc -->
+
+<!-- @opindex mno-sum-in-toc -->
+
+<!-- @opindex mminimal-toc -->
+
+<!-- @opindex mno-minimal-toc -->
+
+### -mfull-toc
+### -mno-fp-in-toc
+### -mno-sum-in-toc
+### -mminimal-toc
+
+Modifica la generación de la TOC (tabla de contenidos, Table Of Contents), que se crea para cada archivo ejecutable. La opción `-mfull-toc` se selecciona de forma predeterminada. En ese caso, GCC asigna al menos una entrada de la TOC para cada referencia única a una variable no automática en su programa. GCC también coloca constantes de coma flotante en la TOC. Sin embargo, solo hay 16.384 entradas disponibles en la TOC.
+
+Si recibe un mensaje de error del enlazador que indica que ha desbordado el espacio disponible en la TOC, puede reducir la cantidad de espacio de la TOC utilizado mediante las opciones `-mno-fp-in-toc` y `-mno-sum-in-toc`. `-mno-fp-in-toc` impide que GCC coloque constantes de coma flotante en la TOC y `-mno-sum-in-toc` obliga a GCC a generar código para calcular la suma de una dirección y una constante en tiempo de ejecución, en lugar de colocar dicha suma en la TOC. Puede especificar una o ambas opciones. Cada una hace que GCC produzca código muy ligeramente más lento y más grande, a cambio de ahorrar espacio en la TOC.
+
+Si sigue quedándose sin espacio en la TOC aun cuando especifica ambas opciones, especifique en su lugar `-mminimal-toc`. Esta opción hace que GCC cree una sola entrada de la TOC por cada archivo. Cuando especifica esta opción, GCC produce código más lento y más grande, pero que utiliza muy poco espacio de la TOC. Quizá desee utilizar esta opción únicamente en archivos que contengan código que se ejecuta con menor frecuencia.
+
+<!-- @opindex maix64 -->
+
+<!-- @opindex maix32 -->
+
+### -maix64
+### -maix32
+
+Habilita la ABI y la convención de llamadas AIX de 64 bits: punteros de 64 bits, tipo `long` de 64 bits y la infraestructura necesaria para admitirlos. Especificar `-maix64` implica `-mpowerpc64`, mientras que `-maix32` deshabilita la ABI de 64 bits e implica `-mno-powerpc64`. El valor predeterminado de GCC es `-maix32`.
+
+<!-- @opindex mxl-compat -->
+
+<!-- @opindex mno-xl-compat -->
+
+### -mxl-compat
+### -mno-xl-compat
+
+Produce código que se ajusta más estrechamente a la semántica de los compiladores IBM XL al utilizar una ABI compatible con AIX. Pasa los argumentos de coma flotante de las funciones con prototipo en la pila más allá del área de guardado de registros (RSA), además de en los FPR de argumentos. No supone que el double más significativo de un valor long double de 128 bits esté redondeado correctamente al comparar valores y convertir a double. Utiliza nombres de símbolos XL para las rutinas de soporte de long double.
+
+La convención de llamadas AIX se amplió, pero no se documentó inicialmente, para tratar un caso poco común de C de K&R en el que se llama con menos argumentos de los declarados a una función que toma la dirección de sus argumentos. Los compiladores IBM XL acceden desde la pila a los argumentos de coma flotante que no caben en la RSA cuando se compila una subrutina sin optimización. Dado que almacenar siempre los argumentos de coma flotante en la pila es ineficiente y rara vez necesario, esta opción no está habilitada de forma predeterminada y solo es necesaria al llamar a subrutinas compiladas por compiladores IBM XL sin optimización.
+
+<!-- @opindex mpe -->
+
+
 ---
 
 **Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los adjuntos 0095–0102 coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM queda completo en 0106; AVR en 0111; Blackfin, C6X, CRIS, C-SKY, Cygwin/MinGW, Darwin, DEC Alpha, eBPF, FR30, FRV, FT32, GNU/Linux y H8/300 quedan completos según esta secuencia; HPPA, IA-64, LM32, LoongArch, LynxOS, M32C, M32R/D, M680x0, MCore y MicroBlaze quedan completos según la secuencia; MIPS continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; queda abierta la tabla de opciones MIPS al final. Los ocho adjuntos 0103–0110 coinciden por SHA de blob con la rama de exportación. Se incorpora avr-mmcu.texi (copyright © 2012–2026 FSF, generado automáticamente) en el punto @include; los 17 grupos y nombres de dispositivos se conservan. Se conserva la discrepancia del original entre CVE-2021-365465 en el texto y 2021-35465 en la opción, así como -fstack-protector-guard=tls y -mno-apcs-leaf-frame, pendientes de cotejo. Los ejemplos se conservan con escapes Texinfo decodificados. Los ocho adjuntos 0111–0118 coinciden por SHA de blob con la rama de exportación, comprobados sobre los archivos recibidos. Se mantienen los nombres de opciones, variantes y valores, incluyendo las grafías -mno-divdu/-mdivdu en C-SKY y la descripción repetida de instrucciones de coprocesador para -mcache; se conserva la referencia bfin-elf en FRV. No se corrigen las posibles erratas sin cotejo. Los ocho adjuntos 0119–0126 coinciden por SHA de blob con la rama de exportación, comprobados con git hash-object. Se conservan las 23 filas ColdFire, los ejemplos de reubicación y las posibles erratas originales (incluidas las grafías 68832, mno-id-shared-libary, libsim.a) y la descripción de -m68020-60). El índice mpcrel del original no tiene @item; se proporciona un encabezado editorial para facilitar la navegación. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
@@ -11422,6 +12136,8 @@ Y todas las opciones válidas para `-mcpu=`.
 
 **Entrega 0135–0139:** se completa la tabla de extensiones RISC-V con 61 filas adicionales, conservando nombres, versiones y orden. Se incluyen riscv-mcpu.texi y riscv-mtune.texi en sus puntos @include; se conservan los comentarios de autoría y generación automática. Los cinco adjuntos coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. Se mantiene la descripción de modo supervisor para smmpm y smnpm tal como figura en la fuente. Sin revisión humana ni cotejo HTML íntegro.
 
-**Punto de continuación:** bloque `0140-03-20-invoke.texi`, líneas 31191–31444, continuación de `-mtune` (RISC-V).
+**Entrega 0140–0142:** RISC-V y RL78 completos según la secuencia; IBM RS/6000 y PowerPC parcial. Los tres adjuntos coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. Se conserva `mg10` en la descripción de `-mmul` de RL78 aunque el valor enumerado es `g10`; se conserva la palabra final aislada `Specifying` (Especificar) en la entrada `-mpowerpc-gpopt` sin inventar su continuación. Se conservan las entradas de índice de variantes negativas sin crear encabezados que no figuran como @item. No se han ejecutado ensayos ni realizado revisión humana o cotejo HTML íntegro.
+
+**Punto de continuación:** bloque `0143-03-20-invoke.texi`, líneas 31966–32239, entrada `-mpe` (IBM RS/6000 y PowerPC).
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md)
