@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0095–0142; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [invoke.texi, líneas 21145–31965](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L31965), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`; [riscv-ext.texi, líneas 1–753](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-ext.texi#L1-L753), blob `36b4dff31ff4d58e45aa3a1a9730d3fd5a75ba7e`; [riscv-mcpu.texi, líneas 1–97](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mcpu.texi#L1-L97), blob `f7b03a8f40fb14652322fd4d2df5e6b38f74bd75`; [riscv-mtune.texi, líneas 1–67](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mtune.texi#L1-L67), blob `6865bd6fbf708f36e4cfe41c20876fbca2991922`. GCC 16.1.0.
+**Estado:** traducción parcial, bloques 0095–0144; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [invoke.texi, líneas 21145–32465](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L32465), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`; [riscv-ext.texi, líneas 1–753](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-ext.texi#L1-L753), blob `36b4dff31ff4d58e45aa3a1a9730d3fd5a75ba7e`; [riscv-mcpu.texi, líneas 1–97](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mcpu.texi#L1-L97), blob `f7b03a8f40fb14652322fd4d2df5e6b38f74bd75`; [riscv-mtune.texi, líneas 1–67](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mtune.texi#L1-L67), blob `6865bd6fbf708f36e4cfe41c20876fbca2991922`. GCC 16.1.0.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0095, invoke.texi 21145–21414 -->
@@ -12122,6 +12122,407 @@ La convención de llamadas AIX se amplió, pero no se documentó inicialmente, p
 <!-- @opindex mpe -->
 
 
+
+<!-- Bloque 0143, invoke.texi 31966–32239 -->
+
+### -mpe
+Admite IBM RS/6000 SP Parallel Environment (PE). Enlaza una aplicación escrita para utilizar paso de mensajes con código especial de inicio que permite ejecutarla. El sistema debe tener PE instalado en la ubicación estándar (`/usr/lpp/ppe.poe/`), o debe sustituirse el archivo `specs` mediante la opción `-specs=` para especificar el directorio correspondiente. Parallel Environment no admite hilos, por lo que las opciones `-mpe` y `-pthread` son incompatibles.
+
+<!-- @opindex malign-natural -->
+
+<!-- @opindex malign-power -->
+
+### -malign-natural
+### -malign-power
+En AIX, Darwin de 32 bits y PowerPC GNU/Linux de 64 bits, `-malign-natural` sustituye la alineación definida por la ABI de los tipos de mayor tamaño, como los double de coma flotante, por su alineación natural basada en el tamaño. `-malign-power` indica a GCC que siga las reglas de alineación especificadas por la ABI. GCC utiliza por defecto la alineación estándar definida en la ABI.
+
+En Darwin de 64 bits, la alineación natural es la predeterminada y `-malign-power` no está admitida.
+
+<!-- @opindex msoft-float -->
+
+<!-- @opindex mhard-float -->
+
+### -msoft-float
+### -mhard-float
+Genera código que no utiliza (utiliza) el conjunto de registros de coma flotante. Se proporciona emulación de coma flotante por software si utiliza `-msoft-float` y pasa esta opción a GCC al enlazar.
+
+<!-- @opindex mmultiple -->
+
+<!-- @opindex mno-multiple -->
+
+### -mmultiple
+### -mno-multiple
+Genera código que utiliza (no utiliza) las instrucciones de carga múltiple de palabras y almacenamiento múltiple de palabras. Estas instrucciones se generan de forma predeterminada en sistemas POWER y no se generan en sistemas PowerPC. No utilice `-mmultiple` en sistemas PowerPC little-endian, pues estas instrucciones no funcionan cuando el procesador está en modo little-endian. Las excepciones son PPC740 y PPC750, que permiten estas instrucciones en modo little-endian.
+
+<!-- @opindex mupdate -->
+
+<!-- @opindex mno-update -->
+
+### -mupdate
+### -mno-update
+Genera código que utiliza (no utiliza) instrucciones de carga o almacenamiento que actualizan el registro base con la dirección de la posición de memoria calculada. Estas instrucciones se generan de forma predeterminada. Si utiliza `-mno-update`, hay un pequeño intervalo entre la actualización del puntero de pila y el almacenamiento de la dirección del marco anterior, lo que significa que el código que recorre los marcos de pila durante interrupciones o señales puede obtener datos corruptos.
+
+<!-- @opindex mavoid-indexed-addresses -->
+
+<!-- @opindex mno-avoid-indexed-addresses -->
+
+### -mavoid-indexed-addresses
+### -mno-avoid-indexed-addresses
+Genera código que intenta evitar (no evitar) el uso de instrucciones de carga o almacenamiento indexados. Estas instrucciones pueden penalizar el rendimiento en procesadores Power6 en ciertas situaciones, como al recorrer grandes matrices que cruzan un límite de 16M. Esta opción está habilitada por defecto cuando el objetivo es Power6 y deshabilitada en los demás casos.
+
+<!-- @opindex mfused-madd -->
+
+<!-- @opindex mno-fused-madd -->
+
+### -mfused-madd
+### -mno-fused-madd
+Genera código que utiliza (no utiliza) instrucciones de multiplicación y acumulación de coma flotante. Estas instrucciones se generan de forma predeterminada si se utiliza coma flotante por hardware. La opción dependiente de la máquina `-mfused-madd` se corresponde ahora con la opción independiente de la máquina `-ffp-contract=fast`, y `-mno-fused-madd` con `-ffp-contract=off`.
+
+<!-- @opindex mmulhw -->
+
+<!-- @opindex mno-mulhw -->
+
+### -mmulhw
+### -mno-mulhw
+Genera código que utiliza (no utiliza) instrucciones de multiplicación y multiplicación-acumulación de media palabra en los procesadores IBM 405, 440, 464 y 476. Estas instrucciones se generan por defecto al seleccionar dichos procesadores.
+
+<!-- @opindex mdlmzb -->
+
+<!-- @opindex mno-dlmzb -->
+
+### -mdlmzb
+### -mno-dlmzb
+Genera código que utiliza (no utiliza) la instrucción de búsqueda de cadenas `dlmzb` en los procesadores IBM 405, 440, 464 y 476. Esta instrucción se genera por defecto al seleccionar dichos procesadores.
+
+<!-- @opindex mno-bit-align -->
+
+<!-- @opindex mbit-align -->
+
+### -mno-bit-align
+### -mbit-align
+En System V.4 y sistemas PowerPC empotrados, no fuerza (fuerza) que las estructuras y uniones que contienen campos de bits se alineen según el tipo base del campo de bits.
+
+Por ejemplo, de forma predeterminada, una estructura que contiene únicamente 8 campos de bits `unsigned` de longitud 1 se alinea a un límite de 4 bytes y tiene un tamaño de 4 bytes. Al utilizar `-mno-bit-align`, la estructura se alinea a un límite de 1 byte y tiene un tamaño de 1 byte.
+
+<!-- @opindex mbit-word -->
+
+<!-- @opindex mno-bit-word -->
+
+### -mbit-word
+### -mno-bit-word
+Permite que los campos de bits atraviesen límites de palabra.
+
+<!-- @opindex mno-strict-align -->
+
+<!-- @opindex mstrict-align -->
+
+### -mno-strict-align
+### -mstrict-align
+En System V.4 y sistemas PowerPC empotrados, no supone (supone) que el sistema gestione las referencias no alineadas a memoria.
+
+<!-- @opindex mrelocatable -->
+
+<!-- @opindex mno-relocatable -->
+
+### -mrelocatable
+### -mno-relocatable
+Genera código que permite (no permite) reubicar un ejecutable estático en una dirección distinta en tiempo de ejecución. Un cargador sencillo de un sistema PowerPC empotrado debe reubicar todo el contenido de `.got2` y las posiciones de 4 bytes enumeradas en la sección `.fixup`, una tabla de direcciones de 32 bits generada por esta opción. Para que esto funcione, todos los objetos enlazados entre sí deben compilarse con `-mrelocatable` o `-mrelocatable-lib`. El código `-mrelocatable` alinea la pila a un límite de 8 bytes.
+
+<!-- @opindex mrelocatable-lib -->
+
+<!-- @opindex mno-relocatable-lib -->
+
+### -mrelocatable-lib
+### -mno-relocatable-lib
+Al igual que `-mrelocatable`, `-mrelocatable-lib` genera una sección `.fixup` que permite reubicar ejecutables estáticos en tiempo de ejecución, pero `-mrelocatable-lib` no utiliza la alineación de pila menor de `-mrelocatable`. Los objetos compilados con `-mrelocatable-lib` pueden enlazarse con objetos compilados con cualquier combinación de las opciones `-mrelocatable`.
+
+<!-- @opindex mlittle -->
+
+<!-- @opindex mlittle-endian -->
+
+### -mlittle
+### -mlittle-endian
+En System V.4 y sistemas PowerPC empotrados, compila código para el procesador en modo little-endian. `-mlittle-endian` es equivalente a `-mlittle`.
+
+<!-- @opindex mbig -->
+
+<!-- @opindex mbig-endian -->
+
+### -mbig
+### -mbig-endian
+En System V.4 y sistemas PowerPC empotrados, compila código para el procesador en modo big-endian. `-mbig-endian` es equivalente a `-mbig`.
+
+<!-- @opindex mdynamic-no-pic -->
+
+### -mdynamic-no-pic
+En sistemas Darwin/macOS, compila código de modo que no sea reubicable, pero que sus referencias externas sí lo sean. El código resultante es adecuado para aplicaciones, pero no para bibliotecas compartidas.
+
+<!-- @opindex msingle-pic-base -->
+
+### -msingle-pic-base
+Trata el registro utilizado para direccionamiento PIC como de solo lectura, en vez de cargarlo en el prólogo de cada función. El sistema de ejecución se encarga de inicializar este registro con un valor apropiado antes de que comience la ejecución.
+
+<!-- @opindex mprioritize-restricted-insns -->
+
+### -mprioritize-restricted-insns=priority
+Esta opción controla la prioridad asignada a las instrucciones restringidas por ranura de despacho durante la segunda pasada de planificación. El argumento *priority* toma el valor `0`, `1` o `2` para asignar ninguna prioridad, la prioridad más alta o la segunda más alta (respectivamente) a las instrucciones restringidas por ranura de despacho.
+
+<!-- @opindex msched-costly-dep -->
+
+### -msched-costly-dep=dependence_type
+Esta opción controla qué dependencias considera costosas el objetivo durante la planificación de instrucciones. El argumento *dependence_type* toma uno de los valores siguientes:
+
+#### no
+Ninguna dependencia es costosa.
+
+#### all
+Todas las dependencias son costosas.
+
+#### true_store_to_load
+Una dependencia verdadera de un almacenamiento a una carga es costosa.
+
+#### store_to_load
+Cualquier dependencia de un almacenamiento a una carga es costosa.
+
+#### number
+Cualquier dependencia cuya latencia sea mayor o igual que *number* es costosa.
+
+<!-- @opindex minsert-sched-nops -->
+
+### -minsert-sched-nops=scheme
+Esta opción controla qué esquema de inserción de NOP se utiliza durante la segunda pasada de planificación. El argumento *scheme* toma uno de los valores siguientes:
+
+#### no
+No inserta NOP.
+
+#### pad
+Rellena con NOP cualquier grupo de despacho que tenga ranuras de emisión vacantes, según la agrupación del planificador.
+
+#### regroup_exact
+Inserta NOP para forzar que las instrucciones con dependencias costosas queden en grupos distintos. Inserta exactamente tantos NOP como sean necesarios para forzar una instrucción a un nuevo grupo, según la agrupación estimada del procesador.
+
+#### number
+Inserta NOP para forzar que las instrucciones con dependencias costosas queden en grupos distintos. Inserta *number* NOP para forzar una instrucción a un nuevo grupo.
+
+<!-- @opindex mcall-sysv -->
+
+### -mcall-sysv
+En System V.4 y sistemas PowerPC empotrados, compila código utilizando convenciones de llamada que se ajustan al borrador de marzo de 1995 de la interfaz binaria de aplicaciones System V, suplemento para el procesador PowerPC. Es el valor predeterminado salvo que haya configurado GCC utilizando `powerpc-*-eabiaix`.
+
+<!-- @opindex mcall-sysv-eabi -->
+
+<!-- @opindex mcall-eabi -->
+
+### -mcall-sysv-eabi
+### -mcall-eabi
+Especifica tanto `-mcall-sysv` como `-meabi`.
+
+<!-- @opindex mcall-sysv-noeabi -->
+
+### -mcall-sysv-noeabi
+Especifica tanto `-mcall-sysv` como `-mno-eabi`.
+
+<!-- @opindex mcall-aixdesc -->
+
+### -mcall-aixdesc
+En System V.4 y sistemas PowerPC empotrados, compila código para el sistema operativo AIX.
+
+<!-- @opindex mcall-linux -->
+
+### -mcall-linux
+En System V.4 y sistemas PowerPC empotrados, compila código para el sistema GNU basado en Linux.
+
+<!-- @opindex mcall-freebsd -->
+
+### -mcall-freebsd
+En System V.4 y sistemas PowerPC empotrados, compila código para el sistema operativo FreeBSD.
+
+<!-- @opindex mcall-netbsd -->
+
+### -mcall-netbsd
+En System V.4 y sistemas PowerPC empotrados, compila código para el sistema operativo NetBSD.
+
+<!-- @opindex mcall-openbsd -->
+
+### -mcall-openbsd
+En System V.4 y sistemas PowerPC empotrados, compila código para el sistema operativo OpenBSD.
+
+<!-- @opindex mtraceback -->
+
+<!-- Bloque 0144, invoke.texi 32240–32465 -->
+
+### -mtraceback=traceback_type
+Selecciona el tipo de tabla de trazas. Los valores válidos de *traceback_type* son `full`, `part` y `no`.
+
+<!-- @opindex maix-struct-return -->
+
+### -maix-struct-return
+Devuelve todas las estructuras en memoria (según lo especificado por la ABI de AIX).
+
+<!-- @opindex msvr4-struct-return -->
+
+### -msvr4-struct-return
+Devuelve las estructuras de menos de 8 bytes en registros (según lo especificado por la ABI SVR4).
+
+<!-- @opindex mabi -->
+
+### -mabi=abi-type
+Amplía la ABI actual con una extensión determinada o elimina dicha extensión. Los valores válidos son `altivec`, `no-altivec`, `ibmlongdouble`, `ieeelongdouble`, `elfv1`, `elfv2` y, para AIX, `vec-extabi` y `vec-default`.
+
+<!-- @opindex mabi=ibmlongdouble -->
+
+### -mabi=ibmlongdouble
+Cambia la ABI actual para utilizar long double de precisión extendida de IBM. Es poco probable que funcione si el sistema utiliza por defecto long double de precisión extendida IEEE. Si cambia el tipo long double desde la precisión extendida IEEE, el compilador emite una advertencia salvo que utilice `-Wno-psabi` (véase «Opciones de advertencia»). Requiere que esté habilitada `-mlong-double-128`.
+
+<!-- @opindex mabi=ieeelongdouble -->
+
+### -mabi=ieeelongdouble
+Cambia la ABI actual para utilizar long double de precisión extendida IEEE. Es poco probable que funcione si el sistema utiliza por defecto long double de precisión extendida IBM. Si cambia el tipo long double desde la precisión extendida IBM, el compilador emite una advertencia salvo que utilice `-Wno-psabi` (véase «Opciones de advertencia»). Requiere que esté habilitada `-mlong-double-128`.
+
+<!-- @opindex mabi=elfv1 -->
+
+### -mabi=elfv1
+Cambia la ABI actual para utilizar ELFv1. Es la ABI predeterminada para Linux PowerPC de 64 bits big-endian. Sustituir la ABI predeterminada requiere soporte especial del sistema y es probable que falle de forma espectacular.
+
+<!-- @opindex mabi=elfv2 -->
+
+### -mabi=elfv2
+Cambia la ABI actual para utilizar ELFv2. Es la ABI predeterminada para Linux PowerPC de 64 bits little-endian. Sustituir la ABI predeterminada requiere soporte especial del sistema y es probable que falle de forma espectacular.
+
+<!-- @opindex mgnu-attribute -->
+
+<!-- @opindex mno-gnu-attribute -->
+
+### -mgnu-attribute
+### -mno-gnu-attribute
+Emite directivas de ensamblador `.gnu_attribute` para establecer pares etiqueta/valor en una sección `.gnu.attributes` que especifican variaciones de ABI en parámetros de función o valores de retorno.
+
+<!-- @opindex mprototype -->
+
+<!-- @opindex mno-prototype -->
+
+### -mprototype
+### -mno-prototype
+En System V.4 y sistemas PowerPC empotrados, supone que todas las llamadas a funciones de argumentos variables tienen el prototipo adecuado. De otro modo, el compilador debe insertar una instrucción antes de cada llamada sin prototipo para establecer o borrar el bit 6 del registro de códigos de condición (`CR`), indicando si los valores de coma flotante se pasan en los registros de coma flotante, por si la función acepta argumentos variables. Con `-mprototype`, solo las llamadas a funciones de argumentos variables con prototipo establecen o borran el bit.
+
+<!-- @opindex msim -->
+
+### -msim
+En sistemas PowerPC empotrados, supone que el módulo de inicio se llama `sim-crt0.o` y que las bibliotecas estándar de C son `libsim.a` y `libc.a`. Es el valor predeterminado de las configuraciones `powerpc-*-eabisim`.
+
+<!-- @opindex mmvme -->
+
+### -mmvme
+En sistemas PowerPC empotrados, supone que el módulo de inicio se llama `crt0.o` y las bibliotecas estándar de C son `libmvme.a` y `libc.a`.
+
+<!-- @opindex mads -->
+
+### -mads
+En sistemas PowerPC empotrados, supone que el módulo de inicio se llama `crt0.o` y las bibliotecas estándar de C son `libads.a` y `libc.a`.
+
+<!-- @opindex myellowknife -->
+
+### -myellowknife
+En sistemas PowerPC empotrados, supone que el módulo de inicio se llama `crt0.o` y las bibliotecas estándar de C son `libyk.a` y `libc.a`.
+
+<!-- @opindex mvxworks -->
+
+### -mvxworks
+En System V.4 y sistemas PowerPC empotrados, especifica que se compila para un sistema VxWorks.
+
+<!-- @opindex memb -->
+
+### -memb
+En sistemas PowerPC empotrados, establece el bit `PPC_EMB` en la cabecera de indicadores ELF para señalar que se utilizan reubicaciones extendidas `eabi`.
+
+<!-- @opindex meabi -->
+
+<!-- @opindex mno-eabi -->
+
+### -meabi
+### -mno-eabi
+En System V.4 y sistemas PowerPC empotrados, se ajusta (no se ajusta) a la interfaz binaria de aplicaciones empotradas (EABI), un conjunto de modificaciones de las especificaciones System V.4. Seleccionar `-meabi` significa que la pila se alinea a un límite de 8 bytes, se llama a una función `__eabi` desde `main` para preparar el entorno EABI, y `-msdata` puede utilizar tanto `r2` como `r13` para apuntar a dos áreas separadas de datos pequeños. Seleccionar `-mno-eabi` significa que la pila se alinea a un límite de 16 bytes, no se llama a ninguna función de inicialización EABI desde `main` y `-msdata` solo utiliza `r13` para apuntar a una única área de datos pequeños. `-meabi` está habilitada por defecto si configuró GCC utilizando una de las opciones `powerpc*-*-eabi*`.
+
+<!-- @opindex msdata=eabi -->
+
+### -msdata=eabi
+En System V.4 y sistemas PowerPC empotrados, coloca datos globales y estáticos pequeños inicializados `const` en la sección `.sdata2`, a la que apunta `r2`. Coloca datos globales y estáticos pequeños inicializados no `const` en la sección `.sdata`, a la que apunta `r13`. Coloca datos globales y estáticos pequeños no inicializados en la sección `.sbss`, adyacente a `.sdata`. `-msdata=eabi` es incompatible con `-mrelocatable`. `-msdata=eabi` también establece `-memb`.
+
+<!-- @opindex msdata=sysv -->
+
+### -msdata=sysv
+En System V.4 y sistemas PowerPC empotrados, coloca datos globales y estáticos pequeños en la sección `.sdata`, a la que apunta `r13`. Coloca datos globales y estáticos pequeños no inicializados en `.sbss`, adyacente a `.sdata`. `-msdata=sysv` es incompatible con `-mrelocatable`.
+
+<!-- @opindex msdata=default -->
+
+<!-- @opindex msdata -->
+
+### -msdata=default
+### -msdata
+En System V.4 y sistemas PowerPC empotrados, si se utiliza `-meabi`, compila código del mismo modo que `-msdata=eabi`; de otro modo, como `-msdata=sysv`.
+
+<!-- @opindex msdata=data -->
+
+### -msdata=data
+En System V.4 y sistemas PowerPC empotrados, coloca datos globales pequeños en `.sdata`. Coloca datos globales pequeños no inicializados en `.sbss`. Sin embargo, no utiliza `r13` para direccionar datos pequeños. Es el comportamiento predeterminado salvo que se utilicen otras opciones `-msdata`.
+
+<!-- @opindex msdata=none -->
+
+<!-- @opindex mno-sdata -->
+
+### -msdata=none
+### -mno-sdata
+En sistemas PowerPC empotrados, coloca todos los datos globales y estáticos inicializados en `.data` y todos los datos no inicializados en `.bss`.
+
+<!-- @opindex mreadonly-in-sdata -->
+
+<!-- @opindex mno-readonly-in-sdata -->
+
+### -mreadonly-in-sdata
+Coloca también los objetos de solo lectura en `.sdata`. Es el valor predeterminado.
+
+<!-- @opindex mblock-move-inline-limit -->
+
+### -mblock-move-inline-limit=num
+Expande en línea todos los movimientos de bloques (como llamadas a `memcpy` o copias de estructuras) menores o iguales a *num* bytes. El valor mínimo de *num* es 32 bytes en objetivos de 32 bits y 64 bytes en objetivos de 64 bits. El valor predeterminado depende del objetivo.
+
+<!-- @opindex mblock-compare-inline-limit -->
+
+### -mblock-compare-inline-limit=num
+Genera código en línea sin bucles para todas las comparaciones de bloques (como llamadas a `memcmp` o comparaciones de estructuras) menores o iguales a *num* bytes. Si *num* es 0, se deshabilita toda expansión en línea de comparaciones de bloques (con y sin bucle). El valor predeterminado depende del objetivo.
+
+<!-- @opindex mblock-compare-inline-loop-limit -->
+
+### -mblock-compare-inline-loop-limit=num
+Genera una expansión en línea mediante código con bucles para todas las comparaciones de bloques menores o iguales a *num* bytes, pero mayores que el límite de expansión en línea sin bucles de comparaciones de bloques. Si la longitud del bloque no es constante, se comparan como máximo *num* bytes antes de llamar a `memcmp` para comparar el resto del bloque. El valor predeterminado depende del objetivo.
+
+<!-- @opindex mstring-compare-inline-limit -->
+
+### -mstring-compare-inline-limit=num
+Compara como máximo *num* bytes de cadena con código en línea. Si al finalizar la comparación en línea no se encuentra la diferencia o el final de la cadena, una llamada a `strcmp` o `strncmp` se ocupa del resto de la comparación. El valor predeterminado es 64 bytes.
+
+<!-- @opindex G -->
+
+<!-- @cindex smaller data references (PowerPC) -->
+
+<!-- @cindex .sdata/.sdata2 references (PowerPC) -->
+
+### -G num
+En sistemas PowerPC empotrados, coloca elementos globales y estáticos menores o iguales a *num* bytes en las secciones de datos pequeños o BSS, en lugar de la sección de datos o BSS normal. Por defecto, *num* es 8. La opción `-G num` también se pasa al enlazador. Todos los módulos deben compilarse con el mismo valor de `-G num`.
+
+<!-- @opindex mregnames -->
+
+<!-- @opindex mno-regnames -->
+
+### -mregnames
+### -mno-regnames
+En System V.4 y sistemas PowerPC empotrados, emite (no emite) nombres de registros en la salida de lenguaje ensamblador utilizando formas simbólicas.
+
+<!-- @opindex mlongcall -->
+
+<!-- @opindex mno-longcall -->
+
+
 ---
 
 **Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los adjuntos 0095–0102 coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM queda completo en 0106; AVR en 0111; Blackfin, C6X, CRIS, C-SKY, Cygwin/MinGW, Darwin, DEC Alpha, eBPF, FR30, FRV, FT32, GNU/Linux y H8/300 quedan completos según esta secuencia; HPPA, IA-64, LM32, LoongArch, LynxOS, M32C, M32R/D, M680x0, MCore y MicroBlaze quedan completos según la secuencia; MIPS continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; queda abierta la tabla de opciones MIPS al final. Los ocho adjuntos 0103–0110 coinciden por SHA de blob con la rama de exportación. Se incorpora avr-mmcu.texi (copyright © 2012–2026 FSF, generado automáticamente) en el punto @include; los 17 grupos y nombres de dispositivos se conservan. Se conserva la discrepancia del original entre CVE-2021-365465 en el texto y 2021-35465 en la opción, así como -fstack-protector-guard=tls y -mno-apcs-leaf-frame, pendientes de cotejo. Los ejemplos se conservan con escapes Texinfo decodificados. Los ocho adjuntos 0111–0118 coinciden por SHA de blob con la rama de exportación, comprobados sobre los archivos recibidos. Se mantienen los nombres de opciones, variantes y valores, incluyendo las grafías -mno-divdu/-mdivdu en C-SKY y la descripción repetida de instrucciones de coprocesador para -mcache; se conserva la referencia bfin-elf en FRV. No se corrigen las posibles erratas sin cotejo. Los ocho adjuntos 0119–0126 coinciden por SHA de blob con la rama de exportación, comprobados con git hash-object. Se conservan las 23 filas ColdFire, los ejemplos de reubicación y las posibles erratas originales (incluidas las grafías 68832, mno-id-shared-libary, libsim.a) y la descripción de -m68020-60). El índice mpcrel del original no tiene @item; se proporciona un encabezado editorial para facilitar la navegación. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
@@ -12138,6 +12539,8 @@ La convención de llamadas AIX se amplió, pero no se documentó inicialmente, p
 
 **Entrega 0140–0142:** RISC-V y RL78 completos según la secuencia; IBM RS/6000 y PowerPC parcial. Los tres adjuntos coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. Se conserva `mg10` en la descripción de `-mmul` de RL78 aunque el valor enumerado es `g10`; se conserva la palabra final aislada `Specifying` (Especificar) en la entrada `-mpowerpc-gpopt` sin inventar su continuación. Se conservan las entradas de índice de variantes negativas sin crear encabezados que no figuran como @item. No se han ejecutado ensayos ni realizado revisión humana o cotejo HTML íntegro.
 
-**Punto de continuación:** bloque `0143-03-20-invoke.texi`, líneas 31966–32239, entrada `-mpe` (IBM RS/6000 y PowerPC).
+**Entrega 0143–0144:** PowerPC continúa. Adjuntos cotejados por SHA de blob con la exportación. Se mantienen los encabezados según @item, incluso cuando el original contiene índices de variantes sin entrada. Revisión humana y cotejo HTML pendientes.
+
+**Punto de continuación:** bloque `0145-03-20-invoke.texi`, líneas 32466–32694, entrada `-mlongcall` (IBM RS/6000 y PowerPC).
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md)
