@@ -21,3 +21,9 @@ A partir de los bloques 0127–0150 de GCC 16.1.0, [GCC-N87–N95](README.md), s
 - Configuración y evidencias (GCC-N91/N92/N94): identificar arquitectura, versión y flags efectivas de Kbuild; inspeccionar objetos, atributos, secciones, símbolos y consumidor de metadatos cuando exista. Mantener el alcance exclusivo del kernel y su arranque elemental. No se ha consultado una edición concreta del libro LFS ni ejecutado una compilación.
 
 **E:** sin evidencias experimentales nuevas. Los objetivos y versiones específicos siguen por verificar.
+
+## Referencias reservadas — entrega 0151–0158
+
+[Notas GCC-N96–N99](README.md). **H/P:** GCC-N96/N97/N98/N99: reservar una comparación de la arquitectura base del kernel vanilla con las flags efectivas de Kbuild x86 y las herramientas host; localizar los requisitos de uso de estado extendido CPU/SO y convenciones de compilación en el árbol elegido. Distinguir ISA de usuario y kernel, sin aplicar CFLAGS de usuario al kernel. Los ejemplos SPARC/V850/Visium se conservan como antecedentes comparativos, no instrucciones para amd64.
+
+**E:** sin pruebas nuevas ni apertura del laboratorio; sus propias fuentes, versión y protocolo siguen pendientes.

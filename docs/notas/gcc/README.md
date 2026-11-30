@@ -639,6 +639,48 @@ Se reabre exclusivamente la lectura experimental de los mecanismos del manual pa
 
 **Fuentes Texinfo GCC 16.1.0:** [0149](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0149-03-20-invoke.texi) · [0150](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0150-03-20-invoke.texi). Revisión temática, sin resultado experimental.
 
+**Entrega 0151–0158 (30-11-2026):** revisión de los ocho fragmentos, cuyos hashes de blob coinciden con la exportación. Traducción en [044323c](https://github.com/DeRootty/maGNUx/commit/044323c2b2df431c362309359aea4143f0f226ed). SPARC, System V, V850, VAX, Visium, VMS y VxWorks completos según la cola; x86 parcial. Se priorizan los mecanismos x86 aplicables al entorno amd64, sin nuevas hipótesis del manifiesto. E: sin ensayos nuevos.
+
+### GCC-N96 — ABI, modelos de memoria y límites materiales en SPARC/V850 (3.20, 0151–0153)
+
+**D:** SPARC -mfaster-structs cambia la alineación en contra de la ABI; -mstd-struct-return comprueba discrepancias de tamaño en modo de 32 bits. -mptr32/-mptr64 afectan al tamaño del puntero, no a la ABI completa; -mmemory-model expresa default/rmo/pso/tso/sc según el campo PSTATE.MM. V850 distingue áreas de datos de capacidad limitada, macros de objetivo y convenciones RH850/GCC (retorno, paso de estructuras y CALLT). VAX distingue formatos D_floating/G_floating; Visium distingue registros accesibles en modo usuario/supervisor; VxWorks separa kernel/RTP y selección de runtime SMP según versión.
+
+**H (pregunta experimental):** ¿Cómo se distingue un requisito de interfaz, representación, capacidad de área y modo de ejecución de una mera optimización?
+
+**P:** Lectura comparativa para G01/G02 y LFS. Solo si hay toolchain apropiada, inspeccionar macros, secciones, alineación y convenciones en objetos aislados; no ejecutar código incompatible, cambiar registros de control ni aplicar las opciones de estos objetivos a amd64. No equiparar SPARC TSO ni otros modelos a LKMM.
+
+**Fuentes Texinfo GCC 16.1.0:** [0151](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0151-03-20-invoke.texi) · [0152](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0152-03-20-invoke.texi) · [0153](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0153-03-20-invoke.texi). Revisión temática; sin resultado experimental.
+
+### GCC-N97 — x86: ISA mínima, optimización y selección efectiva de procesador (3.20, 0154–0156)
+
+**D:** En x86 -march permite emitir instrucciones que quizá no existan en otras CPU; normalmente implica -mtune salvo excepciones. Los niveles x86-64-v2/v3/v4 de la psABI usan ajuste genérico por defecto y admiten un -mtune específico. -march=native selecciona las extensiones admitidas por la máquina de compilación; -mtune=native ajusta el código dentro de la ISA seleccionada. El catálogo incluye alias, familias y extensiones; lujiazui documenta AVX/F16C no activadas por motivos de rendimiento. -mtune=generic/intel depende de la versión; no existen -march=generic ni -march=intel.
+
+**H (pregunta experimental):** ¿Qué parte de la diferencia entre dos objetos se debe a ISA, cuál a la planificación y cuál a la versión efectiva de GCC?
+
+**P:** Prioridad alta para G01/G03: realizar pares de compilación con ISA fija y ajuste variable, y con ajuste fijo e ISA variable. En un directorio aislado registrar gcc -v, -dumpmachine, -###, -Q --help=target si está disponible, macros, .i, GIMPLE/RTL cuando proceda y .s/.o. Comparar lscpu/flags visibles en la máquina o VM con las opciones observadas; no afirmar que el catálogo detecta el hardware real. No trasladar -march=native indiscriminadamente al kernel o a paquetes destinados a otras máquinas.
+
+**Fuentes Texinfo GCC 16.1.0:** [0154](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0154-03-20-invoke.texi) · [0155](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0155-03-20-invoke.texi) · [0156](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0156-03-20-invoke.texi). Revisión temática; sin resultado experimental.
+
+### GCC-N98 — x86: extensiones, detección y selección por unidad (3.20, 0156–0158)
+
+**D:** El manual exige archivos separados por arquitectura cuando una aplicación detecta CPU en ejecución y señala que la unidad de detección no debe compilarse con las opciones de extensiones. -msse4 activa SSE4.1/4.2, no SSE4A. El catálogo distingue AVX/AVX2/AVX-512/AVX10, XSAVE y variantes, SGX, PKU, instrucciones de caché, criptografía, AMX y APX; algunas opciones documentan solo intrínsecos, otras instrucciones y generación de código. El soporte declarado por GCC no acredita permiso ni disponibilidad de estado extendido en ejecución.
+
+**H (pregunta experimental):** ¿Puede verificarse la separación entre código base, variante especializada y detector antes de ejecutar el programa?
+
+**P:** G01: construir objetos separados de una operación sencilla con ISA base y una extensión confirmada por el compilador; comprobar símbolos, desensamblado y macros. Mantener el detector en ISA base. Variantes superiores pueden inspeccionarse estáticamente si el ensamblador las soporta; no ejecutarlas sin comprobar CPU y soporte del SO. G02: inspeccionar la configuración y las reglas x86 de Kbuild respecto al uso de estado de registros y no añadir flags al kernel. No convertir soporte AMX/APX, SGX o PKU en afirmación de capacidad disponible o garantía de seguridad.
+
+**Fuentes Texinfo GCC 16.1.0:** [0156](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0156-03-20-invoke.texi) · [0157](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0157-03-20-invoke.texi) · [0158](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0158-03-20-invoke.texi). Revisión temática; sin resultado experimental.
+
+### GCC-N99 — x86: representación numérica, alineación y contratos binarios (3.20, 0158–0158)
+
+**D:** -mfpmath selecciona 387, SSE o ambos (experimental); temporales x87 de 80 bits pueden producir diferencias de resultados y AVX cambia las instrucciones emitidas. -msoft-float puede seguir emitiendo códigos de operación por la convención de retorno; las bibliotecas requeridas no forman parte de GCC según la nota. -malign-double cambia layout respecto a la ABI x86-32. -m96bit-long-double/-m128bit-long-double cambian almacenamiento/alineación sin añadir precisión sobre x87 de 80 bits; -mlong-double-64/80/128 cambia tipos/convenciones según ABI.
+
+**H (pregunta experimental):** ¿Cómo distinguir tamaño de almacenamiento, precisión aritmética, alineación y convención de llamada sin confundirlos con compatibilidad funcional?
+
+**P:** G01: inspeccionar sizeof, _Alignof, offsetof válido y macros de float.h en programas de control sin interfaces incompatibles; comparar -mfpmath=sse/387 solo si la herramienta y el objetivo los admiten, con fuentes y optimización fijas. Para cambios de ABI, compilar objetos sin enlazar con bibliotecas ni módulos de ABI diferente; no ejecutar combinaciones incompatibles. G02/G03: registrar opciones efectivas y separar kernel de aplicaciones de usuario.
+
+**Fuentes Texinfo GCC 16.1.0:** [0158](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0158-03-20-invoke.texi). Revisión temática; sin resultado experimental.
+
 ## Prioridad de experimentación
 
 Primero reproducir las fases y argumentos de una unidad pequeña; después comprobar el efecto del dialecto/entorno, seguir una decisión Kconfig, seguir una decisión del gestor de construcción, y por último contrastar diagnósticos estructurados con evidencias independientes. El [cuaderno Gentoo](gentoo.md) concreta las preguntas en ensayos. Los otros cuadernos se desarrollarán con sus propias fuentes cuando llegue su turno.
@@ -676,4 +718,5 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 - Actualización exclusivamente editorial: bloques 0135–0142 publicados; cola 0001–0142 de 383, siguiente 0143 (IBM RS/6000 y PowerPC, -mpe). GCC-N86 permanece como última observación; sin nuevas inferencias ni ensayos.
 - Actualización exclusivamente editorial: bloques 0143–0150 publicados; cola 0001–0150 de 383, siguiente 0151 (SPARC, -msoft-quad-float). GCC-N86 permanece como última observación; sin nuevas inferencias ni ensayos.
 - Recuperada la evaluación experimental de 0127–0150: GCC-N87–N95 y G-N40–G-N45; referencias de lectura reservadas en Slackware, Arch y LFS. No se introducen nuevos postulados ni se ejecutan ensayos. La cola de traducción no cambia: 0150/0383, siguiente 0151.
+- Incorporados bloques 0151–0158; GCC-N96–N99 y G-N46–G-N49; referencias de lectura reservadas en Slackware, Arch y LFS. Cola 0001–0158 de 383, siguiente 0159 (x86, -malign-data=type). Sin nuevos ensayos ni postulados arquitectónicos.
 - Próximas lecturas: resto de 3.20 y secciones posteriores, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.

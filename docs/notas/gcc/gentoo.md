@@ -288,6 +288,38 @@ La opción add-output añade un destino a los existentes; format/set-output pued
 
 **H/P:** Para G01–G04 añadir a cada ficha: objetivo real, versión de GCC/binutils, opción solicitada, opción/efecto observado, fase, requisito externo, resultado y evidencia. Clasificar disponible/ausente/no aplicable/no comprobado. No sustituir la traza base ni cambiar las pruebas prioritarias: reproducir G01 en Gentoo, luego G02 y G03; G04 después. Las preguntas de otros objetivos se conservan en reserva hasta disponer de herramientas. Sin nuevos ensayos.
 
+### G-N46 — ISA y ajuste en el objetivo nativo amd64 (GCC-N97)
+
+**D:** -march, -mtune, niveles psABI, native y selección dependiente de versión. Véanse las [notas comunes](README.md) y sus fuentes GCC 16.1.0.
+
+**H/P:** Extensión de G01, después de repetir el ensayo base. Preparar directorios separados con una misma unidad C y -O2: A: -march=x86-64 -mtune=generic; B: -march=x86-64 -mtune=native; C (comparar con A): -march=native -mtune=generic. Verificar primero que las opciones existen; registrar versiones, órdenes efectivas, macros, -Q --help=target con las opciones aplicadas, .i, IR, .s/.o y desensamblado. A/B aísla ajuste; A/C, ISA seleccionada, no necesariamente todas las transformaciones internas. No exigir que .i cambie ni que una función use todas las instrucciones habilitadas. Las variantes no verificadas en la CPU/VM se inspeccionan, no se ejecutan. G03: observar CFLAGS efectivas en una receta real; no aplicar como flags globales.
+
+**E:** pendiente; no se ha ejecutado esta prueba.
+
+### G-N47 — Extensiones x86 y frontera de selección de código (GCC-N98)
+
+**D:** Opciones de extensiones, -mno-, unidades separadas para detección en ejecución, XSAVE/AVX/AMX y soporte del compilador. Véanse las [notas comunes](README.md) y sus fuentes GCC 16.1.0.
+
+**H/P:** G01: compilar detector y variante base sin extensiones adicionales; variante especializada en unidad independiente, con una extensión admitida (p. ej., AVX2 si procede). Comparar macros, objetos y desensamblado. Evitar LTO en este control para conservar la separación de unidades. No ejecutar variante sin verificar capacidades CPU/SO; no probar extensiones privilegiadas. G02: leer reglas reales de Kbuild x86 y fuentes de gestión de estado extendido sin asumir nombres de CONFIG_*; no alterar el kernel ni incorporar instrucciones SIMD a código del kernel indiscriminadamente.
+
+**E:** pendiente; no se ha ejecutado esta prueba.
+
+### G-N48 — Precisión, almacenamiento y compatibilidad ABI (GCC-N96/N99)
+
+**D:** SPARC/V850: alineación y convenciones; x86: -mfpmath, long double, -malign-double y retornos de coma flotante. Véanse las [notas comunes](README.md) y sus fuentes GCC 16.1.0.
+
+**H/P:** G01: construir unidades aisladas con datos simples, inspeccionar macros de precisión, sizeof, alineación y layout; comparar SSE/387 únicamente si el compilador lo admite, manteniendo opciones matemáticas y optimización fijas. No enlazar ABI discrepantes; para x86-32 comprobar multilib o limitarse a compilación sin cabeceras de sistema. G02/G03: distinguir flags del kernel de las bibliotecas y aplicaciones. No confundir 128 bits de almacenamiento con 128 bits de precisión.
+
+**E:** pendiente; no se ha ejecutado esta prueba.
+
+### G-N49 — Inventario de condiciones externas del compilador (GCC-N96/N98)
+
+**D:** Modos SPARC, Visium y VxWorks; modelo de memoria y requisitos de ejecución; las extensiones x86 habilitadas no prueban capacidad efectiva del hardware. Véanse las [notas comunes](README.md) y sus fuentes GCC 16.1.0.
+
+**H/P:** G02/G04: incorporar a las fichas ya propuestas el objetivo, ISA efectiva, soporte documentado de CPU y SO, ABI, ensamblador/enlazador, consumidor del artefacto y limitaciones. Solo inspección de fuentes y objetos no instalados; no ejecutar código privilegiado ni emular erratas. Los otros objetivos quedan como controles comparativos sujetos a toolchain; no se abre otro ensayo ni se modifica el objetivo amd64.
+
+**E:** pendiente; no se ha ejecutado esta prueba.
+
 ## 3. Matriz de decisiones y evidencias
 
 | Decisión o cambio | Evidencia mínima | Qué no permite concluir |
@@ -328,4 +360,4 @@ Integrar evidencia real con el [registro del laboratorio](../../laboratorios/gen
 
 El archivo [integracion-gentoo.md](../../laboratorios/gentoo/aula-gcc/integracion-gentoo.md) muestra delimitadores Markdown anómalos (backticks y signos §) en su tabla A02–A08; no se ha corregido aquí porque la revisión actual abre un cuaderno de notas, no modifica la guía de estudio. Las notas editoriales de las secciones traducidas registran discrepancias del original; comprobarlas contra el HTML oficial antes de usar ejemplos como evidencia.
 
-**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0151, sección 3.20 parcial, SPARC, entrada -msoft-quad-float. Los bloques 0127–0150 se publicaron sin añadir notas conceptuales; la evaluación experimental se recupera mediante G-N40–G-N45, sin modificar el corte de traducción. La sección 3.19 (0089–0094) queda completa según la cola, pendiente de revisión. La sección 3.18 (0085–0088) queda completa según la cola, pendiente de revisión. La sección 3.17 (0082–0084, incluida cppdiropts.texi) queda completa según la cola, pendiente de revisión. La sección 3.16 (0079–0081) queda completa según la cola, pendiente de revisión. La sección 3.14 (0074–0078, incluida cppopts.texi) queda completa según la cola, pendiente de revisión; 3.15 ya estaba traducida. La sección 3.13 (0067–0073) queda completa según la cola, pendiente de revisión. La sección 3.12 (0052–0066) queda completa según la cola, pendiente de revisión. Las secciones 3.9 (0021–0042), 3.10 (0043–0048) y 3.11 (0049–0051) quedan completas según la cola, pendientes de revisión. G-N14–G-N45 son propuestas de contraste, no ensayos ejecutados.
+**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0159, sección 3.20 parcial, x86, entrada -malign-data=type. Incorporadas G-N46–G-N49 para 0151–0158; se mantiene la prioridad G01, luego G02/G03 y G04 propuesto. Los bloques 0127–0150 se publicaron sin añadir notas conceptuales; la evaluación experimental se recupera mediante G-N40–G-N45, sin modificar el corte de traducción. La sección 3.19 (0089–0094) queda completa según la cola, pendiente de revisión. La sección 3.18 (0085–0088) queda completa según la cola, pendiente de revisión. La sección 3.17 (0082–0084, incluida cppdiropts.texi) queda completa según la cola, pendiente de revisión. La sección 3.16 (0079–0081) queda completa según la cola, pendiente de revisión. La sección 3.14 (0074–0078, incluida cppopts.texi) queda completa según la cola, pendiente de revisión; 3.15 ya estaba traducida. La sección 3.13 (0067–0073) queda completa según la cola, pendiente de revisión. La sección 3.12 (0052–0066) queda completa según la cola, pendiente de revisión. Las secciones 3.9 (0021–0042), 3.10 (0043–0048) y 3.11 (0049–0051) quedan completas según la cola, pendientes de revisión. G-N14–G-N49 son propuestas de contraste, no ensayos ejecutados.

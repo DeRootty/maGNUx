@@ -21,3 +21,9 @@ A partir de los bloques 0127–0150 de GCC 16.1.0, [GCC-N87–N95](README.md), s
 - Instrumentación (GCC-N94): verificar disponibilidad del GCC efectivo y consumidor de metadatos antes de plantear un ensayo. No se ha consultado un SlackBuild concreto ni ejecutado pruebas.
 
 **E:** sin evidencias experimentales nuevas. Los objetivos y versiones específicos siguen por verificar.
+
+## Referencias reservadas — entrega 0151–0158
+
+[Notas GCC-N96–N99](README.md). **H/P:** GCC-N97/N98: reservar comparación de arquitectura base y ajuste de CPU en un SlackBuild real cuando se abra el laboratorio. Registrar receta, variables y órdenes, macros y objetos; no asumir que el paquete debe usar -march=native ni que los binarios especializados son portables. GCC-N96/N99: contrastar ABI y bibliotecas efectivas en construcciones aisladas; sin trasladar resultados de Gentoo.
+
+**E:** sin pruebas nuevas ni apertura del laboratorio; sus propias fuentes, versión y protocolo siguen pendientes.

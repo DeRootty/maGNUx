@@ -21,3 +21,9 @@ A partir de los bloques 0127–0150 de GCC 16.1.0, [GCC-N87–N95](README.md), s
 - Instrumentación (GCC-N94): estudiar solo en artefactos de una construcción aislada el soporte real de secciones y símbolos de perfilado. No se ha consultado un PKGBUILD concreto ni ejecutado pruebas.
 
 **E:** sin evidencias experimentales nuevas. Los objetivos y versiones específicos siguen por verificar.
+
+## Referencias reservadas — entrega 0151–0158
+
+[Notas GCC-N96–N99](README.md). **H/P:** GCC-N97/N98: reservar inspección de PKGBUILD/makepkg.conf y flags efectivas para distinguir la arquitectura mínima de la optimización; comprobar metadatos de un paquete y variantes por unidad si existen. GCC-N99: investigar compatibilidad ABI de una interfaz documentada sin mezclar objetos incompatibles. No se afirma una política actual de Arch sin consultar sus fuentes.
+
+**E:** sin pruebas nuevas ni apertura del laboratorio; sus propias fuentes, versión y protocolo siguen pendientes.
