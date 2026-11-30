@@ -2,7 +2,24 @@
 
 > [🏠 Inicio](../README.md) · [📚 Documentación](README.md)
 
-**Fecha de corte histórico:** 23 de noviembre de 2026. **Actualización:** 29 de noviembre de 2026. **Alcance:** ramas observadas del repositorio DeRootty/maGNUx y su relación con la rama predeterminada master. No se han efectuado fusiones ni eliminaciones de ramas en esta auditoría.
+**Fecha de corte histórico:** 23 de noviembre de 2026. **Actualización:** 30 de noviembre de 2026. **Alcance:** ramas observadas del repositorio DeRootty/maGNUx y su relación con la rama predeterminada master. No se han efectuado fusiones ni eliminaciones de ramas en esta auditoría.
+
+## Auditoría de publicación — 30 de noviembre de 2026
+
+**Corte comparado:** [master, 0a04b8c](https://github.com/DeRootty/maGNUx/commit/0a04b8cfdc6a1141940badbbb965a9c5a9b3042c), 12:21 CET. Las cifras siguientes son las de ese corte, previo a los commits de esta revisión.
+
+| Rama | Commits exclusivos / exclusivos de master | Decisión |
+|---|---:|---|
+| master | 0 / 0 | Publicación principal. |
+| docs/nav-final-candidate | 0 / 315 | Ya integrada. |
+| archive/absorbed-docs-2026-05-26 | 1 / 329 | Archivo histórico; conservar. |
+| docs/alfa-helice-continuidad-20261125 | 16 / 269 | Revisar selectivamente; equivalencia integral no certificada. |
+| feature/rgba-trilobytes-alpha | 25 / 269 | Mantener material de trabajo separado del corpus aprobado; no fusionar masivamente. |
+| export-gcc-16.1.0-pendientes | 1 / 257 | Exportación original; conservar sin fusionar. |
+
+Se agotó la paginación de ramas: seis ramas. El registro GCC contiene 126 filas consecutivas, 0001–0126, equivalentes al 32,90 % de los 383 fragmentos de la cola original (257 pendientes, no porcentaje de la obra completa). El índice del manual, las notas GCC hasta GCC-N86 y Gentoo hasta G-N39 coinciden en la continuación 0127, MIPS, opción -mcrc. No se repitió el cotejo independiente de todos los blobs, ni la revisión humana o HTML, ni se ejecutaron ensayos.
+
+Se constató la presencia de las aportaciones del 28 de noviembre sobre legitimidad del kernel, economía de ingeniería y LinuxZ. Se añadió al [epílogo](manifesto/EPILOGO.md#29-de-noviembre--ram-semiótica-token-y-feed) el registro resumido de las precisiones atribuidas al autor sobre ID–Action–Reaction, Token, Feed y tablas semióticas, mediante [30b2fd2](https://github.com/DeRootty/maGNUx/commit/30b2fd264f327e7f1e8dfcbf4c0b897ad15b3357), con [enlace desde xGNUpeD](https://github.com/DeRootty/maGNUx/commit/ec787fe94ff9c31863db6e05898cf6d67734df1d). Se conserva pendiente la recuperación íntegra de la conversación, las aportaciones asistidas y la formalización. No se alteraron ramas de trabajo ni se realizó despliegue web externo. El árbol y las comprobaciones del 29 de noviembre conservan su condición de instantáneas históricas; no se certifica una nueva auditoría exhaustiva de enlaces, archivos ni implementación.
 
 ## Auditoría de publicación — 29 de noviembre de 2026
 
