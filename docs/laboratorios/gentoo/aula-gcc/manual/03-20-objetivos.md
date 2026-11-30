@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0095–0124; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [invoke.texi, líneas 21145–28724](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L28724), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`. GCC 16.1.0.
+**Estado:** traducción parcial, bloques 0095–0126; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [invoke.texi, líneas 21145–29287](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L29287), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`. GCC 16.1.0.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0095, invoke.texi 21145–21414 -->
@@ -8299,10 +8299,565 @@ Selecciona el modelo de aplicación app-model. Los modelos válidos son:
 
 Ejecutable normal (valor predeterminado), utiliza código de arranque `crt0.o`.
 
+
+<!-- Bloque 0125, invoke.texi 28725–28995 -->
+
+#### xmdstub
+
+Para utilizar con el agente intrusivo de depuración por software basado en Xilinx Microprocessor Debugger (XMD), denominado xmdstub. Utiliza el archivo de arranque `crt1.o` y establece la dirección de inicio del programa en 0x800.
+
+#### bootstrap
+
+Para aplicaciones cargadas mediante un cargador de arranque. Este modelo utiliza el archivo de arranque `crt2.o`, que no contiene un manejador de vector de reinicio del procesador. Es adecuado para transferir el control al cargador de arranque en lugar de a la aplicación cuando se reinicia el procesador.
+
+#### novectors
+
+Para aplicaciones que no requieren ninguno de los vectores MicroBlaze. Puede ser útil para aplicaciones que se ejecutan dentro de una aplicación de monitorización. Este modelo utiliza `crt3.o` como archivo de arranque.
+
+<!-- @end table -->
+
+<!-- @opindex mxl-prefetch -->
+
+<!-- @opindex mno-xl-prefetch -->
+
+### -mxl-prefetch
+
+Habilita la inserción de instrucciones de precarga (`wic`) en los lugares de llamada.
+
+<!-- @opindex mpic-data-is-text-relative -->
+
+<!-- @opindex mno-pic-data-is-text-relative -->
+
+### -mpic-data-is-text-relative
+
+Presupone que el desplazamiento entre los segmentos de texto y datos es fijo en tiempo de enlace estático. Permite referenciar datos mediante un desplazamiento desde la dirección de comienzo del texto en lugar de GOT, ya que no se admite direccionamiento relativo al PC.
+
+<!-- @end table -->
+
+<!-- @node MIPS Options -->
+
+<!-- @subsection MIPS Options -->
+
+## MIPS — Opciones
+
+<!-- @cindex MIPS options -->
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex EB -->
+
+<!-- @opindex meb -->
+
+<!-- @opindex mno-el -->
+
+### -EB
+
+### -meb
+
+Genera código big-endian.
+
+<!-- @opindex EL -->
+
+<!-- @opindex mel -->
+
+### -EL
+
+### -mel
+
+Genera código little-endian. Es el valor predeterminado para configuraciones `mips*el-*-*`.
+
+<!-- @opindex march -->
+
+### -march=arch
+
+Genera código que se ejecuta en arch, que puede ser el nombre de una ISA MIPS genérica o de un procesador particular. Los nombres de ISA son: `mips1`, `mips2`, `mips3`, `mips4`, `mips32`, `mips32r2`, `mips32r3`, `mips32r5`, `mips32r6`, `mips64`, `mips64r2`, `mips64r3`, `mips64r5`, `mips64r6`. Los nombres de procesador son: `4kc`, `4km`, `4kp`, `4ksc`, `4kec`, `4kem`, `4kep`, `4ksd`, `5kc`, `5kf`, `20kc`, `24kc`, `24kf2_1`, `24kf1_1`, `24kec`, `24kef2_1`, `24kef1_1`, `34kc`, `34kf2_1`, `34kf1_1`, `34kn`, `74kc`, `74kf2_1`, `74kf1_1`, `74kf3_2`, `1004kc`, `1004kf2_1`, `1004kf1_1`, `i6400`, `i6500`, `interaptiv`, `loongson2e`, `loongson2f`, `loongson3a`, `gs464`, `gs464e`, `gs264e`, `m4k`, `m14k`, `m14kc`, `m14ke`, `m14kec`, `m5100`, `m5101`, `octeon`, `octeon+`, `octeon2`, `octeon3`, `orion`, `p5600`, `p6600`, `r2000`, `r3000`, `r3900`, `r4000`, `r4400`, `r4600`, `r4650`, `r4700`, `r5900`, `r6000`, `r8000`, `rm7000`, `rm9000`, `r10000`, `r12000`, `r14000`, `r16000`, `sb1`, `sr71000`, `vr4100`, `vr4111`, `vr4120`, `vr4130`, `vr4300`, `vr5000`, `vr5400`, `vr5500`, `xlr`, `xlp`. `allegrex`, el valor especial `from-abi` selecciona la arquitectura más compatible con la ABI seleccionada (es decir, `mips1` para ABI de 32 bits y `mips3` para ABI de 64 bits).
+
+La cadena de herramientas nativa Linux/GNU admite también el valor `native`, que selecciona la mejor opción de arquitectura para el procesador anfitrión. `-march=native` no tiene efecto si GCC no reconoce el procesador.
+
+En los nombres de procesador, un `000` final puede abreviarse como `k` (por ejemplo, `-march=r2k`). Los prefijos son opcionales y `vr` puede escribirse `r`.
+
+Los nombres de la forma `nf2_1` se refieren a procesadores con FPU a la mitad de la frecuencia del núcleo, los de la forma `nf1_1` a procesadores con FPU a la misma frecuencia que el núcleo, y los de la forma `nf3_2` a procesadores con FPU a una frecuencia en proporción 3:2 respecto del núcleo. Por razones de compatibilidad, `nf` se acepta como sinónimo de `nf2_1`, mientras que `nx` y `bfx` se aceptan como sinónimos de `nf1_1`.
+
+GCC define dos macros a partir del valor de esta opción. La primera es `_MIPS_ARCH`, que da el nombre de la arquitectura objetivo como cadena. La segunda tiene la forma `_MIPS_ARCH_foo`, donde foo es el valor de `_MIPS_ARCH` en mayúsculas. Por ejemplo, `-march=r2000` establece `_MIPS_ARCH` en `"r2000"` y define la macro `_MIPS_ARCH_R2000`.
+
+Obsérvese que la macro `_MIPS_ARCH` utiliza los nombres de procesador indicados anteriormente. Es decir, tiene el prefijo completo y no abrevia `000` como `k`. En el caso de `from-abi`, la macro nombra la arquitectura resuelta (`"mips1"` o `"mips3"`). Nombra la arquitectura predeterminada cuando no se proporciona `-march`.
+
+<!-- @opindex mtune -->
+
+### -mtune=arch
+
+Optimiza para arch. Entre otras cosas, controla cómo se planifican las instrucciones y el coste percibido de las operaciones aritméticas. La lista de valores de arch es la misma que para `-march`.
+
+Cuando no se utiliza esta opción, GCC optimiza para el procesador especificado mediante `-march`. Al utilizar conjuntamente `-march` y `-mtune`, puede generarse código que se ejecute en una familia de procesadores, pero optimizado para un miembro particular de dicha familia.
+
+`-mtune` define las macros `_MIPS_TUNE` y `_MIPS_TUNE_foo`, que funcionan de la misma manera que las de `-march` descritas arriba.
+
+<!-- @opindex mips1 -->
+
+### -mips1
+
+Equivale a `-march=mips1`.
+
+<!-- @opindex mips2 -->
+
+### -mips2
+
+Equivale a `-march=mips2`.
+
+<!-- @opindex mips3 -->
+
+### -mips3
+
+Equivale a `-march=mips3`.
+
+<!-- @opindex mips4 -->
+
+### -mips4
+
+Equivale a `-march=mips4`.
+
+<!-- @opindex mips32 -->
+
+### -mips32
+
+Equivale a `-march=mips32`.
+
+<!-- @opindex mips32r3 -->
+
+### -mips32r3
+
+Equivale a `-march=mips32r3`.
+
+<!-- @opindex mips32r5 -->
+
+### -mips32r5
+
+Equivale a `-march=mips32r5`.
+
+<!-- @opindex mips32r6 -->
+
+### -mips32r6
+
+Equivale a `-march=mips32r6`.
+
+<!-- @opindex mips64 -->
+
+### -mips64
+
+Equivale a `-march=mips64`.
+
+<!-- @opindex mips64r2 -->
+
+### -mips64r2
+
+Equivale a `-march=mips64r2`.
+
+<!-- @opindex mips64r3 -->
+
+### -mips64r3
+
+Equivale a `-march=mips64r3`.
+
+<!-- @opindex mips64r5 -->
+
+### -mips64r5
+
+Equivale a `-march=mips64r5`.
+
+<!-- @opindex mips64r6 -->
+
+### -mips64r6
+
+Equivale a `-march=mips64r6`.
+
+<!-- @opindex mips16 -->
+
+<!-- @opindex mno-mips16 -->
+
+### -mips16
+
+### -mno-mips16
+
+Genera (o no) código MIPS16. Si el objetivo de GCC es una arquitectura MIPS32 o MIPS64, utiliza MIPS16e ASE.
+
+La generación de código MIPS16 también puede controlarse por función mediante los atributos `mips16` y `nomips16`. Véase «Atributos MIPS» para más información.
+
+<!-- @opindex mmips16e2 -->
+
+<!-- @opindex mno-mips16e2 -->
+
+### -mmips16e2
+
+### -mno-mips16e2
+
+Utiliza (o no) MIPS16e2 ASE. Esta opción modifica el comportamiento de `-mips16` para que se dirija a MIPS16e2 ASE.
+
+<!-- @opindex mflip-mips16 -->
+
+<!-- @opindex mno-flip-mips16 -->
+
+### -mflip-mips16
+
+### -mflip-mips16
+
+Genera código MIPS16 en funciones alternas. Se proporciona para pruebas de regresión de generación de código mixto MIPS16/no MIPS16 y no está destinada al uso ordinario al compilar código de usuario.
+
+<!-- @opindex minterlink-compressed -->
+
+<!-- @opindex mno-interlink-compressed -->
+
+### -minterlink-compressed
+
+### -mno-interlink-compressed
+
+Requiere (o no) que el código que utiliza la ISA MIPS estándar (sin comprimir) sea compatible en el enlace con código MIPS16 y microMIPS, y viceversa.
+
+Por ejemplo, el código que utiliza la codificación ISA estándar no puede saltar directamente a código MIPS16 o microMIPS: debe utilizar una llamada o un salto indirecto. Por tanto, `-minterlink-compressed` deshabilita los saltos directos salvo que GCC sepa que el destino no está comprimido.
+
+<!-- @opindex minterlink-mips16 -->
+
+<!-- @opindex mno-interlink-mips16 -->
+
+### -minterlink-mips16
+
+### -mno-interlink-mips16
+
+Alias de `-minterlink-compressed` y `-mno-interlink-compressed`. Estas opciones son anteriores a microMIPS ASE y se conservan por retrocompatibilidad.
+
+<!-- @opindex mabi -->
+
+### -mabi=32
+
+### -mabi=o64
+
+### -mabi=n32
+
+### -mabi=64
+
+### -mabi=eabi
+
+Genera código para la ABI indicada.
+
+Obsérvese que EABI tiene una variante de 32 bits y otra de 64 bits. GCC genera normalmente código de 64 bits al seleccionar una arquitectura de 64 bits, pero puede utilizar `-mgp32` para obtener código de 32 bits.
+
+Para información sobre la ABI O64, véase https://gcc.gnu.org/projects/mipso64-abi.html.
+
+GCC admite una variante de la ABI o32 en la que los registros de coma flotante tienen 64 bits en lugar de 32. Puede seleccionar esta combinación mediante `-mabi=32` `-mfp64`. Esta ABI depende de las instrucciones `mthc1` y `mfhc1` y, por ello, solo se admite para procesadores MIPS32R2, MIPS32R3 y MIPS32R5.
+
+Las asignaciones de registros para argumentos y valores de retorno permanecen iguales, pero cada valor escalar se pasa en un único registro de 64 bits en lugar de un par de registros de 32 bits. Por ejemplo, los valores escalares de coma flotante se retornan solo en `$f0`, no en un par `$f0`/`$f1`. El conjunto de registros preservados por las llamadas también permanece igual, en el sentido de que se guardan los registros de doble precisión de número par.
+
+<!-- Bloque 0126, invoke.texi 28996–29287 -->
+
+Se admiten dos variantes adicionales de la ABI o32 para permitir la transición de registros de 32 a 64 bits: FPXX (`-mfpxx`) y FP64A (`-mfp64` `-mno-odd-spreg`). La extensión FPXX exige que todo el código se ejecute correctamente tanto con registros de 32 como de 64 bits. El código puede enlazarse con FP32 o FP64, pero no con ambos. FP64A es similar a FP64, pero prohíbe el uso de registros de precisión simple de número impar. Puede utilizarse conjuntamente con el modo `FRE` de las FPU de procesadores MIPS32R5 y permite que código FP32 y FP64A se enlace y ejecute en el mismo proceso sin cambiar los modos de FPU.
+
+<!-- @opindex mabicalls -->
+
+<!-- @opindex mno-abicalls -->
+
+### -mabicalls
+
+### -mno-abicalls
+
+Genera (o no) código adecuado para objetos dinámicos al estilo SVR4. `-mabicalls` es el valor predeterminado para sistemas basados en SVR4.
+
+<!-- @opindex mshared -->
+
+<!-- @opindex mno-shared -->
+
+### -mshared
+
+### -mno-shared
+
+Genera (o no) código totalmente independiente de posición que, por tanto, puede enlazarse en bibliotecas compartidas. Solo afecta a `-mabicalls`.
+
+Tradicionalmente todo el código `-mabicalls` ha sido independiente de posición, con independencia de opciones como `-fPIC` y `-fpic`. Sin embargo, como extensión, la cadena de herramientas GNU permite a los ejecutables utilizar accesos absolutos para símbolos de enlace local. También puede utilizar secuencias de inicialización de GP más cortas y generar llamadas directas a funciones definidas localmente. Este modo se selecciona mediante `-mno-shared`.
+
+`-mno-shared` depende de binutils 2.16 o superior y genera objetos que solo pueden enlazarse mediante el enlazador GNU. Sin embargo, la opción no afecta a la ABI del ejecutable final, solo a la ABI de los objetos reubicables. Utilizar `-mno-shared` generalmente hace que los ejecutables sean más pequeños y rápidos.
+
+`-mshared` es el valor predeterminado.
+
+<!-- @opindex mplt -->
+
+<!-- @opindex mno-plt -->
+
+### -mplt
+
+### -mno-plt
+
+Presupone (o no) que los enlazadores estático y dinámico admiten PLT y reubicaciones de copia. Solo afecta a `-mno-shared -mabicalls`. Para la ABI n64, no tiene efecto sin `-msym32`.
+
+Puede establecer `-mplt` como valor predeterminado configurando GCC con `--with-mips-plt`. En otro caso, el valor predeterminado es `-mno-plt`.
+
+<!-- @opindex mxgot -->
+
+<!-- @opindex mno-xgot -->
+
+### -mxgot
+
+### -mno-xgot
+
+Levanta (o no) las restricciones habituales del tamaño de la tabla global de desplazamientos.
+
+Normalmente GCC utiliza una sola instrucción para cargar valores de GOT. Aunque es relativamente eficiente, solo funciona si GOT es menor de unos 64k. Una tabla mayor hace que el enlazador informe de un error como:
+
+<!-- @cindex relocation truncated to fit (MIPS) -->
+
+<!-- @smallexample -->
+
+~~~text
+relocation truncated to fit: R_MIPS_GOT16 foobar
+~~~
+
+<!-- @end smallexample -->
+
+Si sucede, debería recompilar su código con `-mxgot`. Funciona con GOT muy grandes, aunque el código es menos eficiente, ya que necesita tres instrucciones para obtener el valor de un símbolo global.
+
+Obsérvese que algunos enlazadores pueden crear varias GOT. Con uno de ellos solo debería necesitar `-mxgot` cuando un único archivo objeto accede a más de 64k de entradas GOT. Muy pocos lo hacen.
+
+Estas opciones no tienen efecto salvo que GCC genere código independiente de posición.
+
+<!-- @opindex mgp32 -->
+
+### -mgp32
+
+Presupone que los registros de propósito general tienen 32 bits de anchura.
+
+<!-- @opindex mgp64 -->
+
+### -mgp64
+
+Presupone que los registros de propósito general tienen 64 bits de anchura.
+
+<!-- @opindex mfp32 -->
+
+### -mfp32
+
+Presupone que los registros de coma flotante tienen 32 bits de anchura.
+
+<!-- @opindex mfp64 -->
+
+### -mfp64
+
+Presupone que los registros de coma flotante tienen 64 bits de anchura.
+
+<!-- @opindex mfpxx -->
+
+### -mfpxx
+
+No presupone la anchura de los registros de coma flotante.
+
+<!-- @opindex mhard-float -->
+
+### -mhard-float
+
+Utiliza instrucciones del coprocesador de coma flotante.
+
+<!-- @opindex msoft-float -->
+
+### -msoft-float
+
+No utiliza instrucciones del coprocesador de coma flotante. En su lugar implementa los cálculos de coma flotante mediante llamadas a biblioteca.
+
+<!-- @opindex mno-float -->
+
+### -mno-float
+
+Equivale a `-msoft-float`, pero afirma además que el programa compilado no realiza ninguna operación de coma flotante. Actualmente solo se admite en algunas configuraciones MIPS bare-metal, donde puede seleccionar un conjunto especial de bibliotecas que carecen de todo soporte de coma flotante (incluidos, por ejemplo, los formatos de coma flotante de `printf`). Si el código compilado con `-mno-float` contiene accidentalmente operaciones de coma flotante, es probable que sufra un fallo en tiempo de enlace o de ejecución.
+
+<!-- @opindex msingle-float -->
+
+### -msingle-float
+
+Presupone que el coprocesador de coma flotante solo admite operaciones de precisión simple.
+
+<!-- @opindex mdouble-float -->
+
+### -mdouble-float
+
+Presupone que el coprocesador de coma flotante admite operaciones de doble precisión. Es el valor predeterminado.
+
+<!-- @opindex modd-spreg -->
+
+<!-- @opindex mno-odd-spreg -->
+
+### -modd-spreg
+
+### -mno-odd-spreg
+
+Habilita el uso de registros de coma flotante de precisión simple de número impar para la ABI o32. Es el valor predeterminado para procesadores que se sabe que admiten estos registros. Al utilizar la ABI o32 FPXX, se establece `-mno-odd-spreg` por defecto.
+
+<!-- @opindex mabs=2008 -->
+
+<!-- @opindex mabs=legacy -->
+
+### -mabs=2008
+
+### -mabs=legacy
+
+Estas opciones controlan el tratamiento de los datos especiales de coma flotante IEEE 754 que no son números (NaN) mediante las instrucciones máquina `abs.fmt` y `neg.fmt`.
+
+Por defecto, o cuando se utiliza `-mabs=legacy`, se selecciona el tratamiento heredado. En este caso estas instrucciones se consideran aritméticas y se evitan donde se requiere un funcionamiento correcto y el operando de entrada podría ser NaN. En su lugar se utiliza una secuencia más larga de instrucciones que manipulan manualmente el bit de signo del dato de coma flotante, salvo que también se haya especificado `-ffinite-math-only`.
+
+`-mabs=2008` selecciona el tratamiento IEEE 754-2008. En este caso las instrucciones se consideran no aritméticas y, por tanto, funcionan correctamente en todos los casos, incluido en particular aquel en que el operando de entrada es NaN. Por ello se utilizan siempre para las operaciones respectivas.
+
+<!-- @opindex mnan=2008 -->
+
+<!-- @opindex mnan=legacy -->
+
+### -mnan=2008
+
+### -mnan=legacy
+
+Estas opciones controlan la codificación de los datos especiales de coma flotante IEEE 754 que no son números (NaN).
+
+`-mnan=legacy` selecciona la codificación heredada. En este caso los NaN silenciosos (qNaN) se indican mediante el primer bit del campo de significando final a 0, mientras que los NaN señalizadores (sNaN) se indican mediante ese bit a 1.
+
+`-mnan=2008` selecciona la codificación IEEE 754-2008. En este caso los qNaN se indican mediante el primer bit del campo de significando final a 1, mientras que los sNaN se indican mediante ese bit a 0.
+
+El valor predeterminado es `-mnan=legacy` salvo que GCC se haya configurado con `--with-nan=2008`.
+
+<!-- @opindex mllsc -->
+
+<!-- @opindex mno-llsc -->
+
+### -mllsc
+
+### -mno-llsc
+
+Utiliza (o no) las instrucciones `ll`, `sc` y `sync` para implementar funciones incorporadas de memoria atómica. Cuando no se especifica ninguna de las dos opciones, GCC utiliza las instrucciones si la arquitectura objetivo las admite.
+
+`-mllsc` es útil si el entorno de ejecución puede emular las instrucciones, y `-mno-llsc` puede ser útil al compilar para ISA no estándar. Puede establecer cualquiera de las dos opciones como predeterminada configurando GCC con `--with-llsc` y `--without-llsc`, respectivamente. `--with-llsc` es el valor predeterminado de algunas configuraciones; véase la documentación de instalación.
+
+<!-- @opindex mdsp -->
+
+<!-- @opindex mno-dsp -->
+
+### -mdsp
+
+### -mno-dsp
+
+Utiliza (o no) la revisión 1 de MIPS DSP ASE. Véase «Funciones incorporadas MIPS DSP». Define la macro de preprocesador `__mips_dsp`. También define `__mips_dsp_rev` como 1.
+
+<!-- @opindex mdspr2 -->
+
+<!-- @opindex mno-dspr2 -->
+
+### -mdspr2
+
+### -mno-dspr2
+
+Utiliza (o no) la revisión 2 de MIPS DSP ASE. Véase «Funciones incorporadas MIPS DSP». Define las macros de preprocesador `__mips_dsp` y `__mips_dspr2`. También define `__mips_dsp_rev` como 2.
+
+<!-- @opindex msmartmips -->
+
+<!-- @opindex mno-smartmips -->
+
+### -msmartmips
+
+### -mno-smartmips
+
+Utiliza (o no) MIPS SmartMIPS ASE.
+
+<!-- @opindex mpaired-single -->
+
+<!-- @opindex mno-paired-single -->
+
+### -mpaired-single
+
+### -mno-paired-single
+
+Utiliza (o no) instrucciones de coma flotante de precisión simple emparejada. Véase «Soporte MIPS Paired-Single». Requiere que esté habilitado el soporte hardware de coma flotante.
+
+<!-- @opindex mdmx -->
+
+<!-- @opindex mno-mdmx -->
+
+### -mdmx
+
+### -mno-mdmx
+
+Utiliza (o no) instrucciones MIPS Digital Media Extension. Solo puede utilizarse al generar código de 64 bits y requiere que esté habilitado el soporte hardware de coma flotante.
+
+<!-- @opindex mips3d -->
+
+<!-- @opindex mno-mips3d -->
+
+### -mips3d
+
+### -mno-mips3d
+
+Utiliza (o no) MIPS-3D ASE. Véase «Funciones incorporadas MIPS-3D». La opción `-mips3d` implica `-mpaired-single`.
+
+<!-- @opindex mmicromips -->
+
+<!-- @opindex mno-mmicromips -->
+
+### -mmicromips
+
+### -mno-micromips
+
+Genera (o no) código microMIPS.
+
+La generación de código microMIPS también puede controlarse por función mediante los atributos `micromips` y `nomicromips`. Véase «Atributos MIPS» para más información.
+
+<!-- @opindex mmt -->
+
+<!-- @opindex mno-mt -->
+
+### -mmt
+
+### -mno-mt
+
+Utiliza (o no) instrucciones MT Multithreading.
+
+<!-- @opindex mmcu -->
+
+<!-- @opindex mno-mcu -->
+
+### -mmcu
+
+### -mno-mcu
+
+Utiliza (o no) instrucciones MIPS MCU ASE.
+
+<!-- @opindex meva -->
+
+<!-- @opindex mno-eva -->
+
+### -meva
+
+### -mno-eva
+
+Utiliza (o no) instrucciones MIPS Enhanced Virtual Addressing.
+
+<!-- @opindex mvirt -->
+
+<!-- @opindex mno-virt -->
+
+### -mvirt
+
+### -mno-virt
+
+Utiliza (o no) instrucciones MIPS Virtualization (VZ).
+
+<!-- @opindex mxpa -->
+
+<!-- @opindex mno-xpa -->
+
+### -mxpa
+
+### -mno-xpa
+
+Utiliza (o no) instrucciones MIPS eXtended Physical Address (XPA).
+
+<!-- @opindex mcrc -->
+
+<!-- @opindex mno-crc -->
+
 ---
 
-**Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los adjuntos 0095–0102 coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM queda completo en 0106; AVR en 0111; Blackfin, C6X, CRIS, C-SKY, Cygwin/MinGW, Darwin, DEC Alpha, eBPF, FR30, FRV, FT32, GNU/Linux y H8/300 quedan completos según esta secuencia; HPPA continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; queda abierta la tabla de opciones HPPA al final. Los ocho adjuntos 0103–0110 coinciden por SHA de blob con la rama de exportación. Se incorpora avr-mmcu.texi (copyright © 2012–2026 FSF, generado automáticamente) en el punto @include; los 17 grupos y nombres de dispositivos se conservan. Se conserva la discrepancia del original entre CVE-2021-365465 en el texto y 2021-35465 en la opción, así como -fstack-protector-guard=tls y -mno-apcs-leaf-frame, pendientes de cotejo. Los ejemplos se conservan con escapes Texinfo decodificados. Los ocho adjuntos 0111–0118 coinciden por SHA de blob con la rama de exportación, comprobados sobre los archivos recibidos. Se mantienen los nombres de opciones, variantes y valores, incluyendo las grafías -mno-divdu/-mdivdu en C-SKY y la descripción repetida de instrucciones de coprocesador para -mcache; se conserva la referencia bfin-elf en FRV. No se corrigen las posibles erratas sin cotejo. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
+**Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los adjuntos 0095–0102 coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM queda completo en 0106; AVR en 0111; Blackfin, C6X, CRIS, C-SKY, Cygwin/MinGW, Darwin, DEC Alpha, eBPF, FR30, FRV, FT32, GNU/Linux y H8/300 quedan completos según esta secuencia; HPPA, IA-64, LM32, LoongArch, LynxOS, M32C, M32R/D, M680x0, MCore y MicroBlaze quedan completos según la secuencia; MIPS continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; queda abierta la tabla de opciones MIPS al final. Los ocho adjuntos 0103–0110 coinciden por SHA de blob con la rama de exportación. Se incorpora avr-mmcu.texi (copyright © 2012–2026 FSF, generado automáticamente) en el punto @include; los 17 grupos y nombres de dispositivos se conservan. Se conserva la discrepancia del original entre CVE-2021-365465 en el texto y 2021-35465 en la opción, así como -fstack-protector-guard=tls y -mno-apcs-leaf-frame, pendientes de cotejo. Los ejemplos se conservan con escapes Texinfo decodificados. Los ocho adjuntos 0111–0118 coinciden por SHA de blob con la rama de exportación, comprobados sobre los archivos recibidos. Se mantienen los nombres de opciones, variantes y valores, incluyendo las grafías -mno-divdu/-mdivdu en C-SKY y la descripción repetida de instrucciones de coprocesador para -mcache; se conserva la referencia bfin-elf en FRV. No se corrigen las posibles erratas sin cotejo. Los ocho adjuntos 0119–0126 coinciden por SHA de blob con la rama de exportación, comprobados con git hash-object. Se conservan las 23 filas ColdFire, los ejemplos de reubicación y las posibles erratas originales (incluidas las grafías 68832, mno-id-shared-libary, libsim.a) y la descripción de -m68020-60). El índice mpcrel del original no tiene @item; se proporciona un encabezado editorial para facilitar la navegación. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
 
-**Punto de continuación:** bloque `0125-03-20-invoke.texi`, entrada xmdstub (MicroBlaze).
+**Punto de continuación:** bloque `0127-03-20-invoke.texi` (MIPS); véase el registro de entregas.
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md)
