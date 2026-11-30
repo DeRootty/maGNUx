@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0095–0130; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [invoke.texi, líneas 21145–30335](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L30335), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`. GCC 16.1.0.
+**Estado:** traducción parcial, bloques 0095–0132; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [invoke.texi, líneas 21145–30943](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L30943), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`. GCC 16.1.0.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0095, invoke.texi 21145–21414 -->
@@ -10020,6 +10020,836 @@ Advierte si no se encuentra `devices.csv` o hay problemas al analizarlo (valor p
 
 
 
+
+<!-- Bloque 0131, invoke.texi 30336–30670 -->
+
+<!-- @node NDS32 Options -->
+
+## Opciones de NDS32
+
+Estas opciones están definidas para las implementaciones NDS32:
+
+
+<!-- @cindex NDS32 Options -->
+
+<!-- @opindex mbig-endian -->
+
+<!-- @opindex EB -->
+
+### -mbig-endian
+
+
+### -EB
+
+Genera código en modo big-endian.
+
+
+<!-- @opindex mlittle-endian -->
+
+<!-- @opindex EL -->
+
+### -mlittle-endian
+
+
+### -EL
+
+Genera código en modo little-endian.
+
+
+<!-- @opindex mabi -->
+
+<!-- @opindex mfloat-abi -->
+
+### -mabi=2
+
+
+### -mfloat-abi=soft
+
+Utiliza la ABI de coma flotante por software.
+
+
+### -mabi=2fp+
+
+
+### -mfloat-abi=hard
+
+Utiliza la ABI de coma flotante por hardware.
+
+
+<!-- @opindex mreduced-regs -->
+
+### -mreduced-regs
+
+Utiliza el conjunto reducido de registros para la asignación de registros.
+
+
+<!-- @opindex mfull-regs -->
+
+### -mfull-regs
+
+Utiliza el conjunto completo de registros para la asignación de registros.
+
+
+<!-- @opindex malways-align -->
+
+<!-- @opindex mno-always-align -->
+
+### -malways-align
+
+Alinea siempre la entrada de las funciones, los destinos de salto y la dirección de retorno.
+
+
+<!-- @opindex malign-functions -->
+
+<!-- @opindex mno-align-functions -->
+
+### -malign-functions
+
+Alinea la entrada de las funciones a 4 bytes.
+
+
+<!-- @opindex mfp-as-gp -->
+
+<!-- @opindex mno-fp-as-gp -->
+
+### -mfp-as-gp
+
+
+### -mno-fp-as-gp
+
+Habilita o deshabilita la optimización fp-as-gp.
+
+
+<!-- @opindex mcmov -->
+
+<!-- @opindex mno-cmov -->
+
+### -mcmov
+
+
+### -mno-cmov
+
+Habilita o deshabilita la generación de instrucciones de movimiento condicional.
+
+
+<!-- @opindex mhw-abs -->
+
+<!-- @opindex mno-hw-abs -->
+
+### -mhw-abs
+
+
+### -mno-hw-abs
+
+Habilita o deshabilita la generación de instrucciones de valor absoluto por hardware.
+
+
+<!-- @opindex mext-perf -->
+
+<!-- @opindex mno-ext-perf -->
+
+### -mext-perf
+
+
+### -mno-ext-perf
+
+Habilita o deshabilita la generación de instrucciones de la extensión de rendimiento.
+
+
+<!-- @opindex mext-perf2 -->
+
+<!-- @opindex mno-ext-perf2 -->
+
+### -mext-perf2
+
+
+### -mno-ext-perf2
+
+Habilita o deshabilita la generación de instrucciones de la extensión de rendimiento 2.
+
+
+<!-- @opindex mext-string -->
+
+<!-- @opindex mno-ext-string -->
+
+### -mext-string
+
+
+### -mno-ext-string
+
+Habilita o deshabilita la generación de instrucciones de la extensión de cadenas.
+
+
+<!-- @opindex mext-dsp -->
+
+<!-- @opindex mno-ext-dsp -->
+
+### -mext-dsp
+
+
+### -mno-ext-dsp
+
+Habilita o deshabilita la generación de instrucciones de la extensión DSP.
+
+
+<!-- @opindex mext-fpu-fma -->
+
+<!-- @opindex mno-ext-fpu-fma -->
+
+### -mext-fpu-fma
+
+
+### -mno-ext-fpu-fma
+
+Habilita o deshabilita la generación de instrucciones de multiplicación y acumulación en coma flotante.
+
+
+<!-- @opindex mext-fpu-sp -->
+
+<!-- @opindex mno-ext-fpu-sp -->
+
+### -mext-fpu-sp
+
+
+### -mno-ext-fpu-sp
+
+Habilita o deshabilita la generación de instrucciones de coma flotante de precisión simple.
+
+
+<!-- @opindex mext-fpu-dp -->
+
+<!-- @opindex mno-ext-fpu-dp -->
+
+### -mext-fpu-dp
+
+
+### -mno-ext-fpu-dp
+
+Habilita o deshabilita la generación de instrucciones de coma flotante de precisión doble.
+
+
+<!-- @opindex mv3push -->
+
+<!-- @opindex mno-v3push -->
+
+### -mv3push
+
+
+### -mno-v3push
+
+Habilita o deshabilita la generación de instrucciones v3 push25/pop25.
+
+
+<!-- @opindex m16-bit -->
+
+<!-- @opindex mno-16-bit -->
+
+### -m16-bit
+
+
+### -mno-16-bit
+
+Habilita o deshabilita la generación de instrucciones de 16 bits.
+
+
+<!-- @opindex mvh -->
+
+<!-- @opindex mno-vh -->
+
+### -mvh
+
+
+### -mno-vh
+
+Habilita o deshabilita el soporte de Virtual Hosting.
+
+
+<!-- @opindex misr-vector-size -->
+
+### -misr-vector-size=num
+
+Especifica el tamaño de cada vector de interrupción, que debe ser 4 o 16.
+
+
+<!-- @opindex misr-secure -->
+
+### -misr-secure=num
+
+Especifica el nivel de seguridad de c-isr para todo el archivo.
+
+
+<!-- @opindex mcache-block-size -->
+
+### -mcache-block-size=num
+
+Especifica el tamaño de cada bloque de caché, que debe ser una potencia de 2 entre 4 y 512.
+
+
+<!-- @opindex march= -->
+
+### -march=arch
+
+Especifica la arquitectura objetivo. *arch* puede ser uno de `v2`, `v3`, `v3j`, `v3m`, `v3f` o `v3s`.
+
+
+<!-- @opindex mcpu= -->
+
+### -mcpu=cpu
+
+Especifica la CPU para la que se compila. *cpu* puede ser uno de `n6`, `n650`, `n7`, `n705`, `n8`, `n801`, `sn8`, `sn801`, `s8`, `s801`, `e8`, `e801`, `n820`, `s830`, `e830`, `n9`, `n903`, `n903a`, `n968`, `n968a`, `n10`, `n1033`, `n1033a`, `n1033-fpu`, `n1033-spu`, `n1068`, `n1068a`, `n1068-fpu`, `n1068a-fpu`, `d10`, `d1088`, `d1088-fpu`, `d1088-spu`, `n15`, `d15`, `n15s`, `d15s`, `n15f`, `d15f`, `n12`, `n1213`, `n1233`, `n1233-fpu`, `n1233-spu`, `n13`, `n1337`, `n1337-fpu`, `n1337-spu` o `simple`.
+
+
+<!-- @opindex mconfig-fpu= -->
+
+### -mconfig-fpu=num
+
+Especifica un valor de configuración de FPU de 0 a 7; 0–3 se ajustan a lo que indica la especificación de la FPU y 4–7 corresponden a 0–3.
+
+
+<!-- @opindex mconfig-mul= -->
+
+### -mconfig-mul=type
+
+Especifica la configuración de la instrucción de multiplicación. *type* puede ser uno de `fast`, `fast1` (equivalente a `fast`), `fast2` o `slow`. El valor predeterminado es `fast1`.
+
+
+<!-- @opindex mconfig-register-ports= -->
+
+### -mconfig-register-ports=kind
+
+Especifica el número de puertos de lectura/escritura para los núcleos n9/n10. El valor debe ser `3r2w` o `2r1w`.
+
+
+<!-- @opindex mcmodel= -->
+
+### -mcmodel=code-model
+
+Establece el modelo de código en uno de los siguientes:
+
+
+#### small
+
+Todos los segmentos de datos y de datos de solo lectura deben estar dentro de un espacio de direccionamiento de 512 KB. El segmento de texto debe estar dentro de un espacio de direccionamiento de 16 MB.
+
+
+#### medium
+
+El segmento de datos debe estar dentro de 512 KB, mientras que el segmento de datos de solo lectura puede estar dentro de un espacio de direccionamiento de 4 GB. El segmento de texto debe seguir estando dentro de un espacio de direccionamiento de 16 MB.
+
+
+#### large
+
+Todos los segmentos de texto y datos pueden estar dentro de un espacio de direccionamiento de 4 GB.
+
+El valor predeterminado es `large` en objetivos GNU/Linux y `medium` en otros objetivos ELF.
+
+
+<!-- @opindex mctor-dtor -->
+
+<!-- @opindex mno-ctor-dtor -->
+
+### -mctor-dtor
+
+
+### -mno-ctor-dtor
+
+Habilita o deshabilita la funcionalidad de constructores/destructores.
+
+
+<!-- @opindex mrelax -->
+
+<!-- @opindex mno-relax -->
+
+### -mrelax
+
+
+### -mno-relax
+
+Habilita o deshabilita la opción del enlazador para relajar instrucciones.
+
+
+<!-- @opindex mrelax-hint -->
+
+<!-- @opindex mno-relax-hint -->
+
+### -mrelax-hint
+
+
+### -mno-relax-hint
+
+Habilita o deshabilita la inserción de indicaciones para que el enlazador efectúe la relajación.
+
+
+<!-- @opindex msched-prolog-epilog -->
+
+<!-- @opindex mno-sched-prolog-epilog -->
+
+### -msched-prolog-epilog
+
+
+### -mno-sched-prolog-epilog
+
+Habilita o deshabilita la planificación de la secuencia de prólogo y epílogo de una función.
+
+
+<!-- @opindex mret-in-naked-func -->
+
+<!-- @opindex mno-ret-in-naked-func -->
+
+### -mret-in-naked-func
+
+
+### -mno-ret-in-naked-func
+
+Habilita o deshabilita la generación de instrucciones de retorno en funciones naked. Esta opción está habilitada de forma predeterminada.
+
+
+<!-- @opindex malways-save-lp -->
+
+<!-- @opindex mno-always-save-lp -->
+
+### -malways-save-lp
+
+
+### -mno-always-save-lp
+
+Habilita o deshabilita el guardado permanente de `$lp` en la pila (guardarlo siempre).
+
+
+<!-- @opindex munaligned-access -->
+
+<!-- @opindex mno-unaligned-access -->
+
+### -munaligned-access
+
+
+### -mno-unaligned-access
+
+Habilita o deshabilita los accesos no alineados de palabra y media palabra a datos empaquetados.
+
+
+<!-- @opindex minline-asm-r15 -->
+
+<!-- @opindex mno-inline-asm-r15 -->
+
+### -minline-asm-r15
+
+
+### -mno-inline-asm-r15
+
+Permite o impide utilizar r15 en ensamblador en línea.
+
+
+<!-- @node Nvidia PTX Options -->
+
+## Opciones de Nvidia PTX
+
+Estas opciones están definidas para Nvidia PTX:
+
+
+<!-- @cindex Nvidia PTX options -->
+
+<!-- @cindex nvptx options -->
+
+<!-- @opindex m64 -->
+
+### -m64
+
+Se ignora, pero se conserva por compatibilidad hacia atrás. Solo se admite la ABI de 64 bits.
+
+
+<!-- @opindex march -->
+
+### -march=architecture-string
+
+Genera código para la arquitectura objetivo de ISA PTX especificada. Las cadenas de arquitectura válidas son `sm_30`, `sm_35`, `sm_37`, `sm_50`, `sm_52`, `sm_53`, `sm_61`, `sm_70`, `sm_75`, `sm_80` y `sm_89`. El valor predeterminado depende de cómo se haya configurado el compilador; véase `--with-arch`.
+
+Esta opción establece el valor de la macro de preprocesador `__PTX_SM__`; por ejemplo, para `sm_35` tiene el valor `350`.
+
+
+<!-- @opindex misa -->
+
+### -misa=architecture-string
+
+Alias de `-march=`.
+
+
+<!-- @opindex march-map -->
+
+### -march-map=architecture-string
+
+Selecciona el valor disponible de `-march=` más próximo que no tenga mayores capacidades. Por ejemplo, para `-march-map=sm_50` selecciona `-march=sm_37` y para `-march-map=sm_53` selecciona `-march=sm_53`.
+
+
+<!-- @opindex mptx -->
+
+### -mptx=version-string
+
+Genera código para la versión de ISA PTX especificada. Las cadenas de versión válidas son `3.1`, `4.0`, `4.1`, `4.2`, `5.0`, `6.0`, `6.3`, `7.0`, `7.3` y `7.8`. La versión predeterminada de ISA PTX es aquella que añadió soporte para la arquitectura objetivo de ISA PTX seleccionada; véase `-march=`, pero como mínimo `6.3`, o `7.3` para `-march=sm_52` y superiores.
+
+Esta opción establece los valores de las macros de preprocesador `__PTX_ISA_VERSION_MAJOR__` y `__PTX_ISA_VERSION_MINOR__`; por ejemplo, para `3.1` las macros tienen los valores `3` y `1`, respectivamente.
+
+
+<!-- @opindex mmainkernel -->
+
+### -mmainkernel
+
+Enlaza código para un kernel __main. Está destinado a la ejecución autónoma, en lugar de la ejecución por descarga de trabajo (offloading).
+
+
+<!-- @opindex moptimize -->
+
+<!-- @opindex mno-optimize -->
+
+### -moptimize
+
+
+### -mno-optimize
+
+Habilita o deshabilita las optimizaciones de ejecución particionada. Esta opción está habilitada de forma predeterminada cuando se selecciona cualquier nivel de optimización.
+
+
+<!-- @opindex msoft-stack -->
+
+<!-- @opindex mno-soft-stack -->
+
+### -msoft-stack
+
+
+### -mno-soft-stack
+
+Para `-mno-soft-stack` (el valor predeterminado, salvo que se haya especificado `-mgomp`), utiliza pilas «nativas» PTX, es decir, genera código que utiliza directamente memoria `.local` o `alloca` de PTX para el almacenamiento de pila. A menos que estén activas `-mptx=7.3` o superior y `-march=sm_52` o superior, no se admiten las matrices de longitud variable ni la asignación dinámica de memoria en la pila con `alloca`.
+
+Para `-msoft-stack` (implicada por `-mgomp`), genera código que no utiliza directamente memoria `.local` ni `alloca` de PTX para el almacenamiento de pila. En su lugar, se mantiene explícitamente un puntero de pila por warp. Esto permite la asignación de pila de longitud variable (con matrices de longitud variable o `alloca`) y, cuando se utiliza memoria global como almacenamiento subyacente, permite acceder a las variables automáticas desde otros hilos o mediante instrucciones atómicas. Esta variante de generación de código se utiliza para la descarga de trabajo de OpenMP, pero la opción se expone por separado para probar el compilador; para generar código adecuado para enlazarlo con programas que utilizan descarga de trabajo de OpenMP, utilice `-mgomp`.
+
+
+
+<!-- Bloque 0132, invoke.texi 30671–30943 -->
+
+<!-- @opindex msoft-stack-reserve-local -->
+
+### -msoft-stack-reserve-local=size
+
+Especifica el tamaño de la memoria `.local` utilizada para la pila cuando no se conoce la cantidad exacta. El valor predeterminado es 128.
+
+
+<!-- @opindex muniform-simt -->
+
+<!-- @opindex mno-uniform-simt -->
+
+### -muniform-simt
+
+
+### -mno-uniform-simt
+
+Habilita o deshabilita la variante de generación de código que permite ejecutar todos los hilos de cada warp, manteniendo el estado de memoria y los efectos secundarios como si solo estuviera activo un hilo de cada warp fuera de las regiones SIMD de OpenMP. Todas las operaciones atómicas y llamadas al entorno de ejecución (`malloc`, `free`, `vprintf`) se ejecutan condicionalmente (si y solo si el índice del carril actual es igual al índice del carril maestro), y el registro que se está asignando se copia desde el carril maestro mediante una instrucción shuffle. Fuera de las regiones SIMD, el carril 0 es el maestro; dentro, cada hilo se considera a sí mismo maestro. La matriz de memoria compartida `int __nvptx_uni[]` almacena máscaras de bits de todo ceros o todo unos para cada warp, indicando el modo actual (0 fuera de regiones SIMD). Cada hilo puede realizar una operación AND bit a bit entre la máscara en la posición `tid.y` y el índice del carril actual para calcular el índice del carril maestro.
+
+
+<!-- @opindex mgomp -->
+
+<!-- @opindex mno-gomp -->
+
+### -mgomp
+
+
+### -mno-gomp
+
+Habilita o deshabilita la generación de código para su uso en la descarga de trabajo de OpenMP. `-mgomp` habilita las opciones `-msoft-stack` y `-muniform-simt` y selecciona una variante multilib correspondiente.
+
+
+<!-- @node OpenRISC Options -->
+
+## Opciones de OpenRISC
+
+Estas opciones están definidas para OpenRISC:
+
+
+<!-- @cindex OpenRISC Options -->
+
+<!-- @opindex mboard -->
+
+### -mboard=name
+
+Configura un entorno de ejecución específico de la placa. Se pasa al enlazador para enlazar la biblioteca de placa de newlib. El valor predeterminado es `or1ksim`.
+
+
+<!-- @opindex msoft-div -->
+
+<!-- @opindex mhard-div -->
+
+### -msoft-div
+
+
+### -mhard-div
+
+Selecciona división por software o instrucciones de división por hardware (`l.div`, `l.divu`). El valor predeterminado es la división por hardware.
+
+
+<!-- @opindex msoft-mul -->
+
+<!-- @opindex mhard-mul -->
+
+### -msoft-mul
+
+
+### -mhard-mul
+
+Selecciona multiplicación por software o instrucciones de multiplicación por hardware (`l.mul`, `l.muli`). El valor predeterminado es la multiplicación por hardware.
+
+
+<!-- @opindex msoft-float -->
+
+<!-- @opindex mhard-float -->
+
+### -msoft-float
+
+
+### -mhard-float
+
+Selecciona software o hardware para las operaciones de coma flotante. El valor predeterminado es software.
+
+
+<!-- @opindex mdouble-float -->
+
+<!-- @opindex mno-double-float -->
+
+### -mdouble-float
+
+Cuando se selecciona `-mhard-float`, habilita la generación de instrucciones de coma flotante de precisión doble. De forma predeterminada se utilizan funciones de `libgcc` para realizar operaciones de coma flotante de precisión doble.
+
+
+<!-- @opindex munordered-float -->
+
+### -munordered-float
+
+Cuando se selecciona `-mhard-float`, habilita la generación de instrucciones de comparación no ordenada de coma flotante y establecimiento de indicador (`lf.sfun*`). De forma predeterminada se utilizan funciones de `libgcc` para realizar estas operaciones de comparación y establecimiento de indicador.
+
+
+<!-- @opindex mcmov -->
+
+### -mcmov
+
+Habilita la generación de instrucciones de movimiento condicional (`l.cmov`). De forma predeterminada se generan los equivalentes utilizando establecimiento de indicador y bifurcación.
+
+
+<!-- @opindex mror -->
+
+### -mror
+
+Habilita la generación de instrucciones de rotación a la derecha (`l.ror`). De forma predeterminada se utilizan funciones de `libgcc` para realizar operaciones de rotación a la derecha.
+
+
+<!-- @opindex mrori -->
+
+### -mrori
+
+Habilita la generación de instrucciones de rotación a la derecha con inmediato (`l.rori`). De forma predeterminada se utilizan funciones de `libgcc` para realizar operaciones de rotación a la derecha con inmediato.
+
+
+<!-- @opindex msext -->
+
+### -msext
+
+Habilita la generación de instrucciones de extensión de signo (`l.ext*`). De forma predeterminada se utilizan cargas de memoria para realizar la extensión de signo.
+
+
+<!-- @opindex msfimm -->
+
+### -msfimm
+
+Habilita la generación de instrucciones de comparación y establecimiento de indicador con inmediato (`l.sf*i`). De forma predeterminada se generan instrucciones adicionales para almacenar primero el inmediato en un registro.
+
+
+<!-- @opindex mshftimm -->
+
+### -mshftimm
+
+Habilita la generación de instrucciones de desplazamiento con inmediato (`l.srai`, `l.srli`, `l.slli`). De forma predeterminada se generan instrucciones adicionales para almacenar primero el inmediato en un registro.
+
+
+<!-- @opindex mcmodel= -->
+
+<!-- @opindex mcmodel=small -->
+
+### -mcmodel=small
+
+Genera código OpenRISC para el modelo pequeño: la GOT está limitada a 64k y los saltos de llamada a función están limitados a desplazamientos de 64M. Es el modelo predeterminado.
+
+
+<!-- @opindex mcmodel=large -->
+
+### -mcmodel=large
+
+Genera código OpenRISC para el modelo grande: la GOT puede crecer hasta 4G de tamaño y los saltos de llamada a función pueden tener como destino todo el espacio de direcciones de 4G.
+
+
+<!-- @node PDP-11 Options -->
+
+## Opciones de PDP-11
+
+Estas opciones están definidas para PDP-11:
+
+
+<!-- @cindex PDP-11 Options -->
+
+<!-- @opindex mfpu -->
+
+### -mfpu
+
+Utiliza coma flotante FPP por hardware. Es el valor predeterminado. (No se admite la coma flotante FIS del PDP-11/40). Implica `-m45`.
+
+
+<!-- @opindex msoft-float -->
+
+### -msoft-float
+
+No utiliza coma flotante por hardware.
+
+
+<!-- @opindex mac0 -->
+
+<!-- @opindex mno-ac0 -->
+
+### -mac0
+
+
+### -mno-ac0
+
+Con `-mac0`, devuelve resultados de coma flotante en ac0 (fr0 en la sintaxis de ensamblador Unix). El valor predeterminado, `-mno-ac0`, devuelve los resultados de coma flotante en memoria.
+
+
+<!-- @opindex m40 -->
+
+### -m40
+
+Genera código para un PDP-11/40. Implica `-msoft-float -mno-split`.
+
+
+<!-- @opindex m45 -->
+
+### -m45
+
+Genera código para un PDP-11/45. Es el valor predeterminado.
+
+
+<!-- @opindex m10 -->
+
+### -m10
+
+Genera código para un PDP-11/10. Implica `-msoft-float -mno-split`.
+
+
+<!-- @opindex mint16 -->
+
+<!-- @opindex mno-int32 -->
+
+### -mint16
+
+
+### -mno-int32
+
+Utiliza `int` de 16 bits. Es el valor predeterminado.
+
+
+<!-- @opindex mint32 -->
+
+<!-- @opindex mno-int16 -->
+
+### -mint32
+
+
+### -mno-int16
+
+Utiliza `int` de 32 bits.
+
+
+<!-- @opindex msplit -->
+
+<!-- @opindex mno-split -->
+
+### -msplit
+
+El objetivo tiene espacios separados de instrucciones y datos. Implica `-m45`.
+
+
+<!-- @opindex munix-asm -->
+
+### -munix-asm
+
+Utiliza la sintaxis de ensamblador Unix.
+
+
+<!-- @opindex mdec-asm -->
+
+### -mdec-asm
+
+Utiliza la sintaxis de ensamblador DEC.
+
+
+<!-- @opindex mgnu-asm -->
+
+### -mgnu-asm
+
+Utiliza la sintaxis de ensamblador GNU. Es el valor predeterminado.
+
+
+<!-- @opindex mlra -->
+
+<!-- @opindex mno-lra -->
+
+### -mlra
+
+Utiliza el nuevo asignador de registros LRA. De forma predeterminada se utiliza el antiguo asignador «reload».
+
+
+<!-- @node Picolibc Options -->
+
+## Opciones de Picolibc
+
+Estas opciones controlan la compilación y el enlace cuando se utiliza Picolibc:
+
+
+<!-- @cindex Picolibc options -->
+
+<!-- @cindex options, Picolibc -->
+
+<!-- @opindex oslib -->
+
+### --oslib=library
+
+Busca la biblioteca denominada *library* después de la biblioteca de C, permitiendo que esta biblioteca defina símbolos no definidos por la biblioteca de C. La biblioteca de C, libgcc y esta biblioteca se sitúan entre las opciones `--start-group` y `--end-group` para que cada una pueda hacer referencia a símbolos de las demás. Para muchos objetivos, Picolibc proporciona una variante `semihost` (especificada con `--oslib=semihost`) que proporciona suficiente funcionalidad básica de sistema operativo para admitir E/S de consola y de archivos cuando se ejecuta en un emulador o se utiliza un depurador en circuito.
+
+
+<!-- @opindex crt0 -->
+
+### --crt0=[none|minimal|hosted|semihost]
+
+Sustituye el nombre predeterminado `crt0.o` por `crt0-variant.o`. La variante `none` no proporciona ningún código de inicio, permitiendo proporcionar el propio. `minimal` realiza la preparación básica de memoria pero no invoca ningún constructor. Cuando no se proporciona la opción `-crt0`, el código de inicialización predeterminado añade llamadas a todos los constructores. `hosted` añade una llamada a `exit` cuando retorna `main`. `semihost` accede a un parámetro de línea de órdenes suministrado a través de la interfaz de semihosting y lo divide en argumentos en los límites de espacios en blanco, pasando la matriz de cadenas resultante a `main` en `argc` y `argv`. En algunos objetivos, entre ellos AArch64, ARC, ARM, LoongArch, M680x0, RISC-V, SH y x86, `semihost` también captura excepciones de hardware e imprime información en la consola. Obsérvese que `--crt0=semihost` depende de las API proporcionadas por `--oslib=semihost`.
+
+
+<!-- @opindex printf -->
+
+### --printf=[d|f|l|i|m]
+
+Selecciona la variante de `printf`. Picolibc proporciona cinco variantes distintas de `printf` que ofrecen niveles decrecientes de funcionalidad junto con un tamaño de código decreciente. `d` es el nivel predeterminado, que ofrece conformidad plena con C17 y POSIX.1-2024. `f` proporciona el mismo conjunto de funciones, pero admite valores `float` en lugar de `double`, que se pasan mediante la macro `printf_float`. `l` omite todo soporte de coma flotante y de parámetros posicionales POSIX. `i` limita los enteros a los que no sean mayores que `long`. `m` elimina el soporte para la mayoría de las opciones de formato, incluidas anchura y precisión. Los formatos y argumentos siguen analizándose correctamente, pero la salida no respeta dichos parámetros.
+
+
+<!-- @opindex scanf -->
+
+### --scanf=[d|f|l|i|m]
+
+Selecciona la variante de `scanf`. Picolibc proporciona cinco variantes distintas de `scanf` que ofrecen niveles decrecientes de funcionalidad junto con un tamaño de código decreciente. `d` es el nivel predeterminado, que ofrece conformidad plena con C17 y POSIX.1-2024. `f` elimina el soporte de valores `double`. `l` omite todo soporte de coma flotante. `i` limita los enteros a los que no sean mayores que `long`. `m` elimina el soporte de los especificadores de conversión `%[`.
+
+
+<!-- @node PowerPC Options -->
+
+## Opciones de PowerPC
+
+Se enumeran en «Opciones de RS/6000 y PowerPC» (véase dicha sección).
+
+<!-- @cindex PowerPC options -->
+
+
 ---
 
 **Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los adjuntos 0095–0102 coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM queda completo en 0106; AVR en 0111; Blackfin, C6X, CRIS, C-SKY, Cygwin/MinGW, Darwin, DEC Alpha, eBPF, FR30, FRV, FT32, GNU/Linux y H8/300 quedan completos según esta secuencia; HPPA, IA-64, LM32, LoongArch, LynxOS, M32C, M32R/D, M680x0, MCore y MicroBlaze quedan completos según la secuencia; MIPS continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; queda abierta la tabla de opciones MIPS al final. Los ocho adjuntos 0103–0110 coinciden por SHA de blob con la rama de exportación. Se incorpora avr-mmcu.texi (copyright © 2012–2026 FSF, generado automáticamente) en el punto @include; los 17 grupos y nombres de dispositivos se conservan. Se conserva la discrepancia del original entre CVE-2021-365465 en el texto y 2021-35465 en la opción, así como -fstack-protector-guard=tls y -mno-apcs-leaf-frame, pendientes de cotejo. Los ejemplos se conservan con escapes Texinfo decodificados. Los ocho adjuntos 0111–0118 coinciden por SHA de blob con la rama de exportación, comprobados sobre los archivos recibidos. Se mantienen los nombres de opciones, variantes y valores, incluyendo las grafías -mno-divdu/-mdivdu en C-SKY y la descripción repetida de instrucciones de coprocesador para -mcache; se conserva la referencia bfin-elf en FRV. No se corrigen las posibles erratas sin cotejo. Los ocho adjuntos 0119–0126 coinciden por SHA de blob con la rama de exportación, comprobados con git hash-object. Se conservan las 23 filas ColdFire, los ejemplos de reubicación y las posibles erratas originales (incluidas las grafías 68832, mno-id-shared-libary, libsim.a) y la descripción de -m68020-60). El índice mpcrel del original no tiene @item; se proporciona un encabezado editorial para facilitar la navegación. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
@@ -10028,6 +10858,8 @@ Advierte si no se encuentra `devices.csv` o hay problemas al analizarlo (valor p
 
 **Entrega 0129–0130:** MIPS, MMIX, MN10300, Moxie y MSP430 completos según la secuencia. Se conserva `mhwmult=type` sin guion inicial tal como figura en el @item original; no se corrige sin cotejo. Los adjuntos coinciden por SHA de blob con la rama de exportación. No se han ejecutado ensayos ni realizado revisión humana o cotejo HTML íntegro.
 
-**Punto de continuación:** bloque `0131-03-20-invoke.texi`, líneas 30336–30670, opciones NDS32.
+**Entrega 0131–0132:** NDS32, Nvidia PTX, OpenRISC, PDP-11, Picolibc y referencia PowerPC completos según la secuencia. Se conserva `-crt0` en el párrafo de Picolibc aunque el encabezado dice `--crt0`; no se corrige sin cotejo. Los adjuntos coinciden por SHA de blob con la rama de exportación. No se han ejecutado ensayos ni realizado revisión humana o cotejo HTML íntegro.
+
+**Punto de continuación:** bloque `0133-03-20-invoke.texi`, líneas 30944–31173, opciones PRU.
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md)
