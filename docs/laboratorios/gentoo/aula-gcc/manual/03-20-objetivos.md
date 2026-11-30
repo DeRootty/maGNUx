@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0095–0132; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [invoke.texi, líneas 21145–30943](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L30943), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`. GCC 16.1.0.
+**Estado:** traducción parcial, bloques 0095–0134; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [invoke.texi, líneas 21145–31173](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L31173), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`; [riscv-ext.texi, líneas 1–508](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-ext.texi#L1-L508), blob `36b4dff31ff4d58e45aa3a1a9730d3fd5a75ba7e`. GCC 16.1.0.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0095, invoke.texi 21145–21414 -->
@@ -10850,6 +10850,372 @@ Se enumeran en «Opciones de RS/6000 y PowerPC» (véase dicha sección).
 <!-- @cindex PowerPC options -->
 
 
+
+<!-- Bloque 0133, invoke.texi 30944–31173 -->
+
+<!-- @node PRU Options -->
+
+## Opciones de PRU
+
+Estas opciones de línea de órdenes están definidas para el objetivo PRU:
+
+
+<!-- @cindex PRU Options -->
+
+<!-- @opindex minrt -->
+
+### -minrt
+
+Enlaza con un entorno de ejecución mínimo. Esto puede reducir significativamente el tamaño del binario ELF final, pero se eliminan algunas características del entorno de ejecución estándar de C.
+
+Esta opción deshabilita el soporte de inicializadores estáticos y constructores. Tenga en cuenta que el compilador aún podría generar código con inicializadores estáticos y constructores. Corresponde al programador asegurarse de que el programa fuente no utilice esas características.
+
+El código de inicio mínimo no pasa los argumentos `argc` y `argv` a `main`, por lo que esta última debe declararse como `int main (void)`. Esto ya es la norma en la mayoría de los proyectos de firmware.
+
+
+<!-- @opindex mmcu -->
+
+### -mmcu=mcu
+
+Especifica la variante de hardware PRU que se utilizará. Se carga un archivo de especificaciones con el nombre correspondiente, que pasa los tamaños de las regiones de memoria al enlazador y define macros de C específicas del hardware.
+
+Newlib proporciona únicamente la especificación `sim`, destinada a ejecutar pruebas de regresión mediante un simulador. Las especificaciones para hardware real pueden obtenerse instalando el paquete [GnuPruMcu](https://github.com/dinuxbg/gnuprumcu/).
+
+
+<!-- @opindex mno-relax -->
+
+### -mno-relax
+
+Hace que GCC pase al enlazador la opción de línea de órdenes `--no-relax` en lugar de `--relax`.
+
+
+<!-- @opindex mloop -->
+
+<!-- @opindex mno-loop -->
+
+### -mloop
+
+
+### -mno-loop
+
+Permite (o no) que GCC utilice la instrucción LOOP.
+
+
+<!-- @opindex mmul -->
+
+<!-- @opindex mno-mul -->
+
+### -mmul
+
+
+### -mno-mul
+
+Permite (o no) que GCC utilice la unidad de multiplicación de PRU.
+
+
+<!-- @opindex mfillzero -->
+
+<!-- @opindex mno-fillzero -->
+
+### -mfillzero
+
+
+### -mno-fillzero
+
+Permite (o no) que GCC utilice las instrucciones FILL y ZERO.
+
+
+<!-- @opindex mabi -->
+
+### -mabi=variant
+
+Especifica la variante de ABI para la que se generará código. `-mabi=ti` selecciona la ABI TI sin modificaciones, mientras que `-mabi=gnu` selecciona una variante GNU que se ajusta de forma más natural a ciertas suposiciones de GCC. Estas son las diferencias:
+
+
+#### Tamaño de los punteros a funciones
+
+La ABI TI especifica que los punteros a funciones (código) son de 16 bits, mientras que GNU solo admite punteros a datos y código de 32 bits.
+
+
+#### Puntero opcional al valor de retorno
+
+Los valores de retorno de función de más de 64 bits se pasan utilizando un puntero oculto como primer argumento de la función. Sin embargo, la ABI TI exige que el puntero pueda ser NULL cuando el llamante no utiliza el valor devuelto. GNU siempre pasa y espera un puntero válido al valor de retorno.
+
+
+#### Tamaño de las estructuras que contienen campos de bits
+
+La ABI TI exige que el tamaño de la estructura se determine por el tipo del campo de bits, si contiene alguno. Por otro lado, GNU reserva la menor cantidad de bytes en la que quepa el campo de bits.
+
+Por ejemplo, la ABI TI reserva 4 bytes para esta estructura, mientras que GNU reserva un solo byte:
+
+```c
+struct S { int i:1; };
+```
+
+
+#### Tamaño de acceso a campos de bits volátiles
+
+La ABI TI exige que se acceda a los campos de bits volátiles utilizando su tipo. En cambio, la ABI GNU utiliza el tipo entero más pequeño en el que quepa el campo de bits.
+
+Por ejemplo, la ABI TI requiere una sola carga de 4 bytes para el siguiente campo de bits. GNU genera una carga de 1 byte:
+
+```c
+struct S { volatile int i:1; };
+```
+
+La implementación actual de `-mabi=ti` simplemente genera un error de compilación cuando detecta cualquiera de las construcciones de código anteriores. Como consecuencia, la biblioteca estándar de C no puede construirse y se omite al enlazar con `-mabi=ti`.
+
+La relajación es una característica de GNU y, por motivos de seguridad, está deshabilitada al utilizar `-mabi=ti`. La cadena de herramientas TI no emite reubicaciones para las instrucciones QBBx, por lo que el enlazador GNU no puede ajustarlas al acortar pseudoinstrucciones LDI32 adyacentes.
+
+
+<!-- @node RISC-V Options -->
+
+## Opciones de RISC-V
+
+Estas opciones de línea de órdenes están definidas para los objetivos RISC-V:
+
+
+<!-- @cindex RISC-V Options -->
+
+<!-- @opindex mbranch-cost -->
+
+### -mbranch-cost=n
+
+Establece el coste de las bifurcaciones en aproximadamente *n* instrucciones.
+
+
+<!-- @opindex mabi -->
+
+### -mabi=ABI-string
+
+Especifica la convención de llamadas para enteros y coma flotante. *ABI-string* contiene dos partes: el tamaño de los tipos enteros y los registros utilizados para los tipos de coma flotante. Por ejemplo, `-march=rv64ifd -mabi=lp64d` significa que `long` y los punteros son de 64 bits (lo que define implícitamente `int` como de 32 bits) y que los valores de coma flotante de hasta 64 bits de anchura se pasan en registros F. Compárese con `-march=rv64ifd -mabi=lp64f`, que sigue permitiendo al compilador generar código que utilice las extensiones F y D, pero solo permite pasar en registros valores de coma flotante de hasta 32 bits; o con `-march=rv64ifd -mabi=lp64`, con la que no se pasan argumentos de coma flotante en registros.
+
+El valor predeterminado de este argumento depende del sistema; si desea una convención de llamadas específica, debe indicarla explícitamente. Las convenciones válidas son `ilp32`, `ilp32f`, `ilp32d`, `lp64`, `lp64f` y `lp64d`. Algunas convenciones de llamadas son imposibles de implementar en algunas ISA: por ejemplo, `-march=rv32if -mabi=ilp32d` no es válida porque la ABI requiere que se pasen valores de 64 bits en registros F, pero estos solo tienen 32 bits de anchura. También existe la ABI `ilp32e`, que solo puede utilizarse con la arquitectura `rv32e`, y la ABI `lp64e`, que solo puede utilizarse con `rv64e`. Estas ABI actualmente no están bien especificadas y están sujetas a cambios.
+
+
+<!-- @opindex mfdiv -->
+
+<!-- @opindex mno-fdiv -->
+
+### -mfdiv
+
+
+### -mno-fdiv
+
+Utiliza (o no) instrucciones de división y raíz cuadrada de coma flotante por hardware. Esto requiere las extensiones F o D para los registros de coma flotante. El valor predeterminado es utilizarlas si la arquitectura especificada dispone de estas instrucciones.
+
+
+<!-- @opindex mfence-tso -->
+
+<!-- @opindex mno-fence-tso -->
+
+### -mfence-tso
+
+
+### -mno-fence-tso
+
+Utiliza (o no) la instrucción `fence.tso`, que no está implementada en algunos procesadores (incluidos los de T-Head). Si la instrucción `fence.tso` no está disponible, se utiliza en su lugar una barrera más fuerte.
+
+
+<!-- @opindex mdiv -->
+
+<!-- @opindex mno-div -->
+
+### -mdiv
+
+
+### -mno-div
+
+Utiliza (o no) instrucciones por hardware para la división entera. Esto requiere la extensión M. El valor predeterminado es utilizarlas si la arquitectura especificada dispone de estas instrucciones.
+
+
+<!-- @opindex misa-spec -->
+
+### -misa-spec=ISA-spec-string
+
+Especifica la versión de la especificación ISA RISC-V no privilegiada (anteriormente denominada de nivel de usuario) a la que debe ajustarse el código generado. Las posibilidades para *ISA-spec-string* son:
+
+
+#### 2.2
+
+Produce código conforme a la versión 2.2.
+
+
+#### 20190608
+
+Produce código conforme a la versión 20190608.
+
+
+#### 20191213
+
+Produce código conforme a la versión 20191213.
+
+El valor predeterminado es `-misa-spec=20191213`, salvo que GCC se haya configurado con `--with-isa-spec=` especificando otra versión predeterminada.
+
+
+<!-- @opindex march -->
+
+### -march=[ISA|Profile|Profile_ISA|processor-string]
+
+Genera código para una ISA o perfil RISC-V determinados, o una combinación de ellos (por ejemplo, `rv64im`, `rvi20u64`, `rvi20u64_zbb`). Los nombres de las ISA y los perfiles deben estar en minúsculas. Entre los ejemplos se incluyen `rv64i`, `rv32g`, `rv32e`, `rv32imaf`, `rva22u64` y `rva23u64`. Para combinar un perfil con nombre con extensiones ISA RISC-V opcionales, indique primero el perfil y añada después el nombre o los nombres de las extensiones utilizando un guion bajo como delimitador (por ejemplo, `rvi20u64_zca_zcb`, `rva23u64_zacas`). Además, se acepta un valor especial `help` (`-march=help`) para enumerar todas las extensiones admitidas.
+
+`-march=unset` hace que el compilador ignore todas las opciones `-march=…` que aparezcan anteriormente en la línea de órdenes, comportándose como si nunca se hubiera pasado la opción. Esto es útil para garantizar que la arquitectura se tome de la opción `-mcpu`; se produce un error si no se proporciona ninguna opción `-mcpu` al utilizar `-march=unset`.
+
+La sintaxis de la cadena ISA se define como sigue:
+
+- La cadena debe comenzar por `rv32` o `rv64`, seguido de `i`, `e` o `g`, denominado ISA base.
+- La parte posterior de la cadena es una lista de nombres de extensiones. Estos nombres pueden clasificarse como de varias letras (por ejemplo, `zba`) y de una sola letra (por ejemplo, `v`). Las extensiones de una sola letra pueden aparecer consecutivamente, pero las de varias letras deben separarse mediante guiones bajos.
+- Puede aparecer un guion bajo en cualquier lugar después de la ISA base. No tiene ningún efecto específico, pero se utiliza para mejorar la legibilidad y puede actuar como separador.
+- Los nombres de extensiones pueden incluir un número de versión opcional, siguiendo la sintaxis `<major>p<minor>` o `<major>` (por ejemplo, `m2p1` o `m2`).
+
+Las extensiones admitidas se enumeran a continuación:
+
+<!-- @include riscv-ext.texi -->
+
+
+
+<!-- Bloque 0134, riscv-ext.texi 1–508 -->
+
+<!-- @c Copyright (C) 2025-2026 Free Software Foundation, Inc. -->
+<!-- @c This is part of the GCC manual. -->
+<!-- @c For copying conditions, see the file gcc/doc/include/fdl.texi. -->
+<!-- @c This file is generated automatically using -->
+<!-- @c  gcc/config/riscv/gen-riscv-ext-texi.cc from: -->
+<!-- @c       gcc/config/riscv/riscv-ext.def -->
+<!-- @c       gcc/config/riscv/riscv-opts.h -->
+<!-- @c Please *DO NOT* edit manually. -->
+
+<!-- @multitable @columnfractions .25 .15 .6 -->
+
+| Nombre de extensión | Versión admitida | Descripción |
+|---|---|---|
+| `g` | - | Extensión base de computación de propósito general; `g` se expande a `i`, `m`, `a`, `f`, `d`, `zicsr` y `zifencei`. |
+| `e` | 2.0 | Extensión base entera reducida |
+| `i` | 2.0 2.1 | Extensión base entera |
+| `m` | 2.0 | Extensión de multiplicación y división enteras |
+| `a` | 2.0 2.1 | Extensión de operaciones atómicas |
+| `f` | 2.0 2.2 | Extensión de coma flotante de precisión simple |
+| `d` | 2.0 2.2 | Extensión de coma flotante de precisión doble |
+| `c` | 2.0 | Extensión comprimida |
+| `b` | 1.0 | Extensión estándar para funciones de manipulación de bits |
+| `v` | 1.0 | Extensión vectorial |
+| `h` | 1.0 | Extensión de hipervisor |
+| `zic64b` | 1.0 | El tamaño del bloque de caché es de 64 bytes |
+| `zicbom` | 1.0 | Extensión de gestión de bloques de caché |
+| `zicbop` | 1.0 | Extensión de precarga de bloques de caché |
+| `zicboz` | 1.0 | Extensión de puesta a cero de bloques de caché |
+| `ziccamoa` | 1.0 | La memoria principal admite todas las operaciones atómicas de A |
+| `ziccif` | 1.0 | La memoria principal admite la obtención de instrucciones con requisito de atomicidad |
+| `zicclsm` | 1.0 | La memoria principal admite cargas y almacenamientos no alineados |
+| `ziccrse` | 1.0 | La memoria principal admite el progreso de las secuencias LR/SC |
+| `zicfilp` | 1.0 | Extensión de puntos de aterrizaje para la integridad del flujo de control |
+| `zicfiss` | 1.0 | Extensión de pila sombra para la integridad del flujo de control |
+| `zicntr` | 2.0 | Extensión estándar para contadores y temporizadores básicos |
+| `zicond` | 1.0 | Extensión de operaciones condicionales enteras |
+| `zicsr` | 2.0 | Extensión de acceso a registros de control y estado |
+| `zifencei` | 2.0 | Extensión de barrera para la obtención de instrucciones |
+| `zihintntl` | 1.0 | Extensión de indicaciones de localidad no temporal |
+| `zihintpause` | 2.0 | Extensión de indicación de pausa |
+| `zihpm` | 2.0 | Extensión estándar para contadores de rendimiento de hardware |
+| `zimop` | 1.0 | Extensión de operaciones posibles (may-be-operations) |
+| `zilsd` | 1.0 | Extensión de instrucciones de pares de carga/almacenamiento |
+| `zmmul` | 1.0 | Extensión de multiplicación entera |
+| `za128rs` | 1.0 | Tamaño del conjunto de reserva de 128 bytes |
+| `za64rs` | 1.0 | Tamaño del conjunto de reserva de 64 bytes |
+| `zaamo` | 1.0 | Extensión de operaciones atómicas de memoria |
+| `zabha` | 1.0 | Extensión de operaciones atómicas de memoria de byte y media palabra |
+| `zacas` | 1.0 | Extensión de instrucciones atómicas de comparación e intercambio |
+| `zalrsc` | 1.0 | Subconjunto de carga con reserva y almacenamiento condicional de la extensión A |
+| `zawrs` | 1.0 | Extensión de espera sobre un conjunto de reserva |
+| `zama16b` | 1.0 | Las cargas, almacenamientos y AMO no alineados que están totalmente contenidos dentro de un límite de 16 bytes naturalmente alineado son atómicos |
+| `zfa` | 1.0 | Extensión adicional de coma flotante |
+| `zfbfmin` | 1.0 | Extensión de soporte mínimo BF16 |
+| `zfh` | 1.0 | Extensión de coma flotante de media precisión |
+| `zfhmin` | 1.0 | Extensión mínima de coma flotante de media precisión |
+| `zfinx` | 1.0 | Extensión de coma flotante de precisión simple en registros enteros |
+| `zdinx` | 1.0 | Extensión de coma flotante de precisión doble en registros enteros |
+| `zca` | 1.0 | Extensión de instrucciones enteras comprimidas |
+| `zcb` | 1.0 | Extensión de instrucciones comprimidas sencillas |
+| `zcd` | 1.0 | Extensión de cargas y almacenamientos comprimidos de coma flotante de precisión doble |
+| `zce` | 1.0 | Extensiones de instrucciones comprimidas para procesadores empotrados |
+| `zcf` | 1.0 | Extensión de cargas y almacenamientos comprimidos de coma flotante de precisión simple |
+| `zcmop` | 1.0 | Extensión de operaciones posibles comprimidas |
+| `zcmp` | 1.0 | Extensión comprimida de push y pop |
+| `zcmt` | 1.0 | Extensión de instrucciones de salto mediante tabla |
+| `zclsd` | 1.0 | Extensión comprimida de instrucciones de pares de carga/almacenamiento |
+| `zba` | 1.0 | Extensión de cálculo de direcciones |
+| `zbb` | 1.0 | Extensión básica de manipulación de bits |
+| `zbc` | 1.0 | Extensión de multiplicación sin acarreo |
+| `zbkb` | 1.0 | Extensión de manipulación de bits para criptografía |
+| `zbkc` | 1.0 | Extensión de multiplicación sin acarreo para criptografía |
+| `zbkx` | 1.0 | Extensión de permutación crossbar para criptografía |
+| `zbs` | 1.0 | Extensión de operaciones sobre un solo bit |
+| `zk` | 1.0 | Extensión estándar de criptografía escalar |
+| `zkn` | 1.0 | Extensión del conjunto de algoritmos NIST |
+| `zknd` | 1.0 | Extensión de descifrado AES |
+| `zkne` | 1.0 | Extensión de cifrado AES |
+| `zknh` | 1.0 | Extensión de funciones hash |
+| `zkr` | 1.0 | Extensión de fuente de entropía |
+| `zks` | 1.0 | Extensión del conjunto de algoritmos ShangMi |
+| `zksed` | 1.0 | Extensión de cifrado de bloques SM4 |
+| `zksh` | 1.0 | Extensión de funciones hash SM3 |
+| `zkt` | 1.0 | Extensión de latencia de ejecución independiente de los datos |
+| `ztso` | 1.0 | Extensión de ordenación total de almacenamientos |
+| `zvbb` | 1.0 | Extensión vectorial básica de manipulación de bits |
+| `zvbc` | 1.0 | Extensión vectorial de multiplicación sin acarreo |
+| `zve32f` | 1.0 | Extensiones vectoriales para procesadores empotrados |
+| `zve32x` | 1.0 | Extensiones vectoriales para procesadores empotrados |
+| `zve64d` | 1.0 | Extensiones vectoriales para procesadores empotrados |
+| `zve64f` | 1.0 | Extensiones vectoriales para procesadores empotrados |
+| `zve64x` | 1.0 | Extensiones vectoriales para procesadores empotrados |
+| `zvfbfmin` | 1.0 | Extensión vectorial de conversiones BF16 |
+| `zvfbfwma` | 1.0 | Extensión vectorial de multiplicación/suma BF16 con ampliación de precisión |
+| `zvfh` | 1.0 | Extensión vectorial de coma flotante de media precisión |
+| `zvfhmin` | 1.0 | Extensión vectorial mínima de coma flotante de media precisión |
+| `zvkb` | 1.0 | Extensión vectorial de manipulación de bits para criptografía |
+| `zvkg` | 1.0 | Extensión vectorial GCM/GMAC |
+| `zvkn` | 1.0 | Extensión vectorial del conjunto de algoritmos NIST, `zvkn` se expandirá a |
+| `zvknc` | 1.0 | Extensión vectorial del conjunto de algoritmos NIST con multiplicación sin acarreo, `zvknc` |
+| `zvkned` | 1.0 | Extensión vectorial de cifrado de bloques AES |
+| `zvkng` | 1.0 | Extensión vectorial del conjunto de algoritmos NIST con GCM, `zvkng` se expandirá |
+| `zvknha` | 1.0 | Extensión vectorial de hash seguro SHA-2 |
+| `zvknhb` | 1.0 | Extensión vectorial de hash seguro SHA-2 |
+| `zvks` | 1.0 | Extensión vectorial del conjunto de algoritmos ShangMi, `zvks` se expandirá |
+| `zvksc` | 1.0 | Extensión vectorial del conjunto de algoritmos ShangMi con multiplicación sin acarreo, |
+| `zvksed` | 1.0 | Extensión vectorial de cifrado de bloques SM4 |
+| `zvksg` | 1.0 | Extensión vectorial del conjunto de algoritmos ShangMi con GCM |
+| `zvksh` | 1.0 | Extensión vectorial de hash seguro SM3 |
+| `zvkt` | 1.0 | Extensión vectorial de latencia de ejecución independiente de los datos |
+| `zvl1024b` | 1.0 | Extensiones estándar de longitud vectorial mínima |
+| `zvl128b` | 1.0 | Extensiones estándar de longitud vectorial mínima |
+| `zvl16384b` | 1.0 | Extensión estándar de longitud vectorial mínima |
+| `zvl2048b` | 1.0 | Extensiones estándar de longitud vectorial mínima |
+| `zvl256b` | 1.0 | Extensiones estándar de longitud vectorial mínima |
+| `zvl32768b` | 1.0 | Extensión estándar de longitud vectorial mínima |
+| `zvl32b` | 1.0 | Extensiones estándar de longitud vectorial mínima |
+| `zvl4096b` | 1.0 | Extensión estándar de longitud vectorial mínima |
+| `zvl512b` | 1.0 | Extensiones estándar de longitud vectorial mínima |
+| `zvl64b` | 1.0 | Extensiones estándar de longitud vectorial mínima |
+| `zvl65536b` | 1.0 | Extensión estándar de longitud vectorial mínima |
+| `zvl8192b` | 1.0 | Extensión estándar de longitud vectorial mínima |
+| `zhinx` | 1.0 | Extensión de coma flotante de media precisión en registros enteros |
+| `zhinxmin` | 1.0 | Extensión mínima de coma flotante de media precisión en registros enteros |
+| `sdtrig` | 1.0 | Extensión de disparadores de depuración |
+| `sha` | 1.0 | Extensión de hipervisor ampliada |
+| `shcounterenw` | 1.0 | Soporte de habilitaciones escribibles para cualquier contador admitido |
+| `shgatpa` | 1.0 | Modo SvNNx4 admitido para todos los modos admitidos por satp |
+| `shlcofideleg` | 1.0 | Delegación de interrupciones LCOFI al modo VS |
+| `shtvala` | 1.0 | El registro htval proporciona todos los valores necesarios |
+| `shvstvala` | 1.0 | El registro vstval proporciona todos los valores necesarios |
+| `shvstvecd` | 1.0 | El registro vstvec admite el modo directo |
+| `shvsatpa` | 1.0 | El registro vsatp admite todos los modos admitidos por satp |
+| `smaia` | 1.0 | Extensión de arquitectura avanzada de interrupciones |
+| `smcntrpmf` | 1.0 | Filtrado de modo de privilegio de cycle e instret |
+| `smcsrind` | 1.0 | Acceso indirecto a CSR de nivel de máquina |
+
+<!-- Tabla original abierta: continuación en bloque 0135 -->
+
+
 ---
 
 **Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los adjuntos 0095–0102 coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM queda completo en 0106; AVR en 0111; Blackfin, C6X, CRIS, C-SKY, Cygwin/MinGW, Darwin, DEC Alpha, eBPF, FR30, FRV, FT32, GNU/Linux y H8/300 quedan completos según esta secuencia; HPPA, IA-64, LM32, LoongArch, LynxOS, M32C, M32R/D, M680x0, MCore y MicroBlaze quedan completos según la secuencia; MIPS continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; queda abierta la tabla de opciones MIPS al final. Los ocho adjuntos 0103–0110 coinciden por SHA de blob con la rama de exportación. Se incorpora avr-mmcu.texi (copyright © 2012–2026 FSF, generado automáticamente) en el punto @include; los 17 grupos y nombres de dispositivos se conservan. Se conserva la discrepancia del original entre CVE-2021-365465 en el texto y 2021-35465 en la opción, así como -fstack-protector-guard=tls y -mno-apcs-leaf-frame, pendientes de cotejo. Los ejemplos se conservan con escapes Texinfo decodificados. Los ocho adjuntos 0111–0118 coinciden por SHA de blob con la rama de exportación, comprobados sobre los archivos recibidos. Se mantienen los nombres de opciones, variantes y valores, incluyendo las grafías -mno-divdu/-mdivdu en C-SKY y la descripción repetida de instrucciones de coprocesador para -mcache; se conserva la referencia bfin-elf en FRV. No se corrigen las posibles erratas sin cotejo. Los ocho adjuntos 0119–0126 coinciden por SHA de blob con la rama de exportación, comprobados con git hash-object. Se conservan las 23 filas ColdFire, los ejemplos de reubicación y las posibles erratas originales (incluidas las grafías 68832, mno-id-shared-libary, libsim.a) y la descripción de -m68020-60). El índice mpcrel del original no tiene @item; se proporciona un encabezado editorial para facilitar la navegación. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
@@ -10860,6 +11226,8 @@ Se enumeran en «Opciones de RS/6000 y PowerPC» (véase dicha sección).
 
 **Entrega 0131–0132:** NDS32, Nvidia PTX, OpenRISC, PDP-11, Picolibc y referencia PowerPC completos según la secuencia. Se conserva `-crt0` en el párrafo de Picolibc aunque el encabezado dice `--crt0`; no se corrige sin cotejo. Los adjuntos coinciden por SHA de blob con la rama de exportación. No se han ejecutado ensayos ni realizado revisión humana o cotejo HTML íntegro.
 
-**Punto de continuación:** bloque `0133-03-20-invoke.texi`, líneas 30944–31173, opciones PRU.
+**Entrega 0133–0134:** PRU completo según la secuencia; RISC-V parcial. Se incorpora riscv-ext.texi en el punto @include (copyright © 2025–2026 FSF, generado automáticamente), con 123 filas, nombres y versiones preservados. Las descripciones truncadas en el original de zvkn, zvknc, zvkng, zvks y zvksc se conservan sin completarlas por inferencia. Los ocho adjuntos 0127–0134 coinciden por SHA de blob con la rama de exportación. La tabla de extensiones permanece abierta; se continuará con sus filas restantes. No se han ejecutado ensayos ni realizado revisión humana o cotejo HTML íntegro.
+
+**Punto de continuación:** bloque `0135-03-20-riscv-ext.texi`, líneas 509–753, extensión `smepmp` (RISC-V).
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md)
