@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0095–0146; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [invoke.texi, líneas 21145–32937](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L32937), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`; [riscv-ext.texi, líneas 1–753](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-ext.texi#L1-L753), blob `36b4dff31ff4d58e45aa3a1a9730d3fd5a75ba7e`; [riscv-mcpu.texi, líneas 1–97](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mcpu.texi#L1-L97), blob `f7b03a8f40fb14652322fd4d2df5e6b38f74bd75`; [riscv-mtune.texi, líneas 1–67](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mtune.texi#L1-L67), blob `6865bd6fbf708f36e4cfe41c20876fbca2991922`. GCC 16.1.0.
+**Estado:** traducción parcial, bloques 0095–0148; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [invoke.texi, líneas 21145–33395](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L33395), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`; [riscv-ext.texi, líneas 1–753](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-ext.texi#L1-L753), blob `36b4dff31ff4d58e45aa3a1a9730d3fd5a75ba7e`; [riscv-mcpu.texi, líneas 1–97](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mcpu.texi#L1-L97), blob `f7b03a8f40fb14652322fd4d2df5e6b38f74bd75`; [riscv-mtune.texi, líneas 1–67](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mtune.texi#L1-L67), blob `6865bd6fbf708f36e4cfe41c20876fbca2991922`. GCC 16.1.0.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0095, invoke.texi 21145–21414 -->
@@ -12857,6 +12857,348 @@ Impide que GCC emita un mensaje de advertencia si encuentra más de un manejador
 <!-- @opindex mno-allow-string-insns -->
 
 
+
+<!-- Bloque 0147, invoke.texi 32938–33159 -->
+
+### -mallow-string-insns
+### -mno-allow-string-insns
+Habilita o deshabilita el uso de las instrucciones de manipulación de cadenas `SMOVF`, `SCMPU`, `SMOVB`, `SMOVU`, `SUNTIL`, `SWHILE` y también la instrucción `RMPA`. Estas instrucciones pueden realizar precargas de datos, lo que no es seguro si se accede a un registro de E/S. (Véase la sección 12.2.7 del manual del usuario del grupo RX62N para más información).
+
+Por defecto se permiten estas instrucciones, pero GCC no puede detectar de manera fiable todas las circunstancias en las que una instrucción de cadena podría utilizarse para acceder a un registro de E/S, por lo que su uso no puede deshabilitarse automáticamente. En su lugar, depende del programador utilizar `-mno-allow-string-insns` si su programa accede al espacio de E/S.
+
+Cuando las instrucciones están habilitadas, GCC define el símbolo del preprocesador de C `__RX_ALLOW_STRING_INSNS__`; de lo contrario, define `__RX_DISALLOW_STRING_INSNS__`.
+
+<!-- @opindex mjsr -->
+
+<!-- @opindex mno-jsr -->
+
+### -mjsr
+### -mno-jsr
+Utiliza únicamente (o no únicamente) instrucciones `JSR` para acceder a funciones. Esta opción puede utilizarse cuando el tamaño del código excede el alcance de las instrucciones `BSR`. Obsérvese que `-mno-jsr` no significa que no se utilice `JSR`, sino que puede utilizarse cualquier tipo de bifurcación.
+
+<!-- @opindex mlra -->
+
+<!-- @opindex mno-lra -->
+
+### -mlra
+Utiliza el nuevo asignador de registros LRA. Por defecto se utiliza el antiguo asignador «reload».
+
+<!-- @end table -->
+
+*Nota:* la opción genérica de línea de órdenes de GCC `-ffixed-reg` tiene especial importancia para el port de RX cuando se utiliza con el atributo de función `interrupt`. Este atributo indica una función destinada a procesar interrupciones rápidas. GCC garantiza que solo utilice los registros `r10`, `r11`, `r12` o `r13`, y únicamente si el uso normal de los registros correspondientes se ha restringido mediante las opciones de línea de órdenes `-ffixed-reg` o `-mint-register`.
+
+<!-- @node S/390 and zSeries Options -->
+
+## Opciones de S/390 y zSeries
+
+Estas son las opciones `-m` definidas para la arquitectura S/390 y zSeries.
+
+<!-- @table @gcctabopt -->
+
+<!-- @cindex S/390 and zSeries Options -->
+
+<!-- @opindex mhard-float -->
+
+<!-- @opindex msoft-float -->
+
+### -mhard-float
+### -msoft-float
+Utiliza (no utiliza) las instrucciones y registros de coma flotante por hardware para operaciones de coma flotante. Cuando se especifica `-msoft-float`, se utilizan funciones de `libgcc.a` para efectuar operaciones de coma flotante. Cuando se especifica `-mhard-float`, el compilador genera instrucciones IEEE de coma flotante. Es el valor predeterminado.
+
+<!-- @opindex mhard-dfp -->
+
+<!-- @opindex mno-hard-dfp -->
+
+### -mhard-dfp
+### -mno-hard-dfp
+Utiliza (no utiliza) las instrucciones de coma flotante decimal por hardware para operaciones de coma flotante decimal. Cuando se especifica `-mno-hard-dfp`, se utilizan funciones de `libgcc.a` para efectuar operaciones de coma flotante decimal. Cuando se especifica `-mhard-dfp`, el compilador genera instrucciones de coma flotante decimal por hardware. Es el valor predeterminado para `-march=z9-ec` o superior.
+
+<!-- @opindex mlong-double-64 -->
+
+<!-- @opindex mlong-double-128 -->
+
+### -mlong-double-64
+### -mlong-double-128
+Estas opciones controlan el tamaño del tipo `long double`. Un tamaño de 64 bits hace que el tipo `long double` sea equivalente al tipo `double`. Es el valor predeterminado.
+
+<!-- @opindex mbackchain -->
+
+<!-- @opindex mno-backchain -->
+
+### -mbackchain
+### -mno-backchain
+Almacena (no almacena) la dirección del marco de la función llamante como puntero a la cadena de marcos anteriores (backchain) en el marco de pila de la función llamada. Puede ser necesaria una cadena de marcos anteriores para permitir la depuración mediante herramientas que no comprenden la información de marcos de llamada DWARF. Cuando está activa `-mno-packed-stack`, el puntero se almacena en la parte inferior del marco de pila; cuando está activa `-mpacked-stack`, se coloca en la palabra superior del área de guardado de registros de 96/160 bytes.
+
+En general, el código compilado con `-mbackchain` es compatible en las llamadas con el código compilado con `-mno-backchain`; sin embargo, utilizar la cadena de marcos anteriores para depuración normalmente requiere que todo el binario se construya con `-mbackchain`. Obsérvese que no se admite la combinación de `-mbackchain`, `-mpacked-stack` y `-mhard-float`. Para construir un kernel Linux, utilice `-msoft-float`.
+
+Por defecto no se mantiene la cadena de marcos anteriores.
+
+<!-- @opindex mpacked-stack -->
+
+<!-- @opindex mno-packed-stack -->
+
+### -mpacked-stack
+### -mno-packed-stack
+Utiliza (no utiliza) la disposición compacta de la pila. Cuando se especifica `-mno-packed-stack`, el compilador utiliza todos los campos del área de guardado de registros de 96/160 bytes únicamente para su finalidad predeterminada; los campos sin utilizar siguen ocupando espacio en la pila. Cuando se especifica `-mpacked-stack`, las posiciones de guardado de registros se empaquetan densamente en la parte superior del área de guardado de registros; el espacio sin utilizar se reutiliza para otras finalidades, permitiendo un uso más eficiente del espacio disponible en la pila. Sin embargo, cuando también está activa `-mbackchain`, la palabra superior del área de guardado se utiliza siempre para almacenar la cadena de marcos anteriores y el registro de dirección de retorno se guarda siempre dos palabras por debajo de dicha cadena.
+
+Mientras no se utilice la cadena de marcos de pila anteriores, el código generado con `-mpacked-stack` es compatible en las llamadas con el código generado con `-mno-packed-stack`. Obsérvese que algunas versiones de GCC 2.95 para S/390 o zSeries ajenas a la FSF generaban código que utiliza la cadena de marcos de pila anteriores en tiempo de ejecución, no solo para depuración. Dicho código no es compatible en las llamadas con código compilado con `-mpacked-stack`. Obsérvese también que no se admite la combinación de `-mbackchain`, `-mpacked-stack` y `-mhard-float`. Para construir un kernel Linux, utilice `-msoft-float`.
+
+Por defecto no se utiliza la disposición compacta de la pila.
+
+<!-- @opindex msmall-exec -->
+
+<!-- @opindex mno-small-exec -->
+
+### -msmall-exec
+### -mno-small-exec
+Genera (o no genera) código que utiliza la instrucción `bras` para efectuar llamadas a subrutinas. Esto solo funciona de forma fiable si el tamaño total del ejecutable no supera 64k. Por defecto se utiliza en su lugar la instrucción `basr`, que no tiene esta limitación.
+
+<!-- @opindex m64 -->
+
+<!-- @opindex m31 -->
+
+### -m64
+### -m31
+Cuando se especifica `-m31`, genera código conforme a la ABI de GNU/Linux para S/390. Cuando se especifica `-m64`, genera código conforme a la ABI de GNU/Linux para zSeries. Esto permite a GCC, en particular, generar instrucciones de 64 bits. Para los objetivos `s390`, el valor predeterminado es `-m31`, mientras que para `s390x` es `-m64`. Obsérvese que `-m31` está obsoleta y se eliminará su soporte.
+
+<!-- @opindex mzarch -->
+
+<!-- @opindex mesa -->
+
+### -mzarch
+### -mesa
+Cuando se especifica `-mzarch`, genera código utilizando las instrucciones disponibles en z/Architecture. Cuando se especifica `-mesa`, genera código utilizando las instrucciones disponibles en ESA/390. Obsérvese que `-mesa` no es posible con `-m64`. Al generar código conforme a la ABI de GNU/Linux para S/390, el valor predeterminado es `-mesa`. Al generar código conforme a la ABI de GNU/Linux para zSeries, el valor predeterminado es `-mzarch`.
+
+<!-- @opindex mhtm -->
+
+<!-- @opindex mno-htm -->
+
+### -mhtm
+### -mno-htm
+`-mhtm` habilita un conjunto de funciones incorporadas que utilizan instrucciones disponibles con la facilidad de ejecución transaccional introducida con la generación de máquinas IBM zEnterprise EC12 (véase «Funciones incorporadas S/390 System z»). `-mhtm` está habilitada por defecto al utilizar `-march=zEC12`.
+
+<!-- @opindex mvx -->
+
+<!-- @opindex mno-vx -->
+
+### -mvx
+### -mno-vx
+Cuando se especifica `-mvx`, genera código utilizando las instrucciones disponibles con la facilidad de extensión vectorial introducida con la generación de máquinas IBM z13. Esta opción cambia la ABI para algunos valores de tipo vector con respecto a la alineación y las convenciones de llamada. Si se utilizan valores de tipo vector en un contexto pertinente para la ABI, se añade una orden GAS `.gnu_attribute` para marcar el binario resultante con la ABI utilizada. `-mvx` está habilitada por defecto al utilizar `-march=z13`.
+
+<!-- @opindex mzvector -->
+
+<!-- @opindex mno-zvector -->
+
+### -mzvector
+### -mno-zvector
+`-mzvector` habilita extensiones vectoriales del lenguaje y funciones incorporadas que utilizan instrucciones disponibles con la facilidad de extensión vectorial introducida con la generación de máquinas IBM z13. Esta opción añade soporte para utilizar `vector` como palabra clave para definir variables y argumentos de tipo vector. `vector` solo está disponible cuando están habilitadas las extensiones GNU. No se expande cuando se solicita conformidad estricta con el estándar, por ejemplo, con `-std=c99`. Además de las funciones incorporadas de bajo nivel de GCC, `-mzvector` habilita un conjunto de funciones incorporadas añadidas por compatibilidad con implementaciones al estilo de AltiVec, como Power y Cell. Para utilizar estas funciones incorporadas, debe incluir el archivo de cabecera `vecintrin.h`. `-mzvector` está deshabilitada por defecto.
+
+<!-- @opindex mmvcle -->
+
+<!-- @opindex mno-mvcle -->
+
+### -mmvcle
+### -mno-mvcle
+Genera (o no genera) código que utiliza la instrucción `mvcle` para efectuar movimientos de bloques. Cuando se especifica `-mno-mvcle`, utiliza en su lugar un bucle `mvc`. Es el valor predeterminado salvo cuando se optimiza para tamaño.
+
+<!-- @opindex mdebug -->
+
+<!-- @opindex mno-debug -->
+
+### -mdebug
+### -mno-debug
+Imprime (o no imprime) información adicional de depuración al compilar. Por defecto no se imprime información de depuración.
+
+<!-- @opindex march -->
+
+<!-- Bloque 0148, invoke.texi 33160–33395 -->
+
+### -march=cpu-type
+Genera código que se ejecuta en *cpu-type*, el nombre de un sistema que representa un determinado tipo de procesador. Los valores posibles de *cpu-type* son `z900`/`arch5`, `z990`/`arch6`, `z9-109`, `z9-ec`/`arch7`, `z10`/`arch8`, `z196`/`arch9`, `zEC12`, `z13`/`arch11`, `z14`/`arch12`, `z15`/`arch13`, `z16`/`arch14`, `z17`/`arch15` y `native`.
+
+El valor predeterminado es `-march=z900`.
+
+Especificar `native` como tipo de CPU puede utilizarse para seleccionar la mejor opción de arquitectura para el procesador anfitrión. `-march=native` no tiene efecto si GCC no reconoce el procesador.
+
+<!-- @opindex mtune -->
+
+### -mtune=cpu-type
+Ajusta a *cpu-type* todo lo aplicable del código generado, excepto la ABI y el conjunto de instrucciones disponibles. La lista de valores de *cpu-type* es la misma que para `-march`. El valor predeterminado es el utilizado para `-march`.
+
+<!-- @opindex mtpf-trace -->
+
+<!-- @opindex mno-tpf-trace -->
+
+### -mtpf-trace
+### -mno-tpf-trace
+Genera código que añade (no añade) bifurcaciones específicas del SO TPF a rutinas de trazado del sistema operativo. Esta opción está deshabilitada por defecto, incluso cuando se compila para el SO TPF.
+
+<!-- @opindex mtpf-trace-skip -->
+
+<!-- @opindex mno-tpf-trace-skip -->
+
+### -mtpf-trace-skip
+### -mno-tpf-trace-skip
+Genera código que cambia (no cambia) los destinos predeterminados de las bifurcaciones habilitadas por `-mtpf-trace` para que apunten a rutinas de trazado especializadas que proporcionan la posibilidad de omitir selectivamente entradas de trazado de funciones para el SO TPF. Esta opción está deshabilitada por defecto, incluso cuando se compila para el SO TPF y se especifica `-mtpf-trace`.
+
+<!-- @opindex mmain -->
+
+<!-- @opindex mno-main -->
+
+### -mmain
+Para el objetivo SO TPF, utilice esta opción al enlazar para añadir el código de inicio y otras opciones del enlazador a fin de producir un objeto principal.
+
+<!-- @opindex mfused-madd -->
+
+<!-- @opindex mno-fused-madd -->
+
+### -mfused-madd
+### -mno-fused-madd
+Genera código que utiliza (no utiliza) instrucciones de multiplicación y acumulación de coma flotante. Estas instrucciones se generan de forma predeterminada si se utiliza coma flotante por hardware.
+
+<!-- @opindex mwarn-framesize -->
+
+### -mwarn-framesize=framesize
+Emite una advertencia si la función actual supera el tamaño de marco indicado. Puesto que es una comprobación en tiempo de compilación, no tiene por qué constituir un problema real cuando se ejecuta el programa. Está destinada a identificar funciones que muy probablemente provocan un desbordamiento de pila. Es útil para entornos con tamaño de pila limitado, por ejemplo, el kernel Linux.
+
+Un valor de cero deshabilita esta advertencia; es el valor predeterminado.
+
+<!-- @opindex mwarn-dynamicstack -->
+
+<!-- @opindex mno-warn-dynamicstack -->
+
+### -mwarn-dynamicstack
+### -mno-warn-dynamicstack
+Emite una advertencia si la función llama a `alloca` o utiliza matrices de tamaño dinámico. Generalmente es una mala idea con un tamaño de pila limitado.
+
+<!-- @opindex mstack-guard -->
+
+<!-- @opindex mstack-size -->
+
+<!-- @opindex mno-stack-guard -->
+
+<!-- @opindex mno-stack-size -->
+
+### -mstack-guard=stack-guard
+### -mstack-size=stack-size
+### -mno-stack-guard
+### -mno-stack-size
+Si se habilitan estas opciones, el backend de S/390 emite instrucciones adicionales en el prólogo de la función que provocan una trampa si el tamaño de la pila está *stack-guard* bytes por encima de *stack-size* (recuerde que la pila en S/390 crece hacia abajo). Si se omite la opción *stack-guard*, se elige la menor potencia de 2 mayor que el tamaño del marco de la función compilada.
+
+Estas opciones están destinadas a ayudar a depurar problemas de desbordamiento de pila. El código emitido adicionalmente causa poca sobrecarga y, por tanto, también puede utilizarse en sistemas similares a los de producción sin una degradación importante del rendimiento.
+
+Los valores dados deben ser potencias exactas de 2 y *stack-size* debe ser mayor que *stack-guard* sin superar 64k. Para ser eficiente, el código adicional supone que la pila comienza en una dirección alineada al valor dado por *stack-size*.
+
+`-mstack-guard=` solo puede utilizarse junto con `-mstack-size=`. Puede sustituir estas opciones en la línea de órdenes mediante `-mno-stack-guard` y `-mno-stack-size`, respectivamente.
+
+<!-- @opindex mhotpatch -->
+
+### -mhotpatch=pre-halfwords,post-halfwords
+Si está habilitada la opción de parcheado en caliente, se genera un prólogo de función para parcheado en caliente para todas las funciones de la unidad de compilación. Se antepone a la etiqueta de función el número indicado de instrucciones NOP de dos bytes (*pre-halfwords*, máximo 1000000). Después de la etiqueta, se añaden 2 * *post-halfwords* bytes, utilizando las instrucciones similares a NOP más grandes que permita la arquitectura (máximo 1000000).
+
+Si ambos argumentos son cero, se deshabilita el parcheado en caliente.
+
+Esta opción puede sustituirse para funciones individuales mediante el atributo `hotpatch`.
+
+<!-- @opindex mpic-data-is-text-relative -->
+
+<!-- @opindex mno-pic-data-is-text-relative -->
+
+### -mpic-data-is-text-relative
+### -mno-pic-data-is-text-relative
+Al compilar para S/390 con `-fpic` o `-fPIC`, GCC normalmente emite código utilizando direccionamiento relativo entre código y datos. Sin embargo, para el parcheado en caliente puede ser necesario introducir nuevas partes `.text` utilizando las secciones `.data` y `.bss` existentes. En este caso, utilice `-mno-pic-data-is-text-relative` para forzar en su lugar el direccionamiento mediante la GOT.
+
+<!-- @opindex mstack-protector-guard -->
+
+<!-- @opindex mstack-protector-guard-record -->
+
+<!-- @opindex mno-stack-protector-guard-record -->
+
+### -mstack-protector-guard=guard
+### -mstack-protector-guard-record
+Genera código de protección de pila utilizando un canario en *guard*. Las ubicaciones admitidas son `global` para un canario global o `tls` para un canario por hilo en el bloque TLS (el valor predeterminado).
+
+`-mstack-protector-guard-record` da lugar a la generación de la sección `__stack_protector_loc` que contiene punteros a todas las instrucciones que cargan la dirección de la guarda global. Así, esta opción solo tiene efecto junto con `-mstack-protector-guard=global`. El uso previsto es para el kernel Linux.
+
+<!-- @opindex mindirect-branch -->
+
+<!-- @opindex mindirect-branch-jump -->
+
+<!-- @opindex mindirect-branch-call -->
+
+<!-- @opindex mfunction-return -->
+
+<!-- @opindex mfunction-return-mem -->
+
+<!-- @opindex mfunction-return-reg -->
+
+### -mindirect-branch=choice
+### -mindirect-branch-jump=choice
+### -mindirect-branch-call=choice
+### -mfunction-return=choice
+### -mfunction-return-mem=choice
+### -mfunction-return-reg=choice
+Este grupo de opciones aborda vulnerabilidades de seguridad relacionadas con la ejecución especulativa y la predicción de bifurcaciones indirectas, permitiendo sustituir las bifurcaciones indirectas y los retornos de función por bifurcaciones directas a una rutina intermedia (thunk).
+
+Especificar un valor de *choice* de `keep` provoca la generación del código predeterminado. `thunk` provoca la generación de rutinas intermedias fuera de línea y sustituye la bifurcación anteriormente indirecta por una bifurcación directa a la rutina intermedia. `thunk-extern` realiza la sustitución de bifurcaciones como `thunk`, pero no emite las rutinas intermedias. `thunk-inline` solo está disponible con `-mindirect-branch-jump`; debe utilizarse con preferencia a `thunk` en aplicaciones de espacio de usuario para admitir un desenrollado correcto de la pila y el manejo de excepciones.
+
+`-mindirect-branch` establece el valor de `-mindirect-branch-jump` y `-mindirect-branch-call`. `-mfunction-return` establece el valor de `-mfunction-return-reg` y `-mfunction-return-mem.`
+
+Todas estas opciones también pueden establecerse por función mediante atributos de función.
+
+<!-- @opindex mindirect-branch-table -->
+
+<!-- @opindex mno-indirect-branch-table -->
+
+### -mindirect-branch-table
+### -mno-indirect-branch-table
+Esta opción es útil junto con `-mindirect-branch` y `-mfunction-return`. Cuando está habilitada, provoca la generación de tablas que apuntan a las ubicaciones de las bifurcaciones que han sido parcheadas por dichas opciones. Las tablas se emiten en secciones denominadas `.s390_indirect_jump`, `.s390_indirect_call`, `.s390_return_reg` y `.s390_return_mem`. Cada sección consiste en una matriz de elementos de 32 bits; cada entrada contiene el desplazamiento desde la entrada hasta la ubicación parcheada.
+
+<!-- @opindex mfentry -->
+
+<!-- @opindex mno-fentry -->
+
+### -mfentry
+### -mno-fentry
+Cuando se utiliza junto con `-pg`, emite código de perfilado utilizando el punto de enganche `__fentry__` proporcionado por GLIBC 2.29 o posterior. Solo está disponible para código de 64 bits. Si esta opción no está habilitada, el perfilado utiliza en su lugar el punto de enganche menos eficiente `_mcount`.
+
+<!-- @opindex mrecord-mcount -->
+
+<!-- @opindex mno-record-mcount -->
+
+### -mrecord-mcount
+### -mno-record-mcount
+Cuando está habilitada, genera una sección `__mcount_loc` con las ubicaciones de todas las llamadas de perfilado generadas a `_mcount` o `__fentry__`.
+
+<!-- @opindex mnop-mcount -->
+
+<!-- @opindex mno-nop-mcount -->
+
+### mnop-mcount
+### mno-nop-mcount
+En lugar de generar llamadas a `_mcount` o `__fentry__` con `-pg`, inserta una secuencia de instrucciones de operación nula de la misma longitud en las ubicaciones donde se habrían insertado las llamadas. Esto puede utilizarse junto con `-mrecord-mcount` para parchear las secuencias de llamada en el archivo objeto sin recompilarlo.
+
+<!-- @opindex mpreserve-args -->
+
+<!-- @opindex mno-preserve-args -->
+
+### -mpreserve-args
+### -mno-preserve-args
+Cuando está habilitada, guarda todos los registros de argumentos en la pila y genera la información CFI correspondiente. Es útil para aplicaciones que quieren implementar su propio desenrollado de pila y necesitan acceder a los argumentos de las funciones.
+
+<!-- @opindex munaligned-symbols -->
+
+<!-- @opindex mno-unaligned-symbols -->
+
+### -munaligned-symbols
+### -mno-unaligned-symbols
+Supone que los símbolos externos con alineación natural de 1 están potencialmente desalineados. Por defecto se supone que todos los símbolos sin alineación explícita están alineados a un límite de 2 bytes, tal como exige la ABI IBM Z.
+
+<!-- @end table -->
+
+
+
+
 ---
 
 **Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los adjuntos 0095–0102 coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM queda completo en 0106; AVR en 0111; Blackfin, C6X, CRIS, C-SKY, Cygwin/MinGW, Darwin, DEC Alpha, eBPF, FR30, FRV, FT32, GNU/Linux y H8/300 quedan completos según esta secuencia; HPPA, IA-64, LM32, LoongArch, LynxOS, M32C, M32R/D, M680x0, MCore y MicroBlaze quedan completos según la secuencia; MIPS continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; queda abierta la tabla de opciones MIPS al final. Los ocho adjuntos 0103–0110 coinciden por SHA de blob con la rama de exportación. Se incorpora avr-mmcu.texi (copyright © 2012–2026 FSF, generado automáticamente) en el punto @include; los 17 grupos y nombres de dispositivos se conservan. Se conserva la discrepancia del original entre CVE-2021-365465 en el texto y 2021-35465 en la opción, así como -fstack-protector-guard=tls y -mno-apcs-leaf-frame, pendientes de cotejo. Los ejemplos se conservan con escapes Texinfo decodificados. Los ocho adjuntos 0111–0118 coinciden por SHA de blob con la rama de exportación, comprobados sobre los archivos recibidos. Se mantienen los nombres de opciones, variantes y valores, incluyendo las grafías -mno-divdu/-mdivdu en C-SKY y la descripción repetida de instrucciones de coprocesador para -mcache; se conserva la referencia bfin-elf en FRV. No se corrigen las posibles erratas sin cotejo. Los ocho adjuntos 0119–0126 coinciden por SHA de blob con la rama de exportación, comprobados con git hash-object. Se conservan las 23 filas ColdFire, los ejemplos de reubicación y las posibles erratas originales (incluidas las grafías 68832, mno-id-shared-libary, libsim.a) y la descripción de -m68020-60). El índice mpcrel del original no tiene @item; se proporciona un encabezado editorial para facilitar la navegación. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
@@ -12877,6 +13219,8 @@ Impide que GCC emita un mensaje de advertencia si encuentra más de un manejador
 
 **Entrega 0145–0146:** IBM RS/6000 y PowerPC completos según la secuencia; RX parcial. Se conserva `-mma` en la descripción de `-mmma` tal como figura en la fuente. Adjuntos cotejados por SHA de blob con la exportación. Revisión humana y cotejo HTML pendientes.
 
-**Punto de continuación:** bloque `0147-03-20-invoke.texi`, líneas 32938–33159, entrada `-mallow-string-insns` (RX).
+**Entrega 0147–0148:** RX y S/390 y zSeries completos según la secuencia. Se conservan `mnop-mcount` y `mno-nop-mcount` sin guion inicial y el punto dentro de `-mfunction-return-mem.` del original. Adjuntos cotejados por SHA de blob con la exportación. Revisión humana y cotejo HTML pendientes.
+
+**Punto de continuación:** bloque `0149-03-20-invoke.texi`, líneas 33396–33705, inicio de SH.
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md)

@@ -152,7 +152,9 @@
 | 0144 | invoke.texi, 32240–32465, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 | 0145 | invoke.texi, 32466–32694, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 | 0146 | invoke.texi, 32695–32937, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0147 | invoke.texi, 32938–33159, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0148 | invoke.texi, 33160–33395, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 
-**Próximo:** [0147-03-20-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0147-03-20-invoke.texi), líneas 32938–33159, entrada `-mallow-string-insns` (RX). Adjuntos 0143–0146 publicados y cotejados por SHA de blob; PowerPC completo según la cola, RX parcial.
+**Próximo:** [0149-03-20-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0149-03-20-invoke.texi), líneas 33396–33705, inicio de SH. Adjuntos 0143–0148 publicados y cotejados por SHA de blob; PowerPC, RX y S/390 y zSeries completos según la cola.
 
-No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La entrega 0143–0146 se basa en los fragmentos aportados por el usuario y cotejados con la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
+No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La entrega 0143–0148 se basa en los fragmentos aportados por el usuario y cotejados con la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
