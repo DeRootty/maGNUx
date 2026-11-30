@@ -174,6 +174,16 @@ El autor asigna a Alfa la función de diagnosticar si la versión compilada, con
 
 **Deriva.** La distribución deja de ser exclusivamente una elección de instalación y pasa a poder expresarse como filosofía operativa invocable y concurrente. Trilobytes revela la sesión desde la semiosis seleccionada sin interrumpir necesariamente las demás. Se refuerza el programa experimental de Zalty para demostrar la atribución semiótica, los límites y la continuidad. Se documenta en [LinuxZ neto](../notas/kernel-fundamento-magnux.md#linuxz-como-materialización-neta-de-linux), [RAM semiótica](../arquitectura/03-estratos.md#configuración-semiótica-como-condición-de-coexistencia), [xGNUpeD](../identidad/07-xgnuped.md#coexistencia-de-semiosis-bajo-contrato), [Trilobytes](../identidad/08-trilobytes.md#perspectiva-semiótica-de-la-sesión) y [horizonte experimental](05-horizonte-identidad-temporal.md#extensión-semiosis-concurrentes-y-perspectiva-de-sesión). No se acredita un fork, flags nuevos, adaptación comunitaria, implementación ni resultados de ensayo. El horizonte de continuidad no promete disponibilidad eterna.
 
+#### 29 de noviembre — RAM semiótica, Token y Feed
+
+**Evidencia: R.** Precisión recuperada de un registro resumido del diálogo del 29-11-2026; no se dispone de la transcripción íntegra para verificar todos los matices. Se registra únicamente el contenido atribuido explícitamente al autor, sin convertir las sugerencias del asistente en postulados.
+
+**Aportación del autor.** La RAM semiótica se expresa mediante la relación ID–Action–Reaction. El Token designa la relación completa pendiente de contrato; el Feed designa su relación temporal en la traza. ROOT queda fuera del ámbito semiótico. Las tablas informan sobre memoria libre, ocupada y en conclusión.
+
+**Aportación asistida y derivas.** Pendientes de recuperación y contraste separado con el diálogo original. No se asignan significados adicionales a ID, Action o Reaction ni se definen todavía estructuras de datos, estados de transición, reglas de autorización o mecanismos de liberación de memoria. El alcance material de ROOT y sus garantías se mantienen según la documentación anterior. Esta entrada no acredita implementación ni ensayos.
+
+Véase [RAM semiótica y demonios de negociación](../identidad/07-xgnuped.md#ram-semiótica-y-demonios-de-negociación) y [direccionamiento semiótico de RAM](../arquitectura/03-estratos.md#direccionamiento-semiótico-de-ram).
+
 ## 3. Sentido orgánico de la evolución
 
 El itinerario de maGNUx puede sintetizarse en la siguiente secuencia conceptual:
