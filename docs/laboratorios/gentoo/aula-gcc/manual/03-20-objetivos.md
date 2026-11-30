@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0095–0156; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [invoke.texi, líneas 21145–35511](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L35511), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`; [riscv-ext.texi, líneas 1–753](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-ext.texi#L1-L753), blob `36b4dff31ff4d58e45aa3a1a9730d3fd5a75ba7e`; [riscv-mcpu.texi, líneas 1–97](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mcpu.texi#L1-L97), blob `f7b03a8f40fb14652322fd4d2df5e6b38f74bd75`; [riscv-mtune.texi, líneas 1–67](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mtune.texi#L1-L67), blob `6865bd6fbf708f36e4cfe41c20876fbca2991922`. GCC 16.1.0.
+**Estado:** traducción parcial, bloques 0095–0158; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [invoke.texi, líneas 21145–36204](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L36204), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`; [riscv-ext.texi, líneas 1–753](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-ext.texi#L1-L753), blob `36b4dff31ff4d58e45aa3a1a9730d3fd5a75ba7e`; [riscv-mcpu.texi, líneas 1–97](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mcpu.texi#L1-L97), blob `f7b03a8f40fb14652322fd4d2df5e6b38f74bd75`; [riscv-mtune.texi, líneas 1–67](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mtune.texi#L1-L67), blob `6865bd6fbf708f36e4cfe41c20876fbca2991922`. GCC 16.1.0.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0095, invoke.texi 21145–21414 -->
@@ -14907,6 +14907,607 @@ Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, 
 <!-- @opindex mno-sse4 -->
 
 
+
+<!-- Bloque 0157, invoke.texi 35512–35924 -->
+
+### -msse4
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1 y SSE4.2.
+
+Obsérvese que `-msse4` habilita el soporte tanto de SSE4.1 como de SSE4.2, mientras que `-mno-sse4` desactiva estas características; ninguna de las dos formas afecta al soporte de SSE4A, controlado por separado mediante `-msse4a`.
+
+<!-- @opindex msse4a -->
+<!-- @opindex mno-sse4a -->
+### -msse4a
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3 y SSE4A.
+
+<!-- @opindex mavx -->
+<!-- @opindex mno-avx -->
+### -mavx
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2 y AVX.
+
+<!-- @opindex mavx2 -->
+<!-- @opindex mno-avx2 -->
+### -mavx2
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX y AVX2.
+
+<!-- @opindex mavx512f -->
+<!-- @opindex mno-avx512f -->
+### -mavx512f
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2 y AVX512F.
+
+<!-- @opindex mavx512cd -->
+<!-- @opindex mno-avx512cd -->
+### -mavx512cd
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, AVX512F y AVX512CD.
+
+<!-- @opindex mavx512vl -->
+<!-- @opindex mno-avx512vl -->
+### -mavx512vl
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, AVX512F y AVX512VL.
+
+<!-- @opindex mavx512bw -->
+<!-- @opindex mno-avx512bw -->
+### -mavx512bw
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, AVX512F y AVX512BW.
+
+<!-- @opindex mavx512dq -->
+<!-- @opindex mno-avx512dq -->
+### -mavx512dq
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, AVX512F y AVX512DQ.
+
+<!-- @opindex mavx512ifma -->
+<!-- @opindex mno-avx512ifma -->
+### -mavx512ifma
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, AVX512F y AVX512IFMA.
+
+<!-- @opindex mavx512vbmi -->
+<!-- @opindex mno-avx512vbmi -->
+### -mavx512vbmi
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, AVX512F y AVX512VBMI.
+
+<!-- @opindex mavx512vpopcntdq -->
+<!-- @opindex mno-avx512vpopcntdq -->
+### -mavx512vpopcntdq
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, AVX512F y AVX512VPOPCNTDQ.
+
+<!-- @opindex mavx512vp2intersect -->
+<!-- @opindex mno-avx512vp2intersect -->
+### -mavx512vp2intersect
+Admite funciones incorporadas y generación de código de AVX512VP2INTERSECT.
+
+<!-- @opindex mavx512vnni -->
+<!-- @opindex mno-avx512vnni -->
+### -mavx512vnni
+Admite funciones incorporadas y generación de código de AVX512VNNI.
+
+<!-- @opindex mavx512vbmi2 -->
+<!-- @opindex mno-avx512vbmi2 -->
+### -mavx512vbmi2
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, AVX512F y AVX512VBMI2.
+
+<!-- @opindex mavx512bf16 -->
+<!-- @opindex mno-avx512bf16 -->
+### -mavx512bf16
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, AVX512F y AVX512BF16.
+
+<!-- @opindex mavx512fp16 -->
+<!-- @opindex mno-avx512fp16 -->
+### -mavx512fp16
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, AVX512F y AVX512-FP16.
+
+<!-- @opindex mavx512bitalg -->
+<!-- @opindex mno-avx512bitalg -->
+### -mavx512bitalg
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, AVX512F y AVX512BITALG.
+
+<!-- @opindex mavx512bmm -->
+<!-- @opindex mno-avx512bmm -->
+### -mavx512bmm
+Admite funciones incorporadas y generación de código de AVX512BMM.
+
+<!-- @opindex mavxvnni -->
+<!-- @opindex mno-avxvnni -->
+### -mavxvnni
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, y AVXVNNI.
+
+<!-- @opindex mavxifma -->
+<!-- @opindex mno-avxifma -->
+### -mavxifma
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, y AVXIFMA.
+
+<!-- @opindex mavxvnniint8 -->
+<!-- @opindex mno-avxvnniint8 -->
+### -mavxvnniint8
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2 y AVXVNNIINT8.
+
+<!-- @opindex mavxneconvert -->
+<!-- @opindex mno-avxneconvert -->
+### -mavxneconvert
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, y AVXNECONVERT.
+
+<!-- @opindex mavxvnniint16 -->
+<!-- @opindex mno-avxvnniint16 -->
+### -mavxvnniint16
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2 y AVXVNNIINT16.
+
+<!-- @opindex mavx10.1 -->
+<!-- @opindex mno-avx10.1 -->
+### -mavx10.1
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, y AVX10.1.
+
+<!-- @opindex mavx10.2 -->
+<!-- @opindex mno-avx10.2 -->
+### -mavx10.2
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, AVX10.1 y AVX10.2.
+
+<!-- @opindex msha -->
+<!-- @opindex mno-sha -->
+### -msha
+Admite funciones incorporadas y generación de código de SHA1 y SHA256.
+
+<!-- @opindex maes -->
+<!-- @opindex mno-aes -->
+### -maes
+Admite funciones incorporadas y generación de código de AES.
+
+<!-- @opindex mpclmul -->
+<!-- @opindex mno-pclmul -->
+### -mpclmul
+Admite funciones incorporadas y generación de código de PCLMUL.
+
+<!-- @opindex mclflushopt -->
+<!-- @opindex mno-clflushopt -->
+### -mclflushopt
+Admite las instrucciones CLFLUSHOPT.
+
+<!-- @opindex mclwb -->
+<!-- @opindex mno-clwb -->
+### -mclwb
+Admite la instrucción CLWB.
+
+<!-- @opindex mfsgsbase -->
+<!-- @opindex mno-fsgsbase -->
+### -mfsgsbase
+Admite funciones incorporadas y generación de código de FSGSBASE.
+
+<!-- @opindex mptwrite -->
+<!-- @opindex mno-ptwrite -->
+### -mptwrite
+Admite funciones incorporadas y generación de código de PTWRITE.
+
+<!-- @opindex mrdrnd -->
+<!-- @opindex mno-rdrnd -->
+### -mrdrnd
+Admite funciones incorporadas y generación de código de RDRND.
+
+<!-- @opindex mf16c -->
+<!-- @opindex mno-f16c -->
+### -mf16c
+Admite funciones incorporadas y generación de código de F16C.
+
+<!-- @opindex mfma -->
+<!-- @opindex mno-fma -->
+### -mfma
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX y FMA.
+
+<!-- @opindex mfma4 -->
+<!-- @opindex mno-fma4 -->
+### -mfma4
+Admite funciones incorporadas y generación de código de FMA4.
+
+<!-- @opindex mpconfig -->
+<!-- @opindex mno-pconfig -->
+### -mpconfig
+Admite funciones incorporadas y generación de código de PCONFIG.
+
+<!-- @opindex mwbnoinvd -->
+<!-- @opindex mno-wbnoinvd -->
+### -mwbnoinvd
+Admite funciones incorporadas y generación de código de WBNOINVD.
+
+<!-- @opindex mprfchw -->
+<!-- @opindex mno-prfchw -->
+### -mprfchw
+Admite la instrucción PREFETCHW.
+
+<!-- @opindex mrdpid -->
+<!-- @opindex mno-rdpid -->
+### -mrdpid
+Admite funciones incorporadas y generación de código de RDPID.
+
+<!-- @opindex mrdseed -->
+<!-- @opindex mno-rdseed -->
+### -mrdseed
+Admite la instrucción RDSEED.
+
+<!-- @opindex msgx -->
+<!-- @opindex mno-sgx -->
+### -msgx
+Admite funciones incorporadas y generación de código de SGX.
+
+<!-- @opindex mxop -->
+<!-- @opindex mno-xop -->
+### -mxop
+Admite funciones incorporadas y generación de código de XOP.
+
+<!-- @opindex mlwp -->
+<!-- @opindex mno-lwp -->
+### -mlwp
+Admite funciones incorporadas y generación de código de LWP.
+
+<!-- @opindex m3dnow -->
+<!-- @opindex mno-3dnow -->
+### -m3dnow
+Admite funciones incorporadas de 3DNow!.
+
+<!-- @opindex m3dnowa -->
+<!-- @opindex mno-3dnowa -->
+### -m3dnowa
+Admite funciones incorporadas de Athlon 3Dnow!.
+
+<!-- @opindex mpopcnt -->
+<!-- @opindex mno-popcnt -->
+### -mpopcnt
+Admite la generación de código de la instrucción popcnt.
+
+<!-- @opindex mabm -->
+<!-- @opindex mno-abm -->
+### -mabm
+Admite la generación de código de instrucciones avanzadas de manipulación de bits (ABM).
+
+<!-- @opindex madx -->
+<!-- @opindex mno-adx -->
+### -madx
+Admite instrucciones de suma con acarreo que conservan los indicadores.
+
+<!-- @opindex mbmi -->
+<!-- @opindex mno-bmi -->
+### -mbmi
+Admite funciones incorporadas y generación de código de BMI.
+
+<!-- @opindex mbmi2 -->
+<!-- @opindex mno-bmi2 -->
+### -mbmi2
+Admite funciones incorporadas y generación de código de BMI2.
+
+<!-- @opindex mlzcnt -->
+<!-- @opindex mno-lzcnt -->
+### -mlzcnt
+Admite funciones incorporadas y generación de código de LZCNT.
+
+<!-- @opindex mfxsr -->
+<!-- @opindex mno-fxsr -->
+### -mfxsr
+Admite las instrucciones FXSAVE y FXRSTOR.
+
+<!-- @opindex mxsave -->
+<!-- @opindex mno-xsave -->
+### -mxsave
+Admite las instrucciones XSAVE y XRSTOR.
+
+<!-- @opindex mxsaveopt -->
+<!-- @opindex mno-xsaveopt -->
+### -mxsaveopt
+Admite la instrucción XSAVEOPT.
+
+<!-- @opindex mxsavec -->
+<!-- @opindex mno-xsavec -->
+### -mxsavec
+Admite las instrucciones XSAVEC.
+
+<!-- @opindex mxsaves -->
+<!-- @opindex mno-xsaves -->
+### -mxsaves
+Admite las instrucciones XSAVES y XRSTORS.
+
+<!-- @opindex mrtm -->
+<!-- @opindex mno-rtm -->
+### -mrtm
+Admite funciones incorporadas y generación de código de RTM.
+
+<!-- @opindex mhle -->
+<!-- @opindex mno-hle -->
+### -mhle
+Admite prefijos de elisión de bloqueos por hardware (Hardware Lock Elision).
+
+<!-- @opindex mtbm -->
+<!-- @opindex mno-tbm -->
+### -mtbm
+Admite funciones incorporadas y generación de código de TBM.
+
+<!-- @opindex mmwaitx -->
+<!-- @opindex mno-mwaitx -->
+### -mmwaitx
+Admite funciones incorporadas y generación de código de MWAITX y MONITORX.
+
+<!-- @opindex mclzero -->
+<!-- @opindex mno-clzero -->
+### -mclzero
+Admite funciones incorporadas y generación de código de CLZERO.
+
+<!-- @opindex mpku -->
+<!-- @opindex mno-pku -->
+### -mpku
+Admite funciones incorporadas y generación de código de PKU.
+
+<!-- @opindex mgfni -->
+<!-- @opindex mno-gfni -->
+### -mgfni
+Admite funciones incorporadas y generación de código de GFNI.
+
+<!-- @opindex mvaes -->
+<!-- @opindex mno-vaes -->
+### -mvaes
+Admite funciones incorporadas y generación de código de VAES.
+
+<!-- @opindex mwaitpkg -->
+<!-- @opindex mno-waitpkg -->
+### -mwaitpkg
+Admite funciones incorporadas y generación de código de WAITPKG.
+
+<!-- @opindex mvpclmulqdq -->
+<!-- @opindex mno-vpclmulqdq -->
+### -mvpclmulqdq
+Admite funciones incorporadas y generación de código de VPCLMULQDQ.
+
+<!-- @opindex mmovdiri -->
+<!-- @opindex mno-movdiri -->
+### -mmovdiri
+Admite funciones incorporadas y generación de código de MOVDIRI.
+
+<!-- @opindex mmovdir64b -->
+<!-- @opindex mno-movdir64b -->
+### -mmovdir64b
+Admite funciones incorporadas y generación de código de MOVDIR64B.
+
+<!-- @opindex menqcmd -->
+<!-- @opindex mno-enqcmd -->
+### -menqcmd
+Admite funciones incorporadas y generación de código de ENQCMD.
+
+<!-- @opindex muintr -->
+<!-- @opindex mno-uintr -->
+### -muintr
+Admite funciones incorporadas y generación de código de UINTR.
+
+<!-- @opindex mtsxldtrk -->
+<!-- @opindex mno-tsxldtrk -->
+### -mtsxldtrk
+Admite funciones incorporadas y generación de código de TSXLDTRK.
+
+<!-- @opindex mcldemote -->
+<!-- @opindex mno-cldemote -->
+### -mcldemote
+Admite funciones incorporadas y generación de código de CLDEMOTE.
+
+<!-- @opindex mserialize -->
+<!-- @opindex mno-serialize -->
+### -mserialize
+Admite funciones incorporadas y generación de código de SERIALIZE.
+
+<!-- @opindex mamx-tile -->
+<!-- @opindex mno-amx-tile -->
+### -mamx-tile
+Admite funciones incorporadas y generación de código de AMX-TILE.
+
+<!-- @opindex mamx-int8 -->
+<!-- @opindex mno-amx-int8 -->
+### -mamx-int8
+Admite funciones incorporadas y generación de código de AMX-INT8.
+
+<!-- @opindex mamx-bf16 -->
+<!-- @opindex mno-amx-bf16 -->
+
+<!-- Bloque 0158, invoke.texi 35925–36204 -->
+
+### -mamx-bf16
+Admite funciones incorporadas y generación de código de AMX-BF16.
+
+<!-- @opindex mhreset -->
+<!-- @opindex mno-hreset -->
+### -mhreset
+Admite funciones incorporadas y generación de código de HRESET.
+
+<!-- @opindex mkl -->
+<!-- @opindex mno-kl -->
+### -mkl
+Admite funciones incorporadas y generación de código de KL.
+
+<!-- @opindex mwidekl -->
+<!-- @opindex mno-widekl -->
+### -mwidekl
+Admite funciones incorporadas y generación de código de WIDEKL.
+
+<!-- @opindex mcmpccxadd -->
+<!-- @opindex mno-cmpccxadd -->
+### -mcmpccxadd
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, y CMPCCXADD.
+
+<!-- @opindex mamx-fp16 -->
+<!-- @opindex mno-amx-fp16 -->
+### -mamx-fp16
+Admite funciones incorporadas y generación de código de AMX-FP16.
+
+<!-- @opindex mprefetchi -->
+<!-- @opindex mno-prefetchi -->
+### -mprefetchi
+Admite funciones incorporadas y generación de código de PREFETCHI.
+
+<!-- @opindex mraoint -->
+<!-- @opindex mno-raoint -->
+### -mraoint
+Admite funciones incorporadas y generación de código de RAOINT.
+
+<!-- @opindex mamx-complex -->
+<!-- @opindex mno-amx-complex -->
+### -mamx-complex
+Admite funciones incorporadas y generación de código de AMX-COMPLEX.
+
+<!-- @opindex msm3 -->
+<!-- @opindex mno-sm3 -->
+### -msm3
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX y SM3.
+
+<!-- @opindex msm4 -->
+<!-- @opindex mno-sm4 -->
+### -msm4
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX y SM4.
+
+<!-- @opindex msha512 -->
+<!-- @opindex mno-sha512 -->
+### -msha512
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX y SHA512.
+
+<!-- @opindex mapxf -->
+<!-- @opindex mno-apxf -->
+### -mapxf
+Admite la generación de código para características APX, incluidas EGPR, PUSH2POP2, NDD, PPX, NF, CCMP y ZU.
+
+<!-- @opindex musermsr -->
+<!-- @opindex mno-usermsr -->
+### -musermsr
+Admite funciones incorporadas y generación de código de USER_MSR.
+
+<!-- @opindex mamx-avx512 -->
+<!-- @opindex mno-amx-avx512 -->
+### -mamx-avx512
+Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, AVX10.1, AVX10.2 y AMX-AVX512.
+
+<!-- @opindex mamx-tf32 -->
+<!-- @opindex mno-amx-tf32 -->
+### -mamx-tf32
+Admite funciones incorporadas y generación de código de AMX-TF32.
+
+<!-- @opindex mamx-fp8 -->
+<!-- @opindex mno-amx-fp8 -->
+### -mamx-fp8
+Admite funciones incorporadas y generación de código de AMX-FP8.
+
+<!-- @opindex mmovrs -->
+<!-- @opindex mno-movrs -->
+### -mmovrs
+Admite funciones incorporadas y generación de código de MOVRS.
+
+<!-- @opindex mamx-movrs -->
+<!-- @opindex mno-amx-movrs -->
+### -mamx-movrs
+Admite funciones incorporadas y generación de código de AMX-MOVRS.
+
+<!-- @end table -->
+
+Estas opciones adicionales están disponibles para la familia de procesadores x86.
+
+<!-- @table @gcctabopt -->
+<!-- @opindex mfpmath -->
+
+### -mfpmath=unit
+Genera aritmética de coma flotante para la unidad seleccionada *unit*. Las elecciones para *unit* son:
+
+<!-- @table @samp -->
+
+#### 387
+Utiliza el coprocesador de coma flotante 387 estándar presente en la mayoría de los chips y emulado en los demás. El código compilado con esta opción se ejecuta prácticamente en cualquier lugar. Los resultados temporales se calculan con precisión de 80 bits en lugar de la precisión especificada por el tipo, lo que produce resultados ligeramente distintos de los de la mayoría de los otros chips. Véase `-ffloat-store` para una descripción más detallada.
+
+Es la elección predeterminada para los objetivos x86-32 distintos de Darwin.
+
+#### sse
+Utiliza las instrucciones escalares de coma flotante presentes en el conjunto de instrucciones SSE. Este conjunto es admitido por Pentium III y chips posteriores y, en la línea AMD, por Athlon-4, Athlon XP y Athlon MP. La versión anterior del conjunto SSE solo admite aritmética de precisión simple, por lo que la aritmética de precisión doble y extendida se sigue realizando mediante 387. Una versión posterior, presente únicamente en Pentium 4 y chips AMD x86-64, también admite aritmética de precisión doble.
+
+Para el compilador x86-32, debe utilizar las opciones `-march=cpu-type`, `-msse` o `-msse2` para habilitar las extensiones SSE y hacer efectiva esta opción. Para el compilador x86-64, estas extensiones están habilitadas por defecto.
+
+El código resultante debería ser considerablemente más rápido en la mayoría de los casos y evitar los problemas de inestabilidad numérica del código 387, pero puede romper código existente que espera temporales de 80 bits.
+
+Es la elección predeterminada para el compilador x86-64, los objetivos Darwin x86-32 y los objetivos x86-32 con el conjunto de instrucciones SSE2 cuando está habilitada `-ffast-math`.
+
+GCC suprime las instrucciones SSE cuando se utiliza `-mavx` (u otra opción que habilite extensiones AVX). En su lugar, genera nuevas instrucciones AVX o equivalentes AVX de todas las instrucciones SSE cuando es necesario.
+
+#### sse,387
+#### sse+387
+#### both
+Intenta utilizar ambos conjuntos de instrucciones a la vez. Esto duplica efectivamente la cantidad de registros disponibles y, en chips con unidades de ejecución separadas para 387 y SSE, también los recursos de ejecución. Utilice esta opción con precaución, ya que todavía es experimental, pues el asignador de registros de GCC no modela bien las unidades funcionales separadas, lo que produce un rendimiento inestable.
+
+<!-- @end table -->
+<!-- @opindex mieee-fp -->
+<!-- @opindex mno-ieee-fp -->
+
+### -mieee-fp
+### -mno-ieee-fp
+Controla si el compilador utiliza comparaciones de coma flotante IEEE. Estas manejan correctamente el caso en que el resultado de una comparación es no ordenado.
+
+<!-- @opindex m80387 -->
+<!-- @opindex mhard-float -->
+
+### -m80387
+### -mhard-float
+Genera salida que contiene instrucciones 80387 para coma flotante.
+
+<!-- @opindex mno-80387 -->
+<!-- @opindex msoft-float -->
+
+### -mno-80387
+### -msoft-float
+Genera salida que contiene llamadas a biblioteca para coma flotante.
+
+**Advertencia:** las bibliotecas necesarias no forman parte de GCC. Normalmente se utilizan las facilidades del compilador de C habitual de la máquina, pero esto no puede hacerse directamente en compilación cruzada. Debe tomar sus propias medidas para proporcionar funciones de biblioteca adecuadas para compilación cruzada.
+
+En máquinas donde una función devuelve resultados de coma flotante en la pila de registros 80387, pueden emitirse algunos códigos de operación de coma flotante incluso si se utiliza `-msoft-float`.
+
+<!-- @opindex mno-fp-ret-in-387 -->
+<!-- @opindex mfp-ret-in-387 -->
+
+### -mno-fp-ret-in-387
+No utiliza los registros de la FPU para los valores de retorno de funciones.
+
+La convención de llamada habitual hace que las funciones devuelvan valores de tipos `float` y `double` en un registro de la FPU, incluso si no existe FPU. La idea es que el sistema operativo debe emular una FPU.
+
+La opción `-mno-fp-ret-in-387` hace que tales valores se devuelvan en registros ordinarios de CPU en su lugar.
+
+<!-- @opindex mno-fancy-math-387 -->
+<!-- @opindex mfancy-math-387 -->
+
+### -mno-fancy-math-387
+Algunos emuladores 387 no admiten las instrucciones `sin`, `cos` y `sqrt` para 387. Especifique esta opción para evitar generarlas. Esta opción se sustituye cuando `-march` indica que la CPU objetivo dispone siempre de una FPU y, por tanto, la instrucción no necesita emulación. Estas instrucciones no se generan a menos que también utilice `-funsafe-math-optimizations`.
+
+<!-- @opindex malign-double -->
+<!-- @opindex mno-align-double -->
+
+### -malign-double
+### -mno-align-double
+Controla si GCC alinea las variables `double`, `long double` y `long long` a un límite de dos palabras o de una palabra. Alinear las variables `double` a un límite de dos palabras produce código que se ejecuta algo más rápido en un Pentium a costa de más memoria.
+
+En x86-64, `-malign-double` está habilitada por defecto.
+
+**Advertencia:** si utiliza `-malign-double`, las estructuras que contienen los tipos anteriores se alinean de forma distinta a las especificaciones publicadas de la interfaz binaria de aplicaciones para x86-32 y no son compatibles binariamente con las estructuras del código compilado sin esa opción.
+
+<!-- @opindex m96bit-long-double -->
+<!-- @opindex m128bit-long-double -->
+
+### -m96bit-long-double
+### -m128bit-long-double
+Estas opciones controlan el tamaño del tipo `long double`. La interfaz binaria de aplicaciones x86-32 especifica un tamaño de 96 bits, por lo que `-m96bit-long-double` es el valor predeterminado en modo de 32 bits.
+
+Las arquitecturas modernas (Pentium y posteriores) prefieren que `long double` esté alineado a un límite de 8 o 16 bytes. En matrices o estructuras conformes con la ABI, esto no es posible. Así, especificar `-m128bit-long-double` alinea `long double` a un límite de 16 bytes rellenándolo con un cero adicional de 32 bits.
+
+En el compilador x86-64, `-m128bit-long-double` es la elección predeterminada, pues su ABI especifica que `long double` se alinea a un límite de 16 bytes.
+
+Obsérvese que ninguna de estas opciones añade precisión más allá del estándar x87 de 80 bits para un `long double`.
+
+**Advertencia:** si sustituye el valor predeterminado de la ABI objetivo, esto cambia el tamaño de las estructuras y matrices que contienen variables `long double`, además de modificar la convención de llamada de las funciones que reciben `long double`. Por tanto, no son compatibles binariamente con el código compilado sin esa opción.
+
+<!-- @opindex mlong-double-64 -->
+<!-- @opindex mlong-double-80 -->
+<!-- @opindex mlong-double-128 -->
+
+### -mlong-double-64
+### -mlong-double-80
+### -mlong-double-128
+Estas opciones controlan el tamaño del tipo `long double`. Un tamaño de 64 bits hace que el tipo `long double` sea equivalente al tipo `double`. Es el valor predeterminado de la biblioteca C Bionic de 32 bits. Un tamaño de 128 bits hace que `long double` sea equivalente al tipo `__float128`. Es el valor predeterminado de la biblioteca C Bionic de 64 bits.
+
+**Advertencia:** si sustituye el valor predeterminado de la ABI objetivo, esto cambia el tamaño de las estructuras y matrices que contienen variables `long double`, además de modificar la convención de llamada de las funciones que reciben `long double`. Por tanto, no son compatibles binariamente con el código compilado sin esa opción.
+
+<!-- @opindex malign-data -->
+
+
 ---
 
 **Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los adjuntos 0095–0102 coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM queda completo en 0106; AVR en 0111; Blackfin, C6X, CRIS, C-SKY, Cygwin/MinGW, Darwin, DEC Alpha, eBPF, FR30, FRV, FT32, GNU/Linux y H8/300 quedan completos según esta secuencia; HPPA, IA-64, LM32, LoongArch, LynxOS, M32C, M32R/D, M680x0, MCore y MicroBlaze quedan completos según la secuencia; MIPS continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; queda abierta la tabla de opciones MIPS al final. Los ocho adjuntos 0103–0110 coinciden por SHA de blob con la rama de exportación. Se incorpora avr-mmcu.texi (copyright © 2012–2026 FSF, generado automáticamente) en el punto @include; los 17 grupos y nombres de dispositivos se conservan. Se conserva la discrepancia del original entre CVE-2021-365465 en el texto y 2021-35465 en la opción, así como -fstack-protector-guard=tls y -mno-apcs-leaf-frame, pendientes de cotejo. Los ejemplos se conservan con escapes Texinfo decodificados. Los ocho adjuntos 0111–0118 coinciden por SHA de blob con la rama de exportación, comprobados sobre los archivos recibidos. Se mantienen los nombres de opciones, variantes y valores, incluyendo las grafías -mno-divdu/-mdivdu en C-SKY y la descripción repetida de instrucciones de coprocesador para -mcache; se conserva la referencia bfin-elf en FRV. No se corrigen las posibles erratas sin cotejo. Los ocho adjuntos 0119–0126 coinciden por SHA de blob con la rama de exportación, comprobados con git hash-object. Se conservan las 23 filas ColdFire, los ejemplos de reubicación y las posibles erratas originales (incluidas las grafías 68832, mno-id-shared-libary, libsim.a) y la descripción de -m68020-60). El índice mpcrel del original no tiene @item; se proporciona un encabezado editorial para facilitar la navegación. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
@@ -14937,6 +15538,8 @@ Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, 
 
 **Entrega 0154–0156:** x86 parcial. Catálogo de CPU traducido mediante patrones, conservando nombres, alias, listas de instrucciones y orden. Se conserva el texto de `-mtune=intel` sobre Haswell/Silvermont y Diamond Rapids/Clearwater Forest, como en la fuente; pendiente de cotejo HTML. Adjuntos cotejados por SHA de blob. Revisión humana pendiente.
 
-**Punto de continuación:** bloque `0157-03-20-invoke.texi`, líneas 35512–35924, entrada `-msse4` (x86).
+**Entrega 0157–0158:** x86 parcial. Se conservan las listas de extensiones y los nombres de opciones; las grafías build-in y depresses se traducen según su sentido contextual. Ocho adjuntos 0151–0158 cotejados mediante git hash-object con la rama de exportación. Revisión humana y cotejo HTML íntegro pendientes; sin ensayos.
+
+**Punto de continuación:** bloque `0159-03-20-invoke.texi`, líneas 36205–36414, entrada `-malign-data=type` (x86).
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md)
