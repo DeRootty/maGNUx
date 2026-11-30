@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0095–0120; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [invoke.texi, líneas 21145–27583](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L27583), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`. GCC 16.1.0.
+**Estado:** traducción parcial, bloques 0095–0122; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [invoke.texi, líneas 21145–28152](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L28152), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`. GCC 16.1.0.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0095, invoke.texi 21145–21414 -->
@@ -7035,10 +7035,627 @@ Utiliza registros de propósito general de 64 bits y registros de coma flotante 
 
 Utiliza registros de propósito general de 64 bits y registros de coma flotante de 32 bits para pasar parámetros. El modelo de datos es LP64, donde `int` tiene 32 bits y `long int` y los punteros tienen 64 bits.
 
+
+<!-- Bloque 0121, invoke.texi 27584–27841 -->
+
+#### lp64s
+
+Utiliza registros de propósito general de 64 bits y ningún registro de coma flotante para pasar parámetros. El modelo de datos es LP64, donde `int` tiene 32 bits y `long int` y los punteros tienen 64 bits.
+
+<!-- @end table -->
+
+<!-- @opindex mfpu -->
+
+### -mfpu=fpu-type
+
+Genera código para el tipo de FPU indicado, que puede ser uno de:
+
+<!-- @table @samp -->
+
+#### 64
+
+Permite utilizar instrucciones hardware de coma flotante para operaciones de 32 y 64 bits.
+
+#### 32
+
+Permite utilizar instrucciones hardware de coma flotante para operaciones de 32 bits.
+
+#### none
+
+#### 0
+
+Impide utilizar instrucciones hardware de coma flotante.
+
+<!-- @end table -->
+
+<!-- @opindex msimd -->
+
+### -msimd=simd-type
+
+Habilita la generación de instrucciones SIMD LoongArch para vectorización y mediante funciones incorporadas. El valor puede ser uno de:
+
+<!-- @table @samp -->
+
+#### lasx
+
+Habilita la generación de instrucciones de LoongArch Advanced SIMD Extension (LASX) de 256 bits y LoongArch SIMD Extension (LSX) de 128 bits.
+
+#### lsx
+
+Habilita la generación de instrucciones de LoongArch SIMD Extension (LSX) de 128 bits.
+
+#### none
+
+No puede generarse ninguna instrucción SIMD LoongArch.
+
+<!-- @end table -->
+
+<!-- @opindex msoft-float -->
+
+### -msoft-float
+
+Fuerza `-mfpu=none` e impide utilizar registros de coma flotante para pasar parámetros. Puede cambiar la ABI objetivo.
+
+<!-- @opindex msingle-float -->
+
+### -msingle-float
+
+Fuerza `-mfpu=32` y permite utilizar registros de coma flotante de 32 bits para pasar parámetros. Puede cambiar la ABI objetivo.
+
+<!-- @opindex mdouble-float -->
+
+### -mdouble-float
+
+Fuerza `-mfpu=64` y permite utilizar registros de coma flotante de 32/64 bits para pasar parámetros. Puede cambiar la ABI objetivo.
+
+<!-- @opindex mlasx -->
+
+<!-- @opindex mno-lasx -->
+
+<!-- @opindex mlsx -->
+
+<!-- @opindex mno-lsx -->
+
+### -mlasx
+
+### -mno-lasx
+
+### -mlsx
+
+### -mno-lsx
+
+Ajusta incrementalmente el alcance de las extensiones SIMD (ninguna / LSX / LASX) que el compilador puede utilizar al generar código. Habilitar LASX mediante `-mlasx` habilita automáticamente LSX, y deshabilitar LSX mediante `-mno-lsx` deshabilita automáticamente LASX. Estas opciones exclusivas del controlador actúan sobre el estado final de configuración de `-msimd` y realizan cambios incrementales en el orden en que aparecen en la línea de órdenes del controlador GCC, derivando la opción `-msimd` final o canonizada que se transmite al compilador propiamente dicho.
+
+<!-- @opindex mbranch-cost -->
+
+### -mbranch-cost=n
+
+Establece el coste de los saltos en aproximadamente n instrucciones.
+
+<!-- @opindex maddr-reg-reg-cost -->
+
+### -maddr-reg-reg-cost=n
+
+Establece el coste de ADDRESS_REG_REG en el valor calculado mediante n.
+
+<!-- @opindex mcheck-zero-division -->
+
+<!-- @opindex mno-check-zero-division -->
+
+### -mcheck-zero-division
+
+### -mno-check-zero-divison
+
+Genera (o no) una trampa en caso de división entera por cero. El valor predeterminado es `-mcheck-zero-division` para `-O0` u `-Og`, y `-mno-check-zero-division` en otros niveles de optimización.
+
+<!-- @opindex mbreak-code -->
+
+### -mbreak-code=code
+
+Emite una instrucción `break` code para trampas irrecuperables procedentes de `__builtin_trap` o insertadas por el compilador (por ejemplo, una ruta errónea aislada con `-fisolate-erroneous-paths-dereference`), o una instrucción `amswap.w $r0, $r1, $r0` que hace que el hardware provoque una excepción de instrucción no definida si code es negativo o mayor que 32767. El valor predeterminado es -1, es decir, utilizar `amswap.w`.
+
+<!-- @opindex mcond-move-int -->
+
+<!-- @opindex mno-cond-move-int -->
+
+### -mcond-move-int
+
+### -mno-cond-move-int
+
+Habilita (deshabilita) movimientos condicionales de datos enteros en registros de propósito general. El valor predeterminado es `-mcond-move-int`.
+
+<!-- @opindex mcond-move-float -->
+
+<!-- @opindex mno-cond-move-float -->
+
+### -mcond-move-float
+
+### -mno-cond-move-float
+
+Habilita (deshabilita) movimientos condicionales para registros de coma flotante. El valor predeterminado es `-mcond-move-float`.
+
+<!-- @opindex mmemcpy -->
+
+<!-- @opindex mno-memcpy -->
+
+### -mmemcpy
+
+### -mno-memcpy
+
+Fuerza (o no) el uso de `memcpy` para movimientos de bloques no triviales. El valor predeterminado es `-mno-memcpy`, que permite a GCC expandir en línea la mayoría de las copias de tamaño constante. Establecer `-Os` también fuerza el uso de `memcpy`, pero `-mno-memcpy` puede anularlo si se especifica explícitamente, con independencia del orden de las opciones en la línea de órdenes.
+
+<!-- @opindex mstrict-align -->
+
+<!-- @opindex mno-strict-align -->
+
+### -mstrict-align
+
+### -mno-strict-align
+
+Evita o permite generar accesos a memoria que podrían no estar alineados en un límite natural del objeto según la especificación de arquitectura. El valor predeterminado es `-mno-strict-align`.
+
+<!-- @opindex G -->
+
+### -G num
+
+Coloca datos globales y estáticos menores de num bytes en una sección de datos pequeños. El valor predeterminado es 0.
+
+<!-- @opindex mmax-inline-memcpy-size -->
+
+### -mmax-inline-memcpy-size=n
+
+Expande en línea todos los movimientos de bloques (como llamadas a `memcpy` o copias de estructuras) menores o iguales a n bytes. El valor predeterminado es 1024.
+
+<!-- @opindex mcmodel= -->
+
+### -mcmodel=code-model
+
+Establece el modelo de código en uno de:
+
+<!-- @table @samp -->
+
+#### tiny-static (Aún no implementado)
+
+#### tiny (Aún no implementado)
+
+#### normal
+
+El segmento de texto debe estar dentro de un espacio de direccionamiento de 128 MB. El segmento de datos debe estar dentro de un espacio de direccionamiento de 2 GB.
+
+#### medium
+
+Los segmentos de texto y datos deben estar dentro de un espacio de direccionamiento de 2 GB. Es el modelo predeterminado salvo que GCC se haya configurado con `--with-cmodel=` especificando otro modelo predeterminado.
+
+#### large (Aún no implementado)
+
+#### extreme
+
+Este modo no limita el tamaño de los segmentos de código y datos. `-mcmodel=extreme` es incompatible con `-fplt` y/o `-mexplicit-relocs=none`.
+
+<!-- @end table -->
+
+<!-- @opindex mexplicit-relocs -->
+
+<!-- @opindex mno-explicit-relocs -->
+
+### -mexplicit-relocs=style
+
+### -mexplicit-relocs
+
+### -mno-explicit-relocs
+
+Establece cuándo utilizar operadores de reubicación del ensamblador al tratar direcciones simbólicas. La alternativa es utilizar macros del ensamblador, que pueden limitar la planificación de instrucciones pero permiten relajación de enlace. Con `-mexplicit-relocs=none` se utilizan siempre las macros; con `-mexplicit-relocs=always` se utilizan siempre los operadores; con `-mexplicit-relocs=auto` se utilizan los operadores donde la relajación de enlace es imposible para mejorar la calidad del código, y macros en los demás casos.
+
+El valor predeterminado depende de la capacidad del ensamblador detectada al construir GCC y del ajuste de `-mrelax`: `-mexplicit-relocs=none` si el ensamblador no admite operadores de reubicación, `-mexplicit-relocs=always` si los admite pero `-mrelax` no está habilitada, y `-mexplicit-relocs=auto` si los admite y `-mrelax` está habilitada.
+
+Por retrocompatibilidad, `-mexplicit-relocs` equivale a `-mexplicit-relocs=always`, y `-mno-explicit-relocs` equivale a `-mexplicit-relocs=none`.
+
+<!-- @opindex mdirect-extern-access -->
+
+### -mdirect-extern-access
+
+### -mno-direct-extern-access
+
+Controla el uso de GOT para acceder a símbolos externos. El valor predeterminado es `-mno-direct-extern-access`: se utiliza GOT para símbolos externos de visibilidad predeterminada, pero no para otros símbolos externos.
+
+Con `-mdirect-extern-access` no se utiliza GOT y todos los símbolos externos se direccionan relativamente al PC. Es **solo** adecuada para entornos sin enlace dinámico, como firmware, kernels de SO y ejecutables enlazados con `-static` o `-static-pie`. Es incompatible con `-fPIC` o `-fpic`.
+
+<!-- @opindex mrelax -->
+
+<!-- @opindex mno-relax -->
+
+### -mrelax
+
+### -mno-relax
+
+Aprovecha (o no) la relajación de enlace. Si `-mpass-mrelax-to-as` está habilitada, también se transmite al ensamblador. El valor predeterminado se determina al construir GCC detectando el soporte correspondiente del ensamblador: `-mrelax` si el ensamblador admite tanto `-mrelax` como la relajación de saltos condicionales (se necesita o el ensamblador podría rechazar directivas `.align` e instrucciones de salto condicional de la salida de GCC debido a desbordamiento de reubicación); `-mno-relax` en caso contrario.
+
+<!-- @opindex mpass-mrelax-to-as -->
+
+<!-- @opindex mno-pass-mrelax-to-as -->
+
+### -mpass-mrelax-to-as
+
+### -mno-pass-mrelax-to-as
+
+Transmite (o no) `-mrelax` o `-mno-relax` al ensamblador. El valor predeterminado se determina al construir GCC detectando el soporte correspondiente: `-mpass-mrelax-to-as` si admite `-mrelax`, y `-mno-pass-mrelax-to-as` en caso contrario. Es útil principalmente para depuración o interoperación con ensambladores distintos del utilizado al construir GCC.
+
+<!-- @opindex mrecip -->
+
+### -mrecip
+
+Habilita el uso de instrucciones de estimación del recíproco y de la raíz cuadrada recíproca, con pasos adicionales de Newton-Raphson para aumentar la precisión, en lugar de dividir o calcular raíz cuadrada y dividir para argumentos de coma flotante. Solo se generan si se habilita `-funsafe-math-optimizations` junto con `-ffinite-math-only` y `-fno-trapping-math`. Desactivada por defecto. Antes de utilizarla debe asegurarse de que la CPU objetivo admite `frecipe` y `frsqrte`. Aunque el rendimiento de la secuencia es mayor que el de la instrucción no recíproca, su precisión puede disminuir hasta 2 ulp (es decir, el inverso de 1.0 es 0.99999994).
+
+<!-- @opindex mrecip=opt -->
+
+### -mrecip=opt
+
+Controla qué instrucciones de estimación del recíproco pueden utilizarse. opt es una lista de opciones separadas por comas, que pueden ir precedidas de `!` para invertirlas:
+
+<!-- @table @samp -->
+
+#### all
+
+Habilita todas las instrucciones de estimación.
+
+<!-- Bloque 0122, invoke.texi 27842–28152 -->
+
+#### default
+
+Habilita las instrucciones predeterminadas; equivale a `-mrecip`.
+
+#### none
+
+Deshabilita todas las instrucciones de estimación; equivale a `-mno-recip`.
+
+#### div
+
+Habilita la aproximación para división escalar.
+
+#### vec-div
+
+Habilita la aproximación para división vectorizada.
+
+#### sqrt
+
+Habilita la aproximación para raíz cuadrada escalar.
+
+#### vec-sqrt
+
+Habilita la aproximación para raíz cuadrada vectorizada.
+
+#### rsqrt
+
+Habilita la aproximación para raíz cuadrada recíproca escalar.
+
+#### vec-rsqrt
+
+Habilita la aproximación para raíz cuadrada recíproca vectorizada.
+
+<!-- @end table -->
+
+Así, por ejemplo, `-mrecip=all,!sqrt` habilita todas las aproximaciones recíprocas excepto la raíz cuadrada escalar.
+
+<!-- @opindex mfrecipe -->
+
+<!-- @opindex mno-frecipe -->
+
+### -mfrecipe
+
+### -mno-frecipe
+
+Utiliza (o no) las instrucciones `frecipe.{s/d}` y `frsqrte.{s/d}`. Se habilita por defecto al compilar con `-march=la664`. En otro caso el valor predeterminado es `-mno-frecipe`.
+
+<!-- @opindex mdiv32 -->
+
+<!-- @opindex mno-div32 -->
+
+### -mdiv32
+
+### -mno-div32
+
+Utiliza (o no) `div.w[u]` y `mod.w[u]` con entrada sin extensión de signo. Se habilita por defecto con `-march=la664`; en otro caso el valor predeterminado es `-mno-div32`.
+
+<!-- @opindex mlam-bh -->
+
+<!-- @opindex mno-lam-bh -->
+
+### -mlam-bh
+
+### -mno-lam-bh
+
+Utiliza (o no) `am{swap/add}[_db].{b/h}`. Se habilita por defecto con `-march=la664`; en otro caso el valor predeterminado es `-mno-lam-bh`.
+
+<!-- @opindex mlamcas -->
+
+<!-- @opindex mno-lamcas -->
+
+### -mlamcas
+
+### -mno-lamcas
+
+Utiliza (o no) `amcas[_db].{b/h/w/d}`. Se habilita por defecto con `-march=la664`; en otro caso el valor predeterminado es `-mno-lamcas`.
+
+<!-- @opindex mld-seq-sa -->
+
+<!-- @opindex mno-ld-seq-sa -->
+
+### -mld-seq-sa
+
+### -mno-ld-seq-sa
+
+Determina si se necesita una barrera carga-carga de la misma dirección (`dbar 0x700`). Se habilita por defecto con `-march=la664`. En otro caso el valor predeterminado es `-mno-ld-seq-sa`, y se necesita la barrera carga-carga.
+
+<!-- @opindex mscq -->
+
+<!-- @opindex mno-scq -->
+
+### -mscq
+
+### -mno-scq
+
+Utiliza (o no) la instrucción de almacenamiento condicional de 16 bytes `sc.q`. El valor predeterminado es `-mscq` si el tipo de máquina indicado mediante `-march=` admite esta instrucción; `-mno-scq` en caso contrario.
+
+<!-- @opindex mtls-dialect -->
+
+### -mtls-dialect=opt
+
+Controla qué dialecto TLS puede utilizarse para los modelos TLS dinámico general y dinámico local. El argumento opt puede ser:
+
+<!-- @table @samp -->
+
+#### trad
+
+Utiliza TLS tradicional. Es el valor predeterminado.
+
+#### desc
+
+Utiliza descriptores TLS.
+
+<!-- @end table -->
+
+<!-- @opindex mannotate-tablejump -->
+
+<!-- @opindex mno-annotate-tablejump -->
+
+### -mannotate-tablejump
+
+### -mno-annotate-tablejump
+
+Crea una sección de anotación `.discard.tablejump_annotate` para correlacionar la instrucción `jirl` y la tabla de saltos cuando esta se utiliza para optimizar la sentencia `switch`. Algunas herramientas externas, por ejemplo `objtool` del sistema de construcción del kernel Linux, necesitan la anotación para analizar el flujo de control. El valor predeterminado es `-mno-annotate-tablejump`.
+
+<!-- @end table -->
+
+<!-- @node LynxOS Options -->
+
+<!-- @subsection LynxOS Options -->
+
+## LynxOS — Opciones
+
+<!-- @cindex LynxOS Options -->
+
+Estas opciones están disponibles para objetivos LynxOS.
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex mshared -->
+
+### -mshared
+
+Utiliza bibliotecas compartidas. Por defecto enlaza con bibliotecas estáticas.
+
+<!-- @opindex mthreads -->
+
+### -mthreads
+
+Admite múltiples hilos.
+
+<!-- @opindex mlegacy-threads -->
+
+### -mlegacy-threads
+
+Admite multihilo heredado. Es incompatible con `-mthreads`.
+
+<!-- @end table -->
+
+<!-- @node M32C Options -->
+
+<!-- @subsection M32C Options -->
+
+## M32C — Opciones
+
+<!-- @cindex M32C options -->
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex mcpu= -->
+
+### -mcpu=name
+
+Selecciona la CPU para la que se genera código. name puede ser `r8c` para la serie R8C/Tiny, `m16c` para M16C (hasta /60), `m32cm` para M16C/80 o `m32c` para M32C/80.
+
+<!-- @opindex msim -->
+
+<!-- @opindex mno-sim -->
+
+### -msim
+
+Especifica que el programa se ejecutará en el simulador. Hace que se enlace una biblioteca de runtime alternativa que admite, por ejemplo, E/S de archivos. No debe utilizarse al generar programas que se ejecutarán en hardware real; debe proporcionar su propia biblioteca de runtime para las funciones de E/S necesarias.
+
+<!-- @opindex memregs= -->
+
+### -memregs=number
+
+Especifica el número de pseudorregistros basados en memoria que GCC utiliza al generar código. Se utilizan como registros reales, por lo que existe un compromiso entre la capacidad de GCC para ajustar el código a los registros disponibles y la penalización de rendimiento por utilizar memoria en su lugar. Todos los módulos deben compilarse con el mismo valor. Por ello no debe utilizarse con las bibliotecas de runtime predeterminadas de GCC.
+
+<!-- @end table -->
+
+<!-- @node M32R/D Options -->
+
+<!-- @subsection M32R/D Options -->
+
+## M32R/D — Opciones
+
+<!-- @cindex M32R/D options -->
+
+Estas opciones `-m` se definen para las arquitecturas Renesas M32R/D:
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex m32r2 -->
+
+### -m32r2
+
+Genera código para M32R/2.
+
+<!-- @opindex m32rx -->
+
+### -m32rx
+
+Genera código para M32R/X.
+
+<!-- @opindex m32r -->
+
+### -m32r
+
+Genera código para M32R. Es el valor predeterminado.
+
+<!-- @opindex mmodel -->
+
+<!-- @opindex mmodel=small -->
+
+### -mmodel=small
+
+Presupone que todos los objetos residen en los 16 MB inferiores de memoria (de modo que sus direcciones puedan cargarse con `ld24`) y que todas las subrutinas son alcanzables con `bl`. Es el valor predeterminado.
+
+La direccionabilidad de un objeto concreto puede establecerse con el atributo `model`.
+
+<!-- @opindex mmodel=medium -->
+
+### -mmodel=medium
+
+Presupone que los objetos pueden estar en cualquier lugar del espacio de direcciones de 32 bits (el compilador genera `seth/add3` para cargar sus direcciones) y que todas las subrutinas son alcanzables con `bl`.
+
+<!-- @opindex mmodel=large -->
+
+### -mmodel=large
+
+Presupone que los objetos pueden estar en cualquier lugar del espacio de direcciones de 32 bits (el compilador genera `seth/add3` para cargar sus direcciones) y que las subrutinas pueden no ser alcanzables con `bl` (el compilador genera la secuencia mucho más lenta `seth/add3/jl`).
+
+<!-- @opindex msdata -->
+
+<!-- @opindex msdata=none -->
+
+### -msdata=none
+
+Deshabilita el uso de la zona de datos pequeños. Las variables se colocan en `.data`, `.bss` o `.rodata` (salvo que se haya especificado el atributo `section`). Es el valor predeterminado.
+
+La zona de datos pequeños consta de las secciones `.sdata` y `.sbss`. Pueden colocarse objetos explícitamente en ella mediante el atributo `section` utilizando una de estas secciones.
+
+<!-- @opindex msdata=sdata -->
+
+### -msdata=sdata
+
+Coloca datos globales y estáticos pequeños en la zona de datos pequeños, pero no genera código especial para referenciarlos.
+
+<!-- @opindex msdata=use -->
+
+### -msdata=use
+
+Coloca datos globales y estáticos pequeños en la zona de datos pequeños y genera instrucciones especiales para referenciarlos.
+
+<!-- @opindex G -->
+
+<!-- @cindex smaller data references -->
+
+### -G num
+
+Coloca objetos globales y estáticos menores o iguales a num bytes en secciones de datos pequeños o BSS en lugar de las secciones normales de datos o BSS. El valor predeterminado de num es 8. `-msdata` debe establecerse en `sdata` o `use` para que tenga efecto.
+
+Todos los módulos deberían compilarse con el mismo valor `-G num`. Compilar con valores diferentes puede funcionar o no; si no funciona, el enlazador emite un mensaje de error: no se genera código incorrecto.
+
+<!-- @opindex mdebug -->
+
+### -mdebug
+
+Hace que el código específico de M32R del compilador muestre estadísticas que pueden ayudar a depurar programas.
+
+<!-- @opindex malign-loops -->
+
+<!-- @opindex mno-align-loops -->
+
+### -malign-loops
+
+### -mno-align-loops
+
+Alinea todos los bucles a un límite de 32 bytes. Deshabilitada por defecto.
+
+<!-- @opindex missue-rate -->
+
+### -missue-rate=number
+
+Emite number instrucciones por ciclo. number solo puede ser 1 o 2.
+
+<!-- @opindex mbranch-cost -->
+
+### -mbranch-cost=number
+
+number solo puede ser 1 o 2. Si es 1, se prefieren los saltos al código condicional; si es 2, sucede lo contrario.
+
+<!-- @opindex mflush-trap -->
+
+### -mflush-trap=number
+
+Especifica el número de trampa utilizado para vaciar la caché. El valor predeterminado es 12. Los valores válidos van de 0 a 15 inclusive.
+
+<!-- @opindex mno-flush-trap -->
+
+### -mno-flush-trap
+
+Especifica que no puede vaciarse la caché mediante una trampa.
+
+<!-- @opindex mflush-func -->
+
+### -mflush-func=name
+
+Especifica el nombre de la función del sistema operativo que debe llamarse para vaciar la caché. El valor predeterminado es `_flush_cache`, pero solo se llama a una función si no hay una trampa disponible.
+
+<!-- @opindex mno-flush-func -->
+
+### -mno-flush-func
+
+Indica que no hay una función del SO para vaciar la caché.
+
+<!-- @end table -->
+
+<!-- @node M680x0 Options -->
+
+<!-- @subsection M680x0 Options -->
+
+## M680x0 — Opciones
+
+<!-- @cindex M680x0 options -->
+
+Estas son las opciones `-m` definidas para los procesadores M680x0 y ColdFire. Los valores predeterminados dependen de la arquitectura seleccionada al configurar el compilador; se indican a continuación los de las opciones más comunes.
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex march -->
+
+### -march=arch
+
+Genera código para una ISA M680x0 o ColdFire específica. Los valores permitidos de arch para M680x0 son `68000`, `68010`, `68020`, `68030`, `68040`, `68060` y `cpu32`. Las arquitecturas ColdFire se seleccionan según la clasificación ISA de Freescale; los valores permitidos son `isaa`, `isaaplus`, `isab` y `isac`.
+
+GCC define una macro `__mcfarch__` siempre que genera código para un objetivo ColdFire. arch en la macro es uno de los argumentos de `-march` indicados arriba.
+
+Utilizadas conjuntamente, `-march` y `-mtune` seleccionan código que se ejecuta en una familia de procesadores similares, pero optimizado para una microarquitectura particular.
+
+<!-- @opindex mcpu -->
+
 ---
 
 **Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los adjuntos 0095–0102 coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM queda completo en 0106; AVR en 0111; Blackfin, C6X, CRIS, C-SKY, Cygwin/MinGW, Darwin, DEC Alpha, eBPF, FR30, FRV, FT32, GNU/Linux y H8/300 quedan completos según esta secuencia; HPPA continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; queda abierta la tabla de opciones HPPA al final. Los ocho adjuntos 0103–0110 coinciden por SHA de blob con la rama de exportación. Se incorpora avr-mmcu.texi (copyright © 2012–2026 FSF, generado automáticamente) en el punto @include; los 17 grupos y nombres de dispositivos se conservan. Se conserva la discrepancia del original entre CVE-2021-365465 en el texto y 2021-35465 en la opción, así como -fstack-protector-guard=tls y -mno-apcs-leaf-frame, pendientes de cotejo. Los ejemplos se conservan con escapes Texinfo decodificados. Los ocho adjuntos 0111–0118 coinciden por SHA de blob con la rama de exportación, comprobados sobre los archivos recibidos. Se mantienen los nombres de opciones, variantes y valores, incluyendo las grafías -mno-divdu/-mdivdu en C-SKY y la descripción repetida de instrucciones de coprocesador para -mcache; se conserva la referencia bfin-elf en FRV. No se corrigen las posibles erratas sin cotejo. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
 
-**Punto de continuación:** bloque `0121-03-20-invoke.texi`, entrada lp64s (LoongArch).
+**Punto de continuación:** bloque `0123-03-20-invoke.texi`, entrada -mcpu (M680x0).
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md)
