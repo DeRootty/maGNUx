@@ -9,8 +9,8 @@
 | Laboratorio | Cuaderno | Estado |
 |---|---|---|
 | I — Gentoo | [GCC y Gentoo](gentoo.md) | Activo: observaciones y protocolos propuestos. |
-| II — Slackware | [GCC y Slackware](slackware.md) | Reservado; preguntas de apertura, sin resultados. |
-| III — Arch Linux | [GCC y Arch](arch.md) | Reservado; preguntas de apertura, sin resultados. |
+| II — Slackware | [GCC y Slackware](slackware.md) | Reservado; preguntas de apertura y referencias de lectura, sin resultados. |
+| III — Arch Linux | [GCC y Arch](arch.md) | Reservado; preguntas de apertura y referencias de lectura, sin resultados. |
 | IV — LFS | [GCC y kernel vanilla](lfs.md) | Reservado; alcance exclusivo del kernel y su arranque elemental. |
 
 ## Método y alcance de la lectura
@@ -545,6 +545,100 @@ Fuente: [3.20 parcial, bloques 0111–0118](../../laboratorios/gentoo/aula-gcc/m
 
 Fuente: [3.20 parcial, bloques 0119–0126](../../laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md), invoke.texi 27026–29287. MIPS parcial. Revisión humana y cotejo HTML pendientes; no se han ejecutado ensayos.
 
+### Recuperación de la evaluación experimental (30-11-2026; bloques 0127–0150)
+
+Se reabre exclusivamente la lectura experimental de los mecanismos del manual para los laboratorios existentes. Se han consultado los 24 fragmentos de la rama de exportación, incluida la documentación generada de RISC-V, y sus puntos de aplicación; corte de la traducción [ad0b1d7](https://github.com/DeRootty/maGNUx/commit/ad0b1d7e7813c469dfdb5be3ebd815aebb1244a1). No es revisión bilingüe integral ni certificación de fidelidad de cada frase. H identifica preguntas contrastables de laboratorio, no nuevos postulados de maGNUx. No se altera el manifiesto, la arquitectura ni el manual; los laboratorios II–IV conservan su condición de reservados. El objetivo inicial Gentoo es amd64, por lo que las opciones de otros objetivos no deben trasladarse al host. E: sin nuevas evidencias experimentales.
+
+### GCC-N87 — Direccionamiento, barreras y responsabilidades del sistema (3.20, 0127–0129)
+
+**D:** MIPS: -mextern-sdata, -G y -mgpopt implican condiciones sobre la ubicación de datos definidos en otras unidades; -mexplicit-relocs depende de GAS. -mcode-readable restringe los accesos emitidos a secciones ejecutables; -mstrict-align puede ser necesario para un kernel que emula accesos desalineados. En R10000, -mfix-r10000 trata erratas de ll/sc según revisión; -mr10k-cache-barrier trata efectos de accesos especulativos abortados y presupone regiones cuya seguridad debe garantizar el kernel. -msynci puede no invalidar todas las cachés de instrucciones en SMP. -mrelax-pic-calls depende del ensamblador/enlazador y alcance del destino.
+
+**H (pregunta experimental):** ¿Qué requisito corresponde a la generación de código, cuál al ensamblador/enlazador y cuál al sistema en ejecución? ¿Cómo cambia la evidencia al variar una sola opción?
+
+**P:** Extender G01/G02 con inspección de órdenes, secciones, reubicaciones y desensamblado de objetos de control, si existe toolchain MIPS. Registrar revisión y condiciones uniprocesador/SMP. No provocar erratas, DMA, trampas o fallos de caché; no trasladar esas opciones a amd64.
+
+**Fuentes Texinfo GCC 16.1.0:** [0127](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0127-03-20-invoke.texi) · [0128](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0128-03-20-invoke.texi) · [0129](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0129-03-20-invoke.texi). Revisión temática, sin resultado experimental.
+
+### GCC-N88 — Selección de dispositivo y procedencia de datos de configuración (3.20, 0129–0131)
+
+**D:** MN10300 ofrece -mreturn-pointer-on-d0 y -mno-crt0; MN10300 y Moxie documentan opciones de arranque/relajación. MSP430 -mmcu selecciona macro, ISA y script de enlace; devices.csv amplía la tabla incorporada y se busca por -I/-L, MSP430_GCC_INCLUDE_DIR y directorio de toolchain, por ese orden. Un directorio encontrado por la segunda o tercera vía se añade a rutas de cabeceras y bibliotecas. El manual diferencia código de multiplicación en línea y llamada de biblioteca, y contempla avisos de conflictos MCU. NDS32 ofrece selección de conjunto de registros, CPU, extensiones y modelos de código.
+
+**H (pregunta experimental):** ¿Se puede reconstruir el resultado de una selección de dispositivo a partir de sus archivos de entrada y precedencias, sin confundir el nombre solicitado con las capacidades observadas?
+
+**P:** En G01 usar únicamente un compilador cruzado disponible: conservar el catálogo y su hash, rutas, macros, -###, script y símbolos del objeto. Si se ensaya precedencia, usar directorios de prueba separados, sin sustituir el catálogo instalado. Reservar la parte de arranque a LFS como lectura comparativa, no receta del kernel.
+
+**Fuentes Texinfo GCC 16.1.0:** [0129](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0129-03-20-invoke.texi) · [0130](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0130-03-20-invoke.texi) · [0131](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0131-03-20-invoke.texi). Revisión temática, sin resultado experimental.
+
+### GCC-N89 — Descarga a aceleradores y frontera entre generación y ejecución (3.20, 0131–0132)
+
+**D:** Nvidia PTX distingue arquitectura objetivo y versión ISA, pila nativa frente a pila explícita por warp (-msoft-stack), y ejecución uniforme SIMT (-muniform-simt). -mgomp activa ambas opciones y selecciona una variante multilib. El manual documenta condiciones de soporte de alloca y VLA para pila nativa. OpenRISC distingue división, multiplicación y coma flotante por software o hardware; PDP-11 distingue tamaños de int y convenciones.
+
+**H (pregunta experimental):** ¿Qué artefacto corresponde al host, al objetivo y a la biblioteca? ¿Puede una opción transformar la selección de runtime sin acreditar ejecución en el dispositivo?
+
+**P:** Reutilizar G-N09: inventariar objetivos y multilib, comparar órdenes y artefactos de usuario solamente si están disponibles. No ejecutar código PTX sin dispositivo y runtime apropiados; no identificar offload con NPU/IPU ni activar flags en el kernel.
+
+**Fuentes Texinfo GCC 16.1.0:** [0131](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0131-03-20-invoke.texi) · [0132](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0132-03-20-invoke.texi). Revisión temática, sin resultado experimental.
+
+### GCC-N90 — Arranque mínimo, bibliotecas y convenciones de llamada (3.20, 0132–0133)
+
+**D:** Picolibc --crt0 selecciona variantes none/minimal/hosted/semihost; --oslib=semihost aporta servicios básicos para emulador/depurador. Sus variantes printf/scanf reducen prestaciones según configuración. En PRU, -minrt elimina soporte de inicializadores estáticos y constructores, pero el compilador aún puede generarlos; main debe ajustarse al arranque mínimo. -mabi=ti y -mabi=gnu difieren en punteros, retorno indirecto y campos de bits; ciertas construcciones provocan error con la implementación TI.
+
+**H (pregunta experimental):** ¿Qué obligaciones pasan al código de inicio o a una biblioteca al cambiar el entorno de ejecución? ¿Qué evidencia distingue una reducción de tamaño de la supresión de una capacidad necesaria?
+
+**P:** Para G01 y futura referencia LFS, inspeccionar símbolos indefinidos, entrada, secciones y bibliotecas de ejemplos aislados, verificando el runtime elegido. No confundir crt0 de aplicaciones con el arranque de Linux; no ejecutar firmware ni combinaciones ABI incompatibles.
+
+**Fuentes Texinfo GCC 16.1.0:** [0132](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0132-03-20-invoke.texi) · [0133](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0133-03-20-invoke.texi). Revisión temática, sin resultado experimental.
+
+### GCC-N91 — Resolución de ISA, perfil, CPU, ajuste y extensiones (3.20, 0133–0140)
+
+**D:** RISC-V distingue -march, -mabi, -misa-spec, -mcpu y -mtune: el ejemplo rv64ifd permite distintas convenciones de llamada, sin cambiar necesariamente el conjunto F/D generado. -march=unset elimina la elección previa explícita; si no hay -march se usa -mcpu, y este no sustituye -march ni -mtune. GCC incorpora dependencias de extensiones definidas en las especificaciones. Los ficheros de extensiones/CPU/ajuste son catálogos de la edición; incluyen versiones, extensiones atómicas, privilegio y traducción de memoria (p. ej., smepmp, svadu y svade). -Os utiliza el ajuste de coste size sin sustituir la información de canalización.
+
+**H (pregunta experimental):** ¿Qué parte de la selección se deduce, cuál se impone y cuál depende de la versión? ¿Qué evidencia permite distinguir ISA disponible para el código de ABI y de características reales del silicio?
+
+**P:** Prioridad G01: comparar órdenes, macros, atributos ELF y ensamblador con una variable cada vez, si se dispone de GCC RISC-V. Contrastar -march/-mcpu/-mtune y un caso documentado de dependencia de extensión. No inferir disponibilidad efectiva de hardware a partir del catálogo; no ejecutar objetos cruzados en amd64. G02/G03 solo después de comprobar el intérprete real de cada decisión.
+
+**Fuentes Texinfo GCC 16.1.0:** [0133](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0133-03-20-invoke.texi) · [0134](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0134-03-20-riscv-ext.texi) · [0135](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0135-03-20-riscv-ext.texi) · [0136](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0136-03-20-invoke.texi) · [0137](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0137-03-20-riscv-mcpu.texi) · [0138](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0138-03-20-invoke.texi) · [0139](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0139-03-20-riscv-mtune.texi) · [0140](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0140-03-20-invoke.texi). Revisión temática, sin resultado experimental.
+
+### GCC-N92 — Alineación, modelos de código, protección de pila y presupuestos de recursos (3.20, 0140–0142)
+
+**D:** RISC-V -mpreferred-stack-boundary exige coherencia de los módulos y bibliotecas; -mcmodel diferencia regiones de direccionamiento, y medany no garantiza el enlace correcto como PIE o biblioteca PIC. -mriscv-attribute incorpora información adicional a objetos ELF; la guarda TLS de pila requiere registro y desplazamiento explícitos para el kernel. -mrvv-vector-bits distingue un mínimo escalable de un tamaño exacto. RL78 documenta elección de periférico/instrucciones de multiplicación e interrupciones. PowerPC -mcpu activa opciones dependientes de versión, no necesariamente todas las capacidades físicas; -mquad-memory-atomic exige 64 bits, -msecure-plt/-mbss-plt tienen permisos distintos, y -mminimal-toc intercambia espacio de tabla por código más grande/lento.
+
+**H (pregunta experimental):** ¿Se mantienen las interfaces al modificar alineación, modelo de código o elección de CPU? ¿Puede observarse la diferencia entre una restricción de representación y una optimización?
+
+**P:** En G01 inspeccionar .o, atributos, secciones, relocaciones y tamaño con variantes compatibles; en G02 leer las flags reales de protección de pila antes de proponer una variante. No imponer valores de registro/desplazamiento, modificar permisos de memoria o mezclar ABI. No interpretar tamaño de TOC como consumo total de RAM.
+
+**Fuentes Texinfo GCC 16.1.0:** [0140](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0140-03-20-invoke.texi) · [0141](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0141-03-20-invoke.texi) · [0142](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0142-03-20-invoke.texi). Revisión temática, sin resultado experimental.
+
+### GCC-N93 — Reubicación, enlace, ABI y dependencia de herramientas (3.20, 0143–0146)
+
+**D:** PowerPC -mrelocatable requiere que el cargador reubique .got2 y las posiciones de .fixup; exige coherencia de los objetos enlazados, mientras -mrelocatable-lib mantiene otra alineación de pila. -meabi y -msdata seleccionan convenciones y secciones con incompatibilidades expresas. -mgnu-attribute registra variaciones ABI; -mpltseq depende de ELFv2/PowerPC32 y enlazadores adecuados, e impide combinar determinados objetos -mbss-plt. -mtls-markers anota llamadas para facilitar optimización de TLS por el enlazador. -mpcrel exige modelo medio y direccionamiento con prefijo; -mprivileged permite emitir código para estado privilegiado.
+
+**H (pregunta experimental):** ¿Qué garantiza el compilador, qué debe resolver el enlazador o cargador y qué condición de ejecución sigue sin probarse? ¿Puede distinguirse una incompatibilidad de objetos de un fallo de enlace?
+
+**P:** Usar objetos controlados y, cuando proceda, enlace aislado con la misma ABI y bibliotecas verificadas; registrar secciones .fixup, .got2, atributos, relocaciones y símbolos. Si falta toolchain PowerPC, diferir. El código privilegiado generado no confiere privilegios de ejecución.
+
+**Fuentes Texinfo GCC 16.1.0:** [0143](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0143-03-20-invoke.texi) · [0144](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0144-03-20-invoke.texi) · [0145](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0145-03-20-invoke.texi) · [0146](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0146-03-20-invoke.texi). Revisión temática, sin resultado experimental.
+
+### GCC-N94 — Evidencia estática para instrumentación y límites de seguridad (3.20, 0141–0148)
+
+**D:** PowerPC -mprofile-kernel sitúa mcount antes del prólogo con -pg; -msplit-patch-nops diferencia puntos de entrada. RX -mallow-string-insns permite instrucciones que pueden precargar datos y no son seguras para ciertos accesos a registros E/S; GCC no detecta fiablemente todos los casos. S/390 distingue backchain, pila compacta y compatibilidad de llamada, con combinación no admitida de backchain/packed-stack/hard-float. -mhotpatch reserva NOP; -mstack-protector-guard-record genera __stack_protector_loc junto a guarda global, -mindirect-branch-table genera tablas de ubicaciones parcheadas y -mrecord-mcount genera __mcount_loc.
+
+**H (pregunta experimental):** ¿Cómo vincular una opción de instrumentación con instrucciones, secciones y puntos de intervención verificables? ¿Qué diferencia hay entre metadatos estáticos y evidencia de ejecución?
+
+**P:** Prioridad G02/G04: contrastar en objetos no instalados las secciones y las instrucciones mediante readelf/objdump; verificar fuente, opción, símbolo y desplazamiento. Si se inspecciona el kernel, buscar el consumidor real en el árbol efectivo. No hacer hotpatch, probar mitigaciones mediante ataques ni acceder a MMIO; ninguna anotación prueba que ocurrió una ejecución o garantiza seguridad.
+
+**Fuentes Texinfo GCC 16.1.0:** [0141](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0141-03-20-invoke.texi) · [0142](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0142-03-20-invoke.texi) · [0146](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0146-03-20-invoke.texi) · [0147](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0147-03-20-invoke.texi) · [0148](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0148-03-20-invoke.texi). Revisión temática, sin resultado experimental.
+
+### GCC-N95 — Atomicidad, modo de ejecución, bibliotecas y memoria compartida (3.20, 0149–0150)
+
+**D:** SH -matomic-model distingue none (llamadas de biblioteca), soft-gusa/soft-tcb (soporte del manejo de interrupciones/excepciones y un solo núcleo), soft-imask (privilegiado y mononúcleo), hard-llcs (SH4A, apto para multinúcleo). El ancho atómico nativo condiciona la emulación de anchos menores. -musermode limita código privilegiado donde existe ese modo; la invalidación de caché de instrucciones tiene restricciones. Solaris -mimpure-text permite determinadas reubicaciones pero provoca copia en escritura; SPARC -msoft-float cambia la convención de llamadas y necesita bibliotecas compatibles.
+
+**H (pregunta experimental):** ¿Qué condiciones materiales y de ejecución hacen válida una secuencia atómica? ¿Qué significa compartir código o memoria cuando el enlazador o la carga aplican reubicaciones?
+
+**P:** Estudio documental y comparación estática de objetos SH solo con toolchain adecuada, sin deshabilitar interrupciones, cambiar permisos ni ejecutar código privilegiado. Reservar a LFS el contraste entre primitivas del kernel vanilla, ABI y soporte de hardware; no equiparar los modelos SH al LKMM ni extrapolar Solaris/SPARC a Linux amd64.
+
+**Fuentes Texinfo GCC 16.1.0:** [0149](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0149-03-20-invoke.texi) · [0150](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0150-03-20-invoke.texi). Revisión temática, sin resultado experimental.
+
 ## Prioridad de experimentación
 
 Primero reproducir las fases y argumentos de una unidad pequeña; después comprobar el efecto del dialecto/entorno, seguir una decisión Kconfig, seguir una decisión del gestor de construcción, y por último contrastar diagnósticos estructurados con evidencias independientes. El [cuaderno Gentoo](gentoo.md) concreta las preguntas en ensayos. Los otros cuadernos se desarrollarán con sus propias fuentes cuando llegue su turno.
@@ -581,4 +675,5 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 - Actualización exclusivamente editorial: bloques 0127–0134 publicados; cola 0001–0134 de 383, siguiente 0135 (RISC-V, smepmp). No se añaden notas ni inferencias conceptuales; GCC-N86 permanece como última observación. Sin nuevos ensayos.
 - Actualización exclusivamente editorial: bloques 0135–0142 publicados; cola 0001–0142 de 383, siguiente 0143 (IBM RS/6000 y PowerPC, -mpe). GCC-N86 permanece como última observación; sin nuevas inferencias ni ensayos.
 - Actualización exclusivamente editorial: bloques 0143–0150 publicados; cola 0001–0150 de 383, siguiente 0151 (SPARC, -msoft-quad-float). GCC-N86 permanece como última observación; sin nuevas inferencias ni ensayos.
+- Recuperada la evaluación experimental de 0127–0150: GCC-N87–N95 y G-N40–G-N45; referencias de lectura reservadas en Slackware, Arch y LFS. No se introducen nuevos postulados ni se ejecutan ensayos. La cola de traducción no cambia: 0150/0383, siguiente 0151.
 - Próximas lecturas: resto de 3.20 y secciones posteriores, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.

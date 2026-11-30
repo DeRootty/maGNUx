@@ -11,3 +11,13 @@ Preguntas de apertura (H/P, no resultados):
 - Comparar con el kernel vanilla de referencia solo cuando se hayan igualado o documentado las diferencias de versión, configuración, fuentes y herramienta.
 
 Cada nota futura se basará en documentación y fuentes específicas de Arch, con pruebas independientes. No se ha fijado un paquete, versión ni protocolo de construcción.
+
+## Referencias de lectura reservadas — 30-11-2026
+
+A partir de los bloques 0127–0150 de GCC 16.1.0, [GCC-N87–N95](README.md), se reservan estas preguntas H/P para el futuro protocolo propio. No se trasladan pruebas de Gentoo, no se abre el laboratorio y no se modifica la prioridad vigente.
+
+- Configuración de compilación (GCC-N91/N92): al abrir el laboratorio, identificar PKGBUILD/makepkg.conf y versión del compilador, distinguir flags solicitadas, efectivas y capacidades del objetivo; comparar macros y atributos si aplica.
+- Compatibilidad de paquetes (GCC-N90/N93/N95): examinar cambios documentados de ABI y runtime, dependencias de binutils y bibliotecas, orden de enlace y artefactos de un paquete elegido. No afirmar que una compilación exitosa prueba compatibilidad de ejecución.
+- Instrumentación (GCC-N94): estudiar solo en artefactos de una construcción aislada el soporte real de secciones y símbolos de perfilado. No se ha consultado un PKGBUILD concreto ni ejecutado pruebas.
+
+**E:** sin evidencias experimentales nuevas. Los objetivos y versiones específicos siguen por verificar.

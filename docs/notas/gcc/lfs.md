@@ -11,3 +11,13 @@ Preguntas de apertura (H/P, no resultados):
 - Preparar una comparación vanilla de referencia para Gentoo, Slackware y Arch, documentando incompatibilidades y diferencias, sin exigir equivalencia binaria ni transferir resultados.
 
 El libro LFS y las fuentes efectivas se estudiarán cuando se abra el laboratorio. Las [notas comunes](README.md) sirven como guía preliminar de preguntas. No se ha consultado una edición concreta del libro ni ejecutado una compilación o prueba de arranque en esta revisión.
+
+## Referencias de lectura reservadas — 30-11-2026
+
+A partir de los bloques 0127–0150 de GCC 16.1.0, [GCC-N87–N95](README.md), se reservan estas preguntas H/P para el futuro protocolo propio. No se trasladan pruebas de Gentoo, no se abre el laboratorio y no se modifica la prioridad vigente.
+
+- Requisitos de ejecución material (GCC-N87/N94/N95): en el árbol vanilla verificado, distinguir instrucciones emitidas, soporte de hardware, gestión de excepciones y requisitos de modo privilegiado; los casos MIPS/RX/SH son referencias comparativas, no opciones para amd64. No ejecutar erratas ni deshabilitar interrupciones.
+- Arranque y enlace (GCC-N90/N93): estudiar en fuentes vanilla los componentes de inicio, símbolos, scripts y reubicaciones de artefactos reales; crt0 de Picolibc o PRU no equivale al arranque del kernel. Contrastar un requisito del cargador con lo que documenta el compilador, sin modificar firmware.
+- Configuración y evidencias (GCC-N91/N92/N94): identificar arquitectura, versión y flags efectivas de Kbuild; inspeccionar objetos, atributos, secciones, símbolos y consumidor de metadatos cuando exista. Mantener el alcance exclusivo del kernel y su arranque elemental. No se ha consultado una edición concreta del libro LFS ni ejecutado una compilación.
+
+**E:** sin evidencias experimentales nuevas. Los objetivos y versiones específicos siguen por verificar.

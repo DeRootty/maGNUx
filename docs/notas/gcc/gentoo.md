@@ -250,6 +250,44 @@ La opción add-output añade un destino a los existentes; format/set-output pued
 **H:** separar opciones solicitadas y normalizadas, herramienta seleccionada, preferencia y restricción, evidencia estática y ejecución observada, compatibilidad del objeto y del ejecutable. Las anotaciones LoongArch para objtool son un candidato específico de investigación de anclajes compilador–kernel; no constituyen semiosis ni una implementación de Reaction.
 **P:** extender G01/G02/G04 con inspección de órdenes y artefactos cruzados, anotaciones de flujo y requisitos de enlace/arranque; comprobar disponibilidad de herramientas y alcance del análisis sin modificar Kbuild, firmware ni el kernel activo. Ensayos pendientes.
 
+**Recuperación 30-11-2026:** lectura experimental de 0127–0150, sin nuevos postulados de maGNUx. Se reutilizan las unidades G01–G04; no se abre otra unidad experimental ni se modifica el objetivo amd64. G01 tiene únicamente antecedente Debian; G02/G03 no ejecutados y G04 propuesto. Los casos cruzados son condicionales a la disponibilidad de toolchain y entorno.
+
+### G-N40 — Normalización de opciones y procedencia de la configuración (GCC-N88/N91/N92)
+
+**D:** MSP430 -mmcu y devices.csv; RISC-V -march/-mcpu/-mtune, dependencias de extensiones y atributos ELF; PowerPC opciones dependientes de versión. Véanse las [notas comunes](README.md) y sus fuentes originales GCC 16.1.0.
+
+**H/P:** G01: en amd64 repetir primero la traza base. Conservar orden solicitada, -###, -v, macros, .i, objeto y atributos; si se dispone de un GCC RISC-V, comparar separadamente -march, -mcpu y -mtune manteniendo ABI compatible. G03: examinar flags efectivas de Portage sin confundir USE con ISA. No ejecutar objetos cruzados. Evidencia pendiente; pregunta: qué cambia por decisión del compilador, qué por el sistema de construcción.
+
+### G-N41 — Responsabilidad de las operaciones y del acceso a memoria (GCC-N87/N94/N95)
+
+**D:** MIPS R10000/SMP, RX instrucciones de cadena y E/S, SH modelos atómicos y privilegio. Véanse las [notas comunes](README.md) y sus fuentes originales GCC 16.1.0.
+
+**H/P:** G02: identificar primero en el árbol Linux efectivo las fuentes/condiciones de arquitectura y las órdenes reales; clasificar si una garantía depende de instrucción, configuración o soporte de excepciones. En G01 cruzado, si disponible, inspección estática aislada de secuencias; no ensayar erratas ni MMIO ni alterar interrupciones. El objetivo amd64 actual no admite esas opciones. No se deduce LKMM de estas opciones. Evidencia pendiente.
+
+### G-N42 — Entorno de ejecución y aceleradores (GCC-N89/N90)
+
+**D:** Nvidia PTX -mgomp/-msoft-stack/-muniform-simt y variantes multilib; Picolibc --crt0/--oslib; PRU -minrt y ABI. Véanse las [notas comunes](README.md) y sus fuentes originales GCC 16.1.0.
+
+**H/P:** G01: conservar lista de bibliotecas y símbolos de una unidad independiente, distinguir entorno de aplicación y arranque del kernel. Reutilizar G-N09 si existe dispositivo y runtime compatibles: registrar artefactos host/objetivo por separado; una compilación correcta no demuestra descarga efectiva. No introducir flags offload al kernel. Evidencia pendiente.
+
+### G-N43 — ABI, alineación y evidencia de enlace (GCC-N87/N90/N92/N93)
+
+**D:** MIPS datos pequeños; RISC-V alineación y modelos de código; PowerPC EABI/TOC, .fixup, PLT, TLS y registros; SPARC bibliotecas y ABI. Véanse las [notas comunes](README.md) y sus fuentes originales GCC 16.1.0.
+
+**H/P:** G01: una sola variable, comparar sizeof/offsets válidos cuando aplique, atributos, símbolos, secciones y relocaciones con toolchain apropiada. G02/G03: revisar flags y bibliotecas efectivamente elegidas, sin imponer combinaciones incompatibles. Registrar versión, objetivo y dependencia del ensamblador/enlazador. No alterar pila ni permisos del kernel activo. Evidencia pendiente.
+
+### G-N44 — Anotaciones generadas para observación de artefactos (GCC-N91/N94)
+
+**D:** RISC-V atributos ELF; PowerPC -mprofile-kernel/-msplit-patch-nops; S/390 __stack_protector_loc, __mcount_loc y tablas de bifurcación. Véanse las [notas comunes](README.md) y sus fuentes originales GCC 16.1.0.
+
+**H/P:** G02/G04: a partir de una opción documentada que acepte la toolchain real, guardar .s/.o, readelf, objdump, offset y símbolo; comprobar el consumidor de cada anotación en la fuente Linux de la arquitectura pertinente. La prueba estática no acredita ejecución ni seguridad. No instrumentar el kernel activo ni aplicar parches. G04 sigue propuesto, no ejecutado.
+
+### G-N45 — Matriz de decisión y control de aplicabilidad (GCC-N87–N95)
+
+**D:** Las opciones del objetivo dependen de la ISA, ABI, versión, capacidades de herramientas y entorno de ejecución. Véanse las [notas comunes](README.md) y sus fuentes originales GCC 16.1.0.
+
+**H/P:** Para G01–G04 añadir a cada ficha: objetivo real, versión de GCC/binutils, opción solicitada, opción/efecto observado, fase, requisito externo, resultado y evidencia. Clasificar disponible/ausente/no aplicable/no comprobado. No sustituir la traza base ni cambiar las pruebas prioritarias: reproducir G01 en Gentoo, luego G02 y G03; G04 después. Las preguntas de otros objetivos se conservan en reserva hasta disponer de herramientas. Sin nuevos ensayos.
+
 ## 3. Matriz de decisiones y evidencias
 
 | Decisión o cambio | Evidencia mínima | Qué no permite concluir |
@@ -261,6 +299,9 @@ La opción add-output añade un destino a los existentes; format/set-output pued
 | diagnóstico / CFG | SARIF/texto, ruta, opciones, estado, versión, archivo de origen | trayectoria efectiva o prueba de ausencia de defectos |
 | Portage | USE efectiva, ebuild, dependencias, configuración y órdenes | relación directa universal con CONFIG_* |
 | offload | objetivo real, artefactos y prueba de ejecución | ejecución en NPU/IPU o autorización Alfa |
+| selección ISA/CPU/ajuste | orden, versión, macros, atributos ELF y código generado | capacidades del silicio no observadas |
+| anotación de instrumentación | sección, símbolo, desplazamiento y consumidor real si existe | ejecución del punto anotado |
+| requisito de ejecución | documentación específica y evidencia independiente de hardware/kernel/runtime | garantía de atomicidad o seguridad por una flag |
 
 ## 4. Ficha extensible para las siguientes notas
 
@@ -287,4 +328,4 @@ Integrar evidencia real con el [registro del laboratorio](../../laboratorios/gen
 
 El archivo [integracion-gentoo.md](../../laboratorios/gentoo/aula-gcc/integracion-gentoo.md) muestra delimitadores Markdown anómalos (backticks y signos §) en su tabla A02–A08; no se ha corregido aquí porque la revisión actual abre un cuaderno de notas, no modifica la guía de estudio. Las notas editoriales de las secciones traducidas registran discrepancias del original; comprobarlas contra el HTML oficial antes de usar ejemplos como evidencia.
 
-**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0151, sección 3.20 parcial, SPARC, entrada -msoft-quad-float. Los bloques 0127–0150 se publicaron sin añadir notas conceptuales; G-N39 sigue siendo la última observación. La sección 3.19 (0089–0094) queda completa según la cola, pendiente de revisión. La sección 3.18 (0085–0088) queda completa según la cola, pendiente de revisión. La sección 3.17 (0082–0084, incluida cppdiropts.texi) queda completa según la cola, pendiente de revisión. La sección 3.16 (0079–0081) queda completa según la cola, pendiente de revisión. La sección 3.14 (0074–0078, incluida cppopts.texi) queda completa según la cola, pendiente de revisión; 3.15 ya estaba traducida. La sección 3.13 (0067–0073) queda completa según la cola, pendiente de revisión. La sección 3.12 (0052–0066) queda completa según la cola, pendiente de revisión. Las secciones 3.9 (0021–0042), 3.10 (0043–0048) y 3.11 (0049–0051) quedan completas según la cola, pendientes de revisión. G-N14–G-N39 son propuestas de contraste, no ensayos ejecutados.
+**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0151, sección 3.20 parcial, SPARC, entrada -msoft-quad-float. Los bloques 0127–0150 se publicaron sin añadir notas conceptuales; la evaluación experimental se recupera mediante G-N40–G-N45, sin modificar el corte de traducción. La sección 3.19 (0089–0094) queda completa según la cola, pendiente de revisión. La sección 3.18 (0085–0088) queda completa según la cola, pendiente de revisión. La sección 3.17 (0082–0084, incluida cppdiropts.texi) queda completa según la cola, pendiente de revisión. La sección 3.16 (0079–0081) queda completa según la cola, pendiente de revisión. La sección 3.14 (0074–0078, incluida cppopts.texi) queda completa según la cola, pendiente de revisión; 3.15 ya estaba traducida. La sección 3.13 (0067–0073) queda completa según la cola, pendiente de revisión. La sección 3.12 (0052–0066) queda completa según la cola, pendiente de revisión. Las secciones 3.9 (0021–0042), 3.10 (0043–0048) y 3.11 (0049–0051) quedan completas según la cola, pendientes de revisión. G-N14–G-N45 son propuestas de contraste, no ensayos ejecutados.

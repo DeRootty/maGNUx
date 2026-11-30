@@ -11,3 +11,13 @@ Preguntas de apertura (H/P, no resultados):
 - Evaluar las salidas diagnósticas disponibles en el GCC instalado (notas GCC-N11), si procede, con sus límites y versión.
 
 Cada observación futura tendrá una fuente Slackware concreta, versión, hipótesis, ensayo y registro de evidencia. No se ha seleccionado un paquete ni fijado el procedimiento exacto, y no se modifica la prioridad actual de Gentoo.
+
+## Referencias de lectura reservadas — 30-11-2026
+
+A partir de los bloques 0127–0150 de GCC 16.1.0, [GCC-N87–N95](README.md), se reservan estas preguntas H/P para el futuro protocolo propio. No se trasladan pruebas de Gentoo, no se abre el laboratorio y no se modifica la prioridad vigente.
+
+- SlackBuild y entorno efectivo (GCC-N88/N91/N92): comprobar en la receta seleccionada qué CFLAGS, CPPFLAGS, LDFLAGS, arquitectura y selección de herramientas llegan al comando; conservar argumentos ordenados, macros y artefactos. No presuponer semántica USE.
+- ABI y bibliotecas (GCC-N90/N93/N95): si una receta real cambia ABI, biblioteca, modelo de código o configuración de enlace, estudiar dos construcciones aisladas compatibles; registrar símbolos y reubicaciones, sin extrapolar flags PowerPC/SH/SPARC a amd64.
+- Instrumentación (GCC-N94): verificar disponibilidad del GCC efectivo y consumidor de metadatos antes de plantear un ensayo. No se ha consultado un SlackBuild concreto ni ejecutado pruebas.
+
+**E:** sin evidencias experimentales nuevas. Los objetivos y versiones específicos siguen por verificar.
