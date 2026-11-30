@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0095–0144; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [invoke.texi, líneas 21145–32465](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L32465), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`; [riscv-ext.texi, líneas 1–753](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-ext.texi#L1-L753), blob `36b4dff31ff4d58e45aa3a1a9730d3fd5a75ba7e`; [riscv-mcpu.texi, líneas 1–97](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mcpu.texi#L1-L97), blob `f7b03a8f40fb14652322fd4d2df5e6b38f74bd75`; [riscv-mtune.texi, líneas 1–67](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mtune.texi#L1-L67), blob `6865bd6fbf708f36e4cfe41c20876fbca2991922`. GCC 16.1.0.
+**Estado:** traducción parcial, bloques 0095–0146; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [invoke.texi, líneas 21145–32937](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L32937), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`; [riscv-ext.texi, líneas 1–753](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-ext.texi#L1-L753), blob `36b4dff31ff4d58e45aa3a1a9730d3fd5a75ba7e`; [riscv-mcpu.texi, líneas 1–97](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mcpu.texi#L1-L97), blob `f7b03a8f40fb14652322fd4d2df5e6b38f74bd75`; [riscv-mtune.texi, líneas 1–67](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mtune.texi#L1-L67), blob `6865bd6fbf708f36e4cfe41c20876fbca2991922`. GCC 16.1.0.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0095, invoke.texi 21145–21414 -->
@@ -12523,6 +12523,340 @@ En System V.4 y sistemas PowerPC empotrados, emite (no emite) nombres de registr
 <!-- @opindex mno-longcall -->
 
 
+
+<!-- Bloque 0145, invoke.texi 32466–32694 -->
+
+### -mlongcall
+### -mno-longcall
+Supone por defecto que todas las llamadas están alejadas, de modo que se requiere una secuencia de llamada más larga y costosa. Esto es necesario para llamadas a más de 32 megabytes (33.554.432 bytes) de la ubicación actual. Se genera una llamada corta si el compilador sabe que la llamada no puede estar tan lejos. Esta configuración puede sustituirse mediante el atributo de función `shortcall` o mediante `#pragma longcall(0)`.
+
+Algunos enlazadores pueden detectar llamadas fuera de alcance y generar código de enlace auxiliar (glue code) sobre la marcha. En estos sistemas, las llamadas largas son innecesarias y generan código más lento. En el momento de redactar este texto, el enlazador AIX puede hacerlo, al igual que el enlazador GNU para PowerPC/64. Está previsto añadir esta característica también al enlazador GNU para sistemas PowerPC de 32 bits.
+
+En sistemas PowerPC64 ELFv2 y PowerPC de 32 bits con enlazadores GNU más recientes, GCC puede generar llamadas largas utilizando una secuencia de llamada PLT en línea (véase `-mpltseq`). PowerPC con `-mbss-plt` y PowerPC64 ELFv1 (big-endian) no admiten llamadas PLT en línea.
+
+En sistemas Darwin/PPC, `#pragma longcall` genera `jbsr callee, L42`, más una isla de bifurcación (código auxiliar). Las dos direcciones de destino representan la función llamada y la isla de bifurcación. El enlazador Darwin/PPC prefiere la primera dirección y genera `bl callee` si la instrucción PPC `bl` alcanza directamente la función llamada; en caso contrario, genera `bl L42` para llamar a la isla de bifurcación. La isla se añade al cuerpo de la función llamante; calcula la dirección completa de 32 bits de la función llamada y salta a ella.
+
+En sistemas Mach-O (Darwin), esta opción indica al compilador que emita el código auxiliar para cada llamada directa, y el enlazador Darwin decide si lo utiliza o lo descarta.
+
+En el futuro, GCC podría ignorar todas las especificaciones longcall cuando se sepa que el enlazador genera código auxiliar.
+
+<!-- @opindex mpltseq -->
+
+<!-- @opindex mno-pltseq -->
+
+### -mpltseq
+### -mno-pltseq
+Implementa (no implementa) `-fno-plt` y llamadas largas utilizando una secuencia de llamada PLT en línea que admite enlace diferido y llamadas largas a funciones de bibliotecas compartidas abiertas mediante dlopen. Las llamadas PLT en línea solo se admiten en PowerPC64 ELFv2 y PowerPC de 32 bits con enlazadores GNU más recientes, y están habilitadas por defecto si se detecta el soporte al configurar GCC y, en el caso de PowerPC de 32 bits, si GCC se configura con `--enable-secureplt`. El código `-mpltseq` y los objetos reubicables PowerPC de 32 bits `-mbss-plt` no pueden enlazarse entre sí.
+
+<!-- @opindex mtls-markers -->
+
+<!-- @opindex mno-tls-markers -->
+
+### -mtls-markers
+### -mno-tls-markers
+Marca (no marca) las llamadas a `__tls_get_addr` con una reubicación que especifica el argumento de la función. La reubicación permite al enlazador asociar de forma fiable la llamada de función con las instrucciones de preparación del argumento para optimizar TLS, lo que a su vez permite a GCC planificar mejor la secuencia.
+
+<!-- @opindex mrecip -->
+
+<!-- @opindex mno-recip -->
+
+### -mrecip
+### -mno-recip
+Esta opción habilita el uso de instrucciones de estimación del recíproco y de la raíz cuadrada recíproca con pasos adicionales de Newton-Raphson para aumentar la precisión, en lugar de efectuar una división o una raíz cuadrada y una división para argumentos de coma flotante. Debe utilizar `-ffast-math` al utilizar `-mrecip` (o al menos `-funsafe-math-optimizations`, `-ffinite-math-only`, `-freciprocal-math` y `-fno-trapping-math`). Obsérvese que, aunque el rendimiento por unidad de tiempo de la secuencia suele ser mayor que el de la instrucción no recíproca, la precisión puede disminuir hasta 2 ulp (es decir, el inverso de 1.0 es igual a 0.99999994) para raíces cuadradas recíprocas.
+
+<!-- @opindex mrecip=opt -->
+
+### -mrecip=opt
+Esta opción controla qué instrucciones de estimación del recíproco pueden utilizarse. *opt* es una lista de opciones separadas por comas, a las que puede anteponerse `!` para invertir la opción:
+
+#### all
+Habilita todas las instrucciones de estimación.
+#### default
+Habilita las instrucciones predeterminadas, equivalente a `-mrecip`.
+#### none
+Deshabilita todas las instrucciones de estimación, equivalente a `-mno-recip`.
+#### div
+Habilita las instrucciones de aproximación del recíproco tanto de precisión simple como doble.
+#### divf
+Habilita las instrucciones de aproximación del recíproco de precisión simple.
+#### divd
+Habilita las instrucciones de aproximación del recíproco de precisión doble.
+#### rsqrt
+Habilita las instrucciones de aproximación de la raíz cuadrada recíproca tanto de precisión simple como doble.
+#### rsqrtf
+Habilita las instrucciones de aproximación de la raíz cuadrada recíproca de precisión simple.
+#### rsqrtd
+Habilita las instrucciones de aproximación de la raíz cuadrada recíproca de precisión doble.
+
+Así, por ejemplo, `-mrecip=all,!rsqrtd` habilita todas las instrucciones de estimación del recíproco excepto `FRSQRTE`, `XSRSQRTEDP` y `XVRSQRTEDP`, que realizan los cálculos de raíz cuadrada recíproca de precisión doble.
+
+<!-- @opindex mrecip-precision -->
+
+<!-- @opindex mno-recip-precision -->
+
+### -mrecip-precision
+### -mno-recip-precision
+Supone (no supone) que las instrucciones de estimación del recíproco proporcionan estimaciones de mayor precisión que la exigida por la ABI PowerPC. Seleccionar `-mcpu=power6`, `-mcpu=power7` o `-mcpu=power8` selecciona automáticamente `-mrecip-precision`. Las instrucciones de estimación de raíz cuadrada de precisión doble no se generan de forma predeterminada en máquinas de baja precisión, ya que no proporcionan una estimación que converja después de tres pasos.
+
+<!-- @opindex mveclibabi -->
+
+### -mveclibabi=type
+Especifica el tipo de ABI que se utilizará para vectorizar intrínsecos mediante una biblioteca externa. El único tipo admitido actualmente es `mass`, que especifica el uso de las bibliotecas Mathematical Acceleration Subsystem (MASS) de IBM para vectorizar intrínsecos utilizando bibliotecas externas. GCC emite actualmente llamadas a `acosd2`, `acosf4`, `acoshd2`, `acoshf4`, `asind2`, `asinf4`, `asinhd2`, `asinhf4`, `atan2d2`, `atan2f4`, `atand2`, `atanf4`, `atanhd2`, `atanhf4`, `cbrtd2`, `cbrtf4`, `cosd2`, `cosf4`, `coshd2`, `coshf4`, `erfcd2`, `erfcf4`, `erfd2`, `erff4`, `exp2d2`, `exp2f4`, `expd2`, `expf4`, `expm1d2`, `expm1f4`, `hypotd2`, `hypotf4`, `lgammad2`, `lgammaf4`, `log10d2`, `log10f4`, `log1pd2`, `log1pf4`, `log2d2`, `log2f4`, `logd2`, `logf4`, `powd2`, `powf4`, `sind2`, `sinf4`, `sinhd2`, `sinhf4`, `sqrtd2`, `sqrtf4`, `tand2`, `tanf4`, `tanhd2` y `tanhf4` al generar código para power7. Deben estar habilitadas tanto `-ftree-vectorize` como `-funsafe-math-optimizations`. Las bibliotecas MASS deben especificarse en tiempo de enlace.
+
+<!-- @opindex mfriz -->
+
+<!-- @opindex mno-friz -->
+
+### -mfriz
+### -mno-friz
+Genera (no genera) la instrucción `friz` cuando se utiliza `-funsafe-math-optimizations` para optimizar el redondeo de valores de coma flotante a enteros de 64 bits y de vuelta a coma flotante. La instrucción `friz` no devuelve el mismo valor si el número de coma flotante es demasiado grande para caber en un entero.
+
+<!-- @opindex mpointers-to-nested-functions -->
+
+<!-- @opindex mno-pointers-to-nested-functions -->
+
+### -mpointers-to-nested-functions
+### -mno-pointers-to-nested-functions
+Genera (no genera) código para cargar el registro de cadena estática (`r11`) al llamar mediante un puntero en sistemas AIX y Linux de 64 bits donde un puntero a función apunta a un descriptor de 3 palabras que contiene la dirección de la función, el valor TOC que se cargará en `r2` y el valor de cadena estática que se cargará en `r11`. `-mpointers-to-nested-functions` está habilitada por defecto. No puede llamar mediante punteros a funciones anidadas ni punteros a funciones compiladas en otros lenguajes que utilicen la cadena estática si utiliza `-mno-pointers-to-nested-functions`.
+
+<!-- @opindex msave-toc-indirect -->
+
+<!-- @opindex mno-save-toc-indirect -->
+
+### -msave-toc-indirect
+### -mno-save-toc-indirect
+Genera (no genera) código para guardar el valor TOC en la ubicación de pila reservada en el prólogo de la función si esta llama mediante un puntero en sistemas AIX y Linux de 64 bits. Si el valor TOC no se guarda en el prólogo, se guarda inmediatamente antes de la llamada mediante el puntero. `-mno-save-toc-indirect` es el valor predeterminado.
+
+<!-- @opindex mcompat-align-parm -->
+
+<!-- @opindex mno-compat-align-parm -->
+
+### -mcompat-align-parm
+### -mno-compat-align-parm
+Genera (no genera) código para pasar parámetros de tipo estructura con una alineación máxima de 64 bits, por compatibilidad con versiones anteriores de GCC.
+
+Las versiones anteriores de GCC (anteriores a 4.9.0) no alineaban correctamente un parámetro de tipo estructura a un límite de 128 bits cuando dicha estructura contenía un miembro que requería alineación de 128 bits. Esto se corrige en versiones más recientes de GCC. Esta opción puede utilizarse para generar código compatible con funciones compiladas con versiones anteriores de GCC.
+
+`-mno-compat-align-parm` es el valor predeterminado.
+
+<!-- @opindex mstack-protector-guard -->
+
+<!-- @opindex mstack-protector-guard-reg -->
+
+<!-- @opindex mstack-protector-guard-offset -->
+
+### -mstack-protector-guard=guard
+### -mstack-protector-guard-reg=reg
+### -mstack-protector-guard-offset=offset
+Genera código de protección de pila utilizando un canario en *guard*. Las ubicaciones admitidas son `global` para un canario global o `tls` para un canario por hilo en el bloque TLS (el valor predeterminado con GNU libc versión 2.4 o posterior).
+
+Con esta última elección, las opciones `-mstack-protector-guard-reg=reg` y `-mstack-protector-guard-offset=offset` especifican además qué registro se utiliza como registro base para leer el canario y desde qué desplazamiento respecto de ese registro base. Sus valores predeterminados son los especificados en la ABI correspondiente.
+
+<!-- @opindex mpcrel -->
+
+<!-- @opindex mno-pcrel -->
+
+<!-- Bloque 0146, invoke.texi 32695–32937 -->
+
+### -mpcrel
+### -mno-pcrel
+Genera (no genera) direccionamiento relativo al PC. `-mpcrel` requiere que estén habilitados el modelo de código medio (`-mcmodel=medium`) y el direccionamiento con prefijo (`-mprefixed`).
+
+<!-- @opindex mprefixed -->
+
+<!-- @opindex mno-prefixed -->
+
+### -mprefixed
+### -mno-prefixed
+Genera (no genera) modos de direccionamiento utilizando instrucciones de carga y almacenamiento con prefijo. `-mprefixed` requiere que esté habilitada la opción `-mcpu=power10` (o posterior).
+
+<!-- @opindex mmma -->
+
+<!-- @opindex mno-mma -->
+
+### -mmma
+### -mno-mma
+Genera (no genera) las instrucciones MMA. La opción `-mma` requiere que esté habilitada `-mcpu=power10` (o posterior).
+
+<!-- @opindex mrop-protect -->
+
+<!-- @opindex mno-rop-protect -->
+
+### -mrop-protect
+### -mno-rop-protect
+Genera (no genera) instrucciones de protección ROP cuando el procesador objetivo las admite. Actualmente esta opción deshabilita la optimización shrink-wrap (`-fshrink-wrap`).
+
+<!-- @opindex mprivileged -->
+
+<!-- @opindex mno-privileged -->
+
+### -mprivileged
+### -mno-privileged
+Genera (no genera) código que se ejecuta en estado privilegiado.
+
+<!-- @opindex mblock-ops-unaligned-vsx -->
+
+<!-- @opindex mno-block-ops-unaligned-vsx -->
+
+### -mblock-ops-unaligned-vsx
+### -mno-block-ops-unaligned-vsx
+Genera (no genera) cargas y almacenamientos VSX no alineados para la expansión en línea de `memcpy` y `memmove`.
+
+<!-- @opindex msplat-word-constant -->
+
+<!-- @opindex mno-splat-word-constant -->
+
+### -msplat-word-constant
+### -mno-splat-word-constant
+Genera (no genera) código que utiliza la instrucción `XXSPLTIW`. Esta opción está habilitada por defecto.
+
+<!-- @opindex msplat-float-constant -->
+
+<!-- @opindex mno-splat-float-constant -->
+
+### -msplat-float-constant
+### -mno-splat-float-constant
+Genera (no genera) código que utiliza la instrucción `XXSPLTIDP`. Esta opción está habilitada por defecto.
+
+<!-- @opindex mieee128-constant -->
+
+<!-- @opindex mno-ieee128-constant -->
+
+### -mieee128-constant
+### -mno-ieee128-constant
+Genera (no genera) código que utiliza la instrucción `LXVKQ`. Esta opción está habilitada por defecto.
+
+<!-- @opindex mwarn-altivec-long -->
+
+<!-- @opindex mno-warn-altivec-long -->
+
+### -mwarn-altivec-long
+### -mno-warn-altivec-long
+Habilita o deshabilita las advertencias sobre el uso obsoleto del tipo AltiVec `vector long ...`. Esta opción está habilitada por defecto.
+
+<!-- @end table -->
+
+<!-- @node RX Options -->
+
+## Opciones de RX
+
+Estas opciones de línea de órdenes están definidas para los objetivos RX:
+
+<!-- @table @gcctabopt -->
+
+<!-- @cindex RX Options -->
+
+<!-- @opindex m64bit-doubles -->
+
+<!-- @opindex m32bit-doubles -->
+
+### -m64bit-doubles
+### -m32bit-doubles
+Hace que el tipo de datos `double` tenga un tamaño de 64 bits (`-m64bit-doubles`) o 32 bits (`-m32bit-doubles`). El valor predeterminado es `-m32bit-doubles`. *Nota:* el hardware de coma flotante de RX solo funciona con valores de 32 bits, razón por la que el valor predeterminado es `-m32bit-doubles`.
+
+<!-- @opindex fpu -->
+
+<!-- @opindex nofpu -->
+
+### -fpu
+### -nofpu
+Habilita (`-fpu`) o deshabilita (`-nofpu`) el uso del hardware de coma flotante de RX. Por defecto está habilitado para la serie RX600 y deshabilitado para la serie RX200.
+
+Sin embargo, las instrucciones de coma flotante solo se generan para valores de coma flotante de 32 bits, por lo que el hardware FPU no se utiliza para los double si se emplea `-m64bit-doubles`.
+
+*Nota:* si se habilita `-fpu`, también se habilita automáticamente `-funsafe-math-optimizations`. Esto se debe a que las propias instrucciones FPU de RX no son seguras.
+
+<!-- @opindex mcpu -->
+
+### -mcpu=name
+Selecciona el tipo de CPU RX que será el objetivo. Actualmente se admiten tres tipos: el hardware de las series genéricas `RX600` y `RX200` y la CPU específica `RX610`. El valor predeterminado es `RX600`.
+
+La única diferencia entre `RX600` y `RX610` es que `RX610` no admite la instrucción `MVTIPL`.
+
+La serie `RX200` no dispone de unidad de coma flotante por hardware, por lo que `-nofpu` está habilitada por defecto al seleccionar este tipo.
+
+<!-- @opindex mbig-endian-data -->
+
+<!-- @opindex mlittle-endian-data -->
+
+### -mbig-endian-data
+### -mlittle-endian-data
+Almacena los datos (pero no el código) en formato big-endian. El valor predeterminado es `-mlittle-endian-data`, es decir, almacenar los datos en formato little-endian.
+
+<!-- @opindex msmall-data-limit -->
+
+### -msmall-data-limit=N
+Especifica el tamaño máximo en bytes de las variables globales y estáticas que pueden colocarse en el área de datos pequeños. Utilizar esta área puede producir código más pequeño y rápido, pero su tamaño es limitado y corresponde al programador asegurarse de que no se desborde. Además, cuando se utiliza el área de datos pequeños, uno de los registros RX (normalmente `r13`) se reserva para apuntar a esta área, de modo que deja de estar disponible para el compilador. Esto podría producir código más lento o más grande, o ambas cosas, si las variables se colocan en la pila en vez de mantenerse en este registro.
+
+Obsérvese que las variables comunes (variables que no se han inicializado) y las constantes no se colocan en el área de datos pequeños, ya que se asignan a otras secciones del ejecutable de salida.
+
+El valor predeterminado es cero, que deshabilita esta característica. Obsérvese que no se habilita por defecto con niveles de optimización más altos (`-O2`, etc.) debido a los efectos potencialmente perjudiciales de reservar un registro. Corresponde al programador experimentar y descubrir si esta característica beneficia a su programa. Véase la descripción de `-mpid` para saber cómo se selecciona el registro que contendrá el puntero al área de datos pequeños.
+
+<!-- @opindex msim -->
+
+<!-- @opindex mno-sim -->
+
+### -msim
+### -mno-sim
+Utiliza el entorno de ejecución del simulador. Por defecto se utiliza el entorno de ejecución específico de la placa de libgloss.
+
+<!-- @opindex mas100-syntax -->
+
+<!-- @opindex mno-as100-syntax -->
+
+### -mas100-syntax
+### -mno-as100-syntax
+Al generar salida de ensamblador, utiliza una sintaxis compatible con el ensamblador AS100 de Renesas. El ensamblador GAS también puede manejar esta sintaxis, pero tiene ciertas restricciones, por lo que no se genera por defecto.
+
+<!-- @opindex mmax-constant-size -->
+
+### -mmax-constant-size=N
+Especifica el tamaño máximo, en bytes, de una constante que puede utilizarse como operando de una instrucción RX. Aunque el conjunto de instrucciones RX permite utilizar constantes de hasta 4 bytes de longitud en instrucciones, un valor más largo equivale a una instrucción más larga. Por tanto, en ciertas circunstancias puede ser beneficioso restringir el tamaño de las constantes utilizadas en instrucciones. Las constantes demasiado grandes se colocan en su lugar en un conjunto de constantes y se referencian mediante indirección de registros.
+
+El valor *N* puede estar entre 0 y 4. Un valor de 0 (el predeterminado) o 4 significa que se permiten constantes de cualquier tamaño.
+
+<!-- @opindex mrelax -->
+
+### -mrelax
+Habilita la relajación del enlazador. Es un proceso mediante el cual el enlazador intenta reducir el tamaño de un programa encontrando versiones más cortas de diversas instrucciones. Deshabilitada por defecto.
+
+<!-- @opindex mint-register -->
+
+### -mint-register=N
+Especifica el número de registros que se reservarán para funciones manejadoras de interrupciones rápidas. El valor *N* puede estar entre 0 y 4. Un valor de 1 significa que `r13` se reserva para el uso exclusivo de los manejadores de interrupciones rápidas. Un valor de 2 reserva `r13` y `r12`. Un valor de 3 reserva `r13`, `r12` y `r11`, y un valor de 4 reserva desde `r13` hasta `r10`. Un valor de 0, el predeterminado, no reserva ningún registro.
+
+<!-- @opindex msave-acc-in-interrupts -->
+
+### -msave-acc-in-interrupts
+Especifica que las funciones manejadoras de interrupciones deben preservar el registro acumulador. Esto solo es necesario si el código normal pudiera utilizar el acumulador, por ejemplo porque realiza multiplicaciones de 64 bits. Por defecto se ignora el acumulador, pues esto hace que los manejadores de interrupciones sean más rápidos.
+
+<!-- @opindex mpid -->
+
+<!-- @opindex mno-pid -->
+
+### -mpid
+### -mno-pid
+Habilita la generación de datos independientes de la posición. Cuando está habilitada, cualquier acceso a datos constantes se efectúa mediante un desplazamiento respecto de una dirección base contenida en un registro. Esto permite determinar en tiempo de ejecución la ubicación de los datos constantes sin requerir que se reubique el ejecutable, lo que beneficia a las aplicaciones empotradas con fuertes restricciones de memoria. Los datos modificables no se ven afectados por esta opción.
+
+Obsérvese que utilizar esta característica reserva un registro, normalmente `r13`, para la dirección base de los datos constantes. Esto puede producir código más lento o más grande, o ambas cosas, especialmente en funciones complicadas.
+
+El registro concreto seleccionado para contener la dirección base de los datos constantes depende de si están habilitadas las opciones de línea de órdenes `-msmall-data-limit` o `-mint-register`, o ambas. Empezando por `r13` y descendiendo, los registros se asignan primero para satisfacer los requisitos de `-mint-register`, después de `-mpid` y finalmente de `-msmall-data-limit`. Así, es posible que el registro del área de datos pequeños sea `r8` si en la línea de órdenes se especifican tanto `-mint-register=4` como `-mpid`.
+
+Por defecto esta característica no está habilitada. El valor predeterminado puede restaurarse mediante `-mno-pid`.
+
+<!-- @opindex mno-warn-multiple-fast-interrupts -->
+
+<!-- @opindex mwarn-multiple-fast-interrupts -->
+
+### -mno-warn-multiple-fast-interrupts
+### -mwarn-multiple-fast-interrupts
+Impide que GCC emita un mensaje de advertencia si encuentra más de un manejador de interrupciones rápidas al compilar un archivo. Por defecto se emite una advertencia por cada manejador adicional de interrupciones rápidas encontrado, ya que RX solo admite una interrupción de ese tipo.
+
+<!-- @opindex mallow-string-insns -->
+
+<!-- @opindex mno-allow-string-insns -->
+
+
 ---
 
 **Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los adjuntos 0095–0102 coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM queda completo en 0106; AVR en 0111; Blackfin, C6X, CRIS, C-SKY, Cygwin/MinGW, Darwin, DEC Alpha, eBPF, FR30, FRV, FT32, GNU/Linux y H8/300 quedan completos según esta secuencia; HPPA, IA-64, LM32, LoongArch, LynxOS, M32C, M32R/D, M680x0, MCore y MicroBlaze quedan completos según la secuencia; MIPS continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; queda abierta la tabla de opciones MIPS al final. Los ocho adjuntos 0103–0110 coinciden por SHA de blob con la rama de exportación. Se incorpora avr-mmcu.texi (copyright © 2012–2026 FSF, generado automáticamente) en el punto @include; los 17 grupos y nombres de dispositivos se conservan. Se conserva la discrepancia del original entre CVE-2021-365465 en el texto y 2021-35465 en la opción, así como -fstack-protector-guard=tls y -mno-apcs-leaf-frame, pendientes de cotejo. Los ejemplos se conservan con escapes Texinfo decodificados. Los ocho adjuntos 0111–0118 coinciden por SHA de blob con la rama de exportación, comprobados sobre los archivos recibidos. Se mantienen los nombres de opciones, variantes y valores, incluyendo las grafías -mno-divdu/-mdivdu en C-SKY y la descripción repetida de instrucciones de coprocesador para -mcache; se conserva la referencia bfin-elf en FRV. No se corrigen las posibles erratas sin cotejo. Los ocho adjuntos 0119–0126 coinciden por SHA de blob con la rama de exportación, comprobados con git hash-object. Se conservan las 23 filas ColdFire, los ejemplos de reubicación y las posibles erratas originales (incluidas las grafías 68832, mno-id-shared-libary, libsim.a) y la descripción de -m68020-60). El índice mpcrel del original no tiene @item; se proporciona un encabezado editorial para facilitar la navegación. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
@@ -12541,6 +12875,8 @@ En System V.4 y sistemas PowerPC empotrados, emite (no emite) nombres de registr
 
 **Entrega 0143–0144:** PowerPC continúa. Adjuntos cotejados por SHA de blob con la exportación. Se mantienen los encabezados según @item, incluso cuando el original contiene índices de variantes sin entrada. Revisión humana y cotejo HTML pendientes.
 
-**Punto de continuación:** bloque `0145-03-20-invoke.texi`, líneas 32466–32694, entrada `-mlongcall` (IBM RS/6000 y PowerPC).
+**Entrega 0145–0146:** IBM RS/6000 y PowerPC completos según la secuencia; RX parcial. Se conserva `-mma` en la descripción de `-mmma` tal como figura en la fuente. Adjuntos cotejados por SHA de blob con la exportación. Revisión humana y cotejo HTML pendientes.
+
+**Punto de continuación:** bloque `0147-03-20-invoke.texi`, líneas 32938–33159, entrada `-mallow-string-insns` (RX).
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md)
