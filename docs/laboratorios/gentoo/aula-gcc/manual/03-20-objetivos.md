@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0095–0122; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [invoke.texi, líneas 21145–28152](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L28152), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`. GCC 16.1.0.
+**Estado:** traducción parcial, bloques 0095–0124; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [invoke.texi, líneas 21145–28724](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L28724), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`. GCC 16.1.0.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0095, invoke.texi 21145–21414 -->
@@ -7652,10 +7652,657 @@ Utilizadas conjuntamente, `-march` y `-mtune` seleccionan código que se ejecuta
 
 <!-- @opindex mcpu -->
 
+
+<!-- Bloque 0123, invoke.texi 28153–28408 -->
+
+### -mcpu=cpu
+
+Genera código para un procesador M680x0 o ColdFire específico. Las CPU M680x0 son: `68000`, `68010`, `68020`, `68030`, `68040`, `68060`, `68302`, `68332` y `cpu32`. Las CPU ColdFire se indican en la tabla siguiente, que también las clasifica por familias:
+
+<!-- @multitable @columnfractions 0.20 0.80 -->
+
+| Familia | Argumentos de `-mcpu` |
+|---|---|
+| `51` | `51` `51ac` `51ag` `51cn` `51em` `51je` `51jf` `51jg` `51jm` `51mm` `51qe` `51qm` |
+| `5206` | `5202` `5204` `5206` |
+| `5206e` | `5206e` |
+| `5208` | `5207` `5208` |
+| `5211a` | `5210a` `5211a` |
+| `5213` | `5211` `5212` `5213` |
+| `5216` | `5214` `5216` |
+| `52235` | `52230` `52231` `52232` `52233` `52234` `52235` |
+| `5225` | `5224` `5225` |
+| `52259` | `52252` `52254` `52255` `52256` `52258` `52259` |
+| `5235` | `5232` `5233` `5234` `5235` `523x` |
+| `5249` | `5249` |
+| `5250` | `5250` |
+| `5271` | `5270` `5271` |
+| `5272` | `5272` |
+| `5275` | `5274` `5275` |
+| `5282` | `5280` `5281` `5282` `528x` |
+| `53017` | `53011` `53012` `53013` `53014` `53015` `53016` `53017` |
+| `5307` | `5307` |
+| `5329` | `5327` `5328` `5329` `532x` |
+| `5373` | `5372` `5373` `537x` |
+| `5407` | `5407` |
+| `5475` | `5470` `5471` `5472` `5473` `5474` `5475` `547x` `5480` `5481` `5482` `5483` `5484` `5485` |
+
+<!-- @end multitable -->
+
+`-mcpu=cpu` prevalece sobre `-march=arch` si arch es compatible con cpu. Se rechazan otras combinaciones de `-mcpu` y `-march`.
+
+GCC define la macro `__mcf_cpu_cpu` al seleccionar el objetivo ColdFire cpu. Define también `__mcf_family_family`, donde el valor de family se indica en la tabla anterior.
+
+<!-- @opindex mtune -->
+
+### -mtune=tune
+
+Ajusta el código para una microarquitectura particular dentro de las restricciones establecidas por `-march` y `-mcpu`. Las microarquitecturas M680x0 son `68000`, `68010`, `68020`, `68030`, `68040`, `68060` y `cpu32`. Las microarquitecturas ColdFire son `cfv1`, `cfv2`, `cfv3`, `cfv4` y `cfv4e`.
+
+También puede utilizar `-mtune=68020-40` para código que necesita ejecutarse relativamente bien en objetivos 68020, 68030 y 68040. `-mtune=68020-60` es similar pero incluye también objetivos 68060. Estas dos opciones seleccionan las mismas decisiones de ajuste que `-m68020-40` y `-m68020-60`, respectivamente.
+
+GCC define las macros `__mcarch` y `__mcarch__` al ajustar para la arquitectura 680x0 arch. Define también `mcarch` salvo que se utilice `-ansi` o una opción `-std` no GNU. Si GCC ajusta para un intervalo de arquitecturas seleccionado mediante `-mtune=68020-40` o `-mtune=68020-60`, define las macros para cada arquitectura del intervalo.
+
+GCC también define la macro `__muarch__` al ajustar para la microarquitectura ColdFire uarch, donde uarch es uno de los argumentos anteriores.
+
+<!-- @opindex m68000 -->
+
+<!-- @opindex mc68000 -->
+
+### -m68000
+
+### -mc68000
+
+Genera salida para un 68000. Es el valor predeterminado cuando el compilador se configura para sistemas basados en 68000. Equivale a `-march=68000`.
+
+Utilice esta opción para microcontroladores con núcleo 68000 o EC000, incluidos 68008, 68302, 68306, 68307, 68322, 68328 y 68356.
+
+<!-- @opindex m68010 -->
+
+### -m68010
+
+Genera salida para un 68010. Es el valor predeterminado cuando el compilador se configura para sistemas basados en 68010. Equivale a `-march=68010`.
+
+<!-- @opindex m68020 -->
+
+<!-- @opindex mc68020 -->
+
+### -m68020
+
+### -mc68020
+
+Genera salida para un 68020. Es el valor predeterminado cuando el compilador se configura para sistemas basados en 68020. Equivale a `-march=68020`.
+
+<!-- @opindex m68030 -->
+
+### -m68030
+
+Genera salida para un 68030. Es el valor predeterminado cuando el compilador se configura para sistemas basados en 68030. Equivale a `-march=68030`.
+
+<!-- @opindex m68040 -->
+
+### -m68040
+
+Genera salida para un 68040. Es el valor predeterminado cuando el compilador se configura para sistemas basados en 68040. Equivale a `-march=68040`.
+
+Esta opción impide utilizar instrucciones 68881/68882 que deben emularse por software en el 68040. Utilícela si su 68040 no dispone de código que emule dichas instrucciones.
+
+<!-- @opindex m68060 -->
+
+### -m68060
+
+Genera salida para un 68060. Es el valor predeterminado cuando el compilador se configura para sistemas basados en 68060. Equivale a `-march=68060`.
+
+Esta opción impide utilizar instrucciones 68020 y 68881/68882 que deben emularse por software en el 68060. Utilícela si su 68060 no dispone de código que emule dichas instrucciones.
+
+<!-- @opindex m68302 -->
+
+### -m68302
+
+Genera código para un 68302.
+
+<!-- @opindex m68332 -->
+
+### -m68332
+
+Genera código para un 68332.
+
+<!-- @opindex m68851 -->
+
+### -m68851
+
+El 68851 era una MMU externa para el procesador 68020. GCC acepta esta opción, pero no la utiliza.
+
+<!-- @opindex mcpu32 -->
+
+### -mcpu32
+
+Genera salida para un CPU32. Es el valor predeterminado cuando el compilador se configura para sistemas basados en CPU32. Equivale a `-march=cpu32`.
+
+Utilice esta opción para microcontroladores con núcleo CPU32 o CPU32+, incluidos 68330, 68331, 68332, 68333, 68334, 68336, 68340, 68341, 68349 y 68360.
+
+<!-- @opindex mfidoa -->
+
+### -mfidoa
+
+Genera código para un Fido A.
+
+<!-- @opindex m5200 -->
+
+### -m5200
+
+Genera salida para una CPU ColdFire 520X. Es el valor predeterminado cuando el compilador se configura para sistemas basados en 520X. Equivale a `-mcpu=5206` y actualmente está obsoleta en favor de esta opción.
+
+Utilice esta opción para microcontroladores con núcleo 5200, incluidos MCF5202, MCF5203, MCF5204 y MCF5206.
+
+<!-- @opindex m5206e -->
+
+### -m5206e
+
+Genera salida para una CPU ColdFire 5206e. La opción está obsoleta en favor de la equivalente `-mcpu=5206e`.
+
+<!-- @opindex m528x -->
+
+### -m528x
+
+Genera salida para un miembro de la familia ColdFire 528X. La opción está obsoleta en favor de la equivalente `-mcpu=528x`.
+
+<!-- @opindex m5307 -->
+
+### -m5307
+
+Genera salida para una CPU ColdFire 5307. La opción está obsoleta en favor de la equivalente `-mcpu=5307`.
+
+<!-- @opindex m5407 -->
+
+### -m5407
+
+Genera salida para una CPU ColdFire 5407. La opción está obsoleta en favor de la equivalente `-mcpu=5407`.
+
+<!-- @opindex mcfv4e -->
+
+### -mcfv4e
+
+Genera salida para una CPU de la familia ColdFire V4e (por ejemplo, 547x/548x). Incluye el uso de instrucciones hardware de coma flotante. Equivale a `-mcpu=547x` y está obsoleta en favor de esta opción.
+
+<!-- @opindex m68020-40 -->
+
+### -m68020-40
+
+Genera salida para un 68040 sin utilizar ninguna instrucción nueva. Produce código que puede ejecutarse con relativa eficiencia tanto en un 68020/68881 como en un 68030 o un 68040. El código generado sí utiliza las instrucciones 68881 que se emulan en el 68040.
+
+La opción equivale a `-march=68020` `-mtune=68020-40`.
+
+<!-- @opindex m68020-60 -->
+
+### -m68020-60
+
+Genera salida para un 68060 sin utilizar ninguna instrucción nueva. Produce código que puede ejecutarse con relativa eficiencia tanto en un 68020/68881 como en un 68030 o un 68040. El código generado sí utiliza las instrucciones 68881 que se emulan en el 68060.
+
+La opción equivale a `-march=68020` `-mtune=68020-60`.
+
+<!-- @opindex mhard-float -->
+
+<!-- @opindex m68881 -->
+
+### -mhard-float
+
+### -m68881
+
+Genera instrucciones de coma flotante. Es el valor predeterminado para 68020 y superiores y para dispositivos ColdFire con FPU. Define la macro `__HAVE_68881__` en objetivos M680x0 y `__mcffpu__` en objetivos ColdFire.
+
+<!-- @opindex msoft-float -->
+
+### -msoft-float
+
+No genera instrucciones de coma flotante; utiliza llamadas a biblioteca. Es el valor predeterminado para objetivos 68000, 68010 y 68832. También lo es para dispositivos ColdFire sin FPU.
+
+<!-- @opindex mdiv -->
+
+<!-- @opindex mno-div -->
+
+### -mdiv
+
+### -mno-div
+
+Genera (o no) instrucciones hardware de división y resto ColdFire. Si se utiliza `-march` sin `-mcpu`, el valor predeterminado es «activado» para arquitecturas ColdFire y «desactivado» para M680x0. En otro caso, el valor predeterminado se obtiene de la CPU objetivo (la CPU predeterminada o la especificada por `-mcpu`). Por ejemplo, es «desactivado» para `-mcpu=5206` y «activado» para `-mcpu=5206e`.
+
+GCC define la macro `__mcfhwdiv__` cuando esta opción está habilitada.
+
+<!-- @opindex mshort -->
+
+<!-- @opindex mno-short -->
+
+<!-- @opindex mnoshort -->
+
+### -mshort
+
+### -mno-short
+
+### -mnoshort
+
+Considera que el tipo `int` tiene 16 bits de anchura, como `short int`. Además, los parámetros pasados por la pila también se alinean a un límite de 16 bits, incluso en objetivos cuya API exige promoción a 32 bits. Deshabilitada por defecto.
+
+<!-- @opindex mbitfield -->
+
+<!-- @opindex mno-bitfield -->
+
+<!-- @opindex mnobitfield -->
+
+### -mbitfield
+
+### -mno-bitfield
+
+### -mnobitfield
+
+Controla el uso de instrucciones de campos de bits. Las opciones `-m68000`, `-mcpu32` y `-m5200` implican `-mnobitfield`; `-m68020` implica `-mbitfield`.
+
+<!-- @opindex mrtd -->
+
+<!-- @opindex mno-rtd -->
+
+<!-- @opindex mnortd -->
+
+<!-- Bloque 0124, invoke.texi 28409–28724 -->
+
+### -mrtd
+
+### -mno-rtd
+
+### -mnortd
+
+Controla el uso de una convención de llamada a funciones diferente, en la que las funciones que reciben un número fijo de argumentos retornan mediante la instrucción `rtd`, que retira sus argumentos de la pila al retornar. Ahorra una instrucción en el llamador, porque no necesita retirar allí los argumentos.
+
+Esta convención de llamada es incompatible con la utilizada normalmente en Unix, por lo que no puede utilizarla si necesita llamar a bibliotecas compiladas con el compilador Unix.
+
+Además, debe proporcionar prototipos de función para todas las funciones que reciben un número variable de argumentos (incluida `printf`); de lo contrario, se genera código incorrecto para las llamadas a esas funciones.
+
+Además, se obtiene código gravemente incorrecto si llama a una función con demasiados argumentos. (Normalmente, los argumentos adicionales se ignoran sin consecuencias).
+
+La instrucción `rtd` está admitida por los procesadores 68010, 68020, 68030, 68040, 68060 y CPU32, pero no por 68000 o 5200.
+
+El valor predeterminado es `-mno-rtd`.
+
+<!-- @opindex malign-int -->
+
+<!-- @opindex mno-align-int -->
+
+### -malign-int
+
+### -mno-align-int
+
+Controla si GCC alinea las variables `int`, `long`, `long long`, `float`, `double` y `long double` a un límite de 32 bits (`-malign-int`) o de 16 bits (`-mno-align-int`). Alinear a 32 bits produce código algo más rápido en procesadores con buses de 32 bits a costa de más memoria.
+
+**Advertencia:** si utiliza `-malign-int`, GCC alinea las estructuras que contienen los tipos anteriores de modo diferente al de la mayoría de las especificaciones de ABI publicadas para m68k.
+
+<!-- @opindex mpcrel -->
+
+### `-mpcrel`
+
+Utiliza directamente el modo de direccionamiento relativo al PC del 68000 en lugar de una tabla global de desplazamientos. Actualmente implica `-fpic`, lo que permite un desplazamiento máximo de 16 bits para direccionamiento relativo al PC. Actualmente no se admite `-fPIC` con `-mpcrel`, aunque podría admitirse para 68020 y procesadores superiores.
+
+<!-- @opindex mno-strict-align -->
+
+<!-- @opindex mstrict-align -->
+
+### -mno-strict-align
+
+### -mstrict-align
+
+No presupone (o presupone) que el sistema gestione las referencias a memoria no alineadas.
+
+<!-- @opindex msep-data -->
+
+<!-- @opindex mno-sep-data -->
+
+### -msep-data
+
+### -mno-sep-data
+
+Con `-msep-data`, genera código que permite situar el segmento de datos en una zona de memoria distinta del segmento de texto. Permite ejecución in situ en un entorno sin gestión de memoria virtual. Implica `-fPIC`.
+
+Deshabilitada por defecto; GCC genera código que presupone que el segmento de datos sigue al de texto.
+
+<!-- @opindex mid-shared-library -->
+
+<!-- @opindex mno-id-shared-libary -->
+
+### -mid-shared-library
+
+### -mno-id-shared-library
+
+Si está habilitada, genera código que admite bibliotecas compartidas mediante el método de ID de biblioteca. Permite ejecución in situ y bibliotecas compartidas en un entorno sin gestión de memoria virtual. Implica `-fPIC`.
+
+Deshabilitada por defecto.
+
+<!-- @opindex mshared-library-id -->
+
+### -mshared-library-id=n
+
+Especifica el número de identificación de la biblioteca compartida basada en ID que se compila. Especificar 0 genera código más compacto; otros valores fuerzan la asignación de ese número a la biblioteca actual, pero no mejoran la eficiencia espacial ni temporal respecto a omitir la opción.
+
+<!-- @opindex mxgot -->
+
+<!-- @opindex mno-xgot -->
+
+### -mxgot
+
+### -mno-xgot
+
+Al generar código independiente de posición para ColdFire, genera código que funciona si la GOT tiene más de 8192 entradas. Es mayor y más lento que el generado sin esta opción. En procesadores M680x0 no se necesita; basta `-fPIC`.
+
+Normalmente GCC utiliza una sola instrucción para cargar valores de GOT. Aunque es relativamente eficiente, solo funciona si GOT es menor de unos 64k. Una tabla mayor hace que el enlazador informe de un error como:
+
+<!-- @cindex relocation truncated to fit (ColdFire) -->
+
+<!-- @smallexample -->
+
+~~~text
+relocation truncated to fit: R_68K_GOT16O foobar
+~~~
+
+<!-- @end smallexample -->
+
+Si sucede, debe recompilar el código con `-mxgot`. Debería funcionar entonces con GOT muy grandes. Sin embargo, el código generado con `-mxgot` es menos eficiente, pues necesita cuatro instrucciones para obtener el valor de un símbolo global.
+
+Obsérvese que algunos enlazadores, incluidas versiones más recientes del enlazador GNU, pueden crear varias GOT y ordenar sus entradas. Con uno de ellos solo debería necesitar `-mxgot` al compilar un único archivo objeto que accede a más de 8192 entradas GOT. Muy pocos lo hacen.
+
+Estas opciones no tienen efecto salvo que GCC genere código independiente de posición.
+
+<!-- @opindex mxtls -->
+
+<!-- @opindex mno-xtls -->
+
+### -mxtls
+
+Admite segmentos TLS mayores de 64K. Las consideraciones de uso son similares a las de `-mxgot` anteriores; el direccionamiento TLS predeterminado con desplazamiento de 16 bits es más eficiente, pero puede ser insuficiente para algunos programas.
+
+<!-- @opindex mlong-jump-table-offsets -->
+
+### -mlong-jump-table-offsets
+
+Utiliza desplazamientos de 32 bits en tablas `switch`. El valor predeterminado es utilizar desplazamientos de 16 bits.
+
+<!-- @end table -->
+
+<!-- @node MCore Options -->
+
+<!-- @subsection MCore Options -->
+
+## MCore — Opciones
+
+<!-- @cindex MCore options -->
+
+Estas son las opciones `-m` definidas para los procesadores Motorola M*Core.
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex mhardlit -->
+
+<!-- @opindex mno-hardlit -->
+
+### -mhardlit
+
+### -mno-hardlit
+
+Incorpora constantes en línea en el flujo de código si puede hacerlo en dos instrucciones o menos.
+
+<!-- @opindex mdiv -->
+
+<!-- @opindex mno-div -->
+
+### -mdiv
+
+### -mno-div
+
+Utiliza la instrucción de división. (Habilitada por defecto).
+
+<!-- @opindex mrelax-immediates -->
+
+<!-- @opindex mno-relax-immediates -->
+
+### -mrelax-immediates
+
+### -mno-relax-immediates
+
+Permite inmediatos de tamaño arbitrario en operaciones de bits.
+
+<!-- @opindex mwide-bitfields -->
+
+<!-- @opindex mno-wide-bitfields -->
+
+### -mwide-bitfields
+
+### -mno-wide-bitfields
+
+Trata siempre los campos de bits como de tamaño `int`.
+
+<!-- @opindex m4byte-functions -->
+
+<!-- @opindex mno-4byte-functions -->
+
+### -m4byte-functions
+
+### -mno-4byte-functions
+
+Fuerza la alineación de todas las funciones a un límite de cuatro bytes.
+
+<!-- @opindex mcallgraph-data -->
+
+<!-- @opindex mno-callgraph-data -->
+
+### -mcallgraph-data
+
+### -mno-callgraph-data
+
+Emite información del grafo de llamadas.
+
+<!-- @opindex mslow-bytes -->
+
+<!-- @opindex mno-slow-bytes -->
+
+### -mslow-bytes
+
+### -mno-slow-bytes
+
+Prefiere accesos de palabra al leer cantidades de un byte.
+
+<!-- @opindex mlittle-endian -->
+
+<!-- @opindex mbig-endian -->
+
+### -mlittle-endian
+
+### -mbig-endian
+
+Genera código para un objetivo little-endian o big-endian, respectivamente. El valor predeterminado es big-endian. El código little-endian solo se admite con `-m340`.
+
+<!-- @opindex m210 -->
+
+### -m210
+
+Genera código para el procesador 210.
+
+<!-- @opindex m340 -->
+
+### -m340
+
+Genera código para el procesador 340.
+
+<!-- @opindex mno-lsim -->
+
+### -mno-lsim
+
+Presupone que se ha proporcionado el soporte de runtime y, por tanto, omite la biblioteca del simulador (`libsim.a)` de la línea de órdenes del enlazador.
+
+<!-- @opindex mstack-increment -->
+
+### -mstack-increment=size
+
+Establece la cantidad máxima de una sola operación de incremento de pila. Valores grandes pueden aumentar la velocidad de programas que contienen funciones que necesitan mucho espacio de pila, pero también pueden provocar un fallo de segmentación si la pila se amplía demasiado. El valor predeterminado es 0x1000.
+
+<!-- @end table -->
+
+<!-- @node MicroBlaze Options -->
+
+<!-- @subsection MicroBlaze Options -->
+
+## MicroBlaze — Opciones
+
+<!-- @cindex MicroBlaze Options -->
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex msoft-float -->
+
+### -msoft-float
+
+Utiliza emulación por software para coma flotante (valor predeterminado).
+
+<!-- @opindex mhard-float -->
+
+### -mhard-float
+
+Utiliza instrucciones hardware de coma flotante.
+
+<!-- @opindex mmemcpy -->
+
+<!-- @opindex mno-memcpy -->
+
+### -mmemcpy
+
+No optimiza movimientos de bloques; utiliza `memcpy`.
+
+<!-- @opindex mcpu= -->
+
+### -mcpu=cpu-type
+
+Utiliza características de la CPU indicada y planifica código para ella. Los valores admitidos tienen el formato `vX.YY.Z`, donde X es la versión mayor, YY la versión menor y Z el código de compatibilidad. Ejemplos: `v3.00.a`, `v4.00.b`, `v5.00.a`, `v5.00.b`, `v6.00.a`.
+
+<!-- @opindex mxl-soft-mul -->
+
+<!-- @opindex mno-xl-soft-mul -->
+
+### -mxl-soft-mul
+
+### -mno-xl-soft-mul
+
+Utiliza emulación de multiplicación por software. Habilitada por defecto.
+
+<!-- @opindex mxl-soft-div -->
+
+<!-- @opindex mno-xl-soft-div -->
+
+### -mxl-soft-div
+
+### -mno-xl-soft-div
+
+Utiliza emulación por software para divisiones. Habilitada por defecto.
+
+<!-- @opindex mxl-barrel-shift -->
+
+<!-- @opindex mno-xl-barrel-shift -->
+
+### -mxl-barrel-shift
+
+Utiliza el desplazador barrel hardware.
+
+<!-- @opindex mxl-pattern-compare -->
+
+<!-- @opindex mno-xl-pattern-compare -->
+
+### -mxl-pattern-compare
+
+Utiliza instrucciones de comparación de patrones.
+
+<!-- @opindex msmall-divides -->
+
+<!-- @opindex mno-small-divides -->
+
+### -msmall-divides
+
+Utiliza optimización por consulta de tablas para divisiones pequeñas de enteros con signo.
+
+<!-- @opindex mxl-gp-opt -->
+
+<!-- @opindex mno-xl-gp-opt -->
+
+### -mxl-gp-opt
+
+Utiliza secciones `.sdata`/`.sbss` relativas a GP.
+
+<!-- @opindex mxl-multiply-high -->
+
+<!-- @opindex mno-xl-multiply-high -->
+
+### -mxl-multiply-high
+
+Utiliza instrucciones de multiplicación de parte alta para la parte alta de multiplicaciones 32x32.
+
+<!-- @opindex mxl-float-convert -->
+
+<!-- @opindex mno-xl-float-convert -->
+
+### -mxl-float-convert
+
+Utiliza instrucciones hardware de conversión de coma flotante.
+
+<!-- @opindex mxl-float-sqrt -->
+
+<!-- @opindex mno-xl-float-sqrt -->
+
+### -mxl-float-sqrt
+
+Utiliza la instrucción hardware de raíz cuadrada de coma flotante.
+
+<!-- @opindex mbig-endian -->
+
+### -mbig-endian
+
+Genera código para un objetivo big-endian.
+
+<!-- @opindex mlittle-endian -->
+
+### -mlittle-endian
+
+Genera código para un objetivo little-endian.
+
+<!-- @opindex mxl-reorder -->
+
+### -mxl-reorder
+
+Utiliza instrucciones de reordenamiento (intercambio y carga/almacenamiento con orden de bytes invertido).
+
+<!-- @opindex mxl-mode-executable -->
+
+<!-- @opindex mno-xl-mode-executable -->
+
+<!-- @opindex mxl-mode-xmdstub -->
+
+<!-- @opindex mno-xl-mode-xmdstub -->
+
+<!-- @opindex mxl-mode-bootstrap -->
+
+<!-- @opindex mno-xl-mode-bootstrap -->
+
+<!-- @opindex mxl-mode-novectors -->
+
+<!-- @opindex mno-xl-mode-novectors -->
+
+### -mxl-mode-app-model
+
+Selecciona el modelo de aplicación app-model. Los modelos válidos son:
+
+<!-- @table @samp -->
+
+#### executable
+
+Ejecutable normal (valor predeterminado), utiliza código de arranque `crt0.o`.
+
 ---
 
 **Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los adjuntos 0095–0102 coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM queda completo en 0106; AVR en 0111; Blackfin, C6X, CRIS, C-SKY, Cygwin/MinGW, Darwin, DEC Alpha, eBPF, FR30, FRV, FT32, GNU/Linux y H8/300 quedan completos según esta secuencia; HPPA continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; queda abierta la tabla de opciones HPPA al final. Los ocho adjuntos 0103–0110 coinciden por SHA de blob con la rama de exportación. Se incorpora avr-mmcu.texi (copyright © 2012–2026 FSF, generado automáticamente) en el punto @include; los 17 grupos y nombres de dispositivos se conservan. Se conserva la discrepancia del original entre CVE-2021-365465 en el texto y 2021-35465 en la opción, así como -fstack-protector-guard=tls y -mno-apcs-leaf-frame, pendientes de cotejo. Los ejemplos se conservan con escapes Texinfo decodificados. Los ocho adjuntos 0111–0118 coinciden por SHA de blob con la rama de exportación, comprobados sobre los archivos recibidos. Se mantienen los nombres de opciones, variantes y valores, incluyendo las grafías -mno-divdu/-mdivdu en C-SKY y la descripción repetida de instrucciones de coprocesador para -mcache; se conserva la referencia bfin-elf en FRV. No se corrigen las posibles erratas sin cotejo. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
 
-**Punto de continuación:** bloque `0123-03-20-invoke.texi`, entrada -mcpu (M680x0).
+**Punto de continuación:** bloque `0125-03-20-invoke.texi`, entrada xmdstub (MicroBlaze).
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md)
