@@ -134,7 +134,9 @@
 | 0126 | invoke.texi, 28996–29287, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 | 0127 | invoke.texi, 29288–29540, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 | 0128 | invoke.texi, 29541–29799, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0129 | invoke.texi, 29800–30082, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0130 | invoke.texi, 30083–30335, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 
-**Próximo:** [0129-03-20-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0129-03-20-invoke.texi), líneas 29800–30082, entrada `-mcompact-branches=never` (MIPS). Adjuntos 0127–0134 cotejados por SHA de blob; publicados 0127–0128 en esta entrega. MIPS parcial.
+**Próximo:** [0131-03-20-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0131-03-20-invoke.texi), líneas 30336–30670, opciones NDS32. Adjuntos 0127–0134 cotejados por SHA de blob; publicados 0127–0130. MIPS, MMIX, MN10300, Moxie y MSP430 completos según la cola.
 
-No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La entrega 0127–0128 se basa en los fragmentos aportados por el usuario y cotejados con la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
+No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La entrega 0127–0130 se basa en los fragmentos aportados por el usuario y cotejados con la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.

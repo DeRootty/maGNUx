@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0095–0128; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [invoke.texi, líneas 21145–29799](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L29799), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`. GCC 16.1.0.
+**Estado:** traducción parcial, bloques 0095–0130; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [invoke.texi, líneas 21145–30335](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L30335), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`. GCC 16.1.0.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0095, invoke.texi 21145–21414 -->
@@ -9401,12 +9401,633 @@ Habilita o deshabilita el uso de instrucciones Branch Likely, independientemente
 <!-- @opindex mcompact-branches=always -->
 
 
+
+<!-- Bloque 0129, invoke.texi 29800–30082 -->
+
+### -mcompact-branches=never
+
+
+### -mcompact-branches=optimal
+
+
+### -mcompact-branches=always
+
+Estas opciones controlan qué forma de bifurcación se genera. El valor predeterminado es `-mcompact-branches=optimal`.
+
+`-mcompact-branches=never` garantiza que nunca se generen instrucciones de bifurcación compactas.
+
+`-mcompact-branches=always` garantiza que se genere una instrucción de bifurcación compacta si está disponible a partir de MIPS Release 6. Si no está disponible (o antes de R6), se utiliza en su lugar una forma de bifurcación con ranura de retardo.
+
+Si se utiliza para objetivos MIPS16/microMIPS, actualmente se ignora. El comportamiento para MIPS16/microMIPS puede cambiar en el futuro, puesto que disponen de algunas instrucciones de bifurcación compactas.
+
+`-mcompact-branches=optimal` hace que se utilice una bifurcación con ranura de retardo si está disponible en la ISA actual y se consigue rellenar dicha ranura. Si no se rellena, se elige una bifurcación compacta si está disponible.
+
+
+<!-- @opindex mfp-exceptions -->
+
+<!-- @opindex mno-fp-exceptions -->
+
+### -mfp-exceptions
+
+
+### -mno-fp-exceptions
+
+Especifica si están habilitadas las excepciones de coma flotante (FP). Esto afecta a cómo se planifican las instrucciones FP en algunos procesadores. De forma predeterminada están habilitadas.
+
+Por ejemplo, en el SB-1, si las excepciones FP están deshabilitadas y se emite código de 64 bits, pueden utilizarse ambas canalizaciones FP. De lo contrario, solo puede utilizarse una.
+
+
+<!-- @opindex mvr4130-align -->
+
+### -mvr4130-align
+
+
+### -mno-vr4130-align
+
+La canalización del VR4130 es superescalar de dos vías, pero solo puede emitir dos instrucciones juntas si la primera está alineada a 8 bytes. Cuando se habilita esta opción, GCC alinea los pares de instrucciones que considera que deben ejecutarse en paralelo.
+
+Esta opción solo tiene efecto al optimizar para el VR4130. Normalmente acelera el código, a costa de aumentar su tamaño. Está habilitada de forma predeterminada en el nivel de optimización `-O3`.
+
+
+<!-- @opindex msynci -->
+
+<!-- @opindex mno-synci -->
+
+### -msynci
+
+
+### -mno-synci
+
+Habilita (o deshabilita) la generación de instrucciones `synci` en las arquitecturas que las admiten. Las instrucciones `synci` (si están habilitadas) se generan al compilar `__builtin___clear_cache`.
+
+El valor predeterminado es `-mno-synci`, pero puede modificarse configurando GCC con `--with-synci`.
+
+Al compilar para sistemas monoprocesador, generalmente es seguro utilizar `synci`. Sin embargo, en muchos sistemas multinúcleo (SMP), no invalida las cachés de instrucciones de todos los núcleos y puede dar lugar a comportamiento indefinido.
+
+
+<!-- @opindex mrelax-pic-calls -->
+
+<!-- @opindex mno-relax-pic-calls -->
+
+### -mrelax-pic-calls
+
+
+### -mno-relax-pic-calls
+
+Intenta convertir llamadas PIC, normalmente despachadas mediante el registro `$25`, en llamadas directas. Esto solo es posible si el enlazador puede resolver el destino en tiempo de enlace y si este se encuentra dentro del alcance de una llamada directa.
+
+`-mrelax-pic-calls` es el valor predeterminado si GCC se configuró para utilizar un ensamblador y un enlazador que admiten la directiva de ensamblador `.reloc` y está activa `-mexplicit-relocs`. Con `-mno-explicit-relocs`, el ensamblador y el enlazador pueden efectuar esta optimización por sí solos, sin ayuda del compilador.
+
+
+<!-- @opindex mmcount-ra-address -->
+
+<!-- @opindex mno-mcount-ra-address -->
+
+### -mmcount-ra-address
+
+
+### -mno-mcount-ra-address
+
+Emite (o no) código que permite a `_mcount` modificar la dirección de retorno de la función llamante. Cuando está habilitada, esta opción amplía la interfaz habitual de `_mcount` con un nuevo parámetro *ra-address*, de tipo `intptr_t *`, que se pasa en el registro `$12`. `_mcount` puede entonces modificar la dirección de retorno realizando ambas operaciones:
+
+- Devolver la nueva dirección en el registro `$31`.
+- Almacenar la nueva dirección en `*ra-address`, si *ra-address* no es nulo.
+
+El valor predeterminado es `-mno-mcount-ra-address`.
+
+
+<!-- @opindex mframe-header-opt -->
+
+<!-- @opindex mno-frame-header-opt -->
+
+### -mframe-header-opt
+
+
+### -mno-frame-header-opt
+
+Habilita (o deshabilita) la optimización de cabecera de marco en la ABI o32. Al utilizar la ABI o32, las funciones llamantes reservan 16 bytes en la pila para que la función llamada escriba los argumentos de registro. Cuando se habilita, esta optimización suprime la reserva de la cabecera del marco si puede determinarse que no se utiliza.
+
+Esta optimización está desactivada de forma predeterminada en todos los niveles de optimización.
+
+
+<!-- @opindex mlxc1-sxc1 -->
+
+<!-- @opindex mno-lxc1-sxc1 -->
+
+### -mlxc1-sxc1
+
+
+### -mno-lxc1-sxc1
+
+Cuando sea aplicable, habilita (o deshabilita) la generación de instrucciones `lwxc1`, `swxc1`, `ldxc1` y `sdxc1`. Habilitada de forma predeterminada.
+
+
+<!-- @opindex mmadd4 -->
+
+<!-- @opindex mno-madd4 -->
+
+### -mmadd4
+
+
+### -mno-madd4
+
+Cuando sea aplicable, habilita (o deshabilita) la generación de instrucciones de cuatro operandos `madd.s`, `madd.d` y relacionadas. Habilitada de forma predeterminada.
+
+
+<!-- @node MMIX Options -->
+
+## Opciones de MMIX
+
+Estas opciones están definidas para MMIX:
+
+
+<!-- @cindex MMIX Options -->
+
+<!-- @opindex mlibfuncs -->
+
+<!-- @opindex mno-libfuncs -->
+
+### -mlibfuncs
+
+
+### -mno-libfuncs
+
+Especifica que se están compilando funciones intrínsecas de biblioteca, pasando todos los valores en registros, independientemente de su tamaño.
+
+
+<!-- @opindex mepsilon -->
+
+<!-- @opindex mno-epsilon -->
+
+### -mepsilon
+
+
+### -mno-epsilon
+
+Genera instrucciones de comparación en coma flotante que comparan con respecto al registro épsilon `rE`.
+
+
+<!-- @opindex mabi=mmixware -->
+
+<!-- @opindex mabi=gnu -->
+
+### -mabi=mmixware
+
+
+### -mabi=gnu
+
+Genera código que pasa parámetros de función y valores de retorno que (en la función llamada) se ven como registros `$0` y siguientes, a diferencia de la ABI GNU, que utiliza registros globales `$231` y siguientes.
+
+
+<!-- @opindex mzero-extend -->
+
+<!-- @opindex mno-zero-extend -->
+
+### -mzero-extend
+
+
+### -mno-zero-extend
+
+Al leer datos de memoria de tamaño inferior a 64 bits, utiliza (o no) de forma predeterminada instrucciones de carga con extensión por cero, en vez de extensión de signo.
+
+
+<!-- @opindex mknuthdiv -->
+
+<!-- @opindex mno-knuthdiv -->
+
+### -mknuthdiv
+
+
+### -mno-knuthdiv
+
+Hace que el resto de una división tenga el mismo signo que el divisor. Con el valor predeterminado, `-mno-knuthdiv`, el signo del resto sigue el signo del dividendo. Ambos métodos son aritméticamente válidos; el segundo se utiliza casi exclusivamente.
+
+
+<!-- @opindex mtoplevel-symbols -->
+
+<!-- @opindex mno-toplevel-symbols -->
+
+### -mtoplevel-symbols
+
+
+### -mno-toplevel-symbols
+
+Antepone (o no) `:` a todos los símbolos globales, de modo que el código ensamblador pueda utilizarse con la directiva de ensamblador `PREFIX`.
+
+
+<!-- @opindex melf -->
+
+### -melf
+
+Genera un ejecutable en formato ELF, en lugar del formato predeterminado `mmo` utilizado por el simulador `mmix`.
+
+
+<!-- @opindex mbranch-predict -->
+
+<!-- @opindex mno-branch-predict -->
+
+### -mbranch-predict
+
+
+### -mno-branch-predict
+
+Utiliza (o no) las instrucciones de bifurcación probable cuando la predicción estática de bifurcación indica una bifurcación probable.
+
+
+<!-- @opindex mbase-addresses -->
+
+<!-- @opindex mno-base-addresses -->
+
+### -mbase-addresses
+
+
+### -mno-base-addresses
+
+Genera (o no) código que utiliza *direcciones base*. Utilizar una dirección base genera automáticamente una solicitud (gestionada por el ensamblador y el enlazador) para establecer una constante en un registro global. El registro se utiliza para una o más solicitudes de direcciones base en el intervalo de 0 a 255 respecto del valor contenido en el registro. Esto generalmente produce código corto y rápido, pero el número de elementos de datos diferentes que pueden direccionarse es limitado. Por ello, un programa que utilice muchos datos estáticos puede requerir `-mno-base-addresses`.
+
+
+<!-- @opindex msingle-exit -->
+
+<!-- @opindex mno-single-exit -->
+
+### -msingle-exit
+
+
+### -mno-single-exit
+
+Fuerza (o no) que el código generado tenga un único punto de salida en cada función.
+
+
+<!-- @opindex mset-data-start -->
+
+### -mset-data-start=address
+
+Al enlazar, establece el comienzo de la sección de datos en *address*.
+
+
+<!-- @opindex mset-program-start -->
+
+<!-- @opindex mno-set-program-start -->
+
+### -mset-program-start=address
+
+
+### -mno-set-program-start
+
+Al enlazar, establece la dirección de inicio del programa en *address*. El valor predeterminado es 0x100, salvo que se utilice `-mno-set-program-start` para suprimir por completo esta opción.
+
+
+<!-- @node MN10300 Options -->
+
+## Opciones de MN10300
+
+Estas opciones `-m` están definidas para las arquitecturas Matsushita MN10300:
+
+
+<!-- @cindex MN10300 options -->
+
+<!-- @opindex mmult-bug -->
+
+<!-- @opindex mno-mult-bug -->
+
+### -mmult-bug
+
+
+### -mno-mult-bug
+
+Cuando está habilitada, genera código para evitar errores de las instrucciones de multiplicación de los procesadores MN10300. Es el valor predeterminado.
+
+
+<!-- @opindex mam33 -->
+
+<!-- @opindex mno-am33 -->
+
+### -mam33
+
+
+### -mno-am33
+
+Genera código utilizando características específicas del procesador AM33. El valor predeterminado es `-mno-am33`.
+
+
+<!-- @opindex mam33-2 -->
+
+<!-- @opindex mno-am33-2 -->
+
+### -mam33-2
+
+
+### -mno-am33-2
+
+Genera código utilizando características específicas del procesador AM33/2.0. El valor predeterminado es `-mno-am33-2`.
+
+
+<!-- @opindex mam34 -->
+
+<!-- @opindex mno-am34 -->
+
+### -mam34
+
+
+### -mno-am34
+
+Genera código utilizando características específicas del procesador AM34. El valor predeterminado es `-mno-am34`.
+
+
+<!-- @opindex mtune -->
+
+### -mtune=cpu-type
+
+Utiliza las características temporales del tipo de CPU indicado al planificar instrucciones. Esto no cambia el tipo de procesador objetivo. El tipo de CPU debe ser uno de `mn10300`, `am33`, `am33-2` o `am34`.
+
+
+<!-- @opindex mreturn-pointer-on-d0 -->
+
+<!-- @opindex mno-return-pointer-on-d0 -->
+
+### -mreturn-pointer-on-d0
+
+
+### -mno-return-pointer-on-d0
+
+Al generar una función que devuelve un puntero, devuelve el puntero tanto en `a0` como en `d0`. De lo contrario, el puntero solo se devuelve en `a0`, y los intentos de llamar a tales funciones sin un prototipo producen errores. Obsérvese que esta opción está activada de forma predeterminada; utilice `-mno-return-pointer-on-d0` para desactivarla.
+
+
+<!-- @opindex mno-crt0 -->
+
+### -mno-crt0
+
+No enlaza el archivo objeto de inicialización del entorno de ejecución de C.
+
+<!-- @opindex mrelax -->
+
+<!-- Bloque 0130, invoke.texi 30083–30335 -->
+
+### -mrelax
+
+Indica al enlazador que debe efectuar una pasada de optimización de relajación para acortar bifurcaciones, llamadas y direcciones absolutas de memoria. Esta opción solo tiene efecto cuando se utiliza en la línea de órdenes del paso de enlace final.
+
+Esta opción hace imposible la depuración simbólica.
+
+
+<!-- @opindex mliw -->
+
+<!-- @opindex mno-liw -->
+
+### -mliw
+
+
+### -mno-liw
+
+Permite al compilador generar instrucciones de *palabra de instrucción larga* (Long Instruction Word) si el objetivo es `AM33` o posterior. Esta opción está habilitada de forma predeterminada. `-mliw` define la macro del preprocesador `__LIW__`; `-mno-liw` define la macro del preprocesador `__NO_LIW__`.
+
+
+<!-- @opindex msetlb -->
+
+<!-- @opindex mno-setlb -->
+
+### -msetlb
+
+
+### -mno-setlb
+
+Permite al compilador generar las instrucciones *SETLB* y *Lcc* si el objetivo es `AM33` o posterior. Esta opción está habilitada de forma predeterminada. `-msetlb` define la macro del preprocesador `__SETLB__`; `-mno-setlb` define la macro del preprocesador `__NO_SETLB__`.
+
+
+<!-- @node Moxie Options -->
+
+## Opciones de Moxie
+
+
+
+<!-- @cindex Moxie Options -->
+
+<!-- @opindex meb -->
+
+### -meb
+
+Genera código big-endian. Es el valor predeterminado para las configuraciones `moxie-*-*`.
+
+
+<!-- @opindex mel -->
+
+### -mel
+
+Genera código little-endian.
+
+
+<!-- @opindex mmul.x -->
+
+<!-- @opindex mno-mul.x -->
+
+### -mmul.x
+
+
+### -mno-mul.x
+
+Genera instrucciones mul.x y umul.x. Esta opción está habilitada de forma predeterminada para las configuraciones `moxiebox-*-*`.
+
+
+<!-- @opindex mno-crt0 -->
+
+### -mno-crt0
+
+No enlaza el archivo objeto de inicialización del entorno de ejecución de C.
+
+
+<!-- @node MSP430 Options -->
+
+## Opciones de MSP430
+
+Estas opciones están definidas para MSP430:
+
+
+<!-- @cindex MSP430 Options -->
+
+<!-- @opindex masm-hex -->
+
+<!-- @opindex mno-asm-hex -->
+
+### -masm-hex
+
+Fuerza que la salida de ensamblador utilice siempre constantes hexadecimales. Normalmente dichas constantes son decimales con signo, pero esta opción está disponible para fines de la batería de pruebas o estéticos, o ambos.
+
+
+<!-- @opindex mmcu= -->
+
+### -mmcu=name
+
+Selecciona el MCU objetivo. Se utiliza para crear un símbolo del preprocesador de C basado en el nombre del MCU, convertido a mayúsculas y con `__` antepuesto y pospuesto. A su vez, el archivo de cabecera `msp430.h` utiliza este símbolo para seleccionar un archivo de cabecera suplementario específico del MCU.
+
+La opción también establece la ISA que se utilizará. Si se sabe que el nombre del MCU solo admite la ISA 430, se selecciona esta; de lo contrario, se selecciona la ISA 430X. También puede utilizarse el nombre de MCU genérico `msp430` para seleccionar la ISA 430. De forma análoga, el nombre de MCU genérico `msp430x` selecciona la ISA 430X.
+
+Además, se añade un script de enlazador específico del MCU a la línea de órdenes del enlazador. El nombre del script es el nombre del MCU con `.ld` añadido. Así, especificar `-mmcu=xxx` en la línea de órdenes de `gcc` define el símbolo del preprocesador de C `__XXX__` y hace que el enlazador busque un script llamado `xxx.ld`.
+
+La ISA y la multiplicación por hardware admitidas por los distintos MCU están codificadas en GCC. Sin embargo, puede utilizarse un archivo externo `devices.csv` para ampliar el soporte de dispositivos más allá de los que están codificados.
+
+GCC busca el archivo `devices.csv` utilizando los métodos siguientes en el orden de precedencia indicado, donde el primero prevalece sobre el segundo y este sobre el tercero.
+
+
+#### Ruta de inclusión especificada con -I y -L
+
+Se busca `devices.csv` en cada uno de los directorios especificados mediante rutas de inclusión y rutas de búsqueda de bibliotecas del enlazador.
+
+
+#### Ruta especificada por la variable de entorno MSP430_GCC_INCLUDE_DIR
+
+Defina el valor de la variable de entorno global `MSP430_GCC_INCLUDE_DIR` como la ruta completa al directorio que contiene `devices.csv`, y GCC buscará `devices.csv` en este directorio. Si encuentra `devices.csv`, también registra este directorio como ruta de inclusión y ruta de bibliotecas del enlazador. Por ello pueden utilizarse los archivos de cabecera y scripts de enlazador de este directorio sin especificar manualmente `-I` y `-L` en la línea de órdenes.
+
+
+#### El directorio msp430-elf{,bare}/include/devices
+
+Finalmente, GCC examina `msp430-elf{,bare}/include/devices` desde el directorio raíz de la cadena de herramientas. Este directorio no existe en una instalación predeterminada, pero si lo ha creado y ha copiado allí `devices.csv`, se leen los datos del MCU. Como antes, este directorio también se registra como ruta de inclusión y ruta de bibliotecas del enlazador.
+
+Si ninguno de los métodos anteriores encuentra `devices.csv`, se utilizan los datos del MCU codificados en GCC.
+
+
+<!-- @opindex mwarn-mcu -->
+
+<!-- @opindex mno-warn-mcu -->
+
+### -mwarn-mcu
+
+
+### -mno-warn-mcu
+
+Esta opción habilita o deshabilita las advertencias sobre conflictos entre el nombre del MCU especificado mediante `-mmcu` y la ISA establecida mediante `-mcpu` o el soporte de multiplicación por hardware establecido mediante `-mhwmult`, o ambos. También activa o desactiva las advertencias sobre nombres de MCU no reconocidos. Está activada de forma predeterminada.
+
+
+<!-- @opindex msim -->
+
+<!-- @opindex mno-sim -->
+
+### -msim
+
+Enlaza con las bibliotecas de ejecución y el script del enlazador del simulador. Sustituye cualquier script que seleccionaría la opción `-mmcu=`.
+
+
+<!-- @opindex mlarge -->
+
+### -mlarge
+
+Utiliza direccionamiento de modelo grande (punteros de 20 bits, `size_t` de 20 bits).
+
+
+<!-- @opindex msmall -->
+
+### -msmall
+
+Utiliza direccionamiento de modelo pequeño (punteros de 16 bits, `size_t` de 16 bits).
+
+
+<!-- @opindex mrelax -->
+
+<!-- @opindex mno-relax -->
+
+### -mrelax
+
+Esta opción se pasa al ensamblador y al enlazador y permite que el enlazador efectúe ciertas optimizaciones que no pueden realizarse hasta el enlace final.
+
+
+<!-- @opindex mhwmult -->
+
+### mhwmult=type
+
+Describe el tipo de multiplicación por hardware admitida por el objetivo. Los valores aceptados para *type* son `none` para ausencia de multiplicación por hardware, `16bit` para la multiplicación original de solo 16 bits admitida por los primeros MCU, `32bit` para la multiplicación de 16/32 bits admitida por los MCU posteriores y `f5series` para la multiplicación de 16/32 bits admitida por los MCU de la serie F5. También puede darse un valor de `auto`. Esto indica a GCC que deduzca el soporte de multiplicación por hardware a partir del nombre del MCU proporcionado mediante `-mmcu`. Si no se especifica `-mmcu` o no se reconoce el nombre del MCU, se supone que no hay soporte de multiplicación por hardware. `auto` es la configuración predeterminada.
+
+Las multiplicaciones por hardware normalmente se realizan llamando a una rutina de biblioteca. Esto ahorra espacio en el código generado. Sin embargo, al compilar con `-O3` o superior, el multiplicador por hardware se invoca en línea. Esto produce código más grande, pero más rápido.
+
+Las rutinas de multiplicación por hardware deshabilitan las interrupciones mientras se ejecutan y restauran el estado anterior de interrupciones al finalizar. Esto permite utilizarlas de forma segura tanto dentro de manejadores de interrupciones como en código normal.
+
+
+<!-- @opindex minrt -->
+
+### -minrt
+
+Habilita el uso de un entorno de ejecución mínimo sin soporte para inicializadores estáticos ni constructores. Está destinado a dispositivos con restricciones de memoria. El compilador incluye símbolos especiales en algunos objetos que indican al enlazador y al entorno de ejecución qué fragmentos de código son necesarios.
+
+
+<!-- @opindex mtiny-printf -->
+
+<!-- @opindex mno-tiny-printf -->
+
+### -mtiny-printf
+
+Habilita funciones de biblioteca `printf` y `puts` de tamaño de código reducido. Las implementaciones `tiny` de estas funciones no son reentrantes, por lo que deben utilizarse con cautela en aplicaciones multihilo.
+
+Se ha eliminado el soporte de flujos y la cadena que se imprimirá siempre se envía a stdout mediante la llamada al sistema `write`. La cadena no se almacena en un búfer antes de enviarla a write.
+
+Esta opción requiere Newlib Nano IO, por lo que GCC debe configurarse con `--enable-newlib-nano-formatted-io`.
+
+
+<!-- @opindex mmax-inline-shift= -->
+
+### -mmax-inline-shift=n
+
+Esta opción toma un entero *n* entre 0 y 64 inclusive y establece el número máximo de instrucciones de desplazamiento en línea que deben emitirse para efectuar una operación de desplazamiento en una cantidad constante. Cuando es necesario superar este valor, se utiliza en su lugar una función auxiliar mspabi. El valor predeterminado es 4.
+
+Esto solo afecta a los casos en que un desplazamiento de varias posiciones no puede completarse con una sola instrucción (por ejemplo, todos los desplazamientos >1 en la ISA 430).
+
+Los desplazamientos de un valor de 32 bits son al menos dos veces más costosos, por lo que el valor pasado a esta opción se divide entre 2 y se utiliza el valor resultante.
+
+
+<!-- @opindex mcode-region -->
+
+<!-- @opindex mdata-region -->
+
+### -mcode-region=where
+
+
+### -mdata-region=where
+
+Estas opciones indican al compilador dónde colocar funciones y datos que no tengan uno de los atributos `lower`, `upper`, `either` o `section`. Los valores posibles para *where* son `lower`, `upper`, `either` o `any`. Los tres primeros se comportan como el atributo correspondiente. El cuarto valor posible, `any`, es el predeterminado. Deja la colocación por completo en manos del script del enlazador y de cómo este asigna las secciones estándar (`.text`, `.data`, etc.) a las regiones de memoria.
+
+
+<!-- @opindex muse-lower-region-prefix -->
+
+<!-- @opindex mno-use-lower-region-prefix -->
+
+### -muse-lower-region-prefix
+
+Añade el prefijo `.lower` a los nombres de sección al compilar con `-mcode-region=lower` o `-mdata-region=lower`. Deshabilitada de forma predeterminada.
+
+
+<!-- @opindex msilicon-errata -->
+
+### -msilicon-errata=name[,name…]
+
+Esta opción pasa una solicitud al ensamblador para habilitar las correcciones de las erratas del silicio indicadas. Consulte la documentación del ensamblador para más detalles.
+
+
+<!-- @opindex msilicon-errata-warn -->
+
+### -msilicon-errata-warn=name[,name…]
+
+Esta opción pasa una solicitud al ensamblador para habilitar mensajes de advertencia cuando pueda ser necesario aplicar una errata de silicio indicada. Consulte la documentación del ensamblador para más detalles.
+
+
+<!-- @opindex mwarn-devices-csv -->
+
+<!-- @opindex mno-warn-devices-csv -->
+
+### -mwarn-devices-csv
+
+
+### -mno-warn-devices-csv
+
+Advierte si no se encuentra `devices.csv` o hay problemas al analizarlo (valor predeterminado: activado).
+
+
+
+
 ---
 
 **Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los adjuntos 0095–0102 coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM queda completo en 0106; AVR en 0111; Blackfin, C6X, CRIS, C-SKY, Cygwin/MinGW, Darwin, DEC Alpha, eBPF, FR30, FRV, FT32, GNU/Linux y H8/300 quedan completos según esta secuencia; HPPA, IA-64, LM32, LoongArch, LynxOS, M32C, M32R/D, M680x0, MCore y MicroBlaze quedan completos según la secuencia; MIPS continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; queda abierta la tabla de opciones MIPS al final. Los ocho adjuntos 0103–0110 coinciden por SHA de blob con la rama de exportación. Se incorpora avr-mmcu.texi (copyright © 2012–2026 FSF, generado automáticamente) en el punto @include; los 17 grupos y nombres de dispositivos se conservan. Se conserva la discrepancia del original entre CVE-2021-365465 en el texto y 2021-35465 en la opción, así como -fstack-protector-guard=tls y -mno-apcs-leaf-frame, pendientes de cotejo. Los ejemplos se conservan con escapes Texinfo decodificados. Los ocho adjuntos 0111–0118 coinciden por SHA de blob con la rama de exportación, comprobados sobre los archivos recibidos. Se mantienen los nombres de opciones, variantes y valores, incluyendo las grafías -mno-divdu/-mdivdu en C-SKY y la descripción repetida de instrucciones de coprocesador para -mcache; se conserva la referencia bfin-elf en FRV. No se corrigen las posibles erratas sin cotejo. Los ocho adjuntos 0119–0126 coinciden por SHA de blob con la rama de exportación, comprobados con git hash-object. Se conservan las 23 filas ColdFire, los ejemplos de reubicación y las posibles erratas originales (incluidas las grafías 68832, mno-id-shared-libary, libsim.a) y la descripción de -m68020-60). El índice mpcrel del original no tiene @item; se proporciona un encabezado editorial para facilitar la navegación. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
 
 **Entrega 0127–0128:** ambos adjuntos coinciden por SHA de blob con la rama de exportación. Se conserva la grafía `-mcode-data-in-code` del párrafo SDE tal como figura en el original; no se corrige sin cotejo. MIPS permanece parcial. No se han ejecutado ensayos ni realizado revisión humana o cotejo HTML íntegro.
 
-**Punto de continuación:** bloque `0129-03-20-invoke.texi`, líneas 29800–30082, entrada `-mcompact-branches=never` (MIPS).
+**Entrega 0129–0130:** MIPS, MMIX, MN10300, Moxie y MSP430 completos según la secuencia. Se conserva `mhwmult=type` sin guion inicial tal como figura en el @item original; no se corrige sin cotejo. Los adjuntos coinciden por SHA de blob con la rama de exportación. No se han ejecutado ensayos ni realizado revisión humana o cotejo HTML íntegro.
+
+**Punto de continuación:** bloque `0131-03-20-invoke.texi`, líneas 30336–30670, opciones NDS32.
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md)
