@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0095–0148; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [invoke.texi, líneas 21145–33395](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L33395), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`; [riscv-ext.texi, líneas 1–753](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-ext.texi#L1-L753), blob `36b4dff31ff4d58e45aa3a1a9730d3fd5a75ba7e`; [riscv-mcpu.texi, líneas 1–97](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mcpu.texi#L1-L97), blob `f7b03a8f40fb14652322fd4d2df5e6b38f74bd75`; [riscv-mtune.texi, líneas 1–67](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mtune.texi#L1-L67), blob `6865bd6fbf708f36e4cfe41c20876fbca2991922`. GCC 16.1.0.
+**Estado:** traducción parcial, bloques 0095–0150; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [invoke.texi, líneas 21145–33959](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L33959), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`; [riscv-ext.texi, líneas 1–753](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-ext.texi#L1-L753), blob `36b4dff31ff4d58e45aa3a1a9730d3fd5a75ba7e`; [riscv-mcpu.texi, líneas 1–97](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mcpu.texi#L1-L97), blob `f7b03a8f40fb14652322fd4d2df5e6b38f74bd75`; [riscv-mtune.texi, líneas 1–67](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mtune.texi#L1-L67), blob `6865bd6fbf708f36e4cfe41c20876fbca2991922`. GCC 16.1.0.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0095, invoke.texi 21145–21414 -->
@@ -13199,6 +13199,493 @@ Supone que los símbolos externos con alineación natural de 1 están potencialm
 
 
 
+
+<!-- Bloque 0149, invoke.texi 33396–33705 -->
+
+<!-- @node SH Options -->
+
+## Opciones de SH
+
+Estas opciones `-m` están definidas para las implementaciones SH:
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex m1 -->
+
+### -m1
+Genera código para SH1.
+
+<!-- @opindex m2 -->
+
+### -m2
+Genera código para SH2.
+
+<!-- @opindex m2e -->
+
+### -m2e
+Genera código para SH2e.
+
+<!-- @opindex m2a-nofpu -->
+
+### -m2a-nofpu
+Genera código para SH2a sin FPU, o para SH2a-FPU de modo que no se utilice la unidad de coma flotante.
+
+<!-- @opindex m2a-single-only -->
+
+### -m2a-single-only
+Genera código para SH2a-FPU de modo que no se utilicen operaciones de coma flotante de precisión doble.
+
+<!-- @opindex m2a-single -->
+
+### -m2a-single
+Genera código para SH2a-FPU suponiendo que la unidad de coma flotante está en modo de precisión simple por defecto.
+
+<!-- @opindex m2a -->
+
+### -m2a
+Genera código para SH2a-FPU suponiendo que la unidad de coma flotante está en modo de precisión doble por defecto.
+
+<!-- @opindex m3 -->
+
+### -m3
+Genera código para SH3.
+
+<!-- @opindex m3e -->
+
+### -m3e
+Genera código para SH3e.
+
+<!-- @opindex m4-nofpu -->
+
+### -m4-nofpu
+Genera código para SH4 sin unidad de coma flotante.
+
+<!-- @opindex m4-single-only -->
+
+### -m4-single-only
+Genera código para SH4 con una unidad de coma flotante que solo admite aritmética de precisión simple.
+
+<!-- @opindex m4-single -->
+
+### -m4-single
+Genera código para SH4 suponiendo que la unidad de coma flotante está en modo de precisión simple por defecto.
+
+<!-- @opindex m4 -->
+
+### -m4
+Genera código para SH4.
+
+<!-- @opindex m4-100 -->
+
+### -m4-100
+Genera código para SH4-100.
+
+<!-- @opindex m4-100-nofpu -->
+
+### -m4-100-nofpu
+Genera código para SH4-100 de modo que no se utilice la unidad de coma flotante.
+
+<!-- @opindex m4-100-single -->
+
+### -m4-100-single
+Genera código para SH4-100 suponiendo que la unidad de coma flotante está en modo de precisión simple por defecto.
+
+<!-- @opindex m4-100-single-only -->
+
+### -m4-100-single-only
+Genera código para SH4-100 de modo que no se utilicen operaciones de coma flotante de precisión doble.
+
+<!-- @opindex m4-200 -->
+
+### -m4-200
+Genera código para SH4-200.
+
+<!-- @opindex m4-200-nofpu -->
+
+### -m4-200-nofpu
+Genera código para SH4-200 de modo que no se utilice la unidad de coma flotante.
+
+<!-- @opindex m4-200-single -->
+
+### -m4-200-single
+Genera código para SH4-200 suponiendo que la unidad de coma flotante está en modo de precisión simple por defecto.
+
+<!-- @opindex m4-200-single-only -->
+
+### -m4-200-single-only
+Genera código para SH4-200 de modo que no se utilicen operaciones de coma flotante de precisión doble.
+
+<!-- @opindex m4-300 -->
+
+### -m4-300
+Genera código para SH4-300.
+
+<!-- @opindex m4-300-nofpu -->
+
+### -m4-300-nofpu
+Genera código para SH4-300 de modo que no se utilice la unidad de coma flotante.
+
+<!-- @opindex m4-300-single -->
+
+### -m4-300-single
+Genera código para SH4-300 de modo que no se utilicen operaciones de coma flotante de precisión doble.
+
+<!-- @opindex m4-300-single-only -->
+
+### -m4-300-single-only
+Genera código para SH4-300 de modo que no se utilicen operaciones de coma flotante de precisión doble.
+
+<!-- @opindex m4-340 -->
+
+### -m4-340
+Genera código para SH4-340 (sin MMU, sin FPU).
+
+<!-- @opindex m4-400 -->
+
+### -m4-400
+Genera código para SH4-400 (sin MMU, sin FPU).
+
+<!-- @opindex m4-500 -->
+
+### -m4-500
+Genera código para SH4-500 (sin FPU). Pasa `-isa=sh4-nofpu` al ensamblador.
+
+<!-- @opindex m4a-nofpu -->
+
+### -m4a-nofpu
+Genera código para SH4al-dsp, o para SH4a de modo que no se utilice la unidad de coma flotante.
+
+<!-- @opindex m4a-single-only -->
+
+### -m4a-single-only
+Genera código para SH4a de modo que no se utilicen operaciones de coma flotante de precisión doble.
+
+<!-- @opindex m4a-single -->
+
+### -m4a-single
+Genera código para SH4a suponiendo que la unidad de coma flotante está en modo de precisión simple por defecto.
+
+<!-- @opindex m4a -->
+
+### -m4a
+Genera código para SH4a.
+
+<!-- @opindex m4al -->
+
+### -m4al
+Igual que `-m4a-nofpu`, excepto que pasa implícitamente `-dsp` al ensamblador. En este momento GCC no genera ninguna instrucción DSP.
+
+<!-- @opindex mb -->
+
+### -mb
+Compila código para el procesador en modo big-endian.
+
+<!-- @opindex ml -->
+
+### -ml
+Compila código para el procesador en modo little-endian.
+
+<!-- @opindex mdalign -->
+
+### -mdalign
+Alinea los double a límites de 64 bits. Obsérvese que esto cambia las convenciones de llamada, por lo que algunas funciones de la biblioteca estándar de C no funcionan a menos que primero la recompile con `-mdalign`.
+
+<!-- @opindex mrelax -->
+
+### -mrelax
+Acorta algunas referencias a direcciones en tiempo de enlace, cuando es posible; utiliza la opción del enlazador `-relax`.
+
+<!-- @opindex mbigtable -->
+
+### -mbigtable
+Utiliza desplazamientos de 32 bits en las tablas `switch`. Por defecto utiliza desplazamientos de 16 bits.
+
+<!-- @opindex mbitops -->
+
+### -mbitops
+Habilita el uso de instrucciones de manipulación de bits en SH2A.
+
+<!-- @opindex mfmovd -->
+
+### -mfmovd
+Habilita el uso de la instrucción `fmovd`. Consulte `-mdalign` para las restricciones de alineación.
+
+<!-- @opindex mrenesas -->
+
+<!-- @opindex mno-renesas -->
+
+### -mrenesas
+### -mno-renesas
+Se ajusta a las convenciones de llamada definidas por Renesas. El valor predeterminado para todos los objetivos de la cadena de herramientas SH es `-mno-renesas`, que utiliza las convenciones de llamada definidas para GCC antes de que estuvieran disponibles las de Renesas.
+
+<!-- @opindex mnomacsave -->
+
+### -mnomacsave
+Marca el registro `MAC` como susceptible de modificación por las llamadas, incluso si se proporciona `-mrenesas`.
+
+<!-- @opindex mieee -->
+
+<!-- @opindex mno-ieee -->
+
+### -mieee
+### -mno-ieee
+Controla la conformidad con IEEE de las comparaciones de coma flotante, que afecta al tratamiento de los casos en que el resultado de una comparación es no ordenado. Por defecto, `-mieee` está habilitada implícitamente. Si se habilita `-ffinite-math-only`, se establece implícitamente `-mno-ieee`, lo que produce comparaciones de coma flotante de mayor o igual y menor o igual más rápidas. Las configuraciones implícitas pueden sustituirse especificando `-mieee` o `-mno-ieee`.
+
+<!-- @opindex minline-ic_invalidate -->
+
+<!-- @opindex mno-inline-ic_invalidate -->
+
+### -minline-ic_invalidate
+### -mno-inline-ic_invalidate
+Expande en línea código para invalidar entradas de la caché de instrucciones después de preparar los trampolines de funciones anidadas.
+
+Esta opción no tiene efecto si está activa `-musermode` y la opción de generación de código seleccionada (por ejemplo, `-m4`) no permite utilizar la instrucción `icbi`.
+
+Si la opción de generación de código seleccionada no permite utilizar la instrucción `icbi` y `-musermode` no está activa, el código expandido en línea manipula directamente la matriz de direcciones de la caché de instrucciones con una escritura asociativa. Esto no solo requiere modo privilegiado en tiempo de ejecución, sino que también falla si la línea de caché se había mapeado mediante la TLB y ha dejado de estar mapeada.
+
+<!-- @opindex misize -->
+
+### -misize
+Vuelca el tamaño y la ubicación de las instrucciones en el código ensamblador.
+
+<!-- @opindex matomic-model=@var{model} -->
+
+### -matomic-model=model
+Establece el modelo de operaciones atómicas y los parámetros adicionales como una lista separada por comas. Para detalles sobre las funciones incorporadas atómicas, véase «Funciones incorporadas __atomic». Se admiten los siguientes modelos y parámetros:
+
+#### none
+Deshabilita las secuencias atómicas generadas por el compilador y emite llamadas a biblioteca para las operaciones atómicas. Es el valor predeterminado si el objetivo no es `sh*-*-linux*`.
+
+#### soft-gusa
+Genera secuencias atómicas por software gUSA compatibles con GNU/Linux para las funciones incorporadas atómicas. Las secuencias atómicas generadas requieren soporte adicional del código de manejo de interrupciones/excepciones del sistema y solo son adecuadas para sistemas SH3* y SH4* de un solo núcleo. Esta opción está habilitada por defecto cuando el objetivo es `sh*-*-linux*` y SH3* o SH4*. Cuando el objetivo es SH4A, esta opción también utiliza parcialmente las instrucciones atómicas por hardware `movli.l` y `movco.l` para crear código más eficiente, salvo que se especifique `strict`.
+
+#### soft-tcb
+Genera secuencias atómicas por software que utilizan una variable en el bloque de control de hilo. Es una variante de las secuencias gUSA que también puede utilizarse en objetivos SH1* y SH2*. Las secuencias atómicas generadas requieren soporte adicional del código de manejo de interrupciones/excepciones del sistema y solo son adecuadas para sistemas de un solo núcleo. Al utilizar este modelo, también debe especificarse el parámetro `gbr-offset=`.
+
+#### soft-imask
+Genera secuencias atómicas por software que deshabilitan temporalmente las interrupciones estableciendo `SR.IMASK = 1111`. Este modelo solo funciona cuando el programa se ejecuta en modo privilegiado y solo es adecuado para sistemas de un solo núcleo. No requiere soporte adicional del código de manejo de interrupciones/excepciones del sistema. Este modelo está habilitado por defecto cuando el objetivo es `sh*-*-linux*` y SH1* o SH2*.
+
+#### hard-llcs
+Genera secuencias atómicas por hardware utilizando únicamente las instrucciones `movli.l` y `movco.l`. Solo está disponible en SH4A y es adecuado para sistemas multinúcleo.
+
+Dado que las instrucciones por hardware solo admiten variables atómicas de 32 bits, el acceso a variables de 8 o 16 bits se emula con accesos de 32 bits. El código compilado con esta opción también es compatible con otros sistemas de manejo de interrupciones/excepciones de modelos atómicos por software si se ejecuta en un sistema SH4A. Este modelo no requiere soporte adicional del código de manejo de interrupciones/excepciones del sistema.
+
+#### gbr-offset=
+Este parámetro especifica el desplazamiento en bytes de la variable en la estructura del bloque de control de hilo que deben utilizar las secuencias atómicas generadas cuando se haya seleccionado el modelo `soft-tcb`. Para otros modelos se ignora este parámetro. El valor especificado debe ser un múltiplo entero de cuatro y estar en el intervalo 0–1020.
+
+#### strict
+Este parámetro impide el uso mixto de múltiples modelos atómicos, incluso si son compatibles, y hace que el compilador genere únicamente secuencias atómicas del modelo especificado.
+
+<!-- @opindex mtas -->
+
+### -mtas
+Genera el código de operación `tas.b` para `__atomic_test_and_set`. Obsérvese que, dependiendo de la configuración concreta de hardware y software, esto puede degradar el rendimiento general debido a los vaciados de línea de caché del operando que implica la instrucción `tas.b`. En procesadores SH4A multinúcleo, la instrucción `tas.b` debe utilizarse con precaución, pues puede provocar corrupción de datos para determinadas configuraciones de caché.
+
+<!-- @opindex mprefergot -->
+
+<!-- Bloque 0150, invoke.texi 33706–33959 -->
+
+### -mprefergot
+Al generar código independiente de la posición, emite llamadas a funciones utilizando la tabla global de desplazamientos (GOT) en lugar de la tabla de enlace de procedimientos (PLT).
+
+<!-- @opindex musermode -->
+
+<!-- @opindex mno-usermode -->
+
+### -musermode
+### -mno-usermode
+No permite (permite) que el compilador genere código de modo privilegiado. Especificar `-musermode` también implica `-mno-inline-ic_invalidate` si el código expandido en línea no funcionaría en modo usuario. `-musermode` es el valor predeterminado cuando el objetivo es `sh*-*-linux*`. Si el objetivo es SH1* o SH2*, `-musermode` no tiene efecto, ya que no existe modo usuario.
+
+<!-- @opindex multcost=@var{number} -->
+
+### -multcost=number
+Establece el coste que se debe suponer para una instrucción de multiplicación.
+
+<!-- @opindex mdiv=@var{strategy} -->
+
+### -mdiv=strategy
+Establece la estrategia de división que se utilizará para las operaciones de división entera. *strategy* puede ser una de las siguientes:
+
+#### call-div1
+Llama a una función de biblioteca que utiliza la instrucción de división de un solo paso `div1` para realizar la operación. La división por cero calcula un resultado no especificado y no provoca una trampa. Es el valor predeterminado excepto para SH4, SH2A y SHcompact.
+
+#### call-fp
+Llama a una función de biblioteca que realiza la operación en coma flotante de precisión doble. La división por cero provoca una excepción de coma flotante. Es el valor predeterminado para SHcompact con FPU. Especificar esto para objetivos que no disponen de una FPU de precisión doble selecciona por defecto `call-div1`.
+
+#### call-table
+Llama a una función de biblioteca que utiliza una tabla de consulta para divisores pequeños y la instrucción `div1` con distinción de casos para divisores mayores. La división por cero calcula un resultado no especificado y no provoca una trampa. Es el valor predeterminado para SH4. Especificar esto para objetivos que no disponen de instrucciones de desplazamiento dinámico selecciona por defecto `call-div1`.
+
+Cuando no se ha especificado una estrategia de división, se selecciona la estrategia predeterminada en función del objetivo actual. Para SH2A, la estrategia predeterminada consiste en utilizar las instrucciones `divs` y `divu` en lugar de llamadas a funciones de biblioteca.
+
+<!-- @opindex maccumulate-outgoing-args -->
+
+<!-- @opindex mno-accumulate-outgoing-args -->
+
+### -maccumulate-outgoing-args
+### -mno-accumulate-outgoing-args
+Reserva espacio una sola vez para los argumentos salientes en el prólogo de la función en lugar de hacerlo alrededor de cada llamada. Esto suele ser beneficioso para el rendimiento y el tamaño, y también es necesario para el desenrollado a fin de evitar cambiar el marco de pila alrededor de código condicional. `-maccumulate-outgoing-args` está habilitada por defecto.
+
+<!-- @opindex mdivsi3_libfunc=@var{name} -->
+
+### -mdivsi3_libfunc=name
+Establece en *name* el nombre de la función de biblioteca utilizada para la división con signo de 32 bits. Esto solo afecta al nombre utilizado en las estrategias de división `call`, y el compilador sigue esperando los mismos conjuntos de registros de entrada, salida y susceptibles de modificación que si esta opción no estuviera presente.
+
+<!-- @opindex mfixed-range -->
+
+### -mfixed-range=register-range
+Genera código tratando el intervalo de registros indicado como registros fijos. Un registro fijo es aquel que el asignador de registros no puede utilizar. Esto es útil al compilar código del kernel. Un intervalo de registros se especifica como dos registros separados por un guion. Pueden especificarse múltiples intervalos de registros separados por comas.
+
+<!-- @opindex mbranch-cost=@var{num} -->
+
+### -mbranch-cost=num
+Supone que *num* es el coste de una instrucción de bifurcación. Los números mayores hacen que el compilador intente generar más código sin bifurcaciones si es posible. Si no se especifica, el valor se selecciona en función del tipo de procesador para el que se compila.
+
+<!-- @opindex mzdcbranch -->
+
+<!-- @opindex mno-zdcbranch -->
+
+### -mzdcbranch
+### -mno-zdcbranch
+Supone (no supone) que las instrucciones de bifurcación condicional con desplazamiento cero `bt` y `bf` son rápidas. Si se especifica `-mzdcbranch`, el compilador prefiere las secuencias de código de bifurcación con desplazamiento cero. Está habilitada por defecto al generar código para SH4 y SH4A. Puede deshabilitarse explícitamente especificando `-mno-zdcbranch`.
+
+<!-- @opindex mcbranch-force-delay-slot -->
+
+### -mcbranch-force-delay-slot
+Fuerza el uso de ranuras de retardo para bifurcaciones condicionales, rellenando la ranura de retardo con un `nop` si no se encuentra una instrucción adecuada. Por defecto esta opción está deshabilitada. Puede habilitarse para sortear errores de hardware como los encontrados en el SH7055 original.
+
+<!-- @opindex mfsca -->
+
+<!-- @opindex mno-fsca -->
+
+### -mfsca
+### -mno-fsca
+Permite o impide que el compilador emita la instrucción `fsca` para aproximaciones de seno y coseno. `-mfsca` debe utilizarse en combinación con `-funsafe-math-optimizations`. Está habilitada por defecto al generar código para SH4A. Utilizar `-mno-fsca` deshabilita las aproximaciones de seno y coseno incluso si está activa `-funsafe-math-optimizations`.
+
+<!-- @opindex mfsrra -->
+
+<!-- @opindex mno-fsrra -->
+
+### -mfsrra
+### -mno-fsrra
+Permite o impide que el compilador emita la instrucción `fsrra` para aproximaciones de raíz cuadrada recíproca. `-mfsrra` debe utilizarse en combinación con `-funsafe-math-optimizations` y `-ffinite-math-only`. Está habilitada por defecto al generar código para SH4A. Utilizar `-mno-fsrra` deshabilita las aproximaciones de raíz cuadrada recíproca incluso si están activas `-funsafe-math-optimizations` y `-ffinite-math-only`.
+
+<!-- @opindex mpretend-cmove -->
+
+<!-- @opindex mno-pretend-cmove -->
+
+### -mpretend-cmove
+### -mno-pretend-cmove
+Prefiere o no prefiere bifurcaciones condicionales con desplazamiento cero para patrones de instrucciones de movimiento condicional. Esto puede producir código más rápido en el procesador SH4.
+
+<!-- @opindex mfdpic -->
+
+<!-- @opindex mnofdpic -->
+
+### -mfdpic
+### -mno-fdpic
+Genera código utilizando la ABI FDPIC.
+
+<!-- @opindex mlra -->
+
+<!-- @opindex mno-lra -->
+
+### -mlra
+### -mno-lra
+Utiliza el nuevo asignador de registros LRA. Por defecto se utiliza el antiguo asignador «reload».
+
+<!-- @end table -->
+
+<!-- @node Solaris 2 Options -->
+
+## Opciones de Solaris 2
+
+Estas opciones están admitidas en Solaris 2:
+
+<!-- @table @gcctabopt -->
+
+<!-- @cindex Solaris 2 options -->
+
+<!-- @opindex mclear-hwcap -->
+
+<!-- @opindex mno-clear-hwcap -->
+
+### -mclear-hwcap
+### -mno-clear-hwcap
+`-mclear-hwcap` indica al compilador que elimine las capacidades de hardware generadas por el ensamblador de Solaris. Esto solo es necesario cuando los archivos objeto utilizan extensiones de ISA no admitidas por la máquina actual, pero comprueban en tiempo de ejecución si deben utilizarlas o no.
+
+<!-- @opindex mimpure-text -->
+
+<!-- @opindex mno-impure-text -->
+
+### -mimpure-text
+### -mno-impure-text
+`-mimpure-text`, utilizada además de `-shared`, indica al compilador que no pase `-z text` al enlazador al enlazar un objeto compartido. Con esta opción puede enlazar código dependiente de la posición en un objeto compartido.
+
+`-mimpure-text` suprime el mensaje de error del enlazador «relocations remain against allocatable but non-writable sections» (quedan reubicaciones contra secciones asignables pero no escribibles). Sin embargo, las reubicaciones necesarias provocan copia en escritura, y el objeto compartido no se comparte realmente entre procesos. En lugar de utilizar `-mimpure-text`, debe compilar todo el código fuente con `-fpic` o `-fPIC`.
+
+<!-- @opindex gsctf -->
+
+### -gsctf
+Genera CTF de Solaris. Debe utilizarse tanto para la compilación como para el enlace. Véase `ctf(7)` para más información. Solo se admite desde Solaris 11.4 SRU 84, donde se añadió el soporte necesario de la cadena de herramientas.
+
+<!-- @end table -->
+
+<!-- @node SPARC Options -->
+
+## Opciones de SPARC
+
+Estas opciones `-m` están admitidas en SPARC:
+
+<!-- @table @gcctabopt -->
+
+<!-- @cindex SPARC options -->
+
+<!-- @opindex mno-app-regs -->
+
+<!-- @opindex mapp-regs -->
+
+### -mno-app-regs
+### -mapp-regs
+Especifique `-mapp-regs` para generar salida utilizando los registros globales 2 a 4, que la ABI SPARC SVR4 reserva para aplicaciones. Al igual que el registro global 1, cada registro global del 2 al 4 se trata entonces como un registro asignable cuyo contenido puede ser modificado por las llamadas a funciones. Es el valor predeterminado.
+
+Para ajustarse plenamente a la ABI SVR4 a costa de cierta pérdida de rendimiento, especifique `-mno-app-regs`. Debe compilar las bibliotecas y el software del sistema con esta opción.
+
+<!-- @opindex mflat -->
+
+<!-- @opindex mno-flat -->
+
+### -mflat
+### -mno-flat
+Con `-mflat`, el compilador no genera instrucciones de guardado/restauración y utiliza un modelo de ventana de registros «plana» o única. Este modelo es compatible con el modelo regular de ventanas de registros. Los registros locales y los registros de entrada (0–5) siguen tratándose como registros preservados por las llamadas y se guardan en la pila según sea necesario.
+
+Con `-mno-flat` (el valor predeterminado), el compilador genera instrucciones de guardado/restauración (excepto para funciones hoja). Es el modo normal de funcionamiento.
+
+<!-- @opindex mfpu -->
+
+<!-- @opindex mhard-float -->
+
+### -mfpu
+### -mhard-float
+Genera salida que contiene instrucciones de coma flotante. Es el valor predeterminado.
+
+<!-- @opindex mno-fpu -->
+
+<!-- @opindex msoft-float -->
+
+### -mno-fpu
+### -msoft-float
+Genera salida que contiene llamadas a biblioteca para coma flotante. **Advertencia:** las bibliotecas necesarias no están disponibles para todos los objetivos SPARC. Normalmente se utilizan las facilidades del compilador de C habitual de la máquina, pero esto no puede hacerse directamente en compilación cruzada. Debe tomar sus propias medidas para proporcionar funciones de biblioteca adecuadas para compilación cruzada. Los objetivos empotrados `sparc-*-aout` y `sparclite-*-*` sí proporcionan soporte de coma flotante por software.
+
+`-msoft-float` cambia la convención de llamada en el archivo de salida; por tanto, solo es útil si compila *todo* un programa con esta opción. En particular, necesita compilar `libgcc.a`, la biblioteca que se distribuye con GCC, con `-msoft-float` para que esto funcione.
+
+<!-- @opindex mhard-quad-float -->
+
+### -mhard-quad-float
+Genera salida que contiene instrucciones de coma flotante de palabra cuádruple (long double).
+
+<!-- @opindex msoft-quad-float -->
+
+
 ---
 
 **Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los adjuntos 0095–0102 coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM queda completo en 0106; AVR en 0111; Blackfin, C6X, CRIS, C-SKY, Cygwin/MinGW, Darwin, DEC Alpha, eBPF, FR30, FRV, FT32, GNU/Linux y H8/300 quedan completos según esta secuencia; HPPA, IA-64, LM32, LoongArch, LynxOS, M32C, M32R/D, M680x0, MCore y MicroBlaze quedan completos según la secuencia; MIPS continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; queda abierta la tabla de opciones MIPS al final. Los ocho adjuntos 0103–0110 coinciden por SHA de blob con la rama de exportación. Se incorpora avr-mmcu.texi (copyright © 2012–2026 FSF, generado automáticamente) en el punto @include; los 17 grupos y nombres de dispositivos se conservan. Se conserva la discrepancia del original entre CVE-2021-365465 en el texto y 2021-35465 en la opción, así como -fstack-protector-guard=tls y -mno-apcs-leaf-frame, pendientes de cotejo. Los ejemplos se conservan con escapes Texinfo decodificados. Los ocho adjuntos 0111–0118 coinciden por SHA de blob con la rama de exportación, comprobados sobre los archivos recibidos. Se mantienen los nombres de opciones, variantes y valores, incluyendo las grafías -mno-divdu/-mdivdu en C-SKY y la descripción repetida de instrucciones de coprocesador para -mcache; se conserva la referencia bfin-elf en FRV. No se corrigen las posibles erratas sin cotejo. Los ocho adjuntos 0119–0126 coinciden por SHA de blob con la rama de exportación, comprobados con git hash-object. Se conservan las 23 filas ColdFire, los ejemplos de reubicación y las posibles erratas originales (incluidas las grafías 68832, mno-id-shared-libary, libsim.a) y la descripción de -m68020-60). El índice mpcrel del original no tiene @item; se proporciona un encabezado editorial para facilitar la navegación. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
@@ -13221,6 +13708,8 @@ Supone que los símbolos externos con alineación natural de 1 están potencialm
 
 **Entrega 0147–0148:** RX y S/390 y zSeries completos según la secuencia. Se conservan `mnop-mcount` y `mno-nop-mcount` sin guion inicial y el punto dentro de `-mfunction-return-mem.` del original. Adjuntos cotejados por SHA de blob con la exportación. Revisión humana y cotejo HTML pendientes.
 
-**Punto de continuación:** bloque `0149-03-20-invoke.texi`, líneas 33396–33705, inicio de SH.
+**Entrega 0149–0150:** SH y Solaris 2 completos según la secuencia; SPARC parcial. Se mantienen las descripciones idénticas de -m4-300-single y -m4-300-single-only tal como figuran en la fuente; se normalizan en español las erratas gramaticales «without in such a way» y «enabled the default», sin modificar las opciones. Los ocho adjuntos 0143–0150 coinciden por SHA de blob con la rama de exportación, comprobados sobre los archivos recibidos. Revisión humana y cotejo HTML íntegro pendientes; sin ensayos.
+
+**Punto de continuación:** bloque `0151-03-20-invoke.texi`, líneas 33960–34178, entrada `-msoft-quad-float` (SPARC).
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md)
