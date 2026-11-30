@@ -233,6 +233,21 @@ La extensión queda especificada en [07 — Dominio Alfa: arranque y procesamien
 
 ---
 
+### Dos rutas de maduración: Zalty y dominio Alfa
+
+La propuesta RGBA del 23-11-2026 distingue dos rutas; no modifica la secuencia constitutiva vigente ni acredita un nuevo arranque implementado.
+
+| Ruta | Estado | Alcance |
+|---|---|---|
+| A — Zalty/Linux + initramfs | Laboratorio actual, con ensayos de sesión aún propuestos | Verificar contratos, identidad, trazabilidad de objetos y transiciones 3/$ ↔ α/$ con colaboración IA simulada. |
+| B — seL4 + aceleradores + GNU/Linux | Arquitectura objetivo, no demostrada | Constituir el dominio Alfa antes del montaje de la raíz Linux definitiva; validar la coexistencia, la propiedad de dispositivos y el aislamiento. |
+
+«Antes de montar /» se refiere a la raíz definitiva; no significa necesariamente que no se haya ejecutado ningún kernel Linux. La preparación anterior a Linux descrita en la extensión precedente es una variante propuesta. seL4 requiere un procesador compatible; la NPU realiza operaciones neuronales. El acceso temprano a los ficheros persistentes de /boot/metal/ exige localizadores válidos antes de su montaje ordinario.
+
+La independencia de la IA es requisito de continuidad: su fallo no debe derribar las operaciones humanas esenciales. Los requisitos del modo Alfa ordinario futuro se rigen por la [revisión de horizonte IPU](../manifesto/05-horizonte-identidad-temporal.md). Se conserva la [propuesta original de las rutas A/B](../propuesta-tecnica/adr-0001-composicion-rgba.md) como antecedente de investigación.
+
+---
+
 ## Hurd como hipótesis de servidores
 
 Hurd/GNU Mach aporta una intuición distinta:

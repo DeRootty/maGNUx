@@ -1,8 +1,8 @@
 # Árbol del repositorio maGNUx — master
 
-> [🏠 Inicio](README.md) · [Auditoría de publicación](docs/gestion-ramas.md)
+> [🏠 Inicio](README.md) · [Auditoría de publicación](docs/gestion-ramas.md) · [Certificación Alfa/RGBA](docs/certificacion-ramas-alfa-rgba.md)
 
-**Instantánea:** 29 de noviembre de 2026, [commit de referencia](https://github.com/DeRootty/maGNUx/commit/5d89b059830148523b0f5a3f536b553653f54e51). Árbol obtenido de GitHub sin truncamiento: 296 entradas, 240 archivos y 56 directorios. Este es un inventario de rutas en el corte, no una prueba de contenido o ejecución.
+**Instantánea:** 30 de noviembre de 2026, refundición documental Alfa/RGBA sobre [master previo](https://github.com/DeRootty/maGNUx/commit/1eb6ef8c09873b38f0b72d3a331a7f9dee8bdf9f). Inventario generado del árbol preparado sin truncamiento, incluyendo el informe de certificación: 301 entradas, 245 archivos y 56 directorios. Este inventario no constituye prueba de contenido o ejecución. El historial conserva el inventario anterior.
 
 ```text
 .
@@ -24,6 +24,7 @@
 │   │   ├── 06-capas-posix.md
 │   │   ├── 07-dominio-alfa.md
 │   │   └── README.md
+│   ├── certificacion-ramas-alfa-rgba.md
 │   ├── contractAdmin.md
 │   ├── distro.md
 │   ├── filosofia/
@@ -201,6 +202,7 @@
 │   │   ├── 02-hipotesis-central.md
 │   │   ├── 03-reciprocidad-economica-computacional.md
 │   │   ├── 04-helice-alfa-continuidad.md
+│   │   ├── 04-modelo-ecologico-rgba.md
 │   │   ├── 05-horizonte-identidad-temporal.md
 │   │   ├── EPILOGO.md
 │   │   ├── horizonte-arquetipado.md
@@ -225,6 +227,9 @@
 │   │   ├── 02-dernel-spec.md
 │   │   ├── 03-trilobytes-mediacion-spec.md
 │   │   ├── 04-alfa-observabilidad-spec.md
+│   │   ├── 04-sesion-rgba-spec.md
+│   │   ├── adr-0001-composicion-rgba.md
+│   │   ├── matriz-refundicion-rgba.md
 │   │   └── README.md
 │   ├── README.md
 │   ├── riscv.md
@@ -303,5 +308,3 @@
     ├── presentacion.md
     └── readme.md
 ```
-
-[Árbol vivo en GitHub](https://github.com/DeRootty/maGNUx/tree/master) · [Documentación](docs/README.md) · [Manual GCC y estado editorial](docs/laboratorios/gentoo/aula-gcc/manual/README.md).

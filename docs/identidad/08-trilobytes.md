@@ -289,6 +289,37 @@ La especificación preliminar de contratos, estados y pruebas está en [03 — T
 
 ---
 
+## Retina semiótica, atribución de valor y deliberación Alfa
+
+La siguiente distinción procede de la rama RGBA del 23-11-2026 y no amplía las competencias de Alfa ni de Trilobytes.
+
+La nueva analogía del **ojo humano** delimita una cuestión que la metáfora del revelado fotográfico no explica por sí sola: **percibir y ordenar señales no equivale a determinar por qué deben importarle a alguien**.
+
+La retina utiliza conos y bastones para transducir estímulos luminosos y realiza parte del procesamiento visual; la percepción consciente y la valoración práctica involucran circuitos posteriores. En maGNUx, la comparación no pretende reproducir neurobiología literalmente:
+
+- **Nodos semióticos:** reconocen, codifican y relacionan acontecimientos dentro de su competencia y de sus contratos. La semántica contractual proporciona un significado *estructural* legible por la máquina.
+- **Trilobytes sin IA (`3/$`):** verifica y revela al usuario esa composición, de manera comparable a una red sensora que entrega una escena interpretable. Puede clasificar por reglas, umbrales y contratos, pero **no presupone un sujeto neuronal autónomo que debata el valor de lo observado**.
+- **Usuario humano:** interpreta la escena desde sus objetivos, experiencia y circunstancias; atribuye valor práctico, prioridad o relevancia a lo que la sesión hace visible.
+- **Usuario IA α (`α/$`):** añade la posibilidad de una **segunda interpretación inferencial**. Puede argumentar que cierta señal importa más o menos de lo que el humano aprecia, presentar hipótesis y evidencias, comparar alternativas y aceptar objeciones. Este intercambio es **deliberación**, no una fuente de autoridad.
+
+Se separan tres nociones de «valor»:
+
+1. **Significado semiótico:** qué acontecimiento ocurrió, qué objeto afecta y a qué contratos se refiere.
+2. **Valor práctico o contextual:** cuánto importa para los objetivos de un sujeto, con qué coste y qué prioridad debería concedérsele.
+3. **Validez normativa:** si una operación puede ejecutarse bajo contratos, autorizaciones y controles efectivos.
+
+Sin α, las dos primeras no desaparecen: el sistema aporta significado semiótico y un usuario humano puede valorar ese significado. Con α, la **valoración contextual puede ser discutida**; no por ello se altera la validez normativa ni las competencias de ROOT, COMM o ADMIN.
+
+Ejemplo: COMM declara una degradación intermitente de red. En `3/$`, Trilobytes puede mostrar el acontecimiento y su relación con la actividad; el usuario decide qué relevancia tiene. En `α/$`, el usuario IA puede correlacionarlo con fallos anteriores y **proponer** que existe un problema de continuidad más grave. El humano puede aceptar, rechazar o debatir esa inferencia. Toda acción ulterior sigue sometida a contratos y a su legítimo mandante.
+
+**Regla de diseño:** Trilobytes permite el diálogo y muestra con claridad si algo es un hecho observado, una evaluación humana, una inferencia α o una decisión autorizada. La presencia de IA no debe desposeer al sujeto humano de su juicio ni eludir la política contractual; el mandato puede definir otros destinatarios o representados, pero debe identificarlos explícitamente.
+
+La semiótica estructural y el revelado de Trilobytes siguen disponibles cuando Alfa no está disponible. Esa separación sostiene la continuidad ordinaria de maGNUx.
+
+La definición vigente de identidad transversal y de los modos Alfa/Trilobytes se encuentra en la [revisión de horizonte IPU](../manifesto/05-horizonte-identidad-temporal.md). El [modelo original](../manifesto/04-modelo-ecologico-rgba.md) y su [especificación provisional](../propuesta-tecnica/04-sesion-rgba-spec.md) conservan las formulaciones de origen y los ejemplos no ejecutados.
+
+---
+
 ## Continúa en el usuario Alfa
 
 La [hipótesis helicoidal](../manifesto/04-helice-alfa-continuidad.md) distingue el RAW revelado por Trilobytes de la imagen interpretada por **Alfa**. Este puede adquirir roles contextuales y participar en la gestión de recursos sin convertir a Trilobytes en una nueva soberanía. La [identidad Alfa y los terminales der*tty](12-usuario-alfa.md) desarrollan la antesala de login de usuarios normales; la [especificación de observabilidad](../propuesta-tecnica/04-alfa-observabilidad-spec.md) define cómo diferenciar telemetría medida de inferencias.

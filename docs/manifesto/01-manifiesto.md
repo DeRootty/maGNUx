@@ -310,6 +310,16 @@ Un servicio web ilustra esta distinción: Apache como infraestructura se adminis
 
 ---
 
+### Composición ecológica y revelado contractual
+
+En la formulación RGBA del 23-11-2026, el kernel constituye el ecosistema natural de recursos y mecanismos; xGNUpeD/COMM y Dernel/ADMIN constituyen estructuras funcionales que dependen de él. R representa ROOT, G representa COMM y B representa ADMIN. Los contratos iluminan qué capacidades, objetos y relaciones declarados por cada autoridad competente pueden manifestarse para una sesión. No crean recursos materiales ni conceden permisos que los controles nativos niegan.
+
+Una organización administrativa o comunicativa puede degradarse mientras el kernel sigue vivo. La salud del ecosistema material y la de sus formas funcionales deben observarse de manera diferenciada. La IA sigue siendo accesoria a la continuidad esencial del Host.
+
+Se conserva el [modelo ecológico RGBA de origen](04-modelo-ecologico-rgba.md) como antecedente documentado; la [revisión posterior de identidad](05-horizonte-identidad-temporal.md) prevalece respecto de los modos Alfa/Trilobytes y sus requisitos. No se restablece una condición de activación exclusivamente basada en NPU ni se atribuye soberanía adicional al canal α.
+
+---
+
 ## Identidad estructural
 
 maGNUx propone que el sistema necesita una identidad anterior al uso ordinario.

@@ -288,18 +288,30 @@ Trilobytes: requerido
 
 ---
 
+## Dernel como compositor administrativo (canal B)
+
+Dernel conserva su competencia de licencia operativa y su relación ADMIN. En la composición RGBA, puede utilizar tanto recursos del kernel (canal R) como servicios de xGNUpeD (canal G) para constituir entidades organizativas y administrativas que el kernel no reconoce como clases nativas.
+
+Un contrato de servicio o una política de administración, por ejemplo `b:network-policy`, puede depender de `g:connectivity` y, por transitividad, de `r:net0`. La política es real en ADMIN, pero sigue limitada por los permisos efectivos sobre los recursos inferiores. Dernel puede tener una política inconsistente aunque el driver o el kernel continúen funcionando; la coherencia contractual debe incluir el estado de las dependencias.
+
+Trilobytes no crea esa política por revelarla: recibe las declaraciones y comprobaciones de los dominios competentes. Alfa podrá interpretarla si su contrato lo permite. Un usuario ordinario puede trabajar sobre una sesión que contiene objetos B sin poseer el rol administrativo />.
+
+Véanse el [modelo ecológico RGBA](../manifesto/04-modelo-ecologico-rgba.md) y la [especificación provisional de sesión](../propuesta-tecnica/04-sesion-rgba-spec.md), antecedentes del 23-11-2026. No se modifica la habilitación vigente de Adminland y Userland ni las competencias de los demonios de negociación.
+
+---
+
 ## Relación con Trilobytes
 
 Dernel no autentica por sí solo la actividad orgánica. Concede el marco.
 
-Trilobytes verifica la coherencia del paso hacia sesión.
+Trilobytes revela la coherencia del paso hacia sesión según las comprobaciones autorizadas, sin originar la decisión de autoridad.
 
 ```text
 Dernel
 → concede licencia operativa
 
 Trilobytes
-→ comprueba que la actividad orgánica respeta la licencia
+→ revela las comprobaciones de que la actividad orgánica respeta la licencia
 ```
 
 ---

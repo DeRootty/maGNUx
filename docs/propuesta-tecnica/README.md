@@ -22,7 +22,7 @@ Esta sección abre la lectura técnica de maGNUx. Su función es condensar la hi
 
 ## Documentación provisional en revisión
 
-La [auditoría de publicación](../gestion-ramas.md#documentación-rgba-pendiente-de-integración-selectiva) enlaza la especificación de sesión RGBA, el ADR y la matriz de refundición en su revisión original. [PR #48](https://github.com/DeRootty/maGNUx/pull/48): borrador, sin integración automática.
+La [certificación documental](../certificacion-ramas-alfa-rgba.md) enlaza y conserva la [especificación provisional de sesión RGBA](04-sesion-rgba-spec.md), el [ADR-0001](adr-0001-composicion-rgba.md) y la [matriz histórica de refundición](matriz-refundicion-rgba.md). Sus ejemplos, decisiones técnicas propuestas y pruebas no ejecutadas no se confunden con la especificación vigente ni constituyen aprobación de implementación.
 
 ## Criterio de absorción
 

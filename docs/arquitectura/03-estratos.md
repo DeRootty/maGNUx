@@ -313,6 +313,20 @@ La descripción completa está en [Trilobytes](../identidad/08-trilobytes.md).
 
 ---
 
+## Ecología de los estratos y objetos emergentes
+
+La metáfora del ecosistema precisa lo que significa «cada estrato sostiene al siguiente». El kernel reconoce y gobierna los recursos fundamentales. COMM/xGNUpeD consume esos recursos y puede declarar servicios y objetos comunicativos con identidad propia. ADMIN/Dernel puede consumir recursos R y entidades G y declarar objetos administrativos que no figuran como tipos nativos del kernel.
+
+Ejemplo ilustrativo de la rama RGBA: `r:net0` (interfaz) → `g:connectivity` (servicio constituido por COMM) → `b:network-policy` (entidad administrativa de Dernel). El kernel suministra y protege dependencias materiales; la representación semiótica no altera su competencia.
+
+Esta emergencia es funcional, no una fuente adicional de soberanía. La propuesta original de observabilidad contempla un grafo de procedencia: identidad de emisor, clase de objeto, dependencias, estado del ciclo de vida y contratos que gobiernan su uso. Un objeto derivado no debe permanecer declarado como plenamente operativo si pierde una dependencia material indispensable.
+
+La capacidad de carga sistémica describe el límite dinámico de sostenibilidad de esta organización: recursos físicos, latencia, dependencia, bloqueo y posibilidad de recuperación. Un kernel sano es compatible con un servicio COMM o ADMIN degradado. Alfa podría ayudar a anticipar esa degradación dentro de sus facultades autorizadas.
+
+Véanse el [modelo ecológico RGBA](../manifesto/04-modelo-ecologico-rgba.md) y la [especificación provisional](../propuesta-tecnica/04-sesion-rgba-spec.md). Se trata de formulaciones preexistentes del 23-11-2026, no de nuevas decisiones de implementación.
+
+---
+
 ## Criterio de aceptación conceptual
 
 La arquitectura de estratos queda correctamente formulada si permite responder:

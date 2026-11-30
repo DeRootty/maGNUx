@@ -70,6 +70,10 @@ La [descripción de Trilobytes](identidad/08-trilobytes.md) mantiene su función
 
 ---
 
+## Refundición documental Alfa y RGBA
+
+[Certificación de las ramas y trazabilidad](certificacion-ramas-alfa-rgba.md). El [modelo ecológico de origen](manifesto/04-modelo-ecologico-rgba.md), su [ADR](propuesta-tecnica/adr-0001-composicion-rgba.md), [especificación provisional](propuesta-tecnica/04-sesion-rgba-spec.md) y [matriz histórica](propuesta-tecnica/matriz-refundicion-rgba.md) se conservan como antecedentes, sujetos al corpus vigente. No constituyen una lectura canónica alternativa ni resultados de implementación.
+
 ## Continuidad helicoidal y evidencia Alfa
 
 La [séptima dimensión](manifesto/horizonte-arquetipado.md) continúa en el [artículo de Alfa](manifesto/04-helice-alfa-continuidad.md). La [identidad](identidad/12-usuario-alfa.md), el [dominio de arranque](arquitectura/07-dominio-alfa.md) y el [contrato DevOps](propuesta-tecnica/04-alfa-observabilidad-spec.md) desarrollan sus consecuencias en distintos planos. **Esta hipótesis no está implementada en HostID v0.1.**

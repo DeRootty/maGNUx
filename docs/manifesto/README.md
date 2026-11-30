@@ -37,9 +37,9 @@ La [propuesta de reciprocidad económica](03-reciprocidad-economica-computaciona
 
 El [artículo de Alfa](04-helice-alfa-continuidad.md) convierte la continuidad helicoidal en una hipótesis de observabilidad y evolución por evidencias. Sus consecuencias se desarrollan en [identidad de Alfa](../identidad/12-usuario-alfa.md), [arquitectura del dominio](../arquitectura/07-dominio-alfa.md) y [contrato de observabilidad](../propuesta-tecnica/04-alfa-observabilidad-spec.md).
 
-## Material de revisión no consolidado
+## Material de origen y certificación
 
-[Documentos RGBA en revisión](../gestion-ramas.md#documentación-rgba-pendiente-de-integración-selectiva) — el [PR #48](https://github.com/DeRootty/maGNUx/pull/48) permanece en borrador. No constituye una segunda lectura canónica ni una implementación validada.
+[Modelo ecológico RGBA de origen](04-modelo-ecologico-rgba.md) · [Certificación documental de las ramas](../certificacion-ramas-alfa-rgba.md). Los documentos de origen se preservan como antecedentes; la revisión de identidad temporal prevalece sobre formulaciones anteriores. No constituyen una segunda lectura canónica ni una implementación validada.
 
 ## Criterio de absorción
 

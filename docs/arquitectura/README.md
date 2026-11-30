@@ -38,3 +38,7 @@ arquitectura
 ```
 
 La implementación práctica debe referenciarse desde `zalty/`, no mezclarse aquí.
+
+## Correspondencias RGBA
+
+Los [estratos](03-estratos.md), el [inicio](04-inicio-sistema.md) y el [bus](05-bus-arranque.md) recogen las precisiones recuperadas de la rama RGBA, con las rutas propuestas A/B y la distinción entre persistencia y transporte en ejecución. [Certificación documental](../certificacion-ramas-alfa-rgba.md).

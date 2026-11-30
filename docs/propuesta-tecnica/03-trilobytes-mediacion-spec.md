@@ -10,7 +10,7 @@
 
 ## Precisiones de continuidad: Trilobytes y Alfa
 
-La ampliación [helicoidal y de usuario Alfa](../manifesto/04-helice-alfa-continuidad.md) precisa el lenguaje de esta especificación. **Trilobytes renderiza/revela el resultado de las capas**, sin convertirse en el origen de la autoridad ROOT, COMM o ADMIN. Los verificadores y ejecutores autorizados aplican decisiones; el guard aquí descrito consume y comunica evidencias. **Alfa es un sujeto computacional distinto**, capaz de adquirir los roles efectivos del contexto cuando existe delegación válida, como desarrolla [su especificación de identidad](../identidad/12-usuario-alfa.md).
+La ampliación [helicoidal y de usuario Alfa](../manifesto/04-helice-alfa-continuidad.md) precisa el lenguaje de esta especificación. **Trilobytes renderiza/revela el resultado de las capas**, sin convertirse en el origen de la autoridad ROOT, COMM o ADMIN. Los verificadores y ejecutores autorizados aplican decisiones; el guard aquí descrito consume y comunica evidencias. **Alfa es un sujeto computacional distinto del humano**, capaz de adquirir los roles efectivos del contexto cuando existe delegación válida, como desarrolla [su especificación de identidad](../identidad/12-usuario-alfa.md).
 
 Esta precisión no altera la triple luz verde para **la intermediación de Trilobytes** ni convierte esa luz verde en permiso para ejecutar cualquier acción de Alfa.
 
@@ -170,7 +170,7 @@ En una primera iteración puede aprovecharse systemd, OpenRC u otro supervisor. 
 
 ## Relación con la nueva arquitectura de Alfa
 
-Alfa es la propiedad emergente postulada por el movimiento helicoidal y, en su traducción computacional, una identidad distinta del interfaz Trilobytes. La [arquitectura de dominio temprano](../arquitectura/07-dominio-alfa.md) propone NPU para inferencia y seL4 para control aislado compatible; el [contrato de observabilidad](04-alfa-observabilidad-spec.md) define cómo documentar inferencias y evidencia. Estas son investigaciones posteriores a la mediación v0.3, **no funciones presentes en el prototipo Zalty/HostID**.
+Alfa es la propiedad emergente postulada por el movimiento helicoidal y, en su traducción computacional, la expresión inteligente de la misma identidad transversal que Trilobytes revela sin IA, conforme a la [revisión posterior del horizonte](../manifesto/05-horizonte-identidad-temporal.md). La [arquitectura de dominio temprano](../arquitectura/07-dominio-alfa.md) propone NPU para inferencia y seL4 para control aislado compatible; el [contrato de observabilidad](04-alfa-observabilidad-spec.md) define cómo documentar inferencias y evidencia. Estas son investigaciones posteriores a la mediación v0.3, **no funciones presentes en el prototipo Zalty/HostID**.
 
 ## Roadmap y exclusiones
 

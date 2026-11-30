@@ -305,6 +305,18 @@ El [direccionamiento semiótico de RAM](../arquitectura/03-estratos.md#direccion
 
 ---
 
+## xGNUpeD como estrato intermedio de existencia funcional (canal G)
+
+COMM/xGNUpeD no se limita a renombrar un socket o una interfaz: puede articular recursos y servicios bajo una identidad de comunicación, estado y dependencias, de modo que una entidad funcional sea significativa para otras capas aunque el kernel solo registre sus componentes técnicos.
+
+Ejemplo de la propuesta RGBA: `r:net0` es un recurso reconocido por el kernel; `g:connectivity` es un servicio de identidad y comunicación que usa ese recurso. Dernel puede incorporar la segunda entidad a sus propias estructuras sin necesidad de que el kernel interprete su significado administrativo.
+
+El descriptor ilustrativo del 23-11-2026 propone `issuer=COMM`, identificador estable, clase, dependencias con R, versión de estado y contratos asociados. Su presentación no sustituye la legitimación ni la aplicación de permisos materiales. Estos campos no son una API aprobada ni una redefinición de ID–Action–Reaction, Token o Feed.
+
+Véanse el [modelo ecológico](../manifesto/04-modelo-ecologico-rgba.md) y la [especificación provisional de sesión](../propuesta-tecnica/04-sesion-rgba-spec.md).
+
+---
+
 ## Relación con Dernel
 
 El Dernel necesita saber sobre qué host concede licencia operativa.

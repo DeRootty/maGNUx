@@ -44,3 +44,7 @@ identidad
 ```
 
 La implementación práctica debe referenciarse desde `zalty/`, no mezclarse aquí.
+
+## Correspondencias RGBA
+
+[xGNUpeD y objetos G](07-xgnuped.md) · [Dernel y objetos B](09-dernel.md) · [Trilobytes: revelado y deliberación](08-trilobytes.md). [Certificación documental](../certificacion-ramas-alfa-rgba.md). Se mantiene la revisión de identidad Alfa vigente y la triple delegación.

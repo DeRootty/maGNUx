@@ -2,7 +2,11 @@
 
 > [🏠 Inicio](../README.md) · [📚 Documentación](README.md)
 
-**Fecha de corte histórico:** 23 de noviembre de 2026. **Actualización:** 30 de noviembre de 2026. **Alcance:** ramas observadas del repositorio DeRootty/maGNUx y su relación con la rama predeterminada master. No se han efectuado fusiones ni eliminaciones de ramas en esta auditoría.
+**Fecha de corte histórico:** 23 de noviembre de 2026. **Actualización:** 30 de noviembre de 2026. **Alcance:** ramas observadas del repositorio DeRootty/maGNUx y su relación con la rama predeterminada master. Los cortes anteriores se conservan como instantáneas históricas; la refundición controlada actual se documenta por separado.
+
+## Certificación documental de las ramas Alfa y RGBA
+
+[Informe de certificación, correspondencias y trazabilidad](certificacion-ramas-alfa-rgba.md). Se preservan las fuentes originales, las precisiones compatibles y las revisiones posteriores; las hipótesis no ratificadas conservan su estado. Las cifras siguientes son anteriores a esta refundición. Se paralizan editorialmente la traducción GCC y nuevas aportaciones conceptuales durante la certificación, sin alterar sus contenidos ni mecanismos de automatización.
 
 ## Auditoría de publicación — 30 de noviembre de 2026
 

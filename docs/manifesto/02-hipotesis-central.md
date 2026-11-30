@@ -283,7 +283,7 @@ Un sistema maGNUx debería poder responder, como mínimo:
 | ¿Desde dónde se legitima? | contrato OS, init_ID, xGNUpeD. |
 | ¿Qué identidad tiene? | xGNUpeD. |
 | ¿Qué autoridad concede operación? | Dernel. |
-| ¿Qué coherencia verifica sesión? | Trilobytes. |
+| ¿Qué coherencia se revela en la sesión? | Trilobytes. |
 | ¿Qué comunica estados y eventos? | COMM / Kommu. |
 | ¿Qué usa el usuario? | Userland / Guest habilitado por Dernel. |
 | ¿A qué actividad contribuye un recurso y quién puede gobernarlo? | Referencias semióticas, contratos y evidencia de ROOT, COMM y ADMIN. |
@@ -333,6 +333,16 @@ y coherencia Trilobytes.
 Ese es el punto de partida del resto de la documentación. La habilitación del Adminland y del Userland permite distinguir entre las capacidades que un servicio ofrece y las actividades que las consumen. El contrato de continuidad deberá conservar esa distinción incluso cuando ambas utilicen un mismo proceso, espacio de memoria o canal de comunicación.
 
 Se postula un direccionamiento semiótico que relacione identidad funcional, finalidad, procedencia material, competencia, contrato y estado de los recursos. La atribución no se confunde con la asignación física ni sustituye los mecanismos de control de acceso. Una consecuencia verificable de la hipótesis sería que el sistema pudiera explicar con mayor precisión qué actividad origina un consumo o una anomalía y a qué autoridad corresponde resolverla, sin degradar el aislamiento ni exceder su presupuesto de recursos. Véanse [los estratos](../arquitectura/03-estratos.md) y [la continuidad de Alfa](04-helice-alfa-continuidad.md).
+
+---
+
+## De la soberanía a la sesión revelada
+
+Una sesión maGNUx se propone como composición contractual de los recursos materiales de ROOT, los objetos y servicios funcionales constituidos por COMM y las entidades administrativas de Dernel. Los contratos iluminan el alcance de cada relación según identidad, propósito y política, sin inventar permisos. Trilobytes revela la composición y las comprobaciones autorizadas; los mecanismos de ejecución siguen aplicando la autoridad real.
+
+La representación RGBA conserva R/ROOT, G/COMM y B/ADMIN. Los modos ordinarios previstos son 3/$ (Trilobytes sin mediación IA) y α/$ (Alfa con mediación IA), sin elevación de rango por el cambio de modo. La ausencia de Alfa no invalida por sí sola la sesión. Rige la [revisión de identidad y horizonte IPU](05-horizonte-identidad-temporal.md), no la antigua condición de NPU como requisito suficiente.
+
+La [formulación ecológica de origen](04-modelo-ecologico-rgba.md) propone contrastar la trazabilidad de objetos emergentes hacia sus dependencias materiales y la degradación segura cuando desaparece la IA o falla un servicio superior. La [especificación provisional de sesión](../propuesta-tecnica/04-sesion-rgba-spec.md) conserva los ejemplos y pruebas propuestas, no ejecutadas.
 
 ---
 

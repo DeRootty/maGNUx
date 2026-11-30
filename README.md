@@ -70,7 +70,7 @@ La [continuidad helicoidal](docs/manifesto/horizonte-arquetipado.md) conduce aho
 
 - [Manual GCC 16.1.0 — índice y estado editorial](docs/laboratorios/gentoo/aula-gcc/manual/README.md) · [Registro de entregas y próximo bloque](docs/laboratorios/gentoo/aula-gcc/manual/registro-bloques.md).
 - [Cuaderno GCC](docs/notas/gcc/README.md) · [Cuaderno experimental Gentoo](docs/notas/gcc/gentoo.md).
-- [Árbol de archivos](TREE.md) · [Auditoría de publicación y ramas](docs/gestion-ramas.md). Los borradores de RGBA siguen en revisión y no se confunden con la lectura principal.
+- [Árbol de archivos](TREE.md) · [Auditoría de publicación y ramas](docs/gestion-ramas.md). [Certificación documental de Alfa y RGBA](docs/certificacion-ramas-alfa-rgba.md): matriz de trazabilidad y material de origen preservado. Las propuestas técnicas no quedan aprobadas por su publicación.
 
 ## Regla de separación
 
