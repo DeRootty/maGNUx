@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0095–0126; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [invoke.texi, líneas 21145–29287](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L29287), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`. GCC 16.1.0.
+**Estado:** traducción parcial, bloques 0095–0128; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [invoke.texi, líneas 21145–29799](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L29799), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`. GCC 16.1.0.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0095, invoke.texi 21145–21414 -->
@@ -8854,10 +8854,559 @@ Utiliza (o no) instrucciones MIPS eXtended Physical Address (XPA).
 
 <!-- @opindex mno-crc -->
 
+
+<!-- Bloque 0127, invoke.texi 29288–29540 -->
+
+### -mcrc
+
+### -mno-crc
+
+Utiliza (o no) las instrucciones MIPS de comprobación de redundancia cíclica (CRC).
+
+
+<!-- @opindex mginv -->
+
+<!-- @opindex mno-ginv -->
+
+### -mginv
+
+### -mno-ginv
+
+Utiliza (o no) las instrucciones MIPS de invalidación global (GINV).
+
+
+<!-- @opindex mmsa -->
+
+<!-- @opindex mno-msa -->
+
+### -mmsa
+
+### -mno-msa
+
+Utiliza (o no) las instrucciones de la extensión MIPS MSA.
+
+
+<!-- @opindex mloongson-mmi -->
+
+<!-- @opindex mno-loongson-mmi -->
+
+### -mloongson-mmi
+
+### -mno-loongson-mmi
+
+Utiliza (o no) las instrucciones de extensiones multimedia MIPS Loongson (MMI).
+
+
+<!-- @opindex mloongson-ext -->
+
+<!-- @opindex mno-loongson-ext -->
+
+### -mloongson-ext
+
+### -mno-loongson-ext
+
+Utiliza (o no) las instrucciones MIPS Loongson EXTensions (EXT).
+
+
+<!-- @opindex mloongson-ext2 -->
+
+<!-- @opindex mno-loongson-ext2 -->
+
+### -mloongson-ext2
+
+### -mno-loongson-ext2
+
+Utiliza (o no) las instrucciones MIPS Loongson EXTensions r2 (EXT2).
+
+
+<!-- @opindex mlong64 -->
+
+### -mlong64
+
+Fuerza que los tipos `long` tengan 64 bits de anchura. Véase `-mlong32` para una explicación del valor predeterminado y de cómo se determina el tamaño de los punteros.
+
+
+<!-- @opindex mlong32 -->
+
+### -mlong32
+
+Fuerza que los tipos `long`, `int` y los tipos de puntero tengan 32 bits de anchura.
+
+El tamaño predeterminado de los `int`, `long` y punteros depende de la ABI. Todas las ABI admitidas utilizan `int` de 32 bits. La ABI n64 utiliza `long` de 64 bits, al igual que la EABI de 64 bits; las demás utilizan `long` de 32 bits. Los punteros tienen el mismo tamaño que los `long` o que los registros enteros, el que sea menor.
+
+
+<!-- @opindex msym32 -->
+
+<!-- @opindex mno-sym32 -->
+
+### -msym32
+
+### -mno-sym32
+
+Supone (o no) que todos los símbolos tienen valores de 32 bits, independientemente de la ABI seleccionada. Esta opción es útil en combinación con `-mabi=64` y `-mno-abicalls` porque permite que GCC genere referencias más cortas y rápidas a direcciones simbólicas.
+
+
+<!-- @opindex G -->
+
+### -G num
+
+Coloca las definiciones de datos visibles externamente en una sección de datos pequeños si dichos datos no superan *num* bytes. GCC puede entonces generar accesos más eficientes a los datos; véase `-mgpopt` para más detalles.
+
+La opción `-G` predeterminada depende de la configuración.
+
+
+<!-- @opindex mlocal-sdata -->
+
+<!-- @opindex mno-local-sdata -->
+
+### -mlocal-sdata
+
+### -mno-local-sdata
+
+Extiende (o no) el comportamiento de `-G` también a los datos locales, como las variables estáticas de C. `-mlocal-sdata` es el valor predeterminado para todas las configuraciones.
+
+Si el enlazador informa de que una aplicación utiliza demasiados datos pequeños, puede intentar reconstruir las partes menos críticas para el rendimiento con `-mno-local-sdata`. También puede compilar bibliotecas grandes con `-mno-local-sdata`, de modo que dejen más espacio para el programa principal.
+
+
+<!-- @opindex mextern-sdata -->
+
+<!-- @opindex mno-extern-sdata -->
+
+### -mextern-sdata
+
+### -mno-extern-sdata
+
+Supone (o no) que los datos definidos externamente se encuentran en una sección de datos pequeños si su tamaño está dentro del límite de `-G`. `-mextern-sdata` es el valor predeterminado para todas las configuraciones.
+
+Si compila un módulo *Mod* con `-mextern-sdata -G num -mgpopt` y *Mod* hace referencia a una variable *Var* que no supera *num* bytes, debe asegurarse de que *Var* se coloque en una sección de datos pequeños. Si *Var* está definida en otro módulo, debe compilar dicho módulo con un valor de `-G` suficientemente alto o adjuntar un atributo `section` a la definición de *Var*. Si *Var* es un símbolo común, debe enlazar la aplicación con un valor de `-G` suficientemente alto.
+
+La forma más sencilla de satisfacer estas restricciones consiste en compilar y enlazar todos los módulos con la misma opción `-G`. Sin embargo, puede querer construir una biblioteca que admita distintos límites de datos pequeños. Para ello, compile la biblioteca con el valor de `-G` más alto admitido y utilice además `-mno-extern-sdata` para impedir que la biblioteca haga suposiciones sobre los datos definidos externamente.
+
+
+<!-- @opindex mgpopt -->
+
+<!-- @opindex mno-gpopt -->
+
+### -mgpopt
+
+### -mno-gpopt
+
+Utiliza (o no) accesos relativos a GP para símbolos que se sabe que están en una sección de datos pequeños; véanse `-G`, `-mlocal-sdata` y `-mextern-sdata`. `-mgpopt` es el valor predeterminado para todas las configuraciones.
+
+`-mno-gpopt` es útil cuando el registro `$gp` puede no contener el valor de `_gp`. Por ejemplo, si el código forma parte de una biblioteca que podría utilizarse en un monitor de arranque, los programas que llaman a rutinas del monitor de arranque pasan un valor desconocido en `$gp`. (En tales situaciones, el propio monitor de arranque se compila normalmente con `-G0`).
+
+`-mno-gpopt` implica `-mno-local-sdata` y `-mno-extern-sdata`.
+
+
+<!-- @opindex membedded-data -->
+
+<!-- @opindex mno-embedded-data -->
+
+### -membedded-data
+
+### -mno-embedded-data
+
+Asigna las variables primero a la sección de datos de solo lectura si es posible, después a la sección de datos pequeños si es posible y, en caso contrario, a la sección de datos. Esto produce código ligeramente más lento que el predeterminado, pero reduce la cantidad de RAM necesaria durante la ejecución, por lo que puede ser preferible para algunos sistemas empotrados.
+
+
+<!-- @opindex muninit-const-in-rodata -->
+
+<!-- @opindex mno-uninit-const-in-rodata -->
+
+### -muninit-const-in-rodata
+
+### -mno-uninit-const-in-rodata
+
+Coloca las variables `const` no inicializadas en la sección de datos de solo lectura. Esta opción solo tiene sentido junto con `-membedded-data`.
+
+
+<!-- @opindex mcode-readable -->
+
+<!-- @opindex mno-data-in-code -->
+
+<!-- @opindex mcode-xonly -->
+
+### -mcode-readable=setting
+
+Especifica si GCC puede generar código que lea de secciones ejecutables. Hay tres configuraciones posibles:
+
+#### -mcode-readable=yes
+
+Las instrucciones pueden acceder libremente a secciones ejecutables. Es la configuración predeterminada.
+
+#### -mcode-readable=pcrel
+
+Las instrucciones de carga MIPS16 relativas al PC pueden acceder a secciones ejecutables, pero las demás instrucciones no deben hacerlo. Esta opción es útil en procesadores 4KSc y 4KSd cuando los TLB de código tienen activado el bit Read Inhibit. También es útil en procesadores que pueden configurarse con una interfaz SRAM doble de instrucciones/datos y que, como el M4K, redirigen automáticamente las cargas relativas al PC a la RAM de instrucciones.
+
+#### -mcode-readable=no
+
+Las instrucciones no deben acceder a secciones ejecutables. Esta opción puede ser útil en objetivos configurados con una interfaz SRAM doble de instrucciones/datos pero que, a diferencia del M4K, no redirigen automáticamente las cargas relativas al PC a la RAM de instrucciones.
+
+En objetivos SDE, `-mcode-data-in-code` está disponible como alias tradicional de `-mcode-readable=no`, y `-mcode-xonly` de `-mcode-readable=pcrel`.
+
+
+<!-- @opindex msplit-addresses -->
+
+<!-- @opindex mno-split-addresses -->
+
+### -msplit-addresses
+
+### -mno-split-addresses
+
+Habilita (o deshabilita) el uso de los operadores de reubicación del ensamblador `%hi()` y `%lo()`. Esta opción ha sido sustituida por `-mexplicit-relocs`, pero se conserva por compatibilidad hacia atrás.
+
+
+<!-- @opindex mexplicit-relocs -->
+
+<!-- @opindex mno-explicit-relocs -->
+
+### -mexplicit-relocs=none
+
+### -mexplicit-relocs=base
+
+### -mexplicit-relocs=pcrel
+
+### -mexplicit-relocs
+
+### -mno-explicit-relocs
+
+Estas opciones controlan si se utilizan reubicaciones explícitas (como `%gp_rel`). El valor predeterminado depende de la versión de GAS utilizada cuando se construyó el propio GCC.
+
+El soporte de reubicaciones explícitas `base` se introdujo en GAS en 2001. El soporte de reubicaciones explícitas `pcrel` se introdujo en GAS en 2014, y admite `%pcrel_hi` y `%pcrel_lo`.
+
+
+<!-- @opindex mcheck-zero-division -->
+
+<!-- @opindex mno-check-zero-division -->
+
+### -mcheck-zero-division
+
+### -mno-check-zero-division
+
+Genera (o no) una trampa en las divisiones enteras por cero.
+
+El valor predeterminado es `-mcheck-zero-division`.
+
+
+<!-- @opindex mdivide-traps -->
+
+<!-- @opindex mdivide-breaks -->
+
+### -mdivide-traps
+
+### -mdivide-breaks
+
+Los sistemas MIPS comprueban la división por cero generando una trampa condicional o una instrucción break. El uso de trampas produce código más pequeño, pero solo se admite en MIPS II y posteriores. Además, algunas versiones del kernel Linux tienen un error que impide que la trampa genere la señal correcta (`SIGFPE`). Utilice `-mdivide-traps` para permitir trampas condicionales en arquitecturas que las admiten y `-mdivide-breaks` para forzar el uso de instrucciones break.
+
+El valor predeterminado suele ser `-mdivide-traps`, pero puede modificarse al configurar GCC mediante `--with-divide=breaks`. Las comprobaciones de división por cero pueden deshabilitarse completamente con `-mno-check-zero-division`.
+
+
+<!-- @opindex mload-store-pairs -->
+
+<!-- @opindex mno-load-store-pairs -->
+
+### -mload-store-pairs
+
+### -mno-load-store-pairs
+
+Habilita (o deshabilita) una optimización que empareja instrucciones consecutivas de carga o almacenamiento para permitir la agrupación de cargas/almacenamientos (load/store bonding). Esta opción está habilitada de forma predeterminada, pero solo surte efecto cuando se sabe que la arquitectura seleccionada admite dicha agrupación.
+
+
+<!-- @opindex mstrict-align -->
+
+<!-- @opindex mno-strict-align -->
+
+<!-- @opindex munaligned-access -->
+
+<!-- @opindex mno-unaligned-access -->
+
+### -mstrict-align
+
+### -mno-strict-align
+
+### -munaligned-access
+
+### -mno-unaligned-access
+
+Deshabilita (o habilita) el acceso directo no alineado para MIPS Release 6. MIPSr6 requiere soporte para cargas/almacenamientos no alineados, mediante hardware o mediante trampas y emulación. En el segundo caso, el kernel del sistema operativo puede necesitar `-mstrict-align`. Las opciones `-munaligned-access` y `-mno-unaligned-access` están obsoletas y solo se proporcionan por compatibilidad hacia atrás.
+
+
+<!-- @opindex mmemcpy -->
+
+<!-- @opindex mno-memcpy -->
+
+### -mmemcpy
+
+### -mno-memcpy
+
+Fuerza (o no) el uso de `memcpy` para movimientos de bloques no triviales. El valor predeterminado es `-mno-memcpy`, que permite a GCC expandir en línea la mayoría de las copias de tamaño constante.
+
+<!-- @opindex mlong-calls -->
+
+<!-- @opindex mno-long-calls -->
+
+<!-- Bloque 0128, invoke.texi 29541–29799 -->
+
+### -mlong-calls
+
+### -mno-long-calls
+
+Deshabilita (o no) el uso de la instrucción `jal`. Llamar a funciones utilizando `jal` es más eficiente, pero requiere que la función llamante y la llamada estén en el mismo segmento de 256 megabytes.
+
+Esta opción no tiene efecto sobre el código abicalls. El valor predeterminado es `-mno-long-calls`.
+
+
+<!-- @opindex mmad -->
+
+<!-- @opindex mno-mad -->
+
+### -mmad
+
+### -mno-mad
+
+Habilita (o deshabilita) el uso de las instrucciones `mad`, `madu` y `mul`, tal como las proporciona la ISA R4650.
+
+
+<!-- @opindex mimadd -->
+
+<!-- @opindex mno-imadd -->
+
+### -mimadd
+
+### -mno-imadd
+
+Habilita (o deshabilita) el uso de las instrucciones enteras `madd` y `msub`. El valor predeterminado es `-mimadd` en arquitecturas que admiten `madd` y `msub`, excepto en la arquitectura 74k, donde se observó que generaba código más lento.
+
+
+<!-- @opindex mfused-madd -->
+
+<!-- @opindex mno-fused-madd -->
+
+### -mfused-madd
+
+### -mno-fused-madd
+
+Habilita (o deshabilita) el uso de las instrucciones de multiplicación y acumulación en coma flotante, cuando están disponibles. El valor predeterminado es `-mfused-madd`.
+
+En la CPU R8000, cuando se utilizan instrucciones de multiplicación y acumulación, el producto intermedio se calcula con precisión infinita y no está sujeto al bit Flush to Zero de FCSR. Esto puede ser indeseable en determinadas circunstancias. En otros procesadores, el resultado es numéricamente idéntico al del cálculo equivalente mediante instrucciones separadas de multiplicación, suma, resta y negación.
+
+
+<!-- @opindex nocpp -->
+
+### -nocpp
+
+Indica al ensamblador MIPS que no ejecute su preprocesador sobre los archivos de ensamblador del usuario (con sufijo `.s`) al ensamblarlos.
+
+
+<!-- @opindex mfix-24k -->
+
+<!-- @opindex mno-fix-24k -->
+
+### -mfix-24k
+
+### -mno-fix-24k
+
+Aplica una solución alternativa para la errata 24K E48 (pérdida de datos en almacenamientos durante la recarga). Las soluciones alternativas las implementa el ensamblador, no GCC.
+
+
+<!-- @opindex mfix-r4000 -->
+
+<!-- @opindex mno-fix-r4000 -->
+
+### -mfix-r4000
+
+### -mno-fix-r4000
+
+Aplica soluciones alternativas para ciertas erratas de la CPU R4000:
+
+- Un desplazamiento de palabra doble o variable puede dar un resultado incorrecto si se ejecuta inmediatamente después de iniciar una división entera.
+- Un desplazamiento de palabra doble o variable puede dar un resultado incorrecto si se ejecuta mientras está en curso una multiplicación entera.
+- Una división entera puede dar un resultado incorrecto si se inicia en una ranura de retardo de una bifurcación tomada o un salto.
+
+
+<!-- @opindex mfix-r4400 -->
+
+<!-- @opindex mno-fix-r4400 -->
+
+### -mfix-r4400
+
+### -mno-fix-r4400
+
+Aplica soluciones alternativas para ciertas erratas de la CPU R4400:
+
+- Un desplazamiento de palabra doble o variable puede dar un resultado incorrecto si se ejecuta inmediatamente después de iniciar una división entera.
+
+
+<!-- @opindex mfix-r10000 -->
+
+<!-- @opindex mno-fix-r10000 -->
+
+### -mfix-r10000
+
+### -mno-fix-r10000
+
+Aplica soluciones alternativas para ciertas erratas del R10000:
+
+- Las secuencias `ll`/`sc` pueden no comportarse atómicamente en revisiones anteriores a 3.0. Pueden producir un interbloqueo en revisiones 2.6 y anteriores.
+
+Esta opción solo puede utilizarse si la arquitectura objetivo admite instrucciones branch-likely. `-mfix-r10000` es el valor predeterminado cuando se utiliza `-march=r10000`; en caso contrario, el valor predeterminado es `-mno-fix-r10000`.
+
+
+<!-- @opindex mfix-r5900 -->
+
+<!-- @opindex mno-fix-r5900 -->
+
+### -mfix-r5900
+
+### -mno-fix-r5900
+
+No intenta planificar la instrucción precedente en la ranura de retardo de una instrucción de bifurcación situada al final de un bucle corto de seis instrucciones o menos; en su lugar, planifica siempre una instrucción `nop` en dicha ranura. En determinadas condiciones, el error de bucles cortos hace que estos se ejecuten solo una o dos veces, debido a un error de hardware del chip R5900. La solución alternativa la implementa el ensamblador, no GCC.
+
+
+<!-- @opindex mfix-rm7000 -->
+
+<!-- @opindex mno-fix-rm7000 -->
+
+### -mfix-rm7000
+
+### -mno-fix-rm7000
+
+Aplica soluciones alternativas para las erratas `dmult`/`dmultu` del RM7000. Las soluciones alternativas las implementa el ensamblador, no GCC.
+
+
+<!-- @opindex mfix-vr4120 -->
+
+<!-- @opindex mno-fix-vr4120 -->
+
+### -mfix-vr4120
+
+### -mno-fix-vr4120
+
+Aplica soluciones alternativas para ciertas erratas del VR4120:
+
+- `dmultu` no siempre produce el resultado correcto.
+- `div` y `ddiv` no siempre producen el resultado correcto si uno de los operandos es negativo.
+
+Las soluciones alternativas para las erratas de división dependen de funciones especiales en `libgcc.a`. Actualmente, solo las proporcionan las configuraciones `mips64vr*-elf`.
+
+Otras erratas del VR4120 requieren insertar un NOP entre determinados pares de instrucciones. Estas erratas las trata el ensamblador, no el propio GCC.
+
+
+<!-- @opindex mfix-vr4130 -->
+
+<!-- @opindex mno-fix-vr4130 -->
+
+### -mfix-vr4130
+
+### -mno-fix-vr4130
+
+Aplica soluciones alternativas para las erratas `mflo`/`mfhi` del VR4130. Las soluciones alternativas las implementa el ensamblador, no GCC, aunque GCC evita utilizar `mflo` y `mfhi` si están disponibles en su lugar las instrucciones `macc`, `macchi`, `dmacc` y `dmacchi` del VR4130.
+
+
+<!-- @opindex mfix-sb1 -->
+
+<!-- @opindex mno-fix-sb1 -->
+
+### -mfix-sb1
+
+### -mno-fix-sb1
+
+Aplica soluciones alternativas para ciertas erratas del núcleo de CPU SB-1. (Esta opción actualmente aplica soluciones alternativas para las erratas de coma flotante «F1» y «F2» de la revisión 2 del SB-1).
+
+
+<!-- @opindex mfix4300 -->
+
+<!-- @opindex mno-fix4300 -->
+
+### -mfix4300
+
+### -mno-fix4300
+
+Aplica una solución alternativa para un error de las primeras versiones del silicio VR4300 que hace que las multiplicaciones con ciertos operandos corrompan las multiplicaciones inmediatamente posteriores.
+
+
+<!-- @opindex mr10k-cache-barrier -->
+
+### -mr10k-cache-barrier=setting
+
+Especifica si GCC debe insertar barreras de caché para evitar los efectos secundarios de la especulación en procesadores R10K.
+
+Al igual que muchos procesadores, el R10K intenta predecir el resultado de una bifurcación condicional y ejecuta especulativamente instrucciones de la bifurcación «tomada». Posteriormente aborta estas instrucciones si el resultado predicho es incorrecto. Sin embargo, en el R10K incluso las instrucciones abortadas pueden tener efectos secundarios.
+
+Este problema solo afecta a los almacenamientos del kernel y, según el sistema, a las cargas del kernel. Por ejemplo, un almacenamiento ejecutado especulativamente puede cargar la memoria objetivo en la caché y marcar la línea de caché como sucia, incluso si el propio almacenamiento se aborta posteriormente. Si una operación DMA escribe en la misma zona de memoria antes de que se vacíe la línea «sucia», los datos de la caché sobrescriben los datos escritos por DMA. Véase el manual del procesador R10K para una descripción completa, incluidos otros problemas potenciales.
+
+Una solución alternativa consiste en insertar instrucciones de barrera de caché antes de cada acceso a memoria que pueda ejecutarse especulativamente y que pueda tener efectos secundarios incluso si se aborta. `-mr10k-cache-barrier=setting` controla la implementación de esta solución alternativa en GCC. Supone que los accesos abortados a cualquier byte de las siguientes regiones no tienen efectos secundarios:
+
+1. La memoria ocupada por el marco de pila de la función actual.
+2. La memoria ocupada por un argumento entrante en la pila.
+3. La memoria ocupada por un objeto con dirección constante en tiempo de enlace.
+
+Es responsabilidad del kernel garantizar que los accesos especulativos a estas regiones sean efectivamente seguros.
+
+Si el programa de entrada contiene una declaración de función como:
+
+```c
+void foo (void);
+```
+
+entonces la implementación de `foo` debe permitir que `j foo` y `jal foo` se ejecuten especulativamente. GCC respeta esta restricción para las funciones que compila él mismo. Espera que las funciones no compiladas por GCC (como el código ensamblador escrito a mano) hagan lo mismo.
+
+La opción tiene tres formas:
+
+#### -mr10k-cache-barrier=load-store
+
+Inserta una barrera de caché antes de una carga o almacenamiento que pueda ejecutarse especulativamente y que pueda tener efectos secundarios incluso si se aborta.
+
+#### -mr10k-cache-barrier=store
+
+Inserta una barrera de caché antes de un almacenamiento que pueda ejecutarse especulativamente y que pueda tener efectos secundarios incluso si se aborta.
+
+#### -mr10k-cache-barrier=none
+
+Deshabilita la inserción de barreras de caché. Es la configuración predeterminada.
+
+
+<!-- @opindex mflush-func -->
+
+<!-- @opindex mno-flush-func -->
+
+### -mflush-func=func
+
+### -mno-flush-func
+
+Especifica la función que debe llamarse para vaciar las cachés I y D, o que no debe llamarse ninguna función de este tipo. Si se llama, la función debe recibir los mismos argumentos que la habitual `_flush_func`: la dirección del intervalo de memoria para el que se vacía la caché, el tamaño del intervalo de memoria y el número 3 (para vaciar ambas cachés). El valor predeterminado depende del objetivo para el que se configuró GCC, pero normalmente es `_flush_func` o `__cpu_flush`.
+
+
+<!-- @opindex mbranch-cost -->
+
+### -mbranch-cost=num
+
+Establece el coste de las bifurcaciones en aproximadamente *num* instrucciones «simples». Este coste es solo una heurística y no se garantiza que produzca resultados coherentes entre versiones. Un coste cero selecciona redundantemente el valor predeterminado, basado en la configuración de `-mtune`.
+
+
+<!-- @opindex mbranch-likely -->
+
+<!-- @opindex mno-branch-likely -->
+
+### -mbranch-likely
+
+### -mno-branch-likely
+
+Habilita o deshabilita el uso de instrucciones Branch Likely, independientemente del valor predeterminado de la arquitectura seleccionada. De forma predeterminada, pueden generarse instrucciones Branch Likely si la arquitectura seleccionada las admite. Una excepción son las arquitecturas MIPS32 y MIPS64 y los procesadores que las implementan; en ellas no se generan de forma predeterminada instrucciones Branch Likely porque las arquitecturas MIPS32 y MIPS64 desaconsejan expresamente su uso.
+
+<!-- @opindex mcompact-branches=never -->
+
+<!-- @opindex mcompact-branches=optimal -->
+
+<!-- @opindex mcompact-branches=always -->
+
+
 ---
 
 **Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los adjuntos 0095–0102 coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM queda completo en 0106; AVR en 0111; Blackfin, C6X, CRIS, C-SKY, Cygwin/MinGW, Darwin, DEC Alpha, eBPF, FR30, FRV, FT32, GNU/Linux y H8/300 quedan completos según esta secuencia; HPPA, IA-64, LM32, LoongArch, LynxOS, M32C, M32R/D, M680x0, MCore y MicroBlaze quedan completos según la secuencia; MIPS continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; queda abierta la tabla de opciones MIPS al final. Los ocho adjuntos 0103–0110 coinciden por SHA de blob con la rama de exportación. Se incorpora avr-mmcu.texi (copyright © 2012–2026 FSF, generado automáticamente) en el punto @include; los 17 grupos y nombres de dispositivos se conservan. Se conserva la discrepancia del original entre CVE-2021-365465 en el texto y 2021-35465 en la opción, así como -fstack-protector-guard=tls y -mno-apcs-leaf-frame, pendientes de cotejo. Los ejemplos se conservan con escapes Texinfo decodificados. Los ocho adjuntos 0111–0118 coinciden por SHA de blob con la rama de exportación, comprobados sobre los archivos recibidos. Se mantienen los nombres de opciones, variantes y valores, incluyendo las grafías -mno-divdu/-mdivdu en C-SKY y la descripción repetida de instrucciones de coprocesador para -mcache; se conserva la referencia bfin-elf en FRV. No se corrigen las posibles erratas sin cotejo. Los ocho adjuntos 0119–0126 coinciden por SHA de blob con la rama de exportación, comprobados con git hash-object. Se conservan las 23 filas ColdFire, los ejemplos de reubicación y las posibles erratas originales (incluidas las grafías 68832, mno-id-shared-libary, libsim.a) y la descripción de -m68020-60). El índice mpcrel del original no tiene @item; se proporciona un encabezado editorial para facilitar la navegación. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
 
-**Punto de continuación:** bloque `0127-03-20-invoke.texi`, líneas 29288–29540, entrada `-mcrc` (MIPS).
+**Entrega 0127–0128:** ambos adjuntos coinciden por SHA de blob con la rama de exportación. Se conserva la grafía `-mcode-data-in-code` del párrafo SDE tal como figura en el original; no se corrige sin cotejo. MIPS permanece parcial. No se han ejecutado ensayos ni realizado revisión humana o cotejo HTML íntegro.
+
+**Punto de continuación:** bloque `0129-03-20-invoke.texi`, líneas 29800–30082, entrada `-mcompact-branches=never` (MIPS).
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md)

@@ -132,7 +132,9 @@
 | 0124 | invoke.texi, 28409–28724, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 | 0125 | invoke.texi, 28725–28995, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 | 0126 | invoke.texi, 28996–29287, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0127 | invoke.texi, 29288–29540, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0128 | invoke.texi, 29541–29799, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 
-**Próximo:** [0127-03-20-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0127-03-20-invoke.texi), líneas 29288–29540, entrada `-mcrc` (MIPS). Los ocho adjuntos 0119–0126 coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. HPPA, IA-64, LM32, LoongArch, LynxOS, M32C, M32R/D, M680x0, MCore y MicroBlaze completos según la secuencia; MIPS parcial.
+**Próximo:** [0129-03-20-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0129-03-20-invoke.texi), líneas 29800–30082, entrada `-mcompact-branches=never` (MIPS). Adjuntos 0127–0134 cotejados por SHA de blob; publicados 0127–0128 en esta entrega. MIPS parcial.
 
-No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La entrega 0119–0126 se basa en los fragmentos aportados por el usuario y cotejados con la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
+No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La entrega 0127–0128 se basa en los fragmentos aportados por el usuario y cotejados con la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
