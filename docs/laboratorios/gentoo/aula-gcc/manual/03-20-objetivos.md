@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0095–0118; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [invoke.texi, líneas 21145–27025](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L27025), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`. GCC 16.1.0.
+**Estado:** traducción parcial, bloques 0095–0120; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [invoke.texi, líneas 21145–27583](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L27583), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`. GCC 16.1.0.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0095, invoke.texi 21145–21414 -->
@@ -6390,10 +6390,655 @@ Habilita el uso de directivas del ensamblador que solo entiende GAS.
 
 <!-- @opindex mgnu-ld -->
 
+
+<!-- Bloque 0119, invoke.texi 27026–27279 -->
+
+### -mgnu-ld
+
+Utiliza opciones específicas de GNU `ld`. Transmite `-shared` a `ld` al construir una biblioteca compartida. Es el valor predeterminado cuando GCC se configura, explícita o implícitamente, con el enlazador GNU. Esta opción no afecta a qué `ld` se invoca; solo cambia los parámetros que se le transmiten. El `ld` invocado se determina mediante la opción de configuración `--with-ld`, la ruta de búsqueda de programas de GCC y, finalmente, la variable `PATH` del usuario. El enlazador utilizado por GCC puede mostrarse con `` which `gcc -print-prog-name=ld` ``. Esta opción solo está disponible en GCC de 64 bits para HP-UX, es decir, configurado con `hppa*64*-*-hpux*`.
+
+<!-- @opindex mhp-ld -->
+
+### -mhp-ld
+
+Utiliza opciones específicas de HP `ld`. Transmite `-b` a `ld` al construir una biblioteca compartida y `+Accept TypeMismatch` a `ld` en todos los enlaces. Es el valor predeterminado cuando GCC se configura, explícita o implícitamente, con el enlazador HP. No afecta a qué `ld` se invoca; solo cambia los parámetros que se le transmiten. El `ld` invocado se determina mediante la opción de configuración `--with-ld`, la ruta de búsqueda de programas de GCC y, finalmente, la variable `PATH` del usuario. El enlazador utilizado por GCC puede mostrarse con `` which `gcc -print-prog-name=ld` ``. Solo está disponible en GCC de 64 bits para HP-UX, es decir, configurado con `hppa*64*-*-hpux*`.
+
+<!-- @opindex mlinker-opt -->
+
+### -mlinker-opt
+
+Habilita la pasada de optimización del enlazador HP-UX. Obsérvese que esto imposibilita la depuración simbólica.
+
+<!-- @opindex mno-long-calls -->
+
+<!-- @opindex mlong-calls -->
+
+### -mlong-calls
+
+Genera código que utiliza secuencias de llamada larga. Garantiza que una llamada pueda alcanzar siempre los stubs generados por el enlazador. Por defecto solo genera llamadas largas cuando la distancia desde el lugar de llamada hasta el principio de la función o unidad de traducción, según corresponda, supera un límite predefinido por el tipo de salto utilizado. Los límites de llamadas normales son 7.600.000 y 240.000 bytes, respectivamente, para PA 2.0 y PA 1.X. Las llamadas hermanas se limitan siempre a 240.000 bytes.
+
+Las distancias se miden desde el principio de las funciones cuando se utiliza `-ffunction-sections`, o cuando se utilizan conjuntamente `-mgas` y `-mno-portable-runtime` bajo HP-UX con el enlazador SOM.
+
+Normalmente no conviene utilizar esta opción porque degrada el rendimiento. Sin embargo, puede ser útil en aplicaciones grandes, especialmente cuando se utiliza enlace parcial para construir la aplicación.
+
+Los tipos de llamadas largas utilizados dependen de las capacidades del ensamblador y enlazador y del tipo de código generado. El impacto en sistemas que admiten llamadas absolutas largas y llamadas PIC largas por diferencia de símbolos o relativas al PC debería ser relativamente pequeño. Sin embargo, en sistemas ELF de 32 bits se utiliza una llamada indirecta en código PIC, y es bastante larga.
+
+<!-- @opindex mlong-load-store -->
+
+<!-- @opindex mno-long-load-store -->
+
+### -mlong-load-store
+
+Genera secuencias de carga y almacenamiento de tres instrucciones, como a veces requiere el enlazador HP-UX 10. Equivale a la opción `+k` de los compiladores HP.
+
+<!-- @opindex mno-space-regs -->
+
+<!-- @opindex mspace-regs -->
+
+### -mno-space-regs
+
+Genera código que presupone que el objetivo carece de registros de espacio. Permite generar llamadas indirectas más rápidas y utilizar modos de direccionamiento indexado sin escala.
+
+Este código es adecuado para sistemas y kernels PA de nivel 0.
+
+<!-- @opindex mordered -->
+
+<!-- @opindex mno-ordered -->
+
+### -mordered
+
+Presupone que las referencias a memoria están ordenadas y no hacen falta barreras.
+
+<!-- @opindex mportable-runtime -->
+
+<!-- @opindex mno-portable-runtime -->
+
+### -mportable-runtime
+
+Utiliza las convenciones de llamada portables propuestas por HP para sistemas ELF.
+
+<!-- @opindex mschedule -->
+
+### -mschedule=cpu-type
+
+Planifica el código según las restricciones del tipo de máquina cpu-type. Los valores son `700`, `7100`, `7100LC`, `7200`, `7300` y `8000`. Consulte `/usr/lib/sched.models` en un sistema HP-UX para determinar la opción de planificación adecuada. El valor predeterminado es `8000`.
+
+<!-- @opindex msio -->
+
+<!-- @opindex mwsio -->
+
+### -msio
+
+### -mwsio
+
+`-msio` genera la macro predefinida `_SIO` para E/S de servidor. El valor predeterminado es `-mwsio`, que genera `__hp9000s700`, `__hp9000s700__` y `_WSIO` para E/S de estación de trabajo. Estas opciones están disponibles bajo HP-UX y HI-UX.
+
+<!-- @opindex msoft-float -->
+
+<!-- @opindex mno-soft-float -->
+
+### -msoft-float
+
+Genera salida con llamadas a biblioteca para coma flotante. **Advertencia:** las bibliotecas necesarias no están disponibles para todos los objetivos HPPA. Normalmente se utilizan las facilidades del compilador C habitual de la máquina, pero no puede hacerse directamente en compilación cruzada. Debe disponer de funciones de biblioteca adecuadas para la compilación cruzada.
+
+`-msoft-float` cambia la convención de llamada del archivo de salida; por ello solo resulta útil si compila *todo* el programa con ella. En particular, debe compilar `libgcc.a`, la biblioteca suministrada con GCC, con `-msoft-float` para que funcione.
+
+<!-- @opindex msoft-mult -->
+
+<!-- @opindex mno-soft-mult -->
+
+### -msoft-mult
+
+Utiliza multiplicación de enteros por software.
+
+Deshabilita el uso de la instrucción `xmpyu`.
+
+<!-- @opindex march -->
+
+### -munix=unix-std
+
+Genera macros predefinidas del compilador y selecciona un archivo de arranque para el estándar UNIX indicado. Los valores de unix-std son `93`, `95` y `98`. `93` se admite en todas las versiones HP-UX; `95` en HP-UX 10.10 y posteriores; `98` en HP-UX 11.11 y posteriores. Los valores predeterminados son `93` para HP-UX 10.00, `95` de HP-UX 10.10 a 11.00 y `98` para HP-UX 11.11 y posteriores.
+
+`-munix=93` proporciona las mismas macros predefinidas que GCC 3.3 y 3.4. `-munix=95` proporciona además `XOPEN_UNIX` y `_XOPEN_SOURCE_EXTENDED`, y el archivo de arranque `unix95.o`. `-munix=98` proporciona además `_XOPEN_UNIX`, `_XOPEN_SOURCE_EXTENDED`, `_INCLUDE__STDC_A1_SOURCE` y `_INCLUDE_XOPEN_SOURCE_500`, y el archivo de arranque `unix98.o`.
+
+Es *importante* observar que esta opción cambia las interfaces de varias rutinas de biblioteca. También afecta al comportamiento operativo de la biblioteca C. Por tanto, debe utilizarse con *extrema* precaución.
+
+El código de biblioteca destinado a funcionar con más de un estándar UNIX debe comprobar, establecer y restaurar la variable `__xpg4_extended_mask` según proceda. La mayoría del software GNU no ofrece esta capacidad.
+
+<!-- @opindex nolibdld -->
+
+### -nolibdld
+
+Suprime la generación de opciones de enlace para buscar `libdld.sl` cuando se especifica `-static` en HP-UX 10 y posteriores.
+
+<!-- @opindex static -->
+
+### -static
+
+La implementación de `setlocale` de la biblioteca C de HP-UX depende de `libdld.sl`. No existe una versión de archivo estático de `libdld.sl`. Por ello, al especificar `-static` se necesitan opciones de enlace especiales para resolver esta dependencia.
+
+En HP-UX 10 y posteriores, el controlador GCC añade las opciones necesarias para enlazar con `libdld.sl` cuando se especifica `-static`. Esto hace que el binario resultante sea dinámico. En el port de 64 bits los enlazadores generan binarios dinámicos por defecto en cualquier caso. `-nolibdld` puede impedir que el controlador añada esas opciones.
+
+<!-- @opindex threads -->
+
+### -threads
+
+Añade soporte para múltiples hilos mediante la biblioteca *dce thread* bajo HP-UX. Establece indicadores tanto para el preprocesador como para el enlazador.
+
+<!-- @end table -->
+
+<!-- @node IA-64 Options -->
+
+<!-- @subsection IA-64 Options -->
+
+## IA-64 — Opciones
+
+<!-- @cindex IA-64 Options -->
+
+Estas son las opciones `-m` definidas para la arquitectura Intel IA-64.
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex mbig-endian -->
+
+### -mbig-endian
+
+Genera código para un objetivo big-endian. Es el valor predeterminado para HP-UX.
+
+<!-- @opindex mlittle-endian -->
+
+### -mlittle-endian
+
+Genera código para un objetivo little-endian. Es el valor predeterminado para AIX5 y GNU/Linux.
+
+<!-- @opindex mgnu-as -->
+
+<!-- @opindex mno-gnu-as -->
+
+### -mgnu-as
+
+### -mno-gnu-as
+
+Genera (o no) código para el ensamblador GNU. Es el valor predeterminado.
+
+<!-- @c Also, this is the default if the configure option @option{--with-gnu-as} -->
+
+<!-- @c is used. -->
+
+<!-- @opindex mgnu-ld -->
+
+<!-- @opindex mno-gnu-ld -->
+
+### -mgnu-ld
+
+### -mno-gnu-ld
+
+Genera (o no) código para el enlazador GNU. Es el valor predeterminado.
+
+<!-- @c Also, this is the default if the configure option @option{--with-gnu-ld} -->
+
+<!-- @c is used. -->
+
+<!-- @opindex mno-pic -->
+
+### -mno-pic
+
+Genera código que no utiliza un registro de puntero global. El resultado no es independiente de posición e infringe la ABI IA-64.
+
+<!-- @opindex mvolatile-asm-stop -->
+
+<!-- @opindex mno-volatile-asm-stop -->
+
+### -mvolatile-asm-stop
+
+### -mno-volatile-asm-stop
+
+Genera (o no) un bit de parada inmediatamente antes y después de las sentencias asm volátiles.
+
+<!-- @opindex mregister-names -->
+
+<!-- @opindex mno-register-names -->
+
+### -mregister-names
+
+### -mno-register-names
+
+Genera (o no) los nombres de registro `in`, `loc` y `out` para los registros apilados. Puede hacer más legible la salida de ensamblador.
+
+<!-- @opindex mno-sdata -->
+
+<!-- @opindex msdata -->
+
+### -mno-sdata
+
+### -msdata
+
+Deshabilita (o habilita) las optimizaciones que utilizan la sección de datos pequeños. Puede ser útil para sortear errores del optimizador.
+
+<!-- @opindex mconstant-gp -->
+
+### -mconstant-gp
+
+Genera código que utiliza un único valor constante de puntero global. Es útil al compilar código de kernel.
+
+<!-- @opindex mauto-pic -->
+
+### -mauto-pic
+
+Genera código autorreubicable. Implica `-mconstant-gp`. Es útil al compilar firmware.
+
+<!-- @opindex minline-float-divide-min-latency -->
+
+### -minline-float-divide-min-latency
+
+Genera código para divisiones en línea de valores de coma flotante utilizando el algoritmo de latencia mínima.
+
+<!-- @opindex minline-float-divide-max-throughput -->
+
+<!-- Bloque 0120, invoke.texi 27280–27583 -->
+
+### -minline-float-divide-max-throughput
+
+Genera código para divisiones en línea de valores de coma flotante utilizando el algoritmo de máximo rendimiento.
+
+<!-- @opindex mno-inline-float-divide -->
+
+### -mno-inline-float-divide
+
+No genera código en línea para divisiones de valores de coma flotante.
+
+<!-- @opindex minline-int-divide-min-latency -->
+
+### -minline-int-divide-min-latency
+
+Genera código para divisiones en línea de enteros utilizando el algoritmo de latencia mínima.
+
+<!-- @opindex minline-int-divide-max-throughput -->
+
+### -minline-int-divide-max-throughput
+
+Genera código para divisiones en línea de enteros utilizando el algoritmo de máximo rendimiento.
+
+<!-- @opindex mno-inline-int-divide -->
+
+<!-- @opindex minline-int-divide -->
+
+### -mno-inline-int-divide
+
+No genera código en línea para divisiones de enteros.
+
+<!-- @opindex minline-sqrt-min-latency -->
+
+### -minline-sqrt-min-latency
+
+Genera código para raíces cuadradas en línea utilizando el algoritmo de latencia mínima.
+
+<!-- @opindex minline-sqrt-max-throughput -->
+
+### -minline-sqrt-max-throughput
+
+Genera código para raíces cuadradas en línea utilizando el algoritmo de máximo rendimiento.
+
+<!-- @opindex mno-inline-sqrt -->
+
+### -mno-inline-sqrt
+
+No genera código en línea para `sqrt`.
+
+<!-- @opindex mno-dwarf2-asm -->
+
+<!-- @opindex mdwarf2-asm -->
+
+### -mno-dwarf2-asm
+
+### -mdwarf2-asm
+
+No genera (o genera) código ensamblador para la información de depuración DWARF de números de línea. Puede ser útil cuando no se utiliza el ensamblador GNU.
+
+<!-- @opindex mearly-stop-bits -->
+
+<!-- @opindex mno-early-stop-bits -->
+
+### -mearly-stop-bits
+
+### -mno-early-stop-bits
+
+Permite colocar bits de parada antes de la posición inmediatamente anterior a la instrucción que los originó. Puede mejorar la planificación de instrucciones, pero no siempre lo hace.
+
+<!-- @opindex mfixed-range -->
+
+### -mfixed-range=register-range
+
+Genera código tratando el intervalo indicado de registros como fijos. Un registro fijo es uno que el asignador no puede utilizar. Resulta útil al compilar código de kernel. Un intervalo se especifica como dos registros separados por un guion; pueden especificarse varios intervalos separados por comas.
+
+<!-- @opindex mtls-size -->
+
+### -mtls-size=tls-size
+
+Especifica el tamaño en bits de los desplazamientos TLS inmediatos. Valores válidos: 14, 22 y 64.
+
+<!-- @opindex mtune -->
+
+### -mtune=cpu-type
+
+Ajusta la planificación de instrucciones a una CPU concreta. Valores válidos: `itanium`, `itanium1`, `merced`, `itanium2` y `mckinley`.
+
+<!-- @opindex milp32 -->
+
+<!-- @opindex mlp64 -->
+
+### -milp32
+
+### -mlp64
+
+Genera código para un entorno de 32 o 64 bits. El de 32 bits establece int, long y punteros en 32 bits. El de 64 bits establece int en 32 bits y long y punteros en 64 bits. Son indicadores específicos de HP-UX.
+
+<!-- @opindex mno-sched-br-data-spec -->
+
+<!-- @opindex msched-br-data-spec -->
+
+### -mno-sched-br-data-spec
+
+### -msched-br-data-spec
+
+Deshabilita/habilita la planificación especulativa de datos antes de la recarga. Genera instrucciones `ld.a` y las correspondientes instrucciones de comprobación (`ld.c` / `chk.a`). Deshabilitada por defecto.
+
+<!-- @opindex msched-ar-data-spec -->
+
+<!-- @opindex mno-sched-ar-data-spec -->
+
+### -msched-ar-data-spec
+
+### -mno-sched-ar-data-spec
+
+Habilita/deshabilita la planificación especulativa de datos después de la recarga. Genera instrucciones `ld.a` y las correspondientes instrucciones de comprobación (`ld.c` / `chk.a`). Habilitada por defecto.
+
+<!-- @opindex mno-sched-control-spec -->
+
+<!-- @opindex msched-control-spec -->
+
+### -mno-sched-control-spec
+
+### -msched-control-spec
+
+Deshabilita/habilita la planificación especulativa de control. Solo está disponible durante la planificación por regiones (es decir, antes de la recarga). Genera instrucciones `ld.s` y las correspondientes comprobaciones `chk.s`. Deshabilitada por defecto.
+
+<!-- @opindex msched-br-in-data-spec -->
+
+<!-- @opindex mno-sched-br-in-data-spec -->
+
+### -msched-br-in-data-spec
+
+### -mno-sched-br-in-data-spec
+
+Habilita/deshabilita la planificación especulativa de las instrucciones dependientes de cargas especulativas de datos antes de la recarga. Solo tiene efecto con `-msched-br-data-spec` habilitada. Habilitada por defecto.
+
+<!-- @opindex msched-ar-in-data-spec -->
+
+<!-- @opindex mno-sched-ar-in-data-spec -->
+
+### -msched-ar-in-data-spec
+
+### -mno-sched-ar-in-data-spec
+
+Habilita/deshabilita la planificación especulativa de las instrucciones dependientes de cargas especulativas de datos después de la recarga. Solo tiene efecto con `-msched-ar-data-spec` habilitada. Habilitada por defecto.
+
+<!-- @opindex msched-in-control-spec -->
+
+<!-- @opindex mno-sched-in-control-spec -->
+
+### -msched-in-control-spec
+
+### -mno-sched-in-control-spec
+
+Habilita/deshabilita la planificación especulativa de instrucciones dependientes de cargas especulativas de control. Solo tiene efecto con `-msched-control-spec` habilitada. Habilitada por defecto.
+
+<!-- @opindex mno-sched-count-spec-in-critical-path -->
+
+<!-- @opindex msched-count-spec-in-critical-path -->
+
+### -mno-sched-count-spec-in-critical-path
+
+### -msched-count-spec-in-critical-path
+
+Si se habilita, se consideran las dependencias especulativas al calcular las prioridades de las instrucciones. Hace algo más conservador el uso de la especulación. Deshabilitada por defecto.
+
+<!-- @opindex msched-spec-ldc -->
+
+<!-- @opindex mno-sched-spec-ldc -->
+
+### -msched-spec-ldc
+
+### -mno-sched-spec-ldc
+
+Utiliza una comprobación sencilla de especulación de datos. Activada por defecto.
+
+<!-- @opindex msched-spec-control-ldc -->
+
+<!-- @opindex mno-sched-spec-control-ldc -->
+
+### -msched-control-spec-ldc
+
+### -mno-sched-control-spec-ldc
+
+Utiliza una comprobación sencilla de especulación de control. Activada por defecto.
+
+<!-- @opindex msched-stop-bits-after-every-cycle -->
+
+<!-- @opindex mno-sched-stop-bits-after-every-cycle -->
+
+### -msched-stop-bits-after-every-cycle
+
+### -mno-sched-stop-bits-after-every-cycle
+
+Coloca un bit de parada después de cada ciclo durante la planificación. Activada por defecto.
+
+<!-- @opindex msched-fp-mem-deps-zero-cost -->
+
+<!-- @opindex mno-sched-fp-mem-deps-zero-cost -->
+
+### -msched-fp-mem-deps-zero-cost
+
+### -mno-sched-fp-mem-deps-zero-cost
+
+Presupone que es poco probable que cargas y almacenamientos de coma flotante causen un conflicto si se colocan en el mismo grupo de instrucciones. Deshabilitada por defecto.
+
+<!-- @opindex msel-sched-dont-check-control-spec -->
+
+<!-- @opindex mno-sel-sched-dont-check-control-spec -->
+
+### -msel-sched-dont-check-control-spec
+
+### -mno-sel-sched-dont-check-control-spec
+
+Genera comprobaciones para la especulación de control en la planificación selectiva. Este indicador está deshabilitado por defecto.
+
+<!-- @opindex msched-max-memory-insns -->
+
+### -msched-max-memory-insns=max-insns
+
+Limita el número de instrucciones de memoria por grupo de instrucciones, dando menor prioridad a las instrucciones de memoria posteriores que intentan planificarse en el mismo grupo. Suele ser útil para evitar conflictos entre bancos de caché. El valor predeterminado es 1.
+
+<!-- @opindex msched-max-memory-insns-hard-limit -->
+
+<!-- @opindex mno-sched-max-memory-insns-hard-limit -->
+
+### -msched-max-memory-insns-hard-limit
+
+### -mno-sched-max-memory-insns-hard-limit
+
+Convierte el límite especificado por `msched-max-memory-insns` en un límite estricto, sin permitir más de ese número en un grupo. De otro modo es un límite «blando»: se prefieren operaciones que no sean de memoria al alcanzarlo, pero aún pueden planificarse operaciones de memoria.
+
+<!-- @end table -->
+
+<!-- @node LM32 Options -->
+
+<!-- @subsection LM32 Options -->
+
+## LM32 — Opciones
+
+<!-- @cindex LM32 options -->
+
+Estas opciones `-m` se definen para la arquitectura LatticeMico32:
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex mbarrel-shift-enabled -->
+
+<!-- @opindex mno-barrel-shift-enabled -->
+
+### -mbarrel-shift-enabled
+
+Habilita instrucciones de desplazamiento mediante barrel shifter.
+
+<!-- @opindex mdivide-enabled -->
+
+<!-- @opindex mno-divide-enabled -->
+
+### -mdivide-enabled
+
+Habilita instrucciones de división y módulo.
+
+<!-- @opindex mmultiply-enabled -->
+
+<!-- @opindex mno-multiply-enabled -->
+
+### -mmultiply-enabled
+
+Habilita instrucciones de multiplicación.
+
+<!-- @opindex msign-extend-enabled -->
+
+<!-- @opindex mno-sign-extend-enabled -->
+
+### -msign-extend-enabled
+
+Habilita instrucciones de extensión de signo.
+
+<!-- @opindex muser-enabled -->
+
+<!-- @opindex mno-user-enabled -->
+
+### -muser-enabled
+
+Habilita instrucciones definidas por el usuario.
+
+<!-- @end table -->
+
+<!-- @node LoongArch Options -->
+
+<!-- @subsection LoongArch Options -->
+
+## LoongArch — Opciones
+
+<!-- @cindex LoongArch Options -->
+
+Estas opciones de línea de órdenes se definen para objetivos LoongArch:
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex march -->
+
+### -march=arch-type
+
+Genera instrucciones para el tipo de máquina arch-type. `-march=arch-type` permite a GCC generar código que puede no ejecutarse en absoluto en procesadores distintos del indicado.
+
+Los valores de arch-type son:
+
+<!-- @table @samp -->
+
+#### native
+
+Tipo de procesador local detectado por el compilador nativo.
+
+#### loongarch64
+
+Procesador LoongArch genérico de 64 bits.
+
+#### la464
+
+Procesador basado en LoongArch LA464 con LSX y LASX.
+
+#### la664
+
+Procesador basado en LoongArch LA664 con LSX, LASX y todas las instrucciones LoongArch v1.1.
+
+#### la64v1.0
+
+ISA LoongArch64 versión 1.0.
+
+#### la64v1.1
+
+ISA LoongArch64 versión 1.1.
+
+#### la32v1.0
+
+ISA LoongArch32 versión 1.0.
+
+#### la32rv1.0
+
+ISA reducida LoongArch32 versión 1.0.
+
+<!-- @end table -->
+
+Puede encontrarse más información sobre versiones de ISA LoongArch en https://github.com/loongson/la-toolchain-conventions.
+
+<!-- @opindex mtune -->
+
+### -mtune=tune-type
+
+Optimiza el código generado para el procesador objetivo indicado.
+
+Los valores de tune-type son:
+
+<!-- @table @samp -->
+
+#### native
+
+Tipo de procesador local detectado por el compilador nativo.
+
+#### generic
+
+Procesador LoongArch genérico.
+
+#### loongarch64
+
+Procesador LoongArch genérico de 64 bits.
+
+#### la464
+
+Núcleo LoongArch LA464.
+
+#### la664
+
+Núcleo LoongArch LA664.
+
+#### loongarch32
+
+Procesador LoongArch genérico de 32 bits.
+
+<!-- @end table -->
+
+<!-- @opindex mabi -->
+
+### -mabi=base-abi-type
+
+Genera código para la convención de llamada especificada. base-abi-type puede ser uno de:
+
+<!-- @table @samp -->
+
+#### lp64d
+
+Utiliza registros de propósito general de 64 bits y registros de coma flotante de 32/64 bits para pasar parámetros. El modelo de datos es LP64, donde `int` tiene 32 bits y `long int` y los punteros tienen 64 bits.
+
+#### lp64f
+
+Utiliza registros de propósito general de 64 bits y registros de coma flotante de 32 bits para pasar parámetros. El modelo de datos es LP64, donde `int` tiene 32 bits y `long int` y los punteros tienen 64 bits.
+
 ---
 
 **Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los adjuntos 0095–0102 coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM queda completo en 0106; AVR en 0111; Blackfin, C6X, CRIS, C-SKY, Cygwin/MinGW, Darwin, DEC Alpha, eBPF, FR30, FRV, FT32, GNU/Linux y H8/300 quedan completos según esta secuencia; HPPA continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; queda abierta la tabla de opciones HPPA al final. Los ocho adjuntos 0103–0110 coinciden por SHA de blob con la rama de exportación. Se incorpora avr-mmcu.texi (copyright © 2012–2026 FSF, generado automáticamente) en el punto @include; los 17 grupos y nombres de dispositivos se conservan. Se conserva la discrepancia del original entre CVE-2021-365465 en el texto y 2021-35465 en la opción, así como -fstack-protector-guard=tls y -mno-apcs-leaf-frame, pendientes de cotejo. Los ejemplos se conservan con escapes Texinfo decodificados. Los ocho adjuntos 0111–0118 coinciden por SHA de blob con la rama de exportación, comprobados sobre los archivos recibidos. Se mantienen los nombres de opciones, variantes y valores, incluyendo las grafías -mno-divdu/-mdivdu en C-SKY y la descripción repetida de instrucciones de coprocesador para -mcache; se conserva la referencia bfin-elf en FRV. No se corrigen las posibles erratas sin cotejo. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
 
-**Punto de continuación:** bloque `0119-03-20-invoke.texi`, líneas 27026–27279, entrada `-mgnu-ld` (HPPA).
+**Punto de continuación:** bloque `0121-03-20-invoke.texi`, entrada lp64s (LoongArch).
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md)
