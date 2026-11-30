@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0095–0152; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [invoke.texi, líneas 21145–34482](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L34482), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`; [riscv-ext.texi, líneas 1–753](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-ext.texi#L1-L753), blob `36b4dff31ff4d58e45aa3a1a9730d3fd5a75ba7e`; [riscv-mcpu.texi, líneas 1–97](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mcpu.texi#L1-L97), blob `f7b03a8f40fb14652322fd4d2df5e6b38f74bd75`; [riscv-mtune.texi, líneas 1–67](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mtune.texi#L1-L67), blob `6865bd6fbf708f36e4cfe41c20876fbca2991922`. GCC 16.1.0.
+**Estado:** traducción parcial, bloques 0095–0153; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [invoke.texi, líneas 21145–34815](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L34815), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`; [riscv-ext.texi, líneas 1–753](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-ext.texi#L1-L753), blob `36b4dff31ff4d58e45aa3a1a9730d3fd5a75ba7e`; [riscv-mcpu.texi, líneas 1–97](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mcpu.texi#L1-L97), blob `f7b03a8f40fb14652322fd4d2df5e6b38f74bd75`; [riscv-mtune.texi, líneas 1–67](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mtune.texi#L1-L67), blob `6865bd6fbf708f36e4cfe41c20876fbca2991922`. GCC 16.1.0.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0095, invoke.texi 21145–21414 -->
@@ -14085,6 +14085,313 @@ Está habilitada por defecto cuando se utiliza la ABI RH850 (véase `-mrh850-abi
 <!-- @opindex mno-relax -->
 
 
+
+<!-- Bloque 0153, invoke.texi 34483–34815 -->
+
+### -mrelax
+### -mno-relax
+Transmite (o no) la opción de línea de órdenes `-mrelax` al ensamblador.
+
+<!-- @opindex mlong-jumps -->
+
+<!-- @opindex mno-long-jumps -->
+
+### -mlong-jumps
+### -mno-long-jumps
+Deshabilita (o vuelve a habilitar) la generación de instrucciones de salto relativas al PC.
+
+<!-- @opindex msoft-float -->
+
+<!-- @opindex mhard-float -->
+
+### -msoft-float
+### -mhard-float
+Deshabilita (o vuelve a habilitar) la generación de instrucciones de coma flotante por hardware. Esta opción solo es significativa cuando la arquitectura objetivo es `V850E2V3` o superior. Si se generan instrucciones de coma flotante por hardware, se define el símbolo de preprocesador C `__FPU_OK__`; de lo contrario, se define `__NO_FPU__`.
+
+<!-- @opindex mloop -->
+
+### -mloop
+Habilita el uso de la instrucción LOOP de e3v5. Su uso no está habilitado por defecto al seleccionar la arquitectura e3v5 porque todavía es experimental.
+
+<!-- @opindex mrh850-abi -->
+
+<!-- @opindex mghs -->
+
+### -mrh850-abi
+### -mghs
+Habilita el soporte de la versión RH850 de la ABI V850. Es el valor predeterminado. Con esta versión se aplican las siguientes reglas:
+
+- Las estructuras y uniones del tamaño de un entero se devuelven mediante un puntero a memoria, en lugar de un registro.
+- Las estructuras y uniones grandes (más de 8 bytes) se pasan por valor.
+- Las funciones se alinean a límites de 16 bits.
+- Se admite la opción de línea de órdenes `-m8byte-align`.
+- `-mdisable-callt` está habilitada por defecto. No se admite `-mno-disable-callt`.
+
+Cuando esta versión de la ABI está habilitada, se define el símbolo de preprocesador C `__V850_RH850_ABI__`.
+
+<!-- @opindex mgcc-abi -->
+
+### -mgcc-abi
+Habilita el soporte de la antigua versión GCC de la ABI V850. Con esta versión se aplican las siguientes reglas:
+
+- Las estructuras y uniones del tamaño de un entero se devuelven en el registro `r10`.
+- Las estructuras y uniones grandes (más de 8 bytes) se pasan por referencia.
+- Las funciones se alinean a límites de 32 bits, salvo al optimizar para tamaño.
+- No se admite `-m8byte-align`.
+- Se admite `-mdisable-callt`, pero no está habilitada por defecto.
+
+Cuando esta versión de la ABI está habilitada, se define el símbolo de preprocesador C `__V850_GCC_ABI__`.
+
+<!-- @opindex m8byte-align -->
+
+<!-- @opindex mno-8byte-align -->
+
+### -m8byte-align
+### -mno-8byte-align
+Habilita el soporte para alinear los tipos `double` y `long long` a límites de 8 bytes. Por defecto, la alineación de todos los objetos se limita a un máximo de 4 bytes. Cuando está activa `-m8byte-align`, se define el símbolo de preprocesador C `__V850_8BYTE_ALIGN__`.
+
+<!-- @opindex mbig-switch -->
+
+<!-- @opindex mno-big-switch -->
+
+### -mbig-switch
+### -mno-big-switch
+Genera código adecuado para tablas switch grandes. Utilice esta opción solo si el ensamblador o enlazador informa de bifurcaciones fuera de alcance dentro de una tabla switch.
+
+<!-- @opindex mapp-regs -->
+
+<!-- @opindex mno-app-regs -->
+
+### -mapp-regs
+### -mno-app-regs
+`-mapp-regs` hace que se utilicen r2 y r5 en el código generado por el compilador. Es la configuración predeterminada. `-mno-app-regs` hace que r2 y r5 se traten como registros fijos.
+
+<!-- @opindex msmall-sld -->
+
+<!-- @opindex mno-small-sld -->
+
+### -msmall-sld
+### -mno-small-sld
+Habilita o deshabilita el uso de las instrucciones de carga cortas.
+
+<!-- @opindex mno-strict-align -->
+
+### -mno-strict-align
+No impone alineación estricta de datos.
+
+<!-- @opindex mjump-tables-in-data-section -->
+
+<!-- @opindex mno-jump-tables-in-data-section -->
+
+### -mjump-tables-in-data-section
+### -mno-jump-tables-in-data-section
+Habilita o deshabilita la colocación de las tablas de salto de las sentencias switch en la sección `.data` en lugar de `.code`. El valor predeterminado es `-mno-jump-tables-in-data-section`.
+
+<!-- @end table -->
+
+<!-- @node VAX Options -->
+
+## Opciones de VAX
+Estas opciones `-m` están definidas para VAX:
+
+<!-- @table @gcctabopt -->
+
+<!-- @cindex VAX options -->
+
+<!-- @opindex munix -->
+
+### -munix
+No emite determinadas instrucciones de salto (`aobleq`, etc.) que el ensamblador Unix para VAX no puede manejar a largas distancias.
+
+<!-- @opindex mgnu -->
+
+### -mgnu
+Emite dichas instrucciones de salto, suponiendo que se utiliza el ensamblador GNU.
+
+<!-- @opindex md -->
+
+<!-- @opindex md-float -->
+
+### -md
+### -md-float
+Utiliza el formato de datos D_floating para números de coma flotante de precisión doble, en lugar de G_floating.
+
+<!-- @opindex mg -->
+
+<!-- @opindex mg-float -->
+
+### -mg
+### -mg-float
+Utiliza el formato de datos G_floating para números de coma flotante de precisión doble, en lugar de D_floating.
+
+<!-- @opindex mlra -->
+
+<!-- @opindex mno-lra -->
+
+### -mlra
+### -mno-lra
+Habilita la asignación local de registros. Todavía es experimental para VAX, por lo que el compilador utiliza por defecto el asignador reload estándar.
+
+<!-- @opindex mvaxc-alignment -->
+
+### -mvaxc-alignment
+Utiliza las convenciones VAXC para la alineación de miembros de estructuras.
+
+<!-- @opindex mqmath -->
+
+<!-- @opindex mno-qmath -->
+
+### -mqmath
+### -mno-qmath
+Habilita o deshabilita nuevos patrones de instrucciones para suma y resta de enteros de 64 bits.
+
+<!-- @end table -->
+
+<!-- @node Visium Options -->
+
+## Opciones de Visium
+
+<!-- @table @gcctabopt -->
+
+<!-- @cindex Visium options -->
+
+<!-- @opindex mdebug -->
+
+### -mdebug
+Utilice esta opción al enlazar programas que realizan E/S de archivos y están destinados a ejecutarse en un objetivo MCM. Hace que se enlacen las bibliotecas `libc.a` y `libdebug.a`. Debe ejecutar el programa en el objetivo bajo el control del stub de depuración remota de GDB.
+
+<!-- @opindex msim -->
+
+### -msim
+Utilice esta opción al enlazar programas que realizan E/S de archivos y están destinados a ejecutarse en el simulador. Hace que se enlacen `libc.a` y `libsim.a`.
+
+<!-- @opindex mfpu -->
+
+<!-- @opindex mhard-float -->
+
+### -mfpu
+### -mhard-float
+Genera código que contiene instrucciones de coma flotante. Es el valor predeterminado.
+
+<!-- @opindex mno-fpu -->
+
+<!-- @opindex msoft-float -->
+
+### -mno-fpu
+### -msoft-float
+Genera código que contiene llamadas a biblioteca para coma flotante.
+
+`-msoft-float` cambia la convención de llamada en el archivo de salida; por tanto, solo es útil si compila *todo* un programa con esta opción. En particular, necesita compilar `libgcc.a`, la biblioteca distribuida con GCC, con `-msoft-float` para que funcione.
+
+<!-- @opindex mcpu -->
+
+### -mcpu=cpu_type
+Establece el conjunto de instrucciones, el conjunto de registros y los parámetros de planificación de instrucciones para el tipo de máquina *cpu_type*. Los valores admitidos son `mcm`, `gr5` y `gr6`.
+
+`mcm` es un sinónimo de `gr5` presente por compatibilidad hacia atrás.
+
+Por defecto (salvo configuración distinta), GCC genera código para la variante GR5 de Visium.
+
+Con `-mcpu=gr6`, GCC genera código para la variante GR6. La única diferencia respecto de GR5 es que el compilador genera instrucciones de movimiento de bloques.
+
+<!-- @opindex mtune -->
+
+### -mtune=cpu_type
+Establece los parámetros de planificación de instrucciones para el tipo de máquina *cpu_type*, pero no el conjunto de instrucciones ni de registros que establecería `-mcpu=cpu_type`.
+
+<!-- @opindex msv-mode -->
+
+### -msv-mode
+Genera código para el modo supervisor, en el que no hay restricciones de acceso a los registros generales. Es el valor predeterminado.
+
+<!-- @opindex muser-mode -->
+
+### -muser-mode
+Genera código para el modo usuario, en el que se prohíbe el acceso a algunos registros generales: en GR5, no puede accederse a r24–r31; en GR6 solo están afectados r29–r31.
+
+<!-- @end table -->
+
+<!-- @node VMS Options -->
+
+## Opciones de VMS
+
+Estas opciones `-m` están definidas para las implementaciones VMS:
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex mvms-return-codes -->
+
+### -mvms-return-codes
+Devuelve códigos de condición VMS desde `main`. Por defecto devuelve códigos de condición (p. ej., error) al estilo POSIX.
+
+<!-- @opindex mdebug-main=@var{prefix} -->
+
+### -mdebug-main=prefix
+Marca la primera rutina cuyo nombre comienza por *prefix* como rutina principal para el depurador.
+
+<!-- @opindex mmalloc64 -->
+
+### -mmalloc64
+Utiliza por defecto rutinas de asignación de memoria de 64 bits.
+
+<!-- @opindex mpointer-size=@var{size} -->
+
+### -mpointer-size=size
+Establece el tamaño predeterminado de los punteros. Los valores posibles para *size* son `32` o `short` para punteros de 32 bits, `64` o `long` para punteros de 64 bits, y `no` para admitir únicamente punteros de 32 bits. Esta última opción deshabilita `pragma pointer_size`.
+
+<!-- @end table -->
+
+<!-- @node VxWorks Options -->
+
+## Opciones de VxWorks
+
+Las opciones de esta sección están definidas para todos los objetivos VxWorks. Las específicas del hardware objetivo se enumeran junto a las demás opciones de dicho objetivo.
+
+<!-- @table @gcctabopt -->
+
+<!-- @cindex VxWorks Options -->
+
+<!-- @opindex mrtp -->
+
+### -mrtp
+GCC puede generar código tanto para kernels VxWorks como para procesos de tiempo real (RTP). Esta opción cambia de los primeros a los segundos. También define la macro de preprocesador `__RTP__`.
+
+<!-- @opindex msmp -->
+
+### -msmp
+Selecciona entornos de ejecución SMP para el enlace. No está disponible en arquitecturas distintas de PowerPC ni en VxWorks versión 7 o posterior, en la que la selección forma parte de la configuración de construcción de VxWorks y las rutas de biblioteca son las mismas para ambas elecciones.
+
+<!-- @opindex mvthreads -->
+
+### -mvthreads
+Enlaza con el entorno de ejecución vThread de VxWorks AE.
+
+<!-- @opindex non-static -->
+
+### -non-static
+Enlaza un ejecutable RTP con bibliotecas compartidas en lugar de estáticas. También pueden utilizarse las opciones `-static` y `-shared` para RTP (véase «Opciones de enlace»); `-static` es el valor predeterminado.
+
+<!-- @opindex Bstatic -->
+
+<!-- @opindex Bdynamic -->
+
+### -Bstatic
+### -Bdynamic
+Estas opciones se transmiten al enlazador. Se definen por compatibilidad con Diab.
+
+<!-- @opindex Xbind-lazy -->
+
+### -Xbind-lazy
+Habilita el enlace diferido de llamadas a funciones. Esta opción equivale a `-Wl,-z,now` y se define por compatibilidad con Diab.
+
+<!-- @opindex Xbind-now -->
+
+### -Xbind-now
+Deshabilita el enlace diferido de llamadas a funciones. Es el valor predeterminado y se define por compatibilidad con Diab.
+
+<!-- @end table -->
+
+
 ---
 
 **Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los adjuntos 0095–0102 coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM queda completo en 0106; AVR en 0111; Blackfin, C6X, CRIS, C-SKY, Cygwin/MinGW, Darwin, DEC Alpha, eBPF, FR30, FRV, FT32, GNU/Linux y H8/300 quedan completos según esta secuencia; HPPA, IA-64, LM32, LoongArch, LynxOS, M32C, M32R/D, M680x0, MCore y MicroBlaze quedan completos según la secuencia; MIPS continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; queda abierta la tabla de opciones MIPS al final. Los ocho adjuntos 0103–0110 coinciden por SHA de blob con la rama de exportación. Se incorpora avr-mmcu.texi (copyright © 2012–2026 FSF, generado automáticamente) en el punto @include; los 17 grupos y nombres de dispositivos se conservan. Se conserva la discrepancia del original entre CVE-2021-365465 en el texto y 2021-35465 en la opción, así como -fstack-protector-guard=tls y -mno-apcs-leaf-frame, pendientes de cotejo. Los ejemplos se conservan con escapes Texinfo decodificados. Los ocho adjuntos 0111–0118 coinciden por SHA de blob con la rama de exportación, comprobados sobre los archivos recibidos. Se mantienen los nombres de opciones, variantes y valores, incluyendo las grafías -mno-divdu/-mdivdu en C-SKY y la descripción repetida de instrucciones de coprocesador para -mcache; se conserva la referencia bfin-elf en FRV. No se corrigen las posibles erratas sin cotejo. Los ocho adjuntos 0119–0126 coinciden por SHA de blob con la rama de exportación, comprobados con git hash-object. Se conservan las 23 filas ColdFire, los ejemplos de reubicación y las posibles erratas originales (incluidas las grafías 68832, mno-id-shared-libary, libsim.a) y la descripción de -m68020-60). El índice mpcrel del original no tiene @item; se proporciona un encabezado editorial para facilitar la navegación. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
@@ -14111,6 +14418,8 @@ Está habilitada por defecto cuando se utiliza la ABI RH850 (véase `-mrh850-abi
 
 **Entrega 0151–0152:** SPARC y System V completos según la secuencia; V850 parcial. Adjuntos cotejados por SHA de blob con la exportación. Revisión humana y cotejo HTML pendientes.
 
-**Punto de continuación:** bloque `0153-03-20-invoke.texi`, líneas 34483–34815, entrada `-mrelax` (V850).
+**Entrega 0153:** V850, VAX, Visium, VMS y VxWorks completos según la secuencia; se conserva la aparente contradicción de `-Xbind-lazy` y `-Wl,-z,now` en la fuente; pendiente de cotejo HTML. Adjunto cotejado por SHA de blob.
+
+**Punto de continuación:** bloque `0154-03-20-invoke.texi`, líneas 34816–35052, inicio de x86.
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md)
