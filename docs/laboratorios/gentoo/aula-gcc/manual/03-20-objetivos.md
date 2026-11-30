@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0095–0134; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [invoke.texi, líneas 21145–31173](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L31173), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`; [riscv-ext.texi, líneas 1–508](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-ext.texi#L1-L508), blob `36b4dff31ff4d58e45aa3a1a9730d3fd5a75ba7e`. GCC 16.1.0.
+**Estado:** traducción parcial, bloques 0095–0139; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [invoke.texi, líneas 21145–31190](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L31190), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`; [riscv-ext.texi, líneas 1–753](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-ext.texi#L1-L753), blob `36b4dff31ff4d58e45aa3a1a9730d3fd5a75ba7e`; [riscv-mcpu.texi, líneas 1–97](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mcpu.texi#L1-L97), blob `f7b03a8f40fb14652322fd4d2df5e6b38f74bd75`; [riscv-mtune.texi, líneas 1–67](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mtune.texi#L1-L67), blob `6865bd6fbf708f36e4cfe41c20876fbca2991922`. GCC 16.1.0.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0095, invoke.texi 21145–21414 -->
@@ -11213,7 +11213,199 @@ Las extensiones admitidas se enumeran a continuación:
 | `smcntrpmf` | 1.0 | Filtrado de modo de privilegio de cycle e instret |
 | `smcsrind` | 1.0 | Acceso indirecto a CSR de nivel de máquina |
 
-<!-- Tabla original abierta: continuación en bloque 0135 -->
+<!-- Fin de la primera parte de la tabla; continuación a continuación en bloque 0135 -->
+
+
+
+<!-- Bloque 0135, riscv-ext.texi 509–753 -->
+
+**Continuación de la tabla de extensiones RISC-V**
+
+| Nombre de extensión | Versión admitida | Descripción |
+|---|---|---|
+| `smepmp` | 1.0 | Mejoras de PMP para impedir el acceso a memoria y la ejecución en modo máquina |
+| `smmpm` | 1.0 | Extensión de enmascaramiento de punteros en modo supervisor |
+| `smnpm` | 1.0 | Extensión de enmascaramiento de punteros en modo supervisor |
+| `smrnmi` | 1.0 | Interrupciones no enmascarables reanudables |
+| `smstateen` | 1.0 | Extensión de habilitación de estado |
+| `smdbltrp` | 1.0 | Extensiones de doble trampa |
+| `ssaia` | 1.0 | Extensión de arquitectura avanzada de interrupciones para el modo supervisor |
+| `ssccptr` | 1.0 | La memoria principal admite lecturas de tablas de páginas |
+| `sscofpmf` | 1.0 | Extensión de desbordamiento y filtrado de contadores |
+| `sscounterenw` | 1.0 | Soporte de habilitaciones escribibles para cualquier contador admitido |
+| `sscsrind` | 1.0 | Acceso indirecto a CSR en modo supervisor |
+| `ssnpm` | 1.0 | Extensión de enmascaramiento de punteros en modo supervisor |
+| `sspm` | 1.0 | Extensión de enmascaramiento de punteros en modo supervisor |
+| `ssstateen` | 1.0 | Extensión de habilitación de estado en modo supervisor |
+| `sstc` | 1.0 | Extensión de interrupciones de temporizador en modo supervisor |
+| `sstvala` | 1.0 | Stval proporciona todos los valores necesarios |
+| `sstvecd` | 1.0 | Stvec admite el modo directo |
+| `ssstrict` | 1.0 | Las codificaciones reservadas no implementadas provocan excepciones de instrucción ilegal y no hay extensiones que incumplan la especificación |
+| `ssdbltrp` | 1.0 | Extensiones de doble trampa |
+| `ssu64xl` | 1.0 | Debe admitirse UXLEN=64 |
+| `supm` | 1.0 | Extensión de enmascaramiento de punteros en modo usuario |
+| `svinval` | 1.0 | Extensión de invalidación de granularidad fina de la caché de traducción de direcciones |
+| `svnapot` | 1.0 | Extensión de contigüidad de traducción NAPOT |
+| `svpbmt` | 1.0 | Extensión de tipos de memoria basados en páginas |
+| `svvptc` | 1.0 | Extensión para prescindir de instrucciones de gestión de memoria después de marcar las PTE como válidas |
+| `svadu` | 1.0 | Extensión de actualización por hardware de los bits A/D |
+| `svade` | 1.0 | Provoca una excepción cuando está deshabilitada la actualización por hardware de los bits A/D |
+| `svbare` | 1.0 | Se admite el modo bare de Satp |
+| `xcvalu` | 1.0 | Extensión de operaciones diversas de ALU de Core-V |
+| `xcvbi` | 1.0 | Extensión de bifurcación con inmediato de Core-V |
+| `xcvelw` | 1.0 | Extensión de carga de palabra de evento de Core-V |
+| `xcvmac` | 1.0 | Extensión de multiplicación y acumulación de Core-V |
+| `xcvsimd` | 1.0 | Extensión SIMD de Core-V |
+| `xsfcease` | 1.0 | Extensión de la instrucción CEASE de SiFive |
+| `xsfvcp` | 1.0 | Extensión de coprocesador vectorial VCIX de SiFive |
+| `xsfvfnrclipxfqf` | 1.0 | Instrucciones de recorte a intervalo de FP32 a int8 de SiFive |
+| `xsfvqmaccdod` | 1.0 | Extensión de multiplicación de matrices int8 de SiFive |
+| `xsfvqmaccqoq` | 1.0 | Extensión de multiplicación de matrices int8 de SiFive |
+| `xtheadba` | 1.0 | Extensión de cálculo de direcciones de T-head |
+| `xtheadbb` | 1.0 | Extensión básica de manipulación de bits de T-head |
+| `xtheadbs` | 1.0 | Extensión de instrucciones sobre un solo bit de T-head |
+| `xtheadcmo` | 1.0 | Extensión de operaciones de gestión de caché de T-head |
+| `xtheadcondmov` | 1.0 | Extensión de movimiento condicional de T-head |
+| `xtheadfmemidx` | 1.0 | Extensión de operaciones de memoria indexadas para registros de coma flotante de T-head |
+| `xtheadfmv` | 1.0 | Extensión de transmisión de datos de bits altos de coma flotante de precisión doble de T-head |
+| `xtheadint` | 1.0 | Extensión de aceleración de interrupciones de T-head |
+| `xtheadmac` | 1.0 | Extensión de multiplicación y acumulación de T-head |
+| `xtheadmemidx` | 1.0 | Extensión de operaciones de memoria indexadas de T-head |
+| `xtheadmempair` | 1.0 | Extensión de operaciones de memoria con dos GPR de T-head |
+| `xtheadsync` | 1.0 | Extensión de sincronización multinúcleo de T-head |
+| `xtheadvector` | 1.0 | Extensión vectorial de T-head |
+| `xventanacondops` | 1.0 | Extensión de operaciones condicionales enteras de Ventana |
+| `xmipscmov` | 1.0 | Extensión de movimiento condicional de Mips |
+| `xmipscbop` | 1.0 | Extensión de precarga de Mips |
+| `xandesperf` | 5.0 | Extensión de rendimiento de Andes |
+| `xandesbfhcvt` | 5.0 | Extensión de conversión bfloat16 de Andes |
+| `xandesvbfhcvt` | 5.0 | Extensión vectorial de conversión bfloat16 de Andes |
+| `xandesvsintload` | 5.0 | Extensión vectorial de carga INT4 de Andes |
+| `xandesvpackfph` | 5.0 | Extensión vectorial de FP16 empaquetado de Andes |
+| `xandesvdot` | 5.0 | Extensión vectorial de producto escalar de Andes |
+| `xsmtvdot` | 1.0 | Extensión vectorial de producto escalar de SpacemiT |
+
+<!-- @end multitable -->
+
+<!-- Bloque 0136, invoke.texi 31174–31186 -->
+
+Cuando no se especifica `-march=`, GCC utiliza la configuración de `-mcpu`.
+
+Si no se especifica ni `-march` ni `-mcpu=`, el valor predeterminado de este argumento depende del sistema; si desea una extensión de arquitectura concreta, debe especificarla explícitamente.
+
+Cuando las especificaciones de RISC-V definen que una extensión depende de otras extensiones, GCC añade implícitamente las extensiones de las que depende al conjunto de extensiones habilitadas si no se añadieron explícitamente.
+
+<!-- @include riscv-mcpu.texi -->
+
+<!-- Bloque 0137, riscv-mcpu.texi 1–97 -->
+
+<!-- @c Copyright (C) 2025-2026 Free Software Foundation, Inc. -->
+<!-- @c This is part of the GCC manual. -->
+<!-- @c For copying conditions, see the file gcc/doc/include/fdl.texi. -->
+<!-- @c This file is generated automatically using -->
+<!-- @c  gcc/config/riscv/gen-riscv-mcpu-texi.cc from: -->
+<!-- @c       gcc/config/riscv/riscv-cores.def -->
+<!-- @c Please *DO NOT* edit manually. -->
+
+**Nombre del núcleo**
+
+<!-- @opindex mcpu -->
+
+### -mcpu=processor-string
+
+Utiliza la arquitectura del procesador indicado y optimiza la salida para dicho procesador, especificado mediante un nombre de CPU concreto. Los valores permitidos para esta opción son:
+
+- `sifive-e20`
+- `sifive-e21`
+- `sifive-e24`
+- `sifive-e31`
+- `sifive-e34`
+- `sifive-e76`
+- `sifive-s21`
+- `sifive-s51`
+- `sifive-s54`
+- `sifive-s76`
+- `sifive-u54`
+- `sifive-u74`
+- `sifive-x280`
+- `sifive-p450`
+- `sifive-p670`
+- `thead-c906`
+- `xt-c908`
+- `xt-c908v`
+- `xt-c910`
+- `xt-c910v2`
+- `xt-c920`
+- `xt-c920v2`
+- `tt-ascalon-d8`
+- `xiangshan-nanhu`
+- `xiangshan-kunminghu`
+- `mips-p8700`
+- `andes-n22`
+- `andes-n25`
+- `andes-a25`
+- `andes-nx25`
+- `andes-ax25`
+- `andes-a27`
+- `andes-ax27`
+- `andes-n225`
+- `andes-d23`
+- `andes-n45`
+- `andes-nx45`
+- `andes-a45`
+- `andes-ax45`
+- `spacemit-x60`
+
+<!-- Bloque 0138, invoke.texi 31187–31190 -->
+
+Obsérvese que `-mcpu` no prevalece sobre `-march` ni sobre `-mtune`.
+
+<!-- @include riscv-mtune.texi -->
+
+<!-- Bloque 0139, riscv-mtune.texi 1–67 -->
+
+<!-- @c Copyright (C) 2025-2026 Free Software Foundation, Inc. -->
+<!-- @c This is part of the GCC manual. -->
+<!-- @c For copying conditions, see the file gcc/doc/include/fdl.texi. -->
+<!-- @c This file is generated automatically using -->
+<!-- @c  gcc/config/riscv/gen-riscv-mtune-texi.cc from: -->
+<!-- @c       gcc/config/riscv/riscv-cores.def -->
+<!-- @c Please *DO NOT* edit manually. -->
+
+**Nombre de ajuste**
+
+<!-- @opindex mtune -->
+
+### -mtune=processor-string
+
+Optimiza la salida para el procesador indicado, especificado mediante la microarquitectura o un nombre de CPU concreto. Los valores permitidos para esta opción son:
+
+- `generic`
+- `rocket`
+- `sifive-3-series`
+- `sifive-5-series`
+- `sifive-7-series`
+- `sifive-p400-series`
+- `sifive-p600-series`
+- `tt-ascalon-d8`
+- `thead-c906`
+- `xt-c908`
+- `xt-c908v`
+- `xt-c910`
+- `xt-c910v2`
+- `xt-c920`
+- `xt-c920v2`
+- `xiangshan-nanhu`
+- `xiangshan-kunminghu`
+- `spacemit-x60`
+- `generic-ooo`
+- `size`
+- `mips-p8700`
+- `andes-25-series`
+- `andes-23-series`
+- `andes-45-series`
+
+Y todas las opciones válidas para `-mcpu=`.
 
 
 ---
@@ -11228,6 +11420,8 @@ Las extensiones admitidas se enumeran a continuación:
 
 **Entrega 0133–0134:** PRU completo según la secuencia; RISC-V parcial. Se incorpora riscv-ext.texi en el punto @include (copyright © 2025–2026 FSF, generado automáticamente), con 123 filas, nombres y versiones preservados. Las descripciones truncadas en el original de zvkn, zvknc, zvkng, zvks y zvksc se conservan sin completarlas por inferencia. Los ocho adjuntos 0127–0134 coinciden por SHA de blob con la rama de exportación. La tabla de extensiones permanece abierta; se continuará con sus filas restantes. No se han ejecutado ensayos ni realizado revisión humana o cotejo HTML íntegro.
 
-**Punto de continuación:** bloque `0135-03-20-riscv-ext.texi`, líneas 509–753, extensión `smepmp` (RISC-V).
+**Entrega 0135–0139:** se completa la tabla de extensiones RISC-V con 61 filas adicionales, conservando nombres, versiones y orden. Se incluyen riscv-mcpu.texi y riscv-mtune.texi en sus puntos @include; se conservan los comentarios de autoría y generación automática. Los cinco adjuntos coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. Se mantiene la descripción de modo supervisor para smmpm y smnpm tal como figura en la fuente. Sin revisión humana ni cotejo HTML íntegro.
+
+**Punto de continuación:** bloque `0140-03-20-invoke.texi`, líneas 31191–31444, continuación de `-mtune` (RISC-V).
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md)
