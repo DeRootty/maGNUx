@@ -578,4 +578,5 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 - Incorporados bloques 0103–0110; notas GCC-N78–N80; cola 0001–0110 de 383, siguiente 0111. ARM completo, AVR parcial. Sin nuevos ensayos.
 - Incorporados bloques 0111–0118; notas GCC-N81–N83; cola 0001–0118 de 383, siguiente 0119. HPPA parcial. Sin nuevos ensayos.
 - Incorporados bloques 0119–0126; notas GCC-N84–N86; cola 0001–0126 de 383, siguiente 0127. MIPS parcial. Sin nuevos ensayos.
+- Actualización exclusivamente editorial: bloques 0127–0134 publicados; cola 0001–0134 de 383, siguiente 0135 (RISC-V, smepmp). No se añaden notas ni inferencias conceptuales; GCC-N86 permanece como última observación. Sin nuevos ensayos.
 - Próximas lecturas: resto de 3.20 y secciones posteriores, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
