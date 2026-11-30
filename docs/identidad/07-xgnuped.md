@@ -300,6 +300,9 @@ El kernel proporciona, arbitra y protege los recursos; COMM constituye y media l
 
 El [direccionamiento semiótico de RAM](../arquitectura/03-estratos.md#direccionamiento-semiótico-de-ram) no prescribe una partición física de memoria ni reemplaza las garantías materiales de ROOT. Quedan por especificar las interfaces, el contrato de arranque previo a ADMIN, el ciclo de vida, la configuración, la revocación y el tratamiento de fallos. Véase [economía de ingeniería y RAM semiótica](../notas/kernel-fundamento-magnux.md#economía-de-ingeniería-y-ram-semiótica).
 
+**Continuación del 29-11-2026 (registro del autor):** la [precisión sobre ID–Action–Reaction, Token, Feed y tablas semióticas](../manifesto/EPILOGO.md#29-de-noviembre--ram-semiótica-token-y-feed) se conserva en el epílogo, pendiente de recuperar el diálogo completo y formalizar sus consecuencias. No constituye una especificación de implementación.
+
+
 ---
 
 ## Relación con Dernel
