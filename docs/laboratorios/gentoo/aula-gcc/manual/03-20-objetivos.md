@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0095–0150; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [invoke.texi, líneas 21145–33959](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L33959), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`; [riscv-ext.texi, líneas 1–753](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-ext.texi#L1-L753), blob `36b4dff31ff4d58e45aa3a1a9730d3fd5a75ba7e`; [riscv-mcpu.texi, líneas 1–97](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mcpu.texi#L1-L97), blob `f7b03a8f40fb14652322fd4d2df5e6b38f74bd75`; [riscv-mtune.texi, líneas 1–67](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mtune.texi#L1-L67), blob `6865bd6fbf708f36e4cfe41c20876fbca2991922`. GCC 16.1.0.
+**Estado:** traducción parcial, bloques 0095–0152; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [invoke.texi, líneas 21145–34482](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L34482), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`; [riscv-ext.texi, líneas 1–753](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-ext.texi#L1-L753), blob `36b4dff31ff4d58e45aa3a1a9730d3fd5a75ba7e`; [riscv-mcpu.texi, líneas 1–97](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mcpu.texi#L1-L97), blob `f7b03a8f40fb14652322fd4d2df5e6b38f74bd75`; [riscv-mtune.texi, líneas 1–67](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mtune.texi#L1-L67), blob `6865bd6fbf708f36e4cfe41c20876fbca2991922`. GCC 16.1.0.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0095, invoke.texi 21145–21414 -->
@@ -13686,6 +13686,405 @@ Genera salida que contiene instrucciones de coma flotante de palabra cuádruple 
 <!-- @opindex msoft-quad-float -->
 
 
+
+<!-- Bloque 0151, invoke.texi 33960–34178 -->
+
+### -msoft-quad-float
+Genera salida que contiene llamadas a biblioteca para las instrucciones de coma flotante de palabra cuádruple (long double). Las funciones llamadas son las especificadas por la ABI SPARC. Es el valor predeterminado.
+
+En el momento de redactar este texto no hay implementaciones SPARC que admitan por hardware las instrucciones de coma flotante de palabra cuádruple. Todas invocan un manejador de trampas ante una de estas instrucciones, y este emula su efecto. Debido a la sobrecarga del manejador de trampas, esto es mucho más lento que llamar a las rutinas de biblioteca de la ABI. Por tanto, `-msoft-quad-float` es la opción predeterminada.
+
+<!-- @opindex mno-unaligned-doubles -->
+
+<!-- @opindex munaligned-doubles -->
+
+### -mno-unaligned-doubles
+### -munaligned-doubles
+Supone que los double tienen alineación de 8 bytes. Es el valor predeterminado.
+
+Con `-munaligned-doubles`, GCC supone que los double tienen alineación de 8 bytes solo si están contenidos en otro tipo o si tienen una dirección absoluta. De lo contrario, supone una alineación de 4 bytes. Especificar esta opción evita algunos problemas poco frecuentes de compatibilidad con código generado por otros compiladores. No es el valor predeterminado porque ocasiona una pérdida de rendimiento, especialmente en código de coma flotante.
+
+<!-- @opindex muser-mode -->
+
+<!-- @opindex mno-user-mode -->
+
+### -muser-mode
+### -mno-user-mode
+No genera código que solo pueda ejecutarse en modo supervisor. Esto solo es pertinente para la instrucción `casa` emitida para el procesador LEON3. Es el valor predeterminado.
+
+<!-- @opindex mfaster-structs -->
+
+<!-- @opindex mno-faster-structs -->
+
+### -mfaster-structs
+### -mno-faster-structs
+Con `-mfaster-structs`, el compilador supone que las estructuras deben tener alineación de 8 bytes. Esto permite utilizar pares de instrucciones `ldd` y `std` para las copias en asignaciones de estructuras, en lugar del doble de pares `ld` y `st`. Sin embargo, utilizar esta alineación modificada viola directamente la ABI SPARC. Por tanto, está destinada únicamente a objetivos en los que el desarrollador reconoce que el código resultante no se ajusta directamente a las reglas de la ABI.
+
+<!-- @opindex mstd-struct-return -->
+
+<!-- @opindex mno-std-struct-return -->
+
+### -mstd-struct-return
+### -mno-std-struct-return
+Con `-mstd-struct-return`, el compilador genera código de comprobación en funciones que devuelven estructuras o uniones para detectar discrepancias de tamaño entre ambos lados de las llamadas a funciones, conforme a la ABI de 32 bits.
+
+El valor predeterminado es `-mno-std-struct-return`. Esta opción no tiene efecto en modo de 64 bits.
+
+<!-- @opindex mcpu -->
+
+### -mcpu=cpu_type
+Establece el conjunto de instrucciones, el conjunto de registros y los parámetros de planificación de instrucciones para el tipo de máquina *cpu_type*. Los valores admitidos son `v7`, `cypress`, `v8`, `supersparc`, `hypersparc`, `leon`, `leon3`, `leon3v7`, `leon5`, `sparclite`, `f930`, `f934`, `sparclite86x`, `sparclet`, `tsc701`, `v9`, `ultrasparc`, `ultrasparc3`, `niagara`, `niagara2`, `niagara3`, `niagara4`, `niagara7` y `m8`.
+
+Las cadenas de herramientas nativas de Solaris y GNU/Linux también admiten `native`, que selecciona la mejor opción de arquitectura para el procesador anfitrión. `-mcpu=native` no tiene efecto si GCC no reconoce el procesador.
+
+Se utilizan parámetros predeterminados de planificación para los valores que seleccionan una arquitectura y no una implementación: `v7`, `v8`, `sparclite`, `sparclet` y `v9`.
+
+A continuación se enumeran las arquitecturas admitidas y sus implementaciones:
+
+| Arquitectura | Implementaciones |
+|---|---|
+| v7 | cypress, leon3v7 |
+| v8 | supersparc, hypersparc, leon, leon3, leon5 |
+| sparclite | f930, f934, sparclite86x |
+| sparclet | tsc701 |
+| v9 | ultrasparc, ultrasparc3, niagara, niagara2, niagara3, niagara4, niagara7, m8 |
+
+Por defecto (salvo configuración distinta), GCC genera código para la variante V7 de SPARC. Con `-mcpu=cypress`, el compilador lo optimiza además para el chip Cypress CY7C602, utilizado en la serie SPARCStation/SPARCServer 3xx. También es apropiado para los antiguos SPARCStation 1, 2, IPX, etc.
+
+Con `-mcpu=v8`, GCC genera código para la variante V8 de SPARC. La única diferencia respecto del código V7 es que emite las instrucciones de multiplicación y división enteras que existen en SPARC-V8 pero no en SPARC-V7. Con `-mcpu=supersparc`, lo optimiza además para el chip SuperSPARC, utilizado en las series SPARCStation 10, 1000 y 2000.
+
+Con `-mcpu=sparclite`, GCC genera código para la variante SPARClite de SPARC. Añade las instrucciones de multiplicación entera, paso de división entera y búsqueda (`ffs`) que existen en SPARClite pero no en SPARC-V7. Con `-mcpu=f930`, lo optimiza además para Fujitsu MB86930, el SPARClite original sin FPU. Con `-mcpu=f934`, lo optimiza además para Fujitsu MB86934, el SPARClite más reciente con FPU.
+
+Con `-mcpu=sparclet`, GCC genera código para la variante SPARClet de SPARC. Añade las instrucciones de multiplicación entera, multiplicación/acumulación, paso de división entera y búsqueda (`ffs`) que existen en SPARClet pero no en SPARC-V7. Con `-mcpu=tsc701`, lo optimiza además para el chip TEMIC SPARClet.
+
+Con `-mcpu=v9`, GCC genera código para la variante V9 de SPARC. Añade instrucciones enteras de 64 bits y de movimiento de coma flotante, tres registros adicionales de códigos de condición de coma flotante e instrucciones de movimiento condicional. Con `-mcpu=ultrasparc`, lo optimiza además para los chips Sun UltraSPARC I/II/IIi; con `-mcpu=ultrasparc3`, para Sun UltraSPARC III/III+/IIIi/IIIi+/IV/IV+; con `-mcpu=niagara`, para Sun UltraSPARC T1; con `-mcpu=niagara2`, para T2; con `-mcpu=niagara3`, para T3; con `-mcpu=niagara4`, para T4; con `-mcpu=niagara7`, para Oracle SPARC M7; y con `-mcpu=m8`, para Oracle M8.
+
+<!-- @opindex mtune -->
+
+### -mtune=cpu_type
+Establece los parámetros de planificación de instrucciones para el tipo de máquina *cpu_type*, pero no el conjunto de instrucciones ni de registros que establece `-mcpu=cpu_type`.
+
+Pueden utilizarse los mismos valores que para `-mcpu=cpu_type`, pero solo son útiles los que seleccionan una implementación concreta: `cypress`, `supersparc`, `hypersparc`, `leon`, `leon3`, `leon3v7`, `leon5`, `f930`, `f934`, `sparclite86x`, `tsc701`, `ultrasparc`, `ultrasparc3`, `niagara`, `niagara2`, `niagara3`, `niagara4`, `niagara7` y `m8`. Con cadenas de herramientas nativas de Solaris y GNU/Linux también puede utilizarse `native`.
+
+<!-- @opindex mv8plus -->
+
+<!-- @opindex mno-v8plus -->
+
+### -mv8plus
+### -mno-v8plus
+Con `-mv8plus`, GCC genera código para la ABI SPARC-V8+. La diferencia respecto de V8 es que los registros globales y de salida se consideran de 64 bits de anchura. Está habilitada de forma predeterminada en Solaris en modo de 32 bits para todos los procesadores SPARC-V9.
+
+<!-- @opindex mvis -->
+
+<!-- @opindex mno-vis -->
+
+### -mvis
+### -mno-vis
+Con `-mvis`, GCC genera código que aprovecha las extensiones del conjunto de instrucciones visuales (VIS) UltraSPARC. El valor predeterminado es `-mno-vis`.
+
+<!-- @opindex mvis2 -->
+
+<!-- @opindex mno-vis2 -->
+
+### -mvis2
+### -mno-vis2
+Con `-mvis2`, GCC genera código que aprovecha la versión 2.0 de las extensiones VIS UltraSPARC. Es el valor predeterminado al seleccionar una CPU que admite dichas instrucciones, como UltraSPARC-III y posteriores. Establecer `-mvis2` establece también `-mvis`.
+
+<!-- @opindex mvis3 -->
+
+<!-- @opindex mno-vis3 -->
+
+### -mvis3
+### -mno-vis3
+Con `-mvis3`, GCC genera código que aprovecha la versión 3.0 de las extensiones VIS UltraSPARC. Es el valor predeterminado al seleccionar una CPU que admite dichas instrucciones, como niagara-3 y posteriores. Establecer `-mvis3` establece también `-mvis2` y `-mvis`.
+
+<!-- @opindex mvis3b -->
+
+<!-- @opindex mno-vis3b -->
+
+### -mvis3b
+### -mno-vis3b
+Con `-mvis3b`, GCC genera código que aprovecha la versión 3.0 de las extensiones VIS UltraSPARC, más las instrucciones VIS adicionales introducidas en Oracle SPARC Architecture 2011. Es el valor predeterminado al seleccionar una CPU que admite dichas instrucciones, como niagara-7 y posteriores. Establecer `-mvis3b` establece también `-mvis3`, `-mvis2` y `-mvis`.
+
+<!-- @opindex mvis4 -->
+
+<!-- @opindex mno-vis4 -->
+
+### -mvis4
+### -mno-vis4
+Con `-mvis4`, GCC genera código que aprovecha la versión 4.0 de las extensiones VIS UltraSPARC. Es el valor predeterminado al seleccionar una CPU que admite dichas instrucciones, como niagara-7 y posteriores. Establecer `-mvis4` establece también `-mvis3b`, `-mvis3`, `-mvis2` y `-mvis`.
+
+<!-- @opindex mvis4b -->
+
+<!-- @opindex mno-vis4b -->
+
+<!-- Bloque 0152, invoke.texi 34179–34482 -->
+
+### -mvis4b
+### -mno-vis4b
+Con `-mvis4b`, GCC genera código que aprovecha la versión 4.0 de las extensiones VIS UltraSPARC, más las instrucciones VIS adicionales introducidas en Oracle SPARC Architecture 2017. Es el valor predeterminado al seleccionar una CPU que admite dichas instrucciones, como m8 y posteriores. Establecer `-mvis4b` establece también `-mvis4`, `-mvis3b`, `-mvis3`, `-mvis2` y `-mvis`.
+
+<!-- @opindex mcbcond -->
+
+<!-- @opindex mno-cbcond -->
+
+### -mcbcond
+### -mno-cbcond
+Con `-mcbcond`, GCC genera código que aprovecha las instrucciones UltraSPARC de comparación y bifurcación condicional. Es el valor predeterminado al seleccionar una CPU que las admite, como Niagara-4 y posteriores.
+
+<!-- @opindex mfmaf -->
+
+<!-- @opindex mno-fmaf -->
+
+### -mfmaf
+### -mno-fmaf
+Con `-mfmaf`, GCC genera código que aprovecha las instrucciones UltraSPARC de multiplicación y suma fusionadas de coma flotante. Es el valor predeterminado al seleccionar una CPU que las admite, como Niagara-3 y posteriores.
+
+<!-- @opindex mfsmuld -->
+
+<!-- @opindex mno-fsmuld -->
+
+### -mfsmuld
+### -mno-fsmuld
+Con `-mfsmuld`, GCC genera código que aprovecha la instrucción de multiplicación de coma flotante de precisión simple a doble (FsMULd). Es el valor predeterminado al seleccionar una CPU que admite las versiones V8 o V9 con FPU, excepto `-mcpu=leon`.
+
+<!-- @opindex mpopc -->
+
+<!-- @opindex mno-popc -->
+
+### -mpopc
+### -mno-popc
+Con `-mpopc`, GCC genera código que aprovecha la instrucción UltraSPARC de recuento de bits a uno. Es el valor predeterminado al seleccionar una CPU que la admite, como Niagara-2 y posteriores.
+
+<!-- @opindex msubxc -->
+
+<!-- @opindex mno-subxc -->
+
+### -msubxc
+### -mno-subxc
+Con `-msubxc`, GCC genera código que aprovecha la instrucción UltraSPARC de resta extendida con acarreo. Es el valor predeterminado al seleccionar una CPU que la admite, como Niagara-7 y posteriores.
+
+<!-- @opindex mfix-at697f -->
+
+### -mfix-at697f
+Habilita la solución documentada para la única errata del procesador Atmel AT697F (que corresponde a la errata n.º 13 de AT697E).
+
+<!-- @opindex mfix-ut699 -->
+
+### -mfix-ut699
+Habilita las soluciones documentadas para las erratas de coma flotante y de anulación de la caché de datos del procesador UT699.
+
+<!-- @opindex mfix-ut700 -->
+
+### -mfix-ut700
+Habilita la solución documentada para las erratas de almacenamientos consecutivos del procesador UT699E/UT700.
+
+<!-- @opindex mfix-gr712rc -->
+
+### -mfix-gr712rc
+Habilita la solución documentada para las erratas de almacenamientos consecutivos del procesador GR712RC.
+
+<!-- @end table -->
+
+Estas opciones `-m` se admiten, además de las anteriores, en procesadores SPARC-V9 en entornos de 64 bits:
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex m32 -->
+
+<!-- @opindex m64 -->
+
+### -m32
+### -m64
+Genera código para un entorno de 32 o 64 bits. El entorno de 32 bits establece int, long y punteros en 32 bits. El entorno de 64 bits establece int en 32 bits y long y punteros en 64 bits.
+
+<!-- @opindex mptr32 -->
+
+<!-- @opindex mptr64 -->
+
+### -mptr32
+### -mptr64
+Utiliza punteros de 32 o 64 bits, respectivamente. A diferencia de `-m32` y `-m64`, esto solo afecta al tamaño del puntero, no a la ABI.
+
+<!-- @opindex mcmodel= -->
+
+### -mcmodel=which
+Establece el modelo de código en uno de los siguientes:
+
+#### medlow
+Modelo medio/bajo: direcciones de 64 bits; los programas deben enlazarse en los 32 bits inferiores de memoria. Pueden enlazarse estática o dinámicamente.
+
+#### medmid
+Modelo medio/intermedio: direcciones de 64 bits; los programas deben enlazarse en los 44 bits inferiores de memoria, los segmentos de texto y datos deben tener menos de 2 GB y el segmento de datos debe estar a menos de 2 GB del segmento de texto.
+
+#### medany
+Modelo medio/cualquier lugar: direcciones de 64 bits; los programas pueden enlazarse en cualquier lugar de memoria, los segmentos de texto y datos deben tener menos de 2 GB y el segmento de datos debe estar a menos de 2 GB del segmento de texto.
+
+#### embmedany
+Modelo medio/cualquier lugar para sistemas empotrados: direcciones de 64 bits; los segmentos de texto y datos deben tener menos de 2 GB y ambos pueden comenzar en cualquier lugar de memoria (determinado en tiempo de enlace). El registro global %g4 apunta a la base del segmento de datos. Los programas se enlazan estáticamente y no se admite PIC.
+
+<!-- @opindex mmemory-model -->
+
+### -mmemory-model=mem-model
+Establece el modelo de memoria vigente en el procesador en uno de los siguientes:
+
+- `default`: modelo de memoria predeterminado del procesador y del sistema operativo.
+- `rmo`: orden de memoria relajado (Relaxed Memory Order).
+- `pso`: orden parcial de almacenamientos (Partial Store Order).
+- `tso`: orden total de almacenamientos (Total Store Order).
+- `sc`: consistencia secuencial (Sequential Consistency).
+
+Estos modelos de memoria se definen formalmente en el apéndice D del manual de arquitectura SPARC-V9, según lo establecido en el campo `PSTATE.MM` del procesador.
+
+<!-- @opindex mstack-bias -->
+
+<!-- @opindex mno-stack-bias -->
+
+### -mstack-bias
+### -mno-stack-bias
+Con `-mstack-bias`, GCC supone que el puntero de pila, y el puntero de marco si existe, están desplazados en −2047, que debe volver a sumarse al realizar referencias al marco de pila. Es el valor predeterminado en modo de 64 bits. De otro modo, supone que no existe tal desplazamiento.
+
+<!-- @end table -->
+
+<!-- @node System V Options -->
+
+## Opciones para System V
+
+Estas opciones adicionales están disponibles en System V Release 4 por compatibilidad con otros compiladores de dichos sistemas:
+
+<!-- @table @gcctabopt -->
+
+<!-- @opindex G -->
+
+### -G
+Crea un objeto compartido. Se recomienda utilizar en su lugar `-symbolic` o `-shared`.
+
+<!-- @opindex YP -->
+
+### -YP,dirs
+Busca en los directorios *dirs*, y en ningún otro, las bibliotecas especificadas con `-l`.
+
+<!-- @opindex Ym -->
+
+### -Ym,dir
+Busca en el directorio *dir* el preprocesador M4. El ensamblador utiliza esta opción.
+
+<!-- @c Se supone que debe acompañar a -Yd para archivos de macros M4 predefinidos, pero el ensamblador genérico de Solaris acepta solo -Ym. -->
+<!-- @end table -->
+
+<!-- @node V850 Options -->
+
+## Opciones de V850
+
+Estas opciones `-m` están definidas para las implementaciones V850:
+
+<!-- @table @gcctabopt -->
+
+<!-- @cindex V850 Options -->
+
+<!-- @opindex mlong-calls -->
+
+<!-- @opindex mno-long-calls -->
+
+### -mlong-calls
+### -mno-long-calls
+Trata todas las llamadas como lejanas (cercanas). Si se suponen lejanas, el compilador siempre carga la dirección de la función en un registro y realiza una llamada indirecta mediante el puntero.
+
+<!-- @opindex mno-ep -->
+
+<!-- @opindex mep -->
+
+### -mno-ep
+### -mep
+No optimiza (optimiza) los bloques básicos que utilizan el mismo puntero índice cuatro o más veces para copiar el puntero al registro `ep` y utilizar las instrucciones más cortas `sld` y `sst`. `-mep` está habilitada por defecto si se optimiza.
+
+<!-- @opindex mno-prolog-function -->
+
+<!-- @opindex mprolog-function -->
+
+### -mno-prolog-function
+### -mprolog-function
+No utiliza (utiliza) funciones externas para guardar y restaurar registros en el prólogo y epílogo de una función. Las funciones externas son más lentas, pero ocupan menos espacio de código si más de una función guarda el mismo número de registros. `-mprolog-function` está habilitada por defecto si se optimiza.
+
+<!-- @opindex mspace -->
+
+### -mspace
+Intenta reducir al máximo el tamaño del código. Actualmente solo activa `-mep` y `-mprolog-function`.
+
+<!-- @opindex mtda -->
+
+### -mtda=n
+Coloca las variables estáticas o globales de tamaño igual o inferior a *n* bytes en el área de datos diminutos a la que apunta `ep`. Puede contener hasta 256 bytes en total (128 bytes para referencias de byte).
+
+<!-- @opindex msda -->
+
+### -msda=n
+Coloca las variables estáticas o globales de tamaño igual o inferior a *n* bytes en el área de datos pequeños a la que apunta `gp`. Puede contener hasta 64 kilobytes.
+
+<!-- @opindex mzda -->
+
+### -mzda=n
+Coloca las variables estáticas o globales de tamaño igual o inferior a *n* bytes en los primeros 32 kilobytes de memoria.
+
+<!-- @opindex mv850 -->
+
+### -mv850
+Especifica que el procesador objetivo es V850.
+
+<!-- @opindex mv850e3v5 -->
+
+### -mv850e3v5
+Especifica V850E3V5. Si se utiliza esta opción, se define la constante de preprocesador `__v850e3v5__`.
+
+<!-- @opindex mv850e2v4 -->
+
+### -mv850e2v4
+Especifica V850E3V5. Es un alias de `-mv850e3v5`.
+
+<!-- @opindex mv850e2v3 -->
+
+### -mv850e2v3
+Especifica V850E2V3. Si se utiliza, se define `__v850e2v3__`.
+
+<!-- @opindex mv850e2 -->
+
+### -mv850e2
+Especifica V850E2. Si se utiliza, se define `__v850e2__`.
+
+<!-- @opindex mv850e1 -->
+
+### -mv850e1
+Especifica V850E1. Si se utiliza, se definen `__v850e1__` y `__v850e__`.
+
+<!-- @opindex mv850es -->
+
+### -mv850es
+Especifica V850ES. Es un alias de `-mv850e1`.
+
+<!-- @opindex mv850e -->
+
+### -mv850e
+Especifica V850E. Si se utiliza, se define `__v850e__`.
+
+Si no se define ninguna de `-mv850`, `-mv850e`, `-mv850e1`, `-mv850e2`, `-mv850e2v3` o `-mv850e3v5`, se elige un procesador objetivo predeterminado y se define la constante de preprocesador `__v850*__` correspondiente.
+
+Las constantes de preprocesador `__v850` y `__v851__` se definen siempre, independientemente de la variante objetivo.
+
+<!-- @opindex mdisable-callt -->
+
+<!-- @opindex mno-disable-callt -->
+
+### -mdisable-callt
+### -mno-disable-callt
+Suprime la generación de la instrucción `CALLT` para las variantes v850e, v850e1, v850e2, v850e2v3 y v850e3v5 de V850.
+
+Está habilitada por defecto cuando se utiliza la ABI RH850 (véase `-mrh850-abi`) y deshabilitada por defecto con la ABI GCC. Si se generan instrucciones `CALLT`, se define el símbolo de preprocesador C `__V850_CALLT__`.
+
+<!-- @opindex mrelax -->
+
+<!-- @opindex mno-relax -->
+
+
 ---
 
 **Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los adjuntos 0095–0102 coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM queda completo en 0106; AVR en 0111; Blackfin, C6X, CRIS, C-SKY, Cygwin/MinGW, Darwin, DEC Alpha, eBPF, FR30, FRV, FT32, GNU/Linux y H8/300 quedan completos según esta secuencia; HPPA, IA-64, LM32, LoongArch, LynxOS, M32C, M32R/D, M680x0, MCore y MicroBlaze quedan completos según la secuencia; MIPS continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; queda abierta la tabla de opciones MIPS al final. Los ocho adjuntos 0103–0110 coinciden por SHA de blob con la rama de exportación. Se incorpora avr-mmcu.texi (copyright © 2012–2026 FSF, generado automáticamente) en el punto @include; los 17 grupos y nombres de dispositivos se conservan. Se conserva la discrepancia del original entre CVE-2021-365465 en el texto y 2021-35465 en la opción, así como -fstack-protector-guard=tls y -mno-apcs-leaf-frame, pendientes de cotejo. Los ejemplos se conservan con escapes Texinfo decodificados. Los ocho adjuntos 0111–0118 coinciden por SHA de blob con la rama de exportación, comprobados sobre los archivos recibidos. Se mantienen los nombres de opciones, variantes y valores, incluyendo las grafías -mno-divdu/-mdivdu en C-SKY y la descripción repetida de instrucciones de coprocesador para -mcache; se conserva la referencia bfin-elf en FRV. No se corrigen las posibles erratas sin cotejo. Los ocho adjuntos 0119–0126 coinciden por SHA de blob con la rama de exportación, comprobados con git hash-object. Se conservan las 23 filas ColdFire, los ejemplos de reubicación y las posibles erratas originales (incluidas las grafías 68832, mno-id-shared-libary, libsim.a) y la descripción de -m68020-60). El índice mpcrel del original no tiene @item; se proporciona un encabezado editorial para facilitar la navegación. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
@@ -13710,6 +14109,8 @@ Genera salida que contiene instrucciones de coma flotante de palabra cuádruple 
 
 **Entrega 0149–0150:** SH y Solaris 2 completos según la secuencia; SPARC parcial. Se mantienen las descripciones idénticas de -m4-300-single y -m4-300-single-only tal como figuran en la fuente; se normalizan en español las erratas gramaticales «without in such a way» y «enabled the default», sin modificar las opciones. Los ocho adjuntos 0143–0150 coinciden por SHA de blob con la rama de exportación, comprobados sobre los archivos recibidos. Revisión humana y cotejo HTML íntegro pendientes; sin ensayos.
 
-**Punto de continuación:** bloque `0151-03-20-invoke.texi`, líneas 33960–34178, entrada `-msoft-quad-float` (SPARC).
+**Entrega 0151–0152:** SPARC y System V completos según la secuencia; V850 parcial. Adjuntos cotejados por SHA de blob con la exportación. Revisión humana y cotejo HTML pendientes.
+
+**Punto de continuación:** bloque `0153-03-20-invoke.texi`, líneas 34483–34815, entrada `-mrelax` (V850).
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md)

@@ -156,7 +156,9 @@
 | 0148 | invoke.texi, 33160–33395, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 | 0149 | invoke.texi, 33396–33705, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 | 0150 | invoke.texi, 33706–33959, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0151 | invoke.texi, 33960–34178, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0152 | invoke.texi, 34179–34482, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 
-**Próximo:** [0151-03-20-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0151-03-20-invoke.texi), líneas 33960–34178, entrada `-msoft-quad-float` (SPARC). Adjuntos 0143–0150 publicados y cotejados por SHA de blob; IBM RS/6000 y PowerPC, RX, S/390 y zSeries, SH y Solaris 2 completos según la cola; SPARC parcial.
+**Próximo:** [0153-03-20-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0153-03-20-invoke.texi), líneas 34483–34815, entrada `-mrelax` (V850). Adjuntos 0151–0152 publicados y cotejados por SHA de blob.
 
-No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La entrega 0143–0150 se basa en los fragmentos aportados por el usuario y cotejados con la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
+No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La entrega 0151–0152 se basa en los fragmentos aportados por el usuario y cotejados con la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
