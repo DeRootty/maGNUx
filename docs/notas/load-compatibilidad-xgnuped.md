@@ -59,6 +59,10 @@ Se distingue el lenguaje de implementación de xGNUpeD de la filosofía de compi
 
 El [fundamento general Linux](kernel-fundamento-magnux.md) es distinto del universo de compatibilidad de xGNUpeD. Por precisión posterior del autor, las comunidades deberán aportar sus compatibilidades sobre la base común: la meta es ampliar xGNUpeD y /LoaD/ sin alterar el kernel por cada distribución. GentooZ designa provisionalmente una posible adaptación de Gentoo a ese principio. Si una peculiaridad requiere una capacidad no disponible, no se presume compatible; se estudia su adaptación o una evolución general de ROOT. Las garantías que correspondan al kernel se contrastarán con el kernel efectivo; el formato de /LoaD/ no se le impone.
 
+## Ampliación del autor (01-12-2026): acceso y metaconfiguración
+
+xMETUpeD puede inicializar /LoaD/ para acceder al despliegue distributivo desengranado. /LoaD/ explica a xGNUpeD cómo interactuar con el kernel efectivo; su contenido no se limita a presencia de archivos ni a cambiar de perspectiva. La metaconfiguración persigue reorientar los mecanismos disponibles sin recompilar el kernel. No rectifica el requisito anterior de recompilar xGNUpeD para ampliar su universo de compatibilidad. [Anillos y recuperación](../arquitectura/08-anillos-anclajes-arranque.md) · [Potencial dinámico](metaconfiguracion-xgnuped.md).
+
 ## 5. Preguntas de ensayo
 
 Después de los ensayos GCC/Gentoo ya priorizados, comprobar perfiles reducidos de xGNUpeD sobre un prototipo controlado: A y B con un único cambio de compatibilidad; comparar configuración, artefactos y manifiestos; denegar una distribución fuera del conjunto y un recurso no correspondiente a la compilación; verificar aceptación únicamente tras validación y autorización. Contrastar la continuidad de sesión durante una conmutación admitida y diferenciarla de la actualización de xGNUpeD. No se han definido aquí flags, comandos de compilación, estructuras ABI ni implementaciones efectivas.

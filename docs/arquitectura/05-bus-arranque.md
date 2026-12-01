@@ -173,6 +173,10 @@ Durante la fase inicial, `/run/maGNUx` ensaya lo que `/upLoad` podría integrar 
 
 ---
 
+### Ampliación del 01-12-2026
+
+xMETUpeD carga /boot/metal/ para orientar la intervención sobre el kernel al descubierto; desde ese entorno puede inicializar el acceso a /LoaD/ sin engranar las capacidades distributivas. /LoaD/ no equivale a /upLoad/ ni a /run/maGNUx/. Véase [anillos y recuperación](08-anillos-anclajes-arranque.md).
+
 ## Nodos técnicos y nodos semióticos
 
 Linux expone nodos técnicos:

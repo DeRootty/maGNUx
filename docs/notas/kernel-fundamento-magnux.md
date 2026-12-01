@@ -61,6 +61,10 @@ El [direccionamiento semiótico de RAM](../arquitectura/03-estratos.md#direccion
 
 Conservar íntegro el corpus legítimo, especializar el resultado por hardware y capacidades comunes, y documentar cualquier parche frente a vanilla. Si se demuestra una carencia general, procurar una contribución upstream; un fork permanente es una contingencia, no un requisito ni un objetivo. La coexistencia de semiosis de xGNUpeD debe ensayarse sobre el mismo kernel y configuración efectivos, sin cambiar opciones estáticas en caliente. Véase [direccionamiento semiótico y coexistencia](../arquitectura/03-estratos.md#configuración-semiótica-como-condición-de-coexistencia).
 
+### Metaconfiguración como extensión del estudio (01-12-2026)
+
+El fundamento común debe poder atender las capacidades previstas con mecanismos legítimos, no solo el uso inmediato. Se estudia qué comportamientos pueden variar sin reconstruir el kernel y qué requisitos siguen siendo constitutivos o de arranque. No se amplía indiscriminadamente la configuración ni se cambia el criterio de legitimidad. Véase [metaconfiguración y potencial dinámico](metaconfiguracion-xgnuped.md).
+
 ## 2. Contraste técnico
 
 Reconocer maGNUx significa poder representar y hacer respetar, cuando corresponda al kernel, estados, recursos, condiciones, relaciones y límites operativos definidos por requisitos verificables. No significa consciencia subjetiva ni una mera etiqueta de identificación.
