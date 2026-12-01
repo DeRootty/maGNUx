@@ -15,6 +15,10 @@ Programa de investigación sobre la configuración y compilación del kernel Lin
 | III | Arch Linux | 🚧 En construcción | [Entrar](arch/README.md) |
 | IV | LFS — fundamento del kernel | 🚧 En construcción | [Entrar](lfs/README.md) |
 
+## Línea transversal propuesta: metaconfiguración
+
+[Programa de ensayos de potencial dinámico](../notas/metaconfiguracion-xgnuped.md): ampliar el estudio de constitución Kconfig/Kbuild a interfaces en ejecución y coexistencia. Audio es un caso, no el objetivo exclusivo. Gentoo mantiene prioridad, con contraste separado posterior en Slackware, Arch y LFS. No hay evidencia experimental nueva ni se modifica la cola GCC.
+
 ## Referencia inicial
 
 El objeto de estudio fijado para Gentoo es el kernel Linux **6.18.65 LTS**. Su aula de integración toma como referencia documental GCC **16.1.0**. Las versiones y configuraciones efectivas de Slackware y Arch se determinarán cuando se establezcan sus protocolos experimentales.

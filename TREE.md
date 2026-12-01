@@ -2,7 +2,7 @@
 
 > [🏠 Inicio](README.md) · [Auditoría de publicación](docs/gestion-ramas.md) · [Certificación Alfa/RGBA](docs/certificacion-ramas-alfa-rgba.md)
 
-**Instantánea:** 30 de noviembre de 2026, refundición documental Alfa/RGBA sobre [master previo](https://github.com/DeRootty/maGNUx/commit/1eb6ef8c09873b38f0b72d3a331a7f9dee8bdf9f). Inventario generado del árbol preparado sin truncamiento, incluyendo el informe de certificación: 301 entradas, 245 archivos y 56 directorios. Este inventario no constituye prueba de contenido o ejecución. El historial conserva el inventario anterior.
+**Instantánea:** 1 de diciembre de 2026, ampliación documental de anillos lógicos y metaconfiguración sobre [master anterior a la ampliación](https://github.com/DeRootty/maGNUx/commit/be63540203c0f03e2ed618a123047b02345067ab). Árbol comprobado sin truncamiento: 303 entradas, 247 archivos y 56 directorios. No constituye prueba de contenido o ejecución. El historial conserva los inventarios anteriores.
 
 ```text
 .
@@ -23,6 +23,7 @@
 │   │   ├── 05-bus-arranque.md
 │   │   ├── 06-capas-posix.md
 │   │   ├── 07-dominio-alfa.md
+│   │   ├── 08-anillos-anclajes-arranque.md
 │   │   └── README.md
 │   ├── certificacion-ramas-alfa-rgba.md
 │   ├── contractAdmin.md
@@ -220,6 +221,7 @@
 │   │   │   └── slackware.md
 │   │   ├── kernel-fundamento-magnux.md
 │   │   ├── load-compatibilidad-xgnuped.md
+│   │   ├── metaconfiguracion-xgnuped.md
 │   │   └── README.md
 │   ├── propuesta-tecnica/
 │   │   ├── 00-resumen-ejecutivo.md

@@ -24,6 +24,10 @@ Esta sección abre la lectura técnica de maGNUx. Su función es condensar la hi
 
 La [certificación documental](../certificacion-ramas-alfa-rgba.md) enlaza y conserva la [especificación provisional de sesión RGBA](04-sesion-rgba-spec.md), el [ADR-0001](adr-0001-composicion-rgba.md) y la [matriz histórica de refundición](matriz-refundicion-rgba.md). Sus ejemplos, decisiones técnicas propuestas y pruebas no ejecutadas no se confunden con la especificación vigente ni constituyen aprobación de implementación.
 
+## Nuevas precisiones constitutivas, pendientes de especificación
+
+[Anillos, anclajes e instancias administrativas](../arquitectura/08-anillos-anclajes-arranque.md) y [metaconfiguración](../notas/metaconfiguracion-xgnuped.md) delimitan futuras extensiones de las especificaciones. No se modifica el ABI ni los criterios del prototipo v0.1.
+
 ## Criterio de absorción
 
 Los documentos históricos dejan de ser entradas alternativas de lectura. Sus conceptos quedan refundidos en esta secuencia:
