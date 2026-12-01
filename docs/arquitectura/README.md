@@ -16,6 +16,8 @@ La arquitectura funciona como puente entre el manifiesto y la identidad operativ
 | 4 | [06 — Capas de compatibilidad POSIX](06-capas-posix.md) | Absorbe Linux como kernel modelo, carga del kernel, inits tradicionales y hacks al kernel actual. |
 | 5 | [07 — Dominio Alfa y arranque](07-dominio-alfa.md) | Estudia seL4, NPU/GPU, reserva de RAM y contrato de descubrimiento por Linux como horizonte posterior. |
 
+[08 — Anillos lógicos, anclajes y modos de arranque](08-anillos-anclajes-arranque.md): precisión del autor sobre cuatro anillos, interfaces, recuperación ROOT e instancias ADMIN.
+
 ## Criterio de absorción
 
 Los documentos antiguos de arranque, microkernel, Linux, init y hacks dejan de formar una segunda tabla de navegación. Sus conceptos se concentran aquí:

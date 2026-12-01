@@ -66,6 +66,11 @@ La [continuidad helicoidal](docs/manifesto/horizonte-arquetipado.md) conduce aho
 | Laboratorios | [Índice de laboratorios](docs/laboratorios/README.md) | Gentoo en desarrollo; Slackware, Arch Linux y LFS en construcción. |
 | Corpus integrado | [docs/legacy/](docs/legacy/README.md) | Documentos históricos ya enlazados desde la navegación principal. |
 
+## Consolidación — 1 de diciembre de 2026
+
+- [Anillos lógicos, anclajes y modos de arranque](docs/arquitectura/08-anillos-anclajes-arranque.md): xMETUpeD, xuped 01, duped 01, pid 01 e instancias administrativas.
+- [Metaconfiguración y potencial dinámico de xGNUpeD](docs/notas/metaconfiguracion-xgnuped.md): /LoaD/, negociación concurrente y programa de contraste Linux; no implementación acreditada.
+
 ## Acceso directo al trabajo en curso
 
 - [Manual GCC 16.1.0 — índice y estado editorial](docs/laboratorios/gentoo/aula-gcc/manual/README.md) · [Registro de entregas y próximo bloque](docs/laboratorios/gentoo/aula-gcc/manual/registro-bloques.md).

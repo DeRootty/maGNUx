@@ -1,0 +1,71 @@
+# 08 — Anillos lógicos, anclajes constitutivos y modos de arranque
+
+> [⬆ Sección](README.md) · [📚 Documentación](../README.md) · [🏠 Inicio](../../README.md)
+
+**Fecha:** 01-12-2026. **Estado:** formulación del autor y contraste técnico provisional; no implementada.
+
+## 1. Formulación constitutiva del autor
+
+| Anillo | Fundamento/anclaje | Interfaz | Ámbito |
+|---:|---|---|---|
+| 0 | kernel | xMETUpeD | ROOT |
+| 1 | xuped 01 | xGNUpeD | COMM |
+| 2 | duped 01 | Dernel | ADMIN |
+| 3 | pid 01 | Trilobytes | Operación ordinaria y representación |
+
+Dernel se ancla a xGNUpeD mediante duped 01; xGNUpeD se ancla a xMETUpeD mediante xuped 01; Trilobytes se ancla a Dernel mediante pid 01. Se conserva la grafía del autor. La numeración posterior y los espacios de identificación están por especificar.
+
+~~~text
+kernel — ROOT
+  interfaz xMETUpeD
+    ↳ xuped 01 — interfaz xGNUpeD / COMM
+        ↳ duped 01 — interfaz Dernel / ADMIN
+            ↳ pid 01 — interfaz Trilobytes
+~~~
+
+El esquema representa relaciones de anclaje, no parentesco de procesos, orden rígido de todos los hilos ni concesión automática de privilegios. Trilobytes mantiene su función transversal y la triple delegación positiva para intermediación; su anclaje al Dernel no convierte a ADMIN en soberano sobre ROOT o COMM. Alfa no se redefine como quinto anillo ni se altera el horizonte IPU.
+
+**Contraste asistido:** son anillos lógicos maGNUx, no una asignación de CPL x86. Linux x86_64 convencional ejecuta el núcleo en CPL 0 y los procesos de usuario en CPL 3; las interfaces pueden ensayarse en espacio de usuario con protección material del kernel. Identificador lógico, PID/TID Linux, credencial, contrato y capacidad efectiva son entidades distintas. No se presupone el uso de los cuatro anillos físicos.
+
+## 2. Cuatro modos de arranque
+
+| Selección | Interfaz/entorno | Finalidad |
+|---|---|---|
+| ROOT (Kernel) | xMETUpeD | Intervención material sin depender de COMM o ADMIN operativos. |
+| COMM | xGNUpeD | Intervención comunicativa y distributiva. |
+| ADMIN (Dernel) | xSYSUpeD | Intervención administrativa. |
+| Normal | Trilobytes | Inicialización ordinaria y sesión. |
+
+El autor inicialmente propone xMETUpeD o xMETALUpeD; se utiliza xMETUpeD según la formulación final. xSYSUpeD designa el entorno de arranque ADMIN, no reemplaza el nombre Dernel de la interfaz del anillo 2. Sus funciones específicas y dependencias quedan abiertas. No se deduce que COMM o ADMIN puedan operar sin el fundamento inferior.
+
+El PID 1 propiamente hablando corresponde, según el autor, a la carga ordinaria con Trilobytes; los otros arranques ofrecen asistentes especializados, no cuatro inits ordinarios equivalentes. En la realización Linux, cada arranque necesita un proceso inicial real (PID 1 del espacio de PID inicial), incluso en recuperación, con las responsabilidades de init. No se asigna automáticamente ese PID a Trilobytes ni se identifica pid 01 con él. Los asistentes ofrecen ayudas contextuales consultables desde terminal; no se exige IA ni se presume que Alfa esté operativo.
+
+## 3. xMETUpeD, /boot/metal/ y /LoaD/
+
+**Aportación del autor:** cuando el kernel está al descubierto, xMETUpeD carga /boot/metal/ y ofrece una interfaz ROOT especializada, funcionalmente próxima a un initramfs de recuperación, no un entorno de navegación ordinaria. Herramientas representativas: GCC, editor básico (nano/vim u otro), gestión de archivos, mount, ls, lsblk. La asistencia orienta la intervención y ayuda a evitar errores graves sin usurpar la competencia de ROOT.
+
+La conectividad cuando COMM está caído se limita a la interfaz de red y a los orígenes oficiales necesarios para recuperar las distribuciones compatibles y capacidades de conmutación elegidas. «95 % capado / 5 % restante» es orientativo, no una métrica. **Propuesta asistida:** estudiar resolución y acceso autorizados, autenticidad de artefactos, verificación de firmas y claves, restricciones exigibles y recuperación sin dependencia circular de COMM. La ausencia de COMM por sí sola no restringe la red Linux.
+
+/boot/metal/ conserva sus declaraciones persistentes y adquiere la responsabilidad de orientar el estado de kernel al descubierto. No se afirma que el kernel interprete ficheros arbitrarios directamente, que todo el entorno resida en initramfs ni que /boot esté accesible sin controladores y localización de almacenamiento.
+
+Desde xMETUpeD se inicializa el acceso a /LoaD/ para consultar el despliegue distributivo aunque sus capacidades estén desengranadas. No se obliga a arrancar xGNUpeD o constituir ADMIN para inspeccionar o reparar material distributivo. El mecanismo de inicialización no está decidido. Véase [compatibilidad /LoaD/](../notas/load-compatibilidad-xgnuped.md).
+
+## 4. Dernel, instancias y contrato de preempción
+
+**Aportación del autor:** se consideró tratar el kernel como objeto y su ejecución como instancia; se descartó esa orientación por su dependencia temprana de arranque y las dificultades del modelo de objetos antes de constituirse el fundamento material. Se traslada la concepción al Dernel. El Dernel crea instancias administrativas y xGNUpeD asigna un ID administrativo por cada instancia, sin necesitar interpretar su organización interna. En el diálogo aparece «OD administrativo» tras la referencia a ID; se conserva el sentido de identificación por instancia, no se establece un segundo tipo de identificador. No se determina aún si duped 01 es el primer identificador de esa misma serie o un anclaje de naturaleza distinta.
+
+El autor plantea un contrato de ADMIN a nivel de preempción. **P (inferencia asistida):** estudiar si cada instancia puede declarar necesidades de precedencia, tiempo o presupuesto de ejecución mediante contratos asociados a su ID. xGNUpeD reconoce al interlocutor y articula la negociación; Dernel conserva la constitución y administración interna; ROOT decide la admisión material y aplica las garantías del planificador. La prioridad semiótica o administrativa no equivale por sí sola a prioridad de hilo ni permite interrumpir arbitrariamente el núcleo.
+
+No se afirma que existan múltiples copias del Dernel completo, que cada instancia sea un proceso, que la numeración sea global, ni que cada objeto tenga necesariamente un contrato individual de planificación. Estudiar identidad estable y generación, ciclo de vida, autenticación, revocación, colisiones, traducción a procesos/grupos y limpieza ante terminación. Un ID es referencia, no prueba de autenticidad, licencia ni reserva de recursos.
+
+**D:** Linux proporciona precedentes técnicos: [SCHED_DEADLINE](https://docs.kernel.org/6.18/scheduler/sched-deadline.html) expresa presupuesto, plazo y período para tareas con admisión; [cgroup v2](https://docs.kernel.org/6.18/admin-guide/cgroup-v2.html) organiza procesos y distribuye recursos jerárquicamente. No equivalen al modelo de objetos del Dernel; tampoco todos los controladores regulan todas las clases de planificación.
+
+## 5. Relación con el corpus y preguntas abiertas
+
+Se preservan las tres autoridades, la configuración ADMIN de los demonios levantados por COMM, la función no soberana de Trilobytes y Alfa y la continuidad de las actividades concurrentes. Los cuatro modos son rutas de arranque/intervención; los cuatro anillos son una ordenación lógica, no cuatro autoridades ni cuatro kernels.
+
+La [metaconfiguración](../notas/metaconfiguracion-xgnuped.md) estudia el potencial dinámico de xGNUpeD y /LoaD/ sobre un mismo kernel. No confundir contratos de instancia con cambio global del modelo de preempción.
+
+**Pendiente:** dependencia mínima de cada modo, supervivencia de los anclajes, separación de privilegios, correspondencia de identificadores, representación de fallos, recuperación segura, contratos de preempción y pruebas de continuidad. La precisión del 29-11 sobre Token, Feed y tablas semióticas permanece en el [epílogo](../manifesto/EPILOGO.md) con evidencia R, hasta recuperar el diálogo íntegro. Ningún mecanismo se acredita implementado por esta publicación.
+
+Antecedentes: [estratos](03-estratos.md), [inicio estratificado](04-inicio-sistema.md), [bus de arranque](05-bus-arranque.md), [xGNUpeD](../identidad/07-xgnuped.md), [Dernel](../identidad/09-dernel.md), [Trilobytes](../identidad/08-trilobytes.md).

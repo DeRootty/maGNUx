@@ -184,6 +184,16 @@ El autor asigna a Alfa la función de diagnosticar si la versión compilada, con
 
 Véase [RAM semiótica y demonios de negociación](../identidad/07-xgnuped.md#ram-semiótica-y-demonios-de-negociación) y [direccionamiento semiótico de RAM](../arquitectura/03-estratos.md#direccionamiento-semiótico-de-ram).
 
+#### 1 de diciembre — anclajes constitutivos, instancias y potencial dinámico
+
+**Evidencia:** diálogo directo recuperado del 01-12-2026; la recuperación exhaustiva de otras salas y del informe íntegro de investigación avanzada queda pendiente. Punto de partida: [master be63540](https://github.com/DeRootty/maGNUx/commit/be63540203c0f03e2ed618a123047b02345067ab), posterior a la certificación Alfa/RGBA y GCC 0151–0158.
+
+**Aportación del autor:** cuatro modos de inicio (ROOT xMETUpeD, COMM xGNUpeD, ADMIN xSYSUpeD, normal Trilobytes), asistentes especializados y PID 1 de la ruta ordinaria; xMETUpeD carga /boot/metal/ para el kernel al descubierto y permite inicializar /LoaD/ sin engranar las capacidades distributivas. /LoaD/ explica la interacción xGNUpeD–kernel; la metaconfiguración busca cambiar su comportamiento sin recompilarlo. El audio de baja latencia es solo un ejemplo; el objetivo es todo el potencial dinámico de xGNUpeD. El autor confirma la pertinencia de estudiar la negociación concurrente y traslada el paradigma objeto/instancia del kernel al Dernel por las dificultades del arranque temprano. xGNUpeD asigna un ID administrativo por instancia constituida por Dernel. Se plantea el contrato ADMIN a nivel de preempción. Formulación final: anillo 0 kernel/xMETUpeD; anillo 1 xuped 01/xGNUpeD; anillo 2 duped 01/Dernel; anillo 3 pid 01/Trilobytes.
+
+**Giros asistidos:** distinguir anillos lógicos de CPL físicos, anclaje de PID Linux y de autorización; separar compilación kernel, compilación xGNUpeD, arranque, metaconfiguración y conmutación; identificar ámbitos de modificación global/local y límites de PREEMPT_RT. La encapsulación de instancias evita que COMM deba administrar su organización interna.
+
+**Derivas abiertas:** contratos por instancia, correspondencia con tareas/grupos, negociación de necesidades concurrentes, retorno verificable y evidencia para Alfa y los laboratorios. No se aprueba una estructura para Token/Feed, un esquema de IDs, múltiples Dernel completos ni un planificador propio. La entrada R del 29-11 permanece sin elevar su grado de evidencia. [Documento constitutivo](../arquitectura/08-anillos-anclajes-arranque.md) · [Cuaderno de metaconfiguración](../notas/metaconfiguracion-xgnuped.md).
+
 ## 3. Sentido orgánico de la evolución
 
 El itinerario de maGNUx puede sintetizarse en la siguiente secuencia conceptual:
