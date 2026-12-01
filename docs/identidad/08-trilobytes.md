@@ -174,6 +174,10 @@ En una implementación inicial, Trilobytes podría apoyarse en mecanismos existe
 
 ---
 
+## Anclaje e inicio ordinario (01-12-2026)
+
+El autor sitúa a Trilobytes como interfaz del anillo lógico 3, con anclaje pid 01 al Dernel; la ruta normal carga el init ordinario. La correspondencia con PID 1 real queda abierta. Se mantienen función transversal y triple delegación para intermediación, sin convertir el anclaje en subordinación de ROOT a ADMIN. [Cuatro anillos y arranques](../arquitectura/08-anillos-anclajes-arranque.md).
+
 ## Cuándo actúa
 
 Trilobytes actúa en el umbral entre Host y Guest:

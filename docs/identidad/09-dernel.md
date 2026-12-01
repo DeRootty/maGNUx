@@ -258,6 +258,10 @@ El contrato inicial que permite levantar esos demonios antes de la habilitación
 
 La coexistencia propuesta de DebianZ, GentooZ y SteamZ OS exige que Dernel configure los demonios de negociación levantados por xGNUpeD y establezca las condiciones administrativas de servicios, licencias, cuotas y dependencias dentro de los límites concedidos. El usuario puede solicitar la selección de una perspectiva mediante COMM sin invocar ADMIN para esa selección ordinaria; no puede por ello alterar las garantías administrativas de otro dominio. Un servicio de DebianZ no se desactiva por cambiar de perspectiva a SteamZ OS. Los cambios de configuración que excedan los contratos vigentes requieren las autorizaciones competentes. Véase [coexistencia de semiosis](07-xgnuped.md#coexistencia-de-semiosis-bajo-contrato).
 
+## Instancias administrativas y preempción (01-12-2026)
+
+El autor traslada al Dernel el paradigma de objeto e instancia descartado para el kernel temprano. xGNUpeD asigna un ID administrativo por instancia constituida por Dernel; duped 01 ancla Dernel a COMM. El contrato ADMIN a nivel de preempción queda por especificar, bajo arbitraje material de ROOT. No se presupone equivalencia ID–PID, una multiplicidad de Dernel completos ni una reserva de CPU por el mero ID. [Anillos y contratos de instancia](../arquitectura/08-anillos-anclajes-arranque.md).
+
 ## Contrato operativo
 
 El Dernel concede licencia bajo contrato.

@@ -549,6 +549,10 @@ La [propuesta académica de soberanía contributiva y reciprocidad económica](0
 
 ---
 
+## Ampliación del 01-12-2026 — anclajes y metaconfiguración
+
+El autor precisa cuatro anillos lógicos de operación: 0 kernel (interfaz xMETUpeD), 1 xuped 01 (xGNUpeD), 2 duped 01 (Dernel), 3 pid 01 (Trilobytes). No son cuatro autoridades ni necesariamente los anillos físicos de la CPU. El Dernel constituye instancias con identificación administrativa individual asignada por xGNUpeD; el contrato de ADMIN a nivel de preempción se abre a investigación sin trasladar la soberanía material. /boot/metal/ orienta la recuperación ROOT y /LoaD/ declara directrices distributivas de interacción con el kernel. La metaconfiguración aspira a explotar el potencial dinámico de xGNUpeD sobre un mismo kernel, no solo el caso ilustrativo de baja latencia. Véanse [anillos y arranque](../arquitectura/08-anillos-anclajes-arranque.md) y [metaconfiguración](../notas/metaconfiguracion-xgnuped.md); no constituyen implementación demostrada.
+
 ## Epílogo y notas
 
 Consulta el [epílogo abierto del manifiesto](EPILOGO.md) para conocer la genealogía de los postulados, las aportaciones del autor y del diálogo asistido, y las derivas conceptuales sujetas a futuras revisiones.

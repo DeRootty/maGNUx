@@ -327,6 +327,10 @@ Véanse el [modelo ecológico RGBA](../manifesto/04-modelo-ecologico-rgba.md) y 
 
 ---
 
+## Anillos lógicos y anclajes (01-12-2026)
+
+Los tres estratos de autoridad se mantienen. El autor distingue cuatro anillos operativos y sus interfaces: kernel/xMETUpeD, xuped 01/xGNUpeD, duped 01/Dernel y pid 01/Trilobytes. El cuarto anillo no constituye una cuarta autoridad. [Formulación y límites](08-anillos-anclajes-arranque.md).
+
 ## Criterio de aceptación conceptual
 
 La arquitectura de estratos queda correctamente formulada si permite responder:

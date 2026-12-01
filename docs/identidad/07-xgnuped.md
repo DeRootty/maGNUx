@@ -292,6 +292,10 @@ Por eso la comparación con systemd es razonable, pero xGNUpeD es más que un ge
 
 ---
 
+## Metaconfiguración y anclajes (01-12-2026)
+
+xGNUpeD se ancla a xMETUpeD mediante xuped 01; asigna un ID administrativo a cada instancia creada por Dernel. No necesita gestionar la estructura interna de ADMIN. /LoaD/ declara cómo interactuar con el kernel para utilizar las capacidades distributivas admitidas. La finalidad es el potencial dinámico general de xGNUpeD, incluida la negociación concurrente; la baja latencia es un ejemplo. Véanse [anillos](../arquitectura/08-anillos-anclajes-arranque.md) y [metaconfiguración](../notas/metaconfiguracion-xgnuped.md). No se modifica la propiedad conmutativa ni se presume que un ID confiera permisos.
+
 ## RAM semiótica y demonios de negociación
 
 **Precisión constitutiva del autor (28-11-2026):** xGNUpeD utiliza la RAM semiótica para constituir el ámbito funcional sobre los recursos materiales de ROOT. Es xGNUpeD quien levanta los demonios encargados de negociar contratos; su configuración corresponde al ámbito de Dernel/ADMIN. La finalidad es desacoplar la evolución de estas capacidades de la evolución del código del kernel.

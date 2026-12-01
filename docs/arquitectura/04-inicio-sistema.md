@@ -381,6 +381,10 @@ Por eso `/run/maGNUx` en Zalty funciona como ensayo de raíz semiótica viva, y 
 
 ---
 
+## Precisión del autor (01-12-2026): modos e interfaces
+
+El arranque normal mediante Trilobytes activa la ruta ordinaria de init; los modos ROOT/xMETUpeD, COMM/xGNUpeD y ADMIN/xSYSUpeD ofrecen intervención especializada. Cada ruta Linux sigue necesitando PID 1 real; no se asigna de forma automática a cada identificador lógico. La secuencia de este documento expresa dependencias, no obliga a constituir todo el sistema en recuperación. Véase [anillos y anclajes](08-anillos-anclajes-arranque.md).
+
 ## Criterio de aceptación conceptual
 
 El inicio estratificado queda correctamente formulado si permite responder:

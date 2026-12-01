@@ -42,6 +42,10 @@ La documentación nueva funciona como columna vertebral. Los conceptos del corpu
 | 23 bis | Laboratorios | [Índice de laboratorios](laboratorios/README.md) | Gentoo en desarrollo; Slackware, Arch Linux y LFS en construcción. |
 | 24 | Manifiesto | [Epílogo y notas](manifesto/EPILOGO.md) | Genealogía, aportaciones y derivas; documento abierto. |
 
+## Consolidación del 01-12-2026
+
+[Anillos, anclajes y modos de arranque](arquitectura/08-anillos-anclajes-arranque.md) · [Metaconfiguración y potencial dinámico de xGNUpeD](notas/metaconfiguracion-xgnuped.md). Postulados y contraste provisional, con separación de evidencias.
+
 ## Secciones principales
 
 | Sección | Función |
