@@ -6,7 +6,7 @@
 
 ## 1. Objeto
 
-SysVinit y los scripts de Slackware son la primera semilla piloto, no la única. Se propone estudiar el patrimonio funcional de los sistemas de inicialización y supervisión existentes para abstraer su comportamiento en cuatro pasos semióticos especializados. La propiedad conmutativa exige que la operativa inicial de las identidades distributivas admitidas pueda integrarse en estos pasos sin imponer universalmente un init de origen.
+SysVinit y los scripts de Slackware son la primera semilla piloto, no la única. Se propone estudiar el patrimonio funcional de los sistemas de inicialización y supervisión existentes para abstraer su comportamiento en cuatro pasos semióticos especializados. La propiedad conmutativa exige que la operativa inicial de las identidades distributivas admitidas pueda integrarse en estos pasos sin imponer universalmente un init de origen. El objetivo se circunscribe a las comunidades que manifiesten interés voluntario en incorporarse al ecosistema maGNUx y acrediten su compatibilidad; sus variantes seguirán la [convención nominal Z](../ECOSISTEMA-Z.md). El catálogo es un horizonte de estudio y no un compromiso de adaptar unilateralmente todas las distribuciones.
 
 No se afirma que toda función de esos proyectos sea pertinente ni que deba copiarse su código. Se estudiarán adaptadores, reutilización legítima, extensiones y sustituciones según la evidencia, respetando las licencias de origen. La exclusión de Ubuntu y sus derivadas del mapa conmutativo de Zalty se mantiene; estudiar una tecnología no admite automáticamente a ninguna distribución.
 

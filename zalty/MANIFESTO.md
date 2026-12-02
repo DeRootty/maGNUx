@@ -56,6 +56,10 @@ En la fase inicial Zalty OS será un sistema de identidad única. La propiedad c
 
 Slackware, Gentoo y Arch Linux conservan su condición de referencias de investigación en el horizonte previo de maGNUx, sin que ello acredite su conmutación operativa. Debian se contempla inicialmente por su ecosistema de aplicaciones; su eventual incorporación como identidad conmutable requeriría una decisión posterior.
 
+### Adhesión voluntaria y convención Z
+
+El horizonte conmutativo se dirige a comunidades interesadas voluntariamente en participar en maGNUx. Sus variantes acreditadas incorporarán Z como sufijo del nombre propio de la distribución (por ejemplo, ArchZ Linux o VoidZ Linux), no de la denominación genérica Linux. Véase [Ecosistema maGNUx — adhesión voluntaria y convención nominal Z](ECOSISTEMA-Z.md). Los ejemplos no acreditan adhesiones reales.
+
 ## 6. Competencias y desarrollo
 
 - [xMETUpeD](components/xMETUpeD/README.md): interfaz del ámbito ROOT.
