@@ -45,7 +45,7 @@ La lectura principal del repositorio empieza aquí y continúa en `docs/`:
 10 bis. [Alfa: identidad, propietario y contextos terminales](docs/identidad/12-usuario-alfa.md)
 10 ter. [Dominio Alfa: seL4, NPU, GPU y arranque](docs/arquitectura/07-dominio-alfa.md)
 10 quater. [Alfa: observabilidad y evidencia DevOps](docs/propuesta-tecnica/04-alfa-observabilidad-spec.md)
-11. [Zalty](zalty/readme.md)
+11. [Zalty](zalty/readme.md) · [Componentes de Zalty OS](zalty/components/README.md)
 12. [Initramfs de Zalty](zalty/initramfs/README.md)
 13. [Prototipo HostID v0.1](zalty/initramfs/prototipo-hostid-v0.1/README.md)
 14. [GCC ES Técnico](docs/gcc/README.md) — [Índice de unidades disponibles](docs/gcc/docs/README.md)

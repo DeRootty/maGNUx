@@ -12,6 +12,7 @@ Zalty no sustituye el manifiesto maGNUx. Lo implementa, lo prueba y lo somete a 
 |---|---|
 | [Fases de implementación](fases/readme.md) | Hoja de ruta experimental. |
 | [Initramfs](initramfs/README.md) | Laboratorio de arranque temprano. |
+| [Componentes de Zalty OS](components/README.md) | Espacios de desarrollo de xMETUpeD, xGNUpeD, Dernel y Trilobytes. |
 | [Identidades y nodos semióticos](identidades_zalty.md) | Relaciones entre ROOT, ADMIN y COMM y ficha conceptual de nodo. |
 
 ## Lectura didáctica: el campamento y el nodo
