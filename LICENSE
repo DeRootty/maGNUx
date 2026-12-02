@@ -62,6 +62,11 @@ If this repository later contains kernel-like code that exposes a syscall bounda
 
 This exception is not applied automatically. It applies only to files that explicitly declare it.
 
+AI-assisted software development notice
+--------------------------------------
+
+See AGENTS.md and the bilingual notice in README.md for the project's reciprocity request and guidance to AI agents and developers. These notices do not modify GPLv2, create additional restrictions, or override explicit per-file licenses.
+
 License text
 ------------
 
