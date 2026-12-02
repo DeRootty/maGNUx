@@ -1,0 +1,82 @@
+# Método de maduración científica, técnica y automatización evolutiva
+
+> [⬆ Notas](README.md) · [📚 Documentación](../README.md) · [🏠 Inicio](../../README.md)
+
+**Fecha:** 02-12-2026. **Estado:** método aprobado para el trabajo documental; hipótesis de automatización evolutiva y programa experimental sin resultados nuevos. [Epílogo](../manifesto/EPILOGO.md).
+
+## 1. Del recorrido humano al procedimiento reproducible
+
+El autor propone caminar «a patita» una y otra vez por el proceso de investigación hasta reconocer qué partes son discretas, repetitivas, formalizables y automatizables. La repetición permite descubrir regularidades y límites; no demuestra por sí sola que una operación sea correcta o que una máquina la ejecute mejor. El propósito es reducir el fallo, hacer reproducible el recorrido y abrir la posibilidad de que las máquinas propongan mejoras a sus propios mecanismos.
+
+La coherencia estructural de competencias discretas permite deducir nuevas partes o especializaciones de un sistema. Es distinta de la concurrencia temporal de condiciones tecnológicas y de su viabilidad económica. [Horizonte de hardware](horizonte-hardware-zalty.md). Las máquinas de Turing son un modelo formal de computación; las realizaciones especializadas podrían ser procedimientos de software, máquinas de estados o circuitos dedicados. No toda operación discreta es computable, toda recurrencia es automatizable de forma útil ni toda automatización mejora un sistema. Las condiciones, entradas, salidas, invariantes, tratamiento de fallos y criterios de aceptación deben quedar explícitos.
+
+~~~text
+Hipótesis → fundamentación → postulado / pregunta de laboratorio
+          → diseño → ejecución → evidencia (positiva, negativa, inconcluyente)
+          → contraste y reproducción → integración o revisión del corpus
+          → formalización de regularidades → automatización contrastada
+          → observación de ejecución → propuestas de mejora → nuevo ciclo
+~~~
+
+No es un embudo lineal: un postulado arquitectónico expresa una decisión de diseño, no la conclusión de una prueba; una prueba negativa puede obligar a corregir hipótesis o delimitar una teoría. El corpus teórico no es una colección de éxitos sino un cuerpo de relaciones y límites fundamentados, capaz de orientar y explicar el comportamiento de un sistema. El número de pruebas no sustituye calidad, independencia, cobertura, reproducibilidad ni capacidad explicativa. Una hipótesis con fuentes documentales sigue siendo hipótesis; una prueba propuesta no es evidencia.
+
+## 2. Dos ejes de clasificación
+
+Se conserva la clasificación documental existente de cada cuaderno (D, H, P, E y las convenciones del epílogo, incluida R). No se cambia retroactivamente el significado de sus siglas. Para el registro maestro se proponen campos explícitos, no una escala única:
+
+| Tipo de entrada | Etiqueta nueva (campo tipo) | Significado |
+|---|---|---|
+| Hipótesis | H | Pregunta o explicación susceptible de contraste. |
+| Fundamentación | D | Fuente primaria o secundaria identificada y contrastada en su alcance. |
+| Postulado del autor | A | Decisión arquitectónica; no prueba de viabilidad. |
+| Inferencia asistida | I | Deducción o propuesta derivada, atribuida separadamente. |
+| Procedimiento experimental | P | Prueba propuesta o diseñada; sin resultado implícito. |
+| Evidencia | E | Artefacto y resultado de ejecución, con condiciones y límites. |
+| Integración teórica | T | Decisión fundamentada de integrar, delimitar o rectificar el corpus. |
+
+En otro campo se conserva el grado de recuperación y atribución de fuentes del epílogo; R señala recuperación parcial pendiente de corroboración, no un tipo de hipótesis. Las etiquetas nuevas no elevan automáticamente entradas antiguas ni sustituyen los identificadores GCC/Gentoo ni la distinción de evidencia histórica. La autoría y el estado de validación son campos separados.
+
+## 3. Registro maestro inicial
+
+El registro siguiente es un **índice inicial de líneas de investigación**, no inventario exhaustivo de ensayos históricos ni certificación de teoría. Los IDs M-xx son referencias editoriales nuevas. Cada línea puede contener varios ensayos; no se suma una fila como un ensayo. No se contabiliza un ensayo sin identificador, protocolo y artefacto.
+
+| ID | Línea / postulado o hipótesis | Fundamento disponible | Pruebas propuestas / referencia | Estado inicial de este registro |
+|---|---|---|---|---|
+| M-01 | Transversalidad, lobbies y barrera de coherencia | [Anillos](../arquitectura/08-anillos-anclajes-arranque.md), [definición](../arquitectura/09-transversalidad-semiotica.md) | TS-P01–03, TS-P06 | A/P; sin nueva E |
+| M-02 | Polarización y fundamento sistémico de Alfa | [Transversalidad](../arquitectura/09-transversalidad-semiotica.md), [evidencia Alfa](../propuesta-tecnica/04-alfa-observabilidad-spec.md) | TS-P04–05 | A/H/P; sin nueva E |
+| M-03 | Coexistencia y metaconfiguración del mismo kernel | [Nota técnica](metaconfiguracion-xgnuped.md) | Programa A/B/A y concurrencia | A/D/P; sin nueva E |
+| M-04 | Continuidad, suficiencia y ventana testigo | [Hélice](../manifesto/04-helice-alfa-continuidad.md), [horizonte](../manifesto/05-horizonte-identidad-temporal.md) | Z-H existentes; observabilidad | H/P; sin nueva E |
+| M-05 | Automatización especializada de recorridos de ingeniería | Este método; [laboratorios](../laboratorios/README.md) | ME-P01–03 | A/H/P; sin nueva E |
+| M-06 | Especialización identitaria / IPU | [Horizonte de hardware](horizonte-hardware-zalty.md) | Z-H06 como pregunta futura condicionada | H de horizonte; sin nueva E |
+| M-07 | Trazabilidad de constitución del kernel | [Cuadernos GCC](gcc/README.md), [Gentoo](../laboratorios/gentoo/README.md) | G01–G04; conservar IDs existentes | D/P según cuadernos; sin recuento nuevo |
+
+Un registro de prueba individual deberá relacionar: ID estable, hipótesis/postulado y referencias exactas (versión/commit), autoría, procedimiento y prerequisitos, versión del protocolo, criterios y umbrales previos, controles, datos/artefactos y hashes cuando proceda, entorno y configuración, resultado y limitaciones, ejecución/reproducción, revisión y decisión de incorporación al corpus con justificación. No se requiere aquí formato de base de datos ni API. Un mismo artefacto puede respaldar más de una hipótesis; se cuentan identificadores únicos y se mantiene la relación muchos a muchos.
+
+| Indicador para futuras revisiones | Regla de cómputo | Valor de esta actualización |
+|---|---|---|
+| Pruebas postuladas | IDs de preguntas experimentales distintas | Sin censo global |
+| Pruebas diseñadas | Protocolos completos, versionados y con criterio previo | Sin censo global |
+| Pruebas ejecutadas | Ejecuciones con evidencia recuperable; distinguir IDs de ensayos y repeticiones | 0 nuevas |
+| Pruebas reproducidas independientemente | Replicaciones revisadas, con condiciones y discrepancias | 0 nuevas |
+| Resultados favorables, refutaciones e inconcluyentes | Clasificar por hipótesis y alcance, no por deseo del autor | 0 nuevos |
+| Pruebas incorporadas al corpus teórico | IDs cuya evidencia ha pasado una decisión de revisión T | 0 nuevas |
+
+No implica que el repositorio no contenga trabajos o evidencias anteriores; no se ha auditado aquí el censo histórico. No se introduce una tasa artificial de madurez ni se da por formalizado un corpus integral. Conservar evidencia negativa y registrar cambios de criterio en vez de reetiquetar resultados antiguos.
+
+## 4. De la investigación manual a Alfa
+
+**Postulado del autor:** el recorrido que hoy hacemos manualmente constituye la referencia del conocimiento que se quiere hacer automatizable; Alfa es una IA sistémica capaz de inferir desde el metal por contratos y semiosis. La metodología define sus condiciones de investigación: discriminar conocimiento, hipótesis, prueba, evidencia e insuficiencia de información.
+
+**Propuesta asistida:** separar automatización operativa (ejecución de procedimientos definidos) y automatización evolutiva (observación de recurrencias, propuestas de mejora y generación de preguntas de contraste). La segunda no es autorización automática para modificar su código, contratos, privilegios, política, firmware o criterios de aceptación. Mantener separación entre proponente, verificador y autoridad competente; validar fuera del ámbito que propone cuando sea necesario. Los cambios candidatos se ensayan con recursos y mandato autorizados, control de versiones, evidencia reproducible, límites de impacto y mecanismos de restitución. No se presume que Alfa pueda cambiar autónomamente su propia constitución.
+
+La polarización semiótica y la transparencia de Trilobytes permiten orientar las inferencias hacia ámbitos y relaciones legitimados; el proceso de investigación aporta criterios para contrastar y abstenerse. [Definición constitutiva](../arquitectura/09-transversalidad-semiotica.md). La hélice de continuidad incluye, por tanto, el aprendizaje sobre los métodos empleados para mejorar el sistema, no solo el cambio de versión del sistema.
+
+## 5. Pruebas de método (P)
+
+- ME-P01: elegir una tarea ya recorrida manualmente, por ejemplo inventario y verificación de un artefacto de compilación o navegación documental; especificar entradas, salidas, invariantes y fallos. Comparar procedimiento manual y automatizado con casos normales, ambiguos y negativos, medir reproducibilidad, errores, coste y tiempo. No seleccionar solo casos favorables.
+- ME-P02: en un entorno de ensayo y con datos controlados, registrar observaciones de un procedimiento repetitivo y generar una propuesta de mejora; separar evidencia, hipótesis y cambio candidato. Comparar con referencia humana y criterios prefijados. Verificar que la máquina puede declarar insuficiencia y que no puede aplicarse una modificación sin autorización.
+- ME-P03: someter una propuesta de mejora a validación independiente, casos de regresión, rollback cuando sea posible y revisión del corpus. Incluir mejora falsa o perjudicial para demostrar rechazo. Medir beneficio y daño, no únicamente velocidad.
+
+Los IDs y las métricas son propuestas; faltan protocolos cerrados, umbrales y ejecución. Gentoo mantiene prioridad metodológica; Slackware, Arch y LFS conservan sus alcances y no reciben resultados extrapolados. El trabajo GCC continúa como corpus separado; no se cambia su cola por esta aprobación.
+
+**maGNUx declara; Zalty ensaya; la evidencia corrige; el corpus madura.**
