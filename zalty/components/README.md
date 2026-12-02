@@ -11,4 +11,6 @@ Espacios reservados para el código de los componentes de Zalty OS. maGNUx decla
 | [Dernel](Dernel/README.md) | ADMIN | Espacio inicial |
 | [Trilobytes](Trilobytes/README.md) | Representación y coherencia de sesión | Espacio inicial |
 
+La nomenclatura constitutiva actual es xMETUpeD/xuped 01, xGNUpeD/guped 01, Dernel/duped 01 y Trilobytes/pid 01. Véase [programa de reingeniería de la inicialización](../reingenieria/README.md).
+
 No se declara todavía ninguna implementación, dependencia de compilación o interfaz estable. El arranque experimental existente se conserva en [initramfs](../initramfs/README.md). Cualquier futura migración a repositorios independientes deberá preservar el historial y coordinar la integración con Zalty.

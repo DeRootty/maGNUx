@@ -4,6 +4,8 @@
 
 **Fecha:** 2 de diciembre de 2026. **Estado:** declaración de intenciones y programa experimental; no certificación de una distribución ya operativa.
 
+**Desarrollo asociado:** [Reingeniería de la inicialización y cuatro demonios constitutivos](reingenieria/README.md). Este programa conserva la identidad única inicial y la exclusión conmutativa declarada en este manifiesto.
+
 ## 1. Identidad propia
 
 Zalty OS nace como la distribución GNU/Linux experimental destinada a materializar y contrastar la arquitectura maGNUx. Su intención inicial es componer un sistema de identidad propia sobre una base de procedencia Slackware, incorporando Portage de Gentoo como motor de construcción y gestión del software, conforme a una política de integración propia.

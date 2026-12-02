@@ -6,6 +6,10 @@
 
 ## 1. Formulación constitutiva del autor
 
+**Rectificación posterior del 02-12-2026, vigente:** los cuatro demonios propios de los anillos 0–3 son respectivamente xuped 01 (xMETUpeD), guped 01 (xGNUpeD), duped 01 (Dernel) y pid 01 (Trilobytes). Esta correspondencia prevalece sobre las asociaciones históricas de la tabla y los lobbies que se conservan debajo. Los tres contratos de transparencia no se identifican automáticamente con nombres de demonios. Véase [programa de reingeniería](../../zalty/reingenieria/README.md). La relación concreta entre servicios y anclajes de interlocución queda por formalizar.
+
+### Formulación histórica anterior a la rectificación
+
 | Anillo | Fundamento/anclaje | Interfaz | Ámbito |
 |---:|---|---|---|
 | 0 | kernel | xMETUpeD | ROOT |

@@ -2,7 +2,7 @@
 
 > [🏠 Inicio](README.md) · [Auditoría de publicación](docs/gestion-ramas.md) · [Certificación Alfa/RGBA](docs/certificacion-ramas-alfa-rgba.md)
 
-**Instantánea:** 2 de diciembre de 2026, refundición de Alfa, Trilobytes, método y horizonte IPU; incorporación del RRPAC, artículo de horizonte Alfabeth y política de inferencia y emancipación de licencia y espacios de desarrollo y manifiesto de Zalty sobre [master anterior](https://github.com/DeRootty/maGNUx/commit/ec2355b1c2c5ed41c1b7c3f92158def2b36fc43c). Inventario: 321 entradas, 260 archivos y 61 directorios. No constituye prueba de contenido o ejecución. El historial conserva los inventarios anteriores.
+**Instantánea:** 2 de diciembre de 2026, refundición de Alfa, Trilobytes, método y horizonte IPU; incorporación del RRPAC, artículo de horizonte Alfabeth y política de inferencia y emancipación de licencia y espacios de desarrollo y manifiesto de Zalty sobre [master anterior](https://github.com/DeRootty/maGNUx/commit/ec2355b1c2c5ed41c1b7c3f92158def2b36fc43c). Inventario: 323 entradas, 261 archivos y 62 directorios. No constituye prueba de contenido o ejecución. El historial conserva los inventarios anteriores.
 
 ```text
 .
@@ -326,5 +326,7 @@
     ├── MANIFESTO.md
     ├── objetivos_zalty.md
     ├── presentacion.md
+    ├── reingenieria/
+    │   └── README.md
     └── readme.md
 ```
