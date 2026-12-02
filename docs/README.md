@@ -41,6 +41,7 @@ La documentación nueva funciona como columna vertebral. Los conceptos del corpu
 | 23 | Herramientas GNU | [GCC ES Técnico](gcc/README.md) · [Índice](gcc/docs/README.md) | Documentación técnica en español sobre GCC, compilación y cadena de herramientas. |
 | 23 bis | Laboratorios | [Índice de laboratorios](laboratorios/README.md) | Gentoo en desarrollo; Slackware, Arch Linux y LFS en construcción. |
 | 24 | Manifiesto | [Epílogo y notas](manifesto/EPILOGO.md) | Genealogía, aportaciones y derivas; documento abierto. |
+| 24 bis | Notas | [Registro de rectificaciones (RRPAC)](notas/registro-rectificaciones-rrpac.md) | Índice provisional de rectificaciones, precisiones y ajustes del 30-11 al 02-12-2026. |
 
 ## Consolidación del 01-12-2026
 

@@ -39,7 +39,7 @@ La lectura principal del repositorio empieza aquí y continúa en `docs/`:
 13. [Prototipo HostID v0.1](zalty/initramfs/prototipo-hostid-v0.1/README.md)
 14. [GCC ES Técnico](docs/gcc/README.md) — [Índice de unidades disponibles](docs/gcc/docs/README.md)
 14 bis. [Laboratorios de investigación](docs/laboratorios/README.md) — Gentoo, Slackware, Arch Linux y LFS (fundamento del kernel).
-15. [Epílogo y notas](docs/manifesto/EPILOGO.md) — evolución orgánica, autoría y cuestiones abiertas · [Cuaderno de investigación](docs/notas/README.md) · [Notas GCC por laboratorio](docs/notas/gcc/README.md).
+15. [Epílogo y notas](docs/manifesto/EPILOGO.md) — evolución orgánica, autoría y cuestiones abiertas · [Cuaderno de investigación](docs/notas/README.md) · [Notas GCC por laboratorio](docs/notas/gcc/README.md) · [Registro de rectificaciones (RRPAC)](docs/notas/registro-rectificaciones-rrpac.md).
 
 ## Nueva base constitutiva: Commonwealth del silicio
 

@@ -2,7 +2,7 @@
 
 > [🏠 Inicio](README.md) · [Auditoría de publicación](docs/gestion-ramas.md) · [Certificación Alfa/RGBA](docs/certificacion-ramas-alfa-rgba.md)
 
-**Instantánea:** 2 de diciembre de 2026, refundición de Alfa, Trilobytes, método y horizonte IPU sobre [master anterior](https://github.com/DeRootty/maGNUx/commit/ec2355b1c2c5ed41c1b7c3f92158def2b36fc43c). Inventario: 306 entradas, 250 archivos y 56 directorios. No constituye prueba de contenido o ejecución. El historial conserva los inventarios anteriores.
+**Instantánea:** 2 de diciembre de 2026, refundición de Alfa, Trilobytes, método y horizonte IPU; incorporación del RRPAC sobre [master anterior](https://github.com/DeRootty/maGNUx/commit/ec2355b1c2c5ed41c1b7c3f92158def2b36fc43c). Inventario: 307 entradas, 251 archivos y 56 directorios. No constituye prueba de contenido o ejecución. El historial conserva los inventarios anteriores.
 
 ```text
 .
@@ -225,7 +225,8 @@
 │   │   ├── load-compatibilidad-xgnuped.md
 │   │   ├── metaconfiguracion-xgnuped.md
 │   │   ├── metodologia-investigacion.md
-│   │   └── README.md
+│   │   ├── README.md
+│   │   └── registro-rectificaciones-rrpac.md
 │   ├── propuesta-tecnica/
 │   │   ├── 00-resumen-ejecutivo.md
 │   │   ├── 01-xgnuped-spec.md

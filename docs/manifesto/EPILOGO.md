@@ -13,6 +13,8 @@
 
 El [cuaderno de notas de investigación](../notas/README.md) complementa este epílogo con observaciones técnicas separadas de los postulados del manifiesto. Su primera área es [GCC y sus laboratorios](../notas/gcc/README.md).
 
+El [Registro de rectificaciones, precisiones y ajustes conceptuales (RRPAC)](../notas/registro-rectificaciones-rrpac.md) conserva un índice provisional de 16 intervenciones entre el 30 de noviembre y el 2 de diciembre de 2026. Es un complemento de la genealogía, no una transcripción ni una modificación de los postulados; queda pendiente de cotejo con el bruto conversacional.
+
 Este epílogo conserva la memoria del proceso intelectual que ha dado forma a maGNUx (*managed GNU Linux*). No pretende clausurar el manifiesto, sino dejar constancia de cómo sus postulados han evolucionado mediante la reflexión de su autor, el contraste técnico y el diálogo asistido por inteligencia artificial.
 
 Las ideas aquí recogidas no nacieron como un cuerpo doctrinal acabado. Cada etapa ha planteado problemas cuya resolución ha permitido descubrir nuevas relaciones, revisar interpretaciones anteriores y ampliar el horizonte del proyecto. Se distinguen, por ello, los postulados del autor, las aportaciones de ChatGPT como instrumento de contraste y formalización, y las derivas conceptuales surgidas de esa interacción.

@@ -17,6 +17,7 @@ El manifiesto no es todavía una implementación. Es la declaración de por qué
 | 3 ter | [05 — Identidad en transformación y procesamiento identitario](05-horizonte-identidad-temporal.md) | Conmutación distributiva, modos Alfa/Trilobytes, IPU y ventana testigo; programa falsable de Zalty. |
 | 4 | [03 — Soberanía contributiva y reciprocidad económica](03-reciprocidad-economica-computacional.md) | Artículo académico: trazabilidad de aportaciones, valoración asistida por IA, gobernanza y sostenibilidad del software libre. |
 | 5 | [Epílogo y notas](EPILOGO.md) | Genealogía cronológica, aportaciones del autor y del diálogo asistido; documento abierto. |
+| 5 bis | [Registro de rectificaciones (RRPAC)](../notas/registro-rectificaciones-rrpac.md) | Índice provisional de ajustes conceptuales y trazabilidad del diálogo. |
 
 ## Definiciones vigentes del 02-12-2026
 

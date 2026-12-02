@@ -1,0 +1,52 @@
+# maGNUx — Registro de rectificaciones, precisiones y ajustes conceptuales (RRPAC)
+
+> [Notas de investigación](README.md) · [Epílogo](../manifesto/EPILOGO.md) · [Documentación](../README.md) · [Inicio](../../README.md)
+
+**Estado:** provisional, 2 de diciembre de 2026. **Ámbito:** conversación «Analiza estado GitHub», 30/11–02/12/2026. Reconstrucción a partir de fragmentos recuperados, no transcripción íntegra. Numeración editorial propuesta; no presupone que todas las entradas sean errores del asistente. Las fechas corresponden al día de la intervención.
+
+| ID | Fecha | Naturaleza | Criterio recuperado |
+|---|---|---|---|
+| R-001 | 30/11 | Ajuste de prioridad | Pausar GCC y nuevas inferencias durante la certificación de Alfa/RGBA; reanudar después de autorización. |
+| R-002 | 30/11 | Criterio metodológico | Separar hipótesis, evidencia y experimentos. No convertir una inferencia en resultado certificado. |
+| R-003 | 01/12 | Precisión | ROOT–xMETUpeD; COMM–xGNUpeD; ADMIN–xSYSUpeD; usuario normal–Trilobytes. Dernel es el ámbito administrativo, no confundirlo con su interfaz. |
+| R-004 | 01/12 | Precisión | /boot/metal como base material de arranque; /LoaD como acceso distributivo desengranado y mediación de interacción con el kernel. |
+| R-005 | 01/12 | Rectificación explícita | La baja latencia solo ejemplifica el potencial de LoaD; no es su propósito exclusivo. |
+| R-006 | 01/12 | Ampliación | Exponer el potencial dinámico de xGNUpeD sobre un kernel común. Metaconfiguración como hipótesis de investigación, no capacidad ya demostrada. |
+| R-007 | 01/12 | Precisión | Cada instancia Dernel dispone de ID administrativo. |
+| R-008 | 01/12 | Rectificación explícita | Anillo 0: kernel/xMETUpeD. Anillo 1: xuped 01/xGNUpeD. Anillo 2: duped 01/Dernel. Anillo 3: pid 01/Trilobytes. |
+| R-009 | 01/12 | Precisión constitutiva | La transversalidad de Trilobytes deriva de las condiciones contractuales que habilitan su transparencia. |
+| R-010 | 01/12 | Precisión constitutiva | La transparencia de Trilobytes constituye el alcance sistémico de Alfa, que nace de Trilobytes. |
+| R-011 | 02/12 | Autorrectificación del usuario | La hipótesis de IPU física estaba exagerada: identificar y deducir partes discretas mediante métodos formales no exige necesariamente una unidad física de procesamiento nueva. |
+| R-012 | 02/12 | Ampliación metodológica | Recorrer manualmente y repetir procedimientos hasta identificar resultados y pasos discretizables. |
+| R-013 | 02/12 | Ampliación metodológica | Automatizar mediante máquinas de Turing especializadas los procedimientos suficientemente pautados. La eficiencia y reducción de fallos deben comprobarse. |
+| R-014 | 02/12 | Ampliación metodológica | Permitir que las máquinas propongan mejoras de sus procedimientos, sin equiparar propuesta y autorización. |
+| R-015 | 02/12 | Criterio de aceptación | Alfa no queda condicionado a la existencia de una IPU; inferencia desde el metal gracias a contratos y semiosis. |
+| R-016 | 02/12 | Criterio de integración | Incorporar polarización semiótica y preservar la distinción entre propuesta y autoridad. Definición exacta de polarización pendiente de cotejo literal. |
+
+## Anclajes arquitectónicos recuperados
+
+| Anillo | Entidad / anclaje | Interfaz o ámbito |
+|---|---|---|
+| 0 | kernel | xMETUpeD |
+| 1 | xuped 01 | xGNUpeD |
+| 2 | duped 01 | Dernel |
+| 3 | pid 01 | Trilobytes |
+
+No equiparar esta nomenclatura arquitectónica con los anillos de privilegio físicos de x86.
+
+## Fuentes de contraste documental
+
+Los commits fueron comprobados en la consulta de recuperación anterior. Su existencia no acredita que cada formulación del índice coincida literalmente con el original.
+
+- [Anillos, anclajes y arranque](https://github.com/DeRootty/maGNUx/blob/a8947d016819fa172545fff2846dce64ee54dc19/docs/arquitectura/08-anillos-anclajes-arranque.md)
+- [Metaconfiguración](https://github.com/DeRootty/maGNUx/blob/a8947d016819fa172545fff2846dce64ee54dc19/docs/notas/metaconfiguracion-xgnuped.md)
+- [LoaD y compatibilidad](https://github.com/DeRootty/maGNUx/blob/a8947d016819fa172545fff2846dce64ee54dc19/docs/notas/load-compatibilidad-xgnuped.md)
+- [Transversalidad semiótica](https://github.com/DeRootty/maGNUx/blob/a8947d016819fa172545fff2846dce64ee54dc19/docs/arquitectura/09-transversalidad-semiotica.md)
+- [Dominio Alfa](https://github.com/DeRootty/maGNUx/blob/a8947d016819fa172545fff2846dce64ee54dc19/docs/arquitectura/07-dominio-alfa.md)
+- [Trilobytes](https://github.com/DeRootty/maGNUx/blob/a8947d016819fa172545fff2846dce64ee54dc19/docs/identidad/08-trilobytes.md)
+- [Metodología](https://github.com/DeRootty/maGNUx/blob/a8947d016819fa172545fff2846dce64ee54dc19/docs/notas/metodologia-investigacion.md)
+- [Horizonte de hardware Zalty](https://github.com/DeRootty/maGNUx/blob/a8947d016819fa172545fff2846dce64ee54dc19/docs/notas/horizonte-hardware-zalty.md)
+
+## Pendientes para cerrar la auditoría
+
+Recuperar el bruto para cada entrada: intervención anterior del asistente, texto literal del usuario, interpretación corregida, respuesta posterior, documentos afectados y evidencia de aceptación. No atribuir al asistente un error concreto sin recuperar la formulación previa. No incorporar nuevas definiciones ni cambiar GitHub sin aprobación. Revisar especialmente lobbies, polarización semiótica, Zalty y las nueve pruebas propuestas. No confundir publicación documental con validación experimental.
