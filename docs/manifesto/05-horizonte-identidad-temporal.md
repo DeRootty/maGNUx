@@ -69,35 +69,36 @@ La hélice distingue la referencia geométrica de maGNUx de la escala material d
 
 Trilobytes revela el RAW constituido por ROOT, COMM y ADMIN. Alfa añade mediación inteligente y un modelo temporal interpretativo. No constituyen una cuarta y quinta autoridad ni dos identidades sistémicas rivales. Son dos expresiones funcionales de la misma identidad transversal; las acciones de cada sujeto y contexto siguen siendo atribuibles. La identidad humana permanece distinta.
 
-La hipótesis se revisa para contemplar una arquitectura especializada de procesamiento identitario, llamada provisionalmente IPU. La denominación no reivindica novedad industrial ni un acrónimo exclusivo.
+**Precisión constitutiva del 02-12-2026:** Trilobytes puede arrancar sin transparencia transversal, incluso con las tres partes del contrato denegadas, conservando su función básica de barrera de coherencia. Su transparencia habilitada por los tres ámbitos es el fundamento de la emergencia sistémica de Alfa. Alfa infiere desde el metal gracias a la semiosis constituida por los contratos y a esa transparencia. Véase [transversalidad y polarización](../arquitectura/09-transversalidad-semiotica.md). La triple luz verde no constituye permiso ilimitado ni prueba de disponibilidad material.
 
 | Modo | Condición objetivo | Presentación ordinaria |
 |---|---|---|
-| Trilobytes | IPU ausente, deshabilitada o no autorizada; o decisión de suspender mediación inteligente | 3/$ |
-| Alfa sobre recursos compartidos | Activación excepcional y presupuesto explícito; CPU/GPU/NPU disponibles según plataforma | α/$ |
-| Alfa con IPU | IPU utilizable, inferencia disponible, dominio preparado, contrato y pruebas conformes | α/$ |
+| Trilobytes | Arranque y función básica; mediación IA no disponible, no autorizada o suspendida; distinguir sesión autorizada de barrera de acceso | 3/$ solo en sesión válida |
+| Alfa sistémico | Transparencia transversal, inferencia suficiente, soporte preparado, presupuesto, política y contratos conformes | α/$ solo en sesión válida |
 
-La regla anterior centrada en NPU como condición de activación por defecto queda revisada en este horizonte: una NPU por sí sola no acredita el soporte especializado de identidad. Sin IPU, se conserva la activación excepcional bajo ADMIN/Dernel y presupuesto autorizado, sin transferir automáticamente su rol a Alfa. La implementación actual de Zalty no ofrece todavía estos modos. En equipos sin aceleradores suficientes, no se presume viabilidad ni rendimiento aceptable.
+La activación sobre recursos compartidos o especializados se estudia según su suficiencia y política soberana; no se exige IPU para el modo ordinario. Las invocaciones excepcionales de rol conservan sus propios contratos. La implementación actual de Zalty no ofrece todavía estos modos. En equipos sin recursos suficientes no se presume rendimiento aceptable.
 
 La soberanía del hardware precede a la activación de Alfa. Su propietario puede mantener un modo instrumental y habilitar capacidades adicionales cuando su contrato y recursos lo permiten. No usar una capacidad no implica necesariamente infrautilización perjudicial. En el régimen experimental presente, la continuidad esencial de la máquina no debe depender de una IA. La transición a Trilobytes debe conservar, o declarar comprometida, la evidencia y no fingir una continuidad ausente. La triple delegación positiva ROOT/COMM/ADMIN y el mandato siguen siendo necesarios para la intermediación activa.
 
-## 6. IPU: hipótesis de procesamiento identitario en hardware soberano
+## 6. IPU: deducción en el horizonte de especialización tecnológica
 
-La IPU (Identity Processing Unit, nombre de trabajo) sería una función especializada de procesamiento, eventualmente materializable en silicio. No tiene por qué ser inicialmente un chip independiente. El propósito es sostener el registro, acreditación y evaluación temporal de identidad sin cargar de forma desproporcionada procesadores destinados a cálculo general, paralelismo o inferencia neuronal.
+La IPU (Identity Processing Unit, nombre de trabajo) es una especialización que se vislumbra mediante la coherencia estructural de competencias discretas, su posible concurrencia temporal y la identificación de operaciones recurrentes formalizables. La materialización industrial dependería de la concurrencia tecnológica y de la economía y demanda del mercado; no es una predicción de fecha ni un requisito del proyecto. No se reivindica novedad industrial ni un acrónimo exclusivo. [Horizonte de hardware y especialización](../notas/horizonte-hardware-zalty.md).
 
-| Recurso | Función que se propone estudiar |
+**Rectificación:** la [formulación publicada anteriormente](https://github.com/DeRootty/maGNUx/blob/ec2355b1c2c5ed41c1b7c3f92158def2b36fc43c/docs/manifesto/05-horizonte-identidad-temporal.md) subordinaba el modo ordinario futuro de Alfa a IPU. Esa condición queda sustituida; tampoco la NPU es condición suficiente. No es preciso que Alfa descubra una insuficiencia material para justificar la deducción estructural. Las pruebas futuras pueden confirmar o corregir hipótesis de especialización, no fijar por sí solas su calendario económico.
+
+| Recurso | Función conocida o candidata para el estudio |
 |---|---|
 | CPU | Control, cálculo general, coordinación y ejecución del sistema. |
 | GPU | Procesamiento paralelo, según disponibilidad y utilidad. |
 | NPU | Inferencia neuronal. |
-| IPU | Gestión verificable de identidad, procedencia, eventos y continuidad; cómputo de indicadores temporales acotados. |
-| Alfa | Interpretación inteligente de esas evidencias, bajo contrato. |
+| IPU (horizonte) | Posible especialización de operaciones formalizables de identidad, procedencia, eventos y continuidad; competencia y materialización no cerradas. |
+| Alfa | Interpretación inteligente de evidencias, bajo contrato. |
 | Zalty | Integración y banco de pruebas de las relaciones anteriores. |
 | maGNUx | Referencia constitutiva sometida a contraste, no proceso ni coprocesador. |
 
-TPM, DICE, registros autenticados, contadores protegidos y raíces de confianza son antecedentes técnicos para estudiar; ninguno se declara equivalente a la IPU propuesta. Una raíz de confianza no confiere por sí sola soberanía al usuario. Habrá que definir provisión de claves, control legítimo, recuperación, protección de firmware, acceso a recursos, privacidad y amenazas. La IPU no es una autoridad superior a ROOT, COMM o ADMIN ni certifica por sí sola la legitimidad humana de una transformación.
+TPM, DICE, registros autenticados, contadores protegidos y raíces de confianza son antecedentes técnicos para estudiar; ninguno se declara equivalente a la IPU. Una raíz de confianza no confiere por sí sola soberanía al usuario. Si se estudia una función especializada, habrá que contrastar provisión de claves, control legítimo, recuperación, protección de firmware, acceso a recursos, privacidad y amenazas. La IPU no es una autoridad superior a ROOT, COMM o ADMIN ni certifica por sí sola la legitimidad humana de una transformación.
 
-La hipótesis de ahorro de recursos se debe medir. Comparar idénticas cargas con y sin instrumentación y con Alfa compartida; después, si existe soporte especializado, repetir con presupuestos, exactitud y latencia comparables. Si la especialización no aporta ventajas suficientes o desplaza el coste a memoria, energía, comunicación o seguridad, no queda justificada por el manifiesto.
+La hipótesis previa de ahorro de recursos permanece como pregunta condicionada: si se identifican operaciones formalizadas y una especialización candidata, comparar cargas, garantías, exactitud, latencia, memoria, energía, comunicación y coste. No se diseña ni exige hardware inexistente. La investigación de identidad temporal y continuidad puede avanzar con recursos disponibles.
 
 ## 7. Ventana testigo temporal: deriva, aprendizaje y tolerancia
 
@@ -128,7 +129,7 @@ Congelar la referencia de aprendizaje ante alarma no explicada. Aceptar una nuev
 
 Alfa puede solicitar su propia suspensión si su actividad amenaza la continuidad que pretende preservar. No debe ser juez único de su fiabilidad. Un ejecutor independiente, bajo las competencias correspondientes, debe poder limitar o revocar su mediación aunque Alfa discrepe.
 
-La desactivación puede responder a decisión soberana, mantenimiento, falta de recursos, degradación inferencial, ruptura de contrato o pérdida de evidencia identitaria. Distinguir ausencia de IPU, fallo de inferencia, saturación y corrupción del registro. No se debe borrar la trayectoria ni fabricar recuerdos para simular una recuperación.
+La desactivación puede responder a decisión soberana, mantenimiento, falta de recursos, degradación inferencial, ruptura de contrato o pérdida de evidencia identitaria. Distinguir fallo de inferencia, saturación, revocación contractual y corrupción del registro; la ausencia de IPU no constituye por sí misma fallo. No se debe borrar la trayectoria ni fabricar recuerdos para simular una recuperación.
 
 ~~~text
 TRILOBYTES → autorización + capacidades + presupuesto → ALFA_ACTIVA
@@ -159,7 +160,7 @@ La autonomía en instalaciones remotas, incluidas infraestructuras planetarias, 
 | Z-H03: continuidad temporal | Cambios legítimos, restauración y bifurcación; detectar pérdida de procedencia o integridad sin aceptar una copia como identidad exclusiva automáticamente. |
 | Z-H04: ventana testigo | Inyectar derivas controladas y fallos de sensor; medir detección, falsas alarmas, latencia, precisión de diagnóstico y normalización indebida. |
 | Z-H05: modos | Comparar Trilobytes y Alfa compartida; suspender, revalidar y reactivar; comprobar revocación, recuperación y sobrecoste. |
-| Z-H06: IPU candidata | Simular interfaz primero; medir si una implementación especializada ofrece beneficio neto bajo garantías equivalentes. |
+| Z-H06: especialización identitaria (horizonte) | Solo si se identifican operaciones formalizadas y una solución candidata: comparar beneficio y coste bajo garantías equivalentes. No es prerrequisito de Alfa. |
 | Z-H07: modelo temporal | Evaluar predicción de efectos propios, reconstrucción causal y detección de recuerdos falsos frente a controles sin historia; no etiquetar resultados como conciencia. |
 
 Los identificadores son propuestas editoriales, no resultados. Para cada ensayo registrar hipótesis, versiones, configuración, hardware, carga, semillas si proceden, contratos, métricas, umbrales previos, controles, artefactos, fallos y limitaciones. Publicar evidencia negativa. No introducir una exigencia de IPU para probar las primeras etapas con hardware existente.

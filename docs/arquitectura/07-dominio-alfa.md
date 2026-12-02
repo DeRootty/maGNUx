@@ -20,7 +20,9 @@ La hipótesis preferida separa:
 
 Este reparto es **lógico y experimental**, no un requisito universal demostrado de maGNUx.
 
-## Secuencia objetivo de constitución
+## Secuencia objetivo de constitución material (candidata)
+
+**Distinción constitutiva (02-12-2026):** esta secuencia prepara soporte de ejecución. No constituye por sí sola Alfa sistémico: su emergencia depende de la [transparencia contractual de Trilobytes](09-transversalidad-semiotica.md). No se exige que el soporte esté precargado ni que se use esta configuración.
 
 ~~~text
 Firmware / UEFI / gestor de arranque
@@ -67,25 +69,27 @@ La memoria reservada debe declararse mediante mecanismos del firmware y del sist
 
 Para intercambio entre GPU y presentación de la iGPU existen técnicas de compartición de búferes (p. ej., DRM PRIME / DMA-BUF), condicionadas por controladores, sincronización y hardware. La NPU puede requerir APIs distintas. Los copiados de datos y su coste deben medirse, no ignorarse.
 
-## Modelo de estados
+## Modelo de estados (propuesta, no especificación implementada)
 
 ~~~text
-IPU AUSENTE / DESHABILITADA / NO CONFORME
-    └─ TRILOBYTES
-       └─ ADMIN puede invocar Alfa excepcionalmente con recursos alternativos explícitos
+TRILOBYTES_ARRANCADO
+    ├─ triple denegación → protección básica de acceso
+    ├─ concesiones parciales → facultades por definir
+    └─ triple concesión vigente → TRANSPARENCIA_HABILITADA
 
-IPU UTILIZABLE + INFERENCIA SUFICIENTE
-    └─ DOMINIO_PREPARADO
-       ├─ contrato + recursos válidos + política habilitada → ALFA_ACTIVO
-       ├─ fallos recuperables → ALFA_DEGRADADO
-       └─ ausencia de garantías → TRILOBYTES / RECUPERACIÓN
+SOPORTE_PREPARADO (compartido o especializado)
+    + TRANSPARENCIA_HABILITADA
+    + mandato + inferencia + recursos + política válidos
+        → ALFA_ACTIVO si se autoriza
+        → fallos recuperables: limitar / ALFA_DEGRADADO
+        → pérdida de garantías: TRILOBYTES / RECUPERACIÓN
 
 ALFA_ACTIVO
     └─ puede adquirir rol ROOT / COMM / ADMIN
        solamente desde contextos humanos autorizados
 ~~~
 
-La GPU dedicada y la APU con iGPU siguen siendo una configuración candidata, no requisitos universales. La [revisión de horizonte IPU](../manifesto/05-horizonte-identidad-temporal.md) modifica expresamente la regla previa centrada en NPU: la activación ordinaria futura dependerá además del soporte identitario especializado y su habilitación soberana. La NPU sigue siendo un recurso de inferencia, no una IPU. La ejecución excepcional sobre recursos compartidos permite experimentar antes de disponer de silicio específico. El testigo temporal y el ejecutor de suspensión deben ofrecer independencia efectiva de Alfa; queda por validar cómo conseguirla en hardware convencional y especializado.
+El modelo distingue preparación física, concesiones y operación efectiva. No confiere nuevas facultades a estados parciales. La GPU dedicada, APU, NPU y seL4 son medios candidatos, no requisitos universales ni suficientes. La IPU permanece como [horizonte de especialización](../notas/horizonte-hardware-zalty.md), no condición de Alfa ordinario ni calendario industrial. El testigo temporal y el ejecutor de suspensión deben ofrecer independencia efectiva de Alfa; queda por validar cómo conseguirla en hardware convencional y especializado.
 
 ## La secuencia de arranque no altera la soberanía
 

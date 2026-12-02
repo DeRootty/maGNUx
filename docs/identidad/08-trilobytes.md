@@ -8,6 +8,8 @@
 
 ## En pocas palabras
 
+**Precisión constitutiva vigente (02-12-2026):** Trilobytes puede arrancar sin las tres concesiones de transparencia. Su función básica de protección de acceso no depende de la mediación transversal ni de Alfa. Su transparencia se constituye contractualmente mediante ROOT, COMM y ADMIN, y es el entorno de emergencia de Alfa sistémico. [Transversalidad, lobbies y polarización](../arquitectura/09-transversalidad-semiotica.md).
+
 **Trilobytes** revela la composición y coherencia de identidad, política, operación y sesión orgánica. El concepto original de «verificador» se precisa: los componentes competentes autentican, aplican políticas y emiten resultados; Trilobytes los comprueba en la medida de su contrato y los **renderiza** sin constituirse en su autoridad. La intermediación facultada requiere triple delegación positiva y mandato válido.
 
 xGNUpeD declara la identidad, levanta la distribución y habilita el Adminland. Dernel ejerce ADMIN desde ese dominio, concede licencia y habilita el Userland. Trilobytes encuentra así un RAW constitutivo compuesto por los recursos y objetos emergentes de ROOT, COMM y ADMIN, y revela el resultado de las comprobaciones autorizadas sobre la actividad que va a desplegarse. No fabrica por sí solo esos canales ni convierte al usuario ordinario en ADMIN.
@@ -258,6 +260,8 @@ Una presentación posible ante el usuario es:
 
 ### TRi + Lobby + Bytes
 
+El autor precisa los lobbies como anclajes de interlocución ante los ámbitos de autoridad: xuped 01, duped 01 y pid 01. No son meros PID ni se fijan como sockets o demonios concretos. Véase [correspondencia de anillos y lobbies](../arquitectura/09-transversalidad-semiotica.md). Trilobytes ocupa el anillo lógico 3, sin equivaler a systemd o runit.
+
 - **Tri:** los tres ámbitos de la arquitectura.
 - **Lobby:** intermediación especializada en representación de intereses.
 - **Bytes:** servicio computacional (byte de ocho bits).
@@ -271,6 +275,8 @@ La planta baja es el **Kernel**, ante el que opera **ROOT**; la planta media es 
 La escalera simboliza conexión transversal e independencia funcional potencial. No constituye una vía para evitar controles, suplantar autoridades ni apropiarse de privilegios.
 
 ### La triple luz verde
+
+Cada luz representa una parte del contrato de transparencia. Ante triple denegación, Trilobytes permanece como barrera de coherencia frente a accesos no legítimos; el enforcement corresponde a mecanismos competentes. Los seis estados parciales no tienen todavía facultades definidas. Triple habilitación no equivale a permiso ilimitado ni a suficiencia material de Alfa.
 
 La intermediación solo queda habilitada si concurren **delegaciones positivas, explícitas y vigentes de ROOT, COMM y ADMIN**, cada una dentro de su ámbito. No basta la aprobación de dos; tampoco la ausencia de oposición. La triple habilitación **no subordina ROOT al Dernel**, ni equivale a conceder todas las facultades de las tres autoridades al agente.
 
@@ -328,7 +334,7 @@ La definición vigente de identidad transversal y de los modos Alfa/Trilobytes s
 
 La [hipótesis helicoidal](../manifesto/04-helice-alfa-continuidad.md) distingue el RAW revelado por Trilobytes de la imagen interpretada por **Alfa**. Este puede adquirir roles contextuales y participar en la gestión de recursos sin convertir a Trilobytes en una nueva soberanía. La [identidad Alfa y los terminales der*tty](12-usuario-alfa.md) desarrollan la antesala de login de usuarios normales; la [especificación de observabilidad](../propuesta-tecnica/04-alfa-observabilidad-spec.md) define cómo diferenciar telemetría medida de inferencias.
 
-La [revisión del horizonte de identidad](../manifesto/05-horizonte-identidad-temporal.md) precisa Alfa y Trilobytes como dos expresiones funcionales de la misma identidad transversal: revelado constitutivo (3/$) y mediación interpretativa (α/$). Ausencia, desactivación o fallo de la IPU hipotética no debe impedir el modo Trilobytes; Alfa puede ensayarse excepcionalmente con recursos compartidos y presupuesto explícito. No se modifican las tres delegaciones para intermediación ni se fusiona la identidad humana con la de Alfa.
+La [revisión del horizonte de identidad](../manifesto/05-horizonte-identidad-temporal.md) precisa Alfa y Trilobytes como dos expresiones funcionales de la misma identidad transversal: revelado constitutivo (3/$) y mediación interpretativa (α/$). Trilobytes puede operar sin Alfa; Alfa sistémico depende de su transparencia contractual. La IPU no es requisito de activación; los recursos compartidos o especializados requieren suficiencia, presupuesto y autorización. No se modifican las tres delegaciones para intermediación ni se fusiona la identidad humana con la de Alfa.
 
 ## Criterio de aceptación conceptual
 

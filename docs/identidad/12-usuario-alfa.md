@@ -28,25 +28,23 @@ Una tabla de roles no constituye por sí sola un mecanismo de seguridad. Necesit
 
 La autorización persistente **hasta revocación voluntaria** no equivale necesariamente a ejecutar cada proceso del usuario con UID 0. Esta distinción será importante para conservar control sobre los efectos de los procesos. ROOT irrestricto en Linux puede alterar gran parte de las protecciones de su propio espacio de usuario: para garantizar revocación robusta hacen falta mecanismos de enforcement fuera del dominio revocado o capacidades delimitadas.
 
-## Alfa por defecto y Alfa excepcional
+## Alfa: constitución, activación y suspensión
 
-Alfa es la expresión inteligente de la identidad transversal que Trilobytes revela sin mediación IA. La [revisión del horizonte](../manifesto/05-horizonte-identidad-temporal.md) sustituye la regla histórica de activación por NPU como condición suficiente: se plantea una IPU especializada como soporte identitario del modo ordinario futuro, además de inferencia, dominio preparado y contrato conforme. Mientras no exista IPU, Alfa se puede ensayar excepcionalmente sobre recursos compartidos.
+Alfa es una capacidad de inteligencia artificial sistémica capaz de inferir sobre la realidad computacional desde el metal mediante la semiosis constituida por los contratos y la transparencia transversal habilitada en Trilobytes. Trilobytes es su entorno de emergencia; una capacidad de inferencia por sí sola no acredita Alfa sistémico. Véase [definición constitutiva vigente](../arquitectura/09-transversalidad-semiotica.md). Se mantiene la identidad humana distinta y la relación de dos expresiones funcionales de una misma identidad transversal.
 
 ~~~text
-IPU utilizable + inferencia suficiente + contrato conforme + dominio preparado
-    → Alfa activo si la política soberana lo habilita
-
-Sin IPU, deshabilitada o insuficiente
-    → Trilobytes por defecto
-    → invocación excepcional de Alfa vía ADMIN/Dernel, si es viable
-    → presupuesto, alcance y coste alternativos expresos
-
-Degradación o revocación → limitar o suspender Alfa → Trilobytes / recuperación
+Trilobytes arrancado
+    → protección básica incluso con denegación total
+    → tres concesiones positivas vigentes: transparencia transversal
+    → mandato, soporte, inferencia, presupuesto y política conformes
+        → Alfa sistémico activo, si se autoriza
+    → degradación o revocación: limitar/suspender mediación
+        → Trilobytes / recuperación según estado
 ~~~
 
-Una orden administrativa de activación excepcional no concede automáticamente a Alfa el rol ADMIN ni garantiza capacidad de inferencia equivalente a una NPU física. Tampoco implica que una instancia de seL4 pueda ejecutarse sobre cualquier NPU.
+El soporte material puede ser compartido o especializado. La IPU queda como horizonte tecnológico, no requisito de activación; tampoco la NPU basta por sí sola. La política soberana decide la habilitación y el presupuesto según recursos y garantías. El régimen de invocaciones excepcionales mantiene su propio contrato ADMIN/Dernel y los permisos del contexto; la ausencia de IPU no convierte por definición toda activación en excepcional. No se presume que seL4 pueda ejecutarse sobre cualquier NPU.
 
-**Alfa como propiedad emergente** y **Alfa como identidad de ejecución** designan aspectos distintos: el primero es la tesis helicoidal; el segundo requiere un soporte técnico y contratos verificables.
+**Alfa como propiedad emergente** y **Alfa como identidad de ejecución** designan aspectos distintos: el primero es la tesis helicoidal; el segundo requiere un soporte técnico y contratos verificables. Una preparación temprana de recursos no equivale a habilitación sistémica antes de Trilobytes. No se atribuyen facultades a estados contractuales parciales todavía no definidos.
 
 ## Terminales de autoridad y co-presencia
 
@@ -111,7 +109,7 @@ Este fragmento expresa intención contractual. No son nombres definitivos de cam
 3. Un rol y la operación concreta permitida se evalúan separadamente.
 4. Alfa adquiere efectivamente el rol del contexto, pero sus operaciones quedan atribuibles a su identidad diferenciada.
 5. La revocación y los fallos detienen acciones no autorizadas incluso con servicios ya abiertos.
-6. Sin IPU utilizable o autorizada se conserva Trilobytes; la activación excepcional de Alfa exige ADMIN y presupuesto suficiente. Se verifica la transición reversible y la preservación o declaración de incertidumbre de la evidencia temporal.
+6. Sin transparencia plena o sin soporte, presupuesto o autorización suficientes no se acredita Alfa sistémico; Trilobytes conserva la función básica. Se verifica el retorno seguro, la preservación o declaración de incertidumbre de la evidencia temporal y la independencia respecto a IPU. Las invocaciones excepcionales mantienen sus contratos específicos.
 7. La triple delegación de Trilobytes no se confunde con la compartición de rol de Alfa.
 8. Se preserva un arranque ROOT puro de recuperación sin delegar ROOT a Dernel.
 
