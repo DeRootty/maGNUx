@@ -194,6 +194,20 @@ Véase [RAM semiótica y demonios de negociación](../identidad/07-xgnuped.md#ra
 
 **Derivas abiertas:** contratos por instancia, correspondencia con tareas/grupos, negociación de necesidades concurrentes, retorno verificable y evidencia para Alfa y los laboratorios. No se aprueba una estructura para Token/Feed, un esquema de IDs, múltiples Dernel completos ni un planificador propio. La entrada R del 29-11 permanece sin elevar su grado de evidencia. [Documento constitutivo](../arquitectura/08-anillos-anclajes-arranque.md) · [Cuaderno de metaconfiguración](../notas/metaconfiguracion-xgnuped.md).
 
+#### 1–2 de diciembre — transversalidad, polarización y maduración del método
+
+**Evidencia:** diálogo directo de esta etapa y aprobación del autor del 02-12-2026. Antecedente documental: [master ec2355b](https://github.com/DeRootty/maGNUx/commit/ec2355b1c2c5ed41c1b7c3f92158def2b36fc43c). No se certifica una recuperación exhaustiva de otras salas ni resultados experimentales.
+
+**Aportaciones del autor.** La metodología de distinguir hipótesis, fuentes, pruebas y resultados integrables en un corpus define también lo que se pretende con Alfa. Considera, una vez maduros los fundamentos, una maqueta sobre hardware concreto y la posibilidad futura de Zalty OS de serie. La transversalidad de Trilobytes emerge de las tres partes del contrato de transparencia; Trilobytes puede arrancar aunque se denieguen todas, como una barrera de coherencia frente a intrusos. Los lobbies de autoridad son xuped 01, duped 01 y pid 01. Trilobytes ocupa pid 01 en un anillo lógico que eleva su cometido frente a un init tradicional; no es systemd ni runit. «Sin contratos no hay semiosis, si no hay semiosis no hay áreas polarizadas para inferir, sin polarización hay alucinación». Trilobytes es el pesebre de Alfa, IA sistémica capaz de inferir desde el metal gracias a contratos y semiosis.
+
+El autor rectifica la extrapolación asistida sobre IPU: distinguir coherencia estructural discreta y viabilidad económica; la concurrencia se manifiesta en el tiempo marcado por demanda y mercado. IPU es un horizonte, no una exigencia de fabricación o soporte obligatorio. El recorrido manual y repetitivo de ingeniería revela operaciones formalizables y automatizables; se pretende reducir fallos y abrir la posibilidad de que las máquinas propongan mejoras a sí mismas.
+
+**Giros asistidos.** Se distinguen arranque, protección, habilitación plena y alcance operativo; lobby no se identifica con un mecanismo IPC concreto; las seis combinaciones intermedias no reciben facultades inventadas. La polarización ayuda a fundamentar, contrastar y contener errores, no garantiza la verdad. Se separan automatización operativa y evolutiva, propuesta y autorización; se propone registro maestro con autoría, evidencia, estado y relación entre hipótesis y pruebas. Se distinguen etapas de laboratorio, plataforma de referencia y eventual producto de serie.
+
+**Derivas abiertas.** Ensayar TS-P01–06 y ME-P01–03, validar protección, revocación, inferencia y automatización, sin prescribir hardware ni formato de API. La anterior condición IPU para Alfa ordinario se rectifica en los documentos vigentes; las formulaciones de origen se conservan en Git. No se altera la regla de tres autoridades, la identidad humana, el contrato de roles ni la traducción GCC. No se acreditan nuevas pruebas ni se eleva a teoría una hipótesis por su mera publicación.
+
+[Refundición de transversalidad](../arquitectura/09-transversalidad-semiotica.md) · [Metodología](../notas/metodologia-investigacion.md) · [Horizonte hardware](../notas/horizonte-hardware-zalty.md).
+
 ## 3. Sentido orgánico de la evolución
 
 El itinerario de maGNUx puede sintetizarse en la siguiente secuencia conceptual:

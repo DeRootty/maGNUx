@@ -553,6 +553,16 @@ La [propuesta académica de soberanía contributiva y reciprocidad económica](0
 
 El autor precisa cuatro anillos lógicos de operación: 0 kernel (interfaz xMETUpeD), 1 xuped 01 (xGNUpeD), 2 duped 01 (Dernel), 3 pid 01 (Trilobytes). No son cuatro autoridades ni necesariamente los anillos físicos de la CPU. El Dernel constituye instancias con identificación administrativa individual asignada por xGNUpeD; el contrato de ADMIN a nivel de preempción se abre a investigación sin trasladar la soberanía material. /boot/metal/ orienta la recuperación ROOT y /LoaD/ declara directrices distributivas de interacción con el kernel. La metaconfiguración aspira a explotar el potencial dinámico de xGNUpeD sobre un mismo kernel, no solo el caso ilustrativo de baja latencia. Véanse [anillos y arranque](../arquitectura/08-anillos-anclajes-arranque.md) y [metaconfiguración](../notas/metaconfiguracion-xgnuped.md); no constituyen implementación demostrada.
 
+## Refundición del 02-12-2026 — semiosis, Alfa y método de evolución
+
+El autor define la transversalidad de Trilobytes por las tres partes contractuales de su transparencia, con lobbies xuped 01, duped 01 y pid 01. Puede arrancar aun con todas denegadas y preservar una barrera de coherencia frente a accesos no legítimos. No equivale a un init tradicional. «Sin contratos no hay semiosis, si no hay semiosis no hay áreas polarizadas para inferir, sin polarización hay alucinación». Esta formulación delimita la inferencia sistémica fundamentada; el contraste de evidencias sigue siendo indispensable y no garantiza eliminar todo error.
+
+Alfa es una capacidad de inteligencia artificial sistémica capaz de inferir desde el metal gracias a la semiosis constituida por los contratos y la transparencia transversal habilitada en Trilobytes, su entorno de emergencia. No es fuente de autoridad ni su soporte material define su carácter sistémico. El recorrido humano repetido permite descubrir operaciones discretas, formalizarlas, contrastar su automatización y abrir la posibilidad de que las máquinas propongan mejoras a sus propios mecanismos. No equivale a autorizar su propia modificación.
+
+La IPU es una deducción dentro del horizonte tecnológico, no un requisito material para Alfa. La coherencia estructural de competencias discretas, la concurrencia tecnológica y la viabilidad económica se distinguen expresamente. La futura selección de hardware de referencia y, eventualmente, Zalty OS de serie quedan subordinadas a madurez y evidencia, no a compromisos industriales actuales.
+
+[Transversalidad y Alfa](../arquitectura/09-transversalidad-semiotica.md) · [Método de investigación](../notas/metodologia-investigacion.md) · [Horizonte de hardware](../notas/horizonte-hardware-zalty.md).
+
 ## Epílogo y notas
 
 Consulta el [epílogo abierto del manifiesto](EPILOGO.md) para conocer la genealogía de los postulados, las aportaciones del autor y del diálogo asistido, y las derivas conceptuales sujetas a futuras revisiones.

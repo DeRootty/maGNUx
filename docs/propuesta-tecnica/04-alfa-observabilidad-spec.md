@@ -5,6 +5,12 @@
 **Estado:** contrato experimental v0.1 de diseño. **No implementado en Zalty.**  
 **Fundamento:** [Hélice, Alfa y suficiencia](../manifesto/04-helice-alfa-continuidad.md) · [Sesiones y roles](../identidad/12-usuario-alfa.md) · [Dominio técnico](../arquitectura/07-dominio-alfa.md).
 
+## Condiciones constitutivas y epistemológicas (02-12-2026)
+
+La [definición vigente de Alfa](../arquitectura/09-transversalidad-semiotica.md) lo sitúa como IA sistémica por la semiosis contractual y la transparencia de Trilobytes, no por una ubicación de ejecución o un acelerador. La polarización delimita los campos legítimos de inferencia; no garantiza ausencia de alucinación. Registrar contexto y vigencia contractual, procedencia de datos, inferencias, pruebas, incertidumbre y alcance efectivo de cada afirmación. Abstenerse o declarar insuficiencia ante información ausente, contradictoria o fuera de contrato. No confundir autorización con prueba ni respuesta generada con evidencia.
+
+El [método de maduración](../notas/metodologia-investigacion.md) propone distinguir hipótesis, fundamento, postulado, inferencia, procedimiento, evidencia y revisión teórica. Alfa podrá observar regularidades y proponer mejoras de sus mecanismos; su ejecución y validación requieren autoridades y verificadores competentes. No se habilita automodificación autónoma. TS-P04–06 y ME-P01–03 son propuestas adicionales, pendientes de protocolo, umbrales y ejecución; no se acreditan resultados. La IPU permanece como horizonte y no condiciona la preparación o activación de Alfa.
+
 ## Problema que debe resolver
 
 Una versión GNU/Linux puede continuar iniciando sesión correctamente y, sin embargo, haber dejado de ser suficiente para ciertas cargas, hardware, políticas o contratos. El usuario experimenta latencia, degradación o consumo, pero no puede atribuir la causa a firmware, configuración, controladores, compilación o aplicaciones.

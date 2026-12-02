@@ -23,9 +23,13 @@ kernel — ROOT
             ↳ pid 01 — interfaz Trilobytes
 ~~~
 
-El esquema representa relaciones de anclaje, no parentesco de procesos, orden rígido de todos los hilos ni concesión automática de privilegios. Trilobytes mantiene su función transversal y la triple delegación positiva para intermediación; su anclaje al Dernel no convierte a ADMIN en soberano sobre ROOT o COMM. Alfa no se redefine como quinto anillo ni se altera el horizonte IPU.
+El esquema representa relaciones de anclaje, no parentesco de procesos, orden rígido de todos los hilos ni concesión automática de privilegios. Trilobytes mantiene su función transversal y la triple delegación positiva para intermediación; su anclaje al Dernel no convierte a ADMIN en soberano sobre ROOT o COMM. Alfa no se redefine como quinto anillo. La IPU queda acotada al horizonte tecnológico según la revisión del 02-12-2026.
 
 **Contraste asistido:** son anillos lógicos maGNUx, no una asignación de CPL x86. Linux x86_64 convencional ejecuta el núcleo en CPL 0 y los procesos de usuario en CPL 3; las interfaces pueden ensayarse en espacio de usuario con protección material del kernel. Identificador lógico, PID/TID Linux, credencial, contrato y capacidad efectiva son entidades distintas. No se presupone el uso de los cuatro anillos físicos.
+
+### Precisión del 02-12-2026: lobbies y transparencia
+
+Los anclajes xuped 01, duped 01 y pid 01 designan respectivamente los lobbies de interlocución ante ROOT, COMM y ADMIN. Cada uno se corresponde con una parte del contrato de transparencia de Trilobytes; no constituye una concesión automática. Trilobytes ocupa pid 01 en el anillo lógico 3 sin equivaler a un init convencional. Puede arrancar con las tres partes denegadas y conservar su función básica de protección. Su transparencia contractual permite la emergencia sistémica de Alfa. [Transversalidad y polarización](09-transversalidad-semiotica.md).
 
 ## 2. Cuatro modos de arranque
 

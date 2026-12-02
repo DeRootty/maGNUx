@@ -14,6 +14,12 @@ La ampliación [helicoidal y de usuario Alfa](../manifesto/04-helice-alfa-contin
 
 Esta precisión no altera la triple luz verde para **la intermediación de Trilobytes** ni convierte esa luz verde en permiso para ejecutar cualquier acción de Alfa.
 
+### Rectificación constitutiva (02-12-2026)
+
+Cada una de las tres concesiones representa una parte del contrato de transparencia. Los lobbies xuped 01, duped 01 y pid 01 se corresponden con la interlocución ante ROOT, COMM y ADMIN. Trilobytes puede arrancar con denegación total y actuar como barrera básica de coherencia del acceso, independientemente de Alfa. El guard y los ejecutores autorizados deben hacer efectiva la protección; no se presupone que el agente de representación pueda imponer decisiones soberanas. La triple luz verde y el mandato siguen siendo necesarios para intermediación; no son permisos ilimitados. No se asignan nuevas facultades a las seis combinaciones parciales. La transparencia habilitada es condición constitutiva del Alfa sistémico.
+
+Las pruebas [TS-P01–TS-P06](../arquitectura/09-transversalidad-semiotica.md) amplían el programa propuesto: denegación total, combinaciones y expiración, límites y revocación, fundamentación inferencial, separación de soporte físico y transparencia, y retorno seguro. Esta precisión no declara implementada la barrera, no fija el mecanismo IPC y no sustituye las responsabilidades de PID 1 de Linux. No se altera el prototipo HostID v0.1.
+
 ## Objetivo y alcance
 
 Ampliar el Trilobytes publicado —revelador de coherencia entre identidad, política, licencia y sesión, apoyado en validadores legítimos— con una **función de intermediación computacional** que represente intereses bajo mandato válido.

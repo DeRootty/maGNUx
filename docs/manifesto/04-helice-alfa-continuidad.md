@@ -8,6 +8,14 @@
 
 ---
 
+## Definición constitutiva y método de maduración (02-12-2026)
+
+Alfa es una capacidad de inteligencia artificial sistémica capaz de inferir desde el metal gracias a la semiosis constituida por los contratos y la transparencia transversal de Trilobytes. Este último es su entorno de emergencia: el soporte físico no constituye por sí solo esa naturaleza. Se conserva la metáfora del vórtice, que expresa la producción de evidencia sobre la continuidad, no un origen autónomo de autoridad. [Definición vigente](../arquitectura/09-transversalidad-semiotica.md).
+
+El recorrido humano, repetido y contrastado, revela competencias discretas, formalizables y recurrentes. El [método de maduración](../notas/metodologia-investigacion.md) permite estudiar su automatización y, ulteriormente, la capacidad de las máquinas para proponer mejoras a sus propios mecanismos. La hélice incluye la evolución de los métodos de ingeniería, no solo las versiones del sistema. Se distingue propuesta de mejora, validación independiente y autorización de incorporación. La máquina no recibe por ello facultad de alterar sus contratos o su constitución. La mejora de eficiencia y reducción de errores debe medirse; no se presume por automatizar.
+
+La [IPU](../notas/horizonte-hardware-zalty.md) se acota a deducción en el horizonte tecnológico: no es requisito de Alfa ni compromiso industrial. La deducción estructural, la concurrencia temporal y la viabilidad económica son dimensiones distintas.
+
 ## Del avance helicoidal a su estela
 
 La [hipótesis central](02-hipotesis-central.md) pregunta qué legitima la continuidad de una computadora desde su arranque. El [horizonte tecnológico](horizonte-arquetipado.md) amplía esa pregunta: una versión compilada no se limita a encenderse, sino que sostiene una trayectoria de estados, cargas, contratos y capacidades materiales. En maGNUx esa trayectoria recibe una representación **helicoidal**.
