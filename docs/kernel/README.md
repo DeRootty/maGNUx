@@ -1,12 +1,14 @@
 # Índice de símbolos CONFIG_* — Linux 6.18.25
 
-> [⬆ Subir a Levantamiento de sistema tradicional](../research00.md) · [🏠 Inicio](../README.md)
+> [⬆ Capas POSIX y arranque tradicional](../arquitectura/06-capas-posix.md) · [🏠 Inicio](../README.md)
 
 Este directorio contiene los bloques alfabéticos de la tabla de símbolos `CONFIG_*` del kernel Linux 6.18.25.
 
 **Nota de versión:** el inventario existente permanece identificado como Linux 6.18.25. La nueva referencia de investigación seleccionada para el [laboratorio Gentoo](../laboratorios/gentoo/README.md) es Linux 6.18.65 LTS; el catálogo aún no ha sido regenerado ni contrastado contra esa revisión.
 
 La tabla se separa en archivos pequeños para que GitHub pueda renderizarla sin superar sus límites de visualización.
+
+Consulta también la [comparativa de sistemas init](../init_pid1/README.md) y el [programa de reingeniería de Zalty](../../zalty/reingenieria/README.md).
 
 ## Índice alfabético
 
@@ -72,4 +74,4 @@ GitHub distingue mayúsculas y minúsculas, por lo que una normalización futura
 
 ---
 
-> [⬆ Subir a Levantamiento de sistema tradicional](../research00.md) · [🏠 Inicio](../README.md)
+> [⬆ Capas POSIX y arranque tradicional](../arquitectura/06-capas-posix.md) · [🏠 Inicio](../README.md)

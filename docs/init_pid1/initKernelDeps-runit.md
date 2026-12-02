@@ -1,4 +1,4 @@
-> [⬆ Subir a Levantamiento de sistema tradicional](../research00.md) · [🏠 Inicio](../README.md)
+> [⬆ Capas POSIX y arranque tradicional](../arquitectura/06-capas-posix.md) · [🏠 Inicio](../README.md)
 
 # Dependencias de `runit` respecto al kernel Linux
 
@@ -415,4 +415,4 @@ La comparación esperada será interesante porque dinit introduce dependencias y
 
 ---
 
-> [⬆ Subir a Levantamiento de sistema tradicional](../research00.md) · [🏠 Inicio](../README.md)
+> [⬆ Capas POSIX y arranque tradicional](../arquitectura/06-capas-posix.md) · [🏠 Inicio](../README.md)

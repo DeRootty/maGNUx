@@ -22,6 +22,8 @@ y la administración.
 
 Este documento absorbe la línea antigua sobre Linux como kernel modelo, carga del kernel, init tradicionales, systemd, OpenRC, sysVinit, runit, dinit y hacks al kernel actual.
 
+**Referencias de estudio:** [comparativa de init y dependencias del kernel](../init_pid1/README.md) · [catálogo CONFIG_*](../kernel/README.md) · [reingeniería de la inicialización de Zalty](../../zalty/reingenieria/README.md).
+
 ---
 
 ## Por qué POSIX importa

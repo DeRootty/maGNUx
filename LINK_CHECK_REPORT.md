@@ -2,6 +2,10 @@
 
 > [🏠 Inicio](README.md)
 
+## Actualización — 2 de diciembre de 2026
+
+Auditoría de navegación contra el árbol completo de master en el corte `45e29316ea4f8684b287b67a8ebdcd892c2a9410`. Se revisaron los índices principales, documentos recientes de Zalty, índices de arquitectura, identidad, manifiesto, laboratorios, GCC y una muestra de documentación técnica. Se localizaron 14 enlaces relativos a `docs/research00.md`, ausente tras la refundición documental, repartidos en siete archivos de `docs/init_pid1/` y `docs/kernel/`. Se redirigieron a `docs/arquitectura/06-capas-posix.md`, destino de absorción identificado en `docs/legacy/README.md`. Se añadieron enlaces recíprocos de referencia entre la arquitectura POSIX, los índices técnicos y la reingeniería de Zalty. Se comprobó una muestra de anclas internas. El alcance es parcial: no se auditaron todos los 229 Markdown ni todas las URLs externas, referencias históricas, anclas o el sitio web externo. No se modifican postulados ni código.
+
 ## Actualización — 29 de noviembre de 2026
 
 Se inspeccionaron 48 archivos Markdown (portadas principales, manual GCC y notas, manifiesto, arquitectura e identidad), con 656 enlaces relativos a archivos o directorios comprobados contra el árbol completo de master en el corte f3db467. No se detectaron destinos inexistentes en la muestra; no se verificaron todas las anclas, URLs externas ni el conjunto de 206 archivos Markdown. Se actualizaron puntos de continuación históricos de las secciones 3.4–3.8 y 3.14, así como las portadas y el árbol. Véase [auditoría de publicación y ramas](docs/gestion-ramas.md). La comprobación no valida fidelidad de traducción ni implementación.

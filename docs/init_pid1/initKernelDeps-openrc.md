@@ -1,4 +1,4 @@
-> [⬆ Subir a Levantamiento de sistema tradicional](../research00.md) · [🏠 Inicio](../README.md)
+> [⬆ Capas POSIX y arranque tradicional](../arquitectura/06-capas-posix.md) · [🏠 Inicio](../README.md)
 
 # Dependencias de `OpenRC` respecto al kernel Linux
 
@@ -367,4 +367,4 @@ La comparación esperada será útil porque sysVinit representa un modelo todav�
 
 ---
 
-> [⬆ Subir a Levantamiento de sistema tradicional](../research00.md) · [🏠 Inicio](../README.md)
+> [⬆ Capas POSIX y arranque tradicional](../arquitectura/06-capas-posix.md) · [🏠 Inicio](../README.md)

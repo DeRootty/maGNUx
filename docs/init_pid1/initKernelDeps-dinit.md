@@ -1,4 +1,4 @@
-> [⬆ Subir a Levantamiento de sistema tradicional](../research00.md) · [🏠 Inicio](../README.md)
+> [⬆ Capas POSIX y arranque tradicional](../arquitectura/06-capas-posix.md) · [🏠 Inicio](../README.md)
 
 # Dependencias de `dinit` respecto al kernel Linux
 
@@ -430,4 +430,4 @@ Ese índice debe enlazar los cinco documentos y ofrecer una tabla comparativa gl
 
 ---
 
-> [⬆ Subir a Levantamiento de sistema tradicional](../research00.md) · [🏠 Inicio](../README.md)
+> [⬆ Capas POSIX y arranque tradicional](../arquitectura/06-capas-posix.md) · [🏠 Inicio](../README.md)

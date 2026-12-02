@@ -65,6 +65,11 @@ El objetivo es una interfaz semiótica común con implementaciones o adaptacione
 
 ## Referencias
 
+- [Comparativa previa de sistemas init y dependencias del kernel](../../docs/init_pid1/README.md)
+- [Catálogo de configuración del kernel](../../docs/kernel/README.md)
+- [Capas de compatibilidad POSIX](../../docs/arquitectura/06-capas-posix.md)
+
+
 - [Comparativa Gentoo](https://wiki.gentoo.org/wiki/Comparison_of_init_systems)
 - [ArchWiki: init](https://wiki.archlinux.org/title/Init)
 - [Debian: Init](https://wiki.debian.org/Init)

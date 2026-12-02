@@ -1,4 +1,4 @@
-> [⬆ Subir a Levantamiento de sistema tradicional](../research00.md) · [🏠 Inicio](../README.md)
+> [⬆ Capas POSIX y arranque tradicional](../arquitectura/06-capas-posix.md) · [🏠 Inicio](../README.md)
 
 # Dependencias de `sysVinit` respecto al kernel Linux
 
@@ -432,4 +432,4 @@ La comparación esperada será interesante porque runit introduce una supervisi�
 
 ---
 
-> [⬆ Subir a Levantamiento de sistema tradicional](../research00.md) · [🏠 Inicio](../README.md)
+> [⬆ Capas POSIX y arranque tradicional](../arquitectura/06-capas-posix.md) · [🏠 Inicio](../README.md)

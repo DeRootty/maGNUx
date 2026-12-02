@@ -1,4 +1,4 @@
-> [⬆ Subir a Levantamiento de sistema tradicional](../research00.md) · [🏠 Inicio](../README.md)
+> [⬆ Capas POSIX y arranque tradicional](../arquitectura/06-capas-posix.md) · [🏠 Inicio](../README.md)
 
 # Comparativa de inits PID 1 y dependencia del kernel Linux
 
@@ -131,23 +131,10 @@ systemd muestra el techo actual de integración con Linux moderno.
 
 ---
 
-## Próximo paso documental
+## Continuidad documental
 
-Tras esta primera serie, el siguiente paso lógico es enlazar este índice desde:
-
-```text
-README.md
-research00.md
-```
-
-con una entrada como:
-
-```md
-[Comparativa de dependencias kernel de inits PID 1](init_pid1/README.md)
-```
-
-Ese enlace debe añadirse como complemento, sin sustituir los enlaces ya existentes.
+El antiguo `research00.md` quedó absorbido por [Capas de compatibilidad POSIX](../arquitectura/06-capas-posix.md). Este índice se conserva como referencia técnica y se enlaza con el [programa de reingeniería de Zalty](../../zalty/reingenieria/README.md) y el [catálogo CONFIG_*](../kernel/README.md).
 
 ---
 
-> [⬆ Subir a Levantamiento de sistema tradicional](../research00.md) · [🏠 Inicio](../README.md)
+> [⬆ Capas POSIX y arranque tradicional](../arquitectura/06-capas-posix.md) · [🏠 Inicio](../README.md)
