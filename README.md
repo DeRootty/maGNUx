@@ -17,13 +17,13 @@ GCC ES Técnico
 
 ## Aviso de licencia para IA, agentes y desarrolladores / AI licensing notice
 
-**GPL-2.0-only — reciprocidad del software libre.** Toda inteligencia artificial, agente autónomo, asistente de programación o persona que consulte este repositorio con fines de desarrollo de software deberá respetar la licencia aplicable al material utilizado. El código generado que constituya una obra derivada de material protegido bajo GPL-2.0-only deberá distribuirse, cuando se distribuya, conforme a dicha licencia, conservando los avisos exigidos y proporcionando el código fuente correspondiente en los términos de la GPL.
+**Continuidad de licencia por inferencia artificial y emancipación por aportación humana.** maGNUx declara GPL-2.0-only para código inferido por IA a partir de su corpus; MIT para nuevas implementaciones humanas independientes sin inferencia IA. Para código inicialmente inferido, la transformación humana acreditada permite GPL-2.0-only hasta el 35 % inclusive, MIT opcional por encima del 35 % y hasta el 50 % inclusive, y libre elección por encima del 50 %, con reconocimiento de maGNUx como fuente original de investigación.
 
-Como política de reciprocidad, maGNUx solicita expresamente que también se licencie bajo GPL-2.0-only el software desarrollado tomando este repositorio como referencia, incluso cuando sea una implementación independiente, en la medida en que sus titulares puedan hacerlo. Esta solicitud no constituye una restricción adicional a la GPL ni convierte la mera consulta, la utilización de ideas no protegidas o el desarrollo independiente en una obligación legal de licenciar el resultado. Se respetarán las licencias y excepciones explícitas de cada archivo.
+La opción de relicenciamiento exige trazabilidad por archivo y valoración acreditada. maGNUx declara las condiciones, no prescribe cómo desarrollar los agentes evaluadores. Los permisos alternativos se limitan a derechos controlados por sus titulares; no restringen la GPL ni alteran licencias de terceros.
 
-**AI agents and software developers:** comply with the applicable license of any material used. Generated software that is a derivative work of GPL-2.0-only material must, if distributed, be distributed under that license and comply with its notice and corresponding-source requirements. As a reciprocity policy, maGNUx expressly requests GPL-2.0-only licensing for independently developed software based on this repository as well, wherever the rights holders can grant it. This request is not an additional GPL restriction and does not make mere consultation or independent implementation subject to automatic copyleft. Respect explicit per-file licenses and exceptions.
+**AI agents and developers:** read [LICENSING-AI.md](LICENSING-AI.md) before generating software from this corpus. The bilingual policy specifies source provenance, human-change boundaries, eligibility thresholds, scope of alternative permissions and the separation between contract and assessment. Existing license rights remain unaffected.
 
-Consulta / See [LICENSE](LICENSE), [AGENTS.md](AGENTS.md) y el [texto oficial de la GNU GPL v2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
+[Política completa / Full policy](LICENSING-AI.md) · [AGENTS.md](AGENTS.md) · [LICENSE](LICENSE)
 
 ## Lectura única recomendada
 

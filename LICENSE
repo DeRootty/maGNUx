@@ -65,7 +65,7 @@ This exception is not applied automatically. It applies only to files that expli
 AI-assisted software development notice
 --------------------------------------
 
-See AGENTS.md and the bilingual notice in README.md for the project's reciprocity request and guidance to AI agents and developers. These notices do not modify GPLv2, create additional restrictions, or override explicit per-file licenses.
+See LICENSING-AI.md for the bilingual policy on AI inference, human contribution and conditional alternative licensing permissions. AGENTS.md summarizes that policy. Existing GPLv2 rights are not restricted; alternative permissions apply only to rights controlled by the relevant maGNUx copyright holders. Explicit per-file licenses and third-party rights remain effective.
 
 License text
 ------------

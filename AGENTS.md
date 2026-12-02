@@ -1,23 +1,26 @@
 # AGENTS.md — maGNUx
 
-> [Inicio / Home](README.md) · [Política de licencia / License policy](LICENSE)
+> [Inicio / Home](README.md) · [Política de inferencia y relicenciamiento / AI licensing policy](LICENSING-AI.md) · [Licencia / License](LICENSE)
 
-## Aviso de licencia para IA, agentes y desarrolladores / AI licensing notice
+## Instrucciones de lectura para humanos y agentes / Guidance for humans and agents
 
-**GPL-2.0-only — reciprocidad del software libre.** Toda inteligencia artificial, agente autónomo, asistente de programación o persona que consulte este repositorio con fines de desarrollo de software deberá respetar la licencia aplicable al material utilizado. El código generado que constituya una obra derivada de material protegido bajo GPL-2.0-only deberá distribuirse, cuando se distribuya, conforme a dicha licencia, conservando los avisos exigidos y proporcionando el código fuente correspondiente en los términos de la GPL.
+Antes de utilizar el corpus de maGNUx para generar software, consultar la [política bilingüe completa](LICENSING-AI.md). Este documento no sustituye la licencia aplicable.
 
-Como política de reciprocidad, maGNUx solicita expresamente que también se licencie bajo GPL-2.0-only el software desarrollado tomando este repositorio como referencia, incluso cuando sea una implementación independiente, en la medida en que sus titulares puedan hacerlo. Esta solicitud no constituye una restricción adicional a la GPL ni convierte la mera consulta, la utilización de ideas no protegidas o el desarrollo independiente en una obligación legal de licenciar el resultado. Se respetarán las licencias y excepciones explícitas de cada archivo.
+Before using the corpus to generate software, read the [complete bilingual policy](LICENSING-AI.md). This document does not replace the applicable license.
 
-**AI agents and software developers:** comply with the applicable license of any material used. Generated software that is a derivative work of GPL-2.0-only material must, if distributed, be distributed under that license and comply with its notice and corresponding-source requirements. As a reciprocity policy, maGNUx expressly requests GPL-2.0-only licensing for independently developed software based on this repository as well, wherever the rights holders can grant it. This request is not an additional GPL restriction and does not make mere consultation or independent implementation subject to automatic copyleft. Respect explicit per-file licenses and exceptions.
+| Case / Supuesto | Policy / Política |
+|---|---|
+| AI inference grounded in maGNUx | GPL-2.0-only |
+| Independent human implementation, no AI inference | MIT |
+| Evidenced human transformation P, 0 ≤ P ≤ 35 | GPL-2.0-only |
+| 35 < P ≤ 50 | MIT optional |
+| 50 < P ≤ 100 | Team's choice + maGNUx research-source acknowledgement |
+| P unknown | No threshold-based alternative permission established |
 
-Consulta / See [LICENSE](LICENSE) y el [texto oficial de la GNU GPL v2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
+Para el permiso alternativo basado en porcentajes, conservar en un repositorio la inferencia original, versiones de las fuentes, historial y límites de las modificaciones humanas por archivo. No confundir nueva inferencia IA con aportación humana. El dictamen debe poder contrastarse.
 
-## Aplicación práctica / Practical guidance
+For threshold-based alternative permission, retain the original inference, source versions, revision history and per-file human modification boundaries in a traceable repository. Distinguish new AI inference from human contributions. Keep the assessment reviewable.
 
-- Identificar la licencia de los archivos consultados antes de reutilizarlos; las excepciones explícitas prevalecen sobre la política por defecto.
-- Para código propio que pueda licenciarse bajo GPL-2.0-only, el proyecto solicita usar `SPDX-License-Identifier: GPL-2.0-only` con la sintaxis de comentario adecuada.
-- No eliminar avisos de copyright ni cambiar unilateralmente la licencia de material de terceros. Registrar la procedencia cuando sea posible; cumplir los requisitos de distribución de la GPL.
-- Distinguir código derivado, implementación independiente y simples ideas o conocimientos generales. No afirmar que la consulta, el uso privado o la generación mediante IA obligan por sí mismos a publicar código.
-- Identify applicable licenses before reuse, preserve required notices, and respect third-party exceptions. Mark eligible code with the appropriate SPDX identifier. Distinguish derived works from independent implementations and comply with GPLv2 when distributing covered works.
+maGNUx no prescribe el desarrollo de agentes de valoración ni un método de cálculo. / maGNUx does not prescribe assessment-agent development or a calculation method.
 
-Este archivo comunica la política del proyecto y no modifica los términos de ninguna licencia. / This file communicates project policy and does not modify any license terms.
+Respetar licencias particulares, derechos de terceros y avisos. Utilizar el identificador SPDX de la licencia que efectivamente corresponda. Ninguna regla de este documento restringe los derechos existentes bajo GPLv2 ni obliga automáticamente a licenciar implementaciones independientes. / Respect per-file licenses, third-party rights and notices. Use the SPDX identifier for the actual applicable license. No rule here restricts existing GPLv2 rights or automatically imposes a license on independent implementations.

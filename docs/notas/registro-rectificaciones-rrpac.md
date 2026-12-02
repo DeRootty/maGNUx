@@ -50,3 +50,8 @@ Los commits fueron comprobados en la consulta de recuperación anterior. Su exis
 ## Pendientes para cerrar la auditoría
 
 Recuperar el bruto para cada entrada: intervención anterior del asistente, texto literal del usuario, interpretación corregida, respuesta posterior, documentos afectados y evidencia de aceptación. No atribuir al asistente un error concreto sin recuperar la formulación previa. No incorporar nuevas definiciones ni cambiar GitHub sin aprobación. Revisar especialmente lobbies, polarización semiótica, Zalty y las nueve pruebas propuestas. No confundir publicación documental con validación experimental.
+
+
+## Adenda — rectificación de alcance del 02-12-2026 (conversación posterior)
+
+**R-017 — Competencias en el relicenciamiento.** El asistente propuso inicialmente una línea propia de desarrollo de agentes de valoración. El autor rectificó: maGNUx declara las condiciones de auditoría, inferencia, copia, distribución y emancipación de licencia; no prescribe ni desarrolla los agentes especializados en valorar su cumplimiento. La aparición de esos agentes queda abierta a terceros. Véase [política de inferencia y relicenciamiento](../../LICENSING-AI.md). Esta adenda procede de la conversación posterior directamente disponible, separada del índice original de 16 entradas recuperadas.
