@@ -2,6 +2,8 @@
 
 > [⬆ Manifiesto](README.md) · [📚 Documentación](../README.md) · [🏠 Inicio](../../README.md)
 
+Proyección divulgativa: [Alfabeth: el ábaco semiótico y el nudo gordiano en cuatro dimensiones](horizonte-alfabeth-hal9000.md).
+
 **Estado:** ampliación constitutiva del manifiesto; hipótesis en investigación, no implementación disponible.  
 **Continuación de:** [Horizonte tecnológico — Arquetipar sistemas operativos](horizonte-arquetipado.md), especialmente la séptima dimensión, *continuidad*.  
 **Derivaciones:** [identidad y sesiones de Alfa](../identidad/12-usuario-alfa.md), [arquitectura de su dominio](../arquitectura/07-dominio-alfa.md) y [contrato técnico de evidencia y evolución](../propuesta-tecnica/04-alfa-observabilidad-spec.md).

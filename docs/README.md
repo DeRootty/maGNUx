@@ -17,6 +17,7 @@ La documentación nueva funciona como columna vertebral. Los conceptos del corpu
 | 4 | Manifiesto | [Manifiesto](manifesto/01-manifiesto.md) | Expone la razón de ser del proyecto. |
 | 5 | Manifiesto | [Hipótesis central](manifesto/02-hipotesis-central.md) | Declara la soberanía sistémica como problema de arranque. |
 | 6 | Manifiesto | [Horizonte tecnológico — Arquetipar sistemas operativos](manifesto/horizonte-arquetipado.md) | Organiza las siete dimensiones, la maqueta y su continuidad por convolución. |
+| 6 (curiosidad) | Horizonte | [Alfabeth: el ábaco semiótico](manifesto/horizonte-alfabeth-hal9000.md) | Exploración espacial, HAL 9000 y nudo gordiano en cuatro dimensiones; hipótesis divulgativa. |
 | 6 ter | Manifiesto | [Hélice, Alfa y evidencia evolutiva](manifesto/04-helice-alfa-continuidad.md) | Continúa la séptima dimensión: vórtice, suficiencia y realimentación. |
 | 6 quater | Manifiesto | [Identidad en transformación e IPU](manifesto/05-horizonte-identidad-temporal.md) | Horizonte experimental: conmutación, ventana testigo y continuidad Alfa/Trilobytes. |
 | 6 bis | Manifiesto | [Artículo de soberanía contributiva](manifesto/03-reciprocidad-economica-computacional.md) | Presenta la hipótesis de financiación verificable de contribuciones libres, IA, contratos y gobernanza comunitaria. |

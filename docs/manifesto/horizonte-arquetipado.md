@@ -4,6 +4,8 @@
 
 > **Estado:** desarrollo conceptual del manifiesto. Las relaciones geométricas y los criterios experimentales que se describen son hipótesis de trabajo, no propiedades ya demostradas en Zalty.
 
+Lectura de curiosidad tecnológica: [Alfabeth: el ábaco semiótico y el nudo gordiano en cuatro dimensiones](horizonte-alfabeth-hal9000.md). No redefine las siete dimensiones.
+
 ---
 
 ## De la teoría al arquetipo

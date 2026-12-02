@@ -23,6 +23,7 @@ La lectura principal del repositorio empieza aquí y continúa en `docs/`:
 2. [Resumen ejecutivo](docs/propuesta-tecnica/00-resumen-ejecutivo.md)
 3. [Manifiesto](docs/manifesto/01-manifiesto.md)
 4. [Horizonte tecnológico — Arquetipar sistemas operativos](docs/manifesto/horizonte-arquetipado.md)
+   - [Alfabeth: el ábaco semiótico y el nudo gordiano en cuatro dimensiones](docs/manifesto/horizonte-alfabeth-hal9000.md) — artículo de curiosidad tecnológica: HAL 9000 y exploración espacial.
 4 bis. [Hélice, Alfa y evidencia del sistema vivo](docs/manifesto/04-helice-alfa-continuidad.md)
 4 ter. [Horizonte tecnológico — Identidad en transformación e IPU](docs/manifesto/05-horizonte-identidad-temporal.md)
 5. [Estratos de arquitectura](docs/arquitectura/03-estratos.md)
