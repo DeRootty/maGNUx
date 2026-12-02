@@ -1,5 +1,7 @@
 # 04 — Constitución ecológica y composición RGBA de las sesiones maGNUx
 
+> **Precisión editorial (02-12-2026):** prevalece la [definición constitutiva vigente](../arquitectura/09-transversalidad-semiotica.md). La semiosis contractual y la transparencia de Trilobytes fundamentan Alfa sistémico; IPU no es requisito de activación. Se conserva el cuerpo histórico de esta propuesta sin elevarlo a especificación aprobada.
+
 > **Nota editorial de consolidación (30-11-2026).** Se conserva íntegro el documento de trabajo del 23-11-2026, como antecedente y propuesta, no como segunda formulación canónica ni especificación aceptada. [Fuente original fijada por commit](https://github.com/DeRootty/maGNUx/blob/f132aa1cd6acb27a5abee8efaafa7e298fabc101/docs/manifesto/04-modelo-ecologico-rgba.md) · [Certificación documental](../certificacion-ramas-alfa-rgba.md). Para la definición vigente de los modos Alfa/Trilobytes, identidad transversal e IPU, prevalece la [revisión posterior del horizonte](05-horizonte-identidad-temporal.md); las menciones históricas a NPU, la separación de sujetos y las transiciones de sesión se interpretan con esa revisión. Los ejemplos, esquemas, ADR, pruebas y rutas de implementación se conservan como propuestas no ejecutadas; las decisiones pendientes no quedan ratificadas por publicar este archivo.
 
 

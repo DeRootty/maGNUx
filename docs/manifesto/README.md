@@ -18,6 +18,10 @@ El manifiesto no es todavía una implementación. Es la declaración de por qué
 | 4 | [03 — Soberanía contributiva y reciprocidad económica](03-reciprocidad-economica-computacional.md) | Artículo académico: trazabilidad de aportaciones, valoración asistida por IA, gobernanza y sostenibilidad del software libre. |
 | 5 | [Epílogo y notas](EPILOGO.md) | Genealogía cronológica, aportaciones del autor y del diálogo asistido; documento abierto. |
 
+## Definiciones vigentes del 02-12-2026
+
+[Transversalidad contractual y Alfa](../arquitectura/09-transversalidad-semiotica.md) · [Método de maduración](../notas/metodologia-investigacion.md) · [Especialización y horizonte IPU](../notas/horizonte-hardware-zalty.md). La IPU no es una condición de activación de Alfa. Las formulaciones previas quedan documentadas como antecedentes y no como reglas vigentes.
+
 ## Base histórico-constitutiva: la Commonwealth del silicio
 
 El corpus del manifiesto incorpora dos volúmenes complementarios:

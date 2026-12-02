@@ -190,6 +190,8 @@ La arquitectura de estratos es una respuesta propuesta a esas preguntas. [Zalty]
 
 El [horizonte de identidad en transformación](05-horizonte-identidad-temporal.md) prolonga las siete dimensiones mediante objetivos experimentales: conmutación comunitaria bajo COMM, continuidad entre Trilobytes y Alfa, ventana testigo temporal e hipótesis de procesamiento identitario especializado (IPU). La expansión interpretativa no cambia el radio de referencia aquí establecido. La cuestión de la conciencia se mantiene como horizonte especulativo, no como resultado de la arquitectura. Los [laboratorios](../laboratorios/README.md) preparan el conocimiento; Zalty debe contrastar las hipótesis.
 
+**Precisión del 02-12-2026:** el horizonte de IPU es una deducción por coherencia de competencias discretas, sujeta a concurrencia tecnológica y justificación económica, no requisito de Alfa. [Especialización y hardware](../notas/horizonte-hardware-zalty.md). El [método de maduración](../notas/metodologia-investigacion.md) añade al itinerario helicoidal la posibilidad de formalizar y automatizar procedimientos de ingeniería, para que las máquinas puedan proponer mejoras contrastables.
+
 ## Qué puede contrastarse y qué sigue abierto
 
 La utilidad disciplinaria del arquetipo depende de no confundir una geometría convincente con una demostración técnica.

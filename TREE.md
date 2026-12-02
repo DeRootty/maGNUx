@@ -2,7 +2,7 @@
 
 > [🏠 Inicio](README.md) · [Auditoría de publicación](docs/gestion-ramas.md) · [Certificación Alfa/RGBA](docs/certificacion-ramas-alfa-rgba.md)
 
-**Instantánea:** 1 de diciembre de 2026, ampliación documental de anillos lógicos y metaconfiguración sobre [master anterior a la ampliación](https://github.com/DeRootty/maGNUx/commit/be63540203c0f03e2ed618a123047b02345067ab). Árbol comprobado sin truncamiento: 303 entradas, 247 archivos y 56 directorios. No constituye prueba de contenido o ejecución. El historial conserva los inventarios anteriores.
+**Instantánea:** 2 de diciembre de 2026, refundición de Alfa, Trilobytes, método y horizonte IPU sobre [master anterior](https://github.com/DeRootty/maGNUx/commit/ec2355b1c2c5ed41c1b7c3f92158def2b36fc43c). Inventario: 306 entradas, 250 archivos y 56 directorios. No constituye prueba de contenido o ejecución. El historial conserva los inventarios anteriores.
 
 ```text
 .
@@ -24,6 +24,7 @@
 │   │   ├── 06-capas-posix.md
 │   │   ├── 07-dominio-alfa.md
 │   │   ├── 08-anillos-anclajes-arranque.md
+│   │   ├── 09-transversalidad-semiotica.md
 │   │   └── README.md
 │   ├── certificacion-ramas-alfa-rgba.md
 │   ├── contractAdmin.md
@@ -219,9 +220,11 @@
 │   │   │   ├── lfs.md
 │   │   │   ├── README.md
 │   │   │   └── slackware.md
+│   │   ├── horizonte-hardware-zalty.md
 │   │   ├── kernel-fundamento-magnux.md
 │   │   ├── load-compatibilidad-xgnuped.md
 │   │   ├── metaconfiguracion-xgnuped.md
+│   │   ├── metodologia-investigacion.md
 │   │   └── README.md
 │   ├── propuesta-tecnica/
 │   │   ├── 00-resumen-ejecutivo.md

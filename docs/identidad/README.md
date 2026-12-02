@@ -21,6 +21,10 @@ La ampliación de Trilobytes dispone de una [especificación técnica propuesta]
 
 ---
 
+## Precisión del 02-12-2026
+
+La [transversalidad contractual de Trilobytes](../arquitectura/09-transversalidad-semiotica.md) fundamenta la condición sistémica de Alfa; se distingue la barrera básica de la transparencia habilitada. La IPU no determina sus modos vigentes.
+
 ## Criterio de absorción
 
 Los documentos históricos sobre identidad dejan de ser rutas alternativas. Sus conceptos quedan refundidos en esta secuencia:
