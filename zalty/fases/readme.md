@@ -2,7 +2,7 @@
 
 > [⬆ Subir a Zalty](../readme.md) · [🏠 Inicio](../../README.md)
 
-Esta hoja de ruta separa lo que puede demostrarse hoy sobre Linux estándar de lo que deberá madurar hacia integración estructural más profunda.
+Esta hoja de ruta separa lo que puede demostrarse hoy sobre Linux estándar de lo que deberá madurar hacia integración estructural más profunda. El [manifiesto de Zalty OS](../MANIFESTO.md) incorpora el programa distributivo Slackware–Portage como línea experimental complementaria; sus pruebas no sustituyen las del arranque temprano.
 
 ## Fase 1 — Initramfs semiótico compatible
 

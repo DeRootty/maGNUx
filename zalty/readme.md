@@ -10,6 +10,7 @@ Zalty no sustituye el manifiesto maGNUx. Lo implementa, lo prueba y lo somete a 
 
 | Documento | Función |
 |---|---|
+| [Manifiesto de Zalty OS](MANIFESTO.md) | Identidad única, convivencia Slackware–Portage, apertura a Debian y delimitación del mapa conmutativo. |
 | [Fases de implementación](fases/readme.md) | Hoja de ruta experimental. |
 | [Initramfs](initramfs/README.md) | Laboratorio de arranque temprano. |
 | [Componentes de Zalty OS](components/README.md) | Espacios de desarrollo de xMETUpeD, xGNUpeD, Dernel y Trilobytes. |

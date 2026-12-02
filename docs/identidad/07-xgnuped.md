@@ -137,6 +137,8 @@ Ejemplos conceptuales:
 
 xGNUpeD no impone una distribución. La reconoce.
 
+El [manifiesto de Zalty OS](../../zalty/MANIFESTO.md) propone un primer escenario de estudio de la propiedad distributiva: una identidad propia alimentada por fuentes Slackware y Gentoo/Portage, sin activar inicialmente la conmutación. Declara también el alcance específico del mapa conmutativo de Zalty. Se trata de una hipótesis experimental, no de una modificación de las competencias constitutivas ni de una capacidad demostrada.
+
 ---
 
 ## Identidad asociativa
