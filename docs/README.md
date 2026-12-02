@@ -46,6 +46,10 @@ La documentación nueva funciona como columna vertebral. Los conceptos del corpu
 
 [Anillos, anclajes y modos de arranque](arquitectura/08-anillos-anclajes-arranque.md) · [Metaconfiguración y potencial dinámico de xGNUpeD](notas/metaconfiguracion-xgnuped.md). Postulados y contraste provisional, con separación de evidencias.
 
+## Refundición constitutiva del 02-12-2026
+
+[Transversalidad, lobbies y Alfa](arquitectura/09-transversalidad-semiotica.md) · [Metodología y registro maestro](notas/metodologia-investigacion.md) · [Hardware de referencia e IPU](notas/horizonte-hardware-zalty.md). Definiciones vigentes, antecedentes preservados y pruebas propuestas.
+
 ## Secciones principales
 
 | Sección | Función |

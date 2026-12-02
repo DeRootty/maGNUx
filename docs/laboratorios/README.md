@@ -19,6 +19,10 @@ Programa de investigación sobre la configuración y compilación del kernel Lin
 
 [Programa de ensayos de potencial dinámico](../notas/metaconfiguracion-xgnuped.md): ampliar el estudio de constitución Kconfig/Kbuild a interfaces en ejecución y coexistencia. Audio es un caso, no el objetivo exclusivo. Gentoo mantiene prioridad, con contraste separado posterior en Slackware, Arch y LFS. No hay evidencia experimental nueva ni se modifica la cola GCC.
 
+## Registro maestro y nuevas preguntas de contraste
+
+El [método de maduración](../notas/metodologia-investigacion.md) establece un registro maestro inicial, sin recuento histórico inventado. [TS-P01–TS-P06](../arquitectura/09-transversalidad-semiotica.md) y ME-P01–ME-P03 son propuestas de laboratorio para transparencia, seguridad, inferencia y automatización; faltan protocolos cerrados, umbrales y ejecución. Gentoo mantiene prioridad, Slackware/Arch/LFS sus alcances. El [hardware de referencia](../notas/horizonte-hardware-zalty.md) se estudiará tras fundamentar las piezas constitutivas; IPU no es requisito. No se modifican GCC ni los registros de ensayos anteriores.
+
 ## Referencia inicial
 
 El objeto de estudio fijado para Gentoo es el kernel Linux **6.18.65 LTS**. Su aula de integración toma como referencia documental GCC **16.1.0**. Las versiones y configuraciones efectivas de Slackware y Arch se determinarán cuando se establezcan sus protocolos experimentales.

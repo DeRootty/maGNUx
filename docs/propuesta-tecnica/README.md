@@ -28,6 +28,10 @@ La [certificación documental](../certificacion-ramas-alfa-rgba.md) enlaza y con
 
 [Anillos, anclajes e instancias administrativas](../arquitectura/08-anillos-anclajes-arranque.md) y [metaconfiguración](../notas/metaconfiguracion-xgnuped.md) delimitan futuras extensiones de las especificaciones. No se modifica el ABI ni los criterios del prototipo v0.1.
 
+## Refundición constitutiva del 02-12-2026
+
+La [definición vigente](../arquitectura/09-transversalidad-semiotica.md) distingue arranque, protección, transparencia y emergencia de Alfa; el [método de investigación](../notas/metodologia-investigacion.md) incorpora propuestas TS-P01–06 y ME-P01–03. IPU queda como [horizonte tecnológico](../notas/horizonte-hardware-zalty.md), no condición de activación. No se aprueba una API ni se alteran los criterios del prototipo HostID v0.1.
+
 ## Criterio de absorción
 
 Los documentos históricos dejan de ser entradas alternativas de lectura. Sus conceptos quedan refundidos en esta secuencia:

@@ -18,6 +18,8 @@ La arquitectura funciona como puente entre el manifiesto y la identidad operativ
 
 [08 — Anillos lógicos, anclajes y modos de arranque](08-anillos-anclajes-arranque.md): precisión del autor sobre cuatro anillos, interfaces, recuperación ROOT e instancias ADMIN.
 
+[09 — Transversalidad contractual, lobbies y polarización semiótica](09-transversalidad-semiotica.md): definición constitutiva vigente de Alfa, protección básica de Trilobytes y pruebas propuestas.
+
 ## Criterio de absorción
 
 Los documentos antiguos de arranque, microkernel, Linux, init y hacks dejan de formar una segunda tabla de navegación. Sus conceptos se concentran aquí:

@@ -71,6 +71,12 @@ La [continuidad helicoidal](docs/manifesto/horizonte-arquetipado.md) conduce aho
 - [Anillos lógicos, anclajes y modos de arranque](docs/arquitectura/08-anillos-anclajes-arranque.md): xMETUpeD, xuped 01, duped 01, pid 01 e instancias administrativas.
 - [Metaconfiguración y potencial dinámico de xGNUpeD](docs/notas/metaconfiguracion-xgnuped.md): /LoaD/, negociación concurrente y programa de contraste Linux; no implementación acreditada.
 
+## Refundición constitutiva — 2 de diciembre de 2026
+
+- [Transversalidad contractual, lobbies y polarización semiótica](docs/arquitectura/09-transversalidad-semiotica.md): definición vigente de Alfa y Trilobytes.
+- [Método de maduración y automatización evolutiva](docs/notas/metodologia-investigacion.md): registro maestro inicial de hipótesis, pruebas y evidencia.
+- [Hardware de referencia y especialización tecnológica](docs/notas/horizonte-hardware-zalty.md): IPU como horizonte, no requisito de Alfa.
+
 ## Acceso directo al trabajo en curso
 
 - [Manual GCC 16.1.0 — índice y estado editorial](docs/laboratorios/gentoo/aula-gcc/manual/README.md) · [Registro de entregas y próximo bloque](docs/laboratorios/gentoo/aula-gcc/manual/registro-bloques.md).

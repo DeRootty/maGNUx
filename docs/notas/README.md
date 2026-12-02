@@ -15,6 +15,9 @@ Este apartado conserva las observaciones que surgen al estudiar documentación t
 
 [Metaconfiguración y potencial dinámico de xGNUpeD](metaconfiguracion-xgnuped.md): 01-12-2026; contraste documental y ensayos propuestos.
 
+- [Método de maduración y automatización evolutiva](metodologia-investigacion.md): registro maestro inicial; distingue tipos de entradas, estados y resultados.
+- [Hardware de referencia y especialización tecnológica](horizonte-hardware-zalty.md): horizonte IPU y etapas hipotéticas de Zalty OS, sin compromiso industrial.
+
 ## Regla de incorporación
 
 Las observaciones nuevas se registrarán en su área y en el laboratorio pertinente, con referencia a la fuente y a la versión examinada. No se mezclarán las notas propias con una traducción de terceros. Cada nota distinguirá lo documentado, la interpretación experimental, la pregunta pendiente y la evidencia efectivamente obtenida. Las conclusiones pueden cambiar tras los ensayos; la rectificación debe conservar la referencia a la nota anterior.
