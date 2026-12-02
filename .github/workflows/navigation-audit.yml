@@ -1,0 +1,32 @@
+name: Auditoría de navegación maGNUx
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install markdown-it-py==4.0.0 linkify-it-py==2.0.3
+      - run: python3 scripts/audit-navigation.py --selftest
+      - name: Comprobar destinos y anclas
+        if: github.event_name == 'pull_request'
+        run: python3 scripts/audit-navigation.py --output navigation-audit.json
+      - name: Comprobar destinos, anclas y HTTP
+        if: github.event_name != 'pull_request'
+        run: python3 scripts/audit-navigation.py --external --output navigation-audit.json
+      - name: Conservar evidencia
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: navigation-audit
+          path: navigation-audit.json
+          if-no-files-found: warn

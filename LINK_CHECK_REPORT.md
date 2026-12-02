@@ -2,6 +2,10 @@
 
 > [🏠 Inicio](README.md)
 
+## Auditoría reproducible — 2 de diciembre de 2026
+
+Se incorpora el [verificador de navegación](scripts/audit-navigation.py) y su [workflow de GitHub Actions](.github/workflows/navigation-audit.yml). El inventario previo al cambio contiene 229 documentos Markdown. Esta prueba amplía la revisión de rutas con análisis de Markdown y HTML, enlaces por referencia, anclas y solicitudes HTTP a destinos externos. La evidencia de ejecución y su alcance se consultan en [Actions](https://github.com/DeRootty/maGNUx/actions/workflows/navigation-audit.yml), en los logs y el artefacto JSON de cada ejecución. La incorporación de la herramienta por sí sola no acredita resultados ni cobertura funcional del navegador. Se conservan las incertidumbres (bloqueos HTTP, anclas dinámicas, formatos no comprobables) y no se modifican automáticamente los destinos. La ejecución de la auditoría anterior y las correcciones se conservan debajo.
+
 ## Actualización — 2 de diciembre de 2026
 
 Auditoría de navegación contra el árbol completo de master en el corte `45e29316ea4f8684b287b67a8ebdcd892c2a9410`. Se revisaron los índices principales, documentos recientes de Zalty, índices de arquitectura, identidad, manifiesto, laboratorios, GCC y una muestra de documentación técnica. Se localizaron 14 enlaces relativos a `docs/research00.md`, ausente tras la refundición documental, repartidos en siete archivos de `docs/init_pid1/` y `docs/kernel/`. Se redirigieron a `docs/arquitectura/06-capas-posix.md`, destino de absorción identificado en `docs/legacy/README.md`. Se añadieron enlaces recíprocos de referencia entre la arquitectura POSIX, los índices técnicos y la reingeniería de Zalty. Se comprobó una muestra de anclas internas. El alcance es parcial: no se auditaron todos los 229 Markdown ni todas las URLs externas, referencias históricas, anclas o el sitio web externo. No se modifican postulados ni código.
