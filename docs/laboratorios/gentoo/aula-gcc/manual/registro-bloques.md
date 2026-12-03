@@ -170,7 +170,12 @@
 | 0162 | invoke.texi, 36803–37077, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; revisión humana y cotejo HTML pendientes |
 | 0163 | invoke.texi, 37078–37338, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; revisión humana y cotejo HTML pendientes |
 | 0164 | invoke.texi, 37339–37451, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; cierra la sección según la cola; revisión humana y cotejo HTML pendientes |
+| 0165 | invoke.texi, 37452–37621, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.21](03-21-entorno.md) | Traducido; cotejo HTML realizado; revisión humana pendiente |
+| 0166 | cppenv.texi, 1–99, blob 0469ecd3feb1f3d44762d3ffa47dd1f4f8f630a4 | [3.21](03-21-entorno.md#cpath) | Traducido en el punto de inclusión; cotejo HTML realizado; revisión humana pendiente |
+| 0167 | invoke.texi, 37622–37624, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.21](03-21-entorno.md) | Cierre Texinfo sin prosa visible; sección completa; revisión humana pendiente |
 
-**Próximo:** [0165-03-21-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-21/0165-03-21-invoke.texi), líneas 37452–37621 (3.21, variables de entorno).
+**Próximo:** [0168-03-22-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-22/0168-03-22-invoke.texi), líneas 37625–37759 (3.22, cabeceras precompiladas).
 
 La sección 3.20 queda completa según la cola. Los cinco adjuntos 0160–0164 coinciden con la rama de exportación y con el tramo correspondiente del original. Siguen pendientes la revisión humana, el cotejo íntegro con el HTML oficial y la reconstrucción de los índices generales.
+
+La sección 3.21 queda completa según la cola y cotejada con el HTML oficial de GCC 16.1.0. Los tres adjuntos coinciden con la exportación y con los tramos correspondientes del original. La revisión humana y la reconstrucción de los índices generales siguen pendientes.
