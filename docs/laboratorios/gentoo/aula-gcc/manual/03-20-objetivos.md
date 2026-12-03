@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0095–0158; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [invoke.texi, líneas 21145–36204](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L36204), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`; [riscv-ext.texi, líneas 1–753](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-ext.texi#L1-L753), blob `36b4dff31ff4d58e45aa3a1a9730d3fd5a75ba7e`; [riscv-mcpu.texi, líneas 1–97](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mcpu.texi#L1-L97), blob `f7b03a8f40fb14652322fd4d2df5e6b38f74bd75`; [riscv-mtune.texi, líneas 1–67](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mtune.texi#L1-L67), blob `6865bd6fbf708f36e4cfe41c20876fbca2991922`. GCC 16.1.0.
+**Estado:** traducción parcial, bloques 0095–0159; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [invoke.texi, líneas 21145–36414](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L36414), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`; [riscv-ext.texi, líneas 1–753](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-ext.texi#L1-L753), blob `36b4dff31ff4d58e45aa3a1a9730d3fd5a75ba7e`; [riscv-mcpu.texi, líneas 1–97](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mcpu.texi#L1-L97), blob `f7b03a8f40fb14652322fd4d2df5e6b38f74bd75`; [riscv-mtune.texi, líneas 1–67](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mtune.texi#L1-L67), blob `6865bd6fbf708f36e4cfe41c20876fbca2991922`. GCC 16.1.0.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0095, invoke.texi 21145–21414 -->
@@ -15510,6 +15510,126 @@ Estas opciones controlan el tamaño del tipo `long double`. Un tamaño de 64 bit
 
 ---
 
+<!-- Bloque 0159, invoke.texi 36205–36414 -->
+
+### -malign-data=type
+
+Controla cómo alinea GCC las variables. Los valores admitidos para `type` son `compat`, que aumenta la alineación de forma compatible con GCC 4.8 y versiones anteriores; `abi`, que usa la alineación especificada por la psABI; y `cacheline`, que aumenta la alineación para ajustarla al tamaño de la línea de caché. El valor predeterminado es `compat`.
+
+<!-- @opindex mlarge-data-threshold -->
+### -mlarge-data-threshold=threshold
+
+Cuando se especifica `-mcmodel=medium` o `-mcmodel=large`, los objetos de datos cuyo tamaño supera `threshold` se colocan en secciones de datos grandes. El valor predeterminado es 65535.
+
+<!-- @opindex mrtd -->
+<!-- @opindex mno-rtd -->
+### -mrtd
+
+Usa una convención de llamada a funciones distinta: las funciones que reciben un número fijo de argumentos retornan con la instrucción `ret num`, que retira sus argumentos de la pila al retornar. Esto ahorra una instrucción en la función llamante, que ya no necesita retirar los argumentos de la pila.
+
+Puedes especificar que se llame a una función concreta con esta convención mediante el atributo de función `stdcall`. También puedes anular la opción `-mrtd` con el atributo de función `cdecl`. Véase [Atributos de función de x86](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/x86-Function-Attributes.html).
+
+**Advertencia:** esta convención de llamada es incompatible con la que se usa habitualmente en Unix, por lo que no puedes utilizarla si necesitas llamar a bibliotecas compiladas con el compilador de Unix.
+
+Además, debes proporcionar prototipos para todas las funciones que acepten un número variable de argumentos (incluida `printf`); de lo contrario, se genera código incorrecto para las llamadas a esas funciones.
+
+Si llamas a una función con demasiados argumentos, se genera código gravemente incorrecto. (Normalmente, los argumentos adicionales se ignoran sin consecuencias).
+
+<!-- @opindex mregparm -->
+### -mregparm=num
+
+Controla cuántos registros se usan para pasar argumentos enteros. De forma predeterminada no se usa ningún registro para pasar argumentos, y pueden usarse como máximo 3. Puedes controlar este comportamiento para una función concreta mediante el atributo de función `regparm`. Véase [Atributos de función de x86](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/x86-Function-Attributes.html).
+
+**Advertencia:** si usas esta opción y `num` no es cero, debes compilar todos los módulos con el mismo valor, incluidas todas las bibliotecas. Esto abarca las bibliotecas del sistema y los módulos de arranque.
+
+<!-- @opindex msseregparm -->
+### -msseregparm
+
+Usa la convención de paso por registros SSE para argumentos y valores de retorno de tipo `float` y `double`. Puedes controlar este comportamiento para una función concreta mediante el atributo de función `sseregparm`. Véase [Atributos de función de x86](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/x86-Function-Attributes.html).
+
+**Advertencia:** si usas esta opción, debes compilar todos los módulos con el mismo valor, incluidas todas las bibliotecas. Esto abarca las bibliotecas del sistema y los módulos de arranque.
+
+<!-- @opindex mvect8-ret-in-mem -->
+<!-- @opindex mno-vect8-ret-in-mem -->
+### -mvect8-ret-in-mem
+
+Devuelve vectores de 8 bytes en memoria en lugar de hacerlo en registros MMX. Es el comportamiento predeterminado en VxWorks para ajustarse a la ABI de los compiladores Sun Studio hasta la versión 12. Usa esta opción *solo* si necesitas mantener la compatibilidad con código existente generado por esas versiones anteriores del compilador o por versiones antiguas de GCC.
+
+<!-- @opindex mpc32 -->
+<!-- @opindex mpc64 -->
+<!-- @opindex mpc80 -->
+### -mpc32
+
+### -mpc64
+
+### -mpc80
+
+Fija la precisión de coma flotante del 80387 en 32, 64 u 80 bits. Con `-mpc32`, los significandos de los resultados de las operaciones en coma flotante se redondean a 24 bits (precisión simple); `-mpc64` los redondea a 53 bits (precisión doble) y `-mpc80` los redondea a 64 bits (precisión doble extendida), que es el valor predeterminado. Cuando se usa esta opción, el programador no tiene acceso a operaciones en coma flotante de mayor precisión sin configurar explícitamente la palabra de control de la FPU.
+
+Reducir el ajuste de redondeo de las operaciones en coma flotante por debajo de los 80 bits predeterminados puede acelerar algunos programas un 2 % o más. Ten en cuenta que algunas bibliotecas matemáticas dan por hecho que las operaciones en coma flotante de precisión extendida (80 bits) están habilitadas de forma predeterminada. Las rutinas de esas bibliotecas podrían sufrir una pérdida considerable de exactitud, típicamente por la llamada «cancelación catastrófica», si esta opción fija una precisión inferior a la extendida.
+
+<!-- @opindex mdaz-ftz -->
+<!-- @opindex mno-daz-ftz -->
+### -mdaz-ftz
+
+### -mno-daz-ftz
+
+Los indicadores FTZ (redondear a cero los resultados subnormales) y DAZ (tratar como cero los operandos subnormales) del registro MXCSR controlan los cálculos en coma flotante. Las opciones `-Ofast`, `-ffast-math` o `-funsafe-math-optimizations` normalmente enlazan código de arranque que activa estos indicadores, salvo al construir una biblioteca compartida (`-shared`). Puedes usar `-mdaz-ftz` y `-mno-daz-ftz` para activar o desactivar explícitamente el establecimiento de estos indicadores, con independencia de las demás opciones pasadas a GCC.
+
+<!-- @opindex mstackrealign -->
+<!-- @opindex mno-stackrealign -->
+### -mstackrealign
+
+Realinea la pila a la entrada. En x86, `-mstackrealign` genera un prólogo y un epílogo alternativos que realinean la pila en tiempo de ejecución si es necesario. Esto permite combinar código antiguo que mantiene la pila alineada a 4 bytes con código moderno que la mantiene alineada a 16 bytes por compatibilidad con SSE. Véase también el atributo `force_align_arg_pointer`, aplicable a funciones individuales.
+
+<!-- @opindex mstack-arg-probe -->
+<!-- @opindex mno-stack-arg-probe -->
+### -mstack-arg-probe
+
+Emite código de sondeo de la pila en el prólogo de la función.
+
+<!-- @opindex mpreferred-stack-boundary -->
+### -mpreferred-stack-boundary=num
+
+Intenta mantener la pila alineada a un límite de 2 elevado a `num` bytes. Si no se especifica `-mpreferred-stack-boundary`, el valor predeterminado es 4 (16 bytes o 128 bits).
+
+**Advertencia:** al generar código para x86-64 con las extensiones SSE deshabilitadas, puedes usar `-mpreferred-stack-boundary=3` para mantener la pila alineada a 8 bytes. Dado que la ABI de x86-64 requiere una alineación de pila de 16 bytes, esta configuración es incompatible con la ABI y está pensada para entornos controlados donde el espacio de pila es una limitación importante. La opción produce código incorrecto cuando se llama con la pila desalineada a funciones compiladas para una alineación de 16 bytes, como las de una biblioteca estándar. En ese caso, las instrucciones SSE pueden provocar excepciones por accesos a memoria desalineados. Además, los argumentos variables de objetos alineados a 16 bytes (incluidos `long double` de x87 y `__int128`) se procesan incorrectamente, lo que produce resultados erróneos. Debes compilar todos los módulos con `-mpreferred-stack-boundary=3`, incluidas todas las bibliotecas. Esto abarca las bibliotecas del sistema y los módulos de arranque.
+
+<!-- @opindex mincoming-stack-boundary -->
+### -mincoming-stack-boundary=num
+
+Supone que la pila de entrada está alineada a un límite de 2 elevado a `num` bytes. Si no se especifica `-mincoming-stack-boundary`, se usa la alineación especificada por `-mpreferred-stack-boundary`.
+
+En Pentium y Pentium Pro, los valores `double` y `long double` deben alinearse a 8 bytes (véase `-malign-double`) para evitar una penalización importante de rendimiento en tiempo de ejecución. En Pentium III, el tipo de datos `__m128` de las extensiones SIMD de flujo (SSE) puede no funcionar correctamente si no está alineado a 16 bytes.
+
+Para asegurar que estos valores queden correctamente alineados en la pila, la alineación de esta debe satisfacer la exigida por cualquier valor que se almacene en ella. Además, cada función debe generarse de modo que mantenga la pila alineada. Por tanto, si una función compilada con una alineación preferida menor llama a otra compilada con una alineación preferida mayor, lo más probable es que la pila quede desalineada. Se recomienda que las bibliotecas que usan funciones de devolución de llamada utilicen siempre el ajuste predeterminado.
+
+Esta alineación adicional consume más espacio de pila y, por lo general, aumenta el tamaño del código. En código sensible al consumo de pila, como el de sistemas embebidos y núcleos de sistemas operativos, puede convenir reducir la alineación preferida a `-mpreferred-stack-boundary=2`.
+
+<!-- @opindex mdump-tune-features -->
+### -mdump-tune-features
+
+Indica a GCC que vuelque los nombres de las características de ajuste de rendimiento de x86 y sus valores predeterminados. Los nombres pueden usarse en `-mtune-ctrl=feature-list`.
+
+<!-- @opindex mtune-ctrl=@var{feature-list} -->
+### -mtune-ctrl=feature-list
+
+Permite controlar con precisión las características de generación de código x86. `feature-list` es una lista de nombres de características separados por comas. Véase también `-mdump-tune-features`. Cuando se especifica una característica, esta se activa si no va precedida de `^`; de lo contrario, se desactiva. `-mtune-ctrl=feature-list` está destinada a desarrolladores de GCC. Su uso puede recorrer rutas de código que las pruebas no cubren y provocar errores internos del compilador (ICE) o errores en tiempo de ejecución.
+
+<!-- @opindex mno-default -->
+### -mno-default
+
+Indica a GCC que desactive todas las características ajustables. Véanse también `-mtune-ctrl=feature-list` y `-mdump-tune-features`.
+
+<!-- @opindex mcld -->
+<!-- @opindex mno-cld -->
+### -mcld
+
+Indica a GCC que emita una instrucción `cld` en el prólogo de las funciones que usan instrucciones de cadena. Estas instrucciones dependen del indicador DF para elegir entre el modo de autoincremento y el de autodecremento. Aunque la ABI especifica que DF debe estar a cero al entrar en una función, algunos sistemas operativos incumplen esta especificación porque sus despachadores de excepciones no limpian DF. El manejador de excepciones puede invocarse con DF activado, por lo que el sentido de recorrido es incorrecto al usar instrucciones de cadena. En objetivos x86 de 32 bits, esta opción puede habilitarse de forma predeterminada configurando GCC con `--enable-cld`. En ese caso, se puede suprimir la generación de instrucciones `cld` con la opción del compilador `-mno-cld`.
+
+<!-- @opindex mvzeroupper -->
+<!-- @opindex mno-vzeroupper -->
+
 **Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los adjuntos 0095–0102 coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM queda completo en 0106; AVR en 0111; Blackfin, C6X, CRIS, C-SKY, Cygwin/MinGW, Darwin, DEC Alpha, eBPF, FR30, FRV, FT32, GNU/Linux y H8/300 quedan completos según esta secuencia; HPPA, IA-64, LM32, LoongArch, LynxOS, M32C, M32R/D, M680x0, MCore y MicroBlaze quedan completos según la secuencia; MIPS continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; queda abierta la tabla de opciones MIPS al final. Los ocho adjuntos 0103–0110 coinciden por SHA de blob con la rama de exportación. Se incorpora avr-mmcu.texi (copyright © 2012–2026 FSF, generado automáticamente) en el punto @include; los 17 grupos y nombres de dispositivos se conservan. Se conserva la discrepancia del original entre CVE-2021-365465 en el texto y 2021-35465 en la opción, así como -fstack-protector-guard=tls y -mno-apcs-leaf-frame, pendientes de cotejo. Los ejemplos se conservan con escapes Texinfo decodificados. Los ocho adjuntos 0111–0118 coinciden por SHA de blob con la rama de exportación, comprobados sobre los archivos recibidos. Se mantienen los nombres de opciones, variantes y valores, incluyendo las grafías -mno-divdu/-mdivdu en C-SKY y la descripción repetida de instrucciones de coprocesador para -mcache; se conserva la referencia bfin-elf en FRV. No se corrigen las posibles erratas sin cotejo. Los ocho adjuntos 0119–0126 coinciden por SHA de blob con la rama de exportación, comprobados con git hash-object. Se conservan las 23 filas ColdFire, los ejemplos de reubicación y las posibles erratas originales (incluidas las grafías 68832, mno-id-shared-libary, libsim.a) y la descripción de -m68020-60). El índice mpcrel del original no tiene @item; se proporciona un encabezado editorial para facilitar la navegación. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
 
 **Entrega 0127–0128:** ambos adjuntos coinciden por SHA de blob con la rama de exportación. Se conserva la grafía `-mcode-data-in-code` del párrafo SDE tal como figura en el original; no se corrige sin cotejo. MIPS permanece parcial. No se han ejecutado ensayos ni realizado revisión humana o cotejo HTML íntegro.
@@ -15540,6 +15660,8 @@ Estas opciones controlan el tamaño del tipo `long double`. Un tamaño de 64 bit
 
 **Entrega 0157–0158:** x86 parcial. Se conservan las listas de extensiones y los nombres de opciones; las grafías build-in y depresses se traducen según su sentido contextual. Ocho adjuntos 0151–0158 cotejados mediante git hash-object con la rama de exportación. Revisión humana y cotejo HTML íntegro pendientes; sin ensayos.
 
-**Punto de continuación:** bloque `0159-03-20-invoke.texi`, líneas 36205–36414, entrada `-malign-data=type` (x86).
+**Entrega 0159:** x86 parcial. Se conservan las entradas de índice de `-mvzeroupper` y `-mno-vzeroupper` al cierre del fragmento; la descripción comienza en el bloque 0160. Revisión humana y cotejo HTML íntegro pendientes.
+
+**Punto de continuación:** bloque `0160-03-20-invoke.texi`, líneas 36415–36600, entrada `-mvzeroupper` (x86).
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md)

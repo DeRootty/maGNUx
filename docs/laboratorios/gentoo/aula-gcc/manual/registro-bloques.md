@@ -164,7 +164,8 @@
 | 0156 | invoke.texi, 35262–35511, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 | 0157 | invoke.texi, 35512–35924, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 | 0158 | invoke.texi, 35925–36204, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0159 | invoke.texi, 36205–36414, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md#-malign-datatype) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 
-**Próximo:** [0159-03-20-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0159-03-20-invoke.texi), líneas 36205–36414, entrada `-malign-data=type` (x86). Adjuntos 0151–0158 publicados y cotejados por SHA de blob; SPARC, System V, V850, VAX, Visium, VMS y VxWorks completos según la cola; x86 parcial.
+**Próximo:** [0160-03-20-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0160-03-20-invoke.texi), líneas 36415–36600, entrada `-mvzeroupper` (x86). Adjuntos 0151–0158 publicados y cotejados por SHA de blob; SPARC, System V, V850, VAX, Visium, VMS y VxWorks completos según la cola; x86 parcial.
 
-No se ha realizado una revisión humana ni una reconstrucción de los índices generales. La entrega 0151–0158 se basa en los fragmentos aportados por el usuario y cotejados con la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
+No se ha realizado una revisión humana ni una reconstrucción de los índices generales. El bloque 0159 procede de la rama de exportación. La entrega 0151–0158 se basa en los fragmentos aportados por el usuario y cotejados con la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
