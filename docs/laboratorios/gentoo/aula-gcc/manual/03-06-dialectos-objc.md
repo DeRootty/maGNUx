@@ -17,16 +17,16 @@ Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; v�
 <!-- @xref{Standards,,Language Standards
 Supported by GCC} -->
 
-Esta sección describe las opciones de línea de órdenes que solo tienen significado para programas Objective-C y Objective-C++. También puede utilizar la mayoría de las opciones del compilador GNU independientes del lenguaje.
+Esta sección describe las opciones de línea de órdenes que solo tienen significado para programas Objective-C y Objective-C++. También se puede utilizar la mayoría de las opciones del compilador GNU independientes del lenguaje.
 Por ejemplo, podría compilar un archivo `some_class.m` de la siguiente manera:
 
 ~~~sh
 gcc -g -fgnu-runtime -O -c some_class.m
 ~~~
 
-En este ejemplo, `-fgnu-runtime` es una opción destinada únicamente a programas Objective-C y Objective-C++; puede utilizar las demás opciones con cualquier lenguaje admitido por GCC.
+En este ejemplo, `-fgnu-runtime` es una opción destinada únicamente a programas Objective-C y Objective-C++; pueden utilizarse las demás opciones con cualquier lenguaje admitido por GCC.
 
-Tenga en cuenta que, puesto que Objective-C es una extensión del lenguaje C, las compilaciones de Objective-C también pueden utilizar opciones específicas del frontal de C (por ejemplo, `-Wtraditional`). De manera similar, las compilaciones de Objective-C++ pueden utilizar opciones específicas de C++ (por ejemplo, `-Wabi`).
+Debe tenerse en cuenta que, puesto que Objective-C es una extensión del lenguaje C, las compilaciones de Objective-C también pueden utilizar opciones específicas del frontal de C (por ejemplo, `-Wtraditional`). De manera similar, las compilaciones de Objective-C++ pueden utilizar opciones específicas de C++ (por ejemplo, `-Wabi`).
 
 A continuación se presenta una lista de opciones que sirven *únicamente* para compilar programas Objective-C y Objective-C++:
 
@@ -37,7 +37,7 @@ A continuación se presenta una lista de opciones que sirven *únicamente* para 
 ### -fconstant-string-class=class-name
 
 Utiliza *class-name* como nombre de la clase que se instanciará para cada literal de cadena especificado con la sintaxis `@"..."`. El nombre de clase predeterminado es `NXConstantString` si se utiliza el entorno de ejecución GNU, y `NSConstantString` si se utiliza el entorno de ejecución NeXT (véase más abajo). En las plataformas Darwin / macOS, la opción `-fconstant-cfstrings`, si también está presente, prevalece sobre el ajuste de `-fconstant-string-class` y hace que los literales `@"..."` se dispongan como cadenas constantes de CoreFoundation.
-Tenga en cuenta que `-fconstant-cfstrings` es un alias de su equivalente específico del objetivo, `-mconstant-cfstrings`.
+Debe tenerse en cuenta que `-fconstant-cfstrings` es un alias de su equivalente específico del objetivo, `-mconstant-cfstrings`.
 
 <!-- @opindex fgnu-runtime -->
 
@@ -117,7 +117,7 @@ Actualmente, este indicador no tiene efecto cuando se utiliza el entorno de ejec
 ### -fobjc-std=objc1
 
 Se ajusta a la sintaxis del lenguaje Objective-C 1.0, el lenguaje reconocido por GCC 4.0. Esto solo afecta a las incorporaciones de Objective-C al lenguaje C/C++; no afecta a la conformidad con los estándares de C/C++, que se controla mediante los indicadores de opciones de dialecto de C/C++ correspondientes. Cuando se utiliza esta opción con el compilador de Objective-C u Objective-C++, se rechaza toda sintaxis de Objective-C que GCC 4.0 no reconozca.
-Esto resulta útil si necesita asegurarse de que su código Objective-C puede compilarse con versiones anteriores de GCC.
+Esto resulta útil si es necesario asegurarse de que el código Objective-C puede compilarse con versiones anteriores de GCC.
 
 <!-- @opindex freplace-objc-classes
 @opindex fno-replace-objc-classes
@@ -178,7 +178,7 @@ No advierte si una propiedad de un objeto Objective-C no tiene especificada una 
 
 ### -Wno-protocol (solo Objective-C y Objective-C++)
 
-Si se declara que una clase implementa un protocolo, se emite una advertencia por cada método del protocolo que la clase no implementa. El comportamiento predeterminado consiste en emitir una advertencia por cada método que no se implemente explícitamente en la clase, incluso si se hereda de la superclase una implementación del método. Si utiliza la opción `-Wno-protocol`, los métodos heredados de la superclase se consideran implementados y no se emite ninguna advertencia sobre ellos.
+Si se declara que una clase implementa un protocolo, se emite una advertencia por cada método del protocolo que la clase no implementa. El comportamiento predeterminado consiste en emitir una advertencia por cada método que no se implemente explícitamente en la clase, incluso si se hereda de la superclase una implementación del método. Si se utiliza la opción `-Wno-protocol`, los métodos heredados de la superclase se consideran implementados y no se emite ninguna advertencia sobre ellos.
 
 <!-- @opindex Wobjc-root-class
 @opindex Wno-objc-root-class

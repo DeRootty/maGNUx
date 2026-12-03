@@ -8,7 +8,7 @@ Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; v�
 
 Los archivos fuente C++ utilizan convencionalmente uno de los sufijos `.C`, `.cc`, `.cpp`, `.CPP`, `.c++`, `.cp` o `.cxx`; los archivos de cabecera C++ utilizan a menudo `.hh`, `.hpp`, `.H` o (para código de plantillas compartido) `.tcc`; los archivos C++ preprocesados utilizan el sufijo `.ii`; y las unidades de interfaz de módulos C++20 utilizan a veces `.ixx`, `.cppm`, `.cxxm`, `.c++m` o `.ccm`.
 
-GCC reconoce los archivos con estos nombres y los compila como programas C++ incluso si llama al compilador del mismo modo que al compilar programas C (normalmente con el nombre `gcc`).
+GCC reconoce los archivos con estos nombres y los compila como programas C++ incluso si se llama al compilador del mismo modo que al compilar programas C (normalmente con el nombre `gcc`).
 
 Sin embargo, el uso de `gcc` no añade la biblioteca C++. `g++` es un programa que llama a GCC y especifica automáticamente el enlace con la biblioteca C++. Trata los archivos `.c`, `.h` y `.i` como archivos fuente C++ en lugar de C, a menos que se utilice `-x`. Este programa también es útil cuando se precompila un archivo de cabecera C con extensión `.h` para utilizarlo en compilaciones C++. En muchos sistemas, `g++` también se instala con el nombre `c++`.
 

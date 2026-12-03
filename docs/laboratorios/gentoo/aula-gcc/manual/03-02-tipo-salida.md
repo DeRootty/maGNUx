@@ -15,9 +15,9 @@ Para cualquier archivo de entrada dado, el sufijo del nombre del archivo determi
 | `file.c` | Código fuente C que debe preprocesarse. |
 | `file.i` | Código fuente C que no debe preprocesarse. |
 | `file.ii` | Código fuente C++ que no debe preprocesarse. |
-| `file.m` | Código fuente Objective-C. Tenga en cuenta que debe enlazar con la biblioteca `libobjc` para que funcione un programa Objective-C. |
+| `file.m` | Código fuente Objective-C. Es necesario enlazar con la biblioteca `libobjc` para que funcione un programa Objective-C. |
 | `file.mi` | Código fuente Objective-C que no debe preprocesarse. |
-| `file.mm`, `file.M` | Código fuente Objective-C++. Tenga en cuenta que debe enlazar con la biblioteca `libobjc` para que funcione un programa Objective-C++. `.M` se refiere literalmente a la M mayúscula. |
+| `file.mm`, `file.M` | Código fuente Objective-C++. Es necesario enlazar con la biblioteca `libobjc` para que funcione un programa Objective-C++. `.M` se refiere literalmente a la M mayúscula. |
 | `file.mii` | Código fuente Objective-C++ que no debe preprocesarse. |
 | `file.h` | Cabecera C, C++, Objective-C u Objective-C++ que se convertirá en una cabecera precompilada (predeterminado), o cabecera C o C++ que se convertirá en una especificación Ada (mediante `-fdump-ada-spec`). |
 | `file.cc`, `file.cp`, `file.cxx`, `file.cpp`, `file.CPP`, `file.c++`, `file.C` | Código fuente C++ que debe preprocesarse. En `.cxx` las dos últimas letras deben ser literalmente x; de igual modo, `.C` se refiere a una C mayúscula literal. |
@@ -39,7 +39,7 @@ Para cualquier archivo de entrada dado, el sufijo del nombre del archivo determi
 | `file.S`, `file.sx` | Código ensamblador que debe preprocesarse. |
 | `other` | Archivo objeto que pasa directamente al enlace. Cualquier nombre de archivo sin un sufijo reconocido se trata de esta manera. |
 
-Puede especificar explícitamente el lenguaje de entrada mediante la opción `-x`:
+Se puede especificar explícitamente el lenguaje de entrada mediante la opción `-x`:
 
 ### -x language / --language=language / --language language
 
@@ -64,13 +64,13 @@ algol68
 lto
 ```
 
-Tenga en cuenta que `-x` no implica un estándar del lenguaje en particular. Por ejemplo, `-x f77` puede requerir también `-std=legacy` para algunos códigos fuente antiguos.
+Debe tenerse en cuenta que `-x` no implica un estándar del lenguaje en particular. Por ejemplo, `-x f77` puede requerir también `-std=legacy` para algunos códigos fuente antiguos.
 
 ### -x none
 
 Desactiva cualquier especificación del lenguaje, de modo que los archivos siguientes se tratan según los sufijos de sus nombres (como si `-x` no se hubiera utilizado).
 
-Si solo desea algunas de las etapas de compilación, puede utilizar `-x` (o los sufijos de nombres de archivo) para indicar a `gcc` dónde comenzar, y una de las opciones `-c`, `-S` o `-E` para indicar dónde detenerse. Tenga en cuenta que algunas combinaciones (por ejemplo, `-x cpp-output -E`) indican a `gcc` que no haga absolutamente nada.
+Si solo se desean algunas de las etapas de compilación, puede utilizar `-x` (o los sufijos de nombres de archivo) para indicar a `gcc` dónde comenzar, y una de las opciones `-c`, `-S` o `-E` para indicar dónde detenerse. Debe tenerse en cuenta que algunas combinaciones (por ejemplo, `-x cpp-output -E`) indican a `gcc` que no haga absolutamente nada.
 
 ### -c / --compile
 
@@ -178,7 +178,7 @@ Una cadena vacía especificada como *dumpbase* evita que el nombre base de salid
 gcc -c foo.c -o dir/foobar.o -dumpbase '' ...
 ~~~
 
-denominará las salidas auxiliares `dir/foo.*` y las de volcado `dir/foo.c.*`. Observe que sus nombres base se toman del nombre de entrada, pero el directorio sigue siendo, de forma predeterminada, el de salida.
+denominará las salidas auxiliares `dir/foo.*` y las de volcado `dir/foo.c.*`. Cabe señalar que sus nombres base se toman del nombre de entrada, pero el directorio sigue siendo, de forma predeterminada, el de salida.
 
 El *dumpbase* de cadena vacía no impide usar el nombre base de salida para las salidas durante el enlace:
 
@@ -246,7 +246,7 @@ gcc foo.c -c -dumpdir dir/pfx- -dumpbase main ...
 
 que, al aplicar `-dumpbase` a una sola fuente, no calcula ni añade un *dumpbase* separado por archivo de entrada. Sus salidas auxiliares y de volcado se sitúan en `dir/pfx-main.*`.
 
-Al compilar y después enlazar a partir de varios archivos de entrada, un *dumppfx* predeterminado o especificado explícitamente también experimenta la transformación con *dumpbase* seguido de un guion antes descrita (por ejemplo, la compilación de `foo.c` y `bar.c` anterior, pero sin `-c`). Si no se indica ni `-dumpdir` ni `-dumpbase`, se añade en su lugar al *dumppfx* predeterminado el nombre base de salida del enlazador, menos *auxdropsuf* si se especificó o, en caso contrario, el sufijo del ejecutable, seguido de un guion. Sin embargo, observe que, a diferencia de casos anteriores de enlace:
+Al compilar y después enlazar a partir de varios archivos de entrada, un *dumppfx* predeterminado o especificado explícitamente también experimenta la transformación con *dumpbase* seguido de un guion antes descrita (por ejemplo, la compilación de `foo.c` y `bar.c` anterior, pero sin `-c`). Si no se indica ni `-dumpdir` ni `-dumpbase`, se añade en su lugar al *dumppfx* predeterminado el nombre base de salida del enlazador, menos *auxdropsuf* si se especificó o, en caso contrario, el sufijo del ejecutable, seguido de un guion. Sin embargo, obsérvese que, a diferencia de casos anteriores de enlace:
 
 ~~~sh
 gcc foo.c bar.c -dumpdir dir/pfx- -o main ...
@@ -301,13 +301,13 @@ Estos son los calificadores admitidos:
 - `joined`: muestra las opciones que toman un argumento que aparece después de un signo igual en el mismo fragmento continuo de texto, como `--help=target`.
 - `separate`: muestra las opciones que toman un argumento que aparece como una palabra separada después de la opción original, como `-o output-file`.
 
-Así, por ejemplo, para mostrar todos los indicadores específicos del objetivo no documentados que admite el compilador, utilice:
+Así, por ejemplo, para mostrar todos los indicadores específicos del objetivo no documentados que admite el compilador, utilícese:
 
 ~~~sh
 --help=target,undocumented
 ~~~
 
-El sentido de un calificador puede invertirse anteponiendo el carácter `^`; así, por ejemplo, para mostrar todas las opciones de advertencia binarias (es decir, las que están activadas o desactivadas y no toman argumento) que tienen descripción, utilice:
+El sentido de un calificador puede invertirse anteponiendo el carácter `^`; así, por ejemplo, para mostrar todas las opciones de advertencia binarias (es decir, las que están activadas o desactivadas y no toman argumento) que tienen descripción, utilícese:
 
 ~~~sh
 --help=warnings,^joined,^undocumented
@@ -315,7 +315,7 @@ El sentido de un calificador puede invertirse anteponiendo el carácter `^`; as�
 
 El argumento de `--help=` no debe consistir únicamente en calificadores invertidos.
 
-Es posible combinar varias clases, aunque normalmente esto restringe tanto la salida que no hay nada que mostrar. Un caso en que sí funciona, sin embargo, es cuando una de las clases es *target*. Por ejemplo, para mostrar todas las opciones de optimización específicas del objetivo, utilice:
+Es posible combinar varias clases, aunque normalmente esto restringe tanto la salida que no hay nada que mostrar. Un caso en que sí funciona, sin embargo, es cuando una de las clases es *target*. Por ejemplo, para mostrar todas las opciones de optimización específicas del objetivo, utilícese:
 
 ~~~sh
 --help=target,optimizers
@@ -355,7 +355,7 @@ Muestra el número de versión y los avisos de copyright del GCC invocado.
 
 ### -pass-exit-codes / --pass-exit-codes
 
-Normalmente el programa `gcc` termina con código 1 si alguna fase del compilador devuelve un código de retorno que indica que no se ha completado con éxito. Si especifica `-pass-exit-codes`, el programa `gcc` devuelve en su lugar el error numéricamente más alto producido por cualquiera de las fases que devuelva una indicación de error. Los frontales C, C++ y Fortran devuelven 4 si encuentran un error interno del compilador.
+Normalmente el programa `gcc` termina con código 1 si alguna fase del compilador devuelve un código de retorno que indica que no se ha completado con éxito. Si se especifica `-pass-exit-codes`, el programa `gcc` devuelve en su lugar el error numéricamente más alto producido por cualquiera de las fases que devuelva una indicación de error. Los frontales C, C++ y Fortran devuelven 4 si encuentran un error interno del compilador.
 
 ### -pipe / --pipe
 

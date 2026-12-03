@@ -72,7 +72,7 @@ Esta opción hace que el compilador aborte la compilación al producirse el prim
 
 <!-- @end table -->
 
-Puede solicitar muchas advertencias específicas mediante opciones que comienzan por `-W`, por ejemplo, `-Wunused-variable` para solicitar advertencias sobre declaraciones de variables que nunca se utilizan. Cada una de estas opciones de advertencia específicas también tiene una forma negativa que comienza por `-Wno-` para desactivar las advertencias; por ejemplo, `-Wno-unused-variable`. Este manual enumera solo una de las dos formas, la que no sea la predeterminada. Para otras opciones específicas del lenguaje, véanse también las secciones [Opciones del dialecto C++](03-05-dialecto-cpp.md) y [Opciones de los dialectos Objective-C y Objective-C++](03-06-dialectos-objc.md). Se pueden producir advertencias adicionales habilitando el analizador estático; véase [Static Analyzer Options](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Static-Analyzer-Options.html).
+Se pueden solicitarse muchas advertencias específicas mediante opciones que comienzan por `-W`, por ejemplo, `-Wunused-variable` para solicitar advertencias sobre declaraciones de variables que nunca se utilizan. Cada una de estas opciones de advertencia específicas también tiene una forma negativa que comienza por `-Wno-` para desactivar las advertencias; por ejemplo, `-Wno-unused-variable`. Este manual enumera solo una de las dos formas, la que no sea la predeterminada. Para otras opciones específicas del lenguaje, véanse también las secciones [Opciones del dialecto C++](03-05-dialecto-cpp.md) y [Opciones de los dialectos Objective-C y Objective-C++](03-06-dialectos-objc.md). Se pueden producir advertencias adicionales habilitando el analizador estático; véase [Static Analyzer Options](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Static-Analyzer-Options.html).
 
 Algunas opciones, como `-Wall` y `-Wextra`, activan otras opciones, como `-Wunused`, que pueden activar a su vez otras opciones, como `-Wunused-variable`. El efecto combinado de las formas positivas y negativas es que las opciones más específicas tienen prioridad sobre las menos específicas, independientemente de su posición en la línea de órdenes. Para opciones de igual especificidad, surte efecto la última. Las opciones habilitadas o deshabilitadas mediante pragmas (véase [Diagnostic Pragmas](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Diagnostic-Pragmas.html)) surten efecto como si aparecieran al final de la línea de órdenes.
 
@@ -104,7 +104,7 @@ Cuando el estándar especificado mediante `-std` representa un dialecto extendid
 
 Emite un error siempre que el *estándar base* (véase `-Wpedantic`) exige un diagnóstico, en algunos casos en los que hay comportamiento indefinido en tiempo de compilación y en algunos otros casos que no impiden la compilación de programas válidos según el estándar. No equivale a `-Werror=pedantic`: es poco probable que esta última opción resulte útil, pues solo convierte en errores los diagnósticos controlados por `-Wpedantic`, mientras que esta opción afecta también a diagnósticos obligatorios que están siempre habilitados o controlados por otras opciones distintas de `-Wpedantic`.
 
-Si desea que los diagnósticos obligatorios que son advertencias de manera predeterminada sean errores, pero no desea habilitar también los diagnósticos de `-Wpedantic`, puede especificar `-pedantic-errors -Wno-pedantic` (o `-pedantic-errors -Wno-error=pedantic` para habilitarlos, pero solo como advertencias).
+Si se desea que los diagnósticos obligatorios que son advertencias de manera predeterminada sean errores, pero no se desea habilitar también los diagnósticos de `-Wpedantic`, puede especificar `-pedantic-errors -Wno-pedantic` (o `-pedantic-errors -Wno-error=pedantic` para habilitarlos, pero solo como advertencias).
 
 Algunos diagnósticos obligatorios son errores de manera predeterminada, pero pueden rebajarse a advertencias mediante `-fpermissive` o su opción de advertencia específica, por ejemplo, `-Wno-error=narrowing`.
 
@@ -248,7 +248,7 @@ Habilita todas las advertencias sobre construcciones que algunos usuarios consid
 -Wzero-length-bounds
 ~~~
 
-Téngase en cuenta que algunos indicadores de advertencia no están implícitos en `-Wall`. Algunos advierten sobre construcciones que los usuarios generalmente no consideran cuestionables, pero que en ocasiones quizá desee comprobar; otros advierten sobre construcciones que son necesarias o difíciles de evitar en algunos casos, y no existe una manera sencilla de modificar el código para suprimir la advertencia. Algunos de ellos son habilitados por `-Wextra`, pero muchos deben habilitarse individualmente.
+Téngase en cuenta que algunos indicadores de advertencia no están implícitos en `-Wall`. Algunos advierten sobre construcciones que los usuarios generalmente no consideran cuestionables, pero que en ocasiones puede convenir comprobar; otros advierten sobre construcciones que son necesarias o difíciles de evitar en algunos casos, y no existe una manera sencilla de modificar el código para suprimir la advertencia. Algunos de ellos son habilitados por `-Wextra`, pero muchos deben habilitarse individualmente.
 
 <!-- @opindex W
 @opindex Wextra
@@ -317,7 +317,7 @@ Si se proporciona un número de versión explícito y no se especifica `-fabi-co
 
 Aunque se ha hecho un esfuerzo por advertir de todos estos casos, probablemente haya algunos de los que no se advierta, aun cuando G++ genere código incompatible. También puede haber casos en los que se emitan advertencias pese a que el código generado sea compatible.
 
-Debería reescribir su código para evitar estas advertencias si le preocupa que el código generado por G++ pueda no ser compatible a nivel binario con el generado por otros compiladores.
+Se debería reescribir el código para evitar estas advertencias si preocupa que el código generado por G++ pueda no ser compatible a nivel binario con el generado por otros compiladores.
 
 Las incompatibilidades conocidas en `-fabi-version=2` (que era el valor predeterminado de GCC 3.4 a 4.9) incluyen:
 
@@ -967,7 +967,7 @@ Entre los atributos considerados se incluyen `alloc_align`, `alloc_size`, `cold`
 En C++, la advertencia se emite cuando una especialización explícita de una plantilla primaria declarada con el atributo `alloc_align`, `alloc_size`, `assume_aligned`, `format`, `format_arg`, `malloc` o `nonnull` se declara sin él. Los atributos `deprecated`, `error` y `warning` suprimen la advertencia.
 (Véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html)).
 
-Puede utilizar el atributo `copy` para aplicar a una declaración el mismo conjunto de atributos que tiene otra declaración, sin enumerar explícitamente los atributos. Este atributo puede aplicarse a declaraciones de funciones, variables o tipos. Véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html).
+Se puede utilizar el atributo `copy` para aplicar a una declaración el mismo conjunto de atributos que tiene otra declaración, sin enumerar explícitamente los atributos. Este atributo puede aplicarse a declaraciones de funciones, variables o tipos. Véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html).
 
 `-Wmissing-attributes` está habilitada por `-Wall`.
 
@@ -1306,7 +1306,7 @@ Advierte cuando `-ftrivial-auto-var-init` no puede inicializar la variable autom
 
 Advierte siempre que se asigna un valor a un parámetro de función, pero por lo demás no se utiliza (aparte de su declaración).
 
-Para suprimir esta advertencia, utilice el atributo `unused` (véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html)).
+Para suprimir esta advertencia, utilícese el atributo `unused` (véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html)).
 
 `-Wunused-but-set-parameter=0` deshabilita la advertencia.
 Con `-Wunused-but-set-parameter=1` todos los usos, excepto la inicialización y el lado izquierdo de una asignación cuyo resultado no se utiliza posteriormente, deshabilitan la advertencia.
@@ -1330,7 +1330,7 @@ Esta advertencia `-Wunused-but-set-parameter=3` también está habilitada por `-
 Advierte siempre que se asigna un valor a una variable local, pero por lo demás no se utiliza (aparte de su declaración).
 Esta advertencia `-Wunused-but-set-variable=3` está habilitada por `-Wall`.
 
-Para suprimir esta advertencia, utilice el atributo `unused` (véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html)).
+Para suprimir esta advertencia, utilícese el atributo `unused` (véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html)).
 
 `-Wunused-but-set-variable=0` deshabilita la advertencia.
 Con `-Wunused-but-set-variable=1` todos los usos, excepto la inicialización y el lado izquierdo de una asignación cuyo resultado no se utiliza posteriormente, deshabilitan la advertencia.
@@ -1382,7 +1382,7 @@ Esta advertencia está habilitada por `-Wall`.
 Advierte siempre que una etiqueta se declara pero no se utiliza.
 Esta advertencia está habilitada por `-Wall`.
 
-Para suprimir esta advertencia, utilice el atributo `unused` (véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html)).
+Para suprimir esta advertencia, utilícese el atributo `unused` (véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html)).
 
 <!-- @opindex Wunused-local-typedefs
 @opindex Wno-unused-local-typedefs -->
@@ -1400,7 +1400,7 @@ Esta advertencia está habilitada por `-Wall`.
 Advierte siempre que un parámetro de función no se utiliza aparte de su declaración.
 Esta opción no está habilitada por `-Wunused` a menos que también se especifique `-Wextra`.
 
-Para suprimir esta advertencia, utilice el atributo `unused` (véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html)).
+Para suprimir esta advertencia, utilícese el atributo `unused` (véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html)).
 
 <!-- @opindex Wunused-result
 @opindex Wno-unused-result -->
@@ -1416,7 +1416,7 @@ No advierte si quien llama a una función marcada con el atributo `warn_unused_r
 
 Advierte siempre que una variable local o estática no se utiliza aparte de su declaración. Esta opción implica `-Wunused-const-variable=1` para C, pero no para C++. Esta advertencia está habilitada por `-Wall`.
 
-Para suprimir esta advertencia, utilice el atributo `unused` (véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html)).
+Para suprimir esta advertencia, utilícese el atributo `unused` (véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html)).
 
 <!-- @opindex Wunused-const-variable
 @opindex Wno-unused-const-variable -->
@@ -1425,7 +1425,7 @@ Para suprimir esta advertencia, utilice el atributo `unused` (véase [Atributos 
 
 Advierte siempre que una variable estática constante no se utiliza aparte de su declaración.
 
-Para suprimir esta advertencia, utilice el atributo `unused` (véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html)).
+Para suprimir esta advertencia, utilícese el atributo `unused` (véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html)).
 
 #### -Wunused-const-variable=1
 
@@ -1531,7 +1531,7 @@ Advierte si un objeto con duración de almacenamiento automática o asignada se 
 
 Además, esta advertencia también diagnostica el paso de un puntero (o, en C++, de una referencia) a un objeto no inicializado como argumento calificado con `const` de una función incorporada de la que se sabe que lee el objeto. (Para las funciones ordinarias se emite `-Wmaybe-uninitialized`).
 
-Si desea que se advierta sobre código que utiliza el valor no inicializado de una variable en su propio inicializador, utilice la opción `-Winit-self`.
+Si se desea que se advierta sobre código que utiliza el valor no inicializado de una variable en su propio inicializador, utilícese la opción `-Winit-self`.
 
 Estas advertencias se producen tanto para elementos individuales no inicializados de variables de tipo estructura, unión o array como para variables que no están inicializadas en su conjunto. No se producen para variables o elementos declarados `volatile`. Debido a que estas advertencias dependen de la optimización, las variables o elementos concretos para los que hay advertencias dependen de las opciones precisas de optimización y de la versión de GCC utilizada.
 
@@ -1792,7 +1792,7 @@ La opción `-Wstringop-overread` está habilitada de manera predeterminada.
 
 No advierte sobre llamadas a funciones acotadas de manipulación de cadenas, como `strncat`, `strncpy` y `stpncpy`, que pueden truncar la cadena copiada o dejar el destino sin cambios.
 
-En el ejemplo siguiente, la llamada a `strncat` especifica un límite inferior a la longitud de la cadena de origen. Como resultado, la copia del origen se truncará y, por ello, se diagnostica la llamada. Para evitar la advertencia utilice `bufsize - strlen (buf) - 1)` como límite.
+En el ejemplo siguiente, la llamada a `strncat` especifica un límite inferior a la longitud de la cadena de origen. Como resultado, la copia del origen se truncará y, por ello, se diagnostica la llamada. Para evitar la advertencia utilícese `bufsize - strlen (buf) - 1)` como límite.
 
 ~~~c
 void append (char *buf, size_t bufsize)
@@ -1801,7 +1801,7 @@ void append (char *buf, size_t bufsize)
 }
 ~~~
 
-Como otro ejemplo, la siguiente llamada a `strncpy` hace que solo se copien a `d` los caracteres que preceden al NUL final, sin añadir el NUL al final. Suponer que el resultado de `strncpy` es necesariamente una cadena terminada en NUL es un error común y, por ello, se diagnostica la llamada. Para evitar la advertencia cuando no se espera que el resultado esté terminado en NUL, llame a `memcpy` en su lugar.
+Como otro ejemplo, la siguiente llamada a `strncpy` hace que solo se copien a `d` los caracteres que preceden al NUL final, sin añadir el NUL al final. Suponer que el resultado de `strncpy` es necesariamente una cadena terminada en NUL es un error común y, por ello, se diagnostica la llamada. Para evitar la advertencia cuando no se espera que el resultado esté terminado en NUL, llámese a `memcpy` en su lugar.
 
 ~~~c
 void copy (char *d, const char *s)
@@ -1810,7 +1810,7 @@ void copy (char *d, const char *s)
 }
 ~~~
 
-En el ejemplo siguiente, la llamada a `strncpy` especifica el tamaño del búfer de destino como límite. Si la longitud de la cadena de origen es igual o superior a este tamaño, el resultado de la copia no estará terminado en NUL. Por tanto, también se diagnostica la llamada. Para evitar la advertencia, especifique `sizeof buf - 1` como límite y establezca el último elemento del búfer en `NUL`.
+En el ejemplo siguiente, la llamada a `strncpy` especifica el tamaño del búfer de destino como límite. Si la longitud de la cadena de origen es igual o superior a este tamaño, el resultado de la copia no estará terminado en NUL. Por tanto, también se diagnostica la llamada. Para evitar la advertencia, especifíquese `sizeof buf - 1` como límite y establézcase el último elemento del búfer en `NUL`.
 
 ~~~c
 void copy (const char *s)
@@ -1898,7 +1898,7 @@ Advierte sobre llamadas a funciones de asignación decoradas con el atributo `al
 
 ### -Walloc-size-larger-than=byte-size
 
-Advierte sobre llamadas a funciones decoradas con el atributo `alloc_size` que intentan asignar objetos mayores que el número de bytes especificado, o cuando el resultado del cálculo del tamaño en un tipo entero de precisión infinita superaría el valor de `PTRDIFF_MAX` en el objetivo. `-Walloc-size-larger-than=PTRDIFF_MAX` está habilitada de manera predeterminada. Las advertencias controladas por la opción pueden deshabilitarse especificando un *byte-size* de `SIZE_MAX` o superior, o mediante `-Wno-alloc-size-larger-than`. Véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html).
+Advierte sobre llamadas a funciones decoradas con el atributo `alloc_size` que intentan asignar objetos mayores que el número de bytes especificado, o cuando el resultado del cálculo del tamaño en un tipo entero de precisión infinita superaríal valor de `PTRDIFF_MAX` en el objetivo. `-Walloc-size-larger-than=PTRDIFF_MAX` está habilitada de manera predeterminada. Las advertencias controladas por la opción pueden deshabilitarse especificando un *byte-size* de `SIZE_MAX` o superior, o mediante `-Wno-alloc-size-larger-than`. Véase [Atributos comunes](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html).
 
 ### -Wno-alloc-size-larger-than
 
@@ -1991,7 +1991,7 @@ Advierte sobre subíndices o desplazamientos fuera de los límites de los arrays
 
 De manera predeterminada, el array final de una estructura se tratará como miembro de array flexible por `-Warray-bounds` o `-Warray-bounds=n` si se declara como miembro de array flexible según el estándar C99 en adelante (`[]`), extensión de GCC de array de longitud cero (`[0]`) o array de un elemento (`[1]`). Como resultado, no se advierte de manera predeterminada sobre subíndices o desplazamientos fuera de los límites de arrays de longitud cero o de un elemento.
 
-Puede añadir la opción `-fstrict-flex-arrays` o `-fstrict-flex-arrays=level` para controlar cómo esta opción trata el array final de una estructura como miembro de array flexible:
+Se puede añadir la opción `-fstrict-flex-arrays` o `-fstrict-flex-arrays=level` para controlar cómo esta opción trata el array final de una estructura como miembro de array flexible:
 
 - Cuando *level* <= 1, no cambia el comportamiento predeterminado.
 - Cuando *level*=2, se emitirán advertencias adicionales sobre subíndices o desplazamientos fuera de los límites de arrays de un elemento.
@@ -2106,7 +2106,7 @@ En este nivel, `-Wattribute-alias` también diagnostica casos en los que los atr
 
 Entre los atributos considerados se incluyen `alloc_align`, `alloc_size`, `cold`, `const`, `hot`, `leaf`, `malloc`, `nonnull`, `noreturn`, `nothrow`, `pure`, `returns_nonnull` y `returns_twice`.
 
-`-Wattribute-alias` equivale a `-Wattribute-alias=1`. Este es el valor predeterminado. Puede deshabilitar estas advertencias mediante `-Wno-attribute-alias` o `-Wattribute-alias=0`.
+`-Wattribute-alias` equivale a `-Wattribute-alias=1`. Este es el valor predeterminado. Se pueden deshabilitarse estas advertencias mediante `-Wno-attribute-alias` o `-Wattribute-alias=0`.
 
 ### -Wbidi-chars=[none|unpaired|any|ucn]
 
@@ -2295,7 +2295,7 @@ Advierte sobre trampolines generados para punteros a funciones anidadas. Un tram
 
 Advierte si se utilizan valores en coma flotante en comparaciones de igualdad.
 
-La idea subyacente es que a veces resulta conveniente (para el programador) considerar los valores en coma flotante como aproximaciones de números reales de precisión infinita. Si lo hace, necesita calcular (analizando el código o de alguna otra manera) el error máximo o el máximo probable que introduce el cálculo, y tenerlo en cuenta al realizar comparaciones (y al producir resultados de salida, pero eso es un problema distinto). En particular, en lugar de comprobar la igualdad, debería comprobar si los intervalos de los dos valores se solapan; esto se realiza con los operadores relacionales, por lo que las comparaciones de igualdad probablemente sean erróneas.
+La idea subyacente es que a veces resulta conveniente (para el programador) considerar los valores en coma flotante como aproximaciones de números reales de precisión infinita. En ese caso, es necesario calcular (analizando el código o de alguna otra manera) el error máximo o el máximo probable que introduce el cálculo, y tenerlo en cuenta al realizar comparaciones (y al producir resultados de salida, pero eso es un problema distinto). En particular, en lugar de comprobar la igualdad, debería comprobar si los intervalos de los dos valores se solapan; esto se realiza con los operadores relacionales, por lo que las comparaciones de igualdad probablemente sean erróneas.
 
 ### -Wtraditional (solo C y Objective-C)
 
@@ -2314,7 +2314,7 @@ Advierte sobre determinadas construcciones que se comportan de manera diferente 
 - Inicialización de agregados automáticos.
 - Conflictos de identificadores con etiquetas. C tradicional carece de un espacio de nombres separado para las etiquetas.
 - Inicialización de uniones. Si el inicializador es cero, se omite la advertencia. Esto se hace suponiendo que el inicializador cero del código del usuario aparece condicionado, por ejemplo, a `__STDC__` para evitar advertencias de inicializador ausente, y se confía en la inicialización predeterminada a cero en el caso de C tradicional.
-- Conversiones mediante prototipos entre valores de coma fija y coma flotante y viceversa. La ausencia de estos prototipos al compilar con C tradicional causa problemas graves. Este es un subconjunto de las advertencias de conversión posibles; para el conjunto completo utilice `-Wtraditional-conversion`.
+- Conversiones mediante prototipos entre valores de coma fija y coma flotante y viceversa. La ausencia de estos prototipos al compilar con C tradicional causa problemas graves. Este es un subconjunto de las advertencias de conversión posibles; para el conjunto completo utilícese `-Wtraditional-conversion`.
 - Uso de definiciones de funciones al estilo ISO C. Esta advertencia intencionadamente *no* se emite para declaraciones de prototipos ni funciones variádicas, porque estas características de ISO C aparecen en el código cuando se utilizan las macros de compatibilidad con C tradicional de libiberty, `PARAMS` y `VPARAMS`. Esta advertencia tampoco se emite para funciones anidadas porque esa característica ya es una extensión de GCC y, por tanto, no resulta pertinente para la compatibilidad con C tradicional.
 
 ### -Wtraditional-conversion (solo C y Objective-C)
@@ -2557,7 +2557,7 @@ Esta advertencia está habilitada por `-Wall`.
 
 Advierte si se encuentran trígrafos que podrían cambiar el significado del programa. No se advierte sobre los trígrafos dentro de comentarios, salvo aquellos que formarían saltos de línea escapados.
 
-Esta opción está implícita en `-Wall`. Si no se especifica `-Wall`, esta opción sigue habilitada a menos que estén habilitados los trígrafos. Para obtener la conversión de trígrafos sin advertencias, pero mantener las demás advertencias de `-Wall`, utilice `-trigraphs -Wall -Wno-trigraphs`.
+Esta opción está implícita en `-Wall`. Si no se especifica `-Wall`, esta opción sigue habilitada a menos que estén habilitados los trígrafos. Para obtener la conversión de trígrafos sin advertencias, pero mantener las demás advertencias de `-Wall`, utilícese `-trigraphs -Wall -Wno-trigraphs`.
 
 ### -Wundef
 
@@ -2871,7 +2871,7 @@ Advierte sobre construcciones en las que puede existir confusión acerca de a qu
 }
 ~~~
 
-En C/C++, cada rama `else` pertenece a la sentencia `if` más interna posible, que en este ejemplo es `if (b)`. A menudo esto no es lo que esperaba el programador, como ilustra el sangrado que eligió en el ejemplo anterior. Cuando existe la posibilidad de esta confusión, GCC emite una advertencia si se especifica este indicador. Para eliminarla, añada llaves explícitas alrededor de la sentencia `if` más interna, de modo que el `else` no pueda pertenecer al `if` que la contiene. El código resultante tiene este aspecto:
+En C/C++, cada rama `else` pertenece a la sentencia `if` más interna posible, que en este ejemplo es `if (b)`. A menudo esto no es lo que esperaba el programador, como ilustra el sangrado que eligió en el ejemplo anterior. Cuando existe la posibilidad de esta confusión, GCC emite una advertencia si se especifica este indicador. Para eliminarla, añádanse llaves explícitas alrededor de la sentencia `if` más interna, de modo que el `else` no pueda pertenecer al `if` que la contiene. El código resultante tiene este aspecto:
 
 ~~~c
 {
@@ -3049,7 +3049,7 @@ No advierte sobre construcciones sospechosas que implican un orden de almacenami
 
 ### -Wsizeof-array-div
 
-Advierte sobre divisiones de dos operadores `sizeof` cuando el primero se aplica a un array y el divisor no es igual al tamaño de un elemento del array. En tal caso, el cálculo no proporcionará el número de elementos del array, que es probablemente lo que pretendía el usuario. Esta advertencia se emite, por ejemplo, en:
+Advierte sobre divisiones de dos operadores `sizeof` cuando el primero se aplica a un array y el divisor no es igual al tamaño de un elemento del array. En tal caso, el cálculo no proporcionará el número de elementos del array, que es probablemente lo que pretendíal usuario. Esta advertencia se emite, por ejemplo, en:
 
 ~~~c
 int fn ()
@@ -3193,7 +3193,7 @@ Téngase en cuenta que `-Wno-attributes=` no implica `-Wno-attributes`.
 
 ### -Wno-builtin-declaration-mismatch
 
-Advierte si una función incorporada se declara con una firma incompatible o como algo que no es una función, o cuando se llama a una función incorporada declarada con un tipo que no incluye un prototipo, con argumentos cuyos tipos promocionados no coinciden con los esperados por la función. Cuando se especifica `-Wextra`, advierte también si una función incorporada que recibe argumentos se declara sin prototipo. La advertencia `-Wbuiltin-declaration-mismatch` está habilitada de manera predeterminada. Para evitarla, incluya la cabecera apropiada para que los prototipos de las funciones incorporadas estén en el ámbito.
+Advierte si una función incorporada se declara con una firma incompatible o como algo que no es una función, o cuando se llama a una función incorporada declarada con un tipo que no incluye un prototipo, con argumentos cuyos tipos promocionados no coinciden con los esperados por la función. Cuando se especifica `-Wextra`, advierte también si una función incorporada que recibe argumentos se declara sin prototipo. La advertencia `-Wbuiltin-declaration-mismatch` está habilitada de manera predeterminada. Para evitarla, inclúyase la cabecera apropiada para que los prototipos de las funciones incorporadas estén en el ámbito.
 
 Por ejemplo, la llamada a `memset` de abajo recibe un diagnóstico de la advertencia porque la función espera un valor de tipo `size_t` como argumento, pero el tipo de `32` es `int`. Con `-Wextra`, también se diagnostica la declaración de la función.
 
@@ -3315,19 +3315,19 @@ Esta advertencia se convierte en error mediante `-pedantic-errors`.
 
 ### -Wmissing-prototypes (solo C y Objective-C)
 
-Advierte si se define una función global sin una declaración de prototipo previa. Esta advertencia se emite incluso si la propia definición proporciona un prototipo. Utilice esta opción para detectar funciones globales que no tienen una declaración de prototipo correspondiente en un archivo de cabecera. Esta opción no es válida para C++ porque todas las declaraciones de funciones proporcionan prototipos y una declaración que no coincide declara una sobrecarga en lugar de entrar en conflicto con una declaración anterior.
-Utilice `-Wmissing-declarations` para detectar declaraciones ausentes en C++.
+Advierte si se define una función global sin una declaración de prototipo previa. Esta advertencia se emite incluso si la propia definición proporciona un prototipo. Utilícese esta opción para detectar funciones globales que no tienen una declaración de prototipo correspondiente en un archivo de cabecera. Esta opción no es válida para C++ porque todas las declaraciones de funciones proporcionan prototipos y una declaración que no coincide declara una sobrecarga en lugar de entrar en conflicto con una declaración anterior.
+Utilícese `-Wmissing-declarations` para detectar declaraciones ausentes en C++.
 
 ### -Wmissing-variable-declarations (solo C y Objective-C)
 
 Advierte si se define una variable global sin una declaración previa.
-Utilice esta opción para detectar variables globales que no tienen una declaración `extern` correspondiente en un archivo de cabecera.
+Utilícese esta opción para detectar variables globales que no tienen una declaración `extern` correspondiente en un archivo de cabecera.
 
 ### -Wmissing-declarations
 
 Advierte si se define una función global sin una declaración previa.
 Lo hace incluso si la propia definición proporciona un prototipo.
-Utilice esta opción para detectar funciones globales que no están declaradas en archivos de cabecera. En C no se emiten advertencias para funciones con declaraciones previas sin prototipo; utilice `-Wmissing-prototypes` para detectar prototipos ausentes. En C++ no se emiten advertencias para plantillas de funciones, funciones `inline` ni funciones de espacios de nombres anónimos.
+Utilícese esta opción para detectar funciones globales que no están declaradas en archivos de cabecera. En C no se emiten advertencias para funciones con declaraciones previas sin prototipo; utilícese `-Wmissing-prototypes` para detectar prototipos ausentes. En C++ no se emiten advertencias para plantillas de funciones, funciones `inline` ni funciones de espacios de nombres anónimos.
 
 ### -Wmissing-field-initializers
 
@@ -3361,7 +3361,7 @@ struct s { int f, g, h; };
 s x = { };
 ~~~
 
-Esta advertencia está incluida en `-Wextra`. Para obtener las demás advertencias de `-Wextra` sin esta, utilice `-Wextra -Wno-missing-field-initializers`.
+Esta advertencia está incluida en `-Wextra`. Para obtener las demás advertencias de `-Wextra` sin esta, utilícese `-Wextra -Wno-missing-field-initializers`.
 
 ### -Wno-missing-requires
 
@@ -3470,7 +3470,7 @@ Por desgracia, hay algunos caracteres permitidos en identificadores por ISO C e 
 `-Wnormalized=id` suprime la advertencia para estos caracteres.
 Se espera que futuras versiones de las normas implicadas corrijan esto, razón por la que esta opción no es la predeterminada.
 
-Puede desactivar la advertencia para todos los caracteres escribiendo `-Wnormalized=none` o `-Wno-normalized`. Solo debería hacerlo si utiliza algún otro esquema de normalización (como «D»), porque, de lo contrario, puede crear fácilmente errores que son literalmente imposibles de ver.
+Se puede desactivar la advertencia para todos los caracteres escribiendo `-Wnormalized=none` o `-Wno-normalized`. Solo debería hacerse si se utiliza algún otro esquema de normalización (como «D»), porque, de lo contrario, puede crear fácilmente errores que son literalmente imposibles de ver.
 
 Algunos caracteres de ISO 10646 tienen significados distintos, pero parecen idénticos en algunas fuentes tipográficas o métodos de presentación, especialmente una vez aplicado el formato. Por ejemplo, `\u207F`, «LETRA N MINÚSCULA LATINA EN SUPERÍNDICE», se muestra igual que una `n` ordinaria colocada en superíndice. ISO 10646 define el esquema de normalización *NFKC* para convertir también todos estos caracteres a una forma estándar, y GCC advierte si el código no está en NFKC cuando se utiliza `-Wnormalized=nfkc`. Esta advertencia es comparable a advertir sobre todo identificador que contenga la letra O porque podría confundirse con el dígito 0, por lo que no es la predeterminada, pero puede resultar útil como convención de codificación local si no se puede corregir el entorno de programación para que muestre estos caracteres de manera diferenciada.
 
@@ -3518,7 +3518,7 @@ Advierte si el modelo de costes del vectorizador invalida la directiva `simd` de
 
 Advierte si se sustituye un campo inicializado sin efectos secundarios al utilizar inicializadores designados (véase [Inicializadores designados](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Designated-Inits.html)).
 
-Esta advertencia está incluida en `-Wextra`. Para obtener las demás advertencias de `-Wextra` sin esta, utilice `-Wextra -Wno-override-init`.
+Esta advertencia está incluida en `-Wextra`. Para obtener las demás advertencias de `-Wextra` sin esta, utilícese `-Wextra -Wno-override-init`.
 
 ### -Wno-override-init-side-effects (solo C y Objective-C)
 
@@ -3552,7 +3552,7 @@ struct foo
 } __attribute__ ((packed));
 ~~~
 
-Esta advertencia está habilitada de manera predeterminada. Utilice `-Wno-packed-bitfield-compat` para deshabilitarla.
+Esta advertencia está habilitada de manera predeterminada. Utilícese `-Wno-packed-bitfield-compat` para deshabilitarla.
 
 ### -Wpacked-not-aligned (solo C, C++, Objective-C y Objective-C++)
 
@@ -3621,10 +3621,10 @@ En este caso, se pretende que `one` y `two` estén suficientemente separados par
 
 De manera predeterminada, se asignan a estas variables valores basados en la opción `-mtune` vigente, normalmente el tamaño de línea de la caché L1 de la CPU objetivo concreta, y en ocasiones un intervalo si se optimiza para un objetivo genérico. Por tanto, todas las unidades de traducción que dependan de la compatibilidad ABI para el uso de estas variables deben compilarse con la misma opción `-mtune` (o `-mcpu`).
 
-Si la estabilidad de la ABI es importante, por ejemplo, si se utilizan en una cabecera de una biblioteca, probablemente no debería utilizar en absoluto las variables de tamaño de interferencia del hardware.
+Si la estabilidad de la ABI es importante, por ejemplo, si se utilizan en una cabecera de una biblioteca, probablemente no se debería utilizar en absoluto las variables de tamaño de interferencia del hardware.
 
 Estas advertencias están habilitadas de manera predeterminada.
-Si tiene la certeza de que el uso que hace de estas variables no afecta a la ABI fuera de una única construcción de su proyecto, puede desactivar la advertencia con `-Wno-interference-size`.
+Si tiene la certeza de que el uso que hace de estas variables no afecta a la ABI fuera de una única construcción del proyecto, puede desactivar la advertencia con `-Wno-interference-size`.
 
 ### -Wint-in-bool-context
 
@@ -3654,13 +3654,13 @@ No diagnostica formas no válidas de secuencias de escape delimitadas o con nomb
 
 ### -Wlong-long
 
-Advierte si se utiliza el tipo `long long`. Esta advertencia está habilitada por `-Wpedantic` o por `-Wtraditional` en los modos ISO C90 y C++98. Para inhibir los mensajes de advertencia, utilice `-Wno-long-long`.
+Advierte si se utiliza el tipo `long long`. Esta advertencia está habilitada por `-Wpedantic` o por `-Wtraditional` en los modos ISO C90 y C++98. Para inhibir los mensajes de advertencia, utilícese `-Wno-long-long`.
 
 Esta advertencia se convierte en error mediante `-pedantic-errors`.
 
 ### -Wvariadic-macros
 
-Advierte si se utilizan macros variádicas en modo ISO C90, o si se utiliza la sintaxis alternativa de GNU en modo ISO C99. Está habilitada por `-Wpedantic` o por `-Wtraditional`. Para inhibir los mensajes de advertencia, utilice `-Wno-variadic-macros`.
+Advierte si se utilizan macros variádicas en modo ISO C90, o si se utiliza la sintaxis alternativa de GNU en modo ISO C99. Está habilitada por `-Wpedantic` o por `-Wtraditional`. Para inhibir los mensajes de advertencia, utilícese `-Wno-variadic-macros`.
 
 ### -Wno-varargs
 
@@ -3733,7 +3733,7 @@ Esta advertencia puede silenciarse convirtiendo uno de los operandos a hexadecim
 
 ### -Wdisabled-optimization
 
-Advierte si se deshabilita una pasada de optimización solicitada. Por lo general, esta advertencia no indica que haya algo incorrecto en su código; simplemente indica que los optimizadores de GCC no pueden manejar el código de manera eficaz. A menudo, el problema es que el código es demasiado grande o demasiado complejo; GCC se niega a optimizar programas cuando es probable que la propia optimización requiera una cantidad de tiempo desmesurada.
+Advierte si se deshabilita una pasada de optimización solicitada. Por lo general, esta advertencia no indica que haya algo incorrecto en el código; simplemente indica que los optimizadores de GCC no pueden manejar el código de manera eficaz. A menudo, el problema es que el código es demasiado grande o demasiado complejo; GCC se niega a optimizar programas cuando es probable que la propia optimización requiera una cantidad de tiempo desmesurada.
 
 ### -Wpointer-sign (solo C y Objective-C)
 

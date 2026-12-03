@@ -16,7 +16,7 @@ Para indicar a GCC que emita información adicional destinada a un depurador, en
 
 GCC permite utilizar `-g` con `-O`. Los atajos que toma el código optimizado pueden resultar sorprendentes en ocasiones: algunas variables declaradas pueden no existir en absoluto; el flujo de control puede desplazarse brevemente a lugares inesperados; algunas sentencias pueden no ejecutarse porque calculan resultados constantes o sus valores ya están disponibles; otras pueden ejecutarse en lugares distintos porque se han desplazado fuera de los bucles. Sin embargo, es posible depurar la salida optimizada. Esto hace razonable utilizar el optimizador para programas que podrían contener errores.
 
-Si no utiliza otra opción de optimización, considere utilizar `-Og` (véase la sección 3.12, opciones de optimización) con `-g`. Si no se especifica ninguna opción `-O`, algunas pasadas del compilador que recopilan información útil para la depuración no se ejecutan en absoluto, por lo que `-Og` puede proporcionar una mejor experiencia de depuración.
+Si no utiliza otra opción de optimización, considérese utilizar `-Og` (véase la sección 3.12, opciones de optimización) con `-g`. Si no se especifica ninguna opción `-O`, algunas pasadas del compilador que recopilan información útil para la depuración no se ejecutan en absoluto, por lo que `-Og` puede proporcionar una mejor experiencia de depuración.
 
 <!--
 @table @gcctabopt
@@ -28,7 +28,7 @@ Si no utiliza otra opción de optimización, considere utilizar `-Og` (véase la
 
 Genera información de depuración en el formato nativo del sistema operativo (stabs, COFF, XCOFF o DWARF). GDB puede trabajar con esta información.
 
-En la mayoría de los sistemas que utilizan stabs, `-g` habilita información adicional que solo GDB puede utilizar; mejora la depuración en GDB, pero probablemente hará que otros depuradores fallen o se nieguen a leer el programa. Si desea controlar con certeza si se genera dicha información adicional, utilice `-gvms` (véase más abajo).
+En la mayoría de los sistemas que utilizan stabs, `-g` habilita información adicional que solo GDB puede utilizar; mejora la depuración en GDB, pero probablemente hará que otros depuradores fallen o se nieguen a leer el programa. Si se desea controlar con certeza si se genera dicha información adicional, utilícese `-gvms` (véase más abajo).
 
 <!--
 @opindex ggdb
@@ -120,7 +120,7 @@ El nivel 3 incluye información adicional, como todas las definiciones de macros
 
 Si se utilizan varias opciones `-g`, con o sin números de nivel, la última es la efectiva.
 
-`-gdwarf` no acepta un nivel de depuración concatenado, para evitar confusión con `-gdwarf-level`. Utilice en su lugar una opción adicional `-glevel` para cambiar el nivel de depuración de DWARF.
+`-gdwarf` no acepta un nivel de depuración concatenado, para evitar confusión con `-gdwarf-level`. Utilícese en su lugar una opción adicional `-glevel` para cambiar el nivel de depuración de DWARF.
 
 <!--
 @opindex feliminate-unused-debug-symbols
@@ -129,7 +129,7 @@ Si se utilizan varias opciones `-g`, con o sin números de nivel, la última es 
 
 ### -fno-eliminate-unused-debug-symbols
 
-De manera predeterminada, no se genera información de depuración para los símbolos que no se utilizan realmente. Utilice esta opción si desea información para todos los símbolos.
+De manera predeterminada, no se genera información de depuración para los símbolos que no se utilizan realmente. Utilícese esta opción si se desea información para todos los símbolos.
 
 <!--
 @opindex femit-class-debug-always
@@ -155,7 +155,7 @@ Indica al enlazador que no fusione cadenas idénticas de la información de depu
 
 ### -fdebug-prefix-map=old=new
 
-Al compilar archivos que residen en el directorio *old*, registra información de depuración que los describe como si residieran en el directorio *new*. Esto puede utilizarse para sustituir una ruta del momento de construcción por una del momento de instalación en la información de depuración. También puede cambiar una ruta absoluta a una relativa utilizando `.` como *new*. Esto puede producir construcciones más reproducibles, independientes de la ubicación, pero puede requerir una orden adicional para indicar a GDB dónde encontrar los archivos fuente. Véanse también `-ffile-prefix-map` y `-fcanon-prefix-map`.
+Al compilar archivos que residen en el directorio *old*, registra información de depuración que los describe como si residieran en el directorio *new*. Esto puede utilizarse para sustituir una ruta del momento de construcción por una del momento de instalación en la información de depuración. También se puede cambiar una ruta absoluta a una relativa utilizando `.` como *new*. Esto puede producir construcciones más reproducibles, independientes de la ubicación, pero puede requerir una orden adicional para indicar a GDB dónde encontrar los archivos fuente. Véanse también `-ffile-prefix-map` y `-fcanon-prefix-map`.
 
 <!--
 @opindex fvar-tracking
@@ -188,7 +188,7 @@ Puede habilitarse incluso si el seguimiento de variables está deshabilitado, en
 
 Realiza el seguimiento de variables y también marca las variables no inicializadas en la información de depuración.
 
-Este indicador está habilitado de manera predeterminada por `-fvar-tracking`; también implica `-fvar-tracking`. Para realizar seguimiento de variables sin marcar variables no inicializadas, utilice `-fvar-tracking` `-fno-var-tracking-uninit`.
+Este indicador está habilitado de manera predeterminada por `-fvar-tracking`; también implica `-fvar-tracking`. Para realizar seguimiento de variables sin marcar variables no inicializadas, utilícese `-fvar-tracking` `-fno-var-tracking-uninit`.
 
 <!--
 @opindex gsplit-dwarf
@@ -286,7 +286,7 @@ Permite utilizar extensiones de una versión posterior del estándar DWARF a la 
 
 ### -gas-loc-support
 
-Informa al compilador de que el ensamblador admite directivas `.loc`. Puede utilizarlas entonces para que el ensamblador genere tablas de números de línea DWARF2+.
+Informa al compilador de que el ensamblador admite directivas `.loc`. Puede utilizarse entonces para que el ensamblador genere tablas de números de línea DWARF2+.
 
 Esto es generalmente deseable, porque las tablas generadas por el ensamblador son mucho más compactas que las que puede generar el compilador.
 
@@ -425,7 +425,7 @@ La segunda palabra opcional limita la especificación a estructuras ordinarias (
 
 La tercera palabra especifica los archivos fuente para aquellas estructuras para las que el compilador debe emitir información de depuración. Los valores `none` y `any` tienen el significado habitual. El valor `base` significa que el nombre base del archivo en el que aparece la declaración del tipo debe coincidir con el nombre base del archivo principal de compilación. En la práctica, al compilar `foo.c`, se genera información de depuración para los tipos declarados en dicho archivo y `foo.h`, pero no en otras cabeceras. El valor `sys` significa aquellos tipos que satisfacen `base` o están declarados en cabeceras del sistema o del compilador.
 
-Puede que necesite experimentar para determinar los mejores ajustes para su aplicación.
+Puede que necesite experimentar para determinar los mejores ajustes para la aplicación.
 
 El valor predeterminado es `-femit-struct-debug-detailed=all`.
 
@@ -447,7 +447,7 @@ Emite información de desenrollado DWARF como sección `.eh_frame` generada por 
 
 ### -fno-eliminate-unused-debug-types
 
-Normalmente, al producir salida DWARF, GCC evita generar símbolos de depuración para tipos que no se utilizan en ningún lugar del archivo fuente que se está compilando. A veces es útil que GCC emita información de depuración para todos los tipos declarados en una unidad de compilación, independientemente de que se utilicen realmente en ella, por ejemplo, si en el depurador desea convertir un valor a un tipo que no se utiliza realmente en el programa (pero está declarado). Sin embargo, con mayor frecuencia esto supone un desperdicio significativo de espacio.
+Normalmente, al producir salida DWARF, GCC evita generar símbolos de depuración para tipos que no se utilizan en ningún lugar del archivo fuente que se está compilando. A veces es útil que GCC emita información de depuración para todos los tipos declarados en una unidad de compilación, independientemente de que se utilicen realmente en ella, por ejemplo, si en el depurador se desea convertir un valor a un tipo que no se utiliza realmente en el programa (pero está declarado). Sin embargo, con mayor frecuencia esto supone un desperdicio significativo de espacio.
 
 <!--
 @end table

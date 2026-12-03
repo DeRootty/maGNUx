@@ -12,7 +12,7 @@ Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; v�
 @cindex message formatting
 -->
 
-Tradicionalmente, los mensajes de diagnóstico se han formateado independientemente de las características del dispositivo de salida (por ejemplo, su anchura, etc.). Puede utilizar las opciones descritas a continuación para controlar el algoritmo de formato de los mensajes de diagnóstico; por ejemplo, cuántos caracteres hay por línea o con qué frecuencia debe indicarse la información de ubicación en el código fuente. Tenga en cuenta que algunos frontales de lenguajes pueden no respetar estas opciones.
+Tradicionalmente, los mensajes de diagnóstico se han formateado independientemente de las características del dispositivo de salida (por ejemplo, su anchura, etc.). Se pueden utilizarse las opciones descritas a continuación para controlar el algoritmo de formato de los mensajes de diagnóstico; por ejemplo, cuántos caracteres hay por línea o con qué frecuencia debe indicarse la información de ubicación en el código fuente. Debe tenerse en cuenta que algunos frontales de lenguajes pueden no respetar estas opciones.
 
 <!-- @table @gcctabopt
 @opindex fmessage-length
@@ -66,7 +66,7 @@ Utiliza color en los diagnósticos. *WHEN* es `never`, `always` o `auto`. El val
 `auto` hace que GCC utilice color únicamente cuando la salida de error estándar es un terminal y no se está ejecutando en un intérprete de órdenes de Emacs.
 Las formas `-fdiagnostics-color` y `-fno-diagnostics-color` son alias de `-fdiagnostics-color=always` y `-fdiagnostics-color=never`, respectivamente.
 
-Los colores se definen mediante la variable de entorno `GCC_COLORS`. Su valor es una lista, separada por dos puntos, de capacidades y subcadenas de Select Graphic Rendition (SGR, selección de presentación gráfica). Las órdenes SGR son interpretadas por el terminal o emulador de terminal. (Consulte en la documentación de su terminal de texto la sección relativa a los valores permitidos y sus significados como atributos de caracteres). Los valores de estas subcadenas son enteros en representación decimal y pueden concatenarse mediante puntos y coma.
+Los colores se definen mediante la variable de entorno `GCC_COLORS`. Su valor es una lista, separada por dos puntos, de capacidades y subcadenas de Select Graphic Rendition (SGR, selección de presentación gráfica). Las órdenes SGR son interpretadas por el terminal o emulador de terminal. (Consúltese en la documentación del terminal de texto la sección relativa a los valores permitidos y sus significados como atributos de caracteres). Los valores de estas subcadenas son enteros en representación decimal y pueden concatenarse mediante puntos y coma.
 Entre los valores comunes que pueden concatenarse se incluyen:
 - `1` para negrita;
 - `4` para subrayado;
@@ -672,7 +672,7 @@ Esta opción existe para uso de los desarrolladores de GCC al escribir casos de 
 
 ### -fdiagnostics-show-nesting-levels
 
-Cuando `fdiagnostics-show-nesting` está habilitada, utilice `fdiagnostics-show-nesting-levels` para mostrar también números que indiquen la profundidad del anidamiento.
+Cuando `fdiagnostics-show-nesting` está habilitada, utilícese `fdiagnostics-show-nesting-levels` para mostrar también números que indiquen la profundidad del anidamiento.
 Esta opción existe para uso de los desarrolladores de GCC al depurar diagnósticos anidados, pero puede ser útil para los autores de plugins.
 
 <!-- @opindex fdiagnostics-format
@@ -741,13 +741,13 @@ El valor predeterminado es `yes`.
 
 ##### show-nesting-locations=[yes|no]
 
-Si `show-nesting=yes`, las ubicaciones se muestran de manera predeterminada; establezca esta clave a `no` para desactivar la impresión de tales ubicaciones.
+Si `show-nesting=yes`, las ubicaciones se muestran de manera predeterminada; establézcase esta clave a `no` para desactivar la impresión de tales ubicaciones.
 Esto existe para uso de los desarrolladores de GCC al escribir casos de prueba de DejaGnu.
 
 ##### show-nesting-levels=[yes|no]
 
 Esta es una opción de depuración para utilizar con `show-nesting=yes`.
-Establezca esta clave a `yes` para imprimir niveles de anidamiento explícitos en la salida.
+Establézcase esta clave a `yes` para imprimir niveles de anidamiento explícitos en la salida.
 Esto existe para uso de los desarrolladores de GCC.
 
 <!-- @end table
@@ -891,7 +891,7 @@ Funciona de manera similar a `-fdiagnostics-add-output=`, excepto que, en lugar 
 
 De manera predeterminada, cuando se emite JSON para los diagnósticos (mediante `-fdiagnostics-format=sarif-stderr` o `-fdiagnostics-format=sarif-file`), GCC añade saltos de línea y sangrado para enfatizar visualmente la estructura jerárquica de JSON.
 
-Utilice `-fno-diagnostics-json-formatting` para suprimir estos espacios en blanco.
+Utilícese `-fno-diagnostics-json-formatting` para suprimir estos espacios en blanco.
 Debe pasarse antes de la opción a la que ha de afectar.
 
 Esto está destinado a la compatibilidad con herramientas que no esperan que la salida contenga saltos de línea, como la emitida por versiones anteriores de GCC.

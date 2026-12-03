@@ -24,7 +24,7 @@ No todas las optimizaciones están controladas directamente por un indicador. En
 
 La mayoría de las optimizaciones están completamente deshabilitadas con `-O0` o si no se establece un nivel `-O` en la línea de órdenes, aunque se especifiquen indicadores individuales de optimización. De manera similar, `-Og` suprime muchas pasadas de optimización.
 
-Según el objetivo y cómo se haya configurado GCC, en cada nivel `-O` puede habilitarse un conjunto de optimizaciones ligeramente distinto del que se enumera aquí. Puede invocar GCC con `-Q --help=optimizers` para conocer el conjunto exacto de optimizaciones habilitadas en cada nivel. Véase la sección 3.2, «Opciones que controlan el tipo de salida», para consultar ejemplos.
+Según el objetivo y cómo se haya configurado GCC, en cada nivel `-O` puede habilitarse un conjunto de optimizaciones ligeramente distinto del que se enumera aquí. Se puede invocar GCC con `-Q --help=optimizers` para conocer el conjunto exacto de optimizaciones habilitadas en cada nivel. Véase la sección 3.2, «Opciones que controlan el tipo de salida», para consultar ejemplos.
 
 <!--
 @table @gcctabopt
@@ -508,7 +508,7 @@ Emite las funciones `static` en el archivo objeto, aunque nunca se utilicen.
 
 Emite las variables declaradas `static const` cuando no está activada la optimización, aunque no se haga referencia a ellas.
 
-GCC habilita esta opción de manera predeterminada. Si desea obligar al compilador a comprobar si se hace referencia a una variable, independientemente de que esté activada la optimización, utilice `-fno-keep-static-consts`.
+GCC habilita esta opción de manera predeterminada. Si se desea obligar al compilador a comprobar si se hace referencia a una variable, independientemente de que esté activada la optimización, utilícese `-fno-keep-static-consts`.
 
 <!--
 @opindex fmerge-constants
@@ -519,7 +519,7 @@ GCC habilita esta opción de manera predeterminada. Si desea obligar al compilad
 
 Intenta fusionar constantes idénticas (constantes de cadena y de coma flotante) entre unidades de compilación.
 
-Esta opción es el valor predeterminado para la compilación optimizada si el ensamblador y el enlazador la admiten. Utilice `-fno-merge-constants` para inhibir este comportamiento.
+Esta opción es el valor predeterminado para la compilación optimizada si el ensamblador y el enlazador la admiten. Utilícese `-fno-merge-constants` para inhibir este comportamiento.
 
 Habilitada en los niveles `-O1`, `-O2`, `-O3` y `-Os`.
 
@@ -822,7 +822,7 @@ Habilitada por `-Os`.
 
 Presupone que los programas no pueden desreferenciar punteros nulos de forma segura y que ningún elemento de código o datos reside en la dirección cero. Esta opción habilita optimizaciones sencillas de plegado de constantes en todos los niveles de optimización. Además, otras pasadas de optimización de GCC utilizan este indicador para controlar análisis globales de flujo de datos que eliminan comprobaciones inútiles de punteros nulos; estos análisis presuponen que un acceso a memoria a la dirección cero siempre provoca una excepción (trap), de modo que, si se comprueba un puntero después de haberlo desreferenciado, no puede ser nulo.
 
-Téngase en cuenta, sin embargo, que en algunos entornos este supuesto no se cumple. Utilice `-fno-delete-null-pointer-checks` para deshabilitar esta optimización en programas que dependen de ese comportamiento.
+Téngase en cuenta, sin embargo, que en algunos entornos este supuesto no se cumple. Utilícese `-fno-delete-null-pointer-checks` para deshabilitar esta optimización en programas que dependen de ese comportamiento.
 
 Esta opción está habilitada de manera predeterminada en la mayoría de los objetivos. En AVR y MSP430 está completamente deshabilitada.
 
@@ -895,7 +895,7 @@ Habilitada para Alpha, AArch64, LoongArch, PowerPC, RISC-V, SPARC, h83000 y x86 
 
 ### -fno-lifetime-dse
 
-En C++, el valor de un objeto solo se ve afectado por cambios dentro de su vida útil: cuando comienza el constructor, el objeto tiene un valor indeterminado, y todos los cambios realizados durante la vida del objeto quedan muertos cuando este se destruye. Normalmente la eliminación de escrituras muertas aprovecha esto; si su código depende de que el valor del almacenamiento del objeto persista más allá de la vida útil del objeto, puede utilizar este indicador para deshabilitar esta optimización. Para conservar las escrituras anteriores al comienzo del constructor (por ejemplo, porque su operator new pone a cero el almacenamiento del objeto), pero seguir tratando el objeto como muerto después del destructor, puede utilizar `-flifetime-dse=1`. El comportamiento predeterminado puede seleccionarse explícitamente con `-flifetime-dse=2`. `-flifetime-dse=0` equivale a `-fno-lifetime-dse`.
+En C++, el valor de un objeto solo se ve afectado por cambios dentro de su vida útil: cuando comienza el constructor, el objeto tiene un valor indeterminado, y todos los cambios realizados durante la vida del objeto quedan muertos cuando este se destruye. Normalmente la eliminación de escrituras muertas aprovecha esto; si el código depende de que el valor del almacenamiento del objeto persista más allá de la vida útil del objeto, puede utilizar este indicador para deshabilitar esta optimización. Para conservar las escrituras anteriores al comienzo del constructor (por ejemplo, porque su operator new pone a cero el almacenamiento del objeto), pero seguir tratando el objeto como muerto después del destructor, puede utilizar `-flifetime-dse=1`. El comportamiento predeterminado puede seleccionarse explícitamente con `-flifetime-dse=2`. `-flifetime-dse=0` equivale a `-fno-lifetime-dse`.
 
 <!--
 @opindex flive-range-shrinkage
@@ -1167,7 +1167,7 @@ Intenta convertir llamadas indirectas mediante punteros a funciones cargados des
 
 ### -freschedule-modulo-scheduled-loops
 
-La planificación modular se realiza antes de la planificación tradicional. Si un bucle se planifica modularmente, las pasadas posteriores de planificación pueden cambiar su planificación. Utilice esta opción para controlar ese comportamiento.
+La planificación modular se realiza antes de la planificación tradicional. Si un bucle se planifica modularmente, las pasadas posteriores de planificación pueden cambiar su planificación. Utilícese esta opción para controlar ese comportamiento.
 
 <!--
 @opindex fselective-scheduling
@@ -1395,7 +1395,7 @@ Descubre variables estáticas de solo lectura, de solo escritura y no direcciona
 
 Agrupa cadenas de llamadas próximas entre sí en la disposición binaria para mejorar la localidad del código y minimizar las distancias de salto entre funciones llamadas frecuentemente. A diferencia de `-freorder-functions`, esta pasada considera las cadenas de llamadas entre funciones y las agrupa, en lugar de agrupar todas las funciones calientes, normales, frías o nunca ejecutadas en secciones separadas. A diferencia de `-fprofile-reorder-functions`, pretende mejorar la localidad del código durante toda la ejecución del programa, en lugar de centrarse en su arranque. Esta opción es incompatible con una opción explícita `-flto-partition=`, puesto que impone un esquema de partición personalizado.
 
-Si utiliza esta opción, se recomienda utilizar también realimentación de perfiles, pero, por lo demás, esta opción no está habilitada de manera predeterminada.
+Si se utiliza esta opción, se recomienda utilizar también realimentación de perfiles, pero, por lo demás, esta opción no está habilitada de manera predeterminada.
 
 <!--
 @opindex fipa-stack-alignment
@@ -1989,7 +1989,7 @@ Realiza vectorización de bloques básicos sobre árboles. Este indicador está 
 
 Inicializa variables automáticas u objetos temporales con un patrón o con ceros para aumentar la seguridad y la previsibilidad de un programa, impidiendo la divulgación y el uso de memoria no inicializada. GCC sigue considerando no inicializada una variable automática que carece de inicializador explícito; `-Wuninitialized` y `-Wanalyzer-use-of-uninitialized-value` seguirán emitiendo mensajes de advertencia sobre tales variables automáticas u objetos temporales, y el compilador realizará optimizaciones como si la variable no estuviera inicializada.
 
-Con esta opción, GCC también inicializará a cero cualquier relleno de variables automáticas u objetos temporales que sean de tipo estructura o unión. Sin embargo, la implementación actual no puede inicializar variables automáticas cuya inicialización se omite mediante una sentencia `switch` o `goto`. Utilice `-Wtrivial-auto-var-init` para informar de todos estos casos.
+Con esta opción, GCC también inicializará a cero cualquier relleno de variables automáticas u objetos temporales que sean de tipo estructura o unión. Sin embargo, la implementación actual no puede inicializar variables automáticas cuya inicialización se omite mediante una sentencia `switch` o `goto`. Utilícese `-Wtrivial-auto-var-init` para informar de todos estos casos.
 
 Los tres valores de *choice* son:
 
@@ -2001,7 +2001,7 @@ El valor predeterminado es `uninitialized`, excepto para C++26, en cuyo caso, si
 
 Téngase en cuenta que los valores de inicialización, ya sean `zero` o `pattern`, se refieren a la representación de datos (en memoria o en registros de máquina), y no a su interpretación como valores numéricos. Esta distinción puede ser importante en lenguajes que admiten tipos con sesgos o multiplicadores implícitos, y con extensiones como `hardbool` (véase «Atributos comunes»). Por ejemplo, una variable que utiliza 8 bits para representar cantidades (con sesgo) en el `rango 160..400` se inicializará con los patrones de bits `0x00` o `0xFE`, dependiendo de *choice*, independientemente de que esas representaciones correspondan o no a valores de ese rango; e incluso si corresponden, la interpretación del valor contenido en la variable dependerá del sesgo. Una variable `hardbool` que utiliza, por ejemplo, `0x5A` y `0xA5` para `false` y `true` respectivamente, provocará una trampa con cualquiera de las opciones de inicializador trivial; es decir, la inicialización `zero` no se convertirá en la representación de `false`, aunque sí lo haría para una variable `static` del mismo tipo. Esto significa que, por lo general, el patrón de inicialización no depende del tipo de la variable inicializada. Una excepción notable es que las variables booleanas (no endurecidas) que caben en registros se inicializan con `false` (cero), incluso cuando se solicita `pattern`.
 
-Puede controlar este comportamiento para una variable concreta utilizando el atributo estándar de variable `uninitialized` (véase «Atributos comunes») o `[[indeterminate]]` de C++26.
+Se puede controlar este comportamiento para una variable concreta utilizando el atributo estándar de variable `uninitialized` (véase «Atributos comunes») o `[[indeterminate]]` de C++26.
 
 <!--
 @opindex fvect-cost-model
@@ -2267,7 +2267,7 @@ La opción `-fipa-strict-aliasing` está habilitada de manera predeterminada y s
 
 Alinea el comienzo de las funciones a la siguiente potencia de dos mayor o igual que *n*, saltando hasta *m*-1 bytes. Esto garantiza que la CPU pueda obtener al menos los primeros *m* bytes de la función sin atravesar un límite de alineación de *n* bytes.
 
-Esta es una optimización de rendimiento del código y la alineación se ignora para funciones consideradas frías. Si se requiere alineación para todas las funciones, utilice `-fmin-function-alignment`.
+Esta es una optimización de rendimiento del código y la alineación se ignora para funciones consideradas frías. Si se requiere alineación para todas las funciones, utilícese `-fmin-function-alignment`.
 
 Si no se especifica *m*, su valor predeterminado es *n*.
 
@@ -2496,9 +2496,9 @@ Ciertos indicadores que modifican la ABI deben coincidir en todas las unidades d
 
 Otras opciones, como `-ffp-contract`, `-fno-strict-overflow`, `-fwrapv`, `-fno-trapv` o `-fno-strict-aliasing`, se transmiten a la etapa de enlace y se fusionan de manera conservadora para las unidades de traducción con ajustes contradictorios. En concreto, `-fno-strict-overflow`, `-fwrapv` y `-fno-trapv` tienen prioridad; y, por ejemplo, `-ffp-contract=off` prevalece sobre `-ffp-contract=fast`. Pueden anularse en tiempo de enlace.
 
-Las opciones de diagnóstico, como `-Wstringop-overflow`, se transmiten a la etapa de enlace y su ajuste coincide con el de la etapa de compilación con granularidad de función. Téngase en cuenta que esto solo importa para diagnósticos emitidos durante la optimización. Obsérvese que las transformaciones de código, como la expansión en línea, pueden hacer que se habiliten o deshabiliten advertencias para regiones si el código no es coherente con el ajuste en tiempo de compilación.
+Las opciones de diagnóstico, como `-Wstringop-overflow`, se transmiten a la etapa de enlace y su ajuste coincide con el de la etapa de compilación con granularidad de función. Téngase en cuenta que esto solo importa para diagnósticos emitidos durante la optimización. Cabe señalar que las transformaciones de código, como la expansión en línea, pueden hacer que se habiliten o deshabiliten advertencias para regiones si el código no es coherente con el ajuste en tiempo de compilación.
 
-Cuando necesite pasar opciones al ensamblador mediante `-Wa` o `-Xassembler`, asegúrese de compilar esas unidades de traducción con `-fno-lto` o de utilizar coherentemente las mismas opciones del ensamblador en todas las unidades de traducción. Como alternativa, también puede especificar opciones del ensamblador en tiempo de enlace LTO.
+Cuando necesite pasar opciones al ensamblador mediante `-Wa` o `-Xassembler`, hay que asegurarse de compilar esas unidades de traducción con `-fno-lto` o de utilizar coherentemente las mismas opciones del ensamblador en todas las unidades de traducción. Como alternativa, también se puede especificar opciones del ensamblador en tiempo de enlace LTO.
 
 Para habilitar la generación de información de depuración, es necesario proporcionar `-g` en tiempo de compilación. Si alguno de los archivos de entrada en tiempo de enlace se construyó con la generación de información de depuración habilitada, el enlace habilitará también dicha generación. Cualquier ajuste elaborado de información de depuración, como el nivel DWARF `-gdwarf-5`, debe repetirse explícitamente en la línea de órdenes del enlazador y se desaconseja mezclar ajustes distintos en diferentes unidades de traducción.
 
@@ -2513,9 +2513,9 @@ gfortran -c -flto baz.f90
 g++ -o myprog -flto -O3 foo.o bar.o baz.o -lgfortran
 ~~~
 
-Obsérvese que el enlace final se realiza con `g++` para obtener las bibliotecas de ejecución de C++, y se añade `-lgfortran` para obtener las bibliotecas de ejecución de Fortran. En general, al mezclar lenguajes en modo LTO, deben utilizarse las mismas opciones de enlace que al mezclar lenguajes en una compilación normal (sin LTO).
+Cabe señalar que el enlace final se realiza con `g++` para obtener las bibliotecas de ejecución de C++, y se añade `-lgfortran` para obtener las bibliotecas de ejecución de Fortran. En general, al mezclar lenguajes en modo LTO, deben utilizarse las mismas opciones de enlace que al mezclar lenguajes en una compilación normal (sin LTO).
 
-Si se almacenan archivos objeto que contienen bytecode GIMPLE en un archivo de biblioteca, por ejemplo `libfoo.a`, es posible extraerlos y utilizarlos en un enlace LTO si se utiliza un enlazador con soporte de complementos. Para crear bibliotecas estáticas adecuadas para LTO, utilice `gcc-ar` y `gcc-ranlib` en lugar de `ar` y `ranlib`; para mostrar los símbolos de archivos objeto con bytecode GIMPLE, utilice `gcc-nm`. Estas órdenes requieren que `ar`, `ranlib` y `nm` se hayan compilado con soporte de complementos. En tiempo de enlace, utilice el indicador `-fuse-linker-plugin` para garantizar que la biblioteca participa en el proceso de optimización LTO:
+Si se almacenan archivos objeto que contienen bytecode GIMPLE en un archivo de biblioteca, por ejemplo `libfoo.a`, es posible extraerlos y utilizarlos en un enlace LTO si se utiliza un enlazador con soporte de complementos. Para crear bibliotecas estáticas adecuadas para LTO, utilícese `gcc-ar` y `gcc-ranlib` en lugar de `ar` y `ranlib`; para mostrar los símbolos de archivos objeto con bytecode GIMPLE, utilícese `gcc-nm`. Estas órdenes requieren que `ar`, `ranlib` y `nm` se hayan compilado con soporte de complementos. En tiempo de enlace, utilícese el indicador `-fuse-linker-plugin` para garantizar que la biblioteca participa en el proceso de optimización LTO:
 
 ~~~bash
 gcc -o myprog -O2 -flto -fuse-linker-plugin a.o b.o -lfoo
@@ -2523,7 +2523,7 @@ gcc -o myprog -O2 -flto -fuse-linker-plugin a.o b.o -lfoo
 
 Con el complemento del enlazador habilitado, el enlazador extrae los archivos GIMPLE necesarios de `libfoo.a` y los transmite a GCC en ejecución para integrarlos en la imagen GIMPLE agregada que se optimizará.
 
-Si no se utiliza un enlazador con soporte de complementos y/o no se habilita el complemento del enlazador, los objetos de `libfoo.a` se extraen y enlazan como de costumbre, pero no participan en el proceso de optimización LTO. Para que una biblioteca estática sea adecuada tanto para la optimización LTO como para el enlace habitual, compile sus archivos objeto con `-flto -ffat-lto-objects`.
+Si no se utiliza un enlazador con soporte de complementos y/o no se habilita el complemento del enlazador, los objetos de `libfoo.a` se extraen y enlazan como de costumbre, pero no participan en el proceso de optimización LTO. Para que una biblioteca estática sea adecuada tanto para la optimización LTO como para el enlace habitual, compílense los archivos objeto con `-flto -ffat-lto-objects`.
 
 Las optimizaciones en tiempo de enlace no requieren la presencia del programa completo para funcionar. Si el programa no requiere que se exporte ningún símbolo, es posible combinar `-flto` y `-fwhole-program` para permitir que los optimizadores interprocedimentales utilicen supuestos más agresivos, lo que puede mejorar las oportunidades de optimización. No es necesario utilizar `-fwhole-program` cuando está activo el complemento del enlazador (véase `-fuse-linker-plugin`).
 
@@ -2535,7 +2535,7 @@ Si se especifica el argumento opcional *n*, la optimización y la generación de
 
 También se puede especificar `-flto=jobserver` para utilizar el modo servidor de trabajos de GNU make y determinar el número de trabajos paralelos. Esto resulta útil cuando el Makefile que llama a GCC ya se está ejecutando en paralelo. Para que funcione, debe anteponerse un `+` a la receta de la orden en el Makefile padre. Es probable que esta opción solo funcione si `MAKE` es GNU make. Incluso sin el valor de la opción, GCC intenta detectar automáticamente un servidor de trabajos de GNU make en ejecución.
 
-Utilice `-flto=auto` para utilizar el servidor de trabajos de GNU make, si está disponible, o recurrir en caso contrario a la detección automática del número de hilos de CPU presentes en su sistema.
+Utilícese `-flto=auto` para utilizar el servidor de trabajos de GNU make, si está disponible, o recurrir en caso contrario a la detección automática del número de hilos de CPU presentes en el sistema.
 
 <!--
 @opindex flto-partition
@@ -2720,7 +2720,7 @@ Habilita optimizaciones dirigidas por realimentación basada en muestreo y las s
 
 *path* es el nombre de un archivo que contiene información de perfiles AutoFDO. Si se omite, el valor predeterminado es `fbdata.afdo` en el directorio actual.
 
-Para producir un archivo de datos de perfiles AutoFDO es necesario ejecutar su programa con la utilidad `perf` en un sistema objetivo GNU/Linux admitido. Para más información, véase [la documentación de perf](https://perfwiki.github.io/main/).
+Para producir un archivo de datos de perfiles AutoFDO es necesario ejecutar el programa con la utilidad `perf` en un sistema objetivo GNU/Linux admitido. Para más información, véase [la documentación de perf](https://perfwiki.github.io/main/).
 
 Por ejemplo:
 
@@ -2729,7 +2729,7 @@ perf record -e br_inst_retired:near_taken -b -o perf.data \
     -- your_program
 ~~~
 
-A continuación, utilice la herramienta `create_gcov` para convertir los datos de perfil sin procesar a un formato que GCC pueda utilizar. También debe proporcionar a esta herramienta el binario de su programa sin despojar de símbolos. Véase [AutoFDO](https://github.com/google/autofdo).
+A continuación, utilícese la herramienta `create_gcov` para convertir los datos de perfil sin procesar a un formato que GCC pueda utilizar. También se debe proporcionar a esta herramienta el binario del programa sin despojar de símbolos. Véase [AutoFDO](https://github.com/google/autofdo).
 
 Por ejemplo:
 
@@ -2773,7 +2773,7 @@ De manera predeterminada está en vigor `-fexcess-precision=fast`; esto signific
 
 ### -ffloat-store
 
-No almacena variables de coma flotante en registros e inhibe otras opciones que podrían cambiar si un valor de coma flotante se obtiene de un registro o de memoria. Esta opción ha sido generalmente sustituida por `-fexcess-precision=standard`, que es más general. Si utiliza `-ffloat-store`, puede ser necesario modificar su programa para almacenar explícitamente cálculos intermedios en variables temporales, puesto que `-ffloat-store` solo realiza el redondeo al formato IEEE en las asignaciones y no en las conversiones explícitas de tipo como hace `-fexcess-precision=standard`.
+No almacena variables de coma flotante en registros e inhibe otras opciones que podrían cambiar si un valor de coma flotante se obtiene de un registro o de memoria. Esta opción ha sido generalmente sustituida por `-fexcess-precision=standard`, que es más general. Si se utiliza `-ffloat-store`, puede ser necesario modificar el programa para almacenar explícitamente cálculos intermedios en variables temporales, puesto que `-ffloat-store` solo realiza el redondeo al formato IEEE en las asignaciones y no en las conversiones explícitas de tipo como hace `-fexcess-precision=standard`.
 
 <!--
 @opindex ffast-math
@@ -3163,13 +3163,13 @@ Esto resulta particularmente útil para arrays de forma asumida en Fortran, dond
 
 Coloca cada función o elemento de datos en su propia sección en el archivo de salida, si el objetivo admite secciones arbitrarias. El nombre de la función o del elemento de datos determina el nombre de la sección en el archivo de salida.
 
-Utilice estas opciones en sistemas donde el enlazador pueda realizar optimizaciones para mejorar la localidad de referencia en el espacio de instrucciones. La mayoría de los sistemas que utilizan el formato de objetos ELF tienen enlazadores con tales optimizaciones. En AIX, el enlazador reorganiza secciones (CSECT) basándose en el grafo de llamadas. El efecto sobre el rendimiento varía.
+Utilícense estas opciones en sistemas donde el enlazador pueda realizar optimizaciones para mejorar la localidad de referencia en el espacio de instrucciones. La mayoría de los sistemas que utilizan el formato de objetos ELF tienen enlazadores con tales optimizaciones. En AIX, el enlazador reorganiza secciones (CSECT) basándose en el grafo de llamadas. El efecto sobre el rendimiento varía.
 
 Junto con la recolección de basura del enlazador (opción `--gc-sections` del enlazador), estas opciones pueden producir ejecutables enlazados estáticamente de menor tamaño (después de eliminar símbolos).
 
 En sistemas ELF/DWARF, estas opciones no degradan la calidad de la información de depuración. Podría haber problemas con otros formatos de archivo objeto/información de depuración.
 
-Utilice estas opciones únicamente cuando ello aporte beneficios significativos. Cuando se especifican estas opciones, el ensamblador y el enlazador crean archivos objeto y ejecutables mayores y también son más lentos. Estas opciones afectan a la generación de código. Impiden optimizaciones por parte del compilador y del ensamblador que utilizan ubicaciones relativas dentro de una unidad de traducción, puesto que las ubicaciones se desconocen hasta el tiempo de enlace. Un ejemplo de tal optimización es la relajación de llamadas a instrucciones de llamada corta.
+Utilícense estas opciones únicamente cuando ello aporte beneficios significativos. Cuando se especifican estas opciones, el ensamblador y el enlazador crean archivos objeto y ejecutables mayores y también son más lentos. Estas opciones afectan a la generación de código. Impiden optimizaciones por parte del compilador y del ensamblador que utilizan ubicaciones relativas dentro de una unidad de traducción, puesto que las ubicaciones se desconocen hasta el tiempo de enlace. Un ejemplo de tal optimización es la relajación de llamadas a instrucciones de llamada corta.
 
 <!--
 @opindex fstdarg-opt
@@ -3218,7 +3218,7 @@ Pone a cero los registros utilizados por llamadas al retornar de una función pa
 
 Los posibles valores de *choice* son los mismos que para el atributo `zero_call_used_regs` (véase «Atributos comunes»). El valor predeterminado es `skip`.
 
-Puede controlar este comportamiento para una función concreta utilizando el atributo de función `zero_call_used_regs` (véase «Atributos comunes»).
+Se puede controlar este comportamiento para una función concreta utilizando el atributo de función `zero_call_used_regs` (véase «Atributos comunes»).
 
 <!--
 @end table

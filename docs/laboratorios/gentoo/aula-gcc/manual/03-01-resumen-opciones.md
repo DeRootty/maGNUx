@@ -431,7 +431,7 @@ Véase «Opciones para solicitar o suprimir advertencias» en el [índice del ma
 
 
 ## Opciones de depuración
-Véase «Opciones para depurar su programa» en el [índice del manual](README.md).
+Véase «Opciones para depurar programas» en el [índice del manual](README.md).
 
 ~~~text
 -g  -glevel  -gdwarf  -gdwarf-version

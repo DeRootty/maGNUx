@@ -12,13 +12,13 @@ Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; v�
 @cindex options, C++
 -->
 
-Esta sección describe las opciones de línea de órdenes que solo tienen significado para programas C++. También puede utilizar la mayoría de las opciones del compilador GNU independientemente del lenguaje en el que esté escrito su programa. Por ejemplo, podría compilar un archivo `firstClass.C` de la siguiente manera:
+Esta sección describe las opciones de línea de órdenes que solo tienen significado para programas C++. También se puede utilizar la mayoría de las opciones del compilador GNU independientemente del lenguaje en el que esté escrito el programa. Por ejemplo, podría compilar un archivo `firstClass.C` de la siguiente manera:
 
 ~~~sh
 g++ -g -fstrict-enums -O -c firstClass.C
 ~~~
 
-En este ejemplo, solo `-fstrict-enums` es una opción destinada exclusivamente a programas C++; puede utilizar las demás opciones con cualquier lenguaje admitido por GCC.
+En este ejemplo, solo `-fstrict-enums` es una opción destinada exclusivamente a programas C++; pueden utilizarse las demás opciones con cualquier lenguaje admitido por GCC.
 
 Algunas opciones para compilar programas C, como `-std`, también son pertinentes para programas C++. Véase [Opciones que controlan el dialecto C](03-04-dialecto-c.md).
 
@@ -94,7 +94,7 @@ Véase también `-Wabi`.
 
 En los objetivos que admiten alias fuertes, G++ sortea los cambios de codificación de nombres creando un alias con el nombre codificado correcto al definir un símbolo con un nombre codificado incorrecto. Esta opción especifica qué versión de la ABI se utiliza para el alias.
 
-Con `-fabi-version=0` (el valor predeterminado), el valor predeterminado de esta opción es 13 (compatibilidad con GCC 8.2). Si se selecciona explícitamente otra versión de la ABI, el valor predeterminado es 0. Para obtener compatibilidad con las versiones 3.2 a 4.9 de GCC, utilice `-fabi-compat-version=2`.
+Con `-fabi-version=0` (el valor predeterminado), el valor predeterminado de esta opción es 13 (compatibilidad con GCC 8.2). Si se selecciona explícitamente otra versión de la ABI, el valor predeterminado es 0. Para obtener compatibilidad con las versiones 3.2 a 4.9 de GCC, utilícese `-fabi-compat-version=2`.
 
 Si no se proporciona esta opción, pero sí `-Wabi=n`, se utiliza esa versión para los alias de compatibilidad. Si esta opción se proporciona junto con `-Wabi` (sin versión), la versión de esta opción se utiliza para la advertencia.
 
@@ -133,7 +133,7 @@ Con la opción `-fassume-sane-operators-new-delete`, GCC puede suponer que las l
 
 Esto permite realizar la mayoría de las optimizaciones a través de dichas llamadas y es una condición que satisfacen los operadores proporcionados por la implementación, salvo que los detalles de implementación de `malloc` sean observables en el código o se utilicen mecanismos de enganche (*hooks*) de `malloc`, pero que podría no cumplirse si un programa sustituye esos operadores. Este comportamiento está habilitado de manera predeterminada.
 
-Con la opción `-fno-assume-sane-operators-new-delete`, GCC debe suponer que todas esas llamadas (ya procedan de expresiones new o delete o se realicen directamente) pueden leer y escribir el estado global, a menos que se demuestre lo contrario (por ejemplo, cuando GCC compila su implementación). Utilice esta opción si dichos operadores se sustituyen o pueden sustituirse y el código necesita tener en cuenta ese comportamiento.
+Con la opción `-fno-assume-sane-operators-new-delete`, GCC debe suponer que todas esas llamadas (ya procedan de expresiones new o delete o se realicen directamente) pueden leer y escribir el estado global, a menos que se demuestre lo contrario (por ejemplo, cuando GCC compila su implementación). Utilícese esta opción si dichos operadores se sustituyen o pueden sustituirse y el código necesita tener en cuenta ese comportamiento.
 
 <!-- @opindex fchar8_t
 @opindex fno-char8_t
@@ -214,7 +214,7 @@ Establece en *n* la profundidad máxima de evaluación anidada de las funciones 
 
 ### -fconstexpr-cache-depth=n
 
-Establece en *n* el nivel máximo de profundidad de evaluación anidada de las funciones constexpr de C++11 que se almacenará en caché. Se trata de una heurística que establece un compromiso entre la velocidad de compilación (cuando la caché evita cálculos repetidos) y el consumo de memoria (cuando la caché crece mucho debido a evaluaciones altamente recursivas). El valor predeterminado es 8. Es probable que muy pocos usuarios quieran ajustarlo, pero si su código realiza cálculos constexpr intensivos, quizá desee experimentar para encontrar el valor que mejor le funcione.
+Establece en *n* el nivel máximo de profundidad de evaluación anidada de las funciones constexpr de C++11 que se almacenará en caché. Se trata de una heurística que establece un compromiso entre la velocidad de compilación (cuando la caché evita cálculos repetidos) y el consumo de memoria (cuando la caché crece mucho debido a evaluaciones altamente recursivas). El valor predeterminado es 8. Es probable que muy pocos usuarios quieran ajustarlo, pero si el código realiza cálculos constexpr intensivos, puede convenir experimentar para encontrar el valor más adecuado.
 
 <!-- @opindex fconstexpr-fp-except
 @opindex fno-constexpr-fp-except
@@ -416,7 +416,7 @@ Permite que el frontal de C++ simplifique (*fold*) las llamadas a `std::move`, `
 
 ### -fno-gnu-keywords
 
-No reconoce `typeof` como palabra clave, de modo que el código puede utilizar esta palabra como identificador. Puede utilizar en su lugar la palabra clave `__typeof__`. Esta opción está implícita en los dialectos estrictos de ISO C++: `-ansi`, `-std=c++98`, `-std=c++11`, etc.
+No reconoce `typeof` como palabra clave, de modo que el código puede utilizar esta palabra como identificador. Se puede utilizar en su lugar la palabra clave `__typeof__`. Esta opción está implícita en los dialectos estrictos de ISO C++: `-ansi`, `-std=c++98`, `-std=c++11`, etc.
 
 <!-- @opindex fno-immediate-escalation
 @opindex fimmediate-escalation
@@ -458,7 +458,7 @@ Hace que las funciones inline sean implícitamente constexpr, si satisfacen los 
 
 ### -fno-implicit-templates
 
-Nunca emite código para las plantillas no inline que se instancian implícitamente (es decir, mediante su uso); solo emite código para las instanciaciones explícitas. Si utiliza esta opción, debe procurar estructurar su código de modo que incluya todas las instanciaciones explícitas necesarias para evitar obtener símbolos indefinidos en tiempo de enlace. Véase «Template Instantiation» en el [manual original](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/) para más información.
+Nunca emite código para las plantillas no inline que se instancian implícitamente (es decir, mediante su uso); solo emite código para las instanciaciones explícitas. Si se utiliza esta opción, se debe procurar estructurar el código de modo que incluya todas las instanciaciones explícitas necesarias para evitar obtener símbolos indefinidos en tiempo de enlace. Véase «Template Instantiation» en el [manual original](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/) para más información.
 
 <!-- @xref{Template Instantiation}
 @opindex fno-implicit-inline-templates
@@ -619,7 +619,7 @@ Habilita la reflexión (*Reflection*) experimental de C++26.
 
 ### -fno-rtti
 
-Desactiva la generación de información sobre cada clase con funciones virtuales para su uso por las características de identificación de tipos en tiempo de ejecución de C++ (`dynamic_cast` y `typeid`). Si no utiliza esas partes del lenguaje, puede ahorrar algo de espacio utilizando este indicador. Tenga en cuenta que el tratamiento de excepciones utiliza la misma información, pero G++ la genera según sea necesario. El operador `dynamic_cast` puede seguir utilizándose para conversiones que no requieren información de tipos en tiempo de ejecución, es decir, conversiones a `void *` o a clases base no ambiguas.
+Desactiva la generación de información sobre cada clase con funciones virtuales para su uso por las características de identificación de tipos en tiempo de ejecución de C++ (`dynamic_cast` y `typeid`). Si no utiliza esas partes del lenguaje, puede ahorrar algo de espacio utilizando este indicador. Debe tenerse en cuenta que el tratamiento de excepciones utiliza la misma información, pero G++ la genera según sea necesario. El operador `dynamic_cast` puede seguir utilizándose para conversiones que no requieren información de tipos en tiempo de ejecución, es decir, conversiones a `void *` o a clases base no ambiguas.
 
 Mezclar código compilado con `-frtti` y código compilado con `-fno-rtti` puede no funcionar. Por ejemplo, los programas pueden no enlazarse si una clase compilada con `-fno-rtti` se utiliza como base de una clase compilada con `-frtti`.
 
@@ -677,7 +677,7 @@ Establece en *n* la profundidad máxima de instanciación de las plantillas de c
 
 ### -fno-threadsafe-statics
 
-No emite el código adicional necesario para utilizar las rutinas especificadas en la ABI de C++ para la inicialización de variables estáticas locales de forma segura entre hilos. Puede utilizar esta opción para reducir ligeramente el tamaño del código cuando este no necesita ser seguro entre hilos.
+No emite el código adicional necesario para utilizar las rutinas especificadas en la ABI de C++ para la inicialización de variables estáticas locales de forma segura entre hilos. Se puede utilizar esta opción para reducir ligeramente el tamaño del código cuando este no necesita ser seguro entre hilos.
 
 <!-- @opindex fuse-cxa-atexit
 @opindex fno-use-cxa-atexit
@@ -707,7 +707,7 @@ El efecto de esto es que GCC puede, en la práctica, marcar los métodos inline 
 
 El comportamiento de esta opción no es exactamente el mismo que el de marcar directamente los métodos como ocultos, porque no afecta a las variables estáticas locales de la función ni hace que el compilador deduzca que la función está definida en un único objeto compartido.
 
-Puede especificar explícitamente la visibilidad de un método para anular el efecto de la opción sobre ese método. Por ejemplo, si desea comparar punteros a un método inline concreto, puede marcarlo con visibilidad predeterminada. Marcar explícitamente la visibilidad de la clase que lo contiene no tiene efecto.
+Se puede especificar explícitamente la visibilidad de un método para anular el efecto de la opción sobre ese método. Por ejemplo, si se desea comparar punteros a un método inline concreto, puede marcarlo con visibilidad predeterminada. Marcar explícitamente la visibilidad de la clase que lo contiene no tiene efecto.
 
 Los métodos inline instanciados explícitamente no se ven afectados por esta opción, puesto que su vinculación podría atravesar los límites de una biblioteca compartida. Véase «Template Instantiation» en el [manual original](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Template-Instantiation.html).
 
@@ -1100,7 +1100,7 @@ Estas advertencias están habilitadas de manera predeterminada.
 
 ### -Wno-narrowing (solo C++ y Objective-C++)
 
-Para C++11 y estándares posteriores, las conversiones con estrechamiento (*narrowing conversions*) se diagnostican de manera predeterminada, tal como exige el estándar. Una conversión con estrechamiento a partir de una constante produce un error, y una conversión con estrechamiento a partir de un valor no constante produce una advertencia, pero `-Wno-narrowing` suprime el diagnóstico. Tenga en cuenta que esto no afecta al significado del código bien formado; las conversiones con estrechamiento siguen considerándose mal formadas en contextos SFINAE.
+Para C++11 y estándares posteriores, las conversiones con estrechamiento (*narrowing conversions*) se diagnostican de manera predeterminada, tal como exige el estándar. Una conversión con estrechamiento a partir de una constante produce un error, y una conversión con estrechamiento a partir de un valor no constante produce una advertencia, pero `-Wno-narrowing` suprime el diagnóstico. Debe tenerse en cuenta que esto no afecta al significado del código bien formado; las conversiones con estrechamiento siguen considerándose mal formadas en contextos SFINAE.
 
 Con `-Wnarrowing` en C++98, advierte cuando se produce dentro de `{ }` una conversión con estrechamiento prohibida por C++11, por ejemplo:
 
@@ -1219,7 +1219,7 @@ Esta advertencia se habilita mediante `-Wall`.
 
 ### -Wno-redundant-move (solo C++ y Objective-C++)
 
-Esta advertencia avisa sobre llamadas redundantes a `std::move`; es decir, cuando se habría realizado una operación de movimiento incluso sin la llamada a `std::move`. Esto ocurre porque el compilador está obligado a tratar el objeto como si fuera un valor r (*rvalue*) en determinadas situaciones, como al devolver una variable local, en las que no es aplicable la elisión de copia. Considere:
+Esta advertencia avisa sobre llamadas redundantes a `std::move`; es decir, cuando se habría realizado una operación de movimiento incluso sin la llamada a `std::move`. Esto ocurre porque el compilador está obligado a tratar el objeto como si fuera un valor r (*rvalue*) en determinadas situaciones, como al devolver una variable local, en las que no es aplicable la elisión de copia. Considérese:
 
 ~~~cpp
 struct T {
@@ -1323,15 +1323,15 @@ No advierte si un tipo de clase tiene una base o un campo cuyo tipo utiliza el e
 Advierte sobre las infracciones de las siguientes directrices de estilo de la serie de libros *Effective C++* de Scott Meyers:
 
 - Defina un constructor de copia y un operador de asignación para las clases con memoria asignada dinámicamente.
-- Prefiera la inicialización a la asignación en los constructores.
-- Haga que `operator=` devuelva una referencia a `*this`.
+- Es preferible la inicialización a la asignación en los constructores.
+- Hágase que `operator=` devuelva una referencia a `*this`.
 - No intente devolver una referencia cuando deba devolver un objeto.
 - Distinga entre las formas prefija y posfija de los operadores de incremento y decremento.
 - Nunca sobrecargue `&&`, `||` ni `,`.
 
 Esta opción también habilita `-Wnon-virtual-dtor`, que es asimismo una de las recomendaciones de *Effective C++*. No obstante, la comprobación se amplía para advertir también de la ausencia de destructor virtual en clases base accesibles no polimórficas.
 
-Al seleccionar esta opción, tenga en cuenta que las cabeceras de la biblioteca estándar no siguen todas estas directrices; utilice `grep -v` para filtrar esas advertencias.
+Al seleccionar esta opción, debe tenerse en cuenta que las cabeceras de la biblioteca estándar no siguen todas estas directrices; utilícese `grep -v` para filtrar esas advertencias.
 
 <!-- @opindex Wexceptions
 @opindex Wno-exceptions
@@ -1538,7 +1538,7 @@ Advierte cuando se define una clase con una clase base directa virtual. Algunas 
 
 ### -Wno-virtual-move-assign
 
-Suprime las advertencias sobre la herencia de una clase base virtual con un operador de asignación por movimiento no trivial de C++11. Esto es peligroso porque, si se puede alcanzar la clase base virtual por más de un camino, se efectúa el movimiento varias veces, lo que puede hacer que ambos objetos terminen en el estado posterior al movimiento (*moved-from*). Si el operador de asignación por movimiento está escrito de manera que evite mover desde un objeto que ya se encuentra en ese estado, puede desactivarse esta advertencia.
+Suprime las advertencias sobre la herencia de una clase base virtual con un operador de asignación por movimiento no trivial de C++11. Esto es peligroso porque, si se puede alcanzar la clase base virtual por más de un camino, se efectúal movimiento varias veces, lo que puede hacer que ambos objetos terminen en el estado posterior al movimiento (*moved-from*). Si el operador de asignación por movimiento está escrito de manera que evite mover desde un objeto que ya se encuentra en ese estado, puede desactivarse esta advertencia.
 
 <!-- @opindex Wnamespaces
 @opindex Wno-namespaces
@@ -1809,7 +1809,7 @@ Desactiva el diagnóstico para el caso en que el fragmento de módulo global de 
 
 ### -Wno-inaccessible-base (solo C++ y Objective-C++)
 
-Esta opción controla las advertencias cuando una clase base es inaccesible en una clase derivada de ella debido a una ambigüedad. La advertencia está habilitada de manera predeterminada. Tenga en cuenta que la advertencia sobre bases virtuales ambiguas se habilita mediante la opción `-Wextra`.
+Esta opción controla las advertencias cuando una clase base es inaccesible en una clase derivada de ella debido a una ambigüedad. La advertencia está habilitada de manera predeterminada. Debe tenerse en cuenta que la advertencia sobre bases virtuales ambiguas se habilita mediante la opción `-Wextra`.
 
 ~~~cpp
 struct A { int a; };

@@ -16,13 +16,13 @@ La manera habitual de ejecutar GCC consiste en ejecutar el programa llamado `gcc
 
 El programa `gcc` acepta opciones y nombres de archivo como operandos. Muchas opciones tienen nombres de varias letras; por tanto, no pueden agruparse varias opciones de una sola letra: `-dv` es muy distinto de `-d -v`.
 
-Puede mezclar opciones y otros argumentos. Por lo general, no importa el orden que utilice. El orden sí importa cuando utiliza varias opciones de la misma clase; por ejemplo, si especifica `-L` más de una vez, los directorios se buscan en el orden especificado. También es significativa la posición de la opción `-l`.
+Se puede mezclar opciones y otros argumentos. Por lo general, no importa el orden en que se indiquen. El orden sí importa cuando se utilizan varias opciones de la misma clase; por ejemplo, si se especifica `-L` más de una vez, los directorios se buscan en el orden especificado. También es significativa la posición de la opción `-l`.
 
 Muchas opciones tienen nombres largos que comienzan por `-f` o `-W`; por ejemplo, `-fmove-loop-invariants`, `-Wformat`, etc. La mayoría de ellas tiene una forma positiva y otra negativa; la forma negativa de `-ffoo` es `-fno-foo`. Este manual solo documenta una de estas dos formas, la que no sea la predeterminada.
 
 Algunas opciones admiten uno o más argumentos, normalmente separados del nombre de la opción por un espacio o por el signo igual (`=`). A menos que se documente lo contrario, un argumento puede ser numérico o una cadena. Normalmente, los argumentos numéricos deben ser enteros decimales o hexadecimales pequeños y sin signo. Los argumentos hexadecimales deben comenzar por el prefijo `0x`. Los argumentos de opciones que especifican algún tipo de umbral de tamaño pueden ser enteros decimales o hexadecimales arbitrariamente grandes, seguidos de un sufijo de tamaño en bytes que designe un múltiplo de bytes, como `kB` y `KiB` para kilobyte y kibibyte, respectivamente, `MB` y `MiB` para megabyte y mebibyte, `GB` y `GiB` para gigabyte y gibibyte, y así sucesivamente. Estos argumentos se designan mediante `byte-size` en el texto siguiente.
 
-Consulte al NIST, la IEC y otros estándares nacionales e internacionales pertinentes para obtener la lista completa y la explicación de los prefijos binarios y decimales de tamaños en bytes.
+Consúltese al NIST, la IEC y otros estándares nacionales e internacionales pertinentes para obtener la lista completa y la explicación de los prefijos binarios y decimales de tamaños en bytes.
 
 Véase «Option Index» en el [manual original](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/) para el índice de opciones de GCC.
 

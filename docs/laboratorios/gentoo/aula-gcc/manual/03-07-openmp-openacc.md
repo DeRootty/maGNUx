@@ -27,7 +27,7 @@ GCC admite las extensiones OpenMP de los lenguajes C, C++ y Fortran mediante la 
 
 Especifica para qué objetivos de descarga de cómputo (*offload targets*) de OpenMP y OpenACC debe generarse código. El comportamiento predeterminado, equivalente a `-foffload=default`, consiste en generar código para todos los objetivos de descarga de cómputo admitidos. La forma `-foffload=disable` genera código únicamente para la ejecución de respaldo en el anfitrión (*host fallback*), mientras que `-foffload=target-list` genera código únicamente para la lista especificada de objetivos de descarga de cómputo, separados por comas.
 
-Los objetivos de descarga de cómputo se especifican en el formato interno de tripletes de objetivo de GCC. Puede ejecutar el compilador con `-v` para mostrar la lista de objetivos de descarga de cómputo configurados bajo `OFFLOAD_TARGET_NAMES`.
+Los objetivos de descarga de cómputo se especifican en el formato interno de tripletes de objetivo de GCC. Se puede ejecutar el compilador con `-v` para mostrar la lista de objetivos de descarga de cómputo configurados bajo `OFFLOAD_TARGET_NAMES`.
 
 <!-- @opindex foffload-options
 @cindex Offloading options
@@ -38,7 +38,7 @@ Los objetivos de descarga de cómputo se especifican en el formato interno de tr
 ### -foffload-options=options
 ### -foffload-options=target-triplet-list=options
 
-Con `-foffload-options=options`, GCC pasa las opciones especificadas (*options*) a los compiladores de todos los objetivos de descarga de cómputo habilitados. Puede especificar opciones que solo se apliquen a uno o varios objetivos concretos utilizando la forma `-foffload-options=target-list=options`. *target-list* es una lista separada por comas, en el mismo formato que el de la opción `-foffload=`.
+Con `-foffload-options=options`, GCC pasa las opciones especificadas (*options*) a los compiladores de todos los objetivos de descarga de cómputo habilitados. Se pueden especificarse opciones que solo se apliquen a uno o varios objetivos concretos utilizando la forma `-foffload-options=target-list=options`. *target-list* es una lista separada por comas, en el mismo formato que el de la opción `-foffload=`.
 
 Ejemplos típicos de líneas de órdenes:
 

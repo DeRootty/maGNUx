@@ -32,9 +32,9 @@ GCC admite diversas opciones de línea de órdenes que controlan la adición de 
 
 ### -p / --profile / -fprofile / -pg
 
-Genera código adicional para escribir información de perfiles adecuada para el programa de análisis `prof` (para `-p`, `--profile` y `-fprofile`) o `gprof` (para `-pg`). Debe utilizar esta opción al compilar los archivos fuente sobre los que desea obtener datos y también al enlazar.
+Genera código adicional para escribir información de perfiles adecuada para el programa de análisis `prof` (para `-p`, `--profile` y `-fprofile`) o `gprof` (para `-pg`). Se debe utilizar esta opción al compilar los archivos fuente sobre los que se desea obtener datos y también al enlazar.
 
-Puede utilizar el atributo de función `no_instrument_function` para suprimir la generación de perfiles de funciones individuales al compilar con estas opciones. Véase «Atributos comunes».
+Se puede utilizar el atributo de función `no_instrument_function` para suprimir la generación de perfiles de funciones individuales al compilar con estas opciones. Véase «Atributos comunes».
 
 <!--
 @opindex fprofile-arcs
@@ -83,16 +83,16 @@ Véase «Generación de perfiles cruzada» (Cross-profiling).
 
 Esta opción se utiliza para compilar y enlazar código instrumentado para análisis de cobertura. Las opciones `-coverage` y `--coverage` son equivalentes; ambas son un sinónimo de `-fprofile-arcs` `-ftest-coverage` (al compilar) y `-lgcov` (al enlazar). Véase la documentación de esas opciones para más detalles.
 
-- Compile los archivos fuente con `-fprofile-arcs` más las opciones de optimización y generación de código. Para análisis de cobertura de pruebas, utilice además `-ftest-coverage`. No necesita generar perfiles de todos los archivos fuente de un programa.
-- Compile adicionalmente los archivos fuente con `-fprofile-abs-path` para crear nombres de ruta absolutos en los archivos `.gcno`. Esto permite a `gcov` encontrar las fuentes correctas en proyectos cuyas compilaciones se realizan con distintos directorios de trabajo.
-- Enlace sus archivos objeto con `-lgcov` o `-fprofile-arcs` (la segunda implica la primera).
-- Ejecute el programa con una carga de trabajo representativa para generar la información de perfiles de arcos. Esto puede repetirse cualquier número de veces. Puede ejecutar instancias concurrentes de su programa y, siempre que el sistema de archivos admita bloqueos, los archivos de datos se actualizarán correctamente. A menos que esté en vigor una opción de dialecto ISO C estricto, se detectan las llamadas a `fork` y se manejan correctamente sin contar dos veces. Además, un archivo objeto puede recompilarse múltiples veces y el archivo `.gcda` correspondiente se fusiona mientras el archivo fuente y las opciones del compilador no cambien.
-- Para optimizaciones dirigidas por perfiles, compile de nuevo los archivos fuente con las mismas opciones de optimización y generación de código más `-fbranch-probabilities` (véase la sección 3.12).
-- Para análisis de cobertura de pruebas, utilice `gcov` para producir información legible por personas a partir de los archivos `.gcno` y `.gcda`. Consulte la documentación de `gcov` para más información.
+- Compílense los archivos fuente con `-fprofile-arcs` más las opciones de optimización y generación de código. Para análisis de cobertura de pruebas, utilícese además `-ftest-coverage`. No es necesario generar perfiles de todos los archivos fuente de un programa.
+- Compílense adicionalmente los archivos fuente con `-fprofile-abs-path` para crear nombres de ruta absolutos en los archivos `.gcno`. Esto permite a `gcov` encontrar las fuentes correctas en proyectos cuyas compilaciones se realizan con distintos directorios de trabajo.
+- Enlácense los archivos objeto con `-lgcov` o `-fprofile-arcs` (la segunda implica la primera).
+- Ejecútese el programa con una carga de trabajo representativa para generar la información de perfiles de arcos. Esto puede repetirse cualquier número de veces. Se puede ejecutar instancias concurrentes del programa y, siempre que el sistema de archivos admita bloqueos, los archivos de datos se actualizarán correctamente. A menos que esté en vigor una opción de dialecto ISO C estricto, se detectan las llamadas a `fork` y se manejan correctamente sin contar dos veces. Además, un archivo objeto puede recompilarse múltiples veces y el archivo `.gcda` correspondiente se fusiona mientras el archivo fuente y las opciones del compilador no cambien.
+- Para optimizaciones dirigidas por perfiles, compílense de nuevo los archivos fuente con las mismas opciones de optimización y generación de código más `-fbranch-probabilities` (véase la sección 3.12).
+- Para análisis de cobertura de pruebas, utilícese `gcov` para producir información legible por personas a partir de los archivos `.gcno` y `.gcda`. Consúltese la documentación de `gcov` para más información.
 
-Con `-fprofile-arcs`, para cada función de su programa GCC crea un grafo de flujo del programa y encuentra un árbol de expansión del grafo. Solo es necesario instrumentar los arcos que no están en el árbol de expansión: el compilador añade código para contar el número de veces que se ejecutan estos arcos. Cuando un arco es la única salida o la única entrada de un bloque, el código de instrumentación puede añadirse al bloque; en caso contrario, debe crearse un nuevo bloque básico para contenerlo.
+Con `-fprofile-arcs`, para cada función del programa GCC crea un grafo de flujo del programa y encuentra un árbol de expansión del grafo. Solo es necesario instrumentar los arcos que no están en el árbol de expansión: el compilador añade código para contar el número de veces que se ejecutan estos arcos. Cuando un arco es la única salida o la única entrada de un bloque, el código de instrumentación puede añadirse al bloque; en caso contrario, debe crearse un nuevo bloque básico para contenerlo.
 
-Con `-fcondition-coverage`, para cada condición de su programa GCC crea un conjunto de bits y registra los valores booleanos ejercitados que tienen un efecto independiente sobre el resultado de esa expresión.
+Con `-fcondition-coverage`, para cada condición del programa GCC crea un conjunto de bits y registra los valores booleanos ejercitados que tienen un efecto independiente sobre el resultado de esa expresión.
 
 Con `-fpath-coverage`, GCC encuentra y enumera y registra las rutas primas tomadas de cada función, a menos que el número de rutas vaya a superar el límite controlado por `-fpath-coverage-limit`. Si se supera el límite, la función no se instrumenta, como si no se hubiera utilizado `-fpath-coverage`. Una ruta prima es la secuencia más larga de bloques únicos, excepto posiblemente el primero y el último, que no es una subruta de ninguna otra ruta.
 
@@ -103,7 +103,7 @@ Con `-fpath-coverage`, GCC encuentra y enumera y registra las rutas primas tomad
 
 ### -ftest-coverage
 
-Produce un archivo de notas que la utilidad de cobertura de código `gcov` (véase «gcov: un programa de cobertura de pruebas») puede utilizar para mostrar la cobertura del programa. El archivo de notas de cada archivo fuente se llama `auxname.gcno`. Consulte la opción `-fprofile-arcs` anterior para una descripción de *auxname* y las instrucciones sobre cómo generar datos de cobertura de pruebas. Los datos de cobertura se corresponden más estrechamente con los archivos fuente si no se optimiza.
+Produce un archivo de notas que la utilidad de cobertura de código `gcov` (véase «gcov: un programa de cobertura de pruebas») puede utilizar para mostrar la cobertura del programa. El archivo de notas de cada archivo fuente se llama `auxname.gcno`. Consúltese la opción `-fprofile-arcs` anterior para una descripción de *auxname* y las instrucciones sobre cómo generar datos de cobertura de pruebas. Los datos de cobertura se corresponden más estrechamente con los archivos fuente si no se optimiza.
 
 <!--
 @opindex fprofile-abs-path
@@ -144,13 +144,13 @@ Valor de la variable de entorno *VAR*.
 
 ### -fprofile-generate / -fprofile-generate=path
 
-Habilita las opciones utilizadas habitualmente para instrumentar una aplicación con el fin de producir un perfil útil para la recompilación posterior con optimización basada en realimentación de perfiles. Debe utilizar `-fprofile-generate` tanto al compilar como al enlazar su programa.
+Habilita las opciones utilizadas habitualmente para instrumentar una aplicación con el fin de producir un perfil útil para la recompilación posterior con optimización basada en realimentación de perfiles. Se debe utilizar `-fprofile-generate` tanto al compilar como al enlazar el programa.
 
 Se habilitan las siguientes opciones: `-fprofile-arcs`, `-fprofile-values`, `-finline-functions` y `-fipa-bit-cp`.
 
 Si se especifica *path*, GCC busca en *path* los archivos de datos de realimentación de perfiles. Véase `-fprofile-dir`.
 
-Para optimizar el programa basándose en la información de perfiles recopilada, utilice `-fprofile-use`. Véase la sección 3.12 para más información.
+Para optimizar el programa basándose en la información de perfiles recopilada, utilícese `-fprofile-use`. Véase la sección 3.12 para más información.
 
 <!--
 @opindex fprofile-info-section
@@ -300,7 +300,7 @@ Controla el nivel de reproducibilidad del perfil recopilado mediante `-fprofile-
 
 Con `-fprofile-reproducible=serial`, el perfil recopilado mediante `-fprofile-generate` es reproducible siempre que el programa entrenado se comporte del mismo modo en cada invocación de la ejecución de entrenamiento, no sea multihilo y la transmisión de datos de perfiles se realice siempre en el mismo orden. Téngase en cuenta que la transmisión de perfiles ocurre al final de la ejecución del programa, pero también antes de invocar la función `fork`.
 
-Obsérvese que es bastante habitual que los recuentos de ejecución de algunas partes de programas dependan, por ejemplo, de la longitud de los nombres de archivos temporales o de la aleatorización del espacio de memoria (que puede afectar a la tasa de colisiones de tablas hash). Tales partes no reproducibles de programas pueden anotarse con el atributo de función `no_instrument_function`. Puede utilizarse `gcov-dump` con `-l` para volcar los datos recopilados y verificar que sean efectivamente reproducibles.
+Cabe señalar que es bastante habitual que los recuentos de ejecución de algunas partes de programas dependan, por ejemplo, de la longitud de los nombres de archivos temporales o de la aleatorización del espacio de memoria (que puede afectar a la tasa de colisiones de tablas hash). Tales partes no reproducibles de programas pueden anotarse con el atributo de función `no_instrument_function`. Puede utilizarse `gcov-dump` con `-l` para volcar los datos recopilados y verificar que sean efectivamente reproducibles.
 
 Con `-fprofile-reproducible=parallel-runs`, el perfil recopilado sigue siendo reproducible independientemente del orden de transmisión de los datos a los archivos gcda. Este ajuste permite ejecutar múltiples instancias del programa instrumentado en paralelo (como con `make -j`). Esto reduce la calidad de los datos recopilados, en particular de la generación de perfiles de llamadas indirectas.
 
@@ -314,7 +314,7 @@ Habilita AddressSanitizer, un detector rápido de errores de memoria. Las instru
 
 La opción no puede combinarse con `-fsanitize=thread` ni `-fsanitize=hwaddress`. Téngase en cuenta que los únicos objetivos en los que actualmente se admite `-fsanitize=hwaddress` son x86-64 (solo con las opciones `-mlam=u48` o `-mlam=u57`) y AArch64, en ambos casos únicamente en ABI con punteros de 64 bits. De manera similar, `-fsanitize=memtag-stack` actualmente solo se admite en ABI AArch64 con punteros de 64 bits.
 
-Al compilar con `-fsanitize=address`, también debería utilizar `-g` para producir una salida más significativa. Para obtener trazas de pila más precisas es posible utilizar opciones como `-O0`, `-O1` o `-Og` (que, por ejemplo, impiden la mayor parte de la expansión en línea de funciones), `-fno-optimize-sibling-calls` (que impide optimizar llamadas a funciones hermanas y recursivas de cola; esta opción es implícita para `-O0`, `-O1` o `-Og`), o `-fno-ipa-icf` (que deshabilita el plegado de código idéntico para funciones). Utilizar `-fno-omit-frame-pointer` también mejora las trazas de pila. Dado que múltiples ejecuciones del programa pueden producir trazas de retorno con direcciones diferentes debido a ASLR (aleatorización de la disposición del espacio de direcciones), puede ser deseable desactivar ASLR. En Linux, esto puede lograrse con:
+Al compilar con `-fsanitize=address`, también se debería utilizar `-g` para producir una salida más significativa. Para obtener trazas de pila más precisas es posible utilizar opciones como `-O0`, `-O1` o `-Og` (que, por ejemplo, impiden la mayor parte de la expansión en línea de funciones), `-fno-optimize-sibling-calls` (que impide optimizar llamadas a funciones hermanas y recursivas de cola; esta opción es implícita para `-O0`, `-O1` o `-Og`), o `-fno-ipa-icf` (que deshabilita el plegado de código idéntico para funciones). Utilizar `-fno-omit-frame-pointer` también mejora las trazas de pila. Dado que múltiples ejecuciones del programa pueden producir trazas de retorno con direcciones diferentes debido a ASLR (aleatorización de la disposición del espacio de direcciones), puede ser deseable desactivar ASLR. En Linux, esto puede lograrse con:
 
 ~~~bash
 setarch `uname -m` -R ./prog
@@ -362,7 +362,7 @@ Utiliza instrucciones de Memory Tagging Extension en lugar de instrumentación p
 
 ### -fsanitize=pointer-compare
 
-Instrumenta operaciones de comparación (<, <=, >, >=) con operandos de tipo puntero. La opción debe combinarse con `-fsanitize=kernel-address` o `-fsanitize=address`. No puede combinarse con `-fsanitize=thread`. Nota: de manera predeterminada, la comprobación está deshabilitada en tiempo de ejecución. Para habilitarla, añada `detect_invalid_pointer_pairs=2` a la variable de entorno `ASAN_OPTIONS`. Utilizar `detect_invalid_pointer_pairs=1` detecta operaciones inválidas únicamente cuando ambos punteros son distintos de NULL.
+Instrumenta operaciones de comparación (<, <=, >, >=) con operandos de tipo puntero. La opción debe combinarse con `-fsanitize=kernel-address` o `-fsanitize=address`. No puede combinarse con `-fsanitize=thread`. Nota: de manera predeterminada, la comprobación está deshabilitada en tiempo de ejecución. Para habilitarla, añádase `detect_invalid_pointer_pairs=2` a la variable de entorno `ASAN_OPTIONS`. Utilizar `detect_invalid_pointer_pairs=1` detecta operaciones inválidas únicamente cuando ambos punteros son distintos de NULL.
 
 <!--
 @opindex fsanitize=pointer-subtract
@@ -370,7 +370,7 @@ Instrumenta operaciones de comparación (<, <=, >, >=) con operandos de tipo pun
 
 ### -fsanitize=pointer-subtract
 
-Instrumenta la resta con operandos de tipo puntero. La opción debe combinarse con `-fsanitize=kernel-address` o `-fsanitize=address`. No puede combinarse con `-fsanitize=thread`. Nota: de manera predeterminada, la comprobación está deshabilitada en tiempo de ejecución. Para habilitarla, añada `detect_invalid_pointer_pairs=2` a la variable de entorno `ASAN_OPTIONS`. Utilizar `detect_invalid_pointer_pairs=1` detecta operaciones inválidas únicamente cuando ambos punteros son distintos de NULL.
+Instrumenta la resta con operandos de tipo puntero. La opción debe combinarse con `-fsanitize=kernel-address` o `-fsanitize=address`. No puede combinarse con `-fsanitize=thread`. Nota: de manera predeterminada, la comprobación está deshabilitada en tiempo de ejecución. Para habilitarla, añádase `detect_invalid_pointer_pairs=2` a la variable de entorno `ASAN_OPTIONS`. Utilizar `detect_invalid_pointer_pairs=1` detecta operaciones inválidas únicamente cuando ambos punteros son distintos de NULL.
 
 <!--
 @opindex fsanitize=shadow-call-stack
@@ -384,7 +384,7 @@ Actualmente solo admite la plataforma aarch64. Está diseñado específicamente 
 
 En aarch64, la instrumentación utiliza el registro de plataforma `x18`. Esto significa, por lo general, que cualquier código que pueda ejecutarse en el mismo hilo que código compilado con ShadowCallStack debe compilarse con `-ffixed-x18`; de lo contrario, las funciones compiladas sin `-ffixed-x18` podrían sobrescribir `x18` y corromper así el puntero de la pila sombra.
 
-Además, como no hay soporte de ejecución en espacio de usuario, el código compilado con ShadowCallStack no puede utilizar manejo de excepciones. Utilice `-fno-exceptions` para desactivar las excepciones.
+Además, como no hay soporte de ejecución en espacio de usuario, el código compilado con ShadowCallStack no puede utilizar manejo de excepciones. Utilícese `-fno-exceptions` para desactivar las excepciones.
 
 Véase [ShadowCallStack](https://clang.llvm.org/docs/ShadowCallStack.html) para más detalles.
 
@@ -396,7 +396,7 @@ Véase [ShadowCallStack](https://clang.llvm.org/docs/ShadowCallStack.html) para 
 
 Habilita ThreadSanitizer, un detector rápido de carreras de datos. Las instrucciones de acceso a memoria se instrumentan para detectar errores de carreras de datos. Véase [ThreadSanitizer](https://github.com/google/sanitizers/wiki#threadsanitizer) para más detalles. El comportamiento en tiempo de ejecución puede modificarse mediante la variable de entorno `TSAN_OPTIONS`; véase [la lista de opciones admitidas](https://github.com/google/sanitizers/wiki/ThreadSanitizerFlags). La opción no puede combinarse con `-fsanitize=address` ni `-fsanitize=leak`.
 
-Al compilar con `-fsanitize=thread`, también debería utilizar `-g` para producir una salida más significativa.
+Al compilar con `-fsanitize=thread`, también se debería utilizar `-g` para producir una salida más significativa.
 
 Téngase en cuenta que las funciones incorporadas atómicas sanitizadas no pueden lanzar excepciones al operar sobre direcciones de memoria inválidas con excepciones no originadas por llamadas (`-fnon-call-exceptions`).
 
@@ -487,7 +487,7 @@ Esta opción habilita la comprobación de sentencias de retorno. Los programas c
 
 ### -fsanitize=signed-integer-overflow
 
-Esta opción habilita la comprobación de desbordamiento de enteros con signo. Comprobamos que el resultado de `+`, `*` y tanto el `-` unario como el binario no desborde en la aritmética con signo. También detecta la división con signo `INT_MIN / -1`. Obsérvese que deben tenerse en cuenta las reglas de promoción de enteros. Es decir, lo siguiente no constituye un desbordamiento:
+Esta opción habilita la comprobación de desbordamiento de enteros con signo. Comprobamos que el resultado de `+`, `*` y tanto el `-` unario como el binario no desborde en la aritmética con signo. También detecta la división con signo `INT_MIN / -1`. Cabe señalar que deben tenerse en cuenta las reglas de promoción de enteros. Es decir, lo siguiente no constituye un desbordamiento:
 
 ~~~c
 signed char a = SCHAR_MAX;
@@ -716,11 +716,11 @@ El valor `check` se utiliza para el enlace final con optimización en tiempo de 
 
 El valor `none` desactiva la instrumentación.
 
-`-fcf-protection` es un alias de `-fcf-protection=full`. Para anular una opción `-fcf-protection` anterior en la línea de órdenes, añada `-fcf-protection=none` y después `-fcf-protection=kind`.
+`-fcf-protection` es un alias de `-fcf-protection=full`. Para anular una opción `-fcf-protection` anterior en la línea de órdenes, añádanse `-fcf-protection=none` y después `-fcf-protection=kind`.
 
 La macro `__CET__` se define cuando se utiliza `-fcf-protection`. El primer bit de `__CET__` se establece en 1 para el valor `branch` y el segundo bit se establece en 1 para `return`.
 
-También puede utilizar el atributo `nocf_check` para identificar qué funciones y llamadas deben quedar excluidas de la instrumentación (véase «Atributos comunes»).
+También se puede utilizar el atributo `nocf_check` para identificar qué funciones y llamadas deben quedar excluidas de la instrumentación (véase «Atributos comunes»).
 
 Actualmente el objetivo x86 GNU/Linux proporciona una implementación basada en Intel Control-flow Enforcement Technology (CET), que funciona con procesadores i686 o posteriores.
 
@@ -771,7 +771,7 @@ Deshabilita `-fharden-control-flow-redundancy` en las funciones hoja.
 
 ### -fhardcfr-check-exceptions
 
-Cuando `-fharden-control-flow-redundancy` está activa, comprueba la ruta de ejecución registrada frente al grafo de flujo de control en los puntos de escape de excepciones, como si el cuerpo de la función estuviera envuelto en un manejador de limpieza que realizara la comprobación y relanzara la excepción. Esta opción está habilitada de manera predeterminada; utilice `-fno-hardcfr-check-exceptions` para deshabilitarla.
+Cuando `-fharden-control-flow-redundancy` está activa, comprueba la ruta de ejecución registrada frente al grafo de flujo de control en los puntos de escape de excepciones, como si el cuerpo de la función estuviera envuelto en un manejador de limpieza que realizara la comprobación y relanzara la excepción. Esta opción está habilitada de manera predeterminada; utilícese `-fno-hardcfr-check-exceptions` para deshabilitarla.
 
 <!--
 @opindex fhardcfr-check-returning-calls
@@ -865,19 +865,19 @@ Como `-fstack-protector`, pero solo protege las funciones que tienen el atributo
 
 ### -fstack-check
 
-Genera código para verificar que no se sobrepasan los límites de la pila. Debería especificar este indicador si trabaja en un entorno con múltiples hilos, pero rara vez necesitará especificarlo en un entorno monohilo, puesto que en casi todos los sistemas el desbordamiento de pila se detecta automáticamente cuando solo hay una pila.
+Genera código para verificar que no se sobrepasan los límites de la pila. Se debería especificarse este indicador si se trabaja en un entorno con múltiples hilos, pero rara vez necesitará especificarlo en un entorno monohilo, puesto que en casi todos los sistemas el desbordamiento de pila se detecta automáticamente cuando solo hay una pila.
 
-Obsérvese que este indicador no hace que se realice realmente la comprobación; debe realizarla el sistema operativo o el entorno de ejecución del lenguaje. El indicador hace que se genere código para garantizar que estos observen la extensión de la pila.
+Cabe señalar que este indicador no hace que se realice realmente la comprobación; debe realizarla el sistema operativo o el entorno de ejecución del lenguaje. El indicador hace que se genere código para garantizar que estos observen la extensión de la pila.
 
-También puede especificar un parámetro de cadena: `no` significa que no hay comprobación, `generic` significa que se fuerza la utilización de la comprobación de estilo antiguo y `specific` significa que se utiliza el mejor método de comprobación y equivale a `-fstack-check` sin parámetro.
+También se puede especificar un parámetro de cadena: `no` significa que no hay comprobación, `generic` significa que se fuerza la utilización de la comprobación de estilo antiguo y `specific` significa que se utiliza el mejor método de comprobación y equivale a `-fstack-check` sin parámetro.
 
 La comprobación de estilo antiguo es un mecanismo genérico que no requiere soporte específico del objetivo en el compilador, pero presenta los siguientes inconvenientes:
 
-1. Estrategia de asignación modificada para objetos grandes: siempre se asignan dinámicamente si su tamaño supera un umbral fijo. Obsérvese que esto puede cambiar la semántica de cierto código.
+1. Estrategia de asignación modificada para objetos grandes: siempre se asignan dinámicamente si su tamaño supera un umbral fijo. Cabe señalar que esto puede cambiar la semántica de cierto código.
 2. Límite fijo para el tamaño del marco estático de las funciones: cuando una función concreta lo supera, la comprobación de pila no es fiable y el compilador emite una advertencia.
 3. Ineficiencia: tanto la estrategia de asignación modificada como la implementación genérica perjudican el rendimiento del código.
 
-Obsérvese que la comprobación de pila de estilo antiguo es también el método de reserva para `specific` si no se ha añadido soporte del objetivo al compilador.
+Cabe señalar que la comprobación de pila de estilo antiguo es también el método de reserva para `specific` si no se ha añadido soporte del objetivo al compilador.
 
 `-fstack-check=` está diseñada para las necesidades de Ada de detectar recursión infinita y desbordamientos de pila. `specific` es una excelente elección al compilar código Ada. En general no es suficiente para proteger frente a ataques de colisión de pila (stack clash). Para protegerse frente a estos se necesita `-fstack-clash-protection`.
 
@@ -902,9 +902,9 @@ La mayoría de los objetivos no admiten completamente la protección frente a st
 
 Genera código para garantizar que la pila no crezca más allá de un valor determinado, ya sea el valor de un registro o la dirección de un símbolo. Si se requiere una pila mayor, se genera una señal en tiempo de ejecución. Para la mayoría de los objetivos, la señal se genera antes de que la pila sobrepase el límite, por lo que es posible capturar la señal sin tomar precauciones especiales.
 
-Por ejemplo, si la pila comienza en la dirección absoluta `0x80000000` y crece hacia abajo, puede utilizar los indicadores `-fstack-limit-symbol=__stack_limit` y `-Wl,--defsym,__stack_limit=0x7ffe0000` para imponer un límite de pila de 128 KB. Obsérvese que esto quizá solo funcione con el enlazador GNU.
+Por ejemplo, si la pila comienza en la dirección absoluta `0x80000000` y crece hacia abajo, puede utilizar los indicadores `-fstack-limit-symbol=__stack_limit` y `-Wl,--defsym,__stack_limit=0x7ffe0000` para imponer un límite de pila de 128 KB. Cabe señalar que esto quizá solo funcione con el enlazador GNU.
 
-Puede anular localmente la comprobación de límites de pila utilizando el atributo de función `no_stack_limit` (véase «Atributos comunes»).
+Se puede anular localmente la comprobación de límites de pila utilizando el atributo de función `no_stack_limit` (véase «Atributos comunes»).
 
 <!--
 @opindex fsplit-stack
@@ -986,7 +986,7 @@ Si esta opción aparece múltiples veces en la línea de órdenes con valores di
 
 Cuando se utiliza junto con `-fvtable-verify=std` o `-fvtable-verify=preinit`, hace que se llamen las versiones de depuración de las funciones de ejecución de la característica de verificación de vtable. Este indicador también hace que el compilador registre información sobre los punteros vtable que encuentra para cada clase. Esta información se escribe en un archivo llamado `vtv_set_ptr_data.log` en el directorio indicado por la variable de entorno `VTV_LOGS_DIR`, si está definida, o en el directorio de trabajo actual en caso contrario.
 
-Nota: esta característica *añade* datos al archivo de registro. Si desea un archivo de registro nuevo, asegúrese de eliminar cualquier archivo existente.
+Nota: esta característica *añade* datos al archivo de registro. Si se desea un archivo de registro nuevo, hay que asegurarse de eliminar cualquier archivo existente.
 
 <!--
 @opindex fvtv-counts
@@ -997,7 +997,7 @@ Nota: esta característica *añade* datos al archivo de registro. Si desea un ar
 
 Este es un indicador de depuración. Cuando se utiliza junto con `-fvtable-verify=std` o `-fvtable-verify=preinit`, hace que el compilador lleve la cuenta del número total de llamadas virtuales que encuentra y del número de verificaciones que inserta. También cuenta el número de llamadas a determinadas funciones de biblioteca de ejecución que inserta y registra esta información para cada unidad de compilación. El compilador escribe esta información en un archivo llamado `vtv_count_data.log` en el directorio indicado por la variable de entorno `VTV_LOGS_DIR`, si está definida, o en el directorio de trabajo actual en caso contrario. También cuenta el tamaño de los conjuntos de punteros vtable de cada clase y escribe esta información en `vtv_class_set_sizes.log` en el mismo directorio.
 
-Nota: esta característica *añade* datos a los archivos de registro. Para obtener archivos de registro nuevos, asegúrese de eliminar los existentes.
+Nota: esta característica *añade* datos a los archivos de registro. Para obtener archivos de registro nuevos, hay que asegurarse de eliminar los existentes.
 
 <!--
 @opindex finstrument-functions
@@ -1017,7 +1017,7 @@ void __cyg_profile_func_exit  (void *this_fn,
 
 El primer argumento es la dirección del comienzo de la función actual, que puede consultarse de manera exacta en la tabla de símbolos.
 
-Esta instrumentación también se realiza para funciones expandidas en línea dentro de otras funciones. Las llamadas de generación de perfiles indican dónde, conceptualmente, se entra y se sale de la función expandida en línea. Esto significa que deben estar disponibles versiones direccionables de tales funciones. Si todos los usos de una función se expanden en línea, esto puede suponer un aumento adicional del tamaño del código. Si utiliza `extern inline` en su código C, debe proporcionar una versión direccionable de tales funciones. (Normalmente esto ocurre de todos modos, pero si tiene suerte y el optimizador siempre expande las funciones en línea, quizá haya podido prescindir de proporcionar copias estáticas).
+Esta instrumentación también se realiza para funciones expandidas en línea dentro de otras funciones. Las llamadas de generación de perfiles indican dónde, conceptualmente, se entra y se sale de la función expandida en línea. Esto significa que deben estar disponibles versiones direccionables de tales funciones. Si todos los usos de una función se expanden en línea, esto puede suponer un aumento adicional del tamaño del código. Si se utiliza `extern inline` en el código C, se debe proporcionar una versión direccionable de tales funciones. (Normalmente esto ocurre de todos modos, pero si tiene suerte y el optimizador siempre expande las funciones en línea, quizá haya podido prescindir de proporcionar copias estáticas).
 
 Puede asignarse a una función el atributo `no_instrument_function`, en cuyo caso no se realiza esta instrumentación. Esto puede utilizarse, por ejemplo, para las funciones de perfiles enumeradas anteriormente, rutinas de interrupción de alta prioridad y cualquier función desde la que no sea seguro llamar a las funciones de perfiles (quizá manejadores de señales, si las rutinas de perfiles generan salida o asignan memoria). Véase «Atributos comunes».
 
@@ -1048,7 +1048,7 @@ Por ejemplo:
 
 excluye cualquier función inline definida en archivos cuyos nombres de ruta contengan `/bits/stl` o `include/sys`.
 
-Si, por alguna razón, desea incluir el carácter `,` en uno de los valores *sym*, escriba `\,`. Por ejemplo, `-finstrument-functions-exclude-file-list='\,\,tmp'` (obsérvese la comilla simple que rodea la opción).
+Si, por alguna razón, desea incluir el carácter `,` en uno de los valores *sym*, escríbase `\,`. Por ejemplo, `-finstrument-functions-exclude-file-list='\,\,tmp'` (obsérvese la comilla simple que rodea la opción).
 
 <!--
 @opindex finstrument-functions-exclude-function-list
@@ -1068,7 +1068,7 @@ Genera *N* instrucciones NOP justo al comienzo de cada función, con el punto de
 
 Para la identificación en tiempo de ejecución, las direcciones iniciales de estas áreas, que corresponden a sus respectivos puntos de entrada de función menos *M*, se recopilan adicionalmente en la sección `__patchable_function_entries` del binario resultante.
 
-Obsérvese que el valor de `__attribute__ ((patchable_function_entry (N,M)))` tiene prioridad sobre la opción de línea de órdenes `-fpatchable-function-entry=N,M`. Esto puede utilizarse para aumentar el tamaño del área o eliminarla por completo en una función individual. Si `N=0`, no se registra ninguna ubicación de relleno.
+Cabe señalar que el valor de `__attribute__ ((patchable_function_entry (N,M)))` tiene prioridad sobre la opción de línea de órdenes `-fpatchable-function-entry=N,M`. Esto puede utilizarse para aumentar el tamaño del área o eliminarla por completo en una función individual. Si `N=0`, no se registra ninguna ubicación de relleno.
 
 Las instrucciones NOP se insertan en la dirección de entrada de la función, y quizá antes, dependiendo de *M*, incluso antes del prólogo. En PowerPC con la ABI ELFv2, para una función con dos puntos de entrada, el punto de entrada local es esta dirección de entrada de la función de manera predeterminada. Véase la opción `-msplit-patch-nops` para cambiar esto.
 

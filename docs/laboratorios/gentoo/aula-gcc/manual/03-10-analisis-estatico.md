@@ -106,7 +106,7 @@ De manera predeterminada, el análisis se detiene silenciosamente si el código 
 
 ### -Wno-analyzer-allocation-size
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; para deshabilitarla, utilice `-Wno-analyzer-allocation-size`.
+Esta advertencia requiere `-fanalyzer`, que la habilita; para deshabilitarla, utilícese `-Wno-analyzer-allocation-size`.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se asigna a un puntero a un búfer la dirección de un búfer cuyo tamaño no es múltiplo de `sizeof (*pointer)`.
 
@@ -118,7 +118,7 @@ Véase [CWE-131: Cálculo incorrecto del tamaño del búfer](https://cwe.mitre.o
 
 ### -Wno-analyzer-deref-before-check
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-deref-before-check` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-deref-before-check` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se comprueba si un puntero es `NULL` *después* de haberlo desreferenciado, lo que sugiere que el puntero podría haber sido NULL. Tales casos sugieren que la comprobación de NULL es redundante o que debe trasladarse a un punto anterior a la desreferenciación del puntero.
 
@@ -132,7 +132,7 @@ Es poco probable que se emita este diagnóstico cuando está habilitado cualquie
 
 ### -Wno-analyzer-double-fclose
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-double-fclose` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-double-fclose` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se puede llamar a `fclose` más de una vez sobre un mismo `FILE *`.
 
@@ -144,7 +144,7 @@ Véase [CWE-1341: Liberaciones múltiples del mismo recurso o identificador](htt
 
 ### -Wno-analyzer-double-free
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-double-free` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-double-free` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se puede llamar más de una vez a una función de liberación sobre un mismo puntero, ya sea `free` o una función de liberación referenciada por el atributo `malloc`.
 
@@ -156,7 +156,7 @@ Véase [CWE-415: Doble liberación](https://cwe.mitre.org/data/definitions/415.h
 
 ### -Wno-analyzer-exposure-through-output-file
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-exposure-through-output-file` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-exposure-through-output-file` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se escribe un valor sensible desde el punto de vista de la seguridad en un archivo de salida (por ejemplo, al escribir una contraseña en un archivo de registro).
 
@@ -168,7 +168,7 @@ Véase [CWE-532: Exposición de información a través de archivos de registro](
 
 ### -Wanalyzer-exposure-through-uninit-copy
 
-Esta advertencia requiere tanto `-fanalyzer` como el uso de un complemento para especificar una función que realiza copias a través de una «frontera de confianza». Utilice `-Wno-analyzer-exposure-through-uninit-copy` para deshabilitarla.
+Esta advertencia requiere tanto `-fanalyzer` como el uso de un complemento para especificar una función que realiza copias a través de una «frontera de confianza». Utilícese `-Wno-analyzer-exposure-through-uninit-copy` para deshabilitarla.
 
 Este diagnóstico advierte sobre «fugas de información»: rutas a través del código en las que se copian valores no inicializados a través de una frontera de seguridad (como el código de un kernel de sistema operativo que copia al espacio de usuario una estructura de la pila parcialmente inicializada).
 
@@ -180,7 +180,7 @@ Véase [CWE-200: Exposición de información sensible a un actor no autorizado](
 
 ### -Wno-analyzer-fd-access-mode-mismatch
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-fd-access-mode-mismatch` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-fd-access-mode-mismatch` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se intenta un `read` sobre un descriptor de archivo de solo escritura, o viceversa.
 
@@ -192,7 +192,7 @@ Este diagnóstico también advierte sobre rutas de código en las que se llama a
 
 ### -Wno-analyzer-fd-double-close
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-fd-double-close` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-fd-double-close` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que un descriptor de archivo puede cerrarse más de una vez.
 
@@ -204,7 +204,7 @@ Véase [CWE-1341: Liberaciones múltiples del mismo recurso o identificador](htt
 
 ### -Wno-analyzer-fd-leak
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-fd-leak` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-fd-leak` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se produce una fuga de un descriptor de archivo abierto.
 
@@ -216,7 +216,7 @@ Véase [CWE-775: Falta de liberación del descriptor de archivo o identificador 
 
 ### -Wno-analyzer-fd-phase-mismatch
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-fd-phase-mismatch` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-fd-phase-mismatch` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se intenta una operación en una fase incorrecta del ciclo de vida de un descriptor de archivo. Por ejemplo, advertirá sobre los intentos de llamar a `accept` en un socket de flujo sobre el que todavía no se ha llamado satisfactoriamente a `listen`.
 
@@ -228,7 +228,7 @@ Véase [CWE-666: Operación sobre un recurso en una fase incorrecta de su ciclo 
 
 ### -Wno-analyzer-fd-type-mismatch
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-fd-type-mismatch` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-fd-type-mismatch` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se intenta una operación sobre un tipo incorrecto de descriptor de archivo. Por ejemplo, advierte al intentar utilizar operaciones de socket sobre un descriptor de archivo obtenido mediante `open`, o al intentar una operación de socket de flujo sobre un socket de datagramas.
 
@@ -238,7 +238,7 @@ Este diagnóstico advierte sobre rutas a través del código en las que se inten
 
 ### -Wno-analyzer-fd-use-after-close
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-fd-use-after-close` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-fd-use-after-close` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se llama a una operación de lectura o escritura sobre un descriptor de archivo cerrado.
 
@@ -250,7 +250,7 @@ También advierte sobre rutas en las que se llama a una función con el atributo
 
 ### -Wno-analyzer-fd-use-without-check
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-fd-use-without-check` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-fd-use-without-check` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se utiliza un descriptor de archivo sin comprobar su validez.
 
@@ -262,7 +262,7 @@ También advierte sobre rutas en las que se llama a una función con el atributo
 
 ### -Wno-analyzer-file-leak
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-file-leak` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-file-leak` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se produce una fuga de un objeto de flujo `FILE *` de `<stdio.h>`.
 
@@ -274,7 +274,7 @@ Véase [CWE-775: Falta de liberación del descriptor de archivo o identificador 
 
 ### -Wno-analyzer-free-of-non-heap
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-free-of-non-heap` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-free-of-non-heap` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se llama a `free` sobre un puntero a memoria que no pertenece al montículo (por ejemplo, un búfer en la pila o una variable global).
 
@@ -286,7 +286,7 @@ Véase [CWE-590: Liberación de memoria que no está en el montículo](https://c
 
 ### -Wno-analyzer-imprecise-fp-arithmetic
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-imprecise-fp-arithmetic` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-imprecise-fp-arithmetic` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se utiliza aritmética de coma flotante en lugares donde se necesita un cálculo preciso. Por el momento, solo advierte del uso de operandos de coma flotante dentro del cálculo del tamaño de una asignación.
 
@@ -296,7 +296,7 @@ Este diagnóstico advierte sobre rutas a través del código en las que se utili
 
 ### -Wno-analyzer-infinite-loop
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-infinite-loop` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-infinite-loop` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código que parecen conducir a un bucle infinito.
 
@@ -336,7 +336,7 @@ Véase [CWE-835: Bucle con condición de salida inalcanzable («bucle infinito»
 
 ### -Wno-analyzer-infinite-recursion
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-infinite-recursion` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-infinite-recursion` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código que parecen conducir a una recursión infinita.
 
@@ -354,7 +354,7 @@ Véase [CWE-674: Recursión no controlada](https://cwe.mitre.org/data/definition
 
 ### -Wno-analyzer-jump-through-null
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-jump-through-null` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-jump-through-null` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se llama a través de un puntero a función `NULL`.
 
@@ -364,7 +364,7 @@ Este diagnóstico advierte sobre rutas a través del código en las que se llama
 
 ### -Wno-analyzer-malloc-leak
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-malloc-leak` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-malloc-leak` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se produce una fuga de un puntero asignado mediante un asignador: ya sea `malloc` o una función marcada con el atributo `malloc`.
 
@@ -376,7 +376,7 @@ Véase [CWE-401: Falta de liberación de memoria tras su vida útil efectiva](ht
 
 ### -Wno-analyzer-mismatching-deallocation
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-mismatching-deallocation` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-mismatching-deallocation` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se llama a una función de liberación incorrecta sobre un valor de puntero, según la función que se utilizó para asignarlo. El diagnóstico advierte de discordancias entre `free`, `delete` escalar y `delete[]` vectorial, y entre los pares de asignador/liberador marcados mediante el atributo `malloc`.
 
@@ -388,7 +388,7 @@ Véase [CWE-762: Rutinas de gestión de memoria no concordantes](https://cwe.mit
 
 ### -Wno-analyzer-out-of-bounds
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-out-of-bounds` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-out-of-bounds` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que definitivamente se lee o escribe fuera de los límites de un búfer. Se aplica a casos en los que el analizador puede determinar un desplazamiento constante y, para accesos más allá del final del búfer, también una capacidad constante. Además, realiza comprobaciones limitadas de accesos más allá del final cuando tanto el desplazamiento como la capacidad son simbólicos.
 
@@ -402,7 +402,7 @@ En los casos en que el analizador sea capaz, emitirá un diagrama de arte textua
 
 ### -Wno-analyzer-overlapping-buffers
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-overlapping-buffers` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-overlapping-buffers` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se pasan búferes solapados a una API cuyo comportamiento con tales búferes no está definido.
 
@@ -420,7 +420,7 @@ en los casos en los que se sabe que los búferes se solapan.
 
 ### -Wno-analyzer-possible-null-argument
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-possible-null-argument` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-possible-null-argument` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se pasa un valor posiblemente NULL a un argumento de función marcado con `__attribute__((nonnull))` como requiriendo un valor distinto de NULL.
 
@@ -432,7 +432,7 @@ Véase [CWE-690: Valor de retorno no comprobado que conduce a la desreferenciaci
 
 ### -Wno-analyzer-possible-null-dereference
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-possible-null-dereference` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-possible-null-dereference` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se desreferencia un valor posiblemente NULL.
 
@@ -444,7 +444,7 @@ Véase [CWE-690: Valor de retorno no comprobado que conduce a la desreferenciaci
 
 ### -Wno-analyzer-null-argument
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-null-argument` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-null-argument` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se pasa un valor que se sabe que es NULL a un argumento de función marcado con `__attribute__((nonnull))` como requiriendo un valor distinto de NULL.
 
@@ -456,7 +456,7 @@ Véase [CWE-476: Desreferenciación de puntero NULL](https://cwe.mitre.org/data/
 
 ### -Wno-analyzer-null-dereference
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-null-dereference` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-null-dereference` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se desreferencia un valor que se sabe que es NULL.
 
@@ -468,7 +468,7 @@ Véase [CWE-476: Desreferenciación de puntero NULL](https://cwe.mitre.org/data/
 
 ### -Wno-analyzer-putenv-of-auto-var
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-putenv-of-auto-var` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-putenv-of-auto-var` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se pasa a una llamada a `putenv` un puntero a una variable automática o a un búfer en la pila.
 
@@ -480,7 +480,7 @@ Véase [POS34-C. No llamar a putenv() con un puntero a una variable automática 
 
 ### -Wno-analyzer-shift-count-negative
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-shift-count-negative` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-shift-count-negative` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se intenta un desplazamiento con una cuenta negativa. Es análogo al diagnóstico `-Wshift-count-negative` implementado en los frontales C/C++, pero se implementa analizando rutas interprocedimentales, en lugar de limitarse a analizar sintácticamente el árbol de sintaxis. Sin embargo, el analizador no da prioridad a la detección de tales rutas, por lo que los falsos negativos son más probables que con otras advertencias.
 
@@ -490,7 +490,7 @@ Este diagnóstico advierte sobre rutas a través del código en las que se inten
 
 ### -Wno-analyzer-shift-count-overflow
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-shift-count-overflow` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-shift-count-overflow` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se intenta un desplazamiento con una cuenta mayor o igual que la precisión del tipo del operando. Es análogo al diagnóstico `-Wshift-count-overflow` implementado en los frontales C/C++, pero se implementa analizando rutas interprocedimentales, en lugar de limitarse a analizar sintácticamente el árbol de sintaxis. Sin embargo, el analizador no da prioridad a la detección de tales rutas, por lo que los falsos negativos son más probables que con otras advertencias.
 
@@ -500,7 +500,7 @@ Este diagnóstico advierte sobre rutas a través del código en las que se inten
 
 ### -Wno-analyzer-stale-setjmp-buffer
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-stale-setjmp-buffer` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-stale-setjmp-buffer` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se llama a `longjmp` para retroceder a un `jmp_buf` relacionado con una llamada a `setjmp` en una función que ya ha retornado.
 
@@ -512,7 +512,7 @@ Cuando se llama a `setjmp` sobre un `jmp_buf` para registrar una ubicación a la
 
 ### -Wno-analyzer-tainted-allocation-size
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-tainted-allocation-size` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-tainted-allocation-size` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que un valor que podría estar bajo el control de un atacante se utiliza como tamaño de una asignación sin sanearlo, de modo que un atacante podría introducir una asignación excesivamente grande y provocar potencialmente un ataque de denegación de servicio.
 
@@ -524,7 +524,7 @@ Véase [CWE-789: Asignación de memoria con valor de tamaño excesivo](https://c
 
 ### -Wno-analyzer-tainted-assertion
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-tainted-assertion` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-tainted-assertion` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que un valor que podría estar bajo el control de un atacante se utiliza como parte de una condición sin sanearlo previamente, y dicha condición protege una llamada a una función marcada con el atributo `noreturn` (como la función `__builtin_unreachable`). Tales funciones normalmente indican una terminación anómala del programa, como los manejadores de fallos de aserción. Por ejemplo:
 
@@ -539,7 +539,7 @@ En tales casos:
 
 Téngase en cuenta que, cuando está deshabilitada la comprobación de aserciones, normalmente el preprocesador elimina las aserciones antes de que el analizador tenga ocasión de «verlas», por lo que este diagnóstico solo puede generar advertencias en construcciones en las que está habilitada la comprobación de aserciones.
 
-A efectos de esta advertencia, toda función marcada con el atributo `noreturn` se considera un posible manejador de fallos de aserción, incluida `__builtin_unreachable`. Téngase en cuenta que en ocasiones el optimizador elimina estas funciones antes de que el analizador las «vea». Por consiguiente, debe deshabilitarse la optimización al intentar provocar este diagnóstico.
+A efectos de esta advertencia, toda función marcada con el atributo `noreturn` se considera un posible manejador de fallos de aserción, incluida `__builtin_unreachable`. Téngase en cuenta que en ocasiones el optimizador elimina estas funciones antes de que el analizador las «véase». Por consiguiente, debe deshabilitarse la optimización al intentar provocar este diagnóstico.
 
 Véase [CWE-617: Aserción alcanzable](https://cwe.mitre.org/data/definitions/617.html).
 
@@ -564,7 +564,7 @@ aunque lo anterior no sea, estrictamente hablando, un fallo de aserción.
 
 ### -Wno-analyzer-tainted-array-index
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-tainted-array-index` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-tainted-array-index` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que un valor que podría estar bajo el control de un atacante se utiliza como índice de un acceso a un array sin sanearlo, de modo que un atacante podría introducir un acceso fuera de límites.
 
@@ -576,7 +576,7 @@ Véase [CWE-129: Validación incorrecta del índice de un array](https://cwe.mit
 
 ### -Wno-analyzer-tainted-divisor
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-tainted-divisor` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-tainted-divisor` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que un valor que podría estar bajo el control de un atacante se utiliza como divisor en una operación de división o módulo sin sanearlo, de modo que un atacante podría introducir una división por cero.
 
@@ -588,7 +588,7 @@ Véase [CWE-369: División por cero](https://cwe.mitre.org/data/definitions/369.
 
 ### -Wno-analyzer-tainted-offset
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-tainted-offset` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-tainted-offset` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que un valor que podría estar bajo el control de un atacante se utiliza como desplazamiento de puntero sin sanearlo, de modo que un atacante podría introducir un acceso fuera de límites.
 
@@ -600,7 +600,7 @@ Véase [CWE-823: Uso de desplazamiento de puntero fuera de rango](https://cwe.mi
 
 ### -Wno-analyzer-tainted-size
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-tainted-size` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-tainted-size` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que un valor que podría estar bajo el control de un atacante se utiliza como tamaño de una operación como `memset` sin sanearlo, de modo que un atacante podría introducir un acceso fuera de límites.
 
@@ -612,7 +612,7 @@ Véase [CWE-129: Validación incorrecta del índice de un array](https://cwe.mit
 
 ### -Wno-analyzer-throw-of-unexpected-type
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-throw-of-unexpected-type` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-throw-of-unexpected-type` para deshabilitarla.
 
 Las especificaciones dinámicas de excepciones solo están disponibles en C++14 y versiones anteriores.
 
@@ -624,7 +624,7 @@ Este diagnóstico advierte sobre rutas a través del código en las que se lanza
 
 ### -Wno-analyzer-undefined-behavior-ptrdiff
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-undefined-behavior-ptrdiff` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-undefined-behavior-ptrdiff` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se produce una resta de punteros cuyos punteros hacen referencia a fragmentos distintos de memoria. Tal código depende de un comportamiento indefinido, pues la resta de punteros solo está definida para los casos en los que ambos apuntan a elementos del mismo array (o justo después de él).
 
@@ -636,7 +636,7 @@ Véase [CWE-469: Uso de la resta de punteros para determinar el tamaño](https:/
 
 ### -Wno-analyzer-undefined-behavior-strtok
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-undefined-behavior-strtok` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-undefined-behavior-strtok` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se realiza una llamada a `strtok` con comportamiento indefinido.
 
@@ -648,7 +648,7 @@ En concreto, pasar NULL como primer parámetro de la llamada inicial a `strtok` 
 
 ### -Wno-analyzer-unsafe-call-within-signal-handler
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-unsafe-call-within-signal-handler` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-unsafe-call-within-signal-handler` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se llama, desde un manejador de señales, a una función que se sabe que no es segura respecto a señales asíncronas (como `fprintf`).
 
@@ -660,7 +660,7 @@ Véase [CWE-479: Uso de una función no reentrante en un manejador de señales](
 
 ### -Wno-analyzer-use-after-free
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-use-after-free` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-use-after-free` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se utiliza un puntero después de llamar a un liberador sobre él: ya sea `free` o un liberador referenciado por el atributo `malloc`.
 
@@ -672,7 +672,7 @@ Véase [CWE-416: Uso después de liberar](https://cwe.mitre.org/data/definitions
 
 ### -Wno-analyzer-use-of-pointer-in-stale-stack-frame
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-use-of-pointer-in-stale-stack-frame` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-use-of-pointer-in-stale-stack-frame` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se desreferencia un puntero que apunta a una variable en un marco de pila caducado.
 
@@ -682,7 +682,7 @@ Este diagnóstico advierte sobre rutas a través del código en las que se desre
 
 ### -Wno-analyzer-va-arg-type-mismatch
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-va-arg-type-mismatch` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-va-arg-type-mismatch` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas interprocedimentales a través del código en las que el analizador detecta un intento de utilizar `va_arg` para extraer un valor pasado a una llamada variádica, pero se utiliza un tipo que no coincide con el de la expresión pasada a la llamada.
 
@@ -694,7 +694,7 @@ Véase [CWE-686: Llamada a función con tipo de argumento incorrecto](https://cw
 
 ### -Wno-analyzer-va-list-exhausted
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-va-list-exhausted` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-va-list-exhausted` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas interprocedimentales a través del código en las que el analizador detecta un intento de utilizar `va_arg` para acceder al siguiente valor pasado a una llamada variádica, pero ya se han consumido todos los valores de `va_list`.
 
@@ -706,7 +706,7 @@ Véase [CWE-685: Llamada a función con número incorrecto de argumentos](https:
 
 ### -Wno-analyzer-va-list-leak
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-va-list-leak` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-va-list-leak` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas interprocedimentales a través del código en las que el analizador detecta que se ha llamado a `va_start` o `va_copy` sobre un `va_list` sin la correspondiente llamada a `va_end`.
 
@@ -716,7 +716,7 @@ Este diagnóstico advierte sobre rutas interprocedimentales a través del códig
 
 ### -Wno-analyzer-va-list-use-after-va-end
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-va-list-use-after-va-end` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-va-list-use-after-va-end` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas interprocedimentales a través del código en las que el analizador detecta un intento de utilizar un `va_list` después de que se haya llamado a `va_end` sobre él.
 `va_list`.
@@ -727,7 +727,7 @@ Este diagnóstico advierte sobre rutas interprocedimentales a través del códig
 
 ### -Wno-analyzer-write-to-const
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-write-to-const` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-write-to-const` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que el analizador detecta un intento de escribir a través de un puntero a un objeto `const`. Sin embargo, el analizador no da prioridad a la detección de tales rutas, por lo que los falsos negativos son más probables que con otras advertencias.
 
@@ -737,7 +737,7 @@ Este diagnóstico advierte sobre rutas a través del código en las que el anali
 
 ### -Wno-analyzer-write-to-string-literal
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-write-to-string-literal` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-write-to-string-literal` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que el analizador detecta un intento de escribir a través de un puntero a un literal de cadena. Sin embargo, el analizador no da prioridad a la detección de tales rutas, por lo que los falsos negativos son más probables que con otras advertencias.
 
@@ -747,7 +747,7 @@ Este diagnóstico advierte sobre rutas a través del código en las que el anali
 
 ### -Wno-analyzer-use-of-uninitialized-value
 
-Esta advertencia requiere `-fanalyzer`, que la habilita; utilice `-Wno-analyzer-use-of-uninitialized-value` para deshabilitarla.
+Esta advertencia requiere `-fanalyzer`, que la habilita; utilícese `-Wno-analyzer-use-of-uninitialized-value` para deshabilitarla.
 
 Este diagnóstico advierte sobre rutas a través del código en las que se utiliza un valor no inicializado.
 

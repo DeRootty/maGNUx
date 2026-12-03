@@ -160,9 +160,9 @@ Además de las declaraciones, el archivo indica, mediante comentarios, el origen
 
 ### -fno-asm
 
-No reconoce `asm`, `inline` ni `typeof` como palabras clave, de modo que el código puede utilizar estas palabras como identificadores. En su lugar, puede utilizar las palabras clave `__asm__`, `__inline__` y `__typeof__`. En C, `-ansi` implica `-fno-asm`.
+No reconoce `asm`, `inline` ni `typeof` como palabras clave, de modo que el código puede utilizar estas palabras como identificadores. En su lugar, pueden utilizarse las palabras clave `__asm__`, `__inline__` y `__typeof__`. En C, `-ansi` implica `-fno-asm`.
 
-En C++, `inline` es una palabra clave estándar y no resulta afectada por esta opción. Quizá prefiera utilizar el indicador `-fno-gnu-keywords`, que desactiva `typeof`, pero no `asm` ni `inline`. En modo C99 (`-std=c99` o `-std=gnu99`), esta opción solo afecta a las palabras clave `asm` y `typeof`, puesto que `inline` es una palabra clave estándar de ISO C99. En modo C23 (`-std=c23` o `-std=gnu23`), esta opción solo afecta a la palabra clave `asm`, puesto que `typeof` es una palabra clave estándar de ISO C23.
+En C++, `inline` es una palabra clave estándar y no resulta afectada por esta opción. Quizá es preferible utilizar el indicador `-fno-gnu-keywords`, que desactiva `typeof`, pero no `asm` ni `inline`. En modo C99 (`-std=c99` o `-std=gnu99`), esta opción solo afecta a las palabras clave `asm` y `typeof`, puesto que `inline` es una palabra clave estándar de ISO C99. En modo C23 (`-std=c23` o `-std=gnu23`), esta opción solo afecta a la palabra clave `asm`, puesto que `typeof` es una palabra clave estándar de ISO C23.
 
 <!-- @opindex fno-builtin
 @opindex fbuiltin
@@ -173,9 +173,9 @@ En C++, `inline` es una palabra clave estándar y no resulta afectada por esta o
 
 No reconoce las funciones incorporadas que no comienzan con el prefijo `__builtin_`. Véase «Library Builtins» en el [manual original](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Library-Builtins.html) para conocer los detalles de las funciones afectadas, incluidas aquellas que no son funciones incorporadas cuando se utilizan `-ansi` u opciones `-std` para ajustarse estrictamente a ISO C, porque carecen de significado en el estándar ISO.
 
-GCC genera normalmente código especial para manejar determinadas funciones incorporadas de manera más eficiente; por ejemplo, las llamadas a `alloca` pueden convertirse en instrucciones individuales que ajustan directamente la pila, y las llamadas a `memcpy` pueden convertirse en bucles de copia en línea. El código resultante suele ser más pequeño y más rápido, pero, dado que las llamadas a funciones ya no aparecen como tales, no puede establecer un punto de interrupción en esas llamadas ni cambiar el comportamiento de las funciones enlazando con una biblioteca diferente. Además, cuando una función se reconoce como función incorporada, GCC puede utilizar información sobre dicha función para advertir de problemas con las llamadas a ella o para generar código más eficiente, incluso si el código resultante todavía contiene llamadas a esa función. Por ejemplo, se emiten advertencias con `-Wformat` por llamadas incorrectas a `printf` cuando `printf` es una función incorporada y se sabe que `strlen` no modifica la memoria global.
+GCC genera normalmente código especial para manejar determinadas funciones incorporadas de manera más eficiente; por ejemplo, las llamadas a `alloca` pueden convertirse en instrucciones individuales que ajustan directamente la pila, y las llamadas a `memcpy` pueden convertirse en bucles de copia en línea. El código resultante suele ser más pequeño y más rápido, pero, dado que las llamadas a funciones ya no aparecen como tales, no se puede establecer un punto de interrupción en esas llamadas ni cambiar el comportamiento de las funciones enlazando con una biblioteca diferente. Además, cuando una función se reconoce como función incorporada, GCC puede utilizar información sobre dicha función para advertir de problemas con las llamadas a ella o para generar código más eficiente, incluso si el código resultante todavía contiene llamadas a esa función. Por ejemplo, se emiten advertencias con `-Wformat` por llamadas incorrectas a `printf` cuando `printf` es una función incorporada y se sabe que `strlen` no modifica la memoria global.
 
-Con la opción `-fno-builtin-function` solo se desactiva la función incorporada *function*. *function* no debe comenzar por `__builtin_`. Si se indica el nombre de una función que no es incorporada en esta versión de GCC, se ignora esta opción. No existe una opción correspondiente `-fbuiltin-function`; si desea habilitar selectivamente funciones incorporadas al utilizar `-fno-builtin` o `-ffreestanding`, puede definir macros como las siguientes:
+Con la opción `-fno-builtin-function` solo se desactiva la función incorporada *function*. *function* no debe comenzar por `__builtin_`. Si se indica el nombre de una función que no es incorporada en esta versión de GCC, se ignora esta opción. No existe una opción correspondiente `-fbuiltin-function`; si se desea habilitar selectivamente funciones incorporadas al utilizar `-fno-builtin` o `-ffreestanding`, puede definir macros como las siguientes:
 
 ~~~c
 #define abs(n)          __builtin_abs ((n))
@@ -215,13 +215,13 @@ Habilita el análisis sintáctico de las definiciones de funciones marcadas con 
 
 ### -fgnu-tm
 
-Cuando se especifica la opción `-fgnu-tm`, el compilador genera código para la variante de Linux del documento de especificación vigente de la ABI de memoria transaccional de Intel (revisión 1.1, 6 de mayo de 2009). Se trata de una característica experimental cuya interfaz puede cambiar en futuras versiones de GCC a medida que cambie la especificación oficial. Tenga en cuenta que esta característica no se admite en todas las arquitecturas.
+Cuando se especifica la opción `-fgnu-tm`, el compilador genera código para la variante de Linux del documento de especificación vigente de la ABI de memoria transaccional de Intel (revisión 1.1, 6 de mayo de 2009). Se trata de una característica experimental cuya interfaz puede cambiar en futuras versiones de GCC a medida que cambie la especificación oficial. Debe tenerse en cuenta que esta característica no se admite en todas las arquitecturas.
 
 Para obtener más información sobre la compatibilidad de GCC con la memoria transaccional, véase la sección «The GNU Transactional Memory Library» del manual [GNU Transactional Memory Library](https://gcc.gnu.org/onlinedocs/libitm/).
 
 <!-- @xref{Enabling libitm,,The GNU Transactional Memory Library,libitm,GNU Transactional Memory Library}. -->
 
-Tenga en cuenta que la característica de memoria transaccional no se admite con excepciones que no proceden de llamadas a funciones (`-fnon-call-exceptions`).
+Debe tenerse en cuenta que la característica de memoria transaccional no se admite con excepciones que no proceden de llamadas a funciones (`-fnon-call-exceptions`).
 
 <!-- @opindex fgnu89-inline
 @opindex fno-gnu89-inline
@@ -279,7 +279,7 @@ Algunos casos de campos sin nombre en estructuras y uniones solo se aceptan con 
 
 <!-- @xref{Unnamed Fields,,Unnamed struct/union fields within structs/unions}. -->
 
-Tenga en cuenta que esta opción está desactivada para todos los objetivos excepto los objetivos x86 que utilizan ms-abi.
+Debe tenerse en cuenta que esta opción está desactivada para todos los objetivos excepto los objetivos x86 que utilizan ms-abi.
 
 <!-- @opindex fpermitted-flt-eval-methods
 @opindex fpermitted-flt-eval-methods=c11
@@ -310,7 +310,7 @@ Lugar donde escribir la información estructurada de dependencias.
 
 ### -fdeps-format=format
 
-Formato que se utilizará para la información estructurada de dependencias. `p1689r5` es el único formato admitido actualmente. Tenga en cuenta que, cuando se especifica este argumento, se elimina parte de la información de la salida de `-MF` (concretamente, los módulos de C++), de modo que no utilice sintaxis extendida de makefile que la mayoría de las herramientas no entienden.
+Formato que se utilizará para la información estructurada de dependencias. `p1689r5` es el único formato admitido actualmente. Debe tenerse en cuenta que, cuando se especifica este argumento, se elimina parte de la información de la salida de `-MF` (concretamente, los módulos de C++), de modo que no utilice sintaxis extendida de makefile que la mayoría de las herramientas no entienden.
 
 <!-- @opindex fdeps-target -->
 
@@ -353,7 +353,7 @@ Estas opciones controlan si un campo de bits tiene signo o no cuando la declarac
 
 `-fsigned-char` hace que el tipo `char` tenga signo, como `signed char`, mientras que `-funsigned-char` hace que el tipo `char` no tenga signo, como `unsigned char`.
 
-Tenga en cuenta que `-fsigned-char` equivale a `-fno-unsigned-char`, que es la forma negativa de `-funsigned-char`. Del mismo modo, la opción `-fno-signed-char` equivale a `-funsigned-char`.
+Debe tenerse en cuenta que `-fsigned-char` equivale a `-fno-unsigned-char`, que es la forma negativa de `-funsigned-char`. Del mismo modo, la opción `-fno-signed-char` equivale a `-funsigned-char`.
 
 Cada objetivo admitido por GCC tiene un valor predeterminado para lo que debe ser `char`, que normalmente se especifica en el documento de la ABI específica del procesador para ese objetivo. De manera predeterminada, es como `unsigned char` o como `signed char`.
 
@@ -377,7 +377,7 @@ La forma negativa `-fno-strict-flex-arrays` equivale a `-fstrict-flex-arrays=0`,
 
 Hay otros dos niveles entre 0 y 3, que se proporcionan para admitir código antiguo que utiliza la extensión de GCC de arrays de longitud cero (`[0]`) o arrays de un elemento (`[1]`) como miembros de array flexible. Cuando *level* es 1, el array final se trata como un miembro de array flexible si se declara como `[]`, `[0]` o `[1]`. Cuando *level* es 2, el array final se trata como un miembro de array flexible si se declara como `[]` o `[0]`.
 
-Puede controlar este comportamiento para un campo concreto de tipo array situado al final de una estructura utilizando el atributo de variable `strict_flex_array` (véase «Common Attributes» en el [manual original](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/)).
+Se puede controlar este comportamiento para un campo concreto de tipo array situado al final de una estructura utilizando el atributo de variable `strict_flex_array` (véase «Common Attributes» en el [manual original](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/)).
 
 <!-- @pxref{Common Attributes}. -->
 

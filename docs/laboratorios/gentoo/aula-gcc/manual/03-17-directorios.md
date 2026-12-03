@@ -35,7 +35,7 @@ Si *dir* comienza por `=` o `$SYSROOT`, el `=` o `$SYSROOT` se sustituye por el 
 
 Los directorios especificados con `-iquote` se aplican únicamente a la forma entre comillas de la directiva, `#include "file"`. Los directorios especificados con `-I`, `-isystem` o `-idirafter` se aplican a la búsqueda tanto para `#include "file"` como para `#include <file>`.
 
-Puede especificar cualquier número o combinación de estas opciones en la línea de órdenes para buscar archivos de cabecera en varios directorios. El orden de búsqueda es el siguiente:
+Se puede especificar cualquier número o combinación de estas opciones en la línea de órdenes para buscar archivos de cabecera en varios directorios. El orden de búsqueda es el siguiente:
 
 <!-- @enumerate -->
 1. Para la forma entre comillas de la directiva de inclusión, se busca primero en el directorio del archivo actual.
@@ -46,7 +46,7 @@ Puede especificar cualquier número o combinación de estas opciones en la líne
 6. Se examinan los directorios especificados mediante opciones `-idirafter` de izquierda a derecha.
 <!-- @end enumerate -->
 
-Puede utilizar `-I` para sustituir un archivo de cabecera del sistema por su propia versión, dado que estos directorios se examinan antes que los directorios estándar de archivos de cabecera del sistema. Sin embargo, no debería utilizar esta opción para añadir directorios que contengan archivos de cabecera del sistema proporcionados por el proveedor; utilice `-isystem` para ello.
+Se puede utilizar `-I` para sustituir un archivo de cabecera del sistema por su propia versión, dado que estos directorios se examinan antes que los directorios estándar de archivos de cabecera del sistema. Sin embargo, no se debería utilizar esta opción para añadir directorios que contengan archivos de cabecera del sistema proporcionados por el proveedor; utilícese `-isystem` para ello.
 
 Las opciones `-isystem` y `-idirafter` también marcan el directorio como directorio del sistema, de modo que recibe el mismo tratamiento especial que se aplica a los directorios estándar del sistema.
 
@@ -54,7 +54,7 @@ Las opciones `-isystem` y `-idirafter` también marcan el directorio como direct
 *Referencia exclusiva del manual CPP:* véase «Cabeceras del sistema».
 <!-- @end ifset -->
 
-Si un directorio estándar de inclusión del sistema, o un directorio especificado con `-isystem`, se especifica también con `-I`, se ignora la opción `-I`. Se sigue buscando en el directorio, pero como directorio del sistema, en su posición normal dentro de la cadena de inclusión del sistema. Esto garantiza que no se alteren inadvertidamente el procedimiento de GCC para corregir cabeceras del sistema defectuosas ni el orden de la directiva `#include_next`. Si realmente necesita cambiar el orden de búsqueda de los directorios del sistema, utilice las opciones `-nostdinc` y/o `-isystem`.
+Si un directorio estándar de inclusión del sistema, o un directorio especificado con `-isystem`, se especifica también con `-I`, se ignora la opción `-I`. Se sigue buscando en el directorio, pero como directorio del sistema, en su posición normal dentro de la cadena de inclusión del sistema. Esto garantiza que no se alteren inadvertidamente el procedimiento de GCC para corregir cabeceras del sistema defectuosas ni el orden de la directiva `#include_next`. Si realmente necesita cambiar el orden de búsqueda de los directorios del sistema, utilícense las opciones `-nostdinc` y/o `-isystem`.
 
 <!-- @ifset cppmanual -->
 *Referencia exclusiva del manual CPP:* véase «Cabeceras del sistema».
@@ -69,7 +69,7 @@ Si un directorio estándar de inclusión del sistema, o un directorio especifica
 
 Divide la ruta de inclusión.
 
-Esta opción está obsoleta. Utilice `-iquote` en su lugar para los directorios `-I` anteriores a `-I-` y elimine la opción `-I-`.
+Esta opción está obsoleta. Utilícese `-iquote` en su lugar para los directorios `-I` anteriores a `-I-` y elimine la opción `-I-`.
 
 Los directorios especificados con opciones `-I` antes de `-I-` se examinan únicamente en busca de cabeceras solicitadas con `#include "file"`; no se examinan para `#include <file>`. Si se especifican directorios adicionales con opciones `-I` después de `-I-`, estos directorios se examinan para todas las directivas `#include`.
 
@@ -210,9 +210,9 @@ No expande enlaces simbólicos, ni resuelve referencias a `/../` o `/./`, ni con
 
 Utiliza *dir* como directorio raíz lógico para cabeceras y bibliotecas. Por ejemplo, si el compilador normalmente busca cabeceras en `/usr/include` y bibliotecas en `/usr/lib`, busca en su lugar en `dir/usr/include` y `dir/usr/lib`.
 
-Si utiliza tanto esta opción como `-isysroot`, la opción `--sysroot` se aplica a las bibliotecas, mientras que `-isysroot` se aplica a los archivos de cabecera.
+Si se utiliza tanto esta opción como `-isysroot`, la opción `--sysroot` se aplica a las bibliotecas, mientras que `-isysroot` se aplica a los archivos de cabecera.
 
-El enlazador GNU (a partir de la versión 2.16) dispone del soporte necesario para esta opción. Si su enlazador no admite esta opción, el aspecto de `--sysroot` relativo a los archivos de cabecera sigue funcionando, pero el relativo a las bibliotecas no.
+El enlazador GNU (a partir de la versión 2.16) dispone del soporte necesario para esta opción. Si el enlazador no admite esta opción, el aspecto de `--sysroot` relativo a los archivos de cabecera sigue funcionando, pero el relativo a las bibliotecas no.
 
 <!--
 @opindex no-sysroot-suffix

@@ -27,6 +27,10 @@ El objetivo es traducir la obra completa desde la edición exacta GCC 16.1.0. No
 
 Fuente: [etiqueta de GCC 16.1.0](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/gcc.texi) y [manual oficial](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/).
 
+## Voz editorial
+
+La traducción usa español técnico de registro impersonal. Para las instrucciones al lector se emplean fórmulas como «utilícese», «se puede» o «es necesario», según el grado de obligación del original, sin alternar entre el tuteo y el tratamiento de usted. Se mantiene la tercera persona cuando el sujeto es GCC, una opción u otro componente. Los literales, el código, las referencias y las advertencias conservan su contenido.
+
 ## Terminología de trabajo
 
 | Inglés | Español adoptado |

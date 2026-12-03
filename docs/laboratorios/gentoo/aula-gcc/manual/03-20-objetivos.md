@@ -115,7 +115,7 @@ Estas opciones se definen para implementaciones AArch64:
 
 Genera código para el modelo de datos especificado. Los valores permitidos son `ilp32`, para un modelo similar a SysV en el que int, long int y los punteros son de 32 bits, y `lp64`, para un modelo similar a SysV en el que int es de 32 bits, pero long int y los punteros son de 64 bits.
 
-El valor predeterminado depende de la configuración específica del objetivo. Obsérvese que las ABI LP64 e ILP32 no son compatibles en el enlace; debe compilar todo el programa con la misma ABI y enlazar con un conjunto compatible de bibliotecas.
+El valor predeterminado depende de la configuración específica del objetivo. Cabe señalar que las ABI LP64 e ILP32 no son compatibles en el enlace; se debe compilar todo el programa con la misma ABI y enlazar con un conjunto compatible de bibliotecas.
 
 El modelo `ilp32` está obsoleto.
 
@@ -968,7 +968,7 @@ Salvo indicación contraria mediante un atributo, presupone que todas las llamad
 
 Salvo indicación contraria mediante un atributo, presupone que todas las llamadas directas están dentro del intervalo de las instrucciones `b` / `bl`, por lo que las utiliza para llamadas directas.
 
-El valor predeterminado es `-mlong-calls`. Obsérvese que `-mlong-calls` equivale a `-mno-short-calls`, y `-mno-long-calls` equivale a `-mshort-calls`.
+El valor predeterminado es `-mlong-calls`. Cabe señalar que `-mlong-calls` equivale a `-mno-short-calls`, y `-mno-long-calls` equivale a `-mshort-calls`.
 
 <!-- @opindex msmall16 -->
 
@@ -1071,7 +1071,7 @@ Cambia el modo SIMD preferido a SImode. El valor predeterminado es `-mvect-doubl
 
 ### -max-vect-align=num
 
-Alineación máxima de los tipos en modo vectorial SIMD. num puede ser 4 u 8; el valor predeterminado es 8. Obsérvese que esto cambia la ABI, aunque muchas interfaces de funciones de biblioteca no se ven afectadas si no utilizan modos vectoriales SIMD en lugares que afecten al tamaño o alineación de los tipos pertinentes.
+Alineación máxima de los tipos en modo vectorial SIMD. num puede ser 4 u 8; el valor predeterminado es 8. Cabe señalar que esto cambia la ABI, aunque muchas interfaces de funciones de biblioteca no se ven afectadas si no utilizan modos vectoriales SIMD en lugares que afecten al tamaño o alineación de los tipos pertinentes.
 
 <!-- @opindex msplit-vecmove-early -->
 
@@ -1587,7 +1587,7 @@ Habilita el uso de la extensión xld/xst de NPS400.
 
 ### -mmpy-option=multo
 
-Compila código ARCv2 con una opción de diseño del multiplicador. Puede especificarla mediante una cadena o un valor numérico para multo. `wlh1` es el valor predeterminado. Se reconocen los valores siguientes:
+Compila código ARCv2 con una opción de diseño del multiplicador. Puede especificarse mediante una cadena o un valor numérico para multo. `wlh1` es el valor predeterminado. Se reconocen los valores siguientes:
 
 <!-- @table @samp -->
 
@@ -1723,7 +1723,7 @@ Especifica registros de propósito general que el procesador guarda/restaura aut
 
 ### -mrgf-banked-regs=number
 
-Especifica el número de registros replicados en el segundo banco de registros al entrar en una interrupción rápida. Las interrupciones rápidas tienen el nivel de prioridad más alto P0. Solo guardan los registros PC y STATUS32 para evitar transacciones de memoria durante las secuencias de entrada y salida. Utilice esta opción si utiliza interrupciones rápidas en un procesador de la familia ARC V2. Valores permitidos: 4, 8, 16 y 32.
+Especifica el número de registros replicados en el segundo banco de registros al entrar en una interrupción rápida. Las interrupciones rápidas tienen el nivel de prioridad más alto P0. Solo guardan los registros PC y STATUS32 para evitar transacciones de memoria durante las secuencias de entrada y salida. Utilícese esta opción si se utilizan interrupciones rápidas en un procesador de la familia ARC V2. Valores permitidos: 4, 8, 16 y 32.
 
 <!-- @opindex mlpc-width -->
 
@@ -1880,7 +1880,7 @@ No genera referencias sdata. Es el valor predeterminado en cadenas de herramient
 
 ### -mno-volatile-cache
 
-Controla cómo se accede a las referencias volatile. El valor predeterminado es `-mvolatile-cache`, que utiliza accesos ordinarios a memoria con caché para referencias volatile. Utilice `-mno-volatile-cache` para habilitar la elusión de caché en referencias volatile.
+Controla cómo se accede a las referencias volatile. El valor predeterminado es `-mvolatile-cache`, que utiliza accesos ordinarios a memoria con caché para referencias volatile. Utilícese `-mno-volatile-cache` para habilitar la elusión de caché en referencias volatile.
 
 <!-- @end table -->
 
@@ -2110,7 +2110,7 @@ Especifica qué ABI de coma flotante se utiliza. Los valores permitidos son `sof
 
 Especificar `soft` hace que GCC genere salida con llamadas a bibliotecas para operaciones de coma flotante. `softfp` permite generar código con instrucciones de hardware de coma flotante, pero sigue utilizando las convenciones de llamada soft-float. `hard` permite generar instrucciones de coma flotante y utiliza convenciones de llamada específicas de la FPU.
 
-El valor predeterminado depende de la configuración específica del objetivo. Obsérvese que las ABI hard-float y soft-float no son compatibles en el enlace; debe compilar todo el programa con la misma ABI y enlazar con un conjunto compatible de bibliotecas.
+El valor predeterminado depende de la configuración específica del objetivo. Cabe señalar que las ABI hard-float y soft-float no son compatibles en el enlace; se debe compilar todo el programa con la misma ABI y enlazar con un conjunto compatible de bibliotecas.
 
 <!-- @opindex mgeneral-regs-only -->
 
@@ -2198,7 +2198,7 @@ El subconjunto común de las arquitecturas ARMv7-A, ARMv7-R y ARMv7-M.
 
 ##### +fp
 
-Las instrucciones de coma flotante VFPv3, con 16 registros de doble precisión. `+vfpv3-d16` puede utilizarse como alias. Obsérvese que la arquitectura ARMv7-M base no admite coma flotante, pero esta es compatible tanto con ARMv7-A como con ARMv7-R.
+Las instrucciones de coma flotante VFPv3, con 16 registros de doble precisión. `+vfpv3-d16` puede utilizarse como alias. Cabe señalar que la arquitectura ARMv7-M base no admite coma flotante, pero esta es compatible tanto con ARMv7-A como con ARMv7-R.
 
 ##### +nofp
 
@@ -2791,7 +2791,7 @@ Además, el pseudoobjetivo `generic-armv7-a` utiliza por defecto VFPv3 con 16 re
 
 ### -mfpu=name
 
-Especifica qué hardware de coma flotante (o emulación de hardware) está disponible en el objetivo. Los nombres permitidos son `auto`, `vfpv2`, `vfpv3`, `vfpv3-fp16`, `vfpv3-d16`, `vfpv3-d16-fp16`, `vfpv3xd`, `vfpv3xd-fp16`, `neon-vfpv3`, `neon-fp16`, `vfpv4`, `vfpv4-d16`, `fpv4-sp-d16`, `neon-vfpv4`, `fpv5-d16`, `fpv5-sp-d16`, `fp-armv8`, `neon-fp-armv8` y `crypto-neon-fp-armv8`. Obsérvese que `neon` es alias de `neon-vfpv3` y `vfp` de `vfpv2`.
+Especifica qué hardware de coma flotante (o emulación de hardware) está disponible en el objetivo. Los nombres permitidos son `auto`, `vfpv2`, `vfpv3`, `vfpv3-fp16`, `vfpv3-d16`, `vfpv3-d16-fp16`, `vfpv3xd`, `vfpv3xd-fp16`, `neon-vfpv3`, `neon-fp16`, `vfpv4`, `vfpv4-d16`, `fpv4-sp-d16`, `neon-vfpv4`, `fpv5-d16`, `fpv5-sp-d16`, `fp-armv8`, `neon-fp-armv8` y `crypto-neon-fp-armv8`. Cabe señalar que `neon` es alias de `neon-vfpv3` y `vfp` de `vfpv2`.
 
 El ajuste `auto` es el predeterminado y es especial. Hace que el compilador seleccione las instrucciones de coma flotante y Advanced SIMD según `-mcpu` y `-march`.
 
@@ -3056,7 +3056,7 @@ Genera código de protección de pila utilizando un canario en guard. Las ubicac
 
 Selecciona la ABI FDPIC, que utiliza descriptores de función de 64 bits para representar punteros a funciones. Cuando el compilador se configura para objetivos `arm-*-uclinuxfdpiceabi`, se habilita por defecto e implica `-fPIE` si no se proporciona ninguna opción relativa a PIC/PIE. En otros objetivos solo habilita las características de generación de código específicas de FDPIC, y el usuario debe proporcionar explícitamente las opciones PIC/PIE necesarias.
 
-Obsérvese que no se admite el enlace estático porque seguiría interviniendo el enlazador dinámico cuando el programa se autorreubica. Si se acepta ese comportamiento, utilice -static y -Wl,-dynamic-linker.
+Cabe señalar que no se admite el enlace estático porque seguiría interviniendo el enlazador dinámico cuando el programa se autorreubica. Si se acepta ese comportamiento, utilícese -static y -Wl,-dynamic-linker.
 
 La opción opuesta `-mno-fdpic` resulta útil (y necesaria) para construir el kernel Linux utilizando la misma cadena de herramientas (`arm-*-uclinuxfdpiceabi`) que la empleada para construir programas de espacio de usuario.
 
@@ -3406,7 +3406,7 @@ Permite utilizar truncamiento en lugar de redondeo hacia cero para tipos fraccio
 
 No enlaza con la biblioteca específica del dispositivo de AVR-LibC `libmcu.a`.
 
-Obsérvese que desde AVR-LibC v2.3 esa biblioteca contiene código esencial para el funcionamiento correcto de un programa. En particular, contiene partes del código de arranque como [ `__init_sp` ](https://github.com/avrdudes/avr-libc/issues/1011) para inicializar el puntero de pila con el símbolo `__stack`, [ `__init_cvt` ](https://github.com/avrdudes/avr-libc/issues/1010) para configurar el hardware para utilizar una tabla de vectores compacta con `-mcvt`, [ `__call_main` ](https://github.com/avrdudes/avr-libc/issues/1012) para llamar a `main` y `exit`, y [ `__do_flmap_init` ](https://github.com/avrdudes/avr-libc/issues/931) para configurar FLMAP según el símbolo `__flmap`.
+Cabe señalar que desde AVR-LibC v2.3 esa biblioteca contiene código esencial para el funcionamiento correcto de un programa. En particular, contiene partes del código de arranque como [ `__init_sp` ](https://github.com/avrdudes/avr-libc/issues/1011) para inicializar el puntero de pila con el símbolo `__stack`, [ `__init_cvt` ](https://github.com/avrdudes/avr-libc/issues/1010) para configurar el hardware para utilizar una tabla de vectores compacta con `-mcvt`, [ `__call_main` ](https://github.com/avrdudes/avr-libc/issues/1012) para llamar a `main` y `exit`, y [ `__do_flmap_init` ](https://github.com/avrdudes/avr-libc/issues/931) para configurar FLMAP según el símbolo `__flmap`.
 
 <!-- @opindex nodevicespecs -->
 
@@ -3414,7 +3414,7 @@ Obsérvese que desde AVR-LibC v2.3 esa biblioteca contiene código esencial para
 
 No añade `-specs=device-specs/specs-mcu` a la línea de órdenes del controlador. El usuario asume la responsabilidad de suministrar a los subprocesos, como el compilador propiamente dicho, el ensamblador y el enlazador, opciones apropiadas. Esto significa que debe proporcionar su archivo specs de dispositivo privado mediante `-specs=path-to-specs-file`. Ya no se necesita `-mmcu=mcu`.
 
-También puede sustituir la forma anterior de especificar archivos device-specs personalizados, que requería `-B some-path` apuntando a un directorio con una carpeta denominada `device-specs` que contenía un archivo `specs-mcu`, donde mcu se especificaba mediante `-mmcu=mcu`.
+También se puede sustituir la forma anterior de especificar archivos device-specs personalizados, que requería `-B some-path` apuntando a un directorio con una carpeta denominada `device-specs` que contenía un archivo `specs-mcu`, donde mcu se especificaba mediante `-mmcu=mcu`.
 
 <!-- @opindex Waddr-space-convert -->
 
@@ -3568,7 +3568,7 @@ El script de enlace predeterminado está dispuesto para código con `EIND = 0`. 
 
 <!-- @item -->
 
-El código de arranque de libgcc nunca establece `EIND`. Obsérvese que el código de arranque combina código de libgcc y AVR-LibC. Para el efecto de AVR-LibC en `EIND`, véase el [manual de usuario de AVR-LibC](https://avrdudes.github.io/avr-libc/avr-libc-user-manual/).
+El código de arranque de libgcc nunca establece `EIND`. Cabe señalar que el código de arranque combina código de libgcc y AVR-LibC. Para el efecto de AVR-LibC en `EIND`, véase el [manual de usuario de AVR-LibC](https://avrdudes.github.io/avr-libc/avr-libc-user-manual/).
 
 <!-- @item -->
 
@@ -3705,7 +3705,7 @@ Si el dispositivo dispone de un registro `RAMP` específico, el prólogo/epílog
 
 <!-- @item -->
 
-GCC no admite RAM mayor de 64 KiB para objetivos AVR. Si utiliza ensamblador en línea para leer ubicaciones fuera del intervalo de direcciones de 16 bits y cambia uno de los registros `RAMP`, debe restablecerlo a cero después del acceso.
+GCC no admite RAM mayor de 64 KiB para objetivos AVR. Si se utiliza ensamblador en línea para leer ubicaciones fuera del intervalo de direcciones de 16 bits y cambia uno de los registros `RAMP`, debe restablecerlo a cero después del acceso.
 
 <!-- @end itemize -->
 
@@ -3888,7 +3888,7 @@ Se define si el compilador admite double de 32 o 64 bits, respectivamente. La di
 
 ### __DEFAULT_DOUBLE__
 
-El tamaño en bits de `double` si no se establece `-mdouble=`. Para comprobar la disposición de `double` en un programa, utilice la macro incorporada `__SIZEOF_DOUBLE__`.
+El tamaño en bits de `double` si no se establece `-mdouble=`. Para comprobar la disposición de `double` en un programa, utilícese la macro incorporada `__SIZEOF_DOUBLE__`.
 
 ### __HAVE_LONG_DOUBLE32__
 
@@ -3978,7 +3978,7 @@ GCC define una macro de preprocesador para la cpu especificada. Para la cadena d
 
 Sin esta opción se utiliza `bf532` de manera predeterminada.
 
-Obsérvese que el soporte de `bf561` es incompleto. Para `bf561` solo se define la macro de preprocesador.
+Cabe señalar que el soporte de `bf561` es incompleto. Para `bf561` solo se define la macro de preprocesador.
 
 <!-- @opindex msim -->
 
@@ -4345,7 +4345,7 @@ De manera similar a las opciones anteriores de alineación de pila, datos y cons
 
 ### -mprologue-epilogue
 
-Con `-mno-prologue-epilogue` se omiten los prólogos y epílogos normales que establecen el marco de pila y no se generan instrucciones ni secuencias de retorno. Utilice esta opción únicamente junto con inspección visual del código compilado: no se generan advertencias ni errores cuando es necesario guardar registros preservados por las llamadas o asignar almacenamiento para variables locales.
+Con `-mno-prologue-epilogue` se omiten los prólogos y epílogos normales que establecen el marco de pila y no se generan instrucciones ni secuencias de retorno. Utilícese esta opción únicamente junto con inspección visual del código compilado: no se generan advertencias ni errores cuando es necesario guardar registros preservados por las llamadas o asignar almacenamiento para variables locales.
 
 <!-- @opindex mbest-lib-options -->
 
@@ -4435,7 +4435,7 @@ Especifica qué ABI de coma flotante se utiliza. Los valores permitidos son `sof
 
 `soft` hace que GCC genere salida con llamadas a biblioteca para operaciones de coma flotante. `softfp` permite generar código con instrucciones hardware de coma flotante, pero sigue utilizando las convenciones de llamada soft-float. `hard` permite generar instrucciones de coma flotante y utiliza convenciones de llamada específicas de FPU.
 
-El valor predeterminado depende de la configuración específica del objetivo. Las ABI hard-float y soft-float no son compatibles en el enlace; debe compilar todo el programa con la misma ABI y enlazar con un conjunto compatible de bibliotecas.
+El valor predeterminado depende de la configuración específica del objetivo. Las ABI hard-float y soft-float no son compatibles en el enlace; se debe compilar todo el programa con la misma ABI y enlazar con un conjunto compatible de bibliotecas.
 
 <!-- @opindex mdouble-float -->
 
@@ -5210,9 +5210,9 @@ Estas opciones `-m` se definen para implementaciones DEC Alpha:
 
 ### -msoft-float
 
-Utiliza (no utiliza) las instrucciones hardware de coma flotante para operaciones de coma flotante. Cuando se especifica `-msoft-float`, se utilizan funciones de `libgcc.a` para realizar dichas operaciones. Salvo que se sustituyan por rutinas que emulen las operaciones de coma flotante, o se compilen de modo que llamen a tales rutinas de emulación, estas rutinas emiten operaciones de coma flotante. Si compila para un Alpha sin operaciones de coma flotante, debe asegurarse de que la biblioteca se construya sin llamarlas.
+Utiliza (no utiliza) las instrucciones hardware de coma flotante para operaciones de coma flotante. Cuando se especifica `-msoft-float`, se utilizan funciones de `libgcc.a` para realizar dichas operaciones. Salvo que se sustituyan por rutinas que emulen las operaciones de coma flotante, o se compilen de modo que llamen a tales rutinas de emulación, estas rutinas emiten operaciones de coma flotante. Si se compila para un Alpha sin operaciones de coma flotante, hay que asegurarse de que la biblioteca se construya sin llamarlas.
 
-Obsérvese que las implementaciones Alpha sin operaciones de coma flotante deben disponer de registros de coma flotante.
+Cabe señalar que las implementaciones Alpha sin operaciones de coma flotante deben disponer de registros de coma flotante.
 
 <!-- @opindex mfp-regs -->
 
@@ -5238,7 +5238,7 @@ La arquitectura Alpha implementa hardware de coma flotante optimizado para el m�
 
 ### -mieee-with-inexact
 
-Como `-mieee`, salvo que el código generado también mantiene el indicador IEEE de inexactitud. Al activarla, el código generado implementa aritmética plenamente conforme a IEEE. Además de `_IEEE_FP`, se define la macro de preprocesador `_IEEE_FP_EXACT`. En algunas implementaciones Alpha el código resultante puede ejecutarse considerablemente más despacio que el generado por defecto. Puesto que muy poco código depende del indicador de inexactitud, normalmente no debería especificar esta opción. Otros compiladores Alpha la denominan `-ieee_with_inexact`.
+Como `-mieee`, salvo que el código generado también mantiene el indicador IEEE de inexactitud. Al activarla, el código generado implementa aritmética plenamente conforme a IEEE. Además de `_IEEE_FP`, se define la macro de preprocesador `_IEEE_FP_EXACT`. En algunas implementaciones Alpha el código resultante puede ejecutarse considerablemente más despacio que el generado por defecto. Puesto que muy poco código depende del indicador de inexactitud, normalmente no se debería especificar esta opción. Otros compiladores Alpha la denominan `-ieee_with_inexact`.
 
 <!-- @opindex mfp-trap-mode -->
 
@@ -5288,7 +5288,7 @@ Modo de redondeo por truncamiento. Los números de coma flotante se redondean ha
 
 #### d
 
-Modo de redondeo dinámico. Un campo del registro de control de coma flotante (fpcr, véase el manual de referencia de arquitectura Alpha) controla el modo vigente. La biblioteca C inicializa este registro para redondear hacia más infinito. Así, salvo que su programa modifique fpcr, `d` corresponde a redondear hacia más infinito.
+Modo de redondeo dinámico. Un campo del registro de control de coma flotante (fpcr, véase el manual de referencia de arquitectura Alpha) controla el modo vigente. La biblioteca C inicializa este registro para redondear hacia más infinito. Así, salvo que el programa modifique fpcr, `d` corresponde a redondear hacia más infinito.
 
 <!-- @end table -->
 
@@ -5328,7 +5328,7 @@ Marca el código generado como conforme a IEEE. No debe utilizarse salvo que tam
 
 Normalmente GCC examina una constante entera de 32 o 64 bits para ver si puede construirla a partir de constantes menores en dos o tres instrucciones. Si no puede, emite la constante como literal y genera código para cargarla del segmento de datos en ejecución.
 
-Utilice esta opción para exigir que GCC construya todas las constantes enteras mediante código, aunque sean necesarias más instrucciones (el máximo es seis).
+Utilícese esta opción para exigir que GCC construya todas las constantes enteras mediante código, aunque sean necesarias más instrucciones (el máximo es seis).
 
 Normalmente se utiliza para construir un cargador dinámico de bibliotecas compartidas. Siendo él mismo una biblioteca compartida, debe reubicarse en memoria antes de poder encontrar las variables y constantes de su propio segmento de datos.
 
@@ -5436,7 +5436,7 @@ El valor predeterminado es `-mlarge-text`.
 
 ### -mcpu=cpu_type
 
-Establece el conjunto de instrucciones y los parámetros de planificación de instrucciones para el tipo de máquina cpu_type. Puede especificar el nombre de estilo `EV` o el número de chip correspondiente. GCC admite parámetros de planificación para las familias EV4, EV5 y EV6 y selecciona los valores predeterminados del conjunto de instrucciones según el procesador especificado. Si no especifica ninguno, GCC utiliza por defecto el procesador en el que se construyó el compilador.
+Establece el conjunto de instrucciones y los parámetros de planificación de instrucciones para el tipo de máquina cpu_type. Se puede especificar el nombre de estilo `EV` o el número de chip correspondiente. GCC admite parámetros de planificación para las familias EV4, EV5 y EV6 y selecciona los valores predeterminados del conjunto de instrucciones según el procesador especificado. Si no especifica ninguno, GCC utiliza por defecto el procesador en el que se construyó el compilador.
 
 Los valores admitidos de cpu_type son:
 
@@ -5519,7 +5519,7 @@ Un número decimal que representa ciclos de reloj.
 
 #### main
 
-El compilador contiene estimaciones del número de ciclos de reloj de hardware EV4 y EV5 «típico» para las cachés de nivel 1, 2 y 3 (también llamadas Dcache, Scache y Bcache), así como para la memoria principal. Obsérvese que L3 solo es válido para EV5.
+El compilador contiene estimaciones del número de ciclos de reloj de hardware EV4 y EV5 «típico» para las cachés de nivel 1, 2 y 3 (también llamadas Dcache, Scache y Bcache), así como para la memoria principal. Cabe señalar que L3 solo es válido para EV5.
 
 <!-- @end table -->
 
@@ -5545,7 +5545,7 @@ Especifica el tamaño en bits de los desplazamientos inmediatos TLS. Los valores
 
 ### -mlong-double-64
 
-Especifica el tamaño del tipo `long double`. Obsérvese que `-mlong-double-128` es incompatible con la coma flotante VAX.
+Especifica el tamaño del tipo `long double`. Cabe señalar que `-mlong-double-128` es incompatible con la coma flotante VAX.
 
 <!-- @end table -->
 
@@ -6098,7 +6098,7 @@ Estas opciones se definen específicamente para el port FT32.
 
 ### -msim
 
-Especifica que el programa se ejecutará en el simulador. Hace que se enlacen un arranque de runtime y una biblioteca alternativos. No debe utilizarse al generar programas que se ejecutarán en hardware real; debe proporcionar su propia biblioteca de runtime para las funciones de E/S necesarias.
+Especifica que el programa se ejecutará en el simulador. Hace que se enlacen un arranque de runtime y una biblioteca alternativos. No debe utilizarse al generar programas que se ejecutarán en hardware real; se debe proporcionar una biblioteca propia de runtime para las funciones de E/S necesarias.
 
 <!-- @opindex mnodiv -->
 
@@ -6300,7 +6300,7 @@ Estas opciones `-m` se definen para la familia de ordenadores HPPA:
 
 ### -march=architecture-type
 
-Genera código para la arquitectura especificada. Las opciones de architecture-type son `1.0` para PA 1.0, `1.1` para PA 1.1 y `2.0` para PA 2.0. Consulte `/usr/lib/sched.models` en un sistema HP-UX para determinar la opción de arquitectura adecuada para su máquina. El código compilado para arquitecturas de número inferior se ejecuta en las de número superior, pero no al contrario.
+Genera código para la arquitectura especificada. Las opciones de architecture-type son `1.0` para PA 1.0, `1.1` para PA 1.1 y `2.0` para PA 2.0. Consúltese `/usr/lib/sched.models` en un sistema HP-UX para determinar la opción de arquitectura adecuada para su máquina. El código compilado para arquitecturas de número inferior se ejecuta en las de número superior, pero no al contrario.
 
 <!-- @opindex mpa-risc-1-0 -->
 
@@ -6407,7 +6407,7 @@ Utiliza opciones específicas de HP `ld`. Transmite `-b` a `ld` al construir una
 
 ### -mlinker-opt
 
-Habilita la pasada de optimización del enlazador HP-UX. Obsérvese que esto imposibilita la depuración simbólica.
+Habilita la pasada de optimización del enlazador HP-UX. Cabe señalar que esto imposibilita la depuración simbólica.
 
 <!-- @opindex mno-long-calls -->
 
@@ -6461,7 +6461,7 @@ Utiliza las convenciones de llamada portables propuestas por HP para sistemas EL
 
 ### -mschedule=cpu-type
 
-Planifica el código según las restricciones del tipo de máquina cpu-type. Los valores son `700`, `7100`, `7100LC`, `7200`, `7300` y `8000`. Consulte `/usr/lib/sched.models` en un sistema HP-UX para determinar la opción de planificación adecuada. El valor predeterminado es `8000`.
+Planifica el código según las restricciones del tipo de máquina cpu-type. Los valores son `700`, `7100`, `7100LC`, `7200`, `7300` y `8000`. Consúltese `/usr/lib/sched.models` en un sistema HP-UX para determinar la opción de planificación adecuada. El valor predeterminado es `8000`.
 
 <!-- @opindex msio -->
 
@@ -6479,9 +6479,9 @@ Planifica el código según las restricciones del tipo de máquina cpu-type. Los
 
 ### -msoft-float
 
-Genera salida con llamadas a biblioteca para coma flotante. **Advertencia:** las bibliotecas necesarias no están disponibles para todos los objetivos HPPA. Normalmente se utilizan las facilidades del compilador C habitual de la máquina, pero no puede hacerse directamente en compilación cruzada. Debe disponer de funciones de biblioteca adecuadas para la compilación cruzada.
+Genera salida con llamadas a biblioteca para coma flotante. **Advertencia:** las bibliotecas necesarias no están disponibles para todos los objetivos HPPA. Normalmente se utilizan las facilidades del compilador C habitual de la máquina, pero no puede hacerse directamente en compilación cruzada. Se debe disponer de funciones de biblioteca adecuadas para la compilación cruzada.
 
-`-msoft-float` cambia la convención de llamada del archivo de salida; por ello solo resulta útil si compila *todo* el programa con ella. En particular, debe compilar `libgcc.a`, la biblioteca suministrada con GCC, con `-msoft-float` para que funcione.
+`-msoft-float` cambia la convención de llamada del archivo de salida; por ello solo resulta útil si se compila *todo* el programa con ella. En particular, se debe compilar `libgcc.a`, la biblioteca suministrada con GCC, con `-msoft-float` para que funcione.
 
 <!-- @opindex msoft-mult -->
 
@@ -7284,7 +7284,7 @@ Transmite (o no) `-mrelax` o `-mno-relax` al ensamblador. El valor predeterminad
 
 ### -mrecip
 
-Habilita el uso de instrucciones de estimación del recíproco y de la raíz cuadrada recíproca, con pasos adicionales de Newton-Raphson para aumentar la precisión, en lugar de dividir o calcular raíz cuadrada y dividir para argumentos de coma flotante. Solo se generan si se habilita `-funsafe-math-optimizations` junto con `-ffinite-math-only` y `-fno-trapping-math`. Desactivada por defecto. Antes de utilizarla debe asegurarse de que la CPU objetivo admite `frecipe` y `frsqrte`. Aunque el rendimiento de la secuencia es mayor que el de la instrucción no recíproca, su precisión puede disminuir hasta 2 ulp (es decir, el inverso de 1.0 es 0.99999994).
+Habilita el uso de instrucciones de estimación del recíproco y de la raíz cuadrada recíproca, con pasos adicionales de Newton-Raphson para aumentar la precisión, en lugar de dividir o calcular raíz cuadrada y dividir para argumentos de coma flotante. Solo se generan si se habilita `-funsafe-math-optimizations` junto con `-ffinite-math-only` y `-fno-trapping-math`. Desactivada por defecto. Antes de utilizarla hay que asegurarse de que la CPU objetivo admite `frecipe` y `frsqrte`. Aunque el rendimiento de la secuencia es mayor que el de la instrucción no recíproca, su precisión puede disminuir hasta 2 ulp (es decir, el inverso de 1.0 es 0.99999994).
 
 <!-- @opindex mrecip=opt -->
 
@@ -7480,7 +7480,7 @@ Selecciona la CPU para la que se genera código. name puede ser `r8c` para la se
 
 ### -msim
 
-Especifica que el programa se ejecutará en el simulador. Hace que se enlace una biblioteca de runtime alternativa que admite, por ejemplo, E/S de archivos. No debe utilizarse al generar programas que se ejecutarán en hardware real; debe proporcionar su propia biblioteca de runtime para las funciones de E/S necesarias.
+Especifica que el programa se ejecutará en el simulador. Hace que se enlace una biblioteca de runtime alternativa que admite, por ejemplo, E/S de archivos. No debe utilizarse al generar programas que se ejecutarán en hardware real; se debe proporcionar una biblioteca propia de runtime para las funciones de E/S necesarias.
 
 <!-- @opindex memregs= -->
 
@@ -7699,7 +7699,7 @@ GCC define la macro `__mcf_cpu_cpu` al seleccionar el objetivo ColdFire cpu. Def
 
 Ajusta el código para una microarquitectura particular dentro de las restricciones establecidas por `-march` y `-mcpu`. Las microarquitecturas M680x0 son `68000`, `68010`, `68020`, `68030`, `68040`, `68060` y `cpu32`. Las microarquitecturas ColdFire son `cfv1`, `cfv2`, `cfv3`, `cfv4` y `cfv4e`.
 
-También puede utilizar `-mtune=68020-40` para código que necesita ejecutarse relativamente bien en objetivos 68020, 68030 y 68040. `-mtune=68020-60` es similar pero incluye también objetivos 68060. Estas dos opciones seleccionan las mismas decisiones de ajuste que `-m68020-40` y `-m68020-60`, respectivamente.
+También se puede utilizar `-mtune=68020-40` para código que necesita ejecutarse relativamente bien en objetivos 68020, 68030 y 68040. `-mtune=68020-60` es similar pero incluye también objetivos 68060. Estas dos opciones seleccionan las mismas decisiones de ajuste que `-m68020-40` y `-m68020-60`, respectivamente.
 
 GCC define las macros `__mcarch` y `__mcarch__` al ajustar para la arquitectura 680x0 arch. Define también `mcarch` salvo que se utilice `-ansi` o una opción `-std` no GNU. Si GCC ajusta para un intervalo de arquitecturas seleccionado mediante `-mtune=68020-40` o `-mtune=68020-60`, define las macros para cada arquitectura del intervalo.
 
@@ -7715,7 +7715,7 @@ GCC también define la macro `__muarch__` al ajustar para la microarquitectura C
 
 Genera salida para un 68000. Es el valor predeterminado cuando el compilador se configura para sistemas basados en 68000. Equivale a `-march=68000`.
 
-Utilice esta opción para microcontroladores con núcleo 68000 o EC000, incluidos 68008, 68302, 68306, 68307, 68322, 68328 y 68356.
+Utilícese esta opción para microcontroladores con núcleo 68000 o EC000, incluidos 68008, 68302, 68306, 68307, 68322, 68328 y 68356.
 
 <!-- @opindex m68010 -->
 
@@ -7779,7 +7779,7 @@ El 68851 era una MMU externa para el procesador 68020. GCC acepta esta opción, 
 
 Genera salida para un CPU32. Es el valor predeterminado cuando el compilador se configura para sistemas basados en CPU32. Equivale a `-march=cpu32`.
 
-Utilice esta opción para microcontroladores con núcleo CPU32 o CPU32+, incluidos 68330, 68331, 68332, 68333, 68334, 68336, 68340, 68341, 68349 y 68360.
+Utilícese esta opción para microcontroladores con núcleo CPU32 o CPU32+, incluidos 68330, 68331, 68332, 68333, 68334, 68336, 68340, 68341, 68349 y 68360.
 
 <!-- @opindex mfidoa -->
 
@@ -7793,7 +7793,7 @@ Genera código para un Fido A.
 
 Genera salida para una CPU ColdFire 520X. Es el valor predeterminado cuando el compilador se configura para sistemas basados en 520X. Equivale a `-mcpu=5206` y actualmente está obsoleta en favor de esta opción.
 
-Utilice esta opción para microcontroladores con núcleo 5200, incluidos MCF5202, MCF5203, MCF5204 y MCF5206.
+Utilícese esta opción para microcontroladores con núcleo 5200, incluidos MCF5202, MCF5203, MCF5204 y MCF5206.
 
 <!-- @opindex m5206e -->
 
@@ -7913,11 +7913,11 @@ Controla el uso de instrucciones de campos de bits. Las opciones `-m68000`, `-mc
 
 Controla el uso de una convención de llamada a funciones diferente, en la que las funciones que reciben un número fijo de argumentos retornan mediante la instrucción `rtd`, que retira sus argumentos de la pila al retornar. Ahorra una instrucción en el llamador, porque no necesita retirar allí los argumentos.
 
-Esta convención de llamada es incompatible con la utilizada normalmente en Unix, por lo que no puede utilizarla si necesita llamar a bibliotecas compiladas con el compilador Unix.
+Esta convención de llamada es incompatible con la utilizada normalmente en Unix, por lo que no puede utilizarse si se necesita llamar a bibliotecas compiladas con el compilador Unix.
 
 Además, debe proporcionar prototipos de función para todas las funciones que reciben un número variable de argumentos (incluida `printf`); de lo contrario, se genera código incorrecto para las llamadas a esas funciones.
 
-Además, se obtiene código gravemente incorrecto si llama a una función con demasiados argumentos. (Normalmente, los argumentos adicionales se ignoran sin consecuencias).
+Además, se obtiene código gravemente incorrecto si se llama a una función con demasiados argumentos. (Normalmente, los argumentos adicionales se ignoran sin consecuencias).
 
 La instrucción `rtd` está admitida por los procesadores 68010, 68020, 68030, 68040, 68060 y CPU32, pero no por 68000 o 5200.
 
@@ -7933,7 +7933,7 @@ El valor predeterminado es `-mno-rtd`.
 
 Controla si GCC alinea las variables `int`, `long`, `long long`, `float`, `double` y `long double` a un límite de 32 bits (`-malign-int`) o de 16 bits (`-mno-align-int`). Alinear a 32 bits produce código algo más rápido en procesadores con buses de 32 bits a costa de más memoria.
 
-**Advertencia:** si utiliza `-malign-int`, GCC alinea las estructuras que contienen los tipos anteriores de modo diferente al de la mayoría de las especificaciones de ABI publicadas para m68k.
+**Advertencia:** si se utiliza `-malign-int`, GCC alinea las estructuras que contienen los tipos anteriores de modo diferente al de la mayoría de las especificaciones de ABI publicadas para m68k.
 
 <!-- @opindex mpcrel -->
 
@@ -8005,7 +8005,7 @@ relocation truncated to fit: R_68K_GOT16O foobar
 
 Si sucede, debe recompilar el código con `-mxgot`. Debería funcionar entonces con GOT muy grandes. Sin embargo, el código generado con `-mxgot` es menos eficiente, pues necesita cuatro instrucciones para obtener el valor de un símbolo global.
 
-Obsérvese que algunos enlazadores, incluidas versiones más recientes del enlazador GNU, pueden crear varias GOT y ordenar sus entradas. Con uno de ellos solo debería necesitar `-mxgot` al compilar un único archivo objeto que accede a más de 8192 entradas GOT. Muy pocos lo hacen.
+Cabe señalar que algunos enlazadores, incluidas versiones más recientes del enlazador GNU, pueden crear varias GOT y ordenar sus entradas. Con uno de ellos solo debería necesitar `-mxgot` al compilar un único archivo objeto que accede a más de 8192 entradas GOT. Muy pocos lo hacen.
 
 Estas opciones no tienen efecto salvo que GCC genere código independiente de posición.
 
@@ -8380,7 +8380,7 @@ Los nombres de la forma `nf2_1` se refieren a procesadores con FPU a la mitad de
 
 GCC define dos macros a partir del valor de esta opción. La primera es `_MIPS_ARCH`, que da el nombre de la arquitectura objetivo como cadena. La segunda tiene la forma `_MIPS_ARCH_foo`, donde foo es el valor de `_MIPS_ARCH` en mayúsculas. Por ejemplo, `-march=r2000` establece `_MIPS_ARCH` en `"r2000"` y define la macro `_MIPS_ARCH_R2000`.
 
-Obsérvese que la macro `_MIPS_ARCH` utiliza los nombres de procesador indicados anteriormente. Es decir, tiene el prefijo completo y no abrevia `000` como `k`. En el caso de `from-abi`, la macro nombra la arquitectura resuelta (`"mips1"` o `"mips3"`). Nombra la arquitectura predeterminada cuando no se proporciona `-march`.
+Cabe señalar que la macro `_MIPS_ARCH` utiliza los nombres de procesador indicados anteriormente. Es decir, tiene el prefijo completo y no abrevia `000` como `k`. En el caso de `from-abi`, la macro nombra la arquitectura resuelta (`"mips1"` o `"mips3"`). Nombra la arquitectura predeterminada cuando no se proporciona `-march`.
 
 <!-- @opindex mtune -->
 
@@ -8538,11 +8538,11 @@ Alias de `-minterlink-compressed` y `-mno-interlink-compressed`. Estas opciones 
 
 Genera código para la ABI indicada.
 
-Obsérvese que EABI tiene una variante de 32 bits y otra de 64 bits. GCC genera normalmente código de 64 bits al seleccionar una arquitectura de 64 bits, pero puede utilizar `-mgp32` para obtener código de 32 bits.
+Cabe señalar que EABI tiene una variante de 32 bits y otra de 64 bits. GCC genera normalmente código de 64 bits al seleccionar una arquitectura de 64 bits, pero puede utilizar `-mgp32` para obtener código de 32 bits.
 
 Para información sobre la ABI O64, véase https://gcc.gnu.org/projects/mipso64-abi.html.
 
-GCC admite una variante de la ABI o32 en la que los registros de coma flotante tienen 64 bits en lugar de 32. Puede seleccionar esta combinación mediante `-mabi=32` `-mfp64`. Esta ABI depende de las instrucciones `mthc1` y `mfhc1` y, por ello, solo se admite para procesadores MIPS32R2, MIPS32R3 y MIPS32R5.
+GCC admite una variante de la ABI o32 en la que los registros de coma flotante tienen 64 bits en lugar de 32. Se puede seleccionar esta combinación mediante `-mabi=32` `-mfp64`. Esta ABI depende de las instrucciones `mthc1` y `mfhc1` y, por ello, solo se admite para procesadores MIPS32R2, MIPS32R3 y MIPS32R5.
 
 Las asignaciones de registros para argumentos y valores de retorno permanecen iguales, pero cada valor escalar se pasa en un único registro de 64 bits en lugar de un par de registros de 32 bits. Por ejemplo, los valores escalares de coma flotante se retornan solo en `$f0`, no en un par `$f0`/`$f1`. El conjunto de registros preservados por las llamadas también permanece igual, en el sentido de que se guardan los registros de doble precisión de número par.
 
@@ -8586,7 +8586,7 @@ Tradicionalmente todo el código `-mabicalls` ha sido independiente de posición
 
 Presupone (o no) que los enlazadores estático y dinámico admiten PLT y reubicaciones de copia. Solo afecta a `-mno-shared -mabicalls`. Para la ABI n64, no tiene efecto sin `-msym32`.
 
-Puede establecer `-mplt` como valor predeterminado configurando GCC con `--with-mips-plt`. En otro caso, el valor predeterminado es `-mno-plt`.
+Se puede establecer `-mplt` como valor predeterminado configurando GCC con `--with-mips-plt`. En otro caso, el valor predeterminado es `-mno-plt`.
 
 <!-- @opindex mxgot -->
 
@@ -8610,9 +8610,9 @@ relocation truncated to fit: R_MIPS_GOT16 foobar
 
 <!-- @end smallexample -->
 
-Si sucede, debería recompilar su código con `-mxgot`. Funciona con GOT muy grandes, aunque el código es menos eficiente, ya que necesita tres instrucciones para obtener el valor de un símbolo global.
+Si sucede, conviene recompilar el código con `-mxgot`. Funciona con GOT muy grandes, aunque el código es menos eficiente, ya que necesita tres instrucciones para obtener el valor de un símbolo global.
 
-Obsérvese que algunos enlazadores pueden crear varias GOT. Con uno de ellos solo debería necesitar `-mxgot` cuando un único archivo objeto accede a más de 64k de entradas GOT. Muy pocos lo hacen.
+Cabe señalar que algunos enlazadores pueden crear varias GOT. Con uno de ellos solo debería necesitar `-mxgot` cuando un único archivo objeto accede a más de 64k de entradas GOT. Muy pocos lo hacen.
 
 Estas opciones no tienen efecto salvo que GCC genere código independiente de posición.
 
@@ -8726,7 +8726,7 @@ El valor predeterminado es `-mnan=legacy` salvo que GCC se haya configurado con 
 
 Utiliza (o no) las instrucciones `ll`, `sc` y `sync` para implementar funciones incorporadas de memoria atómica. Cuando no se especifica ninguna de las dos opciones, GCC utiliza las instrucciones si la arquitectura objetivo las admite.
 
-`-mllsc` es útil si el entorno de ejecución puede emular las instrucciones, y `-mno-llsc` puede ser útil al compilar para ISA no estándar. Puede establecer cualquiera de las dos opciones como predeterminada configurando GCC con `--with-llsc` y `--without-llsc`, respectivamente. `--with-llsc` es el valor predeterminado de algunas configuraciones; véase la documentación de instalación.
+`-mllsc` es útil si el entorno de ejecución puede emular las instrucciones, y `-mno-llsc` puede ser útil al compilar para ISA no estándar. Se puede establecer cualquiera de las dos opciones como predeterminada configurando GCC con `--with-llsc` y `--without-llsc`, respectivamente. `--with-llsc` es el valor predeterminado de algunas configuraciones; véase la documentación de instalación.
 
 <!-- @opindex mdsp -->
 
@@ -8965,7 +8965,7 @@ La opción `-G` predeterminada depende de la configuración.
 
 Extiende (o no) el comportamiento de `-G` también a los datos locales, como las variables estáticas de C. `-mlocal-sdata` es el valor predeterminado para todas las configuraciones.
 
-Si el enlazador informa de que una aplicación utiliza demasiados datos pequeños, puede intentar reconstruir las partes menos críticas para el rendimiento con `-mno-local-sdata`. También puede compilar bibliotecas grandes con `-mno-local-sdata`, de modo que dejen más espacio para el programa principal.
+Si el enlazador informa de que una aplicación utiliza demasiados datos pequeños, puede intentar reconstruir las partes menos críticas para el rendimiento con `-mno-local-sdata`. También pueden compilarse bibliotecas grandes con `-mno-local-sdata`, de modo que dejen más espacio para el programa principal.
 
 
 <!-- @opindex mextern-sdata -->
@@ -8978,9 +8978,9 @@ Si el enlazador informa de que una aplicación utiliza demasiados datos pequeño
 
 Supone (o no) que los datos definidos externamente se encuentran en una sección de datos pequeños si su tamaño está dentro del límite de `-G`. `-mextern-sdata` es el valor predeterminado para todas las configuraciones.
 
-Si compila un módulo *Mod* con `-mextern-sdata -G num -mgpopt` y *Mod* hace referencia a una variable *Var* que no supera *num* bytes, debe asegurarse de que *Var* se coloque en una sección de datos pequeños. Si *Var* está definida en otro módulo, debe compilar dicho módulo con un valor de `-G` suficientemente alto o adjuntar un atributo `section` a la definición de *Var*. Si *Var* es un símbolo común, debe enlazar la aplicación con un valor de `-G` suficientemente alto.
+Si se compila un módulo *Mod* con `-mextern-sdata -G num -mgpopt` y *Mod* hace referencia a una variable *Var* que no supera *num* bytes, hay que asegurarse de que *Var* se coloque en una sección de datos pequeños. Si *Var* está definida en otro módulo, se debe compilar dicho módulo con un valor de `-G` suficientemente alto o adjuntar un atributo `section` a la definición de *Var*. Si *Var* es un símbolo común, debe enlazar la aplicación con un valor de `-G` suficientemente alto.
 
-La forma más sencilla de satisfacer estas restricciones consiste en compilar y enlazar todos los módulos con la misma opción `-G`. Sin embargo, puede querer construir una biblioteca que admita distintos límites de datos pequeños. Para ello, compile la biblioteca con el valor de `-G` más alto admitido y utilice además `-mno-extern-sdata` para impedir que la biblioteca haga suposiciones sobre los datos definidos externamente.
+La forma más sencilla de satisfacer estas restricciones consiste en compilar y enlazar todos los módulos con la misma opción `-G`. Sin embargo, puede querer construir una biblioteca que admita distintos límites de datos pequeños. Para ello, compílese la biblioteca con el valor de `-G` más alto admitido y utilícese además `-mno-extern-sdata` para impedir que la biblioteca haga suposiciones sobre los datos definidos externamente.
 
 
 <!-- @opindex mgpopt -->
@@ -9096,7 +9096,7 @@ El valor predeterminado es `-mcheck-zero-division`.
 
 ### -mdivide-breaks
 
-Los sistemas MIPS comprueban la división por cero generando una trampa condicional o una instrucción break. El uso de trampas produce código más pequeño, pero solo se admite en MIPS II y posteriores. Además, algunas versiones del kernel Linux tienen un error que impide que la trampa genere la señal correcta (`SIGFPE`). Utilice `-mdivide-traps` para permitir trampas condicionales en arquitecturas que las admiten y `-mdivide-breaks` para forzar el uso de instrucciones break.
+Los sistemas MIPS comprueban la división por cero generando una trampa condicional o una instrucción break. El uso de trampas produce código más pequeño, pero solo se admite en MIPS II y posteriores. Además, algunas versiones del kernel Linux tienen un error que impide que la trampa genere la señal correcta (`SIGFPE`). Utilícese `-mdivide-traps` para permitir trampas condicionales en arquitecturas que las admiten y `-mdivide-breaks` para forzar el uso de instrucciones break.
 
 El valor predeterminado suele ser `-mdivide-traps`, pero puede modificarse al configurar GCC mediante `--with-divide=breaks`. Las comprobaciones de división por cero pueden deshabilitarse completamente con `-mno-check-zero-division`.
 
@@ -9750,7 +9750,7 @@ Utiliza las características temporales del tipo de CPU indicado al planificar i
 
 ### -mno-return-pointer-on-d0
 
-Al generar una función que devuelve un puntero, devuelve el puntero tanto en `a0` como en `d0`. De lo contrario, el puntero solo se devuelve en `a0`, y los intentos de llamar a tales funciones sin un prototipo producen errores. Obsérvese que esta opción está activada de forma predeterminada; utilice `-mno-return-pointer-on-d0` para desactivarla.
+Al generar una función que devuelve un puntero, devuelve el puntero tanto en `a0` como en `d0`. De lo contrario, el puntero solo se devuelve en `a0`, y los intentos de llamar a tales funciones sin un prototipo producen errores. Cabe señalar que esta opción está activada de forma predeterminada; utilícese `-mno-return-pointer-on-d0` para desactivarla.
 
 
 <!-- @opindex mno-crt0 -->
@@ -9996,14 +9996,14 @@ Añade el prefijo `.lower` a los nombres de sección al compilar con `-mcode-reg
 
 ### -msilicon-errata=name[,name…]
 
-Esta opción pasa una solicitud al ensamblador para habilitar las correcciones de las erratas del silicio indicadas. Consulte la documentación del ensamblador para más detalles.
+Esta opción pasa una solicitud al ensamblador para habilitar las correcciones de las erratas del silicio indicadas. Consúltese la documentación del ensamblador para más detalles.
 
 
 <!-- @opindex msilicon-errata-warn -->
 
 ### -msilicon-errata-warn=name[,name…]
 
-Esta opción pasa una solicitud al ensamblador para habilitar mensajes de advertencia cuando pueda ser necesario aplicar una errata de silicio indicada. Consulte la documentación del ensamblador para más detalles.
+Esta opción pasa una solicitud al ensamblador para habilitar mensajes de advertencia cuando pueda ser necesario aplicar una errata de silicio indicada. Consúltese la documentación del ensamblador para más detalles.
 
 
 <!-- @opindex mwarn-devices-csv -->
@@ -10520,7 +10520,7 @@ Habilita o deshabilita las optimizaciones de ejecución particionada. Esta opci�
 
 Para `-mno-soft-stack` (el valor predeterminado, salvo que se haya especificado `-mgomp`), utiliza pilas «nativas» PTX, es decir, genera código que utiliza directamente memoria `.local` o `alloca` de PTX para el almacenamiento de pila. A menos que estén activas `-mptx=7.3` o superior y `-march=sm_52` o superior, no se admiten las matrices de longitud variable ni la asignación dinámica de memoria en la pila con `alloca`.
 
-Para `-msoft-stack` (implicada por `-mgomp`), genera código que no utiliza directamente memoria `.local` ni `alloca` de PTX para el almacenamiento de pila. En su lugar, se mantiene explícitamente un puntero de pila por warp. Esto permite la asignación de pila de longitud variable (con matrices de longitud variable o `alloca`) y, cuando se utiliza memoria global como almacenamiento subyacente, permite acceder a las variables automáticas desde otros hilos o mediante instrucciones atómicas. Esta variante de generación de código se utiliza para la descarga de trabajo de OpenMP, pero la opción se expone por separado para probar el compilador; para generar código adecuado para enlazarlo con programas que utilizan descarga de trabajo de OpenMP, utilice `-mgomp`.
+Para `-msoft-stack` (implicada por `-mgomp`), genera código que no utiliza directamente memoria `.local` ni `alloca` de PTX para el almacenamiento de pila. En su lugar, se mantiene explícitamente un puntero de pila por warp. Esto permite la asignación de pila de longitud variable (con matrices de longitud variable o `alloca`) y, cuando se utiliza memoria global como almacenamiento subyacente, permite acceder a las variables automáticas desde otros hilos o mediante instrucciones atómicas. Esta variante de generación de código se utiliza para la descarga de trabajo de OpenMP, pero la opción se expone por separado para probar el compilador; para generar código adecuado para enlazarlo con programas que utilizan descarga de trabajo de OpenMP, utilícese `-mgomp`.
 
 
 
@@ -10824,7 +10824,7 @@ Busca la biblioteca denominada *library* después de la biblioteca de C, permiti
 
 ### --crt0=[none|minimal|hosted|semihost]
 
-Sustituye el nombre predeterminado `crt0.o` por `crt0-variant.o`. La variante `none` no proporciona ningún código de inicio, permitiendo proporcionar el propio. `minimal` realiza la preparación básica de memoria pero no invoca ningún constructor. Cuando no se proporciona la opción `-crt0`, el código de inicialización predeterminado añade llamadas a todos los constructores. `hosted` añade una llamada a `exit` cuando retorna `main`. `semihost` accede a un parámetro de línea de órdenes suministrado a través de la interfaz de semihosting y lo divide en argumentos en los límites de espacios en blanco, pasando la matriz de cadenas resultante a `main` en `argc` y `argv`. En algunos objetivos, entre ellos AArch64, ARC, ARM, LoongArch, M680x0, RISC-V, SH y x86, `semihost` también captura excepciones de hardware e imprime información en la consola. Obsérvese que `--crt0=semihost` depende de las API proporcionadas por `--oslib=semihost`.
+Sustituye el nombre predeterminado `crt0.o` por `crt0-variant.o`. La variante `none` no proporciona ningún código de inicio, permitiendo proporcionar el propio. `minimal` realiza la preparación básica de memoria pero no invoca ningún constructor. Cuando no se proporciona la opción `-crt0`, el código de inicialización predeterminado añade llamadas a todos los constructores. `hosted` añade una llamada a `exit` cuando retorna `main`. `semihost` accede a un parámetro de línea de órdenes suministrado a través de la interfaz de semihosting y lo divide en argumentos en los límites de espacios en blanco, pasando la matriz de cadenas resultante a `main` en `argc` y `argv`. En algunos objetivos, entre ellos AArch64, ARC, ARM, LoongArch, M680x0, RISC-V, SH y x86, `semihost` también captura excepciones de hardware e imprime información en la consola. Cabe señalar que `--crt0=semihost` depende de las API proporcionadas por `--oslib=semihost`.
 
 
 <!-- @opindex printf -->
@@ -10868,7 +10868,7 @@ Estas opciones de línea de órdenes están definidas para el objetivo PRU:
 
 Enlaza con un entorno de ejecución mínimo. Esto puede reducir significativamente el tamaño del binario ELF final, pero se eliminan algunas características del entorno de ejecución estándar de C.
 
-Esta opción deshabilita el soporte de inicializadores estáticos y constructores. Tenga en cuenta que el compilador aún podría generar código con inicializadores estáticos y constructores. Corresponde al programador asegurarse de que el programa fuente no utilice esas características.
+Esta opción deshabilita el soporte de inicializadores estáticos y constructores. Debe tenerse en cuenta que el compilador aún podría generar código con inicializadores estáticos y constructores. Corresponde al programador asegurarse de que el programa fuente no utilice esas características.
 
 El código de inicio mínimo no pasa los argumentos `argc` y `argv` a `main`, por lo que esta última debe declararse como `int main (void)`. Esto ya es la norma en la mayoría de los proyectos de firmware.
 
@@ -10990,7 +10990,7 @@ Establece el coste de las bifurcaciones en aproximadamente *n* instrucciones.
 
 Especifica la convención de llamadas para enteros y coma flotante. *ABI-string* contiene dos partes: el tamaño de los tipos enteros y los registros utilizados para los tipos de coma flotante. Por ejemplo, `-march=rv64ifd -mabi=lp64d` significa que `long` y los punteros son de 64 bits (lo que define implícitamente `int` como de 32 bits) y que los valores de coma flotante de hasta 64 bits de anchura se pasan en registros F. Compárese con `-march=rv64ifd -mabi=lp64f`, que sigue permitiendo al compilador generar código que utilice las extensiones F y D, pero solo permite pasar en registros valores de coma flotante de hasta 32 bits; o con `-march=rv64ifd -mabi=lp64`, con la que no se pasan argumentos de coma flotante en registros.
 
-El valor predeterminado de este argumento depende del sistema; si desea una convención de llamadas específica, debe indicarla explícitamente. Las convenciones válidas son `ilp32`, `ilp32f`, `ilp32d`, `lp64`, `lp64f` y `lp64d`. Algunas convenciones de llamadas son imposibles de implementar en algunas ISA: por ejemplo, `-march=rv32if -mabi=ilp32d` no es válida porque la ABI requiere que se pasen valores de 64 bits en registros F, pero estos solo tienen 32 bits de anchura. También existe la ABI `ilp32e`, que solo puede utilizarse con la arquitectura `rv32e`, y la ABI `lp64e`, que solo puede utilizarse con `rv64e`. Estas ABI actualmente no están bien especificadas y están sujetas a cambios.
+El valor predeterminado de este argumento depende del sistema; si se desea una convención de llamadas específica, debe indicarse explícitamente. Las convenciones válidas son `ilp32`, `ilp32f`, `ilp32d`, `lp64`, `lp64f` y `lp64d`. Algunas convenciones de llamadas son imposibles de implementar en algunas ISA: por ejemplo, `-march=rv32if -mabi=ilp32d` no es válida porque la ABI requiere que se pasen valores de 64 bits en registros F, pero estos solo tienen 32 bits de anchura. También existe la ABI `ilp32e`, que solo puede utilizarse con la arquitectura `rv32e`, y la ABI `lp64e`, que solo puede utilizarse con `rv64e`. Estas ABI actualmente no están bien especificadas y están sujetas a cambios.
 
 
 <!-- @opindex mfdiv -->
@@ -11057,7 +11057,7 @@ El valor predeterminado es `-misa-spec=20191213`, salvo que GCC se haya configur
 
 ### -march=[ISA|Profile|Profile_ISA|processor-string]
 
-Genera código para una ISA o perfil RISC-V determinados, o una combinación de ellos (por ejemplo, `rv64im`, `rvi20u64`, `rvi20u64_zbb`). Los nombres de las ISA y los perfiles deben estar en minúsculas. Entre los ejemplos se incluyen `rv64i`, `rv32g`, `rv32e`, `rv32imaf`, `rva22u64` y `rva23u64`. Para combinar un perfil con nombre con extensiones ISA RISC-V opcionales, indique primero el perfil y añada después el nombre o los nombres de las extensiones utilizando un guion bajo como delimitador (por ejemplo, `rvi20u64_zca_zcb`, `rva23u64_zacas`). Además, se acepta un valor especial `help` (`-march=help`) para enumerar todas las extensiones admitidas.
+Genera código para una ISA o perfil RISC-V determinados, o una combinación de ellos (por ejemplo, `rv64im`, `rvi20u64`, `rvi20u64_zbb`). Los nombres de las ISA y los perfiles deben estar en minúsculas. Entre los ejemplos se incluyen `rv64i`, `rv32g`, `rv32e`, `rv32imaf`, `rva22u64` y `rva23u64`. Para combinar un perfil con nombre con extensiones ISA RISC-V opcionales, indíquese primero el perfil y añádase después el nombre o los nombres de las extensiones utilizando un guion bajo como delimitador (por ejemplo, `rvi20u64_zca_zcb`, `rva23u64_zacas`). Además, se acepta un valor especial `help` (`-march=help`) para enumerar todas las extensiones admitidas.
 
 `-march=unset` hace que el compilador ignore todas las opciones `-march=…` que aparezcan anteriormente en la línea de órdenes, comportándose como si nunca se hubiera pasado la opción. Esto es útil para garantizar que la arquitectura se tome de la opción `-mcpu`; se produce un error si no se proporciona ninguna opción `-mcpu` al utilizar `-march=unset`.
 
@@ -11291,7 +11291,7 @@ Las extensiones admitidas se enumeran a continuación:
 
 Cuando no se especifica `-march=`, GCC utiliza la configuración de `-mcpu`.
 
-Si no se especifica ni `-march` ni `-mcpu=`, el valor predeterminado de este argumento depende del sistema; si desea una extensión de arquitectura concreta, debe especificarla explícitamente.
+Si no se especifica ni `-march` ni `-mcpu=`, el valor predeterminado de este argumento depende del sistema; si se desea una extensión de arquitectura concreta, debe especificarse explícitamente.
 
 Cuando las especificaciones de RISC-V definen que una extensión depende de otras extensiones, GCC añade implícitamente las extensiones de las que depende al conjunto de extensiones habilitadas si no se añadieron explícitamente.
 
@@ -11358,7 +11358,7 @@ Utiliza la arquitectura del procesador indicado y optimiza la salida para dicho 
 
 <!-- Bloque 0138, invoke.texi 31187–31190 -->
 
-Obsérvese que `-mcpu` no prevalece sobre `-march` ni sobre `-mtune`.
+Cabe señalar que `-mcpu` no prevalece sobre `-march` ni sobre `-mtune`.
 
 <!-- @include riscv-mtune.texi -->
 
@@ -11421,7 +11421,7 @@ La elección `size` no está destinada a los usuarios finales. Se utiliza cuando
 
 Intenta mantener el límite de la pila alineado a un límite de 2 elevado a *num* bytes. Si no se especifica `-mpreferred-stack-boundary`, el valor predeterminado es 4 (16 bytes o 128 bits).
 
-**Advertencia:** si utiliza esta opción, debe construir todos los módulos con el mismo valor, incluidas todas las bibliotecas. Esto incluye las bibliotecas del sistema y los módulos de inicio.
+**Advertencia:** si se utiliza esta opción, se deben construir todos los módulos con el mismo valor, incluidas todas las bibliotecas. Esto incluye las bibliotecas del sistema y los módulos de inicio.
 
 <!-- @opindex msmall-data-limit -->
 
@@ -11717,7 +11717,7 @@ Especifica el núcleo RL78 objetivo. El valor predeterminado es el núcleo G14, 
 
 Si se establece esta opción, también selecciona el tipo de soporte de multiplicación por hardware que se utilizará, salvo que se sustituya mediante una opción `-mmul=none` explícita en la línea de órdenes. Así, especificar `-mcpu=g13` habilita el uso del periférico de multiplicación por hardware G13 y especificar `-mcpu=g10` deshabilita por completo el uso de multiplicaciones por hardware.
 
-Obsérvese que, aunque el núcleo RL78/G14 es el objetivo predeterminado, especificar `-mcpu=g14` o `-mcpu=rl78` en la línea de órdenes sí cambia el comportamiento de la cadena de herramientas, ya que también habilita el soporte de multiplicación por hardware G14. Si estas opciones no se especifican en la línea de órdenes, se utilizan rutinas de multiplicación por software, aunque el código tenga como objetivo el núcleo RL78. Esto se hace por compatibilidad hacia atrás con cadenas de herramientas anteriores que no disponían de soporte de multiplicación y división por hardware.
+Cabe señalar que, aunque el núcleo RL78/G14 es el objetivo predeterminado, especificar `-mcpu=g14` o `-mcpu=rl78` en la línea de órdenes sí cambia el comportamiento de la cadena de herramientas, ya que también habilita el soporte de multiplicación por hardware G14. Si estas opciones no se especifican en la línea de órdenes, se utilizan rutinas de multiplicación por software, aunque el código tenga como objetivo el núcleo RL78. Esto se hace por compatibilidad hacia atrás con cadenas de herramientas anteriores que no disponían de soporte de multiplicación y división por hardware.
 
 Además, se define una macro del preprocesador de C en función de la configuración de esta opción. Los valores posibles son: `__RL78_G10__`, `__RL78_G13__` o `__RL78_G14__`.
 
@@ -11809,9 +11809,9 @@ Las opciones `-mcpu` habilitan o deshabilitan automáticamente las siguientes op
 -mrop-protect
 ```
 
-Las opciones concretas establecidas para una CPU determinada varían entre versiones del compilador, en función de qué configuración parezca producir código óptimo para esa CPU; no reflejan necesariamente las capacidades reales del hardware. Si desea establecer una opción individual en un valor concreto, puede especificarla después de la opción `-mcpu`, como en `-mcpu=970 -mno-altivec`.
+Las opciones concretas establecidas para una CPU determinada varían entre versiones del compilador, en función de qué configuración parezca producir código óptimo para esa CPU; no reflejan necesariamente las capacidades reales del hardware. Si se desea establecer una opción individual en un valor concreto, puede especificarla después de la opción `-mcpu`, como en `-mcpu=970 -mno-altivec`.
 
-En AIX, las opciones `-maltivec` y `-mpowerpc64` no se habilitan ni deshabilitan actualmente mediante la opción `-mcpu`, porque AIX no admite por completo estas opciones. Puede habilitarlas o deshabilitarlas individualmente si está seguro de que funcionarán en su entorno.
+En AIX, las opciones `-maltivec` y `-mpowerpc64` no se habilitan ni deshabilitan actualmente mediante la opción `-mcpu`, porque AIX no admite por completo estas opciones. Pueden habilitarse o deshabilitarse individualmente si se tiene la certeza de que funcionarán en el entorno de ejecución.
 
 En los demás casos, recomendamos utilizar la opción `-mcpu=cpu_type` en lugar de las opciones que controlan la generación de instrucciones específicas.
 
@@ -12050,7 +12050,7 @@ El conjunto de instrucciones VSX (`-mvsx`) debe estar habilitado para utilizar e
 
 El valor predeterminado de `-mfloat128` está habilitado en sistemas PowerPC Linux que utilizan el conjunto de instrucciones VSX y deshabilitado en otros sistemas.
 
-Si utiliza el conjunto de instrucciones ISA 3.0 (`-mcpu=power9`) en un sistema de 64 bits, el soporte de coma flotante IEEE de 128 bits también habilita la generación de instrucciones de coma flotante IEEE de 128 bits de la ISA 3.0. En caso contrario, si no especifica la generación de instrucciones de la ISA 3.0 o si el objetivo es un sistema big-endian de 32 bits, la coma flotante IEEE de 128 bits se gestiona mediante emulación por software.
+Si se utiliza el conjunto de instrucciones ISA 3.0 (`-mcpu=power9`) en un sistema de 64 bits, el soporte de coma flotante IEEE de 128 bits también habilita la generación de instrucciones de coma flotante IEEE de 128 bits de la ISA 3.0. En caso contrario, si no especifica la generación de instrucciones de la ISA 3.0 o si el objetivo es un sistema big-endian de 32 bits, la coma flotante IEEE de 128 bits se gestiona mediante emulación por software.
 
 <!-- @opindex mfloat128-hardware -->
 
@@ -12093,11 +12093,11 @@ Genera código para entornos de 32 o 64 bits de objetivos Darwin y SVR4 (incluid
 ### -mno-sum-in-toc
 ### -mminimal-toc
 
-Modifica la generación de la TOC (tabla de contenidos, Table Of Contents), que se crea para cada archivo ejecutable. La opción `-mfull-toc` se selecciona de forma predeterminada. En ese caso, GCC asigna al menos una entrada de la TOC para cada referencia única a una variable no automática en su programa. GCC también coloca constantes de coma flotante en la TOC. Sin embargo, solo hay 16.384 entradas disponibles en la TOC.
+Modifica la generación de la TOC (tabla de contenidos, Table Of Contents), que se crea para cada archivo ejecutable. La opción `-mfull-toc` se selecciona de forma predeterminada. En ese caso, GCC asigna al menos una entrada de la TOC para cada referencia única a una variable no automática en el programa. GCC también coloca constantes de coma flotante en la TOC. Sin embargo, solo hay 16.384 entradas disponibles en la TOC.
 
-Si recibe un mensaje de error del enlazador que indica que ha desbordado el espacio disponible en la TOC, puede reducir la cantidad de espacio de la TOC utilizado mediante las opciones `-mno-fp-in-toc` y `-mno-sum-in-toc`. `-mno-fp-in-toc` impide que GCC coloque constantes de coma flotante en la TOC y `-mno-sum-in-toc` obliga a GCC a generar código para calcular la suma de una dirección y una constante en tiempo de ejecución, en lugar de colocar dicha suma en la TOC. Puede especificar una o ambas opciones. Cada una hace que GCC produzca código muy ligeramente más lento y más grande, a cambio de ahorrar espacio en la TOC.
+Si recibe un mensaje de error del enlazador que indica que ha desbordado el espacio disponible en la TOC, puede reducir la cantidad de espacio de la TOC utilizado mediante las opciones `-mno-fp-in-toc` y `-mno-sum-in-toc`. `-mno-fp-in-toc` impide que GCC coloque constantes de coma flotante en la TOC y `-mno-sum-in-toc` obliga a GCC a generar código para calcular la suma de una dirección y una constante en tiempo de ejecución, en lugar de colocar dicha suma en la TOC. Se puede especificar una o ambas opciones. Cada una hace que GCC produzca código muy ligeramente más lento y más grande, a cambio de ahorrar espacio en la TOC.
 
-Si sigue quedándose sin espacio en la TOC aun cuando especifica ambas opciones, especifique en su lugar `-mminimal-toc`. Esta opción hace que GCC cree una sola entrada de la TOC por cada archivo. Cuando especifica esta opción, GCC produce código más lento y más grande, pero que utiliza muy poco espacio de la TOC. Quizá desee utilizar esta opción únicamente en archivos que contengan código que se ejecuta con menor frecuencia.
+Si sigue quedándose sin espacio en la TOC aun cuando se especifican ambas opciones, especifíquese en su lugar `-mminimal-toc`. Esta opción hace que GCC cree una sola entrada de la TOC por cada archivo. Cuando se especifica esta opción, GCC produce código más lento y más grande, pero que utiliza muy poco espacio de la TOC. Quizá desee utilizar esta opción únicamente en archivos que contengan código que se ejecuta con menor frecuencia.
 
 <!-- @opindex maix64 -->
 
@@ -12144,7 +12144,7 @@ En Darwin de 64 bits, la alineación natural es la predeterminada y `-malign-pow
 
 ### -msoft-float
 ### -mhard-float
-Genera código que no utiliza (utiliza) el conjunto de registros de coma flotante. Se proporciona emulación de coma flotante por software si utiliza `-msoft-float` y pasa esta opción a GCC al enlazar.
+Genera código que no utiliza (utiliza) el conjunto de registros de coma flotante. Se proporciona emulación de coma flotante por software si se utiliza `-msoft-float` y pasa esta opción a GCC al enlazar.
 
 <!-- @opindex mmultiple -->
 
@@ -12152,7 +12152,7 @@ Genera código que no utiliza (utiliza) el conjunto de registros de coma flotant
 
 ### -mmultiple
 ### -mno-multiple
-Genera código que utiliza (no utiliza) las instrucciones de carga múltiple de palabras y almacenamiento múltiple de palabras. Estas instrucciones se generan de forma predeterminada en sistemas POWER y no se generan en sistemas PowerPC. No utilice `-mmultiple` en sistemas PowerPC little-endian, pues estas instrucciones no funcionan cuando el procesador está en modo little-endian. Las excepciones son PPC740 y PPC750, que permiten estas instrucciones en modo little-endian.
+Genera código que utiliza (no utiliza) las instrucciones de carga múltiple de palabras y almacenamiento múltiple de palabras. Estas instrucciones se generan de forma predeterminada en sistemas POWER y no se generan en sistemas PowerPC. No se utilice `-mmultiple` en sistemas PowerPC little-endian, pues estas instrucciones no funcionan cuando el procesador está en modo little-endian. Las excepciones son PPC740 y PPC750, que permiten estas instrucciones en modo little-endian.
 
 <!-- @opindex mupdate -->
 
@@ -12160,7 +12160,7 @@ Genera código que utiliza (no utiliza) las instrucciones de carga múltiple de 
 
 ### -mupdate
 ### -mno-update
-Genera código que utiliza (no utiliza) instrucciones de carga o almacenamiento que actualizan el registro base con la dirección de la posición de memoria calculada. Estas instrucciones se generan de forma predeterminada. Si utiliza `-mno-update`, hay un pequeño intervalo entre la actualización del puntero de pila y el almacenamiento de la dirección del marco anterior, lo que significa que el código que recorre los marcos de pila durante interrupciones o señales puede obtener datos corruptos.
+Genera código que utiliza (no utiliza) instrucciones de carga o almacenamiento que actualizan el registro base con la dirección de la posición de memoria calculada. Estas instrucciones se generan de forma predeterminada. Si se utiliza `-mno-update`, hay un pequeño intervalo entre la actualización del puntero de pila y el almacenamiento de la dirección del marco anterior, lo que significa que el código que recorre los marcos de pila durante interrupciones o señales puede obtener datos corruptos.
 
 <!-- @opindex mavoid-indexed-addresses -->
 
@@ -12562,7 +12562,7 @@ Marca (no marca) las llamadas a `__tls_get_addr` con una reubicación que especi
 
 ### -mrecip
 ### -mno-recip
-Esta opción habilita el uso de instrucciones de estimación del recíproco y de la raíz cuadrada recíproca con pasos adicionales de Newton-Raphson para aumentar la precisión, en lugar de efectuar una división o una raíz cuadrada y una división para argumentos de coma flotante. Debe utilizar `-ffast-math` al utilizar `-mrecip` (o al menos `-funsafe-math-optimizations`, `-ffinite-math-only`, `-freciprocal-math` y `-fno-trapping-math`). Obsérvese que, aunque el rendimiento por unidad de tiempo de la secuencia suele ser mayor que el de la instrucción no recíproca, la precisión puede disminuir hasta 2 ulp (es decir, el inverso de 1.0 es igual a 0.99999994) para raíces cuadradas recíprocas.
+Esta opción habilita el uso de instrucciones de estimación del recíproco y de la raíz cuadrada recíproca con pasos adicionales de Newton-Raphson para aumentar la precisión, en lugar de efectuar una división o una raíz cuadrada y una división para argumentos de coma flotante. Se debe utilizar `-ffast-math` al utilizar `-mrecip` (o al menos `-funsafe-math-optimizations`, `-ffinite-math-only`, `-freciprocal-math` y `-fno-trapping-math`). Cabe señalar que, aunque el rendimiento por unidad de tiempo de la secuencia suele ser mayor que el de la instrucción no recíproca, la precisión puede disminuir hasta 2 ulp (es decir, el inverso de 1.0 es igual a 0.99999994) para raíces cuadradas recíprocas.
 
 <!-- @opindex mrecip=opt -->
 
@@ -12617,7 +12617,7 @@ Genera (no genera) la instrucción `friz` cuando se utiliza `-funsafe-math-optim
 
 ### -mpointers-to-nested-functions
 ### -mno-pointers-to-nested-functions
-Genera (no genera) código para cargar el registro de cadena estática (`r11`) al llamar mediante un puntero en sistemas AIX y Linux de 64 bits donde un puntero a función apunta a un descriptor de 3 palabras que contiene la dirección de la función, el valor TOC que se cargará en `r2` y el valor de cadena estática que se cargará en `r11`. `-mpointers-to-nested-functions` está habilitada por defecto. No puede llamar mediante punteros a funciones anidadas ni punteros a funciones compiladas en otros lenguajes que utilicen la cadena estática si utiliza `-mno-pointers-to-nested-functions`.
+Genera (no genera) código para cargar el registro de cadena estática (`r11`) al llamar mediante un puntero en sistemas AIX y Linux de 64 bits donde un puntero a función apunta a un descriptor de 3 palabras que contiene la dirección de la función, el valor TOC que se cargará en `r2` y el valor de cadena estática que se cargará en `r11`. `-mpointers-to-nested-functions` está habilitada por defecto. No se puede llamar mediante punteros a funciones anidadas ni punteros a funciones compiladas en otros lenguajes que utilicen la cadena estática si se utiliza `-mno-pointers-to-nested-functions`.
 
 <!-- @opindex msave-toc-indirect -->
 
@@ -12788,9 +12788,9 @@ Almacena los datos (pero no el código) en formato big-endian. El valor predeter
 ### -msmall-data-limit=N
 Especifica el tamaño máximo en bytes de las variables globales y estáticas que pueden colocarse en el área de datos pequeños. Utilizar esta área puede producir código más pequeño y rápido, pero su tamaño es limitado y corresponde al programador asegurarse de que no se desborde. Además, cuando se utiliza el área de datos pequeños, uno de los registros RX (normalmente `r13`) se reserva para apuntar a esta área, de modo que deja de estar disponible para el compilador. Esto podría producir código más lento o más grande, o ambas cosas, si las variables se colocan en la pila en vez de mantenerse en este registro.
 
-Obsérvese que las variables comunes (variables que no se han inicializado) y las constantes no se colocan en el área de datos pequeños, ya que se asignan a otras secciones del ejecutable de salida.
+Cabe señalar que las variables comunes (variables que no se han inicializado) y las constantes no se colocan en el área de datos pequeños, ya que se asignan a otras secciones del ejecutable de salida.
 
-El valor predeterminado es cero, que deshabilita esta característica. Obsérvese que no se habilita por defecto con niveles de optimización más altos (`-O2`, etc.) debido a los efectos potencialmente perjudiciales de reservar un registro. Corresponde al programador experimentar y descubrir si esta característica beneficia a su programa. Véase la descripción de `-mpid` para saber cómo se selecciona el registro que contendrá el puntero al área de datos pequeños.
+El valor predeterminado es cero, que deshabilita esta característica. Cabe señalar que no se habilita por defecto con niveles de optimización más altos (`-O2`, etc.) debido a los efectos potencialmente perjudiciales de reservar un registro. Corresponde al programador experimentar y descubrir si esta característica beneficia al programa. Véase la descripción de `-mpid` para saber cómo se selecciona el registro que contendrá el puntero al área de datos pequeños.
 
 <!-- @opindex msim -->
 
@@ -12838,7 +12838,7 @@ Especifica que las funciones manejadoras de interrupciones deben preservar el re
 ### -mno-pid
 Habilita la generación de datos independientes de la posición. Cuando está habilitada, cualquier acceso a datos constantes se efectúa mediante un desplazamiento respecto de una dirección base contenida en un registro. Esto permite determinar en tiempo de ejecución la ubicación de los datos constantes sin requerir que se reubique el ejecutable, lo que beneficia a las aplicaciones empotradas con fuertes restricciones de memoria. Los datos modificables no se ven afectados por esta opción.
 
-Obsérvese que utilizar esta característica reserva un registro, normalmente `r13`, para la dirección base de los datos constantes. Esto puede producir código más lento o más grande, o ambas cosas, especialmente en funciones complicadas.
+Cabe señalar que utilizar esta característica reserva un registro, normalmente `r13`, para la dirección base de los datos constantes. Esto puede producir código más lento o más grande, o ambas cosas, especialmente en funciones complicadas.
 
 El registro concreto seleccionado para contener la dirección base de los datos constantes depende de si están habilitadas las opciones de línea de órdenes `-msmall-data-limit` o `-mint-register`, o ambas. Empezando por `r13` y descendiendo, los registros se asignan primero para satisfacer los requisitos de `-mint-register`, después de `-mpid` y finalmente de `-msmall-data-limit`. Así, es posible que el registro del área de datos pequeños sea `r8` si en la línea de órdenes se especifican tanto `-mint-register=4` como `-mpid`.
 
@@ -12864,7 +12864,7 @@ Impide que GCC emita un mensaje de advertencia si encuentra más de un manejador
 ### -mno-allow-string-insns
 Habilita o deshabilita el uso de las instrucciones de manipulación de cadenas `SMOVF`, `SCMPU`, `SMOVB`, `SMOVU`, `SUNTIL`, `SWHILE` y también la instrucción `RMPA`. Estas instrucciones pueden realizar precargas de datos, lo que no es seguro si se accede a un registro de E/S. (Véase la sección 12.2.7 del manual del usuario del grupo RX62N para más información).
 
-Por defecto se permiten estas instrucciones, pero GCC no puede detectar de manera fiable todas las circunstancias en las que una instrucción de cadena podría utilizarse para acceder a un registro de E/S, por lo que su uso no puede deshabilitarse automáticamente. En su lugar, depende del programador utilizar `-mno-allow-string-insns` si su programa accede al espacio de E/S.
+Por defecto se permiten estas instrucciones, pero GCC no puede detectar de manera fiable todas las circunstancias en las que una instrucción de cadena podría utilizarse para acceder a un registro de E/S, por lo que su uso no puede deshabilitarse automáticamente. En su lugar, depende del programador utilizar `-mno-allow-string-insns` si el programa accede al espacio de E/S.
 
 Cuando las instrucciones están habilitadas, GCC define el símbolo del preprocesador de C `__RX_ALLOW_STRING_INSNS__`; de lo contrario, define `__RX_DISALLOW_STRING_INSNS__`.
 
@@ -12874,7 +12874,7 @@ Cuando las instrucciones están habilitadas, GCC define el símbolo del preproce
 
 ### -mjsr
 ### -mno-jsr
-Utiliza únicamente (o no únicamente) instrucciones `JSR` para acceder a funciones. Esta opción puede utilizarse cuando el tamaño del código excede el alcance de las instrucciones `BSR`. Obsérvese que `-mno-jsr` no significa que no se utilice `JSR`, sino que puede utilizarse cualquier tipo de bifurcación.
+Utiliza únicamente (o no únicamente) instrucciones `JSR` para acceder a funciones. Esta opción puede utilizarse cuando el tamaño del código excede el alcance de las instrucciones `BSR`. Cabe señalar que `-mno-jsr` no significa que no se utilice `JSR`, sino que puede utilizarse cualquier tipo de bifurcación.
 
 <!-- @opindex mlra -->
 
@@ -12929,7 +12929,7 @@ Estas opciones controlan el tamaño del tipo `long double`. Un tamaño de 64 bit
 ### -mno-backchain
 Almacena (no almacena) la dirección del marco de la función llamante como puntero a la cadena de marcos anteriores (backchain) en el marco de pila de la función llamada. Puede ser necesaria una cadena de marcos anteriores para permitir la depuración mediante herramientas que no comprenden la información de marcos de llamada DWARF. Cuando está activa `-mno-packed-stack`, el puntero se almacena en la parte inferior del marco de pila; cuando está activa `-mpacked-stack`, se coloca en la palabra superior del área de guardado de registros de 96/160 bytes.
 
-En general, el código compilado con `-mbackchain` es compatible en las llamadas con el código compilado con `-mno-backchain`; sin embargo, utilizar la cadena de marcos anteriores para depuración normalmente requiere que todo el binario se construya con `-mbackchain`. Obsérvese que no se admite la combinación de `-mbackchain`, `-mpacked-stack` y `-mhard-float`. Para construir un kernel Linux, utilice `-msoft-float`.
+En general, el código compilado con `-mbackchain` es compatible en las llamadas con el código compilado con `-mno-backchain`; sin embargo, utilizar la cadena de marcos anteriores para depuración normalmente requiere que todo el binario se construya con `-mbackchain`. Cabe señalar que no se admite la combinación de `-mbackchain`, `-mpacked-stack` y `-mhard-float`. Para construir un kernel Linux, utilice `-msoft-float`.
 
 Por defecto no se mantiene la cadena de marcos anteriores.
 
@@ -12941,7 +12941,7 @@ Por defecto no se mantiene la cadena de marcos anteriores.
 ### -mno-packed-stack
 Utiliza (no utiliza) la disposición compacta de la pila. Cuando se especifica `-mno-packed-stack`, el compilador utiliza todos los campos del área de guardado de registros de 96/160 bytes únicamente para su finalidad predeterminada; los campos sin utilizar siguen ocupando espacio en la pila. Cuando se especifica `-mpacked-stack`, las posiciones de guardado de registros se empaquetan densamente en la parte superior del área de guardado de registros; el espacio sin utilizar se reutiliza para otras finalidades, permitiendo un uso más eficiente del espacio disponible en la pila. Sin embargo, cuando también está activa `-mbackchain`, la palabra superior del área de guardado se utiliza siempre para almacenar la cadena de marcos anteriores y el registro de dirección de retorno se guarda siempre dos palabras por debajo de dicha cadena.
 
-Mientras no se utilice la cadena de marcos de pila anteriores, el código generado con `-mpacked-stack` es compatible en las llamadas con el código generado con `-mno-packed-stack`. Obsérvese que algunas versiones de GCC 2.95 para S/390 o zSeries ajenas a la FSF generaban código que utiliza la cadena de marcos de pila anteriores en tiempo de ejecución, no solo para depuración. Dicho código no es compatible en las llamadas con código compilado con `-mpacked-stack`. Obsérvese también que no se admite la combinación de `-mbackchain`, `-mpacked-stack` y `-mhard-float`. Para construir un kernel Linux, utilice `-msoft-float`.
+Mientras no se utilice la cadena de marcos de pila anteriores, el código generado con `-mpacked-stack` es compatible en las llamadas con el código generado con `-mno-packed-stack`. Cabe señalar que algunas versiones de GCC 2.95 para S/390 o zSeries ajenas a la FSF generaban código que utiliza la cadena de marcos de pila anteriores en tiempo de ejecución, no solo para depuración. Dicho código no es compatible en las llamadas con código compilado con `-mpacked-stack`. Obsérvese también que no se admite la combinación de `-mbackchain`, `-mpacked-stack` y `-mhard-float`. Para construir un kernel Linux, utilícese `-msoft-float`.
 
 Por defecto no se utiliza la disposición compacta de la pila.
 
@@ -12959,7 +12959,7 @@ Genera (o no genera) código que utiliza la instrucción `bras` para efectuar ll
 
 ### -m64
 ### -m31
-Cuando se especifica `-m31`, genera código conforme a la ABI de GNU/Linux para S/390. Cuando se especifica `-m64`, genera código conforme a la ABI de GNU/Linux para zSeries. Esto permite a GCC, en particular, generar instrucciones de 64 bits. Para los objetivos `s390`, el valor predeterminado es `-m31`, mientras que para `s390x` es `-m64`. Obsérvese que `-m31` está obsoleta y se eliminará su soporte.
+Cuando se especifica `-m31`, genera código conforme a la ABI de GNU/Linux para S/390. Cuando se especifica `-m64`, genera código conforme a la ABI de GNU/Linux para zSeries. Esto permite a GCC, en particular, generar instrucciones de 64 bits. Para los objetivos `s390`, el valor predeterminado es `-m31`, mientras que para `s390x` es `-m64`. Cabe señalar que `-m31` está obsoleta y se eliminará su soporte.
 
 <!-- @opindex mzarch -->
 
@@ -12967,7 +12967,7 @@ Cuando se especifica `-m31`, genera código conforme a la ABI de GNU/Linux para 
 
 ### -mzarch
 ### -mesa
-Cuando se especifica `-mzarch`, genera código utilizando las instrucciones disponibles en z/Architecture. Cuando se especifica `-mesa`, genera código utilizando las instrucciones disponibles en ESA/390. Obsérvese que `-mesa` no es posible con `-m64`. Al generar código conforme a la ABI de GNU/Linux para S/390, el valor predeterminado es `-mesa`. Al generar código conforme a la ABI de GNU/Linux para zSeries, el valor predeterminado es `-mzarch`.
+Cuando se especifica `-mzarch`, genera código utilizando las instrucciones disponibles en z/Architecture. Cuando se especifica `-mesa`, genera código utilizando las instrucciones disponibles en ESA/390. Cabe señalar que `-mesa` no es posible con `-m64`. Al generar código conforme a la ABI de GNU/Linux para S/390, el valor predeterminado es `-mesa`. Al generar código conforme a la ABI de GNU/Linux para zSeries, el valor predeterminado es `-mzarch`.
 
 <!-- @opindex mhtm -->
 
@@ -13046,7 +13046,7 @@ Genera código que cambia (no cambia) los destinos predeterminados de las bifurc
 <!-- @opindex mno-main -->
 
 ### -mmain
-Para el objetivo SO TPF, utilice esta opción al enlazar para añadir el código de inicio y otras opciones del enlazador a fin de producir un objeto principal.
+Para el objetivo SO TPF, utilícese esta opción al enlazar para añadir el código de inicio y otras opciones del enlazador a fin de producir un objeto principal.
 
 <!-- @opindex mfused-madd -->
 
@@ -13083,13 +13083,13 @@ Emite una advertencia si la función llama a `alloca` o utiliza matrices de tama
 ### -mstack-size=stack-size
 ### -mno-stack-guard
 ### -mno-stack-size
-Si se habilitan estas opciones, el backend de S/390 emite instrucciones adicionales en el prólogo de la función que provocan una trampa si el tamaño de la pila está *stack-guard* bytes por encima de *stack-size* (recuerde que la pila en S/390 crece hacia abajo). Si se omite la opción *stack-guard*, se elige la menor potencia de 2 mayor que el tamaño del marco de la función compilada.
+Si se habilitan estas opciones, el backend de S/390 emite instrucciones adicionales en el prólogo de la función que provocan una trampa si el tamaño de la pila está *stack-guard* bytes por encima de *stack-size* (recuérdese que la pila en S/390 crece hacia abajo). Si se omite la opción *stack-guard*, se elige la menor potencia de 2 mayor que el tamaño del marco de la función compilada.
 
 Estas opciones están destinadas a ayudar a depurar problemas de desbordamiento de pila. El código emitido adicionalmente causa poca sobrecarga y, por tanto, también puede utilizarse en sistemas similares a los de producción sin una degradación importante del rendimiento.
 
 Los valores dados deben ser potencias exactas de 2 y *stack-size* debe ser mayor que *stack-guard* sin superar 64k. Para ser eficiente, el código adicional supone que la pila comienza en una dirección alineada al valor dado por *stack-size*.
 
-`-mstack-guard=` solo puede utilizarse junto con `-mstack-size=`. Puede sustituir estas opciones en la línea de órdenes mediante `-mno-stack-guard` y `-mno-stack-size`, respectivamente.
+`-mstack-guard=` solo puede utilizarse junto con `-mstack-size=`. Se pueden sustituirse estas opciones en la línea de órdenes mediante `-mno-stack-guard` y `-mno-stack-size`, respectivamente.
 
 <!-- @opindex mhotpatch -->
 
@@ -13106,7 +13106,7 @@ Esta opción puede sustituirse para funciones individuales mediante el atributo 
 
 ### -mpic-data-is-text-relative
 ### -mno-pic-data-is-text-relative
-Al compilar para S/390 con `-fpic` o `-fPIC`, GCC normalmente emite código utilizando direccionamiento relativo entre código y datos. Sin embargo, para el parcheado en caliente puede ser necesario introducir nuevas partes `.text` utilizando las secciones `.data` y `.bss` existentes. En este caso, utilice `-mno-pic-data-is-text-relative` para forzar en su lugar el direccionamiento mediante la GOT.
+Al compilar para S/390 con `-fpic` o `-fPIC`, GCC normalmente emite código utilizando direccionamiento relativo entre código y datos. Sin embargo, para el parcheado en caliente puede ser necesario introducir nuevas partes `.text` utilizando las secciones `.data` y `.bss` existentes. En este caso, utilícese `-mno-pic-data-is-text-relative` para forzar en su lugar el direccionamiento mediante la GOT.
 
 <!-- @opindex mstack-protector-guard -->
 
@@ -13388,7 +13388,7 @@ Compila código para el procesador en modo little-endian.
 <!-- @opindex mdalign -->
 
 ### -mdalign
-Alinea los double a límites de 64 bits. Obsérvese que esto cambia las convenciones de llamada, por lo que algunas funciones de la biblioteca estándar de C no funcionan a menos que primero la recompile con `-mdalign`.
+Alinea los double a límites de 64 bits. Cabe señalar que esto cambia las convenciones de llamada, por lo que algunas funciones de la biblioteca estándar de C no funcionan a menos que primero la recompile con `-mdalign`.
 
 <!-- @opindex mrelax -->
 
@@ -13408,7 +13408,7 @@ Habilita el uso de instrucciones de manipulación de bits en SH2A.
 <!-- @opindex mfmovd -->
 
 ### -mfmovd
-Habilita el uso de la instrucción `fmovd`. Consulte `-mdalign` para las restricciones de alineación.
+Habilita el uso de la instrucción `fmovd`. Consúltese `-mdalign` para las restricciones de alineación.
 
 <!-- @opindex mrenesas -->
 
@@ -13479,7 +13479,7 @@ Este parámetro impide el uso mixto de múltiples modelos atómicos, incluso si 
 <!-- @opindex mtas -->
 
 ### -mtas
-Genera el código de operación `tas.b` para `__atomic_test_and_set`. Obsérvese que, dependiendo de la configuración concreta de hardware y software, esto puede degradar el rendimiento general debido a los vaciados de línea de caché del operando que implica la instrucción `tas.b`. En procesadores SH4A multinúcleo, la instrucción `tas.b` debe utilizarse con precaución, pues puede provocar corrupción de datos para determinadas configuraciones de caché.
+Genera el código de operación `tas.b` para `__atomic_test_and_set`. Cabe señalar que, dependiendo de la configuración concreta de hardware y software, esto puede degradar el rendimiento general debido a los vaciados de línea de caché del operando que implica la instrucción `tas.b`. En procesadores SH4A multinúcleo, la instrucción `tas.b` debe utilizarse con precaución, pues puede provocar corrupción de datos para determinadas configuraciones de caché.
 
 <!-- @opindex mprefergot -->
 
@@ -13621,7 +13621,7 @@ Estas opciones están admitidas en Solaris 2:
 ### -mno-impure-text
 `-mimpure-text`, utilizada además de `-shared`, indica al compilador que no pase `-z text` al enlazador al enlazar un objeto compartido. Con esta opción puede enlazar código dependiente de la posición en un objeto compartido.
 
-`-mimpure-text` suprime el mensaje de error del enlazador «relocations remain against allocatable but non-writable sections» (quedan reubicaciones contra secciones asignables pero no escribibles). Sin embargo, las reubicaciones necesarias provocan copia en escritura, y el objeto compartido no se comparte realmente entre procesos. En lugar de utilizar `-mimpure-text`, debe compilar todo el código fuente con `-fpic` o `-fPIC`.
+`-mimpure-text` suprime el mensaje de error del enlazador «relocations remain against allocatable but non-writable sections» (quedan reubicaciones contra secciones asignables pero no escribibles). Sin embargo, las reubicaciones necesarias provocan copia en escritura, y el objeto compartido no se comparte realmente entre procesos. En lugar de utilizar `-mimpure-text`, se debe compilar todo el código fuente con `-fpic` o `-fPIC`.
 
 <!-- @opindex gsctf -->
 
@@ -13646,9 +13646,9 @@ Estas opciones `-m` están admitidas en SPARC:
 
 ### -mno-app-regs
 ### -mapp-regs
-Especifique `-mapp-regs` para generar salida utilizando los registros globales 2 a 4, que la ABI SPARC SVR4 reserva para aplicaciones. Al igual que el registro global 1, cada registro global del 2 al 4 se trata entonces como un registro asignable cuyo contenido puede ser modificado por las llamadas a funciones. Es el valor predeterminado.
+Especifíquese `-mapp-regs` para generar salida utilizando los registros globales 2 a 4, que la ABI SPARC SVR4 reserva para aplicaciones. Al igual que el registro global 1, cada registro global del 2 al 4 se trata entonces como un registro asignable cuyo contenido puede ser modificado por las llamadas a funciones. Es el valor predeterminado.
 
-Para ajustarse plenamente a la ABI SVR4 a costa de cierta pérdida de rendimiento, especifique `-mno-app-regs`. Debe compilar las bibliotecas y el software del sistema con esta opción.
+Para ajustarse plenamente a la ABI SVR4 a costa de cierta pérdida de rendimiento, especifíquese `-mno-app-regs`. Se debe compilar las bibliotecas y el software del sistema con esta opción.
 
 <!-- @opindex mflat -->
 
@@ -13674,9 +13674,9 @@ Genera salida que contiene instrucciones de coma flotante. Es el valor predeterm
 
 ### -mno-fpu
 ### -msoft-float
-Genera salida que contiene llamadas a biblioteca para coma flotante. **Advertencia:** las bibliotecas necesarias no están disponibles para todos los objetivos SPARC. Normalmente se utilizan las facilidades del compilador de C habitual de la máquina, pero esto no puede hacerse directamente en compilación cruzada. Debe tomar sus propias medidas para proporcionar funciones de biblioteca adecuadas para compilación cruzada. Los objetivos empotrados `sparc-*-aout` y `sparclite-*-*` sí proporcionan soporte de coma flotante por software.
+Genera salida que contiene llamadas a biblioteca para coma flotante. **Advertencia:** las bibliotecas necesarias no están disponibles para todos los objetivos SPARC. Normalmente se utilizan las facilidades del compilador de C habitual de la máquina, pero esto no puede hacerse directamente en compilación cruzada. Se debe tomar las medidas necesarias para proporcionar funciones de biblioteca adecuadas para compilación cruzada. Los objetivos empotrados `sparc-*-aout` y `sparclite-*-*` sí proporcionan soporte de coma flotante por software.
 
-`-msoft-float` cambia la convención de llamada en el archivo de salida; por tanto, solo es útil si compila *todo* un programa con esta opción. En particular, necesita compilar `libgcc.a`, la biblioteca que se distribuye con GCC, con `-msoft-float` para que esto funcione.
+`-msoft-float` cambia la convención de llamada en el archivo de salida; por tanto, solo es útil si se compila *todo* un programa con esta opción. En particular, es necesario compilar `libgcc.a`, la biblioteca que se distribuye con GCC, con `-msoft-float` para que esto funcione.
 
 <!-- @opindex mhard-quad-float -->
 
@@ -14156,7 +14156,7 @@ Habilita el soporte para alinear los tipos `double` y `long long` a límites de 
 
 ### -mbig-switch
 ### -mno-big-switch
-Genera código adecuado para tablas switch grandes. Utilice esta opción solo si el ensamblador o enlazador informa de bifurcaciones fuera de alcance dentro de una tabla switch.
+Genera código adecuado para tablas switch grandes. Utilícese esta opción solo si el ensamblador o enlazador informa de bifurcaciones fuera de alcance dentro de una tabla switch.
 
 <!-- @opindex mapp-regs -->
 
@@ -14258,12 +14258,12 @@ Habilita o deshabilita nuevos patrones de instrucciones para suma y resta de ent
 <!-- @opindex mdebug -->
 
 ### -mdebug
-Utilice esta opción al enlazar programas que realizan E/S de archivos y están destinados a ejecutarse en un objetivo MCM. Hace que se enlacen las bibliotecas `libc.a` y `libdebug.a`. Debe ejecutar el programa en el objetivo bajo el control del stub de depuración remota de GDB.
+Utilícese esta opción al enlazar programas que realizan E/S de archivos y están destinados a ejecutarse en un objetivo MCM. Hace que se enlacen las bibliotecas `libc.a` y `libdebug.a`. Se debe ejecutar el programa en el objetivo bajo el control del stub de depuración remota de GDB.
 
 <!-- @opindex msim -->
 
 ### -msim
-Utilice esta opción al enlazar programas que realizan E/S de archivos y están destinados a ejecutarse en el simulador. Hace que se enlacen `libc.a` y `libsim.a`.
+Utilícese esta opción al enlazar programas que realizan E/S de archivos y están destinados a ejecutarse en el simulador. Hace que se enlacen `libc.a` y `libsim.a`.
 
 <!-- @opindex mfpu -->
 
@@ -14281,7 +14281,7 @@ Genera código que contiene instrucciones de coma flotante. Es el valor predeter
 ### -msoft-float
 Genera código que contiene llamadas a biblioteca para coma flotante.
 
-`-msoft-float` cambia la convención de llamada en el archivo de salida; por tanto, solo es útil si compila *todo* un programa con esta opción. En particular, necesita compilar `libgcc.a`, la biblioteca distribuida con GCC, con `-msoft-float` para que funcione.
+`-msoft-float` cambia la convención de llamada en el archivo de salida; por tanto, solo es útil si se compila *todo* un programa con esta opción. En particular, es necesario compilar `libgcc.a`, la biblioteca distribuida con GCC, con `-msoft-float` para que funcione.
 
 <!-- @opindex mcpu -->
 
@@ -14841,7 +14841,7 @@ Las elecciones para *cpu-type* son las mismas que para `-march`. Además, `-mtun
 
 #### generic
 
-Produce código optimizado para los procesadores IA32/AMD64/EM64T más comunes. Si conoce la CPU en la que se ejecutará su código, debe utilizar la opción `-mtune` o `-march` correspondiente en lugar de `-mtune=generic`. Pero, si no sabe exactamente qué CPU tendrán los usuarios de su aplicación, debe utilizar esta opción.
+Produce código optimizado para los procesadores IA32/AMD64/EM64T más comunes. Si se conoce la CPU en la que se ejecutará el código, se debe utilizar la opción `-mtune` o `-march` correspondiente en lugar de `-mtune=generic`. Pero, si no sabe exactamente qué CPU tendrán los usuarios de la aplicación, se debe utilizar esta opción.
 
 A medida que se introducen nuevos procesadores en el mercado, cambia el comportamiento de esta opción. Por tanto, si actualiza a una versión más reciente de GCC, la generación de código controlada por esta opción cambiará para reflejar los procesadores más comunes en el momento de publicación de esa versión.
 
@@ -14849,7 +14849,7 @@ No existe la opción `-march=generic` porque `-march` indica el conjunto de inst
 
 #### intel
 
-Produce código optimizado para los procesadores Intel más actuales, que son Haswell y Silvermont para esta versión de GCC. Si conoce la CPU en la que se ejecutará su código, debe utilizar la opción `-mtune` o `-march` correspondiente en lugar de `-mtune=intel`. Pero, si desea que su aplicación funcione mejor tanto en Diamond Rapids como en Clearwater Forest, debe utilizar esta opción.
+Produce código optimizado para los procesadores Intel más actuales, que son Haswell y Silvermont para esta versión de GCC. Si se conoce la CPU en la que se ejecutará el código, se debe utilizar la opción `-mtune` o `-march` correspondiente en lugar de `-mtune=intel`. Pero, si se desea que la aplicación funcione mejor tanto en Diamond Rapids como en Clearwater Forest, se debe utilizar esta opción.
 
 A medida que se introducen nuevos procesadores Intel en el mercado, cambia el comportamiento de esta opción. Por tanto, si actualiza a una versión más reciente de GCC, la generación de código controlada por esta opción cambiará para reflejar los procesadores Intel más actuales en el momento de publicación de esa versión.
 
@@ -14913,7 +14913,7 @@ Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, 
 ### -msse4
 Admite funciones incorporadas y generación de código de MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1 y SSE4.2.
 
-Obsérvese que `-msse4` habilita el soporte tanto de SSE4.1 como de SSE4.2, mientras que `-mno-sse4` desactiva estas características; ninguna de las dos formas afecta al soporte de SSE4A, controlado por separado mediante `-msse4a`.
+Cabe señalar que `-msse4` habilita el soporte tanto de SSE4.1 como de SSE4.2, mientras que `-mno-sse4` desactiva estas características; ninguna de las dos formas afecta al soporte de SSE4A, controlado por separado mediante `-msse4a`.
 
 <!-- @opindex msse4a -->
 <!-- @opindex mno-sse4a -->
@@ -15424,7 +15424,7 @@ GCC suprime las instrucciones SSE cuando se utiliza `-mavx` (u otra opción que 
 #### sse,387
 #### sse+387
 #### both
-Intenta utilizar ambos conjuntos de instrucciones a la vez. Esto duplica efectivamente la cantidad de registros disponibles y, en chips con unidades de ejecución separadas para 387 y SSE, también los recursos de ejecución. Utilice esta opción con precaución, ya que todavía es experimental, pues el asignador de registros de GCC no modela bien las unidades funcionales separadas, lo que produce un rendimiento inestable.
+Intenta utilizar ambos conjuntos de instrucciones a la vez. Esto duplica efectivamente la cantidad de registros disponibles y, en chips con unidades de ejecución separadas para 387 y SSE, también los recursos de ejecución. Utilícese esta opción con precaución, ya que todavía es experimental, pues el asignador de registros de GCC no modela bien las unidades funcionales separadas, lo que produce un rendimiento inestable.
 
 <!-- @end table -->
 <!-- @opindex mieee-fp -->
@@ -15448,7 +15448,7 @@ Genera salida que contiene instrucciones 80387 para coma flotante.
 ### -msoft-float
 Genera salida que contiene llamadas a biblioteca para coma flotante.
 
-**Advertencia:** las bibliotecas necesarias no forman parte de GCC. Normalmente se utilizan las facilidades del compilador de C habitual de la máquina, pero esto no puede hacerse directamente en compilación cruzada. Debe tomar sus propias medidas para proporcionar funciones de biblioteca adecuadas para compilación cruzada.
+**Advertencia:** las bibliotecas necesarias no forman parte de GCC. Normalmente se utilizan las facilidades del compilador de C habitual de la máquina, pero esto no puede hacerse directamente en compilación cruzada. Se debe tomar las medidas necesarias para proporcionar funciones de biblioteca adecuadas para compilación cruzada.
 
 En máquinas donde una función devuelve resultados de coma flotante en la pila de registros 80387, pueden emitirse algunos códigos de operación de coma flotante incluso si se utiliza `-msoft-float`.
 
@@ -15466,7 +15466,7 @@ La opción `-mno-fp-ret-in-387` hace que tales valores se devuelvan en registros
 <!-- @opindex mfancy-math-387 -->
 
 ### -mno-fancy-math-387
-Algunos emuladores 387 no admiten las instrucciones `sin`, `cos` y `sqrt` para 387. Especifique esta opción para evitar generarlas. Esta opción se sustituye cuando `-march` indica que la CPU objetivo dispone siempre de una FPU y, por tanto, la instrucción no necesita emulación. Estas instrucciones no se generan a menos que también utilice `-funsafe-math-optimizations`.
+Algunos emuladores 387 no admiten las instrucciones `sin`, `cos` y `sqrt` para 387. Especifíquese esta opción para evitar generarlas. Esta opción se sustituye cuando `-march` indica que la CPU objetivo dispone siempre de una FPU y, por tanto, la instrucción no necesita emulación. Estas instrucciones no se generan a menos que también utilice `-funsafe-math-optimizations`.
 
 <!-- @opindex malign-double -->
 <!-- @opindex mno-align-double -->
@@ -15477,7 +15477,7 @@ Controla si GCC alinea las variables `double`, `long double` y `long long` a un 
 
 En x86-64, `-malign-double` está habilitada por defecto.
 
-**Advertencia:** si utiliza `-malign-double`, las estructuras que contienen los tipos anteriores se alinean de forma distinta a las especificaciones publicadas de la interfaz binaria de aplicaciones para x86-32 y no son compatibles binariamente con las estructuras del código compilado sin esa opción.
+**Advertencia:** si se utiliza `-malign-double`, las estructuras que contienen los tipos anteriores se alinean de forma distinta a las especificaciones publicadas de la interfaz binaria de aplicaciones para x86-32 y no son compatibles binariamente con las estructuras del código compilado sin esa opción.
 
 <!-- @opindex m96bit-long-double -->
 <!-- @opindex m128bit-long-double -->
@@ -15490,9 +15490,9 @@ Las arquitecturas modernas (Pentium y posteriores) prefieren que `long double` e
 
 En el compilador x86-64, `-m128bit-long-double` es la elección predeterminada, pues su ABI especifica que `long double` se alinea a un límite de 16 bytes.
 
-Obsérvese que ninguna de estas opciones añade precisión más allá del estándar x87 de 80 bits para un `long double`.
+Cabe señalar que ninguna de estas opciones añade precisión más allá del estándar x87 de 80 bits para un `long double`.
 
-**Advertencia:** si sustituye el valor predeterminado de la ABI objetivo, esto cambia el tamaño de las estructuras y matrices que contienen variables `long double`, además de modificar la convención de llamada de las funciones que reciben `long double`. Por tanto, no son compatibles binariamente con el código compilado sin esa opción.
+**Advertencia:** si se sustituye el valor predeterminado de la ABI objetivo, esto cambia el tamaño de las estructuras y matrices que contienen variables `long double`, además de modificar la convención de llamada de las funciones que reciben `long double`. Por tanto, no son compatibles binariamente con el código compilado sin esa opción.
 
 <!-- @opindex mlong-double-64 -->
 <!-- @opindex mlong-double-80 -->
@@ -15503,7 +15503,7 @@ Obsérvese que ninguna de estas opciones añade precisión más allá del están
 ### -mlong-double-128
 Estas opciones controlan el tamaño del tipo `long double`. Un tamaño de 64 bits hace que el tipo `long double` sea equivalente al tipo `double`. Es el valor predeterminado de la biblioteca C Bionic de 32 bits. Un tamaño de 128 bits hace que `long double` sea equivalente al tipo `__float128`. Es el valor predeterminado de la biblioteca C Bionic de 64 bits.
 
-**Advertencia:** si sustituye el valor predeterminado de la ABI objetivo, esto cambia el tamaño de las estructuras y matrices que contienen variables `long double`, además de modificar la convención de llamada de las funciones que reciben `long double`. Por tanto, no son compatibles binariamente con el código compilado sin esa opción.
+**Advertencia:** si se sustituye el valor predeterminado de la ABI objetivo, esto cambia el tamaño de las estructuras y matrices que contienen variables `long double`, además de modificar la convención de llamada de las funciones que reciben `long double`. Por tanto, no son compatibles binariamente con el código compilado sin esa opción.
 
 <!-- @opindex malign-data -->
 
@@ -15527,33 +15527,33 @@ Cuando se especifica `-mcmodel=medium` o `-mcmodel=large`, los objetos de datos 
 
 Usa una convención de llamada a funciones distinta: las funciones que reciben un número fijo de argumentos retornan con la instrucción `ret num`, que retira sus argumentos de la pila al retornar. Esto ahorra una instrucción en la función llamante, que ya no necesita retirar los argumentos de la pila.
 
-Puedes especificar que se llame a una función concreta con esta convención mediante el atributo de función `stdcall`. También puedes anular la opción `-mrtd` con el atributo de función `cdecl`. Véase [Atributos de función de x86](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/x86-Function-Attributes.html).
+Se puede especificar que se llame a una función concreta con esta convención mediante el atributo de función `stdcall`. También se puede anular la opción `-mrtd` con el atributo de función `cdecl`. Véase [Atributos de función de x86](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/x86-Function-Attributes.html).
 
-**Advertencia:** esta convención de llamada es incompatible con la que se usa habitualmente en Unix, por lo que no puedes utilizarla si necesitas llamar a bibliotecas compiladas con el compilador de Unix.
+**Advertencia:** esta convención de llamada es incompatible con la que se usa habitualmente en Unix, por lo que no puede utilizarse si se necesita llamar a bibliotecas compiladas con el compilador de Unix.
 
-Además, debes proporcionar prototipos para todas las funciones que acepten un número variable de argumentos (incluida `printf`); de lo contrario, se genera código incorrecto para las llamadas a esas funciones.
+Además, se deben proporcionar prototipos para todas las funciones que acepten un número variable de argumentos (incluida `printf`); de lo contrario, se genera código incorrecto para las llamadas a esas funciones.
 
 Si llamas a una función con demasiados argumentos, se genera código gravemente incorrecto. (Normalmente, los argumentos adicionales se ignoran sin consecuencias).
 
 <!-- @opindex mregparm -->
 ### -mregparm=num
 
-Controla cuántos registros se usan para pasar argumentos enteros. De forma predeterminada no se usa ningún registro para pasar argumentos, y pueden usarse como máximo 3. Puedes controlar este comportamiento para una función concreta mediante el atributo de función `regparm`. Véase [Atributos de función de x86](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/x86-Function-Attributes.html).
+Controla cuántos registros se usan para pasar argumentos enteros. De forma predeterminada no se usa ningún registro para pasar argumentos, y pueden usarse como máximo 3. Se puede controlar este comportamiento para una función concreta mediante el atributo de función `regparm`. Véase [Atributos de función de x86](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/x86-Function-Attributes.html).
 
-**Advertencia:** si usas esta opción y `num` no es cero, debes compilar todos los módulos con el mismo valor, incluidas todas las bibliotecas. Esto abarca las bibliotecas del sistema y los módulos de arranque.
+**Advertencia:** si se usa esta opción y `num` no es cero, se deben compilar todos los módulos con el mismo valor, incluidas todas las bibliotecas. Esto abarca las bibliotecas del sistema y los módulos de arranque.
 
 <!-- @opindex msseregparm -->
 ### -msseregparm
 
-Usa la convención de paso por registros SSE para argumentos y valores de retorno de tipo `float` y `double`. Puedes controlar este comportamiento para una función concreta mediante el atributo de función `sseregparm`. Véase [Atributos de función de x86](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/x86-Function-Attributes.html).
+Usa la convención de paso por registros SSE para argumentos y valores de retorno de tipo `float` y `double`. Se puede controlar este comportamiento para una función concreta mediante el atributo de función `sseregparm`. Véase [Atributos de función de x86](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/x86-Function-Attributes.html).
 
-**Advertencia:** si usas esta opción, debes compilar todos los módulos con el mismo valor, incluidas todas las bibliotecas. Esto abarca las bibliotecas del sistema y los módulos de arranque.
+**Advertencia:** si se usa esta opción, se deben compilar todos los módulos con el mismo valor, incluidas todas las bibliotecas. Esto abarca las bibliotecas del sistema y los módulos de arranque.
 
 <!-- @opindex mvect8-ret-in-mem -->
 <!-- @opindex mno-vect8-ret-in-mem -->
 ### -mvect8-ret-in-mem
 
-Devuelve vectores de 8 bytes en memoria en lugar de hacerlo en registros MMX. Es el comportamiento predeterminado en VxWorks para ajustarse a la ABI de los compiladores Sun Studio hasta la versión 12. Usa esta opción *solo* si necesitas mantener la compatibilidad con código existente generado por esas versiones anteriores del compilador o por versiones antiguas de GCC.
+Devuelve vectores de 8 bytes en memoria en lugar de hacerlo en registros MMX. Es el comportamiento predeterminado en VxWorks para ajustarse a la ABI de los compiladores Sun Studio hasta la versión 12. Úsese esta opción *solo* si se necesita mantener la compatibilidad con código existente generado por esas versiones anteriores del compilador o por versiones antiguas de GCC.
 
 <!-- @opindex mpc32 -->
 <!-- @opindex mpc64 -->
@@ -15566,7 +15566,7 @@ Devuelve vectores de 8 bytes en memoria en lugar de hacerlo en registros MMX. Es
 
 Fija la precisión de coma flotante del 80387 en 32, 64 u 80 bits. Con `-mpc32`, los significandos de los resultados de las operaciones en coma flotante se redondean a 24 bits (precisión simple); `-mpc64` los redondea a 53 bits (precisión doble) y `-mpc80` los redondea a 64 bits (precisión doble extendida), que es el valor predeterminado. Cuando se usa esta opción, el programador no tiene acceso a operaciones en coma flotante de mayor precisión sin configurar explícitamente la palabra de control de la FPU.
 
-Reducir el ajuste de redondeo de las operaciones en coma flotante por debajo de los 80 bits predeterminados puede acelerar algunos programas un 2 % o más. Ten en cuenta que algunas bibliotecas matemáticas dan por hecho que las operaciones en coma flotante de precisión extendida (80 bits) están habilitadas de forma predeterminada. Las rutinas de esas bibliotecas podrían sufrir una pérdida considerable de exactitud, típicamente por la llamada «cancelación catastrófica», si esta opción fija una precisión inferior a la extendida.
+Reducir el ajuste de redondeo de las operaciones en coma flotante por debajo de los 80 bits predeterminados puede acelerar algunos programas un 2 % o más. Debe tenerse en cuenta que algunas bibliotecas matemáticas dan por hecho que las operaciones en coma flotante de precisión extendida (80 bits) están habilitadas de forma predeterminada. Las rutinas de esas bibliotecas podrían sufrir una pérdida considerable de exactitud, típicamente por la llamada «cancelación catastrófica», si esta opción fija una precisión inferior a la extendida.
 
 <!-- @opindex mdaz-ftz -->
 <!-- @opindex mno-daz-ftz -->
@@ -15574,7 +15574,7 @@ Reducir el ajuste de redondeo de las operaciones en coma flotante por debajo de 
 
 ### -mno-daz-ftz
 
-Los indicadores FTZ (redondear a cero los resultados subnormales) y DAZ (tratar como cero los operandos subnormales) del registro MXCSR controlan los cálculos en coma flotante. Las opciones `-Ofast`, `-ffast-math` o `-funsafe-math-optimizations` normalmente enlazan código de arranque que activa estos indicadores, salvo al construir una biblioteca compartida (`-shared`). Puedes usar `-mdaz-ftz` y `-mno-daz-ftz` para activar o desactivar explícitamente el establecimiento de estos indicadores, con independencia de las demás opciones pasadas a GCC.
+Los indicadores FTZ (redondear a cero los resultados subnormales) y DAZ (tratar como cero los operandos subnormales) del registro MXCSR controlan los cálculos en coma flotante. Las opciones `-Ofast`, `-ffast-math` o `-funsafe-math-optimizations` normalmente enlazan código de arranque que activa estos indicadores, salvo al construir una biblioteca compartida (`-shared`). Se puede usar `-mdaz-ftz` y `-mno-daz-ftz` para activar o desactivar explícitamente el establecimiento de estos indicadores, con independencia de las demás opciones pasadas a GCC.
 
 <!-- @opindex mstackrealign -->
 <!-- @opindex mno-stackrealign -->
@@ -15593,7 +15593,7 @@ Emite código de sondeo de la pila en el prólogo de la función.
 
 Intenta mantener la pila alineada a un límite de 2 elevado a `num` bytes. Si no se especifica `-mpreferred-stack-boundary`, el valor predeterminado es 4 (16 bytes o 128 bits).
 
-**Advertencia:** al generar código para x86-64 con las extensiones SSE deshabilitadas, puedes usar `-mpreferred-stack-boundary=3` para mantener la pila alineada a 8 bytes. Dado que la ABI de x86-64 requiere una alineación de pila de 16 bytes, esta configuración es incompatible con la ABI y está pensada para entornos controlados donde el espacio de pila es una limitación importante. La opción produce código incorrecto cuando se llama con la pila desalineada a funciones compiladas para una alineación de 16 bytes, como las de una biblioteca estándar. En ese caso, las instrucciones SSE pueden provocar excepciones por accesos a memoria desalineados. Además, los argumentos variables de objetos alineados a 16 bytes (incluidos `long double` de x87 y `__int128`) se procesan incorrectamente, lo que produce resultados erróneos. Debes compilar todos los módulos con `-mpreferred-stack-boundary=3`, incluidas todas las bibliotecas. Esto abarca las bibliotecas del sistema y los módulos de arranque.
+**Advertencia:** al generar código para x86-64 con las extensiones SSE deshabilitadas, se puede usar `-mpreferred-stack-boundary=3` para mantener la pila alineada a 8 bytes. Dado que la ABI de x86-64 requiere una alineación de pila de 16 bytes, esta configuración es incompatible con la ABI y está pensada para entornos controlados donde el espacio de pila es una limitación importante. La opción produce código incorrecto cuando se llama con la pila desalineada a funciones compiladas para una alineación de 16 bytes, como las de una biblioteca estándar. En ese caso, las instrucciones SSE pueden provocar excepciones por accesos a memoria desalineados. Además, los argumentos variables de objetos alineados a 16 bytes (incluidos `long double` de x87 y `__int128`) se procesan incorrectamente, lo que produce resultados erróneos. Se debe compilar todos los módulos con `-mpreferred-stack-boundary=3`, incluidas todas las bibliotecas. Esto abarca las bibliotecas del sistema y los módulos de arranque.
 
 <!-- @opindex mincoming-stack-boundary -->
 ### -mincoming-stack-boundary=num
@@ -16175,7 +16175,7 @@ Al emitir un bucle de comparación e intercambio para las [funciones incorporada
 
 ### -mindirect-branch=choice
 
-Convierte las llamadas y los saltos indirectos según `choice`. El valor predeterminado es `keep`, que los deja sin cambios. `thunk` los convierte en una secuencia auxiliar (thunk) de llamada y retorno. `thunk-inline` usa esta secuencia insertada en línea. `thunk-extern` usa una secuencia externa, proporcionada en un archivo objeto independiente. Puedes controlar este comportamiento para una función concreta con el atributo `indirect_branch`. Véase [Atributos de función de x86](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/x86-Function-Attributes.html).
+Convierte las llamadas y los saltos indirectos según `choice`. El valor predeterminado es `keep`, que los deja sin cambios. `thunk` los convierte en una secuencia auxiliar (thunk) de llamada y retorno. `thunk-inline` usa esta secuencia insertada en línea. `thunk-extern` usa una secuencia externa, proporcionada en un archivo objeto independiente. Se puede controlar este comportamiento para una función concreta con el atributo `indirect_branch`. Véase [Atributos de función de x86](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/x86-Function-Attributes.html).
 
 `-mcmodel=large` es incompatible con `-mindirect-branch=thunk` y `-mindirect-branch=thunk-extern`, porque la función auxiliar podría no ser alcanzable en el modelo de código grande.
 
@@ -16185,7 +16185,7 @@ Convierte las llamadas y los saltos indirectos según `choice`. El valor predete
 
 ### -mfunction-return=choice
 
-Convierte los retornos de función según `choice`. El valor predeterminado es `keep`, que los deja sin cambios. `thunk` convierte el retorno en una secuencia auxiliar de llamada y retorno. `thunk-inline` usa esta secuencia insertada en línea. `thunk-extern` usa una secuencia externa, proporcionada en un archivo objeto independiente. Puedes controlar este comportamiento para una función concreta con el atributo `function_return`. Véase [Atributos de función de x86](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/x86-Function-Attributes.html).
+Convierte los retornos de función según `choice`. El valor predeterminado es `keep`, que los deja sin cambios. `thunk` convierte el retorno en una secuencia auxiliar de llamada y retorno. `thunk-inline` usa esta secuencia insertada en línea. `thunk-extern` usa una secuencia externa, proporcionada en un archivo objeto independiente. Se puede controlar este comportamiento para una función concreta con el atributo `function_return`. Véase [Atributos de función de x86](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/x86-Function-Attributes.html).
 
 `-mindirect-return=thunk-extern` es compatible con `-fcf-protection=branch`, porque la secuencia auxiliar externa puede habilitar la comprobación del flujo de control.
 
@@ -16216,7 +16216,7 @@ Añade el prefijo CS a call y jmp hacia la secuencia auxiliar indirecta con dest
 
 ### -mapx-inline-asm-use-gpr32
 
-Por defecto, las restricciones de ensamblador en línea no admiten el uso de EGPR, porque GCC no puede saber si las instrucciones de ensamblador admiten GP32. Si tu ensamblador en línea admite EGPR, usa `-mapx-inline-asm-use-gpr32`.
+Por defecto, las restricciones de ensamblador en línea no admiten el uso de EGPR, porque GCC no puede saber si las instrucciones de ensamblador admiten GP32. Si el ensamblador en línea admite EGPR, úsese `-mapx-inline-asm-use-gpr32`.
 
 <!-- @opindex mgather -->
 <!-- @opindex mno-gather -->
@@ -16328,7 +16328,7 @@ Sin `-fpic` ni `-fPIC`, usa siempre el puntero a la GOT para acceder a símbolos
 
 ### -mno-unroll-only-small-loops
 
-Controla el desenrollado conservador de bucles pequeños. Se activa de forma predeterminada con `-O2` y desenrolla una vez los bucles de menos de 4 instrucciones. Esto mejora el aprovechamiento de la etapa de decodificación de instrucciones de los procesadores modernos. Puedes desactivarlo con `-mno-unroll-only-small-loops`. También se desactiva si las opciones más generales `-funroll-loops` o `-funroll-all-loops` están activadas o se desactivan explícitamente.
+Controla el desenrollado conservador de bucles pequeños. Se activa de forma predeterminada con `-O2` y desenrolla una vez los bucles de menos de 4 instrucciones. Esto mejora el aprovechamiento de la etapa de decodificación de instrucciones de los procesadores modernos. Puede desactivarse con `-mno-unroll-only-small-loops`. También se desactiva si las opciones más generales `-funroll-loops` o `-funroll-all-loops` están activadas o se desactivan explícitamente.
 
 <!-- @opindex mdispatch-scheduler -->
 
@@ -16436,7 +16436,7 @@ Al habilitar esta opción, GCC indica al ensamblador que alinee automáticamente
 
 ### -mno-longcalls
 
-Al activar esta opción, GCC indica al ensamblador que convierta llamadas directas en indirectas, salvo cuando pueda determinar que el destino de una llamada directa está dentro del alcance de la instrucción. La conversión suele darse en llamadas a funciones de otros archivos fuente. El ensamblador convierte una instrucción directa `CALL` en una `L32R` seguida de una `CALLX`. El valor predeterminado es `-mno-longcalls`. Debe usarse esta opción en programas donde el destino de la llamada pueda quedar fuera de alcance. Se implementa en el ensamblador, no en el compilador, por lo que la salida de ensamblador generada por GCC sigue mostrando llamadas directas; consulta el desensamblado del código objeto para ver las instrucciones reales. El ensamblador usa una llamada indirecta para toda llamada entre archivos, no solo para las que quedan realmente fuera de alcance.
+Al activar esta opción, GCC indica al ensamblador que convierta llamadas directas en indirectas, salvo cuando pueda determinar que el destino de una llamada directa está dentro del alcance de la instrucción. La conversión suele darse en llamadas a funciones de otros archivos fuente. El ensamblador convierte una instrucción directa `CALL` en una `L32R` seguida de una `CALLX`. El valor predeterminado es `-mno-longcalls`. Debe usarse esta opción en programas donde el destino de la llamada pueda quedar fuera de alcance. Se implementa en el ensamblador, no en el compilador, por lo que la salida de ensamblador generada por GCC sigue mostrando llamadas directas; consúltese el desensamblado del código objeto para ver las instrucciones reales. El ensamblador usa una llamada indirecta para toda llamada entre archivos, no solo para las que quedan realmente fuera de alcance.
 
 <!-- @opindex mabi -->
 

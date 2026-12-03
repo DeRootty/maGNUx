@@ -8,7 +8,7 @@ Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; v�
 
 Esta sección describe opciones de línea de órdenes que interesan principalmente a desarrolladores de GCC, incluidas las destinadas a apoyar las pruebas del compilador y la investigación de defectos y problemas de rendimiento en tiempo de compilación. Incluye opciones que producen volcados de depuración en diversos puntos de la compilación, imprimen estadísticas como el uso de memoria y tiempo de ejecución, e imprimen información sobre la configuración de GCC, como dónde busca bibliotecas. Rara vez necesitará utilizar estas opciones para tareas ordinarias de compilación y enlace.
 
-Muchas opciones para desarrolladores que hacen que GCC vuelque la salida a un archivo aceptan un sufijo opcional `=filename`. Puede especificar `stdout` o `-` para volcar a la salida estándar, y `stderr` para el error estándar.
+Muchas opciones para desarrolladores que hacen que GCC vuelque la salida a un archivo aceptan un sufijo opcional `=filename`. Se puede especificar `stdout` o `-` para volcar a la salida estándar, y `stderr` para el error estándar.
 
 Si se omite `=filename`, se construye un nombre predeterminado concatenando el nombre base del volcado, un número de pasada, una letra de fase y el nombre de la pasada. El nombre base es el nombre del archivo de salida producido por el compilador si se especifica explícitamente y no es un ejecutable; de lo contrario, es el nombre del archivo fuente. El número de pasada se determina por el orden en que se registran las pasadas en el gestor de pasadas del compilador. Generalmente es el mismo que el orden de ejecución, pero las pasadas registradas por complementos, específicas del objetivo o registradas tardíamente por otros motivos reciben números superiores a la pasada llamada `final`, incluso si se ejecutan antes. La letra de fase es `i` (análisis interprocedimental), `l` (específica del lenguaje), `r` (RTL) o `t` (árbol). Los archivos se crean en el directorio del archivo de salida.
 
@@ -615,7 +615,7 @@ En el caso de la creación de un clon del grafo de llamadas, los campos individu
 
 **Campo 2.** Nombre de la función que se clona tal como se presenta al ensamblador.
 
-**Campo 3.** Un número que representa de manera única la función que se clona en el grafo de llamadas. Obsérvese que el número solo es único dentro de una unidad de compilación o dentro del análisis de programa completo, pero probablemente sea diferente en ambas fases.
+**Campo 3.** Un número que representa de manera única la función que se clona en el grafo de llamadas. Cabe señalar que el número solo es único dentro de una unidad de compilación o dentro del análisis de programa completo, pero probablemente sea diferente en ambas fases.
 
 **Campo 4.** Nombre del archivo fuente donde se define la función.
 
@@ -625,7 +625,7 @@ En el caso de la creación de un clon del grafo de llamadas, los campos individu
 
 **Campo 7.** Nombre del nuevo clon de la función tal como se presenta al ensamblador.
 
-**Campo 8.** Un número que representa de manera única el nuevo clon de la función en el grafo de llamadas. Obsérvese que el número solo es único dentro de una unidad de compilación o dentro del análisis de programa completo, pero probablemente sea diferente en ambas fases.
+**Campo 8.** Un número que representa de manera única el nuevo clon de la función en el grafo de llamadas. Cabe señalar que el número solo es único dentro de una unidad de compilación o dentro del análisis de programa completo, pero probablemente sea diferente en ambas fases.
 
 **Campo 9.** Nombre del archivo fuente al que apunta la ubicación de código fuente del nuevo clon.
 
@@ -646,7 +646,7 @@ En el caso de la eliminación de un clon del grafo de llamadas, los campos indiv
 
 **Campo 2.** Nombre de la función que se elimina tal como se presentaría al ensamblador.
 
-**Campo 3.** Un número que representa de manera única la función que se clona en el grafo de llamadas. Obsérvese que el número solo es único dentro de una unidad de compilación o dentro del análisis de programa completo, pero probablemente sea diferente en ambas fases.
+**Campo 3.** Un número que representa de manera única la función que se clona en el grafo de llamadas. Cabe señalar que el número solo es único dentro de una unidad de compilación o dentro del análisis de programa completo, pero probablemente sea diferente en ambas fases.
 
 **Campo 4.** Nombre del archivo fuente donde se define la función.
 
@@ -795,11 +795,11 @@ Para determinar qué volcados de árboles están disponibles o encontrar el volc
 @enumerate
 -->
 
-**1.** Invoque GCC con `-fdump-passes` y busque en la salida de `stderr` un código correspondiente a la pasada que le interesa. Por ejemplo, los códigos `tree-evrp`, `tree-vrp1` y `tree-vrp2` corresponden a las tres pasadas de propagación de rangos de valores. El número final distingue distintas invocaciones de una misma pasada.
+**1.** Invóquese GCC con `-fdump-passes` y búsquese en la salida de `stderr` un código correspondiente a la pasada que le interesa. Por ejemplo, los códigos `tree-evrp`, `tree-vrp1` y `tree-vrp2` corresponden a las tres pasadas de propagación de rangos de valores. El número final distingue distintas invocaciones de una misma pasada.
 
-**2.** Para habilitar la creación del archivo de volcado, añada el código de pasada al prefijo de opción `-fdump-` e invoque GCC con él. Por ejemplo, para habilitar el volcado de la pasada temprana de propagación de rangos de valores, invoque GCC con `-fdump-tree-evrp`. Opcionalmente puede especificar el nombre del archivo de volcado. Si no lo especifica, GCC lo crea como se describe a continuación.
+**2.** Para habilitar la creación del archivo de volcado, añádase el código de pasada al prefijo de opción `-fdump-` e invóquese GCC con él. Por ejemplo, para habilitar el volcado de la pasada temprana de propagación de rangos de valores, invóquese GCC con `-fdump-tree-evrp`. Opcionalmente se puede especificar el nombre del archivo de volcado. Si no se especifica, GCC lo crea como se describe a continuación.
 
-**3.** Busque el volcado de pasada en un archivo cuyo nombre se compone de tres elementos separados por un punto: el nombre del archivo fuente que GCC fue invocado para compilar, un sufijo numérico que indica el número de pasada seguido de la letra `t` para pasadas de árbol (y la letra `r` para pasadas RTL) y, finalmente, el código de pasada. Por ejemplo, el volcado de la pasada temprana VRP podría encontrarse en un archivo llamado `myfile.c.038t.evrp` en el directorio de trabajo actual. Obsérvese que los códigos numéricos no son estables y pueden cambiar de una versión de GCC a otra.
+**3.** Búsquese el volcado de pasada en un archivo cuyo nombre se compone de tres elementos separados por un punto: el nombre del archivo fuente que GCC fue invocado para compilar, un sufijo numérico que indica el número de pasada seguido de la letra `t` para pasadas de árbol (y la letra `r` para pasadas RTL) y, finalmente, el código de pasada. Por ejemplo, el volcado de la pasada temprana VRP podría encontrarse en un archivo llamado `myfile.c.038t.evrp` en el directorio de trabajo actual. Cabe señalar que los códigos numéricos no son estables y pueden cambiar de una versión de GCC a otra.
 
 <!--
 @end enumerate
@@ -894,7 +894,7 @@ Si se omite *options*, su valor predeterminado es `optimized-optall`, que signif
 
 Si se proporciona *filename*, los volcados de todas las optimizaciones aplicables se concatenan en *filename*. De lo contrario, el volcado se emite en `stderr`. Aunque se aceptan múltiples opciones `-fopt-info`, solo una puede incluir un *filename*. Si se proporcionan otros nombres de archivo, se ignoran todas esas opciones salvo la primera.
 
-Obsérvese que el archivo de salida *filename* se sobrescribe en caso de múltiples unidades de traducción. Si se desea una salida combinada de múltiples unidades de traducción, debe utilizarse `stderr`.
+Cabe señalar que el archivo de salida *filename* se sobrescribe en caso de múltiples unidades de traducción. Si se desea una salida combinada de múltiples unidades de traducción, debe utilizarse `stderr`.
 
 En el siguiente ejemplo, la información de optimización se emite en `stderr`:
 
@@ -915,7 +915,7 @@ gcc -O2 -ftree-vectorize -fopt-info-vec-missed
 ~~~
 
 imprime información sobre oportunidades de optimización no aprovechadas por las pasadas de vectorización en `stderr`.
-Obsérvese que `-fopt-info-vec-missed` equivale a `-fopt-info-missed-vec`. El orden de los nombres de grupos de optimización y tipos de mensajes enumerados después de `-fopt-info` no importa.
+Cabe señalar que `-fopt-info-vec-missed` equivale a `-fopt-info-missed-vec`. El orden de los nombres de grupos de optimización y tipos de mensajes enumerados después de `-fopt-info` no importa.
 
 Como otro ejemplo,
 
@@ -925,7 +925,7 @@ gcc -O3 -fopt-info-inline-optimized-missed=inline.txt
 
 emite información sobre optimizaciones no realizadas, así como ubicaciones optimizadas de todas las pasadas de expansión en línea, en `inline.txt`.
 
-Por último, considere:
+Por último, considérese:
 
 ~~~bash
 gcc -fopt-info-vec-missed=vec.miss -fopt-info-loop-optimized=loop.opt
@@ -1051,7 +1051,7 @@ Habilita las comprobaciones internas de coherencia. El valor predeterminado depe
 
 ### -frandom-seed=string
 
-Esta opción proporciona una semilla que GCC utiliza en lugar de números aleatorios al generar ciertos nombres de símbolos que deben ser distintos en cada archivo compilado. También se utiliza para colocar marcas únicas en archivos de datos de cobertura y los archivos objeto que los producen. Puede utilizar `-frandom-seed` para producir archivos objeto reproduciblemente idénticos.
+Esta opción proporciona una semilla que GCC utiliza en lugar de números aleatorios al generar ciertos nombres de símbolos que deben ser distintos en cada archivo compilado. También se utiliza para colocar marcas únicas en archivos de datos de cobertura y los archivos objeto que los producen. Se puede utilizar `-frandom-seed` para producir archivos objeto reproduciblemente idénticos.
 
 *string* puede ser un número (decimal, octal o hexadecimal) o una cadena arbitraria (en cuyo caso se convierte en un número calculando CRC32).
 
@@ -1140,7 +1140,7 @@ La variable de entorno `GCC_COMPARE_DEBUG`, si está definida, no está vacía y
 
 `-fcompare-debug=`, con signo igual pero sin *opts*, equivale a `-fno-compare-debug`, que deshabilita el volcado de la representación final y la segunda compilación, impidiendo incluso que `GCC_COMPARE_DEBUG` surta efecto.
 
-Para verificar una cobertura completa durante las pruebas con `-fcompare-debug`, establezca `GCC_COMPARE_DEBUG`, por ejemplo, en `-fcompare-debug-not-overridden`, que GCC rechaza como opción inválida en cualquier compilación propiamente dicha (en lugar de preprocesamiento, ensamblado o enlace). Para obtener únicamente una advertencia, basta establecer `GCC_COMPARE_DEBUG` en `-w%n-fcompare-debug not overridden`.
+Para verificar una cobertura completa durante las pruebas con `-fcompare-debug`, establézcase `GCC_COMPARE_DEBUG`, por ejemplo, en `-fcompare-debug-not-overridden`, que GCC rechaza como opción inválida en cualquier compilación propiamente dicha (en lugar de preprocesamiento, ensamblado o enlace). Para obtener únicamente una advertencia, basta establecer `GCC_COMPARE_DEBUG` en `-w%n-fcompare-debug not overridden`.
 
 <!--
 @opindex fcompare-debug-second
@@ -1270,7 +1270,7 @@ A diferencia de `TFLAGS`, el uso de specs permite seleccionar indicadores distin
 
 El controlador descarta esta opción una vez que termina de procesar sus propias especificaciones (driver self spec).
 
-También resulta útil para comprobar que se utiliza `TFLAGS` al construir todas las bibliotecas del objetivo: configure un compilador sin bootstrap con `--with-specs='%{!fmultiflags:%emissing TFLAGS}'` y construya el compilador y las bibliotecas del objetivo.
+También resulta útil para comprobar que se utiliza `TFLAGS` al construir todas las bibliotecas del objetivo: configúrese un compilador sin bootstrap con `--with-specs='%{!fmultiflags:%emissing TFLAGS}'` y construya el compilador y las bibliotecas del objetivo.
 
 <!--
 @opindex fprofile-report
@@ -1391,7 +1391,7 @@ Como `-print-file-name`, pero busca un programa como `cpp`.
 
 Equivale a `-print-file-name=libgcc.a`.
 
-Resulta útil cuando utiliza `-nostdlib` o `-nodefaultlibs`, pero sí desea enlazar con `libgcc.a`. Puede hacer lo siguiente:
+Resulta útil cuando se utiliza `-nostdlib` o `-nodefaultlibs`, pero sí se desea enlazar con `libgcc.a`. Se puede hacer lo siguiente:
 
 ~~~bash
 gcc -nostdlib files... `gcc -print-libgcc-file-name`
@@ -1467,7 +1467,7 @@ Véase «Archivos Spec: especificación de subprocesos y los indicadores que se 
 
 Por convención, GCC utiliza parámetros que pueden especificarse en la línea de órdenes en lugar de constantes fijadas en el código para representar límites arbitrarios o heurísticas del compilador. Muchos parámetros están relacionados con la optimización; por ejemplo, GCC no expande en línea funciones que contienen más de un determinado número de instrucciones. Del mismo modo, el analizador estático utiliza parámetros para limitar la complejidad, la optimización en tiempo de enlace utiliza parámetros para controlar el particionado, etc. Otros parámetros controlan aspectos de GCC que son completamente internos, como su estrategia de asignación de memoria y recolección de basura. Otros controlan comportamientos específicos del objetivo.
 
-La opción `--param` proporciona una interfaz uniforme para especificar valores de estos parámetros del compilador. Sin embargo, los nombres de parámetros concretos y el significado de sus valores están ligados a los componentes internos del compilador y están sujetos a cambios sin aviso previo en versiones futuras. No debería depender de ajustes de parámetros para la correcta compilación de su programa. Se exponen mediante la línea de órdenes para facilitar a los desarrolladores la depuración de problemas de compilación o, en algunos casos, proporcionar soluciones alternativas a defectos del compilador.
+La opción `--param` proporciona una interfaz uniforme para especificar valores de estos parámetros del compilador. Sin embargo, los nombres de parámetros concretos y el significado de sus valores están ligados a los componentes internos del compilador y están sujetos a cambios sin aviso previo en versiones futuras. No se debería depender de ajustes de parámetros para la correcta compilación del programa. Se exponen mediante la línea de órdenes para facilitar a los desarrolladores la depuración de problemas de compilación o, en algunos casos, proporcionar soluciones alternativas a defectos del compilador.
 
 Véase «Parámetros», en GNU Compiler Collection (GCC) Internals, para la documentación de estos parámetros internos.
 

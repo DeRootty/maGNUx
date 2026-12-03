@@ -113,7 +113,7 @@ Utiliza el enlazador Wild (`wild`) en lugar del enlazador predeterminado.
 
 Busca la biblioteca denominada *library* al enlazar. (La segunda alternativa, con la biblioteca como argumento separado, solo existe para cumplir POSIX y no se recomienda).
 
-GCC pasa la opción `-l` directamente al enlazador. Consulte la documentación de su enlazador para conocer los detalles exactos. La descripción general siguiente se aplica al enlazador GNU.
+GCC pasa la opción `-l` directamente al enlazador. Consúltese la documentación del enlazador para conocer los detalles exactos. La descripción general siguiente se aplica al enlazador GNU.
 
 El enlazador busca la biblioteca en una lista estándar de directorios. Los directorios examinados incluyen varios directorios estándar del sistema, además de los que especifique mediante `-L`.
 
@@ -127,7 +127,7 @@ Importa el lugar de la orden en que se escribe esta opción: el enlazador busca 
 
 ### -lobjc
 
-Necesita este caso especial de la opción `-l` para enlazar un programa Objective-C u Objective-C++.
+Es necesario este caso especial de la opción `-l` para enlazar un programa Objective-C u Objective-C++.
 
 <!--
 @opindex nostartfiles
@@ -166,7 +166,7 @@ No utiliza los archivos estándar de arranque ni las bibliotecas estándar del s
 
 El compilador puede generar llamadas a `memcmp`, `memset`, `memcpy` y `memmove`. Estas entradas se resuelven normalmente mediante entradas de libc. Cuando se especifica esta opción, estos puntos de entrada deben proporcionarse mediante algún otro mecanismo.
 
-Una de las bibliotecas estándar que se omiten mediante `-nostdlib` y `-nodefaultlibs` es `libgcc.a`, una biblioteca de subrutinas internas que GCC utiliza para superar las limitaciones de determinadas máquinas o atender necesidades especiales de algunos lenguajes. (Véase «Interfaz con la salida de GCC» en GNU Compiler Collection (GCC) Internals para una discusión más amplia de `libgcc.a`). En la mayoría de los casos necesita `libgcc.a` incluso cuando desea evitar otras bibliotecas estándar. En otras palabras, cuando especifique `-nostdlib` o `-nodefaultlibs`, normalmente también debería especificar `-lgcc`. Esto garantiza que no tenga referencias sin resolver a las subrutinas internas de la biblioteca GCC. (Un ejemplo de tal subrutina interna es `__main`, utilizada para garantizar que se llaman los constructores C++; véase «collect2» en GNU Compiler Collection (GCC) Internals).
+Una de las bibliotecas estándar que se omiten mediante `-nostdlib` y `-nodefaultlibs` es `libgcc.a`, una biblioteca de subrutinas internas que GCC utiliza para superar las limitaciones de determinadas máquinas o atender necesidades especiales de algunos lenguajes. (Véase «Interfaz con la salida de GCC» en GNU Compiler Collection (GCC) Internals para una discusión más amplia de `libgcc.a`). En la mayoría de los casos se necesita `libgcc.a` incluso cuando se desea evitar otras bibliotecas estándar. En otras palabras, cuando especifique `-nostdlib` o `-nodefaultlibs`, normalmente también se debería especificar `-lgcc`. Esto garantiza que no tenga referencias sin resolver a las subrutinas internas de la biblioteca GCC. (Un ejemplo de tal subrutina interna es `__main`, utilizada para garantizar que se llaman los constructores C++; véase «collect2» en GNU Compiler Collection (GCC) Internals).
 
 <!--
 @cindex @option{-lgcc}, use with @option{-nostdlib}
@@ -197,7 +197,7 @@ Especifica que el punto de entrada del programa sea *entry*. El argumento lo int
 
 ### -pie / --pie
 
-Produce un ejecutable independiente de posición y enlazado dinámicamente en los objetivos que lo admitan. Para obtener resultados predecibles, también debe especificar el mismo conjunto de opciones utilizado para la compilación (`-fpie`, `-fPIE` o las subopciones de modelo) al especificar esta opción del enlazador.
+Produce un ejecutable independiente de posición y enlazado dinámicamente en los objetivos que lo admitan. Para obtener resultados predecibles, también se debe especificar el mismo conjunto de opciones utilizado para la compilación (`-fpie`, `-fPIE` o las subopciones de modelo) al especificar esta opción del enlazador.
 
 <!--
 @opindex no-pie
@@ -213,7 +213,7 @@ No produce un ejecutable independiente de posición y enlazado dinámicamente.
 
 ### -static-pie / --static-pie
 
-Produce un ejecutable estático independiente de posición en los objetivos que lo admitan. Un ejecutable estático independiente de posición es similar a un ejecutable estático, pero puede cargarse en cualquier dirección sin un enlazador dinámico. Para obtener resultados predecibles, también debe especificar el mismo conjunto de opciones utilizado para la compilación (`-fpie`, `-fPIE` o las subopciones de modelo) al especificar esta opción del enlazador.
+Produce un ejecutable estático independiente de posición en los objetivos que lo admitan. Un ejecutable estático independiente de posición es similar a un ejecutable estático, pero puede cargarse en cualquier dirección sin un enlazador dinámico. Para obtener resultados predecibles, también se debe especificar el mismo conjunto de opciones utilizado para la compilación (`-fpie`, `-fPIE` o las subopciones de modelo) al especificar esta opción del enlazador.
 
 <!--
 @opindex pthread
@@ -261,7 +261,7 @@ En sistemas que admiten el enlace dinámico, anula `-pie` e impide enlazar con l
 
 ### -shared / --shared
 
-Produce un objeto compartido que posteriormente puede enlazarse con otros objetos para formar un ejecutable. No todos los sistemas admiten esta opción. Para obtener resultados predecibles, también debe especificar el mismo conjunto de opciones utilizado para la compilación (`-fpic`, `-fPIC` o las subopciones de modelo) al especificar esta opción del enlazador.
+Produce un objeto compartido que posteriormente puede enlazarse con otros objetos para formar un ejecutable. No todos los sistemas admiten esta opción. Para obtener resultados predecibles, también se debe especificar el mismo conjunto de opciones utilizado para la compilación (`-fpic`, `-fPIC` o las subopciones de modelo) al especificar esta opción del enlazador.
 
 **Nota del original:** en algunos sistemas, `gcc -shared` necesita construir código auxiliar suplementario para que funcionen los constructores. En sistemas con múltiples variantes de bibliotecas (multilib), `gcc -shared` debe seleccionar las bibliotecas de soporte correctas con las que enlazar. No proporcionar los indicadores correctos puede ocasionar defectos sutiles. Proporcionarlos en casos en que no son necesarios es inocuo. `-shared` suprime la adición de código de arranque destinado a alterar el entorno de coma flotante, como hacen `-ffast-math`, `-Ofast` o `-funsafe-math-optimizations` en algunos objetivos.
 
@@ -353,9 +353,9 @@ Utiliza *script* como script del enlazador. Esta opción se admite en la mayorí
 
 ### -Xlinker option
 
-Pasa *option* como opción al enlazador. Puede utilizarla para suministrar opciones del enlazador específicas del sistema que GCC no reconoce.
+Pasa *option* como opción al enlazador. Puede utilizarse para suministrar opciones del enlazador específicas del sistema que GCC no reconoce.
 
-Si desea pasar una opción que acepta un argumento separado, debe utilizar `-Xlinker` dos veces, una para la opción y otra para el argumento. Por ejemplo, para pasar `-assert definitions`, debe escribir `-Xlinker -assert -Xlinker definitions`. No funciona escribir `-Xlinker "-assert definitions"`, porque esto pasa toda la cadena como un único argumento, que no es lo que espera el enlazador.
+Si se desea pasar una opción que acepta un argumento separado, debe utilizar `-Xlinker` dos veces, una para la opción y otra para el argumento. Por ejemplo, para pasar `-assert definitions`, debe escribir `-Xlinker -assert -Xlinker definitions`. No funciona escribir `-Xlinker "-assert definitions"`, porque esto pasa toda la cadena como un único argumento, que no es lo que espera el enlazador.
 
 Cuando se utiliza el enlazador GNU, normalmente es más conveniente pasar argumentos a las opciones del enlazador utilizando la sintaxis `option=value` que como argumentos separados. Por ejemplo, puede especificar `-Xlinker -Map=output.map` en lugar de `-Xlinker -Map -Xlinker output.map`. Es posible que otros enlazadores no admitan esta sintaxis para opciones de línea de órdenes.
 
@@ -366,7 +366,7 @@ Cuando se utiliza el enlazador GNU, normalmente es más conveniente pasar argume
 
 ### -Wl,option / --for-linker=option / --for-linker option
 
-Pasa *option* como opción al enlazador. Si *option* contiene comas, se divide en varias opciones en las comas. Puede utilizar esta sintaxis para pasar un argumento a la opción. Por ejemplo, `-Wl,-Map,output.map` pasa `-Map output.map` al enlazador. Al utilizar el enlazador GNU, también puede obtener el mismo efecto con `-Wl,-Map=output.map`.
+Pasa *option* como opción al enlazador. Si *option* contiene comas, se divide en varias opciones en las comas. Se puede utilizar esta sintaxis para pasar un argumento a la opción. Por ejemplo, `-Wl,-Map,output.map` pasa `-Map output.map` al enlazador. Al utilizar el enlazador GNU, también se puede obtener el mismo efecto con `-Wl,-Map=output.map`.
 
 <!--
 @opindex u
@@ -375,7 +375,7 @@ Pasa *option* como opción al enlazador. Si *option* contiene comas, se divide e
 
 ### -u symbol / --force-link=symbol / --force-link symbol
 
-Simula que el símbolo *symbol* no está definido, para forzar el enlace de módulos de biblioteca que lo definan. Puede utilizar `-u` varias veces con diferentes símbolos para forzar la carga de módulos de biblioteca adicionales.
+Simula que el símbolo *symbol* no está definido, para forzar el enlace de módulos de biblioteca que lo definan. Se puede utilizar `-u` varias veces con diferentes símbolos para forzar la carga de módulos de biblioteca adicionales.
 
 <!--
 @opindex Tbss
@@ -390,7 +390,7 @@ Simula que el símbolo *symbol* no está definido, para forzar el enlace de mód
 
 ### -Tbss=addr / -Tdata=addr / -Ttext=addr / -N / -n / -t / -Z / -z keyword
 
-Estas opciones se transmiten al enlazador sin que GCC las interprete. Consulte la documentación de su enlazador para conocer el significado de estas opciones.
+Estas opciones se transmiten al enlazador sin que GCC las interprete. Consúltese la documentación del enlazador para conocer el significado de estas opciones.
 
 <!--
 @end table

@@ -89,7 +89,7 @@ La vida útil de un temporal generado por el compilador está bien definida por 
 
 Esta opción genera trampas (traps) para desbordamientos con signo en operaciones de suma, resta y multiplicación.
 
-Las opciones `-ftrapv` y `-fwrapv` se anulan mutuamente, por lo que utilizar `-ftrapv -fwrapv` en la línea de órdenes hace que `-fwrapv` sea efectiva. Obsérvese que solo las opciones activas anulan otras, de modo que utilizar `-ftrapv -fwrapv -fno-wrapv` en la línea de órdenes hace que `-ftrapv` sea efectiva.
+Las opciones `-ftrapv` y `-fwrapv` se anulan mutuamente, por lo que utilizar `-ftrapv -fwrapv` en la línea de órdenes hace que `-fwrapv` sea efectiva. Cabe señalar que solo las opciones activas anulan otras, de modo que utilizar `-ftrapv -fwrapv -fno-wrapv` en la línea de órdenes hace que `-ftrapv` sea efectiva.
 
 <!--
 @opindex fwrapv
@@ -100,7 +100,7 @@ Las opciones `-ftrapv` y `-fwrapv` se anulan mutuamente, por lo que utilizar `-f
 
 Esta opción indica al compilador que presuponga que el desbordamiento de la aritmética con signo en sumas, restas y multiplicaciones produce un retorno circular (wraparound) utilizando la representación en complemento a dos. Este indicador habilita algunas optimizaciones y deshabilita otras.
 
-Las opciones `-ftrapv` y `-fwrapv` se anulan mutuamente, por lo que utilizar `-ftrapv -fwrapv` en la línea de órdenes hace que `-fwrapv` sea efectiva. Obsérvese que solo las opciones activas anulan otras, de modo que utilizar `-ftrapv -fwrapv -fno-wrapv` en la línea de órdenes hace que `-ftrapv` sea efectiva.
+Las opciones `-ftrapv` y `-fwrapv` se anulan mutuamente, por lo que utilizar `-ftrapv -fwrapv` en la línea de órdenes hace que `-fwrapv` sea efectiva. Cabe señalar que solo las opciones activas anulan otras, de modo que utilizar `-ftrapv -fwrapv -fno-wrapv` en la línea de órdenes hace que `-ftrapv` sea efectiva.
 
 <!--
 @opindex fwrapv-pointer
@@ -127,7 +127,7 @@ Esta opción implica `-fno-wrapv -fno-wrapv-pointer` y, cuando se niega, implica
 
 ### -fexceptions
 
-Habilita el manejo de excepciones. Genera el código adicional necesario para propagar excepciones. Para algunos objetivos, esto implica que GCC genera información de desenrollado de marcos de pila para todas las funciones, lo que puede producir una sobrecarga considerable de tamaño de datos, aunque no afecta a la ejecución. Si no especifica esta opción, GCC la habilita de manera predeterminada para lenguajes como C++ que normalmente requieren manejo de excepciones, y la deshabilita para lenguajes como C que normalmente no lo requieren. Sin embargo, puede que necesite habilitar esta opción al compilar código C que deba interoperar correctamente con manejadores de excepciones escritos en C++. También puede que desee deshabilitarla al compilar programas C++ antiguos que no utilizan manejo de excepciones.
+Habilita el manejo de excepciones. Genera el código adicional necesario para propagar excepciones. Para algunos objetivos, esto implica que GCC genera información de desenrollado de marcos de pila para todas las funciones, lo que puede producir una sobrecarga considerable de tamaño de datos, aunque no afecta a la ejecución. Si no especifica esta opción, GCC la habilita de manera predeterminada para lenguajes como C++ que normalmente requieren manejo de excepciones, y la deshabilita para lenguajes como C que normalmente no lo requieren. Sin embargo, puede que necesite habilitar esta opción al compilar código C que deba interoperar correctamente con manejadores de excepciones escritos en C++. También puede convenir deshabilitarla al compilar programas C++ antiguos que no utilizan manejo de excepciones.
 
 <!--
 @opindex fnon-call-exceptions
@@ -154,7 +154,7 @@ Considera que las instrucciones que pueden lanzar excepciones, pero que por lo d
 
 ### -funwind-tables
 
-Similar a `-fexceptions`, salvo que únicamente genera los datos estáticos necesarios, sin afectar al código generado de ninguna otra manera. Normalmente no necesita habilitar esta opción; en su lugar, el procesador de un lenguaje que necesita este manejo la habilita por usted.
+Similar a `-fexceptions`, salvo que únicamente genera los datos estáticos necesarios, sin afectar al código generado de ninguna otra manera. Normalmente no es necesario habilitar esta opción; en su lugar, el procesador de un lenguaje que necesita este manejo la habilita automáticamente.
 
 <!--
 @opindex fasynchronous-unwind-tables
@@ -172,7 +172,7 @@ Genera una tabla de desenrollado en formato DWARF, si la máquina objetivo lo ad
 
 ### -fno-gnu-unique
 
-En sistemas con un ensamblador GNU y una biblioteca C recientes, el compilador C++ utiliza el enlace `STB_GNU_UNIQUE` para garantizar que las definiciones de miembros estáticos de datos de plantillas y variables locales estáticas de funciones inline sean únicas incluso en presencia de `RTLD_LOCAL`; esto es necesario para evitar problemas con una biblioteca utilizada por dos complementos `RTLD_LOCAL` distintos que dependan de una definición en uno de ellos y, por tanto, discrepen con el otro sobre el enlace del símbolo. Pero esto hace que se ignore `dlclose` para los DSO afectados; si su programa depende de la reinicialización de un DSO mediante `dlclose` y `dlopen`, puede utilizar `-fno-gnu-unique`.
+En sistemas con un ensamblador GNU y una biblioteca C recientes, el compilador C++ utiliza el enlace `STB_GNU_UNIQUE` para garantizar que las definiciones de miembros estáticos de datos de plantillas y variables locales estáticas de funciones inline sean únicas incluso en presencia de `RTLD_LOCAL`; esto es necesario para evitar problemas con una biblioteca utilizada por dos complementos `RTLD_LOCAL` distintos que dependan de una definición en uno de ellos y, por tanto, discrepen con el otro sobre el enlace del símbolo. Pero esto hace que se ignore `dlclose` para los DSO afectados; si el programa depende de la reinicialización de un DSO mediante `dlclose` y `dlopen`, puede utilizar `-fno-gnu-unique`.
 
 <!--
 @opindex fpcc-struct-return
@@ -256,7 +256,7 @@ El valor predeterminado es `-fno-common`, que especifica que el compilador coloc
 
 ### -finhibit-size-directive
 
-No emite una directiva `.size` del ensamblador, ni nada que pueda causar problemas si se divide la función por la mitad y se colocan las dos mitades en ubicaciones muy alejadas en memoria. Esta opción se utiliza al compilar `crtstuff.c`; no debería necesitar utilizarla para ninguna otra cosa.
+No emite una directiva `.size` del ensamblador, ni nada que pueda causar problemas si se divide la función por la mitad y se colocan las dos mitades en ubicaciones muy alejadas en memoria. Esta opción se utiliza al compilar `crtstuff.c`; no se debería necesitar utilizarla para ninguna otra cosa.
 
 <!--
 @opindex fverbose-asm
@@ -527,9 +527,9 @@ A pesar de la nomenclatura, `default` siempre significa público, es decir, disp
 
 Una buena explicación de las ventajas de garantizar que los símbolos ELF tengan la visibilidad correcta aparece en «How To Write Shared Libraries», de Ulrich Drepper (disponible en https://www.akkadia.org/drepper/); sin embargo, una solución superior que permite esta opción, frente a marcar elementos como ocultos cuando el valor predeterminado es público, consiste en establecer hidden de manera predeterminada y marcar elementos como públicos. Esta es la norma con las DLL de Windows, y con `-fvisibility=hidden` y `__attribute__ ((visibility("default")))` en lugar de `__declspec(dllexport)` se obtiene una semántica casi idéntica con sintaxis idéntica. Esto supone una gran ventaja para quienes trabajan en proyectos multiplataforma.
 
-Para quienes añaden soporte de visibilidad a código existente, puede resultar útil `#pragma GCC visibility`. Funciona encerrando las declaraciones cuya visibilidad desea establecer entre, por ejemplo, `#pragma GCC visibility push(hidden)` y `#pragma GCC visibility pop`. Tenga presente que la visibilidad de símbolos debería considerarse **parte del contrato de interfaz de la API**, por lo que todo código nuevo debería especificar siempre la visibilidad cuando no sea la predeterminada; es decir, las declaraciones destinadas únicamente al uso dentro del DSO local deberían marcarse **siempre** explícitamente como hidden para evitar la sobrecarga de indirección de la PLT. Dejar esto muy claro también favorece la legibilidad y la autodocumentación del código. Téngase en cuenta que, debido a los requisitos de la especificación ISO C++, `operator new` y `operator delete` deben tener siempre visibilidad default.
+Para quienes añaden soporte de visibilidad a código existente, puede resultar útil `#pragma GCC visibility`. Funciona encerrando las declaraciones cuya visibilidad se desea establecer entre, por ejemplo, `#pragma GCC visibility push(hidden)` y `#pragma GCC visibility pop`. Debe tenerse presente que la visibilidad de símbolos debería considerarse **parte del contrato de interfaz de la API**, por lo que todo código nuevo debería especificar siempre la visibilidad cuando no sea la predeterminada; es decir, las declaraciones destinadas únicamente al uso dentro del DSO local deberían marcarse **siempre** explícitamente como hidden para evitar la sobrecarga de indirección de la PLT. Dejar esto muy claro también favorece la legibilidad y la autodocumentación del código. Téngase en cuenta que, debido a los requisitos de la especificación ISO C++, `operator new` y `operator delete` deben tener siempre visibilidad default.
 
-Tenga presente que las cabeceras externas a su proyecto, en particular las cabeceras del sistema y las de cualquier otra biblioteca que utilice, pueden no esperar ser compiladas con una visibilidad distinta de la predeterminada. Puede que necesite indicar explícitamente `#pragma GCC visibility push(default)` antes de incluir dichas cabeceras.
+Debe tenerse presente que las cabeceras externas al proyecto, en particular las cabeceras del sistema y las de cualquier otra biblioteca que utilice, pueden no esperar ser compiladas con una visibilidad distinta de la predeterminada. Puede ser necesario indicar explícitamente `#pragma GCC visibility push(default)` antes de incluir dichas cabeceras.
 
 Las declaraciones `extern` no se ven afectadas por `-fvisibility`, de modo que mucho código puede recompilarse con `-fvisibility=hidden` sin modificaciones. Sin embargo, esto significa que las llamadas a funciones `extern` sin visibilidad explícita utilizan la PLT, por lo que es más efectivo utilizar `__attribute ((visibility))` y/o `#pragma GCC visibility` para indicar al compilador qué declaraciones `extern` deben tratarse como hidden.
 

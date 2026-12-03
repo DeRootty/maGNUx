@@ -8,7 +8,7 @@ Copyright © 1988–2026 Free Software Foundation, Inc. El fragmento cppopts.tex
 
 Estas opciones controlan el preprocesador de C, que se ejecuta sobre cada archivo fuente C antes de la compilación propiamente dicha.
 
-Si utiliza la opción `-E`, no se realiza nada excepto el preprocesamiento. Algunas de estas opciones solo tienen sentido junto con `-E`, porque hacen que la salida del preprocesador no sea adecuada para la compilación propiamente dicha.
+Si se utiliza la opción `-E`, no se realiza nada excepto el preprocesamiento. Algunas de estas opciones solo tienen sentido junto con `-E`, porque hacen que la salida del preprocesador no sea adecuada para la compilación propiamente dicha.
 
 Además de las opciones enumeradas aquí, hay diversas opciones para controlar las rutas de búsqueda de archivos de inclusión documentadas en «Opciones de directorios». Las opciones para controlar los diagnósticos del preprocesador se enumeran en «Opciones de advertencia».
 
@@ -30,9 +30,9 @@ Predefine *name* como una macro, con la definición `1`.
 
 El contenido de *definition* se tokeniza y procesa como si apareciera durante la tercera fase de traducción en una directiva `#define`. En particular, los caracteres de nueva línea incrustados truncan la definición.
 
-Si invoca el preprocesador desde un shell o un programa similar, puede que necesite utilizar la sintaxis de entrecomillado del shell para proteger caracteres, como los espacios, que tienen un significado en su sintaxis.
+Si se invoca el preprocesador desde un shell o un programa similar, puede que necesite utilizar la sintaxis de entrecomillado del shell para proteger caracteres, como los espacios, que tienen un significado en su sintaxis.
 
-Si desea definir una macro semejante a una función en la línea de órdenes, escriba su lista de argumentos entre paréntesis antes del signo igual (si lo hay). Los paréntesis tienen significado para la mayoría de los shells, por lo que debería entrecomillar la opción. Con `sh` y `csh` funciona `-D'name(args...)=definition'`.
+Si se desea definir una macro semejante a una función en la línea de órdenes, escríbase su lista de argumentos entre paréntesis antes del signo igual (si lo hay). Los paréntesis tienen significado para la mayoría de los shells, por lo que debería entrecomillar la opción. Con `sh` y `csh` funciona `-D'name(args...)=definition'`.
 
 Las opciones `-D` y `-U` se procesan en el orden en que se proporcionan en la línea de órdenes. Todas las opciones `-imacros file` y `-include file` se procesan después de todas las opciones `-D` y `-U`.
 
@@ -83,7 +83,7 @@ No predefine ninguna macro específica del sistema ni de GCC. Las macros predefi
 
 ### -pthread
 
-Define las macros adicionales necesarias para utilizar la biblioteca de hilos POSIX. Debería utilizar esta opción de manera coherente tanto al compilar como al enlazar. Se admite en objetivos GNU/Linux, en la mayoría de los demás derivados de Unix y también en objetivos x86 Cygwin y MinGW.
+Define las macros adicionales necesarias para utilizar la biblioteca de hilos POSIX. Se debería utilizar esta opción de manera coherente tanto al compilar como al enlazar. Se admite en objetivos GNU/Linux, en la mayoría de los demás derivados de Unix y también en objetivos x86 Cygwin y MinGW.
 
 <!--
 @opindex M
@@ -169,7 +169,7 @@ test.h:
 
 Cambia el objetivo de la regla emitida al generar dependencias. De manera predeterminada, CPP toma el nombre del archivo de entrada principal, elimina cualquier componente de directorio y cualquier sufijo de archivo, como `.c`, y añade el sufijo habitual de archivo objeto de la plataforma. El resultado es el objetivo.
 
-Una opción `-MT` establece el objetivo exactamente en la cadena que especifique. Si desea varios objetivos, puede especificarlos como un único argumento de `-MT` o utilizar múltiples opciones `-MT`.
+Una opción `-MT` establece el objetivo exactamente en la cadena especificada. Si se desean varios objetivos, se pueden especificar como un único argumento de `-MT` o utilizar múltiples opciones `-MT`.
 
 Por ejemplo, `-MT '$(objpfx)foo.o'` podría producir:
 
@@ -294,7 +294,7 @@ Busca archivos de entrada en la ruta de búsqueda de `#include`, no solo en el d
 g++ -c -std=c++20 -fmodules -fsearch-include-path bits/stdc++.h bits/std.cc
 ~~~
 
-El valor predeterminado de *kind* es `user`, que busca en la ruta de `#include "..."`; también puede especificar explícitamente `system` para la ruta de búsqueda de `#include <...>`.
+El valor predeterminado de *kind* es `user`, que busca en la ruta de `#include "..."`; también se puede especificar explícitamente `system` para la ruta de búsqueda de `#include <...>`.
 
 <!--
 @opindex ftabstop
@@ -372,7 +372,7 @@ Esta opción permite utilizar una cabecera precompilada (véase «Cabeceras prec
 
 Esta opción está desactivada de manera predeterminada, porque la salida preprocesada resultante solo es realmente adecuada como entrada a GCC. Se activa mediante `-save-temps`.
 
-No debería escribir esta directiva `#pragma` en su propio código, pero es seguro editar el nombre de archivo si el archivo PCH está disponible en una ubicación distinta. El nombre de archivo puede ser absoluto o relativo al directorio actual de GCC.
+No se debería escribir esta directiva `#pragma` en su propio código, pero es seguro editar el nombre de archivo si el archivo PCH está disponible en una ubicación distinta. El nombre de archivo puede ser absoluto o relativo al directorio actual de GCC.
 
 <!--
 @end ifclear
@@ -449,7 +449,7 @@ Inhibe la generación de marcadores de línea en la salida del preprocesador. Es
 
 Intenta imitar el comportamiento de los preprocesadores de C anteriores al estándar, en contraposición a los preprocesadores ISO C.
 
-En el manual CPP: véase «Modo tradicional». En el manual GCC: consulte el manual GNU CPP para más detalles.
+En el manual CPP: véase «Modo tradicional». En el manual GCC: consúltese el manual GNU CPP para más detalles.
 
 Téngase en cuenta que GCC no intenta emular de otro modo un compilador C anterior al estándar, y que estas opciones solo se admiten con el indicador `-E` o al invocar CPP explícitamente.
 
@@ -502,7 +502,7 @@ Imprime el nombre de cada cabecera utilizada, además de las demás actividades 
 
 ### -dletters / --dump=letters / --dump letters
 
-Indica que se realicen volcados de depuración durante la compilación según lo especificado por *letters*. Los indicadores documentados aquí son los pertinentes para el preprocesador. Otras letras son interpretadas por el compilador propiamente dicho o están reservadas para futuras versiones de GCC y, por tanto, se ignoran silenciosamente. Si especifica letras cuyos comportamientos entran en conflicto, el resultado es indefinido.
+Indica que se realicen volcados de depuración durante la compilación según lo especificado por *letters*. Los indicadores documentados aquí son los pertinentes para el preprocesador. Otras letras son interpretadas por el compilador propiamente dicho o están reservadas para futuras versiones de GCC y, por tanto, se ignoran silenciosamente. Si se especifican letras cuyos comportamientos entran en conflicto, el resultado es indefinido.
 
 En el manual GCC, véase «Opciones para desarrolladores» para más información.
 
@@ -523,7 +523,7 @@ touch foo.h; cpp -dM foo.h
 
 muestra todas las macros predefinidas.
 
-En el manual GCC: si utiliza `-dM` sin la opción `-E`, `-dM` se interpreta como sinónimo de `-fdump-rtl-mach`. Véase «Opciones para desarrolladores».
+En el manual GCC: si se utiliza `-dM` sin la opción `-E`, `-dM` se interpreta como sinónimo de `-fdump-rtl-mach`. Véase «Opciones para desarrolladores».
 
 <!--
 @ifclear cppmanual
@@ -577,7 +577,7 @@ Cuando se utiliza desde GCC sin `-E`, esta opción no tiene efecto.
 
 ### -Wp,option
 
-Puede utilizar `-Wp,option` para eludir el controlador del compilador y pasar *option* directamente al preprocesador. Si *option* contiene comas, se divide en varias opciones en las comas. Sin embargo, muchas opciones se modifican, traducen o interpretan mediante el controlador del compilador antes de pasarse al preprocesador, y `-Wp` elude forzosamente esta fase. La interfaz directa del preprocesador no está documentada y está sujeta a cambios, por lo que, siempre que sea posible, debería evitar utilizar `-Wp` y dejar que el controlador gestione las opciones.
+Se puede utilizar `-Wp,option` para eludir el controlador del compilador y pasar *option* directamente al preprocesador. Si *option* contiene comas, se divide en varias opciones en las comas. Sin embargo, muchas opciones se modifican, traducen o interpretan mediante el controlador del compilador antes de pasarse al preprocesador, y `-Wp` elude forzosamente esta fase. La interfaz directa del preprocesador no está documentada y está sujeta a cambios, por lo que, siempre que sea posible, debería evitar utilizar `-Wp` y dejar que el controlador gestione las opciones.
 
 <!--
 @opindex Xpreprocessor
@@ -585,9 +585,9 @@ Puede utilizar `-Wp,option` para eludir el controlador del compilador y pasar *o
 
 ### -Xpreprocessor option
 
-Pasa *option* como opción al preprocesador. Puede utilizarla para suministrar opciones del preprocesador específicas del sistema que GCC no reconoce.
+Pasa *option* como opción al preprocesador. Puede utilizarse para suministrar opciones del preprocesador específicas del sistema que GCC no reconoce.
 
-Si desea pasar una opción que acepta un argumento, debe utilizar `-Xpreprocessor` dos veces, una para la opción y otra para el argumento.
+Si se desea pasar una opción que acepta un argumento, debe utilizar `-Xpreprocessor` dos veces, una para la opción y otra para el argumento.
 
 <!--
 @opindex no-integrated-cpp
