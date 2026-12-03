@@ -165,7 +165,12 @@
 | 0157 | invoke.texi, 35512–35924, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 | 0158 | invoke.texi, 35925–36204, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
 | 0159 | invoke.texi, 36205–36414, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md#-malign-datatype) | Traducido; sección parcial; revisión humana y cotejo HTML pendientes |
+| 0160 | invoke.texi, 36415–36600, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md#-mvzeroupper) | Traducido; revisión humana y cotejo HTML pendientes |
+| 0161 | invoke.texi, 36601–36802, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; revisión humana y cotejo HTML pendientes |
+| 0162 | invoke.texi, 36803–37077, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; revisión humana y cotejo HTML pendientes |
+| 0163 | invoke.texi, 37078–37338, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; revisión humana y cotejo HTML pendientes |
+| 0164 | invoke.texi, 37339–37451, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.20](03-20-objetivos.md) | Traducido; cierra la sección según la cola; revisión humana y cotejo HTML pendientes |
 
-**Próximo:** [0160-03-20-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0160-03-20-invoke.texi), líneas 36415–36600, entrada `-mvzeroupper` (x86). Adjuntos 0151–0158 publicados y cotejados por SHA de blob; SPARC, System V, V850, VAX, Visium, VMS y VxWorks completos según la cola; x86 parcial.
+**Próximo:** [0165-03-21-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-21/0165-03-21-invoke.texi), líneas 37452–37621 (3.21, variables de entorno).
 
-No se ha realizado una revisión humana ni una reconstrucción de los índices generales. El bloque 0159 procede de la rama de exportación. La entrega 0151–0158 se basa en los fragmentos aportados por el usuario y cotejados con la rama de exportación; no se ha cotejado íntegramente con la representación HTML oficial en esta entrega.
+La sección 3.20 queda completa según la cola. Los cinco adjuntos 0160–0164 coinciden con la rama de exportación y con el tramo correspondiente del original. Siguen pendientes la revisión humana, el cotejo íntegro con el HTML oficial y la reconstrucción de los índices generales.

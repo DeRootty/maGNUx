@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0095–0159; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
-**Original:** [invoke.texi, líneas 21145–36414](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L36414), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`; [riscv-ext.texi, líneas 1–753](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-ext.texi#L1-L753), blob `36b4dff31ff4d58e45aa3a1a9730d3fd5a75ba7e`; [riscv-mcpu.texi, líneas 1–97](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mcpu.texi#L1-L97), blob `f7b03a8f40fb14652322fd4d2df5e6b38f74bd75`; [riscv-mtune.texi, líneas 1–67](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mtune.texi#L1-L67), blob `6865bd6fbf708f36e4cfe41c20876fbca2991922`. GCC 16.1.0.
+**Estado:** traducción completa según la cola Texinfo, bloques 0095–0164; traducción no oficial asistida por IA, pendiente de revisión humana y cotejo con el HTML oficial.
+**Original:** [invoke.texi, líneas 21145–37451](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi#L21145-L37451), blob `9207a021e64224b74d5019719c3d7e39a2663807`; [avr-mmcu.texi, líneas 1–83](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/avr-mmcu.texi#L1-L83), blob `37c4a41d53fd55f7ea4e561dc4ded7ecbe2cf435`; [riscv-ext.texi, líneas 1–753](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-ext.texi#L1-L753), blob `36b4dff31ff4d58e45aa3a1a9730d3fd5a75ba7e`; [riscv-mcpu.texi, líneas 1–97](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mcpu.texi#L1-L97), blob `f7b03a8f40fb14652322fd4d2df5e6b38f74bd75`; [riscv-mtune.texi, líneas 1–67](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/riscv-mtune.texi#L1-L67), blob `6865bd6fbf708f36e4cfe41c20876fbca2991922`. GCC 16.1.0.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0095, invoke.texi 21145–21414 -->
@@ -15630,6 +15630,857 @@ Indica a GCC que emita una instrucción `cld` en el prólogo de las funciones qu
 <!-- @opindex mvzeroupper -->
 <!-- @opindex mno-vzeroupper -->
 
+
+<!-- Bloque 0160, invoke.texi 36415–36600 -->
+
+### -mvzeroupper
+
+Indica a GCC que emita una instrucción `vzeroupper` antes de transferir el flujo de control fuera de la función, para reducir al mínimo la penalización de pasar de AVX a SSE y eliminar intrínsecos `zeroupper` innecesarios.
+
+<!-- @opindex mstv -->
+<!-- @opindex mno-stv -->
+
+### -mstv
+
+### -mno-stv
+
+Activa o desactiva la pasada de vectorización de escalares, que convierte cálculos con enteros de 64 bits en cálculos vectoriales. Esta optimización solo se aplica con `-O2` o superior.
+
+<!-- @opindex mprefer-avx128 -->
+<!-- @opindex mno-prefer-avx128 -->
+
+### -mprefer-avx128
+
+Indica al vectorizador automático de GCC que use instrucciones AVX de 128 bits en lugar de instrucciones AVX de 256 bits.
+
+<!-- @opindex mprefer-vector-width -->
+
+### -mprefer-vector-width=opt
+
+Indica a GCC que use en las instrucciones un ancho vectorial de `opt` bits en lugar del predeterminado para la plataforma seleccionada.
+
+<!-- @opindex mpartial-vector-fp-math -->
+<!-- @opindex mno-partial-vector-fp-math -->
+
+### -mpartial-vector-fp-math
+
+### -mno-partial-vector-fp-math
+
+Permite a GCC generar operaciones de coma flotante que pueden afectar a los indicadores de estado de coma flotante en vectores parciales, cuyos elementos ocupan la parte baja del registro SSE de 128 bits. Salvo si se especifica `-fno-trapping-math`, el compilador garantiza el comportamiento correcto poniendo a cero la parte alta no utilizada del registro vectorial en todos los operandos de entrada. Al usar funciones incorporadas o ensamblador en línea con argumentos de vector parcial, pueden filtrarse NaN, valores subnormales o valores no válidos a la parte alta del vector, con posibles problemas de rendimiento si está activo `-fno-trapping-math`. Es posible mitigarlos limpiando manualmente la parte alta del registro del argumento vectorial parcial o usando `-mdaz-ftz` para activar en MXCSR el indicador DAZ, que trata los operandos subnormales como cero.
+
+Esta opción está activada de forma predeterminada.
+
+<!-- @opindex mmove-max -->
+
+### -mmove-max=bits
+
+Indica a GCC que fije en `bits` la cantidad máxima de bits que pueden transferirse eficientemente de memoria a memoria. Los valores válidos de `bits` son 128, 256 y 512.
+
+<!-- @opindex mstore-max -->
+
+### -mstore-max=bits
+
+Indica a GCC que fije en `bits` la cantidad máxima de bits que pueden almacenarse eficientemente en memoria. Los valores válidos de `bits` son 128, 256 y 512.
+
+#### `none`
+
+No impone a GCC más limitaciones que las de la plataforma seleccionada.
+
+#### `128`
+
+Prefiere un ancho vectorial de 128 bits para las instrucciones.
+
+#### `256`
+
+Prefiere un ancho vectorial de 256 bits para las instrucciones.
+
+#### `512`
+
+Prefiere un ancho vectorial de 512 bits para las instrucciones.
+
+<!-- @opindex mnoreturn-no-callee-saved-registers -->
+<!-- @opindex mno-noreturn-no-callee-saved-registers -->
+
+### -mnoreturn-no-callee-saved-registers
+
+Optimiza las funciones con el atributo `noreturn` o el especificador `_Noreturn`: omite en el prólogo el guardado de los registros que usa la función y que normalmente debe preservar la función llamada, excepto `BP`. Puede interferir en la depuración de la función que llama a `noreturn` o de cualquiera situada más arriba en la pila de llamadas, por lo que no se activa de forma predeterminada.
+
+<!-- @opindex mcx16 -->
+<!-- @opindex mno-cx16 -->
+
+### -mcx16
+
+Permite a GCC generar instrucciones `CMPXCHG16B` en código de 64 bits para implementar operaciones de comparación e intercambio sobre objetos de 128 bits alineados a 16 bytes. Es útil para actualizar atómicamente estructuras de datos de más de una palabra de máquina. El compilador usa esta instrucción para implementar las [funciones incorporadas `__sync`](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/_005f_005fsync-Builtins.html). En cambio, para las [funciones incorporadas `__atomic`](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/_005f_005fatomic-Builtins.html) que operan sobre enteros de 128 bits, siempre usa una llamada a biblioteca.
+
+<!-- @opindex msahf -->
+<!-- @opindex mno-sahf -->
+
+### -msahf
+
+Permite generar instrucciones `SAHF` en código de 64 bits. Las primeras CPU Intel Pentium 4 con Intel 64, anteriores a la revisión Pentium 4 G1 de diciembre de 2005, carecían de `LAHF` y `SAHF`, admitidas por AMD64. Son, respectivamente, instrucciones de carga y almacenamiento de ciertos indicadores de estado. En modo de 64 bits, `SAHF` se usa para optimizar las funciones incorporadas `fmod`, `drem` y `remainder`; véase [Otras funciones incorporadas](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Other-Builtins.html).
+
+<!-- @opindex mmovbe -->
+<!-- @opindex mno-movbe -->
+
+### -mmovbe
+
+Permite usar `movbe` para optimizar la inversión del orden de los bytes en entidades de cuatro y ocho bytes.
+
+<!-- @opindex mshstk -->
+<!-- @opindex mno-shstk -->
+
+### -mshstk
+
+La opción `-mshstk` habilita las funciones incorporadas de pila en sombra de la tecnología de control del flujo de ejecución (CET) de x86.
+
+<!-- @opindex mcrc32 -->
+<!-- @opindex mno-crc32 -->
+
+### -mcrc32
+
+Permite que las funciones incorporadas `__builtin_ia32_crc32qi`, `__builtin_ia32_crc32hi`, `__builtin_ia32_crc32si` y `__builtin_ia32_crc32di` generen la instrucción de máquina `crc32`.
+
+<!-- @opindex mmwait -->
+<!-- @opindex mno-mwait -->
+
+### -mmwait
+
+Permite que las funciones incorporadas `__builtin_ia32_monitor` y `__builtin_ia32_mwait` generen las instrucciones de máquina `monitor` y `mwait`.
+
+<!-- @opindex mrecip -->
+<!-- @opindex mno-recip -->
+
+### -mrecip
+
+Permite usar `RCPSS` y `RSQRTSS` (y sus variantes vectorizadas `RCPPS` y `RSQRTPS`) con un paso adicional de Newton-Raphson para aumentar la precisión, en lugar de `DIVSS` y `SQRTSS` (y sus variantes vectorizadas), con argumentos de coma flotante de precisión simple. Estas instrucciones solo se generan con `-funsafe-math-optimizations`, `-ffinite-math-only` y `-fno-trapping-math` activadas conjuntamente. Aunque el caudal de la secuencia es mayor que el de la instrucción que no usa el recíproco, su precisión puede disminuir hasta 2 ULP (por ejemplo, el inverso de 1.0 resulta 0.99999994).
+
+GCC ya implementa `1.0f/sqrtf(x)` con `RSQRTSS` (o `RSQRTPS`) si se usa `-ffast-math` (o la combinación anterior), sin necesidad de `-mrecip`.
+
+GCC también emite ya la secuencia anterior con el paso adicional de Newton-Raphson para la división vectorizada en precisión simple y `sqrtf(x)` vectorizada con `-ffast-math` (o la combinación anterior), sin necesidad de `-mrecip`.
+
+<!-- @opindex mrecip= -->
+
+### -mrecip=opt
+
+Controla qué instrucciones de estimación del recíproco pueden usarse. `opt` es una lista de opciones separadas por comas. Una opción puede ir precedida de `!` para invertirla:
+
+#### `all`
+
+Habilita todas las instrucciones de estimación.
+
+#### `default`
+
+Habilita las instrucciones predeterminadas; equivale a `-mrecip`.
+
+#### `none`
+
+Deshabilita todas las instrucciones de estimación; equivale a `-mno-recip`.
+
+#### `div`
+
+Habilita la aproximación para la división escalar.
+
+#### `vec-div`
+
+Habilita la aproximación para la división vectorizada.
+
+#### `sqrt`
+
+Habilita la aproximación para la raíz cuadrada escalar.
+
+#### `vec-sqrt`
+
+Habilita la aproximación para la raíz cuadrada vectorizada.
+
+Así, por ejemplo, `-mrecip=all,!sqrt` habilita todas las aproximaciones del recíproco salvo la de la raíz cuadrada escalar.
+
+<!-- @opindex mveclibabi -->
+
+<!-- Bloque 0161, invoke.texi 36601–36802 -->
+
+### -mveclibabi=type
+
+Especifica el tipo de ABI para vectorizar intrínsecos mediante una biblioteca externa. Los valores admitidos para `type` son `svml`, para Intel Short Vector Math Library; `aocl`, para la biblioteca matemática (LibM) de AMD Optimizing CPU Libraries (AOCL); y `acml`, para AMD Core Math Library, ya retirada y sucedida por AOCL-LibM. Para usar esta opción deben estar activadas `-ftree-vectorize` y `-funsafe-math-optimizations`, y en el enlace debe especificarse una biblioteca compatible con la ABI SVML o ACML.
+
+GCC emite actualmente llamadas a las siguientes funciones, según el tipo de función correspondiente y la opción seleccionada: con `-mveclibabi=svml`, `vmldExp2`, `vmldLn2`, `vmldLog102`, `vmldPow2`, `vmldTanh2`, `vmldTan2`, `vmldAtan2`, `vmldAtanh2`, `vmldCbrt2`, `vmldSinh2`, `vmldSin2`, `vmldAsinh2`, `vmldAsin2`, `vmldCosh2`, `vmldCos2`, `vmldAcosh2`, `vmldAcos2`, `vmlsExp4`, `vmlsLn4`, `vmlsLog104`, `vmlsPow4`, `vmlsTanh4`, `vmlsTan4`, `vmlsAtan4`, `vmlsAtanh4`, `vmlsCbrt4`, `vmlsSinh4`, `vmlsSin4`, `vmlsAsinh4`, `vmlsAsin4`, `vmlsCosh4`, `vmlsCos4`, `vmlsAcosh4`, `vmlsAcos4`; con `-mveclibabi=aocl`, `amd_vrs4_acosf`, `amd_vrs16_acosf`, `amd_vrd8_asin`, `amd_vrs4_asinf`, `amd_vrs8_asinf`, `amd_vrs16_asinf`, `amd_vrd2_atan`, `amd_vrd8_atan`, `amd_vrs4_atanf`, `amd_vrs8_atanf`, `amd_vrs16_atanf`, `amd_vrd2_cos`, `amd_vrd4_cos`, `amd_vrd8_cos`, `amd_vrs4_cosf`, `amd_vrs8_cosf`, `amd_vrs16_cosf`, `amd_vrs4_coshf`, `amd_vrs8_coshf`, `amd_vrd2_erf`, `amd_vrd4_erf`, `amd_vrd8_erf`, `amd_vrs4_erff`, `amd_vrs8_erff`, `amd_vrs16_erff`, `amd_vrd2_exp`, `amd_vrd4_exp`, `amd_vrd8_exp`, `amd_vrs4_expf`, `amd_vrs8_expf`, `amd_vrs16_expf`, `amd_vrd2_exp10`, `amd_vrs4_exp10f`, `amd_vrd2_exp2`, `amd_vrd4_exp2`, `amd_vrd8_exp2`, `amd_vrs4_exp2f`, `amd_vrs8_exp2f`, `amd_vrs16_exp2f`, `amd_vrs4_expm1f`, `amd_vrd2_log`, `amd_vrd4_log`, `amd_vrd8_log`, `amd_vrs4_logf`, `amd_vrs8_logf`, `amd_vrs16_logf`, `amd_vrd2_log10`, `amd_vrs4_log10f`, `amd_vrs8_log10f`, `amd_vrs16_log10f`, `amd_vrd2_log1p`, `amd_vrs4_log1pf`, `amd_vrd2_log2`, `amd_vrd4_log2`, `amd_vrd8_log2`, `amd_vrs4_log2f`, `amd_vrs8_log2f`, `amd_vrs16_log2f`, `amd_vrd2_pow`, `amd_vrd4_pow`, `amd_vrd8_pow`, `amd_vrs4_powf`, `amd_vrs8_powf`, `amd_vrs16_powf`, `amd_vrd2_sin`, `amd_vrd4_sin`, `amd_vrd8_sin`, `amd_vrs4_sinf`, `amd_vrs8_sinf`, `amd_vrs16_sinf`, `amd_vrd2_tan`, `amd_vrd4_tan`, `amd_vrd8_tan`, `amd_vrs16_tanf`, `amd_vrs4_tanhf`, `amd_vrs8_tanhf`, `amd_vrs16_tanhf`; con `-mveclibabi=acml`, `__vrd2_sin`, `__vrd2_cos`, `__vrd2_exp`, `__vrd2_log`, `__vrd2_log2`, `__vrd2_log10`, `__vrs4_sinf`, `__vrs4_cosf`, `__vrs4_expf`, `__vrs4_logf`, `__vrs4_log2f`, `__vrs4_log10f`, `__vrs4_powf`.
+
+<!-- @opindex mabi -->
+
+### -mabi=name
+
+Genera código para la convención de llamada indicada. Los valores admitidos son `sysv`, para la ABI que se usa en GNU/Linux y otros sistemas, y `ms`, para la ABI de Microsoft. El valor predeterminado es la ABI de Microsoft para Microsoft Windows y la ABI SysV para los demás sistemas. Este comportamiento puede controlarse para funciones concretas con los atributos `ms_abi` y `sysv_abi`. Véase [Atributos de función de x86](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/x86-Function-Attributes.html).
+
+<!-- @opindex masm=@var{dialect} -->
+
+### -masm=dialect
+
+Emite las instrucciones de ensamblador en el `dialect` elegido. Afecta también al dialecto de `asm` básico ([Ensamblador básico](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Basic-Asm.html)) y `asm` extendido ([Ensamblador extendido](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Extended-Asm.html)). Las opciones admitidas, por orden de dialecto, son `att` e `intel`. El valor predeterminado es `att`. Darwin no admite `intel`.
+
+<!-- @opindex mforce-indirect-call -->
+<!-- @opindex mno-force-indirect-call -->
+
+### -mforce-indirect-call
+
+Fuerza que todas las llamadas a funciones sean indirectas. Resulta útil con Intel Processor Trace, que así obtiene información temporal más precisa de las llamadas.
+
+<!-- @opindex mmanual-endbr -->
+<!-- @opindex mno-manual-endbr -->
+
+### -mmanual-endbr
+
+Inserta la instrucción ENDBR a la entrada de una función solo mediante el atributo de función `cf_check`. Es útil con `-fcf-protection=branch` para controlar la inserción de ENDBR a la entrada de la función.
+
+<!-- @opindex mcet-switch -->
+<!-- @opindex mno-cet-switch -->
+
+### -mcet-switch
+
+Por defecto, la instrumentación CET está desactivada en las sentencias switch que usan tablas de saltos, y el seguimiento de saltos indirectos está deshabilitado. Como las tablas se almacenan en memoria de solo lectura, esto no implica una pérdida directa de protección. Pero si un atacante controla el índice de la tabla, CET puede no restringir el salto indirecto. Esta opción activa la instrumentación CET y el seguimiento de saltos indirectos para sentencias switch con tablas de saltos, de modo que sus destinos resultan alcanzables mediante cualquier salto indirecto.
+
+<!-- @opindex mcall-ms2sysv-xlogues -->
+<!-- @opindex mno-call-ms2sysv-xlogues -->
+
+### -mcall-ms2sysv-xlogues
+
+Debido a diferencias entre las ABI de 64 bits, una función con la ABI de Microsoft que llame a una función con la ABI System V debe considerar que RSI, RDI y XMM6-15 pueden quedar alterados. El código que guarda y restaura esos registros se emite en línea de forma predeterminada, con prólogos y epílogos bastante largos. Con `-mcall-ms2sysv-xlogues`, los prólogos y epílogos usan rutinas auxiliares de la parte estática de libgcc para guardar y restaurar esos registros. Así se reduce el tamaño de la función a cambio de unas pocas instrucciones adicionales.
+
+<!-- @opindex mtls-dialect -->
+
+### -mtls-dialect=type
+
+Genera código para acceder al almacenamiento local del hilo con las convenciones `gnu` o `gnu2`. El valor predeterminado conservador es `gnu`; `gnu2` es más eficiente, pero puede imponer requisitos de compilación y ejecución que no satisfacen todos los sistemas.
+
+<!-- @opindex mpush-args -->
+<!-- @opindex mno-push-args -->
+
+### -mpush-args
+
+### -mno-push-args
+
+Usa operaciones PUSH para almacenar los parámetros salientes. Es un método más corto y normalmente tan rápido como el que usa operaciones SUB/MOV; se activa de forma predeterminada. En ciertos casos, desactivarlo puede mejorar el rendimiento gracias a una mejor planificación de instrucciones y a la reducción de dependencias.
+
+<!-- @opindex maccumulate-outgoing-args -->
+<!-- @opindex mno-accumulate-outgoing-args -->
+
+### -maccumulate-outgoing-args
+
+Si se activa, el espacio máximo necesario para los argumentos salientes se calcula en el prólogo de la función. Es más rápido en la mayoría de las CPU modernas gracias a la reducción de dependencias, a una mejor planificación y al menor uso de pila cuando el límite de alineación preferida de la pila no es 2. A cambio, el tamaño del código aumenta notablemente. Esta opción implica `-mno-push-args`.
+
+<!-- @opindex mms-bitfields -->
+<!-- @opindex mno-ms-bitfields -->
+
+### -mms-bitfields
+
+### -mno-ms-bitfields
+
+Activa o desactiva la disposición de campos de bits compatible con el compilador nativo de Microsoft Windows.
+
+Si se usa `packed` en una estructura o se usan campos de bits, la ABI de Microsoft puede disponer la estructura de otro modo que GCC normalmente. En particular, al intercambiar datos empaquetados entre funciones compiladas con GCC y con el compilador nativo de Microsoft, ya sea mediante una llamada o en un archivo, puede ser necesario acceder a cualquiera de los formatos.
+
+Esta opción está activada de forma predeterminada para los objetivos Microsoft Windows. También se puede controlar localmente con atributos de variable o de tipo. Para más información, véase [Atributos de función de x86](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/x86-Function-Attributes.html).
+
+El algoritmo de Microsoft para disponer estructuras es bastante sencillo, salvo por el empaquetado de campos de bits. El relleno y la alineación de los miembros, y si un campo de bits puede cruzar el límite de una unidad de almacenamiento, se determinan según estas reglas:
+
+1. Los miembros de la estructura se almacenan consecutivamente en el orden en que se
+   declaran: el primero ocupa la dirección de memoria más baja y el último, la más alta.
+
+2. Todo objeto de datos tiene un requisito de alineación. El requisito de alineación
+   de todos los datos salvo estructuras, uniones y matrices es el menor entre el tamaño del objeto y el tamaño de empaquetado actual (especificado con el atributo `aligned` o con la directiva `pack`). Para estructuras, uniones y matrices, se toma el requisito de alineación más exigente de sus miembros. A cada objeto se le asigna un desplazamiento que cumple lo siguiente:
+
+   ```
+   offset % alignment_requirement == 0
+   ```
+
+3. Los campos de bits adyacentes se empaquetan en la misma unidad de asignación de 1, 2 o 4 bytes
+   si sus tipos enteros tienen el mismo tamaño y el siguiente campo cabe en la unidad actual sin cruzar el límite que imponen sus requisitos comunes de alineación.
+
+MSVC interpreta los campos de bits de longitud cero de las siguientes maneras:
+
+1. Si se inserta un campo de bits de longitud cero entre dos campos de bits que
+   normalmente se agruparían, no se agrupan.
+
+   Por ejemplo:
+
+   ```c
+   struct
+    {
+      unsigned long bf_1 : 12;
+      unsigned long : 0;
+      unsigned long bf_2 : 12;
+    } t1;
+   ```
+
+   El tamaño de `t1` con el campo de bits de longitud cero es de 8 bytes. Si se eliminara ese campo, el tamaño de `t1` sería de 4 bytes.
+
+   <!-- Bloque 0162, invoke.texi 36803–37077 -->
+
+2. Si se inserta un campo de bits de longitud cero después de un campo de bits, `foo`, y
+   su alineación es mayor que la del miembro que le sigue, `bar`, `bar` se alinea conforme al tipo del campo de bits de longitud cero.
+
+   Por ejemplo:
+
+   ```c
+   struct
+    {
+      char foo : 4;
+      short : 0;
+      char bar;
+    } t2;
+   
+   struct
+    {
+      char foo : 4;
+      short : 0;
+      double bar;
+    } t3;
+   ```
+
+   En `t2`, `bar` se sitúa en el desplazamiento 2, no en el 1. Por tanto, el tamaño de `t2` es 4. En `t3`, el campo de bits de longitud cero no afecta a la alineación de `bar` ni, por tanto, al tamaño de la estructura.
+
+   Teniendo esto en cuenta, conviene señalar lo siguiente:
+
+   1. Si un campo de bits de longitud cero sigue a un campo de bits normal, el tipo del
+      campo de longitud cero puede afectar a la alineación de toda la estructura. Por ejemplo, `t2` ocupa 4 bytes porque el campo de longitud cero sigue a un campo normal y es de tipo short.
+
+   2. Aunque a un campo de bits de longitud cero no le siga un campo de bits normal,
+      aún puede afectar a la alineación de la estructura:
+
+      ```c
+      struct
+       {
+         char foo : 6;
+         long : 0;
+       } t4;
+      ```
+
+      Aquí, `t4` ocupa 4 bytes.
+
+3. Se ignoran los campos de bits de longitud cero que siguen a miembros que no son campos de bits:
+
+   ```c
+   struct
+    {
+      char foo;
+      long : 0;
+      char bar;
+    } t5;
+   ```
+
+   Aquí, `t5` ocupa 2 bytes.
+
+<!-- @opindex mno-align-stringops -->
+<!-- @opindex malign-stringops -->
+
+### -mno-align-stringops
+
+No alinea el destino de las operaciones de cadena expandidas en línea. Reduce el tamaño del código y mejora el rendimiento si el destino ya está alineado, pero GCC no lo sabe.
+
+<!-- @opindex minline-all-stringops -->
+<!-- @opindex mno-inline-all-stringops -->
+
+### -minline-all-stringops
+
+Por defecto, GCC solo expande en línea operaciones de cadena cuando sabe que el destino está alineado al menos a 4 bytes. Esta opción permite más expansiones en línea y aumenta el tamaño del código, pero puede mejorar el rendimiento del código que depende de un `memcpy` y un `memset` rápidos para longitudes cortas. Habilita la expansión en línea de `strlen` con cualquier alineación del puntero.
+
+<!-- @opindex minline-stringops-dynamically -->
+<!-- @opindex mno-inline-stringops-dynamically -->
+
+### -minline-stringops-dynamically
+
+Para operaciones de cadena de tamaño desconocido, usa comprobaciones en tiempo de ejecución, con código en línea para bloques pequeños y una llamada a biblioteca para los grandes.
+
+<!-- @opindex mstringop-strategy=@var{alg} -->
+
+### -mstringop-strategy=alg
+
+Sustituye la heurística interna que decide qué algoritmo usar para expandir operaciones de cadena en línea. Los valores admitidos de `alg` son:
+
+#### `rep_byte`
+
+#### `rep_4byte`
+
+#### `rep_8byte`
+
+Expande usando el prefijo `rep` de i386 del tamaño especificado.
+
+#### `byte_loop`
+
+#### `loop`
+
+#### `unrolled_loop`
+
+Expande en un bucle en línea.
+
+#### `libcall`
+
+Usa siempre una llamada a biblioteca.
+
+<!-- @opindex mmemcpy-strategy=@var{strategy} -->
+
+### -mmemcpy-strategy=strategy
+
+Sustituye la heurística interna que decide si se expande `__builtin_memcpy` en línea y qué algoritmo usar si se conoce el tamaño previsto de la copia. `strategy` es una lista de ternas `alg`:`max_size`:`dest_align` separadas por comas. `alg` se especifica en `-mstringop-strategy`; `max_size` da el tamaño máximo en bytes para el que se permite el algoritmo en línea `alg`. En la última terna, `max_size` debe ser `-1`. Los valores de `max_size` de la lista deben especificarse en orden creciente. El tamaño mínimo en bytes para `alg` es `0` en la primera terna y `max_size + 1` del intervalo anterior en las demás.
+
+<!-- @opindex mmemset-strategy=@var{strategy} -->
+
+### -mmemset-strategy=strategy
+
+Es similar a `-mmemcpy-strategy=`, salvo que controla la expansión de `__builtin_memset`.
+
+<!-- @opindex momit-leaf-frame-pointer -->
+<!-- @opindex mno-omit-leaf-frame-pointer -->
+
+### -momit-leaf-frame-pointer
+
+No conserva el puntero de marco en un registro para las funciones hoja. Así se evitan las instrucciones para guardar, establecer y restaurar dichos punteros, y queda disponible un registro adicional en esas funciones. La opción `-momit-leaf-frame-pointer` elimina el puntero de marco en las funciones hoja, lo que puede dificultar la depuración.
+
+<!-- @opindex mtls-direct-seg-refs -->
+<!-- @opindex mno-tls-direct-seg-refs -->
+
+### -mtls-direct-seg-refs
+
+### -mno-tls-direct-seg-refs
+
+Controla si es posible acceder a variables TLS mediante desplazamientos desde el registro de segmento TLS (`%gs` para 32 bits, `%fs` para 64 bits), o si debe sumarse el puntero base del hilo. Que esto sea válido depende del sistema operativo y de si asigna el segmento de forma que abarque toda el área TLS.
+
+En los sistemas que usan la biblioteca C de GNU, está activada de forma predeterminada.
+
+<!-- @opindex msse2avx -->
+<!-- @opindex mno-sse2avx -->
+
+### -msse2avx
+
+### -mno-sse2avx
+
+Indica al ensamblador que codifique las instrucciones SSE con el prefijo VEX. La opción `-mavx` lo activa de forma predeterminada.
+
+<!-- @opindex mfentry -->
+<!-- @opindex mno-fentry -->
+
+### -mfentry
+
+### -mno-fentry
+
+Si el perfilado está activo (`-pg`), sitúa la llamada al contador de perfilado antes del prólogo. Nota: en x86, el atributo `ms_hook_prologue` no está disponible actualmente para `-mfentry` y `-pg`.
+
+<!-- @opindex mrecord-mcount -->
+<!-- @opindex mno-record-mcount -->
+
+### -mrecord-mcount
+
+### -mno-record-mcount
+
+Si el perfilado está activo (`-pg`), genera una sección con punteros a cada llamada de perfilado, útil para modificar automáticamente dichas llamadas. La opción `mfentry-section=` permite elegir el nombre de la sección; el predeterminado es `__mcount_loc`.
+
+<!-- @opindex mnop-mcount -->
+<!-- @opindex mno-nop-mcount -->
+
+### -mnop-mcount
+
+### -mno-nop-mcount
+
+Si el perfilado está activo (`-pg`), genera las llamadas a las funciones de perfilado como instrucciones NOP. Es útil cuando se van a parchear dinámicamente más tarde. Probablemente solo resulte útil junto con `-mrecord-mcount`.
+
+<!-- @opindex minstrument-return -->
+
+### -minstrument-return=type
+
+Con `-pg -mfentry`, instrumenta las salidas de función según `type`, que puede ser `none` para no instrumentarlas, `call` para generar una llamada a `__return__` o `nop5` para generar una secuencia NOP de 5 bytes. Solo instrumenta retornos reales que terminan en `ret`, no llamadas a funciones hermanas mediante un salto.
+
+<!-- @opindex mrecord-return -->
+<!-- @opindex mno-record-return -->
+
+### -mrecord-return
+
+### -mno-record-return
+
+Genera una sección `__return_loc` que apunta a todo el código de instrumentación de retornos.
+
+<!-- @opindex mfentry-name -->
+
+### -mfentry-name=name
+
+Fija el nombre del símbolo `__fentry__` invocado a la entrada de las funciones con `-pg -mfentry`.
+
+<!-- @opindex mfentry-section -->
+
+### -mfentry-section=name
+
+Fija el nombre de la sección donde se registran las llamadas con `-mrecord-mcount`. El nombre predeterminado es `__mcount_loc`.
+
+<!-- @opindex mskip-rax-setup -->
+<!-- @opindex mno-skip-rax-setup -->
+
+### -mskip-rax-setup
+
+### -mno-skip-rax-setup
+
+Al generar código para x86-64 con SSE deshabilitado, `-mskip-rax-setup` permite omitir la preparación del registro RAX cuando no se pasan argumentos variables en registros vectoriales.
+
+<!-- @opindex m8bit-idiv -->
+<!-- @opindex mno-8bit-idiv -->
+
+### -m8bit-idiv
+
+### -mno-8bit-idiv
+
+En algunos procesadores, como Intel Atom, la división de enteros sin signo de 8 bits es mucho más rápida que la división de 32 o 64 bits. Esta opción genera una comprobación en tiempo de ejecución. Si dividendo y divisor están ambos entre 0 y 255, usa la división sin signo de 8 bits en lugar de la división de 32 o 64 bits.
+
+<!-- @opindex mavx256-split-unaligned-load -->
+<!-- @opindex mno-avx256-split-unaligned-load -->
+<!-- @opindex mavx256-split-unaligned-store -->
+<!-- @opindex mno-avx256-split-unaligned-store -->
+
+### -mavx256-split-unaligned-load
+
+### -mavx256-split-unaligned-store
+
+Divide las cargas y los almacenamientos AVX desalineados de 32 bytes.
+
+<!-- @opindex mstack-protector-guard -->
+<!-- @opindex mstack-protector-guard-reg -->
+<!-- @opindex mstack-protector-guard-offset -->
+<!-- @opindex mstack-protector-guard-symbol -->
+
+### -mstack-protector-guard=guard
+
+### -mstack-protector-guard-reg=reg
+
+### -mstack-protector-guard-offset=offset
+
+### -mstack-protector-guard-symbol=symbol
+
+Genera código de protección de la pila usando un canario en `guard`. Las ubicaciones admitidas son `global` para un canario global y `tls` para un canario por hilo en el bloque TLS (opción predeterminada). Solo tiene efecto si se especifica `-fstack-protector` o `-fstack-protector-all`.
+
+Con esta última elección, `-mstack-protector-guard-reg=reg` y `-mstack-protector-guard-offset=offset` indican además qué registro de segmento (`%fs` o `%gs`) se usa como registro base para leer el canario y desde qué desplazamiento respecto de esa base. Los valores predeterminados son los de la ABI correspondiente.
+
+`-mstack-protector-guard-symbol=symbol` sustituye el desplazamiento por una referencia simbólica a un canario en el bloque TLS.
+
+<!-- @opindex mgeneral-regs-only -->
+
+### -mgeneral-regs-only
+
+Genera código que usa exclusivamente registros de propósito general. Impide al compilador usar registros de coma flotante, vectoriales, de máscara y de límites.
+
+<!-- @opindex mrelax-cmpxchg-loop -->
+<!-- @opindex mno-relax-cmpxchg-loop -->
+
+### -mrelax-cmpxchg-loop
+
+Al emitir un bucle de comparación e intercambio para las [funciones incorporadas `__sync`](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/_005f_005fsync-Builtins.html) y [funciones incorporadas `__atomic`](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/_005f_005fatomic-Builtins.html) que no disponen de una instrucción nativa, optimiza el caso de alta contención emitiendo una carga atómica antes de `CMPXCHG` y usando `PAUSE` para ahorrar energía de la CPU cuando el bucle se reinicia.
+
+<!-- @opindex mindirect-branch -->
+
+<!-- Bloque 0163, invoke.texi 37078–37338 -->
+
+### -mindirect-branch=choice
+
+Convierte las llamadas y los saltos indirectos según `choice`. El valor predeterminado es `keep`, que los deja sin cambios. `thunk` los convierte en una secuencia auxiliar (thunk) de llamada y retorno. `thunk-inline` usa esta secuencia insertada en línea. `thunk-extern` usa una secuencia externa, proporcionada en un archivo objeto independiente. Puedes controlar este comportamiento para una función concreta con el atributo `indirect_branch`. Véase [Atributos de función de x86](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/x86-Function-Attributes.html).
+
+`-mcmodel=large` es incompatible con `-mindirect-branch=thunk` y `-mindirect-branch=thunk-extern`, porque la función auxiliar podría no ser alcanzable en el modelo de código grande.
+
+`-mindirect-branch=thunk-extern` es compatible con `-fcf-protection=branch`, porque la secuencia auxiliar externa puede habilitar la comprobación del flujo de control.
+
+<!-- @opindex mfunction-return -->
+
+### -mfunction-return=choice
+
+Convierte los retornos de función según `choice`. El valor predeterminado es `keep`, que los deja sin cambios. `thunk` convierte el retorno en una secuencia auxiliar de llamada y retorno. `thunk-inline` usa esta secuencia insertada en línea. `thunk-extern` usa una secuencia externa, proporcionada en un archivo objeto independiente. Puedes controlar este comportamiento para una función concreta con el atributo `function_return`. Véase [Atributos de función de x86](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/x86-Function-Attributes.html).
+
+`-mindirect-return=thunk-extern` es compatible con `-fcf-protection=branch`, porque la secuencia auxiliar externa puede habilitar la comprobación del flujo de control.
+
+`-mcmodel=large` es incompatible con `-mfunction-return=thunk` y `-mfunction-return=thunk-extern`, porque la función auxiliar podría no ser alcanzable en el modelo de código grande.
+
+<!-- @opindex mindirect-branch-register -->
+<!-- @opindex mno-indirect-branch-register -->
+
+### -mindirect-branch-register
+
+Fuerza que las llamadas y los saltos indirectos pasen por un registro.
+
+<!-- @opindex mharden-sls -->
+
+### -mharden-sls=choice
+
+Genera código para mitigar la especulación en línea recta (SLS) según `choice`. El valor predeterminado, `none`, desactiva todas las protecciones contra SLS. `return` las activa para los retornos de función; `indirect-jmp`, para los saltos indirectos; y `all`, para todos los casos.
+
+<!-- @opindex mindirect-branch-cs-prefix -->
+<!-- @opindex mno-indirect-branch-cs-prefix -->
+
+### -mindirect-branch-cs-prefix
+
+Añade el prefijo CS a call y jmp hacia la secuencia auxiliar indirecta con destino de salto en los registros r8-r15, para que ambas instrucciones midan 6 bytes. Esto permite sustituirlas, en su caso, por `lfence; call *%r8-r15` o `lfence; jmp *%r8-r15` en tiempo de ejecución.
+
+<!-- @opindex mapx-inline-asm-use-gpr32 -->
+<!-- @opindex mno-apx-inline-asm-use-gpr32 -->
+
+### -mapx-inline-asm-use-gpr32
+
+Por defecto, las restricciones de ensamblador en línea no admiten el uso de EGPR, porque GCC no puede saber si las instrucciones de ensamblador admiten GP32. Si tu ensamblador en línea admite EGPR, usa `-mapx-inline-asm-use-gpr32`.
+
+<!-- @opindex mgather -->
+<!-- @opindex mno-gather -->
+<!-- @opindex mscatter -->
+<!-- @opindex mno-scatter -->
+
+### -mgather
+
+### -mscatter
+
+Habilitan la vectorización de las instrucciones gather y scatter, respectivamente.
+
+Además de las anteriores, se admiten las siguientes opciones `-m` en procesadores x86-64 en entornos de 64 bits.
+
+<!-- @opindex m32 -->
+<!-- @opindex m64 -->
+<!-- @opindex mx32 -->
+<!-- @opindex m16 -->
+
+### -m32
+
+### -m64
+
+### -mx32
+
+### -m16
+
+Generan código para un entorno de 16, 32 o 64 bits. `-m32` establece en 32 bits los tipos `int`, `long` y puntero, y genera código que se ejecuta en modo de 32 bits.
+
+`-m64` establece `int` en 32 bits y `long` y los tipos puntero en 64 bits, y genera código para x86-64. Solo en Darwin, `-m64` también desactiva `-fno-pic` y `-mdynamic-no-pic`.
+
+`-mx32` establece en 32 bits los tipos `int`, `long` y puntero, y genera código para x86-64.
+
+`-m16` es igual que `-m32`, salvo que emite la directiva de ensamblador `.code16gcc` al principio de la salida para que el binario pueda ejecutarse en modo de 16 bits.
+
+<!-- @opindex miamcu -->
+<!-- @opindex mno-iamcu -->
+
+### -miamcu
+
+`-miamcu` genera código conforme a la psABI de Intel MCU. Requiere que esté activada `-m32`.
+
+<!-- @opindex mno-red-zone -->
+<!-- @opindex mred-zone -->
+
+### -mno-red-zone
+
+No usa la llamada «zona roja» en código x86-64. La ABI x86-64 exige esta zona, un área de 128 bytes más allá de la posición del puntero de pila que no modifican los manejadores de señales ni de interrupciones. Por tanto, puede usarse para datos temporales sin ajustar el puntero de pila. `-mno-red-zone` deshabilita esta zona.
+
+<!-- @opindex mcmodel= -->
+<!-- @opindex mcmodel=small -->
+
+### -mcmodel=small
+
+Genera código para el modelo pequeño: el programa y sus símbolos deben enlazarse en los 2 GB inferiores del espacio de direcciones. Los punteros son de 64 bits. Los programas pueden enlazarse estática o dinámicamente. Es el modelo de código predeterminado.
+
+<!-- @opindex mcmodel=kernel -->
+
+### -mcmodel=kernel
+
+Genera código para el modelo del núcleo. El núcleo se ejecuta en los 2 GB negativos del espacio de direcciones. Es obligatorio usar este modelo para el código del núcleo Linux.
+
+<!-- @opindex mcmodel=medium -->
+
+### -mcmodel=medium
+
+Genera código para el modelo mediano: el programa se enlaza en los 2 GB inferiores del espacio de direcciones, donde también se colocan los símbolos pequeños. Los símbolos cuyo tamaño supera `-mlarge-data-threshold` se colocan en secciones de datos grandes o BSS grandes, y pueden situarse por encima de 2 GB. Los programas pueden enlazarse estática o dinámicamente.
+
+<!-- @opindex mcmodel=large -->
+
+### -mcmodel=large
+
+Genera código para el modelo grande. Este modelo no presupone direcciones ni tamaños de secciones.
+
+<!-- @opindex maddress-mode=long -->
+
+### -maddress-mode=long
+
+Genera código para el modo de direcciones largas. Solo está disponible en entornos de 64 bits y x32. Es el modo de direcciones predeterminado en entornos de 64 bits.
+
+<!-- @opindex maddress-mode=short -->
+
+### -maddress-mode=short
+
+Genera código para el modo de direcciones cortas. Solo está disponible en entornos de 32 bits y x32. Es el modo de direcciones predeterminado en entornos de 32 bits y x32.
+
+<!-- @opindex mneeded -->
+<!-- @opindex mno-needed -->
+
+### -mneeded
+
+### -mno-needed
+
+Emite la propiedad GNU GNU_PROPERTY_X86_ISA_1_NEEDED para el objetivo Linux, a fin de indicar el nivel de ISA de la microarquitectura requerido para ejecutar el binario.
+
+<!-- @opindex mno-direct-extern-access -->
+<!-- @opindex mdirect-extern-access -->
+
+### -mno-direct-extern-access
+
+Sin `-fpic` ni `-fPIC`, usa siempre el puntero a la GOT para acceder a símbolos externos. Con `-fpic` o `-fPIC`, trata los accesos a símbolos protegidos como accesos a símbolos locales. El valor predeterminado es `-mdirect-extern-access`.
+
+**Advertencia:** las bibliotecas compartidas compiladas con `-mno-direct-extern-access` y el ejecutable compilado con `-mdirect-extern-access` podrían no ser compatibles a nivel binario si se usan símbolos protegidos en las bibliotecas compartidas y en el ejecutable.
+
+<!-- @opindex munroll-only-small-loops -->
+<!-- @opindex mno-unroll-only-small-loops -->
+
+### -munroll-only-small-loops
+
+### -mno-unroll-only-small-loops
+
+Controla el desenrollado conservador de bucles pequeños. Se activa de forma predeterminada con `-O2` y desenrolla una vez los bucles de menos de 4 instrucciones. Esto mejora el aprovechamiento de la etapa de decodificación de instrucciones de los procesadores modernos. Puedes desactivarlo con `-mno-unroll-only-small-loops`. También se desactiva si las opciones más generales `-funroll-loops` o `-funroll-all-loops` están activadas o se desactivan explícitamente.
+
+<!-- @opindex mdispatch-scheduler -->
+
+### -mdispatch-scheduler
+
+Activa la planificación de instrucciones. Solo se admite en procesadores `bdver1`, `bdver2`, `bdver3`, `bdver4` y `znver1`, y requiere además `-fschedule-insns -fsched-pressure`.
+
+<!-- @opindex mlam -->
+
+### -mlam=choice
+
+LAM (enmascaramiento de direcciones lineales) permite usar determinados bits del puntero para metadatos. El valor predeterminado es `none`. Con `u48`, pueden usarse los bits del puntero en las posiciones 62:48; con `u57`, los de las posiciones 62:57.
+
+<!-- @node x86 Windows Options -->
+
+## Opciones de x86 para Windows
+
+<!-- @cindex x86 Windows Options -->
+<!-- @cindex Windows Options for x86 -->
+
+Véase [Opciones de Cygwin y MinGW](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Cygwin-and-MinGW-Options.html).
+
+<!-- @node Xstormy16 Options -->
+
+## Opciones de Xstormy16
+
+<!-- @cindex Xstormy16 Options -->
+
+Se definen las siguientes opciones para Xstormy16:
+
+<!-- @opindex msim -->
+
+### -msim
+
+Selecciona archivos de arranque y un script de enlazado adecuados para el simulador.
+
+<!-- @node Xtensa Options -->
+
+## Opciones de Xtensa
+
+<!-- @cindex Xtensa Options -->
+
+Los objetivos Xtensa admiten las siguientes opciones:
+
+<!-- @opindex mconst16 -->
+<!-- @opindex mno-const16 -->
+
+### -mconst16
+
+### -mno-const16
+
+Activa o desactiva el uso de instrucciones `CONST16` para cargar constantes. Cuando está activo, se usa siempre `CONST16` en lugar de las instrucciones estándar `L32R`. El uso de `CONST16` se habilita de forma predeterminada solo si `L32R` no está disponible.
+
+<!-- @opindex mserialize-volatile -->
+<!-- @opindex mno-serialize-volatile -->
+
+### -mserialize-volatile
+
+### -mno-serialize-volatile
+
+Al activar esta opción, GCC inserta instrucciones `MEMW` antes de las referencias a memoria `volatile` para garantizar la consistencia secuencial. El valor predeterminado es `-mserialize-volatile`. Usa `-mno-serialize-volatile` para omitir las instrucciones `MEMW`.
+
+<!-- @opindex mforce-no-pic -->
+<!-- @opindex mno-force-no-pic -->
+
+### -mforce-no-pic
+
+### -mno-force-no-pic
+
+En objetivos como GNU/Linux, donde todo el código Xtensa en modo de usuario debe ser independiente de la posición (PIC), esta opción desactiva PIC al compilar código del núcleo.
+
+<!-- @opindex mtext-section-literals -->
+<!-- @opindex mno-text-section-literals -->
+
+<!-- Bloque 0164, invoke.texi 37339–37451 -->
+
+### -mtext-section-literals
+
+### -mno-text-section-literals
+
+Controlan cómo se tratan los depósitos de literales. Por defecto, `-mno-text-section-literals` coloca los literales en una sección independiente del archivo de salida. Así se puede situar el depósito de literales en RAM o ROM de datos, y el enlazador puede combinar depósitos de distintos archivos objeto para eliminar literales redundantes y reducir el tamaño del código. Con `-mtext-section-literals`, los literales se intercalan en la sección de texto para quedar lo más cerca posible de las referencias que los usan. Esto puede ser necesario en archivos de ensamblador grandes. Los literales de cada función se colocan justo antes de ella.
+
+<!-- @opindex mauto-litpools -->
+<!-- @opindex mno-auto-litpools -->
+
+### -mauto-litpools
+
+### -mno-auto-litpools
+
+Controlan cómo se tratan los depósitos de literales. Por defecto, `-mno-auto-litpools` coloca los literales en una sección independiente del archivo de salida, salvo si se usa `-mtext-section-literals`. Con `-mauto-litpools`, el ensamblador intercala los literales en la sección de texto. El compilador no emite directivas `.literal` explícitas y carga los literales en registros con `MOVI` en lugar de `L32R`, de modo que el ensamblador pueda aplicar la relajación y situar los literales donde haga falta. Esta opción permite al ensamblador crear varios depósitos de literales por función y ensamblar funciones muy grandes, lo que podría no ser posible con `-mtext-section-literals`.
+
+<!-- @opindex mtarget-align -->
+<!-- @opindex mno-target-align -->
+
+### -mtarget-align
+
+### -mno-target-align
+
+Al habilitar esta opción, GCC indica al ensamblador que alinee automáticamente las instrucciones para reducir las penalizaciones de salto a costa de densidad de código. El ensamblador intenta ensanchar instrucciones de formato compacto para alinear los destinos de salto y las instrucciones posteriores a una llamada. Si no hay suficientes instrucciones compactas anteriores que sea seguro ensanchar, no se realiza el ensanchamiento. La opción predeterminada es `-mtarget-align`. Estas opciones no afectan a instrucciones que se alinean automáticamente, como `LOOP`, que el ensamblador siempre alinea ensanchando instrucciones compactas o insertando instrucciones NOP.
+
+<!-- @opindex mlongcalls -->
+<!-- @opindex mno-longcalls -->
+
+### -mlongcalls
+
+### -mno-longcalls
+
+Al activar esta opción, GCC indica al ensamblador que convierta llamadas directas en indirectas, salvo cuando pueda determinar que el destino de una llamada directa está dentro del alcance de la instrucción. La conversión suele darse en llamadas a funciones de otros archivos fuente. El ensamblador convierte una instrucción directa `CALL` en una `L32R` seguida de una `CALLX`. El valor predeterminado es `-mno-longcalls`. Debe usarse esta opción en programas donde el destino de la llamada pueda quedar fuera de alcance. Se implementa en el ensamblador, no en el compilador, por lo que la salida de ensamblador generada por GCC sigue mostrando llamadas directas; consulta el desensamblado del código objeto para ver las instrucciones reales. El ensamblador usa una llamada indirecta para toda llamada entre archivos, no solo para las que quedan realmente fuera de alcance.
+
+<!-- @opindex mabi -->
+
+### -mabi=name
+
+Genera código para la ABI especificada. Se admiten `call0` y `windowed`. La ABI predeterminada depende de la configuración del núcleo Xtensa.
+
+<!-- @opindex mabi=call0 -->
+
+### -mabi=call0
+
+Si se activa esta opción, los parámetros de las funciones se pasan en los registros `a2` a `a7`; los registros `a12` a `a15` los guarda quien llama, y `a15` puede usarse como puntero de marco. Al activar esta versión de la ABI se define el símbolo de preprocesador C `__XTENSA_CALL0_ABI__`.
+
+<!-- @opindex mabi=windowed -->
+
+### -mabi=windowed
+
+Si se activa esta opción, los parámetros se pasan en los registros `a10` a `a15`. La función llamada rota ocho registros la ventana de registros al entrar, de modo que sus argumentos quedan en `a2` a `a7`. `a7` puede usarse como puntero de marco. Al retornar se rota la ventana ocho registros en sentido inverso. Al activar esta versión de la ABI se define el símbolo de preprocesador C `__XTENSA_WINDOWED_ABI__`.
+
+<!-- @opindex mextra-l32r-costs -->
+
+### -mextra-l32r-costs=n
+
+Especifica, en ciclos de reloj, un coste adicional para el acceso a la RAM o ROM de instrucciones con `L32R`. Al optimizar para velocidad, influye en la elección entre cargar una constante desde un depósito de literales con `L32R` o construirla a partir de una constante pequeña con un par de instrucciones aritméticas. El valor predeterminado es 0.
+
+<!-- @opindex mstrict-align -->
+<!-- @opindex mno-strict-align -->
+
+### -mstrict-align
+
+### -mno-strict-align
+
+Evita o permite generar accesos a memoria que podrían no estar alineados con el límite natural del objeto según la especificación de la arquitectura. El valor predeterminado es `-mno-strict-align` en núcleos con soporte por hardware de cargas y almacenamientos desalineados, y `-mstrict-align` en los demás núcleos.
+
+<!-- @node zSeries Options -->
+
+## Opciones de zSeries
+
+<!-- @cindex zSeries options -->
+
+Se enumeran en [Opciones de S/390 y zSeries](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/S_002f390-and-zSeries-Options.html).
+
+<!-- @c man end -->
+
 **Nota editorial:** se conservan las marcas Texinfo como comentarios y las opciones en el orden de la fuente; las variantes se presentan como encabezados consecutivos. La tabla de arquitecturas AArch64 conserva sus valores originales, incluida la grafía cpa sin + en armv9.5-a. Las listas de CPU conservan todos los valores del original (incluida la referencia a gb10 en el párrafo big.LITTLE aunque no figure en la lista precedente); se normaliza únicamente la puntuación separadora. Se conserva la grafía -mxnack=no del original, aunque la lista de opciones enumera off, y la clasificación CDNA3 de gfx950; no se corrigen sin cotejo. Los adjuntos 0095–0102 coinciden por SHA de blob con la rama de exportación, comprobados mediante git hash-object. AArch64, Adapteva Epiphany, AMD GCN y ARC quedan completos según esta secuencia; ARM queda completo en 0106; AVR en 0111; Blackfin, C6X, CRIS, C-SKY, Cygwin/MinGW, Darwin, DEC Alpha, eBPF, FR30, FRV, FT32, GNU/Linux y H8/300 quedan completos según esta secuencia; HPPA, IA-64, LM32, LoongArch, LynxOS, M32C, M32R/D, M680x0, MCore y MicroBlaze quedan completos según la secuencia; MIPS continúa. Las tablas anidadas se presentan mediante encabezados de profundidad correspondiente; queda abierta la tabla de opciones MIPS al final. Los ocho adjuntos 0103–0110 coinciden por SHA de blob con la rama de exportación. Se incorpora avr-mmcu.texi (copyright © 2012–2026 FSF, generado automáticamente) en el punto @include; los 17 grupos y nombres de dispositivos se conservan. Se conserva la discrepancia del original entre CVE-2021-365465 en el texto y 2021-35465 en la opción, así como -fstack-protector-guard=tls y -mno-apcs-leaf-frame, pendientes de cotejo. Los ejemplos se conservan con escapes Texinfo decodificados. Los ocho adjuntos 0111–0118 coinciden por SHA de blob con la rama de exportación, comprobados sobre los archivos recibidos. Se mantienen los nombres de opciones, variantes y valores, incluyendo las grafías -mno-divdu/-mdivdu en C-SKY y la descripción repetida de instrucciones de coprocesador para -mcache; se conserva la referencia bfin-elf en FRV. No se corrigen las posibles erratas sin cotejo. Los ocho adjuntos 0119–0126 coinciden por SHA de blob con la rama de exportación, comprobados con git hash-object. Se conservan las 23 filas ColdFire, los ejemplos de reubicación y las posibles erratas originales (incluidas las grafías 68832, mno-id-shared-libary, libsim.a) y la descripción de -m68020-60). El índice mpcrel del original no tiene @item; se proporciona un encabezado editorial para facilitar la navegación. No se han ejecutado ensayos. Revisión humana y cotejo HTML pendientes.
 
 **Entrega 0127–0128:** ambos adjuntos coinciden por SHA de blob con la rama de exportación. Se conserva la grafía `-mcode-data-in-code` del párrafo SDE tal como figura en el original; no se corrige sin cotejo. MIPS permanece parcial. No se han ejecutado ensayos ni realizado revisión humana o cotejo HTML íntegro.
@@ -15662,6 +16513,8 @@ Indica a GCC que emita una instrucción `cld` en el prólogo de las funciones qu
 
 **Entrega 0159:** x86 parcial. Se conservan las entradas de índice de `-mvzeroupper` y `-mno-vzeroupper` al cierre del fragmento; la descripción comienza en el bloque 0160. Revisión humana y cotejo HTML íntegro pendientes.
 
-**Punto de continuación:** bloque `0160-03-20-invoke.texi`, líneas 36415–36600, entrada `-mvzeroupper` (x86).
+**Entrega 0160–0164:** x86, x86 para Windows, Xstormy16, Xtensa y zSeries completos según la cola. Los cinco adjuntos coinciden con los fragmentos de la rama de exportación; el texto fuente coincide con las líneas 36415–37451 de `gcc/doc/invoke.texi` en GCC 16.1.0. Se conservan las entradas de índice, las listas y los cinco ejemplos de la fuente. En 0160 se mantiene la lista de anchos vectoriales en el lugar en que aparece en Texinfo; en 0163 se conserva `-mindirect-return=thunk-extern` tal como figura en la fuente. Sin revisión humana ni cotejo integral con HTML oficial.
+
+**Punto de continuación:** bloque `0165-03-21-invoke.texi`, líneas 37452–37621 (variables de entorno).
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md)
