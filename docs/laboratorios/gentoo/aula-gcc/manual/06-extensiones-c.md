@@ -14829,7 +14829,7 @@ En general, se prefiere usar atributos de función: dejan explícitas tanto la i
 
 [^enum-dialectos]: El Texinfo dice que la declaración adelantada se admite en todos los dialectos de C y a continuación alude a dialectos de C anteriores a C++11. Se conserva esa discrepancia para revisión.
 
-**Fin del capítulo 6.** La cola continúa en el [bloque `0270` del capítulo 7](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/07/0270-07-extend.texi), desde la línea 14912 de `extend.texi`.
+**Fin del capítulo 6.** La traducción continúa en el [capítulo 7: Funciones integradas de GCC](07-funciones-integradas.md), desde el bloque `0270`.
 
 
 ---
