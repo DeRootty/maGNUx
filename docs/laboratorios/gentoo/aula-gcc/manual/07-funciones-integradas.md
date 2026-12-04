@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0270–0285 (apartados 7.1–7.11 y parte de 7.12, hasta `__builtin_prefetch`). Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Built-in-Functions.html).  
-**Original:** [extend.texi, líneas 14912–18499](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L14912-L18499), blob `47e0865c676c76377e411543cf44cea5270b6176`.  
+**Estado:** traducción parcial, bloques 0270–0293 (apartados 7.1–7.12 y parte de 7.13, hasta el listado de intrínsecas SX de LoongArch). Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Built-in-Functions.html).  
+**Original:** [extend.texi, líneas 14912–20464](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L14912-L20464), blob `47e0865c676c76377e411543cf44cea5270b6176`.  
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0270, extend.texi 14912–15390 -->
@@ -55,6 +55,7 @@ Salvo las que tienen un equivalente en una biblioteca, como las [funciones de la
 - [7.10. Comprobación del tamaño de objetos](#710-comprobación-del-tamaño-de-objetos)
 - [7.11. Funciones integradas de asignación y desasignación en C++](#711-funciones-integradas-de-asignación-y-desasignación-en-c)
 - [7.12. Otras funciones integradas de GCC](#712-otras-funciones-integradas-de-gcc)
+- [7.13. Funciones integradas específicas del objetivo](#713-funciones-integradas-específicas-del-objetivo)
 
 <!-- @node Library Builtins -->
 
@@ -3742,7 +3743,2003 @@ for (i = 0; i < n; i++)
 
 La precarga no genera un fallo si `addr` no es válida, pero la propia expresión de dirección debe ser válida. Por ejemplo, precargar `p->next` no falla si ese valor no es una dirección válida, pero la evaluación sí falla si `p` no es una dirección válida.
 
-**Punto de continuación:** bloque `0286`, a partir de la línea 18500 de `extend.texi`, que completa la descripción de `__builtin_prefetch`.
+<!-- Bloque 0286, extend.texi 18500–18776 -->
+
+<a id="bloque-0286"></a>
+
+Si el objetivo no admite la precarga de datos, la expresión de dirección se evalúa si tiene efectos secundarios, pero no se genera ningún otro código ni se emite una advertencia.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{int __builtin_classify_type (@var{arg})} -->
+
+**`int __builtin_classify_type (arg)`**
+
+<!-- @defbuiltinx{int __builtin_classify_type (@var{type})} -->
+
+**`int __builtin_classify_type (type)`**
+
+`__builtin_classify_type` devuelve un entero pequeño que identifica la categoría del tipo de `arg`: `void`, entero, enumeración, booleano, puntero, referencia, desplazamiento, real, complejo, función, método, registro, unión, array, cadena, entero de precisión en bits, vector, etc. Si el argumento es una expresión, por compatibilidad con versiones anteriores se somete a las mismas promociones que los argumentos de `...` en una función variádica. Por ello, en ciertos lenguajes nunca devuelve algunas categorías. Como alternativa, se puede pasar un nombre de tipo, por ejemplo, un especificador `typeof`.
+
+```c
+int a[2];
+__builtin_classify_type (a) == __builtin_classify_type (int[5]);
+__builtin_classify_type (a) == __builtin_classify_type (void*);
+__builtin_classify_type (typeof (a)) == __builtin_classify_type (int[5]);
+```
+
+La primera comparación nunca es verdadera, porque `a` se convierte implícitamente en puntero. Las otras dos sí lo son: la segunda clasifica punteros y la última, arrays.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{Pmode __builtin_extend_pointer (void * @var{x})} -->
+
+**`Pmode __builtin_extend_pointer (void * x)`**
+
+En objetivos donde los punteros visibles para el usuario tienen un tamaño menor que una dirección de hardware, devuelve el puntero de usuario extendido. Es el caso del modo ILP32 en x86-64 o AArch64. Resulta útil sobre todo para escribir ensamblador en línea.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{int __builtin_goacc_parlevel_id (int @var{x})} -->
+
+**`int __builtin_goacc_parlevel_id (int x)`**
+
+Devuelve el identificador de `gang`, `worker` o `vector` de OpenACC, según `x` valga 0, 1 o 2.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{int __builtin_goacc_parlevel_size (int @var{x})} -->
+
+**`int __builtin_goacc_parlevel_size (int x)`**
+
+Devuelve el tamaño de `gang`, `worker` o `vector` de OpenACC, según `x` valga 0, 1 o 2.
+
+<!-- @enddefbuiltin -->
+
+<!-- @node Target Builtins -->
+
+<!-- @section Built-in Functions Specific to Particular Target Machines -->
+
+## 7.13. Funciones integradas específicas del objetivo
+
+En algunos objetivos, GCC admite numerosas funciones integradas específicas de la máquina. Normalmente generan instrucciones concretas de máquina, pero permiten que el compilador planifique su emisión.
+
+<!--
+@menu
+* AArch64 Built-in Functions::
+* Alpha Built-in Functions::
+* ARC Built-in Functions::
+* ARC SIMD Built-in Functions::
+* Arm C Language Extensions (ACLE)::
+* ARM Floating Point Status and Control Intrinsics::
+* ARM ARMv8-M Security Extensions::
+* AVR Built-in Functions::
+* Blackfin Built-in Functions::
+* BPF Built-in Functions::
+* FR-V Built-in Functions::
+* LoongArch Base Built-in Functions::
+* LoongArch SX Vector Intrinsics::
+* LoongArch ASX Vector Intrinsics::
+* MIPS DSP Built-in Functions::
+* MIPS Paired-Single Support::
+* MIPS Loongson Built-in Functions::
+* MIPS SIMD Architecture (MSA) Support::
+* Other MIPS Built-in Functions::
+* MSP430 Built-in Functions::
+* NDS32 Built-in Functions::
+* Nvidia PTX Built-in Functions::
+* Basic PowerPC Built-in Functions::
+* PowerPC AltiVec/VSX Built-in Functions::
+* PowerPC Hardware Transactional Memory Built-in Functions::
+* PowerPC Atomic Memory Operation Functions::
+* PowerPC Matrix-Multiply Assist Built-in Functions::
+* PRU Built-in Functions::
+* RISC-V Built-in Functions::
+* RISC-V Vector Intrinsics::
+* CORE-V Built-in Functions::
+* RX Built-in Functions::
+* S/390 System z Built-in Functions::
+* SH Built-in Functions::
+* SPARC VIS Built-in Functions::
+* TI C6X Built-in Functions::
+* x86 Built-in Functions::
+* x86 transactional memory intrinsics::
+* x86 control-flow protection intrinsics::
+@end menu
+-->
+
+- [7.13.1. Funciones integradas de AArch64](#7131-funciones-integradas-de-aarch64)
+- [7.13.2. Funciones integradas de Alpha](#7132-funciones-integradas-de-alpha)
+- [7.13.3. Funciones integradas de ARC](#7133-funciones-integradas-de-arc)
+- [7.13.4. Funciones integradas SIMD de ARC](#7134-funciones-integradas-simd-de-arc)
+- [7.13.5. Extensiones del lenguaje C de Arm (ACLE)](#7135-extensiones-del-lenguaje-c-de-arm-acle)
+- [7.13.6. Intrínsecas de estado y control de coma flotante de ARM](#7136-intrínsecas-de-estado-y-control-de-coma-flotante-de-arm)
+- [7.13.7. Extensiones de seguridad de ARMv8-M](#7137-extensiones-de-seguridad-de-armv8-m)
+- [7.13.8. Funciones integradas de AVR](#7138-funciones-integradas-de-avr)
+- [7.13.9. Funciones integradas de Blackfin](#7139-funciones-integradas-de-blackfin)
+- [7.13.10. Funciones integradas de BPF](#71310-funciones-integradas-de-bpf)
+- [7.13.11. Funciones integradas de FR-V](#71311-funciones-integradas-de-fr-v)
+- [7.13.12. Funciones integradas básicas de LoongArch](#71312-funciones-integradas-básicas-de-loongarch)
+- [7.13.13. Intrínsecas vectoriales SX de LoongArch](#71313-intrínsecas-vectoriales-sx-de-loongarch)
+
+<!-- @node AArch64 Built-in Functions -->
+
+<!-- @subsection AArch64 Built-in Functions -->
+
+### 7.13.1. Funciones integradas de AArch64
+
+Estas funciones integradas están disponibles para la familia de procesadores AArch64.
+
+```c
+unsigned int __builtin_aarch64_get_fpcr ();
+void __builtin_aarch64_set_fpcr (unsigned int);
+unsigned int __builtin_aarch64_get_fpsr ();
+void __builtin_aarch64_set_fpsr (unsigned int);
+
+unsigned long long __builtin_aarch64_get_fpcr64 ();
+void __builtin_aarch64_set_fpcr64 (unsigned long long);
+unsigned long long __builtin_aarch64_get_fpsr64 ();
+void __builtin_aarch64_set_fpsr64 (unsigned long long);
+```
+
+<!-- @node Alpha Built-in Functions -->
+
+<!-- @subsection Alpha Built-in Functions -->
+
+### 7.13.2. Funciones integradas de Alpha
+
+Estas funciones integradas están disponibles para la familia Alpha según las opciones de la línea de órdenes.
+
+Las funciones siguientes están siempre disponibles. Cada una genera la instrucción de máquina que figura en su nombre.
+
+```c
+long __builtin_alpha_implver (void);
+long __builtin_alpha_rpcc (void);
+long __builtin_alpha_amask (long);
+long __builtin_alpha_cmpbge (long, long);
+long __builtin_alpha_extbl (long, long);
+long __builtin_alpha_extwl (long, long);
+long __builtin_alpha_extll (long, long);
+long __builtin_alpha_extql (long, long);
+long __builtin_alpha_extwh (long, long);
+long __builtin_alpha_extlh (long, long);
+long __builtin_alpha_extqh (long, long);
+long __builtin_alpha_insbl (long, long);
+long __builtin_alpha_inswl (long, long);
+long __builtin_alpha_insll (long, long);
+long __builtin_alpha_insql (long, long);
+long __builtin_alpha_inswh (long, long);
+long __builtin_alpha_inslh (long, long);
+long __builtin_alpha_insqh (long, long);
+long __builtin_alpha_mskbl (long, long);
+long __builtin_alpha_mskwl (long, long);
+long __builtin_alpha_mskll (long, long);
+long __builtin_alpha_mskql (long, long);
+long __builtin_alpha_mskwh (long, long);
+long __builtin_alpha_msklh (long, long);
+long __builtin_alpha_mskqh (long, long);
+long __builtin_alpha_umulh (long, long);
+long __builtin_alpha_zap (long, long);
+long __builtin_alpha_zapnot (long, long);
+```
+
+Las siguientes están disponibles con `-mmax` o con `-mcpu=cpu` si `cpu` es `pca56` o posterior. Cada una genera la instrucción de máquina que figura en su nombre.
+
+```c
+long __builtin_alpha_pklb (long);
+long __builtin_alpha_pkwb (long);
+long __builtin_alpha_unpkbl (long);
+long __builtin_alpha_unpkbw (long);
+long __builtin_alpha_minub8 (long, long);
+long __builtin_alpha_minsb8 (long, long);
+long __builtin_alpha_minuw4 (long, long);
+long __builtin_alpha_minsw4 (long, long);
+long __builtin_alpha_maxub8 (long, long);
+long __builtin_alpha_maxsb8 (long, long);
+long __builtin_alpha_maxuw4 (long, long);
+long __builtin_alpha_maxsw4 (long, long);
+long __builtin_alpha_perr (long, long);
+```
+
+Las siguientes están disponibles con `-mcix` o con `-mcpu=cpu` si `cpu` es `ev67` o posterior. Cada una genera la instrucción de máquina que figura en su nombre.
+
+```c
+long __builtin_alpha_cttz (long);
+long __builtin_alpha_ctlz (long);
+long __builtin_alpha_ctpop (long);
+```
+
+Las siguientes están disponibles en sistemas que usan el PALcode de OSF/1. Normalmente invocan las llamadas PAL `rduniq` y `wruniq`, pero con `-mtls-kernel` invocan `rdval` y `wrval`.
+
+```c
+void *__builtin_thread_pointer (void);
+void __builtin_set_thread_pointer (void *);
+```
+
+<!-- @node ARC Built-in Functions -->
+
+<!-- @subsection ARC Built-in Functions -->
+
+### 7.13.3. Funciones integradas de ARC
+
+GCC proporciona las siguientes funciones integradas para objetivos ARC. Generan las instrucciones de ensamblador correspondientes. En los ejemplos, el código generado suele requerir que un operando o el resultado esté en un registro. Si hace falta, GCC genera código adicional para garantizarlo, aunque por brevedad no se indica en cada caso.
+
+**Nota:** usar una función integrada para generar una instrucción que no admite el objetivo puede causar problemas. Actualmente no se garantiza que GCC detecte ese uso incorrecto, y se puede producir un error interno del compilador.
+
+<!-- @defbuiltin{int __builtin_arc_aligned (void *@var{val}, int @var{alignval})} -->
+
+**`int __builtin_arc_aligned (void *val, int alignval)`**
+
+Devuelve 1 si se sabe que `val` está alineado al límite de `alignval` bytes, o 0 en caso contrario. No equivale a:
+
+```c
+__alignof__(*(char *)val) >= alignval
+```
+
+porque `__alignof__` solo considera el tipo de la expresión que desreferencia el puntero. En cambio, `__builtin_arc_align` usa información de alineación tanto del puntero como del tipo apuntado. La información disponible depende del nivel de optimización.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{void __builtin_arc_brk (void)} -->
+
+**`void __builtin_arc_brk (void)`**
+
+Genera:
+
+```asm
+brk
+```
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{{unsigned int} __builtin_arc_core_read (unsigned int @var{regno})} -->
+
+**`unsigned int __builtin_arc_core_read (unsigned int regno)`**
+
+El operando es el número del registro que se quiere leer. Genera:
+
+```asm
+mov  dest, rregno
+```
+
+El valor en `dest` es el resultado que devuelve la función integrada.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{void __builtin_arc_core_write (unsigned int @var{regno}, unsigned int @var{val})} -->
+
+**`void __builtin_arc_core_write (unsigned int regno, unsigned int val)`**
+
+El primer operando es el número del registro que se quiere escribir; el segundo, una constante en tiempo de compilación que se escribe en ese registro. Genera:
+
+```asm
+mov  rregno, val
+```
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{int __builtin_arc_divaw (int @var{a}, int @var{b})} -->
+
+**`int __builtin_arc_divaw (int a, int b)`**
+
+Solo está disponible con `-mcpu=ARC700` o `-meA`. Genera:
+
+```asm
+divaw  dest, a, b
+```
+
+El valor en `dest` es el resultado que devuelve la función integrada.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{void __builtin_arc_flag (unsigned int @var{a})} -->
+
+**`void __builtin_arc_flag (unsigned int a)`**
+
+Genera:
+
+```asm
+flag  a
+```
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{{unsigned int} __builtin_arc_lr (unsigned int @var{auxr})} -->
+
+**`unsigned int __builtin_arc_lr (unsigned int auxr)`**
+
+El operando `auxv` es la dirección de un registro auxiliar y debe ser una constante en tiempo de compilación. Genera:
+
+```asm
+lr  dest, [auxr]
+```
+
+El valor en `dest` es el resultado que devuelve la función integrada.
+
+<!-- @enddefbuiltin -->
+
+<!-- Bloque 0287, extend.texi 18777–19080 -->
+
+<a id="bloque-0287"></a>
+
+<!-- @defbuiltin{void __builtin_arc_mul64 (int @var{a}, int @var{b})} -->
+
+**`void __builtin_arc_mul64 (int a, int b)`**
+
+Solo está disponible con `-mmul64`. Genera:
+
+```asm
+mul64  a, b
+```
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{void __builtin_arc_mulu64 (unsigned int @var{a}, unsigned int @var{b})} -->
+
+**`void __builtin_arc_mulu64 (unsigned int a, unsigned int b)`**
+
+Solo está disponible con `-mmul64`. Genera:
+
+```asm
+mulu64  a, b
+```
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{void __builtin_arc_nop (void)} -->
+
+**`void __builtin_arc_nop (void)`**
+
+Genera:
+
+```asm
+nop
+```
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{int __builtin_arc_norm (int @var{src})} -->
+
+**`int __builtin_arc_norm (int src)`**
+
+Solo es válida si `norm` está disponible mediante `-mnorm` o por defecto con `-mcpu=ARC700`. Genera:
+
+```asm
+norm  dest, src
+```
+
+El valor en `dest` es el resultado que devuelve la función integrada.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{{short int} __builtin_arc_normw (short int @var{src})} -->
+
+**`short int __builtin_arc_normw (short int src)`**
+
+Solo es válida si `normw` está disponible mediante `-mnorm` o por defecto con `-mcpu=ARC700`. Genera:
+
+```asm
+normw  dest, src
+```
+
+El valor en `dest` es el resultado que devuelve la función integrada.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{void __builtin_arc_rtie (void)} -->
+
+**`void __builtin_arc_rtie (void)`**
+
+Genera:
+
+```asm
+rtie
+```
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{void __builtin_arc_sleep (int @var{a}} -->
+
+**`void __builtin_arc_sleep (int a`**
+
+Genera:
+
+```asm
+sleep  a
+```
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{void __builtin_arc_sr (unsigned int @var{val}, unsigned int @var{auxr})} -->
+
+**`void __builtin_arc_sr (unsigned int val, unsigned int auxr)`**
+
+El primer argumento, `val`, es una constante en tiempo de compilación que se escribe en el registro; el segundo, `auxr`, es la dirección de un registro auxiliar. Genera:
+
+```asm
+sr  val, [auxr]
+```
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{int __builtin_arc_swap (int @var{src})} -->
+
+**`int __builtin_arc_swap (int src)`**
+
+Solo es válida con `-mswap`. Genera:
+
+```asm
+swap  dest, src
+```
+
+El valor en `dest` es el resultado que devuelve la función integrada.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{void __builtin_arc_swi (void)} -->
+
+**`void __builtin_arc_swi (void)`**
+
+Genera:
+
+```asm
+swi
+```
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{void __builtin_arc_sync (void)} -->
+
+**`void __builtin_arc_sync (void)`**
+
+Solo está disponible con `-mcpu=ARC700`. Genera:
+
+```asm
+sync
+```
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{void __builtin_arc_trap_s (unsigned int @var{c})} -->
+
+**`void __builtin_arc_trap_s (unsigned int c)`**
+
+Solo está disponible con `-mcpu=ARC700`. Genera:
+
+```asm
+trap_s  c
+```
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{void __builtin_arc_unimp_s (void)} -->
+
+**`void __builtin_arc_unimp_s (void)`**
+
+Solo está disponible con `-mcpu=ARC700`. Genera:
+
+```asm
+unimp_s
+```
+
+<!-- @enddefbuiltin -->
+
+Las instrucciones que generan las siguientes funciones no son candidatas a la planificación. El compilador no las reordena durante esa fase, por lo que cabe esperar que aparezcan donde se sitúan en el código C:
+
+```c
+__builtin_arc_brk()
+__builtin_arc_core_read()
+__builtin_arc_core_write()
+__builtin_arc_flag()
+__builtin_arc_lr()
+__builtin_arc_sleep()
+__builtin_arc_sr()
+__builtin_arc_swi()
+```
+
+Las siguientes funciones integradas están disponibles para la familia ARCv2.
+
+```c
+int __builtin_arc_clri ();
+void __builtin_arc_kflag (unsigned);
+void __builtin_arc_seti (int);
+```
+
+Las siguientes funciones integradas están disponibles para la familia ARCv2 y usan `-mnorm`.
+
+```c
+int __builtin_arc_ffs (int);
+int __builtin_arc_fls (int);
+```
+
+<!-- @node ARC SIMD Built-in Functions -->
+
+<!-- @subsection ARC SIMD Built-in Functions -->
+
+### 7.13.4. Funciones integradas SIMD de ARC
+
+Estas funciones integradas SIMD generan instrucciones vectoriales. El apartado describe las que están disponibles y cómo se usan. Con `-msimd`, el compilador proporciona tipos vectoriales de 128 bits que se pueden especificar mediante `vector_size`. Al incluir la cabecera `arc-simd.h` se pueden usar los tipos predefinidos siguientes:
+
+```c
+typedef int __v4si   __attribute__((vector_size(16)));
+typedef short __v8hi __attribute__((vector_size(16)));
+```
+
+Con estos tipos se pueden definir variables de 128 bits. Las funciones listadas en el siguiente apartado operan sobre esas variables para generar operaciones vectoriales.
+
+Para cada función `__builtin_arc_someinsn`, la cabecera `arc-simd.h` proporciona una macro equivalente `_someinsn` para facilitar su uso y mejorar la legibilidad. También proporciona estas macros de control de DMA:
+
+```c
+#define _setup_dma_in_channel_reg _vdiwr
+#define _setup_dma_out_channel_reg _vdowr
+```
+
+A continuación se enumeran todas las funciones integradas SIMD de ARC, agrupadas por firma.
+
+Las siguientes aceptan dos argumentos `__v8hi` y devuelven un resultado `__v8hi`:
+
+```c
+__v8hi __builtin_arc_vaddaw (__v8hi, __v8hi);
+__v8hi __builtin_arc_vaddw (__v8hi, __v8hi);
+__v8hi __builtin_arc_vand (__v8hi, __v8hi);
+__v8hi __builtin_arc_vandaw (__v8hi, __v8hi);
+__v8hi __builtin_arc_vavb (__v8hi, __v8hi);
+__v8hi __builtin_arc_vavrb (__v8hi, __v8hi);
+__v8hi __builtin_arc_vbic (__v8hi, __v8hi);
+__v8hi __builtin_arc_vbicaw (__v8hi, __v8hi);
+__v8hi __builtin_arc_vdifaw (__v8hi, __v8hi);
+__v8hi __builtin_arc_vdifw (__v8hi, __v8hi);
+__v8hi __builtin_arc_veqw (__v8hi, __v8hi);
+__v8hi __builtin_arc_vh264f (__v8hi, __v8hi);
+__v8hi __builtin_arc_vh264ft (__v8hi, __v8hi);
+__v8hi __builtin_arc_vh264fw (__v8hi, __v8hi);
+__v8hi __builtin_arc_vlew (__v8hi, __v8hi);
+__v8hi __builtin_arc_vltw (__v8hi, __v8hi);
+__v8hi __builtin_arc_vmaxaw (__v8hi, __v8hi);
+__v8hi __builtin_arc_vmaxw (__v8hi, __v8hi);
+__v8hi __builtin_arc_vminaw (__v8hi, __v8hi);
+__v8hi __builtin_arc_vminw (__v8hi, __v8hi);
+__v8hi __builtin_arc_vmr1aw (__v8hi, __v8hi);
+__v8hi __builtin_arc_vmr1w (__v8hi, __v8hi);
+__v8hi __builtin_arc_vmr2aw (__v8hi, __v8hi);
+__v8hi __builtin_arc_vmr2w (__v8hi, __v8hi);
+__v8hi __builtin_arc_vmr3aw (__v8hi, __v8hi);
+__v8hi __builtin_arc_vmr3w (__v8hi, __v8hi);
+__v8hi __builtin_arc_vmr4aw (__v8hi, __v8hi);
+__v8hi __builtin_arc_vmr4w (__v8hi, __v8hi);
+__v8hi __builtin_arc_vmr5aw (__v8hi, __v8hi);
+__v8hi __builtin_arc_vmr5w (__v8hi, __v8hi);
+__v8hi __builtin_arc_vmr6aw (__v8hi, __v8hi);
+__v8hi __builtin_arc_vmr6w (__v8hi, __v8hi);
+__v8hi __builtin_arc_vmr7aw (__v8hi, __v8hi);
+__v8hi __builtin_arc_vmr7w (__v8hi, __v8hi);
+__v8hi __builtin_arc_vmrb (__v8hi, __v8hi);
+__v8hi __builtin_arc_vmulaw (__v8hi, __v8hi);
+__v8hi __builtin_arc_vmulfaw (__v8hi, __v8hi);
+__v8hi __builtin_arc_vmulfw (__v8hi, __v8hi);
+__v8hi __builtin_arc_vmulw (__v8hi, __v8hi);
+__v8hi __builtin_arc_vnew (__v8hi, __v8hi);
+__v8hi __builtin_arc_vor (__v8hi, __v8hi);
+__v8hi __builtin_arc_vsubaw (__v8hi, __v8hi);
+__v8hi __builtin_arc_vsubw (__v8hi, __v8hi);
+__v8hi __builtin_arc_vsummw (__v8hi, __v8hi);
+__v8hi __builtin_arc_vvc1f (__v8hi, __v8hi);
+__v8hi __builtin_arc_vvc1ft (__v8hi, __v8hi);
+__v8hi __builtin_arc_vxor (__v8hi, __v8hi);
+__v8hi __builtin_arc_vxoraw (__v8hi, __v8hi);
+```
+
+Las siguientes aceptan un argumento `__v8hi` y uno `int` y devuelven un resultado `__v8hi`:
+
+```c
+__v8hi __builtin_arc_vbaddw (__v8hi, int);
+__v8hi __builtin_arc_vbmaxw (__v8hi, int);
+__v8hi __builtin_arc_vbminw (__v8hi, int);
+__v8hi __builtin_arc_vbmulaw (__v8hi, int);
+__v8hi __builtin_arc_vbmulfw (__v8hi, int);
+__v8hi __builtin_arc_vbmulw (__v8hi, int);
+__v8hi __builtin_arc_vbrsubw (__v8hi, int);
+__v8hi __builtin_arc_vbsubw (__v8hi, int);
+```
+
+Las siguientes aceptan un argumento `__v8hi` y uno `int` que debe ser una constante de 3 bits en tiempo de compilación e indicar un registro de I0 a I7. Devuelven un resultado `__v8hi`.
+
+```c
+__v8hi __builtin_arc_vasrw (__v8hi, const int);
+__v8hi __builtin_arc_vsr8 (__v8hi, const int);
+__v8hi __builtin_arc_vsr8aw (__v8hi, const int);
+```
+
+Las siguientes aceptan un argumento `__v8hi` y uno `int` que debe ser una constante de 6 bits en tiempo de compilación. Devuelven un resultado `__v8hi`.
+
+```c
+__v8hi __builtin_arc_vasrpwbi (__v8hi, const int);
+__v8hi __builtin_arc_vasrrpwbi (__v8hi, const int);
+__v8hi __builtin_arc_vasrrwi (__v8hi, const int);
+__v8hi __builtin_arc_vasrsrwi (__v8hi, const int);
+__v8hi __builtin_arc_vasrwi (__v8hi, const int);
+__v8hi __builtin_arc_vsr8awi (__v8hi, const int);
+__v8hi __builtin_arc_vsr8i (__v8hi, const int);
+```
+
+Las siguientes aceptan un argumento `__v8hi` y uno `int` que debe ser una constante de 8 bits en tiempo de compilación. Devuelven un resultado `__v8hi`.
+
+```c
+__v8hi __builtin_arc_vd6tapf (__v8hi, const int);
+__v8hi __builtin_arc_vmvaw (__v8hi, const int);
+__v8hi __builtin_arc_vmvw (__v8hi, const int);
+__v8hi __builtin_arc_vmvzw (__v8hi, const int);
+```
+
+Las siguientes aceptan dos argumentos `int`, el segundo de los cuales debe ser una constante de 8 bits en tiempo de compilación. Devuelven un resultado `__v8hi`:
+
+```c
+__v8hi __builtin_arc_vmovaw (int, const int);
+__v8hi __builtin_arc_vmovw (int, const int);
+__v8hi __builtin_arc_vmovzw (int, const int);
+```
+
+Las siguientes aceptan un único argumento `__v8hi` y devuelven un resultado `__v8hi`:
+
+```c
+__v8hi __builtin_arc_vabsaw (__v8hi);
+__v8hi __builtin_arc_vabsw (__v8hi);
+__v8hi __builtin_arc_vaddsuw (__v8hi);
+__v8hi __builtin_arc_vexch1 (__v8hi);
+__v8hi __builtin_arc_vexch2 (__v8hi);
+__v8hi __builtin_arc_vexch4 (__v8hi);
+__v8hi __builtin_arc_vsignw (__v8hi);
+__v8hi __builtin_arc_vupbaw (__v8hi);
+__v8hi __builtin_arc_vupbw (__v8hi);
+__v8hi __builtin_arc_vupsbaw (__v8hi);
+__v8hi __builtin_arc_vupsbw (__v8hi);
+```
+
+Las siguientes aceptan dos argumentos `int` y no devuelven ningún valor:
+
+```c
+void __builtin_arc_vdirun (int, int);
+void __builtin_arc_vdorun (int, int);
+```
+
+Las siguientes aceptan dos argumentos `int` y no devuelven ningún valor. El primero debe ser una constante de 3 bits en tiempo de compilación que indique uno de los canales de configuración DMA de DR0 a DR7:
+
+```c
+void __builtin_arc_vdiwr (const int, int);
+void __builtin_arc_vdowr (const int, int);
+```
+
+<!-- Bloque 0288, extend.texi 19081–19336 -->
+
+<a id="bloque-0288"></a>
+
+Las siguientes aceptan un argumento `int` y no devuelven ningún valor:
+
+```c
+void __builtin_arc_vendrec (int);
+void __builtin_arc_vrec (int);
+void __builtin_arc_vrecrun (int);
+void __builtin_arc_vrun (int);
+```
+
+Las siguientes aceptan un argumento `__v8hi` y dos `int` y devuelven un resultado `__v8hi`. El segundo debe ser una constante de 3 bits en tiempo de compilación que indique un registro de I0 a I7, y el tercero, una constante de 8 bits en tiempo de compilación.
+
+**Nota:** aunque las instrucciones de hardware equivalentes no toman un registro SIMD como operando, estas funciones sobrescriben los bits pertinentes del registro `__v8hi` del primer argumento con el valor cargado desde la posición `[Ib, u8]` de la SDM.
+
+```c
+__v8hi __builtin_arc_vld32 (__v8hi, const int, const int);
+__v8hi __builtin_arc_vld32wh (__v8hi, const int, const int);
+__v8hi __builtin_arc_vld32wl (__v8hi, const int, const int);
+__v8hi __builtin_arc_vld64 (__v8hi, const int, const int);
+```
+
+Las siguientes aceptan dos argumentos `int` y devuelven un resultado `__v8hi`. El primero debe ser una constante de 3 bits en tiempo de compilación que indique un registro de I0 a I7, y el segundo, una constante de 8 bits en tiempo de compilación.
+
+```c
+__v8hi __builtin_arc_vld128 (const int, const int);
+__v8hi __builtin_arc_vld64w (const int, const int);
+```
+
+Las siguientes aceptan un argumento `__v8hi` y dos `int` y no devuelven ningún valor. El segundo debe ser una constante de 3 bits en tiempo de compilación que indique un registro de I0 a I7, y el tercero, una constante de 8 bits en tiempo de compilación.
+
+```c
+void __builtin_arc_vst128 (__v8hi, const int, const int);
+void __builtin_arc_vst64 (__v8hi, const int, const int);
+```
+
+Las siguientes aceptan un argumento `__v8hi` y tres `int` y no devuelven ningún valor. El segundo debe ser una constante de 3 bits en tiempo de compilación que identifique el subregistro de 16 bits que se quiere almacenar; el tercero, una constante de 3 bits que indique un registro de I0 a I7; y el cuarto, una constante de 8 bits. Todos deben conocerse al compilar.
+
+```c
+void __builtin_arc_vst16_n (__v8hi, const int, const int, const int);
+void __builtin_arc_vst32_n (__v8hi, const int, const int, const int);
+```
+
+Las siguientes funciones integradas están disponibles en sistemas que usan `-mmpy-option=6` o superior.
+
+```c
+__v2hi __builtin_arc_dmach (__v2hi, __v2hi);
+__v2hi __builtin_arc_dmachu (__v2hi, __v2hi);
+__v2hi __builtin_arc_dmpyh (__v2hi, __v2hi);
+__v2hi __builtin_arc_dmpyhu (__v2hi, __v2hi);
+__v2hi __builtin_arc_vaddsub2h (__v2hi, __v2hi);
+__v2hi __builtin_arc_vsubadd2h (__v2hi, __v2hi);
+```
+
+Las siguientes funciones integradas están disponibles en sistemas que usan `-mmpy-option=7` o superior.
+
+```c
+__v2si __builtin_arc_vmac2h (__v2hi, __v2hi);
+__v2si __builtin_arc_vmac2hu (__v2hi, __v2hi);
+__v2si __builtin_arc_vmpy2h (__v2hi, __v2hi);
+__v2si __builtin_arc_vmpy2hu (__v2hi, __v2hi);
+```
+
+Las siguientes funciones integradas están disponibles en sistemas que usan `-mmpy-option=8` o superior.
+
+```c
+long long __builtin_arc_qmach (__v4hi, __v4hi);
+long long __builtin_arc_qmachu (__v4hi, __v4hi);
+long long __builtin_arc_qmpyh (__v4hi, __v4hi);
+long long __builtin_arc_qmpyhu (__v4hi, __v4hi);
+long long __builtin_arc_dmacwh (__v2si, __v2hi);
+long long __builtin_arc_dmacwhu (__v2si, __v2hi);
+_v2si __builtin_arc_vaddsub (__v2si, __v2si);
+_v2si __builtin_arc_vsubadd (__v2si, __v2si);
+_v4hi __builtin_arc_vaddsub4h (__v4hi, __v4hi);
+_v4hi __builtin_arc_vsubadd4h (__v4hi, __v4hi);
+```
+
+<!-- @node Arm C Language Extensions (ACLE) -->
+
+<!-- @subsection Arm C Language Extensions (ACLE) -->
+
+### 7.13.5. Extensiones del lenguaje C de Arm (ACLE)
+
+GCC implementa extensiones para C y C++ descritas en la [especificación Arm C Language Extensions (ACLE)](https://arm-software.github.io/acle/main/).
+
+Como parte de ACLE, GCC implementa las extensiones vectoriales descritas en la especificación. La [lista completa de funciones intrínsecas de las extensiones vectoriales de Arm](https://arm-software.github.io/acle/main/) está en la propia especificación. Las funciones están disponibles al habilitar la extensión correspondiente.
+
+No se admiten todos los aspectos de ACLE. Las macros `__ARM_FEATURE_X` indican si se admite cada característica.
+
+Véanse las opciones de [ARM](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/ARM-Options.html) y [AArch64](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/AArch64-Options.html) para conocer la disponibilidad de extensiones.
+
+<!-- @node ARM Floating Point Status and Control Intrinsics -->
+
+<!-- @subsection ARM Floating Point Status and Control Intrinsics -->
+
+### 7.13.6. Intrínsecas de estado y control de coma flotante de ARM
+
+Estas funciones integradas están disponibles para la familia de procesadores ARM con unidad de coma flotante.
+
+```c
+unsigned int __builtin_arm_get_fpscr ();
+void __builtin_arm_set_fpscr (unsigned int);
+```
+
+<!-- @node ARM ARMv8-M Security Extensions -->
+
+<!-- @subsection ARM ARMv8-M Security Extensions -->
+
+### 7.13.7. Extensiones de seguridad de ARMv8-M
+
+GCC implementa las extensiones de seguridad ARMv8-M descritas en la [especificación de requisitos para herramientas de desarrollo de Arm](https://developer.arm.com/documentation/ecm0359818/latest/).
+
+Dentro de esas extensiones, GCC implementa dos atributos nuevos de función: `cmse_nonsecure_entry` y `cmse_nonsecure_call`.
+
+GCC implementa las intrínsecas siguientes como parte de las extensiones de seguridad. Aquí `FPTR` representa cualquier tipo puntero a función.
+
+```c
+cmse_address_info_t cmse_TT (void *);
+cmse_address_info_t cmse_TT_fptr (FPTR);
+cmse_address_info_t cmse_TTT (void *);
+cmse_address_info_t cmse_TTT_fptr (FPTR);
+cmse_address_info_t cmse_TTA (void *);
+cmse_address_info_t cmse_TTA_fptr (FPTR);
+cmse_address_info_t cmse_TTAT (void *);
+cmse_address_info_t cmse_TTAT_fptr (FPTR);
+void * cmse_check_address_range (void *, size_t, int);
+typeof(p) cmse_nsfptr_create (FPTR p);
+intptr_t cmse_is_nsfptr (FPTR);
+int cmse_nonsecure_caller (void);
+```
+
+<!-- @node AVR Built-in Functions -->
+
+<!-- @subsection AVR Built-in Functions -->
+
+### 7.13.8. Funciones integradas de AVR
+
+Para cada función integrada de AVR se define una macro integrada del mismo nombre en mayúsculas. Así se puede comprobar si está implementada. Por ejemplo, si `__builtin_avr_nop` está disponible, `__BUILTIN_AVR_NOP` se define como `1`; si no, queda sin definir.
+
+<!-- @defbuiltin{void __builtin_avr_nop (void)} -->
+
+**`void __builtin_avr_nop (void)`**
+
+<!-- @defbuiltinx{void __builtin_avr_sei (void)} -->
+
+**`void __builtin_avr_sei (void)`**
+
+<!-- @defbuiltinx{void __builtin_avr_cli (void)} -->
+
+**`void __builtin_avr_cli (void)`**
+
+<!-- @defbuiltinx{void __builtin_avr_sleep (void)} -->
+
+**`void __builtin_avr_sleep (void)`**
+
+<!-- @defbuiltinx{void __builtin_avr_wdr (void)} -->
+
+**`void __builtin_avr_wdr (void)`**
+
+<!-- @defbuiltinx{uint8_t __builtin_avr_swap (uint8_t)} -->
+
+**`uint8_t __builtin_avr_swap (uint8_t)`**
+
+<!-- @defbuiltinx{uint16_t __builtin_avr_fmul (uint8_t, uint8_t)} -->
+
+**`uint16_t __builtin_avr_fmul (uint8_t, uint8_t)`**
+
+<!-- @defbuiltinx{int16_t __builtin_avr_fmuls (int8_t, int8_t)} -->
+
+**`int16_t __builtin_avr_fmuls (int8_t, int8_t)`**
+
+<!-- @defbuiltinx{int16_t __builtin_avr_fmulsu (int8_t, uint8_t)} -->
+
+**`int16_t __builtin_avr_fmulsu (int8_t, uint8_t)`**
+
+Las funciones se corresponden con las instrucciones de máquina `nop`, `sei`, `cli`, `sleep`, `wdr`, `swap`, `fmul`, `fmuls` y `fmulsu`, respectivamente. Si no hay multiplicador por hardware, las tres funciones `fmul*` se implementan con llamadas de biblioteca.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{void __builtin_avr_delay_cycles (uint32_t @var{ticks})} -->
+
+**`void __builtin_avr_delay_cycles (uint32_t ticks)`**
+
+Retrasa la ejecución `ticks` ciclos. No tiene en cuenta las interrupciones, que pueden alargar el retraso. `ticks` debe ser una constante entera en tiempo de compilación; no se admite un número variable de ciclos.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{uint8_t __builtin_avr_insert_bits (uint32_t @var{map}, uint8_t @var{bits}, uint8_t @var{val})} -->
+
+**`uint8_t __builtin_avr_insert_bits (uint32_t map, uint8_t bits, uint8_t val)`**
+
+Inserta bits de `bits` en `val` y devuelve el resultado. Los grupos de cuatro bits de `map` indican cómo se hace la inserción. Sea `X` el enésimo grupo de cuatro bits de `map`:
+
+1. Si `X` es `0xf`, el enésimo bit de `val` se devuelve sin cambios.
+
+2. Si `X` está entre 0 y 7, el enésimo bit del resultado se toma del bit `X` de `bits`.
+
+3. Si `X` está entre 8 y `0xe`, el enésimo bit del resultado queda indefinido.
+
+<!-- @noindent -->
+
+Un uso habitual es ajustar valores de entrada y salida a disposiciones no contiguas de los bits de un puerto. Ejemplos:
+
+```c
+// same as val, bits is unused
+__builtin_avr_insert_bits (0xffffffff, bits, val);
+```
+
+```c
+// same as bits, val is unused
+__builtin_avr_insert_bits (0x76543210, bits, val);
+```
+
+```c
+// same as rotating bits by 4
+__builtin_avr_insert_bits (0x32107654, bits, 0);
+```
+
+```c
+// high nibble of result is the high nibble of val
+// low nibble of result is the low nibble of bits
+__builtin_avr_insert_bits (0xffff3210, bits, val);
+```
+
+```c
+// reverse the bit order of bits
+__builtin_avr_insert_bits (0x01234567, bits, 0);
+```
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{uint8_t __builtin_avr_mask1 (uint8_t @var{mask}, uint8_t @var{offs})} -->
+
+**`uint8_t __builtin_avr_mask1 (uint8_t mask, uint8_t offs)`**
+
+Rota la constante de 8 bits `mask` un desplazamiento de `offs` posiciones, donde `mask` pertenece al conjunto `{0x01, 0xfe, 0x7f, 0x80}`. Puede sustituir expresiones de 8 bits como `1 << offs` cuando sean demasiado costosas y se sepa que `offs` está entre 0 y 7.
+
+```c
+__builtin_avr_mask1 (1, offs)      // same like  1 << offs
+__builtin_avr_mask1 (~1, offs)     // same like  ~(1 << offs)
+__builtin_avr_mask1 (0x80, offs)   // same like  0x80 >> offs
+__builtin_avr_mask1 (~0x80, offs)  // same like  ~(0x80 >> offs)
+```
+
+Las versiones escritas directamente en C tardan al menos `5 + 4 * offs` ciclos y usan 5 instrucciones. La función integrada usa 7 ciclos e instrucciones, u 8 en el caso `mask = 0x7f`.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{void __builtin_avr_nops (uint16_t @var{count})} -->
+
+**`void __builtin_avr_nops (uint16_t count)`**
+
+Inserta `count` instrucciones `NOP`. La cantidad de instrucciones debe ser una constante entera en tiempo de compilación.
+
+<!-- @enddefbuiltin -->
+
+<!-- Bloque 0289, extend.texi 19337–19573 -->
+
+<a id="bloque-0289"></a>
+
+**Todas las funciones integradas siguientes solo están disponibles en GNU C.**
+
+<!-- @defbuiltin{int8_t __builtin_avr_flash_segment (const __memx void*)} -->
+
+**`int8_t __builtin_avr_flash_segment (const __memx void*)`**
+
+Recibe una dirección de byte del [espacio de direcciones con nombre](06-extensiones-c.md) de 24 bits `__memx` y devuelve el número del segmento de memoria flash al que apunta, en bloques de 64 KiB. La numeración empieza en `0`. Si la dirección no apunta a memoria flash, devuelve `-1`.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{size_t __builtin_avr_strlen_flash (const __flash char*)} -->
+
+**`size_t __builtin_avr_strlen_flash (const __flash char*)`**
+
+<!-- @defbuiltinx{size_t __builtin_avr_strlen_flashx (const __flashx char*)} -->
+
+**`size_t __builtin_avr_strlen_flashx (const __flashx char*)`**
+
+<!-- @defbuiltinx{size_t __builtin_avr_strlen_memx (const __memx char*)} -->
+
+**`size_t __builtin_avr_strlen_memx (const __memx char*)`**
+
+Devuelven la longitud de una cadena situada en los espacios de direcciones con nombre `__flash`, `__flashx` y `__memx`, respectivamente. Sirven, por ejemplo, para implementar `strlen_F` de la cabecera `avr/flash.h` de [AVR-LibC](https://avrdudes.github.io/avr-libc/avr-libc-user-manual/).
+
+<!-- @enddefbuiltin -->
+
+<!-- @noindent -->
+
+Hay muchas otras funciones integradas de AVR para implementar las funciones de punto fijo de «Embedded C», ISO/IEC TR 18037, apartado 7.18a.6. No hace falta usarlas directamente: utilícense las declaraciones de la cabecera `stdfix.h` con GNU C99:
+
+```c
+#include <stdfix.h>
+
+// Re-interpret the bit representation of unsigned 16-bit
+// integer uval as Q-format 0.16 value.
+unsigned fract get_bits (uint_ur_t uval)
+{
+    return urbits (uval);
+}
+```
+
+<!-- @node Blackfin Built-in Functions -->
+
+<!-- @subsection Blackfin Built-in Functions -->
+
+### 7.13.9. Funciones integradas de Blackfin
+
+Actualmente hay dos funciones integradas específicas de Blackfin. Generan las instrucciones `CSYNC` y `SSYNC` sin usar ensamblador en línea, de modo que el compilador puede añadir automáticamente soluciones a erratas del hardware que las afecten. Se llaman:
+
+```c
+void __builtin_bfin_csync (void);
+void __builtin_bfin_ssync (void);
+```
+
+<!-- @node BPF Built-in Functions -->
+
+<!-- @subsection BPF Built-in Functions -->
+
+### 7.13.10. Funciones integradas de BPF
+
+Las siguientes funciones integradas están disponibles para objetivos eBPF.
+
+<!-- @defbuiltin{{unsigned long long} __builtin_bpf_load_byte (unsigned long long @var{offset})} -->
+
+**`unsigned long long __builtin_bpf_load_byte (unsigned long long offset)`**
+
+Carga y devuelve un byte de los datos del paquete de la estructura `struct sk_buff` a la que apunta el registro `%r6`.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{{unsigned long long} __builtin_bpf_load_half (unsigned long long @var{offset})} -->
+
+**`unsigned long long __builtin_bpf_load_half (unsigned long long offset)`**
+
+Carga y devuelve 16 bits de los datos del paquete de la estructura `struct sk_buff` a la que apunta el registro `%r6`.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{{unsigned long long} __builtin_bpf_load_word (unsigned long long @var{offset})} -->
+
+**`unsigned long long __builtin_bpf_load_word (unsigned long long offset)`**
+
+Carga y devuelve 32 bits de los datos del paquete de la estructura `struct sk_buff` a la que apunta el registro `%r6`.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{@var{type} __builtin_preserve_access_index (@var{type} @var{expr})} -->
+
+**`type __builtin_preserve_access_index (type expr)`**
+
+Compatibilidad con BPF CO-RE (*Compile Once, Run Everywhere*). Pide a GCC que genere registros de reubicación CO-RE para los accesos a tipos agregados (`struct`, `union` y arrays) en `expr`. En lo demás es transparente: `expr` puede ser de cualquier tipo y se devuelve su valor. Si `-mco-re` no está activa, explícita o implícitamente, no tiene efecto.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{{unsigned int} __builtin_preserve_field_info (@var{expr}, unsigned int @var{kind})} -->
+
+**`unsigned int __builtin_preserve_field_info (expr, unsigned int kind)`**
+
+Compatibilidad con BPF CO-RE. Extrae información para facilitar reubicaciones de estructuras o uniones. `expr` es un acceso a un campo de una estructura o unión. La información devuelta depende de `kind`. Si `-mco-re` está activa, se registra una reubicación CO-RE del tipo `kind` para el acceso de `expr`.
+
+Se admiten los siguientes valores de `kind`:
+
+<!-- @table @code -->
+
+<!-- @item FIELD_BYTE_OFFSET = 0 -->
+
+**`FIELD_BYTE_OFFSET = 0`**
+
+Devuelve el desplazamiento del campo, en bytes, desde el comienzo de la estructura que lo contiene. En campos de bits, devuelve el desplazamiento en bytes de la palabra que los contiene.
+
+<!-- @item FIELD_BYTE_SIZE = 1 -->
+
+**`FIELD_BYTE_SIZE = 1`**
+
+Devuelve el tamaño del campo en bytes. En campos de bits, devuelve el tamaño en bytes de la palabra que los contiene.
+
+<!-- @item FIELD_EXISTENCE = 2 -->
+
+**`FIELD_EXISTENCE = 2`**
+
+Devuelve 1 si el campo existe y 0 si no. En tiempo de compilación siempre devuelve 1.
+
+<!-- @item FIELD_SIGNEDNESS = 3 -->
+
+**`FIELD_SIGNEDNESS = 3`**
+
+Devuelve 1 si el campo tiene signo y 0 si no.
+
+<!-- @item FIELD_LSHIFT_U64 = 4 -->
+
+**`FIELD_LSHIFT_U64 = 4`**
+
+<!-- @itemx FIELD_RSHIFT_U64 = 5 -->
+
+**`FIELD_RSHIFT_U64 = 5`**
+
+Devuelve el número de bits que hay que desplazar a la izquierda o a la derecha, respectivamente, para recuperar el valor original del campo tras leer `FIELD_BYTE_SIZE` bytes en un valor sin signo de 64 bits. Es útil sobre todo para leer campos de bits de estructuras que pueden cambiar entre versiones del kernel.
+
+<!-- @end table -->
+
+El valor devuelto es una constante conocida al compilar. Con un desplazamiento variable no se admiten `FIELD_BYTE_OFFSET`, `FIELD_LSHIFT_U64` ni `FIELD_RSHIFT_U64`. Con un tamaño variable no se admiten `FIELD_BYTE_SIZE`, `FIELD_LSHIFT_U64` ni `FIELD_RSHIFT_U64`.
+
+Por ejemplo, `__builtin_preserve_field_info` permite extraer de forma fiable valores de campos de bits de una estructura que puede cambiar entre versiones del kernel:
+
+```c
+struct S
+{
+  short a;
+  int x:7;
+  int y:5;
+};
+
+int
+read_y (struct S *arg)
+{
+  unsigned long long val;
+  unsigned int offset
+    = __builtin_preserve_field_info (arg->y, FIELD_BYTE_OFFSET);
+  unsigned int size
+    = __builtin_preserve_field_info (arg->y, FIELD_BYTE_SIZE);
+
+  /* Read size bytes from arg + offset into val.  */
+  bpf_probe_read (&val, size, arg + offset);
+
+  val <<= __builtin_preserve_field_info (arg->y, FIELD_LSHIFT_U64);
+
+  if (__builtin_preserve_field_info (arg->y, FIELD_SIGNEDNESS))
+    val = ((long long) val
+           >> __builtin_preserve_field_info (arg->y, FIELD_RSHIFT_U64));
+  else
+    val >>= __builtin_preserve_field_info (arg->y, FIELD_RSHIFT_U64);
+
+  return val;
+}
+```
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{{unsigned int} __builtin_preserve_enum_value (@var{type}, @var{enum}, unsigned int @var{kind})} -->
+
+**`unsigned int __builtin_preserve_enum_value (type, enum, unsigned int kind)`**
+
+Compatibilidad con BPF CO-RE. Recopila información de enumeración y crea una reubicación CO-RE para `enum`, que debe ser de tipo `type`. `kind` indica la acción.
+
+Se admiten los siguientes valores de `kind`:
+
+<!-- @table @code -->
+
+<!-- @item ENUM_VALUE_EXISTS = 0 -->
+
+**`ENUM_VALUE_EXISTS = 0`**
+
+Devuelve 1 si el valor de enumeración existe en el objetivo y 0 si no.
+
+<!-- @item ENUM_VALUE = 1 -->
+
+**`ENUM_VALUE = 1`**
+
+Devuelve el valor de enumeración en el kernel objetivo.
+
+<!-- @end table -->
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{{unsigned int} __builtin_btf_type_id (@var{type}, unsigned int @var{kind})} -->
+
+**`unsigned int __builtin_btf_type_id (type, unsigned int kind)`**
+
+Compatibilidad con BPF CO-RE. Obtiene el identificador de tipo BTF del `type` indicado. Según `kind`, devuelve el identificador de la información BTF local o el identificador de tipo BTF en el kernel objetivo.
+
+Se admiten los siguientes valores de `kind`:
+
+<!-- @table @code -->
+
+<!-- @item BTF_TYPE_ID_LOCAL = 0 -->
+
+**`BTF_TYPE_ID_LOCAL = 0`**
+
+Devuelve el identificador de tipo BTF local. Siempre tiene éxito.
+
+<!-- @item BTF_TYPE_ID_TARGET = 1 -->
+
+**`BTF_TYPE_ID_TARGET = 1`**
+
+Devuelve el identificador de tipo BTF del objetivo. Si `type` no existe allí, devuelve 0.
+
+<!-- @end table -->
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{{unsigned int} __builtin_preserve_type_info (@var{type}, unsigned int @var{kind})} -->
+
+**`unsigned int __builtin_preserve_type_info (type, unsigned int kind)`**
+
+Compatibilidad con BPF CO-RE. Realiza comprobaciones de tipos con nombre (`struct`, `union`, `enum` y `typedef`). La comprobación depende de `kind`. Si `type` no existe en el kernel objetivo, siempre devuelve 0.
+
+Se admiten los siguientes valores de `kind`:
+
+<!-- @table @code -->
+
+<!-- @item BTF_TYPE_EXISTS = 0 -->
+
+**`BTF_TYPE_EXISTS = 0`**
+
+Comprueba si `type` existe en el objetivo.
+
+<!-- @item BTF_TYPE_MATCHES = 1 -->
+
+**`BTF_TYPE_MATCHES = 1`**
+
+Comprueba si `type` coincide con la definición local en el kernel objetivo.
+
+<!-- @item BTF_TYPE_SIZE = 2 -->
+
+**`BTF_TYPE_SIZE = 2`**
+
+Devuelve el tamaño de `type` en el objetivo.
+
+<!-- @end table -->
+
+<!-- @enddefbuiltin -->
+
+<!-- @node FR-V Built-in Functions -->
+
+<!-- @subsection FR-V Built-in Functions -->
+
+### 7.13.11. Funciones integradas de FR-V
+
+GCC proporciona muchas funciones integradas específicas de FR-V. En general, están pensadas para ser compatibles con las del *FR-V Family, Softune C/C++ Compiler Manual (V6)*, de Fujitsu Semiconductor. Las excepciones son `__MDUNPACKH` y `__MBTOHE`: las versiones de GCC pasan los valores de 128 bits por puntero en vez de por valor.
+
+La mayoría toma el nombre de una instrucción concreta de FR-V. Se dice que esas funciones se corresponden directamente con las instrucciones. Se resumen a continuación en tablas.
+
+<!--
+@menu
+* Argument Types::
+* Directly-mapped Integer Functions::
+* Directly-mapped Media Functions::
+* Raw read/write Functions::
+* Other Built-in Functions::
+@end menu
+-->
+
+<!-- Bloque 0290, extend.texi 19574–19811 -->
+
+<a id="bloque-0290"></a>
+
+<!-- @node Argument Types -->
+
+<!-- @subsubsection Argument Types -->
+
+#### Tipos de argumentos de FR-V
+
+Los argumentos de las funciones integradas se dividen en tres grupos: números de registro, constantes en tiempo de compilación y valores en tiempo de ejecución. Para que la clasificación se vea de un vistazo, se usan estos pseudotipos en los argumentos y los resultados:
+
+| Pseudotipo | Tipo real de C | ¿Constante? | Descripción |
+| --- | --- | --- | --- |
+| `uh` | `unsigned short` | No | media palabra sin signo |
+| `uw1` | `unsigned int` | No | palabra sin signo |
+| `sw1` | `int` | No | palabra con signo |
+| `uw2` | `unsigned long long` | No | palabra doble sin signo |
+| `sw2` | `long long` | No | palabra doble con signo |
+| `const` | `int` | Sí | constante entera |
+| `acc` | `int` | Sí | número de registro ACC |
+| `iacc` | `int` | Sí | número de registro IACC |
+
+GCC no define estos pseudotipos: son una notación de este manual.
+
+Los argumentos `uh`, `uw1`, `sw1`, `uw2` y `sw2` se evalúan en tiempo de ejecución. Corresponden a operandos de registro en las instrucciones FR-V subyacentes.
+
+Los argumentos `const` representan operandos inmediatos en esas instrucciones. Deben ser constantes en tiempo de compilación.
+
+Los argumentos `acc` se evalúan en tiempo de compilación e indican el número de un registro acumulador. Por ejemplo, un `acc` de 2 selecciona ACC2.
+
+Los argumentos `iacc` son similares, pero identifican un registro IACC. Véanse las [otras funciones integradas de FR-V](#otras-funciones-integradas-de-fr-v).
+
+<!-- @node Directly-mapped Integer Functions -->
+
+<!-- @subsubsection Directly-Mapped Integer Functions -->
+
+#### Funciones enteras de correspondencia directa
+
+Las funciones enumeradas a continuación se corresponden directamente con instrucciones de tipo I de FR-V.
+
+| Prototipo de función | Ejemplo de uso | Salida en ensamblador |
+| --- | --- | --- |
+| `sw1 __ADDSS (sw1, sw1)` | `c = __ADDSS (a, b)` | `ADDSS a,b,c` |
+| `sw1 __SCAN (sw1, sw1)` | `c = __SCAN (a, b)` | `SCAN a,b,c` |
+| `sw1 __SCUTSS (sw1)` | `b = __SCUTSS (a)` | `SCUTSS a,b` |
+| `sw1 __SLASS (sw1, sw1)` | `c = __SLASS (a, b)` | `SLASS a,b,c` |
+| `void __SMASS (sw1, sw1)` | `__SMASS (a, b)` | `SMASS a,b` |
+| `void __SMSSS (sw1, sw1)` | `__SMSSS (a, b)` | `SMSSS a,b` |
+| `void __SMU (sw1, sw1)` | `__SMU (a, b)` | `SMU a,b` |
+| `sw2 __SMUL (sw1, sw1)` | `c = __SMUL (a, b)` | `SMUL a,b,c` |
+| `sw1 __SUBSS (sw1, sw1)` | `c = __SUBSS (a, b)` | `SUBSS a,b,c` |
+| `uw2 __UMUL (uw1, uw1)` | `c = __UMUL (a, b)` | `UMUL a,b,c` |
+
+<!-- @node Directly-mapped Media Functions -->
+
+<!-- @subsubsection Directly-Mapped Media Functions -->
+
+#### Funciones multimedia de correspondencia directa
+
+Las funciones enumeradas a continuación se corresponden directamente con instrucciones de tipo M de FR-V.
+
+| Prototipo de función | Ejemplo de uso | Salida en ensamblador |
+| --- | --- | --- |
+| `uw1 __MABSHS (sw1)` | `b = __MABSHS (a)` | `MABSHS a,b` |
+| `void __MADDACCS (acc, acc)` | `__MADDACCS (b, a)` | `MADDACCS a,b` |
+| `sw1 __MADDHSS (sw1, sw1)` | `c = __MADDHSS (a, b)` | `MADDHSS a,b,c` |
+| `uw1 __MADDHUS (uw1, uw1)` | `c = __MADDHUS (a, b)` | `MADDHUS a,b,c` |
+| `uw1 __MAND (uw1, uw1)` | `c = __MAND (a, b)` | `MAND a,b,c` |
+| `void __MASACCS (acc, acc)` | `__MASACCS (b, a)` | `MASACCS a,b` |
+| `uw1 __MAVEH (uw1, uw1)` | `c = __MAVEH (a, b)` | `MAVEH a,b,c` |
+| `uw2 __MBTOH (uw1)` | `b = __MBTOH (a)` | `MBTOH a,b` |
+| `void __MBTOHE (uw1 *, uw1)` | `__MBTOHE (&b, a)` | `MBTOHE a,b` |
+| `void __MCLRACC (acc)` | `__MCLRACC (a)` | `MCLRACC a` |
+| `void __MCLRACCA (void)` | `__MCLRACCA ()` | `MCLRACCA` |
+| `uw1 __Mcop1 (uw1, uw1)` | `c = __Mcop1 (a, b)` | `Mcop1 a,b,c` |
+| `uw1 __Mcop2 (uw1, uw1)` | `c = __Mcop2 (a, b)` | `Mcop2 a,b,c` |
+| `uw1 __MCPLHI (uw2, const)` | `c = __MCPLHI (a, b)` | `MCPLHI a,#b,c` |
+| `uw1 __MCPLI (uw2, const)` | `c = __MCPLI (a, b)` | `MCPLI a,#b,c` |
+| `void __MCPXIS (acc, sw1, sw1)` | `__MCPXIS (c, a, b)` | `MCPXIS a,b,c` |
+| `void __MCPXIU (acc, uw1, uw1)` | `__MCPXIU (c, a, b)` | `MCPXIU a,b,c` |
+| `void __MCPXRS (acc, sw1, sw1)` | `__MCPXRS (c, a, b)` | `MCPXRS a,b,c` |
+| `void __MCPXRU (acc, uw1, uw1)` | `__MCPXRU (c, a, b)` | `MCPXRU a,b,c` |
+| `uw1 __MCUT (acc, uw1)` | `c = __MCUT (a, b)` | `MCUT a,b,c` |
+| `uw1 __MCUTSS (acc, sw1)` | `c = __MCUTSS (a, b)` | `MCUTSS a,b,c` |
+| `void __MDADDACCS (acc, acc)` | `__MDADDACCS (b, a)` | `MDADDACCS a,b` |
+| `void __MDASACCS (acc, acc)` | `__MDASACCS (b, a)` | `MDASACCS a,b` |
+| `uw2 __MDCUTSSI (acc, const)` | `c = __MDCUTSSI (a, b)` | `MDCUTSSI a,#b,c` |
+| `uw2 __MDPACKH (uw2, uw2)` | `c = __MDPACKH (a, b)` | `MDPACKH a,b,c` |
+| `uw2 __MDROTLI (uw2, const)` | `c = __MDROTLI (a, b)` | `MDROTLI a,#b,c` |
+| `void __MDSUBACCS (acc, acc)` | `__MDSUBACCS (b, a)` | `MDSUBACCS a,b` |
+| `void __MDUNPACKH (uw1 *, uw2)` | `__MDUNPACKH (&b, a)` | `MDUNPACKH a,b` |
+| `uw2 __MEXPDHD (uw1, const)` | `c = __MEXPDHD (a, b)` | `MEXPDHD a,#b,c` |
+| `uw1 __MEXPDHW (uw1, const)` | `c = __MEXPDHW (a, b)` | `MEXPDHW a,#b,c` |
+| `uw1 __MHDSETH (uw1, const)` | `c = __MHDSETH (a, b)` | `MHDSETH a,#b,c` |
+| `sw1 __MHDSETS (const)` | `b = __MHDSETS (a)` | `MHDSETS #a,b` |
+| `uw1 __MHSETHIH (uw1, const)` | `b = __MHSETHIH (b, a)` | `MHSETHIH #a,b` |
+| `sw1 __MHSETHIS (sw1, const)` | `b = __MHSETHIS (b, a)` | `MHSETHIS #a,b` |
+| `uw1 __MHSETLOH (uw1, const)` | `b = __MHSETLOH (b, a)` | `MHSETLOH #a,b` |
+| `sw1 __MHSETLOS (sw1, const)` | `b = __MHSETLOS (b, a)` | `MHSETLOS #a,b` |
+| `uw1 __MHTOB (uw2)` | `b = __MHTOB (a)` | `MHTOB a,b` |
+| `void __MMACHS (acc, sw1, sw1)` | `__MMACHS (c, a, b)` | `MMACHS a,b,c` |
+| `void __MMACHU (acc, uw1, uw1)` | `__MMACHU (c, a, b)` | `MMACHU a,b,c` |
+| `void __MMRDHS (acc, sw1, sw1)` | `__MMRDHS (c, a, b)` | `MMRDHS a,b,c` |
+| `void __MMRDHU (acc, uw1, uw1)` | `__MMRDHU (c, a, b)` | `MMRDHU a,b,c` |
+| `void __MMULHS (acc, sw1, sw1)` | `__MMULHS (c, a, b)` | `MMULHS a,b,c` |
+| `void __MMULHU (acc, uw1, uw1)` | `__MMULHU (c, a, b)` | `MMULHU a,b,c` |
+| `void __MMULXHS (acc, sw1, sw1)` | `__MMULXHS (c, a, b)` | `MMULXHS a,b,c` |
+| `void __MMULXHU (acc, uw1, uw1)` | `__MMULXHU (c, a, b)` | `MMULXHU a,b,c` |
+| `uw1 __MNOT (uw1)` | `b = __MNOT (a)` | `MNOT a,b` |
+| `uw1 __MOR (uw1, uw1)` | `c = __MOR (a, b)` | `MOR a,b,c` |
+| `uw1 __MPACKH (uh, uh)` | `c = __MPACKH (a, b)` | `MPACKH a,b,c` |
+| `sw2 __MQADDHSS (sw2, sw2)` | `c = __MQADDHSS (a, b)` | `MQADDHSS a,b,c` |
+| `uw2 __MQADDHUS (uw2, uw2)` | `c = __MQADDHUS (a, b)` | `MQADDHUS a,b,c` |
+| `void __MQCPXIS (acc, sw2, sw2)` | `__MQCPXIS (c, a, b)` | `MQCPXIS a,b,c` |
+
+<!-- Bloque 0291, extend.texi 19812–20045 -->
+
+<a id="bloque-0291"></a>
+
+| Prototipo de función | Ejemplo de uso | Salida en ensamblador |
+| --- | --- | --- |
+| `void __MQCPXIU (acc, uw2, uw2)` | `__MQCPXIU (c, a, b)` | `MQCPXIU a,b,c` |
+| `void __MQCPXRS (acc, sw2, sw2)` | `__MQCPXRS (c, a, b)` | `MQCPXRS a,b,c` |
+| `void __MQCPXRU (acc, uw2, uw2)` | `__MQCPXRU (c, a, b)` | `MQCPXRU a,b,c` |
+| `sw2 __MQLCLRHS (sw2, sw2)` | `c = __MQLCLRHS (a, b)` | `MQLCLRHS a,b,c` |
+| `sw2 __MQLMTHS (sw2, sw2)` | `c = __MQLMTHS (a, b)` | `MQLMTHS a,b,c` |
+| `void __MQMACHS (acc, sw2, sw2)` | `__MQMACHS (c, a, b)` | `MQMACHS a,b,c` |
+| `void __MQMACHU (acc, uw2, uw2)` | `__MQMACHU (c, a, b)` | `MQMACHU a,b,c` |
+| `void __MQMACXHS (acc, sw2, sw2)` | `__MQMACXHS (c, a, b)` | `MQMACXHS a,b,c` |
+| `void __MQMULHS (acc, sw2, sw2)` | `__MQMULHS (c, a, b)` | `MQMULHS a,b,c` |
+| `void __MQMULHU (acc, uw2, uw2)` | `__MQMULHU (c, a, b)` | `MQMULHU a,b,c` |
+| `void __MQMULXHS (acc, sw2, sw2)` | `__MQMULXHS (c, a, b)` | `MQMULXHS a,b,c` |
+| `void __MQMULXHU (acc, uw2, uw2)` | `__MQMULXHU (c, a, b)` | `MQMULXHU a,b,c` |
+| `sw2 __MQSATHS (sw2, sw2)` | `c = __MQSATHS (a, b)` | `MQSATHS a,b,c` |
+| `uw2 __MQSLLHI (uw2, int)` | `c = __MQSLLHI (a, b)` | `MQSLLHI a,b,c` |
+| `sw2 __MQSRAHI (sw2, int)` | `c = __MQSRAHI (a, b)` | `MQSRAHI a,b,c` |
+| `sw2 __MQSUBHSS (sw2, sw2)` | `c = __MQSUBHSS (a, b)` | `MQSUBHSS a,b,c` |
+| `uw2 __MQSUBHUS (uw2, uw2)` | `c = __MQSUBHUS (a, b)` | `MQSUBHUS a,b,c` |
+| `void __MQXMACHS (acc, sw2, sw2)` | `__MQXMACHS (c, a, b)` | `MQXMACHS a,b,c` |
+| `void __MQXMACXHS (acc, sw2, sw2)` | `__MQXMACXHS (c, a, b)` | `MQXMACXHS a,b,c` |
+| `uw1 __MRDACC (acc)` | `b = __MRDACC (a)` | `MRDACC a,b` |
+| `uw1 __MRDACCG (acc)` | `b = __MRDACCG (a)` | `MRDACCG a,b` |
+| `uw1 __MROTLI (uw1, const)` | `c = __MROTLI (a, b)` | `MROTLI a,#b,c` |
+| `uw1 __MROTRI (uw1, const)` | `c = __MROTRI (a, b)` | `MROTRI a,#b,c` |
+| `sw1 __MSATHS (sw1, sw1)` | `c = __MSATHS (a, b)` | `MSATHS a,b,c` |
+| `uw1 __MSATHU (uw1, uw1)` | `c = __MSATHU (a, b)` | `MSATHU a,b,c` |
+| `uw1 __MSLLHI (uw1, const)` | `c = __MSLLHI (a, b)` | `MSLLHI a,#b,c` |
+| `sw1 __MSRAHI (sw1, const)` | `c = __MSRAHI (a, b)` | `MSRAHI a,#b,c` |
+| `uw1 __MSRLHI (uw1, const)` | `c = __MSRLHI (a, b)` | `MSRLHI a,#b,c` |
+| `void __MSUBACCS (acc, acc)` | `__MSUBACCS (b, a)` | `MSUBACCS a,b` |
+| `sw1 __MSUBHSS (sw1, sw1)` | `c = __MSUBHSS (a, b)` | `MSUBHSS a,b,c` |
+| `uw1 __MSUBHUS (uw1, uw1)` | `c = __MSUBHUS (a, b)` | `MSUBHUS a,b,c` |
+| `void __MTRAP (void)` | `__MTRAP ()` | `MTRAP` |
+| `uw2 __MUNPACKH (uw1)` | `b = __MUNPACKH (a)` | `MUNPACKH a,b` |
+| `uw1 __MWCUT (uw2, uw1)` | `c = __MWCUT (a, b)` | `MWCUT a,b,c` |
+| `void __MWTACC (acc, uw1)` | `__MWTACC (b, a)` | `MWTACC a,b` |
+| `void __MWTACCG (acc, uw1)` | `__MWTACCG (b, a)` | `MWTACCG a,b` |
+| `uw1 __MXOR (uw1, uw1)` | `c = __MXOR (a, b)` | `MXOR a,b,c` |
+
+<!-- @node Raw read/write Functions -->
+
+<!-- @subsubsection Raw Read/Write Functions -->
+
+#### Funciones de lectura y escritura directas
+
+Este apartado describe funciones integradas de lectura y escritura para acceder a memoria. Generan instrucciones `membar` para completar las cargas y almacenamientos de E/S cuando corresponde, según el manual de Fujitsu citado anteriormente.
+
+<!-- @table @code -->
+
+<!-- @item unsigned char __builtin_read8 (void *@var{data}) -->
+
+**`unsigned char __builtin_read8 (void *data)`**
+
+<!-- @item unsigned short __builtin_read16 (void *@var{data}) -->
+
+**`unsigned short __builtin_read16 (void *data)`**
+
+<!-- @item unsigned long __builtin_read32 (void *@var{data}) -->
+
+**`unsigned long __builtin_read32 (void *data)`**
+
+<!-- @item unsigned long long __builtin_read64 (void *@var{data}) -->
+
+**`unsigned long long __builtin_read64 (void *data)`**
+
+<!-- @item void __builtin_write8 (void *@var{data}, unsigned char @var{datum}) -->
+
+**`void __builtin_write8 (void *data, unsigned char datum)`**
+
+<!-- @item void __builtin_write16 (void *@var{data}, unsigned short @var{datum}) -->
+
+**`void __builtin_write16 (void *data, unsigned short datum)`**
+
+<!-- @item void __builtin_write32 (void *@var{data}, unsigned long @var{datum}) -->
+
+**`void __builtin_write32 (void *data, unsigned long datum)`**
+
+<!-- @item void __builtin_write64 (void *@var{data}, unsigned long long @var{datum}) -->
+
+**`void __builtin_write64 (void *data, unsigned long long datum)`**
+
+<!-- @end table -->
+
+<!-- @node Other Built-in Functions -->
+
+<!-- @subsubsection Other Built-in Functions -->
+
+#### Otras funciones integradas de FR-V
+
+Este apartado describe funciones integradas que no toman su nombre de una instrucción concreta de FR-V.
+
+<!-- @table @code -->
+
+<!-- @item sw2 __IACCreadll (iacc @var{reg}) -->
+
+**`sw2 __IACCreadll (iacc reg)`**
+
+Devuelve el valor íntegro de 64 bits de IACC0. `reg` se reserva para futuras ampliaciones y debe valer 0.
+
+<!-- @item sw1 __IACCreadl (iacc @var{reg}) -->
+
+**`sw1 __IACCreadl (iacc reg)`**
+
+Devuelve IACC0H si `reg` vale 0 e IACC0L si vale 1. Los demás valores de `reg` se rechazan.
+
+<!-- @item void __IACCsetll (iacc @var{reg}, sw2 @var{x}) -->
+
+**`void __IACCsetll (iacc reg, sw2 x)`**
+
+Establece el valor íntegro de 64 bits de IACC0 en `x`. `reg` se reserva para futuras ampliaciones y debe valer 0.
+
+<!-- @item void __IACCsetl (iacc @var{reg}, sw1 @var{x}) -->
+
+**`void __IACCsetl (iacc reg, sw1 x)`**
+
+Establece IACC0H en `x` si `reg` vale 0 e IACC0L si vale 1. Los demás valores de `reg` se rechazan.
+
+<!-- @item void __data_prefetch0 (const void *@var{x}) -->
+
+**`void __data_prefetch0 (const void *x)`**
+
+Usa `dcpl` para cargar el contenido de la dirección `x` en la caché de datos.
+
+<!-- @item void __data_prefetch (const void *@var{x}) -->
+
+**`void __data_prefetch (const void *x)`**
+
+Usa `nldub` para cargar el contenido de la dirección `x` en la caché de datos. La instrucción se emite en la ranura I1.
+
+<!-- @end table -->
+
+<!-- @node LoongArch Base Built-in Functions -->
+
+<!-- @subsection LoongArch Base Built-in Functions -->
+
+### 7.13.12. Funciones integradas básicas de LoongArch
+
+Estas funciones integradas están disponibles para LoongArch.
+
+<!--
+@menu
+* Data Types::
+* Directly-mapped Builtin Functions::
+* Directly-mapped Division Builtin Functions::
+* Other Builtin Functions::
+@end menu
+-->
+
+<!-- @node Data Types -->
+
+<!-- @subsubsection Data Types -->
+
+#### Tipos de datos de LoongArch
+
+- `imm0_31`: constante en tiempo de compilación de 0 a 31.
+
+- `imm0_16383`: constante en tiempo de compilación de 0 a 16383.
+
+- `imm0_32767`: constante en tiempo de compilación de 0 a 32767.
+
+- `imm_n2048_2047`: constante en tiempo de compilación de -2048 a 2047.
+
+<!-- @node Directly-mapped Builtin Functions -->
+
+<!-- @subsubsection Directly-mapped Builtin Functions -->
+
+#### Funciones integradas de correspondencia directa de LoongArch
+
+A continuación se enumeran las funciones intrínsecas disponibles:
+
+```c
+    unsigned int __builtin_loongarch_movfcsr2gr (imm0_31)
+    void __builtin_loongarch_movgr2fcsr (imm0_31, unsigned int)
+    void __builtin_loongarch_cacop_d (imm0_31, unsigned long int, imm_n2048_2047)
+    unsigned int __builtin_loongarch_cpucfg (unsigned int)
+    void __builtin_loongarch_asrtle_d (long int, long int)
+    void __builtin_loongarch_asrtgt_d (long int, long int)
+    long int __builtin_loongarch_lddir_d (long int, imm0_31)
+    void __builtin_loongarch_ldpte_d (long int, imm0_31)
+
+    int __builtin_loongarch_crc_w_b_w (char, int)
+    int __builtin_loongarch_crc_w_h_w (short, int)
+    int __builtin_loongarch_crc_w_w_w (int, int)
+    int __builtin_loongarch_crc_w_d_w (long int, int)
+    int __builtin_loongarch_crcc_w_b_w (char, int)
+    int __builtin_loongarch_crcc_w_h_w (short, int)
+    int __builtin_loongarch_crcc_w_w_w (int, int)
+    int __builtin_loongarch_crcc_w_d_w (long int, int)
+
+    unsigned int __builtin_loongarch_csrrd_w (imm0_16383)
+    unsigned int __builtin_loongarch_csrwr_w (unsigned int, imm0_16383)
+    unsigned int __builtin_loongarch_csrxchg_w (unsigned int, unsigned int, imm0_16383)
+    unsigned long int __builtin_loongarch_csrrd_d (imm0_16383)
+    unsigned long int __builtin_loongarch_csrwr_d (unsigned long int, imm0_16383)
+    unsigned long int __builtin_loongarch_csrxchg_d (unsigned long int, unsigned long int, imm0_16383)
+
+    unsigned char __builtin_loongarch_iocsrrd_b (unsigned int)
+    unsigned short __builtin_loongarch_iocsrrd_h (unsigned int)
+    unsigned int __builtin_loongarch_iocsrrd_w (unsigned int)
+    unsigned long int __builtin_loongarch_iocsrrd_d (unsigned int)
+    void __builtin_loongarch_iocsrwr_b (unsigned char, unsigned int)
+    void __builtin_loongarch_iocsrwr_h (unsigned short, unsigned int)
+    void __builtin_loongarch_iocsrwr_w (unsigned int, unsigned int)
+    void __builtin_loongarch_iocsrwr_d (unsigned long int, unsigned int)
+
+    void __builtin_loongarch_dbar (imm0_32767)
+    void __builtin_loongarch_ibar (imm0_32767)
+
+    void __builtin_loongarch_syscall (imm0_32767)
+    void __builtin_loongarch_break (imm0_32767)
+```
+
+<!-- Bloque 0292, extend.texi 20046–20202 -->
+
+<a id="bloque-0292"></a>
+
+Estas funciones intrínsecas están disponibles con `-mfrecipe`.
+
+```c
+    float __builtin_loongarch_frecipe_s (float);
+    double  __builtin_loongarch_frecipe_d (double);
+    float __builtin_loongarch_frsqrte_s (float);
+    double  __builtin_loongarch_frsqrte_d (double);
+```
+
+**Nota:** hay registros de control de 32 y de 64 bits, pero la instrucción de acceso no distingue entre ambos. Por eso GCC cambia el nombre de las instrucciones de control al implementar las intrínsecas.
+
+Tomando `csrrd` como ejemplo, las funciones integradas se implementan así:
+
+```c
+  __builtin_loongarch_csrrd_w  // When reading the 32-bit control register use.
+  __builtin_loongarch_csrrd_d  // When reading the 64-bit control register use.
+```
+
+Para facilitar su uso, la cabecera `larchintrin.h` declara funciones envolventes de las funciones integradas y define `__drdtime_t` y `__rdtime_t`. Debe incluirse para llamar a las funciones siguientes.
+
+```c
+     typedef struct drdtime{
+            unsigned long dvalue;
+            unsigned long dtimeid;
+     } __drdtime_t;
+
+     typedef struct rdtime{
+            unsigned int value;
+            unsigned int timeid;
+     } __rdtime_t;
+```
+
+```c
+    __drdtime_t __rdtime_d (void)
+    __rdtime_t  __rdtimel_w (void)
+    __rdtime_t  __rdtimeh_w (void)
+    unsigned int  __movfcsr2gr (imm0_31)
+    void __movgr2fcsr (imm0_31, unsigned int)
+    void __cacop_d (imm0_31, unsigned long, imm_n2048_2047)
+    unsigned int  __cpucfg (unsigned int)
+    void __asrtle_d (long int, long int)
+    void __asrtgt_d (long int, long int)
+    long int  __lddir_d (long int, imm0_31)
+    void __ldpte_d (long int, imm0_31)
+
+    int  __crc_w_b_w (char, int)
+    int  __crc_w_h_w (short, int)
+    int  __crc_w_w_w (int, int)
+    int  __crc_w_d_w (long int, int)
+    int  __crcc_w_b_w (char, int)
+    int  __crcc_w_h_w (short, int)
+    int  __crcc_w_w_w (int, int)
+    int  __crcc_w_d_w (long int, int)
+
+    unsigned int  __csrrd_w (imm0_16383)
+    unsigned int  __csrwr_w (unsigned int, imm0_16383)
+    unsigned int  __csrxchg_w (unsigned int, unsigned int, imm0_16383)
+    unsigned long  __csrrd_d (imm0_16383)
+    unsigned long  __csrwr_d (unsigned long, imm0_16383)
+    unsigned long  __csrxchg_d (unsigned long, unsigned long, imm0_16383)
+
+    unsigned char   __iocsrrd_b (unsigned int)
+    unsigned short  __iocsrrd_h (unsigned int)
+    unsigned int  __iocsrrd_w (unsigned int)
+    unsigned long  __iocsrrd_d (unsigned int)
+    void __iocsrwr_b (unsigned char, unsigned int)
+    void __iocsrwr_h (unsigned short, unsigned int)
+    void __iocsrwr_w (unsigned int, unsigned int)
+    void __iocsrwr_d (unsigned long, unsigned int)
+
+    void __dbar (imm0_32767)
+    void __ibar (imm0_32767)
+
+    void __syscall (imm0_32767)
+    void __break (imm0_32767)
+```
+
+<!-- @node Directly-mapped Division Builtin Functions -->
+
+<!-- @subsubsection Directly-mapped Division Builtin Functions -->
+
+#### Funciones integradas de división de correspondencia directa
+
+Estas funciones intrínsecas están disponibles al incluir `larchintrin.h` y usar `-mfrecipe`.
+
+```c
+    float __frecipe_s (float);
+    double __frecipe_d (double);
+    float __frsqrte_s (float);
+    double __frsqrte_d (double);
+```
+
+<!-- @node Other Builtin Functions -->
+
+<!-- @subsubsection Other Builtin Functions -->
+
+#### Otras funciones integradas de LoongArch
+
+LoongArch dispone de funciones integradas adicionales para usar eficientemente valores de coma flotante de 128 bits (`__float128`).
+
+Estas son las funciones integradas básicas admitidas:
+
+```c
+__float128 __builtin_fabsq (__float128);
+__float128 __builtin_copysignq (__float128, __float128);
+__float128 __builtin_infq (void);
+__float128 __builtin_huge_valq (void);
+__float128 __builtin_nanq (void);
+__float128 __builtin_nansq (void);
+```
+
+Devuelve el valor actual del registro `tp`.
+
+```c
+    void * __builtin_thread_pointer (void)
+```
+
+<!-- @node LoongArch SX Vector Intrinsics -->
+
+<!-- @subsection LoongArch SX Vector Intrinsics -->
+
+### 7.13.13. Intrínsecas vectoriales SX de LoongArch
+
+GCC proporciona funciones intrínsecas para acceder a las instrucciones LSX (extensión SIMD de Loongson). La interfaz está disponible al incluir `<lsxintrin.h>` y usar `-mlsx`.
+
+<!--
+@menu
+* SX Data Types::
+* Directly-mapped SX Builtin Functions::
+* Directly-mapped SX Division Builtin Functions::
+@end menu
+-->
+
+<!-- @node SX Data Types -->
+
+<!-- @subsubsection SX Data Types -->
+
+#### Tipos de datos SX
+
+`lsxintrin.h` incluye las siguientes definiciones de tipos vectoriales:
+
+- `__m128i`: vector de punto fijo de 128 bits.
+
+- `__m128`: vector de coma flotante de precisión simple de 128 bits.
+
+- `__m128d`: vector de coma flotante de precisión doble de 128 bits.
+
+Las instrucciones y sus funciones integradas pueden imponer restricciones adicionales o modificar valores de entrada o salida:
+
+- `imm0_1`: literal entero de 0 a 1.
+
+- `imm0_3`: literal entero de 0 a 3.
+
+- `imm0_7`: literal entero de 0 a 7.
+
+- `imm0_15`: literal entero de 0 a 15.
+
+- `imm0_31`: literal entero de 0 a 31.
+
+- `imm0_63`: literal entero de 0 a 63.
+
+- `imm0_127`: literal entero de 0 a 127.
+
+- `imm0_255`: literal entero de 0 a 255.
+
+- `imm_n16_15`: literal entero de -16 a 15.
+
+- `imm_n128_127`: literal entero de -128 a 127.
+
+- `imm_n256_255`: literal entero de -256 a 255.
+
+- `imm_n512_511`: literal entero de -512 a 511.
+
+- `imm_n1024_1023`: literal entero de -1024 a 1023.
+
+- `imm_n2048_2047`: literal entero de -2048 a 2047.
+
+<!-- Bloque 0293, extend.texi 20203–20464 -->
+
+<a id="bloque-0293"></a>
+
+<!-- @node Directly-mapped SX Builtin Functions -->
+
+<!-- @subsubsection Directly-mapped SX Builtin Functions -->
+
+#### Funciones integradas SX de correspondencia directa
+
+Por comodidad, GCC define `__lsx_vrepli_{b/h/w/d}` y `__lsx_b[n]z_{v/b/w/d}`, que se implementan así:
+
+```c
+a. __lsx_vrepli_{b/h/w/d}: Implemented the case where the highest
+   bit of vldi instruction i13 is 1.
+
+   i13[12] == 1'b0
+   case i13[11:10] of :
+     2'b00: __lsx_vrepli_b (imm_n512_511)
+     2'b01: __lsx_vrepli_h (imm_n512_511)
+     2'b10: __lsx_vrepli_w (imm_n512_511)
+     2'b11: __lsx_vrepli_d (imm_n512_511)
+
+b. __lsx_b[n]z_{v/b/h/w/d}: Since the vseteqz class directive
+   cannot be used on its own, this function is defined.
+
+   _lsx_bz_v  => vseteqz.v + bcnez
+   _lsx_bnz_v => vsetnez.v + bcnez
+   _lsx_bz_b  => vsetanyeqz.b + bcnez
+   _lsx_bz_h  => vsetanyeqz.h + bcnez
+   _lsx_bz_w  => vsetanyeqz.w + bcnez
+   _lsx_bz_d  => vsetanyeqz.d + bcnez
+   _lsx_bnz_b => vsetallnez.b + bcnez
+   _lsx_bnz_h => vsetallnez.h + bcnez
+   _lsx_bnz_w => vsetallnez.w + bcnez
+   _lsx_bnz_d => vsetallnez.d + bcnez
+```
+
+```c
+eg:
+  #include <lsxintrin.h>
+
+  extern __m128i a;
+
+  void
+  test (void)
+  {
+    if (__lsx_bz_v (a))
+      printf ("1\n");
+    else
+      printf ("2\n");
+  }
+```
+
+**Nota:** en las instrucciones donde el operando de destino también es un operando de origen y solo se modifica parte del campo de bits del registro de destino, el primer parámetro de la intrínseca se utiliza como destino.
+
+```c
+eg:
+  #include <lsxintrin.h>
+
+  extern __m128i dst;
+  extern int src;
+
+  void
+  test (void)
+  {
+    dst = __lsx_vinsgr2vr_b (dst, src, 3);
+  }
+```
+
+A continuación se enumeran las funciones intrínsecas disponibles:
+
+```c
+int __lsx_bnz_b (__m128i);
+int __lsx_bnz_d (__m128i);
+int __lsx_bnz_h (__m128i);
+int __lsx_bnz_v (__m128i);
+int __lsx_bnz_w (__m128i);
+int __lsx_bz_b (__m128i);
+int __lsx_bz_d (__m128i);
+int __lsx_bz_h (__m128i);
+int __lsx_bz_v (__m128i);
+int __lsx_bz_w (__m128i);
+__m128i __lsx_vabsd_b (__m128i, __m128i);
+__m128i __lsx_vabsd_bu (__m128i, __m128i);
+__m128i __lsx_vabsd_d (__m128i, __m128i);
+__m128i __lsx_vabsd_du (__m128i, __m128i);
+__m128i __lsx_vabsd_h (__m128i, __m128i);
+__m128i __lsx_vabsd_hu (__m128i, __m128i);
+__m128i __lsx_vabsd_w (__m128i, __m128i);
+__m128i __lsx_vabsd_wu (__m128i, __m128i);
+__m128i __lsx_vadda_b (__m128i, __m128i);
+__m128i __lsx_vadda_d (__m128i, __m128i);
+__m128i __lsx_vadda_h (__m128i, __m128i);
+__m128i __lsx_vadda_w (__m128i, __m128i);
+__m128i __lsx_vadd_b (__m128i, __m128i);
+__m128i __lsx_vadd_d (__m128i, __m128i);
+__m128i __lsx_vadd_h (__m128i, __m128i);
+__m128i __lsx_vaddi_bu (__m128i, imm0_31);
+__m128i __lsx_vaddi_du (__m128i, imm0_31);
+__m128i __lsx_vaddi_hu (__m128i, imm0_31);
+__m128i __lsx_vaddi_wu (__m128i, imm0_31);
+__m128i __lsx_vadd_q (__m128i, __m128i);
+__m128i __lsx_vadd_w (__m128i, __m128i);
+__m128i __lsx_vaddwev_d_w (__m128i, __m128i);
+__m128i __lsx_vaddwev_d_wu (__m128i, __m128i);
+__m128i __lsx_vaddwev_d_wu_w (__m128i, __m128i);
+__m128i __lsx_vaddwev_h_b (__m128i, __m128i);
+__m128i __lsx_vaddwev_h_bu (__m128i, __m128i);
+__m128i __lsx_vaddwev_h_bu_b (__m128i, __m128i);
+__m128i __lsx_vaddwev_q_d (__m128i, __m128i);
+__m128i __lsx_vaddwev_q_du (__m128i, __m128i);
+__m128i __lsx_vaddwev_q_du_d (__m128i, __m128i);
+__m128i __lsx_vaddwev_w_h (__m128i, __m128i);
+__m128i __lsx_vaddwev_w_hu (__m128i, __m128i);
+__m128i __lsx_vaddwev_w_hu_h (__m128i, __m128i);
+__m128i __lsx_vaddwod_d_w (__m128i, __m128i);
+__m128i __lsx_vaddwod_d_wu (__m128i, __m128i);
+__m128i __lsx_vaddwod_d_wu_w (__m128i, __m128i);
+__m128i __lsx_vaddwod_h_b (__m128i, __m128i);
+__m128i __lsx_vaddwod_h_bu (__m128i, __m128i);
+__m128i __lsx_vaddwod_h_bu_b (__m128i, __m128i);
+__m128i __lsx_vaddwod_q_d (__m128i, __m128i);
+__m128i __lsx_vaddwod_q_du (__m128i, __m128i);
+__m128i __lsx_vaddwod_q_du_d (__m128i, __m128i);
+__m128i __lsx_vaddwod_w_h (__m128i, __m128i);
+__m128i __lsx_vaddwod_w_hu (__m128i, __m128i);
+__m128i __lsx_vaddwod_w_hu_h (__m128i, __m128i);
+__m128i __lsx_vandi_b (__m128i, imm0_255);
+__m128i __lsx_vandn_v (__m128i, __m128i);
+__m128i __lsx_vand_v (__m128i, __m128i);
+__m128i __lsx_vavg_b (__m128i, __m128i);
+__m128i __lsx_vavg_bu (__m128i, __m128i);
+__m128i __lsx_vavg_d (__m128i, __m128i);
+__m128i __lsx_vavg_du (__m128i, __m128i);
+__m128i __lsx_vavg_h (__m128i, __m128i);
+__m128i __lsx_vavg_hu (__m128i, __m128i);
+__m128i __lsx_vavgr_b (__m128i, __m128i);
+__m128i __lsx_vavgr_bu (__m128i, __m128i);
+__m128i __lsx_vavgr_d (__m128i, __m128i);
+__m128i __lsx_vavgr_du (__m128i, __m128i);
+__m128i __lsx_vavgr_h (__m128i, __m128i);
+__m128i __lsx_vavgr_hu (__m128i, __m128i);
+__m128i __lsx_vavgr_w (__m128i, __m128i);
+__m128i __lsx_vavgr_wu (__m128i, __m128i);
+__m128i __lsx_vavg_w (__m128i, __m128i);
+__m128i __lsx_vavg_wu (__m128i, __m128i);
+__m128i __lsx_vbitclr_b (__m128i, __m128i);
+__m128i __lsx_vbitclr_d (__m128i, __m128i);
+__m128i __lsx_vbitclr_h (__m128i, __m128i);
+__m128i __lsx_vbitclri_b (__m128i, imm0_7);
+__m128i __lsx_vbitclri_d (__m128i, imm0_63);
+__m128i __lsx_vbitclri_h (__m128i, imm0_15);
+__m128i __lsx_vbitclri_w (__m128i, imm0_31);
+__m128i __lsx_vbitclr_w (__m128i, __m128i);
+__m128i __lsx_vbitrev_b (__m128i, __m128i);
+__m128i __lsx_vbitrev_d (__m128i, __m128i);
+__m128i __lsx_vbitrev_h (__m128i, __m128i);
+__m128i __lsx_vbitrevi_b (__m128i, imm0_7);
+__m128i __lsx_vbitrevi_d (__m128i, imm0_63);
+__m128i __lsx_vbitrevi_h (__m128i, imm0_15);
+__m128i __lsx_vbitrevi_w (__m128i, imm0_31);
+__m128i __lsx_vbitrev_w (__m128i, __m128i);
+__m128i __lsx_vbitseli_b (__m128i, __m128i, imm0_255);
+__m128i __lsx_vbitsel_v (__m128i, __m128i, __m128i);
+__m128i __lsx_vbitset_b (__m128i, __m128i);
+__m128i __lsx_vbitset_d (__m128i, __m128i);
+__m128i __lsx_vbitset_h (__m128i, __m128i);
+__m128i __lsx_vbitseti_b (__m128i, imm0_7);
+__m128i __lsx_vbitseti_d (__m128i, imm0_63);
+__m128i __lsx_vbitseti_h (__m128i, imm0_15);
+__m128i __lsx_vbitseti_w (__m128i, imm0_31);
+__m128i __lsx_vbitset_w (__m128i, __m128i);
+__m128i __lsx_vbsll_v (__m128i, imm0_31);
+__m128i __lsx_vbsrl_v (__m128i, imm0_31);
+__m128i __lsx_vclo_b (__m128i);
+__m128i __lsx_vclo_d (__m128i);
+__m128i __lsx_vclo_h (__m128i);
+__m128i __lsx_vclo_w (__m128i);
+__m128i __lsx_vclz_b (__m128i);
+__m128i __lsx_vclz_d (__m128i);
+__m128i __lsx_vclz_h (__m128i);
+__m128i __lsx_vclz_w (__m128i);
+__m128i __lsx_vdiv_b (__m128i, __m128i);
+__m128i __lsx_vdiv_bu (__m128i, __m128i);
+__m128i __lsx_vdiv_d (__m128i, __m128i);
+__m128i __lsx_vdiv_du (__m128i, __m128i);
+__m128i __lsx_vdiv_h (__m128i, __m128i);
+__m128i __lsx_vdiv_hu (__m128i, __m128i);
+__m128i __lsx_vdiv_w (__m128i, __m128i);
+__m128i __lsx_vdiv_wu (__m128i, __m128i);
+__m128i __lsx_vexth_du_wu (__m128i);
+__m128i __lsx_vexth_d_w (__m128i);
+__m128i __lsx_vexth_h_b (__m128i);
+__m128i __lsx_vexth_hu_bu (__m128i);
+__m128i __lsx_vexth_q_d (__m128i);
+__m128i __lsx_vexth_qu_du (__m128i);
+__m128i __lsx_vexth_w_h (__m128i);
+__m128i __lsx_vexth_wu_hu (__m128i);
+__m128i __lsx_vextl_q_d (__m128i);
+__m128i __lsx_vextl_qu_du (__m128i);
+__m128i __lsx_vextrins_b (__m128i, __m128i, imm0_255);
+__m128i __lsx_vextrins_d (__m128i, __m128i, imm0_255);
+__m128i __lsx_vextrins_h (__m128i, __m128i, imm0_255);
+__m128i __lsx_vextrins_w (__m128i, __m128i, imm0_255);
+__m128d __lsx_vfadd_d (__m128d, __m128d);
+__m128 __lsx_vfadd_s (__m128, __m128);
+__m128i __lsx_vfclass_d (__m128d);
+__m128i __lsx_vfclass_s (__m128);
+__m128i __lsx_vfcmp_caf_d (__m128d, __m128d);
+__m128i __lsx_vfcmp_caf_s (__m128, __m128);
+__m128i __lsx_vfcmp_ceq_d (__m128d, __m128d);
+__m128i __lsx_vfcmp_ceq_s (__m128, __m128);
+__m128i __lsx_vfcmp_cle_d (__m128d, __m128d);
+__m128i __lsx_vfcmp_cle_s (__m128, __m128);
+__m128i __lsx_vfcmp_clt_d (__m128d, __m128d);
+__m128i __lsx_vfcmp_clt_s (__m128, __m128);
+__m128i __lsx_vfcmp_cne_d (__m128d, __m128d);
+__m128i __lsx_vfcmp_cne_s (__m128, __m128);
+__m128i __lsx_vfcmp_cor_d (__m128d, __m128d);
+__m128i __lsx_vfcmp_cor_s (__m128, __m128);
+__m128i __lsx_vfcmp_cueq_d (__m128d, __m128d);
+__m128i __lsx_vfcmp_cueq_s (__m128, __m128);
+__m128i __lsx_vfcmp_cule_d (__m128d, __m128d);
+__m128i __lsx_vfcmp_cule_s (__m128, __m128);
+__m128i __lsx_vfcmp_cult_d (__m128d, __m128d);
+__m128i __lsx_vfcmp_cult_s (__m128, __m128);
+__m128i __lsx_vfcmp_cun_d (__m128d, __m128d);
+__m128i __lsx_vfcmp_cune_d (__m128d, __m128d);
+__m128i __lsx_vfcmp_cune_s (__m128, __m128);
+__m128i __lsx_vfcmp_cun_s (__m128, __m128);
+__m128i __lsx_vfcmp_saf_d (__m128d, __m128d);
+__m128i __lsx_vfcmp_saf_s (__m128, __m128);
+__m128i __lsx_vfcmp_seq_d (__m128d, __m128d);
+__m128i __lsx_vfcmp_seq_s (__m128, __m128);
+__m128i __lsx_vfcmp_sle_d (__m128d, __m128d);
+__m128i __lsx_vfcmp_sle_s (__m128, __m128);
+__m128i __lsx_vfcmp_slt_d (__m128d, __m128d);
+__m128i __lsx_vfcmp_slt_s (__m128, __m128);
+__m128i __lsx_vfcmp_sne_d (__m128d, __m128d);
+__m128i __lsx_vfcmp_sne_s (__m128, __m128);
+__m128i __lsx_vfcmp_sor_d (__m128d, __m128d);
+__m128i __lsx_vfcmp_sor_s (__m128, __m128);
+__m128i __lsx_vfcmp_sueq_d (__m128d, __m128d);
+__m128i __lsx_vfcmp_sueq_s (__m128, __m128);
+__m128i __lsx_vfcmp_sule_d (__m128d, __m128d);
+__m128i __lsx_vfcmp_sule_s (__m128, __m128);
+__m128i __lsx_vfcmp_sult_d (__m128d, __m128d);
+__m128i __lsx_vfcmp_sult_s (__m128, __m128);
+__m128i __lsx_vfcmp_sun_d (__m128d, __m128d);
+__m128i __lsx_vfcmp_sune_d (__m128d, __m128d);
+__m128i __lsx_vfcmp_sune_s (__m128, __m128);
+__m128i __lsx_vfcmp_sun_s (__m128, __m128);
+__m128d __lsx_vfcvth_d_s (__m128);
+__m128i __lsx_vfcvt_h_s (__m128, __m128);
+__m128 __lsx_vfcvth_s_h (__m128i);
+__m128d __lsx_vfcvtl_d_s (__m128);
+__m128 __lsx_vfcvtl_s_h (__m128i);
+__m128 __lsx_vfcvt_s_d (__m128d, __m128d);
+__m128d __lsx_vfdiv_d (__m128d, __m128d);
+__m128 __lsx_vfdiv_s (__m128, __m128);
+__m128d __lsx_vffint_d_l (__m128i);
+__m128d __lsx_vffint_d_lu (__m128i);
+__m128d __lsx_vffinth_d_w (__m128i);
+__m128d __lsx_vffintl_d_w (__m128i);
+__m128 __lsx_vffint_s_l (__m128i, __m128i);
+__m128 __lsx_vffint_s_w (__m128i);
+```
+
+> La lista de prototipos continúa en el bloque 0294.
+
+**Punto de continuación:** bloque `0294`, a partir de la línea 20465 de `extend.texi`, que continúa el listado de intrínsecas SX de LoongArch.
 
 ---
 

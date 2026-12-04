@@ -291,8 +291,16 @@
 | 0283 | extend.texi, 17764–17998, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 7](07-funciones-integradas.md#bloque-0283) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 | 0284 | extend.texi, 17999–18231, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 7](07-funciones-integradas.md#bloque-0284) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 | 0285 | extend.texi, 18232–18499, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 7](07-funciones-integradas.md#bloque-0285) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0286 | extend.texi, 18500–18776, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 7](07-funciones-integradas.md#bloque-0286) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0287 | extend.texi, 18777–19080, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 7](07-funciones-integradas.md#bloque-0287) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0288 | extend.texi, 19081–19336, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 7](07-funciones-integradas.md#bloque-0288) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0289 | extend.texi, 19337–19573, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 7](07-funciones-integradas.md#bloque-0289) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0290 | extend.texi, 19574–19811, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 7](07-funciones-integradas.md#bloque-0290) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0291 | extend.texi, 19812–20045, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 7](07-funciones-integradas.md#bloque-0291) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0292 | extend.texi, 20046–20202, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 7](07-funciones-integradas.md#bloque-0292) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0293 | extend.texi, 20203–20464, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 7](07-funciones-integradas.md#bloque-0293) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 
-**Próximo:** [0286-07-extend.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/07/0286-07-extend.texi), líneas 18500–18776 (continuación de `__builtin_prefetch` y de 7.12).
+**Próximo:** [0294-07-extend.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/07/0294-07-extend.texi), líneas 20465–20690 (continuación del listado de intrínsecas SX de LoongArch, 7.13.13).
 
 La sección 3.20 queda completa según la cola. Los cinco adjuntos 0160–0164 coinciden con la rama de exportación y con el tramo correspondiente del original. Siguen pendientes la revisión humana, el cotejo íntegro con el HTML oficial y la reconstrucción de los índices generales.
 
@@ -333,3 +341,5 @@ El corte 0264–0269 completa 6.11, traduce los apartados 6.12 y 6.13 y cierra l
 El corte 0270–0277 abre el capítulo 7 y traduce los apartados 7.1–7.6. Se cotejaron los ocho adjuntos con la exportación y con GCC 16.1.0. Se conservan las 145 firmas (incluidas las variantes), las 437 entradas de índice, las listas de funciones y los 9 ejemplos o bloques de código. Quedan pendientes la revisión humana, el cotejo HTML íntegro y la reconstrucción de los índices generales.
 
 El corte 0278–0285 traduce los apartados 7.7–7.11 e inicia 7.12, que queda en `__builtin_prefetch`. Se cotejaron los ocho adjuntos con la exportación y con GCC 16.1.0. Se conservan las 75 firmas, las 25 entradas de índice y los 43 bloques de ejemplos o salida. Se mantuvo la referencia a `untrusted_value` del original aunque el ejemplo usa `untrusted_index`. Se consultó el HTML oficial de las operaciones `__atomic` y de 7.12; quedan pendientes la revisión humana y el cotejo íntegro.
+
+El corte 0286–0293 cierra 7.12 y abre 7.13 hasta el listado de intrínsecas SX de LoongArch. Se cotejaron los ocho adjuntos con la exportación y con GCC 16.1.0. Se conservan las 50 firmas de funciones documentadas individualmente, las 106 filas de tablas y los 71 bloques de ejemplos, listados o salida. La tabla multimedia FR-V se divide en el límite de 0290 y 0291 sin omitir filas. El listado que comienza en 0293 sigue en 0294. Quedan pendientes la revisión humana y el cotejo HTML íntegro.
