@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0176–0215. El corte precede a las directivas pragma de disposición de estructuras (apartado 6.5). Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/C-Extensions.html).
-**Original:** [extend.texi, líneas 1–10360](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L1-L10360), blob `47e0865c676c76377e411543cf44cea5270b6176`.
+**Estado:** traducción parcial, bloques 0176–0223. Secciones 6.1–6.10 completas según la cola; 6.11 parcial, hasta los elementos alterados y registros temporales de `asm` extendido. Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/C-Extensions.html).
+**Original:** [extend.texi, líneas 1–12437](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L1-L12437), blob `47e0865c676c76377e411543cf44cea5270b6176`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0176, extend.texi 1–212 -->
@@ -9273,7 +9273,1883 @@ Esta directiva interactúa de forma compleja con las etiquetas `asm`. Estos son 
 
 4. El `oldname` de `#pragma redefine_extname` es siempre el nombre del lenguaje C.
 
-**Punto de continuación:** bloque `0216`, desde la línea 10361 de `extend.texi`, inicio de las directivas pragma de disposición de estructuras.
+<!-- Bloque 0216, extend.texi 10361–10655 -->
+
+<!-- @node Structure-Layout Pragmas -->
+
+<!-- @subsection Structure-Layout Pragmas -->
+
+### Directivas pragma de disposición de estructuras
+
+<!-- @cindex pragma, pack -->
+
+<!-- @cindex pack pragma -->
+
+Por compatibilidad con los compiladores de Microsoft Windows, GCC admite directivas `#pragma pack` que cambian la alineación máxima de los miembros de las estructuras, uniones y clases definidas a continuación, salvo los campos de bits de ancho cero. El valor `n` especifica la nueva alineación en bytes y puede ser 1, 2, 4, 8 o 16. También se admite 0, que indica que debe usarse la alineación predeterminada, como si no estuviera activa ninguna directiva `#pragma pack`.
+
+<!-- @table @code -->
+
+<!-- @item #pragma pack(@var{n}) -->
+
+#### `#pragma pack(n)`
+
+Fija la nueva alineación según `n`.
+
+<!-- @item #pragma pack() -->
+
+#### `#pragma pack()`
+
+Restablece la alineación que estaba vigente al comenzar la compilación. Véase también la opción `-fpack-struct[=n]` en las [opciones de generación de código](03-18-generacion-codigo.md).
+
+<!-- @item #pragma pack(push[,@var{n}]) -->
+
+#### `#pragma pack(push[,n])`
+
+Guarda en una pila interna el ajuste de alineación actual y, opcionalmente, fija otro.
+
+<!-- @item #pragma pack(pop) -->
+
+#### `#pragma pack(pop)`
+
+Restaura el ajuste de alineación guardado en la cima de la pila interna y retira esa entrada. `#pragma pack([n])` no altera la pila; por tanto, un `#pragma pack(push)` puede ir seguido de varios `#pragma pack(n)` y un solo `#pragma pack(pop)` basta para restaurar el estado inicial.
+
+<!-- @end table -->
+
+También se puede empaquetar una estructura con el atributo de tipo `packed` (véase [Atributos comunes](#atributos-comunes)). No obstante, `packed` interfiere con `#pragma pack` y el uso conjunto puede provocar advertencias espurias o un comportamiento inesperado.
+
+<!-- @c FIXME: This is PR 60972. -->
+
+<!-- @cindex pragma, ms_struct -->
+
+<!-- @cindex ms_struct pragma -->
+
+<!-- @cindex Microsoft struct layout -->
+
+Algunos objetivos, como x86 y PowerPC, admiten la directiva `#pragma ms_struct`. Las declaraciones de estructuras y uniones que siguen adoptan la misma disposición que con `__attribute__ ((ms_struct))`; véase [Atributos de x86](#atributos-de-x86).
+
+<!-- @table @code -->
+
+<!-- @item #pragma ms_struct on -->
+
+#### `#pragma ms_struct on`
+
+Activa la disposición de Microsoft.
+
+<!-- @item #pragma ms_struct off -->
+
+#### `#pragma ms_struct off`
+
+Desactiva la disposición de Microsoft.
+
+<!-- @item #pragma ms_struct reset -->
+
+#### `#pragma ms_struct reset`
+
+Restablece la disposición predeterminada.
+
+<!-- @end table -->
+
+<!-- @cindex pragma, scalar_storage_order -->
+
+La mayoría de los objetivos admiten además la directiva `#pragma scalar_storage_order`, que dispone las estructuras y uniones declaradas a continuación del mismo modo que `__attribute__ ((scalar_storage_order))`; véase [Atributos comunes](#atributos-comunes).
+
+<!-- @table @code -->
+
+<!-- @item #pragma scalar_storage_order big-endian -->
+
+#### `#pragma scalar_storage_order big-endian`
+
+<!-- @itemx #pragma scalar_storage_order little-endian -->
+
+#### `#pragma scalar_storage_order little-endian`
+
+Establecen el orden de almacenamiento de los campos escalares en big-endian o little-endian, respectivamente.
+
+<!-- @item #pragma scalar_storage_order default -->
+
+#### `#pragma scalar_storage_order default`
+
+Restablece el orden de bytes vigente al empezar la compilación. Véase también la opción `-fsso-struct=endianness` en las [opciones del dialecto de C](03-04-dialecto-c.md).
+
+<!-- @end table -->
+
+<!-- @node Weak Pragmas -->
+
+<!-- @subsection Weak Pragmas -->
+
+### Directivas pragma para símbolos débiles
+
+Por compatibilidad con SVR4, GCC admite directivas `#pragma` para declarar símbolos débiles y definir alias débiles.
+
+<!-- @table @code -->
+
+<!-- @cindex pragma, weak -->
+
+<!-- @item #pragma weak @var{symbol} -->
+
+#### `#pragma weak symbol`
+
+Declara `symbol` como débil, como si la declaración llevara el atributo del mismo nombre. La directiva puede aparecer antes o después de la declaración de `symbol`. No constituye un error que `symbol` no llegue a definirse.
+
+<!-- @item #pragma weak @var{symbol1} = @var{symbol2} -->
+
+#### `#pragma weak symbol1 = symbol2`
+
+Declara `symbol1` como alias débil de `symbol2`. Si `symbol2` no está definido en la unidad de traducción actual, se produce un error.
+
+<!-- @end table -->
+
+<!-- @node Diagnostic Pragmas -->
+
+<!-- @subsection Diagnostic Pragmas -->
+
+### Directivas pragma de diagnóstico
+
+GCC permite activar o desactivar selectivamente ciertos diagnósticos y cambiar su categoría. Por ejemplo, un proyecto puede exigir que todos los fuentes se compilen con `-Werror` y admitir excepciones en determinados archivos para algunas advertencias. También puede activar diagnósticos concretos y tratarlos como errores según las macros del preprocesador que estén definidas.
+
+<!-- @table @code -->
+
+<!-- @cindex pragma, diagnostic -->
+
+<!-- @item #pragma GCC diagnostic @var{kind} @var{option} -->
+
+#### `#pragma GCC diagnostic kind option`
+
+Cambia el tratamiento de un diagnóstico. No todos los diagnósticos son modificables: en la actualidad solo se pueden controlar las advertencias (normalmente mediante `-W...`), y no todas. Utilícese `-fdiagnostics-show-option` para averiguar qué diagnósticos se pueden controlar y con qué opción.
+
+`kind` puede ser `error` para tratar el diagnóstico como un error, `warning` para tratarlo como una advertencia, incluso si está activa `-Werror`, o `ignored` para ignorarlo. `option` es una cadena entre comillas dobles que coincide con la opción de la línea de órdenes.
+
+```c
+#pragma GCC diagnostic warning "-Wformat"
+#pragma GCC diagnostic error "-Wformat"
+#pragma GCC diagnostic ignored "-Wformat"
+```
+
+Estas directivas prevalecen sobre las opciones de la línea de órdenes. GCC registra dónde aparece cada directiva y emite diagnósticos según el estado vigente en ese punto del archivo fuente. Por tanto, las directivas situadas después de una línea no afectan a los diagnósticos que esta provoque.
+
+<!-- @item #pragma GCC diagnostic push -->
+
+#### `#pragma GCC diagnostic push`
+
+<!-- @itemx #pragma GCC diagnostic pop -->
+
+#### `#pragma GCC diagnostic pop`
+
+Con cada `push`, GCC guarda el estado de los diagnósticos; con cada `pop`, lo restaura. Si no hay un `push` que corresponda a un `pop`, se restablecen las opciones de la línea de órdenes.
+
+```c
+#pragma GCC diagnostic error "-Wuninitialized"
+  foo(a);                       /* error is given for this one */
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wuninitialized"
+  foo(b);                       /* no diagnostic for this one */
+#pragma GCC diagnostic pop
+  foo(c);                       /* error is given for this one */
+#pragma GCC diagnostic pop
+  foo(d);                       /* depends on command-line options */
+```
+
+<!-- @item #pragma GCC diagnostic ignored_attributes -->
+
+#### `#pragma GCC diagnostic ignored_attributes`
+
+Al igual que `-Wno-attributes=`, esta directiva permite suprimir las advertencias sobre atributos desconocidos con ámbito (en C++11 y C23). Por ejemplo, `#pragma GCC diagnostic ignored_attributes "vendor::attr"` suprime la advertencia para la declaración siguiente:
+
+```text
+[[vendor::attr]] void f();
+```
+
+En cambio, `#pragma GCC diagnostic ignored_attributes "vendor::"` la suprime para ambas declaraciones:
+
+```text
+[[vendor::safe]] void f();
+[[vendor::unsafe]] void f2();
+```
+
+<!-- @end table -->
+
+GCC también ofrece un mecanismo sencillo para mostrar mensajes durante la compilación.
+
+<!-- @table @code -->
+
+<!-- @cindex pragma, diagnostic -->
+
+<!-- @item #pragma message @var{string} -->
+
+#### `#pragma message string`
+
+Muestra `string` como mensaje del compilador durante la compilación. Es solo informativo: no es una advertencia ni un error. Se pueden insertar saltos de línea en la cadena mediante la secuencia de escape `\n`.
+
+```c
+#pragma message "Compiling " __FILE__ "..."
+```
+
+`string` puede ir entre paréntesis y se muestra junto con su ubicación. Por ejemplo:
+
+```c
+#define DO_PRAGMA(x) _Pragma (#x)
+#define TODO(x) DO_PRAGMA(message ("TODO - " #x))
+
+TODO(Remember to fix this)
+```
+
+<!-- @noindent -->
+
+El resultado es `/tmp/file.c:4: note: #pragma message: TODO - Remember to fix this`.
+
+<!-- @cindex pragma, diagnostic -->
+
+<!-- @item #pragma GCC error @var{message} -->
+
+#### `#pragma GCC error message`
+
+Genera un mensaje de error. Esta directiva sí indica un error de compilación y se trata como tal.
+
+Se pueden insertar saltos de línea con la secuencia de escape `\n`. Se mostrarán como saltos de línea incluso si `-fmessage-length` vale cero.
+
+Solo se genera el error si la directiva sigue presente al terminar el preprocesamiento. No importa que el código que la contiene sea inalcanzable:
+
+```c
+#if 0
+#pragma GCC error "this error is not seen"
+#endif
+void foo (void)
+{
+  return;
+#pragma GCC error "this error is seen"
+}
+```
+
+<!-- @cindex pragma, diagnostic -->
+
+<!-- @item #pragma GCC warning @var{message} -->
+
+#### `#pragma GCC warning message`
+
+Funciona como `pragma GCC error`, pero emite una advertencia en lugar de un error. Si está activa `-Werror`, también genera un error.
+
+<!-- @end table -->
+
+<!-- @node Visibility Pragmas -->
+
+<!-- @subsection Visibility Pragmas -->
+
+### Directivas pragma de visibilidad
+
+<!-- @table @code -->
+
+<!-- @cindex pragma, visibility -->
+
+<!-- @item #pragma GCC visibility push(@var{visibility}) -->
+
+#### `#pragma GCC visibility push(visibility)`
+
+<!-- @itemx #pragma GCC visibility pop -->
+
+#### `#pragma GCC visibility pop`
+
+Permite fijar la visibilidad de varias declaraciones sin asignar a cada una su propio atributo de visibilidad (véase [Atributos de GCC](#64-atributos-específicos-de-gcc)).
+
+En C++, `#pragma GCC visibility` solo afecta a las declaraciones con ámbito de espacio de nombres. No afecta a miembros de clases ni a especializaciones de plantillas; para modificar la visibilidad de un miembro o de una instanciación en particular se debe usar un atributo.
+
+<!-- @end table -->
+
+<!-- @node Push/Pop Macro Pragmas -->
+
+<!-- @subsection Push/Pop Macro Pragmas -->
+
+### Directivas pragma para guardar y restaurar macros
+
+Por compatibilidad con los compiladores de Microsoft Windows, GCC admite `#pragma push_macro("macro_name")` y `#pragma pop_macro("macro_name")`.
+
+<!-- @table @code -->
+
+<!-- @cindex pragma, push_macro -->
+
+<!-- @item #pragma push_macro(@var{"macro_name"}) -->
+
+#### `#pragma push_macro("macro_name")`
+
+Guarda el valor de la macro `macro_name` en la cima de su pila.
+
+<!-- @cindex pragma, pop_macro -->
+
+<!-- @item #pragma pop_macro(@var{"macro_name"}) -->
+
+#### `#pragma pop_macro("macro_name")`
+
+Establece como valor de la macro `macro_name` el que está en la cima de su pila. Si la pila está vacía, el valor de la macro no cambia.
+
+<!-- @end table -->
+
+Por ejemplo:
+
+```c
+#define X  1
+#pragma push_macro("X")
+#undef X
+#define X -1
+#pragma pop_macro("X")
+int x [X];
+```
+
+<!-- @noindent -->
+
+En este ejemplo, `#pragma push_macro` guarda la definición de `X` como 1 y `#pragma pop_macro` la restaura.
+
+<!-- Bloque 0217, extend.texi 10656–10904 -->
+
+<!-- @node Function Specific Option Pragmas -->
+
+<!-- @subsection Function Specific Option Pragmas -->
+
+### Directivas pragma de opciones por función
+
+<!-- @table @code -->
+
+<!-- @cindex pragma GCC target -->
+
+<!-- @item #pragma GCC target (@var{string}, @dots{}) -->
+
+#### `#pragma GCC target (string, ...)`
+
+Fija opciones específicas del objetivo para las funciones definidas más adelante en el archivo fuente. Se pueden indicar una o más cadenas. Cada función definida a partir de ese punto se trata como si se hubiera declarado con un atributo `target(string)` por cada argumento `string`. Los paréntesis que rodean las cadenas son opcionales. Véanse la sintaxis y el atributo `target` en [Atributos comunes](#atributos-comunes).
+
+Actualmente, `#pragma GCC target` solo está implementada para x86, ARM, AArch64, PowerPC, RISC-V y S/390.
+
+<!-- @cindex pragma GCC optimize -->
+
+<!-- @item #pragma GCC optimize (@var{string}, @dots{}) -->
+
+#### `#pragma GCC optimize (string, ...)`
+
+Fija opciones globales de optimización para las funciones definidas más adelante en el archivo fuente. Se pueden indicar una o más cadenas. Cada función definida a partir de ese punto se trata como si se hubiera declarado con un atributo `optimize(string)` por cada argumento `string`. Los paréntesis que rodean las cadenas son opcionales. Véanse la sintaxis y el atributo `optimize` en [Atributos comunes](#atributos-comunes).
+
+<!-- @cindex pragma GCC push_options -->
+
+<!-- @cindex pragma GCC pop_options -->
+
+<!-- @item #pragma GCC push_options -->
+
+#### `#pragma GCC push_options`
+
+<!-- @itemx #pragma GCC pop_options -->
+
+#### `#pragma GCC pop_options`
+
+Estas directivas mantienen una pila de las opciones vigentes de objetivo y de optimización. Están pensadas para archivos incluidos en los que se desea cambiar temporalmente de `#pragma GCC target` o `#pragma GCC optimize` y luego restaurar las opciones anteriores.
+
+<!-- @cindex pragma GCC reset_options -->
+
+<!-- @item #pragma GCC reset_options -->
+
+#### `#pragma GCC reset_options`
+
+Anula las directivas `#pragma GCC target` y `#pragma GCC optimize` vigentes y vuelve a las opciones de la línea de órdenes.
+
+<!-- @end table -->
+
+<!-- @node Loop-Specific Pragmas -->
+
+<!-- @subsection Loop-Specific Pragmas -->
+
+### Directivas pragma de bucles
+
+<!-- @table @code -->
+
+<!-- @cindex pragma GCC ivdep -->
+
+<!-- @item #pragma GCC ivdep -->
+
+#### `#pragma GCC ivdep`
+
+Con esta directiva, quien programa afirma que no hay dependencias entre iteraciones que impidan ejecutar simultáneamente iteraciones consecutivas del bucle siguiente mediante instrucciones SIMD (una instrucción, múltiples datos).
+
+Por ejemplo, el compilador solo puede vectorizar incondicionalmente el bucle siguiente si lleva la directiva:
+
+```c
+void foo (int n, int *a, int *b, int *c)
+{
+  int i, j;
+#pragma GCC ivdep
+  for (i = 0; i < n; ++i)
+    a[i] = b[i] + c[i];
+}
+```
+
+<!-- @noindent -->
+
+En este ejemplo, el calificador `restrict` habría tenido el mismo efecto. En el siguiente no sería posible. Supóngase `k < -m` o `k >= m`. Solo con la directiva puede saber el compilador que puede vectorizar el bucle incondicionalmente:
+
+```c
+void ignore_vec_dep (int *a, int k, int c, int m)
+{
+#pragma GCC ivdep
+  for (int i = 0; i < m; i++)
+    a[i] = a[i + k] * c;
+}
+```
+
+<!-- @cindex pragma GCC novector -->
+
+<!-- @item #pragma GCC novector -->
+
+#### `#pragma GCC novector`
+
+Con esta directiva, quien programa indica que se debe impedir la ejecución simultánea de iteraciones del bucle siguiente mediante instrucciones SIMD (una instrucción, múltiples datos).
+
+Por ejemplo, con la directiva el compilador no puede vectorizar este bucle:
+
+```c
+void foo (int n, int *a, int *b, int *c)
+{
+  int i, j;
+#pragma GCC novector
+  for (i = 0; i < n; ++i)
+    a[i] = b[i] + c[i];
+}
+```
+
+<!-- @cindex pragma GCC unroll @var{n} -->
+
+<!-- @item #pragma GCC unroll @var{n} -->
+
+#### `#pragma GCC unroll n`
+
+Permite controlar cuántas veces se desenrolla un bucle. Debe colocarse inmediatamente antes de un bucle `for`, `while` o `do`, o de un `#pragma GCC ivdep`, y solo se aplica al bucle siguiente. `n` es una expresión constante entera que especifica el factor de desenrollado. Los valores 0 y 1 impiden todo desenrollado del bucle.
+
+Si se vectoriza el bucle, el vectorizador considera un desenrollado adicional para respetar el factor indicado. Después de vectorizarlo, se descarta la directiva. El modelo de costes del objetivo determina si se desenrolla o no el bucle. En pasadas posteriores se puede desenrollar aún más el bucle vectorizado, según ese mismo modelo.
+
+<!-- @end table -->
+
+<!-- @node Thread-Local -->
+
+<!-- @section Thread-Local Storage -->
+
+## 6.6. Almacenamiento local de hilo
+
+<!-- @cindex Thread-Local Storage -->
+
+<!-- @cindex @acronym{TLS} -->
+
+<!-- @cindex @code{__thread} -->
+
+El almacenamiento local de hilo (TLS) es un mecanismo que asigna las variables de modo que exista una instancia por cada hilo existente. El modelo de ejecución con el que GCC lo implementa tiene su origen en la ABI específica de IA-64 y se ha trasladado a otros procesadores. Requiere un soporte considerable del enlazador (`ld`), del enlazador dinámico (`ld.so`) y de las bibliotecas del sistema (`libc.so` y `libpthread.so`), por lo que no está disponible en todas partes.
+
+La extensión se expone mediante una nueva palabra clave de clase de almacenamiento: `__thread`. Por ejemplo:
+
+```c
+__thread int i;
+extern __thread struct state s;
+static __thread char *p;
+```
+
+El especificador `__thread` se puede usar solo o junto con `extern` o `static`, pero no con otros especificadores de clase de almacenamiento. Si se usa con `extern` o `static`, `__thread` debe aparecer inmediatamente después del otro especificador.
+
+`__thread` se puede aplicar a variables globales, a variables estáticas de ámbito de archivo o de función y a miembros de datos estáticos de una clase. No se puede aplicar a variables automáticas de ámbito de bloque ni a miembros de datos no estáticos.
+
+Al aplicar el operador de dirección a una variable local de hilo, se evalúa en tiempo de ejecución y devuelve la dirección de la instancia de esa variable en el hilo actual. Cualquier hilo puede usar la dirección obtenida. Al terminar el hilo, dejan de ser válidos los punteros a sus variables locales de hilo.
+
+Ninguna inicialización estática puede referirse a la dirección de una variable local de hilo.
+
+En C++, si una variable local de hilo tiene inicializador, este debe ser una `constant-expression`, tal como se define en 5.19.2 de la norma ANSI/ISO de C++.
+
+Véase [ELF Handling For Thread-Local Storage](https://www.akkadia.org/drepper/tls.pdf) para una explicación detallada de los cuatro modelos de direccionamiento del almacenamiento local de hilo y de cómo se espera que funcione el entorno de ejecución.
+
+<!-- @menu: C99 Thread-Local Edits; C++98 Thread-Local Edits -->
+
+- [Cambios a C99](#cambios-a-isoiec-98991999-para-el-almacenamiento-local-de-hilo)
+- [Cambios a C++98](#cambios-a-isoiec-148821998-para-el-almacenamiento-local-de-hilo)
+
+<!-- @node C99 Thread-Local Edits -->
+
+<!-- @subsection ISO/IEC 9899:1999 Edits for Thread-Local Storage -->
+
+### Cambios a ISO/IEC 9899:1999 para el almacenamiento local de hilo
+
+Los cambios siguientes a ISO/IEC 9899:1999 (C99) documentan la semántica exacta de esta extensión del lenguaje.
+
+<!-- @itemize @bullet -->
+
+<!-- @item -->
+
+*5.1.2 Entornos de ejecución*
+
+Añádase el texto siguiente después del párrafo 1:
+
+<!-- @quotation -->
+
+> En cualquiera de los entornos de ejecución, un **hilo** es un flujo de control dentro de un programa. La implementación define si un programa puede tener más de un hilo. También define cómo se crean los hilos posteriores al primero, el nombre y el tipo de la función llamada al iniciar un hilo y cómo pueden terminar los hilos. No obstante, los objetos con duración de almacenamiento de hilo deberán inicializarse antes del inicio del hilo.
+
+<!-- @end quotation -->
+
+<!-- @item -->
+
+*6.2.4 Duraciones de almacenamiento de objetos*
+
+Añádase el texto siguiente antes del párrafo 3:
+
+<!-- @quotation -->
+
+> Un objeto cuyo identificador se declara con el especificador de clase de almacenamiento `__thread` tiene **duración de almacenamiento de hilo**. Su tiempo de vida abarca toda la ejecución del hilo y su valor almacenado se inicializa una sola vez, antes de que arranque el hilo.
+
+<!-- @end quotation -->
+
+<!-- @item -->
+
+*6.4.1 Palabras clave*
+
+Añádase `__thread`.
+
+<!-- @item -->
+
+*6.7.1 Especificadores de clase de almacenamiento*
+
+Añádase `__thread` a la lista de especificadores de clase de almacenamiento del párrafo 1.
+
+Sustitúyase el párrafo 2 por:
+
+<!-- @quotation -->
+
+> Salvo `__thread`, se admitirá como máximo un especificador de clase de almacenamiento […]. El especificador `__thread` se puede usar solo o inmediatamente después de `extern` o `static`.
+
+<!-- @end quotation -->
+
+Añádase el texto siguiente después del párrafo 6:
+
+<!-- @quotation -->
+
+> La declaración del identificador de una variable con ámbito de bloque que especifique `__thread` deberá especificar también `extern` o `static`.
+
+> El especificador `__thread` solo deberá usarse con variables.
+
+<!-- @end quotation -->
+
+<!-- @end itemize -->
+
+<!-- Bloque 0218, extend.texi 10905–11195 -->
+
+<!-- @node C++98 Thread-Local Edits -->
+
+<!-- @subsection ISO/IEC 14882:1998 Edits for Thread-Local Storage -->
+
+### Cambios a ISO/IEC 14882:1998 para el almacenamiento local de hilo
+
+Los cambios siguientes a ISO/IEC 14882:1998 (C++98) documentan la semántica exacta de esta extensión del lenguaje.
+
+<!-- @itemize @bullet -->
+
+<!-- @item -->
+
+**[intro.execution]**
+
+Añádase después del párrafo 4:
+
+<!-- @quotation -->
+
+> Un **hilo** es un flujo de control en la máquina abstracta. La implementación define si puede haber más de un hilo.
+
+<!-- @end quotation -->
+
+Añádase después del párrafo 7:
+
+<!-- @quotation -->
+
+> No se especifica si se requieren acciones adicionales para garantizar si los efectos secundarios son visibles para otros hilos ni cuándo lo son.
+
+<!-- @end quotation -->
+
+<!-- @item -->
+
+**[lex.key]**
+
+Añádase `__thread`.
+
+<!-- @item -->
+
+**[basic.start.main]**
+
+Añádase después del párrafo 5:
+
+<!-- @quotation -->
+
+> El hilo que comienza su ejecución en la función `main` se denomina **hilo principal**. La implementación define cómo se designan y qué tipo tienen las funciones que inician los demás hilos. Tanto cada función así designada como `main` se denominan **funciones de inicio de hilo**. La implementación define qué sucede si una función de inicio retorna y qué sucede con los demás hilos si uno cualquiera llama a `exit`.
+
+<!-- @end quotation -->
+
+<!-- @item -->
+
+**[basic.start.init]**
+
+Añádase después del párrafo 4:
+
+<!-- @quotation -->
+
+> El almacenamiento de un objeto con duración de almacenamiento de hilo deberá inicializarse estáticamente antes de la primera sentencia de la función de inicio del hilo. Dicho objeto no deberá requerir inicialización dinámica.
+
+<!-- @end quotation -->
+
+<!-- @item -->
+
+**[basic.start.term]**
+
+Añádase después del párrafo 3:
+
+<!-- @quotation -->
+
+> El tipo de un objeto con duración de almacenamiento de hilo no deberá tener destructor no trivial ni ser de tipo array cuyos elementos tengan, directa o indirectamente, destructores no triviales.
+
+<!-- @end quotation -->
+
+<!-- @item -->
+
+**[basic.stc]**
+
+Añádase «duración de almacenamiento de hilo» a la lista del párrafo 1.
+
+Sustitúyase el párrafo 2 por:
+
+<!-- @quotation -->
+
+> Las duraciones de almacenamiento de hilo, estática y automática se asocian a los objetos introducidos por declaraciones […].
+
+<!-- @end quotation -->
+
+Añádase `__thread` a la lista de especificadores del párrafo 3.
+
+<!-- @item -->
+
+**[basic.stc.thread]**
+
+Añádase un nuevo apartado antes de **[basic.stc.static]**:
+
+<!-- @quotation -->
+
+> La palabra clave `__thread` aplicada a un objeto no local le confiere duración de almacenamiento de hilo.
+
+> Una variable local o un miembro de datos de una clase declarado a la vez como `static` y `__thread` adquiere duración de almacenamiento de hilo.
+
+<!-- @end quotation -->
+
+<!-- @item -->
+
+**[basic.stc.static]**
+
+Sustitúyase el párrafo 1 por:
+
+<!-- @quotation -->
+
+> Todos los objetos que no tienen duración de almacenamiento de hilo ni dinámica y que no son locales […].
+
+<!-- @end quotation -->
+
+<!-- @item -->
+
+**[dcl.stc]**
+
+Añádase `__thread` a la lista del párrafo 1.
+
+Sustitúyase el párrafo 1 por:
+
+<!-- @quotation -->
+
+> Salvo `__thread`, en una `decl-specifier-seq` dada deberá aparecer como máximo un `storage-class-specifier`. El especificador `__thread` se puede usar solo o inmediatamente después de `extern` o `static`. […]
+
+<!-- @end quotation -->
+
+Añádase después del párrafo 5:
+
+<!-- @quotation -->
+
+> El especificador `__thread` solo se puede aplicar a nombres de objetos y a uniones anónimas.
+
+<!-- @end quotation -->
+
+<!-- @item -->
+
+**[class.mem]**
+
+Añádase después del párrafo 6:
+
+<!-- @quotation -->
+
+> Los miembros que no sean `static` no deberán ser `__thread`.
+
+<!-- @end quotation -->
+
+<!-- @end itemize -->
+
+<!-- @node OpenMP -->
+
+<!-- @section OpenMP -->
+
+## 6.7. OpenMP
+
+<!-- @cindex OpenMP extension support -->
+
+OpenMP (Open Multi-Processing) es una interfaz de programación de aplicaciones (API) para programar multiprocesamiento con memoria compartida y en varias plataformas con C/C++ y Fortran, en numerosas arquitecturas, incluidas las plataformas Unix y Microsoft Windows. Consta de directivas del compilador, rutinas de biblioteca y variables de entorno que influyen en el comportamiento en tiempo de ejecución.
+
+GCC implementa la mayor parte de la [API OpenMP v5.2](https://www.openmp.org/specifications/), con algunas omisiones y funciones adicionales de versiones posteriores. Véase el [estado de la implementación de OpenMP](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/libgomp/OpenMP-Implementation-Status.html) para conocer las funciones admitidas.
+
+Para activar en C y C++ el procesamiento de `#pragma omp`, `[[omp::decl(...)]]`, `[[omp::directive(...)]]` y `[[omp::sequence(...)]]`, se debe invocar GCC con `-fopenmp`. Esta opción también enlaza automáticamente la biblioteca de ejecución de OpenMP. Véase el [manual de libgomp](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/libgomp/).
+
+Véanse las [opciones de OpenMP y OpenACC](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/OpenMP-and-OpenACC-Options.html) para otras opciones útiles con `-fopenmp`.
+
+<!-- @node OpenACC -->
+
+<!-- @section OpenACC -->
+
+## 6.8. OpenACC
+
+<!-- @cindex OpenACC extension support -->
+
+OpenACC es una interfaz de programación de aplicaciones (API) que permite delegar la ejecución de código en dispositivos aceleradores. Consta de directivas del compilador, rutinas de biblioteca y variables de entorno que influyen en el comportamiento en tiempo de ejecución.
+
+GCC procura ser compatible con la [API OpenACC v2.6](https://www.openacc.org/).
+
+Para activar en C y C++ el procesamiento de las directivas `#pragma acc`, se debe invocar GCC con `-fopenacc`. Esta opción también enlaza automáticamente la biblioteca de ejecución de OpenACC. Véase el [manual de libgomp](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/libgomp/).
+
+Véanse las [opciones de OpenMP y OpenACC](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/OpenMP-and-OpenACC-Options.html) para otras opciones útiles con `-fopenacc`.
+
+<!-- @node Inline -->
+
+<!-- @section An Inline Function is As Fast As a Macro -->
+
+## 6.9. Una función en línea es tan rápida como una macro
+
+<!-- @cindex inline functions -->
+
+<!-- @cindex integrating function code -->
+
+<!-- @cindex open coding -->
+
+<!-- @cindex macros, inline alternative -->
+
+Al declarar una función en línea se indica a GCC que haga más rápidas las llamadas a esa función. Una forma de conseguirlo consiste en integrar el código de la función en el de quienes la llaman. Esto acelera la ejecución al eliminar el coste de la llamada; además, si algún argumento efectivo es constante, su valor conocido puede permitir simplificaciones durante la compilación, de modo que no sea necesario incluir todo el código de la función. El efecto sobre el tamaño es menos previsible: el código objeto puede crecer o reducirse según el caso. Con `-finline-functions` también se puede pedir a GCC que intente integrar todas las funciones «lo bastante sencillas» en sus llamantes.
+
+GCC implementa tres semánticas distintas para declarar una función en línea. Una se usa con `-std=gnu89`, con `-fgnu89-inline` o cuando todas las declaraciones en línea llevan el atributo `gnu_inline`. Otra se usa con `-std=c99`, `-std=gnu99` o una opción para una versión posterior de C, sin `-fgnu89-inline`. La tercera se usa al compilar C++.
+
+Para declarar una función en línea, utilícese la palabra clave `inline` en su declaración, así:
+
+```c
+static inline int
+inc (int *a)
+{
+  return (*a)++;
+}
+```
+
+En un archivo de cabecera destinado a programas ISO C90, escríbase `__inline__` en lugar de `inline`. Véase [Palabras clave alternativas](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Alternate-Keywords.html).
+
+Las tres semánticas se comportan de manera similar en dos casos importantes: cuando `inline` se aplica a una función `static`, como en el ejemplo anterior, y cuando primero se declara una función sin `inline` y después se define con `inline`, así:
+
+```c
+extern int inc (int *a);
+inline int
+inc (int *a)
+{
+  return (*a)++;
+}
+```
+
+En ambos casos habituales, el programa se comporta como si no se hubiera usado `inline`, salvo por la velocidad.
+
+<!-- @cindex inline functions, omission of -->
+
+<!-- @opindex fkeep-inline-functions -->
+
+Si una función es en línea y `static`, todas sus llamadas se integran en los llamantes y nunca se usa su dirección, no se hace referencia a su propio código ensamblador. En tal caso, GCC no emite código ensamblador para la función a menos que se especifique `-fkeep-inline-functions`. Si hay una llamada no integrada, la función se compila a ensamblador como de costumbre. También se debe compilar normalmente si el programa usa su dirección, porque eso no se puede integrar en línea.
+
+<!-- @opindex Winline -->
+
+Ciertos elementos de la definición de una función pueden impedir la sustitución en línea: las funciones variádicas, el uso de `alloca`, el `goto` calculado (véase [Etiquetas como valores](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Labels-as-Values.html)), el `goto` no local, las funciones anidadas, `setjmp`, `__builtin_longjmp`, `__builtin_return` y `__builtin_apply_args`. Con `-Winline` se advierte que una función marcada como `inline` no se pudo sustituir y se indica el motivo.
+
+<!-- @cindex automatic @code{inline} for C++ member fns -->
+
+<!-- @cindex @code{inline} automatic for C++ member fns -->
+
+<!-- @cindex member fns, automatically @code{inline} -->
+
+<!-- @cindex C++ member fns, automatically @code{inline} -->
+
+<!-- @opindex fno-default-inline -->
+
+Como exige ISO C++, GCC considera en línea las funciones miembro definidas dentro del cuerpo de una clase, aunque no se declaren explícitamente con `inline`. Se puede desactivar ese comportamiento con `-fno-default-inline`; véanse las [opciones del dialecto de C++](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/C_002b_002b-Dialect-Options.html).
+
+Sin optimización, GCC no integra funciones en línea salvo que se les aplique el atributo `always_inline`, así:
+
+```c
+/* Prototype.  */
+inline void foo (const char) __attribute__((always_inline));
+```
+
+El resto de este apartado se refiere específicamente a la integración en línea de GNU C90.
+
+<!-- Bloque 0219, extend.texi 11196–11428 -->
+
+<!-- @cindex non-static inline function -->
+
+Si una función en línea no es `static`, el compilador debe suponer que puede recibir llamadas desde otros archivos fuente. Como un símbolo global solo se puede definir una vez en un programa, la función no debe estar definida en esos otros archivos y sus llamadas no pueden integrarse. Por tanto, una función en línea que no sea `static` se compila siempre por separado del modo habitual.
+
+Si en la definición se indican tanto `inline` como `extern`, solo se utiliza para la integración en línea. La función no se compila por separado en ningún caso, ni siquiera si se usa explícitamente su dirección. Esa dirección se convierte en una referencia externa, como si la función se hubiera declarado pero no definido.
+
+La combinación de `inline` y `extern` tiene casi el efecto de una macro. Para usarla, póngase la definición con esas palabras clave en una cabecera y otra copia de la definición (sin `inline` ni `extern`) en un archivo de biblioteca. La definición de la cabecera hace que se integren la mayoría de las llamadas. Los usos que queden hacen referencia a la única copia en la biblioteca.
+
+<!-- @node Volatiles -->
+
+<!-- @section When is a Volatile Object Accessed? -->
+
+## 6.10. ¿Cuándo se accede a un objeto volátil?
+
+<!-- @cindex accessing volatiles -->
+
+<!-- @cindex volatile read -->
+
+<!-- @cindex volatile write -->
+
+<!-- @cindex volatile access -->
+
+C tiene el concepto de objetos volátiles. Normalmente se accede a ellos mediante punteros y se usan para acceder al hardware o para la comunicación entre hilos. La norma recomienda a los compiladores abstenerse de optimizar los accesos a objetos volátiles, pero deja a la implementación la definición de qué constituye un acceso volátil. El requisito mínimo es que, en un punto de secuencia, todos los accesos previos a objetos volátiles se hayan estabilizado y no haya ocurrido ningún acceso posterior. Así, la implementación puede reordenar y combinar accesos volátiles entre puntos de secuencia, pero no a través de un punto de secuencia. El uso de `volatile` no permite infringir la restricción de actualizar un objeto varias veces entre dos puntos de secuencia.
+
+Los accesos a objetos no volátiles no se ordenan con respecto a los accesos volátiles. No se puede usar un objeto volátil como barrera de memoria para ordenar una secuencia de escrituras en memoria no volátil. Por ejemplo:
+
+```c
+int *ptr = something;
+volatile int vobj;
+*ptr = something;
+vobj = 1;
+```
+
+<!-- @noindent -->
+
+Salvo que `*ptr` y `vobj` puedan designar la misma ubicación, no se garantiza que la escritura en `*ptr` haya ocurrido cuando se actualiza `vobj`. Si se necesita esa garantía, debe usarse una barrera de memoria más fuerte, como:
+
+```c
+int *ptr = something;
+volatile int vobj;
+*ptr = something;
+asm volatile ("" : : : "memory");
+vobj = 1;
+```
+
+Un objeto volátil escalar se lee cuando se accede a él en un contexto `void`:
+
+```c
+volatile int *src = somevalue;
+*src;
+```
+
+Esas expresiones son valores de la derecha (rvalues), y GCC las implementa como una lectura del objeto volátil apuntado.
+
+Las asignaciones también son expresiones y tienen un valor de la derecha. Sin embargo, al asignar a un escalar volátil, el objeto no se vuelve a leer, tanto si se utiliza el valor de la expresión de asignación como si no. Si se utiliza, el valor es el que se asignó al objeto volátil. Por ejemplo, en ninguno de los casos siguientes se lee `vobj`:
+
+```c
+int obj;
+volatile int vobj;
+vobj = something;
+obj = vobj = something;
+obj ? vobj = onething : vobj = anotherthing;
+obj = (something, vobj = anotherthing);
+```
+
+Si se necesita leer el objeto volátil tras una asignación, se debe usar una expresión separada con un punto de secuencia intermedio.
+
+Como los campos de bits no tienen direcciones individuales, puede producirse una lectura implícita de un campo de bits volátil al escribirlo o al acceder a campos adyacentes. Al optimizar operaciones sobre campos de bits, se puede acceder solo a una parte de los campos adyacentes si estos cruzan el límite de una unidad de almacenamiento. Por ello, no se recomienda usar campos de bits volátiles para acceder a hardware.
+
+<!-- @node Using Assembly Language with C -->
+
+<!-- @section How to Use Inline Assembly Language in C Code -->
+
+## 6.11. Cómo usar ensamblador en línea en código C
+
+<!-- @cindex @code{asm} keyword -->
+
+<!-- @cindex assembly language in C -->
+
+<!-- @cindex inline assembly language -->
+
+<!-- @cindex mixing assembly language and C -->
+
+La palabra clave `asm` permite insertar instrucciones de ensamblador en código C. GCC proporciona dos formas de sentencias `asm` en línea. Una sentencia [`asm` básico](#asm-básico) no tiene operandos; una sentencia [`asm` extendido](#asm-extendido) tiene uno o más. Se prefiere la forma extendida para mezclar C y ensamblador dentro de una función. También se puede usar en el nivel superior, con ciertas restricciones.
+
+También se puede usar `asm` para sustituir el nombre en ensamblador de un símbolo de C o para ubicar una variable de C en un registro concreto.
+
+<!-- @node Basic Asm -->
+
+<!-- @subsection Basic Asm --- Assembler Instructions Without Operands -->
+
+### Asm básico
+
+<!-- @cindex basic @code{asm} -->
+
+<!-- @cindex assembly language in C, basic -->
+
+Una sentencia `asm` básica tiene la sintaxis siguiente:
+
+```c
+asm asm-qualifiers ( AssemblerInstructions )
+```
+
+En C, la palabra clave `asm` es una extensión GNU. Si se escribe código C que ha de poder compilarse con `-ansi` y con las opciones `-std` que seleccionan dialectos sin extensiones GNU, utilícese `__asm__` en lugar de `asm` (véase [Palabras clave alternativas](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Alternate-Keywords.html)). En C++, `asm` es una palabra clave estándar, pero `__asm__` se puede usar en código compilado con `-fno-asm`.
+
+**Calificadores**
+
+<!-- @table @code -->
+
+<!-- @item volatile -->
+
+**`volatile`**
+
+El calificador opcional `volatile` no tiene efecto. Todos los bloques `asm` básicos son volátiles implícitamente. Las sentencias `asm` básicas que aparecen fuera de funciones no pueden llevar calificadores.
+
+<!-- @item inline -->
+
+**`inline`**
+
+Si se usa `inline`, a efectos de integración en línea se toma como tamaño de la sentencia `asm` el menor posible (véase [Tamaño de una sentencia asm](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Size-of-an-asm.html)).
+
+<!-- @end table -->
+
+**Parámetros**
+
+<!-- @table @var -->
+
+<!-- @item AssemblerInstructions -->
+
+**`AssemblerInstructions`**
+
+Es una cadena literal que especifica el código ensamblador. En C++ con `-std=gnu++11` o posterior, también puede ser una expresión constante entre paréntesis (véase [Expresiones constantes en asm](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Asm-constexprs.html)).
+
+La cadena puede contener cualquier instrucción que reconozca el ensamblador, incluidas las directivas. GCC no analiza las propias instrucciones, no sabe qué significan ni siquiera si son una entrada válida para el ensamblador.
+
+Se pueden reunir varias instrucciones en una sola cadena `asm` y separarlas con los caracteres usados normalmente en el ensamblador del sistema. Una combinación que funciona en la mayoría de los casos es un salto de línea seguido de un tabulador (`\n\t`). Algunos ensambladores admiten el punto y coma como separador de líneas; téngase en cuenta, no obstante, que en algunos dialectos el punto y coma inicia un comentario.
+
+<!-- @end table -->
+
+**Observaciones**
+
+El [`asm` extendido](#asm-extendido) suele producir código más pequeño, seguro y eficiente; en la mayoría de los casos es preferible al `asm` básico. No obstante, las funciones declaradas con el atributo `naked` requieren exclusivamente `asm` básico (véase [Atributos comunes](#atributos-comunes)).
+
+Las sentencias `asm` básicas se pueden usar dentro de una función de C o con ámbito de archivo («nivel superior»). En este último caso permiten emitir directivas del ensamblador, definir macros de ensamblador que se invoquen en otros puntos del archivo o escribir funciones enteras en ensamblador.
+
+Acceder con seguridad a datos de C y llamar a funciones desde `asm` básico es más complejo de lo que parece. Para acceder a datos de C conviene usar `asm` extendido.
+
+No se debe esperar que una secuencia de sentencias `asm` siga siendo perfectamente consecutiva tras compilar. Si determinadas instrucciones deben permanecer juntas en la salida, colóquense en una sola sentencia `asm` con varias instrucciones. Los optimizadores de GCC pueden mover sentencias `asm` respecto de otro código, incluso a través de saltos.
+
+Las sentencias `asm` no pueden saltar al interior de otras sentencias `asm`. GCC desconoce esos saltos y no los puede tener en cuenta al optimizar. Solo `asm` extendido admite saltos desde `asm` a etiquetas de C.
+
+En ciertas circunstancias, al optimizar GCC puede duplicar código ensamblador o eliminar duplicados. Si ese código define símbolos o etiquetas, esto puede provocar errores inesperados de símbolos duplicados durante la compilación.
+
+**Advertencia:** las normas de C no especifican una semántica para `asm`, lo que puede provocar incompatibilidades entre compiladores. Estas incompatibilidades no siempre generan advertencias ni errores del compilador.
+
+GCC no analiza las `AssemblerInstructions` de `asm` básico, por lo que no se le puede comunicar lo que ocurre dentro. No ve los símbolos de `asm` y puede descartarlos por falta de referencias. Tampoco conoce los efectos secundarios del código ensamblador, como las modificaciones de memoria o registros. A diferencia de otros compiladores, GCC supone que no cambian los registros de propósito general. Esta suposición puede cambiar en una versión futura.
+
+<!-- Bloque 0220, extend.texi 11429–11696 -->
+
+Para evitar complicaciones por cambios de semántica y por incompatibilidades entre compiladores, considérese sustituir el `asm` básico por `asm` extendido. Véase [Cómo convertir asm básico en asm extendido](https://gcc.gnu.org/wiki/ConvertBasicAsmToExtended).
+
+La optimización en tiempo de enlace (LTO) suele requerir convertir las sentencias `asm` básicas de nivel superior a `asm` extendido. De lo contrario, es probable que el enlazador informe de símbolos no encontrados. Como alternativa se puede usar `-flto-toplevel-asm-heuristics`.
+
+El compilador copia literalmente las instrucciones de una sentencia `asm` básica al archivo de salida en ensamblador, sin procesar dialectos ni los operadores `%` de `asm` extendido. Esto da lugar a pequeñas diferencias entre las cadenas del `asm` básico y las plantillas del `asm` extendido. Por ejemplo, para hacer referencia a un registro se podría usar `%eax` en `asm` básico y `%%eax` en `asm` extendido.
+
+En objetivos con varios dialectos de ensamblador, como x86, todos los bloques `asm` básicos usan el dialecto elegido con la opción `-masm` en la línea de órdenes (véase [Opciones de x86](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/x86-Options.html)). El `asm` básico no permite facilitar cadenas distintas según el dialecto.
+
+Si una sentencia `asm` básica tiene una cadena de ensamblador no vacía, GCC supone que el bloque no altera ningún registro de propósito general, aunque puede leer o escribir cualquier variable accesible globalmente.
+
+Ejemplo de `asm` básico para i386:
+
+```c
+/* Note that this code will not compile with -masm=intel */
+#define DebugBreak() asm("int $3")
+```
+
+<!-- @node Extended Asm -->
+
+<!-- @subsection Extended Asm - Assembler Instructions with C Expression Operands -->
+
+### Asm extendido
+
+<!-- @cindex extended @code{asm} -->
+
+<!-- @cindex assembly language in C, extended -->
+
+Con `asm` extendido se pueden leer y escribir variables de C desde ensamblador y saltar desde el código ensamblador a etiquetas de C. La sintaxis utiliza dos puntos (`:`) para separar los parámetros de operandos que siguen a la plantilla de ensamblador:
+
+```c
+asm asm-qualifiers ( AssemblerTemplate 
+                 : OutputOperands 
+                 [ : InputOperands
+                 [ : Clobbers ] ])
+
+asm asm-qualifiers ( AssemblerTemplate 
+                      : OutputOperands
+                      : InputOperands
+                      : Clobbers
+                      : GotoLabels)
+```
+
+En la última forma, `asm-qualifiers` contiene `goto`; en la primera, no.
+
+La palabra clave `asm` es una extensión GNU. En código que deba poder compilarse con `-ansi` y las distintas opciones `-std`, utilícese `__asm__` en lugar de `asm` (véase [Palabras clave alternativas](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Alternate-Keywords.html)).
+
+**Calificadores**
+
+<!-- @table @code -->
+
+<!-- @item volatile -->
+
+**`volatile`**
+
+El uso habitual de `asm` extendido consiste en manipular valores de entrada para producir valores de salida. Sin embargo, las sentencias `asm` también pueden tener efectos secundarios. En tal caso, puede ser necesario emplear `volatile` para desactivar determinadas optimizaciones. Véase [Volatile](#volatile).
+
+<!-- @item inline -->
+
+**`inline`**
+
+Si se usa `inline`, a efectos de integración en línea se toma como tamaño de la sentencia `asm` el menor posible (véase [Tamaño de una sentencia asm](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Size-of-an-asm.html)).
+
+<!-- @item goto -->
+
+**`goto`**
+
+Este calificador informa al compilador de que la sentencia `asm` puede saltar a una de las etiquetas de `GotoLabels`. Véase [Etiquetas de salto](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Extended-Asm.html#GotoLabels).
+
+<!-- @end table -->
+
+**Parámetros**
+
+<!-- @table @var -->
+
+<!-- @item AssemblerTemplate -->
+
+**`AssemblerTemplate`**
+
+Cadena literal que sirve de plantilla para el código ensamblador. Combina texto fijo con elementos que hacen referencia a los parámetros de entrada, salida y salto. Véase [Plantilla de ensamblador](#plantilla-de-ensamblador).
+
+<!-- @item OutputOperands -->
+
+**`OutputOperands`**
+
+Lista separada por comas que describe las variables de C modificadas por las instrucciones de `AssemblerTemplate`. Se admite una lista vacía. Véase [Operandos de salida](#operandos-de-salida).
+
+<!-- @item InputOperands -->
+
+**`InputOperands`**
+
+Lista separada por comas que describe las expresiones de C leídas por las instrucciones de `AssemblerTemplate`. Se admite una lista vacía. Véase [Operandos de entrada](#operandos-de-entrada).
+
+<!-- @item Clobbers -->
+
+**`Clobbers`**
+
+Lista separada por comas de registros u otros valores modificados por `AssemblerTemplate`, aparte de los indicados como salidas. Se admite una lista vacía. Véase [Elementos alterados y registros temporales](#elementos-alterados-y-registros-temporales).
+
+<!-- @item GotoLabels -->
+
+**`GotoLabels`**
+
+En la forma `goto` de `asm`, esta parte contiene todas las etiquetas de C a las que puede saltar el código de `AssemblerTemplate`. Véase [Etiquetas de salto](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Extended-Asm.html#GotoLabels).
+
+Las sentencias `asm` no pueden saltar al interior de otras sentencias `asm`, solo a las etiquetas indicadas en `GotoLabels`. Los optimizadores de GCC no conocen otros saltos y no pueden tenerlos en cuenta al optimizar.
+
+<!-- @end table -->
+
+El total de operandos de entrada, salida y salto está limitado a 30.
+
+**Observaciones**
+
+La sentencia `asm` permite incluir instrucciones de ensamblador directamente en código C. Puede servir para mejorar el rendimiento en código sensible a los tiempos de ejecución o para acceder a instrucciones que no están fácilmente disponibles para programas en C.
+
+Al igual que el `asm` básico, el `asm` extendido se puede usar dentro de funciones de C o con ámbito de archivo («nivel superior»). En ese ámbito permite emitir directivas del ensamblador, definir macros de ensamblador invocables en otros puntos del archivo o escribir funciones enteras en ensamblador. Fuera de una función, las sentencias `asm` extendidas no pueden usar calificadores ni especificar elementos alterados. Tampoco pueden usar los modificadores `%`, `+` o `&` en las restricciones, y solo pueden usar restricciones que no permitan ningún registro.
+
+Las funciones declaradas con el atributo `naked` requieren `asm` básico (véase [Atributos comunes](#atributos-comunes)).
+
+Aunque `asm` tiene usos muy variados, conviene entender la sentencia como una serie de instrucciones de bajo nivel que transforma parámetros de entrada en parámetros de salida. Un ejemplo sencillo, aunque no especialmente útil, para i386 sería:
+
+```c
+int src = 1;
+int dst;   
+
+asm ("mov %1, %0\n\t"
+    "add $1, %0"
+    : "=r" (dst) 
+    : "r" (src));
+
+printf("%d\n", dst);
+```
+
+Este código copia `src` en `dst` y suma 1 a `dst`.
+
+<!-- @anchor{Volatile} -->
+
+<!-- @subsubsection Volatile -->
+
+#### Volatile
+
+<!-- @cindex volatile @code{asm} -->
+
+<!-- @cindex @code{asm} volatile -->
+
+Los optimizadores de GCC pueden descartar sentencias `asm` si determinan que no se necesitan sus variables de salida. También pueden sacar el código de un bucle si consideran que siempre devuelve el mismo resultado, es decir, si ninguno de los valores de entrada cambia entre llamadas. El calificador `volatile` desactiva estas optimizaciones. Las sentencias `asm` sin operandos de salida y las sentencias `asm goto` son volátiles implícitamente.
+
+Este código para i386 muestra un caso en el que no se usa ni se necesita `volatile`. Cuando se comprueban aserciones, el código utiliza `asm` para la validación. En caso contrario, ningún código hace referencia a `dwRes`, de modo que los optimizadores pueden descartar la sentencia `asm` y, con ello, prescindir de toda la rutina `DoCheck`. Omitir `volatile` cuando no es necesario permite generar código lo más eficiente posible.
+
+```c
+void DoCheck(uint32_t dwSomeValue)
+{
+   uint32_t dwRes;
+
+   // Assumes dwSomeValue is not zero.
+   asm ("bsfl %1,%0"
+     : "=r" (dwRes)
+     : "r" (dwSomeValue)
+     : "cc");
+
+   assert(dwRes > 3);
+}
+```
+
+En el ejemplo siguiente, los optimizadores pueden reconocer que la entrada (`dwSomeValue`) no cambia en toda la ejecución de la función. Por tanto, pueden sacar el `asm` del bucle para generar código más eficiente. También aquí `volatile` desactiva esa optimización.
+
+```c
+void do_print(uint32_t dwSomeValue)
+{
+   uint32_t dwRes;
+
+   for (uint32_t x=0; x < 5; x++)
+   {
+      // Assumes dwSomeValue is not zero.
+      asm ("bsfl %1,%0"
+        : "=r" (dwRes)
+        : "r" (dwSomeValue)
+        : "cc");
+
+      printf("%u: %u %u\n", x, dwSomeValue, dwRes);
+   }
+}
+```
+
+El siguiente ejemplo presenta un caso que sí requiere `volatile`. Usa la instrucción x86 `rdtsc`, que lee el contador de marcas de tiempo del equipo. Sin `volatile`, los optimizadores podrían suponer que el bloque `asm` devuelve siempre el mismo valor y eliminar la segunda llamada.
+
+```text
+uint64_t msr;
+
+asm volatile ( "rdtsc\n\t"    // Returns the time in EDX:EAX.
+        "shl $32, %%rdx\n\t"  // Shift the upper bits left.
+        "or %%rdx, %0"        // 'Or' in the lower bits.
+        : "=a" (msr)
+        : 
+        : "rdx");
+
+printf("msr: %llx\n", msr);
+
+// Do other work...
+
+// Reprint the timestamp
+asm volatile ( "rdtsc\n\t"    // Returns the time in EDX:EAX.
+        "shl $32, %%rdx\n\t"  // Shift the upper bits left.
+        "or %%rdx, %0"        // 'Or' in the lower bits.
+        : "=a" (msr)
+        : 
+        : "rdx");
+
+printf("msr: %llx\n", msr);
+```
+
+Los optimizadores de GCC no tratan este código como el no volátil de los ejemplos anteriores. No lo sacan de los bucles ni lo omiten por considerar que el resultado de una llamada anterior sigue siendo válido.
+
+Incluso las instrucciones `volatile asm` se pueden mover con respecto a otro código, incluso a través de saltos. En muchos objetivos, por ejemplo, un registro del sistema controla el modo de redondeo de las operaciones de coma flotante. No es fiable ajustarlo con `volatile asm` como en el ejemplo siguiente para PowerPC.
+
+```c
+asm volatile("mtfsf 255, %0" : : "f" (fpenv));
+sum = x + y;
+```
+
+<!-- Bloque 0221, extend.texi 11697–11930 -->
+
+El compilador puede adelantar la suma hasta antes de `volatile asm`. Para obtener el comportamiento esperado, añádase al `asm` una dependencia artificial mediante una variable a la que haga referencia el código posterior, por ejemplo:
+
+```c
+asm volatile ("mtfsf 255,%1" : "=X" (sum) : "f" (fpenv));
+sum = x + y;
+```
+
+En ciertas circunstancias, al optimizar GCC puede duplicar código ensamblador o eliminar duplicados. Si el código `asm` define símbolos o etiquetas, esto puede provocar errores inesperados de símbolos duplicados. Puede resultar útil `%=` (véase [Plantilla de ensamblador](#plantilla-de-ensamblador)).
+
+<!-- @anchor{AssemblerTemplate} -->
+
+<!-- @subsubsection Assembler Template -->
+
+#### Plantilla de ensamblador
+
+<!-- @cindex @code{asm} assembler template -->
+
+Una plantilla de ensamblador es una cadena literal que contiene instrucciones de ensamblador. En C++ con `-std=gnu++11` o posterior, también puede ser una expresión constante entre paréntesis (véase [Expresiones constantes en asm](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Asm-constexprs.html)).
+
+El compilador sustituye los elementos de la plantilla que hacen referencia a entradas, salidas y etiquetas de salto y envía al ensamblador la cadena resultante. La cadena puede contener cualquier instrucción que reconozca el ensamblador, incluidas las directivas. GCC no analiza las propias instrucciones, no sabe qué significan ni siquiera si son una entrada válida para el ensamblador. Sin embargo, sí cuenta las sentencias (véase [Tamaño de una sentencia asm](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Size-of-an-asm.html)).
+
+Se pueden reunir varias instrucciones en una sola cadena `asm` y separarlas con los caracteres usados normalmente en el ensamblador del sistema. Una combinación que funciona en la mayoría de los casos es un salto de línea seguido de un tabulador para avanzar al campo de instrucción (`\n\t`). Algunos ensambladores admiten el punto y coma como separador; téngase en cuenta, no obstante, que en algunos dialectos inicia un comentario.
+
+No se debe esperar que una secuencia de sentencias `asm` siga siendo perfectamente consecutiva tras compilar, ni siquiera si se usa `volatile`. Si determinadas instrucciones deben permanecer juntas en la salida, colóquense en una sola sentencia `asm` con varias instrucciones.
+
+Acceder a datos de un programa en C sin operandos de entrada o de salida, por ejemplo usando símbolos globales directamente desde la plantilla, puede no funcionar como se espera. Del mismo modo, llamar a funciones directamente desde una plantilla requiere conocer en detalle el ensamblador y la ABI del objetivo.
+
+Como GCC no analiza la plantilla, no ve los símbolos a los que hace referencia. Puede descartarlos por falta de referencias, salvo que también se indiquen como operandos de entrada, salida o salto.
+
+**Cadenas de formato especiales**
+
+Además de los elementos que describen los operandos de entrada, salida y salto, los siguientes tienen significado especial en la plantilla:
+
+<!-- @table @samp -->
+
+<!-- @item %% -->
+
+**`%%`**
+
+Emite un solo `%` en el código ensamblador.
+
+<!-- @item %= -->
+
+**`%=`**
+
+Emite un número único para cada instancia de la sentencia `asm` en toda la compilación. Es útil para crear etiquetas locales y hacer referencia a ellas varias veces en una misma plantilla que genera varias instrucciones.
+
+<!-- @item %@{ -->
+
+**`%{`**
+
+<!-- @itemx %| -->
+
+**`%|`**
+
+<!-- @itemx %@} -->
+
+**`%}`**
+
+Emiten, respectivamente, los caracteres `{`, `|` y `}` en el código ensamblador. Sin escape, estos caracteres sirven para indicar alternativas para varios dialectos, como se describe a continuación.
+
+<!-- @end table -->
+
+**Varios dialectos de ensamblador en plantillas `asm`**
+
+GCC admite varios dialectos de ensamblador en objetivos como x86. `-masm` controla el dialecto predeterminado para el ensamblador en línea. La documentación de `-masm` para el objetivo enumera los dialectos admitidos y el que se usa si no se da la opción. Es importante conocerlo: un código ensamblador que compila bien con un dialecto probablemente falle con otro. Véanse las [opciones de x86](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/x86-Options.html).
+
+Si el código debe admitir varios dialectos, por ejemplo en cabeceras públicas que deban funcionar con distintas opciones de compilación, utilícense construcciones de esta forma:
+
+```text
+{ dialect0 | dialect1 | dialect2... }
+```
+
+La construcción emite `dialect0` al compilar con el dialecto 0, `dialect1` con el dialecto 1, etc. Si hay menos alternativas entre las llaves que dialectos admitidos por el compilador, la construcción no emite nada para los que no tienen alternativa.
+
+Por ejemplo, si un compilador x86 admite dos dialectos (`att` e `intel`), una plantilla como la siguiente:
+
+```text
+"bt{l %[Offset],%[Base] | %[Base],%[Offset]}; jc %l2"
+```
+
+<!-- @noindent -->
+
+equivale a una de estas dos:
+
+```text
+"btl %[Offset],%[Base] ; jc %l2"   /* att dialect */
+"bt %[Base],%[Offset]; jc %l2"     /* intel dialect */
+```
+
+Con el mismo compilador, este código:
+
+```text
+"xchg{l}\t{%%}ebx, %1"
+```
+
+<!-- @noindent -->
+
+corresponde a una de estas dos formas:
+
+```text
+"xchgl\t%%ebx, %1"                 /* att dialect */
+"xchg\tebx, %1"                    /* intel dialect */
+```
+
+No se pueden anidar alternativas de dialecto.
+
+<!-- @anchor{OutputOperands} -->
+
+<!-- @subsubsection Output Operands -->
+
+#### Operandos de salida
+
+<!-- @cindex @code{asm} output operands -->
+
+Una sentencia `asm` tiene cero o más operandos de salida que indican los nombres de las variables de C modificadas por el código ensamblador.
+
+En este ejemplo para i386, `old` (designado como `%0` en la plantilla) y `*Base` (`%1`) son salidas, y `Offset` (`%2`) es una entrada:
+
+```text
+bool old;
+
+__asm__ ("btsl %2,%1\n\t" // Turn on zero-based bit #Offset in Base.
+         "sbb %0,%0"      // Use the CF to calculate old.
+   : "=r" (old), "+rm" (*Base)
+   : "Ir" (Offset)
+   : "cc");
+
+return old;
+```
+
+Los operandos se separan por comas. Cada uno tiene este formato:
+
+```text
+[ [asmSymbolicName] ] constraint (cvariablename)
+```
+
+<!-- @table @var -->
+
+<!-- @item asmSymbolicName -->
+
+**`asmSymbolicName`**
+
+Especifica un nombre simbólico opcional para el operando. Los corchetes literales `[]` en torno a `asmSymbolicName` son obligatorios tanto en la especificación del operando como al referirse a él dentro de la plantilla, por ejemplo `%[Value]`. El ámbito del nombre es la sentencia `asm` que lo define. Se acepta cualquier identificador válido de C, incluso un nombre ya definido en el código circundante. Dos operandos de una misma sentencia `asm` no pueden usar el mismo nombre simbólico.
+
+Si no se usa `asmSymbolicName`, en la plantilla se indica la posición del operando en la lista, numerada desde cero. Por ejemplo, si hay tres operandos de salida, `%0` identifica el primero, `%1` el segundo y `%2` el tercero.
+
+<!-- @item constraint -->
+
+**`constraint`**
+
+Cadena constante que especifica restricciones para la ubicación del operando; véase [Restricciones](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Constraints.html). En C++ con `-std=gnu++11` o posterior, también puede ser una expresión constante entre paréntesis (véase [Expresiones constantes en asm](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Asm-constexprs.html)).
+
+Las restricciones de salida deben empezar por `=` (una variable sobrescribe un valor existente) o por `+` (lectura y escritura). Con `=` no debe suponerse que la ubicación contiene el valor anterior al entrar en `asm`, salvo si el operando está vinculado a una entrada; véase [Operandos de entrada](#operandos-de-entrada).
+
+Tras el prefijo debe haber una o más [restricciones](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Constraints.html) que indiquen dónde reside el valor. Entre las habituales están `r` para un registro y `m` para memoria. Si se indica más de una ubicación posible, por ejemplo `"=rm"`, el compilador elige la más eficiente en ese contexto. Ofrecer tantas alternativas como permita la sentencia `asm` deja margen para que los optimizadores generen el mejor código posible. Si se necesita un registro concreto pero las restricciones de la máquina no permiten elegirlo, una [variable local de registro](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Local-Register-Variables.html) puede ser una solución.
+
+<!-- @item cvariablename -->
+
+**`cvariablename`**
+
+Especifica una expresión de C que sea un valor de la izquierda (lvalue) y reciba el resultado, normalmente un nombre de variable. Los paréntesis que la rodean son obligatorios.
+
+<!-- @end table -->
+
+Al elegir los registros para representar los operandos de salida, el compilador no usa los declarados como alterados; véase [Elementos alterados y registros temporales](#elementos-alterados-y-registros-temporales).
+
+Las expresiones de los operandos de salida deben ser valores de la izquierda (lvalues). El compilador no puede comprobar si el tipo de dato de cada operando es adecuado para la instrucción. Si una expresión de salida no tiene dirección propia, como en un campo de bits, la restricción debe admitir un registro. En ese caso, GCC usa el registro como salida de `asm` y luego guarda su contenido en el operando de salida.
+
+Un operando que use el modificador de restricción `+` cuenta como dos, entrada y salida, para el máximo de 30 operandos por sentencia `asm`.
+
+Utilícese el [modificador de restricción](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Modifiers.html) `&` en todos los operandos de salida que no deban solaparse con una entrada. De lo contrario, GCC podría asignar la salida al mismo registro que una entrada no vinculada, suponiendo que el ensamblador consume las entradas antes de producir las salidas. Esa suposición puede ser falsa si el código contiene varias instrucciones.
+
+<!-- Bloque 0222, extend.texi 11931–12222 -->
+
+El mismo problema puede darse si una salida (`a`) admite una restricción de registro y otra (`b`) admite una de memoria. El código que genera GCC para acceder a la dirección de memoria de `b` puede usar registros que `a` también podría utilizar, y GCC considera esos registros entradas del `asm`. Como antes, supone que dichos registros se consumen antes de escribir ninguna salida. El comportamiento puede ser incorrecto si `asm` escribe en `a` antes de usar `b`. Combinar el modificador `&` con la restricción de registro de `a` garantiza que modificar `a` no cambie la dirección referida por `b`. De lo contrario, la ubicación de `b` queda indefinida si se modifica `a` antes de usar `b`.
+
+`asm` admite modificadores de operandos, por ejemplo `%k2` en lugar de `%2`. Los [modificadores genéricos](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Extended-Asm.html#GenericOperandmodifiers) están disponibles en todos los objetivos. Otros dependen del hardware; véase, por ejemplo, la [lista de modificadores de x86](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Extended-Asm.html#x86Operandmodifiers).
+
+Si el código C posterior a `asm` no usa ninguno de los operandos de salida, utilícese `volatile` para evitar que los optimizadores descarten esa sentencia por innecesaria; véase [Volatile](#volatile).
+
+Este código no usa el `asmSymbolicName` opcional. Por ello, identifica el primer operando de salida como `%0` (si hubiera un segundo, sería `%1`, y así sucesivamente). El número del primer operando de entrada es el que sigue al de la última salida. En este ejemplo para i386, `Mask` se designa como `%1`:
+
+```text
+uint32_t Mask = 1234;
+uint32_t Index;
+
+  asm ("bsfl %1, %0"
+     : "=r" (Index)
+     : "r" (Mask)
+     : "cc");
+```
+
+El código sobrescribe la variable `Index` (`=`) y coloca el valor en un registro (`r`). Utilizar la restricción genérica `r` en lugar de la que designa un registro concreto permite al compilador elegir el registro y puede dar lugar a código más eficiente. Puede que esto no sea posible si una instrucción exige un registro específico.
+
+El siguiente ejemplo para i386 usa la sintaxis `asmSymbolicName`. Produce el mismo resultado, pero puede ser más legible o más fácil de mantener, ya que añadir o quitar operandos no obliga a renumerarlos. Los nombres `aIndex` y `aMask` solo se usan para destacar dónde se emplea cada nombre; también se pueden reutilizar `Index` y `Mask`.
+
+```text
+uint32_t Mask = 1234;
+uint32_t Index;
+
+  asm ("bsfl %[aMask], %[aIndex]"
+     : [aIndex] "=r" (Index)
+     : [aMask] "r" (Mask)
+     : "cc");
+```
+
+Más ejemplos de operandos de salida:
+
+```text
+uint32_t c = 1;
+uint32_t d;
+uint32_t *e = &c;
+
+asm ("mov %[e], %[d]"
+   : [d] "=rm" (d)
+   : [e] "rm" (*e));
+```
+
+Aquí `d` puede residir en un registro o en memoria. Como el compilador podría tener ya en un registro el valor actual de la ubicación `uint32_t` a la que apunta `e`, indicar ambas restricciones le permite elegir la mejor ubicación para `d`.
+
+<!-- @anchor{FlagOutputOperands} -->
+
+<!-- @subsubsection Flag Output Operands -->
+
+#### Operandos de salida de indicadores
+
+<!-- @cindex @code{asm} flag output operands -->
+
+Algunos objetivos tienen un registro especial que contiene los indicadores del resultado de una operación o de una comparación. Normalmente el `asm` no modifica su contenido, o bien se considera que la sentencia `asm` lo altera.
+
+En ciertos objetivos existe una forma especial de operando de salida que permite devolver condiciones del registro de indicadores como salidas del `asm`. Las condiciones admitidas dependen del objetivo, pero, por regla general, la variable de salida debe ser un escalar entero y el valor es booleano. En los objetivos que lo admiten se define el símbolo de preprocesador `__GCC_ASM_FLAG_OUTPUTS__`.
+
+Por la naturaleza especial de los operandos de salida de indicadores, sus restricciones no pueden incluir alternativas.
+
+Normalmente, el objetivo solo tiene un registro de indicadores, por lo que este es un operando implícito de muchas instrucciones. En ese caso no se debe hacer referencia al operando desde la plantilla mediante `%0`, etc., ya que no hay texto correspondiente en ensamblador.
+
+<!-- @table @asis -->
+
+<!-- @item ARM -->
+
+**`ARM`**
+
+<!-- @itemx AArch64 -->
+
+**`AArch64`**
+
+En la familia ARM, las restricciones de salida de indicadores tienen la forma `=@cccond`, donde `cond` es una condición estándar definida para `ConditionHolds` en el manual de referencia de la arquitectura ARM (ARM ARM).
+
+<!-- @table @code -->
+
+<!-- @item eq -->
+
+**`eq`**
+
+Indicador Z activado, o igual.
+
+<!-- @item ne -->
+
+**`ne`**
+
+Indicador Z desactivado, o distinto.
+
+<!-- @item cs -->
+
+**`cs`**
+
+<!-- @itemx hs -->
+
+**`hs`**
+
+Indicador C activado, o mayor o igual sin signo.
+
+<!-- @item cc -->
+
+**`cc`**
+
+<!-- @itemx lo -->
+
+**`lo`**
+
+Indicador C desactivado, o menor sin signo.
+
+<!-- @item mi -->
+
+**`mi`**
+
+Indicador N activado, o «menos».
+
+<!-- @item pl -->
+
+**`pl`**
+
+Indicador N desactivado, o «más».
+
+<!-- @item vs -->
+
+**`vs`**
+
+Indicador V activado, o desbordamiento con signo.
+
+<!-- @item vc -->
+
+**`vc`**
+
+Indicador V desactivado.
+
+<!-- @item hi -->
+
+**`hi`**
+
+Mayor sin signo.
+
+<!-- @item ls -->
+
+**`ls`**
+
+Menor o igual sin signo.
+
+<!-- @item ge -->
+
+**`ge`**
+
+Mayor o igual con signo.
+
+<!-- @item lt -->
+
+**`lt`**
+
+Menor con signo.
+
+<!-- @item gt -->
+
+**`gt`**
+
+Mayor con signo.
+
+<!-- @item le -->
+
+**`le`**
+
+Menor o igual con signo.
+
+<!-- @end table -->
+
+No se admiten restricciones de salida de indicadores en modo thumb1.
+
+<!-- @item x86 family -->
+
+**Familia x86**
+
+En la familia x86, las restricciones de salida de indicadores tienen la forma `=@cccond`, donde `cond` es una condición estándar definida en el manual de la ISA para `jcc` o `setcc`.
+
+<!-- @table @code -->
+
+<!-- @item a -->
+
+**`a`**
+
+«Por encima», o mayor sin signo.
+
+<!-- @item ae -->
+
+**`ae`**
+
+«Por encima o igual», o mayor o igual sin signo.
+
+<!-- @item b -->
+
+**`b`**
+
+«Por debajo», o menor sin signo.
+
+<!-- @item be -->
+
+**`be`**
+
+«Por debajo o igual», o menor o igual sin signo.
+
+<!-- @item c -->
+
+**`c`**
+
+Indicador de acarreo activado.
+
+<!-- @item e -->
+
+**`e`**
+
+<!-- @itemx z -->
+
+**`z`**
+
+«Igual», o indicador de cero activado.
+
+<!-- @item g -->
+
+**`g`**
+
+Mayor con signo.
+
+<!-- @item ge -->
+
+**`ge`**
+
+Mayor o igual con signo.
+
+<!-- @item l -->
+
+**`l`**
+
+Menor con signo.
+
+<!-- @item le -->
+
+**`le`**
+
+Menor o igual con signo.
+
+<!-- @item o -->
+
+**`o`**
+
+Indicador de desbordamiento activado.
+
+<!-- @item p -->
+
+**`p`**
+
+Indicador de paridad activado.
+
+<!-- @item s -->
+
+**`s`**
+
+Indicador de signo activado.
+
+<!-- @item na -->
+
+**`na`**
+
+<!-- @itemx nae -->
+
+**`nae`**
+
+<!-- @itemx nb -->
+
+**`nb`**
+
+<!-- @itemx nbe -->
+
+**`nbe`**
+
+<!-- @itemx nc -->
+
+**`nc`**
+
+<!-- @itemx ne -->
+
+**`ne`**
+
+<!-- @itemx ng -->
+
+**`ng`**
+
+<!-- @itemx nge -->
+
+**`nge`**
+
+<!-- @itemx nl -->
+
+**`nl`**
+
+<!-- @itemx nle -->
+
+**`nle`**
+
+<!-- @itemx no -->
+
+**`no`**
+
+<!-- @itemx np -->
+
+**`np`**
+
+<!-- @itemx ns -->
+
+**`ns`**
+
+<!-- @itemx nz -->
+
+**`nz`**
+
+«No `flag`», o las versiones invertidas de las condiciones anteriores.
+
+<!-- @end table -->
+
+<!-- @item s390 -->
+
+**`s390`**
+
+Para s390, la restricción de salida de indicadores es `=@cc`. Solo se permite una restricción de ese tipo. El resultado debe almacenarse en una variable de tipo `int`.
+
+<!-- @end table -->
+
+<!-- @anchor{InputOperands} -->
+
+<!-- @subsubsection Input Operands -->
+
+#### Operandos de entrada
+
+<!-- @cindex @code{asm} input operands -->
+
+<!-- @cindex @code{asm} expressions -->
+
+Los operandos de entrada ponen los valores de variables y expresiones de C a disposición del código ensamblador.
+
+Los operandos se separan por comas. Cada uno tiene este formato:
+
+```text
+[ [asmSymbolicName] ] constraint (cexpression)
+```
+
+<!-- @table @var -->
+
+<!-- @item asmSymbolicName -->
+
+**`asmSymbolicName`**
+
+Especifica un nombre simbólico opcional para el operando. Los corchetes literales `[]` en torno a `asmSymbolicName` son obligatorios tanto en la especificación del operando como al referirse a él dentro de la plantilla, por ejemplo `%[Value]`. El ámbito del nombre es la sentencia `asm` que lo define. Se acepta cualquier identificador válido de C, incluso un nombre ya definido en el código circundante. Dos operandos de la misma sentencia `asm` no pueden usar el mismo nombre simbólico.
+
+Si no se usa `asmSymbolicName`, en la plantilla se indica la posición del operando en la lista, numerada desde cero. Por ejemplo, si hay dos salidas y tres entradas, `%2` identifica la primera entrada, `%3` la segunda y `%4` la tercera.
+
+<!-- @item constraint -->
+
+**`constraint`**
+
+Cadena constante que especifica restricciones para la ubicación del operando; véase [Restricciones](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Constraints.html). En C++ con `-std=gnu++11` o posterior, también puede ser una expresión constante entre paréntesis (véase [Expresiones constantes en asm](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Asm-constexprs.html)).
+
+Las cadenas de restricciones de entrada no pueden comenzar con `=` ni `+`. Si se indica más de una ubicación posible, por ejemplo `"irm"`, el compilador elige la más eficiente en ese contexto. Cuando se necesita un registro concreto pero las restricciones de la máquina no permiten elegirlo, una [variable local de registro](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Local-Register-Variables.html) puede ser una solución.
+
+Las restricciones de entrada también pueden ser dígitos, por ejemplo `"0"`. Eso indica que la entrada debe ocupar la misma ubicación que la salida con ese índice, numerado desde cero. Si se utiliza `asmSymbolicName` para los operandos de salida, en lugar de dígitos se pueden usar estos nombres entre corchetes (`[]`).
+
+<!-- @item cexpression -->
+
+**`cexpression`**
+
+Es la variable o expresión de C pasada como entrada a la sentencia `asm`. Los paréntesis que la rodean son obligatorios.
+
+<!-- @end table -->
+
+Al elegir los registros para representar los operandos de entrada, el compilador no usa los declarados como alterados; véase [Elementos alterados y registros temporales](#elementos-alterados-y-registros-temporales).
+
+Si hay operandos de entrada pero no de salida, se ponen dos signos de dos puntos consecutivos donde irían las salidas:
+
+```c
+__asm__ ("some instructions"
+   : /* No outputs. */
+   : "r" (Offset / 8));
+```
+
+**Advertencia:** no se debe modificar el contenido de operandos que sean solo de entrada, salvo los vinculados a una salida. El compilador supone que al salir de la sentencia `asm` contienen los mismos valores que antes de ejecutarla. No se pueden usar elementos alterados para comunicar al compilador que los valores de estas entradas cambian. Una solución habitual es vincular la entrada que cambia a una variable de salida que no se usa. No obstante, si el código posterior a `asm` no usa ninguno de los operandos de salida, los optimizadores de GCC pueden descartar la sentencia por innecesaria; véase [Volatile](#volatile).
+
+<!-- Bloque 0223, extend.texi 12223–12437 -->
+
+`asm` admite modificadores de operandos, por ejemplo `%k2` en lugar de `%2`. Los [modificadores genéricos](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Extended-Asm.html#GenericOperandmodifiers) están disponibles en todos los objetivos. Otros dependen del hardware; véase, por ejemplo, la [lista de modificadores de x86](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Extended-Asm.html#x86Operandmodifiers).
+
+En este ejemplo con la instrucción ficticia `combine`, la restricción `"0"` del operando de entrada 1 indica que debe ocupar la misma ubicación que el operando de salida 0. Solo se pueden usar números en las restricciones de entrada, y cada número ha de señalar un operando de salida. Solo un número o el nombre simbólico de ensamblador en la restricción garantiza que ambos operandos ocupen la misma ubicación. El mero hecho de que `foo` sea el valor de ambos no garantiza que estén en el mismo sitio en el ensamblador generado.
+
+```c
+asm ("combine %2, %0" 
+   : "=r" (foo) 
+   : "0" (foo), "g" (bar));
+```
+
+Ejemplo con nombres simbólicos:
+
+```c
+asm ("cmoveq %1, %2, %[result]" 
+   : [result] "=r"(result) 
+   : "r" (test), "r" (new), "[result]" (old));
+```
+
+<!-- @anchor{Clobbers and Scratch Registers} -->
+
+<!-- @subsubsection Clobbers and Scratch Registers -->
+
+#### Elementos alterados y registros temporales
+
+<!-- @cindex @code{asm} clobbers -->
+
+<!-- @cindex @code{asm} scratch registers -->
+
+El compilador conoce los cambios en los operandos de salida, pero el código `asm` en línea puede modificar más elementos. Por ejemplo, los cálculos pueden requerir registros adicionales, o el procesador puede sobrescribir un registro como efecto secundario de una instrucción. Para comunicar esos cambios al compilador, enumérense en la lista de elementos alterados (clobbers). Sus elementos son nombres de registros o las entradas especiales que se describen a continuación. Cada elemento es una cadena constante entre comillas dobles y se separa de los demás por comas. En C++ con `-std=gnu++11` o posterior, también se puede usar una expresión constante entre paréntesis (véase [Expresiones constantes en asm](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Asm-constexprs.html)).
+
+La lista de elementos alterados no puede solaparse con ningún operando de entrada o de salida. Por ejemplo, un operando no puede indicar una clase de registros que tenga un solo miembro si ese registro figura en la lista. Las [variables ligadas a registros explícitos](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Explicit-Register-Variables.html) y usadas como entradas o salidas de `asm` tampoco pueden solaparse, ni en parte, con la lista de elementos alterados. En particular, no se puede indicar que se modifica un operando de entrada sin indicarlo también como salida.
+
+Al elegir los registros que representan los operandos de entrada y salida, el compilador no usa los que se declaran como alterados. Esos registros quedan disponibles para cualquier uso en el código ensamblador.
+
+La lista tampoco debe incluir el registro del puntero de pila. El compilador requiere que el puntero de pila tenga el mismo valor antes y después de la sentencia `asm`. Versiones anteriores de GCC no aplicaban esta regla y permitían incluirlo, con una semántica poco clara. Ese uso está obsoleto y en futuras versiones de GCC puede convertirse en error.
+
+Ejemplo realista para VAX que muestra el uso de registros declarados como alterados:
+
+```c
+asm volatile ("movc3 %0, %1, %2"
+                   : /* No outputs. */
+                   : "g" (from), "g" (to), "g" (count)
+                   : "r0", "r1", "r2", "r3", "r4", "r5", "memory");
+```
+
+También hay tres entradas especiales para la lista de elementos alterados:
+
+<!-- @table @code -->
+
+<!-- @item "cc" -->
+
+**`"cc"`**
+
+`"cc"` indica que el código ensamblador modifica el registro de indicadores. En algunas máquinas, GCC representa los códigos de condición mediante un registro de hardware concreto y `"cc"` le da nombre. En otras máquinas, los códigos de condición se gestionan de otro modo y especificar `"cc"` no tiene efecto. Se admite en cualquier objetivo.
+
+<!-- @item "memory" -->
+
+**`"memory"`**
+
+`"memory"` indica al compilador que el código ensamblador lee o escribe memoria aparte de la que figura en los operandos de entrada y salida, por ejemplo memoria apuntada por un parámetro de entrada. Para garantizar que la memoria contenga los valores correctos, GCC puede tener que volcar a memoria valores de registros concretos antes de ejecutar `asm`. Tampoco supone que los valores leídos de memoria antes del `asm` sigan siendo los mismos después de este: vuelve a cargarlos cuando hace falta. Por tanto, `"memory"` actúa como barrera de memoria de lectura y escritura para el compilador.
+
+Esta entrada no impide que el **procesador** realice lecturas especulativas más allá de la sentencia `asm`. Para impedirlas se necesitan instrucciones de barrera específicas del procesador.
+
+<!-- @item "redzone" -->
+
+**`"redzone"`**
+
+`"redzone"` indica al compilador que el ensamblador puede escribir en la zona roja de la pila, el área situada debajo del puntero de pila. En algunas arquitecturas y convenciones de llamada se garantiza que los manejadores de señales, las interrupciones y las excepciones no la modifican, de modo que el compilador puede guardar allí valores temporales en funciones hoja. En objetivos sin zona roja se ignora. Debe usarse, por ejemplo, si el código contiene llamadas o apila algún valor sin proteger antes la zona roja restando su tamaño del puntero de pila y restaurándolo después.
+
+<!-- @end table -->
+
+Volcar registros en memoria afecta al rendimiento y puede ser un problema en código sensible a los tiempos de ejecución. Como ilustran los ejemplos siguientes, se puede dar a GCC información más precisa para evitarlo. Como mínimo, las reglas de alias permiten a GCC saber qué valores no necesita volcar a memoria.
+
+La siguiente instrucción ficticia de suma de cuadrados recibe dos punteros a valores de coma flotante en memoria y devuelve un resultado en un registro de coma flotante. `x` e `y` aparecen dos veces cada uno entre los parámetros de `asm`: una para especificar la memoria a la que se accede y otra para especificar el registro base que usa `asm`. En general no se desperdicia ningún registro, pues GCC puede usar el mismo para ambos fines. No debe suponerse que `%1` y `%3` para `x` designan lo mismo dentro de este `asm`. De hecho, `%3` bien podría no ser un registro, sino una referencia simbólica en memoria al objeto apuntado por `x`.
+
+```c
+asm ("sumsq %0, %1, %2"
+     : "+f" (result)
+     : "r" (x), "r" (y), "m" (*x), "m" (*y));
+```
+
+Esta instrucción ficticia representa `*z++ = *x++ * *y++`. Los registros de los punteros `x`, `y` y `z` deben declararse como entradas y salidas porque el `asm` los modifica.
+
+```c
+asm ("vecmul %0, %1, %2"
+     : "+r" (z), "+r" (x), "+r" (y), "=m" (*z)
+     : "m" (*x), "m" (*y));
+```
+
+Ejemplo x86 con un operando en memoria que contiene una cadena de longitud desconocida:
+
+```c
+asm("repne scasb"
+    : "=c" (count), "+D" (p)
+    : "m" (*(const char (*)[]) p), "0" (-1), "a" (0));
+```
+
+Si se sabe que el código solo leerá un array de diez bytes, se puede usar una entrada de memoria como `"m" (*(const char (*)[10]) p)`.
+
+Ejemplo en ensamblador para PowerPC que multiplica un vector por un escalar, con registros vectoriales y códigos de condición declarados como alterados, así como registros de desplazamiento inicializados que `asm` no modifica.
+
+```c
+void
+dscal (size_t n, double *x, double alpha)
+{
+  asm ("/* lots of asm here */"
+       : "+m" (*(double (*)[n]) x), "+&r" (n), "+b" (x)
+       : "d" (alpha), "b" (32), "b" (48), "b" (64),
+         "b" (80), "b" (96), "b" (112)
+       : "cr0",
+         "vs32","vs33","vs34","vs35","vs36","vs37","vs38","vs39",
+         "vs40","vs41","vs42","vs43","vs44","vs45","vs46","vs47");
+}
+```
+
+En lugar de reservar registros concretos como alterados para obtener registros temporales para `asm`, se puede definir una variable y convertirla en una salida de escritura temprana (early-clobber), como `a2` y `a3` en el ejemplo siguiente. Esto da más libertad al asignador de registros del compilador. También se puede definir una variable de salida vinculada a una entrada, como `a0` y `a1`, vinculadas respectivamente a `ap` y `lda`. Con salidas vinculadas, el `asm` no puede usar el valor de entrada después de modificar el registro de salida, porque ambos son el mismo registro. Además, si falta el modificador de escritura temprana, GCC podría asignar ese mismo registro a otra entrada si logra demostrar que ambas tienen el mismo valor al entrar en `asm`. Por eso `a1` tiene el modificador: podría saberse que su entrada vinculada `lda` vale 16 y, sin el modificador, compartir registro con `%11`. En cambio, `ap` no puede coincidir con ninguna otra entrada; por tanto, con `a0` el modificador no se necesita ni conviene: haría que GCC asignara un registro separado a la entrada `"m" (*(const double (*)[]) ap)`. Vincular una entrada con una salida permite disponer de un registro temporal inicializado que `asm` modifica. Si no está vinculada, GCC supone que la entrada no cambia; por ejemplo, `"b" (16)`, más abajo, fija `%11` a 16, y GCC podría volver a usar ese registro si necesita el valor 16 en el código posterior. Incluso se puede usar una salida `asm` normal como temporal si todas las entradas que podrían compartir su registro se consumen antes de utilizarlo como temporal. Los registros VSX que la sentencia `asm` declaró como alterados podrían haberse tratado de ese modo, si no fuera por el límite de GCC al número de parámetros de `asm`.
+
+**Punto de continuación:** bloque `0224`, desde la línea 12438 de `extend.texi`, ejemplo `dgemv_kernel_4x4` en «Elementos alterados y registros temporales».
 
 ---
 

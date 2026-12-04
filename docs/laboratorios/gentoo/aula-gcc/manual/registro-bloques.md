@@ -221,8 +221,16 @@
 | 0213 | extend.texi, 9623–9892, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#atributos-de-x86) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 | 0214 | extend.texi, 9893–10074, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#sintaxis-de-atributos-gnu) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 | 0215 | extend.texi, 10075–10360, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#65-directivas-pragma-admitidas-por-gcc) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0216 | extend.texi, 10361–10655, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#directivas-pragma-de-disposición-de-estructuras) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0217 | extend.texi, 10656–10904, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#directivas-pragma-de-opciones-por-función) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0218 | extend.texi, 10905–11195, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#cambios-a-isoiec-148821998-para-el-almacenamiento-local-de-hilo) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0219 | extend.texi, 11196–11428, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#610-cuándo-se-accede-a-un-objeto-volátil) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0220 | extend.texi, 11429–11696, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#asm-extendido) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0221 | extend.texi, 11697–11930, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#plantilla-de-ensamblador) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0222 | extend.texi, 11931–12222, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#operandos-de-salida-de-indicadores) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0223 | extend.texi, 12223–12437, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#elementos-alterados-y-registros-temporales) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 
-**Próximo:** [0216-06-extend.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/06/0216-06-extend.texi), líneas 10361–10655 (directivas pragma de disposición de estructuras, 6.5).
+**Próximo:** [0224-06-extend.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/06/0224-06-extend.texi), líneas 12438–12761 (ejemplo `dgemv_kernel_4x4` en 6.11).
 
 La sección 3.20 queda completa según la cola. Los cinco adjuntos 0160–0164 coinciden con la rama de exportación y con el tramo correspondiente del original. Siguen pendientes la revisión humana, el cotejo íntegro con el HTML oficial y la reconstrucción de los índices generales.
 
@@ -245,3 +253,5 @@ El corte 0192–0199 termina los atributos comunes e inicia los específicos de 
 El corte 0200–0207 completa AArch64 y avanza hasta los manejadores de interrupción de NDS32. Los ocho adjuntos coinciden con la exportación y con el Texinfo de GCC 16.1.0. Se conservan las entradas de índice, las opciones y los 34 ejemplos. En la descripción de `no-strict-align` de LoongArch se mantiene la referencia del original a accesos alineados, como incidencia para revisión. Sigue pendiente el cotejo íntegro con el HTML oficial y la revisión humana.
 
 El corte 0208–0215 completa 6.4 e inicia 6.5 hasta las directivas pragma para renombrar símbolos. Los ocho adjuntos coinciden con la exportación y con el Texinfo de GCC 16.1.0. Se conservan las entradas de índice, las opciones, los 20 ejemplos y las notas de sintaxis de la fuente. Siguen pendientes el cotejo íntegro con el HTML oficial y la revisión humana.
+
+El corte 0216–0223 completa los apartados 6.5–6.10 e inicia 6.11 hasta «Elementos alterados y registros temporales». Los ocho adjuntos coinciden con la exportación y con el Texinfo de GCC 16.1.0. Se conservan las entradas de índice, las opciones y 47 bloques de ejemplos o sintaxis. El ejemplo `dgemv_kernel_4x4` comienza en el bloque siguiente. Se consultó el HTML oficial de `asm` extendido; quedan pendientes el cotejo HTML íntegro y la revisión humana.
