@@ -297,4 +297,4 @@ Se recomienda que el proceso de construcción establezca como valor una marca te
 
 ---
 
-[Anterior: 3.20 — Opciones específicas del objetivo](03-20-objetivos.md) · [Índice](README.md)
+[Anterior: 3.20 — Opciones específicas del objetivo](03-20-objetivos.md) · [Índice](README.md) · [Siguiente: 3.22 — Cabeceras precompiladas](03-22-cabeceras-precompiladas.md)
