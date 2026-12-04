@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0176–0199. El corte precede a `branch-protection` en los atributos de AArch64 (apartado 6.4). Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/C-Extensions.html).
-**Original:** [extend.texi, líneas 1–5875](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L1-L5875), blob `47e0865c676c76377e411543cf44cea5270b6176`.
+**Estado:** traducción parcial, bloques 0176–0207. El corte precede al atributo `reset` de NDS32 (apartado 6.4). Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/C-Extensions.html).
+**Original:** [extend.texi, líneas 1–8059](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L1-L8059), blob `47e0865c676c76377e411543cf44cea5270b6176`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0176, extend.texi 1–212 -->
@@ -4118,25 +4118,25 @@ De esta lista, `used-arg`, `used-gpr-arg`, `all-arg`, `all-gpr-arg`, `leafy-arg`
 @end menu -->
 
 - [AArch64](#atributos-de-aarch64)
-- AMD GCN
-- ARC
-- ARM
-- AVR
-- Blackfin
-- BPF
-- C-SKY
-- Epiphany
-- H8/300
-- IA-64
-- LoongArch
-- M32C
-- M32R/D
-- m68k
-- MicroBlaze
-- Microsoft Windows
-- MIPS
-- MSP430
-- NDS32
+- [AMD GCN](#atributos-de-amd-gcn)
+- [ARC](#atributos-de-arc)
+- [ARM](#atributos-de-arm)
+- [AVR](#atributos-de-avr)
+- [Blackfin](#atributos-de-blackfin)
+- [BPF](#atributos-de-bpf)
+- [C-SKY](#atributos-de-c-sky)
+- [Epiphany](#atributos-de-epiphany)
+- [H8/300](#atributos-de-h8300)
+- [IA-64](#atributos-de-ia-64)
+- [LoongArch](#atributos-de-loongarch)
+- [M32C](#atributos-de-m32c)
+- [M32R/D](#atributos-de-m32rd)
+- [m68k](#atributos-de-m68k)
+- [MicroBlaze](#atributos-de-microblaze)
+- [Microsoft Windows](#atributos-de-microsoft-windows)
+- [MIPS](#atributos-de-mips)
+- [MSP430](#atributos-de-msp430)
+- [NDS32](#atributos-de-nds32)
 - Nvidia PTX
 - PowerPC
 - RISC-V
@@ -4297,7 +4297,2078 @@ Selecciona en qué funciones se aplica la firma de la dirección de retorno. El 
 
 [^reg-call-used]: Una llamada a una función puede cambiar el contenido de estos registros. El llamante no puede suponer que, tras el retorno, conserven el valor anterior. También se denominan call-clobbered, caller-saved o volátiles.
 
-**Punto de continuación:** bloque `0200`, desde la línea 5876 de `extend.texi`, inicio de `branch-protection` para AArch64.
+<!-- Bloque 0200, extend.texi 5876–6135 -->
+
+<!-- @item branch-protection -->
+
+##### `branch-protection`
+
+Selecciona en qué funciones se aplicará la protección de saltos. El comportamiento y los argumentos válidos son los mismos que con `-mbranch-protection=`. El valor predeterminado es `none`.
+
+<!-- @atindex @code{target("outline-atomics")}, AArch64 -->
+
+<!-- @item outline-atomics
+@itemx no-outline-atomics -->
+
+##### `outline-atomics`
+
+##### `no-outline-atomics`
+
+Activa o desactiva las llamadas a rutinas auxiliares fuera de línea para implementar operaciones atómicas. Equivale a las opciones `-moutline-atomics` y `-mno-outline-atomics`.
+
+<!-- @atindex @code{target("max-vectorization")}, AArch64 -->
+
+<!-- @item max-vectorization
+@itemx no-max-vectorization -->
+
+##### `max-vectorization`
+
+##### `no-max-vectorization`
+
+`max-vectorization` indica al vectorizador de GCC que, al optimizar la función, considere todos los bucles vectoriales más rentables que sus bucles escalares originales. `no-max-vectorization` desactiva este comportamiento. Equivale a `-mmax-vectorization` y `-mno-max-vectorization`.
+
+<!-- @atindex @code{target("indirect_return")}, AArch64 -->
+
+<!-- @item indirect_return -->
+
+##### `indirect_return`
+
+`indirect_return` puede aplicarse a un tipo de función para indicar que la función puede retornar mediante un salto indirecto en lugar de una instrucción normal de retorno. Puede ocurrir, por ejemplo, en funciones de conmutación manual de contexto entre hilos de espacio de usuario, como `swapcontext` de POSIX. El atributo añade una instrucción `BTI J` cuando BTI está activado, por ejemplo, mediante `-mbranch-protection`.
+
+<!-- @atindex @code{target("preserve_none")}, AArch64 -->
+
+<!-- @item preserve_none -->
+
+##### `preserve_none`
+
+Cambia la convención de llamada de la función indicada a la variante preserve-none.
+
+Esta variante modifica AAPCS para que no haya registros que deba preservar la función llamada, ni siquiera de SIMD o coma flotante. Excepto el registro de pila, el registro de enlace (r30) y el puntero de marco (r29), todos pasan a ser responsabilidad de la función llamante y pueden ser usados como registros temporales por la función llamada.
+
+Para pasar argumentos se utilizan, en este orden, r20–r28, r0–r7, r10–r14, r9 y r15. En los objetivos Microsoft Windows no se usa r15 para pasar argumentos.
+
+En ambos casos, se siguen usando r0 y r1 para los valores de retorno.
+
+Los demás detalles coinciden con la ABI AAPCS.
+
+Esta ABI aún no se ha estabilizado y podría cambiar en versiones futuras.
+
+Especificar atributos `target` en funciones individuales u optimizar en tiempo de enlace unidades de traducción compiladas con distintas opciones de objetivo puede afectar a las reglas de integración en línea.
+
+Una función llamante solo puede integrar en línea a otra si las características de arquitectura que tiene disponibles la función llamada son un subconjunto de las de la llamante. Por ejemplo, `foo` compilada con `-march=armv8-a+crc`, o con el atributo equivalente `arch=armv8-a+crc`, puede integrar a `bar` compilada con `-march=armv8-a+nocrc`, porque `foo` dispone de todas las características que requiere `bar`. En cambio, `bar` no puede integrar a `foo`.
+
+Tampoco se permite integrar en línea una función compilada con `-mstrict-align` en otra compilada sin `-mstrict-align`. Sí se permite a la inversa.
+
+Las opciones de ajuste de CPU y atributos como `-mcpu=` y `-mtune=` no impiden la integración en línea, salvo que la CPU seleccionada por `-mcpu=` o `cpu=` entre en conflicto con las reglas anteriores.
+
+<!-- @anchor{AMD GCN Function Attributes}
+@node AMD GCN Attributes
+@subsubsection AMD GCN Attributes -->
+
+#### Atributos de AMD GCN
+
+El generador de código AMD GCN admite los siguientes atributos:
+
+<!-- @atindex @code{amdgpu_hsa_kernel}, AMD GCN -->
+
+<!-- @item amdgpu_hsa_kernel -->
+
+##### `amdgpu_hsa_kernel`
+
+Este atributo se aplica a funciones.
+
+Indica que la función se debe compilar como una función kernel, es decir, un punto de entrada invocable desde el equipo anfitrión mediante la biblioteca de ejecución HSA. De forma predeterminada, solo se puede llamar a las funciones desde otras funciones GCN.
+
+Se aplica implícitamente a cualquier función denominada `main`, con los parámetros predeterminados.
+
+Las funciones kernel pueden devolver un entero, que se escribe en la ubicación convencional de la región «kernargs» de HSA.
+
+Los parámetros del atributo controlan los valores que los controladores de GPU pasan a la función kernel mediante el estado inicial de los registros. Algunos los utiliza el compilador, por lo que están siempre activados. Habilitar otros puede invalidar suposiciones del compilador, de las bibliotecas de ejecución o de ambos.
+
+<!-- @item private_segment_buffer -->
+
+###### `private_segment_buffer`
+
+Establece `enable_sgpr_private_segment_buffer`. Siempre activo: se necesita para localizar la pila.
+
+<!-- @item dispatch_ptr -->
+
+###### `dispatch_ptr`
+
+Establece `enable_sgpr_dispatch_ptr`. Siempre activo: se necesita para localizar las dimensiones del lanzamiento.
+
+<!-- @item queue_ptr -->
+
+###### `queue_ptr`
+
+Establece `enable_sgpr_queue_ptr`. Siempre activo: se necesita para convertir los espacios de direcciones.
+
+<!-- @item kernarg_segment_ptr -->
+
+###### `kernarg_segment_ptr`
+
+Establece `enable_sgpr_kernarg_segment_ptr`. Siempre activo: se necesita para localizar los argumentos del kernel, «kernargs».
+
+<!-- @item dispatch_id -->
+
+###### `dispatch_id`
+
+Establece `enable_sgpr_dispatch_id`.
+
+<!-- @item flat_scratch_init -->
+
+###### `flat_scratch_init`
+
+Establece `enable_sgpr_flat_scratch_init`.
+
+<!-- @item private_segment_size -->
+
+###### `private_segment_size`
+
+Establece `enable_sgpr_private_segment_size`.
+
+<!-- @item grid_workgroup_count_X -->
+
+###### `grid_workgroup_count_X`
+
+Establece `enable_sgpr_grid_workgroup_count_x`. Siempre activo: requerido para usar OpenACC u OpenMP.
+
+<!-- @item grid_workgroup_count_Y -->
+
+###### `grid_workgroup_count_Y`
+
+Establece `enable_sgpr_grid_workgroup_count_y`.
+
+<!-- @item grid_workgroup_count_Z -->
+
+###### `grid_workgroup_count_Z`
+
+Establece `enable_sgpr_grid_workgroup_count_z`.
+
+<!-- @item workgroup_id_X -->
+
+###### `workgroup_id_X`
+
+Establece `enable_sgpr_workgroup_id_x`.
+
+<!-- @item workgroup_id_Y -->
+
+###### `workgroup_id_Y`
+
+Establece `enable_sgpr_workgroup_id_y`.
+
+<!-- @item workgroup_id_Z -->
+
+###### `workgroup_id_Z`
+
+Establece `enable_sgpr_workgroup_id_z`.
+
+<!-- @item workgroup_info -->
+
+###### `workgroup_info`
+
+Establece `enable_sgpr_workgroup_info`.
+
+<!-- @item private_segment_wave_offset -->
+
+###### `private_segment_wave_offset`
+
+Establece `enable_sgpr_private_segment_wave_byte_offset`. Siempre activo: se necesita para localizar la pila.
+
+<!-- @item work_item_id_X -->
+
+###### `work_item_id_X`
+
+Establece el parámetro `enable_vgpr_workitem_id`. Siempre activo: no se puede desactivar.
+
+<!-- @item work_item_id_Y -->
+
+###### `work_item_id_Y`
+
+Establece el parámetro `enable_vgpr_workitem_id`. Siempre activo: se requiere para activar la vectorización.
+
+<!-- @item work_item_id_Z -->
+
+###### `work_item_id_Z`
+
+Establece el parámetro `enable_vgpr_workitem_id`. Siempre activo: requerido para usar OpenACC u OpenMP.
+
+<!-- @anchor{ARC Function Attributes}
+@anchor{ARC Type Attributes}
+@anchor{ARC Variable Attributes}
+@node ARC Attributes
+@subsubsection ARC Attributes -->
+
+#### Atributos de ARC
+
+El generador de código ARC admite los siguientes atributos:
+
+<!-- @atindex @code{interrupt}, ARC -->
+
+<!-- @item interrupt -->
+
+##### `interrupt`
+
+Este atributo se aplica a funciones.
+
+Indica que la función es un manejador de interrupciones. El compilador genera secuencias de entrada y salida adecuadas para un manejador de interrupciones.
+
+En ARC es necesario indicar, como parámetro del atributo, la clase de interrupción que se va a atender. Por ejemplo:
+
+```c
+void f () __attribute__ ((interrupt ("ilink1")));
+```
+
+Se admiten `ilink1` e `ilink2` para ARCv1 e `ilink` y `firq` para ARCv2.
+
+<!-- @atindex @code{long_call}, ARC
+@atindex @code{medium_call}, ARC
+@atindex @code{short_call}, ARC
+@cindex indirect calls, ARC -->
+
+<!-- @item long_call
+@itemx medium_call
+@itemx short_call -->
+
+##### `long_call`
+
+##### `medium_call`
+
+##### `short_call`
+
+Estos atributos se aplican a funciones.
+
+Especifican cómo se llama a una función. Prevalecen sobre `-mlong-calls`, `-mmedium-calls` y los ajustes de `#pragma long_calls`. Véanse las [opciones de ARC](03-20-objetivos.md).
+
+En ARC, una función marcada `long_call` siempre se invoca mediante instrucciones de salto y enlace indirectos por registro. Así puede situarse en cualquier lugar del espacio de direcciones de 32 bits. Con `medium_call`, estará lo bastante cerca para utilizar un salto y enlace incondicional, con desplazamiento de 25 bits desde el punto de llamada. Con `short_call`, estará lo bastante cerca para un salto y enlace condicional, con desplazamiento de 21 bits.
+
+<!-- @atindex @code{jli_always}, ARC -->
+
+<!-- @item jli_always -->
+
+##### `jli_always`
+
+Este atributo se aplica a funciones.
+
+Fuerza a llamar a la función con una instrucción `jli`. Esta utiliza una tabla en la sección `.jlitab`, que contiene las ubicaciones de las funciones direccionadas de este modo.
+
+<!-- @atindex @code{jli_fixed}, ARC -->
+
+<!-- @item jli_fixed -->
+
+##### `jli_fixed`
+
+Este atributo se aplica a funciones.
+
+Equivale a `jli_always`, salvo que se conoce la ubicación de la función en la tabla `jli` y se indica como parámetro del atributo.
+
+<!-- @atindex @code{secure_call}, ARC -->
+
+<!-- @item secure_call -->
+
+##### `secure_call`
+
+Este atributo se aplica a funciones.
+
+Marca funciones de código seguro invocables desde el modo normal. Su ubicación en la tabla `sjli` debe pasarse como argumento.
+
+<!-- @atindex @code{aux}, ARC -->
+
+<!-- @item aux -->
+
+##### `aux`
+
+Este atributo se aplica a variables.
+
+`aux` permite acceder desde C directamente al espacio de registros auxiliares de ARC. El argumento del atributo indica el número de registro auxiliar.
+
+<!-- Bloque 0201, extend.texi 6136–6440 -->
+
+<!-- @atindex @code{uncached}, ARC -->
+
+<!-- @item uncached -->
+
+##### `uncached`
+
+Este atributo se aplica a tipos.
+
+En objetos declarados con `uncached`, las cargas y los almacenamientos pueden excluir la caché de datos sin incorporar la semántica adicional de `volatile`. Se utiliza el sufijo de instrucción `.di` en todas las cargas y almacenamientos de datos declarados `uncached`.
+
+<!-- @anchor{ARM Function Attributes}
+@anchor{ARM Type Attributes}
+@node ARM Attributes
+@subsubsection ARM Attributes -->
+
+#### Atributos de ARM
+
+Los objetivos ARM admiten los siguientes atributos:
+
+<!-- @atindex @code{general-regs-only}, ARM -->
+
+<!-- @item general-regs-only -->
+
+##### `general-regs-only`
+
+Este atributo se aplica a funciones.
+
+Indica que no deben usarse registros de coma flotante ni Advanced SIMD al generar el código de la función. Si la función utiliza explícitamente código de coma flotante, el compilador emite un error. Equivale a `-mgeneral-regs-only`.
+
+<!-- @atindex @code{interrupt}, ARM -->
+
+<!-- @item interrupt -->
+
+##### `interrupt`
+
+Este atributo se aplica a funciones.
+
+Indica que la función es un manejador de interrupciones. El compilador genera secuencias de entrada y salida adecuadas para dicho manejador.
+
+Se puede indicar la clase de interrupción que se va a atender mediante un parámetro opcional de `interrupt`, por ejemplo:
+
+```c
+void f () __attribute__ ((interrupt ("IRQ")));
+```
+
+Los valores permitidos son `IRQ`, `FIQ`, `SWI`, `ABORT` y `UNDEF`.
+
+En ARMv7-M se ignora la clase de interrupción; el atributo indica que se puede llamar a la función con un puntero de pila alineado a una palabra.
+
+<!-- @atindex @code{isr}, ARM -->
+
+<!-- @item isr -->
+
+##### `isr`
+
+Este atributo se aplica a funciones.
+
+En ARM, se utiliza para escribir rutinas de servicio de interrupción. Es un alias de `interrupt`.
+
+<!-- @atindex @code{long_call}, ARM
+@atindex @code{short_call}, ARM
+@cindex indirect calls, ARM -->
+
+<!-- @item long_call
+@itemx short_call -->
+
+##### `long_call`
+
+##### `short_call`
+
+Estos atributos se aplican a funciones.
+
+`long_call` y `short_call` especifican cómo se llama a una función. Prevalecen sobre `-mlong-calls` y los ajustes de `#pragma long_calls`. En ARM, `long_call` indica que la función puede estar lejos del punto de llamada y requerir una secuencia de llamada distinta y más costosa. `short_call` sitúa siempre directamente en la instrucción `BL` el desplazamiento del punto de llamada a la función. Véanse las [opciones de ARM](03-20-objetivos.md).
+
+<!-- @atindex @code{pcs}, ARM -->
+
+<!-- @item pcs -->
+
+##### `pcs`
+
+Este atributo se aplica a funciones.
+
+`pcs` permite controlar la convención de llamada de una función en ARM. Su argumento especifica la convención que se va a utilizar.
+
+Con la ABI AAPCS o una de sus variantes se admiten `"aapcs"` y `"aapcs-vfp"`. Para emplear una variante distinta de `"aapcs"`, el compilador debe poder utilizar los registros del coprocesador correspondiente. Por ejemplo, para `"aapcs-vfp"` deben estar disponibles los registros VFP:
+
+```c
+/* Argument passed in r0, and result returned in r0+r1.  */
+double f2d (float) __attribute__((pcs("aapcs")));
+```
+
+Las funciones variádicas utilizan siempre la convención `"aapcs"`; el compilador rechaza los intentos de especificar otra.
+
+<!-- @atindex @code{target}, ARM -->
+
+<!-- @item target (@var{options}) -->
+
+##### `target (options)`
+
+Este atributo se aplica a funciones.
+
+Como indican los [atributos comunes](#atributos-comunes), permite especificar opciones de compilación propias del objetivo.
+
+En ARM se permiten las siguientes opciones:
+
+<!-- @atindex @code{target("thumb")}, ARM -->
+
+<!-- @item thumb -->
+
+###### `thumb`
+
+Fuerza la generación de código para el juego de instrucciones Thumb (T16/T32), según el nivel de arquitectura.
+
+<!-- @atindex @code{target("arm")}, ARM -->
+
+<!-- @item arm -->
+
+###### `arm`
+
+Fuerza la generación de código para el juego de instrucciones ARM (A32).
+
+Las funciones de distintos modos se pueden integrar en línea en el modo del llamante.
+
+<!-- @atindex @code{target("fpu=")}, ARM -->
+
+<!-- @item fpu= -->
+
+###### `fpu=`
+
+Especifica la FPU para la que se ajusta el rendimiento de la función. Equivale a `-mfpu=` en comportamiento y valores permitidos.
+
+<!-- @atindex @code{arch=}, ARM -->
+
+<!-- @item arch= -->
+
+###### `arch=`
+
+Especifica la versión y las extensiones de arquitectura que se usan en la función. Equivale a `-march=` en comportamiento y valores permitidos.
+
+Los atributos de objetivo anteriores se pueden especificar de este modo:
+
+```c
+__attribute__((target("arch=armv8-a+crc")))
+int
+f (int a)
+{
+  return a + 5;
+}
+```
+
+También se puede indicar solo la cadena de extensiones de arquitectura. Permite activar o desactivar extensiones concretas sin tener que especificar una versión de arquitectura o núcleo. Por ejemplo:
+
+```c
+__attribute__((target("+crc+nocrypto")))
+int
+foo (int a)
+{
+  return a + 5;
+}
+```
+
+`target("+crc+nocrypto")` activa `crc` y desactiva `crypto` para `foo` sin modificar una opción `-march=` o `-mcpu` existente.
+
+<!-- @atindex @code{notshared}, ARM -->
+
+<!-- @item notshared -->
+
+##### `notshared`
+
+Este atributo se aplica a tipos clase.
+
+En objetivos ARM con `dllimport`, como Symbian OS, `notshared` indica que no se deben exportar de una DLL la tabla virtual ni otros datos similares de una clase. Por ejemplo:
+
+```c
+class __declspec(notshared) C {
+public:
+  __declspec(dllimport) C();
+  virtual void f();
+}
+
+__declspec(dllexport)
+C::C() {}
+```
+
+En este código se exporta `C::C` desde la DLL actual, pero no la tabla virtual de `C`. Se puede usar `__attribute__` en lugar de `__declspec`, si se prefiere, aunque la mayoría del código de Symbian OS utiliza `__declspec`.
+
+<!-- @anchor{AVR Function Attributes}
+@anchor{AVR Variable Attributes}
+@node AVR Attributes
+@subsubsection AVR Attributes -->
+
+#### Atributos de AVR
+
+El generador de código AVR admite los siguientes atributos:
+
+<!-- @atindex @code{signal}, AVR
+@atindex @code{interrupt}, AVR -->
+
+<!-- @item signal
+@itemx interrupt -->
+
+##### `signal`
+
+##### `interrupt`
+
+Estos atributos se aplican a funciones.
+
+Indican que la función es una rutina de servicio de interrupción (ISR). El compilador genera secuencias de entrada y salida apropiadas cuando se utiliza cualquiera de los dos.
+
+El hardware AVR desactiva globalmente las interrupciones al atender una.
+
+- Las ISR con `signal` no vuelven a habilitar las interrupciones. Habilitarlas en un manejador `signal` es seguro en lo que respecta al código generado por el compilador, no a la organización de las IRQ, que es responsabilidad de la aplicación.
+
+- Las ISR con `interrupt` vuelven a habilitar las interrupciones. La primera instrucción de la rutina es `SEI`, que las habilita globalmente.
+
+Se recomienda utilizar estos atributos mediante la macro `ISR` de `avr/interrupt.h` en [AVR-LibC](https://avrdudes.github.io/avr-libc/avr-libc-user-manual/group__avr__interrupts.html):
+
+```c
+#include <avr/interrupt.h>
+
+ISR (INT0_vect) // Uses the "signal" attribute.
+{
+    // Code
+}
+
+ISR (ADC_vect, ISR_NOBLOCK) // Uses the "interrupt" attribute.
+{
+    // Code
+}
+```
+
+Si se aplican `signal` e `interrupt` a la misma función, `signal` se ignora sin aviso.
+
+<!-- @atindex @code{signal(@var{num})}, AVR
+@atindex @code{interrupt(@var{num})}, AVR -->
+
+<!-- @item signal(@var{num})
+@itemx interrupt(@var{num}) -->
+
+##### `signal(num)`
+
+##### `interrupt(num)`
+
+Estos atributos se aplican a funciones.
+
+Son similares a `signal` e `interrupt` sin argumentos, respectivamente, pero el número de IRQ se indica mediante `num` en lugar de utilizar el nombre de la ISR como nombre de la función:
+
+```c
+__attribute__((signal(1)))
+static void my_handler (void)
+{
+   // Code for __vector_1
+}
+```
+
+La función manejadora no tiene por qué ser visible desde el exterior. Se recomienda utilizar estos atributos con la macro `ISR_N` de `avr/interrupt.h` en [AVR-LibC](https://avrdudes.github.io/avr-libc/avr-libc-user-manual/group__avr__interrupts.html):
+
+```c
+#include <avr/interrupt.h>
+
+ISR_N (PCINT0_vect_num)
+static void my_pcint0_handler (void)
+{
+   // Code
+}
+
+ISR_N (ADC_vect_num, ISR_NOBLOCK)
+static void my_adc_handler (void)
+{
+    // Code
+}
+```
+
+`ISR_N` se puede especificar varias veces para hacer que varios vectores de interrupción apunten al mismo manejador. Es similar a la macro `ISR_ALIASOF` de AVR-LibC, pero sin su coste adicional.
+
+<!-- @atindex @code{noblock}, AVR -->
+
+<!-- @item noblock -->
+
+##### `noblock`
+
+Este atributo se aplica a funciones.
+
+Puede usarse junto con `signal` para indicar que una ISR debe empezar con `SEI` y volver a habilitar globalmente las interrupciones. La combinación de `signal` y `noblock` equivale a `interrupt`. `noblock` no tiene efecto sin `signal`.
+
+<!-- @atindex @code{no_gccisr}, AVR -->
+
+<!-- Bloque 0202, extend.texi 6441–6720 -->
+
+<!-- @item no_gccisr -->
+
+##### `no_gccisr`
+
+Este atributo se aplica a funciones.
+
+<!-- @itemize @bullet
+@end itemize -->
+
+Indica que GCC no debe usar la [pseudoinstrucción](https://sourceware.org/binutils/docs/as/AVR-Pseudo-Instructions.html) `__gcc_isr` en una función con `interrupt` o `signal`, es decir, en una ISR. Utilícese este atributo cuando el comienzo del prólogo deba ser siempre:
+
+```c
+push  __zero_reg__
+push  __tmp_reg__
+in    __tmp_reg__, __SREG__
+push  __tmp_reg__
+clr   __zero_reg__
+```
+
+y de forma análoga para el final del epílogo, con independencia de que la ISR use o no esos registros. Puede resultar útil en los siguientes casos:
+
+- Código que altera bits de `SREG` distintos del indicador `I` al escribir en la dirección de memoria de `SREG`.
+- Código que usa ensamblador en línea para saltar a otra función que espera que esté presente todo el prólogo anterior o parte de él.
+
+Para desactivar la generación de `__gcc_isr` en toda la unidad de compilación, utilícese `-mno-gas-isr-prologues`. Véanse las [opciones de AVR](03-20-objetivos.md).
+
+<!-- @atindex @code{OS_main}, AVR
+@atindex @code{OS_task}, AVR -->
+
+<!-- @item OS_main
+@itemx OS_task -->
+
+##### `OS_main`
+
+##### `OS_task`
+
+Estos atributos se aplican a funciones.
+
+En AVR, el prólogo y el epílogo de las funciones con `OS_main` u `OS_task` no guardan ni restauran los registros que normalmente preserva la función llamada.
+
+`OS_main` puede usarse cuando se garantiza que, al entrar en la función, las interrupciones están desactivadas. Ahorra recursos si es necesario cambiar el puntero de pila para establecer un marco de variables locales.
+
+`OS_task` se puede usar cuando no se garantiza que las interrupciones estén desactivadas al entrar en la función, como en tareas de un sistema operativo multihilo. En ese caso, el cambio del registro de puntero de pila se protege guardando, borrando y restaurando el indicador global de habilitación de interrupciones.
+
+<!-- @itemize @bullet
+@end itemize -->
+
+Diferencias respecto a `naked`:
+
+- Las funciones `naked` no tienen instrucción de retorno; las `OS_main` y `OS_task` incluyen `RET` o `RETI`.
+- Las funciones `naked` no crean un marco para variables locales ni establecen un puntero de marco; las `OS_main` y `OS_task` lo hacen cuando es necesario.
+
+<!-- @atindex @code{progmem}, AVR -->
+
+<!-- @item progmem -->
+
+##### `progmem`
+
+Este atributo se aplica a variables.
+
+En AVR, `progmem` sitúa los datos de solo lectura en la memoria no volátil de programa (flash). Para ello, coloca las variables en una sección cuyo nombre comienza por `.progmem`.
+
+Se comporta de forma parecida a `section`, pero añade comprobaciones.
+
+**Núcleos AVR ordinarios con 32 registros de propósito general.** `progmem` afecta a la ubicación de los datos, no a cómo se accede a ellos. Para leerlos hace falta ensamblador, que puede estar en línea:
+
+```c
+/* Use custom macros from AVR-LibC */
+#include <avr/pgmspace.h>
+
+/* Locate var in flash memory */
+const int var[2] PROGMEM = { 1, 2 };
+
+int read_var (int i)
+{
+    /* Access var[] by accessor macro from avr/pgmspace.h */
+    return (int) pgm_read_word (& var[i]);
+}
+```
+
+AVR es un procesador de arquitectura Harvard. Los datos, incluidos los de solo lectura, se sitúan normalmente en la memoria de datos (RAM).
+
+Véanse los [espacios de direcciones con nombre en AVR](#espacios-de-direcciones-con-nombre-en-avr) para otra forma de ubicar datos en flash y acceder a ellos.
+
+**Núcleos AVR con memoria flash visible en el espacio de direcciones de la RAM.** No necesitan `progmem` ni `__flash`; basta con C o C++ estándar. El compilador genera instrucciones `LD*`. Como la flash es visible en el espacio de la RAM y el guion de enlace predeterminado no coloca `.rodata` en RAM, no hacen falta extensiones para no gastar RAM en datos de solo lectura o para leer de la flash. Prescindir de `progmem` y `__flash` incluso puede mejorar ligeramente el rendimiento. Es el caso de las familias `avrtiny` y `avrxmega3`; véanse las [opciones de AVR](03-20-objetivos.md).
+
+**Núcleos AVR Tiny reducidos, como ATtiny40.** El compilador suma `0x4000` a las direcciones de objetos y declaraciones `progmem` y coloca los objetos en flash, en la sección `.progmem.data`. Hace falta ese desplazamiento porque la flash es visible en el espacio de direcciones de la RAM a partir de `0x4000`.
+
+A los datos `progmem` se puede acceder mediante C ordinario, sin funciones ni macros especiales.
+
+```c
+/* var is located in flash memory */
+extern const int var[2] __attribute__((progmem));
+
+int read_var (int i)
+{
+    return var[i];
+}
+```
+
+En estos dispositivos no hace falta usar `progmem`.
+
+<!-- @atindex @code{io}, AVR -->
+
+<!-- @item io
+@itemx io (@var{addr}) -->
+
+##### `io`
+
+##### `io (addr)`
+
+Este atributo se aplica a variables.
+
+Las variables `io` sirven para direccionar periféricos asignados a memoria en el espacio de E/S. No se asigna memoria. Si se indica una dirección, se asigna a la variable como dirección en el espacio de datos. Por ejemplo:
+
+```c
+volatile int porta __attribute__((io (__AVR_SFR_OFFSET__ + 0x2)));
+```
+
+En caso contrario no se asigna una dirección, pero el compilador sigue utilizando `in` y `out` cuando proceda, suponiendo que otro módulo asigna una dirección dentro del espacio de E/S. Por ejemplo:
+
+```c
+extern volatile int porta __attribute__((io));
+```
+
+<!-- @atindex @code{io_low}, AVR -->
+
+<!-- @item io_low
+@itemx io_low (@var{addr}) -->
+
+##### `io_low`
+
+##### `io_low (addr)`
+
+`io_low` se aplica a variables.
+
+Es como `io`, pero indica además que el objeto está en la mitad inferior del espacio de E/S, lo que permite utilizar `cbi`, `sbi`, `sbic` y `sbis`.
+
+<!-- @atindex @code{address}, AVR -->
+
+<!-- @item address (@var{addr}) -->
+
+##### `address (addr)`
+
+Este atributo se aplica a variables.
+
+Las variables `address` pueden direccionar periféricos asignados a memoria, aunque estén fuera del espacio de E/S. Al igual que en `io` e `io_low`, no se asigna memoria.
+
+```c
+volatile int porta __attribute__((address (0x600)));
+```
+
+También permite definir en C o C++ símbolos que de otro modo requerirían ensamblador, un guion de enlace u opciones como `-Wl,--defsym,a_symbol=value`. Por ejemplo:
+
+```c
+int a_symbol __attribute__((weak, address (1234)));
+```
+
+se compila como:
+
+```c
+.weak a_symbol
+a_symbol = 1234
+```
+
+<!-- @atindex @code{absdata}, AVR -->
+
+<!-- @item absdata -->
+
+##### `absdata`
+
+Este atributo se aplica a variables.
+
+Se puede acceder a variables de almacenamiento estático marcadas `absdata` mediante las instrucciones `LDS` y `STS`, que toman direcciones absolutas.
+
+- Solo se admite en núcleos AVR Tiny reducidos, como ATtiny40.
+
+- Los datos deben estar en el intervalo `0x40`…`0xbf`, accesible mediante `LDS` y `STS`. Una forma de conseguirlo es utilizar un guion de enlace adecuado.
+
+- Si la ubicación queda fuera del intervalo que admiten `LDS` y `STS`, Binutils 2.26 solo emite una advertencia inespecífica como `module.cc:(.text+0x1c): warning: internal error: out of range error`.
+
+<!-- @end itemize -->
+
+Véase también la opción `-mabsdata` en [Opciones de AVR](03-20-objetivos.md).
+
+<!-- @anchor{Blackfin Function Attributes}
+@anchor{Blackfin Variable Attributes}
+@node Blackfin Attributes
+@subsubsection Blackfin Attributes -->
+
+#### Atributos de Blackfin
+
+El generador de código Blackfin admite los siguientes atributos:
+
+<!-- @atindex @code{exception_handler}, Blackfin
+@cindex exception handler functions, Blackfin -->
+
+<!-- @item exception_handler -->
+
+##### `exception_handler`
+
+Este atributo se aplica a funciones.
+
+En Blackfin, indica que la función es un manejador de excepciones. El compilador genera secuencias de entrada y salida adecuadas para este tipo de manejador.
+
+<!-- @atindex @code{interrupt_handler}, Blackfin -->
+
+<!-- @item interrupt_handler -->
+
+##### `interrupt_handler`
+
+Este atributo se aplica a funciones.
+
+Indica que la función es un manejador de interrupciones. El compilador genera las secuencias de entrada y salida correspondientes.
+
+<!-- @atindex @code{kspisusp}, Blackfin
+@cindex User stack pointer in interrupts on the Blackfin -->
+
+<!-- @item kspisusp -->
+
+##### `kspisusp`
+
+Este atributo se aplica a funciones.
+
+Junto con `interrupt_handler`, `exception_handler` o `nmi_handler`, hace que el prólogo cargue el puntero de pila desde el registro USP.
+
+<!-- @atindex @code{l1_text}, Blackfin -->
+
+<!-- @item l1_text -->
+
+##### `l1_text`
+
+Este atributo se aplica a funciones.
+
+Coloca la función en la SRAM L1 de instrucciones, en una sección denominada `.l1.text`. Con `-mfdpic`, las llamadas que tienen esa función como llamante o llamada usan una PLT integrada en línea.
+
+<!-- @atindex @code{l2}, Blackfin -->
+
+<!-- Bloque 0203, extend.texi 6721–7010 -->
+
+<!-- @item l2 -->
+
+##### `l2`
+
+Este atributo se aplica a funciones y variables.
+
+Indica que la entidad debe colocarse en la SRAM L2.
+
+Las funciones se colocan en `.l2.text`. Con `-mfdpic`, sus llamantes usan una PLT integrada en línea.
+
+Las variables con `l2` se colocan en `.l2.data`.
+
+<!-- @cindex indirect calls, Blackfin
+@atindex @code{longcall}, Blackfin
+@atindex @code{shortcall}, Blackfin -->
+
+<!-- @item longcall
+@itemx shortcall -->
+
+##### `longcall`
+
+##### `shortcall`
+
+Estos atributos se aplican a funciones.
+
+`longcall` indica que la función puede estar lejos del punto de llamada y requerir una secuencia distinta y más costosa. `shortcall` indica que siempre está lo bastante cerca para utilizar la secuencia corta. Prevalecen sobre `-mlongcall`.
+
+<!-- @atindex @code{nesting}, Blackfin
+@cindex Allow nesting in an interrupt handler on the Blackfin processor -->
+
+<!-- @item nesting -->
+
+##### `nesting`
+
+Este atributo se aplica a funciones.
+
+Se usa junto con `interrupt_handler`, `exception_handler` o `nmi_handler` para que el código de entrada habilite interrupciones o excepciones anidadas.
+
+<!-- @atindex @code{nmi_handler}, Blackfin
+@cindex NMI handler functions on the Blackfin processor -->
+
+<!-- @item nmi_handler -->
+
+##### `nmi_handler`
+
+Este atributo se aplica a funciones.
+
+En Blackfin, indica que la función es un manejador de interrupciones no enmascarables (NMI). El compilador genera las secuencias de entrada y salida adecuadas.
+
+<!-- @atindex @code{saveall}, Blackfin
+@cindex save all registers on the Blackfin -->
+
+<!-- @item saveall -->
+
+##### `saveall`
+
+Este atributo se aplica a funciones.
+
+Indica que el prólogo debe guardar todos los registros menos el puntero de pila, independientemente de que se utilicen.
+
+<!-- @atindex @code{l1_data}, Blackfin
+@atindex @code{l1_data_A}, Blackfin
+@atindex @code{l1_data_B}, Blackfin -->
+
+<!-- @item l1_data
+@itemx l1_data_A
+@itemx l1_data_B -->
+
+##### `l1_data`
+
+##### `l1_data_A`
+
+##### `l1_data_B`
+
+Estos atributos se aplican a declaraciones de variables.
+
+En Blackfin, colocan la variable en la SRAM L1 de datos. `l1_data` sitúa la variable en `.l1.data`, `l1_data_A` en `.l1.data.A` y `l1_data_B` en `.l1.data.B`.
+
+<!-- @anchor{BPF Function Attributes}
+@anchor{BPF Type Attributes}
+@node BPF Attributes
+@subsubsection BPF Attributes -->
+
+#### Atributos de BPF
+
+El generador de código BPF admite los siguientes atributos:
+
+<!-- @atindex @code{kernel helper}, BPF -->
+
+<!-- @item kernel_helper -->
+
+##### `kernel_helper`
+
+Este atributo se aplica a funciones.
+
+Indica que la función declarada es una función auxiliar del kernel. Se indica qué función auxiliar es mediante el argumento del atributo. Ejemplo:
+
+```c
+int bpf_probe_read (void *dst, int size, const void *unsafe_ptr)
+  __attribute__ ((kernel_helper (4)));
+```
+
+<!-- @atindex @code{preserve_access_index}, BPF -->
+
+<!-- @item preserve_access_index -->
+
+##### `preserve_access_index`
+
+Este atributo se aplica a tipos.
+
+`preserve_access_index` implementa el soporte BPF CO-RE («compilar una vez, ejecutar en todas partes»). Aplicado a una definición de tipo `struct` o `union`, indica que se debe generar información de reubicación CO-RE para todos los accesos a una variable de ese tipo. Equivale a envolver manualmente cada acceso con `__builtin_preserve_access_index`.
+
+<!-- @anchor{C-SKY Function Attributes}
+@node C-SKY Attributes
+@subsubsection C-SKY Attributes -->
+
+#### Atributos de C-SKY
+
+El generador de código C-SKY admite los siguientes atributos:
+
+<!-- @atindex @code{interrupt}, C-SKY
+@atindex @code{isr}, C-SKY -->
+
+<!-- @item interrupt
+@itemx isr -->
+
+##### `interrupt`
+
+##### `isr`
+
+Estos atributos se aplican a funciones.
+
+Indican que la función es un manejador de interrupciones. El compilador genera secuencias de entrada y salida adecuadas con cualquiera de los dos.
+
+Requieren `-mistack`, que habilita las instrucciones necesarias de pila de interrupción. En otro caso, se ignoran y se emite una advertencia. Véanse las [opciones de C-SKY](03-20-objetivos.md).
+
+<!-- @anchor{Epiphany Function Attributes}
+@node Epiphany Attributes
+@subsubsection Epiphany Attributes -->
+
+#### Atributos de Epiphany
+
+El generador de código Epiphany admite los siguientes atributos:
+
+<!-- @atindex @code{disinterrupt}, Epiphany -->
+
+<!-- @item disinterrupt -->
+
+##### `disinterrupt`
+
+Este atributo se aplica a funciones.
+
+Hace que el compilador emita instrucciones para desactivar las interrupciones durante la ejecución de la función.
+
+<!-- @atindex @code{forwarder_section}, Epiphany -->
+
+<!-- @item forwarder_section -->
+
+##### `forwarder_section`
+
+Este atributo se aplica a funciones.
+
+Modifica el comportamiento de un manejador de interrupciones. Si el manejador está en memoria externa fuera del alcance de una instrucción de salto, se genera un trampolín en memoria local para transferirle el control. El único argumento identifica la sección donde se coloca el trampolín.
+
+<!-- @atindex @code{interrupt}, Epiphany -->
+
+<!-- @item interrupt -->
+
+##### `interrupt`
+
+Este atributo se aplica a funciones.
+
+Indica que la función es un manejador de interrupciones. El compilador genera las secuencias de entrada y salida apropiadas. También puede generar una sección especial con código para inicializar la tabla de vectores de interrupción.
+
+En Epiphany se pueden añadir uno o más parámetros opcionales, por ejemplo:
+
+```c
+void __attribute__ ((interrupt ("dma0, dma1"))) universal_dma_handler ();
+```
+
+Se admiten `reset`, `software_exception`, `page_miss`, `timer0`, `timer1`, `message`, `dma0`, `dma1`, `wand` y `swi`. Si se indican varios parámetros, se inicializan varias entradas de la tabla de vectores para la misma función: por cada `name`, se emite un salto a la función en la sección `ivt_entry_name`. Si se omiten todos los parámetros, no se genera ninguna entrada.
+
+Las interrupciones permanecen habilitadas dentro de la función salvo que se especifique también `disinterrupt`.
+
+Los siguientes ejemplos son usos válidos en Epiphany:
+
+```c
+void __attribute__ ((interrupt)) universal_handler ();
+void __attribute__ ((interrupt ("dma1"))) dma1_handler ();
+void __attribute__ ((interrupt ("dma0, dma1"))) 
+  universal_dma_handler ();
+void __attribute__ ((interrupt ("timer0"), disinterrupt))
+  fast_timer_handler ();
+void __attribute__ ((interrupt ("dma0, dma1"), 
+                     forwarder_section ("tramp")))
+  external_dma_handler ();
+```
+
+<!-- @atindex @code{long_call}, Epiphany
+@atindex @code{short_call}, Epiphany
+@cindex indirect calls, Epiphany -->
+
+<!-- @item long_call
+@itemx short_call -->
+
+##### `long_call`
+
+##### `short_call`
+
+Estos atributos se aplican a funciones.
+
+Indican cómo se llama a la función. Prevalecen sobre `-mlong-calls` y los ajustes de `#pragma long_calls`. Véanse las [opciones de Adapteva Epiphany](03-20-objetivos.md).
+
+<!-- @anchor{H8/300 Function Attributes}
+@anchor{H8/300 Variable Attributes}
+@node H8/300 Attributes
+@subsubsection H8/300 Attributes -->
+
+#### Atributos de H8/300
+
+Estos atributos están disponibles para objetivos H8/300:
+
+<!-- @atindex @code{function_vector}, H8/300 -->
+
+<!-- @item function_vector -->
+
+##### `function_vector`
+
+Este atributo se aplica a funciones.
+
+En H8/300, H8/300H y H8S indica que se debe llamar a la función a través del vector de funciones. Esto reduce el tamaño del código, pero el vector tiene capacidad limitada (128 entradas en H8/300 y 64 en H8/300H y H8S) y comparte espacio con el vector de interrupciones.
+
+<!-- @atindex @code{interrupt_handler}, H8/300 -->
+
+<!-- @item interrupt_handler -->
+
+##### `interrupt_handler`
+
+Este atributo se aplica a funciones.
+
+En H8/300, H8/300H y H8S indica que la función es un manejador de interrupciones. El compilador genera las secuencias de entrada y salida adecuadas.
+
+<!-- @atindex @code{saveall}, H8/300
+@cindex save all registers on the H8/300, H8/300H, and H8S -->
+
+<!-- @item saveall -->
+
+##### `saveall`
+
+Este atributo se aplica a funciones.
+
+En H8/300, H8/300H y H8S indica que se deben guardar en el prólogo todos los registros salvo el puntero de pila, tanto si se usan como si no.
+
+<!-- @atindex @code{monitor}, H8/300 -->
+
+<!-- @item monitor -->
+
+##### `monitor`
+
+Este atributo se aplica a funciones.
+
+Indica una función monitora. GCC genera secuencias de entrada y salida que desactivan las interrupciones durante su ejecución.
+
+<!-- @atindex @code{OS_Task}, H8/300 -->
+
+<!-- @item OS_Task -->
+
+##### `OS_Task`
+
+Este atributo se aplica a funciones.
+
+Desactiva las secuencias habituales de guardado y restauración de registros y de la pila a la entrada y salida de una función. El epílogo generado por GCC consta solo de una instrucción de retorno.
+
+<!-- @atindex @code{eightbit_data}, H8/300
+@cindex eight-bit data on the H8/300, H8/300H, and H8S -->
+
+<!-- @item eightbit_data -->
+
+##### `eightbit_data`
+
+Este atributo se aplica a declaraciones de variables.
+
+En H8/300, H8/300H y H8S coloca la variable en la sección de datos de ocho bits. El compilador puede generar código más eficiente para algunas operaciones sobre esos datos. Esta área está limitada a 256 bytes.
+
+<!-- @atindex @code{tiny_data}, H8/300
+@cindex tiny data section on the H8/300H and H8S -->
+
+<!-- @item tiny_data -->
+
+##### `tiny_data`
+
+Este atributo se aplica a declaraciones de variables.
+
+En H8/300H y H8S coloca la variable en la sección de datos pequeños. El compilador genera código de carga y almacenamiento más eficiente para esa sección, cuyo tamaño es algo inferior a 32 KB.
+
+<!-- @anchor{IA-64 Function Attributes}
+@anchor{IA-64 Variable Attributes} -->
+
+<!-- Bloque 0204, extend.texi 7011–7323 -->
+
+<!-- @node IA-64 Attributes
+@subsubsection IA-64 Attributes -->
+
+#### Atributos de IA-64
+
+Estos atributos se admiten en objetivos IA-64:
+
+<!-- @atindex @code{syscall_linkage}, IA-64 -->
+
+<!-- @item syscall_linkage -->
+
+##### `syscall_linkage`
+
+Este atributo se aplica a funciones.
+
+Modifica la convención de llamada de IA-64 marcando todos los registros de entrada como vivos en todas las salidas de la función. Así es posible reiniciar una llamada al sistema tras una interrupción sin guardar ni restaurar los registros de entrada. También evita que datos del kernel pasen al código de la aplicación.
+
+<!-- @atindex @code{version_id}, IA-64 -->
+
+<!-- @item version_id -->
+
+##### `version_id`
+
+Este atributo se aplica a funciones o variables globales.
+
+En HP-UX sobre IA-64 renombra el símbolo para que incluya una cadena de versión, lo que permite versionar funciones por separado. Las cabeceras del sistema HP-UX pueden aplicar este mecanismo a algunas llamadas al sistema.
+
+```c
+extern int foo () __attribute__((version_id ("20040821")));
+```
+
+Las llamadas a `foo` se convierten en llamadas a `foo{20040821}`.
+
+<!-- @atindex @code{model}, IA-64 -->
+
+<!-- @item model (@var{model-name}) -->
+
+##### `model (model-name)`
+
+Este atributo se aplica a variables.
+
+En IA-64 establece el modo de direccionar un objeto. Actualmente solo se admite `small` como `model-name`: indica direcciones «pequeñas» de 22 bits que se pueden cargar con `addl`. Este direccionamiento no es independiente de posición, por lo que el atributo no debe usarse en objetos definidos por bibliotecas compartidas.
+
+<!-- @anchor{LoongArch Function Attributes}
+@anchor{LoongArch Variable Attributes}
+@node LoongArch Attributes
+@subsubsection LoongArch Attributes -->
+
+#### Atributos de LoongArch
+
+El generador de código LoongArch admite los siguientes atributos:
+
+<!-- @atindex @code{target}, LoongArch -->
+
+<!-- @item target (@var{options}) -->
+
+##### `target (options)`
+
+Este atributo se aplica a funciones.
+
+Como indican los [atributos comunes](#atributos-comunes), `target` permite especificar opciones de compilación propias del objetivo para cada función. Se comportan como las opciones equivalentes de la línea de órdenes. Véanse las [opciones de LoongArch](03-20-objetivos.md).
+
+Se pueden especificar varias `options` en el mismo atributo separándolas por comas. Por ejemplo:
+
+```c
+__attribute__((target("arch=la64v1.1,lasx")))
+int
+foo (int a)
+{
+  return a + 5;
+}
+```
+
+Es válido y compila `foo` para LA64V1.1 con `lasx`.
+
+Se permiten las siguientes opciones:
+
+<!-- @atindex @code{target("strict-align")}, LoongArch -->
+
+<!-- @item strict-align
+@itemx no-strict-align -->
+
+###### `strict-align`
+
+###### `no-strict-align`
+
+`strict-align` indica que el compilador no debe suponer que el sistema resuelve los accesos a memoria desalineados. Para permitir que suponga que el sistema resuelve los accesos a memoria alineados, puede especificarse `no-strict-align`. Equivale a utilizar `-mstrict-align` y `-mno-strict-align`, respectivamente.
+
+<!-- @atindex @code{target("cmodel=")}, LoongArch -->
+
+<!-- @item cmodel= -->
+
+###### `cmodel=`
+
+Indica el modelo de código para la función. Tiene el mismo comportamiento y admite los mismos argumentos que `-mcmodel=`.
+
+<!-- @atindex @code{target("arch=")}, LoongArch -->
+
+<!-- @item arch= -->
+
+###### `arch=`
+
+Especifica la versión y las extensiones de arquitectura que se usan en la función. Equivale a `-march=` en comportamiento y valores permitidos.
+
+<!-- @atindex @code{target("tune=")}, LoongArch -->
+
+<!-- @item tune= -->
+
+###### `tune=`
+
+Especifica el núcleo para el que se ajusta el rendimiento de la función. Equivale a `-mtune=` en comportamiento y valores permitidos.
+
+<!-- @atindex @code{target("lsx")}, LoongArch -->
+
+<!-- @item lsx
+@itemx no-lsx -->
+
+###### `lsx`
+
+###### `no-lsx`
+
+`lsx` permite generar instrucciones vectoriales al compilar la función; `no-lsx` no lo permite. Equivale a `-mlsx` y `-mno-lsx`, respectivamente.
+
+<!-- @atindex @code{target("lasx")}, LoongArch -->
+
+<!-- @item lasx
+@itemx no-lasx -->
+
+###### `lasx`
+
+###### `no-lasx`
+
+`lasx` permite generar instrucciones LASX al compilar la función; `no-lasx` no lo permite. El comportamiento difiere ligeramente del de `-mno-lasx` en la línea de órdenes. Por ejemplo:
+
+```c
+test.c:
+typedef int v4i32
+  __attribute__ ((vector_size(16),  aligned(16)));
+v4i32 a, b, c;
+#ifdef WITH_ATTR
+__attribute__ ((target("no-lasx"))) void
+#else
+void
+#endif
+test ()
+{
+  c = a + b;
+}
+```
+
+Al compilar con:
+
+```c
+$ gcc test.c -o test.s -O2 -mlasx -DWITH_ATTR
+```
+
+se puede vectorizar a 128 bits. En cambio, el método siguiente no permite vectorizar a 128 bits:
+
+```c
+$ gcc test.c -o test.s -O2 -mlasx -mno-lasx
+```
+
+<!-- @atindex @code{target("recipe")}, LoongArch -->
+
+<!-- @item recipe
+@itemx no-recipe -->
+
+###### `recipe`
+
+###### `no-recipe`
+
+`recipe` permite generar instrucciones `frecipe.{s/d}` y `frsqrt.{s/d}` al compilar la función; `no-recipe` lo impide. Equivale a `-mrecipe` y `-mno-recipe`.
+
+<!-- @atindex @code{target("div32")}, LoongArch -->
+
+<!-- @item div32
+@itemx no-div32 -->
+
+###### `div32`
+
+###### `no-div32`
+
+`div32` determina si las instrucciones `div.w[u]` y `mod.w[u]` en máquinas de 64 bits se evalúan solo a partir de los 32 bits inferiores de los registros de entrada. Equivale a `-mdiv32` y `-mno-div32`.
+
+<!-- @atindex @code{target("lam-bh")}, LoongArch -->
+
+<!-- @item lam-bh
+@itemx no-lam-bh -->
+
+###### `lam-bh`
+
+###### `no-lam-bh`
+
+`lam-bh` permite generar instrucciones `am{swap/add}[_db].{b/h}` al compilar la función; `no-lam-bh` lo impide. Equivale a `-mlam-bh` y `-mno-lam-bh`.
+
+<!-- @atindex @code{target("lamcas")}, LoongArch -->
+
+<!-- @item lamcas
+@itemx no-lamcas -->
+
+###### `lamcas`
+
+###### `no-lamcas`
+
+`lamcas` permite generar instrucciones `amcas[_db].{b/h/w/d}` al compilar la función; `no-lamcas` lo impide. Equivale a `-mlamcas` y `-mno-lamcas`.
+
+<!-- @atindex @code{target("scq")}, LoongArch -->
+
+<!-- @item scq
+@itemx no-scq -->
+
+###### `scq`
+
+###### `no-scq`
+
+`scq` permite generar instrucciones `sc.q` al compilar la función; `no-scq` lo impide. Equivale a `-mscq` y `-mno-scq`.
+
+<!-- @atindex @code{target("ld-seq-sa")}, LoongArch -->
+
+<!-- @item ld-seq-sa
+@itemx no-ld-seq-sa -->
+
+###### `ld-seq-sa`
+
+###### `no-ld-seq-sa`
+
+`ld-seq-sa` indica que se necesitan barreras entre cargas de la misma dirección (`dbar 0x700`). Equivale a `-mld-seq-sa` y `-mno-ld-seq-sa`.
+
+Especificar `target` en funciones individuales u optimizar en tiempo de enlace unidades de traducción compiladas con distintas opciones de objetivo puede afectar a las reglas de integración en línea.
+
+En particular, solo se puede integrar en línea una función si sus características de arquitectura son un subconjunto de las disponibles para la función llamante.
+
+Si la función llamada no lleva `always_inline`, no se integra en línea cuando el modelo de código de la función llamante difiere del suyo.
+
+<!-- @atindex @code{target_clones}, LoongArch -->
+
+<!-- @item target_clones (@var{options}) -->
+
+##### `target_clones (options)`
+
+Este atributo se aplica a funciones.
+
+Como indican los [atributos comunes](#atributos-comunes), `target_clones` compila copias de la función con cada una de las `options` proporcionadas. Véase [Varias versiones de una función](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Function-Multiversioning.html).
+
+`options` es una lista de cadenas separadas por comas. Se admiten las siguientes opciones, con un significado similar al que tienen en `target`:
+
+- `default`
+- `strict-align`
+- `arch=`
+- `lsx`
+- `lasx`
+- `frecipe`
+- `div32`
+- `lam-bh`
+- `lamcas`
+- `scq`
+- `ld-seq-sa`
+
+También se puede fijar la prioridad de las opciones, salvo la de `default`, en `target_clones`. Por ejemplo:
+
+```c
+__attribute__((target_clones ("default","arch=la64v1.1","lsx;priority=1")))
+int
+foo (int a)
+{
+  return a + 5;
+}
+```
+
+<!-- @itemize @bullet
+@end itemize -->
+
+El orden predeterminado, de menor a mayor prioridad, es:
+
+- `default`
+- `arch=loongarch64`
+- `strict-align`
+- `frecipe`, `div32`, `lam-bh`, `lamcas`, `scq` y `ld-seq-sa`
+- `lsx`
+- `arch=la64v1.0`
+- `arch=la64v1.1`
+- `lasx`
+
+Si se especifica la prioridad de una opción en `target_clones`, es superior a la de `lasx`.
+
+Por ejemplo:
+
+```c
+__attribute__((target_clones ("default","arch=la64v1.1","lsx;priority=1")))
+int
+foo (int a)
+{
+  return a + 5;
+}
+```
+
+En esta prueba, `lsx` tiene mayor prioridad que `arch=la64v1.1`.
+
+Si a dos opciones se les asigna explícitamente la misma prioridad, se sigue aplicando el orden de la lista anterior.
+
+Por ejemplo:
+
+```c
+__attribute__((target_clones ("default",
+                              "arch=la64v1.1;priority=1",
+                              "lsx;priority=1")))
+int
+foo (int a)
+{
+  return a + 5;
+}
+```
+
+En esta prueba, `arch=la64v1.1;priority=1` tiene mayor prioridad que `lsx;priority=1`.
+
+Los valores de las opciones de la línea de órdenes de GCC no se tienen en cuenta al calcular la prioridad.
+
+<!-- @atindex @code{target_version}, LoongArch -->
+
+<!-- Bloque 0205, extend.texi 7324–7576 -->
+
+<!-- @item target_version (@var{option}) -->
+
+##### `target_version (option)`
+
+Este atributo se aplica a funciones.
+
+Como indican los [atributos comunes](#atributos-comunes), `target_version` crea una versión de la función que corresponde a la única cadena `option` proporcionada. Se puede aplicar el atributo a varias definiciones de la función con el mismo nombre que no tienen por qué ser idénticas. Véase [Varias versiones de una función](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Function-Multiversioning.html).
+
+Las opciones y prioridades admitidas en `option` son las mismas que para `target_clones`. El atributo necesita la biblioteca de C de GNU 2.38 o posterior, con soporte de HWCAP.
+
+Por ejemplo, este código con `target_clones`:
+
+```c
+__attribute__((target_clones ("default",
+			      "arch=la64v1.1",
+			      "lsx;priority=1")))
+int
+foo (int a)
+{
+  return a + 5;
+}
+```
+
+equivale a este con `target_version`:
+
+```c
+__attribute__((target_version ("default")))
+int
+foo (int a)
+{
+  return a + 5;
+}
+__attribute__((target_version ("arch=la64v1.1")))
+int
+foo (int a)
+{
+  return a + 5;
+}
+__attribute__((target_version ("lsx;priority=1")))
+int
+foo (int a)
+{
+  return a + 5;
+}
+```
+
+<!-- @atindex @code{model}, LoongArch -->
+
+<!-- @item model("@var{name}") -->
+
+##### `model("name")`
+
+Este atributo se aplica a variables.
+
+En LoongArch permite direccionar la variable con un modelo de código distinto del indicado por la opción global `-mcmodel`. Es útil sobre todo si un atributo `section`, un guion de enlace o ambos sitúan el objeto en un lugar especial. Actualmente solo se admiten `normal` y `extreme` como valores de `name`.
+
+<!-- @anchor{M32C Function Attributes}
+@node M32C Attributes
+@subsubsection M32C Attributes -->
+
+#### Atributos de M32C
+
+El generador de código M32C admite los siguientes atributos:
+
+<!-- @atindex @code{bank_switch}, M32C -->
+
+<!-- @item bank_switch -->
+
+##### `bank_switch`
+
+Este atributo se aplica a funciones.
+
+En M32C, si se añade a un manejador de interrupciones, el prólogo y el epílogo usan conmutación de bancos para preservar los registros, en lugar de guardarlos en la pila.
+
+<!-- @atindex @code{fast_interrupt}, M32C -->
+
+<!-- @item fast_interrupt -->
+
+##### `fast_interrupt`
+
+Este atributo se aplica a funciones.
+
+En M32C indica que la función es un manejador de interrupción rápida. Es como `interrupt`, salvo que se retorna con `freit` en lugar de `reit`.
+
+<!-- @atindex @code{function_vector}, M16C/M32C -->
+
+<!-- @item function_vector -->
+
+##### `function_vector`
+
+Este atributo se aplica a funciones.
+
+En M16C/M32C, `function_vector` declara una función para llamadas a subrutinas de página especial. Reduce el tamaño del código en dos bytes por llamada. El argumento es el número de entrada en la tabla de vectores de página especial, que almacena los 16 bits inferiores de la dirección de entrada. Cada entrada tiene un número de página especial (de 18 a 255) que utilizan las instrucciones `jsrs`. Para generar las direcciones de salto, se añade 0x0F0000 en M16C o 0xFF0000 en M32C a las direcciones de dos bytes de la tabla de vectores. Por tanto, todas las rutinas deben quedar en 0x0F0000–0x0FFFFF en M16C o en 0xFF0000–0xFFFFFF en M32C.
+
+En este ejemplo se ahorran dos bytes por llamada a `foo`:
+
+```c
+void foo (void) __attribute__((function_vector(0x18)));
+void foo (void)
+{
+}
+
+void bar (void)
+{
+    foo();
+}
+```
+
+Si se define la función en un archivo y se llama desde otro, la declaración debe aparecer en ambos.
+
+En el objetivo R8C se ignora este atributo.
+
+<!-- @atindex @code{interrupt}, M32C -->
+
+<!-- @item interrupt -->
+
+##### `interrupt`
+
+Este atributo se aplica a funciones.
+
+Indica que la función es un manejador de interrupciones. El compilador genera las secuencias de entrada y salida adecuadas.
+
+<!-- @anchor{M32R/D Function Attributes}
+@anchor{M32R/D Variable Attributes}
+@node M32R/D Attributes
+@subsubsection M32R/D Attributes -->
+
+#### Atributos de M32R/D
+
+El generador de código M32R/D admite los siguientes atributos:
+
+<!-- @atindex @code{interrupt}, M32R/D -->
+
+<!-- @item interrupt -->
+
+##### `interrupt`
+
+Este atributo se aplica a funciones.
+
+Indica que la función es un manejador de interrupciones. El compilador genera las secuencias de entrada y salida adecuadas.
+
+<!-- @atindex @code{model}, M32R/D
+@cindex function addressability on the M32R/D
+@cindex variable addressability on the M32R/D -->
+
+<!-- @item model (@var{model-name}) -->
+
+##### `model (model-name)`
+
+Este atributo se aplica a funciones y variables.
+
+En M32R/D establece cómo direccionar un objeto y el código generado para una función. Los valores de `model-name` son `small`, `medium` o `large`, según el modelo de código.
+
+Los objetos del modelo pequeño se sitúan en los 16 MB inferiores de memoria para poder cargar sus direcciones con `ld24`, y las funciones de ese modelo se pueden llamar con `bl`.
+
+Los objetos del modelo mediano pueden situarse en cualquier lugar del espacio de 32 bits. Se generan instrucciones `seth/add3` para cargar sus direcciones y se puede llamar a sus funciones con `bl`.
+
+Los objetos del modelo grande pueden situarse en cualquier lugar del espacio de 32 bits. Se usan instrucciones `seth/add3` para cargar sus direcciones. Puede que las funciones no estén al alcance de `bl`; el compilador genera la secuencia `seth/add3/jl`, mucho más lenta.
+
+<!-- @anchor{m68k Function Attributes}
+@node m68k Attributes
+@subsubsection m68k Attributes -->
+
+#### Atributos de m68k
+
+El generador de código m68k admite los siguientes atributos:
+
+<!-- @atindex @code{interrupt}, m68k
+@atindex @code{interrupt_handler}, m68k -->
+
+<!-- @item interrupt
+@itemx interrupt_handler -->
+
+##### `interrupt`
+
+##### `interrupt_handler`
+
+Estos atributos se aplican a funciones.
+
+Indican que la función es un manejador de interrupciones. El compilador genera las secuencias de entrada y salida adecuadas. Se puede utilizar cualquiera de los dos nombres.
+
+<!-- @atindex @code{interrupt_thread}, fido -->
+
+<!-- @item interrupt_thread -->
+
+##### `interrupt_thread`
+
+Este atributo se aplica a funciones.
+
+En fido, una subarquitectura de m68k, indica que el manejador de interrupciones está diseñado para ejecutarse como hilo. El compilador omite prólogo y epílogo y sustituye la instrucción de retorno por `sleep`. Solo está disponible en fido.
+
+<!-- @anchor{MicroBlaze Function Attributes}
+@node MicroBlaze Attributes
+@subsubsection MicroBlaze Attributes -->
+
+#### Atributos de MicroBlaze
+
+Estos atributos se admiten en objetivos MicroBlaze:
+
+<!-- @atindex @code{save_volatiles}, MicroBlaze -->
+
+<!-- @item save_volatiles -->
+
+##### `save_volatiles`
+
+Este atributo se aplica a funciones.
+
+Indica que la función es un manejador de interrupciones. El prólogo guarda todos los registros volátiles además de los no volátiles. Si es una función hoja, solo se guardan los volátiles que utiliza. Se genera un retorno de función normal en lugar de un retorno de interrupción.
+
+<!-- @atindex @code{break_handler}, MicroBlaze
+@cindex break handler functions -->
+
+<!-- @item break_handler -->
+
+##### `break_handler`
+
+Este atributo se aplica a funciones.
+
+Indica que la función es un manejador de ruptura. El compilador genera las secuencias de entrada y salida adecuadas. Se retorna de `break_handler` mediante `rtbd` en lugar de `rtsd`.
+
+```c
+void f () __attribute__ ((break_handler));
+```
+
+<!-- @atindex @code{interrupt_handler}, MicroBlaze
+@atindex @code{fast_interrupt}, MicroBlaze -->
+
+<!-- @item interrupt_handler
+@itemx fast_interrupt -->
+
+##### `interrupt_handler`
+
+##### `fast_interrupt`
+
+Estos atributos se aplican a funciones.
+
+Indican que la función es un manejador de interrupciones. Utilícese `fast_interrupt` para manejadores de baja latencia e `interrupt_handler` para los demás. En ambos casos GCC genera el prólogo adecuado y retorna del manejador con `rtid` en lugar de `rtsd`.
+
+<!-- @anchor{Microsoft Windows Function Attributes}
+@anchor{Microsoft Windows Variable Attributes} -->
+
+<!-- Bloque 0206, extend.texi 7577–7810 -->
+
+<!-- @node Microsoft Windows Attributes
+@subsubsection Microsoft Windows Attributes -->
+
+#### Atributos de Microsoft Windows
+
+<!-- @cindex @code{__declspec} -->
+
+En Microsoft Windows y Symbian OS, GCC admite `__declspec` además de `__attribute__` y la sintaxis de atributos estándar de C o C++, por compatibilidad con otros compiladores. La sintaxis de `__declspec` admitida por GCC es limitada; úsese solo como se documenta expresamente en este apartado.
+
+Los siguientes atributos están disponibles en Microsoft Windows y Symbian OS:
+
+<!-- @atindex @code{dllexport}, Microsoft Windows -->
+
+<!-- @item dllexport -->
+
+##### `dllexport`
+
+Este atributo se puede aplicar a funciones, variables y clases de C++.
+
+En Microsoft Windows y Symbian OS, `dllexport` hace que el compilador proporcione un puntero global a un puntero en una DLL. Así se puede referenciar mediante `dllimport`. En Windows, el nombre del puntero se forma uniendo `_imp__` y el nombre de la función o variable.
+
+Por compatibilidad con otros compiladores, `__declspec(dllexport)` puede usarse como sinónimo de `__attribute__ ((dllexport))`.
+
+En sistemas que admiten `visibility`, el atributo también implica la visibilidad predeterminada. Es un error indicar explícitamente cualquier otra.
+
+GCC emite por defecto todas las funciones en línea con `dllexport`. Esto puede aumentar el tamaño del archivo objeto. `-fno-keep-inline-dllexport` hace que GCC ignore el atributo para las funciones integradas en línea, salvo si se utiliza `-fkeep-inline-functions`.
+
+El atributo se ignora en símbolos indefinidos.
+
+En las clases de C++, marca como exportados los miembros de datos estáticos y las funciones miembro definidas no integradas en línea. Las constantes estáticas inicializadas dentro de la clase no se marcan, salvo si también se definen fuera de ella.
+
+En Microsoft Windows existen otras formas de incluir el símbolo en la tabla de exportaciones de la DLL: un archivo `.def` con una sección `EXPORTS` o, con GNU ld, la opción de enlazador `--export-all`.
+
+<!-- @atindex @code{dllimport}, Microsoft Windows -->
+
+<!-- @item dllimport -->
+
+##### `dllimport`
+
+Este atributo se aplica a funciones, variables y clases de C++.
+
+En Microsoft Windows y Symbian OS, `dllimport` hace que el compilador referencie una función o variable mediante un puntero global a un puntero configurado por la DLL que exporta el símbolo. Implica `extern`. En Windows, el nombre del puntero se forma uniendo `_imp__` y el nombre de la función o variable.
+
+Por compatibilidad con otros compiladores, `__declspec(dllimport)` equivale a `__attribute__ ((dllimport))`.
+
+En sistemas que admiten `visibility`, implica la visibilidad predeterminada. Es un error indicar explícitamente cualquier otra.
+
+Actualmente se ignora en funciones integradas en línea. Aplicarlo a la *definición* de un símbolo produce un error. Si luego se define un símbolo declarado previamente `dllimport`, el atributo se ignora en las referencias posteriores y se emite una advertencia. Una declaración posterior con `dllexport` también prevalece sobre él.
+
+En una clase C++ marca como importados los miembros de datos estáticos y las funciones miembro no integradas en línea. Se ignora en métodos virtuales para permitir generar tablas virtuales mediante rutinas intermediarias (thunks).
+
+En Symbian OS sobre SH, `dllimport` también puede exportar la tabla virtual y la información de tipos en tiempo de ejecución. Esto ocurre si la clase tiene un constructor importado con dllimport o una función virtual no pura ni en línea y, en cualquiera de esos casos, tiene además un constructor o destructor en línea y una función clave definida en la unidad de traducción actual.
+
+En Windows no es necesario usar `dllimport` con funciones, pero mejora ligeramente el rendimiento al eliminar un thunk de la DLL. Para variables importadas se puede prescindir de `dllimport` pasando `--enable-auto-import` al enlazador GNU. Si se usa el atributo en una variable, también se elimina un thunk de la DLL.
+
+Un inconveniente es que un puntero a una *variable* `dllimport` no se puede utilizar como dirección constante. En cambio, un puntero a una *función* `dllimport` puede usarse como inicializador constante; en ese caso se referencia la dirección de una función auxiliar de la biblioteca de importación. En Windows, `-mnop-fun-dllimport` desactiva el atributo para funciones.
+
+<!-- @atindex @code{selectany}, Microsoft Windows -->
+
+<!-- @item selectany -->
+
+##### `selectany`
+
+Este atributo se aplica a variables.
+
+`selectany` hace que una variable global inicializada se enlace una sola vez. Si el enlazador encuentra varias definiciones, elige la primera y descarta las demás. Como hace el compilador de Microsoft, se indica al enlazador que no advierta si las definiciones difieren en tamaño o contenido.
+
+Aunque se usa principalmente con tipos POD, también se puede aplicar a objetos globales de C++ inicializados por un constructor. En tal caso se emite código de inicialización y destrucción estáticas en cada unidad de traducción que define el objeto, pero las llamadas al constructor y destructor quedan protegidas por una variable de guarda que se enlaza una sola vez.
+
+`selectany` solo está disponible en objetivos Microsoft Windows. Por compatibilidad con otros compiladores, `__declspec (selectany)` se admite como sinónimo de `__attribute__ ((selectany))`.
+
+<!-- @atindex @code{shared}, Microsoft Windows -->
+
+<!-- @item shared -->
+
+##### `shared`
+
+Este atributo se aplica a variables.
+
+En Windows, además de colocar definiciones de variables en una sección con nombre, se puede compartir esa sección entre todas las instancias en ejecución de un ejecutable o DLL. Este ejemplo define datos compartidos poniéndolos en la sección `shared` y marcándola como compartible:
+
+```c
+int foo __attribute__((section ("shared"), shared)) = 0;
+
+int
+main()
+{
+  /* Read and write foo.  All running
+     copies see the same value.  */
+  return 0;
+}
+```
+
+Por cómo funciona el enlazador, `shared` solo se puede utilizar junto con `section` en una definición global completamente inicializada. Véase `section` para más información.
+
+`shared` solo está disponible en Microsoft Windows.
+
+<!-- @anchor{MIPS Function Attributes}
+@node MIPS Attributes
+@subsubsection MIPS Attributes -->
+
+#### Atributos de MIPS
+
+El generador de código MIPS admite los siguientes atributos:
+
+<!-- @atindex @code{interrupt}, MIPS -->
+
+<!-- @item interrupt -->
+
+##### `interrupt`
+
+Este atributo se aplica a funciones.
+
+Indica que la función es un manejador de interrupciones. El compilador genera las secuencias de entrada y salida adecuadas. Un argumento opcional describe el modo de interrupción. GCC presupone el modo de controlador externo de interrupciones (EIC), que puede fijarse explícitamente con `eic`. Si no se enmascaran las interrupciones, se copia el nivel de prioridad solicitado (IPL) al IPL actual, de modo que solo se habilitan las de mayor prioridad. Para usar interrupciones vectorizadas, indíquese `vector=[sw0|sw1|hw0|hw1|hw2|hw3|hw4|hw5]`. Esto cambia el comportamiento de las interrupciones no enmascaradas: GCC enmascara todas desde sw0 hasta el vector indicado, inclusive.
+
+<!-- @atindex @code{use_shadow_register_set}, MIPS -->
+
+<!-- @item use_shadow_register_set -->
+
+Los siguientes atributos permiten cambiar el comportamiento de un manejador de interrupciones:
+
+###### `use_shadow_register_set`
+
+Indica que el manejador usa un banco alternativo de registros en lugar de los registros de propósito general principales. El argumento opcional `intstack` indica que ese banco contiene un puntero de pila válido.
+
+<!-- @atindex @code{keep_interrupts_masked}, MIPS -->
+
+<!-- @item keep_interrupts_masked -->
+
+###### `keep_interrupts_masked`
+
+Este atributo se aplica a funciones.
+
+Indica a GCC que mantenga enmascaradas las interrupciones en toda la función. Sin él, intenta volver a habilitarlas durante la mayor parte posible de la ejecución.
+
+<!-- @atindex @code{use_debug_exception_return}, MIPS -->
+
+<!-- @item use_debug_exception_return -->
+
+###### `use_debug_exception_return`
+
+Este atributo se aplica a funciones.
+
+Indica a GCC que utilice `deret` para retornar. Los manejadores sin este atributo retornan con `eret`.
+
+Los atributos se pueden combinar, como se muestra aquí:
+
+```c
+void __attribute__ ((interrupt)) v0 ();
+void __attribute__ ((interrupt, use_shadow_register_set)) v1 ();
+void __attribute__ ((interrupt, keep_interrupts_masked)) v2 ();
+void __attribute__ ((interrupt, use_debug_exception_return)) v3 ();
+void __attribute__ ((interrupt, use_shadow_register_set,
+                     keep_interrupts_masked)) v4 ();
+void __attribute__ ((interrupt, use_shadow_register_set,
+                     use_debug_exception_return)) v5 ();
+void __attribute__ ((interrupt, keep_interrupts_masked,
+                     use_debug_exception_return)) v6 ();
+void __attribute__ ((interrupt, use_shadow_register_set,
+                     keep_interrupts_masked,
+                     use_debug_exception_return)) v7 ();
+void __attribute__ ((interrupt("eic"))) v8 ();
+void __attribute__ ((interrupt("vector=hw3"))) v9 ();
+```
+
+<!-- @cindex indirect calls, MIPS
+@atindex @code{long_call}, MIPS
+@atindex @code{short_call}, MIPS
+@atindex @code{near}, MIPS
+@atindex @code{far}, MIPS -->
+
+<!-- Bloque 0207, extend.texi 7811–8059 -->
+
+<!-- @item long_call
+@itemx short_call
+@itemx near
+@itemx far -->
+
+##### `long_call`
+
+##### `short_call`
+
+##### `near`
+
+##### `far`
+
+Estos atributos se aplican a funciones.
+
+Especifican cómo se llama a una función en MIPS y prevalecen sobre `-mlong-calls`; véanse las [opciones de MIPS](03-20-objetivos.md). `long_call` y `far` son sinónimos: el compilador carga siempre la dirección de la función en un registro y la llama usando ese registro. `short_call` y `near` son sinónimos con el efecto opuesto: las llamadas no PIC se deben efectuar con la instrucción `jal`, más eficiente.
+
+<!-- @atindex @code{mips16}, MIPS
+@atindex @code{nomips16}, MIPS -->
+
+<!-- @item mips16
+@itemx nomips16 -->
+
+##### `mips16`
+
+##### `nomips16`
+
+Estos atributos se aplican a funciones.
+
+En MIPS, `mips16` y `nomips16` activan o desactivan localmente la generación de código MIPS16. Se emite código MIPS16 para funciones marcadas `mips16` y no para las marcadas `nomips16`. Prevalecen sobre `-mips16` y `-mno-mips16` de la línea de órdenes. Véanse las [opciones de MIPS](03-20-objetivos.md).
+
+Al compilar archivos con código MIPS16 y código que no lo es, `__mips16` refleja el ajuste de línea de órdenes y no el de cada función. La combinación puede llevarse mal con algunas extensiones de GCC, como `__builtin_apply`. Véase [Construcción de llamadas](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Constructing-Calls.html).
+
+<!-- @atindex @code{micromips}, MIPS
+@atindex @code{nomicromips}, MIPS -->
+
+<!-- @item micromips, MIPS
+@itemx nomicromips, MIPS -->
+
+##### `micromips`
+
+##### `nomicromips`
+
+Estos atributos se aplican a funciones.
+
+En MIPS, `micromips` y `nomicromips` activan o desactivan localmente la generación de código microMIPS. Se emite código microMIPS para funciones marcadas `micromips` y no para las marcadas `nomicromips`. Prevalecen sobre `-mmicromips` y `-mno-micromips` de la línea de órdenes. Véanse las [opciones de MIPS](03-20-objetivos.md).
+
+Al compilar archivos con código microMIPS y código que no lo es, `__mips_micromips` refleja el ajuste de línea de órdenes y no el de cada función. La combinación puede llevarse mal con extensiones como `__builtin_apply`. Véase [Construcción de llamadas](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Constructing-Calls.html).
+
+<!-- @atindex @code{nocompression}, MIPS -->
+
+<!-- @item nocompression -->
+
+##### `nocompression`
+
+Este atributo se aplica a funciones.
+
+En MIPS, `nocompression` desactiva localmente la generación de código MIPS16 y microMIPS. Prevalece sobre `-mips16` y `-mmicromips` de la línea de órdenes. Véanse las [opciones de MIPS](03-20-objetivos.md).
+
+<!-- @atindex @code{use_hazard_barrier_return}, MIPS -->
+
+<!-- @item use_hazard_barrier_return -->
+
+##### `use_hazard_barrier_return`
+
+Este atributo se aplica a funciones.
+
+En lugar de una instrucción normal de retorno, indica al compilador que genere un retorno con barrera que resuelva todas las dependencias de ejecución e instrucciones pendientes durante el retorno.
+
+<!-- @atindex @code{code_readable}, MIPS -->
+
+<!-- @item code_readable -->
+
+##### `code_readable`
+
+Este atributo se aplica a funciones.
+
+En objetivos MIPS con direccionamiento relativo al contador de programa, permite controlar el direccionamiento de un objeto. Acepta un argumento opcional:
+
+<!-- @item no
+@item yes
+@item pcrel -->
+
+- `no`: la función no debe leer el flujo de instrucciones como datos.
+- `yes`: la función puede leer el flujo de instrucciones como datos.
+- `pcrel`: la función puede leerlo en modo relativo al contador de programa.
+
+Si no se indica el argumento, se utiliza `"yes"`.
+
+<!-- @anchor{MSP430 Function Attributes}
+@anchor{MSP430 Variable Attributes}
+@node MSP430 Attributes
+@subsubsection MSP430 Attributes -->
+
+#### Atributos de MSP430
+
+El generador de código MSP430 admite los siguientes atributos:
+
+<!-- @atindex @code{critical}, MSP430 -->
+
+<!-- @item critical -->
+
+##### `critical`
+
+Este atributo se aplica a funciones.
+
+Las funciones críticas desactivan las interrupciones al entrar y restauran su estado previo al salir. No pueden llevar `naked`, `reentrant` ni `interrupt`.
+
+El hardware MSP430 garantiza que las interrupciones se desactiven al entrar en funciones `interrupt` y que se restaure el estado anterior al salir. Por tanto, `critical` es redundante en ellas.
+
+<!-- @atindex @code{interrupt}, MSP430 -->
+
+<!-- @item interrupt -->
+
+##### `interrupt`
+
+Este atributo se aplica a funciones.
+
+Indica que la función es un manejador de interrupciones. El compilador genera las secuencias de entrada y salida adecuadas.
+
+El argumento opcional puede ser un nombre o un número. Un número indica la posición de la tabla de vectores (0–31) que se asigna al manejador. Un nombre se interpreta como nombre simbólico de la posición y debe corresponder a una entrada del guion de enlace. Por defecto, se reconocen `watchdog` para el vector 26, `nmi` para el 30 y `reset` para el 31.
+
+<!-- @atindex @code{reentrant}, MSP430 -->
+
+<!-- @item reentrant -->
+
+##### `reentrant`
+
+Este atributo se aplica a funciones.
+
+Las funciones reentrantes desactivan las interrupciones al entrar y las habilitan al salir. No pueden llevar `naked` ni `critical`, pero sí `interrupt`.
+
+<!-- @atindex @code{wakeup}, MSP430 -->
+
+<!-- @item wakeup -->
+
+##### `wakeup`
+
+Solo se aplica a funciones de interrupción. Se ignora sin aviso en otras funciones.
+
+Al salir, una función de interrupción con `wakeup` saca al procesador de cualquier estado de bajo consumo en el que se encuentre.
+
+<!-- @atindex @code{lower}, MSP430
+@atindex @code{upper}, MSP430
+@atindex @code{either}, MSP430 -->
+
+<!-- @item lower
+@itemx upper
+@itemx either -->
+
+##### `lower`
+
+##### `upper`
+
+##### `either`
+
+Estos atributos se aplican a funciones y variables.
+
+En MSP430, indican si la función o variable debe situarse en memoria baja o alta, o si lo decide el enlazador. Solo tienen efecto al compilar para MSP430X con el modelo de memoria grande.
+
+Se utilizan con un guion de enlace ampliado para indicar dónde colocar las secciones con prefijos `.lower` y `.upper`. Por ejemplo, además de situar `.data`, el guion sitúa `.lower.data` y `.upper.data`. Se pretende que las secciones `lower` vayan a una región pequeña pero de acceso más fácil, y las secciones superiores a una mayor pero de acceso más lento.
+
+`either` indica al enlazador que coloque el objeto en la sección `lower` correspondiente si hay espacio. Si no lo hay, lo sitúa en `upper`. El algoritmo no busca una distribución óptima de las secciones `lower`: hace una sola pasada sobre los objetos. `-ffunction-sections` y `-fdata-sections` pueden facilitar la colocación al producir regiones más pequeñas.
+
+`lower` tiene funciones adicionales cuando se aplica a variables.
+
+Si se ha pasado `-mdata-region=` con `upper,either,none` o se ha aplicado `section` a una variable, el compilador genera instrucciones 430X para manejarla. Debe suponer que la variable podría estar en la región alta (por encima de 0xFFFF). `lower` indica que está en la memoria baja y que es seguro usar instrucciones 430. Si se aplica `section`, se utiliza el nombre de sección indicado, sin añadir el prefijo `.lower`.
+
+<!-- @anchor{NDS32 Function Attributes}
+@node NDS32 Attributes
+@subsubsection NDS32 Attributes -->
+
+#### Atributos de NDS32
+
+El generador de código NDS32 admite los siguientes atributos:
+
+<!-- @atindex @code{exception}, NDS32
+@cindex exception handler functions, NDS32 -->
+
+<!-- @item exception -->
+
+##### `exception`
+
+Este atributo se aplica a funciones.
+
+En NDS32 indica que la función es un manejador de excepciones. El compilador genera las secciones correspondientes para este tipo de manejador.
+
+<!-- @atindex @code{interrupt}, NDS32 -->
+
+<!-- @item interrupt -->
+
+##### `interrupt`
+
+Este atributo se aplica a funciones.
+
+<!-- @atindex @code{nested}, NDS32
+@atindex @code{not_nested}, NDS32
+@atindex @code{nested_ready}, NDS32
+@atindex @code{save_all}, NDS32
+@atindex @code{partial_save}, NDS32 -->
+
+<!-- @item nested
+@item not_nested
+@item nested_ready
+@item save_all
+@item partial_save -->
+
+En NDS32 indica que la función es un manejador de interrupciones. El compilador genera las secciones correspondientes. Se pueden usar los siguientes atributos para cambiar su comportamiento:
+
+- `nested`: la rutina de servicio de interrupción se puede interrumpir.
+- `not_nested`: la rutina de servicio de interrupción no se puede interrumpir.
+- `nested_ready`: la rutina se puede interrumpir después de activar `PSW.GIE` (habilitación global de interrupciones). Así puede ejecutar un fragmento crítico breve antes de habilitarlas.
+- `save_all`: el sistema ayuda a guardar todos los registros en la pila antes de entrar al manejador.
+- `partial_save`: el sistema ayuda a guardar en la pila los registros de la función llamante antes de entrar al manejador.
+
+<!-- @atindex @code{reset}, NDS32
+@cindex reset handler functions -->
+
+**Punto de continuación:** bloque `0208`, desde la línea 8060 de `extend.texi`, inicio de `reset` en NDS32.
 
 ---
 

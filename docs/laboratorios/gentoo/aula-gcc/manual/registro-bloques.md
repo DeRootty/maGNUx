@@ -205,8 +205,16 @@
 | 0197 | extend.texi, 5061–5313, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#transparent_union) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 | 0198 | extend.texi, 5314–5581, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#vector_size-bytes) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 | 0199 | extend.texi, 5582–5875, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#zero_call_used_regs-choice) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0200 | extend.texi, 5876–6135, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#atributos-de-aarch64) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0201 | extend.texi, 6136–6440, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#atributos-de-arc) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0202 | extend.texi, 6441–6720, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#atributos-de-avr) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0203 | extend.texi, 6721–7010, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#atributos-de-blackfin) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0204 | extend.texi, 7011–7323, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#atributos-de-ia-64) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0205 | extend.texi, 7324–7576, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#atributos-de-loongarch) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0206 | extend.texi, 7577–7810, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#atributos-de-microsoft-windows) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0207 | extend.texi, 7811–8059, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#atributos-de-mips) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 
-**Próximo:** [0200-06-extend.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/06/0200-06-extend.texi), líneas 5876–6135 (comienza `branch-protection` de AArch64, apartado 6.4).
+**Próximo:** [0208-06-extend.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/06/0208-06-extend.texi), líneas 8060–8338 (comienza `reset` de NDS32, apartado 6.4).
 
 La sección 3.20 queda completa según la cola. Los cinco adjuntos 0160–0164 coinciden con la rama de exportación y con el tramo correspondiente del original. Siguen pendientes la revisión humana, el cotejo íntegro con el HTML oficial y la reconstrucción de los índices generales.
 
@@ -225,3 +233,5 @@ Traducción parcial del capítulo 6: los ocho adjuntos coinciden con la rama de 
 Corte 0184–0191 de los atributos comunes: los ocho adjuntos coinciden con la rama de exportación y con el Texinfo de GCC 16.1.0. Se conservan las entradas de índice, las opciones, 74 formas de atributos y 37 ejemplos. Se deja en 0191 la entrada de índice de `nonstring`, cuya descripción empieza en 0192. Quedan pendientes el cotejo íntegro con el HTML oficial y la revisión humana.
 
 El corte 0192–0199 termina los atributos comunes e inicia los específicos de AArch64. Los ocho adjuntos coinciden con la exportación y con el Texinfo de GCC 16.1.0. Se conservan las entradas de índice, las opciones, los 43 ejemplos y la nota sobre registros alterables por la llamada. En `no-strict-align` se conserva la referencia a accesos alineados tal como figura en la fuente; queda como incidencia para revisión. Sigue pendiente el cotejo íntegro con el HTML oficial y la revisión humana.
+
+El corte 0200–0207 completa AArch64 y avanza hasta los manejadores de interrupción de NDS32. Los ocho adjuntos coinciden con la exportación y con el Texinfo de GCC 16.1.0. Se conservan las entradas de índice, las opciones y los 34 ejemplos. En la descripción de `no-strict-align` de LoongArch se mantiene la referencia del original a accesos alineados, como incidencia para revisión. Sigue pendiente el cotejo íntegro con el HTML oficial y la revisión humana.
