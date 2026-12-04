@@ -283,8 +283,16 @@
 | 0275 | extend.texi, 16180–16330, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 7](07-funciones-integradas.md#bloque-0275) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 | 0276 | extend.texi, 16331–16543, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 7](07-funciones-integradas.md#bloque-0276) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 | 0277 | extend.texi, 16544–16730, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 7](07-funciones-integradas.md#bloque-0277) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0278 | extend.texi, 16731–16953, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 7](07-funciones-integradas.md#bloque-0278) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0279 | extend.texi, 16954–17172, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 7](07-funciones-integradas.md#bloque-0279) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0280 | extend.texi, 17173–17395, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 7](07-funciones-integradas.md#bloque-0280) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0281 | extend.texi, 17396–17558, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 7](07-funciones-integradas.md#bloque-0281) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0282 | extend.texi, 17559–17763, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 7](07-funciones-integradas.md#bloque-0282) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0283 | extend.texi, 17764–17998, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 7](07-funciones-integradas.md#bloque-0283) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0284 | extend.texi, 17999–18231, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 7](07-funciones-integradas.md#bloque-0284) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0285 | extend.texi, 18232–18499, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 7](07-funciones-integradas.md#bloque-0285) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 
-**Próximo:** [0278-07-extend.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/07/0278-07-extend.texi), líneas 16731–16953 (interfaces internas para el borrado de la pila, `strub`, 7.7).
+**Próximo:** [0286-07-extend.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/07/0286-07-extend.texi), líneas 18500–18776 (continuación de `__builtin_prefetch` y de 7.12).
 
 La sección 3.20 queda completa según la cola. Los cinco adjuntos 0160–0164 coinciden con la rama de exportación y con el tramo correspondiente del original. Siguen pendientes la revisión humana, el cotejo íntegro con el HTML oficial y la reconstrucción de los índices generales.
 
@@ -323,3 +331,5 @@ El corte 0256–0263 concluye las restricciones específicas de máquina y tradu
 El corte 0264–0269 completa 6.11, traduce los apartados 6.12 y 6.13 y cierra la traducción directa del capítulo 6 según la cola de GCC 16.1.0. Se cotejaron los seis adjuntos con la exportación y con el Texinfo. Se conservan los 63 bloques de ejemplos y salida, las 89 entradas de índice, las referencias y la nota sobre el salto calculado en Fortran. Se marca para revisión la alusión del original a dialectos de C anteriores a C++11 en el apartado de `enum`. Quedan pendientes la revisión humana, el cotejo HTML íntegro y la reconstrucción de los índices generales.
 
 El corte 0270–0277 abre el capítulo 7 y traduce los apartados 7.1–7.6. Se cotejaron los ocho adjuntos con la exportación y con GCC 16.1.0. Se conservan las 145 firmas (incluidas las variantes), las 437 entradas de índice, las listas de funciones y los 9 ejemplos o bloques de código. Quedan pendientes la revisión humana, el cotejo HTML íntegro y la reconstrucción de los índices generales.
+
+El corte 0278–0285 traduce los apartados 7.7–7.11 e inicia 7.12, que queda en `__builtin_prefetch`. Se cotejaron los ocho adjuntos con la exportación y con GCC 16.1.0. Se conservan las 75 firmas, las 25 entradas de índice y los 43 bloques de ejemplos o salida. Se mantuvo la referencia a `untrusted_value` del original aunque el ejemplo usa `untrusted_index`. Se consultó el HTML oficial de las operaciones `__atomic` y de 7.12; quedan pendientes la revisión humana y el cotejo íntegro.

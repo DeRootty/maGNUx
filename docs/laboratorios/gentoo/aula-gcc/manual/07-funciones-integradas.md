@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0270–0277 (apartados 7.1–7.6). Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Built-in-Functions.html).  
-**Original:** [extend.texi, líneas 14912–16730](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L14912-L16730), blob `47e0865c676c76377e411543cf44cea5270b6176`.  
+**Estado:** traducción parcial, bloques 0270–0285 (apartados 7.1–7.11 y parte de 7.12, hasta `__builtin_prefetch`). Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Built-in-Functions.html).  
+**Original:** [extend.texi, líneas 14912–18499](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L14912-L18499), blob `47e0865c676c76377e411543cf44cea5270b6176`.  
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0270, extend.texi 14912–15390 -->
@@ -49,6 +49,12 @@ Salvo las que tienen un equivalente en una biblioteca, como las [funciones de la
 - [7.4. Saltos no locales](#74-saltos-no-locales)
 - [7.5. Construcción de llamadas a funciones](#75-construcción-de-llamadas-a-funciones)
 - [7.6. Direcciones de retorno y de marco de una función](#76-direcciones-de-retorno-y-de-marco-de-una-función)
+- [7.7. Interfaces internas para el borrado de la pila](#77-interfaces-internas-para-el-borrado-de-la-pila)
+- [7.8. Uso de instrucciones vectoriales mediante funciones integradas](#78-uso-de-instrucciones-vectoriales-mediante-funciones-integradas)
+- [7.9. Funciones integradas para el acceso atómico a memoria](#79-funciones-integradas-para-el-acceso-atómico-a-memoria)
+- [7.10. Comprobación del tamaño de objetos](#710-comprobación-del-tamaño-de-objetos)
+- [7.11. Funciones integradas de asignación y desasignación en C++](#711-funciones-integradas-de-asignación-y-desasignación-en-c)
+- [7.12. Otras funciones integradas de GCC](#712-otras-funciones-integradas-de-gcc)
 
 <!-- @node Library Builtins -->
 
@@ -2303,7 +2309,1440 @@ Las zonas rojas que solo pueden usar funciones hoja también se consideran modif
 
 <!-- @end deftypefn -->
 
-**Punto de continuación:** bloque `0278`, a partir de la línea 16731 de `extend.texi`, interfaces internas para el borrado de la pila (`strub`).
+<!-- Bloque 0278, extend.texi 16731–16953 -->
+
+<a id="bloque-0278"></a>
+
+<!-- @node Stack Scrubbing -->
+
+<!-- @section Stack scrubbing internal interfaces -->
+
+## 7.7. Interfaces internas para el borrado de la pila
+
+El borrado de la pila requiere la cooperación entre un contexto `strub`, es decir, una función cuyo marco de pila se pone a cero, y las funciones que lo llaman. El llamante inicializa una marca de pila, el contexto `strub` la actualiza según la pila que use y el llamante pone a cero la zona correspondiente cuando recupera el control, tanto si la función retorna como si se produce una excepción.
+
+Cada paso se realiza mediante una llamada a una función integrada distinta. GCC inserta esas llamadas automáticamente en respuesta a los atributos `strub` y a las opciones de la línea de órdenes. No está previsto invocarlas explícitamente en el código fuente.
+
+Las funciones que implementan estas operaciones están en libgcc. Según el nivel de optimización, se expanden internamente, se ajustan al integrar funciones en línea y, a veces, se combinan o se aplazan. Por ejemplo, se puede pasar a las funciones llamadas la marca que proporcionó el llamante u omitir el borrado de zonas que borrará este. Así se permiten llamadas en cola y se reduce el tamaño del código.
+
+<!-- @deftypefn {Built-in Function} {void} __builtin___strub_enter (void **@var{wmptr}) -->
+
+**`void __builtin___strub_enter (void **wmptr)`**
+
+Inicializa una variable `watermark` con la cima actual de la pila. Se inserta una llamada antes de entrar en un contexto `strub`. Si la optimización está desactivada, permanece como llamada a función.
+
+<!-- @end deftypefn -->
+
+<!-- @deftypefn {Built-in Function} {void} __builtin___strub_update (void **@var{wmptr}) -->
+
+**`void __builtin___strub_update (void **wmptr)`**
+
+Actualiza la variable `watermark` con la cima actual de la pila si esta rebasa la marca anterior. Se inserta dentro de contextos `strub` cada vez que se pueda haber usado más espacio de pila. En niveles de optimización inferiores a 2 permanece como llamada a función.
+
+<!-- @end deftypefn -->
+
+<!-- @deftypefn {Built-in Function} {void} __builtin___strub_leave (void **@var{wmptr}) -->
+
+**`void __builtin___strub_leave (void **wmptr)`**
+
+Sobrescribe la zona de memoria entre la cima actual de la pila y la dirección que indica `watermark`. Se inserta una llamada después de salir de un contexto `strub`. En niveles de optimización inferiores a 3 permanece como llamada a función; en el nivel 2 se ejecuta bajo una condición.
+
+<!-- @end deftypefn -->
+
+<!-- @node Vector Extensions -->
+
+<!-- @section Using Vector Instructions through Built-in Functions -->
+
+## 7.8. Uso de instrucciones vectoriales mediante funciones integradas
+
+En algunos objetivos, el repertorio de instrucciones incluye instrucciones vectoriales SIMD, que operan a la vez sobre varios valores contenidos en un registro grande. Por ejemplo, en x86 se pueden usar así las extensiones MMX, 3DNow! y SSE.
+
+El primer paso para usar estas extensiones es proporcionar los tipos de datos necesarios mediante un `typedef` adecuado:
+
+```c
+typedef int v4si __attribute__ ((vector_size (16)));
+```
+
+<!-- @noindent -->
+
+`int` especifica el **tipo base**, que también puede indicarse mediante un `typedef`. El atributo especifica el tamaño del vector en bytes. En el ejemplo, el compilador asigna a `v4si` un modo de 16 bytes dividido en unidades de tamaño `int`. Con un `int` de 32 bits, resulta un vector de cuatro elementos de cuatro bytes, y el modo de `foo` es `V4SI`.
+
+El atributo `vector_size` solo se aplica a tipos escalares enteros y de coma flotante, aunque con esta construcción se permiten arrays, punteros y valores de retorno de funciones. Actualmente solo se admiten tamaños cuyo cociente con el tamaño del tipo base sea una potencia de dos positiva.
+
+Todos los tipos enteros básicos se pueden usar como tipos base, con signo o sin él: `char`, `short`, `int`, `long` y `long long`. También se pueden construir tipos vectoriales de coma flotante con `float` y `double`.
+
+Si la combinación no es válida para la arquitectura, GCC sintetiza las instrucciones usando un modo más estrecho. Por ejemplo, si la arquitectura no admite ese tipo SIMD concreto, para una variable `V4SI` se genera código que usa cuatro valores `SI`.
+
+Con estos tipos se admite un subconjunto de las operaciones normales de C. Actualmente pueden usarse `+`, `-`, `*`, `/`, el menos unario, `^`, `|`, `&`, `~` y `%`.
+
+Las operaciones se comportan como en los `valarray` de C++. La suma se define como la suma de los elementos correspondientes de los operandos. En el código siguiente, cada uno de los cuatro elementos de `a` se suma al correspondiente de `b` y el vector resultante se guarda en `c`.
+
+```c
+typedef int v4si __attribute__ ((vector_size (16)));
+
+v4si a, b, c;
+
+c = a + b;
+```
+
+La resta, la multiplicación, la división y las operaciones lógicas funcionan de forma parecida. Con el menos unario o el complemento, cada elemento del vector resultante es el negativo o el complemento de su elemento correspondiente en el operando.
+
+Los operadores de desplazamiento `<<` y `>>` se pueden usar en vectores de enteros. La operación se define como `{a0, a1, ..., an} >> {b0, b1, ..., bn} == {a0 >> b0, a1 >> b1, ..., an >> bn}`. A diferencia de OpenCL, los valores de `b` no se reducen implícitamente módulo el ancho en bits `B` del tipo base. El comportamiento es indefinido si algún `bi` es mayor o igual que `B`.
+
+A diferencia de las operaciones escalares de C y C++, los operandos de operaciones vectoriales enteras no sufren promociones enteras.
+
+Los operandos de las operaciones vectoriales binarias deben tener el mismo número de elementos.
+
+Por comodidad, una operación vectorial binaria admite un operando escalar. En ese caso, el compilador lo transforma en un vector cuyos elementos tienen todos el valor escalar. Solo lo hace si el escalar se puede convertir con seguridad al tipo de los elementos del vector. Considérese este código:
+
+```c
+typedef int v4si __attribute__ ((vector_size (16)));
+
+v4si a, b, c;
+long l;
+
+a = b + 1;    /* a = b + {1,1,1,1}; */
+a = 2 * b;    /* a = {2,2,2,2} * b; */
+
+a = l + a;    /* Error, cannot convert long to int. */
+```
+
+Se puede indexar un vector como si fuera un array con el mismo número de elementos y tipo base. Un acceso fuera de los límites provoca comportamiento indefinido en tiempo de ejecución. `-Warray-bounds` permite advertir de esos accesos en vectores.
+
+Los vectores se pueden comparar con los operadores habituales `==`, `!=`, `<`, `<=`, `>` y `>=`. Los operandos pueden ser expresiones vectoriales de tipos enteros o reales, pero no se admite mezclar ambos tipos en la misma comparación. El resultado tiene el mismo ancho y número de elementos que los operandos y un tipo de elemento entero con signo.
+
+La comparación se hace elemento a elemento. Produce 0 si es falsa y −1 si es verdadera, es decir, una constante del tipo adecuado con todos los bits a uno. Considérese este ejemplo:
+
+```c
+typedef int v4si __attribute__ ((vector_size (16)));
+
+v4si a = {1,2,3,4};
+v4si b = {3,2,1,4};
+v4si c;
+
+c = a >  b;     /* The result would be {0, 0,-1, 0}  */
+c = a == b;     /* The result would be {0,-1, 0,-1}  */
+```
+
+En C++ se admite el operador ternario `?:`. En `a?b:c`, si `b` y `c` son vectores del mismo tipo y `a` es un vector entero con el mismo número de elementos del mismo tamaño, se evalúan los tres argumentos y se obtiene `{a[0]?b[0]:c[0], a[1]?b[1]:c[1], ...}`. A diferencia de OpenCL, `a` se interpreta como `a != 0`, no como `a < 0`. Como en las operaciones binarias, se admite que uno de `b` o `c` sea un escalar, que se transforma en vector. Si ambos son escalares y el tipo de `true?b:c` tiene el mismo tamaño que el elemento de `a`, se convierten en vectores con elementos de ese tipo y con el mismo número de elementos que `a`.
+
+En C++ se admiten para vectores los operadores lógicos `!`, `&&` y `||`. `!v` equivale a `v == 0`; `a && b`, a `a!=0 & b!=0`; y `a || b`, a `a!=0 | b!=0`. Si se mezcla un escalar `s` con un vector `v`, `s && v` equivale a `s?v!=0:0`, con evaluación en cortocircuito, y `v && s` equivale a `v!=0 & (s?-1:0)`.
+
+<!-- @findex __builtin_shuffle -->
+
+Las funciones `__builtin_shuffle (vec, mask)` y `__builtin_shuffle (vec0, vec1, mask)` permiten permutar elementos de uno o dos vectores. Devuelven un vector del mismo tipo que los vectores de entrada. `mask` es un vector entero con el mismo ancho (`W`) y número de elementos (`N`) que el vector de salida.
+
+Los elementos se numeran en orden de memoria: los de `vec0` desde cero y los de `vec1` desde `N`. Los elementos de `mask` se toman módulo `N` con un solo vector y módulo `2*N` con dos.
+
+Considérese el siguiente ejemplo:
+
+```c
+typedef int v4si __attribute__ ((vector_size (16)));
+
+v4si a = {1,2,3,4};
+v4si b = {5,6,7,8};
+v4si mask1 = {0,1,1,3};
+v4si mask2 = {0,4,2,5};
+v4si res;
+
+res = __builtin_shuffle (a, mask1);       /* res is {1,2,2,4}  */
+res = __builtin_shuffle (a, b, mask2);    /* res is {1,5,3,6}  */
+```
+
+`__builtin_shuffle` es intencionadamente compatible en semántica con `shuffle` y `shuffle2` de OpenCL.
+
+<!-- Bloque 0279, extend.texi 16954–17172 -->
+
+<a id="bloque-0279"></a>
+
+Se pueden declarar variables y usarlas en llamadas, retornos, asignaciones y algunas conversiones explícitas. Los tipos vectoriales pueden ser tipos de retorno o de argumento de una función. Se permiten conversiones explícitas entre vectores del mismo tamaño y, de hecho, también entre un vector y otros tipos de datos de igual tamaño.
+
+No se pueden combinar en una operación vectores de distinta longitud o distinto carácter con o sin signo sin una conversión explícita.
+
+<!-- @findex __builtin_shufflevector -->
+
+También se pueden permutar vectores mediante `__builtin_shufflevector (vec1, vec2, index...)`. `vec1` y `vec2` deben ser expresiones de tipo vectorial con tipos de elemento compatibles. El resultado tiene su mismo tipo de elemento y tantos elementos como índices se indiquen.
+
+Los argumentos `index` son enteros que seleccionan qué elementos de los dos primeros vectores se extraen para producir el nuevo vector. Se numeran de forma continua desde el primer vector hasta el segundo. Un índice de −1 indica que el valor del elemento de salida es indiferente: GCC puede elegirlo libremente para optimizar la secuencia de instrucciones de la permutación.
+
+Considérese este ejemplo:
+
+```c
+typedef int v4si __attribute__ ((vector_size (16)));
+typedef int v8si __attribute__ ((vector_size (32)));
+
+v8si a = {1,-2,3,-4,5,-6,7,-8};
+v4si b = __builtin_shufflevector (a, a, 0, 2, 4, 6); /* b is {1,3,5,7} */
+v4si c = {-2,-4,-6,-8};
+v8si d = __builtin_shufflevector (c, b, 4, 0, 5, 1, 6, 2, 7, 3); /* d is a */
+```
+
+<!-- @findex __builtin_convertvector -->
+
+`__builtin_convertvector (vec, vectype)` convierte vectores. `vec` debe ser una expresión vectorial entera o de coma flotante y `vectype`, un tipo vectorial entero o de coma flotante con el mismo número de elementos. El resultado es de tipo `vectype` y equivale a convertir explícitamente en C cada elemento de `vec` al tipo de elemento de `vectype`.
+
+Considérese este ejemplo:
+
+```c
+typedef int v4si __attribute__ ((vector_size (16)));
+typedef float v4sf __attribute__ ((vector_size (16)));
+typedef double v4df __attribute__ ((vector_size (32)));
+typedef unsigned long long v4di __attribute__ ((vector_size (32)));
+
+v4si a = {1,-2,3,-4};
+v4sf b = {1.5f,-2.5f,3.f,7.f};
+v4di c = {1ULL,5ULL,0ULL,10ULL};
+v4sf d = __builtin_convertvector (a, v4sf); /* d is {1.f,-2.f,3.f,-4.f} */
+/* Equivalent of:
+   v4sf d = { (float)a[0], (float)a[1], (float)a[2], (float)a[3] }; */
+v4df e = __builtin_convertvector (a, v4df); /* e is {1.,-2.,3.,-4.} */
+v4df f = __builtin_convertvector (b, v4df); /* f is {1.5,-2.5,3.,7.} */
+v4si g = __builtin_convertvector (f, v4si); /* g is {1,-2,3,7} */
+v4si h = __builtin_convertvector (c, v4si); /* h is {1,5,0,10} */
+```
+
+<!-- @cindex vector types, using with x86 intrinsics -->
+
+A veces conviene combinar operaciones vectoriales genéricas, para mayor claridad, con funciones intrínsecas de una máquina que dan acceso a instrucciones no expuestas por las funciones integradas genéricas. En x86, las intrínsecas de vectores enteros suelen usar siempre `__m128i`, sea cual sea la interpretación del vector. Por ello, hay que convertir sus argumentos y resultados desde o hacia otros tipos vectoriales. En C puede usarse una `union`:
+
+<!-- @c In C++ such type punning via a union is not allowed by the language -->
+
+```c
+#include <immintrin.h>
+
+typedef unsigned char u8x16 __attribute__ ((vector_size (16)));
+typedef unsigned int  u32x4 __attribute__ ((vector_size (16)));
+
+typedef union {
+        __m128i mm;
+        u8x16   u8;
+        u32x4   u32;
+} v128;
+```
+
+<!-- @noindent -->
+
+para variables que sirvan tanto con operadores integrados como con funciones intrínsecas de x86:
+
+```c
+v128 x, y = { 0 };
+memcpy (&x, ptr, sizeof x);
+y.u8  += 0x80;
+x.mm  = _mm_adds_epu8 (x.mm, y.mm);
+x.u32 &= 0xffffff;
+
+/* Instead of a variable, a compound literal may be used to pass the
+   return value of an intrinsic call to a function expecting the union: */
+v128 foo (v128);
+x = foo ((v128) {_mm_adds_epu8 (x.mm, y.mm)});
+@c This could be done implicitly with __attribute__((transparent_union)),
+@c but GCC does not accept it for unions of vector types (PR 88955).
+```
+
+<!-- @node Atomic Memory Access -->
+
+<!-- @section Builtins for Atomic Memory Access -->
+
+## 7.9. Funciones integradas para el acceso atómico a memoria
+
+<!-- @cindex atomic memory access builtins -->
+
+<!-- @cindex builtins for atomic memory access -->
+
+GCC admite dos familias de funciones integradas para el acceso atómico a memoria. Las `__atomic` proporcionan el soporte subyacente a la biblioteca de operaciones atómicas de C++11 y son la interfaz recomendada si no se puede usar directamente esa biblioteca. Las `__sync` implementan la especificación de la pSABI de Intel IA-64 y se conservan sobre todo para código antiguo.
+
+<!--
+@menu
+* __atomic Builtins::   Atomic built-in functions with memory model.
+* __sync Builtins::     Legacy built-in functions for atomic memory access.
+@end menu
+-->
+
+<!-- @node __atomic Builtins -->
+
+<!-- @subsection Built-in Functions for Memory Model Aware Atomic Operations -->
+
+### 7.9.1. Funciones integradas para operaciones atómicas con modelo de memoria
+
+<!-- @cindex C++11 memory model -->
+
+<!-- @cindex __atomic builtins -->
+
+Estas funciones se ajustan aproximadamente a los requisitos del modelo de memoria de C++11. Todas llevan el prefijo `__atomic` y la mayoría están sobrecargadas para trabajar con varios tipos.
+
+Están destinadas a sustituir a `__sync`. La diferencia principal es que el orden de memoria solicitado se pasa como parámetro. En código nuevo se debe usar siempre `__atomic` en lugar de `__sync`.
+
+Las funciones `__atomic` suponen que el programa se ajusta al modelo de memoria de C++11 y, en particular, que no tiene carreras de datos. Para los requisitos exactos, véase la norma C++11.
+
+`__atomic` admite tipos escalares enteros y de puntero de 1, 2, 4 u 8 bytes. También admite enteros de 16 bytes si la arquitectura admite [`__int128`](06-extensiones-c.md).
+
+Las cuatro funciones no aritméticas (carga, almacenamiento, intercambio y comparación e intercambio) tienen una versión genérica que admite cualquier tipo. Si el tamaño concreto lo permite, usan una función integrada sin bloqueos; si no, dejan una llamada externa que se resuelve en tiempo de ejecución. La llamada conserva el formato y añade al principio un parámetro `size_t` que indica el tamaño del objeto apuntado. Todos los objetos deben tener el mismo tamaño.
+
+Se pueden especificar seis órdenes de memoria, correspondientes a los de igual nombre en C++11. Para la definición detallada, consúltese la norma o la [wiki de sincronización atómica de GCC](https://gcc.gnu.org/wiki/Atomic/GCCMM/AtomicSync). Algunos objetivos admiten además órdenes específicos de su arquitectura; véase su documentación.
+
+Una operación atómica puede restringir la reordenación del código y traducirse en instrucciones de sincronización entre hilos, como una barrera. El grado depende del orden de memoria, que se enumera aquí aproximadamente de menor a mayor fuerza. Estas descripciones solo ilustran los efectos: la semántica precisa es la del modelo de memoria de C++11.
+
+<!-- @table  @code -->
+
+<!-- @item __ATOMIC_RELAXED -->
+
+**`__ATOMIC_RELAXED`**
+
+No impone restricciones de orden entre hilos.
+
+<!-- @item __ATOMIC_CONSUME -->
+
+**`__ATOMIC_CONSUME`**
+
+Actualmente se implementa con el orden más fuerte `__ATOMIC_ACQUIRE`, debido a una carencia en la semántica de `memory_order_consume` de C++11.
+
+<!-- @item __ATOMIC_ACQUIRE -->
+
+**`__ATOMIC_ACQUIRE`**
+
+Establece una relación de precedencia entre hilos desde el almacenamiento con semántica de liberación, o más fuerte, hasta esta carga con adquisición. Puede impedir que se adelante código a antes de la operación.
+
+<!-- @item __ATOMIC_RELEASE -->
+
+**`__ATOMIC_RELEASE`**
+
+Establece una relación de precedencia entre hilos hasta las cargas con semántica de adquisición, o más fuerte, que leen de este almacenamiento con liberación. Puede impedir que se retrase código a después de la operación.
+
+<!-- @item __ATOMIC_ACQ_REL -->
+
+**`__ATOMIC_ACQ_REL`**
+
+Combina los efectos de `__ATOMIC_ACQUIRE` y `__ATOMIC_RELEASE`.
+
+<!-- @item __ATOMIC_SEQ_CST -->
+
+**`__ATOMIC_SEQ_CST`**
+
+Impone un orden total con todas las demás operaciones `__ATOMIC_SEQ_CST`.
+
+<!-- @end table -->
+
+En el modelo de memoria de C++11, las **barreras**, como `__atomic_thread_fence`, surten efecto en combinación con otras operaciones atómicas sobre ubicaciones concretas de memoria, como cargas atómicas. Las operaciones sobre una ubicación concreta no necesariamente afectan a las demás de la misma manera.
+
+Se recomienda que cada arquitectura aporte sus propios patrones para las funciones atómicas. Si el objetivo no proporciona un patrón, se recurre a las funciones originales `__sync`, que no incorporan el modelo de memoria, y se añaden las barreras de sincronización que hagan falta para obtener el comportamiento correcto. Se aplican entonces las mismas restricciones que a esas funciones.
+
+Si no hay patrón o mecanismo para generar una secuencia sin bloqueos, se llama a una rutina externa con los mismos parámetros, que se resuelve en tiempo de ejecución.
+
+Al implementar los patrones se puede ignorar el parámetro de orden si el patrón siempre aplica el orden más estricto, `__ATOMIC_SEQ_CST`. Esto satisface los demás órdenes, aunque puede ser menos eficiente que implementar específicamente sus requisitos menos estrictos.
+
+<!-- Bloque 0280, extend.texi 17173–17395 -->
+
+<a id="bloque-0280"></a>
+
+C++11 permite determinar el orden de memoria en tiempo de ejecución en lugar de hacerlo al compilar. Estas funciones convierten cualquier valor determinado en ejecución a `__ATOMIC_SEQ_CST`, en vez de llamar a una biblioteca en ejecución o insertar un `switch`. Es conforme a la norma, seguro y, por ahora, lo más sencillo.
+
+El parámetro es un `int` con signo. Solo sus 16 bits bajos se reservan al orden de memoria. El resto se reserva al objetivo y debe valer cero. Los valores atómicos predefinidos garantizan el uso correcto.
+
+<!-- @anchor{x86 specific memory model extensions for transactional memory} -->
+
+<!-- @cindex x86 transactional memory extensions -->
+
+<!-- @cindex transactional memory extensions for x86 -->
+
+x86 admite modificadores adicionales de orden de memoria para marcar secciones críticas que pueden elidir bloqueos en hardware. Se pueden combinar con un orden estándar mediante OR bit a bit.
+
+<!-- @table @code -->
+
+<!-- @item __ATOMIC_HLE_ACQUIRE -->
+
+**`__ATOMIC_HLE_ACQUIRE`**
+
+Inicia la elisión de bloqueo sobre una variable de bloqueo. El orden debe ser `__ATOMIC_ACQUIRE` o más fuerte.
+
+<!-- @item __ATOMIC_HLE_RELEASE -->
+
+**`__ATOMIC_HLE_RELEASE`**
+
+Termina la elisión sobre una variable de bloqueo. El orden debe ser `__ATOMIC_RELEASE` o más fuerte.
+
+<!-- @end table -->
+
+Si falla la adquisición del bloqueo, es importante para el rendimiento abortar pronto la transacción, por ejemplo mediante `_mm_pause`.
+
+```c
+#include <immintrin.h> // For _mm_pause
+
+int lockvar;
+
+/* Acquire lock with lock elision */
+while (__atomic_exchange_n(&lockvar, 1, __ATOMIC_ACQUIRE|__ATOMIC_HLE_ACQUIRE))
+    _mm_pause(); /* Abort failed transaction */
+...
+/* Free lock with lock elision */
+__atomic_store_n(&lockvar, 0, __ATOMIC_RELEASE|__ATOMIC_HLE_RELEASE);
+```
+
+<!-- @defbuiltin{@var{type} __atomic_load_n (@var{type} *@var{ptr}, int @var{memorder})} -->
+
+**`type __atomic_load_n (type *ptr, int memorder)`**
+
+Realiza una carga atómica. Devuelve el contenido de `*ptr`.
+
+Los órdenes válidos son `__ATOMIC_RELAXED`, `__ATOMIC_SEQ_CST`, `__ATOMIC_ACQUIRE` y `__ATOMIC_CONSUME`.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{void __atomic_load (@var{type} *@var{ptr}, @var{type} *@var{ret}, int @var{memorder})} -->
+
+**`void __atomic_load (type *ptr, type *ret, int memorder)`**
+
+Versión genérica de la carga atómica. Deja en `*ret` el contenido de `*ptr`.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{void __atomic_store_n (@var{type} *@var{ptr}, @var{type} @var{val}, int @var{memorder})} -->
+
+**`void __atomic_store_n (type *ptr, type val, int memorder)`**
+
+Realiza un almacenamiento atómico. Escribe `val` en `*ptr`.
+
+Los órdenes válidos son `__ATOMIC_RELAXED`, `__ATOMIC_SEQ_CST` y `__ATOMIC_RELEASE`.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{void __atomic_store (@var{type} *@var{ptr}, @var{type} *@var{val}, int @var{memorder})} -->
+
+**`void __atomic_store (type *ptr, type *val, int memorder)`**
+
+Versión genérica del almacenamiento atómico. Escribe en `*ptr` el valor de `*val`.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{@var{type} __atomic_exchange_n (@var{type} *@var{ptr}, @var{type} @var{val}, int @var{memorder})} -->
+
+**`type __atomic_exchange_n (type *ptr, type val, int memorder)`**
+
+Realiza un intercambio atómico. Escribe `val` en `*ptr` y devuelve su contenido anterior.
+
+Son válidos todos los órdenes de memoria.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{void __atomic_exchange (@var{type} *@var{ptr}, @var{type} *@var{val}, @var{type} *@var{ret}, int @var{memorder})} -->
+
+**`void __atomic_exchange (type *ptr, type *val, type *ret, int memorder)`**
+
+Versión genérica del intercambio atómico. Copia el contenido de `*val` a `*ptr` y el valor anterior de `*ptr` a `*ret`.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{bool __atomic_compare_exchange_n (@var{type} *@var{ptr}, @var{type} *@var{expected}, @var{type} @var{desired}, bool @var{weak}, int @var{success_memorder}, int @var{failure_memorder})} -->
+
+**`bool __atomic_compare_exchange_n (type *ptr, type *expected, type desired, bool weak, int success_memorder, int failure_memorder)`**
+
+Realiza una comparación y un intercambio atómicos. Compara los contenidos de `*ptr` y `*expected`. Si coinciden, realiza una operación de **lectura, modificación y escritura**, escribiendo `desired` en `*ptr`. Si no coinciden, realiza una **lectura** y copia el contenido actual de `*ptr` a `*expected`. `weak` vale `true` para la variante débil, que puede fallar espuriamente, y `false` para la fuerte, que no falla de ese modo. Muchos objetivos solo ofrecen la fuerte e ignoran el parámetro. En caso de duda, úsese la fuerte.
+
+Si se escribe `desired` en `*ptr`, se devuelve `true` y se aplica `success_memorder`. Aquí se admite cualquier orden de memoria.
+
+De lo contrario, se devuelve `false` y se aplica `failure_memorder`. Este orden no puede ser `__ATOMIC_RELEASE` ni `__ATOMIC_ACQ_REL`, ni más fuerte que `success_memorder`.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{bool __atomic_compare_exchange (@var{type} *@var{ptr}, @var{type} *@var{expected}, @var{type} *@var{desired}, bool @var{weak}, int @var{success_memorder}, int @var{failure_memorder})} -->
+
+**`bool __atomic_compare_exchange (type *ptr, type *expected, type *desired, bool weak, int success_memorder, int failure_memorder)`**
+
+Versión genérica de `__atomic_compare_exchange`. Es prácticamente idéntica a `__atomic_compare_exchange_n`, pero el valor deseado también se pasa como puntero.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{@var{type} __atomic_add_fetch (@var{type} *@var{ptr}, @var{type} @var{val}, int @var{memorder})} -->
+
+**`type __atomic_add_fetch (type *ptr, type val, int memorder)`**
+
+<!-- @defbuiltinx{@var{type} __atomic_sub_fetch (@var{type} *@var{ptr}, @var{type} @var{val}, int @var{memorder})} -->
+
+**`type __atomic_sub_fetch (type *ptr, type val, int memorder)`**
+
+<!-- @defbuiltinx{@var{type} __atomic_and_fetch (@var{type} *@var{ptr}, @var{type} @var{val}, int @var{memorder})} -->
+
+**`type __atomic_and_fetch (type *ptr, type val, int memorder)`**
+
+<!-- @defbuiltinx{@var{type} __atomic_xor_fetch (@var{type} *@var{ptr}, @var{type} @var{val}, int @var{memorder})} -->
+
+**`type __atomic_xor_fetch (type *ptr, type val, int memorder)`**
+
+<!-- @defbuiltinx{@var{type} __atomic_or_fetch (@var{type} *@var{ptr}, @var{type} @var{val}, int @var{memorder})} -->
+
+**`type __atomic_or_fetch (type *ptr, type val, int memorder)`**
+
+<!-- @defbuiltinx{@var{type} __atomic_nand_fetch (@var{type} *@var{ptr}, @var{type} @var{val}, int @var{memorder})} -->
+
+**`type __atomic_nand_fetch (type *ptr, type val, int memorder)`**
+
+Realizan la operación que indica su nombre y devuelven el resultado. Si trabajan con punteros, las operaciones se hacen como si los operandos fueran de tipo `uintptr_t`, sin ajustar la escala al tamaño del tipo apuntado.
+
+```c
+{ *ptr op= val; return *ptr; }
+{ *ptr = ~(*ptr & val); return *ptr; } // nand
+```
+
+El primer argumento debe apuntar a un objeto entero o puntero, no booleano. Son válidos todos los órdenes de memoria.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{@var{type} __atomic_fetch_add (@var{type} *@var{ptr}, @var{type} @var{val}, int @var{memorder})} -->
+
+**`type __atomic_fetch_add (type *ptr, type val, int memorder)`**
+
+<!-- @defbuiltinx{@var{type} __atomic_fetch_sub (@var{type} *@var{ptr}, @var{type} @var{val}, int @var{memorder})} -->
+
+**`type __atomic_fetch_sub (type *ptr, type val, int memorder)`**
+
+<!-- @defbuiltinx{@var{type} __atomic_fetch_and (@var{type} *@var{ptr}, @var{type} @var{val}, int @var{memorder})} -->
+
+**`type __atomic_fetch_and (type *ptr, type val, int memorder)`**
+
+<!-- @defbuiltinx{@var{type} __atomic_fetch_xor (@var{type} *@var{ptr}, @var{type} @var{val}, int @var{memorder})} -->
+
+**`type __atomic_fetch_xor (type *ptr, type val, int memorder)`**
+
+<!-- @defbuiltinx{@var{type} __atomic_fetch_or (@var{type} *@var{ptr}, @var{type} @var{val}, int @var{memorder})} -->
+
+**`type __atomic_fetch_or (type *ptr, type val, int memorder)`**
+
+<!-- @defbuiltinx{@var{type} __atomic_fetch_nand (@var{type} *@var{ptr}, @var{type} @var{val}, int @var{memorder})} -->
+
+**`type __atomic_fetch_nand (type *ptr, type val, int memorder)`**
+
+Realizan la operación que indica su nombre, pero devuelven el contenido anterior de `*ptr`. Las operaciones con punteros se hacen como si los operandos fueran de tipo `uintptr_t`, sin ajustar la escala al tamaño del tipo apuntado.
+
+```c
+{ tmp = *ptr; *ptr op= val; return tmp; }
+{ tmp = *ptr; *ptr = ~(*ptr & val); return tmp; } // nand
+```
+
+Las restricciones de los argumentos son las mismas que en las correspondientes `__atomic_op_fetch`. Son válidos todos los órdenes de memoria.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{bool __atomic_test_and_set (void *@var{ptr}, int @var{memorder})} -->
+
+**`bool __atomic_test_and_set (void *ptr, int memorder)`**
+
+Realiza una operación atómica de comprobación y activación sobre el byte de `*ptr`. Pone el byte a un valor no nulo, definido por la implementación, que indica que estaba activado; devuelve `true` si y solo si el contenido anterior ya lo estaba. Solo debe usarse con `bool` o `char`. Con otros tipos, puede modificar solo parte del valor.
+
+Son válidos todos los órdenes de memoria.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{void __atomic_clear (bool *@var{ptr}, int @var{memorder})} -->
+
+**`void __atomic_clear (bool *ptr, int memorder)`**
+
+Pone atómicamente a cero `*ptr`. Solo debe usarse con `bool` o `char` y en combinación con `__atomic_test_and_set`. Con otros tipos puede borrar solo parte del valor. Si el tipo no es `bool`, se prefiere `__atomic_store`.
+
+Los órdenes válidos son `__ATOMIC_RELAXED`, `__ATOMIC_SEQ_CST` y `__ATOMIC_RELEASE`.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{void __atomic_thread_fence (int @var{memorder})} -->
+
+**`void __atomic_thread_fence (int memorder)`**
+
+Actúa como barrera de sincronización entre hilos según el orden de memoria especificado.
+
+Son válidos todos los órdenes de memoria.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{void __atomic_signal_fence (int @var{memorder})} -->
+
+**`void __atomic_signal_fence (int memorder)`**
+
+Actúa como barrera de sincronización entre un hilo y los manejadores de señales de ese mismo hilo.
+
+Son válidos todos los órdenes de memoria.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{bool __atomic_always_lock_free (size_t @var{size},  void *@var{ptr})} -->
+
+**`bool __atomic_always_lock_free (size_t size, void *ptr)`**
+
+Devuelve `true` si para objetos de `size` bytes siempre se generan instrucciones atómicas sin bloqueos en el objetivo. `size` debe ser una constante en tiempo de compilación y el resultado también lo es.
+
+`ptr` es un puntero opcional al objeto que se puede usar para determinar su alineación. El valor cero indica que debe usarse la alineación habitual. El compilador también puede ignorarlo.
+
+<!-- Bloque 0281, extend.texi 17396–17558 -->
+
+<a id="bloque-0281"></a>
+
+```c
+if (__atomic_always_lock_free (sizeof (long long), 0))
+```
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{bool __atomic_is_lock_free (size_t @var{size}, void *@var{ptr})} -->
+
+**`bool __atomic_is_lock_free (size_t size, void *ptr)`**
+
+Devuelve `true` si para objetos de `size` bytes siempre se generan instrucciones atómicas sin bloqueos en el objetivo. Si no se sabe que la operación esté libre de bloqueos, se llama a la rutina de ejecución `__atomic_is_lock_free`.
+
+`ptr` es un puntero opcional al objeto que se puede usar para determinar su alineación. El valor cero indica que debe usarse la alineación habitual. El compilador también puede ignorarlo.
+
+<!-- @enddefbuiltin -->
+
+<!-- @node __sync Builtins -->
+
+<!-- @subsection Legacy @code{__sync} Built-in Functions for Atomic Memory Access -->
+
+### 7.9.2. Funciones integradas heredadas `__sync`
+
+<!-- @cindex legacy builtins for atomic memory access -->
+
+<!-- @cindex IA64 atomic memory access builtins -->
+
+<!-- @cindex __sync builtins -->
+
+Estas funciones se diseñaron para ser compatibles con las descritas en el apartado 7.4 de la *Intel Itanium Processor-specific Application Binary Interface*. Se apartan de la práctica habitual de GCC: no llevan `__builtin_` y están sobrecargadas para trabajar con varios tipos.
+
+La documentación de Intel solo permite `int`, `long` y `long long` o sus equivalentes sin signo. GCC permite cualquier tipo escalar de 1, 2, 4 u 8 bytes salvo `_Bool` de C y `bool` de C++. Las operaciones con punteros se hacen como si los operandos fueran de tipo `uintptr_t`, sin ajustar la escala al tamaño del tipo apuntado.
+
+Estas funciones se implementan con las funciones [`__atomic`](#791-funciones-integradas-para-operaciones-atómicas-con-modelo-de-memoria). En código nuevo se debe usar `__atomic` en lugar de ellas.
+
+No todos los procesadores objetivo admiten todas las operaciones. Si no se puede implementar una operación en el procesador, se genera una llamada externa. Su nombre es el de la función integrada con el sufijo `_n`, donde `n` es el tamaño del tipo de dato.
+
+Por lo general, estas funciones se consideran una **barrera completa**: ningún operando de memoria cruza la operación, ni hacia delante ni hacia atrás. Se emiten además las instrucciones necesarias para impedir que el procesador especule con cargas a través de la operación o encole almacenamientos después de ella.
+
+Intel documenta para todas las rutinas una lista opcional de variables protegidas por la barrera. No está claro si la lista restringe la protección a esas variables o añade otras a la protección. GCC ignora la lista y la trata como vacía, lo que interpreta como protección de todas las variables accesibles globalmente.
+
+<!-- @defbuiltin{@var{type} __sync_fetch_and_add (@var{type} *@var{ptr}, @var{type} @var{value}, ...)} -->
+
+**`type __sync_fetch_and_add (type *ptr, type value, ...)`**
+
+<!-- @defbuiltinx{@var{type} __sync_fetch_and_sub (@var{type} *@var{ptr}, @var{type} @var{value}, ...)} -->
+
+**`type __sync_fetch_and_sub (type *ptr, type value, ...)`**
+
+<!-- @defbuiltinx{@var{type} __sync_fetch_and_or (@var{type} *@var{ptr}, @var{type} @var{value}, ...)} -->
+
+**`type __sync_fetch_and_or (type *ptr, type value, ...)`**
+
+<!-- @defbuiltinx{@var{type} __sync_fetch_and_and (@var{type} *@var{ptr}, @var{type} @var{value}, ...)} -->
+
+**`type __sync_fetch_and_and (type *ptr, type value, ...)`**
+
+<!-- @defbuiltinx{@var{type} __sync_fetch_and_xor (@var{type} *@var{ptr}, @var{type} @var{value}, ...)} -->
+
+**`type __sync_fetch_and_xor (type *ptr, type value, ...)`**
+
+<!-- @defbuiltinx{@var{type} __sync_fetch_and_nand (@var{type} *@var{ptr}, @var{type} @var{value}, ...)} -->
+
+**`type __sync_fetch_and_nand (type *ptr, type value, ...)`**
+
+Realizan la operación que indica su nombre y devuelven el valor que había antes en memoria. Las operaciones sobre operandos enteros tienen la semántica que se muestra a continuación. Las operaciones con punteros se hacen como si fueran de tipo `uintptr_t`: no se escalan según el tamaño del tipo apuntado.
+
+```c
+{ tmp = *ptr; *ptr op= value; return tmp; }
+{ tmp = *ptr; *ptr = ~(tmp & value); return tmp; }   // nand
+```
+
+El primer argumento debe apuntar a un objeto entero o puntero, no booleano.
+
+**Nota:** desde GCC 4.4, `__sync_fetch_and_nand` se implementa como `*ptr = ~(tmp & value)`, no como `*ptr = ~tmp & value`.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{@var{type} __sync_add_and_fetch (@var{type} *@var{ptr}, @ @var{type} @var{value}, ...)} -->
+
+**`type __sync_add_and_fetch (type *ptr, type value, ...)`**
+
+<!-- @defbuiltinx{@var{type} __sync_sub_and_fetch (@var{type} *@var{ptr}, @var{type} @var{value}, ...)} -->
+
+**`type __sync_sub_and_fetch (type *ptr, type value, ...)`**
+
+<!-- @defbuiltinx{@var{type} __sync_or_and_fetch (@var{type} *@var{ptr}, @var{type} @var{value}, ...)} -->
+
+**`type __sync_or_and_fetch (type *ptr, type value, ...)`**
+
+<!-- @defbuiltinx{@var{type} __sync_and_and_fetch (@var{type} *@var{ptr}, @var{type} @var{value}, ...)} -->
+
+**`type __sync_and_and_fetch (type *ptr, type value, ...)`**
+
+<!-- @defbuiltinx{@var{type} __sync_xor_and_fetch (@var{type} *@var{ptr}, @var{type} @var{value}, ...)} -->
+
+**`type __sync_xor_and_fetch (type *ptr, type value, ...)`**
+
+<!-- @defbuiltinx{@var{type} __sync_nand_and_fetch (@var{type} *@var{ptr}, @var{type} @var{value}, ...)} -->
+
+**`type __sync_nand_and_fetch (type *ptr, type value, ...)`**
+
+Realizan la operación que indica su nombre y devuelven el nuevo valor. Las operaciones sobre operandos enteros tienen la semántica que se muestra a continuación. Los operandos de puntero se tratan como si fueran de tipo `uintptr_t`.
+
+```c
+{ *ptr op= value; return *ptr; }
+{ *ptr = ~(*ptr & value); return *ptr; }   // nand
+```
+
+Se aplican las mismas restricciones de argumentos que para las correspondientes funciones integradas `__sync_op_and_fetch`.
+
+**Nota:** desde GCC 4.4, `__sync_nand_and_fetch` se implementa como `*ptr = ~(*ptr & value)`, no como `*ptr = ~*ptr & value`.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{bool __sync_bool_compare_and_swap (@var{type} *@var{ptr}, @var{type} @var{oldval}, @var{type} @var{newval}, ...)} -->
+
+**`bool __sync_bool_compare_and_swap (type *ptr, type oldval, type newval, ...)`**
+
+<!-- @defbuiltinx{@var{type} __sync_val_compare_and_swap (@var{type} *@var{ptr}, @var{type} @var{oldval}, @var{type} @var{newval}, ...)} -->
+
+**`type __sync_val_compare_and_swap (type *ptr, type oldval, type newval, ...)`**
+
+Realizan una comparación y un intercambio atómicos. Si el valor actual de `*ptr` es `oldval`, escriben `newval` en `*ptr`.
+
+La variante `bool` devuelve `true` si la comparación tiene éxito y se escribe `newval`. La variante `val` devuelve el contenido que tenía `*ptr` antes de la operación.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{void __sync_synchronize (...)} -->
+
+**`void __sync_synchronize (...)`**
+
+Emite una barrera completa de memoria.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{@var{type} __sync_lock_test_and_set (@var{type} *@var{ptr}, @var{type} @var{value}, ...)} -->
+
+**`type __sync_lock_test_and_set (type *ptr, type value, ...)`**
+
+Tal como la describe Intel, no es una operación tradicional de comprobación y activación, sino un intercambio atómico. Escribe `value` en `*ptr` y devuelve su contenido anterior.
+
+Muchos objetivos tienen soporte mínimo para estos bloqueos y no permiten un intercambio completo. En ese caso pueden admitir una variante reducida cuyo único valor válido sea la constante inmediata 1. La implementación define qué valor se almacena realmente en `*ptr`.
+
+No es una barrera completa sino una **barrera de adquisición**. Las referencias posteriores no pueden moverse ni ejecutarse especulativamente antes de la operación, pero los almacenamientos anteriores aún pueden no ser visibles globalmente y las lecturas anteriores pueden seguir pendientes.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{void __sync_lock_release (@var{type} *@var{ptr}, ...)} -->
+
+**`void __sync_lock_release (type *ptr, ...)`**
+
+Libera el bloqueo adquirido mediante `__sync_lock_test_and_set`. Normalmente escribe la constante 0 en `*ptr`.
+
+No es una barrera completa sino una **barrera de liberación**. Todos los almacenamientos anteriores son visibles globalmente y todas las lecturas anteriores se han completado, pero esto no impide que se especulen lecturas posteriores antes de la barrera.
+
+<!-- @enddefbuiltin -->
+
+<!-- Bloque 0282, extend.texi 17559–17763 -->
+
+<a id="bloque-0282"></a>
+
+<!-- @node Object Size Checking -->
+
+<!-- @section Object Size Checking -->
+
+## 7.10. Comprobación del tamaño de objetos
+
+<!-- @subsection Object Size Checking Built-in Functions -->
+
+### 7.10.1. Funciones integradas para comprobar el tamaño de objetos
+
+<!-- @findex __builtin___memcpy_chk -->
+
+<!-- @findex __builtin___mempcpy_chk -->
+
+<!-- @findex __builtin___memmove_chk -->
+
+<!-- @findex __builtin___memset_chk -->
+
+<!-- @findex __builtin___strcpy_chk -->
+
+<!-- @findex __builtin___stpcpy_chk -->
+
+<!-- @findex __builtin___strncpy_chk -->
+
+<!-- @findex __builtin___strcat_chk -->
+
+<!-- @findex __builtin___strncat_chk -->
+
+GCC aplica una protección limitada contra desbordamientos de búfer. Puede impedir algunos ataques al determinar el tamaño de los objetos en los que se va a escribir y evitar la escritura si no cabe. Las siguientes funciones integradas dan mejores resultados cuando se usan conjuntamente y con optimización. Por ejemplo, para detectar tamaños a través de límites de funciones o seguir asignaciones de punteros en flujos de control no triviales dependen de varias pasadas que activa `-O2`. También sirven en cierta medida sin optimización.
+
+<!-- @defbuiltin{size_t __builtin_object_size (const void * @var{ptr}, int @var{type})} -->
+
+**`size_t __builtin_object_size (const void * ptr, int type)`**
+
+Devuelve como constante el número de bytes desde `ptr` hasta el final del objeto al que apunta, si se conoce al compilar. Para los objetos asignados dinámicamente, depende de que las funciones de asignación se hayan declarado con el atributo `alloc_size`; véanse los [atributos comunes](06-extensiones-c.md#atributos-comunes). `__builtin_object_size` nunca evalúa los efectos secundarios de sus argumentos. Si los hay, devuelve `(size_t) -1` para `type` 0 o 1, y `(size_t) 0` para `type` 2 o 3. Si `ptr` puede apuntar a varios objetos conocidos al compilar, devuelve el máximo de bytes restantes si `type & 2` es cero y el mínimo si no lo es. Si no se pueden determinar los posibles objetos al compilar, devuelve `(size_t) -1` para `type` 0 o 1 y `(size_t) 0` para `type` 2 o 3.
+
+`type` es una constante entera de 0 a 3. Si su bit menos significativo está a cero, los objetos son variables completas. Si está a uno, se considera el subobjeto envolvente más próximo. El segundo bit determina si se calcula el máximo o el mínimo de bytes restantes.
+
+```c
+struct V { char buf1[10]; int b; char buf2[10]; } var;
+char *p = &var.buf1[1];
+int *q = &var.b;
+
+/* Here the object p points to is var.  */
+assert (__builtin_object_size (p, 0) == sizeof (var) - 1);
+/* The subobject p points to is var.buf1.  */
+assert (__builtin_object_size (p, 1) == sizeof (var.buf1) - 1);
+/* The object q points to is var.  */
+assert (__builtin_object_size (q, 0)
+        == (char *) (&var + 1) - (char *) &var.b);
+/* The subobject q points to is var.b.  */
+assert (__builtin_object_size (q, 1) == sizeof (var.b));
+```
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{{size_t} __builtin_dynamic_object_size (const void * @var{ptr}, int @var{type})} -->
+
+**`size_t __builtin_dynamic_object_size (const void * ptr, int type)`**
+
+Como `__builtin_object_size`, devuelve el número de bytes desde `ptr` hasta el final del objeto apuntado, pero el resultado puede no ser constante. Esto permite estimar el tamaño en más casos y con mayor precisión, a costa de un posible cálculo adicional en tiempo de ejecución. La semántica de `type` y el valor que se devuelve si no se conocen al compilar los objetos a los que apunta `ptr` son los mismos que en `__builtin_object_size`.
+
+<!-- @enddefbuiltin -->
+
+<!-- @subsection Object Size Checking and Source Fortification -->
+
+### 7.10.2. Comprobación del tamaño y refuerzo del código fuente
+
+Un uso principal de estas funciones es reforzar las llamadas mediante `_FORTIFY_SOURCE`. Para facilitar ese refuerzo y mejorar la optimización y los diagnósticos, hay funciones integradas para muchas operaciones habituales sobre cadenas. Por ejemplo, para `memcpy` se ofrece `__builtin___memcpy_chk`. Su último argumento adicional es el número de bytes restantes en el objeto al que apunta `dest`, o `(size_t) -1` si el tamaño se desconoce.
+
+Las funciones integradas se simplifican a llamadas normales como `memcpy` si el último argumento es `(size_t) -1` o si al compilar se puede saber que no se desbordará el objeto de destino. Si se sabe al compilar que siempre se desbordará, se emite una advertencia.
+
+Un ejemplo del uso previsto:
+
+```c
+#undef memcpy
+#define bos0(dest) __builtin_object_size (dest, 0)
+#define memcpy(dest, src, n) \
+  __builtin___memcpy_chk (dest, src, n, bos0 (dest))
+
+char *volatile p;
+char buf[10];
+/* It is unknown what object p points to, so this is optimized
+   into plain memcpy - no checking is possible.  */
+memcpy (p, "abcde", n);
+/* Destination is known and length too.  It is known at compile
+   time there will be no overflow.  */
+memcpy (&buf[5], "abcde", 5);
+/* Destination is known, but the length is not known at compile time.
+   This will result in __memcpy_chk call that can check for overflow
+   at run time.  */
+memcpy (&buf[5], "abcde", n);
+/* Destination is known and it is known at compile time there will
+   be overflow.  There will be a warning and __memcpy_chk call that
+   will abort the program at run time.  */
+memcpy (&buf[6], "abcde", 5);
+```
+
+Se proporcionan funciones de este tipo para `memcpy`, `mempcpy`, `memmove`, `memset`, `strcpy`, `stpcpy`, `strncpy`, `strcat` y `strncat`.
+
+<!-- @subsubsection Formatted Output Function Checking -->
+
+#### Comprobación de funciones de salida con formato
+
+<!-- @defbuiltin{int __builtin___sprintf_chk @ (char *@var{s}, int @var{flag}, size_t @var{os}, @ const char *@var{fmt}, ...)} -->
+
+**`int __builtin___sprintf_chk (char *s, int flag, size_t os, const char *fmt, ...)`**
+
+<!-- @defbuiltinx{int __builtin___snprintf_chk @ (char *@var{s}, size_t @var{maxlen}, int @var{flag}, @ size_t @var{os}, const char *@var{fmt}, ...)} -->
+
+**`int __builtin___snprintf_chk (char *s, size_t maxlen, int flag, size_t os, const char *fmt, ...)`**
+
+<!-- @defbuiltinx{int __builtin___vsprintf_chk @ (char *@var{s}, int @var{flag}, size_t @var{os}, @ const char *@var{fmt}, va_list @var{ap})} -->
+
+**`int __builtin___vsprintf_chk (char *s, int flag, size_t os, const char *fmt, va_list ap)`**
+
+<!-- @defbuiltinx{int __builtin___vsnprintf_chk @ (char *@var{s}, size_t @var{maxlen}, int @var{flag}, @ size_t @var{os}, const char *@var{fmt}, @ va_list @var{ap})} -->
+
+**`int __builtin___vsnprintf_chk (char *s, size_t maxlen, int flag, size_t os, const char *fmt, va_list ap)`**
+
+El argumento adicional `flag` se pasa sin cambios a `__sprintf_chk` y a las demás funciones de comprobación. Puede llevar indicadores propios de la implementación para medidas de seguridad adicionales, por ejemplo un tratamiento distinto de `%n`.
+
+`os` es el tamaño del objeto apuntado por `s`, como en las otras funciones integradas. Hay una diferencia: si `os` vale `(size_t) -1`, solo se simplifica a la función sin comprobación cuando `flag` es cero. En otro caso se llama a la función de comprobación con `os` igual a `(size_t) -1`.
+
+También están `__builtin___printf_chk`, `__builtin___vprintf_chk`, `__builtin___fprintf_chk` y `__builtin___vfprintf_chk`. Solo tienen un argumento adicional, `flag`, justo antes de `fmt`. Si GCC puede simplificarlas a `fputc` u otras funciones, lo hace. Si no, llama a la función de comprobación y le pasa `flag`.
+
+<!-- @enddefbuiltin -->
+
+<!-- @node New/Delete Builtins -->
+
+<!-- @section Built-in functions for C++ allocations and deallocations -->
+
+## 7.11. Funciones integradas de asignación y desasignación en C++
+
+<!-- @cindex builtins for C++ @code{new} and @code{delete} operators -->
+
+<!-- @cindex @code{new} and @code{delete} builtins -->
+
+GNU C++ proporciona funciones integradas equivalentes a llamar a `::operator new` o `::operator delete` con los mismos argumentos. Es un error si la sobrecarga seleccionada no es un operador global reemplazable. Para optimizar, las parejas de llamadas se pueden omitir si se elimina el acceso a la memoria asignada, se pueden sustituir por un búfer en la pila proporcionado por la implementación, o se pueden reunir varias asignaciones en una sola. En C++, normalmente solo se permiten esas optimizaciones con llamadas a operadores globales reemplazables que proceden de expresiones `new` y `delete`.
+
+```cpp
+void foo () {
+  int *a = new int;
+  delete a; // This pair of allocation/deallocation operators can be omitted
+	    // or replaced with int _temp; int *a = &_temp; etc.@:
+  void *b = ::operator new (32);
+  ::operator delete (b); // This one cannnot.
+  void *c = __builtin_operator_new (32);
+  __builtin_operator_delete (c); // This one can.
+}
+```
+
+Estas funciones integradas solo están disponibles en C++.
+
+<!-- @defbuiltin{{void *} __builtin_operator_new (std::size_t @var{size}, ...)} -->
+
+**`void * __builtin_operator_new (std::size_t size, ...)`**
+
+Forma integrada de `operator new`. Admite las mismas formas de argumentos que una función de asignación habitual, según la norma C++.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{void __builtin_operator_delete (void * @var{ptr}, ...)} -->
+
+**`void __builtin_operator_delete (void * ptr, ...)`**
+
+Forma integrada de `operator delete`. Admite las mismas formas de argumentos que una función de desasignación habitual, según la norma C++.
+
+<!-- @enddefbuiltin -->
+
+<!-- Bloque 0283, extend.texi 17764–17998 -->
+
+<a id="bloque-0283"></a>
+
+<!-- @node Other Builtins -->
+
+<!-- @section Other Built-in Functions Provided by GCC -->
+
+## 7.12. Otras funciones integradas de GCC
+
+Este apartado documenta otras funciones integradas de GCC.
+
+<!-- @defbuiltin{bool __builtin_has_attribute (@var{type-or-expression}, @var{attribute})} -->
+
+**`bool __builtin_has_attribute (type-or-expression, attribute)`**
+
+`__builtin_has_attribute` produce una expresión constante entera igual a `true` si el símbolo o tipo al que se refiere `type-or-expression` fue declarado con el `attribute` indicado por el segundo argumento. Si el primer argumento no designa un símbolo, se considera su tipo, pues los atributos no se aplican a expresiones. No se evalúa ninguno de los argumentos. `type-or-expression` tiene las mismas restricciones que el argumento de [`typeof`](06-extensiones-c.md#6125-referencia-a-un-tipo-con-typeof). `attribute` es un nombre de atributo, seguido opcionalmente de argumentos entre paréntesis y separados por comas. Se reconoce con o sin dobles guiones bajos al principio y al final; véase la [sintaxis de atributos](06-extensiones-c.md#sintaxis-de-atributos-gnu). Si el atributo espera argumentos y no se indica ninguno, devuelve `true` cuando está presente, con independencia de sus valores. Si se proporcionan argumentos, se validan y cotejan hasta el número indicado, y el resultado es `true` si todos coinciden. En el ejemplo, la primera llamada da `true` porque `x` tiene `aligned`; la segunda da `false` porque `x` tiene `aligned (8)`, no `aligned (4)`.
+
+```c
+__attribute__ ((aligned (8))) int x;
+_Static_assert (__builtin_has_attribute (x, aligned), "aligned");
+_Static_assert (!__builtin_has_attribute (x, aligned (4)), "aligned (4)");
+```
+
+Por una limitación, `__builtin_has_attribute` devuelve `false` para `mode` incluso si el tipo o la variable designados por `type-or-expression` lo tienen. Tampoco admite etiquetas ni, en C, enumeradores.
+
+A diferencia del operador de preprocesador `__has_attribute`, que se puede usar en directivas `#if`, `__builtin_has_attribute` es una función intrínseca que no se reconoce en ese contexto.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{@var{type} __builtin_speculation_safe_value (@var{type} @var{val}, @var{type} @var{failval})} -->
+
+**`type __builtin_speculation_safe_value (type val, type failval)`**
+
+Esta función integrada ayuda a mitigar la ejecución especulativa insegura. `type` puede ser cualquier tipo entero o de puntero.
+
+1. Si el procesador no ejecuta el código especulativamente, se devuelve `val`.
+
+2. Si lo ejecuta de forma especulativa, pueden ocurrir dos cosas:
+
+   - La ejecución se puede detener hasta saber que el código ya no se ejecuta especulativamente; entonces se puede devolver `val` como en el caso anterior.
+
+   - La función puede usar información de seguimiento de la especulación propia del objetivo para devolver `failval` si detecta que se predijo mal un salto condicional.
+
+El segundo argumento, `failval`, es opcional; si se omite, vale cero.
+
+GCC define la macro `__HAVE_BUILTIN_SPECULATION_SAFE_VALUE` en los objetivos que ofrecen esta función integrada.
+
+La función se puede usar donde una variable parece utilizarse de forma segura pero el procesador puede ignorar temporalmente la comprobación de límites por la ejecución especulativa. Considérese la función siguiente:
+
+```c
+int array[500];
+int f (unsigned untrusted_index)
+{
+  if (untrusted_index < 500)
+    return array[untrusted_index];
+  return 0;
+}
+```
+
+Si se llama repetidamente con `untrusted_index` por debajo de 500, el predictor aprenderá que se ejecuta el bloque que devuelve un elemento de `array`. Si después llega un índice fuera del intervalo, el procesador puede empezar a ejecutar ese bloque de manera especulativa y descartar las operaciones incorrectas cuando descubre el error. Dependiendo de cómo se use el resultado, pueden quedar indicios en la caché que revelen datos situados fuera del array. Se puede mitigar esa fuga cambiando el código así:
+
+```c
+int array[500];
+int f (unsigned untrusted_index)
+{
+  if (untrusted_index < 500)
+    return array[__builtin_speculation_safe_value (untrusted_index)];
+  return 0;
+}
+```
+
+La función integrada hace que la ejecución se detenga hasta resolver por completo el salto condicional, o puede permitir que continúe especulativamente usando 0 en vez de `untrusted_value` si supera el límite.
+
+Si cualquier acceso a memoria puede ser inseguro cuando la especulación es incorrecta, se puede reescribir el código así:
+
+```c
+int array[500];
+int f (unsigned untrusted_index)
+{
+  if (untrusted_index < 500)
+    return *__builtin_speculation_safe_value (&array[untrusted_index], NULL);
+  return 0;
+}
+```
+
+Así, para el caso inseguro se usará un puntero `NULL`.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{int __builtin_types_compatible_p (@var{type1}, @var{type2})} -->
+
+**`int __builtin_types_compatible_p (type1, type2)`**
+
+`__builtin_types_compatible_p` permite comprobar si dos tipos son compatibles.
+
+Devuelve 1 si los tipos `type1` y `type2`, que son tipos y no expresiones, son compatibles al quitar sus calificadores; de lo contrario, devuelve 0. El resultado se puede usar en expresiones constantes enteras.
+
+Ignora los calificadores del nivel superior, como `const` y `volatile`. Por ejemplo, `int` equivale a `const int`.
+
+`int[]` e `int[5]` son compatibles. Por otro lado, `int` y `char *` son incompatibles incluso si miden lo mismo en la arquitectura. También se tiene en cuenta el número de niveles de indirección: `short *` no equivale a `short **`. Dos tipos nombrados mediante `typedef` se consideran compatibles si lo son sus tipos subyacentes.
+
+Dos tipos `enum` distintos no se consideran compatibles aunque ambos sean compatibles con el mismo tipo entero, tal como especifica C. Por ejemplo, `enum {foo, bar}` no equivale a `enum {hot, dog}`.
+
+Se suele usar esta función cuando la ejecución depende de los tipos de los argumentos. Por ejemplo:
+
+```c
+#define foo(x)                                                  \
+  ({                                                           \
+    typeof (x) tmp = (x);                                       \
+    if (__builtin_types_compatible_p (typeof (x), long double)) \
+      tmp = foo_long_double (tmp);                              \
+    else if (__builtin_types_compatible_p (typeof (x), double)) \
+      tmp = foo_double (tmp);                                   \
+    else if (__builtin_types_compatible_p (typeof (x), float))  \
+      tmp = foo_float (tmp);                                    \
+    else                                                        \
+      abort ();                                                 \
+    tmp;                                                        \
+  })
+```
+
+**Nota:** esta construcción solo está disponible en C.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{@var{type} __builtin_choose_expr (@var{const_exp}, @var{exp1}, @var{exp2})} -->
+
+**`type __builtin_choose_expr (const_exp, exp1, exp2)`**
+
+`__builtin_choose_expr` permite evaluar código según una expresión constante. Devuelve `exp1` si `const_exp`, una expresión constante entera, es distinta de cero. Si no, devuelve `exp2`.
+
+Como el operador `? :`, no evalúa la expresión que no se elige. Si `const_exp` es `true`, no se evalúa `exp2` aunque tenga efectos secundarios. A diferencia de `? :`, el primer operando debe ser constante en tiempo de compilación y los demás no están sujetos a sus restricciones y promociones de tipo.
+
+Puede devolver un valor de la izquierda (lvalue) si el argumento elegido es un valor de la izquierda.
+
+Si devuelve `exp1`, el tipo del resultado es el de `exp1`. Si devuelve `exp2`, es el de `exp2`.
+
+Ejemplo:
+
+```c
+#define foo(x)                                                    \
+  __builtin_choose_expr (                                         \
+    __builtin_types_compatible_p (typeof (x), double),            \
+    foo_double (x),                                               \
+    __builtin_choose_expr (                                       \
+      __builtin_types_compatible_p (typeof (x), float),           \
+      foo_float (x),                                              \
+      /* The void expression results in a compile-time error  \
+         when assigning the result to something.  */          \
+      (void)0))
+```
+
+**Nota:** esta construcción solo está disponible en C. La expresión que no se usa (`exp1` o `exp2`, según `const_exp`) todavía puede producir errores de sintaxis. Esto podría cambiar en futuras revisiones.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{@var{type} __builtin_tgmath (@var{functions}, @var{arguments})} -->
+
+**`type __builtin_tgmath (functions, arguments)`**
+
+<!-- Bloque 0284, extend.texi 17999–18231 -->
+
+<a id="bloque-0284"></a>
+
+`__builtin_tgmath`, disponible solo en C y Objective-C, llama a una función seleccionada según las reglas de las macros de `<tgmath.h>`. Está pensada para implementar esa cabecera de modo que cada macro expanda sus argumentos una sola vez, evitando problemas cuando sus llamadas se anidan dentro de argumentos de otras macros de la misma clase. Además, produce mejores diagnósticos para llamadas no válidas que las implementaciones basadas en otras extensiones de GNU C. Por ejemplo, la macro `pow` genérica respecto del tipo se podría definir así:
+
+```c
+#define pow(a, b) __builtin_tgmath (powf, pow, powl, \
+                                    cpowf, cpow, cpowl, a, b)
+```
+
+Se pasan a `__builtin_tgmath` al menos dos punteros a funciones, seguidos de los argumentos de la macro genérica, que se pasarán a la función elegida. Los punteros deben apuntar a funciones con prototipo, sin argumentos variádicos y con el mismo número de parámetros. El número de parámetros de la primera determina cuántos argumentos se interpretan como punteros a funciones y cuántos se pasan a la función llamada.
+
+Los tipos de las funciones deben ser todos distintos, pero relacionados como en un conjunto de funciones seleccionables por una macro de `<tgmath.h>`. Es decir, las funciones se parametrizan mediante un tipo de coma flotante `t` distinto para cada una. Los tipos de retorno pueden ser todos iguales, ser `t` en cada función, o ser el tipo real correspondiente a `t` cuando algunos `t` son complejos. Igualmente, en cada posición de los parámetros, el tipo puede ser siempre el mismo, ser `t` en cada función (debe ocurrir en al menos una posición), o ser el tipo real correspondiente a `t`.
+
+Se aplican las reglas de `<tgmath.h>` para encontrar un tipo común `u` a partir de los argumentos de los parámetros cuyo tipo varía de una función a otra. Los tipos enteros complejos, extensión GNU, se tratan como el tipo complejo asociado al tipo de coma flotante real que se elegiría para el entero real correspondiente. Si los tipos de retorno varían o todos son el mismo entero, se llama a la función cuyo `t` sea `u`, y es un error que no exista. Si todos los retornos son del mismo tipo de coma flotante, la macro se interpreta como una de TS 18661 que redondea a un tipo más estrecho: se llama primero a la función cuyo `t` sea `u`, si existe. De lo contrario, se llama a la primera cuyo `t` tenga al menos el rango y la precisión de `u`. Si no hay ninguna, es un error.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{int __builtin_constant_p (@var{exp})} -->
+
+**`int __builtin_constant_p (exp)`**
+
+`__builtin_constant_p` determina si se sabe al compilar que `exp` es constante y, por tanto, si GCC puede simplificar expresiones que usen ese valor mediante plegado de constantes. La expresión que se comprueba no se evalúa y se descartan sus efectos secundarios. La función devuelve 1 si se sabe al compilar que el argumento es constante y 0 si no se sabe. Si la expresión tiene efectos secundarios devuelve 0. Un 0 no significa que la expresión **no** sea constante: solo indica que GCC no puede demostrarlo con las opciones de optimización activas.
+
+Suele usarse en aplicaciones integradas donde la memoria es escasa. Ante un cálculo complejo, puede interesar plegarlo si opera sobre constantes y llamar a una función si no. Por ejemplo:
+
+```c
+#define Scale_Value(X)      \
+  (__builtin_constant_p (X) \
+  ? ((X) * SCALE + OFFSET) : Scale (X))
+```
+
+Se puede usar en una macro o una función en línea. Sin embargo, si se usa dentro de una función integrada en línea y se pasa uno de sus argumentos a la función integrada, GCC nunca devuelve 1 para una constante de cadena o un literal compuesto pasado a la función en línea. Tampoco devuelve 1 para una constante numérica si no se especifica `-O`. Véanse los [literales compuestos](06-extensiones-c.md).
+
+`__builtin_constant_p` también se puede usar al inicializar datos estáticos. Por ejemplo:
+
+```c
+static const int table[] = {
+   __builtin_constant_p (EXPRESSION) ? (EXPRESSION) : -1,
+   /* ... */
+};
+```
+
+<!-- @noindent -->
+
+Es un inicializador válido incluso si `EXPRESSION` no es una expresión constante, incluido el caso en que `__builtin_constant_p` devuelve 1 porque se puede plegar a una constante, pero contiene operandos que de otro modo no se admitirían en un inicializador estático, como `0 && foo ()`. En este contexto GCC debe ser más conservador al evaluar la función integrada, pues no puede aplicar optimizaciones.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{bool __builtin_is_constant_evaluated (void)} -->
+
+**`bool __builtin_is_constant_evaluated (void)`**
+
+`__builtin_is_constant_evaluated` solo está disponible en C++. Está pensada para implementar `std::is_constant_evaluated`. Los programas deben usar esta última en lugar de invocar directamente la función integrada.
+
+Su uso principal es saber si una función `constexpr` se invoca en un contexto `constexpr`. Una llamada da como resultado una expresión constante básica con valor `true` si y solo si se produce al evaluar una expresión o conversión en un contexto manifiestamente evaluado como constante, según define la norma C++. Se incluyen las expresiones constantes, las condiciones de `constexpr if`, las expresiones de restricción y los inicializadores de variables utilizables en expresiones constantes. Para más detalles, véase la última revisión de la norma C++.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{@var{type} __builtin_counted_by_ref (@var{ptr})} -->
+
+**`type __builtin_counted_by_ref (ptr)`**
+
+`__builtin_counted_by_ref` comprueba si el array apuntado por `ptr` tiene asociado un objeto que representa su número de elementos mediante el atributo `counted_by`, es decir, su objeto contador. Si existe, devuelve un puntero a ese objeto. Si no, devuelve un puntero nulo.
+
+De momento solo está disponible en C.
+
+`ptr` debe ser un puntero a un array flexible o un puntero dentro de una estructura. El resultado tiene un tipo puntero al tipo del objeto contador correspondiente, o puntero a `void` si se devuelve un puntero nulo.
+
+Por ejemplo:
+
+```c
+struct foo1 {
+  int counter;
+  struct bar1 array[] __attribute__((counted_by (counter)));
+} *p;
+
+struct foo2 {
+  struct bar2 *pointer __attribute__((counted_by (counter2)));
+  int counter2;
+} *p2;
+
+struct foo3 {
+  int other;
+  struct bar3 array[];
+} *p3;
+```
+
+<!-- @noindent -->
+
+la llamada siguiente a la función integrada
+
+```c
+__builtin_counted_by_ref (p->array)
+```
+
+<!-- @noindent -->
+
+devuelve:
+
+```text
+&p->counter with type int *.
+```
+
+```c
+__builtin_counted_by_ref (p2->pointer)
+```
+
+<!-- @noindent -->
+
+devuelve:
+
+```text
+&p2->counter2 with type int *.
+```
+
+<!-- @noindent -->
+
+En cambio, la siguiente llamada a la función integrada
+
+```c
+__builtin_counted_by_ref (p3->array)
+```
+
+<!-- @noindent -->
+
+devuelve un puntero nulo a `void`.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{void __builtin_clear_padding (@var{ptr})} -->
+
+**`void __builtin_clear_padding (ptr)`**
+
+`__builtin_clear_padding` pone a cero los bits de relleno de la representación del objeto apuntado por `ptr`, que ha de ser un puntero. No cambia la representación del valor del objeto. Se supone que el objeto tiene el tipo del destino del puntero. En una unión solo pone a cero los bits que son relleno para todos sus miembros.
+
+Es útil cuando los bits de relleno pueden tener valores indeterminados y la representación se debe comparar bit a bit con la de otro objeto, por ejemplo, en operaciones atómicas.
+
+En C++, `ptr` debe apuntar a un tipo copiable de forma trivial, salvo que el argumento sea la dirección de una variable o de un parámetro. De lo contrario, no se puede saber si el tipo solo representa una clase base cuyo relleno se reutiliza o se distribuye de forma distinta en una clase derivada.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{@var{type} __builtin_bit_cast (@var{type}, @var{arg})} -->
+
+**`type __builtin_bit_cast (type, arg)`**
+
+`__builtin_bit_cast` solo está disponible en C++. Está pensada para implementar la plantilla `std::bit_cast`. Los programas deben usar esta última en vez de invocar directamente la función integrada.
+
+Reinterpreta los bits de `arg` como si fueran del tipo `type`. Ambos tipos deben ser copiables de forma trivial y tener el mismo tamaño. En un contexto manifiestamente evaluado como constante, realiza las comprobaciones adicionales de `std::bit_cast` y devuelve una expresión constante si `arg` es una expresión constante. Para más detalles, véase la última revisión de la norma C++.
+
+<!-- @enddefbuiltin -->
+
+<!-- Bloque 0285, extend.texi 18232–18499 -->
+
+<a id="bloque-0285"></a>
+
+<!-- @defbuiltin{long __builtin_expect (long @var{exp}, long @var{c})} -->
+
+**`long __builtin_expect (long exp, long c)`**
+
+<!-- @opindex fprofile-arcs -->
+
+`__builtin_expect` aporta al compilador información sobre la predicción de saltos. En general conviene usar datos reales de perfil (`-fprofile-arcs`), pues es fácil equivocarse al estimar cómo se ejecutará un programa. En algunas aplicaciones, no obstante, cuesta obtener esos datos.
+
+Devuelve el valor de `exp`, que debe ser una expresión entera. La función indica que se espera que `exp == c`. Por ejemplo:
+
+```c
+if (__builtin_expect (x, 0))
+  foo ();
+```
+
+<!-- @noindent -->
+
+indica que no se espera llamar a `foo`, pues se espera que `x` valga cero. Como `exp` se limita a expresiones enteras, se deben usar construcciones como
+
+```c
+if (__builtin_expect (ptr != NULL, 1))
+  foo (*ptr);
+```
+
+<!-- @noindent -->
+
+al comprobar punteros o valores de coma flotante.
+
+Para las optimizaciones de predicción de saltos, la probabilidad de que una expresión `__builtin_expect` sea `true` está controlada por el parámetro de GCC `builtin-expect-probability`, que vale 90 % por defecto.
+
+`__builtin_expect_with_probability` también permite asignar explícitamente una probabilidad a cada expresión. En un bucle, ese valor influye en el número de iteraciones que esperan las optimizaciones de bucles.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{long __builtin_expect_with_probability} (long @var{exp}, long @var{c}, double @var{probability}) -->
+
+**`long __builtin_expect_with_probability (long exp, long c, double probability)`**
+
+Tiene la misma semántica que `__builtin_expect`, pero el llamante facilita la probabilidad esperada de que `exp == c`. El último argumento, `probability`, debe ser una expresión constante de coma flotante entre 0.0 y 1.0, ambos inclusive.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{void __builtin_trap (void)} -->
+
+**`void __builtin_trap (void)`**
+
+Provoca que el programa termine de forma anormal. GCC puede usar un mecanismo propio del objetivo, como ejecutar deliberadamente una instrucción no válida, o llamar a `abort`. El mecanismo puede variar entre versiones, por lo que no se debe depender de una implementación concreta.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{void __builtin_unreachable (void)} -->
+
+**`void __builtin_unreachable (void)`**
+
+Si el flujo de control llega a `__builtin_unreachable`, el comportamiento del programa es indefinido. Es útil si el compilador no puede deducir que el código es inalcanzable.
+
+Un caso es justo después de una sentencia `asm` que no termina o que transfiere el control a otro sitio y no vuelve. En el siguiente ejemplo, sin `__builtin_unreachable` GCC advierte de que el control alcanza el final de una función cuyo retorno no es `void` y genera código de retorno después de `asm`.
+
+```c
+int f (int c, int v)
+{
+  if (c)
+    {
+      return v;
+    }
+  else
+    {
+      asm("jmp error_handler");
+      __builtin_unreachable ();
+    }
+}
+```
+
+<!-- @noindent -->
+
+Como `asm` transfiere incondicionalmente el control fuera de la función, nunca se llega al final de su cuerpo. `__builtin_unreachable` es realmente inalcanzable y se lo comunica al compilador.
+
+También sirve después de llamar a una función que nunca retorna pero no está declarada con `__attribute__((noreturn))`, como en este ejemplo:
+
+```c
+void function_that_never_returns (void);
+
+int g (int c)
+{
+  if (c)
+    {
+      return 1;
+    }
+  else
+    {
+      function_that_never_returns ();
+      __builtin_unreachable ();
+    }
+}
+```
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{@var{type} __builtin_assoc_barrier (@var{type} @var{expr})} -->
+
+**`type __builtin_assoc_barrier (type expr)`**
+
+Impide reasociar la expresión de coma flotante `expr` con las expresiones que consumen el valor que devuelve la función integrada. Se puede reordenar la propia `expr` y colocar la expresión completa en otro orden respecto de operandos situados después de la barrera. Esta barrera es relevante con `-fassociative-math`.
+
+```c
+float x0 = a + b - b;
+float x1 = __builtin_assoc_barrier(a + b) - b;
+```
+
+<!-- @noindent -->
+
+significa que, con `-fassociative-math`, `x0` se puede optimizar a `x0 = a`, pero `x1` no.
+
+También es relevante con `-ffp-contract=fast`, pues impide la contracción entre expresiones.
+
+```c
+float x0 = a * b + c;
+float x1 = __builtin_assoc_barrier (a * b) + c;
+```
+
+<!-- @noindent -->
+
+significa que, con `-ffp-contract=fast`, `x0` puede usar una instrucción de multiplicación y suma fusionadas, pero `x1` no.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{{void *} __builtin_assume_aligned (const void *@var{exp}, size_t @var{align}, ...)} -->
+
+**`void * __builtin_assume_aligned (const void *exp, size_t align, ...)`**
+
+Devuelve el primer argumento y permite que el compilador suponga que el puntero devuelto tiene una alineación de al menos `align` bytes. Admite dos o tres argumentos. El tercero debe ser entero y, si no es cero, indica un desplazamiento respecto de la dirección alineada. Por ejemplo:
+
+```c
+void *x = __builtin_assume_aligned (arg, 16);
+```
+
+<!-- @noindent -->
+
+permite al compilador suponer que `x`, al que se asigna `arg`, está alineado a 16 bytes como mínimo, mientras que
+
+```c
+void *x = __builtin_assume_aligned (arg, 32, 8);
+```
+
+<!-- @noindent -->
+
+permite suponer que `(char *) x - 8` está alineado a 32 bytes.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{int __builtin_LINE ()} -->
+
+**`int __builtin_LINE ()`**
+
+Equivale a la macro de preprocesador `__LINE__` y devuelve una expresión constante entera con el número de línea donde se invocó la función integrada. Como argumento predeterminado de una función `F` en C++, devuelve el número de línea de la llamada a `F`.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{{const char *} __builtin_FUNCTION ()} -->
+
+**`const char * __builtin_FUNCTION ()`**
+
+Equivale al símbolo `__FUNCTION__`. Devuelve una constante de dirección que apunta al nombre de la función desde la que se invocó, o la cadena vacía si se invocó fuera de ámbito de función. Como argumento predeterminado de una función `F` en C++, devuelve el nombre de quien llama a `F` o la cadena vacía si la llamada no se hizo en ámbito de función.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{{const char *} __builtin_FILE ()} -->
+
+**`const char * __builtin_FILE ()`**
+
+Equivale a la macro de preprocesador `__FILE__`. Devuelve una constante de dirección que apunta al nombre del archivo donde se invocó, o la cadena vacía si la invocación se hizo fuera de ámbito de función. Como argumento predeterminado de una función `F` en C++, devuelve el nombre del archivo de la llamada a `F`, o la cadena vacía si la llamada no se hizo en ámbito de función.
+
+En el ejemplo, cada llamada a `foo` imprime una línea semejante a `"file.c:123: foo: message"`, con el nombre del archivo y el número de línea de la llamada a `printf`, el nombre de la función `foo` y la palabra `message`.
+
+```cpp
+const char*
+function (const char *func = __builtin_FUNCTION ())
+{
+  return func;
+}
+
+void foo (void)
+{
+  printf ("%s:%i: %s: message\n", file (), line (), function ());
+}
+```
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{void __builtin___clear_cache (void *@var{begin}, void *@var{end})} -->
+
+**`void __builtin___clear_cache (void *begin, void *end)`**
+
+Vacía la caché de instrucciones del procesador para la región de memoria entre `begin`, incluido, y `end`, excluido. Algunos objetivos exigen vaciar esa caché después de modificar memoria que contiene código para obtener un comportamiento determinista.
+
+Si el objetivo no requiere vaciar la caché de instrucciones, `__builtin___clear_cache` no tiene efecto. De lo contrario, emite instrucciones en línea para vaciarla o llama a `__clear_cache` de libgcc.
+
+<!-- @enddefbuiltin -->
+
+<!-- @defbuiltin{void __builtin_prefetch (const void *@var{addr}, ...)} -->
+
+**`void __builtin_prefetch (const void *addr, ...)`**
+
+Reduce la latencia de los fallos de caché al cargar datos en ella antes de que se acceda a ellos. Se pueden insertar llamadas a `__builtin_prefetch` cuando se conocen las direcciones de datos que probablemente se usarán pronto. Si el objetivo admite instrucciones de precarga, se generan. Si se hace la precarga con suficiente antelación, los datos estarán en caché al acceder a ellos.
+
+`addr` es la dirección de memoria que se va a precargar. Hay dos argumentos opcionales: `rw` y `locality`. `rw` es una constante en tiempo de compilación con valor 0, 1 o 2: 1 prepara una escritura; 2, una lectura compartida, para datos que se espera que al menos otro procesador lea antes de que se escriban, si llegan a escribirse; y 0, el valor predeterminado, prepara una lectura. `locality` debe ser una constante entera en tiempo de compilación de 0 a 3. Con 0, los datos carecen de localidad temporal y no hace falta retenerlos en caché después del acceso. Con 3, la localidad es alta y conviene mantenerlos en tantos niveles de caché como sea posible. Los valores 1 y 2 indican localidad baja o moderada, respectivamente. El valor predeterminado es 3.
+
+```c
+for (i = 0; i < n; i++)
+  {
+    a[i] = a[i] + b[i];
+    __builtin_prefetch (&a[i+j], 1, 1);
+    __builtin_prefetch (&b[i+j], 0, 1);
+    /* ... */
+  }
+```
+
+La precarga no genera un fallo si `addr` no es válida, pero la propia expresión de dirección debe ser válida. Por ejemplo, precargar `p->next` no falla si ese valor no es una dirección válida, pero la evaluación sí falla si `p` no es una dirección válida.
+
+**Punto de continuación:** bloque `0286`, a partir de la línea 18500 de `extend.texi`, que completa la descripción de `__builtin_prefetch`.
 
 ---
 
