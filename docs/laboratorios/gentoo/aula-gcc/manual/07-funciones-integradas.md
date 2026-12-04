@@ -15142,7 +15142,7 @@ El código de desenrollado de la pila sombra es el siguiente:
 
 Este código se ejecuta sin condiciones en todos los procesadores de 64 bits. En los de 32 bits se ejecuta en aquellos que admiten instrucciones NOP de varios bytes.
 
-**Fin del capítulo 7.** El bloque `0338` abre el capítulo 8, Extensiones del lenguaje C++, a partir de la línea 30577 de `extend.texi`.
+**Fin del capítulo 7.** El bloque `0338` abre el [capítulo 8, Extensiones del lenguaje C++](08-extensiones-cpp.md), a partir de la línea 30577 de `extend.texi`.
 
 ---
 
