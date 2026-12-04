@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0270–0309 (apartados 7.1–7.12 y parte de 7.13, hasta PowerPC ISA 2.07). Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Built-in-Functions.html).  
-**Original:** [extend.texi, líneas 14912–24164](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L14912-L24164), blob `47e0865c676c76377e411543cf44cea5270b6176`.  
+**Estado:** traducción parcial, bloques 0270–0317 (apartados 7.1–7.12 y parte de 7.13, hasta las funciones integradas AltiVec de PowerPC con ISA 3.0). Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Built-in-Functions.html).  
+**Original:** [extend.texi, líneas 14912–25863](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L14912-L25863), blob `47e0865c676c76377e411543cf44cea5270b6176`.  
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0270, extend.texi 14912–15390 -->
@@ -3871,6 +3871,7 @@ En algunos objetivos, GCC admite numerosas funciones integradas específicas de 
 - [7.13.21. Funciones integradas de NDS32](#71321-funciones-integradas-de-nds32)
 - [7.13.22. Funciones integradas de Nvidia PTX](#71322-funciones-integradas-de-nvidia-ptx)
 - [7.13.23. Funciones integradas básicas de PowerPC](#71323-funciones-integradas-básicas-de-powerpc)
+- [7.13.24. Funciones integradas AltiVec/VSX de PowerPC](#71324-funciones-integradas-altivecvsx-de-powerpc)
 
 <!-- @node AArch64 Built-in Functions -->
 
@@ -9408,7 +9409,1399 @@ Estas funciones básicas están disponibles en los procesadores PowerPC a partir
 
 Este apartado se deja vacío intencionadamente.
 
-**Punto de continuación:** bloque `0310`, a partir de la línea 24165 de `extend.texi`, con las funciones integradas básicas de PowerPC disponibles con ISA 3.0.
+<!-- Bloque 0310, extend.texi 24165–24370 -->
+
+<a id="bloque-0310"></a>
+
+<!-- @node Basic PowerPC Built-in Functions Available on ISA 3.0 -->
+
+<!-- @subsubsection Basic PowerPC Built-in Functions Available on ISA 3.0 -->
+
+#### Funciones integradas básicas de PowerPC disponibles con ISA 3.0
+
+Estas funciones básicas están disponibles en los procesadores PowerPC a partir de ISA 3.0. Salvo que se deshabiliten expresamente opciones en la línea de órdenes, `-mcpu=power9` habilita las mismas opciones que `-mcpu=power8`, además de `-misel`.
+
+Las siguientes funciones integradas están disponibles en sistemas Linux de 64 bits que usan el conjunto de instrucciones ISA 3.0 (`-mcpu=power9`):
+
+`__float128 __builtin_addf128_round_to_odd (__float128, __float128)`
+
+Efectúa una suma en coma flotante IEEE de 128 bits con redondeo a impar.
+
+`__float128 __builtin_subf128_round_to_odd (__float128, __float128)`
+
+Efectúa una resta en coma flotante IEEE de 128 bits con redondeo a impar.
+
+`__float128 __builtin_mulf128_round_to_odd (__float128, __float128)`
+
+Efectúa una multiplicación en coma flotante IEEE de 128 bits con redondeo a impar.
+
+`__float128 __builtin_divf128_round_to_odd (__float128, __float128)`
+
+Efectúa una división en coma flotante IEEE de 128 bits con redondeo a impar.
+
+`__float128 __builtin_sqrtf128_round_to_odd (__float128)`
+
+Calcula la raíz cuadrada en coma flotante IEEE de 128 bits con redondeo a impar.
+
+`__float128 __builtin_fmaf128_round_to_odd (__float128, __float128, __float128)`
+
+Efectúa una multiplicación y suma fusionadas en coma flotante IEEE de 128 bits con redondeo a impar.
+
+`double __builtin_truncf128_round_to_odd (__float128)`
+
+Convierte un valor de coma flotante IEEE de 128 bits a `double` con redondeo a impar.
+
+En los procesadores PowerPC también están disponibles las siguientes funciones integradas adicionales a partir de ISA 3.0:
+
+`long long __builtin_darn (void)`
+
+`long long __builtin_darn_raw (void)`
+
+`int __builtin_darn_32 (void)`
+
+`__builtin_darn` y `__builtin_darn_raw` requieren un entorno de 64 bits compatible con ISA 3.0 o posterior. `__builtin_darn` proporciona un número aleatorio acondicionado de 64 bits. `__builtin_darn_raw` proporciona un número aleatorio sin acondicionar de 64 bits. `__builtin_darn_32` proporciona un número aleatorio acondicionado de 32 bits.
+
+En los procesadores PowerPC también están disponibles las siguientes funciones integradas adicionales a partir de ISA 3.0:
+
+```c
+int __builtin_byte_in_set (unsigned char u, unsigned long long set);
+int __builtin_byte_in_range (unsigned char u, unsigned int range);
+int __builtin_byte_in_either_range (unsigned char u, unsigned int ranges);
+
+int __builtin_dfp_dtstsfi_lt (unsigned int comparison, _Decimal64 value);
+int __builtin_dfp_dtstsfi_lt (unsigned int comparison, _Decimal128 value);
+int __builtin_dfp_dtstsfi_lt_dd (unsigned int comparison, _Decimal64 value);
+int __builtin_dfp_dtstsfi_lt_td (unsigned int comparison, _Decimal128 value);
+
+int __builtin_dfp_dtstsfi_gt (unsigned int comparison, _Decimal64 value);
+int __builtin_dfp_dtstsfi_gt (unsigned int comparison, _Decimal128 value);
+int __builtin_dfp_dtstsfi_gt_dd (unsigned int comparison, _Decimal64 value);
+int __builtin_dfp_dtstsfi_gt_td (unsigned int comparison, _Decimal128 value);
+
+int __builtin_dfp_dtstsfi_eq (unsigned int comparison, _Decimal64 value);
+int __builtin_dfp_dtstsfi_eq (unsigned int comparison, _Decimal128 value);
+int __builtin_dfp_dtstsfi_eq_dd (unsigned int comparison, _Decimal64 value);
+int __builtin_dfp_dtstsfi_eq_td (unsigned int comparison, _Decimal128 value);
+
+int __builtin_dfp_dtstsfi_ov (unsigned int comparison, _Decimal64 value);
+int __builtin_dfp_dtstsfi_ov (unsigned int comparison, _Decimal128 value);
+int __builtin_dfp_dtstsfi_ov_dd (unsigned int comparison, _Decimal64 value);
+int __builtin_dfp_dtstsfi_ov_td (unsigned int comparison, _Decimal128 value);
+
+double __builtin_mffsl(void);
+
+```
+
+`__builtin_byte_in_set` requiere un entorno de 64 bits compatible con ISA 3.0 o posterior. Devuelve un valor distinto de cero si y solo si el argumento `u` coincide exactamente con uno de los ocho bytes que contiene el argumento `set` de 64 bits.
+
+`__builtin_byte_in_range` y `__builtin_byte_in_either_range` requieren un entorno compatible con ISA 3.0 o posterior. Para ambas funciones, el argumento `range` se codifica en cuatro bytes, en el orden `hi_1:lo_1:hi_2:lo_2`. La primera devuelve un valor distinto de cero si y solo si `u` está entre `lo_2` y `hi_2`, ambos inclusive. La segunda devuelve un valor distinto de cero si y solo si `u` está en el intervalo de `lo_1` a `hi_1` o en el de `lo_2` a `hi_2`, con todos los límites incluidos.
+
+`__builtin_dfp_dtstsfi_lt` devuelve un valor distinto de cero si y solo si el número de dígitos significativos de `value` es inferior a `comparison`. Las variantes `__builtin_dfp_dtstsfi_lt_dd` y `__builtin_dfp_dtstsfi_lt_td` se comportan del mismo modo, pero exigen que `value` sea de tipo `__Decimal64` y `__Decimal128`, respectivamente.
+
+`__builtin_dfp_dtstsfi_gt` devuelve un valor distinto de cero si y solo si el número de dígitos significativos de `value` supera `comparison`. Las variantes `__builtin_dfp_dtstsfi_gt_dd` y `__builtin_dfp_dtstsfi_gt_td` se comportan del mismo modo, pero exigen que `value` sea de tipo `__Decimal64` y `__Decimal128`, respectivamente.
+
+`__builtin_dfp_dtstsfi_eq` devuelve un valor distinto de cero si y solo si el número de dígitos significativos de `value` coincide con `comparison`. Las variantes `__builtin_dfp_dtstsfi_eq_dd` y `__builtin_dfp_dtstsfi_eq_td` se comportan del mismo modo, pero exigen que `value` sea de tipo `__Decimal64` y `__Decimal128`, respectivamente.
+
+`__builtin_dfp_dtstsfi_ov` devuelve un valor distinto de cero si y solo si el número de dígitos significativos de `value` no está definido, por ejemplo, cuando `value` codifica `NaN`. Las variantes `__builtin_dfp_dtstsfi_ov_dd` y `__builtin_dfp_dtstsfi_ov_td` se comportan del mismo modo, pero exigen que `value` sea de tipo `__Decimal64` y `__Decimal128`, respectivamente.
+
+`__builtin_mffsl` usa la instrucción `mffsl` de ISA 3.0 para leer el FPSCR. Es una versión de menor latencia que `mffs`. Si `mffsl` no está disponible, se usa la instrucción anterior, `mffs`, para leer el FPSCR.
+
+<!-- @node Basic PowerPC Built-in Functions Available on ISA 3.1 -->
+
+<!-- @subsubsection Basic PowerPC Built-in Functions Available on ISA 3.1 -->
+
+#### Funciones integradas básicas de PowerPC disponibles con ISA 3.1
+
+Estas funciones básicas están disponibles en los procesadores PowerPC a partir de ISA 3.1. Salvo que se deshabiliten expresamente opciones en la línea de órdenes, `-mcpu=power10` habilita las mismas opciones que `-mcpu=power9`.
+
+Las siguientes funciones integradas están disponibles en sistemas Linux de 64 bits que usan el conjunto de instrucciones de una arquitectura futura (`-mcpu=power10`).
+
+**Nota editorial:** se conserva la referencia del original a una arquitectura «futura», aunque el encabezado identifica ISA 3.1 y la opción indica POWER10.
+
+`unsigned long long __builtin_cfuged (unsigned long long, unsigned long long)`
+
+Efectúa una operación de centrifugado de bits de 64 bits, como la instrucción `cfuged`.
+
+`unsigned long long __builtin_cntlzdm (unsigned long long, unsigned long long)`
+
+Cuenta los ceros iniciales de un valor de 64 bits bajo una máscara, como la instrucción `cntlzdm`.
+
+`unsigned long long __builtin_cnttzdm (unsigned long long, unsigned long long)`
+
+Cuenta los ceros finales de un valor de 64 bits bajo una máscara, como la instrucción `cnttzdm`.
+
+`unsigned long long __builtin_pdepd (unsigned long long, unsigned long long)`
+
+Efectúa un depósito paralelo de bits de 64 bits, como la instrucción `pdepd`.
+
+`unsigned long long __builtin_pextd (unsigned long long, unsigned long long)`
+
+Efectúa una extracción paralela de bits de 64 bits, como la instrucción `pextd`.
+
+`vector signed __int128 vsx_xl_sext (signed long long, signed char *)`
+
+`vector signed __int128 vsx_xl_sext (signed long long, signed short *)`
+
+`vector signed __int128 vsx_xl_sext (signed long long, signed int *)`
+
+`vector signed __int128 vsx_xl_sext (signed long long, signed long long *)`
+
+`vector unsigned __int128 vsx_xl_zext (signed long long, unsigned char *)`
+
+`vector unsigned __int128 vsx_xl_zext (signed long long, unsigned short *)`
+
+`vector unsigned __int128 vsx_xl_zext (signed long long, unsigned int *)`
+
+`vector unsigned __int128 vsx_xl_zext (signed long long, unsigned long long *)`
+
+Carga en un vector `__int128` con extensión de signo, como las instrucciones `lxvrbx`, `lxvrhx`, `lxvrwx` y `lxvrdx` de ISA 3.1.
+
+<!-- Bloque 0311, extend.texi 24371–24700 -->
+
+<a id="bloque-0311"></a>
+
+`void vec_xst_trunc (vector signed __int128, signed long long, signed char *)`
+
+`void vec_xst_trunc (vector signed __int128, signed long long, signed short *)`
+
+`void vec_xst_trunc (vector signed __int128, signed long long, signed int *)`
+
+`void vec_xst_trunc (vector signed __int128, signed long long, signed long long *)`
+
+`void vec_xst_trunc (vector unsigned __int128, signed long long, unsigned char *)`
+
+`void vec_xst_trunc (vector unsigned __int128, signed long long, unsigned short *)`
+
+`void vec_xst_trunc (vector unsigned __int128, signed long long, unsigned int *)`
+
+`void vec_xst_trunc (vector unsigned __int128, signed long long, unsigned long long *)`
+
+Trunca y almacena el elemento situado más a la derecha del vector, como las instrucciones `stxvrbx`, `stxvrhx`, `stxvrwx` y `stxvrdx` de ISA 3.1.
+
+<!-- @node PowerPC AltiVec/VSX Built-in Functions -->
+
+<!-- @subsection PowerPC AltiVec/VSX Built-in Functions -->
+
+### 7.13.24. Funciones integradas AltiVec/VSX de PowerPC
+
+GCC proporciona una interfaz para acceder desde los procesadores PowerPC a las operaciones AltiVec descritas en el manual de la interfaz de programación AltiVec de Motorola. La interfaz está disponible al incluir `<altivec.h>` y usar `-maltivec` y `-mabi=altivec`. Admite los siguientes tipos vectoriales:
+
+```c
+vector unsigned char
+vector signed char
+vector bool char
+
+vector unsigned short
+vector signed short
+vector bool short
+vector pixel
+
+vector unsigned int
+vector signed int
+vector bool int
+vector float
+```
+
+La implementación de GCC de la interfaz de alto nivel disponible desde C y C++ difiere en varios aspectos de la documentación de Motorola.
+
+- Una constante vectorial es una lista de expresiones constantes entre llaves.
+
+- Un inicializador vectorial no requiere una conversión explícita si la constante vectorial tiene el mismo tipo que la variable que se inicializa.
+
+- Si se omite `signed` o `unsigned`, el tipo vectorial hereda el signo predeterminado del tipo base. Como ese valor depende del sistema operativo, un programa portable siempre debe indicar si el tipo tiene signo.
+
+- Al compilar con `-maltivec` se añaden las palabras clave `__vector`, `vector`, `__pixel`, `pixel`, `__bool` y `bool`. Al compilar en modo ISO C se desactiva la sustitución dependiente del contexto de `vector`, `pixel` y `bool`. Para usarlas en ese modo, es necesario incluir `<altivec.h>`.
+
+- GCC permite usar un nombre `typedef` como especificador del tipo vectorial, pero solo en los casos siguientes:
+
+  - Al usar `__vector` en lugar de `vector`, por ejemplo:
+
+    ```c
+    typedef signed short int16;
+    __vector int16 data;
+    ```
+
+  - Al usar `vector` en el modo de palabras clave y definiciones preestablecidas, por ejemplo:
+
+    ```c
+    typedef signed short int16;
+    vector int16 data;
+    ```
+
+  Ese modo se habilita desactivando las extensiones GNU (por ejemplo, con `-std=c11`) e incluyendo `<altivec.h>`.
+
+- En C, las funciones sobrecargadas se implementan como macros, por lo que lo siguiente no funciona:
+
+  ```c
+    vec_add ((vector signed int){1, 2, 3, 4}, foo);
+  ```
+
+  Como `vec_add` es una macro, la constante vectorial del ejemplo se interpreta como cuatro argumentos separados. Para que funcione, debe encerrarse el argumento completo entre paréntesis.
+
+**Nota:** solo se admite la interfaz `<altivec.h>`. GCC usa internamente funciones integradas para implementar lo que ofrece esa cabecera, pero esas funciones internas no forman parte de la interfaz soportada y pueden cambiar sin previo aviso.
+
+GCC cumple la [referencia de programación de funciones intrínsecas de vectores Power (PVIPR)](https://openpowerfoundation.org/specifications/vectorintrinsicprogrammingreference/). Su capítulo 4 documenta por completo las interfaces de la API vectorial que deben ofrecer los compiladores conformes. Se recomienda usar preferentemente esas interfaces. Sin embargo, GCC ha ofrecido históricamente otras interfaces para acceder a las instrucciones vectoriales; a continuación se describen brevemente. Cuando la PVIPR ofrece una interfaz portable, las otras funciones de GCC con las mismas capacidades deben considerarse obsoletas.
+
+<!-- El enlace del Texinfo (https://openpowerfoundation.org/?resource_lib=power-vector-intrinsic-programming-reference) abre la portada. Se enlaza la página vigente de la misma especificación publicada por la OpenPOWER Foundation. -->
+
+La PVIPR documenta las siguientes funciones sobrecargadas:
+
+| Función | Función | Función |
+|---|---|---|
+| `vec_abs` | `vec_absd` | `vec_abss` |
+| `vec_add` | `vec_addc` | `vec_adde` |
+| `vec_addec` | `vec_adds` | `vec_all_eq` |
+| `vec_all_ge` | `vec_all_gt` | `vec_all_in` |
+| `vec_all_le` | `vec_all_lt` | `vec_all_nan` |
+| `vec_all_ne` | `vec_all_nge` | `vec_all_ngt` |
+| `vec_all_nle` | `vec_all_nlt` | `vec_all_numeric` |
+| `vec_and` | `vec_andc` | `vec_any_eq` |
+| `vec_any_ge` | `vec_any_gt` | `vec_any_le` |
+| `vec_any_lt` | `vec_any_nan` | `vec_any_ne` |
+| `vec_any_nge` | `vec_any_ngt` | `vec_any_nle` |
+| `vec_any_nlt` | `vec_any_numeric` | `vec_any_out` |
+| `vec_avg` | `vec_bperm` | `vec_ceil` |
+| `vec_cipher_be` | `vec_cipherlast_be` | `vec_cmpb` |
+| `vec_cmpeq` | `vec_cmpge` | `vec_cmpgt` |
+| `vec_cmple` | `vec_cmplt` | `vec_cmpne` |
+| `vec_cmpnez` | `vec_cntlz` | `vec_cntlz_lsbb` |
+| `vec_cnttz` | `vec_cnttz_lsbb` | `vec_cpsgn` |
+| `vec_ctf` | `vec_cts` | `vec_ctu` |
+| `vec_div` | `vec_double` | `vec_doublee` |
+| `vec_doubleh` | `vec_doublel` | `vec_doubleo` |
+| `vec_eqv` | `vec_expte` | `vec_extract` |
+| `vec_extract_exp` | `vec_extract_fp32_from_shorth` | `vec_extract_fp32_from_shortl` |
+| `vec_extract_sig` | `vec_extract_4b` | `vec_first_match_index` |
+| `vec_first_match_or_eos_index` | `vec_first_mismatch_index` | `vec_first_mismatch_or_eos_index` |
+| `vec_float` | `vec_float2` | `vec_floate` |
+| `vec_floato` | `vec_floor` | `vec_gb` |
+| `vec_insert` | `vec_insert_exp` | `vec_insert4b` |
+| `vec_ld` | `vec_lde` | `vec_ldl` |
+| `vec_loge` | `vec_madd` | `vec_madds` |
+| `vec_max` | `vec_mergee` | `vec_mergeh` |
+| `vec_mergel` | `vec_mergeo` | `vec_mfvscr` |
+| `vec_min` | `vec_mradds` | `vec_msub` |
+| `vec_msum` | `vec_msums` | `vec_mtvscr` |
+| `vec_mul` | `vec_mule` | `vec_mulo` |
+| `vec_nabs` | `vec_nand` | `vec_ncipher_be` |
+| `vec_ncipherlast_be` | `vec_nearbyint` | `vec_neg` |
+| `vec_nmadd` | `vec_nmsub` | `vec_nor` |
+| `vec_or` | `vec_orc` | `vec_pack` |
+| `vec_pack_to_short_fp32` | `vec_packpx` | `vec_packs` |
+| `vec_packsu` | `vec_parity_lsbb` | `vec_perm` |
+| `vec_permxor` | `vec_pmsum_be` | `vec_popcnt` |
+| `vec_re` | `vec_recipdiv` | `vec_revb` |
+| `vec_reve` | `vec_rint` | `vec_rl` |
+| `vec_rlmi` | `vec_rlnm` | `vec_round` |
+| `vec_rsqrt` | `vec_rsqrte` | `vec_sbox_be` |
+| `vec_sel` | `vec_shasigma_be` | `vec_signed` |
+| `vec_signed2` | `vec_signede` | `vec_signedo` |
+| `vec_sl` | `vec_sld` | `vec_sldw` |
+| `vec_sll` | `vec_slo` | `vec_slv` |
+| `vec_splat` | `vec_splat_s8` | `vec_splat_s16` |
+| `vec_splat_s32` | `vec_splat_u8` | `vec_splat_u16` |
+| `vec_splat_u32` | `vec_splats` | `vec_sqrt` |
+| `vec_sr` | `vec_sra` | `vec_srl` |
+| `vec_sro` | `vec_srv` | `vec_st` |
+| `vec_ste` | `vec_stl` | `vec_sub` |
+| `vec_subc` | `vec_sube` | `vec_subec` |
+| `vec_subs` | `vec_sum2s` | `vec_sum4s` |
+| `vec_sums` | `vec_test_data_class` | `vec_trunc` |
+| `vec_unpackh` | `vec_unpackl` | `vec_unsigned` |
+| `vec_unsigned2` | `vec_unsignede` | `vec_unsignedo` |
+| `vec_xl` | `vec_xl_be` | `vec_xl_len` |
+| `vec_xl_len_r` | `vec_xor` | `vec_xst` |
+| `vec_xst_be` | `vec_xst_len` | `vec_xst_len_r` |
+
+<!--
+@menu
+* PowerPC AltiVec Built-in Functions on ISA 2.05::
+* PowerPC AltiVec Built-in Functions Available on ISA 2.06::
+* PowerPC AltiVec Built-in Functions Available on ISA 2.07::
+* PowerPC AltiVec Built-in Functions Available on ISA 3.0::
+* PowerPC AltiVec Built-in Functions Available on ISA 3.1::
+@end menu
+-->
+
+<!-- Bloque 0312, extend.texi 24701–24902 -->
+
+<a id="bloque-0312"></a>
+
+<!-- @node PowerPC AltiVec Built-in Functions on ISA 2.05 -->
+
+<!-- @subsubsection PowerPC AltiVec Built-in Functions on ISA 2.05 -->
+
+#### Funciones integradas AltiVec de PowerPC con ISA 2.05
+
+Se admiten las siguientes interfaces para las operaciones genéricas y específicas de AltiVec y para sus predicados. Cuando hay una correspondencia directa entre las operaciones genéricas y las específicas, solo se muestran los nombres genéricos, aunque también pueden usarse las operaciones específicas.
+
+Los argumentos documentados como `const int` requieren valores enteros literales dentro del intervalo exigido por cada operación.
+
+Aquí solo se enumeran las funciones que no recoge la PVIPR.
+
+```c
+void vec_dss (const int);
+
+void vec_dssall (void);
+
+void vec_dst (const vector unsigned char *, int, const int);
+void vec_dst (const vector signed char *, int, const int);
+void vec_dst (const vector bool char *, int, const int);
+void vec_dst (const vector unsigned short *, int, const int);
+void vec_dst (const vector signed short *, int, const int);
+void vec_dst (const vector bool short *, int, const int);
+void vec_dst (const vector pixel *, int, const int);
+void vec_dst (const vector unsigned int *, int, const int);
+void vec_dst (const vector signed int *, int, const int);
+void vec_dst (const vector bool int *, int, const int);
+void vec_dst (const vector float *, int, const int);
+void vec_dst (const unsigned char *, int, const int);
+void vec_dst (const signed char *, int, const int);
+void vec_dst (const unsigned short *, int, const int);
+void vec_dst (const short *, int, const int);
+void vec_dst (const unsigned int *, int, const int);
+void vec_dst (const int *, int, const int);
+void vec_dst (const float *, int, const int);
+
+void vec_dstst (const vector unsigned char *, int, const int);
+void vec_dstst (const vector signed char *, int, const int);
+void vec_dstst (const vector bool char *, int, const int);
+void vec_dstst (const vector unsigned short *, int, const int);
+void vec_dstst (const vector signed short *, int, const int);
+void vec_dstst (const vector bool short *, int, const int);
+void vec_dstst (const vector pixel *, int, const int);
+void vec_dstst (const vector unsigned int *, int, const int);
+void vec_dstst (const vector signed int *, int, const int);
+void vec_dstst (const vector bool int *, int, const int);
+void vec_dstst (const vector float *, int, const int);
+void vec_dstst (const unsigned char *, int, const int);
+void vec_dstst (const signed char *, int, const int);
+void vec_dstst (const unsigned short *, int, const int);
+void vec_dstst (const short *, int, const int);
+void vec_dstst (const unsigned int *, int, const int);
+void vec_dstst (const int *, int, const int);
+void vec_dstst (const unsigned long *, int, const int);
+void vec_dstst (const long *, int, const int);
+void vec_dstst (const float *, int, const int);
+
+void vec_dststt (const vector unsigned char *, int, const int);
+void vec_dststt (const vector signed char *, int, const int);
+void vec_dststt (const vector bool char *, int, const int);
+void vec_dststt (const vector unsigned short *, int, const int);
+void vec_dststt (const vector signed short *, int, const int);
+void vec_dststt (const vector bool short *, int, const int);
+void vec_dststt (const vector pixel *, int, const int);
+void vec_dststt (const vector unsigned int *, int, const int);
+void vec_dststt (const vector signed int *, int, const int);
+void vec_dststt (const vector bool int *, int, const int);
+void vec_dststt (const vector float *, int, const int);
+void vec_dststt (const unsigned char *, int, const int);
+void vec_dststt (const signed char *, int, const int);
+void vec_dststt (const unsigned short *, int, const int);
+void vec_dststt (const short *, int, const int);
+void vec_dststt (const unsigned int *, int, const int);
+void vec_dststt (const int *, int, const int);
+void vec_dststt (const float *, int, const int);
+
+void vec_dstt (const vector unsigned char *, int, const int);
+void vec_dstt (const vector signed char *, int, const int);
+void vec_dstt (const vector bool char *, int, const int);
+void vec_dstt (const vector unsigned short *, int, const int);
+void vec_dstt (const vector signed short *, int, const int);
+void vec_dstt (const vector bool short *, int, const int);
+void vec_dstt (const vector pixel *, int, const int);
+void vec_dstt (const vector unsigned int *, int, const int);
+void vec_dstt (const vector signed int *, int, const int);
+void vec_dstt (const vector bool int *, int, const int);
+void vec_dstt (const vector float *, int, const int);
+void vec_dstt (const unsigned char *, int, const int);
+void vec_dstt (const signed char *, int, const int);
+void vec_dstt (const unsigned short *, int, const int);
+void vec_dstt (const short *, int, const int);
+void vec_dstt (const unsigned int *, int, const int);
+void vec_dstt (const int *, int, const int);
+void vec_dstt (const float *, int, const int);
+
+vector signed char vec_lvebx (int, char *);
+vector unsigned char vec_lvebx (int, unsigned char *);
+
+vector signed short vec_lvehx (int, short *);
+vector unsigned short vec_lvehx (int, unsigned short *);
+
+vector float vec_lvewx (int, float *);
+vector signed int vec_lvewx (int, int *);
+vector unsigned int vec_lvewx (int, unsigned int *);
+
+vector unsigned char vec_lvsl (int, const unsigned char *);
+vector unsigned char vec_lvsl (int, const signed char *);
+vector unsigned char vec_lvsl (int, const unsigned short *);
+vector unsigned char vec_lvsl (int, const short *);
+vector unsigned char vec_lvsl (int, const unsigned int *);
+vector unsigned char vec_lvsl (int, const int *);
+vector unsigned char vec_lvsl (int, const float *);
+
+vector unsigned char vec_lvsr (int, const unsigned char *);
+vector unsigned char vec_lvsr (int, const signed char *);
+vector unsigned char vec_lvsr (int, const unsigned short *);
+vector unsigned char vec_lvsr (int, const short *);
+vector unsigned char vec_lvsr (int, const unsigned int *);
+vector unsigned char vec_lvsr (int, const int *);
+vector unsigned char vec_lvsr (int, const float *);
+
+void vec_stvebx (vector signed char, int, signed char *);
+void vec_stvebx (vector unsigned char, int, unsigned char *);
+void vec_stvebx (vector bool char, int, signed char *);
+void vec_stvebx (vector bool char, int, unsigned char *);
+
+void vec_stvehx (vector signed short, int, short *);
+void vec_stvehx (vector unsigned short, int, unsigned short *);
+void vec_stvehx (vector bool short, int, short *);
+void vec_stvehx (vector bool short, int, unsigned short *);
+
+void vec_stvewx (vector float, int, float *);
+void vec_stvewx (vector signed int, int, int *);
+void vec_stvewx (vector unsigned int, int, unsigned int *);
+void vec_stvewx (vector bool int, int, int *);
+void vec_stvewx (vector bool int, int, unsigned int *);
+
+vector float vec_vaddfp (vector float, vector float);
+
+vector signed char vec_vaddsbs (vector bool char, vector signed char);
+vector signed char vec_vaddsbs (vector signed char, vector bool char);
+vector signed char vec_vaddsbs (vector signed char, vector signed char);
+
+vector signed short vec_vaddshs (vector bool short, vector signed short);
+vector signed short vec_vaddshs (vector signed short, vector bool short);
+vector signed short vec_vaddshs (vector signed short, vector signed short);
+
+vector signed int vec_vaddsws (vector bool int, vector signed int);
+vector signed int vec_vaddsws (vector signed int, vector bool int);
+vector signed int vec_vaddsws (vector signed int, vector signed int);
+
+vector signed char vec_vaddubm (vector bool char, vector signed char);
+vector signed char vec_vaddubm (vector signed char, vector bool char);
+vector signed char vec_vaddubm (vector signed char, vector signed char);
+vector unsigned char vec_vaddubm (vector bool char, vector unsigned char);
+vector unsigned char vec_vaddubm (vector unsigned char, vector bool char);
+vector unsigned char vec_vaddubm (vector unsigned char, vector unsigned char);
+
+vector unsigned char vec_vaddubs (vector bool char, vector unsigned char);
+vector unsigned char vec_vaddubs (vector unsigned char, vector bool char);
+vector unsigned char vec_vaddubs (vector unsigned char, vector unsigned char);
+
+vector signed short vec_vadduhm (vector bool short, vector signed short);
+vector signed short vec_vadduhm (vector signed short, vector bool short);
+vector signed short vec_vadduhm (vector signed short, vector signed short);
+vector unsigned short vec_vadduhm (vector bool short, vector unsigned short);
+vector unsigned short vec_vadduhm (vector unsigned short, vector bool short);
+vector unsigned short vec_vadduhm (vector unsigned short, vector unsigned short);
+
+vector unsigned short vec_vadduhs (vector bool short, vector unsigned short);
+vector unsigned short vec_vadduhs (vector unsigned short, vector bool short);
+vector unsigned short vec_vadduhs (vector unsigned short, vector unsigned short);
+
+vector signed int vec_vadduwm (vector bool int, vector signed int);
+vector signed int vec_vadduwm (vector signed int, vector bool int);
+vector signed int vec_vadduwm (vector signed int, vector signed int);
+vector unsigned int vec_vadduwm (vector bool int, vector unsigned int);
+vector unsigned int vec_vadduwm (vector unsigned int, vector bool int);
+vector unsigned int vec_vadduwm (vector unsigned int, vector unsigned int);
+
+vector unsigned int vec_vadduws (vector bool int, vector unsigned int);
+vector unsigned int vec_vadduws (vector unsigned int, vector bool int);
+vector unsigned int vec_vadduws (vector unsigned int, vector unsigned int);
+
+vector signed char vec_vavgsb (vector signed char, vector signed char);
+
+vector signed short vec_vavgsh (vector signed short, vector signed short);
+
+vector signed int vec_vavgsw (vector signed int, vector signed int);
+
+vector unsigned char vec_vavgub (vector unsigned char, vector unsigned char);
+
+vector unsigned short vec_vavguh (vector unsigned short, vector unsigned short);
+
+vector unsigned int vec_vavguw (vector unsigned int, vector unsigned int);
+
+vector float vec_vcfsx (vector signed int, const int);
+
+vector float vec_vcfux (vector unsigned int, const int);
+
+```
+
+<!-- Bloque 0313, extend.texi 24903–25108 -->
+
+<a id="bloque-0313"></a>
+
+```c
+vector bool int vec_vcmpeqfp (vector float, vector float);
+
+vector bool char vec_vcmpequb (vector signed char, vector signed char);
+vector bool char vec_vcmpequb (vector unsigned char, vector unsigned char);
+
+vector bool short vec_vcmpequh (vector signed short, vector signed short);
+vector bool short vec_vcmpequh (vector unsigned short, vector unsigned short);
+
+vector bool int vec_vcmpequw (vector signed int, vector signed int);
+vector bool int vec_vcmpequw (vector unsigned int, vector unsigned int);
+
+vector bool int vec_vcmpgtfp (vector float, vector float);
+
+vector bool char vec_vcmpgtsb (vector signed char, vector signed char);
+
+vector bool short vec_vcmpgtsh (vector signed short, vector signed short);
+
+vector bool int vec_vcmpgtsw (vector signed int, vector signed int);
+
+vector bool char vec_vcmpgtub (vector unsigned char, vector unsigned char);
+
+vector bool short vec_vcmpgtuh (vector unsigned short, vector unsigned short);
+
+vector bool int vec_vcmpgtuw (vector unsigned int, vector unsigned int);
+
+vector float vec_vmaxfp (vector float, vector float);
+
+vector signed char vec_vmaxsb (vector bool char, vector signed char);
+vector signed char vec_vmaxsb (vector signed char, vector bool char);
+vector signed char vec_vmaxsb (vector signed char, vector signed char);
+
+vector signed short vec_vmaxsh (vector bool short, vector signed short);
+vector signed short vec_vmaxsh (vector signed short, vector bool short);
+vector signed short vec_vmaxsh (vector signed short, vector signed short);
+
+vector signed int vec_vmaxsw (vector bool int, vector signed int);
+vector signed int vec_vmaxsw (vector signed int, vector bool int);
+vector signed int vec_vmaxsw (vector signed int, vector signed int);
+
+vector unsigned char vec_vmaxub (vector bool char, vector unsigned char);
+vector unsigned char vec_vmaxub (vector unsigned char, vector bool char);
+vector unsigned char vec_vmaxub (vector unsigned char, vector unsigned char);
+
+vector unsigned short vec_vmaxuh (vector bool short, vector unsigned short);
+vector unsigned short vec_vmaxuh (vector unsigned short, vector bool short);
+vector unsigned short vec_vmaxuh (vector unsigned short, vector unsigned short);
+
+vector unsigned int vec_vmaxuw (vector bool int, vector unsigned int);
+vector unsigned int vec_vmaxuw (vector unsigned int, vector bool int);
+vector unsigned int vec_vmaxuw (vector unsigned int, vector unsigned int);
+
+vector float vec_vminfp (vector float, vector float);
+
+vector signed char vec_vminsb (vector bool char, vector signed char);
+vector signed char vec_vminsb (vector signed char, vector bool char);
+vector signed char vec_vminsb (vector signed char, vector signed char);
+
+vector signed short vec_vminsh (vector bool short, vector signed short);
+vector signed short vec_vminsh (vector signed short, vector bool short);
+vector signed short vec_vminsh (vector signed short, vector signed short);
+
+vector signed int vec_vminsw (vector bool int, vector signed int);
+vector signed int vec_vminsw (vector signed int, vector bool int);
+vector signed int vec_vminsw (vector signed int, vector signed int);
+
+vector unsigned char vec_vminub (vector bool char, vector unsigned char);
+vector unsigned char vec_vminub (vector unsigned char, vector bool char);
+vector unsigned char vec_vminub (vector unsigned char, vector unsigned char);
+
+vector unsigned short vec_vminuh (vector bool short, vector unsigned short);
+vector unsigned short vec_vminuh (vector unsigned short, vector bool short);
+vector unsigned short vec_vminuh (vector unsigned short, vector unsigned short);
+
+vector unsigned int vec_vminuw (vector bool int, vector unsigned int);
+vector unsigned int vec_vminuw (vector unsigned int, vector bool int);
+vector unsigned int vec_vminuw (vector unsigned int, vector unsigned int);
+
+vector bool char vec_vmrghb (vector bool char, vector bool char);
+vector signed char vec_vmrghb (vector signed char, vector signed char);
+vector unsigned char vec_vmrghb (vector unsigned char, vector unsigned char);
+
+vector bool short vec_vmrghh (vector bool short, vector bool short);
+vector signed short vec_vmrghh (vector signed short, vector signed short);
+vector unsigned short vec_vmrghh (vector unsigned short, vector unsigned short);
+vector pixel vec_vmrghh (vector pixel, vector pixel);
+
+vector float vec_vmrghw (vector float, vector float);
+vector bool int vec_vmrghw (vector bool int, vector bool int);
+vector signed int vec_vmrghw (vector signed int, vector signed int);
+vector unsigned int vec_vmrghw (vector unsigned int, vector unsigned int);
+
+vector bool char vec_vmrglb (vector bool char, vector bool char);
+vector signed char vec_vmrglb (vector signed char, vector signed char);
+vector unsigned char vec_vmrglb (vector unsigned char, vector unsigned char);
+
+vector bool short vec_vmrglh (vector bool short, vector bool short);
+vector signed short vec_vmrglh (vector signed short, vector signed short);
+vector unsigned short vec_vmrglh (vector unsigned short, vector unsigned short);
+vector pixel vec_vmrglh (vector pixel, vector pixel);
+
+vector float vec_vmrglw (vector float, vector float);
+vector signed int vec_vmrglw (vector signed int, vector signed int);
+vector unsigned int vec_vmrglw (vector unsigned int, vector unsigned int);
+vector bool int vec_vmrglw (vector bool int, vector bool int);
+
+vector signed int vec_vmsummbm (vector signed char, vector unsigned char,
+                                vector signed int);
+
+vector signed int vec_vmsumshm (vector signed short, vector signed short,
+                                vector signed int);
+
+vector signed int vec_vmsumshs (vector signed short, vector signed short,
+                                vector signed int);
+
+vector unsigned int vec_vmsumubm (vector unsigned char, vector unsigned char,
+                                  vector unsigned int);
+
+vector unsigned int vec_vmsumuhm (vector unsigned short, vector unsigned short,
+                                  vector unsigned int);
+
+vector unsigned int vec_vmsumuhs (vector unsigned short, vector unsigned short,
+                                  vector unsigned int);
+
+vector signed short vec_vmulesb (vector signed char, vector signed char);
+
+vector signed int vec_vmulesh (vector signed short, vector signed short);
+
+vector unsigned short vec_vmuleub (vector unsigned char, vector unsigned char);
+
+vector unsigned int vec_vmuleuh (vector unsigned short, vector unsigned short);
+
+vector signed short vec_vmulosb (vector signed char, vector signed char);
+
+vector signed int vec_vmulosh (vector signed short, vector signed short);
+
+vector unsigned short vec_vmuloub (vector unsigned char, vector unsigned char);
+
+vector unsigned int vec_vmulouh (vector unsigned short, vector unsigned short);
+
+vector signed char vec_vpkshss (vector signed short, vector signed short);
+
+vector unsigned char vec_vpkshus (vector signed short, vector signed short);
+
+vector signed short vec_vpkswss (vector signed int, vector signed int);
+
+vector unsigned short vec_vpkswus (vector signed int, vector signed int);
+
+vector bool char vec_vpkuhum (vector bool short, vector bool short);
+vector signed char vec_vpkuhum (vector signed short, vector signed short);
+vector unsigned char vec_vpkuhum (vector unsigned short, vector unsigned short);
+
+vector unsigned char vec_vpkuhus (vector unsigned short, vector unsigned short);
+
+vector bool short vec_vpkuwum (vector bool int, vector bool int);
+vector signed short vec_vpkuwum (vector signed int, vector signed int);
+vector unsigned short vec_vpkuwum (vector unsigned int, vector unsigned int);
+
+vector unsigned short vec_vpkuwus (vector unsigned int, vector unsigned int);
+
+vector signed char vec_vrlb (vector signed char, vector unsigned char);
+vector unsigned char vec_vrlb (vector unsigned char, vector unsigned char);
+
+vector signed short vec_vrlh (vector signed short, vector unsigned short);
+vector unsigned short vec_vrlh (vector unsigned short, vector unsigned short);
+
+vector signed int vec_vrlw (vector signed int, vector unsigned int);
+vector unsigned int vec_vrlw (vector unsigned int, vector unsigned int);
+
+vector signed char vec_vslb (vector signed char, vector unsigned char);
+vector unsigned char vec_vslb (vector unsigned char, vector unsigned char);
+
+vector signed short vec_vslh (vector signed short, vector unsigned short);
+vector unsigned short vec_vslh (vector unsigned short, vector unsigned short);
+
+vector signed int vec_vslw (vector signed int, vector unsigned int);
+vector unsigned int vec_vslw (vector unsigned int, vector unsigned int);
+
+vector signed char vec_vspltb (vector signed char, const int);
+vector unsigned char vec_vspltb (vector unsigned char, const int);
+vector bool char vec_vspltb (vector bool char, const int);
+
+vector bool short vec_vsplth (vector bool short, const int);
+vector signed short vec_vsplth (vector signed short, const int);
+vector unsigned short vec_vsplth (vector unsigned short, const int);
+vector pixel vec_vsplth (vector pixel, const int);
+
+vector float vec_vspltw (vector float, const int);
+vector signed int vec_vspltw (vector signed int, const int);
+vector unsigned int vec_vspltw (vector unsigned int, const int);
+vector bool int vec_vspltw (vector bool int, const int);
+
+vector signed char vec_vsrab (vector signed char, vector unsigned char);
+vector unsigned char vec_vsrab (vector unsigned char, vector unsigned char);
+
+vector signed short vec_vsrah (vector signed short, vector unsigned short);
+vector unsigned short vec_vsrah (vector unsigned short, vector unsigned short);
+
+vector signed int vec_vsraw (vector signed int, vector unsigned int);
+vector unsigned int vec_vsraw (vector unsigned int, vector unsigned int);
+
+vector signed char vec_vsrb (vector signed char, vector unsigned char);
+vector unsigned char vec_vsrb (vector unsigned char, vector unsigned char);
+
+vector signed short vec_vsrh (vector signed short, vector unsigned short);
+vector unsigned short vec_vsrh (vector unsigned short, vector unsigned short);
+
+```
+
+<!-- Bloque 0314, extend.texi 25109–25310 -->
+
+<a id="bloque-0314"></a>
+
+```c
+vector signed int vec_vsrw (vector signed int, vector unsigned int);
+vector unsigned int vec_vsrw (vector unsigned int, vector unsigned int);
+
+vector float vec_vsubfp (vector float, vector float);
+
+vector signed char vec_vsubsbs (vector bool char, vector signed char);
+vector signed char vec_vsubsbs (vector signed char, vector bool char);
+vector signed char vec_vsubsbs (vector signed char, vector signed char);
+
+vector signed short vec_vsubshs (vector bool short, vector signed short);
+vector signed short vec_vsubshs (vector signed short, vector bool short);
+vector signed short vec_vsubshs (vector signed short, vector signed short);
+
+vector signed int vec_vsubsws (vector bool int, vector signed int);
+vector signed int vec_vsubsws (vector signed int, vector bool int);
+vector signed int vec_vsubsws (vector signed int, vector signed int);
+
+vector signed char vec_vsububm (vector bool char, vector signed char);
+vector signed char vec_vsububm (vector signed char, vector bool char);
+vector signed char vec_vsububm (vector signed char, vector signed char);
+vector unsigned char vec_vsububm (vector bool char, vector unsigned char);
+vector unsigned char vec_vsububm (vector unsigned char, vector bool char);
+vector unsigned char vec_vsububm (vector unsigned char, vector unsigned char);
+
+vector unsigned char vec_vsububs (vector bool char, vector unsigned char);
+vector unsigned char vec_vsububs (vector unsigned char, vector bool char);
+vector unsigned char vec_vsububs (vector unsigned char, vector unsigned char);
+
+vector signed short vec_vsubuhm (vector bool short, vector signed short);
+vector signed short vec_vsubuhm (vector signed short, vector bool short);
+vector signed short vec_vsubuhm (vector signed short, vector signed short);
+vector unsigned short vec_vsubuhm (vector bool short, vector unsigned short);
+vector unsigned short vec_vsubuhm (vector unsigned short, vector bool short);
+vector unsigned short vec_vsubuhm (vector unsigned short, vector unsigned short);
+
+vector unsigned short vec_vsubuhs (vector bool short, vector unsigned short);
+vector unsigned short vec_vsubuhs (vector unsigned short, vector bool short);
+vector unsigned short vec_vsubuhs (vector unsigned short, vector unsigned short);
+
+vector signed int vec_vsubuwm (vector bool int, vector signed int);
+vector signed int vec_vsubuwm (vector signed int, vector bool int);
+vector signed int vec_vsubuwm (vector signed int, vector signed int);
+vector unsigned int vec_vsubuwm (vector bool int, vector unsigned int);
+vector unsigned int vec_vsubuwm (vector unsigned int, vector bool int);
+vector unsigned int vec_vsubuwm (vector unsigned int, vector unsigned int);
+
+vector unsigned int vec_vsubuws (vector bool int, vector unsigned int);
+vector unsigned int vec_vsubuws (vector unsigned int, vector bool int);
+vector unsigned int vec_vsubuws (vector unsigned int, vector unsigned int);
+
+vector signed int vec_vsum4sbs (vector signed char, vector signed int);
+
+vector signed int vec_vsum4shs (vector signed short, vector signed int);
+
+vector unsigned int vec_vsum4ubs (vector unsigned char, vector unsigned int);
+
+vector unsigned int vec_vupkhpx (vector pixel);
+
+vector bool short vec_vupkhsb (vector bool char);
+vector signed short vec_vupkhsb (vector signed char);
+
+vector bool int vec_vupkhsh (vector bool short);
+vector signed int vec_vupkhsh (vector signed short);
+
+vector unsigned int vec_vupklpx (vector pixel);
+
+vector bool short vec_vupklsb (vector bool char);
+vector signed short vec_vupklsb (vector signed char);
+
+vector bool int vec_vupklsh (vector bool short);
+vector signed int vec_vupklsh (vector signed short);
+```
+
+<!-- @node PowerPC AltiVec Built-in Functions Available on ISA 2.06 -->
+
+<!-- @subsubsection PowerPC AltiVec Built-in Functions Available on ISA 2.06 -->
+
+#### Funciones integradas AltiVec de PowerPC disponibles con ISA 2.06
+
+Estas funciones integradas AltiVec están disponibles en los procesadores PowerPC a partir de ISA 2.06. Normalmente se habilitan añadiendo `-mvsx` a la línea de órdenes.
+
+Con `-mvsx` se implementan los siguientes tipos vectoriales adicionales:
+
+```c
+vector unsigned __int128
+vector signed __int128
+vector unsigned long long int
+vector signed long long int
+vector double
+```
+
+Los tipos `long long` solo se implementan para la generación de código de 64 bits.
+
+Aquí solo se enumeran las funciones que no recoge la PVIPR.
+
+```c
+void vec_dst (const unsigned long *, int, const int);
+void vec_dst (const long *, int, const int);
+
+void vec_dststt (const unsigned long *, int, const int);
+void vec_dststt (const long *, int, const int);
+
+void vec_dstt (const unsigned long *, int, const int);
+void vec_dstt (const long *, int, const int);
+
+vector unsigned char vec_lvsl (int, const unsigned long *);
+vector unsigned char vec_lvsl (int, const long *);
+
+vector unsigned char vec_lvsr (int, const unsigned long *);
+vector unsigned char vec_lvsr (int, const long *);
+
+vector unsigned char vec_lvsl (int, const double *);
+vector unsigned char vec_lvsr (int, const double *);
+
+vector double vec_vsx_ld (int, const vector double *);
+vector double vec_vsx_ld (int, const double *);
+vector float vec_vsx_ld (int, const vector float *);
+vector float vec_vsx_ld (int, const float *);
+vector bool int vec_vsx_ld (int, const vector bool int *);
+vector signed int vec_vsx_ld (int, const vector signed int *);
+vector signed int vec_vsx_ld (int, const int *);
+vector signed int vec_vsx_ld (int, const long *);
+vector unsigned int vec_vsx_ld (int, const vector unsigned int *);
+vector unsigned int vec_vsx_ld (int, const unsigned int *);
+vector unsigned int vec_vsx_ld (int, const unsigned long *);
+vector bool short vec_vsx_ld (int, const vector bool short *);
+vector pixel vec_vsx_ld (int, const vector pixel *);
+vector signed short vec_vsx_ld (int, const vector signed short *);
+vector signed short vec_vsx_ld (int, const short *);
+vector unsigned short vec_vsx_ld (int, const vector unsigned short *);
+vector unsigned short vec_vsx_ld (int, const unsigned short *);
+vector bool char vec_vsx_ld (int, const vector bool char *);
+vector signed char vec_vsx_ld (int, const vector signed char *);
+vector signed char vec_vsx_ld (int, const signed char *);
+vector unsigned char vec_vsx_ld (int, const vector unsigned char *);
+vector unsigned char vec_vsx_ld (int, const unsigned char *);
+
+void vec_vsx_st (vector double, int, vector double *);
+void vec_vsx_st (vector double, int, double *);
+void vec_vsx_st (vector float, int, vector float *);
+void vec_vsx_st (vector float, int, float *);
+void vec_vsx_st (vector signed int, int, vector signed int *);
+void vec_vsx_st (vector signed int, int, int *);
+void vec_vsx_st (vector unsigned int, int, vector unsigned int *);
+void vec_vsx_st (vector unsigned int, int, unsigned int *);
+void vec_vsx_st (vector bool int, int, vector bool int *);
+void vec_vsx_st (vector bool int, int, unsigned int *);
+void vec_vsx_st (vector bool int, int, int *);
+void vec_vsx_st (vector signed short, int, vector signed short *);
+void vec_vsx_st (vector signed short, int, short *);
+void vec_vsx_st (vector unsigned short, int, vector unsigned short *);
+void vec_vsx_st (vector unsigned short, int, unsigned short *);
+void vec_vsx_st (vector bool short, int, vector bool short *);
+void vec_vsx_st (vector bool short, int, unsigned short *);
+void vec_vsx_st (vector pixel, int, vector pixel *);
+void vec_vsx_st (vector pixel, int, unsigned short *);
+void vec_vsx_st (vector pixel, int, short *);
+void vec_vsx_st (vector bool short, int, short *);
+void vec_vsx_st (vector signed char, int, vector signed char *);
+void vec_vsx_st (vector signed char, int, signed char *);
+void vec_vsx_st (vector unsigned char, int, vector unsigned char *);
+void vec_vsx_st (vector unsigned char, int, unsigned char *);
+void vec_vsx_st (vector bool char, int, vector bool char *);
+void vec_vsx_st (vector bool char, int, unsigned char *);
+void vec_vsx_st (vector bool char, int, signed char *);
+
+vector double vec_xxpermdi (vector double, vector double, const int);
+vector float vec_xxpermdi (vector float, vector float, const int);
+vector __int128 vec_xxpermdi (vector __int128,
+                              vector __int128, const int);
+vector __uint128 vec_xxpermdi (vector __uint128,
+                               vector __uint128, const int);
+vector long long vec_xxpermdi (vector long long, vector long long, const int);
+vector unsigned long long vec_xxpermdi (vector unsigned long long,
+                                        vector unsigned long long, const int);
+vector int vec_xxpermdi (vector int, vector int, const int);
+vector unsigned int vec_xxpermdi (vector unsigned int,
+                                  vector unsigned int, const int);
+vector short vec_xxpermdi (vector short, vector short, const int);
+vector unsigned short vec_xxpermdi (vector unsigned short,
+                                    vector unsigned short, const int);
+vector signed char vec_xxpermdi (vector signed char, vector signed char,
+                                 const int);
+vector unsigned char vec_xxpermdi (vector unsigned char,
+                                   vector unsigned char, const int);
+
+vector double vec_xxsldi (vector double, vector double, int);
+vector float vec_xxsldi (vector float, vector float, int);
+vector long long vec_xxsldi (vector long long, vector long long, int);
+vector unsigned long long vec_xxsldi (vector unsigned long long,
+                                      vector unsigned long long, int);
+vector int vec_xxsldi (vector int, vector int, int);
+vector unsigned int vec_xxsldi (vector unsigned int, vector unsigned int, int);
+vector short vec_xxsldi (vector short, vector short, int);
+vector unsigned short vec_xxsldi (vector unsigned short,
+                                  vector unsigned short, int);
+vector signed char vec_xxsldi (vector signed char, vector signed char, int);
+vector unsigned char vec_xxsldi (vector unsigned char,
+                                 vector unsigned char, int);
+```
+
+<!-- Bloque 0315, extend.texi 25311–25460 -->
+
+<a id="bloque-0315"></a>
+
+Las funciones integradas `vec_ld` y `vec_st` siempre generan las instrucciones AltiVec `LVX` y `STVX`, incluso si está disponible el conjunto de instrucciones VSX. Las funciones integradas `vec_vsx_ld` y `vec_vsx_st` siempre generan las instrucciones VSX `LXVD2X`, `LXVW4X`, `STXVD2X` y `STXVW4X`.
+
+```c
+vector signed long long vec_signedo (vector float);
+vector signed long long vec_signede (vector float);
+vector unsigned long long vec_unsignedo (vector float);
+vector unsigned long long vec_unsignede (vector float);
+```
+
+Las funciones integradas sobrecargadas `vec_signedo` y `vec_signede` amplían las que documenta la PVIPR.
+
+<!-- @node PowerPC AltiVec Built-in Functions Available on ISA 2.07 -->
+
+<!-- @subsubsection PowerPC AltiVec Built-in Functions Available on ISA 2.07 -->
+
+#### Funciones integradas AltiVec de PowerPC disponibles con ISA 2.07
+
+Si están disponibles las extensiones ISA 2.07 al conjunto de instrucciones vectoriales y escalares (`power8-vector`), se ofrecen las siguientes funciones adicionales tanto en objetivos de 32 bits como de 64 bits. En los de 64 bits se puede usar `vector long` en lugar de `vector long long`, `vector bool long` en lugar de `vector bool long long` y `vector unsigned long` en lugar de `vector unsigned long long`.
+
+Aquí solo se enumeran las funciones que no recoge la PVIPR.
+
+```c
+vector long long vec_vaddudm (vector long long, vector long long);
+vector long long vec_vaddudm (vector bool long long, vector long long);
+vector long long vec_vaddudm (vector long long, vector bool long long);
+vector unsigned long long vec_vaddudm (vector unsigned long long,
+                                       vector unsigned long long);
+vector unsigned long long vec_vaddudm (vector bool unsigned long long,
+                                       vector unsigned long long);
+vector unsigned long long vec_vaddudm (vector unsigned long long,
+                                       vector bool unsigned long long);
+
+vector long long vec_vclz (vector long long);
+vector unsigned long long vec_vclz (vector unsigned long long);
+vector int vec_vclz (vector int);
+vector unsigned int vec_vclz (vector int);
+vector short vec_vclz (vector short);
+vector unsigned short vec_vclz (vector unsigned short);
+vector signed char vec_vclz (vector signed char);
+vector unsigned char vec_vclz (vector unsigned char);
+
+vector signed char vec_vclzb (vector signed char);
+vector unsigned char vec_vclzb (vector unsigned char);
+
+vector long long vec_vclzd (vector long long);
+vector unsigned long long vec_vclzd (vector unsigned long long);
+
+vector short vec_vclzh (vector short);
+vector unsigned short vec_vclzh (vector unsigned short);
+
+vector int vec_vclzw (vector int);
+vector unsigned int vec_vclzw (vector int);
+
+vector signed char vec_vgbbd (vector signed char);
+vector unsigned char vec_vgbbd (vector unsigned char);
+
+vector long long vec_vmaxsd (vector long long, vector long long);
+
+vector unsigned long long vec_vmaxud (vector unsigned long long,
+                                      unsigned vector long long);
+
+vector long long vec_vminsd (vector long long, vector long long);
+
+vector unsigned long long vec_vminud (vector long long, vector long long);
+
+vector int vec_vpksdss (vector long long, vector long long);
+vector unsigned int vec_vpksdss (vector long long, vector long long);
+
+vector unsigned int vec_vpkudus (vector unsigned long long,
+                                 vector unsigned long long);
+
+vector int vec_vpkudum (vector long long, vector long long);
+vector unsigned int vec_vpkudum (vector unsigned long long,
+                                 vector unsigned long long);
+vector bool int vec_vpkudum (vector bool long long, vector bool long long);
+
+vector long long vec_vpopcnt (vector long long);
+vector unsigned long long vec_vpopcnt (vector unsigned long long);
+vector int vec_vpopcnt (vector int);
+vector unsigned int vec_vpopcnt (vector int);
+vector short vec_vpopcnt (vector short);
+vector unsigned short vec_vpopcnt (vector unsigned short);
+vector signed char vec_vpopcnt (vector signed char);
+vector unsigned char vec_vpopcnt (vector unsigned char);
+
+vector signed char vec_vpopcntb (vector signed char);
+vector unsigned char vec_vpopcntb (vector unsigned char);
+
+vector long long vec_vpopcntd (vector long long);
+vector unsigned long long vec_vpopcntd (vector unsigned long long);
+
+vector short vec_vpopcnth (vector short);
+vector unsigned short vec_vpopcnth (vector unsigned short);
+
+vector int vec_vpopcntw (vector int);
+vector unsigned int vec_vpopcntw (vector int);
+
+vector long long vec_vrld (vector long long, vector unsigned long long);
+vector unsigned long long vec_vrld (vector unsigned long long,
+                                    vector unsigned long long);
+
+vector long long vec_vsld (vector long long, vector unsigned long long);
+vector long long vec_vsld (vector unsigned long long,
+                           vector unsigned long long);
+
+vector long long vec_vsrad (vector long long, vector unsigned long long);
+vector unsigned long long vec_vsrad (vector unsigned long long,
+                                     vector unsigned long long);
+
+vector long long vec_vsrd (vector long long, vector unsigned long long);
+vector unsigned long long char vec_vsrd (vector unsigned long long,
+                                         vector unsigned long long);
+
+vector long long vec_vsubudm (vector long long, vector long long);
+vector long long vec_vsubudm (vector bool long long, vector long long);
+vector long long vec_vsubudm (vector long long, vector bool long long);
+vector unsigned long long vec_vsubudm (vector unsigned long long,
+                                       vector unsigned long long);
+vector unsigned long long vec_vsubudm (vector bool long long,
+                                       vector unsigned long long);
+vector unsigned long long vec_vsubudm (vector unsigned long long,
+                                       vector bool long long);
+
+vector long long vec_vupkhsw (vector int);
+vector unsigned long long vec_vupkhsw (vector unsigned int);
+
+vector long long vec_vupklsw (vector int);
+vector unsigned long long vec_vupklsw (vector int);
+```
+
+Si están disponibles las extensiones ISA 2.07 al conjunto de instrucciones vectoriales y escalares (`power8-vector`), se ofrecen las siguientes funciones adicionales para objetivos de 64 bits. Los nuevos tipos vectoriales `vector __int128` y `vector __uint128` permiten almacenar valores `__int128` y `__uint128` para usar estas funciones integradas.
+
+Las operaciones vectoriales habituales de extracción y asignación funcionan con `vector __int128` y `vector __uint128`, pero el índice debe valer 0.
+
+Aquí solo se enumeran las funciones que no recoge la PVIPR.
+
+<!-- Bloque 0316, extend.texi 25461–25651 -->
+
+<a id="bloque-0316"></a>
+
+```c
+vector __int128 vec_vaddcuq (vector __int128, vector __int128);
+vector __uint128 vec_vaddcuq (vector __uint128, vector __uint128);
+
+vector __int128 vec_vadduqm (vector __int128, vector __int128);
+vector __uint128 vec_vadduqm (vector __uint128, vector __uint128);
+
+vector __int128 vec_vaddecuq (vector __int128, vector __int128,
+                                vector __int128);
+vector __uint128 vec_vaddecuq (vector __uint128, vector __uint128,
+                                 vector __uint128);
+
+vector __int128 vec_vaddeuqm (vector __int128, vector __int128,
+                                vector __int128);
+vector __uint128 vec_vaddeuqm (vector __uint128, vector __uint128,
+                                 vector __uint128);
+
+vector __int128 vec_vsubecuq (vector __int128, vector __int128,
+                                vector __int128);
+vector __uint128 vec_vsubecuq (vector __uint128, vector __uint128,
+                                 vector __uint128);
+
+vector __int128 vec_vsubeuqm (vector __int128, vector __int128,
+                                vector __int128);
+vector __uint128 vec_vsubeuqm (vector __uint128, vector __uint128,
+                                 vector __uint128);
+
+vector __int128 vec_vsubcuq (vector __int128, vector __int128);
+vector __uint128 vec_vsubcuq (vector __uint128, vector __uint128);
+
+__int128 vec_vsubuqm (__int128, __int128);
+__uint128 vec_vsubuqm (__uint128, __uint128);
+
+vector __int128 __builtin_bcdadd (vector __int128, vector __int128, const int);
+vector unsigned char __builtin_bcdadd (vector unsigned char, vector unsigned char,
+                                       const int);
+int __builtin_bcdadd_lt (vector __int128, vector __int128, const int);
+int __builtin_bcdadd_lt (vector unsigned char, vector unsigned char, const int);
+int __builtin_bcdadd_eq (vector __int128, vector __int128, const int);
+int __builtin_bcdadd_eq (vector unsigned char, vector unsigned char, const int);
+int __builtin_bcdadd_gt (vector __int128, vector __int128, const int);
+int __builtin_bcdadd_gt (vector unsigned char, vector unsigned char, const int);
+int __builtin_bcdadd_ov (vector __int128, vector __int128, const int);
+int __builtin_bcdadd_ov (vector unsigned char, vector unsigned char, const int);
+
+vector __int128 __builtin_bcdsub (vector __int128, vector __int128, const int);
+vector unsigned char __builtin_bcdsub (vector unsigned char, vector unsigned char,
+                                       const int);
+int __builtin_bcdsub_le (vector __int128, vector __int128, const int);
+int __builtin_bcdsub_le (vector unsigned char, vector unsigned char, const int);
+int __builtin_bcdsub_lt (vector __int128, vector __int128, const int);
+int __builtin_bcdsub_lt (vector unsigned char, vector unsigned char, const int);
+int __builtin_bcdsub_eq (vector __int128, vector __int128, const int);
+int __builtin_bcdsub_eq (vector unsigned char, vector unsigned char, const int);
+int __builtin_bcdsub_gt (vector __int128, vector __int128, const int);
+int __builtin_bcdsub_gt (vector unsigned char, vector unsigned char, const int);
+int __builtin_bcdsub_ge (vector __int128, vector __int128, const int);
+int __builtin_bcdsub_ge (vector unsigned char, vector unsigned char, const int);
+int __builtin_bcdsub_ov (vector __int128, vector __int128, const int);
+int __builtin_bcdsub_ov (vector unsigned char, vector unsigned char, const int);
+```
+
+<!-- @node PowerPC AltiVec Built-in Functions Available on ISA 3.0 -->
+
+<!-- @subsubsection PowerPC AltiVec Built-in Functions Available on ISA 3.0 -->
+
+#### Funciones integradas AltiVec de PowerPC disponibles con ISA 3.0
+
+En los procesadores PowerPC también se ofrecen las siguientes funciones integradas a partir de ISA 3.0 (`-mcpu=power9`).
+
+Aquí solo se enumeran las instrucciones que no recoge la PVIPR.
+
+```c
+unsigned int scalar_extract_exp (double source);
+unsigned long long int scalar_extract_exp (__ieee128 source);
+
+unsigned long long int scalar_extract_sig (double source);
+unsigned __int128 scalar_extract_sig (__ieee128 source);
+
+double scalar_insert_exp (unsigned long long int significand,
+                          unsigned long long int exponent);
+double scalar_insert_exp (double significand, unsigned long long int exponent);
+
+ieee_128 scalar_insert_exp (unsigned __int128 significand,
+                            unsigned long long int exponent);
+ieee_128 scalar_insert_exp (ieee_128 significand, unsigned long long int exponent);
+vector ieee_128 scalar_insert_exp (vector unsigned __int128 significand,
+                                   vector unsigned long long exponent);
+vector unsigned long long scalar_extract_exp_to_vec (ieee_128);
+vector unsigned __int128  scalar_extract_sig_to_vec (ieee_128);
+
+int scalar_cmp_exp_gt (double arg1, double arg2);
+int scalar_cmp_exp_lt (double arg1, double arg2);
+int scalar_cmp_exp_eq (double arg1, double arg2);
+int scalar_cmp_exp_unordered (double arg1, double arg2);
+
+bool scalar_test_data_class (float source, const int condition);
+bool scalar_test_data_class (double source, const int condition);
+bool scalar_test_data_class (__ieee128 source, const int condition);
+
+bool scalar_test_neg (float source);
+bool scalar_test_neg (double source);
+bool scalar_test_neg (__ieee128 source);
+```
+
+La variante de `scalar_extract_exp` con un argumento de origen de 64 bits requiere un entorno compatible con ISA 3.0 o posterior. La variante con un origen de 128 bits y las funciones `scalar_extract_sig` requieren, además, un entorno de 64 bits. `scalar_extract_exp` y `scalar_extract_sig` devuelven el significando y el exponente con sesgo, respectivamente, de sus argumentos `source`, según el texto original. Con un argumento `source` de 64 bits, el resultado de `scalar_extract_sig` tiene a uno el bit `0x0010000000000000` si el argumento está en forma normalizada; de lo contrario, ese bit está a cero. Si el argumento es de 128 bits, se aplica la misma regla al bit `0x00010000000000000000000000000000`. El resultado de `scalar_extract_sig` no representa el signo del significando. Para comprobar el signo de un argumento `double`, úsese `scalar_test_neg`.
+
+Las funciones `scalar_insert_exp` requieren un entorno de 64 bits compatible con ISA 3.0 o posterior. Si el primer argumento es de 64 bits, `scalar_insert_exp` construye y devuelve un valor de coma flotante de precisión doble a partir de los argumentos `significand` y `exponent`. El signo del resultado se copia del bit más significativo de `significand`. Según el texto original, los componentes de significando y exponente del resultado se componen de los 11 bits menos significativos de `exponent` y los 52 bits menos significativos de `significand`, respectivamente.
+
+Si el primer argumento es de 128 bits y ambos argumentos son escalares, `scalar_insert_exp` devuelve un valor IEEE de coma flotante de precisión cuádruple. Si los dos argumentos son vectores, devuelve un vector de coma flotante IEEE. El bit de signo del resultado se copia del bit más significativo de `significand`. Según el original, los componentes de significando y exponente se componen de los 15 bits menos significativos de `exponent` (elemento 0 en *big-endian*, elemento 1 en *little-endian*) y los 112 bits menos significativos de `significand`, respectivamente. `significand` es el argumento escalar o, para argumentos vectoriales, el elemento 0 en *big-endian* y el elemento 1 en *little-endian*.
+
+**Nota editorial:** se conserva el orden que da el original a los resultados de `scalar_extract_exp` y `scalar_extract_sig`, aunque parece invertido respecto de los nombres y de la explicación posterior de `scalar_extract_sig`. En `scalar_insert_exp` también parece invertida la correspondencia que indica el original entre los componentes del resultado y los argumentos `exponent` y `significand`. Ambos puntos quedan para revisión.
+
+`scalar_extract_exp_to_vec` y `scalar_extract_sig_to_vec` son similares a `scalar_extract_exp` y `scalar_extract_sig`, pero devuelven resultados vectoriales de tipo `unsigned long long` y `unsigned __int128`, respectivamente.
+
+`scalar_cmp_exp_gt`, `scalar_cmp_exp_lt`, `scalar_cmp_exp_eq` y `scalar_cmp_exp_unordered` devuelven un valor distinto de cero si `arg1` es mayor que, menor que, igual a o no comparable con `arg2`, respectivamente. Los argumentos no son comparables si alguno de ellos es NaN (no es un número).
+
+`scalar_test_data_class` devuelve 1 si se cumple alguna de las condiciones habilitadas por el valor de `condition`, y 0 en caso contrario. Este argumento debe ser un entero constante en tiempo de compilación que no supere 127. Se codifica como una máscara de bits; cada bit activa una prueba distinta:
+
+- `0x40`: prueba de NaN.
+- `0x20`: prueba de infinito positivo.
+- `0x10`: prueba de infinito negativo.
+- `0x08`: prueba de cero positivo.
+- `0x04`: prueba de cero negativo.
+- `0x02`: prueba de subnormal positivo.
+- `0x01`: prueba de subnormal negativo.
+
+`scalar_test_neg` devuelve 1 si `source` contiene un valor negativo y 0 en caso contrario.
+
+Los procesadores PowerPC ofrecen además las siguientes funciones integradas a partir de ISA 3.0 (`-mcpu=power9`). Estas funciones de cadenas se describen por separado para acercar las descripciones a sus prototipos.
+
+Aquí solo se enumeran las funciones que no recoge la PVIPR.
+
+<!-- Bloque 0317, extend.texi 25652–25863 -->
+
+<a id="bloque-0317"></a>
+
+```c
+int vec_all_nez (vector signed char, vector signed char);
+int vec_all_nez (vector unsigned char, vector unsigned char);
+int vec_all_nez (vector signed short, vector signed short);
+int vec_all_nez (vector unsigned short, vector unsigned short);
+int vec_all_nez (vector signed int, vector signed int);
+int vec_all_nez (vector unsigned int, vector unsigned int);
+
+int vec_any_eqz (vector signed char, vector signed char);
+int vec_any_eqz (vector unsigned char, vector unsigned char);
+int vec_any_eqz (vector signed short, vector signed short);
+int vec_any_eqz (vector unsigned short, vector unsigned short);
+int vec_any_eqz (vector signed int, vector signed int);
+int vec_any_eqz (vector unsigned int, vector unsigned int);
+
+signed char vec_xlx (unsigned int index, vector signed char data);
+unsigned char vec_xlx (unsigned int index, vector unsigned char data);
+signed short vec_xlx (unsigned int index, vector signed short data);
+unsigned short vec_xlx (unsigned int index, vector unsigned short data);
+signed int vec_xlx (unsigned int index, vector signed int data);
+unsigned int vec_xlx (unsigned int index, vector unsigned int data);
+float vec_xlx (unsigned int index, vector float data);
+
+signed char vec_xrx (unsigned int index, vector signed char data);
+unsigned char vec_xrx (unsigned int index, vector unsigned char data);
+signed short vec_xrx (unsigned int index, vector signed short data);
+unsigned short vec_xrx (unsigned int index, vector unsigned short data);
+signed int vec_xrx (unsigned int index, vector signed int data);
+unsigned int vec_xrx (unsigned int index, vector unsigned int data);
+float vec_xrx (unsigned int index, vector float data);
+```
+
+`vec_all_nez`, `vec_any_eqz` y `vec_cmpnez` comparan por pares los elementos que ocupan la misma posición en sus dos argumentos vectoriales. `vec_all_nez` devuelve un valor distinto de cero si y solo si todos los pares son distintos y ninguno de los elementos de ambos vectores es cero. `vec_any_eqz` devuelve un valor distinto de cero si y solo si al menos un par es igual o algún elemento de cualquiera de los vectores es cero. `vec_cmpnez` devuelve un vector del mismo tipo que los dos argumentos. Todos los bits de un elemento del resultado son uno si los elementos correspondientes de entrada son distintos o al menos uno es cero; en caso contrario, todos los bits son cero.
+
+`vec_xlx` y `vec_xrx` extraen del vector `data` el elemento seleccionado por `index`. `index` siempre indica un desplazamiento en bytes, independientemente del tamaño del elemento. En `vec_xlx` indica el desplazamiento del primer byte del elemento que se va a extraer. En `vec_xrx` indica el desplazamiento del último byte del elemento, medido desde el extremo derecho del vector: dicho byte está en la posición `(15 - index)`. No se exige que `index` sea múltiplo del tamaño del elemento. Si el tamaño del elemento más `index` supera 15, el valor devuelto queda indefinido.
+
+También se ofrecen las siguientes funciones si están disponibles las extensiones del conjunto de instrucciones ISA 3.0 (`-mcpu=power9`).
+
+Aquí solo se enumeran las funciones que no recoge la PVIPR.
+
+```c
+vector long long vec_vctz (vector long long);
+vector unsigned long long vec_vctz (vector unsigned long long);
+vector int vec_vctz (vector int);
+vector unsigned int vec_vctz (vector int);
+vector short vec_vctz (vector short);
+vector unsigned short vec_vctz (vector unsigned short);
+vector signed char vec_vctz (vector signed char);
+vector unsigned char vec_vctz (vector unsigned char);
+
+vector signed char vec_vctzb (vector signed char);
+vector unsigned char vec_vctzb (vector unsigned char);
+
+vector long long vec_vctzd (vector long long);
+vector unsigned long long vec_vctzd (vector unsigned long long);
+
+vector short vec_vctzh (vector short);
+vector unsigned short vec_vctzh (vector unsigned short);
+
+vector int vec_vctzw (vector int);
+vector unsigned int vec_vctzw (vector int);
+
+vector int vec_vprtyb (vector int);
+vector unsigned int vec_vprtyb (vector unsigned int);
+vector long long vec_vprtyb (vector long long);
+vector unsigned long long vec_vprtyb (vector unsigned long long);
+
+vector int vec_vprtybw (vector int);
+vector unsigned int vec_vprtybw (vector unsigned int);
+
+vector long long vec_vprtybd (vector long long);
+vector unsigned long long vec_vprtybd (vector unsigned long long);
+```
+
+En objetivos de 64 bits, si están disponibles las extensiones ISA 3.0 (`-mcpu=power9`):
+
+```c
+vector long vec_vprtyb (vector long);
+vector unsigned long vec_vprtyb (vector unsigned long);
+vector __int128 vec_vprtyb (vector __int128);
+vector __uint128 vec_vprtyb (vector __uint128);
+
+vector long vec_vprtybd (vector long);
+vector unsigned long vec_vprtybd (vector unsigned long);
+
+vector __int128 vec_vprtybq (vector __int128);
+vector __uint128 vec_vprtybd (vector __uint128);
+```
+
+Están disponibles las siguientes funciones integradas en los procesadores PowerPC a partir de ISA 3.0 (`-mcpu=power9`).
+
+Aquí solo se enumeran las funciones que no recoge la PVIPR.
+
+```c
+__vector unsigned char
+vec_absdb (__vector unsigned char arg1, __vector unsigned char arg2);
+__vector unsigned short
+vec_absdh (__vector unsigned short arg1, __vector unsigned short arg2);
+__vector unsigned int
+vec_absdw (__vector unsigned int arg1, __vector unsigned int arg2);
+```
+
+`vec_absd`, `vec_absdb`, `vec_absdh` y `vec_absdw` calculan las diferencias absolutas entre pares de elementos de sus dos argumentos vectoriales y las depositan en las posiciones correspondientes del vector resultante.
+
+Están disponibles las siguientes funciones integradas en los procesadores PowerPC a partir de ISA 3.0 (`-mcpu=power9`):
+
+```c
+vector unsigned int vec_vrlnm (vector unsigned int, vector unsigned int);
+vector unsigned long long vec_vrlnm (vector unsigned long long,
+                                     vector unsigned long long);
+```
+
+`vec_vrlnm` rota a la izquierda cada elemento del primer vector y le aplica una operación AND con una máscara. En cada elemento del segundo vector, los bits 11:15 indican el inicio de la máscara; los bits 19:23, su fin, y los bits 27:31, la cantidad de posiciones de la rotación.
+
+Si se habilitan las instrucciones criptográficas (`-mcrypto` o `-mcpu=power8`), quedan habilitadas las siguientes funciones integradas.
+
+Aquí solo se enumeran las funciones que no recoge la PVIPR.
+
+```c
+vector unsigned long long __builtin_crypto_vsbox (vector unsigned long long);
+
+vector unsigned long long __builtin_crypto_vcipher (vector unsigned long long,
+                                                    vector unsigned long long);
+
+vector unsigned long long __builtin_crypto_vcipherlast
+                                     (vector unsigned long long,
+                                      vector unsigned long long);
+
+vector unsigned long long __builtin_crypto_vncipher (vector unsigned long long,
+                                                     vector unsigned long long);
+
+vector unsigned long long __builtin_crypto_vncipherlast (vector unsigned long long,
+                                                         vector unsigned long long);
+
+vector unsigned char __builtin_crypto_vpermxor (vector unsigned char,
+                                                vector unsigned char,
+                                                vector unsigned char);
+
+vector unsigned short __builtin_crypto_vpermxor (vector unsigned short,
+                                                 vector unsigned short,
+                                                 vector unsigned short);
+
+vector unsigned int __builtin_crypto_vpermxor (vector unsigned int,
+                                               vector unsigned int,
+                                               vector unsigned int);
+
+vector unsigned long long __builtin_crypto_vpermxor (vector unsigned long long,
+                                                     vector unsigned long long,
+                                                     vector unsigned long long);
+
+vector unsigned char __builtin_crypto_vpmsumb (vector unsigned char,
+                                               vector unsigned char);
+
+vector unsigned short __builtin_crypto_vpmsumh (vector unsigned short,
+                                                vector unsigned short);
+
+vector unsigned int __builtin_crypto_vpmsumw (vector unsigned int,
+                                              vector unsigned int);
+
+vector unsigned long long __builtin_crypto_vpmsumd (vector unsigned long long,
+                                                    vector unsigned long long);
+
+vector unsigned long long __builtin_crypto_vshasigmad (vector unsigned long long,
+                                                       int, int);
+
+vector unsigned int __builtin_crypto_vshasigmaw (vector unsigned int, int, int);
+```
+
+El segundo argumento de `__builtin_crypto_vshasigmad` y `__builtin_crypto_vshasigmaw` debe ser una constante entera de valor 0 o 1. El tercer argumento de estas funciones debe ser una constante entera entre 0 y 15.
+
+Se ofrecen las siguientes funciones integradas de extensión de signo:
+
+**Punto de continuación:** bloque `0318`, a partir de la línea 25864 de `extend.texi`, con las firmas de `vec_signexti`, `vec_signextll` y `vec_signextq`.
 
 ---
 
