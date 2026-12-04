@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0270–0317 (apartados 7.1–7.12 y parte de 7.13, hasta las funciones integradas AltiVec de PowerPC con ISA 3.0). Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Built-in-Functions.html).  
-**Original:** [extend.texi, líneas 14912–25863](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L14912-L25863), blob `47e0865c676c76377e411543cf44cea5270b6176`.  
+**Estado:** traducción parcial, bloques 0270–0325 (apartados 7.1–7.12 y parte de 7.13, hasta las funciones integradas SIMD de CORE-V). Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Built-in-Functions.html).  
+**Original:** [extend.texi, líneas 14912–27580](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L14912-L27580), blob `47e0865c676c76377e411543cf44cea5270b6176`.  
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0270, extend.texi 14912–15390 -->
@@ -3872,6 +3872,13 @@ En algunos objetivos, GCC admite numerosas funciones integradas específicas de 
 - [7.13.22. Funciones integradas de Nvidia PTX](#71322-funciones-integradas-de-nvidia-ptx)
 - [7.13.23. Funciones integradas básicas de PowerPC](#71323-funciones-integradas-básicas-de-powerpc)
 - [7.13.24. Funciones integradas AltiVec/VSX de PowerPC](#71324-funciones-integradas-altivecvsx-de-powerpc)
+- [7.13.25. Funciones integradas de memoria transaccional por hardware de PowerPC](#71325-funciones-integradas-de-memoria-transaccional-por-hardware-de-powerpc)
+- [7.13.26. Funciones de operaciones atómicas sobre memoria de PowerPC](#71326-funciones-de-operaciones-atómicas-sobre-memoria-de-powerpc)
+- [7.13.27. Funciones integradas de asistencia a la multiplicación de matrices de PowerPC](#71327-funciones-integradas-de-asistencia-a-la-multiplicación-de-matrices-de-powerpc)
+- [7.13.28. Funciones integradas de PRU](#71328-funciones-integradas-de-pru)
+- [7.13.29. Funciones integradas de RISC-V](#71329-funciones-integradas-de-risc-v)
+- [7.13.30. Intrínsecas vectoriales de RISC-V](#71330-intrínsecas-vectoriales-de-risc-v)
+- [7.13.31. Funciones integradas de CORE-V](#71331-funciones-integradas-de-core-v)
 
 <!-- @node AArch64 Built-in Functions -->
 
@@ -10801,7 +10808,1553 @@ El segundo argumento de `__builtin_crypto_vshasigmad` y `__builtin_crypto_vshasi
 
 Se ofrecen las siguientes funciones integradas de extensión de signo:
 
-**Punto de continuación:** bloque `0318`, a partir de la línea 25864 de `extend.texi`, con las firmas de `vec_signexti`, `vec_signextll` y `vec_signextq`.
+<!-- Bloque 0318, extend.texi 25864–26064 -->
+
+<a id="bloque-0318"></a>
+
+```c
+vector signed int vec_signexti (vector signed char a);
+vector signed long long vec_signextll (vector signed char a);
+vector signed int vec_signexti (vector signed short a);
+vector signed long long vec_signextll (vector signed short a);
+vector signed long long vec_signextll (vector signed int a);
+vector signed long long vec_signextq (vector signed long long a);
+```
+
+Cada elemento del resultado se obtiene extendiendo el signo del elemento del vector de entrada que ocuparía la parte menos significativa del elemento de salida. Por ejemplo, al extender de `vector signed char` a `vector signed long long` se extiende el signo del byte situado más a la derecha de cada palabra doble.
+
+<!-- @node PowerPC AltiVec Built-in Functions Available on ISA 3.1 -->
+
+<!-- @subsubsection PowerPC AltiVec Built-in Functions Available on ISA 3.1 -->
+
+#### Funciones integradas AltiVec de PowerPC disponibles con ISA 3.1
+
+En los procesadores PowerPC también están disponibles las siguientes funciones integradas a partir de ISA 3.1 (`-mcpu=power10`):
+
+```c
+int vec_test_lsbb_all_ones (vector signed char);
+int vec_test_lsbb_all_ones (vector unsigned char);
+int vec_test_lsbb_all_ones (vector bool char);
+```
+
+<!-- @findex vec_test_lsbb_all_ones -->
+
+`vec_test_lsbb_all_ones` devuelve 1 si el bit menos significativo de cada byte vale 1; en caso contrario, devuelve 0.
+
+```c
+int vec_test_lsbb_all_zeros (vector signed char);
+int vec_test_lsbb_all_zeros (vector unsigned char);
+int vec_test_lsbb_all_zeros (vector bool char);
+```
+
+<!-- @findex vec_test_lsbb_all_zeros -->
+
+`vec_test_lsbb_all_zeros` devuelve 1 si el bit menos significativo de cada byte vale 0; en caso contrario, devuelve 0.
+
+```c
+vector unsigned long long int
+vec_cfuge (vector unsigned long long int, vector unsigned long long int);
+```
+
+Efectúa un centrifugado de bits vectorial, como la instrucción `vcfuged`.
+
+<!-- @findex vec_cfuge -->
+
+```c
+vector unsigned long long int
+vec_cntlzm (vector unsigned long long int, vector unsigned long long int);
+```
+
+Cuenta vectorialmente los ceros iniciales bajo una máscara de bits, como la instrucción `vclzdm`.
+
+<!-- @findex vec_cntlzm -->
+
+```c
+vector unsigned long long int
+vec_cnttzm (vector unsigned long long int, vector unsigned long long int);
+```
+
+Cuenta vectorialmente los ceros finales bajo una máscara de bits, como la instrucción `vctzdm`.
+
+<!-- @findex vec_cnttzm -->
+
+```c
+vector signed char
+vec_clrl (vector signed char a, unsigned int n);
+vector unsigned char
+vec_clrl (vector unsigned char a, unsigned int n);
+```
+
+Pone a cero los `(16 - n)` bytes del extremo izquierdo del vector `a`, como `vclrlb` en un objetivo *big-endian* y `vclrrb` en uno *little-endian*. Si `n` es mayor que 16, se trata como si valiera 16.
+
+<!-- @findex vec_clrl -->
+
+```c
+vector signed char
+vec_clrr (vector signed char a, unsigned int n);
+vector unsigned char
+vec_clrr (vector unsigned char a, unsigned int n);
+```
+
+Pone a cero los `(16 - n)` bytes del extremo derecho del vector `a`, como `vclrrb` en un objetivo *big-endian* y `vclrlb` en uno *little-endian*. Si `n` es mayor que 16, se trata como si valiera 16.
+
+<!-- @findex vec_clrr -->
+
+```c
+vector unsigned long long int
+vec_gnb (vector unsigned __int128, const unsigned char);
+```
+
+Efectúa una recolección vectorial de 128 bits, como la instrucción `vgnb`. El segundo argumento debe ser un entero literal entre 2 y 7, ambos inclusive.
+
+<!-- @findex vec_gnb -->
+
+**Extracción vectorial**
+
+```c
+vector unsigned long long int
+vec_extractl (vector unsigned char, vector unsigned char, unsigned int);
+vector unsigned long long int
+vec_extractl (vector unsigned short, vector unsigned short, unsigned int);
+vector unsigned long long int
+vec_extractl (vector unsigned int, vector unsigned int, unsigned int);
+vector unsigned long long int
+vec_extractl (vector unsigned long long, vector unsigned long long, unsigned int);
+```
+
+Extrae un elemento de dos vectores concatenados a partir del índice de byte, según el orden de bytes nativo. Lo extiende con ceros y lo coloca en la palabra doble 1 del resultado, según el orden natural de los elementos. Si el índice queda fuera del intervalo del tipo de datos, se rechaza la intrínseca. En *little-endian*, la posición coincide con la de la instrucción de hardware: `dword[0]` en notación RTL. En *big-endian* se necesita una instrucción adicional para moverlo de la palabra doble izquierda a la derecha. Se genera código con la semántica de `vextdubvrx`, `vextduhvrx` y `vextduwvrx` en *little-endian*, y de `vextdubvlx`, `vextduhvlx` y `vextduwvlx` en *big-endian*. Si el índice no está alineado con un límite del elemento que se extrae, pueden obtenerse resultados anómalos. Esta limitación del modelo vectorial que admite ambos órdenes de bytes coincide con la de `vec_perm`.
+
+<!-- @findex vec_extractl -->
+
+```c
+vector unsigned long long int
+vec_extracth (vector unsigned char, vector unsigned char, unsigned int);
+vector unsigned long long int
+vec_extracth (vector unsigned short, vector unsigned short,
+unsigned int);
+vector unsigned long long int
+vec_extracth (vector unsigned int, vector unsigned int, unsigned int);
+vector unsigned long long int
+vec_extracth (vector unsigned long long, vector unsigned long long,
+unsigned int);
+```
+
+Extrae un elemento de dos vectores concatenados a partir del índice de byte. En un sistema *little-endian* se interpreta el índice en orden *big-endian*, y viceversa. El elemento extraído se extiende con ceros y se coloca en la palabra doble 1 según el orden natural de los elementos. Si el índice queda fuera del intervalo del tipo de datos, se rechaza la intrínseca. En *little-endian*, la posición coincide con la indicada para las instrucciones de hardware `vextdubvrx`, `vextduhvrx`, `vextduwvrx` y `vextddvrx`: `dword[0]` en notación RTL. En *big-endian* se necesita una instrucción adicional para moverlo de la palabra doble izquierda a la derecha. Se genera código con la semántica de `vextdubvlx`, `vextduhvlx` y `vextduwvlx` en *little-endian*, y de `vextdubvrx`, `vextduhvrx` y `vextduwvrx` en *big-endian*. Si el índice no está alineado con el límite del elemento que se extrae, pueden obtenerse resultados anómalos. Esta limitación del modelo vectorial que admite ambos órdenes de bytes coincide con la de `vec_perm`.
+
+<!-- @findex vec_extracth -->
+
+```c
+vector unsigned long long int
+vec_pdep (vector unsigned long long int, vector unsigned long long int);
+```
+
+Efectúa un depósito paralelo vectorial de bits, como la instrucción `vpdepd`.
+
+<!-- @findex vec_pdep -->
+
+**Inserción vectorial**
+
+```c
+vector unsigned char
+vec_insertl (unsigned char, vector unsigned char, unsigned int);
+vector unsigned short
+vec_insertl (unsigned short, vector unsigned short, unsigned int);
+vector unsigned int
+vec_insertl (unsigned int, vector unsigned int, unsigned int);
+vector unsigned long long
+vec_insertl (unsigned long long, vector unsigned long long,
+unsigned int);
+vector unsigned char
+vec_insertl (vector unsigned char, vector unsigned char, unsigned int;
+vector unsigned short
+vec_insertl (vector unsigned short, vector unsigned short,
+unsigned int);
+vector unsigned int
+vec_insertl (vector unsigned int, vector unsigned int, unsigned int);
+```
+
+Sea `src` el primer argumento si este es escalar, o el elemento situado más a la derecha de su palabra doble izquierda si es vectorial. Se inserta `src` en la posición del destino indicada por el tercer argumento, usando el orden natural de los elementos del segundo argumento. El resto del segundo argumento no cambia. Si el índice de byte supera 14 para medias palabras, 12 para palabras u 8 para palabras dobles, el resultado queda indefinido. En *little-endian*, el código generado equivale a `vins[bhwd]rx`; en *big-endian*, a `vins[bhwd]lx`. Si el índice no está alineado con un límite del tipo de elemento que se inserta, pueden obtenerse resultados anómalos.
+
+<!-- @findex vec_insertl -->
+
+<!-- Bloque 0319, extend.texi 26065–26277 -->
+
+<a id="bloque-0319"></a>
+
+```c
+vector unsigned char
+vec_inserth (unsigned char, vector unsigned char, unsigned int);
+vector unsigned short
+vec_inserth (unsigned short, vector unsigned short, unsigned int);
+vector unsigned int
+vec_inserth (unsigned int, vector unsigned int, unsigned int);
+vector unsigned long long
+vec_inserth (unsigned long long, vector unsigned long long,
+unsigned int);
+vector unsigned char
+vec_inserth (vector unsigned char, vector unsigned char, unsigned int);
+vector unsigned short
+vec_inserth (vector unsigned short, vector unsigned short,
+unsigned int);
+vector unsigned int
+vec_inserth (vector unsigned int, vector unsigned int, unsigned int);
+```
+
+Sea `src` el primer argumento si este es escalar, o su elemento situado más a la derecha si es vectorial. Se inserta `src` en el segundo argumento, en la posición indicada por el tercero, usando el orden inverso de los elementos y dejando intacto el resto. Si el índice de byte supera 14 para medias palabras, 12 para palabras u 8 para palabras dobles, se rechaza la intrínseca. La instrucción de hardware subyacente usa el mismo registro para el segundo argumento y el resultado. En *little-endian*, el código generado equivale a `vins[bhwd]lx`; en *big-endian*, a `vins[bhwd]rx`. Si el índice no está alineado con un límite del tipo de elemento que se inserta, pueden obtenerse resultados anómalos.
+
+<!-- @findex vec_inserth -->
+
+**Sustitución de un elemento vectorial**
+
+```c
+vector signed int vec_replace_elt (vector signed int, signed int,
+const int);
+vector unsigned int vec_replace_elt (vector unsigned int,
+unsigned int, const int);
+vector float vec_replace_elt (vector float, float, const int);
+vector signed long long vec_replace_elt (vector signed long long,
+signed long long, const int);
+vector unsigned long long vec_replace_elt (vector unsigned long long,
+unsigned long long, const int);
+vector double rec_replace_elt (vector double, double, const int);
+```
+
+El tercer argumento, limitado a `[0,3]`, identifica en el orden de bytes nativo el elemento del primer argumento que se sustituye por el segundo para obtener el resultado. Los demás elementos del primero no cambian.
+
+Para insertar una palabra en una posición no alineada, úsese `vec_replace_unaligned`.
+
+<!-- @findex vec_replace_element -->
+
+**Sustitución vectorial sin alineación**
+
+```c
+vector unsigned char vec_replace_unaligned (vector unsigned char,
+signed int, const int);
+vector unsigned char vec_replace_unaligned (vector unsigned char,
+unsigned int, const int);
+vector unsigned char vec_replace_unaligned (vector unsigned char,
+float, const int);
+vector unsigned char vec_replace_unaligned (vector unsigned char,
+signed long long, const int);
+vector unsigned char vec_replace_unaligned (vector unsigned char,
+unsigned long long, const int);
+vector unsigned char vec_replace_unaligned (vector unsigned char,
+double, const int);
+```
+
+El segundo argumento sustituye una parte del primero para producir el resultado. El resto del primer argumento no cambia. El tercero indica el índice de byte, contado de izquierda a derecha (orden *big-endian*), donde se coloca el byte más significativo del segundo; sus restantes bytes se colocan a la derecha de este.
+
+Debe tenerse en cuenta el orden de bytes del primer argumento y del resultado.
+
+<!-- @findex vec_replace_unaligned -->
+
+**Desplazamiento vectorial doble a la izquierda con inmediato**
+
+```c
+vector signed char vec_sldb (vector signed char, vector signed char,
+const unsigned int);
+vector unsigned char vec_sldb (vector unsigned char,
+vector unsigned char, const unsigned int);
+vector signed short vec_sldb (vector signed short, vector signed short,
+const unsigned int);
+vector unsigned short vec_sldb (vector unsigned short,
+vector unsigned short, const unsigned int);
+vector signed int vec_sldb (vector signed int, vector signed int,
+const unsigned int);
+vector unsigned int vec_sldb (vector unsigned int, vector unsigned int,
+const unsigned int);
+vector signed long long vec_sldb (vector signed long long,
+vector signed long long, const unsigned int);
+vector unsigned long long vec_sldb (vector unsigned long long,
+vector unsigned long long, const unsigned int);
+vector signed __int128 vec_sldb (vector signed __int128,
+vector signed __int128, const unsigned int);
+vector unsigned __int128 vec_sldb (vector unsigned __int128,
+vector unsigned __int128, const unsigned int);
+```
+
+Desplaza los vectores de entrada combinados hacia la izquierda tantas posiciones como indican los tres bits menos significativos del tercer argumento y devuelve los 128 bits restantes del extremo izquierdo. El código que use esta instrucción debe tener en cuenta el orden de bytes.
+
+<!-- @findex vec_sldb -->
+
+**Desplazamiento vectorial doble a la derecha con inmediato**
+
+```c
+vector signed char vec_srdb (vector signed char, vector signed char,
+const unsigned int);
+vector unsigned char vec_srdb (vector unsigned char, vector unsigned char,
+const unsigned int);
+vector signed short vec_srdb (vector signed short, vector signed short,
+const unsigned int);
+vector unsigned short vec_srdb (vector unsigned short, vector unsigned short,
+const unsigned int);
+vector signed int vec_srdb (vector signed int, vector signed int,
+const unsigned int);
+vector unsigned int vec_srdb (vector unsigned int, vector unsigned int,
+const unsigned int);
+vector signed long long vec_srdb (vector signed long long,
+vector signed long long, const unsigned int);
+vector unsigned long long vec_srdb (vector unsigned long long,
+vector unsigned long long, const unsigned int);
+vector signed __int128 vec_srdb (vector signed __int128,
+vector signed __int128, const unsigned int);
+vector unsigned __int128 vec_srdb (vector unsigned __int128,
+vector unsigned __int128, const unsigned int);
+```
+
+Desplaza los vectores de entrada combinados hacia la derecha tantas posiciones como indican los tres bits menos significativos del tercer argumento y devuelve los 128 bits restantes. El código que use esta función debe tener en cuenta el orden de bytes.
+
+<!-- @findex vec_srdb -->
+
+**Difusión vectorial**
+
+```c
+vector signed int vec_splati (const signed int);
+vector float vec_splati (const float);
+```
+
+Replica un inmediato de 32 bits en un vector de palabras.
+
+<!-- @findex vec_splati -->
+
+```c
+vector double vec_splatid (const float);
+```
+
+Convierte un valor de coma flotante de precisión simple a precisión doble y replica el resultado en un vector de valores de precisión doble.
+
+<!-- @findex vec_splatid -->
+
+```c
+vector signed int vec_splati_ins (vector signed int,
+const unsigned int, const signed int);
+vector unsigned int vec_splati_ins (vector unsigned int,
+const unsigned int, const unsigned int);
+vector float vec_splati_ins (vector float, const unsigned int,
+const float);
+```
+
+El segundo argumento debe ser 0 o 1. Replica el valor del tercero en la palabra que designa el segundo dentro de cada palabra doble del primero y devuelve el resultado. Las demás palabras del primer argumento no cambian.
+
+<!-- @findex vec_splati_ins -->
+
+**Mezcla vectorial variable**
+
+```c
+vector signed char vec_blendv (vector signed char, vector signed char,
+vector unsigned char);
+vector unsigned char vec_blendv (vector unsigned char,
+vector unsigned char, vector unsigned char);
+vector signed short vec_blendv (vector signed short,
+vector signed short, vector unsigned short);
+vector unsigned short vec_blendv (vector unsigned short,
+vector unsigned short, vector unsigned short);
+vector signed int vec_blendv (vector signed int, vector signed int,
+vector unsigned int);
+vector unsigned int vec_blendv (vector unsigned int,
+vector unsigned int, vector unsigned int);
+vector signed long long vec_blendv (vector signed long long,
+vector signed long long, vector unsigned long long);
+vector unsigned long long vec_blendv (vector unsigned long long,
+vector unsigned long long, vector unsigned long long);
+vector float vec_blendv (vector float, vector float,
+vector unsigned int);
+vector double vec_blendv (vector double, vector double,
+vector unsigned long long);
+```
+
+Mezcla los dos primeros vectores según los bits de signo de los elementos correspondientes del tercero. Es similar a `vsel` y `xxsel`, pero opera sobre elementos de mayor tamaño.
+
+<!-- @findex vec_blendv -->
+
+**Permutación vectorial extendida**
+
+<!-- Bloque 0320, extend.texi 26278–26487 -->
+
+<a id="bloque-0320"></a>
+
+```c
+vector signed char vec_permx (vector signed char, vector signed char,
+vector unsigned char, const int);
+vector unsigned char vec_permx (vector unsigned char,
+vector unsigned char, vector unsigned char, const int);
+vector signed short vec_permx (vector signed short,
+vector signed short, vector unsigned char, const int);
+vector unsigned short vec_permx (vector unsigned short,
+vector unsigned short, vector unsigned char, const int);
+vector signed int vec_permx (vector signed int, vector signed int,
+vector unsigned char, const int);
+vector unsigned int vec_permx (vector unsigned int,
+vector unsigned int, vector unsigned char, const int);
+vector signed long long vec_permx (vector signed long long,
+vector signed long long, vector unsigned char, const int);
+vector unsigned long long vec_permx (vector unsigned long long,
+vector unsigned long long, vector unsigned char, const int);
+vector float (vector float, vector float, vector unsigned char,
+const int);
+vector double (vector double, vector double, vector unsigned char,
+const int);
+```
+
+Permuta parcialmente los dos primeros argumentos, que forman un tramo de 32 bytes de un vector emulado de hasta 256 bytes. Usa como control de la permutación parcial el vector del tercer argumento. El cuarto, limitado a valores de 0 a 7, identifica el tramo de 32 bytes que contienen los dos primeros.
+
+<!-- @findex vec_permx -->
+
+```c
+vector unsigned long long int
+vec_pext (vector unsigned long long int, vector unsigned long long int);
+```
+
+Efectúa una extracción paralela vectorial de bits, como la instrucción `vpextd`.
+
+<!-- @findex vec_pext -->
+
+```c
+vector unsigned char vec_stril (vector unsigned char);
+vector signed char vec_stril (vector signed char);
+vector unsigned short vec_stril (vector unsigned short);
+vector signed short vec_stril (vector signed short);
+```
+
+Aísla los elementos no nulos situados a la izquierda del primer elemento nulo del vector y pone a cero los elementos a su derecha. En *big-endian* normalmente se usa `vstribl` o `vstrihl`; en *little-endian*, `vstribr` o `vstrihr`.
+
+<!-- @findex vec_stril -->
+
+```c
+int vec_stril_p (vector unsigned char);
+int vec_stril_p (vector signed char);
+int short vec_stril_p (vector unsigned short);
+int vec_stril_p (vector signed short);
+```
+
+Devuelve un valor distinto de cero si y solo si el argumento contiene un elemento nulo. En *big-endian* normalmente se usa `vstribl.` o `vstrihl.`; en *little-endian*, `vstribr.` o `vstrihr.`. Úsese esta función para detectar un elemento nulo si también se pasa el mismo argumento a `vec_stril`.
+
+<!-- @findex vec_stril_p -->
+
+```c
+vector unsigned char vec_strir (vector unsigned char);
+vector signed char vec_strir (vector signed char);
+vector unsigned short vec_strir (vector unsigned short);
+vector signed short vec_strir (vector signed short);
+```
+
+Aísla los elementos no nulos situados a la derecha del último elemento nulo del vector y pone a cero los elementos a su izquierda. En *big-endian* normalmente se usa `vstribr` o `vstrihr`; en *little-endian*, `vstribl` o `vstrihl`.
+
+<!-- @findex vec_strir -->
+
+```c
+int vec_strir_p (vector unsigned char);
+int vec_strir_p (vector signed char);
+int short vec_strir_p (vector unsigned short);
+int vec_strir_p (vector signed short);
+```
+
+Devuelve un valor distinto de cero si y solo si el argumento contiene un elemento nulo. En *big-endian* normalmente se usa `vstribr.` o `vstrihr.`; en *little-endian*, `vstribl.` o `vstrihl.`. Úsese esta función para detectar un elemento nulo si también se pasa el mismo argumento a `vec_strir`.
+
+<!-- @findex vec_strir_p -->
+
+```c
+vector unsigned char
+vec_ternarylogic (vector unsigned char, vector unsigned char,
+            vector unsigned char, const unsigned int);
+vector unsigned short
+vec_ternarylogic (vector unsigned short, vector unsigned short,
+            vector unsigned short, const unsigned int);
+vector unsigned int
+vec_ternarylogic (vector unsigned int, vector unsigned int,
+            vector unsigned int, const unsigned int);
+vector unsigned long long int
+vec_ternarylogic (vector unsigned long long int, vector unsigned long long int,
+            vector unsigned long long int, const unsigned int);
+vector unsigned __int128
+vec_ternarylogic (vector unsigned __int128, vector unsigned __int128,
+            vector unsigned __int128, const unsigned int);
+```
+
+Efectúa una evaluación vectorial de 128 bits, como `xxeval`. El cuarto argumento debe ser un entero literal entre 0 y 255, ambos inclusive.
+
+<!-- @findex vec_ternarylogic -->
+
+```c
+vector unsigned char vec_genpcvm (vector unsigned char, const int);
+vector unsigned short vec_genpcvm (vector unsigned short, const int);
+vector unsigned int vec_genpcvm (vector unsigned int, const int);
+vector unsigned int vec_genpcvm (vector unsigned long long int,
+                                         const int);
+```
+
+**Multiplicación, división y módulo de enteros vectoriales**
+
+```c
+vector signed int
+vec_mulh (vector signed int a, vector signed int b);
+vector unsigned int
+vec_mulh (vector unsigned int a, vector unsigned int b);
+```
+
+Para cada `i` de 0 a 3, multiplica los enteros de la palabra `i` de `a` y de la palabra `i` de `b`. Los 32 bits más significativos del producto de 64 bits se colocan en la palabra `i` del resultado.
+
+```c
+vector signed long long
+vec_mulh (vector signed long long a, vector signed long long b);
+vector unsigned long long
+vec_mulh (vector unsigned long long a, vector unsigned long long b);
+```
+
+Para cada `i` de 0 a 1, multiplica los enteros de la palabra doble `i` de `a` y de la palabra doble `i` de `b`. Los 64 bits más significativos del producto de 128 bits se colocan en la palabra doble `i` del resultado.
+
+```c
+vector unsigned long long
+vec_mul (vector unsigned long long a, vector unsigned long long b);
+vector signed long long
+vec_mul (vector signed long long a, vector signed long long b);
+```
+
+Para cada `i` de 0 a 1, multiplica los enteros de la palabra doble `i` de `a` y de la palabra doble `i` de `b`. Los 64 bits menos significativos del producto de 128 bits se colocan en la palabra doble `i` del resultado.
+
+```c
+vector signed int
+vec_div (vector signed int a, vector signed int b);
+vector unsigned int
+vec_div (vector unsigned int a, vector unsigned int b);
+```
+
+Para cada `i` de 0 a 3, divide el entero de la palabra `i` de `a` por el de la palabra `i` de `b`. El cociente entero se coloca en la palabra `i` del resultado. Si se divide por cero, el cociente queda indefinido.
+
+```c
+vector signed long long
+vec_div (vector signed long long a, vector signed long long b);
+vector unsigned long long
+vec_div (vector unsigned long long a, vector unsigned long long b);
+```
+
+Para cada `i` de 0 a 1, divide el entero de la palabra doble `i` de `a` por el de la palabra doble `i` de `b`. El cociente entero se coloca en la palabra doble `i` del resultado. Si se intenta dividir `0x8000_0000_0000_0000` por −1 o se divide por cero, el cociente queda indefinido.
+
+```c
+vector signed int
+vec_dive (vector signed int a, vector signed int b);
+vector unsigned int
+vec_dive (vector unsigned int a, vector unsigned int b);
+```
+
+Para cada `i` de 0 a 3, desplaza 32 bits a la izquierda el entero de la palabra `i` de `a` y lo divide por el de la palabra `i` de `b`. El cociente entero se coloca en la palabra `i` del resultado. Si el cociente no se puede representar en 32 bits o se divide por cero, queda indefinido.
+
+```c
+vector signed long long
+vec_dive (vector signed long long a, vector signed long long b);
+vector unsigned long long
+vec_dive (vector unsigned long long a, vector unsigned long long b);
+```
+
+<!-- Bloque 0321, extend.texi 26488–26654 -->
+
+<a id="bloque-0321"></a>
+
+Para cada `i` de 0 a 1, desplaza 64 bits a la izquierda el entero de la palabra doble `i` de `a` y lo divide por el de la palabra doble `i` de `b`. El cociente entero se coloca en la palabra doble `i` del resultado. Si el cociente no se puede representar en 64 bits o se divide por cero, queda indefinido.
+
+```c
+vector signed int
+vec_mod (vector signed int a, vector signed int b);
+vector unsigned int
+vec_mod (vector unsigned int a, vector unsigned int b);
+```
+
+Para cada `i` de 0 a 3, divide el entero de la palabra `i` de `a` por el de la palabra `i` de `b`. El resto entero se coloca en la palabra `i` del resultado. Si se intenta dividir `0x8000_0000` por −1 o se divide por cero, el resto queda indefinido.
+
+```c
+vector signed long long
+vec_mod (vector signed long long a, vector signed long long b);
+vector unsigned long long
+vec_mod (vector unsigned long long a, vector unsigned long long b);
+```
+
+Para cada `i` de 0 a 1, divide el entero de la palabra doble `i` de `a` por el de la palabra doble `i` de `b`. El resto entero se coloca en la palabra doble `i` del resultado. Si se divide por cero, el resto queda indefinido.
+
+Genera un vector de control de permutación (PCV) a partir del tamaño de máscara indicado, como las instrucciones `xxgenpcvbm`, `xxgenpcvhm` y `xxgenpcvwm`. El inmediato es 0, 1, 2 o 3.
+
+<!-- @findex vec_genpcvm -->
+
+```c
+vector unsigned __int128 vec_rl (vector unsigned __int128 A,
+                                         vector unsigned __int128 B);
+vector signed __int128 vec_rl (vector signed __int128 A,
+                                       vector unsigned __int128 B);
+```
+
+Cada elemento de `R` se obtiene rotando a la izquierda el elemento correspondiente de `A` tantas posiciones como indica el elemento correspondiente de `B`.
+
+```c
+vector unsigned __int128 vec_rlmi (vector unsigned __int128,
+                                           vector unsigned __int128,
+                                           vector unsigned __int128);
+vector signed __int128 vec_rlmi (vector signed __int128,
+                                         vector signed __int128,
+                                         vector unsigned __int128);
+```
+
+Devuelve el resultado de rotar la primera entrada e insertarla bajo máscara en la segunda. Según el original, el primer y el último bit de la máscara se obtienen respectivamente de los campos de siete bits `[108:115]` y `[117:123]` de la segunda entrada. La rotación se obtiene del campo de siete bits `[125:131]` de la tercera entrada. Los bits se cuentan desde cero por la izquierda.
+
+```c
+vector unsigned __int128 vec_rlnm (vector unsigned __int128,
+                                           vector unsigned __int128,
+                                           vector unsigned __int128);
+vector signed __int128 vec_rlnm (vector signed __int128,
+                                         vector unsigned __int128,
+                                         vector unsigned __int128);
+```
+
+Devuelve el resultado de rotar la primera entrada y aplicarle una máscara mediante AND. Según el original, el primer y el último bit de la máscara se obtienen respectivamente de los campos de siete bits `[117:123]` y `[125:131]` de la segunda entrada. La rotación se obtiene del campo de siete bits `[125:131]` de la tercera entrada. Los bits se cuentan desde cero por la izquierda.
+
+**Nota editorial:** se conservan los intervalos de bits tal como aparecen en el original. En la descripción de `vec_rlmi`, `[108:115]` abarca ocho posiciones si se cuentan ambos extremos, y `[125:131]` excede el último índice de un vector de 128 bits. Este último intervalo también aparece en `vec_rlnm`.
+
+```c
+vector unsigned __int128 vec_sl(vector unsigned __int128 A, vector unsigned __int128 B);
+vector signed __int128 vec_sl(vector signed __int128 A, vector unsigned __int128 B);
+```
+
+Cada elemento de `R` se obtiene desplazando a la izquierda el elemento correspondiente de `A` tantos bits como indica el elemento correspondiente de `B`.
+
+```c
+vector unsigned __int128 vec_sr(vector unsigned __int128 A, vector unsigned __int128 B);
+vector signed __int128 vec_sr(vector signed __int128 A, vector unsigned __int128 B);
+```
+
+Cada elemento de `R` se obtiene desplazando a la derecha el elemento correspondiente de `A` tantos bits como indica el elemento correspondiente de `B`.
+
+```c
+vector unsigned __int128 vec_sra(vector unsigned __int128 A, vector unsigned __int128 B);
+vector signed __int128 vec_sra(vector signed __int128 A, vector unsigned __int128 B);
+```
+
+Cada elemento de `R` se obtiene desplazando aritméticamente a la derecha el elemento correspondiente de `A` tantos bits como indica el elemento correspondiente de `B`.
+
+```c
+vector unsigned __int128 vec_mule (vector unsigned long long,
+                                           vector unsigned long long);
+vector signed __int128 vec_mule (vector signed long long,
+                                         vector signed long long);
+```
+
+Devuelve un vector que contiene el resultado entero de 128 bits de multiplicar las palabras dobles de índice par de ambas entradas.
+
+```c
+vector unsigned __int128 vec_mulo (vector unsigned long long,
+                                           vector unsigned long long);
+vector signed __int128 vec_mulo (vector signed long long,
+                                         vector signed long long);
+```
+
+Devuelve un vector que contiene el resultado entero de 128 bits de multiplicar las palabras dobles de índice impar de ambas entradas.
+
+```c
+vector unsigned __int128 vec_div (vector unsigned __int128,
+                                          vector unsigned __int128);
+vector signed __int128 vec_div (vector signed __int128,
+                                        vector signed __int128);
+```
+
+Devuelve el resultado de dividir el primer operando por el segundo. Dividir por cero o dividir el menor entero con signo de 128 bits por −1 produce un resultado indefinido.
+
+```c
+vector unsigned __int128 vec_dive (vector unsigned __int128,
+                                           vector unsigned __int128);
+vector signed __int128 vec_dive (vector signed __int128,
+                                         vector signed __int128);
+```
+
+Desplaza la primera entrada 128 bits a la izquierda y la divide por la segunda. Si se divide por cero o el resultado no cabe en 128 bits, este queda indefinido.
+
+```c
+vector unsigned __int128 vec_mod (vector unsigned __int128,
+                                          vector unsigned __int128);
+vector signed __int128 vec_mod (vector signed __int128,
+                                        vector signed __int128);
+```
+
+Devuelve el módulo de dividir la primera entrada por la segunda.
+
+Las funciones `vec_all_xx`, `vec_any_xx` y `vec_cmpxx` realizan comparaciones vectoriales de 128 bits. `xx` puede ser `eq`, `ne`, `gt`, `lt`, `ge` o `le`. En todos los casos se comparan los elementos que ocupan la misma posición en ambos vectores. `vec_all_xx` devuelve un valor distinto de cero si y solo si todas las comparaciones son verdaderas; `vec_any_xx`, si y solo si al menos una lo es. `vec_cmpxx` devuelve un vector del mismo tipo que los argumentos, con todos los bits de un elemento a uno si la comparación correspondiente es verdadera, o a cero si es falsa.
+
+<!-- Bloque 0322, extend.texi 26655–26863 -->
+
+<a id="bloque-0322"></a>
+
+```c
+vector bool __int128 vec_cmpeq (vector signed __int128, vector signed __int128);
+vector bool __int128 vec_cmpeq (vector unsigned __int128, vector unsigned __int128);
+vector bool __int128 vec_cmpne (vector signed __int128, vector signed __int128);
+vector bool __int128 vec_cmpne (vector unsigned __int128, vector unsigned __int128);
+vector bool __int128 vec_cmpgt (vector signed __int128, vector signed __int128);
+vector bool __int128 vec_cmpgt (vector unsigned __int128, vector unsigned __int128);
+vector bool __int128 vec_cmplt (vector signed __int128, vector signed __int128);
+vector bool __int128 vec_cmplt (vector unsigned __int128, vector unsigned __int128);
+vector bool __int128 vec_cmpge (vector signed __int128, vector signed __int128);
+vector bool __int128 vec_cmpge (vector unsigned __int128, vector unsigned __int128);
+vector bool __int128 vec_cmple (vector signed __int128, vector signed __int128);
+vector bool __int128 vec_cmple (vector unsigned __int128, vector unsigned __int128);
+
+int vec_all_eq (vector signed __int128, vector signed __int128);
+int vec_all_eq (vector unsigned __int128, vector unsigned __int128);
+int vec_all_ne (vector signed __int128, vector signed __int128);
+int vec_all_ne (vector unsigned __int128, vector unsigned __int128);
+int vec_all_gt (vector signed __int128, vector signed __int128);
+int vec_all_gt (vector unsigned __int128, vector unsigned __int128);
+int vec_all_lt (vector signed __int128, vector signed __int128);
+int vec_all_lt (vector unsigned __int128, vector unsigned __int128);
+int vec_all_ge (vector signed __int128, vector signed __int128);
+int vec_all_ge (vector unsigned __int128, vector unsigned __int128);
+int vec_all_le (vector signed __int128, vector signed __int128);
+int vec_all_le (vector unsigned __int128, vector unsigned __int128);
+
+int vec_any_eq (vector signed __int128, vector signed __int128);
+int vec_any_eq (vector unsigned __int128, vector unsigned __int128);
+int vec_any_ne (vector signed __int128, vector signed __int128);
+int vec_any_ne (vector unsigned __int128, vector unsigned __int128);
+int vec_any_gt (vector signed __int128, vector signed __int128);
+int vec_any_gt (vector unsigned __int128, vector unsigned __int128);
+int vec_any_lt (vector signed __int128, vector signed __int128);
+int vec_any_lt (vector unsigned __int128, vector unsigned __int128);
+int vec_any_ge (vector signed __int128, vector signed __int128);
+int vec_any_ge (vector unsigned __int128, vector unsigned __int128);
+int vec_any_le (vector signed __int128, vector signed __int128);
+int vec_any_le (vector unsigned __int128, vector unsigned __int128);
+```
+
+Estas variantes amplían las funciones integradas sobrecargadas `vec_sld`, `vec_sldw`, `vec_slo`, `vec_sro` y `vec_srl` documentadas en la PVIPR.
+
+```c
+vector signed __int128 vec_sld (vector signed __int128,
+vector signed __int128, const unsigned int);
+vector unsigned __int128 vec_sld (vector unsigned __int128,
+vector unsigned __int128, const unsigned int);
+vector signed __int128 vec_sldw (vector signed __int128,
+vector signed __int128, const unsigned int);
+vector unsigned __int128 vec_sldw (vector unsigned __int,
+vector unsigned __int128, const unsigned int);
+vector signed __int128 vec_slo (vector signed __int128,
+vector signed char);
+vector signed __int128 vec_slo (vector signed __int128,
+vector unsigned char);
+vector unsigned __int128 vec_slo (vector unsigned __int128,
+vector signed char);
+vector unsigned __int128 vec_slo (vector unsigned __int128,
+vector unsigned char);
+vector signed __int128 vec_sro (vector signed __int128,
+vector signed char);
+vector signed __int128 vec_sro (vector signed __int128,
+vector unsigned char);
+vector unsigned __int128 vec_sro (vector unsigned __int128,
+vector signed char);
+vector unsigned __int128 vec_sro (vector unsigned __int128,
+vector unsigned char);
+vector signed __int128 vec_srl (vector signed __int128,
+vector unsigned char);
+vector unsigned __int128 vec_srl (vector unsigned __int128,
+vector unsigned char);
+```
+
+<!-- @node PowerPC Hardware Transactional Memory Built-in Functions -->
+
+<!-- @subsection PowerPC Hardware Transactional Memory Built-in Functions -->
+
+### 7.13.25. Funciones integradas de memoria transaccional por hardware de PowerPC
+
+GCC ofrece dos interfaces para acceder a las instrucciones de memoria transaccional por hardware (HTM) disponibles en algunos procesadores PowerPC, como POWER8. La interfaz de bajo nivel consta de funciones integradas específicas de PowerPC; la de alto nivel consta de funciones en línea comunes a PowerPC y S/390.
+
+<!-- @subsubsection PowerPC HTM Low Level Built-in Functions -->
+
+#### Funciones integradas HTM de bajo nivel de PowerPC
+
+Las siguientes funciones integradas de bajo nivel están disponibles con `-mhtm` o `-mcpu=CPU`, donde `CPU` es `power8` o posterior. Todas generan la instrucción de máquina que figura en su nombre.
+
+Las funciones integradas HTM, salvo `__builtin_tbegin`, devuelven el valor completo de cuatro bits del registro de condiciones que establece la instrucción de hardware correspondiente. La cabecera `htmintrin.h` define macros para interpretar el valor devuelto. `__builtin_tbegin` devuelve `true` o `false` según se haya podido iniciar la transacción o no. Los argumentos coinciden exactamente, en tipo y orden, con los operandos de la instrucción de hardware correspondiente. La excepción es `__builtin_tcheck`, que no recibe argumentos. Para conocer los operandos de cada instrucción, consúltese el manual de la ISA.
+
+```c
+unsigned int __builtin_tbegin (unsigned int);
+unsigned int __builtin_tend (unsigned int);
+
+unsigned int __builtin_tabort (unsigned int);
+unsigned int __builtin_tabortdc (unsigned int, unsigned int, unsigned int);
+unsigned int __builtin_tabortdci (unsigned int, unsigned int, int);
+unsigned int __builtin_tabortwc (unsigned int, unsigned int, unsigned int);
+unsigned int __builtin_tabortwci (unsigned int, unsigned int, int);
+
+unsigned int __builtin_tcheck (void);
+unsigned int __builtin_treclaim (unsigned int);
+unsigned int __builtin_trechkpt (void);
+unsigned int __builtin_tsr (unsigned int);
+```
+
+Además de las anteriores, se proporcionan funciones integradas para algunos mnemónicos extendidos habituales de las instrucciones HTM:
+
+```c
+unsigned int __builtin_tendall (void);
+unsigned int __builtin_tresume (void);
+unsigned int __builtin_tsuspend (void);
+```
+
+Las funciones integradas HTM anteriores deben reproducir la semántica de los bloqueos en secciones críticas. Las que crean una transacción o reanudan una transacción suspendida actúan como una adquisición de bloqueo; las que terminan o suspenden una transacción, como una liberación. En concreto, deben reproducir la semántica de C++11. Por ejemplo, la adquisición se comporta como la ejecución de `__atomic_exchange_n(&globallock,1,__ATOMIC_ACQUIRE)` que devuelve 0; la liberación, como la ejecución de `__atomic_store(&globallock,0,__ATOMIC_RELEASE)`. `globallock` representa un bloqueo implícito, definido por la implementación, que se usa en todas las transacciones. Las instrucciones HTM asociadas ya proporcionan las barreras de hardware necesarias para adquirir y liberar. Pero el compilador tampoco debe mover cargas o escrituras a través de estas funciones si ello vulnera la semántica. Para evitarlo, se añadieron barreras de memoria a las instrucciones HTM correspondientes, una forma conservadora de garantizar dicha semántica. Las primeras versiones del compilador no trataban las instrucciones HTM como barreras de memoria. Para distinguir ambos casos se añadió la macro `__TM_FENCE__`, que permite añadir explícitamente las barreras al usar un compilador anterior.
+
+Las siguientes funciones integradas permiten acceder a los registros de propósito especial de HTM:
+
+```c
+unsigned long __builtin_get_texasr (void);
+unsigned long __builtin_get_texasru (void);
+unsigned long __builtin_get_tfhar (void);
+unsigned long __builtin_get_tfiar (void);
+
+void __builtin_set_texasr (unsigned long);
+void __builtin_set_texasru (unsigned long);
+void __builtin_set_tfhar (unsigned long);
+void __builtin_set_tfiar (unsigned long);
+```
+
+Este ejemplo muestra cómo pueden usarse las funciones integradas de bajo nivel:
+
+```c
+#include <htmintrin.h>
+
+int num_retries = 10;
+
+while (1)
+  {
+    if (__builtin_tbegin (0))
+      {
+        /* Transaction State Initiated.  */
+        if (is_locked (lock))
+          __builtin_tabort (0);
+        ... transaction code...
+        __builtin_tend (0);
+        break;
+      }
+    else
+      {
+        /* Transaction State Failed.  Use locks if the transaction
+           failure is "persistent" or we've tried too many times.  */
+        if (num_retries-- <= 0
+            || _TEXASRU_FAILURE_PERSISTENT (__builtin_get_texasru ()))
+          {
+            acquire_lock (lock);
+            ... non transactional fallback path...
+            release_lock (lock);
+            break;
+          }
+      }
+  }
+```
+
+Una última función integrada devuelve el valor de dos bits del campo de estado de transacción del registro de estado de máquina (MSR), tal como se almacena en `CR0`.
+
+```c
+unsigned long __builtin_ttest (void)
+```
+
+El ejemplo siguiente muestra cómo usar esta función para consultar el estado actual de la transacción:
+
+<!-- Bloque 0323, extend.texi 26864–27096 -->
+
+<a id="bloque-0323"></a>
+
+```c
+#include <htmintrin.h>
+
+unsigned char tx_state = _HTM_STATE (__builtin_ttest ());
+
+if (tx_state == _HTM_TRANSACTIONAL)
+  {
+    /* Code to use in transactional state.  */
+  }
+else if (tx_state == _HTM_NONTRANSACTIONAL)
+  {
+    /* Code to use in non-transactional state.  */
+  }
+else if (tx_state == _HTM_SUSPENDED)
+  {
+    /* Code to use in transaction suspended state.  */
+  }
+```
+
+<!-- @subsubsection PowerPC HTM High Level Inline Functions -->
+
+#### Funciones HTM en línea de alto nivel de PowerPC
+
+La interfaz HTM de alto nivel se ofrece al incluir `<htmxlintrin.h>` y usar `-mhtm` o `-mcpu=CPU`, donde `CPU` es `power8` o posterior. Es común a PowerPC y S/390, de modo que un mismo código fuente HTM puede compilarse y ejecutarse en cualquiera de los dos sistemas.
+
+```c
+long __TM_simple_begin (void);
+long __TM_begin (void* const TM_buff);
+long __TM_end (void);
+void __TM_abort (void);
+void __TM_named_abort (unsigned char const code);
+void __TM_resume (void);
+void __TM_suspend (void);
+
+long __TM_is_user_abort (void* const TM_buff);
+long __TM_is_named_user_abort (void* const TM_buff, unsigned char *code);
+long __TM_is_illegal (void* const TM_buff);
+long __TM_is_footprint_exceeded (void* const TM_buff);
+long __TM_nesting_depth (void* const TM_buff);
+long __TM_is_nested_too_deep(void* const TM_buff);
+long __TM_is_conflict(void* const TM_buff);
+long __TM_is_failure_persistent(void* const TM_buff);
+long __TM_failure_address(void* const TM_buff);
+long long __TM_failure_code(void* const TM_buff);
+```
+
+Estas funciones HTM en línea comunes permiten construir una versión más portable del ejemplo anterior, que funciona tanto en PowerPC como en S/390:
+
+```c
+#include <htmxlintrin.h>
+
+int num_retries = 10;
+TM_buff_type TM_buff;
+
+while (1)
+  {
+    if (__TM_begin (TM_buff) == _HTM_TBEGIN_STARTED)
+      {
+        /* Transaction State Initiated.  */
+        if (is_locked (lock))
+          __TM_abort ();
+        ... transaction code...
+        __TM_end ();
+        break;
+      }
+    else
+      {
+        /* Transaction State Failed.  Use locks if the transaction
+           failure is "persistent" or we've tried too many times.  */
+        if (num_retries-- <= 0
+            || __TM_is_failure_persistent (TM_buff))
+          {
+            acquire_lock (lock);
+            ... non transactional fallback path...
+            release_lock (lock);
+            break;
+          }
+      }
+  }
+```
+
+<!-- @node PowerPC Atomic Memory Operation Functions -->
+
+<!-- @subsection PowerPC Atomic Memory Operation Functions -->
+
+### 7.13.26. Funciones de operaciones atómicas sobre memoria de PowerPC
+
+ISA 3.0 de PowerPC añadió instrucciones de operaciones atómicas sobre memoria (AMO). GCC las admite en entornos de 64 bits. Todas las funciones se declaran en la cabecera `amo.h`.
+
+Se admiten las funciones siguientes:
+
+```c
+#include <amo.h>
+
+uint32_t amo_lwat_add (uint32_t *, uint32_t);
+uint32_t amo_lwat_xor (uint32_t *, uint32_t);
+uint32_t amo_lwat_ior (uint32_t *, uint32_t);
+uint32_t amo_lwat_and (uint32_t *, uint32_t);
+uint32_t amo_lwat_umax (uint32_t *, uint32_t);
+uint32_t amo_lwat_umin (uint32_t *, uint32_t);
+uint32_t amo_lwat_swap (uint32_t *, uint32_t);
+
+int32_t amo_lwat_sadd (int32_t *, int32_t);
+int32_t amo_lwat_smax (int32_t *, int32_t);
+int32_t amo_lwat_smin (int32_t *, int32_t);
+int32_t amo_lwat_sswap (int32_t *, int32_t);
+
+uint64_t amo_ldat_add (uint64_t *, uint64_t);
+uint64_t amo_ldat_xor (uint64_t *, uint64_t);
+uint64_t amo_ldat_ior (uint64_t *, uint64_t);
+uint64_t amo_ldat_and (uint64_t *, uint64_t);
+uint64_t amo_ldat_umax (uint64_t *, uint64_t);
+uint64_t amo_ldat_umin (uint64_t *, uint64_t);
+uint64_t amo_ldat_swap (uint64_t *, uint64_t);
+
+int64_t amo_ldat_sadd (int64_t *, int64_t);
+int64_t amo_ldat_smax (int64_t *, int64_t);
+int64_t amo_ldat_smin (int64_t *, int64_t);
+int64_t amo_ldat_sswap (int64_t *, int64_t);
+
+void amo_stwat_add (uint32_t *, uint32_t);
+void amo_stwat_xor (uint32_t *, uint32_t);
+void amo_stwat_ior (uint32_t *, uint32_t);
+void amo_stwat_and (uint32_t *, uint32_t);
+void amo_stwat_umax (uint32_t *, uint32_t);
+void amo_stwat_umin (uint32_t *, uint32_t);
+
+void amo_stwat_sadd (int32_t *, int32_t);
+void amo_stwat_smax (int32_t *, int32_t);
+void amo_stwat_smin (int32_t *, int32_t);
+
+void amo_stdat_add (uint64_t *, uint64_t);
+void amo_stdat_xor (uint64_t *, uint64_t);
+void amo_stdat_ior (uint64_t *, uint64_t);
+void amo_stdat_and (uint64_t *, uint64_t);
+void amo_stdat_umax (uint64_t *, uint64_t);
+void amo_stdat_umin (uint64_t *, uint64_t);
+
+void amo_stdat_sadd (int64_t *, int64_t);
+void amo_stdat_smax (int64_t *, int64_t);
+void amo_stdat_smin (int64_t *, int64_t);
+```
+
+<!-- @node PowerPC Matrix-Multiply Assist Built-in Functions -->
+
+<!-- @subsection PowerPC Matrix-Multiply Assist Built-in Functions -->
+
+### 7.13.27. Funciones integradas de asistencia a la multiplicación de matrices de PowerPC
+
+ISA 3.1 de PowerPC añadió instrucciones de asistencia a la multiplicación de matrices (MMA). GCC las admite mediante las siguientes funciones integradas, habilitadas con `-mmma`. `vec_t` representa un tipo `vector unsigned char` ordinario. Los parámetros `uint2`, `uint4` y `uint8` son constantes enteras sin signo de dos, cuatro y ocho bits, respectivamente. El compilador comprueba que sean constantes y que sus valores estén dentro del intervalo.
+
+Se admiten las siguientes funciones integradas:
+
+```c
+void __builtin_mma_xvi4ger8 (__vector_quad *, vec_t, vec_t);
+void __builtin_mma_xvi8ger4 (__vector_quad *, vec_t, vec_t);
+void __builtin_mma_xvi16ger2 (__vector_quad *, vec_t, vec_t);
+void __builtin_mma_xvi16ger2s (__vector_quad *, vec_t, vec_t);
+void __builtin_mma_xvf16ger2 (__vector_quad *, vec_t, vec_t);
+void __builtin_mma_xvbf16ger2 (__vector_quad *, vec_t, vec_t);
+void __builtin_mma_xvf32ger (__vector_quad *, vec_t, vec_t);
+
+void __builtin_mma_xvi4ger8pp (__vector_quad *, vec_t, vec_t);
+void __builtin_mma_xvi8ger4pp (__vector_quad *, vec_t, vec_t);
+void __builtin_mma_xvi8ger4spp(__vector_quad *, vec_t, vec_t);
+void __builtin_mma_xvi16ger2pp (__vector_quad *, vec_t, vec_t);
+void __builtin_mma_xvi16ger2spp (__vector_quad *, vec_t, vec_t);
+void __builtin_mma_xvf16ger2pp (__vector_quad *, vec_t, vec_t);
+void __builtin_mma_xvf16ger2pn (__vector_quad *, vec_t, vec_t);
+void __builtin_mma_xvf16ger2np (__vector_quad *, vec_t, vec_t);
+void __builtin_mma_xvf16ger2nn (__vector_quad *, vec_t, vec_t);
+void __builtin_mma_xvbf16ger2pp (__vector_quad *, vec_t, vec_t);
+void __builtin_mma_xvbf16ger2pn (__vector_quad *, vec_t, vec_t);
+void __builtin_mma_xvbf16ger2np (__vector_quad *, vec_t, vec_t);
+void __builtin_mma_xvbf16ger2nn (__vector_quad *, vec_t, vec_t);
+void __builtin_mma_xvf32gerpp (__vector_quad *, vec_t, vec_t);
+void __builtin_mma_xvf32gerpn (__vector_quad *, vec_t, vec_t);
+void __builtin_mma_xvf32gernp (__vector_quad *, vec_t, vec_t);
+void __builtin_mma_xvf32gernn (__vector_quad *, vec_t, vec_t);
+
+void __builtin_mma_pmxvi4ger8 (__vector_quad *, vec_t, vec_t, uint4, uint4, uint8);
+void __builtin_mma_pmxvi4ger8pp (__vector_quad *, vec_t, vec_t, uint4, uint4, uint8);
+
+void __builtin_mma_pmxvi8ger4 (__vector_quad *, vec_t, vec_t, uint4, uint4, uint4);
+void __builtin_mma_pmxvi8ger4pp (__vector_quad *, vec_t, vec_t, uint4, uint4, uint4);
+void __builtin_mma_pmxvi8ger4spp(__vector_quad *, vec_t, vec_t, uint4, uint4, uint4);
+
+void __builtin_mma_pmxvi16ger2 (__vector_quad *, vec_t, vec_t, uint4, uint4, uint2);
+void __builtin_mma_pmxvi16ger2s (__vector_quad *, vec_t, vec_t, uint4, uint4, uint2);
+void __builtin_mma_pmxvf16ger2 (__vector_quad *, vec_t, vec_t, uint4, uint4, uint2);
+void __builtin_mma_pmxvbf16ger2 (__vector_quad *, vec_t, vec_t, uint4, uint4, uint2);
+
+void __builtin_mma_pmxvi16ger2pp (__vector_quad *, vec_t, vec_t, uint4, uint4, uint2);
+void __builtin_mma_pmxvi16ger2spp (__vector_quad *, vec_t, vec_t, uint4, uint4, uint2);
+void __builtin_mma_pmxvf16ger2pp (__vector_quad *, vec_t, vec_t, uint4, uint4, uint2);
+void __builtin_mma_pmxvf16ger2pn (__vector_quad *, vec_t, vec_t, uint4, uint4, uint2);
+void __builtin_mma_pmxvf16ger2np (__vector_quad *, vec_t, vec_t, uint4, uint4, uint2);
+void __builtin_mma_pmxvf16ger2nn (__vector_quad *, vec_t, vec_t, uint4, uint4, uint2);
+void __builtin_mma_pmxvbf16ger2pp (__vector_quad *, vec_t, vec_t, uint4, uint4, uint2);
+void __builtin_mma_pmxvbf16ger2pn (__vector_quad *, vec_t, vec_t, uint4, uint4, uint2);
+void __builtin_mma_pmxvbf16ger2np (__vector_quad *, vec_t, vec_t, uint4, uint4, uint2);
+void __builtin_mma_pmxvbf16ger2nn (__vector_quad *, vec_t, vec_t, uint4, uint4, uint2);
+
+void __builtin_mma_pmxvf32ger (__vector_quad *, vec_t, vec_t, uint4, uint4);
+void __builtin_mma_pmxvf32gerpp (__vector_quad *, vec_t, vec_t, uint4, uint4);
+void __builtin_mma_pmxvf32gerpn (__vector_quad *, vec_t, vec_t, uint4, uint4);
+void __builtin_mma_pmxvf32gernp (__vector_quad *, vec_t, vec_t, uint4, uint4);
+void __builtin_mma_pmxvf32gernn (__vector_quad *, vec_t, vec_t, uint4, uint4);
+
+void __builtin_mma_xvf64ger (__vector_quad *, __vector_pair, vec_t);
+void __builtin_mma_xvf64gerpp (__vector_quad *, __vector_pair, vec_t);
+void __builtin_mma_xvf64gerpn (__vector_quad *, __vector_pair, vec_t);
+void __builtin_mma_xvf64gernp (__vector_quad *, __vector_pair, vec_t);
+void __builtin_mma_xvf64gernn (__vector_quad *, __vector_pair, vec_t);
+
+void __builtin_mma_pmxvf64ger (__vector_quad *, __vector_pair, vec_t, uint4, uint2);
+void __builtin_mma_pmxvf64gerpp (__vector_quad *, __vector_pair, vec_t, uint4, uint2);
+void __builtin_mma_pmxvf64gerpn (__vector_quad *, __vector_pair, vec_t, uint4, uint2);
+void __builtin_mma_pmxvf64gernp (__vector_quad *, __vector_pair, vec_t, uint4, uint2);
+void __builtin_mma_pmxvf64gernn (__vector_quad *, __vector_pair, vec_t, uint4, uint2);
+
+void __builtin_mma_xxmtacc (__vector_quad *);
+void __builtin_mma_xxmfacc (__vector_quad *);
+void __builtin_mma_xxsetaccz (__vector_quad *);
+
+void __builtin_mma_build_acc (__vector_quad *, vec_t, vec_t, vec_t, vec_t);
+void __builtin_mma_disassemble_acc (void *, __vector_quad *);
+
+```
+
+<!-- Bloque 0324, extend.texi 27097–27326 -->
+
+<a id="bloque-0324"></a>
+
+```c
+void __builtin_vsx_build_pair (__vector_pair *, vec_t, vec_t);
+void __builtin_vsx_disassemble_pair (void *, __vector_pair *);
+
+vec_t __builtin_vsx_xvcvspbf16 (vec_t);
+vec_t __builtin_vsx_xvcvbf16spn (vec_t);
+
+__vector_pair __builtin_vsx_lxvp (size_t, __vector_pair *);
+void __builtin_vsx_stxvp (__vector_pair, size_t, __vector_pair *);
+```
+
+<!-- @node PRU Built-in Functions -->
+
+<!-- @subsection PRU Built-in Functions -->
+
+### 7.13.28. Funciones integradas de PRU
+
+GCC proporciona funciones integradas especiales para facilitar el uso de instrucciones específicas de PRU.
+
+Se admiten las siguientes funciones integradas:
+
+`void __delay_cycles (constant long long cycles)`
+
+Inserta una secuencia de instrucciones que tarda exactamente `cycles` ciclos en completarse (entre 0 y `0xffffffff`). La secuencia puede emplear saltos, bucles o instrucciones sin efecto y no interfiere con ninguna otra instrucción. `cycles` debe ser una constante entera en tiempo de compilación: se debe pasar un número, no una variable que más adelante pueda optimizarse hasta quedar como constante. El retardo en ciclos es exacto.
+
+`void __halt (void)`
+
+Inserta una instrucción HALT para detener la ejecución del procesador.
+
+`unsigned int __lmbd (unsigned int wordval, unsigned int bitval)`
+
+Inserta la instrucción LMBD para localizar el bit situado más a la izquierda de `wordval` que tenga el valor `bitval`. Solo se toma en cuenta el bit menos significativo de `bitval`.
+
+<!-- @node RISC-V Built-in Functions -->
+
+<!-- @subsection RISC-V Built-in Functions -->
+
+### 7.13.29. Funciones integradas de RISC-V
+
+Estas funciones integradas están disponibles para la familia de procesadores RISC-V.
+
+`void * __builtin_thread_pointer (void)`
+
+Devuelve el valor actual del registro `tp`.
+
+`void __builtin_riscv_pause (void)`
+
+Genera la instrucción de máquina `pause` (una indicación). Si el objetivo implementa la extensión Zihintpause, indica que el hilo de ejecución de hardware (*hart*) actual debe ponerse en pausa o ralentizarse temporalmente.
+
+<!-- @node RISC-V Vector Intrinsics -->
+
+<!-- @subsection RISC-V Vector Intrinsics -->
+
+### 7.13.30. Intrínsecas vectoriales de RISC-V
+
+GCC admite las intrínsecas vectoriales definidas en la [versión 1.0 ratificada de la especificación de intrínsecas vectoriales RISC-V](https://github.com/riscv-non-isa/riscv-rvv-intrinsic-doc/releases/tag/v1.0-ratified). Todas estas funciones se declaran en la cabecera `riscv_vector.h`.
+
+<!-- @node CORE-V Built-in Functions -->
+
+<!-- @subsection CORE-V Built-in Functions -->
+
+### 7.13.31. Funciones integradas de CORE-V
+
+Para más información sobre todas las funciones integradas de CORE-V, consúltese su [especificación](https://github.com/openhwfoundation/core-v-sw/blob/master/specifications/corev-builtin-spec.md).
+
+Estas funciones integradas están disponibles para la extensión MAC de CORE-V. Consúltese el [listado de funciones de multiplicación y acumulación (Xcvmac)](https://github.com/openhwfoundation/core-v-sw/blob/master/specifications/corev-builtin-spec.md#listing-of-multiply-accumulate-builtins-xcvmac).
+
+`int32_t __builtin_riscv_cv_mac_mac (int32_t, int32_t, int32_t)`
+
+Genera la instrucción `cv.mac`.
+
+`int32_t __builtin_riscv_cv_mac_msu (int32_t, int32_t, int32_t)`
+
+Genera la instrucción `cv.msu`.
+
+`uint32_t __builtin_riscv_cv_mac_muluN (uint32_t, uint32_t, uint8_t)`
+
+Genera la instrucción `cv.muluN`.
+
+`uint32_t __builtin_riscv_cv_mac_mulhhuN (uint32_t, uint32_t, uint8_t)`
+
+Genera la instrucción `cv.mulhhuN`.
+
+`int32_t __builtin_riscv_cv_mac_mulsN (int32_t, int32_t, uint8_t)`
+
+Genera la instrucción `cv.mulsN`.
+
+`int32_t __builtin_riscv_cv_mac_mulhhsN (int32_t, int32_t, uint8_t)`
+
+Genera la instrucción `cv.mulhhsN`.
+
+`uint32_t __builtin_riscv_cv_mac_muluRN (uint32_t, uint32_t, uint8_t)`
+
+Genera la instrucción `cv.muluRN`.
+
+`uint32_t __builtin_riscv_cv_mac_mulhhuRN (uint32_t, uint32_t, uint8_t)`
+
+Genera la instrucción `cv.mulhhuRN`.
+
+`int32_t __builtin_riscv_cv_mac_mulsRN (int32_t, int32_t, uint8_t)`
+
+Genera la instrucción `cv.mulsRN`.
+
+`int32_t __builtin_riscv_cv_mac_mulhhsRN (int32_t, int32_t, uint8_t)`
+
+Genera la instrucción `cv.mulhhsRN`.
+
+`uint32_t __builtin_riscv_cv_mac_macuN (uint32_t, uint32_t, uint8_t)`
+
+Genera la instrucción `cv.macuN`.
+
+`uint32_t __builtin_riscv_cv_mac_machhuN (uint32_t, uint32_t, uint8_t)`
+
+Genera la instrucción `cv.machhuN`.
+
+`int32_t __builtin_riscv_cv_mac_macsN (int32_t, int32_t, uint8_t)`
+
+Genera la instrucción `cv.macsN`.
+
+`int32_t __builtin_riscv_cv_mac_machhsN (int32_t, int32_t, uint8_t)`
+
+Genera la instrucción `cv.machhsN`.
+
+`uint32_t __builtin_riscv_cv_mac_macuRN (uint32_t, uint32_t, uint8_t)`
+
+Genera la instrucción `cv.macuRN`.
+
+`uint32_t __builtin_riscv_cv_mac_machhuRN (uint32_t, uint32_t, uint8_t)`
+
+Genera la instrucción `cv.machhuRN`.
+
+`int32_t __builtin_riscv_cv_mac_macsRN (int32_t, int32_t, uint8_t)`
+
+Genera la instrucción `cv.macsRN`.
+
+`int32_t __builtin_riscv_cv_mac_machhsRN (int32_t, int32_t, uint8_t)`
+
+Genera la instrucción `cv.machhsRN`.
+
+Estas funciones integradas están disponibles para la extensión ALU de CORE-V. Consúltese el [listado de funciones de ALU (Xcvalu)](https://github.com/openhwfoundation/core-v-sw/blob/master/specifications/corev-builtin-spec.md#listing-of-miscellaneous-alu-builtins-xcvalu).
+
+`int __builtin_riscv_cv_alu_slet (int32_t, int32_t)`
+
+Genera la instrucción `cv.slet`.
+
+`int __builtin_riscv_cv_alu_sletu (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.sletu`.
+
+`int32_t __builtin_riscv_cv_alu_min (int32_t, int32_t)`
+
+Genera la instrucción `cv.min`.
+
+`uint32_t __builtin_riscv_cv_alu_minu (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.minu`.
+
+`int32_t __builtin_riscv_cv_alu_max (int32_t, int32_t)`
+
+Genera la instrucción `cv.max`.
+
+`uint32_tnt __builtin_riscv_cv_alu_maxu (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.maxu`.
+
+`int32_t __builtin_riscv_cv_alu_exths (int16_t)`
+
+Genera la instrucción `cv.exths`.
+
+`uint32_t __builtin_riscv_cv_alu_exthz (uint16_t)`
+
+Genera la instrucción `cv.exthz`.
+
+`int32_t __builtin_riscv_cv_alu_extbs (int8_t)`
+
+Genera la instrucción `cv.extbs`.
+
+`uint32_t __builtin_riscv_cv_alu_extbz (uint8_t)`
+
+Genera la instrucción `cv.extbz`.
+
+`int32_t __builtin_riscv_cv_alu_clip (int32_t, uint32_t)`
+
+Genera `cv.clip` si el operando `uint32_t` es una constante que es una potencia exacta de 2. Si el operando es un registro, genera `cv.clipr`.
+
+`uint32_t __builtin_riscv_cv_alu_clipu (uint32_t, uint32_t)`
+
+Genera `cv.clipu` si el operando `uint32_t` es una constante que es una potencia exacta de 2. Si el operando es un registro, genera `cv.clipur`.
+
+`int32_t __builtin_riscv_cv_alu_addN (int32_t, int32_t, uint8_t)`
+
+Genera `cv.addN` si el operando `uint8_t` es una constante en el intervalo `0 <= shft <= 31`. Si el operando es un registro, genera `cv.addNr`.
+
+`uint32_t __builtin_riscv_cv_alu_adduN (uint32_t, uint32_t, uint8_t)`
+
+Genera `cv.adduN` si el operando `uint8_t` es una constante en el intervalo `0 <= shft <= 31`. Si el operando es un registro, genera `cv.adduNr`.
+
+`int32_t __builtin_riscv_cv_alu_addRN (int32_t, int32_t, uint8_t)`
+
+Genera `cv.addRN` si el operando `uint8_t` es una constante en el intervalo `0 <= shft <= 31`. Si el operando es un registro, genera `cv.addRNr`.
+
+`uint32_t __builtin_riscv_cv_alu_adduRN (uint32_t, uint32_t, uint8_t)`
+
+Genera `cv.adduRN` si el operando `uint8_t` es una constante en el intervalo `0 <= shft <= 31`. Si el operando es un registro, genera `cv.adduRNr`.
+
+`int32_t __builtin_riscv_cv_alu_subN (int32_t, int32_t, uint8_t)`
+
+Genera `cv.subN` si el operando `uint8_t` es una constante en el intervalo `0 <= shft <= 31`. Si el operando es un registro, genera `cv.subNr`.
+
+`uint32_t __builtin_riscv_cv_alu_subuN (uint32_t, uint32_t, uint8_t)`
+
+Genera `cv.subuN` si el operando `uint8_t` es una constante en el intervalo `0 <= shft <= 31`. Si el operando es un registro, genera `cv.subuNr`.
+
+<!-- Bloque 0325, extend.texi 27327–27580 -->
+
+<a id="bloque-0325"></a>
+
+`int32_t __builtin_riscv_cv_alu_subRN (int32_t, int32_t, uint8_t)`
+
+Genera `cv.subRN` si el operando `uint8_t` es una constante en el intervalo `0 <= shft <= 31`. Si el operando es un registro, genera `cv.subRNr`.
+
+`uint32_t __builtin_riscv_cv_alu_subuRN (uint32_t, uint32_t, uint8_t)`
+
+Genera `cv.subuRN` si el operando `uint8_t` es una constante en el intervalo `0 <= shft <= 31`. Si el operando es un registro, genera `cv.subuRNr`.
+
+Estas funciones integradas están disponibles para la extensión Event Load de CORE-V. Consúltese el [listado de funciones de carga de palabra con evento (Xcvelw)](https://github.com/openhwfoundation/core-v-sw/blob/master/specifications/corev-builtin-spec.md#listing-of-event-load-word-builtins-xcvelw).
+
+`uint32_t __builtin_riscv_cv_elw_elw (uint32_t *)`
+
+Genera la instrucción `cv.elw`.
+
+Estas funciones integradas están disponibles para la extensión SIMD de CORE-V. Consúltese el [listado de funciones SIMD de 8 y 16 bits de PULP (Xcvsimd)](https://github.com/openhwfoundation/core-v-sw/blob/master/specifications/corev-builtin-spec.md#listing-of-pulp-816-bit-simd-builtins-xcvsimd).
+
+`uint32_t __builtin_riscv_cv_simd_add_h (uint32_t, uint32_t, uint4_t)`
+
+Genera la instrucción `cv.add.h`.
+
+`uint32_t __builtin_riscv_cv_simd_add_b (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.add.b`.
+
+`uint32_t __builtin_riscv_cv_simd_add_sc_h (uint32_t, int16_t)`
+
+Genera la instrucción `cv.add.sc.h`.
+
+`uint32_t __builtin_riscv_cv_simd_add_sc_h (uint32_t, int6_t)`
+
+Genera la instrucción `cv.add.sci.h`.
+
+`uint32_t __builtin_riscv_cv_simd_add_sc_b (uint32_t, int8_t)`
+
+Genera la instrucción `cv.add.sc.b`.
+
+`uint32_t __builtin_riscv_cv_simd_add_sc_b (uint32_t, int6_t)`
+
+Genera la instrucción `cv.add.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_sub_h (uint32_t, uint32_t, uint4_t)`
+
+Genera la instrucción `cv.sub.h`.
+
+`uint32_t __builtin_riscv_cv_simd_sub_b (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.sub.b`.
+
+`uint32_t __builtin_riscv_cv_simd_sub_sc_h (uint32_t, int16_t)`
+
+Genera la instrucción `cv.sub.sc.h`.
+
+`uint32_t __builtin_riscv_cv_simd_sub_sc_h (uint32_t, int6_t)`
+
+Genera la instrucción `cv.sub.sci.h`.
+
+`uint32_t __builtin_riscv_cv_simd_sub_sc_b (uint32_t, int8_t)`
+
+Genera la instrucción `cv.sub.sc.b`.
+
+`uint32_t __builtin_riscv_cv_simd_sub_sc_b (uint32_t, int6_t)`
+
+Genera la instrucción `cv.sub.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_avg_h (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.avg.h`.
+
+`uint32_t __builtin_riscv_cv_simd_avg_b (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.avg.b`.
+
+`uint32_t __builtin_riscv_cv_simd_avg_sc_h (uint32_t, int16_t)`
+
+Genera la instrucción `cv.avg.sc.h`.
+
+`uint32_t __builtin_riscv_cv_simd_avg_sc_h (uint32_t, int6_t)`
+
+Genera la instrucción `cv.avg.sci.h`.
+
+`uint32_t __builtin_riscv_cv_simd_avg_sc_b (uint32_t, int8_t)`
+
+Genera la instrucción `cv.avg.sc.b`.
+
+`uint32_t __builtin_riscv_cv_simd_avg_sc_b (uint32_t, int6_t)`
+
+Genera la instrucción `cv.avg.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_avgu_h (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.avgu.h`.
+
+`uint32_t __builtin_riscv_cv_simd_avgu_b (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.avgu.b`.
+
+`uint32_t __builtin_riscv_cv_simd_avgu_sc_h (uint32_t, uint16_t)`
+
+Genera la instrucción `cv.avgu.sc.h`.
+
+`uint32_t __builtin_riscv_cv_simd_avgu_sc_h (uint32_t, uint6_t)`
+
+Genera la instrucción `cv.avgu.sci.h`.
+
+`uint32_t __builtin_riscv_cv_simd_avgu_sc_b (uint32_t, uint8_t)`
+
+Genera la instrucción `cv.avgu.sc.b`.
+
+`uint32_t __builtin_riscv_cv_simd_avgu_sc_b (uint32_t, uint6_t)`
+
+Genera la instrucción `cv.avgu.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_min_h (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.min.h`.
+
+`uint32_t __builtin_riscv_cv_simd_min_b (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.min.b`.
+
+`uint32_t __builtin_riscv_cv_simd_min_sc_h (uint32_t, int16_t)`
+
+Genera la instrucción `cv.min.sc.h`.
+
+`uint32_t __builtin_riscv_cv_simd_min_sc_h (uint32_t, int6_t)`
+
+Genera la instrucción `cv.min.sci.h`.
+
+`uint32_t __builtin_riscv_cv_simd_min_sc_b (uint32_t, int8_t)`
+
+Genera la instrucción `cv.min.sc.b`.
+
+`uint32_t __builtin_riscv_cv_simd_min_sc_b (uint32_t, int6_t)`
+
+Genera la instrucción `cv.min.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_minu_h (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.minu.h`.
+
+`uint32_t __builtin_riscv_cv_simd_minu_b (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.minu.b`.
+
+`uint32_t __builtin_riscv_cv_simd_minu_sc_h (uint32_t, uint16_t)`
+
+Genera la instrucción `cv.minu.sc.h`.
+
+`uint32_t __builtin_riscv_cv_simd_minu_sc_h (uint32_t, uint6_t)`
+
+Genera la instrucción `cv.minu.sci.h`.
+
+`uint32_t __builtin_riscv_cv_simd_minu_sc_b (uint32_t, uint8_t)`
+
+Genera la instrucción `cv.minu.sc.b`.
+
+`uint32_t __builtin_riscv_cv_simd_minu_sc_b (uint32_t, uint6_t)`
+
+Genera la instrucción `cv.minu.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_max_h (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.max.h`.
+
+`uint32_t __builtin_riscv_cv_simd_max_b (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.max.b`.
+
+`uint32_t __builtin_riscv_cv_simd_max_sc_h (uint32_t, int16_t)`
+
+Genera la instrucción `cv.max.sc.h`.
+
+`uint32_t __builtin_riscv_cv_simd_max_sc_h (uint32_t, int6_t)`
+
+Genera la instrucción `cv.max.sci.h`.
+
+`uint32_t __builtin_riscv_cv_simd_max_sc_b (uint32_t, int8_t)`
+
+Genera la instrucción `cv.max.sc.b`.
+
+`uint32_t __builtin_riscv_cv_simd_max_sc_b (uint32_t, int6_t)`
+
+Genera la instrucción `cv.max.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_maxu_h (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.maxu.h`.
+
+`uint32_t __builtin_riscv_cv_simd_maxu_b (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.maxu.b`.
+
+`uint32_t __builtin_riscv_cv_simd_maxu_sc_h (uint32_t, uint16_t)`
+
+Genera la instrucción `cv.maxu.sc.h`.
+
+`uint32_t __builtin_riscv_cv_simd_maxu_sc_h (uint32_t, uint6_t)`
+
+Genera la instrucción `cv.maxu.sci.h`.
+
+`uint32_t __builtin_riscv_cv_simd_maxu_sc_b (uint32_t, uint8_t)`
+
+Genera la instrucción `cv.maxu.sc.b`.
+
+`uint32_t __builtin_riscv_cv_simd_maxu_sc_b (uint32_t, uint6_t)`
+
+Genera la instrucción `cv.maxu.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_srl_h (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.srl.h`.
+
+`uint32_t __builtin_riscv_cv_simd_srl_b (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.srl.b`.
+
+`uint32_t __builtin_riscv_cv_simd_srl_sc_h (uint32_t, int16_t)`
+
+Genera la instrucción `cv.srl.sc.h`.
+
+`uint32_t __builtin_riscv_cv_simd_srl_sc_h (uint32_t, int6_t)`
+
+Genera la instrucción `cv.srl.sci.h`.
+
+`uint32_t __builtin_riscv_cv_simd_srl_sc_b (uint32_t, int8_t)`
+
+Genera la instrucción `cv.srl.sc.b`.
+
+`uint32_t __builtin_riscv_cv_simd_srl_sc_b (uint32_t, int6_t)`
+
+Genera la instrucción `cv.srl.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_sra_h (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.sra.h`.
+
+`uint32_t __builtin_riscv_cv_simd_sra_b (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.sra.b`.
+
+`uint32_t __builtin_riscv_cv_simd_sra_sc_h (uint32_t, int16_t)`
+
+Genera la instrucción `cv.sra.sc.h`.
+
+`uint32_t __builtin_riscv_cv_simd_sra_sc_h (uint32_t, int6_t)`
+
+Genera la instrucción `cv.sra.sci.h`.
+
+**Punto de continuación:** bloque `0326`, a partir de la línea 27581 de `extend.texi`, con las variantes de `__builtin_riscv_cv_simd_sra_sc_b`.
 
 ---
 
