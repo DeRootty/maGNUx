@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0176–0231. Apartados 6.1–6.10 completos según la cola; 6.11 parcial, hasta el inicio de la restricción de coincidencia. Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/C-Extensions.html).
-**Original:** [extend.texi, líneas 1–13011](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L1-L13011), blob `47e0865c676c76377e411543cf44cea5270b6176`, y [md.texi, líneas 1–4 y extractos para el manual de usuario hasta la línea 1468](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/md.texi#L1235-L1468), blob `6af646e3e01e369c7e1fe13a0d183e854f225000`.
+**Estado:** traducción parcial, bloques 0176–0239. Apartados 6.1–6.10 completos según la cola; 6.11 parcial, hasta las restricciones específicas de C-SKY. Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/C-Extensions.html).
+**Original:** [extend.texi, líneas 1–13011](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L1-L13011), blob `47e0865c676c76377e411543cf44cea5270b6176`, y [md.texi, líneas 1–4 y extractos para el manual de usuario hasta la línea 2434](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/md.texi#L1235-L2434), blob `6af646e3e01e369c7e1fe13a0d183e854f225000`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0176, extend.texi 1–212 -->
@@ -10638,7 +10638,7 @@ Las expresiones de los operandos de salida deben ser valores de la izquierda (lv
 
 Un operando que use el modificador de restricción `+` cuenta como dos, entrada y salida, para el máximo de 30 operandos por sentencia `asm`.
 
-Utilícese el [modificador de restricción](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Modifiers.html) `&` en todos los operandos de salida que no deban solaparse con una entrada. De lo contrario, GCC podría asignar la salida al mismo registro que una entrada no vinculada, suponiendo que el ensamblador consume las entradas antes de producir las salidas. Esa suposición puede ser falsa si el código contiene varias instrucciones.
+Utilícese el [modificador de restricción](#61133-caracteres-modificadores-de-restricciones) `&` en todos los operandos de salida que no deban solaparse con una entrada. De lo contrario, GCC podría asignar la salida al mismo registro que una entrada no vinculada, suponiendo que el ensamblador consume las entradas antes de producir las salidas. Esa suposición puede ser falsa si el código contiene varias instrucciones.
 
 <!-- Bloque 0222, extend.texi 11931–12222 -->
 
@@ -11635,9 +11635,9 @@ Las restricciones permiten indicar si un operando puede estar en un registro y e
 -->
 
 - [Restricciones simples](#61131-restricciones-simples)
-- [Restricciones con varias alternativas](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Multi-Alternative.html)
-- [Modificadores de restricciones](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Modifiers.html)
-- [Restricciones específicas de máquina](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Machine-Constraints.html)
+- [Restricciones con varias alternativas](#61132-restricciones-con-varias-alternativas)
+- [Modificadores de restricciones](#61133-caracteres-modificadores-de-restricciones)
+- [Restricciones específicas de máquina](#61134-restricciones-específicas-de-máquina)
 
 <!-- @end ifclear -->
 
@@ -11831,7 +11831,406 @@ Ese número puede tener más de un dígito: varios dígitos consecutivos se inte
 
 Esto se denomina **restricción de coincidencia**: en realidad, el ensamblador tiene un solo operando que desempeña dos funciones que `asm` distingue.
 
-**Punto de continuación:** bloque `0232`, línea 1473 de `md.texi`. Continúa la restricción de coincidencia con el ejemplo de una instrucción de suma.
+<!-- Bloque 0232, md.texi 1473–1489 -->
+
+<!-- @ifclear INTERNALS -->
+
+Por ejemplo, una instrucción de suma utiliza dos operandos de entrada y uno de salida, pero en la mayoría de las máquinas CISC solo tiene en realidad dos operandos, uno de ellos de entrada y salida:
+
+<!-- @end ifclear -->
+
+```asm
+addl #35,r12
+```
+
+En estos casos se usan restricciones de coincidencia. Más precisamente, de los dos operandos que coinciden, uno debe ser solo de entrada y el otro solo de salida. Además, el número de la restricción debe ser menor que el número del operando que la usa.
+
+<!-- Bloque 0233, md.texi 1498–1535 -->
+
+<!-- @cindex load address instruction -->
+
+<!-- @cindex push address instruction -->
+
+<!-- @cindex address constraints -->
+
+<!-- @cindex @samp{p} in constraint -->
+
+<!-- @item @samp{p} -->
+
+**`p`**
+
+Admite un operando que sea una dirección de memoria válida. Sirve para instrucciones que cargan o apilan direcciones.
+
+<!-- @findex address_operand -->
+
+La restricción `p` debe ir acompañada de `address_operand` como predicado de `match_operand`. El predicado interpreta el modo indicado en `match_operand` como el modo de la referencia a memoria para la cual sería válida la dirección.
+
+<!-- @cindex @samp{:} in constraint -->
+
+<!-- @item @samp{:} -->
+
+**`:`**
+
+Esta restricción, que solo se admite en operandos de entrada, indica que el patrón de `asm` en línea define el símbolo de una función o variable concreta. No debe mezclarse con otras restricciones en el mismo operando. El operando debe ser la dirección de una función o de una variable no automática. Conviene usar el modificador `cc` al emitir el operando para que se muestre como etiqueta incluso en código independiente de la posición.
+
+```c
+void foo (void);
+asm (".globl %cc0; %cc0: ret" : : ":" (foo));
+```
+
+<!-- @cindex other register constraints -->
+
+<!-- @cindex extensible constraints -->
+
+<!-- @item @var{other-letters} -->
+
+**`other-letters`**
+
+Pueden definirse otras letras específicas de cada máquina para designar clases de registros u otros tipos de operandos. En 68000/68020, `d`, `a` y `f` designan registros de datos, de direcciones y de coma flotante, respectivamente.
+
+<!-- @end table -->
+
+<!-- Bloque 0234, md.texi 1663–1680 -->
+
+<!-- @node Multi-Alternative -->
+
+<!-- @subsection Multiple Alternative Constraints -->
+
+##### 6.11.3.2. Restricciones con varias alternativas
+
+<!-- @cindex multiple alternative constraints -->
+
+A veces, una instrucción admite varios conjuntos alternativos de operandos. Por ejemplo, en el 68000 una instrucción de OR lógico puede combinar un registro o un inmediato con un operando en memoria y guardar allí el resultado, o combinar un operando de cualquier tipo con un registro y guardar el resultado en el registro. No permite combinar dos ubicaciones de memoria.
+
+Estas restricciones se representan mediante varias alternativas. Una alternativa se describe con una serie de letras por operando. Para escribir la restricción completa de un operando se escriben las letras de la primera alternativa, una coma, las de la segunda y así hasta la última. Todos los operandos de una misma instrucción deben tener el mismo número de alternativas.
+
+<!-- Bloque 0235, md.texi 1742–1757 -->
+
+<!-- @ifclear INTERNALS -->
+
+La primera alternativa para el OR lógico del 68000 se podría escribir `"+m" (output) : "ir" (input)`. La segunda podría ser `"+r" (output): "irm" (input)`. Sin embargo, como no se pueden usar dos ubicaciones de memoria en la misma instrucción, no basta con escribir `"+rm" (output) : "irm" (input)`. Con varias alternativas se puede escribir `"+m,r" (output) : "ir,irm" (input)`. Así se comunican al compilador todas las combinaciones admitidas y se le permite elegir la más eficiente en ese contexto.
+
+Desde la plantilla no se puede averiguar qué alternativa se eligió. Sin embargo, puede ser posible envolver las sentencias `asm` con funciones integradas como `__builtin_constant_p` para obtener el resultado deseado.
+
+<!-- @end ifclear -->
+
+<!-- Bloque 0236, md.texi 1778–1842 -->
+
+<!-- @node Modifiers -->
+
+<!-- @subsection Constraint Modifier Characters -->
+
+##### 6.11.3.3. Caracteres modificadores de restricciones
+
+<!-- @cindex modifiers in constraints -->
+
+<!-- @cindex constraint modifier characters -->
+
+<!-- @c prevent bad page break with this line -->
+
+Estos son los caracteres modificadores de restricciones:
+
+<!-- @table @samp -->
+
+<!-- @cindex @samp{=} in constraint -->
+
+<!-- @item = -->
+
+**`=`**
+
+Indica que la instrucción escribe en el operando: su valor anterior se descarta y se sustituye por datos nuevos.
+
+<!-- @cindex @samp{+} in constraint -->
+
+<!-- @item + -->
+
+**`+`**
+
+Indica que la instrucción lee y escribe el operando.
+
+Cuando el compilador ajusta los operandos para satisfacer las restricciones, necesita saber cuáles lee y cuáles escribe la instrucción. `=` identifica uno que solo se escribe y `+` uno que se lee y se escribe. Se supone que los demás solo se leen.
+
+Si se especifica `=` o `+` en una restricción, debe ocupar la primera posición de la cadena.
+
+<!-- @cindex @samp{&} in constraint -->
+
+<!-- @cindex earlyclobber operand -->
+
+<!-- @item & -->
+
+**`&`**
+
+Indica que, en esa alternativa, se trata de un operando de **escritura temprana** (earlyclobber), que se escribe antes de que la instrucción termine de usar las entradas. Por tanto, no puede residir en un registro que la instrucción lea directamente o que forme parte de una dirección de memoria.
+
+`&` solo se aplica a la alternativa en la que se escribe. Si hay varias, puede que una lo requiera y otras no. Véase, por ejemplo, la instrucción `movdf` del 68000.
+
+Un operando que lee la instrucción puede vincularse a uno de escritura temprana si su único uso como entrada ocurre antes de escribir ese resultado. Añadir alternativas de este tipo suele permitir a GCC generar mejor código cuando la escritura temprana solo puede afectar a algunas entradas. Véase, por ejemplo, la instrucción `mulsi3` de ARM.
+
+Además, si el operando de escritura temprana es también de lectura y escritura, solo se escribe después de haberlo usado.
+
+`&` no elimina la necesidad de escribir `=` o `+`. Como los operandos de escritura temprana siempre se escriben, uno de solo lectura está mal formado y el compilador lo rechazará.
+
+<!-- @cindex @samp{%} in constraint -->
+
+<!-- @item % -->
+
+**`%`**
+
+Declara que la instrucción es conmutativa para este operando y el que le sigue. El compilador puede intercambiarlos si así logra satisfacer las restricciones de todos los operandos a menor coste. `%` se aplica a todas las alternativas y debe figurar como primer carácter de la restricción. Solo se puede usar en operandos de solo lectura.
+
+<!-- Bloque 0237, md.texi 1857–1860 -->
+
+GCC solo puede manejar un par conmutativo en una sentencia `asm`. Si se usa más de uno, el compilador puede fallar. Si las dos alternativas son idénticas, no hace falta el modificador; solo haría perder tiempo en la pasada de recarga.
+
+<!-- Bloque 0238, md.texi 1898–2309 -->
+
+<!-- @cindex @samp{-} in constraint -->
+
+<!-- @item - -->
+
+**`-`**
+
+Indica que determinadas restricciones que le siguen dentro de la misma alternativa se deben cotejar de otra manera. En código independiente de la posición (PIC), las restricciones como `i`, `s` o `n` normalmente no admiten operandos simbólicos o los limitan mucho. El modificador `-`, que solo se admite fuera de funciones, permite operandos simbólicos incluso en PIC. Suele usarse junto con el modificador de operando `cc`.
+
+```c
+extern void foo (void), bar (void);
+int v;
+extern int w;
+asm (".globl %cc0, %cc2; .text; %cc0: call %cc1; ret; .data; %cc2: .word %cc3"
+     :: ":" (foo), "-s" (&bar), ":" (&w), "-i" (&v));
+```
+
+Esta declaración `asm` informa al compilador de que define la función `foo` y la variable `w` y usa la función `bar` y la variable `v`. Se compilará incluso en PIC, pero corresponde a quien escribe el código asegurarse de que se ensambla correctamente y se comporta como se espera.
+
+<!-- @end table -->
+
+<!-- @node Machine Constraints -->
+
+<!-- @subsection Constraints for Particular Machines -->
+
+##### 6.11.3.4. Restricciones específicas de máquina
+
+<!-- @cindex machine specific constraints -->
+
+<!-- @cindex constraints, machine specific -->
+
+Siempre que sea posible, utilícense letras de restricción de propósito general en los argumentos de `asm`, pues facilitan la lectura del código. De no ser posible, conviene usar letras que habitualmente tengan significados muy parecidos en distintas arquitecturas. Las más comunes son `m` y `r`, para memoria y registros de propósito general, respectivamente (véase [Restricciones simples](#61131-restricciones-simples)), e `I`, que suele designar el formato de constante inmediata más habitual.
+
+Cada arquitectura define restricciones adicionales. El compilador las usa para generar instrucciones y para las sentencias `asm`, por lo que algunas no son especialmente útiles para estas últimas. A continuación se recogen algunas restricciones dependientes de la máquina, incluidas unas que son útiles en `asm` y otras que no. El archivo fuente del compilador que encabeza cada arquitectura es la referencia definitiva para el significado de sus restricciones.
+
+<!-- @c Please keep this table alphabetized by target! -->
+
+<!-- @table @emph -->
+
+<!-- @item AArch64 family---@file{config/aarch64/constraints.md} -->
+
+###### AArch64
+
+Fuente: [`config/aarch64/constraints.md`](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/config/aarch64/constraints.md).
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `k` | El registro del puntero de pila (`SP`). |
+| `w` | Registro de coma flotante, registro vectorial Advanced SIMD o registro vectorial SVE. |
+| `x` | Como `w`, pero limitado a los registros 0 a 15 inclusive. |
+| `y` | Como `w`, pero limitado a los registros 0 a 7 inclusive. |
+| `Upl` | Uno de los ocho registros de predicado SVE inferiores (`P0` a `P7`). |
+| `Upa` | Cualquier registro de predicado SVE (`P0` a `P15`). |
+| `I` | Constante entera válida como operando inmediato de una instrucción `ADD`. |
+| `J` | Constante entera válida como operando inmediato de una instrucción `SUB` una vez que se cambia su signo. |
+| `K` | Constante entera utilizable en una instrucción lógica de 32 bits. |
+| `L` | Constante entera utilizable en una instrucción lógica de 64 bits. |
+| `M` | Constante entera válida como operando inmediato de una pseudoinstrucción `MOV` de 32 bits. Según su valor, `MOV` puede ensamblarse como una de varias instrucciones de máquina. |
+| `N` | Constante entera válida como operando inmediato de una pseudoinstrucción `MOV` de 64 bits. |
+| `S` | Dirección simbólica absoluta o referencia a una etiqueta. |
+| `Y` | Constante cero de coma flotante. |
+| `Z` | Constante entera cero. |
+| `Ush` | Parte alta (desde el bit 12) de la dirección relativa al contador de programa de un símbolo situado a menos de 4 GB de la instrucción. |
+| `Q` | Dirección de memoria con un solo registro base y sin desplazamiento. |
+| `Ump` | Dirección de memoria apta para una instrucción de carga o almacenamiento por pares en modos `SI`, `DI`, `SF` y `DF`. |
+
+<!-- @item AMD GCN ---@file{config/gcn/constraints.md} -->
+
+###### AMD GCN
+
+Fuente: [`config/gcn/constraints.md`](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/config/gcn/constraints.md).
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `I` | Entero inmediato de −16 a 64. |
+| `J` | Entero inmediato de 16 bits con signo. |
+| `Kf` | Constante inmediata −1. |
+| `L` | Entero inmediato de 15 bits sin signo. |
+| `A` | Constante inmediata que se puede incluir directamente en la codificación de una instrucción: entero de −16 a 64 o valor de coma flotante `0.0`, `±0.5`, `±1.0`, `±2.0`, `±4.0` o `1.0/(2.0*PI)`. |
+| `B` | Entero inmediato de 32 bits con signo que se puede adjuntar a la codificación de una instrucción. |
+| `C` | Entero inmediato de 32 bits de −16 a 4294967295, es decir, un entero de 32 bits sin signo o un valor admitido por la restricción `A`. |
+| `DA` | Constante inmediata de 64 bits que se puede dividir en dos constantes `A`. |
+| `DB` | Constante inmediata de 64 bits que se puede dividir en dos constantes `B`. |
+| `U` | Cualquier `unspec`. |
+| `Y` | Cualquier `symbol_ref` o `label_ref`. |
+| `v` | Registro VGPR. |
+| `a` | Registro VGPR del acelerador (desde CDNA1). |
+| `Sg` | Registro SGPR. |
+| `SD` | Registros SGPR válidos como destinos de instrucciones, incluidos VCC, M0 y EXEC. |
+| `SS` | Registros SGPR válidos como fuentes de instrucciones, incluidos VCC, M0, EXEC y SCC. |
+| `Sm` | Registros SGPR válidos como fuente para instrucciones escalares de memoria, excepto M0 y EXEC. |
+| `Sv` | Registros SGPR válidos como fuente o destino para instrucciones vectoriales, excepto EXEC. |
+| `ca` | Todos los registros de condición: SCC, VCCZ y EXECZ. |
+| `cs` | Registro de condición escalar: SCC. |
+| `cV` | Registro de condición vectorial: VCC, VCC_LO y VCC_HI. |
+| `e` | Registro EXEC (EXEC_LO y EXEC_HI). |
+| `RB` | Operando de memoria con un espacio de direcciones apto para instrucciones `buffer_*`. |
+| `RF` | Operando de memoria con un espacio de direcciones apto para instrucciones `flat_*`. |
+| `RS` | Operando de memoria con un espacio de direcciones apto para instrucciones `s_*`. |
+| `RL` | Operando de memoria con un espacio de direcciones apto para instrucciones LDS `ds_*`. |
+| `RG` | Operando de memoria con un espacio de direcciones apto para instrucciones GDS `ds_*`. |
+| `RD` | Operando de memoria con un espacio de direcciones apto para cualquier instrucción `ds_*`. |
+| `RM` | Operando de memoria con un espacio de direcciones apto para instrucciones `global_*`. |
+
+<!-- @item ARC ---@file{config/arc/constraints.md} -->
+
+###### ARC
+
+Fuente: [`config/arc/constraints.md`](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/config/arc/constraints.md).
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `q` | Registros utilizables en instrucciones ARCompact de 16 bits: `r0` a `r3` y `r12` a `r15`. La restricción solo puede cumplirse si está activa la opción `-mq`. |
+| `e` | Registros que pueden servir como base de direcciones en instrucciones de memoria ARCompact de 16 bits: `r0` a `r3`, `r12` a `r15` y `sp`. La restricción solo puede cumplirse si está activa la opción `-mq`. |
+| `D` | Registros ARC FPX (dpfp) de 64 bits: `D0` y `D1`. |
+| `I` | Constante entera de 12 bits con signo. |
+| `Cal` | Constante para operaciones aritméticas y lógicas. Puede ser cualquier constante que el ensamblador o el enlazador pueda colocar en un inmediato largo sin requerir una reubicación PIC. |
+| `K` | Constante entera de 3 bits sin signo. |
+| `L` | Constante entera de 6 bits sin signo. |
+| `CnL` | Complemento a uno de una constante entera de 6 bits sin signo. |
+| `CmL` | Complemento a dos de una constante entera de 6 bits sin signo. |
+| `M` | Constante entera de 5 bits sin signo. |
+| `O` | Constante entera de 7 bits sin signo. |
+| `P` | Constante entera de 8 bits sin signo. |
+| `H` | Cualquier valor `const_double`. |
+
+<!-- @item ARM family---@file{config/arm/constraints.md} -->
+
+###### ARM
+
+Fuente: [`config/arm/constraints.md`](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/config/arm/constraints.md).
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `h` | En estado Thumb, los registros del núcleo `r8` a `r15`. |
+| `k` | Registro del puntero de pila. |
+| `l` | En estado Thumb, los registros del núcleo `r0` a `r7`. En estado ARM es un alias de `r`. |
+| `t` | Registros VFP de coma flotante `s0` a `s31`, para valores de 32 bits. |
+| `w` | Registros VFP de coma flotante `d0` a `d31` o el subconjunto `d0` a `d15` que corresponda según las opciones de la línea de órdenes. Solo se usan para valores de 64 bits. No se admiten en Thumb1. |
+| `G` | Constante de coma flotante `0.0`. |
+| `I` | Entero válido como operando inmediato de una instrucción de procesamiento de datos; es decir, un entero de 0 a 255 rotado un número de posiciones múltiplo de 2. |
+| `J` | Entero de −4095 a 4095. |
+| `K` | Entero cuyo complemento a uno satisface `I`. |
+| `L` | Entero cuyo complemento a dos satisface `I`. |
+| `M` | Entero de 0 a 32. |
+| `Q` | Referencia a memoria cuya dirección exacta está en un solo registro. Para sentencias `asm` se prefiere `m`. |
+| `R` | Elemento del conjunto de constantes. |
+| `S` | Símbolo del segmento de texto del archivo actual. |
+| `Uv` | Referencia a memoria apropiada para instrucciones de carga o almacenamiento VFP (registro más desplazamiento constante). |
+| `Uq` | Referencia a memoria apropiada para la instrucción `ldrsb` de ARMv4. |
+
+<!-- @item AVR family---@file{config/avr/constraints.md} -->
+
+###### AVR
+
+Fuente: [`config/avr/constraints.md`](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/config/avr/constraints.md).
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `l` | Registros `r0` a `r15`. |
+| `a` | Registros `r16` a `r23`. |
+| `d` | Registros `r16` a `r31`. |
+| `w` | Registros `r24` a `r31`. Pueden usarse en la instrucción `adiw`. |
+| `e` | Registro de puntero (`r26` a `r31`). |
+| `b` | Registro de puntero base (`r28` a `r31`). |
+| `q` | Registro del puntero de pila (`SPH:SPL`). |
+| `t` | Registro temporal `r0`. |
+| `x` | Par de registros X (`r27:r26`). |
+| `y` | Par de registros Y (`r29:r28`). |
+| `z` | Par de registros Z (`r31:r30`). |
+| `I` | Constante mayor que −1 y menor que 64. |
+| `J` | Constante mayor que −64 y menor que 1. |
+| `K` | Constante entera 2. |
+| `L` | Constante entera 0. |
+| `M` | Constante que cabe en 8 bits. |
+| `N` | Constante entera −1. |
+| `O` | Constante entera 8, 16 o 24. |
+| `P` | Constante entera 1. |
+| `G` | Constante de coma flotante `0.0`. |
+| `Q` | Dirección de memoria basada en el puntero Y o Z, con desplazamiento. |
+
+<!-- @item Blackfin family---@file{config/bfin/constraints.md} -->
+
+###### Blackfin
+
+Fuente: [`config/bfin/constraints.md`](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/config/bfin/constraints.md).
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `a` | Registro P. |
+| `d` | Registro D. |
+| `z` | Registro P que una llamada puede alterar. |
+| `qn` | Un solo registro. Si `n` está entre 0 y 7, se trata del registro D correspondiente. Si es `A`, se trata de P0. |
+| `D` | Registro D de número par. |
+| `W` | Registro D de número impar. |
+| `e` | Registro acumulador. |
+| `A` | Registro acumulador de número par. |
+| `B` | Registro acumulador de número impar. |
+| `b` | Registro I. |
+| `v` | Registro B. |
+| `f` | Registro M. |
+| `c` | Registros usados para búferes circulares: I, B o L. |
+| `C` | Registro CC. |
+| `t` | LT0 o LT1. |
+| `k` | LC0 o LC1. |
+| `u` | LB0 o LB1. |
+| `x` | Cualquier registro D, P, B, M, I o L. |
+| `y` | Registros adicionales que suelen usarse solo en prólogos y epílogos: RETS, RETN, RETI, RETX, RETE, ASTAT, SEQSTAT y USP. |
+| `w` | Cualquier registro salvo los acumuladores o CC. |
+| `Ksh` | Entero de 16 bits con signo (de −32768 a 32767). |
+| `Kuh` | Entero de 16 bits sin signo (de 0 a 65535). |
+| `Ks7` | Entero de 7 bits con signo (de −64 a 63). |
+| `Ku7` | Entero de 7 bits sin signo (de 0 a 127). |
+| `Ku5` | Entero de 5 bits sin signo (de 0 a 31). |
+| `Ks4` | Entero de 4 bits con signo (de −8 a 7). |
+| `Ks3` | Entero de 3 bits con signo (de −3 a 4). |
+| `Ku3` | Entero de 3 bits sin signo (de 0 a 7). |
+| `Pn` | Constante `n`, donde `n` es una constante de un solo dígito entre 0 y 4. |
+| `PA` | Entero igual a una de las constantes `MACFLAG_XXX` y apto para cualquiera de los acumuladores. |
+| `PB` | Entero igual a una de las constantes `MACFLAG_XXX` y apto solo para el acumulador A1. |
+| `M1` | Constante 255. |
+| `M2` | Constante 65535. |
+| `J` | Constante entera con exactamente un bit a uno. |
+| `L` | Constante entera con todos los bits a uno salvo uno. |
+| `H`, `Q` | Cualquier `SYMBOL_REF`. |
+
+<!-- Bloque 0239, md.texi 2310–2434 -->
+
+<!-- @item C-SKY---@file{config/csky/constraints.md} -->
+
+###### C-SKY
+
+Fuente: [`config/csky/constraints.md`](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/config/csky/constraints.md).
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `a` | Registros mini `r0` a `r7`. |
+| `b` | Registros bajos `r0` a `r15`. |
+| `c` | Registro C. |
+| `y` | Registros HI y LO. |
+| `l` | Registro LO. |
+| `h` | Registro HI. |
+| `v` | Registros vectoriales. |
+| `z` | Registro del puntero de pila (`SP`). |
+| `Q` | Dirección de memoria con un registro base y, además, un desplazamiento corto o un registro índice con su escala. |
+| `W` | Dirección de memoria con un registro base y un registro índice con su escala. |
+
+**Punto de continuación:** bloque `0240`, a partir de la línea 2442 de `md.texi`, restricciones específicas de Epiphany.
 
 
 ---
