@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0270–0301 (apartados 7.1–7.12 y parte de 7.13, hasta el inicio de DSP de MIPS). Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Built-in-Functions.html).  
-**Original:** [extend.texi, líneas 14912–22156](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L14912-L22156), blob `47e0865c676c76377e411543cf44cea5270b6176`.  
+**Estado:** traducción parcial, bloques 0270–0309 (apartados 7.1–7.12 y parte de 7.13, hasta PowerPC ISA 2.07). Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Built-in-Functions.html).  
+**Original:** [extend.texi, líneas 14912–24164](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L14912-L24164), blob `47e0865c676c76377e411543cf44cea5270b6176`.  
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0270, extend.texi 14912–15390 -->
@@ -3863,6 +3863,14 @@ En algunos objetivos, GCC admite numerosas funciones integradas específicas de 
 - [7.13.13. Intrínsecas vectoriales SX de LoongArch](#71313-intrínsecas-vectoriales-sx-de-loongarch)
 - [7.13.14. Intrínsecas vectoriales ASX de LoongArch](#71314-intrínsecas-vectoriales-asx-de-loongarch)
 - [7.13.15. Funciones integradas DSP de MIPS](#71315-funciones-integradas-dsp-de-mips)
+- [7.13.16. Compatibilidad con pares de precisión simple en MIPS](#71316-compatibilidad-con-pares-de-precisión-simple-en-mips)
+- [7.13.17. Funciones integradas de MIPS Loongson](#71317-funciones-integradas-de-mips-loongson)
+- [7.13.18. Compatibilidad con la arquitectura SIMD de MIPS (MSA)](#71318-compatibilidad-con-la-arquitectura-simd-de-mips-msa)
+- [7.13.19. Otras funciones integradas de MIPS](#71319-otras-funciones-integradas-de-mips)
+- [7.13.20. Funciones integradas de MSP430](#71320-funciones-integradas-de-msp430)
+- [7.13.21. Funciones integradas de NDS32](#71321-funciones-integradas-de-nds32)
+- [7.13.22. Funciones integradas de Nvidia PTX](#71322-funciones-integradas-de-nvidia-ptx)
+- [7.13.23. Funciones integradas básicas de PowerPC](#71323-funciones-integradas-básicas-de-powerpc)
 
 <!-- @node AArch64 Built-in Functions -->
 
@@ -7470,9 +7478,1937 @@ La tabla siguiente enumera las operaciones con `v4i8` y `v2q15` que admite el ha
 
 La tabla siguiente recoge la operación con `v2i16` que admite el hardware con la revisión 2 de la ASE DSP. `e` y `f` son valores `v2i16`.
 
-<!-- Tabla de v2i16: cabecera en 0301; primera fila y cierre en 0302. -->
+<!-- Bloque 0302, extend.texi 22157–22401 -->
 
-**Punto de continuación:** bloque `0302`, a partir de la línea 22157 de `extend.texi`. Retoma la tabla de operaciones `v2i16` con la instrucción `mul.ph`.
+<a id="bloque-0302"></a>
+
+| Código C | Instrucción MIPS |
+|---|---|
+| `e * f` | `mul.ph` |
+
+Para describir las funciones integradas DSP, conviene definir primero los tipos siguientes:
+
+```c
+typedef int q31;
+typedef int i32;
+typedef unsigned int ui32;
+typedef long long a64;
+```
+
+`q31` e `i32` equivalen a `int`, pero `q31` indica un valor fraccionario Q31 e `i32` indica un entero de 32 bits. Del mismo modo, `a64` equivale a `long long`, pero se usa para los valores que se depositan en uno de los cuatro acumuladores DSP (`$ac0`, `$ac1`, `$ac2` o `$ac3`).
+
+Algunas funciones integradas prefieren o exigen valores inmediatos como parámetros, porque las instrucciones DSP correspondientes aceptan tanto inmediatos como operandos de registro, o bien solo inmediatos. A continuación se enumeran los parámetros inmediatos.
+
+- `imm0_3`: de 0 a 3.
+- `imm0_7`: de 0 a 7.
+- `imm0_15`: de 0 a 15.
+- `imm0_31`: de 0 a 31.
+- `imm0_63`: de 0 a 63.
+- `imm0_255`: de 0 a 255.
+- `imm_n32_31`: de -32 a 31.
+- `imm_n512_511`: de -512 a 511.
+
+Las siguientes funciones integradas se corresponden directamente con instrucciones concretas de MIPS DSP. Para conocer el efecto de cada instrucción, consúltese la especificación de la arquitectura.
+
+```c
+v2q15 __builtin_mips_addq_ph (v2q15, v2q15);
+v2q15 __builtin_mips_addq_s_ph (v2q15, v2q15);
+q31 __builtin_mips_addq_s_w (q31, q31);
+v4i8 __builtin_mips_addu_qb (v4i8, v4i8);
+v4i8 __builtin_mips_addu_s_qb (v4i8, v4i8);
+v2q15 __builtin_mips_subq_ph (v2q15, v2q15);
+v2q15 __builtin_mips_subq_s_ph (v2q15, v2q15);
+q31 __builtin_mips_subq_s_w (q31, q31);
+v4i8 __builtin_mips_subu_qb (v4i8, v4i8);
+v4i8 __builtin_mips_subu_s_qb (v4i8, v4i8);
+i32 __builtin_mips_addsc (i32, i32);
+i32 __builtin_mips_addwc (i32, i32);
+i32 __builtin_mips_modsub (i32, i32);
+i32 __builtin_mips_raddu_w_qb (v4i8);
+v2q15 __builtin_mips_absq_s_ph (v2q15);
+q31 __builtin_mips_absq_s_w (q31);
+v4i8 __builtin_mips_precrq_qb_ph (v2q15, v2q15);
+v2q15 __builtin_mips_precrq_ph_w (q31, q31);
+v2q15 __builtin_mips_precrq_rs_ph_w (q31, q31);
+v4i8 __builtin_mips_precrqu_s_qb_ph (v2q15, v2q15);
+q31 __builtin_mips_preceq_w_phl (v2q15);
+q31 __builtin_mips_preceq_w_phr (v2q15);
+v2q15 __builtin_mips_precequ_ph_qbl (v4i8);
+v2q15 __builtin_mips_precequ_ph_qbr (v4i8);
+v2q15 __builtin_mips_precequ_ph_qbla (v4i8);
+v2q15 __builtin_mips_precequ_ph_qbra (v4i8);
+v2q15 __builtin_mips_preceu_ph_qbl (v4i8);
+v2q15 __builtin_mips_preceu_ph_qbr (v4i8);
+v2q15 __builtin_mips_preceu_ph_qbla (v4i8);
+v2q15 __builtin_mips_preceu_ph_qbra (v4i8);
+v4i8 __builtin_mips_shll_qb (v4i8, imm0_7);
+v4i8 __builtin_mips_shll_qb (v4i8, i32);
+v2q15 __builtin_mips_shll_ph (v2q15, imm0_15);
+v2q15 __builtin_mips_shll_ph (v2q15, i32);
+v2q15 __builtin_mips_shll_s_ph (v2q15, imm0_15);
+v2q15 __builtin_mips_shll_s_ph (v2q15, i32);
+q31 __builtin_mips_shll_s_w (q31, imm0_31);
+q31 __builtin_mips_shll_s_w (q31, i32);
+v4i8 __builtin_mips_shrl_qb (v4i8, imm0_7);
+v4i8 __builtin_mips_shrl_qb (v4i8, i32);
+v2q15 __builtin_mips_shra_ph (v2q15, imm0_15);
+v2q15 __builtin_mips_shra_ph (v2q15, i32);
+v2q15 __builtin_mips_shra_r_ph (v2q15, imm0_15);
+v2q15 __builtin_mips_shra_r_ph (v2q15, i32);
+q31 __builtin_mips_shra_r_w (q31, imm0_31);
+q31 __builtin_mips_shra_r_w (q31, i32);
+v2q15 __builtin_mips_muleu_s_ph_qbl (v4i8, v2q15);
+v2q15 __builtin_mips_muleu_s_ph_qbr (v4i8, v2q15);
+v2q15 __builtin_mips_mulq_rs_ph (v2q15, v2q15);
+q31 __builtin_mips_muleq_s_w_phl (v2q15, v2q15);
+q31 __builtin_mips_muleq_s_w_phr (v2q15, v2q15);
+a64 __builtin_mips_dpau_h_qbl (a64, v4i8, v4i8);
+a64 __builtin_mips_dpau_h_qbr (a64, v4i8, v4i8);
+a64 __builtin_mips_dpsu_h_qbl (a64, v4i8, v4i8);
+a64 __builtin_mips_dpsu_h_qbr (a64, v4i8, v4i8);
+a64 __builtin_mips_dpaq_s_w_ph (a64, v2q15, v2q15);
+a64 __builtin_mips_dpaq_sa_l_w (a64, q31, q31);
+a64 __builtin_mips_dpsq_s_w_ph (a64, v2q15, v2q15);
+a64 __builtin_mips_dpsq_sa_l_w (a64, q31, q31);
+a64 __builtin_mips_mulsaq_s_w_ph (a64, v2q15, v2q15);
+a64 __builtin_mips_maq_s_w_phl (a64, v2q15, v2q15);
+a64 __builtin_mips_maq_s_w_phr (a64, v2q15, v2q15);
+a64 __builtin_mips_maq_sa_w_phl (a64, v2q15, v2q15);
+a64 __builtin_mips_maq_sa_w_phr (a64, v2q15, v2q15);
+i32 __builtin_mips_bitrev (i32);
+i32 __builtin_mips_insv (i32, i32);
+v4i8 __builtin_mips_repl_qb (imm0_255);
+v4i8 __builtin_mips_repl_qb (i32);
+v2q15 __builtin_mips_repl_ph (imm_n512_511);
+v2q15 __builtin_mips_repl_ph (i32);
+void __builtin_mips_cmpu_eq_qb (v4i8, v4i8);
+void __builtin_mips_cmpu_lt_qb (v4i8, v4i8);
+void __builtin_mips_cmpu_le_qb (v4i8, v4i8);
+i32 __builtin_mips_cmpgu_eq_qb (v4i8, v4i8);
+i32 __builtin_mips_cmpgu_lt_qb (v4i8, v4i8);
+i32 __builtin_mips_cmpgu_le_qb (v4i8, v4i8);
+void __builtin_mips_cmp_eq_ph (v2q15, v2q15);
+void __builtin_mips_cmp_lt_ph (v2q15, v2q15);
+void __builtin_mips_cmp_le_ph (v2q15, v2q15);
+v4i8 __builtin_mips_pick_qb (v4i8, v4i8);
+v2q15 __builtin_mips_pick_ph (v2q15, v2q15);
+v2q15 __builtin_mips_packrl_ph (v2q15, v2q15);
+i32 __builtin_mips_extr_w (a64, imm0_31);
+i32 __builtin_mips_extr_w (a64, i32);
+i32 __builtin_mips_extr_r_w (a64, imm0_31);
+i32 __builtin_mips_extr_s_h (a64, i32);
+i32 __builtin_mips_extr_rs_w (a64, imm0_31);
+i32 __builtin_mips_extr_rs_w (a64, i32);
+i32 __builtin_mips_extr_s_h (a64, imm0_31);
+i32 __builtin_mips_extr_r_w (a64, i32);
+i32 __builtin_mips_extp (a64, imm0_31);
+i32 __builtin_mips_extp (a64, i32);
+i32 __builtin_mips_extpdp (a64, imm0_31);
+i32 __builtin_mips_extpdp (a64, i32);
+a64 __builtin_mips_shilo (a64, imm_n32_31);
+a64 __builtin_mips_shilo (a64, i32);
+a64 __builtin_mips_mthlip (a64, i32);
+void __builtin_mips_wrdsp (i32, imm0_63);
+i32 __builtin_mips_rddsp (imm0_63);
+i32 __builtin_mips_lbux (void *, i32);
+i32 __builtin_mips_lhx (void *, i32);
+i32 __builtin_mips_lwx (void *, i32);
+a64 __builtin_mips_ldx (void *, i32); /* MIPS64 only */
+i32 __builtin_mips_bposge32 (void);
+a64 __builtin_mips_madd (a64, i32, i32);
+a64 __builtin_mips_maddu (a64, ui32, ui32);
+a64 __builtin_mips_msub (a64, i32, i32);
+a64 __builtin_mips_msubu (a64, ui32, ui32);
+a64 __builtin_mips_mult (i32, i32);
+a64 __builtin_mips_multu (ui32, ui32);
+```
+
+Las siguientes funciones integradas se corresponden directamente con instrucciones concretas de la revisión 2 de MIPS DSP. Para conocer el efecto de cada instrucción, consúltese la especificación de la arquitectura.
+
+```c
+v4q7 __builtin_mips_absq_s_qb (v4q7);
+v2i16 __builtin_mips_addu_ph (v2i16, v2i16);
+v2i16 __builtin_mips_addu_s_ph (v2i16, v2i16);
+v4i8 __builtin_mips_adduh_qb (v4i8, v4i8);
+v4i8 __builtin_mips_adduh_r_qb (v4i8, v4i8);
+i32 __builtin_mips_append (i32, i32, imm0_31);
+i32 __builtin_mips_balign (i32, i32, imm0_3);
+i32 __builtin_mips_cmpgdu_eq_qb (v4i8, v4i8);
+i32 __builtin_mips_cmpgdu_lt_qb (v4i8, v4i8);
+i32 __builtin_mips_cmpgdu_le_qb (v4i8, v4i8);
+a64 __builtin_mips_dpa_w_ph (a64, v2i16, v2i16);
+a64 __builtin_mips_dps_w_ph (a64, v2i16, v2i16);
+v2i16 __builtin_mips_mul_ph (v2i16, v2i16);
+v2i16 __builtin_mips_mul_s_ph (v2i16, v2i16);
+q31 __builtin_mips_mulq_rs_w (q31, q31);
+v2q15 __builtin_mips_mulq_s_ph (v2q15, v2q15);
+q31 __builtin_mips_mulq_s_w (q31, q31);
+a64 __builtin_mips_mulsa_w_ph (a64, v2i16, v2i16);
+v4i8 __builtin_mips_precr_qb_ph (v2i16, v2i16);
+v2i16 __builtin_mips_precr_sra_ph_w (i32, i32, imm0_31);
+v2i16 __builtin_mips_precr_sra_r_ph_w (i32, i32, imm0_31);
+i32 __builtin_mips_prepend (i32, i32, imm0_31);
+v4i8 __builtin_mips_shra_qb (v4i8, imm0_7);
+v4i8 __builtin_mips_shra_r_qb (v4i8, imm0_7);
+v4i8 __builtin_mips_shra_qb (v4i8, i32);
+v4i8 __builtin_mips_shra_r_qb (v4i8, i32);
+v2i16 __builtin_mips_shrl_ph (v2i16, imm0_15);
+v2i16 __builtin_mips_shrl_ph (v2i16, i32);
+v2i16 __builtin_mips_subu_ph (v2i16, v2i16);
+v2i16 __builtin_mips_subu_s_ph (v2i16, v2i16);
+v4i8 __builtin_mips_subuh_qb (v4i8, v4i8);
+v4i8 __builtin_mips_subuh_r_qb (v4i8, v4i8);
+v2q15 __builtin_mips_addqh_ph (v2q15, v2q15);
+v2q15 __builtin_mips_addqh_r_ph (v2q15, v2q15);
+q31 __builtin_mips_addqh_w (q31, q31);
+q31 __builtin_mips_addqh_r_w (q31, q31);
+v2q15 __builtin_mips_subqh_ph (v2q15, v2q15);
+v2q15 __builtin_mips_subqh_r_ph (v2q15, v2q15);
+q31 __builtin_mips_subqh_w (q31, q31);
+q31 __builtin_mips_subqh_r_w (q31, q31);
+a64 __builtin_mips_dpax_w_ph (a64, v2i16, v2i16);
+a64 __builtin_mips_dpsx_w_ph (a64, v2i16, v2i16);
+a64 __builtin_mips_dpaqx_s_w_ph (a64, v2q15, v2q15);
+a64 __builtin_mips_dpaqx_sa_w_ph (a64, v2q15, v2q15);
+a64 __builtin_mips_dpsqx_s_w_ph (a64, v2q15, v2q15);
+a64 __builtin_mips_dpsqx_sa_w_ph (a64, v2q15, v2q15);
+```
+
+<!-- @node MIPS Paired-Single Support -->
+
+<!-- @subsection MIPS Paired-Single Support -->
+
+### 7.13.16. Compatibilidad con pares de precisión simple en MIPS
+
+La arquitectura MIPS64 incluye instrucciones que operan sobre pares de valores de coma flotante de precisión simple. Cada par se empaqueta en un registro de coma flotante de 64 bits. Uno de sus elementos se denomina «mitad superior» y el otro, «mitad inferior».
+
+GCC admite operaciones sobre estos pares mediante las [extensiones vectoriales genéricas](#78-uso-de-instrucciones-vectoriales-mediante-funciones-integradas) y un conjunto de funciones integradas específicas de MIPS. La opción de línea de órdenes `-mpaired-single` habilita ambos mecanismos.
+
+El tipo vectorial asociado a estos pares suele denominarse `v2sf`. En C puede definirse así:
+
+```c
+typedef float v2sf __attribute__ ((vector_size (8)));
+```
+
+Los valores `v2sf` se inicializan del mismo modo que los agregados. Por ejemplo:
+
+```c
+v2sf a = {1.5, 9.1};
+v2sf b;
+float e, f;
+b = (v2sf) {e, f};
+```
+
+**Nota:** el orden de bytes de la CPU determina qué valor se almacena en la mitad superior del registro y cuál en la inferior. En objetivos *little-endian*, el primer valor ocupa la mitad inferior y el segundo, la superior. En objetivos *big-endian*, el orden se invierte. Por ejemplo, el código anterior asigna a la mitad inferior de `a` el valor `1.5` en los primeros y el valor `9.1` en los segundos.
+
+<!-- Bloque 0303, extend.texi 22402–22641 -->
+
+<a id="bloque-0303"></a>
+
+<!-- @node MIPS Loongson Built-in Functions -->
+
+<!-- @subsection MIPS Loongson Built-in Functions -->
+
+### 7.13.17. Funciones integradas de MIPS Loongson
+
+GCC proporciona funciones intrínsecas para acceder a las instrucciones SIMD de los procesadores Loongson-2E y Loongson-2F de ST Microelectronics. Estas funciones, disponibles al incluir la cabecera `loongson.h`, operan sobre los siguientes tipos vectoriales de 64 bits:
+
+- `uint8x8_t`: vector de ocho enteros sin signo de 8 bits.
+
+- `uint16x4_t`: vector de cuatro enteros sin signo de 16 bits.
+
+- `uint32x2_t`: vector de dos enteros sin signo de 32 bits.
+
+- `int8x8_t`: vector de ocho enteros con signo de 8 bits.
+
+- `int16x4_t`: vector de cuatro enteros con signo de 16 bits.
+
+- `int32x2_t`: vector de dos enteros con signo de 32 bits.
+
+A continuación se enumeran las funciones intrínsecas disponibles. Cada una recibe el nombre de la instrucción de máquina correspondiente, con sufijos cuando sea necesario para distinguir funciones que se expanden a la misma instrucción, pero cuyos argumentos tienen tipos distintos. Para conocer el efecto de cada instrucción, consúltese la documentación de la arquitectura.
+
+```c
+int16x4_t packsswh (int32x2_t s, int32x2_t t);
+int8x8_t packsshb (int16x4_t s, int16x4_t t);
+uint8x8_t packushb (uint16x4_t s, uint16x4_t t);
+uint32x2_t paddw_u (uint32x2_t s, uint32x2_t t);
+uint16x4_t paddh_u (uint16x4_t s, uint16x4_t t);
+uint8x8_t paddb_u (uint8x8_t s, uint8x8_t t);
+int32x2_t paddw_s (int32x2_t s, int32x2_t t);
+int16x4_t paddh_s (int16x4_t s, int16x4_t t);
+int8x8_t paddb_s (int8x8_t s, int8x8_t t);
+uint64_t paddd_u (uint64_t s, uint64_t t);
+int64_t paddd_s (int64_t s, int64_t t);
+int16x4_t paddsh (int16x4_t s, int16x4_t t);
+int8x8_t paddsb (int8x8_t s, int8x8_t t);
+uint16x4_t paddush (uint16x4_t s, uint16x4_t t);
+uint8x8_t paddusb (uint8x8_t s, uint8x8_t t);
+uint64_t pandn_ud (uint64_t s, uint64_t t);
+uint32x2_t pandn_uw (uint32x2_t s, uint32x2_t t);
+uint16x4_t pandn_uh (uint16x4_t s, uint16x4_t t);
+uint8x8_t pandn_ub (uint8x8_t s, uint8x8_t t);
+int64_t pandn_sd (int64_t s, int64_t t);
+int32x2_t pandn_sw (int32x2_t s, int32x2_t t);
+int16x4_t pandn_sh (int16x4_t s, int16x4_t t);
+int8x8_t pandn_sb (int8x8_t s, int8x8_t t);
+uint16x4_t pavgh (uint16x4_t s, uint16x4_t t);
+uint8x8_t pavgb (uint8x8_t s, uint8x8_t t);
+uint32x2_t pcmpeqw_u (uint32x2_t s, uint32x2_t t);
+uint16x4_t pcmpeqh_u (uint16x4_t s, uint16x4_t t);
+uint8x8_t pcmpeqb_u (uint8x8_t s, uint8x8_t t);
+int32x2_t pcmpeqw_s (int32x2_t s, int32x2_t t);
+int16x4_t pcmpeqh_s (int16x4_t s, int16x4_t t);
+int8x8_t pcmpeqb_s (int8x8_t s, int8x8_t t);
+uint32x2_t pcmpgtw_u (uint32x2_t s, uint32x2_t t);
+uint16x4_t pcmpgth_u (uint16x4_t s, uint16x4_t t);
+uint8x8_t pcmpgtb_u (uint8x8_t s, uint8x8_t t);
+int32x2_t pcmpgtw_s (int32x2_t s, int32x2_t t);
+int16x4_t pcmpgth_s (int16x4_t s, int16x4_t t);
+int8x8_t pcmpgtb_s (int8x8_t s, int8x8_t t);
+uint16x4_t pextrh_u (uint16x4_t s, int field);
+int16x4_t pextrh_s (int16x4_t s, int field);
+uint16x4_t pinsrh_0_u (uint16x4_t s, uint16x4_t t);
+uint16x4_t pinsrh_1_u (uint16x4_t s, uint16x4_t t);
+uint16x4_t pinsrh_2_u (uint16x4_t s, uint16x4_t t);
+uint16x4_t pinsrh_3_u (uint16x4_t s, uint16x4_t t);
+int16x4_t pinsrh_0_s (int16x4_t s, int16x4_t t);
+int16x4_t pinsrh_1_s (int16x4_t s, int16x4_t t);
+int16x4_t pinsrh_2_s (int16x4_t s, int16x4_t t);
+int16x4_t pinsrh_3_s (int16x4_t s, int16x4_t t);
+int32x2_t pmaddhw (int16x4_t s, int16x4_t t);
+int16x4_t pmaxsh (int16x4_t s, int16x4_t t);
+uint8x8_t pmaxub (uint8x8_t s, uint8x8_t t);
+int16x4_t pminsh (int16x4_t s, int16x4_t t);
+uint8x8_t pminub (uint8x8_t s, uint8x8_t t);
+uint8x8_t pmovmskb_u (uint8x8_t s);
+int8x8_t pmovmskb_s (int8x8_t s);
+uint16x4_t pmulhuh (uint16x4_t s, uint16x4_t t);
+int16x4_t pmulhh (int16x4_t s, int16x4_t t);
+int16x4_t pmullh (int16x4_t s, int16x4_t t);
+int64_t pmuluw (uint32x2_t s, uint32x2_t t);
+uint8x8_t pasubub (uint8x8_t s, uint8x8_t t);
+uint16x4_t biadd (uint8x8_t s);
+uint16x4_t psadbh (uint8x8_t s, uint8x8_t t);
+uint16x4_t pshufh_u (uint16x4_t dest, uint16x4_t s, uint8_t order);
+int16x4_t pshufh_s (int16x4_t dest, int16x4_t s, uint8_t order);
+uint16x4_t psllh_u (uint16x4_t s, uint8_t amount);
+int16x4_t psllh_s (int16x4_t s, uint8_t amount);
+uint32x2_t psllw_u (uint32x2_t s, uint8_t amount);
+int32x2_t psllw_s (int32x2_t s, uint8_t amount);
+uint16x4_t psrlh_u (uint16x4_t s, uint8_t amount);
+int16x4_t psrlh_s (int16x4_t s, uint8_t amount);
+uint32x2_t psrlw_u (uint32x2_t s, uint8_t amount);
+int32x2_t psrlw_s (int32x2_t s, uint8_t amount);
+uint16x4_t psrah_u (uint16x4_t s, uint8_t amount);
+int16x4_t psrah_s (int16x4_t s, uint8_t amount);
+uint32x2_t psraw_u (uint32x2_t s, uint8_t amount);
+int32x2_t psraw_s (int32x2_t s, uint8_t amount);
+uint32x2_t psubw_u (uint32x2_t s, uint32x2_t t);
+uint16x4_t psubh_u (uint16x4_t s, uint16x4_t t);
+uint8x8_t psubb_u (uint8x8_t s, uint8x8_t t);
+int32x2_t psubw_s (int32x2_t s, int32x2_t t);
+int16x4_t psubh_s (int16x4_t s, int16x4_t t);
+int8x8_t psubb_s (int8x8_t s, int8x8_t t);
+uint64_t psubd_u (uint64_t s, uint64_t t);
+int64_t psubd_s (int64_t s, int64_t t);
+int16x4_t psubsh (int16x4_t s, int16x4_t t);
+int8x8_t psubsb (int8x8_t s, int8x8_t t);
+uint16x4_t psubush (uint16x4_t s, uint16x4_t t);
+uint8x8_t psubusb (uint8x8_t s, uint8x8_t t);
+uint32x2_t punpckhwd_u (uint32x2_t s, uint32x2_t t);
+uint16x4_t punpckhhw_u (uint16x4_t s, uint16x4_t t);
+uint8x8_t punpckhbh_u (uint8x8_t s, uint8x8_t t);
+int32x2_t punpckhwd_s (int32x2_t s, int32x2_t t);
+int16x4_t punpckhhw_s (int16x4_t s, int16x4_t t);
+int8x8_t punpckhbh_s (int8x8_t s, int8x8_t t);
+uint32x2_t punpcklwd_u (uint32x2_t s, uint32x2_t t);
+uint16x4_t punpcklhw_u (uint16x4_t s, uint16x4_t t);
+uint8x8_t punpcklbh_u (uint8x8_t s, uint8x8_t t);
+int32x2_t punpcklwd_s (int32x2_t s, int32x2_t t);
+int16x4_t punpcklhw_s (int16x4_t s, int16x4_t t);
+int8x8_t punpcklbh_s (int8x8_t s, int8x8_t t);
+```
+
+<!--
+@menu
+* Paired-Single Arithmetic::
+* Paired-Single Built-in Functions::
+* MIPS-3D Built-in Functions::
+@end menu
+-->
+
+<!-- @node Paired-Single Arithmetic -->
+
+<!-- @subsubsection Paired-Single Arithmetic -->
+
+#### Aritmética de pares de precisión simple
+
+La tabla enumera las operaciones con `v2sf` que admite el hardware. `a`, `b` y `c` son valores `v2sf` y `x` es un valor entero.
+
+| Código C | Instrucción MIPS |
+|---|---|
+| `a + b` | `add.ps` |
+| `a - b` | `sub.ps` |
+| `-a` | `neg.ps` |
+| `a * b` | `mul.ps` |
+| `a * b + c` | `madd.ps` |
+| `a * b - c` | `msub.ps` |
+| `-(a * b + c)` | `nmadd.ps` |
+| `-(a * b - c)` | `nmsub.ps` |
+| `x ? a : b` | `movn.ps`/`movz.ps` |
+
+Las instrucciones de multiplicación y acumulación pueden deshabilitarse con la opción de línea de órdenes `-mno-fused-madd`.
+
+<!-- @node Paired-Single Built-in Functions -->
+
+<!-- @subsubsection Paired-Single Built-in Functions -->
+
+#### Funciones integradas para pares de precisión simple
+
+Las funciones siguientes, que operan sobre pares de precisión simple, se corresponden directamente con instrucciones concretas de MIPS. Para conocer el efecto de cada instrucción, consúltese la especificación de la arquitectura.
+
+`v2sf __builtin_mips_pll_ps (v2sf, v2sf)`
+
+Combina las mitades inferiores (`pll.ps`).
+
+`v2sf __builtin_mips_pul_ps (v2sf, v2sf)`
+
+Combina la mitad superior y la inferior (`pul.ps`).
+
+`v2sf __builtin_mips_plu_ps (v2sf, v2sf)`
+
+Combina la mitad inferior y la superior (`plu.ps`).
+
+`v2sf __builtin_mips_puu_ps (v2sf, v2sf)`
+
+Combina las mitades superiores (`puu.ps`).
+
+`v2sf __builtin_mips_cvt_ps_s (float, float)`
+
+Convierte dos valores de precisión simple en un par (`cvt.ps.s`).
+
+`float __builtin_mips_cvt_s_pl (v2sf)`
+
+Convierte la mitad inferior del par en un valor de precisión simple (`cvt.s.pl`).
+
+`float __builtin_mips_cvt_s_pu (v2sf)`
+
+Convierte la mitad superior del par en un valor de precisión simple (`cvt.s.pu`).
+
+`v2sf __builtin_mips_abs_ps (v2sf)`
+
+Valor absoluto (`abs.ps`).
+
+`v2sf __builtin_mips_alnv_ps (v2sf, v2sf, int)`
+
+Alineación variable (`alnv.ps`).
+
+**Nota:** el tercer parámetro debe valer 0 o 4 módulo 8; de lo contrario, el resultado es impredecible. Consúltese la descripción de la instrucción.
+
+También están disponibles las siguientes funciones que se expanden a varias instrucciones. En todos los casos, `cond` puede ser cualquiera de las 16 condiciones de coma flotante: `f`, `un`, `eq`, `ueq`, `olt`, `ult`, `ole`, `ule`, `sf`, `ngle`, `seq`, `ngl`, `lt`, `nge`, `le` o `ngt`.
+
+`v2sf __builtin_mips_movt_c_cond_ps (v2sf a, v2sf b, v2sf c, v2sf d)`
+
+`v2sf __builtin_mips_movf_c_cond_ps (v2sf a, v2sf b, v2sf c, v2sf d)`
+
+Movimiento condicional según una comparación en coma flotante (`c.cond.ps`, `movt.ps`/`movf.ps`).
+
+Las funciones `movt` devuelven el valor `x` calculado de esta forma:
+
+```c
+c.cond.ps cc,a,b
+mov.ps x,c
+movt.ps x,d,cc
+```
+
+Las funciones `movf` son análogas, pero usan `movf.ps` en lugar de `movt.ps`.
+
+`int __builtin_mips_upper_c_cond_ps (v2sf a, v2sf b)`
+
+`int __builtin_mips_lower_c_cond_ps (v2sf a, v2sf b)`
+
+Comparación de dos pares de precisión simple (`c.cond.ps`, `bc1t`/`bc1f`).
+
+Estas funciones comparan `a` y `b` mediante `c.cond.ps` y devuelven la mitad superior o la inferior del resultado. Por ejemplo:
+
+```c
+v2sf a, b;
+if (__builtin_mips_upper_c_eq_ps (a, b))
+  upper_halves_are_equal ();
+else
+  upper_halves_are_unequal ();
+
+if (__builtin_mips_lower_c_eq_ps (a, b))
+  lower_halves_are_equal ();
+else
+  lower_halves_are_unequal ();
+```
+
+<!-- Bloque 0304, extend.texi 22642–22876 -->
+
+<a id="bloque-0304"></a>
+
+<!-- @node MIPS-3D Built-in Functions -->
+
+<!-- @subsubsection MIPS-3D Built-in Functions -->
+
+#### Funciones integradas de MIPS-3D
+
+La extensión específica de aplicación de MIPS-3D (ASE) incluye instrucciones adicionales sobre pares de precisión simple, diseñadas para mejorar el rendimiento de las operaciones gráficas 3D. Su disponibilidad se controla mediante la opción de línea de órdenes `-mips3d`.
+
+Las funciones siguientes se corresponden directamente con instrucciones concretas de MIPS-3D. Para conocer el efecto de cada instrucción, consúltese la especificación de la arquitectura.
+
+`v2sf __builtin_mips_addr_ps (v2sf, v2sf)`
+
+Suma de reducción (`addr.ps`).
+
+`v2sf __builtin_mips_mulr_ps (v2sf, v2sf)`
+
+Multiplicación de reducción (`mulr.ps`).
+
+`v2sf __builtin_mips_cvt_pw_ps (v2sf)`
+
+Convierte un par de precisión simple en un par de palabras (`cvt.pw.ps`).
+
+`v2sf __builtin_mips_cvt_ps_pw (v2sf)`
+
+Convierte un par de palabras en un par de precisión simple (`cvt.ps.pw`).
+
+`float __builtin_mips_recip1_s (float)`
+
+`double __builtin_mips_recip1_d (double)`
+
+`v2sf __builtin_mips_recip1_ps (v2sf)`
+
+Recíproco de precisión reducida (paso 1 de la secuencia, `recip1.fmt`).
+
+`float __builtin_mips_recip2_s (float, float)`
+
+`double __builtin_mips_recip2_d (double, double)`
+
+`v2sf __builtin_mips_recip2_ps (v2sf, v2sf)`
+
+Recíproco de precisión reducida (paso 2 de la secuencia, `recip2.fmt`).
+
+`float __builtin_mips_rsqrt1_s (float)`
+
+`double __builtin_mips_rsqrt1_d (double)`
+
+`v2sf __builtin_mips_rsqrt1_ps (v2sf)`
+
+Recíproco de la raíz cuadrada de precisión reducida (paso 1 de la secuencia, `rsqrt1.fmt`).
+
+`float __builtin_mips_rsqrt2_s (float, float)`
+
+`double __builtin_mips_rsqrt2_d (double, double)`
+
+`v2sf __builtin_mips_rsqrt2_ps (v2sf, v2sf)`
+
+Recíproco de la raíz cuadrada de precisión reducida (paso 2 de la secuencia, `rsqrt2.fmt`).
+
+También están disponibles las siguientes funciones que se expanden a varias instrucciones. En todos los casos, `cond` puede ser cualquiera de las 16 condiciones de coma flotante: `f`, `un`, `eq`, `ueq`, `olt`, `ult`, `ole`, `ule`, `sf`, `ngle`, `seq`, `ngl`, `lt`, `nge`, `le` o `ngt`.
+
+`int __builtin_mips_cabs_cond_s (float a, float b)`
+
+`int __builtin_mips_cabs_cond_d (double a, double b)`
+
+Comparación absoluta de dos valores escalares (`cabs.cond.fmt`, `bc1t`/`bc1f`).
+
+Estas funciones comparan `a` y `b` mediante `cabs.cond.s` o `cabs.cond.d` y devuelven el resultado como valor booleano. Por ejemplo:
+
+```c
+float a, b;
+if (__builtin_mips_cabs_eq_s (a, b))
+  true ();
+else
+  false ();
+```
+
+`int __builtin_mips_upper_cabs_cond_ps (v2sf a, v2sf b)`
+
+`int __builtin_mips_lower_cabs_cond_ps (v2sf a, v2sf b)`
+
+Comparación absoluta de dos pares de precisión simple (`cabs.cond.ps`, `bc1t`/`bc1f`).
+
+Estas funciones comparan `a` y `b` mediante `cabs.cond.ps` y devuelven la mitad superior o la inferior del resultado. Por ejemplo:
+
+```c
+v2sf a, b;
+if (__builtin_mips_upper_cabs_eq_ps (a, b))
+  upper_halves_are_equal ();
+else
+  upper_halves_are_unequal ();
+
+if (__builtin_mips_lower_cabs_eq_ps (a, b))
+  lower_halves_are_equal ();
+else
+  lower_halves_are_unequal ();
+```
+
+`v2sf __builtin_mips_movt_cabs_cond_ps (v2sf a, v2sf b, v2sf c, v2sf d)`
+
+`v2sf __builtin_mips_movf_cabs_cond_ps (v2sf a, v2sf b, v2sf c, v2sf d)`
+
+Movimiento condicional según una comparación absoluta (`cabs.cond.ps`, `movt.ps`/`movf.ps`).
+
+Las funciones `movt` devuelven el valor `x` calculado de esta forma:
+
+```c
+cabs.cond.ps cc,a,b
+mov.ps x,c
+movt.ps x,d,cc
+```
+
+Las funciones `movf` son análogas, pero usan `movf.ps` en lugar de `movt.ps`.
+
+`int __builtin_mips_any_c_cond_ps (v2sf a, v2sf b)`
+
+`int __builtin_mips_all_c_cond_ps (v2sf a, v2sf b)`
+
+`int __builtin_mips_any_cabs_cond_ps (v2sf a, v2sf b)`
+
+`int __builtin_mips_all_cabs_cond_ps (v2sf a, v2sf b)`
+
+Comparación de dos pares de precisión simple (`c.cond.ps`/`cabs.cond.ps`, `bc1any2t`/`bc1any2f`).
+
+Estas funciones comparan `a` y `b` mediante `c.cond.ps` o `cabs.cond.ps`. Las variantes `any` devuelven `true` si al menos uno de los resultados es `true`, y las variantes `all` devuelven `true` si ambos lo son. Por ejemplo:
+
+```c
+v2sf a, b;
+if (__builtin_mips_any_c_eq_ps (a, b))
+  one_is_true ();
+else
+  both_are_false ();
+
+if (__builtin_mips_all_c_eq_ps (a, b))
+  both_are_true ();
+else
+  one_is_false ();
+```
+
+`int __builtin_mips_any_c_cond_4s (v2sf a, v2sf b, v2sf c, v2sf d)`
+
+`int __builtin_mips_all_c_cond_4s (v2sf a, v2sf b, v2sf c, v2sf d)`
+
+`int __builtin_mips_any_cabs_cond_4s (v2sf a, v2sf b, v2sf c, v2sf d)`
+
+`int __builtin_mips_all_cabs_cond_4s (v2sf a, v2sf b, v2sf c, v2sf d)`
+
+Comparación de cuatro pares de precisión simple (`c.cond.ps`/`cabs.cond.ps`, `bc1any4t`/`bc1any4f`).
+
+Estas funciones usan `c.cond.ps` o `cabs.cond.ps` para comparar `a` con `b` y `c` con `d`. Las variantes `any` devuelven `true` si al menos uno de los cuatro resultados es `true`, y las variantes `all` devuelven `true` si los cuatro lo son. Por ejemplo:
+
+```c
+v2sf a, b, c, d;
+if (__builtin_mips_any_c_eq_4s (a, b, c, d))
+  some_are_true ();
+else
+  all_are_false ();
+
+if (__builtin_mips_all_c_eq_4s (a, b, c, d))
+  all_are_true ();
+else
+  some_are_false ();
+```
+
+<!-- @node MIPS SIMD Architecture (MSA) Support -->
+
+<!-- @subsection MIPS SIMD Architecture (MSA) Support -->
+
+### 7.13.18. Compatibilidad con la arquitectura SIMD de MIPS (MSA)
+
+<!--
+@menu
+* MIPS SIMD Architecture Built-in Functions::
+@end menu
+-->
+
+GCC proporciona funciones intrínsecas para acceder a las instrucciones SIMD de la arquitectura MSA de MIPS. La interfaz está disponible al incluir `<msa.h>` y usar `-mmsa -mhard-float -mfp64 -mnan=2008`. Cada `__builtin_msa_*` tiene un nombre abreviado: `__msa_*`.
+
+MSA implementa registros vectoriales de 128 bits que operan sobre elementos enteros de 8, 16, 32 y 64 bits, de punto fijo de 16 y 32 bits, o de coma flotante de 32 y 64 bits. `msa.h` incluye las siguientes definiciones de tipos vectoriales:
+
+- `v16i8`: vector de dieciséis enteros con signo de 8 bits.
+
+- `v16u8`: vector de dieciséis enteros sin signo de 8 bits.
+
+- `v8i16`: vector de ocho enteros con signo de 16 bits.
+
+- `v8u16`: vector de ocho enteros sin signo de 16 bits.
+
+- `v4i32`: vector de cuatro enteros con signo de 32 bits.
+
+- `v4u32`: vector de cuatro enteros sin signo de 32 bits.
+
+- `v2i64`: vector de dos enteros con signo de 64 bits.
+
+- `v2u64`: vector de dos enteros sin signo de 64 bits.
+
+- `v4f32`: vector de cuatro valores de coma flotante de precisión simple (32 bits).
+
+- `v2f64`: vector de dos valores de coma flotante de precisión doble (64 bits).
+
+Las instrucciones y sus funciones integradas pueden imponer restricciones adicionales o modificar valores de entrada o salida:
+
+- `imm0_1`: literal entero de 0 a 1.
+
+- `imm0_3`: literal entero de 0 a 3.
+
+- `imm0_7`: literal entero de 0 a 7.
+
+- `imm0_15`: literal entero de 0 a 15.
+
+- `imm0_31`: literal entero de 0 a 31.
+
+- `imm0_63`: literal entero de 0 a 63.
+
+- `imm0_255`: literal entero de 0 a 255.
+
+- `imm_n16_15`: literal entero de -16 a 15.
+
+- `imm_n512_511`: literal entero de -512 a 511.
+
+- `imm_n1024_1022`: literal entero de -512 a 511, desplazado a la izquierda 1 bit: -1024, -1022, …, 1020, 1022.
+
+- `imm_n2048_2044`: literal entero de -512 a 511, desplazado a la izquierda 2 bits: -2048, -2044, …, 2040, 2044.
+
+- `imm_n4096_4088`: literal entero de -512 a 511, desplazado a la izquierda 3 bits: -4096, -4088, …, 4080, 4088.
+
+- `imm1_4`: literal entero de 1 a 4.
+
+- `i32`, `i64`, `u32`, `u64`, `f32` y `f64`, definidos a continuación:
+
+```c
+{
+typedef int i32;
+#if __LONG_MAX__ == __LONG_LONG_MAX__
+typedef long i64;
+#else
+typedef long long i64;
+#endif
+
+typedef unsigned int u32;
+#if __LONG_MAX__ == __LONG_LONG_MAX__
+typedef unsigned long u64;
+#else
+typedef unsigned long long u64;
+#endif
+
+typedef double f64;
+typedef float f32;
+}
+```
+
+<!-- Bloque 0305, extend.texi 22877–23170 -->
+
+<a id="bloque-0305"></a>
+
+<!-- @node MIPS SIMD Architecture Built-in Functions -->
+
+<!-- @subsubsection MIPS SIMD Architecture Built-in Functions -->
+
+#### Funciones integradas de la arquitectura SIMD de MIPS
+
+A continuación se enumeran las funciones intrínsecas disponibles, cada una con el nombre de la instrucción de máquina correspondiente.
+
+```c
+v16i8 __builtin_msa_add_a_b (v16i8, v16i8);
+v8i16 __builtin_msa_add_a_h (v8i16, v8i16);
+v4i32 __builtin_msa_add_a_w (v4i32, v4i32);
+v2i64 __builtin_msa_add_a_d (v2i64, v2i64);
+
+v16i8 __builtin_msa_adds_a_b (v16i8, v16i8);
+v8i16 __builtin_msa_adds_a_h (v8i16, v8i16);
+v4i32 __builtin_msa_adds_a_w (v4i32, v4i32);
+v2i64 __builtin_msa_adds_a_d (v2i64, v2i64);
+
+v16i8 __builtin_msa_adds_s_b (v16i8, v16i8);
+v8i16 __builtin_msa_adds_s_h (v8i16, v8i16);
+v4i32 __builtin_msa_adds_s_w (v4i32, v4i32);
+v2i64 __builtin_msa_adds_s_d (v2i64, v2i64);
+
+v16u8 __builtin_msa_adds_u_b (v16u8, v16u8);
+v8u16 __builtin_msa_adds_u_h (v8u16, v8u16);
+v4u32 __builtin_msa_adds_u_w (v4u32, v4u32);
+v2u64 __builtin_msa_adds_u_d (v2u64, v2u64);
+
+v16i8 __builtin_msa_addv_b (v16i8, v16i8);
+v8i16 __builtin_msa_addv_h (v8i16, v8i16);
+v4i32 __builtin_msa_addv_w (v4i32, v4i32);
+v2i64 __builtin_msa_addv_d (v2i64, v2i64);
+
+v16i8 __builtin_msa_addvi_b (v16i8, imm0_31);
+v8i16 __builtin_msa_addvi_h (v8i16, imm0_31);
+v4i32 __builtin_msa_addvi_w (v4i32, imm0_31);
+v2i64 __builtin_msa_addvi_d (v2i64, imm0_31);
+
+v16u8 __builtin_msa_and_v (v16u8, v16u8);
+
+v16u8 __builtin_msa_andi_b (v16u8, imm0_255);
+
+v16i8 __builtin_msa_asub_s_b (v16i8, v16i8);
+v8i16 __builtin_msa_asub_s_h (v8i16, v8i16);
+v4i32 __builtin_msa_asub_s_w (v4i32, v4i32);
+v2i64 __builtin_msa_asub_s_d (v2i64, v2i64);
+
+v16u8 __builtin_msa_asub_u_b (v16u8, v16u8);
+v8u16 __builtin_msa_asub_u_h (v8u16, v8u16);
+v4u32 __builtin_msa_asub_u_w (v4u32, v4u32);
+v2u64 __builtin_msa_asub_u_d (v2u64, v2u64);
+
+v16i8 __builtin_msa_ave_s_b (v16i8, v16i8);
+v8i16 __builtin_msa_ave_s_h (v8i16, v8i16);
+v4i32 __builtin_msa_ave_s_w (v4i32, v4i32);
+v2i64 __builtin_msa_ave_s_d (v2i64, v2i64);
+
+v16u8 __builtin_msa_ave_u_b (v16u8, v16u8);
+v8u16 __builtin_msa_ave_u_h (v8u16, v8u16);
+v4u32 __builtin_msa_ave_u_w (v4u32, v4u32);
+v2u64 __builtin_msa_ave_u_d (v2u64, v2u64);
+
+v16i8 __builtin_msa_aver_s_b (v16i8, v16i8);
+v8i16 __builtin_msa_aver_s_h (v8i16, v8i16);
+v4i32 __builtin_msa_aver_s_w (v4i32, v4i32);
+v2i64 __builtin_msa_aver_s_d (v2i64, v2i64);
+
+v16u8 __builtin_msa_aver_u_b (v16u8, v16u8);
+v8u16 __builtin_msa_aver_u_h (v8u16, v8u16);
+v4u32 __builtin_msa_aver_u_w (v4u32, v4u32);
+v2u64 __builtin_msa_aver_u_d (v2u64, v2u64);
+
+v16u8 __builtin_msa_bclr_b (v16u8, v16u8);
+v8u16 __builtin_msa_bclr_h (v8u16, v8u16);
+v4u32 __builtin_msa_bclr_w (v4u32, v4u32);
+v2u64 __builtin_msa_bclr_d (v2u64, v2u64);
+
+v16u8 __builtin_msa_bclri_b (v16u8, imm0_7);
+v8u16 __builtin_msa_bclri_h (v8u16, imm0_15);
+v4u32 __builtin_msa_bclri_w (v4u32, imm0_31);
+v2u64 __builtin_msa_bclri_d (v2u64, imm0_63);
+
+v16u8 __builtin_msa_binsl_b (v16u8, v16u8, v16u8);
+v8u16 __builtin_msa_binsl_h (v8u16, v8u16, v8u16);
+v4u32 __builtin_msa_binsl_w (v4u32, v4u32, v4u32);
+v2u64 __builtin_msa_binsl_d (v2u64, v2u64, v2u64);
+
+v16u8 __builtin_msa_binsli_b (v16u8, v16u8, imm0_7);
+v8u16 __builtin_msa_binsli_h (v8u16, v8u16, imm0_15);
+v4u32 __builtin_msa_binsli_w (v4u32, v4u32, imm0_31);
+v2u64 __builtin_msa_binsli_d (v2u64, v2u64, imm0_63);
+
+v16u8 __builtin_msa_binsr_b (v16u8, v16u8, v16u8);
+v8u16 __builtin_msa_binsr_h (v8u16, v8u16, v8u16);
+v4u32 __builtin_msa_binsr_w (v4u32, v4u32, v4u32);
+v2u64 __builtin_msa_binsr_d (v2u64, v2u64, v2u64);
+
+v16u8 __builtin_msa_binsri_b (v16u8, v16u8, imm0_7);
+v8u16 __builtin_msa_binsri_h (v8u16, v8u16, imm0_15);
+v4u32 __builtin_msa_binsri_w (v4u32, v4u32, imm0_31);
+v2u64 __builtin_msa_binsri_d (v2u64, v2u64, imm0_63);
+
+v16u8 __builtin_msa_bmnz_v (v16u8, v16u8, v16u8);
+
+v16u8 __builtin_msa_bmnzi_b (v16u8, v16u8, imm0_255);
+
+v16u8 __builtin_msa_bmz_v (v16u8, v16u8, v16u8);
+
+v16u8 __builtin_msa_bmzi_b (v16u8, v16u8, imm0_255);
+
+v16u8 __builtin_msa_bneg_b (v16u8, v16u8);
+v8u16 __builtin_msa_bneg_h (v8u16, v8u16);
+v4u32 __builtin_msa_bneg_w (v4u32, v4u32);
+v2u64 __builtin_msa_bneg_d (v2u64, v2u64);
+
+v16u8 __builtin_msa_bnegi_b (v16u8, imm0_7);
+v8u16 __builtin_msa_bnegi_h (v8u16, imm0_15);
+v4u32 __builtin_msa_bnegi_w (v4u32, imm0_31);
+v2u64 __builtin_msa_bnegi_d (v2u64, imm0_63);
+
+i32 __builtin_msa_bnz_b (v16u8);
+i32 __builtin_msa_bnz_h (v8u16);
+i32 __builtin_msa_bnz_w (v4u32);
+i32 __builtin_msa_bnz_d (v2u64);
+
+i32 __builtin_msa_bnz_v (v16u8);
+
+v16u8 __builtin_msa_bsel_v (v16u8, v16u8, v16u8);
+
+v16u8 __builtin_msa_bseli_b (v16u8, v16u8, imm0_255);
+
+v16u8 __builtin_msa_bset_b (v16u8, v16u8);
+v8u16 __builtin_msa_bset_h (v8u16, v8u16);
+v4u32 __builtin_msa_bset_w (v4u32, v4u32);
+v2u64 __builtin_msa_bset_d (v2u64, v2u64);
+
+v16u8 __builtin_msa_bseti_b (v16u8, imm0_7);
+v8u16 __builtin_msa_bseti_h (v8u16, imm0_15);
+v4u32 __builtin_msa_bseti_w (v4u32, imm0_31);
+v2u64 __builtin_msa_bseti_d (v2u64, imm0_63);
+
+i32 __builtin_msa_bz_b (v16u8);
+i32 __builtin_msa_bz_h (v8u16);
+i32 __builtin_msa_bz_w (v4u32);
+i32 __builtin_msa_bz_d (v2u64);
+
+i32 __builtin_msa_bz_v (v16u8);
+
+v16i8 __builtin_msa_ceq_b (v16i8, v16i8);
+v8i16 __builtin_msa_ceq_h (v8i16, v8i16);
+v4i32 __builtin_msa_ceq_w (v4i32, v4i32);
+v2i64 __builtin_msa_ceq_d (v2i64, v2i64);
+
+v16i8 __builtin_msa_ceqi_b (v16i8, imm_n16_15);
+v8i16 __builtin_msa_ceqi_h (v8i16, imm_n16_15);
+v4i32 __builtin_msa_ceqi_w (v4i32, imm_n16_15);
+v2i64 __builtin_msa_ceqi_d (v2i64, imm_n16_15);
+
+i32 __builtin_msa_cfcmsa (imm0_31);
+
+v16i8 __builtin_msa_cle_s_b (v16i8, v16i8);
+v8i16 __builtin_msa_cle_s_h (v8i16, v8i16);
+v4i32 __builtin_msa_cle_s_w (v4i32, v4i32);
+v2i64 __builtin_msa_cle_s_d (v2i64, v2i64);
+
+v16i8 __builtin_msa_cle_u_b (v16u8, v16u8);
+v8i16 __builtin_msa_cle_u_h (v8u16, v8u16);
+v4i32 __builtin_msa_cle_u_w (v4u32, v4u32);
+v2i64 __builtin_msa_cle_u_d (v2u64, v2u64);
+
+v16i8 __builtin_msa_clei_s_b (v16i8, imm_n16_15);
+v8i16 __builtin_msa_clei_s_h (v8i16, imm_n16_15);
+v4i32 __builtin_msa_clei_s_w (v4i32, imm_n16_15);
+v2i64 __builtin_msa_clei_s_d (v2i64, imm_n16_15);
+
+v16i8 __builtin_msa_clei_u_b (v16u8, imm0_31);
+v8i16 __builtin_msa_clei_u_h (v8u16, imm0_31);
+v4i32 __builtin_msa_clei_u_w (v4u32, imm0_31);
+v2i64 __builtin_msa_clei_u_d (v2u64, imm0_31);
+
+v16i8 __builtin_msa_clt_s_b (v16i8, v16i8);
+v8i16 __builtin_msa_clt_s_h (v8i16, v8i16);
+v4i32 __builtin_msa_clt_s_w (v4i32, v4i32);
+v2i64 __builtin_msa_clt_s_d (v2i64, v2i64);
+
+v16i8 __builtin_msa_clt_u_b (v16u8, v16u8);
+v8i16 __builtin_msa_clt_u_h (v8u16, v8u16);
+v4i32 __builtin_msa_clt_u_w (v4u32, v4u32);
+v2i64 __builtin_msa_clt_u_d (v2u64, v2u64);
+
+v16i8 __builtin_msa_clti_s_b (v16i8, imm_n16_15);
+v8i16 __builtin_msa_clti_s_h (v8i16, imm_n16_15);
+v4i32 __builtin_msa_clti_s_w (v4i32, imm_n16_15);
+v2i64 __builtin_msa_clti_s_d (v2i64, imm_n16_15);
+
+v16i8 __builtin_msa_clti_u_b (v16u8, imm0_31);
+v8i16 __builtin_msa_clti_u_h (v8u16, imm0_31);
+v4i32 __builtin_msa_clti_u_w (v4u32, imm0_31);
+v2i64 __builtin_msa_clti_u_d (v2u64, imm0_31);
+
+i32 __builtin_msa_copy_s_b (v16i8, imm0_15);
+i32 __builtin_msa_copy_s_h (v8i16, imm0_7);
+i32 __builtin_msa_copy_s_w (v4i32, imm0_3);
+i64 __builtin_msa_copy_s_d (v2i64, imm0_1);
+
+u32 __builtin_msa_copy_u_b (v16i8, imm0_15);
+u32 __builtin_msa_copy_u_h (v8i16, imm0_7);
+u32 __builtin_msa_copy_u_w (v4i32, imm0_3);
+u64 __builtin_msa_copy_u_d (v2i64, imm0_1);
+
+void __builtin_msa_ctcmsa (imm0_31, i32);
+
+v16i8 __builtin_msa_div_s_b (v16i8, v16i8);
+v8i16 __builtin_msa_div_s_h (v8i16, v8i16);
+v4i32 __builtin_msa_div_s_w (v4i32, v4i32);
+v2i64 __builtin_msa_div_s_d (v2i64, v2i64);
+
+v16u8 __builtin_msa_div_u_b (v16u8, v16u8);
+v8u16 __builtin_msa_div_u_h (v8u16, v8u16);
+v4u32 __builtin_msa_div_u_w (v4u32, v4u32);
+v2u64 __builtin_msa_div_u_d (v2u64, v2u64);
+
+v8i16 __builtin_msa_dotp_s_h (v16i8, v16i8);
+v4i32 __builtin_msa_dotp_s_w (v8i16, v8i16);
+v2i64 __builtin_msa_dotp_s_d (v4i32, v4i32);
+
+v8u16 __builtin_msa_dotp_u_h (v16u8, v16u8);
+v4u32 __builtin_msa_dotp_u_w (v8u16, v8u16);
+v2u64 __builtin_msa_dotp_u_d (v4u32, v4u32);
+
+v8i16 __builtin_msa_dpadd_s_h (v8i16, v16i8, v16i8);
+v4i32 __builtin_msa_dpadd_s_w (v4i32, v8i16, v8i16);
+v2i64 __builtin_msa_dpadd_s_d (v2i64, v4i32, v4i32);
+
+v8u16 __builtin_msa_dpadd_u_h (v8u16, v16u8, v16u8);
+v4u32 __builtin_msa_dpadd_u_w (v4u32, v8u16, v8u16);
+v2u64 __builtin_msa_dpadd_u_d (v2u64, v4u32, v4u32);
+
+v8i16 __builtin_msa_dpsub_s_h (v8i16, v16i8, v16i8);
+v4i32 __builtin_msa_dpsub_s_w (v4i32, v8i16, v8i16);
+v2i64 __builtin_msa_dpsub_s_d (v2i64, v4i32, v4i32);
+
+v8i16 __builtin_msa_dpsub_u_h (v8i16, v16u8, v16u8);
+v4i32 __builtin_msa_dpsub_u_w (v4i32, v8u16, v8u16);
+v2i64 __builtin_msa_dpsub_u_d (v2i64, v4u32, v4u32);
+
+v4f32 __builtin_msa_fadd_w (v4f32, v4f32);
+v2f64 __builtin_msa_fadd_d (v2f64, v2f64);
+
+v4i32 __builtin_msa_fcaf_w (v4f32, v4f32);
+v2i64 __builtin_msa_fcaf_d (v2f64, v2f64);
+
+v4i32 __builtin_msa_fceq_w (v4f32, v4f32);
+v2i64 __builtin_msa_fceq_d (v2f64, v2f64);
+
+v4i32 __builtin_msa_fclass_w (v4f32);
+v2i64 __builtin_msa_fclass_d (v2f64);
+
+v4i32 __builtin_msa_fcle_w (v4f32, v4f32);
+v2i64 __builtin_msa_fcle_d (v2f64, v2f64);
+
+v4i32 __builtin_msa_fclt_w (v4f32, v4f32);
+v2i64 __builtin_msa_fclt_d (v2f64, v2f64);
+
+v4i32 __builtin_msa_fcne_w (v4f32, v4f32);
+v2i64 __builtin_msa_fcne_d (v2f64, v2f64);
+
+v4i32 __builtin_msa_fcor_w (v4f32, v4f32);
+v2i64 __builtin_msa_fcor_d (v2f64, v2f64);
+
+v4i32 __builtin_msa_fcueq_w (v4f32, v4f32);
+v2i64 __builtin_msa_fcueq_d (v2f64, v2f64);
+
+v4i32 __builtin_msa_fcule_w (v4f32, v4f32);
+v2i64 __builtin_msa_fcule_d (v2f64, v2f64);
+
+v4i32 __builtin_msa_fcult_w (v4f32, v4f32);
+v2i64 __builtin_msa_fcult_d (v2f64, v2f64);
+
+v4i32 __builtin_msa_fcun_w (v4f32, v4f32);
+v2i64 __builtin_msa_fcun_d (v2f64, v2f64);
+
+v4i32 __builtin_msa_fcune_w (v4f32, v4f32);
+v2i64 __builtin_msa_fcune_d (v2f64, v2f64);
+
+v4f32 __builtin_msa_fdiv_w (v4f32, v4f32);
+v2f64 __builtin_msa_fdiv_d (v2f64, v2f64);
+
+v8i16 __builtin_msa_fexdo_h (v4f32, v4f32);
+v4f32 __builtin_msa_fexdo_w (v2f64, v2f64);
+
+v4f32 __builtin_msa_fexp2_w (v4f32, v4i32);
+v2f64 __builtin_msa_fexp2_d (v2f64, v2i64);
+
+v4f32 __builtin_msa_fexupl_w (v8i16);
+```
+
+<!-- Bloque 0306, extend.texi 23171–23477 -->
+
+<a id="bloque-0306"></a>
+
+```c
+v2f64 __builtin_msa_fexupl_d (v4f32);
+
+v4f32 __builtin_msa_fexupr_w (v8i16);
+v2f64 __builtin_msa_fexupr_d (v4f32);
+
+v4f32 __builtin_msa_ffint_s_w (v4i32);
+v2f64 __builtin_msa_ffint_s_d (v2i64);
+
+v4f32 __builtin_msa_ffint_u_w (v4u32);
+v2f64 __builtin_msa_ffint_u_d (v2u64);
+
+v4f32 __builtin_msa_ffql_w (v8i16);
+v2f64 __builtin_msa_ffql_d (v4i32);
+
+v4f32 __builtin_msa_ffqr_w (v8i16);
+v2f64 __builtin_msa_ffqr_d (v4i32);
+
+v16i8 __builtin_msa_fill_b (i32);
+v8i16 __builtin_msa_fill_h (i32);
+v4i32 __builtin_msa_fill_w (i32);
+v2i64 __builtin_msa_fill_d (i64);
+
+v4f32 __builtin_msa_flog2_w (v4f32);
+v2f64 __builtin_msa_flog2_d (v2f64);
+
+v4f32 __builtin_msa_fmadd_w (v4f32, v4f32, v4f32);
+v2f64 __builtin_msa_fmadd_d (v2f64, v2f64, v2f64);
+
+v4f32 __builtin_msa_fmax_w (v4f32, v4f32);
+v2f64 __builtin_msa_fmax_d (v2f64, v2f64);
+
+v4f32 __builtin_msa_fmax_a_w (v4f32, v4f32);
+v2f64 __builtin_msa_fmax_a_d (v2f64, v2f64);
+
+v4f32 __builtin_msa_fmin_w (v4f32, v4f32);
+v2f64 __builtin_msa_fmin_d (v2f64, v2f64);
+
+v4f32 __builtin_msa_fmin_a_w (v4f32, v4f32);
+v2f64 __builtin_msa_fmin_a_d (v2f64, v2f64);
+
+v4f32 __builtin_msa_fmsub_w (v4f32, v4f32, v4f32);
+v2f64 __builtin_msa_fmsub_d (v2f64, v2f64, v2f64);
+
+v4f32 __builtin_msa_fmul_w (v4f32, v4f32);
+v2f64 __builtin_msa_fmul_d (v2f64, v2f64);
+
+v4f32 __builtin_msa_frint_w (v4f32);
+v2f64 __builtin_msa_frint_d (v2f64);
+
+v4f32 __builtin_msa_frcp_w (v4f32);
+v2f64 __builtin_msa_frcp_d (v2f64);
+
+v4f32 __builtin_msa_frsqrt_w (v4f32);
+v2f64 __builtin_msa_frsqrt_d (v2f64);
+
+v4i32 __builtin_msa_fsaf_w (v4f32, v4f32);
+v2i64 __builtin_msa_fsaf_d (v2f64, v2f64);
+
+v4i32 __builtin_msa_fseq_w (v4f32, v4f32);
+v2i64 __builtin_msa_fseq_d (v2f64, v2f64);
+
+v4i32 __builtin_msa_fsle_w (v4f32, v4f32);
+v2i64 __builtin_msa_fsle_d (v2f64, v2f64);
+
+v4i32 __builtin_msa_fslt_w (v4f32, v4f32);
+v2i64 __builtin_msa_fslt_d (v2f64, v2f64);
+
+v4i32 __builtin_msa_fsne_w (v4f32, v4f32);
+v2i64 __builtin_msa_fsne_d (v2f64, v2f64);
+
+v4i32 __builtin_msa_fsor_w (v4f32, v4f32);
+v2i64 __builtin_msa_fsor_d (v2f64, v2f64);
+
+v4f32 __builtin_msa_fsqrt_w (v4f32);
+v2f64 __builtin_msa_fsqrt_d (v2f64);
+
+v4f32 __builtin_msa_fsub_w (v4f32, v4f32);
+v2f64 __builtin_msa_fsub_d (v2f64, v2f64);
+
+v4i32 __builtin_msa_fsueq_w (v4f32, v4f32);
+v2i64 __builtin_msa_fsueq_d (v2f64, v2f64);
+
+v4i32 __builtin_msa_fsule_w (v4f32, v4f32);
+v2i64 __builtin_msa_fsule_d (v2f64, v2f64);
+
+v4i32 __builtin_msa_fsult_w (v4f32, v4f32);
+v2i64 __builtin_msa_fsult_d (v2f64, v2f64);
+
+v4i32 __builtin_msa_fsun_w (v4f32, v4f32);
+v2i64 __builtin_msa_fsun_d (v2f64, v2f64);
+
+v4i32 __builtin_msa_fsune_w (v4f32, v4f32);
+v2i64 __builtin_msa_fsune_d (v2f64, v2f64);
+
+v4i32 __builtin_msa_ftint_s_w (v4f32);
+v2i64 __builtin_msa_ftint_s_d (v2f64);
+
+v4u32 __builtin_msa_ftint_u_w (v4f32);
+v2u64 __builtin_msa_ftint_u_d (v2f64);
+
+v8i16 __builtin_msa_ftq_h (v4f32, v4f32);
+v4i32 __builtin_msa_ftq_w (v2f64, v2f64);
+
+v4i32 __builtin_msa_ftrunc_s_w (v4f32);
+v2i64 __builtin_msa_ftrunc_s_d (v2f64);
+
+v4u32 __builtin_msa_ftrunc_u_w (v4f32);
+v2u64 __builtin_msa_ftrunc_u_d (v2f64);
+
+v8i16 __builtin_msa_hadd_s_h (v16i8, v16i8);
+v4i32 __builtin_msa_hadd_s_w (v8i16, v8i16);
+v2i64 __builtin_msa_hadd_s_d (v4i32, v4i32);
+
+v8u16 __builtin_msa_hadd_u_h (v16u8, v16u8);
+v4u32 __builtin_msa_hadd_u_w (v8u16, v8u16);
+v2u64 __builtin_msa_hadd_u_d (v4u32, v4u32);
+
+v8i16 __builtin_msa_hsub_s_h (v16i8, v16i8);
+v4i32 __builtin_msa_hsub_s_w (v8i16, v8i16);
+v2i64 __builtin_msa_hsub_s_d (v4i32, v4i32);
+
+v8i16 __builtin_msa_hsub_u_h (v16u8, v16u8);
+v4i32 __builtin_msa_hsub_u_w (v8u16, v8u16);
+v2i64 __builtin_msa_hsub_u_d (v4u32, v4u32);
+
+v16i8 __builtin_msa_ilvev_b (v16i8, v16i8);
+v8i16 __builtin_msa_ilvev_h (v8i16, v8i16);
+v4i32 __builtin_msa_ilvev_w (v4i32, v4i32);
+v2i64 __builtin_msa_ilvev_d (v2i64, v2i64);
+
+v16i8 __builtin_msa_ilvl_b (v16i8, v16i8);
+v8i16 __builtin_msa_ilvl_h (v8i16, v8i16);
+v4i32 __builtin_msa_ilvl_w (v4i32, v4i32);
+v2i64 __builtin_msa_ilvl_d (v2i64, v2i64);
+
+v16i8 __builtin_msa_ilvod_b (v16i8, v16i8);
+v8i16 __builtin_msa_ilvod_h (v8i16, v8i16);
+v4i32 __builtin_msa_ilvod_w (v4i32, v4i32);
+v2i64 __builtin_msa_ilvod_d (v2i64, v2i64);
+
+v16i8 __builtin_msa_ilvr_b (v16i8, v16i8);
+v8i16 __builtin_msa_ilvr_h (v8i16, v8i16);
+v4i32 __builtin_msa_ilvr_w (v4i32, v4i32);
+v2i64 __builtin_msa_ilvr_d (v2i64, v2i64);
+
+v16i8 __builtin_msa_insert_b (v16i8, imm0_15, i32);
+v8i16 __builtin_msa_insert_h (v8i16, imm0_7, i32);
+v4i32 __builtin_msa_insert_w (v4i32, imm0_3, i32);
+v2i64 __builtin_msa_insert_d (v2i64, imm0_1, i64);
+
+v16i8 __builtin_msa_insve_b (v16i8, imm0_15, v16i8);
+v8i16 __builtin_msa_insve_h (v8i16, imm0_7, v8i16);
+v4i32 __builtin_msa_insve_w (v4i32, imm0_3, v4i32);
+v2i64 __builtin_msa_insve_d (v2i64, imm0_1, v2i64);
+
+v16i8 __builtin_msa_ld_b (const void *, imm_n512_511);
+v8i16 __builtin_msa_ld_h (const void *, imm_n1024_1022);
+v4i32 __builtin_msa_ld_w (const void *, imm_n2048_2044);
+v2i64 __builtin_msa_ld_d (const void *, imm_n4096_4088);
+
+v16i8 __builtin_msa_ldi_b (imm_n512_511);
+v8i16 __builtin_msa_ldi_h (imm_n512_511);
+v4i32 __builtin_msa_ldi_w (imm_n512_511);
+v2i64 __builtin_msa_ldi_d (imm_n512_511);
+
+v8i16 __builtin_msa_madd_q_h (v8i16, v8i16, v8i16);
+v4i32 __builtin_msa_madd_q_w (v4i32, v4i32, v4i32);
+
+v8i16 __builtin_msa_maddr_q_h (v8i16, v8i16, v8i16);
+v4i32 __builtin_msa_maddr_q_w (v4i32, v4i32, v4i32);
+
+v16i8 __builtin_msa_maddv_b (v16i8, v16i8, v16i8);
+v8i16 __builtin_msa_maddv_h (v8i16, v8i16, v8i16);
+v4i32 __builtin_msa_maddv_w (v4i32, v4i32, v4i32);
+v2i64 __builtin_msa_maddv_d (v2i64, v2i64, v2i64);
+
+v16i8 __builtin_msa_max_a_b (v16i8, v16i8);
+v8i16 __builtin_msa_max_a_h (v8i16, v8i16);
+v4i32 __builtin_msa_max_a_w (v4i32, v4i32);
+v2i64 __builtin_msa_max_a_d (v2i64, v2i64);
+
+v16i8 __builtin_msa_max_s_b (v16i8, v16i8);
+v8i16 __builtin_msa_max_s_h (v8i16, v8i16);
+v4i32 __builtin_msa_max_s_w (v4i32, v4i32);
+v2i64 __builtin_msa_max_s_d (v2i64, v2i64);
+
+v16u8 __builtin_msa_max_u_b (v16u8, v16u8);
+v8u16 __builtin_msa_max_u_h (v8u16, v8u16);
+v4u32 __builtin_msa_max_u_w (v4u32, v4u32);
+v2u64 __builtin_msa_max_u_d (v2u64, v2u64);
+
+v16i8 __builtin_msa_maxi_s_b (v16i8, imm_n16_15);
+v8i16 __builtin_msa_maxi_s_h (v8i16, imm_n16_15);
+v4i32 __builtin_msa_maxi_s_w (v4i32, imm_n16_15);
+v2i64 __builtin_msa_maxi_s_d (v2i64, imm_n16_15);
+
+v16u8 __builtin_msa_maxi_u_b (v16u8, imm0_31);
+v8u16 __builtin_msa_maxi_u_h (v8u16, imm0_31);
+v4u32 __builtin_msa_maxi_u_w (v4u32, imm0_31);
+v2u64 __builtin_msa_maxi_u_d (v2u64, imm0_31);
+
+v16i8 __builtin_msa_min_a_b (v16i8, v16i8);
+v8i16 __builtin_msa_min_a_h (v8i16, v8i16);
+v4i32 __builtin_msa_min_a_w (v4i32, v4i32);
+v2i64 __builtin_msa_min_a_d (v2i64, v2i64);
+
+v16i8 __builtin_msa_min_s_b (v16i8, v16i8);
+v8i16 __builtin_msa_min_s_h (v8i16, v8i16);
+v4i32 __builtin_msa_min_s_w (v4i32, v4i32);
+v2i64 __builtin_msa_min_s_d (v2i64, v2i64);
+
+v16u8 __builtin_msa_min_u_b (v16u8, v16u8);
+v8u16 __builtin_msa_min_u_h (v8u16, v8u16);
+v4u32 __builtin_msa_min_u_w (v4u32, v4u32);
+v2u64 __builtin_msa_min_u_d (v2u64, v2u64);
+
+v16i8 __builtin_msa_mini_s_b (v16i8, imm_n16_15);
+v8i16 __builtin_msa_mini_s_h (v8i16, imm_n16_15);
+v4i32 __builtin_msa_mini_s_w (v4i32, imm_n16_15);
+v2i64 __builtin_msa_mini_s_d (v2i64, imm_n16_15);
+
+v16u8 __builtin_msa_mini_u_b (v16u8, imm0_31);
+v8u16 __builtin_msa_mini_u_h (v8u16, imm0_31);
+v4u32 __builtin_msa_mini_u_w (v4u32, imm0_31);
+v2u64 __builtin_msa_mini_u_d (v2u64, imm0_31);
+
+v16i8 __builtin_msa_mod_s_b (v16i8, v16i8);
+v8i16 __builtin_msa_mod_s_h (v8i16, v8i16);
+v4i32 __builtin_msa_mod_s_w (v4i32, v4i32);
+v2i64 __builtin_msa_mod_s_d (v2i64, v2i64);
+
+v16u8 __builtin_msa_mod_u_b (v16u8, v16u8);
+v8u16 __builtin_msa_mod_u_h (v8u16, v8u16);
+v4u32 __builtin_msa_mod_u_w (v4u32, v4u32);
+v2u64 __builtin_msa_mod_u_d (v2u64, v2u64);
+
+v16i8 __builtin_msa_move_v (v16i8);
+
+v8i16 __builtin_msa_msub_q_h (v8i16, v8i16, v8i16);
+v4i32 __builtin_msa_msub_q_w (v4i32, v4i32, v4i32);
+
+v8i16 __builtin_msa_msubr_q_h (v8i16, v8i16, v8i16);
+v4i32 __builtin_msa_msubr_q_w (v4i32, v4i32, v4i32);
+
+v16i8 __builtin_msa_msubv_b (v16i8, v16i8, v16i8);
+v8i16 __builtin_msa_msubv_h (v8i16, v8i16, v8i16);
+v4i32 __builtin_msa_msubv_w (v4i32, v4i32, v4i32);
+v2i64 __builtin_msa_msubv_d (v2i64, v2i64, v2i64);
+
+v8i16 __builtin_msa_mul_q_h (v8i16, v8i16);
+v4i32 __builtin_msa_mul_q_w (v4i32, v4i32);
+
+v8i16 __builtin_msa_mulr_q_h (v8i16, v8i16);
+v4i32 __builtin_msa_mulr_q_w (v4i32, v4i32);
+
+v16i8 __builtin_msa_mulv_b (v16i8, v16i8);
+v8i16 __builtin_msa_mulv_h (v8i16, v8i16);
+v4i32 __builtin_msa_mulv_w (v4i32, v4i32);
+v2i64 __builtin_msa_mulv_d (v2i64, v2i64);
+
+v16i8 __builtin_msa_nloc_b (v16i8);
+v8i16 __builtin_msa_nloc_h (v8i16);
+v4i32 __builtin_msa_nloc_w (v4i32);
+v2i64 __builtin_msa_nloc_d (v2i64);
+
+v16i8 __builtin_msa_nlzc_b (v16i8);
+v8i16 __builtin_msa_nlzc_h (v8i16);
+v4i32 __builtin_msa_nlzc_w (v4i32);
+v2i64 __builtin_msa_nlzc_d (v2i64);
+
+v16u8 __builtin_msa_nor_v (v16u8, v16u8);
+
+v16u8 __builtin_msa_nori_b (v16u8, imm0_255);
+
+v16u8 __builtin_msa_or_v (v16u8, v16u8);
+
+v16u8 __builtin_msa_ori_b (v16u8, imm0_255);
+
+v16i8 __builtin_msa_pckev_b (v16i8, v16i8);
+v8i16 __builtin_msa_pckev_h (v8i16, v8i16);
+v4i32 __builtin_msa_pckev_w (v4i32, v4i32);
+v2i64 __builtin_msa_pckev_d (v2i64, v2i64);
+
+v16i8 __builtin_msa_pckod_b (v16i8, v16i8);
+v8i16 __builtin_msa_pckod_h (v8i16, v8i16);
+v4i32 __builtin_msa_pckod_w (v4i32, v4i32);
+v2i64 __builtin_msa_pckod_d (v2i64, v2i64);
+
+v16i8 __builtin_msa_pcnt_b (v16i8);
+v8i16 __builtin_msa_pcnt_h (v8i16);
+v4i32 __builtin_msa_pcnt_w (v4i32);
+v2i64 __builtin_msa_pcnt_d (v2i64);
+
+v16i8 __builtin_msa_sat_s_b (v16i8, imm0_7);
+v8i16 __builtin_msa_sat_s_h (v8i16, imm0_15);
+v4i32 __builtin_msa_sat_s_w (v4i32, imm0_31);
+v2i64 __builtin_msa_sat_s_d (v2i64, imm0_63);
+
+v16u8 __builtin_msa_sat_u_b (v16u8, imm0_7);
+v8u16 __builtin_msa_sat_u_h (v8u16, imm0_15);
+v4u32 __builtin_msa_sat_u_w (v4u32, imm0_31);
+v2u64 __builtin_msa_sat_u_d (v2u64, imm0_63);
+
+v16i8 __builtin_msa_shf_b (v16i8, imm0_255);
+v8i16 __builtin_msa_shf_h (v8i16, imm0_255);
+v4i32 __builtin_msa_shf_w (v4i32, imm0_255);
+
+```
+
+<!-- Bloque 0307, extend.texi 23478–23752 -->
+
+<a id="bloque-0307"></a>
+
+```c
+v16i8 __builtin_msa_sld_b (v16i8, v16i8, i32);
+v8i16 __builtin_msa_sld_h (v8i16, v8i16, i32);
+v4i32 __builtin_msa_sld_w (v4i32, v4i32, i32);
+v2i64 __builtin_msa_sld_d (v2i64, v2i64, i32);
+
+v16i8 __builtin_msa_sldi_b (v16i8, v16i8, imm0_15);
+v8i16 __builtin_msa_sldi_h (v8i16, v8i16, imm0_7);
+v4i32 __builtin_msa_sldi_w (v4i32, v4i32, imm0_3);
+v2i64 __builtin_msa_sldi_d (v2i64, v2i64, imm0_1);
+
+v16i8 __builtin_msa_sll_b (v16i8, v16i8);
+v8i16 __builtin_msa_sll_h (v8i16, v8i16);
+v4i32 __builtin_msa_sll_w (v4i32, v4i32);
+v2i64 __builtin_msa_sll_d (v2i64, v2i64);
+
+v16i8 __builtin_msa_slli_b (v16i8, imm0_7);
+v8i16 __builtin_msa_slli_h (v8i16, imm0_15);
+v4i32 __builtin_msa_slli_w (v4i32, imm0_31);
+v2i64 __builtin_msa_slli_d (v2i64, imm0_63);
+
+v16i8 __builtin_msa_splat_b (v16i8, i32);
+v8i16 __builtin_msa_splat_h (v8i16, i32);
+v4i32 __builtin_msa_splat_w (v4i32, i32);
+v2i64 __builtin_msa_splat_d (v2i64, i32);
+
+v16i8 __builtin_msa_splati_b (v16i8, imm0_15);
+v8i16 __builtin_msa_splati_h (v8i16, imm0_7);
+v4i32 __builtin_msa_splati_w (v4i32, imm0_3);
+v2i64 __builtin_msa_splati_d (v2i64, imm0_1);
+
+v16i8 __builtin_msa_sra_b (v16i8, v16i8);
+v8i16 __builtin_msa_sra_h (v8i16, v8i16);
+v4i32 __builtin_msa_sra_w (v4i32, v4i32);
+v2i64 __builtin_msa_sra_d (v2i64, v2i64);
+
+v16i8 __builtin_msa_srai_b (v16i8, imm0_7);
+v8i16 __builtin_msa_srai_h (v8i16, imm0_15);
+v4i32 __builtin_msa_srai_w (v4i32, imm0_31);
+v2i64 __builtin_msa_srai_d (v2i64, imm0_63);
+
+v16i8 __builtin_msa_srar_b (v16i8, v16i8);
+v8i16 __builtin_msa_srar_h (v8i16, v8i16);
+v4i32 __builtin_msa_srar_w (v4i32, v4i32);
+v2i64 __builtin_msa_srar_d (v2i64, v2i64);
+
+v16i8 __builtin_msa_srari_b (v16i8, imm0_7);
+v8i16 __builtin_msa_srari_h (v8i16, imm0_15);
+v4i32 __builtin_msa_srari_w (v4i32, imm0_31);
+v2i64 __builtin_msa_srari_d (v2i64, imm0_63);
+
+v16i8 __builtin_msa_srl_b (v16i8, v16i8);
+v8i16 __builtin_msa_srl_h (v8i16, v8i16);
+v4i32 __builtin_msa_srl_w (v4i32, v4i32);
+v2i64 __builtin_msa_srl_d (v2i64, v2i64);
+
+v16i8 __builtin_msa_srli_b (v16i8, imm0_7);
+v8i16 __builtin_msa_srli_h (v8i16, imm0_15);
+v4i32 __builtin_msa_srli_w (v4i32, imm0_31);
+v2i64 __builtin_msa_srli_d (v2i64, imm0_63);
+
+v16i8 __builtin_msa_srlr_b (v16i8, v16i8);
+v8i16 __builtin_msa_srlr_h (v8i16, v8i16);
+v4i32 __builtin_msa_srlr_w (v4i32, v4i32);
+v2i64 __builtin_msa_srlr_d (v2i64, v2i64);
+
+v16i8 __builtin_msa_srlri_b (v16i8, imm0_7);
+v8i16 __builtin_msa_srlri_h (v8i16, imm0_15);
+v4i32 __builtin_msa_srlri_w (v4i32, imm0_31);
+v2i64 __builtin_msa_srlri_d (v2i64, imm0_63);
+
+void __builtin_msa_st_b (v16i8, void *, imm_n512_511);
+void __builtin_msa_st_h (v8i16, void *, imm_n1024_1022);
+void __builtin_msa_st_w (v4i32, void *, imm_n2048_2044);
+void __builtin_msa_st_d (v2i64, void *, imm_n4096_4088);
+
+v16i8 __builtin_msa_subs_s_b (v16i8, v16i8);
+v8i16 __builtin_msa_subs_s_h (v8i16, v8i16);
+v4i32 __builtin_msa_subs_s_w (v4i32, v4i32);
+v2i64 __builtin_msa_subs_s_d (v2i64, v2i64);
+
+v16u8 __builtin_msa_subs_u_b (v16u8, v16u8);
+v8u16 __builtin_msa_subs_u_h (v8u16, v8u16);
+v4u32 __builtin_msa_subs_u_w (v4u32, v4u32);
+v2u64 __builtin_msa_subs_u_d (v2u64, v2u64);
+
+v16u8 __builtin_msa_subsus_u_b (v16u8, v16i8);
+v8u16 __builtin_msa_subsus_u_h (v8u16, v8i16);
+v4u32 __builtin_msa_subsus_u_w (v4u32, v4i32);
+v2u64 __builtin_msa_subsus_u_d (v2u64, v2i64);
+
+v16i8 __builtin_msa_subsuu_s_b (v16u8, v16u8);
+v8i16 __builtin_msa_subsuu_s_h (v8u16, v8u16);
+v4i32 __builtin_msa_subsuu_s_w (v4u32, v4u32);
+v2i64 __builtin_msa_subsuu_s_d (v2u64, v2u64);
+
+v16i8 __builtin_msa_subv_b (v16i8, v16i8);
+v8i16 __builtin_msa_subv_h (v8i16, v8i16);
+v4i32 __builtin_msa_subv_w (v4i32, v4i32);
+v2i64 __builtin_msa_subv_d (v2i64, v2i64);
+
+v16i8 __builtin_msa_subvi_b (v16i8, imm0_31);
+v8i16 __builtin_msa_subvi_h (v8i16, imm0_31);
+v4i32 __builtin_msa_subvi_w (v4i32, imm0_31);
+v2i64 __builtin_msa_subvi_d (v2i64, imm0_31);
+
+v16i8 __builtin_msa_vshf_b (v16i8, v16i8, v16i8);
+v8i16 __builtin_msa_vshf_h (v8i16, v8i16, v8i16);
+v4i32 __builtin_msa_vshf_w (v4i32, v4i32, v4i32);
+v2i64 __builtin_msa_vshf_d (v2i64, v2i64, v2i64);
+
+v16u8 __builtin_msa_xor_v (v16u8, v16u8);
+
+v16u8 __builtin_msa_xori_b (v16u8, imm0_255);
+```
+
+<!-- @node Other MIPS Built-in Functions -->
+
+<!-- @subsection Other MIPS Built-in Functions -->
+
+### 7.13.19. Otras funciones integradas de MIPS
+
+GCC proporciona otras funciones integradas específicas de MIPS:
+
+`void __builtin_mips_cache (int op, const volatile void *addr)`
+
+Inserta una instrucción `cache` con los operandos `op` y `addr`. GCC define la macro del preprocesador `___GCC_HAVE_BUILTIN_MIPS_CACHE` cuando la función está disponible.
+
+`unsigned int __builtin_mips_get_fcsr (void)`
+
+`void __builtin_mips_set_fcsr (unsigned int value)`
+
+Obtienen y establecen el contenido del registro de control y estado de coma flotante (registro de control 31 de la FPU). Solo están disponibles en código que usa coma flotante por hardware, pero se pueden llamar tanto desde contextos MIPS16 como desde otros contextos MIPS.
+
+`__builtin_mips_set_fcsr` permite cambiar cualquier bit del registro salvo los códigos de condición, que GCC supone que se conservan.
+
+<!-- @node MSP430 Built-in Functions -->
+
+<!-- @subsection MSP430 Built-in Functions -->
+
+### 7.13.20. Funciones integradas de MSP430
+
+GCC facilita funciones integradas especiales para escribir manejadores de interrupción en C.
+
+`__bic_SR_register_on_exit (int mask)`
+
+Pone a cero los bits indicados en la copia del registro de estado guardada en la pila. Solo funciona dentro de un manejador de interrupción y los cambios en el registro surten efecto cuando este retorna.
+
+`__bis_SR_register_on_exit (int mask)`
+
+Pone a uno los bits indicados en la copia del registro de estado guardada en la pila. Solo funciona dentro de un manejador de interrupción y los cambios en el registro surten efecto cuando este retorna.
+
+`__delay_cycles (long long cycles)`
+
+Inserta una secuencia de instrucciones que tarda exactamente `cycles` ciclos en completarse (entre 0 y unos 17 000 millones). La secuencia puede emplear saltos, bucles o instrucciones sin efecto y no interfiere con ninguna otra instrucción. `cycles` debe ser una constante entera en tiempo de compilación: se debe pasar un número, no una variable que más adelante pueda optimizarse hasta quedar como constante. El retardo en ciclos es exacto.
+
+<!-- @node NDS32 Built-in Functions -->
+
+<!-- @subsection NDS32 Built-in Functions -->
+
+### 7.13.21. Funciones integradas de NDS32
+
+Las siguientes funciones integradas están disponibles para el objetivo NDS32:
+
+`void __builtin_nds32_isync (int *addr)`
+
+Inserta una instrucción ISYNC en el flujo de instrucciones, donde `addr` es una dirección de instrucción para la serialización.
+
+`void __builtin_nds32_isb (void)`
+
+Inserta una instrucción ISB en el flujo de instrucciones.
+
+`int __builtin_nds32_mfsr (int sr)`
+
+Devuelve el contenido del registro del sistema identificado por `sr`.
+
+`int __builtin_nds32_mfusr (int usr)`
+
+Devuelve el contenido del registro de espacio de usuario identificado por `usr`.
+
+`void __builtin_nds32_mtsr (int value, int sr)`
+
+Transfiere `value` al registro del sistema identificado por `sr`.
+
+`void __builtin_nds32_mtusr (int value, int usr)`
+
+Transfiere `value` al registro de espacio de usuario identificado por `usr`.
+
+`void __builtin_nds32_setgie_en (void)`
+
+Habilita las interrupciones globalmente.
+
+`void __builtin_nds32_setgie_dis (void)`
+
+Deshabilita las interrupciones globalmente.
+
+<!-- @node Nvidia PTX Built-in Functions -->
+
+<!-- @subsection Nvidia PTX Built-in Functions -->
+
+### 7.13.22. Funciones integradas de Nvidia PTX
+
+Las siguientes funciones integradas están disponibles para el objetivo Nvidia PTX:
+
+`unsigned int __builtin_nvptx_brev (unsigned int x)`
+
+Invierte el orden de los bits de un entero de 32 bits sin signo.
+
+`unsigned long long __builtin_nvptx_brevll (unsigned long long x)`
+
+Invierte el orden de los bits de un entero de 64 bits sin signo.
+
+<!-- @node Basic PowerPC Built-in Functions -->
+
+<!-- @subsection Basic PowerPC Built-in Functions -->
+
+### 7.13.23. Funciones integradas básicas de PowerPC
+
+<!--
+@menu
+* Basic PowerPC Built-in Functions Available on all Configurations::
+* Basic PowerPC Built-in Functions Available on ISA 2.05::
+* Basic PowerPC Built-in Functions Available on ISA 2.06::
+* Basic PowerPC Built-in Functions Available on ISA 2.07::
+* Basic PowerPC Built-in Functions Available on ISA 3.0::
+* Basic PowerPC Built-in Functions Available on ISA 3.1::
+@end menu
+-->
+
+Este apartado describe las funciones integradas de PowerPC que no necesitan cabeceras especiales para declarar prototipos o definir macros. En los apartados siguientes se describen funciones integradas adicionales de PowerPC.
+
+<!-- @node Basic PowerPC Built-in Functions Available on all Configurations -->
+
+<!-- @subsubsection Basic PowerPC Built-in Functions Available on all Configurations -->
+
+#### Funciones integradas básicas de PowerPC disponibles en todas las configuraciones
+
+`void __builtin_cpu_init (void)`
+
+Esta función no realiza ninguna operación (`nop`) en PowerPC. Solo se incluye para mantener la compatibilidad de la API con las funciones integradas de x86.
+
+`int __builtin_cpu_is (const char *cpuname)`
+
+Devuelve `1` si la CPU en ejecución es del tipo `cpuname` y `0` en caso contrario.
+
+`__builtin_cpu_is` requiere GLIBC 2.23 o posterior, que exporta los bits de capacidades del hardware. GCC define la macro `__BUILTIN_CPU_SUPPORTS__` si admite plenamente la función integrada `__builtin_cpu_supports`.
+
+Si GCC se configuró para usar una GLIBC anterior a 2.23, `__builtin_cpu_is` devuelve siempre `0` y el compilador emite una advertencia.
+
+Se pueden detectar los siguientes nombres de CPU:
+
+- `power10`: CPU de servidor IBM POWER10.
+
+- `power9`: CPU de servidor IBM POWER9.
+
+- `power8`: CPU de servidor IBM POWER8.
+
+- `power7`: CPU de servidor IBM POWER7.
+
+- `power6x`: CPU de servidor IBM POWER6 (modo RAW).
+
+- `power6`: CPU de servidor IBM POWER6 (modo conforme a la arquitectura).
+
+- `power5+`: CPU de servidor IBM POWER5+.
+
+- `power5`: CPU de servidor IBM POWER5.
+
+- `ppc970`: CPU de servidor IBM 970 (es decir, Apple G5).
+
+<!-- Bloque 0308, extend.texi 23753–23951 -->
+
+<a id="bloque-0308"></a>
+
+- `power4`: CPU de servidor IBM POWER4.
+
+- `ppca2`: CPU integrada IBM A2 de 64 bits.
+
+- `ppc476`: CPU integrada IBM PowerPC 476FP de 32 bits.
+
+- `ppc464`: CPU integrada IBM PowerPC 464 de 32 bits.
+
+- `ppc440`: CPU integrada PowerPC 440 de 32 bits.
+
+- `ppc405`: CPU integrada PowerPC 405 de 32 bits.
+
+- `ppc-cell-be`: CPU IBM PowerPC de arquitectura Cell Broadband Engine.
+
+Por ejemplo:
+
+```c
+#ifdef __BUILTIN_CPU_SUPPORTS__
+  if (__builtin_cpu_is ("power8"))
+    {
+       do_power8 (); // POWER8 specific implementation.
+    }
+  else
+#endif
+    {
+       do_generic (); // Generic implementation.
+    }
+```
+
+`int __builtin_cpu_supports (const char *feature)`
+
+Devuelve `1` si la CPU en ejecución admite la capacidad HWCAP `feature` y `0` en caso contrario.
+
+`__builtin_cpu_supports` requiere GLIBC 2.23 o posterior, que exporta los bits de capacidades del hardware. GCC define la macro `__BUILTIN_CPU_SUPPORTS__` si admite plenamente esta función integrada.
+
+Si GCC se configuró para usar una GLIBC anterior a 2.23, `__builtin_cpu_supports` devuelve siempre `0` y el compilador emite una advertencia.
+
+Se pueden detectar las siguientes capacidades:
+
+- `4xxmac`: La CPU 4xx dispone de un acumulador de multiplicación.
+
+- `altivec`: La CPU dispone de una unidad SIMD/vectorial.
+
+- `arch_2_05`: La CPU admite ISA 2.05 (por ejemplo, POWER6).
+
+- `arch_2_06`: La CPU admite ISA 2.06 (por ejemplo, POWER7).
+
+- `arch_2_07`: La CPU admite ISA 2.07 (por ejemplo, POWER8).
+
+- `arch_3_00`: La CPU admite ISA 3.0 (por ejemplo, POWER9).
+
+- `arch_3_1`: La CPU admite ISA 3.1 (por ejemplo, POWER10).
+
+- `archpmu`: La CPU admite el conjunto de eventos compatibles de monitorización del rendimiento.
+
+- `booke`: La CPU admite la categoría de ISA para sistemas integrados.
+
+- `cellbe`: La CPU dispone de un motor de banda ancha CELL.
+
+- `darn`: La CPU admite la instrucción `darn`, que entrega un número aleatorio.
+
+- `dfp`: La CPU dispone de una unidad de coma flotante decimal.
+
+- `dscr`: La CPU admite el registro de control del flujo de datos.
+
+- `ebb`: La CPU admite saltos basados en eventos.
+
+- `efpdouble`: La CPU dispone de una unidad SPE de coma flotante de precisión doble.
+
+- `efpsingle`: La CPU dispone de una unidad SPE de coma flotante de precisión simple.
+
+- `fpu`: La CPU dispone de una unidad de coma flotante.
+
+- `htm`: La CPU dispone de instrucciones de memoria transaccional por hardware.
+
+- `htm-nosc`: El núcleo aborta las transacciones por hardware al realizarse una llamada al sistema.
+
+- `htm-no-suspend`: La CPU admite memoria transaccional por hardware, pero no la instrucción `tsuspend.`.
+
+- `ic_snoop`: La CPU admite la supervisión de coherencia de la caché de instrucciones (*snooping*).
+
+- `ieee128`: La CPU admite instrucciones de coma flotante binaria IEEE de 128 bits.
+
+- `isel`: La CPU admite la instrucción de selección de enteros.
+
+- `mma`: La CPU admite instrucciones de asistencia a la multiplicación de matrices.
+
+- `mmu`: La CPU dispone de una unidad de gestión de memoria.
+
+- `notb`: La CPU no dispone de base de tiempo (por ejemplo, 601 y 403gx).
+
+- `pa6t`: La CPU admite la ISA PA Semi 6T CORE.
+
+- `power4`: La CPU admite ISA 2.00 (por ejemplo, POWER4).
+
+- `power5`: La CPU admite ISA 2.02 (por ejemplo, POWER5).
+
+- `power5+`: La CPU admite ISA 2.03 (por ejemplo, POWER5+).
+
+- `power6x`: La CPU admite los códigos de operación extendidos `mffgpr` y `mftgpr` de ISA 2.05 (por ejemplo, POWER6).
+
+- `ppc32`: La CPU admite la ejecución en modo de 32 bits.
+
+- `ppc601`: La CPU admite la ISA POWER antigua (por ejemplo, 601).
+
+- `ppc64`: La CPU admite la ejecución en modo de 64 bits.
+
+- `ppcle`: La CPU admite un modo *little-endian* con reordenación de direcciones.
+
+- `scv`: El núcleo admite llamadas al sistema mediante vector.
+
+- `smt`: La CPU admite multihilo simultáneo.
+
+- `spe`: La CPU dispone de una unidad de extensión de procesamiento de señales.
+
+- `tar`: La CPU admite el registro de dirección de destino.
+
+- `true_le`: La CPU admite el modo *little-endian* nativo.
+
+- `ucache`: La CPU dispone de una caché unificada de instrucciones y datos.
+
+- `vcrypto`: La CPU admite las instrucciones vectoriales de criptografía.
+
+- `vsx`: La CPU admite la extensión vectorial-escalar.
+
+Por ejemplo:
+
+```c
+#ifdef __BUILTIN_CPU_SUPPORTS__
+  if (__builtin_cpu_supports ("fpu"))
+    {
+       asm("fadd %0,%1,%2" : "=d"(dst) : "d"(src1), "d"(src2));
+    }
+  else
+#endif
+    {
+       dst = __fadd (src1, src2); // Software FP addition function.
+    }
+```
+
+En todos los procesadores PowerPC también están disponibles las siguientes funciones integradas:
+
+```c
+uint64_t __builtin_ppc_get_timebase ();
+unsigned long __builtin_ppc_mftb ();
+double __builtin_unpack_ibm128 (__ibm128, int);
+__ibm128 __builtin_pack_ibm128 (double, double);
+double __builtin_mffs (void);
+void __builtin_mtfsf (const int, double);
+void __builtin_mtfsb0 (const int);
+void __builtin_mtfsb1 (const int);
+double __builtin_set_fpscr_rn (int);
+```
+
+`__builtin_ppc_get_timebase` y `__builtin_ppc_mftb` generan instrucciones para leer el registro de base de tiempo. `__builtin_ppc_get_timebase` puede generar varias instrucciones y siempre devuelve los 64 bits del registro. `__builtin_ppc_mftb` genera siempre una sola instrucción y devuelve el valor como `unsigned long`, descartando la palabra más significativa en entornos de 32 bits. `__builtin_mffs` devuelve el valor del registro FPSCR. ISA 3.0 admite `__builtin_mffsl()`, que permite leer los bits de control y los bits de estado no persistentes del FPSCR sin la mayor latencia de acceder a los bits de estado persistentes. `__builtin_mtfsf` toma una máscara de campos entera constante de 8 bits y un argumento de coma flotante de precisión doble, y genera la instrucción `mtfsf` (mnemónico extendido) para escribir nuevos valores en los campos seleccionados del FPSCR. `__builtin_mtfsb0` y `__builtin_mtfsb1` reciben el bit que se debe cambiar. El intervalo válido va de 0 a 31. Estas funciones se corresponden con las instrucciones `mtfsb0` y `mtfsb1`, que suman 32 al argumento. Por tanto, solo modifican los bits `FPSCR[32:63]`, poniendo el bit indicado a cero o a uno, respectivamente.
+
+`__builtin_set_fpscr_rn` permite cambiar los dos bits del modo de redondeo en coma flotante y devolver varios campos del FPSCR antes de actualizar RN. Devuelve un `double` cuyos bits en las posiciones de los campos DRN, VE, OE, UE, ZE, XE, NI y RN contienen sus valores iniciales y cuyos demás bits están a cero. El argumento es un valor de dos bits para el nuevo campo RN. Puede ser un `const int` o estar almacenado en una variable. En versiones anteriores, la función devolvía `void`. Si está definida la macro `__SET_FPSCR_RN_RETURNS_FPSCR__`, la función devuelve los campos del FPSCR; de lo contrario, no devuelve ningún valor. Tampoco devuelve un valor si se usa `-msoft-float`.
+
+<!-- Bloque 0309, extend.texi 23952–24164 -->
+
+<a id="bloque-0309"></a>
+
+<!-- @node Basic PowerPC Built-in Functions Available on ISA 2.05 -->
+
+<!-- @subsubsection Basic PowerPC Built-in Functions Available on ISA 2.05 -->
+
+#### Funciones integradas básicas de PowerPC disponibles con ISA 2.05
+
+Estas funciones básicas están disponibles en los procesadores PowerPC a partir de ISA 2.05. Salvo que se deshabiliten expresamente opciones en la línea de órdenes, `-mcpu=power6` habilita `-mpowerpc64`, `-mpowerpc-gpopt`, `-mpowerpc-gfxopt`, `-mmfcrf`, `-mpopcntb`, `-mfprnd`, `-mcmpb`, `-mhard-dfp` y `-mrecip-precision`. Si se desea, puede añadirse explícitamente `-maltivec`.
+
+Las funciones siguientes requieren la opción `-mcmpb`.
+
+```c
+unsigned long long __builtin_cmpb (unsigned long long int, unsigned long long int);
+unsigned int __builtin_cmpb (unsigned int, unsigned int);
+```
+
+`__builtin_cmpb` compara byte a byte el contenido de sus dos argumentos y devuelve el resultado. Para cada comparación, el byte correspondiente del resultado vale `0xff` si ambos bytes de entrada coinciden y `0` si son distintos. Si alguno de los argumentos tiene más de 32 bits, la llamada se expande a la variante con argumentos `unsigned long long int`, disponible solo en objetivos de 64 bits.
+
+Las siguientes funciones integradas están disponibles cuando se dispone de coma flotante decimal por hardware (`-mhard-dfp`):
+
+```c
+void __builtin_set_fpscr_drn(int);
+_Decimal64 __builtin_ddedpd (int, _Decimal64);
+_Decimal128 __builtin_ddedpdq (int, _Decimal128);
+_Decimal64 __builtin_denbcd (int, _Decimal64);
+_Decimal128 __builtin_denbcdq (int, _Decimal128);
+_Decimal64 __builtin_diex (long long, _Decimal64);
+_Decimal128 _builtin_diexq (long long, _Decimal128);
+_Decimal64 __builtin_dscli (_Decimal64, int);
+_Decimal128 __builtin_dscliq (_Decimal128, int);
+_Decimal64 __builtin_dscri (_Decimal64, int);
+_Decimal128 __builtin_dscriq (_Decimal128, int);
+long long __builtin_dxex (_Decimal64);
+long long __builtin_dxexq (_Decimal128);
+_Decimal128 __builtin_pack_dec128 (unsigned long long, unsigned long long);
+unsigned long long __builtin_unpack_dec128 (_Decimal128, int);
+```
+
+`__builtin_set_fpscr_drn` permite cambiar los tres bits del modo de redondeo de coma flotante decimal. Recibe un valor de tres bits, que puede ser un `const int` o estar almacenado en una variable. La función usa la instrucción `mffscdrn` de ISA 3.0 si está disponible. Si no lo está, lee el FPSCR, pone a cero los bits del modo de redondeo decimal actual e incorpora el nuevo valor mediante una operación OR.
+
+```c
+_Decimal64 __builtin_dfp_quantize (_Decimal64, _Decimal64, const int);
+_Decimal64 __builtin_dfp_quantize (const int, _Decimal64, const int);
+_Decimal128 __builtin_dfp_quantize (_Decimal128, _Decimal128, const int);
+_Decimal128 __builtin_dfp_quantize (const int, _Decimal128, const int);
+```
+
+`__builtin_dfp_quantize` convierte y redondea el segundo argumento al exponente especificado por el primero, de acuerdo con el modo de redondeo especificado por el tercero. Si el primer argumento es un valor de coma flotante decimal, se utiliza su exponente. Si es un entero constante de cinco bits, su valor indica el exponente que se debe usar. El tercer argumento es un entero constante de dos bits que selecciona el modo: `00`, al más próximo, con los empates hacia el par; `01`, hacia cero; `10`, al más próximo, con los empates alejándose de cero; `11`, según DRN, el campo de coma flotante decimal del FPSCR.
+
+**Nota editorial:** se conserva `_builtin_diexq` con el único guion bajo inicial que trae el original.
+
+Las funciones siguientes requieren las opciones `-mhard-float`, `-mpowerpc-gfxopt` y `-mpopcntb`.
+
+```c
+double __builtin_recipdiv (double, double);
+float __builtin_recipdivf (float, float);
+double __builtin_rsqrt (double);
+float __builtin_rsqrtf (float);
+```
+
+`vec_rsqrt`, `__builtin_rsqrt` y `__builtin_rsqrtf` generan varias instrucciones para calcular el recíproco de la raíz cuadrada a partir de instrucciones que lo estiman.
+
+`__builtin_recipdiv` y `__builtin_recipdivf` generan varias instrucciones para efectuar una división a partir de instrucciones que estiman el recíproco.
+
+Las funciones siguientes requieren las opciones `-mhard-float` y `-mmultiple`.
+
+`__builtin_unpack_longdouble` recibe un `long double` y una constante en tiempo de compilación de valor 0 o 1. Si vale 0, se devuelve el primer `double` del `long double`; si vale 1, se devuelve el segundo. La función solo está disponible cuando `long double` usa la representación de doble precisión extendida de IBM.
+
+`__builtin_pack_longdouble` toma dos argumentos `double` y devuelve un `long double` que los combina. Solo está disponible cuando `long double` usa la representación de doble precisión extendida de IBM.
+
+`__builtin_unpack_ibm128` recibe un `__ibm128` y una constante en tiempo de compilación de valor 0 o 1. Si vale 0, se devuelve el primer `double` del `__ibm128`; si vale 1, se devuelve el segundo.
+
+`__builtin_pack_ibm128` toma dos argumentos `double` y devuelve un `__ibm128` que los combina.
+
+En los procesadores PowerPC de 64 bits se proporcionan funciones integradas adicionales para usar eficientemente valores de coma flotante de 128 bits (`__float128`).
+
+Selección vectorial.
+
+```c
+vector signed __int128 vec_sel (vector signed __int128,
+               vector signed __int128, vector bool __int128);
+vector signed __int128 vec_sel (vector signed __int128,
+               vector signed __int128, vector unsigned __int128);
+vector unsigned __int128 vec_sel (vector unsigned __int128,
+               vector unsigned __int128, vector bool __int128);
+vector unsigned __int128 vec_sel (vector unsigned __int128,
+               vector unsigned __int128, vector unsigned __int128);
+vector bool __int128 vec_sel (vector bool __int128,
+               vector bool __int128, vector bool __int128);
+vector bool __int128 vec_sel (vector bool __int128,
+               vector bool __int128, vector unsigned __int128);
+```
+
+Esta variante amplía la función integrada sobrecargada `vec_sel`, documentada en la PVIPR.
+
+```c
+vector signed __int128 vec_perm (vector signed __int128,
+               vector signed __int128);
+vector unsigned __int128 vec_perm (vector unsigned __int128,
+               vector unsigned __int128);
+```
+
+Esta variante amplía la función integrada sobrecargada `vec_perm`, documentada en la PVIPR.
+
+<!-- @node Basic PowerPC Built-in Functions Available on ISA 2.06 -->
+
+<!-- @subsubsection Basic PowerPC Built-in Functions Available on ISA 2.06 -->
+
+#### Funciones integradas básicas de PowerPC disponibles con ISA 2.06
+
+Estas funciones básicas están disponibles en los procesadores PowerPC a partir de ISA 2.05. Salvo que se deshabiliten expresamente opciones en la línea de órdenes, `-mcpu=power7` habilita las mismas opciones que `-mcpu=power6`, además de `-maltivec`, `-mpopcntd` y `-mvsx`.
+
+**Nota editorial:** el encabezado del original dice ISA 2.06, pero el primer enunciado dice ISA 2.05. Se conserva esa diferencia para revisión.
+
+Las siguientes funciones integradas básicas requieren `-mpopcntd`:
+
+```c
+unsigned int __builtin_addg6s (unsigned int, unsigned int);
+long long __builtin_bpermd (long long, long long);
+unsigned int __builtin_cbcdtd (unsigned int);
+unsigned int __builtin_cdtbcd (unsigned int);
+long long __builtin_divde (long long, long long);
+unsigned long long __builtin_divdeu (unsigned long long, unsigned long long);
+int __builtin_divwe (int, int);
+unsigned int __builtin_divweu (unsigned int, unsigned int);
+vector __int128 __builtin_pack_vector_int128 (long long, long long);
+void __builtin_rs6000_speculation_barrier (void);
+long long __builtin_unpack_vector_int128 (vector __int128, signed char);
+```
+
+De ellas, `__builtin_divde` y `__builtin_divdeu` requieren un entorno de 64 bits.
+
+Las siguientes funciones integradas básicas, admitidas también en objetivos x86, requieren `-mfloat128`.
+
+```c
+__float128 __builtin_fabsq (__float128);
+__float128 __builtin_copysignq (__float128, __float128);
+__float128 __builtin_infq (void);
+__float128 __builtin_huge_valq (void);
+__float128 __builtin_nanq (void);
+__float128 __builtin_nansq (void);
+
+__float128 __builtin_sqrtf128 (__float128);
+__float128 __builtin_fmaf128 (__float128, __float128, __float128);
+```
+
+<!-- @node Basic PowerPC Built-in Functions Available on ISA 2.07 -->
+
+<!-- @subsubsection Basic PowerPC Built-in Functions Available on ISA 2.07 -->
+
+#### Funciones integradas básicas de PowerPC disponibles con ISA 2.07
+
+Estas funciones básicas están disponibles en los procesadores PowerPC a partir de ISA 2.07. Salvo que se deshabiliten expresamente opciones en la línea de órdenes, `-mcpu=power8` habilita las mismas opciones que `-mcpu=power7`, además de `-mpower8-fusion`, `-mcrypto`, `-mhtm`, `-mquad-memory` y `-mquad-memory-atomic`.
+
+Este apartado se deja vacío intencionadamente.
+
+**Punto de continuación:** bloque `0310`, a partir de la línea 24165 de `extend.texi`, con las funciones integradas básicas de PowerPC disponibles con ISA 3.0.
 
 ---
 
