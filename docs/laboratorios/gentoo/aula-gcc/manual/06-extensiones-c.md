@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0176–0223. Secciones 6.1–6.10 completas según la cola; 6.11 parcial, hasta los elementos alterados y registros temporales de `asm` extendido. Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/C-Extensions.html).
-**Original:** [extend.texi, líneas 1–12437](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L1-L12437), blob `47e0865c676c76377e411543cf44cea5270b6176`.
+**Estado:** traducción parcial, bloques 0176–0231. Apartados 6.1–6.10 completos según la cola; 6.11 parcial, hasta el inicio de la restricción de coincidencia. Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/C-Extensions.html).
+**Original:** [extend.texi, líneas 1–13011](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L1-L13011), blob `47e0865c676c76377e411543cf44cea5270b6176`, y [md.texi, líneas 1–4 y extractos para el manual de usuario hasta la línea 1468](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/md.texi#L1235-L1468), blob `6af646e3e01e369c7e1fe13a0d183e854f225000`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0176, extend.texi 1–212 -->
@@ -10312,7 +10312,7 @@ Si se usa `inline`, a efectos de integración en línea se toma como tamaño de 
 
 **`goto`**
 
-Este calificador informa al compilador de que la sentencia `asm` puede saltar a una de las etiquetas de `GotoLabels`. Véase [Etiquetas de salto](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Extended-Asm.html#GotoLabels).
+Este calificador informa al compilador de que la sentencia `asm` puede saltar a una de las etiquetas de `GotoLabels`. Véase [Etiquetas de salto](#etiquetas-de-salto).
 
 <!-- @end table -->
 
@@ -10348,7 +10348,7 @@ Lista separada por comas de registros u otros valores modificados por `Assembler
 
 **`GotoLabels`**
 
-En la forma `goto` de `asm`, esta parte contiene todas las etiquetas de C a las que puede saltar el código de `AssemblerTemplate`. Véase [Etiquetas de salto](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Extended-Asm.html#GotoLabels).
+En la forma `goto` de `asm`, esta parte contiene todas las etiquetas de C a las que puede saltar el código de `AssemblerTemplate`. Véase [Etiquetas de salto](#etiquetas-de-salto).
 
 Las sentencias `asm` no pueden saltar al interior de otras sentencias `asm`, solo a las etiquetas indicadas en `GotoLabels`. Los optimizadores de GCC no conocen otros saltos y no pueden tenerlos en cuenta al optimizar.
 
@@ -10618,11 +10618,11 @@ Si no se usa `asmSymbolicName`, en la plantilla se indica la posición del opera
 
 **`constraint`**
 
-Cadena constante que especifica restricciones para la ubicación del operando; véase [Restricciones](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Constraints.html). En C++ con `-std=gnu++11` o posterior, también puede ser una expresión constante entre paréntesis (véase [Expresiones constantes en asm](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Asm-constexprs.html)).
+Cadena constante que especifica restricciones para la ubicación del operando; véase [Restricciones](#6113-restricciones-de-los-operandos-de-asm). En C++ con `-std=gnu++11` o posterior, también puede ser una expresión constante entre paréntesis (véase [Expresiones constantes en asm](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Asm-constexprs.html)).
 
 Las restricciones de salida deben empezar por `=` (una variable sobrescribe un valor existente) o por `+` (lectura y escritura). Con `=` no debe suponerse que la ubicación contiene el valor anterior al entrar en `asm`, salvo si el operando está vinculado a una entrada; véase [Operandos de entrada](#operandos-de-entrada).
 
-Tras el prefijo debe haber una o más [restricciones](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Constraints.html) que indiquen dónde reside el valor. Entre las habituales están `r` para un registro y `m` para memoria. Si se indica más de una ubicación posible, por ejemplo `"=rm"`, el compilador elige la más eficiente en ese contexto. Ofrecer tantas alternativas como permita la sentencia `asm` deja margen para que los optimizadores generen el mejor código posible. Si se necesita un registro concreto pero las restricciones de la máquina no permiten elegirlo, una [variable local de registro](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Local-Register-Variables.html) puede ser una solución.
+Tras el prefijo debe haber una o más [restricciones](#6113-restricciones-de-los-operandos-de-asm) que indiquen dónde reside el valor. Entre las habituales están `r` para un registro y `m` para memoria. Si se indica más de una ubicación posible, por ejemplo `"=rm"`, el compilador elige la más eficiente en ese contexto. Ofrecer tantas alternativas como permita la sentencia `asm` deja margen para que los optimizadores generen el mejor código posible. Si se necesita un registro concreto pero las restricciones de la máquina no permiten elegirlo, una [variable local de registro](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Local-Register-Variables.html) puede ser una solución.
 
 <!-- @item cvariablename -->
 
@@ -10644,7 +10644,7 @@ Utilícese el [modificador de restricción](https://gcc.gnu.org/onlinedocs/gcc-1
 
 El mismo problema puede darse si una salida (`a`) admite una restricción de registro y otra (`b`) admite una de memoria. El código que genera GCC para acceder a la dirección de memoria de `b` puede usar registros que `a` también podría utilizar, y GCC considera esos registros entradas del `asm`. Como antes, supone que dichos registros se consumen antes de escribir ninguna salida. El comportamiento puede ser incorrecto si `asm` escribe en `a` antes de usar `b`. Combinar el modificador `&` con la restricción de registro de `a` garantiza que modificar `a` no cambie la dirección referida por `b`. De lo contrario, la ubicación de `b` queda indefinida si se modifica `a` antes de usar `b`.
 
-`asm` admite modificadores de operandos, por ejemplo `%k2` en lugar de `%2`. Los [modificadores genéricos](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Extended-Asm.html#GenericOperandmodifiers) están disponibles en todos los objetivos. Otros dependen del hardware; véase, por ejemplo, la [lista de modificadores de x86](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Extended-Asm.html#x86Operandmodifiers).
+`asm` admite modificadores de operandos, por ejemplo `%k2` en lugar de `%2`. Los [modificadores genéricos](#modificadores-genéricos-de-operandos) están disponibles en todos los objetivos. Otros dependen del hardware; véase, por ejemplo, la [lista de modificadores de x86](#modificadores-de-operandos-de-x86).
 
 Si el código C posterior a `asm` no usa ninguno de los operandos de salida, utilícese `volatile` para evitar que los optimizadores descarten esa sentencia por innecesaria; véase [Volatile](#volatile).
 
@@ -11004,7 +11004,7 @@ Si no se usa `asmSymbolicName`, en la plantilla se indica la posición del opera
 
 **`constraint`**
 
-Cadena constante que especifica restricciones para la ubicación del operando; véase [Restricciones](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Constraints.html). En C++ con `-std=gnu++11` o posterior, también puede ser una expresión constante entre paréntesis (véase [Expresiones constantes en asm](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Asm-constexprs.html)).
+Cadena constante que especifica restricciones para la ubicación del operando; véase [Restricciones](#6113-restricciones-de-los-operandos-de-asm). En C++ con `-std=gnu++11` o posterior, también puede ser una expresión constante entre paréntesis (véase [Expresiones constantes en asm](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Asm-constexprs.html)).
 
 Las cadenas de restricciones de entrada no pueden comenzar con `=` ni `+`. Si se indica más de una ubicación posible, por ejemplo `"irm"`, el compilador elige la más eficiente en ese contexto. Cuando se necesita un registro concreto pero las restricciones de la máquina no permiten elegirlo, una [variable local de registro](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Local-Register-Variables.html) puede ser una solución.
 
@@ -11032,7 +11032,7 @@ __asm__ ("some instructions"
 
 <!-- Bloque 0223, extend.texi 12223–12437 -->
 
-`asm` admite modificadores de operandos, por ejemplo `%k2` en lugar de `%2`. Los [modificadores genéricos](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Extended-Asm.html#GenericOperandmodifiers) están disponibles en todos los objetivos. Otros dependen del hardware; véase, por ejemplo, la [lista de modificadores de x86](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Extended-Asm.html#x86Operandmodifiers).
+`asm` admite modificadores de operandos, por ejemplo `%k2` en lugar de `%2`. Los [modificadores genéricos](#modificadores-genéricos-de-operandos) están disponibles en todos los objetivos. Otros dependen del hardware; véase, por ejemplo, la [lista de modificadores de x86](#modificadores-de-operandos-de-x86).
 
 En este ejemplo con la instrucción ficticia `combine`, la restricción `"0"` del operando de entrada 1 indica que debe ocupar la misma ubicación que el operando de salida 0. Solo se pueden usar números en las restricciones de entrada, y cada número ha de señalar un operando de salida. Solo un número o el nombre simbólico de ensamblador en la restricción garantiza que ambos operandos ocupen la misma ubicación. El mero hecho de que `foo` sea el valor de ambos no garantiza que estén en el mismo sitio en el ensamblador generado.
 
@@ -11149,7 +11149,690 @@ dscal (size_t n, double *x, double alpha)
 
 En lugar de reservar registros concretos como alterados para obtener registros temporales para `asm`, se puede definir una variable y convertirla en una salida de escritura temprana (early-clobber), como `a2` y `a3` en el ejemplo siguiente. Esto da más libertad al asignador de registros del compilador. También se puede definir una variable de salida vinculada a una entrada, como `a0` y `a1`, vinculadas respectivamente a `ap` y `lda`. Con salidas vinculadas, el `asm` no puede usar el valor de entrada después de modificar el registro de salida, porque ambos son el mismo registro. Además, si falta el modificador de escritura temprana, GCC podría asignar ese mismo registro a otra entrada si logra demostrar que ambas tienen el mismo valor al entrar en `asm`. Por eso `a1` tiene el modificador: podría saberse que su entrada vinculada `lda` vale 16 y, sin el modificador, compartir registro con `%11`. En cambio, `ap` no puede coincidir con ninguna otra entrada; por tanto, con `a0` el modificador no se necesita ni conviene: haría que GCC asignara un registro separado a la entrada `"m" (*(const double (*)[]) ap)`. Vincular una entrada con una salida permite disponer de un registro temporal inicializado que `asm` modifica. Si no está vinculada, GCC supone que la entrada no cambia; por ejemplo, `"b" (16)`, más abajo, fija `%11` a 16, y GCC podría volver a usar ese registro si necesita el valor 16 en el código posterior. Incluso se puede usar una salida `asm` normal como temporal si todas las entradas que podrían compartir su registro se consumen antes de utilizarlo como temporal. Los registros VSX que la sentencia `asm` declaró como alterados podrían haberse tratado de ese modo, si no fuera por el límite de GCC al número de parámetros de `asm`.
 
-**Punto de continuación:** bloque `0224`, desde la línea 12438 de `extend.texi`, ejemplo `dgemv_kernel_4x4` en «Elementos alterados y registros temporales».
+<!-- Bloque 0224, extend.texi 12438–12761 -->
+
+```c
+static void
+dgemv_kernel_4x4 (long n, const double *ap, long lda,
+                  const double *x, double *y, double alpha)
+{
+  double *a0;
+  double *a1;
+  double *a2;
+  double *a3;
+
+  __asm__
+    (
+     /* lots of asm here */
+     "#n=%1 ap=%8=%12 lda=%13 x=%7=%10 y=%0=%2 alpha=%9 o16=%11\n"
+     "#a0=%3 a1=%4 a2=%5 a3=%6"
+     :
+       "+m" (*(double (*)[n]) y),
+       "+&r" (n),	// 1
+       "+b" (y),	// 2
+       "=b" (a0),	// 3
+       "=&b" (a1),	// 4
+       "=&b" (a2),	// 5
+       "=&b" (a3)	// 6
+     :
+       "m" (*(const double (*)[n]) x),
+       "m" (*(const double (*)[]) ap),
+       "d" (alpha),	// 9
+       "r" (x),		// 10
+       "b" (16),	// 11
+       "3" (ap),	// 12
+       "4" (lda)	// 13
+     :
+       "cr0",
+       "vs32","vs33","vs34","vs35","vs36","vs37",
+       "vs40","vs41","vs42","vs43","vs44","vs45","vs46","vs47"
+     );
+}
+```
+
+<!-- @anchor{GotoLabels} -->
+
+<!-- @subsubsection Goto Labels -->
+
+#### Etiquetas de salto
+
+<!-- @cindex @code{asm} goto labels -->
+
+`asm goto` permite que el código ensamblador salte a una o más etiquetas de C. La parte `GotoLabels` enumera, separadas por comas, todas las etiquetas de C a las que puede saltar. GCC supone que, al salir de `asm`, la ejecución continúa en la sentencia siguiente. Si no es así, considérese usar la función intrínseca `__builtin_unreachable` después de `asm`. Los atributos de etiqueta `hot` y `cold` pueden mejorar la optimización de `asm goto` (véase [Atributos comunes](#atributos-comunes)).
+
+Si el ensamblador modifica algún valor, utilícese `"memory"` en la lista de elementos alterados para que los optimizadores vuelquen a memoria los valores de los registros y los vuelvan a cargar después de `asm` si es necesario.
+
+Las sentencias `asm goto` son siempre volátiles implícitamente.
+
+Téngase cuidado si `asm goto` solo asigna operandos de salida en algunas rutas del flujo de control. Si una salida no se asigna ni se usa en una ruta dada, no hay problema. De lo contrario, úsese el modificador de restricción `+` para indicar que el operando es de entrada y salida. Así se obtienen los valores correctos en todas las rutas posibles que salen de `asm goto`.
+
+Para referirse a una etiqueta en la plantilla, escríbase `%l` (ele minúscula) seguido de su posición en `GotoLabels`, numerada desde cero, más el número de operandos de entrada y salida. Una salida con el modificador `+` cuenta como dos operandos, pues se considera a la vez entrada y salida. Si, por ejemplo, `asm` tiene tres entradas, una salida con `+` y otra con `=`, y hace referencia a dos etiquetas, la primera se escribe `%l6` y la segunda `%l7`.
+
+Como alternativa, se puede escribir entre corchetes el nombre de la propia etiqueta de C. Por ejemplo, para la etiqueta `carry` se puede usar `%l[carry]`. La etiqueta debe seguir figurando en `GotoLabels`. Es preferible usar referencias por nombre, ya que así no hay que contar los operandos ni tratar de manera especial las salidas con `+`.
+
+Ejemplo de `asm goto` para i386:
+
+```c
+asm goto (
+    "btl %1, %0\n\t"
+    "jc %l2"
+    : /* No outputs. */
+    : "r" (p1), "r" (p2) 
+    : "cc" 
+    : carry);
+
+return 0;
+
+carry:
+return 1;
+```
+
+El siguiente ejemplo muestra un `asm goto` que declara la memoria como alterada:
+
+```c
+int frob(int x)
+{
+  int y;
+  asm goto ("frob %%r5, %1; jc %l[error]; mov (%2), %%r5"
+            : /* No outputs. */
+            : "r"(x), "r"(&y)
+            : "r5", "memory" 
+            : error);
+  return y;
+error:
+  return -1;
+}
+```
+
+Este ejemplo usa un operando de salida:
+
+```c
+int foo(int count)
+{
+  asm goto ("dec %0; jb %l[stop]"
+            : "+r" (count)
+            :
+            :
+            : stop);
+  return count;
+stop:
+  return 0;
+}
+```
+
+El siguiente ejemplo artificial asigna una salida solo en una de las rutas dentro de `asm goto`. Usar `=` en vez de `+` sería incorrecto porque `factor` se usa en todas las rutas que salen de `asm goto`.
+
+```c
+int foo(int inp)
+{
+  int factor = 0;
+  asm goto ("cmp %1, 10; jb %l[lab]; mov 2, %0"
+            : "+r" (factor)
+            : "r" (inp)
+            :
+            : lab);
+lab:
+  return inp * factor; /* return 2 * inp or 0 if inp < 10 */
+}
+```
+
+<!-- @anchor{GenericOperandmodifiers} -->
+
+<!-- @subsubsection Generic Operand Modifiers -->
+
+#### Modificadores genéricos de operandos
+
+<!-- @noindent -->
+
+En la tabla siguiente se indican los modificadores que admiten todos los objetivos y sus efectos:
+
+| Modificador | Descripción | Ejemplo |
+| --- | --- | --- |
+| `c` | Exige un operando constante y emite la expresión constante sin signos de puntuación. | `%c0` |
+| `cc` | Como `%c`, pero hace un esfuerzo adicional para emitir el valor sin signos de puntuación. Por ejemplo, `%c` puede no emitir direcciones constantes en código independiente de la posición en algunas arquitecturas. | `%cc0` |
+| `n` | Como `%c`, pero cambia el signo de la constante antes de emitirla. | `%n0` |
+| `a` | Sustituye el operando por una referencia a memoria y lo usa como dirección. Puede servir para emitir instrucciones de carga de direcciones: la sintaxis del ensamblador suele exigir que el operando se escriba como una referencia a memoria. | `%a0` |
+| `l` | Emite el nombre de la etiqueta sin signos de puntuación. | `%l0` |
+
+<!-- @anchor{aarch64Operandmodifiers} -->
+
+<!-- @subsubsection AArch64 Operand Modifiers -->
+
+#### Modificadores de operandos de AArch64
+
+En la tabla siguiente se indican los modificadores que admite AArch64 y sus efectos:
+
+| Modificador | Descripción |
+| --- | --- |
+| `w` | Emite el nombre de un registro de propósito general de 32 bits o, si el operando es la constante cero, el registro cero de 32 bits (`wzr`). |
+| `x` | Emite el nombre de un registro de propósito general de 64 bits o, si el operando es la constante cero, el registro cero de 64 bits (`xzr`). |
+| `b` | Emite el nombre de un registro de coma flotante o SIMD con el prefijo `b` (byte, 8 bits). |
+| `h` | Emite el nombre de un registro de coma flotante o SIMD con el prefijo `h` (media palabra, 16 bits). |
+| `s` | Emite el nombre de un registro de coma flotante o SIMD con el prefijo `s` (palabra simple, 32 bits). |
+| `d` | Emite el nombre de un registro de coma flotante o SIMD con el prefijo `d` (palabra doble, 64 bits). |
+| `q` | Emite el nombre de un registro de coma flotante o SIMD con el prefijo `q` (palabra cuádruple, 128 bits). |
+| `Z` | Emite el nombre de un registro de coma flotante o SIMD como registro SVE, con el prefijo `z`. No cambia los operandos que ya son registros SVE. |
+
+<!-- @anchor{x86Operandmodifiers} -->
+
+<!-- @subsubsection x86 Operand Modifiers -->
+
+#### Modificadores de operandos de x86
+
+En la plantilla de una sentencia `asm` extendida, las referencias a operandos de entrada, salida y salto pueden incluir modificadores para cambiar el formato de los operandos en el código enviado al ensamblador. Por ejemplo, el siguiente código usa `h` y `b` para x86:
+
+```c
+uint16_t  num;
+asm volatile ("xchg %h0, %b0" : "+a" (num) );
+```
+
+<!-- @noindent -->
+
+Estos modificadores generan el código ensamblador siguiente:
+
+```asm
+xchg %ah, %al
+```
+
+El resto de la explicación utiliza este código como ejemplo:
+
+```c
+int main()
+{
+   int iInt = 1;
+
+top:
+
+   asm volatile goto ("some assembler instructions here"
+   : /* No outputs. */
+   : "q" (iInt), "X" (sizeof(unsigned char) + 1), "i" (42)
+   : /* No clobbers. */
+   : top);
+}
+```
+
+Sin modificadores, los operandos se emitirían así en los dialectos `att` e `intel` del ensamblador:
+
+| Operando | `att` | `intel` |
+| --- | --- | --- |
+| `%0` | `%eax` | `eax` |
+| `%1` | `$2` | `2` |
+| `%3` | `$.L3` | `OFFSET FLAT:.L3` |
+
+La tabla siguiente enumera los modificadores admitidos y sus efectos:
+
+| Modificador | Descripción | Operando | `att` | `intel` |
+| --- | --- | --- | --- | --- |
+| `A` | Emite una referencia absoluta a memoria. | `%A0` | `*%rax` | `rax` |
+| `b` | Emite el nombre del registro en modo `QImode`. | `%b0` | `%al` | `al` |
+| `c` | Exige un operando constante y emite la expresión constante sin signos de puntuación. | `%c1` | `2` | `2` |
+| `E` | En un objetivo de 64 bits, emite la dirección en modo entero doble (`DImode`, 8 bytes). De lo contrario el modo no está especificado (`VOIDmode`). | `%E1` | `%(rax)` | `[rax]` |
+| `h` | Emite el nombre en modo `QImode` del registro alto. | `%h0` | `%ah` | `ah` |
+| `H` | Suma 8 bytes a una referencia a memoria cuya dirección admite desplazamiento. Es útil para acceder a los 8 bytes altos de valores SSE. Si la referencia es `(%rax)`, genera los resultados que se muestran en la tabla. | `%H0` | `8(%rax)` | `8[rax]` |
+| `k` | Emite el nombre del registro en modo `SImode`. | `%k0` | `%eax` | `eax` |
+| `l` | Emite el nombre de la etiqueta sin signos de puntuación. | `%l3` | `.L3` | `.L3` |
+| `p` | Emite el nombre del símbolo tal cual, sin prefijos propios de la sintaxis. | `%p2` | `42` | `42` |
+| `P` | En funciones, emite el sufijo PLT y genera código independiente de la posición (PIC). Por ejemplo, para `foo()` emite `foo@PLT` en vez de `foo`. En una constante, elimina los prefijos propios de la sintaxis y emite la constante sin adornos; véase `p`. |  |  |  |
+| `q` | Emite el nombre del registro en modo `DImode`. | `%q0` | `%rax` | `rax` |
+| `w` | Emite el nombre del registro en modo `HImode`. | `%w0` | `%ax` | `ax` |
+| `z` | Emite el sufijo del código de operación según el tamaño del operando entero actual: `b`, `w`, `l` o `q`. | `%z0` | `l` |  |
+
+<!-- Bloque 0225, extend.texi 12762–13003 -->
+
+`V` es un modificador especial que emite el nombre del registro entero completo sin el prefijo `%`.
+
+<!-- @anchor{x86floatingpointasmoperands} -->
+
+<!-- @subsubsection x86 Floating-Point @code{asm} Operands -->
+
+#### Operandos de coma flotante de `asm` en x86
+
+En los objetivos x86 hay varias reglas para los operandos de `asm` que usan registros organizados en pila. Las reglas solo se aplican a esos operandos:
+
+<!-- @enumerate -->
+
+1. Dado un conjunto de registros de entrada cuyos valores dejan de estar vivos en `asm`, es necesario saber cuáles extrae implícitamente de la pila el `asm` y cuáles debe extraer GCC explícitamente.
+
+   Un registro de entrada que `asm` extrae implícitamente se debe declarar como alterado, salvo que una restricción lo vincule a un operando de salida.
+
+2. Para cada registro de entrada que `asm` extraiga implícitamente, es preciso saber cómo ajustar la pila para compensar la extracción. Si alguna entrada que no se extrae está más cerca de la cima que el registro extraído implícitamente, no se puede saber cómo queda la pila, pues no está claro cómo se desplaza el resto.
+
+   Todos los registros de entrada que se extraen implícitamente deben estar más cerca de la cima de la pila de registros que cualquiera que no se extraiga implícitamente.
+
+   Si una entrada deja de estar viva en `asm`, el compilador podría usar el registro de entrada durante la recarga de una salida. Considérese este ejemplo:
+
+   ```c
+   asm ("foo" : "=t" (a) : "f" (b));
+   ```
+
+   <!-- @noindent -->
+
+   Este código indica que `asm` no extrae la entrada `b` y que apila un resultado, de modo que tras `asm` la pila contiene un elemento más. Sin embargo, la fase de recarga podría decidir usar el mismo registro para la entrada y para la salida.
+
+   Para evitarlo, si algún operando de entrada usa la restricción `f`, todas las restricciones de registros de salida deben usar el modificador de escritura temprana `&`.
+
+   La forma correcta del ejemplo anterior es:
+
+   ```c
+   asm ("foo" : "=&t" (a) : "f" (b));
+   ```
+
+3. Algunos operandos deben ocupar lugares concretos de la pila. Esto se aplica a todas las salidas: GCC no tiene otro modo de saber en qué registros aparecen si no se indican en las restricciones.
+
+   Los operandos de salida deben indicar en qué registro concreto aparece cada resultado después de `asm`. No se admite `=f`: la restricción debe elegir una clase de un solo registro.
+
+4. No se pueden «insertar» operandos de salida entre los registros existentes en la pila. Como ningún código de operación del 387 usa operandos de lectura y escritura, los operandos de salida no están vivos antes de `asm` y la propia sentencia los apila. Solo tiene sentido apilarlos en la cima.
+
+   Los operandos de salida deben empezar en la cima de la pila de registros, sin saltarse ningún registro.
+
+5. Algunas sentencias `asm` pueden necesitar espacio adicional en la pila para cálculos internos. Se puede garantizar declarándole al compilador como alterados registros de pila que no estén vinculados a las entradas ni a las salidas.
+
+<!-- @end enumerate -->
+
+Este `asm` recibe una entrada, la extrae internamente de la pila y produce dos salidas.
+
+```c
+asm ("fsincos" : "=t" (cos), "=u" (sin) : "0" (inp));
+```
+
+<!-- @noindent -->
+
+Este `asm` recibe dos entradas, que extrae el código de operación `fyl2xp1`, y las sustituye por una salida. Se debe declarar `st(1)` como alterado para que el compilador sepa que `fyl2xp1` extrae ambas entradas.
+
+```c
+asm ("fyl2xp1" : "=t" (result) : "0" (x), "u" (y) : "st(1)");
+```
+
+<!-- @anchor{msp430Operandmodifiers} -->
+
+<!-- @subsubsection MSP430 Operand Modifiers -->
+
+#### Modificadores de operandos de MSP430
+
+La tabla siguiente describe los modificadores que admite MSP430 y sus efectos:
+
+| Modificador | Descripción |
+| --- | --- |
+| `A` | Selecciona los 16 bits bajos del operando, sea constante, registro o memoria. |
+| `B` | Selecciona los 16 bits altos del operando, sea constante, registro o memoria. |
+| `C` | Selecciona los bits 32–47 del operando, sea constante, registro o memoria. |
+| `D` | Selecciona los bits 48–63 del operando, sea constante, registro o memoria. |
+| `H` | Equivale a `B` por compatibilidad con versiones anteriores. |
+| `I` | Emite el complemento lógico (`NOT`) del valor constante. |
+| `J` | Emite un entero sin el prefijo `#`. |
+| `L` | Equivale a `A` por compatibilidad con versiones anteriores. |
+| `O` | Desplazamiento del marco actual respecto a la cima de la pila. |
+| `Q` | Usa el sufijo de instrucción `A`. |
+| `R` | Invierte el código de condición para comparaciones sin signo. |
+| `W` | Resta 16 al valor constante. |
+| `X` | Usa el sufijo de instrucción `X`. |
+| `Y` | Resta 4 al valor constante. |
+| `Z` | Resta 1 al valor constante. |
+| `b` | Añade `.B`, `.W` o `.A` a la instrucción según el modo. |
+| `d` | Desplaza 1 byte una referencia a memoria o un valor constante. |
+| `e` | Desplaza 3 bytes una referencia a memoria o un valor constante. |
+| `f` | Desplaza 5 bytes una referencia a memoria o un valor constante. |
+| `g` | Desplaza 7 bytes una referencia a memoria o un valor constante. |
+| `p` | Emite 2 elevado a la potencia del valor constante dado. Sirve para seleccionar la posición de bit indicada. |
+| `r` | Invierte el código de condición para comparaciones con signo. |
+| `x` | Equivale a `X`, pero solo para punteros. |
+
+<!-- @anchor{loongarchOperandmodifiers} -->
+
+<!-- @subsubsection LoongArch Operand Modifiers -->
+
+#### Modificadores de operandos de LoongArch
+
+La tabla siguiente describe los modificadores que admite LoongArch y sus efectos:
+
+| Modificador | Descripción |
+| --- | --- |
+| `d` | Igual que `c`. |
+| `i` | Emite el carácter `i` si el operando no es un registro. |
+| `m` | Igual que `c`, pero el valor que emite es `operand - 1`. |
+| `u` | Emite un registro LASX. |
+| `w` | Emite un registro LSX. |
+| `X` | Emite en hexadecimal un operando entero constante. |
+| `z` | Emite el operando sin modificar, seguido de una coma. |
+
+En la plantilla de una sentencia `asm` extendida, las referencias a operandos de entrada y salida pueden incluir modificadores para cambiar el formato de los operandos en el código enviado al ensamblador. El siguiente ejemplo usa `w` para LoongArch:
+
+```c
+test-asm.c:
+
+#include <lsxintrin.h>
+
+__m128i foo (void)
+{
+__m128i  a,b,c;
+__asm__ ("vadd.d %w0,%w1,%w2\n\t"
+   :"=f" (c)
+   :"f" (a),"f" (b));
+
+return c;
+}
+```
+
+<!-- @noindent -->
+
+La orden para compilar el ejemplo es:
+
+```bash
+gcc test-asm.c -mlsx -S -o test-asm.s
+```
+
+<!-- @noindent -->
+
+La sentencia produce este código ensamblador:
+
+```asm
+vadd.d $vr0,$vr0,$vr1
+```
+
+Es una instrucción de suma de vectores de 128 bits. `c` (designado como `%0` en la plantilla) es la salida, y `a` (`%1`) y `b` (`%2`) son las entradas. `__m128i` es un tipo vectorial definido en `lsxintrin.h` (véase [Funciones intrínsecas de vectores LoongArch SX](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/LoongArch-SX-Vector-Intrinsics.html)). La restricción `=f` usa un registro de coma flotante para la salida; la `f` del operando de entrada también exige un registro de coma flotante. Véase [Restricciones de los operandos de asm](#6113-restricciones-de-los-operandos-de-asm).
+
+<!-- @anchor{riscvOperandmodifiers} -->
+
+<!-- @subsubsection RISC-V Operand Modifiers -->
+
+#### Modificadores de operandos de RISC-V
+
+La tabla siguiente describe los modificadores que admite RISC-V y sus efectos:
+
+| Modificador | Descripción |
+| --- | --- |
+| `z` | Emite `zero` en lugar de 0 si el operando es un inmediato de valor cero. |
+| `i` | Emite el carácter `i` si el operando es inmediato. |
+| `N` | Emite la codificación del registro como entero de 0 a 31. |
+| `H` | Emite el nombre del registro siguiente para enteros. |
+
+<!-- @anchor{shOperandmodifiers} -->
+
+<!-- @subsubsection SH Operand Modifiers -->
+
+#### Modificadores de operandos de SH
+
+La tabla siguiente describe los modificadores que admite la familia de procesadores SH y sus efectos:
+
+| Modificador | Descripción |
+| --- | --- |
+| `.` | Emite `.s` si la instrucción necesita una ranura de retardo. |
+| `,` | Emite `LOCAL_LABEL_PREFIX`. |
+| `@` | Emite `trap`, `rte` o `rts` según la directiva pragma de interrupción que se use. |
+| `#` | Emite `nop` si no hay ninguna instrucción que colocar en la ranura de retardo. |
+| `'` | Emite el sufijo de probabilidad (`/u` para improbable). |
+| `>` | Emite el destino del salto si se usa `-fverbose-asm`. |
+| `O` | Exige un operando constante y emite la expresión constante sin signos de puntuación. |
+| `R` | Emite `LSW` de un valor de doble precisión; cambia en little-endian. |
+| `S` | Emite `MSW` de un valor de doble precisión; cambia en little-endian. |
+| `T` | Emite la palabra siguiente de un valor de doble precisión; equivale a `R` en big-endian. |
+| `M` | Emite el sufijo `.b `, `.w`, `.l`, `.s` o `.d` si el operando es un `MEM`. |
+| `N` | Emite `r63` si el operando es `const_int 0`. |
+| `d` | Emite un `V2SF` como `dN` en vez de `fpN`. |
+| `m` | Emite el par `base,offset` o `base,index` para `LD` y `ST`. |
+| `U` | Como `%m`, para `LD` y `ST`, `HI` y `LO`. |
+| `V` | Emite la posición de un único bit a uno. |
+| `W` | Emite la posición de un único bit a cero. |
+| `t` | Emite una dirección de memoria que es un registro. |
+| `u` | Emite los 16 bits bajos de `CONST_INT` como valor sin signo. |
+| `o` | Emite un operador. |
+
+<!-- Bloque 0226, extend.texi 13004–13011 -->
+
+<!-- @lowersections -->
+
+<!-- @include md.texi -->
+
+<!-- Bloque 0227, md.texi 1–4 -->
+
+<!-- @c Copyright (C) 1988-2026 Free Software Foundation, Inc. -->
+
+<!-- @c This is part of the GCC manual. -->
+
+<!-- @c For copying conditions, see the file gcc.texi. -->
+
+<!-- Bloque 0228, md.texi 1235–1238 -->
+
+<!-- @c Most of this node appears by itself (in a different place) even -->
+
+<!-- @c when the INTERNALS flag is clear.  Passages that require the internals -->
+
+<!-- @c manual's context are conditionalized to appear only in the internals manual. -->
+
+<!-- Bloque 0229, md.texi 1251–1270 -->
+
+<!-- @ifclear INTERNALS -->
+
+<!-- @node Constraints -->
+
+<!-- @section Constraints for @code{asm} Operands -->
+
+#### 6.11.3. Restricciones de los operandos de `asm`
+
+<!-- @cindex operand constraints, @code{asm} -->
+
+<!-- @cindex constraints, @code{asm} -->
+
+<!-- @cindex @code{asm} constraints -->
+
+Aquí se detallan las letras de restricción que se pueden usar con operandos de `asm`.
+
+<!-- @end ifclear -->
+
+Las restricciones permiten indicar si un operando puede estar en un registro y en qué clases de registro; si puede ser una referencia a memoria y con qué tipos de dirección; o si puede ser una constante inmediata y qué valores puede tomar. También pueden exigir que dos operandos coincidan. No se admiten efectos secundarios en operandos de `asm` en línea, salvo con las restricciones `<` o `>`, porque no se garantiza que ocurran exactamente una vez en una instrucción que pueda actualizar el registro de direccionamiento.
+
+<!-- Bloque 0230, md.texi 1283–1440 -->
+
+<!-- @ifclear INTERNALS -->
+
+<!--
+@menu
+* Simple Constraints::  Basic use of constraints.
+* Multi-Alternative::   When an insn has two alternative constraint-patterns.
+* Modifiers::           More precise control over effects of constraints.
+* Machine Constraints:: Special constraints for some particular machines.
+@end menu
+-->
+
+- [Restricciones simples](#61131-restricciones-simples)
+- [Restricciones con varias alternativas](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Multi-Alternative.html)
+- [Modificadores de restricciones](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Modifiers.html)
+- [Restricciones específicas de máquina](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Machine-Constraints.html)
+
+<!-- @end ifclear -->
+
+<!-- @node Simple Constraints -->
+
+<!-- @subsection Simple Constraints -->
+
+##### 6.11.3.1. Restricciones simples
+
+<!-- @cindex simple constraints -->
+
+La restricción más simple es una cadena de letras, cada una de las cuales describe un tipo de operando admitido. Se permiten las siguientes:
+
+<!-- @table @asis -->
+
+<!-- @item whitespace -->
+
+**Espacios en blanco**
+
+Los caracteres de espacio en blanco se ignoran y pueden insertarse en cualquier posición salvo la primera. Esto permite alinear visualmente las alternativas de distintos operandos en la descripción de la máquina aunque difiera el número de restricciones y modificadores.
+
+<!-- @cindex @samp{m} in constraint -->
+
+<!-- @cindex memory references in constraints -->
+
+<!-- @item @samp{m} -->
+
+**`m`**
+
+Admite un operando de memoria con cualquier tipo de dirección que la máquina admita en general. El backend puede redefinir con la macro `TARGET_MEM_CONSTRAINT` la letra de la restricción general de memoria.
+
+<!-- @cindex offsettable address -->
+
+<!-- @cindex @samp{o} in constraint -->
+
+<!-- @item @samp{o} -->
+
+**`o`**
+
+Admite un operando de memoria solo si su dirección **admite desplazamiento**. Esto significa que la dirección que resulta de sumarle un entero pequeño (concretamente, el ancho en bytes del operando según su modo de máquina) sigue siendo una dirección de memoria válida.
+
+<!-- @cindex autoincrement/decrement addressing -->
+
+Por ejemplo, una dirección constante admite desplazamiento, lo mismo que la suma de un registro y una constante, siempre que una constante algo mayor quepa en el rango de desplazamientos de dirección admitidos por la máquina. En cambio, una dirección con autoincremento o autodecremento no lo admite. En direcciones indirectas o indexadas más complejas, depende de los demás modos de direccionamiento que admita la máquina.
+
+En un operando de salida al que pueda vincularse otro operando, `o` solo es válida si va acompañada de `<` cuando la máquina admite el predecremento y de `>` cuando admite el preincremento.
+
+<!-- @cindex @samp{V} in constraint -->
+
+<!-- @item @samp{V} -->
+
+**`V`**
+
+Admite un operando de memoria cuya dirección no admite desplazamiento. Es decir, cualquiera que cumpla `m` pero no `o`.
+
+<!-- @cindex @samp{<} in constraint -->
+
+<!-- @item @samp{<} -->
+
+**`<`**
+
+Admite un operando de memoria con direccionamiento de autodecremento, sea predecremento o postdecremento. En `asm` en línea, solo se permite si el operando se usa exactamente una vez en una instrucción que pueda manejar sus efectos secundarios. Omitir un operando con `<` en la cadena de restricciones de la plantilla de `asm` en línea o usarlo en varias instrucciones no es válido: los efectos no se producirían o se producirían más de una vez. En algunos objetivos, los operandos cuya cadena incluye `<` deben acompañarse de sufijos especiales de instrucción, como `%U0` en PowerPC o `%P0` en IA-64.
+
+<!-- @cindex @samp{>} in constraint -->
+
+<!-- @item @samp{>} -->
+
+**`>`**
+
+Admite un operando de memoria con direccionamiento de autoincremento, sea preincremento o postincremento. En `asm` en línea se aplican las mismas restricciones que para `<`.
+
+<!-- @cindex @samp{r} in constraint -->
+
+<!-- @cindex registers in constraints -->
+
+<!-- @item @samp{r} -->
+
+**`r`**
+
+Admite un operando de registro siempre que se encuentre en un registro de propósito general.
+
+<!-- @cindex hard registers in constraint -->
+
+<!-- @item @samp{@{r@}} -->
+
+**`{r}`**
+
+Vincula el operando al registro físico `r`. Puede ser cualquier registro de propósito general, de coma flotante o vectorial, salvo un registro fijo como el puntero de pila. El conjunto de registros fijos depende del objetivo.
+
+<!-- @cindex constants in constraints -->
+
+<!-- @cindex @samp{i} in constraint -->
+
+<!-- @item @samp{i} -->
+
+**`i`**
+
+Admite un operando entero inmediato, es decir, de valor constante. Incluye las constantes simbólicas cuyo valor no se conoce hasta el ensamblado o más tarde.
+
+<!-- @cindex @samp{n} in constraint -->
+
+<!-- @item @samp{n} -->
+
+**`n`**
+
+Admite un operando entero inmediato con valor numérico conocido. Muchos sistemas no admiten constantes resueltas durante el ensamblado para operandos de ancho inferior a una palabra. Las restricciones para esos operandos deben usar `n` en lugar de `i`.
+
+<!-- @cindex @samp{I} in constraint -->
+
+<!-- @item @samp{I}, @samp{J}, @samp{K}, @dots{} @samp{P} -->
+
+**`I`, `J`, `K`, … `P`**
+
+Otras letras de `I` a `P` se pueden definir según la máquina para admitir operandos enteros inmediatos con valores explícitos de un intervalo dado. Por ejemplo, en el 68000, `I` se define como el intervalo de 1 a 8, que es el permitido como número de posiciones de desplazamiento en esas instrucciones.
+
+<!-- @cindex @samp{E} in constraint -->
+
+<!-- @item @samp{E} -->
+
+**`E`**
+
+Admite un operando inmediato de coma flotante (código de expresión `const_double`), pero solo si el formato de coma flotante del objetivo coincide con el de la máquina anfitriona en la que se ejecuta el compilador.
+
+<!-- @cindex @samp{F} in constraint -->
+
+<!-- @item @samp{F} -->
+
+**`F`**
+
+Admite un operando inmediato de coma flotante (código de expresión `const_double` o `const_vector`).
+
+<!-- @cindex @samp{G} in constraint -->
+
+<!-- @cindex @samp{H} in constraint -->
+
+<!-- @item @samp{G}, @samp{H} -->
+
+**`G`, `H`**
+
+`G` y `H` se pueden definir según la máquina para admitir operandos inmediatos de coma flotante en intervalos determinados.
+
+<!-- @cindex @samp{s} in constraint -->
+
+<!-- @item @samp{s} -->
+
+**`s`**
+
+Admite un operando entero inmediato cuyo valor no es un entero explícito.
+
+Puede resultar extraño: si una instrucción admite un operando constante de valor desconocido al compilar, también debe admitir cualquier valor conocido. ¿Por qué utilizar `s` en lugar de `i`? En ocasiones permite generar mejor código.
+
+Por ejemplo, en una instrucción de palabra completa del 68000 se puede usar un operando inmediato. Si su valor va de −128 a 127, se obtiene mejor código cargándolo en un registro y usando dicho registro, porque la carga se puede realizar con `moveq`. Para lograrlo, se define `K` como «cualquier entero fuera del intervalo de −128 a 127» y se especifica `Ks` en las restricciones del operando.
+
+<!-- @cindex @samp{g} in constraint -->
+
+<!-- @item @samp{g} -->
+
+**`g`**
+
+Admite cualquier operando de registro, memoria o entero inmediato, salvo registros que no sean de propósito general.
+
+<!-- @cindex @samp{X} in constraint -->
+
+<!-- @item @samp{X} -->
+
+**`X`**
+
+<!-- Bloque 0231, md.texi 1447–1468 -->
+
+<!-- @ifclear INTERNALS -->
+
+Admite cualquier operando.
+
+<!-- @end ifclear -->
+
+<!-- @cindex @samp{0} in constraint -->
+
+<!-- @cindex digits in constraint -->
+
+<!-- @item @samp{0}, @samp{1}, @samp{2}, @dots{} @samp{9} -->
+
+**`0`, `1`, `2`, … `9`**
+
+Admite un operando que coincida con el operando del número indicado. Si un dígito se combina con letras en la misma alternativa, debe ir al final.
+
+Ese número puede tener más de un dígito: varios dígitos consecutivos se interpretan como un solo entero decimal. Apenas hay posibilidad de ambigüedad, pues hasta ahora nunca se ha querido que `10` indique que coincide con el operando 1 **o** con el 0. Si se desea ese efecto, se pueden usar varias alternativas.
+
+<!-- @cindex matching constraint -->
+
+<!-- @cindex constraint, matching -->
+
+Esto se denomina **restricción de coincidencia**: en realidad, el ensamblador tiene un solo operando que desempeña dos funciones que `asm` distingue.
+
+**Punto de continuación:** bloque `0232`, línea 1473 de `md.texi`. Continúa la restricción de coincidencia con el ejemplo de una instrucción de suma.
+
 
 ---
 

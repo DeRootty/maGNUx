@@ -229,8 +229,16 @@
 | 0221 | extend.texi, 11697–11930, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#plantilla-de-ensamblador) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 | 0222 | extend.texi, 11931–12222, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#operandos-de-salida-de-indicadores) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 | 0223 | extend.texi, 12223–12437, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#elementos-alterados-y-registros-temporales) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0224 | extend.texi, 12438–12761, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#etiquetas-de-salto) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0225 | extend.texi, 12762–13003, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#operandos-de-coma-flotante-de-asm-en-x86) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0226 | extend.texi, 13004–13011, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#modificadores-de-operandos-de-sh) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0227 | md.texi, 1–4, blob 6af646e3e01e369c7e1fe13a0d183e854f225000 | [Capítulo 6](06-extensiones-c.md#6113-restricciones-de-los-operandos-de-asm) | Comentario de procedencia conservado |
+| 0228 | md.texi, 1235–1238, blob 6af646e3e01e369c7e1fe13a0d183e854f225000 | [Capítulo 6](06-extensiones-c.md#6113-restricciones-de-los-operandos-de-asm) | Comentario de procedencia conservado |
+| 0229 | md.texi, 1251–1270, blob 6af646e3e01e369c7e1fe13a0d183e854f225000 | [Capítulo 6](06-extensiones-c.md#6113-restricciones-de-los-operandos-de-asm) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0230 | md.texi, 1283–1440, blob 6af646e3e01e369c7e1fe13a0d183e854f225000 | [Capítulo 6](06-extensiones-c.md#61131-restricciones-simples) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0231 | md.texi, 1447–1468, blob 6af646e3e01e369c7e1fe13a0d183e854f225000 | [Capítulo 6](06-extensiones-c.md#61131-restricciones-simples) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 
-**Próximo:** [0224-06-extend.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/06/0224-06-extend.texi), líneas 12438–12761 (ejemplo `dgemv_kernel_4x4` en 6.11).
+**Próximo:** [0232-06-md.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/06/0232-06-md.texi), líneas 1473–1489 (continuación de la restricción de coincidencia, 6.11.3.1).
 
 La sección 3.20 queda completa según la cola. Los cinco adjuntos 0160–0164 coinciden con la rama de exportación y con el tramo correspondiente del original. Siguen pendientes la revisión humana, el cotejo íntegro con el HTML oficial y la reconstrucción de los índices generales.
 
@@ -255,3 +263,5 @@ El corte 0200–0207 completa AArch64 y avanza hasta los manejadores de interrup
 El corte 0208–0215 completa 6.4 e inicia 6.5 hasta las directivas pragma para renombrar símbolos. Los ocho adjuntos coinciden con la exportación y con el Texinfo de GCC 16.1.0. Se conservan las entradas de índice, las opciones, los 20 ejemplos y las notas de sintaxis de la fuente. Siguen pendientes el cotejo íntegro con el HTML oficial y la revisión humana.
 
 El corte 0216–0223 completa los apartados 6.5–6.10 e inicia 6.11 hasta «Elementos alterados y registros temporales». Los ocho adjuntos coinciden con la exportación y con el Texinfo de GCC 16.1.0. Se conservan las entradas de índice, las opciones y 47 bloques de ejemplos o sintaxis. El ejemplo `dgemv_kernel_4x4` comienza en el bloque siguiente. Se consultó el HTML oficial de `asm` extendido; quedan pendientes el cotejo HTML íntegro y la revisión humana.
+
+El corte 0224–0231 completa el apartado de `asm` extendido y comienza las restricciones de los operandos (6.11.3), incluidas desde `md.texi`. Se cotejaron los ocho adjuntos con la exportación y con GCC 16.1.0; se conservaron los 15 ejemplos, las 83 filas de tablas, las entradas de índice y los comentarios de procedencia. No se incorporaron las ramas exclusivas del manual interno. La frase final se cierra con su breve complemento al comienzo de 0232, sin incorporar su ejemplo. Se consultó el HTML oficial de `asm` extendido y de las restricciones simples; quedan pendientes el cotejo íntegro y la revisión humana.
