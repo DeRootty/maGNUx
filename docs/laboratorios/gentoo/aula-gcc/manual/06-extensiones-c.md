@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0176–0207. El corte precede al atributo `reset` de NDS32 (apartado 6.4). Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/C-Extensions.html).
-**Original:** [extend.texi, líneas 1–8059](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L1-L8059), blob `47e0865c676c76377e411543cf44cea5270b6176`.
+**Estado:** traducción parcial, bloques 0176–0215. El corte precede a las directivas pragma de disposición de estructuras (apartado 6.5). Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/C-Extensions.html).
+**Original:** [extend.texi, líneas 1–10360](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L1-L10360), blob `47e0865c676c76377e411543cf44cea5270b6176`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0176, extend.texi 1–212 -->
@@ -46,7 +46,7 @@ En los modos C90 y C++, GCC también admite como extensiones algunas caracterís
 - [6.2. Extensiones para arrays, uniones y estructuras](#62-extensiones-para-arrays-uniones-y-estructuras) — Extensiones para arrays, estructuras y uniones.
 - [6.3. Espacios de direcciones con nombre](#63-espacios-de-direcciones-con-nombre) — Espacios de direcciones con nombre.
 - [6.4. Atributos específicos de GCC](#64-atributos-específicos-de-gcc) — GCC admite la sintaxis de atributos estándar y la tradicional.
-- Directivas pragma — Directivas pragma admitidas por GCC.
+- [Directivas pragma](#65-directivas-pragma-admitidas-por-gcc) — Directivas pragma admitidas por GCC.
 - Almacenamiento local de hilo — Variables por hilo.
 - OpenMP — Extensiones para multiprocesamiento.
 - OpenACC — Extensiones para descargar código en aceleradores.
@@ -1260,7 +1260,7 @@ Se aplican las mismas restricciones y efectos a los atributos de función, tanto
 
 - [Atributos comunes](#atributos-comunes) — Admitidos en la mayoría de los objetivos.
 - [Atributos específicos del objetivo](#atributos-específicos-del-objetivo) — Admitidos en objetivos concretos.
-- Sintaxis de los atributos — Sintaxis formal de los atributos GNU tradicionales.
+- [Sintaxis de los atributos](#sintaxis-de-atributos-gnu) — Sintaxis formal de los atributos GNU tradicionales.
 
 <!-- @anchor{Common Function Attributes}
 @anchor{Common Variable Attributes}
@@ -4137,18 +4137,18 @@ De esta lista, `used-arg`, `used-gpr-arg`, `all-arg`, `all-gpr-arg`, `leafy-arg`
 - [MIPS](#atributos-de-mips)
 - [MSP430](#atributos-de-msp430)
 - [NDS32](#atributos-de-nds32)
-- Nvidia PTX
-- PowerPC
-- RISC-V
-- RL78
-- RX
-- S/390
-- SH
-- Symbian OS
-- V850
-- Visium
-- x86
-- Xstormy16
+- [Nvidia PTX](#atributos-de-nvidia-ptx)
+- [PowerPC](#atributos-de-powerpc)
+- [RISC-V](#atributos-de-risc-v)
+- [RL78](#atributos-de-rl78)
+- [RX](#atributos-de-rx)
+- [S/390](#atributos-de-s390)
+- [SH](#atributos-de-sh)
+- [Symbian OS](#atributos-de-symbian-os)
+- [V850](#atributos-de-v850)
+- [Visium](#atributos-de-visium)
+- [x86](#atributos-de-x86)
+- [Xstormy16](#atributos-de-xstormy16)
 
 <!-- @anchor{AArch64 Function Attributes}
 @node AArch64 Attributes
@@ -6368,7 +6368,2912 @@ En NDS32 indica que la función es un manejador de interrupciones. El compilador
 <!-- @atindex @code{reset}, NDS32
 @cindex reset handler functions -->
 
-**Punto de continuación:** bloque `0208`, desde la línea 8060 de `extend.texi`, inicio de `reset` en NDS32.
+<!-- Bloque 0208, extend.texi 8060–8338 -->
+
+<!-- @item reset -->
+
+##### `reset`
+
+Este atributo se aplica a funciones.
+
+<!-- @atindex @code{nmi}, NDS32
+@atindex @code{warm}, NDS32 -->
+
+<!-- @item nmi
+@item warm -->
+
+En NDS32 indica que la función es un manejador de reinicio. El compilador genera las secciones correspondientes. Se pueden usar los siguientes atributos para gestionar excepciones adicionales:
+
+- `nmi`: especifica una función definida por el usuario para atender una interrupción no enmascarable (NMI).
+- `warm`: especifica una función definida por el usuario para atender un reinicio en caliente.
+
+<!-- @anchor{Nvidia PTX Function Attributes}
+@anchor{Nvidia PTX Variable Attributes}
+@node Nvidia PTX Attributes
+@subsubsection Nvidia PTX Attributes -->
+
+#### Atributos de Nvidia PTX
+
+El generador de código Nvidia PTX admite los siguientes atributos:
+
+<!-- @atindex @code{kernel}, Nvidia PTX -->
+
+<!-- @item kernel -->
+
+##### `kernel`
+
+Este atributo se aplica a funciones.
+
+La función se compila como una función kernel, es decir, se puede invocar desde el anfitrión mediante la biblioteca de ejecución de CUDA. De forma predeterminada, solo se puede llamar a funciones PTX desde otras funciones PTX.
+
+Las funciones kernel deben devolver `void`.
+
+<!-- @atindex @code{shared}, Nvidia PTX -->
+
+<!-- @item shared -->
+
+##### `shared`
+
+Este atributo se aplica a variables.
+
+Coloca una variable en el espacio de memoria `.shared`. Este espacio es privado de cada conjunto cooperativo de hilos: solo los hilos del mismo bloque comparten la misma instancia de la variable. El entorno de ejecución no inicializa las variables de este espacio.
+
+<!-- @anchor{PowerPC Function Attributes}
+@anchor{PowerPC Type Attributes}
+@anchor{PowerPC Variable Attributes}
+@node PowerPC Attributes
+@subsubsection PowerPC Attributes -->
+
+#### Atributos de PowerPC
+
+El generador de código PowerPC admite los siguientes atributos:
+
+<!-- @cindex indirect calls, PowerPC
+@atindex @code{longcall}, PowerPC
+@atindex @code{shortcall}, PowerPC -->
+
+<!-- @item longcall
+@itemx shortcall -->
+
+##### `longcall`
+
+##### `shortcall`
+
+Estos atributos se aplican a funciones.
+
+`longcall` indica que la función puede estar lejos del punto de llamada y requerir una secuencia de llamada distinta y más costosa. `shortcall` indica que siempre está lo bastante cerca para utilizar la secuencia corta. Ambos prevalecen sobre `-mlongcall` y el ajuste de `#pragma longcall`.
+
+Véanse las [opciones de RS/6000 y PowerPC](03-20-objetivos.md) para determinar cuándo son necesarias las llamadas largas.
+
+<!-- @atindex @code{target}, PowerPC -->
+
+<!-- @item target (@var{options}) -->
+
+##### `target (options)`
+
+Este atributo se aplica a funciones.
+
+Como indican los [atributos comunes](#atributos-comunes), permite especificar opciones de compilación propias del objetivo.
+
+En PowerPC se admiten las siguientes opciones:
+
+<!-- @atindex @code{target("altivec")}, PowerPC -->
+
+<!-- @item altivec
+@itemx no-altivec -->
+
+###### `altivec`
+
+###### `no-altivec`
+
+Permite o impide generar instrucciones AltiVec. En código de 32 bits no se pueden activar sin `-mabi=altivec` en la línea de órdenes.
+
+<!-- @atindex @code{target("cmpb")}, PowerPC -->
+
+<!-- @item cmpb
+@itemx no-cmpb -->
+
+###### `cmpb`
+
+###### `no-cmpb`
+
+Permite o impide generar la instrucción de comparación de bytes de POWER6 y otros procesadores que admiten PowerPC V2.05.
+
+<!-- @atindex @code{target("dlmzb")}, PowerPC -->
+
+<!-- @item dlmzb
+@itemx no-dlmzb -->
+
+###### `dlmzb`
+
+###### `no-dlmzb`
+
+Permite o impide generar la instrucción de búsqueda de cadenas `dlmzb` de IBM 405, 440, 464 y 476, que se genera de forma predeterminada en estos objetivos.
+
+<!-- @atindex @code{target("fprnd")}, PowerPC -->
+
+<!-- @item fprnd
+@itemx no-fprnd -->
+
+###### `fprnd`
+
+###### `no-fprnd`
+
+Permite o impide generar las instrucciones de redondeo de coma flotante a entero de POWER5+ y otros procesadores que admiten PowerPC V2.03.
+
+<!-- @atindex @code{target("hard-dfp")}, PowerPC -->
+
+<!-- @item hard-dfp
+@itemx no-hard-dfp -->
+
+###### `hard-dfp`
+
+###### `no-hard-dfp`
+
+Permite o impide generar las instrucciones de coma flotante decimal de determinados procesadores POWER.
+
+<!-- @atindex @code{target("isel")}, PowerPC -->
+
+<!-- @item isel
+@itemx no-isel -->
+
+###### `isel`
+
+###### `no-isel`
+
+Permite o impide generar la instrucción ISEL.
+
+<!-- @atindex @code{target("mfcrf")}, PowerPC -->
+
+<!-- @item mfcrf
+@itemx no-mfcrf -->
+
+###### `mfcrf`
+
+###### `no-mfcrf`
+
+Permite o impide generar la instrucción de traslado desde un campo del registro de condición de POWER4 y otros procesadores que admiten PowerPC V2.01.
+
+<!-- @atindex @code{target("mulhw")}, PowerPC -->
+
+<!-- @item mulhw
+@itemx no-mulhw -->
+
+###### `mulhw`
+
+###### `no-mulhw`
+
+Permite o impide generar instrucciones de multiplicación y multiplicación con acumulación de media palabra en IBM 405, 440, 464 y 476. Se generan de forma predeterminada para esos objetivos.
+
+<!-- @atindex @code{target("multiple")}, PowerPC -->
+
+<!-- @item multiple
+@itemx no-multiple -->
+
+###### `multiple`
+
+###### `no-multiple`
+
+Permite o impide generar instrucciones de carga y almacenamiento de varias palabras.
+
+<!-- @atindex @code{target("update")}, PowerPC -->
+
+<!-- @item update
+@itemx no-update -->
+
+###### `update`
+
+###### `no-update`
+
+Permite o impide generar instrucciones de carga o almacenamiento que actualizan el registro base a la dirección de memoria calculada.
+
+<!-- @atindex @code{target("popcntb")}, PowerPC -->
+
+<!-- @item popcntb
+@itemx no-popcntb -->
+
+###### `popcntb`
+
+###### `no-popcntb`
+
+Permite o impide generar las instrucciones de recuento de bits activos y estimación del recíproco en coma flotante de doble precisión de POWER5 y otros procesadores que admiten PowerPC V2.02.
+
+<!-- @atindex @code{target("popcntd")}, PowerPC -->
+
+<!-- @item popcntd
+@itemx no-popcntd -->
+
+###### `popcntd`
+
+###### `no-popcntd`
+
+Permite o impide generar la instrucción de recuento de bits activos de POWER7 y otros procesadores que admiten PowerPC V2.06.
+
+<!-- @atindex @code{target("powerpc-gfxopt")}, PowerPC -->
+
+<!-- @item powerpc-gfxopt
+@itemx no-powerpc-gfxopt -->
+
+###### `powerpc-gfxopt`
+
+###### `no-powerpc-gfxopt`
+
+Permite o impide generar las instrucciones opcionales del grupo gráfico de PowerPC, entre ellas la selección de coma flotante.
+
+<!-- @atindex @code{target("powerpc-gpopt")}, PowerPC -->
+
+<!-- @item powerpc-gpopt
+@itemx no-powerpc-gpopt -->
+
+###### `powerpc-gpopt`
+
+###### `no-powerpc-gpopt`
+
+Permite o impide generar las instrucciones opcionales del grupo de propósito general de PowerPC, entre ellas la raíz cuadrada de coma flotante.
+
+<!-- @atindex @code{target("recip-precision")}, PowerPC -->
+
+<!-- @item recip-precision
+@itemx no-recip-precision -->
+
+###### `recip-precision`
+
+###### `no-recip-precision`
+
+Se supone o se deja de suponer que las instrucciones de estimación del recíproco ofrecen mayor precisión que la exigida por la ABI de PowerPC.
+
+<!-- @atindex @code{target("string")}, PowerPC -->
+
+<!-- @item string
+@itemx no-string -->
+
+###### `string`
+
+###### `no-string`
+
+Permite o impide generar instrucciones de carga de cadenas y almacenamiento de palabras de cadena para guardar varios registros y mover bloques pequeños.
+
+<!-- @atindex @code{target("vsx")}, PowerPC -->
+
+<!-- @item vsx
+@itemx no-vsx -->
+
+###### `vsx`
+
+###### `no-vsx`
+
+Permite o impide generar instrucciones vectoriales y escalares (VSX) y habilita funciones incorporadas de acceso más directo a ese juego de instrucciones. En código de 32 bits no se pueden activar VSX ni AltiVec sin `-mabi=altivec` en la línea de órdenes.
+
+<!-- @atindex @code{target("friz")}, PowerPC -->
+
+<!-- @item friz
+@itemx no-friz -->
+
+###### `friz`
+
+###### `no-friz`
+
+Genera o no genera `friz` cuando `-funsafe-math-optimizations` optimiza el redondeo de un valor de coma flotante a un entero de 64 bits y su conversión de vuelta. `friz` no devuelve el mismo valor si el número es demasiado grande para representarse como entero.
+
+<!-- @atindex @code{target("avoid-indexed-addresses")}, PowerPC -->
+
+<!-- @item avoid-indexed-addresses
+@itemx no-avoid-indexed-addresses -->
+
+###### `avoid-indexed-addresses`
+
+###### `no-avoid-indexed-addresses`
+
+Hace que el código intente evitar o no la carga y el almacenamiento con direccionamiento indexado.
+
+<!-- @atindex @code{target("paired")}, PowerPC -->
+
+<!-- @item paired
+@itemx no-paired -->
+
+###### `paired`
+
+###### `no-paired`
+
+Permite o impide generar instrucciones SIMD PAIRED.
+
+<!-- @atindex @code{target("longcall")}, PowerPC -->
+
+<!-- @item longcall
+@itemx no-longcall -->
+
+###### `longcall`
+
+###### `no-longcall`
+
+Genera código suponiendo o no que todas las funciones están lejos y requieren una secuencia de llamada más larga y costosa.
+
+<!-- @atindex @code{target("cpu=@var{CPU}")}, PowerPC -->
+
+Indica la arquitectura para la que se genera el código de la función. Con `target("cpu=power7")`, para código de 32 bits no se generan instrucciones VSX ni AltiVec salvo que se utilice `-mabi=altivec`.
+
+<!-- @atindex @code{target("tune=@var{TUNE}")}, PowerPC -->
+
+Indica la arquitectura para la que se ajusta la función. Si se indica `target("cpu=CPU")` pero no `target("tune=TUNE")`, el compilador optimiza para `CPU`, no con el ajuste predeterminado de la línea de órdenes.
+
+En PowerPC no se integra en línea una función con opciones de objetivo distintas de las de su llamante, salvo que las de la función llamada sean un subconjunto.
+
+<!-- @atindex @code{ms_struct}, PowerPC
+@atindex @code{gcc_struct}, PowerPC -->
+
+<!-- @item ms_struct
+@itemx gcc_struct -->
+
+##### `ms_struct`
+
+##### `gcc_struct`
+
+Estos atributos pueden aplicarse a declaraciones de variables y estructuras.
+
+Véase la documentación de estructuras en [Atributos de x86](#atributos-de-x86).
+
+<!-- @atindex @code{altivec}, PowerPC -->
+
+<!-- @item altivec -->
+
+##### `altivec`
+
+`altivec` se aplica a variables y tipos.
+
+Permite declarar tipos vectoriales AltiVec documentados en el manual de la interfaz de programación de AltiVec. Requiere uno de tres argumentos: `vector__`, `pixel__` (siempre seguido de unsigned short) o `bool__` (siempre seguido de unsigned).
+
+```c
+__attribute__((altivec(vector__)))
+__attribute__((altivec(pixel__))) unsigned short
+__attribute__((altivec(bool__))) unsigned
+```
+
+Estos atributos sirven principalmente para implementar las palabras clave AltiVec `__vector`, `__pixel` y `__bool`.
+
+<!-- @anchor{RISC-V Function Attributes} -->
+
+<!-- Bloque 0209, extend.texi 8339–8639 -->
+
+<!-- @node RISC-V Attributes
+@subsubsection RISC-V Attributes -->
+
+#### Atributos de RISC-V
+
+El generador de código RISC-V admite los siguientes atributos:
+
+<!-- @atindex @code{interrupt}, RISC-V -->
+
+<!-- @item interrupt -->
+
+##### `interrupt`
+
+Este atributo se aplica a funciones.
+
+Indica que la función es un manejador de interrupciones. El compilador genera las secuencias de entrada y salida adecuadas.
+
+Se puede indicar la clase de interrupción mediante un parámetro opcional de `interrupt`, por ejemplo:
+
+```c
+void f (void) __attribute__ ((interrupt ("supervisor")));
+```
+
+Los valores permitidos son `supervisor`, `machine` y `rnmi`. Si no se indica el parámetro, se utiliza `machine`.
+
+<!-- @atindex @code{riscv_vector_cc}, RISC-V -->
+
+<!-- @item riscv_vector_cc -->
+
+##### `riscv_vector_cc`
+
+Este atributo se aplica a funciones.
+
+Fuerza a la función a utilizar la variante vectorial de la convención de llamada.
+
+```c
+void foo() __attribute__((riscv_vector_cc));
+[[riscv::vector_cc]] void foo(); // For C++11 and C23
+```
+
+<!-- @atindex @code{target}, RISC-V -->
+
+<!-- @item target (@var{options}) -->
+
+##### `target (options)`
+
+Este atributo se aplica a funciones.
+
+Como indican los [atributos comunes](#atributos-comunes), permite especificar opciones de compilación propias del objetivo.
+
+RISC-V admite las opciones siguientes. En general, se comportan como sus equivalentes de la línea de órdenes, pero se aplican a cada función. Véanse las [opciones de RISC-V](03-20-objetivos.md).
+
+<!-- @atindex @code{target("arch=")}, RISC-V -->
+
+<!-- @item arch= -->
+
+###### `arch=`
+
+Especifica la versión y las extensiones de arquitectura de la función. Tiene el mismo comportamiento y admite los mismos argumentos que `-march=`. Además, admite una lista de extensiones que se activan al anteponer `+` a su nombre. Por ejemplo, `arch=+zba` activa `zba`. Se pueden activar varias extensiones separándolas con comas, por ejemplo `arch=+zba,+zbb`.
+
+<!-- @atindex @code{target("tune=")}, RISC-V -->
+
+<!-- @item tune= -->
+
+###### `tune=`
+
+Especifica el núcleo para el que se ajusta el rendimiento de la función. Equivale a `-mtune=` en comportamiento y valores permitidos.
+
+<!-- @atindex @code{target("cpu=")}, RISC-V -->
+
+<!-- @item cpu= -->
+
+###### `cpu=`
+
+Especifica tanto el núcleo para el que se ajusta el rendimiento como las características de arquitectura que se usan. Equivale a `-mcpu=` en comportamiento y valores permitidos.
+
+<!-- @atindex @code{target("max-vectorization")}, RISC-V -->
+
+<!-- @item max-vectorization
+@itemx no-max-vectorization -->
+
+###### `max-vectorization`
+
+###### `no-max-vectorization`
+
+`max-vectorization` hace que el vectorizador considere todos los bucles vectoriales más rentables que sus bucles escalares originales al optimizar la función. `no-max-vectorization` desactiva ese comportamiento. Equivale a `-mmax-vectorization` y `-mno-max-vectorization`.
+
+Los atributos de objetivo anteriores se pueden especificar así:
+
+```c
+__attribute__((target("attr-string")))
+int
+f (int a)
+{
+  return a + 5;
+}
+```
+
+`attr-string` es una de las cadenas de atributos especificadas arriba.
+
+Se pueden especificar varios atributos de objetivo de la función separándolos con punto y coma. Por ejemplo:
+
+```c
+__attribute__((target("arch=+zba,+zbb;tune=rocket")))
+int
+foo (int a)
+{
+  return a + 5;
+}
+```
+
+Este ejemplo es válido: compila `foo` con `zba` y `zbb` y ajusta el resultado para `rocket`.
+
+<!-- @anchor{RL78 Function Attributes}
+@anchor{RL78 Variable Attributes}
+@node RL78 Attributes
+@subsubsection RL78 Attributes -->
+
+#### Atributos de RL78
+
+El generador de código RL78 admite los siguientes atributos:
+
+<!-- @atindex @code{interrupt}, RL78
+@atindex @code{brk_interrupt}, RL78 -->
+
+<!-- @item interrupt
+@itemx brk_interrupt -->
+
+##### `interrupt`
+
+##### `brk_interrupt`
+
+Estos atributos se aplican a funciones.
+
+Indican que la función es un manejador de interrupciones. El compilador genera las secuencias de entrada y salida adecuadas.
+
+Utilícese `brk_interrupt` en lugar de `interrupt` para los manejadores destinados al código de operación `BRK`, es decir, los que deben terminar en `RETB` y no en `RETI`.
+
+<!-- @atindex @code{saddr}, RL78 -->
+
+<!-- @item saddr -->
+
+##### `saddr`
+
+Este atributo se aplica a variables.
+
+El generador de código RL78 admite `saddr` para colocar la variable en el área SADDR, que permite un acceso más eficiente que el de la región de memoria predeterminada.
+
+<!-- @anchor{RX Function Attributes}
+@node RX Attributes
+@subsubsection RX Attributes -->
+
+#### Atributos de RX
+
+El generador de código RX admite los siguientes atributos:
+
+<!-- @atindex @code{fast_interrupt}, RX -->
+
+<!-- @item fast_interrupt -->
+
+##### `fast_interrupt`
+
+Este atributo se aplica a funciones.
+
+En RX indica que la función es un manejador de interrupción rápida. Es como `interrupt`, pero retorna mediante `freit` en lugar de `reit`.
+
+<!-- @atindex @code{interrupt}, RX -->
+
+<!-- @item interrupt -->
+
+##### `interrupt`
+
+Este atributo se aplica a funciones.
+
+Indica que la función es un manejador de interrupciones. El compilador genera las secuencias de entrada y salida adecuadas.
+
+En RX y RL78 se pueden especificar uno o más números de vector como argumentos y designar una tabla alternativa por su nombre. Los parámetros se procesan en orden, de modo que un manejador puede asignarse a varias entradas de varias tablas. La cadena especial `"$default"` hace que la función se utilice para las posiciones vacías de la tabla actual.
+
+El ejemplo asigna una función a un vector de la tabla predeterminada. Se pueden usar macros del preprocesador para los nombres simbólicos de vector propios de un chip.
+
+```c
+void __attribute__ ((interrupt (5))) txd1_handler ();
+```
+
+El ejemplo asigna una función a dos posiciones de la tabla predeterminada mediante macros definidas en otro lugar, y la convierte en el valor predeterminado de la tabla `dct`:
+
+```c
+void __attribute__ ((interrupt (RXD1_VECT,RXD2_VECT,"dct","$default")))
+	txd1_handler ();
+```
+
+<!-- @atindex @code{vector}, RX -->
+
+<!-- @item vector -->
+
+##### `vector`
+
+Este atributo se aplica a funciones.
+
+En RX equivale a `interrupt`, incluidos sus parámetros, salvo que la función no se convierte en un manejador de interrupción y conserva la ABI normal de llamadas de C. Véase `interrupt` para la descripción de sus argumentos.
+
+<!-- @anchor{S/390 Function Attributes}
+@node S/390 Attributes
+@subsubsection S/390 Attributes -->
+
+#### Atributos de S/390
+
+Estos atributos se admiten en S/390:
+
+<!-- @atindex @code{hotpatch}, S/390 -->
+
+<!-- @item hotpatch (@var{halfwords-before-function-label},@var{halfwords-after-function-label}) -->
+
+##### `hotpatch (halfwords-before-function-label,halfwords-after-function-label)`
+
+Este atributo se aplica a funciones.
+
+En S/390 System z permite generar un prólogo que admite modificaciones en caliente. El atributo `hotpatch` prevalece sobre `-mhotpatch=` si también se indica. El primer argumento especifica el número de medias palabras que se añaden antes de la etiqueta de función. El segundo, si se indica, especifica las que se añaden después. El máximo para ambos argumentos es 1000000.
+
+Si los dos argumentos valen cero, se desactivan las modificaciones en caliente.
+
+<!-- @atindex @code{target}, S/390 -->
+
+<!-- @item target (@var{options}) -->
+
+##### `target (options)`
+
+Este atributo se aplica a funciones.
+
+Como indican los [atributos comunes](#atributos-comunes), permite configurar opciones de compilación propias del objetivo.
+
+En S/390 se admiten las siguientes opciones:
+
+<!-- @item arch=
+@item tune=
+@item stack-guard=
+@item stack-size=
+@item branch-cost=
+@item warn-framesize=
+@item backchain
+@itemx no-backchain
+@item hard-dfp
+@itemx no-hard-dfp
+@item hard-float
+@itemx soft-float
+@item htm
+@itemx no-htm
+@item vx
+@itemx no-vx
+@item packed-stack
+@itemx no-packed-stack
+@item small-exec
+@itemx no-small-exec
+@item mvcle
+@itemx no-mvcle
+@item warn-dynamicstack
+@itemx no-warn-dynamicstack -->
+
+`arch=`, `tune=`, `stack-guard=`, `stack-size=`, `branch-cost=`, `warn-framesize=`, `backchain`, `no-backchain`, `hard-dfp`, `no-hard-dfp`, `hard-float`, `soft-float`, `htm`, `no-htm`, `vx`, `no-vx`, `packed-stack`, `no-packed-stack`, `small-exec`, `no-small-exec`, `mvcle`, `no-mvcle`, `warn-dynamicstack`, `no-warn-dynamicstack`.
+
+Las opciones funcionan como las de la línea de órdenes de S/390 sin el prefijo `-m`, salvo que no modifican ninguna macro de características. Por ejemplo:
+
+```c
+target("no-vx")
+```
+
+no elimina la definición de la macro `__VEC__`.
+
+<!-- @anchor{SH Function Attributes}
+@node SH Attributes
+@subsubsection SH Attributes -->
+
+#### Atributos de SH
+
+Estos atributos se admiten en la familia SH:
+
+<!-- @atindex @code{function_vector}, SH
+@cindex calling functions through the function vector on SH2A -->
+
+<!-- @item function_vector -->
+
+##### `function_vector`
+
+Este atributo se aplica a funciones.
+
+En SH2A declara que la función debe invocarse mediante direccionamiento relativo a TBR. Su argumento es el número de entrada de la función en la tabla de vectores que incluye todas las funciones direccionables respecto de TBR. Antes de llamar a cualquier función marcada, se debe inicializar TBR para que apunte al comienzo de la tabla, normalmente en la rutina de arranque. La tabla admite hasta 256 entradas. Se usa una instrucción de salto sin retardo propia de SH2A, `JSR/N @(disp8,TBR)`.
+
+En una aplicación, el atributo ahorra al menos 8 bytes de código en la primera llamada a una función y 2 bytes por cada llamada sucesiva a la misma función.
+
+<!-- @atindex @code{interrupt_handler}, SH -->
+
+<!-- Bloque 0210, extend.texi 8640–8913 -->
+
+<!-- @item interrupt_handler -->
+
+##### `interrupt_handler`
+
+Este atributo se aplica a funciones.
+
+Indica que la función es un manejador de interrupciones. El compilador genera las secuencias de entrada y salida adecuadas.
+
+<!-- @atindex @code{nosave_low_regs}, SH -->
+
+<!-- @item nosave_low_regs -->
+
+##### `nosave_low_regs`
+
+Este atributo se aplica a funciones.
+
+En SH indica que una función `interrupt_handler` no debe guardar ni restaurar R0…R7. Se puede usar en objetivos SH3* y SH4* con un segundo banco R0…R7 para manejadores de interrupciones no reentrantes.
+
+<!-- @atindex @code{renesas}, SH -->
+
+<!-- @item renesas -->
+
+##### `renesas`
+
+Este atributo se aplica a funciones.
+
+En SH especifica que la función o estructura sigue la ABI de Renesas.
+
+<!-- @atindex @code{resbank}, SH -->
+
+<!-- @item resbank -->
+
+##### `resbank`
+
+Este atributo se aplica a funciones.
+
+En SH2A habilita el guardado y la restauración de registros a alta velocidad mediante un banco para rutinas `interrupt_handler`. El guardado en el banco ocurre automáticamente después de que la CPU acepte una interrupción que utiliza ese banco.
+
+En el banco se guardan los diecinueve registros de 32 bits (R0 a R14, GBR, MACH, MACL y PR) y el desplazamiento de la dirección de la tabla de vectores. Los bancos se apilan en orden FILO: el primer banco que entra es el último que sale. Se restauran mediante una instrucción RESBANK.
+
+<!-- @atindex @code{sp_switch}, SH -->
+
+<!-- @item sp_switch -->
+
+##### `sp_switch`
+
+Este atributo se aplica a funciones.
+
+En SH indica que una función `interrupt_handler` debe cambiar a otra pila. Su argumento es una cadena que nombra la variable global que contiene la dirección de la pila alternativa.
+
+```c
+void *alt_stack;
+void f () __attribute__ ((interrupt_handler,
+                          sp_switch ("alt_stack")));
+```
+
+<!-- @atindex @code{trap_exit}, SH -->
+
+<!-- @item trap_exit -->
+
+##### `trap_exit`
+
+Este atributo se aplica a funciones.
+
+En SH hace que un `interrupt_handler` retorne mediante `trapa` en vez de `rte`. El argumento entero indica el número de trampa.
+
+<!-- @atindex @code{trapa_handler}, SH -->
+
+<!-- @item trapa_handler -->
+
+##### `trapa_handler`
+
+Este atributo se aplica a funciones.
+
+En SH se parece a `interrupt_handler`, pero no guarda ni restaura todos los registros.
+
+<!-- @anchor{Symbian OS Function Attributes}
+@node Symbian OS Attributes
+@subsubsection Symbian OS Attributes -->
+
+#### Atributos de Symbian OS
+
+Véanse los [atributos de Microsoft Windows](#atributos-de-microsoft-windows) para `dllexport` y `dllimport`.
+
+<!-- @anchor{V850 Function Attributes}
+@anchor{V850 Variable Attributes}
+@node V850 Attributes
+@subsubsection V850 Attributes -->
+
+#### Atributos de V850
+
+El generador de código V850 admite los siguientes atributos:
+
+<!-- @atindex @code{interrupt}, V850
+@atindex @code{interrupt_handler}, V850 -->
+
+<!-- @item interrupt
+@itemx interrupt_handler -->
+
+##### `interrupt`
+
+##### `interrupt_handler`
+
+Estos atributos se aplican a funciones.
+
+Indican que la función es un manejador de interrupciones. El compilador genera las secuencias de entrada y salida adecuadas si está presente cualquiera de ellos.
+
+<!-- @atindex @code{sda}, V850 -->
+
+<!-- @item sda -->
+
+##### `sda`
+
+Este atributo se aplica a variables.
+
+Coloca explícitamente la variable en el área de datos pequeños, con capacidad de hasta 64 kilobytes.
+
+<!-- @atindex @code{tda}, V850 -->
+
+<!-- @item tda -->
+
+##### `tda`
+
+Este atributo se aplica a variables.
+
+Coloca explícitamente la variable en el área de datos diminutos, con capacidad total de 256 bytes.
+
+<!-- @atindex @code{zda}, V850 -->
+
+<!-- @item zda -->
+
+##### `zda`
+
+Este atributo se aplica a variables.
+
+Coloca explícitamente la variable en los primeros 32 kilobytes de memoria.
+
+<!-- @anchor{Visium Function Attributes}
+@node Visium Attributes
+@subsubsection Visium Attributes -->
+
+#### Atributos de Visium
+
+El generador de código Visium admite los siguientes atributos:
+
+<!-- @atindex @code{interrupt}, Visium -->
+
+<!-- @item interrupt -->
+
+##### `interrupt`
+
+Este atributo se aplica a funciones.
+
+Indica que la función es un manejador de interrupciones. El compilador genera las secuencias de entrada y salida adecuadas.
+
+<!-- @anchor{x86 Function Attributes}
+@anchor{x86 Type Attributes}
+@anchor{x86 Variable Attributes}
+@node x86 Attributes
+@subsubsection x86 Attributes -->
+
+#### Atributos de x86
+
+El generador de código x86 admite los siguientes atributos:
+
+<!-- @atindex @code{cdecl}, x86-32
+@cindex functions that pop the argument stack on x86-32
+@opindex mrtd -->
+
+<!-- @item cdecl -->
+
+##### `cdecl`
+
+Este atributo se aplica a funciones.
+
+En x86-32, `cdecl` hace que el compilador suponga que la función llamante retira de la pila el espacio usado para pasar los argumentos. Es útil para anular `-mrtd`.
+
+<!-- @atindex @code{fastcall}, x86-32
+@cindex functions that pop the argument stack on x86-32 -->
+
+<!-- @item fastcall -->
+
+##### `fastcall`
+
+Este atributo se aplica a funciones.
+
+En x86-32, `fastcall` pasa el primer argumento, si es de tipo entero, en ECX, y el segundo, si es de tipo entero, en EDX. Los argumentos posteriores y los de otros tipos se pasan en la pila. La función llamada retira de la pila los argumentos. Si el número de argumentos es variable, todos se pasan en la pila.
+
+<!-- @atindex @code{thiscall}, x86-32
+@cindex functions that pop the argument stack on x86-32 -->
+
+<!-- @item thiscall -->
+
+##### `thiscall`
+
+Este atributo se aplica a funciones.
+
+En x86-32, `thiscall` pasa el primer argumento, si es de tipo entero, en ECX. Los argumentos posteriores y los de otros tipos se pasan en la pila. La función llamada retira de la pila los argumentos. Si el número de argumentos es variable, todos se pasan en la pila. `thiscall` está pensado para funciones miembro no estáticas de C++. Como extensión GCC, se puede usar esta convención en funciones de C y métodos miembro estáticos.
+
+<!-- @atindex @code{ms_abi}, x86
+@atindex @code{sysv_abi}, x86 -->
+
+<!-- @item ms_abi
+@itemx sysv_abi -->
+
+##### `ms_abi`
+
+##### `sysv_abi`
+
+Estos atributos se aplican a funciones.
+
+En x86 de 32 y 64 bits, un atributo de ABI determina la convención de llamada de una función. `ms_abi` selecciona la ABI de Microsoft; `sysv_abi` selecciona la ABI ELF de System V, utilizada en GNU/Linux y otros sistemas. La ABI de Microsoft es la predeterminada en Windows, y la ABI ELF de System V en los demás sistemas.
+
+Actualmente, `ms_abi` para Microsoft Windows de 64 bits necesita `-maccumulate-outgoing-args`.
+
+<!-- @atindex @code{callee_pop_aggregate_return}, x86 -->
+
+<!-- @item callee_pop_aggregate_return (@var{number}) -->
+
+##### `callee_pop_aggregate_return (number)`
+
+Este atributo se aplica a funciones.
+
+En x86-32 controla el retorno de agregados en memoria. Si corresponde al llamante retirar el puntero oculto junto al resto de los argumentos, indíquese cero en `number`; si corresponde a la función llamada, indíquese uno.
+
+La ABI predeterminada de x86-32 presupone que la función llamada retira de la pila el puntero oculto. En Microsoft Windows para x86-32, el compilador presupone que lo retira la función llamante.
+
+<!-- @atindex @code{ms_hook_prologue}, x86 -->
+
+<!-- @item ms_hook_prologue -->
+
+##### `ms_hook_prologue`
+
+Este atributo se aplica a funciones.
+
+En x86 de 32 y 64 bits permite que GCC genere el prólogo modificable en caliente que se usa en las funciones Win32 de Microsoft Windows XP Service Pack 2 y posteriores.
+
+<!-- @atindex @code{regparm}, x86
+@cindex functions that are passed arguments in registers on x86-32 -->
+
+<!-- @item regparm (@var{number}) -->
+
+##### `regparm (number)`
+
+Este atributo se aplica a funciones.
+
+En x86-32, `regparm` hace que los argumentos de tipo entero, del primero al indicado por `number`, se pasen en EAX, EDX y ECX en lugar de la pila. En funciones de número de argumentos variable, todos los argumentos siguen pasándose en la pila.
+
+En algunos sistemas ELF, este atributo no es adecuado para funciones globales de bibliotecas compartidas con vinculación diferida, que es el valor predeterminado. La primera llamada pasa por el código de resolución del cargador, que puede suponer que EAX, EDX y ECX se pueden alterar, como indica la convención habitual. Solaris 8 se ve afectado. Se considera que los sistemas con la biblioteca de C de GNU 2.1 o posterior y FreeBSD no presentan el problema porque sus cargadores guardan esos registros. Para evitar el problema, se puede desactivar la vinculación diferida mediante el enlazador o el cargador.
+
+<!-- @atindex @code{sseregparm}, x86 -->
+
+<!-- @item sseregparm -->
+
+##### `sseregparm`
+
+Este atributo se aplica a funciones.
+
+En x86-32 con SSE, `sseregparm` hace que se pasen hasta tres argumentos de coma flotante en registros SSE en vez de la pila. Las funciones variádicas siguen pasando todos sus argumentos de coma flotante en la pila.
+
+<!-- @atindex @code{force_align_arg_pointer}, x86 -->
+
+<!-- @item force_align_arg_pointer -->
+
+##### `force_align_arg_pointer`
+
+Este atributo se aplica a funciones.
+
+En x86 se puede aplicar `force_align_arg_pointer` a definiciones de funciones individuales. Se generan un prólogo y un epílogo alternativos para realinear la pila si es necesario. Permite combinar código antiguo que se ejecuta con una pila alineada a 4 bytes con código moderno que la mantiene alineada a 16 bytes para SSE.
+
+<!-- @atindex @code{stdcall}, x86-32
+@cindex functions that pop the argument stack on x86-32 -->
+
+<!-- @item stdcall -->
+
+##### `stdcall`
+
+Este atributo se aplica a funciones.
+
+En x86-32, `stdcall` hace que el compilador suponga que la función llamada retira de la pila el espacio de los argumentos, salvo si acepta un número variable de argumentos.
+
+<!-- @atindex @code{no_callee_saved_registers}, x86 -->
+
+<!-- Bloque 0211, extend.texi 8914–9260 -->
+
+<!-- @item no_callee_saved_registers -->
+
+##### `no_callee_saved_registers`
+
+Este atributo se aplica a funciones.
+
+Indica que la función no preserva registros. Es decir, puede usar todos los registros como temporales excepto los punteros de pila y de marco. Por ejemplo, sirve para funciones que se llaman desde una rutina de enlace de un manejador de interrupciones escrita en ensamblador que preserva todos los registros y retorna de la interrupción.
+
+<!-- @atindex @code{preserve_none}, x86 -->
+
+<!-- @item preserve_none -->
+
+##### `preserve_none`
+
+Este atributo se aplica a funciones.
+
+Es similar a `no_callee_saved_registers`. En x86-64, r12, r13, r14, r15, rdi y rsi se usan para pasar parámetros enteros y esta convención de llamada puede cambiar.
+
+<!-- @atindex @code{no_caller_saved_registers}, x86 -->
+
+<!-- @item no_caller_saved_registers -->
+
+##### `no_caller_saved_registers`
+
+Este atributo se aplica a funciones.
+
+Indica que la función llamante no tiene que preservar registros: los preserva todos la función llamada. Por ejemplo, se puede aplicar a una función que se invoca desde un manejador de interrupciones. El compilador genera secuencias adecuadas de entrada y salida para guardar y restaurar los registros modificados excepto EFLAGS. Como GCC no preserva YMM ni ZMM, `no_caller_saved_registers` no se puede usar en funciones con AVX habilitado. El atributo tampoco preserva los registros MMX ni x87.
+
+<!-- @atindex @code{interrupt}, x86 -->
+
+<!-- @item interrupt -->
+
+##### `interrupt`
+
+Este atributo se aplica a funciones.
+
+Indica que se trata de un manejador de interrupciones o de excepciones, según sus parámetros, como se explica a continuación. El compilador genera las secuencias de entrada y salida adecuadas y utiliza `IRET` en vez de `RET` para retornar del manejador de interrupciones. El compilador preserva los registros, salvo EFLAGS, que restaura `IRET`. Como GCC no preserva el estado SSE, MMX ni x87, los manejadores de interrupciones y excepciones se deben compilar con `-mgeneral-regs-only`.
+
+Todo código que pueda ser interrumpido sin cambio de pila debe compilarse con `-mno-red-zone`, porque por diseño del hardware los manejadores pueden y van a acceder a la zona roja.
+
+Un manejador de interrupciones se debe declarar con un argumento puntero obligatorio:
+
+```c
+struct interrupt_frame;
+
+__attribute__ ((interrupt))
+void
+f (struct interrupt_frame *frame)
+{
+}
+```
+
+Es necesario definir `struct interrupt_frame` como indica el manual del procesador.
+
+Los manejadores de excepciones se distinguen de los de interrupciones en que el sistema apila un código de error. Su declaración es similar, pero con una firma obligatoria distinta. El compilador retira el código de error de la pila antes de `IRET`.
+
+```c
+#ifdef __x86_64__
+typedef unsigned long long int uword_t;
+#else
+typedef unsigned int uword_t;
+#endif
+
+struct interrupt_frame;
+
+__attribute__ ((interrupt))
+void
+f (struct interrupt_frame *frame, uword_t error_code)
+{
+  ...
+}
+```
+
+Los manejadores de excepciones solo deben usarse cuando la excepción apila un código de error. En los demás casos se debe utilizar un manejador de interrupciones. Si se usa el tipo equivocado, el sistema falla.
+
+<!-- @atindex @code{target}, x86 -->
+
+<!-- @item target (@var{options}) -->
+
+##### `target (options)`
+
+Este atributo se aplica a funciones.
+
+Como indican los [atributos comunes](#atributos-comunes), permite especificar opciones de compilación propias del objetivo.
+
+<!-- @atindex @code{target("3dnow")}, x86 -->
+
+<!-- @item 3dnow
+@itemx no-3dnow -->
+
+###### `3dnow`
+
+###### `no-3dnow`
+
+En x86 se permiten las opciones siguientes.
+
+Activa o desactiva la generación de instrucciones 3DNow!.
+
+<!-- @atindex @code{target("3dnowa")}, x86 -->
+
+<!-- @item 3dnowa
+@itemx no-3dnowa -->
+
+###### `3dnowa`
+
+###### `no-3dnowa`
+
+Activa o desactiva la generación de instrucciones 3DNow! mejoradas.
+
+<!-- @atindex @code{target("abm")}, x86 -->
+
+<!-- @item abm
+@itemx no-abm -->
+
+###### `abm`
+
+###### `no-abm`
+
+Activa o desactiva la generación de instrucciones avanzadas de manipulación de bits.
+
+<!-- @atindex @code{target("adx")}, x86 -->
+
+<!-- @item adx
+@itemx no-adx -->
+
+###### `adx`
+
+###### `no-adx`
+
+Activa o desactiva la generación de instrucciones ADX.
+
+<!-- @atindex @code{target("aes")}, x86 -->
+
+<!-- @item aes
+@itemx no-aes -->
+
+###### `aes`
+
+###### `no-aes`
+
+Activa o desactiva la generación de instrucciones AES.
+
+<!-- @atindex @code{target("avx")}, x86 -->
+
+<!-- @item avx
+@itemx no-avx -->
+
+###### `avx`
+
+###### `no-avx`
+
+Activa o desactiva la generación de instrucciones AVX.
+
+<!-- @atindex @code{target("avx2")}, x86 -->
+
+<!-- @item avx2
+@itemx no-avx2 -->
+
+###### `avx2`
+
+###### `no-avx2`
+
+Activa o desactiva la generación de instrucciones AVX2.
+
+<!-- @atindex @code{target("avx512bitalg")}, x86 -->
+
+<!-- @item avx512bitalg
+@itemx no-avx512bitalg -->
+
+###### `avx512bitalg`
+
+###### `no-avx512bitalg`
+
+Activa o desactiva la generación de instrucciones AVX512BITALG.
+
+<!-- @atindex @code{target("avx512bw")}, x86 -->
+
+<!-- @item avx512bw
+@itemx no-avx512bw -->
+
+###### `avx512bw`
+
+###### `no-avx512bw`
+
+Activa o desactiva la generación de instrucciones AVX512BW.
+
+<!-- @atindex @code{target("avx512cd")}, x86 -->
+
+<!-- @item avx512cd
+@itemx no-avx512cd -->
+
+###### `avx512cd`
+
+###### `no-avx512cd`
+
+Activa o desactiva la generación de instrucciones AVX512CD.
+
+<!-- @atindex @code{target("avx512dq")}, x86 -->
+
+<!-- @item avx512dq
+@itemx no-avx512dq -->
+
+###### `avx512dq`
+
+###### `no-avx512dq`
+
+Activa o desactiva la generación de instrucciones AVX512DQ.
+
+<!-- @atindex @code{target("avx512er")}, x86 -->
+
+<!-- @item avx512er
+@itemx no-avx512er -->
+
+###### `avx512er`
+
+###### `no-avx512er`
+
+Activa o desactiva la generación de instrucciones AVX512ER.
+
+<!-- @atindex @code{target("avx512f")}, x86 -->
+
+<!-- @item avx512f
+@itemx no-avx512f -->
+
+###### `avx512f`
+
+###### `no-avx512f`
+
+Activa o desactiva la generación de instrucciones AVX512F.
+
+<!-- @atindex @code{target("avx512ifma")}, x86 -->
+
+<!-- @item avx512ifma
+@itemx no-avx512ifma -->
+
+###### `avx512ifma`
+
+###### `no-avx512ifma`
+
+Activa o desactiva la generación de instrucciones AVX512IFMA.
+
+<!-- @atindex @code{target("avx512vbmi")}, x86 -->
+
+<!-- @item avx512vbmi
+@itemx no-avx512vbmi -->
+
+###### `avx512vbmi`
+
+###### `no-avx512vbmi`
+
+Activa o desactiva la generación de instrucciones AVX512VBMI.
+
+<!-- @atindex @code{target("avx512vbmi2")}, x86 -->
+
+<!-- @item avx512vbmi2
+@itemx no-avx512vbmi2 -->
+
+###### `avx512vbmi2`
+
+###### `no-avx512vbmi2`
+
+Activa o desactiva la generación de instrucciones AVX512VBMI2.
+
+<!-- @atindex @code{target("avx512vl")}, x86 -->
+
+<!-- @item avx512vl
+@itemx no-avx512vl -->
+
+###### `avx512vl`
+
+###### `no-avx512vl`
+
+Activa o desactiva la generación de instrucciones AVX512VL.
+
+<!-- @atindex @code{target("avx512vnni")}, x86 -->
+
+<!-- @item avx512vnni
+@itemx no-avx512vnni -->
+
+###### `avx512vnni`
+
+###### `no-avx512vnni`
+
+Activa o desactiva la generación de instrucciones AVX512VNNI.
+
+<!-- @atindex @code{target("avx512vpopcntdq")}, x86 -->
+
+<!-- @item avx512vpopcntdq
+@itemx no-avx512vpopcntdq -->
+
+###### `avx512vpopcntdq`
+
+###### `no-avx512vpopcntdq`
+
+Activa o desactiva la generación de instrucciones AVX512VPOPCNTDQ.
+
+<!-- @atindex @code{target("bmi")}, x86 -->
+
+<!-- @item bmi
+@itemx no-bmi -->
+
+###### `bmi`
+
+###### `no-bmi`
+
+Activa o desactiva la generación de instrucciones BMI.
+
+<!-- @atindex @code{target("bmi2")}, x86 -->
+
+<!-- @item bmi2
+@itemx no-bmi2 -->
+
+###### `bmi2`
+
+###### `no-bmi2`
+
+Activa o desactiva la generación de instrucciones BMI2.
+
+<!-- @atindex @code{target("cldemote")}, x86 -->
+
+<!-- @item cldemote
+@itemx no-cldemote -->
+
+###### `cldemote`
+
+###### `no-cldemote`
+
+Activa o desactiva la generación de instrucciones CLDEMOTE.
+
+<!-- @atindex @code{target("clflushopt")}, x86 -->
+
+<!-- @item clflushopt
+@itemx no-clflushopt -->
+
+###### `clflushopt`
+
+###### `no-clflushopt`
+
+Activa o desactiva la generación de instrucciones CLFLUSHOPT.
+
+<!-- @atindex @code{target("clwb")}, x86 -->
+
+<!-- @item clwb
+@itemx no-clwb -->
+
+###### `clwb`
+
+###### `no-clwb`
+
+Activa o desactiva la generación de instrucciones CLWB.
+
+<!-- @atindex @code{target("clzero")}, x86 -->
+
+<!-- @item clzero
+@itemx no-clzero -->
+
+###### `clzero`
+
+###### `no-clzero`
+
+Activa o desactiva la generación de instrucciones CLZERO.
+
+<!-- @atindex @code{target("crc32")}, x86 -->
+
+<!-- @item crc32
+@itemx no-crc32 -->
+
+###### `crc32`
+
+###### `no-crc32`
+
+Activa o desactiva la generación de instrucciones CRC32.
+
+<!-- @atindex @code{target("cx16")}, x86 -->
+
+<!-- @item cx16
+@itemx no-cx16 -->
+
+###### `cx16`
+
+###### `no-cx16`
+
+Activa o desactiva la generación de instrucciones CMPXCHG16B.
+
+<!-- @atindex @code{target("default")}, x86 -->
+
+<!-- @item default -->
+
+###### `default`
+
+Véase [Varias versiones de una función](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Function-Multiversioning.html), donde se usa para establecer la versión predeterminada de una función.
+
+<!-- @atindex @code{target("f16c")}, x86 -->
+
+<!-- @item f16c
+@itemx no-f16c -->
+
+###### `f16c`
+
+###### `no-f16c`
+
+Activa o desactiva la generación de instrucciones F16C.
+
+<!-- @atindex @code{target("fma")}, x86 -->
+
+<!-- @item fma
+@itemx no-fma -->
+
+###### `fma`
+
+###### `no-fma`
+
+Activa o desactiva la generación de instrucciones FMA.
+
+<!-- @atindex @code{target("fma4")}, x86 -->
+
+<!-- @item fma4
+@itemx no-fma4 -->
+
+###### `fma4`
+
+###### `no-fma4`
+
+Activa o desactiva la generación de instrucciones FMA4.
+
+<!-- @atindex @code{target("fsgsbase")}, x86 -->
+
+<!-- @item fsgsbase
+@itemx no-fsgsbase -->
+
+###### `fsgsbase`
+
+###### `no-fsgsbase`
+
+Activa o desactiva la generación de instrucciones FSGSBASE.
+
+<!-- @atindex @code{target("fxsr")}, x86 -->
+
+<!-- @item fxsr
+@itemx no-fxsr -->
+
+###### `fxsr`
+
+###### `no-fxsr`
+
+Activa o desactiva la generación de instrucciones FXSR.
+
+<!-- @atindex @code{target("gfni")}, x86 -->
+
+<!-- @item gfni
+@itemx no-gfni -->
+
+###### `gfni`
+
+###### `no-gfni`
+
+Activa o desactiva la generación de instrucciones GFNI.
+
+<!-- @atindex @code{target("hle")}, x86 -->
+
+<!-- @item hle
+@itemx no-hle -->
+
+###### `hle`
+
+###### `no-hle`
+
+Activa o desactiva la generación de prefijos de instrucción HLE.
+
+<!-- @atindex @code{target("lwp")}, x86 -->
+
+<!-- @item lwp
+@itemx no-lwp -->
+
+###### `lwp`
+
+###### `no-lwp`
+
+Activa o desactiva la generación de instrucciones LWP.
+
+<!-- @atindex @code{target("lzcnt")}, x86 -->
+
+<!-- @item lzcnt
+@itemx no-lzcnt -->
+
+###### `lzcnt`
+
+###### `no-lzcnt`
+
+Activa o desactiva la generación de instrucciones LZCNT.
+
+<!-- @atindex @code{target("mmx")}, x86 -->
+
+<!-- @item mmx
+@itemx no-mmx -->
+
+###### `mmx`
+
+###### `no-mmx`
+
+Activa o desactiva la generación de instrucciones MMX.
+
+<!-- @atindex @code{target("movbe")}, x86 -->
+
+<!-- @item movbe
+@itemx no-movbe -->
+
+###### `movbe`
+
+###### `no-movbe`
+
+Activa o desactiva la generación de instrucciones MOVBE.
+
+<!-- @atindex @code{target("movdir64b")}, x86 -->
+
+<!-- @item movdir64b
+@itemx no-movdir64b -->
+
+###### `movdir64b`
+
+###### `no-movdir64b`
+
+Activa o desactiva la generación de instrucciones MOVDIR64B.
+
+<!-- @atindex @code{target("movdiri")}, x86 -->
+
+<!-- @item movdiri
+@itemx no-movdiri -->
+
+###### `movdiri`
+
+###### `no-movdiri`
+
+Activa o desactiva la generación de instrucciones MOVDIRI.
+
+<!-- @atindex @code{target("mwait")}, x86 -->
+
+<!-- @item mwait
+@itemx no-mwait -->
+
+###### `mwait`
+
+###### `no-mwait`
+
+Activa o desactiva la generación de instrucciones MWAIT y MONITOR.
+
+<!-- @atindex @code{target("mwaitx")}, x86 -->
+
+<!-- @item mwaitx
+@itemx no-mwaitx -->
+
+###### `mwaitx`
+
+###### `no-mwaitx`
+
+Activa o desactiva la generación de instrucciones MWAITX.
+
+<!-- @atindex @code{target("pclmul")}, x86 -->
+
+<!-- @item pclmul
+@itemx no-pclmul -->
+
+###### `pclmul`
+
+###### `no-pclmul`
+
+Activa o desactiva la generación de instrucciones PCLMUL.
+
+<!-- @atindex @code{target("pconfig")}, x86 -->
+
+<!-- @item pconfig
+@itemx no-pconfig -->
+
+###### `pconfig`
+
+###### `no-pconfig`
+
+Activa o desactiva la generación de instrucciones PCONFIG.
+
+<!-- @atindex @code{target("pku")}, x86 -->
+
+<!-- @item pku
+@itemx no-pku -->
+
+###### `pku`
+
+###### `no-pku`
+
+Activa o desactiva la generación de instrucciones PKU.
+
+<!-- @atindex @code{target("popcnt")}, x86 -->
+
+<!-- @item popcnt
+@itemx no-popcnt -->
+
+###### `popcnt`
+
+###### `no-popcnt`
+
+Activa o desactiva la generación de la instrucción POPCNT.
+
+<!-- @atindex @code{target("prfchw")}, x86 -->
+
+<!-- @item prfchw
+@itemx no-prfchw -->
+
+###### `prfchw`
+
+###### `no-prfchw`
+
+Activa o desactiva la generación de la instrucción PREFETCHW.
+
+<!-- @atindex @code{target("ptwrite")}, x86 -->
+
+<!-- Bloque 0212, extend.texi 9261–9622 -->
+
+<!-- @item ptwrite
+@itemx no-ptwrite -->
+
+###### `ptwrite`
+
+###### `no-ptwrite`
+
+Activa o desactiva la generación de instrucciones PTWRITE.
+
+<!-- @atindex @code{target("rdpid")}, x86 -->
+
+<!-- @item rdpid
+@itemx no-rdpid -->
+
+###### `rdpid`
+
+###### `no-rdpid`
+
+Activa o desactiva la generación de instrucciones RDPID.
+
+<!-- @atindex @code{target("rdrnd")}, x86 -->
+
+<!-- @item rdrnd
+@itemx no-rdrnd -->
+
+###### `rdrnd`
+
+###### `no-rdrnd`
+
+Activa o desactiva la generación de instrucciones RDRND.
+
+<!-- @atindex @code{target("rdseed")}, x86 -->
+
+<!-- @item rdseed
+@itemx no-rdseed -->
+
+###### `rdseed`
+
+###### `no-rdseed`
+
+Activa o desactiva la generación de instrucciones RDSEED.
+
+<!-- @atindex @code{target("rtm")}, x86 -->
+
+<!-- @item rtm
+@itemx no-rtm -->
+
+###### `rtm`
+
+###### `no-rtm`
+
+Activa o desactiva la generación de instrucciones RTM.
+
+<!-- @atindex @code{target("sahf")}, x86 -->
+
+<!-- @item sahf
+@itemx no-sahf -->
+
+###### `sahf`
+
+###### `no-sahf`
+
+Activa o desactiva la generación de instrucciones SAHF.
+
+<!-- @atindex @code{target("sgx")}, x86 -->
+
+<!-- @item sgx
+@itemx no-sgx -->
+
+###### `sgx`
+
+###### `no-sgx`
+
+Activa o desactiva la generación de instrucciones SGX.
+
+<!-- @atindex @code{target("sha")}, x86 -->
+
+<!-- @item sha
+@itemx no-sha -->
+
+###### `sha`
+
+###### `no-sha`
+
+Activa o desactiva la generación de instrucciones SHA.
+
+<!-- @atindex @code{target("shstk")}, x86 -->
+
+<!-- @item shstk
+@itemx no-shstk -->
+
+###### `shstk`
+
+###### `no-shstk`
+
+Activa o desactiva las funciones incorporadas de pila sombra de CET.
+
+<!-- @atindex @code{target("sse")}, x86 -->
+
+<!-- @item sse
+@itemx no-sse -->
+
+###### `sse`
+
+###### `no-sse`
+
+Activa o desactiva la generación de instrucciones SSE.
+
+<!-- @atindex @code{target("sse2")}, x86 -->
+
+<!-- @item sse2
+@itemx no-sse2 -->
+
+###### `sse2`
+
+###### `no-sse2`
+
+Activa o desactiva la generación de instrucciones SSE2.
+
+<!-- @atindex @code{target("sse3")}, x86 -->
+
+<!-- @item sse3
+@itemx no-sse3 -->
+
+###### `sse3`
+
+###### `no-sse3`
+
+Activa o desactiva la generación de instrucciones SSE3.
+
+<!-- @atindex @code{target("sse4")}, x86 -->
+
+<!-- @item sse4
+@itemx no-sse4 -->
+
+###### `sse4`
+
+###### `no-sse4`
+
+Activa o desactiva la generación de instrucciones SSE4 (SSE4.1 y SSE4.2).
+
+<!-- @atindex @code{target("sse4.1")}, x86 -->
+
+<!-- @item sse4.1
+@itemx no-sse4.1 -->
+
+###### `sse4.1`
+
+###### `no-sse4.1`
+
+Activa o desactiva la generación de instrucciones SSE4.1.
+
+<!-- @atindex @code{target("sse4.2")}, x86 -->
+
+<!-- @item sse4.2
+@itemx no-sse4.2 -->
+
+###### `sse4.2`
+
+###### `no-sse4.2`
+
+Activa o desactiva la generación de instrucciones SSE4.2.
+
+<!-- @atindex @code{target("sse4a")}, x86 -->
+
+<!-- @item sse4a
+@itemx no-sse4a -->
+
+###### `sse4a`
+
+###### `no-sse4a`
+
+Activa o desactiva la generación de instrucciones SSE4A.
+
+<!-- @atindex @code{target("ssse3")}, x86 -->
+
+<!-- @item ssse3
+@itemx no-ssse3 -->
+
+###### `ssse3`
+
+###### `no-ssse3`
+
+Activa o desactiva la generación de instrucciones SSSE3.
+
+<!-- @atindex @code{target("tbm")}, x86 -->
+
+<!-- @item tbm
+@itemx no-tbm -->
+
+###### `tbm`
+
+###### `no-tbm`
+
+Activa o desactiva la generación de instrucciones TBM.
+
+<!-- @atindex @code{target("vaes")}, x86 -->
+
+<!-- @item vaes
+@itemx no-vaes -->
+
+###### `vaes`
+
+###### `no-vaes`
+
+Activa o desactiva la generación de instrucciones VAES.
+
+<!-- @atindex @code{target("vpclmulqdq")}, x86 -->
+
+<!-- @item vpclmulqdq
+@itemx no-vpclmulqdq -->
+
+###### `vpclmulqdq`
+
+###### `no-vpclmulqdq`
+
+Activa o desactiva la generación de instrucciones VPCLMULQDQ.
+
+<!-- @atindex @code{target("waitpkg")}, x86 -->
+
+<!-- @item waitpkg
+@itemx no-waitpkg -->
+
+###### `waitpkg`
+
+###### `no-waitpkg`
+
+Activa o desactiva la generación de instrucciones WAITPKG.
+
+<!-- @atindex @code{target("wbnoinvd")}, x86 -->
+
+<!-- @item wbnoinvd
+@itemx no-wbnoinvd -->
+
+###### `wbnoinvd`
+
+###### `no-wbnoinvd`
+
+Activa o desactiva la generación de instrucciones WBNOINVD.
+
+<!-- @atindex @code{target("xop")}, x86 -->
+
+<!-- @item xop
+@itemx no-xop -->
+
+###### `xop`
+
+###### `no-xop`
+
+Activa o desactiva la generación de instrucciones XOP.
+
+<!-- @atindex @code{target("xsave")}, x86 -->
+
+<!-- @item xsave
+@itemx no-xsave -->
+
+###### `xsave`
+
+###### `no-xsave`
+
+Activa o desactiva la generación de instrucciones XSAVE.
+
+<!-- @atindex @code{target("xsavec")}, x86 -->
+
+<!-- @item xsavec
+@itemx no-xsavec -->
+
+###### `xsavec`
+
+###### `no-xsavec`
+
+Activa o desactiva la generación de instrucciones XSAVEC.
+
+<!-- @atindex @code{target("xsaveopt")}, x86 -->
+
+<!-- @item xsaveopt
+@itemx no-xsaveopt -->
+
+###### `xsaveopt`
+
+###### `no-xsaveopt`
+
+Activa o desactiva la generación de instrucciones XSAVEOPT.
+
+<!-- @atindex @code{target("xsaves")}, x86 -->
+
+<!-- @item xsaves
+@itemx no-xsaves -->
+
+###### `xsaves`
+
+###### `no-xsaves`
+
+Activa o desactiva la generación de instrucciones XSAVES.
+
+<!-- @atindex @code{target("amx-tile")}, x86 -->
+
+<!-- @item amx-tile
+@itemx no-amx-tile -->
+
+###### `amx-tile`
+
+###### `no-amx-tile`
+
+Activa o desactiva la generación de instrucciones AMX-TILE.
+
+<!-- @atindex @code{target("amx-int8")}, x86 -->
+
+<!-- @item amx-int8
+@itemx no-amx-int8 -->
+
+###### `amx-int8`
+
+###### `no-amx-int8`
+
+Activa o desactiva la generación de instrucciones AMX-INT8.
+
+<!-- @atindex @code{target("amx-bf16")}, x86 -->
+
+<!-- @item amx-bf16
+@itemx no-amx-bf16 -->
+
+###### `amx-bf16`
+
+###### `no-amx-bf16`
+
+Activa o desactiva la generación de instrucciones AMX-BF16.
+
+<!-- @atindex @code{target("uintr")}, x86 -->
+
+<!-- @item uintr
+@itemx no-uintr -->
+
+###### `uintr`
+
+###### `no-uintr`
+
+Activa o desactiva la generación de instrucciones UINTR.
+
+<!-- @atindex @code{target("hreset")}, x86 -->
+
+<!-- @item hreset
+@itemx no-hreset -->
+
+###### `hreset`
+
+###### `no-hreset`
+
+Activa o desactiva la generación de la instrucción HRESET.
+
+<!-- @atindex @code{target("kl")}, x86 -->
+
+<!-- @item kl
+@itemx no-kl -->
+
+###### `kl`
+
+###### `no-kl`
+
+Activa o desactiva la generación de instrucciones KEYLOCKER.
+
+<!-- @atindex @code{target("widekl")}, x86 -->
+
+<!-- @item widekl
+@itemx no-widekl -->
+
+###### `widekl`
+
+###### `no-widekl`
+
+Activa o desactiva la generación de instrucciones WIDEKL.
+
+<!-- @atindex @code{target("avxvnni")}, x86 -->
+
+<!-- @item avxvnni
+@itemx no-avxvnni -->
+
+###### `avxvnni`
+
+###### `no-avxvnni`
+
+Activa o desactiva la generación de instrucciones AVXVNNI.
+
+<!-- @atindex @code{target("avxifma")}, x86 -->
+
+<!-- @item avxifma
+@itemx no-avxifma -->
+
+###### `avxifma`
+
+###### `no-avxifma`
+
+Activa o desactiva la generación de instrucciones AVXIFMA.
+
+<!-- @atindex @code{target("avxvnniint8")}, x86 -->
+
+<!-- @item avxvnniint8
+@itemx no-avxvnniint8 -->
+
+###### `avxvnniint8`
+
+###### `no-avxvnniint8`
+
+Activa o desactiva la generación de instrucciones AVXVNNIINT8.
+
+<!-- @atindex @code{target("avxneconvert")}, x86 -->
+
+<!-- @item avxneconvert
+@itemx no-avxneconvert -->
+
+###### `avxneconvert`
+
+###### `no-avxneconvert`
+
+Activa o desactiva la generación de instrucciones AVXNECONVERT.
+
+<!-- @atindex @code{target("cmpccxadd")}, x86 -->
+
+<!-- @item cmpccxadd
+@itemx no-cmpccxadd -->
+
+###### `cmpccxadd`
+
+###### `no-cmpccxadd`
+
+Activa o desactiva la generación de instrucciones CMPccXADD.
+
+<!-- @atindex @code{target("amx-fp16")}, x86 -->
+
+<!-- @item amx-fp16
+@itemx no-amx-fp16 -->
+
+###### `amx-fp16`
+
+###### `no-amx-fp16`
+
+Activa o desactiva la generación de instrucciones AMX-FP16.
+
+<!-- @atindex @code{target("prefetchi")}, x86 -->
+
+<!-- @item prefetchi
+@itemx no-prefetchi -->
+
+###### `prefetchi`
+
+###### `no-prefetchi`
+
+Activa o desactiva la generación de instrucciones PREFETCHI.
+
+<!-- @atindex @code{target("raoint")}, x86 -->
+
+<!-- @item raoint
+@itemx no-raoint -->
+
+###### `raoint`
+
+###### `no-raoint`
+
+Activa o desactiva la generación de instrucciones RAOINT.
+
+<!-- @atindex @code{target("amx-complex")}, x86 -->
+
+<!-- @item amx-complex
+@itemx no-amx-complex -->
+
+###### `amx-complex`
+
+###### `no-amx-complex`
+
+Activa o desactiva la generación de instrucciones AMX-COMPLEX.
+
+<!-- @atindex @code{target("avxvnniint16")}, x86 -->
+
+<!-- @item avxvnniint16
+@itemx no-avxvnniint16 -->
+
+###### `avxvnniint16`
+
+###### `no-avxvnniint16`
+
+Activa o desactiva la generación de instrucciones AVXVNNIINT16.
+
+<!-- @atindex @code{target("sm3")}, x86 -->
+
+<!-- @item sm3
+@itemx no-sm3 -->
+
+###### `sm3`
+
+###### `no-sm3`
+
+Activa o desactiva la generación de instrucciones SM3.
+
+<!-- @atindex @code{target("sha512")}, x86 -->
+
+<!-- @item sha512
+@itemx no-sha512 -->
+
+###### `sha512`
+
+###### `no-sha512`
+
+Activa o desactiva la generación de instrucciones SHA512.
+
+<!-- @atindex @code{target("sm4")}, x86 -->
+
+<!-- @item sm4
+@itemx no-sm4 -->
+
+###### `sm4`
+
+###### `no-sm4`
+
+Activa o desactiva la generación de instrucciones SM4.
+
+<!-- @atindex @code{target("usermsr")}, x86 -->
+
+<!-- @item usermsr
+@itemx no-usermsr -->
+
+###### `usermsr`
+
+###### `no-usermsr`
+
+Activa o desactiva la generación de instrucciones USER_MSR.
+
+<!-- @atindex @code{target("apxf")}, x86 -->
+
+<!-- @item apxf
+@itemx no-apxf -->
+
+###### `apxf`
+
+###### `no-apxf`
+
+Activa o desactiva la generación de código con las funciones APX, entre ellas EGPR, PUSH2POP2, NDD y PPX.
+
+<!-- @atindex @code{target("avx10.1")}, x86 -->
+
+<!-- @item avx10.1
+@itemx no-avx10.1 -->
+
+###### `avx10.1`
+
+###### `no-avx10.1`
+
+Activa o desactiva la generación de instrucciones AVX10.1.
+
+<!-- @atindex @code{target("avx10.2")}, x86 -->
+
+<!-- @item avx10.2
+@itemx no-avx10.2 -->
+
+###### `avx10.2`
+
+###### `no-avx10.2`
+
+Activa o desactiva la generación de instrucciones AVX10.2.
+
+<!-- @atindex @code{target("amx-avx512")}, x86 -->
+
+<!-- @item amx-avx512
+@itemx no-amx-avx512 -->
+
+###### `amx-avx512`
+
+###### `no-amx-avx512`
+
+Activa o desactiva la generación de instrucciones AMX-AVX512.
+
+<!-- @atindex @code{target("amx-tf32")}, x86 -->
+
+<!-- @item amx-tf32
+@itemx no-amx-tf32 -->
+
+###### `amx-tf32`
+
+###### `no-amx-tf32`
+
+Activa o desactiva la generación de instrucciones AMX-TF32.
+
+<!-- @atindex @code{target("amx-fp8")}, x86 -->
+
+<!-- @item amx-fp8
+@itemx no-amx-fp8 -->
+
+###### `amx-fp8`
+
+###### `no-amx-fp8`
+
+Activa o desactiva la generación de instrucciones AMX-FP8.
+
+<!-- @atindex @code{target("movrs")}, x86 -->
+
+<!-- @item movrs
+@itemx no-movrs -->
+
+###### `movrs`
+
+###### `no-movrs`
+
+Activa o desactiva la generación de instrucciones MOVRS.
+
+<!-- @atindex @code{target("amx-movrs")}, x86 -->
+
+<!-- @item amx-movrs
+@itemx no-amx-movrs -->
+
+###### `amx-movrs`
+
+###### `no-amx-movrs`
+
+Activa o desactiva la generación de instrucciones AMX-MOVRS.
+
+<!-- @atindex @code{target("cld")}, x86 -->
+
+<!-- @item cld
+@itemx no-cld -->
+
+###### `cld`
+
+###### `no-cld`
+
+Activa o desactiva la generación de CLD antes de los movimientos de cadenas.
+
+<!-- @atindex @code{target("fancy-math-387")}, x86 -->
+
+<!-- @item fancy-math-387
+@itemx no-fancy-math-387 -->
+
+###### `fancy-math-387`
+
+###### `no-fancy-math-387`
+
+Activa o desactiva la generación de las instrucciones `sin`, `cos` y `sqrt` en la unidad de coma flotante 387.
+
+<!-- @atindex @code{target("ieee-fp")}, x86 -->
+
+<!-- @item ieee-fp
+@itemx no-ieee-fp -->
+
+###### `ieee-fp`
+
+###### `no-ieee-fp`
+
+Activa o desactiva la generación de operaciones de coma flotante que dependen de la aritmética IEEE.
+
+<!-- @atindex @code{target("inline-all-stringops")}, x86 -->
+
+<!-- @item inline-all-stringops
+@itemx no-inline-all-stringops -->
+
+###### `inline-all-stringops`
+
+###### `no-inline-all-stringops`
+
+Activa o desactiva la integración en línea de las operaciones con cadenas.
+
+<!-- @atindex @code{target("inline-stringops-dynamically")}, x86 -->
+
+<!-- @item inline-stringops-dynamically
+@itemx no-inline-stringops-dynamically -->
+
+###### `inline-stringops-dynamically`
+
+###### `no-inline-stringops-dynamically`
+
+Activa o desactiva la generación de código en línea para operaciones pequeñas con cadenas y el uso de llamadas a rutinas de biblioteca para las grandes.
+
+<!-- @atindex @code{target("align-stringops")}, x86 -->
+
+<!-- @item align-stringops
+@itemx no-align-stringops -->
+
+###### `align-stringops`
+
+###### `no-align-stringops`
+
+Alinea o no el destino de las operaciones con cadenas integradas en línea.
+
+<!-- @atindex @code{target("recip")}, x86 -->
+
+<!-- @item recip
+@itemx no-recip -->
+
+###### `recip`
+
+###### `no-recip`
+
+Activa o desactiva la generación de instrucciones RCPSS, RCPPS, RSQRTSS y RSQRTPS seguidas de un paso adicional de Newton-Raphson en lugar de una división de coma flotante.
+
+<!-- @atindex @code{target("80387")}, x86 -->
+
+<!-- @item 80387
+@itemx no-80387 -->
+
+###### `80387`
+
+###### `no-80387`
+
+Genera código con instrucciones 80387 para la coma flotante.
+
+<!-- @atindex @code{target("general-regs-only")}, x86 -->
+
+<!-- @item general-regs-only -->
+
+###### `general-regs-only`
+
+Genera código que solo utiliza registros de propósito general.
+
+<!-- @atindex @code{target("arch=@var{ARCH}")}, x86 -->
+
+Indica la arquitectura para la que se genera el código de la función.
+
+<!-- @atindex @code{target("tune=@var{TUNE}")}, x86 -->
+
+Indica la arquitectura para la que se ajusta la función al compilarla.
+
+<!-- @atindex @code{target("fpmath=@var{FPMATH}")}, x86 -->
+
+Especifica la unidad de coma flotante que se va a utilizar. La opción `target("fpmath=sse,387")` se debe indicar como `target("fpmath=sse+387")`, porque la coma separaría opciones distintas.
+
+<!-- @atindex @code{prefer-vector-width}, x86 -->
+
+En x86, `prefer-vector-width` indica que se deben usar vectores de `OPT` bits en las instrucciones, en lugar de la anchura predeterminada de la plataforma elegida.
+
+Los valores válidos de `OPT` son:
+
+<!-- @item none -->
+
+###### `none`
+
+No aplica ninguna limitación adicional a las impuestas por la plataforma elegida.
+
+<!-- @item 128 -->
+
+###### `128`
+
+Da preferencia a instrucciones de anchura vectorial de 128 bits.
+
+<!-- @item 256 -->
+
+###### `256`
+
+Da preferencia a instrucciones de anchura vectorial de 256 bits.
+
+<!-- Bloque 0213, extend.texi 9623–9892 -->
+
+<!-- @item 512 -->
+
+###### `512`
+
+Da preferencia a instrucciones de anchura vectorial de 512 bits.
+
+<!-- @subsubheading Inlining rules -->
+
+#### Reglas de integración en línea
+
+En x86 no se integra en línea una función con opciones de objetivo distintas de las de su llamante, salvo que las de la función llamada sean un subconjunto. Por ejemplo, una función con `target("sse3")` puede integrar a otra con `target("sse2")`, dado que `-msse3` implica `-msse2`.
+
+Cuando la función especifica `target("arch=ARCH")` o `target("tune=TUNE")`, rige una regla distinta. Se puede integrar en línea una función con los valores predeterminados `-march=x86-64` y `-mtune=generic`, o una marcada `always_inline` cuyo juego de instrucciones sea un subconjunto.
+
+<!-- @atindex @code{indirect_branch}, x86 -->
+
+<!-- @item indirect_branch("@var{choice}") -->
+
+##### `indirect_branch("choice")`
+
+Este atributo se aplica a funciones.
+
+En x86, `indirect_branch` modifica las llamadas y los saltos indirectos según `choice`. `keep` los deja intactos; `thunk` los sustituye por una rutina intermediaria de llamada y retorno; `thunk-inline` integra esa rutina en línea; `thunk-extern` utiliza una rutina externa proporcionada en un archivo objeto independiente.
+
+<!-- @atindex @code{function_return}, x86 -->
+
+<!-- @item function_return("@var{choice}") -->
+
+##### `function_return("choice")`
+
+Este atributo se aplica a funciones.
+
+En x86, `function_return` modifica el retorno de la función según `choice`. `keep` lo deja intacto; `thunk` lo sustituye por una rutina intermediaria de llamada y retorno; `thunk-inline` integra esa rutina en línea; `thunk-extern` utiliza una rutina externa proporcionada en un archivo objeto independiente.
+
+<!-- @atindex @code{nocf_check}, x86 -->
+
+<!-- @item nocf_check -->
+
+##### `nocf_check`
+
+Este atributo se aplica a funciones y tipos de función.
+
+En una función, `nocf_check` indica que, si se compila con `-fcf-protection=branch`, no debe instrumentarse su prólogo. El compilador presupone que la dirección de la función es un destino válido para transferir el flujo de control.
+
+En un tipo puntero a función, `nocf_check` indica que no se deben instrumentar las llamadas a través de ese puntero al compilar con `-fcf-protection=branch`. El compilador supone que la dirección obtenida del puntero es un destino válido. Una llamada directa por el nombre de la función se considera segura y no se instrumenta.
+
+`nocf_check` se aplica al tipo del objeto. Al asignar a un puntero la dirección de una función u otro puntero a función, el atributo no se transfiere desde el tipo del operando derecho: se mantiene el tipo del operando izquierdo. El compilador advierte si no coinciden los atributos `nocf_check`.
+
+```c
+int foo (void) __attribute__((nocf_check));
+void (*foo1)(void) __attribute__((nocf_check));
+void (*foo2)(void);
+
+/* foo's address is assumed to be valid.  */
+int
+foo (void) 
+{
+  /* This call site is not checked for control-flow 
+     validity.  */
+  (*foo1)();
+
+  /* A warning is issued about attribute mismatch.  */
+  foo1 = foo2; 
+
+  /* This call site is still not checked.  */
+  (*foo1)();
+
+  /* This call site is checked.  */
+  (*foo2)();
+
+  /* A warning is issued about attribute mismatch.  */
+  foo2 = foo1; 
+
+  /* This call site is still checked.  */
+  (*foo2)();
+
+  return 0;
+}
+```
+
+<!-- @atindex @code{cf_check}, x86 -->
+
+<!-- @item cf_check -->
+
+##### `cf_check`
+
+Este atributo se aplica a funciones.
+
+`cf_check` indica al compilador que coloque una instrucción ENDBR en la entrada de la función cuando se habilita `-fcf-protection=branch`.
+
+<!-- @atindex @code{indirect_return}, x86 -->
+
+<!-- @item indirect_return -->
+
+##### `indirect_return`
+
+Este atributo se aplica a funciones.
+
+`indirect_return` también se puede aplicar a una variable o un tipo de puntero a función. Indica al compilador que la función puede retornar mediante un salto indirecto.
+
+<!-- @atindex @code{fentry_name}, x86 -->
+
+<!-- @item fentry_name("@var{name}") -->
+
+##### `fentry_name("name")`
+
+Este atributo se aplica a funciones.
+
+En x86, `fentry_name` establece qué función llamar a la entrada cuando se activa la instrumentación de funciones con `-pg -mfentry`. Si `name` es nop, se genera una secuencia nop de cinco bytes.
+
+<!-- @atindex @code{fentry_section}, x86 -->
+
+<!-- @item fentry_section("@var{name}") -->
+
+##### `fentry_section("name")`
+
+Este atributo se aplica a funciones.
+
+En x86, `fentry_section` establece la sección en la que se registran las llamadas de instrumentación a la entrada cuando se activa con `-pg -mrecord-mcount`.
+
+<!-- @atindex @code{nodirect_extern_access}, x86
+@opindex mno-direct-extern-access -->
+
+<!-- @item nodirect_extern_access -->
+
+##### `nodirect_extern_access`
+
+Este atributo se aplica a funciones y variables.
+
+Aplicado a una función o variable global, equivale a `-mno-direct-extern-access`.
+
+<!-- @atindex @code{ms_struct}, x86
+@atindex @code{gcc_struct}, x86 -->
+
+<!-- @item ms_struct
+@itemx gcc_struct -->
+
+##### `ms_struct`
+
+##### `gcc_struct`
+
+Estos atributos se pueden aplicar a variables y tipos de estructura.
+
+Al aplicar `packed` a una estructura o usar campos de bits, la ABI de Microsoft puede disponer la estructura de otro modo que GCC. En particular, al intercambiar datos empaquetados entre funciones compiladas con GCC y con el compilador nativo de Microsoft, sea por llamada o por archivo, puede ser necesario manejar ambos formatos.
+
+`ms_struct` y `gcc_struct` corresponden, respectivamente, a `-mms-bitfields` y `-mno-ms-bitfields`. Véanse las [opciones x86](03-20-objetivos.md) para saber cómo afectan a la disposición de las estructuras.
+
+<!-- @anchor{Xstormy16 Function Attributes}
+@anchor{Xstormy16 Variable Attributes}
+@node Xstormy16 Attributes
+@subsubsection Xstormy16 Attributes -->
+
+#### Atributos de Xstormy16
+
+El generador de código Xstormy16 admite los siguientes atributos:
+
+<!-- @atindex @code{interrupt}, Xstormy16 -->
+
+<!-- @item interrupt -->
+
+##### `interrupt`
+
+Este atributo se aplica a funciones.
+
+Indica que la función es un manejador de interrupciones. El compilador genera las secuencias de entrada y salida adecuadas.
+
+<!-- @atindex @code{below100}, Xstormy16 -->
+
+<!-- @item below100 -->
+
+##### `below100`
+
+Este atributo se aplica a variables.
+
+Si una variable lleva `below100` (también se permite `BELOW100`), GCC la sitúa en los primeros 0x100 bytes de memoria y emplea códigos de operación especiales para acceder a ella. Estas variables van a `.bss_below100` o `.data_below100`.
+
+<!-- @node Attribute Syntax
+@subsection GNU Attribute Syntax
+@cindex attribute syntax
+@cindex C standard attributes
+@cindex C++ standard attributes
+@cindex standard attribute syntax
+@cindex GNU attribute syntax -->
+
+### Sintaxis de atributos GNU
+
+GCC ofrece dos sintaxis para especificar atributos: la estándar de C y C++, con corchetes dobles, y la extensión GNU anterior, que utiliza `__attribute__`. Esta última precede a la sintaxis estándar y todavía se utiliza mucho en el código antiguo. Se describen aquí la sintaxis GNU `__attribute__` y las construcciones a las que se aplican los especificadores en C. Algunos detalles pueden diferir en C++ y Objective-C. Por limitaciones de la gramática, algunas formas descritas aquí no siempre se pueden analizar correctamente.
+
+Hay problemas de semántica con los atributos en C++. Por ejemplo, aunque pueden afectar a la generación de código, no quedan reflejados en la decoración de nombres, lo que puede provocar problemas al combinar tipos con atributos y plantillas o sobrecarga. Asimismo, `typeid` no distingue entre tipos con atributos diferentes. En el futuro, puede que solo se admitan atributos en declaraciones de C++, no en declaradores anidados.
+
+Véanse los [atributos específicos de GCC](#64-atributos-específicos-de-gcc) para la semántica de los atributos aplicables a funciones.
+
+Un *especificador de atributo* tiene la forma `__attribute__ ((attribute-list))`. Una *lista de atributos* es una secuencia posiblemente vacía de *atributos* separados por comas. Cada atributo es uno de los siguientes:
+
+- Vacío. Los atributos vacíos se ignoran.
+
+- Un nombre de atributo, que puede ser un identificador como `unused` o una palabra reservada como `const`.
+
+- Un nombre de atributo seguido de una lista de parámetros entre paréntesis. Los parámetros tienen una de estas formas:
+
+<!-- @itemize @bullet -->
+
+  - Un identificador. Por ejemplo, los atributos `mode` usan esta forma.
+
+  - Un identificador seguido de una coma y una lista no vacía de expresiones separadas por comas. Por ejemplo, los atributos `format` usan esta forma.
+
+<!-- @end itemize
+@end itemize -->
+
+  - Una lista de expresiones separadas por comas, posiblemente vacía. Por ejemplo, `format_arg` usa una única expresión constante entera y `alias`, una única constante de cadena.
+
+Una *lista de especificadores de atributos* es una secuencia de uno o más especificadores sin otros tokens que los separen.
+
+Se pueden anteponer y añadir dos guiones bajos (`__`) a los nombres de atributo. Así se pueden usar en cabeceras sin preocuparse por la existencia de una macro con el mismo nombre. Por ejemplo, se puede escribir `__noreturn__` en lugar de `noreturn`.
+
+GCC también admite `__attribute` como sinónimo de `__attribute__`.
+
+<!-- @subsubheading Label Attributes -->
+
+#### Atributos de etiqueta
+
+<!-- Bloque 0214, extend.texi 9893–10074 -->
+
+En GNU C se puede situar una lista de especificadores de atributos después de los dos puntos que siguen a una etiqueta, salvo `case` o `default`. GNU C++ solo lo permite si al especificador le sigue inmediatamente un punto y coma, es decir, si la etiqueta se aplica a una sentencia vacía. Sin el punto y coma, los atributos de etiqueta son ambiguos en C++, porque se puede etiquetar una declaración y esta podría comenzar con una lista de atributos. En C90 y C99 no se pueden etiquetar declaraciones, por lo que no se presenta esa ambigüedad.
+
+<!-- @subsubheading Enumerator Attributes -->
+
+#### Atributos de enumerador
+
+En GNU C, una lista de especificadores de atributos puede formar parte de un enumerador. Se coloca después de la constante de enumeración, antes de `=` si lo hay. El atributo opcional del enumerador se aplica a la constante de enumeración. No se puede colocar tras la expresión constante, si la hay.
+
+<!-- @subsubheading Statement Attributes -->
+
+#### Atributos de sentencia
+
+En GNU C, una lista de especificadores de atributos puede formar parte de una sentencia vacía. El atributo se escribe antes del punto y coma. En la sintaxis nueva también se admiten algunos atributos en sentencias no vacías.
+
+<!-- @subsubheading Type Attributes -->
+
+#### Atributos de tipo
+
+<!-- @c Otherwise, there would be the following problems: a shift/reduce
+@c conflict between attributes binding the struct/union/enum and
+@c binding to the list of specifiers/qualifiers; and "aligned"
+@c attributes could use sizeof for the structure, but the size could be
+@c changed later by "packed" attributes. -->
+
+Una lista de especificadores de atributos puede formar parte de un especificador `struct`, `union` o `enum`. Se puede colocar inmediatamente después de `struct`, `union` o `enum`, o después de la llave de cierre. Se prefiere la primera forma. Los atributos que siguen a la llave de cierre se refieren al tipo de estructura, unión o enumeración definido, no a una declaración envolvente donde aparezca el especificador de tipo. La definición del tipo no queda completa hasta después de los especificadores de atributos.
+
+<!-- @subsubheading All other attributes -->
+
+#### Los demás atributos
+
+En los demás casos, un especificador de atributo forma parte de una declaración, incluidas las declaraciones de parámetros sin nombre y los nombres de tipo. Se refiere a esa declaración, que puede estar anidada como ocurre en la declaración de un parámetro, o a un declarador concreto dentro de ella. Si se aplica a un parámetro declarado como función o array, el atributo debería aplicarse a la función o al array, no al puntero al que se convierte implícitamente el parámetro. Esto aún no está implementado correctamente.
+
+Cualquier lista de especificadores y calificadores al comienzo de una declaración puede contener especificadores de atributos, incluso si en ese contexto no admite especificadores de clase de almacenamiento. Sin embargo, algunos atributos, como `section`, tienen naturaleza de especificador de clase de almacenamiento y solo tienen sentido donde estos se pueden usar. Hay una limitación: la primera declaración de parámetro al estilo antiguo en una definición de función no puede comenzar con un especificador de atributo. Según la sintaxis que se explica más adelante, el atributo se aplica en su lugar a la función, aunque esto aún no se ha implementado en ese caso. En otros casos, la gramática permite especificadores de atributos que el compilador todavía no admite. Todos los especificadores de atributos en esta posición se refieren a la declaración completa. En el uso obsoleto que infiere el tipo `int` al faltar especificadores de tipo, es posible que esa lista solo contenga especificadores de atributos, sin otros especificadores o calificadores.
+
+Actualmente, el primer parámetro de un prototipo de función debe tener algún especificador de tipo que no sea un especificador de atributo. Esto resuelve una ambigüedad al interpretar `void f(int (__attribute__((foo)) x))`, pero puede cambiar. También se ignoran por ahora los atributos cuando son lo único que aparece entre los paréntesis de un declarador de función, en vez de emitir un error o una advertencia, o de inferir un solo parámetro de tipo int. Esto también puede cambiar.
+
+En una declaración de varios identificadores con una sola lista de especificadores y calificadores, la lista de especificadores de atributos puede aparecer inmediatamente antes de cualquier declarador salvo el primero, dentro de la lista de declaradores separados por comas. Esos atributos solo se aplican al identificador cuyo declarador preceden. Por ejemplo:
+
+```c
+__attribute__((noreturn)) void d0 (void),
+    __attribute__((format(printf, 1, 2))) d1 (const char *, ...),
+     d2 (void);
+```
+
+`noreturn` se aplica a todas las funciones declaradas; `format`, solo a `d1`.
+
+Una lista de especificadores de atributos puede aparecer inmediatamente antes de la coma, el signo `=` o el punto y coma que termina la declaración de un identificador, salvo en una definición de función. Se aplica al objeto o función declarado. Si se especifica un nombre de ensamblador para el objeto o función, el atributo debe ir tras `asm`. Véase [Etiquetas de ensamblador](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Asm-Labels.html).
+
+En el futuro podría permitirse una lista de especificadores de atributos tras el declarador de una definición de función, antes de las declaraciones de parámetros al estilo antiguo o del cuerpo.
+
+Los especificadores de atributos se pueden mezclar con calificadores de tipo dentro de `[]` en el declarador de un parámetro array. En esta construcción de C99, los calificadores se aplican al puntero al que se convierte implícitamente el array. Los atributos también deberían aplicarse al puntero, no al array, pero por ahora se ignoran porque no está implementado.
+
+Una lista de especificadores de atributos puede aparecer al comienzo de un declarador anidado. Actualmente hay limitaciones: los atributos se aplican correctamente al declarador, pero en la mayoría de los casos no se ha implementado la semántica correspondiente. Los especificadores de atributos que siguen al `*` de un declarador de puntero se pueden mezclar con los calificadores de tipo presentes. A continuación se expone la semántica formal, que se entiende mejor conociendo la especificación de declaradores de ISO C.
+
+Como en C99 6.7.5, párrafo 4, considérese una declaración `T D1`, donde `T` contiene los especificadores de declaración que indican un tipo `Type`, como `int`, y `D1` es un declarador con un identificador `ident`. Para los declaradores derivados cuyo tipo no incluye especificadores de atributos, el tipo de `ident` se determina según ISO C.
+
+Si `D1` tiene la forma `( attribute-specifier-list D )` y `T D` especifica para `ident` el tipo `derived-declarator-type-list Type`, entonces `T D1` especifica para `ident` el tipo `derived-declarator-type-list attribute-specifier-list Type`.
+
+Si `D1` tiene la forma `* type-qualifier-and-attribute-specifier-list D` y `T D` especifica para `ident` el tipo `derived-declarator-type-list Type`, entonces `T D1` especifica para `ident` el tipo `derived-declarator-type-list type-qualifier-and-attribute-specifier-list pointer to Type`.
+
+Por ejemplo:
+
+```c
+void (__attribute__((noreturn)) ****f) (void);
+```
+
+Esto especifica un puntero a un puntero a un puntero a un puntero a una función que no retorna y cuyo tipo de retorno es `void`. Otro ejemplo:
+
+```c
+char *__attribute__((aligned(8))) *f;
+```
+
+Esto especifica un puntero a un puntero alineado a 8 bytes que apunta a `char`. Esta sintaxis no funciona con la mayoría de los atributos: por ejemplo, aún no se admiten los usos de `aligned` y `noreturn` de los ejemplos.
+
+Por compatibilidad con el código escrito para versiones que no implementaban atributos en declaradores anidados, se admite cierta flexibilidad. Si un atributo solo aplicable a tipos se aplica a una declaración, se trata como atributo del tipo de esa declaración. Si uno que solo se aplica a declaraciones se coloca en el tipo de una declaración, se trata como atributo de la declaración. Por compatibilidad con el código que coloca esos atributos justo antes del identificador declarado, si se aplica uno al tipo de retorno de una función se trata como atributo del tipo de función; si se aplica al tipo de elemento de un array se trata como atributo del tipo array. Si un atributo solo aplicable a tipos de función se aplica a un tipo puntero a función, se trata como atributo del tipo al que apunta. Si se aplica a un tipo de retorno que no es un puntero a función, se trata como atributo del tipo de función.
+
+<!-- Bloque 0215, extend.texi 10075–10360 -->
+
+<!-- @node Pragmas
+@section Pragmas Accepted by GCC
+@cindex pragmas
+@cindex @code{#pragma} -->
+
+## 6.5. Directivas pragma admitidas por GCC
+
+GCC admite varios tipos de directivas pragma, sobre todo para compilar código escrito originalmente para otros compiladores. Por lo general, no se recomienda usar directivas pragma: los [atributos](#64-atributos-específicos-de-gcc) suelen ser una solución mejor y más portable.
+
+El preprocesador de GNU C reconoce otras directivas además de las del compilador documentadas aquí. Véase el [manual del preprocesador](https://gcc.gnu.org/onlinedocs/cpp/Pragmas.html) para más información.
+
+GCC reconoce también las directivas de OpenMP al indicar `-fopenmp` y las de OpenACC al indicar `-fopenacc`. Véanse [OpenMP y OpenACC](03-07-openmp-openacc.md).
+
+<!-- @menu
+* AArch64 Pragmas::
+* ARM Pragmas::
+* LoongArch Pragmas::
+* M32C Pragmas::
+* PRU Pragmas::
+* RS/6000 and PowerPC Pragmas::
+* S/390 Pragmas::
+* Darwin Pragmas::
+* Solaris Pragmas::
+* Symbol-Renaming Pragmas::
+* Structure-Layout Pragmas::
+* Weak Pragmas::
+* Diagnostic Pragmas::
+* Visibility Pragmas::
+* Push/Pop Macro Pragmas::
+* Function Specific Option Pragmas::
+* Loop-Specific Pragmas::
+@end menu -->
+
+- [Directivas pragma de AArch64](#directivas-pragma-de-aarch64)
+- [Directivas pragma de ARM](#directivas-pragma-de-arm)
+- [Directivas pragma de LoongArch](#directivas-pragma-de-loongarch)
+- [Directivas pragma de M32C](#directivas-pragma-de-m32c)
+- [Directivas pragma de PRU](#directivas-pragma-de-pru)
+- [Directivas pragma de RS/6000 y PowerPC](#directivas-pragma-de-rs6000-y-powerpc)
+- [Directivas pragma de S/390](#directivas-pragma-de-s390)
+- [Directivas pragma de Darwin](#directivas-pragma-de-darwin)
+- [Directivas pragma de Solaris](#directivas-pragma-de-solaris)
+- [Directivas pragma para renombrar símbolos](#directivas-pragma-para-renombrar-símbolos)
+- Directivas pragma: Disposición de estructuras
+- Directivas pragma: Símbolos débiles
+- Directivas pragma: Diagnósticos
+- Directivas pragma: Visibilidad
+- Directivas pragma: Guardado y restauración de macros
+- Directivas pragma: Opciones específicas de función
+- Directivas pragma: Opciones de bucle
+
+<!-- @node AArch64 Pragmas
+@subsection AArch64 Pragmas -->
+
+### Directivas pragma de AArch64
+
+Las directivas de AArch64 corresponden a sus atributos de función propios del objetivo. Se especifican así:
+
+```c
+#pragma GCC target("string")
+```
+
+`string` puede ser cualquier cadena aceptada como atributo de objetivo AArch64. Véanse los [atributos de AArch64](#atributos-de-aarch64) para los valores permitidos.
+
+<!-- @node ARM Pragmas
+@subsection ARM Pragmas -->
+
+### Directivas pragma de ARM
+
+Las directivas de ARM controlan si se añaden por defecto los atributos `long_call` o `short_call` a las funciones. Véanse los [atributos de ARM](#atributos-de-arm) para conocer sus efectos.
+
+<!-- @cindex pragma, long_calls -->
+
+<!-- @item long_calls -->
+
+#### `long_calls`
+
+Aplica `long_call` a todas las funciones posteriores.
+
+<!-- @cindex pragma, no_long_calls -->
+
+<!-- @item no_long_calls -->
+
+#### `no_long_calls`
+
+Aplica `short_call` a todas las funciones posteriores.
+
+<!-- @cindex pragma, long_calls_off -->
+
+<!-- @item long_calls_off -->
+
+#### `long_calls_off`
+
+No afecta a `long_call` ni a `short_call` en las funciones posteriores.
+
+<!-- @node LoongArch Pragmas
+@subsection LoongArch Pragmas -->
+
+### Directivas pragma de LoongArch
+
+La lista de atributos admitidos por la directiva es la misma que la de los atributos de función propios del objetivo. Véanse los [atributos de LoongArch](#atributos-de-loongarch).
+
+Ejemplo:
+
+```c
+#pragma GCC target("strict-align")
+```
+
+<!-- @node M32C Pragmas
+@subsection M32C Pragmas -->
+
+### Directivas pragma de M32C
+
+<!-- @cindex pragma, memregs -->
+
+<!-- @item GCC memregs @var{number} -->
+
+#### `GCC memregs number`
+
+Anula `-memregs=` para el archivo actual. Debe usarse con cuidado y antes de cualquier función del archivo: mezclar diferentes valores de memregs en diferentes archivos objeto puede hacerlos incompatibles. Es útil cuando una función crítica para el rendimiento utiliza un registro de memoria para valores temporales, ya que puede permitir reducir el número de estos registros.
+
+<!-- @cindex pragma, address -->
+
+<!-- @item ADDRESS @var{name} @var{address} -->
+
+#### `ADDRESS name address`
+
+En los símbolos declarados que coincidan con `name`, esta directiva fuerza la ubicación del símbolo en la dirección numérica dada, lo hace volátil y cambia su ámbito a estático. Existe por compatibilidad con otros compiladores, pero no admite la sintaxis numérica habitual `1234H`; utilícese `0x1234`. Ejemplo:
+
+```c
+#pragma ADDRESS port3 0x103
+char port3;
+```
+
+<!-- @node PRU Pragmas
+@subsection PRU Pragmas -->
+
+### Directivas pragma de PRU
+
+<!-- @cindex pragma, ctable_entry -->
+
+<!-- @item ctable_entry @var{index} @var{constant_address} -->
+
+#### `ctable_entry index constant_address`
+
+Establece el valor `constant_address` en la entrada CTABLE de PRU indicada por `index`. Permite que GCC emita instrucciones LBCO/SBCO cuando se conoce la dirección de carga o almacenamiento y se puede direccionar mediante una entrada de CTABLE. Por ejemplo:
+
+```c
+/* will compile to "sbco Rx, 2, 0x10, 4" */
+#pragma ctable_entry 2 0x4802a000
+*(unsigned int *)0x4802a010 = val;
+```
+
+<!-- @node RS/6000 and PowerPC Pragmas
+@subsection RS/6000 and PowerPC Pragmas -->
+
+### Directivas pragma de RS/6000 y PowerPC
+
+Los objetivos RS/6000 y PowerPC definen una directiva que controla si `longcall` se añade por defecto a las declaraciones de funciones. Prevalece sobre `-mlongcall`, pero no sobre los atributos `longcall` y `shortcall`. Véanse las [opciones de RS/6000 y PowerPC](03-20-objetivos.md) para determinar cuándo son necesarias las llamadas largas.
+
+<!-- @cindex pragma, longcall -->
+
+<!-- @item longcall (1) -->
+
+#### `longcall (1)`
+
+Aplica `longcall` a todas las declaraciones de función posteriores.
+
+<!-- @item longcall (0) -->
+
+#### `longcall (0)`
+
+No aplica `longcall` a las declaraciones de función posteriores.
+
+<!-- @c Describe h8300 pragmas here.
+@c Describe sh pragmas here.
+@c Describe v850 pragmas here. -->
+
+<!-- @node S/390 Pragmas
+@subsection S/390 Pragmas -->
+
+### Directivas pragma de S/390
+
+Las directivas de S/390 corresponden a los atributos de función de ese objetivo y a algunas opciones adicionales:
+
+<!-- @item zvector
+@itemx no-zvector -->
+
+`zvector`, `no-zvector`.
+
+A diferencia de las opciones del atributo target, las de la directiva sí cambian el valor de macros del preprocesador como `__VEC__`. Se pueden especificar de estos modos:
+
+```c
+#pragma GCC target("string[,string]...")
+#pragma GCC target("string"[,"string"]...)
+```
+
+<!-- @node Darwin Pragmas
+@subsection Darwin Pragmas -->
+
+### Directivas pragma de Darwin
+
+Estas directivas están disponibles para todas las arquitecturas con el sistema operativo Darwin. Son útiles por compatibilidad con otros compiladores de macOS.
+
+<!-- @cindex pragma, mark -->
+
+<!-- @item mark @var{tokens}@dots{} -->
+
+#### `mark tokens...`
+
+La directiva se acepta, pero no tiene efecto.
+
+<!-- @cindex pragma, options align -->
+
+<!-- @item options align=@var{alignment} -->
+
+#### `options align=alignment`
+
+Establece la alineación de los campos de estructuras. `alignment` puede valer `mac68k` para emular la alineación m68k o `power` para emular la de PowerPC. Los usos de la directiva se pueden anidar; para restaurar el ajuste anterior, utilícese `reset` como `alignment`.
+
+<!-- @cindex pragma, segment -->
+
+<!-- @item segment @var{tokens}@dots{} -->
+
+#### `segment tokens...`
+
+La directiva se acepta, pero no tiene efecto.
+
+<!-- @cindex pragma, unused -->
+
+<!-- @item unused (@var{var} [, @var{var}]@dots{}) -->
+
+#### `unused (var [, var]...)`
+
+Indica que se permite que las variables no se utilicen. GCC no emite advertencias para las variables de la lista. El efecto se parece al de `unused`, salvo que la directiva puede aparecer en cualquier parte del ámbito de las variables.
+
+<!-- @node Solaris Pragmas
+@subsection Solaris Pragmas -->
+
+### Directivas pragma de Solaris
+
+Solaris admite `#pragma redefine_extname`; véanse las [directivas para renombrar símbolos](#directivas-pragma-para-renombrar-símbolos). También admite otras directivas `#pragma` por compatibilidad con el compilador del sistema.
+
+<!-- @cindex pragma, align -->
+
+<!-- @item align @var{alignment} (@var{variable} [, @var{variable}]...) -->
+
+#### `align alignment (variable [, variable]...)`
+
+Eleva la alineación mínima de cada `variable` a `alignment`. Equivale al atributo de GCC `aligned`, descrito en [Atributos comunes](#atributos-comunes). Los argumentos de la directiva se someten a expansión de macros al compilar C y Objective-C. Actualmente no se expanden en C++, pero es un error que puede corregirse en una versión futura.
+
+<!-- @cindex pragma, fini -->
+
+<!-- @item fini (@var{function} [, @var{function}]...) -->
+
+#### `fini (function [, function]...)`
+
+Hace que se llame a cada `function` de la lista después de main o durante la descarga de un módulo compartido, añadiendo una llamada a `.fini`.
+
+<!-- @cindex pragma, init -->
+
+<!-- @item init (@var{function} [, @var{function}]...) -->
+
+#### `init (function [, function]...)`
+
+Hace que se llame a cada `function` de la lista durante la inicialización, antes de `main`, o al cargar un módulo compartido, añadiendo una llamada a `.init`.
+
+<!-- @node Symbol-Renaming Pragmas
+@subsection Symbol-Renaming Pragmas -->
+
+### Directivas pragma para renombrar símbolos
+
+GCC admite una directiva `#pragma` que cambia el nombre usado en ensamblador para una declaración. Aunque está disponible en todas las plataformas, se pensó principalmente para la compatibilidad con las cabeceras del sistema Solaris. Se puede lograr el mismo efecto con la extensión de [etiquetas de ensamblador](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Asm-Labels.html).
+
+<!-- @cindex pragma, redefine_extname -->
+
+<!-- @item redefine_extname @var{oldname} @var{newname} -->
+
+#### `redefine_extname oldname newname`
+
+Esta directiva asigna a la función C `oldname` el símbolo de ensamblador `newname`. La macro del preprocesador `__PRAGMA_REDEFINE_EXTNAME` está definida si la directiva está disponible, actualmente en todas las plataformas.
+
+Esta directiva interactúa de forma compleja con las etiquetas `asm`. Estos son algunos casos particulares:
+
+<!-- @enumerate -->
+
+1. La directiva solo se aplica a declaraciones de enlace externo; en las demás se ignora sin aviso. Las etiquetas `asm` no tienen esa restricción.
+
+2. En C++, la directiva solo se aplica a declaraciones de enlace «C»; en las demás se ignora sin aviso. Las etiquetas `asm` no tienen esa restricción.
+
+3. Si se intenta cambiar el nombre de ensamblador de una declaración cuyo nombre ya se ha determinado, por haber usado antes cualquiera de estos mecanismos o por haberlo necesitado el compilador para generar código, se emite una advertencia y el nombre se conserva si el nuevo nombre es distinto.
+
+<!-- @end enumerate -->
+
+4. El `oldname` de `#pragma redefine_extname` es siempre el nombre del lenguaje C.
+
+**Punto de continuación:** bloque `0216`, desde la línea 10361 de `extend.texi`, inicio de las directivas pragma de disposición de estructuras.
 
 ---
 
