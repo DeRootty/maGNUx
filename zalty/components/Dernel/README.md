@@ -18,4 +18,6 @@ El servicio constitutivo **duped 01** parte del ámbito administrativo habilitad
 
 Si ADMIN está operativo pero Trilobytes no llega a ofrecer un diagnóstico propio, Dernel puede retener la apertura de la sesión ordinaria desde la interfaz ADMIN. Si esta interfaz no está disponible, se vuelve a la interfaz anterior que siga operativa, dentro de su competencia. Se aplica la [regla común de dependencias y recuperación](../xMETUpeD/README.md#regla-común-para-los-demonios).
 
+**Terminal ADMIN:** `deradmintty.bin` (`/>`) es el ejecutable previsto para xSYSUpeD, el entorno de mantenimiento de Dernel. La terminal conserva los límites de ADMIN y no sustituye a ROOT ni a COMM. [Regla común de terminales y derivación de fallos](../../../docs/arquitectura/08-anillos-anclajes-arranque.md#terminales-de-mantenimiento-y-derivación-de-fallos).
+
 [Referencia conceptual](../../../docs/identidad/09-dernel.md) · [Política de licenciamiento](../../../LICENSING-AI.md)

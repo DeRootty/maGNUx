@@ -38,4 +38,6 @@ Cada demonio declara sus dependencias indispensables, la evidencia de que está 
 
 El éxtasis se atribuye a quien **retiene el paso**, y el fallo, a quien **no está listo**. Se retienen los dependientes directos e indirectos de la capacidad fallida, no los servicios independientes que puedan seguir funcionando con seguridad y dentro de su contrato. El control de recuperación no transfiere autoridad. La decisión debe dejar constancia del componente que no está listo, la condición incumplida y la interfaz que queda disponible, siempre que sea posible conservar esa evidencia. Para reanudar se vuelve a comprobar la condición que detuvo el paso. El pánico queda reservado a la imposibilidad del kernel de sostener un estado seguro.
 
+**Terminal ROOT:** `derootty.bin` (`/#`) es el ejecutable previsto para mantenimiento material. Su disponibilidad no depende de COMM, ADMIN ni Alfa. [Regla común de terminales y derivación de fallos](../../../docs/arquitectura/08-anillos-anclajes-arranque.md#terminales-de-mantenimiento-y-derivación-de-fallos).
+
 [Referencia conceptual](../../../docs/arquitectura/08-anillos-anclajes-arranque.md) · [Política de licenciamiento](../../../LICENSING-AI.md)

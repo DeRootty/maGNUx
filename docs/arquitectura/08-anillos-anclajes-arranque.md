@@ -48,6 +48,24 @@ El autor inicialmente propone xMETUpeD o xMETALUpeD; se utiliza xMETUpeD según 
 
 El PID 1 propiamente hablando corresponde, según el autor, a la carga ordinaria con Trilobytes; los otros arranques ofrecen asistentes especializados, no cuatro inits ordinarios equivalentes. En la realización Linux, cada arranque necesita un proceso inicial real (PID 1 del espacio de PID inicial), incluso en recuperación, con las responsabilidades de init. No se asigna automáticamente ese PID a Trilobytes ni se identifica pid 01 con él. Los asistentes ofrecen ayudas contextuales consultables desde terminal; no se exige IA ni se presume que Alfa esté operativo.
 
+### Terminales de mantenimiento y derivación de fallos
+
+Las tres terminales corresponden a **autoridades distintas**, no a tres grados de superusuario. Sus nombres de ejecutable y sus prompts identifican la interfaz prevista; ni el nombre ni el prompt conceden permisos.
+
+| Autoridad | Entorno de mantenimiento | Ejecutable previsto | Prompt | Competencia |
+|---|---|---|---|---|
+| ROOT | xMETUpeD | `derootty.bin` | `/#` | Diagnóstico e intervención sobre el fundamento material. |
+| COMM | xGNUpeD | `dercommtty.bin` | `/&` | Diagnóstico e intervención comunicativa y distributiva. |
+| ADMIN | xSYSUpeD, entorno de Dernel | `deradmintty.bin` | `/>` | Diagnóstico e intervención sobre la configuración y las licencias operativas. |
+
+En la secuencia de arranque, las identidades de intervención disponibles se acumulan conforme se habilitan sus interfaces: con xMETUpeD, **ROOT**; con xGNUpeD, **ROOT y COMM**; con Dernel, **ROOT, COMM y ADMIN**. La presencia de un proceso no garantiza que su interfaz esté utilizable, y la disponibilidad de una identidad no equivale a una autorización automática para usarla.
+
+Si Trilobytes está operativo y su interfaz básica funciona, pero el inicio de sesión ordinario no está habilitado, **Alfa** es la identidad de mantenimiento por defecto en su panel. **Alfabeth** es la IA; Alfa es el usuario con el que interviene. La entrada de Alfa no abre una sesión ordinaria, no crea una cuarta TTY privilegiada y no le concede por sí sola ROOT, COMM, ADMIN ni facultades de intermediación. Si Trilobytes no llega a ofrecer su interfaz, el mantenimiento continúa desde la última interfaz operativa competente, sin depender de Alfa.
+
+**Se escala la intervención para desescalar el fallo.** El panel de arranque debe acreditar qué condición falló y qué operación hace falta. Alfa puede solicitar la intervención correspondiente; la autoridad competente autoriza solo el permiso necesario para esa operación. Si la primera intervención reduce el fallo pero no lo resuelve, se conserva lo comprobado, se identifica qué falta y se deriva el diagnóstico a la autoridad que pueda continuar. **Se traslada la evidencia, no el privilegio.** Tras la intervención se vuelve a verificar la condición y se retira el permiso temporal. No se presupone una secuencia fija ROOT–COMM–ADMIN ni una acumulación de privilegios al cambiar de terminal.
+
+Para el primer prototipo se propone reutilizar una [consola virtual de Linux](https://www.kernel.org/doc/html/latest/admin-guide/devices.html) para la sesión ordinaria de Trilobytes (`/$`) o, si no se habilita esa sesión, para su panel de diagnóstico. El panel no debe abrir un login ordinario mientras esté retenido el arranque. Quedan por validar el dispositivo concreto (`/dev/ttyN`), la forma de lanzar cada ejecutable y el mecanismo de autorización, derivación y revocación. Esta sección especifica el diseño, no una implementación ni un cambio al kernel.
+
 ## 3. xMETUpeD, /boot/metal/ y /LoaD/
 
 **Aportación del autor:** cuando el kernel está al descubierto, xMETUpeD carga /boot/metal/ y ofrece una interfaz ROOT especializada, funcionalmente próxima a un initramfs de recuperación, no un entorno de navegación ordinaria. Herramientas representativas: GCC, editor básico (nano/vim u otro), gestión de archivos, mount, ls, lsblk. La asistencia orienta la intervención y ayuda a evitar errores graves sin usurpar la competencia de ROOT.

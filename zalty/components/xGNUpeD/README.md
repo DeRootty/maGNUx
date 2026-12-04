@@ -18,4 +18,6 @@ El servicio constitutivo **guped 01** inicia su tramo cuando [xMETUpeD](../xMETU
 
 Si COMM ya está operativo y Dernel no llega a ofrecer mantenimiento propio, xGNUpeD puede retener el paso desde su interfaz COMM. No asume por ello la autoridad ADMIN. Se aplica la [regla común de dependencias y recuperación](../xMETUpeD/README.md#regla-común-para-los-demonios).
 
+**Terminal COMM:** `dercommtty.bin` (`/&`) es el ejecutable previsto para mantenimiento comunicativo y distributivo. Si el diagnóstico revela una carencia fuera de COMM, se deriva con su evidencia a la autoridad competente, sin trasladar permisos. [Regla común de terminales y derivación de fallos](../../../docs/arquitectura/08-anillos-anclajes-arranque.md#terminales-de-mantenimiento-y-derivación-de-fallos).
+
 [Referencia conceptual](../../../docs/identidad/07-xgnuped.md) · [Política de licenciamiento](../../../LICENSING-AI.md)
