@@ -59,6 +59,23 @@ Se podrán incorporar nuevos proyectos, variantes y tecnologías cuando se ident
 
 Cada estudio atomizará operaciones, distinguirá el código del init de scripts y servicios externos, localizará sus entradas, dependencias, resultados y pruebas; clasificará su posible adscripción a ROOT, COMM, ADMIN o usuario, o su carácter transversal. No se impone el reparto antes de conocer las responsabilidades. El procedimiento conservará versiones y evidencias.
 
+### Práctica: un servicio, un fallo, dos gestores
+
+**Estado: propuesta aprobada, pendiente de ejecutar.**  
+**Pregunta:** ¿puede un gestor recuperar un proceso sin contradecir la retención decidida por maGNUx?
+
+En una VM se ensaya un servicio inocuo que solo escribe en un registro y un segundo servicio independiente. Un permiso simulado representa la decisión de COMM, sin implementar todavía xGNUpeD ni el resto de la semiosis. Se prueba primero con **SysVinit y los auxiliares que hagan falta**, y después con **systemd**, en arranques separados. Se mantienen iguales el kernel, los recursos de la VM, el servicio, su contrato y el fallo provocado. Se anota qué aporta el gestor y qué se añade fuera de él.
+
+| Caso | Resultado esperado |
+| --- | --- |
+| Sin autorización inicial | El servicio no realiza su operación, aunque su proceso pueda existir. Estar vivo no significa estar habilitado. |
+| Caída con autorización vigente | El gestor recupera el proceso según la política acordada. El servicio solo vuelve a operar si sigue autorizado. |
+| Se retira la autorización mientras el servicio está caído, antes del siguiente intento de recuperación | Ningún reinicio devuelve el servicio a la operación mientras dure la retención. El servicio independiente sigue funcionando. |
+
+Para cada caso se registra **quién decidió, quién ejecutó y qué ocurrió**. Hay duplicación si dos componentes deciden independientemente sobre la misma transición. No hay duplicación si uno autoriza la operación y el otro arranca, supervisa y notifica el estado del proceso sin invalidar esa decisión. Véase la [regla común de invocación y concesión](../../docs/arquitectura/08-anillos-anclajes-arranque.md#invocación-y-concesión-de-competencia).
+
+**Entregable del aula:** una tabla por gestor y caso con la decisión, su responsable, la acción ejecutada, el resultado y la evidencia del registro. Solo si los montajes respetan el mismo contrato se compara cuánta configuración, código auxiliar y trabajo de recuperación exige cada uno. El resultado debe permitir distinguir qué reutilizar, qué sobra o se duplica y qué decisión debe seguir en maGNUx. No se presupone que una opción gane ni se declara una implementación de los demonios.
+
 ## 6. Criterio de conmutación y validación
 
 El objetivo es una interfaz semiótica común con implementaciones o adaptaciones específicas, no ejecutar todos los init simultáneamente ni sustituir PID 1 en caliente sin pruebas. La presencia de cuatro nombres no basta: acreditar funciones, contratos, continuidad, aislamiento, autorización, fallos y recuperación en laboratorio. Distinguir compatibilidad de arranque de conmutación operativa entre identidades; esta última permanece inactiva en el Zalty inicial de identidad única.
