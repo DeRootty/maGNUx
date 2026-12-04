@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0176–0255. Apartados 6.1–6.10 completos según la cola; 6.11 parcial, hasta la restricción `v` de x86. Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/C-Extensions.html).
-**Original:** [extend.texi, líneas 1–13011](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L1-L13011), blob `47e0865c676c76377e411543cf44cea5270b6176`, y [md.texi, líneas 1–4 y extractos para el manual de usuario hasta la línea 4139](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/md.texi#L1235-L4139), blob `6af646e3e01e369c7e1fe13a0d183e854f225000`.
+**Estado:** traducción parcial, bloques 0176–0263. Apartados 6.1–6.10 completos según la cola; 6.11 parcial, hasta las restricciones de registros físicos. Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/C-Extensions.html).
+**Original:** [extend.texi, líneas 1–13481](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L1-L13481), blob `47e0865c676c76377e411543cf44cea5270b6176`, y [md.texi, líneas 1–4 y extractos para el manual de usuario hasta 4376](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/md.texi#L1235-L4376), blob `6af646e3e01e369c7e1fe13a0d183e854f225000`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0176, extend.texi 1–212 -->
@@ -8945,7 +8945,7 @@ __attribute__((noreturn)) void d0 (void),
 
 `noreturn` se aplica a todas las funciones declaradas; `format`, solo a `d1`.
 
-Una lista de especificadores de atributos puede aparecer inmediatamente antes de la coma, el signo `=` o el punto y coma que termina la declaración de un identificador, salvo en una definición de función. Se aplica al objeto o función declarado. Si se especifica un nombre de ensamblador para el objeto o función, el atributo debe ir tras `asm`. Véase [Etiquetas de ensamblador](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Asm-Labels.html).
+Una lista de especificadores de atributos puede aparecer inmediatamente antes de la coma, el signo `=` o el punto y coma que termina la declaración de un identificador, salvo en una definición de función. Se aplica al objeto o función declarado. Si se especifica un nombre de ensamblador para el objeto o función, el atributo debe ir tras `asm`. Véase [Etiquetas de ensamblador](#6115-control-de-los-nombres-usados-en-ensamblador).
 
 En el futuro podría permitirse una lista de especificadores de atributos tras el declarador de una definición de función, antes de las declaraciones de parámetros al estilo antiguo o del cuerpo.
 
@@ -9249,7 +9249,7 @@ Hace que se llame a cada `function` de la lista durante la inicialización, ante
 
 ### Directivas pragma para renombrar símbolos
 
-GCC admite una directiva `#pragma` que cambia el nombre usado en ensamblador para una declaración. Aunque está disponible en todas las plataformas, se pensó principalmente para la compatibilidad con las cabeceras del sistema Solaris. Se puede lograr el mismo efecto con la extensión de [etiquetas de ensamblador](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Asm-Labels.html).
+GCC admite una directiva `#pragma` que cambia el nombre usado en ensamblador para una declaración. Aunque está disponible en todas las plataformas, se pensó principalmente para la compatibilidad con las cabeceras del sistema Solaris. Se puede lograr el mismo efecto con la extensión de [etiquetas de ensamblador](#6115-control-de-los-nombres-usados-en-ensamblador).
 
 <!-- @cindex pragma, redefine_extname -->
 
@@ -10218,7 +10218,7 @@ Si se usa `inline`, a efectos de integración en línea se toma como tamaño de 
 
 **`AssemblerInstructions`**
 
-Es una cadena literal que especifica el código ensamblador. En C++ con `-std=gnu++11` o posterior, también puede ser una expresión constante entre paréntesis (véase [Expresiones constantes en asm](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Asm-constexprs.html)).
+Es una cadena literal que especifica el código ensamblador. En C++ con `-std=gnu++11` o posterior, también puede ser una expresión constante entre paréntesis (véase [Expresiones constantes en asm](#6114-expresiones-constantes-de-c11-en-lugar-de-literales-de-cadena)).
 
 La cadena puede contener cualquier instrucción que reconozca el ensamblador, incluidas las directivas. GCC no analiza las propias instrucciones, no sabe qué significan ni siquiera si son una entrada válida para el ensamblador.
 
@@ -10484,7 +10484,7 @@ En ciertas circunstancias, al optimizar GCC puede duplicar código ensamblador o
 
 <!-- @cindex @code{asm} assembler template -->
 
-Una plantilla de ensamblador es una cadena literal que contiene instrucciones de ensamblador. En C++ con `-std=gnu++11` o posterior, también puede ser una expresión constante entre paréntesis (véase [Expresiones constantes en asm](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Asm-constexprs.html)).
+Una plantilla de ensamblador es una cadena literal que contiene instrucciones de ensamblador. En C++ con `-std=gnu++11` o posterior, también puede ser una expresión constante entre paréntesis (véase [Expresiones constantes en asm](#6114-expresiones-constantes-de-c11-en-lugar-de-literales-de-cadena)).
 
 El compilador sustituye los elementos de la plantilla que hacen referencia a entradas, salidas y etiquetas de salto y envía al ensamblador la cadena resultante. La cadena puede contener cualquier instrucción que reconozca el ensamblador, incluidas las directivas. GCC no analiza las propias instrucciones, no sabe qué significan ni siquiera si son una entrada válida para el ensamblador. Sin embargo, sí cuenta las sentencias (véase [Tamaño de una sentencia asm](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Size-of-an-asm.html)).
 
@@ -10618,11 +10618,11 @@ Si no se usa `asmSymbolicName`, en la plantilla se indica la posición del opera
 
 **`constraint`**
 
-Cadena constante que especifica restricciones para la ubicación del operando; véase [Restricciones](#6113-restricciones-de-los-operandos-de-asm). En C++ con `-std=gnu++11` o posterior, también puede ser una expresión constante entre paréntesis (véase [Expresiones constantes en asm](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Asm-constexprs.html)).
+Cadena constante que especifica restricciones para la ubicación del operando; véase [Restricciones](#6113-restricciones-de-los-operandos-de-asm). En C++ con `-std=gnu++11` o posterior, también puede ser una expresión constante entre paréntesis (véase [Expresiones constantes en asm](#6114-expresiones-constantes-de-c11-en-lugar-de-literales-de-cadena)).
 
 Las restricciones de salida deben empezar por `=` (una variable sobrescribe un valor existente) o por `+` (lectura y escritura). Con `=` no debe suponerse que la ubicación contiene el valor anterior al entrar en `asm`, salvo si el operando está vinculado a una entrada; véase [Operandos de entrada](#operandos-de-entrada).
 
-Tras el prefijo debe haber una o más [restricciones](#6113-restricciones-de-los-operandos-de-asm) que indiquen dónde reside el valor. Entre las habituales están `r` para un registro y `m` para memoria. Si se indica más de una ubicación posible, por ejemplo `"=rm"`, el compilador elige la más eficiente en ese contexto. Ofrecer tantas alternativas como permita la sentencia `asm` deja margen para que los optimizadores generen el mejor código posible. Si se necesita un registro concreto pero las restricciones de la máquina no permiten elegirlo, una [variable local de registro](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Local-Register-Variables.html) puede ser una solución.
+Tras el prefijo debe haber una o más [restricciones](#6113-restricciones-de-los-operandos-de-asm) que indiquen dónde reside el valor. Entre las habituales están `r` para un registro y `m` para memoria. Si se indica más de una ubicación posible, por ejemplo `"=rm"`, el compilador elige la más eficiente en ese contexto. Ofrecer tantas alternativas como permita la sentencia `asm` deja margen para que los optimizadores generen el mejor código posible. Si se necesita un registro concreto pero las restricciones de la máquina no permiten elegirlo, una [variable local de registro](#61162-especificación-de-registros-para-variables-locales) puede ser una solución.
 
 <!-- @item cvariablename -->
 
@@ -11004,9 +11004,9 @@ Si no se usa `asmSymbolicName`, en la plantilla se indica la posición del opera
 
 **`constraint`**
 
-Cadena constante que especifica restricciones para la ubicación del operando; véase [Restricciones](#6113-restricciones-de-los-operandos-de-asm). En C++ con `-std=gnu++11` o posterior, también puede ser una expresión constante entre paréntesis (véase [Expresiones constantes en asm](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Asm-constexprs.html)).
+Cadena constante que especifica restricciones para la ubicación del operando; véase [Restricciones](#6113-restricciones-de-los-operandos-de-asm). En C++ con `-std=gnu++11` o posterior, también puede ser una expresión constante entre paréntesis (véase [Expresiones constantes en asm](#6114-expresiones-constantes-de-c11-en-lugar-de-literales-de-cadena)).
 
-Las cadenas de restricciones de entrada no pueden comenzar con `=` ni `+`. Si se indica más de una ubicación posible, por ejemplo `"irm"`, el compilador elige la más eficiente en ese contexto. Cuando se necesita un registro concreto pero las restricciones de la máquina no permiten elegirlo, una [variable local de registro](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Local-Register-Variables.html) puede ser una solución.
+Las cadenas de restricciones de entrada no pueden comenzar con `=` ni `+`. Si se indica más de una ubicación posible, por ejemplo `"irm"`, el compilador elige la más eficiente en ese contexto. Cuando se necesita un registro concreto pero las restricciones de la máquina no permiten elegirlo, una [variable local de registro](#61162-especificación-de-registros-para-variables-locales) puede ser una solución.
 
 Las restricciones de entrada también pueden ser dígitos, por ejemplo `"0"`. Eso indica que la entrada debe ocupar la misma ubicación que la salida con ese índice, numerado desde cero. Si se utiliza `asmSymbolicName` para los operandos de salida, en lugar de dígitos se pueden usar estos nombres entre corchetes (`[]`).
 
@@ -11060,9 +11060,9 @@ asm ("cmoveq %1, %2, %[result]"
 
 <!-- @cindex @code{asm} scratch registers -->
 
-El compilador conoce los cambios en los operandos de salida, pero el código `asm` en línea puede modificar más elementos. Por ejemplo, los cálculos pueden requerir registros adicionales, o el procesador puede sobrescribir un registro como efecto secundario de una instrucción. Para comunicar esos cambios al compilador, enumérense en la lista de elementos alterados (clobbers). Sus elementos son nombres de registros o las entradas especiales que se describen a continuación. Cada elemento es una cadena constante entre comillas dobles y se separa de los demás por comas. En C++ con `-std=gnu++11` o posterior, también se puede usar una expresión constante entre paréntesis (véase [Expresiones constantes en asm](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Asm-constexprs.html)).
+El compilador conoce los cambios en los operandos de salida, pero el código `asm` en línea puede modificar más elementos. Por ejemplo, los cálculos pueden requerir registros adicionales, o el procesador puede sobrescribir un registro como efecto secundario de una instrucción. Para comunicar esos cambios al compilador, enumérense en la lista de elementos alterados (clobbers). Sus elementos son nombres de registros o las entradas especiales que se describen a continuación. Cada elemento es una cadena constante entre comillas dobles y se separa de los demás por comas. En C++ con `-std=gnu++11` o posterior, también se puede usar una expresión constante entre paréntesis (véase [Expresiones constantes en asm](#6114-expresiones-constantes-de-c11-en-lugar-de-literales-de-cadena)).
 
-La lista de elementos alterados no puede solaparse con ningún operando de entrada o de salida. Por ejemplo, un operando no puede indicar una clase de registros que tenga un solo miembro si ese registro figura en la lista. Las [variables ligadas a registros explícitos](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Explicit-Register-Variables.html) y usadas como entradas o salidas de `asm` tampoco pueden solaparse, ni en parte, con la lista de elementos alterados. En particular, no se puede indicar que se modifica un operando de entrada sin indicarlo también como salida.
+La lista de elementos alterados no puede solaparse con ningún operando de entrada o de salida. Por ejemplo, un operando no puede indicar una clase de registros que tenga un solo miembro si ese registro figura en la lista. Las [variables ligadas a registros explícitos](#6116-variables-en-registros-específicos) y usadas como entradas o salidas de `asm` tampoco pueden solaparse, ni en parte, con la lista de elementos alterados. En particular, no se puede indicar que se modifica un operando de entrada sin indicarlo también como salida.
 
 Al elegir los registros que representan los operandos de entrada y salida, el compilador no usa los que se declaran como alterados. Esos registros quedan disponibles para cualquier uso en el código ensamblador.
 
@@ -13063,7 +13063,488 @@ unsigned long long rdtsc (void)
 | `x` | Cualquier registro SSE. |
 | `v` | Cualquier registro SSE que pueda codificarse con EVEX (`%xmm0-%xmm31`). |
 
-**Punto de continuación:** bloque `0256`, a partir de la línea 4144 de `md.texi`, restricción `Yz` de x86.
+<!-- Bloque 0256, md.texi 4144–4147 -->
+
+<a id="bloque-0256"></a>
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `Yz` | Primer registro SSE (`%xmm0`). |
+
+<!-- Bloque 0257, md.texi 4213–4232 -->
+
+<a id="bloque-0257"></a>
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `I` | Constante entera de 0 a 31, para desplazamientos de 32 bits. |
+| `J` | Constante entera de 0 a 63, para desplazamientos de 64 bits. |
+| `K` | Constante entera de 8 bits con signo. |
+| `L` | `0xFF` o `0xFFFF`, para usar `andsi` como movimiento con extensión con ceros. |
+| `M` | 0, 1, 2 o 3 (desplazamientos para la instrucción `lea`). |
+| `N` | Constante entera de 8 bits sin signo, para las instrucciones `in` y `out`. |
+
+<!-- Bloque 0258, md.texi 4237–4376 -->
+
+<a id="bloque-0258"></a>
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `G` | Constante estándar de coma flotante del 80387. |
+| `C` | Operando constante cero de SSE. |
+| `e` | Constante entera de 32 bits con signo o referencia simbólica que se sabe que cabe en ese intervalo, para operandos inmediatos de instrucciones x86-64 que extienden el signo. |
+| `We` | Constante entera de 32 bits con signo o referencia simbólica que se sabe que cabe en ese intervalo, para conversiones con extensión de signo que requieren inmediatos de un modo distinto de `VOIDmode`. |
+| `Wz` | Constante entera de 32 bits sin signo o referencia simbólica que se sabe que cabe en ese intervalo, para conversiones con extensión con ceros que requieren inmediatos de un modo distinto de `VOIDmode`. |
+| `Wd` | Constante entera de 128 bits cuyas palabras alta y baja de 64 bits satisfacen ambas la restricción `e`. |
+| `Ws` | Referencia simbólica o a una etiqueta. El modificador `%p` permite emitir el símbolo sin adornos. |
+| `Z` | Constante entera de 32 bits sin signo o referencia simbólica que se sabe que cabe en ese intervalo, para operandos inmediatos de instrucciones x86-64 que extienden con ceros. |
+| `Tv` | Operando de dirección VSIB. |
+| `Ts` | Operando de dirección sin registro de segmento. |
+
+<!-- @item Xstormy16---@file{config/stormy16/stormy16.h} -->
+
+###### Xstormy16
+
+Fuente: [`config/stormy16/stormy16.h`](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/config/stormy16/stormy16.h).
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `a` | Registro `r0`. |
+| `b` | Registro `r1`. |
+| `c` | Registro `r2`. |
+| `d` | Registro `r8`. |
+| `e` | Registros `r0` a `r7`. |
+| `t` | Registros `r0` y `r1`. |
+| `y` | Registro de acarreo. |
+| `z` | Registros `r8` y `r9`. |
+| `I` | Constante de 0 a 3, ambos inclusive. |
+| `J` | Constante con exactamente un bit a uno. |
+| `K` | Constante con exactamente un bit a cero. |
+| `L` | Constante de 0 a 255, ambos inclusive. |
+| `M` | Constante de −255 a 0, ambos inclusive. |
+| `N` | Constante de −3 a 0, ambos inclusive. |
+| `O` | Constante de 1 a 4, ambos inclusive. |
+| `P` | Constante de −4 a −1, ambos inclusive. |
+| `Q` | Referencia a memoria para apilar un valor. |
+| `R` | Referencia a memoria para extraer un valor de la pila. |
+| `S` | Referencia a memoria cuya dirección es una constante de valor conocido. |
+| `T` | Registro indicado por `Rx` (aún no implementado). |
+| `U` | Constante fuera del intervalo de 2 a 15, ambos inclusive. |
+| `Z` | Constante 0. |
+
+<!-- @item Xtensa---@file{config/xtensa/constraints.md} -->
+
+###### Xtensa
+
+Fuente: [`config/xtensa/constraints.md`](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/config/xtensa/constraints.md).
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `a` | Registro de propósito general de 32 bits. |
+| `b` | Registro booleano de un bit. |
+| `A` | Registro acumulador de 40 bits de MAC16. |
+| `I` | Constante entera de 12 bits con signo para instrucciones `MOVI`. |
+| `J` | Constante entera de 8 bits con signo para instrucciones `ADDI`. |
+| `K` | Constante entera válida para instrucciones `BccI`. |
+| `L` | Constante sin signo válida para instrucciones `BccUI`. |
+
+<!-- Bloque 0259, md.texi 4480–4480 -->
+
+<a id="bloque-0259"></a>
+
+<!-- Bloque 0260, md.texi 8787–8790 -->
+
+<a id="bloque-0260"></a>
+
+<!-- @c Each of the following nodes are wrapped in separate -->
+
+<!-- @c "@ifset INTERNALS" to work around memory limits for the default -->
+
+<!-- @c configuration in older tetex distributions.  Known to not work: -->
+
+<!-- @c tetex-1.0.7, known to work: tetex-2.0.2. -->
+
+<!-- Bloque 0261, md.texi 11823–11823 -->
+
+<a id="bloque-0261"></a>
+
+<!-- Bloque 0262, extend.texi 13012–13225 -->
+
+<a id="bloque-0262"></a>
+
+<!-- @raisesections -->
+
+<!-- @node Asm constexprs -->
+
+<!-- @subsection C++11 Constant Expressions instead of String Literals -->
+
+#### 6.11.4. Expresiones constantes de C++11 en lugar de literales de cadena
+
+En C++ con `-std=gnu++11` o posterior, las cadenas de la sintaxis de `asm` (la plantilla de ensamblador, las restricciones y la lista de elementos alterados) se pueden especificar mediante expresiones constantes en tiempo de compilación entre paréntesis o mediante literales de cadena. Los paréntesis que rodean una expresión de este tipo son obligatorios. La expresión constante puede devolver un contenedor con funciones miembro `data ()` y `size ()`, con reglas similares a las del mensaje de `static_assert` de C++26. Las cadenas se convierten al juego de caracteres del código fuente. Cuando esta función está disponible, se predefine la macro del preprocesador `__GXX_CONSTEXPR_ASM__`.
+
+La extensión está disponible tanto en `asm` básico como en `asm` extendido.
+
+```cpp
+#include <string>
+constexpr std::string_view genfoo() { return "foo"; }
+
+void function()
+{
+  asm((genfoo()));
+}
+```
+
+<!-- @node Asm Labels -->
+
+<!-- @subsection Controlling Names Used in Assembler Code -->
+
+#### 6.11.5. Control de los nombres usados en ensamblador
+
+<!-- @cindex assembler names for identifiers -->
+
+<!-- @cindex names used in assembler code -->
+
+<!-- @cindex identifiers, names in assembler code -->
+
+Para especificar el nombre que se usará en ensamblador para una función o variable de C, escríbase `asm` (o `__asm__`) después del declarador. Se debe comprobar que los nombres elegidos no entren en conflicto con otros símbolos del ensamblador ni hagan referencia a registros.
+
+**Nombres de ensamblador para datos**
+
+Este ejemplo muestra cómo indicar el nombre en ensamblador de un dato:
+
+```c
+int foo asm ("myfoo") = 2;
+```
+
+<!-- @noindent -->
+
+Esto indica que en ensamblador se debe usar `myfoo` como nombre de la variable `foo` en lugar del habitual `_foo`.
+
+En los sistemas que normalmente anteponen un guion bajo al nombre de una variable de C, esta función permite definir para el enlazador nombres que no empiezan por guion bajo.
+
+GCC no admite esta función para variables locales no estáticas, pues no tienen nombre en ensamblador. Si se desea colocar la variable en un registro concreto, véase [Variables en registros específicos](#6116-variables-en-registros-específicos).
+
+**Nombres de ensamblador para funciones**
+
+Para especificar el nombre en ensamblador de una función, escríbase una declaración antes de su definición y póngase `asm` en la declaración, así:
+
+```c
+int func (int x, int y) asm ("MYFUNC");
+     
+int func (int x, int y)
+{
+   /* ... */
+```
+
+> **Nota de edición:** el ejemplo se conserva tal como figura en el Texinfo de GCC 16.1.0, sin llave de cierre.
+
+<!-- @noindent -->
+
+Esto indica que el nombre de la función `func` en ensamblador debe ser `MYFUNC`.
+
+<!-- @node Explicit Register Variables -->
+
+<!-- @subsection Variables in Specified Registers -->
+
+#### 6.11.6. Variables en registros específicos
+
+<!-- @anchor{Explicit Reg Vars} -->
+
+<!-- @cindex explicit register variables -->
+
+<!-- @cindex variables in specified registers -->
+
+<!-- @cindex specified registers -->
+
+GNU C permite asociar registros físicos concretos a variables de C. En casi todos los casos, dejar que el compilador asigne los registros produce el mejor código. En circunstancias poco habituales, no obstante, se necesita un control más fino sobre dónde se almacena una variable.
+
+Se pueden asociar a un registro tanto las variables globales como las locales. Los efectos de esa asociación difieren mucho, como se explica a continuación.
+
+<!--
+@menu
+* Global Register Variables::   Variables declared at global scope.
+* Local Register Variables::    Variables declared within a function.
+* Hard Register Constraints::   Operands forced into specific machine registers.
+@end menu
+-->
+
+- [Variables de registro globales](#61161-definición-de-variables-de-registro-globales)
+- [Variables de registro locales](#61162-especificación-de-registros-para-variables-locales)
+- [Restricciones de registros físicos](#61163-restricciones-de-registros-físicos)
+
+<!-- @node Global Register Variables -->
+
+<!-- @subsubsection Defining Global Register Variables -->
+
+##### 6.11.6.1. Definición de variables de registro globales
+
+<!-- @anchor{Global Reg Vars} -->
+
+<!-- @cindex global register variables -->
+
+<!-- @cindex registers, global variables in -->
+
+<!-- @cindex registers, global allocation -->
+
+Así se puede definir una variable de registro global y asociarla a un registro concreto:
+
+```c
+register int *foo asm ("r12");
+```
+
+<!-- @noindent -->
+
+Aquí `r12` es el nombre del registro que se debe usar. La sintaxis es la misma que para una variable de registro local, pero la declaración de una global aparece fuera de una función. La palabra clave `register` es obligatoria y no se puede combinar con `static`. El nombre del registro debe ser válido en la plataforma objetivo.
+
+No se deben utilizar calificadores de tipo como `const` y `volatile`, ya que el resultado puede ser distinto del esperado. En particular, `volatile` no impide del todo que el compilador optimice los accesos al registro.
+
+Los registros son un recurso escaso en la mayoría de los sistemas y suele obtenerse mejor código si el compilador gestiona su uso. En casos especiales puede convenir reservar alguno globalmente. Por ejemplo, puede ser útil en intérpretes de lenguajes de programación que acceden con mucha frecuencia a un par de variables globales.
+
+Tras definir una variable de registro global, en la unidad de compilación actual se cumple lo siguiente:
+
+<!-- @itemize @bullet -->
+
+- **Si el registro se preserva entre llamadas, se altera la ABI de llamada:** después de asignar la variable, el registro no se restaura en los epílogos de las funciones. Por tanto, las funciones no pueden retornar con seguridad a llamantes que supongan la ABI estándar.
+
+- **Si el registro puede alterarse en una llamada:** las llamadas a funciones que usan la ABI estándar pueden perder el contenido de la variable. El compilador puede generar llamadas de este tipo aunque no aparezcan en el programa original, por ejemplo, al usar funciones de `libgcc` para suplir instrucciones no disponibles.
+
+- **Acceso y asignación:** los accesos se pueden optimizar como de costumbre y el registro sigue disponible para asignarse y usarse en cálculos, siempre que no se alteren los valores observables de la variable.
+
+- **Acceso desde ensamblador en línea:** debe comunicarse al compilador mediante [restricciones](#6113-restricciones-de-los-operandos-de-asm). El acceso desde `asm` básico no está admitido.
+
+<!-- @end itemize -->
+
+Estos puntos **solo** se aplican al código compilado con la definición. El comportamiento del código que solo se enlaza, como el procedente de bibliotecas, no cambia.
+
+Para recompilar archivos fuente que no usan la variable global de registro y evitar que empleen el registro para otros fines, no hace falta añadirles la declaración. Basta reservar el registro con la opción [`-ffixed-reg`](03-18-generacion-codigo.md).
+
+**Declaración de la variable**
+
+Las variables de registro globales no pueden tener valores iniciales, pues un archivo ejecutable no tiene un medio de proporcionar el contenido inicial de un registro.
+
+Al elegir un registro, úsese uno que las llamadas a funciones suelan guardar y restaurar en esa máquina. Así, el código que desconoce la reserva, como las rutinas de biblioteca, lo restaurará antes de retornar.
+
+En máquinas con ventanas de registros, el registro global elegido no debe verse afectado implícitamente por el mecanismo de llamada a funciones.
+
+**Uso de la variable**
+
+<!-- @cindex @code{qsort}, and global register variables -->
+
+Al llamar a rutinas que desconocen la reserva, actúese con cuidado si estas llaman a su vez a código que usa los registros reservados. Por ejemplo, `qsort` de la biblioteca del sistema puede alterar los registros mientras se ejecuta. Si se eligieron registros adecuados, los restaurará antes de retornar, pero **no** antes de llamar a su función de comparación. En consecuencia, esta no podrá contar con los valores globales salvo que se recompile el propio `qsort`.
+
+Tampoco es seguro acceder a las variables de registro globales desde manejadores de señales ni desde más de un hilo de ejecución. A menos que se recompilen expresamente para esa tarea, las rutinas de biblioteca pueden usar el registro temporalmente para otros fines. Como no está reservado en exclusiva para la variable, un manejador de señal asíncrona podría observar en él valores temporales ajenos.
+
+<!-- @cindex register variable after @code{longjmp} -->
+
+<!-- @cindex global register after @code{longjmp} -->
+
+<!-- @cindex value after @code{longjmp} -->
+
+<!-- @findex longjmp -->
+
+<!-- @findex setjmp -->
+
+En la mayoría de las máquinas, `longjmp` restaura cada variable de registro global al valor que tenía en el momento de `setjmp`. Sin embargo, en algunas máquinas `longjmp` no cambia dichos valores. Para que el código sea portable, la función que llama a `setjmp` debe guardar esos valores y restaurarlos al volver mediante `longjmp`. Así, el resultado será el mismo independientemente de lo que haga `longjmp`.
+
+<!-- Bloque 0263, extend.texi 13226–13481 -->
+
+<a id="bloque-0263"></a>
+
+<!-- @node Local Register Variables -->
+
+<!-- @subsubsection Specifying Registers for Local Variables -->
+
+##### 6.11.6.2. Especificación de registros para variables locales
+
+<!-- @anchor{Local Reg Vars} -->
+
+<!-- @cindex local variables, specifying registers -->
+
+<!-- @cindex specifying registers for local variables -->
+
+<!-- @cindex registers for local variables -->
+
+Así se puede definir una variable de registro local y asociarla a un registro concreto:
+
+```c
+register int *foo asm ("r12");
+```
+
+<!-- @noindent -->
+
+Aquí `r12` es el nombre del registro que se debe usar. La sintaxis es la misma que para variables de registro globales, pero la declaración de una local aparece dentro de una función. La palabra clave `register` es obligatoria y no se puede combinar con `static`. El nombre del registro debe ser válido en la plataforma objetivo.
+
+No se deben utilizar calificadores de tipo como `const` y `volatile`, ya que el resultado puede ser distinto del esperado. En particular, con `const` el compilador puede sustituir la variable por su inicializador en sentencias `asm`. Eso puede hacer que el operando aparezca en otro registro.
+
+Como con las variables de registro globales, se recomienda elegir un registro que las llamadas suelan guardar y restaurar en esa máquina, para que las rutinas de biblioteca no lo alteren.
+
+El único uso admitido de esta función es indicar registros para los operandos de entrada y salida de [`asm` extendido](#asm-extendido). Puede ser necesario cuando las restricciones de la máquina no bastan para seleccionar el registro deseado. Para forzar un operando a un registro, créese una variable local e indíquese el nombre del registro tras su declaración. Luego úsese la variable como operando de `asm` y especifíquese una letra de restricción que admita ese registro:
+
+```c
+register int *p1 asm ("r0") = ...;
+register int *p2 asm ("r1") = ...;
+register int *result asm ("r0");
+asm ("sysint" : "=r" (result) : "0" (p1), "r" (p2));
+```
+
+**Advertencia:** en el ejemplo anterior, el código posterior podría alterar un registro como `r0`, bien mediante llamadas directas, bien mediante llamadas de biblioteca generadas para operadores aritméticos sobre otras variables, por ejemplo al inicializar `p2`. En ese caso, utilícense variables temporales para las expresiones entre asignaciones de registros:
+
+```c
+int t1 = ...;
+register int *p1 asm ("r0") = ...;
+register int *p2 asm ("r1") = t1;
+register int *result asm ("r0");
+asm ("sysint" : "=r" (result) : "0" (p1), "r" (p2));
+```
+
+Definir una variable de registro no reserva el registro. Salvo al invocar el `asm` extendido, no se garantiza el contenido del registro indicado. Por eso los usos siguientes están expresamente **fuera de lo admitido**. Si parecen funcionar, es por casualidad y pueden dejar de hacerlo por cambios en el código circundante que parezcan ajenos, o incluso por pequeños cambios de optimización en una futura versión de GCC:
+
+<!-- @itemize @bullet -->
+
+- Pasar parámetros hacia o desde `asm` básico.
+
+- Pasar parámetros hacia o desde `asm` extendido sin usar operandos de entrada o salida.
+
+- Pasar parámetros hacia o desde rutinas escritas en ensamblador (u otros lenguajes) con convenciones de llamada no estándar.
+
+<!-- @end itemize -->
+
+Algunos desarrolladores usan variables de registro locales para intentar mejorar la asignación de registros de GCC, sobre todo en funciones grandes. En ese caso, el nombre del registro es en esencia una sugerencia al asignador. Aunque en ocasiones se obtiene mejor código, el resultado depende del asignador y los optimizadores. Como no se garantiza que la mejora se mantenga, se desaconseja ese uso.
+
+En MIPS hay un uso relacionado de las variables de registro locales, con características algo distintas. Véase [Particularidades del coprocesador MIPS](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gccint/MIPS-Coprocessors.html).
+
+<!-- @node Hard Register Constraints -->
+
+<!-- @subsubsection Hard Register Constraints -->
+
+##### 6.11.6.3. Restricciones de registros físicos
+
+Las restricciones de registros físicos son otra manera de forzar los operandos de `asm` en línea a registros concretos de la máquina. Se parecen al `asm` de registro, pero no son lo mismo: `asm` de registro vincula una variable a un registro, mientras que la restricción vincula un operando de `asm`. Supóngase que, en cierto objetivo, `r4` es un registro de propósito general, `f5` uno de coma flotante y `v6` uno vectorial.
+
+```c
+int x;
+int y __attribute__ ((vector_size (16)));
+...
+asm ("some instructions"
+     : "={r4}" (x)
+     : "{f5}" (42.0), "{v6}" (y));
+```
+
+Para el `asm` en línea, la variable `x` queda vinculada al registro `r4`, `y` se carga en `v6` y la constante `42.0` se carga en el registro de coma flotante `f5`.
+
+Una diferencia importante es que las restricciones de registros físicos se indican justo donde deben aplicarse, en el propio `asm` en línea. Eso puede facilitar la lectura del código.
+
+**Uso**
+
+Cada operando de entrada se carga en el registro indicado por su restricción. Cada registro físico solo puede aparecer una vez entre las entradas de una misma alternativa. Estas restricciones son, por tanto, más estrictas que `asm` de registro, que permite que varias entradas compartan registro, como en:
+
+```c
+int x;
+register int y asm ("0") = ...;
+asm ("" : "=r" (x) : "r" (y), "r" (y));
+```
+
+O incluso:
+
+```c
+register int x asm ("0") = 42;
+register int y asm ("0") = 24;
+asm ("" : "=r" (x) : "r" (x), "r" (y));
+```
+
+El equivalente con restricciones de registros físicos no es válido, para evitar errores difíciles de detectar.
+
+Del mismo modo, dos salidas no pueden compartir registro en una misma alternativa. Por tanto, este ejemplo no es válido:
+
+```c
+int x, y;
+asm ("" : "={r4}" (x), "={r4}" (y));  // invalid
+```
+
+Esto también se aplica a `asm` de registro. Además, si interviene una restricción de registro físico, cada salida debe referirse a un objeto distinto. Por ejemplo, en el caso siguiente se asignan dos registros al objeto `x`:
+
+```c
+int x;
+asm ("" : "=r" (x), "=r" (x));
+```
+
+Esto no se admite con restricciones de registros físicos para evitar errores difíciles de detectar. Se rechaza el código aunque solo uno de los operandos de salida tenga una restricción de ese tipo, pues la asignación al objeto sigue siendo ambigua.
+
+```c
+int x;
+asm ("" : "=r" (x), "={1}" (x));  // invalid
+```
+
+El registro físico correspondiente debe admitir el tipo del operando.
+
+La restricción puede referirse a cualquier registro general, de coma flotante o vectorial, salvo a un registro fijo como el puntero de pila. El conjunto de registros admitidos depende del objetivo, como en `asm` de registro. El nombre indicado debe ser válido en el objetivo. Algunos objetivos admiten varios nombres para el mismo registro, que indican tamaños diferentes. Por ejemplo, en x86-64 `rcx`, `ecx` y `cx` son nombres del mismo registro con tamaños distintos. Al usar uno de esos nombres en la restricción, el operando determina el tamaño real del registro. Por ejemplo:
+
+```c
+long x;
+asm ("mov\t$42, %0" : "={ecx}" (x));
+```
+
+Aunque la restricción menciona `ecx`, se usará `rcx`, ya que en x86-64 un `long` ocupa 8 bytes en este ejemplo. Esto concuerda con `asm` de registro, donde se podría escribir:
+
+```c
+register long x asm ("ecx");
+```
+
+**Interacción con `asm` de registro**
+
+Una combinación de ambos mecanismos como la siguiente:
+
+```c
+register int x asm ("r4") = 42;
+int y;
+asm ("" : "={r5}" (y) : "r" (x));
+```
+
+es válida.
+
+Si un operando usa `asm` de registro y su restricción indica un registro físico, ambos deben referirse al mismo registro. Por tanto:
+
+```c
+register int x asm ("r4");
+asm ("" : "={r4}" (x));
+```
+
+es válido y
+
+```c
+register int x asm ("r4");
+asm ("" : "={r5}" (x));  // invalid
+```
+
+no es válido.
+
+No solo las llamadas pueden alterar el registro de una variable declarada con `asm` de registro; también puede hacerlo el `asm` en línea en combinación con restricciones de registros físicos. Por ejemplo, en lo siguiente:
+
+```c
+register int x asm ("r5") = 42;
+int y;
+asm ("" : "={r5}" (y));
+asm ("" : "+r" (x));
+```
+
+la variable `x` se materializa antes del primer `asm` en línea, que escribe en `r5` y por tanto altera `x`. El `asm` posterior lee ese valor.
+
+**Limitaciones**
+
+Por ahora no se admiten registros fijos en estas restricciones. Por tanto, construcciones como:
+
+```c
+register void *x asm ("rsp");
+asm ("" : "=r" (x));
+```
+
+no se admiten. Esta limitación podría levantarse.
+
+Tampoco se admiten varias restricciones de registro físico en una sola alternativa, ni combinar en ella restricciones de registro físico con restricciones de registro ordinarias.
+
+> **Nota de edición:** el manual enuncia la limitación final de este modo, aunque los ejemplos del propio apartado muestran varias restricciones de registro físico en una misma sentencia. Se conserva la redacción del original y se deja el alcance exacto de la limitación para revisión.
+
+**Punto de continuación:** bloque `0264`, a partir de la línea 13482 de `extend.texi`, tamaño de una sentencia `asm`.
 
 
 ---
