@@ -197,8 +197,16 @@
 | 0189 | extend.texi, 3140–3370, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#hardbool-false_value-true_value) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 | 0190 | extend.texi, 3371–3648, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#malloc-deallocator-ptr-index) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 | 0191 | extend.texi, 3649–3887, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#no_sanitize_address) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0192 | extend.texi, 3888–4143, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#nonstring) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0193 | extend.texi, 4144–4376, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#packed) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0194 | extend.texi, 4377–4584, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#scalar_storage_order-endianness) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0195 | extend.texi, 4585–4826, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#strub) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0196 | extend.texi, 4827–5060, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#strub) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0197 | extend.texi, 5061–5313, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#transparent_union) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0198 | extend.texi, 5314–5581, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#vector_size-bytes) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0199 | extend.texi, 5582–5875, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#zero_call_used_regs-choice) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 
-**Próximo:** [0192-06-extend.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/06/0192-06-extend.texi), líneas 3888–4143 (comienza la descripción de `nonstring`, apartado 6.4).
+**Próximo:** [0200-06-extend.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/06/0200-06-extend.texi), líneas 5876–6135 (comienza `branch-protection` de AArch64, apartado 6.4).
 
 La sección 3.20 queda completa según la cola. Los cinco adjuntos 0160–0164 coinciden con la rama de exportación y con el tramo correspondiente del original. Siguen pendientes la revisión humana, el cotejo íntegro con el HTML oficial y la reconstrucción de los índices generales.
 
@@ -215,3 +223,5 @@ El capítulo 5 está completo según la cola. El adjunto coincide con la exporta
 Traducción parcial del capítulo 6: los ocho adjuntos coinciden con la rama de exportación y con el Texinfo de GCC 16.1.0. Se conservan las entradas de índice, las opciones de la fuente y los 65 ejemplos. Sigue pendiente el cotejo íntegro con el HTML oficial y la revisión humana.
 
 Corte 0184–0191 de los atributos comunes: los ocho adjuntos coinciden con la rama de exportación y con el Texinfo de GCC 16.1.0. Se conservan las entradas de índice, las opciones, 74 formas de atributos y 37 ejemplos. Se deja en 0191 la entrada de índice de `nonstring`, cuya descripción empieza en 0192. Quedan pendientes el cotejo íntegro con el HTML oficial y la revisión humana.
+
+El corte 0192–0199 termina los atributos comunes e inicia los específicos de AArch64. Los ocho adjuntos coinciden con la exportación y con el Texinfo de GCC 16.1.0. Se conservan las entradas de índice, las opciones, los 43 ejemplos y la nota sobre registros alterables por la llamada. En `no-strict-align` se conserva la referencia a accesos alineados tal como figura en la fuente; queda como incidencia para revisión. Sigue pendiente el cotejo íntegro con el HTML oficial y la revisión humana.
