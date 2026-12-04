@@ -181,8 +181,16 @@
 | 0173 | implement-c.texi, 515–796, blob 0439d88fcc9d6a41e22f14d205940002bf619dff | [Estructuras a Funciones de biblioteca](04-comportamiento-c.md#410-estructuras-uniones-enumeraciones-y-campos-de-bits) | Traducido; revisión humana pendiente |
 | 0174 | implement-c.texi, 797–852, blob 0439d88fcc9d6a41e22f14d205940002bf619dff | [Arquitectura y configuración regional](04-comportamiento-c.md#417-arquitectura) | Traducido; cierra el capítulo; revisión humana pendiente |
 | 0175 | implement-cxx.texi, 1–62, blob 19af6d9eb183eb28425b94ba52ae0d17303a3233 | [Capítulo 5](05-comportamiento-cpp.md) | Traducido; capítulo completo; cotejo HTML realizado; revisión humana pendiente |
+| 0176 | extend.texi, 1–212, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0177 | extend.texi, 213–399, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#tipos-adicionales-de-coma-flotante) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0178 | extend.texi, 400–624, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#tipos-de-coma-flotante-decimal) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0179 | extend.texi, 625–913, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#arrays-de-longitud-variable) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0180 | extend.texi, 914–1224, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#estructuras-con-solo-miembros-de-array-flexible) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0181 | extend.texi, 1225–1528, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#inicializadores-designados) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0182 | extend.texi, 1529–1790, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#espacios-de-direcciones-con-nombre-en-avr) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0183 | extend.texi, 1791–2020, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#atributos-comunes) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 
-**Próximo:** [0176-06-extend.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/06/0176-06-extend.texi), líneas 1–212 (capítulo 6, extensiones de la familia del lenguaje C).
+**Próximo:** [0184-06-extend.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/06/0184-06-extend.texi), líneas 2021–2235 (continúa el atributo `aligned`, apartado 6.4).
 
 La sección 3.20 queda completa según la cola. Los cinco adjuntos 0160–0164 coinciden con la rama de exportación y con el tramo correspondiente del original. Siguen pendientes la revisión humana, el cotejo íntegro con el HTML oficial y la reconstrucción de los índices generales.
 
@@ -195,3 +203,5 @@ La sección 3.23 está completa según la cola y cotejada con el HTML oficial de
 El capítulo 4 está completo según la cola. Los cuatro adjuntos coinciden con la exportación y con el original. Se verificaron los 18 apartados frente al HTML oficial, las 82 referencias temáticas al estándar, los dos ejemplos y la nota al pie. La revisión humana sigue pendiente.
 
 El capítulo 5 está completo según la cola. El adjunto coincide con la exportación y con el Texinfo original. Se cotejaron los apartados 5.1 y 5.2 con el HTML oficial de GCC 16.1.0. Queda pendiente la revisión humana.
+
+Traducción parcial del capítulo 6: los ocho adjuntos coinciden con la rama de exportación y con el Texinfo de GCC 16.1.0. Se conservan las entradas de índice, las opciones de la fuente y los 65 ejemplos. Sigue pendiente el cotejo íntegro con el HTML oficial y la revisión humana.
