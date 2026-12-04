@@ -174,11 +174,15 @@
 | 0166 | cppenv.texi, 1–99, blob 0469ecd3feb1f3d44762d3ffa47dd1f4f8f630a4 | [3.21](03-21-entorno.md#cpath) | Traducido en el punto de inclusión; cotejo HTML realizado; revisión humana pendiente |
 | 0167 | invoke.texi, 37622–37624, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.21](03-21-entorno.md) | Cierre Texinfo sin prosa visible; sección completa; revisión humana pendiente |
 | 0168 | invoke.texi, 37625–37759, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.22](03-22-cabeceras-precompiladas.md) | Traducido; sección completa; cotejo HTML realizado; revisión humana pendiente |
+| 0169 | invoke.texi, 37760–37951, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.23](03-23-modulos-cpp.md) | Traducido; cotejo HTML realizado; revisión humana pendiente |
+| 0170 | invoke.texi, 37952–38116, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.23](03-23-modulos-cpp.md#3231-asignador-de-módulos) | Traducido; cierre de la sección y del capítulo 3; cotejo HTML realizado; revisión humana pendiente |
 
-**Próximo:** [0169-03-23-invoke.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-23/0169-03-23-invoke.texi), líneas 37760–37951 (3.23, módulos de C++).
+**Próximo:** [0171-04-implement-c.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/04/0171-04-implement-c.texi), líneas 1–241 (capítulo 4, comportamiento de C definido por la implementación).
 
 La sección 3.20 queda completa según la cola. Los cinco adjuntos 0160–0164 coinciden con la rama de exportación y con el tramo correspondiente del original. Siguen pendientes la revisión humana, el cotejo íntegro con el HTML oficial y la reconstrucción de los índices generales.
 
 La sección 3.21 queda completa según la cola y cotejada con el HTML oficial de GCC 16.1.0. Los tres adjuntos coinciden con la exportación y con los tramos correspondientes del original. La revisión humana y la reconstrucción de los índices generales siguen pendientes.
 
 La sección 3.22 está completa según la cola y cotejada con el HTML oficial de GCC 16.1.0. Se conservan las diez condiciones de uso y la lista de opciones de la fuente. La revisión humana sigue pendiente.
+
+La sección 3.23 está completa según la cola y cotejada con el HTML oficial de GCC 16.1.0. Los dos adjuntos coinciden con la exportación y con el original. Se conservan las tres subsecciones, los tres ejemplos y las dos notas al pie. La revisión humana sigue pendiente.

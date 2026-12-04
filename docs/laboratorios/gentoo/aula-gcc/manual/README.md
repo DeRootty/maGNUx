@@ -18,7 +18,7 @@ Las observaciones de investigación de maGNUx se registran fuera del texto tradu
 |---|---|
 | 1 — [Lenguajes de programación admitidos por GCC](01-lenguajes.md) | Texto completo del capítulo; revisión humana pendiente |
 | 2 — [Estándares de lenguajes admitidos por GCC](02-estandares.md) | Texto completo del capítulo, 2.1–2.8; revisión humana pendiente |
-| 3 — [Opciones de línea de órdenes de GCC](03-introduccion.md) | Introducción y algunas secciones; resto pendiente |
+| 3 — [Opciones de línea de órdenes de GCC](03-introduccion.md) | Traducción completa de la introducción y secciones 3.1–3.23; revisión pendiente |
 | 4 — Comportamiento de C definido por la implementación | Pendiente |
 | 5 — Comportamiento de C++ definido por la implementación | Pendiente |
 | 6 — Extensiones de la familia del lenguaje C | Pendiente |
@@ -67,8 +67,8 @@ Las observaciones de investigación de maGNUx se registran fuera del texto tradu
 | 3.20 — [Opciones específicas del objetivo](03-20-objetivos.md) | Texto completo según la cola, bloques 0095–0164, invoke.texi 21145–37451, incluye avr-mmcu.texi 1–83 y riscv-ext.texi 1–753, riscv-mcpu.texi 1–97 y riscv-mtune.texi 1–67; revisión pendiente |
 | 3.21 — [Variables de entorno](03-21-entorno.md) | Texto completo según la cola, bloques 0165–0167; cotejo HTML realizado; revisión humana pendiente |
 | 3.22 — [Cabeceras precompiladas](03-22-cabeceras-precompiladas.md) | Texto completo según la cola, bloque 0168; cotejo HTML realizado; revisión humana pendiente |
-| 3.23 — Módulos de C++ | Pendiente |
+| 3.23 — [Módulos de C++](03-23-modulos-cpp.md) | Texto completo según la cola, bloques 0169–0170; cotejo HTML realizado; revisión humana pendiente |
 
-**Continuación de la cola Texinfo:** bloque `0169-03-23-invoke.texi`. Véase el [registro de entregas](registro-bloques.md).
+**Continuación de la cola Texinfo:** bloque `0171-04-implement-c.texi`. Véase el [registro de entregas](registro-bloques.md).
 
 Los títulos pendientes no enlazan a archivos ficticios. El [índice original completo](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/) conserva el acceso a las subdivisiones de cada capítulo. Los ejercicios y las referencias a Kbuild/Portage se encuentran en la [adaptación experimental](../integracion-gentoo.md).
