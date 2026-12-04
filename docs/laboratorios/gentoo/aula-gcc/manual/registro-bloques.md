@@ -253,8 +253,16 @@
 | 0245 | md.texi, 3448–3461, blob 6af646e3e01e369c7e1fe13a0d183e854f225000 | [Capítulo 6](06-extensiones-c.md#bloque-0245) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 | 0246 | md.texi, 3475–3486, blob 6af646e3e01e369c7e1fe13a0d183e854f225000 | [Capítulo 6](06-extensiones-c.md#bloque-0246) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 | 0247 | md.texi, 3496–3518, blob 6af646e3e01e369c7e1fe13a0d183e854f225000 | [Capítulo 6](06-extensiones-c.md#bloque-0247) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0248 | md.texi, 3527–3530, blob 6af646e3e01e369c7e1fe13a0d183e854f225000 | [Capítulo 6](06-extensiones-c.md#bloque-0248) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0249 | md.texi, 3535–3538, blob 6af646e3e01e369c7e1fe13a0d183e854f225000 | [Capítulo 6](06-extensiones-c.md#bloque-0249) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0250 | md.texi, 3543–3546, blob 6af646e3e01e369c7e1fe13a0d183e854f225000 | [Capítulo 6](06-extensiones-c.md#bloque-0250) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0251 | md.texi, 3557–3972, blob 6af646e3e01e369c7e1fe13a0d183e854f225000 | [Capítulo 6](06-extensiones-c.md#bloque-0251) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0252 | md.texi, 3990–4005, blob 6af646e3e01e369c7e1fe13a0d183e854f225000 | [Capítulo 6](06-extensiones-c.md#bloque-0252) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0253 | md.texi, 4010–4059, blob 6af646e3e01e369c7e1fe13a0d183e854f225000 | [Capítulo 6](06-extensiones-c.md#bloque-0253) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0254 | md.texi, 4065–4122, blob 6af646e3e01e369c7e1fe13a0d183e854f225000 | [Capítulo 6](06-extensiones-c.md#bloque-0254) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0255 | md.texi, 4130–4139, blob 6af646e3e01e369c7e1fe13a0d183e854f225000 | [Capítulo 6](06-extensiones-c.md#bloque-0255) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 
-**Próximo:** [0248-06-md.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/06/0248-06-md.texi), líneas 3527–3530 (restricción `Q` de PowerPC e IBM RS/6000, 6.11.3.4).
+**Próximo:** [0256-06-md.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/06/0256-06-md.texi), líneas 4144–4147 (restricción `Yz` de x86, 6.11.3.4).
 
 La sección 3.20 queda completa según la cola. Los cinco adjuntos 0160–0164 coinciden con la rama de exportación y con el tramo correspondiente del original. Siguen pendientes la revisión humana, el cotejo íntegro con el HTML oficial y la reconstrucción de los índices generales.
 
@@ -285,3 +293,5 @@ El corte 0224–0231 completa el apartado de `asm` extendido y comienza las rest
 El corte 0232–0239 completa las restricciones simples, las alternativas y sus modificadores. Inicia las restricciones específicas de máquina y llega hasta C-SKY. Se cotejaron los ocho adjuntos con la exportación y con GCC 16.1.0; se conservaron los 3 ejemplos, las 144 formas de restricción de las 7 arquitecturas y las entradas de índice. Los saltos en la numeración omiten ramas exclusivas del manual interno. Quedan pendientes el cotejo HTML íntegro y la revisión humana.
 
 El corte 0240–0247 continúa las restricciones específicas de máquina desde Epiphany hasta la restricción `m` de PowerPC e IBM RS/6000. Se cotejaron los ocho adjuntos con la exportación y con GCC 16.1.0; se conservaron los 4 ejemplos y las 293 formas de restricción de 16 familias. Los saltos omiten ramas exclusivas del manual interno. Se conserva sin reinterpretar la notación `-1^20..1^19` de MSP430 y se deja para revisión. Siguen pendientes el cotejo HTML íntegro y la revisión humana.
+
+El corte 0248–0255 concluye PowerPC e IBM RS/6000 y avanza hasta la restricción `v` de x86. Se cotejaron los ocho adjuntos con la exportación y con GCC 16.1.0. Se conservan las 164 formas de restricción, los parámetros de las restricciones anidadas de S/390, los dos ejemplos de `rdtsc` y los enlaces de procedencia. Los saltos omiten ramas exclusivas del manual interno. Siguen pendientes el cotejo HTML íntegro y la revisión humana.
