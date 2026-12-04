@@ -22,7 +22,7 @@ Las observaciones de investigación de maGNUx se registran fuera del texto tradu
 | 4 — [Comportamiento de C definido por la implementación](04-comportamiento-c.md) | Texto completo, 4.1–4.18 (bloques 0171–0174); revisión humana pendiente |
 | 5 — [Comportamiento de C++ definido por la implementación](05-comportamiento-cpp.md) | Texto completo, 5.1–5.2 (bloque 0175); cotejo HTML realizado; revisión humana pendiente |
 | 6 — [Extensiones de la familia del lenguaje C](06-extensiones-c.md) | Traducción directa completa según la cola, bloques 0176–0269: apartados 6.1–6.13; revisión humana y cotejo HTML íntegro pendientes |
-| 7 — [Funciones integradas de GCC](07-funciones-integradas.md) | Parcial, bloques 0270–0293: apartados 7.1–7.12 y parte de 7.13 hasta las intrínsecas SX de LoongArch; revisión pendiente |
+| 7 — [Funciones integradas de GCC](07-funciones-integradas.md) | Parcial, bloques 0270–0301: apartados 7.1–7.12 y parte de 7.13 hasta el inicio de DSP de MIPS; revisión pendiente |
 | 8 — Extensiones del lenguaje C++ | Pendiente |
 | 9 — Características de GNU Objective-C | Pendiente |
 | 10 — Compatibilidad binaria | Pendiente |
