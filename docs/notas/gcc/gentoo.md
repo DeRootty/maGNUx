@@ -320,6 +320,75 @@ La opción add-output añade un destino a los existentes; format/set-output pued
 
 **E:** pendiente; no se ha ejecutado esta prueba.
 
+
+### Recuperación temática de 0159–0328 — 04-12-2026
+
+Se amplían los protocolos existentes G01–G04, sin ejecutar ensayos, sin modificar prioridades ni abrir laboratorios. Véanse [GCC-N100–N117](README.md) y el [registro de bloques](../../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md).
+
+### G-N50 — Control del entorno y ABI (GCC-N100/N101)
+
+**D:** referencias del [cuaderno común](README.md), GCC 16.1.0; verificar la versión instalada antes de reproducir.
+
+**H/P:** G01: crear dos directorios de trabajo; fijar versión de GCC/binutils y entorno. Variar una única opción de ABI (solo objetos separados) o una variable CPATH/SOURCE_DATE_EPOCH, con control sin cambio; capturar -###, .i, dependencias, símbolos y hashes.
+
+**E:** pendiente; no se ha ejecutado esta prueba.
+
+### G-N51 — Cachés de cabeceras y módulos (GCC-N102/N103)
+
+**D:** referencias del [cuaderno común](README.md), GCC 16.1.0; verificar la versión instalada antes de reproducir.
+
+**H/P:** G01: probar .gch válida e invalidada con una macro y -H; si la herramienta admite módulos, construir una CMI simple y su importador. Registrar hashes y grafo; no modificar la caché del sistema.
+
+**E:** pendiente; no se ha ejecutado esta prueba.
+
+### G-N52 — Representaciones y atributos (GCC-N104–N106)
+
+**D:** referencias del [cuaderno común](README.md), GCC 16.1.0; verificar la versión instalada antes de reproducir.
+
+**H/P:** G01/G02: comparar sizeof/_Alignof, macros y objetos de casos definidos, con atributos y dialectos seleccionados. Registrar ABI y avisos, no trasladar a kernel las flags de un paquete.
+
+**E:** pendiente; no se ha ejecutado esta prueba.
+
+### G-N53 — Fronteras de código y memoria (GCC-N107–N109)
+
+**D:** referencias del [cuaderno común](README.md), GCC 16.1.0; verificar la versión instalada antes de reproducir.
+
+**H/P:** G01/G02: observar TLS, inline, volatile y asm no privilegiado con restricciones explícitas. Revisar .s y .o, separar barrera de compilador de sincronización y de permiso; no ejecutar código de modo privilegiado.
+
+**E:** pendiente; no se ha ejecutado esta prueba.
+
+### G-N54 — Builtins y generación de código (GCC-N110/N111/N113)
+
+**D:** referencias del [cuaderno común](README.md), GCC 16.1.0; verificar la versión instalada antes de reproducir.
+
+**H/P:** G01: comparar casos definidos de builtins y biblioteca, -fno-builtin cuando proceda, optimización, símbolos y relocaciones; clasificar precondiciones de pila y ABI sin ensayar saltos arbitrarios.
+
+**E:** pendiente; no se ha ejecutado esta prueba.
+
+### G-N55 — Atomicidad y protección (GCC-N112)
+
+**D:** referencias del [cuaderno común](README.md), GCC 16.1.0; verificar la versión instalada antes de reproducir.
+
+**H/P:** G01: proponer control de concurrencia con atomics C y órdenes válidos, comparar código y llamadas de soporte; inspeccionar tamaños de objeto y avisos sin provocar accesos inválidos. Repetir solo con protocolo reproducible.
+
+**E:** pendiente; no se ha ejecutado esta prueba.
+
+### G-N56 — Aplicabilidad por objetivo (GCC-N114–N117)
+
+**D:** referencias del [cuaderno común](README.md), GCC 16.1.0; verificar la versión instalada antes de reproducir.
+
+**H/P:** G02/G04: tabla de capacidad documental, flags efectivas, herramienta cruzada, objeto y requisito material. Conservar arquitecturas ajenas como contraste, sin ejecutar instrucciones no compatibles. G03: registrar receta/flags del gestor separadamente del Kbuild.
+
+**E:** pendiente; no se ha ejecutado esta prueba.
+
+### G-N57 — Trazabilidad y límites de la inferencia (GCC-N100–N117)
+
+**D:** referencias del [cuaderno común](README.md), GCC 16.1.0; verificar la versión instalada antes de reproducir.
+
+**H/P:** G01–G04: añadir a cada ficha los hashes de entrada y salida, versión, decisión solicitada/efectiva, intérprete, condiciones y evidencia. Conservar controles negativos. Ningún resultado de GCC concede autoridad ni acredita contrato semiótico.
+
+**E:** pendiente; no se ha ejecutado esta prueba.
+
 ## 3. Matriz de decisiones y evidencias
 
 | Decisión o cambio | Evidencia mínima | Qué no permite concluir |
@@ -360,4 +429,4 @@ Integrar evidencia real con el [registro del laboratorio](../../laboratorios/gen
 
 El archivo [integracion-gentoo.md](../../laboratorios/gentoo/aula-gcc/integracion-gentoo.md) muestra delimitadores Markdown anómalos (backticks y signos §) en su tabla A02–A08; no se ha corregido aquí porque la revisión actual abre un cuaderno de notas, no modifica la guía de estudio. Las notas editoriales de las secciones traducidas registran discrepancias del original; comprobarlas contra el HTML oficial antes de usar ejemplos como evidencia.
 
-**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0159, sección 3.20 parcial, x86, entrada -malign-data=type. Incorporadas G-N46–G-N49 para 0151–0158; se mantiene la prioridad G01, luego G02/G03 y G04 propuesto. Los bloques 0127–0150 se publicaron sin añadir notas conceptuales; la evaluación experimental se recupera mediante G-N40–G-N45, sin modificar el corte de traducción. La sección 3.19 (0089–0094) queda completa según la cola, pendiente de revisión. La sección 3.18 (0085–0088) queda completa según la cola, pendiente de revisión. La sección 3.17 (0082–0084, incluida cppdiropts.texi) queda completa según la cola, pendiente de revisión. La sección 3.16 (0079–0081) queda completa según la cola, pendiente de revisión. La sección 3.14 (0074–0078, incluida cppopts.texi) queda completa según la cola, pendiente de revisión; 3.15 ya estaba traducida. La sección 3.13 (0067–0073) queda completa según la cola, pendiente de revisión. La sección 3.12 (0052–0066) queda completa según la cola, pendiente de revisión. Las secciones 3.9 (0021–0042), 3.10 (0043–0048) y 3.11 (0049–0051) quedan completas según la cola, pendientes de revisión. G-N14–G-N49 son propuestas de contraste, no ensayos ejecutados.
+**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0329, capítulo 7, S/390 System z. Recuperación temática 0159–0328: G-N50–G-N57; sin ensayos nuevos. Incorporadas G-N46–G-N49 para 0151–0158; se mantiene la prioridad G01, luego G02/G03 y G04 propuesto. Los bloques 0127–0150 se publicaron sin añadir notas conceptuales; la evaluación experimental se recupera mediante G-N40–G-N45, sin modificar el corte de traducción. La sección 3.19 (0089–0094) queda completa según la cola, pendiente de revisión. La sección 3.18 (0085–0088) queda completa según la cola, pendiente de revisión. La sección 3.17 (0082–0084, incluida cppdiropts.texi) queda completa según la cola, pendiente de revisión. La sección 3.16 (0079–0081) queda completa según la cola, pendiente de revisión. La sección 3.14 (0074–0078, incluida cppopts.texi) queda completa según la cola, pendiente de revisión; 3.15 ya estaba traducida. La sección 3.13 (0067–0073) queda completa según la cola, pendiente de revisión. La sección 3.12 (0052–0066) queda completa según la cola, pendiente de revisión. Las secciones 3.9 (0021–0042), 3.10 (0043–0048) y 3.11 (0049–0051) quedan completas según la cola, pendientes de revisión. G-N14–G-N49 son propuestas de contraste, no ensayos ejecutados.

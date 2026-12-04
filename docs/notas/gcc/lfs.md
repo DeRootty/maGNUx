@@ -27,3 +27,9 @@ A partir de los bloques 0127–0150 de GCC 16.1.0, [GCC-N87–N95](README.md), s
 [Notas GCC-N96–N99](README.md). **H/P:** GCC-N96/N97/N98/N99: reservar una comparación de la arquitectura base del kernel vanilla con las flags efectivas de Kbuild x86 y las herramientas host; localizar los requisitos de uso de estado extendido CPU/SO y convenciones de compilación en el árbol elegido. Distinguir ISA de usuario y kernel, sin aplicar CFLAGS de usuario al kernel. Los ejemplos SPARC/V850/Visium se conservan como antecedentes comparativos, no instrucciones para amd64.
 
 **E:** sin pruebas nuevas ni apertura del laboratorio; sus propias fuentes, versión y protocolo siguen pendientes.
+
+## Referencias reservadas — recuperación 0159–0328 (04-12-2026)
+
+[Notas GCC-N100–N117](README.md). **H/P:** Limitar al kernel vanilla y arranque elemental. Identificar fuentes, configuración y órdenes Kbuild; distinguir tipos y atributos, restricciones asm, builtins y atomics por arquitectura. Inspeccionar objetos sin ejecutar instrucciones privilegiadas; no aplicar PCH/módulos C++ ni flags de paquetes al kernel por analogía.
+
+**E:** sin pruebas nuevas, sin apertura del laboratorio ni revisión de fuentes distributivas específicas. La traducción continúa en 0329.

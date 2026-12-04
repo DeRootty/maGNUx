@@ -27,3 +27,9 @@ A partir de los bloques 0127–0150 de GCC 16.1.0, [GCC-N87–N95](README.md), s
 [Notas GCC-N96–N99](README.md). **H/P:** GCC-N97/N98: reservar comparación de arquitectura base y ajuste de CPU en un SlackBuild real cuando se abra el laboratorio. Registrar receta, variables y órdenes, macros y objetos; no asumir que el paquete debe usar -march=native ni que los binarios especializados son portables. GCC-N96/N99: contrastar ABI y bibliotecas efectivas en construcciones aisladas; sin trasladar resultados de Gentoo.
 
 **E:** sin pruebas nuevas ni apertura del laboratorio; sus propias fuentes, versión y protocolo siguen pendientes.
+
+## Referencias reservadas — recuperación 0159–0328 (04-12-2026)
+
+[Notas GCC-N100–N117](README.md). **H/P:** Seleccionar SlackBuild real y capturar entorno, flags, opciones de arquitectura y ABI; comprobar si usa PCH/módulos o atributos, sin dar por hecho su uso. Reservar un control de builtins/atomics en un programa separado y documentar herramientas y objetos; no trasladar resultados de Gentoo.
+
+**E:** sin pruebas nuevas, sin apertura del laboratorio ni revisión de fuentes distributivas específicas. La traducción continúa en 0329.

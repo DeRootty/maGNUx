@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0270–0325 (apartados 7.1–7.12 y parte de 7.13, hasta las funciones integradas SIMD de CORE-V). Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Built-in-Functions.html).  
-**Original:** [extend.texi, líneas 14912–27580](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L14912-L27580), blob `47e0865c676c76377e411543cf44cea5270b6176`.  
+**Estado:** traducción parcial, bloques 0270–0328 (apartados 7.1–7.12 y parte de 7.13, hasta RX inclusive). Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Built-in-Functions.html).  
+**Original:** [extend.texi, líneas 14912–28343](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L14912-L28343), blob `47e0865c676c76377e411543cf44cea5270b6176`.  
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0270, extend.texi 14912–15390 -->
@@ -12354,7 +12354,757 @@ Genera la instrucción `cv.sra.sc.h`.
 
 Genera la instrucción `cv.sra.sci.h`.
 
-**Punto de continuación:** bloque `0326`, a partir de la línea 27581 de `extend.texi`, con las variantes de `__builtin_riscv_cv_simd_sra_sc_b`.
+<!-- Bloque 0326, extend.texi 27581–27840 -->
+
+<a id="bloque-0326"></a>
+
+`uint32_t __builtin_riscv_cv_simd_sra_sc_b (uint32_t, int8_t)`
+
+Genera la instrucción `cv.sra.sc.b`.
+
+`uint32_t __builtin_riscv_cv_simd_sra_sc_b (uint32_t, int6_t)`
+
+Genera la instrucción `cv.sra.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_sll_h (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.sll.h`.
+
+`uint32_t __builtin_riscv_cv_simd_sll_b (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.sll.b`.
+
+`uint32_t __builtin_riscv_cv_simd_sll_sc_h (uint32_t, int16_t)`
+
+Genera la instrucción `cv.sll.sc.h`.
+
+`uint32_t __builtin_riscv_cv_simd_sll_sc_h (uint32_t, int6_t)`
+
+Genera la instrucción `cv.sll.sci.h`.
+
+`uint32_t __builtin_riscv_cv_simd_sll_sc_b (uint32_t, int8_t)`
+
+Genera la instrucción `cv.sll.sc.b`.
+
+`uint32_t __builtin_riscv_cv_simd_sll_sc_b (uint32_t, int6_t)`
+
+Genera la instrucción `cv.sll.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_or_h (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.or.h`.
+
+`uint32_t __builtin_riscv_cv_simd_or_b (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.or.b`.
+
+`uint32_t __builtin_riscv_cv_simd_or_sc_h (uint32_t, int16_t)`
+
+Genera la instrucción `cv.or.sc.h`.
+
+`uint32_t __builtin_riscv_cv_simd_or_sc_h (uint32_t, int6_t)`
+
+Genera la instrucción `cv.or.sci.h`.
+
+`uint32_t __builtin_riscv_cv_simd_or_sc_b (uint32_t, int8_t)`
+
+Genera la instrucción `cv.or.sc.b`.
+
+`uint32_t __builtin_riscv_cv_simd_or_sc_b (uint32_t, int6_t)`
+
+Genera la instrucción `cv.or.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_xor_h (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.xor.h`.
+
+`uint32_t __builtin_riscv_cv_simd_xor_b (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.xor.b`.
+
+`uint32_t __builtin_riscv_cv_simd_xor_sc_h (uint32_t, int16_t)`
+
+Genera la instrucción `cv.xor.sc.h`.
+
+`uint32_t __builtin_riscv_cv_simd_xor_sc_h (uint32_t, int6_t)`
+
+Genera la instrucción `cv.xor.sci.h`.
+
+`uint32_t __builtin_riscv_cv_simd_xor_sc_b (uint32_t, int8_t)`
+
+Genera la instrucción `cv.xor.sc.b`.
+
+`uint32_t __builtin_riscv_cv_simd_xor_sc_b (uint32_t, int6_t)`
+
+Genera la instrucción `cv.xor.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_and_h (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.and.h`.
+
+`uint32_t __builtin_riscv_cv_simd_and_b (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.and.b`.
+
+`uint32_t __builtin_riscv_cv_simd_and_sc_h (uint32_t, int16_t)`
+
+Genera la instrucción `cv.and.sc.h`.
+
+`uint32_t __builtin_riscv_cv_simd_and_sc_h (uint32_t, int6_t)`
+
+Genera la instrucción `cv.and.sci.h`.
+
+`uint32_t __builtin_riscv_cv_simd_and_sc_b (uint32_t, int8_t)`
+
+Genera la instrucción `cv.and.sc.b`.
+
+`uint32_t __builtin_riscv_cv_simd_and_sc_b (uint32_t, int6_t)`
+
+Genera la instrucción `cv.and.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_abs_h (uint32_t)`
+
+Genera la instrucción `cv.abs.h`.
+
+`uint32_t __builtin_riscv_cv_simd_abs_b (uint32_t)`
+
+Genera la instrucción `cv.abs.b`.
+
+`uint32_t __builtin_riscv_cv_simd_dotup_h (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.dotup.h`.
+
+`uint32_t __builtin_riscv_cv_simd_dotup_b (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.dotup.b`.
+
+`uint32_t __builtin_riscv_cv_simd_dotup_sc_h (uint32_t, uint16_t)`
+
+Genera la instrucción `cv.dotup.sc.h`.
+
+`uint32_t __builtin_riscv_cv_simd_dotup_sc_h (uint32_t, uint6_t)`
+
+Genera la instrucción `cv.dotup.sci.h`.
+
+`uint32_t __builtin_riscv_cv_simd_dotup_sc_b (uint32_t, uint8_t)`
+
+Genera la instrucción `cv.dotup.sc.b`.
+
+`uint32_t __builtin_riscv_cv_simd_dotup_sc_b (uint32_t, uint6_t)`
+
+Genera la instrucción `cv.dotup.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_dotusp_h (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.dotusp.h`.
+
+`uint32_t __builtin_riscv_cv_simd_dotusp_b (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.dotusp.b`.
+
+`uint32_t __builtin_riscv_cv_simd_dotusp_sc_h (uint32_t, int16_t)`
+
+Genera la instrucción `cv.dotusp.sc.h`.
+
+`uint32_t __builtin_riscv_cv_simd_dotusp_sc_h (uint32_t, int6_t)`
+
+Genera la instrucción `cv.dotusp.sci.h`.
+
+`uint32_t __builtin_riscv_cv_simd_dotusp_sc_b (uint32_t, int8_t)`
+
+Genera la instrucción `cv.dotusp.sc.b`.
+
+`uint32_t __builtin_riscv_cv_simd_dotusp_sc_b (uint32_t, int6_t)`
+
+Genera la instrucción `cv.dotusp.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_dotsp_h (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.dotsp.h`.
+
+`uint32_t __builtin_riscv_cv_simd_dotsp_b (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.dotsp.b`.
+
+`uint32_t __builtin_riscv_cv_simd_dotsp_sc_h (uint32_t, int16_t)`
+
+Genera la instrucción `cv.dotsp.sc.h`.
+
+`uint32_t __builtin_riscv_cv_simd_dotsp_sc_h (uint32_t, int6_t)`
+
+Genera la instrucción `cv.dotsp.sci.h`.
+
+`uint32_t __builtin_riscv_cv_simd_dotsp_sc_b (uint32_t, int8_t)`
+
+Genera la instrucción `cv.dotsp.sc.b`.
+
+`uint32_t __builtin_riscv_cv_simd_dotsp_sc_b (uint32_t, int6_t)`
+
+Genera la instrucción `cv.dotsp.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_sdotup_h (uint32_t, uint32_t, uint32_t)`
+
+Genera la instrucción `cv.sdotup.h`.
+
+`uint32_t __builtin_riscv_cv_simd_sdotup_b (uint32_t, uint32_t, uint32_t)`
+
+Genera la instrucción `cv.sdotup.b`.
+
+`uint32_t __builtin_riscv_cv_simd_sdotup_sc_h (uint32_t, uint16_t, uint32_t)`
+
+Genera la instrucción `cv.sdotup.sc.h`.
+
+`uint32_t __builtin_riscv_cv_simd_sdotup_sc_h (uint32_t, uint6_t, uint32_t)`
+
+Genera la instrucción `cv.sdotup.sci.h`.
+
+`uint32_t __builtin_riscv_cv_simd_sdotup_sc_b (uint32_t, uint8_t, uint32_t)`
+
+Genera la instrucción `cv.sdotup.sc.b`.
+
+`uint32_t __builtin_riscv_cv_simd_sdotup_sc_b (uint32_t, uint6_t, uint32_t)`
+
+Genera la instrucción `cv.sdotup.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_sdotusp_h (uint32_t, uint32_t, uint32_t)`
+
+Genera la instrucción `cv.sdotusp.h`.
+
+`uint32_t __builtin_riscv_cv_simd_sdotusp_b (uint32_t, uint32_t, uint32_t)`
+
+Genera la instrucción `cv.sdotusp.b`.
+
+`uint32_t __builtin_riscv_cv_simd_sdotusp_sc_h (uint32_t, int16_t, uint32_t)`
+
+Genera la instrucción `cv.sdotusp.sc.h`.
+
+`uint32_t __builtin_riscv_cv_simd_sdotusp_sc_h (uint32_t, int6_t, uint32_t)`
+
+Genera la instrucción `cv.sdotusp.sci.h`.
+
+`uint32_t __builtin_riscv_cv_simd_sdotusp_sc_b (uint32_t, int8_t, uint32_t)`
+
+Genera la instrucción `cv.sdotusp.sc.b`.
+
+`uint32_t __builtin_riscv_cv_simd_sdotusp_sc_b (uint32_t, int6_t, uint32_t)`
+
+Genera la instrucción `cv.sdotusp.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_sdotsp_h (uint32_t, uint32_t, uint32_t)`
+
+Genera la instrucción `cv.sdotsp.h`.
+
+`uint32_t __builtin_riscv_cv_simd_sdotsp_b (uint32_t, uint32_t, uint32_t)`
+
+Genera la instrucción `cv.sdotsp.b`.
+
+`uint32_t __builtin_riscv_cv_simd_sdotsp_sc_h (uint32_t, int16_t, uint32_t)`
+
+Genera la instrucción `cv.sdotsp.sc.h`.
+
+`uint32_t __builtin_riscv_cv_simd_sdotsp_sc_h (uint32_t, int6_t, uint32_t)`
+
+Genera la instrucción `cv.sdotsp.sci.h`.
+
+`uint32_t __builtin_riscv_cv_simd_sdotsp_sc_b (uint32_t, int8_t, uint32_t)`
+
+Genera la instrucción `cv.sdotsp.sc.b`.
+
+`uint32_t __builtin_riscv_cv_simd_sdotsp_sc_b (uint32_t, int6_t, uint32_t)`
+
+Genera la instrucción `cv.sdotsp.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_extract_h (uint32_t, uint6_t)`
+
+Genera la instrucción `cv.extract.h`.
+
+<!-- Bloque 0327, extend.texi 27841–28096 -->
+
+<a id="bloque-0327"></a>
+
+`uint32_t __builtin_riscv_cv_simd_extract_b (uint32_t, uint6_t)`
+
+Genera la instrucción `cv.extract.b`.
+
+`uint32_t __builtin_riscv_cv_simd_extractu_h (uint32_t, uint6_t)`
+
+Genera la instrucción `cv.extractu.h`.
+
+`uint32_t __builtin_riscv_cv_simd_extractu_b (uint32_t, uint6_t)`
+
+Genera la instrucción `cv.extractu.b`.
+
+`uint32_t __builtin_riscv_cv_simd_insert_h (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.insert.h`.
+
+`uint32_t __builtin_riscv_cv_simd_insert_b (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.insert.b`.
+
+`uint32_t __builtin_riscv_cv_simd_shuffle_h (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.shuffle.h`.
+
+`uint32_t __builtin_riscv_cv_simd_shuffle_b (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.shuffle.b`.
+
+`uint32_t __builtin_riscv_cv_simd_shuffle_sci_h (uint32_t, uint4_t)`
+
+Genera la instrucción `cv.shuffle.sci.h`.
+
+`uint32_t __builtin_riscv_cv_simd_shufflei0_sci_b (uint32_t, uint4_t)`
+
+Genera la instrucción `cv.shufflei0.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_shufflei1_sci_b (uint32_t, uint4_t)`
+
+Genera la instrucción `cv.shufflei1.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_shufflei2_sci_b (uint32_t, uint4_t)`
+
+Genera la instrucción `cv.shufflei2.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_shufflei3_sci_b (uint32_t, uint4_t)`
+
+Genera la instrucción `cv.shufflei3.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_shuffle2_h (uint32_t, uint32_t, uint32_t)`
+
+Genera la instrucción `cv.shuffle2.h`.
+
+`uint32_t __builtin_riscv_cv_simd_shuffle2_b (uint32_t, uint32_t, uint32_t)`
+
+Genera la instrucción `cv.shuffle2.b`.
+
+`uint32_t __builtin_riscv_cv_simd_packlo_h (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.pack`.
+
+`uint32_t __builtin_riscv_cv_simd_packhi_h (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.pack.h`.
+
+`uint32_t __builtin_riscv_cv_simd_packhi_b (uint32_t, uint32_t, uint32_t)`
+
+Genera la instrucción `cv.packhi.b`.
+
+`uint32_t __builtin_riscv_cv_simd_packlo_b (uint32_t, uint32_t, uint32_t)`
+
+Genera la instrucción `cv.packlo.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpeq_h (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.cmpeq.h`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpeq_b (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.cmpeq.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpeq_sc_h (uint32_t, int16_t)`
+
+Genera la instrucción `cv.cmpeq.sc.h`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpeq_sc_h (uint32_t, int6_t)`
+
+Genera la instrucción `cv.cmpeq.sci.h`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpeq_sc_b (uint32_t, int8_t)`
+
+Genera la instrucción `cv.cmpeq.sc.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpeq_sc_b (uint32_t, int6_t)`
+
+Genera la instrucción `cv.cmpeq.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpne_h (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.cmpne.h`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpne_b (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.cmpne.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpne_sc_h (uint32_t, int16_t)`
+
+Genera la instrucción `cv.cmpne.sc.h`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpne_sc_h (uint32_t, int6_t)`
+
+Genera la instrucción `cv.cmpne.sci.h`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpne_sc_b (uint32_t, int8_t)`
+
+Genera la instrucción `cv.cmpne.sc.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpne_sc_b (uint32_t, int6_t)`
+
+Genera la instrucción `cv.cmpne.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpgt_h (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.cmpgt.h`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpgt_b (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.cmpgt.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpgt_sc_h (uint32_t, int16_t)`
+
+Genera la instrucción `cv.cmpgt.sc.h`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpgt_sc_h (uint32_t, int6_t)`
+
+Genera la instrucción `cv.cmpgt.sci.h`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpgt_sc_b (uint32_t, int8_t)`
+
+Genera la instrucción `cv.cmpgt.sc.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpgt_sc_b (uint32_t, int6_t)`
+
+Genera la instrucción `cv.cmpgt.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpge_h (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.cmpge.h`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpge_b (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.cmpge.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpge_sc_h (uint32_t, int16_t)`
+
+Genera la instrucción `cv.cmpge.sc.h`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpge_sc_h (uint32_t, int6_t)`
+
+Genera la instrucción `cv.cmpge.sci.h`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpge_sc_b (uint32_t, int8_t)`
+
+Genera la instrucción `cv.cmpge.sc.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpge_sc_b (uint32_t, int6_t)`
+
+Genera la instrucción `cv.cmpge.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cmplt_h (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.cmplt.h`.
+
+`uint32_t __builtin_riscv_cv_simd_cmplt_b (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.cmplt.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cmplt_sc_h (uint32_t, int16_t)`
+
+Genera la instrucción `cv.cmplt.sc.h`.
+
+`uint32_t __builtin_riscv_cv_simd_cmplt_sc_h (uint32_t, int6_t)`
+
+Genera la instrucción `cv.cmplt.sci.h`.
+
+`uint32_t __builtin_riscv_cv_simd_cmplt_sc_b (uint32_t, int8_t)`
+
+Genera la instrucción `cv.cmplt.sc.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cmplt_sc_b (uint32_t, int6_t)`
+
+Genera la instrucción `cv.cmplt.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cmple_h (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.cmple.h`.
+
+`uint32_t __builtin_riscv_cv_simd_cmple_b (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.cmple.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cmple_sc_h (uint32_t, int16_t)`
+
+Genera la instrucción `cv.cmple.sc.h`.
+
+`uint32_t __builtin_riscv_cv_simd_cmple_sc_h (uint32_t, int6_t)`
+
+Genera la instrucción `cv.cmple.sci.h`.
+
+`uint32_t __builtin_riscv_cv_simd_cmple_sc_b (uint32_t, int8_t)`
+
+Genera la instrucción `cv.cmple.sc.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cmple_sc_b (uint32_t, int6_t)`
+
+Genera la instrucción `cv.cmple.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpgtu_h (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.cmpgtu.h`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpgtu_b (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.cmpgtu.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpgtu_sc_h (uint32_t, uint16_t)`
+
+Genera la instrucción `cv.cmpgtu.sc.h`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpgtu_sc_h (uint32_t, uint6_t)`
+
+Genera la instrucción `cv.cmpgtu.sci.h`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpgtu_sc_b (uint32_t, uint8_t)`
+
+Genera la instrucción `cv.cmpgtu.sc.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpgtu_sc_b (uint32_t, uint6_t)`
+
+Genera la instrucción `cv.cmpgtu.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpgeu_h (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.cmpgeu.h`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpgeu_b (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.cmpgeu.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpgeu_sc_h (uint32_t, uint16_t)`
+
+Genera la instrucción `cv.cmpgeu.sc.h`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpgeu_sc_h (uint32_t, uint6_t)`
+
+Genera la instrucción `cv.cmpgeu.sci.h`.
+
+<!-- Bloque 0328, extend.texi 28097–28343 -->
+
+<a id="bloque-0328"></a>
+
+`uint32_t __builtin_riscv_cv_simd_cmpgeu_sc_b (uint32_t, uint8_t)`
+
+Genera la instrucción `cv.cmpgeu.sc.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpgeu_sc_b (uint32_t, uint6_t)`
+
+Genera la instrucción `cv.cmpgeu.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpltu_h (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.cmpltu.h`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpltu_b (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.cmpltu.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpltu_sc_h (uint32_t, uint16_t)`
+
+Genera la instrucción `cv.cmpltu.sc.h`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpltu_sc_h (uint32_t, uint6_t)`
+
+Genera la instrucción `cv.cmpltu.sci.h`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpltu_sc_b (uint32_t, uint8_t)`
+
+Genera la instrucción `cv.cmpltu.sc.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpltu_sc_b (uint32_t, uint6_t)`
+
+Genera la instrucción `cv.cmpltu.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpleu_h (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.cmpleu.h`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpleu_b (uint32_t, uint32_t)`
+
+Genera la instrucción `cv.cmpleu.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpleu_sc_h (uint32_t, uint16_t)`
+
+Genera la instrucción `cv.cmpleu.sc.h`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpleu_sc_h (uint32_t, uint6_t)`
+
+Genera la instrucción `cv.cmpleu.sci.h`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpleu_sc_b (uint32_t, uint8_t)`
+
+Genera la instrucción `cv.cmpleu.sc.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cmpleu_sc_b (uint32_t, uint6_t)`
+
+Genera la instrucción `cv.cmpleu.sci.b`.
+
+`uint32_t __builtin_riscv_cv_simd_cplxmul_r (uint32_t, uint32_t, uint32_t, uint4_t)`
+
+Genera la instrucción `cv.cplxmul.r`.
+
+`uint32_t __builtin_riscv_cv_simd_cplxmul_i (uint32_t, uint32_t, uint32_t, uint4_t)`
+
+Genera la instrucción `cv.cplxmul.i`.
+
+`uint32_t __builtin_riscv_cv_simd_cplxmul_r (uint32_t, uint32_t, uint32_t, uint4_t)`
+
+Genera la instrucción `cv.cplxmul.r.div2`.
+
+`uint32_t __builtin_riscv_cv_simd_cplxmul_i (uint32_t, uint32_t, uint32_t, uint4_t)`
+
+Genera la instrucción `cv.cplxmul.i.div2`.
+
+`uint32_t __builtin_riscv_cv_simd_cplxmul_r (uint32_t, uint32_t, uint32_t, uint4_t)`
+
+Genera la instrucción `cv.cplxmul.r.div4`.
+
+`uint32_t __builtin_riscv_cv_simd_cplxmul_i (uint32_t, uint32_t, uint32_t, uint4_t)`
+
+Genera la instrucción `cv.cplxmul.i.div4`.
+
+`uint32_t __builtin_riscv_cv_simd_cplxmul_r (uint32_t, uint32_t, uint32_t, uint4_t)`
+
+Genera la instrucción `cv.cplxmul.r.div8`.
+
+`uint32_t __builtin_riscv_cv_simd_cplxmul_i (uint32_t, uint32_t, uint32_t, uint4_t)`
+
+Genera la instrucción `cv.cplxmul.i.div8`.
+
+`uint32_t __builtin_riscv_cv_simd_cplxconj (uint32_t)`
+
+Genera la instrucción `cv.cplxconj`.
+
+`uint32_t __builtin_riscv_cv_simd_subrotmj (uint32_t, uint32_t, uint4_t)`
+
+Genera la instrucción `cv.subrotmj`.
+
+`uint32_t __builtin_riscv_cv_simd_subrotmj (uint32_t, uint32_t, uint32_t, uint4_t)`
+
+Genera la instrucción `cv.subrotmj.div2`.
+
+`uint32_t __builtin_riscv_cv_simd_subrotmj (uint32_t, uint32_t, uint32_t, uint4_t)`
+
+Genera la instrucción `cv.subrotmj.div4`.
+
+`uint32_t __builtin_riscv_cv_simd_subrotmj (uint32_t, uint32_t, uint32_t, uint4_t)`
+
+Genera la instrucción `cv.subrotmj.div8`.
+
+`uint32_t __builtin_riscv_cv_simd_add_h (uint32_t, uint32_t, uint32_t, uint4_t)`
+
+Genera la instrucción `cv.add.div2`.
+
+`uint32_t __builtin_riscv_cv_simd_add_h (uint32_t, uint32_t, uint32_t, uint4_t)`
+
+Genera la instrucción `cv.add.div4`.
+
+`uint32_t __builtin_riscv_cv_simd_add_h (uint32_t, uint32_t, uint32_t, uint4_t)`
+
+Genera la instrucción `cv.add.div8`.
+
+`uint32_t __builtin_riscv_cv_simd_sub_h (uint32_t, uint32_t, uint32_t, uint4_t)`
+
+Genera la instrucción `cv.sub.div2`.
+
+`uint32_t __builtin_riscv_cv_simd_sub_h (uint32_t, uint32_t, uint32_t, uint4_t)`
+
+Genera la instrucción `cv.sub.div4`.
+
+`uint32_t __builtin_riscv_cv_simd_sub_h (uint32_t, uint32_t, uint32_t, uint4_t)`
+
+Genera la instrucción `cv.sub.div8`.
+
+<!-- @node RX Built-in Functions -->
+
+### 7.13.32. Funciones integradas de RX
+
+GCC admite, mediante funciones integradas, algunas instrucciones de RX que no pueden expresarse en el lenguaje de programación C. Se admiten las funciones siguientes:
+
+`void __builtin_rx_brk (void)`
+
+Genera la instrucción de máquina `brk`.
+
+`void __builtin_rx_clrpsw (int)`
+
+Genera la instrucción de máquina `clrpsw` para borrar el bit especificado de la palabra de estado del procesador.
+
+`void __builtin_rx_int (int)`
+
+Genera la instrucción de máquina `int` para generar una interrupción con el valor especificado.
+
+`void __builtin_rx_machi (int, int)`
+
+Genera la instrucción de máquina `machi` para sumar al acumulador el resultado de multiplicar los 16 bits superiores de los dos argumentos.
+
+`void __builtin_rx_maclo (int, int)`
+
+Genera la instrucción de máquina `maclo` para sumar al acumulador el resultado de multiplicar los 16 bits inferiores de los dos argumentos.
+
+`void __builtin_rx_mulhi (int, int)`
+
+Genera la instrucción de máquina `mulhi` para colocar en el acumulador el resultado de multiplicar los 16 bits superiores de los dos argumentos.
+
+`void __builtin_rx_mullo (int, int)`
+
+Genera la instrucción de máquina `mullo` para colocar en el acumulador el resultado de multiplicar los 16 bits inferiores de los dos argumentos.
+
+`int __builtin_rx_mvfachi (void)`
+
+Genera la instrucción de máquina `mvfachi` para leer los 32 bits superiores del acumulador.
+
+`int __builtin_rx_mvfacmi (void)`
+
+Genera la instrucción de máquina `mvfacmi` para leer los 32 bits intermedios del acumulador.
+
+`int __builtin_rx_mvfc (int)`
+
+Genera la instrucción de máquina `mvfc`, que lee el registro de control especificado en su argumento y devuelve su valor.
+
+`void __builtin_rx_mvtachi (int)`
+
+Genera la instrucción de máquina `mvtachi` para establecer los 32 bits superiores del acumulador.
+
+`void __builtin_rx_mvtaclo (int)`
+
+Genera la instrucción de máquina `mvtaclo` para establecer los 32 bits inferiores del acumulador.
+
+`void __builtin_rx_mvtc (int reg, int val)`
+
+Genera la instrucción de máquina `mvtc`, que establece el registro de control número `reg` en `val`.
+
+`void __builtin_rx_mvtipl (int)`
+
+Genera la instrucción de máquina `mvtipl` para establecer el nivel de prioridad de interrupción.
+
+`void __builtin_rx_racw (int)`
+
+Genera la instrucción de máquina `racw` para redondear el acumulador de acuerdo con el modo especificado.
+
+`int __builtin_rx_revw (int)`
+
+Genera la instrucción de máquina `revw`, que intercambia los bytes del argumento de modo que los bits 0–7 pasan a ocupar los bits 8–15 y viceversa, y los bits 16–23 pasan a ocupar los bits 24–31 y viceversa.
+
+`void __builtin_rx_rmpa (void)`
+
+Genera la instrucción de máquina `rmpa`, que inicia una secuencia repetida de multiplicación y acumulación.
+
+`void __builtin_rx_round (float)`
+
+Genera la instrucción de máquina `round`, que devuelve el argumento de coma flotante redondeado según el modo de redondeo actual establecido en el registro de palabra de estado de coma flotante.
+
+`int __builtin_rx_sat (int)`
+
+Genera la instrucción de máquina `sat`, que devuelve el valor saturado del argumento.
+
+`void __builtin_rx_setpsw (int)`
+
+Genera la instrucción de máquina `setpsw` para establecer el bit especificado de la palabra de estado del procesador.
+
+`void __builtin_rx_wait (void)`
+
+Genera la instrucción de máquina `wait`.
+
+**Punto de continuación:** bloque `0329`, a partir de la línea 28344 de `extend.texi`, funciones integradas de S/390 System z.
 
 ---
 

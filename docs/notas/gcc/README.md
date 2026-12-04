@@ -681,6 +681,155 @@ Se reabre exclusivamente la lectura experimental de los mecanismos del manual pa
 
 **Fuentes Texinfo GCC 16.1.0:** [0158](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/03-20/0158-03-20-invoke.texi). Revisión temática; sin resultado experimental.
 
+
+### Recuperación temática de los bloques 0159–0328 — 04-12-2026
+
+Corte de partida [b7bf50e](https://github.com/DeRootty/maGNUx/commit/b7bf50e73ac2e8ec60c379d7e20a24e044bb97d6), con 325 bloques registrados. Se recupera el tramo 0159–0325 y se añaden referencias a 0326–0328 incorporados en esta actualización. Las fichas siguientes son una evaluación temática de los pasajes traducidos y su organización; no un cotejo frase a frase de todos los bloques. **D** identifica contenido documentado en el manual español de trabajo, todavía pendiente de la revisión indicada por el registro; **H/P** es inferencia y propuesta de prueba; **E** no aporta nueva evidencia de ejecución. Los intervalos se solapan donde una sección comienza dentro de un bloque. No se declaran postulados nuevos.
+
+### GCC-N100 — ABI, pila e instrumentación x86; otros objetivos (0159–0164)
+
+**D:** Las opciones -mregparm, -mabi, -mstackrealign, -mpreferred-stack-boundary, -mfentry, -mrecord-mcount y -mstack-protector-guard cambian convenciones o artefactos bajo condiciones del objetivo. Los apartados restantes incluyen otros sistemas y arquitecturas.
+
+**H/P:** Separar ABI de selección ISA, de ajuste de CPU y de instrumentación. Comparar objetos aislados de un programa C mínimo, con una sola variante y sin enlazar ABI incompatibles. Registrar argumentos efectivos, símbolos, secciones, prólogo y reubicaciones. No habilitar instrucciones o mecanismos de protección no verificados.
+
+**Fuente:** [manual, bloque(s) 0159–0164](../../laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md); [registro Texinfo](../../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md). **E:** pendiente.
+
+### GCC-N101 — Entorno efectivo y reproducibilidad (0165–0167)
+
+**D:** La precedencia de opciones de búsqueda, variables y configuración del compilador, CPATH, COMPILER_PATH, LIBRARY_PATH, locales, TMPDIR y SOURCE_DATE_EPOCH documenta entradas externas a la unidad de traducción.
+
+**H/P:** Comparar dos entornos controlados con gcc -v/-###, -E -dM, -M y hashes; localizar qué decisión altera resolución de cabecera, herramienta, diagnóstico o marca temporal. No tratar SOURCE_DATE_EPOCH como garantía universal de reproducibilidad.
+
+**Fuente:** [manual, bloque(s) 0165–0167](../../laboratorios/gentoo/aula-gcc/manual/03-21-entorno.md); [registro Texinfo](../../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md). **E:** pendiente.
+
+### GCC-N102 — Identidad de cabecera y validez de caché (0168)
+
+**D:** GCC busca .gch antes de la cabecera correspondiente y puede ignorarla si no satisface sus condiciones de uso.
+
+**H/P:** Construir una PCH en un directorio aislado, variar una macro o una opción, observar -H, -Winvalid-pch y los artefactos. Probar si la identidad de la dependencia requiere hash, dialecto, objetivo y opciones además del nombre.
+
+**Fuente:** [manual, bloque(s) 0168](../../laboratorios/gentoo/aula-gcc/manual/03-22-cabeceras-precompiladas.md); [registro Texinfo](../../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md). **E:** pendiente.
+
+### GCC-N103 — Interfaces compiladas y asignación de módulos (0169–0170)
+
+**D:** El soporte de módulos G++ es incompleto; requiere -fmodules, introduce CMI, asignadores y dependencias de importación.
+
+**H/P:** Si la versión efectiva soporta el ejemplo, comparar un módulo mínimo y su importador; registrar grafo de compilación, CMI, caché y objetos. No identificar una CMI con un contrato semiótico ni usar el asignador como autoridad de permisos.
+
+**Fuente:** [manual, bloque(s) 0169–0170](../../laboratorios/gentoo/aula-gcc/manual/03-23-modulos-cpp.md); [registro Texinfo](../../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md). **E:** pendiente.
+
+### GCC-N104 — Comportamiento dependiente de la implementación (0171–0175)
+
+**D:** El capítulo 4 documenta decisiones de C sobre tipos, enteros, coma flotante, representación, layout, punteros y entorno. El capítulo 5 documenta comportamiento de C++ admitido condicionalmente y excepciones.
+
+**H/P:** Inventariar versión, objetivo, macros y ABI; medir sizeof, _Alignof/alignof, límites y layout con ejemplos definidos. No ejecutar comportamiento indefinido. Separar semántica del estándar, elección de implementación y resultado observado. Consultar también el capítulo 5.
+
+**Fuente:** [manual, bloque(s) 0171–0175](../../laboratorios/gentoo/aula-gcc/manual/04-comportamiento-c.md) y [capítulo 5](../../laboratorios/gentoo/aula-gcc/manual/05-comportamiento-cpp.md); [registro Texinfo](../../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md). **E:** pendiente.
+
+### GCC-N105 — Tipos, representación y espacios de direcciones (0176–0182)
+
+**D:** 6.1–6.3 documentan tipos numéricos adicionales, estructuras/arrays y espacios de direcciones con nombre dependientes del objetivo.
+
+**H/P:** Comparar aceptación de tipos y extensiones con dialecto estricto y GNU; observar tamaño, alineación y layout. En objetivos especiales limitarse a compilación cruzada verificada; no deducir capacidades físicas de una declaración de tipo.
+
+**Fuente:** [manual, bloque(s) 0176–0182](../../laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md); [registro Texinfo](../../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md). **E:** pendiente.
+
+### GCC-N106 — Atributos de GCC y condiciones declaradas (0182–0215)
+
+**D:** 6.4 reúne atributos comunes y específicos del objetivo, entre ellos access, aligned, alloc_size, btf_decl_tag, cleanup, constructor, format, interrupt, naked y no_sanitize.
+
+**H/P:** Clasificar cada atributo como requisito, información para diagnóstico, efecto en layout, generación o metadatos. Contrastar dos funciones aisladas con y sin atributo, inspeccionar diagnóstico, objeto y símbolos. Un atributo no es una concesión ROOT ni prueba de ejecución segura.
+
+**Fuente:** [manual, bloque(s) 0182–0215](../../laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md); [registro Texinfo](../../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md). **E:** pendiente.
+
+### GCC-N107 — Pragmas, TLS, offload, inline y volatile (0215–0219)
+
+**D:** 6.5–6.10 describen directivas, almacenamiento por hilo, OpenMP/OpenACC, funciones en línea y semántica de accesos volatile.
+
+**H/P:** Contrastar alcance de pragmas, TLS en ELF y salida de inline/volatile bajo dos optimizaciones. No equiparar volatile a atomicidad o barrera de sincronización; offload requiere evidencia de runtime/dispositivo. Mantener el estudio del kernel separado del userland.
+
+**Fuente:** [manual, bloque(s) 0215–0219](../../laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md); [registro Texinfo](../../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md). **E:** pendiente.
+
+### GCC-N108 — Ensamblador en línea y restricciones de operandos (0219–0264)
+
+**D:** 6.11 incluye asm básico y extendido, restricciones por máquina, clobbers, modificadores y variables de registro; la inclusión md.texi amplía las restricciones de objetivos.
+
+**H/P:** Compilar ejemplos no privilegiados con restricciones y clobbers documentados, examinar .s/.o y diagnósticos. No ejecutar instrucciones especiales; comprobar restricciones de la arquitectura efectiva. Una barrera de compilador no sustituye una barrera material.
+
+**Fuente:** [manual, bloque(s) 0219–0264](../../laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md); [registro Texinfo](../../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md). **E:** pendiente.
+
+### GCC-N109 — Extensiones sintácticas y semánticas (0264–0269)
+
+**D:** 6.12–6.13 recogen extensiones a la sintaxis y semántica C.
+
+**H/P:** Seleccionar construcciones representativas, probar aceptación con opciones ISO/GNU y comparar representación intermedia. Registrar qué depende del dialecto y qué es conducta definida por GCC. No generalizar a otros compiladores.
+
+**Fuente:** [manual, bloque(s) 0264–0269](../../laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md); [registro Texinfo](../../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md). **E:** pendiente.
+
+### GCC-N110 — Builtins de biblioteca y aritmética (0270–0275)
+
+**D:** 7.1–7.2 recogen funciones de biblioteca, formatos numéricos, operaciones de bits, inversión de bytes, CRC y aritmética con comprobación de desbordamiento.
+
+**H/P:** Contrastar builtins con funciones de biblioteca y sus variantes -fno-builtin cuando proceda; revisar instrucciones emitidas, símbolos externos y casos límite definidos. No interpretar ausencia de llamada externa como garantía de coste o latencia.
+
+**Fuente:** [manual, bloque(s) 0270–0275](../../laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md); [registro Texinfo](../../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md). **E:** pendiente.
+
+### GCC-N111 — Pila, saltos, llamadas y direcciones de retorno (0276–0278)
+
+**D:** 7.3–7.8 documentan operaciones sobre pila, saltos no locales, construcción de llamadas, retorno/marco, borrado interno y vectores.
+
+**H/P:** Delimitar las precondiciones de ABI y vida de objetos. Inspeccionar código de funciones simples, sin saltar a direcciones arbitrarias, alterar pilas ni ejecutar interfaces internas del compilador. Los punteros no son identidades persistentes.
+
+**Fuente:** [manual, bloque(s) 0276–0278](../../laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md); [registro Texinfo](../../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md). **E:** pendiente.
+
+### GCC-N112 — Modelo de memoria y tamaño de objetos (0279–0282)
+
+**D:** 7.9 documenta __atomic y las primitivas heredadas __sync; 7.10 trata tamaño de objetos y refuerzo, y 7.11 asignación/desasignación C++.
+
+**H/P:** Comparar objetos generados con órdenes de memoria válidos y comprobar si hay llamadas de soporte. Proponer un test de mensajes entre hilos con atomics C bien definidos. Contrastar __builtin_object_size con tamaños conocidos/desconocidos, sin provocar accesos fuera de rango. No confundir orden, atomicidad, coherencia, persistencia o autoridad.
+
+**Fuente:** [manual, bloque(s) 0279–0282](../../laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md); [registro Texinfo](../../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md). **E:** pendiente.
+
+### GCC-N113 — Builtins generales y observabilidad (0283–0286)
+
+**D:** 7.12 reúne otras funciones integradas y 7.13 inicia las específicas de objetivo.
+
+**H/P:** Clasificar las que permiten consultar propiedades en compilación, transmitir hipótesis al optimizador o producir instrucciones. Comparar resultados de compilación y diagnósticos; no convertir supuestos del compilador en hechos del sistema.
+
+**Fuente:** [manual, bloque(s) 0283–0286](../../laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md); [registro Texinfo](../../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md). **E:** pendiente.
+
+### GCC-N114 — Especialización por arquitectura I (0286–0291)
+
+**D:** 7.13.1–7.13.12 abarcan AArch64, Alpha, ARC, Arm/ACLE, AVR, Blackfin, BPF, FR-V e inicio LoongArch.
+
+**H/P:** Catalogar objetivo, flags, firma, precondiciones y resultado emitido. Para BPF distinguir objeto y metadatos de verificación/carga efectiva. No ejecutar instrucciones privilegiadas ni asumir disponibilidad en amd64.
+
+**Fuente:** [manual, bloque(s) 0286–0291](../../laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md); [registro Texinfo](../../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md). **E:** pendiente.
+
+### GCC-N115 — Especialización vectorial y DSP (0292–0307)
+
+**D:** LoongArch SX/ASX, MIPS DSP, pares de precisión simple, Loongson y MSA, además de otras funciones MIPS.
+
+**H/P:** Comparar tipo vectorial, tamaño, alineación, mapeo de intrínseca e instrucción en fuentes y objetos de objetivo correspondiente. Las tablas de firmas son evidencia documental, no prueba de ejecución o portabilidad.
+
+**Fuente:** [manual, bloque(s) 0292–0307](../../laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md); [registro Texinfo](../../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md). **E:** pendiente.
+
+### GCC-N116 — Objetivos especializados y transacciones PowerPC (0307–0323)
+
+**D:** MSP430, NDS32, Nvidia PTX, PowerPC básico/AltiVec/VSX, HTM, AMO y MMA documentan capacidades muy distintas.
+
+**H/P:** Separar generación de código, disponibilidad real, contexto de ejecución y fallback; catalogar la transacción material frente al contrato maGNUx. No trasladar transacciones, matrices o intrínsecas de GPU a otra arquitectura ni inferir soporte NPU.
+
+**Fuente:** [manual, bloque(s) 0307–0323](../../laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md); [registro Texinfo](../../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md). **E:** pendiente.
+
+### GCC-N117 — PRU, RISC-V, CORE-V y RX (0324–0328)
+
+**D:** Las funciones específicas PRU, RISC-V/CORE-V y RX asocian firmas a instrucciones y restricciones particulares. Se completó CORE-V SIMD y RX en este corte; algunas funciones RX afectan registros de control y estado.
+
+**H/P:** Preparar una ficha de trazabilidad firma–ISA–opción–objeto con toolchain cruzada y un control de rechazo en amd64. No ejecutar intrínsecas de control ni transferir sus semánticas a ROOT. Conservar discrepancias del original como cuestiones editoriales.
+
+**Fuente:** [manual, bloque(s) 0324–0328](../../laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md); [registro Texinfo](../../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md). **E:** pendiente.
+
 ## Prioridad de experimentación
 
 Primero reproducir las fases y argumentos de una unidad pequeña; después comprobar el efecto del dialecto/entorno, seguir una decisión Kconfig, seguir una decisión del gestor de construcción, y por último contrastar diagnósticos estructurados con evidencias independientes. El [cuaderno Gentoo](gentoo.md) concreta las preguntas en ensayos. Los otros cuadernos se desarrollarán con sus propias fuentes cuando llegue su turno.
@@ -720,3 +869,5 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 - Recuperada la evaluación experimental de 0127–0150: GCC-N87–N95 y G-N40–G-N45; referencias de lectura reservadas en Slackware, Arch y LFS. No se introducen nuevos postulados ni se ejecutan ensayos. La cola de traducción no cambia: 0150/0383, siguiente 0151.
 - Incorporados bloques 0151–0158; GCC-N96–N99 y G-N46–G-N49; referencias de lectura reservadas en Slackware, Arch y LFS. Cola 0001–0158 de 383, siguiente 0159 (x86, -malign-data=type). Sin nuevos ensayos ni postulados arquitectónicos.
 - Próximas lecturas: resto de 3.20 y secciones posteriores, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
+
+- 2026-12-04: recuperación temática GCC-N100–N117 para 0159–0328 (incluidos 167 bloques de desfase y 3 nuevos). Cola 0001–0328 de 383, siguiente 0329; no nuevos ensayos ni validación lingüística íntegra.
