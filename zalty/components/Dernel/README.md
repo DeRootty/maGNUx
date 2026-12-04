@@ -6,4 +6,16 @@
 
 **Estado:** espacio reservado para código fuente; sin implementación añadida en esta incorporación.
 
+## Arranque, mantenimiento y retención en ADMIN
+
+El servicio constitutivo **duped 01** parte del ámbito administrativo habilitado por [xGNUpeD](../xGNUpeD/README.md). ADMIN está listo para su tramo cuando puede comprobar el contrato operativo y establecer las condiciones administrativas que necesitan sus dependientes: licencias, configuración de los demonios levantados por COMM y límites de operación, según corresponda. Ninguna de esas tareas le otorga autoridad material ROOT ni le permite sustituir a COMM.
+
+| Resultado | Respuesta |
+| --- | --- |
+| **ADMIN listo** | Dernel habilita los servicios de Userland cuyas condiciones administrativas estén satisfechas y el paso ordinario a [Trilobytes](../Trilobytes/README.md). |
+| **ADMIN no listo, con interfaz básica** | El fallo se atiende en mantenimiento ADMIN, en el entorno xSYSUpeD previsto para ese ámbito. La interfaz básica no debe depender del servicio administrativo que ha fallado. |
+| **ADMIN sin interfaz utilizable** | xGNUpeD conserva el control desde su interfaz de mantenimiento COMM, en éxtasis ante el fallo de Dernel. Retiene los servicios que requieren ADMIN sin asumir sus atribuciones. |
+
+Si ADMIN está operativo pero Trilobytes no llega a ofrecer un diagnóstico propio, Dernel puede retener la apertura de la sesión ordinaria desde la interfaz ADMIN. Si esta interfaz no está disponible, se vuelve a la interfaz anterior que siga operativa, dentro de su competencia. Se aplica la [regla común de dependencias y recuperación](../xMETUpeD/README.md#regla-común-para-los-demonios).
+
 [Referencia conceptual](../../../docs/identidad/09-dernel.md) · [Política de licenciamiento](../../../LICENSING-AI.md)

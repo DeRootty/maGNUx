@@ -26,4 +26,16 @@ Los servicios y demonios que dependen de la semiosis mínima solo se levantan en
 
 El **éxtasis** es una decisión de protección, no una pérdida de control: el kernel sigue operativo, pero no autoriza el siguiente paso. Es un estado de diseño de maGNUx, no un modo que se dé por implementado en Linux. Esta distinción no altera el orden de trabajo: primero se prueban las interfaces existentes y solo una carencia demostrada justifica estudiar un anclaje.
 
+## Continuidad hacia COMM
+
+El servicio constitutivo **xuped 01** habilita el paso a [xGNUpeD](../xGNUpeD/README.md) cuando se ha comprobado la semiosis mínima de ROOT y las interfaces que COMM necesita para iniciar su tramo. Que el proceso exista o que responda su terminal básica no acredita esa condición.
+
+Si xMETUpeD está operativo y xGNUpeD no llega a ofrecer una interfaz propia de mantenimiento, **xMETUpeD queda en éxtasis ante el fallo de xGNUpeD**: conserva el control mediante su interfaz ROOT y retiene la carga que depende de COMM. Eso no significa que xMETUpeD haya fallado ni que pueda asumir atribuciones de COMM. Si xGNUpeD sí puede atender el fallo con su propia interfaz, se usa mantenimiento COMM. Si quien no llega a iniciar es xMETUpeD, la retención corresponde al kernel en los términos de la sección anterior.
+
+### Regla común para los demonios
+
+Cada demonio declara sus dependencias indispensables, la evidencia de que está listo, si tiene una interfaz básica utilizable sin la capacidad que puede fallar y qué interfaz anterior recibe el fallo si la propia no está disponible. Hay tres resultados: continuar cuando se comprueba que está listo; atender el fallo en mantenimiento propio cuando sea posible; o retener el paso en la última interfaz operativa con competencia para hacerlo.
+
+El éxtasis se atribuye a quien **retiene el paso**, y el fallo, a quien **no está listo**. Se retienen los dependientes directos e indirectos de la capacidad fallida, no los servicios independientes que puedan seguir funcionando con seguridad y dentro de su contrato. El control de recuperación no transfiere autoridad. La decisión debe dejar constancia del componente que no está listo, la condición incumplida y la interfaz que queda disponible, siempre que sea posible conservar esa evidencia. Para reanudar se vuelve a comprobar la condición que detuvo el paso. El pánico queda reservado a la imposibilidad del kernel de sostener un estado seguro.
+
 [Referencia conceptual](../../../docs/arquitectura/08-anillos-anclajes-arranque.md) · [Política de licenciamiento](../../../LICENSING-AI.md)
