@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0176–0239. Apartados 6.1–6.10 completos según la cola; 6.11 parcial, hasta las restricciones específicas de C-SKY. Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/C-Extensions.html).
-**Original:** [extend.texi, líneas 1–13011](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L1-L13011), blob `47e0865c676c76377e411543cf44cea5270b6176`, y [md.texi, líneas 1–4 y extractos para el manual de usuario hasta la línea 2434](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/md.texi#L1235-L2434), blob `6af646e3e01e369c7e1fe13a0d183e854f225000`.
+**Estado:** traducción parcial, bloques 0176–0247. Apartados 6.1–6.10 completos según la cola; 6.11 parcial, hasta la restricción de memoria `m` de PowerPC e IBM RS/6000. Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/C-Extensions.html).
+**Original:** [extend.texi, líneas 1–13011](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L1-L13011), blob `47e0865c676c76377e411543cf44cea5270b6176`, y [md.texi, líneas 1–4 y extractos para el manual de usuario hasta la línea 3518](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/md.texi#L1235-L3518), blob `6af646e3e01e369c7e1fe13a0d183e854f225000`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0176, extend.texi 1–212 -->
@@ -12230,7 +12230,517 @@ Fuente: [`config/csky/constraints.md`](https://github.com/gcc-mirror/gcc/blob/re
 | `Q` | Dirección de memoria con un registro base y, además, un desplazamiento corto o un registro índice con su escala. |
 | `W` | Dirección de memoria con un registro base y un registro índice con su escala. |
 
-**Punto de continuación:** bloque `0240`, a partir de la línea 2442 de `md.texi`, restricciones específicas de Epiphany.
+<!-- Bloque 0240, md.texi 2442–2493 -->
+
+<a id="bloque-0240"></a>
+
+<!-- @item Epiphany---@file{config/epiphany/constraints.md} -->
+
+###### Epiphany
+
+Fuente: [`config/epiphany/constraints.md`](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/config/epiphany/constraints.md).
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `U16` | Constante de 16 bits sin signo. |
+| `K` | Constante de 5 bits sin signo. |
+| `L` | Constante de 11 bits con signo. |
+| `Cm1` | Constante de 11 bits con signo sumada a −1. Solo se admite si está activa la opción `-m1reg-reg`. |
+| `Cl1` | Resultado de desplazar −1 a la izquierda: máscara de bits con un bloque inicial de unos y un bloque final de ceros. Solo se admite si está activa la opción `-m1reg-reg`. |
+| `Cr1` | Resultado de desplazar −1 a la derecha: máscara de bits con un bloque final de unos y el resto de ceros. También se puede expresar como una potencia de dos menos uno. Solo se admite si está activa `-m1reg-reg`. |
+| `Cal` | Constante para operaciones aritméticas y lógicas. Es como `i`, salvo que, en código independiente de la posición, no admite símbolos ni expresiones que requieran reubicaciones. |
+| `Csy` | Constante simbólica para una instrucción de llamada o salto. |
+| `Rcs` | Clase de registros utilizable en instrucciones cortas. Como restricción de clase de registro, puede dirigir la asignación de registros. Solo se admite si `-mprefer-short-insn-regs` está activa. |
+| `Rsc` | Clase de registros que pueden contener la dirección de una llamada hermana (sibcall); es decir, registros cuyo valor debe preservar el llamante. |
+| `Rct` | Clase de registros de control del núcleo. |
+| `Rgs` | Grupo de registros utilizable en instrucciones cortas. Esta restricción no usa una clase de registros: se limita a aceptar los registros adecuados y no dirige la asignación. |
+
+<!-- Bloque 0241, md.texi 2499–2975 -->
+
+<a id="bloque-0241"></a>
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `Rra` | Admite la dirección de retorno si se puede sustituir por el registro de enlace. |
+| `Rcc` | Admite el registro de códigos de condición de enteros. |
+| `Sra` | Admite la dirección de retorno si reside en una posición de la pila. |
+| `Cfm` | Admite valores del registro de control para cambiar el modo de coma flotante, encapsulados en `UNSPEC_FP_MODE`. |
+
+<!-- @item FRV---@file{config/frv/frv.h} -->
+
+###### FRV
+
+Fuente: [`config/frv/frv.h`](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/config/frv/frv.h).
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `a` | Registro de la clase `ACC_REGS` (`acc0` a `acc7`). |
+| `b` | Registro de la clase `EVEN_ACC_REGS` (`acc0` a `acc7`). |
+| `c` | Registro de la clase `CC_REGS` (`fcc0` a `fcc3` e `icc0` a `icc3`). |
+| `d` | Registro de la clase `GPR_REGS` (`gr0` a `gr63`). |
+| `e` | Registro de la clase `EVEN_REGS` (`gr0` a `gr63`). Los registros impares no se excluyen por la clase, sino por el uso de un modo de máquina de más de 4 bytes. |
+| `f` | Registro de la clase `FPR_REGS` (`fr0` a `fr63`). |
+| `h` | Registro de la clase `FEVEN_REGS` (`fr0` a `fr63`). Los registros impares no se excluyen por la clase, sino por el uso de un modo de máquina de más de 4 bytes. |
+| `l` | Registro de la clase `LR_REG` (el registro `lr`). |
+| `q` | Registro de la clase `QUAD_REGS` (`gr2` a `gr63`). Los números de registro no divisibles por 4 no se excluyen por la clase, sino por el uso de un modo de máquina de más de 8 bytes. |
+| `t` | Registro de la clase `ICC_REGS` (`icc0` a `icc3`). |
+| `u` | Registro de la clase `FCC_REGS` (`fcc0` a `fcc3`). |
+| `v` | Registro de la clase `ICR_REGS` (`cc4` a `cc7`). |
+| `w` | Registro de la clase `FCR_REGS` (`cc0` a `cc3`). |
+| `x` | Registro de la clase `QUAD_FPR_REGS` (`fr0` a `fr63`). Los números de registro no divisibles por 4 no se excluyen por la clase, sino por el uso de un modo de máquina de más de 8 bytes. |
+| `z` | Registro de la clase `SPR_REGS` (`lcr` y `lr`). |
+| `A` | Registro de la clase `QUAD_ACC_REGS` (`acc0` a `acc7`). |
+| `B` | Registro de la clase `ACCG_REGS` (`accg0` a `accg7`). |
+| `C` | Registro de la clase `CR_REGS` (`cc0` a `cc7`). |
+| `G` | Constante cero de coma flotante. |
+| `I` | Constante entera de 6 bits con signo. |
+| `J` | Constante entera de 10 bits con signo. |
+| `L` | Constante entera de 16 bits con signo. |
+| `M` | Constante entera de 16 bits sin signo. |
+| `N` | Constante entera negativa de 12 bits con signo, de −2048 a −1. |
+| `O` | Constante cero. |
+| `P` | Constante entera positiva de 12 bits con signo, de 1 a 2047. |
+
+<!-- @item FT32---@file{config/ft32/constraints.md} -->
+
+###### FT32
+
+Fuente: [`config/ft32/constraints.md`](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/config/ft32/constraints.md).
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `A` | Dirección absoluta. |
+| `B` | Dirección con desplazamiento. |
+| `W` | Operando de memoria con direccionamiento indirecto por registro. |
+| `e` | Dirección con desplazamiento. |
+| `f` | Dirección con desplazamiento. |
+| `O` | Constante cero o uno. |
+| `I` | Constante de 16 bits con signo (−32768 a 32767). |
+| `w` | Máscara de campo de bits apta para `bext` o `bins`. |
+| `x` | Máscara de campo de bits invertida, apta para `bext` o `bins`. |
+| `L` | Constante de 16 bits sin signo, múltiplo de 4 (0 a 65532). |
+| `S` | Constante de 20 bits con signo (−524288 a 524287). |
+| `b` | Constante para el ancho de un campo de bits (1 a 16). |
+| `KA` | Constante de 10 bits con signo (−512 a 511). |
+
+<!-- @item Hewlett-Packard PA-RISC---@file{config/pa/pa.h} -->
+
+###### Hewlett-Packard PA-RISC
+
+Fuente: [`config/pa/pa.h`](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/config/pa/pa.h).
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `a` | Registro general 1. |
+| `f` | Registro de coma flotante. |
+| `q` | Registro del número de posiciones de desplazamiento. |
+| `x` | Registro de coma flotante (obsoleto). |
+| `y` | Registro superior de coma flotante (32 bits) o registro de coma flotante (64 bits). |
+| `Z` | Cualquier registro. |
+| `I` | Constante entera de 11 bits con signo. |
+| `J` | Constante entera de 14 bits con signo. |
+| `K` | Constante entera que se puede depositar con una instrucción `zdepi`. |
+| `L` | Constante entera de 5 bits con signo. |
+| `M` | Constante entera 0. |
+| `N` | Constante entera que se puede cargar mediante `ldil`. |
+| `O` | Constante entera cuyo valor más uno es una potencia de 2. |
+| `P` | Constante entera utilizable en operaciones `and` de instrucciones `depi` y `extru`. |
+| `S` | Constante entera 31. |
+| `U` | Constante entera 63. |
+| `G` | Constante de coma flotante `0.0`. |
+| `A` | Operando de memoria `lo_sum` de la tabla de enlace de datos. |
+| `Q` | Operando de memoria que puede ser destino de una instrucción de almacenamiento de enteros. |
+| `R` | Operando de memoria indexado, con escala o sin ella. |
+| `T` | Operando de memoria para cargas y almacenamientos de coma flotante. |
+| `W` | Operando de memoria con direccionamiento indirecto por registro. |
+
+<!-- @item Intel IA-64---@file{config/ia64/ia64.h} -->
+
+###### Intel IA-64
+
+Fuente: [`config/ia64/ia64.h`](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/config/ia64/ia64.h).
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `a` | Registro general de `r0` a `r3` para la instrucción `addl`. |
+| `b` | Registro de salto. |
+| `c` | Registro de predicado (`c` de «condicional»). |
+| `d` | Registro de aplicación de la unidad M. |
+| `e` | Registro de aplicación de la unidad I. |
+| `f` | Registro de coma flotante. |
+| `m` | Operando de memoria. Si se usa junto con `<` o `>`, puede admitir postincremento y postdecremento, que en IA-64 deben emitirse con `%Pn`. |
+| `G` | Constante de coma flotante `0.0` o `1.0`. |
+| `I` | Constante entera de 14 bits con signo. |
+| `J` | Constante entera de 22 bits con signo. |
+| `K` | Constante entera de 8 bits con signo para instrucciones lógicas. |
+| `L` | Constante entera ajustada de 8 bits con signo para pseudoinstrucciones de comparación. |
+| `M` | Constante entera de 6 bits sin signo para recuentos de desplazamiento. |
+| `N` | Constante entera de 9 bits con signo para postincrementos de carga y almacenamiento. |
+| `O` | Constante cero. |
+| `P` | 0 o −1 para la instrucción `dep`. |
+| `Q` | Memoria no volátil para cargas y almacenamientos de coma flotante. |
+| `R` | Constante entera de 1 a 4 para la instrucción `shladd`. |
+| `S` | Operando de memoria, salvo con postincremento y postdecremento. Actualmente equivale aproximadamente a `m` cuando no se usa junto con `<` o `>`. |
+
+<!-- @item M32C---@file{config/m32c/m32c.cc} -->
+
+###### M32C
+
+Fuente: [`config/m32c/m32c.cc`](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/config/m32c/m32c.cc).
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `Rsp`, `Rfb`, `Rsb` | `$sp`, `$fb` y `$sb`, respectivamente. |
+| `Rcr` | Cualquier registro de control si estos son de 16 bits; ninguno si son de 24 bits. |
+| `Rcl` | Cualquier registro de control si estos son de 24 bits. |
+| `R0w`, `R1w`, `R2w`, `R3w` | `$r0`, `$r1`, `$r2` y `$r3`, respectivamente. |
+| `R02` | `$r0` o `$r2`, o `$r2r0` para valores de 32 bits. |
+| `R13` | `$r1` o `$r3`, o `$r3r1` para valores de 32 bits. |
+| `Rdi` | Registro capaz de contener un valor de 64 bits. |
+| `Rhl` | `$r0` o `$r1` (registros con bytes alto y bajo direccionables). |
+| `R23` | `$r2` o `$r3`. |
+| `Raa` | Registros de direcciones. |
+| `Raw` | Registros de direcciones cuando son de 16 bits. |
+| `Ral` | Registros de direcciones cuando son de 24 bits. |
+| `Rqi` | Registros capaces de contener valores `QI`. |
+| `Rad` | Registros utilizables con desplazamientos (`$a0`, `$a1` y `$sb`). |
+| `Rsi` | Registros capaces de contener valores de 32 bits. |
+| `Rhi` | Registros capaces de contener valores de 16 bits. |
+| `Rhc` | Registros capaces de contener valores de 16 bits, incluidos todos los de control. |
+| `Rra` | Desde `$r0` hasta `R1`, además de `$a0` y `$a1`. |
+| `Rfl` | Registro de indicadores. |
+| `Rmm` | Pseudorregistros en memoria `$mem0` a `$mem15`. |
+| `Rpi` | Registros que pueden contener punteros: de 16 bits para r8c y m16c; de 24 bits para m32cm y m32c. |
+| `Rpa` | Admite varios registros en un `PARALLEL` para formar un registro mayor. Se usa con valores de retorno de funciones. |
+| `Is3` | −8 a 7. |
+| `IS1` | −128 a 127. |
+| `IS2` | −32768 a 32767. |
+| `IU2` | 0 a 65535. |
+| `In4` | −8 a −1 o 1 a 8. |
+| `In5` | −16 a −1 o 1 a 16. |
+| `In6` | −32 a −1 o 1 a 32. |
+| `IM2` | −65536 a −1. |
+| `Ilb` | Valor de 8 bits con exactamente un bit a uno. |
+| `Ilw` | Valor de 16 bits con exactamente un bit a uno. |
+| `Sd` | Modos habituales de direccionamiento de memoria para fuente y destino. |
+| `Sa` | Memoria direccionada mediante `$a0` o `$a1`. |
+| `Si` | Memoria direccionada mediante direcciones inmediatas. |
+| `Ss` | Memoria direccionada mediante el puntero de pila (`$sp`). |
+| `Sf` | Memoria direccionada mediante el registro base del marco (`$fb`). |
+| `Ss` | Memoria direccionada mediante el registro de base pequeña (`$sb`). |
+| `S1` | `$r1h`. |
+
+<!-- @item LoongArch---@file{config/loongarch/constraints.md} -->
+
+###### LoongArch
+
+Fuente: [`config/loongarch/constraints.md`](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/config/loongarch/constraints.md).
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `f` | Registro de coma flotante o vectorial, si está disponible. |
+| `k` | Operando de memoria cuya dirección se forma con un registro base y un registro índice, con escala opcional. |
+| `l` | Constante de 16 bits con signo. |
+| `m` | Operando de memoria con una dirección formada por un registro base y un desplazamiento, apta para instrucciones con el mismo modo de direccionamiento que `st.w` y `ld.w`. |
+| `q` | Registro de propósito general distinto de `$r0` y `$r1`, para la instrucción `csrxchg`. |
+| `I` | Constante de 12 bits con signo, para instrucciones aritméticas. |
+| `K` | Constante de 12 bits sin signo, para instrucciones lógicas. |
+| `M` | Constante que no se puede cargar mediante `lui`, `addiu` ni `ori`. |
+| `N` | Constante de −65535 a −1, ambos inclusive. |
+| `O` | Constante de 15 bits con signo. |
+| `P` | Constante de 1 a 65535, ambos inclusive. |
+| `R` | Dirección utilizable en una carga o almacenamiento que no sea una macro. |
+| `ZB` | Dirección contenida en un registro de propósito general. El desplazamiento es cero. |
+| `ZC` | Operando de memoria con una dirección formada por un registro base y un desplazamiento, apta para instrucciones con el mismo modo de direccionamiento que `ll.w` y `sc.w`. |
+
+<!-- @item MicroBlaze---@file{config/microblaze/constraints.md} -->
+
+###### MicroBlaze
+
+Fuente: [`config/microblaze/constraints.md`](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/config/microblaze/constraints.md).
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `d` | Registro general (`r0` a `r31`). |
+| `z` | Registro de estado (`rmsr`, `$fcc1` a `$fcc7`). |
+
+<!-- @item MIPS---@file{config/mips/constraints.md} -->
+
+###### MIPS
+
+Fuente: [`config/mips/constraints.md`](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/config/mips/constraints.md).
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `d` | Registro de propósito general. Equivale a `r`, salvo si se genera código MIPS16, en cuyo caso se usa el juego de registros de MIPS16. |
+| `f` | Registro de coma flotante, si está disponible. |
+| `h` | Antes designaba el registro `hi`. Esta restricción ya no se admite. |
+
+<!-- Bloque 0242, md.texi 2976–3274 -->
+
+<a id="bloque-0242"></a>
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `l` | Registro `lo`. Se utiliza para guardar valores que no superen una palabra. |
+| `x` | Registros `hi` y `lo` concatenados. Se utilizan para guardar valores de palabra doble. |
+| `c` | Registro apropiado para un salto indirecto. Con `-mabicalls`, siempre será `$25`. |
+| `v` | Registro `$3`. No debe usarse en código nuevo; solo se conserva por compatibilidad con glibc. |
+| `y` | Equivalente a `r`. Se conserva por compatibilidad con versiones anteriores. |
+| `z` | Registro de códigos de condición de coma flotante. |
+| `I` | Constante de 16 bits con signo, para instrucciones aritméticas. |
+| `J` | Cero entero. |
+| `K` | Constante de 16 bits sin signo, para instrucciones lógicas. |
+| `L` | Constante de 32 bits con signo cuyos 16 bits bajos son cero. Se puede cargar mediante `lui`. |
+| `M` | Constante que no se puede cargar mediante `lui`, `addiu` ni `ori`. |
+| `N` | Constante de −65535 a −1, ambos inclusive. |
+| `O` | Constante de 15 bits con signo. |
+| `P` | Constante de 1 a 65535, ambos inclusive. |
+| `G` | Cero de coma flotante. |
+| `R` | Dirección utilizable en una carga o almacenamiento que no sea una macro. |
+| `ZC` | Operando de memoria con una dirección formada por un registro base y un desplazamiento, apta para instrucciones con el mismo modo de direccionamiento que `ll` y `sc`. |
+| `ZD` | Dirección apta para `prefetch` u otra instrucción con el mismo modo de direccionamiento. |
+
+<!-- @item Motorola 680x0---@file{config/m68k/constraints.md} -->
+
+###### Motorola 680x0
+
+Fuente: [`config/m68k/constraints.md`](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/config/m68k/constraints.md).
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `a` | Registro de direcciones. |
+| `d` | Registro de datos. |
+| `f` | Registro de coma flotante del 68881, si está disponible. |
+| `I` | Entero de 1 a 8. |
+| `J` | Número de 16 bits con signo. |
+| `K` | Número con signo cuyo valor absoluto es mayor que `0x80`. |
+| `L` | Entero de −8 a −1. |
+| `M` | Número con signo cuyo valor absoluto es mayor que `0x100`. |
+| `N` | Intervalo de 24 a 31: `rotatert:SI` de 8 a 1 expresado como rotación. |
+| `O` | 16, para rotar mediante `swap`. |
+| `P` | Intervalo de 8 a 15: `rotatert:HI` de 8 a 1 expresado como rotación. |
+| `R` | Números admitidos por `mov3q`. |
+| `G` | Constante de coma flotante que no es una constante del 68881. |
+| `S` | Operandos que satisfacen `m` cuando está activa `-mpcrel`. |
+| `T` | Operandos que satisfacen `s` cuando no está activa `-mpcrel`. |
+| `Q` | Modo de direccionamiento indirecto por registro de direcciones. |
+| `U` | Direccionamiento con desplazamiento respecto de un registro. |
+| `W` | `const_call_operand`. |
+| `Cs` | `symbol_ref` o `const`. |
+| `Ci` | `const_int`. |
+| `C0` | `const_int 0`. |
+| `Cj` | Intervalo de números con signo que no caben en 16 bits. |
+| `Cmvq` | Enteros válidos para `mvq`. |
+| `Capsw` | Enteros válidos para `moveq` seguido de `swap`. |
+| `Cmvz` | Enteros válidos para `mvz`. |
+| `Cmvs` | Enteros válidos para `mvs`. |
+| `Ap` | `push_operand`. |
+| `Ac` | Operandos que no son registros y se admiten en `clr`. |
+
+<!-- @item Moxie---@file{config/moxie/constraints.md} -->
+
+###### Moxie
+
+Fuente: [`config/moxie/constraints.md`](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/config/moxie/constraints.md).
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `A` | Dirección absoluta. |
+| `B` | Dirección con desplazamiento. |
+| `W` | Operando de memoria con direccionamiento indirecto por registro. |
+| `I` | Constante de 0 a 255. |
+| `N` | Constante de 0 a −255. |
+
+<!-- @item MSP430--@file{config/msp430/constraints.md} -->
+
+###### MSP430
+
+Fuente: [`config/msp430/constraints.md`](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/config/msp430/constraints.md).
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `R12` | Registro `R12`. |
+| `R13` | Registro `R13`. |
+| `K` | Constante entera 1. |
+| `L` | Constante entera en el intervalo `-1^20..1^19` (notación del original). |
+| `M` | Constante entera de 1 a 4. |
+| `Ya` | Referencias a memoria que no necesitan una instrucción `MOVX` extendida. |
+| `Yl` | Referencia a memoria limitada a etiquetas. |
+| `Ys` | Referencia a memoria limitada a la pila. |
+
+<!-- @item NDS32---@file{config/nds32/constraints.md} -->
+
+###### NDS32
+
+Fuente: [`config/nds32/constraints.md`](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/config/nds32/constraints.md).
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `w` | Clase de registros bajos (LOW), de `$r0` a `$r7`, para las ISA V3 y V3M. |
+| `l` | Clase de registros bajos (LOW), de `$r0` a `$r7`. |
+| `d` | Clase de registros medios (MIDDLE), de `$r0` a `$r11` y de `$r16` a `$r19`. |
+| `h` | Clase de registros altos (HIGH), de `$r12` a `$r14` y de `$r20` a `$r31`. |
+| `t` | Registro auxiliar temporal `$ta` (es decir, `$r15`). |
+| `k` | Registro de pila `$sp`. |
+| `Iu03` | Valor inmediato de 3 bits sin signo. |
+| `In03` | Valor inmediato negativo de 3 bits, de −7 a 0. |
+| `Iu04` | Valor inmediato de 4 bits sin signo. |
+| `Is05` | Valor inmediato de 5 bits con signo. |
+| `Iu05` | Valor inmediato de 5 bits sin signo. |
+| `In05` | Valor inmediato negativo de 5 bits, de −31 a 0. |
+| `Ip05` | Valor inmediato de 5 bits sin signo para la instrucción `movpi45`, de 16 a 47. |
+| `Iu06` | Restricción de valor inmediato de 6 bits sin signo para la instrucción `addri36.sp`. |
+| `Iu08` | Valor inmediato de 8 bits sin signo. |
+| `Iu09` | Valor inmediato de 9 bits sin signo. |
+| `Is10` | Valor inmediato de 10 bits con signo. |
+| `Is11` | Valor inmediato de 11 bits con signo. |
+| `Is15` | Valor inmediato de 15 bits con signo. |
+| `Iu15` | Valor inmediato de 15 bits sin signo. |
+| `Ic15` | Constante fuera del intervalo `imm15u`, pero válida para `bclr`. |
+| `Ie15` | Constante fuera del intervalo `imm15u`, pero válida para `bset`. |
+| `It15` | Constante fuera del intervalo `imm15u`, pero válida para `btgl`. |
+| `Ii15` | Constante cuyo complemento cae dentro del intervalo `imm15u` y que es válida para `bitci`. |
+| `Is16` | Valor inmediato de 16 bits con signo. |
+| `Is17` | Valor inmediato de 17 bits con signo. |
+| `Is19` | Valor inmediato de 19 bits con signo. |
+| `Is20` | Valor inmediato de 20 bits con signo. |
+| `Ihig` | Valor inmediato que se puede cargar estableciendo solo los 20 bits altos. |
+| `Izeb` | Valor inmediato `0xff`. |
+| `Izeh` | Valor inmediato `0xffff`. |
+| `Ixls` | Valor inmediato `0x01`. |
+| `Ix11` | Valor inmediato `0x7ff`. |
+| `Ibms` | Valor inmediato que es una potencia de 2. |
+| `Ifex` | Valor inmediato que es una potencia de 2 menos uno. |
+| `U33` | Restricción de memoria para el formato 333. |
+| `U45` | Restricción de memoria para el formato 45. |
+| `U37` | Restricción de memoria para el formato 37. |
+
+<!-- @item OpenRISC---@file{config/or1k/constraints.md} -->
+
+###### OpenRISC
+
+Fuente: [`config/or1k/constraints.md`](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/config/or1k/constraints.md).
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `I` | Entero válido como operando inmediato de una instrucción que toma un número de 16 bits con signo. Intervalo de −32768 a 32767. |
+| `K` | Entero válido como operando inmediato de una instrucción que toma un número de 16 bits sin signo. Intervalo de 0 a 65535. |
+| `M` | Constante de 16 bits con signo desplazada 16 bits a la izquierda. Se usa con `l.movhi`. |
+| `O` | Cero. |
+
+<!-- Bloque 0243, md.texi 3279–3380 -->
+
+<a id="bloque-0243"></a>
+
+<!-- @item PDP-11---@file{config/pdp11/constraints.md} -->
+
+###### PDP-11
+
+Fuente: [`config/pdp11/constraints.md`](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/config/pdp11/constraints.md).
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `a` | Registros de coma flotante `AC0` a `AC3`. Se pueden cargar desde memoria o guardar en ella con una sola instrucción. |
+| `d` | Registros generales de número impar (`R1`, `R3` y `R5`). Se usan para multiplicaciones de 16 bits. |
+| `D` | Referencia a memoria codificada en el código de operación, sin autoincremento ni autodecremento. |
+| `f` | Cualquiera de los registros de coma flotante (`AC0` a `AC5`). |
+| `G` | Constante de coma flotante 0. |
+| `h` | Registros de coma flotante `AC4` y `AC5`. No se pueden cargar desde memoria ni guardar en ella con una sola instrucción. |
+| `I` | Constante entera que cabe en 16 bits. |
+| `J` | Constante entera cuyos 16 bits bajos son cero. |
+| `K` | Constante entera que no satisface las restricciones `I` ni `J`. |
+| `L` | Constante entera 1. |
+| `M` | Constante entera −1. |
+| `N` | Constante entera 0. |
+| `O` | Constantes enteras de 0 a 3. Los desplazamientos de estas magnitudes se realizan como varios desplazamientos de un bit, no como uno solo de longitud variable. |
+| `Q` | Referencia a memoria que requiere una palabra adicional, de dirección o desplazamiento, después del código de operación. |
+| `R` | Referencia a memoria codificada en el código de operación. |
+
+<!-- @item PowerPC and IBM RS6000---@file{config/rs6000/constraints.md} -->
+
+###### PowerPC e IBM RS/6000
+
+Fuente: [`config/rs6000/constraints.md`](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/config/rs6000/constraints.md).
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `r` | Registro de propósito general (GPR), de `r0` a `r31`. |
+| `b` | Registro base. Como `r`, pero no admite `r0`, por lo que abarca de `r1` a `r31`. |
+| `f` | Registro de coma flotante (FPR), de `f0` a `f31`. |
+| `d` | Registro de coma flotante. En la actualidad equivale a `f`; históricamente, `f` era para precisión simple y `d` para precisión doble. |
+| `v` | Registro vectorial AltiVec (VR), de `v0` a `v31`. |
+| `wa` | Registro VSX (VSR), de `vs0` a `vs63`. Es un FPR (`vs0` a `vs31` corresponden a `f0` a `f31`) o un VR (`vs32` a `vs63` corresponden a `v0` a `v31`). |
+
+Con `wa` se debe usar el modificador de salida `%x` para emitir el número correcto de registro. Por ejemplo:
+
+```c
+asm ("xvadddp %x0,%x1,%x2"
+     : "=wa" (v1)
+     : "wa" (v2), "wa" (v3));
+```
+
+No debe usarse `%x` con operandos `v`:
+
+```c
+asm ("xsaddqp %0,%1,%2"
+     : "=v" (v1)
+     : "v" (v2), "v" (v3));
+```
+
+<!-- Bloque 0244, md.texi 3385–3397 -->
+
+<a id="bloque-0244"></a>
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `c` | Registro contador `ctr`. |
+| `l` | Registro de enlace `lr`. |
+| `x` | Campo 0 del registro de condición, `cr0`. |
+| `y` | Cualquier campo del registro de condición, de `cr0` a `cr7`. |
+
+<!-- Bloque 0245, md.texi 3448–3461 -->
+
+<a id="bloque-0245"></a>
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `I` | Constante de 16 bits con signo. |
+| `J` | Constante de 16 bits sin signo desplazada 16 bits a la izquierda. Para constantes `SImode`, utilícese `L` en su lugar. |
+| `K` | Constante de 16 bits sin signo. |
+| `L` | Constante de 16 bits con signo desplazada 16 bits a la izquierda. |
+
+<!-- Bloque 0246, md.texi 3475–3486 -->
+
+<a id="bloque-0246"></a>
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `eI` | Constante entera de 34 bits con signo si se admiten instrucciones con prefijo. |
+| `eP` | Constante escalar de coma flotante o constante vectorial que se puede cargar en un registro VSX con una sola instrucción con prefijo. |
+| `eQ` | Constante IEEE de 128 bits que se puede cargar en un registro VSX con la instrucción `lxvkq`. |
+
+<!-- Bloque 0247, md.texi 3496–3518 -->
+
+<a id="bloque-0247"></a>
+
+| Restricción | Operando admitido |
+| --- | --- |
+| `m` | Operando de memoria. Normalmente, `m` no admite direcciones que actualicen el registro base. Si se usa también la restricción `<` o `>`, sí se admiten. Por ello, en PowerPC solo es seguro usar `m<>` cuando la sentencia `asm` accede al operando exactamente una vez. La sentencia también debe usar `%U<opno>` como marcador para el indicador de actualización en la instrucción de carga o almacenamiento correspondiente. Por ejemplo: |
+
+```c
+asm ("st%U0 %1,%0" : "=m<>" (mem) : "r" (val));
+```
+
+es correcto, pero:
+
+```c
+asm ("st %1,%0" : "=m<>" (mem) : "r" (val));
+```
+
+no lo es.
+
+**Punto de continuación:** bloque `0248`, a partir de la línea 3527 de `md.texi`, restricción `Q` de PowerPC e IBM RS/6000.
 
 
 ---

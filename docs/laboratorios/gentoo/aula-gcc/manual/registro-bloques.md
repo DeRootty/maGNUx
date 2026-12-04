@@ -245,8 +245,16 @@
 | 0237 | md.texi, 1857–1860, blob 6af646e3e01e369c7e1fe13a0d183e854f225000 | [Capítulo 6](06-extensiones-c.md#61133-caracteres-modificadores-de-restricciones) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 | 0238 | md.texi, 1898–2309, blob 6af646e3e01e369c7e1fe13a0d183e854f225000 | [Capítulo 6](06-extensiones-c.md#aarch64) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 | 0239 | md.texi, 2310–2434, blob 6af646e3e01e369c7e1fe13a0d183e854f225000 | [Capítulo 6](06-extensiones-c.md#c-sky) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0240 | md.texi, 2442–2493, blob 6af646e3e01e369c7e1fe13a0d183e854f225000 | [Capítulo 6](06-extensiones-c.md#bloque-0240) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0241 | md.texi, 2499–2975, blob 6af646e3e01e369c7e1fe13a0d183e854f225000 | [Capítulo 6](06-extensiones-c.md#bloque-0241) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0242 | md.texi, 2976–3274, blob 6af646e3e01e369c7e1fe13a0d183e854f225000 | [Capítulo 6](06-extensiones-c.md#bloque-0242) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0243 | md.texi, 3279–3380, blob 6af646e3e01e369c7e1fe13a0d183e854f225000 | [Capítulo 6](06-extensiones-c.md#bloque-0243) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0244 | md.texi, 3385–3397, blob 6af646e3e01e369c7e1fe13a0d183e854f225000 | [Capítulo 6](06-extensiones-c.md#bloque-0244) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0245 | md.texi, 3448–3461, blob 6af646e3e01e369c7e1fe13a0d183e854f225000 | [Capítulo 6](06-extensiones-c.md#bloque-0245) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0246 | md.texi, 3475–3486, blob 6af646e3e01e369c7e1fe13a0d183e854f225000 | [Capítulo 6](06-extensiones-c.md#bloque-0246) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0247 | md.texi, 3496–3518, blob 6af646e3e01e369c7e1fe13a0d183e854f225000 | [Capítulo 6](06-extensiones-c.md#bloque-0247) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 
-**Próximo:** [0240-06-md.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/06/0240-06-md.texi), líneas 2442–2493 (restricciones de Epiphany, 6.11.3.4).
+**Próximo:** [0248-06-md.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/06/0248-06-md.texi), líneas 3527–3530 (restricción `Q` de PowerPC e IBM RS/6000, 6.11.3.4).
 
 La sección 3.20 queda completa según la cola. Los cinco adjuntos 0160–0164 coinciden con la rama de exportación y con el tramo correspondiente del original. Siguen pendientes la revisión humana, el cotejo íntegro con el HTML oficial y la reconstrucción de los índices generales.
 
@@ -275,3 +283,5 @@ El corte 0216–0223 completa los apartados 6.5–6.10 e inicia 6.11 hasta «Ele
 El corte 0224–0231 completa el apartado de `asm` extendido y comienza las restricciones de los operandos (6.11.3), incluidas desde `md.texi`. Se cotejaron los ocho adjuntos con la exportación y con GCC 16.1.0; se conservaron los 15 ejemplos, las 83 filas de tablas, las entradas de índice y los comentarios de procedencia. No se incorporaron las ramas exclusivas del manual interno. La frase final se cierra con su breve complemento al comienzo de 0232, sin incorporar su ejemplo. Se consultó el HTML oficial de `asm` extendido y de las restricciones simples; quedan pendientes el cotejo íntegro y la revisión humana.
 
 El corte 0232–0239 completa las restricciones simples, las alternativas y sus modificadores. Inicia las restricciones específicas de máquina y llega hasta C-SKY. Se cotejaron los ocho adjuntos con la exportación y con GCC 16.1.0; se conservaron los 3 ejemplos, las 144 formas de restricción de las 7 arquitecturas y las entradas de índice. Los saltos en la numeración omiten ramas exclusivas del manual interno. Quedan pendientes el cotejo HTML íntegro y la revisión humana.
+
+El corte 0240–0247 continúa las restricciones específicas de máquina desde Epiphany hasta la restricción `m` de PowerPC e IBM RS/6000. Se cotejaron los ocho adjuntos con la exportación y con GCC 16.1.0; se conservaron los 4 ejemplos y las 293 formas de restricción de 16 familias. Los saltos omiten ramas exclusivas del manual interno. Se conserva sin reinterpretar la notación `-1^20..1^19` de MSP430 y se deja para revisión. Siguen pendientes el cotejo HTML íntegro y la revisión humana.
