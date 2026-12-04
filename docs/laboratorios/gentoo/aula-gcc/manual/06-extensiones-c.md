@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0176–0263. Apartados 6.1–6.10 completos según la cola; 6.11 parcial, hasta las restricciones de registros físicos. Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/C-Extensions.html).
-**Original:** [extend.texi, líneas 1–13481](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L1-L13481), blob `47e0865c676c76377e411543cf44cea5270b6176`, y [md.texi, líneas 1–4 y extractos para el manual de usuario hasta 4376](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/md.texi#L1235-L4376), blob `6af646e3e01e369c7e1fe13a0d183e854f225000`.
+**Estado:** traducción directa completa según la cola Texinfo, bloques 0176–0269 (apartados 6.1–6.13). Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/C-Extensions.html).
+**Original:** [extend.texi, líneas 1–14911](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L1-L14911), blob `47e0865c676c76377e411543cf44cea5270b6176`, y [md.texi, líneas 1–4 y extractos para el manual de usuario hasta 4376](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/md.texi#L1235-L4376), blob `6af646e3e01e369c7e1fe13a0d183e854f225000`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0176, extend.texi 1–212 -->
@@ -1142,7 +1142,7 @@ Cuando se admiten estos espacios de direcciones, quedan definidos los símbolos 
 
 Los atributos permiten declarar propiedades adicionales de funciones, variables, tipos y sentencias. Por ejemplo, se pueden utilizar para controlar la colocación de objetos en determinadas secciones de memoria o indicar propiedades que permiten al compilador generar mejor código o mejores diagnósticos, como declarar que una función nunca retorna. GCC admite numerosos atributos, documentados en esta sección.
 
-GCC ofrece dos formas de especificar atributos: la sintaxis tradicional de GNU con anotaciones `__attribute__ ((...))` y la sintaxis más reciente de C y C++ estándar, con `[[...]]` y el prefijo de espacio de nombres `gnu::` para el nombre del atributo. Las dos se aceptan en todos los dialectos de C y C++ admitidos. Con `-Wpedantic` (véanse las [opciones de advertencias](03-09-advertencias.md)), GCC advierte si se utiliza la sintaxis estándar en dialectos anteriores a C23 o C++11, que no la incluían. Para suprimir las advertencias se puede anteponer al nombre del atributo la palabra clave `__extension__`; véase [Palabras clave alternativas](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Alternate-Keywords.html).
+GCC ofrece dos formas de especificar atributos: la sintaxis tradicional de GNU con anotaciones `__attribute__ ((...))` y la sintaxis más reciente de C y C++ estándar, con `[[...]]` y el prefijo de espacio de nombres `gnu::` para el nombre del atributo. Las dos se aceptan en todos los dialectos de C y C++ admitidos. Con `-Wpedantic` (véanse las [opciones de advertencias](03-09-advertencias.md)), GCC advierte si se utiliza la sintaxis estándar en dialectos anteriores a C23 o C++11, que no la incluían. Para suprimir las advertencias se puede anteponer al nombre del atributo la palabra clave `__extension__`; véase [Palabras clave alternativas](#61223-palabras-clave-alternativas).
 
 La sintaxis tradicional se describe en detalle en [Sintaxis de los atributos](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Attribute-Syntax.html). Consúltense las normas de C o C++ para las reglas exactas de colocación de atributos estándar.
 
@@ -10039,7 +10039,7 @@ inc (int *a)
 }
 ```
 
-En un archivo de cabecera destinado a programas ISO C90, escríbase `__inline__` en lugar de `inline`. Véase [Palabras clave alternativas](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Alternate-Keywords.html).
+En un archivo de cabecera destinado a programas ISO C90, escríbase `__inline__` en lugar de `inline`. Véase [Palabras clave alternativas](#61223-palabras-clave-alternativas).
 
 Las tres semánticas se comportan de manera similar en dos casos importantes: cuando `inline` se aplica a una función `static`, como en el ejemplo anterior, y cuando primero se declara una función sin `inline` y después se define con `inline`, así:
 
@@ -10062,7 +10062,7 @@ Si una función es en línea y `static`, todas sus llamadas se integran en los l
 
 <!-- @opindex Winline -->
 
-Ciertos elementos de la definición de una función pueden impedir la sustitución en línea: las funciones variádicas, el uso de `alloca`, el `goto` calculado (véase [Etiquetas como valores](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Labels-as-Values.html)), el `goto` no local, las funciones anidadas, `setjmp`, `__builtin_longjmp`, `__builtin_return` y `__builtin_apply_args`. Con `-Winline` se advierte que una función marcada como `inline` no se pudo sustituir y se indica el motivo.
+Ciertos elementos de la definición de una función pueden impedir la sustitución en línea: las funciones variádicas, el uso de `alloca`, el `goto` calculado (véase [Etiquetas como valores](#6123-etiquetas-como-valores)), el `goto` no local, las funciones anidadas, `setjmp`, `__builtin_longjmp`, `__builtin_return` y `__builtin_apply_args`. Con `-Winline` se advierte que una función marcada como `inline` no se pudo sustituir y se indica el motivo.
 
 <!-- @cindex automatic @code{inline} for C++ member fns -->
 
@@ -10190,7 +10190,7 @@ Una sentencia `asm` básica tiene la sintaxis siguiente:
 asm asm-qualifiers ( AssemblerInstructions )
 ```
 
-En C, la palabra clave `asm` es una extensión GNU. Si se escribe código C que ha de poder compilarse con `-ansi` y con las opciones `-std` que seleccionan dialectos sin extensiones GNU, utilícese `__asm__` en lugar de `asm` (véase [Palabras clave alternativas](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Alternate-Keywords.html)). En C++, `asm` es una palabra clave estándar, pero `__asm__` se puede usar en código compilado con `-fno-asm`.
+En C, la palabra clave `asm` es una extensión GNU. Si se escribe código C que ha de poder compilarse con `-ansi` y con las opciones `-std` que seleccionan dialectos sin extensiones GNU, utilícese `__asm__` en lugar de `asm` (véase [Palabras clave alternativas](#61223-palabras-clave-alternativas)). En C++, `asm` es una palabra clave estándar, pero `__asm__` se puede usar en código compilado con `-fno-asm`.
 
 **Calificadores**
 
@@ -10206,7 +10206,7 @@ El calificador opcional `volatile` no tiene efecto. Todos los bloques `asm` bás
 
 **`inline`**
 
-Si se usa `inline`, a efectos de integración en línea se toma como tamaño de la sentencia `asm` el menor posible (véase [Tamaño de una sentencia asm](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Size-of-an-asm.html)).
+Si se usa `inline`, a efectos de integración en línea se toma como tamaño de la sentencia `asm` el menor posible (véase [Tamaño de una sentencia asm](#6117-tamaño-de-una-sentencia-asm)).
 
 <!-- @end table -->
 
@@ -10290,7 +10290,7 @@ asm asm-qualifiers ( AssemblerTemplate
 
 En la última forma, `asm-qualifiers` contiene `goto`; en la primera, no.
 
-La palabra clave `asm` es una extensión GNU. En código que deba poder compilarse con `-ansi` y las distintas opciones `-std`, utilícese `__asm__` en lugar de `asm` (véase [Palabras clave alternativas](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Alternate-Keywords.html)).
+La palabra clave `asm` es una extensión GNU. En código que deba poder compilarse con `-ansi` y las distintas opciones `-std`, utilícese `__asm__` en lugar de `asm` (véase [Palabras clave alternativas](#61223-palabras-clave-alternativas)).
 
 **Calificadores**
 
@@ -10306,7 +10306,7 @@ El uso habitual de `asm` extendido consiste en manipular valores de entrada para
 
 **`inline`**
 
-Si se usa `inline`, a efectos de integración en línea se toma como tamaño de la sentencia `asm` el menor posible (véase [Tamaño de una sentencia asm](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Size-of-an-asm.html)).
+Si se usa `inline`, a efectos de integración en línea se toma como tamaño de la sentencia `asm` el menor posible (véase [Tamaño de una sentencia asm](#6117-tamaño-de-una-sentencia-asm)).
 
 <!-- @item goto -->
 
@@ -10486,7 +10486,7 @@ En ciertas circunstancias, al optimizar GCC puede duplicar código ensamblador o
 
 Una plantilla de ensamblador es una cadena literal que contiene instrucciones de ensamblador. En C++ con `-std=gnu++11` o posterior, también puede ser una expresión constante entre paréntesis (véase [Expresiones constantes en asm](#6114-expresiones-constantes-de-c11-en-lugar-de-literales-de-cadena)).
 
-El compilador sustituye los elementos de la plantilla que hacen referencia a entradas, salidas y etiquetas de salto y envía al ensamblador la cadena resultante. La cadena puede contener cualquier instrucción que reconozca el ensamblador, incluidas las directivas. GCC no analiza las propias instrucciones, no sabe qué significan ni siquiera si son una entrada válida para el ensamblador. Sin embargo, sí cuenta las sentencias (véase [Tamaño de una sentencia asm](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Size-of-an-asm.html)).
+El compilador sustituye los elementos de la plantilla que hacen referencia a entradas, salidas y etiquetas de salto y envía al ensamblador la cadena resultante. La cadena puede contener cualquier instrucción que reconozca el ensamblador, incluidas las directivas. GCC no analiza las propias instrucciones, no sabe qué significan ni siquiera si son una entrada válida para el ensamblador. Sin embargo, sí cuenta las sentencias (véase [Tamaño de una sentencia asm](#6117-tamaño-de-una-sentencia-asm)).
 
 Se pueden reunir varias instrucciones en una sola cadena `asm` y separarlas con los caracteres usados normalmente en el ensamblador del sistema. Una combinación que funciona en la mayoría de los casos es un salto de línea seguido de un tabulador para avanzar al campo de instrucción (`\n\t`). Algunos ensambladores admiten el punto y coma como separador; téngase en cuenta, no obstante, que en algunos dialectos inicia un comentario.
 
@@ -13544,7 +13544,1292 @@ Tampoco se admiten varias restricciones de registro físico en una sola alternat
 
 > **Nota de edición:** el manual enuncia la limitación final de este modo, aunque los ejemplos del propio apartado muestran varias restricciones de registro físico en una misma sentencia. Se conserva la redacción del original y se deja el alcance exacto de la limitación para revisión.
 
-**Punto de continuación:** bloque `0264`, a partir de la línea 13482 de `extend.texi`, tamaño de una sentencia `asm`.
+<!-- Bloque 0264, extend.texi 13482–13706 -->
+
+<a id="bloque-0264"></a>
+
+<!-- @node Size of an asm -->
+
+<!-- @subsection Size of an @code{asm} -->
+
+#### 6.11.7. Tamaño de una sentencia `asm`
+
+En algunos objetivos, GCC debe llevar la cuenta del tamaño de cada instrucción para generar código correcto. Como solo el ensamblador conoce la longitud final del código producido por una sentencia `asm`, GCC la estima. Para ello, cuenta las instrucciones de su plantilla y multiplica esa cantidad por la longitud de la instrucción más larga que admite el procesador. Al contarlas, supone que cada salto de línea o separador de sentencias admitido por el ensamblador, normalmente `;`, marca el fin de una instrucción.
+
+Normalmente, la estimación basta para generar código correcto. Sin embargo, puede resultar insuficiente si se usan pseudoinstrucciones o macros de ensamblador que se expanden a varias instrucciones reales, o directivas que ocupan más espacio en el archivo objeto que una sola instrucción. En tal caso, el ensamblador puede emitir un diagnóstico indicando que una etiqueta está fuera de alcance.
+
+<!-- @cindex @code{asm inline} -->
+
+El tamaño también se usa para decidir la integración en línea. Si se usa `asm inline` en vez de `asm`, para ese fin se adopta el tamaño mínimo, con independencia de cuántas instrucciones haya estimado GCC.
+
+<!-- @node Syntax Extensions -->
+
+<!-- @section Other Extensions to C Syntax -->
+
+## 6.12. Otras extensiones a la sintaxis de C
+
+GNU C admite tradicionalmente numerosas extensiones a la sintaxis de C estándar. Algunas se crearon por compatibilidad con otros compiladores o para facilitar la compatibilidad con el C tradicional. Otras se han incorporado a versiones posteriores de las normas de C o C++, mientras que algunas siguen siendo específicas de GNU C.
+
+<!--
+@menu
+* Statement Exprs::     Putting statements and declarations inside expressions.
+* Local Labels::        Labels local to a block.
+* Labels as Values::    Getting pointers to labels, and computed gotos.
+* Nested Functions::    Nested functions in GNU C.
+* Typeof::              @code{typeof}: referring to the type of an expression.
+* _Countof::            Determining the number of elements of arrays
+* _Maxof and _Minof::   The maximum and minimum representable values of a type.
+* Offsetof::            Special syntax for @code{offsetof}.
+* Alignment::           Determining the alignment of a function, type or variable.
+* Enum Extensions::     Forward declarations and specifying the underlying type.
+* Boolean Type::	Support for the @code{_Bool} keyword.
+* Variadic Macros::     Macros with a variable number of arguments.
+* Conditionals::        Omitting the middle operand of a @samp{?:} expression.
+* Case Ranges::         `case 1 ... 9' and such.
+* Mixed Labels and Declarations::  Mixing declarations, labels and code.
+* C++ Comments::        C++ comments are recognized.
+* Escaped Newlines::    Slightly looser rules for escaped newlines.
+* Hex Floats::          Hexadecimal floating-point constants.
+* Binary constants::    Binary constants using the @samp{0b} prefix.
+* Dollar Signs::        Dollar sign is allowed in identifiers.
+* Character Escapes::   @samp{\e} stands for the character @key{ESC}.
+* Raw String Literals::	C++ raw string literals are supported in C.
+* Alternate Keywords::  @code{__const__}, @code{__asm__}, etc., for header files.
+* Function Names::      Printable strings which are the name of the current
+                        function.
+@end menu
+-->
+
+- [Sentencias y declaraciones en expresiones](#6121-sentencias-y-declaraciones-en-expresiones)
+- [Etiquetas declaradas localmente](#6122-etiquetas-declaradas-localmente)
+- [Etiquetas como valores](#6123-etiquetas-como-valores)
+- [Funciones anidadas](#6124-funciones-anidadas)
+- [Referencia a un tipo con `typeof`](#6125-referencia-a-un-tipo-con-typeof)
+- [Determinación del número de elementos de un array](#6126-determinación-del-número-de-elementos-de-un-array)
+- [Valores máximo y mínimo representables de un tipo](#6127-valores-máximo-y-mínimo-representables-de-un-tipo)
+- [Compatibilidad con `offsetof`](#6128-compatibilidad-con-offsetof)
+- [Determinación de la alineación de funciones, tipos o variables](#6129-determinación-de-la-alineación-de-funciones-tipos-o-variables)
+- [Extensiones a las declaraciones de tipos `enum`](#61210-extensiones-a-las-declaraciones-de-tipos-enum)
+- [Compatibilidad con el tipo `_Bool`](#61211-compatibilidad-con-el-tipo-_bool)
+- [Macros con un número variable de argumentos](#61212-macros-con-un-número-variable-de-argumentos)
+- [Expresiones condicionales con operandos omitidos](#61213-expresiones-condicionales-con-operandos-omitidos)
+- [Intervalos en etiquetas `case`](#61214-intervalos-en-etiquetas-case)
+- [Combinación de declaraciones, etiquetas y código](#61215-combinación-de-declaraciones-etiquetas-y-código)
+- [Comentarios al estilo de C++](#61216-comentarios-al-estilo-de-c)
+- [Reglas más flexibles para saltos de línea escapados](#61217-reglas-más-flexibles-para-saltos-de-línea-escapados)
+- [Números de coma flotante hexadecimales](#61218-números-de-coma-flotante-hexadecimales)
+- [Constantes binarias con el prefijo `0b`](#61219-constantes-binarias-con-el-prefijo-0b)
+- [Signos de dólar en nombres de identificadores](#61220-signos-de-dólar-en-nombres-de-identificadores)
+- [El carácter `ESC` en las constantes](#61221-el-carácter-esc-en-las-constantes)
+- [Literales de cadena sin escapes](#61222-literales-de-cadena-sin-escapes)
+- [Palabras clave alternativas](#61223-palabras-clave-alternativas)
+- [Nombres de funciones como cadenas](#61224-nombres-de-funciones-como-cadenas)
+
+<!-- @node Statement Exprs -->
+
+<!-- @subsection Statements and Declarations in Expressions -->
+
+### 6.12.1. Sentencias y declaraciones en expresiones
+
+<!-- @cindex statements inside expressions -->
+
+<!-- @cindex declarations inside expressions -->
+
+<!-- @cindex expressions containing statements -->
+
+<!-- @cindex macros, statements in expressions -->
+
+<!-- @c the above section title wrapped and causes an underfull hbox.. i -->
+
+<!-- @c changed it from "within" to "in". --mew 4feb93 -->
+
+En GNU C se puede usar como expresión una sentencia compuesta entre paréntesis. Esto permite incluir bucles, sentencias `switch` y variables locales dentro de una expresión.
+
+Una sentencia compuesta es una secuencia de sentencias entre llaves. En esta construcción, los paréntesis rodean las llaves. Por ejemplo:
+
+```c
+({ int y = foo (); int z;
+   if (y > 0) z = y;
+   else z = - y;
+   z; })
+```
+
+<!-- @noindent -->
+
+es una expresión válida, aunque algo más compleja de lo necesario, para el valor absoluto de `foo ()`.
+
+La última parte de la sentencia compuesta debe ser una expresión seguida de punto y coma. El valor de esa subexpresión es el de toda la construcción. Si dentro de las llaves se termina con otro tipo de sentencia, la construcción tiene tipo `void` y, por tanto, no produce ningún valor.
+
+Esto sirve en especial para definir macros «seguras», en el sentido de que evalúan cada operando exactamente una vez. Por ejemplo, en C estándar es habitual definir el máximo mediante esta macro:
+
+```c
+#define max(a,b) ((a) > (b) ? (a) : (b))
+```
+
+<!-- @noindent -->
+
+<!-- @cindex side effects, macro argument -->
+
+Pero esa definición calcula `a` o `b` dos veces, lo que da malos resultados si el operando tiene efectos secundarios. En GNU C, si se conoce el tipo de los operandos (aquí `int`), se puede evitar el problema definiendo la macro así:
+
+```c
+#define maxint(a,b) \
+  ({int _a = (a), _b = (b); _a > _b ? _a : _b; })
+```
+
+Las declaraciones de variables introducidas por una macro, como en `maxint`, pueden ocultar otras variables. Por ello, este ejemplo con `max` da el resultado correcto:
+
+```c
+int _a = 1, _b = 2, c;
+c = max (_a, _b);
+```
+
+<!-- @noindent -->
+
+pero este otro con `maxint` no:
+
+```c
+int _a = 1, _b = 2, c;
+c = maxint (_a, _b);
+```
+
+El problema puede aparecer, por ejemplo, al usar el patrón recursivamente:
+
+```c
+#define maxint3(a, b, c) \
+  ({int _a = (a), _b = (b), _c = (c); maxint (maxint (_a, _b), _c); })
+```
+
+Las sentencias incrustadas no se admiten en expresiones constantes, como el valor de una constante de enumeración, el ancho de un campo de bits o el valor inicial de una variable estática.
+
+Si no se conoce de antemano el tipo del operando, también se puede aplicar esta técnica, pero debe usarse [`typeof` o `__auto_type`](#6125-referencia-a-un-tipo-con-typeof).
+
+En G++, el resultado de una expresión con sentencias convierte los arrays y las funciones en punteros y se devuelve por valor a la expresión envolvente. Por ejemplo, si `A` es una clase,
+
+```c
+        A a;
+
+        ({a;}).Foo ()
+```
+
+<!-- @noindent -->
+
+construye un objeto temporal de tipo `A` que contiene el resultado de la expresión con sentencias y se utiliza para invocar `Foo`. Por ello, el puntero `this` que ve `Foo` no es la dirección de `a`.
+
+En una expresión con sentencias, los temporales creados dentro de una sentencia se destruyen al final de esa sentencia. Por ello, una macro de este tipo difiere ligeramente de una llamada a función. En una llamada, los temporales creados al evaluar argumentos se destruyen al final de la sentencia que contiene la llamada. En cambio, los temporales de la expresión con sentencias se destruyen dentro de ella. Por ejemplo:
+
+```c
+#define macro(a)  ({__typeof__(a) b = (a); b + 3; })
+template<typename T> T function(T a) { T b = a; return b + 3; }
+
+void foo ()
+{
+  macro (X ());
+  function (X ());
+}
+```
+
+<!-- @noindent -->
+
+Los temporales se destruyen en lugares distintos. Con `macro`, el temporal de tipo `X` se destruye justo después de inicializar `b`. En el caso de `function`, se destruye cuando la función retorna.
+
+Por estas razones, probablemente no convenga usar expresiones con sentencias de este tipo en cabeceras destinadas a C++. Algunas versiones de la biblioteca de C de GNU incluían cabeceras con expresiones con sentencias que daban lugar precisamente a este problema.
+
+No se permite entrar en una expresión con sentencias mediante `goto`, ni usar un `switch` externo con una etiqueta `case` o `default` dentro de ella. Entrar mediante un [`goto` calculado](#6123-etiquetas-como-valores) tiene comportamiento indefinido. Sí se puede saltar fuera de la expresión; si forma parte de otra mayor, no se especifica qué otras subexpresiones se han evaluado, salvo cuando el lenguaje exige evaluarlas antes o después. Si una expresión con sentencias aparece en la condición de un `while`, `do`, `for` o `switch`, o en la inicialización o incremento de un `for`, un `break` o `continue` en su interior salta a un bucle o `switch` exterior, si existe; si no, es un error. No se aplica al bucle o `switch` en cuya condición, inicialización o incremento aparece. En todo caso, como en una llamada a función, la evaluación de la expresión con sentencias no se intercala con la de otras partes de la expresión que la contiene. Por ejemplo:
+
+```c
+  foo (), (({ bar1 (); goto a; 0; }) + bar2 ()), baz();
+```
+
+<!-- @noindent -->
+
+llama a `foo` y `bar1` y no llama a `baz`, pero puede llamar o no a `bar2`. Si llama a `bar2`, lo hace después de `foo` y antes de `bar1`.
+
+<!-- Bloque 0265, extend.texi 13707–13988 -->
+
+<a id="bloque-0265"></a>
+
+<!-- @node Local Labels -->
+
+<!-- @subsection Locally Declared Labels -->
+
+### 6.12.2. Etiquetas declaradas localmente
+
+<!-- @cindex local labels -->
+
+<!-- @cindex macros, local labels -->
+
+GCC permite declarar **etiquetas locales** en cualquier bloque anidado. Una etiqueta local es como una ordinaria, pero solo se puede referenciar, mediante `goto` o tomando su dirección, dentro del bloque en que se declara.
+
+Una declaración de etiqueta local tiene este aspecto:
+
+```c
+__label__ label;
+```
+
+<!-- @noindent -->
+
+o bien:
+
+```c
+__label__ label1, label2, /* ... */;
+```
+
+Las declaraciones de etiquetas locales deben ir al principio del bloque, antes de las declaraciones o sentencias ordinarias.
+
+La declaración define el **nombre** de la etiqueta, pero no la etiqueta misma. Esta debe definirse como de costumbre, con `label:`, entre las sentencias de la expresión.
+
+Las etiquetas locales sirven para macros complejas. Si una macro contiene bucles anidados, un `goto` puede facilitar la salida. No vale usar una etiqueta ordinaria de ámbito de función: si la macro se expande varias veces en una misma función, la etiqueta se define más de una vez. Una etiqueta local evita el problema. Por ejemplo:
+
+```c
+#define SEARCH(value, array, target)              \
+do {                                              \
+  __label__ found;                                \
+  typeof (target) _SEARCH_target = (target);      \
+  typeof (*(array)) *_SEARCH_array = (array);     \
+  int i, j;                                       \
+  int value;                                      \
+  for (i = 0; i < max; i++)                       \
+    for (j = 0; j < max; j++)                     \
+      if (_SEARCH_array[i][j] == _SEARCH_target)  \
+        { (value) = i; goto found; }              \
+  (value) = -1;                                   \
+ found:;                                          \
+} while (0)
+```
+
+También se podría escribir con una expresión con sentencias:
+
+```c
+#define SEARCH(array, target)                     \
+({                                                \
+  __label__ found;                                \
+  typeof (target) _SEARCH_target = (target);      \
+  typeof (*(array)) *_SEARCH_array = (array);     \
+  int i, j;                                       \
+  int value;                                      \
+  for (i = 0; i < max; i++)                       \
+    for (j = 0; j < max; j++)                     \
+      if (_SEARCH_array[i][j] == _SEARCH_target)  \
+        { value = i; goto found; }                \
+  value = -1;                                     \
+ found:                                           \
+  value;                                          \
+})
+```
+
+Al declarar etiquetas locales también se hacen visibles para las funciones anidadas, si las hay. Véase [Funciones anidadas](#6124-funciones-anidadas).
+
+<!-- @node Labels as Values -->
+
+<!-- @subsection Labels as Values -->
+
+### 6.12.3. Etiquetas como valores
+
+<!-- @cindex labels as values -->
+
+<!-- @cindex computed gotos -->
+
+<!-- @cindex goto with computed label -->
+
+<!-- @cindex address of a label -->
+
+Con el operador unario `&&` se puede obtener la dirección de una etiqueta definida en la función actual o en una que la contiene. El valor es de tipo `void *` y es constante, por lo que se puede usar donde sea válida una constante de ese tipo. Por ejemplo:
+
+```c
+void *ptr;
+/* ... */
+ptr = &&foo;
+```
+
+Para usar esos valores hay que poder saltar a uno de ellos. Esto se hace con un salto calculado, `goto *exp;`.[^goto-calculado-fortran] Por ejemplo:
+
+```c
+goto *ptr;
+```
+
+<!-- @noindent -->
+
+Se admite cualquier expresión de tipo `void *`.
+
+Un uso de estas constantes es inicializar un array estático que haga de tabla de saltos:
+
+```c
+static void *array[] = { &&foo, &&bar, &&hack };
+```
+
+<!-- @noindent -->
+
+Después se puede seleccionar una etiqueta por su índice:
+
+```c
+goto *array[i];
+```
+
+<!-- @noindent -->
+
+Esto no comprueba que el índice esté dentro del intervalo. En C, indexar un array nunca realiza esa comprobación.
+
+Un array de valores de etiquetas cumple una función parecida a `switch`. Como `switch` es más claro, conviene usarlo en lugar del array salvo si el problema no encaja bien en una sentencia `switch`.
+
+Otro uso es un intérprete de código encadenado. Las direcciones de las etiquetas de la función del intérprete se pueden guardar en el propio código encadenado para acelerar mucho el despacho.
+
+No se debe usar este mecanismo para saltar a código de otra función: el resultado es impredecible. La mejor forma de evitarlo es guardar las direcciones solo en variables automáticas y no pasarlas como argumentos.
+
+Otra manera de escribir el ejemplo anterior es:
+
+```c
+static const int array[] = { &&foo - &&foo, &&bar - &&foo,
+                             &&hack - &&foo };
+goto *(&&foo + array[i]);
+```
+
+<!-- @noindent -->
+
+Esto resulta más adecuado para el código de bibliotecas compartidas, porque reduce las reubicaciones dinámicas necesarias y permite que los datos sean de solo lectura. La variante con diferencias de etiquetas no se admite en AVR; en ese objetivo debe usarse la primera forma.
+
+Las expresiones `&&foo` para una misma etiqueta pueden tener valores distintos si la función que la contiene se integra en línea o se clona. Si el programa depende de que sean siempre iguales, debe usarse `__attribute__((__noinline__,__noclone__))` para impedirlo. Si `&&foo` se usa para inicializar una variable estática, no se permiten la integración en línea ni la clonación.
+
+A diferencia de un `goto` normal, en GNU C++ un salto calculado no llama a los destructores de los objetos que salen de ámbito.
+
+<!-- @node Nested Functions -->
+
+<!-- @subsection Nested Functions -->
+
+### 6.12.4. Funciones anidadas
+
+<!-- @cindex nested functions -->
+
+<!-- @cindex downward funargs -->
+
+<!-- @cindex thunks -->
+
+Una **función anidada** es una función definida dentro de otra. GNU C las admite como extensión; GNU C++ no las admite.
+
+El nombre de la función anidada es local al bloque donde se define. Por ejemplo, aquí se define `square` y se llama dos veces:
+
+```c
+foo (double a, double b)
+{
+  double square (double z) { return z * z; }
+
+  return square (a) + square (b);
+}
+```
+
+La función anidada puede acceder a todas las variables de la función que la contiene que sean visibles en su punto de definición. Se denomina **ámbito léxico**. El siguiente ejemplo muestra una función anidada que utiliza una variable heredada, `offset`:
+
+```c
+bar (int *array, int offset, int size)
+{
+  int access (int *array, int index)
+    { return array[index + offset]; }
+  int i;
+  /* ... */
+  for (i = 0; i < size; i++)
+    /* ... */ access (array, i) /* ... */
+}
+```
+
+Se pueden definir funciones anidadas en los mismos lugares que variables dentro de una función: en cualquier bloque, junto con las demás declaraciones y sentencias.
+
+Se puede llamar a la función anidada desde fuera del ámbito de su nombre si se guarda su dirección o se pasa a otra función:
+
+```c
+hack (int *array, int size)
+{
+  void store (int index, int value)
+    { array[index] = value; }
+
+  intermediate (store, size);
+}
+```
+
+Aquí `intermediate` recibe la dirección de `store` como argumento. Si llama a `store`, los argumentos que facilite se usan para almacenar valores en `array`. Esto solo funciona mientras no haya terminado la función que la contiene, `hack` en el ejemplo.
+
+Llamar a la función anidada por su dirección después de que termine la función que la contiene produce resultados impredecibles. Si se llama después de salir de un ámbito envolvente y la función hace referencia a variables que ya no están en ámbito, puede funcionar por casualidad, pero no conviene confiar en ello. Si no hace referencia a nada que haya salido de ámbito, no debería haber problema.
+
+GCC implementa la toma de la dirección de una función anidada mediante **trampolines**. Thomas M. Breuel describió la técnica en *Lexical Closures for C++* (actas de la conferencia USENIX C++, 17–21 de octubre de 1988).
+
+Una función anidada puede saltar a una etiqueta de la función que la contiene si esta la declaró explícitamente. Véanse las [etiquetas declaradas localmente](#6122-etiquetas-declaradas-localmente). El salto devuelve el control de inmediato a la función que la contiene y sale tanto de la función anidada que hizo el `goto` como de las intermedias. Por ejemplo:
+
+```c
+bar (int *array, int offset, int size)
+{
+  __label__ failure;
+  int access (int *array, int index)
+    {
+      if (index > size)
+        goto failure;
+      return array[index + offset];
+    }
+  int i;
+  /* ... */
+  for (i = 0; i < size; i++)
+    /* ... */ access (array, i) /* ... */
+  /* ... */
+  return 0;
+
+ /* Control comes here from access
+    if it detects an error.  */
+ failure:
+  return -1;
+}
+```
+
+Una función anidada carece siempre de enlace. Declararla con `extern` o `static` es un error. Si se necesita declararla antes de definirla, úsese `auto`, que no tiene otro significado en declaraciones de funciones.
+
+<!-- Bloque 0266, extend.texi 13989–14278 -->
+
+<a id="bloque-0266"></a>
+
+```c
+bar (int *array, int offset, int size)
+{
+  __label__ failure;
+  auto int access (int *, int);
+  /* ... */
+  int access (int *array, int index)
+    {
+      if (index > size)
+        goto failure;
+      return array[index + offset];
+    }
+  /* ... */
+}
+```
+
+<!-- @node Typeof -->
+
+<!-- @subsection Referring to a Type with @code{typeof} -->
+
+### 6.12.5. Referencia a un tipo con `typeof`
+
+<!-- @findex typeof -->
+
+<!-- @findex sizeof -->
+
+<!-- @cindex macros, types of arguments -->
+
+Otra forma de referirse al tipo de una expresión es `typeof`. La sintaxis se parece a la de `sizeof`, pero la construcción se comporta como un nombre de tipo definido con `typedef`.
+
+El argumento de `typeof` se puede escribir de dos maneras: como expresión o como tipo. Este ejemplo usa una expresión:
+
+```c
+typeof (x[0](1))
+```
+
+<!-- @noindent -->
+
+Se supone que `x` es un array de punteros a funciones; el tipo que se describe es el de los valores que devuelven esas funciones.
+
+Este ejemplo usa un nombre de tipo como argumento:
+
+```c
+typeof (int *)
+```
+
+<!-- @noindent -->
+
+Aquí se describe el tipo formado por punteros a `int`.
+
+Si se escribe una cabecera que debe funcionar en programas ISO C, úsese `__typeof__` en lugar de `typeof`. Véanse las [palabras clave alternativas](#61223-palabras-clave-alternativas).
+
+Una construcción `typeof` se puede usar donde se pueda usar un nombre definido mediante `typedef`: por ejemplo, en una declaración, en una conversión explícita o dentro de `sizeof` o `typeof`.
+
+El operando de `typeof` se evalúa por sus efectos secundarios si y solo si es una expresión de tipo modificado de forma variable o el nombre de un tipo de esa clase.
+
+`typeof` resulta útil junto con las [expresiones con sentencias](#6121-sentencias-y-declaraciones-en-expresiones). A continuación se combinan ambas extensiones para definir una macro «segura» de máximo que funciona con cualquier tipo aritmético y evalúa cada argumento una sola vez:
+
+```c
+#define max(a,b) \
+  ({ typeof (a) _a = (a); \
+      typeof (b) _b = (b); \
+    _a > _b ? _a : _b; })
+```
+
+<!-- @cindex underscores in variables in macros -->
+
+<!-- @cindex @samp{_} in variables in macros -->
+
+<!-- @cindex local variables in macros -->
+
+<!-- @cindex variables, local, in macros -->
+
+<!-- @cindex macros, local variables in -->
+
+Los nombres de las variables locales empiezan por guiones bajos para evitar conflictos con nombres que puedan aparecer en las expresiones sustituidas por `a` y `b`. En el futuro se espera diseñar una sintaxis de declaración en la que el ámbito de las variables solo empiece después de sus inicializadores. Sería una forma más fiable de evitar esos conflictos.
+
+<!-- @noindent -->
+
+Otros ejemplos de `typeof`:
+
+- Declara `y` con el tipo de aquello a lo que apunta `x`.
+
+  ```c
+  typeof (*x) y;
+  ```
+
+- Declara `y` como un array de elementos de ese tipo.
+
+  ```c
+  typeof (*x) y[4];
+  ```
+
+- Declara `y` como un array de punteros a caracteres:
+
+  ```c
+  typeof (typeof (char *)[4]) y;
+  ```
+
+  <!-- @noindent -->
+
+  Equivale a esta declaración en C tradicional:
+
+  ```c
+  char *y[4];
+  ```
+
+  Para ver qué significa la declaración con `typeof` y por qué puede resultar útil escribirla así, se puede reescribir con estas macros:
+
+  ```c
+  #define pointer(T)  typeof(T *)
+  #define array(T, N) typeof(T [N])
+  ```
+
+  <!-- @noindent -->
+
+  La declaración pasa entonces a escribirse así:
+
+  ```c
+  array (pointer (char), 4) y;
+  ```
+
+  <!-- @noindent -->
+
+  Por tanto, `array (pointer (char), 4)` es el tipo de los arrays de cuatro punteros a `char`.
+
+El operador de ISO C23 `typeof_unqual` está disponible en el modo ISO C23 y devuelve la versión no atómica y sin calificadores del tipo que devuelve `typeof`. La grafía alternativa `__typeof_unqual__` está disponible en todos los modos de C y devuelve la versión no atómica y sin calificadores del resultado de `__typeof__`. Véanse las [palabras clave alternativas](#61223-palabras-clave-alternativas).
+
+<!-- @cindex @code{__auto_type} in GNU C -->
+
+En GNU C, pero no en GNU C++, también se puede declarar el tipo de una variable como `__auto_type`. La declaración debe contener una sola variable, el declarador ha de ser un identificador sin más y la variable debe llevar inicializador, que determina su tipo. El nombre no entra en ámbito hasta después del inicializador. En C++ debe usarse `auto` de C++11 para este fin. La macro de máximo anterior se podría escribir así:
+
+```c
+#define max(a,b) \
+  ({ __auto_type _a = (a); \
+      __auto_type _b = (b); \
+    _a > _b ? _a : _b; })
+```
+
+Usar `__auto_type` en vez de `typeof` tiene dos ventajas:
+
+- Cada argumento aparece una sola vez en la expansión de la macro. De este modo, el tamaño de la expansión no crece exponencialmente cuando se anidan llamadas de este tipo en sus propios argumentos.
+
+- Si el argumento tiene un tipo modificado de forma variable, se evalúa una sola vez con `__auto_type`, pero dos veces con `typeof`.
+
+<!-- @node _Countof -->
+
+<!-- @subsection Determining the Number of Elements of Arrays -->
+
+### 6.12.6. Determinación del número de elementos de un array
+
+<!-- @findex _Countof -->
+
+<!-- @findex number of elements -->
+
+La palabra clave `_Countof` determina el número de elementos de un operando de tipo array. Su sintaxis se parece a la de `sizeof`. El operando debe ser un nombre de tipo array completo entre paréntesis o una expresión de ese tipo. Por ejemplo:
+
+```c
+int a[n];
+_Countof (a);  // returns n
+_Countof (int [7][3]);  // returns 7
+```
+
+El resultado del operador es una expresión constante entera, salvo si el array tiene un número variable de elementos. El operando solo se evalúa en ese último caso. Por ejemplo:
+
+```c
+_Countof (int [7][n++]);  // integer constant expression
+_Countof (int [n++][7]);  // run-time value; n++ is evaluated
+```
+
+<!-- @node _Maxof and _Minof -->
+
+<!-- @subsection The maximum and minimum representable values of a type -->
+
+### 6.12.7. Valores máximo y mínimo representables de un tipo
+
+<!-- @findex _Maxof -->
+
+<!-- @findex _Minof -->
+
+Las palabras clave `_Maxof` y `_Minof` determinan el máximo y el mínimo representables de un tipo entero. Su sintaxis se parece a la de `sizeof` y el operando debe ser un tipo entero entre paréntesis. El resultado es una expresión constante entera del mismo tipo que el operando. Por ejemplo:
+
+```c
+_Maxof (int);    // returns '(int) INT_MAX'
+_Minof (short);  // returns '(short) SHRT_MIN'
+```
+
+<!-- @node Offsetof -->
+
+<!-- @subsection Support for @code{offsetof} -->
+
+### 6.12.8. Compatibilidad con `offsetof`
+
+<!-- @findex __builtin_offsetof -->
+
+GCC implementa en C y C++ una extensión sintáctica que permite definir la macro `offsetof`.
+
+```c
+primary:
+        "__builtin_offsetof" "(" typename "," offsetof_member_designator ")"
+
+offsetof_member_designator:
+          identifier
+        | offsetof_member_designator "." identifier
+        | offsetof_member_designator "[" expr "]"
+```
+
+La extensión basta para que
+
+```c
+#define offsetof(type, member)  __builtin_offsetof (type, member)
+```
+
+<!-- @noindent -->
+
+sea una definición adecuada de la macro `offsetof`. En C++, `type` puede ser dependiente. En ambos lenguajes, `member` puede ser un solo identificador o una secuencia de accesos a miembros y referencias a elementos de arrays.
+
+<!-- @node Alignment -->
+
+<!-- @subsection Determining the Alignment of Functions, Types or Variables -->
+
+### 6.12.9. Determinación de la alineación de funciones, tipos o variables
+
+<!-- @cindex alignment -->
+
+<!-- @cindex type alignment -->
+
+<!-- @cindex variable alignment -->
+
+La palabra clave `__alignof__` determina el requisito de alineación de una función, un objeto o un tipo, o la alineación mínima que suele requerir un tipo. Su sintaxis es igual a la de `sizeof` y `_Alignof` de C11.
+
+Por ejemplo, si la máquina objetivo exige que un `double` se alinee a 8 bytes, `__alignof__ (double)` vale 8. Esto sucede en muchas máquinas RISC. En diseños más tradicionales, `__alignof__ (double)` vale 4 o incluso 2.
+
+Algunas máquinas no exigen alineación: permiten referirse a cualquier tipo de dato incluso en direcciones impares. Para ellas, `__alignof__` devuelve la menor alineación que GCC da al tipo, normalmente la que establece la ABI del objetivo.
+
+Si el operando de `__alignof__` es un valor de la izquierda (lvalue) y no un tipo, el resultado es la alineación requerida por su tipo, teniendo en cuenta el mínimo impuesto por el atributo `aligned` si lo hay; véase [Atributos comunes](#atributos-comunes). Por ejemplo, después de esta declaración:
+
+```c
+struct foo { int x; char y; } foo1;
+```
+
+<!-- @noindent -->
+
+`__alignof__ (foo1.y)` vale 1, aunque su alineación efectiva probablemente sea 2 o 4, igual a la de `__alignof__ (int)`. Consultar la alineación de un tipo incompleto distinto de `void` es un error.
+
+Si el operando de `__alignof__` es una función, la expresión da la alineación de la función, que se puede indicar con el atributo `aligned`. Véase [Atributos comunes](#atributos-comunes).
+
+<!-- Bloque 0267, extend.texi 14279–14544 -->
+
+<a id="bloque-0267"></a>
+
+<!-- @node Enum Extensions -->
+
+<!-- @subsection Extensions to @code{enum} Type Declarations -->
+
+### 6.12.10. Extensiones a las declaraciones de tipos `enum`
+
+<!-- @anchor{Incomplete Enums} -->
+
+<!-- @cindex @code{enum} extensions -->
+
+<!-- @cindex base type of an @code{enum} -->
+
+<!-- @cindex underlying type of an @code{enum} -->
+
+<!-- @cindex forward declaration of an @code{enum} -->
+
+<!-- @cindex opaque @code{enum} types -->
+
+<!-- @cindex incomplete @code{enum} types -->
+
+C23 y C++11 añadieron sintaxis para indicar el tipo subyacente de un `enum`. Por ejemplo:
+
+```c
+enum pet : unsigned char { CAT, DOG, ROCK };
+```
+
+GCC también admite esta función como extensión en todos los dialectos anteriores de C y C++. En dialectos de C++ anteriores a C++11, úsese `-Wno-c++11-extensions` para silenciar las advertencias correspondientes.
+
+También se puede declarar por adelantado un tipo `enum` sin indicar sus valores posibles. Se proporcionan los enumeradores en una redeclaración posterior, cuyo tipo subyacente debe coincidir con el de la primera declaración.
+
+```c
+enum pet : unsigned char;
+static enum pet my_pet;
+...
+enum pet : unsigned char { CAT, DOG, ROCK };
+```
+
+La declaración adelantada de un `enum` con tipo subyacente explícito también es una característica de C++11 que GCC admite como extensión en todos los dialectos de C. Sin embargo, no está disponible en los dialectos de C anteriores a C++11, según reza el original.[^enum-dialectos]
+
+La norma de C++ denomina **tipo opaco** a un `enum` declarado por adelantado con tipo subyacente explícito. No es un tipo incompleto: ya se conoce su tamaño. Por ello, antes de redeclararlo no solo se pueden usar punteros a ese tipo, sino también declarar variables y asignar almacenamiento para él.
+
+GCC también ha admitido tradicionalmente declaraciones adelantadas de `enum` sin un tipo subyacente explícito. El resultado es un tipo incompleto, parecido al que se obtiene al escribir `struct foo` sin describir sus elementos. Mientras sea incompleto, no se puede usar para definir variables ni para asignar almacenamiento, pero sí se pueden usar punteros a él.
+
+La declaración adelantada de un `enum` incompleto sin tipo subyacente explícito se admite como extensión en todos los dialectos de GNU C y no se admite en GNU C++.
+
+<!-- @node Boolean Type -->
+
+<!-- @subsection Support for the @code{_Bool} Type -->
+
+### 6.12.11. Compatibilidad con el tipo `_Bool`
+
+<!-- @cindex boolean type -->
+
+<!-- @cindex @code{_Bool} keyword -->
+
+C99 añadió `_Bool` a C como palabra clave del tipo booleano. GNU C también la reconoce como extensión en modo C90, además de con `-std=c99` y versiones posteriores.
+
+C23 añadió `bool` como nombre preferido del tipo booleano. `_Bool` sigue siendo una palabra clave estándar y GCC la admite como tal con `-std=c23`.
+
+GNU C++ no admite `_Bool` como palabra clave, pero al incluir `<stdbool.h>` se define como macro en términos del tipo `bool` de C++ estándar.
+
+<!-- @node Variadic Macros -->
+
+<!-- @subsection Macros with a Variable Number of Arguments. -->
+
+### 6.12.12. Macros con un número variable de argumentos
+
+<!-- @cindex variable number of arguments -->
+
+<!-- @cindex macro with variable arguments -->
+
+<!-- @cindex rest argument (in macro) -->
+
+<!-- @cindex variadic macros -->
+
+La norma ISO C de 1999 permite declarar una macro que acepte un número variable de argumentos, de modo parecido a una función. La sintaxis de la definición también se parece a la de una función. Por ejemplo:
+
+```c
+#define debug(format, ...) fprintf (stderr, format, __VA_ARGS__)
+```
+
+<!-- @noindent -->
+
+Aquí `...` representa un **argumento variable**. En una invocación representa los cero o más elementos léxicos que siguen hasta el paréntesis de cierre, incluidas las comas. Esa secuencia sustituye todas las apariciones del identificador `__VA_ARGS__` en el cuerpo de la macro. Véase el [manual del preprocesador](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/cpp/Variadic-Macros.html).
+
+Desde hace tiempo, GCC admite macros variádicas con otra sintaxis, en la que se da un nombre a los argumentos variables como al resto de los argumentos. Por ejemplo:
+
+```c
+#define debug(format, args...) fprintf (stderr, format, args)
+```
+
+<!-- @noindent -->
+
+Es equivalente en todo al ejemplo de ISO C anterior, aunque cabe considerarlo más descriptivo y legible.
+
+GNU CPP ofrece dos extensiones adicionales para macros variádicas y permite usarlas con cualquiera de esas dos formas de definirlas.
+
+C estándar no permite omitir del todo el argumento variable, aunque sí pasar uno vacío. Por ejemplo, esta invocación no es válida en ISO C porque falta la coma después de la cadena:
+
+```c
+debug ("A message")
+```
+
+GNU CPP sí permite omitir por completo los argumentos variables de esta forma. No obstante, en los ejemplos anteriores el compilador emitiría un diagnóstico porque la expansión aún contiene la coma sobrante después de la cadena de formato.
+
+Para resolverlo, CPP trata de modo especial los argumentos variables usados con el operador de concatenación de elementos léxicos `##`. Si, en lugar de lo anterior, se escribe
+
+```c
+#define debug(format, ...) fprintf (stderr, format, ## __VA_ARGS__)
+```
+
+<!-- @noindent -->
+
+y los argumentos variables se omiten o están vacíos, `##` hace que el preprocesador elimine la coma anterior. Si la invocación sí incluye argumentos variables, GNU CPP no objeta a la concatenación y los coloca después de la coma. Como cualquier otro argumento de macro sujeto a concatenación, esos argumentos no se expanden.
+
+<!-- @node Conditionals -->
+
+<!-- @subsection Conditionals with Omitted Operands -->
+
+### 6.12.13. Expresiones condicionales con operandos omitidos
+
+<!-- @cindex conditional expressions, extensions -->
+
+<!-- @cindex omitted middle-operands -->
+
+<!-- @cindex middle-operands, omitted -->
+
+<!-- @cindex extensions, @code{?:} -->
+
+<!-- @cindex @code{?:} extensions -->
+
+En una expresión condicional se puede omitir el operando central. Entonces, si el primero no es cero, su valor es el de toda la expresión condicional.
+
+Por tanto, la expresión
+
+```c
+x ? : y
+```
+
+<!-- @noindent -->
+
+tiene el valor de `x` si no es cero y, en caso contrario, el de `y`.
+
+Este ejemplo equivale exactamente a
+
+```c
+x ? x : y
+```
+
+<!-- @cindex side effect in @code{?:} -->
+
+<!-- @cindex @code{?:} side effect -->
+
+<!-- @noindent -->
+
+En este caso sencillo, omitir el operando central no resulta especialmente útil. Sí lo es cuando el primero tiene o podría tener efectos secundarios, como puede ocurrir si es un argumento de macro. Repetirlo en el centro produciría el efecto dos veces. Omitirlo reutiliza el valor ya calculado sin los efectos indeseados de volver a calcularlo.
+
+<!-- @node Case Ranges -->
+
+<!-- @subsection Case Ranges -->
+
+### 6.12.14. Intervalos en etiquetas `case`
+
+<!-- @cindex case ranges -->
+
+<!-- @cindex ranges in case statements -->
+
+En una sola etiqueta `case` se puede indicar un intervalo de valores consecutivos así:
+
+```c
+case low ... high:
+```
+
+<!-- @noindent -->
+
+El efecto es el mismo que escribir las etiquetas `case` individuales correspondientes, una por cada entero entre `low` y `high`, ambos inclusive.
+
+La extensión es especialmente útil en intervalos de códigos de caracteres ASCII:
+
+```c
+case 'A' ... 'Z':
+```
+
+**Atención:** deben dejarse espacios alrededor de `...`; de lo contrario, al usarlo con enteros puede analizarse mal. Por ejemplo, escríbase
+
+```c
+case 1 ... 5:
+```
+
+<!-- @noindent -->
+
+en vez de
+
+```c
+case 1...5:
+```
+
+<!-- @node Mixed Labels and Declarations -->
+
+<!-- @subsection Mixed Declarations, Labels and Code -->
+
+### 6.12.15. Combinación de declaraciones, etiquetas y código
+
+<!-- @cindex mixed declarations and code -->
+
+<!-- @cindex declarations, mixed with code -->
+
+<!-- @cindex code, mixed with declarations -->
+
+ISO C99 e ISO C++ permiten combinar libremente declaraciones y código dentro de sentencias compuestas. ISO C23 permite colocar etiquetas antes de declaraciones y al final de sentencias compuestas. Como extensión, GNU C también lo permite en modo C90. Por ejemplo:
+
+```c
+int i;
+/* ... */
+i++;
+int j = i + 2;
+```
+
+Cada identificador es visible desde su declaración hasta el final del bloque que lo contiene.
+
+<!-- @node C++ Comments -->
+
+<!-- @subsection C++ Style Comments -->
+
+### 6.12.16. Comentarios al estilo de C++
+
+<!-- @cindex @code{//} -->
+
+<!-- @cindex C++ comments -->
+
+<!-- @cindex comments, C++ style -->
+
+GNU C admite comentarios al estilo de C++, que empiezan por `//` y continúan hasta el fin de la línea. Muchas otras implementaciones de C los permiten y la norma de C de 1999 los incluye. Sin embargo, no se reconocen si se usa una opción `-std` para una versión ISO C anterior a C99 o `-ansi`, equivalente aquí a `-std=c90`.
+
+<!-- @node Escaped Newlines -->
+
+<!-- @subsection Slightly Looser Rules for Escaped Newlines -->
+
+### 6.12.17. Reglas más flexibles para saltos de línea escapados
+
+<!-- @cindex escaped newlines -->
+
+<!-- @cindex newlines (escaped) -->
+
+El preprocesador es más flexible con los saltos de línea escapados que C90, que exige que el salto siga inmediatamente a la barra inversa. GCC admite entre ambos espacios, tabulaciones horizontales, tabulaciones verticales y saltos de página. El preprocesador emite una advertencia, pero trata la secuencia como un salto escapado válido y combina las dos líneas en una línea lógica. Esto funciona dentro y entre comentarios y elementos léxicos. Para esta excepción, los comentarios **no** cuentan como espacio en blanco, pues aún no se han sustituido por espacios.
+
+<!-- Bloque 0268, extend.texi 14545–14840 -->
+
+<a id="bloque-0268"></a>
+
+<!-- @node Hex Floats -->
+
+<!-- @subsection Hex Floats -->
+
+### 6.12.18. Números de coma flotante hexadecimales
+
+<!-- @cindex hex floats -->
+
+ISO C99 e ISO C++17 admiten números de coma flotante tanto en la notación decimal habitual, como `1.55e1`, como en hexadecimal, por ejemplo `0x1.fp3`. Como extensión GNU, GCC los admite en modo C90, salvo en algunos casos de conformidad estricta, y en los modos C++98, C++11 y C++14. En hexadecimal son obligatorios el prefijo `0x` y el campo de exponente con `p` o `P`. El exponente es un número decimal que indica la potencia de 2 por la que se multiplica el significando. Así, `0x1.f` representa 1 + 15/16; `p3` lo multiplica por 8 y el valor de `0x1.fp3` es el mismo que el de `1.55e1`.
+
+A diferencia de la notación decimal de coma flotante, la hexadecimal siempre requiere un exponente. De lo contrario, el compilador no podría resolver, por ejemplo, la ambigüedad de `0x1.f`: podría significar `1.0f` o `1.9375`, porque `f` es también el sufijo de las constantes de coma flotante de tipo `float`.
+
+<!-- @node Binary constants -->
+
+<!-- @subsection Binary Constants using the @samp{0b} Prefix -->
+
+### 6.12.19. Constantes binarias con el prefijo `0b`
+
+<!-- @cindex Binary constants using the @samp{0b} prefix -->
+
+Las constantes enteras se pueden escribir en binario como una secuencia de ceros y unos precedida de `0b` o `0B`. Esto resulta especialmente útil en entornos que manipulan muchos bits, como los microcontroladores.
+
+Las siguientes sentencias son idénticas:
+
+```c
+i =       42;
+i =     0x2a;
+i =      052;
+i = 0b101010;
+```
+
+El tipo de estas constantes sigue las mismas reglas que las octales o hexadecimales, por lo que se pueden aplicar sufijos como `L` o `UL`.
+
+<!-- @node Dollar Signs -->
+
+<!-- @subsection Dollar Signs in Identifier Names -->
+
+### 6.12.20. Signos de dólar en nombres de identificadores
+
+<!-- @cindex $ -->
+
+<!-- @cindex dollar signs in identifier names -->
+
+<!-- @cindex identifier names, dollar signs in -->
+
+GNU C normalmente permite usar signos de dólar en nombres de identificadores, como muchas implementaciones tradicionales de C. Sin embargo, algunos objetivos no los admiten, por lo general porque su ensamblador no los acepta.
+
+<!-- @node Character Escapes -->
+
+<!-- @subsection The Character @key{ESC} in Constants -->
+
+### 6.12.21. El carácter `ESC` en las constantes
+
+En una constante de cadena o de carácter, se puede usar la secuencia `\e` para representar el carácter ASCII `ESC`.
+
+<!-- @node Raw String Literals -->
+
+<!-- @subsection Raw String Literals -->
+
+### 6.12.22. Literales de cadena sin escapes
+
+<!-- @cindex raw string literals -->
+
+<!-- @cindex string literals, raw -->
+
+C++11 añadió la sintaxis de literales de cadena sin escapes, con el prefijo `R`. Permite usar una secuencia delimitadora arbitraria en vez de escapar caracteres especiales dentro de la cadena. Por ejemplo, estas constantes de cadena son equivalentes:
+
+```c
+const char *s1 = "\\";
+const char *s2 = R"(\)";
+const char *s3 = R"foo(\)foo";
+```
+
+Como extensión, GCC también acepta literales de cadena sin escapes en C con `-std=gnu99` o posterior.
+
+<!-- @node Alternate Keywords -->
+
+<!-- @subsection Alternate Keywords -->
+
+### 6.12.23. Palabras clave alternativas
+
+<!-- @cindex alternate keywords -->
+
+<!-- @cindex keywords, alternate -->
+
+`-ansi` y las distintas opciones `-std` deshabilitan ciertas palabras clave que son extensiones de GNU C. En particular, `asm`, `typeof` e `inline` no están disponibles en programas compilados con `-ansi` o con una opción `-std=` que seleccione una norma ISO que no defina la palabra clave. Esto causa problemas en cabeceras que deban poder incluirse en programas compilados con esas opciones.
+
+La solución es poner `__` al principio y al final de cada palabra clave problemática. Por ejemplo, úsese `__asm__` en lugar de `asm` y `__inline__` en lugar de `inline`.
+
+Otros compiladores de C no aceptan estas palabras clave alternativas. Si se desea compilar con otro compilador, se pueden definir como macros que se sustituyan por las palabras clave habituales, así:
+
+```c
+#ifndef __GNUC__
+#define __asm__ asm
+#endif
+```
+
+<!-- @findex __extension__ -->
+
+<!-- @opindex pedantic -->
+
+`-pedantic` y otras opciones provocan advertencias para muchas extensiones de GNU C. Se pueden suprimir con `__extension__`, en particular:
+
+- Escribir `__extension__` antes de una expresión impide que se emitan advertencias sobre extensiones dentro de ella.
+
+- En C, escribir
+
+  ```c
+  [[__extension__ ...]]
+  ```
+
+  suprime las advertencias por usar atributos `[[]]` en versiones de C anteriores a C23.
+
+Aparte de esto, `__extension__` no tiene efecto.
+
+<!-- @node Function Names -->
+
+<!-- @subsection Function Names as Strings -->
+
+### 6.12.24. Nombres de funciones como cadenas
+
+<!-- @cindex @code{__func__} identifier -->
+
+<!-- @cindex @code{__FUNCTION__} identifier -->
+
+<!-- @cindex @code{__PRETTY_FUNCTION__} identifier -->
+
+GCC proporciona tres constantes especiales que contienen el nombre de la función actual como cadena. En los modos C++11 y posteriores se tratan como expresiones constantes y se pueden usar en contextos `constexpr`. La primera es `__func__`, que forma parte de C99:
+
+El traductor declara implícitamente el identificador `__func__` como si, justo después de la llave de apertura de toda definición de función, apareciera la declaración
+
+```c
+static const char __func__[] = "function-name";
+```
+
+<!-- @noindent -->
+
+donde `function-name` es el nombre de la función que contiene léxicamente la declaración, sin calificadores ni firma. Como extensión, en ámbito de archivo, o de espacio de nombres en C++, `__func__` se evalúa como la cadena vacía.
+
+`__FUNCTION__` es otro nombre para `__func__`, conservado por compatibilidad con versiones antiguas de GCC.
+
+En C, `__PRETTY_FUNCTION__` es otro nombre para `__func__`, salvo que, en ámbito de archivo, o de espacio de nombres en C++, da la cadena `"top level"`. Además, en C++, `__PRETTY_FUNCTION__` contiene la firma de la función además de su nombre simple. Por ejemplo, este programa:
+
+```c
+extern "C" int printf (const char *, ...);
+
+class a {
+ public:
+  void sub (int i)
+    {
+      printf ("__FUNCTION__ = %s\n", __FUNCTION__);
+      printf ("__PRETTY_FUNCTION__ = %s\n", __PRETTY_FUNCTION__);
+    }
+};
+
+int
+main (void)
+{
+  a ax;
+  ax.sub (0);
+  return 0;
+}
+```
+
+<!-- @noindent -->
+
+produce esta salida:
+
+```text
+__FUNCTION__ = sub
+__PRETTY_FUNCTION__ = void a::sub(int)
+```
+
+Estos identificadores son variables, no macros del preprocesador. No se pueden usar para inicializar arrays de `char` ni concatenarse con literales de cadena.
+
+<!-- @node Semantic Extensions -->
+
+<!-- @section Extensions to C Semantics -->
+
+## 6.13. Extensiones a la semántica de C
+
+GNU C define un comportamiento útil para algunas construcciones que C estándar no permite o cuyo comportamiento no define bien.
+
+<!--
+@menu
+* Function Prototypes::    Prototype declarations and old-style definitions.
+* Pointer Arith::          Arithmetic on @code{void}-pointers and function pointers.
+* Variadic Pointer Args::  Pointer arguments to variadic functions.
+* Pointers to Arrays::     Pointers to arrays with qualifiers work as expected.
+* Const and Volatile Functions:: GCC interprets these specially in C.
+@end menu
+-->
+
+- [Prototipos y definiciones de funciones al estilo antiguo](#6131-prototipos-y-definiciones-de-funciones-al-estilo-antiguo)
+- [Aritmética de punteros a `void` y a funciones](#6132-aritmética-de-punteros-a-void-y-a-funciones)
+- [Argumentos de tipo puntero en funciones variádicas](#6133-argumentos-de-tipo-puntero-en-funciones-variádicas)
+- [Punteros a arrays con calificadores](#6134-punteros-a-arrays-con-calificadores)
+- [Funciones `const` y `volatile`](#6135-funciones-const-y-volatile)
+
+<!-- @node Function Prototypes -->
+
+<!-- @subsection Prototypes and Old-Style Function Definitions -->
+
+### 6.13.1. Prototipos y definiciones de funciones al estilo antiguo
+
+<!-- @cindex function prototype declarations -->
+
+<!-- @cindex old-style function definitions -->
+
+<!-- @cindex promotion of formal parameters -->
+
+GNU C amplía ISO C de modo que un prototipo de función puede prevalecer sobre una definición posterior sin prototipo, escrita al estilo antiguo. Considérese este ejemplo:
+
+```c
+/* Use prototypes unless the compiler is old-fashioned.  */
+#ifdef __STDC__
+#define P(x) x
+#else
+#define P(x) ()
+#endif
+
+/* Prototype function declaration.  */
+int isroot P((uid_t));
+
+/* Old-style function definition.  */
+int
+isroot (x)   /* ??? lossage here ??? */
+     uid_t x;
+{
+  return x == 0;
+}
+```
+
+Supóngase que `uid_t` es de tipo `short`. ISO C no admite el ejemplo, pues los argumentos más estrechos que una palabra se promocionan en las definiciones al estilo antiguo. Por tanto, en el ejemplo el argumento de la definición sería realmente `int`, que no coincide con el `short` del prototipo.
+
+Esta restricción de ISO C dificulta escribir código portable a compiladores de C tradicionales, porque quien programa no sabe si `uid_t` es `short`, `int` o `long`. En estos casos, GNU C permite que un prototipo prevalezca sobre una definición posterior al estilo antiguo. Más precisamente, el tipo de argumento del prototipo prevalece sobre el de una definición posterior de ese estilo si ambos coinciden antes de la promoción. Así, en GNU C el ejemplo anterior equivale al siguiente:
+
+```c
+int isroot (uid_t);
+
+int
+isroot (uid_t x)
+{
+  return x == 0;
+}
+```
+
+<!-- @noindent -->
+
+GNU C++ no admite definiciones de funciones al estilo antiguo, por lo que esta extensión no se aplica.
+
+<!-- @node Pointer Arith -->
+
+<!-- @subsection Arithmetic on @code{void}- and Function-Pointers -->
+
+### 6.13.2. Aritmética de punteros a `void` y a funciones
+
+<!-- @cindex void pointers, arithmetic -->
+
+<!-- @cindex void, size of pointer to -->
+
+<!-- @cindex function pointers, arithmetic -->
+
+<!-- @cindex function, size of pointer to -->
+
+GNU C admite sumar y restar punteros a `void` y punteros a funciones. Para ello, trata el tamaño de `void` o de una función como 1.
+
+Como consecuencia, también se admite `sizeof` sobre `void` y sobre tipos de función, y devuelve 1.
+
+<!-- @opindex Wpointer-arith -->
+
+`-Wpointer-arith` solicita una advertencia si se usan estas extensiones.
+
+<!-- Bloque 0269, extend.texi 14841–14911 -->
+
+<a id="bloque-0269"></a>
+
+<!-- @node Variadic Pointer Args -->
+
+<!-- @subsection Pointer Arguments in Variadic Functions -->
+
+### 6.13.3. Argumentos de tipo puntero en funciones variádicas
+
+<!-- @cindex pointer arguments in variadic functions -->
+
+<!-- @cindex variadic functions, pointer arguments -->
+
+En C estándar, los tipos de puntero usados con `va_arg` en funciones con un número variable de argumentos deben ser compatibles con el del argumento real, salvo que uno sea un puntero a `void` y el otro a un tipo carácter. GNU C implementa la extensión XSI de POSIX, que además permite usar `va_arg` con un tipo de puntero para recibir argumentos de cualquier otro tipo de puntero.
+
+En particular, en GNU C se puede usar con seguridad `va_arg (ap, void *)` para consumir un argumento de cualquier tipo de puntero.
+
+<!-- @node Pointers to Arrays -->
+
+<!-- @subsection Pointers to Arrays with Qualifiers Work as Expected -->
+
+### 6.13.4. Punteros a arrays con calificadores
+
+<!-- @cindex pointers to arrays -->
+
+<!-- @cindex const qualifier -->
+
+En GNU C, los punteros a arrays con calificadores se comportan de forma parecida a otros punteros a tipos calificados. Por ejemplo, un valor de tipo `int (*)[5]` puede inicializar una variable de tipo `const int (*)[5]`. En ISO C esos tipos son incompatibles, porque formalmente `const` se aplica al tipo del elemento y no al propio array.
+
+```c
+extern void
+transpose (int N, int M, double out[M][N], const double in[N][M]);
+double x[3][2];
+double y[2][3];
+...
+transpose(3, 2, y, x);
+```
+
+<!-- @node Const and Volatile Functions -->
+
+<!-- @subsection Const and Volatile Functions -->
+
+### 6.13.5. Funciones `const` y `volatile`
+
+<!-- @cindex @code{const} applied to function -->
+
+<!-- @cindex @code{volatile} applied to function -->
+
+La norma de C deja expresamente indefinido el comportamiento de `const` y `volatile` aplicados a tipos de función. Estas construcciones solo pueden surgir mediante `typedef`. Como extensión, GCC da a `const` en este uso el mismo significado que al atributo de función `const`, y hace que `volatile` equivalga al atributo `noreturn`. Véanse los [atributos comunes](#atributos-comunes).
+
+Por ejemplo:
+
+```c
+
+/* Equivalent to:
+   void fatal () __attribute__ ((noreturn));  */
+typedef void voidfn ();
+volatile voidfn fatal;
+
+/* Equivalent to:
+   extern int square (int) __attribute__ ((const));  */
+typedef int intfn (int);
+extern const intfn square;
+```
+
+En general, se prefiere usar atributos de función: dejan explícitas tanto la intención del código como su dependencia de una extensión GNU. Además, el uso de `const` y `volatile` de esta forma es específico de GNU C y no funciona en GNU C++.
+
+[^goto-calculado-fortran]: En Fortran, la función análoga se denomina salto asignado (*assigned goto*). El nombre resulta poco apropiado en C, donde se puede hacer algo más que guardar direcciones de etiquetas en variables.
+
+[^enum-dialectos]: El Texinfo dice que la declaración adelantada se admite en todos los dialectos de C y a continuación alude a dialectos de C anteriores a C++11. Se conserva esa discrepancia para revisión.
+
+**Fin del capítulo 6.** La cola continúa en el [bloque `0270` del capítulo 7](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/07/0270-07-extend.texi), desde la línea 14912 de `extend.texi`.
 
 
 ---

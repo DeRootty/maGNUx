@@ -269,8 +269,14 @@
 | 0261 | md.texi, 11823–11823, blob 6af646e3e01e369c7e1fe13a0d183e854f225000 | [Capítulo 6](06-extensiones-c.md#bloque-0261) | Separador de la fuente; sin texto visible |
 | 0262 | extend.texi, 13012–13225, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#bloque-0262) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 | 0263 | extend.texi, 13226–13481, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#bloque-0263) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0264 | extend.texi, 13482–13706, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#bloque-0264) | Traducido; revisión humana y cotejo HTML íntegro pendientes |
+| 0265 | extend.texi, 13707–13988, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#bloque-0265) | Traducido; revisión humana y cotejo HTML íntegro pendientes |
+| 0266 | extend.texi, 13989–14278, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#bloque-0266) | Traducido; revisión humana y cotejo HTML íntegro pendientes |
+| 0267 | extend.texi, 14279–14544, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#bloque-0267) | Traducido; revisión humana y cotejo HTML íntegro pendientes |
+| 0268 | extend.texi, 14545–14840, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#bloque-0268) | Traducido; revisión humana y cotejo HTML íntegro pendientes |
+| 0269 | extend.texi, 14841–14911, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#bloque-0269) | Traducido; revisión humana y cotejo HTML íntegro pendientes |
 
-**Próximo:** [0264-06-extend.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/06/0264-06-extend.texi), líneas 13482–13706 (tamaño de una sentencia `asm`, 6.11.7).
+**Próximo:** [0270-07-extend.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/07/0270-07-extend.texi), líneas 14912–15390 (comienzo del capítulo 7, funciones integradas de GCC).
 
 La sección 3.20 queda completa según la cola. Los cinco adjuntos 0160–0164 coinciden con la rama de exportación y con el tramo correspondiente del original. Siguen pendientes la revisión humana, el cotejo íntegro con el HTML oficial y la reconstrucción de los índices generales.
 
@@ -305,3 +311,5 @@ El corte 0240–0247 continúa las restricciones específicas de máquina desde 
 El corte 0248–0255 concluye PowerPC e IBM RS/6000 y avanza hasta la restricción `v` de x86. Se cotejaron los ocho adjuntos con la exportación y con GCC 16.1.0. Se conservan las 164 formas de restricción, los parámetros de las restricciones anidadas de S/390, los dos ejemplos de `rdtsc` y los enlaces de procedencia. Los saltos omiten ramas exclusivas del manual interno. Siguen pendientes el cotejo HTML íntegro y la revisión humana.
 
 El corte 0256–0263 concluye las restricciones específicas de máquina y traduce las expresiones constantes de C++ para `asm`, los nombres en ensamblador y las variables en registros específicos. Se cotejaron los ocho adjuntos con la exportación y con GCC 16.1.0. Se conservan las 46 formas de restricción, los 20 ejemplos y las entradas de índice; tres bloques de `md.texi` contienen solo separadores o comentarios. El ejemplo de nombre de función se conserva sin la llave de cierre, como en la fuente. La última limitación de las restricciones de registros físicos se conserva y se señala su aparente discrepancia con los ejemplos del propio apartado. Se consultó el HTML oficial de ese apartado; siguen pendientes el cotejo íntegro y la revisión humana.
+
+El corte 0264–0269 completa 6.11, traduce los apartados 6.12 y 6.13 y cierra la traducción directa del capítulo 6 según la cola de GCC 16.1.0. Se cotejaron los seis adjuntos con la exportación y con el Texinfo. Se conservan los 63 bloques de ejemplos y salida, las 89 entradas de índice, las referencias y la nota sobre el salto calculado en Fortran. Se marca para revisión la alusión del original a dialectos de C anteriores a C++11 en el apartado de `enum`. Quedan pendientes la revisión humana, el cotejo HTML íntegro y la reconstrucción de los índices generales.
