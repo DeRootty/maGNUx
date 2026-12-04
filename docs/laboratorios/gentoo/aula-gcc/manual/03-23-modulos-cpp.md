@@ -177,4 +177,4 @@ El contenido de `.gnu.c++.README` no afecta a la integridad de la CMI, por lo qu
 
 ---
 
-[Anterior: 3.22 — Cabeceras precompiladas](03-22-cabeceras-precompiladas.md) · [Índice](README.md)
+[Anterior: 3.22 — Cabeceras precompiladas](03-22-cabeceras-precompiladas.md) · [Índice](README.md) · [Siguiente: capítulo 4](04-comportamiento-c.md)

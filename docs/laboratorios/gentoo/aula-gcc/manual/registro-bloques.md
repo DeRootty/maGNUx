@@ -176,8 +176,12 @@
 | 0168 | invoke.texi, 37625–37759, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.22](03-22-cabeceras-precompiladas.md) | Traducido; sección completa; cotejo HTML realizado; revisión humana pendiente |
 | 0169 | invoke.texi, 37760–37951, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.23](03-23-modulos-cpp.md) | Traducido; cotejo HTML realizado; revisión humana pendiente |
 | 0170 | invoke.texi, 37952–38116, blob 9207a021e64224b74d5019719c3d7e39a2663807 | [3.23](03-23-modulos-cpp.md#3231-asignador-de-módulos) | Traducido; cierre de la sección y del capítulo 3; cotejo HTML realizado; revisión humana pendiente |
+| 0171 | implement-c.texi, 1–241, blob 0439d88fcc9d6a41e22f14d205940002bf619dff | [Traducción a Caracteres](04-comportamiento-c.md#41-traducción) | Traducido; revisión humana pendiente |
+| 0172 | implement-c.texi, 242–514, blob 0439d88fcc9d6a41e22f14d205940002bf619dff | [Enteros a Indicaciones al compilador](04-comportamiento-c.md#45-enteros) | Traducido; revisión humana pendiente |
+| 0173 | implement-c.texi, 515–796, blob 0439d88fcc9d6a41e22f14d205940002bf619dff | [Estructuras a Funciones de biblioteca](04-comportamiento-c.md#410-estructuras-uniones-enumeraciones-y-campos-de-bits) | Traducido; revisión humana pendiente |
+| 0174 | implement-c.texi, 797–852, blob 0439d88fcc9d6a41e22f14d205940002bf619dff | [Arquitectura y configuración regional](04-comportamiento-c.md#417-arquitectura) | Traducido; cierra el capítulo; revisión humana pendiente |
 
-**Próximo:** [0171-04-implement-c.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/04/0171-04-implement-c.texi), líneas 1–241 (capítulo 4, comportamiento de C definido por la implementación).
+**Próximo:** [0175-05-implement-cxx.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/05/0175-05-implement-cxx.texi), líneas 1–62 (capítulo 5, comportamiento de C++ definido por la implementación).
 
 La sección 3.20 queda completa según la cola. Los cinco adjuntos 0160–0164 coinciden con la rama de exportación y con el tramo correspondiente del original. Siguen pendientes la revisión humana, el cotejo íntegro con el HTML oficial y la reconstrucción de los índices generales.
 
@@ -186,3 +190,5 @@ La sección 3.21 queda completa según la cola y cotejada con el HTML oficial de
 La sección 3.22 está completa según la cola y cotejada con el HTML oficial de GCC 16.1.0. Se conservan las diez condiciones de uso y la lista de opciones de la fuente. La revisión humana sigue pendiente.
 
 La sección 3.23 está completa según la cola y cotejada con el HTML oficial de GCC 16.1.0. Los dos adjuntos coinciden con la exportación y con el original. Se conservan las tres subsecciones, los tres ejemplos y las dos notas al pie. La revisión humana sigue pendiente.
+
+El capítulo 4 está completo según la cola. Los cuatro adjuntos coinciden con la exportación y con el original. Se verificaron los 18 apartados frente al HTML oficial, las 82 referencias temáticas al estándar, los dos ejemplos y la nota al pie. La revisión humana sigue pendiente.
