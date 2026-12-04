@@ -40,4 +40,6 @@ El éxtasis se atribuye a quien **retiene el paso**, y el fallo, a quien **no es
 
 **Terminal ROOT:** `derootty.bin` (`/#`) es el ejecutable previsto para mantenimiento material. Su disponibilidad no depende de COMM, ADMIN ni Alfa. [Regla común de terminales y derivación de fallos](../../../docs/arquitectura/08-anillos-anclajes-arranque.md#terminales-de-mantenimiento-y-derivación-de-fallos).
 
+La actividad de xMETUpeD no confiere por sí sola competencia de ROOT. Para solicitarla se invoca a `xuped 01`; el resultado queda sujeto al contrato. Véase la [Regla común de invocación y concesión](../../../docs/arquitectura/08-anillos-anclajes-arranque.md#invocación-y-concesión-de-competencia).
+
 [Referencia conceptual](../../../docs/arquitectura/08-anillos-anclajes-arranque.md) · [Política de licenciamiento](../../../LICENSING-AI.md)

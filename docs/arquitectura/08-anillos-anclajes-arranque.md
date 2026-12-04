@@ -8,6 +8,21 @@
 
 **Rectificación posterior del 02-12-2026, vigente:** los cuatro demonios propios de los anillos 0–3 son respectivamente xuped 01 (xMETUpeD), guped 01 (xGNUpeD), duped 01 (Dernel) y pid 01 (Trilobytes). Esta correspondencia prevalece sobre las asociaciones históricas de la tabla y los lobbies que se conservan debajo. Los tres contratos de transparencia no se identifican automáticamente con nombres de demonios. Véase [programa de reingeniería](../../zalty/reingenieria/README.md). La relación concreta entre servicios y anclajes de interlocución queda por formalizar.
 
+### Invocación y concesión de competencia
+
+Esta regla se aplica a los cuatro demonios constitutivos. **Estar activo no concede competencia.** Para solicitar una competencia es necesario invocar al demonio correspondiente. La invocación permite identificar qué se solicita y bajo qué contrato, pero no es una concesión: la solicitud puede quedar denegada. La competencia concedida, si la hay, se limita al ámbito y a las condiciones del contrato.
+
+| Demonio constitutivo | Ámbito de la solicitud |
+|---|---|
+| `xuped 01` · [xMETUpeD](../../zalty/components/xMETUpeD/README.md) | ROOT: competencias sobre el fundamento material que corresponde habilitar a ROOT. |
+| `guped 01` · [xGNUpeD](../../zalty/components/xGNUpeD/README.md) | COMM: competencias comunicativas y distributivas. |
+| `duped 01` · [Dernel](../../zalty/components/Dernel/README.md) | ADMIN: competencias de configuración y administración operativa. |
+| `pid 01` · [Trilobytes](../../zalty/components/Trilobytes/README.md) | Capacidades propias de representación, comprobación y mediación de sesión. Para intermediar, verifica el mandato válido y las delegaciones positivas, explícitas y vigentes de ROOT, COMM y ADMIN. No las concede en nombre de esas autoridades. |
+
+El demonio activo, la solicitud invocada y la competencia concedida son estados distintos. Una interfaz disponible puede mostrar qué se ha solicitado y el resultado sin habilitar la operación. La imagen del rayo de luz lo ilustra: iluminar lo que el ojo puede ver no autoriza a actuar sobre lo que se ve. xMETUpeD custodia el fundamento de la semiosis, sin absorber las competencias de COMM, ADMIN ni Trilobytes.
+
+**Criterio para el laboratorio:** un demonio activo sin invocación no debe conferir la competencia; una solicitud invocada sin las condiciones del contrato no debe habilitar la acción; y una concesión válida no debe habilitar acciones fuera de su alcance. En Trilobytes, la ausencia de alguna de las tres delegaciones debe impedir la intermediación sin confundirse con un fallo de sus funciones básicas. Se fija la regla de diseño; el mecanismo de invocación y autorización queda por especificar.
+
 ### Formulación histórica anterior a la rectificación
 
 | Anillo | Fundamento/anclaje | Interfaz | Ámbito |

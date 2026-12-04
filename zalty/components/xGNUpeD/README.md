@@ -20,4 +20,6 @@ Si COMM ya está operativo y Dernel no llega a ofrecer mantenimiento propio, xGN
 
 **Terminal COMM:** `dercommtty.bin` (`/&`) es el ejecutable previsto para mantenimiento comunicativo y distributivo. Si el diagnóstico revela una carencia fuera de COMM, se deriva con su evidencia a la autoridad competente, sin trasladar permisos. [Regla común de terminales y derivación de fallos](../../../docs/arquitectura/08-anillos-anclajes-arranque.md#terminales-de-mantenimiento-y-derivación-de-fallos).
 
+La actividad de xGNUpeD no confiere por sí sola competencia de COMM. Para solicitarla se invoca a `guped 01`; el resultado queda sujeto al contrato. Véase la [Regla común de invocación y concesión](../../../docs/arquitectura/08-anillos-anclajes-arranque.md#invocación-y-concesión-de-competencia).
+
 [Referencia conceptual](../../../docs/identidad/07-xgnuped.md) · [Política de licenciamiento](../../../LICENSING-AI.md)

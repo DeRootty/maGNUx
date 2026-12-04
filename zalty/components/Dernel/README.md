@@ -20,4 +20,6 @@ Si ADMIN está operativo pero Trilobytes no llega a ofrecer un diagnóstico prop
 
 **Terminal ADMIN:** `deradmintty.bin` (`/>`) es el ejecutable previsto para xSYSUpeD, el entorno de mantenimiento de Dernel. La terminal conserva los límites de ADMIN y no sustituye a ROOT ni a COMM. [Regla común de terminales y derivación de fallos](../../../docs/arquitectura/08-anillos-anclajes-arranque.md#terminales-de-mantenimiento-y-derivación-de-fallos).
 
+La actividad de Dernel no confiere por sí sola competencia de ADMIN. Para solicitarla se invoca a `duped 01`; el resultado queda sujeto al contrato. Véase la [Regla común de invocación y concesión](../../../docs/arquitectura/08-anillos-anclajes-arranque.md#invocación-y-concesión-de-competencia).
+
 [Referencia conceptual](../../../docs/identidad/09-dernel.md) · [Política de licenciamiento](../../../LICENSING-AI.md)

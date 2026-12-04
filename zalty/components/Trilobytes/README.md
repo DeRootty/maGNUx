@@ -20,4 +20,6 @@ La retención de la sesión no implica detener servicios independientes que pued
 
 **Sesión y diagnóstico:** se propone reutilizar la TTY normal para `/$`. Si Trilobytes conserva su panel pero no puede abrir la sesión ordinaria, Alfa es el usuario de mantenimiento por defecto y Alfabeth es la IA. Alfa puede solicitar una intervención sustentada en evidencia, no asumir sus privilegios. Si el panel no responde, se conserva el retorno a la última interfaz competente. [Regla común de terminales y derivación de fallos](../../../docs/arquitectura/08-anillos-anclajes-arranque.md#terminales-de-mantenimiento-y-derivación-de-fallos).
 
+La actividad de Trilobytes no habilita por sí sola la capacidad solicitada. Para solicitarla se invoca a `pid 01`; en intermediación siguen siendo necesarias las tres delegaciones y el mandato válido. Véase la [Regla común de invocación y concesión](../../../docs/arquitectura/08-anillos-anclajes-arranque.md#invocación-y-concesión-de-competencia).
+
 [Referencia conceptual](../../../docs/identidad/08-trilobytes.md) · [Política de licenciamiento](../../../LICENSING-AI.md)
