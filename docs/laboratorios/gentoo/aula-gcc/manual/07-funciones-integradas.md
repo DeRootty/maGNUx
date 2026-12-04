@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0270–0328 (apartados 7.1–7.12 y parte de 7.13, hasta RX inclusive). Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Built-in-Functions.html).  
-**Original:** [extend.texi, líneas 14912–28343](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L14912-L28343), blob `47e0865c676c76377e411543cf44cea5270b6176`.  
+**Estado:** traducción directa completa según la cola Texinfo, bloques 0270–0337 (apartados 7.1–7.13). Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Built-in-Functions.html).  
+**Original:** [extend.texi, líneas 14912–30576](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L14912-L30576), blob `47e0865c676c76377e411543cf44cea5270b6176`.  
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0270, extend.texi 14912–15390 -->
@@ -2639,6 +2639,8 @@ C++11 permite determinar el orden de memoria en tiempo de ejecución en lugar de
 
 El parámetro es un `int` con signo. Solo sus 16 bits bajos se reservan al orden de memoria. El resto se reserva al objetivo y debe valer cero. Los valores atómicos predefinidos garantizan el uso correcto.
 
+<a id="hle-x86-referencia"></a>
+
 <!-- @anchor{x86 specific memory model extensions for transactional memory} -->
 
 <!-- @cindex x86 transactional memory extensions -->
@@ -3879,6 +3881,14 @@ En algunos objetivos, GCC admite numerosas funciones integradas específicas de 
 - [7.13.29. Funciones integradas de RISC-V](#71329-funciones-integradas-de-risc-v)
 - [7.13.30. Intrínsecas vectoriales de RISC-V](#71330-intrínsecas-vectoriales-de-risc-v)
 - [7.13.31. Funciones integradas de CORE-V](#71331-funciones-integradas-de-core-v)
+- [7.13.32. Funciones integradas de RX](#71332-funciones-integradas-de-rx)
+- [7.13.33. Funciones integradas de S/390 System z](#71333-funciones-integradas-de-s390-system-z)
+- [7.13.34. Funciones integradas de SH](#71334-funciones-integradas-de-sh)
+- [7.13.35. Funciones integradas SPARC VIS](#71335-funciones-integradas-sparc-vis)
+- [7.13.36. Funciones integradas de TI C6X](#71336-funciones-integradas-de-ti-c6x)
+- [7.13.37. Funciones integradas de x86](#71337-funciones-integradas-de-x86)
+- [7.13.38. Intrínsecas de memoria transaccional de x86](#71338-intrínsecas-de-memoria-transaccional-de-x86)
+- [7.13.39. Intrínsecas de protección del flujo de control de x86](#71339-intrínsecas-de-protección-del-flujo-de-control-de-x86)
 
 <!-- @node AArch64 Built-in Functions -->
 
@@ -13104,7 +13114,2035 @@ Genera la instrucción de máquina `setpsw` para establecer el bit especificado 
 
 Genera la instrucción de máquina `wait`.
 
-**Punto de continuación:** bloque `0329`, a partir de la línea 28344 de `extend.texi`, funciones integradas de S/390 System z.
+<!-- Bloque 0329, extend.texi 28344–28597 -->
+
+<a id="bloque-0329"></a>
+
+<!-- @node S/390 System z Built-in Functions -->
+
+<!-- @subsection S/390 System z Built-in Functions -->
+
+### 7.13.33. Funciones integradas de S/390 System z
+
+`int __builtin_tbegin (void*)`
+
+Genera la instrucción de máquina `tbegin`, que inicia una transacción de hardware no restringida. Si el parámetro no es NULL, el área de memoria se usa para guardar el bloque de diagnóstico de la transacción y se pasa como primer operando de `tbegin`. Este bloque puede definirse con la estructura C `struct __htm_tdb` de `htmintrin.h` y debe estar alineado a una palabra doble. El segundo operando de `tbegin` se fija en `0xff0c`. Esto habilita el guardado y la restauración de todos los registros de propósito general (GPR) e impide que la manipulación de registros de coma flotante (FPR) o de acceso (AR) aborte la transacción dentro de su cuerpo. El código de condición que establece `tbegin` se devuelve como entero. Por definición, `tbegin` sobrescribe todos los FPR; el compilador genera código para guardarlos y restaurarlos. En código con coma flotante por software se recomienda usar la variante `*_nofloat`. Para impedir que se escriba el bloque de diagnóstico, debe pasarse un cero constante; no basta con pasar una variable cuyo valor sea cero. Aunque modificar los registros de acceso dentro de la transacción no provoca un aborto, no se admite hacerlo. Estos registros no se guardan al entrar en la transacción y su estado es indefinido al llegar al código de aborto.
+
+En la cabecera `htmintrin.h` se definen macros para los posibles códigos de retorno de `tbegin`:
+
+`_HTM_TBEGIN_STARTED`: `tbegin` se ha ejecutado como parte del procesamiento normal. Corresponde ejecutar el cuerpo de la transacción.
+
+`_HTM_TBEGIN_INDETERMINATE`: la transacción se ha abortado por una condición indeterminada que podría ser persistente.
+
+`_HTM_TBEGIN_TRANSIENT`: la transacción se ha abortado por un fallo transitorio. En ese caso debe volver a ejecutarse.
+
+`_HTM_TBEGIN_PERSISTENT`: la transacción se ha abortado por un fallo persistente. No servirá repetirla en las mismas circunstancias.
+
+`_HTM_FIRST_USER_ABORT_CODE`: esta macro de `htmintrin.h` indica el primer código de aborto que se puede usar con `__builtin_tabort`. Los valores inferiores están reservados para la máquina.
+
+**Tipo de datos `struct __htm_tdb`.** Se define en `htmintrin.h` y describe la estructura del bloque de diagnóstico de la transacción especificada en la sección 5-91 del manual *Principles of Operation*.
+
+`int __builtin_tbegin_nofloat (void*)`
+
+Equivale a `__builtin_tbegin`, pero no guarda ni restaura los FPR. Si el código usa estos registros, su estado será indefinido al entrar en el manejador de aborto de la transacción.
+
+`int __builtin_tbegin_retry (void*, int)`
+
+Además de `__builtin_tbegin`, se genera un bucle para los fallos transitorios. Si `tbegin` devuelve el código de condición 2, se reintenta la transacción tantas veces como indica el segundo argumento. Se usa la instrucción de asistencia del procesador para comunicar a la CPU el número de fallos acumulados.
+
+`int __builtin_tbegin_retry_nofloat (void*, int)`
+
+Equivale a `__builtin_tbegin_retry`, pero no guarda ni restaura los FPR. Si el código usa estos registros, su estado será indefinido al entrar en el manejador de aborto de la transacción.
+
+`void __builtin_tbeginc (void)`
+
+Genera la instrucción `tbeginc`, que inicia una transacción de hardware restringida. El segundo operando se fija en `0xff08`.
+
+`int __builtin_tend (void)`
+
+Genera la instrucción `tend`, que termina la transacción y hace visibles los cambios a los demás hilos. El código de condición de `tend` se devuelve como entero.
+
+`void __builtin_tabort (int)`
+
+Genera la instrucción `tabort` con el código de aborto indicado. Los códigos de 0 a 255 están reservados y provocan un mensaje de error.
+
+`void __builtin_tx_assist (int)`
+
+Genera la instrucción `ppa rX,rY,1`. Se carga el parámetro entero en `rX` y cero en `rY`. El parámetro indica cuántas veces se ha abortado la transacción.
+
+`int __builtin_tx_nesting_depth (void)`
+
+Genera la instrucción `etnd`. Devuelve como entero la profundidad actual de anidamiento. Una profundidad de 0 indica que el código no se ejecuta dentro de una transacción.
+
+`void __builtin_non_tx_store (uint64_t *, uint64_t)`
+
+Genera la instrucción `ntstg`. Escribe el segundo argumento en la ubicación que indica el primero. La escritura no se revierte si se aborta la transacción.
+
+<!-- @node SH Built-in Functions -->
+
+<!-- @subsection SH Built-in Functions -->
+
+### 7.13.34. Funciones integradas de SH
+
+Se admiten las siguientes funciones integradas en las familias de procesadores SH1, SH2, SH3 y SH4:
+
+`void __builtin_set_thread_pointer (void *ptr)`
+
+Establece el registro `GBR` al valor `ptr`. Suele usarse en código de sistema que gestiona hilos y contextos de ejecución. Normalmente el compilador no genera código que modifique `GBR`, por lo que su valor se conserva entre llamadas a funciones. Debe actuarse con cautela al cambiar `GBR` desde código de usuario, pues el compilador puede usarlo para acceder a variables locales al hilo.
+
+`void * __builtin_thread_pointer (void)`
+
+Devuelve el valor actual del registro `GBR`. Siempre que sea posible, las cargas y escrituras de memoria que usan el puntero al hilo como dirección base se convierten en accesos con desplazamiento respecto de `GBR`. Por ejemplo:
+
+```c
+struct my_tcb
+{
+   int a, b, c, d, e;
+};
+
+int get_tcb_value (void)
+{
+  // Generate mov.l @(8,gbr),r0 instruction
+  return ((my_tcb*)__builtin_thread_pointer ())->c;
+}
+
+```
+
+`unsigned int __builtin_sh_get_fpscr (void)`
+
+Devuelve el valor actual del registro `FPSCR`.
+
+`void __builtin_sh_set_fpscr (unsigned int val)`
+
+Establece `FPSCR` al valor `val` y conserva los valores de los bits FR, SZ y PR.
+
+<!-- @node SPARC VIS Built-in Functions -->
+
+<!-- @subsection SPARC VIS Built-in Functions -->
+
+### 7.13.35. Funciones integradas SPARC VIS
+
+GCC admite operaciones SIMD en SPARC tanto mediante las [extensiones vectoriales genéricas](#78-uso-de-instrucciones-vectoriales-mediante-funciones-integradas) como mediante las funciones integradas del conjunto VIS (*Visual Instruction Set*). Con la opción `-mvis`, se puede acceder a la extensión VIS mediante las siguientes funciones:
+
+```c
+typedef int v1si __attribute__ ((vector_size (4)));
+typedef int v2si __attribute__ ((vector_size (8)));
+typedef short v4hi __attribute__ ((vector_size (8)));
+typedef short v2hi __attribute__ ((vector_size (4)));
+typedef unsigned char v8qi __attribute__ ((vector_size (8)));
+typedef unsigned char v4qi __attribute__ ((vector_size (4)));
+
+void __builtin_vis_write_gsr (int64_t);
+int64_t __builtin_vis_read_gsr (void);
+
+void * __builtin_vis_alignaddr (void *, long);
+void * __builtin_vis_alignaddrl (void *, long);
+int64_t __builtin_vis_faligndatadi (int64_t, int64_t);
+v2si __builtin_vis_faligndatav2si (v2si, v2si);
+v4hi __builtin_vis_faligndatav4hi (v4si, v4si);
+v8qi __builtin_vis_faligndatav8qi (v8qi, v8qi);
+
+v4hi __builtin_vis_fexpand (v4qi);
+
+v4hi __builtin_vis_fmul8x16 (v4qi, v4hi);
+v4hi __builtin_vis_fmul8x16au (v4qi, v2hi);
+v4hi __builtin_vis_fmul8x16al (v4qi, v2hi);
+v4hi __builtin_vis_fmul8sux16 (v8qi, v4hi);
+v4hi __builtin_vis_fmul8ulx16 (v8qi, v4hi);
+v2si __builtin_vis_fmuld8sux16 (v4qi, v2hi);
+v2si __builtin_vis_fmuld8ulx16 (v4qi, v2hi);
+
+v4qi __builtin_vis_fpack16 (v4hi);
+v8qi __builtin_vis_fpack32 (v2si, v8qi);
+v2hi __builtin_vis_fpackfix (v2si);
+v8qi __builtin_vis_fpmerge (v4qi, v4qi);
+
+int64_t __builtin_vis_pdist (v8qi, v8qi, int64_t);
+
+long __builtin_vis_edge8 (void *, void *);
+long __builtin_vis_edge8l (void *, void *);
+long __builtin_vis_edge16 (void *, void *);
+long __builtin_vis_edge16l (void *, void *);
+long __builtin_vis_edge32 (void *, void *);
+long __builtin_vis_edge32l (void *, void *);
+
+long __builtin_vis_fcmple16 (v4hi, v4hi);
+long __builtin_vis_fcmple32 (v2si, v2si);
+long __builtin_vis_fcmpne16 (v4hi, v4hi);
+long __builtin_vis_fcmpne32 (v2si, v2si);
+long __builtin_vis_fcmpgt16 (v4hi, v4hi);
+long __builtin_vis_fcmpgt32 (v2si, v2si);
+long __builtin_vis_fcmpeq16 (v4hi, v4hi);
+long __builtin_vis_fcmpeq32 (v2si, v2si);
+
+v4hi __builtin_vis_fpadd16 (v4hi, v4hi);
+v2hi __builtin_vis_fpadd16s (v2hi, v2hi);
+v2si __builtin_vis_fpadd32 (v2si, v2si);
+v1si __builtin_vis_fpadd32s (v1si, v1si);
+v4hi __builtin_vis_fpsub16 (v4hi, v4hi);
+v2hi __builtin_vis_fpsub16s (v2hi, v2hi);
+v2si __builtin_vis_fpsub32 (v2si, v2si);
+v1si __builtin_vis_fpsub32s (v1si, v1si);
+
+long __builtin_vis_array8 (long, long);
+long __builtin_vis_array16 (long, long);
+long __builtin_vis_array32 (long, long);
+```
+
+Con la opción `-mvis2` también están disponibles las funciones integradas de VIS 2.0:
+
+```c
+long __builtin_vis_bmask (long, long);
+int64_t __builtin_vis_bshuffledi (int64_t, int64_t);
+v2si __builtin_vis_bshufflev2si (v2si, v2si);
+v4hi __builtin_vis_bshufflev2si (v4hi, v4hi);
+v8qi __builtin_vis_bshufflev2si (v8qi, v8qi);
+
+long __builtin_vis_edge8n (void *, void *);
+long __builtin_vis_edge8ln (void *, void *);
+long __builtin_vis_edge16n (void *, void *);
+long __builtin_vis_edge16ln (void *, void *);
+long __builtin_vis_edge32n (void *, void *);
+long __builtin_vis_edge32ln (void *, void *);
+```
+
+<!-- Bloque 0330, extend.texi 28598–28901 -->
+
+<a id="bloque-0330"></a>
+
+Con la opción `-mvis3` también están disponibles las funciones integradas de VIS 3.0:
+
+```c
+void __builtin_vis_cmask8 (long);
+void __builtin_vis_cmask16 (long);
+void __builtin_vis_cmask32 (long);
+
+v4hi __builtin_vis_fchksm16 (v4hi, v4hi);
+
+v4hi __builtin_vis_fsll16 (v4hi, v4hi);
+v4hi __builtin_vis_fslas16 (v4hi, v4hi);
+v4hi __builtin_vis_fsrl16 (v4hi, v4hi);
+v4hi __builtin_vis_fsra16 (v4hi, v4hi);
+v2si __builtin_vis_fsll16 (v2si, v2si);
+v2si __builtin_vis_fslas16 (v2si, v2si);
+v2si __builtin_vis_fsrl16 (v2si, v2si);
+v2si __builtin_vis_fsra16 (v2si, v2si);
+
+long __builtin_vis_pdistn (v8qi, v8qi);
+
+v4hi __builtin_vis_fmean16 (v4hi, v4hi);
+
+int64_t __builtin_vis_fpadd64 (int64_t, int64_t);
+int64_t __builtin_vis_fpsub64 (int64_t, int64_t);
+
+v4hi __builtin_vis_fpadds16 (v4hi, v4hi);
+v2hi __builtin_vis_fpadds16s (v2hi, v2hi);
+v4hi __builtin_vis_fpsubs16 (v4hi, v4hi);
+v2hi __builtin_vis_fpsubs16s (v2hi, v2hi);
+v2si __builtin_vis_fpadds32 (v2si, v2si);
+v1si __builtin_vis_fpadds32s (v1si, v1si);
+v2si __builtin_vis_fpsubs32 (v2si, v2si);
+v1si __builtin_vis_fpsubs32s (v1si, v1si);
+
+long __builtin_vis_fucmple8 (v8qi, v8qi);
+long __builtin_vis_fucmpne8 (v8qi, v8qi);
+long __builtin_vis_fucmpgt8 (v8qi, v8qi);
+long __builtin_vis_fucmpeq8 (v8qi, v8qi);
+
+float __builtin_vis_fhadds (float, float);
+double __builtin_vis_fhaddd (double, double);
+float __builtin_vis_fhsubs (float, float);
+double __builtin_vis_fhsubd (double, double);
+float __builtin_vis_fnhadds (float, float);
+double __builtin_vis_fnhaddd (double, double);
+
+int64_t __builtin_vis_umulxhi (int64_t, int64_t);
+int64_t __builtin_vis_xmulx (int64_t, int64_t);
+int64_t __builtin_vis_xmulxhi (int64_t, int64_t);
+```
+
+Con la opción `-mvis4` también están disponibles las funciones integradas de VIS 4.0:
+
+```c
+v8qi __builtin_vis_fpadd8 (v8qi, v8qi);
+v8qi __builtin_vis_fpadds8 (v8qi, v8qi);
+v8qi __builtin_vis_fpaddus8 (v8qi, v8qi);
+v4hi __builtin_vis_fpaddus16 (v4hi, v4hi);
+
+v8qi __builtin_vis_fpsub8 (v8qi, v8qi);
+v8qi __builtin_vis_fpsubs8 (v8qi, v8qi);
+v8qi __builtin_vis_fpsubus8 (v8qi, v8qi);
+v4hi __builtin_vis_fpsubus16 (v4hi, v4hi);
+
+long __builtin_vis_fpcmple8 (v8qi, v8qi);
+long __builtin_vis_fpcmpgt8 (v8qi, v8qi);
+long __builtin_vis_fpcmpule16 (v4hi, v4hi);
+long __builtin_vis_fpcmpugt16 (v4hi, v4hi);
+long __builtin_vis_fpcmpule32 (v2si, v2si);
+long __builtin_vis_fpcmpugt32 (v2si, v2si);
+
+v8qi __builtin_vis_fpmax8 (v8qi, v8qi);
+v4hi __builtin_vis_fpmax16 (v4hi, v4hi);
+v2si __builtin_vis_fpmax32 (v2si, v2si);
+
+v8qi __builtin_vis_fpmaxu8 (v8qi, v8qi);
+v4hi __builtin_vis_fpmaxu16 (v4hi, v4hi);
+v2si __builtin_vis_fpmaxu32 (v2si, v2si);
+
+v8qi __builtin_vis_fpmin8 (v8qi, v8qi);
+v4hi __builtin_vis_fpmin16 (v4hi, v4hi);
+v2si __builtin_vis_fpmin32 (v2si, v2si);
+
+v8qi __builtin_vis_fpminu8 (v8qi, v8qi);
+v4hi __builtin_vis_fpminu16 (v4hi, v4hi);
+v2si __builtin_vis_fpminu32 (v2si, v2si);
+```
+
+Con la opción `-mvis4b` también están disponibles las funciones integradas de VIS 4.0B:
+
+```c
+v8qi __builtin_vis_dictunpack8 (double, int);
+v4hi __builtin_vis_dictunpack16 (double, int);
+v2si __builtin_vis_dictunpack32 (double, int);
+
+long __builtin_vis_fpcmple8shl (v8qi, v8qi, int);
+long __builtin_vis_fpcmpgt8shl (v8qi, v8qi, int);
+long __builtin_vis_fpcmpeq8shl (v8qi, v8qi, int);
+long __builtin_vis_fpcmpne8shl (v8qi, v8qi, int);
+
+long __builtin_vis_fpcmple16shl (v4hi, v4hi, int);
+long __builtin_vis_fpcmpgt16shl (v4hi, v4hi, int);
+long __builtin_vis_fpcmpeq16shl (v4hi, v4hi, int);
+long __builtin_vis_fpcmpne16shl (v4hi, v4hi, int);
+
+long __builtin_vis_fpcmple32shl (v2si, v2si, int);
+long __builtin_vis_fpcmpgt32shl (v2si, v2si, int);
+long __builtin_vis_fpcmpeq32shl (v2si, v2si, int);
+long __builtin_vis_fpcmpne32shl (v2si, v2si, int);
+
+long __builtin_vis_fpcmpule8shl (v8qi, v8qi, int);
+long __builtin_vis_fpcmpugt8shl (v8qi, v8qi, int);
+long __builtin_vis_fpcmpule16shl (v4hi, v4hi, int);
+long __builtin_vis_fpcmpugt16shl (v4hi, v4hi, int);
+long __builtin_vis_fpcmpule32shl (v2si, v2si, int);
+long __builtin_vis_fpcmpugt32shl (v2si, v2si, int);
+
+long __builtin_vis_fpcmpde8shl (v8qi, v8qi, int);
+long __builtin_vis_fpcmpde16shl (v4hi, v4hi, int);
+long __builtin_vis_fpcmpde32shl (v2si, v2si, int);
+
+long __builtin_vis_fpcmpur8shl (v8qi, v8qi, int);
+long __builtin_vis_fpcmpur16shl (v4hi, v4hi, int);
+long __builtin_vis_fpcmpur32shl (v2si, v2si, int);
+```
+
+<!-- @node TI C6X Built-in Functions -->
+
+<!-- @subsection TI C6X Built-in Functions -->
+
+### 7.13.36. Funciones integradas de TI C6X
+
+GCC proporciona funciones intrínsecas para acceder a determinadas instrucciones de los procesadores TI C6X. Están disponibles al incluir la cabecera `c6x_intrinsics.h` y se corresponden directamente con instrucciones C6X.
+
+```c
+int _sadd (int, int);
+int _ssub (int, int);
+int _sadd2 (int, int);
+int _ssub2 (int, int);
+long long _mpy2 (int, int);
+long long _smpy2 (int, int);
+int _add4 (int, int);
+int _sub4 (int, int);
+int _saddu4 (int, int);
+
+int _smpy (int, int);
+int _smpyh (int, int);
+int _smpyhl (int, int);
+int _smpylh (int, int);
+
+int _sshl (int, int);
+int _subc (int, int);
+
+int _avg2 (int, int);
+int _avgu4 (int, int);
+
+int _clrr (int, int);
+int _extr (int, int);
+int _extru (int, int);
+int _abs (int);
+int _abs2 (int);
+```
+
+<!-- @node x86 Built-in Functions -->
+
+<!-- @subsection x86 Built-in Functions -->
+
+### 7.13.37. Funciones integradas de x86
+
+Estas funciones integradas están disponibles para las familias x86-32 y x86-64, según las opciones de la línea de órdenes.
+
+Si se especifican opciones como `-msse`, el compilador puede usar conjuntos de instrucciones ampliados aunque el programa no invoque explícitamente las funciones integradas. Por eso, las aplicaciones que detecten la CPU en tiempo de ejecución deben compilar archivos separados para cada arquitectura admitida, con las opciones correspondientes. En particular, el archivo que contiene el código de detección de CPU debe compilarse sin esas opciones.
+
+Para las funciones integradas MMX se dispone de los siguientes modos de máquina (véanse las [extensiones vectoriales](#78-uso-de-instrucciones-vectoriales-mediante-funciones-integradas)): `V2SI` para un vector de dos enteros de 32 bits; `V4HI` para cuatro enteros de 16 bits, y `V8QI` para ocho enteros de 8 bits. Algunas funciones operan sobre un registro MMX como una unidad de 64 bits; usan el modo `V1DI`.
+
+Si se habilitan las extensiones 3DNow!, `V2SF` representa un vector de dos valores de coma flotante de 32 bits.
+
+Si se habilitan las extensiones SSE, `V4SF` representa un vector de cuatro valores de coma flotante de 32 bits. Algunas instrucciones usan un vector de cuatro enteros de 32 bits y, para ello, el modo `V4SI`. Otras operan sobre todo el registro vectorial como un entero de 128 bits y usan el modo `TI`.
+
+Las familias x86-32 y x86-64 disponen de funciones integradas adicionales para trabajar de manera eficiente con valores de coma flotante de 128 bits en modo `TF` (`__float128`) y valores complejos de coma flotante de 128 bits en modo `TC`.
+
+Las siguientes funciones integradas de coma flotante siempre están disponibles:
+
+`__float128 __builtin_fabsq (__float128 x))`
+
+Calcula el valor absoluto de `x`.
+
+**Nota editorial:** se conserva el paréntesis final adicional de la firma tal como aparece en el original.
+
+`__float128 __builtin_copysignq (__float128 x, __float128 y)`
+
+Copia el signo de `y` en `x` y devuelve el nuevo valor de `x`.
+
+`__float128 __builtin_infq (void)`
+
+Equivale a `__builtin_inf`, salvo que devuelve un valor de tipo `__float128`.
+
+`__float128 __builtin_huge_valq (void)`
+
+Equivale a `__builtin_huge_val`, salvo que devuelve un valor de tipo `__float128`.
+
+`__float128 __builtin_nanq (void)`
+
+Equivale a `__builtin_nan`, salvo que devuelve un valor de tipo `__float128`.
+
+`__float128 __builtin_nansq (void)`
+
+Equivale a `__builtin_nans`, salvo que devuelve un valor de tipo `__float128`.
+
+La siguiente función integrada siempre está disponible:
+
+`void __builtin_ia32_pause (void)`
+
+Genera la instrucción `pause` con una barrera de memoria para el compilador.
+
+Las siguientes funciones integradas siempre están disponibles y permiten comprobar el tipo de plataforma objetivo:
+
+`void __builtin_cpu_init (void)`
+
+Ejecuta el código que detecta el tipo de CPU y las capacidades admitidas. Solo es necesario invocarla junto con `__builtin_cpu_is` y `__builtin_cpu_supports` si se usan desde una función que se ejecuta antes de que se invoque ningún constructor. El código de detección se ejecuta automáticamente en un constructor de prioridad muy alta.
+
+Por ejemplo, debe usarse en los resolutores `ifunc` que comprueban el tipo de CPU mediante `__builtin_cpu_is` y `__builtin_cpu_supports`, o en los constructores de objetivos que no admitan prioridades de constructor.
+
+```c
+
+static void (*resolve_memcpy (void)) (void)
+{
+  // ifunc resolvers fire before constructors, explicitly call the init
+  // function.
+  __builtin_cpu_init ();
+  if (__builtin_cpu_supports ("ssse3"))
+    return ssse3_memcpy; // super fast memcpy with ssse3 instructions.
+  else
+    return default_memcpy;
+}
+
+void *memcpy (void *, const void *, size_t)
+     __attribute__ ((ifunc ("resolve_memcpy")));
+```
+
+`int __builtin_cpu_is (const char *cpuname)`
+
+Devuelve un entero positivo si la CPU en tiempo de ejecución es de tipo `cpuname` y `0` si no lo es. Se pueden detectar los siguientes nombres de CPU:
+
+- `amd`: CPU AMD.
+
+- `intel`: CPU Intel.
+
+- `atom`: CPU Intel Atom.
+
+- `slm`: CPU Intel Silvermont.
+
+- `core2`: CPU Intel Core 2.
+
+- `corei7`: CPU Intel Core i7.
+
+- `nehalem`: CPU Intel Core i7 Nehalem.
+
+- `westmere`: CPU Intel Core i7 Westmere.
+
+- `sandybridge`: CPU Intel Core i7 Sandy Bridge.
+
+- `ivybridge`: CPU Intel Core i7 Ivy Bridge.
+
+<!-- Bloque 0331, extend.texi 28902–29243 -->
+
+<a id="bloque-0331"></a>
+
+- `haswell`: CPU Intel Core i7 Haswell.
+
+- `broadwell`: CPU Intel Core i7 Broadwell.
+
+- `skylake`: CPU Intel Core i7 Skylake.
+
+- `skylake-avx512`: CPU Intel Core i7 Skylake AVX512.
+
+- `cannonlake`: CPU Intel Core i7 Cannon Lake.
+
+- `icelake-client`: CPU Intel Core i7 Ice Lake Client.
+
+- `icelake-server`: CPU Intel Core i7 Ice Lake Server.
+
+- `cascadelake`: CPU Intel Core i7 Cascadelake.
+
+- `tigerlake`: CPU Intel Core i7 Tigerlake.
+
+- `cooperlake`: CPU Intel Core i7 Cooperlake.
+
+- `sapphirerapids`: CPU Intel Core i7 sapphirerapids.
+
+- `alderlake`: CPU Intel Core i7 Alderlake.
+
+- `rocketlake`: CPU Intel Core i7 Rocketlake.
+
+- `graniterapids`: CPU Intel Core i7 graniterapids.
+
+- `graniterapids-d`: CPU Intel Core i7 graniterapids D.
+
+- `arrowlake`: CPU Intel Core i7 Arrow Lake.
+
+- `arrowlake-s`: CPU Intel Core i7 Arrow Lake S.
+
+- `pantherlake`: CPU Intel Core i7 Panther Lake.
+
+- `diamondrapids`: CPU Intel Core i7 Diamond Rapids.
+
+- `novalake`: CPU Intel Core i7 Nova Lake.
+
+- `bonnell`: CPU Intel Atom Bonnell.
+
+- `silvermont`: CPU Intel Atom Silvermont.
+
+- `goldmont`: CPU Intel Atom Goldmont.
+
+- `goldmont-plus`: CPU Intel Atom Goldmont Plus.
+
+- `tremont`: CPU Intel Atom Tremont.
+
+- `sierraforest`: CPU Intel Atom Sierra Forest.
+
+- `grandridge`: CPU Intel Atom Grand Ridge.
+
+- `clearwaterforest`: CPU Intel Atom Clearwater Forest.
+
+- `lujiazui`: CPU ZHAOXIN lujiazui.
+
+- `yongfeng`: CPU ZHAOXIN yongfeng.
+
+- `shijidadao`: CPU ZHAOXIN shijidadao.
+
+- `amdfam10h`: CPU AMD Family 10h.
+
+- `barcelona`: CPU AMD Family 10h Barcelona.
+
+- `shanghai`: CPU AMD Family 10h Shanghai.
+
+- `istanbul`: CPU AMD Family 10h Istanbul.
+
+- `btver1`: CPU AMD Family 14h.
+
+- `amdfam15h`: CPU AMD Family 15h.
+
+- `bdver1`: CPU AMD Family 15h Bulldozer, versión 1.
+
+- `bdver2`: CPU AMD Family 15h Bulldozer, versión 2.
+
+- `bdver3`: CPU AMD Family 15h Bulldozer, versión 3.
+
+- `bdver4`: CPU AMD Family 15h Bulldozer, versión 4.
+
+- `btver2`: CPU AMD Family 16h.
+
+- `amdfam17h`: CPU AMD Family 17h.
+
+- `znver1`: CPU AMD Family 17h Zen, versión 1.
+
+- `znver2`: CPU AMD Family 17h Zen, versión 2.
+
+- `amdfam19h`: CPU AMD Family 19h.
+
+- `znver3`: CPU AMD Family 19h Zen, versión 3.
+
+- `znver4`: CPU AMD Family 19h Zen, versión 4.
+
+- `amdfam1ah`: CPU AMD Family 1ah.
+
+- `znver5`: CPU AMD Family 1ah Zen, versión 5.
+
+- `znver6`: CPU AMD Family 1ah Zen, versión 6.
+
+Por ejemplo:
+
+```c
+if (__builtin_cpu_is ("corei7"))
+  {
+     do_corei7 (); // Core i7 specific implementation.
+  }
+else
+  {
+     do_generic (); // Generic implementation.
+  }
+```
+
+`int __builtin_cpu_supports (const char *feature)`
+
+Devuelve un entero positivo si la CPU en tiempo de ejecución admite `feature` y `0` si no la admite. Se pueden detectar las siguientes capacidades:
+
+- `cmov`: Instrucción `CMOV`.
+
+- `mmx`: Instrucciones `MMX`.
+
+- `popcnt`: Instrucción `POPCNT`.
+
+- `sse`: Instrucciones `SSE`.
+
+- `sse2`: Instrucciones `SSE2`.
+
+- `sse3`: Instrucciones `SSE3`.
+
+- `ssse3`: Instrucciones `SSSE3`.
+
+- `sse4.1`: Instrucciones `SSE4.1`.
+
+- `sse4.2`: Instrucciones `SSE4.2`.
+
+- `avx`: Instrucciones `AVX`.
+
+- `avx2`: Instrucciones `AVX2`.
+
+- `sse4a`: Instrucciones `SSE4A`.
+
+- `fma4`: Instrucciones `FMA4`.
+
+- `xop`: Instrucciones `XOP`.
+
+- `fma`: Instrucciones `FMA`.
+
+- `avx512f`: Instrucciones `AVX512F`.
+
+- `bmi`: Instrucciones `BMI`.
+
+- `bmi2`: Instrucciones `BMI2`.
+
+- `aes`: Instrucciones `AES`.
+
+- `pclmul`: Instrucciones `PCLMUL`.
+
+- `avx512vl`: Instrucciones `AVX512VL`.
+
+- `avx512bw`: Instrucciones `AVX512BW`.
+
+- `avx512dq`: Instrucciones `AVX512DQ`.
+
+- `avx512cd`: Instrucciones `AVX512CD`.
+
+- `avx512vbmi`: Instrucciones `AVX512VBMI`.
+
+- `avx512ifma`: Instrucciones `AVX512IFMA`.
+
+- `avx512vpopcntdq`: Instrucciones `AVX512VPOPCNTDQ`.
+
+- `avx512vbmi2`: Instrucciones `AVX512VBMI2`.
+
+- `gfni`: Instrucciones `GFNI`.
+
+- `vpclmulqdq`: Instrucciones `VPCLMULQDQ`.
+
+- `avx512vnni`: Instrucciones `AVX512VNNI`.
+
+- `avx512bitalg`: Instrucciones `AVX512BITALG`.
+
+- `x86-64`: Nivel base de la microarquitectura x86-64, según la psABI de x86-64.
+
+- `x86-64-v2`: Nivel de microarquitectura x86-64-v2.
+
+- `x86-64-v3`: Nivel de microarquitectura x86-64-v3.
+
+- `x86-64-v4`: Nivel de microarquitectura x86-64-v4.
+
+Por ejemplo:
+
+```c
+if (__builtin_cpu_supports ("popcnt"))
+  {
+     asm("popcnt %1,%0" : "=r"(count) : "rm"(n) : "cc");
+  }
+else
+  {
+     count = generic_countbits (n); //generic implementation.
+  }
+```
+
+Las siguientes funciones integradas están disponibles con `-mmmx`. Todas generan la instrucción de máquina que figura en su nombre.
+
+```c
+v8qi __builtin_ia32_paddb (v8qi, v8qi);
+v4hi __builtin_ia32_paddw (v4hi, v4hi);
+v2si __builtin_ia32_paddd (v2si, v2si);
+v8qi __builtin_ia32_psubb (v8qi, v8qi);
+v4hi __builtin_ia32_psubw (v4hi, v4hi);
+v2si __builtin_ia32_psubd (v2si, v2si);
+v8qi __builtin_ia32_paddsb (v8qi, v8qi);
+v4hi __builtin_ia32_paddsw (v4hi, v4hi);
+v8qi __builtin_ia32_psubsb (v8qi, v8qi);
+v4hi __builtin_ia32_psubsw (v4hi, v4hi);
+v8qi __builtin_ia32_paddusb (v8qi, v8qi);
+v4hi __builtin_ia32_paddusw (v4hi, v4hi);
+v8qi __builtin_ia32_psubusb (v8qi, v8qi);
+v4hi __builtin_ia32_psubusw (v4hi, v4hi);
+v4hi __builtin_ia32_pmullw (v4hi, v4hi);
+v4hi __builtin_ia32_pmulhw (v4hi, v4hi);
+di __builtin_ia32_pand (di, di);
+di __builtin_ia32_pandn (di,di);
+di __builtin_ia32_por (di, di);
+di __builtin_ia32_pxor (di, di);
+v8qi __builtin_ia32_pcmpeqb (v8qi, v8qi);
+v4hi __builtin_ia32_pcmpeqw (v4hi, v4hi);
+v2si __builtin_ia32_pcmpeqd (v2si, v2si);
+v8qi __builtin_ia32_pcmpgtb (v8qi, v8qi);
+v4hi __builtin_ia32_pcmpgtw (v4hi, v4hi);
+v2si __builtin_ia32_pcmpgtd (v2si, v2si);
+v8qi __builtin_ia32_punpckhbw (v8qi, v8qi);
+v4hi __builtin_ia32_punpckhwd (v4hi, v4hi);
+v2si __builtin_ia32_punpckhdq (v2si, v2si);
+v8qi __builtin_ia32_punpcklbw (v8qi, v8qi);
+v4hi __builtin_ia32_punpcklwd (v4hi, v4hi);
+v2si __builtin_ia32_punpckldq (v2si, v2si);
+v8qi __builtin_ia32_packsswb (v4hi, v4hi);
+v4hi __builtin_ia32_packssdw (v2si, v2si);
+v8qi __builtin_ia32_packuswb (v4hi, v4hi);
+
+v4hi __builtin_ia32_psllw (v4hi, v4hi);
+v2si __builtin_ia32_pslld (v2si, v2si);
+v1di __builtin_ia32_psllq (v1di, v1di);
+v4hi __builtin_ia32_psrlw (v4hi, v4hi);
+v2si __builtin_ia32_psrld (v2si, v2si);
+v1di __builtin_ia32_psrlq (v1di, v1di);
+v4hi __builtin_ia32_psraw (v4hi, v4hi);
+v2si __builtin_ia32_psrad (v2si, v2si);
+v4hi __builtin_ia32_psllwi (v4hi, int);
+v2si __builtin_ia32_pslldi (v2si, int);
+v1di __builtin_ia32_psllqi (v1di, int);
+v4hi __builtin_ia32_psrlwi (v4hi, int);
+v2si __builtin_ia32_psrldi (v2si, int);
+v1di __builtin_ia32_psrlqi (v1di, int);
+v4hi __builtin_ia32_psrawi (v4hi, int);
+v2si __builtin_ia32_psradi (v2si, int);
+```
+
+Las siguientes funciones integradas están disponibles con `-msse` o `-m3dnowa`. Todas generan la instrucción de máquina que figura en su nombre.
+
+```c
+v4hi __builtin_ia32_pmulhuw (v4hi, v4hi);
+v8qi __builtin_ia32_pavgb (v8qi, v8qi);
+v4hi __builtin_ia32_pavgw (v4hi, v4hi);
+v1di __builtin_ia32_psadbw (v8qi, v8qi);
+v8qi __builtin_ia32_pmaxub (v8qi, v8qi);
+v4hi __builtin_ia32_pmaxsw (v4hi, v4hi);
+v8qi __builtin_ia32_pminub (v8qi, v8qi);
+v4hi __builtin_ia32_pminsw (v4hi, v4hi);
+int __builtin_ia32_pmovmskb (v8qi);
+void __builtin_ia32_maskmovq (v8qi, v8qi, char *);
+void __builtin_ia32_movntq (di *, di);
+void __builtin_ia32_sfence (void);
+```
+
+Las siguientes funciones integradas están disponibles con `-msse`. Todas generan la instrucción de máquina que figura en su nombre.
+
+<!-- Bloque 0332, extend.texi 29244–29487 -->
+
+<a id="bloque-0332"></a>
+
+```c
+int __builtin_ia32_comieq (v4sf, v4sf);
+int __builtin_ia32_comineq (v4sf, v4sf);
+int __builtin_ia32_comilt (v4sf, v4sf);
+int __builtin_ia32_comile (v4sf, v4sf);
+int __builtin_ia32_comigt (v4sf, v4sf);
+int __builtin_ia32_comige (v4sf, v4sf);
+int __builtin_ia32_ucomieq (v4sf, v4sf);
+int __builtin_ia32_ucomineq (v4sf, v4sf);
+int __builtin_ia32_ucomilt (v4sf, v4sf);
+int __builtin_ia32_ucomile (v4sf, v4sf);
+int __builtin_ia32_ucomigt (v4sf, v4sf);
+int __builtin_ia32_ucomige (v4sf, v4sf);
+v4sf __builtin_ia32_addps (v4sf, v4sf);
+v4sf __builtin_ia32_subps (v4sf, v4sf);
+v4sf __builtin_ia32_mulps (v4sf, v4sf);
+v4sf __builtin_ia32_divps (v4sf, v4sf);
+v4sf __builtin_ia32_addss (v4sf, v4sf);
+v4sf __builtin_ia32_subss (v4sf, v4sf);
+v4sf __builtin_ia32_mulss (v4sf, v4sf);
+v4sf __builtin_ia32_divss (v4sf, v4sf);
+v4sf __builtin_ia32_cmpeqps (v4sf, v4sf);
+v4sf __builtin_ia32_cmpltps (v4sf, v4sf);
+v4sf __builtin_ia32_cmpleps (v4sf, v4sf);
+v4sf __builtin_ia32_cmpgtps (v4sf, v4sf);
+v4sf __builtin_ia32_cmpgeps (v4sf, v4sf);
+v4sf __builtin_ia32_cmpunordps (v4sf, v4sf);
+v4sf __builtin_ia32_cmpneqps (v4sf, v4sf);
+v4sf __builtin_ia32_cmpnltps (v4sf, v4sf);
+v4sf __builtin_ia32_cmpnleps (v4sf, v4sf);
+v4sf __builtin_ia32_cmpngtps (v4sf, v4sf);
+v4sf __builtin_ia32_cmpngeps (v4sf, v4sf);
+v4sf __builtin_ia32_cmpordps (v4sf, v4sf);
+v4sf __builtin_ia32_cmpeqss (v4sf, v4sf);
+v4sf __builtin_ia32_cmpltss (v4sf, v4sf);
+v4sf __builtin_ia32_cmpless (v4sf, v4sf);
+v4sf __builtin_ia32_cmpunordss (v4sf, v4sf);
+v4sf __builtin_ia32_cmpneqss (v4sf, v4sf);
+v4sf __builtin_ia32_cmpnltss (v4sf, v4sf);
+v4sf __builtin_ia32_cmpnless (v4sf, v4sf);
+v4sf __builtin_ia32_cmpordss (v4sf, v4sf);
+v4sf __builtin_ia32_maxps (v4sf, v4sf);
+v4sf __builtin_ia32_maxss (v4sf, v4sf);
+v4sf __builtin_ia32_minps (v4sf, v4sf);
+v4sf __builtin_ia32_minss (v4sf, v4sf);
+v4sf __builtin_ia32_andps (v4sf, v4sf);
+v4sf __builtin_ia32_andnps (v4sf, v4sf);
+v4sf __builtin_ia32_orps (v4sf, v4sf);
+v4sf __builtin_ia32_xorps (v4sf, v4sf);
+v4sf __builtin_ia32_movss (v4sf, v4sf);
+v4sf __builtin_ia32_movhlps (v4sf, v4sf);
+v4sf __builtin_ia32_movlhps (v4sf, v4sf);
+v4sf __builtin_ia32_unpckhps (v4sf, v4sf);
+v4sf __builtin_ia32_unpcklps (v4sf, v4sf);
+v4sf __builtin_ia32_cvtpi2ps (v4sf, v2si);
+v4sf __builtin_ia32_cvtsi2ss (v4sf, int);
+v2si __builtin_ia32_cvtps2pi (v4sf);
+int __builtin_ia32_cvtss2si (v4sf);
+v2si __builtin_ia32_cvttps2pi (v4sf);
+int __builtin_ia32_cvttss2si (v4sf);
+v4sf __builtin_ia32_rcpps (v4sf);
+v4sf __builtin_ia32_rsqrtps (v4sf);
+v4sf __builtin_ia32_sqrtps (v4sf);
+v4sf __builtin_ia32_rcpss (v4sf);
+v4sf __builtin_ia32_rsqrtss (v4sf);
+v4sf __builtin_ia32_sqrtss (v4sf);
+v4sf __builtin_ia32_shufps (v4sf, v4sf, int);
+void __builtin_ia32_movntps (float *, v4sf);
+int __builtin_ia32_movmskps (v4sf);
+```
+
+Las siguientes funciones integradas están disponibles con `-msse`.
+
+`v4sf __builtin_ia32_loadups (float *)`
+
+Genera la instrucción `movups` para cargar desde memoria.
+
+`void __builtin_ia32_storeups (float *, v4sf)`
+
+Genera la instrucción `movups` para escribir en memoria.
+
+`v4sf __builtin_ia32_loadss (float *)`
+
+Genera la instrucción `movss` para cargar desde memoria.
+
+`v4sf __builtin_ia32_loadhps (v4sf, const v2sf *)`
+
+Genera la instrucción `movhps` para cargar desde memoria.
+
+`v4sf __builtin_ia32_loadlps (v4sf, const v2sf *)`
+
+Genera la instrucción `movlps` para cargar desde memoria.
+
+`void __builtin_ia32_storehps (v2sf *, v4sf)`
+
+Genera la instrucción `movhps` para escribir en memoria.
+
+`void __builtin_ia32_storelps (v2sf *, v4sf)`
+
+Genera la instrucción `movlps` para escribir en memoria.
+
+Las siguientes funciones integradas están disponibles con `-msse2`. Todas generan la instrucción de máquina que figura en su nombre.
+
+```c
+int __builtin_ia32_comisdeq (v2df, v2df);
+int __builtin_ia32_comisdlt (v2df, v2df);
+int __builtin_ia32_comisdle (v2df, v2df);
+int __builtin_ia32_comisdgt (v2df, v2df);
+int __builtin_ia32_comisdge (v2df, v2df);
+int __builtin_ia32_comisdneq (v2df, v2df);
+int __builtin_ia32_ucomisdeq (v2df, v2df);
+int __builtin_ia32_ucomisdlt (v2df, v2df);
+int __builtin_ia32_ucomisdle (v2df, v2df);
+int __builtin_ia32_ucomisdgt (v2df, v2df);
+int __builtin_ia32_ucomisdge (v2df, v2df);
+int __builtin_ia32_ucomisdneq (v2df, v2df);
+v2df __builtin_ia32_cmpeqpd (v2df, v2df);
+v2df __builtin_ia32_cmpltpd (v2df, v2df);
+v2df __builtin_ia32_cmplepd (v2df, v2df);
+v2df __builtin_ia32_cmpgtpd (v2df, v2df);
+v2df __builtin_ia32_cmpgepd (v2df, v2df);
+v2df __builtin_ia32_cmpunordpd (v2df, v2df);
+v2df __builtin_ia32_cmpneqpd (v2df, v2df);
+v2df __builtin_ia32_cmpnltpd (v2df, v2df);
+v2df __builtin_ia32_cmpnlepd (v2df, v2df);
+v2df __builtin_ia32_cmpngtpd (v2df, v2df);
+v2df __builtin_ia32_cmpngepd (v2df, v2df);
+v2df __builtin_ia32_cmpordpd (v2df, v2df);
+v2df __builtin_ia32_cmpeqsd (v2df, v2df);
+v2df __builtin_ia32_cmpltsd (v2df, v2df);
+v2df __builtin_ia32_cmplesd (v2df, v2df);
+v2df __builtin_ia32_cmpunordsd (v2df, v2df);
+v2df __builtin_ia32_cmpneqsd (v2df, v2df);
+v2df __builtin_ia32_cmpnltsd (v2df, v2df);
+v2df __builtin_ia32_cmpnlesd (v2df, v2df);
+v2df __builtin_ia32_cmpordsd (v2df, v2df);
+v2di __builtin_ia32_paddq (v2di, v2di);
+v2di __builtin_ia32_psubq (v2di, v2di);
+v2df __builtin_ia32_addpd (v2df, v2df);
+v2df __builtin_ia32_subpd (v2df, v2df);
+v2df __builtin_ia32_mulpd (v2df, v2df);
+v2df __builtin_ia32_divpd (v2df, v2df);
+v2df __builtin_ia32_addsd (v2df, v2df);
+v2df __builtin_ia32_subsd (v2df, v2df);
+v2df __builtin_ia32_mulsd (v2df, v2df);
+v2df __builtin_ia32_divsd (v2df, v2df);
+v2df __builtin_ia32_minpd (v2df, v2df);
+v2df __builtin_ia32_maxpd (v2df, v2df);
+v2df __builtin_ia32_minsd (v2df, v2df);
+v2df __builtin_ia32_maxsd (v2df, v2df);
+v2df __builtin_ia32_andpd (v2df, v2df);
+v2df __builtin_ia32_andnpd (v2df, v2df);
+v2df __builtin_ia32_orpd (v2df, v2df);
+v2df __builtin_ia32_xorpd (v2df, v2df);
+v2df __builtin_ia32_movsd (v2df, v2df);
+v2df __builtin_ia32_unpckhpd (v2df, v2df);
+v2df __builtin_ia32_unpcklpd (v2df, v2df);
+v16qi __builtin_ia32_paddb128 (v16qi, v16qi);
+v8hi __builtin_ia32_paddw128 (v8hi, v8hi);
+v4si __builtin_ia32_paddd128 (v4si, v4si);
+v2di __builtin_ia32_paddq128 (v2di, v2di);
+v16qi __builtin_ia32_psubb128 (v16qi, v16qi);
+v8hi __builtin_ia32_psubw128 (v8hi, v8hi);
+v4si __builtin_ia32_psubd128 (v4si, v4si);
+v2di __builtin_ia32_psubq128 (v2di, v2di);
+v8hi __builtin_ia32_pmullw128 (v8hi, v8hi);
+v8hi __builtin_ia32_pmulhw128 (v8hi, v8hi);
+v2di __builtin_ia32_pand128 (v2di, v2di);
+v2di __builtin_ia32_pandn128 (v2di, v2di);
+v2di __builtin_ia32_por128 (v2di, v2di);
+v2di __builtin_ia32_pxor128 (v2di, v2di);
+v16qi __builtin_ia32_pavgb128 (v16qi, v16qi);
+v8hi __builtin_ia32_pavgw128 (v8hi, v8hi);
+v16qi __builtin_ia32_pcmpeqb128 (v16qi, v16qi);
+v8hi __builtin_ia32_pcmpeqw128 (v8hi, v8hi);
+v4si __builtin_ia32_pcmpeqd128 (v4si, v4si);
+v16qi __builtin_ia32_pcmpgtb128 (v16qi, v16qi);
+v8hi __builtin_ia32_pcmpgtw128 (v8hi, v8hi);
+v4si __builtin_ia32_pcmpgtd128 (v4si, v4si);
+v16qi __builtin_ia32_pmaxub128 (v16qi, v16qi);
+v8hi __builtin_ia32_pmaxsw128 (v8hi, v8hi);
+v16qi __builtin_ia32_pminub128 (v16qi, v16qi);
+v8hi __builtin_ia32_pminsw128 (v8hi, v8hi);
+v16qi __builtin_ia32_punpckhbw128 (v16qi, v16qi);
+v8hi __builtin_ia32_punpckhwd128 (v8hi, v8hi);
+v4si __builtin_ia32_punpckhdq128 (v4si, v4si);
+v2di __builtin_ia32_punpckhqdq128 (v2di, v2di);
+v16qi __builtin_ia32_punpcklbw128 (v16qi, v16qi);
+v8hi __builtin_ia32_punpcklwd128 (v8hi, v8hi);
+v4si __builtin_ia32_punpckldq128 (v4si, v4si);
+v2di __builtin_ia32_punpcklqdq128 (v2di, v2di);
+v16qi __builtin_ia32_packsswb128 (v8hi, v8hi);
+v8hi __builtin_ia32_packssdw128 (v4si, v4si);
+v16qi __builtin_ia32_packuswb128 (v8hi, v8hi);
+v8hi __builtin_ia32_pmulhuw128 (v8hi, v8hi);
+void __builtin_ia32_maskmovdqu (v16qi, v16qi);
+v2df __builtin_ia32_loadupd (double *);
+void __builtin_ia32_storeupd (double *, v2df);
+v2df __builtin_ia32_loadhpd (v2df, double const *);
+v2df __builtin_ia32_loadlpd (v2df, double const *);
+int __builtin_ia32_movmskpd (v2df);
+int __builtin_ia32_pmovmskb128 (v16qi);
+void __builtin_ia32_movnti (int *, int);
+void __builtin_ia32_movnti64 (long long int *, long long int);
+void __builtin_ia32_movntpd (double *, v2df);
+void __builtin_ia32_movntdq (v2df *, v2df);
+v4si __builtin_ia32_pshufd (v4si, int);
+v8hi __builtin_ia32_pshuflw (v8hi, int);
+v8hi __builtin_ia32_pshufhw (v8hi, int);
+v2di __builtin_ia32_psadbw128 (v16qi, v16qi);
+v2df __builtin_ia32_sqrtpd (v2df);
+v2df __builtin_ia32_sqrtsd (v2df);
+v2df __builtin_ia32_shufpd (v2df, v2df, int);
+v2df __builtin_ia32_cvtdq2pd (v4si);
+v4sf __builtin_ia32_cvtdq2ps (v4si);
+v4si __builtin_ia32_cvtpd2dq (v2df);
+v2si __builtin_ia32_cvtpd2pi (v2df);
+v4sf __builtin_ia32_cvtpd2ps (v2df);
+v4si __builtin_ia32_cvttpd2dq (v2df);
+v2si __builtin_ia32_cvttpd2pi (v2df);
+v2df __builtin_ia32_cvtpi2pd (v2si);
+int __builtin_ia32_cvtsd2si (v2df);
+int __builtin_ia32_cvttsd2si (v2df);
+long long __builtin_ia32_cvtsd2si64 (v2df);
+long long __builtin_ia32_cvttsd2si64 (v2df);
+v4si __builtin_ia32_cvtps2dq (v4sf);
+v2df __builtin_ia32_cvtps2pd (v4sf);
+v4si __builtin_ia32_cvttps2dq (v4sf);
+v2df __builtin_ia32_cvtsi2sd (v2df, int);
+v2df __builtin_ia32_cvtsi642sd (v2df, long long);
+v4sf __builtin_ia32_cvtsd2ss (v4sf, v2df);
+v2df __builtin_ia32_cvtss2sd (v2df, v4sf);
+void __builtin_ia32_clflush (const void *);
+void __builtin_ia32_lfence (void);
+void __builtin_ia32_mfence (void);
+v16qi __builtin_ia32_loaddqu (const char *);
+void __builtin_ia32_storedqu (char *, v16qi);
+v1di __builtin_ia32_pmuludq (v2si, v2si);
+v2di __builtin_ia32_pmuludq128 (v4si, v4si);
+v8hi __builtin_ia32_psllw128 (v8hi, v8hi);
+v4si __builtin_ia32_pslld128 (v4si, v4si);
+v2di __builtin_ia32_psllq128 (v2di, v2di);
+v8hi __builtin_ia32_psrlw128 (v8hi, v8hi);
+```
+
+<!-- Bloque 0333, extend.texi 29488–29715 -->
+
+<a id="bloque-0333"></a>
+
+```c
+v4si __builtin_ia32_psrld128 (v4si, v4si);
+v2di __builtin_ia32_psrlq128 (v2di, v2di);
+v8hi __builtin_ia32_psraw128 (v8hi, v8hi);
+v4si __builtin_ia32_psrad128 (v4si, v4si);
+v2di __builtin_ia32_pslldqi128 (v2di, int);
+v8hi __builtin_ia32_psllwi128 (v8hi, int);
+v4si __builtin_ia32_pslldi128 (v4si, int);
+v2di __builtin_ia32_psllqi128 (v2di, int);
+v2di __builtin_ia32_psrldqi128 (v2di, int);
+v8hi __builtin_ia32_psrlwi128 (v8hi, int);
+v4si __builtin_ia32_psrldi128 (v4si, int);
+v2di __builtin_ia32_psrlqi128 (v2di, int);
+v8hi __builtin_ia32_psrawi128 (v8hi, int);
+v4si __builtin_ia32_psradi128 (v4si, int);
+v4si __builtin_ia32_pmaddwd128 (v8hi, v8hi);
+v2di __builtin_ia32_movq128 (v2di);
+```
+
+Las siguientes funciones integradas están disponibles con `-msse3`. Todas generan la instrucción de máquina que figura en su nombre.
+
+```c
+v2df __builtin_ia32_addsubpd (v2df, v2df);
+v4sf __builtin_ia32_addsubps (v4sf, v4sf);
+v2df __builtin_ia32_haddpd (v2df, v2df);
+v4sf __builtin_ia32_haddps (v4sf, v4sf);
+v2df __builtin_ia32_hsubpd (v2df, v2df);
+v4sf __builtin_ia32_hsubps (v4sf, v4sf);
+v16qi __builtin_ia32_lddqu (char const *);
+void __builtin_ia32_monitor (void *, unsigned int, unsigned int);
+v4sf __builtin_ia32_movshdup (v4sf);
+v4sf __builtin_ia32_movsldup (v4sf);
+void __builtin_ia32_mwait (unsigned int, unsigned int);
+```
+
+Las siguientes funciones integradas están disponibles con `-mssse3`. Todas generan la instrucción de máquina que figura en su nombre.
+
+```c
+v2si __builtin_ia32_phaddd (v2si, v2si);
+v4hi __builtin_ia32_phaddw (v4hi, v4hi);
+v4hi __builtin_ia32_phaddsw (v4hi, v4hi);
+v2si __builtin_ia32_phsubd (v2si, v2si);
+v4hi __builtin_ia32_phsubw (v4hi, v4hi);
+v4hi __builtin_ia32_phsubsw (v4hi, v4hi);
+v4hi __builtin_ia32_pmaddubsw (v8qi, v8qi);
+v4hi __builtin_ia32_pmulhrsw (v4hi, v4hi);
+v8qi __builtin_ia32_pshufb (v8qi, v8qi);
+v8qi __builtin_ia32_psignb (v8qi, v8qi);
+v2si __builtin_ia32_psignd (v2si, v2si);
+v4hi __builtin_ia32_psignw (v4hi, v4hi);
+v1di __builtin_ia32_palignr (v1di, v1di, int);
+v8qi __builtin_ia32_pabsb (v8qi);
+v2si __builtin_ia32_pabsd (v2si);
+v4hi __builtin_ia32_pabsw (v4hi);
+```
+
+Las siguientes funciones integradas están disponibles con `-mssse3`. Todas generan la instrucción de máquina que figura en su nombre.
+
+```c
+v4si __builtin_ia32_phaddd128 (v4si, v4si);
+v8hi __builtin_ia32_phaddw128 (v8hi, v8hi);
+v8hi __builtin_ia32_phaddsw128 (v8hi, v8hi);
+v4si __builtin_ia32_phsubd128 (v4si, v4si);
+v8hi __builtin_ia32_phsubw128 (v8hi, v8hi);
+v8hi __builtin_ia32_phsubsw128 (v8hi, v8hi);
+v8hi __builtin_ia32_pmaddubsw128 (v16qi, v16qi);
+v8hi __builtin_ia32_pmulhrsw128 (v8hi, v8hi);
+v16qi __builtin_ia32_pshufb128 (v16qi, v16qi);
+v16qi __builtin_ia32_psignb128 (v16qi, v16qi);
+v4si __builtin_ia32_psignd128 (v4si, v4si);
+v8hi __builtin_ia32_psignw128 (v8hi, v8hi);
+v2di __builtin_ia32_palignr128 (v2di, v2di, int);
+v16qi __builtin_ia32_pabsb128 (v16qi);
+v4si __builtin_ia32_pabsd128 (v4si);
+v8hi __builtin_ia32_pabsw128 (v8hi);
+```
+
+Las siguientes funciones integradas están disponibles con `-msse4.1`. Todas generan la instrucción de máquina que figura en su nombre.
+
+```c
+v2df __builtin_ia32_blendpd (v2df, v2df, const int);
+v4sf __builtin_ia32_blendps (v4sf, v4sf, const int);
+v2df __builtin_ia32_blendvpd (v2df, v2df, v2df);
+v4sf __builtin_ia32_blendvps (v4sf, v4sf, v4sf);
+v2df __builtin_ia32_dppd (v2df, v2df, const int);
+v4sf __builtin_ia32_dpps (v4sf, v4sf, const int);
+v4sf __builtin_ia32_insertps128 (v4sf, v4sf, const int);
+v2di __builtin_ia32_movntdqa (v2di *);
+v16qi __builtin_ia32_mpsadbw128 (v16qi, v16qi, const int);
+v8hi __builtin_ia32_packusdw128 (v4si, v4si);
+v16qi __builtin_ia32_pblendvb128 (v16qi, v16qi, v16qi);
+v8hi __builtin_ia32_pblendw128 (v8hi, v8hi, const int);
+v2di __builtin_ia32_pcmpeqq (v2di, v2di);
+v8hi __builtin_ia32_phminposuw128 (v8hi);
+v16qi __builtin_ia32_pmaxsb128 (v16qi, v16qi);
+v4si __builtin_ia32_pmaxsd128 (v4si, v4si);
+v4si __builtin_ia32_pmaxud128 (v4si, v4si);
+v8hi __builtin_ia32_pmaxuw128 (v8hi, v8hi);
+v16qi __builtin_ia32_pminsb128 (v16qi, v16qi);
+v4si __builtin_ia32_pminsd128 (v4si, v4si);
+v4si __builtin_ia32_pminud128 (v4si, v4si);
+v8hi __builtin_ia32_pminuw128 (v8hi, v8hi);
+v4si __builtin_ia32_pmovsxbd128 (v16qi);
+v2di __builtin_ia32_pmovsxbq128 (v16qi);
+v8hi __builtin_ia32_pmovsxbw128 (v16qi);
+v2di __builtin_ia32_pmovsxdq128 (v4si);
+v4si __builtin_ia32_pmovsxwd128 (v8hi);
+v2di __builtin_ia32_pmovsxwq128 (v8hi);
+v4si __builtin_ia32_pmovzxbd128 (v16qi);
+v2di __builtin_ia32_pmovzxbq128 (v16qi);
+v8hi __builtin_ia32_pmovzxbw128 (v16qi);
+v2di __builtin_ia32_pmovzxdq128 (v4si);
+v4si __builtin_ia32_pmovzxwd128 (v8hi);
+v2di __builtin_ia32_pmovzxwq128 (v8hi);
+v2di __builtin_ia32_pmuldq128 (v4si, v4si);
+v4si __builtin_ia32_pmulld128 (v4si, v4si);
+int __builtin_ia32_ptestc128 (v2di, v2di);
+int __builtin_ia32_ptestnzc128 (v2di, v2di);
+int __builtin_ia32_ptestz128 (v2di, v2di);
+v2df __builtin_ia32_roundpd (v2df, const int);
+v4sf __builtin_ia32_roundps (v4sf, const int);
+v2df __builtin_ia32_roundsd (v2df, v2df, const int);
+v4sf __builtin_ia32_roundss (v4sf, v4sf, const int);
+```
+
+Las siguientes funciones integradas están disponibles con `-msse4.1`.
+
+`v4sf __builtin_ia32_vec_set_v4sf (v4sf, float, const int)`
+
+Genera la instrucción `insertps`.
+
+`int __builtin_ia32_vec_ext_v16qi (v16qi, const int)`
+
+Genera la instrucción `pextrb`.
+
+`v16qi __builtin_ia32_vec_set_v16qi (v16qi, int, const int)`
+
+Genera la instrucción `pinsrb`.
+
+`v4si __builtin_ia32_vec_set_v4si (v4si, int, const int)`
+
+Genera la instrucción `pinsrd`.
+
+`v2di __builtin_ia32_vec_set_v2di (v2di, long long, const int)`
+
+Genera la instrucción `pinsrq` en modo de 64 bits.
+
+Con `-msse4.1` las siguientes funciones integradas pasan a generar nuevas instrucciones SSE4.1.
+
+`float __builtin_ia32_vec_ext_v4sf (v4sf, const int)`
+
+Genera la instrucción `extractps`.
+
+`int __builtin_ia32_vec_ext_v4si (v4si, const int)`
+
+Genera la instrucción `pextrd`.
+
+`long long __builtin_ia32_vec_ext_v2di (v2di, const int)`
+
+Genera la instrucción `pextrq` en modo de 64 bits.
+
+Las siguientes funciones integradas están disponibles con `-msse4.2`. Todas generan la instrucción de máquina que figura en su nombre.
+
+```c
+v16qi __builtin_ia32_pcmpestrm128 (v16qi, int, v16qi, int, const int);
+int __builtin_ia32_pcmpestri128 (v16qi, int, v16qi, int, const int);
+int __builtin_ia32_pcmpestria128 (v16qi, int, v16qi, int, const int);
+int __builtin_ia32_pcmpestric128 (v16qi, int, v16qi, int, const int);
+int __builtin_ia32_pcmpestrio128 (v16qi, int, v16qi, int, const int);
+int __builtin_ia32_pcmpestris128 (v16qi, int, v16qi, int, const int);
+int __builtin_ia32_pcmpestriz128 (v16qi, int, v16qi, int, const int);
+v16qi __builtin_ia32_pcmpistrm128 (v16qi, v16qi, const int);
+int __builtin_ia32_pcmpistri128 (v16qi, v16qi, const int);
+int __builtin_ia32_pcmpistria128 (v16qi, v16qi, const int);
+int __builtin_ia32_pcmpistric128 (v16qi, v16qi, const int);
+int __builtin_ia32_pcmpistrio128 (v16qi, v16qi, const int);
+int __builtin_ia32_pcmpistris128 (v16qi, v16qi, const int);
+int __builtin_ia32_pcmpistriz128 (v16qi, v16qi, const int);
+v2di __builtin_ia32_pcmpgtq (v2di, v2di);
+```
+
+Las siguientes funciones integradas están disponibles con `-msse4.2`.
+
+`unsigned int __builtin_ia32_crc32qi (unsigned int, unsigned char)`
+
+Genera la instrucción `crc32b`.
+
+`unsigned int __builtin_ia32_crc32hi (unsigned int, unsigned short)`
+
+Genera la instrucción `crc32w`.
+
+`unsigned int __builtin_ia32_crc32si (unsigned int, unsigned int)`
+
+Genera la instrucción `crc32l`.
+
+`unsigned long long __builtin_ia32_crc32di (unsigned long long, unsigned long long)`
+
+Genera la instrucción `crc32q`.
+
+Con `-msse4.2` las siguientes funciones integradas pasan a generar nuevas instrucciones SSE4.2.
+
+`int __builtin_popcount (unsigned int)`
+
+Genera la instrucción `popcntl`.
+
+`int __builtin_popcountl (unsigned long)`
+
+Genera la instrucción `popcntl` o `popcntq`, según el tamaño de `unsigned long`.
+
+`int __builtin_popcountll (unsigned long long)`
+
+Genera la instrucción `popcntq`.
+
+Las siguientes funciones integradas están disponibles con `-mavx`. Todas generan la instrucción de máquina que figura en su nombre.
+
+<!-- Bloque 0334, extend.texi 29716–29850 -->
+
+<a id="bloque-0334"></a>
+
+```c
+v4df __builtin_ia32_addpd256 (v4df,v4df);
+v8sf __builtin_ia32_addps256 (v8sf,v8sf);
+v4df __builtin_ia32_addsubpd256 (v4df,v4df);
+v8sf __builtin_ia32_addsubps256 (v8sf,v8sf);
+v4df __builtin_ia32_andnpd256 (v4df,v4df);
+v8sf __builtin_ia32_andnps256 (v8sf,v8sf);
+v4df __builtin_ia32_andpd256 (v4df,v4df);
+v8sf __builtin_ia32_andps256 (v8sf,v8sf);
+v4df __builtin_ia32_blendpd256 (v4df,v4df,int);
+v8sf __builtin_ia32_blendps256 (v8sf,v8sf,int);
+v4df __builtin_ia32_blendvpd256 (v4df,v4df,v4df);
+v8sf __builtin_ia32_blendvps256 (v8sf,v8sf,v8sf);
+v2df __builtin_ia32_cmppd (v2df,v2df,int);
+v4df __builtin_ia32_cmppd256 (v4df,v4df,int);
+v4sf __builtin_ia32_cmpps (v4sf,v4sf,int);
+v8sf __builtin_ia32_cmpps256 (v8sf,v8sf,int);
+v2df __builtin_ia32_cmpsd (v2df,v2df,int);
+v4sf __builtin_ia32_cmpss (v4sf,v4sf,int);
+v4df __builtin_ia32_cvtdq2pd256 (v4si);
+v8sf __builtin_ia32_cvtdq2ps256 (v8si);
+v4si __builtin_ia32_cvtpd2dq256 (v4df);
+v4sf __builtin_ia32_cvtpd2ps256 (v4df);
+v8si __builtin_ia32_cvtps2dq256 (v8sf);
+v4df __builtin_ia32_cvtps2pd256 (v4sf);
+v4si __builtin_ia32_cvttpd2dq256 (v4df);
+v8si __builtin_ia32_cvttps2dq256 (v8sf);
+v4df __builtin_ia32_divpd256 (v4df,v4df);
+v8sf __builtin_ia32_divps256 (v8sf,v8sf);
+v8sf __builtin_ia32_dpps256 (v8sf,v8sf,int);
+v4df __builtin_ia32_haddpd256 (v4df,v4df);
+v8sf __builtin_ia32_haddps256 (v8sf,v8sf);
+v4df __builtin_ia32_hsubpd256 (v4df,v4df);
+v8sf __builtin_ia32_hsubps256 (v8sf,v8sf);
+v32qi __builtin_ia32_lddqu256 (pcchar);
+v32qi __builtin_ia32_loaddqu256 (pcchar);
+v4df __builtin_ia32_loadupd256 (pcdouble);
+v8sf __builtin_ia32_loadups256 (pcfloat);
+v2df __builtin_ia32_maskloadpd (pcv2df,v2df);
+v4df __builtin_ia32_maskloadpd256 (pcv4df,v4df);
+v4sf __builtin_ia32_maskloadps (pcv4sf,v4sf);
+v8sf __builtin_ia32_maskloadps256 (pcv8sf,v8sf);
+void __builtin_ia32_maskstorepd (pv2df,v2df,v2df);
+void __builtin_ia32_maskstorepd256 (pv4df,v4df,v4df);
+void __builtin_ia32_maskstoreps (pv4sf,v4sf,v4sf);
+void __builtin_ia32_maskstoreps256 (pv8sf,v8sf,v8sf);
+v4df __builtin_ia32_maxpd256 (v4df,v4df);
+v8sf __builtin_ia32_maxps256 (v8sf,v8sf);
+v4df __builtin_ia32_minpd256 (v4df,v4df);
+v8sf __builtin_ia32_minps256 (v8sf,v8sf);
+v4df __builtin_ia32_movddup256 (v4df);
+int __builtin_ia32_movmskpd256 (v4df);
+int __builtin_ia32_movmskps256 (v8sf);
+v8sf __builtin_ia32_movshdup256 (v8sf);
+v8sf __builtin_ia32_movsldup256 (v8sf);
+v4df __builtin_ia32_mulpd256 (v4df,v4df);
+v8sf __builtin_ia32_mulps256 (v8sf,v8sf);
+v4df __builtin_ia32_orpd256 (v4df,v4df);
+v8sf __builtin_ia32_orps256 (v8sf,v8sf);
+v2df __builtin_ia32_pd_pd256 (v4df);
+v4df __builtin_ia32_pd256_pd (v2df);
+v4sf __builtin_ia32_ps_ps256 (v8sf);
+v8sf __builtin_ia32_ps256_ps (v4sf);
+int __builtin_ia32_ptestc256 (v4di,v4di,ptest);
+int __builtin_ia32_ptestnzc256 (v4di,v4di,ptest);
+int __builtin_ia32_ptestz256 (v4di,v4di,ptest);
+v8sf __builtin_ia32_rcpps256 (v8sf);
+v4df __builtin_ia32_roundpd256 (v4df,int);
+v8sf __builtin_ia32_roundps256 (v8sf,int);
+v8sf __builtin_ia32_rsqrtps_nr256 (v8sf);
+v8sf __builtin_ia32_rsqrtps256 (v8sf);
+v4df __builtin_ia32_shufpd256 (v4df,v4df,int);
+v8sf __builtin_ia32_shufps256 (v8sf,v8sf,int);
+v4si __builtin_ia32_si_si256 (v8si);
+v8si __builtin_ia32_si256_si (v4si);
+v4df __builtin_ia32_sqrtpd256 (v4df);
+v8sf __builtin_ia32_sqrtps_nr256 (v8sf);
+v8sf __builtin_ia32_sqrtps256 (v8sf);
+void __builtin_ia32_storedqu256 (pchar,v32qi);
+void __builtin_ia32_storeupd256 (pdouble,v4df);
+void __builtin_ia32_storeups256 (pfloat,v8sf);
+v4df __builtin_ia32_subpd256 (v4df,v4df);
+v8sf __builtin_ia32_subps256 (v8sf,v8sf);
+v4df __builtin_ia32_unpckhpd256 (v4df,v4df);
+v8sf __builtin_ia32_unpckhps256 (v8sf,v8sf);
+v4df __builtin_ia32_unpcklpd256 (v4df,v4df);
+v8sf __builtin_ia32_unpcklps256 (v8sf,v8sf);
+v4df __builtin_ia32_vbroadcastf128_pd256 (pcv2df);
+v8sf __builtin_ia32_vbroadcastf128_ps256 (pcv4sf);
+v4df __builtin_ia32_vbroadcastsd256 (pcdouble);
+v4sf __builtin_ia32_vbroadcastss (pcfloat);
+v8sf __builtin_ia32_vbroadcastss256 (pcfloat);
+v2df __builtin_ia32_vextractf128_pd256 (v4df,int);
+v4sf __builtin_ia32_vextractf128_ps256 (v8sf,int);
+v4si __builtin_ia32_vextractf128_si256 (v8si,int);
+v4df __builtin_ia32_vinsertf128_pd256 (v4df,v2df,int);
+v8sf __builtin_ia32_vinsertf128_ps256 (v8sf,v4sf,int);
+v8si __builtin_ia32_vinsertf128_si256 (v8si,v4si,int);
+v4df __builtin_ia32_vperm2f128_pd256 (v4df,v4df,int);
+v8sf __builtin_ia32_vperm2f128_ps256 (v8sf,v8sf,int);
+v8si __builtin_ia32_vperm2f128_si256 (v8si,v8si,int);
+v2df __builtin_ia32_vpermil2pd (v2df,v2df,v2di,int);
+v4df __builtin_ia32_vpermil2pd256 (v4df,v4df,v4di,int);
+v4sf __builtin_ia32_vpermil2ps (v4sf,v4sf,v4si,int);
+v8sf __builtin_ia32_vpermil2ps256 (v8sf,v8sf,v8si,int);
+v2df __builtin_ia32_vpermilpd (v2df,int);
+v4df __builtin_ia32_vpermilpd256 (v4df,int);
+v4sf __builtin_ia32_vpermilps (v4sf,int);
+v8sf __builtin_ia32_vpermilps256 (v8sf,int);
+v2df __builtin_ia32_vpermilvarpd (v2df,v2di);
+v4df __builtin_ia32_vpermilvarpd256 (v4df,v4di);
+v4sf __builtin_ia32_vpermilvarps (v4sf,v4si);
+v8sf __builtin_ia32_vpermilvarps256 (v8sf,v8si);
+int __builtin_ia32_vtestcpd (v2df,v2df,ptest);
+int __builtin_ia32_vtestcpd256 (v4df,v4df,ptest);
+int __builtin_ia32_vtestcps (v4sf,v4sf,ptest);
+int __builtin_ia32_vtestcps256 (v8sf,v8sf,ptest);
+int __builtin_ia32_vtestnzcpd (v2df,v2df,ptest);
+int __builtin_ia32_vtestnzcpd256 (v4df,v4df,ptest);
+int __builtin_ia32_vtestnzcps (v4sf,v4sf,ptest);
+int __builtin_ia32_vtestnzcps256 (v8sf,v8sf,ptest);
+int __builtin_ia32_vtestzpd (v2df,v2df,ptest);
+int __builtin_ia32_vtestzpd256 (v4df,v4df,ptest);
+int __builtin_ia32_vtestzps (v4sf,v4sf,ptest);
+int __builtin_ia32_vtestzps256 (v8sf,v8sf,ptest);
+void __builtin_ia32_vzeroall (void);
+void __builtin_ia32_vzeroupper (void);
+v4df __builtin_ia32_xorpd256 (v4df,v4df);
+v8sf __builtin_ia32_xorps256 (v8sf,v8sf);
+```
+
+Las siguientes funciones integradas están disponibles con `-mavx2`. Todas generan la instrucción de máquina que figura en su nombre.
+
+<!-- Bloque 0335, extend.texi 29851–30081 -->
+
+<a id="bloque-0335"></a>
+
+```c
+v32qi __builtin_ia32_mpsadbw256 (v32qi,v32qi,int);
+v32qi __builtin_ia32_pabsb256 (v32qi);
+v16hi __builtin_ia32_pabsw256 (v16hi);
+v8si __builtin_ia32_pabsd256 (v8si);
+v16hi __builtin_ia32_packssdw256 (v8si,v8si);
+v32qi __builtin_ia32_packsswb256 (v16hi,v16hi);
+v16hi __builtin_ia32_packusdw256 (v8si,v8si);
+v32qi __builtin_ia32_packuswb256 (v16hi,v16hi);
+v32qi __builtin_ia32_paddb256 (v32qi,v32qi);
+v16hi __builtin_ia32_paddw256 (v16hi,v16hi);
+v8si __builtin_ia32_paddd256 (v8si,v8si);
+v4di __builtin_ia32_paddq256 (v4di,v4di);
+v32qi __builtin_ia32_paddsb256 (v32qi,v32qi);
+v16hi __builtin_ia32_paddsw256 (v16hi,v16hi);
+v32qi __builtin_ia32_paddusb256 (v32qi,v32qi);
+v16hi __builtin_ia32_paddusw256 (v16hi,v16hi);
+v4di __builtin_ia32_palignr256 (v4di,v4di,int);
+v4di __builtin_ia32_andsi256 (v4di,v4di);
+v4di __builtin_ia32_andnotsi256 (v4di,v4di);
+v32qi __builtin_ia32_pavgb256 (v32qi,v32qi);
+v16hi __builtin_ia32_pavgw256 (v16hi,v16hi);
+v32qi __builtin_ia32_pblendvb256 (v32qi,v32qi,v32qi);
+v16hi __builtin_ia32_pblendw256 (v16hi,v16hi,int);
+v32qi __builtin_ia32_pcmpeqb256 (v32qi,v32qi);
+v16hi __builtin_ia32_pcmpeqw256 (v16hi,v16hi);
+v8si __builtin_ia32_pcmpeqd256 (c8si,v8si);
+v4di __builtin_ia32_pcmpeqq256 (v4di,v4di);
+v32qi __builtin_ia32_pcmpgtb256 (v32qi,v32qi);
+v16hi __builtin_ia32_pcmpgtw256 (16hi,v16hi);
+v8si __builtin_ia32_pcmpgtd256 (v8si,v8si);
+v4di __builtin_ia32_pcmpgtq256 (v4di,v4di);
+v16hi __builtin_ia32_phaddw256 (v16hi,v16hi);
+v8si __builtin_ia32_phaddd256 (v8si,v8si);
+v16hi __builtin_ia32_phaddsw256 (v16hi,v16hi);
+v16hi __builtin_ia32_phsubw256 (v16hi,v16hi);
+v8si __builtin_ia32_phsubd256 (v8si,v8si);
+v16hi __builtin_ia32_phsubsw256 (v16hi,v16hi);
+v32qi __builtin_ia32_pmaddubsw256 (v32qi,v32qi);
+v16hi __builtin_ia32_pmaddwd256 (v16hi,v16hi);
+v32qi __builtin_ia32_pmaxsb256 (v32qi,v32qi);
+v16hi __builtin_ia32_pmaxsw256 (v16hi,v16hi);
+v8si __builtin_ia32_pmaxsd256 (v8si,v8si);
+v32qi __builtin_ia32_pmaxub256 (v32qi,v32qi);
+v16hi __builtin_ia32_pmaxuw256 (v16hi,v16hi);
+v8si __builtin_ia32_pmaxud256 (v8si,v8si);
+v32qi __builtin_ia32_pminsb256 (v32qi,v32qi);
+v16hi __builtin_ia32_pminsw256 (v16hi,v16hi);
+v8si __builtin_ia32_pminsd256 (v8si,v8si);
+v32qi __builtin_ia32_pminub256 (v32qi,v32qi);
+v16hi __builtin_ia32_pminuw256 (v16hi,v16hi);
+v8si __builtin_ia32_pminud256 (v8si,v8si);
+int __builtin_ia32_pmovmskb256 (v32qi);
+v16hi __builtin_ia32_pmovsxbw256 (v16qi);
+v8si __builtin_ia32_pmovsxbd256 (v16qi);
+v4di __builtin_ia32_pmovsxbq256 (v16qi);
+v8si __builtin_ia32_pmovsxwd256 (v8hi);
+v4di __builtin_ia32_pmovsxwq256 (v8hi);
+v4di __builtin_ia32_pmovsxdq256 (v4si);
+v16hi __builtin_ia32_pmovzxbw256 (v16qi);
+v8si __builtin_ia32_pmovzxbd256 (v16qi);
+v4di __builtin_ia32_pmovzxbq256 (v16qi);
+v8si __builtin_ia32_pmovzxwd256 (v8hi);
+v4di __builtin_ia32_pmovzxwq256 (v8hi);
+v4di __builtin_ia32_pmovzxdq256 (v4si);
+v4di __builtin_ia32_pmuldq256 (v8si,v8si);
+v16hi __builtin_ia32_pmulhrsw256 (v16hi, v16hi);
+v16hi __builtin_ia32_pmulhuw256 (v16hi,v16hi);
+v16hi __builtin_ia32_pmulhw256 (v16hi,v16hi);
+v16hi __builtin_ia32_pmullw256 (v16hi,v16hi);
+v8si __builtin_ia32_pmulld256 (v8si,v8si);
+v4di __builtin_ia32_pmuludq256 (v8si,v8si);
+v4di __builtin_ia32_por256 (v4di,v4di);
+v16hi __builtin_ia32_psadbw256 (v32qi,v32qi);
+v32qi __builtin_ia32_pshufb256 (v32qi,v32qi);
+v8si __builtin_ia32_pshufd256 (v8si,int);
+v16hi __builtin_ia32_pshufhw256 (v16hi,int);
+v16hi __builtin_ia32_pshuflw256 (v16hi,int);
+v32qi __builtin_ia32_psignb256 (v32qi,v32qi);
+v16hi __builtin_ia32_psignw256 (v16hi,v16hi);
+v8si __builtin_ia32_psignd256 (v8si,v8si);
+v4di __builtin_ia32_pslldqi256 (v4di,int);
+v16hi __builtin_ia32_psllwi256 (16hi,int);
+v16hi __builtin_ia32_psllw256(v16hi,v8hi);
+v8si __builtin_ia32_pslldi256 (v8si,int);
+v8si __builtin_ia32_pslld256(v8si,v4si);
+v4di __builtin_ia32_psllqi256 (v4di,int);
+v4di __builtin_ia32_psllq256(v4di,v2di);
+v16hi __builtin_ia32_psrawi256 (v16hi,int);
+v16hi __builtin_ia32_psraw256 (v16hi,v8hi);
+v8si __builtin_ia32_psradi256 (v8si,int);
+v8si __builtin_ia32_psrad256 (v8si,v4si);
+v4di __builtin_ia32_psrldqi256 (v4di, int);
+v16hi __builtin_ia32_psrlwi256 (v16hi,int);
+v16hi __builtin_ia32_psrlw256 (v16hi,v8hi);
+v8si __builtin_ia32_psrldi256 (v8si,int);
+v8si __builtin_ia32_psrld256 (v8si,v4si);
+v4di __builtin_ia32_psrlqi256 (v4di,int);
+v4di __builtin_ia32_psrlq256(v4di,v2di);
+v32qi __builtin_ia32_psubb256 (v32qi,v32qi);
+v32hi __builtin_ia32_psubw256 (v16hi,v16hi);
+v8si __builtin_ia32_psubd256 (v8si,v8si);
+v4di __builtin_ia32_psubq256 (v4di,v4di);
+v32qi __builtin_ia32_psubsb256 (v32qi,v32qi);
+v16hi __builtin_ia32_psubsw256 (v16hi,v16hi);
+v32qi __builtin_ia32_psubusb256 (v32qi,v32qi);
+v16hi __builtin_ia32_psubusw256 (v16hi,v16hi);
+v32qi __builtin_ia32_punpckhbw256 (v32qi,v32qi);
+v16hi __builtin_ia32_punpckhwd256 (v16hi,v16hi);
+v8si __builtin_ia32_punpckhdq256 (v8si,v8si);
+v4di __builtin_ia32_punpckhqdq256 (v4di,v4di);
+v32qi __builtin_ia32_punpcklbw256 (v32qi,v32qi);
+v16hi __builtin_ia32_punpcklwd256 (v16hi,v16hi);
+v8si __builtin_ia32_punpckldq256 (v8si,v8si);
+v4di __builtin_ia32_punpcklqdq256 (v4di,v4di);
+v4di __builtin_ia32_pxor256 (v4di,v4di);
+v4di __builtin_ia32_movntdqa256 (pv4di);
+v4sf __builtin_ia32_vbroadcastss_ps (v4sf);
+v8sf __builtin_ia32_vbroadcastss_ps256 (v4sf);
+v4df __builtin_ia32_vbroadcastsd_pd256 (v2df);
+v4di __builtin_ia32_vbroadcastsi256 (v2di);
+v4si __builtin_ia32_pblendd128 (v4si,v4si);
+v8si __builtin_ia32_pblendd256 (v8si,v8si);
+v32qi __builtin_ia32_pbroadcastb256 (v16qi);
+v16hi __builtin_ia32_pbroadcastw256 (v8hi);
+v8si __builtin_ia32_pbroadcastd256 (v4si);
+v4di __builtin_ia32_pbroadcastq256 (v2di);
+v16qi __builtin_ia32_pbroadcastb128 (v16qi);
+v8hi __builtin_ia32_pbroadcastw128 (v8hi);
+v4si __builtin_ia32_pbroadcastd128 (v4si);
+v2di __builtin_ia32_pbroadcastq128 (v2di);
+v8si __builtin_ia32_permvarsi256 (v8si,v8si);
+v4df __builtin_ia32_permdf256 (v4df,int);
+v8sf __builtin_ia32_permvarsf256 (v8sf,v8sf);
+v4di __builtin_ia32_permdi256 (v4di,int);
+v4di __builtin_ia32_permti256 (v4di,v4di,int);
+v4di __builtin_ia32_extract128i256 (v4di,int);
+v4di __builtin_ia32_insert128i256 (v4di,v2di,int);
+v8si __builtin_ia32_maskloadd256 (pcv8si,v8si);
+v4di __builtin_ia32_maskloadq256 (pcv4di,v4di);
+v4si __builtin_ia32_maskloadd (pcv4si,v4si);
+v2di __builtin_ia32_maskloadq (pcv2di,v2di);
+void __builtin_ia32_maskstored256 (pv8si,v8si,v8si);
+void __builtin_ia32_maskstoreq256 (pv4di,v4di,v4di);
+void __builtin_ia32_maskstored (pv4si,v4si,v4si);
+void __builtin_ia32_maskstoreq (pv2di,v2di,v2di);
+v8si __builtin_ia32_psllv8si (v8si,v8si);
+v4si __builtin_ia32_psllv4si (v4si,v4si);
+v4di __builtin_ia32_psllv4di (v4di,v4di);
+v2di __builtin_ia32_psllv2di (v2di,v2di);
+v8si __builtin_ia32_psrav8si (v8si,v8si);
+v4si __builtin_ia32_psrav4si (v4si,v4si);
+v8si __builtin_ia32_psrlv8si (v8si,v8si);
+v4si __builtin_ia32_psrlv4si (v4si,v4si);
+v4di __builtin_ia32_psrlv4di (v4di,v4di);
+v2di __builtin_ia32_psrlv2di (v2di,v2di);
+v2df __builtin_ia32_gathersiv2df (v2df, pcdouble,v4si,v2df,int);
+v4df __builtin_ia32_gathersiv4df (v4df, pcdouble,v4si,v4df,int);
+v2df __builtin_ia32_gatherdiv2df (v2df, pcdouble,v2di,v2df,int);
+v4df __builtin_ia32_gatherdiv4df (v4df, pcdouble,v4di,v4df,int);
+v4sf __builtin_ia32_gathersiv4sf (v4sf, pcfloat,v4si,v4sf,int);
+v8sf __builtin_ia32_gathersiv8sf (v8sf, pcfloat,v8si,v8sf,int);
+v4sf __builtin_ia32_gatherdiv4sf (v4sf, pcfloat,v2di,v4sf,int);
+v4sf __builtin_ia32_gatherdiv4sf256 (v4sf, pcfloat,v4di,v4sf,int);
+v2di __builtin_ia32_gathersiv2di (v2di, pcint64,v4si,v2di,int);
+v4di __builtin_ia32_gathersiv4di (v4di, pcint64,v4si,v4di,int);
+v2di __builtin_ia32_gatherdiv2di (v2di, pcint64,v2di,v2di,int);
+v4di __builtin_ia32_gatherdiv4di (v4di, pcint64,v4di,v4di,int);
+v4si __builtin_ia32_gathersiv4si (v4si, pcint,v4si,v4si,int);
+v8si __builtin_ia32_gathersiv8si (v8si, pcint,v8si,v8si,int);
+v4si __builtin_ia32_gatherdiv4si (v4si, pcint,v2di,v4si,int);
+v4si __builtin_ia32_gatherdiv4si256 (v4si, pcint,v4di,v4si,int);
+```
+
+Las siguientes funciones integradas están disponibles con `-maes`. Todas generan la instrucción de máquina que figura en su nombre.
+
+```c
+v2di __builtin_ia32_aesenc128 (v2di, v2di);
+v2di __builtin_ia32_aesenclast128 (v2di, v2di);
+v2di __builtin_ia32_aesdec128 (v2di, v2di);
+v2di __builtin_ia32_aesdeclast128 (v2di, v2di);
+v2di __builtin_ia32_aeskeygenassist128 (v2di, const int);
+v2di __builtin_ia32_aesimc128 (v2di);
+```
+
+La siguiente función integrada está disponible con `-mpclmul`.
+
+`v2di __builtin_ia32_pclmulqdq128 (v2di, v2di, const int)`
+
+Genera la instrucción `pclmulqdq`.
+
+La siguiente función integrada está disponible con `-mfsgsbase`. Genera la instrucción de máquina que figura en su nombre.
+
+```c
+unsigned int __builtin_ia32_rdfsbase32 (void);
+unsigned long long __builtin_ia32_rdfsbase64 (void);
+unsigned int __builtin_ia32_rdgsbase32 (void);
+unsigned long long __builtin_ia32_rdgsbase64 (void);
+void _writefsbase_u32 (unsigned int);
+void _writefsbase_u64 (unsigned long long);
+void _writegsbase_u32 (unsigned int);
+void _writegsbase_u64 (unsigned long long);
+```
+
+La siguiente función integrada está disponible con `-mrdrnd`. Genera la instrucción de máquina que figura en su nombre.
+
+```c
+unsigned int __builtin_ia32_rdrand16_step (unsigned short *);
+unsigned int __builtin_ia32_rdrand32_step (unsigned int *);
+unsigned int __builtin_ia32_rdrand64_step (unsigned long long *);
+```
+
+La siguiente función integrada está disponible con `-mptwrite`. Genera la instrucción de máquina que figura en su nombre.
+
+```c
+void __builtin_ia32_ptwrite32 (unsigned);
+void __builtin_ia32_ptwrite64 (unsigned long long);
+```
+
+Las siguientes funciones integradas están disponibles con `-msse4a`. Todas generan la instrucción de máquina que figura en su nombre.
+
+<!-- Bloque 0336, extend.texi 30082–30300 -->
+
+<a id="bloque-0336"></a>
+
+```c
+void __builtin_ia32_movntsd (double *, v2df);
+void __builtin_ia32_movntss (float *, v4sf);
+v2di __builtin_ia32_extrq  (v2di, v16qi);
+v2di __builtin_ia32_extrqi (v2di, const unsigned int, const unsigned int);
+v2di __builtin_ia32_insertq (v2di, v2di);
+v2di __builtin_ia32_insertqi (v2di, v2di, const unsigned int, const unsigned int);
+```
+
+Las siguientes funciones integradas están disponibles con `-mxop`.
+
+```c
+v2df __builtin_ia32_vfrczpd (v2df);
+v4sf __builtin_ia32_vfrczps (v4sf);
+v2df __builtin_ia32_vfrczsd (v2df);
+v4sf __builtin_ia32_vfrczss (v4sf);
+v4df __builtin_ia32_vfrczpd256 (v4df);
+v8sf __builtin_ia32_vfrczps256 (v8sf);
+v2di __builtin_ia32_vpcmov (v2di, v2di, v2di);
+v2di __builtin_ia32_vpcmov_v2di (v2di, v2di, v2di);
+v4si __builtin_ia32_vpcmov_v4si (v4si, v4si, v4si);
+v8hi __builtin_ia32_vpcmov_v8hi (v8hi, v8hi, v8hi);
+v16qi __builtin_ia32_vpcmov_v16qi (v16qi, v16qi, v16qi);
+v2df __builtin_ia32_vpcmov_v2df (v2df, v2df, v2df);
+v4sf __builtin_ia32_vpcmov_v4sf (v4sf, v4sf, v4sf);
+v4di __builtin_ia32_vpcmov_v4di256 (v4di, v4di, v4di);
+v8si __builtin_ia32_vpcmov_v8si256 (v8si, v8si, v8si);
+v16hi __builtin_ia32_vpcmov_v16hi256 (v16hi, v16hi, v16hi);
+v32qi __builtin_ia32_vpcmov_v32qi256 (v32qi, v32qi, v32qi);
+v4df __builtin_ia32_vpcmov_v4df256 (v4df, v4df, v4df);
+v8sf __builtin_ia32_vpcmov_v8sf256 (v8sf, v8sf, v8sf);
+v16qi __builtin_ia32_vpcomeqb (v16qi, v16qi);
+v8hi __builtin_ia32_vpcomeqw (v8hi, v8hi);
+v4si __builtin_ia32_vpcomeqd (v4si, v4si);
+v2di __builtin_ia32_vpcomeqq (v2di, v2di);
+v16qi __builtin_ia32_vpcomequb (v16qi, v16qi);
+v4si __builtin_ia32_vpcomequd (v4si, v4si);
+v2di __builtin_ia32_vpcomequq (v2di, v2di);
+v8hi __builtin_ia32_vpcomequw (v8hi, v8hi);
+v8hi __builtin_ia32_vpcomeqw (v8hi, v8hi);
+v16qi __builtin_ia32_vpcomfalseb (v16qi, v16qi);
+v4si __builtin_ia32_vpcomfalsed (v4si, v4si);
+v2di __builtin_ia32_vpcomfalseq (v2di, v2di);
+v16qi __builtin_ia32_vpcomfalseub (v16qi, v16qi);
+v4si __builtin_ia32_vpcomfalseud (v4si, v4si);
+v2di __builtin_ia32_vpcomfalseuq (v2di, v2di);
+v8hi __builtin_ia32_vpcomfalseuw (v8hi, v8hi);
+v8hi __builtin_ia32_vpcomfalsew (v8hi, v8hi);
+v16qi __builtin_ia32_vpcomgeb (v16qi, v16qi);
+v4si __builtin_ia32_vpcomged (v4si, v4si);
+v2di __builtin_ia32_vpcomgeq (v2di, v2di);
+v16qi __builtin_ia32_vpcomgeub (v16qi, v16qi);
+v4si __builtin_ia32_vpcomgeud (v4si, v4si);
+v2di __builtin_ia32_vpcomgeuq (v2di, v2di);
+v8hi __builtin_ia32_vpcomgeuw (v8hi, v8hi);
+v8hi __builtin_ia32_vpcomgew (v8hi, v8hi);
+v16qi __builtin_ia32_vpcomgtb (v16qi, v16qi);
+v4si __builtin_ia32_vpcomgtd (v4si, v4si);
+v2di __builtin_ia32_vpcomgtq (v2di, v2di);
+v16qi __builtin_ia32_vpcomgtub (v16qi, v16qi);
+v4si __builtin_ia32_vpcomgtud (v4si, v4si);
+v2di __builtin_ia32_vpcomgtuq (v2di, v2di);
+v8hi __builtin_ia32_vpcomgtuw (v8hi, v8hi);
+v8hi __builtin_ia32_vpcomgtw (v8hi, v8hi);
+v16qi __builtin_ia32_vpcomleb (v16qi, v16qi);
+v4si __builtin_ia32_vpcomled (v4si, v4si);
+v2di __builtin_ia32_vpcomleq (v2di, v2di);
+v16qi __builtin_ia32_vpcomleub (v16qi, v16qi);
+v4si __builtin_ia32_vpcomleud (v4si, v4si);
+v2di __builtin_ia32_vpcomleuq (v2di, v2di);
+v8hi __builtin_ia32_vpcomleuw (v8hi, v8hi);
+v8hi __builtin_ia32_vpcomlew (v8hi, v8hi);
+v16qi __builtin_ia32_vpcomltb (v16qi, v16qi);
+v4si __builtin_ia32_vpcomltd (v4si, v4si);
+v2di __builtin_ia32_vpcomltq (v2di, v2di);
+v16qi __builtin_ia32_vpcomltub (v16qi, v16qi);
+v4si __builtin_ia32_vpcomltud (v4si, v4si);
+v2di __builtin_ia32_vpcomltuq (v2di, v2di);
+v8hi __builtin_ia32_vpcomltuw (v8hi, v8hi);
+v8hi __builtin_ia32_vpcomltw (v8hi, v8hi);
+v16qi __builtin_ia32_vpcomneb (v16qi, v16qi);
+v4si __builtin_ia32_vpcomned (v4si, v4si);
+v2di __builtin_ia32_vpcomneq (v2di, v2di);
+v16qi __builtin_ia32_vpcomneub (v16qi, v16qi);
+v4si __builtin_ia32_vpcomneud (v4si, v4si);
+v2di __builtin_ia32_vpcomneuq (v2di, v2di);
+v8hi __builtin_ia32_vpcomneuw (v8hi, v8hi);
+v8hi __builtin_ia32_vpcomnew (v8hi, v8hi);
+v16qi __builtin_ia32_vpcomtrueb (v16qi, v16qi);
+v4si __builtin_ia32_vpcomtrued (v4si, v4si);
+v2di __builtin_ia32_vpcomtrueq (v2di, v2di);
+v16qi __builtin_ia32_vpcomtrueub (v16qi, v16qi);
+v4si __builtin_ia32_vpcomtrueud (v4si, v4si);
+v2di __builtin_ia32_vpcomtrueuq (v2di, v2di);
+v8hi __builtin_ia32_vpcomtrueuw (v8hi, v8hi);
+v8hi __builtin_ia32_vpcomtruew (v8hi, v8hi);
+v4si __builtin_ia32_vphaddbd (v16qi);
+v2di __builtin_ia32_vphaddbq (v16qi);
+v8hi __builtin_ia32_vphaddbw (v16qi);
+v2di __builtin_ia32_vphadddq (v4si);
+v4si __builtin_ia32_vphaddubd (v16qi);
+v2di __builtin_ia32_vphaddubq (v16qi);
+v8hi __builtin_ia32_vphaddubw (v16qi);
+v2di __builtin_ia32_vphaddudq (v4si);
+v4si __builtin_ia32_vphadduwd (v8hi);
+v2di __builtin_ia32_vphadduwq (v8hi);
+v4si __builtin_ia32_vphaddwd (v8hi);
+v2di __builtin_ia32_vphaddwq (v8hi);
+v8hi __builtin_ia32_vphsubbw (v16qi);
+v2di __builtin_ia32_vphsubdq (v4si);
+v4si __builtin_ia32_vphsubwd (v8hi);
+v4si __builtin_ia32_vpmacsdd (v4si, v4si, v4si);
+v2di __builtin_ia32_vpmacsdqh (v4si, v4si, v2di);
+v2di __builtin_ia32_vpmacsdql (v4si, v4si, v2di);
+v4si __builtin_ia32_vpmacssdd (v4si, v4si, v4si);
+v2di __builtin_ia32_vpmacssdqh (v4si, v4si, v2di);
+v2di __builtin_ia32_vpmacssdql (v4si, v4si, v2di);
+v4si __builtin_ia32_vpmacsswd (v8hi, v8hi, v4si);
+v8hi __builtin_ia32_vpmacssww (v8hi, v8hi, v8hi);
+v4si __builtin_ia32_vpmacswd (v8hi, v8hi, v4si);
+v8hi __builtin_ia32_vpmacsww (v8hi, v8hi, v8hi);
+v4si __builtin_ia32_vpmadcsswd (v8hi, v8hi, v4si);
+v4si __builtin_ia32_vpmadcswd (v8hi, v8hi, v4si);
+v16qi __builtin_ia32_vpperm (v16qi, v16qi, v16qi);
+v16qi __builtin_ia32_vprotb (v16qi, v16qi);
+v4si __builtin_ia32_vprotd (v4si, v4si);
+v2di __builtin_ia32_vprotq (v2di, v2di);
+v8hi __builtin_ia32_vprotw (v8hi, v8hi);
+v16qi __builtin_ia32_vpshab (v16qi, v16qi);
+v4si __builtin_ia32_vpshad (v4si, v4si);
+v2di __builtin_ia32_vpshaq (v2di, v2di);
+v8hi __builtin_ia32_vpshaw (v8hi, v8hi);
+v16qi __builtin_ia32_vpshlb (v16qi, v16qi);
+v4si __builtin_ia32_vpshld (v4si, v4si);
+v2di __builtin_ia32_vpshlq (v2di, v2di);
+v8hi __builtin_ia32_vpshlw (v8hi, v8hi);
+```
+
+Las siguientes funciones integradas están disponibles con `-mfma4`. Todas generan la instrucción de máquina que figura en su nombre.
+
+```c
+v2df __builtin_ia32_vfmaddpd (v2df, v2df, v2df);
+v4sf __builtin_ia32_vfmaddps (v4sf, v4sf, v4sf);
+v2df __builtin_ia32_vfmaddsd (v2df, v2df, v2df);
+v4sf __builtin_ia32_vfmaddss (v4sf, v4sf, v4sf);
+v2df __builtin_ia32_vfmsubpd (v2df, v2df, v2df);
+v4sf __builtin_ia32_vfmsubps (v4sf, v4sf, v4sf);
+v2df __builtin_ia32_vfmsubsd (v2df, v2df, v2df);
+v4sf __builtin_ia32_vfmsubss (v4sf, v4sf, v4sf);
+v2df __builtin_ia32_vfnmaddpd (v2df, v2df, v2df);
+v4sf __builtin_ia32_vfnmaddps (v4sf, v4sf, v4sf);
+v2df __builtin_ia32_vfnmaddsd (v2df, v2df, v2df);
+v4sf __builtin_ia32_vfnmaddss (v4sf, v4sf, v4sf);
+v2df __builtin_ia32_vfnmsubpd (v2df, v2df, v2df);
+v4sf __builtin_ia32_vfnmsubps (v4sf, v4sf, v4sf);
+v2df __builtin_ia32_vfnmsubsd (v2df, v2df, v2df);
+v4sf __builtin_ia32_vfnmsubss (v4sf, v4sf, v4sf);
+v2df __builtin_ia32_vfmaddsubpd  (v2df, v2df, v2df);
+v4sf __builtin_ia32_vfmaddsubps  (v4sf, v4sf, v4sf);
+v2df __builtin_ia32_vfmsubaddpd  (v2df, v2df, v2df);
+v4sf __builtin_ia32_vfmsubaddps  (v4sf, v4sf, v4sf);
+v4df __builtin_ia32_vfmaddpd256 (v4df, v4df, v4df);
+v8sf __builtin_ia32_vfmaddps256 (v8sf, v8sf, v8sf);
+v4df __builtin_ia32_vfmsubpd256 (v4df, v4df, v4df);
+v8sf __builtin_ia32_vfmsubps256 (v8sf, v8sf, v8sf);
+v4df __builtin_ia32_vfnmaddpd256 (v4df, v4df, v4df);
+v8sf __builtin_ia32_vfnmaddps256 (v8sf, v8sf, v8sf);
+v4df __builtin_ia32_vfnmsubpd256 (v4df, v4df, v4df);
+v8sf __builtin_ia32_vfnmsubps256 (v8sf, v8sf, v8sf);
+v4df __builtin_ia32_vfmaddsubpd256 (v4df, v4df, v4df);
+v8sf __builtin_ia32_vfmaddsubps256 (v8sf, v8sf, v8sf);
+v4df __builtin_ia32_vfmsubaddpd256 (v4df, v4df, v4df);
+v8sf __builtin_ia32_vfmsubaddps256 (v8sf, v8sf, v8sf);
+
+```
+
+Las siguientes funciones integradas están disponibles con `-mlwp`.
+
+```c
+void __builtin_ia32_llwpcb16 (void *);
+void __builtin_ia32_llwpcb32 (void *);
+void __builtin_ia32_llwpcb64 (void *);
+void * __builtin_ia32_llwpcb16 (void);
+void * __builtin_ia32_llwpcb32 (void);
+void * __builtin_ia32_llwpcb64 (void);
+void __builtin_ia32_lwpval16 (unsigned short, unsigned int, unsigned short);
+void __builtin_ia32_lwpval32 (unsigned int, unsigned int, unsigned int);
+void __builtin_ia32_lwpval64 (unsigned __int64, unsigned int, unsigned int);
+unsigned char __builtin_ia32_lwpins16 (unsigned short, unsigned int, unsigned short);
+unsigned char __builtin_ia32_lwpins32 (unsigned int, unsigned int, unsigned int);
+unsigned char __builtin_ia32_lwpins64 (unsigned __int64, unsigned int, unsigned int);
+```
+
+Las siguientes funciones integradas están disponibles con `-mbmi`. Todas generan la instrucción de máquina que figura en su nombre.
+
+```c
+unsigned int __builtin_ia32_bextr_u32(unsigned int, unsigned int);
+unsigned long long __builtin_ia32_bextr_u64 (unsigned long long, unsigned long long);
+```
+
+Las siguientes funciones integradas están disponibles con `-mbmi2`. Todas generan la instrucción de máquina que figura en su nombre.
+
+```c
+unsigned int _bzhi_u32 (unsigned int, unsigned int);
+unsigned int _pdep_u32 (unsigned int, unsigned int);
+unsigned int _pext_u32 (unsigned int, unsigned int);
+unsigned long long _bzhi_u64 (unsigned long long, unsigned long long);
+unsigned long long _pdep_u64 (unsigned long long, unsigned long long);
+unsigned long long _pext_u64 (unsigned long long, unsigned long long);
+```
+
+Las siguientes funciones integradas están disponibles con `-mlzcnt`. Todas generan la instrucción de máquina que figura en su nombre.
+
+```c
+unsigned short __builtin_ia32_lzcnt_u16(unsigned short);
+unsigned int __builtin_ia32_lzcnt_u32(unsigned int);
+unsigned long long __builtin_ia32_lzcnt_u64 (unsigned long long);
+```
+
+<!-- Bloque 0337, extend.texi 30301–30576 -->
+
+<a id="bloque-0337"></a>
+
+Las siguientes funciones integradas están disponibles con `-mfxsr`. Todas generan la instrucción de máquina que figura en su nombre.
+
+```c
+void __builtin_ia32_fxsave (void *);
+void __builtin_ia32_fxrstor (void *);
+void __builtin_ia32_fxsave64 (void *);
+void __builtin_ia32_fxrstor64 (void *);
+```
+
+Las siguientes funciones integradas están disponibles con `-mxsave`. Todas generan la instrucción de máquina que figura en su nombre.
+
+```c
+void __builtin_ia32_xsave (void *, long long);
+void __builtin_ia32_xrstor (void *, long long);
+void __builtin_ia32_xsave64 (void *, long long);
+void __builtin_ia32_xrstor64 (void *, long long);
+```
+
+Las siguientes funciones integradas están disponibles con `-mxsaveopt`. Todas generan la instrucción de máquina que figura en su nombre.
+
+```c
+void __builtin_ia32_xsaveopt (void *, long long);
+void __builtin_ia32_xsaveopt64 (void *, long long);
+```
+
+Las siguientes funciones integradas están disponibles con `-mtbm`. Ambas generan la forma inmediata de la instrucción `bextr`.
+
+```c
+unsigned int __builtin_ia32_bextri_u32 (unsigned int,
+                                        const unsigned int);
+unsigned long long __builtin_ia32_bextri_u64 (unsigned long long,
+                                              const unsigned long long);
+```
+
+Las siguientes funciones integradas están disponibles con `-m3dnow`. Todas generan la instrucción de máquina que figura en su nombre.
+
+```c
+void __builtin_ia32_femms (void);
+v8qi __builtin_ia32_pavgusb (v8qi, v8qi);
+v2si __builtin_ia32_pf2id (v2sf);
+v2sf __builtin_ia32_pfacc (v2sf, v2sf);
+v2sf __builtin_ia32_pfadd (v2sf, v2sf);
+v2si __builtin_ia32_pfcmpeq (v2sf, v2sf);
+v2si __builtin_ia32_pfcmpge (v2sf, v2sf);
+v2si __builtin_ia32_pfcmpgt (v2sf, v2sf);
+v2sf __builtin_ia32_pfmax (v2sf, v2sf);
+v2sf __builtin_ia32_pfmin (v2sf, v2sf);
+v2sf __builtin_ia32_pfmul (v2sf, v2sf);
+v2sf __builtin_ia32_pfrcp (v2sf);
+v2sf __builtin_ia32_pfrcpit1 (v2sf, v2sf);
+v2sf __builtin_ia32_pfrcpit2 (v2sf, v2sf);
+v2sf __builtin_ia32_pfrsqrt (v2sf);
+v2sf __builtin_ia32_pfsub (v2sf, v2sf);
+v2sf __builtin_ia32_pfsubr (v2sf, v2sf);
+v2sf __builtin_ia32_pi2fd (v2si);
+v4hi __builtin_ia32_pmulhrw (v4hi, v4hi);
+```
+
+Las siguientes funciones integradas están disponibles con `-m3dnowa`. Todas generan la instrucción de máquina que figura en su nombre.
+
+```c
+v2si __builtin_ia32_pf2iw (v2sf);
+v2sf __builtin_ia32_pfnacc (v2sf, v2sf);
+v2sf __builtin_ia32_pfpnacc (v2sf, v2sf);
+v2sf __builtin_ia32_pi2fw (v2si);
+v2sf __builtin_ia32_pswapdsf (v2sf);
+v2si __builtin_ia32_pswapdsi (v2si);
+```
+
+Las siguientes funciones integradas están disponibles con `-mrtm` y se usan para la memoria transaccional restringida. Son funciones internas de bajo nivel. Normalmente deben usarse en su lugar las [intrínsecas de memoria transaccional de x86](#71338-intrínsecas-de-memoria-transaccional-de-x86).
+
+```c
+int __builtin_ia32_xbegin ();
+void __builtin_ia32_xend ();
+void __builtin_ia32_xabort (status);
+int __builtin_ia32_xtest ();
+```
+
+Las siguientes funciones integradas están disponibles con `-mmwaitx`. Todas generan la instrucción de máquina que figura en su nombre.
+
+```c
+void __builtin_ia32_monitorx (void *, unsigned int, unsigned int);
+void __builtin_ia32_mwaitx (unsigned int, unsigned int, unsigned int);
+```
+
+Las siguientes funciones integradas están disponibles con `-mclzero`. Todas generan la instrucción de máquina que figura en su nombre.
+
+```c
+void __builtin_i32_clzero (void *);
+```
+
+Las siguientes funciones integradas están disponibles con `-mpku`. Generan lecturas y escrituras de PKRU.
+
+```c
+void __builtin_ia32_wrpkru (unsigned int);
+unsigned int __builtin_ia32_rdpkru ();
+```
+
+Las siguientes funciones integradas están disponibles con `-mshstk`. Dan acceso a las instrucciones de pila sombra de Intel CET (*Control-flow Enforcement Technology*). Cada función genera la instrucción de máquina que figura en su nombre. Son funciones internas de bajo nivel. Normalmente deben usarse en su lugar las [intrínsecas de protección del flujo de control de x86](#71339-intrínsecas-de-protección-del-flujo-de-control-de-x86).
+
+```c
+unsigned int __builtin_ia32_rdsspd (void);
+unsigned long long __builtin_ia32_rdsspq (void);
+void __builtin_ia32_incsspd (unsigned int);
+void __builtin_ia32_incsspq (unsigned long long);
+void __builtin_ia32_saveprevssp(void);
+void __builtin_ia32_rstorssp(void *);
+void __builtin_ia32_wrssd(unsigned int, void *);
+void __builtin_ia32_wrssq(unsigned long long, void *);
+void __builtin_ia32_wrussd(unsigned int, void *);
+void __builtin_ia32_wrussq(unsigned long long, void *);
+void __builtin_ia32_setssbsy(void);
+void __builtin_ia32_clrssbsy(void *);
+```
+
+<!-- @node x86 transactional memory intrinsics -->
+
+<!-- @subsection x86 Transactional Memory Intrinsics -->
+
+### 7.13.38. Intrínsecas de memoria transaccional de x86
+
+Estas funciones intrínsecas permiten usar transacciones de memoria por hardware en x86 mediante RTM (*Restricted Transactional Memory*). Este soporte se habilita con `-mrtm`. Para HLE (*Hardware Lock Elision*), véanse las [extensiones del modelo de memoria de x86 para memoria transaccional](#hle-x86-referencia).
+
+Una transacción confirma de forma atómica todos los cambios en memoria, tal como los observan los demás hilos. Si falla, se revierte y se descartan todos sus efectos.
+
+En general, no se garantiza que una transacción llegue a completarse; siempre debe preverse una ruta alternativa válida.
+
+`unsigned _xbegin ()`
+
+Inicia una transacción RTM. Devuelve `_XBEGIN_STARTED` cuando se inicia correctamente. Este valor no es 0, por lo que debe comprobarse explícitamente la constante.
+
+Si se aborta la transacción, se deshacen todos los efectos y se devuelve un código de aborto codificado como máscara de bits. Se definen las siguientes macros:
+
+`_XABORT_EXPLICIT`: la transacción se abortó de forma explícita con `_xabort`. El argumento pasado a `_xabort` se obtiene mediante `_XABORT_CODE(status)`.
+
+`_XABORT_RETRY`: es posible reintentar la transacción.
+
+`_XABORT_CONFLICT`: aborto por un conflicto de memoria con otro hilo.
+
+`_XABORT_CAPACITY`: aborto por el uso de demasiada memoria en la transacción.
+
+`_XABORT_DEBUG`: aborto por una trampa de depuración.
+
+`_XABORT_NESTED`: aborto en una transacción anidada interna.
+
+No se garantiza que ninguna transacción llegue a completarse; siempre debe haber una ruta alternativa válida.
+
+`void _xend ()`
+
+Confirma la transacción actual. Si no hay ninguna activa, provoca una excepción. Todos los efectos de la transacción en memoria se hacen visibles de forma atómica para los demás hilos.
+
+`int _xtest ()`
+
+Devuelve un valor distinto de cero si hay una transacción activa y 0 en caso contrario.
+
+`void _xabort (status)`
+
+Aborta la transacción actual. Si no hay ninguna activa, no tiene efecto. `status` es una constante de ocho bits codificada en el valor devuelto por `_xbegin`.
+
+Este ejemplo muestra el tratamiento de `_XABORT_RETRY` y una ruta alternativa para otros fallos:
+
+```c
+#include <immintrin.h>
+
+int n_tries, max_tries;
+unsigned status = _XABORT_EXPLICIT;
+...
+
+for (n_tries = 0; n_tries < max_tries; n_tries++) 
+  {
+    status = _xbegin ();
+    if (status == _XBEGIN_STARTED || !(status & _XABORT_RETRY))
+      break;
+  }
+if (status == _XBEGIN_STARTED) 
+  {
+    ... transaction code...
+    _xend ();
+  } 
+else 
+  {
+    ... non-transactional fallback path...
+  }
+```
+
+En la mayoría de los casos, el código transaccional y el no transaccional deben sincronizarse entre sí para mantener la coherencia.
+
+<!-- @node x86 control-flow protection intrinsics -->
+
+<!-- @subsection x86 Control-Flow Protection Intrinsics -->
+
+### 7.13.39. Intrínsecas de protección del flujo de control de x86
+
+`ret_type _get_ssp (void)`
+
+Obtiene el valor actual del puntero de la pila sombra si el hardware tiene habilitada esta función de Intel CET; en caso contrario, devuelve `0`. `ret_type` es `unsigned long long` en objetivos de 64 bits y `unsigned int` en objetivos de 32 bits.
+
+`void _inc_ssp (unsigned int)`
+
+Incrementa el puntero de la pila sombra en la cantidad que especifica el argumento. Por seguridad, se aplica una máscara de ocho bits al argumento. Para incrementarlo en más de 255 bytes, debe llamarse a la función varias veces.
+
+El código de desenrollado de la pila sombra es el siguiente:
+
+```c
+#include <immintrin.h>
+
+/* Unwind the shadow stack for EH.  */
+#define _Unwind_Frames_Extra(x)       \
+  do                                  \
+    {                                \
+      _Unwind_Word ssp = _get_ssp (); \
+      if (ssp != 0)                   \
+        {                            \
+          _Unwind_Word tmp = (x);     \
+          while (tmp > 255)           \
+            {                        \
+              _inc_ssp (tmp);         \
+              tmp -= 255;             \
+            }                        \
+          _inc_ssp (tmp);             \
+        }                            \
+    }                                \
+    while (0)
+```
+
+Este código se ejecuta sin condiciones en todos los procesadores de 64 bits. En los de 32 bits se ejecuta en aquellos que admiten instrucciones NOP de varios bytes.
+
+**Fin del capítulo 7.** El bloque `0338` abre el capítulo 8, Extensiones del lenguaje C++, a partir de la línea 30577 de `extend.texi`.
 
 ---
 
