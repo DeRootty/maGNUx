@@ -189,8 +189,16 @@
 | 0181 | extend.texi, 1225–1528, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#inicializadores-designados) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 | 0182 | extend.texi, 1529–1790, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#espacios-de-direcciones-con-nombre-en-avr) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 | 0183 | extend.texi, 1791–2020, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#atributos-comunes) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0184 | extend.texi, 2021–2235, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#aligned-alignment) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0185 | extend.texi, 2236–2442, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#btf_decl_tag) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0186 | extend.texi, 2443–2694, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#constructor) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0187 | extend.texi, 2695–2941, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#deprecated-msg) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0188 | extend.texi, 2942–3139, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#format-archetype-string-index-first-to-check) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0189 | extend.texi, 3140–3370, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#hardbool-false_value-true_value) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0190 | extend.texi, 3371–3648, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#malloc-deallocator-ptr-index) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0191 | extend.texi, 3649–3887, blob 47e0865c676c76377e411543cf44cea5270b6176 | [Capítulo 6](06-extensiones-c.md#no_sanitize_address) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 
-**Próximo:** [0184-06-extend.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/06/0184-06-extend.texi), líneas 2021–2235 (continúa el atributo `aligned`, apartado 6.4).
+**Próximo:** [0192-06-extend.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/06/0192-06-extend.texi), líneas 3888–4143 (comienza la descripción de `nonstring`, apartado 6.4).
 
 La sección 3.20 queda completa según la cola. Los cinco adjuntos 0160–0164 coinciden con la rama de exportación y con el tramo correspondiente del original. Siguen pendientes la revisión humana, el cotejo íntegro con el HTML oficial y la reconstrucción de los índices generales.
 
@@ -205,3 +213,5 @@ El capítulo 4 está completo según la cola. Los cuatro adjuntos coinciden con 
 El capítulo 5 está completo según la cola. El adjunto coincide con la exportación y con el Texinfo original. Se cotejaron los apartados 5.1 y 5.2 con el HTML oficial de GCC 16.1.0. Queda pendiente la revisión humana.
 
 Traducción parcial del capítulo 6: los ocho adjuntos coinciden con la rama de exportación y con el Texinfo de GCC 16.1.0. Se conservan las entradas de índice, las opciones de la fuente y los 65 ejemplos. Sigue pendiente el cotejo íntegro con el HTML oficial y la revisión humana.
+
+Corte 0184–0191 de los atributos comunes: los ocho adjuntos coinciden con la rama de exportación y con el Texinfo de GCC 16.1.0. Se conservan las entradas de índice, las opciones, 74 formas de atributos y 37 ejemplos. Se deja en 0191 la entrada de índice de `nonstring`, cuya descripción empieza en 0192. Quedan pendientes el cotejo íntegro con el HTML oficial y la revisión humana.

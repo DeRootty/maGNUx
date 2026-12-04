@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0176–0183. El corte está dentro del atributo `aligned` (apartado 6.4). Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/C-Extensions.html).
-**Original:** [extend.texi, líneas 1–2020](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L1-L2020), blob `47e0865c676c76377e411543cf44cea5270b6176`.
+**Estado:** traducción parcial, bloques 0176–0191. El corte precede a la descripción del atributo `nonstring` (apartado 6.4). Traducción no oficial asistida por IA, pendiente de revisión humana. [HTML oficial de GCC 16.1.0](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/C-Extensions.html).
+**Original:** [extend.texi, líneas 1–3887](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/extend.texi#L1-L3887), blob `47e0865c676c76377e411543cf44cea5270b6176`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0176, extend.texi 1–212 -->
@@ -1395,7 +1395,1347 @@ Al aplicar el atributo a una función sin indicar `alignment`, se presupone la a
 
 El atributo no se puede utilizar para reducir la alineación de una función declarada previamente con una alineación más restrictiva; solo permite aumentarla. Los intentos de reducirla producen un diagnóstico. Algunos objetivos especifican una alineación mínima predeterminada de las funciones superior a uno. En ellos, si se indica una alineación menos restrictiva, se ignora sin aviso. Para esta función, el atributo prevalece sobre la opción `-falign-functions` (véanse las [opciones de optimización](03-12-optimizacion.md)).
 
-**Punto de continuación:** bloque `0184`, desde la línea 2021 de `extend.texi`, dentro de `aligned`.
+<!-- Bloque 0184, extend.texi 2021–2235 -->
+
+En variables, tipos y campos de estructuras, aumentar la alineación con respecto a la predeterminada puede permitir que la copia de objetos utilice bloques mayores y que la aritmética de punteros y el direccionamiento de arrays sean más eficientes. Por ejemplo, algunas arquitecturas solo pueden cargar y almacenar valores de 64 bits si están alineados en límites de 8 bytes. Alinear explícitamente en un límite de 8 bytes una estructura con dos campos de 32 bits permite copiarla con un único par de instrucciones de carga y almacenamiento de 64 bits, en vez de dos pares de 32 bits.
+
+Si se omite la alineación en el atributo, se usa la alineación máxima predeterminada de la arquitectura objetivo de la compilación. Basta para todos los tipos escalares, pero puede ser insuficiente para algunos tipos vectoriales en objetivos con operaciones vectoriales. La alineación predeterminada es fija para cada ABI objetivo.
+
+GCC también proporciona la macro `__BIGGEST_ALIGNMENT__`, específica del objetivo, que representa la mayor alineación utilizada para cualquier tipo de datos en la máquina objetivo. Por ejemplo:
+
+```c
+short array[3] [[gnu::aligned (__BIGGEST_ALIGNMENT__)]];
+```
+
+Esto hace que el compilador establezca en `__BIGGEST_ALIGNMENT__` la alineación de `array`. El valor de `__BIGGEST_ALIGNMENT__` puede cambiar según las opciones de la línea de órdenes.
+
+En una estructura o en uno de sus miembros, `aligned` solo permite incrementar la alineación. Para reducirla es necesario especificar también `packed`. En una declaración typedef, `aligned` puede aumentarla o reducirla, y especificar `packed` provoca una advertencia.
+
+ISO C exige que la alineación de cualquier tipo `struct` o `union` sea como mínimo un múltiplo exacto del mínimo común múltiplo de las alineaciones de todos sus miembros. Por ello, es posible ajustar la alineación de un tipo `struct` o `union` aplicando `aligned` a uno solo de sus miembros. La notación del ejemplo anterior es una forma más clara, intuitiva y legible de pedir que se ajuste la alineación de todo el tipo `struct` o `union`.
+
+El efecto de `aligned` puede estar restringido por las limitaciones del enlazador o del formato de archivo objeto, o de ambos. En algunos sistemas, el enlazador solo puede alinear funciones o datos hasta un límite máximo, que en algunos enlazadores puede ser muy pequeño. Consúltese la documentación del enlazador.
+
+Las variables en la pila no están sujetas a las restricciones del enlazador. GCC las puede alinear correctamente en cualquier objetivo.
+
+<!-- @atindex @code{alloc_align}
+@cindex alignment of allocated data -->
+
+<!-- @item alloc_align (@var{position}) -->
+
+#### `alloc_align (position)`
+
+`alloc_align` puede aplicarse a una función que devuelve un puntero y recibe al menos un argumento de tipo entero o enumerado.
+
+Indica que el puntero devuelto se alinea en un límite dado por el argumento en la posición `position`. Las alineaciones significativas son potencias de dos mayores que uno. GCC usa esta información para mejorar el análisis de alineación de punteros.
+
+El único argumento del atributo es una constante entera que identifica el número del parámetro que indica la alineación de la memoria asignada. La numeración comienza en uno.
+
+Por ejemplo:
+
+```c
+void* my_memalign (size_t, size_t) __attribute__ ((alloc_align (1)));
+```
+
+Esto declara que `my_memalign` devuelve memoria con la alineación mínima indicada por el parámetro 1.
+
+<!-- @atindex @code{alloc_size}
+@cindex size of objects -->
+
+<!-- @item alloc_size (@var{position})
+@itemx alloc_size (@var{position-1}, @var{position-2}) -->
+
+#### `alloc_size (position)`
+
+#### `alloc_size (position-1, position-2)`
+
+`alloc_size` se puede aplicar a una función que devuelve un puntero y recibe al menos un argumento de tipo entero o enumerado, a la declaración del tipo de esa función o a un tipo o variable de tipo puntero a dicha función.
+
+Indica que el puntero devuelto apunta a memoria de tamaño dado por el argumento en `position-1` o por el producto de los argumentos en `position-1` y `position-2`. Los tamaños significativos son valores positivos menores que `PTRDIFF_MAX`. GCC utiliza esta información para mejorar los resultados de `__builtin_object_size`.
+
+Uno o dos argumentos enteros del atributo identifican los parámetros de la función que indican el tamaño asignado. El tamaño es el valor del argumento indicado o el producto de los dos argumentos indicados. La numeración comienza en uno en las funciones ordinarias y en dos en las funciones miembro no estáticas de C++.
+
+Por ejemplo:
+
+```c
+void* my_calloc (size_t, size_t) __attribute__ ((alloc_size (1, 2)));
+void* my_realloc (void*, size_t) __attribute__ ((alloc_size (2)));
+```
+
+Esto declara que `my_calloc` devuelve memoria del tamaño dado por el producto de sus parámetros 1 y 2, y que `my_realloc` devuelve memoria del tamaño indicado por su parámetro 2.
+
+De forma análoga, las siguientes declaraciones:
+
+```c
+typedef __attribute__ ((alloc_size (1, 2))) void*
+  (*calloc_ptr) (size_t, size_t);
+typedef __attribute__ ((alloc_size (1))) void*
+  (*malloc_ptr) (size_t);
+```
+
+especifican que `calloc_ptr` es un puntero a una función que, como `calloc` en C estándar, devuelve un objeto cuyo tamaño es el producto de los argumentos 1 y 2, y que `malloc_ptr` es un puntero a una función que, como `malloc` en C estándar, devuelve un objeto cuyo tamaño viene dado por el argumento 1.
+
+<!-- @atindex @code{always_inline}
+@cindex inlining
+@cindex function inlining -->
+
+<!-- @item always_inline -->
+
+#### `always_inline`
+
+`always_inline` se aplica a funciones.
+
+Por lo general, las funciones no se integran en línea si no se activa la optimización. Para las funciones declaradas `inline`, este atributo fuerza su integración en línea al margen de las restricciones habituales. Si no se logra, se emite un error. En una llamada indirecta, el compilador puede integrarla o no según el nivel de optimización; un fallo al integrarla puede diagnosticarse o no.
+
+Para utilizar la función integrada en línea en varias unidades de traducción, colóquese `always_inline` en una definición que esté en una cabecera incluida en todas las unidades donde se use. La optimización durante el enlace permite integrar funciones entre unidades de traducción, pero solo si también se indica un nivel de optimización que normalmente habilita la integración en línea.
+
+<!-- @atindex @code{artificial} -->
+
+<!-- @item artificial -->
+
+#### `artificial`
+
+Este atributo se aplica a funciones.
+
+`artificial` es útil para pequeñas funciones envoltorio integradas en línea que, si es posible, deben aparecer como una unidad durante la depuración. Según el formato de información de depuración, marca la función como artificial o atribuye todas las instrucciones del cuerpo integrado en línea a la ubicación de la llamada.
+
+<!-- @atindex @code{assume} -->
+
+<!-- @item assume -->
+
+#### `assume`
+
+Este atributo de sentencia solo puede aparecer como declaración de atributo.
+
+`assume` con una sentencia vacía permite expresar una suposición de forma portable. Debe recibir un único argumento, una expresión condicional que no se evalúa. Si el argumento habría dado verdadero en ese punto, no tiene efecto; de lo contrario, el comportamiento es indefinido. Es la variante GNU del atributo estándar `assume` de ISO C++23, pero se puede usar en cualquier versión de C o C++.
+
+```c
+int
+foo (int x, int y)
+{
+  [[gnu::assume(x == 42)]];
+  [[gnu::assume(++y == 43)]];
+  return x + y;
+}
+```
+
+`y` no se incrementa realmente. El compilador puede reducir el código a `return 42 + 42;`, pero no está obligado a hacerlo.
+
+<!-- @atindex @code{assume_aligned}
+@cindex alignment of data -->
+
+<!-- @item assume_aligned (@var{alignment})
+@itemx assume_aligned (@var{alignment}, @var{offset}) -->
+
+#### `assume_aligned (alignment)`
+
+#### `assume_aligned (alignment, offset)`
+
+`assume_aligned` se puede aplicar a una función que devuelve un puntero.
+
+Indica que el puntero devuelto está alineado en un límite dado por `alignment`. Si el atributo recibe dos argumentos, el segundo indica el desplazamiento de desalineación, `offset`. Los valores significativos de `alignment` son potencias de dos mayores que uno; los de `offset` son mayores que cero y menores que `alignment`.
+
+Por ejemplo:
+
+```c
+void* my_alloc1 (size_t) __attribute__((assume_aligned (16)));
+void* my_alloc2 (size_t) __attribute__((assume_aligned (32, 8)));
+```
+
+Esto declara que `my_alloc1` devuelve punteros alineados a 16 bytes y que `my_alloc2` devuelve un puntero cuyo valor módulo 32 es igual a 8.
+
+<!-- @atindex @code{btf_decl_tag} -->
+
+<!-- Bloque 0185, extend.texi 2236–2442 -->
+
+<!-- @item btf_decl_tag -->
+
+#### `btf_decl_tag`
+
+Este atributo se puede aplicar a funciones, variables, declaraciones de miembros de estructuras o uniones y declaraciones de parámetros de función.
+
+`btf_decl_tag` asocia la entidad a la que se aplica con una cadena arbitraria. El compilador no interpreta estas cadenas y no afectan a la generación de código. Las cadenas proporcionadas se registran en DWARF (mediante las extensiones `DW_AT_GNU_annotation` y `DW_TAG_GNU_annotation`) y en BTF (mediante registros `BTF_KIND_DECL_TAG`), asociadas a la declaración que lleva el atributo. Si no se genera información DWARF ni BTF, el atributo no tiene efecto.
+
+El argumento se trata como una secuencia terminada en nulo de cero o más bytes no nulos. No se admiten las cadenas de caracteres anchos.
+
+El atributo se puede indicar varias veces para la misma declaración. Cada cadena de argumento distinta se registra en una entrada de información de depuración (DIE) o un registro BTF independiente asociado a la declaración. Si hay varios atributos `btf_decl_tag`, no se garantiza que el orden de las DIE `DW_TAG_GNU_annotation` reproduzca el orden de los atributos en el código fuente.
+
+Por ejemplo:
+
+```c
+int *foo [[gnu::btf_decl_tag ("__percpu")]];
+```
+
+Al compilar con `-gbtf`, se emite un registro `BTF_KIND_DECL_TAG` adicional en la información BTF, que asocia la cadena `__percpu` con el registro `BTF_KIND_VAR` de la variable `foo`.
+
+<!-- @atindex @code{btf_type_tag} -->
+
+<!-- @item btf_type_tag (@var{argument}) -->
+
+#### `btf_type_tag (argument)`
+
+Este atributo se aplica a tipos.
+
+`btf_type_tag` permite asociar tipos concretos con anotaciones de cadena arbitrarias, es decir, etiquetarlos. Los formatos de depuración admitidos registran estas anotaciones: actualmente DWARF, mediante `DW_AT_GNU_annotation` y `DW_TAG_GNU_annotation`, y BTF, mediante registros `BTF_KIND_TYPE_TAG`. El compilador no interpreta estas cadenas y no afectan a la generación de código. Si no se genera información DWARF ni BTF, el atributo no tiene efecto.
+
+El argumento se trata como una secuencia terminada en nulo de cero o más bytes no nulos. No se admiten las cadenas de caracteres anchos.
+
+El atributo se puede indicar varias veces para un mismo tipo. Cada cadena de argumento distinta se registra en una DIE o en un registro BTF independiente, asociado al tipo. Si hay varios atributos `btf_type_tag` para un tipo, no se garantiza que el orden de las DIE `DW_TAG_GNU_annotation` reproduzca el orden de los atributos en el código fuente.
+
+Por ejemplo:
+
+```c
+int * [[gnu::btf_type_tag ("__user")]] foo;
+```
+
+Al compilar con `-gbtf`, se emite un registro `BTF_KIND_TYPE_TAG` adicional en la información BTF, que asocia `__user` con el registro ordinario `BTF_KIND_PTR` del tipo puntero a entero usado en la declaración.
+
+Actualmente, BTF solo representa etiquetas de tipo asociadas a tipos puntero. Las etiquetas de tipos que no son punteros pueden omitirse sin aviso al generar BTF.
+
+<!-- @atindex @code{cleanup}
+@cindex cleanup functions -->
+
+<!-- @item cleanup (@var{cleanup_function}) -->
+
+#### `cleanup (cleanup_function)`
+
+Este atributo se aplica a variables.
+
+`cleanup` ejecuta una función cuando la variable sale de su ámbito. Solo se puede aplicar a variables automáticas locales a una función, no a parámetros ni a variables con duración de almacenamiento estática. La función debe aceptar un parámetro: un puntero a un tipo compatible con el de la variable. Se ignora el valor que devuelva la función, si lo hay.
+
+Al salir de un ámbito con varias variables provistas de `cleanup`, se ejecutan sus funciones de limpieza en orden inverso al de definición: la última variable definida se limpia primero.
+
+Con `-fexceptions` habilitado, se ejecuta `cleanup_function` durante el desenrollado de la pila al procesar una excepción. `cleanup` no permite capturar la excepción, solo realizar una acción. El comportamiento es indefinido si `cleanup_function` no retorna normalmente.
+
+<!-- @atindex @code{cold}
+@atindex @code{hot}
+@cindex cold functions and code regions
+@cindex hot functions and code regions -->
+
+<!-- @item cold
+@itemx hot -->
+
+#### `cold`
+
+#### `hot`
+
+Estos atributos se pueden aplicar a funciones y etiquetas. En C++, también a clases, estructuras o uniones.
+
+En una función, `cold` indica al compilador que es improbable que se ejecute. Se optimiza para reducir tamaño en vez de mejorar velocidad y, en muchos objetivos, se coloca en una subsección especial de la sección de código. Así, las funciones frías quedan juntas y mejora la localidad del código que no es frío. La predicción de saltos considera improbables las rutas que conducen a funciones frías. Conviene, por tanto, aplicar el atributo a funciones que gestionan condiciones infrecuentes, como `perror`, para mejorar la optimización de las funciones calientes que las llaman en contadas ocasiones.
+
+En una función, `hot` indica que es un punto de ejecución frecuente. La función se optimiza más agresivamente y, en muchos objetivos, se coloca en una subsección especial de la sección de código junto a las demás funciones calientes para mejorar la localidad.
+
+En C++, aplicar `cold` o `hot` a un tipo equivale a aplicarlo a todas sus funciones miembro, incluidas las funciones miembro especiales implícitas. Si una función miembro lleva el atributo opuesto `hot` o `cold`, este prevalece sobre el de la clase.
+
+Si se dispone de datos de perfil mediante `-fprofile-use`, las funciones calientes y frías se detectan automáticamente y se ignora el atributo.
+
+Como atributo de sentencia asociado a una etiqueta, `cold` indica que la ruta que sigue a la etiqueta es poco probable; `hot` indica que es más probable que las rutas sin esa anotación. Esto se utiliza cuando no se puede usar `__builtin_expect`, por ejemplo con un salto calculado o con `asm goto`.
+
+<!-- @atindex @code{common}
+@atindex @code{nocommon}
+@cindex common storage
+@opindex fcommon
+@opindex fno-common -->
+
+<!-- @item common
+@itemx nocommon -->
+
+#### `common`
+
+#### `nocommon`
+
+Estos atributos se aplican a variables.
+
+`common` pide a GCC que coloque la variable en almacenamiento común. `nocommon` pide lo contrario: que le asigne espacio directamente.
+
+Estos atributos prevalecen sobre el valor predeterminado elegido mediante `-fno-common` y `-fcommon`, respectivamente.
+
+<!-- @atindex @code{const}
+@cindex functions that have no side effects -->
+
+<!-- @item const -->
+
+#### `const`
+
+Este atributo se aplica a funciones.
+
+Las llamadas a funciones cuyo valor de retorno no se ve afectado por cambios en el estado observable del programa y que no tienen efectos observables aparte de devolver un valor pueden admitir optimizaciones como la eliminación de subexpresiones comunes. Si se declaran con `const`, GCC puede omitir algunas llamadas repetidas a la función con los mismos valores de argumento.
+
+Por ejemplo:
+
+```c
+[[gnu::const]] int square (int);
+```
+
+Esto indica a GCC que las llamadas posteriores a `square` con el mismo argumento se pueden sustituir por el resultado de la primera, sean cuales sean las sentencias intermedias.
+
+`const` prohíbe que la función lea objetos que puedan cambiar su valor de retorno entre llamadas sucesivas. Sí permite leer objetos que no lo modifican, como constantes no volátiles.
+
+`const` impone más restricciones a la definición que el atributo similar `pure`. Declarar una función con ambos atributos da lugar a un diagnóstico. Como una función const no puede provocar efectos secundarios observables, no tiene sentido que devuelva `void`. Esa declaración también se diagnostica.
+
+<!-- @cindex pointer arguments -->
+
+No debe declararse `const` una función con argumentos de tipo puntero que examine los datos apuntados si estos pueden cambiar entre llamadas. Como en general la función no puede saber qué datos podrían cambiar, las funciones const no deben aceptar argumentos de tipo puntero o, en C++, de tipo referencia. Asimismo, una función que llama a una función no const normalmente no debe ser const.
+
+<!-- @atindex @code{constructor}
+@atindex @code{destructor}
+@cindex functions that are called on program startup or exit -->
+
+<!-- Bloque 0186, extend.texi 2443–2694 -->
+
+<!-- @item constructor
+@itemx destructor
+@itemx constructor (@var{priority})
+@itemx destructor (@var{priority}) -->
+
+#### `constructor`
+
+#### `destructor`
+
+#### `constructor (priority)`
+
+#### `destructor (priority)`
+
+Estos atributos se aplican a funciones.
+
+`constructor` hace que la función se llame automáticamente antes de entrar en `main ()`. De manera análoga, `destructor` hace que se llame automáticamente después de finalizar `main ()` o de invocar `exit ()`. Estas funciones sirven para inicializar datos que se utilizan implícitamente durante la ejecución del programa.
+
+En la mayoría de los objetivos se admite un argumento entero de prioridad para controlar el orden de ejecución de los constructores y destructores. `priority` debe ser una expresión constante entera de 101 a 65535, inclusive; los valores de 0 a 100 se reservan al compilador y a sus bibliotecas de ejecución. Los constructores de menor prioridad numérica se ejecutan antes y los destructores en orden inverso. Por eso un constructor que asigna un recurso y el destructor que lo libera suelen tener la misma prioridad. Si no se indica el argumento, la prioridad equivale a 65535.
+
+Normalmente no está especificado el orden relativo entre los constructores de objetos de C++ con duración de almacenamiento estática y las funciones marcadas con `constructor`. Para imponer un orden, se puede usar `init_priority` en declaraciones de objetos de C++ con ámbito de espacio de nombres; su argumento `priority` tiene el mismo efecto que el de `constructor`. Véase [Atributos de C++](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/C_002b_002b-Attributes.html).
+
+El compilador rechaza con un error la forma con argumento de los atributos `constructor` y `destructor` en objetivos que no la admiten. Solo unos pocos objetivos rechazan este uso, normalmente los que no usan ELF o el enlazador GNU.
+
+Si se aplican varios atributos de este tipo, el último fija la prioridad.
+
+<!-- @atindex @code{copy} -->
+
+<!-- @item copy
+@itemx copy (@var{name}) -->
+
+#### `copy`
+
+#### `copy (name)`
+
+`copy` puede aparecer en declaraciones de funciones, variables y tipos.
+
+Aplica a la declaración de la función, variable o tipo el conjunto de atributos con que se ha declarado `name`. Se diseñó para bibliotecas que definen alias o resolutores de funciones y necesitan especificar los mismos atributos que sus destinos. `copy` se puede usar en funciones, variables o tipos. Sin embargo, la clase de símbolo a la que se aplica (función o variable) debe coincidir con la clase de símbolo a la que se refiere su argumento. Solo se copian atributos sintácticos y semánticos, no los que afectan al enlace o la visibilidad de un símbolo, como `alias`, `visibility` o `weak`. Tampoco se copian `deprecated` ni `target_clones`.
+
+Por ejemplo, la macro `StrongAlias` utiliza `alias` y `copy` para definir `alloc` como alias de la función `allocate`, declarada con `alloc_size`, `malloc` y `nothrow`. Gracias a `__typeof__`, el alias tiene el mismo tipo que la función de destino. Gracias a `copy` también comparte sus atributos.
+
+```c
+#define StrongAlias(TargetFunc, AliasDecl)  \
+  extern __typeof__ (TargetFunc) AliasDecl  \
+    __attribute__ ((alias (#TargetFunc), copy (TargetFunc)));
+
+extern __attribute__ ((alloc_size (1), malloc, nothrow))
+  void* allocate (size_t);
+StrongAlias (allocate, alloc);
+```
+
+Supóngase, como segundo ejemplo, que una cabecera de una biblioteca de terceros define `struct A` con un requisito de alineación `N` y fuerza una advertencia cuando una variable de ese tipo no tiene esa alineación debido a `packed`. Aplicar `copy` a la definición de `struct B`, que no está relacionada con la anterior, copia a `struct B` los atributos pertinentes del tipo al que se refiere la expresión de puntero.
+
+```c
+struct __attribute__ ((aligned (N), warn_if_not_aligned (N)))
+A { /* ... */ };
+struct __attribute__ ((copy ( (struct A *)0)) B { /* ... */ };
+```
+
+<!-- @atindex @code{counted_by}
+@cindex flexible array members -->
+
+<!-- @item counted_by (@var{count}) -->
+
+#### `counted_by (count)`
+
+`counted_by` se puede aplicar a un miembro de array flexible de C99 o a un campo puntero de una estructura.
+
+El atributo indica que el número de elementos del array contenido en el miembro flexible o apuntado por el campo puntero se obtiene del campo con identificador `count` en esa misma estructura.
+
+Por ahora solo está disponible en C. En C++ se ignora.
+
+GCC puede utilizar esta información para detectar mejor el tamaño del objeto y mejorar los diagnósticos durante la compilación, así como funciones en tiempo de ejecución como el sanitizador de límites de arrays o `__builtin_dynamic_object_size`.
+
+Por ejemplo, el siguiente código:
+
+```c
+struct P {
+  size_t count;
+  char other;
+  [[gnu::counted_by (count)]] char array[];
+} *p;
+```
+
+especifica que `array` es un miembro de array flexible cuyo número de elementos se obtiene del campo `count` de la misma estructura.
+
+```c
+struct PP {
+  size_t count2;
+  char other1;
+  [[gnu::counted_by (count2)]] char *array2;
+  int other2;
+} *pp;
+```
+
+Esto indica que `array2` es un array apuntado por un campo puntero y que su número de elementos se obtiene del campo `count2` de la misma estructura.
+
+El campo que indica el número de elementos debe tener tipo entero. De lo contrario, se emite un error y se ignora el atributo.
+
+Si se asigna a ese campo un entero negativo, el compilador lo trata como cero.
+
+`counted_by` no se admite en punteros a funciones ni en punteros a estructuras o uniones con un miembro de array flexible. Sí se admite en punteros a un tipo incompleto de estructura o unión distinto de void, siempre que pueda completarse antes de la primera referencia al puntero.
+
+El atributo se permite en punteros a `void`. No obstante, se emite una advertencia cuando se utiliza `-Wpointer-arith`. En estos casos se considera que el tamaño de cada elemento del array apuntado es uno.
+
+Una anotación explícita `counted_by` establece una relación entre `p->array` y `p->count`, con estos requisitos:
+
+- `p->count` se debe inicializar antes de la primera referencia a `p->array`.
+
+- `p->array` debe tener disponibles en todo momento *al menos* `p->count` elementos. La relación debe mantenerse después de actualizar cualquiera de los objetos durante la ejecución.
+
+Si y solo si `p->array` es un array apuntado por un campo puntero, hay un requisito adicional:
+
+`p->array` y `p->count` solo se pueden cambiar modificando a la vez la estructura completa.
+
+Es responsabilidad de quien programa que se satisfagan siempre estos requisitos. En otro caso, el compilador emite advertencias y quedan indefinidos los resultados del sanitizador de límites de arrays y de la función incorporada `__builtin_dynamic_object_size`.
+
+Una propiedad importante del atributo es que, al referirse al miembro de array flexible, se utiliza el último valor asignado al campo que cuenta los elementos antes de esa referencia. Por ejemplo:
+
+```c
+  p->count = val1;
+  p->array[20] = 0;  // ref1 to p->array
+  p->count = val2;
+  p->array[30] = 0;  // ref2 to p->array
+```
+
+En el ejemplo, `ref1` usa `val1` como número de elementos de `p->array` y `ref2` usa `val2`.
+
+Esta propiedad no se aplica al campo puntero.
+
+<!-- @atindex @code{deprecated}
+@cindex deprecated entities -->
+
+<!-- @item deprecated
+@itemx deprecated (@var{msg}) -->
+
+#### `deprecated`
+
+#### `deprecated (msg)`
+
+Este atributo puede aparecer en declaraciones de funciones, variables, tipos o enumeradores.
+
+`deprecated` produce una advertencia si la entidad a la que se aplica se utiliza en cualquier parte del archivo fuente. Es útil para señalar funciones que se espera eliminar en una versión futura. La advertencia incluye la ubicación de la declaración en desuso, lo que facilita averiguar el motivo o la alternativa. Solo se advierte en los usos:
+
+```c
+int old_fn () __attribute__ ((deprecated));
+int old_fn ();
+int (*fn_ptr)() = old_fn;
+```
+
+Se emite una advertencia en la línea 3, pero no en la 2. Si se indica `msg`, que debe ser una cadena, se reproduce en la advertencia.
+
+Cuando se aplica a un tipo, las advertencias solo se producen por su uso y solo si el tipo se aplica a un identificador cuya declaración no está también marcada como obsoleta.
+
+```c
+typedef int T1 __attribute__ ((deprecated));
+T1 x;
+typedef T1 T2;
+T2 y;
+typedef T1 T3 __attribute__ ((deprecated));
+T3 z __attribute__ ((deprecated));
+```
+
+Se emiten advertencias en las líneas 2 y 3, pero no en las líneas 4, 5 y 6. No se advierte en la 4 porque `T2` no está marcado explícitamente como obsoleto. En la 5 no se advierte porque `T3` sí está marcado explícitamente como obsoleto. Lo mismo ocurre en la 6.
+
+<!-- Bloque 0187, extend.texi 2695–2941 -->
+
+Este ejemplo utiliza el atributo de enumerador `deprecated` para indicar que `oldval` está en desuso:
+
+```c
+enum E {
+  oldval __attribute__((deprecated)),
+  newval
+};
+
+int
+fn (void)
+{
+  return oldval;
+}
+```
+
+Si se indica `msg`, que debe ser una cadena, se muestra en la advertencia. La cadena `msg` está sujeta al ajuste `-fmessage-length`. Los caracteres de control se sustituyen por secuencias de escape; si `-fmessage-length` vale 0, su valor predeterminado, se ignoran los saltos de línea.
+
+<!-- @atindex @code{designated_init} -->
+
+<!-- @item designated_init -->
+
+#### `designated_init`
+
+Este atributo solo se puede aplicar a tipos de estructura.
+
+Indica que cualquier inicialización de un objeto de ese tipo debe utilizar inicializadores designados en vez de posicionales. Permite indicar que la disposición de la estructura podría cambiar, de modo que depender de las posiciones puede hacer que el código deje de funcionar en el futuro.
+
+GCC emite por defecto las advertencias de este atributo. Para suprimirlas, utilícese `-Wno-designated-init`.
+
+<!-- @atindex @code{error}
+@atindex @code{warning}
+@cindex functions that are supposed to be optimized away -->
+
+<!-- @item error ("@var{message}")
+@itemx warning ("@var{message}") -->
+
+#### `error ("message")`
+
+#### `warning ("message")`
+
+Estos atributos se aplican a funciones.
+
+Si se usa `error` o `warning` en una declaración de función y una llamada a ella no se suprime mediante la eliminación de código muerto u otras optimizaciones, se emite respectivamente un error o una advertencia que incluye `message`. Esto resulta útil para comprobar condiciones en tiempo de compilación, en especial junto con `__builtin_constant_p` y funciones en línea cuyos argumentos no se pueden verificar con técnicas como `extern char [(condition) ? 1 : -1];`.
+
+Se puede dejar la función sin definir para provocar un error de enlace, o definirla con un mensaje en una sección `.gnu.warning*`. Con estos atributos, se detecta el problema antes y se indica la ubicación exacta de la llamada, incluso con funciones en línea o cuando no se genera información de depuración.
+
+<!-- @atindex @code{expected_throw}
+@cindex functions that are expected to throw exceptions -->
+
+<!-- @item expected_throw -->
+
+#### `expected_throw`
+
+Este atributo se aplica a funciones.
+
+Indica que es más probable que la función lance o propague una excepción a que retorne, entre en un bucle infinito o finalice el programa.
+
+El compilador normalmente ignora esta indicación. Solo tiene efecto en funciones `noreturn` cuando se activa `-fharden-control-flow-redundancy` y no se anula `-fhardcfr-check-noreturn-calls=not-always`.
+
+<!-- @atindex @code{externally_visible} -->
+
+<!-- @item externally_visible -->
+
+#### `externally_visible`
+
+Este atributo se aplica a variables globales y funciones.
+
+Anula el efecto de `-fwhole-program`, de modo que el objeto sigue siendo visible fuera de la unidad de compilación actual.
+
+Si se usa `-fwhole-program` junto con `-flto` y se utiliza `gold` como complemento del enlazador, `externally_visible` se añade automáticamente a las funciones a las que se accede desde fuera de los objetos LTO, según el archivo de resolución generado por `gold`. Todavía no se aplica a variables por un problema de `gold`. Con enlazadores que no generan ese archivo, aún es necesario añadir `externally_visible` de forma explícita.
+
+<!-- @atindex @code{fallthrough}
+@cindex fallthrough in switch statements
+@cindex switch statement fallthrough -->
+
+<!-- @item fallthrough -->
+
+#### `fallthrough`
+
+Este atributo de sentencia solo puede aparecer como declaración de atributo.
+
+`fallthrough` sirve como sentencia de paso al caso siguiente. Indica al compilador que el paso de una sentencia a otra etiqueta `case` o definida por el usuario dentro de un switch es intencionado y que no se debe emitir `-Wimplicit-fallthrough`. Puede aparecer a lo sumo una vez en cada lista de atributos y no se puede combinar con otros atributos. Solo se admite en una sentencia switch, después de una sentencia y antes de la etiqueta case siguiente según el flujo lógico, o de una etiqueta definida por el usuario. En otro lugar, el compilador emite un error.
+
+El ejemplo utiliza `fallthrough` para indicar que no se debe emitir `-Wimplicit-fallthrough`:
+
+```c
+switch (cond)
+  {
+  case 1:
+    bar (1);
+    __attribute__((fallthrough));
+  case 2:
+    ...
+  }
+```
+
+<!-- @atindex @code{fd_arg}
+@atindex @code{fd_arg_read}
+@atindex @code{fd_arg_write}
+@cindex functions that take file descriptor arguments -->
+
+<!-- @item fd_arg (@var{N})
+@itemx fd_arg_read (@var{N})
+@itemx fd_arg_write (@var{N}) -->
+
+#### `fd_arg (N)`
+
+#### `fd_arg_read (N)`
+
+#### `fd_arg_write (N)`
+
+Estos atributos pueden aplicarse a funciones que reciben un descriptor de archivo abierto en el argumento indicado por `N`.
+
+`fd_arg` indica que el descriptor de archivo pasado no debe haberse cerrado. Con el analizador activado mediante `-fanalyzer`, se puede emitir `-Wanalyzer-fd-use-after-close` si se detecta una ruta de código que llama a una función con este atributo pasando un descriptor cerrado.
+
+También indica que se debe comprobar la validez del descriptor antes de utilizarlo. Por ello, el analizador puede emitir `-Wanalyzer-fd-use-without-check` si detecta una ruta que llama a una función con este atributo pasando un descriptor cuya validez no se ha comprobado.
+
+`fd_arg_read` es igual que `fd_arg` salvo que la función puede leer del descriptor, por lo que este no se debe haber abierto para solo escritura.
+
+El analizador puede emitir `-Wanalyzer-access-mode-mismatch` al detectar una ruta en la que se pasa a una función con este atributo un descriptor abierto con `O_WRONLY`.
+
+De forma análoga, `fd_arg_write` es igual que `fd_arg` salvo que el analizador puede emitir `-Wanalyzer-access-mode-mismatch` si detecta una ruta en la que se pasa a una función con este atributo un descriptor abierto con `O_RDONLY`.
+
+<!-- @cindex @code{flag_enum} type attribute -->
+
+<!-- @item flag_enum -->
+
+#### `flag_enum`
+
+Este atributo se puede aplicar a un tipo enumerado.
+
+Indica que sus enumeradores se usan en operaciones bit a bit. Así, por ejemplo, `-Wswitch` no debe advertir de un `case` que corresponda a una combinación bit a bit de enumeradores.
+
+<!-- @atindex @code{flatten}
+@cindex inlining
+@cindex function inlining -->
+
+<!-- @item flatten -->
+
+#### `flatten`
+
+Este atributo se aplica a funciones.
+
+La integración de llamadas en el cuerpo de una función suele estar limitada. Con este atributo se integran en línea todas las llamadas que contiene la función, incluidas las introducidas por esa integración, siempre que sea posible. Esto no incluye las llamadas recursivas a la propia función. No se integran funciones declaradas `noinline` o similares. Que la función en sí se considere para integración en línea depende de su tamaño y de los parámetros de integración vigentes.
+
+<!-- @atindex @code{format}
+@cindex functions with @code{printf}, @code{scanf}, @code{strftime} or @code{strfmon} style arguments
+@cindex functions that have format string arguments
+@opindex Wformat -->
+
+<!-- @item format (@var{archetype}, @var{string-index}, @var{first-to-check}) -->
+
+#### `format (archetype, string-index, first-to-check)`
+
+`format` se aplica a funciones.
+
+Indica que la función recibe argumentos al estilo de `printf`, `scanf`, `strftime` o `strfmon`, cuyos tipos deben comprobarse frente a una cadena de formato. Por ejemplo:
+
+```c
+[[gnu::format (printf, 2, 3)]]
+extern int
+my_printf (void *my_object, const char *my_format, ...);
+```
+
+Esto hace que el compilador compruebe que los argumentos de las llamadas a `my_printf` concuerden con el argumento `my_format`, una cadena de formato al estilo de `printf`.
+
+`archetype` determina cómo se interpreta la cadena de formato. Los arquetipos válidos incluyen `printf`, `scanf`, `strftime`, `gnu_printf`, `gnu_scanf`, `gnu_strftime` y `strfmon`. También pueden utilizarse `__printf__`, `__scanf__`, `__strftime__` y `__strfmon__`. Los valores como `printf` se refieren a los formatos admitidos por la biblioteca de ejecución de C del sistema; los precedidos de `gnu_` siempre se refieren a los de la biblioteca de C de GNU.
+
+<!-- @anchor{Target Format Checks} -->
+
+En objetivos MinGW y Microsoft Windows también están presentes `ms_printf`, `ms_scanf` y `ms_strftime`. El prefijo `ms_` indica los formatos aceptados por `msvcrt.dll`.
+
+<!-- @anchor{Solaris Format Checks} -->
+
+Los objetivos Solaris admiten también `cmn_err` (o `__cmn_err__`). `cmn_err` acepta un subconjunto de las conversiones estándar de `printf` y la conversión `%b`, de dos argumentos, para mostrar campos de bits. Consúltese la página de manual de Solaris de `cmn_err`.
+
+<!-- @anchor{Darwin Format Checks} -->
+
+Los objetivos Darwin admiten también `CFString` (o `__CFString__`) en el atributo `format`. Se comprueba que las declaraciones que usan el arquetipo tengan sintaxis y tipos de argumento correctos. Actualmente no se analiza la cadena de formato en sí ni se comprueban contra ella los argumentos de las llamadas a esas funciones.
+
+En los dialectos Objective-C se reconoce también `NSString` (o `__NSString__`) en el mismo contexto. Se comprueba que las declaraciones que incluyen estos atributos de formato tengan una sintaxis correcta, pero el resultado de comprobar esas cadenas aún no se ha definido y esta versión del compilador no realiza dicha comprobación.
+
+<!-- Bloque 0188, extend.texi 2942–3139 -->
+
+`string-index` indica qué argumento contiene la cadena de formato (la numeración empieza en 1), mientras que `first-to-check` indica el primer argumento que debe comprobarse frente a la cadena de formato. Para funciones cuyos argumentos no están disponibles para comprobarlos (como `vprintf`), indíquese cero en el tercer parámetro. En ese caso, el compilador solo comprueba la coherencia de la cadena de formato. Para los formatos `strftime`, el tercer parámetro debe ser cero. Los métodos no estáticos de C++ tienen un argumento `this` implícito, por lo que, al indicar `string-index` y `first-to-check`, sus argumentos explícitos se cuentan desde dos, no desde uno.
+
+En el ejemplo anterior, la cadena de formato (`my_format`) es el segundo argumento de `my_print` y los argumentos que se comprueban comienzan en el tercero, de modo que los parámetros correctos del atributo son 2 y 3.
+
+<!-- @opindex ffreestanding
+@opindex fno-builtin -->
+
+`format` permite identificar las funciones propias que reciben cadenas de formato como argumentos para que GCC detecte errores en sus llamadas. Salvo que se utilice `-ffreestanding` o `-fno-builtin`, el compilador siempre comprueba los formatos de `printf`, `fprintf`, `sprintf`, `scanf`, `fscanf`, `sscanf`, `strftime`, `vprintf`, `vfprintf` y `vsprintf` de la biblioteca estándar cuando se solicitan estas advertencias mediante `-Wformat`. No hace falta modificar `stdio.h`. En el modo C99 se comprueban también `snprintf`, `vsnprintf`, `vscanf`, `vfscanf` y `vsscanf`. Salvo en los modos de conformidad estricta con el estándar de C, también se comprueban la función X/Open `strfmon` y `printf_unlocked` y `fprintf_unlocked`. Véanse las [opciones del dialecto C](03-04-dialecto-c.md).
+
+<!-- @atindex @code{format_arg}
+@cindex functions that have format string arguments
+@opindex Wformat-nonliteral -->
+
+<!-- @item format_arg (@var{string-index}) -->
+
+#### `format_arg (string-index)`
+
+`format_arg` se aplica a funciones.
+
+Indica que la función toma una o más cadenas de formato destinadas a una función al estilo de `printf`, `scanf`, `strftime` o `strfmon` y las modifica, por ejemplo, para traducirlas a otro idioma. El resultado se puede pasar a una función de ese mismo estilo, con los demás argumentos que se habrían usado con la cadena sin modificar. Se pueden aplicar varios atributos `format_arg` a una misma función, cada uno de los cuales designa un parámetro distinto como cadena de formato. Por ejemplo:
+
+```c
+extern char *
+my_dgettext (char *my_domain, const char *my_format)
+      __attribute__ ((format_arg (2)));
+```
+
+Esto hace que se compruebe la coherencia de los argumentos en las llamadas a funciones del tipo `printf`, `scanf`, `strftime` o `strfmon` cuya cadena de formato procede de una llamada a `my_dgettext`, tomando como referencia la cadena `my_format`. Sin `format_arg`, el compilador solo sabría que la cadena no es constante. Eso generaría una advertencia con `-Wformat-nonliteral`, pero no permitiría comprobar las llamadas.
+
+En las llamadas a una función declarada con varios atributos `format_arg`, cada uno con un argumento distinto, los argumentos efectivos correspondientes se comprueban frente a todas las cadenas de formato designadas. Esta función está pensada para las funciones GNU de la familia `ngettext`.
+
+`string-index` identifica el argumento que contiene la cadena de formato (empezando en uno). Dado el argumento `this` implícito de los métodos no estáticos de C++, los argumentos explícitos de estos se cuentan desde dos.
+
+`format_arg` permite identificar funciones propias que modifican cadenas de formato, de modo que GCC pueda comprobar las llamadas a funciones del tipo `printf`, `scanf`, `strftime` o `strfmon` cuyos operandos proceden de una de esas funciones. El compilador trata siempre `gettext`, `dgettext` y `dcgettext` de este modo, salvo que se solicite conformidad estricta con ISO C mediante `-ansi` o la opción `-std` apropiada, o se use `-ffreestanding` o `-fno-builtin`. Véanse las [opciones del dialecto C](03-04-dialecto-c.md).
+
+En los dialectos Objective-C, `format_arg` puede referirse a una referencia `NSString` por compatibilidad con `format`.
+
+En Darwin también se pueden usar `CFStringRefs`, definidos en las cabeceras `CoreFoundation`, como argumentos de formato. Es probable que esas cabeceras solo estén disponibles en instalaciones Darwin (OSX). En ellas, la documentación de XCode y del sistema describe `CFString`, `CFStringRefs` y sus funciones asociadas.
+
+<!-- @atindex @code{gnu_inline}
+@cindex inlining
+@cindex function inlining -->
+
+<!-- @item gnu_inline -->
+
+#### `gnu_inline`
+
+Este atributo se aplica a funciones.
+
+Debe usarse en una función declarada también con `inline`. Indica a GCC que trate la función como si se hubiera definido en modo gnu90, incluso al compilar en modo C99 o gnu99.
+
+Si la función está declarada `extern`, esta definición solo sirve para la integración en línea. No se compila nunca como función independiente, ni siquiera si se toma expresamente su dirección. Esa dirección se convierte en una referencia externa, como si la función se hubiera declarado pero no definido. El efecto se parece al de una macro. Para usarlo, colóquese en una cabecera una definición con el atributo y, en un archivo de biblioteca, otra copia de la función sin `extern`. La definición de la cabecera hace que la mayoría de las llamadas se integren en línea. Los usos que queden se refieren a la única copia de la biblioteca. Las dos definiciones no tienen que ser idénticas, aunque el programa puede comportarse de forma extraña si no tienen el mismo efecto.
+
+En C, si la función no es `extern` ni `static`, además de integrarse en línea cuando sea posible, se compila como función independiente.
+
+Así trataba tradicionalmente GCC las funciones declaradas `inline`. Como ISO C99 asigna a `inline` una semántica distinta, este atributo se ofrece como medida de transición y por su utilidad propia. Está disponible desde GCC 4.1.3. Puede usarse si está definida alguna de las macros del preprocesador `__GNUC_GNU_INLINE__` o `__GNUC_STDC_INLINE__`. Véanse las [funciones en línea](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Inline.html).
+
+En C++, el atributo no depende en absoluto de `extern`, pero sigue haciendo falta `inline` para activar su comportamiento especial.
+
+<!-- @atindex @code{hardbool}
+@cindex hardened boolean types -->
+
+<!-- @item hardbool
+@itemx hardbool (@var{false_value})
+@itemx hardbool (@var{false_value}, @var{true_value}) -->
+
+#### `hardbool`
+
+#### `hardbool (false_value)`
+
+#### `hardbool (false_value, true_value)`
+
+Este atributo se puede aplicar a tipos enteros en C.
+
+`hardbool` introduce tipos booleanos reforzados. Convierte el tipo entero en uno de comportamiento booleano, con el mismo tamaño y precisión, que utiliza los valores indicados para representar `false` y `true`. Internamente es un tipo enumerado. Su comportamiento observable es como el de `_Bool`, salvo por sus representaciones internas estrictas, comprobadas en tiempo de ejecución.
+
+Si se omite `true_value`, se usa la negación bit a bit de `false_value`. Si se omite `false_value`, se usa cero. Los dos valores de representación indicados deben ser distintos al convertirlos al tipo entero original. Se rechazan los campos de bits más estrechos si ya no permiten distinguir las representaciones.
+
+Estos valores se convierten automáticamente a `_Bool`, momento en que las representaciones elegidas se corresponden con los valores de `_Bool`. Si no se puede determinar durante la compilación si el valor representado es `false_value` o `true_value`, la verificación en tiempo de ejecución llama a `__builtin_trap` cuando no es ninguno de los dos. Esto es lo que convierte estos tipos en booleanos reforzados.
+
+Convertir explícita o implícitamente un tipo escalar a uno de estos tipos equivale a convertir primero a `_Bool` y después asignar a `false` y `true` sus representaciones `false_value` y `true_value`, respectivamente.
+
+```c
+typedef char __attribute__ ((__hardbool__ (0x5a))) hbool;
+hbool first = 0;       /* False, stored as (char)0x5a.  */
+hbool second = !first; /* True, stored as ~(char)0x5a.  */
+
+static hbool zeroinit; /* False, stored as (char)0x5a.  */
+auto hbool uninit;     /* Undefined, may trap.  */
+```
+
+Al inicializar a cero una variable o campo booleano reforzado (normalmente en almacenamiento estático), el cero implícito se convierte a `_Bool` y después al tipo booleano reforzado. El valor inicial es, por tanto, la representación reforzada de `false`, y su uso está bien definido. Esto no ocurre con variables y campos sin inicializar (normalmente en almacenamiento automático o dinámico): tienen valores indeterminados y usarlos provoca comportamiento indefinido. Pueden provocar o no una trampa, según los bits del almacenamiento (re)utilizado, si los hay, y las optimizaciones que el compilador puede efectuar al considerar indefinido el uso de valores sin inicializar.
+
+<!-- Bloque 0189, extend.texi 3140–3370 -->
+
+Con `-ftrivial-auto-var-init`, los patrones de bits usados como inicializadores *no* se convierten a tipos `hardbool`. Así, utilizar una variable `hardbool` inicializada implícitamente por `-ftrivial-auto-var-init` puede provocar una trampa si las representaciones elegidas para `false` y `true` no coinciden con el inicializador.
+
+Como la extensión solo está disponible en C, la interoperabilidad con otros lenguajes puede ser difícil. Debería interoperar con booleanos de Ada del mismo tamaño y con cláusulas de representación equivalentes, y con enumeraciones o tipos enteros de otros lenguajes que correspondan al tipo entero elegido en C.
+
+<!-- @atindex @code{ifunc}
+@cindex indirect functions
+@cindex functions that are dynamically resolved -->
+
+<!-- @item ifunc ("@var{resolver}") -->
+
+#### `ifunc ("resolver")`
+
+Este atributo se aplica a funciones.
+
+`ifunc` marca una función como indirecta por medio de `STT_GNU_IFUNC`, un tipo de símbolo que amplía el estándar ELF. Permite resolver dinámicamente el valor del símbolo durante la carga y elegir una versión optimizada de la rutina según el procesador u otras características del sistema conocidas entonces. Para utilizar el atributo, defínanse primero las funciones de implementación disponibles y un resolutor que devuelva un puntero a la implementación seleccionada. Las declaraciones de las implementaciones deben coincidir con la API de la función que implementan. El resolutor debe declararse como una función sin argumentos que devuelve un puntero a una función del mismo tipo que la implementación. Por ejemplo:
+
+```c
+void *my_memcpy (void *dst, const void *src, size_t len)
+{
+  ...
+  return dst;
+}
+
+static void * (*resolve_memcpy (void))(void *, const void *, size_t)
+{
+  return my_memcpy; // we will just always select this routine
+}
+```
+
+La cabecera exportada que declara la función que llama el usuario contendría:
+
+```c
+extern void *memcpy (void *, const void *, size_t);
+```
+
+Así se puede llamar a `memcpy` como a cualquier otra función, sin conocer su implementación. Por último, la función indirecta debe definirse en la misma unidad de traducción que el resolutor:
+
+```c
+void *memcpy (void *, const void *, size_t)
+     __attribute__ ((ifunc ("resolve_memcpy")));
+```
+
+En C++, `ifunc` recibe una cadena con el nombre decorado del resolutor. Un resolutor de una función miembro no estática de una clase `C` debe declararse como una función que devuelve un puntero a una función no miembro. Esta toma un puntero a `C` como primer argumento, seguido de los argumentos de la función de implementación. G++ comprueba las signaturas y emite `-Wattribute-alias` si no coinciden. Para suprimir la advertencia de la conversión necesaria de puntero a función miembro de implementación a puntero a la función no miembro correspondiente, utilícese `-Wno-pmf-conversions`. Por ejemplo:
+
+```c
+class S
+{
+private:
+  int debug_impl (int);
+  int optimized_impl (int);
+
+  typedef int Func (S*, int);
+
+  static Func* resolver ();
+public:
+
+  int interface (int);
+};
+
+int S::debug_impl (int) { /* ... */ }
+int S::optimized_impl (int) { /* ... */ }
+
+S::Func* S::resolver ()
+{
+  int (S::*pimpl) (int)
+    = getenv ("DEBUG") ? &S::debug_impl : &S::optimized_impl;
+
+  // Cast triggers -Wno-pmf-conversions.
+  return reinterpret_cast<Func*>(pimpl);
+}
+
+int S::interface (int) __attribute__ ((ifunc ("_ZN1S8resolverEv")));
+```
+
+Las funciones indirectas no pueden ser débiles. Esta función requiere Binutils 2.20.1 o posterior y la versión 2.11.1 de la biblioteca de C de GNU.
+
+<!-- @atindex @code{interrupt_handler}
+@atindex @code{interrupt}
+@cindex interrupt handlers
+@cindex functions that handle interrupts -->
+
+<!-- @item interrupt
+@itemx interrupt_handler -->
+
+#### `interrupt`
+
+#### `interrupt_handler`
+
+Estos atributos se aplican a funciones.
+
+Muchos generadores de código de GCC admiten atributos que marcan una función como manejador de interrupciones. Indican al compilador que genere secuencias de entrada y salida distintas de las de las funciones ordinarias. La sintaxis y el comportamiento exactos dependen del objetivo; véanse los apartados siguientes para más detalles.
+
+<!-- @atindex @code{leaf} -->
+
+<!-- @item leaf -->
+
+#### `leaf`
+
+Este atributo se aplica a funciones.
+
+Las llamadas a funciones externas `leaf` solo pueden volver a la unidad de compilación actual mediante un retorno o el manejo de excepciones. En particular, una función hoja no puede invocar funciones de retrollamada que se le hayan pasado desde la unidad, llamar directamente a funciones que la unidad exporte ni saltar a ella mediante `longjmp`. Sí puede llamar a funciones de otras unidades de compilación, por lo que no es necesariamente hoja en el sentido de no contener ninguna llamada.
+
+El atributo está pensado para mejorar el análisis del flujo de datos de funciones de biblioteca. Indica al compilador que la función hoja no puede utilizar ni modificar los datos que no escapan de la unidad de compilación actual. Por ejemplo, `sin` es hoja, pero `qsort` no.
+
+Una función hoja puede ejecutar indirectamente un manejador de señales definido en la unidad de compilación actual que use variables estáticas. Asimismo, con resolución diferida de símbolos, puede invocar una función indirecta cuyo resolutor o implementación esté en la unidad actual y use variables estáticas. No hay una forma conforme al estándar de escribir ese manejador, resolutor o implementación. Lo mejor es eliminar `leaf` o marcar `volatile` todas esas variables estáticas. Por último, en sistemas ELF que permiten la interposición de símbolos, debe evitarse que las funciones definidas en la unidad actual se interpongan inesperadamente sobre otros símbolos según el modo de conformidad y las macros de selección de características: se introduciría una retrollamada inadvertida.
+
+El atributo no afecta a las funciones definidas en la unidad actual. Así resulta sencillo unir varias unidades de compilación, por ejemplo mediante optimización durante el enlace. Por ese motivo no se admite en tipos para anotar llamadas indirectas.
+
+<!-- @atindex @code{malloc}
+@cindex functions that behave like malloc -->
+
+<!-- @item malloc
+@itemx malloc (@var{deallocator})
+@itemx malloc (@var{deallocator}, @var{ptr-index}) -->
+
+#### `malloc`
+
+#### `malloc (deallocator)`
+
+#### `malloc (deallocator, ptr-index)`
+
+Este atributo se aplica a funciones.
+
+`malloc` indica que la función se comporta como `malloc`: el puntero `P` que devuelve no puede ser alias de ningún otro puntero válido al retornar la función, y el almacenamiento al que apunta no contiene punteros a objetos válidos. Además, GCC predice que la función devuelve un puntero no nulo en la mayoría de los casos.
+
+De manera independiente, la forma con uno o dos argumentos asocia `deallocator` como función adecuada para liberar los punteros devueltos por la función de tipo `malloc`. `ptr-index` identifica la posición del argumento al que se pasa el puntero en una llamada a `deallocator` para liberarlo.
+
+La forma sin argumentos está pensada para mejorar la optimización al aprovechar la propiedad de ausencia de alias. Funciones como `malloc` y `calloc` la tienen porque devuelven un puntero a almacenamiento recién obtenido, sin inicializar o puesto a cero. No es el caso de `realloc`, que puede devolver punteros a almacenamiento que contiene punteros a objetos ya existentes. Como además se supone que estas funciones rara vez devuelven nulo, sus llamantes se pueden optimizar sobre esa base.
+
+Asociar un `deallocator` permite diagnosticar con opciones como `-Wmismatched-dealloc` llamadas a funciones de asignación y liberación que no hacen pareja. También permite detectar intentos de liberar objetos no asignados dinámicamente mediante `-Wfree-nonheap-object`. Para indicar ambas propiedades (ausencia de alias y asignación con función de liberación asociada) se necesitan la forma simple del atributo y la forma con el argumento `deallocator`. Una función puede asignar y liberar. Como integrar en línea una de las funciones asociadas y no la otra podría aparentar un desajuste, esta forma de `malloc` no se admite en funciones declaradas en línea e impide integrar en línea tanto la función de asignación como la de liberación.
+
+Por ejemplo, además de indicar que las funciones devuelven punteros que no son alias de otros, las declaraciones siguientes establecen que `fclose` puede liberar los punteros devueltos por todas las funciones excepto `popen`, y que `pclose` es la única función adecuada para liberar los devueltos por `popen`. Las funciones de liberación deben declararse antes de mencionarlas en el atributo.
+
+```c
+int fclose (FILE*);
+int pclose (FILE*);
+
+[[gnu::malloc, gnu::malloc (fclose, 1)]]
+  FILE* fdopen (int, const char*);
+[[gnu::malloc, gnu::malloc (fclose, 1)]]
+  FILE* fopen (const char*, const char*);
+[[gnu::malloc, gnu::malloc (fclose, 1)]]
+  FILE* fmemopen(void *, size_t, const char *);
+[[gnu::malloc, gnu::malloc (fclose, 1)]]
+  FILE* popen (const char*, const char*);
+[[gnu::malloc, gnu::malloc (fclose, 1)]]
+  FILE* tmpfile (void);
+```
+
+Las advertencias de `-fanalyzer` tienen en cuenta las parejas de asignación y liberación marcadas con `malloc`. En particular:
+
+<!-- @itemize @bullet -->
+
+<!-- Bloque 0190, extend.texi 3371–3648 -->
+
+- El analizador emite `-Wanalyzer-mismatching-deallocation` si hay una ruta de ejecución que pasa el resultado de una llamada de asignación a una función de liberación que no le corresponde.
+
+- El analizador emite `-Wanalyzer-double-free` si hay una ruta de ejecución que pasa el mismo valor más de una vez a una llamada de liberación.
+
+- El analizador considera que una asignación puede fallar y devolver nulo. Si hay rutas que desreferencian el resultado sin comprobarlo o lo pasan a una función que requiere un argumento no nulo, emite respectivamente `-Wanalyzer-possible-null-dereference` o `-Wanalyzer-possible-null-argument`. Si la función de asignación nunca devuelve nulo, se pueden suprimir esas advertencias con `__attribute__ ((returns_nonnull))`. Por ejemplo:
+
+  ```c
+  char *xstrdup (const char *)
+    __attribute__((malloc (free), returns_nonnull));
+  ```
+
+- El analizador emite `-Wanalyzer-use-after-free` si hay una ruta que utiliza la memoria después de liberarla mediante una llamada a la que se pasa su puntero.
+
+- El analizador emite `-Wanalyzer-malloc-leak` si hay una ruta en la que se pierde el resultado de una asignación sin pasarlo a la función de liberación.
+
+- El analizador emite `-Wanalyzer-free-of-non-heap` si se usa una función de liberación sobre una variable global o de la pila.
+
+<!-- @end itemize -->
+
+El analizador supone que las funciones de liberación aceptan el puntero nulo sin problemas. De no ser así, se puede marcar la función con `__attribute__((nonnull))` para que `-fanalyzer` emita `-Wanalyzer-possible-null-argument` en las rutas que la llamen con un argumento nulo.
+
+<!-- @atindex @code{may_alias}
+@cindex pointer aliasing -->
+
+<!-- @item may_alias -->
+
+#### `may_alias`
+
+`may_alias` se aplica a declaraciones de tipos puntero.
+
+Los accesos a través de punteros a tipos con este atributo no están sujetos al análisis de alias basado en tipos. Se supone, en cambio, que pueden ser alias de objetos de cualquier otro tipo. En el contexto de C99 6.5, párrafo 7, se trata un valor l que desreferencia uno de estos punteros como si tuviera un tipo carácter. Véase `-fstrict-aliasing` para más información. La extensión sirve para algunas API vectoriales en las que los punteros a un tipo vectorial pueden ser alias de punteros a otro.
+
+Un objeto de un tipo con este atributo no tiene una semántica especial.
+
+Ejemplo de uso:
+
+```c
+typedef short __attribute__ ((__may_alias__)) short_a;
+
+int
+main (void)
+{
+  int a = 0x12345678;
+  short_a *b = (short_a *) &a;
+
+  b[1] = 0;
+
+  if (a == 0x12345678)
+    abort();
+
+  exit(0);
+}
+```
+
+Si se sustituye `short_a` por `short` en la declaración de la variable, el programa abortará al compilarlo con `-fstrict-aliasing`, opción activada de forma predeterminada con `-O2` o superior.
+
+<!-- @atindex @code{mode} -->
+
+<!-- @item mode (@var{mode}) -->
+
+#### `mode (mode)`
+
+Este atributo puede aplicarse a declaraciones de variables o tipos.
+
+Especifica el tipo de la declaración: el que corresponda a `mode`. Esto permite solicitar un tipo entero o de coma flotante según su anchura.
+
+Véase [Modos de máquina](https://gcc.gnu.org/onlinedocs/gccint/Machine-Modes.html) para las palabras clave disponibles para `mode`. También se puede indicar `byte` o `__byte__` para el modo de entero de un byte, `word` o `__word__` para el de entero de una palabra, y `pointer` o `__pointer__` para el modo de representación de punteros.
+
+<!-- @atindex @code{musttail}
+@cindex tail recursion
+@cindex functions that return via tail call -->
+
+<!-- @item musttail -->
+
+#### `musttail`
+
+Este atributo se puede aplicar a una sentencia `return` cuya expresión de valor devuelto sea una llamada a función.
+
+Afirma que la llamada debe ser una llamada de cola sin asignación adicional de espacio en la pila. Así se puede usar recursión de cola para implementar bucles de larga duración sin acumular espacio de pila.
+
+```c
+[[gnu::musttail]] return foo();
+```
+
+```c
+__attribute__((musttail)) return bar();
+```
+
+Si el compilador no puede generar una llamada de cola `musttail`, informa de un error. Algunos objetivos pueden no admitir llamadas de cola en absoluto. `musttail` afirma que la duración de las variables automáticas, los parámetros de función y los temporales puede terminar antes de la instrucción de llamada, salvo si requieren destrucción no trivial. Acceder a ellos desde la función llamada tiene comportamiento indefinido. Activar `-O1` o `-O2` puede favorecer la generación de llamadas de cola.
+
+```c
+int foo (int *);
+void bar (int *);
+struct S { S (); ~S (); int s; };
+
+int
+baz (int *x)
+{
+  if (*x == 1)
+    {
+      int a = 42;
+      /* The call is a tail call (would not be without the
+         attribute).  Dereferencing the pointer in the callee is
+         undefined behavior, and there is a warning emitted
+         for this by default (-Wmusttail-local-addr).  */
+      [[gnu::musttail]] return foo (&a);
+    }
+  else if (*x == 2)
+    {
+      int a = 42;
+      bar (&a);
+      /* The call is a tail call (would not be without the
+         attribute).  If bar stores the pointer anywhere, dereferencing
+         it in foo is undefined behavior.  There is a warning
+         emitted for this with -Wextra, which implies
+         -Wmaybe-musttail-local-addr.  */
+      [[gnu::musttail]] return foo (nullptr);
+    }
+  else
+    {
+      S s;
+      /* The s variable requires non-trivial destruction which ought
+         to be performed after the foo call returns, so this is
+         rejected.  */
+      [[gnu::musttail]] return foo (&s.s);
+    }
+}
+```
+
+Para evitar `-Wmaybe-musttail-local-addr` en el caso `*x == 2` y en casos similares, si es posible, conviene definir las variables que puedan escapar en un ámbito separado que termine antes de la sentencia return. Así queda claro que la variable ya no existe durante la llamada:
+
+```c
+  else if (*x == 2)
+    {
+      {
+        int a = 42;
+        bar (&a);
+      }
+      /* The call is a tail call (would not be without the
+         attribute).  If bar stores the pointer anywhere, dereferencing
+         it in foo is undefined behavior even without tail call
+         optimization, and there is no warning.  */
+      [[gnu::musttail]] return foo (nullptr);
+    }
+```
+
+No se puede evitar la advertencia de esta forma si la variable que puede escapar es un argumento de la función, pues su ámbito abarca toda la función.
+
+<!-- @atindex @code{naked}
+@cindex naked functions
+@cindex functions that do not have prologue/epilogue code -->
+
+<!-- @item naked -->
+
+#### `naked`
+
+Este atributo se aplica a funciones.
+
+Permite que el compilador construya la declaración necesaria mientras que el cuerpo de la función se escribe en ensamblador. El compilador no genera prólogo ni epílogo para la función. Solo se pueden utilizar con seguridad sentencias `asm` básicas en funciones `naked`. Véase [Ensamblador básico](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Basic-Asm.html). Puede parecer que funcionan las sentencias `asm` extendidas o una mezcla de `asm` básico y C, pero no funcionan de manera fiable y no se admiten.
+
+No todos los objetivos admiten el atributo. Entre los que sí lo admiten figuran ARC, ARM, AVR, BPF, C-SKY, MCORE, MSP430, NDS32, RISC-V, RL78, RX y x86.
+
+<!-- @atindex @code{no_icf} -->
+
+<!-- @item no_icf -->
+
+#### `no_icf`
+
+Este atributo se puede aplicar a funciones o variables.
+
+Impide combinar la entidad con otra función o variable semánticamente equivalente.
+
+<!-- @atindex @code{no_instrument_function}
+@cindex functions that should not be instrumented
+@cindex function instrumentation
+@opindex finstrument-functions
+@opindex p
+@opindex pg -->
+
+<!-- @item no_instrument_function -->
+
+#### `no_instrument_function`
+
+Este atributo se aplica a funciones.
+
+Con `-finstrument-functions`, `-p` o `-pg` se generan llamadas a funciones de perfilado a la entrada y la salida de la mayoría de las funciones compiladas. Las funciones a las que se aplica este atributo no se instrumentan de ese modo.
+
+<!-- @cindex @code{no_profile_instrument_function} function attribute -->
+
+<!-- @item no_profile_instrument_function -->
+
+#### `no_profile_instrument_function`
+
+Este atributo se aplica a funciones.
+
+`no_profile_instrument_function` indica al compilador que no instrumente el código para la optimización guiada por perfiles.
+
+<!-- @atindex @code{no_reorder} -->
+
+<!-- @item no_reorder -->
+
+#### `no_reorder`
+
+Este atributo se aplica a funciones o variables.
+
+Las funciones y variables marcadas `no_reorder` no se reordenan entre sí ni respecto de sentencias de ensamblador de nivel superior en el ejecutable. El orden efectivo depende de la línea de órdenes del enlazador. Su efecto se parece al de `-fno-toplevel-reorder`, pero solo se aplica a los símbolos marcados.
+
+<!-- @cindex @code{no_sanitize} function attribute
+@cindex functions that should not be sanitized -->
+
+<!-- @item no_sanitize ("@var{sanitize_option}") -->
+
+#### `no_sanitize ("sanitize_option")`
+
+Este atributo se aplica a funciones.
+
+`no_sanitize` indica al compilador que no aplique la instrumentación de comprobación de las opciones mencionadas en `sanitize_option`. Se puede proporcionar una lista de valores aceptados por `-fsanitize`.
+
+```c
+void __attribute__ ((no_sanitize ("alignment", "object-size")))
+f () { /* Do something. */; }
+void __attribute__ ((no_sanitize ("alignment,object-size")))
+g () { /* Do something. */; }
+```
+
+<!-- @atindex @code{no_sanitize_address}
+@cindex functions that should not be sanitized -->
+
+<!-- Bloque 0191, extend.texi 3649–3887 -->
+
+<!-- @item no_sanitize_address
+@itemx no_address_safety_analysis -->
+
+#### `no_sanitize_address`
+
+#### `no_address_safety_analysis`
+
+Estos atributos se aplican a funciones.
+
+`no_sanitize_address` indica que, al compilar con `-fsanitize=address`, no deben instrumentarse los accesos a memoria de la función.
+
+`no_address_safety_analysis` es un alias en desuso de `no_sanitize_address`. El código nuevo debe utilizar `no_sanitize_address`.
+
+<!-- @cindex @code{no_sanitize_coverage} function attribute
+@cindex functions that should not be sanitized -->
+
+<!-- @item no_sanitize_coverage -->
+
+#### `no_sanitize_coverage`
+
+Este atributo se aplica a funciones.
+
+`no_sanitize_coverage` indica que no se debe instrumentar el código para el fuzzing guiado por cobertura (`-fsanitize-coverage`).
+
+<!-- @atindex @code{no_sanitize_thread}
+@cindex functions that should not be sanitized -->
+
+<!-- @item no_sanitize_thread -->
+
+#### `no_sanitize_thread`
+
+Este atributo se aplica a funciones.
+
+`no_sanitize_thread` indica que no se deben instrumentar los accesos a memoria de la función al compilar con `-fsanitize=thread`.
+
+<!-- @atindex @code{no_sanitize_undefined}
+@cindex functions that should not be sanitized -->
+
+<!-- @item no_sanitize_undefined -->
+
+#### `no_sanitize_undefined`
+
+Este atributo se aplica a funciones.
+
+`no_sanitize_undefined` indica que no se debe comprobar el comportamiento indefinido de la función al compilar con `-fsanitize=undefined`.
+
+<!-- @atindex @code{no_split_stack}
+@opindex fsplit-stack -->
+
+<!-- @item no_split_stack -->
+
+#### `no_split_stack`
+
+Este atributo se aplica a funciones.
+
+Con `-fsplit-stack` las funciones tienen un pequeño prólogo que decide si se divide la pila. Las funciones con `no_split_stack` no tienen ese prólogo, por lo que pueden ejecutarse con poco espacio de pila disponible.
+
+<!-- @atindex @code{no_stack_limit}
+@cindex stack protection
+@cindex functions that should not have stack limit checking -->
+
+<!-- @item no_stack_limit -->
+
+#### `no_stack_limit`
+
+Este atributo se aplica a funciones.
+
+Anula localmente `-fstack-limit-register` y `-fstack-limit-symbol`. Desactiva la comprobación del límite de pila en la función a la que se aplica.
+
+<!-- @atindex @code{no_stack_protector}
+@cindex stack protection
+@cindex functions that should not have stack protection -->
+
+<!-- @item no_stack_protector -->
+
+#### `no_stack_protector`
+
+Este atributo se aplica a funciones.
+
+Impide que GCC genere código de protección de la pila para la función.
+
+<!-- @atindex @code{noclone} -->
+
+<!-- @item noclone -->
+
+#### `noclone`
+
+Este atributo se aplica a funciones.
+
+Impide que la función sea candidata a clonación, un mecanismo para producir copias especializadas de funciones que actualmente se aplica mediante la propagación interprocedimental de constantes.
+
+<!-- @atindex @code{noinit}
+@cindex variables that should not be initialized -->
+
+<!-- @item noinit -->
+
+#### `noinit`
+
+Este atributo se aplica a variables.
+
+Las variables marcadas `noinit` no se inicializan en el código de arranque del entorno de ejecución de C ni en el cargador del programa. Omitir esta inicialización puede reducir el tiempo de arranque del programa.
+
+El atributo es específico de objetivos ELF y depende de que el guion de enlace coloque correctamente las secciones con prefijo `.noinit`.
+
+<!-- @atindex @code{noinline}
+@cindex inlining, suppressing
+@cindex function inlining, suppressing
+@cindex suppressing inlining -->
+
+<!-- @item noinline -->
+
+#### `noinline`
+
+Este atributo se aplica a funciones.
+
+Hace que no se considere la función para integración en línea. También desactiva algunas otras optimizaciones interprocedimentales. Para ese propósito es preferible `noipa`, que tiene un alcance mayor.
+
+<!-- @c Don't enumerate the optimizations by name here; we try to be
+@c future-compatible with this mechanism. -->
+
+Aunque una función esté declarada `noinline`, otras optimizaciones pueden eliminar las llamadas que no tienen efectos secundarios, incluso si se llega a ejecutar la llamada. Para evitar que se eliminen, colóquese:
+
+```c
+asm ("");
+```
+
+en la función llamada, como efecto secundario especial. Véase [Ensamblador extendido](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Extended-Asm.html).
+
+<!-- @atindex @code{noipa} -->
+
+<!-- @item noipa -->
+
+#### `noipa`
+
+Este atributo se aplica a funciones.
+
+Desactiva las optimizaciones interprocedimentales entre la función marcada y sus llamantes. Es como si no estuviera disponible el cuerpo al optimizar los llamantes ni estos al optimizar el cuerpo. Implica `noinline`, `noclone` y `no_icf`. No equivale, sin embargo, a una combinación de esos atributos: su fin es suprimir las optimizaciones interprocedimentales presentes y futuras, incluidas las que no tienen un atributo adecuado para desactivarlas por separado.
+
+<!-- @atindex @code{nonnull}
+@cindex functions that have non-null pointer arguments -->
+
+<!-- @item nonnull
+@itemx nonnull (@var{arg-index}, @dots{}) -->
+
+#### `nonnull`
+
+#### `nonnull (arg-index, ...)`
+
+`nonnull` se puede aplicar a una función que recibe al menos un argumento de tipo puntero.
+
+Indica que los argumentos señalados deben ser punteros no nulos. Por ejemplo:
+
+```c
+extern void *
+my_memcpy (void *dest, const void *src, size_t len)
+        __attribute__((nonnull (1, 2)));
+```
+
+Esto indica al compilador que, al llamar a `my_memcpy`, los argumentos `dest` y `src` deben ser no nulos.
+
+El atributo afecta tanto a las llamadas como a las definiciones de funciones.
+
+<!-- @itemize @bullet
+@end itemize -->
+
+En las llamadas a funciones:
+
+- Si el compilador determina que se pasa un puntero nulo en una posición marcada como no nula y `-Wnonnull` está activada, emite una advertencia. Véanse las [opciones de advertencias](03-09-advertencias.md).
+- Se puede indicar `-fisolate-erroneous-paths-attribute` para que GCC convierta en trampas las llamadas que pasan nulo en posiciones que exigen un puntero no nulo. Véanse las [opciones de optimización](03-12-optimizacion.md).
+- El compilador también puede optimizar basándose en que ciertos argumentos no pueden ser nulos. `-fno-delete-null-pointer-checks` desactiva estas optimizaciones. Véanse las [opciones de optimización](03-12-optimizacion.md).
+
+<!-- @itemize @bullet
+@end itemize -->
+
+En las definiciones de funciones:
+
+- Si el compilador determina que un parámetro marcado `nonnull` se compara con nulo y `-Wnonnull-compare` está activada, emite una advertencia. Véanse las [opciones de advertencias](03-09-advertencias.md).
+- El compilador también puede optimizar basándose en que los parámetros `nonnull` no pueden ser nulos. Actualmente, solo se puede evitar eliminando el atributo `nonnull`.
+
+Si no se indica `arg-index`, `nonnull` marca todos los argumentos de tipo puntero como no nulos. Por ejemplo, la siguiente declaración equivale a la anterior:
+
+```c
+extern void *
+my_memcpy (void *dest, const void *src, size_t len)
+        __attribute__((nonnull));
+```
+
+<!-- @atindex @code{nonnull_if_nonzero}
+@cindex functions that have non-null pointer arguments -->
+
+<!-- @item nonnull_if_nonzero (@var{arg-index}, @var{arg2-index})
+@itemx nonnull_if_nonzero (@var{arg-index}, @var{arg2-index}, @var{arg3-index}) -->
+
+#### `nonnull_if_nonzero (arg-index, arg2-index)`
+
+#### `nonnull_if_nonzero (arg-index, arg2-index, arg3-index)`
+
+Este atributo se puede aplicar a funciones que toman al menos un argumento de tipo puntero.
+
+`nonnull_if_nonzero` es una versión condicional de `nonnull`. Admite dos o tres argumentos. El primero es el índice de un argumento puntero que en algunos casos debe ser no nulo. El segundo es el índice de un argumento entero que no sea booleano. Si el entero es cero, el puntero puede ser nulo; si no es cero, el puntero debe ser no nulo. Si se indican tres argumentos, el tercero es el índice de otro argumento entero no booleano: el puntero puede ser nulo si uno u otro entero es cero; si ambos son distintos de cero, el puntero debe ser no nulo.
+
+```c
+[[gnu::nonnull (1, 2)]]
+extern void *
+my_memcpy (void *dest, const void *src, size_t len);
+
+[[gnu::nonnull_if_nonzero (1, 3),
+  gnu::nonnull_if_nonzero (2, 3)]]
+extern void *
+my_memcpy2 (void *dest, const void *src, size_t len);
+
+[[gnu::nonnull (4),
+  gnu::nonnull_if_nonzero (1, 2, 3)]]
+extern size_t
+my_fread (void *buf, size_t size, size_t count, FILE *stream);
+```
+
+Con estas declaraciones no son válidas las llamadas `my_memcpy (NULL, NULL, 0);`, `my_memcpy2 (NULL, NULL, 4);`, `my_fread(buf, 0, 0, NULL);` ni `my_fread(NULL, 1, 1, stream);`. En cambio, son válidas `my_memcpy2 (NULL, NULL, 0);`, `my_fread(NULL, 0, 0, stream);`, `my_fread(NULL, 0, 1, stream);` y `my_fread(NULL, 1, 0, stream);`. Este atributo debe usarse en declaraciones que contemplan una excepción, por ejemplo, cuando los tamaños son cero y se puede pasar nulo.
+
+<!-- @atindex @code{nonstring}
+@cindex nonstring character arrays
+@cindex character arrays, non-null-terminated -->
+
+**Punto de continuación:** bloque `0192`, desde la línea 3888 de `extend.texi`, inicio de la descripción de `nonstring`.
 
 ---
 
