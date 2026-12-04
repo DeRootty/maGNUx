@@ -63,6 +63,25 @@ Cada estudio atomizará operaciones, distinguirá el código del init de scripts
 
 El objetivo es una interfaz semiótica común con implementaciones o adaptaciones específicas, no ejecutar todos los init simultáneamente ni sustituir PID 1 en caliente sin pruebas. La presencia de cuatro nombres no basta: acreditar funciones, contratos, continuidad, aislamiento, autorización, fallos y recuperación en laboratorio. Distinguir compatibilidad de arranque de conmutación operativa entre identidades; esta última permanece inactiva en el Zalty inicial de identidad única.
 
+## 7. Ruta de desarrollo: soporte técnico sin proveedor cautivo
+
+**Estado: ruta de desarrollo aprobada; prueba de laboratorio pendiente.** maGNUx propone que los proveedores de sistemas operativos y otros equipos puedan ofrecer mantenimiento como socios elegidos por el usuario. El valor del servicio está en el diagnóstico, la intervención y su seguimiento, no en reservar el acceso al sistema a un único fabricante. Es compatible con ofrecer soporte remunerado sin abandonar el software libre ni exigir una llave exclusiva del proveedor. La sostenibilidad del modelo y su adopción industrial son hipótesis, no resultados del laboratorio.
+
+### Evidencia, autoridad y modalidad de arranque
+
+El diagnóstico describe lo que se ha comprobado; el privilegio delimita quién puede intervenir y con qué permiso. Cada proveedor opera en la autoridad correspondiente, con las [tres terminales de mantenimiento](../../docs/arquitectura/08-anillos-anclajes-arranque.md#terminales-de-mantenimiento-y-derivación-de-fallos). Al cambiar de autoridad o de proveedor se transfiere el diagnóstico necesario, no las credenciales ni los permisos del anterior.
+
+- **Arranque de intención normal:** un fallo acreditado puede justificar una intervención excepcional y acotada. Si la evidencia deja de justificarla, se retira el permiso temporal. Un cambio de color y un texto en el prompt pueden advertirlo, pero no sustituyen la retirada efectiva del permiso.
+- **Arranque elegido para mantenimiento:** el mandato autorizado puede ser preventivo, de inspección o de reparación; no exige demostrar un fallo previo. El contrato fija las tareas, el alcance y el fin del permiso. Resolver una incidencia no cancela otras tareas expresamente autorizadas.
+
+### Primera prueba de laboratorio
+
+1. Reproducir la misma incidencia en dos instancias equivalentes, con las mismas evidencias iniciales y con equipos de soporte independientes. Cada equipo debe poder diagnosticarla y resolverla por separado, sin una llave exclusiva del fabricante ni privilegios permanentes de proveedor.
+2. Registrar la evidencia, la autoridad que autoriza, el alcance del permiso, la acción, el resultado y el fin de la autorización. Incluir una derivación a otra autoridad o un relevo de proveedor para comprobar que quien recibe el caso puede continuar con el registro autorizado, sin heredar permisos ni credenciales.
+3. Verificar los dos modos de arranque: retirar la autorización excepcional cuando deja de estar justificada y, en mantenimiento deliberado, permitir solo las tareas que siga cubriendo el mandato. Comprobar que una nueva acción fuera de alcance no se puede ejecutar, aunque la terminal siga visible.
+
+**Criterio de aceptación:** ambos equipos pueden resolver la incidencia y el relevo conserva la continuidad del diagnóstico sin convertir al proveedor en dueño del acceso. No se declaran socios incorporados, una interfaz estable ni una oferta comercial.
+
 ## Referencias
 
 - [Comparativa previa de sistemas init y dependencias del kernel](../../docs/init_pid1/README.md)

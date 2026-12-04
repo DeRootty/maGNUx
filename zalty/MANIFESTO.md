@@ -71,6 +71,10 @@ El código de estos componentes se desarrollará en sus espacios propios. El [la
 
 **maGNUx declara; Zalty OS integra y ensaya.** La pluralidad de fuentes no debe confundirse con pluralidad de autoridades sobre un mismo recurso.
 
+### Ruta de desarrollo: soporte técnico
+
+Zalty OS ensayará un modelo de mantenimiento en el que el usuario puede elegir proveedor. El soporte puede remunerarse sin cerrar el software ni reservar el acceso a un fabricante. La primera prueba es que dos equipos independientes puedan resolver el mismo fallo con permisos acotados, sin compartir credenciales y dejando evidencia para el relevo. Véase la [ruta de desarrollo y su criterio de aceptación](reingenieria/README.md#7-ruta-de-desarrollo-soporte-técnico-sin-proveedor-cautivo).
+
 ## 7. Procedencia y referencias
 
 La elección de Slackware y Portage, la identidad única inicial, los anclajes xGNUpeD–Dernel para el asesoramiento de Trilobytes, la apertura a Debian y la exclusión conmutativa de Ubuntu y sus derivadas son decisiones e intenciones del autor. La secuencia de pruebas, los ejemplos de metadatos y las cautelas de integración constituyen una formalización técnica propuesta por el asistente; están sujetas a contraste.
