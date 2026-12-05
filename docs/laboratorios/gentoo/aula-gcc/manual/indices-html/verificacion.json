@@ -31,8 +31,8 @@
       "occurrences": 4705,
       "distinct_keys": 4252,
       "mapping": {
-        "section": 2340,
-        "parent": 2365
+        "section": 40,
+        "node": 4665
       },
       "source": "Option-Index.html"
     },
@@ -40,8 +40,7 @@
       "occurrences": 460,
       "distinct_keys": 458,
       "mapping": {
-        "section": 6,
-        "parent": 454
+        "node": 460
       },
       "source": "Attribute-Index.html"
     },
@@ -49,8 +48,8 @@
       "occurrences": 2104,
       "distinct_keys": 1967,
       "mapping": {
-        "section": 1663,
-        "parent": 438,
+        "node": 2013,
+        "section": 88,
         "annex": 3
       },
       "source": "Concept-and-Symbol-Index.html"

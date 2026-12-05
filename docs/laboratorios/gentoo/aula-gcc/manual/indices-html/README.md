@@ -4,17 +4,17 @@
 
 Concordancia completa de las filas de los tres índices HTML publicados por GNU para la versión exacta 16.1.0. Se preservan la grafía, orden, multiplicidad y destino original de cada entrada. La edición española es no oficial; copyright original © 1988–2026 Free Software Foundation, Inc., GFDL 1.3 o posterior, conforme al aviso original.
 
-| Índice | Ocurrencias HTML | Claves distintas | Apartado exacto ES | Apartado padre ES | Archivo ES | Anexo ES |
-|---|---:|---:|---:|---:|---:|---:|
-| [Índice de opciones](opciones.md) | 4705 | 4252 | 2340 | 2365 | 0 | 0 |
-| [Índice de atributos GNU](atributos.md) | 460 | 458 | 6 | 454 | 0 | 0 |
-| [Índice de conceptos y símbolos](conceptos.md) | 2104 | 1967 | 1663 | 438 | 0 | 3 |
+| Índice | Ocurrencias HTML | Claves distintas | Apartado exacto ES | Nodo original ES | Apartado padre ES | Archivo ES | Anexo ES |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| [Índice de opciones](opciones.md) | 4705 | 4252 | 40 | 4665 | 0 | 0 | 0 |
+| [Índice de atributos GNU](atributos.md) | 460 | 458 | 0 | 460 | 0 | 0 | 0 |
+| [Índice de conceptos y símbolos](conceptos.md) | 2104 | 1967 | 88 | 2013 | 0 | 0 | 3 |
 
 **Total:** 7269 filas, cero sin destino español de archivo. 6677 claves distintas sumadas por categoría.
 
 [Concordancia completa, incluidos enlaces exactos originales](concordancia.json) · [Evidencia de recuento y hashes SHA-256 de las cuatro páginas fuente](verificacion.json).
 
-La cobertura de filas del HTML no equivale a certificar la fidelidad de la prosa española, la traducción conceptual ni una equivalencia de anclas uno a uno. Los enlaces ES indican el apartado exacto cuando existe un encabezado numerado inequívoco; cuando no existe, el apartado padre, archivo o anexo. No se presupone que una fila HTML sea equivalente a una sola instrucción de índice Texinfo.
+La cobertura de filas del HTML no equivale a certificar la fidelidad de la prosa española, la traducción conceptual ni una equivalencia de anclas uno a uno. Los enlaces ES indican el apartado exacto cuando existe un nodo original único o un encabezado numerado inequívoco; cuando no existe, el apartado padre, archivo o anexo. No se presupone que una fila HTML sea equivalente a una sola instrucción de índice Texinfo.
 
 La [concordancia literal anterior](../indice-opciones.md) y el [suplemento de marcadores explícitos](../indices-suplemento.md) permanecen como patrimonio documental independiente. Los recuentos de ambos planos no se suman.
 
