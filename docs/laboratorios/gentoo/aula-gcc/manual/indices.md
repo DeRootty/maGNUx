@@ -59,3 +59,7 @@ Se analizaron 41 archivos Markdown correspondientes a los capítulos 1–18 y la
 Los recuentos se refieren a los marcadores capturados, no a todas las entradas del manual original. En 14 de los 41 archivos no se recuperaron marcadores: capítulos 1 y 2, introducción y secciones 3.1–3.3 y 3.15, capítulos 9, 11–14, 17 y 18. Esto no demuestra que sus fuentes carezcan de entradas. Queda pendiente el contraste de la cobertura con Texinfo original y HTML oficial, recuperar los marcadores omitidos, validar los destinos y traducir las claves conceptuales cuando proceda. No se certifica el índice definitivo.
 
 [Fragmento original 0382](originales/0382-24-indices-gcc.texi) · [Fragmento original 0383](originales/0383-25-introduccion-general-revisar-gcc.texi).
+
+## Recuperación adicional GCC-R01.02
+
+[Suplemento de recuperación](indices-suplemento.md): 128 ocurrencias explícitas de fuentes correspondientes a secciones sin marcadores Markdown, con fuente y línea original y enlace a la sección traducida. No se agregan automáticamente a los 5962 términos únicos anteriores. Las siete fuentes restantes de ese grupo no contienen marcadores explícitos de los tipos buscados; no se certifica ausencia de índices implícitos. Queda el cotejo global y la integración definitiva.

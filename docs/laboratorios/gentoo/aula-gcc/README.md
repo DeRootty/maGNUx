@@ -52,3 +52,5 @@ La metodología experimental parte de [G01](../01-traza-gcc.md), continúa con [
 
 
 [Estado de cierre de la cola](manual/registro-bloques.md) · [Introducción general](manual/introduccion-general.md) · [Apéndice A](manual/indices.md).
+
+[Programa de rectificaciones GCC-R01](rectificaciones-r01.md).
