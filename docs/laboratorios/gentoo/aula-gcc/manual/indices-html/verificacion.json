@@ -1,0 +1,62 @@
+{
+  "version": "16.1.0",
+  "sources": {
+    "index.html": {
+      "url": "https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/index.html",
+      "sha256": "59cd24c1e15adfd12df1223bd7f52ce385eba53037e8a75a11e64b7e47ae470f",
+      "bytes": 72294,
+      "title": "Top (Using the GNU Compiler Collection (GCC))"
+    },
+    "Option-Index.html": {
+      "url": "https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Option-Index.html",
+      "sha256": "8803dc0f955b37f1dbea0d17700cff0df32decab526f97f4d54fb7c20400c314",
+      "bytes": 1149232,
+      "title": "Option Index (Using the GNU Compiler Collection (GCC))"
+    },
+    "Attribute-Index.html": {
+      "url": "https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Attribute-Index.html",
+      "sha256": "277d0f6c5a806ac49b9a8dddc9a07e7b665c0323c36e31d490dc989ed714092d",
+      "bytes": 136313,
+      "title": "Attribute Index (Using the GNU Compiler Collection (GCC))"
+    },
+    "Concept-and-Symbol-Index.html": {
+      "url": "https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Concept-and-Symbol-Index.html",
+      "sha256": "5f2224b7f9d0f2dd9da2e4b981e4ec150669c1bd2374595c6be5792e91fd4437",
+      "bytes": 573638,
+      "title": "Concept and Symbol Index (Using the GNU Compiler Collection (GCC))"
+    }
+  },
+  "counts": {
+    "opciones": {
+      "occurrences": 4705,
+      "distinct_keys": 4252,
+      "mapping": {
+        "section": 2340,
+        "parent": 2365
+      },
+      "source": "Option-Index.html"
+    },
+    "atributos": {
+      "occurrences": 460,
+      "distinct_keys": 458,
+      "mapping": {
+        "section": 6,
+        "parent": 454
+      },
+      "source": "Attribute-Index.html"
+    },
+    "conceptos": {
+      "occurrences": 2104,
+      "distinct_keys": 1967,
+      "mapping": {
+        "section": 1663,
+        "parent": 438,
+        "annex": 3
+      },
+      "source": "Concept-and-Symbol-Index.html"
+    }
+  },
+  "total": 7269,
+  "sum_distinct_keys": 6677,
+  "unmapped": 0
+}
