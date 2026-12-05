@@ -361,6 +361,9 @@
 | 0353 | gcov.texi, 1115–1351, blob 7080f7c4a2a425fd68d595c0634da86252a3b364 | [Capítulo 11](11-gcov.md#bloque-0353) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 | 0354 | gcov.texi, 1352–1547, blob 7080f7c4a2a425fd68d595c0634da86252a3b364 | [Capítulo 11](11-gcov.md#bloque-0354) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 | 0355 | gcov.texi, 1548–1816, blob 7080f7c4a2a425fd68d595c0634da86252a3b364 | [Capítulo 11](11-gcov.md#bloque-0355) | Traducido; capítulo completo según cola; revisión humana y cotejo HTML íntegro pendientes |
+| 0356 | gcov-tool.texi, 1–267, blob abf1ca6ed62b2c100e4bdecba9e473ee240e58c2 | [Capítulo 12](12-gcov-tool.md#bloque-0356) | Traducido; capítulo completo según cola; revisión humana y cotejo HTML íntegro pendientes |
+| 0357 | gcov-dump.texi, 1–99, blob 07db4f5cab7a86c6523cde94b33bfd6eb4694d97 | [Capítulo 13](13-gcov-dump.md#bloque-0357) | Traducido; capítulo completo según cola; revisión humana y cotejo HTML íntegro pendientes |
+| 0358 | lto-dump.texi, 1–131, blob 85936cd3f472f7827860f85a895d6cf064cb9366 | [Capítulo 14](14-lto-dump.md#bloque-0358) | Traducido; capítulo completo según cola; revisión humana y cotejo HTML íntegro pendientes |
 
 **Próximo:** [0294-07-extend.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/07/0294-07-extend.texi), líneas 20465–20690 (continuación del listado de intrínsecas SX de LoongArch, 7.13.13).
 
@@ -431,3 +434,5 @@ El corte 0349–0350 abre el capítulo 11 y traduce hasta --preserve-paths. Se r
 El corte 0351–0353 completa 11.2 e inicia 11.3. Se conservan 18 listados de entrada/salida y código mediante decodificación de escapes Texinfo, así como el ancla del ejemplo de caminos primos. No se ejecutan los ejemplos; cotejo HTML íntegro y revisión humana pendientes. Continúa 0354.
 
 El corte 0354–0355 completa 11.3–11.6 y el capítulo 11. Se conservan 11 listados de código, script de enlace, comandos y resultados mediante decodificación de escapes Texinfo. Los 7 bloques de gcov contienen en conjunto 39 listados. El tutorial se reproduce sin ejecución; el perfilado en inicialización temprana requiere respetar las condiciones de memoria descritas por el original. Cotejo HTML íntegro y revisión humana pendientes. Continúa 0356.
+
+El corte 0356–0358 completa los capítulos 12–14 (gcov-tool, gcov-dump y lto-dump). Los nueve adjuntos 0356–0364 coinciden por hash Git con la exportación fijada; en este corte se integran solo 0356–0358. Se conservan las tres sintaxis de invocación, menús y seis bloques @ignore con avisos y sinopsis (comentarios con escape de guiones para HTML). La errata «debug or libgcov code» se interpreta como depurar código de libgcov; el aviso de lto-dump conserva la diferencia de años del original. Cotejo HTML íntegro y revisión humana pendientes, sin ejecución. Continúa 0359.

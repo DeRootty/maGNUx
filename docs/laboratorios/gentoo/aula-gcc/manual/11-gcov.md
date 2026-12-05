@@ -1353,4 +1353,4 @@ La información gcov de una unidad de traducción consta de varias estructuras d
 
 ---
 
-[Anterior: capítulo 10, Compatibilidad binaria](10-compatibilidad-binaria.md) · [Índice](README.md)
+[Anterior: capítulo 10, Compatibilidad binaria](10-compatibilidad-binaria.md) · [Índice](README.md) · [Siguiente: gcov-tool](12-gcov-tool.md)

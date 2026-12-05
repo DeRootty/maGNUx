@@ -979,3 +979,15 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 - 2026-12-05: GCC-N127, bloques 0351–0353, cola 0353/0383, siguiente 0354; sin ensayos nuevos.
 
 - 2026-12-05: GCC-N128–N129, bloques 0354–0355, capítulo 11 completo según cola. Cola 0355/0383, siguiente 0356; sin ensayos nuevos.
+
+### GCC-N130 — Perfiles fuera de línea y comparación de artefactos (0356–0357)
+
+**D:** [gcov-tool](../../laboratorios/gentoo/aula-gcc/manual/12-gcov-tool.md) combina perfiles con pesos, reconstruye histogramas y procesa flujos gcfn/gcda; overlap compara distribuciones normalizadas de aristas. [gcov-dump](../../laboratorios/gentoo/aula-gcc/manual/13-gcov-dump.md) permite volcado estable. El resumen CRC32 puede variar por orden de lista; no equivale a firma de integridad contractual.
+
+**H/P:** evaluar perfiles de distintos escenarios y registrar procedencia, pesos, binario y condiciones; no confundir similitud de perfiles con equivalencia semiótica ni una cobertura alta con acreditación. **E:** pendiente.
+
+### GCC-N131 — Inspección de objetos LTO (0358)
+
+**D:** [lto-dump](../../laboratorios/gentoo/aula-gcc/manual/14-lto-dump.md) ofrece símbolos, objetos, árboles, estadísticas GIMPLE y cuerpos de funciones. **H/P:** investigar su utilidad para comparar construcciones de un mismo proyecto arquetipado; información estática no acredita permisos efectivos ni portabilidad de binario. No presupone un backend SEMIX ni una representación portable GIMPLE. **E:** pendiente.
+
+- 2026-12-05: GCC-N130–N131, bloques 0356–0358; capítulos 12–14 completos según cola, 0358/0383, siguiente 0359. Sin ensayos nuevos.

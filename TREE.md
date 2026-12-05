@@ -2,7 +2,7 @@
 
 > [🏠 Inicio](README.md) · [Auditoría de publicación](docs/gestion-ramas.md) · [Certificación Alfa/RGBA](docs/certificacion-ramas-alfa-rgba.md)
 
-**Instantánea:** 5 de diciembre de 2026, SEMIX, máquina semiótica y registro permanente sobre [master anterior](https://github.com/DeRootty/maGNUx/commit/0f9bd5d28313e6db620f3e1ccd9f7ce686a4a331). Inventario: 386 entradas, 308 archivos y 78 directorios. No constituye prueba de contenido o ejecución. El historial conserva los inventarios anteriores.
+**Instantánea:** 5 de diciembre de 2026, traducción GCC hasta 0358 sobre [master anterior](https://github.com/DeRootty/maGNUx/commit/cc0fa408f6aa98a7c974eee98629817ec57e3b1b). Inventario: 389 entradas, 311 archivos y 78 directorios. No constituye prueba de contenido o ejecución. El historial conserva los inventarios anteriores.
 
 ```text
 .
@@ -204,6 +204,9 @@
 │   │   │   │   │   ├── 09-caracteristicas-objc.md
 │   │   │   │   │   ├── 10-compatibilidad-binaria.md
 │   │   │   │   │   ├── 11-gcov.md
+│   │   │   │   │   ├── 12-gcov-tool.md
+│   │   │   │   │   ├── 13-gcov-dump.md
+│   │   │   │   │   ├── 14-lto-dump.md
 │   │   │   │   │   ├── README.md
 │   │   │   │   │   ├── originales/
 │   │   │   │   │   │   ├── Funding-Free-Software.md
