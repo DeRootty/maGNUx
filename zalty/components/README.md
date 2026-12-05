@@ -16,3 +16,7 @@ La nomenclatura constitutiva actual es xMETUpeD/xuped 01, xGNUpeD/guped 01, Dern
 No se declara todavía ninguna implementación, dependencia de compilación o interfaz estable. El arranque experimental existente se conserva en [initramfs](../initramfs/README.md). Cualquier futura migración a repositorios independientes deberá preservar el historial y coordinar la integración con Zalty.
 
 [Grados Zalackware Rn](../zalackware/README.md) · [Ingeniería relacional](../../docs/relaciones/README.md).
+
+## Servicios especializados 02
+
+[Corpus de servicios 02](servicios-02/README.md) · [Registro de decisiones y propuestas](servicios-02/registro.md). Zortage/xuped 02 nace en ROOT; la capa criptográfica COMM y el marco de ingeniería ADMIN continúan el patrón. La sesión DEV consume capacidades arquetipadas; pid 02 queda abierto.

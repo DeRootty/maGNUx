@@ -2,7 +2,7 @@
 
 > [🏠 Inicio](README.md) · [Auditoría de publicación](docs/gestion-ramas.md) · [Certificación Alfa/RGBA](docs/certificacion-ramas-alfa-rgba.md)
 
-**Instantánea:** 5 de diciembre de 2026, programa Zalackware Rn, navegación y protocolo semilla sobre [master anterior](https://github.com/DeRootty/maGNUx/commit/ad6a3447e113059dde193ebaece94c708d925229). Inventario: 365 entradas, 293 archivos y 72 directorios. No constituye prueba de contenido o ejecución. El historial conserva los inventarios anteriores.
+**Instantánea:** 5 de diciembre de 2026, servicios 02 y derivación contractual sobre [master anterior](https://github.com/DeRootty/maGNUx/commit/5d2bd2610b81f1207e4c358c12ca9be2af918164). Inventario: 378 entradas, 301 archivos y 77 directorios. No constituye prueba de contenido o ejecución. El historial conserva los inventarios anteriores.
 
 ```text
 .
@@ -267,6 +267,7 @@
 │   │   └── matriz-refundicion-rgba.md
 │   ├── relaciones/
 │   │   ├── README.md
+│   │   ├── derivacion-contractual.md
 │   │   └── ficha.md
 │   ├── riscv.md
 │   ├── sovereignBoot.md
@@ -288,22 +289,34 @@
     ├── components/
     │   ├── Dernel/
     │   │   ├── README.md
-    │   │   └── superficies/
+    │   │   ├── superficies/
+    │   │   │   └── README.md
+    │   │   └── zamework/
     │   │       └── README.md
     │   ├── README.md
     │   ├── Trilobytes/
     │   │   ├── README.md
+    │   │   ├── ide/
+    │   │   │   └── README.md
     │   │   └── superficies/
     │   │       └── README.md
+    │   ├── servicios-02/
+    │   │   ├── README.md
+    │   │   └── registro.md
     │   ├── xGNUpeD/
     │   │   ├── README.md
     │   │   ├── distribucion.md
-    │   │   └── superficies/
+    │   │   ├── superficies/
+    │   │   │   └── README.md
+    │   │   └── zryptage/
     │   │       └── README.md
     │   └── xMETUpeD/
     │       ├── README.md
-    │       └── superficies/
-    │           └── README.md
+    │       ├── superficies/
+    │       │   └── README.md
+    │       └── zortage/
+    │           ├── README.md
+    │           └── repositorios.md
     ├── dev/
     │   └── dracut/
     │       ├── 00-check-dracut-env.sh

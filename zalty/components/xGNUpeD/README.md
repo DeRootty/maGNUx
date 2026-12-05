@@ -29,3 +29,7 @@ La actividad de xGNUpeD no confiere por sí sola competencia de COMM. Para solic
 [Glosario de superficies consumidas y expuestas](superficies/README.md) · [Ingeniería relacional](../../../docs/relaciones/README.md) · [Zalackware Rn](../../zalackware/README.md). [Motor distributivo](distribucion.md).
 
 Las nuevas entradas son candidatos de investigación, no interfaces acreditadas ni cambios a las condiciones de competencia y mantenimiento anteriores.
+
+## Capa criptográfica y mantenimiento
+
+[Zryptage / guped 02](zryptage/README.md) (nombre e identificador de trabajo): confianza entre comunicaciones internas y externas. COMM utiliza [Zortage](../xMETUpeD/zortage/README.md) para el patrimonio que le corresponde, sin apropiarse del motor común. [Corpus de servicios 02](../servicios-02/README.md).

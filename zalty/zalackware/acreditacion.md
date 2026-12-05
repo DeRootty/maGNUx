@@ -19,3 +19,18 @@
 | Z-C01 | Cierre | Repetición de pruebas previas, límites explícitos y revisión del corpus y de los artefactos | acta de aceptación y release |
 
 Cada resultado se clasificará pendiente, ejecutado con éxito, ejecutado con fallo o no aplicable justificado. No se computan los no aplicables como éxitos. La evidencia negativa se conserva. La licencia sistémica de Zalty no sustituye las licencias de software. No se afirma que estas pruebas agoten todos los criterios del manifiesto.
+
+## Ampliación propuesta — servicios 02
+
+| ID | Puerta | Criterio verificable | Artefacto mínimo |
+|---|---|---|---|
+| Z-R104 | R1 | xuped 02 reconoce revisión contractual vigente y sincroniza catálogo ROOT sin COMM, ADMIN ni sesión | contrato referenciado, log, catálogo, prueba negativa |
+| Z-R105 | R1 | rechaza fuente fuera de ámbito y plan revocado; conserva vía básica de recuperación si Zortage falla | estado anterior/posterior, rechazo, recuperación |
+| Z-R106 | R1 | revisión material después de cambio autorizado y reconocimiento de contratos revisados | hashes, pruebas de superficie, evidencia de continuidad |
+| Z-R203 | R2 | confianza comunicativa autenticada y autorizada; interlocutor autenticado sin contrato es rechazado | traza positiva y negativa sin secretos |
+| Z-R204 | R2 | fallo COMM no impide mantenimiento ROOT independiente; no hay escalada interestrato por dependencia | registro de límites y retención |
+| Z-R302 | R3 | marco de ingeniería versionado, dependencias y ABI verificadas; cambio de contrato no concede acceso nuevo | plantilla, manifiesto y rechazo |
+| Z-R403 | R4 | IDE constituye proyecto de acuerdo con plantilla, deriva contrato y ejecuta bajo alcance habilitado | proyecto, revisión contractual, binario y traza |
+| Z-R404 | R4 | derivación no habilitada/revocada se deniega efectivamente en ejecución; despliegue fuera del IDE no es automático | prueba de confinamiento y solicitud de despliegue |
+
+Los ocho criterios adicionales son propuestas de prueba, todos pendientes. [Servicios 02](../components/servicios-02/README.md). Z-R201/202 se interpretan como pruebas del perfil COMM de Zortage; la atribución histórica del motor completo a COMM queda rectificada.

@@ -49,3 +49,7 @@ La actividad de xMETUpeD no confiere por sí sola competencia de ROOT. Para soli
 [Glosario de superficies consumidas y expuestas](superficies/README.md) · [Ingeniería relacional](../../../docs/relaciones/README.md) · [Zalackware Rn](../../zalackware/README.md). [Primer hito ROOT](../../reingenieria/constitucion-userland/01-hito-root.md) · [Protocolo semilla](../../reingenieria/constitucion-userland/02-protocolo-semilla.md).
 
 Las nuevas entradas son candidatos de investigación, no interfaces acreditadas ni cambios a las condiciones de competencia y mantenimiento anteriores.
+
+## Primer consumidor semiótico: xuped 02
+
+[Zortage](zortage/README.md) · [Repositorios y alcance contractual](zortage/repositorios.md). Asignación expresa del autor: primer servicio levantado que reconoce los contratos declarados por xMETUpeD en instalación y mantenimiento. Su alcance transversal no confiere gobierno unilateral de otros patrimonios. Se levanta normalmente tras verificar la semiosis mínima; la interfaz básica de recuperación debe conservar independencia. [Corpus de servicios 02](../servicios-02/README.md).

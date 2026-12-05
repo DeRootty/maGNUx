@@ -15,11 +15,11 @@ El autor aprueba la nomenclatura Zalackware R1, R2, … Rn. Rn mide el grado de 
 | Publicación | Anillo lógico | Componente acumulado | Servicio constitutivo | Condición de salida |
 |---|---:|---|---|---|
 | Semilla, sin grado R | — | Linux + SysVinit + userland | PID 1 convencional | Login TTY y recuperación reproducibles |
-| Zalackware R1 | 0 | xMETUpeD / ROOT | xuped 01 | Semiosis mínima y autonomía ROOT |
-| Zalackware R2 | 1 | xGNUpeD / COMM | guped 01 | Mediación y gestión distributiva acreditadas |
-| Zalackware R3 | 2 | Dernel / ADMIN | duped 01 | Gobierno administrativo de capacidades acreditado |
-| Cierre R4 | 3 | Trilobytes / sesión | pid 01 | Representación coherente y verificación integral |
-| Zalty OS | conjunto | Sistema constituido | cuatro servicios | Cierre acreditado conforme al alcance declarado |
+| Zalackware R1 | 0 | xMETUpeD / ROOT | xuped 01 | Semiosis mínima, autonomía ROOT y Zortage/xuped 02 |
+| Zalackware R2 | 1 | xGNUpeD / COMM | guped 01 | Mediación, perfil COMM de Zortage y confianza criptográfica |
+| Zalackware R3 | 2 | Dernel / ADMIN | duped 01 | Gobierno administrativo y marco de ingeniería contractual |
+| Cierre R4 | 3 | Trilobytes / sesión | pid 01 | Representación coherente, sesión DEV y verificación integral |
+| Zalty OS | conjunto | Sistema constituido | cuatro constitutivos y especializados según alcance | Cierre acreditado conforme al alcance declarado |
 
 R4 designa la fase de cierre y transición de identidad; no se declara que exista una release intermedia ni que baste con arrancar los cuatro servicios. El alcance acreditado debe indicar expresamente propiedades no activas (por ejemplo conmutación en identidad única), límites y configuración. Las versiones R1–R3 se proyectan descargables por terceros con sus instrucciones y evidencias. La continuidad de Zalackware como banco permanente después del cierre es propuesta de ingeniería, no obligación nueva.
 
@@ -34,7 +34,7 @@ Los ensayos del corte anterior deben repetirse en el siguiente sin regresiones n
 - [Constitución progresiva LFS–Slackware](../reingenieria/constitucion-userland/README.md).
 - [Superficies expuestas de Linux](../../docs/kernel/superficies-expuestas/README.md).
 - [Primer hito R1](../reingenieria/constitucion-userland/01-hito-root.md).
-- [Motor distributivo R2](../components/xGNUpeD/distribucion.md).
+- [Perfil distributivo COMM R2](../components/xGNUpeD/distribucion.md).
 - [Relaciones y lenguajes](../../docs/relaciones/README.md).
 
 No se modifica el estado de traducción GCC ni se anticipa la acreditación de una versión.
@@ -42,3 +42,7 @@ No se modifica el estado de traducción GCC ni se anticipa la acreditación de u
 ## Material de laboratorio
 
 [Protocolo de semilla](../reingenieria/constitucion-userland/02-protocolo-semilla.md) · [Registro de evidencia](../reingenieria/constitucion-userland/03-registro-evidencia.md). No hay imágenes descargables todavía.
+
+## Desarrollo de los servicios especializados
+
+[Corpus de servicios 02](../components/servicios-02/README.md). La incorporación documental amplía el programa experimental: Zortage nace en R1; R2 incorpora su perfil COMM y la capa criptográfica; R3 el marco de ingeniería; R4 la sesión DEV y la ejecución arquetipada en el IDE. Los criterios ampliados son propuestos y pendientes, no requisitos ya satisfechos ni asignación definitiva de pid 02.

@@ -2,17 +2,17 @@
 
 > [xGNUpeD](README.md) · [Superficies](superficies/README.md) · [Manifiesto Zalty](../../MANIFESTO.md) · [Zalackware](../../zalackware/README.md)
 
-**05-12-2026.** Clasificación de ingeniería propuesta a partir de la pregunta del autor por el equivalente de apt update. El núcleo funcional pertenece al anillo 1 (COMM), grado Zalackware R2. No es una reimplementación de APT ni una decisión de usar DEB.
+**Rectificación constitutiva, 05-12-2026:** la propuesta inicial adscribía el núcleo equivalente a APT a COMM. El autor ha identificado después [Zortage — xuped 02](../xMETUpeD/zortage/README.md) como servicio común de origen ROOT, primer consumidor de los contratos de xMETUpeD. Esta página conserva el estudio de la competencia distributiva propia de COMM en R2, que consume Zortage bajo su contrato. No es una reimplementación de APT ni una decisión de usar DEB.
 
 **D:** [apt(8), Debian Bookworm](https://manpages.debian.org/bookworm/apt/apt.8.en.html) distingue actualización de información de paquetes, actualización de instalados, búsqueda, instalación y eliminación. La sincronización de índices no instala por sí misma paquetes. La política y la verificación criptográfica tienen funciones diferentes.
 
 | Función | Responsable candidato | Límite |
 |---|---|---|
-| Descubrir y sincronizar metadatos | COMM | fuentes previamente admitidas |
-| Validar autenticidad, frescura e integridad | COMM | anclajes de confianza gobernados; verificar antes de publicar catálogo |
-| Consultar, resolver y elaborar plan | COMM | no autoriza cambios |
-| Fijar repositorios, políticas y autorizaciones | ADMIN | no sustituye la resolución técnica |
-| Descargar y ejecutar plan autorizado | COMM | operaciones materiales legítimas, ámbito de escritura definido |
+| Descubrir y sincronizar metadatos | Zortage, contexto COMM | fuentes previamente admitidas |
+| Validar autenticidad, frescura e integridad | Zortage y capacidades criptográficas según contexto | anclajes de confianza gobernados; verificar antes de publicar catálogo |
+| Consultar, resolver y elaborar plan | Zortage, contexto COMM | no autoriza cambios |
+| Fijar repositorios, políticas y autorizaciones | Autoridad competente por contrato; ADMIN en su ámbito | no sustituye la resolución técnica ni gobierna unilateralmente otros estratos |
+| Descargar y ejecutar plan autorizado | Zortage, contexto COMM | operaciones materiales legítimas, ámbito de escritura definido |
 | Recursos, credenciales, archivos y procesos | ROOT | no decide versiones o procedencias por el solo hecho de ejecutar |
 | Presentación, solicitudes y estado | Trilobytes | no implica delegación por mostrar |
 
@@ -37,3 +37,5 @@ Prioridad: estudiar pkgtools/slackpkg de Slackware y Portage/emerge de Gentoo; A
 | COMM-P05 | guped 01 sin Dernel, después incorporación de políticas ADMIN | ausencia de circularidad y límites verificados |
 
 Go es candidato preferente de estudio para servicios locales/remotos; no se decide lenguaje ni protocolo. [Cadenas de herramientas](../../../docs/lenguajes/README.md), [fichas](../../../docs/relaciones/ficha.md). **E:** pendiente.
+
+[Repositorios por estratos](../xMETUpeD/zortage/repositorios.md) · [Capa criptográfica COMM](zryptage/README.md). Los ensayos COMM-P01 a P05 se conservan como pruebas del perfil COMM del motor común, no como prueba de propiedad exclusiva del mecanismo.

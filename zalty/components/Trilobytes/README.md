@@ -29,3 +29,7 @@ La actividad de Trilobytes no habilita por sí sola la capacidad solicitada. Par
 [Glosario de superficies consumidas y expuestas](superficies/README.md) · [Ingeniería relacional](../../../docs/relaciones/README.md) · [Zalackware Rn](../../zalackware/README.md). 
 
 Las nuevas entradas son candidatos de investigación, no interfaces acreditadas ni cambios a las condiciones de competencia y mantenimiento anteriores.
+
+## Sesión DEV y arquetipado contractual
+
+[IDE semiótico](ide/README.md) · [Derivación tangencial](../../../docs/relaciones/derivacion-contractual.md). La plantilla del IDE y los contratos derivados habilitados dan contexto a la ejecución del desarrollo. No se identifica DEV con una nueva autoridad ni se asigna definitivamente pid 02. [Corpus de servicios 02](../servicios-02/README.md).

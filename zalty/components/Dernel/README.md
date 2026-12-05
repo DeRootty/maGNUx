@@ -29,3 +29,7 @@ La actividad de Dernel no confiere por sí sola competencia de ADMIN. Para solic
 [Glosario de superficies consumidas y expuestas](superficies/README.md) · [Ingeniería relacional](../../../docs/relaciones/README.md) · [Zalackware Rn](../../zalackware/README.md). 
 
 Las nuevas entradas son candidatos de investigación, no interfaces acreditadas ni cambios a las condiciones de competencia y mantenimiento anteriores.
+
+## Marco de desarrollo e integración
+
+[Zamework / duped 02](zamework/README.md) (nombre e identificador de trabajo): mantenimiento del framework contractual para desarrolladores, sin absorber las competencias de ROOT o COMM. [IDE semiótico](../Trilobytes/ide/README.md) · [Corpus de servicios 02](../servicios-02/README.md).

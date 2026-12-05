@@ -36,3 +36,7 @@ Jerarquía funcional propuesta, no árbol de procesos obtenido. El servicio xupe
 **P:** empezar con montajes/observación, luego procesos y credenciales, terminal y una capacidad reversible. Una prueba negativa de disponibilidad no obliga a modificar el kernel: puede revelar una dependencia de fase o configuración.
 
 Los estados de mantenimiento ROOT, éxtasis y pánico siguen el [documento constitutivo](../../components/xMETUpeD/README.md). El R1 requiere autonomía respecto de COMM/ADMIN/Trilobytes, no que todo el userland se haya eliminado. [Superficie candidata](../../components/xMETUpeD/superficies/README.md). **E:** pendiente, ninguna imagen creada.
+
+## Primer consumidor de la semiosis — ampliación 05-12-2026
+
+[Zortage/xuped 02](../../components/xMETUpeD/zortage/README.md) es el primer servicio levantado que reconoce los contratos de xMETUpeD. Después de la semilla y el piloto de xuped 01 se estudiará su reconocimiento de contratos y mantenimiento ROOT sin estratos superiores. No se altera la independencia de la recuperación básica. [Criterios ampliados](../../zalackware/acreditacion.md).
