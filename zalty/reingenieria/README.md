@@ -123,7 +123,7 @@ El diagnóstico describe lo que se ha comprobado; el privilegio delimita quién 
 
 ## Desarrollo 05-12-2026: Zalackware
 
-El programa se concreta en [constitución LFS–Slackware](constitucion-userland/README.md), [primer hito ROOT](constitucion-userland/01-hito-root.md) y [grados públicos Rn](../zalackware/README.md). Las numeraciones R1–R4 son grados de madurez, no renumeración de los anillos 0–3. [Ingeniería relacional](../../docs/relaciones/README.md).
+El programa se concreta en [constitución LFS–Slackware](constitucion-userland/README.md), [prácticas y entregas de alumnos](constitucion-userland/practicas/README.md), [primer hito ROOT](constitucion-userland/01-hito-root.md) y [grados públicos Rn](../zalackware/README.md). Las numeraciones R1–R4 son grados de madurez, no renumeración de los anillos 0–3. [Ingeniería relacional](../../docs/relaciones/README.md).
 
 ## Iteración constitutiva — servicios 02
 

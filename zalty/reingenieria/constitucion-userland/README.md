@@ -41,4 +41,6 @@ No se asignan scripts completos a un anillo; se separan operaciones, autoridad, 
 
 ## Material para comenzar el piloto
 
+[Prácticas maGNUx: guías y entregas de alumnos](practicas/README.md). La Práctica 01 distingue la comprobación en VM del ensayo posterior sobre el Lenovo físico; no sustituye el protocolo de semilla.
+
 [Protocolo de semilla, SEED-P01 a P08](02-protocolo-semilla.md) · [Registro de evidencia](03-registro-evidencia.md). La propuesta se ejecutará primero en VM desechable; no sobre el Lenovo ni discos físicos sin un plan separado.
