@@ -13,6 +13,7 @@ import posixpath
 import re
 import subprocess
 import sys
+import tempfile
 import unicodedata
 from html.parser import HTMLParser
 from pathlib import Path
@@ -96,6 +97,122 @@ def anchor_present(ids, fragment):
     )
 
 
+
+class GitReferences:
+    """Resolve links to this repository without using HTTP or assuming HEAD."""
+    def __init__(self, root):
+        self.root = root
+        self.refs = {}
+        self.objects = {}
+        self.contents = {}
+        self.anchors = {}
+
+    def git(self, *args):
+        return subprocess.check_output(["git", *args], cwd=self.root,
+                                       stderr=subprocess.DEVNULL)
+
+    def commit(self, ref):
+        if ref not in self.refs:
+            self.refs[ref] = None
+            if (not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]*", ref)
+                    or ".." in ref or "//" in ref):
+                return None
+            candidates = ([ref] if re.fullmatch(r"[0-9a-fA-F]{7,40}", ref)
+                          else ["refs/remotes/origin/" + ref,
+                                "refs/heads/" + ref, "refs/tags/" + ref])
+            for candidate in candidates:
+                try:
+                    value = self.git("rev-parse", "--verify", "--end-of-options",
+                                     candidate + "^{commit}").decode().strip()
+                    self.refs[ref] = value
+                    break
+                except (subprocess.CalledProcessError, UnicodeError):
+                    pass
+        return self.refs[ref]
+
+    def inspect(self, u):
+        host = (u.hostname or "").lower()
+        parts = unquote(u.path).strip("/").split("/")
+        if len(parts) < 3 or "/".join(parts[:2]).lower() != REPO:
+            return None
+        mode = parts[2]
+        if host == "github.com" and mode == "commit" and len(parts) == 4:
+            sha = self.commit(parts[3])
+            if not sha:
+                return "uncertain", "commit no disponible localmente", parts[3]
+            if u.fragment:
+                return "uncertain", "ancla de página de commit no comprobada", sha
+            return "ok", "commit Git disponible", sha
+        if host == "raw.githubusercontent.com":
+            mode, tail = "blob", parts[2:]
+        elif host == "github.com" and mode in {"blob", "tree"}:
+            tail = parts[3:]
+        else:
+            return None
+        if len(tail) < 2:
+            return "uncertain", "referencia o ruta incompleta", u.path
+        # Branches can contain slashes. Choose the longest available ref
+        # that still leaves a path. Full SHA links are resolved directly.
+        sha = None
+        for n in range(len(tail) - 1, 0, -1):
+            candidate = "/".join(tail[:n])
+            sha = self.commit(candidate)
+            if sha:
+                target = "/".join(tail[n:])
+                break
+        if not sha:
+            return "uncertain", "referencia Git no disponible localmente", u.path
+        if any(p in {"", ".", ".."} for p in target.split("/")):
+            return "broken", "ruta Git no válida", target
+        key = (sha, target)
+        spec = sha + ":" + target
+        if key not in self.objects:
+            try:
+                self.objects[key] = self.git("cat-file", "-t", spec).decode().strip()
+            except (subprocess.CalledProcessError, UnicodeError):
+                self.objects[key] = None
+        kind = self.objects[key]
+        if kind != mode:
+            return "broken", "ruta o tipo de objeto ausente en revisión Git", spec
+        fragment = unquote(u.fragment)
+        if not fragment:
+            return "ok", "objeto Git verificado", spec
+        if kind == "tree":
+            target = next((target + "/" + name for name in
+                           ("README.md", "readme.md", "README.MD")
+                           if self.has_blob(sha, target + "/" + name)), None)
+            if not target:
+                return "uncertain", "ancla de directorio sin README comprobable", spec
+            key, spec = (sha, target), sha + ":" + target
+        try:
+            if key not in self.contents:
+                self.contents[key] = self.git("show", spec).decode("utf-8-sig")
+            content = self.contents[key]
+            if re.fullmatch(r"L\d+(?:-L?\d+)?", fragment):
+                nums = [int(n) for n in re.findall(r"\d+", fragment)]
+                good = nums == sorted(nums) and all(1 <= n <= len(content.splitlines()) for n in nums)
+                return ("ok" if good else "broken"), "rango de líneas Git", spec
+            if key not in self.anchors:
+                if target.lower().endswith(".md"):
+                    self.anchors[key] = parse_markdown(content)[0]
+                elif target.lower().endswith((".html", ".htm")):
+                    tags = Tags()
+                    tags.feed(content)
+                    self.anchors[key] = tags.ids
+                else:
+                    return "uncertain", "formato de ancla no comprobable", spec
+            found = anchor_present(self.anchors[key], fragment)
+            return ("ok" if found else "uncertain"), "ancla Git Markdown/HTML", spec
+        except (subprocess.CalledProcessError, UnicodeError, ValueError):
+            return "uncertain", "contenido Git no legible", spec
+
+    def has_blob(self, sha, path):
+        try:
+            return self.git("cat-file", "-t", sha + ":" + path).strip() == b"blob"
+        except subprocess.CalledProcessError:
+            return False
+
+
 def http_check(url):
     p = urlsplit(url)
     fragment = unquote(p.fragment)
@@ -142,6 +259,7 @@ def audit(root, external):
     results = []
     pending = collections.defaultdict(list)
     cache = {}
+    gitrefs = GitReferences(root)
 
     def record(source, line, href, kind, status, detail, resolved=""):
         results.append(dict(source=source, line=line, href=href, kind=kind,
@@ -162,24 +280,16 @@ def audit(root, external):
                 continue
             fragment = unquote(u.fragment)
             path = unquote(u.path)
-            own = False
             if u.scheme in {"http", "https"} or u.netloc:
                 if not u.scheme and u.netloc:
                     u = u._replace(scheme="https")
-                url = urlunsplit(u)
-                pieces = path.strip("/").split("/")
-                host = (u.hostname or "").lower()
-                if host == "github.com" and len(pieces) >= 5 and "/".join(pieces[:2]).lower() == REPO and pieces[2] in {"blob", "tree"} and pieces[3] == "master":
-                    path = "/" + "/".join(pieces[4:])
-                    own = True
-                elif host == "raw.githubusercontent.com" and len(pieces) >= 4 and "/".join(pieces[:2]).lower() == REPO and pieces[2] == "master":
-                    path = "/" + "/".join(pieces[3:])
-                    own = True
-                if not own:
-                    pending[url].append((source, line, href))
+                checked = gitrefs.inspect(u)
+                if checked is not None:
+                    status, detail, resolved = checked
+                    record(source, line, href, "git-ref", status, detail, resolved)
                     continue
-                # Comprueba también HTTP de los enlaces absolutos actuales.
-                pending[url].append((source, line, href))
+                pending[urlunsplit(u)].append((source, line, href))
+                continue
             elif u.scheme:
                 record(source, line, href, "scheme", "uncertain", "protocolo no HTTP")
                 continue
@@ -255,6 +365,29 @@ def selftest():
     assert {"other.md", "#secci%C3%B3n-com%C3%BAn-1", "old.md", "a.png", "table.md", "https://example.org"} <= {u for u, _ in links}, links
     assert "bad.md" not in {u for u, _ in links}
     assert anchor_present({"user-content-test"}, "test")
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        def git(*args):
+            return subprocess.check_output(["git", *args], cwd=root,
+                                           stderr=subprocess.DEVNULL)
+        git("init", "-b", "master")
+        git("config", "user.email", "test@example.invalid")
+        git("config", "user.name", "Audit Test")
+        (root / "doc.md").write_text("# Ejemplo\n\ntexto\n", encoding="utf-8")
+        git("add", "doc.md")
+        git("commit", "-m", "fixture")
+        sha = git("rev-parse", "HEAD").decode().strip()
+        git("branch", "export/test")
+        refs = GitReferences(root)
+        prefix = "https://github.com/DeRootty/maGNUx/"
+        assert refs.inspect(urlsplit(prefix + "blob/" + sha + "/doc.md?plain=1#L3"))[0] == "ok"
+        assert refs.inspect(urlsplit(prefix + "blob/" + sha + "/doc.md#L4"))[0] == "broken"
+        assert refs.inspect(urlsplit(prefix + "blob/export/test/doc.md#ejemplo"))[0] == "ok"
+        assert refs.inspect(urlsplit(prefix + "blob/" + sha + "/missing.md"))[0] == "broken"
+        assert refs.inspect(urlsplit(prefix + "blob/nonexistent/doc.md"))[0] == "uncertain"
+        assert refs.inspect(urlsplit(prefix + "commit/" + sha))[0] == "ok"
+        assert refs.inspect(urlsplit("https://example.org/doc.md")) is None
+        assert refs.inspect(urlsplit("https://raw.githubusercontent.com/DeRootty/maGNUx/" + sha + "/doc.md"))[0] == "ok"
     print("Selftest OK")
 
 

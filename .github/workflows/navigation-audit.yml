@@ -15,6 +15,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          fetch-depth: 0
       - run: python3 -m pip install markdown-it-py==4.0.0 linkify-it-py==2.0.3
       - run: python3 scripts/audit-navigation.py --selftest
       - name: Comprobar destinos y anclas
