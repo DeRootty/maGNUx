@@ -2,7 +2,7 @@
 
 > [🏠 Inicio](README.md) · [Auditoría de publicación](docs/gestion-ramas.md) · [Certificación Alfa/RGBA](docs/certificacion-ramas-alfa-rgba.md)
 
-**Instantánea:** 5 de diciembre de 2026, traducción GCC hasta 0355 y sincronización de notas sobre [master anterior](https://github.com/DeRootty/maGNUx/commit/860ff1b645505d74096449b78d681e7e5904729c). Inventario: 337 entradas, 275 archivos y 62 directorios. No constituye prueba de contenido o ejecución. El historial conserva los inventarios anteriores.
+**Instantánea:** 5 de diciembre de 2026, incorporación Zalackware Rn e ingeniería relacional sobre [master anterior](https://github.com/DeRootty/maGNUx/commit/1343eb386ae67c11dcb72890c39d23780036d3b0). Inventario: 363 entradas, 291 archivos y 72 directorios. No constituye prueba de contenido o ejecución. El historial conserva los inventarios anteriores.
 
 ```text
 .
@@ -147,7 +147,13 @@
 │   │   ├── config_c.md
 │   │   ├── config_d.md
 │   │   ├── config_e.md
-│   │   └── init-pid1-kernel-capabilities.md
+│   │   ├── init-pid1-kernel-capabilities.md
+│   │   └── superficies-expuestas/
+│   │       ├── README.md
+│   │       └── linux-6.18.66/
+│   │           ├── README.md
+│   │           ├── glosario.md
+│   │           └── registro.md
 │   ├── kernelConfigCaps.md
 │   ├── laboratorios/
 │   │   ├── README.md
@@ -218,6 +224,8 @@
 │   │       └── README.md
 │   ├── legacy/
 │   │   └── README.md
+│   ├── lenguajes/
+│   │   └── README.md
 │   ├── lookingfor.md
 │   ├── manifesto/
 │   │   ├── 01-manifiesto.md
@@ -257,6 +265,9 @@
 │   │   ├── README.md
 │   │   ├── adr-0001-composicion-rgba.md
 │   │   └── matriz-refundicion-rgba.md
+│   ├── relaciones/
+│   │   ├── README.md
+│   │   └── ficha.md
 │   ├── riscv.md
 │   ├── sovereignBoot.md
 │   ├── sysEntity.md
@@ -276,14 +287,23 @@
     ├── capacitacion_sistemica.md
     ├── components/
     │   ├── Dernel/
-    │   │   └── README.md
+    │   │   ├── README.md
+    │   │   └── superficies/
+    │   │       └── README.md
     │   ├── README.md
     │   ├── Trilobytes/
-    │   │   └── README.md
+    │   │   ├── README.md
+    │   │   └── superficies/
+    │   │       └── README.md
     │   ├── xGNUpeD/
-    │   │   └── README.md
+    │   │   ├── README.md
+    │   │   ├── distribucion.md
+    │   │   └── superficies/
+    │   │       └── README.md
     │   └── xMETUpeD/
-    │       └── README.md
+    │       ├── README.md
+    │       └── superficies/
+    │           └── README.md
     ├── dev/
     │   └── dracut/
     │       ├── 00-check-dracut-env.sh
@@ -341,6 +361,12 @@
     ├── objetivos_zalty.md
     ├── presentacion.md
     ├── readme.md
-    └── reingenieria/
-        └── README.md
+    ├── reingenieria/
+    │   ├── README.md
+    │   └── constitucion-userland/
+    │       ├── 01-hito-root.md
+    │       └── README.md
+    └── zalackware/
+        ├── README.md
+        └── acreditacion.md
 ```

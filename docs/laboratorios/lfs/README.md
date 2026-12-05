@@ -15,3 +15,7 @@ La referencia de LFS es su [libro oficial](https://www.linuxfromscratch.org/lfs/
 El programa deberá distinguir fuentes vanilla, configuración, dependencias de compilación, kernel y módulos generados, componentes de arranque y pruebas funcionales. El [horizonte tecnológico](../../manifesto/05-horizonte-identidad-temporal.md) fija la finalidad común: fundamentar la orientación distributiva de xGNUpeD en Zalty.
 
 **Estado:** portada habilitada; protocolo y experimentos pendientes. No hay compilaciones acreditadas.
+
+## Transferencia metodológica a Zalackware
+
+El alcance acotado de este laboratorio se conserva. En el [Aula III](../../../zalty/reingenieria/constitucion-userland/README.md) se amplía el uso de LFS 12.4 a la constitución de un userland de filosofía Slackware hasta login. La nueva línea no convierte este laboratorio en una copia completa de LFS.

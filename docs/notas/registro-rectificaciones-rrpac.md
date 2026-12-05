@@ -55,3 +55,9 @@ Recuperar el bruto para cada entrada: intervención anterior del asistente, text
 ## Adenda — rectificación de alcance del 02-12-2026 (conversación posterior)
 
 **R-017 — Competencias en el relicenciamiento.** El asistente propuso inicialmente una línea propia de desarrollo de agentes de valoración. El autor rectificó: maGNUx declara las condiciones de auditoría, inferencia, copia, distribución y emancipación de licencia; no prescribe ni desarrolla los agentes especializados en valorar su cumplimiento. La aparición de esos agentes queda abierta a terceros. Véase [política de inferencia y relicenciamiento](../../LICENSING-AI.md). Esta adenda procede de la conversación posterior directamente disponible, separada del índice original de 16 entradas recuperadas.
+
+## Adenda — 05-12-2026, Zalackware y superficies
+
+Decisiones del autor: reconstruir Slackware con método LFS hasta login, documentar superficies consumidas/expuestas e iterar el patrón, intervenir después para aislar xMETUpeD bajo xuped 01. Denominación pública Zalackware Rn, cierre R4 hacia Zalty OS. Se aprueba la distinción entre grados y anillos. [Programa](../../zalty/zalackware/README.md).
+
+Precisiones editoriales y propuestas asistidas: matriz de aceptación, glosarios KSE y fichas, selección Linux 6.18.66 para Zalackware, criterios de lenguajes sin decisión obligatoria y distribución de competencias del motor equivalente a apt. [Relaciones](../relaciones/README.md). No se atribuyen al autor como formulaciones literales ni se declara evidencia experimental. La tabla histórica R-008 no representa la nomenclatura vigente de los cuatro demonios; consultar [programa actualizado](../../zalty/reingenieria/README.md).

@@ -120,3 +120,7 @@ El diagnóstico describe lo que se ha comprobado; el privilegio delimita quién 
 - [66](https://docs.obarun.org/)
 
 **Procedencia:** los cuatro demonios y su adscripción, la semilla SysVinit, el alcance contractual y la ampliación a otros modelos de inicialización para la conmutación proceden de las intervenciones del autor. El catálogo, la clasificación y la metodología de contraste son formalización asistida revisable.
+
+## Desarrollo 05-12-2026: Zalackware
+
+El programa se concreta en [constitución LFS–Slackware](constitucion-userland/README.md), [primer hito ROOT](constitucion-userland/01-hito-root.md) y [grados públicos Rn](../zalackware/README.md). Las numeraciones R1–R4 son grados de madurez, no renumeración de los anillos 0–3. [Ingeniería relacional](../../docs/relaciones/README.md).

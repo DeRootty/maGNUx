@@ -15,3 +15,7 @@ El objeto común es estudiar cómo se configura, compila e integra Linux orienta
 Por el momento no se han iniciado experimentos ni se presentan resultados. No se anticiparán conclusiones ni se trasladarán automáticamente los procedimientos de Gentoo.
 
 [Volver al índice de laboratorios](../README.md)
+
+## Zalackware: itinerario de construcción
+
+[Constitución LFS–Slackware](../../../zalty/reingenieria/constitucion-userland/README.md) · [Primer hito ROOT](../../../zalty/reingenieria/constitucion-userland/01-hito-root.md). Se activa la preparación documental del piloto, no una compilación acreditada. El estudio distributivo se enlaza con [xGNUpeD](../../../zalty/components/xGNUpeD/distribucion.md).

@@ -1,0 +1,24 @@
+# Linux 6.18.66 — registro de fuentes de Zalackware
+
+> [Superficies del kernel](../README.md) · [Glosario](glosario.md) · [Registro editorial](registro.md)
+
+**Verificación del 05-12-2026:** [tag v6.18.66](https://kernel.googlesource.com/pub/scm/linux/kernel/git/stable/linux-stable/+/refs/tags/v6.18.66), publicado 30-11-2026, objeto tag `d2199cda202ca66d86c51ae2b38f5c1d282669b1`, commit `2c7bb1d0212c23234a9f85123eb7a36eecc76776`. [Archivo de releases](https://www.kernel.org/pub/linux/kernel/v6.x/). No se ha descargado ni verificado criptográficamente el tarball o la firma; no se ha compilado.
+
+## Fuentes de orientación
+
+| ID | Fuente oficial (HTML de rama, no traducción fijada al parche) | Trabajo |
+|---|---|---|
+| S01 | [ABI](https://docs.kernel.org/6.18/admin-guide/abi.html) | Clasificar estabilidad |
+| S02 | [UAPI](https://docs.kernel.org/6.18/userspace-api/index.html) | Localizar operaciones |
+| S03 | [Kconfig](https://docs.kernel.org/6.18/kbuild/kconfig-language.html) | Dependencias de construcción |
+| S04 | [Initramfs](https://docs.kernel.org/6.18/filesystems/ramfs-rootfs-initramfs.html) | Arranque directo y temprano |
+| S05 | [Sysfs](https://docs.kernel.org/6.18/filesystems/sysfs.html) | Atributos |
+| S06 | [Procfs](https://docs.kernel.org/6.18/filesystems/proc.html) | Observación |
+| S07 | [Configfs](https://docs.kernel.org/6.18/filesystems/configfs.html) | Objetos configurables |
+| S08 | [Cgroups v2](https://docs.kernel.org/6.18/admin-guide/cgroup-v2.html) | Límites y delegación |
+| S09 | [Netlink](https://docs.kernel.org/6.18/userspace-api/netlink/index.html) | Mensajes |
+| S10 | [Man-pages](https://man7.org/linux/man-pages/) | Syscalls, señales, credenciales, sockets |
+| S11 | [Parámetros de arranque](https://docs.kernel.org/6.18/admin-guide/kernel-parameters.html) | Condiciones iniciales |
+| S12 | [Trazas](https://docs.kernel.org/6.18/trace/index.html) | Evidencia |
+
+Se consultaron S01, S02 y S04 en este corte; restantes rutas son referencias de trabajo por comprobar al extraer cada unidad. El árbol Documentation completo en el tag no pudo inspeccionarse; no se anuncia una cifra de archivos. La selección final seguirá las dependencias demostradas de Slackware y xMETUpeD. Para versión de man-pages y bibliotecas se registrará la revisión exacta al abrir cada ficha.

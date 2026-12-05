@@ -75,3 +75,7 @@ GitHub distingue mayúsculas y minúsculas, por lo que una normalización futura
 ---
 
 > [⬆ Capas POSIX y arranque tradicional](../arquitectura/06-capas-posix.md) · [🏠 Inicio](../README.md)
+
+## Nueva línea de Zalackware — 05-12-2026
+
+[Superficies expuestas, Linux 6.18.66](superficies-expuestas/README.md). Se trata de un inventario distinto del catálogo CONFIG_* 6.18.25 y del perfil Gentoo 6.18.65; no se ha regenerado ninguno de ellos.

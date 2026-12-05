@@ -109,3 +109,7 @@ La navegación única sustituye a las rutas paralelas.
 ```
 
 Los documentos históricos pueden permanecer en el repositorio durante la transición, pero dejan de ser la ruta recomendada de lectura.
+
+## Programa 05-12-2026
+
+[Ingeniería relacional](relaciones/README.md) · [Superficies Linux 6.18.66](kernel/superficies-expuestas/README.md) · [Lenguajes y cadenas](lenguajes/README.md) · [Zalackware Rn](../zalty/zalackware/README.md).

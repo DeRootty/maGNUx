@@ -46,6 +46,7 @@ La lectura principal del repositorio empieza aquí y continúa en `docs/`:
 10 ter. [Dominio Alfa: seL4, NPU, GPU y arranque](docs/arquitectura/07-dominio-alfa.md)
 10 quater. [Alfa: observabilidad y evidencia DevOps](docs/propuesta-tecnica/04-alfa-observabilidad-spec.md)
 11. [Zalty](zalty/readme.md) · [Manifiesto de Zalty OS](zalty/MANIFESTO.md) · [Componentes de Zalty OS](zalty/components/README.md) · [Reingeniería de la inicialización](zalty/reingenieria/README.md) · [Ecosistema maGNUx y convención Z](zalty/ECOSISTEMA-Z.md)
+11 bis. [Zalackware Rn — construcción y acreditación](zalty/zalackware/README.md) · [Ingeniería relacional](docs/relaciones/README.md)
 12. [Initramfs de Zalty](zalty/initramfs/README.md)
 13. [Prototipo HostID v0.1](zalty/initramfs/prototipo-hostid-v0.1/README.md)
 14. [GCC ES Técnico](docs/gcc/README.md) — [Índice de unidades disponibles](docs/gcc/docs/README.md)
@@ -116,3 +117,9 @@ varios niveles de profundidad.
 ```
 
 Los documentos nuevos actúan como columna vertebral. Los documentos antiguos quedan integrados como ampliaciones temáticas dentro de cada bloque.
+
+## Zalackware — programa de constitución pública Rn
+
+[Zalackware](zalty/zalackware/README.md) · [Acreditación](zalty/zalackware/acreditacion.md) · [Constitución LFS–Slackware](zalty/reingenieria/constitucion-userland/README.md) · [Superficies del kernel](docs/kernel/superficies-expuestas/README.md) · [Relaciones y lenguajes](docs/relaciones/README.md).
+
+Zalackware es la identidad pública en construcción; el cierre constitutivo acreditado conduce a Zalty OS. No hay releases Rn acreditadas todavía.

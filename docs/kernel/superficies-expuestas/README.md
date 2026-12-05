@@ -1,0 +1,34 @@
+# Superficies expuestas de Linux
+
+> [Kernel y CONFIG_*](../README.md) · [Relaciones](../../relaciones/README.md) · [Zalackware](../../../zalty/zalackware/README.md)
+
+**Estado:** programa documental aprobado, inventario selectivo inicial; traducción e inspección exhaustiva pendientes. Referencia Zalackware: Linux 6.18.66, tag oficial confirmado el 05-12-2026.
+
+La superficie es el conjunto de interfaces y condiciones que permiten construir, observar y operar un sistema sobre Linux. No toda superficie es negociable ni toda función interna es exportada. Distinguimos construcción (Kconfig/Kbuild), arranque, UAPI/ABI operativa, diagnóstico y límites. No se adjudica al espacio de usuario la competencia del kernel.
+
+[Registro versionado de fuentes](linux-6.18.66/README.md) · [Glosario semilla](linux-6.18.66/glosario.md) · [Método de traducción](linux-6.18.66/registro.md).
+
+| Familia | Tema | Prioridad |
+|---|---|---|
+| KSE-01 | ABI/UAPI, estabilidad y cabeceras públicas | R1 inicial |
+| KSE-02 | Kconfig/Kbuild y artefactos | Semilla |
+| KSE-03 | Parámetros de arranque | Semilla |
+| KSE-04 | initramfs/rootfs, VFS | Semilla |
+| KSE-05 | sysfs | R1 inicial |
+| KSE-06 | procfs | R1 inicial |
+| KSE-07 | sysctl | R1 selectivo |
+| KSE-08 | configfs | Según subsistema |
+| KSE-09 | Procesos, señales, PID 1, exec | Semilla/R1 |
+| KSE-10 | Memoria y swap | R1 |
+| KSE-11 | cgroups | R1/R2 según necesidad |
+| KSE-12 | Dispositivos, devtmpfs, TTY, ioctl | Semilla/R1 |
+| KSE-13 | Netlink | R1/R2 |
+| KSE-14 | IPC, AF_UNIX | R1/R2 |
+| KSE-15 | Credenciales, capacidades, seguridad | R1 |
+| KSE-16 | Módulos y firmware | Semilla/R1 |
+| KSE-17 | Energía, hotplug | Según hardware |
+| KSE-18 | Diagnóstico, logs y trazas | Semilla/R1 |
+
+Linux clasifica sus ABI documentadas en stable, testing, obsolete y removed. No se deduce estabilidad de una ruta por el mero hecho de existir. Kconfig y los símbolos internos no son ABI estable de usuario. Para cada interfaz se localizará el registro ABI particular o la fuente UAPI y man-page correspondiente, conservando su alcance. Fuente: [descripción de ABI 6.18](https://docs.kernel.org/6.18/admin-guide/abi.html), [UAPI 6.18](https://docs.kernel.org/6.18/userspace-api/index.html).
+
+La documentación de la rama HTML 6.18 sirve para orientación; la traducción deberá partir de archivos fijados al commit 6.18.66. No se sobrescribe el inventario CONFIG_* 6.18.25 ni se cambia el perfil de investigación Gentoo 6.18.65.

@@ -2,7 +2,7 @@
 
 > [🏠 Inicio](../README.md) · [📚 Documentación maGNUx](../docs/README.md)
 
-Zalty es la distribución GNU/Linux experimental que ensaya la arquitectura maGNUx sobre un sistema Linux real.
+Zalty OS es la identidad a la que aspira la distribución GNU/Linux de maGNUx. [Zalackware Rn](zalackware/README.md) es su identidad pública en construcción, hasta el cierre constitutivo acreditado. Esta precisión del 05-12-2026 no certifica una release.
 
 Zalty no sustituye el manifiesto maGNUx. Lo implementa, lo prueba y lo somete a fricción técnica.
 
@@ -10,6 +10,8 @@ Zalty no sustituye el manifiesto maGNUx. Lo implementa, lo prueba y lo somete a 
 
 | Documento | Función |
 |---|---|
+| [Zalackware Rn](zalackware/README.md) | Construcción pública y grados de acreditación. |
+| [Constitución LFS–Slackware](reingenieria/constitucion-userland/README.md) | Del kernel al login y primer corte. |
 | [Manifiesto de Zalty OS](MANIFESTO.md) | Identidad única, convivencia Slackware–Portage, apertura a Debian y delimitación del mapa conmutativo. |
 | [Ecosistema maGNUx y convención Z](ECOSISTEMA-Z.md) | Adhesión voluntaria, identidad comunitaria y compatibilidad acreditada. |
 | [Reingeniería de la inicialización](reingenieria/README.md) | Cuatro demonios constitutivos y catálogo abierto de sistemas init. |

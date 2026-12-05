@@ -50,3 +50,7 @@ rootfs real o live
 /run/maGNUx ensaya.
 /upLoad integra.
 ```
+
+## Relación con los grados Rn (05-12-2026)
+
+Las fases y prototipos históricos de esta página no se renumeran ni constituyen acreditación. El nuevo [itinerario público Zalackware](../zalackware/README.md) y su [matriz de aceptación](../zalackware/acreditacion.md) organizan la construcción acumulativa hasta Zalty OS. El [primer corte](../reingenieria/constitucion-userland/01-hito-root.md) reutiliza el estudio de initramfs cuando resulte pertinente.
