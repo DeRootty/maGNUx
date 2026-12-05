@@ -6,8 +6,10 @@
 **Obra original:** *Using the GNU Compiler Collection*, para GCC 16.1.0.  
 **Autores originales:** Richard M. Stallman y la comunidad de desarrolladores de GCC.  
 **Editor original:** GNU Press, división de Free Software Foundation.  
-**Edición modificada:** proyecto maGNUx, repositorio DeRootty/maGNUx. Traducción técnica asistida por inteligencia artificial; edición no oficial y en construcción.  
+**Editor de la versión modificada:** proyecto maGNUx, repositorio DeRootty/maGNUx. **Responsabilidad editorial de las modificaciones:** DeRootty / proyecto maGNUx, con asistencia de IA. Traducción técnica asistida por inteligencia artificial; edición no oficial y en construcción.  
 **Copyright original:** © 1988–2026 Free Software Foundation, Inc.
+
+**Aviso de modificaciones:** © 2026, titulares de las contribuciones humanas originales a la edición maGNUx, en la medida en que estén protegidas por derechos de autor. No se atribuye autoría humana a la IA ni se reclama titularidad sobre la obra original. La identificación individual de autores y titulares de modificaciones queda sujeta a confirmación en la auditoría GFDL.
 
 ## Aviso de licencia (original)
 
@@ -31,10 +33,13 @@ Los textos traducidos de este manual se distribuyen bajo la GNU Free Documentati
 
 El material experimental es de autoría editorial separada; no se presenta como texto de la FSF. No se sustituye la licencia original por una traducción. Los textos invariantes se preservan en su idioma y una traducción eventual será adicional, no sustitutiva.
 
-## History — Historial de la edición modificada
+<a id="history--historial-de-la-edición-modificada"></a>
+
+## Historial (History)
 
 - Obra de origen: *Using the GNU Compiler Collection*, GCC 16.1.0, GNU Press / Free Software Foundation, 2026.
 - 27 de noviembre de 2026: *GCC en español — edición de estudio del Aula de integración Gentoo*, publicada por el proyecto maGNUx, traducción asistida por IA; primera incorporación parcial del texto original.
+- 5 de diciembre de 2026: *GCC en español — edición de estudio del Aula de integración Gentoo*, proyecto maGNUx / DeRootty (editor y responsable editorial, traducción asistida); agotamiento de la cola y apertura del programa GCC-R01. Edición no certificada.
 
 ## Alcance
 
@@ -54,3 +59,8 @@ Se conserva el orden y la numeración del original. Esta entrega no constituye l
 ## Agotamiento de la cola original (05-12-2026)
 
 [Introducción general](introduccion-general.md) y [Apéndice A — índices](indices.md) incorporados. Cola 0001–0383 agotada; no se declara una edición íntegra certificada. La reconstrucción inicial de índices conserva las claves de procedencia y requiere cotejo; GPLv3 conserva el original, pero falta la traducción íntegra adicional. La auditoría de GFDL, atribuciones, textos invariantes, avisos, revisión humana y navegación sigue pendiente.
+
+
+## Rectificación GCC-R01.01 — GPLv3 y atribuciones
+
+La traducción adicional no oficial de GPLv3 se ha publicado en [cuatro partes](gpl-informativa.md), sin alterar el original. Las notas históricas anteriores conservan el estado de cada corte; no constituyen el estado vigente. La traducción y los avisos deben cotejarse; no se declara cumplimiento integral de GFDL. Véase [matriz de control GFDL 4 A–O](auditoria-gfdl.md).

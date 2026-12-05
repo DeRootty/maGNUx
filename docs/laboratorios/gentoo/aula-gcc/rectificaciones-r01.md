@@ -6,11 +6,11 @@ Aprobado por el autor el 05-12-2026. Base auditada: [bd6ef4f6](https://github.co
 
 | ID | Trabajo | Estado / evidencia |
 |---|---|---|
-| GCC-R01.01 | Traducción íntegra informativa GPLv3 | Abierto; original y guía preservados. |
+| GCC-R01.01 | Traducción íntegra informativa GPLv3 | Publicada: [cuatro partes](manual/gpl-informativa.md), original inglés intacto; revisión humana y cotejo pendientes. |
 | GCC-R01.02 | Recuperación y cotejo de índices | Parcial: [suplemento](manual/indices-suplemento.md), 128 ocurrencias explícitas adicionales; faltan cotejo global e integración. |
 | GCC-R01.03 | Auditor de navegación | Implementado: [3128697f](https://github.com/DeRootty/maGNUx/commit/3128697f22ea13e0f9ad91ba03fb563df3d4ec97); ejecución [47532005670](https://github.com/DeRootty/maGNUx/actions/runs/47532005670), selftest superado; 6613 referencias Git verificadas, 70 incertidumbres globales, 51 en GCC; cero roturas notificadas. |
 | GCC-R01.04 | Cotejo bilingüe integral | Parcial: muestra 0365–0367, 0369, 0382–0383; faltan capítulos restantes, ejemplos, referencias y opciones. |
-| GCC-R01.05 | Atribuciones y condiciones GFDL 4 A–O | Abierto; preservar originales y auditar cada condición aplicable. |
+| GCC-R01.05 | Atribuciones y condiciones GFDL 4 A–O | Parcial: [matriz de auditoría](manual/auditoria-gfdl.md), historial y aviso de modificaciones ajustados; confirmación de autoría y cotejo integral pendientes. |
 | GCC-R01.06 | Refundición de protocolo | Publicado: [protocolo vigente](protocolo.md) y [archivo histórico](protocolo-historico.md). |
 | GCC-R01.07 | Refundición de 208 fichas | Parcial: [catálogo consolidado](../../../notas/gcc/catalogo-fichas.md), 208 IDs preservados; revisión sustantiva pendiente. |
 | GCC-R01.08 | Índice transversal de aplicabilidad | Parcial: [matriz inicial](../../../notas/gcc/indice-aplicabilidad.md); clasificación exhaustiva y validación pendientes. |

@@ -375,10 +375,10 @@
 | 0367 | contribute.texi, 1–24, blob 89fe94dc406a8cc509161cdcd0f169a49257b4b3 | [Capítulo 18](18-contribuir-gcc.md#bloque-0367) | Traducido; capítulo completo según cola |
 | 0368 | funding.texi, 1–60, blob d1583fabc0d8bec19f49bd13e78821cb0bc04527 | [Traducción adicional](financiacion-informativa.md#bloque-0368) | Traducido adicionalmente; original invariante preservado |
 | 0369 | gnu.texi, 1–20, blob 8ff116aedf5e6c652b1a97d017d6352a0212ff2e | [Proyecto GNU](proyecto-gnu.md#bloque-0369) | Traducido |
-| 0370 | gpl_v3.texi, 1–202, blob 4193d6fd55d4a590aa0a6cfcf6dbe88f65ddbeaa | [GPL original y guía](gpl-informativa.md) | Original incorporado; traducción adicional íntegra pendiente |
-| 0371 | gpl_v3.texi, 203–409, blob 4193d6fd55d4a590aa0a6cfcf6dbe88f65ddbeaa | [GPL original y guía](gpl-informativa.md) | Original incorporado; traducción adicional íntegra pendiente |
-| 0372 | gpl_v3.texi, 410–600, blob 4193d6fd55d4a590aa0a6cfcf6dbe88f65ddbeaa | [GPL original y guía](gpl-informativa.md) | Original incorporado; traducción adicional íntegra pendiente |
-| 0373 | gpl_v3.texi, 601–733, blob 4193d6fd55d4a590aa0a6cfcf6dbe88f65ddbeaa | [GPL original y guía](gpl-informativa.md) | Original incorporado; traducción adicional íntegra pendiente |
+| 0370 | gpl_v3.texi, 1–202, blob 4193d6fd55d4a590aa0a6cfcf6dbe88f65ddbeaa | [Traducción GPLv3](gpl-traduccion-0370.md) | Traducción adicional no oficial publicada; original preservado; revisión humana y cotejo pendientes |
+| 0371 | gpl_v3.texi, 203–409, blob 4193d6fd55d4a590aa0a6cfcf6dbe88f65ddbeaa | [Traducción GPLv3](gpl-traduccion-0371.md) | Traducción adicional no oficial publicada; original preservado; revisión humana y cotejo pendientes |
+| 0372 | gpl_v3.texi, 410–600, blob 4193d6fd55d4a590aa0a6cfcf6dbe88f65ddbeaa | [Traducción GPLv3](gpl-traduccion-0372.md) | Traducción adicional no oficial publicada; original preservado; revisión humana y cotejo pendientes |
+| 0373 | gpl_v3.texi, 601–733, blob 4193d6fd55d4a590aa0a6cfcf6dbe88f65ddbeaa | [Traducción GPLv3](gpl-traduccion-0373.md) | Traducción adicional no oficial publicada; original preservado; revisión humana y cotejo pendientes |
 | 0374 | fdl.texi, 1–208, blob af1a9c1d1965b115dbdf325cce17743eb094db74 | [GFDL informativa](gfdl-informativa.md#bloque-0374) | Traducción adicional no oficial; original preservado; revisión humana y cotejo HTML pendientes |
 | 0375 | fdl.texi, 209–424, blob af1a9c1d1965b115dbdf325cce17743eb094db74 | [GFDL informativa](gfdl-informativa.md#bloque-0375--continuación-de-la-sección-3) | Traducción adicional no oficial; original preservado; revisión humana y cotejo HTML pendientes |
 | 0376 | fdl.texi, 425–547, blob af1a9c1d1965b115dbdf325cce17743eb094db74 | [GFDL informativa](gfdl-informativa.md#bloque-0376--continuación-de-la-sección-9) | Traducción adicional no oficial; original preservado; revisión humana y cotejo HTML pendientes |
@@ -480,3 +480,8 @@ Los ocho adjuntos coinciden exactamente por hash Git con la exportación fijada 
 ## Corte 0382–0383 — agotamiento de la cola (05-12-2026)
 
 Los dos adjuntos coinciden por hash Git con la exportación fijada 4e751e8eff013d1260be22681d93c4a4f91bede3: 0382 = 02e42a2b06d97862369d40e17e5cacf32f6ec918; 0383 = af12f41aae0f0e50fdce7fbdcf96b9a8c1a0d290. Se conservan ambos fragmentos originales. Se traduce el texto del apéndice y la introducción con sus 24 entradas de menú. Se recuperan provisionalmente 6443 ocurrencias (5962 claves) de los tres índices a partir de marcadores conservados en 41 archivos de capítulos y la introducción. En 14 archivos no se detectaron marcadores; no se certifica cobertura íntegra, ni se afirma que todas las claves estén traducidas. Véase la metodología y los límites del apéndice. Total 383/383 atendidos: 379 con texto traducido, incluido apéndice provisional; cuatro GPLv3 con original y guía, traducción íntegra adicional pendiente. No se ejecutan ensayos. Cero fragmentos por recibir; quedan las tareas de cierre editorial, jurídico-documental, navegación y refundición de cuadernos.
+
+
+## GCC-R01.01 — traducción adicional GPLv3 (05-12-2026)
+
+Los bloques 0370–0373 se traducen en cuatro archivos navegables, desde el preámbulo hasta las secciones 0–17 y las instrucciones de aplicación a programas nuevos, incluidos los avisos de ejemplo. Se conserva el blob inglés 4193d6fd55d4a590aa0a6cfcf6dbe88f65ddbeaa sin modificaciones. Se verifican los 18 encabezados normativos, no se declara revisión jurídica ni cotejo independiente íntegro. Los estados de cortes históricos anteriores no son los vigentes. La cola completa se ha atendido; faltan cotejo de traducciones, índices, licencias y revisión humana.

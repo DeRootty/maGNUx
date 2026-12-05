@@ -2,7 +2,7 @@
 
 > [Aula GCC](README.md) · [Manual](manual/README.md) · [Programa GCC-R01](rectificaciones-r01.md) · [Protocolo histórico](protocolo-historico.md)
 
-**Estado operativo (05-12-2026):** GCC 16.1.0; cola 0001–0383 agotada. El registro contiene 383 entradas consecutivas, cuatro GPLv3 con guía y original íntegro, 379 bloques con texto traducido o metadatos preservados, incluido apéndice provisional. No quedan adjuntos por recibir. La certificación editorial, no la recepción de fragmentos, constituye el siguiente objetivo. Se mantiene la edición anterior comentada como material de estudio independiente.
+**Estado operativo (05-12-2026):** GCC 16.1.0; cola 0001–0383 agotada. El registro contiene 383 entradas consecutivas, 383 bloques atendidos con texto traducido o metadatos preservados, incluidas traducciones adicionales no oficiales GPLv3 y GFDL, y apéndice provisional. No quedan adjuntos por recibir. La certificación editorial, no la recepción de fragmentos, constituye el siguiente objetivo. Se mantiene la edición anterior comentada como material de estudio independiente.
 
 ## Procedimiento vigente
 
@@ -10,7 +10,7 @@
 2. Cotejar Texinfo y HTML oficial, por unidad; prosa completa, términos, literales, opciones, código, tablas, firmas, condiciones, índices y referencias. Distinguir expansión Texinfo, texto publicado, comentario y nota editorial. No corregir silenciosamente el original.
 3. Anotar cada incidencia con fuente e intervalo, destino, evidencia, rectificación y revisión. Una muestra satisfactoria no certifica todo el capítulo; conservar diferencias no resueltas.
 4. Reconstruir los índices de opciones, atributos y conceptos/símbolos; deduplicar claves sin perder ocurrencias; contrastar todos los marcadores y los índices generados. [Apéndice](manual/indices.md) y [suplemento](manual/indices-suplemento.md) son provisionales.
-5. Preservar licencias, textos invariantes, avisos, atribuciones, historial y textos de cubierta; completar traducción adicional GPLv3 y auditar condiciones A–O de GFDL 4. No equiparar GPL de software y GFDL documental.
+5. Preservar licencias, textos invariantes, avisos, atribuciones, historial y textos de cubierta; cotejar traducción adicional GPLv3 publicada y auditar condiciones A–O de GFDL 4. No equiparar GPL de software y GFDL documental.
 6. Auditar navegación por Git para referencias propias, HTTP para externas; los resultados inciertos quedan abiertos. Mantener evidencias y no silenciar fallos.
 7. Mantener traducción y notas de investigación separadas. Clasificar D/H/P/E; no fabricar pruebas ni extrapolar resultados entre laboratorios.
 8. Solo tras completar el cotejo, revisión humana y auditoría documental, certificar una edición concreta mediante commit y registro de aceptación.

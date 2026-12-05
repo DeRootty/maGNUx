@@ -2,7 +2,7 @@
 
 > [Aula de integración](../README.md) · [Laboratorio Gentoo](../../README.md) · [Inicio](../../../../../README.md)
 
-**Proyecto de traducción completa** de *Using the GNU Compiler Collection*, a partir de las fuentes originales de la versión 16.1.0. La cola original de 383 fragmentos está agotada. La edición aún no está cerrada: falta la traducción adicional íntegra de GPLv3 y completar y cotejar los índices, además de revisión editorial y de licencia. La edición comentada anterior no se contabiliza como texto íntegramente traducido.
+**Proyecto de traducción completa** de *Using the GNU Compiler Collection*, a partir de las fuentes originales de la versión 16.1.0. La cola original de 383 fragmentos está agotada. La edición aún no está cerrada: la traducción adicional GPLv3 está publicada, pero faltan completar y cotejar los índices y la revisión editorial y de licencia. La edición comentada anterior no se contabiliza como texto íntegramente traducido.
 
 [Edición, atribución y licencia](00-edicion-y-licencia.md) · [Manual inglés](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/) · [Protocolo editorial](../protocolo.md)
 
@@ -37,7 +37,7 @@ Las observaciones de investigación de maGNUx se registran fuera del texto tradu
 | 18 — [Contribuir al desarrollo de GCC](18-contribuir-gcc.md) | Traducción directa completa según cola, 0367; revisión pendiente |
 | Funding Free Software | [Original inglés preservado](originales/Funding-Free-Software.md); [traducción adicional informativa](financiacion-informativa.md), 0368; revisión pendiente |
 | [El proyecto GNU y GNU/Linux](proyecto-gnu.md) | Traducción directa completa según cola, 0369; revisión pendiente |
-| [Licencia Pública General de GNU](gpl-informativa.md) | Original íntegro incorporado, 0370–0373; guía en español, traducción íntegra adicional pendiente |
+| [Licencia Pública General de GNU](gpl-informativa.md) | Original íntegro y traducción informativa adicional publicada (0370–0373); revisión pendiente |
 | [Licencia de Documentación Libre de GNU](gfdl-informativa.md) | [Original íntegro](originales/fdl.texi) y traducción informativa adicional de las secciones 0–11 y apéndice, 0374–0376; revisión pendiente |
 | [Colaboradores de GCC](colaboradores.md) | Traducción directa completa según cola, 0377–0381; 502 entradas; revisión pendiente |
 | [Apéndice A — Índices](indices.md) | Texto traducido, bloque 0382; reconstrucción provisional de 6443 ocurrencias, cotejo y recuperación de marcadores pendientes |
@@ -74,4 +74,4 @@ Las observaciones de investigación de maGNUx se registran fuera del texto tradu
 
 Los títulos pendientes no enlazan a archivos ficticios. El [índice original completo](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/) conserva el acceso a las subdivisiones de cada capítulo. Los ejercicios y las referencias a Kbuild/Portage se encuentran en la [adaptación experimental](../integracion-gentoo.md).
 
-**Corte 05-12-2026:** 383/383 bloques atendidos editorialmente; 379 con traducción textual (incluidos GFDL no oficial y texto del apéndice de índices, cuyo desarrollo es provisional); cuatro GPLv3 con original y guía, traducción íntegra adicional pendiente. Cero fragmentos por recibir. No equivale al 100 % de traducción íntegra ni a la certificación de la edición.
+**Corte operativo GCC-R01, 05-12-2026:** 383/383 bloques atendidos, con traducción de su texto visible o preservación de metadatos cuando no hay prosa, incluidas las traducciones adicionales no oficiales de GPLv3 y GFDL. Índices provisionales y suplemento publicados, pendientes de cotejo global. Cero fragmentos por recibir; no equivale a una traducción íntegra certificada. Véase [programa de rectificaciones](../rectificaciones-r01.md).

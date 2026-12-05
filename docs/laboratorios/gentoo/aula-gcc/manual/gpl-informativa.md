@@ -1,8 +1,8 @@
-# GNU GPL versión 3 — acceso al original y guía informativa
+# GNU GPL versión 3 — original, traducción adicional y guía informativa
 
 > [Índice](README.md) · [Original inglés íntegro](originales/gpl_v3.texi) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Bloques 0370–0373.** Fuente: GCC 16.1.0, `gcc/doc/include/gpl_v3.texi`, líneas 1–733; blob `4193d6fd55d4a590aa0a6cfcf6dbe88f65ddbeaa`. Versión 3, 29 de junio de 2007. Copyright © 2007 Free Software Foundation, Inc. Se conserva el documento inglés sin alteración. La presente guía es una elaboración informativa, no una traducción íntegra, no es la licencia y no determina las condiciones de distribución. La traducción adicional completa queda pendiente de revisión editorial específica.
+**Bloques 0370–0373.** Fuente: GCC 16.1.0, `gcc/doc/include/gpl_v3.texi`, líneas 1–733; blob `4193d6fd55d4a590aa0a6cfcf6dbe88f65ddbeaa`. Versión 3, 29 de junio de 2007. Copyright © 2007 Free Software Foundation, Inc. Se conserva el documento inglés sin alteración. La presente guía es una elaboración informativa, no una traducción íntegra, no es la licencia y no determina las condiciones de distribución. La traducción adicional de la prosa normativa y el apéndice se publica por separado en cuatro partes, pendiente de revisión editorial específica. No es el texto vinculante.
 
 [Texto oficial GPLv3](https://www.gnu.org/licenses/gpl-3.0.html) · [Licencias y traducciones no oficiales (FSF)](https://www.gnu.org/licenses/licenses.es.html).
 
@@ -12,6 +12,15 @@
 | 0371 | 203–409 | Antielusión, copias literales, versiones modificadas, formas no fuente y comienzo de términos adicionales (3–7). |
 | 0372 | 410–600 | Continuación de términos adicionales, terminación, aceptación, licencias a destinatarios, patentes y libertad de terceros (7–12). |
 | 0373 | 601–733 | AGPL, versiones revisadas, ausencia de garantía, responsabilidad, interpretación y aplicación a programas nuevos (13–17). |
+
+## Traducción adicional no oficial
+
+- [0370 — preámbulo y secciones 0–2](gpl-traduccion-0370.md).
+- [0371 — secciones 3–7 (inicio)](gpl-traduccion-0371.md).
+- [0372 — sección 7 (continuación) y 8–12](gpl-traduccion-0372.md).
+- [0373 — secciones 13–17 y aplicación a programas nuevos](gpl-traduccion-0373.md).
+
+El original inglés conserva los metadatos, comandos y avisos originales; esta traducción es adicional, no oficial y no los sustituye. Se conserva asimismo la guía de lectura inicial como resumen independiente.
 
 ## Guía de lectura por secciones
 
