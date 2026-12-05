@@ -1,8 +1,8 @@
-# Pendientes de incorporación
+# Pendientes de incorporación — edición comentada
 
 > [Portada GCC](../../README.md) · [Índice de unidades](../../docs/README.md) · [Inicio del repositorio](../../../../README.md)
 
-Coloca aquí nuevos archivos Markdown antes de integrarlos en la documentación canónica.
+Esta carpeta es exclusivamente la zona de entrada para ampliaciones de la edición técnica comentada. La traducción directa ya dispone de su [protocolo vigente](../../../laboratorios/gentoo/aula-gcc/protocolo.md) y su [programa GCC-R01](../../../laboratorios/gentoo/aula-gcc/rectificaciones-r01.md); sus rectificaciones no entran aquí. No se declaran fragmentos de la cola Texinfo pendientes.
 
 Cada archivo debe revisarse para decidir si:
 

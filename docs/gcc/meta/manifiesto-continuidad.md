@@ -1,8 +1,10 @@
-# Manifiesto de continuidad — revisión de reconstrucción (27-11-2026)
+# Manifiesto de continuidad de GCC — antecedente histórico (27-11-2026)
 
 > [Portada GCC](../README.md) · [Índice de unidades](../docs/README.md) · [Inicio del repositorio](../../../README.md)
 
-## Objeto
+**Actualización de alcance (05-12-2026):** este documento conserva el inventario histórico de la edición técnica comentada. La cola Texinfo 0001–0383 de la traducción directa está agotada y la cobertura de los índices oficiales está consolidada. Para el trabajo vigente, véanse el [manual directo](../../laboratorios/gentoo/aula-gcc/manual/README.md), el [registro de bloques](../../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md), el [protocolo operativo](../../laboratorios/gentoo/aula-gcc/protocolo.md) y [GCC-R01](../../laboratorios/gentoo/aula-gcc/rectificaciones-r01.md). Las unidades comentadas 26–41 que faltan aquí no son pendientes de la traducción directa ni se exige reconstruirlas para certificarla. Cualquier ampliación de esa edición será complementaria.
+
+## Objeto histórico
 
 Este manifiesto permite continuar la edición técnica en español del manual **Using the GNU Compiler Collection, for gcc version 16.1.0** sin perder el punto exacto de avance, el criterio terminológico ni la estructura de salida.
 
@@ -27,17 +29,17 @@ Se ha cubierto, en forma de edición técnica navegable:
 15. Sección 3.6: opciones que controlan Objective-C y Objective-C++.
 16. Inicio de sección 3.7: opciones que controlan OpenMP y OpenACC.
 
-## Nueva ruta de traducción directa
+## Transición histórica a la traducción directa
 
 La traducción íntegra solicitada pasa al [Aula de integración de Gentoo](../../laboratorios/gentoo/aula-gcc/README.md). El [índice de la traducción directa](../../laboratorios/gentoo/aula-gcc/manual/README.md) declara su cobertura real. Las unidades comentadas históricas se conservan; no se confunden con capítulos completos del original.
 
-## Punto real de continuación (edición técnica comentada)
+## Punto de continuación en el corte histórico (edición técnica comentada)
 
 La rama master solo contenía 00–20 antes de la revisión. Se reconstruyeron 21–25 (sección 3.4, cobertura selectiva) y el glosario 90. No se recuperó el texto histórico de las unidades 21–41. Quedan pendientes 26–37 (C++), 38–40 (Objective-C), 41 (OpenMP/OpenACC), los aspectos de § 3.4 no cubiertos y posteriormente § 3.8 (formato de diagnósticos) y el resto del manual. El índice distingue capítulos presentes de pendientes.
 
 Para Gentoo se crea una ruta experimental independiente que enlaza las secciones oficiales 3.2, 3.4, 3.12, 3.14 y 3.19, sin anticipar conclusiones sobre el manifiesto. La página de § 3.8 no pudo recuperarse durante la revisión; no se inventa una traducción.
 
-### Inventario histórico de unidades aún pendientes
+### Inventario histórico de unidades comentadas ausentes
 
 - Sección 3.5 - Dialecto C++: introducción y ABI — pendiente de reconstrucción (`26-cpp-dialecto-abi.md`)
 - Sección 3.5 - Compatibilidad ABI, acceso y memoria dinámica — pendiente de reconstrucción (`27-cpp-compat-acceso-new-delete.md`)

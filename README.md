@@ -51,7 +51,7 @@ La lectura principal del repositorio empieza aquí y continúa en `docs/`:
 11 quater. [SEMIX — herencia semiótica y máquina de ejecución](docs/lenguajes/semix/README.md) · [Registro permanente de pendientes](docs/notas/PENDIENTES.md)
 12. [Initramfs de Zalty](zalty/initramfs/README.md)
 13. [Prototipo HostID v0.1](zalty/initramfs/prototipo-hostid-v0.1/README.md)
-14. [GCC ES Técnico](docs/gcc/README.md) — [Índice de unidades disponibles](docs/gcc/docs/README.md)
+14. [GCC ES Técnico](docs/gcc/README.md) — [Manual GCC 16.1.0 en español](docs/laboratorios/gentoo/aula-gcc/manual/README.md) · [Índices consolidados](docs/laboratorios/gentoo/aula-gcc/manual/indices-html/README.md) · [Edición comentada histórica](docs/gcc/docs/README.md)
 14 bis. [Laboratorios de investigación](docs/laboratorios/README.md) — Gentoo, Slackware, Arch Linux y LFS (fundamento del kernel).
 15. [Epílogo y notas](docs/manifesto/EPILOGO.md) — evolución orgánica, autoría y cuestiones abiertas · [Cuaderno de investigación](docs/notas/README.md) · [Notas GCC por laboratorio](docs/notas/gcc/README.md) · [Registro de rectificaciones (RRPAC)](docs/notas/registro-rectificaciones-rrpac.md).
 
@@ -76,7 +76,7 @@ La [continuidad helicoidal](docs/manifesto/horizonte-arquetipado.md) conduce aho
 | Filosofía | [docs/filosofia/](docs/filosofia/README.md) | Unix/GNU, hormiguero, hardware y maduración. |
 | Zalty | [zalty/](zalty/readme.md) | Implementación experimental GNU/Linux de maGNUx. |
 | Initramfs | [zalty/initramfs/](zalty/initramfs/README.md) | Laboratorio de arranque temprano. |
-| GCC ES Técnico | [docs/gcc/](docs/gcc/README.md) | Traducción y documentación técnica en español sobre GCC. |
+| GCC ES Técnico | [docs/gcc/](docs/gcc/README.md) | Portal de la traducción directa vigente y de la edición técnica comentada histórica. |
 | Laboratorios | [Índice de laboratorios](docs/laboratorios/README.md) | Gentoo en desarrollo; Slackware, Arch Linux y LFS en construcción. |
 | Corpus integrado | [docs/legacy/](docs/legacy/README.md) | Documentos históricos ya enlazados desde la navegación principal. |
 
@@ -93,9 +93,9 @@ La [continuidad helicoidal](docs/manifesto/horizonte-arquetipado.md) conduce aho
 
 ## Acceso directo al trabajo en curso
 
-- [Manual GCC 16.1.0 — índice y estado editorial](docs/laboratorios/gentoo/aula-gcc/manual/README.md) · [Registro de entregas y próximo bloque](docs/laboratorios/gentoo/aula-gcc/manual/registro-bloques.md).
+- [Manual GCC 16.1.0 — índice y estado editorial](docs/laboratorios/gentoo/aula-gcc/manual/README.md) · [Registro de 383 bloques](docs/laboratorios/gentoo/aula-gcc/manual/registro-bloques.md) · [GCC-R01 — certificación editorial](docs/laboratorios/gentoo/aula-gcc/rectificaciones-r01.md).
 - [Cuaderno GCC](docs/notas/gcc/README.md) · [Cuaderno experimental Gentoo](docs/notas/gcc/gentoo.md).
-- [Árbol de archivos](TREE.md) · [Auditoría de publicación y ramas](docs/gestion-ramas.md). [Certificación documental de Alfa y RGBA](docs/certificacion-ramas-alfa-rgba.md): matriz de trazabilidad y material de origen preservado. Las propuestas técnicas no quedan aprobadas por su publicación.
+- [Árbol completo de carpetas y archivos](TREE.md) · [Auditoría de publicación y ramas](docs/gestion-ramas.md). [Certificación documental de Alfa y RGBA](docs/certificacion-ramas-alfa-rgba.md): matriz de trazabilidad y material de origen preservado. Las propuestas técnicas no quedan aprobadas por su publicación.
 
 ## Regla de separación
 

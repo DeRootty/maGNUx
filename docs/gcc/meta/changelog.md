@@ -82,3 +82,11 @@
 - Referencias oficiales en inglés para 3.5–3.7; acceso al índice original para 3.8 y siguientes.
 - Rutas de retorno desde los documentos editoriales y el histórico; acceso directo al índice desde maGNUx.
 - Comprobar destinos relativos y navegación anterior/siguiente antes de integrar cada unidad.
+
+
+## Actualización de coherencia y navegación — 5 de diciembre de 2026
+
+- La [edición directa](../../laboratorios/gentoo/aula-gcc/manual/README.md) es la referencia documental vigente de GCC 16.1.0; la edición comentada 00–25 y el glosario 90 permanecen como patrimonio didáctico.
+- Cola 383/383 atendida; [índices oficiales consolidados](../../laboratorios/gentoo/aula-gcc/manual/indices-html/README.md): 7269 ocurrencias y 6677 claves distintas por categoría. No se confunde cobertura estructural con certificación lingüística.
+- Se actualizan [portada](../README.md), [índice](../docs/README.md), alcance del manifiesto de continuidad, protocolo de incorporación y zona de pendientes; las unidades comentadas ausentes no se duplican ni se declaran bloques de traducción pendientes.
+- Se alinean los índices raíz y de documentación maGNUx, y se actualiza [TREE.md](../../../TREE.md) desde el árbol Git de la revisión de referencia. El [programa GCC-R01](../../laboratorios/gentoo/aula-gcc/rectificaciones-r01.md) conserva los controles abiertos. No se alteran capítulos, glosario, evidencias ni manifiesto constitutivo.

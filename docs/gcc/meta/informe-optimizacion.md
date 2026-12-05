@@ -1,6 +1,8 @@
-# Informe de optimización documental
+# Informe histórico de optimización documental
 
 > [Portada GCC](../README.md) · [Índice de unidades](../docs/README.md) · [Inicio del repositorio](../../../README.md)
+
+**Nota de alcance (05-12-2026):** este informe describe la optimización de la antigua edición comentada y sus métricas de entonces, no el inventario vigente de maGNUx ni la traducción directa. La referencia actual es el [manual directo GCC 16.1.0](../../laboratorios/gentoo/aula-gcc/manual/README.md). Su cola está agotada; certificación pendiente según [GCC-R01](../../laboratorios/gentoo/aula-gcc/rectificaciones-r01.md). Se conserva el criterio de evitar duplicaciones.
 
 ## Origen
 
@@ -12,7 +14,7 @@ El árbol original contenía muchas carpetas `gcc-es-tecnico-md-entrega-XX/` con
 
 ## Resultado aplicado
 
-Se creó una estructura canónica:
+Se creó la estructura canónica de la edición comentada en aquel corte:
 
 ```text
 gcc-es-tecnico-md/
@@ -43,6 +45,6 @@ La reducción se logra evitando que cada entrega vuelva a copiar todos los capí
 - Las entregas anteriores se sustituyen por resúmenes históricos en `entregas/`.
 - Las ampliaciones futuras entran por `nuevos/_pendientes/`.
 
-## Recomendación
+## Recomendación histórica
 
 A partir de ahora, una nueva entrega no debería copiar toda la documentación. Debe registrar qué cambia y actualizar la documentación canónica.

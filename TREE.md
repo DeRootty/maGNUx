@@ -1,32 +1,34 @@
 # Árbol del repositorio maGNUx — master
 
-> [🏠 Inicio](README.md) · [Auditoría de publicación](docs/gestion-ramas.md) · [Certificación Alfa/RGBA](docs/certificacion-ramas-alfa-rgba.md)
+> [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/) · [Auditoría de publicación](docs/gestion-ramas.md)
 
-**Instantánea:** 5 de diciembre de 2026, traducción GCC hasta 0364 sobre [master anterior](https://github.com/DeRootty/maGNUx/commit/2cb1f8c1046cea5d8edcea0de88ab0e2d4194cb7). Inventario: 390 entradas, 312 archivos y 78 directorios. No constituye prueba de contenido o ejecución. El historial conserva los inventarios anteriores.
+**Instantánea estructural:** 5 de diciembre de 2026. Fuente: [revisión Git eae261b9](https://github.com/DeRootty/maGNUx/commit/eae261b9205714dd7975a3e4253133a310a57c65), árbol `1f8342c55d84159a8b17923a9f838900281f8953`. 457 entradas: 375 archivos y 82 directorios; sin truncamiento. Esta actualización modifica contenidos de archivos existentes, no rutas, por lo que la estructura coincide con la revisión que publica este inventario. No constituye prueba de contenido o ejecución. El historial conserva inventarios anteriores.
+
+## Cómo consultar el árbol real
+
+- [Explorar master en GitHub](https://github.com/DeRootty/maGNUx/tree/master).
+- [Árbol recursivo mediante la API de GitHub (JSON)](https://api.github.com/repos/DeRootty/maGNUx/git/trees/master?recursive=1).
+- Desde una copia local actualizada: `git ls-tree -r -t --name-only HEAD` (archivos y directorios versionados), o `git ls-tree -r -t --name-only HEAD -- docs/manifesto` (solo el manifiesto).
+
+El árbol abarca la rama master, no el conjunto de ramas ni los archivos locales sin versionar. Git no registra directorios vacíos. Si se añaden o eliminan rutas, regenerar el inventario a partir de la nueva revisión.
+
+## Inventario completo
 
 ```text
 .
 ├── .github/
 │   └── workflows/
+│       ├── gcc-corpus-audit.yml
+│       ├── gcc-indices-html.yml
 │       ├── gcc-translation.yml
 │       └── navigation-audit.yml
 ├── AGENTS.md
-├── CHECKLIST_REVISION_LOCAL.md
-├── LICENSE
-├── LICENSING-AI.md
-├── LINK_CHECK_REPORT.md
-├── README.md
-├── TREE.md
 ├── arch/
-│   ├── README.md
 │   ├── hostSoberano.md
-│   └── readme.md
+│   ├── readme.md
+│   └── README.md
+├── CHECKLIST_REVISION_LOCAL.md
 ├── docs/
-│   ├── GNUpeD.md
-│   ├── Hurd.MD
-│   ├── ISOC23.md
-│   ├── NAVIGATION.md
-│   ├── README.md
 │   ├── about/
 │   │   └── author.md
 │   ├── arquitectura/
@@ -48,7 +50,6 @@
 │   │   ├── 15-hoja-maduracion.md
 │   │   └── README.md
 │   ├── gcc/
-│   │   ├── README.md
 │   │   ├── docs/
 │   │   │   ├── 00-portada-y-licencia.md
 │   │   │   ├── 01-lenguajes-soportados.md
@@ -79,7 +80,6 @@
 │   │   │   ├── 90-glosario-tecnico.md
 │   │   │   └── README.md
 │   │   ├── entregas/
-│   │   │   ├── README.md
 │   │   │   ├── entrega-02.md
 │   │   │   ├── entrega-03.md
 │   │   │   ├── entrega-04.md
@@ -89,7 +89,8 @@
 │   │   │   ├── entrega-08.md
 │   │   │   ├── entrega-09.md
 │   │   │   ├── entrega-10.md
-│   │   │   └── entrega-11.md
+│   │   │   ├── entrega-11.md
+│   │   │   └── README.md
 │   │   ├── meta/
 │   │   │   ├── changelog.md
 │   │   │   ├── informe-optimizacion.md
@@ -98,9 +99,12 @@
 │   │   ├── nuevos/
 │   │   │   └── _pendientes/
 │   │   │       └── readme.md
+│   │   ├── README.md
 │   │   └── scripts/
 │   │       └── build_pdf.sh
 │   ├── gestion-ramas.md
+│   ├── GNUpeD.md
+│   ├── Hurd.MD
 │   ├── identidad/
 │   │   ├── 07-xgnuped.md
 │   │   ├── 08-trilobytes.md
@@ -110,15 +114,22 @@
 │   │   ├── 12-usuario-alfa.md
 │   │   └── README.md
 │   ├── init_pid1/
-│   │   ├── README.md
 │   │   ├── initKernelDeps-dinit.md
 │   │   ├── initKernelDeps-openrc.md
 │   │   ├── initKernelDeps-runit.md
 │   │   ├── initKernelDeps-systemd.md
-│   │   └── initKernelDeps-sysvinit.md
+│   │   ├── initKernelDeps-sysvinit.md
+│   │   └── README.md
 │   ├── intelASMx86_64.md
 │   ├── intro.md
+│   ├── ISOC23.md
 │   ├── kernel/
+│   │   ├── config_0-9.md
+│   │   ├── config_a.md
+│   │   ├── config_b.md
+│   │   ├── config_c.md
+│   │   ├── config_d.md
+│   │   ├── config_e.md
 │   │   ├── CONFIG-F.md
 │   │   ├── CONFIG-G.md
 │   │   ├── CONFIG-H.md
@@ -140,23 +151,16 @@
 │   │   ├── CONFIG-X.md
 │   │   ├── CONFIG-Y.md
 │   │   ├── CONFIG-Z.md
-│   │   ├── README.md
-│   │   ├── config_0-9.md
-│   │   ├── config_a.md
-│   │   ├── config_b.md
-│   │   ├── config_c.md
-│   │   ├── config_d.md
-│   │   ├── config_e.md
 │   │   ├── init-pid1-kernel-capabilities.md
+│   │   ├── README.md
 │   │   └── superficies-expuestas/
-│   │       ├── README.md
-│   │       └── linux-6.18.66/
-│   │           ├── README.md
-│   │           ├── glosario.md
-│   │           └── registro.md
+│   │       ├── linux-6.18.66/
+│   │       │   ├── glosario.md
+│   │       │   ├── README.md
+│   │       │   └── registro.md
+│   │       └── README.md
 │   ├── kernelConfigCaps.md
 │   ├── laboratorios/
-│   │   ├── README.md
 │   │   ├── arch/
 │   │   │   └── README.md
 │   │   ├── gentoo/
@@ -164,9 +168,7 @@
 │   │   │   ├── 02-traza-kbuild.md
 │   │   │   ├── 03-traza-portage.md
 │   │   │   ├── 04-registro-evidencia.md
-│   │   │   ├── README.md
 │   │   │   ├── aula-gcc/
-│   │   │   │   ├── README.md
 │   │   │   │   ├── integracion-gentoo.md
 │   │   │   │   ├── manual/
 │   │   │   │   │   ├── 00-edicion-y-licencia.md
@@ -208,22 +210,77 @@
 │   │   │   │   │   ├── 13-gcov-dump.md
 │   │   │   │   │   ├── 14-lto-dump.md
 │   │   │   │   │   ├── 15-problemas-gcc.md
-│   │   │   │   │   ├── README.md
+│   │   │   │   │   ├── 16-comunicacion-errores.md
+│   │   │   │   │   ├── 17-obtener-ayuda.md
+│   │   │   │   │   ├── 18-contribuir-gcc.md
+│   │   │   │   │   ├── auditoria-gfdl.md
+│   │   │   │   │   ├── colaboradores-0377.md
+│   │   │   │   │   ├── colaboradores-0378.md
+│   │   │   │   │   ├── colaboradores-0379.md
+│   │   │   │   │   ├── colaboradores-0380-0381.md
+│   │   │   │   │   ├── colaboradores.md
+│   │   │   │   │   ├── financiacion-informativa.md
+│   │   │   │   │   ├── gfdl-informativa.md
+│   │   │   │   │   ├── gpl-informativa.md
+│   │   │   │   │   ├── gpl-traduccion-0370.md
+│   │   │   │   │   ├── gpl-traduccion-0371.md
+│   │   │   │   │   ├── gpl-traduccion-0372.md
+│   │   │   │   │   ├── gpl-traduccion-0373.md
+│   │   │   │   │   ├── indice-atributos.md
+│   │   │   │   │   ├── indice-conceptos-simbolos.md
+│   │   │   │   │   ├── indice-opciones-1.md
+│   │   │   │   │   ├── indice-opciones-2.md
+│   │   │   │   │   ├── indice-opciones-3.md
+│   │   │   │   │   ├── indice-opciones-4.md
+│   │   │   │   │   ├── indice-opciones-5.md
+│   │   │   │   │   ├── indice-opciones-6.md
+│   │   │   │   │   ├── indice-opciones.md
+│   │   │   │   │   ├── indices-html/
+│   │   │   │   │   │   ├── atributos-01.md
+│   │   │   │   │   │   ├── atributos.md
+│   │   │   │   │   │   ├── conceptos-01.md
+│   │   │   │   │   │   ├── conceptos-02.md
+│   │   │   │   │   │   ├── conceptos-03.md
+│   │   │   │   │   │   ├── conceptos.md
+│   │   │   │   │   │   ├── concordancia.json
+│   │   │   │   │   │   ├── opciones-01.md
+│   │   │   │   │   │   ├── opciones-02.md
+│   │   │   │   │   │   ├── opciones-03.md
+│   │   │   │   │   │   ├── opciones-04.md
+│   │   │   │   │   │   ├── opciones-05.md
+│   │   │   │   │   │   ├── opciones-06.md
+│   │   │   │   │   │   ├── opciones.md
+│   │   │   │   │   │   ├── README.md
+│   │   │   │   │   │   └── verificacion.json
+│   │   │   │   │   ├── indices-suplemento.md
+│   │   │   │   │   ├── indices.md
+│   │   │   │   │   ├── introduccion-general.md
 │   │   │   │   │   ├── originales/
-│   │   │   │   │   │   ├── Funding-Free-Software.md
+│   │   │   │   │   │   ├── 0382-24-indices-gcc.texi
+│   │   │   │   │   │   ├── 0383-25-introduccion-general-revisar-gcc.texi
+│   │   │   │   │   │   ├── contrib.texi
 │   │   │   │   │   │   ├── fdl.texi
-│   │   │   │   │   │   └── funding.texi
+│   │   │   │   │   │   ├── Funding-Free-Software.md
+│   │   │   │   │   │   ├── funding.texi
+│   │   │   │   │   │   └── gpl_v3.texi
+│   │   │   │   │   ├── proyecto-gnu.md
+│   │   │   │   │   ├── README.md
 │   │   │   │   │   └── registro-bloques.md
-│   │   │   │   └── protocolo.md
+│   │   │   │   ├── protocolo-historico.md
+│   │   │   │   ├── protocolo.md
+│   │   │   │   ├── README.md
+│   │   │   │   └── rectificaciones-r01.md
 │   │   │   ├── aula-general/
 │   │   │   │   └── README.md
-│   │   │   └── g01/
-│   │   │       ├── config.h
-│   │   │       ├── demo.c
-│   │   │       ├── feature.h
-│   │   │       └── trace.sh
+│   │   │   ├── g01/
+│   │   │   │   ├── config.h
+│   │   │   │   ├── demo.c
+│   │   │   │   ├── feature.h
+│   │   │   │   └── trace.sh
+│   │   │   └── README.md
 │   │   ├── lfs/
 │   │   │   └── README.md
+│   │   ├── README.md
 │   │   └── slackware/
 │   │       └── README.md
 │   ├── legacy/
@@ -231,11 +288,11 @@
 │   ├── lenguajes/
 │   │   ├── README.md
 │   │   └── semix/
-│   │       ├── README.md
 │   │       ├── antecedentes.md
 │   │       ├── compatibilidad.md
 │   │       ├── maquina-semiotica.md
-│   │       └── programa-experimental.md
+│   │       ├── programa-experimental.md
+│   │       └── README.md
 │   ├── lookingfor.md
 │   ├── manifesto/
 │   │   ├── 01-manifiesto.md
@@ -245,26 +302,29 @@
 │   │   ├── 04-modelo-ecologico-rgba.md
 │   │   ├── 05-horizonte-identidad-temporal.md
 │   │   ├── EPILOGO.md
-│   │   ├── README.md
 │   │   ├── horizonte-alfabeth-hal9000.md
 │   │   ├── horizonte-arquetipado.md
+│   │   ├── README.md
 │   │   ├── volumen-i-britania-roma-commonwealth.md
 │   │   └── volumen-ii-commonwealth-del-silicio.md
+│   ├── NAVIGATION.md
 │   ├── notas/
-│   │   ├── PENDIENTES.md
-│   │   ├── README.md
 │   │   ├── continuidad-upstream-zalbyte.md
 │   │   ├── gcc/
-│   │   │   ├── README.md
 │   │   │   ├── arch.md
+│   │   │   ├── catalogo-fichas.md
 │   │   │   ├── gentoo.md
+│   │   │   ├── indice-aplicabilidad.md
 │   │   │   ├── lfs.md
+│   │   │   ├── README.md
 │   │   │   └── slackware.md
 │   │   ├── horizonte-hardware-zalty.md
 │   │   ├── kernel-fundamento-magnux.md
 │   │   ├── load-compatibilidad-xgnuped.md
 │   │   ├── metaconfiguracion-xgnuped.md
 │   │   ├── metodologia-investigacion.md
+│   │   ├── PENDIENTES.md
+│   │   ├── README.md
 │   │   └── registro-rectificaciones-rrpac.md
 │   ├── propuesta-tecnica/
 │   │   ├── 00-resumen-ejecutivo.md
@@ -273,29 +333,35 @@
 │   │   ├── 03-trilobytes-mediacion-spec.md
 │   │   ├── 04-alfa-observabilidad-spec.md
 │   │   ├── 04-sesion-rgba-spec.md
-│   │   ├── README.md
 │   │   ├── adr-0001-composicion-rgba.md
-│   │   └── matriz-refundicion-rgba.md
+│   │   ├── matriz-refundicion-rgba.md
+│   │   └── README.md
+│   ├── README.md
 │   ├── relaciones/
-│   │   ├── README.md
 │   │   ├── derivacion-contractual.md
-│   │   └── ficha.md
+│   │   ├── ficha.md
+│   │   └── README.md
 │   ├── riscv.md
 │   ├── sovereignBoot.md
 │   ├── sysEntity.md
 │   └── sysKing.md
+├── LICENSE
+├── LICENSING-AI.md
+├── LINK_CHECK_REPORT.md
+├── README.md
 ├── scripts/
-│   ├── README.md
 │   ├── add-kernel-config-navigation.sh
-│   └── audit-navigation.py
+│   ├── audit-gcc-corpus.py
+│   ├── audit-navigation.py
+│   ├── consolidate-gcc-indices.py
+│   └── README.md
 ├── tools/
 │   └── traduccion-gcc/
 │       ├── README.md
 │       ├── requirements.txt
 │       └── translate.py
+├── TREE.md
 └── zalty/
-    ├── ECOSISTEMA-Z.md
-    ├── MANIFESTO.md
     ├── capacitacion_sistemica.md
     ├── components/
     │   ├── Dernel/
@@ -303,21 +369,21 @@
     │   │   ├── superficies/
     │   │   │   └── README.md
     │   │   └── zamework/
-    │   │       ├── README.md
-    │   │       └── ambitos-ingenieria.md
-    │   ├── README.md
-    │   ├── Trilobytes/
-    │   │   ├── README.md
-    │   │   ├── ide/
-    │   │   │   └── README.md
-    │   │   └── superficies/
+    │   │       ├── ambitos-ingenieria.md
     │   │       └── README.md
+    │   ├── README.md
     │   ├── servicios-02/
     │   │   ├── README.md
     │   │   └── registro.md
-    │   ├── xGNUpeD/
+    │   ├── Trilobytes/
+    │   │   ├── ide/
+    │   │   │   └── README.md
     │   │   ├── README.md
+    │   │   └── superficies/
+    │   │       └── README.md
+    │   ├── xGNUpeD/
     │   │   ├── distribucion.md
+    │   │   ├── README.md
     │   │   ├── superficies/
     │   │   │   └── README.md
     │   │   └── zryptage/
@@ -340,11 +406,11 @@
     │       └── readme.md
     ├── develop/
     │   └── readme.md
+    ├── ECOSISTEMA-Z.md
     ├── fases/
     │   └── readme.md
     ├── identidades_zalty.md
     ├── initramfs/
-    │   ├── README.md
     │   ├── examples/
     │   │   └── boot-metal/
     │   │       ├── contracts/
@@ -382,18 +448,29 @@
     │   │   │       └── host_identity.h
     │   │   └── tests/
     │   │       └── run-qemu.sh
-    │   └── readme.md
+    │   ├── readme.md
+    │   └── README.md
+    ├── MANIFESTO.md
     ├── objetivos_zalty.md
     ├── presentacion.md
     ├── readme.md
     ├── reingenieria/
-    │   ├── README.md
-    │   └── constitucion-userland/
-    │       ├── 01-hito-root.md
-    │       ├── 02-protocolo-semilla.md
-    │       ├── 03-registro-evidencia.md
-    │       └── README.md
+    │   ├── constitucion-userland/
+    │   │   ├── 01-hito-root.md
+    │   │   ├── 02-protocolo-semilla.md
+    │   │   ├── 03-registro-evidencia.md
+    │   │   ├── practicas/
+    │   │   │   ├── 01-lenovo-vanilla-sysvinit.md
+    │   │   │   ├── 02-sysvinit-a-xmetuped.md
+    │   │   │   ├── alumnos/
+    │   │   │   │   ├── DeRootty/
+    │   │   │   │   │   ├── hardware-lenovo.md
+    │   │   │   │   │   └── README.md
+    │   │   │   │   └── PLANTILLA.md
+    │   │   │   └── README.md
+    │   │   └── README.md
+    │   └── README.md
     └── zalackware/
-        ├── README.md
-        └── acreditacion.md
+        ├── acreditacion.md
+        └── README.md
 ```

@@ -1,12 +1,12 @@
-# Protocolo de incorporación documental
+# Protocolo de incorporación documental — edición técnica comentada
 
 > [Portada GCC](../README.md) · [Índice de unidades](../docs/README.md) · [Inicio del repositorio](../../../README.md)
 
-Este documento define cómo añadir nuevas ampliaciones sin volver al modelo de duplicación por entregas completas.
+Este documento define cómo añadir ampliaciones de la edición técnica comentada sin duplicar entregas. **Alcance actualizado (05-12-2026):** las rectificaciones del manual directo GCC 16.1.0 se rigen exclusivamente por el [protocolo vigente del Aula GCC](../../laboratorios/gentoo/aula-gcc/protocolo.md) y [GCC-R01](../../laboratorios/gentoo/aula-gcc/rectificaciones-r01.md); las notas de investigación se mantienen en sus [cuadernos](../../notas/gcc/README.md). No se vuelcan esos contenidos en la edición comentada.
 
 ## Entrada inicial
 
-Todo nuevo archivo Markdown debe colocarse primero en:
+Toda nueva ampliación Markdown destinada a esta edición comentada debe colocarse primero en:
 
 ```text
 nuevos/_pendientes/
@@ -45,7 +45,7 @@ meta/changelog.md
 entregas/entrega-XX.md
 ```
 
-Antes de publicar una incorporación, comprobar que cada destino Markdown existe con la misma capitalización y que los enlaces anterior/siguiente apuntan a las unidades contiguas disponibles. Los capítulos pendientes no deben tener enlaces a archivos ficticios; cuando se disponga de una referencia verificada, identificar el enlace al manual oficial en inglés. Mantener el acceso a la portada y al índice desde los documentos editoriales.
+Antes de publicar una incorporación, comprobar que cada destino Markdown existe con la misma capitalización y que los enlaces anterior/siguiente apuntan a las unidades contiguas disponibles. Las unidades históricas ausentes no deben tener enlaces a archivos ficticios; remitir a la sección correspondiente del [manual directo en español](../../laboratorios/gentoo/aula-gcc/manual/README.md) o al original oficial cuando proceda. Mantener el acceso a la portada y al índice desde los documentos editoriales.
 
 ## Regla principal
 
