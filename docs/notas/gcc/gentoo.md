@@ -534,3 +534,6 @@ El archivo [integracion-gentoo.md](../../laboratorios/gentoo/aula-gcc/integracio
 
 
 **Continuidad editorial 05-12-2026 — 0381:** [GCC-N136](README.md) aporta criterios de procedencia, documentación y atribución para preservar fuentes, revisión, configuración y resultados del laboratorio. No se abre una ficha experimental G-N nueva por esta entrega de licencias y colaboradores; G-N72 sigue siendo la última ficha específica. Sin ensayos. Siguiente 0382.
+
+
+**Continuidad editorial — 0383 (05-12-2026):** cola original agotada. Se publica la introducción y el apéndice con índices provisionales; siguen pendientes cierre editorial y refundición transversal. G-N72 permanece como última ficha específica. No se abre ensayo ni se traslada evidencia. Los enlaces de consulta se encuentran en [cuaderno común](README.md).

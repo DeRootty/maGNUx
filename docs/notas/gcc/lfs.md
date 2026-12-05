@@ -43,3 +43,8 @@ A partir de los bloques 0127–0150 de GCC 16.1.0, [GCC-N87–N95](README.md), s
 ## Referencia reservada — 0374–0381 (05-12-2026)
 
 [Nota común GCC-N136](README.md). Conservar procedencia, licencias, documentación editable y atribuciones de las fuentes y artefactos específicos cuando se abra el laboratorio. Esta lectura de licencias y colaboradores no justifica nuevos ensayos ni traslada evidencia de otro laboratorio. Cola común atendida hasta 0381, siguiente 0382; cuatro bloques GPLv3 con traducción íntegra adicional pendiente.
+
+
+## Continuidad editorial — 0383 (05-12-2026)
+
+Cola original común agotada; introducción y reconstrucción provisional de índices publicadas. El cierre editorial y la refundición de cuadernos siguen pendientes. Se mantiene la condición reservada de este laboratorio; sin ensayos nuevos, sin transferir evidencia de Gentoo. Véase [cuaderno transversal](README.md).

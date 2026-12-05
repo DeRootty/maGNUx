@@ -51,7 +51,7 @@ Una misma entrada integrada puede tener trabajo técnico abierto. No confundir c
 
 | ID | Tarea | Estado y referencia |
 |---|---|---|
-| T-001 | continuar traducción GCC | 381/383 bloques atendidos (377 traducidos; cuatro GPL con original y guía, traducción íntegra adicional pendiente); siguiente 0382-24-indices-gcc.texi; [registro vivo](../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md) |
+| T-001 | continuar traducción GCC | 383/383 bloques atendidos; cola agotada. 379 con texto traducido, índices provisionales; cuatro GPL con original y guía, traducción íntegra adicional pendiente; [registro vivo](../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md) |
 | T-002 | superficies Linux 6.18.66, extracción y traducción | [fuentes](../kernel/superficies-expuestas/linux-6.18.66/README.md), pendiente |
 | T-003 | disección de arranque Slackware mediante LFS y semilla reproducible | [programa](../../zalty/reingenieria/constitucion-userland/README.md), pendiente |
 | T-004 | implementación y acreditación Zalackware R1 y posteriores | [matriz](../../zalty/zalackware/acreditacion.md), pendiente |
@@ -61,4 +61,4 @@ Una misma entrada integrada puede tener trabajo técnico abierto. No confundir c
 Los registros técnicos de cada aula son la fuente de avance granular. No duplicar sus colas ni convertir esta lista en afirmación exhaustiva de todas las tareas del repositorio. En futuras conversaciones, asignar nuevo ID a aportaciones aplazadas; incorporar al corpus cuando el autor autorice publicación y conservar el origen.
 
 
-**Cierre GCC pendiente (05-12-2026):** recibir 0382–0383; reconstruir índices y revisar introducción; completar traducción informativa GPLv3, cotejar HTML y revisión humana; comprobar condiciones de GFDL y navegación. Refundición de cuadernos e índice transversal después del cierre editorial, sin presentar hipótesis como evidencia. Véase [registro vivo](../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md).
+**Cierre GCC pendiente (05-12-2026):** cola 0001–0383 agotada. Completar traducción informativa GPLv3; cotejar todos los marcadores y los tres índices con Texinfo y HTML oficial (reconstrucción inicial publicada); revisar traducción íntegra, introducción, referencias, ejemplos, incidencias, licencia GFDL y navegación. Refundición de cuadernos e índice transversal después del cierre editorial, sin presentar hipótesis como evidencia. Véase [registro vivo](../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md).

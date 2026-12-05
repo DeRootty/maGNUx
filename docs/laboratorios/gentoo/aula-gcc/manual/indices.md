@@ -1,0 +1,61 @@
+# Apéndice A — Índices
+
+> [Índice del manual](README.md) · [Introducción general](introduccion-general.md) · [Edición y licencia](00-edicion-y-licencia.md)
+
+**Fuente:** GCC 16.1.0, `gcc/doc/gcc.texi`, líneas 207–246, blob `495f09bc9d3ec73daec1ebd3f32a5412c5fde34a`. Bloque 0382. Traducción directa asistida del texto del apéndice, pendiente de revisión humana y cotejo HTML íntegro. Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior.
+
+<!-- @node Indices
+@appendix Indices -->
+
+## Bloque 0382
+
+- [Índice de opciones](#a1-índice-de-opciones): índice de opciones de línea de órdenes.
+- [Índice de atributos](#a2-índice-de-atributos): índice de atributos de las extensiones GNU.
+- [Índice de conceptos y símbolos](#a3-índice-de-conceptos-y-símbolos): índice de conceptos y nombres de símbolos.
+
+## A.1. Índice de opciones
+
+<!-- @node Option Index
+@appendixsec Option Index -->
+
+Las opciones de línea de órdenes de GCC se indexan aquí sin ningún `-` o `--` inicial. Cuando una opción tiene tanto forma positiva como negativa (por ejemplo, `-fopción` y `-fno-opción`), las entradas pertinentes del manual se indexan bajo la forma más apropiada; a veces puede resultar útil buscar ambas formas.
+
+<!-- @printindex op -->
+
+[Consultar índice de opciones recuperado](indice-opciones.md).
+
+## A.2. Índice de atributos
+
+<!-- @node Attribute Index
+@appendixsec Attribute Index -->
+
+Este índice enumera únicamente los atributos de las extensiones GNU, por ejemplo, aquellos que deben utilizar el prefijo del espacio de nombres `gnu::` en la sintaxis estándar de atributos de C y C++.
+
+<!-- @printindex at -->
+
+[Consultar índice de atributos recuperado](indice-atributos.md).
+
+## A.3. Índice de conceptos y símbolos
+
+<!-- @node Concept and Symbol Index
+@appendixsec Concept and Symbol Index
+@printindex cp -->
+
+[Consultar índice de conceptos y símbolos recuperado](indice-conceptos-simbolos.md).
+
+## Nota editorial — reconstrucción provisional
+
+El original contiene las instrucciones de impresión `@printindex op`, `@printindex at` y `@printindex cp`. El propio `gcc.texi` define los índices `op` y `at` y fusiona `fn`, `vr`, `ky`, `pg` y `tp` en `cp` mediante `@syncodeindex`. Por ello, no se interpreta el apéndice como un listado completo de entradas.
+
+Se analizaron 41 archivos Markdown correspondientes a los capítulos 1–18 y las subdivisiones de capítulo 3 en la revisión fija [21671b7a](https://github.com/DeRootty/maGNUx/commit/21671b7a30635e6f5f907ddeb98c20bb7f875130). Se extrajeron los marcadores reconocibles dentro de comentarios HTML, con o sin arroba inicial, incluyendo múltiples marcadores separados por punto y coma. Se agregó la entrada de introducción procedente del bloque 0383. Los términos se conservan como claves textuales originales, incluso con marcado Texinfo cuando existe. Se ordenan por clave, no se reinterpreta el formato Texinfo ni se expanden condicionales, inclusiones o macros. La referencia de cada ocurrencia apunta a la línea del Markdown en la revisión fija (no a la línea del Texinfo upstream).
+
+| Índice | Ocurrencias | Claves distintas |
+|---|---:|---:|
+| Opciones (`opindex`) | 4667 | 4223 |
+| Atributos (`atindex`) | 460 | 458 |
+| Conceptos y símbolos (`cindex`, `findex`, `vindex`, `kindex`, `pindex`, `tindex`) | 1316 | 1281 |
+| Total | 6443 | 5962 |
+
+Los recuentos se refieren a los marcadores capturados, no a todas las entradas del manual original. En 14 de los 41 archivos no se recuperaron marcadores: capítulos 1 y 2, introducción y secciones 3.1–3.3 y 3.15, capítulos 9, 11–14, 17 y 18. Esto no demuestra que sus fuentes carezcan de entradas. Queda pendiente el contraste de la cobertura con Texinfo original y HTML oficial, recuperar los marcadores omitidos, validar los destinos y traducir las claves conceptuales cuando proceda. No se certifica el índice definitivo.
+
+[Fragmento original 0382](originales/0382-24-indices-gcc.texi) · [Fragmento original 0383](originales/0383-25-introduccion-general-revisar-gcc.texi).

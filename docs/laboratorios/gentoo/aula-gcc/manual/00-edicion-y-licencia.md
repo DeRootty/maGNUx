@@ -49,3 +49,8 @@ Se conserva el orden y la numeración del original. Esta entrega no constituye l
 ## Incorporación GFDL y colaboradores (05-12-2026)
 
 [Traducción informativa adicional GFDL 1.3](gfdl-informativa.md) junto al [original inglés íntegro](originales/fdl.texi), que prevalece conforme a la sección 8. [Colaboradores de GCC](colaboradores.md) y [original íntegro](originales/contrib.texi), en el orden de procedencia, con traducción de las 502 entradas y atribuciones. Quedan pendientes cotejo HTML, revisión humana y auditoría de la edición modificada (incluidas las condiciones A–O de GFDL 4). La guía GPLv3 aún no equivale a una traducción íntegra.
+
+
+## Agotamiento de la cola original (05-12-2026)
+
+[Introducción general](introduccion-general.md) y [Apéndice A — índices](indices.md) incorporados. Cola 0001–0383 agotada; no se declara una edición íntegra certificada. La reconstrucción inicial de índices conserva las claves de procedencia y requiere cotejo; GPLv3 conserva el original, pero falta la traducción íntegra adicional. La auditoría de GFDL, atribuciones, textos invariantes, avisos, revisión humana y navegación sigue pendiente.

@@ -71,3 +71,6 @@ Desde el corte 0020, en cada nueva entrega se evaluará si surgen observaciones 
 
 
 **Actualización 05-12-2026 (corte 0381):** prevalece el [registro de bloques](manual/registro-bloques.md) sobre los puntos de corte históricos anteriores de este protocolo. 381/383 bloques atendidos, 377 traducidos y cuatro GPLv3 con traducción informativa íntegra pendiente; original GFDL y traducción adicional publicados, colaboradores traducidos y original preservado. Siguiente 0382 (índices), después 0383 (revisión introducción). Cierre requiere reconstrucción real de índices, cotejo HTML íntegro, revisión humana, licencia, atribución y auditoría de navegación. El cuaderno común y los cuatro reservados/activos registran el corte, sin pruebas nuevas.
+
+
+**Actualización 05-12-2026 (corte 0383):** cola original agotada. El [registro](manual/registro-bloques.md) distingue 379 bloques con texto traducido, incluido el apéndice con índices provisionales, y cuatro GPLv3 documentados con traducción íntegra adicional pendiente. Se han recuperado 6443 ocurrencias de índices; faltan comparación exhaustiva y validación. El cierre editorial no se certifica por recepción de fragmentos. Se mantienen revisión humana, licencia, auditoría de navegación y refundición de cuadernos como tareas independientes. No se ejecutan nuevos ensayos.

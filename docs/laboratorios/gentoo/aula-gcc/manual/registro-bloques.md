@@ -387,8 +387,10 @@
 | 0379 | contrib.texi, 715–1073, blob 6594fe78d2cbfe7619e09c2ef65ad4faf1d77221 | [Colaboradores](colaboradores-0379.md) | Traducido; revisión humana y cotejo HTML pendientes |
 | 0380 | contrib.texi, 1074–1595, blob 6594fe78d2cbfe7619e09c2ef65ad4faf1d77221 | [Colaboradores](colaboradores-0380-0381.md#bloque-0380) | Traducido; revisión humana y cotejo HTML pendientes |
 | 0381 | contrib.texi, 1596–1800, blob 6594fe78d2cbfe7619e09c2ef65ad4faf1d77221 | [Colaboradores](colaboradores-0380-0381.md#bloque-0381--continuación-de-los-reconocimientos-por-pruebas) | Traducido; revisión humana y cotejo HTML pendientes |
+| 0382 | gcc.texi, 207–246, blob 495f09bc9d3ec73daec1ebd3f32a5412c5fde34a | [Apéndice A](indices.md) | Texto traducido; índices reconstruidos provisionalmente, recuperación y cotejo pendientes |
+| 0383 | gcc.texi, 126–173, blob 495f09bc9d3ec73daec1ebd3f32a5412c5fde34a | [Introducción general](introduccion-general.md) | Traducido; menú enlazado; revisión humana y cotejo HTML pendientes |
 
-**Próximo:** [0382-24-indices-gcc.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/24-indices/0382-24-indices-gcc.texi).
+**Cola original agotada:** 0383/0383. Siguiente fase: cierre editorial, no recepción de nuevos bloques.
 
 La sección 3.20 queda completa según la cola. Los cinco adjuntos 0160–0164 coinciden con la rama de exportación y con el tramo correspondiente del original. Siguen pendientes la revisión humana, el cotejo íntegro con el HTML oficial y la reconstrucción de los índices generales.
 
@@ -473,3 +475,8 @@ Los nueve adjuntos coinciden por hash Git con la exportación fijada 4e751e8eff0
 ## Corte 0374–0381 (05-12-2026)
 
 Los ocho adjuntos coinciden exactamente por hash Git con la exportación fijada 4e751e8eff013d1260be22681d93c4a4f91bede3. Retirando exclusivamente las cuatro líneas de metadatos de cada fragmento, la reconstrucción local de fdl.texi (547 líneas, blob af1a9c1d1965b115dbdf325cce17743eb094db74) y contrib.texi (1800 líneas, blob 6594fe78d2cbfe7619e09c2ef65ad4faf1d77221) coincide con los blobs fuente. Se conserva GFDL inglesa ya presente y se añade traducción informativa de su texto normativo, secciones 0–11, condiciones A–O de la sección 4 y apéndice, sin sustituir el original; los metadatos de Texinfo permanecen en el original. La lista de colaboradores se traduce en cuatro archivos, conservando el original completo y el orden de las 502 entradas de lista (96+93+97+149+67). Se preservan grafías dudosas de identificadores y nombres; queda pendiente cotejo HTML y revisión humana. No se ejecutan ensayos. 381/383 atendidos, de ellos 377 traducidos y cuatro GPLv3 con traducción adicional íntegra pendiente. Continúa 0382; queda también 0383. La generación de índices generales requiere recuperar todos los marcadores y validar enlaces, no solo traducir sus títulos.
+
+
+## Corte 0382–0383 — agotamiento de la cola (05-12-2026)
+
+Los dos adjuntos coinciden por hash Git con la exportación fijada 4e751e8eff013d1260be22681d93c4a4f91bede3: 0382 = 02e42a2b06d97862369d40e17e5cacf32f6ec918; 0383 = af12f41aae0f0e50fdce7fbdcf96b9a8c1a0d290. Se conservan ambos fragmentos originales. Se traduce el texto del apéndice y la introducción con sus 24 entradas de menú. Se recuperan provisionalmente 6443 ocurrencias (5962 claves) de los tres índices a partir de marcadores conservados en 41 archivos de capítulos y la introducción. En 14 archivos no se detectaron marcadores; no se certifica cobertura íntegra, ni se afirma que todas las claves estén traducidas. Véase la metodología y los límites del apéndice. Total 383/383 atendidos: 379 con texto traducido, incluido apéndice provisional; cuatro GPLv3 con original y guía, traducción íntegra adicional pendiente. No se ejecutan ensayos. Cero fragmentos por recibir; quedan las tareas de cierre editorial, jurídico-documental, navegación y refundición de cuadernos.

@@ -2,7 +2,7 @@
 
 > [Aula de integración](../README.md) · [Laboratorio Gentoo](../../README.md) · [Inicio](../../../../../README.md)
 
-**Proyecto de traducción completa** de *Using the GNU Compiler Collection*, a partir de las fuentes originales de la versión 16.1.0. La traducción directa está en curso y abarca toda la obra como objetivo, sin excluir capítulos por su relación con Gentoo. No es la obra terminada. La edición comentada anterior no se contabiliza como texto íntegramente traducido.
+**Proyecto de traducción completa** de *Using the GNU Compiler Collection*, a partir de las fuentes originales de la versión 16.1.0. La cola original de 383 fragmentos está agotada. La edición aún no está cerrada: falta la traducción adicional íntegra de GPLv3 y completar y cotejar los índices, además de revisión editorial y de licencia. La edición comentada anterior no se contabiliza como texto íntegramente traducido.
 
 [Edición, atribución y licencia](00-edicion-y-licencia.md) · [Manual inglés](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/) · [Protocolo editorial](../protocolo.md)
 
@@ -16,6 +16,7 @@ Las observaciones de investigación de maGNUx se registran fuera del texto tradu
 
 | Capítulo | Estado de traducción directa |
 |---|---|
+| [Introducción general](introduccion-general.md) | Traducción directa del bloque 0383; 24 entradas del menú enlazadas; revisión pendiente |
 | 1 — [Lenguajes de programación admitidos por GCC](01-lenguajes.md) | Texto completo del capítulo; revisión humana pendiente |
 | 2 — [Estándares de lenguajes admitidos por GCC](02-estandares.md) | Texto completo del capítulo, 2.1–2.8; revisión humana pendiente |
 | 3 — [Opciones de línea de órdenes de GCC](03-introduccion.md) | Traducción completa de la introducción y secciones 3.1–3.23; revisión pendiente |
@@ -39,7 +40,7 @@ Las observaciones de investigación de maGNUx se registran fuera del texto tradu
 | [Licencia Pública General de GNU](gpl-informativa.md) | Original íntegro incorporado, 0370–0373; guía en español, traducción íntegra adicional pendiente |
 | [Licencia de Documentación Libre de GNU](gfdl-informativa.md) | [Original íntegro](originales/fdl.texi) y traducción informativa adicional de las secciones 0–11 y apéndice, 0374–0376; revisión pendiente |
 | [Colaboradores de GCC](colaboradores.md) | Traducción directa completa según cola, 0377–0381; 502 entradas; revisión pendiente |
-| Apéndice A — Índices | Pendiente |
+| [Apéndice A — Índices](indices.md) | Texto traducido, bloque 0382; reconstrucción provisional de 6443 ocurrencias, cotejo y recuperación de marcadores pendientes |
 
 ## Capítulo 3: opciones de GCC
 
@@ -69,8 +70,8 @@ Las observaciones de investigación de maGNUx se registran fuera del texto tradu
 | 3.22 — [Cabeceras precompiladas](03-22-cabeceras-precompiladas.md) | Texto completo según la cola, bloque 0168; cotejo HTML realizado; revisión humana pendiente |
 | 3.23 — [Módulos de C++](03-23-modulos-cpp.md) | Texto completo según la cola, bloques 0169–0170; cotejo HTML realizado; revisión humana pendiente |
 
-**Continuación de la cola Texinfo:** bloque `0382-24-indices-gcc.texi`. Véase el [registro de entregas](registro-bloques.md).
+**Cola Texinfo:** agotada (0001–0383). Véase el [registro de entregas](registro-bloques.md).
 
 Los títulos pendientes no enlazan a archivos ficticios. El [índice original completo](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/) conserva el acceso a las subdivisiones de cada capítulo. Los ejercicios y las referencias a Kbuild/Portage se encuentran en la [adaptación experimental](../integracion-gentoo.md).
 
-**Corte 05-12-2026:** 381/383 bloques atendidos editorialmente; 377 traducidos (incluida GFDL adicional no oficial), cuatro GPLv3 preservados y documentados con traducción íntegra adicional pendiente. Quedan dos archivos de la cola original (0382–0383). No es un porcentaje de palabras ni de traducción íntegra; faltan revisión humana y cotejo HTML.
+**Corte 05-12-2026:** 383/383 bloques atendidos editorialmente; 379 con traducción textual (incluidos GFDL no oficial y texto del apéndice de índices, cuyo desarrollo es provisional); cuatro GPLv3 con original y guía, traducción íntegra adicional pendiente. Cero fragmentos por recibir. No equivale al 100 % de traducción íntegra ni a la certificación de la edición.
