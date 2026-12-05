@@ -997,3 +997,11 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 **D:** [15.1–15.7.1](../../laboratorios/gentoo/aula-gcc/manual/15-problemas-gcc.md) distingue fallos de GCC, incompatibilidades ABI, cabeceras corregidas, bibliotecas y optimización. Cabeceras y símbolos homónimos no garantizan comportamiento equivalente. **H/P:** registrar toolchain, headers efectivos, biblioteca, alineación y ABI por objetivo; no inferir que compatibilidad técnica implica equivalencia contractual. Las afirmaciones históricas requieren contraste antes de ensayarse. **E:** pendiente.
 
 - 2026-12-05: GCC-N132, 0359–0361, cola 0361/0383, siguiente 0362. Sin ensayos.
+
+### GCC-N133 — Semántica, alcance y diagnósticos (0362–0364)
+
+**D:** [15.7.2–15.9](../../laboratorios/gentoo/aula-gcc/manual/15-problemas-gcc.md) presenta resolución de nombres dependientes, duración de temporales, asignación de bases virtuales, efectos laterales y distinción entre advertencias y errores. El texto conserva referencias históricas que requieren contrastarse con el dialecto actual.
+
+**H/P:** para SEMIX especificar cuándo se vincula una referencia heredada, cuándo debe resolverse en ejecución y qué errores son fatales, sin equiparar búsqueda de nombres C++ con herencia semiótica. Diferenciar diagnóstico, denegación contractual y resultado observado. Diseñar casos mínimos que distingan una capacidad ausente, una revocada y un proveedor incompatible; no permitir que una advertencia sustituya la denegación efectiva. **E:** pendiente; ninguna nueva decisión de arquitectura.
+
+- 2026-12-05: GCC-N133, 0362–0364; capítulo 15 completo según cola, 0364/0383, siguiente 0365. Sin ensayos.

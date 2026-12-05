@@ -51,7 +51,7 @@ Una misma entrada integrada puede tener trabajo técnico abierto. No confundir c
 
 | ID | Tarea | Estado y referencia |
 |---|---|---|
-| T-001 | continuar traducción GCC | 361/383 bloques, siguiente 0362-15-trouble.texi; [registro vivo](../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md) |
+| T-001 | continuar traducción GCC | 364/383 bloques, siguiente 0365-16-bugreport.texi; [registro vivo](../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md) |
 | T-002 | superficies Linux 6.18.66, extracción y traducción | [fuentes](../kernel/superficies-expuestas/linux-6.18.66/README.md), pendiente |
 | T-003 | disección de arranque Slackware mediante LFS y semilla reproducible | [programa](../../zalty/reingenieria/constitucion-userland/README.md), pendiente |
 | T-004 | implementación y acreditación Zalackware R1 y posteriores | [matriz](../../zalty/zalackware/acreditacion.md), pendiente |

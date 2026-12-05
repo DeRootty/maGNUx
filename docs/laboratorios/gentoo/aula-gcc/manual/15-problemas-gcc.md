@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción directa parcial según cola Texinfo, bloques 0359–0361; apartados 15.1–15.7.1. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo HTML íntegro.
-**Original:** [trouble.texi, líneas 1–679](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/trouble.texi#L1-L679), blob `ad13357c30a7540755cbde108c6aa2c121ea111a`.
+**Estado:** traducción directa completa según la cola Texinfo, bloques 0359–0364; apartados 15.1–15.9. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo HTML íntegro.
+**Original:** [trouble.texi, líneas 1–1198](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/trouble.texi#L1-L1198), blob `ad13357c30a7540755cbde108c6aa2c121ea111a`.
 Copyright © 1988–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0359, trouble.texi 1–209 -->
@@ -390,7 +390,319 @@ Otros compiladores de C++ pueden no implementar correctamente el comportamiento 
 
 **Nota editorial:** se conservan referencias históricas, incluida la afirmación de reciente finalización del estándar C++, y las explicaciones sobre miembros estáticos; contrastar reglas del dialecto actual (incluidas las variables inline) antes de generalizar.
 
-**Continuación:** bloque `0362-15-trouble.texi`, 15.7.2.
+<!-- Bloque 0362, trouble.texi 680–914 -->
+<a id="bloque-0362"></a>
+
+<!--
+@node Name lookup
+@subsection Name Lookup, Templates, and Accessing Members of Base Classes
+@cindex base class members
+@cindex two-stage name lookup
+@cindex dependent name lookup
+@node Temporaries
+@subsection Temporaries May Vanish Before You Expect
+@cindex temporaries, lifetime of
+@cindex portions of temporary objects, pointers to
+@node Copy Assignment
+@subsection Implicit Copy-Assignment for Virtual Bases
+-->
+
+### 15.7.2. Búsqueda de nombres, plantillas y acceso a miembros de clases base
+
+El estándar de C++ prescribe que todos los nombres que no dependen de parámetros de plantilla se vinculan a sus definiciones presentes al analizar sintácticamente una función o clase de plantilla.[^dependent] Solo los nombres que son dependientes se buscan en el punto de instanciación. Por ejemplo, considere:
+
+~~~text
+  void foo(double);
+
+  struct A {
+    template <typename T>
+    void f () {
+      foo (1);        // 1
+      int i = N;      // 2
+      T t;
+      t.bar();        // 3
+      foo (t);        // 4
+    }
+
+    static const int N;
+  };
+~~~
+
+Aquí los nombres `foo` y `N` aparecen en un contexto que no depende del tipo de `T`. Por ello, el compilador exigirá que estén definidos en el contexto de uso en la plantilla, no solo antes del punto de instanciación, y utilizará aquí `::foo(double)` y `A::N`, respectivamente. En particular, convertirá el valor entero a `double` al pasarlo a `::foo(double)`.
+
+Por el contrario, `bar` y la llamada a `foo` de la cuarta línea marcada se utilizan en contextos que sí dependen del tipo de `T`, por lo que solo se buscan en el punto de instanciación, y puede proporcionar declaraciones para ellos después de declarar la plantilla, pero antes de instanciarla. En particular, si instancia `A::f<int>`, la última línea llamará a una sobrecarga `::foo(int)` si se ha proporcionado, incluso después de la declaración de `struct A`.
+
+Esta distinción entre la búsqueda de nombres dependientes y no dependientes se denomina búsqueda de nombres en dos etapas (o dependiente). G++ la implementa desde la versión 3.4.
+
+La búsqueda de nombres en dos etapas a veces conduce a situaciones cuyo comportamiento difiere del del código sin plantillas. La más común probablemente sea esta:
+
+~~~text
+  template <typename T> struct Base {
+    int i;
+  };
+
+  template <typename T> struct Derived : public Base<T> {
+    int get_i() { return i; }
+  };
+~~~
+
+En `get_i()`, `i` no se utiliza en un contexto dependiente, por lo que el compilador buscará un nombre declarado en el ámbito del espacio de nombres envolvente (aquí, el ámbito global). No buscará en la clase base, dado que esta es dependiente y puede declarar especializaciones de `Base` incluso después de declarar `Derived`, por lo que el compilador no puede saber realmente a qué se referiría `i`. Si no hay una variable global `i`, recibirá un mensaje de error.
+
+Para dejar claro que desea el miembro de la clase base, debe aplazar la búsqueda hasta el tiempo de instanciación, en el que se conoce la clase base. Para ello, necesita acceder a `i` en un contexto dependiente, utilizando `this->i` (recuerde que `this` es de tipo `Derived<T>*`, por lo que es obviamente dependiente) o utilizando `Base<T>::i`. Como alternativa, se podría introducir `Base<T>::i` en el ámbito mediante una declaración `using`.
+
+Otro ejemplo similar implica llamar a funciones miembro de una clase base:
+
+~~~text
+  template <typename T> struct Base {
+      int f();
+  };
+
+  template <typename T> struct Derived : Base<T> {
+      int g() { return f(); };
+  };
+~~~
+
+De nuevo, la llamada a `f()` no depende de argumentos de plantilla (no hay argumentos que dependan del tipo `T` y tampoco se especifica de otra forma que la llamada deba estar en un contexto dependiente). Por tanto, debe estar disponible una declaración global de tal función, dado que la de la clase base no es visible hasta el tiempo de instanciación. En consecuencia, el compilador producirá el siguiente mensaje de error:
+
+~~~text
+  x.cc: In member function `int Derived<T>::g()':
+  x.cc:6: error: there are no arguments to `f' that depend on a template
+     parameter, so a declaration of `f' must be available
+  x.cc:6: error: (if you use `-fpermissive', G++ will accept your code, but
+     allowing the use of an undeclared name is deprecated)
+~~~
+
+Para hacer válido el código utilice `this->f()` o `Base<T>::f()`. Utilizar la opción `-fpermissive` también hará que el compilador acepte el código, marcando todas las llamadas a funciones para las que no hay una declaración visible en el momento de definir la plantilla para una búsqueda posterior en el tiempo de instanciación, como si fueran llamadas dependientes. No recomendamos utilizar `-fpermissive` para sortear código inválido; además, solo detectará los casos en que se llama a funciones de clases base, no aquellos en que se utilizan variables de clases base (como en el ejemplo anterior).
+
+Obsérvese que algunos compiladores (incluidas las versiones de G++ anteriores a 3.4) tratan incorrectamente estos ejemplos y aceptan el código anterior sin un error. Esos compiladores no implementan correctamente la búsqueda de nombres en dos etapas.
+
+[^dependent]: El estándar de C++ utiliza simplemente el término «dependiente» para nombres que dependen del tipo o valor de parámetros de plantilla. Este término más breve se utilizará también en el resto de esta sección.
+
+### 15.7.3. Los temporales pueden desaparecer antes de lo que espera
+
+Es peligroso utilizar punteros o referencias a *partes* de un objeto temporal. El compilador puede perfectamente destruir el objeto antes de lo que espera, dejando un puntero a datos basura. El lugar más habitual donde aparece este problema es en clases como las clases de cadenas, especialmente las que definen una función de conversión a tipo `char *` o `const char *`: esta es una razón por la que la clase estándar `string` exige llamar a la función miembro `c_str`. Sin embargo, cualquier clase que devuelve un puntero a alguna estructura interna está potencialmente expuesta a este problema.
+
+Por ejemplo, un programa puede utilizar una función `strfunc` que devuelve objetos `string` y otra función `charfunc` que opera con punteros a `char`:
+
+~~~text
+string strfunc ();
+void charfunc (const char *);
+
+void
+f ()
+{
+  const char *p = strfunc().c_str();
+  ...
+  charfunc (p);
+  ...
+  charfunc (p);
+}
+~~~
+
+En esta situación, puede parecer razonable guardar un puntero a la cadena C devuelta por la función miembro `c_str` y utilizarlo en lugar de llamar a `c_str` repetidamente. Sin embargo, la cadena temporal creada por la llamada a `strfunc` se destruye después de inicializar `p`, momento en el cual `p` queda apuntando a memoria liberada.
+
+Código como este puede ejecutarse correctamente con otros compiladores, en particular los compiladores obsoletos basados en cfront que destruyen temporales junto con las variables locales normales. No obstante, el comportamiento de GNU C++ se ajusta al estándar, por lo que si su programa depende de la destrucción tardía de temporales no es portable.
+
+La forma segura de escribir tal código consiste en dar un nombre al temporal, lo cual lo obliga a permanecer hasta el final del ámbito del nombre. Por ejemplo:
+
+~~~text
+const string& tmp = strfunc ();
+charfunc (tmp.c_str ());
+~~~
+
+### 15.7.4. Asignación por copia implícita de bases virtuales
+
+Cuando una clase base es virtual, solo un subobjeto de la clase base pertenece a cada objeto completo. Además, los constructores y destructores se invocan una sola vez y se llaman desde la clase más derivada. Sin embargo, el comportamiento de tales objetos al asignarlos no está especificado. Por ejemplo:
+
+~~~text
+struct Base{
+  char *name;
+  Base(const char *n) : name(strdup(n)){}
+  Base& operator= (const Base& other){
+   free (name);
+   name = strdup (other.name);
+   return *this;
+  }
+};
+
+struct A:virtual Base{
+  int val;
+  A():Base("A"){}
+};
+
+struct B:virtual Base{
+  int bval;
+  B():Base("B"){}
+};
+
+struct Derived:public A, public B{
+  Derived():Base("Derived"){}
+};
+
+void func(Derived &d1, Derived &d2)
+{
+  d1 = d2;
+}
+~~~
+
+El estándar de C++ especifica que `Base::Base` se llama una sola vez al construir o construir por copia un objeto Derived. No se especifica si `Base::operator=` se llama más de una vez cuando se invoca la asignación por copia implícita de objetos Derived (como ocurre dentro de `func` en el ejemplo).
+
+G++ implementa el algoritmo «intuitivo» para la asignación por copia: asignar todas las bases directas y después asignar todos los miembros. En ese algoritmo, el subobjeto de la base virtual puede encontrarse más de una vez. En el ejemplo, la copia procede en el orden siguiente: `name` (mediante `strdup`), `val`, `name` de nuevo y `bval`.
+
+Si el código de aplicación depende de la asignación por copia, un operador de asignación por copia definido por el usuario elimina cualquier incertidumbre. Con tal operador, la aplicación puede definir si se asigna el subobjeto de la base virtual y cómo se hace.
+
+**Nota editorial:** se reproduce la explicación sobre la sobrecarga de `foo` tal como figura en el original; la búsqueda en llamadas dependientes requiere distinguir búsqueda ordinaria y búsqueda dependiente de argumentos (ADL), por lo que debe contrastarse el ejemplo para la versión de C++ aplicable. Los diagnósticos de ejemplo se conservan en inglés.
+
+<!-- Bloque 0363, trouble.texi 915–1144 -->
+<a id="bloque-0363"></a>
+
+<!--
+@node Non-bugs
+@section Certain Changes We Don't Want to Make
+@opindex fshort-enums
+@opindex fsigned-bitfields
+@opindex funsigned-bitfields
+@opindex ansi
+@opindex std
+@cindex side effects, order of evaluation
+@cindex order of evaluation, side effects
+-->
+
+## 15.8. Ciertos cambios que no queremos realizar
+
+Esta sección enumera cambios que las personas solicitan con frecuencia, pero que no hacemos porque pensamos que GCC es mejor sin ellos.
+
+- Comprobar el número y el tipo de los argumentos de una función que tiene una definición de estilo antiguo y ningún prototipo.
+
+  Tal funcionalidad solo funcionaría en ocasiones: únicamente para llamadas que aparecen en el mismo archivo que la función llamada, después de la definición. La única forma de comprobar todas las llamadas de manera fiable es añadir un prototipo para la función. Pero añadir un prototipo elimina la motivación para esta funcionalidad. Por ello, no merece la pena.
+
+- Advertir sobre el uso de una expresión cuyo tipo es con signo como cantidad de desplazamiento.
+
+  Los operandos de cantidad de desplazamiento probablemente son con signo con mayor frecuencia que sin signo. Advertir sobre ello causaría muchas más molestias que beneficios.
+
+- Advertir sobre la asignación de un valor con signo a una variable sin signo.
+
+  Tales asignaciones deben de ser muy comunes; advertir sobre ellas causaría más molestias que beneficios.
+
+- Advertir cuando se ignora el valor de una función que no devuelve void.
+
+  C contiene muchas funciones estándar que devuelven un valor que la mayoría de los programas eligen ignorar. Un ejemplo obvio es `printf`. Advertir sobre esta práctica solo lleva al programador defensivo a saturar los programas con docenas de conversiones a `void`. Tales conversiones se requieren con tanta frecuencia que se convierten en ruido visual. Escribir esas conversiones se vuelve tan automático que dejan de transmitir información útil sobre las intenciones del programador. Para funciones cuyo valor de retorno nunca debe ignorarse, utilice el atributo de función `warn_unused_result` (véase [Atributos](06-extensiones-c.md)).
+
+- Hacer que `-fshort-enums` sea la opción predeterminada.
+
+  Esto haría que la disposición del almacenamiento fuese incompatible con la mayoría de los otros compiladores de C. Y no parece muy importante, dado que puede obtener el mismo resultado de otras maneras. El caso donde más importa es cuando el objeto de tipo enumeración está dentro de una estructura, y en ese caso puede especificar explícitamente una anchura de campo.
+
+- Hacer que los campos de bits sean sin signo por defecto en máquinas concretas donde «el estándar ABI» dice que debe hacerse así.
+
+  El estándar ISO C deja en manos de la implementación si un campo de bits declarado simplemente `int` es con signo o no. Esto crea en efecto dos dialectos alternativos de C.
+
+  El compilador GNU C admite ambos dialectos; puede especificar el dialecto con signo mediante `-fsigned-bitfields` y el dialecto sin signo mediante `-funsigned-bitfields`. Sin embargo, esto deja abierta la cuestión de qué dialecto utilizar por defecto.
+
+  Actualmente el dialecto preferido hace que los campos de bits simples sean con signo, porque esto es lo más sencillo. Puesto que `int` es lo mismo que `signed int` en todos los demás contextos, lo más coherente es que sean iguales también en los campos de bits.
+
+  Algunos fabricantes de ordenadores han publicado estándares de interfaz binaria de aplicación que especifican que los campos de bits simples deben ser sin signo. No obstante, es un error decir algo sobre esta cuestión en una ABI. Esto se debe a que el tratamiento de los campos de bits simples distingue dos dialectos de C. Ambos dialectos tienen sentido en todo tipo de máquina. Que un archivo objeto determinado haya sido compilado utilizando campos de bits con signo o sin signo no concierne a otros archivos objeto, aunque accedan a los mismos campos de bits en las mismas estructuras de datos.
+
+  Un programa dado se escribe en uno u otro de estos dos dialectos. El programa tiene posibilidades de funcionar en prácticamente cualquier máquina si se compila con el dialecto apropiado. Es improbable que funcione en absoluto si se compila con el dialecto incorrecto.
+
+  Muchos usuarios aprecian el compilador GNU C porque proporciona un entorno uniforme entre máquinas. Estos usuarios se verían perjudicados si el compilador tratase de forma diferente los campos de bits simples en determinadas máquinas.
+
+  Ocasionalmente los usuarios escriben programas destinados solo a un tipo de máquina concreto. En esas ocasiones, los usuarios se beneficiarían si el compilador GNU C admitiera por defecto el mismo dialecto que los demás compiladores de esa máquina. Pero tales aplicaciones son raras. Y los usuarios que escriben un programa para ejecutarse en más de un tipo de máquina no pueden beneficiarse en absoluto de esta clase de compatibilidad.
+
+  Por eso GCC trata y tratará los campos de bits simples de la misma manera en todos los tipos de máquinas (por defecto).
+
+  Hay algunos argumentos a favor de hacer que los campos de bits sean sin signo por defecto en todas las máquinas. Si, por ejemplo, esto se convierte en un estándar de facto universal, tendría sentido que GCC lo siguiera. Es algo que habrá que considerar en el futuro.
+
+  (Por supuesto, los usuarios especialmente preocupados por la portabilidad deberían indicar explícitamente en cada campo de bits si es con signo o no. De ese modo escriben programas que tienen el mismo significado en ambos dialectos de C.)
+
+- Dejar sin definir `__STDC__` cuando no se utiliza `-ansi`.
+
+  Actualmente GCC define `__STDC__` incondicionalmente. Esto proporciona buenos resultados en la práctica.
+
+  Los programadores normalmente utilizan condicionales sobre `__STDC__` para preguntar si es seguro utilizar determinadas características de ISO C, como prototipos de función o concatenación ISO de tokens. Puesto que `gcc` sin opciones admite todas las características de ISO C, la respuesta correcta a estas preguntas es «sí».
+
+  Algunos usuarios intentan utilizar `__STDC__` para comprobar la disponibilidad de determinadas funcionalidades de biblioteca. Esto es en realidad un uso incorrecto en un programa ISO C, porque el estándar ISO C dice que una implementación autónoma conforme debe definir `__STDC__` aunque no disponga de las funcionalidades de biblioteca. `gcc -ansi -pedantic` es una implementación autónoma conforme y, por tanto, se le exige definir `__STDC__`, aunque no venga con una biblioteca ISO C.
+
+  A veces se dice que definir `__STDC__` en un compilador que no se ajusta completamente al estándar ISO C viola de algún modo el estándar. Esto es ilógico. El estándar es un estándar para compiladores que afirman admitir ISO C, como `gcc -ansi`, no para otros compiladores como `gcc` sin opciones. Cualquier cosa que diga el estándar ISO C es pertinente para el diseño de `gcc` sin `-ansi` solo por razones pragmáticas, no como requisito.
+
+  GCC normalmente define `__STDC__` como 1 y, además, define `__STRICT_ANSI__` si especifica la opción `-ansi` o una opción `-std` para conformidad estricta con alguna versión de ISO C. En algunos anfitriones, los archivos de inclusión del sistema utilizan una convención diferente, en la que `__STDC__` es normalmente 0, pero es 1 si el usuario especifica conformidad estricta con el estándar C. GCC sigue la convención del anfitrión al procesar archivos de inclusión del sistema, pero al procesar archivos del usuario sigue la convención habitual de GNU C.
+
+- Dejar sin definir `__STDC__` en C++.
+
+  Los programas escritos para compilarse con traductores de C++ a C obtienen el valor de `__STDC__` que corresponde al compilador C utilizado posteriormente. Estos programas deben comprobar `__STDC__` para determinar qué clase de preprocesador C utiliza ese compilador: si deben concatenar tokens al estilo ISO C o al estilo tradicional.
+
+  Estos programas funcionan correctamente con GNU C++ si `__STDC__` está definido. De otro modo no funcionarían.
+
+  Además, muchos archivos de cabecera se escriben para proporcionar prototipos en ISO C pero no en C tradicional. Muchos de estos archivos de cabecera pueden funcionar sin cambios en C++ siempre que `__STDC__` esté definido. Si `__STDC__` no está definido, todos fallarán y todos tendrán que modificarse para comprobar explícitamente también C++.
+
+- Eliminar bucles «vacíos».
+
+  Históricamente GCC no ha eliminado bucles «vacíos» bajo la suposición de que la razón más probable para poner uno en un programa es introducir un retardo, por lo que eliminarlos no hará que los programas reales se ejecuten más deprisa.
+
+  Sin embargo, el razonamiento aquí es que la optimización de un bucle no vacío no puede producir uno vacío. Esto era válido para C escrito cuidadosamente y compilado con optimizadores menos potentes, pero no siempre es así para C++ escrito cuidadosamente o con optimizadores más potentes. Así, GCC eliminará operaciones de los bucles siempre que pueda determinar que esas operaciones no son visibles externamente (aparte del tiempo que tardan en ejecutarse, por supuesto). En caso de que pueda demostrarse que el bucle es finito, GCC eliminará también el propio bucle.
+
+  Tenga esto en cuenta al realizar pruebas de tiempos; por ejemplo, el siguiente bucle puede eliminarse por completo, siempre que pueda demostrarse que `some_expression` no cambia ningún estado global.
+
+~~~text
+{
+   int sum = 0;
+   int ix;
+
+   for (ix = 0; ix != 10000; ix++)
+      sum += some_expression;
+}
+~~~
+
+  Aunque `sum` se acumula en el bucle, no se hace uso de esa suma, por lo que puede eliminarse la acumulación.
+
+- Hacer que los efectos laterales ocurran en el mismo orden que en algún otro compilador.
+
+  Nunca es seguro depender del orden de evaluación de los efectos laterales. Por ejemplo, una llamada a función como esta puede perfectamente comportarse de forma diferente de un compilador a otro:
+
+~~~text
+void func (int, int);
+
+int i = 2;
+func (i++, i++);
+~~~
+
+  No hay garantía (ni en la definición estándar del lenguaje C ni en la de C++) de que los incrementos se evalúen en un orden concreto. Cualquiera de los incrementos podría ocurrir primero. `func` podría recibir los argumentos `2, 3`, o podría recibir `3, 2`, o incluso `2, 2`.
+
+- Convertir ciertas advertencias en errores por defecto.
+
+  Algunas baterías de pruebas ISO C notifican un fallo cuando el compilador no produce un mensaje de error para un programa determinado.
+
+<!-- Bloque 0364, trouble.texi 1145–1198 -->
+<a id="bloque-0364"></a>
+
+<!--
+@opindex pedantic-errors
+@node Warnings and Errors
+@section Warning Messages and Error Messages
+@cindex error messages
+@cindex warnings vs errors
+@cindex messages, warning and error
+@opindex pedantic
+@opindex pedantic-errors
+-->
+
+ISO C exige un mensaje de «diagnóstico» para determinados tipos de programas inválidos, pero GCC define que una advertencia cuenta como diagnóstico. Si GCC produce una advertencia pero no un error, eso es soporte correcto de ISO C. Si las baterías de pruebas llaman a esto «fallo», deberían ejecutarse con la opción de GCC `-pedantic-errors`, que convertirá estas advertencias en errores.
+
+## 15.9. Mensajes de advertencia y mensajes de error
+
+El compilador GNU puede producir dos tipos de diagnósticos: errores y advertencias. Cada tipo tiene una finalidad diferente:
+
+- Los *errores* notifican problemas que hacen imposible compilar su programa. GCC informa de los errores con el nombre del archivo fuente y el número de línea donde se manifiesta el problema.
+- Las *advertencias* notifican otras condiciones inusuales en su código que *pueden* indicar un problema, aunque la compilación puede continuar (y continúa). Los mensajes de advertencia también indican el nombre del archivo fuente y el número de línea, pero incluyen el texto `warning:` para distinguirlos de los mensajes de error.
+
+Las advertencias pueden indicar puntos de peligro donde debería comprobar que su programa realmente hace lo que pretende; o el uso de características obsoletas; o el uso de características no estándar de GNU C o C++. Muchas advertencias solo se emiten si las solicita, mediante una de las opciones `-W` (por ejemplo, `-Wall` solicita diversas advertencias útiles).
+
+GCC siempre intenta compilar su programa si es posible; nunca rechaza gratuitamente un programa cuyo significado es claro por el mero hecho de que, por ejemplo, no se ajuste a un estándar. En algunos casos, sin embargo, los estándares de C y C++ especifican que determinadas extensiones están prohibidas, y un compilador conforme *debe* emitir un diagnóstico. La opción `-pedantic` indica a GCC que emita advertencias en tales casos; `-pedantic-errors` indica que las convierta en errores. Esto no significa que *todas* las construcciones no ISO reciban advertencias o errores.
+
+Véase [Opciones para solicitar o suprimir advertencias](03-09-advertencias.md) para más detalles sobre estas opciones de línea de órdenes y otras relacionadas.
+
+**Nota editorial de cierre:** este capítulo conserva formulaciones históricas del original, en particular la discusión de `__STDC__`, el orden de evaluación de `func (i++, i++)` y las decisiones sobre ABI y campos de bits. No debe interpretarse la lista de posibles resultados como garantía actual; las reglas sobre secuenciación y comportamiento indefinido o no especificado dependen del lenguaje y versión aplicables. No se han ejecutado ejemplos ni comprobado cada afirmación frente a las normas vigentes.
+
+**Fin del capítulo 15.** El bloque `0365-16-bugreport.texi` abre el capítulo 16.
 
 ---
 

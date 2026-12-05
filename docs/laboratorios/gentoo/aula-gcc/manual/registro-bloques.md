@@ -367,6 +367,9 @@
 | 0359 | trouble.texi, 1–209, blob ad13357c30a7540755cbde108c6aa2c121ea111a | [Capítulo 15](15-problemas-gcc.md#bloque-0359) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 | 0360 | trouble.texi, 210–455, blob ad13357c30a7540755cbde108c6aa2c121ea111a | [Capítulo 15](15-problemas-gcc.md#bloque-0360) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 | 0361 | trouble.texi, 456–679, blob ad13357c30a7540755cbde108c6aa2c121ea111a | [Capítulo 15](15-problemas-gcc.md#bloque-0361) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0362 | trouble.texi, 680–914, blob ad13357c30a7540755cbde108c6aa2c121ea111a | [Capítulo 15](15-problemas-gcc.md#bloque-0362) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0363 | trouble.texi, 915–1144, blob ad13357c30a7540755cbde108c6aa2c121ea111a | [Capítulo 15](15-problemas-gcc.md#bloque-0363) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0364 | trouble.texi, 1145–1198, blob ad13357c30a7540755cbde108c6aa2c121ea111a | [Capítulo 15](15-problemas-gcc.md#bloque-0364) | Traducido; capítulo completo según cola; revisión humana y cotejo HTML íntegro pendientes |
 
 **Próximo:** [0294-07-extend.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/07/0294-07-extend.texi), líneas 20465–20690 (continuación del listado de intrínsecas SX de LoongArch, 7.13.13).
 
@@ -441,3 +444,5 @@ El corte 0354–0355 completa 11.3–11.6 y el capítulo 11. Se conservan 11 lis
 El corte 0356–0358 completa los capítulos 12–14 (gcov-tool, gcov-dump y lto-dump). Los nueve adjuntos 0356–0364 coinciden por hash Git con la exportación fijada; en este corte se integran solo 0356–0358. Se conservan las tres sintaxis de invocación, menús y seis bloques @ignore con avisos y sinopsis (comentarios con escape de guiones para HTML). La errata «debug or libgcov code» se interpreta como depurar código de libgcov; el aviso de lto-dump conserva la diferencia de años del original. Cotejo HTML íntegro y revisión humana pendientes, sin ejecución. Continúa 0359.
 
 El corte 0359–0361 abre el capítulo 15 y llega a 15.7.1. Los tres fragmentos coinciden por hash con la exportación fijada; se conservan los 11 listados mediante decodificación de marcadores Texinfo, los nodos, menús y entradas de índice como comentarios. Se preservan afirmaciones históricas, con salvedades editoriales sobre tipos enteros, preprocesamiento y miembros estáticos. Sin ejecución ni cotejo HTML íntegro; continúa 0362.
+
+El corte 0362–0364 completa los apartados 15.7.2–15.9 y el capítulo 15. Se conservan nueve ejemplos mediante decodificación de marcadores Texinfo, nodos y entradas de índice, incluida la nota al pie sobre nombres dependientes. En total, los seis bloques de trouble.texi abarcan las líneas 1–1198 y 20 ejemplos/listados. Se conservan y señalan para contraste las afirmaciones históricas sobre búsqueda de nombres, orden de evaluación y diagnósticos. Sin ejecución ni cotejo HTML íntegro; revisión humana pendiente. Continúa 0365.

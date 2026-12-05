@@ -2,7 +2,7 @@
 
 > [🏠 Inicio](README.md) · [Auditoría de publicación](docs/gestion-ramas.md) · [Certificación Alfa/RGBA](docs/certificacion-ramas-alfa-rgba.md)
 
-**Instantánea:** 5 de diciembre de 2026, traducción GCC hasta 0361 sobre [master anterior](https://github.com/DeRootty/maGNUx/commit/dd25c42a51c14442a188f6a3b24237e8d61adc92). Inventario: 390 entradas, 312 archivos y 78 directorios. No constituye prueba de contenido o ejecución. El historial conserva los inventarios anteriores.
+**Instantánea:** 5 de diciembre de 2026, traducción GCC hasta 0364 sobre [master anterior](https://github.com/DeRootty/maGNUx/commit/2cb1f8c1046cea5d8edcea0de88ab0e2d4194cb7). Inventario: 390 entradas, 312 archivos y 78 directorios. No constituye prueba de contenido o ejecución. El historial conserva los inventarios anteriores.
 
 ```text
 .
