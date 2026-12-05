@@ -894,6 +894,14 @@ Corte de partida [b7bf50e](https://github.com/DeRootty/maGNUx/commit/b7bf50e73ac
 
 **Fuente:** [capítulo 10](../../laboratorios/gentoo/aula-gcc/manual/10-compatibilidad-binaria.md#bloque-0348). **E:** pendiente.
 
+### GCC-N126 — Cobertura de bloques, ramas, condiciones y caminos (0349–0350)
+
+**D:** 11.1–11.2 distinguen cobertura de ejecución, ramas, condiciones y caminos; gcov exporta contadores y datos JSON. El manual recomienda desactivar optimización para la lectura por líneas.
+
+**H/P:** Contrastar una unidad mínima con condiciones independientes y ramas no ejecutadas; conservar fuente, flags, .gcno, .gcda y JSON. Separar cobertura de corrección: ejecutar todas las ramas no demuestra ausencia de errores. Comprobar los nombres reales de campos antes de diseñar un consumidor.
+
+**Fuente:** [capítulo 11](../../laboratorios/gentoo/aula-gcc/manual/11-gcov.md#bloque-0349). **E:** pendiente.
+
 ## Prioridad de experimentación
 
 Primero reproducir las fases y argumentos de una unidad pequeña; después comprobar el efecto del dialecto/entorno, seguir una decisión Kconfig, seguir una decisión del gestor de construcción, y por último contrastar diagnósticos estructurados con evidencias independientes. El [cuaderno Gentoo](gentoo.md) concreta las preguntas en ensayos. Los otros cuadernos se desarrollarán con sus propias fuentes cuando llegue su turno.
@@ -941,3 +949,5 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 - 2026-12-05: GCC-N122–N124, bloques 0344–0347, capítulo 9 completo según cola. Cola 0347/0383, siguiente 0348; sin ensayos nuevos.
 
 - 2026-12-05: GCC-N125, bloque 0348; cola 0348/0383, siguiente 0349. Sin ensayos nuevos.
+
+- 2026-12-05: GCC-N126, bloques 0349–0350, cola 0350/0383, siguiente 0351; sin ensayos nuevos.

@@ -2,7 +2,7 @@
 
 > [🏠 Inicio](README.md) · [Auditoría de publicación](docs/gestion-ramas.md) · [Certificación Alfa/RGBA](docs/certificacion-ramas-alfa-rgba.md)
 
-**Instantánea:** 5 de diciembre de 2026, traducción GCC hasta 0343 y sincronización de notas sobre [master anterior](https://github.com/DeRootty/maGNUx/commit/eadf4e6e0db80660d625438deec7d97a46ff7583). Inventario: 336 entradas, 274 archivos y 62 directorios. No constituye prueba de contenido o ejecución. El historial conserva los inventarios anteriores.
+**Instantánea:** 5 de diciembre de 2026, traducción GCC hasta 0343 y sincronización de notas sobre [master anterior](https://github.com/DeRootty/maGNUx/commit/eadf4e6e0db80660d625438deec7d97a46ff7583). Inventario: 337 entradas, 275 archivos y 62 directorios. No constituye prueba de contenido o ejecución. El historial conserva los inventarios anteriores.
 
 ```text
 .
@@ -197,6 +197,7 @@
 │   │   │   │   │   ├── 08-extensiones-cpp.md
 │   │   │   │   │   ├── 09-caracteristicas-objc.md
 │   │   │   │   │   ├── 10-compatibilidad-binaria.md
+│   │   │   │   │   ├── 11-gcov.md
 │   │   │   │   │   ├── README.md
 │   │   │   │   │   ├── originales/
 │   │   │   │   │   │   ├── Funding-Free-Software.md
