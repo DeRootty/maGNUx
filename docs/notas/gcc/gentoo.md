@@ -413,6 +413,22 @@ Se amplían los protocolos existentes G01–G04, sin ejecutar ensayos, sin modif
 
 **E:** pendiente.
 
+### G-N61 — Representación y ABI del runtime (GCC-N122)
+
+**D:** [9.3](../../laboratorios/gentoo/aula-gcc/manual/09-caracteristicas-objc.md#bloque-0344).
+
+**H/P:** G01/G03: si existe soporte GNU Objective-C, contrastar @encode, símbolos y cadenas del objeto con el tamaño de puntero y el runtime efectivo. Registrar dependencias y flags; no asumir que coinciden con i386.
+
+**E:** pendiente.
+
+### G-N62 — Ciclo de vida, mutación y mediación (GCC-N123/N124)
+
+**D:** [9.4–9.10](../../laboratorios/gentoo/aula-gcc/manual/09-caracteristicas-objc.md#bloque-0345).
+
+**H/P:** Proponer un programa aislado con trazas de sincronización, mutación y resolución de métodos; documentar fallos y dependencias. El GC histórico queda sujeto a verificación de disponibilidad. No se atribuye autoridad sistémica al runtime.
+
+**E:** pendiente.
+
 ## 3. Matriz de decisiones y evidencias
 
 | Decisión o cambio | Evidencia mínima | Qué no permite concluir |
@@ -453,4 +469,4 @@ Integrar evidencia real con el [registro del laboratorio](../../laboratorios/gen
 
 El archivo [integracion-gentoo.md](../../laboratorios/gentoo/aula-gcc/integracion-gentoo.md) muestra delimitadores Markdown anómalos (backticks y signos §) en su tabla A02–A08; no se ha corregido aquí porque la revisión actual abre un cuaderno de notas, no modifica la guía de estudio. Las notas editoriales de las secciones traducidas registran discrepancias del original; comprobarlas contra el HTML oficial antes de usar ejemplos como evidencia.
 
-**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0344, capítulo 9, GNU Objective-C. Recuperación temática 0329–0343: G-N58–G-N60; sin ensayos nuevos. Recuperación temática 0159–0328: G-N50–G-N57; sin ensayos nuevos. Incorporadas G-N46–G-N49 para 0151–0158; se mantiene la prioridad G01, luego G02/G03 y G04 propuesto. Los bloques 0127–0150 se publicaron sin añadir notas conceptuales; la evaluación experimental se recupera mediante G-N40–G-N45, sin modificar el corte de traducción. La sección 3.19 (0089–0094) queda completa según la cola, pendiente de revisión. La sección 3.18 (0085–0088) queda completa según la cola, pendiente de revisión. La sección 3.17 (0082–0084, incluida cppdiropts.texi) queda completa según la cola, pendiente de revisión. La sección 3.16 (0079–0081) queda completa según la cola, pendiente de revisión. La sección 3.14 (0074–0078, incluida cppopts.texi) queda completa según la cola, pendiente de revisión; 3.15 ya estaba traducida. La sección 3.13 (0067–0073) queda completa según la cola, pendiente de revisión. La sección 3.12 (0052–0066) queda completa según la cola, pendiente de revisión. Las secciones 3.9 (0021–0042), 3.10 (0043–0048) y 3.11 (0049–0051) quedan completas según la cola, pendientes de revisión. G-N14–G-N49 son propuestas de contraste, no ensayos ejecutados.
+**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0348, capítulo 10, Compatibilidad binaria. Evaluación 0344–0347: G-N61–G-N62; sin ensayos nuevos. Recuperación temática 0329–0343: G-N58–G-N60; sin ensayos nuevos. Recuperación temática 0159–0328: G-N50–G-N57; sin ensayos nuevos. Incorporadas G-N46–G-N49 para 0151–0158; se mantiene la prioridad G01, luego G02/G03 y G04 propuesto. Los bloques 0127–0150 se publicaron sin añadir notas conceptuales; la evaluación experimental se recupera mediante G-N40–G-N45, sin modificar el corte de traducción. La sección 3.19 (0089–0094) queda completa según la cola, pendiente de revisión. La sección 3.18 (0085–0088) queda completa según la cola, pendiente de revisión. La sección 3.17 (0082–0084, incluida cppdiropts.texi) queda completa según la cola, pendiente de revisión. La sección 3.16 (0079–0081) queda completa según la cola, pendiente de revisión. La sección 3.14 (0074–0078, incluida cppopts.texi) queda completa según la cola, pendiente de revisión; 3.15 ya estaba traducida. La sección 3.13 (0067–0073) queda completa según la cola, pendiente de revisión. La sección 3.12 (0052–0066) queda completa según la cola, pendiente de revisión. Las secciones 3.9 (0021–0042), 3.10 (0043–0048) y 3.11 (0049–0051) quedan completas según la cola, pendientes de revisión. G-N14–G-N49 son propuestas de contraste, no ensayos ejecutados.

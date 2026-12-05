@@ -862,6 +862,30 @@ Corte de partida [b7bf50e](https://github.com/DeRootty/maGNUx/commit/b7bf50e73ac
 
 **Fuente:** [capítulo 9, bloque 0343](../../laboratorios/gentoo/aula-gcc/manual/09-caracteristicas-objc.md#bloque-0343). **E:** pendiente.
 
+### GCC-N122 — Codificación de tipos, ABI y representación (0344)
+
+**D:** 9.3 documenta codificaciones, calificadores, offsets de parámetros y diferencias históricas con NeXT.
+
+**H/P:** Contrastar las cadenas de tipo con objetos de la arquitectura efectiva; registrar tamaño de puntero, offsets, runtime y versión. No convertir una representación de ABI en identidad del silicio.
+
+**Fuente:** [9.3](../../laboratorios/gentoo/aula-gcc/manual/09-caracteristicas-objc.md#bloque-0344). **E:** pendiente.
+
+### GCC-N123 — Ciclo de vida y sincronización (0345–0346)
+
+**D:** 9.4–9.9 describen recolección, cadenas constantes, alias, excepciones, sincronización y detección de mutaciones.
+
+**H/P:** Diferenciar existencia, referencias, gestión de vida y exclusión mutua. Proponer pruebas aisladas de mutación y liberación de bloqueo ante excepción; no extrapolar mecanismos históricos de GC ni confundir una mutación detectada con la integridad semiótica.
+
+**Fuente:** [9.4–9.9](../../laboratorios/gentoo/aula-gcc/manual/09-caracteristicas-objc.md#bloque-0345). **E:** pendiente.
+
+### GCC-N124 — Resolución dinámica y reenvío (0347)
+
+**D:** 9.10 distingue búsqueda del método, llamada indirecta, registro dinámico y hook de reenvío.
+
+**H/P:** Registrar selector, resultado de resolución y llamada efectiva en un programa aislado. Estudiar como analogía de mediación, no como prueba de ID–Action–Reaction ni como autorización contractual. Diferenciar el fallo de resolución de un resultado de ejecución.
+
+**Fuente:** [9.10](../../laboratorios/gentoo/aula-gcc/manual/09-caracteristicas-objc.md#bloque-0347). **E:** pendiente.
+
 ## Prioridad de experimentación
 
 Primero reproducir las fases y argumentos de una unidad pequeña; después comprobar el efecto del dialecto/entorno, seguir una decisión Kconfig, seguir una decisión del gestor de construcción, y por último contrastar diagnósticos estructurados con evidencias independientes. El [cuaderno Gentoo](gentoo.md) concreta las preguntas en ensayos. Los otros cuadernos se desarrollarán con sus propias fuentes cuando llegue su turno.
@@ -905,3 +929,5 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 - 2026-12-04: recuperación temática GCC-N100–N117 para 0159–0328 (incluidos 167 bloques de desfase y 3 nuevos). Cola 0001–0328 de 383, siguiente 0329; no nuevos ensayos ni validación lingüística íntegra.
 
 - 2026-12-05: recuperación temática GCC-N118–N121 para 0329–0343; cola 0001–0343 de 383, siguiente 0344. Sin ensayos ni nuevos postulados.
+
+- 2026-12-05: GCC-N122–N124, bloques 0344–0347, capítulo 9 completo según cola. Cola 0347/0383, siguiente 0348; sin ensayos nuevos.
