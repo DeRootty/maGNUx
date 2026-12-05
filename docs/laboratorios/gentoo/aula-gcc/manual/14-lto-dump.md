@@ -112,4 +112,4 @@ lto-dump [@option{-list}]
 
 ---
 
-[Anterior: gcov-dump](13-gcov-dump.md) · [Índice](README.md)
+[Anterior: gcov-dump](13-gcov-dump.md) · [Índice](README.md) · [Siguiente: capítulo 15](15-problemas-gcc.md)

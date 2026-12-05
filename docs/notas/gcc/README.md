@@ -991,3 +991,9 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 **D:** [lto-dump](../../laboratorios/gentoo/aula-gcc/manual/14-lto-dump.md) ofrece símbolos, objetos, árboles, estadísticas GIMPLE y cuerpos de funciones. **H/P:** investigar su utilidad para comparar construcciones de un mismo proyecto arquetipado; información estática no acredita permisos efectivos ni portabilidad de binario. No presupone un backend SEMIX ni una representación portable GIMPLE. **E:** pendiente.
 
 - 2026-12-05: GCC-N130–N131, bloques 0356–0358; capítulos 12–14 completos según cola, 0358/0383, siguiente 0359. Sin ensayos nuevos.
+
+### GCC-N132 — Fronteras de interoperación y bibliotecas (0359–0361)
+
+**D:** [15.1–15.7.1](../../laboratorios/gentoo/aula-gcc/manual/15-problemas-gcc.md) distingue fallos de GCC, incompatibilidades ABI, cabeceras corregidas, bibliotecas y optimización. Cabeceras y símbolos homónimos no garantizan comportamiento equivalente. **H/P:** registrar toolchain, headers efectivos, biblioteca, alineación y ABI por objetivo; no inferir que compatibilidad técnica implica equivalencia contractual. Las afirmaciones históricas requieren contraste antes de ensayarse. **E:** pendiente.
+
+- 2026-12-05: GCC-N132, 0359–0361, cola 0361/0383, siguiente 0362. Sin ensayos.
