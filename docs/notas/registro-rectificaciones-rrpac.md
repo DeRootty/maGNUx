@@ -61,3 +61,9 @@ Recuperar el bruto para cada entrada: intervención anterior del asistente, text
 Decisiones del autor: reconstruir Slackware con método LFS hasta login, documentar superficies consumidas/expuestas e iterar el patrón, intervenir después para aislar xMETUpeD bajo xuped 01. Denominación pública Zalackware Rn, cierre R4 hacia Zalty OS. Se aprueba la distinción entre grados y anillos. [Programa](../../zalty/zalackware/README.md).
 
 Precisiones editoriales y propuestas asistidas: matriz de aceptación, glosarios KSE y fichas, selección Linux 6.18.66 para Zalackware, criterios de lenguajes sin decisión obligatoria y distribución de competencias del motor equivalente a apt. [Relaciones](../relaciones/README.md). No se atribuyen al autor como formulaciones literales ni se declara evidencia experimental. La tabla histórica R-008 no representa la nomenclatura vigente de los cuatro demonios; consultar [programa actualizado](../../zalty/reingenieria/README.md).
+
+## Adenda posterior del 05-12-2026 — R-018 y desarrollo
+
+**R-018 — Origen constitutivo del mantenimiento distributivo:** la propuesta inicial del asistente adscribía el equivalente APT a COMM. El autor determina Zortage/xuped 02 en ROOT como primer servicio que reconoce los contratos de xMETUpeD; los repositorios tienen alcance contractual por estrato. La competencia distributiva propia de COMM permanece. Se conserva el historial y se corrige la lectura vigente en [estudio COMM](../../zalty/components/xGNUpeD/distribucion.md) y [Zortage](../../zalty/components/xMETUpeD/zortage/README.md).
+
+El desarrollo de capa criptográfica, framework, sesión DEV y derivación tangencial está desglosado en el [registro S02-01 a S02-14](../../zalty/components/servicios-02/registro.md), con autoría, estado y límites; no se confunden propuestas con decisiones definitivas.

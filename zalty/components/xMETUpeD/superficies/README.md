@@ -15,3 +15,7 @@ No expone todas las syscalls ni sustituye al kernel. No toda lectura se negocia.
 Cada ID se desarrollará con [ficha relacional](../../../../docs/relaciones/ficha.md): fuente versionada, entradas, salidas, errores, fase, autoridad, condiciones y evidencia. Para la superficie Linux véase [glosario KSE](../../../../docs/kernel/superficies-expuestas/linux-6.18.66/glosario.md). Una relación documental no confiere permiso ni define el transporte, una ABI o nombres definitivos de servicios. El contrato ID–Action–Reaction se documentará solo cuando proceda. Validar precondiciones, caso positivo y rechazo antes de acreditar.
 
 **E:** pendiente. [Primer hito ROOT](../../../reingenieria/constitucion-userland/01-hito-root.md).
+
+## Extensión por servicios 02
+
+[Zortage](../zortage/README.md) define candidatos ZTG-01 a ZTG-06 y [repositorios por contratos](../zortage/repositorios.md). Consume semiosis ROOT verificada; ofrece mantenimiento según ámbito y contrato. No se le atribuye la declaración unilateral de sus permisos. No es ABI acreditada.

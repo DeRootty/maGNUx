@@ -16,3 +16,7 @@ GCC no cubre automáticamente todos los frontales o toolchains de Go y Rust. Reg
 **P:** implementar una misma operación inocua (lectura de mountinfo, consulta de credenciales de un socket local y manejo de error) en candidatos seleccionados; comparar dependencias, pruebas, mantenimiento, tamaño, arranque y consumo de recursos. No introducir una nueva dependencia en ROOT antes de comprobar que funciona en su fase. Para código inferido por IA aplicar la [política del corpus](../../LICENSING-AI.md) sin alterar licencias de terceros.
 
 **E:** pendiente. No se ha elegido el lenguaje definitivo de ningún componente.
+
+## Marco de ingeniería y binario arquetipado
+
+[Zamework](../../zalty/components/Dernel/zamework/README.md) · [IDE semiótico](../../zalty/components/Trilobytes/ide/README.md) · [Derivación tangencial](../relaciones/derivacion-contractual.md). El contrato y el arquetipo orientan selección de cabeceras, bibliotecas, toolchain, ABI y opciones de compilación/enlace. Registrar símbolos, dependencias, ELF y manifiesto es candidato a evidencia de construcción; no demuestra por sí solo confinamiento o autorización en ejecución. No se fija lenguaje ni formato de manifiesto.

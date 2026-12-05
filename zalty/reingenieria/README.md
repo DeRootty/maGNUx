@@ -124,3 +124,7 @@ El diagnóstico describe lo que se ha comprobado; el privilegio delimita quién 
 ## Desarrollo 05-12-2026: Zalackware
 
 El programa se concreta en [constitución LFS–Slackware](constitucion-userland/README.md), [primer hito ROOT](constitucion-userland/01-hito-root.md) y [grados públicos Rn](../zalackware/README.md). Las numeraciones R1–R4 son grados de madurez, no renumeración de los anillos 0–3. [Ingeniería relacional](../../docs/relaciones/README.md).
+
+## Iteración constitutiva — servicios 02
+
+Después de los constitutivos 01 se estudian servicios especializados según competencias, comenzando con Zortage/xuped 02 como consumidor de la semiosis ROOT. [Corpus y jerarquía](../components/servicios-02/README.md) · [Criterios Rn ampliados](../zalackware/acreditacion.md). No se asigna todavía pid 02 ni se presupone que todo servicio 02 sea requisito indispensable de todas las funciones del estrato siguiente; se verifica la dependencia real.

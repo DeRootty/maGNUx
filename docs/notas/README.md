@@ -31,3 +31,7 @@ La lectura técnica se organiza alrededor de una metodología común, no de cuat
 ## Desarrollo del 05-12-2026
 
 [Ingeniería relacional](../relaciones/README.md), [superficies Linux 6.18.66](../kernel/superficies-expuestas/README.md), [Zalackware](../../zalty/zalackware/README.md) y [protocolo de semilla](../../zalty/reingenieria/constitucion-userland/02-protocolo-semilla.md). Decisiones, hipótesis y evidencias se mantienen diferenciadas. No se cambia el alcance histórico de las notas GCC ni se certifica una compilación.
+
+## Servicios 02 — continuación del 05-12-2026
+
+[Registro de procedencia](../../zalty/components/servicios-02/registro.md) · [Corpus](../../zalty/components/servicios-02/README.md) · [Derivación tangencial](../relaciones/derivacion-contractual.md).

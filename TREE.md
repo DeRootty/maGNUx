@@ -2,7 +2,7 @@
 
 > [🏠 Inicio](README.md) · [Auditoría de publicación](docs/gestion-ramas.md) · [Certificación Alfa/RGBA](docs/certificacion-ramas-alfa-rgba.md)
 
-**Instantánea:** 5 de diciembre de 2026, servicios 02 y derivación contractual sobre [master anterior](https://github.com/DeRootty/maGNUx/commit/5d2bd2610b81f1207e4c358c12ca9be2af918164). Inventario: 378 entradas, 301 archivos y 77 directorios. No constituye prueba de contenido o ejecución. El historial conserva los inventarios anteriores.
+**Instantánea:** 5 de diciembre de 2026, servicios 02, navegación y trazabilidad sobre [master anterior](https://github.com/DeRootty/maGNUx/commit/eb41e798bc372927ca6b99d1fe8cd670a5954b92). Inventario: 378 entradas, 301 archivos y 77 directorios. No constituye prueba de contenido o ejecución. El historial conserva los inventarios anteriores.
 
 ```text
 .

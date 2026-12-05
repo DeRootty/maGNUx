@@ -84,3 +84,7 @@ La elección de Slackware y Portage, la identidad única inicial, los anclajes x
 Referencias internas: [identidad xGNUpeD y sus cuatro propiedades](../docs/identidad/07-xgnuped.md), [horizonte de identidad en transformación](../docs/manifesto/05-horizonte-identidad-temporal.md), [laboratorios](../docs/laboratorios/README.md), [política de licencia e inferencia](../LICENSING-AI.md).
 
 Referencias de estudio externas: [Slackware](https://www.slackware.com/), [Gentoo](https://www.gentoo.org/), [Debian](https://www.debian.org/). La elección de versiones, herramientas de catálogo y mecanismos de integración queda pendiente de experimentación.
+
+## Precisión constitutiva posterior — servicios 02 (05-12-2026)
+
+El [corpus de servicios 02](components/servicios-02/README.md) desarrolla la distinción entre origen constitutivo y alcance transversal: Zortage/xuped 02 nace en ROOT como primer servicio consumidor de la semiosis declarada por xMETUpeD; los repositorios propios de cada estrato están regulados por contratos. Esto rectifica la adscripción inicial del mecanismo general de mantenimiento a COMM, sin suprimir la propiedad distributiva de xGNUpeD ni el programa Slackware–Portage. La configuración de ADMIN no convierte a Dernel en autoridad universal de repositorios. El marco de ingeniería ADMIN y la sesión DEV desarrollan el arquetipado del software mediante plantillas y [contratos derivados](../docs/relaciones/derivacion-contractual.md). Nombres, realizaciones y ensayos pendientes se distinguen en el registro del corpus.

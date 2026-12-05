@@ -17,6 +17,7 @@ Zalty no sustituye el manifiesto maGNUx. Lo implementa, lo prueba y lo somete a 
 | [Reingeniería de la inicialización](reingenieria/README.md) | Cuatro demonios constitutivos y catálogo abierto de sistemas init. |
 | [Fases de implementación](fases/readme.md) | Hoja de ruta experimental. |
 | [Initramfs](initramfs/README.md) | Laboratorio de arranque temprano. |
+| [Servicios especializados 02](components/servicios-02/README.md) | Zortage, confianza COMM, framework ADMIN y sesión DEV. |
 | [Componentes de Zalty OS](components/README.md) | Espacios de desarrollo de xMETUpeD, xGNUpeD, Dernel y Trilobytes. |
 | [Identidades y nodos semióticos](identidades_zalty.md) | Relaciones entre ROOT, ADMIN y COMM y ficha conceptual de nodo. |
 

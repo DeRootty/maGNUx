@@ -113,3 +113,7 @@ Los documentos históricos pueden permanecer en el repositorio durante la transi
 ## Programa 05-12-2026
 
 [Ingeniería relacional](relaciones/README.md) · [Superficies Linux 6.18.66](kernel/superficies-expuestas/README.md) · [Lenguajes y cadenas](lenguajes/README.md) · [Zalackware Rn](../zalty/zalackware/README.md).
+
+## Servicios especializados y derivación contractual (05-12-2026)
+
+[Corpus de servicios 02](../zalty/components/servicios-02/README.md) · [Derivación tangencial](relaciones/derivacion-contractual.md) · [Sesión DEV](../zalty/components/Trilobytes/ide/README.md).
