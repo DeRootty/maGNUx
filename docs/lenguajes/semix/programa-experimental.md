@@ -23,3 +23,9 @@ Una simulación no acredita dos arquitecturas físicas; una recompilación de fu
 Aula I GCC: frontends, tipos, compilación, enlace, ABI, representación intermedia, símbolos, observabilidad; no decidir que GCC deba alojar el compilador SEMIX. Aula II: procedencias, versiones, dependencias y patrimonios bajo Zortage. Aula III: reconstrucción del sistema, superficies expuestas y verificación efectiva de capacidades. El paso a diseño formal de lenguaje requiere primero resultados del piloto y contraste de antecedentes.
 
 **E:** ninguna prueba ejecutada en este corte. La cola GCC permanece en su registro editorial.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

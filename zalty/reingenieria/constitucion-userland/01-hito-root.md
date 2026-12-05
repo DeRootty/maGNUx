@@ -40,3 +40,9 @@ Los estados de mantenimiento ROOT, éxtasis y pánico siguen el [documento const
 ## Primer consumidor de la semiosis — ampliación 05-12-2026
 
 [Zortage/xuped 02](../../components/xMETUpeD/zortage/README.md) es el primer servicio levantado que reconoce los contratos de xMETUpeD. Después de la semilla y el piloto de xuped 01 se estudiará su reconocimiento de contratos y mantenimiento ROOT sin estratos superiores. No se altera la independencia de la recuperación básica. [Criterios ampliados](../../zalackware/acreditacion.md).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

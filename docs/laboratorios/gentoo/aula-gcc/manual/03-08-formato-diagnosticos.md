@@ -905,3 +905,9 @@ Esto está destinado a la compatibilidad con herramientas que no esperan que la 
 **Continuación:** [3.9 — Solicitar o suprimir advertencias](03-09-advertencias.md), bloques 0021–0042. Véase el [registro de entregas](registro-bloques.md) para el punto actual de la cola.
 
 [Anterior: 3.7](03-07-openmp-openacc.md) · [Índice](README.md) · [Siguiente: 3.9 (parcial)](03-09-advertencias.md).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

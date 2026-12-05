@@ -21,3 +21,9 @@ Históricamente, los compiladores de muchos lenguajes, incluidos C++ y Fortran, 
 ---
 
 [Índice](README.md) · [Siguiente: capítulo 2](02-estandares.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

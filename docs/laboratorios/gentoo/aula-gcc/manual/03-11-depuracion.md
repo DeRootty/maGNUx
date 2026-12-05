@@ -460,3 +460,9 @@ Normalmente, al producir salida DWARF, GCC evita generar símbolos de depuració
 **Continuación:** [3.12 — Opciones que controlan la optimización](03-12-optimizacion.md), iniciada con el bloque 0052.
 
 [Anterior: 3.10](03-10-analisis-estatico.md) · [Índice](README.md) · [Siguiente: 3.12](03-12-optimizacion.md).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

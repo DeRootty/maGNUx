@@ -19,3 +19,9 @@
 ## Orden de trabajo
 
 Primero, trazabilidad reproducible de compilación y configuración (G01–G03); después, aplicar el conocimiento a interfaces, integridad, acreditación y compatibilidad en sus propios protocolos. No transferir evidencia del control preliminar Debian/GCC 14.2 a Gentoo, LinuxZ o Zalackware. La matriz es una entrada de consulta, no una priorización constitutiva nueva.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

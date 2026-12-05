@@ -65,3 +65,9 @@ Nada en esta Licencia se interpretará como exclusión o limitación de cualquie
 ### 12. No renuncia a la libertad de los demás
 
 Si se le imponen condiciones (ya sea por orden judicial, acuerdo u otro medio) que contradicen las condiciones de esta Licencia, no le eximen de las condiciones de esta Licencia. Si no puede transmitir una obra cubierta de modo que satisfaga simultáneamente sus obligaciones bajo esta Licencia y cualesquiera otras obligaciones pertinentes, entonces, como consecuencia, no puede transmitirla en absoluto. Por ejemplo, si acepta términos que le obligan a cobrar una regalía por transmisiones ulteriores a aquellos a quienes transmite el Programa, la única manera de satisfacer tanto esos términos como esta Licencia sería abstenerse por completo de transmitir el Programa.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

@@ -815,3 +815,9 @@ Total de entradas extraídas: **788**.
 | `VRSQRT28SS` | Approximation to the Reciprocal Square Root of Scalar Single Precision Floating- Point Value With Less Than 2^-28 Relative Error | 2977 | Vol. 2D 8-34 |
 | `VSCATTERPF0DPS/VSCATTERPF0QPS/VSCATTERPF0DPD/VSCATTERPF0QPD` | Sparse Prefetch Packed SP/DP Data Values with Signed Dword, Signed Qword Indices Using T0 Hint With Intent to Write | 2979 | Vol. 2D 8-36 |
 | `VSCATTERPF1DPS/VSCATTERPF1QPS/VSCATTERPF1DPD/VSCATTERPF1QPD` | Sparse Prefetch Packed SP/DP Data Values With Signed Dword, Signed Qword Indices Using T1 Hint With Intent to Write | 2981 | Vol. 2D 8-38 |
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../README.md)
+
+<!-- magnux:navigation:end -->

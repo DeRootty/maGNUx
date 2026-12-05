@@ -57,3 +57,9 @@ La evidencia se documenta según [registro de evidencia](../04-registro-evidenci
 ## Estado
 
 Los ejercicios complementarios son protocolos propuestos, no resultados ejecutados en esta revisión. La traducción no se utilizará como sustituto de la verificación de fuentes y binarios. No se ha compilado Linux 6.18.65 ni se modifica el manifiesto en esta entrega.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../README.md)
+
+<!-- magnux:navigation:end -->

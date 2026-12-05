@@ -709,3 +709,9 @@ Filas oficiales 4001–4705. Claves originales; enlaces ES a revisión fija o do
 - `YP` — [ES 3.20.50](https://github.com/DeRootty/maGNUx/blob/9e294f9222497d086843c551e1dc96ea2c2ad491/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L13951) · [EN](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/System-V-Options.html)
 - `Z` — [ES 3.16](https://github.com/DeRootty/maGNUx/blob/9e294f9222497d086843c551e1dc96ea2c2ad491/docs/laboratorios/gentoo/aula-gcc/manual/03-16-enlace.md?plain=1#L19) · [EN](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Link-Options.html)
 - `z` — [ES 3.16](https://github.com/DeRootty/maGNUx/blob/9e294f9222497d086843c551e1dc96ea2c2ad491/docs/laboratorios/gentoo/aula-gcc/manual/03-16-enlace.md?plain=1#L19) · [EN](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Link-Options.html)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

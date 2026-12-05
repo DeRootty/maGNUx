@@ -135,3 +135,9 @@ si el proyecto controla cuidadosamente los diagnósticos.
 `-fanalyzer` convierte GCC en algo más que un traductor de código: lo usa como herramienta de inspección semántica. Para código de sistemas, esto es especialmente valioso porque muchos errores no aparecen como fallos de sintaxis, sino como estados peligrosos posibles.
 
 [Anterior](06-diagnosticos-y-advertencias.md) | [Índice](README.md) | [Siguiente](08-depuracion-y-optimizacion.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

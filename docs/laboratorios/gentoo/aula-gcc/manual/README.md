@@ -75,3 +75,29 @@ Las observaciones de investigación de maGNUx se registran fuera del texto tradu
 Los títulos pendientes no enlazan a archivos ficticios. El [índice original completo](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/) conserva el acceso a las subdivisiones de cada capítulo. Los ejercicios y las referencias a Kbuild/Portage se encuentran en la [adaptación experimental](../integracion-gentoo.md).
 
 **Corte operativo GCC-R01, 05-12-2026:** 383/383 bloques atendidos, con traducción de su texto visible o preservación de metadatos cuando no hay prosa, incluidas las traducciones adicionales no oficiales de GPLv3 y GFDL. Índices principales consolidados con HTML oficial (7269 ocurrencias, 6677 claves sumadas por categoría), con concordancia literal auxiliar preservada; revisión conceptual pendiente. Cero fragmentos por recibir; no equivale a una traducción íntegra certificada. Véase [programa de rectificaciones](../rectificaciones-r01.md).
+
+<!-- magnux:navigation:start -->
+
+**Documentos de esta sección**
+
+- [auditoria-gfdl.md](auditoria-gfdl.md)
+- [colaboradores-0377.md](colaboradores-0377.md)
+- [colaboradores-0378.md](colaboradores-0378.md)
+- [colaboradores-0379.md](colaboradores-0379.md)
+- [colaboradores-0380-0381.md](colaboradores-0380-0381.md)
+- [gpl-traduccion-0370.md](gpl-traduccion-0370.md)
+- [gpl-traduccion-0371.md](gpl-traduccion-0371.md)
+- [gpl-traduccion-0372.md](gpl-traduccion-0372.md)
+- [gpl-traduccion-0373.md](gpl-traduccion-0373.md)
+- [indice-atributos.md](indice-atributos.md)
+- [indice-conceptos-simbolos.md](indice-conceptos-simbolos.md)
+- [indice-opciones-1.md](indice-opciones-1.md)
+- [indice-opciones-2.md](indice-opciones-2.md)
+- [indice-opciones-3.md](indice-opciones-3.md)
+- [indice-opciones-4.md](indice-opciones-4.md)
+- [indice-opciones-5.md](indice-opciones-5.md)
+- [indice-opciones-6.md](indice-opciones-6.md)
+- [indice-opciones.md](indice-opciones.md)
+- [indices-suplemento.md](indices-suplemento.md)
+
+<!-- magnux:navigation:end -->

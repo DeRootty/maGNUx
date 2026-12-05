@@ -425,3 +425,9 @@ maGNUx no impone una distribución.
 maGNUx define un manifiesto de compatibilidad sistémica.
 Zalty nace como su primera implementación GNU/Linux.
 ```
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../README.md) · [Índice de sección](readme.md)
+
+<!-- magnux:navigation:end -->

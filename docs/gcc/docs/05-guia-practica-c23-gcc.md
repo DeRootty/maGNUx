@@ -155,3 +155,9 @@ gcc -std=c23 -ffreestanding -fno-builtin -Wall -Wextra -c kernel.c -o kernel.o
 ```
 
 [Anterior](04-resumen-opciones-primera-parte.md) | [Índice](README.md) | [Siguiente](06-diagnosticos-y-advertencias.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

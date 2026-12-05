@@ -14,3 +14,9 @@ Este directorio queda reservado para prototipos, pruebas de implementacion y pie
 ## Estado
 
 Experimental.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../README.md) · [Índice de sección](../readme.md)
+
+<!-- magnux:navigation:end -->

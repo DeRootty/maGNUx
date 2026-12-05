@@ -105,3 +105,9 @@ Con `-O2` y niveles superiores (pero no con `-Os` ni `-Og`), el valor predetermi
 **Continuación:** [3.8 — Formato de diagnósticos](03-08-formato-diagnosticos.md), bloques 0017–0020. Véase el [registro de entregas](registro-bloques.md) para el punto actual de la cola.
 
 [Anterior: 3.6](03-06-dialectos-objc.md) · [Índice](README.md) · [Siguiente: 3.8](03-08-formato-diagnosticos.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

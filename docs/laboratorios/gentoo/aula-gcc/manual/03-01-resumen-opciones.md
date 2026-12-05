@@ -1720,3 +1720,9 @@ Véanse las opciones de S/390 y zSeries.
 ---
 
 [Anterior: introducción](03-introduccion.md) · [Índice](README.md) · [Siguiente: 3.2](03-02-tipo-salida.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

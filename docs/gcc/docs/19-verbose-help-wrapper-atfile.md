@@ -202,3 +202,9 @@ Estas opciones ayudan a inspeccionar la caja negra del driver GCC.
 Son especialmente útiles en entornos donde importa la trazabilidad de compilación.
 
 [Anterior](18-salidas-dumpbase-dumpdir.md) | [Índice](README.md) | [Siguiente](20-compilar-cpp.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

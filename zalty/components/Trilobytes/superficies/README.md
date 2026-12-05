@@ -19,3 +19,9 @@ Cada ID se desarrollará con [ficha relacional](../../../../docs/relaciones/fich
 ## Extensión para sesión DEV
 
 [IDE semiótico](../ide/README.md), candidatos TR-DEV-01 a TR-DEV-05: proyecto arquetipado, derivación de contratos y ejecución experimental habilitada. La intermediación conserva mandato y tres delegaciones; pid 02 queda abierto. No confundir presentación, solicitud y autorización.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../README.md)
+
+<!-- magnux:navigation:end -->

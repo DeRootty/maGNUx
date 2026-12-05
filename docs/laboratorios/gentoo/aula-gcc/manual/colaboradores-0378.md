@@ -97,3 +97,9 @@
 - Mark Mitchell, por su dirección mediante el comité directivo, una ingente cantidad de trabajo C++, elevar cargas y almacenamientos fuera de bucles, mejorar el análisis de alias, soporte ISO C de `restrict` y gestionar las versiones de 2000 a 2011.
 - Alan Modra, por diversos trabajos GNU/Linux y pruebas.
 - Toon Moene, por su dirección mediante el comité directivo, mantenimiento de Fortran y su labor continuada para conseguir que hagamos que Fortran funcione rápido.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

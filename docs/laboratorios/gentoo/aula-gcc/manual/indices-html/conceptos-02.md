@@ -804,3 +804,9 @@ Filas oficiales 801–1600. Claves originales; enlaces ES a revisión fija o doc
 - `Offloading options` — [ES 3.7](https://github.com/DeRootty/maGNUx/blob/9e294f9222497d086843c551e1dc96ea2c2ad491/docs/laboratorios/gentoo/aula-gcc/manual/03-07-openmp-openacc.md?plain=1#L9) · [EN](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/OpenMP-and-OpenACC-Options.html)
 - `Offloading targets` — [ES 3.7](https://github.com/DeRootty/maGNUx/blob/9e294f9222497d086843c551e1dc96ea2c2ad491/docs/laboratorios/gentoo/aula-gcc/manual/03-07-openmp-openacc.md?plain=1#L9) · [EN](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/OpenMP-and-OpenACC-Options.html)
 - `offsettable address` — [ES 6.11.3.1](https://github.com/DeRootty/maGNUx/blob/9e294f9222497d086843c551e1dc96ea2c2ad491/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L11648) · [EN](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Simple-Constraints.html)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

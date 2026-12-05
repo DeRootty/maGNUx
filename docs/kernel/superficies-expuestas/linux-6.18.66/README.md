@@ -26,3 +26,9 @@ Se consultaron S01, S02 y S04 en este corte; restantes rutas son referencias de 
 ## Revalidación de referencias durante la integración SEMIX — 05-12-2026
 
 Se ha vuelto a abrir el [tag oficial](https://kernel.googlesource.com/pub/scm/linux/kernel/git/stable/linux-stable/+/refs/tags/v6.18.66) y se comprueba coincidencia exacta del objeto tag, commit y fecha antes registrados. También se consultaron las páginas S01, S02 y S04 de la documentación de rama 6.18. No se verifica firma criptográfica, tarball, contenido completo del árbol Documentation ni correspondencia de cada página HTML con el parche fijado. El trabajo de extracción sigue pendiente.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -281,3 +281,9 @@ opciones peligrosas para portabilidad
 ```
 
 [Anterior](13-convenciones-generacion-codigo.md) | [Índice](README.md) | [Siguiente](15-fases-y-sufijos.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

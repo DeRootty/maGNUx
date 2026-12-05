@@ -221,3 +221,9 @@ gcc -ffreestanding -nostdinc -Iinclude -c kernel.c -o kernel.o
 ```
 
 [Anterior](11-ensamblador-y-enlazador.md) | [Índice](README.md) | [Siguiente](13-convenciones-generacion-codigo.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

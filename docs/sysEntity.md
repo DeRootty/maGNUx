@@ -15,3 +15,9 @@ Se forman agentes declarativos, los cuales pueden ser conceptualizados en tres c
 * Agente tipo Droide: Instancia de identidad que cumple un papel de cooperación semidelegada en otro agente organico, identificado en el sistema.
 * Agente tipo Cron: Instancia de identidad que, vigila el correcto cumplimiento de otras identidades asociadas a su programa de vigilancia.
 * Agente tipo Androide: Instancia de identidad que hace las veces de avatar a las ordenes de un usuario organico local o remoto, en las cadenas ejecutivas de las tareas lanzadas en el sistema.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../README.md)
+
+<!-- magnux:navigation:end -->

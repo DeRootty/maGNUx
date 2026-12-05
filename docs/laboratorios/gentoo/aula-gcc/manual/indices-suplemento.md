@@ -148,3 +148,9 @@ Se localizaron **128 ocurrencias explícitas**. En las fuentes completas objc.te
 | opindex | `wrapper` | gcc/doc/invoke.texi:2333 | [03-02-tipo-salida](03-02-tipo-salida.md) |
 | opindex | `x` | gcc/doc/invoke.texi:1747 | [03-02-tipo-salida](03-02-tipo-salida.md) |
 | opindex | `Xassembler` | gcc/doc/invoke.texi:18349 | [03-15-ensamblador](03-15-ensamblador.md) |
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -43,3 +43,9 @@ Comentar por **operación**, no solo por función: archivo y líneas, dato de en
 Al cierre, adjuntar la matriz, trazas de A y B y una lista de cambios con sus pruebas. **Solo si se demuestra que una obligación no puede verificarse o supervisarse fuera de PID 1 se estudia incorporarla al responsable PID 1.** Si se llega a derivar y distribuir código de SysVinit, registrar procedencia y preservar los avisos y la licencia aplicable.
 
 [Primer hito ROOT publicado](https://github.com/DeRootty/maGNUx/blob/master/zalty/reingenieria/constitucion-userland/01-hito-root.md) · [Manifiesto de xMETUpeD](https://github.com/DeRootty/maGNUx/blob/master/zalty/components/xMETUpeD/README.md) · [Registro de evidencia](https://github.com/DeRootty/maGNUx/blob/master/zalty/reingenieria/constitucion-userland/03-registro-evidencia.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../README.md)
+
+<!-- magnux:navigation:end -->

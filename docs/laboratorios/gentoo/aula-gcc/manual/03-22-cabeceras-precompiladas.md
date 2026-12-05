@@ -72,3 +72,9 @@ Si se utilizan opciones distintas al generar y al utilizar la cabecera precompil
 ---
 
 [Anterior: 3.21 — Variables de entorno](03-21-entorno.md) · [Índice](README.md) · [Siguiente: 3.23 — Módulos de C++](03-23-modulos-cpp.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

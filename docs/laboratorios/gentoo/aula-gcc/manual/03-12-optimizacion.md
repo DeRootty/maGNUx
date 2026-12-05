@@ -3231,3 +3231,9 @@ Se puede controlar este comportamiento para una función concreta utilizando el 
 **Continuación:** [3.13 — Opciones de instrumentación de programas](03-13-instrumentacion.md), iniciada con el bloque 0067.
 
 [Anterior: 3.11](03-11-depuracion.md) · [Índice](README.md) · [Siguiente: 3.13](03-13-instrumentacion.md).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

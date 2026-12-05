@@ -636,3 +636,9 @@ Tesis final:
 La buena administración deja de ser solo mantener el sistema funcionando;
 pasa a ser mantenerlo coherente con lo que declara ser.
 ```
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../README.md) · [Índice de sección](readme.md)
+
+<!-- magnux:navigation:end -->

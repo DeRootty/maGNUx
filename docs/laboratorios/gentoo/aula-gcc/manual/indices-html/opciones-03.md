@@ -804,3 +804,9 @@ Filas oficiales 1601–2400. Claves originales; enlaces ES a revisión fija o do
 - `mno-avx512vnni` — [ES 3.20.56](https://github.com/DeRootty/maGNUx/blob/9e294f9222497d086843c551e1dc96ea2c2ad491/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L14400) · [EN](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/x86-Options.html)
 - `mno-avx512vp2intersect` — [ES 3.20.56](https://github.com/DeRootty/maGNUx/blob/9e294f9222497d086843c551e1dc96ea2c2ad491/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L14400) · [EN](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/x86-Options.html)
 - `mno-avx512vpopcntdq` — [ES 3.20.56](https://github.com/DeRootty/maGNUx/blob/9e294f9222497d086843c551e1dc96ea2c2ad491/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L14400) · [EN](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/x86-Options.html)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

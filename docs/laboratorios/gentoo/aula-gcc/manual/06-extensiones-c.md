@@ -14835,3 +14835,9 @@ En general, se prefiere usar atributos de función: dejan explícitas tanto la i
 ---
 
 [Anterior: capítulo 5, Comportamiento de C++ definido por la implementación](05-comportamiento-cpp.md) · [Índice](README.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

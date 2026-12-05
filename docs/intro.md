@@ -24,3 +24,9 @@ A este nivel, tenemos tres caminos a recorrer: Usar el propio initramfs de linux
 Por todo lo anterior, Puede que esta lectura te parecezca filosóficamente interesante, arquitectónicamente provocadora y técnicamente incompleta.
 
 > [inicio](README.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../README.md)
+
+<!-- magnux:navigation:end -->

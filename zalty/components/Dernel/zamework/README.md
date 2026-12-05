@@ -24,3 +24,9 @@ El IDE consume el marco para arquetipar un proyecto, no es duped 02 ni autoridad
 ## Dos familias de ingeniería y horizonte SEMIX
 
 [Ámbitos de ingeniería](ambitos-ingenieria.md) formaliza la distinción del autor entre aplicaciones y servicios sistémicos. [SEMIX](../../../../docs/lenguajes/semix/README.md) es horizonte de lenguaje por herencia semiótica, no sustitución obligatoria de toolchains existentes. Zamework mantiene el marco; no se atribuye todavía la ejecución de la máquina semiótica a duped 02.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -67,3 +67,9 @@ No obstante cualquier otra disposición de esta Licencia, para el material que a
 a) Excluyan la garantía o limiten la responsabilidad de manera distinta de los términos de las secciones 15 y 16 de esta Licencia; o
 
 [Continúa la sección 7 en la parte siguiente](gpl-traduccion-0372.md).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

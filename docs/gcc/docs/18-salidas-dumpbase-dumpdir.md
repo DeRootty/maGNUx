@@ -234,3 +234,9 @@ fuente
 Controlar estos nombres es importante para sistemas reproducibles, análisis de compilación y limpieza de builds.
 
 [Anterior](17-detener-cadena-c-s-e.md) | [Índice](README.md) | [Siguiente](19-verbose-help-wrapper-atfile.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -27,3 +27,9 @@ No se deduce una de otra. Una plantilla ROOT no otorga ROOT ni autoriza instalar
 ## Continuidad
 
 El sistema puede aspirar a proporcionar arquetipos para su propia evolución mediante ingeniería humana o asistencia de Alfa. Las propuestas generadas requieren autorización y evidencia como cualquier otra. SEMIX se orienta inicialmente a aplicaciones de alta abstracción material; su uso en ingeniería de servicios es cuestión abierta. Se conservan C, Rust, Go y otras vías tradicionales de acuerdo con los contratos y requisitos técnicos.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -44,3 +44,9 @@ Este manual documenta cómo utilizar los compiladores de GNU, así como sus cara
 | [Índices](indices.md) | Lista de índices de este manual. |
 
 **Nota editorial:** se mantiene el significado de las 24 entradas del menú original y se adaptan sus destinos a la navegación Markdown. Los textos legales ingleses se conservan; la GPLv3 tiene una guía, no aún traducción íntegra. La reconstrucción de índices es provisional.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

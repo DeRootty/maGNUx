@@ -34,3 +34,9 @@ Cada resultado se clasificará pendiente, ejecutado con éxito, ejecutado con fa
 | Z-R404 | R4 | derivación no habilitada/revocada se deniega efectivamente en ejecución; despliegue fuera del IDE no es automático | prueba de confinamiento y solicitud de despliegue |
 
 Los ocho criterios adicionales son propuestas de prueba, todos pendientes. [Servicios 02](../components/servicios-02/README.md). Z-R201/202 se interpretan como pruebas del perfil COMM de Zortage; la atribución histórica del motor completo a COMM queda rectificada.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../README.md)
+
+<!-- magnux:navigation:end -->

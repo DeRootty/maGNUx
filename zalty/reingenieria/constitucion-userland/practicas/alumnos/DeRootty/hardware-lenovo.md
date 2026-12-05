@@ -23,3 +23,9 @@
 - Configuración del último kernel que arrancó, modo UEFI, estado de Secure Boot y disponibilidad real de KVM si se usa el portátil como anfitrión.
 
 La ficha no incluye números de serie, etiquetas de servicio, UUID, direcciones MAC, nombres de red ni credenciales. Cualquier evidencia que se publique se revisará antes para conservar solo los campos útiles para reproducir la prueba.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

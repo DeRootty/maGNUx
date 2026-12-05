@@ -20,3 +20,9 @@ Tanto si logro aprender el oficio de "taxista o Uberixsta", el que existan más 
 En referencia a experiencia anteriores, soy consciente de algunos movimientos en redes sociales debido a lo magnético de las ideas propendidas por mi. Este año, no es el año del software libre, ni el año de Linux. El software libre y ni mucho menos los sistemas operativos, necesitan de años que marquen su moda.
 El software libre necesita más que nunca, a personas que puedan hacerse responsable de lo que por circunstancias, ninguno de los perfiles anteriores capacita, pero desea atribuirse como propio, siendo realmente un fantasma pero dando la imagen de estar vivo.
 > - En resumen, aunque las comunidades de software libre y las redes sociales no tienen porque suponer el basurero de la humanidad, si que es cierto que, ante la gran democratizacion de los precios en el acceso a internet y los proyectos tan buenos que hay disponibles en GPL, para los que son un poco avispaos, pueden subirse a un vector de avance que les puede suponer una linea etica al no imponer un mal a alguien, ver en esa inercia un posible potencial de avance propio.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../README.md) · [Índice de sección](../README.md)
+
+<!-- magnux:navigation:end -->

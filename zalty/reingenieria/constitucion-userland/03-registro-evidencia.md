@@ -34,3 +34,9 @@ La evidencia puede contener rutas, nombres de usuario, identificadores materiale
 | R1–R4 y cierre | pendiente | consultar matriz |
 
 Mantener un registro independiente por perfil; las conclusiones de una VM no se generalizan automáticamente al hardware físico ni a otra identidad distributiva.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

@@ -76,3 +76,9 @@ Desde el corte 0020, en cada nueva entrega se evaluará si surgen observaciones 
 
 
 **Actualización 05-12-2026 (corte 0383):** cola original agotada. El [registro](manual/registro-bloques.md) distingue 379 bloques con texto traducido, incluido el apéndice con índices provisionales, y cuatro GPLv3 documentados con traducción íntegra adicional pendiente. Se han recuperado 6443 ocurrencias de índices; faltan comparación exhaustiva y validación. El cierre editorial no se certifica por recepción de fragmentos. Se mantienen revisión humana, licencia, auditoría de navegación y refundición de cuadernos como tareas independientes. No se ejecutan nuevos ensayos.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../README.md)
+
+<!-- magnux:navigation:end -->

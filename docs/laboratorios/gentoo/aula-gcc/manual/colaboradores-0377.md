@@ -104,3 +104,9 @@ El proyecto GCC desea dar las gracias a sus numerosos colaboradores. Sin ellos, 
 - John Gilmore, por una donación a la FSF destinada a mejorar GNU Java.
 - Judy Goldberg, por sus contribuciones a C++.
 - Torbjorn Granlund, por diversas correcciones y la batería de pruebas c-torture, optimización de multiplicación y división por constantes, mejor soporte de long long, mejor asignación de registros de funciones hoja y su dirección mediante el comité directivo.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

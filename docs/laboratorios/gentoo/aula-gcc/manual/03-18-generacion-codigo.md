@@ -601,3 +601,9 @@ El valor predeterminado es `-fzero-init-padding-bits=standard`, que no proporcio
 **Continuación:** [3.19 — Opciones para desarrolladores de GCC](03-19-desarrolladores.md), iniciada con el bloque 0089.
 
 [Anterior: 3.17](03-17-directorios.md) · [Índice](README.md) · [Siguiente: 3.19](03-19-desarrolladores.md).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

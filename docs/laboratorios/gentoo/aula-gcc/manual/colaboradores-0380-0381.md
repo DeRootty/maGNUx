@@ -238,3 +238,9 @@ Además de los anteriores, todos los cuales también aportaron tiempo y energía
 Y, finalmente, deseamos agradecer a todas las personas que utilizan el compilador, proporcionan comentarios y, en general, nos recuerdan por qué estamos haciendo este trabajo.
 
 **Nota editorial:** se conservan las grafías de los identificadores `GdkPixbugDecoder` y `GdkPixpufDecoder` tal como aparecen en el original; no se corrigen silenciosamente.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

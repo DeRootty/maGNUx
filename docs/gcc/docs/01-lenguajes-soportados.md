@@ -54,3 +54,9 @@ no debe leerse como una simple conversión textual de C a binario. En condicione
 5. producción del ejecutable final.
 
 [Anterior](00-portada-y-licencia.md) | [Índice](README.md) | [Siguiente](02-estandares-lenguaje.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

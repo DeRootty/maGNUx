@@ -192,3 +192,9 @@ Si su documento contiene ejemplos no triviales de código de programa, recomenda
 ---
 
 **Nota editorial:** los ejemplos de avisos anteriores son traducciones informativas de los ejemplos del original. No son avisos oficiales ni sustituyen el aviso particular del manual GCC. Véanse los ejemplos ingleses y los metadatos de inclusión de Texinfo en [fdl.texi](originales/fdl.texi).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

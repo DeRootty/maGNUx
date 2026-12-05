@@ -69,3 +69,9 @@ La traducción adicional no oficial de GPLv3 se ha publicado en [cuatro partes](
 ## Consolidación de la cobertura de índices (GCC-R01.02)
 
 Se incorpora una [concordancia íntegra de las filas de los índices HTML oficiales de GCC 16.1.0](indices-html/README.md), con las claves, orden y enlaces ingleses preservados y correspondencia documental con la edición española. Copyright original © 1988–2026 Free Software Foundation, Inc.; GFDL 1.3 o posterior, conforme al aviso original. No se sustituye la licencia, no se afirma traducción de todas las claves conceptuales ni certificación de la prosa. Se registra la procedencia y la revisión de referencia de las traducciones.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

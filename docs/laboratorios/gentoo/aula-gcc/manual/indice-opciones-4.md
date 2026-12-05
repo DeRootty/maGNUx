@@ -856,3 +856,9 @@
 - `Waggressive-loop-optimizations` — [03-09-advertencias:3035](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-09-advertencias.md?plain=1#L3035)
 - `Waligned-new` — [03-05-dialecto-cpp:1682](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-05-dialecto-cpp.md?plain=1#L1682)
 - `Wall` — [03-09-advertencias:156](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-09-advertencias.md?plain=1#L156) · [15-problemas-gcc:275](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/15-problemas-gcc.md?plain=1#L275)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

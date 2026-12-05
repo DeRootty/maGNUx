@@ -19,3 +19,9 @@ Cada ID se desarrollará con [ficha relacional](../../../../docs/relaciones/fich
 ## Extensión por servicios 02
 
 [Zortage](../zortage/README.md) define candidatos ZTG-01 a ZTG-06 y [repositorios por contratos](../zortage/repositorios.md). Consume semiosis ROOT verificada; ofrece mantenimiento según ámbito y contrato. No se le atribuye la declaración unilateral de sus permisos. No es ABI acreditada.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../README.md)
+
+<!-- magnux:navigation:end -->

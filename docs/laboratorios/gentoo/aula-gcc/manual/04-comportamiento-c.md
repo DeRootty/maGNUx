@@ -605,3 +605,9 @@ El comportamiento en estos puntos depende de la implementación de la biblioteca
 ---
 
 [Anterior: capítulo 3, Módulos de C++](03-23-modulos-cpp.md) · [Índice](README.md) · [Siguiente: capítulo 5](05-comportamiento-cpp.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

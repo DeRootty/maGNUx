@@ -29,3 +29,9 @@ Véase «Option Index» en el [manual original](https://gcc.gnu.org/onlinedocs/g
 ---
 
 [Anterior: capítulo 2](02-estandares.md) · [Índice de secciones del capítulo 3](README.md) · [Siguiente: 3.1 — Resumen de opciones](03-01-resumen-opciones.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -495,3 +495,9 @@ Ejecución [47533151983](https://github.com/DeRootty/maGNUx/actions/runs/4753315
 ## GCC-R01.02 — cobertura oficial consolidada
 
 [Índices principales](indices-html/README.md): 7269 filas oficiales (4705 opciones, 460 atributos, 2104 conceptos/símbolos), 6677 claves distintas por categoría; 7138 enlaces por nodo original único, 128 por encabezado numerado y tres anexos, cero sin destino y cero al apartado padre. Dos ejecuciones preservaron exactamente la misma secuencia y enlaces originales; recuento independiente de los archivos Markdown y JSON del artefacto coincide. La concordancia literal de 6573 ocurrencias explícitas no se sustituye ni suma. Traducción conceptual, fidelidad lingüística, navegación integral y revisión humana pendientes. No se certifica el manual completo.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

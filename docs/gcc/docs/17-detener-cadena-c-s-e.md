@@ -170,3 +170,9 @@ Estas tres opciones permiten convertir GCC en una herramienta de inspección por
 Comprenderlas permite depurar toolchains, construir sistemas reproducibles y separar responsabilidades dentro de un sistema de construcción.
 
 [Anterior](16-seleccion-lenguaje-x.md) | [Índice](README.md) | [Siguiente](18-salidas-dumpbase-dumpdir.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

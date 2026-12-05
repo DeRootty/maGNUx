@@ -804,3 +804,9 @@ Filas oficiales 801–1600. Claves originales; enlaces ES a revisión fija o doc
 - `matomic-model=model` — [ES 3.20.47](https://github.com/DeRootty/maGNUx/blob/9e294f9222497d086843c551e1dc96ea2c2ad491/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L13207) · [EN](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/SH-Options.html)
 - `matt-stubs` — [ES 3.20.12](https://github.com/DeRootty/maGNUx/blob/9e294f9222497d086843c551e1dc96ea2c2ad491/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L4784) · [EN](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Darwin-Options.html)
 - `mauto-litpools` — [ES 3.20.59](https://github.com/DeRootty/maGNUx/blob/9e294f9222497d086843c551e1dc96ea2c2ad491/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L16370) · [EN](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Xtensa-Options.html)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

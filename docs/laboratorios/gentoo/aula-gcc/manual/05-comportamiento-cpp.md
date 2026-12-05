@@ -55,3 +55,9 @@ Algunas decisiones dependen de la interfaz binaria de aplicaciones (ABI) fijada 
 ---
 
 [Anterior: capítulo 4, Comportamiento de C definido por la implementación](04-comportamiento-c.md) · [Índice](README.md) · [Siguiente: capítulo 6](06-extensiones-c.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

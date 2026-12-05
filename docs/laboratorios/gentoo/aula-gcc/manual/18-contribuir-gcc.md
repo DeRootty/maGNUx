@@ -20,3 +20,9 @@ Allí se encontrará información sobre cómo realizar contribuciones útiles y 
 ---
 
 **Nota editorial:** se preserva la mención a FTP del original; no se ha verificado aquí la disponibilidad efectiva del servicio.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

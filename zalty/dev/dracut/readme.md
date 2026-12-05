@@ -525,3 +525,9 @@ metal-inventory
     ↓
 futura comparacion contra /boot/metal
 ```
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md) · [Índice de sección](../../readme.md)
+
+<!-- magnux:navigation:end -->

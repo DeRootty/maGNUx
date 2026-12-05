@@ -17,3 +17,13 @@ El initramfs es el primer laboratorio práctico de maGNUx porque permite ejecuta
 ## Relación con las fases
 
 Consulta [Fases de implementación](../fases/readme.md) para entender cómo este laboratorio encaja con `/boot/metal`, `/run/maGNUx` y `/upLoad`.
+
+<!-- magnux:navigation:start -->
+
+**Documentos de esta sección**
+
+- [examples/boot-metal/readme.md](examples/boot-metal/readme.md)
+- [modules.d/90zalty-metal/readme.md](modules.d/90zalty-metal/readme.md)
+- [readme.md](readme.md)
+
+<!-- magnux:navigation:end -->

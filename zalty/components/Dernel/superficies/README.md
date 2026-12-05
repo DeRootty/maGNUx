@@ -19,3 +19,9 @@ Cada ID se desarrollará con [ficha relacional](../../../../docs/relaciones/fich
 ## Extensión por servicios 02
 
 [Zamework](../zamework/README.md), candidatos ZFW-01 a ZFW-06: marco versionado, plantillas, integración y validación. Consume superficies autorizadas; no genera por sí mismo competencias materiales o comunicativas. [Derivación tangencial](../../../../docs/relaciones/derivacion-contractual.md).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../README.md)
+
+<!-- magnux:navigation:end -->

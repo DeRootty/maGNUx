@@ -81,3 +81,9 @@ El [glosario anterior](../../../gcc/docs/90-glosario-tecnico.md) se conserva com
 [Motor documental](../../../../tools/traduccion-gcc/README.md): borradores automáticos separados, ejecución de pago solo por configuración explícita. [Cuaderno común](../../../notas/gcc/README.md), [Gentoo](../../../notas/gcc/gentoo.md), [catálogo de fichas](../../../notas/gcc/catalogo-fichas.md) e [índice transversal](../../../notas/gcc/indice-aplicabilidad.md). La refundición debe conservar los IDs, procedencias y distinción documental/experimental. Gentoo activo; Slackware, Arch y LFS reservados. No se ejecutan ensayos nuevos.
 
 El [programa GCC-R01](rectificaciones-r01.md) es el seguimiento de rectificaciones; el historial completo permanece en el [protocolo anterior](protocolo-historico.md).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../README.md)
+
+<!-- magnux:navigation:end -->

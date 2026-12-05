@@ -707,3 +707,9 @@ Esta declaración sería técnicamente valiosa si un prototipo consiguiera demos
 **Tesis constitutiva afinada:** la soberanía operativa de maGNUx no reside en un único agente omnipotente, sino en una distribución explícita de competencias cuyo arranque culmina, en régimen normal, en una actividad ordinaria libre de administración constante y asistida por una intermediación contractual verificable.
 
 **Fin del volumen II.**
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

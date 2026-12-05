@@ -147,3 +147,9 @@ con -x
 Esto es útil en sistemas de construcción avanzados, pero debe usarse con claridad para evitar confusiones.
 
 [Anterior](15-fases-y-sufijos.md) | [Índice](README.md) | [Siguiente](17-detener-cadena-c-s-e.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

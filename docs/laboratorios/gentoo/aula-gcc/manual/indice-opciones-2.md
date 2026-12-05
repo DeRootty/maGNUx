@@ -856,3 +856,9 @@
 - `mdiv32` — [03-20-objetivos:7349](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L7349)
 - `mdivide-breaks` — [03-20-objetivos:9093](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L9093)
 - `mdivide-enabled` — [03-20-objetivos:6894](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L6894)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -15,3 +15,9 @@ La lista se presenta en su orden original, en cuatro archivos navegables. Las 50
 | 0381 | 1596–1800 | 67 | [Continuación de pruebas y agradecimiento final](colaboradores-0380-0381.md#bloque-0381--continuación-de-los-reconocimientos-por-pruebas) |
 
 Se conserva el Texinfo íntegro sin modificar para cotejar grafías, formato, títulos y atribuciones; no se atribuyen al proyecto maGNUx las contribuciones de GCC. Los recuentos se refieren a marcadores `@item` y a sus equivalentes de lista en la traducción, no certifican por sí mismos la fidelidad de cada descripción.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

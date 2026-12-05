@@ -47,3 +47,9 @@ Los errores deben comunicarse a la base de datos de errores en [GCC Bugzilla](ht
 ---
 
 **Nota editorial:** se conserva el ejemplo de los incrementos tal como figura en la fuente; su interpretación precisa depende del lenguaje y dialecto. No se propone ejecutarlo como prueba de una garantía. El criterio general del diagnóstico se estudia con el estándar aplicable y las extensiones habilitadas.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

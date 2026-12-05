@@ -1483,3 +1483,9 @@ Véase «Parámetros», en GNU Compiler Collection (GCC) Internals, para la docu
 **Continuación:** [3.20 — Opciones específicas del objetivo](03-20-objetivos.md), iniciada con el bloque 0095.
 
 [Anterior: 3.18](03-18-generacion-codigo.md) · [Índice](README.md) · [Siguiente: 3.20](03-20-objetivos.md).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

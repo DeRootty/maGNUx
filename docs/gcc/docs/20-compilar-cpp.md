@@ -185,3 +185,9 @@ g++
 Para programas C++, usa `g++` salvo que tengas una razón técnica precisa para controlar manualmente el enlace.
 
 [Anterior](19-verbose-help-wrapper-atfile.md) | [Índice](README.md) | [Siguiente](21-dialecto-c-ansi-std.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

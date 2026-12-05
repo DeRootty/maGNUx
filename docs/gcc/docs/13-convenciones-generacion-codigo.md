@@ -236,3 +236,9 @@ gcc -fno-common main.c util.c -o programa
 Cuando una opción altera ABI, visibilidad o layout binario, debe documentarse como decisión de sistema. Mezclar objetos compilados con convenciones distintas puede producir fallos difíciles de diagnosticar.
 
 [Anterior](12-directorios-sysroot-busqueda.md) | [Índice](README.md) | [Siguiente](14-desarrollador-y-objetivos.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -39,3 +39,9 @@ Prioridad: estudiar pkgtools/slackpkg de Slackware y Portage/emerge de Gentoo; A
 Go es candidato preferente de estudio para servicios locales/remotos; no se decide lenguaje ni protocolo. [Cadenas de herramientas](../../../docs/lenguajes/README.md), [fichas](../../../docs/relaciones/ficha.md). **E:** pendiente.
 
 [Repositorios por estratos](../xMETUpeD/zortage/repositorios.md) · [Capa criptográfica COMM](zryptage/README.md). Los ensayos COMM-P01 a P05 se conservan como pruebas del perfil COMM del motor común, no como prueba de propiedad exclusiva del mecanismo.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

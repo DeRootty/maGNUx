@@ -25,3 +25,9 @@ Criterios candidatos: significado de Action y Reaction, tipos y unidades, precon
 La IA sistémica puede diagnosticar insuficiencias y proponer mejoras, pero no sustituir la evidencia ni conceder autoridad. La abstracción puede perder prestaciones especializadas si no se declaran extensiones; elegir perfiles y garantías será objeto de estudio.
 
 No se promete ejecución universal de programas Windows, traducción automática de cualquier binario, emulación de ISA ni un único kernel para todo hardware. Wine/Proton ilustran adaptación de interfaces, no son pruebas de la viabilidad de SEMIX. La máquina semiótica aborda portabilidad de un objeto concebido para su propio estándar, sin impedir líneas futuras de interoperabilidad.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

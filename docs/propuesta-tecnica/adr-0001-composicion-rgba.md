@@ -145,3 +145,9 @@ La especificación complementaria [`04-sesion-rgba-spec.md`](04-sesion-rgba-spec
 - los documentos originales permanecen sin modificar.
 
 **Aceptar un ADR como principio revisable no equivale a declarar implementado su mecanismo.**
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../README.md)
+
+<!-- magnux:navigation:end -->

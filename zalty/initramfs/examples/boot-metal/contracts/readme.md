@@ -10,3 +10,9 @@ Contratos previstos:
 - `dev.toml`
 - `kernel.toml`
 - `storage.toml`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md) · [Índice de sección](../readme.md)
+
+<!-- magnux:navigation:end -->

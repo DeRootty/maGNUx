@@ -1372,3 +1372,9 @@
 - `zero-length arrays` — [06-extensiones-c:485](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L485)
 - `zero-size structures` — [06-extensiones-c:583](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L583)
 - `zSeries options` — [03-20-objetivos:16478](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L16478)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -444,3 +444,9 @@ Fuentes oficiales: [RISC-V Unprivileged ISA Specification y RISC-V Privileged IS
 | `Privileged` | `HLV.B/H/W/BU/HU/WU/D` | Hypervisor load virtual | RISC-V Privileged ISA, Vol. II privileged instruction listings |
 | `Privileged` | `HLVX.HU/WU` | Hypervisor load virtual execute | RISC-V Privileged ISA, Vol. II privileged instruction listings |
 | `Privileged` | `HSV.B/H/W/D` | Hypervisor store virtual | RISC-V Privileged ISA, Vol. II privileged instruction listings |
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../README.md)
+
+<!-- magnux:navigation:end -->

@@ -272,3 +272,9 @@ La secuencia histórica verificable es **provincia romana → pérdida de autori
 Lo decisivo para una investigación ulterior es no confundir **continuidad cultural** con **continuidad del Estado**, **obediencia a una Corona nacional** con **subordinación al Reino Unido**, ni **declaraciones de principios** con **control material de territorios y economías**. Entre el relato romano del siglo V y los textos constitucionales del siglo XX cambian no solo los gobernantes, sino la propia idea de autoridad legítima, de soberanía y de pertenencia política.
 
 **Fin del documento base.**
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

@@ -32,3 +32,9 @@ La superficie es el conjunto de interfaces y condiciones que permiten construir,
 Linux clasifica sus ABI documentadas en stable, testing, obsolete y removed. No se deduce estabilidad de una ruta por el mero hecho de existir. Kconfig y los símbolos internos no son ABI estable de usuario. Para cada interfaz se localizará el registro ABI particular o la fuente UAPI y man-page correspondiente, conservando su alcance. Fuente: [descripción de ABI 6.18](https://docs.kernel.org/6.18/admin-guide/abi.html), [UAPI 6.18](https://docs.kernel.org/6.18/userspace-api/index.html).
 
 La documentación de la rama HTML 6.18 sirve para orientación; la traducción deberá partir de archivos fijados al commit 6.18.66. No se sobrescribe el inventario CONFIG_* 6.18.25 ni se cambia el perfil de investigación Gentoo 6.18.65.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -78,3 +78,9 @@ Las órdenes de instalación en el medio y la entrada de arranque se concretan a
 - [`inittab` distribuido por Slackware64 15.0](https://slackware.nl/slackware/slackware64-15.0/source/a/sysvinit-scripts/scripts/inittab)
 - [Linux: entrega a init](https://github.com/gregkh/linux/blob/v6.18.66/init/main.c#L1461-L1506) y [documentación Kconfig](https://docs.kernel.org/6.18/kbuild/kconfig.html)
 - [Manual de GNU GRUB](https://www.gnu.org/software/grub/manual/grub/grub.html)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../README.md)
+
+<!-- magnux:navigation:end -->

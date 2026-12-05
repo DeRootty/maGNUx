@@ -178,3 +178,9 @@ gcc -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer main.c -o main
 Instrumentar no es optimizar. Instrumentar es añadir visibilidad o comprobaciones. En seguridad y fiabilidad, un binario instrumentado puede ser más lento, pero mucho más útil para encontrar fallos antes de producción.
 
 [Anterior](08-depuracion-y-optimizacion.md) | [Índice](README.md) | [Siguiente](10-preprocesador-y-dependencias.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

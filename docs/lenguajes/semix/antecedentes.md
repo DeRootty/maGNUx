@@ -16,3 +16,9 @@
 La analogía histórica BASIC/Visual Basic/C# se conserva como motivación del autor, no genealogía literal de sustitución: C# y Visual Basic .NET son lenguajes distintos. Java aporta una analogía más directa del estándar y la máquina de ejecución. Wasm/WASI merece contraste particular antes de diseñar otro formato; no se decide reutilizarlo ni descartarlo. Estudiar también lenguajes y sistemas basados en capacidades, contratos y efectos (Pony y otros candidatos), sin afirmar todavía resultados de esa comparación.
 
 La propuesta diferenciadora de SEMIX es combinar la herencia de un sector semiótico durante la ingeniería y compilación con la resolución contractual en ejecución, conforme al arquetipo del objeto. Debe contrastarse con precedentes y alternativas antes de afirmar que constituye un paradigma nuevo.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -87,3 +87,9 @@ Si un programa debe utilizar una biblioteca de C++ distinta y no es posible efec
 ---
 
 [Anterior: capítulo 9, Características de GNU Objective-C](09-caracteristicas-objc.md) · [Índice](README.md) · [Siguiente: capítulo 11, gcov](11-gcov.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

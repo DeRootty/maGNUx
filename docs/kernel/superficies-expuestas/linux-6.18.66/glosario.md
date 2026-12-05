@@ -24,3 +24,9 @@
 | KSE-18.01 | consola, logs, trazas | diagnóstico | evidencia de arranque | correlacionar evento y estado |
 
 Las operaciones de escritura son ensayos futuros en VM desechable y no instrucciones para ejecutarlas en el anfitrión. La disponibilidad depende de arquitectura, configuración, fase, permisos y estado real. La consulta del catálogo no concede competencia. Las fichas se ampliarán con contratos solo cuando se demuestre que ROOT admite negociar la capacidad.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -534,3 +534,9 @@ antes de que el kernel convierta el metal en sistema.
 ---
 
 > [⬆ Subir al índice principal](README.md) · [🏠 Inicio](README.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../README.md)
+
+<!-- magnux:navigation:end -->

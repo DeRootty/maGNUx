@@ -408,3 +408,9 @@ Las opciones de *file* se separan por espacios en blanco. Puede incluirse un car
 ---
 
 [Anterior: 3.1](03-01-resumen-opciones.md) · [Introducción del capítulo](03-introduccion.md) · [Índice](README.md) · [Siguiente: 3.3](03-03-compilar-cpp.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

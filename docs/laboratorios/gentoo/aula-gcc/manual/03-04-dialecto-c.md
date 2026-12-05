@@ -402,3 +402,9 @@ Establece el orden predeterminado de almacenamiento de los escalares en estructu
 **Continuación:** [3.5 — Dialecto C++](03-05-dialecto-cpp.md), bloques 0004–0013. Véase el [registro de entregas](registro-bloques.md) para el punto actual de la cola.
 
 [Anterior: 3.3](03-03-compilar-cpp.md) · [Índice](README.md) · [Siguiente: 3.5](03-05-dialecto-cpp.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -18,3 +18,9 @@
 Si todo va bien, se espera la apertura de un terminal tipo TTY o de la pantalla de inicio de sesion grafico.
  
 > [Inicio](README.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../README.md)
+
+<!-- magnux:navigation:end -->

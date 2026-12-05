@@ -45,3 +45,9 @@ No convertir el procedimiento de trazado en requisito de producción: herramient
 Primero acreditar semilla convencional (Z-S01 y Z-S02). Luego elegir una operación discreta y sustituir solo la parte comprendida bajo supervisión de xuped 01, manteniendo las otras responsabilidades y ruta de rescate. No modificar el kernel como primer recurso. Conservar comparación anterior/posterior. Para el piloto de R1, observar y verificar montajes es candidato de baja complejidad; no constituye por sí solo la semiosis mínima ni la acreditación de ROOT.
 
 La preparación documental puede continuar en paralelo a la cola GCC; los ensayos quedan pendientes hasta disponer del entorno. No se ha compilado kernel ni generado imagen.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

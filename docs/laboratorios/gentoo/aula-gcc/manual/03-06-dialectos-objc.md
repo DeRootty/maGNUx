@@ -227,3 +227,9 @@ Genera una cabecera C que describe la estructura de mayor tamaño que se pasa po
 **Continuación:** [3.7 — OpenMP y OpenACC](03-07-openmp-openacc.md), bloques 0016. Véase el [registro de entregas](registro-bloques.md) para el punto actual de la cola.
 
 [Anterior: 3.5](03-05-dialecto-cpp.md) · [Índice](README.md) · [Siguiente: 3.7](03-07-openmp-openacc.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

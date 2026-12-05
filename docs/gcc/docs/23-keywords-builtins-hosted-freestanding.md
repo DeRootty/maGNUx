@@ -36,3 +36,9 @@ gcc -ffreestanding -E -dM -x c /dev/null | grep __STDC_HOSTED__
 Un kernel no es un programa alojado ordinario. La opción no crea por sí sola un kernel, ni impide toda generación de llamadas auxiliares. Las opciones de Kbuild son la evidencia que debe observarse.
 
 [Anterior](22-estandares-c-gnu.md) | [Índice](README.md) | [Siguiente](24-inline-extensiones-dependencias.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

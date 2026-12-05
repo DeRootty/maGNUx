@@ -48,3 +48,15 @@ La [identidad en transformación](../docs/manifesto/05-horizonte-identidad-tempo
 ## Principio operativo
 
 Zalty debe demostrar primero lo posible sin modificar el kernel Linux: initramfs, `/boot/metal/`, `/run/maGNUx`, políticas de arranque y contratos declarativos.
+
+<!-- magnux:navigation:start -->
+
+**Documentos de esta sección**
+
+- [capacitacion_sistemica.md](capacitacion_sistemica.md)
+- [dev/dracut/readme.md](dev/dracut/readme.md)
+- [develop/readme.md](develop/readme.md)
+- [objetivos_zalty.md](objetivos_zalty.md)
+- [presentacion.md](presentacion.md)
+
+<!-- magnux:navigation:end -->

@@ -27,3 +27,9 @@ Arquetipo inicial → ingeniería → contrato derivado → ejecución → evide
 ## Extensión SEMIX — 05-12-2026
 
 [SEMIX](../lenguajes/semix/README.md) plantea herencia del sector observado al compilar; la máquina semiótica deberá resolver capacidades equivalentes y comprobar autorización vigente en ejecución. [Dos ámbitos de ingeniería](../../zalty/components/Dernel/zamework/ambitos-ingenieria.md): aplicación y servicio sistémico pueden consumir y proveer capacidades, sin confundir ejecución experimental con incorporación. La observación de una capacidad no concede autoridad.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../README.md)
+
+<!-- magnux:navigation:end -->

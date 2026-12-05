@@ -233,3 +233,9 @@ Para algunos objetivos se añade un sufijo al directorio raíz especificado con 
 **Continuación:** [3.18 — Convenciones de generación de código](03-18-generacion-codigo.md), bloques 0085–0088.
 
 [Anterior: 3.16](03-16-enlace.md) · [Índice](README.md) · [Siguiente: 3.18](03-18-generacion-codigo.md).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

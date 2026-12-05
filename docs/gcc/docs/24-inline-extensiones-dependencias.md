@@ -23,3 +23,9 @@ Las macros `__GNUC_GNU_INLINE__` y `__GNUC_STDC_INLINE__` permiten distinguir la
 Las dependencias estructuradas no son equivalentes a una lista de cabeceras producida por `-M`. En el laboratorio inicial recogeremos ambas clases por separado, únicamente si el compilador y el sistema de construcción las emiten. Las extensiones de compatibilidad no se activarán para el kernel sin una razón documentada.
 
 [Anterior](23-keywords-builtins-hosted-freestanding.md) | [Índice](README.md) | [Siguiente](25-signedness-flex-arrays-sso.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

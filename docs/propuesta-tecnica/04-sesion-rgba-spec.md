@@ -331,3 +331,9 @@ Para la fase siguiente:
 4. Abrir Pull Request después de asegurar una sola lectura coherente.
 
 **Regla de continuidad editorial:** no fusionar dos manifiestos rivales; las nuevas formulaciones han de enriquecer el corpus existente y dejar las pruebas incompletas expresamente identificadas.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../README.md)
+
+<!-- magnux:navigation:end -->

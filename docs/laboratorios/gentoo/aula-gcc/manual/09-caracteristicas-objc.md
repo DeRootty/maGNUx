@@ -721,3 +721,9 @@ Si el hook de reenvío no existe o devuelve `NULL`, el entorno de ejecución int
 ---
 
 [Anterior: capítulo 8, Extensiones del lenguaje C++](08-extensiones-cpp.md) · [Índice](README.md) · [Siguiente: capítulo 10, Compatibilidad binaria](10-compatibilidad-binaria.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

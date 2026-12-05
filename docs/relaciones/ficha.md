@@ -26,3 +26,9 @@ Si existe capacidad negociable, añadir referencia al contrato (no sustituirlo):
 **H:** xMETUpeD podría verificar que los montajes requeridos para su semiosis mínima existen y corresponden al entorno esperado.  
 **P:** en VM, comparar mountinfo y acceso antes/después, incluyendo ausencia de un punto de montaje; distinguir montaje del anfitrión de arranque del kernel objetivo.  
 **E:** pendiente. Falta cotejar la operación exacta de rc.S y las condiciones Kconfig del perfil. No se afirma contrato ni resultado.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../README.md)
+
+<!-- magnux:navigation:end -->

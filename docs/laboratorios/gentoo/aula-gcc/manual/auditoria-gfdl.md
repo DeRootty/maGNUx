@@ -25,3 +25,9 @@
 Además: verificar secciones 2 y 3 según modalidad y cantidad de distribución (copias transparentes, cubiertas si aplican); sección 8 para traducciones adicionales, con originales ingleses y avisos originales; no confundir régimen GFDL del manual y GPL del código. No se declara que la mera publicación en GitHub satisfaga todas las condiciones. La certificación GCC-R01.09 queda bloqueada.
 
 La edición no oficial y asistida requiere revisión humana bilingüe. No se alteran políticas de licencias de maGNUx ni se asignan derechos sobre material de terceros.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

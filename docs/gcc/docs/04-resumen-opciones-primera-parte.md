@@ -244,3 +244,9 @@ fuente → preprocesador → compilador → ensamblador → enlazador → ejecut
 Cada grupo de opciones actúa sobre una o varias fases.
 
 [Anterior](03-opciones-linea-ordenes-intro.md) | [Índice](README.md) | [Siguiente](05-guia-practica-c23-gcc.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

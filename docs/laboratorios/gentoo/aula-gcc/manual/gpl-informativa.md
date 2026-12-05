@@ -44,3 +44,9 @@ El original inglés conserva los metadatos, comandos y avisos originales; esta t
 17. Interpretación de las dos secciones anteriores.
 
 El apartado final del original orienta sobre cómo aplicar los términos a programas nuevos. No se deduce de esta lectura que el manual se licencie bajo GPLv3: su régimen documental se declara en [Edición y licencia](00-edicion-y-licencia.md). Tampoco se modifica la política de licencias de maGNUx.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

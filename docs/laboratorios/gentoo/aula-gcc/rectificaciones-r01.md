@@ -35,3 +35,9 @@ Se añade [auditor de corpus](../../../../scripts/audit-gcc-corpus.py) y [flujo 
 ## Cierre de cobertura de índices GCC-R01.02
 
 [Concordancia oficial](manual/indices-html/README.md) y [evidencia](manual/indices-html/verificacion.json) publicadas. Generación inicial [47555069231](https://github.com/DeRootty/maGNUx/actions/runs/47555069231); mejora de correspondencias por nodos [47555226093](https://github.com/DeRootty/maGNUx/actions/runs/47555226093), éxito. 7269 filas con enlaces originales únicos, mismo orden y mismas claves en ambas ejecuciones, 7138 enlaces a nodos, 128 a secciones numeradas y tres anexos. Recuento de filas Markdown y JSON contrastado. Cero destinos sin resolver, no equivale a certificar la correspondencia semántica de cada término ni la traducción de claves naturales. No hay nuevos ensayos ni se modifican cuadernos o arquitectura. Se conserva el programa GCC-R01.04/05/07/08/09 abierto.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -19,3 +19,22 @@ La cobertura de filas del HTML no equivale a certificar la fidelidad de la prosa
 La [concordancia literal anterior](../indice-opciones.md) y el [suplemento de marcadores explícitos](../indices-suplemento.md) permanecen como patrimonio documental independiente. Los recuentos de ambos planos no se suman.
 
 Fuentes oficiales: [Índice de opciones](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Option-Index.html) · [Índice de atributos GNU](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Attribute-Index.html) · [Índice de conceptos y símbolos](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Concept-and-Symbol-Index.html).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
+
+**Documentos de esta sección**
+
+- [atributos-01.md](atributos-01.md)
+- [conceptos-01.md](conceptos-01.md)
+- [conceptos-02.md](conceptos-02.md)
+- [conceptos-03.md](conceptos-03.md)
+- [opciones-01.md](opciones-01.md)
+- [opciones-02.md](opciones-02.md)
+- [opciones-03.md](opciones-03.md)
+- [opciones-04.md](opciones-04.md)
+- [opciones-05.md](opciones-05.md)
+- [opciones-06.md](opciones-06.md)
+
+<!-- magnux:navigation:end -->

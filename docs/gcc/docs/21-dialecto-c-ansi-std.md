@@ -29,3 +29,9 @@ Repite con `__typeof__`, registra versión, salida de error y código de retorno
 **Interés para Gentoo:** antes de comparar código objeto debemos comprobar que ambos dialectos aceptan la unidad de traducción. No modificar el estándar exigido por un paquete o por Kbuild para forzar el resultado.
 
 [Anterior](20-compilar-cpp.md) | [Índice](README.md) | [Siguiente](22-estandares-c-gnu.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

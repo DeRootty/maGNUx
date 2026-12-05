@@ -76,3 +76,9 @@ La Licencia Pública General de GNU no permite incorporar su programa a programa
 ---
 
 **Nota editorial:** los avisos precedentes son traducciones informativas de los ejemplos, no avisos originales ni decisiones de licencia de maGNUx. Para utilizar los modelos de aviso o determinar obligaciones, consulte el [texto original inglés íntegro](originales/gpl_v3.texi) y la [publicación de la FSF](https://www.gnu.org/licenses/gpl-3.0.html).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

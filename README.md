@@ -133,3 +133,15 @@ Zalackware es la identidad pública en construcción; el cierre constitutivo acr
 ## Horizonte SEMIX — 05-12-2026
 
 [SEMIX](docs/lenguajes/semix/README.md) · [Máquina semiótica](docs/lenguajes/semix/maquina-semiotica.md) · [Compatibilidad](docs/lenguajes/semix/compatibilidad.md) · [Aplicaciones y servicios sistémicos](zalty/components/Dernel/zamework/ambitos-ingenieria.md) · [Pendientes](docs/notas/PENDIENTES.md). Horizonte de investigación; no lenguaje ni runtime implementados.
+
+<!-- magnux:navigation:start -->
+
+**Documentos de esta sección**
+
+- [arch/README.md](arch/README.md)
+- [CHECKLIST_REVISION_LOCAL.md](CHECKLIST_REVISION_LOCAL.md)
+- [LINK_CHECK_REPORT.md](LINK_CHECK_REPORT.md)
+- [scripts/README.md](scripts/README.md)
+- [tools/traduccion-gcc/README.md](tools/traduccion-gcc/README.md)
+
+<!-- magnux:navigation:end -->

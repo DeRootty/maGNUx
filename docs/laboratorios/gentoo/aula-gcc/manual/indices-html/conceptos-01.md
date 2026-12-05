@@ -804,3 +804,9 @@ Filas oficiales 1–800. Claves originales; enlaces ES a revisión fija o docume
 - `Allow nesting in an interrupt handler on the Blackfin processor` — [ES 6.4.2.6](https://github.com/DeRootty/maGNUx/blob/9e294f9222497d086843c551e1dc96ea2c2ad491/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L5066) · [EN](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Blackfin-Attributes.html)
 - `alternate keywords` — [ES 6.12.23](https://github.com/DeRootty/maGNUx/blob/9e294f9222497d086843c551e1dc96ea2c2ad491/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L14566) · [EN](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Alternate-Keywords.html)
 - `AMD GCN Options` — [ES 3.20.3](https://github.com/DeRootty/maGNUx/blob/9e294f9222497d086843c551e1dc96ea2c2ad491/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L1096) · [EN](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/AMD-GCN-Options.html)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

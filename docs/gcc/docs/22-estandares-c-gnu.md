@@ -30,3 +30,9 @@ Buscar `__STDC_VERSION__` y `__STRICT_ANSI__`. El valor de la primera no identif
 En un paquete real, las cabeceras pueden leer macros predefinidas y cambiar declaraciones visibles. Por tanto, observar la lista de macros y repetir con la cabecera real, no inferir el resultado solo desde el nombre de la opción.
 
 [Anterior](21-dialecto-c-ansi-std.md) | [Índice](README.md) | [Siguiente](23-keywords-builtins-hosted-freestanding.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

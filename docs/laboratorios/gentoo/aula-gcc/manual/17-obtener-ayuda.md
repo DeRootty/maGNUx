@@ -14,3 +14,9 @@ Si se necesita ayuda para instalar, utilizar o modificar GCC, hay dos maneras de
 - Buscar en el directorio de servicios a alguien que pueda prestar ayuda a cambio de una remuneración. El directorio de servicios se encuentra en <https://www.fsf.org/resources/service>.
 
 Para más información, véase <https://gcc.gnu.org/faq.html#support>.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

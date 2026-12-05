@@ -14,3 +14,9 @@ Para más información, véase:
 
 - <https://www.gnu.org/>
 - <https://www.gnu.org/gnu/linux-and-gnu.html>
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

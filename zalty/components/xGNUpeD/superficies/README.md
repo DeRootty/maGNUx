@@ -19,3 +19,9 @@ Cada ID se desarrollará con [ficha relacional](../../../../docs/relaciones/fich
 ## Extensión por servicios 02
 
 El mecanismo común de mantenimiento corresponde a [Zortage/xuped 02](../../xMETUpeD/zortage/README.md); XG-02 a XG-04 se leen como objetos y resultados del ámbito COMM, no como propiedad exclusiva de ese mecanismo. [Capa criptográfica](../zryptage/README.md), candidatos ZCR-01 a ZCR-06, expone confianza comunicativa según contratos; no se exige para la verificación elemental de ROOT.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../README.md)
+
+<!-- magnux:navigation:end -->

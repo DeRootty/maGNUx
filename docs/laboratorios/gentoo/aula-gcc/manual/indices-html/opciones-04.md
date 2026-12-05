@@ -804,3 +804,9 @@ Filas oficiales 2401–3200. Claves originales; enlaces ES a revisión fija o do
 - `mrdrnd` — [ES 3.20.56](https://github.com/DeRootty/maGNUx/blob/9e294f9222497d086843c551e1dc96ea2c2ad491/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L14400) · [EN](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/x86-Options.html)
 - `mrdseed` — [ES 3.20.56](https://github.com/DeRootty/maGNUx/blob/9e294f9222497d086843c551e1dc96ea2c2ad491/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L14400) · [EN](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/x86-Options.html)
 - `mreadonly-in-sdata` — [ES 3.20.44](https://github.com/DeRootty/maGNUx/blob/9e294f9222497d086843c551e1dc96ea2c2ad491/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L11777) · [EN](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/RS_002f6000-and-PowerPC-Options.html)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

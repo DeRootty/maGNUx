@@ -128,3 +128,9 @@ El programa se concreta en [constitución LFS–Slackware](constitucion-userland
 ## Iteración constitutiva — servicios 02
 
 Después de los constitutivos 01 se estudian servicios especializados según competencias, comenzando con Zortage/xuped 02 como consumidor de la semiosis ROOT. [Corpus y jerarquía](../components/servicios-02/README.md) · [Criterios Rn ampliados](../zalackware/acreditacion.md). No se asigna todavía pid 02 ni se presupone que todo servicio 02 sea requisito indispensable de todas las funciones del estrato siguiente; se verifica la dependencia real.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../README.md)
+
+<!-- magnux:navigation:end -->

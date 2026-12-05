@@ -707,3 +707,9 @@ Véase [Opciones para solicitar o suprimir advertencias](03-09-advertencias.md) 
 ---
 
 [Anterior: lto-dump](14-lto-dump.md) · [Índice](README.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

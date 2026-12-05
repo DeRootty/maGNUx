@@ -15,3 +15,9 @@ El Lenovo es el equipo de referencia de DeRootty, no un requisito general de mat
 
 - [DeRootty](alumnos/DeRootty/README.md): itinerario inicial, todavía sin entregas.
 - [Plantilla de entrega](alumnos/PLANTILLA.md): una copia por ejecución, bajo la carpeta del participante. No subir contraseñas, números de serie, UUID completos ni otros identificadores que no sean necesarios.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../README.md)
+
+<!-- magnux:navigation:end -->

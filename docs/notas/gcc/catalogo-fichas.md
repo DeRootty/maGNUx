@@ -220,3 +220,9 @@
 | [G-N70](https://github.com/DeRootty/maGNUx/blob/c75acac3efb41aa145f9fcac4a6f578fdb7c3f98/docs/notas/gcc/gentoo.md?plain=1#L522) | Cabeceras, biblioteca y ABI (GCC-N132) |
 | [G-N71](https://github.com/DeRootty/maGNUx/blob/c75acac3efb41aa145f9fcac4a6f578fdb7c3f98/docs/notas/gcc/gentoo.md?plain=1#L526) | Diagnósticos reproducibles y semántica del dialecto (GCC-N133) |
 | [G-N72](https://github.com/DeRootty/maGNUx/blob/c75acac3efb41aa145f9fcac4a6f578fdb7c3f98/docs/notas/gcc/gentoo.md?plain=1#L531) | Reproducción y escalado de incidencias (GCC-N134) |
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

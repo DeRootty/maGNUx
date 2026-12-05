@@ -329,3 +329,9 @@ La comparación esperada será interesante porque OpenRC tiende a tener menos ac
 ---
 
 > [⬆ Capas POSIX y arranque tradicional](../arquitectura/06-capas-posix.md) · [🏠 Inicio](../README.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

@@ -101,3 +101,9 @@
 - Philipp Thomas, por diversas correcciones de errores por todo el compilador.
 - Jason Thorpe, por el soporte de hilos en libstdc++ sobre NetBSD.
 - Kresten Krab Thorup escribió el soporte de ejecución del lenguaje Objective-C y el fantástico intérprete de bytecode Java.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

@@ -138,3 +138,9 @@ El antiguo `research00.md` quedó absorbido por [Capas de compatibilidad POSIX](
 ---
 
 > [⬆ Capas POSIX y arranque tradicional](../arquitectura/06-capas-posix.md) · [🏠 Inicio](../README.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../README.md)
+
+<!-- magnux:navigation:end -->

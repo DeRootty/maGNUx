@@ -368,3 +368,9 @@ La comparación esperada será útil porque sysVinit representa un modelo todav�
 ---
 
 > [⬆ Capas POSIX y arranque tradicional](../arquitectura/06-capas-posix.md) · [🏠 Inicio](../README.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

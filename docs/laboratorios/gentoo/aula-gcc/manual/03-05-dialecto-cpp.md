@@ -1900,3 +1900,9 @@ No advierte sobre las conversiones entre `NULL` y tipos que no son punteros. `-W
 **Continuación:** [3.6 — Dialectos Objective-C y Objective-C++](03-06-dialectos-objc.md), bloques 0014–0015. Véase el [registro de entregas](registro-bloques.md) para el punto actual de la cola.
 
 [Anterior: 3.4](03-04-dialecto-c.md) · [Índice](README.md) · [Siguiente: 3.6](03-06-dialectos-objc.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

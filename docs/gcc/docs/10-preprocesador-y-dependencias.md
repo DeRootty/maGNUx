@@ -192,3 +192,9 @@ gcc -std=c23 -DDEBUG -Iinclude -E src/main.c -o build/main.i
 En esta entrega se mantiene la opción `-D`, `-U`, `-I`, `-M`, `-MM`, `-MD`, etc. como vocabulario técnico literal. No deben traducirse como "definir", "desdefinir" o "incluir" dentro del comando, porque son parte de la interfaz estable de GCC.
 
 [Anterior](09-instrumentacion-cobertura-endurecimiento.md) | [Índice](README.md) | [Siguiente](11-ensamblador-y-enlazador.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

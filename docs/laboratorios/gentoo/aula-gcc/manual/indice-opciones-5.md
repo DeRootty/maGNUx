@@ -856,3 +856,9 @@
 - `Xbind-now` — [03-20-objetivos:14387](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L14387)
 - `Xlinker` — [03-16-enlace:351](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-16-enlace.md?plain=1#L351)
 - `Xpreprocessor` — [03-14-preprocesador:583](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-14-preprocesador.md?plain=1#L583)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

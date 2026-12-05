@@ -464,3 +464,9 @@ Filas oficiales 1–460. Claves originales; enlaces ES a revisión fija o docume
 - `weakref` — [ES 6.4.1](https://github.com/DeRootty/maGNUx/blob/9e294f9222497d086843c551e1dc96ea2c2ad491/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L1271) · [EN](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html)
 - `zda, V850` — [ES 6.4.2.29](https://github.com/DeRootty/maGNUx/blob/9e294f9222497d086843c551e1dc96ea2c2ad491/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L7119) · [EN](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/V850-Attributes.html)
 - `zero_call_used_regs` — [ES 6.4.1](https://github.com/DeRootty/maGNUx/blob/9e294f9222497d086843c551e1dc96ea2c2ad491/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L1271) · [EN](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Common-Attributes.html)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

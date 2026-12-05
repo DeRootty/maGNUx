@@ -15147,3 +15147,9 @@ Este código se ejecuta sin condiciones en todos los procesadores de 64 bits. En
 ---
 
 [Anterior: capítulo 6, Extensiones de la familia del lenguaje C](06-extensiones-c.md) · [Índice](README.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

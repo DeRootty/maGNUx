@@ -9,3 +9,15 @@ La finalidad del ejemplo es permitir que el initramfs demuestre la correspondenc
 - nodos técnicos detectados en `/dev`, `/proc`, `/sys` y `/run`;
 - nodos semióticos declarados en contratos y manifiestos;
 - políticas de decisión aplicadas durante el arranque temprano.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../README.md) · [Índice de sección](../../README.md)
+
+**Documentos de esta sección**
+
+- [contracts/readme.md](contracts/readme.md)
+- [nodes/readme.md](nodes/readme.md)
+- [policies/readme.md](policies/readme.md)
+
+<!-- magnux:navigation:end -->

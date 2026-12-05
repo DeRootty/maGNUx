@@ -562,3 +562,9 @@ Para trabajo de kernel, firmware, runtime, libc o arranque temprano, conviene di
 3. **ABI de arquitectura**: x86-64 SysV ABI, AArch64 ABI, RISC-V psABI, etc.
 4. **Entorno freestanding**: subconjunto de C disponible sin sistema operativo completo.
 5. **POSIX/Linux**: llamadas de sistema, libc, hilos, ficheros, procesos y señales.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../README.md)
+
+<!-- magnux:navigation:end -->

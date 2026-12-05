@@ -215,3 +215,9 @@ gcc -ffreestanding -nostdlib -T linker.ld boot.o kernel.o -o kernel.elf
 Las opciones del ensamblador y del enlazador dependen mucho del sistema objetivo. Por eso conviene distinguir claramente entre la interfaz común de GCC y las opciones específicas que GCC simplemente transmite a `as` o `ld`.
 
 [Anterior](10-preprocesador-y-dependencias.md) | [Índice](README.md) | [Siguiente](12-directorios-sysroot-busqueda.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

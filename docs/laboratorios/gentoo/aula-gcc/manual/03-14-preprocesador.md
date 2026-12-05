@@ -612,3 +612,9 @@ Esta opción puede ser útil junto con las opciones `-B` o `-wrapper` para espec
 **Continuación:** [3.15 — Paso de opciones al ensamblador](03-15-ensamblador.md) (traducida previamente) · [3.16 — Enlace](03-16-enlace.md), bloques 0079–0081. Véase el [registro de entregas](registro-bloques.md) para el punto actual de la cola.
 
 [Anterior: 3.13](03-13-instrumentacion.md) · [Índice](README.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

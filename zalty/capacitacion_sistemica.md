@@ -853,3 +853,9 @@ maGNUx pretende mantener coherencia entre operación, significado e identidad.
 ---
 
 [⬅ Volver al índice de Zalty](readme.md) · [Objetivos de Zalty](objetivos_zalty.md) · [Identidades de Zalty](identidades_zalty.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../README.md)
+
+<!-- magnux:navigation:end -->

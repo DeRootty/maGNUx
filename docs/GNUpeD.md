@@ -23,3 +23,9 @@ Para poder entender claramente el concepto Droide, hay que visualizar la dinamic
 ¿Como una hormiga entiende cual es su hormiguero? De la misma forma ¿Como se puede recrear la decisión de un servicio, demonio o programa, los límites de su objetivo algoritmico? ¿Es la ruptura con la filosofía tradicional Unix, iniciado por SystemD, la solución? La arquitetucta de Linux, yo la llamo "de madeja de galerias de hormiguero". Tras el inicio del sistema, levantar el user space suponia una obra de ingenieria bastantante idealizada y poco aterrizada en la realidad. Las arquitecturas que dotan de coherencia al hardware CISC x86 sea de 64 o 32 bits, eran una verdadera pesadilla, en relacion al hardware y su potencia. Por un lado debian lidiar con las colas fifo, lifo, filo y lilo, que se encargaban de gestionar el registro de arranque, por otro lado, los xploits de seguridad que se heredan con la sinergia a la hora de hacer funcionar la arquitectura planteada del hardware con el modo de arrancar del software y, por todo esto, se vino a la luz SystemD, que de un plumazo dio una hoja de ruta por la cual avanzar, a costa de romper la pureza Unix. SystemD es una linea recta que alcanza una manera de abrir vias de trabajo para ir afrontando las inclemencias del malware y poder ir parchenando los xploits con un exito razonable para infraestructuras criticas.
 
 > [inicio](README.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../README.md)
+
+<!-- magnux:navigation:end -->

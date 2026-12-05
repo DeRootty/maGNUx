@@ -31,3 +31,9 @@ Para una redistribución pública formal de esta traducción, debe revisarse cui
 Esta entrega no sustituye al manual original. Es una traducción técnica parcial y navegable, pensada para ampliarse por unidades lógicas.
 
 [Volver al índice](README.md) | [Siguiente](01-lenguajes-soportados.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

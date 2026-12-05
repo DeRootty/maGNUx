@@ -24,3 +24,9 @@ GCC no cubre automáticamente todos los frontales o toolchains de Go y Rust. Reg
 ## SEMIX — horizonte de programación por herencia semiótica
 
 [SEMIX](semix/README.md) · [Máquina semiótica](semix/maquina-semiotica.md) · [Compatibilidad entre arquitecturas](semix/compatibilidad.md) · [Antecedentes](semix/antecedentes.md) · [Programa experimental](semix/programa-experimental.md). Denominación aprobada por el autor; estándar, compilador y runtime aún no definidos. Se preserva la investigación de lenguajes tradicionales y la separación entre ingeniería de aplicaciones y servicios sistémicos.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../README.md) · [Índice de sección](../README.md)
+
+<!-- magnux:navigation:end -->

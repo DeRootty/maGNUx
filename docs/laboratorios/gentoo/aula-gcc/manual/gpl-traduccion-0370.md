@@ -75,3 +75,9 @@ Todos los derechos concedidos bajo esta Licencia se conceden durante el plazo de
 Puede realizar, ejecutar y propagar obras cubiertas que no transmita, sin condiciones mientras su licencia siga vigente por lo demás. Puede transmitir obras cubiertas a otros con el único propósito de que realicen modificaciones exclusivamente para usted, o le proporcionen medios para ejecutar esas obras, siempre que cumpla los términos de esta Licencia al transmitir todo material cuyos derechos de autor no controle. Quienes de ese modo realicen o ejecuten las obras cubiertas para usted deben hacerlo exclusivamente en su nombre, bajo su dirección y control, en condiciones que les prohíban realizar copias de su material protegido por derechos de autor fuera de su relación con usted.
 
 La transmisión en cualesquiera otras circunstancias se permite únicamente bajo las condiciones establecidas más abajo. No se permite sublicenciar; la sección 10 hace innecesaria la sublicencia.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

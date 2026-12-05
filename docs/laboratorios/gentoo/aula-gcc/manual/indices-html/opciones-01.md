@@ -804,3 +804,9 @@ Filas oficiales 1–800. Claves originales; enlaces ES a revisión fija o docume
 - `fno-permissive` — [ES 3.9](https://github.com/DeRootty/maGNUx/blob/9e294f9222497d086843c551e1dc96ea2c2ad491/docs/laboratorios/gentoo/aula-gcc/manual/03-09-advertencias.md?plain=1#L10) · [EN](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Warning-Options.html)
 - `fno-pic` — [ES 3.18](https://github.com/DeRootty/maGNUx/blob/9e294f9222497d086843c551e1dc96ea2c2ad491/docs/laboratorios/gentoo/aula-gcc/manual/03-18-generacion-codigo.md?plain=1#L22) · [EN](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Code-Gen-Options.html)
 - `fno-PIC` — [ES 3.18](https://github.com/DeRootty/maGNUx/blob/9e294f9222497d086843c551e1dc96ea2c2ad491/docs/laboratorios/gentoo/aula-gcc/manual/03-18-generacion-codigo.md?plain=1#L22) · [EN](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Code-Gen-Options.html)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

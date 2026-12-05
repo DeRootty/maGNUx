@@ -1113,3 +1113,9 @@ Emite advertencias personalizadas con detalles internos destinados a los desarro
 **Continuación:** [3.11 — Opciones para depurar programas](03-11-depuracion.md), bloques 0049–0051.
 
 [Anterior: 3.9](03-09-advertencias.md) · [Índice](README.md) · [Siguiente: 3.11](03-11-depuracion.md).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

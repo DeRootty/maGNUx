@@ -29,3 +29,9 @@ Copyright © 1994 Free Software Foundation, Inc.
 Se permite la copia literal y la redistribución de esta sección sin regalías; no se permite su alteración.
 
 El aviso inglés y todos los comandos Texinfo se conservan en el original enlazado arriba.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

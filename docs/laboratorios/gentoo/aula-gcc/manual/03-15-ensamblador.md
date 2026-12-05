@@ -23,3 +23,9 @@ Si se quiere transmitir una opción que acepta un argumento, debe utilizar `-Xas
 [Anterior: 3.14](03-14-preprocesador.md) · [Índice del capítulo 3](README.md) · [Adaptación experimental](../integracion-gentoo.md)
 
 **Continuación:** [3.16 — Opciones de enlace](03-16-enlace.md), bloques 0079–0081.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

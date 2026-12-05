@@ -566,3 +566,9 @@ Para un init PID 1, la cuestión no es llamar a `CONFIG_*`, sino comprobar si el
 ---
 
 > [⬆ Subir al índice principal](README.md) · [🏠 Inicio](README.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../README.md)
+
+<!-- magnux:navigation:end -->

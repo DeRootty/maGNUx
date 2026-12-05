@@ -856,3 +856,9 @@
 - `mno-power8-fusion` — [03-20-objetivos:12015](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L12015)
 - `mno-powerpc-gfxopt` — [03-20-objetivos:11887](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L11887)
 - `mno-powerpc-gpopt` — [03-20-objetivos:11874](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L11874)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

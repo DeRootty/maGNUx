@@ -403,3 +403,9 @@ Estas opciones se transmiten al enlazador sin que GCC las interprete. Consúltes
 **Continuación:** [3.17 — Opciones de búsqueda de directorios](03-17-directorios.md), bloques 0082–0084.
 
 [Anterior: 3.15](03-15-ensamblador.md) · [Índice](README.md) · [Siguiente: 3.17](03-17-directorios.md).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

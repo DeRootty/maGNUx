@@ -26,3 +26,9 @@ Esta entrega queda registrada como histórico. El contenido canónico consolidad
 ```text
 ../docs/
 ```
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

@@ -15,3 +15,9 @@
 | Pendiente de extracción | — | — | — | — | — | — |
 
 Al cerrar GCC, primera cola propuesta: ABI/UAPI, arranque e initramfs, procesos/PID 1, VFS, procfs/sysfs/devtmpfs/TTY y seguridad mínima. El catálogo no se vuelve exhaustivo por añadir una familia.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../README.md)
+
+<!-- magnux:navigation:end -->

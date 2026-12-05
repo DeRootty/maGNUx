@@ -79,3 +79,9 @@ Todo Markdown versionado de la rama (incluidas las extensiones `.MD` y los `read
 La única excepción material actual al retorno dentro del propio texto es la [sección invariante Funding Free Software](laboratorios/gentoo/aula-gcc/manual/originales/Funding-Free-Software.md): se preserva su hash y se enlaza desde la [traducción informativa](laboratorios/gentoo/aula-gcc/manual/financiacion-informativa.md), su índice de sección y el catálogo. El lector puede retornar mediante la ruta superior del visor GitHub. No se altera una sección invariante para cumplir una regla de interfaz.
 
 [Árbol y catálogo clicable de todos los Markdown](../TREE.md). Los bloques delimitados por `magnux:navigation:start` y `magnux:navigation:end` se generan automáticamente, sin sustituir el contenido temático ni las relaciones editoriales previas. Antes de publicar nuevas rutas ejecutar `python3 scripts/document-graph.py --apply` y `python3 scripts/document-graph.py --check` con las dependencias del auditor. El flujo CI verifica el grafo y rechaza desactualización, documentos huérfanos y destinos internos rotos. Los enlaces externos se comprueban por separado: una restricción de acceso, autenticación o respuesta transitoria no se declara éxito ni se confunde con un enlace roto confirmado. No eliminar fuentes válidas para maquillar métricas.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

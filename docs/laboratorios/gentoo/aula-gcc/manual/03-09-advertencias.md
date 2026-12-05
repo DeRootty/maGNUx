@@ -3827,3 +3827,9 @@ Suprime advertencias cuando se utiliza un inicializador posicional para iniciali
 **Continuación:** [3.10 — Opciones que controlan el análisis estático](03-10-analisis-estatico.md), iniciada con el bloque 0043.
 
 [Anterior: 3.8](03-08-formato-diagnosticos.md) · [Índice](README.md) · [Siguiente: 3.10](03-10-analisis-estatico.md).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

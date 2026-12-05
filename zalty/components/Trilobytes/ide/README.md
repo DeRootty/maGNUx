@@ -32,3 +32,9 @@ Propuesta: asociar al artefacto un manifiesto de proyecto, revisión de contrato
 ## Aplicaciones, servicios sistémicos y SEMIX
 
 [Dos ámbitos de ingeniería](../../Dernel/zamework/ambitos-ingenieria.md) · [SEMIX](../../../../docs/lenguajes/semix/README.md). La plantilla diferencia naturaleza del objeto, alcance, dependencias y ciclo de vida. Herencia del sector observado al compilar y resolución en ejecución son hipótesis del futuro lenguaje; el acceso tradicional puede habilitarse mediante contrato. No se identifica el IDE con la máquina semiótica ni se asigna pid 02.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -856,3 +856,9 @@
 - `fno-shrink-wrap-separate` — [03-12-optimizacion:1230](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-12-optimizacion.md?plain=1#L1230)
 - `fno-signaling-nans` — [03-12-optimizacion:2895](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-12-optimizacion.md?plain=1#L2895)
 - `fno-signed-bitfields` — [03-04-dialecto-c:335](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-04-dialecto-c.md?plain=1#L335)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

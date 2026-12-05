@@ -166,3 +166,9 @@ En sistemas complejos, conocer esta lógica evita errores como:
 - no entender por qué un `.i` no procesa macros.
 
 [Anterior](14-desarrollador-y-objetivos.md) | [Índice](README.md) | [Siguiente](16-seleccion-lenguaje-x.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

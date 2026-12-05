@@ -230,3 +230,9 @@ Las advertencias no son decoración. Son parte de la política de calidad del c�
 - mantenimiento.
 
 [Anterior](05-guia-practica-c23-gcc.md) | [Índice](README.md) | [Siguiente](07-analizador-estatico.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

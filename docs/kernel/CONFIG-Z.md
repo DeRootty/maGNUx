@@ -84,3 +84,9 @@ Total de símbolos en este bloque: **72**
 ---
 
 > [⬆ Subir al índice CONFIG_*](README.md) · [🏠 Inicio](../README.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../README.md)
+
+<!-- magnux:navigation:end -->

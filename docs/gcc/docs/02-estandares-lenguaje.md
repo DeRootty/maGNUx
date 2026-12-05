@@ -235,3 +235,9 @@ GCC soporta Modula-2 y es compatible con dialectos PIM2, PIM3, PIM4 e ISO. Tambi
 Para Ada y Fortran, el manual remite a documentación específica de GNAT y GNU Fortran.
 
 [Anterior](01-lenguajes-soportados.md) | [Índice](README.md) | [Siguiente](03-opciones-linea-ordenes-intro.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

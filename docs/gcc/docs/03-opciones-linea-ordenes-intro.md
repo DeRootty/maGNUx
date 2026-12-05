@@ -125,3 +125,9 @@ El capítulo 3 es el núcleo de uso diario del manual de GCC. Para un programado
 - ¿qué bibliotecas y rutas intervienen en el enlazado?
 
 [Anterior](02-estandares-lenguaje.md) | [Índice](README.md) | [Siguiente](04-resumen-opciones-primera-parte.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

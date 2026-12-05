@@ -508,3 +508,9 @@ Filas oficiales 1601–2104. Claves originales; enlaces ES a revisión fija o do
 - `zero-length arrays` — [ES 6.2.2](https://github.com/DeRootty/maGNUx/blob/9e294f9222497d086843c551e1dc96ea2c2ad491/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L489) · [EN](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Zero-Length.html)
 - `zero-size structures` — [ES 6.2.3](https://github.com/DeRootty/maGNUx/blob/9e294f9222497d086843c551e1dc96ea2c2ad491/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L585) · [EN](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/Empty-Structures.html)
 - `zSeries options` — [ES 3.20.60](https://github.com/DeRootty/maGNUx/blob/9e294f9222497d086843c551e1dc96ea2c2ad491/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L16476) · [EN](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/zSeries-Options.html)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

@@ -11,3 +11,9 @@ Se conserva el orden de las filas de la edición oficial de GCC 16.1.0, incluido
 | [1](conceptos-01.md) | ‘_’ in variables in macros | AMD GCN Options | 800 |
 | [2](conceptos-02.md) | AMD1 | offsettable address | 800 |
 | [3](conceptos-03.md) | old-style function definitions | zSeries options | 504 |
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

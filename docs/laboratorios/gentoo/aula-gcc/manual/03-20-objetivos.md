@@ -16516,3 +16516,9 @@ Se enumeran en [Opciones de S/390 y zSeries](https://gcc.gnu.org/onlinedocs/gcc-
 **Entrega 0160–0164:** x86, x86 para Windows, Xstormy16, Xtensa y zSeries completos según la cola. Los cinco adjuntos coinciden con los fragmentos de la rama de exportación; el texto fuente coincide con las líneas 36415–37451 de `gcc/doc/invoke.texi` en GCC 16.1.0. Se conservan las entradas de índice, las listas y los cinco ejemplos de la fuente. En 0160 se mantiene la lista de anchos vectoriales en el lugar en que aparece en Texinfo; en 0163 se conserva `-mindirect-return=thunk-extern` tal como figura en la fuente. Sin revisión humana ni cotejo integral con HTML oficial.
 
 [Anterior: 3.19](03-19-desarrolladores.md) · [Índice](README.md) · [Siguiente: 3.21 — Variables de entorno](03-21-entorno.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

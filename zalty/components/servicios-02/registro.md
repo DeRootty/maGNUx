@@ -22,3 +22,9 @@
 | S02-14 | Autor | publicar corpus y ampliarlo según criterio técnico | autorización editorial, no certificación |
 
 No se vuelve a crear el programa de superficies, LFS–Slackware ni los grados Rn, ya publicados en la base. Se rectifica la atribución genérica del equivalente APT a COMM: el mecanismo común es ROOT/Zortage y COMM conserva su patrimonio y competencia. Los nombres Zryptage/Zamework no se han investigado como marcas o proyectos existentes. No se altera la política de licencias ni la cola de traducción GCC. No hay código o experimentos ejecutados en esta actualización.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

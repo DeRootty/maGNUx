@@ -92,3 +92,9 @@ Se fusionan las 6443 ocurrencias históricas, las 128 del suplemento de fuentes 
 Se recuperan todas las filas de los tres índices HTML oficiales de GCC 16.1.0, preservando orden, claves originales y destinos de cada ocurrencia. Las dos ejecuciones produjeron las mismas filas y enlaces originales; la segunda resuelve los destinos por nodo original único o encabezado numerado, y los tres anexos por su documento. Cero filas sin destino español; cero enlaces a mero apartado padre. Cada clave puede tener varias ocurrencias: los 6677 son suma de claves distintas dentro de cada categoría. La [evidencia de generación](indices-html/verificacion.json) registra los SHA-256 de las cuatro páginas oficiales, y la [concordancia JSON](indices-html/concordancia.json) conserva el enlace inglés exacto con ancla. Los archivos Markdown enlazan a la línea de sección española en la revisión fijada y a la página inglesa. No se afirma correspondencia exacta de cada término con una línea de su traducción ni equivalencia lingüística completa de los conceptos; sus claves originales se preservan para consulta y la traducción conceptual sigue pendiente de revisión. La reconstrucción literal de 6573 ocurrencias permanece independiente; no sumar los dos recuentos.
 
 Ejecuciones: [primera extracción](https://github.com/DeRootty/maGNUx/actions/runs/47555069231) y [consolidación por nodos](https://github.com/DeRootty/maGNUx/actions/runs/47555226093). [Generador](../../../../../scripts/consolidate-gcc-indices.py). No se declara certificación editorial general.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -121,3 +121,26 @@ Los documentos históricos pueden permanecer en el repositorio durante la transi
 ## SEMIX y registro permanente
 
 [SEMIX](lenguajes/semix/README.md) · [Máquina semiótica](lenguajes/semix/maquina-semiotica.md) · [Compatibilidad](lenguajes/semix/compatibilidad.md) · [Ámbitos de ingeniería](../zalty/components/Dernel/zamework/ambitos-ingenieria.md) · [Registro de pendientes](notas/PENDIENTES.md).
+
+<!-- magnux:navigation:start -->
+
+**Documentos de esta sección**
+
+- [about/author.md](about/author.md)
+- [contractAdmin.md](contractAdmin.md)
+- [distro.md](distro.md)
+- [GNUpeD.md](GNUpeD.md)
+- [Hurd.MD](Hurd.MD)
+- [init_pid1/README.md](init_pid1/README.md)
+- [intelASMx86_64.md](intelASMx86_64.md)
+- [intro.md](intro.md)
+- [ISOC23.md](ISOC23.md)
+- [kernel/README.md](kernel/README.md)
+- [kernelConfigCaps.md](kernelConfigCaps.md)
+- [lookingfor.md](lookingfor.md)
+- [riscv.md](riscv.md)
+- [sovereignBoot.md](sovereignBoot.md)
+- [sysEntity.md](sysEntity.md)
+- [sysKing.md](sysKing.md)
+
+<!-- magnux:navigation:end -->

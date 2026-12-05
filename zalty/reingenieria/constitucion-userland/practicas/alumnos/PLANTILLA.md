@@ -17,3 +17,9 @@ Copiar esta plantilla dentro de la carpeta del alumno. Ajustar los enlaces relat
 | Resultado: aprobado, no aprobado o no ejecutado | No ejecutado |
 
 No incluyas contraseñas, credenciales ni identificadores innecesarios. Marca cualquier redacción aplicada a las evidencias. No presentes como medido lo que solo es una previsión.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

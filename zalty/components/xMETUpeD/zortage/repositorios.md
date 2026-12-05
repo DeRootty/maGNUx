@@ -37,3 +37,9 @@ El nombre del prompt y el argumento no son credenciales. Resolver contexto con i
 Repositorio firmado pero fuera de ámbito; catálogo alterado o caducado; dependencia de aplicación que requiere modificar ROOT; revocación del contrato entre plan y ejecución; fallo de COMM durante mantenimiento R1; intento de sobrescribir archivos de otro ámbito. Cada caso debe comprobar ausencia de transformación no autorizada, conservar evidencia y ofrecer diagnóstico sin crear permisos.
 
 **E:** pendiente. No se ha publicado ningún repositorio binario ni se ha reservado el nombre como marca.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -56,3 +56,11 @@ La metodología experimental parte de [G01](../01-traza-gcc.md), continúa con [
 [Programa de rectificaciones GCC-R01](rectificaciones-r01.md).
 
 [Índices principales consolidados (7269 ocurrencias)](manual/indices-html/README.md).
+
+<!-- magnux:navigation:start -->
+
+**Documentos de esta sección**
+
+- [protocolo-historico.md](protocolo-historico.md)
+
+<!-- magnux:navigation:end -->

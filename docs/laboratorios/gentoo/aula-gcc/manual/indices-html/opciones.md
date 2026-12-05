@@ -14,3 +14,9 @@ Se conserva el orden de las filas de la edición oficial de GCC 16.1.0, incluido
 | [4](opciones-04.md) | mno-avxifma | mreadonly-in-sdata | 800 |
 | [5](opciones-05.md) | mrecip | Wformat | 800 |
 | [6](opciones-06.md) | Wformat | z | 705 |
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

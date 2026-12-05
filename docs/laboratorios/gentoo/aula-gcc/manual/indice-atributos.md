@@ -464,3 +464,9 @@
 - `@code{weakref}` — [06-extensiones-c:3929](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L3929)
 - `@code{zda}, V850` — [06-extensiones-c:7157](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L7157)
 - `@code{zero_call_used_regs}` — [06-extensiones-c:3964](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L3964)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

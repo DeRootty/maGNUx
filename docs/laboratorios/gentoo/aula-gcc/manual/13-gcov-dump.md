@@ -92,3 +92,9 @@ gcov-dump [@option{-v}|@option{&#45;&#45;version}]
 ---
 
 [Anterior: gcov-tool](12-gcov-tool.md) · [Índice](README.md) · [Siguiente: lto-dump](14-lto-dump.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

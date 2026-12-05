@@ -291,3 +291,9 @@ Pasa a ser una cuestión de identidad, significado, contrato y coherencia.
 ---
 
 [⬅ Volver al índice de Zalty](readme.md) · [Objetivos de Zalty](objetivos_zalty.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../README.md)
+
+<!-- magnux:navigation:end -->

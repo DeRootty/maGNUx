@@ -1087,3 +1087,9 @@ Los adjuntos 0071–0073 coinciden exactamente con la rama de exportación, comp
 **Continuación:** [3.14 — Opciones que controlan el preprocesador](03-14-preprocesador.md), bloques 0074–0078.
 
 [Anterior: 3.12](03-12-optimizacion.md) · [Índice](README.md) · [Siguiente: 3.14](03-14-preprocesador.md).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -115,3 +115,9 @@ Véase «Standards», en el [manual de GNU Fortran](https://gcc.gnu.org/onlinedo
 ---
 
 [Anterior: capítulo 1](01-lenguajes.md) · [Índice](README.md) · [Siguiente: capítulo 3](03-introduccion.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

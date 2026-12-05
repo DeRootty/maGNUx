@@ -9,3 +9,9 @@ Se conserva el orden de las filas de la edición oficial de GCC 16.1.0, incluido
 | Parte | Primera clave | Última clave | Ocurrencias |
 |---|---|---|---:|
 | [1](atributos-01.md) | abi_tag | zero_call_used_regs | 460 |
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

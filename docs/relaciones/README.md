@@ -45,3 +45,9 @@ Aula I: compilación, ABI y observabilidad; [GCC](../laboratorios/gentoo/aula-gc
 | REL-010 | IDE en sesión DEV | contrato arquetípico y derivados habilitados | ejecución positiva/negativa y manifiesto |
 
 Son cadenas documentales; se deberán localizar fuentes y superficies concretas antes de acreditarlas.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../README.md)
+
+<!-- magnux:navigation:end -->

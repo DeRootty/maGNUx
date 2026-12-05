@@ -34,3 +34,9 @@ La actualización de un kernel puede alterar capacidades que sustentan contratos
 | ZTG-06 | expone estado de mantenimiento y continuidad | resultados comprobados y límites |
 
 Los IDs son fichas documentales, no API ni identidad RAM. La firma de un repositorio no prueba la autorización de cada operación. La [política del corpus](../../../../LICENSING-AI.md) se aplica al código futuro respetando licencias de terceros. **E:** pendiente.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -14,3 +14,9 @@
 | [4](indice-opciones-4.md) | mno-powerpc64 | Wall | 850 |
 | [5](indice-opciones-5.md) | Walloc-size | Xpreprocessor | 850 |
 | [6](indice-opciones-6.md) | Ym | Z | 4 |
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

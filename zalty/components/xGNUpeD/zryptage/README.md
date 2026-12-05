@@ -18,3 +18,9 @@ El servicio consume las condiciones declaradas por guped 01 y los fundamentos RO
 La criptografía elemental para ROOT (verificación de fuentes y artefactos, arranque y mantenimiento) debe ser viable sin COMM. No es lo mismo una biblioteca criptográfica que un servicio de gobierno de relaciones de confianza. No se obliga a pasar toda llamada criptográfica por guped 02. No diseñar primitivas o protocolos propios como primer recurso; estudiar bibliotecas y protocolos mantenidos, dependencias, reloj/frescura, entropía, almacenamiento de claves y políticas iniciales sin ADMIN. El transporte seguro no autoriza por sí solo el acceso al recurso.
 
 **P:** interlocutor legítimo pero sin contrato, certificado/clave revocada, alteración de mensaje, dependencia de ADMIN ausente durante R2, caída del servicio sin impedir el mantenimiento autónomo de ROOT. Verificar rechazo, diagnóstico y retención limitada a dependientes. **E:** pendiente.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../README.md)
+
+<!-- magnux:navigation:end -->

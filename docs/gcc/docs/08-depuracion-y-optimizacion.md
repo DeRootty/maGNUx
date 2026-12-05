@@ -187,3 +187,9 @@ gcc -O2 -flto main.c util.c -o programa
 La optimización no es simplemente "hacerlo más rápido". Es permitir que el compilador transforme el programa bajo ciertas reglas. Cuanto más se optimiza, más importante es que el código no dependa de comportamiento indefinido, conversiones accidentales o supuestos no garantizados.
 
 [Anterior](07-analizador-estatico.md) | [Índice](README.md) | [Siguiente](09-instrumentacion-cobertura-endurecimiento.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

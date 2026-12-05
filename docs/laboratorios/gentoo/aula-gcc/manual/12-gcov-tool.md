@@ -173,3 +173,9 @@ Calcula la puntuación de solapamiento entre los dos directorios de perfiles esp
 ---
 
 [Anterior: gcov](11-gcov.md) · [Índice](README.md) · [Siguiente: gcov-dump](13-gcov-dump.md)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->
