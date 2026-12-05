@@ -44,3 +44,8 @@ Se conserva el orden y la numeración del original. Esta entrega no constituye l
 ## Incorporación GPLv3 (05-12-2026)
 
 [Original íntegro de GPLv3 en Texinfo](originales/gpl_v3.texi), [guía informativa](gpl-informativa.md) y [traducción adicional de Funding Free Software](financiacion-informativa.md). El original invariante inglés y los avisos no se sustituyen. No se declara una traducción íntegra de GPLv3 ni una certificación jurídica. La licencia del manual sigue siendo la indicada arriba.
+
+
+## Incorporación GFDL y colaboradores (05-12-2026)
+
+[Traducción informativa adicional GFDL 1.3](gfdl-informativa.md) junto al [original inglés íntegro](originales/fdl.texi), que prevalece conforme a la sección 8. [Colaboradores de GCC](colaboradores.md) y [original íntegro](originales/contrib.texi), en el orden de procedencia, con traducción de las 502 entradas y atribuciones. Quedan pendientes cotejo HTML, revisión humana y auditoría de la edición modificada (incluidas las condiciones A–O de GFDL 4). La guía GPLv3 aún no equivale a una traducción íntegra.

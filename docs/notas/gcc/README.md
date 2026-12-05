@@ -1016,3 +1016,10 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 **D:** el original de [Funding](../../laboratorios/gentoo/aula-gcc/manual/originales/Funding-Free-Software.md) distingue aportaciones al desarrollo común; el [original GPLv3](../../laboratorios/gentoo/aula-gcc/manual/originales/gpl_v3.texi) distingue fuente, objeto y condiciones de transmisión. **H/P:** conservar originales, procedencias, versiones y avisos en el patrimonio de Zortage; no inferir licencias de un artefacto solo por su compilador, ni alterar la política maGNUx mediante una nota editorial. Distinguir traducción, guía y texto vinculante. **E:** ninguna auditoría jurídica ni prueba nueva.
 
 - 2026-12-05: GCC-N134–N135, cola 0373/0383 atendida; GPL íntegra en inglés, traducción adicional completa pendiente. Continúa 0374.
+
+
+### GCC-N136 — Continuidad de patrimonio, documentación y reconocimiento (0374–0381)
+
+**D:** [GFDL 1.3](../../laboratorios/gentoo/aula-gcc/manual/gfdl-informativa.md), especialmente secciones 1, 4 y 8, distingue copia transparente, historial, avisos, atribuciones, secciones invariantes y traducción adicional. La [lista de colaboradores de GCC](../../laboratorios/gentoo/aula-gcc/manual/colaboradores.md) reconoce aportes a frontales, backends, bibliotecas, adaptación a objetivos, herramientas, mantenimiento, documentación y pruebas, sin constituir una matriz exhaustiva de competencias. **H/P:** registrar procedencias y atribuciones por revisión en Zortage y preservar artefactos editables e historial de modificaciones; diseñar un índice transversal que separe contribución de origen, interpretación asistida, protocolo y evidencia. Verificar los avisos aplicables a cada obra y no confundir GPL de software y GFDL documental. La lista histórica no acredita las competencias actuales de ninguna persona ni obliga a trasladar mecanismos. **E:** sin pruebas nuevas ni certificación jurídica.
+
+- 2026-12-05: GCC-N136, bloques 0374–0381; 381/383 atendidos; cuatro GPLv3 con traducción íntegra adicional pendiente. Continúa 0382.

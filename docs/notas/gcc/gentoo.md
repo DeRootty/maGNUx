@@ -531,3 +531,6 @@ El archivo [integracion-gentoo.md](../../laboratorios/gentoo/aula-gcc/integracio
 ### G-N72 — Reproducción y escalado de incidencias (GCC-N134)
 
 **P:** definir ficha mínima con versión GCC/binutils, revisión de fuentes, dialecto, flags efectivas, preprocesado cuando proceda, diagnóstico y código de retorno; aislar un caso y separar fallos de herramienta, configuración, código y semiosis. Consultar upstream sin enviar datos privados ni atribuir fallos antes de contrastar. **E:** pendiente.
+
+
+**Continuidad editorial 05-12-2026 — 0381:** [GCC-N136](README.md) aporta criterios de procedencia, documentación y atribución para preservar fuentes, revisión, configuración y resultados del laboratorio. No se abre una ficha experimental G-N nueva por esta entrega de licencias y colaboradores; G-N72 sigue siendo la última ficha específica. Sin ensayos. Siguiente 0382.

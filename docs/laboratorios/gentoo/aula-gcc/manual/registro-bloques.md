@@ -379,8 +379,16 @@
 | 0371 | gpl_v3.texi, 203–409, blob 4193d6fd55d4a590aa0a6cfcf6dbe88f65ddbeaa | [GPL original y guía](gpl-informativa.md) | Original incorporado; traducción adicional íntegra pendiente |
 | 0372 | gpl_v3.texi, 410–600, blob 4193d6fd55d4a590aa0a6cfcf6dbe88f65ddbeaa | [GPL original y guía](gpl-informativa.md) | Original incorporado; traducción adicional íntegra pendiente |
 | 0373 | gpl_v3.texi, 601–733, blob 4193d6fd55d4a590aa0a6cfcf6dbe88f65ddbeaa | [GPL original y guía](gpl-informativa.md) | Original incorporado; traducción adicional íntegra pendiente |
+| 0374 | fdl.texi, 1–208, blob af1a9c1d1965b115dbdf325cce17743eb094db74 | [GFDL informativa](gfdl-informativa.md#bloque-0374) | Traducción adicional no oficial; original preservado; revisión humana y cotejo HTML pendientes |
+| 0375 | fdl.texi, 209–424, blob af1a9c1d1965b115dbdf325cce17743eb094db74 | [GFDL informativa](gfdl-informativa.md#bloque-0375--continuación-de-la-sección-3) | Traducción adicional no oficial; original preservado; revisión humana y cotejo HTML pendientes |
+| 0376 | fdl.texi, 425–547, blob af1a9c1d1965b115dbdf325cce17743eb094db74 | [GFDL informativa](gfdl-informativa.md#bloque-0376--continuación-de-la-sección-9) | Traducción adicional no oficial; original preservado; revisión humana y cotejo HTML pendientes |
+| 0377 | contrib.texi, 1–364, blob 6594fe78d2cbfe7619e09c2ef65ad4faf1d77221 | [Colaboradores](colaboradores-0377.md) | Traducido; revisión humana y cotejo HTML pendientes |
+| 0378 | contrib.texi, 365–714, blob 6594fe78d2cbfe7619e09c2ef65ad4faf1d77221 | [Colaboradores](colaboradores-0378.md) | Traducido; revisión humana y cotejo HTML pendientes |
+| 0379 | contrib.texi, 715–1073, blob 6594fe78d2cbfe7619e09c2ef65ad4faf1d77221 | [Colaboradores](colaboradores-0379.md) | Traducido; revisión humana y cotejo HTML pendientes |
+| 0380 | contrib.texi, 1074–1595, blob 6594fe78d2cbfe7619e09c2ef65ad4faf1d77221 | [Colaboradores](colaboradores-0380-0381.md#bloque-0380) | Traducido; revisión humana y cotejo HTML pendientes |
+| 0381 | contrib.texi, 1596–1800, blob 6594fe78d2cbfe7619e09c2ef65ad4faf1d77221 | [Colaboradores](colaboradores-0380-0381.md#bloque-0381--continuación-de-los-reconocimientos-por-pruebas) | Traducido; revisión humana y cotejo HTML pendientes |
 
-**Próximo:** [0374-22-gfdl-informativa-fdl.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/22-gfdl-informativa/0374-22-gfdl-informativa-fdl.texi).
+**Próximo:** [0382-24-indices-gcc.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/24-indices/0382-24-indices-gcc.texi).
 
 La sección 3.20 queda completa según la cola. Los cinco adjuntos 0160–0164 coinciden con la rama de exportación y con el tramo correspondiente del original. Siguen pendientes la revisión humana, el cotejo íntegro con el HTML oficial y la reconstrucción de los índices generales.
 
@@ -460,3 +468,8 @@ El corte 0362–0364 completa los apartados 15.7.2–15.9 y el capítulo 15. Se 
 ## Corte 0365–0373 (05-12-2026)
 
 Los nueve adjuntos coinciden por hash Git con la exportación fijada 4e751e8eff013d1260be22681d93c4a4f91bede3. Se traducen íntegramente los capítulos 16–18 y el texto GNU, además de la versión adicional informativa de Funding Free Software, sin sustituir el original invariante. Los cuatro fragmentos GPLv3 se concatenan retirando exclusivamente las cuatro líneas de metadatos de exportación por fragmento; la reconstrucción local de los adjuntos coincide por hash con el blob fuente. Se conserva la GPL inglesa y una guía de lectura separada; no se declara traducida íntegramente. Revisión humana y cotejo HTML pendientes. 373/383 bloques atendidos, de ellos cuatro con traducción informativa completa pendiente; diez archivos de cola por recibir, siguiente 0374. No se ejecutan ensayos.
+
+
+## Corte 0374–0381 (05-12-2026)
+
+Los ocho adjuntos coinciden exactamente por hash Git con la exportación fijada 4e751e8eff013d1260be22681d93c4a4f91bede3. Retirando exclusivamente las cuatro líneas de metadatos de cada fragmento, la reconstrucción local de fdl.texi (547 líneas, blob af1a9c1d1965b115dbdf325cce17743eb094db74) y contrib.texi (1800 líneas, blob 6594fe78d2cbfe7619e09c2ef65ad4faf1d77221) coincide con los blobs fuente. Se conserva GFDL inglesa ya presente y se añade traducción informativa de su texto normativo, secciones 0–11, condiciones A–O de la sección 4 y apéndice, sin sustituir el original; los metadatos de Texinfo permanecen en el original. La lista de colaboradores se traduce en cuatro archivos, conservando el original completo y el orden de las 502 entradas de lista (96+93+97+149+67). Se preservan grafías dudosas de identificadores y nombres; queda pendiente cotejo HTML y revisión humana. No se ejecutan ensayos. 381/383 atendidos, de ellos 377 traducidos y cuatro GPLv3 con traducción adicional íntegra pendiente. Continúa 0382; queda también 0383. La generación de índices generales requiere recuperar todos los marcadores y validar enlaces, no solo traducir sus títulos.

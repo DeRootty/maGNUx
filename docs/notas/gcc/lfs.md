@@ -38,3 +38,8 @@ A partir de los bloques 0127–0150 de GCC 16.1.0, [GCC-N87–N95](README.md), s
 ## Referencias reservadas — recuperación 0329–0373 (05-12-2026)
 
 [Notas comunes GCC-N118–N135](README.md). **H/P:** reservar contraste propio de Kernel vanilla, Kbuild y herramientas host/objetivo; preservar .config, órdenes, objetos y perfiles si procede; distinguir ABI interna y UAPI. Evaluar cobertura, LTO, semántica y diagnóstico reproducible solo cuando se abra el laboratorio. Registrar procedencia y licencia de artefactos sin confundir la GPL de software y GFDL documental. **E:** sin ensayos, no se trasladan resultados de Gentoo. Cola común atendida hasta 0373, siguiente 0374; traducción íntegra adicional de GPLv3 pendiente.
+
+
+## Referencia reservada — 0374–0381 (05-12-2026)
+
+[Nota común GCC-N136](README.md). Conservar procedencia, licencias, documentación editable y atribuciones de las fuentes y artefactos específicos cuando se abra el laboratorio. Esta lectura de licencias y colaboradores no justifica nuevos ensayos ni traslada evidencia de otro laboratorio. Cola común atendida hasta 0381, siguiente 0382; cuatro bloques GPLv3 con traducción íntegra adicional pendiente.
