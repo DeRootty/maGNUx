@@ -33,3 +33,8 @@ A partir de los bloques 0127–0150 de GCC 16.1.0, [GCC-N87–N95](README.md), s
 [Notas GCC-N100–N117](README.md). **H/P:** Seleccionar SlackBuild real y capturar entorno, flags, opciones de arquitectura y ABI; comprobar si usa PCH/módulos o atributos, sin dar por hecho su uso. Reservar un control de builtins/atomics en un programa separado y documentar herramientas y objetos; no trasladar resultados de Gentoo.
 
 **E:** sin pruebas nuevas, sin apertura del laboratorio ni revisión de fuentes distributivas específicas. La traducción continúa en 0329.
+
+
+## Referencias reservadas — recuperación 0329–0373 (05-12-2026)
+
+[Notas comunes GCC-N118–N135](README.md). **H/P:** reservar contraste propio de SlackBuild y receta efectiva, biblioteca/cabeceras, símbolos, perfiles y artefactos; separar el fallo de la receta del fallo del compilador. Evaluar cobertura, LTO, semántica y diagnóstico reproducible solo cuando se abra el laboratorio. Registrar procedencia y licencia de artefactos sin confundir la GPL de software y GFDL documental. **E:** sin ensayos, no se trasladan resultados de Gentoo. Cola común atendida hasta 0373, siguiente 0374; traducción íntegra adicional de GPLv3 pendiente.

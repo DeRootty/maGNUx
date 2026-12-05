@@ -39,3 +39,8 @@ El material experimental es de autoría editorial separada; no se presenta como 
 ## Alcance
 
 Se conserva el orden y la numeración del original. Esta entrega no constituye la traducción íntegra del manual. Los apéndices, índices, secciones restantes, avisos y atribuciones se deberán cotejar antes de una edición cerrada; no se declara una auditoría jurídica completa. El código y los nombres de opciones se reproducen sin traducir. La licencia y la sección invariante originales se incorporan a esta carpeta, con su procedencia registrada.
+
+
+## Incorporación GPLv3 (05-12-2026)
+
+[Original íntegro de GPLv3 en Texinfo](originales/gpl_v3.texi), [guía informativa](gpl-informativa.md) y [traducción adicional de Funding Free Software](financiacion-informativa.md). El original invariante inglés y los avisos no se sustituyen. No se declara una traducción íntegra de GPLv3 ni una certificación jurídica. La licencia del manual sigue siendo la indicada arriba.

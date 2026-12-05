@@ -526,3 +526,8 @@ El archivo [integracion-gentoo.md](../../laboratorios/gentoo/aula-gcc/integracio
 ### G-N71 — Diagnósticos reproducibles y semántica del dialecto (GCC-N133)
 
 **P:** usar variantes mínimas con versión de estándar explícita, registrar flags, diagnósticos y código de salida; contrastar búsqueda de nombres y duración de temporales contra la norma aplicable. No tomar ejemplos históricos de comportamiento indefinido como prueba de una garantía. Separar compilación, ejecución y evidencia. **E:** pendiente.
+
+
+### G-N72 — Reproducción y escalado de incidencias (GCC-N134)
+
+**P:** definir ficha mínima con versión GCC/binutils, revisión de fuentes, dialecto, flags efectivas, preprocesado cuando proceda, diagnóstico y código de retorno; aislar un caso y separar fallos de herramienta, configuración, código y semiosis. Consultar upstream sin enviar datos privados ni atribuir fallos antes de contrastar. **E:** pendiente.

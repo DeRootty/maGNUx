@@ -31,12 +31,12 @@ Las observaciones de investigación de maGNUx se registran fuera del texto tradu
 | 13 — [gcov-dump: volcado de perfiles Gcda y Gcno fuera de línea](13-gcov-dump.md) | Traducción directa completa según la cola, bloque 0357, apartados 13.1–13.2; revisión humana y cotejo HTML íntegro pendientes |
 | 14 — [lto-dump: herramienta de volcado de archivos objeto LTO](14-lto-dump.md) | Traducción directa completa según la cola, bloque 0358, apartados 14.1–14.2; revisión humana y cotejo HTML íntegro pendientes |
 | 15 — [Causas conocidas de problemas con GCC](15-problemas-gcc.md) | Traducción directa completa según la cola, bloques 0359–0364, apartados 15.1–15.9; revisión humana y cotejo HTML íntegro pendientes |
-| 16 — Comunicación de errores | Pendiente |
-| 17 — Cómo obtener ayuda con GCC | Pendiente |
-| 18 — Contribuir al desarrollo de GCC | Pendiente |
-| Funding Free Software | [Original inglés preservado](originales/Funding-Free-Software.md); traducción adicional pendiente |
-| El proyecto GNU y GNU/Linux | Pendiente |
-| Licencia Pública General de GNU | Pendiente de incorporar el original |
+| 16 — [Comunicación de errores](16-comunicacion-errores.md) | Traducción directa completa según cola, 0365; revisión pendiente |
+| 17 — [Cómo obtener ayuda con GCC](17-obtener-ayuda.md) | Traducción directa completa según cola, 0366; revisión pendiente |
+| 18 — [Contribuir al desarrollo de GCC](18-contribuir-gcc.md) | Traducción directa completa según cola, 0367; revisión pendiente |
+| Funding Free Software | [Original inglés preservado](originales/Funding-Free-Software.md); [traducción adicional informativa](financiacion-informativa.md), 0368; revisión pendiente |
+| [El proyecto GNU y GNU/Linux](proyecto-gnu.md) | Traducción directa completa según cola, 0369; revisión pendiente |
+| [Licencia Pública General de GNU](gpl-informativa.md) | Original íntegro incorporado, 0370–0373; guía en español, traducción íntegra adicional pendiente |
 | Licencia de Documentación Libre de GNU | [Original íntegro en Texinfo](originales/fdl.texi); traducción informativa no publicada |
 | Colaboradores de GCC | Pendiente |
 | Apéndice A — Índices | Pendiente |
@@ -69,6 +69,8 @@ Las observaciones de investigación de maGNUx se registran fuera del texto tradu
 | 3.22 — [Cabeceras precompiladas](03-22-cabeceras-precompiladas.md) | Texto completo según la cola, bloque 0168; cotejo HTML realizado; revisión humana pendiente |
 | 3.23 — [Módulos de C++](03-23-modulos-cpp.md) | Texto completo según la cola, bloques 0169–0170; cotejo HTML realizado; revisión humana pendiente |
 
-**Continuación de la cola Texinfo:** bloque `0365-16-bugreport.texi`. Véase el [registro de entregas](registro-bloques.md).
+**Continuación de la cola Texinfo:** bloque `0374-22-gfdl-informativa-fdl.texi`. Véase el [registro de entregas](registro-bloques.md).
 
 Los títulos pendientes no enlazan a archivos ficticios. El [índice original completo](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/) conserva el acceso a las subdivisiones de cada capítulo. Los ejercicios y las referencias a Kbuild/Portage se encuentran en la [adaptación experimental](../integracion-gentoo.md).
+
+**Corte 05-12-2026:** 373/383 bloques atendidos editorialmente (0365–0369 traducidos, 0370–0373 preservados y documentados; traducción adicional íntegra de GPLv3 pendiente). No es un porcentaje de palabras ni de traducción íntegra. Continúa 0374.

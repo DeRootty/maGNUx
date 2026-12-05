@@ -33,3 +33,8 @@ A partir de los bloques 0127–0150 de GCC 16.1.0, [GCC-N87–N95](README.md), s
 [Notas GCC-N100–N117](README.md). **H/P:** Seleccionar PKGBUILD/makepkg.conf de una revisión real, contrastar entorno y opciones efectivas, dependencias de módulos/cabeceras si las hay y ABI de los artefactos. Proponer un control reproducible de builtins y atomics sin afirmar políticas actuales de Arch ni transferir evidencia.
 
 **E:** sin pruebas nuevas, sin apertura del laboratorio ni revisión de fuentes distributivas específicas. La traducción continúa en 0329.
+
+
+## Referencias reservadas — recuperación 0329–0373 (05-12-2026)
+
+[Notas comunes GCC-N118–N135](README.md). **H/P:** reservar contraste propio de PKGBUILD/makepkg.conf y versión efectiva de la toolchain; separar diagnóstico, ABI, perfiles y metadatos del paquete. Evaluar cobertura, LTO, semántica y diagnóstico reproducible solo cuando se abra el laboratorio. Registrar procedencia y licencia de artefactos sin confundir la GPL de software y GFDL documental. **E:** sin ensayos, no se trasladan resultados de Gentoo. Cola común atendida hasta 0373, siguiente 0374; traducción íntegra adicional de GPLv3 pendiente.

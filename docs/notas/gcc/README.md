@@ -1005,3 +1005,14 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 **H/P:** para SEMIX especificar cuándo se vincula una referencia heredada, cuándo debe resolverse en ejecución y qué errores son fatales, sin equiparar búsqueda de nombres C++ con herencia semiótica. Diferenciar diagnóstico, denegación contractual y resultado observado. Diseñar casos mínimos que distingan una capacidad ausente, una revocada y un proveedor incompatible; no permitir que una advertencia sustituya la denegación efectiva. **E:** pendiente; ninguna nueva decisión de arquitectura.
 
 - 2026-12-05: GCC-N133, 0362–0364; capítulo 15 completo según cola, 0364/0383, siguiente 0365. Sin ensayos.
+
+
+### GCC-N134 — Diagnóstico reproducible y relación con upstream (0365–0367)
+
+**D:** [Capítulo 16](../../laboratorios/gentoo/aula-gcc/manual/16-comunicacion-errores.md) distingue fallos del compilador de defectos o comportamiento no definido del programa, y remite a la base de errores; [17](../../laboratorios/gentoo/aula-gcc/manual/17-obtener-ayuda.md) y [18](../../laboratorios/gentoo/aula-gcc/manual/18-contribuir-gcc.md) separan ayuda, modificación y contribución. **H/P:** registrar entradas, herramienta, versión, estándar, argumentos, diagnóstico, retorno y resultado esperado/observado; reducir el caso antes de atribuir un fallo a GCC, un adaptador o un contrato maGNUx. Consultar procedimientos upstream antes de enviar informes; no transmitir datos privados ni equiparar diagnóstico a evidencia de autoridad. **E:** pendiente.
+
+### GCC-N135 — Patrimonio documental, procedencia y licencias (0368–0373)
+
+**D:** el original de [Funding](../../laboratorios/gentoo/aula-gcc/manual/originales/Funding-Free-Software.md) distingue aportaciones al desarrollo común; el [original GPLv3](../../laboratorios/gentoo/aula-gcc/manual/originales/gpl_v3.texi) distingue fuente, objeto y condiciones de transmisión. **H/P:** conservar originales, procedencias, versiones y avisos en el patrimonio de Zortage; no inferir licencias de un artefacto solo por su compilador, ni alterar la política maGNUx mediante una nota editorial. Distinguir traducción, guía y texto vinculante. **E:** ninguna auditoría jurídica ni prueba nueva.
+
+- 2026-12-05: GCC-N134–N135, cola 0373/0383 atendida; GPL íntegra en inglés, traducción adicional completa pendiente. Continúa 0374.

@@ -370,8 +370,17 @@
 | 0362 | trouble.texi, 680–914, blob ad13357c30a7540755cbde108c6aa2c121ea111a | [Capítulo 15](15-problemas-gcc.md#bloque-0362) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 | 0363 | trouble.texi, 915–1144, blob ad13357c30a7540755cbde108c6aa2c121ea111a | [Capítulo 15](15-problemas-gcc.md#bloque-0363) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 | 0364 | trouble.texi, 1145–1198, blob ad13357c30a7540755cbde108c6aa2c121ea111a | [Capítulo 15](15-problemas-gcc.md#bloque-0364) | Traducido; capítulo completo según cola; revisión humana y cotejo HTML íntegro pendientes |
+| 0365 | bugreport.texi, 1–83, blob f9684c8e161bdc7c9ad949dd1ae53550123b23fb | [Capítulo 16](16-comunicacion-errores.md#bloque-0365) | Traducido; capítulo completo según cola |
+| 0366 | service.texi, 1–27, blob 165338baf3eda6ae7283c552cbf16cc1e5f563fb | [Capítulo 17](17-obtener-ayuda.md#bloque-0366) | Traducido; capítulo completo según cola |
+| 0367 | contribute.texi, 1–24, blob 89fe94dc406a8cc509161cdcd0f169a49257b4b3 | [Capítulo 18](18-contribuir-gcc.md#bloque-0367) | Traducido; capítulo completo según cola |
+| 0368 | funding.texi, 1–60, blob d1583fabc0d8bec19f49bd13e78821cb0bc04527 | [Traducción adicional](financiacion-informativa.md#bloque-0368) | Traducido adicionalmente; original invariante preservado |
+| 0369 | gnu.texi, 1–20, blob 8ff116aedf5e6c652b1a97d017d6352a0212ff2e | [Proyecto GNU](proyecto-gnu.md#bloque-0369) | Traducido |
+| 0370 | gpl_v3.texi, 1–202, blob 4193d6fd55d4a590aa0a6cfcf6dbe88f65ddbeaa | [GPL original y guía](gpl-informativa.md) | Original incorporado; traducción adicional íntegra pendiente |
+| 0371 | gpl_v3.texi, 203–409, blob 4193d6fd55d4a590aa0a6cfcf6dbe88f65ddbeaa | [GPL original y guía](gpl-informativa.md) | Original incorporado; traducción adicional íntegra pendiente |
+| 0372 | gpl_v3.texi, 410–600, blob 4193d6fd55d4a590aa0a6cfcf6dbe88f65ddbeaa | [GPL original y guía](gpl-informativa.md) | Original incorporado; traducción adicional íntegra pendiente |
+| 0373 | gpl_v3.texi, 601–733, blob 4193d6fd55d4a590aa0a6cfcf6dbe88f65ddbeaa | [GPL original y guía](gpl-informativa.md) | Original incorporado; traducción adicional íntegra pendiente |
 
-**Próximo:** [0294-07-extend.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/07/0294-07-extend.texi), líneas 20465–20690 (continuación del listado de intrínsecas SX de LoongArch, 7.13.13).
+**Próximo:** [0374-22-gfdl-informativa-fdl.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/22-gfdl-informativa/0374-22-gfdl-informativa-fdl.texi).
 
 La sección 3.20 queda completa según la cola. Los cinco adjuntos 0160–0164 coinciden con la rama de exportación y con el tramo correspondiente del original. Siguen pendientes la revisión humana, el cotejo íntegro con el HTML oficial y la reconstrucción de los índices generales.
 
@@ -446,3 +455,8 @@ El corte 0356–0358 completa los capítulos 12–14 (gcov-tool, gcov-dump y lto
 El corte 0359–0361 abre el capítulo 15 y llega a 15.7.1. Los tres fragmentos coinciden por hash con la exportación fijada; se conservan los 11 listados mediante decodificación de marcadores Texinfo, los nodos, menús y entradas de índice como comentarios. Se preservan afirmaciones históricas, con salvedades editoriales sobre tipos enteros, preprocesamiento y miembros estáticos. Sin ejecución ni cotejo HTML íntegro; continúa 0362.
 
 El corte 0362–0364 completa los apartados 15.7.2–15.9 y el capítulo 15. Se conservan nueve ejemplos mediante decodificación de marcadores Texinfo, nodos y entradas de índice, incluida la nota al pie sobre nombres dependientes. En total, los seis bloques de trouble.texi abarcan las líneas 1–1198 y 20 ejemplos/listados. Se conservan y señalan para contraste las afirmaciones históricas sobre búsqueda de nombres, orden de evaluación y diagnósticos. Sin ejecución ni cotejo HTML íntegro; revisión humana pendiente. Continúa 0365.
+
+
+## Corte 0365–0373 (05-12-2026)
+
+Los nueve adjuntos coinciden por hash Git con la exportación fijada 4e751e8eff013d1260be22681d93c4a4f91bede3. Se traducen íntegramente los capítulos 16–18 y el texto GNU, además de la versión adicional informativa de Funding Free Software, sin sustituir el original invariante. Los cuatro fragmentos GPLv3 se concatenan retirando exclusivamente las cuatro líneas de metadatos de exportación por fragmento; la reconstrucción local de los adjuntos coincide por hash con el blob fuente. Se conserva la GPL inglesa y una guía de lectura separada; no se declara traducida íntegramente. Revisión humana y cotejo HTML pendientes. 373/383 bloques atendidos, de ellos cuatro con traducción informativa completa pendiente; diez archivos de cola por recibir, siguiente 0374. No se ejecutan ensayos.

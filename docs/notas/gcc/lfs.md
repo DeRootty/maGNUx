@@ -33,3 +33,8 @@ A partir de los bloques 0127–0150 de GCC 16.1.0, [GCC-N87–N95](README.md), s
 [Notas GCC-N100–N117](README.md). **H/P:** Limitar al kernel vanilla y arranque elemental. Identificar fuentes, configuración y órdenes Kbuild; distinguir tipos y atributos, restricciones asm, builtins y atomics por arquitectura. Inspeccionar objetos sin ejecutar instrucciones privilegiadas; no aplicar PCH/módulos C++ ni flags de paquetes al kernel por analogía.
 
 **E:** sin pruebas nuevas, sin apertura del laboratorio ni revisión de fuentes distributivas específicas. La traducción continúa en 0329.
+
+
+## Referencias reservadas — recuperación 0329–0373 (05-12-2026)
+
+[Notas comunes GCC-N118–N135](README.md). **H/P:** reservar contraste propio de Kernel vanilla, Kbuild y herramientas host/objetivo; preservar .config, órdenes, objetos y perfiles si procede; distinguir ABI interna y UAPI. Evaluar cobertura, LTO, semántica y diagnóstico reproducible solo cuando se abra el laboratorio. Registrar procedencia y licencia de artefactos sin confundir la GPL de software y GFDL documental. **E:** sin ensayos, no se trasladan resultados de Gentoo. Cola común atendida hasta 0373, siguiente 0374; traducción íntegra adicional de GPLv3 pendiente.
