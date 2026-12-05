@@ -902,6 +902,14 @@ Corte de partida [b7bf50e](https://github.com/DeRootty/maGNUx/commit/b7bf50e73ac
 
 **Fuente:** [capítulo 11](../../laboratorios/gentoo/aula-gcc/manual/11-gcov.md#bloque-0349). **E:** pendiente.
 
+### GCC-N127 — Límites de la evidencia de cobertura (0351–0353)
+
+**D:** gcov distingue bloques, ramas, retornos, MC/DC y caminos; los contadores son acumulativos. La optimización, el inlining y la eliminación de cuerpos afectan la interpretación de líneas. __gcov_reset y __gcov_dump delimitan regiones observadas.
+
+**H/P:** Contrastar -O0 y -O2 sobre un mismo fuente con pruebas constantes, conservar los artefactos independientes por construcción y registrar cuándo se reinician los contadores. Distinguir cobertura de código generado y cobertura del texto fuente; no deducir continuidad semiótica ni ausencia de fallos por recuentos.
+
+**Fuente:** [capítulo 11, 0351–0353](../../laboratorios/gentoo/aula-gcc/manual/11-gcov.md#bloque-0351). **E:** pendiente.
+
 ## Prioridad de experimentación
 
 Primero reproducir las fases y argumentos de una unidad pequeña; después comprobar el efecto del dialecto/entorno, seguir una decisión Kconfig, seguir una decisión del gestor de construcción, y por último contrastar diagnósticos estructurados con evidencias independientes. El [cuaderno Gentoo](gentoo.md) concreta las preguntas en ensayos. Los otros cuadernos se desarrollarán con sus propias fuentes cuando llegue su turno.
@@ -951,3 +959,5 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 - 2026-12-05: GCC-N125, bloque 0348; cola 0348/0383, siguiente 0349. Sin ensayos nuevos.
 
 - 2026-12-05: GCC-N126, bloques 0349–0350, cola 0350/0383, siguiente 0351; sin ensayos nuevos.
+
+- 2026-12-05: GCC-N127, bloques 0351–0353, cola 0353/0383, siguiente 0354; sin ensayos nuevos.

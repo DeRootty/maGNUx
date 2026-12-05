@@ -356,6 +356,9 @@
 | 0348 | compat.texi, 1–156, blob ec6f8fb26c776ca9cee51f058a85f7180710ddd5 | [Capítulo 10](10-compatibilidad-binaria.md#bloque-0348) | Traducido; capítulo completo según cola; revisión humana y cotejo HTML íntegro pendientes |
 | 0349 | gcov.texi, 1–232, blob 7080f7c4a2a425fd68d595c0634da86252a3b364 | [Capítulo 11](11-gcov.md#bloque-0349) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 | 0350 | gcov.texi, 233–590, blob 7080f7c4a2a425fd68d595c0634da86252a3b364 | [Capítulo 11](11-gcov.md#bloque-0350) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0351 | gcov.texi, 591–808, blob 7080f7c4a2a425fd68d595c0634da86252a3b364 | [Capítulo 11](11-gcov.md#bloque-0351) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0352 | gcov.texi, 809–1114, blob 7080f7c4a2a425fd68d595c0634da86252a3b364 | [Capítulo 11](11-gcov.md#bloque-0352) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0353 | gcov.texi, 1115–1351, blob 7080f7c4a2a425fd68d595c0634da86252a3b364 | [Capítulo 11](11-gcov.md#bloque-0353) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 
 **Próximo:** [0294-07-extend.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/07/0294-07-extend.texi), líneas 20465–20690 (continuación del listado de intrínsecas SX de LoongArch, 7.13.13).
 
@@ -422,3 +425,5 @@ El corte 0344–0347 completa los apartados 9.3–9.10 de Objective-C. Los cinco
 El bloque 0348 completa el capítulo 10. Los ocho adjuntos 0348–0355 coinciden por hash Git con la exportación fijada; en este corte se incorpora solo 0348. Se conservan las siete definiciones, las dos listas, el ejemplo de G++ 3.3 y los tres marcadores de índice. No se actualizan silenciosamente las afirmaciones históricas. Cotejo HTML íntegro y revisión humana pendientes. Continúa 0349.
 
 El corte 0349–0350 abre el capítulo 11 y traduce hasta --preserve-paths. Se reproducen los diez listados Texinfo mediante decodificación de marcadores y los dos bloques @ignore como comentarios, con su aviso legal y sinopsis. Se señalan las discrepancias del ejemplo de caminos y de los campos JSON sin modificar el original. Cotejo HTML íntegro y revisión humana pendientes; continúa 0351.
+
+El corte 0351–0353 completa 11.2 e inicia 11.3. Se conservan 18 listados de entrada/salida y código mediante decodificación de escapes Texinfo, así como el ancla del ejemplo de caminos primos. No se ejecutan los ejemplos; cotejo HTML íntegro y revisión humana pendientes. Continúa 0354.

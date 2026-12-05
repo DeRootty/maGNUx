@@ -26,7 +26,7 @@ Las observaciones de investigación de maGNUx se registran fuera del texto tradu
 | 8 — [Extensiones del lenguaje C++](08-extensiones-cpp.md) | Traducción directa completa según la cola, bloques 0338–0342: apartados 8.1–8.11; revisión humana y cotejo HTML íntegro pendientes |
 | 9 — [Características de GNU Objective-C](09-caracteristicas-objc.md) | Traducción directa completa según la cola, bloques 0343–0347: apartados 9.1–9.10; revisión humana y cotejo HTML íntegro pendientes |
 | 10 — [Compatibilidad binaria](10-compatibilidad-binaria.md) | Traducción directa completa según la cola, bloque 0348; revisión humana y cotejo HTML íntegro pendientes |
-| 11 — [gcov: programa de cobertura de pruebas](11-gcov.md) | Parcial, bloques 0349–0350; apartados 11.1 y 11.2 parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 11 — [gcov: programa de cobertura de pruebas](11-gcov.md) | Parcial, bloques 0349–0353; apartados 11.1–11.2 y 11.3 parcial; revisión humana y cotejo HTML íntegro pendientes |
 | 12 — gcov-tool: tratamiento de perfiles Gcda fuera de línea | Pendiente |
 | 13 — gcov-dump: volcado de perfiles Gcda y Gcno fuera de línea | Pendiente |
 | 14 — lto-dump: volcado de objetos LTO | Pendiente |
@@ -69,6 +69,6 @@ Las observaciones de investigación de maGNUx se registran fuera del texto tradu
 | 3.22 — [Cabeceras precompiladas](03-22-cabeceras-precompiladas.md) | Texto completo según la cola, bloque 0168; cotejo HTML realizado; revisión humana pendiente |
 | 3.23 — [Módulos de C++](03-23-modulos-cpp.md) | Texto completo según la cola, bloques 0169–0170; cotejo HTML realizado; revisión humana pendiente |
 
-**Continuación de la cola Texinfo:** bloque `0351-11-gcov.texi`. Véase el [registro de entregas](registro-bloques.md).
+**Continuación de la cola Texinfo:** bloque `0354-11-gcov.texi`. Véase el [registro de entregas](registro-bloques.md).
 
 Los títulos pendientes no enlazan a archivos ficticios. El [índice original completo](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/) conserva el acceso a las subdivisiones de cada capítulo. Los ejercicios y las referencias a Kbuild/Portage se encuentran en la [adaptación experimental](../integracion-gentoo.md).
