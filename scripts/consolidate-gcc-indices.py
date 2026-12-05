@@ -108,6 +108,7 @@ def get_number(href, label, maps):
 def spanish_map():
     files = {}
     headings = collections.defaultdict(dict)
+    nodes = collections.defaultdict(lambda: collections.defaultdict(list))
     for path in sorted(MANUAL.glob("*.md")):
         m = re.match(r"(\d\d)(?:-(\d\d))?-", path.name)
         if not m or int(m.group(1)) == 0:
@@ -117,7 +118,24 @@ def spanish_map():
         files[prefix] = path.name
         # Fixed source revision. Heading numbers only; no guessed anchors.
         data = subprocess.check_output(["git", "show", REFERENCE + ":" + path.as_posix()], text=True)
-        for i, line in enumerate(data.splitlines(), 1):
+        lines = data.splitlines()
+        for i, line in enumerate(lines, 1):
+            # Original Texinfo nodes are retained inside Markdown comments.
+            # Match only node declarations, not references or prose.
+            node = re.search(r"(?:^\s*(?:<!--\s*)?|\s*;\s*)@?node[ \t]+(.+?)(?:\s*-->|;\s*|$)", line)
+            if node:
+                label = normalize(node.group(1).split(",")[0])
+                if label:
+                    # Prefer the following heading within a short distance,
+                    # otherwise use the exact source line of the node.
+                    pos, title = i, label
+                    for j in range(i, min(i + 8, len(lines))):
+                        if re.match(r"^#{1,6}\s+", lines[j]):
+                            pos, title = j + 1, re.sub(r"^#{1,6}\s+", "", lines[j])
+                            break
+                        if re.search(r"^\s*(?:<!--\s*)?@?node\s+", lines[j]):
+                            break
+                    nodes[path.name][label.casefold()].append((pos, title))
             h = re.match(r"^#{1,6}\s+(.*)$", line)
             if h:
                 num = number_of(h.group(1).strip("*"))
@@ -126,10 +144,10 @@ def spanish_map():
                         headings[path.name][num] = None
                     else:
                         headings[path.name][num] = (i, normalize(h.group(1)))
-    return files, headings
+    return files, headings, nodes
 
 def destination(num, href, label, local):
-    files, headings = local
+    files, headings, nodes = local
     if num:
         parts = num.split(".")
         prefix = ".".join(parts[:2]) if parts[0] == "3" and len(parts) >= 2 else parts[0]
@@ -139,6 +157,12 @@ def destination(num, href, label, local):
             name = files.get(prefix)
         if not name:
             raise RuntimeError("no translated chapter for " + num)
+        # A unique original node gives a more precise destination than
+        # an unnumbered translated heading or a numeric ancestor.
+        candidates = set(nodes[name].get(label.casefold(), []))
+        if len(candidates) == 1:
+            line, title = next(iter(candidates))
+            return name, line, num, title, "node"
         for n in range(len(parts), 0, -1):
             k = ".".join(parts[:n])
             h = headings[name].get(k)
@@ -267,17 +291,17 @@ def main():
               "Concordancia completa de las filas de los tres índices HTML publicados por GNU para la versión exacta 16.1.0. "
               "Se preservan la grafía, orden, multiplicidad y destino original de cada entrada. "
               "La edición española es no oficial; copyright original © 1988–2026 Free Software Foundation, Inc., GFDL 1.3 o posterior, conforme al aviso original.", "",
-              "| Índice | Ocurrencias HTML | Claves distintas | Apartado exacto ES | Apartado padre ES | Archivo ES | Anexo ES |",
-              "|---|---:|---:|---:|---:|---:|---:|"]
+              "| Índice | Ocurrencias HTML | Claves distintas | Apartado exacto ES | Nodo original ES | Apartado padre ES | Archivo ES | Anexo ES |",
+              "|---|---:|---:|---:|---:|---:|---:|---:|"]
     for kind, title, filename, _ in KINDS:
         r = reports[kind]
         c = r["mapping"]
-        readme.append(f"| [{title}]({kind}.md) | {r['occurrences']} | {r['distinct_keys']} | {c.get('section',0)} | {c.get('parent',0)} | {c.get('file',0)} | {c.get('annex',0)} |")
+        readme.append(f"| [{title}]({kind}.md) | {r['occurrences']} | {r['distinct_keys']} | {c.get('section',0)} | {c.get('node',0)} | {c.get('parent',0)} | {c.get('file',0)} | {c.get('annex',0)} |")
     readme += ["", f"**Total:** {summary['total']} filas, cero sin destino español de archivo. "
                f"{summary['sum_distinct_keys']} claves distintas sumadas por categoría.", "",
                "[Concordancia completa, incluidos enlaces exactos originales](concordancia.json) · [Evidencia de recuento y hashes SHA-256 de las cuatro páginas fuente](verificacion.json).", "",
                "La cobertura de filas del HTML no equivale a certificar la fidelidad de la prosa española, la traducción conceptual ni una equivalencia de anclas uno a uno. "
-               "Los enlaces ES indican el apartado exacto cuando existe un encabezado numerado inequívoco; cuando no existe, el apartado padre, archivo o anexo. "
+               "Los enlaces ES indican el apartado exacto cuando existe un nodo original único o un encabezado numerado inequívoco; cuando no existe, el apartado padre, archivo o anexo. "
                "No se presupone que una fila HTML sea equivalente a una sola instrucción de índice Texinfo.", "",
                "La [concordancia literal anterior](../indice-opciones.md) y el [suplemento de marcadores explícitos](../indices-suplemento.md) permanecen como patrimonio documental independiente. "
                "Los recuentos de ambos planos no se suman.", "",
