@@ -2,13 +2,13 @@
 
 > [Documentación maGNUx](../README.md) · [Inicio del repositorio](../../README.md)
 
-Documentación técnica en español sobre GCC, reorganizada como documentación canónica viva.
+Portal de acceso a la traducción directa de GCC 16.1.0 y a la edición técnica comentada histórica.
 
 Esta estructura sustituye el modelo de entregas completas duplicadas por un modelo mantenible:
 
 ```text
 docs/
-    documentación canónica actual
+    edición técnica comentada anterior y su índice de consulta
 
 entregas/
     histórico resumido de cada entrega
@@ -22,7 +22,7 @@ nuevos/_pendientes/
 
 ## Lectura principal
 
-**Nueva ruta de traducción directa:** [Aula de integración — GCC en español](../laboratorios/gentoo/aula-gcc/README.md). La traducción íntegra del original pasa a desarrollarse allí. Los archivos de esta carpeta se preservan como edición técnica comentada anterior y no se contabilizan como traducción completa.
+**Referencia documental vigente:** [Manual GCC 16.1.0 en español](../laboratorios/gentoo/aula-gcc/manual/README.md), en el [Aula de integración](../laboratorios/gentoo/aula-gcc/README.md). La cola de 383 bloques está agotada y los [índices oficiales están consolidados](../laboratorios/gentoo/aula-gcc/manual/indices-html/README.md), con 7.269 ocurrencias. La certificación editorial sigue pendiente según [GCC-R01](../laboratorios/gentoo/aula-gcc/rectificaciones-r01.md). Los archivos de esta carpeta se preservan como edición técnica comentada anterior y no se contabilizan como traducción completa.
 
 Para consultar esta edición anterior:
 
@@ -30,7 +30,7 @@ Para consultar esta edición anterior:
 - [Glosario técnico](docs/90-glosario-tecnico.md)
 - [Manual oficial GCC 16.1.0 (inglés)](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/)
 
-Las unidades 00–25 y el glosario están disponibles en esta rama. Las unidades 26–41 pendientes se distinguen en el índice y remiten al original en inglés, sin enlaces a archivos Markdown inexistentes.
+Las unidades comentadas 00–25 y el glosario están disponibles en esta carpeta. Las antiguas unidades 26–41 no están presentes aquí; su inventario se conserva como histórico y el índice remite a las secciones ya publicadas en español de la edición directa. No son bloques pendientes de la cola Texinfo.
 
 ## Documentos meta
 
@@ -47,7 +47,7 @@ Las carpetas antiguas `gcc-es-tecnico-md-entrega-XX/` contenían copias completa
 
 ## Ampliaciones futuras
 
-Los nuevos `.md` deben entrar primero por la [zona de pendientes](nuevos/_pendientes/readme.md):
+Las ampliaciones de la edición comentada (no las rectificaciones del manual directo, que se rigen por el protocolo del Aula GCC) deben entrar primero por la [zona de pendientes](nuevos/_pendientes/readme.md):
 
 ```text
 nuevos/_pendientes/
