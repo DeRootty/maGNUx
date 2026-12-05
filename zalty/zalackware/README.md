@@ -38,3 +38,7 @@ Los ensayos del corte anterior deben repetirse en el siguiente sin regresiones n
 - [Relaciones y lenguajes](../../docs/relaciones/README.md).
 
 No se modifica el estado de traducción GCC ni se anticipa la acreditación de una versión.
+
+## Material de laboratorio
+
+[Protocolo de semilla](../reingenieria/constitucion-userland/02-protocolo-semilla.md) · [Registro de evidencia](../reingenieria/constitucion-userland/03-registro-evidencia.md). No hay imágenes descargables todavía.

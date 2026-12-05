@@ -45,3 +45,7 @@ No todas las decisiones atraviesan todas las etapas. No se presupone que una USE
 La metodología experimental parte de [G01](../01-traza-gcc.md), continúa con [G02](../02-traza-kbuild.md) y [G03](../03-traza-portage.md). El [catálogo CONFIG_* anterior](../../../kernel/README.md) permanece identificado como Linux 6.18.25; no se ha regenerado para 6.18.65.
 
 **Límite de esta publicación:** traducción directa aún incompleta; no se ha ejecutado una compilación del kernel 6.18.65 ni se certifica que los capítulos aún pendientes estén traducidos.
+
+## Transferencia relacional a Zalackware (05-12-2026)
+
+[Ingeniería relacional](../../../relaciones/README.md) · [Lenguajes](../../../lenguajes/README.md) · [Protocolo LFS–Slackware](../../../../zalty/reingenieria/constitucion-userland/02-protocolo-semilla.md). El perfil Gentoo 6.18.65 no se reemplaza: Linux 6.18.66 es la referencia independiente del programa Zalackware. El manual conserva su numeración y registro editorial.

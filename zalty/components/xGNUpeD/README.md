@@ -23,3 +23,9 @@ Si COMM ya está operativo y Dernel no llega a ofrecer mantenimiento propio, xGN
 La actividad de xGNUpeD no confiere por sí sola competencia de COMM. Para solicitarla se invoca a `guped 01`; el resultado queda sujeto al contrato. Véase la [Regla común de invocación y concesión](../../../docs/arquitectura/08-anillos-anclajes-arranque.md#invocación-y-concesión-de-competencia).
 
 [Referencia conceptual](../../../docs/identidad/07-xgnuped.md) · [Política de licenciamiento](../../../LICENSING-AI.md)
+
+## Superficies y madurez documental — 05-12-2026
+
+[Glosario de superficies consumidas y expuestas](superficies/README.md) · [Ingeniería relacional](../../../docs/relaciones/README.md) · [Zalackware Rn](../../zalackware/README.md). [Motor distributivo](distribucion.md).
+
+Las nuevas entradas son candidatos de investigación, no interfaces acreditadas ni cambios a las condiciones de competencia y mantenimiento anteriores.

@@ -23,3 +23,9 @@ Si ADMIN está operativo pero Trilobytes no llega a ofrecer un diagnóstico prop
 La actividad de Dernel no confiere por sí sola competencia de ADMIN. Para solicitarla se invoca a `duped 01`; el resultado queda sujeto al contrato. Véase la [Regla común de invocación y concesión](../../../docs/arquitectura/08-anillos-anclajes-arranque.md#invocación-y-concesión-de-competencia).
 
 [Referencia conceptual](../../../docs/identidad/09-dernel.md) · [Política de licenciamiento](../../../LICENSING-AI.md)
+
+## Superficies y madurez documental — 05-12-2026
+
+[Glosario de superficies consumidas y expuestas](superficies/README.md) · [Ingeniería relacional](../../../docs/relaciones/README.md) · [Zalackware Rn](../../zalackware/README.md). 
+
+Las nuevas entradas son candidatos de investigación, no interfaces acreditadas ni cambios a las condiciones de competencia y mantenimiento anteriores.

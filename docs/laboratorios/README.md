@@ -30,3 +30,7 @@ El objeto de estudio fijado para Gentoo es el kernel Linux **6.18.65 LTS**. Su a
 No se extrapolan resultados de Gentoo a las otras distribuciones ni se presupone que sus mecanismos de configuración sean equivalentes.
 
 > La apertura de una portada no implica que el laboratorio haya iniciado su actividad experimental.
+
+## Convergencia documental — 05-12-2026
+
+[Zalackware Rn](../../zalty/zalackware/README.md) · [Constitución LFS–Slackware](../../zalty/reingenieria/constitucion-userland/README.md) · [Ingeniería relacional](../relaciones/README.md). La preparación documental conecta los laboratorios con el Aula III sin confundir su numeración con los grados Rn, los anillos o las aulas. La ejecución sigue pendiente.

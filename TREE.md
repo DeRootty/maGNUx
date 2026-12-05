@@ -2,7 +2,7 @@
 
 > [🏠 Inicio](README.md) · [Auditoría de publicación](docs/gestion-ramas.md) · [Certificación Alfa/RGBA](docs/certificacion-ramas-alfa-rgba.md)
 
-**Instantánea:** 5 de diciembre de 2026, incorporación Zalackware Rn e ingeniería relacional sobre [master anterior](https://github.com/DeRootty/maGNUx/commit/1343eb386ae67c11dcb72890c39d23780036d3b0). Inventario: 363 entradas, 291 archivos y 72 directorios. No constituye prueba de contenido o ejecución. El historial conserva los inventarios anteriores.
+**Instantánea:** 5 de diciembre de 2026, programa Zalackware Rn, navegación y protocolo semilla sobre [master anterior](https://github.com/DeRootty/maGNUx/commit/ad6a3447e113059dde193ebaece94c708d925229). Inventario: 365 entradas, 293 archivos y 72 directorios. No constituye prueba de contenido o ejecución. El historial conserva los inventarios anteriores.
 
 ```text
 .
@@ -365,6 +365,8 @@
     │   ├── README.md
     │   └── constitucion-userland/
     │       ├── 01-hito-root.md
+    │       ├── 02-protocolo-semilla.md
+    │       ├── 03-registro-evidencia.md
     │       └── README.md
     └── zalackware/
         ├── README.md

@@ -43,3 +43,9 @@ El éxtasis se atribuye a quien **retiene el paso**, y el fallo, a quien **no es
 La actividad de xMETUpeD no confiere por sí sola competencia de ROOT. Para solicitarla se invoca a `xuped 01`; el resultado queda sujeto al contrato. Véase la [Regla común de invocación y concesión](../../../docs/arquitectura/08-anillos-anclajes-arranque.md#invocación-y-concesión-de-competencia).
 
 [Referencia conceptual](../../../docs/arquitectura/08-anillos-anclajes-arranque.md) · [Política de licenciamiento](../../../LICENSING-AI.md)
+
+## Superficies y madurez documental — 05-12-2026
+
+[Glosario de superficies consumidas y expuestas](superficies/README.md) · [Ingeniería relacional](../../../docs/relaciones/README.md) · [Zalackware Rn](../../zalackware/README.md). [Primer hito ROOT](../../reingenieria/constitucion-userland/01-hito-root.md) · [Protocolo semilla](../../reingenieria/constitucion-userland/02-protocolo-semilla.md).
+
+Las nuevas entradas son candidatos de investigación, no interfaces acreditadas ni cambios a las condiciones de competencia y mantenimiento anteriores.

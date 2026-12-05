@@ -38,3 +38,7 @@ Comparar arranque directo y vía initramfs, sin confundir /init y /sbin/init ni 
 | Parada y rescate | §9.6 | rc.K, rc.6, sulogin | KSE-09/18 |
 
 No se asignan scripts completos a un anillo; se separan operaciones, autoridad, dependencias y evidencia. Cada unidad utilizará [fichas relacionales](../../../docs/relaciones/ficha.md). [Criterios públicos Rn](../../zalackware/acreditacion.md). La traducción pendiente de GCC continúa en 0356; este programa no la declara concluida.
+
+## Material para comenzar el piloto
+
+[Protocolo de semilla, SEED-P01 a P08](02-protocolo-semilla.md) · [Registro de evidencia](03-registro-evidencia.md). La propuesta se ejecutará primero en VM desechable; no sobre el Lenovo ni discos físicos sin un plan separado.

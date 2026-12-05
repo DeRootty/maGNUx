@@ -27,3 +27,7 @@ Las observaciones nuevas se registrarán en su área y en el laboratorio pertine
 La lectura técnica se organiza alrededor de una metodología común, no de cuatro copias de un mismo manual. Gentoo es el laboratorio activo; Slackware y Arch Linux tienen cuadernos reservados para su investigación propia; LFS aporta una referencia acotada al kernel vanilla. Una nota común es una pregunta o mecanismo transferible, no un resultado transferido.
 
 [Laboratorios](../laboratorios/README.md) · [Manifiesto](../manifesto/01-manifiesto.md)
+
+## Desarrollo del 05-12-2026
+
+[Ingeniería relacional](../relaciones/README.md), [superficies Linux 6.18.66](../kernel/superficies-expuestas/README.md), [Zalackware](../../zalty/zalackware/README.md) y [protocolo de semilla](../../zalty/reingenieria/constitucion-userland/02-protocolo-semilla.md). Decisiones, hipótesis y evidencias se mantienen diferenciadas. No se cambia el alcance histórico de las notas GCC ni se certifica una compilación.

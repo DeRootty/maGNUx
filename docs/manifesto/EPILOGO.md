@@ -277,3 +277,11 @@ Este epílogo deberá actualizarse conforme avance el manifiesto, preservando me
 ---
 
 > [⬆ Subir a sección](README.md) · [📚 Índice docs](../README.md) · [🏠 Inicio](../../README.md)
+
+## Adenda del 05-12-2026 — del conocimiento relacional a Zalackware
+
+**Aportaciones del autor:** documentar la superficie del kernel que permite acomodar cada distribución Z; reiterar el patrón de superficies consumidas y expuestas entre los componentes; estudiar Go como lenguaje de continuidad local/nube junto a C y Rust; seguir el procedimiento LFS para reconstruir una base Slackware hasta login, intervenir después para justificar xMETUpeD y aislarlo en una jerarquía dependiente de xuped 01. El autor denomina Zalackware a su «Frankenstein» público en construcción y aprueba Rn como grados de madurez; R4 abre el cierre hacia Zalty OS.
+
+**Aportaciones asistidas:** taxonomía KSE, fichas relacionales, correspondencia entre anillos 0–3 y grados R1–R4, criterios de publicación y prueba, hipótesis de mantener SysVinit durante el piloto, estudio del motor equivalente a apt como competencia principalmente COMM y comparación de lenguajes. No se decide lenguaje obligatorio ni reemplazo de PID 1.
+
+**Deriva:** [Zalackware](../../zalty/zalackware/README.md) · [Relaciones](../relaciones/README.md) · [Aula III](../../zalty/reingenieria/constitucion-userland/README.md) · [Motor distributivo](../../zalty/components/xGNUpeD/distribucion.md). La aprobación de incorporar y ampliar documentación no convierte las hipótesis en resultados. La traducción GCC conserva su propio registro y punto de continuación.

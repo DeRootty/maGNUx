@@ -23,3 +23,9 @@ La retención de la sesión no implica detener servicios independientes que pued
 La actividad de Trilobytes no habilita por sí sola la capacidad solicitada. Para solicitarla se invoca a `pid 01`; en intermediación siguen siendo necesarias las tres delegaciones y el mandato válido. Véase la [Regla común de invocación y concesión](../../../docs/arquitectura/08-anillos-anclajes-arranque.md#invocación-y-concesión-de-competencia).
 
 [Referencia conceptual](../../../docs/identidad/08-trilobytes.md) · [Política de licenciamiento](../../../LICENSING-AI.md)
+
+## Superficies y madurez documental — 05-12-2026
+
+[Glosario de superficies consumidas y expuestas](superficies/README.md) · [Ingeniería relacional](../../../docs/relaciones/README.md) · [Zalackware Rn](../../zalackware/README.md). 
+
+Las nuevas entradas son candidatos de investigación, no interfaces acreditadas ni cambios a las condiciones de competencia y mantenimiento anteriores.
