@@ -886,6 +886,14 @@ Corte de partida [b7bf50e](https://github.com/DeRootty/maGNUx/commit/b7bf50e73ac
 
 **Fuente:** [9.10](../../laboratorios/gentoo/aula-gcc/manual/09-caracteristicas-objc.md#bloque-0347). **E:** pendiente.
 
+### GCC-N125 — Compatibilidad binaria y fronteras de la interoperabilidad (0348)
+
+**D:** El capítulo 10 distingue ABI, conformidad, convenciones de llamada, interoperabilidad, capacidad de llamada mutua y características definidas por la implementación. La biblioteca C++ añade sus propias condiciones de compatibilidad.
+
+**H/P:** Para las propiedades conmutativa y distributiva de maGNUx, usar la ABI como criterio técnico parcial de compatibilidad, no como prueba de legitimidad o de contrato semiótico. Contrastar dos unidades C/C++ con toolchains compatibles y controles negativos; registrar headers, objetos, bibliotecas y enlazador. No mezclar bibliotecas incompatibles en un sistema operativo activo.
+
+**Fuente:** [capítulo 10](../../laboratorios/gentoo/aula-gcc/manual/10-compatibilidad-binaria.md#bloque-0348). **E:** pendiente.
+
 ## Prioridad de experimentación
 
 Primero reproducir las fases y argumentos de una unidad pequeña; después comprobar el efecto del dialecto/entorno, seguir una decisión Kconfig, seguir una decisión del gestor de construcción, y por último contrastar diagnósticos estructurados con evidencias independientes. El [cuaderno Gentoo](gentoo.md) concreta las preguntas en ensayos. Los otros cuadernos se desarrollarán con sus propias fuentes cuando llegue su turno.
@@ -931,3 +939,5 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 - 2026-12-05: recuperación temática GCC-N118–N121 para 0329–0343; cola 0001–0343 de 383, siguiente 0344. Sin ensayos ni nuevos postulados.
 
 - 2026-12-05: GCC-N122–N124, bloques 0344–0347, capítulo 9 completo según cola. Cola 0347/0383, siguiente 0348; sin ensayos nuevos.
+
+- 2026-12-05: GCC-N125, bloque 0348; cola 0348/0383, siguiente 0349. Sin ensayos nuevos.

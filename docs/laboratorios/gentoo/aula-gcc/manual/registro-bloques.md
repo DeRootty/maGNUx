@@ -353,6 +353,7 @@
 | 0345 | objc.texi, 583–827, blob b87f9db480a6d8249f896ed06885d9b908aec710 | [Capítulo 9](09-caracteristicas-objc.md#bloque-0345) | Traducido; revisión humana y cotejo HTML íntegro pendientes |
 | 0346 | objc.texi, 828–1077, blob b87f9db480a6d8249f896ed06885d9b908aec710 | [Capítulo 9](09-caracteristicas-objc.md#bloque-0346) | Traducido; revisión humana y cotejo HTML íntegro pendientes |
 | 0347 | objc.texi, 1078–1210, blob b87f9db480a6d8249f896ed06885d9b908aec710 | [Capítulo 9](09-caracteristicas-objc.md#bloque-0347) | Traducido; cierra la traducción directa del capítulo; revisión humana y cotejo HTML íntegro pendientes |
+| 0348 | compat.texi, 1–156, blob ec6f8fb26c776ca9cee51f058a85f7180710ddd5 | [Capítulo 10](10-compatibilidad-binaria.md#bloque-0348) | Traducido; capítulo completo según cola; revisión humana y cotejo HTML íntegro pendientes |
 
 **Próximo:** [0294-07-extend.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/07/0294-07-extend.texi), líneas 20465–20690 (continuación del listado de intrínsecas SX de LoongArch, 7.13.13).
 
@@ -415,3 +416,5 @@ El corte 0338–0342 completa la traducción directa de los 11 apartados del cap
 El corte 0343 abre el capítulo 9 y completa los apartados 9.1–9.2. Fuente: exportación fijada 4e751e8eff013d1260be22681d93c4a4f91bede3, fragmento blob 318271315df57766de90209297b2a0cfd832085e. Se compararon literalmente los dos ejemplos tras decodificar escapes Texinfo y se conservaron los tres menús originales como comentarios. Pendientes cotejo HTML y revisión humana; continúa 0344, línea 281.
 
 El corte 0344–0347 completa los apartados 9.3–9.10 de Objective-C. Los cinco adjuntos 0343–0347 coinciden por hash Git con la exportación fijada; 0343 no se duplica. Se conservan las cinco tablas de tipos y ejemplos como tablas o listados equivalentes, los nodos y los 21 ejemplos Texinfo, comparados después de decodificar escapes y marcadores tipográficos. Se señala la discrepancia len/length del original. No se han ejecutado ejemplos ni certificado vigencia de las afirmaciones históricas; cotejo HTML íntegro y revisión humana pendientes. Continúa 0348.
+
+El bloque 0348 completa el capítulo 10. Los ocho adjuntos 0348–0355 coinciden por hash Git con la exportación fijada; en este corte se incorpora solo 0348. Se conservan las siete definiciones, las dos listas, el ejemplo de G++ 3.3 y los tres marcadores de índice. No se actualizan silenciosamente las afirmaciones históricas. Cotejo HTML íntegro y revisión humana pendientes. Continúa 0349.

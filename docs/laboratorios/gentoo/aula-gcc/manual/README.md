@@ -25,7 +25,7 @@ Las observaciones de investigación de maGNUx se registran fuera del texto tradu
 | 7 — [Funciones integradas de GCC](07-funciones-integradas.md) | Traducción directa completa según la cola, bloques 0270–0337: apartados 7.1–7.13; revisión humana y cotejo HTML íntegro pendientes |
 | 8 — [Extensiones del lenguaje C++](08-extensiones-cpp.md) | Traducción directa completa según la cola, bloques 0338–0342: apartados 8.1–8.11; revisión humana y cotejo HTML íntegro pendientes |
 | 9 — [Características de GNU Objective-C](09-caracteristicas-objc.md) | Traducción directa completa según la cola, bloques 0343–0347: apartados 9.1–9.10; revisión humana y cotejo HTML íntegro pendientes |
-| 10 — Compatibilidad binaria | Pendiente |
+| 10 — [Compatibilidad binaria](10-compatibilidad-binaria.md) | Traducción directa completa según la cola, bloque 0348; revisión humana y cotejo HTML íntegro pendientes |
 | 11 — gcov: programa de cobertura de pruebas | Pendiente |
 | 12 — gcov-tool: tratamiento de perfiles Gcda fuera de línea | Pendiente |
 | 13 — gcov-dump: volcado de perfiles Gcda y Gcno fuera de línea | Pendiente |
@@ -69,6 +69,6 @@ Las observaciones de investigación de maGNUx se registran fuera del texto tradu
 | 3.22 — [Cabeceras precompiladas](03-22-cabeceras-precompiladas.md) | Texto completo según la cola, bloque 0168; cotejo HTML realizado; revisión humana pendiente |
 | 3.23 — [Módulos de C++](03-23-modulos-cpp.md) | Texto completo según la cola, bloques 0169–0170; cotejo HTML realizado; revisión humana pendiente |
 
-**Continuación de la cola Texinfo:** bloque `0348-10-compat.texi`. Véase el [registro de entregas](registro-bloques.md).
+**Continuación de la cola Texinfo:** bloque `0349-11-gcov.texi`. Véase el [registro de entregas](registro-bloques.md).
 
 Los títulos pendientes no enlazan a archivos ficticios. El [índice original completo](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/) conserva el acceso a las subdivisiones de cada capítulo. Los ejercicios y las referencias a Kbuild/Portage se encuentran en la [adaptación experimental](../integracion-gentoo.md).
