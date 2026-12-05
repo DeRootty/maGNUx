@@ -2,8 +2,8 @@
 
 > [Índice del manual](README.md) · [Aula de integración](../README.md) · [Edición y licencia](00-edicion-y-licencia.md)
 
-**Estado:** traducción parcial, bloques 0349–0353; apartados 11.1–11.2 y 11.3 parcial. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo HTML íntegro.
-**Original:** [gcov.texi, líneas 1–1351](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/gcov.texi#L1-L1351), blob `7080f7c4a2a425fd68d595c0634da86252a3b364`.
+**Estado:** traducción directa completa según la cola Texinfo, bloques 0349–0355; apartados 11.1–11.6. Traducción no oficial asistida por IA, pendiente de revisión humana y cotejo HTML íntegro.
+**Original:** [gcov.texi, líneas 1–1816](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/gcov.texi#L1-L1816), blob `7080f7c4a2a425fd68d595c0634da86252a3b364`.
 Copyright © 1996–2026 Free Software Foundation, Inc. GFDL 1.3 o posterior; véase [avisos y licencia](00-edicion-y-licencia.md).
 
 <!-- Bloque 0349, gcov.texi 1–232 -->
@@ -1009,7 +1009,347 @@ Si la función se expande en línea en varios lugares, la estructura de bloques 
 
 Las aplicaciones de larga duración pueden utilizar los mecanismos `__gcov_reset` y `__gcov_dump` para restringir la recopilación del perfil a la región del programa de interés. Llamar a `__gcov_reset(void)` pondrá a cero todos los contadores de perfilado en tiempo de ejecución, y llamar a `__gcov_dump(void)` hará que la información de perfilado recogida hasta ese momento se vuelque a los archivos de salida `.gcda`. Las aplicaciones instrumentadas utilizan un destructor estático con prioridad 99 para invocar la función `__gcov_dump`. Así, `__gcov_dump` se ejecuta después de todos los destructores estáticos definidos por el usuario, así como de los manejadores registrados con `atexit`.
 
-**Punto de continuación:** bloque `0354-11-gcov.texi`, desde la línea 1352 de `gcov.texi`.
+<!-- Bloque 0354, gcov.texi 1352–1547 -->
+<a id="bloque-0354"></a>
+
+Si un ejecutable carga un objeto compartido dinámico mediante la funcionalidad dlopen, se necesita `-Wl,--dynamic-list-data` para volcar todos los datos de perfilado.
+
+La biblioteca de perfilado en tiempo de ejecución informa de diversos errores relacionados con la manipulación y el guardado de perfiles. Los errores se imprimen en la salida de error estándar o en el archivo `GCOV_ERROR_FILE`, si se utiliza la variable de entorno. Para terminar inmediatamente después de que se produzca un error, establezca la variable de entorno `GCOV_EXIT_AT_ERROR`. Esto puede ayudar a los usuarios a detectar conflictos entre perfiles que dan lugar a un perfil engañoso.
+
+<!-- @c man end -->
+
+## 11.4. Breve descripción de los archivos de datos de gcov
+
+<!-- @node Gcov Data Files -->
+
+`gcov` utiliza dos archivos para el perfilado. Los nombres de estos archivos se derivan del archivo *objeto* original sustituyendo su sufijo por `.gcno` o `.gcda`. Los archivos contienen datos de cobertura y perfilado almacenados en un formato independiente de la plataforma. Los archivos `.gcno` se colocan en el mismo directorio que el archivo objeto. De forma predeterminada, los archivos `.gcda` también se almacenan en el mismo directorio que el archivo objeto, pero puede utilizarse la opción `-fprofile-dir` de GCC para almacenarlos en un directorio separado.
+
+El archivo de notas `.gcno` se genera cuando se compila el archivo fuente con la opción `-ftest-coverage` de GCC. Contiene información para reconstruir los grafos de bloques básicos y asignar números de líneas fuente a los bloques.
+
+El archivo de datos de recuento `.gcda` se genera cuando se ejecuta un programa que contiene archivos objeto construidos con la opción `-fprofile-arcs` de GCC. Se crea un archivo `.gcda` separado para cada archivo objeto compilado con esta opción. Contiene recuentos de transiciones de arcos, recuentos de perfilado de valores y cierta información resumida.
+
+No se recomienda acceder directamente a los archivos de cobertura. Los consumidores deben utilizar el formato intermedio que proporciona la herramienta `gcov` mediante la opción `--json-format`.
+
+## 11.5. Reubicación de archivos de datos para el perfilado cruzado
+
+<!-- @node Cross-profiling -->
+
+La ejecución del programa hará que se genere la salida de perfilado. Por cada archivo fuente compilado con `-fprofile-arcs`, se colocará un archivo `.gcda` correspondiente en el directorio del archivo objeto. Esto requiere implícitamente ejecutar el programa en el mismo sistema en el que se construyó o disponer de la misma estructura absoluta de directorios en el sistema de destino. El programa intentará crear la estructura de directorios necesaria si todavía no existe.
+
+Para permitir el perfilado cruzado, un programa compilado con `-fprofile-arcs` puede reubicar los archivos de datos en función de dos variables de entorno:
+
+- `GCOV_PREFIX` contiene el prefijo que se añade a las rutas absolutas del archivo objeto. El prefijo puede ser absoluto o relativo. De forma predeterminada no hay prefijo.
+- `GCOV_PREFIX_STRIP` indica cuántos nombres iniciales de directorio se eliminan de las rutas absolutas incorporadas. El valor predeterminado es 0.
+
+  *Nota:* si se establece `GCOV_PREFIX_STRIP` y `GCOV_PREFIX` no está definida, se construye una ruta relativa a partir de las rutas absolutas incorporadas.
+
+Por ejemplo, si el archivo objeto `/user/build/foo.o` se construyó con `-fprofile-arcs`, el ejecutable final intentará crear el archivo de datos `/user/build/foo.gcda` al ejecutarse en el sistema de destino. Esto fallará si el directorio correspondiente no existe y el programa no puede crearlo. Esto puede resolverse, por ejemplo, estableciendo el entorno como `GCOV_PREFIX=/target/run` y `GCOV_PREFIX_STRIP=1`. Con esta configuración, el archivo de datos se llamará `/target/run/build/foo.gcda`.
+
+Debe trasladar los archivos de datos al árbol de directorios esperado para utilizarlos en optimizaciones guiadas por perfiles (`-fprofile-use`) o para utilizar la herramienta `gcov`.
+
+## 11.6. Perfilado y cobertura de pruebas en entornos independientes (freestanding)
+
+<!-- @node Freestanding Environments -->
+
+En caso de que su aplicación se ejecute en un entorno alojado (hosted) como GNU/Linux, probablemente este apartado no sea relevante para usted. Este apartado está dirigido a desarrolladores de aplicaciones destinadas a entornos independientes (por ejemplo, sistemas embebidos) con recursos limitados. En particular, sistemas o casos de prueba que no admiten constructores/destructores o la entrada/salida de archivos de la biblioteca de C. En este apartado, el *sistema de destino* ejecuta su aplicación instrumentada para perfilado o cobertura de pruebas. Usted desarrolla y analiza la aplicación en el *sistema anfitrión*. A continuación ofrecemos una visión general de cómo obtener perfilado y cobertura de pruebas en este escenario, seguida de un tutorial que puede practicarse en el sistema anfitrión. Finalmente, se enumeran algunas precauciones relativas a la inicialización del sistema.
+
+### 11.6.1. Visión general
+
+Para una aplicación instrumentada para perfilado o cobertura de pruebas, el compilador genera algunas estructuras de datos globales que el código de instrumentación actualiza mientras se ejecuta la aplicación. Estas estructuras de datos se denominan *información gcov*. Normalmente, cuando la aplicación termina, la información gcov se almacena en archivos `.gcda`. Hay un archivo por cada unidad de traducción instrumentada para perfilado o cobertura de pruebas. La función `__gcov_exit()`, que almacena la información gcov en un archivo, es invocada por una función destructora global por cada unidad de traducción instrumentada para perfilado o cobertura de pruebas. Se ejecuta al terminar el proceso. En una función constructora global, se invoca la función `__gcov_init()` para registrar la información gcov de una unidad de traducción en una lista global. En algunas situaciones este procedimiento no funciona. En primer lugar, si desea perfilar el constructor global o el procesamiento de salida de un sistema operativo, las funciones generadas por el compilador pueden entrar en conflicto con los objetivos de las pruebas. En segundo lugar, puede querer probar las primeras partes de la inicialización del sistema o comportamientos anómalos del programa que no permiten un constructor global ni procesamiento de salida. En tercer lugar, necesita un sistema de archivos para almacenar los archivos.
+
+La opción `-fprofile-info-section` de GCC permite utilizar perfilado y cobertura de pruebas en entornos independientes. Esta opción desactiva el uso de constructores y destructores globales para la información gcov. En su lugar, se almacena un puntero a la información gcov en una sección especial de entrada del enlazador por cada unidad de traducción compilada con esta opción. De forma predeterminada, el nombre de la sección es `.gcov_info`. La información gcov se inicializa estáticamente. Los punteros a la información gcov de todas las unidades de traducción de un ejecutable pueden ser reunidos por el enlazador en un bloque contiguo de memoria. Para el enlazador de GNU, puede utilizarse la siguiente definición de sección de salida del script de enlazado para conseguirlo:
+
+
+~~~
+  .gcov_info      :
+  {
+    PROVIDE (__gcov_info_start = .);
+    KEEP (*(.gcov_info))
+    PROVIDE (__gcov_info_end = .);
+  }
+~~~
+
+El enlazador proporcionará dos símbolos globales, `__gcov_info_start` y `__gcov_info_end`, que definen el inicio y el fin del array de punteros a bloques de información gcov, respectivamente. La directiva `KEEP ()` es necesaria para impedir la recolección de basura de los punteros. Nada en el ejecutable hace referencia directa a ellos. La sección puede colocarse en un área de memoria de solo lectura.
+
+Para transferir los datos de perfilado y cobertura de pruebas desde el sistema de destino al sistema anfitrión, la aplicación tiene que proporcionar una función que produzca un flujo fiable de bytes en orden desde el destino al anfitrión. El flujo de bytes puede comprimirse y codificarse utilizando códigos de detección y corrección de errores para satisfacer los requisitos específicos de la aplicación. La biblioteca de destino `libgcov` suministrada por GCC proporciona dos funciones, `__gcov_info_to_gcda()` y `__gcov_filename_to_gcfn()`, para generar un flujo de bytes a partir de un bloque de información gcov. Las funciones se declaran en `#include <gcov.h>`. El flujo de bytes puede deserializarse mediante el subcomando `merge-stream` de `gcov-tool` para crear o actualizar archivos `.gcda` en el sistema de archivos anfitrión correspondientes a la aplicación instrumentada.
+
+### 11.6.2. Tutorial
+
+Este tutorial debe practicarse en el sistema anfitrión. Construiremos un programa instrumentado para cobertura de pruebas. El programa ejecuta una aplicación y vuelca la información gcov a `stderr` codificada como un flujo de caracteres imprimibles. La aplicación simplemente decodifica esos flujos de caracteres procedentes de `stdin` y escribe el flujo de caracteres decodificado en `stdout` (advertencia: se trata de datos binarios). El flujo de caracteres decodificado lo consume el subcomando `merge-stream` de `gcov-tool` para crear o actualizar los archivos `.gcda`.
+
+Para comenzar, cree un directorio vacío. Cambie al nuevo directorio. A continuación creará los tres archivos siguientes en este directorio:
+
+1. `app.h`: un archivo de cabecera incluido por `app.c` y `main.c`.
+2. `app.c`: un archivo fuente que contiene una aplicación de ejemplo.
+3. `main.c`: un archivo fuente que contiene la función main del programa y el código para volcar la información gcov.
+
+En primer lugar, cree el archivo de cabecera `app.h` con el siguiente contenido:
+
+
+~~~
+static const unsigned char a = 'a';
+
+static inline unsigned char *
+encode (unsigned char c, unsigned char buf[2])
+{
+  buf[0] = c % 16 + a;
+  buf[1] = (c / 16) % 16 + a;
+  return buf;
+}
+
+extern void application (void);
+~~~
+
+En segundo lugar, cree el archivo fuente `app.c` con el siguiente contenido:
+
+<!-- Bloque 0355, gcov.texi 1548–1816 -->
+<a id="bloque-0355"></a>
+
+
+~~~
+#include "app.h"
+
+#include <stdio.h>
+
+/* The application reads a character stream encoded by encode() from stdin,
+   decodes it, and writes the decoded characters to stdout.  Characters other
+   than the 16 characters 'a' to 'p' are ignored.  */
+
+static int can_decode (unsigned char c)
+{
+  return (unsigned char)(c - a) < 16;
+}
+
+void
+application (void)
+{
+  int first = 1;
+  int i;
+  unsigned char c;
+
+  while ((i = fgetc (stdin)) != EOF)
+    {
+      unsigned char x = (unsigned char)i;
+
+      if (can_decode (x))
+        {
+          if (first)
+            c = x - a;
+          else
+            fputc (c + 16 * (x - a), stdout);
+          first = !first;
+        }
+      else
+        first = 1;
+    }
+}
+~~~
+
+En tercer lugar, cree el archivo fuente `main.c` con el siguiente contenido:
+
+
+~~~
+#include "app.h"
+
+#include <gcov.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+/* The start and end symbols are provided by the linker script.  We use the
+   array notation to avoid issues with a potential small-data area.  */
+
+extern const struct gcov_info *const __gcov_info_start[];
+extern const struct gcov_info *const __gcov_info_end[];
+
+/* This function shall produce a reliable in order byte stream to transfer the
+   gcov information from the target to the host system.  */
+
+static void
+dump (const void *d, unsigned n, void *arg)
+{
+  (void)arg;
+  const unsigned char *c = d;
+  unsigned char buf[2];
+
+  for (unsigned i = 0; i < n; ++i)
+    fwrite (encode (c[i], buf), sizeof (buf), 1, stderr);
+}
+
+/* The filename is serialized to a gcfn data stream by the
+   __gcov_filename_to_gcfn() function.  The gcfn data is used by the
+   "merge-stream" subcommand of the "gcov-tool" to figure out the filename
+   associated with the gcov information. */
+
+static void
+filename (const char *f, void *arg)
+{
+  __gcov_filename_to_gcfn (f, dump, arg);
+}
+
+/* The __gcov_info_to_gcda() function may have to allocate memory under
+   certain conditions.  Simply try it out if it is needed for your application
+   or not.  */
+
+static void *
+allocate (unsigned length, void *arg)
+{
+  (void)arg;
+  return malloc (length);
+}
+
+/* Dump the gcov information of all translation units.  */
+
+static void
+dump_gcov_info (void)
+{
+  const struct gcov_info *const *info = __gcov_info_start;
+  const struct gcov_info *const *end = __gcov_info_end;
+
+  /* Obfuscate variable to prevent compiler optimizations.  */
+  __asm__ ("" : "+r" (info));
+
+  while (info != end)
+  {
+    void *arg = NULL;
+    __gcov_info_to_gcda (*info, filename, dump, allocate, arg);
+    fputc ('\n', stderr);
+    ++info;
+  }
+}
+
+/* The main() function just runs the application and then dumps the gcov
+   information to stderr.  */
+
+int
+main (void)
+{
+  application ();
+  dump_gcov_info ();
+  return 0;
+}
+~~~
+
+Si compilamos `app.c` con cobertura de pruebas y sin opciones adicionales de perfilado, entonces se utiliza un constructor global (`_sub_I_00100_0` aquí; puede tener un nombre distinto en su entorno) y un destructor (`_sub_D_00100_1`) para registrar y volcar, respectivamente, la información gcov. También observamos referencias no definidas a `__gcov_init` y `__gcov_exit`:
+
+
+~~~
+$ gcc --coverage -c app.c
+$ nm app.o
+0000000000000000 r a
+0000000000000030 T application
+0000000000000000 t can_decode
+                 U fgetc
+                 U fputc
+0000000000000000 b __gcov0.application
+0000000000000038 b __gcov0.can_decode
+0000000000000000 d __gcov_.application
+00000000000000c0 d __gcov_.can_decode
+                 U __gcov_exit
+                 U __gcov_init
+                 U __gcov_merge_add
+                 U stdin
+                 U stdout
+0000000000000161 t _sub_D_00100_1
+0000000000000151 t _sub_I_00100_0
+~~~
+
+Compile `app.c` y `main.c` con cobertura de pruebas y `-fprofile-info-section`. Ahora hay un objeto de solo lectura del tamaño de un puntero en la sección `.gcov_info` y no hay referencias no definidas a `__gcov_init` ni a `__gcov_exit`:
+
+
+~~~
+$ gcc --coverage -fprofile-info-section -c main.c
+$ gcc --coverage -fprofile-info-section -c app.c
+$ objdump -h app.o
+
+app.o:     file format elf64-x86-64
+
+Sections:
+Idx Name          Size      VMA               LMA               File off  Algn
+  0 .text         00000151  0000000000000000  0000000000000000  00000040  2**0
+                  CONTENTS, ALLOC, LOAD, RELOC, READONLY, CODE
+  1 .data         00000100  0000000000000000  0000000000000000  000001a0  2**5
+                  CONTENTS, ALLOC, LOAD, RELOC, DATA
+  2 .bss          00000040  0000000000000000  0000000000000000  000002a0  2**5
+                  ALLOC
+  3 .rodata       0000003c  0000000000000000  0000000000000000  000002a0  2**3
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  4 .gcov_info    00000008  0000000000000000  0000000000000000  000002e0  2**3
+                  CONTENTS, ALLOC, LOAD, RELOC, READONLY, DATA
+  5 .comment      0000004e  0000000000000000  0000000000000000  000002e8  2**0
+                  CONTENTS, READONLY
+  6 .note.GNU-stack 00000000  0000000000000000  0000000000000000  00000336  2**0
+                  CONTENTS, READONLY
+  7 .eh_frame     00000058  0000000000000000  0000000000000000  00000338  2**3
+                  CONTENTS, ALLOC, LOAD, RELOC, READONLY, DATA
+~~~
+
+Tenemos que personalizar el procedimiento de enlazado del programa para que todas las secciones de entrada del enlazador `.gcov_info` se coloquen en un bloque contiguo de memoria con un símbolo de inicio y otro de fin. En primer lugar, obtenga el script predeterminado del enlazador utilizando los siguientes comandos (suponemos un enlazador de GNU):
+
+
+~~~
+$ ld --verbose | sed '1,/^===/d' | sed '/^===/d' > linkcmds
+~~~
+
+En segundo lugar, abra el archivo `linkcmds` con un editor de texto y coloque la definición de sección de salida del enlazador de la visión general después de la definición de sección `.rodata`. Enlace el ejecutable del programa utilizando el script de enlazado personalizado:
+
+
+~~~
+$ gcc --coverage main.o app.o -T linkcmds -Wl,-Map,app.map
+~~~
+
+En el archivo de mapa del enlazador `app.map` observamos que el enlazador colocó los objetos de solo lectura del tamaño de un puntero de nuestros archivos objeto `main.o` y `app.o` en un bloque contiguo de memoria y proporcionó los símbolos `__gcov_info_start` y `__gcov_info_end`:
+
+
+~~~
+$ grep -C 1 "\.gcov_info" app.map
+
+.gcov_info      0x0000000000403ac0       0x10
+                0x0000000000403ac0                PROVIDE (__gcov_info_start = .)
+ *(.gcov_info)
+ .gcov_info     0x0000000000403ac0        0x8 main.o
+ .gcov_info     0x0000000000403ac8        0x8 app.o
+                0x0000000000403ad0                PROVIDE (__gcov_info_end = .)
+~~~
+
+Asegúrese de que no haya archivos `.gcda`. Ejecute el programa sin nada que decodificar y vuelque `stderr` al archivo `gcda-0.txt` (primera ejecución). Ejecute el programa para decodificar `gcda-0.txt` y envíelo a `gcov-tool` utilizando el subcomando `merge-stream` para crear los archivos `.gcda` (segunda ejecución). Ejecute `gcov` para generar un informe para `app.c`. Observamos que la primera ejecución sin nada que decodificar produce una aplicación parcialmente cubierta:
+
+
+~~~
+$ rm -f app.gcda main.gcda
+$ echo "" | ./a.out 2>gcda-0.txt
+$ ./a.out <gcda-0.txt 2>gcda-1.txt | gcov-tool merge-stream
+$ gcov -bc app.c
+File 'app.c'
+Lines executed:69.23% of 13
+Branches executed:66.67% of 6
+Taken at least once:50.00% of 6
+Calls executed:66.67% of 3
+Creating 'app.c.gcov'
+
+Lines executed:69.23% of 13
+~~~
+
+Ejecute el programa para decodificar `gcda-1.txt` y envíelo a `gcov-tool` utilizando el subcomando `merge-stream` para actualizar los archivos `.gcda`. Ejecute `gcov` para generar un informe para `app.c`. Como la segunda ejecución decodificó la información gcov de la primera ejecución, ahora tenemos una aplicación completamente cubierta:
+
+
+~~~
+$ ./a.out <gcda-1.txt 2>gcda-2.txt | gcov-tool merge-stream
+$ gcov -bc app.c
+File 'app.c'
+Lines executed:100.00% of 13
+Branches executed:100.00% of 6
+Taken at least once:100.00% of 6
+Calls executed:100.00% of 3
+Creating 'app.c.gcov'
+
+Lines executed:100.00% of 13
+~~~
+
+### 11.6.3. Precauciones relativas a la inicialización del sistema
+
+La información gcov de una unidad de traducción consta de varias estructuras de datos globales. Por ejemplo, el código instrumentado puede actualizar contadores de aristas del grafo de flujo del programa en una estructura de datos inicializada a cero. Es seguro ejecutar código instrumentado antes de que los datos inicializados a cero se pongan a cero. La información de cobertura obtenida antes de que se pongan a cero los datos inicializados a cero es inutilizable. Volcar la información gcov mediante `__gcov_info_to_gcda()` antes de que se pongan a cero los datos inicializados a cero o de que se carguen los datos inicializados es comportamiento indefinido. Poner a cero los datos inicializados a cero mediante una función instrumentada para perfilado o cobertura de pruebas es comportamiento indefinido, puesto que puede producir, por ejemplo, contadores incoherentes de aristas del grafo de flujo del programa.
+
+**Fin del capítulo 11.** El bloque `0356-12-gcov-tool.texi` abre el capítulo 12, gcov-tool.
 
 ---
 

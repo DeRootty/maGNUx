@@ -910,6 +910,22 @@ Corte de partida [b7bf50e](https://github.com/DeRootty/maGNUx/commit/b7bf50e73ac
 
 **Fuente:** [capítulo 11, 0351–0353](../../laboratorios/gentoo/aula-gcc/manual/11-gcov.md#bloque-0351). **E:** pendiente.
 
+### GCC-N128 — Reubicación y trazabilidad del perfil (0354)
+
+**D:** .gcno describe grafos y líneas; .gcda registra recuentos de ejecución. El formato JSON es la interfaz recomendada para consumidores. GCOV_PREFIX y GCOV_PREFIX_STRIP permiten reubicar la salida.
+
+**H/P:** Contrastar ejecución en directorios separados con identificación inequívoca de fuente, objeto, perfil y configuración. No acumular datos de versiones distintas; registrar las condiciones de exportación e importación.
+
+**Fuente:** [11.4–11.5](../../laboratorios/gentoo/aula-gcc/manual/11-gcov.md#bloque-0354). **E:** pendiente.
+
+### GCC-N129 — Instrumentación sin inicialización global ni filesystem (0354–0355)
+
+**D:** El original describe -fprofile-info-section, la sección .gcov_info, los símbolos de inicio/fin, KEEP, libgcov y la serialización a través de un flujo fiable. Advierte que el volcado antes de inicializar los datos y la puesta a cero por código instrumentado pueden tener comportamiento indefinido.
+
+**H/P:** Ensayo de laboratorio en un directorio aislado, primero en entorno alojado conforme al tutorial y después, si procede, en un entorno freestanding controlado. Comparar mapa de enlace, símbolos, flujo de bytes y reconstrucción del perfil. Identificar cuándo la evidencia es válida. Para xMETUpeD y el estudio de SysVinit, considerar el patrón como posibilidad de observación temprana, sin asumir compatibilidad directa con Linux ni convertirlo en contrato ROOT. No modificar el arranque real, el firmware ni el kernel en esta fase.
+
+**Fuente:** [11.6 y tutorial](../../laboratorios/gentoo/aula-gcc/manual/11-gcov.md#bloque-0354), [precauciones](../../laboratorios/gentoo/aula-gcc/manual/11-gcov.md#bloque-0355). **E:** pendiente.
+
 ## Prioridad de experimentación
 
 Primero reproducir las fases y argumentos de una unidad pequeña; después comprobar el efecto del dialecto/entorno, seguir una decisión Kconfig, seguir una decisión del gestor de construcción, y por último contrastar diagnósticos estructurados con evidencias independientes. El [cuaderno Gentoo](gentoo.md) concreta las preguntas en ensayos. Los otros cuadernos se desarrollarán con sus propias fuentes cuando llegue su turno.
@@ -961,3 +977,5 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 - 2026-12-05: GCC-N126, bloques 0349–0350, cola 0350/0383, siguiente 0351; sin ensayos nuevos.
 
 - 2026-12-05: GCC-N127, bloques 0351–0353, cola 0353/0383, siguiente 0354; sin ensayos nuevos.
+
+- 2026-12-05: GCC-N128–N129, bloques 0354–0355, capítulo 11 completo según cola. Cola 0355/0383, siguiente 0356; sin ensayos nuevos.

@@ -359,6 +359,8 @@
 | 0351 | gcov.texi, 591–808, blob 7080f7c4a2a425fd68d595c0634da86252a3b364 | [Capítulo 11](11-gcov.md#bloque-0351) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 | 0352 | gcov.texi, 809–1114, blob 7080f7c4a2a425fd68d595c0634da86252a3b364 | [Capítulo 11](11-gcov.md#bloque-0352) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
 | 0353 | gcov.texi, 1115–1351, blob 7080f7c4a2a425fd68d595c0634da86252a3b364 | [Capítulo 11](11-gcov.md#bloque-0353) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0354 | gcov.texi, 1352–1547, blob 7080f7c4a2a425fd68d595c0634da86252a3b364 | [Capítulo 11](11-gcov.md#bloque-0354) | Traducido; capítulo parcial; revisión humana y cotejo HTML íntegro pendientes |
+| 0355 | gcov.texi, 1548–1816, blob 7080f7c4a2a425fd68d595c0634da86252a3b364 | [Capítulo 11](11-gcov.md#bloque-0355) | Traducido; capítulo completo según cola; revisión humana y cotejo HTML íntegro pendientes |
 
 **Próximo:** [0294-07-extend.texi](https://github.com/DeRootty/maGNUx/blob/export-gcc-16.1.0-pendientes/01-pendientes/07/0294-07-extend.texi), líneas 20465–20690 (continuación del listado de intrínsecas SX de LoongArch, 7.13.13).
 
@@ -427,3 +429,5 @@ El bloque 0348 completa el capítulo 10. Los ocho adjuntos 0348–0355 coinciden
 El corte 0349–0350 abre el capítulo 11 y traduce hasta --preserve-paths. Se reproducen los diez listados Texinfo mediante decodificación de marcadores y los dos bloques @ignore como comentarios, con su aviso legal y sinopsis. Se señalan las discrepancias del ejemplo de caminos y de los campos JSON sin modificar el original. Cotejo HTML íntegro y revisión humana pendientes; continúa 0351.
 
 El corte 0351–0353 completa 11.2 e inicia 11.3. Se conservan 18 listados de entrada/salida y código mediante decodificación de escapes Texinfo, así como el ancla del ejemplo de caminos primos. No se ejecutan los ejemplos; cotejo HTML íntegro y revisión humana pendientes. Continúa 0354.
+
+El corte 0354–0355 completa 11.3–11.6 y el capítulo 11. Se conservan 11 listados de código, script de enlace, comandos y resultados mediante decodificación de escapes Texinfo. Los 7 bloques de gcov contienen en conjunto 39 listados. El tutorial se reproduce sin ejecución; el perfilado en inicialización temprana requiere respetar las condiciones de memoria descritas por el original. Cotejo HTML íntegro y revisión humana pendientes. Continúa 0356.

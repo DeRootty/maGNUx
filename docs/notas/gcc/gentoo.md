@@ -453,6 +453,22 @@ Se amplían los protocolos existentes G01–G04, sin ejecutar ensayos, sin modif
 
 **E:** pendiente.
 
+### G-N66 — Perfilado cruzado y separación de evidencias (GCC-N128)
+
+**D:** [gcov, 0354](../../laboratorios/gentoo/aula-gcc/manual/11-gcov.md#bloque-0354).
+
+**H/P:** G01/G04: preparar un directorio de construcción y otro de ejecución, identificar hashes de .gcno, objeto y ejecutable, usar reubicación de .gcda y reconstruir JSON. Registrar el origen y condiciones del perfil antes de combinarlo.
+
+**E:** pendiente.
+
+### G-N67 — Observabilidad temprana y precondiciones (GCC-N129)
+
+**D:** [gcov, 0354–0355](../../laboratorios/gentoo/aula-gcc/manual/11-gcov.md#bloque-0354).
+
+**H/P:** G01/G04: reproducir primero el tutorial freestanding en entorno alojado aislado, sin alterar el host. Comparar constructores/destructores con .gcov_info mediante nm/readelf y mapa de enlace, transportar un flujo y reconstruir .gcda. Mantener explícitas las precondiciones de inicialización de memoria; no provocar comportamiento indefinido para probarlas. Cualquier ensayo en arranque temprano o kernel requiere un diseño específico y validación separada.
+
+**E:** pendiente.
+
 ## 3. Matriz de decisiones y evidencias
 
 | Decisión o cambio | Evidencia mínima | Qué no permite concluir |
@@ -493,4 +509,4 @@ Integrar evidencia real con el [registro del laboratorio](../../laboratorios/gen
 
 El archivo [integracion-gentoo.md](../../laboratorios/gentoo/aula-gcc/integracion-gentoo.md) muestra delimitadores Markdown anómalos (backticks y signos §) en su tabla A02–A08; no se ha corregido aquí porque la revisión actual abre un cuaderno de notas, no modifica la guía de estudio. Las notas editoriales de las secciones traducidas registran discrepancias del original; comprobarlas contra el HTML oficial antes de usar ejemplos como evidencia.
 
-**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0354, capítulo 11, gcov. Evaluación 0351–0353: G-N65; sin ensayos nuevos. Evaluación 0349–0350: G-N64; sin ensayos nuevos. Evaluación 0348: G-N63; sin ensayos nuevos. Evaluación 0344–0347: G-N61–G-N62; sin ensayos nuevos. Recuperación temática 0329–0343: G-N58–G-N60; sin ensayos nuevos. Recuperación temática 0159–0328: G-N50–G-N57; sin ensayos nuevos. Incorporadas G-N46–G-N49 para 0151–0158; se mantiene la prioridad G01, luego G02/G03 y G04 propuesto. Los bloques 0127–0150 se publicaron sin añadir notas conceptuales; la evaluación experimental se recupera mediante G-N40–G-N45, sin modificar el corte de traducción. La sección 3.19 (0089–0094) queda completa según la cola, pendiente de revisión. La sección 3.18 (0085–0088) queda completa según la cola, pendiente de revisión. La sección 3.17 (0082–0084, incluida cppdiropts.texi) queda completa según la cola, pendiente de revisión. La sección 3.16 (0079–0081) queda completa según la cola, pendiente de revisión. La sección 3.14 (0074–0078, incluida cppopts.texi) queda completa según la cola, pendiente de revisión; 3.15 ya estaba traducida. La sección 3.13 (0067–0073) queda completa según la cola, pendiente de revisión. La sección 3.12 (0052–0066) queda completa según la cola, pendiente de revisión. Las secciones 3.9 (0021–0042), 3.10 (0043–0048) y 3.11 (0049–0051) quedan completas según la cola, pendientes de revisión. G-N14–G-N49 son propuestas de contraste, no ensayos ejecutados.
+**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0356, capítulo 12, gcov-tool. Evaluación 0354–0355: G-N66–G-N67; sin ensayos nuevos. Evaluación 0351–0353: G-N65; sin ensayos nuevos. Evaluación 0349–0350: G-N64; sin ensayos nuevos. Evaluación 0348: G-N63; sin ensayos nuevos. Evaluación 0344–0347: G-N61–G-N62; sin ensayos nuevos. Recuperación temática 0329–0343: G-N58–G-N60; sin ensayos nuevos. Recuperación temática 0159–0328: G-N50–G-N57; sin ensayos nuevos. Incorporadas G-N46–G-N49 para 0151–0158; se mantiene la prioridad G01, luego G02/G03 y G04 propuesto. Los bloques 0127–0150 se publicaron sin añadir notas conceptuales; la evaluación experimental se recupera mediante G-N40–G-N45, sin modificar el corte de traducción. La sección 3.19 (0089–0094) queda completa según la cola, pendiente de revisión. La sección 3.18 (0085–0088) queda completa según la cola, pendiente de revisión. La sección 3.17 (0082–0084, incluida cppdiropts.texi) queda completa según la cola, pendiente de revisión. La sección 3.16 (0079–0081) queda completa según la cola, pendiente de revisión. La sección 3.14 (0074–0078, incluida cppopts.texi) queda completa según la cola, pendiente de revisión; 3.15 ya estaba traducida. La sección 3.13 (0067–0073) queda completa según la cola, pendiente de revisión. La sección 3.12 (0052–0066) queda completa según la cola, pendiente de revisión. Las secciones 3.9 (0021–0042), 3.10 (0043–0048) y 3.11 (0049–0051) quedan completas según la cola, pendientes de revisión. G-N14–G-N49 son propuestas de contraste, no ensayos ejecutados.
