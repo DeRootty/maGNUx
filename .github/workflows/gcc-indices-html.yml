@@ -1,0 +1,33 @@
+name: Consolidación HTML GCC 16.1.0
+on:
+  push:
+    branches: [gcc-r01-indices-html]
+    paths:
+      - 'scripts/consolidate-gcc-indices.py'
+      - '.github/workflows/gcc-indices-html.yml'
+permissions:
+  contents: write
+jobs:
+  indices:
+    if: github.ref == 'refs/heads/gcc-r01-indices-html'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - run: python3 -m pip install beautifulsoup4==4.13.4
+      - run: python3 scripts/consolidate-gcc-indices.py
+      - name: Conservar evidencia
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gcc-indices-html
+          path: docs/laboratorios/gentoo/aula-gcc/manual/indices-html/
+      - name: Publicar resultados solamente en rama de revisión
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- docs/laboratorios/gentoo/aula-gcc/manual/indices-html/
+          git diff --cached --quiet && exit 0
+          git commit -m "GCC-R01.02: generar concordancia completa de índices HTML oficiales"
+          git push origin HEAD:refs/heads/gcc-r01-indices-html
