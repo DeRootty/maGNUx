@@ -6,6 +6,7 @@ Salida JSON completa; los destinos inciertos no se declaran válidos.
 import argparse
 import collections
 import concurrent.futures
+import functools
 import html
 import json
 import os
@@ -230,8 +231,42 @@ class GitReferences:
             return False
 
 
+@functools.lru_cache(maxsize=256)
+def raw_line_count(url):
+    req = Request(url, headers={"User-Agent": "maGNUx-navigation-audit/1.0", "Accept": "text/plain"})
+    try:
+        with urlopen(req, timeout=20) as res:
+            data = res.read(MAX_BODY + 1)
+            if res.status != 200 or len(data) > MAX_BODY:
+                return None
+            return len(data.decode("utf-8-sig").splitlines())
+    except (HTTPError, URLError, TimeoutError, OSError, UnicodeError, ValueError):
+        return None
+
+
+def github_line_range(p):
+    # Validate dynamic GitHub source anchors using the actual raw file.
+    # Preserve the exact revision and path, including refs containing slashes.
+    fragment = unquote(p.fragment)
+    if p.hostname != "github.com" or not re.fullmatch(r"L\d+(?:-L?\d+)?", fragment):
+        return None
+    match = re.fullmatch(r"/([^/]+)/([^/]+)/blob/(.+)", p.path)
+    if not match:
+        return None
+    raw = "https://raw.githubusercontent.com/" + "/".join(match.groups())
+    count = raw_line_count(raw)
+    if count is None:
+        return None
+    nums = [int(n) for n in re.findall(r"\d+", fragment)]
+    good = nums == sorted(nums) and all(1 <= n <= count for n in nums)
+    return ("ok" if good else "broken"), "rango de líneas verificado en fuente raw (" + str(count) + " líneas)", raw
+
+
 def http_check(url):
     p = urlsplit(url)
+    checked = github_line_range(p)
+    if checked is not None:
+        return checked
     fragment = unquote(p.fragment)
     base = urlunsplit(p._replace(fragment=""))
     try:
@@ -308,7 +343,10 @@ def audit(root, external):
                 pending[urlunsplit(u)].append((source, line, href))
                 continue
             elif u.scheme:
-                record(source, line, href, "scheme", "uncertain", "protocolo no HTTP")
+                if u.scheme == "mailto" and re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", unquote(u.path)):
+                    record(source, line, href, "scheme", "ok", "sintaxis mailto válida; entrega no comprobada")
+                else:
+                    record(source, line, href, "scheme", "uncertain", "protocolo no HTTP o sintaxis no comprobada")
                 continue
             target = (posixpath.normpath(path.lstrip("/")) if path.startswith("/") else
                       posixpath.normpath(posixpath.join(posixpath.dirname(source), path))) if path else source
@@ -382,6 +420,8 @@ def selftest():
     assert {"other.md", "#secci%C3%B3n-com%C3%BAn-1", "old.md", "a.png", "table.md", "https://example.org"} <= {u for u, _ in links}, links
     assert "bad.md" not in {u for u, _ in links}
     assert anchor_present({"user-content-test"}, "test")
+    assert github_line_range(urlsplit("https://example.org/a#L1")) is None
+    assert github_line_range(urlsplit("https://github.com/x/y/blob/main/a#section")) is None
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         def git(*args):

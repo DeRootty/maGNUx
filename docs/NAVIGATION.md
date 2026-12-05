@@ -80,6 +80,11 @@ La única excepción material actual al retorno dentro del propio texto es la [s
 
 [Árbol y catálogo clicable de todos los Markdown](../TREE.md). Los bloques delimitados por `magnux:navigation:start` y `magnux:navigation:end` se generan automáticamente, sin sustituir el contenido temático ni las relaciones editoriales previas. Antes de publicar nuevas rutas ejecutar `python3 scripts/document-graph.py --apply` y `python3 scripts/document-graph.py --check` con las dependencias del auditor. El flujo CI verifica el grafo y rechaza desactualización, documentos huérfanos y destinos internos rotos. Los enlaces externos se comprueban por separado: una restricción de acceso, autenticación o respuesta transitoria no se declara éxito ni se confunde con un enlace roto confirmado. No eliminar fuentes válidas para maquillar métricas.
 
+
+### Resultado de la primera consolidación
+
+La [ejecución de revisión 47556520675](https://github.com/DeRootty/maGNUx/actions/runs/47556520675) verificó 330 Markdown, 300 alcanzables antes y 330 después, cero huérfanos y 2940 relaciones dirigidas distintas. 329 documentos alcanzan la raíz en el grafo (incluida la propia raíz; el original invariante es la excepción). Se modificaron 238 archivos durante la generación; la comprobación inmediata no requirió modificaciones adicionales. La auditoría interna de destinos y anclas no registró roturas. Se corrigió asimismo la referencia a un artefacto histórico de Actions que devolvía 404. La comprobación de HTTP externo y sus incertidumbres se conserva como control independiente, sin certificar enlaces cuya accesibilidad no se pueda demostrar.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Índice de sección](README.md)
