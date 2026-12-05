@@ -64,3 +64,8 @@ Se conserva el orden y la numeración del original. Esta entrega no constituye l
 ## Rectificación GCC-R01.01 — GPLv3 y atribuciones
 
 La traducción adicional no oficial de GPLv3 se ha publicado en [cuatro partes](gpl-informativa.md), sin alterar el original. Las notas históricas anteriores conservan el estado de cada corte; no constituyen el estado vigente. La traducción y los avisos deben cotejarse; no se declara cumplimiento integral de GFDL. Véase [matriz de control GFDL 4 A–O](auditoria-gfdl.md).
+
+
+## Consolidación de la cobertura de índices (GCC-R01.02)
+
+Se incorpora una [concordancia íntegra de las filas de los índices HTML oficiales de GCC 16.1.0](indices-html/README.md), con las claves, orden y enlaces ingleses preservados y correspondencia documental con la edición española. Copyright original © 1988–2026 Free Software Foundation, Inc.; GFDL 1.3 o posterior, conforme al aviso original. No se sustituye la licencia, no se afirma traducción de todas las claves conceptuales ni certificación de la prosa. Se registra la procedencia y la revisión de referencia de las traducciones.

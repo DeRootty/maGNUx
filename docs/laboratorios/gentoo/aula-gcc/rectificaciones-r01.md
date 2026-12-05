@@ -7,7 +7,7 @@ Aprobado por el autor el 05-12-2026. Base auditada: [bd6ef4f6](https://github.co
 | ID | Trabajo | Estado / evidencia |
 |---|---|---|
 | GCC-R01.01 | Traducción íntegra informativa GPLv3 | Publicada: [cuatro partes](manual/gpl-informativa.md), original inglés intacto; revisión humana y cotejo pendientes. |
-| GCC-R01.02 | Recuperación y cotejo de índices | Consolidado: [índices](manual/indices.md), 6573 ocurrencias explícitas, 6078 claves por índice; falta equivalencia con índices generados y traducción conceptual. |
+| GCC-R01.02 | Recuperación y cotejo de índices | Cobertura HTML oficial consolidada: [índices principales](manual/indices-html/README.md), 7269 ocurrencias, 6677 claves por categoría, cero filas sin destino español. Concordancia literal preservada; revisión lingüística de claves conceptuales y precisión semántica pendientes. |
 | GCC-R01.03 | Auditor de navegación | Implementado: [3128697f](https://github.com/DeRootty/maGNUx/commit/3128697f22ea13e0f9ad91ba03fb563df3d4ec97); ejecución [47532005670](https://github.com/DeRootty/maGNUx/actions/runs/47532005670), selftest superado; 6613 referencias Git verificadas, 70 incertidumbres globales, 51 en GCC; cero roturas notificadas. |
 | GCC-R01.04 | Cotejo bilingüe integral | Parcial: control estructural 383/383 sin incidencias y muestra 0365–0367, 0369, 0382–0383; falta cotejo bilingüe completo. |
 | GCC-R01.05 | Atribuciones y condiciones GFDL 4 A–O | Parcial: [matriz de auditoría](manual/auditoria-gfdl.md), historial y aviso de modificaciones ajustados; confirmación de autoría y cotejo integral pendientes. |
@@ -31,3 +31,7 @@ Se añade [auditor de corpus](../../../../scripts/audit-gcc-corpus.py) y [flujo 
 ## Evidencia del auditor estructural
 
 [47533151983](https://github.com/DeRootty/maGNUx/actions/runs/47533151983) superado; [artefacto JSON](https://github.com/DeRootty/maGNUx/actions/runs/47533151983/artifacts/15937659845). 383 filas y fragmentos, 0 incidencias estructurales, 6445 marcadores explícitos de cola, 1 candidato ausente (FDL, GNU Free Documentation License) y 0 candidatos Markdown adicionales. Se restaura el marcador y se consolida el índice con el suplemento y colaboradores. Se solicita nueva comprobación mediante push; no se afirma su resultado antes de inspeccionarlo.
+
+## Cierre de cobertura de índices GCC-R01.02
+
+[Concordancia oficial](manual/indices-html/README.md) y [evidencia](manual/indices-html/verificacion.json) publicadas. Generación inicial [47555069231](https://github.com/DeRootty/maGNUx/actions/runs/47555069231); mejora de correspondencias por nodos [47555226093](https://github.com/DeRootty/maGNUx/actions/runs/47555226093), éxito. 7269 filas con enlaces originales únicos, mismo orden y mismas claves en ambas ejecuciones, 7138 enlaces a nodos, 128 a secciones numeradas y tres anexos. Recuento de filas Markdown y JSON contrastado. Cero destinos sin resolver, no equivale a certificar la correspondencia semántica de cada término ni la traducción de claves naturales. No hay nuevos ensayos ni se modifican cuadernos o arquitectura. Se conserva el programa GCC-R01.04/05/07/08/09 abierto.

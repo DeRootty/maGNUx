@@ -387,7 +387,7 @@
 | 0379 | contrib.texi, 715–1073, blob 6594fe78d2cbfe7619e09c2ef65ad4faf1d77221 | [Colaboradores](colaboradores-0379.md) | Traducido; revisión humana y cotejo HTML pendientes |
 | 0380 | contrib.texi, 1074–1595, blob 6594fe78d2cbfe7619e09c2ef65ad4faf1d77221 | [Colaboradores](colaboradores-0380-0381.md#bloque-0380) | Traducido; revisión humana y cotejo HTML pendientes |
 | 0381 | contrib.texi, 1596–1800, blob 6594fe78d2cbfe7619e09c2ef65ad4faf1d77221 | [Colaboradores](colaboradores-0380-0381.md#bloque-0381--continuación-de-los-reconocimientos-por-pruebas) | Traducido; revisión humana y cotejo HTML pendientes |
-| 0382 | gcc.texi, 207–246, blob 495f09bc9d3ec73daec1ebd3f32a5412c5fde34a | [Apéndice A](indices.md) | Texto traducido; índices reconstruidos provisionalmente, recuperación y cotejo pendientes |
+| 0382 | gcc.texi, 207–246, blob 495f09bc9d3ec73daec1ebd3f32a5412c5fde34a | [Apéndice A](indices.md) | Texto traducido; cobertura de los tres índices HTML oficiales consolidada, 7269 ocurrencias; revisión conceptual y cotejo bilingüe pendientes |
 | 0383 | gcc.texi, 126–173, blob 495f09bc9d3ec73daec1ebd3f32a5412c5fde34a | [Introducción general](introduccion-general.md) | Traducido; menú enlazado; revisión humana y cotejo HTML pendientes |
 
 **Cola original agotada:** 0383/0383. Siguiente fase: cierre editorial, no recepción de nuevos bloques.
@@ -490,3 +490,8 @@ Los bloques 0370–0373 se traducen en cuatro archivos navegables, desde el pre�
 ## GCC-R01.02/04 — control estructural e índices consolidados
 
 Ejecución [47533151983](https://github.com/DeRootty/maGNUx/actions/runs/47533151983): 383 filas, 383 fragmentos de exportación, 383 comprobaciones y cero incidencias estructurales; 6445 marcadores explícitos de cola, un candidato ausente (FDL). Se restaura este marcador y se incorpora al índice junto al de colaboradores ya preservado y los 128 del suplemento externo a la cola. Total consolidado: 6573 ocurrencias, 6078 claves sumadas por índice; no se certifica expansión Texinfo ni fidelidad bilingüe. La comprobación de la restauración queda sujeta a la ejecución del nuevo commit.
+
+
+## GCC-R01.02 — cobertura oficial consolidada
+
+[Índices principales](indices-html/README.md): 7269 filas oficiales (4705 opciones, 460 atributos, 2104 conceptos/símbolos), 6677 claves distintas por categoría; 7138 enlaces por nodo original único, 128 por encabezado numerado y tres anexos, cero sin destino y cero al apartado padre. Dos ejecuciones preservaron exactamente la misma secuencia y enlaces originales; recuento independiente de los archivos Markdown y JSON del artefacto coincide. La concordancia literal de 6573 ocurrencias explícitas no se sustituye ni suma. Traducción conceptual, fidelidad lingüística, navegación integral y revisión humana pendientes. No se certifica el manual completo.

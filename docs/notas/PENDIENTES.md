@@ -51,7 +51,7 @@ Una misma entrada integrada puede tener trabajo técnico abierto. No confundir c
 
 | ID | Tarea | Estado y referencia |
 |---|---|---|
-| T-001 | continuar traducción GCC | 383/383 bloques atendidos; GPLv3 adicional publicada; índices y revisión pendientes; [registro vivo](../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md) |
+| T-001 | continuar traducción GCC | 383/383 bloques atendidos; GPLv3 adicional publicada; cobertura HTML oficial de índices consolidada (7269 ocurrencias), revisión lingüística y certificación pendientes; [registro vivo](../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md) |
 | T-002 | superficies Linux 6.18.66, extracción y traducción | [fuentes](../kernel/superficies-expuestas/linux-6.18.66/README.md), pendiente |
 | T-003 | disección de arranque Slackware mediante LFS y semilla reproducible | [programa](../../zalty/reingenieria/constitucion-userland/README.md), pendiente |
 | T-004 | implementación y acreditación Zalackware R1 y posteriores | [matriz](../../zalty/zalackware/acreditacion.md), pendiente |
@@ -61,7 +61,7 @@ Una misma entrada integrada puede tener trabajo técnico abierto. No confundir c
 Los registros técnicos de cada aula son la fuente de avance granular. No duplicar sus colas ni convertir esta lista en afirmación exhaustiva de todas las tareas del repositorio. En futuras conversaciones, asignar nuevo ID a aportaciones aplazadas; incorporar al corpus cuando el autor autorice publicación y conservar el origen.
 
 
-**Cierre GCC pendiente (05-12-2026):** cola 0001–0383 agotada. Cotejar traducción informativa GPLv3 publicada; cotejar todos los marcadores y los tres índices con Texinfo y HTML oficial (reconstrucción inicial publicada); revisar traducción íntegra, introducción, referencias, ejemplos, incidencias, licencia GFDL y navegación. Refundición de cuadernos e índice transversal después del cierre editorial, sin presentar hipótesis como evidencia. Véase [registro vivo](../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md).
+**Cierre GCC pendiente (05-12-2026):** cola 0001–0383 agotada. Cotejar traducción informativa GPLv3 publicada; revisar las claves conceptuales y precisión semántica de los [índices consolidados con HTML oficial](../laboratorios/gentoo/aula-gcc/manual/indices-html/README.md), preservando la concordancia literal; revisar traducción íntegra, introducción, referencias, ejemplos, incidencias, licencia GFDL y navegación. Refundición de cuadernos e índice transversal después del cierre editorial, sin presentar hipótesis como evidencia. Véase [registro vivo](../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md).
 
 
 **Programa aprobado GCC-R01:** [registro de rectificaciones](../laboratorios/gentoo/aula-gcc/rectificaciones-r01.md). El catálogo consolidado y la matriz inicial de aplicabilidad están publicados; quedan revisión sustantiva y certificación.

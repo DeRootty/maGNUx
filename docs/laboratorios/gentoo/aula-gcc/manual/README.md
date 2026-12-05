@@ -2,7 +2,7 @@
 
 > [Aula de integración](../README.md) · [Laboratorio Gentoo](../../README.md) · [Inicio](../../../../../README.md)
 
-**Proyecto de traducción completa** de *Using the GNU Compiler Collection*, a partir de las fuentes originales de la versión 16.1.0. La cola original de 383 fragmentos está agotada. La edición aún no está cerrada: la traducción adicional GPLv3 está publicada, pero faltan completar y cotejar los índices y la revisión editorial y de licencia. La edición comentada anterior no se contabiliza como texto íntegramente traducido.
+**Proyecto de traducción completa** de *Using the GNU Compiler Collection*, a partir de las fuentes originales de la versión 16.1.0. La cola original de 383 fragmentos está agotada. La edición aún no está cerrada: la traducción adicional GPLv3 está publicada, pero faltan la revisión lingüística de las claves conceptuales, el cotejo bilingüe del texto y la revisión editorial y de licencia. La edición comentada anterior no se contabiliza como texto íntegramente traducido.
 
 [Edición, atribución y licencia](00-edicion-y-licencia.md) · [Manual inglés](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/) · [Protocolo editorial](../protocolo.md)
 
@@ -40,7 +40,7 @@ Las observaciones de investigación de maGNUx se registran fuera del texto tradu
 | [Licencia Pública General de GNU](gpl-informativa.md) | Original íntegro y traducción informativa adicional publicada (0370–0373); revisión pendiente |
 | [Licencia de Documentación Libre de GNU](gfdl-informativa.md) | [Original íntegro](originales/fdl.texi) y traducción informativa adicional de las secciones 0–11 y apéndice, 0374–0376; revisión pendiente |
 | [Colaboradores de GCC](colaboradores.md) | Traducción directa completa según cola, 0377–0381; 502 entradas; revisión pendiente |
-| [Apéndice A — Índices](indices.md) | Texto traducido, bloque 0382; reconstrucción consolidada de 6573 ocurrencias explícitas, cotejo con índice generado pendiente |
+| [Apéndice A — Índices](indices.md) | Cobertura HTML oficial consolidada: 7269 ocurrencias y 6677 claves por categoría; [índices principales](indices-html/README.md). Traducción conceptual y cotejo semántico pendientes |
 
 ## Capítulo 3: opciones de GCC
 
@@ -74,4 +74,4 @@ Las observaciones de investigación de maGNUx se registran fuera del texto tradu
 
 Los títulos pendientes no enlazan a archivos ficticios. El [índice original completo](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/) conserva el acceso a las subdivisiones de cada capítulo. Los ejercicios y las referencias a Kbuild/Portage se encuentran en la [adaptación experimental](../integracion-gentoo.md).
 
-**Corte operativo GCC-R01, 05-12-2026:** 383/383 bloques atendidos, con traducción de su texto visible o preservación de metadatos cuando no hay prosa, incluidas las traducciones adicionales no oficiales de GPLv3 y GFDL. Índices consolidados de marcadores explícitos publicados (6573 ocurrencias, 6078 claves sumadas por categoría), pendientes de cotejo global con Texinfo/HTML. Cero fragmentos por recibir; no equivale a una traducción íntegra certificada. Véase [programa de rectificaciones](../rectificaciones-r01.md).
+**Corte operativo GCC-R01, 05-12-2026:** 383/383 bloques atendidos, con traducción de su texto visible o preservación de metadatos cuando no hay prosa, incluidas las traducciones adicionales no oficiales de GPLv3 y GFDL. Índices principales consolidados con HTML oficial (7269 ocurrencias, 6677 claves sumadas por categoría), con concordancia literal auxiliar preservada; revisión conceptual pendiente. Cero fragmentos por recibir; no equivale a una traducción íntegra certificada. Véase [programa de rectificaciones](../rectificaciones-r01.md).

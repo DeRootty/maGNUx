@@ -2,7 +2,7 @@
 
 > [Apéndice A](indices.md) · [Manual](README.md) · [Programa GCC-R01](../rectificaciones-r01.md)
 
-**Estado:** recuperación de marcadores explícitos de las secciones sin marcadores Markdown. No es el índice definitivo. Se cotejan blobs de GCC 16.1.0 y se conserva la clave Texinfo literal. El enlace español apunta a la sección correspondiente, no a una línea de traducción inferida. La línea indicada pertenece al original. No se expanden macros, condicionales ni índices implícitos. Los términos conceptuales aún no se traducen. Puede haber claves coincidentes con los índices provisionales existentes; no se suman como claves únicas.
+**Estado:** recuperación de marcadores explícitos de las secciones sin marcadores Markdown. Es el suplemento histórico de la concordancia literal; véase el [índice principal consolidado con el HTML oficial](indices-html/README.md). Se cotejan blobs de GCC 16.1.0 y se conserva la clave Texinfo literal. El enlace español apunta a la sección correspondiente, no a una línea de traducción inferida. La línea indicada pertenece al original. No se expanden macros, condicionales ni índices implícitos. Los términos conceptuales aún no se traducen. Puede haber claves coincidentes con los índices provisionales existentes; no se suman como claves únicas.
 
 ## Fuentes verificadas
 
