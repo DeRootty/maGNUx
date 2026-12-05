@@ -23,3 +23,7 @@ Aprobado por el autor el 05-12-2026. Base auditada: [bd6ef4f6](https://github.co
 ## Segunda comprobación de navegación
 
 Ejecución 47532005670: 299 Markdown analizados, 10514 enlaces, 6613 referencias Git satisfactorias, 478 URL externas únicas. 70 incertidumbres frente a 6585; 51 en GCC frente a 6540. La ejecución sigue siendo no satisfactoria por incertidumbres; no hay roturas confirmadas en las líneas de incidencia. Se mantiene la comprobación de anclas externas, protocolos y DNS; no se suprimen advertencias para certificar artificialmente.
+
+## Control estructural repetible
+
+Se añade [auditor de corpus](../../../../scripts/audit-gcc-corpus.py) y [flujo independiente](../../../../.github/workflows/gcc-corpus-audit.yml): compara los 383 IDs, cabeceras, intervalos y destinos con la exportación inmutable; inventaría candidatos de discrepancia entre marcadores explícitos de Texinfo y comentarios Markdown por destino. No certifica equivalencia de índices ni prosa; los candidatos requieren revisión. También se corrige el tratamiento de raíces de revisiones Git y se formatean literales de archivo/registro para evitar falsos enlaces. Las pruebas y auditorías se consideran pendientes hasta inspeccionar sus ejecuciones.

@@ -24,7 +24,7 @@ El script copia las fuentes a un directorio temporal nuevo, guarda comandos, ver
 |---|---|
 | headers.txt | Árbol real de inclusiones |
 | macros.txt | Definiciones al final del preprocesamiento |
-| deps.mk | Cabeceras de las que depende el objeto |
+| `deps.mk` | Cabeceras de las que depende el objeto |
 | demo.i | Fuente preprocesada apta para compilar |
 | *.gimple / *.optimized | Representaciones intermedias y transformaciones |
 | demo.s | Ensamblador |

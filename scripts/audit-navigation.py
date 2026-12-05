@@ -55,6 +55,19 @@ def slug(value):
 
 
 def parse_markdown(content):
+    # YAML front matter is metadata, not visible Markdown. Preserve line offsets.
+    # Do not silently hide explicit URLs: only recognize a leading YAML block
+    # with a mapping key; audit any explicit links separately if introduced.
+    lines = content.splitlines(keepends=True)
+    if len(lines) > 2 and lines[0].strip() == "---" and re.match(r"^[A-Za-z_][\w-]*:", lines[1]):
+        closing = next((i for i in range(2, min(len(lines), 200))
+                        if lines[i].strip() in {"---", "..."}), None)
+        if closing is not None:
+            # Front matter remains visible to the audit when it contains URL
+            # schemes or Markdown links; avoid treating file-name metadata as prose.
+            metadata = "".join(lines[1:closing])
+            if not re.search(r"https?://|\]\(|mailto:", metadata):
+                content = "\n" * (closing + 1) + "".join(lines[closing + 1:])
     tokens = MD.parse(content)
     ids, used, links = set(), set(), []
     parser = Tags()
@@ -149,6 +162,10 @@ class GitReferences:
             tail = parts[3:]
         else:
             return None
+        if mode == "tree" and tail:
+            root_sha = self.commit("/".join(tail))
+            if root_sha and not u.fragment:
+                return "ok", "raíz de revisión Git verificada", root_sha
         if len(tail) < 2:
             return "uncertain", "referencia o ruta incompleta", u.path
         # Branches can contain slashes. Choose the longest available ref
@@ -386,8 +403,12 @@ def selftest():
         assert refs.inspect(urlsplit(prefix + "blob/" + sha + "/missing.md"))[0] == "broken"
         assert refs.inspect(urlsplit(prefix + "blob/nonexistent/doc.md"))[0] == "uncertain"
         assert refs.inspect(urlsplit(prefix + "commit/" + sha))[0] == "ok"
+        assert refs.inspect(urlsplit(prefix + "tree/export/test"))[0] == "ok"
+        assert refs.inspect(urlsplit(prefix + "tree/" + sha))[0] == "ok"
         assert refs.inspect(urlsplit("https://example.org/doc.md")) is None
         assert refs.inspect(urlsplit("https://raw.githubusercontent.com/DeRootty/maGNUx/" + sha + "/doc.md"))[0] == "ok"
+    _, meta_links = parse_markdown("---\ncontinuacion_de: \"volumen.md\"\n---\n\n[ok](other.md)\n")
+    assert meta_links == [("other.md", 5)], meta_links
     print("Selftest OK")
 
 

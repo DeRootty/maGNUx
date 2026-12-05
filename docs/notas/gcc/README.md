@@ -645,7 +645,7 @@ Se reabre exclusivamente la lectura experimental de los mecanismos del manual pa
 
 ### GCC-N96 — ABI, modelos de memoria y límites materiales en SPARC/V850 (3.20, 0151–0153)
 
-**D:** SPARC -mfaster-structs cambia la alineación en contra de la ABI; -mstd-struct-return comprueba discrepancias de tamaño en modo de 32 bits. -mptr32/-mptr64 afectan al tamaño del puntero, no a la ABI completa; -mmemory-model expresa default/rmo/pso/tso/sc según el campo PSTATE.MM. V850 distingue áreas de datos de capacidad limitada, macros de objetivo y convenciones RH850/GCC (retorno, paso de estructuras y CALLT). VAX distingue formatos D_floating/G_floating; Visium distingue registros accesibles en modo usuario/supervisor; VxWorks separa kernel/RTP y selección de runtime SMP según versión.
+**D:** SPARC -mfaster-structs cambia la alineación en contra de la ABI; -mstd-struct-return comprueba discrepancias de tamaño en modo de 32 bits. -mptr32/-mptr64 afectan al tamaño del puntero, no a la ABI completa; -mmemory-model expresa default/rmo/pso/tso/sc según el campo `PSTATE.MM`. V850 distingue áreas de datos de capacidad limitada, macros de objetivo y convenciones RH850/GCC (retorno, paso de estructuras y CALLT). VAX distingue formatos D_floating/G_floating; Visium distingue registros accesibles en modo usuario/supervisor; VxWorks separa kernel/RTP y selección de runtime SMP según versión.
 
 **H (pregunta experimental):** ¿Cómo se distingue un requisito de interfaz, representación, capacidad de área y modo de ejecución de una mera optimización?
 

@@ -4,7 +4,7 @@
 
 **Fuente:** `gcc/doc/contrib.texi`, líneas 715–1073; blob `6594fe78d2cbfe7619e09c2ef65ad4faf1d77221`. Copyright © 1988–2026 Free Software Foundation, Inc. Traducción asistida de estudio, GFDL 1.3 o posterior; revisión humana y cotejo HTML pendientes. [Edición y licencia](00-edicion-y-licencia.md).
 
-- Jason Molenda, por su gran ayuda en cuidar y mantener todos los servicios de la máquina gcc.gnu.org (antes egcs.cygnus.com): correo, web, FTP, etc., etc. Hacer todo este trabajo en papeles sueltos y en el dorso de sobres habría sido… difícil.
+- Jason Molenda, por su gran ayuda en cuidar y mantener todos los servicios de la máquina `gcc.gnu.org` (antes `egcs.cygnus.com`): correo, web, FTP, etc., etc. Hacer todo este trabajo en papeles sueltos y en el dorso de sobres habría sido… difícil.
 - Catherine Moore, por corregir diversos problemas difíciles que le hemos enviado, incluido el error de haifa que estaba causando fallos en los kernels Linux de Alpha y PowerPC.
 - Mike Moreton, por sus diversos parches Java.
 - David Mosberger-Tang, por diversas mejoras de Alpha y la adaptación inicial a IA-64.
