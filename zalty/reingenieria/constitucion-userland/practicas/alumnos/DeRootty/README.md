@@ -1,6 +1,6 @@
 # Alumno · DeRootty
 
-> [Prácticas maGNUx](../../README.md) · [Plantilla de entrega](../PLANTILLA.md)
+> [Prácticas maGNUx](../../README.md) · [Plantilla de entrega](../PLANTILLA.md) · [Ficha técnica del Lenovo](hardware-lenovo.md)
 
 Esta carpeta recoge el recorrido de DeRootty como un alumno más, con las mismas guías y criterios que cualquier participante. Los resultados se enlazarán aquí cuando haya evidencia; no se usan como sustituto de la guía.
 
