@@ -389,6 +389,30 @@ Se amplían los protocolos existentes G01–G04, sin ejecutar ensayos, sin modif
 
 **E:** pendiente; no se ha ejecutado esta prueba.
 
+### G-N58 — Capacidad documentada, selección de objetivo y ejecución (GCC-N118/N119)
+
+**D:** [Capítulo 7](../../laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md), cierre de funciones específicas por objetivo.
+
+**H/P:** G02/G04: separar flags del ebuild, objeto emitido y capacidad efectiva. Para x86 registrar detección de CPU y precondiciones de ejecución; para otros objetivos usar compilación cruzada sin ejecución. Conservar código de retorno y controles negativos. No ejecutar operaciones de control de registros ni asumir soporte HTM.
+
+**E:** pendiente.
+
+### G-N59 — Enlace y selección de versiones en C++ (GCC-N120)
+
+**D:** [Capítulo 8](../../laboratorios/gentoo/aula-gcc/manual/08-extensiones-cpp.md).
+
+**H/P:** G01/G03: compilar dos unidades mínimas y observar símbolos, relocalizaciones y versión seleccionada con nm/readelf/objdump; registrar compilador, argumentos efectivos y orden de enlace. Separar comportamiento observado de garantías del lenguaje.
+
+**E:** pendiente.
+
+### G-N60 — Inicialización temprana y dependencias (GCC-N121)
+
+**D:** [Capítulo 9, 0343](../../laboratorios/gentoo/aula-gcc/manual/09-caracteristicas-objc.md#bloque-0343).
+
+**H/P:** Proponer, si el runtime GNU Objective-C está disponible, un programa aislado que registre +load, +initialize y main. Contrastar relaciones de precedencia documentadas sin suponer orden entre clases hermanas. Registrar dependencias de compilación y runtime. La analogía con las fases de arranque no constituye prueba de una arquitectura de init.
+
+**E:** pendiente.
+
 ## 3. Matriz de decisiones y evidencias
 
 | Decisión o cambio | Evidencia mínima | Qué no permite concluir |
@@ -429,4 +453,4 @@ Integrar evidencia real con el [registro del laboratorio](../../laboratorios/gen
 
 El archivo [integracion-gentoo.md](../../laboratorios/gentoo/aula-gcc/integracion-gentoo.md) muestra delimitadores Markdown anómalos (backticks y signos §) en su tabla A02–A08; no se ha corregido aquí porque la revisión actual abre un cuaderno de notas, no modifica la guía de estudio. Las notas editoriales de las secciones traducidas registran discrepancias del original; comprobarlas contra el HTML oficial antes de usar ejemplos como evidencia.
 
-**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0329, capítulo 7, S/390 System z. Recuperación temática 0159–0328: G-N50–G-N57; sin ensayos nuevos. Incorporadas G-N46–G-N49 para 0151–0158; se mantiene la prioridad G01, luego G02/G03 y G04 propuesto. Los bloques 0127–0150 se publicaron sin añadir notas conceptuales; la evaluación experimental se recupera mediante G-N40–G-N45, sin modificar el corte de traducción. La sección 3.19 (0089–0094) queda completa según la cola, pendiente de revisión. La sección 3.18 (0085–0088) queda completa según la cola, pendiente de revisión. La sección 3.17 (0082–0084, incluida cppdiropts.texi) queda completa según la cola, pendiente de revisión. La sección 3.16 (0079–0081) queda completa según la cola, pendiente de revisión. La sección 3.14 (0074–0078, incluida cppopts.texi) queda completa según la cola, pendiente de revisión; 3.15 ya estaba traducida. La sección 3.13 (0067–0073) queda completa según la cola, pendiente de revisión. La sección 3.12 (0052–0066) queda completa según la cola, pendiente de revisión. Las secciones 3.9 (0021–0042), 3.10 (0043–0048) y 3.11 (0049–0051) quedan completas según la cola, pendientes de revisión. G-N14–G-N49 son propuestas de contraste, no ensayos ejecutados.
+**Siguiente trabajo:** reproducir G01 en Gentoo y preparar G02/G03. G04 queda propuesto, no ejecutado. Continuar la traducción desde 0344, capítulo 9, GNU Objective-C. Recuperación temática 0329–0343: G-N58–G-N60; sin ensayos nuevos. Recuperación temática 0159–0328: G-N50–G-N57; sin ensayos nuevos. Incorporadas G-N46–G-N49 para 0151–0158; se mantiene la prioridad G01, luego G02/G03 y G04 propuesto. Los bloques 0127–0150 se publicaron sin añadir notas conceptuales; la evaluación experimental se recupera mediante G-N40–G-N45, sin modificar el corte de traducción. La sección 3.19 (0089–0094) queda completa según la cola, pendiente de revisión. La sección 3.18 (0085–0088) queda completa según la cola, pendiente de revisión. La sección 3.17 (0082–0084, incluida cppdiropts.texi) queda completa según la cola, pendiente de revisión. La sección 3.16 (0079–0081) queda completa según la cola, pendiente de revisión. La sección 3.14 (0074–0078, incluida cppopts.texi) queda completa según la cola, pendiente de revisión; 3.15 ya estaba traducida. La sección 3.13 (0067–0073) queda completa según la cola, pendiente de revisión. La sección 3.12 (0052–0066) queda completa según la cola, pendiente de revisión. Las secciones 3.9 (0021–0042), 3.10 (0043–0048) y 3.11 (0049–0051) quedan completas según la cola, pendientes de revisión. G-N14–G-N49 son propuestas de contraste, no ensayos ejecutados.

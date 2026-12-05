@@ -830,6 +830,38 @@ Corte de partida [b7bf50e](https://github.com/DeRootty/maGNUx/commit/b7bf50e73ac
 
 **Fuente:** [manual, bloque(s) 0324–0328](../../laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md); [registro Texinfo](../../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md). **E:** pendiente.
 
+### GCC-N118 — Transacciones, registros y capacidades específicas (0329–0332)
+
+**D:** El cierre de las funciones específicas incluye S/390 System z, SH, SPARC VIS y TI C6X. Las transacciones de hardware distinguen abortos, reintentos y escrituras no transaccionales; SH expone registros de contexto.
+
+**H/P:** Contrastar por objetivo la documentación de la ISA, la firma y el código emitido sin ejecutar instrucciones de control. Distinguir una transacción de memoria de la negociación contractual y del rollback documental de maGNUx. No inferir disponibilidad por la mera presencia de la intrínseca.
+
+**Fuente:** [capítulo 7, desde 0329](../../laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md#bloque-0329). **E:** pendiente.
+
+### GCC-N119 — Detección de CPU, HTM y protección del flujo de control (0333–0337)
+
+**D:** El capítulo 7 concluye con funciones de x86, detección de CPU/capacidades, memoria transaccional y protección del flujo de control.
+
+**H/P:** Comparar compilación para un objetivo fijo con consulta de capacidades en ejecución, incluyendo un control negativo. Registrar CPU, versión, flags, sistema operativo y objeto. Una capacidad declarada por el compilador no prueba autorización ni disponibilidad efectiva; la protección de flujo no equivale a integridad global.
+
+**Fuente:** [capítulo 7](../../laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md). **E:** pendiente.
+
+### GCC-N120 — Identidad y enlace de entidades C++ (0338–0342)
+
+**D:** El capítulo 8 trata acceso volatile, punteros restringidos, enlace difuso, instanciación de plantillas, atributos, versiones múltiples y rasgos de tipos.
+
+**H/P:** Proponer unidades de traducción mínimas para distinguir identidad de símbolo, linkage, visibilidad, instanciación y selección de versión. Comparar objetos, símbolos y relocalizaciones con el ejecutable final. No equiparar identidad de una entidad C++ con HostID ni inferir sincronización de volatile.
+
+**Fuente:** [capítulo 8](../../laboratorios/gentoo/aula-gcc/manual/08-extensiones-cpp.md). **E:** pendiente.
+
+### GCC-N121 — Orden de inicialización y API activa de Objective-C (0343)
+
+**D:** 9.1–9.2 distinguen la API moderna y tradicional del runtime, y los métodos +load y +initialize. El orden entre clases hermanas no se garantiza y parte del runtime puede no estar preparada durante +load.
+
+**H/P:** Estudiar el patrón de precondiciones y dependencias de inicialización con un programa aislado que registre eventos; contrastarlo con el estudio de SysVinit únicamente como analogía, no como equivalencia entre runtime de lenguaje y PID 1. No convertir una observación en una garantía que la documentación niega.
+
+**Fuente:** [capítulo 9, bloque 0343](../../laboratorios/gentoo/aula-gcc/manual/09-caracteristicas-objc.md#bloque-0343). **E:** pendiente.
+
 ## Prioridad de experimentación
 
 Primero reproducir las fases y argumentos de una unidad pequeña; después comprobar el efecto del dialecto/entorno, seguir una decisión Kconfig, seguir una decisión del gestor de construcción, y por último contrastar diagnósticos estructurados con evidencias independientes. El [cuaderno Gentoo](gentoo.md) concreta las preguntas en ensayos. Los otros cuadernos se desarrollarán con sus propias fuentes cuando llegue su turno.
@@ -871,3 +903,5 @@ Primero reproducir las fases y argumentos de una unidad pequeña; después compr
 - Próximas lecturas: resto de 3.20 y secciones posteriores, y resto del manual cuando estén incorporados. Las referencias a herramientas ya presentes en los experimentos no equivalen a revisión de sus secciones pendientes.
 
 - 2026-12-04: recuperación temática GCC-N100–N117 para 0159–0328 (incluidos 167 bloques de desfase y 3 nuevos). Cola 0001–0328 de 383, siguiente 0329; no nuevos ensayos ni validación lingüística íntegra.
+
+- 2026-12-05: recuperación temática GCC-N118–N121 para 0329–0343; cola 0001–0343 de 383, siguiente 0344. Sin ensayos ni nuevos postulados.

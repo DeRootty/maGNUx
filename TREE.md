@@ -2,7 +2,7 @@
 
 > [🏠 Inicio](README.md) · [Auditoría de publicación](docs/gestion-ramas.md) · [Certificación Alfa/RGBA](docs/certificacion-ramas-alfa-rgba.md)
 
-**Instantánea:** 2 de diciembre de 2026, refundición de Alfa, Trilobytes, método y horizonte IPU; incorporación del RRPAC, artículo de horizonte Alfabeth y política de inferencia y emancipación de licencia y espacios de desarrollo y manifiesto de Zalty sobre [master anterior](https://github.com/DeRootty/maGNUx/commit/ec2355b1c2c5ed41c1b7c3f92158def2b36fc43c). Inventario: 326 entradas, 264 archivos y 62 directorios. No constituye prueba de contenido o ejecución. El historial conserva los inventarios anteriores.
+**Instantánea:** 5 de diciembre de 2026, traducción GCC hasta 0343 y sincronización de notas sobre [master anterior](https://github.com/DeRootty/maGNUx/commit/eadf4e6e0db80660d625438deec7d97a46ff7583). Inventario: 335 entradas, 273 archivos y 62 directorios. No constituye prueba de contenido o ejecución. El historial conserva los inventarios anteriores.
 
 ```text
 .
@@ -11,12 +11,22 @@
 │       ├── gcc-translation.yml
 │       └── navigation-audit.yml
 ├── AGENTS.md
-├── arch/
-│   ├── hostSoberano.md
-│   ├── readme.md
-│   └── README.md
 ├── CHECKLIST_REVISION_LOCAL.md
+├── LICENSE
+├── LICENSING-AI.md
+├── LINK_CHECK_REPORT.md
+├── README.md
+├── TREE.md
+├── arch/
+│   ├── README.md
+│   ├── hostSoberano.md
+│   └── readme.md
 ├── docs/
+│   ├── GNUpeD.md
+│   ├── Hurd.MD
+│   ├── ISOC23.md
+│   ├── NAVIGATION.md
+│   ├── README.md
 │   ├── about/
 │   │   └── author.md
 │   ├── arquitectura/
@@ -38,6 +48,7 @@
 │   │   ├── 15-hoja-maduracion.md
 │   │   └── README.md
 │   ├── gcc/
+│   │   ├── README.md
 │   │   ├── docs/
 │   │   │   ├── 00-portada-y-licencia.md
 │   │   │   ├── 01-lenguajes-soportados.md
@@ -68,6 +79,7 @@
 │   │   │   ├── 90-glosario-tecnico.md
 │   │   │   └── README.md
 │   │   ├── entregas/
+│   │   │   ├── README.md
 │   │   │   ├── entrega-02.md
 │   │   │   ├── entrega-03.md
 │   │   │   ├── entrega-04.md
@@ -77,8 +89,7 @@
 │   │   │   ├── entrega-08.md
 │   │   │   ├── entrega-09.md
 │   │   │   ├── entrega-10.md
-│   │   │   ├── entrega-11.md
-│   │   │   └── README.md
+│   │   │   └── entrega-11.md
 │   │   ├── meta/
 │   │   │   ├── changelog.md
 │   │   │   ├── informe-optimizacion.md
@@ -87,12 +98,9 @@
 │   │   ├── nuevos/
 │   │   │   └── _pendientes/
 │   │   │       └── readme.md
-│   │   ├── README.md
 │   │   └── scripts/
 │   │       └── build_pdf.sh
 │   ├── gestion-ramas.md
-│   ├── GNUpeD.md
-│   ├── Hurd.MD
 │   ├── identidad/
 │   │   ├── 07-xgnuped.md
 │   │   ├── 08-trilobytes.md
@@ -102,22 +110,15 @@
 │   │   ├── 12-usuario-alfa.md
 │   │   └── README.md
 │   ├── init_pid1/
+│   │   ├── README.md
 │   │   ├── initKernelDeps-dinit.md
 │   │   ├── initKernelDeps-openrc.md
 │   │   ├── initKernelDeps-runit.md
 │   │   ├── initKernelDeps-systemd.md
-│   │   ├── initKernelDeps-sysvinit.md
-│   │   └── README.md
+│   │   └── initKernelDeps-sysvinit.md
 │   ├── intelASMx86_64.md
 │   ├── intro.md
-│   ├── ISOC23.md
 │   ├── kernel/
-│   │   ├── config_0-9.md
-│   │   ├── config_a.md
-│   │   ├── config_b.md
-│   │   ├── config_c.md
-│   │   ├── config_d.md
-│   │   ├── config_e.md
 │   │   ├── CONFIG-F.md
 │   │   ├── CONFIG-G.md
 │   │   ├── CONFIG-H.md
@@ -139,10 +140,17 @@
 │   │   ├── CONFIG-X.md
 │   │   ├── CONFIG-Y.md
 │   │   ├── CONFIG-Z.md
-│   │   ├── init-pid1-kernel-capabilities.md
-│   │   └── README.md
+│   │   ├── README.md
+│   │   ├── config_0-9.md
+│   │   ├── config_a.md
+│   │   ├── config_b.md
+│   │   ├── config_c.md
+│   │   ├── config_d.md
+│   │   ├── config_e.md
+│   │   └── init-pid1-kernel-capabilities.md
 │   ├── kernelConfigCaps.md
 │   ├── laboratorios/
+│   │   ├── README.md
 │   │   ├── arch/
 │   │   │   └── README.md
 │   │   ├── gentoo/
@@ -150,7 +158,9 @@
 │   │   │   ├── 02-traza-kbuild.md
 │   │   │   ├── 03-traza-portage.md
 │   │   │   ├── 04-registro-evidencia.md
+│   │   │   ├── README.md
 │   │   │   ├── aula-gcc/
+│   │   │   │   ├── README.md
 │   │   │   │   ├── integracion-gentoo.md
 │   │   │   │   ├── manual/
 │   │   │   │   │   ├── 00-edicion-y-licencia.md
@@ -176,26 +186,32 @@
 │   │   │   │   │   ├── 03-18-generacion-codigo.md
 │   │   │   │   │   ├── 03-19-desarrolladores.md
 │   │   │   │   │   ├── 03-20-objetivos.md
+│   │   │   │   │   ├── 03-21-entorno.md
+│   │   │   │   │   ├── 03-22-cabeceras-precompiladas.md
+│   │   │   │   │   ├── 03-23-modulos-cpp.md
 │   │   │   │   │   ├── 03-introduccion.md
-│   │   │   │   │   ├── originales/
-│   │   │   │   │   │   ├── fdl.texi
-│   │   │   │   │   │   ├── Funding-Free-Software.md
-│   │   │   │   │   │   └── funding.texi
+│   │   │   │   │   ├── 04-comportamiento-c.md
+│   │   │   │   │   ├── 05-comportamiento-cpp.md
+│   │   │   │   │   ├── 06-extensiones-c.md
+│   │   │   │   │   ├── 07-funciones-integradas.md
+│   │   │   │   │   ├── 08-extensiones-cpp.md
+│   │   │   │   │   ├── 09-caracteristicas-objc.md
 │   │   │   │   │   ├── README.md
+│   │   │   │   │   ├── originales/
+│   │   │   │   │   │   ├── Funding-Free-Software.md
+│   │   │   │   │   │   ├── fdl.texi
+│   │   │   │   │   │   └── funding.texi
 │   │   │   │   │   └── registro-bloques.md
-│   │   │   │   ├── protocolo.md
-│   │   │   │   └── README.md
+│   │   │   │   └── protocolo.md
 │   │   │   ├── aula-general/
 │   │   │   │   └── README.md
-│   │   │   ├── g01/
-│   │   │   │   ├── config.h
-│   │   │   │   ├── demo.c
-│   │   │   │   ├── feature.h
-│   │   │   │   └── trace.sh
-│   │   │   └── README.md
+│   │   │   └── g01/
+│   │   │       ├── config.h
+│   │   │       ├── demo.c
+│   │   │       ├── feature.h
+│   │   │       └── trace.sh
 │   │   ├── lfs/
 │   │   │   └── README.md
-│   │   ├── README.md
 │   │   └── slackware/
 │   │       └── README.md
 │   ├── legacy/
@@ -209,26 +225,25 @@
 │   │   ├── 04-modelo-ecologico-rgba.md
 │   │   ├── 05-horizonte-identidad-temporal.md
 │   │   ├── EPILOGO.md
+│   │   ├── README.md
 │   │   ├── horizonte-alfabeth-hal9000.md
 │   │   ├── horizonte-arquetipado.md
-│   │   ├── README.md
 │   │   ├── volumen-i-britania-roma-commonwealth.md
 │   │   └── volumen-ii-commonwealth-del-silicio.md
-│   ├── NAVIGATION.md
 │   ├── notas/
+│   │   ├── README.md
 │   │   ├── continuidad-upstream-zalbyte.md
 │   │   ├── gcc/
+│   │   │   ├── README.md
 │   │   │   ├── arch.md
 │   │   │   ├── gentoo.md
 │   │   │   ├── lfs.md
-│   │   │   ├── README.md
 │   │   │   └── slackware.md
 │   │   ├── horizonte-hardware-zalty.md
 │   │   ├── kernel-fundamento-magnux.md
 │   │   ├── load-compatibilidad-xgnuped.md
 │   │   ├── metaconfiguracion-xgnuped.md
 │   │   ├── metodologia-investigacion.md
-│   │   ├── README.md
 │   │   └── registro-rectificaciones-rrpac.md
 │   ├── propuesta-tecnica/
 │   │   ├── 00-resumen-ejecutivo.md
@@ -237,29 +252,25 @@
 │   │   ├── 03-trilobytes-mediacion-spec.md
 │   │   ├── 04-alfa-observabilidad-spec.md
 │   │   ├── 04-sesion-rgba-spec.md
+│   │   ├── README.md
 │   │   ├── adr-0001-composicion-rgba.md
-│   │   ├── matriz-refundicion-rgba.md
-│   │   └── README.md
-│   ├── README.md
+│   │   └── matriz-refundicion-rgba.md
 │   ├── riscv.md
 │   ├── sovereignBoot.md
 │   ├── sysEntity.md
 │   └── sysKing.md
-├── LICENSE
-├── LICENSING-AI.md
-├── LINK_CHECK_REPORT.md
-├── README.md
 ├── scripts/
+│   ├── README.md
 │   ├── add-kernel-config-navigation.sh
-│   ├── audit-navigation.py
-│   └── README.md
+│   └── audit-navigation.py
 ├── tools/
 │   └── traduccion-gcc/
 │       ├── README.md
 │       ├── requirements.txt
 │       └── translate.py
-├── TREE.md
 └── zalty/
+    ├── ECOSISTEMA-Z.md
+    ├── MANIFESTO.md
     ├── capacitacion_sistemica.md
     ├── components/
     │   ├── Dernel/
@@ -284,9 +295,9 @@
     │   └── readme.md
     ├── fases/
     │   └── readme.md
-    ├── ECOSISTEMA-Z.md
     ├── identidades_zalty.md
     ├── initramfs/
+    │   ├── README.md
     │   ├── examples/
     │   │   └── boot-metal/
     │   │       ├── contracts/
@@ -324,12 +335,10 @@
     │   │   │       └── host_identity.h
     │   │   └── tests/
     │   │       └── run-qemu.sh
-    │   ├── readme.md
-    │   └── README.md
-    ├── MANIFESTO.md
+    │   └── readme.md
     ├── objetivos_zalty.md
     ├── presentacion.md
-    ├── reingenieria/
-    │   └── README.md
-    └── readme.md
+    ├── readme.md
+    └── reingenieria/
+        └── README.md
 ```

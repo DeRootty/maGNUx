@@ -728,4 +728,4 @@ Las cabeceras antiguas de sistemas C no declaraban un ámbito `extern "C" {…}`
 
 ---
 
-[Anterior: capítulo 7, Funciones integradas de GCC](07-funciones-integradas.md) · [Índice](README.md)
+[Anterior: capítulo 7, Funciones integradas de GCC](07-funciones-integradas.md) · [Índice](README.md) · [Siguiente: capítulo 9, Características de GNU Objective-C](09-caracteristicas-objc.md)
