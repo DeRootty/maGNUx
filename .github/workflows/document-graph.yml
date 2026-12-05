@@ -1,0 +1,40 @@
+name: Grafo documental maGNUx
+on:
+  push:
+    branches: [rectificacion-navegacion-integral]
+    paths:
+      - 'scripts/document-graph.py'
+      - '.github/workflows/document-graph.yml'
+permissions:
+  contents: write
+jobs:
+  graph:
+    if: github.ref == 'refs/heads/rectificacion-navegacion-integral'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - run: python3 -m pip install markdown-it-py==4.0.0 linkify-it-py==2.0.3
+      - run: python3 scripts/document-graph.py --apply --output document-graph-apply.json
+      - run: python3 scripts/document-graph.py --check --output document-graph.json
+      - name: Auditoría de enlaces sin HTTP externo
+        run: python3 scripts/audit-navigation.py --output navigation-internal.json
+        continue-on-error: true
+      - name: Conservar evidencia
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: document-graph
+          path: |
+            document-graph*.json
+            navigation-internal.json
+      - name: Publicar resultados solamente en rama de revisión
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u -- .
+          git diff --cached --quiet && exit 0
+          git commit -m "Documentación: enlazar todos los Markdown e índices de sección"
+          git push origin HEAD:refs/heads/rectificacion-navegacion-integral

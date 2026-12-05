@@ -30,7 +30,7 @@ Se añade [auditor de corpus](../../../../scripts/audit-gcc-corpus.py) y [flujo 
 
 ## Evidencia del auditor estructural
 
-[47533151983](https://github.com/DeRootty/maGNUx/actions/runs/47533151983) superado; [artefacto JSON](https://github.com/DeRootty/maGNUx/actions/runs/47533151983/artifacts/15937659845). 383 filas y fragmentos, 0 incidencias estructurales, 6445 marcadores explícitos de cola, 1 candidato ausente (FDL, GNU Free Documentation License) y 0 candidatos Markdown adicionales. Se restaura el marcador y se consolida el índice con el suplemento y colaboradores. Se solicita nueva comprobación mediante push; no se afirma su resultado antes de inspeccionarlo.
+[47533151983](https://github.com/DeRootty/maGNUx/actions/runs/47533151983) superado; artefacto JSON histórico ID `15937659845` (su URL directa devolvió HTTP 404 en la auditoría posterior; consultar el registro de la ejecución enlazada). 383 filas y fragmentos, 0 incidencias estructurales, 6445 marcadores explícitos de cola, 1 candidato ausente (FDL, GNU Free Documentation License) y 0 candidatos Markdown adicionales. Se restaura el marcador y se consolida el índice con el suplemento y colaboradores. Se solicita nueva comprobación mediante push; no se afirma su resultado antes de inspeccionarlo.
 
 ## Cierre de cobertura de índices GCC-R01.02
 
