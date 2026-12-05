@@ -4,6 +4,8 @@
 
 **Estado:** activo, 28-11-2026. Manual de estudio GCC 16.1.0; objetivo Linux 6.18.65 LTS y amd64. La versión real de GCC, binutils, fuentes vanilla/gentoo-sources, parches y perfil de Portage se registrará en cada ejecución. El catálogo CONFIG_* existente corresponde a 6.18.25; no se ha regenerado.
 
+[Catálogo de fichas](catalogo-fichas.md) · [Índice transversal inicial](indice-aplicabilidad.md).
+
 ## 1. Punto de partida y evidencia acreditada
 
 El [G01](../../laboratorios/gentoo/01-traza-gcc.md) documenta una prueba equivalente realizada el 27-11-2026 en **Debian, GCC 14.2.0-19, x86-64**, no en Gentoo ni con GCC 16.1.0. Al variar FEATURE de 0 a 1 se observó la inclusión de feature.h, cambio de dependencia y transformación del código resultante; se generaron volcados GIMPLE y optimized, ensamblador y objeto. No se auditó cada pasada; no se conservan aquí los artefactos brutos de aquella ejecución, ni se ha probado que el script publicado sea idéntico a lo ejecutado.

@@ -62,3 +62,6 @@ Los registros técnicos de cada aula son la fuente de avance granular. No duplic
 
 
 **Cierre GCC pendiente (05-12-2026):** cola 0001–0383 agotada. Completar traducción informativa GPLv3; cotejar todos los marcadores y los tres índices con Texinfo y HTML oficial (reconstrucción inicial publicada); revisar traducción íntegra, introducción, referencias, ejemplos, incidencias, licencia GFDL y navegación. Refundición de cuadernos e índice transversal después del cierre editorial, sin presentar hipótesis como evidencia. Véase [registro vivo](../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md).
+
+
+**Programa aprobado GCC-R01:** [registro de rectificaciones](../laboratorios/gentoo/aula-gcc/rectificaciones-r01.md). El catálogo consolidado y la matriz inicial de aplicabilidad están publicados; quedan revisión sustantiva y certificación.

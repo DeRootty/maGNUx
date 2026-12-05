@@ -4,6 +4,8 @@
 
 **Primera revisión:** 28 de noviembre de 2026. **Referencia:** GCC 16.1.0, edición española de estudio aún incompleta. Corte documental: commit [942fddf](https://github.com/DeRootty/maGNUx/commit/942fddf67f276789b576868d41418673cdbc6864), antes de abrir este cuaderno; cola procesada 0001–0020 de 383, siguiente 0021. No se modifica la traducción por introducir interpretaciones propias. La [edición y licencia](../../laboratorios/gentoo/aula-gcc/manual/00-edicion-y-licencia.md) rige la obra traducida; estas notas son elaboración independiente de maGNUx, asistida por IA.
 
+[Catálogo consolidado de 208 fichas](catalogo-fichas.md) · [Índice transversal inicial de aplicabilidad a maGNUx](indice-aplicabilidad.md).
+
 ## Cuadernos por laboratorio
 
 | Laboratorio | Cuaderno | Estado |
