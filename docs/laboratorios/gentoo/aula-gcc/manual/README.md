@@ -40,7 +40,7 @@ Las observaciones de investigación de maGNUx se registran fuera del texto tradu
 | [Licencia Pública General de GNU](gpl-informativa.md) | Original íntegro y traducción informativa adicional publicada (0370–0373); revisión pendiente |
 | [Licencia de Documentación Libre de GNU](gfdl-informativa.md) | [Original íntegro](originales/fdl.texi) y traducción informativa adicional de las secciones 0–11 y apéndice, 0374–0376; revisión pendiente |
 | [Colaboradores de GCC](colaboradores.md) | Traducción directa completa según cola, 0377–0381; 502 entradas; revisión pendiente |
-| [Apéndice A — Índices](indices.md) | Texto traducido, bloque 0382; reconstrucción provisional de 6443 ocurrencias, cotejo y recuperación de marcadores pendientes |
+| [Apéndice A — Índices](indices.md) | Texto traducido, bloque 0382; reconstrucción consolidada de 6573 ocurrencias explícitas, cotejo con índice generado pendiente |
 
 ## Capítulo 3: opciones de GCC
 
@@ -74,4 +74,4 @@ Las observaciones de investigación de maGNUx se registran fuera del texto tradu
 
 Los títulos pendientes no enlazan a archivos ficticios. El [índice original completo](https://gcc.gnu.org/onlinedocs/gcc-16.1.0/gcc/) conserva el acceso a las subdivisiones de cada capítulo. Los ejercicios y las referencias a Kbuild/Portage se encuentran en la [adaptación experimental](../integracion-gentoo.md).
 
-**Corte operativo GCC-R01, 05-12-2026:** 383/383 bloques atendidos, con traducción de su texto visible o preservación de metadatos cuando no hay prosa, incluidas las traducciones adicionales no oficiales de GPLv3 y GFDL. Índices provisionales y suplemento publicados, pendientes de cotejo global. Cero fragmentos por recibir; no equivale a una traducción íntegra certificada. Véase [programa de rectificaciones](../rectificaciones-r01.md).
+**Corte operativo GCC-R01, 05-12-2026:** 383/383 bloques atendidos, con traducción de su texto visible o preservación de metadatos cuando no hay prosa, incluidas las traducciones adicionales no oficiales de GPLv3 y GFDL. Índices consolidados de marcadores explícitos publicados (6573 ocurrencias, 6078 claves sumadas por categoría), pendientes de cotejo global con Texinfo/HTML. Cero fragmentos por recibir; no equivale a una traducción íntegra certificada. Véase [programa de rectificaciones](../rectificaciones-r01.md).

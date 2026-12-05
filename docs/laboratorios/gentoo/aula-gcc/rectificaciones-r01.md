@@ -7,9 +7,9 @@ Aprobado por el autor el 05-12-2026. Base auditada: [bd6ef4f6](https://github.co
 | ID | Trabajo | Estado / evidencia |
 |---|---|---|
 | GCC-R01.01 | Traducción íntegra informativa GPLv3 | Publicada: [cuatro partes](manual/gpl-informativa.md), original inglés intacto; revisión humana y cotejo pendientes. |
-| GCC-R01.02 | Recuperación y cotejo de índices | Parcial: [suplemento](manual/indices-suplemento.md), 128 ocurrencias explícitas adicionales; faltan cotejo global e integración. |
+| GCC-R01.02 | Recuperación y cotejo de índices | Consolidado: [índices](manual/indices.md), 6573 ocurrencias explícitas, 6078 claves por índice; falta equivalencia con índices generados y traducción conceptual. |
 | GCC-R01.03 | Auditor de navegación | Implementado: [3128697f](https://github.com/DeRootty/maGNUx/commit/3128697f22ea13e0f9ad91ba03fb563df3d4ec97); ejecución [47532005670](https://github.com/DeRootty/maGNUx/actions/runs/47532005670), selftest superado; 6613 referencias Git verificadas, 70 incertidumbres globales, 51 en GCC; cero roturas notificadas. |
-| GCC-R01.04 | Cotejo bilingüe integral | Parcial: muestra 0365–0367, 0369, 0382–0383; faltan capítulos restantes, ejemplos, referencias y opciones. |
+| GCC-R01.04 | Cotejo bilingüe integral | Parcial: control estructural 383/383 sin incidencias y muestra 0365–0367, 0369, 0382–0383; falta cotejo bilingüe completo. |
 | GCC-R01.05 | Atribuciones y condiciones GFDL 4 A–O | Parcial: [matriz de auditoría](manual/auditoria-gfdl.md), historial y aviso de modificaciones ajustados; confirmación de autoría y cotejo integral pendientes. |
 | GCC-R01.06 | Refundición de protocolo | Publicado: [protocolo vigente](protocolo.md) y [archivo histórico](protocolo-historico.md). |
 | GCC-R01.07 | Refundición de 208 fichas | Parcial: [catálogo consolidado](../../../notas/gcc/catalogo-fichas.md), 208 IDs preservados; revisión sustantiva pendiente. |
@@ -27,3 +27,7 @@ Ejecución 47532005670: 299 Markdown analizados, 10514 enlaces, 6613 referencias
 ## Control estructural repetible
 
 Se añade [auditor de corpus](../../../../scripts/audit-gcc-corpus.py) y [flujo independiente](../../../../.github/workflows/gcc-corpus-audit.yml): compara los 383 IDs, cabeceras, intervalos y destinos con la exportación inmutable; inventaría candidatos de discrepancia entre marcadores explícitos de Texinfo y comentarios Markdown por destino. No certifica equivalencia de índices ni prosa; los candidatos requieren revisión. También se corrige el tratamiento de raíces de revisiones Git y se formatean literales de archivo/registro para evitar falsos enlaces. Las pruebas y auditorías se consideran pendientes hasta inspeccionar sus ejecuciones.
+
+## Evidencia del auditor estructural
+
+[47533151983](https://github.com/DeRootty/maGNUx/actions/runs/47533151983) superado; [artefacto JSON](https://github.com/DeRootty/maGNUx/actions/runs/47533151983/artifacts/15937659845). 383 filas y fragmentos, 0 incidencias estructurales, 6445 marcadores explícitos de cola, 1 candidato ausente (FDL, GNU Free Documentation License) y 0 candidatos Markdown adicionales. Se restaura el marcador y se consolida el índice con el suplemento y colaboradores. Se solicita nueva comprobación mediante push; no se afirma su resultado antes de inspeccionarlo.

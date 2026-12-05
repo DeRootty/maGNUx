@@ -485,3 +485,8 @@ Los dos adjuntos coinciden por hash Git con la exportación fijada 4e751e8eff013
 ## GCC-R01.01 — traducción adicional GPLv3 (05-12-2026)
 
 Los bloques 0370–0373 se traducen en cuatro archivos navegables, desde el preámbulo hasta las secciones 0–17 y las instrucciones de aplicación a programas nuevos, incluidos los avisos de ejemplo. Se conserva el blob inglés 4193d6fd55d4a590aa0a6cfcf6dbe88f65ddbeaa sin modificaciones. Se verifican los 18 encabezados normativos, no se declara revisión jurídica ni cotejo independiente íntegro. Los estados de cortes históricos anteriores no son los vigentes. La cola completa se ha atendido; faltan cotejo de traducciones, índices, licencias y revisión humana.
+
+
+## GCC-R01.02/04 — control estructural e índices consolidados
+
+Ejecución [47533151983](https://github.com/DeRootty/maGNUx/actions/runs/47533151983): 383 filas, 383 fragmentos de exportación, 383 comprobaciones y cero incidencias estructurales; 6445 marcadores explícitos de cola, un candidato ausente (FDL). Se restaura este marcador y se incorpora al índice junto al de colaboradores ya preservado y los 128 del suplemento externo a la cola. Total consolidado: 6573 ocurrencias, 6078 claves sumadas por índice; no se certifica expansión Texinfo ni fidelidad bilingüe. La comprobación de la restauración queda sujeta a la ejecución del nuevo commit.

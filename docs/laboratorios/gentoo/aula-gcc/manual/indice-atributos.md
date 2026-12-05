@@ -1,13 +1,10 @@
-# Índice de atributos de extensiones gnu — reconstrucción provisional
+# Índice de atributos GNU
 
-> [Apéndice A](indices.md) · [Manual](README.md)
+> [Apéndice A](indices.md) · [Manual](README.md) · [Suplemento y procedencia](indices-suplemento.md)
 
-**Estado:** recuperación de marcadores de índice presentes en comentarios Markdown de la revisión [21671b7a](https://github.com/DeRootty/maGNUx/commit/21671b7a30635e6f5f907ddeb98c20bb7f875130), más la entrada de introducción del bloque 0383 cuando corresponde. No equivale al índice completo generado por Texinfo. Términos originales conservados (incluido marcado Texinfo cuando existe); no se inventan entradas ausentes ni se declara traducido el vocabulario de índices. Las referencias enlazan a líneas del texto fuente Markdown en revisión fija, no a páginas de una edición impresa. Revisar formas condicionales, marcadores ausentes, ordenación y correspondencia con HTML oficial.
+**GCC-R01.02 — reconstrucción consolidada de marcadores explícitos.** Referencias históricas a líneas Markdown verificables y referencias adicionales a secciones traducidas con línea del Texinfo original indicada. Se conservan las claves literales y todas las ocurrencias; no se certifica expansión Texinfo, índices implícitos, traducción conceptual ni correspondencia completa con HTML oficial.
 
-**Entradas recuperadas:** 460 ocurrencias; 458 claves distintas dentro de este índice. 
-
-
-## C
+**460 ocurrencias, 458 claves distintas.**
 
 - `@code{abi_tag}` — [08-extensiones-cpp:344](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/08-extensiones-cpp.md?plain=1#L344)
 - `@code{absdata}, AVR` — [06-extensiones-c:5041](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L5041)

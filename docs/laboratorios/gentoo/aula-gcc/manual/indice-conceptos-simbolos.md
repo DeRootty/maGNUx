@@ -1,13 +1,10 @@
-# Índice de conceptos y símbolos — reconstrucción provisional
+# Índice de conceptos y símbolos
 
-> [Apéndice A](indices.md) · [Manual](README.md)
+> [Apéndice A](indices.md) · [Manual](README.md) · [Suplemento y procedencia](indices-suplemento.md)
 
-**Estado:** recuperación de marcadores de índice presentes en comentarios Markdown de la revisión [21671b7a](https://github.com/DeRootty/maGNUx/commit/21671b7a30635e6f5f907ddeb98c20bb7f875130), más la entrada de introducción del bloque 0383 cuando corresponde. No equivale al índice completo generado por Texinfo. Términos originales conservados (incluido marcado Texinfo cuando existe); no se inventan entradas ausentes ni se declara traducido el vocabulario de índices. Las referencias enlazan a líneas del texto fuente Markdown en revisión fija, no a páginas de una edición impresa. Revisar formas condicionales, marcadores ausentes, ordenación y correspondencia con HTML oficial.
+**GCC-R01.02 — reconstrucción consolidada de marcadores explícitos.** Referencias históricas a líneas Markdown verificables y referencias adicionales a secciones traducidas con línea del Texinfo original indicada. Se conservan las claves literales y todas las ocurrencias; no se certifica expansión Texinfo, índices implícitos, traducción conceptual ni correspondencia completa con HTML oficial.
 
-**Entradas recuperadas:** 1316 ocurrencias; 1281 claves distintas dentro de este índice. 
-
-
-## Otros
+**1406 ocurrencias, 1366 claves distintas.**
 
 - `__atomic builtins` — [07-funciones-integradas:2570](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L2570)
 - `__builtin___memcpy_chk` — [07-funciones-integradas:3051](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L3051)
@@ -31,20 +28,15 @@
 - `__builtin_shufflevector` — [07-funciones-integradas:2463](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L2463)
 - `__builtin_speculation_safe_value` — [07-funciones-integradas:84](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L84)
 - `__extension__` — [06-extensiones-c:14584](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L14584)
+- `__STDC_HOSTED__` — [02-estandares (Texinfo standards.texi:59)](02-estandares.md)
 - `__sync builtins` — [07-funciones-integradas:2905](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L2905)
 - `_Countof` — [06-extensiones-c:14137](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L14137)
-- `_Exit` — [07-funciones-integradas:86](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L86)
 - `_exit` — [07-funciones-integradas:88](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L88)
+- `_Exit` — [07-funciones-integradas:86](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L86)
 - `_Maxof` — [06-extensiones-c:14162](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L14162)
 - `_Minof` — [06-extensiones-c:14164](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L14164)
 - `.sdata/.sdata2 references (PowerPC)` — [03-20-objetivos:12508](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L12508)
-
-## A
-
 - `@acronym{TLS}` — [06-extensiones-c:9733](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L9733)
-
-## C
-
 - `@code{__auto_type} in GNU C` — [06-extensiones-c:14114](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L14114)
 - `@code{__complex__} keyword` — [06-extensiones-c:112](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L112)
 - `@code{__declspec}` — [06-extensiones-c:5985](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L5985)
@@ -181,18 +173,12 @@
 - `@command{gprof}` — [03-13-instrumentacion:25](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-13-instrumentacion.md?plain=1#L25)
 - `@command{make}` — [03-14-preprocesador:91](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-14-preprocesador.md?plain=1#L91)
 - `@command{prof}` — [03-13-instrumentacion:24](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-13-instrumentacion.md?plain=1#L24)
-
-## O
-
 - `@option{-lgcc}, use with @option{-nodefaultlibs}` — [03-16-enlace:175](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-16-enlace.md?plain=1#L175)
 - `@option{-lgcc}, use with @option{-nostdlib}` — [03-16-enlace:172](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-16-enlace.md?plain=1#L172)
 - `@option{-march} feature modifiers` — [03-20-objetivos:521](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L521)
 - `@option{-mcpu} feature modifiers` — [03-20-objetivos:523](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L523)
 - `@option{-nodefaultlibs} and unresolved references` — [03-16-enlace:176](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-16-enlace.md?plain=1#L176)
 - `@option{-nostdlib} and unresolved references` — [03-16-enlace:173](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-16-enlace.md?plain=1#L173)
-
-## S
-
 - `@samp{_} in variables in macros` — [06-extensiones-c:14053](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L14053)
 - `@samp{-} in constraint` — [06-extensiones-c:11987](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L11987)
 - `@samp{:} in constraint` — [06-extensiones-c:11868](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L11868)
@@ -205,8 +191,8 @@
 - `@samp{0} in constraint` — [06-extensiones-c:11816](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L11816)
 - `@samp{E} in constraint` — [06-extensiones-c:11756](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L11756)
 - `@samp{F} in constraint` — [06-extensiones-c:11764](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L11764)
-- `@samp{G} in constraint` — [06-extensiones-c:11772](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L11772)
 - `@samp{g} in constraint` — [06-extensiones-c:11794](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L11794)
+- `@samp{G} in constraint` — [06-extensiones-c:11772](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L11772)
 - `@samp{H} in constraint` — [06-extensiones-c:11774](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L11774)
 - `@samp{i} in constraint` — [06-extensiones-c:11732](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L11732)
 - `@samp{I} in constraint` — [06-extensiones-c:11748](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L11748)
@@ -218,15 +204,9 @@
 - `@samp{s} in constraint` — [06-extensiones-c:11782](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L11782)
 - `@samp{V} in constraint` — [06-extensiones-c:11688](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L11688)
 - `@samp{X} in constraint` — [06-extensiones-c:11802](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L11802)
-
-## Otros
-
 - `#pragma implementation` — [08-extensiones-cpp:200](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/08-extensiones-cpp.md?plain=1#L200)
 - `#pragma interface` — [08-extensiones-cpp:190](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/08-extensiones-cpp.md?plain=1#L190)
 - `$` — [06-extensiones-c:14526](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L14526)
-
-## A
-
 - `AArch64 code generation attributes` — [06-extensiones-c:4162](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L4162)
 - `AArch64 Options` — [03-20-objetivos:106](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L106)
 - `ABI` — [10-compatibilidad-binaria:15](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/10-compatibilidad-binaria.md?plain=1#L15)
@@ -242,6 +222,7 @@
 - `acospi` — [07-funciones-integradas:106](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L106)
 - `acospif` — [07-funciones-integradas:108](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L108)
 - `acospil` — [07-funciones-integradas:110](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L110)
+- `Ada` — [01-lenguajes (Texinfo frontends.texi:11)](01-lenguajes.md) · [01-lenguajes (Texinfo frontends.texi:41)](01-lenguajes.md)
 - `additional floating types` — [06-extensiones-c:163](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L163)
 - `address constraints` — [06-extensiones-c:11854](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L11854)
 - `address of a label` — [06-extensiones-c:13835](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L13835)
@@ -255,7 +236,12 @@
 - `Allow nesting in an interrupt handler on the Blackfin processor` — [06-extensiones-c:5144](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L5144)
 - `alternate keywords` — [06-extensiones-c:14568](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L14568)
 - `AMD GCN Options` — [03-20-objetivos:1098](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L1098)
+- `AMD1` — [02-estandares (Texinfo standards.texi:54)](02-estandares.md)
+- `ANSI C` — [02-estandares (Texinfo standards.texi:16)](02-estandares.md)
+- `ANSI C standard` — [02-estandares (Texinfo standards.texi:15)](02-estandares.md)
+- `ANSI C89` — [02-estandares (Texinfo standards.texi:17)](02-estandares.md)
 - `ANSI support` — [03-04-dialecto-c:18](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-04-dialecto-c.md?plain=1#L18)
+- `ANSI X3.159-1989` — [02-estandares (Texinfo standards.texi:19)](02-estandares.md)
 - `apostrophes` — [15-problemas-gcc:138](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/15-problemas-gcc.md?plain=1#L138)
 - `application binary interface` — [10-compatibilidad-binaria:16](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/10-compatibilidad-binaria.md?plain=1#L16)
 - `ARC options` — [03-20-objetivos:1276](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L1276)
@@ -300,9 +286,6 @@
 - `autoincrement/decrement addressing` — [06-extensiones-c:11682](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L11682)
 - `automatic @code{inline} for C++ member fns` — [06-extensiones-c:10067](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L10067)
 - `AVR Options` — [03-20-objetivos:3107](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L3107)
-
-## B
-
 - `Backwards Compatibility` — [08-extensiones-cpp:713](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/08-extensiones-cpp.md?plain=1#L713)
 - `base class members` — [15-problemas-gcc:399](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/15-problemas-gcc.md?plain=1#L399)
 - `base type of an @code{enum}` — [06-extensiones-c:14247](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L14247)
@@ -329,14 +312,17 @@
 - `byte order` — [06-extensiones-c:3094](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L3094)
 - `byte-swapping builtins` — [07-funciones-integradas:1596](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L1596)
 - `bzero` — [07-funciones-integradas:164](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L164)
-
-## C
-
+- `C compilation options` — [03-introduccion (Texinfo invoke.texi:82)](03-introduccion.md)
+- `C intermediate output, nonexistent` — [01-lenguajes (Texinfo frontends.texi:54)](01-lenguajes.md)
 - `C language extensions` — [06-extensiones-c:19](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L19)
 - `C language, traditional` — [03-14-preprocesador:443](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-14-preprocesador.md?plain=1#L443)
 - `C library function builtins` — [07-funciones-integradas:70](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L70)
+- `C standard` — [02-estandares (Texinfo standards.texi:13)](02-estandares.md)
 - `C standard attributes` — [06-extensiones-c:8858](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L8858)
+- `C standards` — [02-estandares (Texinfo standards.texi:14)](02-estandares.md)
 - `C-SKY Options` — [03-20-objetivos:4402](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L4402)
+- `c++` — [03-03-compilar-cpp (Texinfo invoke.texi:2428)](03-03-compilar-cpp.md)
+- `C++` — [01-lenguajes (Texinfo frontends.texi:42)](01-lenguajes.md)
 - `C++ comments` — [06-extensiones-c:14465](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L14465)
 - `C++ Compiled Module Interface` — [03-23-modulos-cpp:136](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-23-modulos-cpp.md?plain=1#L136)
 - `C++ interface and implementation headers` — [08-extensiones-cpp:182](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/08-extensiones-cpp.md?plain=1#L182)
@@ -347,10 +333,23 @@
 - `C++ Module Preprocessing` — [03-23-modulos-cpp:115](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-23-modulos-cpp.md?plain=1#L115)
 - `C++ options, command-line` — [03-05-dialecto-cpp:11](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-05-dialecto-cpp.md?plain=1#L11)
 - `C++ pragmas, effect on inlining` — [08-extensiones-cpp:222](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/08-extensiones-cpp.md?plain=1#L222)
+- `C++ source file suffixes` — [03-03-compilar-cpp (Texinfo invoke.texi:2414)](03-03-compilar-cpp.md)
 - `C++ standard attributes` — [06-extensiones-c:8859](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L8859)
 - `C++ static data, declaring and defining` — [15-problemas-gcc:289](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/15-problemas-gcc.md?plain=1#L289)
 - `C++11 memory model` — [07-funciones-integradas:2568](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L2568)
+- `C11` — [02-estandares (Texinfo standards.texi:36)](02-estandares.md)
+- `C17` — [02-estandares (Texinfo standards.texi:40)](02-estandares.md)
+- `C1X` — [02-estandares (Texinfo standards.texi:38)](02-estandares.md)
+- `C23` — [02-estandares (Texinfo standards.texi:42)](02-estandares.md)
+- `C2X` — [02-estandares (Texinfo standards.texi:44)](02-estandares.md)
+- `C2Y` — [02-estandares (Texinfo standards.texi:46)](02-estandares.md)
 - `C6X Options` — [03-20-objetivos:4153](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L4153)
+- `C89` — [02-estandares (Texinfo standards.texi:18)](02-estandares.md)
+- `C90` — [02-estandares (Texinfo standards.texi:26)](02-estandares.md)
+- `C94` — [02-estandares (Texinfo standards.texi:28)](02-estandares.md)
+- `C95` — [02-estandares (Texinfo standards.texi:30)](02-estandares.md)
+- `C99` — [02-estandares (Texinfo standards.texi:32)](02-estandares.md)
+- `C9X` — [02-estandares (Texinfo standards.texi:34)](02-estandares.md)
 - `cabs` — [07-funciones-integradas:166](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L166)
 - `cabsf` — [07-funciones-integradas:168](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L168)
 - `cabsl` — [07-funciones-integradas:170](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L170)
@@ -411,16 +410,20 @@
 - `clog10l` — [07-funciones-integradas:262](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L262)
 - `clogf` — [07-funciones-integradas:254](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L254)
 - `clogl` — [07-funciones-integradas:256](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L256)
+- `COBOL` — [01-lenguajes (Texinfo frontends.texi:43)](01-lenguajes.md) · [02-estandares (Texinfo standards.texi:352)](02-estandares.md)
 - `code generation conventions` — [03-18-generacion-codigo:15](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-18-generacion-codigo.md?plain=1#L15)
 - `code, mixed with declarations` — [06-extensiones-c:14444](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L14444)
 - `cold functions and code regions` — [06-extensiones-c:1611](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L1611)
+- `command options` — [03-introduccion (Texinfo invoke.texi:66)](03-introduccion.md)
 - `comments, C++ style` — [06-extensiones-c:14467](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L14467)
 - `common storage` — [06-extensiones-c:1635](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L1635)
 - `comparison of signed and unsigned values, warning` — [03-09-advertencias:2820](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-09-advertencias.md?plain=1#L2820)
 - `compilation statistics` — [03-19-desarrolladores:21](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-19-desarrolladores.md?plain=1#L21)
 - `compiler bugs, reporting` — [16-comunicacion-errores:43](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/16-comunicacion-errores.md?plain=1#L43)
+- `compiler compared to C++ preprocessor` — [01-lenguajes (Texinfo frontends.texi:52)](01-lenguajes.md)
 - `compiler options, C++` — [03-05-dialecto-cpp:10](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-05-dialecto-cpp.md?plain=1#L10)
 - `compiler options, Objective-C and Objective-C++` — [03-06-dialectos-objc:10](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-06-dialectos-objc.md?plain=1#L10)
+- `compiler version, specifying` — [03-introduccion (Texinfo invoke.texi:92)](03-introduccion.md)
 - `COMPILER_PATH` — [03-21-entorno:124](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-21-entorno.md?plain=1#L124)
 - `complex conjugation` — [06-extensiones-c:145](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L145)
 - `complex numbers` — [06-extensiones-c:110](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L110)
@@ -439,6 +442,7 @@
 - `constraints, machine specific` — [06-extensiones-c:12015](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L12015)
 - `constructing calls` — [07-funciones-integradas:2118](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L2118)
 - `constructor expressions` — [06-extensiones-c:787](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L787)
+- `contributors` — [colaboradores-0377:7](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/colaboradores-0377.md?plain=1#L7)
 - `copysign` — [07-funciones-integradas:270](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L270)
 - `copysignf` — [07-funciones-integradas:272](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L272)
 - `copysignl` — [07-funciones-integradas:274](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L274)
@@ -463,6 +467,7 @@
 - `crealf` — [07-funciones-integradas:308](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L308)
 - `creall` — [07-funciones-integradas:310](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L310)
 - `CRIS Options` — [03-20-objetivos:4221](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L4221)
+- `cross compiling` — [03-introduccion (Texinfo invoke.texi:89)](03-introduccion.md)
 - `csin` — [07-funciones-integradas:312](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L312)
 - `csinf` — [07-funciones-integradas:314](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L314)
 - `csinh` — [07-funciones-integradas:316](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L316)
@@ -480,9 +485,7 @@
 - `ctanl` — [07-funciones-integradas:340](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L340)
 - `CXX_MODULE_MAPPER @r{environment variable}` — [03-05-dialecto-cpp:515](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-05-dialecto-cpp.md?plain=1#L515)
 - `Cygwin and MinGW Options` — [03-20-objetivos:4686](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L4686)
-
-## D
-
+- `D` — [01-lenguajes (Texinfo frontends.texi:12)](01-lenguajes.md)
 - `Darwin options` — [03-20-objetivos:4786](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L4786)
 - `dcgettext` — [07-funciones-integradas:342](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L342)
 - `deallocating variable length arrays` — [06-extensiones-c:430](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L430)
@@ -523,9 +526,6 @@
 - `dremf` — [07-funciones-integradas:348](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L348)
 - `dreml` — [07-funciones-integradas:350](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L350)
 - `dump options` — [03-19-desarrolladores:20](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-19-desarrolladores.md?plain=1#L20)
-
-## E
-
 - `earlyclobber operand` — [06-extensiones-c:11957](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L11957)
 - `eBPF Options` — [03-20-objetivos:5556](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L5556)
 - `eight-bit data on the H8/300, H8/300H, and H8S` — [06-extensiones-c:5390](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L5390)
@@ -567,9 +567,6 @@
 - `extensions, C++ language` — [08-extensiones-cpp:17](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/08-extensiones-cpp.md?plain=1#L17)
 - `external declaration scope` — [15-problemas-gcc:133](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/15-problemas-gcc.md?plain=1#L133)
 - `extra NOP instructions at the function entry point` — [06-extensiones-c:2981](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L2981)
-
-## F
-
 - `fabs` — [07-funciones-integradas:390](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L390)
 - `fabsf` — [07-funciones-integradas:392](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L392)
 - `fabsl` — [07-funciones-integradas:394](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L394)
@@ -578,7 +575,9 @@
 - `fdim` — [07-funciones-integradas:396](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L396)
 - `fdimf` — [07-funciones-integradas:398](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L398)
 - `fdiml` — [07-funciones-integradas:400](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L400)
+- `FDL, GNU Free Documentation License` — [GFDL (Texinfo fdl.texi:44)](gfdl-informativa.md#bloque-0374)
 - `ffs` — [07-funciones-integradas:402](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L402)
+- `file name suffix` — [03-02-tipo-salida (Texinfo invoke.texi:1611)](03-02-tipo-salida.md)
 - `file names` — [03-16-enlace:16](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-16-enlace.md?plain=1#L16)
 - `fixed-point types` — [06-extensiones-c:290](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L290)
 - `fixit-delete GCC_COLORS @r{capability}` — [03-08-formato-diagnosticos:168](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-08-formato-diagnosticos.md?plain=1#L168)
@@ -602,6 +601,7 @@
 - `fmodf` — [07-funciones-integradas:430](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L430)
 - `fmodl` — [07-funciones-integradas:432](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L432)
 - `fnname GCC_COLORS @r{capability}` — [03-08-formato-diagnosticos:150](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-08-formato-diagnosticos.md?plain=1#L150)
+- `Fortran` — [01-lenguajes (Texinfo frontends.texi:13)](01-lenguajes.md)
 - `forward declaration of an @code{enum}` — [06-extensiones-c:14251](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L14251)
 - `forwarding calls` — [07-funciones-integradas:2120](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L2120)
 - `fprintf` — [07-funciones-integradas:434](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L434)
@@ -610,6 +610,8 @@
 - `fputs_unlocked` — [07-funciones-integradas:440](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L440)
 - `FR30 Options` — [03-20-objetivos:5765](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L5765)
 - `free` — [07-funciones-integradas:442](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L442)
+- `freestanding environment` — [02-estandares (Texinfo standards.texi:56)](02-estandares.md)
+- `freestanding implementation` — [02-estandares (Texinfo standards.texi:55)](02-estandares.md)
 - `frexp` — [07-funciones-integradas:444](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L444)
 - `frexpf` — [07-funciones-integradas:446](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L446)
 - `frexpl` — [07-funciones-integradas:448](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L448)
@@ -657,15 +659,16 @@
 - `functions that take file descriptor arguments` — [06-extensiones-c:1950](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L1950)
 - `functions whose return value must be used` — [06-extensiones-c:3896](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L3896)
 - `functions with @code{printf}, @code{scanf}, @code{strftime} or @code{strfmon} style arguments` — [06-extensiones-c:1997](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L1997)
-
-## G
-
+- `g++` — [03-03-compilar-cpp (Texinfo invoke.texi:2427)](03-03-compilar-cpp.md)
+- `G++` — [01-lenguajes (Texinfo frontends.texi:44)](01-lenguajes.md)
 - `gamma` — [07-funciones-integradas:452](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L452)
 - `gamma_r` — [07-funciones-integradas:458](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L458)
 - `gammaf` — [07-funciones-integradas:454](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L454)
 - `gammaf_r` — [07-funciones-integradas:460](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L460)
 - `gammal` — [07-funciones-integradas:456](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L456)
 - `gammal_r` — [07-funciones-integradas:462](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L462)
+- `GCC` — [01-lenguajes (Texinfo frontends.texi:8)](01-lenguajes.md)
+- `GCC command options` — [03-introduccion (Texinfo invoke.texi:65)](03-introduccion.md)
 - `GCC_COLORS @r{environment variable}` — [03-08-formato-diagnosticos:59](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-08-formato-diagnosticos.md?plain=1#L59)
 - `GCC_COMPARE_DEBUG` — [03-21-entorno:95](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-21-entorno.md?plain=1#L95)
 - `GCC_DIAGNOSTICS_LOG` — [03-21-entorno:85](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-21-entorno.md?plain=1#L85)
@@ -676,12 +679,14 @@
 - `global offset table` — [03-18-generacion-codigo:354](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-18-generacion-codigo.md?plain=1#L354)
 - `global register after @code{longjmp}` — [06-extensiones-c:13339](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L13339)
 - `global register variables` — [06-extensiones-c:13283](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L13283)
+- `GNAT` — [01-lenguajes (Texinfo frontends.texi:45)](01-lenguajes.md)
 - `GNU attribute syntax` — [06-extensiones-c:8861](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L8861)
 - `GNU attributes` — [06-extensiones-c:1139](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L1139)
+- `GNU C Compiler` — [01-lenguajes (Texinfo frontends.texi:10)](01-lenguajes.md)
+- `GNU Compiler Collection` — [01-lenguajes (Texinfo frontends.texi:9)](01-lenguajes.md)
+- `Go` — [01-lenguajes (Texinfo frontends.texi:14)](01-lenguajes.md)
 - `goto with computed label` — [06-extensiones-c:13833](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L13833)
-
-## H
-
+- `grouping options` — [03-introduccion (Texinfo invoke.texi:102)](03-introduccion.md)
 - `half-precision floating point` — [06-extensiones-c:208](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L208)
 - `hard registers in constraint` — [06-extensiones-c:11722](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L11722)
 - `hardened boolean types` — [06-extensiones-c:2095](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L2095)
@@ -690,16 +695,14 @@
 - `highlight-a GCC_COLORS @r{capability}` — [03-08-formato-diagnosticos:216](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-08-formato-diagnosticos.md?plain=1#L216)
 - `highlight-b GCC_COLORS @r{capability}` — [03-08-formato-diagnosticos:217](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-08-formato-diagnosticos.md?plain=1#L217)
 - `highlight, color` — [03-08-formato-diagnosticos:58](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-08-formato-diagnosticos.md?plain=1#L58)
-- `hosted environment` — [03-04-dialecto-c:195](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-04-dialecto-c.md?plain=1#L195) · [03-04-dialecto-c:246](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-04-dialecto-c.md?plain=1#L246)
+- `hosted environment` — [03-04-dialecto-c:195](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-04-dialecto-c.md?plain=1#L195) · [03-04-dialecto-c:246](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-04-dialecto-c.md?plain=1#L246) · [02-estandares (Texinfo standards.texi:58)](02-estandares.md)
+- `hosted implementation` — [02-estandares (Texinfo standards.texi:57)](02-estandares.md)
 - `hot functions and code regions` — [06-extensiones-c:1612](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L1612)
 - `HPPA Options` — [03-20-objetivos:6293](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L6293)
 - `huge value builtins` — [07-funciones-integradas:976](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L976)
 - `hypot` — [07-funciones-integradas:466](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L466)
 - `hypotf` — [07-funciones-integradas:468](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L468)
 - `hypotl` — [07-funciones-integradas:470](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L470)
-
-## I
-
 - `IA-64 Options` — [03-20-objetivos:6536](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L6536)
 - `IA64 atomic memory access builtins` — [07-funciones-integradas:2903](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L2903)
 - `IBM RS/6000 and PowerPC Options` — [03-20-objetivos:11785](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L11785)
@@ -738,11 +741,13 @@
 - `integer arithmetic overflow checking builtins` — [07-funciones-integradas:1810](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L1810)
 - `integrating function code` — [06-extensiones-c:10022](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L10022)
 - `interface and implementation headers, C++` — [08-extensiones-cpp:180](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/08-extensiones-cpp.md?plain=1#L180)
+- `intermediate C version, nonexistent` — [01-lenguajes (Texinfo frontends.texi:53)](01-lenguajes.md)
 - `interrupt handlers` — [06-extensiones-c:2208](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L2208)
 - `introduction` — [Introducción](introduccion-general.md)
 - `invalid assembly code` — [16-comunicacion-errores:26](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/16-comunicacion-errores.md?plain=1#L26)
 - `invalid GCC_COLORS @r{capability}` — [03-08-formato-diagnosticos:210](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-08-formato-diagnosticos.md?plain=1#L210)
 - `invalid input` — [16-comunicacion-errores:37](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/16-comunicacion-errores.md?plain=1#L37)
+- `invoking @command{g++}` — [03-03-compilar-cpp (Texinfo invoke.texi:2438)](03-03-compilar-cpp.md)
 - `isalnum` — [07-funciones-integradas:482](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L482)
 - `isalpha` — [07-funciones-integradas:484](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L484)
 - `isascii` — [07-funciones-integradas:486](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L486)
@@ -751,7 +756,22 @@
 - `isdigit` — [07-funciones-integradas:492](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L492)
 - `isgraph` — [07-funciones-integradas:494](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L494)
 - `islower` — [07-funciones-integradas:496](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L496)
+- `ISO 9899` — [02-estandares (Texinfo standards.texi:25)](02-estandares.md)
+- `ISO C` — [02-estandares (Texinfo standards.texi:22)](02-estandares.md)
+- `ISO C standard` — [02-estandares (Texinfo standards.texi:21)](02-estandares.md)
+- `ISO C11` — [02-estandares (Texinfo standards.texi:35)](02-estandares.md)
+- `ISO C17` — [02-estandares (Texinfo standards.texi:39)](02-estandares.md)
+- `ISO C1X` — [02-estandares (Texinfo standards.texi:37)](02-estandares.md)
+- `ISO C23` — [02-estandares (Texinfo standards.texi:41)](02-estandares.md)
+- `ISO C2X` — [02-estandares (Texinfo standards.texi:43)](02-estandares.md)
+- `ISO C2Y` — [02-estandares (Texinfo standards.texi:45)](02-estandares.md)
+- `ISO C90` — [02-estandares (Texinfo standards.texi:23)](02-estandares.md)
+- `ISO C94` — [02-estandares (Texinfo standards.texi:27)](02-estandares.md)
+- `ISO C95` — [02-estandares (Texinfo standards.texi:29)](02-estandares.md)
+- `ISO C99` — [02-estandares (Texinfo standards.texi:31)](02-estandares.md)
+- `ISO C9X` — [02-estandares (Texinfo standards.texi:33)](02-estandares.md)
 - `ISO support` — [03-04-dialecto-c:19](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-04-dialecto-c.md?plain=1#L19)
+- `ISO/IEC 9899` — [02-estandares (Texinfo standards.texi:24)](02-estandares.md)
 - `isprint` — [07-funciones-integradas:498](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L498)
 - `ispunct` — [07-funciones-integradas:500](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L500)
 - `isspace` — [07-funciones-integradas:502](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L502)
@@ -769,9 +789,6 @@
 - `iswupper` — [07-funciones-integradas:526](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L526)
 - `iswxdigit` — [07-funciones-integradas:528](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L528)
 - `isxdigit` — [07-funciones-integradas:530](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L530)
-
-## J
-
 - `j0` — [07-funciones-integradas:532](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L532)
 - `j0f` — [07-funciones-integradas:534](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L534)
 - `j0l` — [07-funciones-integradas:536](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L536)
@@ -781,14 +798,8 @@
 - `jn` — [07-funciones-integradas:544](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L544)
 - `jnf` — [07-funciones-integradas:546](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L546)
 - `jnl` — [07-funciones-integradas:548](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L548)
-
-## K
-
 - `keywords, alternate` — [06-extensiones-c:14570](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L14570)
 - `known causes of trouble` — [15-problemas-gcc:17](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/15-problemas-gcc.md?plain=1#L17)
-
-## L
-
 - `labeled elements in initializers` — [06-extensiones-c:863](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L863)
 - `labels as values` — [06-extensiones-c:13829](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L13829)
 - `labs` — [07-funciones-integradas:550](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L550)
@@ -853,9 +864,6 @@
 - `lroundf` — [07-funciones-integradas:622](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L622)
 - `lroundl` — [07-funciones-integradas:624](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L624)
 - `LynxOS Options` — [03-20-objetivos:7435](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L7435)
-
-## M
-
 - `M32C options` — [03-20-objetivos:7467](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L7467)
 - `M32R/D options` — [03-20-objetivos:7499](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L7499)
 - `M680x0 options` — [03-20-objetivos:7637](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L7637)
@@ -877,6 +885,7 @@
 - `memory references in constraints` — [06-extensiones-c:11664](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L11664)
 - `mempcpy` — [07-funciones-integradas:634](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L634)
 - `memset` — [07-funciones-integradas:636](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L636)
+- `Mercury` — [01-lenguajes (Texinfo frontends.texi:34)](01-lenguajes.md)
 - `message formatting` — [03-08-formato-diagnosticos:12](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-08-formato-diagnosticos.md?plain=1#L12)
 - `messages, warning` — [03-09-advertencias:13](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-09-advertencias.md?plain=1#L13)
 - `messages, warning and error` — [15-problemas-gcc:683](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/15-problemas-gcc.md?plain=1#L683)
@@ -898,9 +907,6 @@
 - `MSP430 Options` — [03-20-objetivos:9845](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L9845)
 - `multiple alternative constraints` — [06-extensiones-c:11901](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L11901)
 - `multiprecision arithmetic` — [06-extensiones-c:96](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L96)
-
-## N
-
 - `naked functions` — [06-extensiones-c:2434](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L2434)
 - `Named Address Spaces` — [06-extensiones-c:969](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L969)
 - `names used in assembler code` — [06-extensiones-c:13205](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L13205)
@@ -930,10 +936,9 @@
 - `numeric builtins` — [07-funciones-integradas:940](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L940)
 - `Nvidia PTX options` — [03-20-objetivos:10450](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L10450)
 - `nvptx options` — [03-20-objetivos:10452](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L10452)
-
-## O
-
+- `Objective-C` — [01-lenguajes (Texinfo frontends.texi:15)](01-lenguajes.md) · [02-estandares (Texinfo standards.texi:295)](02-estandares.md)
 - `Objective-C and Objective-C++ options, command-line` — [03-06-dialectos-objc:11](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-06-dialectos-objc.md?plain=1#L11)
+- `Objective-C++` — [01-lenguajes (Texinfo frontends.texi:16)](01-lenguajes.md) · [02-estandares (Texinfo standards.texi:296)](02-estandares.md)
 - `Offloading options` — [03-07-openmp-openacc:33](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-07-openmp-openacc.md?plain=1#L33)
 - `Offloading targets` — [03-07-openmp-openacc:19](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-07-openmp-openacc.md?plain=1#L19)
 - `offsettable address` — [06-extensiones-c:11672](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L11672)
@@ -966,21 +971,23 @@
 - `options, debugging` — [03-11-depuracion:11](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-11-depuracion.md?plain=1#L11)
 - `options, dialect` — [03-04-dialecto-c:12](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-04-dialecto-c.md?plain=1#L12)
 - `options, directory search` — [03-17-directorios:14](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-17-directorios.md?plain=1#L14)
+- `options, GCC command` — [03-introduccion (Texinfo invoke.texi:67)](03-introduccion.md)
+- `options, grouping` — [03-introduccion (Texinfo invoke.texi:103)](03-introduccion.md)
 - `options, linking` — [03-16-enlace:14](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-16-enlace.md?plain=1#L14)
 - `options, Objective-C and Objective-C++` — [03-06-dialectos-objc:12](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-06-dialectos-objc.md?plain=1#L12)
 - `options, optimization` — [03-12-optimizacion:12](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-12-optimizacion.md?plain=1#L12)
+- `options, order` — [03-introduccion (Texinfo invoke.texi:110)](03-introduccion.md)
 - `options, Picolibc` — [03-20-objetivos:10814](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L10814)
 - `options, preprocessor` — [03-14-preprocesador:18](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-14-preprocesador.md?plain=1#L18)
 - `options, profiling` — [03-13-instrumentacion:17](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-13-instrumentacion.md?plain=1#L17)
 - `options, program instrumentation` — [03-13-instrumentacion:15](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-13-instrumentacion.md?plain=1#L15)
 - `options, run-time error checking` — [03-13-instrumentacion:16](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-13-instrumentacion.md?plain=1#L16)
 - `order of evaluation, side effects` — [15-problemas-gcc:568](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/15-problemas-gcc.md?plain=1#L568)
+- `order of options` — [03-introduccion (Texinfo invoke.texi:109)](03-introduccion.md)
 - `other register constraints` — [06-extensiones-c:11881](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L11881)
+- `output file option` — [03-02-tipo-salida (Texinfo invoke.texi:1832)](03-02-tipo-salida.md)
 - `overflow checking builtins` — [07-funciones-integradas:1808](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L1808)
 - `overloaded virtual function, warning` — [03-05-dialecto-cpp:1403](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-05-dialecto-cpp.md?plain=1#L1403)
-
-## P
-
 - `pack pragma` — [06-extensiones-c:9286](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L9286)
 - `packed data` — [06-extensiones-c:2930](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L2930)
 - `parameter forward declaration` — [06-extensiones-c:474](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L474)
@@ -1052,13 +1059,7 @@
 - `push address instruction` — [06-extensiones-c:11852](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L11852)
 - `putchar` — [07-funciones-integradas:678](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L678)
 - `puts` — [07-funciones-integradas:680](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L680)
-
-## Q
-
 - `quote GCC_COLORS @r{capability}` — [03-08-formato-diagnosticos:144](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-08-formato-diagnosticos.md?plain=1#L144)
-
-## R
-
 - `range1 GCC_COLORS @r{capability}` — [03-08-formato-diagnosticos:126](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-08-formato-diagnosticos.md?plain=1#L126)
 - `range2 GCC_COLORS @r{capability}` — [03-08-formato-diagnosticos:132](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-08-formato-diagnosticos.md?plain=1#L132)
 - `ranges in case statements` — [06-extensiones-c:14402](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L14402)
@@ -1099,9 +1100,6 @@
 - `run-time error checking options` — [03-13-instrumentacion:13](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-13-instrumentacion.md?plain=1#L13)
 - `run-time options` — [03-18-generacion-codigo:17](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-18-generacion-codigo.md?plain=1#L17)
 - `RX Options` — [03-20-objetivos:12747](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L12747)
-
-## S
-
 - `S/390 and zSeries Options` — [03-20-objetivos:12898](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L12898)
 - `SARIF file output sink` — [03-08-formato-diagnosticos:754](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-08-formato-diagnosticos.md?plain=1#L754)
 - `save all registers on the Blackfin` — [06-extensiones-c:5166](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L5166)
@@ -1157,6 +1155,8 @@
 - `Solaris 2 options` — [03-20-objetivos:13606](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L13606)
 - `SPARC options` — [03-20-objetivos:13641](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L13641)
 - `specified registers` — [06-extensiones-c:13257](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L13257)
+- `specifying compiler version and target machine` — [03-introduccion (Texinfo invoke.texi:91)](03-introduccion.md)
+- `specifying machine version` — [03-introduccion (Texinfo invoke.texi:90)](03-introduccion.md)
 - `specifying registers for local variables` — [06-extensiones-c:13363](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L13363)
 - `speed of compilation` — [03-22-cabeceras-precompiladas:14](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-22-cabeceras-precompiladas.md?plain=1#L14) · [03-23-modulos-cpp:13](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-23-modulos-cpp.md?plain=1#L13)
 - `sprintf` — [07-funciones-integradas:772](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L772)
@@ -1202,6 +1202,7 @@
 - `submodel options` — [03-20-objetivos:13](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L13)
 - `subscripting` — [06-extensiones-c:748](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L748)
 - `subscripting and function values` — [06-extensiones-c:753](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L753)
+- `suffixes for C++ source` — [03-03-compilar-cpp (Texinfo invoke.texi:2413)](03-03-compilar-cpp.md)
 - `suppressing inlining` — [06-extensiones-c:2622](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L2622)
 - `suppressing warnings` — [03-09-advertencias:14](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-09-advertencias.md?plain=1#L14)
 - `surprises in C++` — [15-problemas-gcc:285](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/15-problemas-gcc.md?plain=1#L285)
@@ -1209,9 +1210,6 @@
 - `symbol versioning` — [06-extensiones-c:3437](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L3437)
 - `syntax checking` — [03-09-advertencias:22](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-09-advertencias.md?plain=1#L22)
 - `system headers, warnings from` — [03-09-advertencias:2201](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-09-advertencias.md?plain=1#L2201)
-
-## T
-
 - `tail recursion` — [06-extensiones-c:2354](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L2354)
 - `tainted arguments` — [06-extensiones-c:3484](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L3484)
 - `tan` — [07-funciones-integradas:826](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L826)
@@ -1223,9 +1221,17 @@
 - `tanpi` — [07-funciones-integradas:838](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L838)
 - `tanpif` — [07-funciones-integradas:840](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L840)
 - `tanpil` — [07-funciones-integradas:842](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L842)
+- `target machine, specifying` — [03-introduccion (Texinfo invoke.texi:93)](03-introduccion.md)
 - `target-specific code generation attributes` — [06-extensiones-c:3498](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L3498)
 - `target-specific options` — [03-20-objetivos:17](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L17)
 - `targs GCC_COLORS @r{capability}` — [03-08-formato-diagnosticos:156](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-08-formato-diagnosticos.md?plain=1#L156)
+- `TC1` — [02-estandares (Texinfo standards.texi:48)](02-estandares.md)
+- `TC2` — [02-estandares (Texinfo standards.texi:50)](02-estandares.md)
+- `TC3` — [02-estandares (Texinfo standards.texi:52)](02-estandares.md)
+- `Technical Corrigenda` — [02-estandares (Texinfo standards.texi:47)](02-estandares.md)
+- `Technical Corrigendum 1` — [02-estandares (Texinfo standards.texi:49)](02-estandares.md)
+- `Technical Corrigendum 2` — [02-estandares (Texinfo standards.texi:51)](02-estandares.md)
+- `Technical Corrigendum 3` — [02-estandares (Texinfo standards.texi:53)](02-estandares.md)
 - `template instantiation` — [08-extensiones-cpp:240](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/08-extensiones-cpp.md?plain=1#L240)
 - `temporaries, lifetime of` — [15-problemas-gcc:404](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/15-problemas-gcc.md?plain=1#L404)
 - `tentative definitions` — [03-18-generacion-codigo:230](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-18-generacion-codigo.md?plain=1#L230)
@@ -1253,9 +1259,6 @@
 - `type-diff GCC_COLORS @r{capability}` — [03-08-formato-diagnosticos:198](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-08-formato-diagnosticos.md?plain=1#L198)
 - `typedef names as function parameters` — [15-problemas-gcc:136](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/15-problemas-gcc.md?plain=1#L136)
 - `typeof` — [06-extensiones-c:14008](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L14008)
-
-## U
-
 - `undefined behavior` — [16-comunicacion-errores:28](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/16-comunicacion-errores.md?plain=1#L28)
 - `undefined function value` — [16-comunicacion-errores:28](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/16-comunicacion-errores.md?plain=1#L28)
 - `underlying type of an @code{enum}` — [06-extensiones-c:14249](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L14249)
@@ -1272,9 +1275,6 @@
 - `urls` — [03-08-formato-diagnosticos:228](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-08-formato-diagnosticos.md?plain=1#L228)
 - `used entities` — [06-extensiones-c:3687](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L3687)
 - `User stack pointer in interrupts on the Blackfin` — [06-extensiones-c:5092](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L5092)
-
-## V
-
 - `V850 Options` — [03-20-objetivos:13983](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L13983)
 - `vague linkage` — [08-extensiones-cpp:132](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/08-extensiones-cpp.md?plain=1#L132)
 - `valid GCC_COLORS @r{capability}` — [03-08-formato-diagnosticos:204](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-08-formato-diagnosticos.md?plain=1#L204)
@@ -1342,9 +1342,6 @@
 - `vsscanf` — [07-funciones-integradas:878](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L878)
 - `vtable` — [08-extensiones-cpp:142](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/08-extensiones-cpp.md?plain=1#L142)
 - `VxWorks Options` — [03-20-objetivos:14352](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L14352)
-
-## W
-
 - `warning for comparison of signed and unsigned values` — [03-09-advertencias:2819](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-09-advertencias.md?plain=1#L2819)
 - `warning for overloaded virtual function` — [03-05-dialecto-cpp:1404](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-05-dialecto-cpp.md?plain=1#L1404)
 - `warning for reordering of member initializers` — [03-05-dialecto-cpp:1175](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-05-dialecto-cpp.md?plain=1#L1175)
@@ -1356,18 +1353,13 @@
 - `weak symbols` — [06-extensiones-c:3919](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L3919) · [06-extensiones-c:3930](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L3930)
 - `whitespace` — [15-problemas-gcc:137](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/15-problemas-gcc.md?plain=1#L137)
 - `Windows Options for x86` — [03-20-objetivos:16350](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L16350)
-
-## X
-
+- `X3.159-1989` — [02-estandares (Texinfo standards.texi:20)](02-estandares.md)
 - `x86 named address spaces` — [06-extensiones-c:1113](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L1113)
 - `x86 Options` — [03-20-objetivos:14402](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L14402)
 - `x86 transactional memory extensions` — [07-funciones-integradas:2646](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L2646)
 - `x86 Windows Options` — [03-20-objetivos:16349](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L16349)
 - `Xstormy16 Options` — [03-20-objetivos:16358](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L16358)
 - `Xtensa Options` — [03-20-objetivos:16372](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L16372)
-
-## Y
-
 - `y0` — [07-funciones-integradas:880](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L880)
 - `y0f` — [07-funciones-integradas:882](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L882)
 - `y0l` — [07-funciones-integradas:884](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L884)
@@ -1377,9 +1369,6 @@
 - `yn` — [07-funciones-integradas:892](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L892)
 - `ynf` — [07-funciones-integradas:894](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L894)
 - `ynl` — [07-funciones-integradas:896](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/07-funciones-integradas.md?plain=1#L896)
-
-## Z
-
 - `zero-length arrays` — [06-extensiones-c:485](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L485)
 - `zero-size structures` — [06-extensiones-c:583](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/06-extensiones-c.md?plain=1#L583)
 - `zSeries options` — [03-20-objetivos:16478](https://github.com/DeRootty/maGNUx/blob/21671b7a30635e6f5f907ddeb98c20bb7f875130/docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md?plain=1#L16478)

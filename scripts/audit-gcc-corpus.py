@@ -127,6 +127,10 @@ def main():
     print(json.dumps(report["summary"], ensure_ascii=False, indent=2))
     for issue in issues:
         print(json.dumps(issue, ensure_ascii=False))
+    if report["summary"]["marker_source_candidates"] + report["summary"]["marker_markdown_candidates"] <= 20:
+        for candidate in report["marker_candidates"]:
+            if candidate["source_not_matched"] or candidate["markdown_not_matched"]:
+                print(json.dumps(candidate, ensure_ascii=False))
     return 1 if issues else 0
 
 

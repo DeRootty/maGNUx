@@ -13,6 +13,8 @@ Se permite a todo el mundo copiar y distribuir copias literales de este document
 
 ## Bloque 0374
 
+<!-- @cindex FDL, GNU Free Documentation License -->
+
 ### 0. Preámbulo
 
 El propósito de esta Licencia es hacer que un manual, libro de texto u otro documento funcional y útil sea *libre* en el sentido de libertad: asegurar a todo el mundo la libertad efectiva de copiarlo y redistribuirlo, con o sin modificaciones, comercialmente o no. Secundariamente, esta Licencia preserva para el autor y el editor una forma de recibir reconocimiento por su trabajo, sin que se les considere responsables de las modificaciones realizadas por otros.

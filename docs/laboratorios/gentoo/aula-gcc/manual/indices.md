@@ -45,6 +45,8 @@ Este índice enumera únicamente los atributos de las extensiones GNU, por ejemp
 
 ## Nota editorial — reconstrucción provisional
 
+**Corte histórico 0383:** los recuentos que siguen pertenecen a la primera reconstrucción. Para la reconstrucción consolidada vigente véase la sección final GCC-R01.02.
+
 El original contiene las instrucciones de impresión `@printindex op`, `@printindex at` y `@printindex cp`. El propio `gcc.texi` define los índices `op` y `at` y fusiona `fn`, `vr`, `ky`, `pg` y `tp` en `cp` mediante `@syncodeindex`. Por ello, no se interpreta el apéndice como un listado completo de entradas.
 
 Se analizaron 41 archivos Markdown correspondientes a los capítulos 1–18 y las subdivisiones de capítulo 3 en la revisión fija [21671b7a](https://github.com/DeRootty/maGNUx/commit/21671b7a30635e6f5f907ddeb98c20bb7f875130). Se extrajeron los marcadores reconocibles dentro de comentarios HTML, con o sin arroba inicial, incluyendo múltiples marcadores separados por punto y coma. Se agregó la entrada de introducción procedente del bloque 0383. Los términos se conservan como claves textuales originales, incluso con marcado Texinfo cuando existe. Se ordenan por clave, no se reinterpreta el formato Texinfo ni se expanden condicionales, inclusiones o macros. La referencia de cada ocurrencia apunta a la línea del Markdown en la revisión fija (no a la línea del Texinfo upstream).
@@ -63,3 +65,15 @@ Los recuentos se refieren a los marcadores capturados, no a todas las entradas d
 ## Recuperación adicional GCC-R01.02
 
 [Suplemento de recuperación](indices-suplemento.md): 128 ocurrencias explícitas de fuentes correspondientes a secciones sin marcadores Markdown, con fuente y línea original y enlace a la sección traducida. No se agregan automáticamente a los 5962 términos únicos anteriores. Las siete fuentes restantes de ese grupo no contienen marcadores explícitos de los tipos buscados; no se certifica ausencia de índices implícitos. Queda el cotejo global y la integración definitiva.
+
+
+## Reconstrucción consolidada GCC-R01.02 (vigente)
+
+| Índice | Ocurrencias | Claves distintas dentro del índice |
+|---|---:|---:|
+| [Opciones](indice-opciones.md) | 4707 | 4254 |
+| [Atributos](indice-atributos.md) | 460 | 458 |
+| [Conceptos y símbolos](indice-conceptos-simbolos.md) | 1406 | 1366 |
+| Total (suma por índice) | 6573 | 6078 |
+
+Se fusionan las 6443 ocurrencias históricas, las 128 del suplemento de fuentes fuera de cola y dos marcadores de anexos: `contributors` (0377, ya preservado, no incluido en el recorrido inicial) y `FDL, GNU Free Documentation License` (0374, restaurado en el Markdown en la rectificación). Se agrupan claves textuales idénticas dentro de cada índice y se mantienen las ocurrencias. Los 6078 son suma de claves por categoría, no necesariamente claves globalmente distintas. Los enlaces históricos conservan su revisión fija; los recuperados de fuentes iniciales apuntan a la sección española con el número de línea original indicado, no a una ubicación inferida en Markdown. La [auditoría estructural inicial](https://github.com/DeRootty/maGNUx/actions/runs/47533151983) verificó 383 bloques, cero incidencias estructurales y 6445 marcadores explícitos en los fragmentos de cola, con un candidato ausente (FDL) recuperado aquí. No se declara equivalencia al índice completo generado por Texinfo, que requiere expansión de condicionales, inclusiones, macros, entradas implícitas y cotejo con HTML oficial, además de traducción conceptual.
