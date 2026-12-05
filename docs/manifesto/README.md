@@ -69,3 +69,7 @@ manifiesto
 ```
 
 La implementación práctica debe referenciarse desde `zalty/`, no mezclarse aquí.
+
+## Horizonte SEMIX
+
+[SEMIX y herencia semiótica](../lenguajes/semix/README.md) · [Máquina semiótica](../lenguajes/semix/maquina-semiotica.md) · [Compatibilidad material y semiótica](../lenguajes/semix/compatibilidad.md). Desarrollo conceptual del 05-12-2026 y continuación del horizonte de arquetipado.

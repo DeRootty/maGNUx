@@ -35,3 +35,7 @@ La lectura técnica se organiza alrededor de una metodología común, no de cuat
 ## Servicios 02 — continuación del 05-12-2026
 
 [Registro de procedencia](../../zalty/components/servicios-02/registro.md) · [Corpus](../../zalty/components/servicios-02/README.md) · [Derivación tangencial](../relaciones/derivacion-contractual.md).
+
+## Registro permanente de pendientes
+
+[PENDIENTES.md](PENDIENTES.md): registro editorial y técnico iniciado con P-001 a P-016, que distingue integración, decisiones abiertas y pruebas pendientes. [SEMIX](../lenguajes/semix/README.md).

@@ -2,7 +2,7 @@
 
 > [🏠 Inicio](README.md) · [Auditoría de publicación](docs/gestion-ramas.md) · [Certificación Alfa/RGBA](docs/certificacion-ramas-alfa-rgba.md)
 
-**Instantánea:** 5 de diciembre de 2026, servicios 02, navegación y trazabilidad sobre [master anterior](https://github.com/DeRootty/maGNUx/commit/eb41e798bc372927ca6b99d1fe8cd670a5954b92). Inventario: 378 entradas, 301 archivos y 77 directorios. No constituye prueba de contenido o ejecución. El historial conserva los inventarios anteriores.
+**Instantánea:** 5 de diciembre de 2026, SEMIX, máquina semiótica y registro permanente sobre [master anterior](https://github.com/DeRootty/maGNUx/commit/0f9bd5d28313e6db620f3e1ccd9f7ce686a4a331). Inventario: 386 entradas, 308 archivos y 78 directorios. No constituye prueba de contenido o ejecución. El historial conserva los inventarios anteriores.
 
 ```text
 .
@@ -225,7 +225,13 @@
 │   ├── legacy/
 │   │   └── README.md
 │   ├── lenguajes/
-│   │   └── README.md
+│   │   ├── README.md
+│   │   └── semix/
+│   │       ├── README.md
+│   │       ├── antecedentes.md
+│   │       ├── compatibilidad.md
+│   │       ├── maquina-semiotica.md
+│   │       └── programa-experimental.md
 │   ├── lookingfor.md
 │   ├── manifesto/
 │   │   ├── 01-manifiesto.md
@@ -241,6 +247,7 @@
 │   │   ├── volumen-i-britania-roma-commonwealth.md
 │   │   └── volumen-ii-commonwealth-del-silicio.md
 │   ├── notas/
+│   │   ├── PENDIENTES.md
 │   │   ├── README.md
 │   │   ├── continuidad-upstream-zalbyte.md
 │   │   ├── gcc/
@@ -292,7 +299,8 @@
     │   │   ├── superficies/
     │   │   │   └── README.md
     │   │   └── zamework/
-    │   │       └── README.md
+    │   │       ├── README.md
+    │   │       └── ambitos-ingenieria.md
     │   ├── README.md
     │   ├── Trilobytes/
     │   │   ├── README.md

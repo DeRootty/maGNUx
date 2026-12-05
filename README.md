@@ -48,6 +48,7 @@ La lectura principal del repositorio empieza aquí y continúa en `docs/`:
 11. [Zalty](zalty/readme.md) · [Manifiesto de Zalty OS](zalty/MANIFESTO.md) · [Componentes de Zalty OS](zalty/components/README.md) · [Reingeniería de la inicialización](zalty/reingenieria/README.md) · [Ecosistema maGNUx y convención Z](zalty/ECOSISTEMA-Z.md)
 11 bis. [Zalackware Rn — construcción y acreditación](zalty/zalackware/README.md) · [Ingeniería relacional](docs/relaciones/README.md)
 11 ter. [Servicios 02 y arquetipado contractual del software](zalty/components/servicios-02/README.md)
+11 quater. [SEMIX — herencia semiótica y máquina de ejecución](docs/lenguajes/semix/README.md) · [Registro permanente de pendientes](docs/notas/PENDIENTES.md)
 12. [Initramfs de Zalty](zalty/initramfs/README.md)
 13. [Prototipo HostID v0.1](zalty/initramfs/prototipo-hostid-v0.1/README.md)
 14. [GCC ES Técnico](docs/gcc/README.md) — [Índice de unidades disponibles](docs/gcc/docs/README.md)
@@ -128,3 +129,7 @@ Zalackware es la identidad pública en construcción; el cierre constitutivo acr
 ## Servicios 02 y arquetipado contractual del software
 
 [Corpus de servicios 02](zalty/components/servicios-02/README.md) · [Zortage](zalty/components/xMETUpeD/zortage/README.md) · [Zryptage](zalty/components/xGNUpeD/zryptage/README.md) · [Zamework](zalty/components/Dernel/zamework/README.md) · [IDE semiótico](zalty/components/Trilobytes/ide/README.md) · [Derivación tangencial de contratos](docs/relaciones/derivacion-contractual.md). Actualización conceptual del 05-12-2026; no acredita implementación.
+
+## Horizonte SEMIX — 05-12-2026
+
+[SEMIX](docs/lenguajes/semix/README.md) · [Máquina semiótica](docs/lenguajes/semix/maquina-semiotica.md) · [Compatibilidad](docs/lenguajes/semix/compatibilidad.md) · [Aplicaciones y servicios sistémicos](zalty/components/Dernel/zamework/ambitos-ingenieria.md) · [Pendientes](docs/notas/PENDIENTES.md). Horizonte de investigación; no lenguaje ni runtime implementados.

@@ -117,3 +117,7 @@ Los documentos históricos pueden permanecer en el repositorio durante la transi
 ## Servicios especializados y derivación contractual (05-12-2026)
 
 [Corpus de servicios 02](../zalty/components/servicios-02/README.md) · [Derivación tangencial](relaciones/derivacion-contractual.md) · [Sesión DEV](../zalty/components/Trilobytes/ide/README.md).
+
+## SEMIX y registro permanente
+
+[SEMIX](lenguajes/semix/README.md) · [Máquina semiótica](lenguajes/semix/maquina-semiotica.md) · [Compatibilidad](lenguajes/semix/compatibilidad.md) · [Ámbitos de ingeniería](../zalty/components/Dernel/zamework/ambitos-ingenieria.md) · [Registro de pendientes](notas/PENDIENTES.md).

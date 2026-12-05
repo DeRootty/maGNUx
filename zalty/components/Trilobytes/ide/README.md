@@ -28,3 +28,7 @@ TR-DEV-01 selección de arquetipo y presentación de alcance; TR-DEV-02 constitu
 Propuesta: asociar al artefacto un manifiesto de proyecto, revisión de contrato, arquetipo, toolchain, dependencias, hash del binario, pruebas y límites. No confundir manifiesto con contrato operativo ni con prueba de ausencia de comportamiento no autorizado. Las cabeceras, opciones de GCC y metadatos ELF ayudan a comprobar construcción; no sustituyen confinamiento efectivo del proceso. Estudiar ejecución con credenciales, restricciones de recursos e IPC, aislamiento y recuperación verificables. Alfa puede ayudar a identificar insuficiencias y proponer derivaciones, nunca otorgar competencias por su sola inferencia.
 
 **P:** proyecto mínimo que solicita una capacidad inicialmente no prevista, deriva contrato, ejecuta caso positivo y registra caso denegado; probar revocación, modificación del entorno y promoción separada a ejecución ordinaria. **E:** pendiente.
+
+## Aplicaciones, servicios sistémicos y SEMIX
+
+[Dos ámbitos de ingeniería](../../Dernel/zamework/ambitos-ingenieria.md) · [SEMIX](../../../../docs/lenguajes/semix/README.md). La plantilla diferencia naturaleza del objeto, alcance, dependencias y ciclo de vida. Herencia del sector observado al compilar y resolución en ejecución son hipótesis del futuro lenguaje; el acceso tradicional puede habilitarse mediante contrato. No se identifica el IDE con la máquina semiótica ni se asigna pid 02.

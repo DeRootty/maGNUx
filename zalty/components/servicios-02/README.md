@@ -28,3 +28,7 @@ Zortage mantiene el patrimonio software, Zryptage las relaciones de confianza, Z
 ## 4. Registro de procedencia
 
 [Registro de decisiones y propuestas](registro.md) · [Ensayos y aceptación](../../zalackware/acreditacion.md) · [Derivación contractual](../../../docs/relaciones/derivacion-contractual.md). El criterio de incorporación autorizado permite desarrollar hipótesis útiles, no presentarlas como decisiones literales del autor o garantías técnicas.
+
+## Continuidad posterior — ingeniería y SEMIX
+
+[Ámbitos de ingeniería](../Dernel/zamework/ambitos-ingenieria.md) · [SEMIX](../../../docs/lenguajes/semix/README.md) · [Registro permanente de pendientes](../../../docs/notas/PENDIENTES.md). Las aportaciones P-001 a P-016 amplían el marco de aplicaciones y servicios sistémicos; máquina semiótica como horizonte, sin asignación a un demonio ni requisito nuevo de arranque.

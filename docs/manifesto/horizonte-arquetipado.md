@@ -217,3 +217,7 @@ Arquetipar sistemas operativos no significa imponer una máquina única. Signifi
 ---
 
 *← [Hipótesis central](02-hipotesis-central.md) | [Índice](../README.md) | Siguiente: [Los tres estratos →](../arquitectura/03-estratos.md)*
+
+## Continuación del horizonte — SEMIX (05-12-2026)
+
+El arquetipado se extiende desde sistemas operativos hacia los objetos software. [SEMIX](../lenguajes/semix/README.md) propone programar mediante herencia del sector observado y [máquina semiótica](../lenguajes/semix/maquina-semiotica.md) como horizonte de ejecución sobre realidades materiales distintas cuando la [compatibilidad semiótica](../lenguajes/semix/compatibilidad.md) sea acreditable. Se conserva la distinción entre ingeniería de aplicaciones y servicios sistémicos; no se anuncia un estándar ni implementación final.

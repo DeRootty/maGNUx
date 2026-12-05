@@ -1,0 +1,25 @@
+# SEMIX — programa de contraste, no implementación
+
+> [SEMIX](README.md) · [Máquina semiótica](maquina-semiotica.md) · [GCC](../../laboratorios/gentoo/aula-gcc/README.md) · [Zalackware](../../../zalty/zalackware/README.md)
+
+**P:** propuesta de ingeniería, todas las pruebas pendientes. No añade una dependencia SEMIX a la constitución R1–R4 ni exige implementar una máquina semiótica para cerrar Zalty OS. Se mantiene la prioridad de completar GCC y constituir la semilla LFS–Slackware.
+
+| ID | Ensayo | Evidencia mínima |
+|---|---|---|
+| SX-P01 | definir operación y resultado abstractos, dos proveedores simulados, un contrato permitido y otro denegado | ficha ID–Action–Reaction y pruebas positivas/negativas |
+| SX-P02 | plantilla de aplicación frente a servicio sistémico con igual necesidad material | ámbitos distintos, dependencias y decisiones explícitas |
+| SX-P03 | traducir expresión mínima a una vía existente (C u otra evaluada), heredar sector versionado | fuente, artefacto, toolchain, revisión y errores de compilación |
+| SX-P04 | ejecutar operación por dos adaptadores en aislamiento, probar permiso revocado y recurso ausente | resultados y fallos diferenciados, no efectos no autorizados |
+| SX-P05 | comparar representación portable existente (Wasm/WASI) con requisitos semióticos | matriz de suficiencia, carencias y coste de extensión |
+| SX-P06 | ejecutar el mismo objeto portable en dos ISA con anfitriones compatibles, cuando estén disponibles | hash idéntico del objeto, configuraciones, resultados contractuales y límites |
+| SX-P07 | comparar operación tradicional autorizada con operación heredada | dependencias específicas, permisos y diferencia de portabilidad |
+| SX-P08 | probar cambio de sector/revisión y proveedor con igual nombre pero garantía inferior | detección de incompatibilidad, rechazo o migración explícita |
+| SX-P09 | separar construcción, ejecución en IDE, acreditación y autorización de incorporación | trazabilidad de cuatro decisiones y patrimonio destino |
+
+Una simulación no acredita dos arquitecturas físicas; una recompilación de fuente no demuestra portabilidad del mismo binario. Registrar diferencias de ISA, endianidad, anchura, representación de datos, ABI, dependencias y requisitos de recursos cuando correspondan. Evaluar coste, latencia y recuperación sin prometer equivalencia de rendimiento.
+
+## Convergencia de aulas
+
+Aula I GCC: frontends, tipos, compilación, enlace, ABI, representación intermedia, símbolos, observabilidad; no decidir que GCC deba alojar el compilador SEMIX. Aula II: procedencias, versiones, dependencias y patrimonios bajo Zortage. Aula III: reconstrucción del sistema, superficies expuestas y verificación efectiva de capacidades. El paso a diseño formal de lenguaje requiere primero resultados del piloto y contraste de antecedentes.
+
+**E:** ninguna prueba ejecutada en este corte. La cola GCC permanece en su registro editorial.

@@ -20,3 +20,7 @@ GCC no cubre automáticamente todos los frontales o toolchains de Go y Rust. Reg
 ## Marco de ingeniería y binario arquetipado
 
 [Zamework](../../zalty/components/Dernel/zamework/README.md) · [IDE semiótico](../../zalty/components/Trilobytes/ide/README.md) · [Derivación tangencial](../relaciones/derivacion-contractual.md). El contrato y el arquetipo orientan selección de cabeceras, bibliotecas, toolchain, ABI y opciones de compilación/enlace. Registrar símbolos, dependencias, ELF y manifiesto es candidato a evidencia de construcción; no demuestra por sí solo confinamiento o autorización en ejecución. No se fija lenguaje ni formato de manifiesto.
+
+## SEMIX — horizonte de programación por herencia semiótica
+
+[SEMIX](semix/README.md) · [Máquina semiótica](semix/maquina-semiotica.md) · [Compatibilidad entre arquitecturas](semix/compatibilidad.md) · [Antecedentes](semix/antecedentes.md) · [Programa experimental](semix/programa-experimental.md). Denominación aprobada por el autor; estándar, compilador y runtime aún no definidos. Se preserva la investigación de lenguajes tradicionales y la separación entre ingeniería de aplicaciones y servicios sistémicos.

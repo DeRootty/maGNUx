@@ -1,0 +1,61 @@
+# Registro permanente de pendientes de maGNUx
+
+> [Notas](README.md) · [Epílogo](../manifesto/EPILOGO.md) · [Rectificaciones](registro-rectificaciones-rrpac.md) · [Inicio](../../README.md)
+
+**Corte:** 05-12-2026. Base anterior: [0f9bd5d2](https://github.com/DeRootty/maGNUx/commit/0f9bd5d28313e6db620f3e1ccd9f7ce686a4a331). Registro iniciado por propuesta asistida y autorizado con la integración del corpus. Conserva IDs P-001 a P-016 de esta conversación y no pretende reconstruir exhaustivamente todas las salas históricas. Las nuevas entradas deben mantener ID, origen, fecha, destino y estado. No borrar al cerrar: registrar destino y commit. El commit que introduce este registro constituye la referencia histórica de integración; no se inventa su hash dentro del propio commit.
+
+## Estados independientes
+
+- Pendiente de publicación: formulación aún no integrada.
+- Integrado: documento publicado; no acredita funcionamiento.
+- En investigación: hipótesis o decisión técnica abierta.
+- Pendiente de ejecución: ensayo definido sin resultados.
+
+Una misma entrada integrada puede tener trabajo técnico abierto. No confundir cierre editorial con acreditación. No marcar integrado hasta verificar la publicación. La fila «integrado en este corte» se refiere a la inclusión efectiva de estos archivos al publicar el commit.
+
+## P-001 a P-016 — integración de este corte
+
+| ID | Origen | Concepto | Estado editorial / técnico | Destino |
+|---|---|---|---|---|
+| P-001 | Autor | distinguir aplicaciones y servicios sistémicos | integrado en este corte / diseño | [Ámbitos](../../zalty/components/Dernel/zamework/ambitos-ingenieria.md) |
+| P-002 | Derivado asistido | plantillas según naturaleza del objeto | integrado / investigación | [Ámbitos](../../zalty/components/Dernel/zamework/ambitos-ingenieria.md) |
+| P-003 | Asistente | consumo y provisión de capacidades, no excluyentes | integrado / investigación | [Ámbitos](../../zalty/components/Dernel/zamework/ambitos-ingenieria.md) |
+| P-004 | Asistente | separar ingeniería, ejecución experimental, acreditación e incorporación | integrado / pruebas pendientes | [Ámbitos](../../zalty/components/Dernel/zamework/ambitos-ingenieria.md) |
+| P-005 | Derivado asistido | patrimonio de mantenimiento correspondiente mediante Zortage | integrado / pruebas pendientes | [Ámbitos](../../zalty/components/Dernel/zamework/ambitos-ingenieria.md) |
+| P-006 | Asistente | arquetipos para evolución humana o asistida por Alfa | integrado / hipótesis | [Ámbitos](../../zalty/components/Dernel/zamework/ambitos-ingenieria.md) |
+| P-007 | Asistente y aprobación expresa del autor | SEMIX | integrado / denominación aprobada, disponibilidad no comprobada | [SEMIX](../lenguajes/semix/README.md) |
+| P-008 | Autor | herencia semiótica del sector observado al compilar | integrado / formalización pendiente | [SEMIX](../lenguajes/semix/README.md) |
+| P-009 | Autor | fundamento POSIX e interfaces tradicionales si contrato permite | integrado / investigación | [SEMIX](../lenguajes/semix/README.md) |
+| P-010 | Autor | máquina semiótica como horizonte de ejecución | integrado / diseño | [Máquina](../lenguajes/semix/maquina-semiotica.md) |
+| P-011 | Asistente | compilación nativa y portable candidatas | integrado / alternativas | [Máquina](../lenguajes/semix/maquina-semiotica.md) |
+| P-012 | Autor y desarrollo asistido | estándar no exclusivo de maGNUx | integrado / aspiración | [SEMIX](../lenguajes/semix/README.md) |
+| P-013 | Autor | compatibilidad semiótica entre hardware heterogéneo | integrado / hipótesis | [Compatibilidad](../lenguajes/semix/compatibilidad.md) |
+| P-014 | Derivado asistido | especialización del kernel frente a abstracción SEMIX | integrado / hipótesis | [Compatibilidad](../lenguajes/semix/compatibilidad.md) |
+| P-015 | Asistente | adaptación mediante equivalencia contractual | integrado / formalización y pruebas | [Compatibilidad](../lenguajes/semix/compatibilidad.md) |
+| P-016 | Asistente a partir de analogías del autor | contraste JVM, Wine, Proton y WebAssembly/WASI | integrado / contraste inicial, investigación abierta | [Antecedentes](../lenguajes/semix/antecedentes.md) |
+
+## Decisiones abiertas ya publicadas
+
+| ID de seguimiento | Cuestión | Estado |
+|---|---|---|
+| A-001 | Zryptage/guped 02 y Zamework/duped 02, nombre e identificador de trabajo | [servicios 02](../../zalty/components/servicios-02/README.md), investigación |
+| A-002 | pid 02, competencia y asignación | sin decidir |
+| A-003 | ztg/x3ztg, CLI y topología de Zortage | sin decidir |
+| A-004 | formato de contratos derivados, manifiesto del binario y mecanismos de enforcement | [derivación](../relaciones/derivacion-contractual.md), investigación |
+| A-005 | lenguajes de implementación | [lenguajes](../lenguajes/README.md), investigación |
+| A-006 | SVM, abreviatura, ISA abstracta o formato intermedio, runtime y ubicación | [máquina](../lenguajes/semix/maquina-semiotica.md), sin decidir |
+| A-007 | formalización de herencia, equivalencia, perfiles, gramática, interoperabilidad | [SEMIX](../lenguajes/semix/README.md), investigación |
+| A-008 | comprobar nombres SEMIX, Zortage, Zryptage, Zamework, SVM | pendiente; no se afirma disponibilidad |
+
+## Trabajo técnico abierto
+
+| ID | Tarea | Estado y referencia |
+|---|---|---|
+| T-001 | continuar traducción GCC | 355/383 bloques en base de este corte, siguiente 0356-12-gcov-tool.texi; [registro vivo](../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md) |
+| T-002 | superficies Linux 6.18.66, extracción y traducción | [fuentes](../kernel/superficies-expuestas/linux-6.18.66/README.md), pendiente |
+| T-003 | disección de arranque Slackware mediante LFS y semilla reproducible | [programa](../../zalty/reingenieria/constitucion-userland/README.md), pendiente |
+| T-004 | implementación y acreditación Zalackware R1 y posteriores | [matriz](../../zalty/zalackware/acreditacion.md), pendiente |
+| T-005 | auditoría integral de navegación y resolución de incertidumbres | [Actions](https://github.com/DeRootty/maGNUx/actions), pendiente de certificación |
+| T-006 | contraste experimental SEMIX y máquina semiótica | [SX-P01 a SX-P09](../lenguajes/semix/programa-experimental.md), horizonte no bloqueante para semilla/R1 |
+
+Los registros técnicos de cada aula son la fuente de avance granular. No duplicar sus colas ni convertir esta lista en afirmación exhaustiva de todas las tareas del repositorio. En futuras conversaciones, asignar nuevo ID a aportaciones aplazadas; incorporar al corpus cuando el autor autorice publicación y conservar el origen.

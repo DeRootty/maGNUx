@@ -23,3 +23,7 @@ La ejecución dentro del IDE no autoriza automáticamente instalación, distribu
 Arquetipo inicial → ingeniería → contrato derivado → ejecución → evidencia → rectificación → nuevo estado. La documentación de superficies se vuelve candidata a representación procesable por máquinas; no se presume automatización completa. Los agentes humanos o IA pueden proponer modificaciones, pero su inferencia no equivale a autorización. El proceso de construcción y validación conserva la [política de inferencia](../../LICENSING-AI.md).
 
 **E:** pendiente. [Ficha relacional](ficha.md) · [Lenguajes](../lenguajes/README.md).
+
+## Extensión SEMIX — 05-12-2026
+
+[SEMIX](../lenguajes/semix/README.md) plantea herencia del sector observado al compilar; la máquina semiótica deberá resolver capacidades equivalentes y comprobar autorización vigente en ejecución. [Dos ámbitos de ingeniería](../../zalty/components/Dernel/zamework/ambitos-ingenieria.md): aplicación y servicio sistémico pueden consumir y proveer capacidades, sin confundir ejecución experimental con incorporación. La observación de una capacidad no concede autoridad.

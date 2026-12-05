@@ -20,3 +20,7 @@ Dernel gobierna las condiciones de integración y vigencia del marco; no se apro
 El IDE consume el marco para arquetipar un proyecto, no es duped 02 ni autoridad constitutiva. Un entorno de desarrollo puede necesitar varias superficies autorizadas sin dejar de pertenecer a su arquetipo. Se deberá comprobar qué aporta el compilador, qué verifica el enlazador y qué exige enforcement efectivo en ejecución. La [relación con GCC y lenguajes](../../../../docs/lenguajes/README.md) permanece abierta a C, Go, Rust y otros cuando proceda.
 
 **P:** constituir una plantilla mínima reproducible con versiones fijadas; simular biblioteca ausente, ABI incompatible, cambio de contrato y petición fuera de alcance; comprobar que no se concede capacidad por instalar un SDK. **E:** pendiente.
+
+## Dos familias de ingeniería y horizonte SEMIX
+
+[Ámbitos de ingeniería](ambitos-ingenieria.md) formaliza la distinción del autor entre aplicaciones y servicios sistémicos. [SEMIX](../../../../docs/lenguajes/semix/README.md) es horizonte de lenguaje por herencia semiótica, no sustitución obligatoria de toolchains existentes. Zamework mantiene el marco; no se atribuye todavía la ejecución de la máquina semiótica a duped 02.
