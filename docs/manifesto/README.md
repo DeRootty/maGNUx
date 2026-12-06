@@ -6,6 +6,8 @@ Esta sección declara el sentido del proyecto, su hipótesis central y la legiti
 
 El manifiesto no es todavía una implementación. Es la declaración de por qué el sistema operativo debe poder explicitar identidad, autoridad, contrato y soberanía desde el arranque temprano.
 
+[Nota del autor sobre crítica y trato](nota-autor-critica-y-trato.md)
+
 ## Lectura única del manifiesto
 
 | Orden | Documento | Función |

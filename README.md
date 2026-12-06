@@ -2,6 +2,8 @@
 
 maGNUx es una arquitectura conceptual para el gobierno explícito del sistema operativo: identidad, autoridad, contrato, soberanía sistémica y arranque temprano.
 
+[Nota del autor sobre crítica y trato](docs/manifesto/nota-autor-critica-y-trato.md)
+
 Esta rama refunde la navegación nueva con el corpus documental anterior para dejar una sola lectura principal.
 
 ```text
