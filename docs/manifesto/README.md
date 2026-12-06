@@ -16,6 +16,7 @@ El manifiesto no es todavía una implementación. Es la declaración de por qué
 | 3 (curiosidad) | [Alfabeth: el ábaco semiótico](horizonte-alfabeth-hal9000.md) | HAL 9000, exploración planetaria y resolución extradimensional como analogía matemática; artículo divulgativo. |
 | 3 bis | [04 — Hélice, Alfa y evidencia del sistema vivo](04-helice-alfa-continuidad.md) | Continúa la dimensión de continuidad con el vórtice Alfa, la fuente viva, suficiencia y realimentación DevOps. |
 | 3 ter | [05 — Identidad en transformación y procesamiento identitario](05-horizonte-identidad-temporal.md) | Conmutación distributiva, modos Alfa/Trilobytes, IPU y ventana testigo; programa falsable de Zalty. |
+| 3 quater | [Horizonte tecnológico — Testigos de ejecución y soberanía mantenible](horizonte-testigos-semix.md) | Acuerdo sobre puntos críticos, memoria semiótica y verificación de mejoras mediante la hélice. |
 | 4 | [03 — Soberanía contributiva y reciprocidad económica](03-reciprocidad-economica-computacional.md) | Artículo académico: trazabilidad de aportaciones, valoración asistida por IA, gobernanza y sostenibilidad del software libre. |
 | 5 | [Epílogo y notas](EPILOGO.md) | Genealogía cronológica, aportaciones del autor y del diálogo asistido; documento abierto. |
 | 5 bis | [Registro de rectificaciones (RRPAC)](../notas/registro-rectificaciones-rrpac.md) | Índice provisional de ajustes conceptuales y trazabilidad del diálogo. |

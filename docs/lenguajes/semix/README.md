@@ -4,6 +4,8 @@
 
 **Fecha:** 05-12-2026. **Estado:** denominación SEMIX aprobada expresamente por el autor, propuesta de lenguaje y horizonte de estándar. No hay gramática, compilador, runtime, especificación normativa ni certificación de conformidad publicados. La explicación SEMIOtics + unIX es la propuesta de nombre del asistente adoptada por el autor; disponibilidad jurídica y colisiones de nombre no investigadas.
 
+Horizonte relacionado: [Testigos de ejecución y soberanía mantenible](../../manifesto/horizonte-testigos-semix.md).
+
 ## Tesis
 
 El autor plantea una abstracción de usuario que desvincula la ingeniería de aplicaciones de las particularidades del metal y la hace depender de la semiosis declarada. Puede usar recursos tradicionales cuando el contrato lo permite, pero la vía preferida consiste en que el código recaiga en la herencia del sector observado al compilar. El referente evolucionó de BASIC/Visual Basic/C# a un estándar semejante a Java, con máquina semiótica como horizonte de ejecución.
