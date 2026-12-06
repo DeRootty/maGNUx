@@ -8,7 +8,28 @@ on:
 permissions:
   contents: read
 jobs:
-  audit:
+  internal:
+    name: Integridad interna y referencias Git
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: python3 -m pip install markdown-it-py==4.0.0 linkify-it-py==2.0.3
+      - run: python3 scripts/audit-navigation.py --selftest
+      - run: python3 scripts/audit-navigation.py --output navigation-internal.json
+      - name: Conservar evidencia interna
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: navigation-internal
+          path: navigation-internal.json
+          if-no-files-found: warn
+  external:
+    name: Disponibilidad HTTP y referencias externas
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -17,14 +38,9 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
       - run: python3 -m pip install markdown-it-py==4.0.0 linkify-it-py==2.0.3
-      - run: python3 scripts/audit-navigation.py --selftest
-      - name: Comprobar destinos y anclas
-        if: github.event_name == 'pull_request'
-        run: python3 scripts/audit-navigation.py --output navigation-audit.json
-      - name: Comprobar destinos, anclas y HTTP
-        if: github.event_name != 'pull_request'
+      - name: Auditar HTTP sin ocultar incertidumbres
         run: python3 scripts/audit-navigation.py --external --output navigation-audit.json
-      - name: Conservar evidencia
+      - name: Conservar evidencia externa
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
