@@ -2,15 +2,15 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 459 entradas: 377 archivos, 82 directorios y 0 submódulos. 330 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: \`8090e8b5c40f1a8853739bd5085f601744fceb7d28391222580226f514ffde6a\`.
+**Inventario generado de las rutas versionadas.** 461 entradas: 379 archivos, 82 directorios y 0 submódulos. 332 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `55f9570bdd9b5838b40a3dba914e227e51e34c9ddd3b001d5fb9a12697d01f32`.
 
-No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con \`python3 scripts/document-graph.py --apply\`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
+No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
 [Explorador GitHub](https://github.com/DeRootty/maGNUx/tree/master) · [API Git recursiva](https://api.github.com/repos/DeRootty/maGNUx/git/trees/master?recursive=1)
 
 ## Inventario completo
 
-\`\`\`text
+```text
 .
 ├── .github/
 │   └── workflows/
@@ -301,6 +301,8 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │   ├── EPILOGO.md
 │   │   ├── horizonte-alfabeth-hal9000.md
 │   │   ├── horizonte-arquetipado.md
+│   │   ├── horizonte-testigos-semix.md
+│   │   ├── nota-autor-critica-y-trato.md
 │   │   ├── README.md
 │   │   ├── volumen-i-britania-roma-commonwealth.md
 │   │   └── volumen-ii-commonwealth-del-silicio.md
@@ -471,7 +473,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
     └── zalackware/
         ├── acreditacion.md
         └── README.md
-\`\`\`
+```
 
 ## Catálogo navegable de todos los documentos Markdown
 
@@ -484,7 +486,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [LICENSING-AI.md](LICENSING-AI.md)
 - [LINK_CHECK_REPORT.md](LINK_CHECK_REPORT.md)
 - [README.md](README.md)
-- \`TREE.md\` — este documento.
+- `TREE.md` — este documento.
 
 ### arch/
 
@@ -813,6 +815,8 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [EPILOGO.md](docs/manifesto/EPILOGO.md)
 - [horizonte-alfabeth-hal9000.md](docs/manifesto/horizonte-alfabeth-hal9000.md)
 - [horizonte-arquetipado.md](docs/manifesto/horizonte-arquetipado.md)
+- [horizonte-testigos-semix.md](docs/manifesto/horizonte-testigos-semix.md)
+- [nota-autor-critica-y-trato.md](docs/manifesto/nota-autor-critica-y-trato.md)
 - [README.md](docs/manifesto/README.md)
 - [volumen-i-britania-roma-commonwealth.md](docs/manifesto/volumen-i-britania-roma-commonwealth.md)
 - [volumen-ii-commonwealth-del-silicio.md](docs/manifesto/volumen-ii-commonwealth-del-silicio.md)

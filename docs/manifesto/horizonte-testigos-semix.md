@@ -21,3 +21,9 @@ La memoria semiótica conserva las relaciones entre **ID** (qué binario o compo
 Alfabeth puede usar el mapa para proponer una causa y una mejora, dejando explícito lo que la evidencia no permite concluir. El motor de la hélice hace repetibles las comprobaciones acordadas. La autoridad competente decide qué intervención se ensaya; proponerla no autoriza a aplicarla ni a publicarla.
 
 La vuelta siguiente contrasta si la reparación evitó la recurrencia por la misma causa o, cuando el desgaste no puede evitarse, si alargó el intervalo entre fallos comparables o hizo la degradación más gradual y detectable. **SEMIX no evita el fallo: ofrece el marco para acordar los testigos que permiten inferir, intervenir y comprobar.**
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../README.md)
+
+<!-- magnux:navigation:end -->

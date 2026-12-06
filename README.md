@@ -142,7 +142,6 @@ Zalackware es la identidad pública en construcción; el cierre constitutivo acr
 
 - [arch/README.md](arch/README.md)
 - [CHECKLIST_REVISION_LOCAL.md](CHECKLIST_REVISION_LOCAL.md)
-- [LINK_CHECK_REPORT.md](LINK_CHECK_REPORT.md)
 - [scripts/README.md](scripts/README.md)
 - [tools/traduccion-gcc/README.md](tools/traduccion-gcc/README.md)
 
