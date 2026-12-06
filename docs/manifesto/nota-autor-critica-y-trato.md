@@ -10,7 +10,7 @@ Cuando conocí Linux, reconocí en él una respuesta a aquella necesidad. Cuento
 
 ## Cómo se recibió el relato
 
-Al compartir esta experiencia en algunas comunidades de software libre, hubo quien la interpretó como una provocación o como troleo. En una de ellas, se solicitó una votación comunitaria y el creador de la comunidad me expulsó. Lo cuento como experiencia propia, no como juicio sobre el conjunto de la comunidad de software libre ni sobre las motivaciones de quienes participaron.
+Al compartir esta experiencia en algunas comunidades de software libre, hubo quien la interpretó como una provocación o como troleo. Me expulsaron de dos comunidades. En una de ellas, se solicitó una votación comunitaria y el creador de la comunidad me expulsó. Lo cuento como experiencia propia, no como juicio sobre el conjunto de la comunidad de software libre ni sobre las motivaciones de quienes participaron.
 
 Pedir evidencia y cuestionar una afirmación es legítimo: una hipótesis no se convierte en un resultado por estar publicada en un manifiesto.
 
