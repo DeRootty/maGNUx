@@ -2,6 +2,12 @@
 
 > [🏠 Inicio](README.md)
 
+## Pulido técnico — 6 de diciembre de 2026
+
+Base examinada: [35395a42](https://github.com/DeRootty/maGNUx/commit/35395a42d7e9fb7fd8ab7d1f4b61876a46ad6ac7). La [auditoría del grafo](https://github.com/DeRootty/maGNUx/actions/runs/47669448875) detectó el árbol desactualizado y falta de retorno directo a la raíz en el artículo de testigos, aunque los 332 Markdown eran alcanzables y no había huérfanos. La [auditoría de enlaces](https://github.com/DeRootty/maGNUx/actions/runs/47669448876) no detectó roturas confirmadas; registró 279 ocurrencias HTTP inciertas, de las cuales 259 eran nombres de archivos interpretados como URLs por escapes literales de las comillas de código en TREE.md. Se rectifica el generador, no se excluye el árbol del auditor; se exige un bloque literal de código, catálogo completo y ausencia de HTTP espurio en la generación. Las restantes incertidumbres deben conservarse y contrastarse, no declararse resueltas.
+
+La comprobación técnica se separa de la disponibilidad externa y de la revisión intelectual. Los resultados del [grafo](https://github.com/DeRootty/maGNUx/actions/workflows/document-graph.yml), [enlaces](https://github.com/DeRootty/maGNUx/actions/workflows/navigation-audit.yml) y [corpus GCC](https://github.com/DeRootty/maGNUx/actions/workflows/gcc-corpus-audit.yml) se consultan por revisión. Los trabajos de navegación interna no dependen de la disponibilidad HTTP; los errores confirmados y las incertidumbres externas permanecen visibles en su control independiente. No se acredita la implementación de Zalty OS, el funcionamiento de los prototipos ni la fidelidad conceptual/lingüística por superar las pruebas documentales. No se alteran los postulados o los testimonios de autor.
+
 ## Auditoría reproducible — 2 de diciembre de 2026
 
 Se incorpora el [verificador de navegación](scripts/audit-navigation.py) y su [workflow de GitHub Actions](.github/workflows/navigation-audit.yml). El inventario previo al cambio contiene 229 documentos Markdown. Esta prueba amplía la revisión de rutas con análisis de Markdown y HTML, enlaces por referencia, anclas y solicitudes HTTP a destinos externos. La evidencia de ejecución y su alcance se consultan en [Actions](https://github.com/DeRootty/maGNUx/actions/workflows/navigation-audit.yml), en los logs y el artefacto JSON de cada ejecución. La incorporación de la herramienta por sí sola no acredita resultados ni cobertura funcional del navegador. Se conservan las incertidumbres (bloqueos HTTP, anclas dinámicas, formatos no comprobables) y no se modifican automáticamente los destinos. La ejecución de la auditoría anterior y las correcciones se conservan debajo.
@@ -75,7 +81,7 @@ Por tanto, los índices principales ya no deben empujar al lector hacia document
 | `docs/arquitectura/05-bus-arranque.md` | Kommu, identidad comunicativa, `/boot/metal`, `/run/maGNUx`, nodos técnicos/semióticos y hardware futuro. |
 | `docs/arquitectura/06-capas-posix.md` | Linux como kernel modelo, carga del kernel, POSIX, init tradicionales, systemd, OpenRC, runit, dinit, sysVinit y hacks al kernel. |
 
-## Pendiente antes de marcar el PR como listo para merge
+## Pendientes históricos del PR #47 (no constituyen el estado vigente)
 
 1. absorber en profundidad el bloque `filosofia/`;
 2. decidir si los documentos históricos absorbidos se conservan sin enlazar, se mueven a archivo o se eliminan;

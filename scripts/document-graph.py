@@ -126,11 +126,11 @@ def make_tree(paths, dirs, docs):
              "> [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)", "",
              "**Inventario generado de las rutas versionadas.** " +
              f"{len(paths)+len(dirs)} entradas: {len(paths)-subs} archivos, {len(dirs)} directorios y {subs} submódulos. "
-             f"{len(docs)} documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: \`{digest}\`.", "",
-             "No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con \`python3 scripts/document-graph.py --apply\`; "
+             f"{len(docs)} documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `{digest}`.", "",
+             "No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; "
              "la auditoría comprueba que el árbol y las relaciones no queden desactualizados.", "",
              "[Explorador GitHub](https://github.com/DeRootty/maGNUx/tree/master) · [API Git recursiva](https://api.github.com/repos/DeRootty/maGNUx/git/trees/master?recursive=1)", "",
-             "## Inventario completo", "", "\`\`\`text", ".", *draw(""), "\`\`\`", "",
+             "## Inventario completo", "", "```text", ".", *draw(""), "```", "",
              "## Catálogo navegable de todos los documentos Markdown", "",
              "Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por ruta física, no por autoridad conceptual. "
              "Los documentos históricos, experimentales y originales conservan su propio régimen y alcance.", ""]
@@ -141,7 +141,7 @@ def make_tree(paths, dirs, docs):
         lines.extend(["### " + (d + "/" if d else "Raíz"), ""])
         for p in sorted(group, key=lambda x: (x.casefold(), x)):
             if p == TREE:
-                lines.append("- \`TREE.md\` — este documento.")
+                lines.append("- `TREE.md` — este documento.")
             else:
                 extra = " — original invariante, sin modificación; retorno mediante ruta de GitHub." if p in IMMUTABLE else ""
                 lines.append("- " + link(TREE, p, posixpath.basename(p)) + extra)
@@ -173,7 +173,23 @@ def main():
              for p,c in original.items()}
     plain[TREE] = make_tree(paths, dirs, docs)
     parents = {p:parent_of(p,indices) for p in docs}
+    # Regression: the inventory must be literal code, never autolinked
+    # filenames; the separate catalogue must link every current Markdown.
+    tokens = audit.MD.parse(plain[TREE])
+    fences = [t for t in tokens if t.type == "fence" and t.info.strip() == "text"]
+    if len(fences) != 1 or len(fences[0].content.splitlines()) != len(paths)+len(dirs)+1:
+        raise RuntimeError("TREE.md: inventario no aislado en un único bloque de código")
+    tree_urls = {href for href, _ in audit.parse_markdown(plain[TREE])[1]
+                 if urlsplit(href).scheme in {"http", "https"}}
+    allowed_tree_urls = {
+        "https://github.com/DeRootty/maGNUx/tree/master",
+        "https://api.github.com/repos/DeRootty/maGNUx/git/trees/master?recursive=1",
+    }
+    if tree_urls != allowed_tree_urls:
+        raise RuntimeError("TREE.md: enlaces HTTP inesperados: " + repr(tree_urls ^ allowed_tree_urls))
     edges = graph(plain,indices)
+    if edges[TREE] != docs - {TREE}:
+        raise RuntimeError("TREE.md: catálogo Markdown incompleto")
     before = graph(original,indices)
     children = collections.defaultdict(list)
     for p,parent in parents.items():

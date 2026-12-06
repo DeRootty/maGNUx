@@ -97,7 +97,7 @@ La [continuidad helicoidal](docs/manifesto/horizonte-arquetipado.md) conduce aho
 
 - [Manual GCC 16.1.0 — índice y estado editorial](docs/laboratorios/gentoo/aula-gcc/manual/README.md) · [Registro de 383 bloques](docs/laboratorios/gentoo/aula-gcc/manual/registro-bloques.md) · [GCC-R01 — certificación editorial](docs/laboratorios/gentoo/aula-gcc/rectificaciones-r01.md).
 - [Cuaderno GCC](docs/notas/gcc/README.md) · [Cuaderno experimental Gentoo](docs/notas/gcc/gentoo.md).
-- [Árbol completo de carpetas y archivos](TREE.md) · [Auditoría de publicación y ramas](docs/gestion-ramas.md). [Certificación documental de Alfa y RGBA](docs/certificacion-ramas-alfa-rgba.md): matriz de trazabilidad y material de origen preservado. Las propuestas técnicas no quedan aprobadas por su publicación.
+- [Árbol completo de carpetas y archivos](TREE.md) · [Auditoría de publicación y ramas](docs/gestion-ramas.md) · [Informe de navegación y controles técnicos](LINK_CHECK_REPORT.md). [Certificación documental de Alfa y RGBA](docs/certificacion-ramas-alfa-rgba.md): matriz de trazabilidad y material de origen preservado. Las propuestas técnicas no quedan aprobadas por su publicación.
 
 ## Regla de separación
 

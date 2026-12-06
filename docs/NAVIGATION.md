@@ -85,6 +85,11 @@ La única excepción material actual al retorno dentro del propio texto es la [s
 
 La [ejecución de revisión 47556520675](https://github.com/DeRootty/maGNUx/actions/runs/47556520675) verificó 330 Markdown, 300 alcanzables antes y 330 después, cero huérfanos y 2940 relaciones dirigidas distintas. 329 documentos alcanzan la raíz en el grafo (incluida la propia raíz; el original invariante es la excepción). Se modificaron 238 archivos durante la generación; la comprobación inmediata no requirió modificaciones adicionales. La auditoría interna de destinos y anclas no registró roturas. Se corrigió asimismo la referencia a un artefacto histórico de Actions que devolvía 404. La comprobación de HTTP externo y sus incertidumbres se conserva como control independiente, sin certificar enlaces cuya accesibilidad no se pueda demostrar.
 
+
+### Criterio de aceptación y regresión (06-12-2026)
+
+El inventario literal de TREE.md debe renderizarse como un único bloque de código sin autoconvertir nombres de archivos en URLs; el catálogo debe enlazar a todos los Markdown vigentes. El generador comprueba ambos invariantes. Se distinguen resultados del grafo, auditoría interna de destinos y referencias, y auditoría externa HTTP. Las incertidumbres externas no invalidan por sí solas la prueba interna, ni autorizan a declarar verificado el enlace externo. Consultar el [informe de enlaces](../LINK_CHECK_REPORT.md) y la ejecución de la revisión correspondiente. La revisión de contenido y los ensayos de software son controles distintos.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Índice de sección](README.md)
