@@ -48,6 +48,7 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 
 | [NA-0016](#na-0016--semiosis-hardware-y-contratos-de-driver) | Frontera hardware/driver y procedencia contractual | Diálogo directo, 07-12 | Formulación del autor; alternativas de implementación pendientes |
 | [NA-0017](#na-0017--canal-opcional-para-semix) | Canal material opcional para SEMIX sin semantizar Linux | Diálogo directo, 07-12 | Propuesta condicionada; sin implementación |
+| [NA-0018](#na-0018--disección-constitutiva-del-arranque) | Disección retrospectiva desde login y redistribución por competencia | Diálogo directo, 07-12 | Propuesta de investigación; contraste documental parcial |
 
 ### NA-0001 — Simetría y punto cero
 
@@ -173,6 +174,16 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 
 **P:** definir una necesidad concreta y probar interfaz nativa, alternativa modular y, solo si insuficientes, anclaje mínimo. Comparar arranque y operación con opción desactivada/activada, ausencia del consumidor, acceso denegado, versiones incompatibles y coste. No se aprueba nombre, ABI, transporte, parche ni dependencia de arranque. Estado I/P, sin ejecución.
 
+### NA-0018 — Disección constitutiva del arranque
+
+**Planteamiento del autor (07-12):** diferenciar el aparato que habilita el login como punto final de la constitución del Userland; localizar su inicio y aislar el tramo que corresponda a Trilobytes como servicio logon. Identificar las operaciones de montaje de nodos sobre anclajes ya disponibles para atribuirlas a Dernel. Aislar las competencias de comunicación, protocolos internos e intercambio de datos de sesión para xGNUpeD, cuando se encuentren en el recorrido SysVinit.
+
+**I:** investigar retrospectivamente desde el login hasta el kernel siguiendo el grafo de dependencias efectivo, y después reconstruir por competencias en orden constitutivo. No presuponer cuatro bloques contiguos de init.c: distinguir decisión, ejecución delegada, recurso, precondición, resultado y autoridad. Separar el inicio técnico del espacio de usuario Linux (primer /init o /sbin/init) del umbral Userland definido en maGNUx. Dernel habilita este último mediante licencia y organización; Trilobytes verifica condiciones y presenta logon, no crea por ello todo el Userland ni sustituye necesariamente autenticación y credenciales. Examinar el intervalo de preparación de sesión sin atribuir de antemano todos sus mecanismos a Trilobytes. El montaje de fundamento material y los anclajes indispensables para /boot/metal/ pertenecen a ROOT; la composición y política de montaje de nodos administrativos sobre recursos disponibles son candidatos de ADMIN; la ejecución material sigue bajo kernel. COMM constituye canales, identidades y relaciones comunicativas; el driver y el transporte material permanecen bajo ROOT, la configuración administrativa de demonios bajo Dernel, la representación y apertura de sesión bajo Trilobytes. El idioma de las aplicaciones debe desglosarse en ABI, protocolos y formatos de intercambio, no presumir que SysVinit los implementa.
+
+**Puntos de conexión:** [estratos](../arquitectura/03-estratos.md) distingue Adminland, Userland y atribución de recursos; [xGNUpeD](../identidad/07-xgnuped.md) define constitución distributiva y negociación; [Dernel](../identidad/09-dernel.md) define administración; [Trilobytes](../identidad/08-trilobytes.md) define representación; [práctica SysVinit](../../zalty/reingenieria/constitucion-userland/practicas/02-sysvinit-a-xmetuped.md) identifica selección/lanzamiento de procesos; [NA-0015](#na-0015--contratos-hardware-como-primer-objetivo) mantiene prioridad de registro hardware. Contraste D: [inittab Slackware64 15.0](https://slackware.nl/slackware/slackware64-15.0/source/a/sysvinit-scripts/scripts/inittab) declara rc.S, rc.M, agetty y rc.4; [rc.M](https://slackware.nl/slackware/slackware64-15.0/source/a/sysvinit-scripts/scripts/rc.M) invoca rc.inet1, rc.messagebus, rc.elogind o rc.consolekit y montajes adicionales, mostrando competencias mezcladas en un script. No equivale al mapa efectivo de una instalación; rc.S no pudo inspeccionarse directamente en esta revisión.
+
+**P:** construir mapa por operación (fuente y versión, llamador, ejecutor, interfaces, entradas, efectos, dependencias, fase, competencia candidata, evidencia, destino y criterio de conservación/extracción). Contrastar con arranque de semilla y traza hasta login; preservar obligaciones PID 1, rescate y apagado. Identificar cortes y comprobarlos de forma aislada antes de trasladar código. Estado I/P, sin ejecución ni asignación definitiva de archivos. No altera la prioridad de contratos hardware ni los postulados vigentes del manifiesto.
+
 ## Control de cobertura y revisión
 
 Corte inicial: 12 registros (11 notas temáticas y un lote de recuperación histórica). No equivalen a 12 inferencias individuales ni al censo exhaustivo. El [catálogo de fichas GCC](gcc/catalogo-fichas.md), [RRPAC](registro-rectificaciones-rrpac.md), [PENDIENTES](PENDIENTES.md) y [epílogo](../manifesto/EPILOGO.md) son fuentes de recuperación adicionales; conservar sus IDs y no duplicar notas completas sin motivo. El alcance histórico anterior queda abierto, y el inventario de simetrías se mantiene pendiente de contraste específico.
@@ -188,3 +199,5 @@ En cada revisión anotar fecha, conversaciones y versiones realmente examinadas,
 **Registro de avance — 07-12-2026 (continuación):** NA-0016 añade la semiosis estratificada y la frontera contractual hardware/driver; 16 registros temáticos. Se conserva la distinción entre objetivo arquitectónico y adaptación experimental sin parches.
 
 **Registro de avance — 07-12-2026 (continuación):** NA-0017, 17 registros temáticos. Se conserva Linux vanilla como referencia y el canal opcional como hipótesis condicionada.
+
+**Registro de avance — 07-12-2026 (continuación):** NA-0018 incorpora disección retrospectiva y contraste parcial con inittab/rc.M de Slackware 15.0; 18 registros temáticos. Pendiente inspección de rc.S y reconstrucción efectiva de la semilla.
