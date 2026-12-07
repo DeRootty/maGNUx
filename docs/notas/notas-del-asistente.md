@@ -49,6 +49,8 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 | [NA-0016](#na-0016--semiosis-hardware-y-contratos-de-driver) | Frontera hardware/driver y procedencia contractual | Diálogo directo, 07-12 | Formulación del autor; alternativas de implementación pendientes |
 | [NA-0017](#na-0017--canal-opcional-para-semix) | Canal material opcional para SEMIX sin semantizar Linux | Diálogo directo, 07-12 | Propuesta condicionada; sin implementación |
 | [NA-0018](#na-0018--disección-constitutiva-del-arranque) | Disección retrospectiva desde login y redistribución por competencia | Diálogo directo, 07-12 | Propuesta de investigación; contraste documental parcial |
+| [NA-0019](#na-0019--rootland-y-umbrales-constitutivos) | Rootland preparado por xMETUpeD | Diálogo directo, 07-12 | Precisión del autor; perímetro por definir |
+| [NA-0020](#na-0020--pluralidad-de-gestores-en-adminland) | Gestor administrativo especializado para entidades externas | Diálogo directo, 07-12 | Hipótesis; nombre Botnel provisional |
 
 ### NA-0001 — Simetría y punto cero
 
@@ -184,6 +186,22 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 
 **P:** construir mapa por operación (fuente y versión, llamador, ejecutor, interfaces, entradas, efectos, dependencias, fase, competencia candidata, evidencia, destino y criterio de conservación/extracción). Contrastar con arranque de semilla y traza hasta login; preservar obligaciones PID 1, rescate y apagado. Identificar cortes y comprobarlos de forma aislada antes de trasladar código. Estado I/P, sin ejecución ni asignación definitiva de archivos. No altera la prioridad de contratos hardware ni los postulados vigentes del manifiesto.
 
+### NA-0019 — Rootland y umbrales constitutivos
+
+**Precisión del autor (07-12):** xMETUpeD prepara Rootland. **I:** distinguir cada dominio constituido del componente que lo prepara y del siguiente consumidor: kernel → xMETUpeD → Rootland → xGNUpeD → Adminland → Dernel → Userland → Trilobytes → sesión. Los dominios no son necesariamente particiones físicas de RAM, espacios de nombres Linux ni directorios; Rootland no equivale a /root. No se afirma que cada dominio solo pueda albergar un consumidor.
+
+**Conexiones:** [NA-0015](#na-0015--contratos-hardware-como-primer-objetivo) establece el patrimonio contractual material; [NA-0018](#na-0018--disección-constitutiva-del-arranque) propone localizar umbrales mediante disección de la semilla; [estratos](../arquitectura/03-estratos.md) distingue Adminland y Userland; [xMETUpeD](../../zalty/components/xMETUpeD/README.md) delimita competencias y continuidad hacia COMM. **Estado:** denominación y preparación de Rootland expresadas por el autor; definición completa y criterios de disponibilidad pendientes. No se modifica la arquitectura canónica desde esta nota.
+
+### NA-0020 — Pluralidad de gestores en Adminland
+
+**Planteamiento del autor (07-12):** si Dernel (duped 01), cargado en Adminland, quiere habilitar capacidades mecánicas a un servicio externo y ofrecerle una interfaz de sesión, estudiar la carga en Adminland de otro gestor de naturaleza Dernel, con denominaciones candidatas Botnel, Andernel, Andrernel o Mernel.
+
+**I:** distinguir el dominio administrativo de su gestor constitutivo; Adminland podría albergar gestores especializados que ejercen competencias delimitadas para distintos tipos de entidades operativas. Botnel es nombre provisional para un gestor de sesiones/operación de máquinas o servicios externos, no una nueva autoridad soberana. Distinguir gestión y licencia de la capacidad (ADMIN), interlocución y protocolo (COMM), recurso físico y arbitraje (ROOT), y presentación de una interfaz de sesión (Trilobytes o modalidad por determinar). Una sesión de máquina no necesita GUI ni login humano, pero sí identidad comprobada, ámbito, condiciones, vigencia, resultado observable y revocación. La mera conexión no concede acceso a actuadores. No se decide si la instancia especializada recibe delegación de Dernel, es un gestor paralelo con contrato propio, comparte código o se implementa como servicio; estas son alternativas de diseño. Tampoco se asigna duped 02, que ya es identificador de trabajo de Zamework.
+
+**Puntos de conexión:** [NA-0019](#na-0019--rootland-y-umbrales-constitutivos) separa dominio y constituyente; [Dernel](../identidad/09-dernel.md) expresa licencia operativa, límites y revocación, y admite actividad no interactiva; [componente Dernel](../../zalty/components/Dernel/README.md) conserva duped 01 como servicio constitutivo y delimita ADMIN; [Trilobytes](../../zalty/components/Trilobytes/README.md) distingue sesión, representación e intermediación; [derivación contractual](../relaciones/derivacion-contractual.md) impide que una derivación amplíe unilateralmente competencia; [estratos](../arquitectura/03-estratos.md) separa control material, comunicación y administración. La posibilidad de gestores paralelos no está acreditada por estos documentos: constituye una nueva línea de investigación.
+
+**P:** modelar un servicio externo con operación inocua y resultado observable, identidad propia y capacidad limitada; contrastar acceso admitido, fuera de alcance, revocado, caída del gestor y coexistencia con Dernel sin interferir en sesiones independientes. Definir autoridad de admisión, relación entre gestores, dependencia de xGNUpeD y quién materializa el logon de máquina antes de asignar código o nuevos identificadores. No se han ejecutado ensayos ni cambiado componentes. Estado I/P.
+
 ## Control de cobertura y revisión
 
 Corte inicial: 12 registros (11 notas temáticas y un lote de recuperación histórica). No equivalen a 12 inferencias individuales ni al censo exhaustivo. El [catálogo de fichas GCC](gcc/catalogo-fichas.md), [RRPAC](registro-rectificaciones-rrpac.md), [PENDIENTES](PENDIENTES.md) y [epílogo](../manifesto/EPILOGO.md) son fuentes de recuperación adicionales; conservar sus IDs y no duplicar notas completas sin motivo. El alcance histórico anterior queda abierto, y el inventario de simetrías se mantiene pendiente de contraste específico.
@@ -201,3 +219,5 @@ En cada revisión anotar fecha, conversaciones y versiones realmente examinadas,
 **Registro de avance — 07-12-2026 (continuación):** NA-0017, 17 registros temáticos. Se conserva Linux vanilla como referencia y el canal opcional como hipótesis condicionada.
 
 **Registro de avance — 07-12-2026 (continuación):** NA-0018 incorpora disección retrospectiva y contraste parcial con inittab/rc.M de Slackware 15.0; 18 registros temáticos. Pendiente inspección de rc.S y reconstrucción efectiva de la semilla.
+
+**Registro de avance — 07-12-2026 (continuación):** NA-0019 y NA-0020; 20 registros temáticos. Rootland y pluralidad candidata de gestores administrativos, sin incorporación de nuevos postulados al manifiesto.
