@@ -13,8 +13,9 @@ No se trata de un bus físico en sentido estricto. Es una forma de nombrar la co
 - firmware;
 - bootloader;
 - kernel;
-- initramfs;
-- xGNUpeD;
+- initramfs (cuando se utilice);
+- xMETUpeD (semiosis mínima ROOT);
+- xGNUpeD (COMM);
 - Dernel;
 - política de arranque;
 - declaración semiótica del sistema;
@@ -103,7 +104,7 @@ Esta es la razón por la que maGNUx no presenta el bus de arranque como algo ya 
 
 ## initramfs como parche legítimo
 
-initramfs no es la culminación del proyecto ni la solución final. Pero representa, en las condiciones actuales del hardware, el único espacio real desde el cual imaginar una persistencia inicial del sistema que no dependa enteramente de la lógica tardía del espacio de usuario convencional.
+initramfs no es la culminación del proyecto ni la solución final. Representa un banco auxiliar de pruebas de arranque temprano, no el único soporte de la semiosis. La ruta experimental vigente comienza con Linux vanilla y SysVinit hasta login, antes de justificar el corte hacia xMETUpeD.
 
 En maGNUx, initramfs se entiende como:
 
@@ -111,7 +112,7 @@ En maGNUx, initramfs se entiende como:
 - prótesis transitoria;
 - región inicial de Linux puro;
 - soporte experimental para soberanía de arranque;
-- primer lugar donde ensayar xGNUpeD y HostID;
+- antecedente de los ensayos HostID y posible soporte de pruebas de ROOT y COMM;
 - espacio desde el que construir `/run/maGNUx`.
 
 ---
@@ -175,7 +176,7 @@ Durante la fase inicial, `/run/maGNUx` ensaya lo que `/upLoad` podría integrar 
 
 ### Ampliación del 01-12-2026
 
-xMETUpeD carga /boot/metal/ para orientar la intervención sobre el kernel al descubierto; desde ese entorno puede inicializar el acceso a /LoaD/ sin engranar las capacidades distributivas. /LoaD/ no equivale a /upLoad/ ni a /run/maGNUx/. Véase [anillos y recuperación](08-anillos-anclajes-arranque.md).
+[xMETUpeD / xuped 01](../../zalty/components/xMETUpeD/README.md) carga /boot/metal/ para orientar la intervención sobre el kernel al descubierto; desde ese entorno puede inicializar el acceso a /LoaD/ sin engranar las capacidades distributivas. /LoaD/ no equivale a /upLoad/ ni a /run/maGNUx/. El registro material y mantenimiento ROOT deben poder funcionar sin COMM. xGNUpeD/guped 01 articula posteriormente los canales y demonios de negociación; Dernel los configura en ADMIN. Véase [anillos y recuperación](08-anillos-anclajes-arranque.md).
 
 ## Nodos técnicos y nodos semióticos
 

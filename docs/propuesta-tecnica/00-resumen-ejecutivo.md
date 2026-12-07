@@ -2,250 +2,112 @@
 
 > [⬆ Subir a sección](README.md) · [📚 Índice docs](../README.md) · [🏠 Inicio](../../README.md)
 
-**Versión:** 0.2-draft  
-**Estado:** Fase conceptual con prototipo initramfs en curso  
-**Base práctica:** Linux kernel + initramfs + QEMU  
-**Arquitectura inicial:** x86_64 CISC  
-**Implementación de referencia:** Zalty  
-
----
+**Revisión editorial:** 07-12-2026; actualización de la propuesta 0.2-draft.  
+**Estado:** arquitectura y programa experimental; ninguna de las cuatro capas constitutivas se acredita implementada por este documento.  
+**Base práctica vigente:** Linux vanilla, SysVinit y reconstrucción hasta login TTY; initramfs/QEMU como banco de pruebas auxiliar.  
+**Arquitectura de referencia inicial:** x86_64.  
+**Implementación experimental:** Zalty, mediante [Zalackware Rn](../../zalty/zalackware/README.md).
 
 ## En pocas palabras
 
-Esta propuesta técnica traduce el manifiesto maGNUx en una hipótesis evaluable.
+La propuesta traduce el manifiesto en una hipótesis evaluable: ¿cómo constituir y mantener una computadora con identidades, competencias y contratos explícitos, sobre un kernel común, sin trasladar a este responsabilidades que pueden ejercerse legítimamente desde fuera de él?
 
-La pregunta deja de ser solo filosófica:
+El primer objetivo no es construir simultáneamente las cuatro capas, sino reproducir el arranque convencional y justificar el corte que permite constituir **xMETUpeD** como interfaz de ROOT. Su semiosis mínima es precondición del paso a COMM. La identidad sistémica de xGNUpeD no sustituye esa base material.
 
-```text
-¿debería un sistema tener soberanía explícita?
-```
+## Problema técnico e hipótesis
 
-Y pasa a ser técnica:
+En Linux convencional, la información sobre arranque, hardware, distribución, políticas y servicios se reparte entre firmware, bootloader, kernel, initramfs, init y herramientas de administración. maGNUx estudia cómo relacionar estas declaraciones con recursos, competencias y resultados verificables, sin confundir una declaración con una autorización efectiva.
 
-```text
-¿qué piezas mínimas habría que construir
-en initramfs
-para demostrar identidad temprana,
-validación de arranque
-y licencia operativa inicial?
-```
+El kernel reconoce y arbitra recursos materiales. Se propone que xMETUpeD interprete contratos y utilice las interfaces Linux existentes para observar, invocar y verificar operaciones legítimas de ROOT. No se presupone que Linux interprete la semiosis ni que sus interfaces basten para toda necesidad futura. Solo una carencia imprescindible demostrada justifica estudiar un anclaje mínimo en el kernel.
 
-La respuesta v0.1 es:
-
-```text
-HostID / xGNUpeD
-→ identidad temprana
-
-boot-validator
-→ validación de secuencia
-
-early-comm / Kommu mínimo
-→ comunicación temprana
-
-Dernel policy
-→ licencia operativa inicial
-```
-
----
-
-## Problema técnico
-
-Linux puede arrancar correctamente sin declarar una identidad semántica propia antes del userspace ordinario.
-
-Eso significa que muchas decisiones tempranas quedan repartidas entre:
-
-- firmware;
-- bootloader;
-- kernel;
-- parámetros de arranque;
-- initramfs;
-- scripts;
-- udev;
-- systemd u otro init;
-- configuración de distribución;
-- administración posterior.
-
-El sistema funciona, pero no tiene un contrato temprano único que responda:
-
-1. qué Host está arrancando;
-2. qué política de arranque acepta;
-3. qué secuencia se considera legítima;
-4. qué procesos son críticos;
-5. qué comunicación temprana queda registrada;
-6. cuándo puede entregarse control a un entorno operativo.
-
----
-
-## Hipótesis técnica
-
-La hipótesis técnica de maGNUx es:
-
-```text
-initramfs puede actuar como laboratorio suficiente
-para ensayar una raíz semiótica temprana
-que declare identidad,
-valide secuencia
-y entregue licencia operativa inicial
-antes de montar el sistema raíz ordinario.
-```
-
-Esto no convierte initramfs en la solución final. Lo convierte en el primer banco de pruebas.
-
----
-
-## Arquitectura mínima v0.1
+## Arquitectura mínima: cuatro anillos lógicos
 
 ```text
 firmware / bootloader
   ↓
-kernel Linux
+kernel Linux — fundamento material ROOT
   ↓
-initramfs
-  ├── HostID / xGNUpeD
-  │     └── declara identidad temprana
-  ├── boot-validator
-  │     └── valida secuencia y condiciones mínimas
-  ├── early-comm
-  │     └── registra eventos y estado temprano
-  ├── Dernel policy
-  │     └── concede o deniega continuidad operativa inicial
-  ↓
-pivot_root / switch_root
-  ↓
-ADMIN / sistema ordinario
+anillo 0 — xMETUpeD / xuped 01 — ROOT
+  semiosis mínima, mantenimiento y verificación material
+  ↓ condición de ROOT comprobada
+anillo 1 — xGNUpeD / guped 01 — COMM
+  identidad sistémica, distribución y demonios de negociación
+  ↓ Adminland habilitado
+anillo 2 — Dernel / duped 01 — ADMIN
+  configuración, licencia y límites de operación
+  ↓ Userland habilitado
+anillo 3 — Trilobytes / pid 01
+  representación, coherencia y sesión ordinaria
 ```
 
----
+La secuencia representa dependencias constitutivas y no un árbol de procesos ni los anillos físicos x86. Cada estrato permanece operativo en su competencia. Los nombres de demonio no son PID Linux. En el piloto puede conservarse SysVinit como PID 1; la asignación futura se decidirá mediante evidencia. Un demonio activo no concede competencia: la invocación se somete a su contrato y puede ser denegada.
 
-## Componentes técnicos
+| Anillo | Componente | Responsabilidad | Mantenimiento previsto |
+|---:|---|---|---|
+| 0 | [xMETUpeD](../../zalty/components/xMETUpeD/README.md), xuped 01 | Semiosis mínima del fundamento ROOT, lectura de contratos, operación material autorizada y verificación; habilita el paso a COMM. | `derootty.bin` (`/#`) |
+| 1 | [xGNUpeD](01-xgnuped-spec.md), guped 01 | Constituye la identidad distributiva, asociativa, conmutativa y comunicativa sobre ROOT; levanta la distribución y los demonios de negociación; habilita Adminland. | `dercommtty.bin` (`/&`) |
+| 2 | [Dernel](02-dernel-spec.md), duped 01 | Configura los demonios levantados por COMM, gobierna licencia y política administrativa; habilita Userland. | `deradmintty.bin` (`/>`), entorno xSYSUpeD |
+| 3 | [Trilobytes](03-trilobytes-mediacion-spec.md), pid 01 | Representa la composición de los estratos, verifica coherencia y revela la sesión; intermedia solo con mandato y triple delegación positiva. | Sesión ordinaria `/$` o panel básico |
 
-| Componente | Capa | Función | Estado v0.1 |
-|---|---|---|---|
-| HostID / xGNUpeD | ROOT | Generar identidad temprana del Host. | Especificado y prototipable. |
-| boot-validator | ROOT | Validar secuencia mínima de arranque. | Prototipable en C/shell. |
-| early-comm | COMM | Registrar eventos y comunicar estado temprano. | Prototipable. |
-| Dernel policy | ROOT/COMM | Autorizar continuidad y binarios críticos. | Prototipable como `policy.conf`. |
-| Trilobytes | ADMIN/Guest | Verificar sesión orgánica. | Fuera de alcance v0.1. |
-| `/boot/metal` | Persistencia | Declarar contratos y nodos semióticos. | Documental/prototipo Zalty. |
-| `/run/maGNUx` | Runtime | Exponer estado vivo temprano. | Prototipable. |
+Las tres autoridades son ROOT, COMM y ADMIN. Trilobytes no es una cuarta soberanía; Alfa/Alfabeth tampoco constituye un quinto anillo. Véanse [anillos y anclajes](../arquitectura/08-anillos-anclajes-arranque.md) y [transversalidad](../arquitectura/09-transversalidad-semiotica.md).
 
----
+### Contrato y continuidad
 
-## Qué debe demostrar el prototipo
+- `/boot/metal/`: declaraciones persistentes de capacidades y contratos ID–Action–Reaction; xMETUpeD las interpreta cuando el almacenamiento está accesible. No es un volcado de /proc o /sys ni un formato de disco ya cerrado.
+- `/LoaD/`: recursos de compatibilidad distributiva; xMETUpeD debe poder preparar su acceso para mantenimiento sin constituir COMM. La conmutación es competencia COMM dentro del conjunto admitido por compilación.
+- `/run/maGNUx/`: superficie experimental de estado vivo y evidencia; no sustituye las fuentes materiales ni las declaraciones persistentes.
+- HostID: el prototipo anterior explora datos de máquina, kernel, distribución y contexto. La identidad material observada es fundamento de ROOT; xGNUpeD la consume y articula una identidad sistémica, sin apropiarse del metal. El reparto exacto de estructuras e identificadores queda pendiente; HostID no es por sí solo un contrato ni un permiso.
 
-El prototipo no tiene que demostrar todo maGNUx.
+Si una capa no está lista, se atiende el fallo en su interfaz básica si funciona; si no, la última interfaz operativa competente retiene los dependientes afectados (éxtasis). Cuando xMETUpeD no arranca, la retención corresponde al kernel si conserva un estado seguro; el pánico queda reservado a la imposibilidad de sostenerlo. Se traslada evidencia, no privilegios; la recuperación no depende de los servicios fallidos. Son condiciones de diseño aún por acreditar.
 
-Debe demostrar tres cosas concretas:
+## Qué debe demostrar el primer hito ROOT
 
-### 1. Identidad temprana
+La [semilla Linux + SysVinit](../../zalty/reingenieria/constitucion-userland/practicas/01-lenovo-vanilla-sysvinit.md) debe preceder a la [lectura y primer corte de SysVinit](../../zalty/reingenieria/constitucion-userland/practicas/02-sysvinit-a-xmetuped.md). El [hito xMETUpeD](../../zalty/reingenieria/constitucion-userland/01-hito-root.md) desarrolla los criterios:
 
-Antes de montar `/`, el sistema debe generar o leer una identidad de Host:
+1. Reproducir el arranque hasta login TTY con fuentes, configuración, dependencias y evidencias registradas.
+2. Identificar las responsabilidades efectivas de PID 1 y conservar las obligaciones necesarias.
+3. Seleccionar una operación material legítima, registrar su fuente, precondiciones y efectos, e interpretar su contrato sin modificar inicialmente Linux.
+4. Encapsular observación, invocación autorizada y verificación; contrastar estado anterior y posterior, incluyendo una denegación sin cambio indebido.
+5. Acreditar la independencia de mantenimiento ROOT respecto a COMM, ADMIN y Trilobytes; ensayar fallo, retención y recuperación.
+6. Justificar cualquier carencia real antes de plantear un anclaje en Linux. Una ausencia de interfaz durante una fase puede deberse a configuración o dependencias, no necesariamente a falta de código en el kernel.
 
-```text
-host_id
-kernel_id
-distro_id
-boot_mode
-policy_id
-```
+La [matriz de acreditación Zalackware](../../zalty/zalackware/acreditacion.md) es la referencia de pruebas. Todos esos hitos continúan pendientes de evidencia de ejecución.
 
-### 2. Validación de continuidad
+## Qué se conserva del prototipo HostID v0.1
 
-Antes de entregar control, debe poder responder:
+El [prototipo histórico initramfs/QEMU](../../zalty/initramfs/prototipo-hostid-v0.1/README.md) conserva `host_identity.c`, `boot_validator.c`, `early_comm.c`, `policy.conf` y los scripts como antecedente. El diseño reunía funciones de arranque, identidad, validación y licencia dentro de un único laboratorio. No se descarta ese material, pero **no define el reparto actual de competencias**.
 
-```text
-¿la secuencia de arranque coincide con lo esperado?
-¿faltan nodos esenciales?
-¿la política permite continuar?
-```
+| Elemento histórico | Lectura compatible con la arquitectura vigente |
+|---|---|
+| HostID | Ensayo de recogida y composición de datos; distinguir observación material ROOT de identidad sistémica COMM. |
+| boot-validator | Candidato a comprobación de condiciones de su fase; la admisión material corresponde a ROOT, y cada estrato comprueba sus propias precondiciones. |
+| early-comm / Kommu mínimo | Ensayo de eventos y transporte; no constituye por sí solo guped 01. ROOT debe poder registrar y mantener su estado sin depender de COMM. |
+| Dernel policy | Ensayo de política y licencia; no atribuye a ADMIN gobierno del arranque material ni autorización de COMM. |
+| initramfs y switch_root | Mecanismos Linux de laboratorio; no son anillos constitutivos ni requisitos universales del despliegue. |
 
-### 3. Comunicación temprana
+No se cambia aquí el código, el ABI, los criterios históricos de HostID v0.1 ni el resultado de pruebas anteriores; tampoco se acredita que los scripts hayan arrancado con éxito en QEMU.
 
-Debe dejar rastros consultables de lo ocurrido:
+## Hoja de ruta y madurez
 
-```text
-/run/maGNUx/events.log
-/run/maGNUx/host-id
-/run/maGNUx/boot-report.toml
-```
-
----
-
-## Qué queda fuera de v0.1
-
-Queda fuera de alcance inicial:
-
-- Trilobytes completo;
-- login/logon integrados;
-- KSIA Plasma;
-- NPU;
-- hardware específico;
-- seL4 como base real;
-- Hurd como arquitectura activa;
-- reemplazo de systemd;
-- motor criptográfico completo;
-- modificación del kernel Linux.
-
-Estos elementos permanecen como horizonte, no como requisito del primer prototipo.
-
----
-
-## Separación por madurez
-
-| Nivel | Contenido | Acción |
+| Corte | Objeto de investigación | Estado |
 |---|---|---|
-| Filosófico | Droide/dron, hormiguero, soberanía futura, IA sistémica. | Conservar como marco. |
-| Arquitectónico | ROOT/COMM/ADMIN, xGNUpeD, Dernel, Trilobytes, maPOSIXd. | Especificar. |
-| Técnico v0.1 | HostID, boot-validator, early-comm, policy.conf, QEMU. | Prototipar. |
-| Técnico v0.2+ | `/boot/metal`, `/run/maGNUx`, contratos TOML, nodos semióticos. | Integrar en Zalty. |
-| Futuro | seL4, hardware dedicado, NPU, KSIA Plasma. | Investigar. |
+| Semilla | Linux vanilla, SysVinit y login TTY reproducible. | Pendiente de evidencia del perfil real. |
+| R1 | xMETUpeD / xuped 01: semiosis mínima y mantenimiento ROOT independiente; [Zortage / xuped 02](../../zalty/components/xMETUpeD/zortage/README.md) como primer consumidor. | Propuesta y criterios de prueba. |
+| R2 | xGNUpeD / guped 01: identidad y levantamiento distributivo, contrato inicial sin Dernel, negociación y habilitación de Adminland. [Zryptage / guped 02](../../zalty/components/xGNUpeD/zryptage/README.md), nombre de trabajo. | Propuesta; conmutación inicialmente inactiva. |
+| R3 | Dernel / duped 01: política ADMIN y configuración de demonios, sin absorber ROOT/COMM. [Zamework / duped 02](../../zalty/components/Dernel/zamework/README.md), nombre de trabajo. | Propuesta. |
+| R4 | Trilobytes / pid 01: sesión, representación y mediación condicionada. | Propuesta. |
+| Horizonte | Alfa, seL4, aceleradores, SEMIX y hardware especializado. | Investigación; no requisito para acreditar R1. |
 
----
-
-## Entregables actuales
+## Entregables y navegación
 
 | Documento | Función |
 |---|---|
-| [00 — Resumen ejecutivo](00-resumen-ejecutivo.md) | Define el alcance técnico evaluable. |
-| [01 — Especificación xGNUpeD](01-xgnuped-spec.md) | Define identidad temprana y contrato HostID. |
-| [02 — Especificación Dernel](02-dernel-spec.md) | Define licencia operativa inicial y política de autorización. |
-| [Prototipo HostID v0.1](../../zalty/initramfs/prototipo-hostid-v0.1/README.md) | Ensayo técnico en initramfs/QEMU. |
-
----
-
-## Criterios de aceptación de la propuesta técnica
-
-La propuesta técnica v0.1 se considera útil si permite:
-
-1. compilar o ejecutar un prototipo mínimo en initramfs;
-2. generar una identidad de Host antes del userspace ordinario;
-3. validar una secuencia mínima de arranque;
-4. escribir un informe de estado en `/run/maGNUx`;
-5. cargar una política inicial;
-6. autorizar o denegar continuidad;
-7. probar el flujo en QEMU;
-8. explicar qué parte pertenece a ROOT, COMM o ADMIN;
-9. no depender de systemd como fundamento semántico;
-10. dejar claro qué queda fuera de alcance.
-
----
-
-## Hoja de ruta inmediata
-
-| Paso | Entregable | Estado |
-|---|---|---|
-| 1 | Resumen ejecutivo evaluable | En curso |
-| 2 | Especificación técnica de xGNUpeD / HostID | En curso |
-| 3 | Especificación del contrato Dernel | En curso |
-| 4 | `host_identity.c` y `host_identity.h` | Prototipo en Zalty |
-| 5 | `boot_validator.c` y `boot_validator.h` | Prototipo en Zalty |
-| 6 | `early_comm.c` y `early_comm.h` | Prototipo en Zalty |
-| 7 | `policy.conf` | Prototipo en Zalty |
-| 8 | Test QEMU | Prototipo en Zalty |
-| 9 | Reporte `/run/maGNUx` | Pendiente de maduración |
-| 10 | Contratos `/boot/metal` | Pendiente de maduración |
-
----
+| [xMETUpeD: interfaz ROOT](../../zalty/components/xMETUpeD/README.md) | Definición operativa, semiosis mínima, mantenimiento y paso a COMM. |
+| [Primer hito ROOT](../../zalty/reingenieria/constitucion-userland/01-hito-root.md) | Diseño piloto y selección del corte. |
+| [Especificación xGNUpeD](01-xgnuped-spec.md) | Marco COMM vigente y antecedente HostID conservado. |
+| [Especificación Dernel](02-dernel-spec.md) | Marco ADMIN vigente y política experimental anterior. |
+| [Trilobytes](03-trilobytes-mediacion-spec.md) | Representación e intermediación. |
+| [Alfa y observabilidad](04-alfa-observabilidad-spec.md) | Propuesta de evidencias y realimentación. |
 
 *Documento base: [Manifiesto completo](../manifesto/01-manifiesto.md)*  
 *Siguiente: [Especificación xGNUpeD →](01-xgnuped-spec.md)*

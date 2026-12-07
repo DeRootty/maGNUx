@@ -9,8 +9,9 @@ Esta sección abre la lectura técnica de maGNUx. Su función es condensar la hi
 | Orden | Documento | Función |
 |---:|---|---|
 | 1 | [maGNUx — Propuesta técnica introductoria](00-resumen-ejecutivo.md) | Absorbe el manifiesto histórico, la confianza cero, el arranque soberano y el marco del primer prototipo. |
-| 2 | [Especificación técnica: xGNUpeD](01-xgnuped-spec.md) | Absorbe la necesidad de identidad temprana, distribución, kernel y cierre del arranque. |
-| 3 | [Especificación técnica: Dernel](02-dernel-spec.md) | Absorbe Dernel/ZaltID, contrato operativo y licencia entre host y guest. |
+| 1 bis | [xMETUpeD / xuped 01: interfaz ROOT](../../zalty/components/xMETUpeD/README.md) · [Primer hito ROOT](../../zalty/reingenieria/constitucion-userland/01-hito-root.md) | Semiosis mínima sobre Linux, contratos materiales, mantenimiento y habilitación de COMM. |
+| 2 | [Especificación técnica: xGNUpeD](01-xgnuped-spec.md) | COMM: identidad sistémica, levantamiento distributivo, demonios de negociación y habilitación de Adminland; HostID v0.1 como antecedente. |
+| 3 | [Especificación técnica: Dernel](02-dernel-spec.md) | ADMIN: configuración, contrato operativo y licencia; habilitación de Userland. Política v0.1 como antecedente. |
 
 ## Ampliación posterior a v0.1
 
@@ -26,7 +27,7 @@ La [certificación documental](../certificacion-ramas-alfa-rgba.md) enlaza y con
 
 ## Nuevas precisiones constitutivas, pendientes de especificación
 
-[Anillos, anclajes e instancias administrativas](../arquitectura/08-anillos-anclajes-arranque.md) y [metaconfiguración](../notas/metaconfiguracion-xgnuped.md) delimitan futuras extensiones de las especificaciones. No se modifica el ABI ni los criterios del prototipo v0.1.
+[Anillos, anclajes e instancias administrativas](../arquitectura/08-anillos-anclajes-arranque.md) y [metaconfiguración](../notas/metaconfiguracion-xgnuped.md) delimitan futuras extensiones de las especificaciones. El [resumen ejecutivo](00-resumen-ejecutivo.md) integra la precedencia de xMETUpeD sobre xGNUpeD; se conservan el ABI y los criterios históricos del prototipo v0.1.
 
 ## Refundición constitutiva del 02-12-2026
 
@@ -38,9 +39,11 @@ Los documentos históricos dejan de ser entradas alternativas de lectura. Sus co
 
 ```text
 problema general
-→ identidad temprana
-→ licencia operativa
-→ prototipo verificable
+→ semiosis mínima ROOT / xMETUpeD
+→ identidad y constitución distributiva COMM / xGNUpeD
+→ licencia y configuración ADMIN / Dernel
+→ representación y sesión / Trilobytes
+→ pruebas por estrato
 ```
 
 ## Lugar dentro del proyecto

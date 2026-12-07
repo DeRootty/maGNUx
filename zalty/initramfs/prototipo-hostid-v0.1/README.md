@@ -6,6 +6,8 @@
 **Objetivo:** demostrar identidad de host temprana y persistente en initramfs.  
 **Herramientas:** C, shell, QEMU.
 
+**Alcance histórico (revisión 07-12-2026):** este ensayo precede a la delimitación de [xMETUpeD / ROOT](../../components/xMETUpeD/README.md) y [xGNUpeD / COMM](../../components/xGNUpeD/README.md). No acredita su implementación ni la de Dernel; las funciones de HostID, validación y política se conservan como material de estudio, no como reparto vigente de competencias. No se aporta aquí evidencia de arranque QEMU. Véase [resumen ejecutivo vigente](../../../docs/propuesta-tecnica/00-resumen-ejecutivo.md) y [primer hito ROOT](../../reingenieria/constitucion-userland/01-hito-root.md).
+
 ---
 
 ## Estructura
@@ -33,7 +35,7 @@ prototipo-hostid-v0.1/
 
 ---
 
-## Qué demuestra este prototipo
+## Qué pretende demostrar este prototipo
 
 1. **Identidad temprana:** el sistema puede generar una identidad de host antes de entregar el control al sistema raíz.
 2. **Persistencia conceptual:** la identidad se concibe como estado temprano que debe sobrevivir a la transición hacia el sistema operativo completo.
@@ -81,5 +83,5 @@ Este prototipo procede de la propuesta maGNUx v2 y se ubica aquí porque Zalty e
 ```text
 maGNUx declara.
 Zalty ensaya.
-Este prototipo prueba una hipótesis temprana de identidad de host.
+Este prototipo está destinado a ensayar una hipótesis temprana de identidad de host.
 ```

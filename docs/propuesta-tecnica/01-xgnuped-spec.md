@@ -1,17 +1,35 @@
-# Especificación técnica: xGNUpeD / HostID
+# Especificación técnica: xGNUpeD / COMM y antecedente HostID
 
 > [⬆ Subir a sección](README.md) · [📚 Índice docs](../README.md) · [🏠 Inicio](../../README.md)
 
-**Estado:** Borrador técnico v0.2  
+**Estado:** Borrador técnico v0.2, delimitación constitutiva revisada 07-12-2026  
 **Ámbito constitutivo:** COMM (sobre recursos de ROOT)  
-**Precedencia:** después del kernel/initramfs, antes del Dernel  
-**Implementación inicial:** binario o módulo de usuario temprano en initramfs  
+**Precedencia:** después de xMETUpeD y su semiosis mínima comprobada, antes del Dernel  
+**Implementación inicial histórica:** ensayo HostID v0.1 en initramfs; no equivale a guped 01  
 
 ---
 
 ## En pocas palabras
 
-xGNUpeD es la capa que declara identidad temprana del sistema.
+xGNUpeD es el estrato COMM que constituye la identidad sistémica y levanta la distribución sobre la semiosis mínima de ROOT. No declara por sí solo la raíz material del Host ni gobierna el kernel.
+
+## Delimitación vigente de COMM (07-12-2026)
+
+[xMETUpeD / xuped 01](../../zalty/components/xMETUpeD/README.md) custodia el fundamento ROOT, interpreta los contratos materiales, invoca las interfaces de Linux y verifica resultados. Solo después de comprobar la semiosis mínima se habilita el tramo de [xGNUpeD / guped 01](../../zalty/components/xGNUpeD/README.md). La identidad de la máquina y la del sistema articulado no son dos credenciales soberanas; la primera es fundamento que consume la segunda. El reparto exacto de campos, identificadores y ABI todavía se debe formalizar.
+
+| Competencia | Límite técnico |
+|---|---|
+| Identidad distributiva, asociativa, conmutativa y comunicativa | Articula información material y distributiva con procedencia y contrato; no inventa la identidad física ni autoriza recursos ROOT. |
+| Levantamiento de la distribución | Opera sobre recursos legítimos de ROOT y las compatibilidades declaradas en /LoaD/; conmutación inicialmente inactiva en Zalackware. |
+| Demonios de negociación | COMM los levanta con las condiciones iniciales necesarias sin depender circularmente de Dernel; ADMIN los configura después. |
+| Habilitación de Adminland | Comprueba sus precondiciones y entrega identidad y condiciones a Dernel; no concede licencia ADMIN. |
+| Mantenimiento y retención | Si guped 01 falla, usa mantenimiento COMM si disponible; de otro modo xMETUpeD retiene el paso. La actividad no concede competencia; la invocación queda sometida a contrato. |
+
+Criterios candidatos: guped 01 debe iniciar sin Dernel cuando ROOT ha acreditado sus precondiciones; distinguir datos desconocidos de declaraciones verificadas, negociar dentro de su competencia y comprobar el rechazo de acciones no autorizadas. Debe conservar evidencia de fallos y no bloquear el mantenimiento ROOT. Véanse [anillos y anclajes](../arquitectura/08-anillos-anclajes-arranque.md) y [acreditación Zalackware R2](../../zalty/zalackware/acreditacion.md). Estas condiciones no acreditan implementación.
+
+## Antecedente experimental: HostID v0.1
+
+Las secciones siguientes conservan la especificación del laboratorio anterior, incluidos sus nombres C, flujo de initramfs, política, códigos de retorno y criterios históricos. Sus ejemplos mezclan información material, distributiva y de continuidad; no establecen el reparto vigente de autoridad. No se ha aprobado una nueva API ni se ha modificado el código.
 
 En el prototipo v0.1, esa función se concreta como **HostID**:
 

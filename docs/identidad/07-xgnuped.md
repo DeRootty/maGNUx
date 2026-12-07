@@ -19,6 +19,8 @@ Asocia:
 - la comunidad o linaje del sistema;
 - y el lenguaje base con el que el Dernel podrá comunicarse con el kernel.
 
+Su fundamento previo es [xMETUpeD / xuped 01](../../zalty/components/xMETUpeD/README.md): semiosis mínima de ROOT sobre el kernel. xGNUpeD consume ese fundamento y constituye la identidad sistémica de COMM; no lo sustituye ni asume su autoridad material.
+
 No es reducible a un `init` ni a un reemplazo de systemd. Es la **finalización semiótica de la carga del kernel** y el levantamiento constitutivo de la distribución: además de declarar identidad, compone recursos y objetos funcionales bajo COMM para habilitar el Adminland.
 
 ### Significado de xGNUpeD
@@ -65,10 +67,11 @@ firmware
   → bootloader
     → kernel
       → initramfs
-        → xGNUpeD
-          → Dernel
-            → Trilobytes
-              → entorno operativo
+        → xMETUpeD / xuped 01 (ROOT)
+          → xGNUpeD / guped 01 (COMM)
+            → Dernel / duped 01 (ADMIN)
+              → Trilobytes / pid 01
+                → entorno operativo
 ```
 
 No sustituye al kernel. No sustituye al init. No sustituye a la distribución.
@@ -296,7 +299,7 @@ Por eso la comparación con systemd es razonable, pero xGNUpeD es más que un ge
 
 ## Metaconfiguración y anclajes (01-12-2026)
 
-xGNUpeD se ancla a xMETUpeD mediante xuped 01; asigna un ID administrativo a cada instancia creada por Dernel. No necesita gestionar la estructura interna de ADMIN. /LoaD/ declara cómo interactuar con el kernel para utilizar las capacidades distributivas admitidas. La finalidad es el potencial dinámico general de xGNUpeD, incluida la negociación concurrente; la baja latencia es un ejemplo. Véanse [anillos](../arquitectura/08-anillos-anclajes-arranque.md) y [metaconfiguración](../notas/metaconfiguracion-xgnuped.md). No se modifica la propiedad conmutativa ni se presume que un ID confiera permisos.
+xGNUpeD se inicia tras la habilitación por xMETUpeD (cuyo demonio propio es xuped 01); el demonio constitutivo propio de COMM es guped 01 según la rectificación del 02-12-2026. xGNUpeD asigna un ID administrativo a cada instancia creada por Dernel. No necesita gestionar la estructura interna de ADMIN. /LoaD/ declara cómo interactuar con el kernel para utilizar las capacidades distributivas admitidas. La finalidad es el potencial dinámico general de xGNUpeD, incluida la negociación concurrente; la baja latencia es un ejemplo. Véanse [anillos](../arquitectura/08-anillos-anclajes-arranque.md) y [metaconfiguración](../notas/metaconfiguracion-xgnuped.md). No se modifica la propiedad conmutativa ni se presume que un ID confiera permisos.
 
 ## RAM semiótica y demonios de negociación
 
@@ -343,7 +346,9 @@ Sin xGNUpeD, el Dernel sería una autoridad sin sujeto claro.
 
 ```text
 Kernel
-  └── xGNUpeD
+  └── xMETUpeD / xuped 01: fundamento ROOT
+       ↓
+      xGNUpeD / guped 01
         ├── identidad distributiva
         ├── identidad asociativa
         ├── identidad conmutativa
@@ -366,7 +371,7 @@ Kernel
 
 La asociación funcional propuesta es **COMM ↔ xGNUpeD**, del mismo modo que ROOT opera ante el Kernel y ADMIN ante Dernel. Este vínculo **no** sustituye la misión original de xGNUpeD: declarar una identidad técnica temprana distributiva, asociativa, conmutativa y comunicativa.
 
-La identidad inicial del Host sigue naciendo de xGNUpeD. Trilobytes **no inventa ni reemplaza** esa identidad; la utiliza para vincular actividad, sesión, contrato y mandato a un mismo sistema reconocible.
+La identidad sistémica del Host, con sus cuatro propiedades, se articula en xGNUpeD a partir del fundamento material previamente reconocido y verificado por ROOT mediante xMETUpeD. Trilobytes **no inventa ni reemplaza** esa identidad; la utiliza para vincular actividad, sesión, contrato y mandato a un mismo sistema reconocible.
 
 COMM puede conceder desde su ámbito una **delegación positiva** para la futura intermediación de Trilobytes. Dicha concesión no equivale a la de ROOT o ADMIN, no confiere permisos ajenos y debe verificarse junto a las otras dos antes de habilitar al agente.
 

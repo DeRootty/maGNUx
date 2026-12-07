@@ -147,7 +147,7 @@ Aquí aparecen las hipótesis absorbidas:
 La conclusión de maGNUx es pragmática:
 
 ```text
-initramfs es el laboratorio viable actual.
+initramfs es un laboratorio auxiliar de arranque temprano.
 seL4 y Hurd son hipótesis arquitectónicas.
 init_ID es la pregunta de identidad temprana.
 ```
@@ -200,7 +200,7 @@ En maGNUx, initramfs se interpreta así:
 initramfs
 → laboratorio de soberanía temprana
 → espacio transitorio que ensaya permanencia conceptual
-→ punto de prueba para xGNUpeD y HostID
+→ antecedente de prueba HostID y posible soporte de ensayos ROOT/COMM
 ```
 
 ---
@@ -286,14 +286,17 @@ PID 1 puede ser una pieza técnica. init_ID es una identidad de arranque:
 - qué continuidad conserva;
 - qué política permite seguir.
 
-init_ID conecta directamente con xGNUpeD:
+init_ID conecta con la constitución progresiva de identidad:
 
 ```text
 init_ID
 → pregunta inicial
 
-xGNUpeD
-→ formulación de identidad temprana
+xMETUpeD / ROOT
+→ semiosis mínima del fundamento material
+
+xGNUpeD / COMM
+→ formulación de identidad sistémica
 ```
 
 ---
@@ -341,19 +344,17 @@ bootloader
   ↓
 kernel Linux
   ↓
-initramfs como laboratorio ROOT
+xMETUpeD / xuped 01: semiosis mínima ROOT
   ↓
-init_ID como pregunta de identidad inicial
-  ↓
-xGNUpeD / COMM: identidad y levantamiento de la distribución
+xGNUpeD / guped 01 (COMM): identidad y levantamiento de la distribución
   ↓
 Adminland habilitado
   ↓
-Dernel / ADMIN: licencia operativa
+Dernel / duped 01 (ADMIN): licencia operativa
   ↓
 Userland habilitado
   ↓
-Trilobytes: revelado de la sesión
+Trilobytes / pid 01: revelado de la sesión
   ↓
 operación ordinaria de usuario
 ```
@@ -363,6 +364,8 @@ operación ordinaria de usuario
 La secuencia expresa dependencias constitutivas, no una asignación de PID ni un orden obligatorio de todos los hilos. En Linux convencional PID 0 corresponde a tareas del kernel y PID 1 a init. En maGNUx, xGNUpeD no se identifica con un PID 0 de usuario inexistente; su cometido es levantar la distribución antes de habilitar el Adminland. Trilobytes se aproxima funcionalmente al umbral inaugural de PID 1, sin que ello obligue a sustituir init ni a asumir todas sus responsabilidades.
 
 El initramfs, que ya es espacio de usuario temprano en sentido técnico Linux, permite ensayar etapas de esta constitución antes del Userland definitivo de maGNUx. La forma de separar y proteger los dominios, el supervisor de procesos y la eventual asignación de PID quedan pendientes de diseño y validación.
+
+**Ruta de ingeniería vigente:** [semilla Linux vanilla y SysVinit](../../zalty/reingenieria/constitucion-userland/practicas/01-lenovo-vanilla-sysvinit.md) hasta login TTY; después, [primer hito xMETUpeD](../../zalty/reingenieria/constitucion-userland/01-hito-root.md). El esquema lógico no obliga a colocar xMETUpeD dentro de initramfs ni a reemplazar el PID 1 convencional. El contrato de arranque y el paso a COMM se deben acreditar antes de levantar sus dependientes.
 
 ## Permanencia del fundamento
 
