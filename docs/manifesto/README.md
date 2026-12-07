@@ -23,6 +23,10 @@ El manifiesto no es todavía una implementación. Es la declaración de por qué
 | 5 | [Epílogo y notas](EPILOGO.md) | Genealogía cronológica, aportaciones del autor y del diálogo asistido; documento abierto. |
 | 5 bis | [Registro de rectificaciones (RRPAC)](../notas/registro-rectificaciones-rrpac.md) | Índice provisional de ajustes conceptuales y trazabilidad del diálogo. |
 
+## Horizonte tecnológico — Soberanía intercomputacional
+
+[Monarquía computacional y red federativa de computadoras](horizonte-soberania-intercomputacional.md) · 07-12-2026. Dos ejes de investigación bajo un punto cero común de política contractual; horizonte futuro, no requisito de Zalackware R1. Se evita asignar un nuevo sufijo al índice general hasta revisar sus simetrías.
+
 ## Definiciones vigentes del 02-12-2026
 
 [Transversalidad contractual y Alfa](../arquitectura/09-transversalidad-semiotica.md) · [Método de maduración](../notas/metodologia-investigacion.md) · [Especialización y horizonte IPU](../notas/horizonte-hardware-zalty.md). La IPU no es una condición de activación de Alfa. Las formulaciones previas quedan documentadas como antecedentes y no como reglas vigentes.

@@ -57,6 +57,7 @@ Una misma entrada integrada puede tener trabajo técnico abierto. No confundir c
 | T-004 | implementación y acreditación Zalackware R1 y posteriores | [matriz](../../zalty/zalackware/acreditacion.md), pendiente |
 | T-005 | auditoría integral de navegación y resolución de incertidumbres | [Actions](https://github.com/DeRootty/maGNUx/actions), pendiente de certificación |
 | T-006 | contraste experimental SEMIX y máquina semiótica | [SX-P01 a SX-P09](../lenguajes/semix/programa-experimental.md), horizonte no bloqueante para semilla/R1 |
+| T-007 | contraste de regímenes de soberanía intercomputacional y gestores especializados | [horizonte](../manifesto/horizonte-soberania-intercomputacional.md), futuro tras maduración constitutiva local; no bloquea semilla/R1 |
 
 Los registros técnicos de cada aula son la fuente de avance granular. No duplicar sus colas ni convertir esta lista en afirmación exhaustiva de todas las tareas del repositorio. En futuras conversaciones, asignar nuevo ID a aportaciones aplazadas; incorporar al corpus cuando el autor autorice publicación y conservar el origen.
 

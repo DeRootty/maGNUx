@@ -286,3 +286,5 @@ En cada revisión anotar fecha, conversaciones y versiones realmente examinadas,
 **Registro de avance — 07-12-2026 (continuación):** NA-0024, 24 registros temáticos. Red federativa de computadoras y autoridad intercomputacional; especificación y contraste pendientes.
 
 **Registro de avance — 07-12-2026 (continuación):** NA-0025, 25 registros temáticos. Precisión de política computacional y denominación de regímenes monárquico y federativo; formalización pendiente.
+
+**Registro de avance — 07-12-2026 (publicación de horizonte):** el autor autoriza integrar esta línea como desarrollo futuro. [Regímenes de soberanía intercomputacional](../manifesto/horizonte-soberania-intercomputacional.md) refunde NA-0019 a NA-0025, con punto cero y ejes bis/tris. Autorización editorial del horizonte, no aprobación de cada inferencia ni acreditación experimental.

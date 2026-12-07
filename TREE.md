@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 462 entradas: 380 archivos, 82 directorios y 0 submódulos. 333 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `b356c76b1cff7f794f7a3b9a5efc791ae166e282fb3c72698c09e873b065c310`.
+**Inventario generado de las rutas versionadas.** 463 entradas: 381 archivos, 82 directorios y 0 submódulos. 334 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `584a8c7dc3b1fb3572a7fb654b3a1d1289504a0baed335490f952162cc9ee74c`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -301,6 +301,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │   ├── EPILOGO.md
 │   │   ├── horizonte-alfabeth-hal9000.md
 │   │   ├── horizonte-arquetipado.md
+│   │   ├── horizonte-soberania-intercomputacional.md
 │   │   ├── horizonte-testigos-semix.md
 │   │   ├── nota-autor-critica-y-trato.md
 │   │   ├── README.md
@@ -816,6 +817,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [EPILOGO.md](docs/manifesto/EPILOGO.md)
 - [horizonte-alfabeth-hal9000.md](docs/manifesto/horizonte-alfabeth-hal9000.md)
 - [horizonte-arquetipado.md](docs/manifesto/horizonte-arquetipado.md)
+- [horizonte-soberania-intercomputacional.md](docs/manifesto/horizonte-soberania-intercomputacional.md)
 - [horizonte-testigos-semix.md](docs/manifesto/horizonte-testigos-semix.md)
 - [nota-autor-critica-y-trato.md](docs/manifesto/nota-autor-critica-y-trato.md)
 - [README.md](docs/manifesto/README.md)
