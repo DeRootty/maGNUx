@@ -56,6 +56,7 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 | [NA-0023](#na-0023--reconocimiento-de-soberanías-en-el-grupo-de-trabajo) | Reconocimiento conmutativo y distributivo de estaciones con xGNUpeD propio | Diálogo directo, 07-12 | Precisión del autor; extensión de topología por contrastar |
 | [NA-0024](#na-0024--red-federativa-de-computadoras) | Autoridad central máxima o soberanía por computadora en red federativa | Diálogo directo, 07-12 | Formulación del autor; modelo contractual pendiente |
 | [NA-0025](#na-0025--política-contractual-y-regímenes-de-soberanía) | Política computacional en monarquía y federación | Diálogo directo, 07-12 | Precisión del autor; formalización pendiente |
+| [NA-0026](#na-0026--corte-funcional-del-logon-tty) | Frontera SysVinit, agetty, login y sesión | Diálogo directo, 07-12 | Lectura de fuentes; hipótesis de corte |
 
 ### NA-0001 — Simetría y punto cero
 
@@ -257,6 +258,18 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 
 **P:** definir y comparar políticas de incorporación, concesión, ejercicio y revocación en ambos regímenes, incluyendo rechazo, desacuerdo entre autoridades y pérdida de conexión. Contrastar que un cambio de política no atribuya automáticamente competencias materiales ni altere una soberanía sin autorización. No se define aún lenguaje de políticas, formato contractual, protocolo ni transición entre regímenes. Estado I/P, sin ejecución; la precisión del autor queda registrada en el cuaderno, no incorporada aún al manifiesto.
 
+### NA-0026 — Corte funcional del Logon TTY
+
+**Origen:** el autor pide iniciar la disección por login, con destino candidato Trilobytes. Se toma Slackware64 15.0 original como referencia documental, no su conjunto actualizado de paquetes.
+
+**D:** [inittab](https://slackware.nl/slackware/slackware64-15.0/source/a/sysvinit-scripts/scripts/inittab) declara runlevel 3, rc.S sysinit, rc.M wait y c1–c6 respawn agetty. [SysVinit 3.01 init.c](https://github.com/slicer69/sysvinit/blob/3.01/src/init.c) líneas 1877–1917 selecciona por runlevel y flags; 1326–1356 startup marca WAITING para WAIT y llama spawn; 1265–1306 registra INIT_PROCESS y ejecuta el programa. WAIT acredita terminación, no disponibilidad semiótica del entorno. [Paquete original util-linux 2.37.3](https://packages.slackware.com/?f=&p=util-linux-2.37.3-x86_64-1.txz&r=slackware64-15.0) contiene sbin/agetty y bin/login. [agetty.c v2.37.3](https://github.com/util-linux/util-linux/blob/v2.37.3/term-utils/agetty.c) 406–439 procesa argumentos, abre TTY y configura termios; 498–524 recibe y comprueba nombre; 550–571 ejecuta login mediante execv. [login.c v2.37.3](https://github.com/util-linux/util-linux/blob/v2.37.3/login-utils/login.c) 937–969 autenticación PAM, 1001–1027 estado de cuenta, 1044–1064 credenciales y sesión PAM, 1405–1524 consulta cuenta, grupos, entorno, fork, setuid y shell; 1105–1133 supervisión de hijo y limpieza PAM. Se inspeccionaron fuentes upstream de las etiquetas indicadas y listado de paquete, no se verificó equivalencia binaria ni parches efectivos de la semilla.
+
+**I:** separar activación del servicio Logon, diálogo de identificación, autenticación, licencia administrativa, materialización de credenciales, preparación y presentación de sesión, y cierre. Trilobytes puede constituir la interfaz Logon sobre util-linux sin reinventar PAM ni trasladar potestades ADMIN/ROOT; Dernel define condiciones de habilitación del Userland y autorización de sesión; el kernel materializa credenciales y protege TTY; conservar ciclo PID 1/respawn, limpieza y rescate. Primer punto de estudio: entrada c1 y el relevo agetty→login. No es un corte lineal de init.c: los programas de acceso pertenecen a util-linux.
+
+**Puntos de conexión:** [NA-0018](#na-0018--disección-constitutiva-del-arranque) propone disección retrospectiva; [NA-0019](#na-0019--rootland-y-umbrales-constitutivos) distingue dominios; [Trilobytes](../../zalty/components/Trilobytes/README.md) distingue apertura y representación de sesión; [Dernel](../../zalty/components/Dernel/README.md) habilita Userland; [práctica SysVinit](../../zalty/reingenieria/constitucion-userland/practicas/02-sysvinit-a-xmetuped.md) conserva PID 1 y semilla; [NA-0015](#na-0015--contratos-hardware-como-primer-objetivo) mantiene prioridad de la primera mutación de xMETUpeD.
+
+**P:** primero fijar versión y configuración reales de paquetes en VM semilla, PAM efectiva y dependencias; observar árbol de procesos y transiciones TTY disponible, identidad presentada, autenticación, licencia, sesión, cierre y relanzamiento, incluyendo rechazo y pérdida de disponibilidad. Contrastar el servicio Logon candidato mediante intermediación acotada sin eludir autenticación, sin modificar PID 1 ni trasladar código hasta acreditar semilla. No hay ejecución ni nueva implementación. No se asigna pid físico ni se confunde proceso de sesión Linux con dominio semiótico.
+
 ## Control de cobertura y revisión
 
 Corte inicial: 12 registros (11 notas temáticas y un lote de recuperación histórica). No equivalen a 12 inferencias individuales ni al censo exhaustivo. El [catálogo de fichas GCC](gcc/catalogo-fichas.md), [RRPAC](registro-rectificaciones-rrpac.md), [PENDIENTES](PENDIENTES.md) y [epílogo](../manifesto/EPILOGO.md) son fuentes de recuperación adicionales; conservar sus IDs y no duplicar notas completas sin motivo. El alcance histórico anterior queda abierto, y el inventario de simetrías se mantiene pendiente de contraste específico.
@@ -288,3 +301,5 @@ En cada revisión anotar fecha, conversaciones y versiones realmente examinadas,
 **Registro de avance — 07-12-2026 (continuación):** NA-0025, 25 registros temáticos. Precisión de política computacional y denominación de regímenes monárquico y federativo; formalización pendiente.
 
 **Registro de avance — 07-12-2026 (publicación de horizonte):** el autor autoriza integrar esta línea como desarrollo futuro. [Regímenes de soberanía intercomputacional](../manifesto/horizonte-soberania-intercomputacional.md) refunde NA-0019 a NA-0025, con punto cero y ejes bis/tris. Autorización editorial del horizonte, no aprobación de cada inferencia ni acreditación experimental.
+
+**Registro de avance — 07-12-2026 (continuación):** NA-0026, lectura del aparato Logon de consola; contraste estático de SysVinit 3.01 y util-linux 2.37.3; ensayo efectivo pendiente.
