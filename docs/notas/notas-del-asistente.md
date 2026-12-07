@@ -46,6 +46,8 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 
 | [NA-0015](#na-0015--contratos-hardware-como-primer-objetivo) | Prioridad del registro contractual hardware sobre la admisión | Diálogo directo, 07-12 | Rectificación del autor; contraste pendiente |
 
+| [NA-0016](#na-0016--semiosis-hardware-y-contratos-de-driver) | Frontera hardware/driver y procedencia contractual | Diálogo directo, 07-12 | Formulación del autor; alternativas de implementación pendientes |
+
 ### NA-0001 — Simetría y punto cero
 
 **Premisa del autor:** los sufijos bis, tri y siguientes expresan simetrías argumentales, no inserciones editoriales. El punto 4 es punto cero, centro común y justificación dimensional; 4 bis declara el primer eje y sus estados referenciales; 4 tri declara el segundo desde su angulación; el conjunto admite n ejes. ROOT, Host y xMETUpeD ilustran posibles coargumentos conceptualmente aislados. **Corrección conservada:** el asistente había interpretado inicialmente el punto sin sufijo como primer eje; el autor corrigió esa interpretación. La convención de grafía de sufijos y su aplicación exacta en índices aún no están cerradas; no se renumeran aquí.
@@ -148,6 +150,18 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 
 **Estado:** prioridad declarada expresamente por el autor; inferencias de diseño pendientes de contraste. No se ha escrito ningún contrato hardware real ni mutado SysVinit en esta revisión.
 
+### NA-0016 — Semiosis hardware y contratos de driver
+
+**Formulación del autor (07-12):** existe semiosis hardware, seguida de semiosis software de primer nivel y sucesivos estratos hasta Trilobytes. La semiosis hardware puede situarse a nivel de driver; los drivers deberían incorporar contratos semióticos.
+
+**I:** el driver constituye una frontera de interlocución entre el comportamiento material y su exposición al software. No confundir el dispositivo, su instancia, el driver, la capacidad concreta y el identificador de un contrato. El contrato de origen material expresa ID–Action–Reaction con condiciones y límites verificables; xMETUpeD reconoce, contrasta y deja constancia de esas declaraciones en /boot/metal/. Una capacidad expuesta no equivale a autorización de uso. La Reaction esperada se distingue del resultado observado. Los estratos superiores consumen y componen capacidades sin exigir que el driver conozca sus entidades funcionales emergentes. Esta semiosis escalonada es una interpretación de diseño, no una propiedad acreditada de Linux.
+
+**Puntos de conexión:** [NA-0015](#na-0015--contratos-hardware-como-primer-objetivo) establece el registro hardware como primera mutación de SysVinit; [hito ROOT](../../zalty/reingenieria/constitucion-userland/01-hito-root.md) delimita declaración y evidencia; [xMETUpeD](../../zalty/components/xMETUpeD/README.md) establece el criterio de carencia demostrada antes de modificar Linux; [superficies Linux](../kernel/superficies-expuestas/README.md) distingue ABI y exposición; [estratos](../arquitectura/03-estratos.md) fundamenta composición de entidades superiores. Contraste técnico D: [modelo de dispositivos Linux](https://docs.kernel.org/driver-api/driver-model/overview.html), [vinculación de drivers](https://docs.kernel.org/driver-api/driver-model/binding.html), [reglas de acceso a sysfs](https://docs.kernel.org/admin-guide/sysfs-rules.html) y [ABI Linux](https://docs.kernel.org/admin-guide/abi.html). Estos mecanismos ofrecen evidencia e interfaces, no implementan los contratos maGNUx.
+
+**P:** distinguir dos vías: descriptor contractual asociado externamente al driver existente, como adaptación experimental sin parchear el kernel; y declaración nativa por drivers o subsistemas futuros, si se justifica la necesidad. No se decide formato, ABI, ubicación interna, identificador universal ni mecanismo de concesión. Candidato inicial: una capacidad de lectura no destructiva, documentar procedencia, versión, vinculación efectiva, condiciones, resultado esperado y observado; probar incompatibilidad y desaparición del recurso sin inventar disponibilidad. No todas las capacidades hardware tienen driver individual ni se exponen por sysfs; pueden proceder de firmware, buses o subsistemas del kernel.
+
+**Estado:** propuesta del autor registrada, inferencias y alternativas pendientes de revisión; ninguna modificación de drivers, escritura real en /boot/metal/ ni prueba nueva ejecutada.
+
 ## Control de cobertura y revisión
 
 Corte inicial: 12 registros (11 notas temáticas y un lote de recuperación histórica). No equivalen a 12 inferencias individuales ni al censo exhaustivo. El [catálogo de fichas GCC](gcc/catalogo-fichas.md), [RRPAC](registro-rectificaciones-rrpac.md), [PENDIENTES](PENDIENTES.md) y [epílogo](../manifesto/EPILOGO.md) son fuentes de recuperación adicionales; conservar sus IDs y no duplicar notas completas sin motivo. El alcance histórico anterior queda abierto, y el inventario de simetrías se mantiene pendiente de contraste específico.
@@ -159,3 +173,5 @@ En cada revisión anotar fecha, conversaciones y versiones realmente examinadas,
 **Registro de avance — 07-12-2026 (continuación):** NA-0013 y NA-0014 añadidas; 14 registros temáticos acumulados, no censo exhaustivo. P01/P02 son contrastes locales, no hitos acreditados de Zalty.
 
 **Registro de avance — 07-12-2026 (continuación):** NA-0015 registra la rectificación del autor; 15 registros temáticos. La prioridad de la primera mutación se refleja también en el hito ROOT y en la práctica 02. P02 queda como ensayo auxiliar posterior.
+
+**Registro de avance — 07-12-2026 (continuación):** NA-0016 añade la semiosis estratificada y la frontera contractual hardware/driver; 16 registros temáticos. Se conserva la distinción entre objetivo arquitectónico y adaptación experimental sin parches.
