@@ -54,6 +54,7 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 | [NA-0021](#na-0021--sistema-base-común-y-topologías-comm) | Contextualización o especialización ADMIN; sistema central y grupo de trabajo | Diálogo directo, 07-12 | Hipótesis abierta; sin topología aprobada |
 | [NA-0022](#na-0022--comm-centralizado-y-estaciones-operativas) | xGNUpeD central, Dernel y Trilobytes propios por estación | Diálogo directo, 07-12 | Precisión del autor; arranque material por definir |
 | [NA-0023](#na-0023--reconocimiento-de-soberanías-en-el-grupo-de-trabajo) | Reconocimiento conmutativo y distributivo de estaciones con xGNUpeD propio | Diálogo directo, 07-12 | Precisión del autor; extensión de topología por contrastar |
+| [NA-0024](#na-0024--red-federativa-de-computadoras) | Autoridad central máxima o soberanía por computadora en red federativa | Diálogo directo, 07-12 | Formulación del autor; modelo contractual pendiente |
 
 ### NA-0001 — Simetría y punto cero
 
@@ -235,6 +236,16 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 
 **P:** definir un contraste con dos estaciones de configuración distinta, un perfil conocido y otro no admitido o incompatible, y comprobar reconocimiento diferenciado, rechazo o relación limitada según contrato, coexistencia sin sustitución de configuraciones y retirada/reincorporación. Separar identidad declarada de autenticidad y vigencia comprobadas. No se asignan protocolos, formatos de intercambio, régimen de confianza ni facultades de administración remota. Estado I/P, sin ejecución; la precisión del autor queda registrada sin alterar el manifiesto.
 
+### NA-0024 — Red federativa de computadoras
+
+**Planteamiento del autor (07-12):** configurar un servidor como autoridad máxima o cada computadora como soberana dentro de una red denominada red federativa de computadoras.
+
+**I:** distinguir topología física, distribución de componentes y régimen de autoridad. Un servidor puede coordinar una federación sin adquirir por ello soberanía sobre cada miembro; en el régimen centralizado su autoridad máxima se ejerce dentro del ámbito constitutivo declarado, sin presumir control material ilimitado sobre hardware remoto. En el régimen federativo cada Host conserva su identidad y autoridad propia, aporta su xGNUpeD y establece relaciones de asociación mediante contratos entre sistemas. La autoridad sobre recursos compartidos o servicios comunes puede delimitarse por acuerdo explícito; no se presume igualdad de permisos, consenso distribuido ni aceptación automática. Diferenciar pertenencia a la red, reconocimiento de configuración, concesión de capacidad y revocación. Esta distinción permite estudiar la distribución de soberanía como dimensión independiente de la presencia de un servidor físico.
+
+**Puntos de conexión:** [NA-0021](#na-0021--sistema-base-común-y-topologías-comm) distingue topologías; [NA-0022](#na-0022--comm-centralizado-y-estaciones-operativas) precisa COMM central y estaciones; [NA-0023](#na-0023--reconocimiento-de-soberanías-en-el-grupo-de-trabajo) extiende reconocimiento distributivo/conmutativo; [xGNUpeD](../identidad/07-xgnuped.md) define las cuatro propiedades; [Host/Guest](../identidad/10-host-guest.md) separa identidad material y operación delegada; [derivación contractual](../relaciones/derivacion-contractual.md) fundamenta límites de competencias derivadas; [NA-0001](#na-0001--simetría-y-punto-cero) ofrece criterio candidato para tratar los regímenes centralizado y federativo como ejes documentales distintos bajo un centro común, sujeto a revisión del índice.
+
+**P:** definir autoridad de ingreso y salida, autenticidad, capacidades ofrecidas, acuerdo y revocación, conflicto de decisiones, continuidad durante desconexión y reconciliación al retorno. Comparar un régimen centralizado y uno federativo sin confundir coordinación con soberanía. No se asigna protocolo, autoridad federativa adicional, arquitectura de consenso ni topología definitiva. Estado I/P, sin ejecución; la denominación del autor se conserva y no se modifica aún el manifiesto.
+
 ## Control de cobertura y revisión
 
 Corte inicial: 12 registros (11 notas temáticas y un lote de recuperación histórica). No equivalen a 12 inferencias individuales ni al censo exhaustivo. El [catálogo de fichas GCC](gcc/catalogo-fichas.md), [RRPAC](registro-rectificaciones-rrpac.md), [PENDIENTES](PENDIENTES.md) y [epílogo](../manifesto/EPILOGO.md) son fuentes de recuperación adicionales; conservar sus IDs y no duplicar notas completas sin motivo. El alcance histórico anterior queda abierto, y el inventario de simetrías se mantiene pendiente de contraste específico.
@@ -260,3 +271,5 @@ En cada revisión anotar fecha, conversaciones y versiones realmente examinadas,
 **Registro de avance — 07-12-2026 (continuación):** NA-0022, 22 registros temáticos. Precisión de la topología centralizada y separación lógica entre COMM compartido y ADMIN/sesión por estación; soporte material y mecanismo de incorporación pendientes.
 
 **Registro de avance — 07-12-2026 (continuación):** NA-0023, 23 registros temáticos. Precisión de la topología de grupo con reconocimiento distributivo y conmutativo por el servidor; extensión a redes pendiente de contraste.
+
+**Registro de avance — 07-12-2026 (continuación):** NA-0024, 24 registros temáticos. Red federativa de computadoras y autoridad intercomputacional; especificación y contraste pendientes.
