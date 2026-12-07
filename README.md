@@ -88,6 +88,10 @@ La [continuidad helicoidal](docs/manifesto/horizonte-arquetipado.md) conduce aho
 - [Anillos lógicos, anclajes y modos de arranque](docs/arquitectura/08-anillos-anclajes-arranque.md): xMETUpeD, xuped 01, duped 01, pid 01 e instancias administrativas.
 - [Metaconfiguración y potencial dinámico de xGNUpeD](docs/notas/metaconfiguracion-xgnuped.md): /LoaD/, negociación concurrente y programa de contraste Linux; no implementación acreditada.
 
+## Precisión constitutiva — 7 de diciembre de 2026
+
+- [Dualidad de acreditación orgánica y computacional](docs/arquitectura/08-anillos-anclajes-arranque.md#6-dualidad-de-acreditación-orgánica-y-computacional) — principio constitutivo aprobado el 07-12-2026; implementación pendiente.
+
 ## Refundición constitutiva — 2 de diciembre de 2026
 
 - [Transversalidad contractual, lobbies y polarización semiótica](docs/arquitectura/09-transversalidad-semiotica.md): definición vigente de Alfa y Trilobytes.
