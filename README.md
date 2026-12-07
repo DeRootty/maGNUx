@@ -146,3 +146,7 @@ Zalackware es la identidad pública en construcción; el cierre constitutivo acr
 - [tools/traduccion-gcc/README.md](tools/traduccion-gcc/README.md)
 
 <!-- magnux:navigation:end -->
+
+## Cuaderno de inferencias del asistente
+
+[Notas del asistente](docs/notas/notas-del-asistente.md): control de avance, conexiones documentales, hipótesis y rectificaciones de la asistencia, separado de las declaraciones del autor.

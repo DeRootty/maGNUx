@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 461 entradas: 379 archivos, 82 directorios y 0 submódulos. 332 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `55f9570bdd9b5838b40a3dba914e227e51e34c9ddd3b001d5fb9a12697d01f32`.
+**Inventario generado de las rutas versionadas.** 462 entradas: 380 archivos, 82 directorios y 0 submódulos. 333 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `b356c76b1cff7f794f7a3b9a5efc791ae166e282fb3c72698c09e873b065c310`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -322,6 +322,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │   ├── load-compatibilidad-xgnuped.md
 │   │   ├── metaconfiguracion-xgnuped.md
 │   │   ├── metodologia-investigacion.md
+│   │   ├── notas-del-asistente.md
 │   │   ├── PENDIENTES.md
 │   │   ├── README.md
 │   │   └── registro-rectificaciones-rrpac.md
@@ -829,6 +830,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [load-compatibilidad-xgnuped.md](docs/notas/load-compatibilidad-xgnuped.md)
 - [metaconfiguracion-xgnuped.md](docs/notas/metaconfiguracion-xgnuped.md)
 - [metodologia-investigacion.md](docs/notas/metodologia-investigacion.md)
+- [notas-del-asistente.md](docs/notas/notas-del-asistente.md)
 - [PENDIENTES.md](docs/notas/PENDIENTES.md)
 - [README.md](docs/notas/README.md)
 - [registro-rectificaciones-rrpac.md](docs/notas/registro-rectificaciones-rrpac.md)

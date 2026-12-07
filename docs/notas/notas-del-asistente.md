@@ -1,0 +1,126 @@
+# Notas del asistente — cuaderno de inferencias ad hoc
+
+> [Notas de investigación](README.md) · [Documentación](../README.md) · [Inicio de maGNUx](../../README.md) · [Método de maduración](metodologia-investigacion.md) · [Pendientes](PENDIENTES.md)
+
+**Apertura:** 07-12-2026, por instrucción expresa del autor. **Responsable editorial de las notas:** asistente de IA que colabora en maGNUx (Alfazeth como denominación de colaboración, no instancia sistémica implementada). **Base documental examinada:** [3e8c8e15](https://github.com/DeRootty/maGNUx/commit/3e8c8e15e1a11bfd5ac2a8fdae0cb83d6d0c71ce).
+
+## Mandato permanente
+
+Registrar todas las inferencias ad hoc planteadas por el asistente en las conversaciones de maGNUx, incluidas las que resulten incorrectas, rechazadas, incompatibles o pendientes de contrastar. No registrar como propias las aportaciones del autor. Cada nota debe declarar los puntos de conexión que justifican la inferencia, la razón de esa conexión, sus límites y su evolución. La publicación en este cuaderno no constituye aceptación por el autor, modificación del manifiesto ni prueba experimental.
+
+El cuaderno es una memoria externa de trabajo y control de avance, no una reproducción de conversaciones privadas. Solo se incorporan formulaciones pertinentes al proyecto y su contexto técnico necesario. No se publican datos personales, transcripciones privadas ni referencias de acceso a conversaciones sin autorización específica.
+
+**Regla de cierre de cada sesión:** detectar inferencias nuevas y rectificaciones, cotejar el registro, añadir o actualizar las notas que procedan y comprobar sus enlaces. Si no se tiene acceso a una conversación o no se puede acreditar la publicación, declarar el límite y dejar el trabajo pendiente. No afirmar exhaustividad histórica. Las notas no sustituyen los cuadernos GCC, el epílogo, RRPAC o PENDIENTES: los relacionan por sus IDs, versiones y destinos.
+
+## Protocolo de cada nota
+
+- ID estable NA-XXXX, fecha de formulación (o intervalo provisional), fecha de registro y revisión.
+- Procedencia: conversación identificada por tema/fecha, acceso directo o recuperación parcial R; referencias documentales versionadas cuando se puedan identificar.
+- Premisa del autor o fuente documentada, claramente separada de la inferencia del asistente.
+- Puntos de conexión: enlaces a los documentos pertinentes y explicación de cómo se relacionan con la inferencia; un enlace por sí solo no justifica una deducción.
+- Inferencia y angulación: qué se deduce, qué no se deduce, alcance, supuestos, alternativas y condiciones de refutación o contraste.
+- Estado de recuperación, estado editorial, estado de validación por el autor y estado experimental independientes.
+- Historial de revisiones, resultado y conexión con otras notas, decisiones, RRPAC, pendientes o evidencia; conservar la formulación previa cuando cambie el criterio.
+
+Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2-dos-ejes-de-clasificación). Toda inferencia de este registro es I, aunque su destino sea una hipótesis H o una prueba P. **R** indica recuperación parcial, no prueba ni aceptación. Estados de revisión: propuesta, en contraste, aceptada expresamente, rectificada, rechazada, sustituida. La aceptación de una idea no acredita su ejecución. No confundir «documentada» con «aceptada».
+
+## Registro inicial de avance
+
+| ID | Tema | Procedencia | Estado de revisión |
+|---|---|---|---|
+| [NA-0001](#na-0001--simetría-y-punto-cero) | Simetría documental, punto cero y expansión de ejes | Diálogo directo, 07-12 | Propuesta; corrección del autor incorporada |
+| [NA-0002](#na-0002--impresión-3d-y-control-de-calidad) | Producción asistida frente a certificación | Diálogo directo, 06-12 | Propuesta metodológica |
+| [NA-0003](#na-0003--hélice-del-método) | Evolución del método y del verificador | Diálogo directo, 06-12; antecedente R 01–02-12 | Documentada parcialmente; aplicación por contrastar |
+| [NA-0004](#na-0004--testigos-y-evidencia) | Correspondencia entre auditorías y testigos | Diálogo directo, 06-12 | Propuesta de analogía |
+| [NA-0005](#na-0005--fundamento-root-y-constitución-comm) | Distinción observación material/identidad sistémica | Diálogo directo, 07-12 | Delimitación publicada; ABI pendiente |
+| [NA-0006](#na-0006--ram-semiótica-y-límites-materiales) | Coexistencia, identidad funcional y falsa compartición | R, 28–29-11 | Recuperación y pruebas pendientes |
+| [NA-0007](#na-0007--continuidad-identitaria-y-ventana-testigo) | Ventana temporal y especialización IPU | R, 28-11–02-12 | Rectificada: IPU no requisito |
+| [NA-0008](#na-0008--clasificación-y-validación-independiente) | Separación de tipos y autoridades de revisión | R, 01–02-12; registro documental | Método aprobado en corpus; pruebas pendientes |
+| [NA-0009](#na-0009--contratos-y-arquetipos) | Taxonomía contractual y ámbitos de ingeniería | R, 05-12; P-002–006 | Documentada; formalización pendiente |
+| [NA-0010](#na-0010--semix-y-portabilidad-contractual) | Modalidades, equivalencia contractual y analogías | R, 05-12; P-007, P-011, P-014–016 | Nombre aprobado; alternativas abiertas |
+| [NA-0011](#na-0011--rectificación-de-la-competencia-de-licencia) | Agentes de valoración del relicenciamiento | R, 02-12; R-017 | Rectificada; no competencia propia de maGNUx |
+| [NA-0012](#na-0012--antecedentes-por-recuperar) | Inferencias anteriores sobre nodos, repositorios y continuidad | R, mayo–noviembre 2026 | Candidatos para desglosar y cotejar |
+
+### NA-0001 — Simetría y punto cero
+
+**Premisa del autor:** los sufijos bis, tri y siguientes expresan simetrías argumentales, no inserciones editoriales. El punto 4 es punto cero, centro común y justificación dimensional; 4 bis declara el primer eje y sus estados referenciales; 4 tri declara el segundo desde su angulación; el conjunto admite n ejes. ROOT, Host y xMETUpeD ilustran posibles coargumentos conceptualmente aislados. **Corrección conservada:** el asistente había interpretado inicialmente el punto sin sufijo como primer eje; el autor corrigió esa interpretación. La convención de grafía de sufijos y su aplicación exacta en índices aún no están cerradas; no se renumeran aquí.
+
+**Inferencias ad hoc (I):** expansión longitudinal (cada eje desarrolla sus derivas y referencias sin reescribir los demás); expansión dimensional (incorporar un eje exige justificar su dimensión en el centro común); rectificación transversal (si cambia el fundamento o el vínculo entre ejes, contrastar los coargumentos afectados). El punto cero como «contrato de coherencia dimensional» es una analogía del asistente, no un contrato ejecutable ni una definición matemática aprobada. El aislamiento conceptual no implica independencia material o ausencia de relaciones.
+
+**Puntos de conexión:** [índice vigente del manifiesto](../manifesto/README.md) muestra sufijos usados en la organización previa; [ROOT/COMM/ADMIN](../arquitectura/03-estratos.md) distingue competencias; [Host y Guest](../identidad/10-host-guest.md) delimita identidad; [xMETUpeD](../../zalty/components/xMETUpeD/README.md) delimita interlocución material. Estos tres enfoques permiten contrastar un centro común con diferentes ejes sin equipararlos. [Metodología](metodologia-investigacion.md) proporciona separación de inferencia y decisión.
+
+**Contraste pendiente:** inventariar sufijos reales, identificar centro, ejes, estados referenciales y relaciones justificadas; proponer una matriz antes de renumerar. Si solo existe una continuación temática, no conceder simetría por conveniencia editorial. Estado I/P, sin aprobación de las tres inferencias adicionales.
+
+### NA-0002 — Impresión 3D y control de calidad
+
+**Premisa del autor (06-12):** el resultado de asistencia se parece a una impresión 3D que aún necesita acabado antes de venderse. **I:** distinguir planteamiento, interpretación, generación, retirada de redundancias, ajuste de tolerancias conceptuales, pruebas y aceptación. Una pieza bien impresa puede reproducir un diseño equivocado; coherencia formal no acredita fidelidad semántica. La eficiencia de producción no confiere competencia de certificación.
+
+**Conexiones:** [GCC-R01](../laboratorios/gentoo/aula-gcc/rectificaciones-r01.md) distingue cobertura de fidelidad; [informe de enlaces](../../LINK_CHECK_REPORT.md) acredita controles técnicos acotados, no contenido; [método](metodologia-investigacion.md) separa I, P, E y T. El paralelismo es metodológico, no equivalencia entre fabricación y razonamiento. **Contraste:** revisión humana independiente, muestra bilingüe y criterios explícitos de aceptación. Estado I, pendiente de evaluación general.
+
+### NA-0003 — Hélice del método
+
+**Premisa:** el autor pide incorporar la experiencia de asistencia al efecto hélice. **I:** conservar patrimonios constitutivo, experimental y metodológico diferenciados; mejorar también los mecanismos de producción y verificación, no solo el producto. La detección y corrección de un defecto en el propio generador del árbol es un caso documental concreto, no prueba de una IA sistémica autónoma.
+
+**Conexiones:** [hélice](../manifesto/04-helice-alfa-continuidad.md) describe evolución de métodos y validación independiente; [ME-P01–03](metodologia-investigacion.md#5-pruebas-de-método-p) propone contraste y rechazo; [pulido técnico](../../LINK_CHECK_REPORT.md) registra el defecto de escapes y la prueba de regresión. **Estado:** antecedente metodológico documentado; falta medir transferencia a Zalty y beneficio frente a controles convencionales.
+
+### NA-0004 — Testigos y evidencia
+
+**Premisa:** [testigos de ejecución](../manifesto/horizonte-testigos-semix.md) propone acordar puntos críticos, guardar ID–Action–Reaction y comparar éxitos/fallos. **I (06-12):** historial Git y auditorías son analogías de memoria semiótica, Feed y testigos; criterios de aceptación corresponden a puntos críticos; rectificar auditores ilustra evolución del motor de la hélice. No se afirma que Git implemente la memoria semiótica ni que las auditorías sean SEMIX.
+
+**Conexiones:** [testigos SEMIX](../manifesto/horizonte-testigos-semix.md) fundamenta la selección de evidencia; [Alfa y observabilidad](../propuesta-tecnica/04-alfa-observabilidad-spec.md) delimita informes; [política de navegación](../NAVIGATION.md) establece invariantes verificables. **Contraste:** declarar condición esperada, observación y versión; comparar casos exitosos/negativos. Estado I, analogía candidata.
+
+### NA-0005 — Fundamento ROOT y constitución COMM
+
+**Premisa:** el autor detectó ausencia de xMETUpeD en el resumen ejecutivo. **I (07-12):** delimitar observación material y semiosis mínima ROOT frente a composición de identidad sistémica COMM; conservar HostID v0.1 como antecedente sin asignarle el reparto vigente de autoridad. No se deduce automáticamente una estructura de datos, dos credenciales soberanas ni un ABI.
+
+**Conexiones:** [resumen ejecutivo](../propuesta-tecnica/00-resumen-ejecutivo.md) y [xGNUpeD](../propuesta-tecnica/01-xgnuped-spec.md) delimitan las dos responsabilidades; [anillos](../arquitectura/08-anillos-anclajes-arranque.md) fija precedencias y competencias; [hito ROOT](../../zalty/reingenieria/constitucion-userland/01-hito-root.md) define el corte experimental. **Evolución:** [3e8c8e15](https://github.com/DeRootty/maGNUx/commit/3e8c8e15e1a11bfd5ac2a8fdae0cb83d6d0c71ce) publica la rectificación editorial; falta acreditar interfaces y distribución de campos HostID. Estado integrado editorialmente, prueba pendiente; no aprobación tácita de un ABI.
+
+### NA-0006 — RAM semiótica y límites materiales
+
+**R (28–29-11):** recuperar el diálogo íntegro. Premisa: coexistencia de semiosis y negociación bajo contrato. **I recuperadas:** vincular recursos a actividad, semiosis, contrato, autoridad y continuidad; distinguir identidad funcional de dirección, tamaño y representación material; una independencia semiótica no garantiza independencia material, por ejemplo por falsa compartición de caché. No constituye prueba de que una carga concreta sufra ese problema.
+
+**Conexiones:** [estratos y RAM semiótica](../arquitectura/03-estratos.md) describe atribución y coexistencia; [identidad xGNUpeD](../identidad/07-xgnuped.md) delimita conmutación y demonios; [cuaderno GCC](gcc/README.md) contiene GCC-N32 y N33 sobre representación e interferencia de caché. **Contraste:** medir interferencia, asignación, presupuestos y ABI con cargas controladas; distinguir ROOT material, COMM interpretativo y Alfa observador. Estado R/I/P; aprobación y procedencia exacta pendientes de cotejo.
+
+### NA-0007 — Continuidad identitaria y ventana testigo
+
+**R (28-11–02-12):** ventana temporal y especialización identitaria IPU como propuestas de horizonte; distinguir referencias temporales, tolerancias, degradación y retorno a Trilobytes. **I:** conservar referencias comparables y no actualizar unilateralmente la base ante anomalías; una IPU podría especializar operaciones, pero su existencia no garantiza identidad ni inferencia.
+
+**Conexiones:** [identidad temporal](../manifesto/05-horizonte-identidad-temporal.md) contiene la ventana testigo y programa falsable; [horizonte hardware](horizonte-hardware-zalty.md) acota IPU; [RRPAC R-015](registro-rectificaciones-rrpac.md) recoge la rectificación del autor de que IPU no condiciona Alfa. **Estado:** rectificación documentada; atribución detallada R y pruebas pendientes.
+
+### NA-0008 — Clasificación y validación independiente
+
+**R (01–02-12):** el asistente propuso separar hipótesis, fundamentación, postulado, inferencia, procedimiento, evidencia e integración; R como calidad de recuperación, no categoría conceptual. **I:** la automatización evolutiva no autoriza modificaciones; proponente, verificador y autoridad competente deben distinguirse.
+
+**Conexiones:** [método de maduración](metodologia-investigacion.md) recoge la clasificación y pruebas ME-P01–03; [hélice](../manifesto/04-helice-alfa-continuidad.md) describe la evolución de métodos; [anillos](../arquitectura/08-anillos-anclajes-arranque.md) separa actividad, invocación y concesión. **Estado:** método aprobado según su documento; ejecución pendiente, recuperación de conversación parcial.
+
+### NA-0009 — Contratos y arquetipos
+
+**R (05-12):** el autor distingue aplicaciones y servicios sistémicos y propone derivación tangencial. **I recuperadas:** plantillas por naturaleza de objeto, distinción entre consumo y provisión (compatibles), clasificación constitutivo/arquetípico/derivado y separación de ingeniería, ensayo, acreditación e incorporación. No añadir campos obligatorios al token ni otorgar permisos mediante derivación.
+
+**Conexiones:** [derivación contractual](../relaciones/derivacion-contractual.md) fundamenta trazabilidad y límites; [ámbitos Zamework](../../zalty/components/Dernel/zamework/ambitos-ingenieria.md) desarrolla decisiones separadas; [P-002–006](PENDIENTES.md#p-001-a-p-016--integración-de-este-corte) conserva origen y estado. **Contraste:** probar derivaciones no habilitadas y revocadas; estado R/I, documentado sin implementación acreditada.
+
+### NA-0010 — SEMIX y portabilidad contractual
+
+**R (05-12):** el autor plantea lenguaje/estándar por herencia semiótica y compatibilidad material heterogénea. **I:** nombre SEMIX (aprobado expresamente), modalidades nativa/portable, adaptación por equivalencia contractual y contraste con JVM, Wine/Proton y WebAssembly/WASI como analogías, no identidad de mecanismos. No hay elección de formato, compilador ni gramática.
+
+**Conexiones:** [SEMIX](../lenguajes/semix/README.md) declara modalidades y límites; [máquina](../lenguajes/semix/maquina-semiotica.md) y [compatibilidad](../lenguajes/semix/compatibilidad.md) desarrollan criterios; [antecedentes](../lenguajes/semix/antecedentes.md) distingue mecanismos existentes; [P-007, P-011 y P-014–016](PENDIENTES.md) registra atribuciones. **Contraste:** demostrar equivalencia de capacidades y rechazo de incompatibilidades; nombre aprobado no implica aprobación de implementación.
+
+### NA-0011 — Rectificación de la competencia de licencia
+
+**R (02-12):** la propuesta del asistente de desarrollar agentes especializados de valoración de cumplimiento fue rectificada por el autor. **I anterior:** incluir ese desarrollo en maGNUx; **rectificación:** maGNUx declara las condiciones de inferencia, auditoría y emancipación de licencia, no prescribe ni desarrolla los agentes especializados de valoración.
+
+**Conexiones:** [RRPAC R-017](registro-rectificaciones-rrpac.md) conserva corrección explícita; [política de inferencia](../../LICENSING-AI.md) y [AGENTS](../../AGENTS.md) delimitan competencia. **Estado:** rectificada; conservar como ejemplo de inferencia que excedió el alcance y no reintroducirla sin autorización.
+
+### NA-0012 — Antecedentes por recuperar
+
+**R (mayo–noviembre 2026):** candidatos recuperados parcialmente: versión base como estado/contrato con firmas y migración; repositorios de transición y distinción maGNUx declara/Zalty ensaya; nodo técnico más lectura declarativa de identidad, contrato, autoridad, traza y estado; emergencia de inteligencia a partir de arquetipo y evidencia de continuidad. No se afirma que estos enunciados coincidan literalmente con el diálogo original ni que todos sigan vigentes.
+
+**Conexiones iniciales:** [epílogo](../manifesto/EPILOGO.md) como genealogía; [bus de arranque](../arquitectura/05-bus-arranque.md) para nodos y contratos; [Zortage y repositorios](../../zalty/components/xMETUpeD/zortage/repositorios.md) para mantenimiento; [hélice](../manifesto/04-helice-alfa-continuidad.md) para continuidad. Son puntos de búsqueda, no acreditación del origen. **Siguiente paso:** desglosar cada inferencia con ID individual tras recuperar su fuente y diferenciar aceptación, rectificación o descarte.
+
+## Control de cobertura y revisión
+
+Corte inicial: 12 registros (11 notas temáticas y un lote de recuperación histórica). No equivalen a 12 inferencias individuales ni al censo exhaustivo. El [catálogo de fichas GCC](gcc/catalogo-fichas.md), [RRPAC](registro-rectificaciones-rrpac.md), [PENDIENTES](PENDIENTES.md) y [epílogo](../manifesto/EPILOGO.md) son fuentes de recuperación adicionales; conservar sus IDs y no duplicar notas completas sin motivo. El alcance histórico anterior queda abierto, y el inventario de simetrías se mantiene pendiente de contraste específico.
+
+En cada revisión anotar fecha, conversaciones y versiones realmente examinadas, notas nuevas/rectificadas, conexiones verificadas, evidencias y faltantes. Si se recuperan más inferencias, añadir IDs sin reutilizar los anteriores. El historial Git conserva los cambios; no borrar una inferencia porque haya sido rechazada.
+
+**Registro de avance — 07-12-2026:** apertura, recuperación parcial y registro inicial; las notas de simetría, impresión 3D, hélice y rectificación ROOT/COMM proceden del diálogo disponible. El resto de antecedentes se cotejó con el corpus publicado en el alcance señalado; falta recuperación íntegra de conversaciones y revisión individual de las inferencias dispersas. No se han ejecutado ensayos de Zalty ni renumerado los índices por esta apertura.

@@ -36,6 +36,8 @@ Se conserva la clasificación documental existente de cada cuaderno (D, H, P, E 
 
 En otro campo se conserva el grado de recuperación y atribución de fuentes del epílogo; R señala recuperación parcial pendiente de corroboración, no un tipo de hipótesis. Las etiquetas nuevas no elevan automáticamente entradas antiguas ni sustituyen los identificadores GCC/Gentoo ni la distinción de evidencia histórica. La autoría y el estado de validación son campos separados.
 
+Las inferencias ad hoc del asistente se registran en [Notas del asistente](notas-del-asistente.md), con puntos de conexión, origen, estado y rectificaciones. Este cuaderno complementa el registro maestro; no sustituye el juicio de aceptación del autor.
+
 ## 3. Registro maestro inicial
 
 El registro siguiente es un **índice inicial de líneas de investigación**, no inventario exhaustivo de ensayos históricos ni certificación de teoría. Los IDs M-xx son referencias editoriales nuevas. Cada línea puede contener varios ensayos; no se suma una fila como un ensayo. No se contabiliza un ensayo sin identificador, protocolo y artefacto.

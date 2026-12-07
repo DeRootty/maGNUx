@@ -20,6 +20,10 @@ Este apartado conserva las observaciones que surgen al estudiar documentación t
 
 - [Registro de rectificaciones, precisiones y ajustes conceptuales (RRPAC)](registro-rectificaciones-rrpac.md): índice provisional de 16 entradas, 30-11 a 02-12-2026; pendiente de cotejo con las conversaciones originales.
 
+## Notas del asistente
+
+[Cuaderno de inferencias ad hoc y control de avance](notas-del-asistente.md): registro propio del asistente, con puntos de conexión, procedencia, rectificaciones y estado de validación; separado de los postulados del autor.
+
 ## Regla de incorporación
 
 Las observaciones nuevas se registrarán en su área y en el laboratorio pertinente, con referencia a la fuente y a la versión examinada. No se mezclarán las notas propias con una traducción de terceros. Cada nota distinguirá lo documentado, la interpretación experimental, la pregunta pendiente y la evidencia efectivamente obtenida. Las conclusiones pueden cambiar tras los ensayos; la rectificación debe conservar la referencia a la nota anterior.
