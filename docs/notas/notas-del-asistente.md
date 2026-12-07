@@ -44,6 +44,8 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 | [NA-0013](#na-0013--suficiencia-semiótica-de-linux) | Contraste de capacidades existentes antes de proponer parches | Diálogo directo, 07-12 | P01 ejecutada; alcance limitado |
 | [NA-0014](#na-0014--mutación-de-sysvinit-y-admisión-semiótica) | Mutación funcional de SysVinit y separación de admisión/disponibilidad | Diálogo directo, 07-12 | P02 modelo ejecutado; SysVinit real pendiente |
 
+| [NA-0015](#na-0015--contratos-hardware-como-primer-objetivo) | Prioridad del registro contractual hardware sobre la admisión | Diálogo directo, 07-12 | Rectificación del autor; contraste pendiente |
+
 ### NA-0001 — Simetría y punto cero
 
 **Premisa del autor:** los sufijos bis, tri y siguientes expresan simetrías argumentales, no inserciones editoriales. El punto 4 es punto cero, centro común y justificación dimensional; 4 bis declara el primer eje y sus estados referenciales; 4 tri declara el segundo desde su angulación; el conjunto admite n ejes. ROOT, Host y xMETUpeD ilustran posibles coargumentos conceptualmente aislados. **Corrección conservada:** el asistente había interpretado inicialmente el punto sin sufijo como primer eje; el autor corrigió esa interpretación. La convención de grafía de sufijos y su aplicación exacta en índices aún no están cerradas; no se renumeran aquí.
@@ -130,11 +132,21 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 
 ### NA-0014 — Mutación de SysVinit y admisión semiótica
 
-**Premisa del autor (07-12):** abordar xMETUpeD como mutación de SysVinit. **I:** conservar las responsabilidades materiales de PID 1; comenzar por la decisión de admisión de una operación, separando solicitud, autorización, lanzamiento, disponibilidad y paso al siguiente consumidor. No sustituir fork/exec ni confundir runlevel con autoridad semiótica. Un proceso activo no acredita que esté listo.
+**Premisa del autor (07-12):** abordar xMETUpeD como mutación de SysVinit. **I original:** conservar las responsabilidades materiales de PID 1; comenzar por la decisión de admisión de una operación, separando solicitud, autorización, lanzamiento, disponibilidad y paso al siguiente consumidor. **Rectificación de prioridad:** el autor fija primero el registro de contratos hardware en /boot/metal/; véase [NA-0015](#na-0015--contratos-hardware-como-primer-objetivo). P02 conserva su valor como ensayo posterior. No sustituir fork/exec ni confundir runlevel con autoridad semiótica. Un proceso activo no acredita que esté listo.
 
 **Conexiones:** [práctica 02](../../zalty/reingenieria/constitucion-userland/practicas/02-sysvinit-a-xmetuped.md) define el primer corte fuera de PID 1; [SysVinit 3.01 init.c](https://github.com/slicer69/sysvinit/blob/3.01/src/init.c) (blob 86142824b2f9953448313bc2c038041350570552), start_if_needed, startup y boot_transitions, selecciona entradas, aplica reglas y transita estados; [hito ROOT](../../zalty/reingenieria/constitucion-userland/01-hito-root.md) exige preservar la semilla; [regla de demonios xMETUpeD](../../zalty/components/xMETUpeD/README.md) distingue disponibilidad y retención.
 
 **E de alcance local (P02):** modelo independiente en C17, GCC 14.2.0, Linux 6.18.64 x86_64, UID 65534, dos ejecuciones con seis casos cada una: ausencia de solicitud, denegación, autorización y disponibilidad, vencimiento, piloto ausente y salida previa a confirmación. Solo el caso autorizado y disponible lanzó el consumidor inocuo, con productor vivo al comprobarlo; recuperación simulada disponible y todos los hijos lanzados recogidos. SHA-256 fuente a7e6d5fe942dafdf093d820dcbb9210cbda07d02da18d79de399e38b904883bc. Artefactos de fuente y logs entregados en conversación, no depositados en GitHub. Autorización y ausencia del piloto son entradas simuladas, no autenticación contractual ni fallo real de demonio; la recuperación es otro proceso inocuo, no una TTY. No se modificó ni ejecutó SysVinit, no se arrancó VM, no se ensayó PID 1. No acredita semiosis mínima completa ni éxtasis real del kernel. Siguiente contraste: A/B sobre la semilla y después una mutación aislada, si la evidencia lo justifica. Estado I/E local; aceptación y acreditación Zalackware pendientes.
+
+### NA-0015 — Contratos hardware como primer objetivo
+
+**Postulado del autor (07-12):** el primer objetivo de SysVinit en su transformación a xMETUpeD es dejar constancia en /boot/metal/ de los contratos hardware. Rectifica la prioridad inferida en [NA-0014](#na-0014--mutación-de-sysvinit-y-admisión-semiótica), sin invalidar los resultados locales de P02.
+
+**I:** distinguir inventario material de declaración contractual, y declaración persistente de observación viva. Antes de admitir un consumidor, debe existir una referencia de la capacidad, su operación y su resultado contrastable. El contrato no nace simplemente de la presencia de hardware ni equivale a una concesión automática. Proponer un primer contraste sobre una capacidad no destructiva, identificar fase de disponibilidad y acceso autorizado a /boot/metal/, registrar la declaración y contrastarla; conservar evidencia negativa sin inventar ni sobrescribir contratos. No se decide aquí el formato, la identidad hardware universal, la forma de concesión ni si el registro lo realiza PID 1 o un auxiliar.
+
+**Puntos de conexión:** [hito ROOT](../../zalty/reingenieria/constitucion-userland/01-hito-root.md) ya sitúa ID–Action–Reaction en /boot/metal/; [bus de arranque](../arquitectura/05-bus-arranque.md) diferencia declaración persistente y estado vivo; [superficie de xMETUpeD](../../zalty/components/xMETUpeD/superficies/README.md) distingue observación, invocación y capacidades declaradas; [práctica SysVinit](../../zalty/reingenieria/constitucion-userland/practicas/02-sysvinit-a-xmetuped.md) establece la semilla y el corte experimental; [NA-0013](#na-0013--suficiencia-semiótica-de-linux) exige justificar carencias antes de parchear el kernel.
+
+**Estado:** prioridad declarada expresamente por el autor; inferencias de diseño pendientes de contraste. No se ha escrito ningún contrato hardware real ni mutado SysVinit en esta revisión.
 
 ## Control de cobertura y revisión
 
@@ -145,3 +157,5 @@ En cada revisión anotar fecha, conversaciones y versiones realmente examinadas,
 **Registro de avance — 07-12-2026:** apertura, recuperación parcial y registro inicial; las notas de simetría, impresión 3D, hélice y rectificación ROOT/COMM proceden del diálogo disponible. El resto de antecedentes se cotejó con el corpus publicado en el alcance señalado; falta recuperación íntegra de conversaciones y revisión individual de las inferencias dispersas. No se han ejecutado ensayos de Zalty ni renumerado los índices por esta apertura.
 
 **Registro de avance — 07-12-2026 (continuación):** NA-0013 y NA-0014 añadidas; 14 registros temáticos acumulados, no censo exhaustivo. P01/P02 son contrastes locales, no hitos acreditados de Zalty.
+
+**Registro de avance — 07-12-2026 (continuación):** NA-0015 registra la rectificación del autor; 15 registros temáticos. La prioridad de la primera mutación se refleja también en el hito ROOT y en la práctica 02. P02 queda como ensayo auxiliar posterior.

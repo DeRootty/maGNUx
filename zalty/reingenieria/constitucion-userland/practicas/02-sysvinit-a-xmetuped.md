@@ -23,14 +23,22 @@ Anclar la lectura en [SysVinit 3.01](https://github.com/slicer69/sysvinit/tree/3
 
 Comentar por **operación**, no solo por función: archivo y líneas, dato de entrada, llamada al kernel o programa delegado, precondición, efecto observable, tratamiento de error, autoridad y decisión (conservar, separar, cambiar o no resuelto). Seguir también la ruta hasta `agetty` y `login`: su prompt y la autenticación no salen por sí solos del binario SysVinit. Registrar qué queda en kernel, qué queda en PID 1 y qué queda en los scripts o auxiliares.
 
-## 2. Primer cambio: una sola admisión, fuera de PID 1
+## 2. Primer objetivo: dejar constancia de los contratos hardware en /boot/metal/
+
+**Rectificación del autor (07-12-2026):** esta es la primera mutación de SysVinit hacia xMETUpeD. La admisión de procesos descrita a continuación pasa a ser un ensayo posterior, no se elimina.
+
+Propuesta de contraste (P): con la semilla ya acreditada, seleccionar una capacidad material observable, identificar el punto de disponibilidad de su interfaz Linux y del almacenamiento persistente, y registrar una declaración ID–Action–Reaction con procedencia y condiciones de comprobación. Comenzar por una capacidad no destructiva; distinguir la lectura de la declaración persistente, la observación viva y el resultado. Probar ausencia del recurso o falta de acceso autorizado al destino sin fabricar datos ni sobrescribir contratos legítimos. No se fija todavía un esquema de archivo, un identificador hardware universal o una nueva política de permisos. No es requisito que el propio PID 1 escriba los archivos: debe establecerse la fase y el mecanismo de ejecución adecuados. Véase [primer hito ROOT](../01-hito-root.md).
+
+**Criterio candidato:** demostrar la persistencia de una declaración contractual identificable y su correspondencia verificable con la capacidad observada, sin alterar el comportamiento convencional de PID 1 ni presuponer autorización de ejecución. La prueba aún no se ha realizado sobre la semilla.
+
+## 3. Ensayo posterior: una sola admisión, fuera de PID 1
 
 - **A, referencia:** SysVinit intacto y mismo arranque de la Práctica 01.
 - **B, piloto:** el mismo SysVinit, el mismo Linux y la misma raíz de referencia. Añadir, como proceso separado, un piloto de `xuped 01` que decida sobre **un servicio de ensayo que solo escriba un registro**. El servicio representa al siguiente consumidor; no es xGNUpeD y no recibe competencias reales. No colocar el servicio también en un `respawn` independiente que pueda arrancarlo sin pasar por el control previsto.
 - Separar **solicitud**, **acreditación**, **permiso de arranque**, **ejecución** y **confirmación de que el servicio está listo**. Un disparo manual o automatizado inicia la solicitud; un vencimiento solo constata que no se obtuvo confirmación. No cargar contratos reales en el reproductor de prueba ni permitir que el servicio cambie la condición que lo autoriza.
 - Conservar la TTY y la recuperación convencional fuera de esa dependencia mientras dura el piloto. Si el servicio de ensayo no confirma disponibilidad, retener solo el paso dependiente. Si falla el piloto mismo, SysVinit debe seguir vivo y el camino de recuperación continuar disponible. Esto **no implementa** un éxtasis del kernel ni justifica un parche a Linux.
 
-## 3. Pruebas y criterio de paso
+## 4. Pruebas de admisión y criterio de paso
 
 | Caso en VM | Evidencia esperada |
 |---|---|
