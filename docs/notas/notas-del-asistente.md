@@ -57,6 +57,7 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 | [NA-0024](#na-0024--red-federativa-de-computadoras) | Autoridad central máxima o soberanía por computadora en red federativa | Diálogo directo, 07-12 | Formulación del autor; modelo contractual pendiente |
 | [NA-0025](#na-0025--política-contractual-y-regímenes-de-soberanía) | Política computacional en monarquía y federación | Diálogo directo, 07-12 | Precisión del autor; formalización pendiente |
 | [NA-0026](#na-0026--corte-funcional-del-logon-tty) | Frontera SysVinit, agetty, login y sesión | Diálogo directo, 07-12 | Lectura de fuentes; hipótesis de corte |
+| [NA-0027](#na-0027--validación-de-competencia-en-cuatro-modos) | Autenticación, autorización y permisos efectivos en cuatro contextos | Diálogo directo, 07-12 | Hipótesis de diseño; sin implementación |
 
 ### NA-0001 — Simetría y punto cero
 
@@ -270,6 +271,16 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 
 **P:** primero fijar versión y configuración reales de paquetes en VM semilla, PAM efectiva y dependencias; observar árbol de procesos y transiciones TTY disponible, identidad presentada, autenticación, licencia, sesión, cierre y relanzamiento, incluyendo rechazo y pérdida de disponibilidad. Contrastar el servicio Logon candidato mediante intermediación acotada sin eludir autenticación, sin modificar PID 1 ni trasladar código hasta acreditar semilla. No hay ejecución ni nueva implementación. No se asigna pid físico ni se confunde proceso de sesión Linux con dominio semiótico.
 
+### NA-0027 — Validación de competencia en cuatro modos
+
+**Planteamiento del autor (07-12):** cuatro accesos posibles a estados del arranque (ROOT, COMM, ADMIN y USER) sugieren cuatro formas de validación respecto de los permisos habilitados ante el kernel.
+
+**I:** separar autenticación de identidad, disponibilidad del dominio, autorización contextual por la autoridad competente y materialización/limitación efectiva por Linux. No se requieren cuatro bases de contraseñas ni cuatro mecanismos de autenticación; pueden estudiarse perfiles PAM diferenciados y un mecanismo común de autenticación con políticas distintas, sin decidir su implementación. Elegir modo, disponer de TTY, invocar demonio o recibir un prompt no concede competencia. USER es operación ordinaria bajo licencia, no cuarta autoridad soberana; pid 01 no concede delegaciones en nombre de ROOT, COMM o ADMIN. En ROOT/COMM/ADMIN el acceso de mantenimiento debe conservar dependencias mínimas y no exigir Trilobytes ya operativo. No se presume que un modo herede automáticamente todas las competencias de los anteriores. Linux valida credenciales y permisos efectivos (UID/GID, capabilities, controles de acceso, según recurso), no conoce por defecto los nombres semióticos; los contratos requieren mediación y restricciones exigibles. Una shell con privilegios root irrestrictos podría eludir controles de userland: no basta con cambiar prompt, UID nominal ni etiquetas. La elección de modo tampoco modifica CPL x86.
+
+**Conexiones:** [anillos y regla de invocación](../arquitectura/08-anillos-anclajes-arranque.md) delimita los cuatro modos, demonios y concesión no automática; [NA-0026](#na-0026--corte-funcional-del-logon-tty) separa agetty, autenticación PAM, credenciales y shell; [Dernel](../../zalty/components/Dernel/README.md) delimita licencia; [Trilobytes](../../zalty/components/Trilobytes/README.md) distingue función básica y triple delegación de intermediación; [credenciales Linux](https://docs.kernel.org/security/credentials.html) y [capabilities(7)](https://man7.org/linux/man-pages/man7/capabilities.7.html) fundamentan la separación entre autorización semiótica y aplicación material; [pam(3)](https://man.archlinux.org/man/pam.3.en) distingue autenticación, cuenta y sesión.
+
+**P:** definir una matriz sujeto/modo/acción/recurso/condición/resultado esperado y observado, con casos de identidad válida sin competencia, modo no disponible, acción fuera de alcance, revocación y recuperación sin capas superiores. Ensayar primero con semilla y operaciones inocuas, sin cambiar SysVinit ni crear perfiles PAM reales hasta delimitar credenciales y mecanismos de aplicación. No se decide reparto de capabilities, identificadores, políticas de seguridad, número de contraseñas ni formato de contrato. Estado I/P, sin ejecución.
+
 ## Control de cobertura y revisión
 
 Corte inicial: 12 registros (11 notas temáticas y un lote de recuperación histórica). No equivalen a 12 inferencias individuales ni al censo exhaustivo. El [catálogo de fichas GCC](gcc/catalogo-fichas.md), [RRPAC](registro-rectificaciones-rrpac.md), [PENDIENTES](PENDIENTES.md) y [epílogo](../manifesto/EPILOGO.md) son fuentes de recuperación adicionales; conservar sus IDs y no duplicar notas completas sin motivo. El alcance histórico anterior queda abierto, y el inventario de simetrías se mantiene pendiente de contraste específico.
@@ -303,3 +314,5 @@ En cada revisión anotar fecha, conversaciones y versiones realmente examinadas,
 **Registro de avance — 07-12-2026 (publicación de horizonte):** el autor autoriza integrar esta línea como desarrollo futuro. [Regímenes de soberanía intercomputacional](../manifesto/horizonte-soberania-intercomputacional.md) refunde NA-0019 a NA-0025, con punto cero y ejes bis/tris. Autorización editorial del horizonte, no aprobación de cada inferencia ni acreditación experimental.
 
 **Registro de avance — 07-12-2026 (continuación):** NA-0026, lectura del aparato Logon de consola; contraste estático de SysVinit 3.01 y util-linux 2.37.3; ensayo efectivo pendiente.
+
+**Registro de avance — 07-12-2026 (continuación):** NA-0027, cuatro contextos de validación y separación de identidad, autorización y permisos efectivos; contraste documental, implementación pendiente.
