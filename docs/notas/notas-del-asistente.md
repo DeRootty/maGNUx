@@ -55,6 +55,7 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 | [NA-0022](#na-0022--comm-centralizado-y-estaciones-operativas) | xGNUpeD central, Dernel y Trilobytes propios por estación | Diálogo directo, 07-12 | Precisión del autor; arranque material por definir |
 | [NA-0023](#na-0023--reconocimiento-de-soberanías-en-el-grupo-de-trabajo) | Reconocimiento conmutativo y distributivo de estaciones con xGNUpeD propio | Diálogo directo, 07-12 | Precisión del autor; extensión de topología por contrastar |
 | [NA-0024](#na-0024--red-federativa-de-computadoras) | Autoridad central máxima o soberanía por computadora en red federativa | Diálogo directo, 07-12 | Formulación del autor; modelo contractual pendiente |
+| [NA-0025](#na-0025--política-contractual-y-regímenes-de-soberanía) | Política computacional en monarquía y federación | Diálogo directo, 07-12 | Precisión del autor; formalización pendiente |
 
 ### NA-0001 — Simetría y punto cero
 
@@ -246,6 +247,16 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 
 **P:** definir autoridad de ingreso y salida, autenticidad, capacidades ofrecidas, acuerdo y revocación, conflicto de decisiones, continuidad durante desconexión y reconciliación al retorno. Comparar un régimen centralizado y uno federativo sin confundir coordinación con soberanía. No se asigna protocolo, autoridad federativa adicional, arquitectura de consenso ni topología definitiva. Estado I/P, sin ejecución; la denominación del autor se conserva y no se modifica aún el manifiesto.
 
+### NA-0025 — Política contractual y regímenes de soberanía
+
+**Precisión del autor (07-12):** los modos de soberanía computacional se denominan monarquía y federación. Sus políticas se refieren a los contratos que se habilitan para cada modo. El significado de política computacional es distinto del de la política de gobiernos en un contexto geográfico. Se rectifica la formulación previa del asistente que excluía el carácter político y reducía estos términos a analogías arquitectónicas.
+
+**I:** distinguir soberanía (titularidad de autoridad constitutiva), régimen (organización de autoridades y relaciones), política (criterios que gobiernan la habilitación y el ejercicio de competencias), contrato (expresión semiótica de condiciones de una relación) y competencia (capacidad legítimamente concedida). En monarquía, la política contractual deriva de la autoridad central dentro de su ámbito; en federación, cada computadora conserva su soberanía y las relaciones comunes se habilitan por acuerdos entre autoridades competentes. La política no equivale a la mera conectividad ni a una implementación de transporte. La topología material, la distribución de componentes y el régimen de autoridad son dimensiones distinguibles, aunque sus realizaciones puedan depender entre sí. No se presupone que los dos regímenes admitan idénticas operaciones, transición dinámica o conmutación sin reconstrucción.
+
+**Puntos de conexión:** [NA-0024](#na-0024--red-federativa-de-computadoras) distingue regímenes de autoridad; [NA-0022](#na-0022--comm-centralizado-y-estaciones-operativas) y [NA-0023](#na-0023--reconocimiento-de-soberanías-en-el-grupo-de-trabajo) delimitan las dos configuraciones; [xGNUpeD](../identidad/07-xgnuped.md) define las propiedades asociativa, conmutativa, distributiva y comunicativa; [estratos](../arquitectura/03-estratos.md) distingue competencias; [derivación contractual](../relaciones/derivacion-contractual.md) impide ampliar unilateralmente las capacidades delegadas; [NA-0001](#na-0001--simetría-y-punto-cero) fundamenta una familia documental candidata con centro común de regímenes de soberanía, eje monarquía y eje federación.
+
+**P:** definir y comparar políticas de incorporación, concesión, ejercicio y revocación en ambos regímenes, incluyendo rechazo, desacuerdo entre autoridades y pérdida de conexión. Contrastar que un cambio de política no atribuya automáticamente competencias materiales ni altere una soberanía sin autorización. No se define aún lenguaje de políticas, formato contractual, protocolo ni transición entre regímenes. Estado I/P, sin ejecución; la precisión del autor queda registrada en el cuaderno, no incorporada aún al manifiesto.
+
 ## Control de cobertura y revisión
 
 Corte inicial: 12 registros (11 notas temáticas y un lote de recuperación histórica). No equivalen a 12 inferencias individuales ni al censo exhaustivo. El [catálogo de fichas GCC](gcc/catalogo-fichas.md), [RRPAC](registro-rectificaciones-rrpac.md), [PENDIENTES](PENDIENTES.md) y [epílogo](../manifesto/EPILOGO.md) son fuentes de recuperación adicionales; conservar sus IDs y no duplicar notas completas sin motivo. El alcance histórico anterior queda abierto, y el inventario de simetrías se mantiene pendiente de contraste específico.
@@ -273,3 +284,5 @@ En cada revisión anotar fecha, conversaciones y versiones realmente examinadas,
 **Registro de avance — 07-12-2026 (continuación):** NA-0023, 23 registros temáticos. Precisión de la topología de grupo con reconocimiento distributivo y conmutativo por el servidor; extensión a redes pendiente de contraste.
 
 **Registro de avance — 07-12-2026 (continuación):** NA-0024, 24 registros temáticos. Red federativa de computadoras y autoridad intercomputacional; especificación y contraste pendientes.
+
+**Registro de avance — 07-12-2026 (continuación):** NA-0025, 25 registros temáticos. Precisión de política computacional y denominación de regímenes monárquico y federativo; formalización pendiente.
