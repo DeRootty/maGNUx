@@ -53,3 +53,11 @@ Las nuevas entradas son candidatos de investigación, no interfaces acreditadas 
 ## Primer consumidor semiótico: xuped 02
 
 [Zortage](zortage/README.md) · [Repositorios y alcance contractual](zortage/repositorios.md). Asignación expresa del autor: primer servicio levantado que reconoce los contratos declarados por xMETUpeD en instalación y mantenimiento. Su alcance transversal no confiere gobierno unilateral de otros patrimonios. Se levanta normalmente tras verificar la semiosis mínima; la interfaz básica de recuperación debe conservar independencia. [Corpus de servicios 02](../servicios-02/README.md).
+
+## Dualidad de acreditación orgánica y computacional — 07-12-2026
+
+**Principio constitutivo aprobado.** xMETUpeD habilita los contratos de las identidades sistémicas ROOT, COMM y ADMIN. La protección de sus accesos máquina queda vinculada al texto constitutivo aportado en la instalación; cada contraseña orgánica se establece en el primer acceso humano previamente autorizado. Ambas modalidades acreditan agentes distintos ante una misma identidad funcional y no confieren automáticamente competencia. La sesión máquina y los procesos autónomos autorizados no dependen de la contraseña ni de la sesión orgánica.
+
+La cuenta personal de Trilobytes se habilita aparte; el usuario establece su propia contraseña. El sistema soberano se considera cargado cuando Dernel acredita su disponibilidad; el fallo de manifestación de Trilobytes no equivale por sí mismo a aborto del arranque.
+
+Véase la [especificación constitutiva, condiciones de seguridad y criterios de laboratorio](../../../docs/arquitectura/08-anillos-anclajes-arranque.md#6-dualidad-de-acreditación-orgánica-y-computacional). No se acredita una implementación ni se prescribe aún un algoritmo criptográfico. El texto publicado no será el único secreto; quedan por diseñar la protección de credenciales, el primer acceso, la revocación y la recuperación.
