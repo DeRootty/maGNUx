@@ -53,6 +53,7 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 | [NA-0020](#na-0020--pluralidad-de-gestores-en-adminland) | Gestor administrativo especializado para entidades externas | Diálogo directo, 07-12 | Hipótesis; nombre Botnel provisional |
 | [NA-0021](#na-0021--sistema-base-común-y-topologías-comm) | Contextualización o especialización ADMIN; sistema central y grupo de trabajo | Diálogo directo, 07-12 | Hipótesis abierta; sin topología aprobada |
 | [NA-0022](#na-0022--comm-centralizado-y-estaciones-operativas) | xGNUpeD central, Dernel y Trilobytes propios por estación | Diálogo directo, 07-12 | Precisión del autor; arranque material por definir |
+| [NA-0023](#na-0023--reconocimiento-de-soberanías-en-el-grupo-de-trabajo) | Reconocimiento conmutativo y distributivo de estaciones con xGNUpeD propio | Diálogo directo, 07-12 | Precisión del autor; extensión de topología por contrastar |
 
 ### NA-0001 — Simetría y punto cero
 
@@ -224,6 +225,16 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 
 **P:** investigar la incorporación de una estación con soporte material mínimo, sin xGNUpeD constitutivo propio, el acceso a la semiosis de COMM central, la delimitación de recursos y sesiones, y la pérdida/restauración de conexión. Contrastar dos estaciones concurrentes y rechazo de solicitudes cruzadas no autorizadas. No se fija protocolo, modalidad de arranque, ABI ni dependencia de disponibilidad permanente. Estado I/P, sin ejecución; la precisión del autor se conserva sin alterar todavía los documentos constitutivos.
 
+### NA-0023 — Reconocimiento de soberanías en el grupo de trabajo
+
+**Precisión del autor (07-12):** cuando cada estación dispone de su propio xGNUpeD, el servidor debe estar habilitado, mediante sus propiedades conmutativa y distributiva, para reconocer cada máquina y su configuración soberana y semiótica. No es el supuesto centralizado de [NA-0022](#na-0022--comm-centralizado-y-estaciones-operativas), donde las estaciones consumen el xGNUpeD central.
+
+**I:** extender el reconocimiento de diversidad distributiva y compatibilidad conmutativa desde el contexto de una máquina al de relaciones entre máquinas. Distinguir declaración de identidad y configuración de cada estación, reconocimiento de esa declaración por el servidor, contraste de compatibilidad y autorización de una relación concreta. Reconocer una configuración no implica conmutar a ella, modificarla, absorber su soberanía ni aceptar todos sus contratos. La propiedad asociativa y la comunicativa pueden aportar condiciones de pertenencia e interlocución, sin añadir nuevas propiedades a xGNUpeD. El servidor puede actuar como interlocutor de configuraciones heterogéneas; no se le presume competencia ROOT o ADMIN remota. Mantener el límite vigente: el conjunto conmutativo admitido se delimita al compilar xGNUpeD y se apoya en recursos /LoaD/; no deducir reconocimiento operativo universal de una declaración desconocida ni cargar código ajeno automáticamente. La extensión a redes es una hipótesis nueva, no una capacidad implementada.
+
+**Puntos de conexión:** [NA-0021](#na-0021--sistema-base-común-y-topologías-comm) distingue topologías; [NA-0022](#na-0022--comm-centralizado-y-estaciones-operativas) precisa la alternativa centralizada; [identidad xGNUpeD](../identidad/07-xgnuped.md) define las cuatro propiedades de una identidad sistémica y distingue linaje y compatibilidad; [compatibilidad conmutativa y /LoaD/](load-compatibilidad-xgnuped.md) delimita conjunto admitido y recursos; [componente COMM](../../zalty/components/xGNUpeD/README.md) delimita interlocución y competencia; [Host/Guest](../identidad/10-host-guest.md) separa identidad material y actividad delegada. Las referencias fundamentan la inferencia, no acreditan todavía el reconocimiento entre hosts.
+
+**P:** definir un contraste con dos estaciones de configuración distinta, un perfil conocido y otro no admitido o incompatible, y comprobar reconocimiento diferenciado, rechazo o relación limitada según contrato, coexistencia sin sustitución de configuraciones y retirada/reincorporación. Separar identidad declarada de autenticidad y vigencia comprobadas. No se asignan protocolos, formatos de intercambio, régimen de confianza ni facultades de administración remota. Estado I/P, sin ejecución; la precisión del autor queda registrada sin alterar el manifiesto.
+
 ## Control de cobertura y revisión
 
 Corte inicial: 12 registros (11 notas temáticas y un lote de recuperación histórica). No equivalen a 12 inferencias individuales ni al censo exhaustivo. El [catálogo de fichas GCC](gcc/catalogo-fichas.md), [RRPAC](registro-rectificaciones-rrpac.md), [PENDIENTES](PENDIENTES.md) y [epílogo](../manifesto/EPILOGO.md) son fuentes de recuperación adicionales; conservar sus IDs y no duplicar notas completas sin motivo. El alcance histórico anterior queda abierto, y el inventario de simetrías se mantiene pendiente de contraste específico.
@@ -247,3 +258,5 @@ En cada revisión anotar fecha, conversaciones y versiones realmente examinadas,
 **Registro de avance — 07-12-2026 (continuación):** NA-0021, 21 registros temáticos. Diferenciación candidata de topologías central y de grupo y contextualización de gestores, sin modificar especificaciones constitutivas.
 
 **Registro de avance — 07-12-2026 (continuación):** NA-0022, 22 registros temáticos. Precisión de la topología centralizada y separación lógica entre COMM compartido y ADMIN/sesión por estación; soporte material y mecanismo de incorporación pendientes.
+
+**Registro de avance — 07-12-2026 (continuación):** NA-0023, 23 registros temáticos. Precisión de la topología de grupo con reconocimiento distributivo y conmutativo por el servidor; extensión a redes pendiente de contraste.
