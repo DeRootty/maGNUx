@@ -47,6 +47,7 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 | [NA-0015](#na-0015--contratos-hardware-como-primer-objetivo) | Prioridad del registro contractual hardware sobre la admisión | Diálogo directo, 07-12 | Rectificación del autor; contraste pendiente |
 
 | [NA-0016](#na-0016--semiosis-hardware-y-contratos-de-driver) | Frontera hardware/driver y procedencia contractual | Diálogo directo, 07-12 | Formulación del autor; alternativas de implementación pendientes |
+| [NA-0017](#na-0017--canal-opcional-para-semix) | Canal material opcional para SEMIX sin semantizar Linux | Diálogo directo, 07-12 | Propuesta condicionada; sin implementación |
 
 ### NA-0001 — Simetría y punto cero
 
@@ -162,6 +163,16 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 
 **Estado:** propuesta del autor registrada, inferencias y alternativas pendientes de revisión; ninguna modificación de drivers, escritura real en /boot/metal/ ni prueba nueva ejecutada.
 
+### NA-0017 — Canal opcional para SEMIX
+
+**Planteamiento del autor (07-12):** Linux no necesita ser semiótico; si se requiere un canal de comunicación específico, estudiar su incorporación como opción de configuración, ejemplificada mediante CONFIG_SEMIX.
+
+**I:** separar soporte material, transporte de declaraciones y significado contractual. Priorizar interfaces existentes (sysfs, ioctl, Generic Netlink, según necesidad); si una carencia imprescindible queda demostrada, estudiar una interfaz mínima, genérica, versionada y opcional. CONFIG_SEMIX=y sería una hipótesis de nombre de símbolo Kconfig, no una opción existente acreditada ni una implementación. Un símbolo bool puede habilitar o excluir código mediante Kbuild; un tristate permitiría m solo si el diseño admite módulo y sus dependencias y fase de arranque lo permiten. No basta añadir una línea a .config: requiere código, integración, permisos, ABI y pruebas. El canal no interpreta todo SEMIX, no incorpora política distributiva y no concede competencias por activación. Linux conserva arbitraje y protección; xMETUpeD interpreta y registra contratos en /boot/metal/ y los estratos superiores componen su significado. Una extensión genérica no debería imponer dependencia de maGNUx a los demás usuarios del kernel.
+
+**Puntos de conexión:** [NA-0013](#na-0013--suficiencia-semiótica-de-linux) exige acreditar primero las interfaces existentes; [NA-0016](#na-0016--semiosis-hardware-y-contratos-de-driver) delimita descriptor asociado y declaración nativa; [xMETUpeD](../../zalty/components/xMETUpeD/README.md) condiciona los anclajes a carencias demostradas; [SEMIX](../lenguajes/semix/README.md) separa lenguaje/estándar de implementación y no exige Linux; [superficies](../kernel/superficies-expuestas/README.md) diferencia Kconfig, ABI y Netlink. Contraste documental: [Kconfig 6.18](https://docs.kernel.org/6.18/kbuild/kconfig-language.html) y [Netlink](https://docs.kernel.org/userspace-api/netlink/intro.html).
+
+**P:** definir una necesidad concreta y probar interfaz nativa, alternativa modular y, solo si insuficientes, anclaje mínimo. Comparar arranque y operación con opción desactivada/activada, ausencia del consumidor, acceso denegado, versiones incompatibles y coste. No se aprueba nombre, ABI, transporte, parche ni dependencia de arranque. Estado I/P, sin ejecución.
+
 ## Control de cobertura y revisión
 
 Corte inicial: 12 registros (11 notas temáticas y un lote de recuperación histórica). No equivalen a 12 inferencias individuales ni al censo exhaustivo. El [catálogo de fichas GCC](gcc/catalogo-fichas.md), [RRPAC](registro-rectificaciones-rrpac.md), [PENDIENTES](PENDIENTES.md) y [epílogo](../manifesto/EPILOGO.md) son fuentes de recuperación adicionales; conservar sus IDs y no duplicar notas completas sin motivo. El alcance histórico anterior queda abierto, y el inventario de simetrías se mantiene pendiente de contraste específico.
@@ -175,3 +186,5 @@ En cada revisión anotar fecha, conversaciones y versiones realmente examinadas,
 **Registro de avance — 07-12-2026 (continuación):** NA-0015 registra la rectificación del autor; 15 registros temáticos. La prioridad de la primera mutación se refleja también en el hito ROOT y en la práctica 02. P02 queda como ensayo auxiliar posterior.
 
 **Registro de avance — 07-12-2026 (continuación):** NA-0016 añade la semiosis estratificada y la frontera contractual hardware/driver; 16 registros temáticos. Se conserva la distinción entre objetivo arquitectónico y adaptación experimental sin parches.
+
+**Registro de avance — 07-12-2026 (continuación):** NA-0017, 17 registros temáticos. Se conserva Linux vanilla como referencia y el canal opcional como hipótesis condicionada.
