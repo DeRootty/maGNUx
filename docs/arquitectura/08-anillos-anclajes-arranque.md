@@ -110,3 +110,47 @@ La [metaconfiguración](../notas/metaconfiguracion-xgnuped.md) estudia el potenc
 **Pendiente:** dependencia mínima de cada modo, supervivencia de los anclajes, separación de privilegios, correspondencia de identificadores, representación de fallos, recuperación segura, contratos de preempción y pruebas de continuidad. La precisión del 29-11 sobre Token, Feed y tablas semióticas permanece en el [epílogo](../manifesto/EPILOGO.md) con evidencia R, hasta recuperar el diálogo íntegro. Ningún mecanismo se acredita implementado por esta publicación.
 
 Antecedentes: [estratos](03-estratos.md), [inicio estratificado](04-inicio-sistema.md), [bus de arranque](05-bus-arranque.md), [xGNUpeD](../identidad/07-xgnuped.md), [Dernel](../identidad/09-dernel.md), [Trilobytes](../identidad/08-trilobytes.md).
+
+## 6. Dualidad de acreditación orgánica y computacional
+
+**Fecha:** 07-12-2026. **Estado:** principio constitutivo aprobado expresamente por el autor; diseño criptográfico y realización experimental pendientes.
+
+### Declaración constitutiva
+
+ROOT, COMM y ADMIN son identidades funcionales preestablecidas del sistema soberano, no cuentas de elección personal. Una persona autorizada puede ejercer sus competencias desde `derootty.bin`, `dercommtty.bin` o `deradmintty.bin`, respectivamente. La identidad funcional no se identifica con la persona ni con el proceso que la ejerce.
+
+Durante la instalación, el instalador humano aporta un fragmento suficientemente extenso de un libro como material constitutivo de la protección criptográfica de los tres accesos máquina. xMETUpeD habilita sus contratos. En el primer inicio de sesión humano autorizado de cada perfil se establece su contraseña orgánica. Las sesiones máquina permanecen vinculadas al material constitutivo de origen, sin depender de las contraseñas orgánicas. Cambiar o revocar una contraseña orgánica no debe invalidar por sí mismo la acreditación de máquina ni interrumpir los servicios autónomos autorizados.
+
+La cuenta personal de acceso a Trilobytes se configura al habilitar al usuario, quien establece su propia contraseña. No se confunde la capa Trilobytes con la cuenta personal, ni su sesión con el fundamento de la soberanía. Identidad, agente, acreditación y concesión de competencia son entidades distintas: ninguna autenticación sustituye la invocación contractual del demonio competente.
+
+| Autoridad | Contrato constitutivo | Acreditación máquina | Acreditación orgánica |
+|---|---|---|---|
+| ROOT / xMETUpeD | `/boot/metal/` | Vinculada al material de instalación | Primer acceso humano autorizado |
+| COMM / xGNUpeD | `/LoaD/xGNUpeD/` | Vinculada al material de instalación | Primer acceso humano autorizado |
+| ADMIN / Dernel | `/LoaD/Dernel/` | Vinculada al material de instalación | Primer acceso humano autorizado |
+| Usuario / Trilobytes | Ubicación semiótica por concretar | No se prescribe una acreditación constitutiva equivalente | Contraseña propia al habilitar la cuenta |
+
+Los anclajes de ROOT representan la soberanía enraizada; los de COMM y ADMIN registran estados de carga del sistema soberano. La carga soberana se considera completada cuando Dernel acredita sus condiciones de disponibilidad. Un fallo de Trilobytes no implica por sí mismo un arranque abortado: puede representar una manifestación emergente degradada o indisponible. Se conserva la regla de retención de dependientes y de derivación de fallos de este documento. No se presume que todos los servicios sigan disponibles ante cualquier fallo.
+
+**Cuestión de ubicación:** el autor propone `/sys/trilobytes/` para la actividad del sistema plenamente activo y la actividad semiótica elevada al usuario. Linux usa normalmente `/sys` como montaje de sysfs; no admite crear libremente directorios ordinarios en él. `/Sys/trilobytes/` es una alternativa sugerida, no aprobada. Distinguir estado vivo de evidencia persistente. No modificar el kernel para acomodar la ruta sin demostrar necesidad.
+
+### Condiciones técnicas de seguridad
+
+El texto participa en la constitución criptográfica, pero un pasaje publicado no debe ser el único secreto. La derivación, el cifrado, la autenticación y la autorización son operaciones distintas. Como requisitos de diseño y contraste, se deberá estudiar la incorporación de aleatoriedad criptográfica independiente, la separación de credenciales de máquina por autoridad, el almacenamiento protegido, la autorización previa del primer acceso humano, la revocación y renovación de acreditaciones de máquina sin pérdida de identidad, y la recuperación segura. No se guardarán secretos en registros de actividad. No se fija algoritmo, formato, política de custodia ni protocolo de desbloqueo en esta declaración.
+
+Una acreditación de máquina no es una contraseña humana compartida ni una concesión automática de ROOT, COMM o ADMIN. La modalidad de sesión debe poder acreditarse por medios verificables, no por una etiqueta autodeclarada. El diseño no presupone que una IA sea necesaria para constituir o mantener la soberanía.
+
+### Evidencia semiótica y laboratorio
+
+La procedencia orgánica o computacional de una acción, la autoridad ejercida y el contrato que la autoriza deben poder distinguirse en la evidencia. La ampliación de ID–Action–Reaction con Origin, Authority y Contract es una propuesta de modelado, no una modificación aprobada del formato de la tabla.
+
+Criterios de aceptación para el futuro laboratorio, después de la semilla Linux vanilla + SysVinit:
+
+1. Constituir las identidades ROOT, COMM y ADMIN independientemente de las cuentas personales.
+2. Verificar que ningún primer acceso humano no autorizado permite reclamar una identidad de mantenimiento.
+3. Establecer y cambiar una contraseña orgánica sin alterar la acreditación de máquina correspondiente; cerrar o revocar la sesión humana sin interrumpir los procesos autónomos autorizados.
+4. Demostrar separación de credenciales y competencias entre autoridades; autenticar no equivale a conceder competencia.
+5. Acreditar la carga hasta Dernel y provocar un fallo controlado de Trilobytes, verificando la continuidad segura de las capas independientes y la recuperación desde la autoridad competente.
+6. Registrar la procedencia de las acciones sin exponer secretos.
+
+Estos son objetivos de prueba, no resultados obtenidos. La fase inicial de SysVinit sigue siendo el arranque limpio hasta login TTY; no se presupone que SysVinit o Linux vanilla implementen por sí mismos los contratos semióticos.
