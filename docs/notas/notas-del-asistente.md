@@ -52,6 +52,7 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 | [NA-0019](#na-0019--rootland-y-umbrales-constitutivos) | Rootland preparado por xMETUpeD | Diálogo directo, 07-12 | Precisión del autor; perímetro por definir |
 | [NA-0020](#na-0020--pluralidad-de-gestores-en-adminland) | Gestor administrativo especializado para entidades externas | Diálogo directo, 07-12 | Hipótesis; nombre Botnel provisional |
 | [NA-0021](#na-0021--sistema-base-común-y-topologías-comm) | Contextualización o especialización ADMIN; sistema central y grupo de trabajo | Diálogo directo, 07-12 | Hipótesis abierta; sin topología aprobada |
+| [NA-0022](#na-0022--comm-centralizado-y-estaciones-operativas) | xGNUpeD central, Dernel y Trilobytes propios por estación | Diálogo directo, 07-12 | Precisión del autor; arranque material por definir |
 
 ### NA-0001 — Simetría y punto cero
 
@@ -213,6 +214,16 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 
 **P:** definir casos de servidor central y grupo de trabajo sobre dos o más máquinas, especificar identidad y autoridad local, quién declara el sistema común, procedimiento de incorporación, exposición de capacidades, retirada y comportamiento ante desconexión. Separar pertenencia de autorización de uso. No se asignan protocolos, daemon IDs, topología definitiva ni código. Estado I/P, sin ejecución; la conversación queda abierta.
 
+### NA-0022 — COMM centralizado y estaciones operativas
+
+**Precisión del autor (07-12):** si existe un xGNUpeD centralizado, cada estación conectada solo debe cargar su Dernel y Trilobytes. Esta formulación delimita la alternativa centralizada de [NA-0021](#na-0021--sistema-base-común-y-topologías-comm): no se requiere una instancia constitutiva propia de xGNUpeD en cada estación, a diferencia del trabajo en grupo.
+
+**I:** separar unidad sistémica COMM de pluralidad operativa ADMIN y de sesión. El xGNUpeD central proporciona el fundamento comunicativo común y las condiciones de habilitación del Adminland que consumen los Dernel de las estaciones; cada Dernel habilita su Userland y cada Trilobytes presenta su sesión. Adminland común expresa una relación lógica, no necesariamente memoria, permisos ni espacio de procesos compartidos. Cada Dernel requiere identidad y ámbito delimitados, sin deducir una autoridad indiscriminada sobre otras estaciones. La expresión «solo cargar Dernel y Trilobytes» se refiere a los componentes constitutivos maGNUx de la estación: no elimina la necesidad de soporte material local, arranque, ejecución y comunicación inicial. No se decide aquí si la estación emplea un auxiliar mínimo, arranque por red, un adaptador o algún otro mecanismo para acceder al fundamento central, ni cómo se reconocen sus recursos locales. No se presupone que el ROOT del servidor pueda arbitrar directamente hardware remoto.
+
+**Puntos de conexión:** [NA-0021](#na-0021--sistema-base-común-y-topologías-comm) distingue topologías; [NA-0019](#na-0019--rootland-y-umbrales-constitutivos) separa dominio y componente constitutivo; [NA-0020](#na-0020--pluralidad-de-gestores-en-adminland) admite estudiar pluralidad de gestores; [xGNUpeD](../../zalty/components/xGNUpeD/README.md) delimita habilitación del tramo ADMIN; [Dernel](../../zalty/components/Dernel/README.md) delimita licencia operativa; [Trilobytes](../../zalty/components/Trilobytes/README.md) delimita apertura de sesión. La topología centralizada es una precisión nueva, no una funcionalidad ya acreditada de esos componentes.
+
+**P:** investigar la incorporación de una estación con soporte material mínimo, sin xGNUpeD constitutivo propio, el acceso a la semiosis de COMM central, la delimitación de recursos y sesiones, y la pérdida/restauración de conexión. Contrastar dos estaciones concurrentes y rechazo de solicitudes cruzadas no autorizadas. No se fija protocolo, modalidad de arranque, ABI ni dependencia de disponibilidad permanente. Estado I/P, sin ejecución; la precisión del autor se conserva sin alterar todavía los documentos constitutivos.
+
 ## Control de cobertura y revisión
 
 Corte inicial: 12 registros (11 notas temáticas y un lote de recuperación histórica). No equivalen a 12 inferencias individuales ni al censo exhaustivo. El [catálogo de fichas GCC](gcc/catalogo-fichas.md), [RRPAC](registro-rectificaciones-rrpac.md), [PENDIENTES](PENDIENTES.md) y [epílogo](../manifesto/EPILOGO.md) son fuentes de recuperación adicionales; conservar sus IDs y no duplicar notas completas sin motivo. El alcance histórico anterior queda abierto, y el inventario de simetrías se mantiene pendiente de contraste específico.
@@ -234,3 +245,5 @@ En cada revisión anotar fecha, conversaciones y versiones realmente examinadas,
 **Registro de avance — 07-12-2026 (continuación):** NA-0019 y NA-0020; 20 registros temáticos. Rootland y pluralidad candidata de gestores administrativos, sin incorporación de nuevos postulados al manifiesto.
 
 **Registro de avance — 07-12-2026 (continuación):** NA-0021, 21 registros temáticos. Diferenciación candidata de topologías central y de grupo y contextualización de gestores, sin modificar especificaciones constitutivas.
+
+**Registro de avance — 07-12-2026 (continuación):** NA-0022, 22 registros temáticos. Precisión de la topología centralizada y separación lógica entre COMM compartido y ADMIN/sesión por estación; soporte material y mecanismo de incorporación pendientes.
