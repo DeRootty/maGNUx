@@ -41,6 +41,9 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 | [NA-0011](#na-0011--rectificación-de-la-competencia-de-licencia) | Agentes de valoración del relicenciamiento | R, 02-12; R-017 | Rectificada; no competencia propia de maGNUx |
 | [NA-0012](#na-0012--antecedentes-por-recuperar) | Inferencias anteriores sobre nodos, repositorios y continuidad | R, mayo–noviembre 2026 | Candidatos para desglosar y cotejar |
 
+| [NA-0013](#na-0013--suficiencia-semiótica-de-linux) | Contraste de capacidades existentes antes de proponer parches | Diálogo directo, 07-12 | P01 ejecutada; alcance limitado |
+| [NA-0014](#na-0014--mutación-de-sysvinit-y-admisión-semiótica) | Mutación funcional de SysVinit y separación de admisión/disponibilidad | Diálogo directo, 07-12 | P02 modelo ejecutado; SysVinit real pendiente |
+
 ### NA-0001 — Simetría y punto cero
 
 **Premisa del autor:** los sufijos bis, tri y siguientes expresan simetrías argumentales, no inserciones editoriales. El punto 4 es punto cero, centro común y justificación dimensional; 4 bis declara el primer eje y sus estados referenciales; 4 tri declara el segundo desde su angulación; el conjunto admite n ejes. ROOT, Host y xMETUpeD ilustran posibles coargumentos conceptualmente aislados. **Corrección conservada:** el asistente había interpretado inicialmente el punto sin sufijo como primer eje; el autor corrigió esa interpretación. La convención de grafía de sufijos y su aplicación exacta en índices aún no están cerradas; no se renumeran aquí.
@@ -117,6 +120,22 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 
 **Conexiones iniciales:** [epílogo](../manifesto/EPILOGO.md) como genealogía; [bus de arranque](../arquitectura/05-bus-arranque.md) para nodos y contratos; [Zortage y repositorios](../../zalty/components/xMETUpeD/zortage/repositorios.md) para mantenimiento; [hélice](../manifesto/04-helice-alfa-continuidad.md) para continuidad. Son puntos de búsqueda, no acreditación del origen. **Siguiente paso:** desglosar cada inferencia con ID individual tras recuperar su fuente y diferenciar aceptación, rectificación o descarte.
 
+### NA-0013 — Suficiencia semiótica de Linux
+
+**Premisa del autor (07-12):** una IA ya puede comenzar a demostrar si Linux soporta la semiosis. **Inferencia I:** invertir la pregunta experimental: acreditar qué capacidades existentes soportan operaciones semióticas antes de proponer modificaciones al kernel. Interpretar ID–Action–Reaction en userland no obliga a que Linux interprete su significado.
+
+**Conexiones:** [fundamento general del kernel](kernel-fundamento-magnux.md), [superficies Linux](../kernel/superficies-expuestas/README.md), [xMETUpeD](../../zalty/components/xMETUpeD/README.md), [hito ROOT](../../zalty/reingenieria/constitucion-userland/01-hito-root.md). Delimitan capacidades materiales, interpretación de contrato y criterio para un eventual anclaje.
+
+**E de alcance local (P01):** Linux 6.18.64 x86_64; se comprobaron memfd, sellado, credenciales de interlocución y transferencia de descriptor; el contrato de prueba denegó ID desconocido y escritura no autorizada; el kernel rechazó pwrite y truncate sobre el objeto sellado (EPERM); SHA-256 del objeto no cambió. Una ejecución comprobada con UID 65534. Fuente SHA-256 df661d22566da5552c5c99d868cd6e20a1d50f3fa3aa75b5244345c8d8be71ee; registro sin privilegios SHA-256 ac0eac573671d4f9668477863dd99a4bf808e8666217d12a6d1c62e4cba72d90. Artefactos entregados en la conversación, todavía no depositados en GitHub. No acredita aislamiento integral, procedencia vanilla del kernel ni arranque real. Estado I/E parcial; reproducción independiente pendiente.
+
+### NA-0014 — Mutación de SysVinit y admisión semiótica
+
+**Premisa del autor (07-12):** abordar xMETUpeD como mutación de SysVinit. **I:** conservar las responsabilidades materiales de PID 1; comenzar por la decisión de admisión de una operación, separando solicitud, autorización, lanzamiento, disponibilidad y paso al siguiente consumidor. No sustituir fork/exec ni confundir runlevel con autoridad semiótica. Un proceso activo no acredita que esté listo.
+
+**Conexiones:** [práctica 02](../../zalty/reingenieria/constitucion-userland/practicas/02-sysvinit-a-xmetuped.md) define el primer corte fuera de PID 1; [SysVinit 3.01 init.c](https://github.com/slicer69/sysvinit/blob/3.01/src/init.c) (blob 86142824b2f9953448313bc2c038041350570552), start_if_needed, startup y boot_transitions, selecciona entradas, aplica reglas y transita estados; [hito ROOT](../../zalty/reingenieria/constitucion-userland/01-hito-root.md) exige preservar la semilla; [regla de demonios xMETUpeD](../../zalty/components/xMETUpeD/README.md) distingue disponibilidad y retención.
+
+**E de alcance local (P02):** modelo independiente en C17, GCC 14.2.0, Linux 6.18.64 x86_64, UID 65534, dos ejecuciones con seis casos cada una: ausencia de solicitud, denegación, autorización y disponibilidad, vencimiento, piloto ausente y salida previa a confirmación. Solo el caso autorizado y disponible lanzó el consumidor inocuo, con productor vivo al comprobarlo; recuperación simulada disponible y todos los hijos lanzados recogidos. SHA-256 fuente a7e6d5fe942dafdf093d820dcbb9210cbda07d02da18d79de399e38b904883bc. Artefactos de fuente y logs entregados en conversación, no depositados en GitHub. Autorización y ausencia del piloto son entradas simuladas, no autenticación contractual ni fallo real de demonio; la recuperación es otro proceso inocuo, no una TTY. No se modificó ni ejecutó SysVinit, no se arrancó VM, no se ensayó PID 1. No acredita semiosis mínima completa ni éxtasis real del kernel. Siguiente contraste: A/B sobre la semilla y después una mutación aislada, si la evidencia lo justifica. Estado I/E local; aceptación y acreditación Zalackware pendientes.
+
 ## Control de cobertura y revisión
 
 Corte inicial: 12 registros (11 notas temáticas y un lote de recuperación histórica). No equivalen a 12 inferencias individuales ni al censo exhaustivo. El [catálogo de fichas GCC](gcc/catalogo-fichas.md), [RRPAC](registro-rectificaciones-rrpac.md), [PENDIENTES](PENDIENTES.md) y [epílogo](../manifesto/EPILOGO.md) son fuentes de recuperación adicionales; conservar sus IDs y no duplicar notas completas sin motivo. El alcance histórico anterior queda abierto, y el inventario de simetrías se mantiene pendiente de contraste específico.
@@ -124,3 +143,5 @@ Corte inicial: 12 registros (11 notas temáticas y un lote de recuperación hist
 En cada revisión anotar fecha, conversaciones y versiones realmente examinadas, notas nuevas/rectificadas, conexiones verificadas, evidencias y faltantes. Si se recuperan más inferencias, añadir IDs sin reutilizar los anteriores. El historial Git conserva los cambios; no borrar una inferencia porque haya sido rechazada.
 
 **Registro de avance — 07-12-2026:** apertura, recuperación parcial y registro inicial; las notas de simetría, impresión 3D, hélice y rectificación ROOT/COMM proceden del diálogo disponible. El resto de antecedentes se cotejó con el corpus publicado en el alcance señalado; falta recuperación íntegra de conversaciones y revisión individual de las inferencias dispersas. No se han ejecutado ensayos de Zalty ni renumerado los índices por esta apertura.
+
+**Registro de avance — 07-12-2026 (continuación):** NA-0013 y NA-0014 añadidas; 14 registros temáticos acumulados, no censo exhaustivo. P01/P02 son contrastes locales, no hitos acreditados de Zalty.
