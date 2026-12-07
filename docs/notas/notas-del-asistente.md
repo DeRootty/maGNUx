@@ -51,6 +51,7 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 | [NA-0018](#na-0018--disección-constitutiva-del-arranque) | Disección retrospectiva desde login y redistribución por competencia | Diálogo directo, 07-12 | Propuesta de investigación; contraste documental parcial |
 | [NA-0019](#na-0019--rootland-y-umbrales-constitutivos) | Rootland preparado por xMETUpeD | Diálogo directo, 07-12 | Precisión del autor; perímetro por definir |
 | [NA-0020](#na-0020--pluralidad-de-gestores-en-adminland) | Gestor administrativo especializado para entidades externas | Diálogo directo, 07-12 | Hipótesis; nombre Botnel provisional |
+| [NA-0021](#na-0021--sistema-base-común-y-topologías-comm) | Contextualización o especialización ADMIN; sistema central y grupo de trabajo | Diálogo directo, 07-12 | Hipótesis abierta; sin topología aprobada |
 
 ### NA-0001 — Simetría y punto cero
 
@@ -202,6 +203,16 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 
 **P:** modelar un servicio externo con operación inocua y resultado observable, identidad propia y capacidad limitada; contrastar acceso admitido, fuera de alcance, revocado, caída del gestor y coexistencia con Dernel sin interferir en sesiones independientes. Definir autoridad de admisión, relación entre gestores, dependencia de xGNUpeD y quién materializa el logon de máquina antes de asignar código o nuevos identificadores. No se han ejecutado ensayos ni cambiado componentes. Estado I/P.
 
+### NA-0021 — Sistema base común y topologías COMM
+
+**Planteamiento del autor (07-12):** estudiar tanto una interfaz administrativa diferenciada como la contextualización de la carga mediante un argumento de duped 01; preferencia por aislar las distintas naturalezas que se comunican con el sistema base. Para varias computadoras con base común, distinguir servidor centralizado, que arranca xMETUpeD y carga xGNUpeD, y trabajo en grupo, en el que cada miembro aporta su propio xGNUpeD. Queda por definir cómo se manifiestan las máquinas en el servidor y cómo se relacionan las workstation.
+
+**I:** separar identidad material local, pertenencia al sistema común, competencia comunicativa y licencia operativa. Una base común no implica un kernel físico único, identidad material indistinta ni autoridad ROOT remota automática. En una topología centralizada, estudiar xGNUpeD central como punto de constitución/coordinación y distintas formas de representación de estaciones; no se presupone que carezcan de soporte local. En grupo, estudiar interlocución entre instancias xGNUpeD con identidad propia, acuerdos de pertenencia, capacidades ofrecidas y límites; no se presupone simetría de permisos, consenso distribuido ni ausencia de coordinador. Contextualizar duped 01 y especializar gestores son alternativas de implementación, eventualmente complementarias: aislamiento de competencias no obliga a duplicar mecanismos. Un argumento contextual no constituye permiso. La naturaleza de una entidad, su función en la topología y su interfaz de sesión son dimensiones distintas.
+
+**Conexiones:** [NA-0020](#na-0020--pluralidad-de-gestores-en-adminland) estudia gestores especializados; [NA-0019](#na-0019--rootland-y-umbrales-constitutivos) separa dominio y constituyente; [xGNUpeD](../identidad/07-xgnuped.md) define identidad sistémica y constitución distributiva; [componente COMM](../../zalty/components/xGNUpeD/README.md) delimita negociación y precedencias; [Host/Guest](../identidad/10-host-guest.md) distingue entidad material y actividad delegada (sus diagramas históricos deben leerse con la prioridad vigente de xMETUpeD); [estratos](../arquitectura/03-estratos.md) delimita competencias. Estas conexiones fundamentan la pregunta, no acreditan una red maGNUx.
+
+**P:** definir casos de servidor central y grupo de trabajo sobre dos o más máquinas, especificar identidad y autoridad local, quién declara el sistema común, procedimiento de incorporación, exposición de capacidades, retirada y comportamiento ante desconexión. Separar pertenencia de autorización de uso. No se asignan protocolos, daemon IDs, topología definitiva ni código. Estado I/P, sin ejecución; la conversación queda abierta.
+
 ## Control de cobertura y revisión
 
 Corte inicial: 12 registros (11 notas temáticas y un lote de recuperación histórica). No equivalen a 12 inferencias individuales ni al censo exhaustivo. El [catálogo de fichas GCC](gcc/catalogo-fichas.md), [RRPAC](registro-rectificaciones-rrpac.md), [PENDIENTES](PENDIENTES.md) y [epílogo](../manifesto/EPILOGO.md) son fuentes de recuperación adicionales; conservar sus IDs y no duplicar notas completas sin motivo. El alcance histórico anterior queda abierto, y el inventario de simetrías se mantiene pendiente de contraste específico.
@@ -221,3 +232,5 @@ En cada revisión anotar fecha, conversaciones y versiones realmente examinadas,
 **Registro de avance — 07-12-2026 (continuación):** NA-0018 incorpora disección retrospectiva y contraste parcial con inittab/rc.M de Slackware 15.0; 18 registros temáticos. Pendiente inspección de rc.S y reconstrucción efectiva de la semilla.
 
 **Registro de avance — 07-12-2026 (continuación):** NA-0019 y NA-0020; 20 registros temáticos. Rootland y pluralidad candidata de gestores administrativos, sin incorporación de nuevos postulados al manifiesto.
+
+**Registro de avance — 07-12-2026 (continuación):** NA-0021, 21 registros temáticos. Diferenciación candidata de topologías central y de grupo y contextualización de gestores, sin modificar especificaciones constitutivas.
