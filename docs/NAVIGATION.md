@@ -14,6 +14,10 @@ Cada documento debe permitir:
 4. conservar rutas relativas simples;
 5. distinguir documentación conceptual de implementación experimental.
 
+## Numeración editorial de los índices
+
+La numeración es editorial y local a cada índice. Las ampliaciones temáticas se ordenan como 4.1, 4.2, 4.3… (antes bis, ter, quater); no son números de archivo, anillos, PIDs, releases ni IDs de rectificación. Se mantienen los números de los apartados principales y las rutas históricas. Las tablas muestran los números literalmente, sin renumeración automática de Markdown. Ordenar las ampliaciones junto a su apartado padre y enlazar los nuevos documentos en el índice temático, no solo en adendas cronológicas. No renombrar archivos ni cambiar identificadores técnicos para ajustar la lectura.
+
 ## Barras recomendadas
 
 ### Documentos en raíz

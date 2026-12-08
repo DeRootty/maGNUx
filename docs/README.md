@@ -8,41 +8,56 @@ La documentación nueva funciona como columna vertebral. Los conceptos del corpu
 
 ## Lectura principal única
 
+La numeración es editorial y local a cada índice. Las ampliaciones temáticas se ordenan como 4.1, 4.2, 4.3… (antes bis, ter, quater); no son números de archivo, anillos, PIDs, releases ni IDs de rectificación. Se mantienen los números de los apartados principales y las rutas históricas.
+
 | Orden | Plano | Entrada | Función |
 |---:|---|---|---|
 | 1 | Propuesta técnica | [Resumen ejecutivo](propuesta-tecnica/00-resumen-ejecutivo.md) | Presenta el problema, la hipótesis y el prototipo viable. |
 | 2 | Propuesta técnica | [Especificación xGNUpeD](propuesta-tecnica/01-xgnuped-spec.md) | Formaliza la capa de identidad temprana. |
 | 3 | Propuesta técnica | [Especificación Dernel](propuesta-tecnica/02-dernel-spec.md) | Formaliza la licencia operativa entre host y guest. |
-| 3 bis | Propuesta técnica | [Alfa: observabilidad y evidencia](propuesta-tecnica/04-alfa-observabilidad-spec.md) | Fuentes vivas, pruebas y logs reproducibles para DevOps/SRE. |
+| 3.1 | Propuesta técnica | [Alfa: observabilidad y evidencia](propuesta-tecnica/04-alfa-observabilidad-spec.md) | Fuentes vivas, pruebas y logs reproducibles para DevOps/SRE. |
 | 4 | Manifiesto | [Manifiesto](manifesto/01-manifiesto.md) | Expone la razón de ser del proyecto. |
 | 5 | Manifiesto | [Hipótesis central](manifesto/02-hipotesis-central.md) | Declara la soberanía sistémica como problema de arranque. |
-| 6 | Manifiesto | [Horizonte tecnológico — Arquetipar sistemas operativos](manifesto/horizonte-arquetipado.md) | Organiza las siete dimensiones, la maqueta y su continuidad por convolución. |
-| 6 (curiosidad) | Horizonte | [Alfabeth: el ábaco semiótico](manifesto/horizonte-alfabeth-hal9000.md) | Exploración espacial, HAL 9000 y nudo gordiano en cuatro dimensiones; hipótesis divulgativa. |
-| 6 ter | Manifiesto | [Hélice, Alfa y evidencia evolutiva](manifesto/04-helice-alfa-continuidad.md) | Continúa la séptima dimensión: vórtice, suficiencia y realimentación. |
-| 6 quater | Manifiesto | [Identidad en transformación e IPU](manifesto/05-horizonte-identidad-temporal.md) | Horizonte experimental: conmutación, ventana testigo y continuidad Alfa/Trilobytes. |
-| 6 bis | Manifiesto | [Artículo de soberanía contributiva](manifesto/03-reciprocidad-economica-computacional.md) | Presenta la hipótesis de financiación verificable de contribuciones libres, IA, contratos y gobernanza comunitaria. |
+| 6 | Manifiesto | [Horizonte tecnológico — Arquetipar sistemas operativos](manifesto/horizonte-arquetipado.md) | Organiza las siete dimensiones, el boceto y la maqueta y su continuidad por convolución. |
+| 6.1 | Horizonte | [Hélice, Alfa y evidencia del sistema vivo](manifesto/04-helice-alfa-continuidad.md) | Continuidad y realimentación por evidencia. |
+| 6.2 | Horizonte | [Identidad en transformación e IPU](manifesto/05-horizonte-identidad-temporal.md) | Horizonte de conmutación y ventana testigo. |
+| 6.3 | Horizonte | [Testigos de ejecución y soberanía mantenible](manifesto/horizonte-testigos-semix.md) | Evidencia de ejecución y mantenimiento. |
+| 6.4 | Horizonte | [Soberanía intercomputacional: monarquía y federación](manifesto/horizonte-soberania-intercomputacional.md) | Redes y política contractual. |
+| 6.5 | Horizonte | [Factorización de ingenierías y no fragmentación constitutiva](manifesto/horizonte-factorizacion-ingenierias.md) | NixOS y Kubernetes; investigación por release. |
+| 6.6 | Horizonte | [Método de investigación y maduración](notas/metodologia-investigacion.md) | Arquetipado, acreditación y camino crítico. |
+| 6.7 | Horizonte | [SEMIX y máquina semiótica](lenguajes/semix/README.md) | Lenguaje y horizonte de compatibilidad. |
+| 6.8 | Horizonte | [Alfabeth: el ábaco semiótico y el nudo gordiano](manifesto/horizonte-alfabeth-hal9000.md) | Curiosidad divulgativa; no requisito. |
+| 6.9 | Horizonte | [Soberanía contributiva y reciprocidad económica](manifesto/03-reciprocidad-economica-computacional.md) | Hipótesis de financiación verificable. |
 | 7 | Arquitectura | [Estratos](arquitectura/03-estratos.md) | Ordena ROOT, COMM y ADMIN. |
 | 8 | Arquitectura | [Inicio del sistema](arquitectura/04-inicio-sistema.md) | Describe la transición desde metal hacia sistema. |
+| 8.1 | Arquitectura | [Anillos y modos de arranque](arquitectura/08-anillos-anclajes-arranque.md) | Metal Users y habilitación por estrato. |
+| 8.2 | Arquitectura | [KernelPanicShut](arquitectura/kernel-panic-shut.md) | Recuperación basal de GRUB; hipótesis. |
+| 8.3 | Implementación | [xMETUpeD y hito ROOT](../zalty/reingenieria/constitucion-userland/01-hito-root.md) | Especialización de SysVinit. |
 | 9 | Arquitectura | [Bus de arranque](arquitectura/05-bus-arranque.md) | Explica la comunicación temprana. |
 | 10 | Arquitectura | [Capas POSIX](arquitectura/06-capas-posix.md) | Sitúa compatibilidad, Linux e init tradicionales. |
-| 10 bis | Arquitectura | [Dominio Alfa y arranque](arquitectura/07-dominio-alfa.md) | Investiga seL4 en RAM, NPU/GPU y descubrimiento por Linux. |
+| 10.1 | Arquitectura | [Dominio Alfa y arranque](arquitectura/07-dominio-alfa.md) | Investiga seL4 en RAM, NPU/GPU y descubrimiento por Linux. |
 | 11 | Identidad | [xGNUpeD](identidad/07-xgnuped.md) | Define identidad distributiva, conmutativa, asociativa y comunicativa. |
 | 12 | Identidad | [Trilobytes](identidad/08-trilobytes.md) | Integra coherencia, logon, login y legitimación orgánica. |
 | 13 | Identidad | [Dernel](identidad/09-dernel.md) | Explica la licencia operativa y la traducción entre kernel, host y guest. |
 | 14 | Identidad | [Host y Guest](identidad/10-host-guest.md) | Refunde Host, Guest, VMKZ, VMDZ y plano delegado. |
 | 15 | Identidad | [Root y dominios](identidad/11-root-dominios.md) | Delimita dominios raíz, autoridad y administración. |
-| 15 bis | Identidad | [Alfa y roles en sesión](identidad/12-usuario-alfa.md) | Distingue identidad humana, propiedad, roles y co-autoridad de Alfa. |
+| 15.1 | Identidad | [Alfa y roles en sesión](identidad/12-usuario-alfa.md) | Distingue Metal Users, Alfa y Alfabeth, agentes y contextos de sesión. |
 | 16 | Filosofía | [Unix y GNU](filosofia/12-filosofia-unix-gnu.md) | Integra filosofía Unix, GNU, GPL y C como medio sistémico. |
 | 17 | Filosofía | [Hormiguero](filosofia/13-hormiguero.md) | Usa la metáfora orgánica para explicar nodos, comunidad y coordinación. |
 | 18 | Filosofía | [Hardware](filosofia/14-hardware.md) | Relaciona hardware presente, futuro, ISA y capacidades del kernel. |
 | 19 | Filosofía | [Hoja de maduración](filosofia/15-hoja-maduracion.md) | Ordena fases, límites y transición hacia prototipo. |
 | 20 | Implementación | [Zalty](../zalty/readme.md) | Presenta la distribución GNU/Linux experimental. |
+| 20.1 | Implementación | [Zalackware Rn](../zalty/zalackware/README.md) | Grados y programa de constitución. |
+| 20.2 | Implementación | [Acreditación](../zalty/zalackware/acreditacion.md) | Matriz de pruebas pendientes. |
+| 20.3 | Horizonte distributivo | [Encapsulaciones lúdicas R1–R4](../zalty/zalackware/encapsulaciones-testigo.md) | Artefactos derivados, no requisitos. |
+| 20.4 | Implementación | [Servicios 02](../zalty/components/servicios-02/README.md) | Servicios especializados. |
 | 21 | Implementación | [Initramfs de Zalty](../zalty/initramfs/README.md) | Sitúa el laboratorio de arranque temprano. |
 | 22 | Implementación | [Prototipo HostID v0.1](../zalty/initramfs/prototipo-hostid-v0.1/README.md) | Primer ensayo técnico de identidad temprana. |
 | 23 | Herramientas GNU | [Portal GCC](gcc/README.md) · [Manual directo](laboratorios/gentoo/aula-gcc/manual/README.md) · [Índices](laboratorios/gentoo/aula-gcc/manual/indices-html/README.md) | Traducción directa de GCC 16.1.0 y edición comentada histórica. |
-| 23 bis | Laboratorios | [Índice de laboratorios](laboratorios/README.md) | Gentoo en desarrollo; Slackware, Arch Linux y LFS en construcción. |
+| 23.1 | Laboratorios | [Índice de laboratorios](laboratorios/README.md) | Gentoo en desarrollo; Slackware, Arch Linux y LFS en construcción. |
 | 24 | Manifiesto | [Epílogo y notas](manifesto/EPILOGO.md) | Genealogía, aportaciones y derivas; documento abierto. |
-| 24 bis | Notas | [Registro de rectificaciones (RRPAC)](notas/registro-rectificaciones-rrpac.md) | Índice provisional de rectificaciones, precisiones y ajustes del 30-11 al 02-12-2026. |
+| 24.1 | Notas | [Registro de rectificaciones (RRPAC)](notas/registro-rectificaciones-rrpac.md) | Registro histórico y vigente de rectificaciones y precisiones. |
+| 24.2 | Notas | [Registro permanente de pendientes](notas/PENDIENTES.md) | Hipótesis, decisiones y tareas abiertas. |
 
 ## Consolidación del 01-12-2026
 

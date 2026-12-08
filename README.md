@@ -31,32 +31,46 @@ La opción de relicenciamiento exige trazabilidad por archivo y valoración acre
 
 La lectura principal del repositorio empieza aquí y continúa en `docs/`:
 
-1. [Documentación maGNUx](docs/README.md)
-2. [Resumen ejecutivo](docs/propuesta-tecnica/00-resumen-ejecutivo.md)
-3. [Manifiesto](docs/manifesto/01-manifiesto.md)
-4. [Horizonte tecnológico — Arquetipar sistemas operativos](docs/manifesto/horizonte-arquetipado.md)
-   - [Regímenes de soberanía intercomputacional — monarquía y federación](docs/manifesto/horizonte-soberania-intercomputacional.md) — horizonte futuro de política contractual y redes de computadoras.
-   - [Alfabeth: el ábaco semiótico y el nudo gordiano en cuatro dimensiones](docs/manifesto/horizonte-alfabeth-hal9000.md) — artículo de curiosidad tecnológica: HAL 9000 y exploración espacial.
-4 bis. [Hélice, Alfa y evidencia del sistema vivo](docs/manifesto/04-helice-alfa-continuidad.md)
-4 ter. [Horizonte tecnológico — Identidad en transformación e IPU](docs/manifesto/05-horizonte-identidad-temporal.md)
-5. [Estratos de arquitectura](docs/arquitectura/03-estratos.md)
-6. [Inicio del sistema](docs/arquitectura/04-inicio-sistema.md)
-7. [xGNUpeD](docs/identidad/07-xgnuped.md)
-8. [Dernel](docs/identidad/09-dernel.md)
-9. [Trilobytes: coherencia y representación](docs/identidad/08-trilobytes.md)
-10. [Especificación de mediación Trilobytes](docs/propuesta-tecnica/03-trilobytes-mediacion-spec.md)
-10 bis. [Alfa: identidad, propietario y contextos terminales](docs/identidad/12-usuario-alfa.md)
-10 ter. [Dominio Alfa: seL4, NPU, GPU y arranque](docs/arquitectura/07-dominio-alfa.md)
-10 quater. [Alfa: observabilidad y evidencia DevOps](docs/propuesta-tecnica/04-alfa-observabilidad-spec.md)
-11. [Zalty](zalty/readme.md) · [Manifiesto de Zalty OS](zalty/MANIFESTO.md) · [Componentes de Zalty OS](zalty/components/README.md) · [Reingeniería de la inicialización](zalty/reingenieria/README.md) · [Ecosistema maGNUx y convención Z](zalty/ECOSISTEMA-Z.md)
-11 bis. [Zalackware Rn — construcción y acreditación](zalty/zalackware/README.md) · [Ingeniería relacional](docs/relaciones/README.md)
-11 ter. [Servicios 02 y arquetipado contractual del software](zalty/components/servicios-02/README.md)
-11 quater. [SEMIX — herencia semiótica y máquina de ejecución](docs/lenguajes/semix/README.md) · [Registro permanente de pendientes](docs/notas/PENDIENTES.md)
-12. [Initramfs de Zalty](zalty/initramfs/README.md)
-13. [Prototipo HostID v0.1](zalty/initramfs/prototipo-hostid-v0.1/README.md)
-14. [GCC ES Técnico](docs/gcc/README.md) — [Manual GCC 16.1.0 en español](docs/laboratorios/gentoo/aula-gcc/manual/README.md) · [Índices consolidados](docs/laboratorios/gentoo/aula-gcc/manual/indices-html/README.md) · [Edición comentada histórica](docs/gcc/docs/README.md)
-14 bis. [Laboratorios de investigación](docs/laboratorios/README.md) — Gentoo, Slackware, Arch Linux y LFS (fundamento del kernel).
-15. [Epílogo y notas](docs/manifesto/EPILOGO.md) — evolución orgánica, autoría y cuestiones abiertas · [Cuaderno de investigación](docs/notas/README.md) · [Notas GCC por laboratorio](docs/notas/gcc/README.md) · [Registro de rectificaciones (RRPAC)](docs/notas/registro-rectificaciones-rrpac.md).
+La numeración es editorial y local a cada índice. Las ampliaciones temáticas se ordenan como 4.1, 4.2, 4.3… (antes bis, ter, quater); no son números de archivo, anillos, PIDs, releases ni IDs de rectificación. Se mantienen los números de los apartados principales y las rutas históricas.
+
+| Orden | Entrada |
+|---|---|
+| 1 | [Documentación maGNUx](docs/README.md) |
+| 2 | [Resumen ejecutivo](docs/propuesta-tecnica/00-resumen-ejecutivo.md) |
+| 3 | [Manifiesto](docs/manifesto/01-manifiesto.md) |
+| 4 | [Horizonte tecnológico — Arquetipar sistemas operativos](docs/manifesto/horizonte-arquetipado.md) |
+| 4.1 | [Hélice, Alfa y evidencia del sistema vivo](docs/manifesto/04-helice-alfa-continuidad.md) |
+| 4.2 | [Identidad en transformación e IPU](docs/manifesto/05-horizonte-identidad-temporal.md) |
+| 4.3 | [Testigos de ejecución y soberanía mantenible](docs/manifesto/horizonte-testigos-semix.md) |
+| 4.4 | [Soberanía intercomputacional: monarquía y federación](docs/manifesto/horizonte-soberania-intercomputacional.md) |
+| 4.5 | [Factorización de ingenierías y no fragmentación constitutiva](docs/manifesto/horizonte-factorizacion-ingenierias.md) |
+| 4.6 | [Método de investigación y maduración](docs/notas/metodologia-investigacion.md) |
+| 4.7 | [SEMIX y máquina semiótica](docs/lenguajes/semix/README.md) |
+| 4.8 | [Alfabeth: el ábaco semiótico y el nudo gordiano](docs/manifesto/horizonte-alfabeth-hal9000.md) |
+| 4.9 | [Soberanía contributiva y reciprocidad económica](docs/manifesto/03-reciprocidad-economica-computacional.md) |
+| 5 | [Estratos de arquitectura](docs/arquitectura/03-estratos.md) |
+| 6 | [Inicio del sistema](docs/arquitectura/04-inicio-sistema.md) |
+| 6.1 | [Anillos, anclajes y modos de arranque](docs/arquitectura/08-anillos-anclajes-arranque.md) |
+| 6.2 | [KernelPanicShut: recuperación de GRUB](docs/arquitectura/kernel-panic-shut.md) |
+| 6.3 | [xMETUpeD: interfaz ROOT](zalty/components/xMETUpeD/README.md) · [Primer hito ROOT](zalty/reingenieria/constitucion-userland/01-hito-root.md) |
+| 7 | [xGNUpeD](docs/identidad/07-xgnuped.md) |
+| 8 | [Dernel](docs/identidad/09-dernel.md) |
+| 9 | [Trilobytes: coherencia y representación](docs/identidad/08-trilobytes.md) |
+| 10 | [Especificación de mediación Trilobytes](docs/propuesta-tecnica/03-trilobytes-mediacion-spec.md) |
+| 10.1 | [Alfa: identidad, propietario y contextos terminales](docs/identidad/12-usuario-alfa.md) |
+| 10.2 | [Dominio Alfa: seL4, NPU, GPU y arranque](docs/arquitectura/07-dominio-alfa.md) |
+| 10.3 | [Alfa: observabilidad y evidencia DevOps](docs/propuesta-tecnica/04-alfa-observabilidad-spec.md) |
+| 11 | [Zalty](zalty/readme.md) · [Manifiesto de Zalty OS](zalty/MANIFESTO.md) · [Componentes de Zalty OS](zalty/components/README.md) · [Reingeniería de la inicialización](zalty/reingenieria/README.md) · [Ecosistema maGNUx y convención Z](zalty/ECOSISTEMA-Z.md) |
+| 11.1 | [Zalackware Rn — construcción y acreditación](zalty/zalackware/README.md) · [Ingeniería relacional](docs/relaciones/README.md) |
+| 11.2 | [Servicios 02 y arquetipado contractual del software](zalty/components/servicios-02/README.md) |
+| 11.3 | [Registro permanente de pendientes](docs/notas/PENDIENTES.md) · [SEMIX: realización y horizonte](docs/lenguajes/semix/README.md) |
+| 11.4 | [Encapsulaciones lúdicas de acreditación R1–R4](zalty/zalackware/encapsulaciones-testigo.md) |
+| 11.5 | [Matriz de acreditación](zalty/zalackware/acreditacion.md) · [Protocolo semilla](zalty/reingenieria/constitucion-userland/02-protocolo-semilla.md) |
+| 12 | [Initramfs de Zalty](zalty/initramfs/README.md) |
+| 13 | [Prototipo HostID v0.1](zalty/initramfs/prototipo-hostid-v0.1/README.md) |
+| 14 | [GCC ES Técnico](docs/gcc/README.md) — [Manual GCC 16.1.0 en español](docs/laboratorios/gentoo/aula-gcc/manual/README.md) · [Índices consolidados](docs/laboratorios/gentoo/aula-gcc/manual/indices-html/README.md) · [Edición comentada histórica](docs/gcc/docs/README.md) |
+| 14.1 | [Laboratorios de investigación](docs/laboratorios/README.md) — Gentoo, Slackware, Arch Linux y LFS (fundamento del kernel). |
+| 15 | [Epílogo y notas](docs/manifesto/EPILOGO.md) — evolución orgánica, autoría y cuestiones abiertas · [Cuaderno de investigación](docs/notas/README.md) · [Notas GCC por laboratorio](docs/notas/gcc/README.md) · [Registro de rectificaciones (RRPAC)](docs/notas/registro-rectificaciones-rrpac.md). |
 
 ## Nueva base constitutiva: Commonwealth del silicio
 

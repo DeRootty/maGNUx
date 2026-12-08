@@ -10,18 +10,25 @@ El manifiesto no es todavía una implementación. Es la declaración de por qué
 
 ## Lectura única del manifiesto
 
+La numeración es editorial y local a cada índice. Las ampliaciones temáticas se ordenan como 4.1, 4.2, 4.3… (antes bis, ter, quater); no son números de archivo, anillos, PIDs, releases ni IDs de rectificación. Se mantienen los números de los apartados principales y las rutas históricas.
+
 | Orden | Documento | Función |
 |---:|---|---|
 | 1 | [01 — Manifiesto de maGNUx](01-manifiesto.md) | Absorbe la introducción, el marco GNU/GPL, la motivación inicial y la necesidad de soberanía sistémica. |
 | 2 | [02 — Hipótesis central](02-hipotesis-central.md) | Absorbe la soberanía sistémica, las entidades sistematizadas, el contrato OS y el problema de legitimidad del arranque. |
 | 3 | [Horizonte tecnológico — Arquetipar sistemas operativos](horizonte-arquetipado.md) | Desarrolla las siete dimensiones, el arquetipado como boceto y el arquitectado como maqueta, su proyección material y la continuidad helicoidal. |
-| 3 (curiosidad) | [Alfabeth: el ábaco semiótico](horizonte-alfabeth-hal9000.md) | HAL 9000, exploración planetaria y resolución extradimensional como analogía matemática; artículo divulgativo. |
-| 3 bis | [04 — Hélice, Alfa y evidencia del sistema vivo](04-helice-alfa-continuidad.md) | Continúa la dimensión de continuidad con el vórtice Alfa, la fuente viva, suficiencia y realimentación DevOps. |
-| 3 ter | [05 — Identidad en transformación y procesamiento identitario](05-horizonte-identidad-temporal.md) | Conmutación distributiva, modos Alfa/Trilobytes, IPU y ventana testigo; programa falsable de Zalty. |
-| 3 quater | [Horizonte tecnológico — Testigos de ejecución y soberanía mantenible](horizonte-testigos-semix.md) | Acuerdo sobre puntos críticos, memoria semiótica y verificación de mejoras mediante la hélice. |
+| 3.1 | [Hélice, Alfa y evidencia del sistema vivo](04-helice-alfa-continuidad.md) | Continuidad y realimentación por evidencia. |
+| 3.2 | [Identidad en transformación e IPU](05-horizonte-identidad-temporal.md) | Horizonte de conmutación y ventana testigo. |
+| 3.3 | [Testigos de ejecución y soberanía mantenible](horizonte-testigos-semix.md) | Evidencia de ejecución y mantenimiento. |
+| 3.4 | [Soberanía intercomputacional: monarquía y federación](horizonte-soberania-intercomputacional.md) | Redes y política contractual. |
+| 3.5 | [Factorización de ingenierías y no fragmentación constitutiva](horizonte-factorizacion-ingenierias.md) | NixOS y Kubernetes; investigación por release. |
+| 3.6 | [Método de investigación y maduración](../notas/metodologia-investigacion.md) | Arquetipado, acreditación y camino crítico. |
+| 3.7 | [SEMIX y máquina semiótica](../lenguajes/semix/README.md) | Lenguaje y horizonte de compatibilidad. |
+| 3.8 | [Alfabeth: el ábaco semiótico y el nudo gordiano](horizonte-alfabeth-hal9000.md) | Curiosidad divulgativa; no requisito. |
 | 4 | [03 — Soberanía contributiva y reciprocidad económica](03-reciprocidad-economica-computacional.md) | Artículo académico: trazabilidad de aportaciones, valoración asistida por IA, gobernanza y sostenibilidad del software libre. |
 | 5 | [Epílogo y notas](EPILOGO.md) | Genealogía cronológica, aportaciones del autor y del diálogo asistido; documento abierto. |
-| 5 bis | [Registro de rectificaciones (RRPAC)](../notas/registro-rectificaciones-rrpac.md) | Índice provisional de ajustes conceptuales y trazabilidad del diálogo. |
+| 5.1 | [Registro de rectificaciones (RRPAC)](../notas/registro-rectificaciones-rrpac.md) | Índice provisional de ajustes conceptuales y trazabilidad del diálogo. |
+| 5.2 | [Pendientes](../notas/PENDIENTES.md) | Decisiones y pruebas abiertas. |
 
 ## Horizonte tecnológico — Soberanía intercomputacional
 

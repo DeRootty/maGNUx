@@ -15,10 +15,9 @@ La arquitectura funciona como puente entre el manifiesto y la identidad operativ
 | 3 | [05 — Bus de comunicación de arranque](05-bus-arranque.md) | Absorbe Kommu, identidad comunicativa y mediación temprana entre capas. |
 | 4 | [06 — Capas de compatibilidad POSIX](06-capas-posix.md) | Absorbe Linux como kernel modelo, carga del kernel, inits tradicionales y hacks al kernel actual. |
 | 5 | [07 — Dominio Alfa y arranque](07-dominio-alfa.md) | Estudia seL4, NPU/GPU, reserva de RAM y contrato de descubrimiento por Linux como horizonte posterior. |
-
-[08 — Anillos lógicos, anclajes y modos de arranque](08-anillos-anclajes-arranque.md): precisión del autor sobre cuatro anillos, interfaces, recuperación ROOT e instancias ADMIN.
-
-[09 — Transversalidad contractual, lobbies y polarización semiótica](09-transversalidad-semiotica.md): definición constitutiva vigente de Alfa, protección básica de Trilobytes y pruebas propuestas.
+| 6 | [08 — Anillos lógicos, anclajes y modos de arranque](08-anillos-anclajes-arranque.md) | Metal Users, habilitación, anillos y recuperación. |
+| 6.1 | [KernelPanicShut](kernel-panic-shut.md) | Recuperación basal de GRUB; hipótesis no implementada. |
+| 7 | [09 — Transversalidad contractual, lobbies y polarización semiótica](09-transversalidad-semiotica.md) | Alfa, protección básica de Trilobytes y pruebas propuestas. |
 
 ## Criterio de absorción
 

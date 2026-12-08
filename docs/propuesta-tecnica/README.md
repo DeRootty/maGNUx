@@ -9,9 +9,11 @@ Esta sección abre la lectura técnica de maGNUx. Su función es condensar la hi
 | Orden | Documento | Función |
 |---:|---|---|
 | 1 | [maGNUx — Propuesta técnica introductoria](00-resumen-ejecutivo.md) | Absorbe el manifiesto histórico, la confianza cero, el arranque soberano y el marco del primer prototipo. |
-| 1 bis | [xMETUpeD / xuped 01: interfaz ROOT](../../zalty/components/xMETUpeD/README.md) · [Primer hito ROOT](../../zalty/reingenieria/constitucion-userland/01-hito-root.md) | Semiosis mínima sobre Linux, contratos materiales, mantenimiento y habilitación de COMM. |
+| 1.1 | [xMETUpeD / xuped 01: interfaz ROOT](../../zalty/components/xMETUpeD/README.md) · [Primer hito ROOT](../../zalty/reingenieria/constitucion-userland/01-hito-root.md) | Semiosis mínima sobre Linux, contratos materiales, mantenimiento y habilitación de COMM. |
 | 2 | [Especificación técnica: xGNUpeD](01-xgnuped-spec.md) | COMM: identidad sistémica, levantamiento distributivo, demonios de negociación y habilitación de Adminland; HostID v0.1 como antecedente. |
 | 3 | [Especificación técnica: Dernel](02-dernel-spec.md) | ADMIN: configuración, contrato operativo y licencia; habilitación de Userland. Política v0.1 como antecedente. |
+| 4 | [Trilobytes: legitimación e intermediación](03-trilobytes-mediacion-spec.md) | Borrador de triple delegación, revocación y pruebas. |
+| 4.1 | [Alfa: telemetría viva y evidencia](04-alfa-observabilidad-spec.md) | Propuesta de observabilidad y realimentación. |
 
 ## Ampliación posterior a v0.1
 

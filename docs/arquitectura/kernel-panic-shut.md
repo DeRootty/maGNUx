@@ -1,6 +1,6 @@
 # KernelPanicShut — recuperación preconstitutiva de GRUB
 
-> [Arquitectura de arranque](08-anillos-anclajes-arranque.md) · [xMETUpeD](../../zalty/components/xMETUpeD/README.md) · [Hito R1](../../zalty/reingenieria/constitucion-userland/01-hito-root.md) · [Inicio](../../README.md)
+> [Índice de arquitectura](README.md) · [Arquitectura de arranque](08-anillos-anclajes-arranque.md) · [xMETUpeD](../../zalty/components/xMETUpeD/README.md) · [Hito R1](../../zalty/reingenieria/constitucion-userland/01-hito-root.md) · [Inicio](../../README.md)
 
 **08-12-2026. Postulado del autor y diseño pendiente de acreditación.** No hay parche, módulo, prompt nuevo ni ruta de transferencia implementados. No cambia la prioridad Linux vanilla + SysVinit.
 

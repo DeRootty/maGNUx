@@ -11,6 +11,9 @@ Zalty no sustituye el manifiesto maGNUx. Lo implementa, lo prueba y lo somete a 
 | Documento | Función |
 |---|---|
 | [Zalackware Rn](zalackware/README.md) | Construcción pública y grados de acreditación. |
+| [Acreditación de Rn](zalackware/acreditacion.md) | Matriz de pruebas pendientes. |
+| [Encapsulaciones testigo](zalackware/encapsulaciones-testigo.md) | Realizaciones lúdicas opcionales, posteriores a la acreditación. |
+| [KernelPanicShut](../docs/arquitectura/kernel-panic-shut.md) | Hipótesis de recuperación basal de GRUB. |
 | [Constitución LFS–Slackware](reingenieria/constitucion-userland/README.md) | Del kernel al login y primer corte. |
 | [Manifiesto de Zalty OS](MANIFESTO.md) | Identidad única, convivencia Slackware–Portage, apertura a Debian y delimitación del mapa conmutativo. |
 | [Ecosistema maGNUx y convención Z](ECOSISTEMA-Z.md) | Adhesión voluntaria, identidad comunitaria y compatibilidad acreditada. |
@@ -47,7 +50,7 @@ La [identidad en transformación](../docs/manifesto/05-horizonte-identidad-tempo
 
 ## Principio operativo
 
-Zalty debe demostrar primero lo posible sin modificar el kernel Linux: initramfs, `/boot/metal/`, `/run/maGNUx`, políticas de arranque y contratos declarativos.
+Zalty debe demostrar primero lo posible sin modificar el kernel Linux. La prioridad vigente es la semilla Linux vanilla + SysVinit hasta login y su evolución hacia xMETUpeD: `/boot/metal/`, `/run/maGNUx`, políticas de arranque y contratos declarativos. El initramfs convencional puede ser necesario para arrancar; el semiótico se deriva posteriormente de resultados acreditados. [Hito ROOT](reingenieria/constitucion-userland/01-hito-root.md).
 
 <!-- magnux:navigation:start -->
 

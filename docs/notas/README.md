@@ -18,7 +18,7 @@ Este apartado conserva las observaciones que surgen al estudiar documentación t
 - [Método de maduración y automatización evolutiva](metodologia-investigacion.md): registro maestro inicial; distingue tipos de entradas, estados y resultados.
 - [Hardware de referencia y especialización tecnológica](horizonte-hardware-zalty.md): horizonte IPU y etapas hipotéticas de Zalty OS, sin compromiso industrial.
 
-- [Registro de rectificaciones, precisiones y ajustes conceptuales (RRPAC)](registro-rectificaciones-rrpac.md): índice provisional de 16 entradas, 30-11 a 02-12-2026; pendiente de cotejo con las conversaciones originales.
+- [Registro de rectificaciones, precisiones y ajustes conceptuales (RRPAC)](registro-rectificaciones-rrpac.md): registro histórico y adendas hasta R-034 (08-12-2026); no equivale a acreditación técnica.
 
 ## Notas del asistente
 
@@ -39,6 +39,10 @@ La lectura técnica se organiza alrededor de una metodología común, no de cuat
 ## Servicios 02 — continuación del 05-12-2026
 
 [Registro de procedencia](../../zalty/components/servicios-02/registro.md) · [Corpus](../../zalty/components/servicios-02/README.md) · [Derivación tangencial](../relaciones/derivacion-contractual.md).
+
+## Maduración metodológica y recuperación — 08-12-2026
+
+[Factorización de ingenierías](../manifesto/horizonte-factorizacion-ingenierias.md) · [KernelPanicShut](../arquitectura/kernel-panic-shut.md) · [Encapsulaciones testigo](../../zalty/zalackware/encapsulaciones-testigo.md). Propuestas de investigación y realizaciones posteriores; [método vigente](metodologia-investigacion.md) y [rectificaciones](registro-rectificaciones-rrpac.md).
 
 ## Registro permanente de pendientes
 

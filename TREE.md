@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 463 entradas: 381 archivos, 82 directorios y 0 submódulos. 334 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `584a8c7dc3b1fb3572a7fb654b3a1d1289504a0baed335490f952162cc9ee74c`.
+**Inventario generado de las rutas versionadas.** 466 entradas: 384 archivos, 82 directorios y 0 submódulos. 337 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `a58a84f2d38ec3f15a7106ebb8d874dbbeff3b657cc176ab4a49a1bc03b29c9a`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -36,6 +36,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │   ├── 07-dominio-alfa.md
 │   │   ├── 08-anillos-anclajes-arranque.md
 │   │   ├── 09-transversalidad-semiotica.md
+│   │   ├── kernel-panic-shut.md
 │   │   └── README.md
 │   ├── certificacion-ramas-alfa-rgba.md
 │   ├── contractAdmin.md
@@ -301,6 +302,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │   ├── EPILOGO.md
 │   │   ├── horizonte-alfabeth-hal9000.md
 │   │   ├── horizonte-arquetipado.md
+│   │   ├── horizonte-factorizacion-ingenierias.md
 │   │   ├── horizonte-soberania-intercomputacional.md
 │   │   ├── horizonte-testigos-semix.md
 │   │   ├── nota-autor-critica-y-trato.md
@@ -474,6 +476,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
     │   └── README.md
     └── zalackware/
         ├── acreditacion.md
+        ├── encapsulaciones-testigo.md
         └── README.md
 ```
 
@@ -529,6 +532,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [07-dominio-alfa.md](docs/arquitectura/07-dominio-alfa.md)
 - [08-anillos-anclajes-arranque.md](docs/arquitectura/08-anillos-anclajes-arranque.md)
 - [09-transversalidad-semiotica.md](docs/arquitectura/09-transversalidad-semiotica.md)
+- [kernel-panic-shut.md](docs/arquitectura/kernel-panic-shut.md)
 - [README.md](docs/arquitectura/README.md)
 
 ### docs/filosofia/
@@ -817,6 +821,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [EPILOGO.md](docs/manifesto/EPILOGO.md)
 - [horizonte-alfabeth-hal9000.md](docs/manifesto/horizonte-alfabeth-hal9000.md)
 - [horizonte-arquetipado.md](docs/manifesto/horizonte-arquetipado.md)
+- [horizonte-factorizacion-ingenierias.md](docs/manifesto/horizonte-factorizacion-ingenierias.md)
 - [horizonte-soberania-intercomputacional.md](docs/manifesto/horizonte-soberania-intercomputacional.md)
 - [horizonte-testigos-semix.md](docs/manifesto/horizonte-testigos-semix.md)
 - [nota-autor-critica-y-trato.md](docs/manifesto/nota-autor-critica-y-trato.md)
@@ -1017,4 +1022,5 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 ### zalty/zalackware/
 
 - [acreditacion.md](zalty/zalackware/acreditacion.md)
+- [encapsulaciones-testigo.md](zalty/zalackware/encapsulaciones-testigo.md)
 - [README.md](zalty/zalackware/README.md)
