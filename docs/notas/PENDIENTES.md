@@ -66,3 +66,16 @@ Los registros técnicos de cada aula son la fuente de avance granular. No duplic
 
 
 **Programa aprobado GCC-R01:** [registro de rectificaciones](../laboratorios/gentoo/aula-gcc/rectificaciones-r01.md). El catálogo consolidado y la matriz inicial de aplicabilidad están publicados; quedan revisión sustantiva y certificación.
+
+## Corte complementario — 08-12-2026
+
+El [diferencial R-019 a R-024](registro-rectificaciones-rrpac.md#adenda--diferencial-constitutivo-del-08-12-2026) integra las definiciones en este corte; quedan abiertos los mecanismos de realización. Se añaden las siguientes cuestiones sin duplicar la semilla ni los contrastes SEMIX ya registrados.
+
+| ID | Cuestión | Estado técnico |
+|---|---|---|
+| T-008 | Contrastar frontera kernel–PID 1 en VM y versión exacta | [Anillos](../arquitectura/08-anillos-anclajes-arranque.md), propuesto |
+| T-009 | Identidad, credenciales y separación efectiva de Metal Users y agentes | [Alfa](../identidad/12-usuario-alfa.md), diseño y pruebas pendientes |
+| A-009 | Correspondencia Host ID / alias Metal 00 local / numeración de dominio | [Dominio](../manifesto/horizonte-soberania-intercomputacional.md), formalización pendiente |
+| A-010 | xGNUpeD central vs interlocución de instancias en monarquía; declaración y asociación efectiva | [Dominio](../manifesto/horizonte-soberania-intercomputacional.md), no resuelto |
+| A-011 | Semántica contractual de las cuatro propiedades, condiciones y resolución | [xGNUpeD](../identidad/07-xgnuped.md), por especificar y acreditar |
+| A-012 | Relación framework SEMIX con Zamework, interfaces y máquina semiótica | [SEMIX](../lenguajes/semix/README.md), no decidida |

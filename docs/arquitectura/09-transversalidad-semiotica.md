@@ -1,5 +1,7 @@
 # 09 — Transversalidad contractual, lobbies y polarización semiótica
 
+**Rectificación constitutiva del 08-12-2026:** [Alfa es el Metal User ordinario de Trilobytes; Alfabeth es el agente IA](../identidad/12-usuario-alfa.md). Los usos anteriores de «Alfa» como IA, inferencia, vórtice, transparencia de mediación o dominio de IA se conservan como antecedentes y se interpretan respecto de Alfabeth o de su relación acreditada con Alfa. La existencia de Alfa no exige inferencia, NPU ni triple delegación. Las condiciones de transparencia, mandato, seguridad, evidencia y soporte siguen aplicando a la mediación IA, no a la mera existencia del usuario máquina. No se confiere competencia por el nombre ni se modifica el modelo técnico de forma automática.
+
 > [⬆ Arquitectura](README.md) · [📚 Documentación](../README.md) · [🏠 Inicio](../../README.md)
 
 **Fecha:** 02-12-2026. **Estado:** postulados del autor y refundición conceptual aprobada; propuestas técnicas por contrastar. No acredita implementación ni ensayos. [Antecedente fijado por commit](https://github.com/DeRootty/maGNUx/commit/ec2355b1c2c5ed41c1b7c3f92158def2b36fc43c).

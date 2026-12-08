@@ -1,5 +1,7 @@
 # Especificación técnica: xGNUpeD / COMM y antecedente HostID
 
+**Prevalencia terminológica del 08-12-2026:** [definiciones vigentes de las cuatro propiedades](../identidad/07-xgnuped.md). Las expresiones históricas «compatibilidad conmutativa» y «conmutación de distribuciones» describen perfiles admitidos y posibles focos de intervención, no la definición general de conmutativa. La compatibilidad con comunidades sobre el kernel común corresponde al objetivo distributivo. La exclusión inicial de conmutación entre perfiles no significa prohibición de todo mantenimiento o escalado autorizado. No se altera el conjunto experimental, sus recursos /LoaD/ ni se da por demostrada la compatibilidad.
+
 > [⬆ Subir a sección](README.md) · [📚 Índice docs](../README.md) · [🏠 Inicio](../../README.md)
 
 **Estado:** Borrador técnico v0.2, delimitación constitutiva revisada 07-12-2026  

@@ -1,5 +1,7 @@
 # Manifiesto de Zalty OS
 
+**Prevalencia terminológica del 08-12-2026:** [definiciones vigentes de las cuatro propiedades](../docs/identidad/07-xgnuped.md). Las expresiones históricas «compatibilidad conmutativa» y «conmutación de distribuciones» describen perfiles admitidos y posibles focos de intervención, no la definición general de conmutativa. La compatibilidad con comunidades sobre el kernel común corresponde al objetivo distributivo. La exclusión inicial de conmutación entre perfiles no significa prohibición de todo mantenimiento o escalado autorizado. No se altera el conjunto experimental, sus recursos /LoaD/ ni se da por demostrada la compatibilidad.
+
 > [Zalty OS](readme.md) · [Componentes](components/README.md) · [Fases de implementación](fases/readme.md) · [Manifiesto maGNUx](../docs/manifesto/01-manifiesto.md) · [Inicio](../README.md)
 
 **Fecha:** 2 de diciembre de 2026. **Estado:** declaración de intenciones y programa experimental; no certificación de una distribución ya operativa.

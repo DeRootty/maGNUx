@@ -88,6 +88,27 @@ en este estado de arranque.
 
 ---
 
+## Definición constitutiva vigente — 08-12-2026
+
+**Rectificación expresa del autor.** Identidad y simetría son condiciones de las propiedades, no propiedades adicionales. La máquina semiótica resuelve las cuatro propiedades conforme a los contratos.
+
+| Propiedad | Definición del autor |
+|---|---|
+| Distributiva | Permite un solo kernel y lo hace compatible con cualquier comunidad Linux que ofrezca distribución. |
+| Conmutativa | Permite declarar el foco desde el cual Alfa, Alfabeth o un usuario orgánico aborda los mantenimientos y los escalados de privilegios a mayores. |
+| Comunicativa | Declara la seguridad punto a punto y el grado en que se tienen en cuenta las propiedades distributiva y conmutativa en el destino. |
+| Asociativa | Declara el parque metal que el host soberano debe integrar para resolver el resto de las propiedades dentro del dominio; declara un dominio o una federación. |
+
+Identidad permite referenciar los participantes; simetría permite contrastar su correspondencia respecto de la propiedad concreta. No se presupone simetría absoluta, igualdad de autoridad ni una ley algebraica de cualquier operación. Una asimetría de autoridad puede coexistir con simetrías funcionales pactadas.
+
+**Consecuencias de la refundición (I):** el reconocimiento del linaje y de las adaptaciones comunitarias, incluido /LoaD/, sirve al objetivo distributivo; seleccionar una perspectiva o entorno admitido puede ser un caso del foco conmutativo, pero no agota su definición ni concede privilegio. Las asociaciones de repositorios y formatos son antecedentes de compatibilidad, no la definición asociativa vigente. Autenticidad, cifrado, trazabilidad y autorización son cuestiones de realización comunicativa; un enlace no prueba por sí mismo el reconocimiento contractual en destino.
+
+El objetivo de kernel común no promete que un mismo binario sirva para cualquier ISA, hardware o userland: se preserva la especialización material, la adhesión voluntaria y la necesidad de demostrar compatibilidades. No se decide aquí si se utilizarán distintas configuraciones o versiones dentro de la base común.
+
+La máquina semiótica contrasta contrato, identidades, condiciones de simetría, estado observado y acción solicitada. Una propiedad declarada no equivale a una propiedad satisfecha; se permite, limita, retiene o deniega según el contrato y las autoridades competentes. No fija protocolo, algoritmo, ubicación ni implementación. Véanse [Metal Users y agentes](12-usuario-alfa.md), [dominio y federación](../manifesto/horizonte-soberania-intercomputacional.md) y [máquina semiótica](../lenguajes/semix/maquina-semiotica.md).
+
+**Lectura histórica:** los encabezados «identidad distributiva», «identidad asociativa», «identidad conmutativa» e «identidad comunicativa» y matrices anteriores conservadas debajo documentan la evolución. No constituyen definiciones alternativas vigentes; las aplicaciones técnicas se conservan solo en lo compatible con la tabla anterior.
+
 ## Una identidad de sistema que emerge de cuatro propiedades
 
 En la lectura desarrollada para el sitio editorial de maGNUx, **distributiva, asociativa, conmutativa y comunicativa son cuatro propiedades de una misma identidad sistémica**, no cuatro identidades de Host que deban competir entre sí. Los encabezados históricos «identidad distributiva», «identidad asociativa» y equivalentes se conservan en este documento para mantener la continuidad del corpus: describen cuatro aspectos de la identidad declarada por xGNUpeD.

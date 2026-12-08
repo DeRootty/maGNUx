@@ -6,6 +6,12 @@
 
 Horizonte relacionado: [Testigos de ejecución y soberanía mantenible](../../manifesto/horizonte-testigos-semix.md).
 
+## Delimitación vigente — 08-12-2026
+
+**Precisión expresa del autor:** SEMIX es un lenguaje de programación que usa un framework que abstrae los desarrollos del metal. El framework ofrece las abstracciones de ingeniería; la máquina semiótica resuelve las propiedades conforme a los contratos. No son la misma entidad ni SEMIX es el motor de resolución. Se conserva la herencia semiótica, el fundamento POSIX como referencia y la posibilidad de modalidades nativas y portables; la máquina semiótica como horizonte de ejecución de una modalidad portable sigue siendo una hipótesis, no una obligación para todo programa.
+
+No se identifica automáticamente el framework con Zamework: su relación, interfaces, gramática, adaptadores, compilación y runtime quedan abiertos. La abstracción del metal no elimina dependencias físicas ni garantiza portabilidad universal.
+
 ## Tesis
 
 El autor plantea una abstracción de usuario que desvincula la ingeniería de aplicaciones de las particularidades del metal y la hace depender de la semiosis declarada. Puede usar recursos tradicionales cuando el contrato lo permite, pero la vía preferida consiste en que el código recaiga en la herencia del sector observado al compilar. El referente evolucionó de BASIC/Visual Basic/C# a un estándar semejante a Java, con máquina semiótica como horizonte de ejecución.
@@ -20,8 +26,9 @@ La independencia es de la lógica de la aplicación respecto a detalles material
 | Zalty OS | Implementación experimental del manifiesto |
 | [Zamework](../../../zalty/components/Dernel/zamework/README.md) | Marco de ingeniería, plantillas y superficies versionadas |
 | [Trilobytes e IDE](../../../zalty/components/Trilobytes/ide/README.md) | Sesión DEV y arquetipado, derivación de contratos y ejecución experimental |
-| SEMIX | Lenguaje y aspirante a estándar de programación por herencia semiótica |
-| Máquina semiótica | Horizonte de ejecución abstracta y reconocimiento contractual |
+| SEMIX | Lenguaje de programación que utiliza un framework de abstracción del metal; aspirante a estándar |
+| Framework de SEMIX | Abstracciones para la ingeniería de software; relación con Zamework por determinar |
+| Máquina semiótica | Resolución contractual de propiedades; ejecución abstracta portable como hipótesis |
 
 SEMIX no se define como exclusivo de maGNUx, Zalty o Linux. Otra arquitectura podría implementar el futuro estándar si acredita la semántica y las condiciones exigidas; esto no presupone adhesión, disponibilidad ni reconocimiento de otras comunidades. POSIX es fundamento de interoperabilidad e implementación inicial propuesto por el autor, no garantía de portabilidad binaria ni obligación de invocar directamente sus APIs en la lógica de aplicación.
 

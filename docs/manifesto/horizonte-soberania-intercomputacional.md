@@ -56,6 +56,20 @@ Host C: ROOT → COMM propio → ADMIN → sesión
 
 La coherencia federativa no exige uniformidad distributiva. El reconocimiento operativo se limita al conjunto de compatibilidades admitido en la compilación de xGNUpeD y los recursos correspondientes de /LoaD/, conforme al criterio vigente. No se presupone que un perfil desconocido pueda operar, ni se concede permiso por la mera declaración de identidad.
 
+## Precisión del 08-12-2026 — parque metal y resolución de propiedades
+
+El primer contrato es Host ID. En el régimen monárquico el xMETUpeD del servidor reconoce Host ID 00 → Server (Metal 00), Host ID 01 → Metal 01 y así sucesivamente por cada máquina reconocida dentro del dominio. xGNUpeD establece la conexión; un vasallo apagado no puede responder, pero su indisponibilidad no equivale por sí sola a revocación de su pertenencia. La propiedad comunicativa queda legitimada por los xGNUpeD que entran en el dominio, bajo los contratos correspondientes.
+
+Habilitadas las propiedades, especialmente conmutativa y distributiva, se establece la asociativa; esta declara el parque metal que el host soberano debe integrar para resolver las demás dentro del dominio. Las simetrías sistémicas entre vasallos se esperan respecto de propiedades habilitadas y pactadas, no por identidad de hardware ni subordinación automática. Identidad y simetría son condiciones, no propiedades. Véase [definición vigente de las cuatro propiedades](../identidad/07-xgnuped.md). La máquina semiótica resuelve lo pactado, sin inventar condiciones ni modificar unilateralmente los contratos.
+
+**I/P:** separar reconocimiento, alcance, acreditación y autorización de participación efectiva; ausencia de respuesta no prueba que una máquina esté apagada. La correspondencia entre Metal 00 local y referencias numeradas por dominio es propuesta de modelado, no asignación global ratificada.
+
+**Topología abierta:** la formulación inicial de monarquía contempla xGNUpeD centralizado y estaciones sin xGNUpeD constitutivo propio; la nueva declaración habla de los xGNUpeD que entran en el dominio. No se decide si son interlocutores remotos con instancia propia, interfaces delegadas del COMM central u otra organización. No se fuerza una reinterpretación que elimine alguno de los postulados. La federación conserva xGNUpeD propio y soberanía de cada miembro. No se presupone una modalidad híbrida aprobada.
+
+El orden de habilitación no impone una dependencia circular: distinguir la declaración del parque de la resolución efectiva de asociación (inferencia). La secuencia de admisión queda por contrastar. Este horizonte no bloquea la semilla Linux/SysVinit ni acredita red implementada.
+
+**Lectura histórica de la tabla siguiente:** los usos candidatos del 07-12 no sustituyen las definiciones del 08-12.
+
 ## Las propiedades de xGNUpeD en la relación entre máquinas
 
 La siguiente extensión es una inferencia de diseño, no cuatro propiedades nuevas ni una capacidad de red demostrada.

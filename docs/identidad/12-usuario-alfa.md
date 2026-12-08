@@ -5,6 +5,25 @@
 **Estado:** especificación conceptual de identidades y autoridad; no implementada.  
 **Antecedentes:** [Trilobytes](08-trilobytes.md), [Dernel](09-dernel.md), [ROOT y dominios](11-root-dominios.md), [hélice y emergencia de Alfa](../manifesto/04-helice-alfa-continuidad.md).
 
+## Metal Users y agentes acreditados — formulación vigente del 08-12-2026
+
+**Postulado del autor y refundición confirmada.** En espacio de usuario se constituyen cuatro usuarios máquina o Metal Users preestablecidos:
+
+| Metal User | Capa | Ámbito |
+|---|---|---|
+| ROOT | xMETUpeD | Soberanía enraizada y mantenimiento material |
+| COMM | xGNUpeD | Constitución comunicativa y distributiva |
+| ADMIN | Dernel | Administración contractual |
+| Alfa | Trilobytes | Usuario máquina ordinario y consumo de propiedades emergentes |
+
+El instalador declara el nombre de la identidad orgánica inicial; el usuario orgánico establece su contraseña al habilitarse su cuenta. Una persona autorizada cabalga sobre un Metal User para consumir recursos o ejercer competencias. Alfabeth es el agente IA, no Alfa. Alfa existe aunque Alfabeth no esté instalado, no esté activo o falte el acelerador. Alfa puede ser también foco de mantenimiento autorizado. Alfabeth puede cabalgar sobre Alfa y solicitar competencias superiores conforme al contrato, sin adquirirlas por defecto.
+
+Identidad funcional, identidad de agente, acreditación, sesión, invocación, competencia concedida, acción y reacción son distinguibles. No se requiere que cada identidad conceptual equivalga a una cuenta POSIX o UID concreto; Linux ya dispone de UID 0 antes de que xMETUpeD constituya su representación funcional. Separar agentes concurrentes y preservar atribución, aislamiento y revocación es un problema técnico pendiente. La [dualidad de acreditación](../arquitectura/08-anillos-anclajes-arranque.md#6-dualidad-de-acreditación-orgánica-y-computacional) conserva sus condiciones de seguridad; Alfa no implica extender automáticamente a ella la derivación criptográfica específica de los tres accesos máquina de mantenimiento.
+
+La sesión normal y las terminales de mantenimiento son modalidades diferenciadas. No ofrecer privilegios en el login ordinario no impide un acceso humano autorizado a las terminales propias de ROOT, COMM y ADMIN. La identidad orgánica del operador no se pierde al cabalgar sobre el Metal User. La triple delegación de Trilobytes y el mandato siguen siendo requisitos para intermediación transversal, no para la existencia de Alfa.
+
+**Rectificación terminológica:** los pasajes históricos que llaman «Alfa» a la IA sistémica, su inferencia, su vórtice o su dominio material se leen como referidos a Alfabeth en cuanto agente IA, o a la relación Alfa–Alfabeth cuando describen una sesión. Los nombres de archivos, símbolos experimentales y contratos históricos se conservan por trazabilidad; no se presume migración automática de código, IDs ni formatos. La definición de Alfa como IA queda superada. Esta revisión no acredita implementación.
+
 ## La antesala no ofrece login privilegiado
 
 La sesión ordinaria empieza siempre con **autenticación de un usuario humano normal**. ROOT, ADMIN y COMM no son tres cuentas alternativas en la pantalla de bienvenida: constituyen **roles o ámbitos de autoridad** que pueden invocarse después, bajo contrato. El modo de recuperación ROOT puro, cuando se habilite, será una ruta de arranque especial, no una cuarta opción del login común.

@@ -1,5 +1,7 @@
 # 10 — Dinámica de identidades: Host y Guest
 
+**Precisión del 08-12-2026:** [Host ID es el primer contrato; Metal 00 alude a Local Machine](../arquitectura/08-anillos-anclajes-arranque.md). Distinguir host, referencia de dominio, Metal User y agente acreditado. La clasificación Host/Guest conserva valor histórico y conceptual, no sustituye el modelo de [Metal Users](12-usuario-alfa.md).
+
 > [⬆ Subir a sección](README.md) · [📚 Índice docs](../README.md) · [🏠 Inicio](../../README.md)
 
 > maGNUx: **Ser y no Ser** — el área de mínima acción materializada en la arquitectura CISC x86_64.

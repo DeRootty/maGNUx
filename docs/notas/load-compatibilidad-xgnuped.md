@@ -1,5 +1,7 @@
 # /LoaD/ — materialización de la compatibilidad conmutativa de xGNUpeD
 
+**Prevalencia terminológica del 08-12-2026:** [definiciones vigentes de las cuatro propiedades](../identidad/07-xgnuped.md). Las expresiones históricas «compatibilidad conmutativa» y «conmutación de distribuciones» describen perfiles admitidos y posibles focos de intervención, no la definición general de conmutativa. La compatibilidad con comunidades sobre el kernel común corresponde al objetivo distributivo. La exclusión inicial de conmutación entre perfiles no significa prohibición de todo mantenimiento o escalado autorizado. No se altera el conjunto experimental, sus recursos /LoaD/ ni se da por demostrada la compatibilidad.
+
 > [Notas](README.md) · [xGNUpeD](../identidad/07-xgnuped.md) · [Especificación técnica](../propuesta-tecnica/01-xgnuped-spec.md) · [Inicio](../../README.md)
 
 **Fecha:** 28-11-2026. **Estado:** precisión constitutiva propuesta por el autor, con desarrollo técnico asistido por IA; no implementada ni comprobada.

@@ -67,3 +67,20 @@ Precisiones editoriales y propuestas asistidas: matriz de aceptación, glosarios
 **R-018 — Origen constitutivo del mantenimiento distributivo:** la propuesta inicial del asistente adscribía el equivalente APT a COMM. El autor determina Zortage/xuped 02 en ROOT como primer servicio que reconoce los contratos de xMETUpeD; los repositorios tienen alcance contractual por estrato. La competencia distributiva propia de COMM permanece. Se conserva el historial y se corrige la lectura vigente en [estudio COMM](../../zalty/components/xGNUpeD/distribucion.md) y [Zortage](../../zalty/components/xMETUpeD/zortage/README.md).
 
 El desarrollo de capa criptográfica, framework, sesión DEV y derivación tangencial está desglosado en el [registro S02-01 a S02-14](../../zalty/components/servicios-02/registro.md), con autoría, estado y límites; no se confunden propuestas con decisiones definitivas.
+
+## Adenda — diferencial constitutivo del 08-12-2026
+
+Base documental contrastada: [27eaf591](https://github.com/DeRootty/maGNUx/commit/27eaf5919aba98c9a5eda298aa54655ce521d8bd). Fuente: diálogo del autor del 07–08-12-2026 y respuestas confirmadas o rectificadas. No se reconstruyen las salas ajenas ni se certifica todo el repositorio.
+
+| ID | Naturaleza | Diferencial y destino vigente |
+|---|---|---|
+| R-019 | Ampliación confirmada | Metal Users ROOT/COMM/ADMIN/Alfa; agente orgánico nombrado al instalar; Alfabeth IA distinta de Alfa. [Identidad](../identidad/12-usuario-alfa.md). |
+| R-020 | Ampliación del autor | Host ID primer contrato, Metal 00 local, numeración de host en dominio; [anillos](../arquitectura/08-anillos-anclajes-arranque.md) y [horizonte](../manifesto/horizonte-soberania-intercomputacional.md). |
+| R-021 | Rectificación expresa | Identidad y simetría son condiciones de propiedades, no propiedades adicionales; [xGNUpeD](../identidad/07-xgnuped.md). |
+| R-022 | Redefinición expresa | Distributiva: kernel común y compatibilidad de comunidades; conmutativa: foco de mantenimiento y escalado; comunicativa: seguridad punto a punto y reconocimiento en destino; asociativa: parque metal/dominio/federación. [Definición vigente](../identidad/07-xgnuped.md). |
+| R-023 | Precisión del autor | Máquina semiótica resuelve propiedades pactadas; conexión y pertenencia no sustituyen resolución. [Máquina](../lenguajes/semix/maquina-semiotica.md). |
+| R-024 | Rectificación expresa | SEMIX es lenguaje que usa framework de abstracción del metal; no motor de resolución. [SEMIX](../lenguajes/semix/README.md). |
+
+**Redundancia preservada por referencia:** dualidad orgánica/computacional del 07-12, autoridades y delegaciones, autonomía hasta Dernel, /boot/metal/ y /LoaD/, horizonte monárquico/federativo, herencia semiótica y prioridad SysVinit. No se duplican como nuevos postulados.
+
+**Inferencias y límites:** alias local frente a Host ID particular; correspondencia de simetrías por propiedad; separación entre declaración de parque y asociación efectiva; relación framework/Zamework; evidencia de procedencia y pruebas de PID 1. No se aprueban nuevos IDs de servicios, campos de tabla, algoritmos, topologías ni rutas. La monarquía centralizada anterior y la nueva interlocución entre xGNUpeD requieren precisar el despliegue. Los pasajes anteriores se preservan como historia, con notas de prevalencia en documentos afectados.

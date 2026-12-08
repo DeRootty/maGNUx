@@ -154,3 +154,13 @@ Criterios de aceptación para el futuro laboratorio, después de la semilla Linu
 6. Registrar la procedencia de las acciones sin exponer secretos.
 
 Estos son objetivos de prueba, no resultados obtenidos. La fase inicial de SysVinit sigue siendo el arranque limpio hasta login TTY; no se presupone que SysVinit o Linux vanilla implementen por sí mismos los contratos semióticos.
+
+## 7. Host ID, Metal 00 y constitución de Metal Users — 08-12-2026
+
+Host ID es el **primer contrato** según el autor. Metal 00 alude a Local Machine, el fundamento material local. xMETUpeD lo reconoce desde /boot/metal/ antes de habilitar los contratos de las identidades funcionales. El Host ID particular identifica al host; distinguir alias contextual de acreditación particular es una inferencia pendiente de formalizar.
+
+Sobre este fundamento, xMETUpeD, xGNUpeD, Dernel y Trilobytes constituyen respectivamente ROOT, COMM, ADMIN y Alfa en espacio de usuario. Véase [Metal Users y agentes](../identidad/12-usuario-alfa.md). La dualidad de la sección 6 permanece; se amplía la clasificación para reconocer Alfa como cuarto usuario máquina y la cuenta orgánica como identidad del agente, no como identidad sustitutiva de Alfa.
+
+En el dominio monárquico el servidor reconoce Host ID 00 / Metal 00 como servidor y Host ID 01 / Metal 01, etc., como máquinas reconocidas. [Extensión intercomputacional](../manifesto/horizonte-soberania-intercomputacional.md). El reconocimiento no acredita disponibilidad de red, acceso ni pertenencia vigente por sí solo. xGNUpeD establece la conexión; la máquina semiótica resuelve las propiedades pactadas.
+
+**Frontera experimental (P):** Linux inicializa sus mecanismos internos y puede ejecutar el primer programa de espacio de usuario como PID 1; sin un init utilizable puede producir un pánico. SYSTEM_RUNNING no equivale a una sesión ni a una pausa estable. Se propone observar en VM un arranque sin init válido, un PID 1 mínimo que permanece activo y una shell de laboratorio como init (no login autenticado), sin alterar la prioridad de la semilla SysVinit. Contrastar el código exacto de la versión elegida y registrar evidencias; no se ha realizado el ensayo ni se propone desplegar una shell privilegiada sin autenticación.

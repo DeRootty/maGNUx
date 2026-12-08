@@ -92,6 +92,14 @@ La [continuidad helicoidal](docs/manifesto/horizonte-arquetipado.md) conduce aho
 
 - [Dualidad de acreditación orgánica y computacional](docs/arquitectura/08-anillos-anclajes-arranque.md#6-dualidad-de-acreditación-orgánica-y-computacional) — principio constitutivo aprobado el 07-12-2026; implementación pendiente.
 
+## Refundición constitutiva — 8 de diciembre de 2026
+
+- [Metal Users, Alfa y Alfabeth](docs/identidad/12-usuario-alfa.md) · [Host ID y Metal 00](docs/arquitectura/08-anillos-anclajes-arranque.md#7-host-id-metal-00-y-constitución-de-metal-users--08-12-2026).
+- [Cuatro propiedades y condiciones de resolución](docs/identidad/07-xgnuped.md#definición-constitutiva-vigente--08-12-2026) · [Parque metal y soberanía intercomputacional](docs/manifesto/horizonte-soberania-intercomputacional.md).
+- [SEMIX y framework](docs/lenguajes/semix/README.md) · [Máquina semiótica](docs/lenguajes/semix/maquina-semiotica.md) · [Diferencial R-019 a R-024](docs/notas/registro-rectificaciones-rrpac.md#adenda--diferencial-constitutivo-del-08-12-2026).
+
+Las nuevas definiciones prevalecen sobre la terminología histórica. No acreditan implementación; se mantiene la prioridad de Linux vanilla y SysVinit.
+
 ## Refundición constitutiva — 2 de diciembre de 2026
 
 - [Transversalidad contractual, lobbies y polarización semiótica](docs/arquitectura/09-transversalidad-semiotica.md): definición vigente de Alfa y Trilobytes.

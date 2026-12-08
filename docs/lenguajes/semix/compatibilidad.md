@@ -1,5 +1,7 @@
 # Compatibilidad semiótica entre realidades materiales
 
+**Precisión 08-12-2026:** [SEMIX es lenguaje que usa un framework de abstracción del metal](README.md); la [máquina semiótica](maquina-semiotica.md) resuelve propiedades pactadas. La equivalencia de capacidades es una hipótesis técnica relativa al objeto y contrato, no una nueva propiedad sistémica ni una simetría universal.
+
 > [SEMIX](README.md) · [Máquina semiótica](maquina-semiotica.md) · [Antecedentes](antecedentes.md)
 
 **Postulado del autor:** por analogía con Wine y Proton, ofrecer compatibilidad sobre hardware heterogéneo, siendo determinante la semiosis y no la arquitectura material para el desarrollo de aplicaciones. Se interpreta como objetivo condicionado a que exista implementación de anfitrión y capacidad suficiente acreditada en cada arquitectura. No se afirma que cualquier binario nativo funcione en cualquier ISA ni que Zalty OS esté portado a todas ellas.

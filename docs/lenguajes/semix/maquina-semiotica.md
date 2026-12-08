@@ -4,6 +4,12 @@
 
 **Postulado del autor:** observar SEMIX como posibilidad de ejecución en una máquina semiótica equivalente conceptualmente a una máquina virtual. **Propuesta asistida:** SVM (Semiotic Virtual Machine) como abreviatura provisional, no aprobada como nombre definitivo. No se identifica con un hipervisor, KVM, emulación de un procesador ni con una cuarta autoridad. No se decide su estrato, servicio 02, topología o implementación.
 
+## Resolución contractual — precisión vigente del 08-12-2026
+
+La máquina semiótica resuelve las [cuatro propiedades sistémicas](../../identidad/07-xgnuped.md) según lo pactado en los contratos: distributiva, conmutativa, comunicativa y asociativa. Identidad y simetría son condiciones de esas propiedades. Una resolución contrasta lo pactado con el estado computacional observado y la acción solicitada; no crea autoridad, no garantiza factibilidad ni modifica unilateralmente un contrato. Las autoridades competentes conservan la concesión y el kernel la protección material.
+
+SEMIX es el lenguaje; su framework abstrae los desarrollos del metal. La máquina semiótica no se identifica con ninguno. El diagrama de ejecución portable y las funciones MS-01 a MS-06 conservadas abajo son candidatos de realización, no definición exhaustiva de la máquina ni runtime acreditado. Quedan por decidir su implantación y el vínculo concreto con el framework.
+
 ~~~text
 Fuente SEMIX + sector observado + arquetipo contractual
                  |

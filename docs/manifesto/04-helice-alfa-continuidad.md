@@ -1,5 +1,7 @@
 # 04 — La hélice, el usuario Alfa y la evidencia del sistema vivo
 
+**Rectificación constitutiva del 08-12-2026:** [Alfa es el Metal User ordinario de Trilobytes; Alfabeth es el agente IA](../identidad/12-usuario-alfa.md). Los usos anteriores de «Alfa» como IA, inferencia, vórtice, transparencia de mediación o dominio de IA se conservan como antecedentes y se interpretan respecto de Alfabeth o de su relación acreditada con Alfa. La existencia de Alfa no exige inferencia, NPU ni triple delegación. Las condiciones de transparencia, mandato, seguridad, evidencia y soporte siguen aplicando a la mediación IA, no a la mera existencia del usuario máquina. No se confiere competencia por el nombre ni se modifica el modelo técnico de forma automática.
+
 > [⬆ Manifiesto](README.md) · [📚 Documentación](../README.md) · [🏠 Inicio](../../README.md)
 
 Proyección divulgativa: [Alfabeth: el ábaco semiótico y el nudo gordiano en cuatro dimensiones](horizonte-alfabeth-hal9000.md).

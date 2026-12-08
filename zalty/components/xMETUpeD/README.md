@@ -61,3 +61,7 @@ Las nuevas entradas son candidatos de investigación, no interfaces acreditadas 
 La cuenta personal de Trilobytes se habilita aparte; el usuario establece su propia contraseña. El sistema soberano se considera cargado cuando Dernel acredita su disponibilidad; el fallo de manifestación de Trilobytes no equivale por sí mismo a aborto del arranque.
 
 Véase la [especificación constitutiva, condiciones de seguridad y criterios de laboratorio](../../../docs/arquitectura/08-anillos-anclajes-arranque.md#6-dualidad-de-acreditación-orgánica-y-computacional). No se acredita una implementación ni se prescribe aún un algoritmo criptográfico. El texto publicado no será el único secreto; quedan por diseñar la protección de credenciales, el primer acceso, la revocación y la recuperación.
+
+## Primer contrato y Metal Users — 08-12-2026
+
+[Host ID / Metal 00](../../../docs/arquitectura/08-anillos-anclajes-arranque.md) precede a la habilitación de ROOT, COMM, ADMIN y Alfa, usuarios máquina. [Alfa y Alfabeth](../../../docs/identidad/12-usuario-alfa.md) se distinguen de los agentes orgánicos; la dualidad de acreditación de mantenimiento permanece. La numeración de dominio se estudia en [soberanía intercomputacional](../../../docs/manifesto/horizonte-soberania-intercomputacional.md); no acredita identidad remota ni conexión por sí sola.
