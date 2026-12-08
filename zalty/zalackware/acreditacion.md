@@ -50,6 +50,10 @@ Propuestas de prueba complementarias, no sustituyen las puertas Z-S01/02 ni Z-R1
 
 IDs de propuestas, no contratos ni IDs constitutivos. [Factorización](../../docs/manifesto/horizonte-factorizacion-ingenierias.md). La acreditación parcial no acredita el conjunto; las modificaciones posteriores requieren repetir pruebas afectadas. Publicar evidencia positiva, negativa o inconcluyente conforme a la madurez de la release.
 
+## Artefactos distributivos opcionales — precisión del 08-12-2026
+
+Las [encapsulaciones lúdicas de acreditación](encapsulaciones-testigo.md) derivan de resultados constitutivos ya alcanzados. No son puertas adicionales para R1–R4. Si se decide publicar una imagen, requiere comprobar por separado arranque, manifiesto, aislamiento, cobertura y límites de pruebas, concurrencia juego/test e informe; la puntuación del jugador no es evidencia técnica. Se conserva la matriz vigente y no se marca ningún criterio como satisfecho. [KernelPanicShut](../../docs/arquitectura/kernel-panic-shut.md) es una hipótesis de recuperación basal por contrastar, no un juego ni una prueba superada.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../README.md)

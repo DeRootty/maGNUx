@@ -59,9 +59,13 @@ Los estados de mantenimiento ROOT, éxtasis y pánico siguen el [documento const
 
 Con xMETUpeD operativo, si guped 01 no existe, no es ejecutable o no permite constituir xGNUpeD y este carece de interfaz propia utilizable, xMETUpeD retiene el paso en éxtasis y conserva ROOT. Si falla la semiosis mínima propia, corresponde mantenimiento ROOT si la interfaz básica funciona. Si COMM puede atender su fallo, corresponde mantenimiento COMM. La recuperación no transfiere autoridad.
 
-Linux vanilla intenta iniciar userland y puede entrar en pánico si no hay init ejecutable; no retorna automáticamente a GRUB. La analogía de precedencia no convierte GRUB en interfaz residente del kernel. El éxtasis del kernel sigue siendo una condición de diseño por demostrar; estudiar una vía de rescate autónoma en initramfs antes de plantear un anclaje o modificación. No afirmar que una shell de userland sea interfaz interna del kernel.
+Linux vanilla intenta iniciar userland y puede entrar en pánico si no hay init ejecutable; no retorna automáticamente a GRUB. La analogía de precedencia no convierte GRUB en interfaz residente del kernel. El éxtasis del kernel sigue siendo una condición de diseño por demostrar; estudiar mecanismos existentes de rescate antes de plantear un anclaje o modificación (sin desarrollar un initramfs semiótico previo). No afirmar que una shell de userland sea interfaz interna del kernel.
 
 **P:** preservar semilla acreditada y comparar inventario de SysVinit (init.c, inittab, scripts rc.S/rc.M, getty/login/sulogin, bibliotecas y herramientas). Fijar revisiones, separar funciones y competencias, extraer solo factores pertinentes de NixOS y Kubernetes, evaluar su exponente o necesidad de primo constitucional propio. [Factorización por release](../../../docs/manifesto/horizonte-factorizacion-ingenierias.md). Pilotar con auxiliares antes de decidir integración en PID 1. No se han ejecutado ensayos ni se sustituye el protocolo semilla.
+
+## Rectificación de prioridad y rescate basal — 08-12-2026
+
+La prioridad se mantiene en acreditar la semilla Linux vanilla + SysVinit, diseccionarla y constituir xMETUpeD. El autor delimita la alternativa de recuperación basal en [KernelPanicShut](../../../docs/arquitectura/kernel-panic-shut.md): recuperar GRUB con kps#_ ante falta de init/xMETUpeD o fallo basal sin ROOT. Estudiar mecanismos existentes antes de un parche mínimo configurable; el rescate por reinicio no conserva el kernel vivo. No convertir una posible vía de rescate en initramfs semiótico en nuevo objetivo previo. Solo cuando sean asequibles los resultados constitutivos se estudiará su [encapsulación distributiva](../../zalackware/encapsulaciones-testigo.md), opcional. Se permite initramfs convencional si la semilla lo requiere.
 
 <!-- magnux:navigation:start -->
 

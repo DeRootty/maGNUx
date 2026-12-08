@@ -99,3 +99,16 @@ Base contrastada: [7e25bf7a](https://github.com/DeRootty/maGNUx/commit/7e25bf7af
 | R-030 | Precisión del autor | Arranque habilita Metal Users hacia sus estratos; distinguir sesión del agente de habilitación y competencia. [Anillos](../arquitectura/08-anillos-anclajes-arranque.md). |
 
 Se conservan sin duplicación las siete dimensiones, la hélice, las identidades y propiedades vigentes, Host ID, los estados de fallo y la prioridad semilla. EnvTest/kcp, comparación de funciones, fichas de factores, alternativas de rescate y criterios de prueba son inferencias/propuestas de ingeniería, no resultados. No se asignan nuevos demonios ni se modifican licencias de terceros.
+
+## Tercer corte — recuperación basal y horizonte distributivo del 08-12-2026
+
+Base: [23891c75](https://github.com/DeRootty/maGNUx/commit/23891c757989f9c7e295cbb5f1c1829b7b6f1d5a). Integración autorizada; no acredita experimentos.
+
+| ID | Naturaleza | Diferencial |
+|---|---|---|
+| R-031 | Postulado y rectificación del autor | panic_shut solo ante ausencia de xMETUpeD cargable o fallo basal; recuperar el propio GRUB en prompt kps#_, no reproducir su intérprete. Intervención mínima configurable como hipótesis. [KernelPanicShut](../arquitectura/kernel-panic-shut.md). |
+| R-032 | Rectificación explícita del autor | Arranque normal sin figura contingente; acceso voluntario a GRUB corresponde a Caveman Ninja; recuperación por fallo basal a Dungeon Keeper. No son Metal Users. |
+| R-033 | Rectificación explícita de prioridad | El initramfs semiótico se deriva de objetivos constitutivos previamente alcanzados y acreditados, no constituye objetivo previo. [Método](metodologia-investigacion.md). |
+| R-034 | Iniciativa distributiva del autor | Core Linux acreditado independiente, juego en primer plano y tests en segundo plano; artefactos opcionales R1–R4 según competencias de cada release. [Colección](../../zalty/zalackware/encapsulaciones-testigo.md). |
+
+Se separan las aportaciones del autor de los nombres provisionales, casos de prueba, límites de cobertura y alternativas de ingeniería sugeridos por la asistencia. Ningún juego, opción Kconfig, parche ni imagen se da por implementado. El reinicio a GRUB no conserva el kernel anterior en éxtasis.

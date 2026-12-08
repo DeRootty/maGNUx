@@ -93,3 +93,12 @@ El [diferencial R-019 a R-024](registro-rectificaciones-rrpac.md#adenda--diferen
 | T-012 | Rescate independiente ante falta de init/xMETUpeD; contrastar si cabe éxtasis del kernel sin modificarlo | pendiente, no declarar resuelto |
 
 Vincular fichas de factores y evidencias a las releases correspondientes sin duplicar registros técnicos. [Matriz de acreditación](../../zalty/zalackware/acreditacion.md).
+
+## Tercer corte complementario — 08-12-2026
+
+| ID | Cuestión | Estado técnico |
+|---|---|---|
+| T-012 (precisión, no nuevo ID) | Recuperar GRUB por fallo basal de xMETUpeD; contrastar opción CONFIG_PANIC_SHUT, testigo, autenticación, transferencia y necesidad de parche | [KernelPanicShut](../arquitectura/kernel-panic-shut.md), abierto; no bloquea la semilla ni resuelve el éxtasis del kernel |
+| T-013 | Encapsulaciones semióticas derivadas de resultados acreditados; kernel/imagen arrancable, bancos de pruebas y juegos R1–R4 | [Horizonte distributivo](../../zalty/zalackware/encapsulaciones-testigo.md), diferido; no requisito de cierre de Rn |
+
+No abrir cuatro proyectos de juegos ni un programa de initramfs semiótico previo. Conservar propuestas y revisar su viabilidad tras las acreditaciones correspondientes. [R-031–R-034](registro-rectificaciones-rrpac.md).

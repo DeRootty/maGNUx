@@ -81,6 +81,10 @@ La implementación práctica debe referenciarse desde `zalty/`, no mezclarse aqu
 
 [No fragmentación constitutiva, NixOS y Kubernetes](horizonte-factorizacion-ingenierias.md): iniciativas abiertas y contrastes por release, sin adopción obligatoria. [Método](../notas/metodologia-investigacion.md).
 
+## Horizonte de recuperación y acreditación distributiva
+
+[KernelPanicShut y figuras preconstitutivas de GRUB](../arquitectura/kernel-panic-shut.md) · [Encapsulaciones lúdicas R1–R4](../../zalty/zalackware/encapsulaciones-testigo.md). Derivación de la evidencia y no fragmentación constitutiva; la realización corresponde a Zalty y se subordina a los objetivos acreditados de cada release.
+
 ## Horizonte SEMIX
 
 [SEMIX y herencia semiótica](../lenguajes/semix/README.md) · [Máquina semiótica](../lenguajes/semix/maquina-semiotica.md) · [Compatibilidad material y semiótica](../lenguajes/semix/compatibilidad.md). Desarrollo conceptual del 05-12-2026 y continuación del horizonte de arquetipado.

@@ -46,3 +46,7 @@ No se modifica el estado de traducción GCC ni se anticipa la acreditación de u
 ## Desarrollo de los servicios especializados
 
 [Corpus de servicios 02](../components/servicios-02/README.md). La incorporación documental amplía el programa experimental: Zortage nace en R1; R2 incorpora su perfil COMM y la capa criptográfica; R3 el marco de ingeniería; R4 la sesión DEV y la ejecución arquetipada en el IDE. Los criterios ampliados son propuestos y pendientes, no requisitos ya satisfechos ni asignación definitiva de pid 02.
+
+## Encapsulaciones testigo — horizonte distributivo del 08-12-2026
+
+El autor propone que cada Rn pueda ofrecer un artefacto descargable autónomo, construido a partir de su ingeniería acreditada: juego en primer plano, pruebas de las competencias de la release en segundo plano e informe independiente. [Colección R1–R4](encapsulaciones-testigo.md): hardware, comunicación/criptografía, contratos/cuentas y sesiones/IA/delegación. La ingeniería de initramfs semiótico y los juegos son realizaciones posteriores opcionales, no puertas de acreditación de Rn. No hay nuevas imágenes disponibles. [Recuperación basal](../../docs/arquitectura/kernel-panic-shut.md).

@@ -149,6 +149,10 @@ Los documentos nuevos actúan como columna vertebral. Los documentos antiguos qu
 
 Zalackware es la identidad pública en construcción; el cierre constitutivo acreditado conduce a Zalty OS. No hay releases Rn acreditadas todavía.
 
+## Horizonte distributivo y recuperación basal — 8 de diciembre de 2026
+
+[KernelPanicShut, Caveman Ninja y Dungeon Keeper](docs/arquitectura/kernel-panic-shut.md) · [Encapsulaciones lúdicas de acreditación R1–R4](zalty/zalackware/encapsulaciones-testigo.md). Recuperación de GRUB ante fallo basal de xMETUpeD y artefactos descargables derivados de las competencias acreditadas de cada release. Propuestas de horizonte, no implementaciones ni nuevos requisitos del camino crítico. Primero Linux vanilla + SysVinit hasta login, después la ingeniería constitutiva y su acreditación.
+
 ## Servicios 02 y arquetipado contractual del software
 
 [Corpus de servicios 02](zalty/components/servicios-02/README.md) · [Zortage](zalty/components/xMETUpeD/zortage/README.md) · [Zryptage](zalty/components/xGNUpeD/zryptage/README.md) · [Zamework](zalty/components/Dernel/zamework/README.md) · [IDE semiótico](zalty/components/Trilobytes/ide/README.md) · [Derivación tangencial de contratos](docs/relaciones/derivacion-contractual.md). Actualización conceptual del 05-12-2026; no acredita implementación.
