@@ -563,6 +563,10 @@ La IPU es una deducción dentro del horizonte tecnológico, no un requisito mate
 
 [Transversalidad y Alfa](../arquitectura/09-transversalidad-semiotica.md) · [Método de investigación](../notas/metodologia-investigacion.md) · [Horizonte de hardware](../notas/horizonte-hardware-zalty.md).
 
+## No fragmentación constitutiva — 08-12-2026
+
+El manifiesto establece un arquetipo para arquitectar sistemas operativos. Arquetipar produce un boceto; arquitectar produce una maqueta; programarla permite experimentar, acreditar partes o conjunto, pulir y poner en marcha conforme a resultados. maGNUx promueve estudiar y factorizar ingenierías existentes para evitar la fragmentación de origen, con adaptación condicionada por competencias, contratos, licencias y evidencia. Se abren las iniciativas NixOS (metal) y Kubernetes (semiosis), con resultados publicados conforme a cada release. [Método](../notas/metodologia-investigacion.md) · [Programa abierto](horizonte-factorizacion-ingenierias.md).
+
 ## Epílogo y notas
 
 Consulta el [epílogo abierto del manifiesto](EPILOGO.md) para conocer la genealogía de los postulados, las aportaciones del autor y del diálogo asistido, y las derivas conceptuales sujetas a futuras revisiones.

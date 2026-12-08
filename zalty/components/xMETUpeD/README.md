@@ -65,3 +65,9 @@ Véase la [especificación constitutiva, condiciones de seguridad y criterios de
 ## Primer contrato y Metal Users — 08-12-2026
 
 [Host ID / Metal 00](../../../docs/arquitectura/08-anillos-anclajes-arranque.md) precede a la habilitación de ROOT, COMM, ADMIN y Alfa, usuarios máquina. [Alfa y Alfabeth](../../../docs/identidad/12-usuario-alfa.md) se distinguen de los agentes orgánicos; la dualidad de acreditación de mantenimiento permanece. La numeración de dominio se estudia en [soberanía intercomputacional](../../../docs/manifesto/horizonte-soberania-intercomputacional.md); no acredita identidad remota ni conexión por sí sola.
+
+## Especialización de SysVinit y sucesor constitutivo — 08-12-2026
+
+El objetivo R1 es constituir xMETUpeD mediante la mutación progresiva de SysVinit, habilitar ROOT como Metal User, ofrecer mantenimiento propio y admitir exclusivamente guped 01 como sucesor constitutivo, conforme a contrato y a la comprobación de la semiosis mínima. Esto no prohíbe auxiliares ROOT, Zortage, terminal, diagnóstico ni responsabilidades de PID 1; tampoco requiere un login orgánico para habilitar ROOT. La acreditación de máquina y el protocolo de paso se deben especificar.
+
+Se conserva la regla de retención: si el sucesor no puede constituirse ni atender su propio fallo, xMETUpeD permanece en éxtasis con su interfaz independiente; una insuficiencia propia se atiende en mantenimiento ROOT si es posible. El éxtasis del kernel ante falta de init no se da por implementado en Linux; GRUB no es una interfaz residente a la que Linux retorne automáticamente. [Hito R1](../../reingenieria/constitucion-userland/01-hito-root.md) · [Factorización de ingenierías](../../../docs/manifesto/horizonte-factorizacion-ingenierias.md).

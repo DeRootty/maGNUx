@@ -35,3 +35,7 @@ Las nuevas entradas son candidatos de investigación, no interfaces acreditadas 
 ## Capa criptográfica y mantenimiento
 
 [Zryptage / guped 02](zryptage/README.md) (nombre e identificador de trabajo): confianza entre comunicaciones internas y externas. COMM utiliza [Zortage](../xMETUpeD/zortage/README.md) para el patrimonio que le corresponde, sin apropiarse del motor común. [Corpus de servicios 02](../servicios-02/README.md).
+
+## Referente paradigmático de ingeniería semiótica — 08-12-2026
+
+El autor propone estudiar un Kubernetes despojado de la orquestación de contenedores como candidato de raíz arquitectónica de xGNUpeD, injertando la filosofía maGNUx tras factorizar sus mecanismos. No se adopta Kubernetes ni se incorpora su código. EnvTest (API server + etcd sin kubelet ni controller-manager) y kcp son antecedentes de laboratorio; evaluar declaración, observación, negociación, vigencia y reconciliación, y delimitar qué pertenece a ADMIN. El motor local de COMM no debe depender de Dernel ni de red externa para constituirse; no se presupone que los componentes externos satisfagan esta condición. Apache-2.0 y GPL-2.0-only requieren evitar la combinación derivada incompatible; estudiar implementación propia o separación de servicios según licencia. [Programa abierto y fuentes](../../../docs/manifesto/horizonte-factorizacion-ingenierias.md). No se altera la prioridad de R1.

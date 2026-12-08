@@ -100,6 +100,14 @@ La [continuidad helicoidal](docs/manifesto/horizonte-arquetipado.md) conduce aho
 
 Las nuevas definiciones prevalecen sobre la terminología histórica. No acreditan implementación; se mantiene la prioridad de Linux vanilla y SysVinit.
 
+## Maduración metodológica y no fragmentación — 8 de diciembre de 2026
+
+- [Arquetipado, boceto, arquitectado y maqueta](docs/manifesto/horizonte-arquetipado.md) · [Método de investigación](docs/notas/metodologia-investigacion.md).
+- [Iniciativas abiertas NixOS y Kubernetes: factorización por release](docs/manifesto/horizonte-factorizacion-ingenierias.md).
+- [Especialización de SysVinit hacia xMETUpeD](zalty/reingenieria/constitucion-userland/01-hito-root.md) · [Criterios de acreditación](zalty/zalackware/acreditacion.md) · [Registro R-025–R-030](docs/notas/registro-rectificaciones-rrpac.md).
+
+Principio aprobado y objetivos precisados; sin código ni resultados acreditados. Se mantiene la prioridad de la semilla Linux vanilla + SysVinit hasta login. Las ingenierías externas se estudian, no se imponen como dependencias.
+
 ## Refundición constitutiva — 2 de diciembre de 2026
 
 - [Transversalidad contractual, lobbies y polarización semiótica](docs/arquitectura/09-transversalidad-semiotica.md): definición vigente de Alfa y Trilobytes.

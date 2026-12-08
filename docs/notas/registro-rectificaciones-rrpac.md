@@ -84,3 +84,18 @@ Base documental contrastada: [27eaf591](https://github.com/DeRootty/maGNUx/commi
 **Redundancia preservada por referencia:** dualidad orgánica/computacional del 07-12, autoridades y delegaciones, autonomía hasta Dernel, /boot/metal/ y /LoaD/, horizonte monárquico/federativo, herencia semiótica y prioridad SysVinit. No se duplican como nuevos postulados.
 
 **Inferencias y límites:** alias local frente a Host ID particular; correspondencia de simetrías por propiedad; separación entre declaración de parque y asociación efectiva; relación framework/Zamework; evidencia de procedencia y pruebas de PID 1. No se aprueban nuevos IDs de servicios, campos de tabla, algoritmos, topologías ni rutas. La monarquía centralizada anterior y la nueva interlocución entre xGNUpeD requieren precisar el despliegue. Los pasajes anteriores se preservan como historia, con notas de prevalencia en documentos afectados.
+
+## Adenda metodológica y de arranque — 08-12-2026 (segundo corte)
+
+Base contrastada: [7e25bf7a](https://github.com/DeRootty/maGNUx/commit/7e25bf7afa5a4e062bb6502198906e34f5684e62). Fuente: continuación del diálogo del autor y autorización expresa de actualización. No acredita implementación.
+
+| ID | Naturaleza | Diferencial y destino vigente |
+|---|---|---|
+| R-025 | Rectificación expresa | El arquetipado produce boceto, el arquitectado maqueta; programación, experimentación, acreditación parcial/integral, pulido y puesta en marcha. [Arquetipado](../manifesto/horizonte-arquetipado.md). |
+| R-026 | Principio asistido aprobado | No fragmentación constitutiva; estudiar y adaptar ingenierías, no acumular ni reinventar sin necesidad. [Método](metodologia-investigacion.md). |
+| R-027 | Ampliación del autor | NixOS para especificaciones contractuales del metal, Kubernetes para semiosis; iniciativas abiertas, resultados por release. [Horizonte](../manifesto/horizonte-factorizacion-ingenierias.md). |
+| R-028 | Metodología del autor y formalización candidata | Primos constituyentes, exponentes reproducibles o alternativos, nuevos primos constitucionales cuando proceda; unidad y medición abiertas. [Factorización](../manifesto/horizonte-factorizacion-ingenierias.md). |
+| R-029 | Delimitación del autor | SysVinit mutado a xMETUpeD, ROOT autónomo, guped 01 único sucesor constitutivo; precedencia GRUB/kernel/userspace no supone retorno a GRUB. [Hito R1](../../zalty/reingenieria/constitucion-userland/01-hito-root.md). |
+| R-030 | Precisión del autor | Arranque habilita Metal Users hacia sus estratos; distinguir sesión del agente de habilitación y competencia. [Anillos](../arquitectura/08-anillos-anclajes-arranque.md). |
+
+Se conservan sin duplicación las siete dimensiones, la hélice, las identidades y propiedades vigentes, Host ID, los estados de fallo y la prioridad semilla. EnvTest/kcp, comparación de funciones, fichas de factores, alternativas de rescate y criterios de prueba son inferencias/propuestas de ingeniería, no resultados. No se asignan nuevos demonios ni se modifican licencias de terceros.

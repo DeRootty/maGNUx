@@ -35,6 +35,21 @@ Cada resultado se clasificará pendiente, ejecutado con éxito, ejecutado con fa
 
 Los ocho criterios adicionales son propuestas de prueba, todos pendientes. [Servicios 02](../components/servicios-02/README.md). Z-R201/202 se interpretan como pruebas del perfil COMM de Zortage; la atribución histórica del motor completo a COMM queda rectificada.
 
+## Precisiones de criterios R1 y contraste R2 — 08-12-2026
+
+Propuestas de prueba complementarias, no sustituyen las puertas Z-S01/02 ni Z-R101–103. La semilla convencional hasta login precede a la mutación. No se exige instalar NixOS o Kubernetes para cerrar R1.
+
+| ID | Puerta | Criterio verificable | Artefacto mínimo |
+|---|---|---|---|
+| Z-R1-P01 | R1 | ROOT habilitado y terminal propia utilizable sin sesión orgánica previa ni COMM/ADMIN/Trilobytes | traza, identidad y autenticación de prueba |
+| Z-R1-P02 | R1 | guped 01 único sucesor constitutivo admisible; sucesor ajeno rechazado sin impedir auxiliares legítimos | configuración, traza positiva y negativa con doble de prueba, sin acreditar R2 |
+| Z-R1-P03 | R1 | sucesor ausente, no ejecutable o no listo sin interfaz propia: retención en éxtasis de xMETUpeD; fallo propio distingue mantenimiento ROOT | consola y registro de estados, sin adjudicar al kernel un éxtasis no probado |
+| Z-R1-P04 | R1 | PID 1 conserva gestión de hijos, señales y parada; rescate documentado | árbol de procesos y pruebas de parada/recuperación |
+| Z-R1-P05 | R1 | factores externos evaluados según necesidad, procedencia, licencia, equivalencia y recurrencia | fichas y decisiones; no exige adopción |
+| Z-R2-P01 | Investigación R2 | API/observación/reconciliación experimental sin contenedores obligatorios; autorización y revocación verificadas; medir dependencias | protocolo, resultados y trazas; no es acreditación de R2 |
+
+IDs de propuestas, no contratos ni IDs constitutivos. [Factorización](../../docs/manifesto/horizonte-factorizacion-ingenierias.md). La acreditación parcial no acredita el conjunto; las modificaciones posteriores requieren repetir pruebas afectadas. Publicar evidencia positiva, negativa o inconcluyente conforme a la madurez de la release.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../README.md)

@@ -14,14 +14,14 @@ maGNUx parte de una dificultad conocida: un sistema operativo puede funcionar co
 
 La respuesta de maGNUx no es imponer un sistema operativo único. Es proponer una teoría desde la que puedan **concebirse, comparar y contrastar** diferentes sistemas operativos. Esa teoría debe permitir construir algo más concreto que un conjunto de intenciones: un **arquetipo**.
 
-En este corpus, **el arquetipo es la maqueta del sistema operativo construida conforme a las referencias dimensionales de maGNUx**. No es la teoría misma ni la máquina que termina ejecutándolo. Articula las relaciones que habrán de reconocerse en una materialización concreta.
+**El arquetipo es el modelo constitutivo de referencia**, no la maqueta ni la máquina que termina ejecutándola. El arquetipado produce un boceto; el arquitectado lo transforma en una maqueta. Esta precisión del 08-12-2026 rectifica la equivalencia histórica entre arquetipo y maqueta.
 
 ```text
 maGNUx
 → teoría y referencias constitutivas
 
-arquetipo
-→ maqueta articulada conforme a esas referencias
+arquetipado → boceto
+arquitectado → maqueta articulada conforme a esas referencias
 
 hardware y software
 → condiciones de materialización
@@ -33,6 +33,12 @@ Zalty
 No hay que saltar de la teoría al silicio sin pasar por la maqueta: primero se declara qué relaciones deben existir y qué significan; después se determina cómo podrían realizarse, observarse y comprobarse.
 
 ---
+
+## Precisión metodológica vigente — 08-12-2026
+
+El autor distingue **arquetipado → boceto → arquitectado → maqueta → programación → experimentación → acreditación parcial o integral → pulido → puesta en marcha**. El manifiesto proporciona el fundamento para arquitectar sistemas operativos; no prescribe una única realización. El arquetipo es el modelo constitutivo; arquetipar produce el boceto de una realización. Arquitectar ese boceto produce una maqueta susceptible de programación. La implementación permite experimentar; la evidencia permite acreditar partes o conjunto, no garantiza un resultado satisfactorio. El pulido y puesta en marcha dependen de la satisfacción de los criterios aplicables.
+
+**I:** la acreditación de las partes no acredita automáticamente las interacciones; un cambio durante el pulido exige revisar las pruebas afectadas. La hélice puede realimentar cualquier fase desde el boceto. La analogía constructiva de cargas y estructura orienta el método, no acredita una equivalencia matemática. Las siete dimensiones conservan su alcance. Véanse [método](../notas/metodologia-investigacion.md) y [factorización](horizonte-factorizacion-ingenierias.md).
 
 ## Las siete dimensiones se siguen unas de otras
 
@@ -112,7 +118,8 @@ En este modelo, **el radio es constante y queda fijado por maGNUx como referenci
 
 ```text
 teoría maGNUx        → fija la referencia y su radio
-arquetipo            → organiza las siete dimensiones en una maqueta
+arquetipado          → boceto conforme a las siete dimensiones
+arquitectado         → maqueta
 hardware concreto    → determina la escala material de interpretación
 continuidad          → trayectoria helicoidal, abierta en el tiempo
 ```
@@ -206,7 +213,8 @@ Una primera comprobación deberá distinguir entre la maqueta declarada y lo que
 
 ```text
 maGNUx teoriza.
-El arquetipo construye la maqueta.
+El arquetipado produce el boceto.
+El arquitectado produce la maqueta.
 El silicio permite materializarla.
 Zalty ensaya.
 La continuidad se observa en el tiempo.

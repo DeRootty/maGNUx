@@ -14,7 +14,7 @@ El manifiesto no es todavía una implementación. Es la declaración de por qué
 |---:|---|---|
 | 1 | [01 — Manifiesto de maGNUx](01-manifiesto.md) | Absorbe la introducción, el marco GNU/GPL, la motivación inicial y la necesidad de soberanía sistémica. |
 | 2 | [02 — Hipótesis central](02-hipotesis-central.md) | Absorbe la soberanía sistémica, las entidades sistematizadas, el contrato OS y el problema de legitimidad del arranque. |
-| 3 | [Horizonte tecnológico — Arquetipar sistemas operativos](horizonte-arquetipado.md) | Desarrolla las siete dimensiones, el arquetipo como maqueta, su proyección material y la continuidad helicoidal. |
+| 3 | [Horizonte tecnológico — Arquetipar sistemas operativos](horizonte-arquetipado.md) | Desarrolla las siete dimensiones, el arquetipado como boceto y el arquitectado como maqueta, su proyección material y la continuidad helicoidal. |
 | 3 (curiosidad) | [Alfabeth: el ábaco semiótico](horizonte-alfabeth-hal9000.md) | HAL 9000, exploración planetaria y resolución extradimensional como analogía matemática; artículo divulgativo. |
 | 3 bis | [04 — Hélice, Alfa y evidencia del sistema vivo](04-helice-alfa-continuidad.md) | Continúa la dimensión de continuidad con el vórtice Alfa, la fuente viva, suficiencia y realimentación DevOps. |
 | 3 ter | [05 — Identidad en transformación y procesamiento identitario](05-horizonte-identidad-temporal.md) | Conmutación distributiva, modos Alfa/Trilobytes, IPU y ventana testigo; programa falsable de Zalty. |
@@ -76,6 +76,10 @@ manifiesto
 ```
 
 La implementación práctica debe referenciarse desde `zalty/`, no mezclarse aquí.
+
+## Horizonte de factorización de ingenierías
+
+[No fragmentación constitutiva, NixOS y Kubernetes](horizonte-factorizacion-ingenierias.md): iniciativas abiertas y contrastes por release, sin adopción obligatoria. [Método](../notas/metodologia-investigacion.md).
 
 ## Horizonte SEMIX
 

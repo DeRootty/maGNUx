@@ -51,6 +51,18 @@ Los estados de mantenimiento ROOT, éxtasis y pánico siguen el [documento const
 
 [Zortage/xuped 02](../../components/xMETUpeD/zortage/README.md) es el primer servicio levantado que reconoce los contratos de xMETUpeD. Después de la semilla y el piloto de xuped 01 se estudiará su reconocimiento de contratos y mantenimiento ROOT sin estratos superiores. No se altera la independencia de la recuperación básica. [Criterios ampliados](../../zalackware/acreditacion.md).
 
+## Delimitación del objetivo R1 — 08-12-2026
+
+**Postulado del autor:** comprender Slackware, desguazar SysVinit y mutarlo progresivamente hacia xMETUpeD, con una única modalidad de inicio de sesión constitutiva sesgada a guped 01, único sucesor constitutivo autorizado. La primera prioridad de la mutación sigue siendo la declaración de contratos hardware en /boot/metal/ y Host ID como primer contrato. El arranque habilita los Metal Users hacia sus estratos sistémicos, no depende de la presencia de un agente orgánico.
+
+**Refundición asistida:** la exclusividad de guped 01 se refiere al sucesor constitutivo, no a todos los procesos auxiliares. Se conservan las responsabilidades indispensables de PID 1 (supervisión, recolección de hijos, señales y parada ordenada), la terminal ROOT derootty.bin /#, el diagnóstico y los servicios propios ya definidos (incluido xuped 02/Zortage cuando corresponda). La sesión de mantenimiento orgánica es diferente de la acreditación de máquina y de la admisión del sucesor. No se prescribe ejecutar un login humano para iniciar guped 01, ni se define aún el protocolo de acreditación de máquina.
+
+Con xMETUpeD operativo, si guped 01 no existe, no es ejecutable o no permite constituir xGNUpeD y este carece de interfaz propia utilizable, xMETUpeD retiene el paso en éxtasis y conserva ROOT. Si falla la semiosis mínima propia, corresponde mantenimiento ROOT si la interfaz básica funciona. Si COMM puede atender su fallo, corresponde mantenimiento COMM. La recuperación no transfiere autoridad.
+
+Linux vanilla intenta iniciar userland y puede entrar en pánico si no hay init ejecutable; no retorna automáticamente a GRUB. La analogía de precedencia no convierte GRUB en interfaz residente del kernel. El éxtasis del kernel sigue siendo una condición de diseño por demostrar; estudiar una vía de rescate autónoma en initramfs antes de plantear un anclaje o modificación. No afirmar que una shell de userland sea interfaz interna del kernel.
+
+**P:** preservar semilla acreditada y comparar inventario de SysVinit (init.c, inittab, scripts rc.S/rc.M, getty/login/sulogin, bibliotecas y herramientas). Fijar revisiones, separar funciones y competencias, extraer solo factores pertinentes de NixOS y Kubernetes, evaluar su exponente o necesidad de primo constitucional propio. [Factorización por release](../../../docs/manifesto/horizonte-factorizacion-ingenierias.md). Pilotar con auxiliares antes de decidir integración en PID 1. No se han ejecutado ensayos ni se sustituye el protocolo semilla.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../README.md)

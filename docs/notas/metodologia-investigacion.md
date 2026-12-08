@@ -82,3 +82,15 @@ La polarización semiótica y la transparencia de Trilobytes permiten orientar l
 Los IDs y las métricas son propuestas; faltan protocolos cerrados, umbrales y ejecución. Gentoo mantiene prioridad metodológica; Slackware, Arch y LFS conservan sus alcances y no reciben resultados extrapolados. El trabajo GCC continúa como corpus separado; no se cambia su cola por esta aprobación.
 
 **maGNUx declara; Zalty ensaya; la evidencia corrige; el corpus madura.**
+
+## 6. No fragmentación constitutiva y factorización por release — 08-12-2026
+
+**Principio aprobado por el autor:** maGNUx promueve el estudio, disección, factorización y adaptación de ingenierías existentes para evitar la proliferación innecesaria de mecanismos funcionalmente equivalentes y preservar la coherencia de su arquetipo antes de materializarlo. La incorporación se condiciona a adaptabilidad arquitectónica, legitimidad contractual, compatibilidad de licencias y acreditación experimental.
+
+El arquetipado produce un boceto; arquitectar el boceto produce una maqueta; programarla permite experimentar y acreditar el conjunto o sus partes, pulirlas y ponerlas en marcha cuando proceda. No se confunde funcionamiento con conformidad. La evidencia puede revisar cualquier fase, incluido el fundamento.
+
+La factorización es un instrumento, no un objetivo autónomo. El autor propone estudiar los factores de ingenierías externas según las necesidades de cada release, contrastar si sus primos constituyentes admiten un exponente reproducible, si requieren otro exponente o si es preciso constituir un primo fundamental propio de maGNUx. Las definiciones operativas y las métricas son todavía propuestas de investigación. Se estudian factores reutilizables antes de introducir código nuevo, sin eliminar separaciones necesarias para seguridad, competencias o recuperación.
+
+Las iniciativas de NixOS (especificaciones contractuales del metal) y Kubernetes (semiosis, especialmente xGNUpeD) se abren a investigadores y comunidades interesados, sin exigir adopción de Zalty OS. Los resultados propios se publicarán conforme a la madurez de cada release, distinguiendo hipótesis, experimentos, resultados negativos o inconcluyentes y acreditaciones. No se exige concluir ambas investigaciones para acreditar R1. No se promete calendario ni reutilización de código ajeno.
+
+[Programa de factorización e iniciativas abiertas](../manifesto/horizonte-factorizacion-ingenierias.md) · [Arquetipado](../manifesto/horizonte-arquetipado.md) · [Primer hito ROOT](../../zalty/reingenieria/constitucion-userland/01-hito-root.md).

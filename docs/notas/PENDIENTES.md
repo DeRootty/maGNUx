@@ -79,3 +79,17 @@ El [diferencial R-019 a R-024](registro-rectificaciones-rrpac.md#adenda--diferen
 | A-010 | xGNUpeD central vs interlocución de instancias en monarquía; declaración y asociación efectiva | [Dominio](../manifesto/horizonte-soberania-intercomputacional.md), no resuelto |
 | A-011 | Semántica contractual de las cuatro propiedades, condiciones y resolución | [xGNUpeD](../identidad/07-xgnuped.md), por especificar y acreditar |
 | A-012 | Relación framework SEMIX con Zamework, interfaces y máquina semiótica | [SEMIX](../lenguajes/semix/README.md), no decidida |
+
+## Segundo corte complementario — 08-12-2026
+
+[R-025 a R-030](registro-rectificaciones-rrpac.md#adenda-metodológica-y-de-arranque--08-12-2026-segundo-corte). Integración editorial, no acreditación.
+
+| ID | Cuestión | Estado técnico |
+|---|---|---|
+| A-013 | Definir unidad funcional, equivalencia, granularidad y medición de exponentes | [Factorización](../manifesto/horizonte-factorizacion-ingenierias.md), abierto |
+| A-014 | Protocolo de acreditación de máquina y admisión exclusiva de guped 01 | [Hito ROOT](../../zalty/reingenieria/constitucion-userland/01-hito-root.md), abierto |
+| T-010 | Disección de SysVinit/Slackware y contraste selectivo de factores NixOS en R1 | posterior a semilla, pendiente |
+| T-011 | Ensayos EnvTest/kcp y alternativas mínimas para R2; dependencias y licencias | horizonte no bloqueante para R1 |
+| T-012 | Rescate independiente ante falta de init/xMETUpeD; contrastar si cabe éxtasis del kernel sin modificarlo | pendiente, no declarar resuelto |
+
+Vincular fichas de factores y evidencias a las releases correspondientes sin duplicar registros técnicos. [Matriz de acreditación](../../zalty/zalackware/acreditacion.md).

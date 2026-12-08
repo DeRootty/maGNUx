@@ -46,6 +46,10 @@ Primero acreditar semilla convencional (Z-S01 y Z-S02). Luego elegir una operaci
 
 La preparación documental puede continuar en paralelo a la cola GCC; los ensayos quedan pendientes hasta disponer del entorno. No se ha compilado kernel ni generado imagen.
 
+## Continuidad posterior a la semilla — 08-12-2026
+
+La semilla convencional hasta login no se convierte en xMETUpeD antes de acreditarla. Después, fijar las unidades funcionales y sus recurrencias de init.c, inittab, scripts rc.S/rc.M efectivos, herramientas de terminal y dependencias; comparar las necesidades ROOT con factores de NixOS y, selectivamente, Kubernetes. No confundir systemd ni un controlador con SysVinit. [Factorización](../../../docs/manifesto/horizonte-factorizacion-ingenierias.md). El objetivo de la mutación y sus casos negativos se mantienen en el [hito ROOT](01-hito-root.md); no se añade una dependencia de NixOS/Kubernetes a la semilla. Conservar medio de rescate, binario/configuración anteriores y responsabilidad efectiva de PID 1.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../README.md)
