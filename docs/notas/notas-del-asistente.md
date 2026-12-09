@@ -58,6 +58,9 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 | [NA-0025](#na-0025--política-contractual-y-regímenes-de-soberanía) | Política computacional en monarquía y federación | Diálogo directo, 07-12 | Precisión del autor; formalización pendiente |
 | [NA-0026](#na-0026--corte-funcional-del-logon-tty) | Frontera SysVinit, agetty, login y sesión | Diálogo directo, 07-12 | Lectura de fuentes; hipótesis de corte |
 | [NA-0027](#na-0027--validación-de-competencia-en-cuatro-modos) | Autenticación, autorización y permisos efectivos en cuatro contextos | Diálogo directo, 07-12 | Hipótesis de diseño; sin implementación |
+| [NA-0028](#na-0028--separación-de-secretos-y-acreditaciones) | Texto constitutivo y credenciales independientes | R, 07-12; contraste 09-12 | Principio publicado; diseño no validado |
+| [NA-0029](#na-0029--agente-y-autoridad-en-la-evidencia) | Dualidad de agentes y trazabilidad | R/D, 07–08-12; contraste 09-12 | Propuesta de modelado; sin ensayo |
+| [NA-0030](#na-0030--portage-y-confinamiento-contractual) | Comparación de superficie con Flatpak | R, 08-12; contraste 09-12 | Hipótesis comparativa; no validada |
 
 ### NA-0001 — Simetría y punto cero
 
@@ -281,6 +284,38 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 
 **P:** definir una matriz sujeto/modo/acción/recurso/condición/resultado esperado y observado, con casos de identidad válida sin competencia, modo no disponible, acción fuera de alcance, revocación y recuperación sin capas superiores. Ensayar primero con semilla y operaciones inocuas, sin cambiar SysVinit ni crear perfiles PAM reales hasta delimitar credenciales y mecanismos de aplicación. No se decide reparto de capabilities, identificadores, políticas de seguridad, número de contraseñas ni formato de contrato. Estado I/P, sin ejecución.
 
+### NA-0028 — Separación de secretos y acreditaciones
+
+**Premisa del autor:** material textual aportado durante instalación para la protección de accesos máquina ROOT, COMM y ADMIN; contraseña orgánica establecida en primer acceso humano autorizado. Recuperación parcial de la respuesta del 07-12, 17:31 UTC, y revisión del 08-12; no se dispone del diálogo íntegro.
+
+**I:** un texto literario conocido no garantiza entropía secreta. Separar material constitutivo, secretos efectivos por autoridad y credenciales orgánicas; estudiar aleatoriedad independiente y almacenamiento protegido. Independencia no significa eliminar el vínculo constitutivo de la acreditación máquina. Cambiar una contraseña humana no debe por sí solo invalidar servicios autónomos autorizados. Distinguir autenticación, cifrado y autorización; no registrar secretos en evidencia.
+
+**Conexiones y evidencia:** [anillos, sección 6](../arquitectura/08-anillos-anclajes-arranque.md#6-dualidad-de-acreditación-orgánica-y-computacional) recoge expresamente el principio aprobado y las condiciones criptográficas pendientes; [NA-0027](#na-0027--validación-de-competencia-en-cuatro-modos) distingue acreditación y permiso efectivo. La aprobación documental del principio no acredita algoritmos ni todas las inferencias.
+
+**P:** contrastar separación, primer acceso autorizado, renovación y recuperación, y continuidad de servicios al revocar una sesión humana. Sin algoritmo, KDF, custodia o implementación aprobados; sin ensayo.
+
+### NA-0029 — Agente y autoridad en la evidencia
+
+**Premisa del autor:** dualidad orgánica/computacional para identidades funcionales y posterior ampliación a Metal Users ROOT, COMM, ADMIN y Alfa. Recuperación parcial de respuestas del 07-12 y revisión del 08-12; contraste documental.
+
+**I:** distinguir carga, constitución, habilitación, acreditación del agente y concesión de competencia; no son necesariamente simultáneas. Distinguir origen del acto, autoridad ejercida y contrato en evidencia. Origin, Authority y Contract son metadatos candidatos, no campos aprobados de ID–Action–Reaction. La sesión orgánica no sustituye al usuario máquina. La clasificación anterior de USER en NA-0027 se lee a la luz de la ampliación Metal Users, sin borrar la formulación histórica ni convertir Alfa en cuarta autoridad soberana.
+
+**Conexiones y evidencia:** [anillos, secciones 6 y 7](../arquitectura/08-anillos-anclajes-arranque.md) documentan dualidad, ampliación y propuesta de trazabilidad; [Metal Users](../identidad/12-usuario-alfa.md) distingue agentes e identidades; [RRPAC](registro-rectificaciones-rrpac.md) R-019 registra la ampliación; [NA-0026](#na-0026--corte-funcional-del-logon-tty) y [NA-0027](#na-0027--validación-de-competencia-en-cuatro-modos) delimitan sesión y permiso.
+
+**P:** comprobar procedencia verificable y rechazo de atribución autodeclarada; no confundir fallo de Trilobytes con aborto automático de la soberanía. Sin formato aprobado ni evidencia experimental.
+
+### NA-0030 — Portage y confinamiento contractual
+
+**Premisa del autor:** aplicar las jerarquías de privilegios maGNUx a Portage y reconsiderar su superficie de vulnerabilidad frente a Flatpak.
+
+**I recuperada:** separar protección de recursos constitutivos ROOT, descarga y verificación de procedencia COMM, autorización de configuración/dependencias/instalación ADMIN y solicitud/uso ordinario USER. Compilar sin privilegios cuando sea viable, instalar mediante autorización contractual y aplicar límites efectivos mediante mecanismos Linux. Instalar una capacidad no concede autoridad de ejecución. Podría estudiarse confinamiento de aplicaciones nativas comparable al de Flatpak, pero los demonios, intérpretes y mediadores también agregan superficie. No se demuestra menor exposición ni equivalencia de aislamiento.
+
+**Límite y rectificación preventiva:** el reparto es candidato para el sistema con estratos disponibles; no sustituye el mantenimiento ROOT autónomo ni el alcance limitado de Zortage en R1. La verificación de origen no garantiza ausencia de código malicioso. No se presume que Portage ya implemente contratos ni que toda compilación o fase de instalación pueda ejecutarse sin privilegios.
+
+**Conexiones y evidencia:** recuperación parcial de respuesta del 08-12, 19:44 UTC. [Zortage](../../zalty/components/xMETUpeD/zortage/README.md) delimita mantenimiento ROOT, perfiles y plan autorizado; [traza Portage](../laboratorios/gentoo/03-traza-portage.md) aporta método de inspección de fases y dependencias; [derivación contractual](../relaciones/derivacion-contractual.md) separa capacidad y autorización; [NA-0027](#na-0027--validación-de-competencia-en-cuatro-modos) exige aplicación material de permisos.
+
+**P:** comparar amenazas de suministro, construcción, instalación y ejecución por separado, con versiones, configuración y permisos equivalentes; medir accesos efectivos, rechazos y componentes privilegiados. Sin pruebas, ranking de seguridad ni decisión de implementación aprobada.
+
 ## Control de cobertura y revisión
 
 Corte inicial: 12 registros (11 notas temáticas y un lote de recuperación histórica). No equivalen a 12 inferencias individuales ni al censo exhaustivo. El [catálogo de fichas GCC](gcc/catalogo-fichas.md), [RRPAC](registro-rectificaciones-rrpac.md), [PENDIENTES](PENDIENTES.md) y [epílogo](../manifesto/EPILOGO.md) son fuentes de recuperación adicionales; conservar sus IDs y no duplicar notas completas sin motivo. El alcance histórico anterior queda abierto, y el inventario de simetrías se mantiene pendiente de contraste específico.
@@ -316,3 +351,5 @@ En cada revisión anotar fecha, conversaciones y versiones realmente examinadas,
 **Registro de avance — 07-12-2026 (continuación):** NA-0026, lectura del aparato Logon de consola; contraste estático de SysVinit 3.01 y util-linux 2.37.3; ensayo efectivo pendiente.
 
 **Registro de avance — 07-12-2026 (continuación):** NA-0027, cuatro contextos de validación y separación de identidad, autorización y permisos efectivos; contraste documental, implementación pendiente.
+
+**Registro de avance — 09-12-2026:** recuperación parcial de respuestas del 07–08-12, cotejo con base 3087b98348b109622dca539ba0e1eeeb51b51887; NA-0028 a NA-0030, 30 registros temáticos. Se conservan las formulaciones previas y las rectificaciones documentadas en RRPAC; no se recuperó íntegramente el diálogo sobre las demás rectificaciones del 08-12 ni se dispone de acceso a conversaciones de Alfazeth. Sin ensayos ni aprobación nueva. Solo se actualiza este cuaderno.
