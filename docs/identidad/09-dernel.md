@@ -398,3 +398,7 @@ Dernel existe correctamente si permite responder:
 ---
 
 *← [Trilobytes](08-trilobytes.md) | [Índice](../README.md) | Siguiente: [Host y Guest →](10-host-guest.md)*
+
+## Continuidad de aplicaciones no Z
+
+La [dernelización del kernel](../manifesto/horizonte-dernelizacion.md) prolonga la licencia operativa sin exigir refactorización previa; no atribuye a ADMIN la observación de todas las capas ni la frontera COMM.

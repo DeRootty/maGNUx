@@ -52,3 +52,7 @@ Un objeto candidato podría acompañarse de versión de lenguaje, perfil, capaci
 > Navegación: [Inicio de maGNUx](../../../README.md)
 
 <!-- magnux:navigation:end -->
+
+## Reporte de aplicaciones no Z
+
+El [desarrollo sobre dernelización](../../manifesto/horizonte-dernelizacion.md) distingue semiosis sistémica, participación nativa y revelación por Alfabeth a través de Alfa; no fija runtime ni topología.

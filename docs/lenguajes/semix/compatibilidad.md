@@ -33,3 +33,7 @@ No se promete ejecución universal de programas Windows, traducción automática
 > Navegación: [Inicio de maGNUx](../../../README.md)
 
 <!-- magnux:navigation:end -->
+
+## Continuidad de ejecutables convencionales
+
+La [dernelización](../../manifesto/horizonte-dernelizacion.md) complementa la portabilidad SEMIX: un binario no Z puede ser referencia de reporte sistémico sin refactorización previa. No acredita compatibilidad universal.

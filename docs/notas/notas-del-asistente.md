@@ -316,6 +316,54 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 
 **P:** comparar amenazas de suministro, construcción, instalación y ejecución por separado, con versiones, configuración y permisos equivalentes; medir accesos efectivos, rechazos y componentes privilegiados. Sin pruebas, ranking de seguridad ni decisión de implementación aprobada.
 
+### NA-0031 — Dernelización y reporte
+
+**Fecha y procedencia:** 09-12-2026, diálogo directo sobre dernelización; registro en la misma fecha. Base documental 33aca4c2904735b1e5733f803513d6d3bc9b0f7f.
+
+**Premisa del autor:** Continuidad de aplicaciones no Z y reporte de todas las capas sobre el binario original.
+
+**I e historial:** La primera lectura como extracción de competencias del kernel fue insuficiente; también se rectifica la equiparación entre falta de participación nativa y ausencia de semiosis. El mapa acumulativo puede apoyar refactorización, no garantiza reconstrucción.
+
+**Conexiones:** [desarrollo integral](../manifesto/horizonte-dernelizacion.md) reúne la premisa y sus límites; [compatibilidad](../lenguajes/semix/compatibilidad.md) separa portabilidad y autorización; [xGNUpeD](../identidad/07-xgnuped.md) delimita COMM; [hélice](../manifesto/04-helice-alfa-continuidad.md) fundamenta continuidad; NA-0029 y NA-0030 aportan separación de autoridad y permiso efectivo.
+
+**Estado y evidencia:** Rectificada por el autor; alcance posterior documentado, mecanismos pendientes. Evidencia documental y diálogo directo, sin ensayos. Publicación autorizada, no aprobación automática de inferencias. Contrastes candidatos en el documento integral.
+
+### NA-0032 — Observación soberana y frontera COMM
+
+**Fecha y procedencia:** 09-12-2026, diálogo directo sobre dernelización; registro en la misma fecha. Base documental 33aca4c2904735b1e5733f803513d6d3bc9b0f7f.
+
+**Premisa del autor:** La máquina testimonia su dominio; xGNUpeD marca fronteras interdominios.
+
+**I e historial:** Se retira la propuesta de que el paquete imponga límites de observación. Separar ejecución, inferencia y explotación/exportación; la soberanía técnica no elimina obligaciones legales.
+
+**Conexiones:** [desarrollo integral](../manifesto/horizonte-dernelizacion.md) reúne la premisa y sus límites; [compatibilidad](../lenguajes/semix/compatibilidad.md) separa portabilidad y autorización; [xGNUpeD](../identidad/07-xgnuped.md) delimita COMM; [hélice](../manifesto/04-helice-alfa-continuidad.md) fundamenta continuidad; NA-0029 y NA-0030 aportan separación de autoridad y permiso efectivo.
+
+**Estado y evidencia:** Rectificación expresa; separación contractual detallada pendiente. Evidencia documental y diálogo directo, sin ensayos. Publicación autorizada, no aprobación automática de inferencias. Contrastes candidatos en el documento integral.
+
+### NA-0033 — Telemetría como proyección
+
+**Fecha y procedencia:** 09-12-2026, diálogo directo sobre dernelización; registro en la misma fecha. Base documental 33aca4c2904735b1e5733f803513d6d3bc9b0f7f.
+
+**Premisa del autor:** Pluralidad de intereses técnicos, comerciales y especulativos.
+
+**I e historial:** La telemetría puede proyectar evidencia preexistente para una finalidad autorizada. Clasificación de paquetes y contraprestación son propuestas, no decisiones.
+
+**Conexiones:** [desarrollo integral](../manifesto/horizonte-dernelizacion.md) reúne la premisa y sus límites; [compatibilidad](../lenguajes/semix/compatibilidad.md) separa portabilidad y autorización; [xGNUpeD](../identidad/07-xgnuped.md) delimita COMM; [hélice](../manifesto/04-helice-alfa-continuidad.md) fundamenta continuidad; NA-0029 y NA-0030 aportan separación de autoridad y permiso efectivo.
+
+**Estado y evidencia:** Propuesta asistida; sin validación específica. Evidencia documental y diálogo directo, sin ensayos. Publicación autorizada, no aprobación automática de inferencias. Contrastes candidatos en el documento integral.
+
+### NA-0034 — Inferencia retrospectiva y homeostasis
+
+**Fecha y procedencia:** 09-12-2026, diálogo directo sobre dernelización; registro en la misma fecha. Base documental 33aca4c2904735b1e5733f803513d6d3bc9b0f7f.
+
+**Premisa del autor:** Subconsciente homeostático y revelación por Alfabeth a través de Alfa.
+
+**I e historial:** Distinguir testimonio original de interpretación posterior; semiosis homeostática y revelada como denominaciones candidatas. La máquina puede conservar indicios antes de reconocer su relevancia.
+
+**Conexiones:** [desarrollo integral](../manifesto/horizonte-dernelizacion.md) reúne la premisa y sus límites; [compatibilidad](../lenguajes/semix/compatibilidad.md) separa portabilidad y autorización; [xGNUpeD](../identidad/07-xgnuped.md) delimita COMM; [hélice](../manifesto/04-helice-alfa-continuidad.md) fundamenta continuidad; NA-0029 y NA-0030 aportan separación de autoridad y permiso efectivo.
+
+**Estado y evidencia:** Premisa del autor documentada; terminología asistida pendiente. Evidencia documental y diálogo directo, sin ensayos. Publicación autorizada, no aprobación automática de inferencias. Contrastes candidatos en el documento integral.
+
 ## Control de cobertura y revisión
 
 Corte inicial: 12 registros (11 notas temáticas y un lote de recuperación histórica). No equivalen a 12 inferencias individuales ni al censo exhaustivo. El [catálogo de fichas GCC](gcc/catalogo-fichas.md), [RRPAC](registro-rectificaciones-rrpac.md), [PENDIENTES](PENDIENTES.md) y [epílogo](../manifesto/EPILOGO.md) son fuentes de recuperación adicionales; conservar sus IDs y no duplicar notas completas sin motivo. El alcance histórico anterior queda abierto, y el inventario de simetrías se mantiene pendiente de contraste específico.
@@ -353,3 +401,5 @@ En cada revisión anotar fecha, conversaciones y versiones realmente examinadas,
 **Registro de avance — 07-12-2026 (continuación):** NA-0027, cuatro contextos de validación y separación de identidad, autorización y permisos efectivos; contraste documental, implementación pendiente.
 
 **Registro de avance — 09-12-2026:** recuperación parcial de respuestas del 07–08-12, cotejo con base 3087b98348b109622dca539ba0e1eeeb51b51887; NA-0028 a NA-0030, 30 registros temáticos. Se conservan las formulaciones previas y las rectificaciones documentadas en RRPAC; no se recuperó íntegramente el diálogo sobre las demás rectificaciones del 08-12 ni se dispone de acceso a conversaciones de Alfazeth. Sin ensayos ni aprobación nueva. Solo se actualiza este cuaderno.
+
+**Registro de avance — 09-12-2026 (continuación):** NA-0031–NA-0034, 34 registros temáticos. Diálogo directo; se conservan rectificaciones. Sin acreditación experimental.

@@ -570,3 +570,7 @@ El manifiesto establece un arquetipo para arquitectar sistemas operativos. Arque
 ## Epílogo y notas
 
 Consulta el [epílogo abierto del manifiesto](EPILOGO.md) para conocer la genealogía de los postulados, las aportaciones del autor y del diálogo asistido, y las derivas conceptuales sujetas a futuras revisiones.
+
+## Continuidad semiótica del ecosistema — 09-12-2026
+
+La no fragmentación se extiende al software existente: la [dernelización del kernel](horizonte-dernelizacion.md) permite plantear su incorporación sin refactorización Z obligatoria, mediante autorización y reporte semiótico de la máquina. La soberanía interna, las fronteras COMM y la continuidad helicoidal articulan esta ampliación; su realización queda por acreditar.

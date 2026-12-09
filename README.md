@@ -189,3 +189,7 @@ Zalackware es la identidad pública en construcción; el cierre constitutivo acr
 ## Cuaderno de inferencias del asistente
 
 [Notas del asistente](docs/notas/notas-del-asistente.md): control de avance, conexiones documentales, hipótesis y rectificaciones de la asistencia, separado de las declaraciones del autor.
+
+## Continuidad del ecosistema — 9 de diciembre de 2026
+
+[Dernelización del kernel, homeostasis y evidencia semiótica](docs/manifesto/horizonte-dernelizacion.md): aplicaciones no Z, reporte distribuido, fronteras COMM y hélice. Desarrollo conceptual; realización pendiente.

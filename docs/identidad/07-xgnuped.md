@@ -418,3 +418,7 @@ xGNUpeD existe correctamente si permite responder antes del userspace ordinario:
 ---
 
 *← [Capas POSIX](../arquitectura/06-capas-posix.md) | [Índice](../README.md) | Siguiente: [Trilobytes →](08-trilobytes.md)*
+
+## Frontera de evidencia semiótica — 09-12-2026
+
+La [dernelización](../manifesto/horizonte-dernelizacion.md) distingue testimonio interno de intercambio interdominios: COMM resuelve la salida de evidencia conforme a contratos, sin conferir al proveedor de una aplicación autoridad sobre la observación sistémica.

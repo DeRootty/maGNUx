@@ -224,3 +224,7 @@ Este artículo **no reemplaza** [la hipótesis central](02-hipotesis-central.md)
 ---
 
 *maGNUx declara; Zalty ensaya. Este texto formaliza una hipótesis para la siguiente fase de investigación, no resultados ya medidos.*
+
+## Homeostasis y reinterpretación histórica
+
+La [dernelización y evidencia consciente](horizonte-dernelizacion.md) extiende la continuidad al reporte ordinario y a la revelación posterior de relaciones por Alfabeth a través de Alfa. Se distingue testimonio de interpretación y se mantiene el sentido funcional de consciencia.
