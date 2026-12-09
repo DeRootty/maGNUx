@@ -99,3 +99,5 @@ La implementación práctica debe referenciarse desde `zalty/`, no mezclarse aqu
 ## Continuidad del ecosistema
 
 [Dernelización del kernel](horizonte-dernelizacion.md) — continuidad de aplicaciones, soberanía de observación, telemetría y revelación de evidencia en hélice (09-12-2026).
+
+La continuidad se desarrolla mediante [resolución peer](../arquitectura/resolucion-peer.md) y la frontera protegida kernel–xMETUpeD, con Dernel como frontend del userland.

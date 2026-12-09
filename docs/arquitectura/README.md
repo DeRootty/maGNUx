@@ -45,3 +45,7 @@ La implementación práctica debe referenciarse desde `zalty/`, no mezclarse aqu
 ## Correspondencias RGBA
 
 Los [estratos](03-estratos.md), el [inicio](04-inicio-sistema.md) y el [bus](05-bus-arranque.md) recogen las precisiones recuperadas de la rama RGBA, con las rutas propuestas A/B y la distinción entre persistencia y transporte en ejecución. [Certificación documental](../certificacion-ramas-alfa-rgba.md).
+
+## Materialización de la semiosis
+
+[Resolución peer en xMETUpeD](resolucion-peer.md): semáforos de admisión, atención unitaria de Action, memoria interpretativa y retorno ActionTT a Reaction; desarrollo conceptual del 09-12-2026.

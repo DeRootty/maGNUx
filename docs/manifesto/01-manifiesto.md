@@ -574,3 +574,5 @@ Consulta el [epílogo abierto del manifiesto](EPILOGO.md) para conocer la geneal
 ## Continuidad semiótica del ecosistema — 09-12-2026
 
 La no fragmentación se extiende al software existente: la [dernelización del kernel](horizonte-dernelizacion.md) permite plantear su incorporación sin refactorización Z obligatoria, mediante autorización y reporte semiótico de la máquina. La soberanía interna, las fronteras COMM y la continuidad helicoidal articulan esta ampliación; su realización queda por acreditar.
+
+La continuidad del ecosistema madura hacia una separación de exposición: kernel como motor, xMETUpeD como interlocutor exclusivo en modo protegido y Dernel como frontend del userland. La [resolución peer](../arquitectura/resolucion-peer.md) materializa el trabajo interpretativo en xMETUpeD; las [adaptaciones frontera](horizonte-dernelizacion.md#7-de-la-continuidad-del-ecosistema-a-la-frontera-de-exposición) se estudiarán sin imponer semiosis al kernel ni abandonar la referencia vanilla inicial.
