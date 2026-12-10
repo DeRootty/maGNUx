@@ -62,6 +62,13 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 | [NA-0029](#na-0029--agente-y-autoridad-en-la-evidencia) | Dualidad de agentes y trazabilidad | R/D, 07–08-12; contraste 09-12 | Propuesta de modelado; sin ensayo |
 | [NA-0030](#na-0030--portage-y-confinamiento-contractual) | Comparación de superficie con Flatpak | R, 08-12; contraste 09-12 | Hipótesis comparativa; no validada |
 
+| [NA-0038](#na-0038--tabla-de-asignación-y-resolución-de-destinos) | Tabla de asignación y resolución de destinos | Diálogo directo, 09–10-12 | Propuesta; contraste pendiente |
+| [NA-0039](#na-0039--excepción-homeostática-y-suministro) | Excepción homeostática y suministro | Diálogo directo, 09–10-12 | Propuesta; contraste pendiente |
+| [NA-0040](#na-0040--metacontrato-y-soberanía-de-autoría) | Metacontrato y soberanía de autoría | Diálogo directo, 09–10-12 | Propuesta; contraste pendiente |
+| [NA-0041](#na-0041--mgxframework-y-continuidad-de-procedencia) | MGXFramework y continuidad de procedencia | Diálogo directo, 09–10-12 | Propuesta; contraste pendiente |
+| [NA-0042](#na-0042--testigo-independiente-y-laboratorio-mínimo) | Testigo independiente y laboratorio mínimo | Diálogo directo, 09–10-12 | Propuesta; contraste pendiente |
+| [NA-0043](#na-0043--dimensiones-del-id-y-vigencia-contractual) | Dimensiones del ID y vigencia contractual | Diálogo directo, 09–10-12 | Propuesta; contraste pendiente |
+
 ### NA-0001 — Simetría y punto cero
 
 **Premisa del autor:** los sufijos bis, tri y siguientes expresan simetrías argumentales, no inserciones editoriales. El punto 4 es punto cero, centro común y justificación dimensional; 4 bis declara el primer eje y sus estados referenciales; 4 tri declara el segundo desde su angulación; el conjunto admite n ejes. ROOT, Host y xMETUpeD ilustran posibles coargumentos conceptualmente aislados. **Corrección conservada:** el asistente había interpretado inicialmente el punto sin sufijo como primer eje; el autor corrigió esa interpretación. La convención de grafía de sufijos y su aplicación exacta en índices aún no están cerradas; no se renumeran aquí.
@@ -417,3 +424,77 @@ En cada revisión anotar fecha, conversaciones y versiones realmente examinadas,
 **Premisa del autor:** kernel motor, xMETUpeD materializa semiosis; modo protegido con interlocución exclusiva; Dernel expuesto al userland; posibles propuestas de adaptación frontera a Linux. **Inferencia asistida:** independencia evolutiva, compatibilidad ABI como ámbito de investigación del frontend, estudiar observabilidad, sincronización, identificación y terminación antes de proponer cambios. La alternativa asistida de acceso directo por capacidades no queda adoptada: no debe diluir la exposición exclusiva establecida por el autor. **Conexión:** [dernelización](../manifesto/horizonte-dernelizacion.md), [Dernel](../identidad/09-dernel.md). **Contraste:** ausencia de bypass, compatibilidad de binarios, coste, arranque y recuperación; Linux vanilla no acredita hoy el modo integral. Sin propuesta upstream enviada.
 
 **Registro de avance — 09-12-2026 (continuación):** NA-0035–NA-0037, 37 registros temáticos según el último recuento; autorización editorial del autor para integrar el desarrollo, no acreditación experimental ni aprobación de cada inferencia.
+
+### NA-0038 — Tabla de asignación y resolución de destinos
+
+**Fecha y procedencia:** 09-12-2026, diálogo directo sobre dernelización y SEMIX; registro 10-12-2026. **Premisa del autor:** xGNUpeD tiene competencia criptográfica, escribe la tabla al arrancar y Dernel la utiliza; una invocación sin autorización o metacontrato se eleva y puede quedar sin destino resoluble.
+
+**I:** La tabla puede representar correspondencias entre interfaces condicionadas por legitimidad contractual. Integridad criptográfica no implica coherencia con capacidades reales; conocer la interfaz no concede acceso. Distinguir escucha, resolución y materialización. La denegación puede generar Reaction; no equivale a ataque DoS.
+
+**Conexiones:** [xGNUpeD](../identidad/07-xgnuped.md) delimita identidad COMM; [Dernel](../identidad/09-dernel.md) licencia operativa; [dernelización](../manifesto/horizonte-dernelizacion.md) continuidad y fronteras; NA-0037 y NA-0027 exigen ausencia de bypass y aplicación efectiva.
+
+**Límites y contraste:** Probar identidad efectiva de invocación, suplantación, destinos obsoletos, revocación y ausencia de bypass. No se fija ABI, formato, renovación por sesión ni mecanismo de intercepción; Linux vanilla no garantiza esa exclusividad.
+
+**Estado y evidencia:** recuperación directa del tramo disponible; propuesta asistida registrada editorialmente, sin aceptación específica del autor ni evidencia experimental. Evidencia: diálogo técnico disponible y contraste documental de los destinos citados; no se publica transcripción.
+
+### NA-0039 — Excepción homeostática y suministro
+
+**Fecha y procedencia:** 09-12-2026, diálogo directo sobre dernelización y SEMIX; registro 10-12-2026. **Premisa del autor:** Un binario compatible, incluso con declaración telemétrica, pero sin consentimiento de Trilobytes debe ser contenido y abortado por las capas sin desestabilizar el sistema; caso de suministro comprometido.
+
+**I:** No es necesario clasificar previamente el binario como malware para rechazar una actividad no legitimada. Separar contención reglada de inferencia retrospectiva por Alfabeth; una aplicación autorizada también puede ser comprometida y su consentimiento no legitima cada acción.
+
+**Conexiones:** [dernelización](../manifesto/horizonte-dernelizacion.md) distingue reporte y homeostasis; [testigos](../manifesto/horizonte-testigos-semix.md) fundamenta Reaction; NA-0034, NA-0030 y NA-0038 conectan inferencia posterior, suministro y resolución.
+
+**Límites y contraste:** Probar contención, recursos liberados, operaciones pendientes, efectos parciales y recuperación. No garantiza reversión de efectos ni detección universal; no se acredita aborto seguro.
+
+**Estado y evidencia:** recuperación directa del tramo disponible; propuesta asistida registrada editorialmente, sin aceptación específica del autor ni evidencia experimental. Evidencia: diálogo técnico disponible y contraste documental de los destinos citados; no se publica transcripción.
+
+### NA-0040 — Metacontrato y soberanía de autoría
+
+**Fecha y procedencia:** 09-12-2026, diálogo directo sobre dernelización y SEMIX; registro 10-12-2026. **Premisa del autor:** Incluso con consentimiento, la ausencia de metacontrato telemétrico provoca excepción; si se acredita desarrollo por el propietario, la soberanía de la identidad asume dicho contrato.
+
+**I:** Distinguir observación inherente, tratamiento contractual y comunicación interdominios. La autoría soberana podría suplir el metacontrato, no el consentimiento (inferencia pendiente de confirmación). Herencia contractual en SEMIX es candidata, no permiso general.
+
+**Conexiones:** [dernelización](../manifesto/horizonte-dernelizacion.md) distingue observación y exportación; [SEMIX](../lenguajes/semix/README.md) separa framework y resolución; NA-0032 y NA-0033 conservan rectificación sobre observación y proyección telemétrica.
+
+**Límites y contraste:** Contrastar ausencia de contrato, autoría acreditada y consentimiento por separado; precisar finalidad y alcance del contrato asumido. Irregularidad contractual interna no equivale a ilicitud jurídica; no confundir tratamiento con exportación.
+
+**Estado y evidencia:** recuperación directa del tramo disponible; propuesta asistida registrada editorialmente, sin aceptación específica del autor ni evidencia experimental. Evidencia: diálogo técnico disponible y contraste documental de los destinos citados; no se publica transcripción.
+
+### NA-0041 — MGXFramework y continuidad de procedencia
+
+**Fecha y procedencia:** 09-12-2026, diálogo directo sobre dernelización y SEMIX; registro 10-12-2026. **Premisa del autor:** MGXFramework v0.1 es denominación inicial del framework SEMIX con acreditación implícita de autoría; compilación genera binario compatible con Linux condicionado a dependencias, archivo objeto contractual y certificado del usuario desarrollador; carpetas auxiliares para Reaction aún abiertas.
+
+**I:** Vincular criptográficamente los tres objetos para detectar sustituciones; distinguir generación, transporte, almacenamiento e interpretación de Reaction; estudiar interfaz abstracta de emisión y trazabilidad de dependencias, compilaciones e intervenciones de Alfabeth sin borrar autoría previa. Compatibilidad bidireccional como objetivo, no resultado.
+
+**Conexiones:** [SEMIX](../lenguajes/semix/README.md) separa lenguaje, framework y máquina; [dernelización](../manifesto/horizonte-dernelizacion.md) fundamenta continuidad de ecosistema; [testigos](../manifesto/horizonte-testigos-semix.md) fundamenta almacenamiento y evidencia; NA-0010 y NA-0040.
+
+**Límites y contraste:** Probar sustitución de objetos, atribución y ejecución convencional con dependencias. No se decide cuarto objeto, extensiones, gramática, relación con Zamework ni formato criptográfico. Certificado no garantiza seguridad ni autoría intelectual por sí solo.
+
+**Estado y evidencia:** recuperación directa del tramo disponible; propuesta asistida registrada editorialmente, sin aceptación específica del autor ni evidencia experimental. Evidencia: diálogo técnico disponible y contraste documental de los destinos citados; no se publica transcripción.
+
+### NA-0042 — Testigo independiente y laboratorio mínimo
+
+**Fecha y procedencia:** 09-12-2026, diálogo directo sobre dernelización y SEMIX; registro 10-12-2026. **Premisa del autor:** SEMIX habilita ID–Action–Reaction; ID identifica, Action expresa actividad y Reaction testimonia lo sucedido; implementación todavía abierta.
+
+**I:** Distinguir Reaction autodeclarado de observación independiente sin añadir campos constitutivos. Una escritura que devuelve seis bytes no acredita persistencia. Estudiar instrumentación, trazas, correlación y registros verificables; empezar con C o Go y operación inocua antes de diseñar gramática. Secuencia candidata: operación, testigo, contraste, ActionNN/TT, contratos, acreditación, entorno y objetos de compilación.
+
+**Conexiones:** [testigos](../manifesto/horizonte-testigos-semix.md) exige evidencia comparable; [SEMIX](../lenguajes/semix/README.md) no fija runtime; NA-0004, NA-0035 y NA-0036 conectan evidencia y resolución unitaria.
+
+**Límites y contraste:** Probar discrepancias, fallo de escritura, persistencia y límites de observación. No se elige eBPF ni tecnología obligatoria; no se modifica camino crítico vanilla/SysVinit. Ejemplo ilustrativo, no ensayo.
+
+**Estado y evidencia:** recuperación directa del tramo disponible; propuesta asistida registrada editorialmente, sin aceptación específica del autor ni evidencia experimental. Evidencia: diálogo técnico disponible y contraste documental de los destinos citados; no se publica transcripción.
+
+### NA-0043 — Dimensiones del ID y vigencia contractual
+
+**Fecha y procedencia:** 09–10-12-2026, diálogo directo sobre dernelización y SEMIX; registro 10-12-2026. **Premisa del autor:** ID provisional declarado por el autor: nombre, proveedor, desarrollador, mantenedor, versión, fecha de creación, fecha de última actualización, hash o firma del binario; el 10-12 añade número de licencia y fecha de expiración o revocación.
+
+**I:** Clasificación candidata identificativa, relacional, temporal, material y de vigencia contractual; vincular Reaction histórico con versión/binario efectivo. Distinguir declaración y acreditación de identidad, hash y firma. Una licencia expirada o revocada podría motivar excepción aun con consentimiento e integridad.
+
+**Conexiones:** [testigos](../manifesto/horizonte-testigos-semix.md) relaciona ID y evidencia; [Dernel](../identidad/09-dernel.md) distingue licencia operativa y revocación; NA-0011 conserva rectificación de competencia de relicenciamiento; NA-0040 y NA-0041 conectan legitimidad y procedencia.
+
+**Límites y contraste:** No equiparar licencia de software con permiso operativo ni inferir revocabilidad de derechos libres; representar licencias perpetuas, revocaciones sobrevenidas y autoridad competente queda abierto. No decidir hash y firma simultáneos, cardinalidad ni campos nuevos.
+
+**Estado y evidencia:** recuperación directa del tramo disponible; propuesta asistida registrada editorialmente, sin aceptación específica del autor ni evidencia experimental. Evidencia: diálogo técnico disponible y contraste documental de los destinos citados; no se publica transcripción.
+
+**Registro de avance — 10-12-2026:** NA-0038–NA-0043, 43 registros temáticos según recuento acumulado. Cotejo del cuaderno (blob d30fd2de1a6e5dd3a24453e442b46e975b68943c) y documentos enlazados; diálogo directo disponible del 09–10-12 y recuperación parcial complementaria. Sin acceso íntegro a otras conversaciones ni a Alfazeth. Se mantienen las rectificaciones anteriores, sin modificar postulados ni acreditar ensayos. Solo se actualiza este cuaderno.
