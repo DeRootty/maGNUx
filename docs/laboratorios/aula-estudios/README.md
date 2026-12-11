@@ -59,6 +59,28 @@ Premisas del autor en maduración: xMETUpeD levanta host y tabla inicial en plan
 
 No se acredita identidad arquitectónica, motivación histórica exclusiva de Dalvik ni superioridad de maGNUx. No se ha auditado el código ni aprobado dependencias. Se mantiene la prioridad SysVinit → sysBinit → sysXinit; la secuencia detallada de estos últimos queda pendiente de actualizar en su plan específico.
 
+## Ruta de investigación — Android y propiedad distributiva (11-12-2026)
+
+**Objetivo del autor:** delimitar qué hace especial a Android y estudiar su integración mediante la propiedad distributiva de xGNUpeD, evitando fragmentar innecesariamente el kernel común. Cuestionar la atribución permanente de autoridad constitutiva al fabricante sobre el sistema operativo; distinguir propiedad del metal, autoría del hardware y autoridad operativa. No presupone que todo dispositivo permita sustituir su sistema.
+
+| Etapa | Objeto de investigación | Resultado documental esperado |
+|---|---|---|
+| 1 | Procedencia, disponibilidad y licencias | Inventario por componente, revisión y archivo; distinguir AOSP, extensiones propietarias y firmware |
+| 2 | Kernel Android, GKI, configuración, drivers y ABI | Diferencias frente a Linux vanilla; capacidades comunes y requisitos específicos |
+| 3 | Bionic, init, Binder, HAL, ART/DEX y framework | Mapa de dependencias y especialización del userland |
+| 4 | SELinux, seccomp, UID, arranque verificado y bootloader | Fronteras de autoridad, raíces de confianza, restricciones del fabricante y posibilidades de control por el propietario |
+| 5 | Termux, Waydroid y mecanismos de compatibilidad | Contrastar ejecución de aplicaciones con integración de un entorno Android completo |
+| 6 | Propiedad distributiva de xGNUpeD | Hipótesis de integración, interfaces necesarias, incompatibilidades y pruebas futuras; distinguir mecanismos de políticas |
+| 7 | Contraste experimental | Fijar hardware y revisiones, comprobar arranque, servicios, aislamiento y coexistencia antes de acreditar resultados |
+
+Fuentes iniciales: [AOSP](https://android.googlesource.com/), [licencias AOSP](https://source.android.com/docs/setup/contribute/licenses), [kernel común Android](https://android.googlesource.com/kernel/common/), [GKI](https://source.android.com/docs/core/architecture/kernel/generic-kernel-image), [Verified Boot](https://source.android.com/docs/security/features/verifiedboot), [Samsung Open Source](https://opensource.samsung.com/), [Waydroid](https://github.com/waydroid/waydroid).
+
+**Filtro de licencia previo a cualquier trasplante:** Apache-2.0 predomina en AOSP; el kernel Linux se publica bajo GPL-2.0-only con las excepciones aplicables y Bionic contiene licencias diversas, incluidas BSD. Verificar cada archivo y dependencia. Apache-2.0 y GPL-2.0-only no son compatibles para una misma obra derivada combinada; estudiar interfaces independientes y reimplementación lícita sin presumir autorización. La ausencia de fuente pública no implica prohibición general de lectura de documentación pública. No se acredita auditoría jurídica ni disponibilidad del código propietario.
+
+**Investigación transversal:** mantener el inventario de ingenierías paralelas, incluyendo [systemd](https://github.com/systemd/systemd) como referente de supervisión, unidades, dependencias y recuperación; estudiar individualmente cada factor, registrar novedades relevantes y evitar adopciones por analogía. La hipótesis de un gobierno del sistema constituido por etapas no equivale a demostrar que systemd carece de toda forma de soberanía. La vigilancia periódica queda pendiente de concretar.
+
+Los pormenores se desarrollarán conforme avance la investigación. No se aprueba una implementación, dependencia ni cambio de licencia. Se conserva la prioridad SysVinit → sysBinit → sysXinit y la acreditación inicial Linux vanilla hasta login.
+
 ## Método y evidencia
 
 Aplicar la ficha de factorización existente: necesidad, versión/commit, archivo, entradas/salidas, efectos, equivalencia y diferencia, competencia, licencia, prueba y decisión. Distinguir estudio, adaptación, composición y desarrollo original. Verificar licencias por archivo y dependencias antes de incorporar código; OpenJDK emplea GPLv2 y excepción Classpath donde corresponde, no una licencia uniforme para todo componente. Véase [política IA](../../../LICENSING-AI.md).
