@@ -68,6 +68,11 @@ Se mantiene la clasificación [H/D/A/I/P/E/T y R](metodologia-investigacion.md#2
 | [NA-0041](#na-0041--mgxframework-y-continuidad-de-procedencia) | MGXFramework y continuidad de procedencia | Diálogo directo, 09–10-12 | Propuesta; contraste pendiente |
 | [NA-0042](#na-0042--testigo-independiente-y-laboratorio-mínimo) | Testigo independiente y laboratorio mínimo | Diálogo directo, 09–10-12 | Propuesta; contraste pendiente |
 | [NA-0043](#na-0043--dimensiones-del-id-y-vigencia-contractual) | Dimensiones del ID y vigencia contractual | Diálogo directo, 09–10-12 | Propuesta; contraste pendiente |
+| [NA-0044](#na-0044--constitución-criptográfica-y-autonomía-operativa) | Constitución criptográfica y autonomía operativa | Diálogo 10-12; R complementaria | Propuesta; contraste pendiente |
+| [NA-0045](#na-0045--conmutación-protegida-y-operaciones-pendientes) | Conmutación protegida y operaciones pendientes | Diálogo 10-12; R complementaria | Propuesta; contraste pendiente |
+| [NA-0046](#na-0046--bytecode-y-estabilidad-de-significado) | Bytecode y estabilidad de significado | Diálogo 10-12; R complementaria | Propuesta; contraste pendiente |
+| [NA-0047](#na-0047--soberanía-virtual-y-compatibilidad-dernelizada) | Soberanía virtual y compatibilidad dernelizada | Diálogo 10-12; R complementaria | Propuesta; contraste pendiente |
+| [NA-0048](#na-0048--homeostasis-del-método-de-colaboración) | Homeostasis del método de colaboración | Diálogo 10-12; R complementaria | Propuesta; contraste pendiente |
 
 ### NA-0001 — Simetría y punto cero
 
@@ -498,3 +503,75 @@ En cada revisión anotar fecha, conversaciones y versiones realmente examinadas,
 **Estado y evidencia:** recuperación directa del tramo disponible; propuesta asistida registrada editorialmente, sin aceptación específica del autor ni evidencia experimental. Evidencia: diálogo técnico disponible y contraste documental de los destinos citados; no se publica transcripción.
 
 **Registro de avance — 10-12-2026:** NA-0038–NA-0043, 43 registros temáticos según recuento acumulado. Cotejo del cuaderno (blob d30fd2de1a6e5dd3a24453e442b46e975b68943c) y documentos enlazados; diálogo directo disponible del 09–10-12 y recuperación parcial complementaria. Sin acceso íntegro a otras conversaciones ni a Alfazeth. Se mantienen las rectificaciones anteriores, sin modificar postulados ni acreditar ensayos. Solo se actualiza este cuaderno.
+
+### NA-0044 — Constitución criptográfica y autonomía operativa
+
+**Fecha y procedencia:** 10-12-2026, diálogo sobre arquitectura soberana y método; registro 11-12-2026. Recuperación directa del tramo disponible y parcial complementaria (R).
+
+**Premisa del autor:** xGNUpeD constituye criptografía por sesión después de que xMETUpeD levante semiosis, evitando política prematura en el kernel conforme a Unix. xMETUpeD no debe consultar COMM por cada Action; Dernel sirve a Trilobytes.
+
+**I e historial:** Separar constitución y utilización operativa; vista de bajo nivel exclusiva de xMETUpeD y vista compatible del Dernel como propuesta inicial. Proteger referencia material, no necesariamente significado de Action. La explicación asistida por competencia comunicativa se complementa con la razón Unix del autor. NA-0047 restringe la propuesta de dos tablas.
+
+**Conexiones:** [xGNUpeD](../identidad/07-xgnuped.md) delimita COMM; [dernelización](../manifesto/horizonte-dernelizacion.md) fija exposición exclusiva. NA-0037 y NA-0038.
+
+**Límites y contraste:** No se decide si Dernel establece o expone la vista, ni acceso interno protegido. Cifrado no basta para autenticar o autorizar. No retirar criptografía legítima de Linux. Contrastar autonomía, revocación y bypass.
+
+**Estado y evidencia:** registro editorial; validación específica del autor pendiente. Evidencia de diálogo y contraste documental, sin ensayo ni resultado experimental.
+
+### NA-0045 — Conmutación protegida y operaciones pendientes
+
+**Fecha y procedencia:** 10-12-2026, diálogo sobre arquitectura soberana y método; registro 11-12-2026. Recuperación directa del tramo disponible y parcial complementaria (R).
+
+**Premisa del autor:** El autor identifica transición y operaciones pendientes como riesgo crítico.
+
+**I e historial:** Peer-in como semáforo de admisión; transición como Action contractual: restringir nuevas invocaciones, resolver pendientes, acreditar interfaz protegida, conmutar y verificar exclusividad; Reaction testimonia. Dependencia constitutiva no implica dependencia operativa permanente.
+
+**Conexiones:** [resolución peer](../arquitectura/resolucion-peer.md) aporta admisión; [dernelización](../manifesto/horizonte-dernelizacion.md) fija frontera. NA-0035, NA-0036, NA-0039 y NA-0044.
+
+**Límites y contraste:** Secuencia candidata, no protocolo atómico demostrado. Contrastar concurrencia, operaciones no detenibles, rutas alternativas, fallo y recuperación sin perder control ni reabrir accesos indebidos.
+
+**Estado y evidencia:** registro editorial; validación específica del autor pendiente. Evidencia de diálogo y contraste documental, sin ensayo ni resultado experimental.
+
+### NA-0046 — Bytecode y estabilidad de significado
+
+**Fecha y procedencia:** 10-12-2026, diálogo sobre arquitectura soberana y método; registro 11-12-2026. Recuperación directa del tramo disponible y parcial complementaria (R).
+
+**Premisa del autor:** Peer-in/out-task fundamenta VM; SEMIX soberano compila a bytecode y compatible a binario con capacidad soberana desacoplada en librerías y contratos. Repertorio basado en interfaz no cifrada del kernel, por madurar. Bajo nivel semiótico e intermedio respecto al silicio.
+
+**I e historial:** Distinguir instrucción semiótica estable e invocación material protegida; resolución dinámica podría evitar recompilar Action por sesión. Dos referencias de nivel, no anillos físicos. Propuesta inicial de tabla de bajo nivel condicionada por NA-0047.
+
+**Conexiones:** [resolución peer](../arquitectura/resolucion-peer.md) aporta cinta y registros; [máquina semiótica](../lenguajes/semix/maquina-semiotica.md) distingue lenguaje, runtime y autorización. NA-0010, NA-0036, NA-0041, NA-0044.
+
+**Límites y contraste:** No se fija ISA virtual, formato, intérprete ni completitud de Turing. No se presupone que una syscall sea instrucción suficiente ni equivalencia de modalidades. Contrastar semántica y estabilidad entre sesiones.
+
+**Estado y evidencia:** registro editorial; validación específica del autor pendiente. Evidencia de diálogo y contraste documental, sin ensayo ni resultado experimental.
+
+### NA-0047 — Soberanía virtual y compatibilidad dernelizada
+
+**Fecha y procedencia:** 10-12-2026, diálogo sobre arquitectura soberana y método; registro 11-12-2026. Recuperación directa del tramo disponible y parcial complementaria (R).
+
+**Premisa del autor:** Toda soberanía sostenida por VM; modo compatible requiere servicios dernelizados. Acceso directo al kernel encuentra criptografía; acceso directo a VM no requiere servicios de tabla de asignación.
+
+**I e historial:** Dernelización como ingeniería de compatibilidad y VM como ingeniería de soberanía. Rectificar dependencia de la tabla de compatibilidad en vía soberana; no elimina controles de legitimidad ni materialización ante kernel protegido.
+
+**Conexiones:** [máquina semiótica](../lenguajes/semix/maquina-semiotica.md) distingue resolución y autoridad; [dernelización](../manifesto/horizonte-dernelizacion.md) preserva ecosistema y frontera. NA-0037, NA-0038, NA-0044 y NA-0046.
+
+**Límites y contraste:** No se decide mecanismo interno VM–kernel ni se afirma ausencia de toda correspondencia interna. Contrastar acceso no autorizado a VM, aislamiento, contratos efectivos y autonomía de xMETUpeD.
+
+**Estado y evidencia:** registro editorial; validación específica del autor pendiente. Evidencia de diálogo y contraste documental, sin ensayo ni resultado experimental.
+
+### NA-0048 — Homeostasis del método de colaboración
+
+**Fecha y procedencia:** 10-12-2026, diálogo sobre arquitectura soberana y método; registro 11-12-2026. Recuperación directa del tramo disponible y parcial complementaria (R).
+
+**Premisa del autor:** El autor solicita ordenar inferencias en cuaderno, evitar dispersión y advertir degradación del razonamiento.
+
+**I e historial:** Separar inferencia principal de derivaciones secundarias; detectar pérdida de contexto, reiteración de errores rectificados, contradicciones, falta de procedencia y saturación. Recuperar corpus y contrastar antes de atribuir degradación a recursos del modelo. Revisión independiente como contraste, no autoridad automática.
+
+**Conexiones:** [método](metodologia-investigacion.md) separa proponente, verificador y autoridad; NA-0003 y NA-0008 conectan hélice metodológica y revisión independiente.
+
+**Límites y contraste:** No hay monitorización infalible ni garantía de detectar todos los errores. No deducir cambio de herramientas sin evidencia comparativa. Contrastar errores observables y conservación de rectificaciones; no función implementada de Alfa.
+
+**Estado y evidencia:** registro editorial; validación específica del autor pendiente. Evidencia de diálogo y contraste documental, sin ensayo ni resultado experimental.
+
+**Registro de avance — 11-12-2026:** NA-0044–NA-0048; 48 registros temáticos. Base del cuaderno: blob e05eb6b699026231d7027fdf44c2476c3e2d45fc. Cotejados resolución peer, dernelización, xGNUpeD, máquina semiótica y metodología. Sin acceso íntegro a otras conversaciones ni a Alfazeth. Solo se modifica cuaderno e índice interno; no se modifican postulados ni se acredita implementación.
