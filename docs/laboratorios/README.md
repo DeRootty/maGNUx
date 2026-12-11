@@ -34,3 +34,7 @@ No se extrapolan resultados de Gentoo a las otras distribuciones ni se presupone
 ## Convergencia documental — 05-12-2026
 
 [Zalackware Rn](../../zalty/zalackware/README.md) · [Constitución LFS–Slackware](../../zalty/reingenieria/constitucion-userland/README.md) · [Ingeniería relacional](../relaciones/README.md). La preparación documental conecta los laboratorios con el Aula III sin confundir su numeración con los grados Rn, los anillos o las aulas. La ejecución sigue pendiente.
+
+## Aula de Estudios transversal
+
+[Ingenierías paralelas y no fragmentación sistémica](aula-estudios/README.md): catálogo de referentes y preguntas de contraste, incluido OpenJDK/HotSpot. No constituye dependencias ni altera la prioridad de arranque.
