@@ -67,6 +67,10 @@ Linux vanilla intenta iniciar userland y puede entrar en pánico si no hay init 
 
 La prioridad se mantiene en acreditar la semilla Linux vanilla + SysVinit, diseccionarla y constituir xMETUpeD. El autor delimita la alternativa de recuperación basal en [KernelPanicShut](../../../docs/arquitectura/kernel-panic-shut.md): recuperar GRUB con kps#_ ante falta de init/xMETUpeD o fallo basal sin ROOT. Estudiar mecanismos existentes antes de un parche mínimo configurable; el rescate por reinicio no conserva el kernel vivo. No convertir una posible vía de rescate en initramfs semiótico en nuevo objetivo previo. Solo cuando sean asequibles los resultados constitutivos se estudiará su [encapsulación distributiva](../../zalackware/encapsulaciones-testigo.md), opcional. Se permite initramfs convencional si la semilla lo requiere.
 
+## Plan de estudios sysXinit — 11-12-2026
+
+[Factorización de SysVinit por competencias](../../../docs/laboratorios/aula-estudios/sysxinit.md): disección y trasplante en cuatro clases con interfaces originales, equivalencia de comportamiento antes de especializar. No altera la prioridad de la semilla ni la primera mutación hardware ROOT.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../README.md)
