@@ -45,3 +45,7 @@ La continuidad de aplicaciones conduce a precisar la dernelización: el kernel e
 La compatibilidad de las aplicaciones convencionales sigue siendo el objetivo: preservar las interfaces que necesitan sin permitir una interlocución que eluda la frontera protegida. Linux vanilla es el punto de partida experimental, no una realización actual de ese modo. La mediación de syscalls, ABI, memoria compartida y demás interfaces requiere investigación; no se ha elegido un mecanismo ni demostrado compatibilidad. El autor contempla proponer a los desarrolladores de Linux adaptaciones frontera que suavicen el acoplamiento. Primero se contrastarán los mecanismos existentes y se justificarán las carencias; no se presupone aceptación upstream ni un fork.
 
 La [resolución peer en xMETUpeD](../arquitectura/resolucion-peer.md) aporta el fundamento de trabajo interpretativo de esta separación. La protección y el frontend son objetivos arquitectónicos, no hitos ya acreditados ni cambios del camino crítico inicial.
+
+## Continuación del 11-12-2026
+
+[Constitución soberana](horizonte-constitucion-soberana.md): host único, guest, tabla inicial xMETUpeD, transformación COMM, vía soberana sin tabla de compatibilidad y excepciones de ejecución. Esta precisión complementa la frontera de exposición; implementación pendiente.
