@@ -575,3 +575,21 @@ En cada revisión anotar fecha, conversaciones y versiones realmente examinadas,
 **Estado y evidencia:** registro editorial; validación específica del autor pendiente. Evidencia de diálogo y contraste documental, sin ensayo ni resultado experimental.
 
 **Registro de avance — 11-12-2026:** NA-0044–NA-0048; 48 registros temáticos. Base del cuaderno: blob e05eb6b699026231d7027fdf44c2476c3e2d45fc. Cotejados resolución peer, dernelización, xGNUpeD, máquina semiótica y metodología. Sin acceso íntegro a otras conversaciones ni a Alfazeth. Solo se modifica cuaderno e índice interno; no se modifican postulados ni se acredita implementación.
+
+### NA-0049 — Autoridad constitutiva y fabricante (11-12-2026)
+
+**Premisa del autor:** cuestionar soberanía del fabricante sobre el OS; estudiar Android distributivamente. **Inferencia:** separar autoría, propiedad y raíces de confianza; seguridad no equivale a exclusividad del fabricante. **Contraste:** firmware, desbloqueo y licencias por dispositivo; no universalizar Android. [Consolidación](../manifesto/horizonte-constitucion-soberana.md). Pendiente de validación; diálogo, no ensayo.
+
+### NA-0050 — Host y autoridad de ejecución (11-12-2026)
+
+**Premisa del autor:** host soberano único, guest, tabla inicial xMETUpeD y transformación peer-out por COMM. **Inferencia:** capacidad no equivale a autoridad; preservar significado de instrucción frente a materialización. **Contraste:** bypass, transición, aislamiento y procedencia; no se decide referencias frente a código. [Consolidación](../manifesto/horizonte-constitucion-soberana.md). Pendiente de validación; diálogo, no ensayo.
+
+### NA-0051 — Identidades y procedencia (11-12-2026)
+
+**Premisa del autor:** R homeostática, DER humana privilegiada no delegada, Alfabeth siempre delegada. **Inferencia:** sesión DER no sustituye identidad R; distinguir origen de Action y Reaction. **Contraste:** autenticación, concurrencia, delegación y sesiones RALFA; no fijar DERALFA. [Consolidación](../manifesto/horizonte-constitucion-soberana.md). Pendiente de validación; diálogo, no ensayo.
+
+### NA-0052 — Intermediación y fricción en hélice (11-12-2026)
+
+**Premisa del autor:** Alfabeth intermedia si habilitada, RALFA advierte si no; ignorar advertencias puede desestabilizar; minimizar fricciones en hélice. **Inferencia:** homeostasis no depende de IA; correlacionar advertencia, decisión y fallo, sin presumir causalidad; reducir intervenciones sin menoscabar soberanía. **Contraste:** fallos pese a recomendaciones, falsas alarmas, recuperación y conflictos irreversibles. [Consolidación](../manifesto/horizonte-constitucion-soberana.md). Pendiente de validación; diálogo, no ensayo.
+
+**Registro 11-12-2026:** 52 registros temáticos. Recuperación del diálogo accesible, no auditoría de todas las conversaciones. Publicación editorial autorizada, no aprobación automática de inferencias.
