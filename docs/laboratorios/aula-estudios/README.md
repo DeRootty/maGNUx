@@ -42,6 +42,23 @@ Premisas del autor en maduración: xMETUpeD levanta host y tabla inicial en plan
 - [Linux Security Modules](https://docs.kernel.org/security/lsm.html), [seccomp](https://docs.kernel.org/userspace-api/seccomp_filter.html) y [eBPF](https://docs.kernel.org/bpf/): mediación, verificación y límites de ejecución; no equivalen a la máquina SEMIX.
 - [WebAssembly](https://webassembly.github.io/spec/core/): otra referencia de bytecode, validación e interfaces de importación; no concede aislamiento absoluto ni acceso soberano al metal.
 
+## Android/AOSP — convergencia arquitectónica (11-12-2026)
+
+**Observación del autor:** el estudio de Termux conduce a reconocer que maGNUx ha llegado independientemente a problemas ya abordados por Android: ejecución virtual y nativa sobre Linux, mediación de recursos y prevención de escaladas de autoridad no autorizadas. Investigar antes de duplicar ingeniería, conforme al principio de no fragmentación sistémica.
+
+**Contraste documental:** [arquitectura Android](https://developer.android.com/guide/platform), [sandbox de aplicaciones](https://source.android.com/docs/security/app-sandbox) y [seguridad del kernel](https://source.android.com/docs/security/overview/kernel-security). Dalvik/ART proporciona ejecución de bytecode; el aislamiento de código nativo y gestionado se apoya en mecanismos del kernel (UID, SELinux, seccomp). No atribuir a la máquina virtual por sí sola la prevención de escaladas ni equiparar permisos Android a contratos semióticos.
+
+**Itinerario posterior a sysXinit:**
+
+- [init](https://android.googlesource.com/platform/system/core/+/refs/heads/main/init/): arranque, servicios y credenciales.
+- [ART](https://android.googlesource.com/platform/art/): bytecode DEX, despacho y ejecución nativa; contrastar con OpenJDK.
+- [Binder](https://source.android.com/docs/core/architecture/ipc/binder-overview) y [HAL](https://source.android.com/docs/core/architecture/hal): mediación de servicios, identidad del solicitante y acceso material.
+- [SELinux](https://source.android.com/docs/security/features/selinux), [kernel Android](https://source.android.com/docs/core/architecture/kernel) y [Termux](https://github.com/termux/termux-app): fronteras efectivas, políticas, diferencias respecto de Linux vanilla y límites de compatibilidad.
+
+**Pregunta de investigación:** qué factores pueden reutilizarse para el host soberano, la dernelización y la prevención de usurpación de competencias; qué falta para ID–Action–Reaction, testimonio y hélice. Separar mecanismos Linux existentes, configuración Android y modificaciones específicas antes de justificar código nuevo.
+
+No se acredita identidad arquitectónica, motivación histórica exclusiva de Dalvik ni superioridad de maGNUx. No se ha auditado el código ni aprobado dependencias. Se mantiene la prioridad SysVinit → sysBinit → sysXinit; la secuencia detallada de estos últimos queda pendiente de actualizar en su plan específico.
+
 ## Método y evidencia
 
 Aplicar la ficha de factorización existente: necesidad, versión/commit, archivo, entradas/salidas, efectos, equivalencia y diferencia, competencia, licencia, prueba y decisión. Distinguir estudio, adaptación, composición y desarrollo original. Verificar licencias por archivo y dependencias antes de incorporar código; OpenJDK emplea GPLv2 y excepción Classpath donde corresponde, no una licencia uniforme para todo componente. Véase [política IA](../../../LICENSING-AI.md).
