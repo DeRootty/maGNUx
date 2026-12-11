@@ -8,6 +8,10 @@ Fecha: 11-12-2026. Catálogo inicial de investigación, no dependencias aprobada
 
 Evitar la fragmentación sistémica es un pilar de maGNUx. Investigar las ingenierías existentes antes de constituir otras, identificar factores reutilizables y justificar los nuevos. No confundir diversidad de implementaciones con fragmentación innecesaria; el aislamiento requerido por seguridad no es redundancia prescindible. La investigación puede ser distribuida sin fragmentar el resultado.
 
+## Plan de estudios prioritario
+
+[Estudio I — sysXinit: factorización de SysVinit por competencias](sysxinit.md). Primero acreditar la semilla hasta login; después disección, trasplante en cuatro clases y contraste de comportamiento. OpenJDK y los demás referentes permanecen como líneas posteriores o complementarias.
+
 ## Referentes ya discutidos
 
 | Referente y fuente primaria | Factor a estudiar | Límite del paralelo |
