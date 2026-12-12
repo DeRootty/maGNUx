@@ -603,3 +603,13 @@ En cada revisión anotar fecha, conversaciones y versiones realmente examinadas,
 **Contraste y límites:** seguridad no garantizada por lenguaje; medir recursos, equivalencia, aislamiento y madurez del motor; sin elección definitiva de Dernel/Trilobytes inicial, sin ensayos ni umbrales fijados. [Plan sysXinit](../laboratorios/aula-estudios/sysxinit.md), [SEMIX](../lenguajes/semix/README.md), [constitución soberana](../manifesto/horizonte-constitucion-soberana.md). Evidencia: diálogo directo y aprobación expresa del 12-12-2026, no acreditación experimental.
 
 **Registro 12-12-2026:** 53 registros temáticos; actualización autorizada de hoja de ruta e inferencia NA-0053.
+
+### NA-0054 — Dureza semiótica y justificación del motor (12-12-2026)
+
+**Premisa del autor:** comprender Android y la máquina que ejecuta Kotlin; demostrar ventajas semióticas de SEMIX frente a motores existentes cambiando la lógica del programa, sin presumir dureza.
+
+**Inferencia asistida autorizada para publicación:** distinguir programar la semiosis y ejecutar semióticamente; contrastar motor existente, adaptado y propio con iguales requisitos, lógica auxiliar, legitimidad, fidelidad Reaction, elusión y coste. Perfiles ART como precedente de realimentación, no equivalencia con hélice. Priorizar reutilización si satisface requisitos.
+
+**Límites:** hipótesis y programa de contraste, no superioridad ni necesidad de motor propio demostradas; no confundir Kotlin, ART y seguridad Android. Licencias y revisiones pendientes de auditoría. [SEMIX](../lenguajes/semix/README.md), [programa experimental](../lenguajes/semix/programa-experimental.md), [Aula](../laboratorios/aula-estudios/README.md). Evidencia: diálogo directo y autorización editorial; sin ensayo.
+
+**Registro 12-12-2026:** 54 registros temáticos.
