@@ -593,3 +593,13 @@ En cada revisión anotar fecha, conversaciones y versiones realmente examinadas,
 **Premisa del autor:** Alfabeth intermedia si habilitada, RALFA advierte si no; ignorar advertencias puede desestabilizar; minimizar fricciones en hélice. **Inferencia:** homeostasis no depende de IA; correlacionar advertencia, decisión y fallo, sin presumir causalidad; reducir intervenciones sin menoscabar soberanía. **Contraste:** fallos pese a recomendaciones, falsas alarmas, recuperación y conflictos irreversibles. [Consolidación](../manifesto/horizonte-constitucion-soberana.md). Pendiente de validación; diálogo, no ensayo.
 
 **Registro 11-12-2026:** 52 registros temáticos. Recuperación del diálogo accesible, no auditoría de todas las conversaciones. Publicación editorial autorizada, no aprobación automática de inferencias.
+
+### NA-0053 — Lenguajes por criticidad y acreditación SEMIX (12-12-2026)
+
+**Premisa del autor:** sysBinit/sysXinit en C; xMETUpeD estable Rust por criticidad; xGNUpeD Go; Dernel y Trilobytes inicial Go o Rust sin decidir; Trilobytes finalmente SEMIX tras madurez razonable y depuración del motor. Rectifica el traslado generalizado a Go del 11-12.
+
+**Inferencia asistida aprobada expresamente por el autor:** Rust prioriza seguridad de memoria y control de recursos sin recolector obligatorio en xMETUpeD; Go encaja con concurrencia y comunicación de xGNUpeD; decidir Dernel tras disección; Go/Rust instrumentales en Trilobytes. Sostener el entorno de usuario mediante SEMIX constituye hito de acreditación de la máquina semiótica.
+
+**Contraste y límites:** seguridad no garantizada por lenguaje; medir recursos, equivalencia, aislamiento y madurez del motor; sin elección definitiva de Dernel/Trilobytes inicial, sin ensayos ni umbrales fijados. [Plan sysXinit](../laboratorios/aula-estudios/sysxinit.md), [SEMIX](../lenguajes/semix/README.md), [constitución soberana](../manifesto/horizonte-constitucion-soberana.md). Evidencia: diálogo directo y aprobación expresa del 12-12-2026, no acreditación experimental.
+
+**Registro 12-12-2026:** 53 registros temáticos; actualización autorizada de hoja de ruta e inferencia NA-0053.
