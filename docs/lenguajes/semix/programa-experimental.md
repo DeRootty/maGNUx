@@ -29,3 +29,17 @@ Aula I GCC: frontends, tipos, compilación, enlace, ABI, representación interme
 > Navegación: [Inicio de maGNUx](../../../README.md)
 
 <!-- magnux:navigation:end -->
+
+## Contraste de dureza semiótica — 12-12-2026
+
+Propuesta autorizada para publicación; ensayos pendientes. Ampliar SX-P05 a JVM/ART, además de Wasm/WASI. Realizar la misma práctica ID–Action–Reaction con requisitos equivalentes en (A) motor existente sin modificar, lógica y bibliotecas de aplicación; (B) motor existente adaptado; (C) motor experimental SEMIX, cuando exista. Registrar también mediación del host y mecanismos externos, sin atribuir al motor garantías de otra capa. No exigir construir C si A o B satisfacen los requisitos.
+
+| Dimensión | Evidencia candidata |
+|---|---|
+| Lógica auxiliar | Código, dependencias y configuración adicionales |
+| Legitimidad contractual | Permiso, denegación y revocación verificables |
+| Reaction | Fidelidad, procedencia y contraste con testigos independientes |
+| Elusión | Pruebas negativas de rutas alternativas, incluyendo código nativo cuando proceda |
+| Coste | Recursos, latencia, complejidad y mantenimiento |
+
+Fijar versiones, operación, entorno y criterios de aceptación antes de comparar; no confundir cantidad de código con seguridad ni ausencia de elusión observada con prueba universal. La dureza debe demostrarse, no inferirse de la antigüedad o propósito original del motor. No se fija métrica agregada ni umbral; no hay resultados. [Ruta Android/Kotlin](../../laboratorios/aula-estudios/README.md).
