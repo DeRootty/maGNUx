@@ -62,3 +62,7 @@ El significado de persistir, sus garantías de durabilidad, privacidad, errores 
 ## Líneas de desarrollo
 
 [Dos ámbitos de ingeniería](../../../zalty/components/Dernel/zamework/ambitos-ingenieria.md) · [Derivación contractual](../../relaciones/derivacion-contractual.md) · [Registro permanente](../../notas/PENDIENTES.md). El proyecto debe demostrar la suficiencia de la semiosis como abstracción antes de afirmar novedad, diseñar una gramática definitiva o construir una cadena completa de herramientas.
+
+## Horizonte de acreditación — 12-12-2026
+
+El autor establece SEMIX como lenguaje de desarrollo final de Trilobytes, tras alcanzar este una madurez razonable y realizar pruebas de depuración del motor SEMIX. Go o Rust son alternativas instrumentales iniciales aún no decididas. Se aprueba la inferencia asistida de que sostener el propio entorno de usuario mediante SEMIX constituye un hito de acreditación de la máquina semiótica, no una prueba ya realizada ni una obligación de implementar en SEMIX los demás componentes. Véase [hoja de ruta sysXinit](../../laboratorios/aula-estudios/sysxinit.md). Los criterios de madurez y equivalencia quedan pendientes.
