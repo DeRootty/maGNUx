@@ -105,3 +105,7 @@ La continuidad se desarrolla mediante [resolución peer](../arquitectura/resoluc
 ## Constitución soberana e identidades R/DER
 
 [Consolidación del 11-12-2026](horizonte-constitucion-soberana.md): host, transición protegida, SEMIX, autoridad originaria/privilegiada/delegada, RALFA y fricciones en hélice. Especificaciones en maduración y cuestiones abiertas.
+
+## Horizonte Oscuro
+
+[Horizonte Oscuro de maGNUx](horizonte-oscuro.md): exposición de ideas en la frontera entre ciencia ficción y ciencia en sus límites, incluida la economía semiótica de comunicación entre IA. No constituye programa de investigación ni desarrollo.
