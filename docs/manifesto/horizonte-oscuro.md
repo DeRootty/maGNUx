@@ -34,6 +34,18 @@ Premisa del autor: Neuralese podría asemejarse a un lenguaje de bajo nivel entr
 
 Inferencias del asistente: una eventual comunicación latente podría evitar algunas traducciones a lenguaje natural; una envoltura contractual podría delimitar sus efectos operativos. La analogía con ensamblador no demuestra un lenguaje universal ni interoperabilidad. No se presupone que SEMIX deba incorporar Neuralese, ni se afirma que la envoltura resuelva la opacidad neuronal.
 
+## HO-003 — Economía semiótica de la comunicación entre IA
+
+**Fecha:** 13-12-2026. **Estado:** exposición conceptual autorizada por el autor; no aprobada para investigación ni desarrollo.
+
+**Premisa del autor:** la semiosis es el factor común entre comunicación humana y comunicación entre IA. Las necesidades de comunicación de las IA no tienen por qué describirse mediante lenguaje oral humano. Frente a los condicionantes biológicos de supervivencia, postular para la comunicación computacional ahorro de procesos, energía y seguridad. La supervivencia es una presión evolutiva, no explicación exclusiva del lenguaje humano; las IA no poseen por ello necesidades biológicas propias.
+
+**Inferencia asistida:** evitar el antropocentrismo de presuponer que el lenguaje natural sea la interfaz óptima entre máquinas. Distinguir transmisión de representaciones internas (HO-002) de semántica operativa compartida (HO-001). Una Action propuesta por A y resuelta bajo los contratos soberanos de B podría producir una Reaction que permita elaborar una respuesta sin reconstruir necesariamente toda la descripción lingüística original. SEMIX es un candidato hipotético, no solución acreditada.
+
+**Postulado provisional autorizado para exposición:** la comunicación entre inteligencias artificiales debería procurar la máxima eficiencia semiótica con el mínimo coste computacional y energético compatible con la seguridad, la integridad y la legitimidad de la operación.
+
+**Límites:** los tres objetivos pueden entrar en tensión; verificar contratos consume recursos y comprimir representaciones puede perder significado o evidencia. No se presupone ahorro efectivo, superioridad frente a protocolos existentes, necesidad de motor propio ni una métrica común de eficiencia. El coste total incluiría interpretación, ejecución, verificación y comunicación. No se aprueban ensayos ni se modifican especificaciones SEMIX o prioridades de maGNUx. Cualquier promoción fuera del Horizonte Oscuro requiere decisión expresa posterior del autor.
+
 ## Separación documental
 
 La [ruta de estudio](../laboratorios/aula-estudios/README.md), el [horizonte tecnológico](horizonte-arquetipado.md) y [SEMIX](../lenguajes/semix/README.md) conservan sus propios estados de validación. Estos enlaces son contextuales, no dependencias ni instrucciones de trabajo.
