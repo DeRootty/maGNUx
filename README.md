@@ -48,6 +48,7 @@ La numeración es editorial y local a cada índice. Las ampliaciones temáticas 
 | 4.7 | [SEMIX y máquina semiótica](docs/lenguajes/semix/README.md) |
 | 4.8 | [Alfabeth: el ábaco semiótico y el nudo gordiano](docs/manifesto/horizonte-alfabeth-hal9000.md) |
 | 4.9 | [Soberanía contributiva y reciprocidad económica](docs/manifesto/03-reciprocidad-economica-computacional.md) |
+| 4.10 | [Horizonte Oscuro — exposición conceptual no programática](docs/manifesto/horizonte-oscuro.md) |
 | 5 | [Estratos de arquitectura](docs/arquitectura/03-estratos.md) |
 | 6 | [Inicio del sistema](docs/arquitectura/04-inicio-sistema.md) |
 | 6.1 | [Anillos, anclajes y modos de arranque](docs/arquitectura/08-anillos-anclajes-arranque.md) |
