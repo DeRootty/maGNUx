@@ -613,3 +613,51 @@ En cada revisión anotar fecha, conversaciones y versiones realmente examinadas,
 **Límites:** hipótesis y programa de contraste, no superioridad ni necesidad de motor propio demostradas; no confundir Kotlin, ART y seguridad Android. Licencias y revisiones pendientes de auditoría. [SEMIX](../lenguajes/semix/README.md), [programa experimental](../lenguajes/semix/programa-experimental.md), [Aula](../laboratorios/aula-estudios/README.md). Evidencia: diálogo directo y autorización editorial; sin ensayo.
 
 **Registro 12-12-2026:** 54 registros temáticos.
+
+
+### NA-0055 — Binder, periférico lógico y RAM semiótica
+
+**Fecha y procedencia:** 13-12-2026, diálogo directo sobre Binder; registro 14-12-2026.
+**Premisa del autor:** interpretar aplicaciones como periféricos lógicos comunicados por IPC; incorporar Binder al estudio del formateo lógico de RAM semiótica.
+**I:** Binder como bus lógico heurístico; distinguir búferes de transacción de gestión general de RAM, objetos/servicios expuestos de aplicaciones completas, transporte de autorización y significado. Estudiar propiedad, ciclo de vida, referencias, credenciales, concurrencia y fallos antes de inferir estructuras ID–Action–Reaction. La distribución kernel/transporte, COMM/negociación y ADMIN/política es una hipótesis, no traslado aprobado de competencias.
+**Conexiones:** [Aula](../laboratorios/aula-estudios/README.md) fija la ruta Binder; [máquina semiótica](../lenguajes/semix/maquina-semiotica.md) distingue resolución y autoridad; NA-0035, NA-0042 y NA-0054 vinculan memoria interpretativa, evidencia y contraste de motores.
+**Límites:** Binder incluye identidad y controles de seguridad; AIDL define interfaces, no equivale a contrato maGNUx. No todo proceso expone un servicio. No se decide formato, residencia ni dependencia.
+**Estado y evidencia:** estudio autorizado por autor, inferencias pendientes de validación técnica; diálogo directo y [publicación de Aula](https://github.com/DeRootty/maGNUx/commit/17a08c017dda415325010c8531db465994b6ab2c); sin auditoría de código ni ensayo.
+
+### NA-0056 — Privilegios físicos frente a competencias semióticas
+
+**Fecha y procedencia:** 13-12-2026, diálogo directo sobre rings x86; registro 14-12-2026.
+**Premisa del autor:** abordar rings físicos 1 y 2 cuando las circunstancias sean favorables, en horizonte tecnológico.
+**I:** separar estratos lógicos de CPL físicos; uso de rings intermedios compromete portabilidad y requiere revisar supuestos Linux de entrada/salida, paginación, ABI y planificación. El bit U/S convencional no aísla por sí solo CPL 0, 1 y 2. Mantener semilla vanilla y considerar laboratorio separado únicamente cuando se autorice.
+**Conexiones:** [anillos](../arquitectura/08-anillos-anclajes-arranque.md) separa estratos y privilegios físicos; [Aula](../laboratorios/aula-estudios/README.md) conserva aplazamiento; NA-0027 y NA-0037 distinguen autorización efectiva y frontera.
+**Límites:** no se acredita incompatibilidad binaria universal ni aislamiento; no se asigna xMETUpeD a CPL0 ni se prescribe modificar kernel. Otros mecanismos de protección requieren contraste por arquitectura.
+**Estado y evidencia:** aplazamiento decidido por autor; inferencia técnica pendiente, diálogo y publicación de Aula; sin ensayo.
+
+### NA-0057 — Horizonte Oscuro y rectificación de alcance
+
+**Fecha y procedencia:** 13-12-2026, diálogo directo sobre Neuralese y SEMIX; registro 14-12-2026.
+**Premisa del autor:** ideas cuya naturaleza entre ciencia ficción y ciencia límite no se puede determinar; exposición no equivale a investigación ni desarrollo.
+**I e historial:** propuesta inicial de incorporar Neuralese al horizonte tecnológico, posteriormente retirada; también se rectifica entender el Horizonte Oscuro como catálogo de futuras investigaciones. Distinción editorial entre estudio, horizonte tecnológico y exposición especulativa sin autoridad sobre ingeniería. No existe obligación de promoción.
+**Conexiones:** [Horizonte Oscuro](../manifesto/horizonte-oscuro.md) constituye el espacio; NA-0054 exige demostrar necesidad de motor, no anticiparla.
+**Límites:** no convierte ideas en pendientes, requisitos, pruebas ni compromisos de recursos.
+**Estado y evidencia:** rectificación expresa del autor; publicación autorizada y [commit](https://github.com/DeRootty/maGNUx/commit/4162098ab7559eaf97bc8ce1e4d47a6ea18c4607); sin evidencia experimental.
+
+### NA-0058 — Aplicación como comunicación ejecutable y Neuralese
+
+**Fecha y procedencia:** 13-12-2026, diálogo directo; registro 14-12-2026.
+**Premisa del autor:** formalizar SEMIX como lenguaje IA; A propone aplicación a B, que elabora respuesta según Reactions; analogía Neuralese con lenguaje de bajo nivel entre IA.
+**I e historial:** propuesta asistida de formalización mediante ontología, semántica, gramática, tipos, ejecución y evidencia; no se aprueba nuevo postulado constitutivo. Aplicación como unidad de comunicación ejecutable, soberanía de B, aceptación/denegación local y contrapropuestas en hélice. Diferenciar representación latente y semántica operativa; envoltura contractual hipotética delimitaría efectos, no resolvería opacidad. Se rectifica la sugerencia de elevar la comunicación IA a objetivo de investigación.
+**Conexiones:** [HO-001 y HO-002](../manifesto/horizonte-oscuro.md) contienen las hipótesis sin duplicar su desarrollo; [SEMIX](../lenguajes/semix/README.md) conserva especificación vigente; NA-0042, NA-0046, NA-0054 y NA-0057.
+**Límites:** analogías RPC, código móvil y ensamblador no prueban novedad, interoperabilidad ni viabilidad. Código recibido no confiere autoridad; aislamiento y límites de recursos son condiciones hipotéticas, no requisitos aprobados.
+**Estado y evidencia:** exposición editorial autorizada, no investigación ni desarrollo; diálogo directo y documento HO cotejado; sin ensayo. No se atribuye al autor la formulación asistida como postulado aprobado.
+
+### NA-0059 — Economía semiótica de comunicación IA
+
+**Fecha y procedencia:** 13-12-2026, recuperación parcial R de conversación sobre comunicación IA y eficiencia; registro 14-12-2026.
+**Premisa del autor:** semiosis como factor común; comunicación computacional orientada a ahorro de procesos, energía y seguridad, sin necesidad de lenguaje oral humano.
+**I:** evitar presuponer óptimo el lenguaje natural; procurar eficiencia semiótica con mínimo coste computacional y energético compatible con seguridad, integridad y legitimidad. Considerar coste total de interpretación, ejecución, verificación y comunicación; objetivos pueden entrar en tensión. No atribuir necesidades biológicas a IA.
+**Conexiones:** [HO-003](../manifesto/horizonte-oscuro.md) desarrolla esta exposición y vincula HO-001/002; NA-0057 y NA-0058 delimitan alcance; NA-0054 impide presumir superioridad del motor.
+**Límites:** no se acredita ahorro, métrica común ni necesidad de SEMIX; no se autorizan pruebas ni cambios de especificación.
+**Estado y evidencia:** autorización editorial recuperada parcialmente y corroborada por HO-003 vigente (blob 7d54d16d0414b89f16527971a28985d54c488d47); no aprobación científica ni experimental.
+
+**Registro 14-12-2026:** NA-0055–NA-0059, 59 registros temáticos. Base cotejada: a8c63881b0d688e90eaece6f2b42fa61178e460c. Recuperación directa y parcial de conversaciones del 13-12; sin acceso íntegro a todas las conversaciones ni a Alfazeth. Solo se actualiza el cuaderno; se conservan rectificaciones y estados de exposición, sin modificar postulados, prioridades ni acreditar ensayos.
