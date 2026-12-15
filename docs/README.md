@@ -6,6 +6,8 @@ Este índice concentra la lectura principal del proyecto. La documentación qued
 
 La documentación nueva funciona como columna vertebral. Los conceptos del corpus anterior quedan absorbidos dentro de los documentos principales, evitando dos navegaciones paralelas.
 
+[Glosario introductorio](glosario-introductorio.md) · [Contraste externo asistido por IA](notas/contraste-externo-ia-20261215.md).
+
 ## Lectura principal única
 
 La numeración es editorial y local a cada índice. Las ampliaciones temáticas se ordenan como 4.1, 4.2, 4.3… (antes bis, ter, quater); no son números de archivo, anillos, PIDs, releases ni IDs de rectificación. Se mantienen los números de los apartados principales y las rutas históricas.
