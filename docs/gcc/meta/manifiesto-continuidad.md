@@ -1,5 +1,7 @@
 # Manifiesto de continuidad de GCC — antecedente histórico (27-11-2026)
 
+**Continuidad desde el 15-12-2026:** [Política de versiones estables y registro de ediciones](versiones-estables.md). GCC 16.1.0 permanece como base documental; 16.2.0 es la siguiente actualización pendiente, no una edición española ya publicada.
+
 > [Portada GCC](../README.md) · [Índice de unidades](../docs/README.md) · [Inicio del repositorio](../../../README.md)
 
 **Actualización de alcance (05-12-2026):** este documento conserva el inventario histórico de la edición técnica comentada. La cola Texinfo 0001–0383 de la traducción directa está agotada y la cobertura de los índices oficiales está consolidada. Para el trabajo vigente, véanse el [manual directo](../../laboratorios/gentoo/aula-gcc/manual/README.md), el [registro de bloques](../../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md), el [protocolo operativo](../../laboratorios/gentoo/aula-gcc/protocolo.md) y [GCC-R01](../../laboratorios/gentoo/aula-gcc/rectificaciones-r01.md). Las unidades comentadas 26–41 que faltan aquí no son pendientes de la traducción directa ni se exige reconstruirlas para certificarla. Cualquier ampliación de esa edición será complementaria.
