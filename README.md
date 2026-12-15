@@ -1,6 +1,10 @@
 # maGNUx
 
-maGNUx es una arquitectura conceptual para el gobierno explícito del sistema operativo: identidad, autoridad, contrato, soberanía sistémica y arranque temprano.
+maGNUx es un corpus filosófico, teórico y metodológico para la constitución de sistemas operativos bajo principios de soberanía semiótica: identidad, autoridad, competencia, contrato y continuidad.
+
+Zalty OS es la materialización experimental promovida por el autor, no la única posible. Otras comunidades pueden constituir sistemas con identidad propia y contrastar estos principios mediante decisiones tecnológicas diferentes. La finalidad prevalece sobre la continuidad del proyecto: una realización independiente que alcance la soberanía semiótica puede hacer innecesario maGNUx.
+
+La traducción de comentarios del kernel deja de ser un objetivo activo por decisión del autor (15-12-2026). Se conserva el trabajo histórico; esta decisión no cancela GCC ES Técnico. [Principio de finalidad](docs/manifesto/01-manifiesto.md#primacía-de-la-finalidad-y-pluralidad-de-materializaciones--15-12-2026).
 
 [Nota del autor sobre crítica y trato](docs/manifesto/nota-autor-critica-y-trato.md)
 
@@ -11,7 +15,7 @@ maGNUx
 → manifiesto, arquitectura, identidad, filosofía y propuesta técnica
 
 Zalty
-→ distribución GNU/Linux experimental que ensaya maGNUx sobre Linux real
+→ materialización GNU/Linux experimental del corpus maGNUx, aún no acreditada
 
 GCC ES Técnico
 → documentación técnica en español sobre GCC, compilación y cadena de herramientas
