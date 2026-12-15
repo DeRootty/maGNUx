@@ -661,3 +661,41 @@ En cada revisión anotar fecha, conversaciones y versiones realmente examinadas,
 **Estado y evidencia:** autorización editorial recuperada parcialmente y corroborada por HO-003 vigente (blob 7d54d16d0414b89f16527971a28985d54c488d47); no aprobación científica ni experimental.
 
 **Registro 14-12-2026:** NA-0055–NA-0059, 59 registros temáticos. Base cotejada: a8c63881b0d688e90eaece6f2b42fa61178e460c. Recuperación directa y parcial de conversaciones del 13-12; sin acceso íntegro a todas las conversaciones ni a Alfazeth. Solo se actualiza el cuaderno; se conservan rectificaciones y estados de exposición, sin modificar postulados, prioridades ni acreditar ensayos.
+
+### NA-0060 — Desacoplamiento de inicialización y servicios
+
+**Fecha y procedencia:** 15-12-2026, diálogo directo sobre Artix y Slackware.
+**Premisa del autor:** evaluar aportación de Artix sin abandonar la semilla Linux vanilla + SysVinit.
+**I:** comparar adaptaciones de servicios separadas del paquete funcional; posible antecedente para Zortage, no equivalencia contractual. LFS para constitución mínima, Slackware para organización SysVinit y Artix para contraste de sustitución.
+**Conexiones:** [Aula avanzada](../laboratorios/aula-estudios/ram-semiotica.md) y NA-0018, NA-0030: disección y empaquetado.
+**Límites:** no se acredita equivalencia de espacios de usuario ni ahorro; fijar versiones y medir dependencias, supervisión y costes. Artix como referente propuesto, no dependencia.
+**Estado y evidencia:** publicación editorial autorizada; diálogo directo, sin auditoría de paquetes ni ensayo.
+
+### NA-0061 — Relevo constitutivo del PID 1
+
+**Fecha y procedencia:** 15-12-2026, diálogo directo sobre PID 1.
+**Premisa del autor:** relevar PID 1 como testigo de una carrera; explorar si sería suficiente como adaptación.
+**I:** execve permite probar continuidad de PID sin parche; distinguir autoridad constitutiva y funcional, condicionar relevo a evidencia contractual y preservar responsabilidades de supervisión.
+**Conexiones:** [Aula avanzada](../laboratorios/aula-estudios/ram-semiotica.md), [anillos](../arquitectura/08-anillos-anclajes-arranque.md), NA-0014, NA-0018 y NA-0019: umbrales de arranque.
+**Límites y rectificación:** PID 1 no se transfiere entre procesos independientes mediante execve; se sustituye imagen, no se conserva código anterior ni se transfieren automáticamente competencias. No se asigna definitivamente PID 1 a Trilobytes ni se modifica la nomenclatura lógica vigente. Contrastar señales, hijos, credenciales, fallo y recuperación.
+**Estado y evidencia:** hipótesis autorizada para documentación y reservada a especialización; diálogo directo, sin prueba.
+
+### NA-0062 — Clase funcional y protección de memoria
+
+**Fecha y procedencia:** 15-12-2026, diálogo directo sobre tareas, PID y RAM.
+**Premisa del autor:** distinguir aplicaciones de gobierno del metal y servicio al usuario; sus privilegios de RAM no deben ser equivalentes.
+**I:** separar identidad, competencia y continuidad; distinguir privilegio de instrucción, memoria y legitimidad; estudiar clasificación autorizada antes de ejecución y dominios de protección ajustados a competencia.
+**Conexiones:** [Aula avanzada](../laboratorios/aula-estudios/ram-semiotica.md), NA-0006, NA-0013, NA-0055 y NA-0056: memoria, suficiencia vanilla, Binder y CPL.
+**Límites y rectificaciones:** PID no es clase ni posición de RAM; task_struct representa tarea, no lanzador; matriz es heurística. Linux ya aísla procesos Ring 3 mediante memoria virtual y políticas; no se presume acceso general para gobierno, dos estructuras distintas ni parche necesario. Contrastar clasificación, herencia, revocación y accesos cruzados.
+**Estado y evidencia:** distinción planteada por autor; inferencia de implementación pendiente de contraste, publicación autorizada; sin ensayo.
+
+### NA-0063 — Gradualidad y especialización
+
+**Fecha y procedencia:** 15-12-2026, diálogo directo sobre aula de último curso y accesibilidad del manifiesto.
+**Premisa del autor:** mantener ruta principal, reservar cuestiones avanzadas a aula especializada y hacer asequible el manifiesto de forma gradual.
+**I:** seis niveles editoriales de comprensión; analogía de cuatro cursos sin calendario oficial; demostrar innecesaria una modificación tiene valor de acreditación. Separar aportación diferencial hipotética de suma de ingenierías existentes.
+**Conexiones:** [manifiesto](../manifesto/01-manifiesto.md), [entrada gradual](../../README.md), [Aula avanzada](../laboratorios/aula-estudios/ram-semiotica.md), NA-0003, NA-0008, NA-0054: maduración y contraste.
+**Límites:** no se crea titulación, requisito de entrada, nuevo postulado constitutivo ni cambio de prioridad; novedad técnica no demostrada.
+**Estado y evidencia:** publicación y organización pedagógica autorizadas expresamente; diálogo directo y actualización documental, no acreditación experimental.
+
+**Registro 15-12-2026:** NA-0060–NA-0063; continuidad de IDs hasta 0063. Se conserva el registro anterior y se actualizan manifiesto, navegación y aula por autorización expresa del autor. No se auditan conversaciones ajenas a este diálogo ni se acredita implementación.
