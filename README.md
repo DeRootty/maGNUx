@@ -29,6 +29,8 @@ La opción de relicenciamiento exige trazabilidad por archivo y valoración acre
 
 ## Entrada gradual al proyecto
 
+[Glosario introductorio: maGNUx en términos familiares para lectores de Linux](docs/glosario-introductorio.md). El objetivo inicial es un corpus teórico y filosófico sostenible; Zalty es su vía de contraste experimental, no una distribución utilizable acreditada.
+
 Una sola lectura, con diferentes niveles de profundidad. No es un calendario de desarrollo ni exige dominar la ingeniería avanzada para participar.
 
 | Nivel | Pregunta y entrada |
