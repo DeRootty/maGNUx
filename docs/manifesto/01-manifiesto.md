@@ -586,3 +586,13 @@ El proyecto distingue comprensión de postulados, fundamentación de principios,
 La creación de nuevas ingenierías estará precedida por el estudio de las existentes. Demostrar que una modificación es innecesaria constituye un resultado de ingeniería tan válido como demostrar su necesidad. La especialización será consecuencia de la adquisición gradual de competencias, no condición previa para acceder al proyecto.
 
 Como aportación en maduración, el autor distingue aplicaciones de gobierno del metal y de servicio al usuario. El relevo constitutivo del PID 1 y la relación entre competencias y dominios de protección de memoria son hipótesis técnicas, no nuevas especificaciones aprobadas. Se reservan al [aula especializada](../laboratorios/aula-estudios/ram-semiotica.md), sin modificar el camino crítico ni las autoridades constitutivas. La diferencia respecto de ingenierías existentes deberá acreditarse.
+
+## Primacía de la finalidad y pluralidad de materializaciones — 15-12-2026
+
+**Precisión constitutiva del autor:** maGNUx no es un sistema operativo particular, sino un corpus filosófico, teórico y metodológico susceptible de materializarse en distintos sistemas operativos, cada uno con identidad propia. Zalty OS es la realización experimental promovida por el autor, no una realización exclusiva ni un nombre obligatorio para terceros. No se establece aquí un régimen de certificación de conformidad ni se modifican licencias.
+
+**Principio filosófico formulado por el asistente y aprobado por el autor:** maGNUx no aspira a perpetuarse, sino a contribuir a una realidad tecnológica que pueda llegar a hacerlo innecesario. Su razón de ser prevalece sobre su propia existencia.
+
+Si una realización independiente, sin conocimiento de maGNUx y por otros caminos tecnológicos y filosóficos, alcanza la soberanía semiótica, el autor considera cumplida su finalidad y prescindible el proyecto. Tal convergencia no demuestra por sí sola la validez de todos sus postulados ni obliga a borrar su historia: deberá contrastarse la equivalencia efectiva de los resultados. La colaboración busca conocimiento y soluciones, no adhesión a una marca ni subordinación a Zalty OS.
+
+La traducción de comentarios del kernel deja de ser objetivo activo. Se preserva el legado documental y no se cancela por esta decisión GCC ES Técnico. La ruta experimental vigente permanece intacta.
