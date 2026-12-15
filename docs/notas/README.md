@@ -47,3 +47,7 @@ La lectura técnica se organiza alrededor de una metodología común, no de cuat
 ## Registro permanente de pendientes
 
 [PENDIENTES.md](PENDIENTES.md): registro editorial y técnico iniciado con P-001 a P-016, que distingue integración, decisiones abiertas y pruebas pendientes. [SEMIX](../lenguajes/semix/README.md).
+
+## Contraste externo — 15-12-2026
+
+[Evaluación atribuida a Meta AI y respuesta metodológica](contraste-externo-ia-20261215.md): observaciones, límites, decisiones editoriales y cuestiones pendientes. No constituye acreditación científica ni aval corporativo.
