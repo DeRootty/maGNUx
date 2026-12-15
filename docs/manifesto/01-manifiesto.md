@@ -576,3 +576,13 @@ Consulta el [epílogo abierto del manifiesto](EPILOGO.md) para conocer la geneal
 La no fragmentación se extiende al software existente: la [dernelización del kernel](horizonte-dernelizacion.md) permite plantear su incorporación sin refactorización Z obligatoria, mediante autorización y reporte semiótico de la máquina. La soberanía interna, las fronteras COMM y la continuidad helicoidal articulan esta ampliación; su realización queda por acreditar.
 
 La continuidad del ecosistema madura hacia una separación de exposición: kernel como motor, xMETUpeD como interlocutor exclusivo en modo protegido y Dernel como frontend del userland. La [resolución peer](../arquitectura/resolucion-peer.md) materializa el trabajo interpretativo en xMETUpeD; las [adaptaciones frontera](horizonte-dernelizacion.md#7-de-la-continuidad-del-ecosistema-a-la-frontera-de-exposición) se estudiarán sin imponer semiosis al kernel ni abandonar la referencia vanilla inicial.
+
+## Gradualidad en la comprensión y constitución de maGNUx — 15-12-2026
+
+maGNUx se concibe como un proyecto cuya comprensión, estudio y materialización deben ser graduales. La complejidad de su horizonte arquitectónico no debe constituir una barrera de entrada para quienes deseen comprender sus fundamentos, participar en sus prácticas o contribuir a su desarrollo.
+
+El proyecto distingue comprensión de postulados, fundamentación de principios, conocimiento de arquitectura y acreditación experimental de ingenierías. Las cuestiones avanzadas no condicionarán las prácticas elementales mientras no se demuestre que constituyen una dependencia necesaria.
+
+La creación de nuevas ingenierías estará precedida por el estudio de las existentes. Demostrar que una modificación es innecesaria constituye un resultado de ingeniería tan válido como demostrar su necesidad. La especialización será consecuencia de la adquisición gradual de competencias, no condición previa para acceder al proyecto.
+
+Como aportación en maduración, el autor distingue aplicaciones de gobierno del metal y de servicio al usuario. El relevo constitutivo del PID 1 y la relación entre competencias y dominios de protección de memoria son hipótesis técnicas, no nuevas especificaciones aprobadas. Se reservan al [aula especializada](../laboratorios/aula-estudios/ram-semiotica.md), sin modificar el camino crítico ni las autoridades constitutivas. La diferencia respecto de ingenierías existentes deberá acreditarse.
