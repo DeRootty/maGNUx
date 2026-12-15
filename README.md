@@ -27,6 +27,21 @@ La opción de relicenciamiento exige trazabilidad por archivo y valoración acre
 
 [Política completa / Full policy](LICENSING-AI.md) · [AGENTS.md](AGENTS.md) · [LICENSE](LICENSE)
 
+## Entrada gradual al proyecto
+
+Una sola lectura, con diferentes niveles de profundidad. No es un calendario de desarrollo ni exige dominar la ingeniería avanzada para participar.
+
+| Nivel | Pregunta y entrada |
+|---|---|
+| 1. Comprensión | ¿Qué problema aborda? [Resumen ejecutivo](docs/propuesta-tecnica/00-resumen-ejecutivo.md) |
+| 2. Fundamentación | ¿Por qué identidad, autoridad y contrato? [Manifiesto](docs/manifesto/01-manifiesto.md) |
+| 3. Arquitectura | ¿Cómo se organizan las competencias? [Estratos](docs/arquitectura/03-estratos.md) |
+| 4. Ingeniería | ¿Cómo se ensaya y acredita? [Zalackware](zalty/zalackware/README.md) |
+| 5. Especialización | ¿Cómo proteger dominios de ejecución? [Aula avanzada de RAM](docs/laboratorios/aula-estudios/ram-semiotica.md) |
+| 6. Horizontes | [Tecnológico](docs/manifesto/horizonte-arquetipado.md) y [Oscuro](docs/manifesto/horizonte-oscuro.md), con estados distintos; este último no es programa de investigación. |
+
+Prioridad práctica intacta: Linux vanilla + SysVinit hasta login. La especialización no es requisito de entrada.
+
 ## Lectura única recomendada
 
 La lectura principal del repositorio empieza aquí y continúa en `docs/`:
