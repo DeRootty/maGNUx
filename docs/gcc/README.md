@@ -1,5 +1,7 @@
 # GCC ES Técnico MD
 
+**Continuidad desde el 15-12-2026:** [Política de versiones estables y registro de ediciones](meta/versiones-estables.md). GCC 16.1.0 permanece como base documental; 16.2.0 es la siguiente actualización pendiente, no una edición española ya publicada.
+
 > [Documentación maGNUx](../README.md) · [Inicio del repositorio](../../README.md)
 
 Portal de acceso a la traducción directa de GCC 16.1.0 y a la edición técnica comentada histórica.
