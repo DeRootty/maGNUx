@@ -98,3 +98,7 @@ Las iniciativas de NixOS (especificaciones contractuales del metal) y Kubernetes
 ## 7. Preservación del camino crítico y encapsulación posterior — 08-12-2026
 
 **Rectificación de prioridad del autor:** no convertir una consecuencia tecnológica inferida en un nuevo objetivo previo. Primero alcanzar los objetivos constitutivos de la release, experimentar y acreditar; después encapsular los resultados asequibles. El initramfs semiótico y los videojuegos de diagnóstico son realizaciones distributivas opcionales, no requisitos de R1 ni de releases posteriores. El uso de initramfs convencional cuando sea necesario sigue permitido. Conservar propuestas en el horizonte y reabrirlas cuando sus fundamentos sean acreditables. La hélice no justifica reiniciar indefinidamente el camino crítico. [Colección distributiva](../../zalty/zalackware/encapsulaciones-testigo.md).
+
+## Estabilidad del ensayo y contraste externo — 15-12-2026
+
+Fijar protocolo, fuentes, configuración y criterios antes de ejecutar; separar nuevas inferencias del ensayo activo. Toda revisión de criterio se versiona, justifica y contrasta de nuevo cuando proceda. No congelar el vocabulario de investigación ni convertir horizontes en requisitos. La revisión asistida por otra IA es contraste documental, no acreditación independiente de ejecución ni autoridad constitutiva. [Registro del contraste](contraste-externo-ia-20261215.md).
