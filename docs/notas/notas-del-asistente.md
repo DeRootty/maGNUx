@@ -717,3 +717,31 @@ En cada revisión anotar fecha, conversaciones y versiones realmente examinadas,
 **Conexiones:** [manifiesto](../manifesto/01-manifiesto.md), [inicio](../../README.md), NA-0064: contraste externo y revisión.
 **Límites:** no se acredita equivalencia de ningún sistema existente, no se define certificación, no se cambian licencias ni se ordena borrar historia o cancelar GCC.
 **Estado y evidencia:** formulación filosófica aprobada expresamente por autor; actualización documental, sin ensayo.
+
+
+### NA-0066 — Identidad como rastro íntegro de la hélice
+
+**Fecha y procedencia:** 15-12-2026, diálogo directo sobre emancipación, identidad e impacto.
+**Premisa del autor:** la identidad es el rastro completo de la hélice; el impacto se percibe en el presente. El histórico permite evaluar el perfil de honestidad.
+**I y rectificación:** identificador, puntero de interacción, estado e impacto no equivalen a identidad. La genealogía no es accesoria; las rectificaciones pertenecen al rastro. La emancipación modifica dependencias sin exigir ocultar procedencia. La continuidad de conocimiento del proyecto es una posible aplicación de la hélice.
+**Conexiones:** NA-0064 y NA-0065; [manifiesto](../manifesto/01-manifiesto.md).
+**Límites:** registro observable no necesariamente íntegro; no garantiza conducta futura ni modifica derechos o licencias. La analogía del ego no constituye definición psicológica.
+**Estado y evidencia:** definición del autor explícita; inferencias documentadas con autorización de registro, no acreditación experimental.
+
+### NA-0067 — Legitimidad del cotejo entre soberanías
+
+**Fecha y procedencia:** 15-12-2026, diálogo directo.
+**Premisa del autor:** para inferir atributos de identidad, las soberanías deben ser compatibles y configurar contratos equivalentes en las bases concretas del cotejo.
+**I:** equivalencia local no exige identidad global de contratos; falta de equivalencia limita la inferencia, no demuestra deshonestidad. Distinguir observación, inferencia y confianza revisable.
+**Conexiones:** NA-0066, NA-0064 y [manifiesto](../manifesto/01-manifiesto.md).
+**Límites:** no se define algoritmo de equivalencia, ni se impide crítica provisional o evaluación de consecuencias observables.
+**Estado y evidencia:** premisa explícita del autor; inferencias pendientes de formalización, sin ensayo.
+
+### NA-0068 — Momento cero y dimensionalidad del origen
+
+**Fecha y procedencia:** 15-12-2026, diálogo directo sobre gestación y arranque.
+**Premisa del autor:** toda hélice tiene un momento de arranque. El trabajo de constitución del corpus maGNUx persigue dotarlo de un momento cero con valor dimensional, referencia para el resto de la dinámica conceptual. El suelo identitario y contractual debe poder constituirse y declararse antes de un juicio semiótico definitivo.
+**I y rectificación:** cero no significa vacío ni ausencia de historia; es referencia constitutiva de la dinámica posterior. Distinguir gestación, declaración de condiciones de arranque y ejercicio de competencias; la hélice no termina al declarar su arranque. La analogía de coordenadas explica la función referencial, no fija todavía una métrica. No confundir momento cero conceptual del corpus con arranque técnico de Zalty OS.
+**Conexiones:** NA-0066, NA-0067, NA-0063, NA-0065; [manifiesto](../manifesto/01-manifiesto.md), [anillos y anclajes](../arquitectura/08-anillos-anclajes-arranque.md).
+**Límites:** no se declara alcanzado el cero en nombre del autor, ni se fijan dimensiones formales, fecha de cierre, contratos ejecutables o nueva prioridad. La crítica provisional no equivale a imponer un juicio definitivo.
+**Estado y evidencia:** propósito constitutivo explícito del autor; registro autorizado, inferencias pendientes de formalización y sin ensayo.
