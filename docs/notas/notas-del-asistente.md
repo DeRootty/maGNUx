@@ -699,3 +699,12 @@ En cada revisión anotar fecha, conversaciones y versiones realmente examinadas,
 **Estado y evidencia:** publicación y organización pedagógica autorizadas expresamente; diálogo directo y actualización documental, no acreditación experimental.
 
 **Registro 15-12-2026:** NA-0060–NA-0063; continuidad de IDs hasta 0063. Se conserva el registro anterior y se actualizan manifiesto, navegación y aula por autorización expresa del autor. No se auditan conversaciones ajenas a este diálogo ni se acredita implementación.
+
+### NA-0064 — Contraste externo y estabilidad del ensayo
+
+**Fecha y procedencia:** 15-12-2026, diálogo directo; evaluación atribuida a Meta AI trasladada por autor, sesión original no disponible.
+**Premisa del autor:** objetivo inicial corpus teórico filosóficamente sostenible; autoriza mejoras tras contraste.
+**I:** estabilizar criterios de cada ensayo en vez de congelar vocabulario; glosario de analogías limitadas; distinguir inteligibilidad externa de validación científica y separar estado protegido de evidencia de denegación.
+**Conexiones:** [contraste](contraste-externo-ia-20261215.md), [método](metodologia-investigacion.md), NA-0008 y NA-0063: revisión y gradualidad.
+**Límites:** sin aval de Meta, sin auditoría global, sin prueba ni revisión jurídica; no se alteran licencias ni prioridades.
+**Estado y evidencia:** actualización editorial autorizada, contraste comunicado por autor; inferencias técnicas pendientes de ensayo.
