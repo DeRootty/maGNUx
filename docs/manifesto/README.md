@@ -8,6 +8,10 @@ El manifiesto no es todavía una implementación. Es la declaración de por qué
 
 [Nota del autor sobre crítica y trato](nota-autor-critica-y-trato.md)
 
+## Comprensión gradual
+
+El [principio de gradualidad](01-manifiesto.md#gradualidad-en-la-comprensión-y-constitución-de-magnux--15-12-2026) distingue divulgación, fundamentos, arquitectura y acreditación. La [entrada gradual](../../README.md#entrada-gradual-al-proyecto) orienta al lector; el [aula avanzada](../laboratorios/aula-estudios/ram-semiotica.md) reserva las hipótesis de memoria y ejecución para la especialización, sin alterar los postulados vigentes.
+
 ## Lectura única del manifiesto
 
 La numeración es editorial y local a cada índice. Las ampliaciones temáticas se ordenan como 4.1, 4.2, 4.3… (antes bis, ter, quater); no son números de archivo, anillos, PIDs, releases ni IDs de rectificación. Se mantienen los números de los apartados principales y las rutas históricas.
