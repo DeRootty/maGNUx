@@ -708,3 +708,12 @@ En cada revisión anotar fecha, conversaciones y versiones realmente examinadas,
 **Conexiones:** [contraste](contraste-externo-ia-20261215.md), [método](metodologia-investigacion.md), NA-0008 y NA-0063: revisión y gradualidad.
 **Límites:** sin aval de Meta, sin auditoría global, sin prueba ni revisión jurídica; no se alteran licencias ni prioridades.
 **Estado y evidencia:** actualización editorial autorizada, contraste comunicado por autor; inferencias técnicas pendientes de ensayo.
+
+### NA-0065 — Primacía de la finalidad sobre la continuidad del proyecto
+
+**Fecha y procedencia:** 15-12-2026, diálogo directo.
+**Premisa del autor:** maGNUx es corpus, Zalty OS una materialización particular; una realización independiente que alcance soberanía semiótica haría prescindible maGNUx. Abandona la traducción de comentarios del kernel como objetivo activo.
+**I:** pluralidad de realizaciones, primacía de finalidad sobre perpetuación, colaboración sin adhesión; convergencia independiente puede corroborar intuiciones sin validar todo el corpus.
+**Conexiones:** [manifiesto](../manifesto/01-manifiesto.md), [inicio](../../README.md), NA-0064: contraste externo y revisión.
+**Límites:** no se acredita equivalencia de ningún sistema existente, no se define certificación, no se cambian licencias ni se ordena borrar historia o cancelar GCC.
+**Estado y evidencia:** formulación filosófica aprobada expresamente por autor; actualización documental, sin ensayo.
