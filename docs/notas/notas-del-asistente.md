@@ -745,3 +745,24 @@ En cada revisión anotar fecha, conversaciones y versiones realmente examinadas,
 **Conexiones:** NA-0066, NA-0067, NA-0063, NA-0065; [manifiesto](../manifesto/01-manifiesto.md), [anillos y anclajes](../arquitectura/08-anillos-anclajes-arranque.md).
 **Límites:** no se declara alcanzado el cero en nombre del autor, ni se fijan dimensiones formales, fecha de cierre, contratos ejecutables o nueva prioridad. La crítica provisional no equivale a imponer un juicio definitivo.
 **Estado y evidencia:** propósito constitutivo explícito del autor; registro autorizado, inferencias pendientes de formalización y sin ensayo.
+
+
+### NA-0069 — Expresión SEMIX y revelado sistémico
+
+**Fecha y procedencia:** 15-12-2026, conversación recuperada parcialmente sobre SEMIX y revelado.
+**Premisa del autor:** SEMIX es el lenguaje de programación; el proceso de revelado del sistema materializa RAW en RGBA.
+**I y rectificación:** separar expresión, ejecución y revelado. Se retira la atribución al lenguaje de la producción autónoma de testigos; los puntos de control y las evidencias de ejecución corresponden a mecanismos sistémicos cuya realización queda por determinar.
+**Conexiones:** [máquina semiótica](../lenguajes/semix/maquina-semiotica.md), que ya distingue lenguaje, resolución y autoridad; NA-0054, NA-0058.
+**Límites:** RAW y RGBA se conservan como términos del autor, sin imponer formatos, semántica formal, protocolo ni implementación. No se presupone que los puntos de control estén especificados.
+**Estado y evidencia:** rectificación explícita del autor recuperada mediante extractos; inferencia de separación funcional pendiente de formalización, sin ensayo.
+
+### NA-0070 — Comunicación ejecutable y soberanía receptora
+
+**Fecha y procedencia:** 15-12-2026, conversación recuperada parcialmente sobre comunicación entre IA.
+**Premisa del autor:** SEMIX sería el lenguaje empleado para plantear qué pueden compartir dos IA; distinguir lenguaje de revelado sistémico.
+**I y rectificación:** complementar NA-0058: una unidad de comunicación podría contener código ejecutable, pero la validación, ejecución y revelado corresponderían al sistema receptor soberano y semiótico, no al lenguaje ni a la voluntad del emisor. No deducir transferencia de soberanía de la recepción.
+**Conexiones:** [Horizonte Oscuro, HO-001 y HO-003](../manifesto/horizonte-oscuro.md), NA-0057–NA-0059, NA-0067 y NA-0069: alcance especulativo, equivalencia contractual y separación de funciones.
+**Límites:** no se fija empaquetado binario, sintaxis, protocolo, interoperabilidad ni seguridad efectiva; se conserva el rechazo de su promoción a investigación o desarrollo.
+**Estado y evidencia:** exposición exclusivamente conceptual; extractos recuperados, sin nueva autorización de promoción ni ensayo.
+
+**Registro 16-12-2026:** cotejadas NA-0066–NA-0068 ya publicadas; añadidas NA-0069–NA-0070. Base: d397fd3069ddca4bf3c5b0a2283c4fd3844efb73. Recuperación parcial de conversaciones del 15-12; sin acceso a Alfazeth ni a transcripciones completas. Las alusiones recuperadas a dominio, campo, información y frontera no permiten reconstruir con precisión nuevas relaciones ni premisas; se reserva su eventual registro. No se alteran postulados ni prioridades.
