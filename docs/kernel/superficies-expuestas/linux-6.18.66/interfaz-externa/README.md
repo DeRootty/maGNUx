@@ -34,7 +34,7 @@ Los índices Sphinx se han convertido a enlaces Markdown. Los archivos originale
 
 [Índice alfabético de los 470 nombres](syscalls/README.md) · [Tabla numérica x86-64/x32: 419 filas](syscalls/tabla-x86-64.md) · [Tabla numérica i386: 459 filas](syscalls/tabla-i386.md) · [Siete fichas iniciales en castellano](syscalls/fichas-iniciales.md).
 
-El índice no excluye entradas históricas ni está limitado a SysVinit. La documentación individual completa en español todavía está pendiente: siete fichas son resúmenes propios de consulta, no traducciones completas de man-pages. El catálogo de otras interfaces externas y suboperaciones permanece abierto.
+El índice no excluye entradas históricas ni está limitado a SysVinit. **[Repertorio funcional español de las 470 denominaciones](syscalls/referencia-es.md)**: finalidad, destino de tabla, fuente de consulta, declaraciones encontradas y errores/capacidades mencionados. Cuatro páginas de traducción completa provisional: [fork](syscalls/manual-es/fork.md), [kill](syscalls/manual-es/kill.md), [ioctl](syscalls/manual-es/ioctl.md) y [reboot](syscalls/manual-es/reboot.md), con sus originales y licencias. [Fuentes fijadas de man-pages 6.20](syscalls/fuentes-man-pages.md). Las restantes fichas son síntesis, no traducciones completas. El catálogo de suboperaciones permanece abierto.
 
 ## Localización de la frontera de llamadas x86
 
@@ -72,6 +72,6 @@ No son cifras de llamadas distintas efectivamente habilitadas. La tabla x86-64 c
 | KSE-01 | [Entradas x86](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/Documentation/arch/x86/entry_64.rst) | Consultar únicamente para distinguir llamadas explícitas de interrupciones y excepciones; sin intervenir en sus rutinas. | Localizado; pendiente de traducción |
 | KSE-09 | [unshare](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/Documentation/userspace-api/unshare.rst) | Descripción de llamada y espacios de nombres; distinguir diseño interno. | Localizado; pendiente de traducción |
 
-Pendiente además: catálogo detallado de `Documentation/ABI/{stable,testing,obsolete,removed}` (registros de cada interfaz), cabeceras públicas de los subsistemas, procesos y señales, memoria compartida, IPC, cgroups, dispositivos/TTY, montajes, firmware y observación. Los cuatro directorios ABI se han localizado, pero no se ha inventariado su contenido completo. No se declara cerrado el corpus de interfaces ni se contabilizan como traducidos enlaces o títulos.
+**[Inventarios de superficies](inventarios/README.md):** 659 archivos ABI (49 stable, 569 testing, 24 obsolete, 17 removed), 479 bajo Documentation/userspace-api, 963 bajo include/uapi y 50 bajo arch/x86/include/uapi. Inventarios de rutas y blobs, no traducciones ni recuento de operaciones. Pendiente el catálogo detallado de registros What/Description de cada archivo ABI, operaciones de cabeceras públicas, suboperaciones de ioctl, Netlink, sysfs/procfs y demás superficies. No se declara cerrado el corpus de interfaces ni se contabilizan como traducidos enlaces o títulos.
 
 > [Registro editorial y trazabilidad](../registro.md) · [Fuentes versionadas](../README.md)

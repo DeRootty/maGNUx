@@ -31,6 +31,23 @@ Cola de ampliación (todavía pendiente): ABI/UAPI, arranque e initramfs, proces
 
 [Siete fichas iniciales de consulta](interfaz-externa/syscalls/fichas-iniciales.md): fork, execve, waitpid, kill, ioctl, mount y reboot, resumidas en castellano a partir del render HTML verificado de man-pages 6.20. No se han extraído los fuentes roff ni comprobado sus licencias particulares; no se han redistribuido obras originales de man-pages ni se declara una traducción completa. Las fichas se distinguen de IEX-001–008. Resto de nombres: pendiente de ficha individual, contraste de semántica, versión y ABI efectiva. Quedan correlaciones con funciones libc y suboperaciones, sin declarar el ámbito de SysVinit como límite del manual.
 
+## Tercer corte: referencia funcional y fuentes de manual (17-12-2026)
+
+[Repertorio de 470 nombres en castellano](interfaz-externa/syscalls/referencia-es.md). Comprobación automática: mismo conjunto de 470 identificadores que las tablas originales, cada uno documentado una sola vez en nueve familias y enlazado desde su fila; 878 entradas preservadas. 447 nombres tienen página asociada de man-pages (25 por referencia de familia, no necesariamente nominal); 260 páginas canónicas distintas, 23 nombres sin página asociada en este corte; se remiten a código fuente fijado. 433 nombres tienen al menos una declaración de destino encontrada en las tres cabeceras cotejadas. Esas declaraciones son referencias documentales, no API interna habilitada al usuario ni documentación de glibc.
+
+[Manifiesto de man-pages 6.20](interfaz-externa/syscalls/fuentes-man-pages.md): se descargó el tarball original, SHA-256 `180f0d16a2142dd9671760ac0afeadcc25e861f695eb420293e1206a87ca083f` igual al listado publicado por kernel.org; no se verificó la firma criptográfica del listado. La edición de man-pages es independiente de la versión del kernel. Se extrajeron y se consignaron hashes y licencias de las páginas resueltas desde el tarball. Las descripciones sintetizadas no se cuentan como traducciones íntegras. Las menciones de errno/CAP_* no certifican retornos ni privilegios por ABI; se requieren cotejo semántico y revisión humana.
+
+| Unidad | Original y traducción provisional | SHA-256 del original | Licencia |
+|---|---|---|---|
+| IEX-009 | [fork(2)](interfaz-externa/syscalls/manual-es/fork.md) · [roff](interfaz-externa/syscalls/manual-es/original/fork.2) | `a946a0c13fafb1ba1129e4fd844ed371872c9d2232d86e0b0b94ccb432774f5d` | Linux-man-pages-copyleft |
+| IEX-010 | [kill(2)](interfaz-externa/syscalls/manual-es/kill.md) · [roff](interfaz-externa/syscalls/manual-es/original/kill.2) | `2ba4cca41fea2c71ffaff11b6cc90e944b147f6604b1ba12d2237f3c0bcef213` | Linux-man-pages-copyleft |
+| IEX-011 | [ioctl(2)](interfaz-externa/syscalls/manual-es/ioctl.md) · [roff](interfaz-externa/syscalls/manual-es/original/ioctl.2) | `5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d` | BSD-4-Clause-UC |
+| IEX-012 | [reboot(2)](interfaz-externa/syscalls/manual-es/reboot.md) · [roff](interfaz-externa/syscalls/manual-es/original/reboot.2) | `b2434081a87ce6a6c8e2a1db00947ea8904d81cdc8763adc023a05142b1bd378` | Linux-man-pages-copyleft |
+
+Se conservan los originales completos con sus avisos y los dos textos de licencia del tarball. Traducción de secciones visibles, provisional, no validación humana o ejecución. No se han traducido íntegramente execve(2), wait(2) ni mount(2); las fichas anteriores se conservan.
+
+[Inventarios de superficies](interfaz-externa/inventarios/README.md): 659 archivos bajo los cuatro directorios ABI; 479 archivos bajo Documentation/userspace-api; 963 bajo include/uapi y 50 bajo arch/x86/include/uapi. Árbol exacto, rutas y hashes de objeto; no traducidos ni interpretados individualmente. No es un cierre de la interfaz exterior. No se modifican postulados, código del kernel, glibc ni ASM.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../README.md)
