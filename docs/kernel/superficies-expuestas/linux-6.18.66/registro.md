@@ -25,6 +25,12 @@ El commit común de Linux es `2c7bb1d0212c23234a9f85123eb7a36eecc76776` (`v6.18.
 
 Cola de ampliación (todavía pendiente): ABI/UAPI, arranque e initramfs, procesos/PID 1, VFS, procfs/sysfs/devtmpfs/TTY y seguridad mínima. El catálogo no se vuelve exhaustivo por añadir una familia.
 
+## Segundo corte: inventario completo de las tablas de syscall x86 (17-12-2026)
+
+[Catálogo íntegro](interfaz-externa/syscalls/README.md). Inventario derivado de IEX-004 e IEX-005, sin nuevos originales ni unidades de traducción íntegra: 878 filas verificadas (419 y 459) y 470 nombres literales diferentes. Cada fila tiene identificador estable y enlace a la línea original. Incluye nombres sin destino y sin implementación explícita. Los registros de nombres no se cuentan como documentos traducidos.
+
+[Siete fichas iniciales de consulta](interfaz-externa/syscalls/fichas-iniciales.md): fork, execve, waitpid, kill, ioctl, mount y reboot, resumidas en castellano a partir del render HTML verificado de man-pages 6.20. No se han extraído los fuentes roff ni comprobado sus licencias particulares; no se han redistribuido obras originales de man-pages ni se declara una traducción completa. Las fichas se distinguen de IEX-001–008. Resto de nombres: pendiente de ficha individual, contraste de semántica, versión y ABI efectiva. Quedan correlaciones con funciones libc y suboperaciones, sin declarar el ámbito de SysVinit como límite del manual.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../README.md)

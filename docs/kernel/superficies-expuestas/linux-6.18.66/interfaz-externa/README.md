@@ -30,6 +30,12 @@ El requisito de investigación formulado por el autor es que xuped sea el único
 
 Los índices Sphinx se han convertido a enlaces Markdown. Los archivos originales son la referencia; las tablas de llamadas y la cabecera se mantienen literalmente y solo sus comentarios se traducen. La edición incluye los textos de licencia originales: [COPYING](original/COPYING), [GPL-2.0](original/LICENSES/preferred/GPL-2.0) y [Linux-syscall-note](original/LICENSES/exceptions/Linux-syscall-note). Se respetan las licencias por archivo y no se atribuye la autoría de Linux a maGNUx.
 
+## Catálogo íntegro de syscalls (17-12-2026)
+
+[Índice alfabético de los 470 nombres](syscalls/README.md) · [Tabla numérica x86-64/x32: 419 filas](syscalls/tabla-x86-64.md) · [Tabla numérica i386: 459 filas](syscalls/tabla-i386.md) · [Siete fichas iniciales en castellano](syscalls/fichas-iniciales.md).
+
+El índice no excluye entradas históricas ni está limitado a SysVinit. La documentación individual completa en español todavía está pendiente: siete fichas son resúmenes propios de consulta, no traducciones completas de man-pages. El catálogo de otras interfaces externas y suboperaciones permanece abierto.
+
 ## Localización de la frontera de llamadas x86
 
 El recuento documental de filas con número de syscall de las tablas originales da:
