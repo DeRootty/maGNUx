@@ -1,7 +1,7 @@
 # Control de sistema, hardware y observación
 > [Volver a la guía de syscalls](README.md) · [Interfaz externa](../README.md) · [Manifiesto de fuentes](fuentes-man-pages.md)
 
-**17-12-2026. Repertorio funcional en castellano asistido por IA.** Referencia de lectura para auditoría, no traducción íntegra del manual. Números y destinos: tablas x86 del árbol Linux v6.18.66. Las declaraciones enlazadas proceden de cabeceras internas de la fuente y sirven solo para reconocer argumentos y tipos del punto de entrada; no son prototipos públicos en C ni instrucciones de ensamblador. Las variantes de una familia conservan cada nombre; las descripciones compartidas distinguen las variantes cuando corresponde.
+**17-12-2026. Repertorio funcional en castellano asistido por IA.** Guía rápida de lectura para auditoría; las páginas completas se enlazan desde cada entrada con manual asociado. Números y destinos: tablas x86 del árbol Linux v6.18.66. Las declaraciones enlazadas proceden de cabeceras internas de la fuente y sirven solo para reconocer argumentos y tipos del punto de entrada; no son prototipos públicos en C ni instrucciones de ensamblador. Las variantes de una familia conservan cada nombre; las descripciones compartidas distinguen las variantes cuando corresponde.
 
 Las menciones a errno y CAP_* se extraen del texto original de la página asociada (puede abarcar varias variantes, describir libc o citar capacidades por otros motivos); no prueban cada error, requisito o retorno en esta ABI o configuración. No se indican valores de retorno sin verificar. Sin destino explícito o sys_ni_syscall = entrada histórica/no operativa según la tabla, no funcionalidad acreditada. No se presupone autorización de xuped.
 
@@ -13,6 +13,7 @@ Acceso binario histórico a parámetros del sistema; sustituido por interfaces c
 - **Manual original 6.20:** [man/man2/sysctl.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/sysctl.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EACCES`, `EFAULT`, `ENOTDIR`, `EPERM`.
 - **Declaración:** sin coincidencia directa en las tres cabeceras cotejadas; consultar destino de tabla y fuente aplicable.
+- **[Manual completo en castellano (borrador automático)](manual-es/sysctl.md)**.
 
 ## bdflush
 
@@ -22,6 +23,7 @@ Interfaz antigua vinculada a escritura de búferes sucios; obsoleta/eliminada.
 - **Manual original 6.20:** [man/man2/bdflush.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/bdflush.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `ENOSYS`.
 - **Declaración:** sin coincidencia directa en las tres cabeceras cotejadas; consultar destino de tabla y fuente aplicable.
+- **[Manual completo en castellano (borrador automático)](manual-es/bdflush.md)**.
 
 ## bpf
 
@@ -32,6 +34,7 @@ Opera sobre objetos, mapas, programas y otros recursos BPF según comando.
 - **Códigos citados en ERRORS (familia):** `EACCES`, `EAGAIN`, `EBADF`, `EFAULT`, `EINVAL`, `ENOENT`, `ENOMEM`, `EPERM`.
 - **Capacidades mencionadas en la página (no requisitos exhaustivos):** `CAP_SYS_ADMIN`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:940`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L940) — `asmlinkage long sys_bpf(int cmd, union bpf_attr __user *attr, unsigned int size);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/bpf.md)**.
 
 ## create_module
 
@@ -42,6 +45,7 @@ Interfaz histórica para preparar un módulo cargable; eliminada.
 - **Códigos citados en ERRORS (familia):** `EEXIST`, `EFAULT`, `EINVAL`, `ENOMEM`, `ENOSYS`, `EPERM`.
 - **Capacidades mencionadas en la página (no requisitos exhaustivos):** `CAP_SYS_MODULE`.
 - **Declaración:** sin coincidencia directa en las tres cabeceras cotejadas; consultar destino de tabla y fuente aplicable.
+- **[Manual completo en castellano (borrador automático)](manual-es/create_module.md)**.
 
 ## delete_module
 
@@ -52,6 +56,7 @@ Solicita descargar un módulo del kernel según condiciones e indicadores.
 - **Códigos citados en ERRORS (familia):** `EBUSY`, `EFAULT`, `ENOENT`, `EPERM`, `EWOULDBLOCK`.
 - **Capacidades mencionadas en la página (no requisitos exhaustivos):** `CAP_SYS_MODULE`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:608`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L608) — `asmlinkage long sys_delete_module(const char __user *name_user, unsigned int flags);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/delete_module.md)**.
 
 ## finit_module
 
@@ -62,6 +67,7 @@ Solicita cargar un módulo del kernel desde memoria o descriptor, respectivament
 - **Códigos citados en ERRORS (familia):** `EBADF`, `EBADMSG`, `EBUSY`, `EEXIST`, `EFAULT`, `EFBIG`, `EINVAL`, `ENOEXEC`, `ENOKEY`, `ENOMEM`, `EOPNOTSUPP`, `EPERM`, `ETXTBSY`.
 - **Capacidades mencionadas en la página (no requisitos exhaustivos):** `CAP_SYS_MODULE`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:924`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L924) — `asmlinkage long sys_finit_module(int fd, const char __user *uargs, int flags);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/init_module.md)**.
 
 ## get_kernel_syms
 
@@ -71,6 +77,7 @@ Interfaz histórica para obtener símbolos exportados del kernel/módulos; elimi
 - **Manual original 6.20:** [man/man2/get_kernel_syms.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/get_kernel_syms.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `ENOSYS`.
 - **Declaración:** sin coincidencia directa en las tres cabeceras cotejadas; consultar destino de tabla y fuente aplicable.
+- **[Manual completo en castellano (borrador automático)](manual-es/get_kernel_syms.md)**.
 
 ## getrandom
 
@@ -80,6 +87,7 @@ Obtiene bytes aleatorios del kernel con condiciones regidas por indicadores.
 - **Manual original 6.20:** [man/man2/getrandom.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/getrandom.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EAGAIN`, `EFAULT`, `EINTR`, `EINVAL`, `ENOSYS`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:937`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L937) — `asmlinkage long sys_getrandom(char __user *buf, size_t count, unsigned int flags);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/getrandom.md)**.
 
 ## init_module
 
@@ -90,6 +98,7 @@ Solicita cargar un módulo del kernel desde memoria o descriptor, respectivament
 - **Códigos citados en ERRORS (familia):** `EBADF`, `EBADMSG`, `EBUSY`, `EEXIST`, `EFAULT`, `EFBIG`, `EINVAL`, `ENOEXEC`, `ENOKEY`, `ENOMEM`, `EOPNOTSUPP`, `EPERM`, `ETXTBSY`.
 - **Capacidades mencionadas en la página (no requisitos exhaustivos):** `CAP_SYS_MODULE`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:606`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L606) — `asmlinkage long sys_init_module(void __user *umod, unsigned long len, const char __user *uargs);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/init_module.md)**.
 
 ## ioperm
 
@@ -100,6 +109,7 @@ Configura permisos de acceso a puertos de E/S de x86.
 - **Códigos citados en ERRORS (familia):** `EINVAL`, `ENOMEM`, `EPERM`.
 - **Capacidades mencionadas en la página (no requisitos exhaustivos):** `CAP_SYS_RAWIO`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:1008`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L1008) — `asmlinkage long sys_ioperm(unsigned long from, unsigned long num, int on);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/ioperm.md)**.
 
 ## iopl
 
@@ -110,6 +120,7 @@ Interfaz histórica de nivel de privilegio de E/S x86; semántica ha cambiado.
 - **Códigos citados en ERRORS (familia):** `EINVAL`, `ENOSYS`, `EPERM`.
 - **Capacidades mencionadas en la página (no requisitos exhaustivos):** `CAP_SYS_RAWIO`.
 - **Declaración:** sin coincidencia directa en las tres cabeceras cotejadas; consultar destino de tabla y fuente aplicable.
+- **[Manual completo en castellano (borrador automático)](manual-es/iopl.md)**.
 
 ## kexec_file_load
 
@@ -120,6 +131,7 @@ Prepara otra imagen de kernel para ejecución posterior; la segunda usa descript
 - **Códigos citados en ERRORS (familia):** `EADDRNOTAVAIL`, `EBADF`, `EBUSY`, `EINVAL`, `ENOEXEC`, `ENOMEM`, `EPERM`.
 - **Capacidades mencionadas en la página (no requisitos exhaustivos):** `CAP_SYS_BOOT`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:1147`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L1147) — `asmlinkage long sys_kexec_file_load(int kernel_fd, int initrd_fd, unsigned long cmdline_len, const char __user *cmdline_ptr, unsigned long flags);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/kexec_load.md)**.
 
 ## kexec_load
 
@@ -131,6 +143,7 @@ Prepara otra imagen de kernel para ejecución posterior; la segunda usa descript
 - **Capacidades mencionadas en la página (no requisitos exhaustivos):** `CAP_SYS_BOOT`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:603`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L603) — `asmlinkage long sys_kexec_load(unsigned long entry, unsigned long nr_segments, struct kexec_segment __user *segments, unsigned long flags);`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/compat.h:689`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/compat.h#L689) — `asmlinkage long compat_sys_kexec_load(compat_ulong_t entry, compat_ulong_t nr_segments, struct compat_kexec_segment __user *, compat_ulong_t flags);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/kexec_load.md)**.
 
 ## nfsservctl
 
@@ -139,6 +152,7 @@ Interfaz histórica de control del servidor NFS del kernel; eliminada.
 - **Entradas de tabla:** [64 180](../original/arch/x86/entry/syscalls/syscall_64.tbl#L192) → sin destino explícito; [i386 169](../original/arch/x86/entry/syscalls/syscall_32.tbl#L184) → sin destino explícito.
 - **Manual original 6.20:** [man/man2/nfsservctl.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/nfsservctl.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Declaración:** sin coincidencia directa en las tres cabeceras cotejadas; consultar destino de tabla y fuente aplicable.
+- **[Manual completo en castellano (borrador automático)](manual-es/nfsservctl.md)**.
 
 ## oldolduname
 
@@ -148,6 +162,7 @@ Consulta identificación del kernel y del sistema; incluye estructuras ABI anter
 - **Manual original 6.20:** [man/man2/uname.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/uname.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EFAULT`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:1204`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L1204) — `asmlinkage long sys_olduname(struct oldold_utsname __user *);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/uname.md)**.
 
 ## olduname
 
@@ -157,6 +172,7 @@ Consulta identificación del kernel y del sistema; incluye estructuras ABI anter
 - **Manual original 6.20:** [man/man2/uname.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/uname.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EFAULT`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:1203`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L1203) — `asmlinkage long sys_uname(struct old_utsname __user *);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/uname.md)**.
 
 ## perf_event_open
 
@@ -167,6 +183,7 @@ Abre descriptor para eventos de monitorización de rendimiento.
 - **Códigos citados en ERRORS (familia):** `EACCES`, `EBADF`, `EBUSY`, `EFAULT`, `EINTR`, `EINVAL`, `EMFILE`, `ENODEV`, `ENOENT`, `ENOSPC`, `ENOSYS`, `EOPNOTSUPP`, `EOVERFLOW`, `EPERM`, `ESRCH`.
 - **Capacidades mencionadas en la página (no requisitos exhaustivos):** `CAP_PERFMON`, `CAP_SYS_ADMIN`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:870`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L870) — `asmlinkage long sys_perf_event_open( struct perf_event_attr __user *attr_uptr, pid_t pid, int cpu, int group_fd, unsigned long flags);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/perf_event_open.md)**.
 
 ## query_module
 
@@ -176,6 +193,7 @@ Interfaz histórica para consultar información sobre módulos; eliminada.
 - **Manual original 6.20:** [man/man2/query_module.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/query_module.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EFAULT`, `EINVAL`, `ENOENT`, `ENOSPC`, `ENOSYS`.
 - **Declaración:** sin coincidencia directa en las tres cabeceras cotejadas; consultar destino de tabla y fuente aplicable.
+- **[Manual completo en castellano (borrador automático)](manual-es/query_module.md)**.
 
 ## reboot
 
@@ -197,6 +215,7 @@ Establece nombre de dominio NIS del espacio de nombres UTS.
 - **Códigos citados en ERRORS (familia):** `EFAULT`, `EINVAL`, `EPERM`.
 - **Capacidades mencionadas en la página (no requisitos exhaustivos):** `CAP_SYS_ADMIN`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:712`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L712) — `asmlinkage long sys_setdomainname(char __user *name, int len);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/getdomainname.md)**.
 
 ## sethostname
 
@@ -207,6 +226,7 @@ Establece nombre de host del espacio de nombres UTS.
 - **Códigos citados en ERRORS (familia):** `EFAULT`, `EINVAL`, `ENAMETOOLONG`, `EPERM`.
 - **Capacidades mencionadas en la página (no requisitos exhaustivos):** `CAP_SYS_ADMIN`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:711`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L711) — `asmlinkage long sys_sethostname(char __user *name, int len);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/gethostname.md)**.
 
 ## swapoff
 
@@ -217,6 +237,7 @@ Activa o desactiva archivo/dispositivo de intercambio de memoria.
 - **Códigos citados en ERRORS (familia):** `EBUSY`, `EINVAL`, `ENFILE`, `ENOENT`, `ENOMEM`, `EPERM`.
 - **Capacidades mencionadas en la página (no requisitos exhaustivos):** `CAP_SYS_ADMIN`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:831`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L831) — `asmlinkage long sys_swapoff(const char __user *specialfile);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/swapon.md)**.
 
 ## swapon
 
@@ -227,6 +248,7 @@ Activa o desactiva archivo/dispositivo de intercambio de memoria.
 - **Códigos citados en ERRORS (familia):** `EBUSY`, `EINVAL`, `ENFILE`, `ENOENT`, `ENOMEM`, `EPERM`.
 - **Capacidades mencionadas en la página (no requisitos exhaustivos):** `CAP_SYS_ADMIN`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:830`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L830) — `asmlinkage long sys_swapon(const char __user *specialfile, int swap_flags);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/swapon.md)**.
 
 ## sysinfo
 
@@ -236,6 +258,7 @@ Consulta información agregada de memoria, carga y procesos.
 - **Manual original 6.20:** [man/man2/sysinfo.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/sysinfo.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EFAULT`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:735`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L735) — `asmlinkage long sys_sysinfo(struct sysinfo __user *info);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/sysinfo.md)**.
 
 ## syslog
 
@@ -246,6 +269,7 @@ Lee o controla el búfer de mensajes del kernel según comando, no confundir con
 - **Códigos citados en ERRORS (familia):** `EINVAL`, `ENOSYS`, `EPERM`, `ERESTARTSYS`.
 - **Capacidades mencionadas en la página (no requisitos exhaustivos):** `CAP_SYSLOG`, `CAP_SYS_ADMIN`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:643`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L643) — `asmlinkage long sys_syslog(int type, char __user *buf, int len);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/syslog.md)**.
 
 ## uname
 
@@ -255,6 +279,7 @@ Consulta identificación del kernel y del sistema; incluye estructuras ABI anter
 - **Manual original 6.20:** [man/man2/uname.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/uname.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EFAULT`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:710`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L710) — `asmlinkage long sys_newuname(struct new_utsname __user *name);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/uname.md)**.
 
 ## uprobe
 
@@ -273,6 +298,7 @@ Entradas asociadas al tratamiento de sondas de espacio de usuario y retorno; no 
 - **Manual original 6.20:** [man/man2/uretprobe.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/uretprobe.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:1010`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L1010) — `asmlinkage long sys_uretprobe(void);`.
 - **Evidencia de la operación nueva/específica:** [`arch/x86/kernel/uprobes.c:367`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/arch/x86/kernel/uprobes.c#L367).
+- **[Manual completo en castellano (borrador automático)](manual-es/uretprobe.md)**.
 
 ## uselib
 
@@ -282,6 +308,7 @@ Carga biblioteca compartida mediante interfaz histórica condicionada a la confi
 - **Manual original 6.20:** [man/man2/uselib.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/uselib.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EACCES`, `ENFILE`, `ENOEXEC`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:1114`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L1114) — `asmlinkage long sys_uselib(const char __user *library);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/uselib.md)**.
 
 ## vhangup
 
@@ -292,6 +319,7 @@ Simula desconexión de la terminal controladora para revocar accesos anteriores.
 - **Códigos citados en ERRORS (familia):** `EPERM`.
 - **Capacidades mencionadas en la página (no requisitos exhaustivos):** `CAP_SYS_TTY_CONFIG`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:472`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L472) — `asmlinkage long sys_vhangup(void);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/vhangup.md)**.
 
 ## vm86
 
@@ -301,6 +329,7 @@ Entrada x86 histórica al modo virtual 8086; su disponibilidad depende de arquit
 - **Manual original 6.20:** [man/man2/vm86.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/vm86.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EFAULT`, `ENOSYS`, `EPERM`.
 - **Declaración:** sin coincidencia directa en las tres cabeceras cotejadas; consultar destino de tabla y fuente aplicable.
+- **[Manual completo en castellano (borrador automático)](manual-es/vm86.md)**.
 
 ## vm86old
 
@@ -310,4 +339,7 @@ Entrada x86 histórica al modo virtual 8086; su disponibilidad depende de arquit
 - **Manual original 6.20:** [man/man2/vm86.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/vm86.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EFAULT`, `ENOSYS`, `EPERM`.
 - **Declaración:** sin coincidencia directa en las tres cabeceras cotejadas; consultar destino de tabla y fuente aplicable.
+- **[Manual completo en castellano (borrador automático)](manual-es/vm86.md)**.
+
+
 

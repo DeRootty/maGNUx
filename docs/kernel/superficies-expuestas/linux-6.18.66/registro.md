@@ -62,6 +62,14 @@ Las remisiones originales [waitpid.2](interfaz-externa/syscalls/manual-es/origin
 
 [Inventario de constantes y tipos](interfaz-externa/syscalls/constantes-tipos.md): 362 entradas man2const y 10 man2type del mismo tarball, con nombre, enlace al tag y SHA-256 de archivo. No se cuentan como traducciones ni como inventario exhaustivo de suboperaciones del kernel. Quedan pendientes sus descripciones, revisión de aplicabilidad/licencia y las operaciones de UAPI/ABI no recogidas en esas secciones.
 
+## Quinto corte: biblioteca íntegra de páginas localizadas (17-12-2026)
+
+Se cotejó el árbol publicado antes de incorporar materiales nuevos. Se conservaron, sin duplicarlas ni modificarlas, las siete traducciones previas IEX-009–015. Se incorporaron 253 borradores automáticos de texto íntegro de las páginas de manual restantes previamente localizadas y 241 de las páginas canónicas adicionales vinculadas a las entradas de man2const y man2type. Total: 501 páginas canónicas (494 nuevas), con sus fuentes roff exactas, avisos y licencias.
+
+[Índice de la biblioteca](interfaz-externa/syscalls/manual-es/README.md) · [Método de incorporación](interfaz-externa/syscalls/manual-es/metodo.md) · [Metadatos por página](interfaz-externa/syscalls/manual-es/metadatos.json). Se verificaron 4.698 apartados principales, 1.700 bloques literales y hashes por archivo. El motor local de traducción y sus límites se documentan; no se ha realizado revisión semántica sistemática. La guía rápida y las traducciones completas provisionales son recursos distintos.
+
+Se mantiene el catálogo de 470 nombres x86: 447 enlazados a una página de manual (25 por referencia de familia), 23 sin página localizada en la edición de man-pages 6.20, con remisión al código fuente. Se preserva el alcance abierto de las demás interfaces ABI/UAPI y suboperaciones no cubiertas por el manual. No se modifican postulados ni código del kernel.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../README.md)

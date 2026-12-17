@@ -1,0 +1,54 @@
+# PR_MCE_KILL_CLEAR(2const) — manual en castellano
+
+> [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/PR_MCE_KILL_CLEAR.2const) · [Fuentes](../fuentes-man-pages.md)
+
+**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+
+Autoría: Copyright 2010, Andi Kleen <andi@firstfloor.org>; Copyright 2012-2015, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
+
+Fuente exacta: `man/man2const/PR_MCE_KILL_CLEAR.2const`; SHA-256 `f91a831fe0560834590e60097de5987163f758b673169717bde9e01bc6f6529e`. Motor local Argos en→es 1.0; revisión humana pendiente. Apartados principales cotejados: 9; segmentos con conservación literal por fragmentos: 0.
+
+## Nombre
+
+`PR_MCE_KILL_CLEAR` - limpiar la máquina de chequear la memoria de la corrupción de la política de matar
+
+## Biblioteca
+
+Biblioteca C estándar (`libc`, `-lc`)
+
+## Sinopsis
+
+```
+#include <linux/prctl.h>  /* Definition of PR_* constants */
+#include <sys/prctl.h>
+```
+
+```
+int prctl(PR_MCE_KILL, PR_MCE_KILL_CLEAR, 0L, 0L, 0L);
+```
+
+## Descripción
+
+Limpiar la corrupción de la memoria de hilo mata la política y utilizar el predeterminado de todo el sistema.
+
+## Valor de retorno
+
+En caso de éxito, 0 es devuelto. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+
+## Archivos
+
+`/proc/sys/vm/memory_failure_early_kill`
+
+: Este archivo define el predeterminado a nivel de todo el sistema.
+
+## Estándares
+
+Linux.
+
+## Historia
+
+Linux 2.6.32.
+
+## Véase también
+
+`prctl(2)`, `PR_MCE_KILL(2const)`, `proc_sys_vm(5)`

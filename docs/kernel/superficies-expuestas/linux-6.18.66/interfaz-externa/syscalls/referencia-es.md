@@ -6,8 +6,8 @@
 
 - 447 nombres asociados a una página de man-pages 6.20 (incluidas las 25 referencias de familia no nominales); 260 páginas canónicas distintas. 23 sin página asociada en este corte; enlazan al código fijado cuando se localizó.
 - 433 nombres con al menos una declaración de destino encontrada en include/linux/syscalls.h, include/linux/compat.h o arch/x86/include/asm/syscalls.h. No son prototipos de biblioteca ni prueba de disponibilidad/configuración.
-- Las siete traducciones completas provisionales son [fork](manual-es/fork.md), [execve](manual-es/execve.md), [wait/waitpid/waitid](manual-es/wait.md), [kill](manual-es/kill.md), [ioctl](manual-es/ioctl.md), [mount](manual-es/mount.md) y [reboot](manual-es/reboot.md); el material anterior de siete fichas sigue disponible. El resto de descripciones son síntesis, no traducciones íntegras. No se ha ejecutado ni modificado el kernel. No se acredita exclusividad de xuped.
-- [Índice de 362 entradas man2const y 10 man2type](constantes-tipos.md), no traducidas todavía.
+- [Biblioteca completa de páginas localizadas](manual-es/README.md): 260 páginas canónicas, siete traducciones anteriores conservadas y 253 borradores automáticos de texto completo. Las 447 denominaciones con página asociada enlazan a ella; 23 sin página asociada conservan su fuente de código. Este repertorio sigue siendo una guía funcional y no sustituye la revisión de las traducciones.
+- [Índice de 362 entradas man2const y 10 man2type](constantes-tipos.md), enlazadas a 241 páginas canónicas adicionales traducidas y a las páginas compartidas.
 
 | Familia | Nombres |
 |---|---:|

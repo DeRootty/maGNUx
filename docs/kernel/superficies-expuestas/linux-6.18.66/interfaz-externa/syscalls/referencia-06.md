@@ -1,7 +1,7 @@
 # E/S asíncrona y multiplexación
 > [Volver a la guía de syscalls](README.md) · [Interfaz externa](../README.md) · [Manifiesto de fuentes](fuentes-man-pages.md)
 
-**17-12-2026. Repertorio funcional en castellano asistido por IA.** Referencia de lectura para auditoría, no traducción íntegra del manual. Números y destinos: tablas x86 del árbol Linux v6.18.66. Las declaraciones enlazadas proceden de cabeceras internas de la fuente y sirven solo para reconocer argumentos y tipos del punto de entrada; no son prototipos públicos en C ni instrucciones de ensamblador. Las variantes de una familia conservan cada nombre; las descripciones compartidas distinguen las variantes cuando corresponde.
+**17-12-2026. Repertorio funcional en castellano asistido por IA.** Guía rápida de lectura para auditoría; las páginas completas se enlazan desde cada entrada con manual asociado. Números y destinos: tablas x86 del árbol Linux v6.18.66. Las declaraciones enlazadas proceden de cabeceras internas de la fuente y sirven solo para reconocer argumentos y tipos del punto de entrada; no son prototipos públicos en C ni instrucciones de ensamblador. Las variantes de una familia conservan cada nombre; las descripciones compartidas distinguen las variantes cuando corresponde.
 
 Las menciones a errno y CAP_* se extraen del texto original de la página asociada (puede abarcar varias variantes, describir libc o citar capacidades por otros motivos); no prueban cada error, requisito o retorno en esta ABI o configuración. No se indican valores de retorno sin verificar. Sin destino explícito o sys_ni_syscall = entrada histórica/no operativa según la tabla, no funcionalidad acreditada. No se presupone autorización de xuped.
 
@@ -13,6 +13,7 @@ Espera disponibilidad de descriptores; _newselect identifica variante histórica
 - **Manual original 6.20:** [man/man2/select.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/select.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EBADF`, `EINTR`, `EINVAL`, `ENOMEM`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:1103`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L1103) — `asmlinkage long sys_select(int n, fd_set __user *inp, fd_set __user *outp, fd_set __user *exp, struct __kernel_old_timeval __user *tvp);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/select.md)**.
 
 ## epoll_create
 
@@ -22,6 +23,7 @@ Crea instancia epoll; create1 admite indicadores.
 - **Manual original 6.20:** [man/man2/epoll_create.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/epoll_create.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EINVAL`, `EMFILE`, `ENFILE`, `ENOMEM`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:1064`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L1064) — `asmlinkage long sys_epoll_create(int size);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/epoll_create.md)**.
 
 ## epoll_create1
 
@@ -31,6 +33,7 @@ Crea instancia epoll; create1 admite indicadores.
 - **Manual original 6.20:** [man/man2/epoll_create.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/epoll_create.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EINVAL`, `EMFILE`, `ENFILE`, `ENOMEM`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:387`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L387) — `asmlinkage long sys_epoll_create1(int flags);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/epoll_create.md)**.
 
 ## epoll_ctl
 
@@ -41,6 +44,7 @@ Añade, modifica o retira registros epoll; nombre old corresponde a entrada hist
 - **Códigos citados en ERRORS (familia):** `EBADF`, `EEXIST`, `EINVAL`, `ELOOP`, `ENOENT`, `ENOMEM`, `ENOSPC`, `EPERM`.
 - **Capacidades mencionadas en la página (no requisitos exhaustivos):** `CAP_BLOCK_SUSPEND`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:388`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L388) — `asmlinkage long sys_epoll_ctl(int epfd, int op, int fd, struct epoll_event __user *event);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/epoll_ctl.md)**.
 
 ## epoll_ctl_old
 
@@ -51,6 +55,7 @@ Añade, modifica o retira registros epoll; nombre old corresponde a entrada hist
 - **Códigos citados en ERRORS (familia):** `EBADF`, `EEXIST`, `EINVAL`, `ELOOP`, `ENOENT`, `ENOMEM`, `ENOSPC`, `EPERM`.
 - **Capacidades mencionadas en la página (no requisitos exhaustivos):** `CAP_BLOCK_SUSPEND`.
 - **Declaración:** sin coincidencia directa en las tres cabeceras cotejadas; consultar destino de tabla y fuente aplicable.
+- **[Manual completo en castellano (borrador automático)](manual-es/epoll_ctl.md)**.
 
 ## epoll_pwait
 
@@ -60,6 +65,7 @@ Espera eventos epoll con máscara de señales temporal; pwait2 permite plazo de 
 - **Manual original 6.20:** [man/man2/epoll_wait.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/epoll_wait.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EBADF`, `EFAULT`, `EINTR`, `EINVAL`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:390`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L390) — `asmlinkage long sys_epoll_pwait(int epfd, struct epoll_event __user *events, int maxevents, int timeout, const sigset_t __user *sigmask, size_t sigsetsize);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/epoll_wait.md)**.
 
 ## epoll_pwait2
 
@@ -69,6 +75,7 @@ Espera eventos epoll con máscara de señales temporal; pwait2 permite plazo de 
 - **Manual original 6.20:** [man/man2/epoll_wait.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/epoll_wait.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EBADF`, `EFAULT`, `EINTR`, `EINVAL`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:394`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L394) — `asmlinkage long sys_epoll_pwait2(int epfd, struct epoll_event __user *events, int maxevents, const struct __kernel_timespec __user *timeout, const sigset_t __user *sigmask, size_t sigsetsize);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/epoll_wait.md)**.
 
 ## epoll_wait
 
@@ -78,6 +85,7 @@ Espera eventos epoll; nombre old corresponde a entrada histórica.
 - **Manual original 6.20:** [man/man2/epoll_wait.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/epoll_wait.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EBADF`, `EFAULT`, `EINTR`, `EINVAL`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:1107`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L1107) — `asmlinkage long sys_epoll_wait(int epfd, struct epoll_event __user *events, int maxevents, int timeout);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/epoll_wait.md)**.
 
 ## epoll_wait_old
 
@@ -87,6 +95,7 @@ Espera eventos epoll; nombre old corresponde a entrada histórica.
 - **Manual original 6.20:** [man/man2/epoll_wait.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/epoll_wait.2?h=man-pages-6.20) — referencia de familia (no página nominal).
 - **Códigos citados en ERRORS (familia):** `EBADF`, `EFAULT`, `EINTR`, `EINVAL`.
 - **Declaración:** sin coincidencia directa en las tres cabeceras cotejadas; consultar destino de tabla y fuente aplicable.
+- **[Manual completo en castellano (borrador automático)](manual-es/epoll_wait.md)**.
 
 ## io_cancel
 
@@ -96,6 +105,7 @@ Intenta cancelar una operación AIO.
 - **Manual original 6.20:** [man/man2/io_cancel.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/io_cancel.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EAGAIN`, `EFAULT`, `EINVAL`, `ENOSYS`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:314`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L314) — `asmlinkage long sys_io_cancel(aio_context_t ctx_id, struct iocb __user *iocb, struct io_event __user *result);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/io_cancel.md)**.
 
 ## io_destroy
 
@@ -105,6 +115,7 @@ Destruye contexto de E/S asíncrona.
 - **Manual original 6.20:** [man/man2/io_destroy.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/io_destroy.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EFAULT`, `EINVAL`, `ENOSYS`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:311`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L311) — `asmlinkage long sys_io_destroy(aio_context_t ctx);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/io_destroy.md)**.
 
 ## io_getevents
 
@@ -115,6 +126,7 @@ Recoge eventos completados del contexto AIO.
 - **Códigos citados en ERRORS (familia):** `EFAULT`, `EINTR`, `EINVAL`, `ENOSYS`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:316`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L316) — `asmlinkage long sys_io_getevents(aio_context_t ctx_id, long min_nr, long nr, struct io_event __user *events, struct __kernel_timespec __user *timeout);`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:321`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L321) — `asmlinkage long sys_io_getevents_time32(__u32 ctx_id, __s32 min_nr, __s32 nr, struct io_event __user *events, struct old_timespec32 __user *timeout);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/io_getevents.md)**.
 
 ## io_pgetevents
 
@@ -144,6 +156,7 @@ Crea contexto de E/S asíncrona Linux AIO.
 - **Códigos citados en ERRORS (familia):** `EAGAIN`, `EFAULT`, `EINVAL`, `ENOMEM`, `ENOSYS`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:310`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L310) — `asmlinkage long sys_io_setup(unsigned nr_reqs, aio_context_t __user *ctx);`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/compat.h:573`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/compat.h#L573) — `asmlinkage long compat_sys_io_setup(unsigned nr_reqs, u32 __user *ctx32p);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/io_setup.md)**.
 
 ## io_submit
 
@@ -155,6 +168,7 @@ Presenta operaciones AIO para ejecución.
 - **Capacidades mencionadas en la página (no requisitos exhaustivos):** `CAP_SYS_ADMIN`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:312`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L312) — `asmlinkage long sys_io_submit(aio_context_t, long, struct iocb __user * __user *);`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/compat.h:574`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/compat.h#L574) — `asmlinkage long compat_sys_io_submit(compat_aio_context_t ctx_id, int nr, u32 __user *iocb);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/io_submit.md)**.
 
 ## io_uring_enter
 
@@ -191,6 +205,7 @@ Espera eventos en una lista de descriptores.
 - **Manual original 6.20:** [man/man2/poll.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/poll.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EFAULT`, `EINTR`, `EINVAL`, `ENOMEM`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:1105`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L1105) — `asmlinkage long sys_poll(struct pollfd __user *ufds, unsigned int nfds, int timeout);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/poll.md)**.
 
 ## ppoll
 
@@ -201,6 +216,7 @@ Espera eventos con máscara temporal de señales y plazo preciso; variante tempo
 - **Códigos citados en ERRORS (familia):** `EFAULT`, `EINTR`, `EINVAL`, `ENOMEM`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:511`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L511) — `asmlinkage long sys_ppoll(struct pollfd __user *, unsigned int, struct __kernel_timespec __user *, const sigset_t __user *, size_t);`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:514`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L514) — `asmlinkage long sys_ppoll_time32(struct pollfd __user *, unsigned int, struct old_timespec32 __user *, const sigset_t __user *, size_t);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/poll.md)**.
 
 ## ppoll_time64
 
@@ -210,6 +226,7 @@ Espera eventos con máscara temporal de señales y plazo preciso; variante tempo
 - **Manual original 6.20:** [man/man2/poll.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/poll.2?h=man-pages-6.20) — referencia de familia (no página nominal).
 - **Códigos citados en ERRORS (familia):** `EFAULT`, `EINTR`, `EINVAL`, `ENOMEM`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:511`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L511) — `asmlinkage long sys_ppoll(struct pollfd __user *, unsigned int, struct __kernel_timespec __user *, const sigset_t __user *, size_t);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/poll.md)**.
 
 ## pselect6
 
@@ -220,6 +237,7 @@ Espera descriptores con máscara de señales temporal; variante cruda y variante
 - **Códigos citados en ERRORS (familia):** `EBADF`, `EINTR`, `EINVAL`, `ENOMEM`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:505`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L505) — `asmlinkage long sys_pselect6(int, fd_set __user *, fd_set __user *, fd_set __user *, struct __kernel_timespec __user *, void __user *);`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:508`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L508) — `asmlinkage long sys_pselect6_time32(int, fd_set __user *, fd_set __user *, fd_set __user *, struct old_timespec32 __user *, void __user *);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/select.md)**.
 
 ## pselect6_time64
 
@@ -229,6 +247,7 @@ Espera descriptores con máscara de señales temporal; variante cruda y variante
 - **Manual original 6.20:** [man/man2/select.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/select.2?h=man-pages-6.20) — referencia de familia (no página nominal).
 - **Códigos citados en ERRORS (familia):** `EBADF`, `EINTR`, `EINVAL`, `ENOMEM`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:505`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L505) — `asmlinkage long sys_pselect6(int, fd_set __user *, fd_set __user *, fd_set __user *, struct __kernel_timespec __user *, void __user *);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/select.md)**.
 
 ## select
 
@@ -239,4 +258,7 @@ Espera disponibilidad de descriptores; _newselect identifica variante histórica
 - **Códigos citados en ERRORS (familia):** `EBADF`, `EINTR`, `EINVAL`, `ENOMEM`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:1103`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L1103) — `asmlinkage long sys_select(int n, fd_set __user *inp, fd_set __user *outp, fd_set __user *exp, struct __kernel_old_timeval __user *tvp);`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:1196`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L1196) — `asmlinkage long sys_old_select(struct sel_arg_struct __user *arg);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/select.md)**.
+
+
 

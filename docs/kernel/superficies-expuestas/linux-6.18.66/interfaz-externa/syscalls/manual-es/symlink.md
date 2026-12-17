@@ -1,0 +1,190 @@
+# symlink(2) — manual en castellano
+
+> [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/symlink.2) · [Fuentes](../fuentes-man-pages.md)
+
+**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+
+Autoría: Copyright 1992, Drew Eckhardt <drew@cs.colorado.edu>; Copyright 2006-2014, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
+
+Fuente exacta: `man/man2/symlink.2`; SHA-256 `2be7b5c8e2cef82f1238286de81c5b60069a69bb1dffeb95c5be896ad2024d94`. Motor local Argos en→es 1.0; revisión humana pendiente. Apartados principales cotejados: 10; segmentos con conservación literal por fragmentos: 0.
+
+## Nombre
+
+`symlink, symlinkat` - hacer un nuevo nombre para un archivo
+
+## Biblioteca
+
+Biblioteca C estándar (`libc`, `-lc`)
+
+## Sinopsis
+
+```
+#include <unistd.h>
+```
+
+```
+int symlink(const char *target, const char *linkpath);
+```
+
+```
+#include <fcntl.h>           /* Definition of AT_* constants */
+#include <unistd.h>
+```
+
+```
+int symlinkat(const char *target, int newdirfd, const char *linkpath);
+```
+
+```
+
+```
+
+Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
+
+`symlink()`:
+
+```
+
+
+    _XOPEN_SOURCE >= 500 || _POSIX_C_SOURCE >= 200112L
+
+        || /* glibc <= 2.19: */ _BSD_SOURCE
+```
+
+`symlinkat()`:
+
+```
+
+
+    Since glibc 2.10:
+
+        _POSIX_C_SOURCE >= 200809L
+
+    Before glibc 2.10:
+
+        _ATFILE_SOURCE
+```
+
+## Descripción
+
+`symlink()` crea un enlace simbólico llamado `linkpath` que contiene la cadena `target`.
+
+Los enlaces simbólicos se interpretan en tiempo de ejecución como si el contenido del enlace hubiera sido sustituido en el camino que se sigue para encontrar un archivo o directorio.
+
+Los enlaces simbólicos pueden contener componentes `..` de ruta, que (si se utiliza al inicio del enlace) se refieren a los directorios padres de aquello en que reside el enlace.
+
+Un enlace simbólico (también conocido como un enlace suave) puede apuntar a un archivo existente o a uno inexistente; este último caso se conoce como un enlace colgante.
+
+Los permisos de un enlace simbólico son irrelevantes; la propiedad se ignora cuando sigue el enlace (excepto cuando la función `protected_symlinks` está habilitada, como se explica en `proc(5)`), pero se verifica cuando se solicita la eliminación o renombramiento del enlace y el enlace está en un directorio con el conjunto pegajoso bit (`S_ISVTX`).
+
+Si `linkpath` existe, no será sobrescrito.
+
+### `symlinkat()`
+
+La llamada al sistema `symlinkat()` funciona exactamente de la misma manera que `symlink()`, excepto por las diferencias descritas aquí.
+
+Si el nombre de ruta dado en `linkpath` es relativo, entonces se interpreta en relación con el directorio a que se refiere el descriptor de ficheros `newdirfd` (en vez de relativo al directorio de trabajo actual del proceso invocante, como lo hace `symlink()` para un nombre de ruta relativo).
+
+Si `linkpath` es relativa y `newdirfd` es el valor especial `AT_FDCWD`, entonces `linkpath` se interpreta en relación con el directorio de trabajo actual del proceso invocante (como `symlink()`).
+
+Si `linkpath` es absoluta, entonces `newdirfd` es ignorado.
+
+Vea `openat(2)` para una explicación de la necesidad de `symlinkat()`.
+
+## Valor de retorno
+
+En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+
+## Errores
+
+`EACCES`
+
+: Se niega el acceso al directorio que contiene `linkpath`, o uno de los directorios en el camino prefijo de `linkpath` no permitió el permiso de búsqueda. (Ver también `path_resolution(7)`.)
+
+`EBADF`
+
+: (`symlinkat()`) `linkpath` es relativa pero `newdirfd` no es `AT_FDCWD` ni un descriptor de archivos válido.
+
+`EDQUOT`
+
+: Se ha agotado la cuota de recursos del usuario en el sistema de archivos, los recursos podrían ser inodos o bloques de disco, dependiendo de la implementación del sistema de archivos.
+
+`EEXIST`
+
+: `linkpath` ya existe.
+
+`EFAULT`
+
+: `target` o `linkpath` puntos fuera de su espacio de dirección accesible.
+
+`EIO`
+
+: Se produjo un error de I/O.
+
+`ELOOP`
+
+: Se encontraron demasiados enlaces simbólicos para resolver `linkpath`.
+
+`ENAMETOOLONG`
+
+: `target` o `linkpath` era demasiado largo.
+
+`ENOENT`
+
+: Un componente de directorio en `linkpath` no existe o es un enlace simbólico colgando, o `target` o `linkpath` es una cadena vacía.
+
+`ENOENT`
+
+: (`symlinkat()`) `linkpath` es un nombre de ruta relativo y `newdirfd` se refiere a un directorio que se ha eliminado.
+
+`ENOMEM`
+
+: La memoria del núcleo insuficiente estaba disponible.
+
+`ENOSPC`
+
+: El dispositivo que contiene el archivo no tiene espacio para la nueva entrada del directorio.
+
+`ENOTDIR`
+
+: Un componente utilizado como directorio en `linkpath` no es, de hecho, un directorio.
+
+`ENOTDIR`
+
+: (`symlinkat()`) `linkpath` es relativa y `newdirfd` es un descriptor de archivos que se refiere a un archivo distinto de un directorio.
+
+`EPERM`
+
+: El sistema de archivos que contiene `linkpath` no admite la creación de enlaces simbólicos.
+
+`EROFS`
+
+: `linkpath` está en un sistema de archivos sólo lectura.
+
+## Estándares
+
+`POSIX.1`-2024.
+
+## Historia
+
+`symlink()`
+
+: SVr4, 4.3BSD, `POSIX.1`-2001.
+
+`symlinkat()`
+
+: `POSIX.1`-2008. Linux 2.6.16, glibc 2.4.
+
+### notas de glibc
+
+En los núcleos más antiguos donde `symlinkat()` no está disponible, la función de envoltura glibc se remonta al uso de `symlink()`. Cuando `linkpath` es un nombre de ruta relativo, glibc construye un nombre de ruta basado en el enlace simbólico en `/proc/self/fd` que corresponde al argumento `newdirfd`.
+
+## Notas
+
+No se hace ninguna comprobación de `target`.
+
+Eliminar el nombre a que se refiere un enlace simbólico eliminará el archivo (a menos que tenga otros enlaces duros). Si este comportamiento no es deseado, use `link(2)`.
+
+## Véase también
+
+`ln(1)`, `namei(1)`, `lchown(2)`, `link(2)`, `lstat(2)`, `open(2)`, `readlink(2)`, `rename(2)`, `unlink(2)`, `path_resolution(7)`, `symlink(7)`

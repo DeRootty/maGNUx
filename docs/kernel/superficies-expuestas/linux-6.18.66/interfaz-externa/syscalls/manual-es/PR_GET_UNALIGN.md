@@ -1,0 +1,54 @@
+# PR_GET_UNALIGN(2const) — manual en castellano
+
+> [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/PR_GET_UNALIGN.2const) · [Fuentes](../fuentes-man-pages.md)
+
+**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+
+Autoría: Copyright, Guillem Jover <guillem@hadrons.org>; Copyright 2006-2015, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
+
+Fuente exacta: `man/man2const/PR_GET_UNALIGN.2const`; SHA-256 `c684992c32b6600adff1838ca307c6f0aeaa0029f83f8a104d7d73c9a826ab8a`. Motor local Argos en→es 1.0; revisión humana pendiente. Apartados principales cotejados: 9; segmentos con conservación literal por fragmentos: 0.
+
+## Nombre
+
+`PR_GET_UNALIGN` - conseguir bits de control de acceso no deseados
+
+## Biblioteca
+
+Biblioteca C estándar (`libc`, `-lc`)
+
+## Sinopsis
+
+```
+#include <linux/prctl.h>  /* Definition of PR_* constants */
+#include <sys/prctl.h>
+```
+
+```
+int prctl(PR_GET_UNALIGN, unsigned int *bits);
+```
+
+## Descripción
+
+Regrese los bits de control de acceso no deseados, en la ubicación señalada por `bits`.
+
+## Valor de retorno
+
+En caso de éxito, 0 es devuelto. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+
+## Errores
+
+`EFAULT`
+
+: `bits` es una dirección inválida.
+
+## Estándares
+
+Linux.
+
+## Historia
+
+Vea `PR_SET_UNALIGN(2const)`.
+
+## Véase también
+
+`prctl(2)`, `PR_SET_UNALIGN(2const)`

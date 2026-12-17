@@ -1,7 +1,7 @@
 # Redes y sockets
 > [Volver a la guía de syscalls](README.md) · [Interfaz externa](../README.md) · [Manifiesto de fuentes](fuentes-man-pages.md)
 
-**17-12-2026. Repertorio funcional en castellano asistido por IA.** Referencia de lectura para auditoría, no traducción íntegra del manual. Números y destinos: tablas x86 del árbol Linux v6.18.66. Las declaraciones enlazadas proceden de cabeceras internas de la fuente y sirven solo para reconocer argumentos y tipos del punto de entrada; no son prototipos públicos en C ni instrucciones de ensamblador. Las variantes de una familia conservan cada nombre; las descripciones compartidas distinguen las variantes cuando corresponde.
+**17-12-2026. Repertorio funcional en castellano asistido por IA.** Guía rápida de lectura para auditoría; las páginas completas se enlazan desde cada entrada con manual asociado. Números y destinos: tablas x86 del árbol Linux v6.18.66. Las declaraciones enlazadas proceden de cabeceras internas de la fuente y sirven solo para reconocer argumentos y tipos del punto de entrada; no son prototipos públicos en C ni instrucciones de ensamblador. Las variantes de una familia conservan cada nombre; las descripciones compartidas distinguen las variantes cuando corresponde.
 
 Las menciones a errno y CAP_* se extraen del texto original de la página asociada (puede abarcar varias variantes, describir libc o citar capacidades por otros motivos); no prueban cada error, requisito o retorno en esta ABI o configuración. No se indican valores de retorno sin verificar. Sin destino explícito o sys_ni_syscall = entrada histórica/no operativa según la tabla, no funcionalidad acreditada. No se presupone autorización de xuped.
 
@@ -13,6 +13,7 @@ Acepta conexión de socket en escucha y crea descriptor; accept4 admite indicado
 - **Manual original 6.20:** [man/man2/accept.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/accept.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EAGAIN`, `EBADF`, `ECONNABORTED`, `EFAULT`, `EINTR`, `EINVAL`, `EMFILE`, `ENFILE`, `ENOBUFS`, `ENOMEM`, `ENOSR`, `ENOTSOCK`, `EOPNOTSUPP`, `EPERM`, `EPROTO`, `EPROTONOSUPPORT`, `ERESTARTSYS`, `ESOCKTNOSUPPORT`, `ETIMEDOUT`, `EWOULDBLOCK`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:777`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L777) — `asmlinkage long sys_accept(int, struct sockaddr __user *, int __user *);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/accept.md)**.
 
 ## accept4
 
@@ -22,6 +23,7 @@ Acepta conexión de socket en escucha y crea descriptor; accept4 admite indicado
 - **Manual original 6.20:** [man/man2/accept.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/accept.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EAGAIN`, `EBADF`, `ECONNABORTED`, `EFAULT`, `EINTR`, `EINVAL`, `EMFILE`, `ENFILE`, `ENOBUFS`, `ENOMEM`, `ENOSR`, `ENOTSOCK`, `EOPNOTSUPP`, `EPERM`, `EPROTO`, `EPROTONOSUPPORT`, `ERESTARTSYS`, `ESOCKTNOSUPPORT`, `ETIMEDOUT`, `EWOULDBLOCK`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:873`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L873) — `asmlinkage long sys_accept4(int, struct sockaddr __user *, int __user *, int);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/accept.md)**.
 
 ## bind
 
@@ -31,6 +33,7 @@ Asocia un socket a una dirección local.
 - **Manual original 6.20:** [man/man2/bind.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/bind.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EACCES`, `EADDRINUSE`, `EADDRNOTAVAIL`, `EBADF`, `EFAULT`, `EINVAL`, `ELOOP`, `ENAMETOOLONG`, `ENOENT`, `ENOMEM`, `ENOTDIR`, `ENOTSOCK`, `EROFS`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:775`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L775) — `asmlinkage long sys_bind(int, struct sockaddr __user *, int);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/bind.md)**.
 
 ## connect
 
@@ -40,6 +43,7 @@ Inicia conexión o establece destino según tipo de socket.
 - **Manual original 6.20:** [man/man2/connect.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/connect.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EACCES`, `EADDRINUSE`, `EADDRNOTAVAIL`, `EAFNOSUPPORT`, `EAGAIN`, `EALREADY`, `EBADF`, `ECONNREFUSED`, `EFAULT`, `EINPROGRESS`, `EINTR`, `EISCONN`, `ENETUNREACH`, `ENOTSOCK`, `EPERM`, `EPROTOTYPE`, `ETIMEDOUT`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:778`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L778) — `asmlinkage long sys_connect(int, struct sockaddr __user *, int);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/connect.md)**.
 
 ## getpeername
 
@@ -49,6 +53,7 @@ Consulta dirección del extremo remoto conectado.
 - **Manual original 6.20:** [man/man2/getpeername.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/getpeername.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EBADF`, `EFAULT`, `EINVAL`, `ENOBUFS`, `ENOTCONN`, `ENOTSOCK`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:780`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L780) — `asmlinkage long sys_getpeername(int, struct sockaddr __user *, int __user *);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/getpeername.md)**.
 
 ## getsockname
 
@@ -58,6 +63,7 @@ Consulta dirección local del socket.
 - **Manual original 6.20:** [man/man2/getsockname.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/getsockname.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EBADF`, `EFAULT`, `EINVAL`, `ENOBUFS`, `ENOTSOCK`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:779`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L779) — `asmlinkage long sys_getsockname(int, struct sockaddr __user *, int __user *);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/getsockname.md)**.
 
 ## getsockopt
 
@@ -67,6 +73,7 @@ Consulta o establece opciones de socket por nivel y código.
 - **Manual original 6.20:** [man/man2/getsockopt.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/getsockopt.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EBADF`, `EFAULT`, `EINVAL`, `ENOPROTOOPT`, `ENOTSOCK`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:787`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L787) — `asmlinkage long sys_getsockopt(int fd, int level, int optname, char __user *optval, int __user *optlen);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/getsockopt.md)**.
 
 ## listen
 
@@ -76,6 +83,7 @@ Pone socket orientado a conexión en estado de escucha.
 - **Manual original 6.20:** [man/man2/listen.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/listen.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EADDRINUSE`, `EBADF`, `ENOTSOCK`, `EOPNOTSUPP`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:776`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L776) — `asmlinkage long sys_listen(int, int);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/listen.md)**.
 
 ## recvfrom
 
@@ -86,6 +94,7 @@ Recibe datos y opcionalmente dirección del remitente.
 - **Códigos citados en ERRORS (familia):** `EAGAIN`, `EBADF`, `ECONNREFUSED`, `EFAULT`, `EINTR`, `EINVAL`, `ENOMEM`, `ENOTCONN`, `ENOTSOCK`, `EWOULDBLOCK`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:783`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L783) — `asmlinkage long sys_recvfrom(int, void __user *, size_t, unsigned, struct sockaddr __user *, int __user *);`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/compat.h:755`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/compat.h#L755) — `asmlinkage long compat_sys_recvfrom(int fd, void __user *buf, compat_size_t len, unsigned flags, struct sockaddr __user *addr, int __user *addrlen);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/recv.md)**.
 
 ## recvmmsg
 
@@ -97,6 +106,7 @@ Envía o recibe múltiples mensajes por llamada; variante de recepción con tiem
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:874`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L874) — `asmlinkage long sys_recvmmsg(int fd, struct mmsghdr __user *msg, unsigned int vlen, unsigned flags, struct __kernel_timespec __user *timeout);`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/compat.h:772`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/compat.h#L772) — `asmlinkage long compat_sys_recvmmsg_time64(int fd, struct compat_mmsghdr __user *mmsg, unsigned vlen, unsigned int flags, struct __kernel_timespec __user *timeout);`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:877`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L877) — `asmlinkage long sys_recvmmsg_time32(int fd, struct mmsghdr __user *msg, unsigned int vlen, unsigned flags, struct old_timespec32 __user *timeout);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/recvmmsg.md)**.
 
 ## recvmmsg_time64
 
@@ -106,6 +116,7 @@ Envía o recibe múltiples mensajes por llamada; variante de recepción con tiem
 - **Manual original 6.20:** [man/man2/recvmmsg.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/recvmmsg.2?h=man-pages-6.20) — referencia de familia (no página nominal).
 - **Códigos citados en ERRORS (familia):** `EINVAL`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:874`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L874) — `asmlinkage long sys_recvmmsg(int fd, struct mmsghdr __user *msg, unsigned int vlen, unsigned flags, struct __kernel_timespec __user *timeout);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/recvmmsg.md)**.
 
 ## recvmsg
 
@@ -116,6 +127,7 @@ Envía o recibe mensajes de socket con vector y datos auxiliares.
 - **Códigos citados en ERRORS (familia):** `EAGAIN`, `EBADF`, `ECONNREFUSED`, `EFAULT`, `EINTR`, `EINVAL`, `ENOMEM`, `ENOTCONN`, `ENOTSOCK`, `EWOULDBLOCK`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:791`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L791) — `asmlinkage long sys_recvmsg(int fd, struct user_msghdr __user *msg, unsigned flags);`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/compat.h:760`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/compat.h#L760) — `asmlinkage long compat_sys_recvmsg(int fd, struct compat_msghdr __user *msg, unsigned int flags);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/recv.md)**.
 
 ## sendmmsg
 
@@ -125,6 +137,7 @@ Envía o recibe múltiples mensajes por llamada; variante de recepción con tiem
 - **Manual original 6.20:** [man/man2/sendmmsg.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/sendmmsg.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:908`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L908) — `asmlinkage long sys_sendmmsg(int fd, struct mmsghdr __user *msg, unsigned int vlen, unsigned flags);`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/compat.h:786`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/compat.h#L786) — `asmlinkage long compat_sys_sendmmsg(int fd, struct compat_mmsghdr __user *mmsg, unsigned vlen, unsigned int flags);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/sendmmsg.md)**.
 
 ## sendmsg
 
@@ -135,6 +148,7 @@ Envía o recibe mensajes de socket con vector y datos auxiliares.
 - **Códigos citados en ERRORS (familia):** `EACCES`, `EAGAIN`, `EALREADY`, `EBADF`, `ECONNRESET`, `EDESTADDRREQ`, `EFAULT`, `EINTR`, `EINVAL`, `EISCONN`, `EMSGSIZE`, `ENOBUFS`, `ENOMEM`, `ENOTCONN`, `ENOTSOCK`, `EOPNOTSUPP`, `EPIPE`, `EWOULDBLOCK`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:790`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L790) — `asmlinkage long sys_sendmsg(int fd, struct user_msghdr __user *msg, unsigned flags);`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/compat.h:758`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/compat.h#L758) — `asmlinkage long compat_sys_sendmsg(int fd, struct compat_msghdr __user *msg, unsigned flags);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/send.md)**.
 
 ## sendto
 
@@ -144,6 +158,7 @@ Envía datos indicando opcionalmente dirección de destino.
 - **Manual original 6.20:** [man/man2/send.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/send.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EACCES`, `EAGAIN`, `EALREADY`, `EBADF`, `ECONNRESET`, `EDESTADDRREQ`, `EFAULT`, `EINTR`, `EINVAL`, `EISCONN`, `EMSGSIZE`, `ENOBUFS`, `ENOMEM`, `ENOTCONN`, `ENOTSOCK`, `EOPNOTSUPP`, `EPIPE`, `EWOULDBLOCK`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:781`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L781) — `asmlinkage long sys_sendto(int, void __user *, size_t, unsigned, struct sockaddr __user *, int);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/send.md)**.
 
 ## setsockopt
 
@@ -153,6 +168,7 @@ Consulta o establece opciones de socket por nivel y código.
 - **Manual original 6.20:** [man/man2/getsockopt.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/getsockopt.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EBADF`, `EFAULT`, `EINVAL`, `ENOPROTOOPT`, `ENOTSOCK`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:785`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L785) — `asmlinkage long sys_setsockopt(int fd, int level, int optname, char __user *optval, int optlen);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/getsockopt.md)**.
 
 ## shutdown
 
@@ -162,6 +178,7 @@ Deshabilita recepciones, envíos o ambos en la comunicación del socket.
 - **Manual original 6.20:** [man/man2/shutdown.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/shutdown.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EBADF`, `EINVAL`, `ENOTCONN`, `ENOTSOCK`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:789`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L789) — `asmlinkage long sys_shutdown(int, int);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/shutdown.md)**.
 
 ## socket
 
@@ -171,6 +188,7 @@ Crea un extremo de comunicación según dominio, tipo y protocolo.
 - **Manual original 6.20:** [man/man2/socket.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/socket.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EACCES`, `EAFNOSUPPORT`, `EINVAL`, `EMFILE`, `ENFILE`, `ENOBUFS`, `ENOMEM`, `EPROTONOSUPPORT`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:773`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L773) — `asmlinkage long sys_socket(int, int, int);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/socket.md)**.
 
 ## socketcall
 
@@ -179,6 +197,7 @@ Multiplexa operaciones de socket por selector en ABI histórica.
 - **Entradas de tabla:** [i386 102](../original/arch/x86/entry/syscalls/syscall_32.tbl#L117) → `sys_socketcall`.
 - **Manual original 6.20:** [man/man2/socketcall.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/socketcall.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:1183`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L1183) — `asmlinkage long sys_socketcall(int call, unsigned long __user *args);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/socketcall.md)**.
 
 ## socketpair
 
@@ -188,4 +207,7 @@ Crea un par conectado de sockets.
 - **Manual original 6.20:** [man/man2/socketpair.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/socketpair.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EAFNOSUPPORT`, `EFAULT`, `EMFILE`, `ENFILE`, `EOPNOTSUPP`, `EPROTONOSUPPORT`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:774`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L774) — `asmlinkage long sys_socketpair(int, int, int, int __user *);`.
+- **[Manual completo en castellano (borrador automático)](manual-es/socketpair.md)**.
+
+
 

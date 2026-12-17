@@ -1,0 +1,81 @@
+# io_setup(2) — manual en castellano
+
+> [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/io_setup.2) · [Fuentes](../fuentes-man-pages.md)
+
+**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+
+Autoría: Copyright 2003, Free Software Foundation, Inc.; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-1.0-or-later](licencias/GPL-1.0-or-later.txt)
+
+Fuente exacta: `man/man2/io_setup.2`; SHA-256 `506ab8e5de0814f310c93e4a2772259455503c1c1340423d3152b91380153302`. Motor local Argos en→es 1.0; revisión humana pendiente. Apartados principales cotejados: 10; segmentos con conservación literal por fragmentos: 0.
+
+## Nombre
+
+`io_setup` - crear un contexto de I/O asincrónico
+
+## Biblioteca
+
+Biblioteca C estándar (`libc`, `-lc`)
+
+## Sinopsis
+
+```
+#include <linux/aio_abi.h>
+#include <sys/syscall.h>    /* Definition of SYS_* constants */
+#include <unistd.h>
+```
+
+```
+long syscall(SYS_io_setup, unsigned int n, aio_context_t *ctx_idp);
+```
+
+## Descripción
+
+`Note`: probablemente desea utilizar la función de envoltura `io_setup(3)` proporcionada por `libaio`; véase `VERSIONS`.
+
+La llamada al sistema `io_setup()` crea un contexto de I/O asincrónico adecuado para el procesamiento simultáneo de las operaciones `n`. El argumento `ctx_idp` no debe apuntar a un contexto `AIO` que ya existe, y debe ser inicializado a 0 antes de la llamada. En la creación exitosa del contexto `AIO`, ``ctx_idp* se llena con la asa resultante.
+
+## Valor de retorno
+
+En caso de éxito, `io_setup()` devuelve 0. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+
+## Errores
+
+`EAGAIN`
+
+: El `n` especificado supera el límite de los eventos disponibles, según se define en `/proc/sys/fs/aio-max-nr` (ver `proc_sys_fs(5)`).
+
+`EFAULT`
+
+: Un puntero inválido es aprobado para `ctx_idp`.
+
+`EINVAL`
+
+: ``ctx_idp* no se inicializa a 0.
+
+`EINVAL`
+
+: El `n` especificado supera los límites internos. `n` debe ser mayor que 0.
+
+`ENOMEM`
+
+: Hay recursos insuficientes para el núcleo.
+
+`ENOSYS`
+
+: `io_setup()` no se implementa en esta arquitectura.
+
+## Versiones
+
+[*libaio*](https://pagure.io/libaio) proporciona una función de envoltura con el mismo nombre, pero diferente prototipo y valor de retorno. Probablemente desea utilizar ese envoltorio.
+
+## Estándares
+
+Linux.
+
+## Historia
+
+Linux 2.5.
+
+## Véase también
+
+`io_cancel(2)`, `io_destroy(2)`, `io_getevents(2)`, `io_submit(2)`, `io_setup(3)`, `aio(7)`
