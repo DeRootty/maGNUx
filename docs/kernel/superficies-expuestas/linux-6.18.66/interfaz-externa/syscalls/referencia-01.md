@@ -53,6 +53,7 @@ Reemplaza la imagen del programa del proceso actual mediante una ruta.
 - **Códigos citados en ERRORS (familia):** `EACCES`, `EAGAIN`, `EFAULT`, `EINVAL`, `EISDIR`, `ELIBBAD`, `ELOOP`, `EMFILE`, `ENAMETOOLONG`, `ENFILE`, `ENOENT`, `ENOEXEC`, `ENOMEM`, `ENOTDIR`, `EPERM`, `ETXTBSY`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:824`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L824) — `asmlinkage long sys_execve(const char __user *filename, const char __user *const __user *argv, const char __user *const __user *envp);`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/compat.h:765`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/compat.h#L765) — `asmlinkage long compat_sys_execve(const char __user *filename, const compat_uptr_t __user *argv, const compat_uptr_t __user *envp);`.
+- **[Traducción de la página completa](manual-es/execve.md)**.
 
 ## execveat
 
@@ -570,6 +571,7 @@ Espera y obtiene estados de hijos: waitpid selecciona por PID/grupo; wait4 añad
 - **Códigos citados en ERRORS (familia):** `EAGAIN`, `ECHILD`, `EINTR`, `EINVAL`, `ESRCH`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:565`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L565) — `asmlinkage long sys_waitid(int which, pid_t pid, struct siginfo __user *infop, int options, struct rusage __user *ru);`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/compat.h:675`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/compat.h#L675) — `asmlinkage long compat_sys_waitid(int, compat_pid_t, struct compat_siginfo __user *, int, struct compat_rusage __user *);`.
+- **[Traducción de la página completa](manual-es/wait.md)**.
 
 ## waitpid
 
@@ -579,4 +581,5 @@ Espera y obtiene estados de hijos: waitpid selecciona por PID/grupo; wait4 añad
 - **Manual original 6.20:** [man/man2/wait.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/wait.2?h=man-pages-6.20) — directa/remisión incluida.
 - **Códigos citados en ERRORS (familia):** `EAGAIN`, `ECHILD`, `EINTR`, `EINVAL`, `ESRCH`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:1153`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L1153) — `asmlinkage long sys_waitpid(pid_t pid, int __user *stat_addr, int options);`.
+- **[Traducción de la página completa](manual-es/wait.md)**.
 

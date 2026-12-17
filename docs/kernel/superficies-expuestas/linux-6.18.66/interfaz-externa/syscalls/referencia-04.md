@@ -775,6 +775,7 @@ Crea, modifica, mueve o enlaza montajes según indicadores, origen, destino y ti
 - **Códigos citados en ERRORS (familia):** `EACCES`, `EBUSY`, `EFAULT`, `EINVAL`, `ELOOP`, `EMFILE`, `ENAMETOOLONG`, `ENODEV`, `ENOENT`, `ENOMEM`, `ENOSPC`, `ENOTBLK`, `ENOTDIR`, `ENXIO`, `EPERM`, `EROFS`.
 - **Capacidades mencionadas en la página (no requisitos exhaustivos):** `CAP_DAC_OVERRIDE`, `CAP_SYS_ADMIN`.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:426`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L426) — `asmlinkage long sys_mount(char __user *dev_name, char __user *dir_name, char __user *type, unsigned long flags, void __user *data);`.
+- **[Traducción de la página completa](manual-es/mount.md)**.
 
 ## mount_setattr
 

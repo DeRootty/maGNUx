@@ -48,6 +48,20 @@ Se conservan los originales completos con sus avisos y los dos textos de licenci
 
 [Inventarios de superficies](interfaz-externa/inventarios/README.md): 659 archivos bajo los cuatro directorios ABI; 479 archivos bajo Documentation/userspace-api; 963 bajo include/uapi y 50 bajo arch/x86/include/uapi. Árbol exacto, rutas y hashes de objeto; no traducidos ni interpretados individualmente. No es un cierre de la interfaz exterior. No se modifican postulados, código del kernel, glibc ni ASM.
 
+## Cuarto corte: siete páginas solicitadas y suboperaciones (17-12-2026)
+
+Se amplían IEX-009–012 con tres páginas adicionales, preservando todos los apartados visibles, los ejemplos, los originales y su licencia Linux-man-pages-copyleft. No se declaran verificadas por un revisor humano ni ejecutadas las operaciones.
+
+| Unidad | Original y traducción provisional | SHA-256 del original |
+|---|---|---|
+| IEX-013 | [wait(2)/waitpid(2)/waitid(2)](interfaz-externa/syscalls/manual-es/wait.md) · [roff](interfaz-externa/syscalls/manual-es/original/wait.2) | `6b812363b6caa579ad5cdb40d2ccfb4eb1d44d1de85bf533d77fb9f82c7acb8d` |
+| IEX-014 | [execve(2)](interfaz-externa/syscalls/manual-es/execve.md) · [roff](interfaz-externa/syscalls/manual-es/original/execve.2) | `79cdd0741c208331e6d8dabf0d47e3d41e3969e01038c17936af6908627da4ae` |
+| IEX-015 | [mount(2)](interfaz-externa/syscalls/manual-es/mount.md) · [roff](interfaz-externa/syscalls/manual-es/original/mount.2) | `82dc601c7dbad7a6a7c242c9347ea955a72d49095eb6e89794ed0956aa61535f` |
+
+Las remisiones originales [waitpid.2](interfaz-externa/syscalls/manual-es/original/waitpid.2) y [waitid.2](interfaz-externa/syscalls/manual-es/original/waitid.2) coinciden (SHA-256 `0a08666a362fec495a13d9aefd42bf07d5a39886ed9422ac664361814cf4b0f8`). Así quedan traducidas las siete páginas solicitadas expresamente; waitid se cubre en la misma página. El resto del manual completo sigue pendiente; siete páginas no equivalen a siete nombres únicos de las tablas ni cubren todas sus operaciones.
+
+[Inventario de constantes y tipos](interfaz-externa/syscalls/constantes-tipos.md): 362 entradas man2const y 10 man2type del mismo tarball, con nombre, enlace al tag y SHA-256 de archivo. No se cuentan como traducciones ni como inventario exhaustivo de suboperaciones del kernel. Quedan pendientes sus descripciones, revisión de aplicabilidad/licencia y las operaciones de UAPI/ABI no recogidas en esas secciones.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../README.md)
