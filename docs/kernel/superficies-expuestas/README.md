@@ -2,11 +2,11 @@
 
 > [Kernel y CONFIG_*](../README.md) · [Relaciones](../../relaciones/README.md) · [Zalackware](../../../zalty/zalackware/README.md)
 
-**Estado:** programa documental aprobado, inventario selectivo inicial; traducción e inspección exhaustiva pendientes. Referencia Zalackware: Linux 6.18.66, tag oficial confirmado el 05-12-2026.
+**Estado:** programa documental aprobado, inventario selectivo inicial; primer corte de traducción de interfaz externa incorporado el 17-12-2026; inspección exhaustiva pendiente. Referencia Zalackware: Linux 6.18.66, tag oficial confirmado el 05-12-2026.
 
 La superficie es el conjunto de interfaces y condiciones que permiten construir, observar y operar un sistema sobre Linux. No toda superficie es negociable ni toda función interna es exportada. Distinguimos construcción (Kconfig/Kbuild), arranque, UAPI/ABI operativa, diagnóstico y límites. No se adjudica al espacio de usuario la competencia del kernel.
 
-[Registro versionado de fuentes](linux-6.18.66/README.md) · [Glosario semilla](linux-6.18.66/glosario.md) · [Método de traducción](linux-6.18.66/registro.md).
+[Registro versionado de fuentes](linux-6.18.66/README.md) · [Glosario semilla](linux-6.18.66/glosario.md) · [Método de traducción](linux-6.18.66/registro.md) · [Interfaz externa: primera edición en español](linux-6.18.66/interfaz-externa/README.md).
 
 | Familia | Tema | Prioridad |
 |---|---|---|
