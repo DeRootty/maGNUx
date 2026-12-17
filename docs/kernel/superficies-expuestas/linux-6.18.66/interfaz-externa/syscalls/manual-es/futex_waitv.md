@@ -65,7 +65,7 @@ Las palabras de Futex para monitorear son dadas por `struct futex_waitv`, cuyos 
 
 `FUTEX2_SIZE_U32`
 
-: `.val` y `.uaddr[]` son 32-bit enteros no asignados.
+: `.val` y `.uaddr[]` son enteros de 32 bits sin signo.
 
 `FUTEX2_SIZE_U8`
 
@@ -175,7 +175,7 @@ Linux 5.16.
 
 ## Ejemplos
 
-El programa a continuación ejecuta una operación lineal en los hilos 10, mostrando los resultados en tiempo real, esperando a la mayoría 1 segundo por cada nuevo resultado. Los primeros 3 hilos operan en los mismos datos (completo en el mismo tiempo). `!` indica el futex que despertó cada `futex_waitv()`.
+El programa siguiente ejecuta una operación de tiempo lineal en 10 hilos, muestra los resultados en tiempo real y espera como máximo 1 segundo por cada nuevo resultado. Los primeros 3 hilos operan sobre los mismos datos (terminan al mismo tiempo). `!` indica el futex que despertó cada `futex_waitv()`.
 
 ```
 $ ./futex_waitv

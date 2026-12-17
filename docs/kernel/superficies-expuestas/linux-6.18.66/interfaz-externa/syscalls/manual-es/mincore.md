@@ -69,7 +69,7 @@ En caso de éxito, `mincore()` devuelve cero. En caso de error, -1 es devuelto, 
 
 `ENOMEM`
 
-: `length` es mayor que (`TASK_SIZE` - `addr`). (Esto podría ocurrir si se especifica un valor negativo para `length`, ya que ese valor se interpretará como un entero grande sin firmar.) En Linux 2.6.11 y antes, el error `EINVAL` fue devuelto para esta condición.
+: `length` es mayor que (`TASK_SIZE` - `addr`). (Esto podría ocurrir si se especifica un valor negativo para `length`, puesto que se interpretará como un entero grande sin signo.) En Linux 2.6.11 y anteriores se devolvía `EINVAL` para esta condición.
 
 `ENOMEM`
 

@@ -45,7 +45,7 @@ El argumento `flags` es una máscara de bits que especifica qué partes del cont
 
 `CLONE_NEWCGROUP` (desde Linux 4.6)
 
-: Esta indicador tiene el mismo efecto que el indicador `clone(2)` `CLONE_NEWCGROUP`. Descompone el espacio de nombres de grupo. El uso de `CLONE_NEWCGROUP` requiere la capacidad `CAP_SYS_ADMIN`.
+: Este indicador tiene el mismo efecto que `CLONE_NEWCGROUP` de `clone(2)`: deja de compartir el espacio de nombres cgroup. Su uso requiere la capacidad `CAP_SYS_ADMIN`.
 
 `CLONE_NEWIPC` (desde Linux 2.6.19)
 
@@ -83,7 +83,7 @@ El argumento `flags` es una máscara de bits que especifica qué partes del cont
 
 : Esta indicador revierte el efecto de los valores `clone(2)` `CLONE_SYSVSEM` flag. Unshare System V semaphore adjustment (`semadj`) para que el proceso de convocatoria tenga una nueva lista vacía `semadj` que no se comparte con ningún otro proceso. Si este es el último proceso que tiene una referencia a la actual lista `semadj` del proceso, entonces los ajustes en esa lista se aplican a los semaphores correspondientes, como se describe en `semop(2)`.
 
-Además, `CLONE_THREAD`, `CLONE_SIGHAND`, y `CLONE_VM` se puede especificar en `flags` si el callador es un solo hilodo (es decir, no está compartiendo su espacio de dirección con otro proceso o hilo).En este caso, estas indicadores no tienen ningún efecto. (Nota también que especificar `CLONE_THREAD` automáticamente implica `CLONE_VM`, y especificar `CLONE_VM` automáticamente implica `CLONE_SIGHAND` error).
+Además, `CLONE_THREAD`, `CLONE_SIGHAND` y `CLONE_VM` pueden especificarse en `flags` si el invocante es monohilo (es decir, no comparte su espacio de direcciones con otro proceso o hilo). En este caso, esos indicadores no tienen efecto. (Nótese también que especificar `CLONE_THREAD` implica automáticamente `CLONE_VM`, y especificar `CLONE_VM` implica automáticamente `CLONE_SIGHAND`.) Si el proceso es multihilo, el uso de estos indicadores provoca un error.
 
 Si `flags` se especifica como cero, entonces `unshare()` es un no-op; no se hacen cambios en el contexto de ejecución del proceso invocante.
 

@@ -52,7 +52,7 @@ Hay algunas indicadores estándar `TOS` definidas:
 
 : debe ser utilizado para "datos de artillería" donde la transmisión lenta no importa.
 
-En la mayoría de estos valores `TOS` se pueden especificar. Otros bits son inválidos y se limpiarán.
+Como máximo puede especificarse uno de estos valores TOS. Los demás bits son inválidos y deben ponerse a cero.
 
 Linux envía primero a `IPTOS_LOWDELAY` datagrams por defecto, pero el comportamiento exacto depende de la disciplina de cola configurada.
 

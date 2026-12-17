@@ -77,7 +77,7 @@ Una llamada bloqueada `msgsnd()` también puede fallar si:
 
 : se capta una señal, en cuyo caso la llamada al sistema falla con `errno` configurado a `EINTR`; véase `signal(7)`. (`msgsnd()` nunca se reinicia automáticamente después de ser interrumpida por un manipulador de señal, independientemente del ajuste de el indicador `SA_RESTART` al establecer un manipulador de señal.)
 
-Una vez terminado el mensaje, la estructura de datos de la cola de mensajes se actualiza de la siguiente manera:
+Al completarse correctamente la operación, la estructura de datos de la cola de mensajes se actualiza de la manera siguiente:
 
 •
 
@@ -95,7 +95,7 @@ Una vez terminado el mensaje, la estructura de datos de la cola de mensajes se a
 
 La llamada al sistema `msgrcv()` elimina un mensaje de la cola especificada por `msqid` y lo coloca en el búfer apuntado por `msgp`.
 
-El argumento `msgsz` especifica el tamaño máximo de bytes para el miembro `mtext` de la estructura apuntada por el argumento `msgp`. Si el texto del mensaje tiene longitud mayor que `msgsz`, entonces el comportamiento depende de si `MSG_NOERROR` se especifica en `msgflg`. Si se especifica `MSG_NOERROR`, entonces el texto del mensaje se trunca (y la parte truncada se perderá); si `MSG_NOERROR` no se especifica, entonces el mensaje no se elimina de la cola y la llamada al sistema no regresa -1 con `errno` con set a `E2BIG`.
+El argumento `msgsz` especifica el tamaño máximo en bytes del miembro `mtext` de la estructura apuntada por `msgp`. Si el texto del mensaje es más largo que `msgsz`, el comportamiento depende de si se especificó `MSG_NOERROR` en `msgflg`. Si se especifica, el texto se trunca (y se pierde la parte truncada); si no se especifica, el mensaje no se elimina de la cola y la llamada al sistema falla, devuelve -1 y establece `errno` en `E2BIG`.
 
 A menos que `MSG_COPY` se especifique en `msgflg` (ver abajo), el argumento `msgtyp` especifica el tipo de mensaje solicitado, como sigue:
 
@@ -147,7 +147,7 @@ Si no hay ningún mensaje del tipo solicitado y `IPC_NOWAIT` no se especifica en
 
 : El proceso invocante capta una señal. En este caso, la llamada al sistema falla con `errno` set a `EINTR`. (`msgrcv()` nunca se reinicia automáticamente después de ser interrumpida por un manipulador de señal, independientemente de la configuración de el indicador `SA_RESTART` al establecer un manipulador de señal.)
 
-Una vez terminado el mensaje, la estructura de datos de la cola de mensajes se actualiza de la siguiente manera:
+Al completarse correctamente la operación, la estructura de datos de la cola de mensajes se actualiza de la manera siguiente:
 
 : `msg_lrpid` se establece en el proceso de identificación del proceso invocante.
 

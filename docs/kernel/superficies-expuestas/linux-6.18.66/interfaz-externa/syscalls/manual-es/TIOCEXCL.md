@@ -33,7 +33,7 @@ int ioctl(int fd, TIOCNXCL);
 
 `TIOCEXCL`
 
-: No se permiten más operaciones `open(2)` en la terminal. (Faltan con `EBUSY`, excepto por un proceso con la capacidad `CAP_SYS_ADMIN`.)
+: Pone el terminal en modo exclusivo. No se permiten más operaciones `open(2)` sobre el terminal (fallan con `EBUSY`, salvo si el proceso posee la capacidad `CAP_SYS_ADMIN`).
 
 `TIOCGEXCL`
 

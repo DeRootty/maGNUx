@@ -29,9 +29,9 @@ int prctl(PR_SET_TIMERSLACK, unsigned long slack);
 
 ## Descripción
 
-Cada hilo tiene dos valores de tiempor slack asociados: un valor "default", y un valor "currente". Esta operación establece el valor de tiempo de "current" para el hilo invocante. `slack` es un valor largo sin señal en el rango [`1L`, `ULONG_MAX`]. Si el valor de nanosegundo suministrado en `slack` es mayor que cero, entonces el valor "currente" se establece a este valor. Si `slack` es `0L`, el timer slack "current" se reasienta al valor de slack del timer "default" del hilo.
+Cada hilo tiene asociados dos valores de tolerancia de temporizador (timer slack): uno predeterminado y otro actual. Esta operación fija el valor actual para el hilo invocante. `slack` es un valor de tipo `unsigned long` en el intervalo [`1L`, `ULONG_MAX`]. Si el valor en nanosegundos suministrado en `slack` es mayor que cero, se establece como valor actual. Si `slack` vale `0L`, el valor actual se restablece al valor predeterminado del hilo.
 
-El cronograma "corriente" es utilizado por el núcleo para agrupar las vencimientos de temporizador para el hilo invocante que están cerca uno del otro; como consecuencia, las vencimientos de temporizador para el hilo pueden estar hasta el número especificado de nanosegundos tardío (pero nunca expirará temprano). `CPU` Despertamientos.
+El kernel utiliza el valor actual de tolerancia de temporizador para agrupar los vencimientos de temporizadores cercanos entre sí del hilo invocante; como consecuencia, pueden vencer con un retraso de hasta el número especificado de nanosegundos (pero nunca antes de tiempo). Agrupar vencimientos puede reducir el consumo de energía del sistema al minimizar los despertares de CPU.
 
 Los plazos afectados por timer slack son los fijados por `select(2)`, `pselect(2)`, `poll(2)`, `ppoll(2)`, `epoll_wait(2)`, `epoll_pwait(2)`, `clock_nanosleep(2)`, `nanosleep(2)`, y `futex(2)` (y por lo tanto la biblioteca funciona a través de futexes, `pthread_cond_timedwait(3)`, `pthread_mutex_timedlock(3)`, `pthread_rwlock_timedrdlock(3)`, `pthread_rwlock_timedwrlock(3)`, y `sem_timedwait(3)`).
 

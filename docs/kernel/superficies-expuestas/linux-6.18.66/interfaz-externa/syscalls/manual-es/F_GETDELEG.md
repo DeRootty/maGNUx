@@ -56,7 +56,7 @@ Las delegaciones también pueden establecerse en los descriptores de archivos de
 
 `F_WRLCK`
 
-: Establezca una delegación de escritura, lo que hará que el destinatario sea notificado cuando el archivo se abra para leer o escribir, o se trunque, renombre o no enlace. Una delegación de escritura puede ser colocada en un archivo sólo si no hay otros descriptores de archivos abiertos para el archivo. El archivo debe ser abierto para escribir para establecer una delegación de escritura en él.
+: Establece una delegación de escritura. Se notificará al invocante cuando el archivo se abra para lectura o escritura, se trunque, se renombre o se desenlace. Solo puede establecerse una delegación de escritura cuando no hay otros descriptores de archivo abiertos para ese archivo. El archivo debe estar abierto para escritura a fin de establecer una delegación de escritura. Las delegaciones de escritura no pueden establecerse en descriptores de directorios.
 
 `F_UNLCK`
 
@@ -80,7 +80,7 @@ Una vez que la delegación ha sido retirada o rebajada voluntaria o forzadamente
 
 Si la llamada bloqueada del sistema de la delegación rompe la voz es interrumpida por un manipulador de señal, entonces la llamada al sistema falla con el error `EINTR`, pero los otros pasos todavía se producen como se describe anteriormente. Si el interruptor de la delegación es asesinado por una señal mientras se bloquea en `open(2)` o `truncate(2)`, entonces los otros pasos todavía se producen como se describe anteriormente. Si el interruptor de la delegación especifica el `O_NONBLOCK` indicador cuando llama `open(2)`, entonces la llamada inmediatamente falla con el error `EWOULDBLOCK`, pero los otros pasos todavía ocurren como se describe anteriormente.
 
-La señal predeterminada utilizada para notificar al titular de la delegación es `SIGIO`, pero esto puede cambiarse utilizando `F_SETSIG(2const)`. Si se realiza una operación `F_SETSIG(2const)` (incluso una especificación `SIGIO`), y el manipulador de señales se establece utilizando `SA_SIGINFO`, entonces el manejador recibirá una estructura `siginfo_t` como su segundo argumento, y el campo `si_fd` de este argumento mantendrá el descriptor de archivo con la delegación útil que ha sido de acceso.
+La señal predeterminada para notificar al titular de la delegación es `SIGIO`, pero puede cambiarse mediante `F_SETSIG(2const)`. Si se realiza una operación `F_SETSIG(2const)` (incluso especificando `SIGIO`) y el manejador de señales se establece utilizando `SA_SIGINFO`, recibe como segundo argumento una estructura `siginfo_t`, cuyo campo `si_fd` contiene el descriptor del archivo con delegación al que ha accedido otro proceso. (Esto es útil si el invocante posee delegaciones sobre varios archivos.)
 
 ## Notas
 

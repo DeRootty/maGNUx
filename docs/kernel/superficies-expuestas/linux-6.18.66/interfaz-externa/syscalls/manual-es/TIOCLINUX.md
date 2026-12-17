@@ -137,7 +137,7 @@ struct {
 
 `2`
 
-: Los ajustes actuales se guardan, entonces se apagan los pulsos de sincronización vertical y horizontal. Esto pone el monitor en modo "off". Si su monitor no tiene un temporizador `Off_Mode`, o si desea que su monitor se accione inmediatamente cuando el `blank_timer` se da la vuelta, entonces usted elige esta opción. (`Caution:` Acelerar frecuentemente dañará el monitor.) (Desde Linux 1.1.76.)
+: Se guardan los ajustes actuales y se desactivan los pulsos de sincronización vertical y horizontal. Esto pone el monitor en modo «off». Si el monitor no posee un temporizador `Off_Mode`, o si se desea que se apague inmediatamente cuando expire `blank_timer`, elija esta opción. (Precaución: apagarlo frecuentemente dañará el monitor.) (Desde Linux 1.1.76.)
 
 `subcode`=`TIOCL_SETKMSGREDIRECT`
 

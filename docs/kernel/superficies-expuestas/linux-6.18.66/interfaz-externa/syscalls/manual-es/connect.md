@@ -95,7 +95,7 @@ Los siguientes son los errores generales socket solamente. Puede haber otros có
 
 `EINPROGRESS`
 
-: El socket no es de bloqueo y la conexión no puede completarse inmediatamente. (`UNIX` dominio sockets falló con `EAGAIN` en lugar.) Es posible a `select(2)` o `poll(2)` para completarse seleccionando el socket para escribir. Después de `select(2)` indica writability, utilice `getsockopt(2)` para leer la opción `SO_ERROR` a nivel `SOL_SOCKET` para determinar si `connect()` completó con éxito (`SO_ERROR` es cero) o sin éxito (`SO_ERROR` es uno de los códigos de error habituales enumerados aquí, explicando la razón del fracaso).
+: El socket está en modo no bloqueante y no es posible completar la conexión inmediatamente. (Los sockets de dominio UNIX devuelven en su lugar el error `EAGAIN`.) Es posible utilizar `select(2)` o `poll(2)` para esperar a que finalice la conexión, seleccionando el socket para escritura. Después de que `select(2)` indique que se puede escribir, utilice `getsockopt(2)` para leer la opción `SO_ERROR` en el nivel `SOL_SOCKET` y determinar si `connect()` terminó correctamente (`SO_ERROR` es cero) o falló (`SO_ERROR` es uno de los códigos de error habituales aquí enumerados, que explica la causa del fallo).
 
 `EINTR`
 

@@ -43,7 +43,7 @@ int syscall(SYS_quotactl_fd, int fd, QCMD(Q_XQUOTARM, type), 0,
 
 Libere el espacio de disco tomado por cuotas de disco.
 
-El argumento `addr` debe ser un puntero a un valor int sin firmar que contenga indicadores (lo mismo que en el campo `.d_flags` de la estructura `fs_disk_quota(2type)`) que identifique qué tipos de cuota deben ser eliminados.
+El argumento `addr` debe ser un puntero a un valor `unsigned int` que contenga indicadores (los mismos que en el campo `.d_flags` de la estructura `fs_disk_quota(2type)`) que identifiquen qué tipos de cuota deben eliminarse.
 
 Quotas ya debe haber sido apagado.
 

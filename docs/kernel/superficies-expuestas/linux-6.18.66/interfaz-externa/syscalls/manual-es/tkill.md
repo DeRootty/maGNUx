@@ -42,7 +42,7 @@ int tgkill(pid_t tgid, pid_t tid, int sig);
 
 `tgkill()` envía la señal `sig` al hilo con el ID de hilo `tid` en el grupo de hilo `tgid`. (Por contraste, `kill(2)` se puede utilizar para enviar una señal sólo a un proceso (es decir, grupo de hilo) en su conjunto, y la señal será entregada a un hilo arbitrario dentro de ese proceso.)
 
-`tkill()` es un predecesor obsoleto a `tgkill()`. Permite que se especifique el ID de hilo objetivo, lo que puede resultar en que el hilo equivocado se señale si un hilo termina y su ID de hilo se recicla. Evite usar esta llamada al sistema.
+`tkill()` es el predecesor obsoleto de `tgkill()`. Solo permite especificar el identificador de hilo de destino, lo que puede provocar el envío de la señal al hilo equivocado si un hilo termina y su identificador se reutiliza. Evite utilizar esta llamada al sistema.
 
 Estas son las interfaces de llamada de sistema bruto, destinadas al uso de la biblioteca de hilos internos.
 

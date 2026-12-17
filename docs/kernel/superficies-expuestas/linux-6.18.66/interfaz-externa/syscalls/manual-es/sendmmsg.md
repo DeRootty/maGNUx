@@ -52,7 +52,7 @@ El campo `msg_hdr` es una estructura `msghdr`, como se describe en `sendmsg(2)`.
 
 El argumento `flags` contiene indicadores ordenadas juntas. Las indicadores son las mismas que para `sendmsg(2)`.
 
-Una llamada de bloqueo `sendmmsg()` bloques de llamada hasta que se hayan enviado mensajes `n`. Una llamada de bloqueo envía tantos mensajes como sea posible (hasta el límite especificado por `n`) y regresa inmediatamente.
+Una llamada bloqueante a `sendmmsg()` se bloquea hasta que se envían `n` mensajes. Una llamada no bloqueante envía tantos mensajes como sea posible (hasta el límite indicado por `n`) y retorna inmediatamente.
 
 A su regreso desde `sendmmsg()`, se actualizan los campos `msg_len` de elementos sucesivos de `msgvec` para contener el número de bytes transmitidos desde el correspondiente `msg_hdr`. El valor de retorno de la llamada indica el número de elementos de `msgvec` que se han actualizado.
 

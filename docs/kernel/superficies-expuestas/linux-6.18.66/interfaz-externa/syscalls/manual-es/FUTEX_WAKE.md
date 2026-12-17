@@ -30,7 +30,7 @@ long syscall(SYS_futex, uint32_t *uaddr, FUTEX_WAKE, uint32_t val);
 
 ## Descripción
 
-Esta operación se despierta a la mayoría de `val` de los camareros que están esperando (por ejemplo, dentro `FUTEX_WAIT(2const)`) en la palabra futex en la dirección `uaddr`.
+Esta operación despierta como máximo a `val` de los hilos que esperan (por ejemplo, dentro de `FUTEX_WAIT(2const)`) sobre la palabra futex situada en la dirección `uaddr`.
 
 Más comúnmente, `val` se especifica como 1 (despertando un solo camarero) o `INT_MAX` (despertando todos los camareros).
 

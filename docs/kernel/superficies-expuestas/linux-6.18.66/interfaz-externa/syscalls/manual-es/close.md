@@ -98,7 +98,7 @@ Un programador cuidadoso comprobará el valor de retorno de `close()`, ya que es
 
 No obstante, cabe señalar que el retorno de fallos sólo debe utilizarse para fines diagnósticos (es decir, una advertencia a la aplicación de que puede haber todavía I/O pendiente o puede haber sido fallado I/O) o fines de reparación (por ejemplo, escribir el archivo una vez más o crear una copia de seguridad).
 
-Retrying the `close()` after a failure return is the wrong thing to do, since this may cause a reused file descriptor from another thread to be closed. Esto puede ocurrir porque el kernel de Linux siempre libera el descriptor de ficheros temprano en la operación cercana, liberándolo para reutilizar; los pasos que pueden devolver un error, como el despilfarro de datos al sistema de archivos o dispositivo, ocurren sólo más tarde en la operación cercana.
+Volver a intentar `close()` después de que devuelva un fallo es incorrecto, ya que podría cerrar un descriptor reutilizado por otro hilo. Esto puede ocurrir porque el kernel de Linux libera siempre el descriptor en una fase temprana de la operación de cierre, dejándolo disponible para reutilización; los pasos que pueden devolver un error, como volcar datos al sistema de archivos o al dispositivo, se producen más tarde.
 
 Muchas otras implementaciones igualmente cierran siempre el descriptor de archivos (excepto en el caso de `EBADF`, lo que significa que el descriptor de archivos fue inválido) incluso si posteriormente reportan un error al regresar de `close()`. `POSIX.1`-2008 no se dio cuenta de este punto.
 

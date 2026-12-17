@@ -32,7 +32,7 @@ int prctl(PR_RISCV_SET_ICACHE_FLUSH_CTX, unsigned long ctx,
 
 El contexto y el alcance pueden ser proporcionados utilizando `ctx` y `scope` respectivamente.
 
-Cuando `scope` se establece a `PR_RISCV_SCOPE_PER_PROCESS` todos los hilos en el proceso se permite emitir instrucciones de icache. Cada vez que se migra cualquier hilo en el proceso, la icache de la correspondiente liebre se garantizará a ser consistente con el almacenamiento de instrucciones. Esto no hace cumplir ninguna garantía fuera de la migración. Si un hilo modifica una instrucción que otro hilo puede intentar ejecutar, el otro hilo debe emitir un icache que se ejecuta potencialmente instrucción.
+Cuando `scope` se establece en `PR_RISCV_SCOPE_PER_PROCESS`, todos los hilos del proceso tienen permitido emitir instrucciones de vaciado de la caché de instrucciones (icache). Cuando se migra cualquier hilo del proceso, se garantiza que la icache del hart correspondiente sea coherente con el almacenamiento de instrucciones. Esto no establece garantías fuera de la migración. Si un hilo modifica una instrucción que otro hilo podría intentar ejecutar, este último aún debe emitir una instrucción de vaciado de la icache antes de intentar ejecutar la instrucción potencialmente modificada. Debe hacerlo el programa del espacio de usuario.
 
 En el contexto per-tread (es decir, `scope` se establece a `PR_RISCV_SCOPE_PER_THREAD`) sólo el hilo llamando a esta función se permite emitir instrucciones de flushing icache. Cuando el hilo se migra, el icache de la correspondiente hart se garantizará que sea consistente con el almacenamiento de instrucciones.
 

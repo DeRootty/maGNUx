@@ -49,7 +49,7 @@ Antes de Linux 1.1.54, los LEDs simplemente reflejaban el estado de los indicado
 
 `KDSKBLED`
 
-: Establecer indicadores de teclado CapsLock, NumLock, ScrollLock (no luces). `argp` es un entero largo sin firma que tiene el estado de indicador deseado. Los tres bits de bajo orden (mask `0x7`) tienen el estado de el indicador, y los bits de bajo pedido de la siguiente nibble (mask `0x70`) tienen el estado de el indicador predeterminado. (Ya que Linux 1.1.54.)
+: Establece los indicadores del teclado CapsLock, NumLock y ScrollLock (no las luces). `argp` es un entero `unsigned long` que contiene el estado deseado. Los tres bits de menor peso (máscara `0x7`) contienen el estado del indicador, y los bits de menor peso del siguiente grupo de cuatro bits (máscara `0x70`) contienen el estado predeterminado. (Desde Linux 1.1.54.)
 
 `KDGKBTYPE`
 
@@ -73,7 +73,7 @@ Antes de Linux 1.1.54, los LEDs simplemente reflejaban el estado de los indicado
 
 `KDSETMODE`
 
-: Establecer el modo texto/gráfico. `argp` es un entero sin firmar que contiene uno de:
+: Establece el modo texto/gráficos. `argp` es un entero sin signo que contiene uno de los valores siguientes:
 
 |  |  |
     | --- | --- |
@@ -110,7 +110,7 @@ Antes de Linux 1.1.54, los LEDs simplemente reflejaban el estado de los indicado
 
 `PIO_FONT`
 
-: Se establece 256-character screen font. Cargar fuente en el generador de caracteres `EGA`/`VGA`. `argp` puntos a un mapa 8192-byte, con 32 bytes por carácter. Sólo el primer `N` de ellos se utiliza para una fuente 8x`N` (0 Identificar `N` code= 32).
+: Establece la fuente de pantalla de 256 caracteres. Carga la fuente en el generador de caracteres EGA/VGA. `argp` apunta a un mapa de 8192 bytes, con 32 bytes por carácter. Solo se utilizan los primeros N para una fuente de 8×N (`0 < N <= 32`). Esta llamada también invalida el mapeo Unicode.
 
 `PIO_FONTX`
 
@@ -148,7 +148,7 @@ struct consolefontdesc {
 
 `GIO_UNISCRNMAP`
 
-: Obtener el mapeo completo de pantalla Unicode del kernel. `argp`puntos a un área de tamaño `E_TABSZ`sizeof(asignado corto)*, que se carga con los Unicodes cada personaje representan. Un conjunto especial de Unicodes, comenzando por U+`F000`, se utilizan para representar asignaciones "directa a fuente". (Desde Linux 1.3.1.)
+: Obtiene del kernel el mapa Unicode completo de la pantalla. `argp` apunta a un área de tamaño `E_TABSZ * sizeof(unsigned short)`, que se rellena con los valores Unicode que representa cada carácter. Se utiliza un conjunto especial de valores Unicode, a partir de U+F000, para representar mapeos directos a la fuente tipográfica. (Desde Linux 1.3.1.)
 
 `PIO_SCRNMAP`
 
@@ -259,7 +259,7 @@ struct kbentry {
     
 ```
 
-: con los dos primeros miembros rellenados en: `kb_table` selecciona la tabla clave (0 י= `kb_table` י `MAX_NR_KEYMAPS`), y `kb_index` es el código clave (0 ANTE= `kb_index` < `NR_KEYS`). `kb_value` se establece en el código de acción correspondiente, o `K_HOLE` si no hay tal clave, o `K_NOSUCHMAP` si `kb_table` es inválido.
+: con los dos primeros miembros rellenados: `kb_table` selecciona la tabla de teclas (`0 <= kb_table < MAX_NR_KEYMAPS`), y `kb_index` es el código de tecla (`0 <= kb_index < NR_KEYS`). `kb_value` se establece en el código de acción correspondiente, o en `K_HOLE` si no existe esa tecla, o en `K_NOSUCHMAP` si `kb_table` no es válido.
 
 `KDSKBENT`
 
@@ -333,7 +333,7 @@ struct kbkeycode {
     
 ```
 
-: `keycode` se establece para corresponder a la `scancode`. (89 ANTE= `scancode` ANTE= 255 solamente. Para 1 ANTE= `scancode` ANTE= 88, `keycode`=`scancode`.) (Desde Linux 1.1.63.)
+: `keycode` se establece para corresponder al código de exploración indicado (`89 <= scancode <= 255` únicamente; para `1 <= scancode <= 88`, `keycode == scancode`). (Desde Linux 1.1.63.)
 
 `KDSETKEYCODE`
 
@@ -341,7 +341,7 @@ struct kbkeycode {
 
 `KDSIGACCEPT`
 
-: El proceso de convocatoria indica su disposición a aceptar la señal `argp` cuando se genera pulsando una combinación de teclas apropiada. (1 י= `argp` י= `NSIG`). (Ver `spawn_console`() en `linux/drivers/char/keyboard.c`.)
+: El proceso invocante indica que está dispuesto a aceptar la señal `argp` cuando se genere al pulsar una combinación de teclas apropiada (`1 <= argp <= NSIG`). (Véase `spawn_console()` en `linux/drivers/char/keyboard.c`.)
 
 ## Valor de retorno
 

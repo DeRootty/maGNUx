@@ -124,7 +124,7 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 ## Notas
 
-Linux no permite cambiar los tiempos en un archivo inmutable, ni establecer los tiempos a otra cosa que el tiempo actual en un archivo de apéndices.
+Linux no permite cambiar las marcas de tiempo de un archivo inmutable ni establecer marcas distintas de la hora actual en un archivo de solo adición (append-only).
 
 ## Véase también
 

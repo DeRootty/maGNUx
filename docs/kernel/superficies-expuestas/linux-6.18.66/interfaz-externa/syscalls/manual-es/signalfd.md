@@ -143,7 +143,7 @@ La semántica de los descriptores de archivos de signalfd en un programa multihi
 
 ### epoll(7) semantics
 
-Si un proceso añade (via `epoll_ctl(2)`) un descriptor de fichero de señalfd a una instancia `epoll(7)`, entonces `epoll_wait(2)` devuelve eventos solamente para señales enviadas a ese proceso. En particular, si el proceso entonces utiliza `fork(2)` para crear un proceso de niño, entonces el niño será capaz de `read(2)` señales que se envían a él utilizando el descriptor de archivo de signalfd, pero `epoll_wait(2)`f En este escenario, un posible recorrido es que después de la `fork(2)`, el proceso del niño puede cerrar el descriptor de archivo de señalfd que heredó del proceso padre y luego crear otro descriptor de archivo de señalfd y añadirlo al epoll ejemplo. Alternativamente, el padre y el niño podrían retrasar la creación de sus descriptores de archivos de señalfd (separados) y agregarlos a los epoll instancia hasta después de la llamada `fork(2)`.
+Si un proceso añade (mediante `epoll_ctl(2)`) un descriptor signalfd a una instancia `epoll(7)`, `epoll_wait(2)` devuelve eventos solo para las señales enviadas a ese proceso. En particular, si después utiliza `fork(2)` para crear un hijo, este podrá leer mediante `read(2)` las señales que se le envíen usando el descriptor signalfd, pero `epoll_wait(2)` no indicará que ese descriptor está listo. Una posible solución es que, después de `fork(2)`, el hijo cierre el descriptor signalfd heredado del padre, cree otro y lo añada a la instancia de epoll. Como alternativa, el padre y el hijo podrían posponer la creación de sus respectivos descriptores signalfd y su incorporación a la instancia epoll hasta después de `fork(2)`.
 
 ## Valor de retorno
 

@@ -1,14 +1,16 @@
 # Biblioteca española de Linux man-pages 6.20
 
-> [Catálogo de syscalls x86](../README.md) · [Interfaz externa](../../README.md) · [Fuentes](../fuentes-man-pages.md) · [Constantes y tipos](../constantes-tipos.md) · [Método y trazabilidad](metodo.md)
+> [Catálogo de syscalls x86](../README.md) · [Interfaz externa](../../README.md) · [Fuentes](../fuentes-man-pages.md) · [Constantes y tipos](../constantes-tipos.md) · [Método y trazabilidad](metodo.md) · [Cotejo semántico y correcciones](auditoria-semantica/README.md)
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas son traducciones automáticas de texto completo, pendientes de cotejo semántico y revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
+
+**Cotejo semántico (17-12-2026):** comparadas automáticamente las 501 páginas con sus fuentes; corregidos 206 pasajes en 104 páginas tras contraste directo. El [registro de cotejo](auditoria-semantica/README.md) distingue alertas y correcciones de la validación técnica todavía abierta.
 
 ## Páginas relacionadas con las syscalls (260)
 
 | Página | Original | Estado |
 |---|---|---|
-| [_llseek.2](_llseek.md) | [roff](original/_llseek.2) | Borrador automático íntegro |
+| [_llseek.2](_llseek.md) | [roff](original/_llseek.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [accept.2](accept.md) | [roff](original/accept.2) | Borrador automático íntegro |
 | [access.2](access.md) | [roff](original/access.2) | Borrador automático íntegro |
 | [acct.2](acct.md) | [roff](original/acct.2) | Borrador automático íntegro |
@@ -16,64 +18,64 @@
 | [adjtimex.2](adjtimex.md) | [roff](original/adjtimex.2) | Borrador automático íntegro |
 | [alarm.2](alarm.md) | [roff](original/alarm.2) | Borrador automático íntegro |
 | [arch_prctl.2](arch_prctl.md) | [roff](original/arch_prctl.2) | Borrador automático íntegro |
-| [bdflush.2](bdflush.md) | [roff](original/bdflush.2) | Borrador automático íntegro |
+| [bdflush.2](bdflush.md) | [roff](original/bdflush.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [bind.2](bind.md) | [roff](original/bind.2) | Borrador automático íntegro |
 | [bpf.2](bpf.md) | [roff](original/bpf.2) | Borrador automático íntegro |
-| [brk.2](brk.md) | [roff](original/brk.2) | Borrador automático íntegro |
+| [brk.2](brk.md) | [roff](original/brk.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [cachestat.2](cachestat.md) | [roff](original/cachestat.2) | Borrador automático íntegro |
 | [capget.2](capget.md) | [roff](original/capget.2) | Borrador automático íntegro |
 | [chdir.2](chdir.md) | [roff](original/chdir.2) | Borrador automático íntegro |
 | [chmod.2](chmod.md) | [roff](original/chmod.2) | Borrador automático íntegro |
 | [chown.2](chown.md) | [roff](original/chown.2) | Borrador automático íntegro |
 | [chroot.2](chroot.md) | [roff](original/chroot.2) | Borrador automático íntegro |
-| [clock_getres.2](clock_getres.md) | [roff](original/clock_getres.2) | Borrador automático íntegro |
-| [clock_nanosleep.2](clock_nanosleep.md) | [roff](original/clock_nanosleep.2) | Borrador automático íntegro |
-| [clone.2](clone.md) | [roff](original/clone.2) | Borrador automático íntegro |
-| [close.2](close.md) | [roff](original/close.2) | Borrador automático íntegro |
+| [clock_getres.2](clock_getres.md) | [roff](original/clock_getres.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [clock_nanosleep.2](clock_nanosleep.md) | [roff](original/clock_nanosleep.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [clone.2](clone.md) | [roff](original/clone.2) | Borrador íntegro; 15 pasajes corregidos en cotejo parcial |
+| [close.2](close.md) | [roff](original/close.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [close_range.2](close_range.md) | [roff](original/close_range.2) | Borrador automático íntegro |
-| [connect.2](connect.md) | [roff](original/connect.2) | Borrador automático íntegro |
-| [copy_file_range.2](copy_file_range.md) | [roff](original/copy_file_range.2) | Borrador automático íntegro |
+| [connect.2](connect.md) | [roff](original/connect.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [copy_file_range.2](copy_file_range.md) | [roff](original/copy_file_range.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [create_module.2](create_module.md) | [roff](original/create_module.2) | Borrador automático íntegro |
 | [delete_module.2](delete_module.md) | [roff](original/delete_module.2) | Borrador automático íntegro |
 | [dup.2](dup.md) | [roff](original/dup.2) | Borrador automático íntegro |
 | [epoll_create.2](epoll_create.md) | [roff](original/epoll_create.2) | Borrador automático íntegro |
 | [epoll_ctl.2](epoll_ctl.md) | [roff](original/epoll_ctl.2) | Borrador automático íntegro |
-| [epoll_wait.2](epoll_wait.md) | [roff](original/epoll_wait.2) | Borrador automático íntegro |
-| [eventfd.2](eventfd.md) | [roff](original/eventfd.2) | Borrador automático íntegro |
+| [epoll_wait.2](epoll_wait.md) | [roff](original/epoll_wait.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [eventfd.2](eventfd.md) | [roff](original/eventfd.2) | Borrador íntegro; 3 pasajes corregidos en cotejo parcial |
 | [execve.2](execve.md) | [roff](original/execve.2) | Traducción previa, provisional |
 | [execveat.2](execveat.md) | [roff](original/execveat.2) | Borrador automático íntegro |
 | [exit.2](exit.md) | [roff](original/exit.2) | Borrador automático íntegro |
 | [exit_group.2](exit_group.md) | [roff](original/exit_group.2) | Borrador automático íntegro |
-| [fallocate.2](fallocate.md) | [roff](original/fallocate.2) | Borrador automático íntegro |
-| [fanotify_init.2](fanotify_init.md) | [roff](original/fanotify_init.2) | Borrador automático íntegro |
-| [fanotify_mark.2](fanotify_mark.md) | [roff](original/fanotify_mark.2) | Borrador automático íntegro |
+| [fallocate.2](fallocate.md) | [roff](original/fallocate.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [fanotify_init.2](fanotify_init.md) | [roff](original/fanotify_init.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
+| [fanotify_mark.2](fanotify_mark.md) | [roff](original/fanotify_mark.2) | Borrador íntegro; 3 pasajes corregidos en cotejo parcial |
 | [fcntl.2](fcntl.md) | [roff](original/fcntl.2) | Borrador automático íntegro |
-| [flock.2](flock.md) | [roff](original/flock.2) | Borrador automático íntegro |
+| [flock.2](flock.md) | [roff](original/flock.2) | Borrador íntegro; 3 pasajes corregidos en cotejo parcial |
 | [fork.2](fork.md) | [roff](original/fork.2) | Traducción previa, provisional |
-| [fsconfig.2](fsconfig.md) | [roff](original/fsconfig.2) | Borrador automático íntegro |
+| [fsconfig.2](fsconfig.md) | [roff](original/fsconfig.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [fsmount.2](fsmount.md) | [roff](original/fsmount.2) | Borrador automático íntegro |
 | [fsopen.2](fsopen.md) | [roff](original/fsopen.2) | Borrador automático íntegro |
-| [fspick.2](fspick.md) | [roff](original/fspick.2) | Borrador automático íntegro |
+| [fspick.2](fspick.md) | [roff](original/fspick.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [fsync.2](fsync.md) | [roff](original/fsync.2) | Borrador automático íntegro |
 | [futex.2](futex.md) | [roff](original/futex.2) | Borrador automático íntegro |
-| [futex_waitv.2](futex_waitv.md) | [roff](original/futex_waitv.2) | Borrador automático íntegro |
+| [futex_waitv.2](futex_waitv.md) | [roff](original/futex_waitv.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [futimesat.2](futimesat.md) | [roff](original/futimesat.2) | Borrador automático íntegro |
 | [get_kernel_syms.2](get_kernel_syms.md) | [roff](original/get_kernel_syms.2) | Borrador automático íntegro |
 | [get_mempolicy.2](get_mempolicy.md) | [roff](original/get_mempolicy.2) | Borrador automático íntegro |
 | [get_robust_list.2](get_robust_list.md) | [roff](original/get_robust_list.2) | Borrador automático íntegro |
-| [getcpu.2](getcpu.md) | [roff](original/getcpu.2) | Borrador automático íntegro |
+| [getcpu.2](getcpu.md) | [roff](original/getcpu.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [getdents.2](getdents.md) | [roff](original/getdents.2) | Borrador automático íntegro |
 | [getdomainname.2](getdomainname.md) | [roff](original/getdomainname.2) | Borrador automático íntegro |
 | [getgid.2](getgid.md) | [roff](original/getgid.2) | Borrador automático íntegro |
 | [getgroups.2](getgroups.md) | [roff](original/getgroups.2) | Borrador automático íntegro |
-| [gethostname.2](gethostname.md) | [roff](original/gethostname.2) | Borrador automático íntegro |
-| [getitimer.2](getitimer.md) | [roff](original/getitimer.2) | Borrador automático íntegro |
+| [gethostname.2](gethostname.md) | [roff](original/gethostname.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [getitimer.2](getitimer.md) | [roff](original/getitimer.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [getpeername.2](getpeername.md) | [roff](original/getpeername.2) | Borrador automático íntegro |
 | [getpid.2](getpid.md) | [roff](original/getpid.2) | Borrador automático íntegro |
 | [getpriority.2](getpriority.md) | [roff](original/getpriority.2) | Borrador automático íntegro |
-| [getrandom.2](getrandom.md) | [roff](original/getrandom.2) | Borrador automático íntegro |
+| [getrandom.2](getrandom.md) | [roff](original/getrandom.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [getresuid.2](getresuid.md) | [roff](original/getresuid.2) | Borrador automático íntegro |
-| [getrlimit.2](getrlimit.md) | [roff](original/getrlimit.2) | Borrador automático íntegro |
+| [getrlimit.2](getrlimit.md) | [roff](original/getrlimit.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [getrusage.2](getrusage.md) | [roff](original/getrusage.2) | Borrador automático íntegro |
 | [getsid.2](getsid.md) | [roff](original/getsid.2) | Borrador automático íntegro |
 | [getsockname.2](getsockname.md) | [roff](original/getsockname.2) | Borrador automático íntegro |
@@ -84,7 +86,7 @@
 | [getxattr.2](getxattr.md) | [roff](original/getxattr.2) | Borrador automático íntegro |
 | [idle.2](idle.md) | [roff](original/idle.2) | Borrador automático íntegro |
 | [init_module.2](init_module.md) | [roff](original/init_module.2) | Borrador automático íntegro |
-| [inotify_add_watch.2](inotify_add_watch.md) | [roff](original/inotify_add_watch.2) | Borrador automático íntegro |
+| [inotify_add_watch.2](inotify_add_watch.md) | [roff](original/inotify_add_watch.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [inotify_init.2](inotify_init.md) | [roff](original/inotify_init.2) | Borrador automático íntegro |
 | [inotify_rm_watch.2](inotify_rm_watch.md) | [roff](original/inotify_rm_watch.2) | Borrador automático íntegro |
 | [io_cancel.2](io_cancel.md) | [roff](original/io_cancel.2) | Borrador automático íntegro |
@@ -103,46 +105,46 @@
 | [kill.2](kill.md) | [roff](original/kill.2) | Traducción previa, provisional |
 | [landlock_add_rule.2](landlock_add_rule.md) | [roff](original/landlock_add_rule.2) | Borrador automático íntegro |
 | [landlock_create_ruleset.2](landlock_create_ruleset.md) | [roff](original/landlock_create_ruleset.2) | Borrador automático íntegro |
-| [landlock_restrict_self.2](landlock_restrict_self.md) | [roff](original/landlock_restrict_self.2) | Borrador automático íntegro |
+| [landlock_restrict_self.2](landlock_restrict_self.md) | [roff](original/landlock_restrict_self.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [link.2](link.md) | [roff](original/link.2) | Borrador automático íntegro |
 | [listen.2](listen.md) | [roff](original/listen.2) | Borrador automático íntegro |
 | [listmount.2](listmount.md) | [roff](original/listmount.2) | Borrador automático íntegro |
 | [listxattr.2](listxattr.md) | [roff](original/listxattr.2) | Borrador automático íntegro |
 | [lookup_dcookie.2](lookup_dcookie.md) | [roff](original/lookup_dcookie.2) | Borrador automático íntegro |
 | [lseek.2](lseek.md) | [roff](original/lseek.2) | Borrador automático íntegro |
-| [madvise.2](madvise.md) | [roff](original/madvise.2) | Borrador automático íntegro |
-| [mbind.2](mbind.md) | [roff](original/mbind.2) | Borrador automático íntegro |
+| [madvise.2](madvise.md) | [roff](original/madvise.2) | Borrador íntegro; 4 pasajes corregidos en cotejo parcial |
+| [mbind.2](mbind.md) | [roff](original/mbind.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [membarrier.2](membarrier.md) | [roff](original/membarrier.2) | Borrador automático íntegro |
-| [memfd_create.2](memfd_create.md) | [roff](original/memfd_create.2) | Borrador automático íntegro |
+| [memfd_create.2](memfd_create.md) | [roff](original/memfd_create.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [memfd_secret.2](memfd_secret.md) | [roff](original/memfd_secret.2) | Borrador automático íntegro |
-| [migrate_pages.2](migrate_pages.md) | [roff](original/migrate_pages.2) | Borrador automático íntegro |
-| [mincore.2](mincore.md) | [roff](original/mincore.2) | Borrador automático íntegro |
+| [migrate_pages.2](migrate_pages.md) | [roff](original/migrate_pages.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [mincore.2](mincore.md) | [roff](original/mincore.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [mkdir.2](mkdir.md) | [roff](original/mkdir.2) | Borrador automático íntegro |
 | [mknod.2](mknod.md) | [roff](original/mknod.2) | Borrador automático íntegro |
-| [mlock.2](mlock.md) | [roff](original/mlock.2) | Borrador automático íntegro |
-| [mmap.2](mmap.md) | [roff](original/mmap.2) | Borrador automático íntegro |
+| [mlock.2](mlock.md) | [roff](original/mlock.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [mmap.2](mmap.md) | [roff](original/mmap.2) | Borrador íntegro; 6 pasajes corregidos en cotejo parcial |
 | [mmap2.2](mmap2.md) | [roff](original/mmap2.2) | Borrador automático íntegro |
 | [modify_ldt.2](modify_ldt.md) | [roff](original/modify_ldt.2) | Borrador automático íntegro |
 | [mount.2](mount.md) | [roff](original/mount.2) | Traducción previa, provisional |
-| [mount_setattr.2](mount_setattr.md) | [roff](original/mount_setattr.2) | Borrador automático íntegro |
-| [move_mount.2](move_mount.md) | [roff](original/move_mount.2) | Borrador automático íntegro |
+| [mount_setattr.2](mount_setattr.md) | [roff](original/mount_setattr.2) | Borrador íntegro; 5 pasajes corregidos en cotejo parcial |
+| [move_mount.2](move_mount.md) | [roff](original/move_mount.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [move_pages.2](move_pages.md) | [roff](original/move_pages.2) | Borrador automático íntegro |
 | [mprotect.2](mprotect.md) | [roff](original/mprotect.2) | Borrador automático íntegro |
 | [mq_getsetattr.2](mq_getsetattr.md) | [roff](original/mq_getsetattr.2) | Borrador automático íntegro |
-| [mremap.2](mremap.md) | [roff](original/mremap.2) | Borrador automático íntegro |
+| [mremap.2](mremap.md) | [roff](original/mremap.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [msgctl.2](msgctl.md) | [roff](original/msgctl.2) | Borrador automático íntegro |
 | [msgget.2](msgget.md) | [roff](original/msgget.2) | Borrador automático íntegro |
-| [msgop.2](msgop.md) | [roff](original/msgop.2) | Borrador automático íntegro |
+| [msgop.2](msgop.md) | [roff](original/msgop.2) | Borrador íntegro; 3 pasajes corregidos en cotejo parcial |
 | [msync.2](msync.md) | [roff](original/msync.2) | Borrador automático íntegro |
-| [nanosleep.2](nanosleep.md) | [roff](original/nanosleep.2) | Borrador automático íntegro |
+| [nanosleep.2](nanosleep.md) | [roff](original/nanosleep.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [nfsservctl.2](nfsservctl.md) | [roff](original/nfsservctl.2) | Borrador automático íntegro |
 | [nice.2](nice.md) | [roff](original/nice.2) | Borrador automático íntegro |
-| [open.2](open.md) | [roff](original/open.2) | Borrador automático íntegro |
-| [open_by_handle_at.2](open_by_handle_at.md) | [roff](original/open_by_handle_at.2) | Borrador automático íntegro |
+| [open.2](open.md) | [roff](original/open.2) | Borrador íntegro; 4 pasajes corregidos en cotejo parcial |
+| [open_by_handle_at.2](open_by_handle_at.md) | [roff](original/open_by_handle_at.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [open_tree.2](open_tree.md) | [roff](original/open_tree.2) | Borrador automático íntegro |
-| [openat2.2](openat2.md) | [roff](original/openat2.2) | Borrador automático íntegro |
+| [openat2.2](openat2.md) | [roff](original/openat2.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [pause.2](pause.md) | [roff](original/pause.2) | Borrador automático íntegro |
-| [perf_event_open.2](perf_event_open.md) | [roff](original/perf_event_open.2) | Borrador automático íntegro |
+| [perf_event_open.2](perf_event_open.md) | [roff](original/perf_event_open.2) | Borrador íntegro; 11 pasajes corregidos en cotejo parcial |
 | [personality.2](personality.md) | [roff](original/personality.2) | Borrador automático íntegro |
 | [pidfd_getfd.2](pidfd_getfd.md) | [roff](original/pidfd_getfd.2) | Borrador automático íntegro |
 | [pidfd_open.2](pidfd_open.md) | [roff](original/pidfd_open.2) | Borrador automático íntegro |
@@ -151,21 +153,21 @@
 | [pivot_root.2](pivot_root.md) | [roff](original/pivot_root.2) | Borrador automático íntegro |
 | [pkey_alloc.2](pkey_alloc.md) | [roff](original/pkey_alloc.2) | Borrador automático íntegro |
 | [poll.2](poll.md) | [roff](original/poll.2) | Borrador automático íntegro |
-| [posix_fadvise.2](posix_fadvise.md) | [roff](original/posix_fadvise.2) | Borrador automático íntegro |
+| [posix_fadvise.2](posix_fadvise.md) | [roff](original/posix_fadvise.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [prctl.2](prctl.md) | [roff](original/prctl.2) | Borrador automático íntegro |
 | [pread.2](pread.md) | [roff](original/pread.2) | Borrador automático íntegro |
 | [process_madvise.2](process_madvise.md) | [roff](original/process_madvise.2) | Borrador automático íntegro |
-| [process_vm_readv.2](process_vm_readv.md) | [roff](original/process_vm_readv.2) | Borrador automático íntegro |
-| [ptrace.2](ptrace.md) | [roff](original/ptrace.2) | Borrador automático íntegro |
+| [process_vm_readv.2](process_vm_readv.md) | [roff](original/process_vm_readv.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [ptrace.2](ptrace.md) | [roff](original/ptrace.2) | Borrador íntegro; 4 pasajes corregidos en cotejo parcial |
 | [query_module.2](query_module.md) | [roff](original/query_module.2) | Borrador automático íntegro |
 | [quotactl.2](quotactl.md) | [roff](original/quotactl.2) | Borrador automático íntegro |
-| [read.2](read.md) | [roff](original/read.2) | Borrador automático íntegro |
+| [read.2](read.md) | [roff](original/read.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [readahead.2](readahead.md) | [roff](original/readahead.2) | Borrador automático íntegro |
-| [readdir.2](readdir.md) | [roff](original/readdir.2) | Borrador automático íntegro |
+| [readdir.2](readdir.md) | [roff](original/readdir.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [readlink.2](readlink.md) | [roff](original/readlink.2) | Borrador automático íntegro |
 | [readv.2](readv.md) | [roff](original/readv.2) | Borrador automático íntegro |
 | [reboot.2](reboot.md) | [roff](original/reboot.2) | Traducción previa, provisional |
-| [recv.2](recv.md) | [roff](original/recv.2) | Borrador automático íntegro |
+| [recv.2](recv.md) | [roff](original/recv.2) | Borrador íntegro; 4 pasajes corregidos en cotejo parcial |
 | [recvmmsg.2](recvmmsg.md) | [roff](original/recvmmsg.2) | Borrador automático íntegro |
 | [remap_file_pages.2](remap_file_pages.md) | [roff](original/remap_file_pages.2) | Borrador automático íntegro |
 | [removexattr.2](removexattr.md) | [roff](original/removexattr.2) | Borrador automático íntegro |
@@ -181,17 +183,17 @@
 | [sched_setparam.2](sched_setparam.md) | [roff](original/sched_setparam.2) | Borrador automático íntegro |
 | [sched_setscheduler.2](sched_setscheduler.md) | [roff](original/sched_setscheduler.2) | Borrador automático íntegro |
 | [sched_yield.2](sched_yield.md) | [roff](original/sched_yield.2) | Borrador automático íntegro |
-| [seccomp.2](seccomp.md) | [roff](original/seccomp.2) | Borrador automático íntegro |
+| [seccomp.2](seccomp.md) | [roff](original/seccomp.2) | Borrador íntegro; 3 pasajes corregidos en cotejo parcial |
 | [select.2](select.md) | [roff](original/select.2) | Borrador automático íntegro |
-| [semctl.2](semctl.md) | [roff](original/semctl.2) | Borrador automático íntegro |
+| [semctl.2](semctl.md) | [roff](original/semctl.2) | Borrador íntegro; 3 pasajes corregidos en cotejo parcial |
 | [semget.2](semget.md) | [roff](original/semget.2) | Borrador automático íntegro |
 | [semop.2](semop.md) | [roff](original/semop.2) | Borrador automático íntegro |
-| [send.2](send.md) | [roff](original/send.2) | Borrador automático íntegro |
-| [sendfile.2](sendfile.md) | [roff](original/sendfile.2) | Borrador automático íntegro |
-| [sendmmsg.2](sendmmsg.md) | [roff](original/sendmmsg.2) | Borrador automático íntegro |
-| [set_mempolicy.2](set_mempolicy.md) | [roff](original/set_mempolicy.2) | Borrador automático íntegro |
+| [send.2](send.md) | [roff](original/send.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
+| [sendfile.2](sendfile.md) | [roff](original/sendfile.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [sendmmsg.2](sendmmsg.md) | [roff](original/sendmmsg.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [set_mempolicy.2](set_mempolicy.md) | [roff](original/set_mempolicy.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [set_thread_area.2](set_thread_area.md) | [roff](original/set_thread_area.2) | Borrador automático íntegro |
-| [set_tid_address.2](set_tid_address.md) | [roff](original/set_tid_address.2) | Borrador automático íntegro |
+| [set_tid_address.2](set_tid_address.md) | [roff](original/set_tid_address.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [setfsgid.2](setfsgid.md) | [roff](original/setfsgid.2) | Borrador automático íntegro |
 | [setfsuid.2](setfsuid.md) | [roff](original/setfsuid.2) | Borrador automático íntegro |
 | [setgid.2](setgid.md) | [roff](original/setgid.2) | Borrador automático íntegro |
@@ -204,67 +206,67 @@
 | [setxattr.2](setxattr.md) | [roff](original/setxattr.2) | Borrador automático íntegro |
 | [sgetmask.2](sgetmask.md) | [roff](original/sgetmask.2) | Borrador automático íntegro |
 | [shmctl.2](shmctl.md) | [roff](original/shmctl.2) | Borrador automático íntegro |
-| [shmget.2](shmget.md) | [roff](original/shmget.2) | Borrador automático íntegro |
-| [shmop.2](shmop.md) | [roff](original/shmop.2) | Borrador automático íntegro |
+| [shmget.2](shmget.md) | [roff](original/shmget.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [shmop.2](shmop.md) | [roff](original/shmop.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [shutdown.2](shutdown.md) | [roff](original/shutdown.2) | Borrador automático íntegro |
-| [sigaction.2](sigaction.md) | [roff](original/sigaction.2) | Borrador automático íntegro |
+| [sigaction.2](sigaction.md) | [roff](original/sigaction.2) | Borrador íntegro; 14 pasajes corregidos en cotejo parcial |
 | [sigaltstack.2](sigaltstack.md) | [roff](original/sigaltstack.2) | Borrador automático íntegro |
 | [signal.2](signal.md) | [roff](original/signal.2) | Borrador automático íntegro |
-| [signalfd.2](signalfd.md) | [roff](original/signalfd.2) | Borrador automático íntegro |
+| [signalfd.2](signalfd.md) | [roff](original/signalfd.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [sigpending.2](sigpending.md) | [roff](original/sigpending.2) | Borrador automático íntegro |
 | [sigprocmask.2](sigprocmask.md) | [roff](original/sigprocmask.2) | Borrador automático íntegro |
 | [sigreturn.2](sigreturn.md) | [roff](original/sigreturn.2) | Borrador automático íntegro |
 | [sigsuspend.2](sigsuspend.md) | [roff](original/sigsuspend.2) | Borrador automático íntegro |
 | [sigwaitinfo.2](sigwaitinfo.md) | [roff](original/sigwaitinfo.2) | Borrador automático íntegro |
-| [socket.2](socket.md) | [roff](original/socket.2) | Borrador automático íntegro |
+| [socket.2](socket.md) | [roff](original/socket.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [socketcall.2](socketcall.md) | [roff](original/socketcall.2) | Borrador automático íntegro |
 | [socketpair.2](socketpair.md) | [roff](original/socketpair.2) | Borrador automático íntegro |
-| [splice.2](splice.md) | [roff](original/splice.2) | Borrador automático íntegro |
+| [splice.2](splice.md) | [roff](original/splice.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [stat.2](stat.md) | [roff](original/stat.2) | Borrador automático íntegro |
-| [statfs.2](statfs.md) | [roff](original/statfs.2) | Borrador automático íntegro |
+| [statfs.2](statfs.md) | [roff](original/statfs.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [statmount.2](statmount.md) | [roff](original/statmount.2) | Borrador automático íntegro |
-| [statx.2](statx.md) | [roff](original/statx.2) | Borrador automático íntegro |
+| [statx.2](statx.md) | [roff](original/statx.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [stime.2](stime.md) | [roff](original/stime.2) | Borrador automático íntegro |
 | [swapon.2](swapon.md) | [roff](original/swapon.2) | Borrador automático íntegro |
 | [symlink.2](symlink.md) | [roff](original/symlink.2) | Borrador automático íntegro |
 | [sync.2](sync.md) | [roff](original/sync.2) | Borrador automático íntegro |
 | [sync_file_range.2](sync_file_range.md) | [roff](original/sync_file_range.2) | Borrador automático íntegro |
-| [sysctl.2](sysctl.md) | [roff](original/sysctl.2) | Borrador automático íntegro |
-| [sysfs.2](sysfs.md) | [roff](original/sysfs.2) | Borrador automático íntegro |
+| [sysctl.2](sysctl.md) | [roff](original/sysctl.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [sysfs.2](sysfs.md) | [roff](original/sysfs.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [sysinfo.2](sysinfo.md) | [roff](original/sysinfo.2) | Borrador automático íntegro |
 | [syslog.2](syslog.md) | [roff](original/syslog.2) | Borrador automático íntegro |
-| [tee.2](tee.md) | [roff](original/tee.2) | Borrador automático íntegro |
+| [tee.2](tee.md) | [roff](original/tee.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [time.2](time.md) | [roff](original/time.2) | Borrador automático íntegro |
-| [timer_create.2](timer_create.md) | [roff](original/timer_create.2) | Borrador automático íntegro |
+| [timer_create.2](timer_create.md) | [roff](original/timer_create.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [timer_delete.2](timer_delete.md) | [roff](original/timer_delete.2) | Borrador automático íntegro |
-| [timer_getoverrun.2](timer_getoverrun.md) | [roff](original/timer_getoverrun.2) | Borrador automático íntegro |
+| [timer_getoverrun.2](timer_getoverrun.md) | [roff](original/timer_getoverrun.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [timer_settime.2](timer_settime.md) | [roff](original/timer_settime.2) | Borrador automático íntegro |
 | [timerfd_create.2](timerfd_create.md) | [roff](original/timerfd_create.2) | Borrador automático íntegro |
 | [times.2](times.md) | [roff](original/times.2) | Borrador automático íntegro |
-| [tkill.2](tkill.md) | [roff](original/tkill.2) | Borrador automático íntegro |
-| [truncate.2](truncate.md) | [roff](original/truncate.2) | Borrador automático íntegro |
+| [tkill.2](tkill.md) | [roff](original/tkill.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [truncate.2](truncate.md) | [roff](original/truncate.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [umask.2](umask.md) | [roff](original/umask.2) | Borrador automático íntegro |
-| [umount.2](umount.md) | [roff](original/umount.2) | Borrador automático íntegro |
-| [uname.2](uname.md) | [roff](original/uname.2) | Borrador automático íntegro |
+| [umount.2](umount.md) | [roff](original/umount.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [uname.2](uname.md) | [roff](original/uname.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [unimplemented.2](unimplemented.md) | [roff](original/unimplemented.2) | Borrador automático íntegro |
-| [unlink.2](unlink.md) | [roff](original/unlink.2) | Borrador automático íntegro |
-| [unshare.2](unshare.md) | [roff](original/unshare.2) | Borrador automático íntegro |
+| [unlink.2](unlink.md) | [roff](original/unlink.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [unshare.2](unshare.md) | [roff](original/unshare.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [uretprobe.2](uretprobe.md) | [roff](original/uretprobe.2) | Borrador automático íntegro |
 | [uselib.2](uselib.md) | [roff](original/uselib.2) | Borrador automático íntegro |
-| [userfaultfd.2](userfaultfd.md) | [roff](original/userfaultfd.2) | Borrador automático íntegro |
+| [userfaultfd.2](userfaultfd.md) | [roff](original/userfaultfd.2) | Borrador íntegro; 5 pasajes corregidos en cotejo parcial |
 | [ustat.2](ustat.md) | [roff](original/ustat.2) | Borrador automático íntegro |
-| [utime.2](utime.md) | [roff](original/utime.2) | Borrador automático íntegro |
+| [utime.2](utime.md) | [roff](original/utime.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [utimensat.2](utimensat.md) | [roff](original/utimensat.2) | Borrador automático íntegro |
-| [vfork.2](vfork.md) | [roff](original/vfork.2) | Borrador automático íntegro |
+| [vfork.2](vfork.md) | [roff](original/vfork.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [vhangup.2](vhangup.md) | [roff](original/vhangup.2) | Borrador automático íntegro |
 | [vm86.2](vm86.md) | [roff](original/vm86.2) | Borrador automático íntegro |
 | [vmsplice.2](vmsplice.md) | [roff](original/vmsplice.2) | Borrador automático íntegro |
 | [wait.2](wait.md) | [roff](original/wait.2) | Traducción previa, provisional |
 | [wait4.2](wait4.md) | [roff](original/wait4.2) | Borrador automático íntegro |
-| [write.2](write.md) | [roff](original/write.2) | Borrador automático íntegro |
-| [getcwd.3](getcwd.md) | [roff](original/getcwd.3) | Borrador automático íntegro |
+| [write.2](write.md) | [roff](original/write.2) | Borrador íntegro; 3 pasajes corregidos en cotejo parcial |
+| [getcwd.3](getcwd.md) | [roff](original/getcwd.3) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [mq_notify.3](mq_notify.md) | [roff](original/mq_notify.3) | Borrador automático íntegro |
-| [mq_open.3](mq_open.md) | [roff](original/mq_open.3) | Borrador automático íntegro |
+| [mq_open.3](mq_open.md) | [roff](original/mq_open.3) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [mq_receive.3](mq_receive.md) | [roff](original/mq_receive.3) | Borrador automático íntegro |
 | [mq_send.3](mq_send.md) | [roff](original/mq_send.3) | Borrador automático íntegro |
 | [mq_unlink.3](mq_unlink.md) | [roff](original/mq_unlink.3) | Borrador automático íntegro |
@@ -273,20 +275,20 @@
 
 | Página | Original | Estado |
 |---|---|---|
-| [fcntl_locking.2](fcntl_locking.md) | [roff](original/fcntl_locking.2) | Borrador automático íntegro |
+| [fcntl_locking.2](fcntl_locking.md) | [roff](original/fcntl_locking.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [ioctl_eventpoll.2](ioctl_eventpoll.md) | [roff](original/ioctl_eventpoll.2) | Borrador automático íntegro |
 | [ioctl_fsmap.2](ioctl_fsmap.md) | [roff](original/ioctl_fsmap.2) | Borrador automático íntegro |
-| [ioctl_kd.2](ioctl_kd.md) | [roff](original/ioctl_kd.2) | Borrador automático íntegro |
-| [ioctl_vt.2](ioctl_vt.md) | [roff](original/ioctl_vt.2) | Borrador automático íntegro |
-| [F_DUPFD.2const](F_DUPFD.md) | [roff](original/F_DUPFD.2const) | Borrador automático íntegro |
+| [ioctl_kd.2](ioctl_kd.md) | [roff](original/ioctl_kd.2) | Borrador íntegro; 7 pasajes corregidos en cotejo parcial |
+| [ioctl_vt.2](ioctl_vt.md) | [roff](original/ioctl_vt.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
+| [F_DUPFD.2const](F_DUPFD.md) | [roff](original/F_DUPFD.2const) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [F_GET_RW_HINT.2const](F_GET_RW_HINT.md) | [roff](original/F_GET_RW_HINT.2const) | Borrador automático íntegro |
 | [F_GET_SEALS.2const](F_GET_SEALS.md) | [roff](original/F_GET_SEALS.2const) | Borrador automático íntegro |
-| [F_GETDELEG.2const](F_GETDELEG.md) | [roff](original/F_GETDELEG.2const) | Borrador automático íntegro |
+| [F_GETDELEG.2const](F_GETDELEG.md) | [roff](original/F_GETDELEG.2const) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [F_GETFD.2const](F_GETFD.md) | [roff](original/F_GETFD.2const) | Borrador automático íntegro |
-| [F_GETFL.2const](F_GETFL.md) | [roff](original/F_GETFL.2const) | Borrador automático íntegro |
-| [F_GETLEASE.2const](F_GETLEASE.md) | [roff](original/F_GETLEASE.2const) | Borrador automático íntegro |
+| [F_GETFL.2const](F_GETFL.md) | [roff](original/F_GETFL.2const) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [F_GETLEASE.2const](F_GETLEASE.md) | [roff](original/F_GETLEASE.2const) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [F_GETPIPE_SZ.2const](F_GETPIPE_SZ.md) | [roff](original/F_GETPIPE_SZ.2const) | Borrador automático íntegro |
-| [F_GETSIG.2const](F_GETSIG.md) | [roff](original/F_GETSIG.2const) | Borrador automático íntegro |
+| [F_GETSIG.2const](F_GETSIG.md) | [roff](original/F_GETSIG.2const) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [F_NOTIFY.2const](F_NOTIFY.md) | [roff](original/F_NOTIFY.2const) | Borrador automático íntegro |
 | [FAT_IOCTL_GET_VOLUME_ID.2const](FAT_IOCTL_GET_VOLUME_ID.md) | [roff](original/FAT_IOCTL_GET_VOLUME_ID.2const) | Borrador automático íntegro |
 | [FAT_IOCTL_SET_ATTRIBUTES.2const](FAT_IOCTL_SET_ATTRIBUTES.md) | [roff](original/FAT_IOCTL_SET_ATTRIBUTES.2const) | Borrador automático íntegro |
@@ -307,7 +309,7 @@
 | [FUTEX_WAIT_REQUEUE_PI.2const](FUTEX_WAIT_REQUEUE_PI.md) | [roff](original/FUTEX_WAIT_REQUEUE_PI.2const) | Borrador automático íntegro |
 | [FUTEX_WAIT.2const](FUTEX_WAIT.md) | [roff](original/FUTEX_WAIT.2const) | Borrador automático íntegro |
 | [FUTEX_WAKE_OP.2const](FUTEX_WAKE_OP.md) | [roff](original/FUTEX_WAKE_OP.2const) | Borrador automático íntegro |
-| [FUTEX_WAKE.2const](FUTEX_WAKE.md) | [roff](original/FUTEX_WAKE.2const) | Borrador automático íntegro |
+| [FUTEX_WAKE.2const](FUTEX_WAKE.md) | [roff](original/FUTEX_WAKE.2const) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [IP_ADD_MEMBERSHIP.2const](IP_ADD_MEMBERSHIP.md) | [roff](original/IP_ADD_MEMBERSHIP.2const) | Borrador automático íntegro |
 | [IP_ADD_SOURCE_MEMBERSHIP.2const](IP_ADD_SOURCE_MEMBERSHIP.md) | [roff](original/IP_ADD_SOURCE_MEMBERSHIP.2const) | Borrador automático íntegro |
 | [IP_BIND_ADDRESS_NO_PORT.2const](IP_BIND_ADDRESS_NO_PORT.md) | [roff](original/IP_BIND_ADDRESS_NO_PORT.2const) | Borrador automático íntegro |
@@ -335,7 +337,7 @@
 | [IP_RECVTTL.2const](IP_RECVTTL.md) | [roff](original/IP_RECVTTL.2const) | Borrador automático íntegro |
 | [IP_RETOPTS.2const](IP_RETOPTS.md) | [roff](original/IP_RETOPTS.2const) | Borrador automático íntegro |
 | [IP_ROUTER_ALERT.2const](IP_ROUTER_ALERT.md) | [roff](original/IP_ROUTER_ALERT.2const) | Borrador automático íntegro |
-| [IP_TOS.2const](IP_TOS.md) | [roff](original/IP_TOS.2const) | Borrador automático íntegro |
+| [IP_TOS.2const](IP_TOS.md) | [roff](original/IP_TOS.2const) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [IP_TRANSPARENT.2const](IP_TRANSPARENT.md) | [roff](original/IP_TRANSPARENT.2const) | Borrador automático íntegro |
 | [IP_TTL.2const](IP_TTL.md) | [roff](original/IP_TTL.2const) | Borrador automático íntegro |
 | [IP_UNBLOCK_SOURCE.2const](IP_UNBLOCK_SOURCE.md) | [roff](original/IP_UNBLOCK_SOURCE.2const) | Borrador automático íntegro |
@@ -359,7 +361,7 @@
 | [KEYCTL_CLEAR.2const](KEYCTL_CLEAR.md) | [roff](original/KEYCTL_CLEAR.2const) | Borrador automático íntegro |
 | [KEYCTL_DESCRIBE.2const](KEYCTL_DESCRIBE.md) | [roff](original/KEYCTL_DESCRIBE.2const) | Borrador automático íntegro |
 | [KEYCTL_DH_COMPUTE.2const](KEYCTL_DH_COMPUTE.md) | [roff](original/KEYCTL_DH_COMPUTE.2const) | Borrador automático íntegro |
-| [KEYCTL_GET_KEYRING_ID.2const](KEYCTL_GET_KEYRING_ID.md) | [roff](original/KEYCTL_GET_KEYRING_ID.2const) | Borrador automático íntegro |
+| [KEYCTL_GET_KEYRING_ID.2const](KEYCTL_GET_KEYRING_ID.md) | [roff](original/KEYCTL_GET_KEYRING_ID.2const) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [KEYCTL_GET_PERSISTENT.2const](KEYCTL_GET_PERSISTENT.md) | [roff](original/KEYCTL_GET_PERSISTENT.2const) | Borrador automático íntegro |
 | [KEYCTL_GET_SECURITY.2const](KEYCTL_GET_SECURITY.md) | [roff](original/KEYCTL_GET_SECURITY.2const) | Borrador automático íntegro |
 | [KEYCTL_INSTANTIATE.2const](KEYCTL_INSTANTIATE.md) | [roff](original/KEYCTL_INSTANTIATE.2const) | Borrador automático íntegro |
@@ -389,7 +391,7 @@
 | [PR_CAPBSET_READ.2const](PR_CAPBSET_READ.md) | [roff](original/PR_CAPBSET_READ.2const) | Borrador automático íntegro |
 | [PR_FUTEX_HASH_GET_SLOTS.2const](PR_FUTEX_HASH_GET_SLOTS.md) | [roff](original/PR_FUTEX_HASH_GET_SLOTS.2const) | Borrador automático íntegro |
 | [PR_FUTEX_HASH_SET_SLOTS.2const](PR_FUTEX_HASH_SET_SLOTS.md) | [roff](original/PR_FUTEX_HASH_SET_SLOTS.2const) | Borrador automático íntegro |
-| [PR_FUTEX_HASH.2const](PR_FUTEX_HASH.md) | [roff](original/PR_FUTEX_HASH.2const) | Borrador automático íntegro |
+| [PR_FUTEX_HASH.2const](PR_FUTEX_HASH.md) | [roff](original/PR_FUTEX_HASH.2const) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [PR_GET_AUXV.2const](PR_GET_AUXV.md) | [roff](original/PR_GET_AUXV.2const) | Borrador automático íntegro |
 | [PR_GET_CHILD_SUBREAPER.2const](PR_GET_CHILD_SUBREAPER.md) | [roff](original/PR_GET_CHILD_SUBREAPER.2const) | Borrador automático íntegro |
 | [PR_GET_DUMPABLE.2const](PR_GET_DUMPABLE.md) | [roff](original/PR_GET_DUMPABLE.2const) | Borrador automático íntegro |
@@ -418,7 +420,7 @@
 | [PR_MCE_KILL.2const](PR_MCE_KILL.md) | [roff](original/PR_MCE_KILL.2const) | Borrador automático íntegro |
 | [PR_MPX_ENABLE_MANAGEMENT.2const](PR_MPX_ENABLE_MANAGEMENT.md) | [roff](original/PR_MPX_ENABLE_MANAGEMENT.2const) | Borrador automático íntegro |
 | [PR_PAC_RESET_KEYS.2const](PR_PAC_RESET_KEYS.md) | [roff](original/PR_PAC_RESET_KEYS.2const) | Borrador automático íntegro |
-| [PR_RISCV_SET_ICACHE_FLUSH_CTX.2const](PR_RISCV_SET_ICACHE_FLUSH_CTX.md) | [roff](original/PR_RISCV_SET_ICACHE_FLUSH_CTX.2const) | Borrador automático íntegro |
+| [PR_RISCV_SET_ICACHE_FLUSH_CTX.2const](PR_RISCV_SET_ICACHE_FLUSH_CTX.md) | [roff](original/PR_RISCV_SET_ICACHE_FLUSH_CTX.2const) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [PR_SET_CHILD_SUBREAPER.2const](PR_SET_CHILD_SUBREAPER.md) | [roff](original/PR_SET_CHILD_SUBREAPER.2const) | Borrador automático íntegro |
 | [PR_SET_DUMPABLE.2const](PR_SET_DUMPABLE.md) | [roff](original/PR_SET_DUMPABLE.2const) | Borrador automático íntegro |
 | [PR_SET_ENDIAN.2const](PR_SET_ENDIAN.md) | [roff](original/PR_SET_ENDIAN.2const) | Borrador automático íntegro |
@@ -435,7 +437,7 @@
 | [PR_SET_MM_MAP.2const](PR_SET_MM_MAP.md) | [roff](original/PR_SET_MM_MAP.2const) | Borrador automático íntegro |
 | [PR_SET_MM_START_BRK.2const](PR_SET_MM_START_BRK.md) | [roff](original/PR_SET_MM_START_BRK.2const) | Borrador automático íntegro |
 | [PR_SET_MM_START_CODE.2const](PR_SET_MM_START_CODE.md) | [roff](original/PR_SET_MM_START_CODE.2const) | Borrador automático íntegro |
-| [PR_SET_MM_START_DATA.2const](PR_SET_MM_START_DATA.md) | [roff](original/PR_SET_MM_START_DATA.2const) | Borrador automático íntegro |
+| [PR_SET_MM_START_DATA.2const](PR_SET_MM_START_DATA.md) | [roff](original/PR_SET_MM_START_DATA.2const) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [PR_SET_MM_START_STACK.2const](PR_SET_MM_START_STACK.md) | [roff](original/PR_SET_MM_START_STACK.2const) | Borrador automático íntegro |
 | [PR_SET_MM.2const](PR_SET_MM.md) | [roff](original/PR_SET_MM.2const) | Borrador automático íntegro |
 | [PR_SET_NAME.2const](PR_SET_NAME.md) | [roff](original/PR_SET_NAME.2const) | Borrador automático íntegro |
@@ -446,15 +448,15 @@
 | [PR_SET_SECUREBITS.2const](PR_SET_SECUREBITS.md) | [roff](original/PR_SET_SECUREBITS.2const) | Borrador automático íntegro |
 | [PR_SET_SPECULATION_CTRL.2const](PR_SET_SPECULATION_CTRL.md) | [roff](original/PR_SET_SPECULATION_CTRL.2const) | Borrador automático íntegro |
 | [PR_SET_SYSCALL_USER_DISPATCH.2const](PR_SET_SYSCALL_USER_DISPATCH.md) | [roff](original/PR_SET_SYSCALL_USER_DISPATCH.2const) | Borrador automático íntegro |
-| [PR_SET_TAGGED_ADDR_CTRL.2const](PR_SET_TAGGED_ADDR_CTRL.md) | [roff](original/PR_SET_TAGGED_ADDR_CTRL.2const) | Borrador automático íntegro |
+| [PR_SET_TAGGED_ADDR_CTRL.2const](PR_SET_TAGGED_ADDR_CTRL.md) | [roff](original/PR_SET_TAGGED_ADDR_CTRL.2const) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [PR_SET_THP_DISABLE.2const](PR_SET_THP_DISABLE.md) | [roff](original/PR_SET_THP_DISABLE.2const) | Borrador automático íntegro |
-| [PR_SET_TIMERSLACK.2const](PR_SET_TIMERSLACK.md) | [roff](original/PR_SET_TIMERSLACK.2const) | Borrador automático íntegro |
+| [PR_SET_TIMERSLACK.2const](PR_SET_TIMERSLACK.md) | [roff](original/PR_SET_TIMERSLACK.2const) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [PR_SET_TIMING.2const](PR_SET_TIMING.md) | [roff](original/PR_SET_TIMING.2const) | Borrador automático íntegro |
 | [PR_SET_TSC.2const](PR_SET_TSC.md) | [roff](original/PR_SET_TSC.2const) | Borrador automático íntegro |
 | [PR_SET_UNALIGN.2const](PR_SET_UNALIGN.md) | [roff](original/PR_SET_UNALIGN.2const) | Borrador automático íntegro |
 | [PR_SET_VMA.2const](PR_SET_VMA.md) | [roff](original/PR_SET_VMA.2const) | Borrador automático íntegro |
 | [PR_SVE_GET_VL.2const](PR_SVE_GET_VL.md) | [roff](original/PR_SVE_GET_VL.2const) | Borrador automático íntegro |
-| [PR_SVE_SET_VL.2const](PR_SVE_SET_VL.md) | [roff](original/PR_SVE_SET_VL.2const) | Borrador automático íntegro |
+| [PR_SVE_SET_VL.2const](PR_SVE_SET_VL.md) | [roff](original/PR_SVE_SET_VL.2const) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [PR_TASK_PERF_EVENTS_DISABLE.2const](PR_TASK_PERF_EVENTS_DISABLE.md) | [roff](original/PR_TASK_PERF_EVENTS_DISABLE.2const) | Borrador automático íntegro |
 | [Q_GETFMT.2const](Q_GETFMT.md) | [roff](original/Q_GETFMT.2const) | Borrador automático íntegro |
 | [Q_GETINFO.2const](Q_GETINFO.md) | [roff](original/Q_GETINFO.2const) | Borrador automático íntegro |
@@ -472,7 +474,7 @@
 | [Q_XGETQUOTA.2const](Q_XGETQUOTA.md) | [roff](original/Q_XGETQUOTA.2const) | Borrador automático íntegro |
 | [Q_XQUOTAOFF.2const](Q_XQUOTAOFF.md) | [roff](original/Q_XQUOTAOFF.2const) | Borrador automático íntegro |
 | [Q_XQUOTAON.2const](Q_XQUOTAON.md) | [roff](original/Q_XQUOTAON.2const) | Borrador automático íntegro |
-| [Q_XQUOTARM.2const](Q_XQUOTARM.md) | [roff](original/Q_XQUOTARM.2const) | Borrador automático íntegro |
+| [Q_XQUOTARM.2const](Q_XQUOTARM.md) | [roff](original/Q_XQUOTARM.2const) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [Q_XQUOTASYNC.2const](Q_XQUOTASYNC.md) | [roff](original/Q_XQUOTASYNC.2const) | Borrador automático íntegro |
 | [Q_XSETQLIM.2const](Q_XSETQLIM.md) | [roff](original/Q_XSETQLIM.2const) | Borrador automático íntegro |
 | [SO_PEERSEC.2const](SO_PEERSEC.md) | [roff](original/SO_PEERSEC.2const) | Borrador automático íntegro |
@@ -480,9 +482,9 @@
 | [TCSETS.2const](TCSETS.md) | [roff](original/TCSETS.2const) | Borrador automático íntegro |
 | [TCXONC.2const](TCXONC.md) | [roff](original/TCXONC.2const) | Borrador automático íntegro |
 | [TIOCCONS.2const](TIOCCONS.md) | [roff](original/TIOCCONS.2const) | Borrador automático íntegro |
-| [TIOCEXCL.2const](TIOCEXCL.md) | [roff](original/TIOCEXCL.2const) | Borrador automático íntegro |
-| [TIOCLINUX.2const](TIOCLINUX.md) | [roff](original/TIOCLINUX.2const) | Borrador automático íntegro |
-| [TIOCMSET.2const](TIOCMSET.md) | [roff](original/TIOCMSET.2const) | Borrador automático íntegro |
+| [TIOCEXCL.2const](TIOCEXCL.md) | [roff](original/TIOCEXCL.2const) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [TIOCLINUX.2const](TIOCLINUX.md) | [roff](original/TIOCLINUX.2const) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [TIOCMSET.2const](TIOCMSET.md) | [roff](original/TIOCMSET.2const) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [TIOCPKT.2const](TIOCPKT.md) | [roff](original/TIOCPKT.2const) | Borrador automático íntegro |
 | [TIOCSCTTY.2const](TIOCSCTTY.md) | [roff](original/TIOCSCTTY.2const) | Borrador automático íntegro |
 | [TIOCSETD.2const](TIOCSETD.md) | [roff](original/TIOCSETD.2const) | Borrador automático íntegro |
@@ -493,20 +495,20 @@
 | [TIOCSWINSZ.2const](TIOCSWINSZ.md) | [roff](original/TIOCSWINSZ.2const) | Borrador automático íntegro |
 | [TIOCTTYGSTRUCT.2const](TIOCTTYGSTRUCT.md) | [roff](original/TIOCTTYGSTRUCT.2const) | Borrador automático íntegro |
 | [UFFDIO_API.2const](UFFDIO_API.md) | [roff](original/UFFDIO_API.2const) | Borrador automático íntegro |
-| [UFFDIO_CONTINUE.2const](UFFDIO_CONTINUE.md) | [roff](original/UFFDIO_CONTINUE.2const) | Borrador automático íntegro |
+| [UFFDIO_CONTINUE.2const](UFFDIO_CONTINUE.md) | [roff](original/UFFDIO_CONTINUE.2const) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [UFFDIO_COPY.2const](UFFDIO_COPY.md) | [roff](original/UFFDIO_COPY.2const) | Borrador automático íntegro |
 | [UFFDIO_MOVE.2const](UFFDIO_MOVE.md) | [roff](original/UFFDIO_MOVE.2const) | Borrador automático íntegro |
-| [UFFDIO_POISON.2const](UFFDIO_POISON.md) | [roff](original/UFFDIO_POISON.2const) | Borrador automático íntegro |
+| [UFFDIO_POISON.2const](UFFDIO_POISON.md) | [roff](original/UFFDIO_POISON.2const) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [UFFDIO_REGISTER.2const](UFFDIO_REGISTER.md) | [roff](original/UFFDIO_REGISTER.2const) | Borrador automático íntegro |
 | [UFFDIO_RWPROTECT.2const](UFFDIO_RWPROTECT.md) | [roff](original/UFFDIO_RWPROTECT.2const) | Borrador automático íntegro |
-| [UFFDIO_SET_MODE.2const](UFFDIO_SET_MODE.md) | [roff](original/UFFDIO_SET_MODE.2const) | Borrador automático íntegro |
+| [UFFDIO_SET_MODE.2const](UFFDIO_SET_MODE.md) | [roff](original/UFFDIO_SET_MODE.2const) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [UFFDIO_UNREGISTER.2const](UFFDIO_UNREGISTER.md) | [roff](original/UFFDIO_UNREGISTER.2const) | Borrador automático íntegro |
 | [UFFDIO_WAKE.2const](UFFDIO_WAKE.md) | [roff](original/UFFDIO_WAKE.2const) | Borrador automático íntegro |
 | [UFFDIO_WRITEPROTECT.2const](UFFDIO_WRITEPROTECT.md) | [roff](original/UFFDIO_WRITEPROTECT.2const) | Borrador automático íntegro |
 | [UFFDIO_ZEROPAGE.2const](UFFDIO_ZEROPAGE.md) | [roff](original/UFFDIO_ZEROPAGE.2const) | Borrador automático íntegro |
 | [VFAT_IOCTL_READDIR_BOTH.2const](VFAT_IOCTL_READDIR_BOTH.md) | [roff](original/VFAT_IOCTL_READDIR_BOTH.2const) | Borrador automático íntegro |
 | [dqblk.2type](dqblk.md) | [roff](original/dqblk.2type) | Borrador automático íntegro |
-| [dqinfo.2type](dqinfo.md) | [roff](original/dqinfo.2type) | Borrador automático íntegro |
+| [dqinfo.2type](dqinfo.md) | [roff](original/dqinfo.2type) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [file_attr.2type](file_attr.md) | [roff](original/file_attr.2type) | Borrador automático íntegro |
 | [fs_disk_quota.2type](fs_disk_quota.md) | [roff](original/fs_disk_quota.2type) | Borrador automático íntegro |
 | [in_pktinfo.2type](in_pktinfo.md) | [roff](original/in_pktinfo.2type) | Borrador automático íntegro |

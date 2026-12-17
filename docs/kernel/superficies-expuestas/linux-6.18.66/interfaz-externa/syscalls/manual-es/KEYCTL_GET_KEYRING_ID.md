@@ -61,7 +61,7 @@ Esta operación busca la clave especial cuyo ID se proporciona en `key`. Si se e
 
 `KEY_SPEC_REQUESTOR_KEYRING` (desde Linux 2.6.29)
 
-: Esto especifica el ID clave para el llavero de destino `request_key(2)`. Este llavero está disponible sólo en un programa de estilo `request-key(8)` que fue aprobado una clave de autorización por el núcleo y deja de estar disponible una vez que la clave solicitada ha sido instantánea; véase `request_key(2)`.
+: Especifica el identificador de clave del llavero de destino de `request_key(2)`. Este llavero solo está disponible en programas del tipo `request-key(8)) a los que el kernel ha suministrado una clave de autorización, y deja de estar disponible una vez instanciada la clave solicitada; véase `request_key(2)`.
 
 El comportamiento si la clave especificada en `key` no existe depende del valor de `arg3`. Si `arg3` contiene un valor no cero, entonces —si es apropiado hacerlo (por ejemplo, al buscar al usuario, sesión de usuario o clave de sesión)— se crea una nueva clave y su ID clave real devuelto como resultado de la función. De lo contrario, la operación falla con el error `ENOKEY`.
 
@@ -71,7 +71,7 @@ El callador debe tener permiso `search` en un llavero para que se encuentre.
 
 ## Valor de retorno
 
-En cuanto al éxito, la identificación de la llave solicitada.
+En caso de éxito, el identificador del llavero solicitado.
 
 En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
 

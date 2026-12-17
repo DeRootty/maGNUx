@@ -43,7 +43,7 @@ Esta llamada al sistema existe en varias plataformas 32-bit para apoyar la búsq
 
 ## Valor de retorno
 
-Una vez terminado, `_llseek()` vuelve 0. De lo contrario, se devuelve un valor de -1 y `errno` se establece para indicar el error.
+Si termina correctamente, `_llseek()` devuelve 0. En caso contrario, devuelve -1 y establece `errno` para indicar el error.
 
 ## Errores
 

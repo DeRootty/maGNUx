@@ -216,11 +216,11 @@ struct seminfo {
 
 `SETALL`
 
-: Establecer el `semval` valores para todos los semaforos del conjunto utilizando `arg.array`, actualización también `sem_ctime` miembro del `semid_ds` estructura asociada con el conjunto. Deshacer entradas (ver `semop(2)`) se limpian para semaforas alteradas en todos los procesos. Si los cambios en los valores de semaforo permitirían bloqueados `semop(2)` llamadas en otros procesos para proceder, entonces esos procesos se despiertan. `semnum` es ignorado. El proceso invocante debe tener un permiso alter (escribir) en el conjunto de semáforos.
+: Establece los valores `semval` de todos los semáforos del conjunto usando `arg.array` y actualiza el miembro `sem_ctime` de la estructura `semid_ds` asociada. Se eliminan las entradas de deshacer (véase `semop(2)`) de los semáforos modificados en todos los procesos. Si los cambios de valor permiten continuar llamadas `semop(2)` bloqueadas en otros procesos, se despierta a esos procesos. Se ignora el argumento `semnum`. El proceso invocante debe poseer permiso de modificación (escritura) sobre el conjunto de semáforos.
 
 `SETVAL`
 
-: Establecer el valor semaforo (`semval`) a `arg.val` para el semaforo `semnum`-th del set, actualizar también el `sem_ctime` miembro de la estructura `semid_ds` asociada al set. Las entradas de deshacer se limpian para semaforos alterados en todos los procesos. Si los cambios a valores semaforos permiten bloquear `semop(2)` llamadas en otros procesos para proceder, entonces esos procesos se des despertarán
+: Establece el valor del semáforo (`semval`) en `arg.val` para el semáforo de índice `semnum` del conjunto, actualizando asimismo el miembro `sem_ctime` de la estructura `semid_ds` asociada. Se eliminan las entradas de deshacer de los semáforos modificados en todos los procesos. Si los cambios permiten continuar llamadas `semop(2)` bloqueadas en otros procesos, se despierta a esos procesos. El proceso invocante debe tener permiso de modificación sobre el conjunto de semáforos.
 
 ## Valor de retorno
 
@@ -290,7 +290,7 @@ Al fallo, `semctl()` devuelve -1 y establece `errno` para indicar el error.
 
 ## Versiones
 
-`POSIX.1` especifica el campo `sem_nsems` de la estructura `semid_ds` como tener el tipo sin firmar corto, y el campo está tan definido en la mayoría de otros sistemas. También se definió en Linux 2.2 y antes, pero, ya que Linux 2.4, el campo tiene el tipo sin señalización de largo.
+`POSIX.1` especifica que el campo `sem_nsems` de la estructura `semid_ds` es de tipo `unsigned short`, tal como está definido en la mayoría de los otros sistemas. También se definía así en Linux 2.2 y anteriores, pero desde Linux 2.4 es de tipo `unsigned long`.
 
 ### El valor sempid
 

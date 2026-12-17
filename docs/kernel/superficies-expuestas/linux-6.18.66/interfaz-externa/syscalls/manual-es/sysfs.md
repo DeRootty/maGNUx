@@ -48,7 +48,7 @@ En caso de éxito, `sysfs()` devuelve el índice de sistema de archivos para la 
 
 `EFAULT`
 
-: Tanto `fsname` como `buf` están fuera de su espacio de dirección accesible.
+: `fsname` o `buf` está fuera del espacio de direcciones accesible.
 
 `EINVAL`
 

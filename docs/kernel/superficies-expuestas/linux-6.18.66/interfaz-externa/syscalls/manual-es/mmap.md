@@ -112,7 +112,7 @@ Además, cero o más de los siguientes valores pueden ser ORed en `flags`:
 
 `MAP_FIXED_NOREPLACE` (desde Linux 4.17)
 
-: Esta indicador proporciona comportamiento similar a `MAP_FIXED` con respecto a la aplicación `addr`, pero difiere en que `MAP_FIXED_NOREPLACE` nunca obstruye un rango de mapeado preexistente. Si el rango solicitado collide con un mapeo existente, entonces esta llamada falla con el error `EEXIST.` Esta indicador puede ser utilizado como una manera de atomically (con respecto a otros hilos) intentar mapear un rango de dirección: un hilo informará.
+: Este indicador se comporta como `MAP_FIXED` respecto al cumplimiento de `addr`, pero `MAP_FIXED_NOREPLACE` nunca sobrescribe un rango ya mapeado. Si el rango solicitado entrara en conflicto con un mapeo existente, la llamada falla con `EEXIST`. Así, permite intentar mapear un rango de direcciones de forma atómica respecto a otros hilos: uno tendrá éxito y todos los demás notificarán un fallo.
 
 : Tenga en cuenta que los núcleos antiguos que no reconocen el indicador `MAP_FIXED_NOREPLACE` típicamente (a continuación, detectando una colisión con un mapeo preexistente) se remontan a un tipo de comportamiento “no-`MAP_FIXED`”: devolverán una dirección diferente de la dirección solicitada. Por lo tanto, el software compatible con retroceso debe comprobar la dirección devuelta contra la dirección solicitada.
 
@@ -154,7 +154,7 @@ Además, cero o más de los siguientes valores pueden ser ORed en `flags`:
 
 `MAP_POPULATE` (desde Linux 2.5.46)
 
-: Para una asignación de archivos, esto causa la lectura-ahead en el archivo. Esto ayudará a reducir el bloqueo en fallas de página más adelante. La llamada `mmap()` no falla si la asignación no puede ser poblada (por ejemplo, debido a limitaciones en el número de páginas mapeadas enormes cuando se utiliza `MAP_HUGETLB`). Apoyo para `MAP_POPULATE` en conjunto con asignaciones privadas se agregó en Linux 2.6.23.
+: Prepara anticipadamente (prefault) las tablas de páginas de un mapeo. Para un mapeo de archivo, provoca la lectura anticipada del archivo. Esto ayuda a reducir los bloqueos causados después por fallos de página. `mmap()` no falla si no puede prepararse el mapeo (por ejemplo, debido a limitaciones en el número de páginas enormes mapeadas cuando se utiliza `MAP_HUGETLB`). La compatibilidad con `MAP_POPULATE` junto con mapeos privados se añadió en Linux 2.6.23.
 
 `MAP_STACK` (desde Linux 2.6.27)
 
@@ -242,7 +242,7 @@ En caso de éxito, `munmap()` regresa 0. En el fallo, devuelve -1, y `errno` se 
 
 `EOVERFLOW`
 
-: En 32-bit arquitectura junto con la amplia extensión de archivo (es decir, utilizando 64-bit `off_t`): el número de páginas utilizadas para `length` más número de páginas utilizadas para `offset` rebosaría largo sin asignar (32 bits).
+: En arquitectura de 32 bits con la extensión de archivos grandes (es decir, usando `off_t` de 64 bits): la suma del número de páginas utilizadas por `length` y el número de páginas utilizadas por `offset` desbordaría un `unsigned long` (32 bits).
 
 `EPERM`
 
@@ -329,7 +329,7 @@ Para las asignaciones que emplean páginas enormes, los requisitos para los argu
 
 Para `mmap()`, `offset` debe ser un múltiplo del tamaño de página enorme subyacente. El sistema alinea automáticamente `length` para ser un múltiplo del tamaño de página enorme subyacente.
 
-Para `munmap()`, `addr`, y `length` debe ser un múltiplo del tamaño de página enorme subyacente.
+Para `munmap()`, tanto `addr` como `length` deben ser múltiplos del tamaño de página enorme subyacente.
 
 ## Advertencias
 
@@ -341,9 +341,9 @@ En Linux no hay garantías como las sugeridas anteriormente bajo `MAP_NORESERVE`
 
 Antes de Linux 2.6.7, el indicador `MAP_POPULATE` solo tiene efecto si `prot` se especifica como `PROT_NONE`.
 
-SUSv3 especifica que `mmap()` debe fallar si `length` es 0. Sin embargo, antes de Linux 2.6.12, `mmap()` sucedió en este caso: no se creó ninguna asignación y la llamada se devolvió `addr`. Desde Linux 2.6.12, `mmap()` falla con el error `EINVAL` para este caso.
+SUSv3 especifica que `mmap()` debe fallar si `length` es 0. Sin embargo, antes de Linux 2.6.12, `mmap()` tenía éxito en ese caso: no creaba ningún mapeo y la llamada devolvía `addr`. Desde Linux 2.6.12, falla con `EINVAL` en ese caso.
 
-`POSIX` especifica que el sistema siempre no rellenará ninguna página parcial al final del objeto y que el sistema nunca escribirá ninguna modificación del objeto más allá de su final. En Linux, cuando escriba datos a tal página parcial después del final del objeto, los datos se quedan en el caché de página incluso después de que el archivo esté cerrado y sin etiquetar y aunque los datos nunca se escriban al archivo en sí, las asignaciones posteriores pueden ver el contenido modificado. `msync(2)` antes de que el desmapa se produzca; Sin embargo, esto no funciona en `tmpfs(5)` (por ejemplo, al utilizar la interfaz de memoria compartida `POSIX` documentada en `shm_overview(7)`).
+`POSIX` especifica que el sistema siempre rellenará con ceros cualquier página parcial al final del objeto y nunca escribirá ninguna modificación del objeto más allá de su final. En Linux, si se escriben datos en esa página parcial más allá del final del objeto, permanecen en la caché de páginas incluso después de cerrar y desmapear el archivo; aunque nunca se escriban al archivo, mapeos posteriores pueden ver el contenido modificado. En algunos casos podría solucionarse llamando a `msync(2)` antes del desmapeo; sin embargo, esto no funciona en `tmpfs(5)` (por ejemplo, con la interfaz de memoria compartida POSIX descrita en `shm_overview(7)`).
 
 ## Ejemplos
 

@@ -50,7 +50,7 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 ### Descripción estándar
 
-(Desde `POSIX.1`) La función `vfork()` tiene el mismo efecto que `fork(2)`, excepto que el comportamiento no está definido si el proceso creado por `vfork()` modifica cualquier otro dato que una variable de tipo `pid_t` utilizado para almacenar el valor de retorno de `vfork()`, o devuelve de la función en la que se llamó `vfork()`, o llama cualquier otra función antes de llamar a `_exit(3)` o una de las funciones de la familia `exec(3)`.
+(Según `POSIX.1`) La función `vfork()` tiene el mismo efecto que `fork(2)`, excepto que el comportamiento queda indefinido si el proceso creado por `vfork()` modifica algún dato distinto de una variable de tipo `pid_t` usada para almacenar el valor de retorno de `vfork()`, retorna de la función en que se llamó a `vfork()` o llama a cualquier otra función antes de invocar con éxito `_exit(3)` o una función de la familia `exec(3)`.
 
 ### Descripción de Linux
 

@@ -154,7 +154,7 @@ bytes = attr.mq_maxmsg * sizeof(struct msg_msg *) +
 
 `RLIMIT_RSS`
 
-: Se trata de un límite (en bytes) en el conjunto residente del proceso (el número de páginas virtuales residentes en `RAM`). Este límite tiene efecto sólo en Linux 2.4.x, x ■ 30, y sólo afecta llamadas a `madvise(2)` especificando `MADV_WILLNEED`.
+: Es un límite (en bytes) del conjunto residente del proceso (número de páginas virtuales residentes en RAM). Solo tiene efecto en Linux 2.4.x, con `x < 30`, y allí solo afecta a las llamadas a `madvise(2)` que especifican `MADV_WILLNEED`.
 
 `RLIMIT_RTPRIO` (desde Linux 2.6.12, pero véase `BUGS`)
 
@@ -297,7 +297,7 @@ Linux no devuelve un error cuando un intento de establecer `RLIMIT_CPU` ha falla
 
 El glibc `getrlimit()` y `setrlimit()` funciones de envoltura usan un 64-bito `rlim_t` tipo de datos, incluso en 32- plataformas de bits. `rlim_t` tipo de datos usado en el `getrlimit()` y `setrlimit()` llamadas de sistema es un (32-bit) no firmado largo. Además, en Linux, el núcleo representa límites de recursos en 32-bit plataformas como no firmadas largas. Sin embargo, a 32- tipo de datos bit no es lo suficientemente ancho. El límite más pertinente aquí es `RLIMIT_FSIZE`, que especifica el tamaño máximo al que puede crecer un archivo: para ser útil, este límite debe ser representado usando un tipo que es tan ancho como el tipo utilizado para representar los offsets de archivos —es decir, tan ancho como un 64-bit `off_t` (asumiendo un programa compilado con `_FILE_OFFSET_BITS=64`).
 
-Para trabajar en torno a esta limitación del núcleo, si un programa trató de establecer un límite de recursos a un valor mayor de lo que puede ser representado en un 32-bit sin señalización largo, entonces la función glibc `setrlimit()` wrapper convirtió silenciosamente el valor límite a `RLIM_INFINITY`. En otras palabras, el ajuste de límite de recursos solicitado fue ignorado silenciosamente.
+Para sortear esta limitación del kernel, si un programa intentaba establecer un límite de recursos superior al representable en un `unsigned long` de 32 bits, la función envoltorio `setrlimit()` de glibc convertía silenciosamente el límite a `RLIM_INFINITY`. En otras palabras, la configuración solicitada para el límite de recursos se ignoraba sin aviso.
 
 Desde glibc 2.13, glibc funciona alrededor de las limitaciones de las llamadas `getrlimit()` y `setrlimit()`s implementando `setrlimit()` y `getrlimit()` como funciones de envoltura que llaman `prlimit()`.
 

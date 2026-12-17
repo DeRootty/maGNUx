@@ -129,7 +129,7 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 : El sistema no permite un enlace de directorios, o un enlace de directorios requiere privilegios que el proceso invocante no tiene. (Este es el retorno de error `POSIX` prescrito; como se ha indicado anteriormente, Linux vuelve a `EISDIR` para este caso.)
 
-`EPERM` (Linux only)
+`EPERM` (solo Linux)
 
 : El sistema de archivos no permite desvincular archivos.
 

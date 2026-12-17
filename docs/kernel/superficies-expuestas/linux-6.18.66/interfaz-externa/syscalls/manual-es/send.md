@@ -73,7 +73,7 @@ El argumento `flags` es el bitwise OR de cero o más de las siguientes indicador
 
 `MSG_DONTWAIT` (desde Linux 2.2)
 
-: Permite la operación de bloqueo; si la operación bloquearía, `EAGAIN` o `EWOULDBLOCK` es devuelto. Esto proporciona un comportamiento similar a la configuración de el indicador `O_NONBLOCK` (a través de la operación `fcntl(2)` `F_SETFL`), pero difiere en que `MSG_DONTWAIT` es una opción de llamada por llamada, mientras que `O_NONBLOCK` es un ajuste en la descripción de archivo abierto (ver `open(2)`), que afectará todos los hilos en el proceso de referencia que
+: Habilita la operación no bloqueante; si la operación fuese a bloquearse, se devuelve `EAGAIN` o `EWOULDBLOCK`. Su comportamiento es parecido a establecer `O_NONBLOCK` (mediante la operación `F_SETFL` de `fcntl(2)`), pero `MSG_DONTWAIT` es una opción por llamada, mientras que `O_NONBLOCK` es un ajuste de la descripción de archivo abierto (véase `open(2))) que afecta a todos los hilos del proceso invocante y también a otros procesos que tengan descriptores referidos a esa misma descripción de archivo abierto.
 
 `MSG_EOR` (desde Linux 2.2)
 
@@ -214,7 +214,7 @@ Estos son algunos errores estándar generados por la capa socket. Pueden generar
 
 ## Versiones
 
-Según `POSIX.1`-2001, el campo `msg_controllen` de la estructura `msghdr` debe ser escrito como `socklen_t`, y el campo `msg_iovlen` debe ser escrito como `int`, pero glibc actualmente se escribe como `size_t`.
+Según `POSIX.1`-2001, el campo `msg_controllen` de la estructura `msghdr` debería ser de tipo `socklen_t` y el campo `msg_iovlen` de tipo `int`, pero actualmente glibc define ambos como `size_t`.
 
 ## Estándares
 

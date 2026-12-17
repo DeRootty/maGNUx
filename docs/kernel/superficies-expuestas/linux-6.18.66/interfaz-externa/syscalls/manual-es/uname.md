@@ -69,7 +69,7 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 El miembro `domainname` (el nombre de dominio `NIS` o YP) es una extensión `GNU`.
 
-La longitud de los campos en la estructura varía. Algunos sistemas operativos o bibliotecas utilizan un código duro 9 o 33 o 65 o 257. Otros sistemas de utilización `SYS_NMLN` o `_SYS_NMLN` o `UTSLEN` o `_UTSNAME_LENGTH`. Claramente, es una mala idea utilizar cualquiera de estas constantes; simplemente usar el tamaño de(...). 257, "apoyo a los nombres de host" —este es el valor más grande que se puede encontrar en la naturaleza—.
+La longitud de los campos de la estructura varía. Algunos sistemas operativos o bibliotecas utilizan valores fijos de 9, 33, 65 o 257. Otros utilizan `SYS_NMLN`, `_SYS_NMLN`, `UTSLEN` o `_UTSNAME_LENGTH`. Evidentemente, no conviene utilizar ninguna de estas constantes; utilice simplemente `sizeof(...)`. SVr4 utiliza 257 para admitir nombres de host de Internet; es el mayor valor que probablemente se encontrará en la práctica.
 
 ## Estándares
 

@@ -34,7 +34,7 @@ int syscall(SYS_readdir, unsigned int fd,
 
 Esta no es la función que te interesa. Mira `readdir(3)` para la interfaz de biblioteca `POSIX` que conforma C. Esta página documenta la interfaz de llamada al sistema del núcleo desnudo, que es superada por `getdents(2)`.
 
-`readdir()` lee una estructura `old_linux_dirent` del directorio a que se refiere el descriptor de fichero `fd` en el buffer a que se refiere `dirp`. Se ignora el argumento `count`; en la mayoría de una estructura `old_linux_dirent`.
+`readdir()` lee una estructura `old_linux_dirent` del directorio al que se refiere el descriptor `fd` y la deposita en el búfer apuntado por `dirp`. Se ignora `count`; se lee como máximo una estructura `old_linux_dirent`.
 
 La estructura `old_linux_dirent` se declara (privadamente en el archivo Linux kernel `fs/readdir.c`) como sigue:
 

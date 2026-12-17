@@ -39,7 +39,7 @@ Las indicadores de estado de archivo y sus semántica se describen en `open(2)`.
 
 `F_SETFL`
 
-: Establecer los indicadores de estado del archivo al valor especificado por `arg`. Modo de acceso a archivos (`O_RDONLY`, `O_WRONLY`, `O_RDWR`) y indicadores de creación de archivos (es decir, `O_CREAT`, `O_EXCL`, `O_NOCTTY`, `O_TRUNC`) en `arg` En Linux, esta operación sólo puede cambiar la `O_APPEND`, `O_ASYNC`, `O_DIRECT`, `O_NOATIME`, y `O_NONBLOCK` indicadores. No es posible cambiar los indicadores `O_DSYNC` y `O_SYNC`; véase `BUGS`, abajo.
+: Establece los indicadores de estado del archivo al valor especificado por `arg`. Se ignoran el modo de acceso (`O_RDONLY`, `O_WRONLY`, `O_RDWR`) y los indicadores de creación de archivo (`O_CREAT`, `O_EXCL`, `O_NOCTTY`, `O_TRUNC`) presentes en `arg`. En Linux, esta operación solo puede cambiar los indicadores `O_APPEND`, `O_ASYNC`, `O_DIRECT`, `O_NOATIME` y `O_NONBLOCK`. No es posible cambiar `O_DSYNC` ni `O_SYNC`; véase FALLOS más abajo.
 
 ## Valor de retorno
 

@@ -227,7 +227,7 @@ Tenga en cuenta que, en general, el núcleo no rechaza valores en `mask` aparte 
 
 La información de estado para el archivo de destino se devuelve en la estructura `statx` señalada por `statxbuf`. Incluido en esto es `stx_mask` que indica qué otra información ha sido devuelta. `stx_mask` tiene el mismo formato que el argumento `mask` y bits se establecen en él para indicar qué campos se han llenado.
 
-Cabe señalar que el núcleo puede devolver campos que no se solicitaron y que no pueden devolver campos que se solicitaron, dependiendo de lo que el sistema de archivos de respaldo soporta. (Los valores que se dan a pesar de ser no solicitados pueden ser ignorados.) En cualquier caso, `stx_mask` no será igual a `mask`.
+El kernel puede devolver campos que no se solicitaron y puede no devolver campos solicitados, según lo que admita el sistema de archivos subyacente. (Simplemente se pueden ignorar los campos que reciben valores sin haberse solicitado.) En cualquiera de los casos, `stx_mask` no será igual a `mask`.
 
 Si un sistema de archivos no admite un campo o si tiene un valor no representativo (por ejemplo, un archivo con un tipo exótico), entonces el bit de máscara correspondiente a ese campo se limpiará en `stx_mask` incluso si el usuario lo pidió y se llenará un valor tonto para fines de compatibilidad si se dispone de uno (por ejemplo, un dúmmy `UID` y `GID` puede ser especificado para montar bajo algunas circunstancias).
 

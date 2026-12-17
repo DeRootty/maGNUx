@@ -32,11 +32,11 @@ int prctl(PR_SET_MM, PR_SET_MM_END_DATA, unsigned long addr, 0L, 0L);
 
 `PR_SET_MM_START_DATA`
 
-: Establezca la dirección anterior que inicializa y no se introducen datos (bss) y el área de memoria correspondiente debe ser legible y computadorable, pero no ejecutable o accionable.
+: Establece la dirección por encima de la cual se ubican los datos inicializados y no inicializados (bss). El área de memoria correspondiente debe admitir lectura y escritura, pero no ejecución ni compartición.
 
 `PR_SET_MM_END_DATA`
 
-: Establezca la dirección a continuación que inicializa y no se introducen datos (bss) y el área de memoria correspondiente debe ser legible y computadorable, pero no ejecutable o accionable.
+: Establece la dirección por debajo de la cual se ubican los datos inicializados y no inicializados (bss). El área de memoria correspondiente debe admitir lectura y escritura, pero no ejecución ni compartición.
 
 ## Valor de retorno
 

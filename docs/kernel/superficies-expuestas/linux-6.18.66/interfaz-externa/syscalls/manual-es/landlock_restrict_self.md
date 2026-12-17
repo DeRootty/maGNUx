@@ -45,7 +45,7 @@ prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0);
 
 `ruleset_fd` es un descriptor de ficheros de las reglas de Landlock obtenido con `landlock_create_ruleset(2)` y totalmente poblado con un conjunto de llamadas a `landlock_add_rule(2)`.
 
-Por defecto, se niegan accesos originarios de programas que se registran sandbox a través del subsistema de auditoría. Estos eventos suelen indicar comportamiento inesperado, como errores o intentos de explotación. Sin embargo, para evitar la tala excesiva, las solicitudes de acceso denegadas por un dominio no creado por el programa originario no se registran por defecto. La racionalidad es que los programas deben conocer su propio comportamiento, pero no necesariamente el comportamiento de otros programas.
+Por defecto, el subsistema de auditoría registra los accesos denegados originados por programas que se aíslan a sí mismos. Tales eventos suelen indicar un comportamiento inesperado, como fallos o intentos de explotación. Sin embargo, para evitar un exceso de registros, las solicitudes de acceso denegadas por un dominio no creado por el programa de origen no se registran por defecto. El motivo es que los programas deberían conocer su propio comportamiento, pero no necesariamente el de otros programas. Esta configuración predeterminada es adecuada para la mayoría de los programas que se aíslan. Para casos específicos, los indicadores siguientes permiten modificar ese comportamiento de registro predeterminado.
 
 Las indicadores `LANDLOCK_RESTRICT_SELF_LOG_SAME_EXEC_OFF` y `LANDLOCK_RESTRICT_SELF_LOG_NEW_EXEC_ON` se aplican al dominio Landlock recién creado.
 
@@ -59,7 +59,7 @@ Las indicadores `LANDLOCK_RESTRICT_SELF_LOG_SAME_EXEC_OFF` y `LANDLOCK_RESTRICT_
 
 `LANDLOCK_RESTRICT_SELF_LOG_SUBDOMAINS_OFF` (desde Landlock `ABI` version 7)
 
-: Deshabilitación de accesos negados provenientes de dominios anidados Landlock creados por el callador o sus descendientes. Esta indicador debe establecerse de acuerdo a la configuración de tiempo de ejecución, no codificada, para evitar la supresión de importantes eventos de seguridad. Es útil para los tiempos de funcionamiento de contenedores o herramientas de sandboxing que pueden lanzar programas que ellos mismos crean dominios Landlock y podrían generar registros excesivos A diferencia de `LANDLOCK_RESTRICT_SELF_LOG_SAME_EXEC_OFF`, esta indicador sólo afecta futuros dominios anidad. También se puede utilizar con un valor `ruleset_fd` de -1 para mutar los registros de subdominio sin crear un dominio.
+: Desactiva el registro de accesos denegados originados en dominios Landlock anidados y creados por el invocante o sus descendientes. Este indicador debe ajustarse según la configuración en tiempo de ejecución, no codificarse de forma fija, para evitar suprimir eventos de seguridad importantes. Es útil para entornos de ejecución de contenedores o herramientas de aislamiento que pueden lanzar programas que a su vez crean dominios Landlock y que, de otro modo, podrían generar registros excesivos. A diferencia de `LANDLOCK_RESTRICT_SELF_LOG_SAME_EXEC_OFF`, solo afecta a futuros dominios anidados, no al que se está creando. También puede utilizarse con el valor -1 de `ruleset_fd` para silenciar los registros de subdominios sin crear un dominio.
 
 La siguiente indicador apoya la aplicación de las políticas en los procesos multiteleados:
 

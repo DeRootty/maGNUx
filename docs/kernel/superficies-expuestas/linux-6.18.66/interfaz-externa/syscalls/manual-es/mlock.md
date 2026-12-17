@@ -90,7 +90,7 @@ En caso de éxito, estos sistemas llaman a devolver 0. En caso de error, -1 es d
 
 `EAGAIN`
 
-: (`mlock()`, `mlock2()`, y `munlock()`) No se puede bloquear el rango de dirección especificado.
+: (`mlock()`, `mlock2()` y `munlock()`) No se pudo bloquear una parte o la totalidad del rango de direcciones especificado.
 
 `EINVAL`
 

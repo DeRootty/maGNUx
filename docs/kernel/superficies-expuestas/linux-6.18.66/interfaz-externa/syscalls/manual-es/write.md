@@ -55,7 +55,7 @@ Si `count` es cero y `fd` se refiere a un archivo regular, entonces `write()` pu
 
 `EAGAIN` o `EWOULDBLOCK`
 
-: El descriptor de archivos `fd` se refiere a socket y ha sido marcado como un bloqueo (`O_NONBLOCK`), y el escrito bloquearía. `POSIX.1`-2001 permite que se devuelva el error para este caso, y no requiere que estas constantes tengan el mismo valor, por lo que una aplicación portátil debe comprobar para ambas posibilidades.
+: El descriptor `fd` se refiere a un socket marcado como no bloqueante (`O_NONBLOCK`) y la escritura se bloquearía. `POSIX.1`-2001 permite devolver cualquiera de los dos errores para este caso y no exige que las dos constantes tengan el mismo valor, por lo que una aplicación portable debe comprobar ambas posibilidades.
 
 `EBADF`
 
@@ -119,7 +119,7 @@ Un retorno exitoso de `write()` no garantiza que los datos se hayan comprometido
 
 Si un `write()` es interrumpido por un manipulador de señal antes de que se escriban los bytes, entonces la llamada falla con el error `EINTR`; si se interrumpe después de que al menos un byte haya sido escrito, la llamada tiene éxito y devuelve el número de bytes escrito.
 
-En Linux, `write()` (y llamadas similares) se transferirá a la mayoría de `0x7ffff000` (2,147,479,552) bytes, devolviendo el número de bytes realmente transferidos. (Esto es cierto tanto en los sistemas 32-bit como en los 64-bit).
+En Linux, `write()` (y llamadas similares) transfiere como máximo `0x7ffff000` (2.147.479.552) bytes, y devuelve el número de bytes realmente transferidos. (Esto vale para sistemas tanto de 32 como de 64 bits.)
 
 Un valor de retorno de error al realizar `write()` utilizando la I/O directa no significa que todo el escrito ha fallado. Los datos parciales pueden ser escritos y los datos en el desplazamiento del archivo en el que se intentó la `write()` deben considerarse inconsistentes.
 
@@ -129,7 +129,7 @@ Según `POSIX.1`-2008/SUSv4 Section `XSI` 2.9.7 ("Interacciones de lectura con o
 
 Todas las funciones siguientes serán atómicas respecto de los efectos especificados en `POSIX.1`-2008 cuando se ejecuten en archivos regulares o enlaces simbólicos: ...
 
-Entre las APIs que se enumeran posteriormente se encuentran `write()` y `writev(2)`. Y entre los efectos que deben ser atómicos en los hilos (y procesos) se encuentran actualizaciones del desplazamiento del archivo. Sin embargo, antes de Linux 3.14, este no fue el caso: si dos procesos que comparten una descripción de archivo abierta (ver `open(2)`) realizan un `write()` (o `writev(2)`) al mismo tiempo, las operaciones I/O no fueron un resultado de actualización de los procesos de los procesos de los puede (incorrecto) superposición. Este problema se fijó en Linux 3.14.
+Entre las API enumeradas a continuación están `write()` y `writev(2)`. Entre los efectos que deberían ser atómicos entre hilos (y procesos) figuran las actualizaciones del desplazamiento de archivo. Sin embargo, antes de Linux 3.14 no era así: si dos procesos que comparten una descripción de archivo abierto (véase `open(2)`) realizan simultáneamente `write()` (o `writev(2)`), sus operaciones de E/S no eran atómicas respecto a la actualización del desplazamiento del archivo, por lo que los bloques de datos escritos por ambos procesos podían solaparse incorrectamente. El problema se corrigió en Linux 3.14.
 
 ## Véase también
 

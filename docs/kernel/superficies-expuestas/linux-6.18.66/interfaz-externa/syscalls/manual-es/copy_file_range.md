@@ -98,7 +98,7 @@ En caso de error, `copy_file_range()` devuelve -1 y `errno` se establece para in
 
 `EISDIR`
 
-: Tanto `fd_in` como `fd_out` se refiere a un directorio.
+: `fd_in` o `fd_out` se refiere a un directorio.
 
 `ENOMEM`
 
@@ -122,7 +122,7 @@ En caso de error, `copy_file_range()` devuelve -1 y `errno` se establece para in
 
 `ETXTBSY`
 
-: Tanto `fd_in` como `fd_out` se refieren a un archivo de swap activo.
+: `fd_in` o `fd_out` se refiere a un archivo de intercambio (swap) activo.
 
 `EXDEV` (antes Linux 5.3)
 

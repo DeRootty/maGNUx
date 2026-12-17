@@ -252,7 +252,7 @@ struct ptrace_peeksiginfo_args {
 
 `PTRACE_GETEVENTMSG` (desde Linux 2.5.46)
 
-: Recuperar un mensaje (como un largo no firmado) sobre el ptrace evento que acaba de pasar, colocando en la dirección `data` en el rastreador, para `PTRACE_EVENT_EXIT`Este es el estado de salida del rastreo. `PTRACE_EVENT_FORK`, `PTRACE_EVENT_VFORK`, `PTRACE_EVENT_VFORK_DONE`, y `PTRACE_EVENT_CLONE`, este es el `PID` del nuevo proceso, para `PTRACE_EVENT_SECCOMP`, este es el `seccomp(2)` Filtros `SECCOMP_RET_DATA` asociado con la regla desencadenada. (`addr` es ignorado.)
+: Recupera un mensaje (como `unsigned long`) sobre el evento ptrace que acaba de producirse y lo coloca en la dirección `data` del trazador. Para `PTRACE_EVENT_EXIT` es el estado de salida del proceso trazado. Para `PTRACE_EVENT_FORK`, `PTRACE_EVENT_VFORK`, `PTRACE_EVENT_VFORK_DONE` y `PTRACE_EVENT_CLONE` es el PID del nuevo proceso. Para `PTRACE_EVENT_SECCOMP` es el valor `SECCOMP_RET_DATA` del filtro `seccomp(2)` asociado a la regla activada. (Se ignora `addr`.)
 
 `PTRACE_CONT`
 
@@ -623,7 +623,7 @@ Los reiniciamientos de esta parada se comportarán como si la parada hubiera ocu
 
 Empezando con Linux 4.8, la parada `PTRACE_EVENT_SECCOMP` fue reordenada para ocurrir entre syscall-entry-stop y syscall-exit-stop. Tenga en cuenta que seccomp ya no se ejecuta (y no `PTRACE_EVENT_SECCOMP` se informará) si la llamada al sistema se salta debido a `PTRACE_SYSEMU`.
 
-Funcionalmente, una función de parada `PTRACE_EVENT_SECCOMP` comparará con una parada de entrada de syscall (es decir, las continuas utilizando `PTRACE_SYSCALL` causará paradas de salida de syscall, el número de llamada al sistema puede ser cambiado y cualquier otro registro modificado es visible a la llamada al sistema a ser ejecutada también). Tenga en cuenta que puede ser, pero no ha sido una opción anterior.
+Funcionalmente, una parada `PTRACE_EVENT_SECCOMP` es comparable a una parada de entrada a una llamada al sistema (esto es, continuar con `PTRACE_SYSCALL` provocará paradas de salida de llamada al sistema; se puede cambiar el número de llamada al sistema y cualquier otro registro modificado resulta asimismo visible para la llamada que se ejecutará). Obsérvese que puede haber habido una parada de entrada previa, pero no es obligatorio.
 
 Después de una parada `PTRACE_EVENT_SECCOMP`, seccomp será repetida, con una regla `SECCOMP_RET_TRACE` que ahora funciona igual a `SECCOMP_RET_ALLOW`. Específicamente, esto significa que si los registros no se modifican durante la parada `PTRACE_EVENT_SECCOMP`, la llamada al sistema se permitirá entonces.
 
@@ -702,7 +702,7 @@ raise(SIGSTOP);
 
 y permitir que el padre (que es nuestro rastreador ahora) observe nuestra señal-entrega-de-de-de-ganancia.
 
-Si las opciones `PTRACE_O_TRACEFORK`, `PTRACE_O_TRACEVFORK`, o `PTRACE_O_TRACECLONE` están en vigor, los niños creados por, respectivamente, `vfork(2)` o `clone(2)` con el indicador `CLONE_VFORK`, `fork(2)` o `clone(2)` con la señal de salida fijada a `SIGCHLD`, y otros tipos de `clone(2)`, se adjuntan automáticamente al mismo trazador que rastreó a su padre. `SIGSTOP` se envía a los niños, causando la señalización
+Si están activadas las opciones `PTRACE_O_TRACEFORK`, `PTRACE_O_TRACEVFORK` o `PTRACE_O_TRACECLONE`, los hijos creados mediante, respectivamente, `vfork(2)` o `clone(2)` con `CLONE_VFORK`, `fork(2)` o `clone(2)` con la señal de salida `SIGCHLD`, y otras variantes de `clone(2)`, quedan automáticamente asociados al mismo trazador que trazaba a su padre. Se entrega `SIGSTOP` a los hijos, lo que hace que entren en una parada de entrega de señal después de salir de la llamada al sistema que los creó.
 
 El desprendimiento del trazado se realiza por:
 
@@ -710,7 +710,7 @@ El desprendimiento del trazado se realiza por:
 ptrace(PTRACE_DETACH, pid, 0, sig);
 ```
 
-`PTRACE_DETACH` es una operación de reencontramiento; por lo tanto requiere que el trazado esté en ptrace-stop. Si el trazado está en señal-entrega-de-entrega, se puede inyectar una señal. De lo contrario, el parámetro `sig` puede ser ignorado silenciosamente.
+`PTRACE_DETACH` es una operación de reanudación; por ello requiere que el proceso trazado esté en ptrace-stop. Si está en una parada de entrega de señal, puede inyectarse una señal. En otro caso, el parámetro `sig` puede ignorarse silenciosamente.
 
 Si el trazador se ejecuta cuando el trazador quiere desmontarlo, la solución habitual es enviar `SIGSTOP` (utilizando `tgkill(2)`, para asegurarse de que va al hilo correcto), esperar a que el trazado se detenga en señal-entrega-parada para `SIGSTOP` y luego desprenderlo (suprimir `SIGSTOP` inyectable). Un error de diseño es que esto puede correr con `SIGSTOP`s. Otra complicación es que el trazado puede entrar a otros ptrace-stops y necesita ser reinicializado y esperado de nuevo, hasta que se vea `SIGSTOP`. Sin embargo otra complicación es estar seguro de que el trazado no está ya ptrace-stopped, porque no hay entrega de señal mientras que es - ni siquiera `SIGSTOP`.
 

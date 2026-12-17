@@ -52,7 +52,7 @@ Esta llamada hace una búsqueda en una estructura de árboles, posiblemente pare
 
 ## Valor de retorno
 
-Una vez terminado, `_sysctl()` vuelve 0. De lo contrario, se devuelve un valor de -1 y `errno` se establece para indicar el error.
+Si termina correctamente, `_sysctl()` devuelve 0. En caso contrario, devuelve -1 y establece `errno` para indicar el error.
 
 ## Errores
 

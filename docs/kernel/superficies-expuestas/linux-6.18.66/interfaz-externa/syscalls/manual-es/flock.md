@@ -42,9 +42,9 @@ Aplicar o eliminar una bloqueo de asesoramiento en el archivo abierto especifica
 
 : Eliminar una bloqueo existente que mantiene este proceso.
 
-Una llamada a `flock()` puede bloquear si un bloqueo incompatible es sostenido por otro proceso. Para hacer una solicitud de bloqueo, incluya `LOCK_NB` (por ORing) con cualquiera de las operaciones anteriores.
+Una llamada a `flock()` puede bloquearse si otro proceso tiene un bloqueo incompatible. Para efectuar una solicitud no bloqueante, combine mediante OR el indicador `LOCK_NB` con cualquiera de las operaciones anteriores.
 
-Un solo archivo puede no tener simultáneamente bloqueos compartidos y exclusivos.
+Un mismo archivo no puede tener simultáneamente bloqueos compartidos y exclusivos.
 
 Las bloqueos creadas por `flock()` están asociadas con una descripción de archivo abierta (véase `open(2)`). Esto significa que los descriptores de archivos duplicados (creados por, por ejemplo, `fork(2)` o `dup(2)`) se refieren a la misma bloqueo, y esta bloqueo puede ser modificada o publicada usando cualquiera de estos descriptores de archivos de archivos. Además, la bloqueo se libera mediante una operación explícita `LOCK_UN` en cualquiera de estos descriptores de archivos duplicados
 
@@ -76,7 +76,7 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `ENOLCK`
 
-: El núcleo se quedó sin memoria para localizar los registros de bloqueo.
+: El kernel se quedó sin memoria para asignar los registros de bloqueo.
 
 `EWOULDBLOCK`
 

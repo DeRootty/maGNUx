@@ -53,7 +53,7 @@ El argumento `mode` también puede incluir un indicador de modo opcional. Las in
 
 `nodemask` puntos a una máscara de bits de ID de nodo que contiene hasta `maxnode` bits. El tamaño de la máscara de bits se redondea al siguiente múltiplo de tamaño (duración no firmada), pero el núcleo utilizará bits sólo hasta `maxnode`A `NULL` valor de `nodemask` o a `maxnode` valor de cero especifica el conjunto vacío de nodos. Si el valor de `maxnode` es cero, el `nodemask` argumentación es ignorada.
 
-Cuando se requiere un `nodemask`, debe contener al menos un nodo que esté en línea, permitido por el contexto actual de cpuset del proceso, (a menos que se especifique el indicador `MPOL_F_STATIC_NODES`) y contenga memoria. Si el `MPOL_F_STATIC_NODES` se establece en `mode` y un `nodemask` requerido contiene nodos que se permiten por el contexto actual de cpuset del proceso, la política de memoria se vuelve a la asignación local. Esto invalida efectivamente la política especificada hasta que el contexto de cpuset del proceso incluya uno o más de los nodos especificados por `nodemask`.
+Cuando se requiere `nodemask`, debe contener al menos un nodo en línea, permitido por el contexto cpuset actual del proceso (salvo que se especifique `MPOL_F_STATIC_NODES`) y que disponga de memoria. Si se establece `MPOL_F_STATIC_NODES` en `mode` y una `nodemask` obligatoria no contiene ningún nodo permitido por el contexto cpuset actual del proceso, la política de memoria vuelve a la asignación local. Esto sustituye efectivamente la política especificada hasta que el contexto cpuset del proceso incluye uno o más de los nodos indicados por `nodemask`.
 
 El argumento `mode` debe incluir uno de los siguientes valores:
 

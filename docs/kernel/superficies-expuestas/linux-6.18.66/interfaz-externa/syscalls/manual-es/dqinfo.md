@@ -63,7 +63,7 @@ struct dqinfo {
 
 `DQF_ROOT_SQUASH`
 
-: Escuadrón de raíz habilitado.
+: Está habilitada la función root squash (atenuación de privilegios de root).
 
 `DQF_SYS_FILE`
 

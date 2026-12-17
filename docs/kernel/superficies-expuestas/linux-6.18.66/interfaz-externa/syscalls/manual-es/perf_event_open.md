@@ -477,7 +477,7 @@ y `perf_hw_cache_op_result_id` es uno de:
 
 : para medir las faltas
 
-Si `type` es `PERF_TYPE_RAW`, entonces una "raw" personalizada `config` La mayoría de las CPU apoyan eventos que no están cubiertos por los eventos "generalizados"; estos son definidos en la implementación; vea su `CPU` manual (por ejemplo, el volumen de Intel 3B documentación o `AMD` `BIOS` La biblioteca libpfm4 se puede utilizar para traducir desde el nombre en los manuales arquitectónicos al valor de hex crudo `perf_event_open()` espera en este campo.
+Si `type` es `PERF_TYPE_RAW`, se necesita un valor «raw» personalizado de `config`. La mayoría de las CPU admite eventos no cubiertos por los eventos «generalizados». Estos dependen de la implementación; consulte el manual de su CPU (por ejemplo, la documentación Intel Volume 3B o el AMD BIOS and Kernel Developer Guide). La biblioteca libpfm4 permite traducir el nombre utilizado en los manuales de arquitectura al valor hexadecimal raw que `perf_event_open()` espera en este campo.
 
 Si `type` es `PERF_TYPE_BREAKPOINT`, entonces deja `config` configurado a cero. Sus parámetros se establecen en otros lugares.
 
@@ -497,7 +497,7 @@ Si `type` es `kprobe` o `uprobe`, set `retprobe` (bit 0 de `config`, ver `/sys/b
 
 `sample_freq`
 
-: Un evento "de muestreo" es uno que genera una notificación de desbordamiento cada N eventos, donde N es dado por `sample_period`. Un evento de muestreo tiene `sample_period` √≥ 0. Cuando se produce un desbordamiento, los datos solicitados se registran en el búfer mmap. El campo `sample_type` controla los datos registrados en cada desbordamiento.
+: Un evento de «muestreo» genera una notificación de desbordamiento cada N eventos, donde N viene dado por `sample_period`. Un evento de muestreo tiene `sample_period > 0`. Al producirse un desbordamiento, los datos solicitados se registran en el búfer mmap. El campo `sample_type` controla qué datos se registran en cada desbordamiento.
 
 : `sample_freq` se puede utilizar si desea utilizar la frecuencia en lugar de la época. En este caso, se establece el indicador `freq`. El kernel ajustará el periodo de muestreo para intentar alcanzar la tasa deseada. La tasa de ajuste es una marca de tiempo.
 
@@ -527,7 +527,7 @@ Si `type` es `kprobe` o `uprobe`, set `retprobe` (bit 0 de `config`, ver `/sys/b
 
 `PERF_SAMPLE_CALLCHAIN`
 
-: Registro de la llamada (retrocedente de la cabina).
+: Registra la cadena de llamadas (traza retrospectiva de la pila).
 
 `PERF_SAMPLE_ID`
 
@@ -575,7 +575,7 @@ Si `type` es `kprobe` o `uprobe`, set `retprobe` (bit 0 de `config`, ver `/sys/b
 
 : Coloca el valor `SAMPLE_ID` en una posición fija en el registro, ya sea al principio (para eventos de muestra) o al final (si un evento no muestreo).
 
-: Esto fue necesario porque una secuencia de muestra puede tener registros de varias fuentes de eventos diferentes con diferentes configuraciones `sample_type`. Parsing the event stream properly was not possible because the format of the record was needed to find `SAMPLE_ID`, but the format could not be found without aware what event the sample belonging to (causing a circular dependentncy).
+: Esto era necesario porque un flujo de muestras podía contener registros de distintas fuentes de eventos con diferentes ajustes de `sample_type`. No era posible analizar correctamente el flujo de eventos porque para encontrar `SAMPLE_ID` se necesitaba conocer el formato del registro, pero no se podía determinar el formato sin saber a qué evento pertenecía la muestra (lo que provocaba una dependencia circular).
 
 : El ajuste `PERF_SAMPLE_IDENTIFIER` hace que el flujo de eventos sea siempre parásable poniendo `SAMPLE_ID` en una ubicación fija, aunque significa tener duplicados los valores `SAMPLE_ID` en los registros.
 
@@ -900,7 +900,7 @@ Los valores se pueden combinar mediante un bitwise o, pero no se permite la comb
 
 : Si `PERF_SAMPLE_BRANCH_STACK` está habilitado, entonces esto especifica qué ramas incluir en el registro de rama.
 
-: La primera parte del valor es el nivel de privilegio, que es una combinación de uno de los valores enumerados a continuación. Si el usuario no establece explícitamente el nivel de privilegio, el núcleo utilizará el nivel de privilegio del evento.
+: La primera parte del valor es el nivel de privilegio, que es una combinación de los valores enumerados a continuación. Si el usuario no establece explícitamente el nivel de privilegio, el kernel utiliza el nivel del evento. El nivel de privilegio del evento y el de la rama no tienen por qué coincidir.
 
 `PERF_SAMPLE_BRANCH_USER`
 
@@ -1342,7 +1342,7 @@ timestamp = time_zero + quot * time_mult +
 
 : Para configurar una zona `AUX`, primero `aux_offset` necesita ser configurado con un offset mayor que `data_offset`+`data_size` y `aux_size` necesita ser configurado al tamaño de buffer deseado. El offset y tamaño deseado deben ser alineados con la página, y el tamaño debe ser un poder de dos. Estos valores se pasan a mmap para mapear el buffer `AUX`. Las páginas del buffer `AUX` se incluyen como parte del límite de recursos `RLIMIT_MEMLOCK` (ver `setrlimit(2)`), y también como parte de la asignación `perf_event_mlock_kb`.
 
-: Por defecto, el búfer `AUX` se truncará si no encaja en el espacio disponible en el búfer de anillo. Si el búfer `AUX` se mapea como un búfer de lectura, entonces funcionará en modo de búfer de anillo donde los datos antiguos serán sobrescritos por nuevo. En modo de sobreescritura, puede que no sea posible inferir dónde comenzaron los nuevos datos, y es el trabajo de medición del consumidor evitar la posibilidad de de de lectura
+: Por defecto, el búfer `AUX` se trunca si no cabe en el espacio disponible del búfer circular. Si se mapea como búfer de solo lectura, funciona en modo de búfer circular, donde los datos nuevos sobrescriben los anteriores. En modo de sobrescritura, quizá no sea posible deducir dónde empezaron los datos nuevos, y corresponde al consumidor desactivar la medición durante la lectura para evitar posibles condiciones de carrera de los datos.
 
 : Los punteros `aux_head` y `aux_tail` sonor de buffer tienen el mismo comportamiento y ordenando reglas como el anterior descrito `data_head` y `data_tail`.
 
@@ -1411,7 +1411,7 @@ Dado que los tres estados siguientes son generados por diferentes tipos de regis
 
 `PERF_RECORD_MISC_SWITCH_OUT` (desde Linux 4.3)
 
-: Cuando se genera un registro `PERF_RECORD_SWITCH` o `PERF_RECORD_SWITCH_CPU_WIDE`, este bit indica que el interruptor de contexto está lejos del proceso actual (en lugar del proceso actual).
+: Cuando se genera un registro `PERF_RECORD_SWITCH` o `PERF_RECORD_SWITCH_CPU_WIDE`, este bit indica que el cambio de contexto se produce saliendo del proceso actual (en vez de entrando en él).
 
 Además, se pueden establecer los siguientes bits:
 
@@ -1421,7 +1421,7 @@ Además, se pueden establecer los siguientes bits:
 
 `PERF_RECORD_MISC_SWITCH_OUT_PREEMPT` (desde Linux 4.17)
 
-: Cuando se genera un registro `PERF_RECORD_SWITCH` o `PERF_RECORD_SWITCH_CPU_WIDE`, esto indica que el interruptor de contexto fue una preención.
+: Cuando se genera un registro `PERF_RECORD_SWITCH` o `PERF_RECORD_SWITCH_CPU_WIDE`, indica que el cambio de contexto fue provocado por un desalojo (preemption).
 
 `PERF_RECORD_MISC_MMAP_BUILD_ID` (desde Linux 5.12)
 
@@ -2621,7 +2621,7 @@ Varios ioctls actúan en los descriptores de archivos `perf_event_open()`:
 
 : Esto devuelve el valor ID de evento para el descriptor de archivo de evento dado.
 
-: El argumento es un puntero a un entero sin señal 64-bit para mantener el resultado.
+: El argumento es un puntero a un entero de 64 bits sin signo donde se almacena el resultado.
 
 `PERF_EVENT_IOC_SET_BPF` (desde Linux 4.1)
 
@@ -2633,7 +2633,7 @@ Varios ioctls actúan en los descriptores de archivos `perf_event_open()`:
 
 : Esto permite pausar y reanudar el acoplamiento del evento. Un acoplamiento pausado no impide la generación de muestras, sino simplemente los descarta. Las muestras desechadas se consideran perdidas, y causan que una muestra `PERF_RECORD_LOST` se genere cuando sea posible. Una señal de desbordamiento puede ser activada por la muestra desechada, aunque el acoplador de anillos permanece vacío.
 
-: El argumento es un entero sin firmar 32-bit. Un valor no cero pausa el tampón de anillo, mientras que un valor cero vuelve a reanudar el tampón de anillo.
+: El argumento es un entero de 32 bits sin signo. Un valor distinto de cero pausa el búfer circular; un valor cero reanuda el búfer circular.
 
 `PERF_EVENT_MODIFY_ATTRIBUTES` (desde Linux 4.17)
 
@@ -2659,7 +2659,7 @@ struct perf_event_query_bpf {
     
 ```
 
-: El campo `ids_len` indica el número de ids que pueden caber en el array proporcionado `ids`. El valor `prog_cnt` está lleno por el kernel con el número de programas adjuntos `BPF`. El array `ids` está lleno con el ID de cada programa adjunto `BPF`. Si hay más programas que se ajusten en el array, entonces el kernel devolverá `ENOSPC` y `ids_len` indicará el número de IDied.
+: El campo `ids_len` indica el número de identificadores que caben en el array `ids` proporcionado. El kernel rellena `prog_cnt` con el número de programas BPF adjuntos. El array `ids` se rellena con el identificador de cada programa BPF adjunto. Si hay más programas de los que caben en el array, el kernel devuelve `ENOSPC` e `ids_len` indica el número de identificadores de programa copiados correctamente.
 
 ### Utilizando `prctl(2)`
 

@@ -48,7 +48,7 @@ El argumento `fanotify_fd` es un descriptor de archivos devuelto por `fanotify_i
 
 `FAN_MARK_FLUSH`
 
-: Eliminar todas las marcas para sistemas de archivos, todas las marcas para montajes, o todas las marcas para directorios y archivos del grupo fanotify. Si `flags` contiene `FAN_MARK_MOUNT`, todas las marcas para montajes se eliminan del grupo. Si `flags` contiene `FAN_MARK_FILESYSTEM`, todas las marcas para sistemas de archivos se eliminan del grupo. De lo contrario, todas las marcas para directorios y archivos son eliminados. No hay indicador que no sea, y en la mayoría de los indicadores `FAN_MARK_MNTNS`, `FAN_MARK_MOUNT`, o `FAN_MARK_FILESYSTEM` se puede utilizar en conjunto con `FAN_MARK_FLUSH`. `mask` es ignorado.
+: Elimina del grupo fanotify todas las marcas de sistemas de archivos, todas las marcas de montajes o todas las marcas de directorios y archivos. Si `flags` contiene `FAN_MARK_MOUNT`, elimina todas las marcas de montajes del grupo. Si `flags` contiene `FAN_MARK_FILESYSTEM`, elimina todas las marcas de sistemas de archivos. En otro caso, elimina todas las marcas de directorios y archivos. Con `FAN_MARK_FLUSH` no puede utilizarse ningún indicador distinto de `FAN_MARK_MNTNS`, `FAN_MARK_MOUNT` o `FAN_MARK_FILESYSTEM`, y como máximo puede utilizarse uno de ellos. Se ignora `mask`.
 
 Si no se especifica ninguno de los valores anteriores, o más de uno se especifica, la llamada falla con el error `EINVAL`.
 
@@ -68,7 +68,7 @@ Además, cero o más de los siguientes valores pueden ser ORed en `flags`:
 
 `FAN_MARK_MOUNT`
 
-: Marcar el montaje especificado por `path`Si `path` no es en sí mismo un punto de montaje, el soporte que contiene `path` Todos los directorios, subdirectorios y los archivos contenidos del montaje serán monitorizados. Los eventos que requieren que los objetos del sistema de archivos sean identificados por mangos de archivos, como `FAN_CREATE`, `FAN_ATTRIB`, `FAN_MOVE`, y `FAN_DELETE_SELF`, no se puede proporcionar como `mask` cuando `flags` contiene `FAN_MARK_MOUNT`. Intentar hacerlo resultará en el error `EINVAL` que se está devolviendo. El uso de esta indicador requiere la capacidad `CAP_SYS_ADMIN`.
+: Marca el montaje especificado por `path`. Si `path` no es en sí mismo un punto de montaje, se marca el montaje que lo contiene. Se monitorizan todos los directorios, subdirectorios y archivos contenidos en él. Los eventos que requieren identificar los objetos del sistema de archivos mediante identificadores de archivo (file handles), como `FAN_CREATE`, `FAN_ATTRIB`, `FAN_MOVE` y `FAN_DELETE_SELF`, no pueden suministrarse como máscara cuando `flags` contiene `FAN_MARK_MOUNT`. Intentar hacerlo provoca la devolución del error `EINVAL`. Usar este indicador requiere la capacidad `CAP_SYS_ADMIN`.
 
 `FAN_MARK_FILESYSTEM` (desde Linux 4.20)
 
@@ -335,7 +335,7 @@ La solicitud de escucha en este caso recibiría `FAN_OPEN_EXEC`s eventos tanto p
 
 ## Fallos
 
-Los siguientes errores estaban presentes en Linux 3.16:
+Los siguientes fallos estaban presentes antes de Linux 3.16:
 
 •
 

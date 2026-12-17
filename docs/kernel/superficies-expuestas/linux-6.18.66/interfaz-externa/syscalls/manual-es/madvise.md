@@ -159,7 +159,7 @@ Los siguientes valores de Linux-specific `advice` no tienen contrapartes en la `
 
 : Cuando el sistema tiene múltiples `NUMA` nodos, la página enorme se asignará desde el nodo que proporciona las páginas más nativas.
 
-: Si todas las regiones de tamaño y alineación de páginas enormes cubiertas por el rango proporcionado se derrumban con éxito, o ya eran las THPs de tamaño `PMD`, esta operación se considerará exitosa. Tenga en cuenta que esto no garantiza nada sobre otras posibles asignaciones de la memoria. En el caso de que múltiples áreas de tamaño y de página enorme no se derrumben, sólo el código más conocido será establecido en `errno`.
+: Si todas las regiones del tamaño y alineación de páginas enormes comprendidas en el rango solicitado se han consolidado correctamente o ya eran THP mapeadas mediante PMD, la operación se considera exitosa. Esto no garantiza nada sobre otros posibles mapeos de la memoria. Si falla la consolidación de varias áreas alineadas y del tamaño de una página enorme, en `errno` solo se establece el código del fallo más reciente.
 
 `MADV_DONTDUMP` (desde Linux 3.4)
 
@@ -211,7 +211,7 @@ Los siguientes valores de Linux-specific `advice` no tienen contrapartes en la `
 
 `MADV_POPULATE_WRITE` (desde Linux 5.14)
 
-: Populate (prefault) page tables writable, faulting in all pages in the range just as if manually writing to each page; however, avoid the actual Memory access that would have been performed after handling the fault.
+: Prepara las tablas de páginas para escritura (prefault), provocando anticipadamente la carga de todas las páginas del rango como si se escribiera manualmente en cada una; evita, sin embargo, el acceso efectivo a memoria que se realizaría tras gestionar el fallo de página.
 
 : En contraste con `MAP_POPULATE`, `MADV_POPULATE_WRITE` no oculta errores, se puede aplicar a (partes de) cartografías existentes y siempre popular (prefault) tablas de página writable. Un ejemplo de caso de uso es prealubiar la memoria, rompiendo cualquier CoW (Copy on Write).
 
@@ -229,7 +229,7 @@ Los siguientes valores de Linux-specific `advice` no tienen contrapartes en la `
 
 : Si la región mapea páginas de memoria, esas asignaciones serán reemplazadas como parte de la operación, aunque si `MADV_GUARD_INSTALL` se aplica a regiones que contienen regiones de guardia ligera preexistentes, se quedan en su lugar.
 
-: Antes de Linux 6.15, esta operación fue apoyada sólo para cartografías privadas anónimas. Desde Linux 6.15, se admiten mapas anónimos y respaldados por archivos, incluyendo mapas sólo leídos.
+: Antes de Linux 6.15, esta operación solo era compatible con mapeos privados anónimos en los que se podía escribir. Desde Linux 6.15 se admiten tanto mapeos anónimos como respaldados por archivos, incluidos los de solo lectura.
 
 : La asignación no debe ser mlock'd, mapeo de enormes rangos de tlb, ni contener asignaciones especiales. Por ejemplo, mapas marcados con indicadores internas del núcleo como `VM_PFNMAP` o `VM_IO`, o regiones de memoria secreta creadas usando `memfd_secret(2)`.
 
@@ -325,7 +325,7 @@ En caso de éxito, `madvise()` devuelve cero. En caso de error, devuelve -1 y `e
 
 `ENOMEM`
 
-: (para `MADV_WILLNEED`) No hay suficiente memoria: paging in failed.
+: (Para `MADV_WILLNEED`) Memoria insuficiente: falló la carga de páginas.
 
 `ENOMEM`
 

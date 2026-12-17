@@ -38,7 +38,7 @@ La llamada al sistema `openat2()` es una extensión de `openat(2)` y proporciona
 
 La llamada al sistema `openat2()` abre el archivo especificado por `path`. Si el archivo especificado no existe, puede crearse opcionalmente (si `O_CREAT` se especifica en `how.flags`).
 
-Como con `openat(2)`, si `path` es relativo, entonces se interpreta en relación con el directorio a que se refiere el descriptor del archivo `dirfd` (o el directorio de trabajo actual del proceso invocante, si `dirfd` es el valor especial `AT_FDCWD`). Si `path` es absoluto, entonces `dirfd` es ignorado (sin `how.resolve` contiene `RESOLVE_IN_ROOT`, en cuyo caso `path` se resuelve en relación con `dirfd`).
+Como en `openat(2)`, si `path` es relativo, se interpreta respecto al directorio identificado por el descriptor `dirfd` (o respecto al directorio de trabajo actual del proceso invocante si `dirfd` vale `AT_FDCWD`). Si `path` es absoluto, se ignora `dirfd` salvo que `how.resolve` contenga `RESOLVE_IN_ROOT`, en cuyo caso `path` se resuelve respecto a `dirfd`.
 
 En lugar de tomar un solo argumento `flags`, se aprueba una estructura extensible (`how`) para permitir futuras extensiones. El argumento `size` debe ser especificado como `sizeof(struct open_how)`.
 

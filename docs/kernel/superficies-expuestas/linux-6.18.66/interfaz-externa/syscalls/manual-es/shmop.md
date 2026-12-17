@@ -113,7 +113,7 @@ En caso de éxito, `shmdt()` devuelve 0; en el error -1 es devuelto, y `errno` s
 
 `EINVAL`
 
-: Invalid `shmid` value, unaligned (i.e., not page-aligned and `SHM_RND` was not specified) or invalid `shmaddr` value, or can't attach segment at `shmaddr`, or `SHM_REMAP` was specified and `shmaddr` was `NULL`.
+: Valor `shmid` inválido; valor `shmaddr` no alineado (es decir, no alineado a página y sin especificar `SHM_RND`) o inválido; no se puede asociar el segmento en `shmaddr`; o se especificó `SHM_REMAP` y `shmaddr` era `NULL`.
 
 `ENOMEM`
 
@@ -133,7 +133,7 @@ En caso de éxito, `shmdt()` devuelve 0; en el error -1 es devuelto, y `errno` s
 
 `POSIX.1`2001, SVr4.
 
-En `SVID` 3 (o quizás antes), el tipo de argumento `shmaddr` se cambió de *char ** a *cont vacío **, y el tipo devuelto de `shmat()` de *char ** en *void **.
+En SVID 3 (o quizá antes), el tipo del argumento `shmaddr` cambió de `char *` a `const void *` y el tipo devuelto por `shmat()` pasó de `char *` a `void *`.
 
 `POSIX.1`-2024 cambió el código de error de `(void `) -1* a `SHM_FAILED`.
 

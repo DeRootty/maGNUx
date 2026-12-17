@@ -51,7 +51,7 @@ Independientemente de qué modo se establece, las direcciones transmitidas a cie
 
 : `brk(2)`, `mmap(2)`, `shmat(2)`, `shmdt(2)`, y el argumento `new_address` de `mremap(2)`.
 
-: (Prior a Linux 5.6 estas direcciones seleccionadas etiquetadas, pero el comportamiento puede no ser lo que esperas. No confías en ello.)
+: (Antes de Linux 5.6 aceptaban direcciones etiquetadas, pero su comportamiento podría no ser el esperado. No se debe confiar en ello.)
 
 •
 

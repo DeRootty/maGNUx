@@ -74,7 +74,7 @@ En caso de éxito, `inotify_add_watch()` devuelve un descriptor de reloj (un ent
 
 `ENOSPC`
 
-: Se alcanzó el límite de usuario en el número total de relojes inotify o el kernel no asignó un recurso necesario.
+: Se alcanzó el límite por usuario del número total de vigilancias inotify, o el kernel no pudo asignar un recurso necesario.
 
 `ENOTDIR`
 

@@ -71,7 +71,7 @@ Al dormir con éxito durante la duración solicitada, `nanosleep()` regresa 0. S
 
 `POSIX.1` especifica que `nanosleep()` debe medir tiempo contra el reloj `CLOCK_REALTIME`. Sin embargo, Linux mide el tiempo utilizando el reloj `CLOCK_MONOTONIC`. Esto probablemente no importa, ya que la especificación `POSIX.1` para `clock_settime(2)` dice que los cambios discontinuous en `CLOCK_REALTIME` no deben afectar a `nanosleep()`:
 
-Establecer el valor del `CLOCK_REALTIME` reloj a través de `clock_settime(2)` no tendrá efecto en los hilos que están bloqueados esperando un servicio de tiempo relativo basado en este reloj, incluyendo la función `nanosleep()`. Por lo tanto, estos servicios de tiempo expirarán cuando el tiempo solicitado el tiempo se elimine, independientemente del nuevo o antiguo valor del reloj.
+Cambiar el valor del reloj `CLOCK_REALTIME` mediante `clock_settime(2)` no tendrá efecto sobre hilos bloqueados esperando un servicio de tiempo relativo basado en ese reloj, incluida la función `nanosleep()`. En consecuencia, esos servicios vencerán cuando transcurra la duración solicitada, independientemente del valor nuevo o anterior del reloj.
 
 ## Estándares
 

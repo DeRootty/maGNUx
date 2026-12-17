@@ -66,7 +66,7 @@ Cuando `flags` contiene el indicador `AT_HANDLE_MNT_ID_UNIQUE` (desde Linux 6.12
 
 Cuando `flags` contiene el indicador `AT_HANDLE_CONNECTABLE` (desde Linux 6.13), el callador indica que se necesita la `file_handle` devuelta para abrir un archivo con ruta conocida más adelante, por lo que se debe esperar que una llamada posterior a `open_by_handle_at()` con la devuelto `file_handle` puede fallar si el archivo fue movido, pero de lo contrario, se espera que la ruta del archivo abierto sea visible desde el enlace `/proc/`pid`/fd/` magic* Esta indicador no se puede utilizar en combinación con los indicadores `AT_HANDLE_FID` y/o `AT_EMPTY_PATH`.
 
-Juntos, los argumentos `path` y `dirfd` identifican el archivo para el cual se debe obtener un mango. Hay cuatro casos distintos:
+Los argumentos `path` y `dirfd` identifican conjuntamente el archivo del que se desea obtener un identificador de archivo (file handle). Hay cuatro casos distintos:
 
 •
 
@@ -525,4 +525,4 @@ main(int argc, char *argv[])
 
 `open(2)`, `libblkid(3)`, `blkid(8)`, `findfs(8)`, `mount(8)`
 
-La documentación `libblkid` y `libmount` en la última versión `util-linux` en <`https://www.kernel.org/pub/linux/utils/util-linux/`conferencia
+La documentación de libblkid y libmount en la última versión de util-linux: <https://www.kernel.org/pub/linux/utils/util-linux/>.

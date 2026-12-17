@@ -91,7 +91,7 @@ Al igual que Linux 3.15, `FALLOC_FL_COLLAPSE_RANGE` es compatible con ext4 (sól
 
 Especificar el indicador `FALLOC_FL_ZERO_RANGE` (disponible desde Linux 3.15) en `mode` espacio de ceros en la gama byte comenzando a `offset` y continuando para `size` bytes. Dentro del rango especificado, los bloques están pre-alocados para las regiones que abarcan los agujeros en el archivo. Después de una llamada exitosa, posteriores lecturas de esta gama devolverán ceros.
 
-Cero se realiza dentro del sistema de archivos preferiblemente mediante la conversión de la gama en extensiones no escritas. Este enfoque significa que el rango especificado no se va a cero físicamente en el dispositivo (excepto los bloques parciales en el extremo de la gama), y I/O es (otros) requerido sólo para actualizar metadatos.
+El sistema de archivos pone el rango a cero, preferiblemente convirtiéndolo en extensiones no escritas. Así, el rango especificado no se pone físicamente a cero en el dispositivo (salvo los bloques parciales en cualquiera de los extremos del rango); por lo demás, solo se necesita E/S para actualizar los metadatos.
 
 Si el indicador `FALLOC_FL_KEEP_SIZE` se especifica adicionalmente en `mode`, el comportamiento de la llamada es similar, pero el tamaño del archivo no se cambiará incluso si `offset`+`size` es mayor que el tamaño del archivo. Este comportamiento es el mismo que cuando se prealienta el espacio con `FALLOC_FL_KEEP_SIZE` especificado.
 

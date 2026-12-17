@@ -191,7 +191,7 @@ ULONG_MAX - 2^24
     
 ```
 
-: El efecto de este valor (que es adecuado para los sistemas 32-bit y 64-bit) es imponer ninguna limitación a las asignaciones. Vea la descripción de `SHMALL` para una discusión de por qué se utiliza este valor predeterminado (en lugar de `ULONG_MAX`).
+: El efecto de este valor (adecuado tanto para sistemas de 32 bits como de 64 bits) es no imponer ningún límite a las asignaciones. Véase la descripción de `SHMALL` para conocer por qué se usa este valor predeterminado en lugar de `ULONG_MAX`.
 
 : Desde Linux 2.2 hasta Linux 3.15, el valor predeterminado de este límite fue `0x2000000` (32 MiB).
 

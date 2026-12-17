@@ -109,7 +109,7 @@ struct f_owner_ex {
 
 : Tenga en cuenta que el descriptor de archivo proporcionado en `si_fd` es el que se especificó durante la operación `F_SETSIG`. Esto puede llevar a un caso de esquina inusual. Si el descriptor de archivo es duplicado (`dup(2)` o similar), y el descriptor de archivos original está cerrado, entonces los eventos I/O continuarán generando, pero el campo `si_fd` contendrá el número de la descriptor de archivo ahora cerrado.
 
-: Al seleccionar una señal en tiempo real (valor √≥= `SIGRTMIN`), múltiples eventos I/O pueden ser consultados utilizando los mismos números de señal. (El contacto depende de la memoria disponible.) Se dispone de información adicional si `SA_SIGINFO` está establecido para el controlador de señal, como se ha indicado anteriormente.
+: Al seleccionar una señal de tiempo real (`valor >= SIGRTMIN`), pueden encolarse varios eventos de E/S usando el mismo número de señal. (El encolado depende de la memoria disponible.) Si se establece `SA_SIGINFO` para el manejador de señales, se dispone de información adicional, como se indicó anteriormente.
 
 : Tenga en cuenta que Linux impone un límite al número de señales en tiempo real que pueden ser consultadas a un proceso (véase `getrlimit(2)` y `signal(7)`) y si se alcanza este límite, el núcleo se revierte para entregar `SIGIO`, y esta señal se entrega a todo el proceso en lugar de a un hilo específico.
 

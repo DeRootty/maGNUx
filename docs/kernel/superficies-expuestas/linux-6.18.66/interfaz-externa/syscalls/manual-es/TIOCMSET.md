@@ -82,7 +82,7 @@ Los siguientes bits son utilizados por los ioctls anteriores:
 
 : Consigue conteos de interrumpidas de línea de serie de entrada (`DCD`, RI, `DSR`, `CTS`). Los conteos se escriben a la estructura `serial_icounter_struct` señalada por `argp`.
 
-: Nota: se cuentan las transiciones 1-prop0 y 0- título1, excepto las transiciones RI, donde se cuentan solamente 0-conferencia1 transiciones.
+: Nota: se cuentan tanto las transiciones `1->0` como las `0->1`, excepto para RI, para la que solo se cuentan las transiciones `0->1`.
 
 ## Valor de retorno
 

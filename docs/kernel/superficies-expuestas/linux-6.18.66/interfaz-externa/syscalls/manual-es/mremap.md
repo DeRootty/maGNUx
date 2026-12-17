@@ -153,7 +153,7 @@ Antes de glibc 2.4, glibc no exponía la definición de `MREMAP_FIXED`, y el pro
 
 `mremap()` cambia el mapeo entre direcciones virtuales y páginas de memoria. Esto se puede utilizar para implementar una `realloc(3)` muy eficiente.
 
-En Linux, la memoria se divide en páginas. Un proceso tiene (uno o) varios segmentos de memoria virtual lineales. Cada segmento de memoria virtual tiene una o más asignaciones a páginas de memoria real (en la tabla de página). Cada segmento de memoria virtual tiene su propia protección (derechos de acceso), lo que puede causar una violación de segmentación (`SIGSEGV`) si la memoria se accede incorrectamente (por ejemplo, escribir a un segmento de lectura).
+En Linux, la memoria se divide en páginas. Un proceso tiene uno o varios segmentos lineales de memoria virtual. Cada segmento tiene uno o varios mapeos a páginas de memoria real (en la tabla de páginas). Cada segmento tiene su propia protección (derechos de acceso), que puede provocar una violación de segmentación (`SIGSEGV`) si se accede incorrectamente a la memoria (por ejemplo, escribiendo en un segmento de solo lectura). Acceder a memoria virtual fuera de los segmentos también provocará una violación de segmentación.
 
 Si `mremap()` se utiliza para mover o ampliar un área bloqueada con `mlock(2)` o equivalente, la llamada `mremap()` hará un mejor esfuerzo para poblar la nueva área pero no fallará con `ENOMEM` si la zona no puede ser poblada.
 

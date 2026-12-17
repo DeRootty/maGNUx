@@ -122,7 +122,7 @@ Los siguientes atributos de montaje se pueden especificar en los campos `attr_se
 
 `MOUNT_ATTR_NODIRATIME`
 
-: Si se establece en `attr_set`, previene la actualización del tiempo de acceso para los directorios en este montaje. Si se establece en `attr_clr`, elimina la restricción que impidió la actualización del tiempo de acceso para los directorios. Tenga en cuenta que `MOUNT_ATTR_NODIRATIME` puede combinarse con otros ajustes de acceso y está implícita por el ajuste de tiempo de navegación.
+: Si se establece en `attr_set`, impide actualizar el tiempo de acceso de los directorios de este montaje. Si se establece en `attr_clr`, elimina la restricción que impedía actualizarlo. `MOUNT_ATTR_NODIRATIME` puede combinarse con otros ajustes de tiempo de acceso y está implícito en el ajuste noatime. Todos los demás ajustes de tiempo de acceso son mutuamente excluyentes.
 
 `MOUNT_ATTR__ATIME` - cambio de configuración de acceso
 
@@ -172,7 +172,7 @@ El campo `propagation` se utiliza para especificar el tipo de propagación del �
 
 `MS_UNBINDABLE`
 
-: Convierte todas las monturas en monturas inbinables.
+: Convierte todos los montajes en montajes no enlazables (unbindable).
 
 Para más detalles sobre los tipos de propagación mencionados, consulte `mount_namespaces(7)`.
 
@@ -252,7 +252,7 @@ En caso de éxito, `mount_setattr()` devuelve cero. En caso de error, -1 es devu
 
 `EINVAL`
 
-: El montaje está situado fuera del espacio de nombres del callador.
+: El montaje está situado fuera del espacio de nombres de montaje del invocante.
 
 `EINVAL`
 
@@ -280,7 +280,7 @@ En caso de éxito, `mount_setattr()` devuelve cero. En caso de error, -1 es devu
 
 •
 
-: Se crea un nuevo par de montura y espacio de nombres de usuario. Esto sucede por ejemplo al especificar `CLONE_NEWUSER | CLONE_NEWNS` en `unshare(2)`, `clone(2)`, o `clone3(2)`. Las indicadores mencionadas se bloquean en el nuevo espacio de nombres de montaje para evitar que se alteren las propiedades de montaje sensibles. Dado que el nuevo espacio de montaje creado será propiedad del nuevo espacio de nombres de usuario, un proceso invocante que es privilegiado en el nuevo espacio de nombres de usuario, sería capaz de cambiar. sólo lectura-escritura en el nuevo espacio de nombres de montaje).
+: Se crea un nuevo par de espacios de nombres de montaje y de usuario. Esto sucede, por ejemplo, al especificar `CLONE_NEWUSER | CLONE_NEWNS` en `unshare(2)`, `clone(2)` o `clone3(2)`. Los indicadores mencionados quedan bloqueados en el nuevo espacio de nombres de montaje para impedir que se alteren propiedades sensibles. Dado que el nuevo espacio de nombres de montaje pertenece al nuevo espacio de nombres de usuario, un proceso invocante privilegiado en el nuevo espacio de nombres de usuario podría, en ausencia de ese bloqueo, alterar propiedades sensibles del montaje (por ejemplo, remontar para lectura y escritura un montaje marcado como de solo lectura en ese nuevo espacio de nombres de montaje).
 
 `EPERM`
 
@@ -428,7 +428,7 @@ Los montajes con ID pueden ser útiles en los siguientes escenarios y en una var
 
 •
 
-: Los montajes con punta de identificación permiten cambiar la propiedad localmente, restringiendo los cambios de propiedad a monturas específicas, y temporalmente cuando los cambios de propiedad sólo se aplican siempre y cuando exista el montaje. Por el contrario, cambiar la propiedad a través del sistema `chown(2)` cambia la propiedad a nivel mundial y permanente.
+: Cambios de propiedad restringidos local y temporalmente. Los montajes con mapeo de identificadores (ID-mapped) posibilitan cambiar la propiedad localmente, restringiendo los cambios a montajes concretos, y temporalmente, pues solo se aplican mientras existe el montaje. En cambio, modificar la propiedad mediante `chown(2)` la cambia global y permanentemente.
 
 ### Atributos de montaje y parámetros de sistema de archivos
 

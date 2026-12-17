@@ -33,7 +33,7 @@ Para una visión general de la fanotify `API`, vea `fanotify(7)`.
 
 `fanotify_init()` inicializa un nuevo grupo fanotify y devuelve un descriptor de archivos para la cola de evento asociada con el grupo.
 
-El descriptor de archivos se utiliza en llamadas a `fanotify_mark(2)` para especificar los archivos, directorios, monturas o sistemas de archivos para los cuales se crearán fanotify eventos. Estos eventos se reciben mediante la lectura del descriptor de archivos. Algunos eventos son sólo informativos, indicando que se ha accedido a un archivo. Otros eventos se pueden utilizar para determinar si se permite otra aplicación para acceder a un archivo o directorio.
+El descriptor se utiliza en llamadas a `fanotify_mark(2)` para especificar los archivos, directorios, montajes o sistemas de archivos sobre los que se generarán eventos fanotify. Estos se reciben leyendo el descriptor. Algunos solo son informativos e indican que se ha accedido a un archivo. Otros permiten determinar si otra aplicación puede acceder a un archivo o directorio. El permiso de acceso a objetos del sistema de archivos se concede escribiendo en el descriptor.
 
 Múltiples programas pueden estar utilizando la interfaz fanotify al mismo tiempo para monitorear los mismos archivos.
 
@@ -83,7 +83,7 @@ Los siguientes bits se pueden configurar también en `flags`:
 
 `FAN_ENABLE_AUDIT` (desde Linux 4.15)
 
-: Activar la generación de registros de registros de auditoría sobre la mediación de acceso realizada por los eventos de permisos. `FAN_AUDIT` indicador para generar un registro de registro de auditoría. El uso de esta indicador requiere `CAP_AUDIT_WRITE` capacidad.
+: Habilita la generación de registros de auditoría sobre la mediación de accesos realizada por eventos de permiso. Para que se genere un registro de auditoría, la respuesta al evento de permiso debe marcarse con el indicador `FAN_AUDIT`. Utilizar este indicador requiere la capacidad `CAP_AUDIT_WRITE`.
 
 `FAN_REPORT_FID` (desde Linux 5.1)
 

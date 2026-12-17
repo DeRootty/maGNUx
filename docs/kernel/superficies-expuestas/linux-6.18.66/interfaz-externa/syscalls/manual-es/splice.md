@@ -70,7 +70,7 @@ El argumento `flags` es una máscara de bits que se compone por ORing juntos cer
 
 ## Valor de retorno
 
-Una vez terminado, `splice()` devuelve el número de bytes a o desde la tubería.
+En caso de éxito, `splice()` devuelve el número de bytes transferidos hacia o desde la tubería.
 
 Un valor de retorno de 0 significa final de entrada. Si `fd_in` se refiere a una tubería, entonces esto significa que no había datos para transferir, y no tendría sentido bloquear porque no hay escritores conectados al final de la tubería.
 

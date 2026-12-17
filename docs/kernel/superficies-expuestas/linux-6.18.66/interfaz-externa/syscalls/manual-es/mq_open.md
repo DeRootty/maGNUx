@@ -64,7 +64,7 @@ Cero o más de las siguientes indicadores pueden ser `OR`ed en `oflag`:
 
 `O_NONBLOCK`
 
-: Abra la cola en modo de bloqueo. En circunstancias en las que `mq_receive(3)` y `mq_send(3)` normalmente bloquearían, estas funciones fallan en cambio con el error `EAGAIN`.
+: Abre la cola en modo no bloqueante. En circunstancias en las que `mq_receive(3)` y `mq_send(3)` se bloquearían normalmente, estas funciones fallan en su lugar con el error `EAGAIN`.
 
 Si `O_CREAT` se especifica en `oflag`, entonces deben suministrarse dos argumentos adicionales.El argumento `mode` especifica los permisos para ser colocados en la nueva cola, como para `open(2)`. (Definiciones simbólicas para los permisos bits pueden obtenerse incluyendo `<sys/stat.h>`.) Los ajustes de permisos se enmascaran contra el umask del proceso.
 

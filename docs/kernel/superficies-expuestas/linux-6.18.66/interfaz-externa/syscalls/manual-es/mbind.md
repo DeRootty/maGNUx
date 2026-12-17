@@ -34,7 +34,7 @@ long mbind(unsigned long size, unsigned long maxnode;
 
 `mbind()` establece la política de memoria `NUMA`, que consiste en un modo de política y cero o más nodos, para el rango de memoria comenzando con `addr` y continuando para `size` bytes. La política de memoria define desde el cual se asigna la memoria de nodo.
 
-Si el rango de memoria especificado por los argumentos `addr` y `size` incluye una región de memoria "anónimo" —es decir, una región de memoria creada usando la llamada al sistema `mmap(2)` con el `MAP_ANONYMOUS`— o un archivo de memoria, mapeado utilizando la llamada al sistema `mmap(2)` con el indicador `MAP_PRIVATE`, las páginas se asignarán sólo de acuerdo con la política especificada cuando el kernel de la aplicación escribe (tienda) a la página. Para un archivo mapeado con `MAP_PRIVATE`, un acceso inicial de lectura asignará páginas según la política de memoria del hilo que hace que la página sea asignada. Esto puede no ser el hilo que se llama `mbind()`.
+Si el rango de memoria indicado por `addr` y `size` incluye una región «anónima», es decir, creada con `mmap(2)` y `MAP_ANONYMOUS`, o un archivo mapeado en memoria mediante `mmap(2)` con `MAP_PRIVATE`, las páginas solo se asignan según la política especificada cuando la aplicación escribe (almacena datos) en la página. Para regiones anónimas, el primer acceso de lectura utiliza una página compartida del kernel que contiene solo ceros. Para un archivo mapeado con `MAP_PRIVATE`, el primer acceso de lectura asigna páginas según la política de memoria del hilo que provoca la asignación. Este puede no ser el hilo que llamó a `mbind()`.
 
 La política especificada será ignorada para cualquier asignación `MAP_SHARED` en el rango de memoria especificado. Más bien las páginas serán asignadas de acuerdo con la política de memoria del hilo que causó que la página se asignara. De nuevo, este puede no ser el hilo que se llama `mbind()`.
 
@@ -58,7 +58,7 @@ El argumento `mode` también puede incluir un indicador de modo opcional. Las in
 
 : Un novato `nodemask` especifica los IDs de nodo que son relativos al conjunto de ID de nodo permitido por el cpuset actual del hilo.
 
-`nodemask` apunta a una máscara de nudos que contiene hasta `maxnode` bits. El tamaño de la máscara de bits se redondea al siguiente múltiplo de tamaño(dura de envío), pero el núcleo utilizará bits sólo hasta `maxnode`. A `NULL` valor de `nodemask` o a `maxnode` valor de cero especifica el conjunto vacío de nodos. Si el valor de `maxnode` es cero, el `nodemask` Cuando se requiere un `nodemask`, debe contener al menos un nodo que esté en línea, permitido por el contexto actual del cpuset del hilo (a menos que se especifique el indicador `MPOL_F_STATIC_NODES` modo), y contiene memoria.
+`nodemask` apunta a una máscara de bits de nodos que contiene hasta `maxnode` bits. El tamaño de la máscara se redondea al siguiente múltiplo de `sizeof(unsigned long)`, pero el kernel solo utiliza bits hasta `maxnode`. Un valor `NULL` de `nodemask` o un valor cero de `maxnode` especifica el conjunto vacío de nodos. Si `maxnode` vale cero, se ignora el argumento `nodemask`. Cuando este es obligatorio, debe contener al menos un nodo en línea, permitido por el contexto cpuset actual del hilo (salvo que se especifique `MPOL_F_STATIC_NODES`) y que disponga de memoria.
 
 El argumento `mode` debe incluir uno de los siguientes valores:
 

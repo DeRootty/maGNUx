@@ -269,7 +269,7 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 ### El campo `f_fsid`
 
-Solaris, Irix, y `POSIX` tener una llamada al sistema `statvfs(2)` que devuelve una struct statvfs (definido en `<sys/statvfs.h>`) que contiene un largo sin firmar `f_fsid`Linux, SunOS, HP-UX, 4.4BSD tener una llamada al sistema `statfs()` que devuelve un estatfs de estructura (definido en `<sys/vfs.h>`) que contiene un `fsid_t` `f_fsid`, donde `fsid_t` se define como `struct { int val[2]; }`. Lo mismo se sostiene para FreeBSD, excepto que utiliza el archivo `<sys/mount.h>`.
+Solaris, Irix y POSIX cuentan con una llamada al sistema `statvfs(2)` que devuelve una `struct statvfs` (definida en `<sys/statvfs.h>`) que contiene un `unsigned long f_fsid`. Linux, SunOS, HP-UX y 4.4BSD cuentan con `statfs()`, que devuelve una `struct statfs` (definida en `<sys/vfs.h>`) que contiene un `fsid_t f_fsid`, donde `fsid_t` se define como `struct { int val[2]; }`. Lo mismo sucede en FreeBSD, excepto que utiliza el archivo de cabecera `<sys/mount.h>`.
 
 La idea general es que `f_fsid` contiene algunas cosas aleatorias tales que el par (`f_fsid`,`ino`) determina un archivo. Algunos sistemas operativos usan (una variación en) el número de dispositivo, o el número de dispositivo combinado con el tipo de sistema de archivos. Varios sistemas operativos restringen la entrega del `f_fsid` campo al superusuario solamente (y cero para usuarios no privilegiados), porque este campo se utiliza en la mangota del sistema de archivos cuando `NFS`- Exportado, y repartirlo es una preocupación de seguridad.
 

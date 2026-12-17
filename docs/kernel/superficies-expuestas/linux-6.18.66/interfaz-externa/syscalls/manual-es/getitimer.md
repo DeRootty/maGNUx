@@ -40,11 +40,11 @@ Se proporcionan tres tipos de temporizadores, especificados a través del argume
 
 `ITIMER_VIRTUAL`
 
-: Este temporizador cuenta con el tiempo de movimiento de usuarios `CPU` consumido por el proceso. (La medición incluye `CPU` tiempo consumido por todos los hilos en el proceso.) En cada caducidad, se genera una señal `SIGVTALRM`.
+: Este temporizador descuenta el tiempo de CPU en modo usuario consumido por el proceso. (La medición incluye el tiempo de CPU consumido por todos los hilos del proceso.) En cada vencimiento se genera una señal `SIGVTALRM`.
 
 `ITIMER_PROF`
 
-: Este temporizador cuenta con un tiempo total (es decir, usuario y sistema) `CPU` consumido por el proceso. (La medición incluye `CPU` tiempo consumido por todos los hilos en el proceso.) En cada caducidad se genera una señal `SIGPROF`.
+: Este temporizador descuenta el tiempo total de CPU (es decir, tanto de usuario como de sistema) consumido por el proceso. (La medición incluye el tiempo de CPU consumido por todos los hilos del proceso.) En cada vencimiento se genera una señal `SIGPROF`.
 
 : Junto con `ITIMER_VIRTUAL`, este temporizador se puede utilizar para perfilar el usuario y el sistema `CPU` tiempo consumido por el proceso.
 

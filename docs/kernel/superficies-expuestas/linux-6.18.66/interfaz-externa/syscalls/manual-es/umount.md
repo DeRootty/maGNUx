@@ -119,7 +119,7 @@ La función original `umount()` se llamó como `umount(device)` y volvería `ENO
 
 Los montajes compartidos hacen que cualquier actividad de montaje en un montaje, incluyendo `umount()` operaciones, sea reenviada a cada montaje compartido en el grupo de pares y cada montaje esclavo de ese grupo de pares. Esto significa que `umount()` de cualquier par en un conjunto de monturas compartidas hará que todos sus pares sean inexplorados y todos sus esclavos no montados también.
 
-Esta propagación de actividad inestable puede ser particularmente sorprendente en sistemas donde cada montaje es compartido por defecto. En tales sistemas, se une recursivamente montando el directorio raíz del sistema de archivos en un subdirectorio y luego desmontando ese subdirectorio con `MNT_DETACH` hará que cada montaje en el espacio de montura sea desmontable.
+Esta propagación de las operaciones de desmontaje puede resultar especialmente sorprendente en sistemas en los que todos los montajes son compartidos por defecto. En esos sistemas, montar recursivamente mediante bind el directorio raíz del sistema de archivos en un subdirectorio y, posteriormente, desmontar ese subdirectorio con `MNT_DETACH` provocará el desmontaje diferido (lazy unmount) de todos los montajes del espacio de nombres de montaje.
 
 Para asegurar que `umount()` no se propaga de esta manera, el montaje puede ser remontado utilizando una llamada `mount(2)` con un argumento `mount_flags` que incluye tanto `MS_REC` como `MS_PRIVATE` antes de `umount()`.
 

@@ -44,9 +44,9 @@ struct uffdio_set_mode {
 
 ## Descripción
 
-Retrocede funciones de usuario que pueden ser volteadas en tiempo de ejecución.
+Activa o desactiva funcionalidades de userfaultfd que pueden cambiarse en tiempo de ejecución.
 
-Los bits se fijan en `.enable` apaguen las características nombradas; los bits se fijan en `.disable` apagarlas. Los dos campos no deben superponerse. Hoy sólo `UFFD_FEATURE_RWP_ASYNC` es un bit válido en cualquier campo; cualquier otro bit hace que el ioctl colapse con `EINVAL`. El habilitar `UFFD_FEATURE_RWP_ASYNC` también requiere `UFFD_FEATURE_RWP` haber sido negociado a `UFFDIO_API(2const)` tiempo.
+Los bits establecidos en `.enable` activan las funcionalidades indicadas; los establecidos en `.disable` las desactivan. Los dos campos no deben solaparse. Actualmente solo `UFFD_FEATURE_RWP_ASYNC` es un bit válido en cualquiera de los campos; cualquier otro bit hace que el ioctl falle con `EINVAL`. Activar `UFFD_FEATURE_RWP_ASYNC` también requiere haber negociado `UFFD_FEATURE_RWP` al efectuar `UFFDIO_API(2const)`.
 
 La operación se serializa contra fallos de página en vuelo, por lo que el nuevo modo se hace efectivo sólo después de que cada falla que comenzó antes de que la llamada haya terminado, y cualquier falla que comience después de la llamada observa el nuevo modo. Esto permite que un solo usuario se intercambie entre la detección de asinc ligero y el desalojo sincronizado sin reinscribir sus rangos.
 

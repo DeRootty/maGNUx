@@ -51,7 +51,7 @@ ssize_t tee(int fd_in, int fd_out, size_t size, unsigned int flags);
 
 ## Valor de retorno
 
-Una vez terminado, `tee()` devuelve el número de bytes que se duplicaron entre la entrada y la salida. Un valor de retorno de 0 significa que no había datos para transferir, y no tendría sentido bloquear, porque no hay escritores conectados al final de la tubería a que se refiere `fd_in`.
+En caso de éxito, `tee()` devuelve el número de bytes duplicados entre la entrada y la salida. Un valor de retorno de 0 significa que no había datos que transferir y que no tendría sentido bloquearse porque no hay escritores conectados al extremo de escritura de la tubería indicada por `fd_in`.
 
 En caso de error, `tee()` devuelve -1 y `errno` se establece para indicar el error.
 

@@ -153,7 +153,7 @@ Para `ftruncate()` se aplican los mismos errores, pero en lugar de cosas que pue
 
 `EINVAL` o `EBADF`
 
-: El descriptor de archivos `fd` no está abierto para escribir. `POSIX` permisos, y las aplicaciones portátiles deben manejar, ya sea error para este caso. (Linux produce `EINVAL`.)
+: El descriptor `fd` no está abierto para escritura. POSIX permite cualquiera de los dos errores en este caso y las aplicaciones portables deben manejar ambos. (Linux produce `EINVAL`.)
 
 ## Versiones
 

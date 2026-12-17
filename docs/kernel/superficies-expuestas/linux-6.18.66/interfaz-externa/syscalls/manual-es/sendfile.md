@@ -105,7 +105,7 @@ La llamada original del sistema Linux `sendfile()` no fue diseñada para manejar
 
 ## Notas
 
-`sendfile()` transferirá a la mayoría de los bytes `0x7ffff000` (2,147,479,552), devolviendo el número de bytes efectivamente transferidos. (Esto es cierto tanto en sistemas 32-bit como en 64-bit).
+`sendfile()` transfiere como máximo `0x7ffff000` (2.147.479.552) bytes y devuelve el número de bytes efectivamente transferidos. (Esto vale tanto en sistemas de 32 como de 64 bits.)
 
 Si planea utilizar `sendfile()` para enviar archivos a `TCP` socket, pero necesita enviar algunos datos de encabezado delante del contenido del archivo, encontrará útil emplear la opción `TCP_CORK`, descrita en `tcp(7)`, para minimizar el número de paquetes y para ajustar el rendimiento.
 

@@ -36,9 +36,9 @@ ssize_t recvmsg(int sockfd, struct msghdr *msg, int flags);
 
 ## Descripción
 
-Las llamadas `recv()`, `recvfrom()` y `recvmsg()` se utilizan para recibir mensajes de socket. Pueden ser utilizadas para recibir datos tanto en conexión como en conexión sockets. Esta página describe primero las características comunes de las tres llamadas al sistema, y luego describe las diferencias entre las llamadas.
+Las llamadas `recv()`, `recvfrom()` y `recvmsg()` sirven para recibir mensajes de un socket. Pueden recibir datos en sockets tanto no orientados a conexión como orientados a conexión. Esta página describe primero las características comunes de las tres llamadas al sistema y después las diferencias entre ellas.
 
-La única diferencia entre `recv()` y `read(2)` es la presencia de `flags`. Con un argumento cero `flags`, `recv()` es generalmente equivalente a `read(2)` (pero véase `NOTES`).
+La única diferencia entre `recv()` y `read(2)` es la presencia de `flags`. Con `flags` igual a cero, `recv()` suele ser equivalente a `read(2)` (pero véase NOTAS). Además, la llamada siguiente
 
 ```
 recv(sockfd, buf, size, flags);
@@ -66,7 +66,7 @@ El argumento `flags` se forma mediante ORing uno o más de los siguientes valore
 
 `MSG_DONTWAIT` (desde Linux 2.2)
 
-: Permite la operación de bloqueo; si la operación bloquearía, la llamada falla con `EAGAIN` o `EWOULDBLOCK`. Esto proporciona un comportamiento similar a la configuración de el indicador `O_NONBLOCK` (a través de la operación `fcntl(2)` `F_SETFL`), pero difiere en que `MSG_DONTWAIT` es una opción por llamada, mientras que `O_NONBLOCK` es un ajuste en la descripción del archivo abierto (ver `open(2)`), que afectará a todos los archivos que se refiere el proceso de descripción
+: Habilita la operación no bloqueante; si la operación fuese a bloquearse, la llamada falla con `EAGAIN` o `EWOULDBLOCK`. Su comportamiento es parecido a establecer `O_NONBLOCK` (mediante la operación `F_SETFL` de `fcntl(2)`), pero `MSG_DONTWAIT` es una opción por llamada, mientras que `O_NONBLOCK` es un ajuste de la descripción de archivo abierto (véase `open(2))) que afecta a todos los hilos del proceso invocante y también a otros procesos que tengan descriptores referidos a esa misma descripción de archivo abierto.
 
 `MSG_ERRQUEUE` (desde Linux 2.2)
 
@@ -269,7 +269,7 @@ Estos son algunos errores estándar generados por la capa socket. Pueden generar
 
 ## Versiones
 
-Según `POSIX.1`, el campo `msg_controllen` de la estructura `msghdr` debe ser escrito como `socklen_t`, y el campo `msg_iovlen` debe ser escrito como `int`, pero glibc actualmente se escribe como `size_t`.
+Según `POSIX.1`, el campo `msg_controllen` de la estructura `msghdr` debería ser de tipo `socklen_t` y el campo `msg_iovlen` de tipo `int`, pero actualmente glibc define ambos como `size_t`.
 
 ## Estándares
 

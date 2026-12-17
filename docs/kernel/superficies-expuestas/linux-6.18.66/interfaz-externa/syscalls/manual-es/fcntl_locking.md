@@ -251,7 +251,7 @@ El algoritmo de detección de bloqueo muerto empleado por el núcleo cuando se t
 
 ### Locking obligatorio
 
-La implementación de Linux de bloqueo obligatorio está sujeta a condiciones de carrera que lo hacen inconfiable: a `write(2)` llamada que se solapa con una bloqueo puede modificar datos después de que se adquiere la bloqueo obligatoria; un `read(2)` llamada que se solapa con una bloqueo puede detectar cambios en los datos que se hicieron sólo después de que se adquirió una bloqueo de escritura. `mmap(2)`Por lo tanto, es inadvisible confiar en el bloqueo obligatorio.
+La implementación Linux del bloqueo obligatorio está sujeta a condiciones de carrera que la hacen poco fiable: una llamada `write(2)` que se solape con un bloqueo puede modificar datos después de adquirir el bloqueo obligatorio; una llamada `read(2)` que se solape con un bloqueo puede detectar cambios de datos efectuados solo después de adquirir un bloqueo de escritura. Existen condiciones de carrera semejantes entre los bloqueos obligatorios y `mmap(2)`. Por ello no es aconsejable confiar en el bloqueo obligatorio.
 
 ## Véase también
 

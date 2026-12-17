@@ -58,7 +58,7 @@ long syscall(SYS_clone3, struct clone_args *cl_args, size_t size);
 
 Estos llamados del sistema crean un nuevo proceso ("niños"), de una manera similar a `fork(2)`.
 
-En contraste con `fork(2)`, estas llamadas al sistema proporcionan un control más preciso sobre qué elementos de ejecución se comparten entre el proceso invocante y el proceso infantil. Por ejemplo, utilizando estas llamadas al sistema, el callador puede controlar si los dos procesos comparten el espacio de dirección virtual, la tabla de descriptores de archivos y la tabla de manipuladores de señal.Estos llamados del sistema también permiten que el nuevo proceso de niños se coloque en `namespaces(7)`.
+En contraste con `fork(2)`, estas llamadas al sistema permiten controlar con mayor precisión qué partes del contexto de ejecución comparten el proceso invocante y el proceso hijo. Por ejemplo, el invocante puede decidir si ambos procesos comparten el espacio de direcciones virtuales, la tabla de descriptores de archivo y la tabla de manejadores de señales. Estas llamadas también permiten situar el nuevo proceso hijo en espacios de nombres separados (véase `namespaces(7)`).
 
 Tenga en cuenta que en esta página manual, "proceso de escalado" normalmente corresponde a "proceso de padres". Pero vea las descripciones de `CLONE_PARENT` y `CLONE_THREAD` a continuación.
 
@@ -449,15 +449,15 @@ En caso de éxito, la identificación de hilo del proceso infantil se devuelve e
 
 ## Errores
 
-`E2BIG` (`clone3()` only)
+`E2BIG` (solo `clone3()`)
 
 : El núcleo no soporta alguna funcionalidad solicitada en esta llamada `clone3()`: El argumento de tamaño es mayor que lo que soporta el núcleo, y hay valores no cero en la estructura después del tamaño soportado por el núcleo.
 
-`E2BIG` (`clone3()` only)
+`E2BIG` (solo `clone3()`)
 
 : El argumento de tamaño es mayor que el tamaño de la página.
 
-`EACCES` (`clone3()` only)
+`EACCES` (solo `clone3()`)
 
 : `CLONE_INTO_CGROUP` se especificó en `cl_args.flags`, pero las restricciones (descritas en `cgroups(7)`) sobre la colocación del proceso infantil en la versión 2 cgroup a que se refiere `cl_args.cgroup` no se cumplen.
 
@@ -465,11 +465,11 @@ En caso de éxito, la identificación de hilo del proceso infantil se devuelve e
 
 : Demasiados procesos ya se están ejecutando; ver `fork(2)`.
 
-`EBUSY` (`clone3()` only)
+`EBUSY` (solo `clone3()`)
 
 : `CLONE_INTO_CGROUP` se especificó en `cl_args.flags`, pero el descriptor de fichero especificado en `cl_args.cgroup` se refiere a una versión 2 cgroup en la que se habilita un controlador de dominio.
 
-`EEXIST` (`clone3()` only)
+`EEXIST` (solo `clone3()`)
 
 : Uno (o más) de los PIDs especificados en `set_tid` ya existe en el correspondiente `PID` namespace.
 
@@ -511,7 +511,7 @@ En caso de éxito, la identificación de hilo del proceso infantil se devuelve e
 
 `EINVAL` (desde Linux 2.6.32)
 
-: `CLONE_PARENT` fue especificado, y el callador es un proceso de entrada.
+: Se especificó `CLONE_PARENT` y el proceso invocante es un proceso init.
 
 `EINVAL`
 
@@ -541,11 +541,11 @@ En caso de éxito, la identificación de hilo del proceso infantil se devuelve e
 
 : `stack` no está alineado a un límite adecuado para esta arquitectura. Por ejemplo, en aarch64, `stack` debe ser un múltiplo de 16.
 
-`EINVAL` (`clone3()` only)
+`EINVAL` (solo `clone3()`)
 
 : `CLONE_DETACHED` fue especificado en la máscara `flags`.
 
-`EINVAL` (`clone()` only)
+`EINVAL` (solo `clone()`)
 
 : `CLONE_PIDFD` fue especificado junto con `CLONE_DETACHED` en la máscara `flags`.
 
@@ -553,19 +553,19 @@ En caso de éxito, la identificación de hilo del proceso infantil se devuelve e
 
 : `CLONE_PIDFD` fue especificado junto con `CLONE_THREAD` en la máscara `flags`.
 
-`EINVAL` (`clone()` only)
+`EINVAL` (solo `clone()`)
 
 : `CLONE_PIDFD` fue especificado junto con `CLONE_PARENT_SETTID` en la máscara `flags`.
 
-`EINVAL` (`clone3()` only)
+`EINVAL` (solo `clone3()`)
 
 : `set_tid_size` es mayor que el número de espacios de nombres anidados `PID`.
 
-`EINVAL` (`clone3()` only)
+`EINVAL` (solo `clone3()`)
 
 : Uno de los PID especificados en `set_tid` era un inválido.
 
-`EINVAL` (`clone3()` only)
+`EINVAL` (solo `clone3()`)
 
 : `CLONE_THREAD` o `CLONE_PARENT` se especificó en la máscara `flags`, pero se especificó una señal en `exit_signal`.
 
@@ -591,7 +591,7 @@ En caso de éxito, la identificación de hilo del proceso infantil se devuelve e
 
 : Uno de los valores en la máscara `flags` especifica la creación de un nuevo espacio de nombres de usuario, pero hacerlo habría causado que se excediera el límite definido por el archivo correspondiente en `/proc/sys/user`. Para más detalles, véase `namespaces(7)`.
 
-`EOPNOTSUPP` (`clone3()` only)
+`EOPNOTSUPP` (solo `clone3()`)
 
 : `CLONE_INTO_CGROUP` fue especificado en `cl_args.flags`, pero el descriptor de fichero especificado en `cl_args.cgroup` se refiere a una versión 2 cgroup que está en el estado de dominio inválido.
 
@@ -611,7 +611,7 @@ En caso de éxito, la identificación de hilo del proceso infantil se devuelve e
 
 : `CLONE_NEWUSER` fue especificado en la máscara `flags` y el callador está en un entorno chroot (es decir, el directorio raíz del callador no coincide con el directorio raíz del espacio de nombres de montaje en el que reside).
 
-`EPERM` (`clone3()` only)
+`EPERM` (solo `clone3()`)
 
 : `set_tid_size` era mayor que cero, y el callador carece de la capacidad `CAP_SYS_ADMIN` en uno o más de los espacios de nombres de usuario que poseen los correspondientes `PID` namespaces.
 

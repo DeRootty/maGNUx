@@ -87,7 +87,7 @@ Como Linux 4.11, userfaultfd también puede notificar los hilos de manipulación
 
 El modelo asincrónico actual de la entrega de eventos es óptimo para las implementaciones de gestores de usuario no cooperativo de hilo.
 
-Como Linux 5.7, userfaultfd es capaz de hacer un seguimiento sucio de página sincronizada utilizando el nuevo modo de registro de protección de escritura. Uno debe comprobar contra la característica bit `UFFD_FEATURE_PAGEFAULT_FLAG_WP` antes de usar esta función. Similar al modo de falta de usuario original, el modo de protección de escritura generará una notificación de usuario predeterminado cuando la página protegida está escrita. El usuario necesita resolver la falla de la página desprotegiendo el hilo defectuado y continuando la falla. Para más información, consulte la sección "Modo de protección de escritura por defecto de usuario".
+Desde Linux 5.7, userfaultfd permite el seguimiento síncrono de páginas modificadas mediante el nuevo modo de registro de protección contra escritura. Antes de utilizarlo se debe comprobar el bit de funcionalidad `UFFD_FEATURE_PAGEFAULT_FLAG_WP`. De forma similar al modo original de páginas ausentes de userfaultfd, el modo de protección contra escritura genera una notificación userfaultfd cuando se escribe en la página protegida. El usuario debe resolver el fallo de página retirando la protección de la página que lo provocó y despertando al hilo afectado para que continúe. Véase el apartado «Modo de protección contra escritura de userfaultfd».
 
 Desde Linux 7.2, userfaultfd puede hacer seguimiento de protección de lectura-escritura, que atrapa cada acceso (leer o escribir) a una página presente dentro de un rango registrado. Uno debe comprobar en contra de la característica bit `UFFD_FEATURE_RWP` antes de usar esta característica, y opcionalmente negociar `UFFD_FEATURE_RWP_ASYNC` para tener permisos de página de auto-restore del núcleo sin enviar una notificación. Este modo está destinado a un seguimiento de inicio de trabajo por parte de los administradores de memoria VM y las páginas de llamadas independientes Para más información, consulte la sección "Modo de protección de lectura por defecto de Userfaultfd".
 
@@ -145,7 +145,7 @@ Después de la inscripción, el usuario puede leer-escribir-proteger cualquier m
 
 Para los mapas anónimos, la protección se conserva en la página de recuperación (los paseos marcadores en la entrada de intercambio) y la migración. Para mapas con shmem y archivos respaldados, la protección se disminuye cuando la página de respaldo es reclamada y debe ser re-armada por el llamante. La protección tampoco se conserva en operaciones que dejan explícitamente la página subyacente: `MADV_DONTNEED` en memoria anónima, agujero-punch en shmem, truncation de un archivo de mapeo. Los californadores deben re-arm el rango con `UFFDIO_RWPROTECT` después de cualquier operación de este tipo.
 
-Cuando una falla de acceso ocurre en contra de una página protegida, el espacio del usuario recibirá una notificación por página por defecto cuyo campo `uffd_msg.pagefault.flags` tiene el conjunto `UFFD_PAGEFAULT_FLAG_RWP` bit.
+Cuando se produce un fallo de acceso a una página protegida, el espacio de usuario recibe una notificación de fallo de página cuyo campo `uffd_msg.pagefault.flags` tiene activado el bit `UFFD_PAGEFAULT_FLAG_RWP`.
 
 Para resolver una falla de página de protección de lectura, el usuario inicia otro `UFFDIO_RWPROTECT` ioctl cuyo `uffdio_rwprotect.mode` tiene el indicador `UFFDIO_RWPROTECT_MODE_RWP` despejada. Esto restaura los permisos originales `VMA` en las páginas afectadas y despierta cualquier hilo bloqueado (a menos que `UFFDIO_RWPROTECT_MODE_DONTWAKE` también está establecido).
 
@@ -254,7 +254,7 @@ Los campos establecidos en la estructura `uffd_msg` son los siguientes:
 
 `UFFD_PAGEFAULT_FLAG_WP`
 
-: Si esta indicador está lista, entonces la culpa fue una falla de protección de escritura.
+: Si está activado este indicador, el fallo de página se debió a una protección contra escritura.
 
 `UFFD_PAGEFAULT_FLAG_MINOR`
 
@@ -266,7 +266,7 @@ Los campos establecidos en la estructura `uffd_msg` son los siguientes:
 
 `UFFD_PAGEFAULT_FLAG_WRITE`
 
-: Si esta indicador está lista, entonces la culpa fue una falla de escritura.
+: Si está activado este indicador, el fallo de página se debió a una escritura.
 
 Si no se fijan `UFFD_PAGEFAULT_FLAG_WP`, `UFFD_PAGEFAULT_FLAG_MINOR`, ni `UFFD_PAGEFAULT_FLAG_RWP`, entonces la culpa fue una falta perdida.
 
@@ -304,7 +304,7 @@ A `read(2)` en un descriptor de archivos de userfaultfd puede fallar con los sig
 
 : El objeto userfaultfd aún no ha sido habilitado usando la operación `UFFDIO_API` `ioctl(2)`
 
-Si el indicador `O_NONBLOCK` está habilitada en la descripción de archivo abierta asociada, el descriptor de archivos de userfaultfd puede ser monitoreado con `poll(2)`, `select(2)`, y `epoll(7)`. Cuando hay eventos disponibles, el descriptor de archivos indica como legible. Si el indicador `O_NONBLOCK` no está habilitada, entonces `poll(2)` (siempre) indica que el archivo tiene una condición `POLLERR`, y `select(2)` indica el archivo des
+Si el indicador `O_NONBLOCK` está activado en la descripción de archivo abierto asociada, el descriptor userfaultfd puede monitorizarse mediante `poll(2)`, `select(2)` y `epoll(7)`. Cuando hay eventos disponibles, el descriptor indica que está listo para lectura. Si `O_NONBLOCK` no está activado, `poll(2)` indica siempre la condición `POLLERR`, y `select(2)` indica que el descriptor está listo tanto para lectura como para escritura.
 
 ## Valor de retorno
 

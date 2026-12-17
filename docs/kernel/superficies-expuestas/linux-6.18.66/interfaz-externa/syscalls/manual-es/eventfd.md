@@ -28,7 +28,7 @@ int eventfd(unsigned int initval, int flags);
 
 ## Descripción
 
-`eventfd()` crea un "objeto de eventos" que puede ser utilizado como un mecanismo de espera/notificación de eventos por aplicaciones de espacio-usuario, y por el kernel para notificar aplicaciones de espacio-usuario de eventos. 64-bit integer (inteligente)`uint64_t`) contador que se mantiene por el núcleo. Este contador se inicializa con el valor especificado en el argumento `initval`.
+`eventfd()` crea un «objeto eventfd» que las aplicaciones del espacio de usuario pueden utilizar como mecanismo de espera y notificación de eventos y que el kernel puede utilizar para notificar eventos a esas aplicaciones. El objeto contiene un contador entero de 64 bits sin signo (`uint64_t`) mantenido por el kernel. El contador se inicializa con el valor especificado en el argumento `initval`.
 
 Como su valor de retorno, `eventfd()` devuelve un nuevo descriptor de archivos que puede ser utilizado para referirse al objeto eventfd.
 
@@ -72,7 +72,7 @@ Las siguientes operaciones se pueden realizar en el descriptor de archivos devue
 
 `write(2)`
 
-: A `write(2)` llamada añade el 8- valor entero de byte suministrado en su buffer al contador. El valor máximo que puede ser almacenado en el contador es el mayor sin señalización 64- valor bit menos 1 (es decir, 0xfffffffffffffffe). Si la adición causaría que el valor del contador supere el máximo, entonces el `write(2)` o bloques hasta una `read(2)` se realiza en el descriptor de archivo, o falla con el error `EAGAIN` si el archivo Descriptor ha sido hecho sin bloqueo.
+: Una llamada a `write(2)` suma al contador el valor entero de 8 bytes proporcionado en su búfer. El valor máximo que puede almacenar el contador es el mayor valor de 64 bits sin signo menos 1 (es decir, 0xfffffffffffffffe). Si la suma hiciera que el valor del contador superase ese máximo, `write(2)` se bloquea hasta que se realiza un `read(2)` sobre el descriptor, o falla con el error `EAGAIN` si el descriptor está en modo no bloqueante.
 
 : A `write(2)` falla con el error `EINVAL` si el tamaño del búfer suministrado es menor que 8 bytes, o si se intenta escribir el valor 0xffffffffffffffff.
 
@@ -94,7 +94,7 @@ Las siguientes operaciones se pueden realizar en el descriptor de archivos devue
 
 •
 
-: Si se detectó un desbordamiento del valor contador, `select(2)` indica que el descriptor de archivos es legible y receptible, y `poll(2)` devuelve un evento `POLLERR`. Como se ha indicado anteriormente, `write(2)` nunca puede desbordar el contador. Sin embargo, puede ocurrir un desbordamiento si 2^64 eventfd "postes de señalización" fueron realizados por el subsistema `KAIO`, prácticamente improbible, pero prácticamente imposible. Si se ha producido un desbordamiento, `read(2)` devolverá ese valor máximo `uint64_t` (es decir, 0xffffffffffffffff).
+: Si se detectó un desbordamiento del contador, `select(2)` indica que el descriptor de archivo está listo tanto para lectura como para escritura y `poll(2)` devuelve un evento `POLLERR`. Como se ha indicado, `write(2)` no puede desbordar el contador. Sin embargo, puede producirse un desbordamiento si el subsistema `KAIO` realiza 2^64 notificaciones de eventfd (teóricamente posible, pero improbable en la práctica). Si se ha producido un desbordamiento, `read(2)` devuelve el valor máximo de `uint64_t` (es decir, 0xffffffffffffffff).
 
 : El descriptor de archivos eventfd también admite las otras API de multixing descriptor de archivos: `pselect(2)` y `ppoll(2)`.
 

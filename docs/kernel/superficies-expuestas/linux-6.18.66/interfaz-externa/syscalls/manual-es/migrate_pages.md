@@ -32,7 +32,7 @@ long migrate_pages(int pid, unsigned long maxnode,
 
 `migrate_pages()` intenta mover todas las páginas del proceso `pid` que están en nodos de memoria `old_nodes` a los nodos de memoria en `new_nodes`. No se migrarán las páginas no ubicadas en ningún nodo en `old_nodes`. En lo posible, el núcleo mantiene la relación relativa topología dentro de `old_nodes` durante la migración a `new_nodes`.
 
-El `old_nodes` y `new_nodes` argumentos son punteros para morder máscaras de números de nodo, con hasta `maxnode` bits en cada máscara. Estas máscaras se mantienen como arrays de sin firma `long` enteros (en los últimos `long` entero, los bits más allá de los especificados por `maxnode` son ignorados). `maxnode` argumento es el número máximo de nodo en la máscara de bits más uno (esto es el mismo que en `mbind(2)`, pero diferente de `select(2)`).
+Los argumentos `old_nodes` y `new_nodes` son punteros a máscaras de bits de números de nodo, de hasta `maxnode` bits cada una. Se mantienen como arrays de enteros `unsigned long` (en el último entero, se ignoran los bits más allá de los especificados por `maxnode`). El argumento `maxnode` es el número máximo de nodo de la máscara más uno (igual que en `mbind(2)`, pero distinto de `select(2)`).
 
 El argumento `pid` es el ID del proceso cuyas páginas deben ser movidas. Para mover páginas en otro proceso, el callador debe ser privilegiado (`CAP_SYS_NICE`) o el ID de usuario real o efectivo del proceso invocante debe coincidir con el ID de usuario real o guardado del proceso de destino. Si `pid` es 0, entonces `migrate_pages()` mueve páginas del proceso invocante.
 

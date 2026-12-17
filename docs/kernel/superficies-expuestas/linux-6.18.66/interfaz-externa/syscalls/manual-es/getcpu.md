@@ -31,7 +31,7 @@ int getcpu(unsigned int *_Nullable cpu, unsigned int *_Nullable node);
 
 La llamada al sistema `getcpu()` identifica el procesador y el nodo en el que el hilo invocante o proceso está funcionando actualmente y los escribe en los enteros apuntados por los argumentos `cpu` y `node`. El procesador es un pequeño entero único que identifica a `CPU`. El nodo es un identificador pequeño único que identifica a `NUMA` nodo. Cuando `cpu` o `node` no es `NULL`
 
-La información que se ha colocado `cpu` está garantizado que sea actual sólo en el momento de la llamada: `CPU` afinidad se ha fijado utilizando `sched_setaffinity(2)`, el núcleo puede cambiar `CPU` (Normaly esto no sucede porque el programador trata de minimizar los movimientos entre las CPU para mantener las cachés calientes, pero es posible).El callador debe permitir la posibilidad de que la información devuelta en `cpu` y `node` ya no es actual para el momento en que la llamada regrese.
+La información almacenada en `cpu` solo está garantizada como actual en el momento de la llamada: a menos que se haya fijado la afinidad de CPU mediante `sched_setaffinity(2)`, el kernel podría cambiar de CPU en cualquier momento. (Normalmente esto no ocurre porque el planificador intenta minimizar los movimientos entre CPU para mantener útiles sus cachés, pero es posible.) El invocante debe tener en cuenta que la información devuelta en `cpu` y `node` puede haber dejado de estar actualizada cuando retorna la llamada.
 
 ## Valor de retorno
 

@@ -133,7 +133,7 @@ Linux.
 
 Mientras que un hilo está bloqueado en una llamada a `epoll_wait()`, es posible que otro hilo agregue un descriptor de archivos a la instancia esperada-upon `epoll`. Si el nuevo descriptor de archivos se hace listo, causará la llamada `epoll_wait()` para desbloquear.
 
-Si más de `n` descriptores de archivos están listos cuando se llama `epoll_wait()`, entonces sucesivos `epoll_wait()` llamadas redondearán el robin a través del conjunto de descriptores de archivos listos. Este comportamiento ayuda a evitar escenarios de inanición, donde un proceso no nota que los descriptores de archivos adicionales están listos porque se centra en un conjunto de de descriptores de archivos que ya se sabe que están listos.
+Si más de `n` descriptores de archivo están listos al invocar `epoll_wait()`, sucesivas llamadas a `epoll_wait()` recorrerán por turnos (round-robin) el conjunto de descriptores listos. Este comportamiento ayuda a evitar situaciones de inanición, en las que un proceso no advierte que hay descriptores adicionales listos porque se centra en los que ya sabe que están listos.
 
 Tenga en cuenta que es posible llamar a `epoll_wait()` en una instancia `epoll` cuya lista de interés está actualmente vacía (o cuya lista de interés se vacía porque los descriptores de archivos están cerrados o eliminados del interés en otro hilo). La llamada bloqueará hasta que un descriptor de archivos se añada más tarde a la lista de intereses (en otro hilo) y que el descriptor de archivos se hace listo.
 

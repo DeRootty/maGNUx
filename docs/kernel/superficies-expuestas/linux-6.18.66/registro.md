@@ -70,6 +70,10 @@ Se cotejó el árbol publicado antes de incorporar materiales nuevos. Se conserv
 
 Se mantiene el catálogo de 470 nombres x86: 447 enlazados a una página de manual (25 por referencia de familia), 23 sin página localizada en la edición de man-pages 6.20, con remisión al código fuente. Se preserva el alcance abierto de las demás interfaces ABI/UAPI y suboperaciones no cubiertas por el manual. No se modifican postulados ni código del kernel.
 
+## Sexto corte: cotejo semántico y correcciones (17-12-2026)
+
+[Registro de cotejo semántico](interfaz-externa/syscalls/manual-es/auditoria-semantica/README.md) sobre el commit 6b8ad52. Se aplicó retrotraducción y reglas de contraste a 30.446 frases, fragmentos o encabezados de las 501 páginas; las alertas son indicios, no pruebas de error o equivalencia. Se corrigieron directamente contra el original 206 pasajes de 104 páginas; los cambios abarcan negaciones, requisitos, disyunciones, condiciones de error, modo de bloqueo, tipos de C, operadores, omisiones y otros conceptos. Se preservan los originales, bloques de código y encabezados. Se conservan las siete primeras traducciones. Los resultados detallados del cribado, los IDs editoriales y las huellas de las versiones se enlazan desde ese registro. No se afirma concluido el cotejo técnico exhaustivo, ni aprobadas las traducciones por el autor.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../README.md)

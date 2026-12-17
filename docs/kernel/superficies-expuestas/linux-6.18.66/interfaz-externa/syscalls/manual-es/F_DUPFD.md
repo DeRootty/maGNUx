@@ -31,7 +31,7 @@ int fcntl(int fd, F_DUPFD_CLOEXEC, int arg);
 
 `F_DUPFD`
 
-: Duplicar el descriptor de archivos `fd` utilizando el descriptor de archivos disponible con menor número que o igual a `arg`. Esto es diferente a `dup2(2)`, que utiliza exactamente el descriptor de archivo especificado.
+: Duplica el descriptor de archivo `fd` utilizando el descriptor disponible de menor número que sea mayor o igual que `arg`. Esto difiere de `dup2(2)`, que utiliza exactamente el descriptor especificado.
 
 : En cuanto al éxito, el nuevo descriptor de archivos es devuelto.
 

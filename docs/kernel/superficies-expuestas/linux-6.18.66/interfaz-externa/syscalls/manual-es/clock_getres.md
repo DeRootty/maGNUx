@@ -188,7 +188,7 @@ Para una explicación de los términos utilizados en esta sección, véase `attr
 
 `POSIX.1` especifica lo siguiente:
 
-El establecimiento del valor del `CLOCK_REALTIME` reloj a través de `clock_settime()` no tendrá efecto en los hilos que están bloqueados esperando un servicio de tiempo relativo basado en este reloj, incluyendo la función `nanosleep()`; ni en la expiración de los temporizadores relativos basados en este reloj. Por consiguiente, estos servicios de tiempo expirarán cuando el intervalo relativo solicitado se elimine, independientemente del nuevo o antiguo valor del reloj.
+Establecer el valor del reloj `CLOCK_REALTIME` mediante `clock_settime()` no tendrá efecto en los hilos bloqueados en espera de un servicio de tiempo relativo basado en ese reloj, incluida la función `nanosleep()`, ni en el vencimiento de temporizadores relativos basados en él. Por consiguiente, estos servicios vencerán cuando transcurra el intervalo relativo solicitado, con independencia del valor nuevo o anterior del reloj.
 
 Según `POSIX.1`-2001, un proceso con "premios apropiados" puede establecer los relojes `CLOCK_PROCESS_CPUTIME_ID` y `CLOCK_THREAD_CPUTIME_ID` utilizando `clock_settime()`. En Linux, estos relojes no son estables (es decir, ningún proceso tiene "premios apropiados").
 

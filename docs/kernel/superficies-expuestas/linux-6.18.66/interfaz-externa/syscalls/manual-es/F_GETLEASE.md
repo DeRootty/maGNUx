@@ -54,7 +54,7 @@ Los leas pueden ser sacados sólo en archivos regulares. Un proceso no privatiza
 
 `F_GETLEASE`
 
-: Indica qué tipo de arrendamiento se asocia con el descriptor de archivos `fd` devolviendo `F_RDLCK`, `F_WRLCK`, o `F_UNLCK`, indicando, respectivamente, un contrato de arrendamiento de lectura, un contrato de arrendamiento de escritura o un contrato de arrendamiento. `arg` es ignorado.
+: Indica qué tipo de arrendamiento (lease) está asociado al descriptor de archivo `fd` devolviendo `F_RDLCK`, `F_WRLCK` o `F_UNLCK`, que indican respectivamente un arrendamiento de lectura, uno de escritura o la ausencia de arrendamiento. Se ignora `arg`.
 
 Cuando un proceso (el "comparador de salida") realiza un `open(2)` o `truncate(2)` que conflictos con un contrato de arrendamiento establecido a través de `F_SETLEASE`, la llamada al sistema es bloqueada por el núcleo y el kernel notifica al arrendatario enviando una señal (`SIGIO` por defecto). El titular del contrato debe responder a la recepción de esta señal haciendo cualquier limpieza que sea necesaria en preparación para el archivo para ser accedido por otro proceso (por ejemplo, de caffer down Se retira un contrato de arrendamiento mediante la operación `F_SETLEASE` especificando `arg` como `F_UNLCK`. Si el titular del contrato de arrendamiento tiene actualmente un contrato de arrendamiento de escritura en el archivo, y el rompe-arrendado está abriendo el archivo para la lectura, entonces es suficiente para que el arrendatario reduzca el contrato a un arrendamiento de lectura. Esto se hace mediante la realización de una operación `F_SETLEASE` especificando `arg` como `F_RDLCK`.
 
@@ -66,7 +66,7 @@ Una vez que el contrato de arrendamiento ha sido retirado o rebajado voluntariam
 
 Si el interruptor de arrendamiento bloqueado `open(2)` o `truncate(2)` es interrumpido por un manipulador de señal, entonces la llamada al sistema falla con el error `EINTR`, pero los otros pasos todavía ocurren como se describe anteriormente. Si el interruptor de arrendamiento es asesinado por una señal mientras bloqueado en `open(2)` o `truncate(2)`, entonces los otros pasos todavía ocurren como se describe anteriormente. Si el rompeordenadores especifica el indicador `O_NONBLOCK` al llamar `open(2)`, la llamada inmediatamente falla con el error `EWOULDBLOCK`, pero los otros pasos todavía ocurren como se describe anteriormente.
 
-La señal predeterminada utilizada para notificar al titular del contrato de arrendamiento es `SIGIO`, pero esto puede cambiarse utilizando la operación `F_SETSIG` a `fcntl()`. Si se realiza una operación `F_SETSIG` (incluso una especificación `SIGIO`), y el manejador de señal se establece utilizando `SA_SIGINFO`, entonces el manejador recibirá una estructura `siginfo_t` como su segundo argumento, y el campo `si_fd` de este argumento mantendrá el descriptor de archivo alquilado del archivo de acceso (Esto es útil si el callador tiene arrendamientos contra múltiples archivos.)
+La señal predeterminada para notificar al titular del arrendamiento es `SIGIO`, pero puede cambiarse mediante la operación `F_SETSIG` de `fcntl()`. Si se realiza `F_SETSIG` (incluso especificando `SIGIO`) y se establece el manejador con `SA_SIGINFO`, este recibe como segundo argumento una estructura `siginfo_t`, cuyo campo `si_fd` contiene el descriptor del archivo arrendado al que ha accedido otro proceso. (Esto es útil si el invocante tiene arrendamientos sobre varios archivos.)
 
 ## Valor de retorno
 

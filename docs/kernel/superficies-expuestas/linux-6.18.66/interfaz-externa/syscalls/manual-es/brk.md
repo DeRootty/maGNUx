@@ -85,7 +85,7 @@ Varios sistemas utilizan varios tipos para el argumento de `sbrk()`. Común son 
 
 ### Diferencias de biblioteca/canal C
 
-El valor de retorno descrito anteriormente para `brk()` es el comportamiento proporcionado por la función de envoltura glibc para la llamada al sistema Linux `brk()`. (En la mayoría de las implementaciones, el valor de retorno de `brk()` es el mismo; este valor de retorno también se especificó en SUSv2.) Sin embargo, la llamada actual del sistema Linux devuelve el nuevo programa de ruptura en el éxito. La función de envoltura glibc hace algún trabajo (es decir, comprueba si el nuevo descanso es menor que `addr`) para proporcionar los valores de retorno 0 y -1 descritos anteriormente.
+El valor de retorno descrito anteriormente para `brk()` corresponde al comportamiento de la función envoltorio de glibc para la llamada al sistema `brk()` de Linux. (En la mayoría de las demás implementaciones, el valor de retorno de `brk()` es el mismo; SUSv2 también lo especificaba.) Sin embargo, la llamada al sistema de Linux devuelve el nuevo límite del segmento de datos del programa (program break) en caso de éxito. En caso de fallo devuelve el límite actual. El envoltorio de glibc comprueba si el nuevo límite es menor que `addr` para proporcionar los valores de retorno 0 y -1 descritos antes.
 
 En Linux, `sbrk()` se implementa como una función de biblioteca que utiliza la llamada al sistema `brk()`, y hace algunos libros internos para que pueda devolver el antiguo valor de rotura.
 

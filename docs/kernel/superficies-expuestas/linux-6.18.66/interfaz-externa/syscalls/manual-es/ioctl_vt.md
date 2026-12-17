@@ -29,7 +29,7 @@ Las siguientes operaciones `ioctl(2)` específicas para Linux son compatibles co
 
 `VT_OPENQRY`
 
-: Devuelve la primera consola disponible (no abierta). `argp` apunta a un `int` que se fija al número de vt (1 ANTE= ``argp* ANTE= `MAX_NR_CONSOLES`).
+: Devuelve la primera consola disponible (no abierta). `argp` apunta a un `int` que se establece al número del terminal virtual (`1 <= *argp <= MAX_NR_CONSOLES`).
 
 `VT_GETMODE`
 
@@ -91,7 +91,7 @@ struct vt_stat {
 
 `VT_ACTIVATE`
 
-: Cambiar a vt `argp` (1 ANTE= `argp` ANTE= `MAX_NR_CONSOLES`).
+: Cambia al terminal virtual `argp` (`1 <= argp <= MAX_NR_CONSOLES`).
 
 `VT_WAITACTIVE`
 

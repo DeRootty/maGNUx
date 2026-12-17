@@ -71,7 +71,7 @@ struct sigaction {
 };
 ```
 
-En algunas arquitecturas se involucra un sindicato: no se asigne a `sa_handler` y `sa_sigaction`.
+En algunas arquitecturas interviene una unión (`union`): no asigne valores simultáneamente a `sa_handler` y `sa_sigaction`.
 
 El campo `sa_restorer` no está destinado a uso de la aplicación. (`POSIX` no especifica un campo `sa_restorer`.) Algunos detalles adicionales del propósito de este campo se pueden encontrar en `sigreturn(2)`.
 
@@ -127,7 +127,7 @@ Si `SA_SIGINFO` se especifica en `sa_flags`, entonces `sa_sigaction` (en lugar d
 
 `SA_RESTORER`
 
-: Esta indicador es utilizada por las bibliotecas C para indicar que el campo `sa_restorer` contiene la dirección de una "squeolina de firma". Ver `sigreturn(2)` para más detalles.
+: No está destinado al uso por aplicaciones. Este indicador lo utilizan bibliotecas C para indicar que el campo `sa_restorer` contiene la dirección de un «trampolín de señales». Véase `sigreturn(2)` para más detalles.
 
 `SA_SIGINFO` (desde Linux 2.2)
 
@@ -337,7 +337,7 @@ Para una señal regular, la siguiente lista muestra los valores que se pueden co
 
 `SI_SIGIO`
 
-: Queued `SIGIO` (sólo hasta Linux 2.2; desde Linux 2.4 en adelante `SIGIO`/`SIGPOLL` llena `si_code` como se describe a continuación).
+: `SIGIO` encolada (solo hasta Linux 2.2; desde Linux 2.4, `SIGIO`/`SIGPOLL` rellena `si_code` como se describe a continuación).
 
 `SI_TKILL` (desde Linux 2.4.19)
 
@@ -419,7 +419,7 @@ Los siguientes valores se pueden colocar en `si_code` para una señal `SIGFPE`:
 
 : Excepción de punto flotante no diagnosticada.
 
-`FPE_CONDTRAP` (`PARISC` only)
+`FPE_CONDTRAP` (solo PARISC)
 
 : Trampa con condición.
 
@@ -441,25 +441,25 @@ Los siguientes valores se pueden colocar en `si_code` para una señal `SIGSEGV`:
 
 : El acceso fue denegado por las llaves de protección de memoria. Ver `pkeys(7)`. La clave de protección que se aplicó a este acceso está disponible a través de `si_pkey`.
 
-`SEGV_ACCADI` (desde Linux 4.17; `SPARC`s)
+`SEGV_ACCADI` (desde Linux 4.17; solo SPARC)
 
 : Datos de aplicación Integridad no activada para objeto mapeado.
 
-`SEGV_ADIDERR` (desde Linux 4.17; `SPARC`s)
+`SEGV_ADIDERR` (desde Linux 4.17; solo SPARC)
 
 : Descomposición de errores de detección de corrupción de memoria.
 
-`SEGV_ADIPERR` (desde Linux 4.17; `SPARC`s)
+`SEGV_ADIPERR` (desde Linux 4.17; solo SPARC)
 
 : Precisa de detección de corrupción de memoria.
 
-`SEGV_MTEAERR` (desde Linux 5.10; `ARM`s)
+`SEGV_MTEAERR` (desde Linux 5.10; solo ARM)
 
 : Error de extensión de etiquetado de memoria asincrónico.
 
-`SEGV_MTESERR` (desde Linux 5.10; `ARM`s)
+`SEGV_MTESERR` (desde Linux 5.10; solo ARM)
 
-: Sincronía de la memoria Etiqueta Extensión de la extensión.
+: Excepción síncrona de la extensión de etiquetado de memoria (Memory Tagging Extension).
 
 `SEGV_CPERR` (desde Linux 6.10)
 
@@ -497,11 +497,11 @@ Los siguientes valores se pueden colocar en `si_code` para una señal `SIGTRAP`:
 
 : Trampa de traza de proceso.
 
-`TRAP_BRANCH` (desde Linux 2.4; `IA64`s)
+`TRAP_BRANCH` (desde Linux 2.4; solo IA64)
 
 : Proceso tomado trampa de rama.
 
-`TRAP_HWBKPT` (desde Linux 2.4; `IA64`s)
+`TRAP_HWBKPT` (desde Linux 2.4; solo IA64)
 
 : Punto de ruptura / punto de mira.
 
@@ -577,7 +577,7 @@ Los siguientes valores se pueden colocar en `si_code` para una señal `SIGSYS`:
 
 El siguiente valor se puede colocar en `si_code` para una señal `SIGEMT`:
 
-`EMT_TAGOVF` (`SPARC` only)
+`EMT_TAGOVF` (solo SPARC)
 
 : Rebosa de la etiqueta.
 
@@ -653,7 +653,7 @@ Vea `signal-safety(7)` para una lista de las funciones asinc-signal-safe que se 
 
 ### Indocumentados
 
-Antes de la introducción de `SA_SIGINFO`, también fue posible obtener información adicional sobre la señal. Esto se hizo proporcionando un manipulador de señal `sa_handler` con un segundo argumento de sigcontexto de tipo struct, que es la misma estructura que la que se pasa en el campo `uc_mcontext` de la estructura `ucontext` que se pasa (a través de un puntero) en el tercer argumento del manipulador `sa_sigaction`.
+Antes de introducirse `SA_SIGINFO`, también era posible obtener información adicional sobre la señal. Se hacía proporcionando un manejador de señales `sa_handler` con un segundo argumento de tipo `struct sigcontext`, la misma estructura que se pasa en el campo `uc_mcontext` de la estructura `ucontext` suministrada (mediante un puntero) en el tercer argumento del manejador `sa_sigaction`. Consulte las fuentes relevantes del kernel Linux para más detalles. Este uso es actualmente obsoleto.
 
 ## Fallos
 

@@ -66,7 +66,7 @@ Valores admisibles para `advice` incluyen:
 
 : Los datos especificados serán accesibles en un futuro próximo.
 
-: `POSIX_FADV_WILLNEED` inicia una lectura de la región especificada en el caché de la página. La cantidad de datos leídos puede ser reducida por el núcleo dependiendo de la carga de memoria virtual. (A pocos megabytes generalmente se satisfaga plenamente, y más es raramente útil.)
+: `POSIX_FADV_WILLNEED` inicia una lectura no bloqueante de la región especificada hacia la caché de páginas. El kernel puede reducir la cantidad de datos leídos según la carga de memoria virtual. (Normalmente se satisface por completo una solicitud de unos pocos megabytes; rara vez resulta útil solicitar más.)
 
 `POSIX_FADV_DONTNEED`
 

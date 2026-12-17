@@ -124,7 +124,7 @@ El argumento `remain` no se usa, e innecesario, cuando `flags` es `TIMER_ABSTIME
 
 `POSIX.1` especifica que después de cambiar el valor del `CLOCK_REALTIME` reloj a través de `clock_settime(2)`, el nuevo valor del reloj se utilizará para determinar el tiempo en el que un hilo bloqueado en un absoluto `clock_nanosleep()` se despertará; si el nuevo valor del reloj cae más allá del final del intervalo de sueño, entonces la llamada `clock_nanosleep()` regresará inmediatamente.
 
-`POSIX.1` especifica que cambiar el valor del `CLOCK_REALTIME` reloj a través de `clock_settime(2)` no tendrá efecto en un hilo que se bloquea en un pariente `clock_nanosleep()`.
+`POSIX.1` especifica que cambiar el valor del reloj `CLOCK_REALTIME` mediante `clock_settime(2)` no tendrá efecto sobre un hilo bloqueado en una llamada relativa a `clock_nanosleep()`.
 
 ## Véase también
 

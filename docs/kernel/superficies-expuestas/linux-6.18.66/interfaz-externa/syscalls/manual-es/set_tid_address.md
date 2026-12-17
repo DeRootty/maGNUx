@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/set_tid_address.2`; SHA-256 `a011f942ea15cd0562c7282efe
 
 ## Nombre
 
-`set_tid_address` - marcador de posición para la identificación de hilo
+`set_tid_address` — establecer el puntero al identificador de hilo
 
 ## Biblioteca
 

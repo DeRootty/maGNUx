@@ -89,7 +89,7 @@ Esta operación `ioctl(2)` devuelve 0 en éxito. En este caso, toda la zona fue 
 
 `ENOMEM`
 
-: No se pudo localizar la memoria necesaria para configurar las cartografías de la tabla de páginas.
+: Falló la asignación de la memoria necesaria para configurar los mapeos de las tablas de páginas.
 
 `ESRCH`
 

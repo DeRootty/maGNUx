@@ -24,7 +24,7 @@ int bdflush(int func, long data);
 
 ## Descripción
 
-Esta llamada al sistema se utiliza para convertir el proceso invocante en el daemon `bdflush`, o sintonizarlo, o desactivar los "antiguos búferes".
+Esta llamada al sistema se utilizaba para convertir el proceso invocante en el demonio `bdflush`, ajustar sus parámetros o vaciar los «búferes antiguos». Posteriormente perdió progresivamente toda esa funcionalidad.
 
 Vea `fs/buffer.c` en la versión del kernel que le interesa ver lo que realmente hace allí.
 

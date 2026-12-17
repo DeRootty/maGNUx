@@ -94,7 +94,7 @@ prctl(PR_SET_SECCOMP, SECCOMP_MODE_FILTER, args);
 
 : Después de instalar con éxito el programa de filtro, devuelva un nuevo descriptor de archivo de notificación de espacio-usuario. (La indicador de close-on-exec está establecida para el descriptor de archivo.) Cuando el filtro devuelve `SECCOMP_RET_USER_NOTIF` una notificación se enviará a este descriptor de archivos.
 
-: En la mayoría de un filtro seccomp usando el indicador `SECCOMP_FILTER_FLAG_NEW_LISTENER` se puede instalar para un hilo.
+: Como máximo puede instalarse un filtro seccomp que utilice el indicador `SECCOMP_FILTER_FLAG_NEW_LISTENER` por hilo.
 
 : Vea `seccomp_unotify(2)` para más detalles.
 
@@ -295,7 +295,7 @@ Los archivos del directorio `/proc/sys/kernel/seccomp` proporcionan información
 
 `actions_avail` (desde Linux 4.14)
 
-: Una lista de acciones de devolución de filtro seccomp en forma de cadena. El pedido, de izquierda a derecha, está disminuyendo el orden de precedencia. La lista representa el conjunto de acciones de retorno de filtro seccomp apoyadas por el núcleo.
+: Una lista ordenada de solo lectura de las acciones de retorno del filtro seccomp en forma de cadenas. De izquierda a derecha, el orden de precedencia es decreciente. La lista representa el conjunto de acciones de retorno del filtro seccomp que admite el kernel.
 
 `actions_logged` (desde Linux 4.14)
 
@@ -449,7 +449,7 @@ Hay varias sutilezas a considerar al aplicar filtros seccomp a un programa, incl
 
 •
 
-: El filtrado de Seccomp se basa en números de llamadas al sistema. Sin embargo, las aplicaciones normalmente no invocan directamente las llamadas al sistema, sino que en cambio llaman a las funciones de envoltura en la biblioteca C que a su vez invocan las llamadas al sistema.
+: El filtrado seccomp se basa en los números de las llamadas al sistema. Sin embargo, las aplicaciones no suelen invocar directamente las llamadas al sistema, sino funciones envoltorio de la biblioteca C, que a su vez invocan las llamadas al sistema. Por consiguiente, se debe tener presente lo siguiente:
 
 •
 

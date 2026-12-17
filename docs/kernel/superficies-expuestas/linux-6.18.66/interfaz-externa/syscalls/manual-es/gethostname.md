@@ -89,7 +89,7 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 ## Versiones
 
-SUSv2 garantiza que "los nombres de búsqueda se limitan a 255 bytes". `POSIX.1` garantiza que "los nombres de búsqueda (no incluyendo el byte null terminante) se limitan a `HOST_NAME_MAX` bytes".En Linux, `HOST_NAME_MAX` se define con el valor 64, que ha sido el límite desde Linux 1.0 (los núcleos más cercanos impusieron un límite de 8 bytes).
+SUSv2 garantiza que «los nombres de host están limitados a 255 bytes». POSIX.1 garantiza que «los nombres de host (sin contar el byte nulo final) están limitados a `HOST_NAME_MAX` bytes». En Linux, `HOST_NAME_MAX` está definido con valor 64, límite vigente desde Linux 1.0 (los kernels anteriores imponían un límite de 8 bytes).
 
 ### Diferencias de biblioteca/canal C
 

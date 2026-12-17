@@ -39,7 +39,7 @@ Para acceder al objeto de montaje fuente o al punto de montaje de destino, no se
 
 El proceso invocante debe tener la capacidad `CAP_SYS_ADMIN` para mover o adjuntar un objeto de montaje.
 
-Como con los argumentos "\a()" llamadas del sistema, `move_mount()` utiliza elfrom_dirfd y `to_dirfd` en conjunto con los argumentos `from_path` y `to_path`* para determinar la fuente y los objetos de destino en los que opera (respectivamente), de la siguiente manera:
+Como las llamadas al sistema de la familia `*at()`, `move_mount()` utiliza `from_dirfd` y `to_dirfd` junto con `from_path` y `to_path` para determinar, respectivamente, los objetos de origen y destino sobre los que operar, de la manera siguiente:
 
 •
 

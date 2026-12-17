@@ -86,7 +86,7 @@ En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
 
 `ENOMEM`
 
-: No se pudo localizar la memoria para las entradas de la tabla de páginas.
+: Falló la asignación de memoria para las entradas de la tabla de páginas.
 
 `ESRCH`
 

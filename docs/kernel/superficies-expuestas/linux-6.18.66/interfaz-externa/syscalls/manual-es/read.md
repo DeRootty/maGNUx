@@ -93,7 +93,7 @@ SVr4, 4.3BSD, `POSIX.1`-2001.
 
 ## Notas
 
-En Linux, `read()` (y llamadas similares) se transferirá a la mayoría de `0x7ffff000` (2,147,479,552) bytes, devolviendo el número de bytes realmente transferidos. (Esto es cierto tanto en los sistemas 32-bit como en los 64-bit).
+En Linux, `read()` (y llamadas similares) transfiere como máximo `0x7ffff000` (2.147.479.552) bytes, y devuelve el número de bytes realmente transferidos. (Esto vale para sistemas tanto de 32 como de 64 bits.)
 
 En `NFS` sistemas de archivos, leer pequeñas cantidades de datos actualizará el timetamp sólo la primera vez, las llamadas posteriores pueden no hacerlo. Esto es causado por el caching de atributo lateral del cliente, porque la mayoría si no todos los clientes `NFS` salen `st_atime` (último tiempo de acceso al archivo) actualizaciones al servidor, y el lado del cliente lee satisfecho desde el cache del cliente no causará actualizaciones `st_atime` en el servidor ya que no hay lecturas del lado del servidor. `UNIX` semantics se puede obtener desactivando el caché de atributos lado cliente, pero en la mayoría de las situaciones esto aumentará sustancialmente la carga del servidor y disminuirá el rendimiento.
 

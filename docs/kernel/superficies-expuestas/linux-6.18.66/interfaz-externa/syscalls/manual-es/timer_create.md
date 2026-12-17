@@ -91,7 +91,7 @@ El campo `sevp.sigev_notify` puede tener los siguientes valores:
 
 `SIGEV_SIGNAL`
 
-: En el momento de expiración, generar la señal `sigev_signo` para el proceso. Ver `sigevent(3type)` para detalles generales. El campo `si_code` de la estructura `siginfo_t` se establecerá a `SI_TIMER`. En cualquier momento, a la mayoría de la señal se le solicita un temporizador dado; ver `timer_getoverrun(2)` para más detalles.
+: Cuando vence el temporizador, genera la señal `sigev_signo` para el proceso. Véase `sigevent(3type)` para los detalles generales. El campo `si_code` de la estructura `siginfo_t` se establece en `SI_TIMER`. En cualquier momento, se encola como máximo una señal en el proceso para un temporizador dado; véase `timer_getoverrun(2)` para más detalles.
 
 `SIGEV_THREAD`
 

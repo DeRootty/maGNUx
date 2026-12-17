@@ -1,0 +1,80 @@
+[
+  {
+    "file": "resultados-01.json",
+    "pages": 26,
+    "first": "_llseek.md",
+    "last": "create_module.md"
+  },
+  {
+    "file": "resultados-02.json",
+    "pages": 34,
+    "first": "delete_module.md",
+    "last": "getpid.md"
+  },
+  {
+    "file": "resultados-03.json",
+    "pages": 39,
+    "first": "getpriority.md",
+    "last": "madvise.md"
+  },
+  {
+    "file": "resultados-04.json",
+    "pages": 25,
+    "first": "mbind.md",
+    "last": "nice.md"
+  },
+  {
+    "file": "resultados-05.json",
+    "pages": 11,
+    "first": "open.md",
+    "last": "pipe.md"
+  },
+  {
+    "file": "resultados-06.json",
+    "pages": 28,
+    "first": "pivot_root.md",
+    "last": "sched_setaffinity.md"
+  },
+  {
+    "file": "resultados-07.json",
+    "pages": 30,
+    "first": "sched_setattr.md",
+    "last": "shutdown.md"
+  },
+  {
+    "file": "resultados-08.json",
+    "pages": 28,
+    "first": "sigaction.md",
+    "last": "time.md"
+  },
+  {
+    "file": "resultados-09.json",
+    "pages": 42,
+    "first": "timer_create.md",
+    "last": "UFFDIO_POISON.md"
+  },
+  {
+    "file": "resultados-10.json",
+    "pages": 73,
+    "first": "UFFDIO_MOVE.md",
+    "last": "PR_SET_FP_MODE.md"
+  },
+  {
+    "file": "resultados-11.json",
+    "pages": 73,
+    "first": "PR_SET_FPEXC.md",
+    "last": "IP_TTL.md"
+  },
+  {
+    "file": "resultados-12.json",
+    "pages": 70,
+    "first": "IP_TRANSPARENT.md",
+    "last": "FS_IOC_SETFLAGS.md"
+  },
+  {
+    "file": "resultados-13.json",
+    "pages": 15,
+    "first": "ioctl_fsmap.md",
+    "last": "dqblk.md"
+  }
+]

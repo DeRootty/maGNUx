@@ -32,7 +32,7 @@ int fsconfig(int fd, unsigned int cmd,
 
 La llamada al sistema `fsconfig()` forma parte de la suite de instalaciones de montaje basadas en archivos descriptores en Linux.
 
-`fsconfig()` se utiliza para suministrar parámetros a y emitir comandos contra el contexto de configuración del sistema de archivos asociado con el descriptor de archivos `fd`. Los contextos de configuración del sistema de archivos se pueden crear con `fsopen(2)` o ser instantáneas desde una instancia extant filesystem con `fspick(2)`.
+`fsconfig()` sirve para proporcionar parámetros y emitir órdenes sobre el contexto de configuración del sistema de archivos asociado al descriptor `fd`. Los contextos de configuración pueden crearse con `fsopen(2)` o instanciarse a partir de una instancia de sistema de archivos existente mediante `fspick(2)`.
 
 El argumento `cmd` indica el comando a ser emitido. Algunos comandos suministran parámetros al contexto (equivalente a opciones de montaje especificadas con `mount(8)`), mientras que otros son meta-operaciones en el contexto del sistema de archivos. La lista de valores válidos `cmd` son:
 

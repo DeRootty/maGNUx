@@ -105,11 +105,11 @@ En Linux 3.19 se aplican los siguientes límites:
 
 Al leer desde la fuente `urandom` (`GRND_RANDOM` no está set), `getrandom()` bloqueará hasta que se haya inicializado la piscina entropía (a menos que se especifique el indicador `GRND_NONBLOCK`). Si se solicita leer un gran número de bytes (más que 256), `getrandom()` bloqueará hasta que esos bytes hayan sido generados y transferidos de memoria del núcleo a `buf`. Al leer desde la fuente `random` (`GRND_RANDOM` está activada), `getrandom()` bloqueará hasta que algunos bytes aleatorios estén disponibles (a menos que se especifique el indicador `GRND_NONBLOCK`).
 
-El comportamiento cuando una llamada a `getrandom()` que se bloquea mientras se lee desde la fuente `urandom` es interrumpida por un manipulador de señal depende del estado de inicialización del buffer entropy y del tamaño de la solicitud, `size`. Si la entropía no se inicializa todavía, entonces la llamada falla con el error `EINTR`. Si se ha inicializado la piscina entropy y el tamaño de la solicitud es grande (`size` √≥ 256), la llamada tiene éxito, devolviendo un búfer parcialmente lleno, o falla con el error `EINTR`. Si la piscina entropy ha sido inicializada y el tamaño de la solicitud es pequeño (`size` <= 256), entonces `getrandom()` no fallará con `EINTR`.
+El comportamiento cuando un manejador de señales interrumpe una llamada a `getrandom()` bloqueada mientras lee de la fuente `urandom` depende del estado de inicialización del búfer de entropía y del tamaño de la solicitud, `size`. Si la entropía aún no se ha inicializado, la llamada falla con `EINTR`. Si la reserva de entropía está inicializada y la solicitud es grande (`size > 256`), la llamada tiene éxito devolviendo un búfer parcialmente lleno, o falla con `EINTR`. Si la reserva está inicializada y la solicitud es pequeña (`size <= 256`), `getrandom()` no fallará con `EINTR`; devolverá todos los bytes solicitados.
 
 Al leer de la fuente `random`, bloquear las solicitudes de cualquier tamaño puede ser interrumpido por un manipulador de señal (la llamada falla con el error `EINTR`).
 
-Utilizar `getrandom()` para leer pequeños búferes (traducido= 256 bytes) de la fuente `urandom` es el modo preferido de uso.
+El modo de uso preferido de `getrandom()` es leer búferes pequeños (`<= 256` bytes) de la fuente `urandom`.
 
 El tratamiento especial de los pequeños valores de `size` fue diseñado para la compatibilidad con el `getentropy(3)` de OpenBSD, que hoy es apoyado por glibc.
 

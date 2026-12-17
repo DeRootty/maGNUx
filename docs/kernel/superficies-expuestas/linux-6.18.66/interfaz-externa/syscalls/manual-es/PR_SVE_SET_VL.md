@@ -53,7 +53,7 @@ Además, los otros bits de `val` deben ser fijados a una de las siguientes combi
 
 En todos los casos, se cancela cualquier cambio aplazado que haya sido previamente pendiente.
 
-En cuanto al éxito, se devuelve un valor no negativo que describe el `selected` configuración. `PR_SVE_SET_VL_ONEXEC` se incluyó en `val`, entonces la configuración descrita por el valor de retorno tendrá efecto en el siguiente `execve(2)`. De lo contrario, la configuración ya está en vigor cuando la `PR_SVE_SET_VL` la llamada regresa. En cualquier caso, el valor se codifica de la misma manera que el valor de retorno `PR_SVE_GET_VL`. Tenga en cuenta que no hay un indicador explícita en el valor de retorno correspondiente a `PR_SVE_SET_VL_ONEXEC`.
+En caso de éxito, se devuelve un valor no negativo que describe la configuración seleccionada. Si `PR_SVE_SET_VL_ONEXEC` estaba incluido en `val`, la configuración descrita por el retorno surtirá efecto en el siguiente `execve(2)`. De lo contrario, la configuración ya está en vigor cuando retorna la llamada `PR_SVE_SET_VL`. En ambos casos, el valor se codifica igual que el retorno de `PR_SVE_GET_VL`. No hay indicador explícito en el valor de retorno que corresponda a `PR_SVE_SET_VL_ONEXEC`.
 
 La configuración (incluyendo cualquier cambio aplazado pendiente) se hereda a través de `fork(2)` y `clone(2)`.
 

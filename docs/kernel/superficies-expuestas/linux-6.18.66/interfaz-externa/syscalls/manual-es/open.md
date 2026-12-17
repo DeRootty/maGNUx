@@ -100,7 +100,7 @@ La lista completa de indicadores de creación de archivos y indicadores de estad
 
 : La propiedad del grupo (identidad del grupo) del nuevo archivo se establece ya sea en el ID del grupo efectivo del proceso (System V semantics) o en el ID del grupo del directorio padre (`BSD` semantics). En Linux, el comportamiento depende de si el bit del modo set-group-ID se establece en el directorio padre: si ese bit está establecido, entonces se aplican `BSD` semántica; de lo contrario, semántica del sistema V se aplican. Para algunos sistemas de archivos, el comportamiento también depende de las opciones de montaje `bsdgroups` y `sysvgroups` descritas en `mount(8)`.
 
-: El argumento `mode` especifica los bits de modo de archivo que se aplicarán cuando se crea un nuevo archivo. Si no se especifica `O_CREAT` ni `O_TMPFILE` en `flags`, entonces `mode` es ignorado (y por lo tanto se puede especificar como 0, o simplemente omitido).El argumento `mode` debe ser suministrado si `O_CREAT` o `O_TMPFILE` se especifica en `flags`; si no se suministra el archivo arbitrario, algunos modos se aplicarán
+: El argumento `mode` especifica los bits de modo de archivo que se aplicarán al crear un archivo nuevo. Si en `flags` no se especifica ni `O_CREAT` ni `O_TMPFILE`, se ignora `mode` (por tanto puede indicarse como 0 o simplemente omitirse). Debe proporcionarse `mode` si `flags` contiene `O_CREAT` o `O_TMPFILE`; de no proporcionarse, se utilizarán algunos bytes arbitrarios de la pila como modo del archivo.
 
 : El modo efectivo es modificado por `umask` del proceso de la manera habitual: en ausencia de un `ACL` predeterminado, el modo del archivo creado es (mode & ~umask).
 
@@ -230,7 +230,7 @@ La lista completa de indicadores de creación de archivos y indicadores de estad
 
 `O_NONBLOCK` o `O_NDELAY`
 
-: Cuando sea posible, el archivo se abre en modo de bloqueo. Ni la `open()` ni ninguna operación posterior de I/O en el descriptor de archivo que se devuelve hará que el proceso invocante espere.
+: Siempre que sea posible, el archivo se abre en modo no bloqueante. Ni `open()` ni ninguna operación de E/S posterior sobre el descriptor devuelto harán esperar al proceso invocante.
 
 : Tenga en cuenta que el ajuste de esta indicador no tiene efecto en la operación de `poll(2)`, `select(2)`, `epoll(7)`, y similar, ya que esas interfaces simplemente informan al callador sobre si un descriptor de archivos está "listo", lo que significa que una operación I/O realizada en el descriptor de archivos con el indicador `O_NONBLOCK` `clear` no bloquearía.
 
@@ -572,7 +572,7 @@ La opción `POSIX.1`-2008 "synchronized I/O" especifica diferentes variantes de 
 
 Linux implementa `O_SYNC` y `O_DSYNC`, pero no `O_RSYNC`. Algo incorrecto, glibc define `O_RSYNC` para tener el mismo valor que `O_SYNC`. (`O_RSYNC` se define en el fichero encabezado Linux `<asm/fcntl.h>` en HP PA-`RISC`, pero no se utiliza.)
 
-`O_SYNC` proporciona una terminación sincronizada de integridad I/O `file`, lo que significa que las operaciones de escritura cambiarán los datos y todos los metadatos asociados al hardware subyacente. `O_DSYNC` proporciona una integridad sincronizada I/O `data`, es decir, las operaciones de escritura se desplazarán los datos al hardware subyacente, pero sólo se eliminarán las actualizaciones de metadatos que se requieren para permitir una operación posterior lectura para completar con éxito.
+`O_SYNC` proporciona finalización sincronizada de E/S con integridad del archivo, lo que significa que las operaciones de escritura vuelcan los datos y todos los metadatos asociados al hardware subyacente. `O_DSYNC` proporciona finalización sincronizada de E/S con integridad de los datos: las escrituras vuelcan los datos al hardware, pero solo las actualizaciones de metadatos necesarias para que una lectura posterior pueda completarse correctamente. La finalización con integridad de datos puede reducir el número de operaciones de disco requeridas por aplicaciones que no necesitan las garantías de integridad del archivo.
 
 Para entender la diferencia entre los dos tipos de terminación, considere dos piezas de metadatos de archivo: el archivo última modificación timestamp (`st_mtime`) y la longitud del archivo. Todas las operaciones de escritura actualizarán el último tiempo de modificación del archivo, pero sólo escribe que añadir datos al final del archivo cambiará la longitud del archivo. El último tempo de modificación no es necesario para asegurar que una lectura completa con éxito, pero la longitud del archivo es. Así, `O_DSYNC` sólo garantizaría la descarga de actualizaciones a los metadatos de longitud de archivo (donde como `O_SYNC` también siempre se eliminarían los últimos metadatos de tempestad de modificación).
 
@@ -704,7 +704,7 @@ Si no hay ninguna de las anteriores disponibles, entonces las restricciones dire
 blockdev --getss
 ```
 
-`O_DIRECT` I/Os nunca debe ejecutarse simultáneamente con la llamada al sistema `fork(2)`, si el amortiguador de memoria es un mapeo privado (es decir, cualquier asignación creada con el indicador `mmap(2)``MAP_PRIVATE`; esto incluye la memoria asignada en el montón y los buffers asignados estaticamente). Cualquier tal I/Os, ya sea enviado a través de una interfaz de I/O asincrónica o desde otro hilo en el proceso, debe ser completado antes `fork(2)` El incumplimiento puede dar lugar a la corrupción de datos y a un comportamiento indefinido en los procesos padres e hijos. Esta restricción no se aplica cuando el amortiguador de memoria para el proceso de los padres y los niños. `O_DIRECT` I/Os fue creado usando `shmat(2)` o `mmap(2)` con el `MAP_SHARED` indicador. Tampoco se aplica esta restricción cuando se ha aconsejado el búfer de memoria como `MADV_DONTFORK` con `madvise(2)`, asegurando que no esté disponible para el niño después de `fork(2)`.
+Las operaciones de E/S con `O_DIRECT` nunca deben ejecutarse simultáneamente con la llamada al sistema `fork(2)` si el búfer es un mapeo privado (es decir, cualquier mapeo creado mediante `mmap(2)` con `MAP_PRIVATE`, lo que incluye memoria asignada en el montón y búferes asignados estáticamente). Esas operaciones, ya sean solicitadas mediante una interfaz de E/S asíncrona o desde otro hilo del proceso, deben completarse antes de invocar `fork(2)`. De no hacerlo, pueden producirse corrupción de datos y comportamiento indefinido en el padre y el hijo. La restricción no se aplica si el búfer para la E/S con `O_DIRECT` se creó con `shmat(2)` o con `mmap(2)` y `MAP_SHARED`. Tampoco se aplica si se indicó `MADV_DONTFORK` para el búfer mediante `madvise(2)`, asegurando que no estará disponible para el hijo después de `fork(2)`.
 
 La indicador `O_DIRECT` fue introducida en `SGI` `IRIX`, donde tiene restricciones de alineación similares a las de Linux 2.4. `IRIX` también tiene una llamada `fcntl(2)` para pedir alineaciones apropiadas, y tamaños. FreeBSD 4.x introdujo un indicador del mismo nombre, pero sin restricciones de alineación.
 
