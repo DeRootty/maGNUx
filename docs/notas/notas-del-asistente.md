@@ -766,3 +766,14 @@ En cada revisión anotar fecha, conversaciones y versiones realmente examinadas,
 **Estado y evidencia:** exposición exclusivamente conceptual; extractos recuperados, sin nueva autorización de promoción ni ensayo.
 
 **Registro 16-12-2026:** cotejadas NA-0066–NA-0068 ya publicadas; añadidas NA-0069–NA-0070. Base: d397fd3069ddca4bf3c5b0a2283c4fd3844efb73. Recuperación parcial de conversaciones del 15-12; sin acceso a Alfazeth ni a transcripciones completas. Las alusiones recuperadas a dominio, campo, información y frontera no permiten reconstruir con precisión nuevas relaciones ni premisas; se reserva su eventual registro. No se alteran postulados ni prioridades.
+
+### NA-0071 — Continuidad identitaria ante cambios de identificador público
+
+**Fecha y procedencia:** 16-12-2026, diálogo directo sobre políticas de nombres de usuario en una plataforma externa.
+**Premisa del autor:** cuestiona la rigidez del cambio de nombre y plantea posibles dependencias entre identificadores y relaciones de bases de datos; la causa concreta es una hipótesis, no un hecho acreditado.
+**I y rectificación:** aplicación de NA-0066 a un servicio de cuentas: separar identificador interno estable, identificador público modificable, nombre visible y fecha de constitución. Las relaciones internas podrían referenciar la clave estable sin exigir la extinción de la identidad al cambiar el nombre público. Los cambios podrían quedar sujetos a condiciones de trazabilidad y prevención de suplantación; distinguir continuidad de la identidad y continuidad de sus referencias externas.
+**Conexiones:** NA-0066, por la distinción entre identidad y puntero de interacción; NA-0067, por los límites de inferir atributos sin evidencia suficiente; [manifiesto](../manifesto/01-manifiesto.md), como marco conceptual, no como especificación de cuentas.
+**Límites:** no se conoce la arquitectura interna de la plataforma ni se acredita manipulación de antigüedad, intención comercial o defecto de base de datos. Una clave estable no resuelve por sí sola enlaces, menciones, cachés, moderación ni abuso. No se prescribe un esquema de almacenamiento para Zalty ni se identifica la clave con la totalidad de la hélice.
+**Estado y evidencia:** inferencia del asistente recuperada del diálogo directo del 16-12; pendiente de validación del autor y contraste técnico, sin ensayo. Se omiten datos de cuenta y circunstancias personales.
+
+**Registro 17-12-2026:** añadida NA-0071 como aplicación concreta, sin duplicar NA-0066. Recuperación parcial; no se dispone de conversaciones completas de Alfazeth. No se alteran postulados ni prioridades.
