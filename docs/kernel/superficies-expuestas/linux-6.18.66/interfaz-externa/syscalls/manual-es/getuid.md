@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/getuid.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. La comparación contextual con el original, incluida la sinopsis y todas las secciones, se registra en el [cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1993, Rickard E. Faith <faith@cs.unc.edu>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -31,7 +31,7 @@ uid_t geteuid(void);
 
 `getuid()` devuelve el ID de usuario real del proceso invocante.
 
-`geteuid()` devuelve el ID de usuario eficaz del proceso invocante.
+`geteuid()` devuelve el ID de usuario efectivo del proceso invocante.
 
 ## Errores
 
@@ -47,9 +47,9 @@ Estas funciones siempre son exitosas y nunca modifican `errno`.
 
 En `UNIX` V6 la llamada `getuid()` devolvió `(euid << 8) + uid`. `UNIX` V7 presentó llamadas separadas `getuid()` y `geteuid()`.
 
-Las llamadas originales de Linux `getuid()` y `geteuid()` solo soportaban 16-bit IDs de usuario. Posteriormente, Linux 2.4 agregó `getuid32()` y `geteuid32()`, apoyando 32-bit IDs. Las funciones glibc `getuid()` y `geteuid()` envolvper se ocupan de manera transparente de las variaciones en las versiones del kernel.
+Las llamadas originales de Linux `getuid()` y `geteuid()` solo soportaban 16-bit IDs de usuario. Posteriormente, Linux 2.4 añadió `getuid32()` y `geteuid32()`, con soporte para identificadores de 32 bits. Las funciones envoltorio `getuid()` y `geteuid()` de glibc gestionan de forma transparente las variaciones entre versiones del kernel.
 
-En Alfa, en lugar de un par de `getuid()` y `geteuid()` llamadas de sistema, un solo `getxuid()` sistema llamada se proporciona, que devuelve un par de UIDs reales y eficaces. `getuid()` y `geteuid()` las funciones de envoltura transparentemente se ocupan de esto. `syscall(2)` para detalles sobre el registro de mapas.
+En la arquitectura Alpha, en lugar de las dos llamadas al sistema `getuid()` y `geteuid()`, se proporciona una sola llamada `getxuid()`, que devuelve el par de UID real y efectivo. Las funciones envoltorio de glibc `getuid()` y `geteuid()` gestionan esta diferencia de forma transparente. Véase `syscall(2)` para los detalles de la asignación de registros.
 
 ## Véase también
 

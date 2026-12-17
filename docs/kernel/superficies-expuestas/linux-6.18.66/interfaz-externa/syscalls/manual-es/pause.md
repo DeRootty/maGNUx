@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/pause.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. La comparación contextual con el original, incluida la sinopsis y todas las secciones, se registra en el [cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1992, Drew Eckhardt <drew@cs.colorado.edu>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -28,17 +28,17 @@ int pause(void);
 
 ## Descripción
 
-`pause()` hace que el proceso invocante (o el hilo) duerma hasta que se entrega una señal que termina el proceso o causa la invocación de una función de captación de señales.
+`pause()` hace que el proceso invocante (o el hilo) quede dormido hasta recibir una señal que termine el proceso o provoque la invocación de un manejador de señales.
 
 ## Valor de retorno
 
-`pause()` solo regresa cuando se detectó una señal y la función de captación de señales regresó. En este caso, `pause()` vuelve -1, y `errno` se establece a `EINTR`.
+`pause()` solo retorna cuando se ha capturado una señal y el manejador de señales ha retornado. En este caso devuelve -1 y establece `errno` a `EINTR`.
 
 ## Errores
 
 `EINTR`
 
-: una señal fue atrapada y la función de captación de señales regresó.
+: se capturó una señal y el manejador de señales retornó.
 
 ## Estándares
 

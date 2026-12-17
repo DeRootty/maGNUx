@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/getpid.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. La comparación contextual con el original, incluida la sinopsis y todas las secciones, se registra en el [cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1993, Rickard E. Faith <faith@cs.unc.edu>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/getpid.2`; SHA-256 `86568323c256d0ccb10789b9972eb35c16c
 
 ## Nombre
 
-`getpid, getppid` - conseguir identificación de procesos
+`getpid, getppid` - obtener identificadores de proceso
 
 ## Biblioteca
 
@@ -29,9 +29,9 @@ pid_t getppid(void);
 
 ## Descripción
 
-`getpid()` devuelve el proceso ID (`PID`) del proceso invocante. (Esto es usado a menudo por rutinas que generan nombres de archivo temporales únicos.)
+`getpid()` devuelve el identificador de proceso (`PID`) del proceso invocante. (Esto es usado a menudo por rutinas que generan nombres de archivo temporales únicos.)
 
-`getppid()` devuelve el ID de proceso del padre del proceso invocante. Esto será el ID del proceso que creó este proceso utilizando `fork()`, o, si ese proceso ya ha terminado, el ID del proceso al que se ha reencarnado este proceso (ya sea `init(1)` o un proceso "subreaper" definido a través de la operación `prctl(2)` `PR_SET_CHILD_SUBREAPER`).
+`getppid()` devuelve el ID de proceso del padre del proceso invocante. Esto será el ID del proceso que creó este proceso utilizando `fork()`, o, si ese proceso ya ha terminado, el ID del proceso al que ha sido reasignado como hijo el proceso invocante (ya sea `init(1)` o un proceso "subreaper" definido a través de la operación `prctl(2)` `PR_SET_CHILD_SUBREAPER`).
 
 ## Errores
 
@@ -39,7 +39,7 @@ Estas funciones siempre tienen éxito.
 
 ## Versiones
 
-En Alfa, en lugar de un par de `getpid()` y `getppid()` llamadas de sistema, un solo `getxpid()` sistema llamada se proporciona, que devuelve un par de `PID` y padres `PID`. El glibc `getpid()` y `getppid()` las funciones de envoltura transparentemente se ocupan de esto. `syscall(2)` para detalles sobre el registro de mapas.
+En la arquitectura Alpha, en lugar de las dos llamadas al sistema `getpid()` y `getppid()`, se proporciona una sola llamada `getxpid()` que devuelve el par formado por el PID propio y el PID del padre. Las funciones envoltorio `getpid()` y `getppid()` de glibc gestionan esta diferencia de forma transparente. Véase `syscall(2)` para los detalles de la asignación de registros.
 
 ## Estándares
 
@@ -49,17 +49,17 @@ En Alfa, en lugar de un par de `getpid()` y `getppid()` llamadas de sistema, un 
 
 4.3BSD, SVr4, `POSIX.1`-1988.
 
-### Diferencias de biblioteca/canal C
+### Diferencias entre la biblioteca C y el kernel
 
-De glibc 2.3.4 hasta e incluyendo glibc 2.24, la función de envoltura de glibc `getpid()` PIDs en caché, con el objetivo de evitar llamadas adicionales del sistema cuando un proceso llama `getpid()` Normalmente, este caché era invisible, pero su correcto funcionamiento dependía del apoyo en las funciones de envoltura para `fork(2)`, `vfork(2)`, y `clone(2)`: si una aplicación pasa por alto los envoltorios glibc para estas llamadas al sistema utilizando `syscall(2)`, entonces una llamada a `getpid()` en el niño devolvería el valor equivocado (para ser preciso: devolvería el `PID` del proceso padre). Además, hubo casos en los que `getpid()` podría devolver el valor equivocado incluso cuando invocando `clone(2)` a través de la función de envoltorio glibc. (Para una discusión de uno de estos casos, ver `BUGS` en `clone(2)`.) Además, la complejidad del código de calibching había sido la fuente de años.
+Desde glibc 2.3.4 hasta glibc 2.24 inclusive, la función envoltorio `getpid()` de glibc almacenaba los PID en caché para evitar llamadas al sistema adicionales cuando un proceso invocaba repetidamente `getpid()`. Normalmente esta caché era transparente, pero su funcionamiento correcto dependía del soporte en los envoltorios de `fork(2)`, `vfork(2)` y `clone(2)`: si una aplicación los eludía usando `syscall(2)`, una llamada a `getpid()` en el hijo devolvía un valor incorrecto (concretamente, el PID del padre). También hubo casos en que `getpid()` podía devolver un valor incorrecto incluso invocando `clone(2)` mediante el envoltorio de glibc (véase la sección FALLOS de `clone(2)`). Además, la complejidad del código de caché había sido fuente de varios errores en glibc a lo largo de los años.
 
-Debido a los problemas mencionados, ya que glibc 2.25, se elimina el `PID` cache: llamadas a `getpid()` siempre invocan la llamada al sistema real, en lugar de devolver un valor caché.
+Debido a estos problemas, desde glibc 2.25 se ha eliminado la caché de PID: las llamadas a `getpid()` invocan siempre la llamada real al sistema en lugar de devolver un valor almacenado en caché.
 
 ## Notas
 
-Si el padre del destinatario está en un espacio de nombres `PID` diferente (ver `pid_namespaces(7)`), `getppid()` devuelve 0.
+Si el padre del invocante está en un espacio de nombres `PID` diferente (ver `pid_namespaces(7)`), `getppid()` devuelve 0.
 
-Desde una perspectiva del núcleo, el `PID` (que es compartido por todos los hilos en un proceso multitelecho) es a veces también conocido como el grupo de hilo ID (`TGID`). Esto contrasta con el ID de hilo del núcleo (`TID`), que es único para cada hilo. Para más detalles, consulte `gettid(2)` y la discusión de el indicador `CLONE_THREAD` en `clone(2)`.
+Desde el punto de vista del kernel, el PID (compartido por todos los hilos de un proceso multihilo) se conoce también a veces como identificador de grupo de hilos (TGID). Esto contrasta con el identificador de hilo del kernel (TID), que es único para cada hilo. Para más detalles, consulte `gettid(2)` y la discusión de el indicador `CLONE_THREAD` en `clone(2)`.
 
 ## Véase también
 

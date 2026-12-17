@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/chdir.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. La comparación contextual con el original, incluida la sinopsis y todas las secciones, se registra en el [cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1992, Drew Eckhardt <drew@cs.colorado.edu>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -27,7 +27,7 @@ int chdir(const char *path);
 int fchdir(int fd);
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
+Requisitos de macros de prueba de características para glibc (véase `feature_test_macros(7)`):
 
 `fchdir()`:
 
@@ -61,7 +61,7 @@ Dependiendo del sistema de archivos, se pueden devolver otros errores. Los error
 
 `EFAULT`
 
-: `path` puntos fuera de su espacio de dirección accesible.
+: `path` apunta fuera del espacio de direcciones accesible del proceso.
 
 `EIO`
 
@@ -69,7 +69,7 @@ Dependiendo del sistema de archivos, se pueden devolver otros errores. Los error
 
 `ELOOP`
 
-: Se encontraron demasiados enlaces simbólicos para resolver `path`.
+: Se encontraron demasiados enlaces simbólicos durante la resolución de `path`.
 
 `ENAMETOOLONG`
 
@@ -81,7 +81,7 @@ Dependiendo del sistema de archivos, se pueden devolver otros errores. Los error
 
 `ENOMEM`
 
-: La memoria del núcleo insuficiente estaba disponible.
+: No había suficiente memoria del kernel disponible.
 
 `ENOTDIR`
 
@@ -109,7 +109,7 @@ Los errores generales para `fchdir()` se enumeran a continuación:
 
 `chdir()`
 
-: SVr4, `POSIX.1`1988, 4.4BSD.
+: SVr4, `POSIX.1`-1988, 4.4BSD.
 
 `fchdir()`
 
@@ -119,7 +119,7 @@ Los errores generales para `fchdir()` se enumeran a continuación:
 
 El directorio de trabajo actual es el punto de partida para interpretar los nombres de ruta relativos (los que no comienzan con '/').
 
-Un proceso de niño creado a través de `fork(2)` hereda el directorio de trabajo actual de su padre. El directorio de trabajo actual es dejado sin cambios por `execve(2)`.
+Un proceso hijo creado mediante `fork(2)` hereda el directorio de trabajo actual de su padre. `execve(2)` no modifica el directorio de trabajo actual.
 
 ## Véase también
 
