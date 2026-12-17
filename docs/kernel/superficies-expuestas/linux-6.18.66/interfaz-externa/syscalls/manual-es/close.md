@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/close.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. La comparación contextual con el original, incluida la sinopsis y todas las secciones, se registra en el [cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1992, Drew Eckhardt <drew@cs.colorado.edu>; Copyright 2016, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,11 +10,11 @@ Fuente exacta: `man/man2/close.2`; SHA-256 `e0c8f89f4339b77600a4da4466332de612fb
 
 ## Nombre
 
-`close` - cerrar un descriptor de archivos
+`close` — cerrar un descriptor de archivo
 
 ## Biblioteca
 
-Biblioteca C estándar (`libc`, `-lc`)
+Biblioteca C estándar (`libc`, `-lc`).
 
 ## Sinopsis
 
@@ -28,90 +28,72 @@ int close(int fd);
 
 ## Descripción
 
-`close()` cierra un descriptor de archivos, de modo que ya no se refiere a ningún archivo y puede ser reutilizado. Cualquier bloqueo de registro (ver `fcntl(2)`) se mantiene en el archivo que fue asociado, y propiedad del proceso, se eliminan independientemente del descriptor de archivo que se utilizó para obtener la bloqueo. Esto tiene algunas consecuencias desafortunadas y uno debe ser extra cuidadoso al utilizar el bloqueo de registro de asesoramiento. `fcntl(2)` para el debate de los riesgos y consecuencias, así como para los bloqueos de descripción de archivos abiertos (probablemente preferidos).
+`close()` cierra un descriptor de archivo, de modo que deja de referirse a cualquier archivo y puede reutilizarse. Se eliminan todos los bloqueos de registros (véase `fcntl(2)`) mantenidos sobre el archivo al que estaba asociado y pertenecientes al proceso, independientemente del descriptor empleado para adquirir el bloqueo. Esto acarrea consecuencias desafortunadas y conviene extremar la precaución al usar bloqueos consultivos de registros. Véase `fcntl(2)` para conocer los riesgos y consecuencias, así como los bloqueos sobre descripciones de archivo abierto (probablemente preferibles).
 
-Si `fd` es el último descriptor de archivos que se refiere a la descripción de archivo abierta subyacente (ver `open(2)`), los recursos asociados con la descripción de archivo abierto son liberados; si el descriptor de archivo fue la última referencia a un archivo que se ha eliminado utilizando `unlink(2)`, el archivo se elimina.
+Si `fd` es el último descriptor que se refiere a la descripción de archivo abierto subyacente (véase `open(2)`), se liberan los recursos asociados a esa descripción; si el descriptor era la última referencia a un archivo eliminado mediante `unlink(2)`, el archivo se elimina.
 
 ## Valor de retorno
 
-`close()` devuelve cero en el éxito. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+`close()` devuelve cero en caso de éxito. En caso de error devuelve -1 y establece `errno` para indicar el error.
 
 ## Errores
 
-`EBADF`
+- `EBADF`: `fd` no es un descriptor de archivo abierto válido.
+- `EINTR`: una señal interrumpió la llamada a `close()`; véase `signal(7)`.
+- `EIO`: se produjo un error de E/S.
+- `ENOSPC` o `EDQUOT`: en NFS, estos errores normalmente no se notifican en la primera escritura que supera el espacio de almacenamiento disponible, sino en una llamada posterior a `write(2)`, `fsync(2)` o `close()`.
 
-: `fd` no es un descriptor de archivos abierto válido.
-
-`EINTR`
-
-: La llamada `close()` fue interrumpida por una señal; véase `signal(7)`.
-
-`EIO`
-
-: Se produjo un error de I/O.
-
-`ENOSPC`
-
-`EDQUOT`
-
-: En `NFS`, estos errores no se reportan normalmente contra la primera escritura que supera el espacio de almacenamiento disponible, sino contra un `write(2)` posterior, `fsync(2)`, o `close()`.
-
-Vea `CAVEATS` para una discusión de por qué `close()` no debe ser retrigido después de un error.
+Véase ADVERTENCIAS para entender por qué no se debería volver a intentar `close()` tras un error.
 
 ## Estándares
 
-`POSIX.1`-2008.
+POSIX.1-2008.
 
 ## Historia
 
-4.3BSD, SVr4, `POSIX.1`-1988.
+4.3BSD, SVr4, POSIX.1-1988.
 
 ## Notas
 
-La indicador descriptor de archivo close-on-exec puede utilizarse para asegurar que un descriptor de archivo se cierre automáticamente en un `execve(2)` exitoso; véase `fcntl(2)` para más detalles.
+El indicador de descriptor de archivo close-on-exec puede utilizarse para que el descriptor se cierre automáticamente si `execve(2)` tiene éxito; véase `fcntl(2)`.
 
 ## Advertencias
 
-Un cierre exitoso no garantiza que los datos se hayan guardado con éxito en el disco, ya que el núcleo utiliza el caché de amortiguación para aplazar los escritos. Típicamente, los sistemas de archivos no descargan los búferes cuando se cierra un archivo. Si necesita estar seguro de que los datos se almacenan físicamente en el disco subyacente, use `fsync(2)`. (Se dependerá del hardware de disco en este punto.)
+Que el cierre tenga éxito no garantiza que los datos se hayan grabado correctamente en disco, pues el kernel utiliza la caché de búferes para diferir las escrituras. Habitualmente los sistemas de archivos no vuelcan los búferes cuando se cierra un archivo. Si se necesita asegurar el almacenamiento físico de los datos en el disco subyacente, utilícese `fsync(2)`. (A partir de ese momento dependerá del hardware del disco).
 
-### Procesos multiteleados y `close()`
+### Procesos multihilo y `close()`
 
-Es probablemente poco prudente cerrar descriptores de archivos mientras que pueden estar en uso por llamadas al sistema en otros hilos en el mismo proceso. Como un descriptor de archivos puede ser reutilizado, hay algunas condiciones de raza oscuras que pueden causar efectos secundarios no deseados.
+Probablemente sea imprudente cerrar descriptores de archivo mientras puedan estar siendo usados por llamadas al sistema en otros hilos del mismo proceso. Como un descriptor puede reutilizarse, hay condiciones de carrera poco evidentes que pueden causar efectos secundarios indeseados.
 
-Además, considere el siguiente escenario en el que dos hilos están realizando operaciones en el mismo descriptor de archivos:
+Considérese además este escenario en el que dos hilos operan sobre el mismo descriptor de archivo:
 
-(1)
+1. Un hilo está bloqueado en una llamada al sistema de E/S sobre el descriptor. Por ejemplo, intenta escribir mediante `write(2)` en una tubería que ya está llena, o leer mediante `read(2)` de un socket de flujo que en ese momento no tiene datos disponibles.
+2. Otro hilo cierra el descriptor.
 
-: Un hilo está bloqueado en una llamada al sistema I/O en el descriptor de archivos. Por ejemplo, está tratando de `write(2)` a una tubería que ya está llena, o tratando de `read(2)` de un flujo socket que actualmente no tiene datos disponibles.
+El comportamiento varía entre sistemas. En algunos, al cerrarse el descriptor, la llamada al sistema bloqueada retorna inmediatamente con un error.
 
-(2)
+En Linux (y quizá en otros sistemas) el comportamiento es distinto: la llamada al sistema de E/S bloqueada mantiene una referencia a la descripción de archivo abierto subyacente, que la conserva abierta hasta que termine la llamada de E/S. (Véase `open(2)` para conocer las descripciones de archivo abierto). Por tanto, la llamada bloqueada en el primer hilo puede completarse exitosamente después de `close()` en el segundo.
 
-: Otro hilo cierra el descriptor de archivos.
+### Tratamiento de los errores devueltos por `close()`
 
-El comportamiento en esta situación varía según los sistemas. En algunos sistemas, cuando el descriptor de archivos está cerrado, la llamada al sistema de bloqueo regresa inmediatamente con un error.
+Un programador cuidadoso comprobará el valor de retorno de `close()`, pues es muy posible que los errores de una operación anterior de `write(2)` no se notifiquen hasta el último `close()` que libera la descripción de archivo abierto. No comprobar el retorno al cerrar un archivo puede provocar pérdida silenciosa de datos. Esto se observa especialmente con NFS y las cuotas de disco.
 
-En Linux (y posiblemente en otros sistemas), el comportamiento es diferente: la llamada al sistema I/O bloqueado tiene una referencia a la descripción de archivos abiertos subyacentes, y esta referencia mantiene la descripción abierta hasta que la llamada al sistema I/O termine. (Ver `open(2)` para una discusión de descripciones de archivos abiertos.) Por lo tanto, la llamada al sistema de bloqueo en el primer hilo puede completarse con éxito después de `close()` en el segundo hilo.
+Sin embargo, un retorno de fallo solo debería utilizarse con fines de diagnóstico (advertir a la aplicación de que todavía puede haber E/S pendiente o de que puede haber fallado una operación de E/S) o de corrección (por ejemplo, escribir nuevamente el archivo o crear una copia de seguridad).
 
-### Tratar con los retornos de error de `close()`
+Volver a intentar `close()` después de que devuelva un fallo es incorrecto, ya que podría cerrar un descriptor reutilizado por otro hilo. Esto puede ocurrir porque el kernel de Linux **siempre** libera el descriptor en una fase temprana del cierre, dejándolo disponible para reutilización; los pasos que pueden devolver un error, como volcar datos al sistema de archivos o dispositivo, se producen más tarde.
 
-Un programador cuidadoso comprobará el valor de retorno de `close()`, ya que es bastante posible que los errores en una operación anterior `write(2)` se reporten solamente en la final `close()` que libera la descripción de archivo abierto. No poder comprobar el valor de retorno al cerrar un archivo puede conducir a `silent` pérdida de datos. Esto se puede observar especialmente con `NFS` y con cuota de disco.
+Muchas otras implementaciones también cierran siempre el descriptor (salvo en caso de `EBADF`, que indica un descriptor inválido), aun cuando luego notifiquen un error al retornar de `close()`. POSIX.1-2008 no especificaba este punto.
 
-No obstante, cabe señalar que el retorno de fallos sólo debe utilizarse para fines diagnósticos (es decir, una advertencia a la aplicación de que puede haber todavía I/O pendiente o puede haber sido fallado I/O) o fines de reparación (por ejemplo, escribir el archivo una vez más o crear una copia de seguridad).
+Un programador cuidadoso que desee conocer los errores de E/S puede preceder `close()` de una llamada a `fsync(2)`.
 
-Volver a intentar `close()` después de que devuelva un fallo es incorrecto, ya que podría cerrar un descriptor reutilizado por otro hilo. Esto puede ocurrir porque el kernel de Linux libera siempre el descriptor en una fase temprana de la operación de cierre, dejándolo disponible para reutilización; los pasos que pueden devolver un error, como volcar datos al sistema de archivos o al dispositivo, se producen más tarde.
+El error `EINTR` constituye un caso algo especial. Respecto de `EINTR`, POSIX.1-2008 decía:
 
-Muchas otras implementaciones igualmente cierran siempre el descriptor de archivos (excepto en el caso de `EBADF`, lo que significa que el descriptor de archivos fue inválido) incluso si posteriormente reportan un error al regresar de `close()`. `POSIX.1`-2008 no se dio cuenta de este punto.
+> Si una señal que ha de capturarse interrumpe `close()`, este deberá retornar -1, con `errno` establecido a `EINTR`; el estado de `fd` queda sin especificar.
 
-Un programador cuidadoso que quiere saber sobre los errores de I/O puede preceder a `close()` con una llamada a `fsync(2)`.
+Esto permite el comportamiento de Linux y muchas otras implementaciones, donde, como con otros errores que puede notificar `close()`, se garantiza el cierre del descriptor. Pero también permite que la implementación devuelva `EINTR` y mantenga abierto el descriptor. (Según su documentación, `close()` de HP-UX hace eso). El invocante debe entonces llamar de nuevo a `close()` para cerrar el descriptor y evitar fugas de descriptores. Esta divergencia plantea un serio obstáculo a las aplicaciones portables: en muchas implementaciones no debe volver a llamarse a `close()` después de `EINTR`, y en al menos una debe volver a llamarse.
 
-El error `EINTR` es un caso algo especial. En cuanto al error `EINTR`, `POSIX.1`-2008 dijo:
-
-Si `close()` es interrumpido por una señal que debe ser capturada, devolverá -1 con `errno` con `EINTR` y el estado de `fd` no es especificado.
-
-Esto permite el comportamiento que ocurre en Linux y muchas otras implementaciones, donde, como con otros errores que pueden ser reportados por `close()`, se garantiza que el descriptor de archivos esté cerrado. Sin embargo, también permite otra posibilidad: que la implementación devuelve un error `EINTR` y mantiene abierto el descriptor de archivos. (Según su documentación, HP-UX's `close()` ) El callador debe entonces una vez más utilizar `close()` para cerrar el descriptor de archivos, para evitar filtraciones descriptor de archivos. Esta divergencia en los comportamientos de implementación proporciona un obstáculo difícil para aplicaciones portátiles, ya que en muchas implementaciones, `close()` no debe ser llamado de nuevo después de un `EINTR` error, y en al menos uno, `close()` debe llamarse de nuevo.
-
-`POSIX.1`-2024 estandarizó el comportamiento de HP-UX, haciendo Linux y muchas otras implementaciones no conformadas. No hay planes para cambiar el comportamiento en Linux.
+POSIX.1-2024 estandarizó el comportamiento de HP-UX, por lo que Linux y muchas otras implementaciones no son conformes. No hay planes para cambiar el comportamiento de Linux.
 
 ## Véase también
 
-`close_range(2)`, `fcntl(2)`, `fsync(2)`, `open(2)`, `shutdown(2)`, `unlink(2)`, `fclose(3)`
+`close_range(2)`, `fcntl(2)`, `fsync(2)`, `open(2)`, `shutdown(2)`, `unlink(2)`, `fclose(3)`.

@@ -32,7 +32,7 @@ path debe ser un ejecutable binario o un script que comience por una línea de l
 
 Véanse más adelante los detalles de scripts de intérprete.
 
-argv es un vector de punteros a cadenas que se pasan al nuevo programa como argumentos de línea de comandos. Por convención, la primera de esas cadenas, argv[0], debe contener el nombre asociado al archivo que se está ejecutando. El vector debe terminar con un puntero nulo; por tanto, argv[argc] será un puntero nulo en el nuevo programa.
+argv es un vector de punteros a cadenas que se pasan al nuevo programa como argumentos de línea de comandos. Por convención, la primera de esas cadenas, argv[0], debería contener el nombre asociado al archivo que se está ejecutando. El vector debe terminar con un puntero nulo; por tanto, argv[argc] será un puntero nulo en el nuevo programa.
 
 envp es un vector de punteros a cadenas, convencionalmente de la forma clave=valor, que se pasan como entorno del nuevo programa. Debe terminar en un puntero nulo.
 
@@ -46,7 +46,7 @@ int main(int argc, char *argv[], char *envp[])
 
 Sin embargo, POSIX.1 no especifica ese tercer argumento de main; según POSIX.1, se debe acceder al entorno mediante la variable externa environ(7).
 
-execve() no retorna si tiene éxito; el texto, los datos inicializados, los datos no inicializados (bss) y la pila del proceso invocante se sobrescriben conforme al contenido del programa recién cargado.
+execve() no retorna si tiene éxito; el segmento de código (text), los datos inicializados, los datos no inicializados (bss) y la pila del proceso invocante se sobrescriben conforme al contenido del programa recién cargado.
 
 Si el programa actual está siendo trazado mediante ptrace, se le envía SIGTRAP después de un execve() exitoso.
 
@@ -120,7 +120,7 @@ interpreter [optional-arg] path arg ...
 
 arg ... es la serie de palabras apuntadas por argv en execve(), comenzando por argv[1]. No hay forma de recuperar el argv[0] pasado a la llamada execve().
 
-Para un uso portable, optional-arg debe omitirse o ser una sola palabra (sin espacios en blanco); véase VERSIONES.
+Para un uso portable, optional-arg debería omitirse o ser una sola palabra (sin espacios en blanco); véase VERSIONES.
 
 Desde Linux 2.6.28, el kernel permite que el intérprete de un script sea a su vez un script. Se permite recursivamente hasta cuatro niveles de recursión: un script puede ser interpretado por otro, y así sucesivamente.
 

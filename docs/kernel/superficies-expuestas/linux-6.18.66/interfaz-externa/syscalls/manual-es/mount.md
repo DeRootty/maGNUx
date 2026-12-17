@@ -54,7 +54,7 @@ La lista siguiente describe los indicadores adicionales que se pueden especifica
   - Han pasado más de 24 horas desde que se escribió el inodo en disco.
 
   Esta opción reduce notablemente las escrituras necesarias para actualizar marcas temporales del inodo, especialmente mtime y atime. Sin embargo, ante un fallo del sistema los campos atime y mtime del disco pueden estar desactualizados hasta 24 horas. Puede beneficiar considerablemente cargas con escrituras aleatorias frecuentes en archivos preasignados, y casos en que se habilita asimismo MS_STRICTATIME. La ventaja de combinar este último con MS_LAZYTIME es que stat(2) retorna el atime correctamente actualizado, pero sus actualizaciones solo se vuelcan a disco en los supuestos enumerados.
-- **MS_MANDLOCK**: permite bloqueos obligatorios de archivos en este sistema de archivos (aun así deben habilitarse por archivo como se describe en fcntl(2)). Desde Linux 4.5 requiere CAP_SYS_ADMIN y un kernel configurado con CONFIG_MANDATORY_FILE_LOCKING. El bloqueo obligatorio quedó totalmente obsoleto en Linux 5.15, por lo que este indicador debe considerarse obsoleto.
+- **MS_MANDLOCK**: permite bloqueos obligatorios de archivos en este sistema de archivos (aun así deben habilitarse por archivo como se describe en fcntl(2)). Desde Linux 4.5 requiere CAP_SYS_ADMIN y un kernel configurado con CONFIG_MANDATORY_FILE_LOCKING. El bloqueo obligatorio quedó totalmente obsoleto en Linux 5.15, por lo que este indicador debería considerarse obsoleto.
 - **MS_NOATIME**: no actualiza tiempos de acceso de archivos de cualquier tipo en este sistema de archivos.
 - **MS_NODEV**: no permite acceder a dispositivos (archivos especiales) de este sistema de archivos.
 - **MS_NODIRATIME**: no actualiza tiempos de acceso de directorios. Es un subconjunto de MS_NOATIME; MS_NOATIME implica MS_NODIRATIME.
@@ -82,11 +82,11 @@ Desde Linux 2.6.16 se puede establecer o borrar MS_RDONLY por punto de montaje y
 
 ### Remontar un montaje existente
 
-Se puede remontar un montaje existente especificando MS_REMOUNT en mountflags, lo cual permite cambiar mountflags y data sin desmontar y volver a montar el sistema de archivos. target debe ser el mismo valor que en la llamada inicial a mount().
+Se puede remontar un montaje existente especificando MS_REMOUNT en mountflags, lo cual permite cambiar mountflags y data sin desmontar y volver a montar el sistema de archivos. target debería tener el mismo valor que en la llamada inicial a mount().
 
 Se ignoran source y filesystemtype.
 
-mountflags y data deben coincidir con los usados en la llamada original salvo los parámetros que se quiere cambiar deliberadamente.
+mountflags y data deberían coincidir con los usados en la llamada original salvo los parámetros que se quiere cambiar deliberadamente.
 
 Se pueden modificar: MS_LAZYTIME, MS_MANDLOCK, MS_NOATIME, MS_NODEV, MS_NODIRATIME, MS_NOEXEC, MS_NOSUID, MS_RELATIME, MS_RDONLY, MS_STRICTATIME (cuyo efecto es limpiar MS_NOATIME y MS_RELATIME) y MS_SYNCHRONOUS. Los intentos de cambiar MS_DIRSYNC y MS_SILENT durante remontaje se ignoran silenciosamente. Obsérvese que los cambios en indicadores por superbloque son visibles en todos los montajes asociados al sistema de archivos, porque los comparten.
 
@@ -164,7 +164,7 @@ Los valores siguientes corresponden a errores independientes del tipo de sistema
 - EINVAL: se intentó mover (MS_MOVE), pero el árbol bajo source incluye montajes no enlazables y target tiene propagación MS_SHARED.
 - EINVAL: se intentó mover (MS_MOVE), pero el montaje padre de source tiene propagación MS_SHARED.
 - EINVAL: se intentó mover (MS_MOVE), pero source no era un montaje o era '/'.
-- EINVAL: se solicitó un montaje de enlace (MS_BIND) donde source refería a un enlace mágico de espacio de nombres de montaje (enlace mágico /proc/pid/ns/mnt o montaje de enlace a dicho enlace), y la propagación del montaje padre de target era MS_SHARED; la propagación del montaje solicitado podría generar dependencia circular que impidiera liberar alguna vez el espacio de nombres.
+- EINVAL: se solicitó un montaje de enlace (MS_BIND) donde source refería a un enlace mágico de espacio de nombres de montaje (enlace mágico `/proc/<pid>/ns/mnt` o montaje de enlace a dicho enlace), y la propagación del montaje padre de target era MS_SHARED; la propagación del montaje solicitado podría generar dependencia circular que impidiera liberar alguna vez el espacio de nombres.
 - EINVAL: mountflags incluye más de uno de MS_SHARED, MS_PRIVATE, MS_SLAVE o MS_UNBINDABLE.
 - EINVAL: mountflags contiene MS_SHARED, MS_PRIVATE, MS_SLAVE o MS_UNBINDABLE y también algún indicador distinto de MS_REC o MS_SILENT.
 - EINVAL: se intentó montar por enlace un montaje no enlazable.
@@ -218,11 +218,11 @@ Cada montaje tiene un montaje padre. La relación global de parentesco de todos 
 
 El padre de un montaje nuevo se define cuando se crea el montaje. Normalmente es el montaje del sistema de archivos que contiene el directorio o archivo al cual se adjunta el montaje nuevo. Si se apila el montaje nuevo sobre otro existente, su padre es el montaje anterior que estaba apilado en esa ubicación.
 
-Puede conocerse el parentesco entre montajes mediante /proc/pid/mountinfo (véase abajo).
+Puede conocerse el parentesco entre montajes mediante `/proc/<pid>/mountinfo` (véase abajo).
 
-### /proc/pid/mounts y /proc/pid/mountinfo
+### `/proc/<pid>/mounts` y `/proc/<pid>/mountinfo`
 
-El archivo específico de Linux /proc/pid/mounts expone la lista de montajes del espacio de nombres de montaje del proceso con el identificador especificado. /proc/pid/mountinfo expone más información, incluidos tipo de propagación e identificadores de montaje que permiten determinar la relación de parentesco entre montajes. Véanse proc(5) y mount_namespaces(7) para detalles de ese archivo.
+El archivo específico de Linux `/proc/<pid>/mounts` expone la lista de montajes del espacio de nombres de montaje del proceso con el identificador especificado. `/proc/<pid>/mountinfo` expone más información, incluidos tipo de propagación e identificadores de montaje que permiten determinar la relación de parentesco entre montajes. Véanse proc(5) y mount_namespaces(7) para detalles de ese archivo.
 
 ## Véase también
 

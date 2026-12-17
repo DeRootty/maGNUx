@@ -105,7 +105,7 @@ En caso de retorno exitoso, waitid() rellena los siguientes campos de siginfo_t 
 - si_uid: UID real del hijo (la mayoría de las demás implementaciones no rellena este campo).
 - si_signo: siempre SIGCHLD.
 - si_status: estado de salida del hijo proporcionado a _exit(3) o exit(3), o señal que causó terminación, parada o continuación. si_code permite interpretar este campo.
-- si_code: CLD_EXITED (el hijo llamó a _exit(3)); CLD_KILLED (terminó por una señal); CLD_DUMPED (terminó por señal y produjo volcado); CLD_STOPPED (detenido por señal); CLD_TRAPPED (hijo trazado atrapado); o CLD_CONTINUED (reanudado por SIGCONT).
+- si_code: CLD_EXITED (el hijo llamó a _exit(3)); CLD_KILLED (terminó por una señal); CLD_DUMPED (terminó por señal y produjo volcado); CLD_STOPPED (detenido por señal); CLD_TRAPPED (el hijo bajo trazado ha incurrido en una trampa); o CLD_CONTINUED (reanudado por SIGCONT).
 
 Si se especificó WNOHANG y no hay hijos pendientes de recogida, waitid() retorna 0 inmediatamente y el estado de la estructura siginfo_t apuntada por infop depende de la implementación. Para distinguir este caso portablemente del caso en que sí había un hijo pendiente, ponga a cero si_pid antes de llamar y compruebe si este campo es distinto de cero tras el retorno.
 

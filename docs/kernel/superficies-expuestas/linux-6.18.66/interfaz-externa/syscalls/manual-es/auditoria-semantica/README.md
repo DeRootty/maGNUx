@@ -2,7 +2,7 @@
 
 > [Biblioteca española](../README.md) · [Método de incorporación](../metodo.md) · [Registro editorial](../../../../registro.md)
 
-**17-12-2026. Estado: comparación automatizada del corpus e inspección contextual parcial con correcciones documentadas. No se declara cerrado el cotejo frase a frase.**
+**17-12-2026. Registro histórico del cribado automatizado y de las correcciones parciales.** El estado actual del cotejo exhaustivo se mantiene en el [registro de cotejo directo, lote CD-20261217-001](cotejo-directo.md). Los datos inferiores corresponden al cribado anterior y no se recalculan tras cada lote.
 
 Versión de partida: [commit 6b8ad52](https://github.com/DeRootty/maGNUx/commit/6b8ad525f58c1d79329f83f0bd3a2e8bb40dee36). Se cotejaron las versiones españolas publicadas con los originales exactos de man-pages 6.20 adjuntos. El análisis no valida la presencia ni el comportamiento de cada llamada en Linux 6.18.66.
 
