@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/IP_RECVTOS.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/IP_RECVTOS.2const`; SHA-256 `6589f5106e6f6f1cb790a
 
 ## Nombre
 
-`IP_RECVTOS` - recibir `IP_TOS` mensaje de control
+`IP_RECVTOS` - recibir el mensaje de control `IP_TOS`
 
 ## Biblioteca
 
@@ -30,9 +30,9 @@ int setsockopt(int sockfd, IPPROTO_IP, IP_RECVTOS,
 
 ## Descripción
 
-Si está habilitado, el mensaje acillary `IP_TOS(2const)` se transmite con paquetes entrantes. Contiene un byte que especifica el campo Tipo de Servicio/Precedencia del encabezado del paquete.
+Si se habilita, se entrega el mensaje auxiliar `IP_TOS(2const)` junto con los paquetes entrantes. Contiene un byte que especifica el campo de tipo de servicio/precedencia de la cabecera del paquete.
 
-No se admite para `SOCK_STREAM` sockets.
+No se admite en sockets `SOCK_STREAM`.
 
 ## Errores
 

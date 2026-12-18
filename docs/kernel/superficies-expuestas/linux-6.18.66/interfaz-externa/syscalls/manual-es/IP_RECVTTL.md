@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/IP_RECVTTL.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/IP_RECVTTL.2const`; SHA-256 `62a9e17362ad641e096a9
 
 ## Nombre
 
-`IP_RECVTTL` - activar `IP_TTL` mensaje de control
+`IP_RECVTTL` - habilitar el mensaje de control `IP_TTL`
 
 ## Biblioteca
 
@@ -30,9 +30,9 @@ int setsockopt(int sockfd, IPPROTO_IP, int opt,
 
 ## Descripción
 
-Cuando se establece esta indicador, pase un mensaje de control `IP_TTL(2const)` con el campo de tiempo a vida del paquete recibido como un entero 32 bit.
+Cuando este indicador está habilitado, se entrega un mensaje de control `IP_TTL(2const)` con el campo de tiempo de vida del paquete recibido como un entero de 32 bits.
 
-No se admite para `SOCK_STREAM` sockets.
+No se admite en sockets `SOCK_STREAM`.
 
 ## Errores
 
@@ -40,7 +40,7 @@ Vea `IPPROTO_IP(2const)`. Ver `setsockopt(2)`. Ver `ip(7)`.
 
 ## Versiones
 
-Algunas implementaciones `BSD` sockets también proporcionan una opción `IP_RECVTTL`, pero un mensaje auxiliar con el tipo `IP_RECVTTL` se transmite con el paquete entrante. Esto es diferente a la opción `IP_TTL(2const)` usada en Linux.
+Algunas implementaciones de sockets de `BSD` también proporcionan una opción `IP_RECVTTL`, pero junto al paquete entrante se entrega un mensaje auxiliar de tipo `IP_RECVTTL`. Esto difiere de la opción `IP_TTL(2const)` utilizada en Linux.
 
 ## Historia
 

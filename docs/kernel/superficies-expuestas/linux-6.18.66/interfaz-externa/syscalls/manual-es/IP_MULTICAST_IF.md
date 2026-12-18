@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/IP_MULTICAST_IF.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/IP_MULTICAST_IF.2const`; SHA-256 `3aefe1b2eaf9fa74
 
 ## Nombre
 
-`IP_MULTICAST_IF` - dispositivo local para un multicast socket
+`IP_MULTICAST_IF` - dispositivo local para un socket multicast
 
 ## Biblioteca
 
@@ -30,11 +30,13 @@ int getsockopt(int sockfd, IPPROTO_IP, IP_MULTICAST_IF,
                struct in_addr *val, sizeof(struct in_addr));
 ```
 
+Nota de cotejo: la sinopsis de la fuente presenta el tamaño del argumento final de `getsockopt()` como `sizeof(...)`. Se conserva su forma literal; la firma general de [`getsockopt(2)`](getsockopt.md) recibe un puntero `socklen_t *restrict optlen`, no un tamaño por valor.
+
 ## Descripción
 
-Establecer el dispositivo local para un multicast socket.
+Establecer el dispositivo local para un socket multicast.
 
-El argumento para `setsockopt(2)` es un `ip_mreqn(2type)` o (desde Linux 3.5) `ip_mreq(2type)` estructura, o una `in_addr(2type)` estructura. (El núcleo determina qué estructura se está pasando basado en el tamaño que se pasa en `size`.)
+El argumento de `setsockopt(2)` es una estructura `ip_mreqn(2type)` o, desde Linux 3.5, una estructura `ip_mreq(2type)`, o bien una estructura `in_addr(2type)`. (El kernel determina qué estructura se ha pasado a partir del tamaño indicado en `size`.)
 
 ## Errores
 

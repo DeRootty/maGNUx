@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/PR_MCE_KILL_GET.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2010, Andi Kleen <andi@firstfloor.org>; Copyright 2012-2015, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/PR_MCE_KILL_GET.2const`; SHA-256 `365e0dd9b7099926
 
 ## Nombre
 
-`PR_MCE_KILL_GET` - conseguir la máquina de cheque de la memoria de la corrupción de la política de matar
+`PR_MCE_KILL_GET` - obtener la política de terminación ante corrupción de memoria detectada por machine check
 
 ## Biblioteca
 
@@ -29,11 +29,11 @@ int prctl(PR_MCE_KILL_GET, 0L, 0L, 0L, 0L);
 
 ## Descripción
 
-Regrese la actual política de matar de máquina de verificación por proceso; véase `PR_MCE_KILL_SET(2const)`.
+Devuelve la política actual de terminación ante errores detectados por machine check, específica de cada proceso; véase `PR_MCE_KILL_SET(2const)`.
 
 ## Valor de retorno
 
-En cuanto al éxito, esta llamada devuelve el valor no negativo descrito anteriormente. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito, esta llamada devuelve el valor no negativo descrito anteriormente. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Estándares
 

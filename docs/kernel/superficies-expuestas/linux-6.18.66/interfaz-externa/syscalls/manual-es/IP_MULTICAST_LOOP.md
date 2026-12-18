@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/IP_MULTICAST_LOOP.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/IP_MULTICAST_LOOP.2const`; SHA-256 `c406d36bbb8911
 
 ## Nombre
 
-`IP_MULTICAST_LOOP` - vuelta atrás envió paquetes multicast a local sockets
+`IP_MULTICAST_LOOP` - reenviar a los sockets locales los paquetes multicast enviados
 
 ## Biblioteca
 
@@ -30,9 +30,11 @@ int getsockopt(int sockfd, IPPROTO_IP, IP_MULTICAST_LOOP,
                int *enabled, sizeof(int));
 ```
 
+Nota de cotejo: la sinopsis de la fuente presenta el tamaño del argumento final de `getsockopt()` como `sizeof(...)`. Se conserva su forma literal; la firma general de [`getsockopt(2)`](getsockopt.md) recibe un puntero `socklen_t *restrict optlen`, no un tamaño por valor.
+
 ## Descripción
 
-Establecer o leer un argumento de entero booleano que determina si los paquetes multicast enviados deben ser removidos de nuevo a la sockets local.
+Establecer o leer un argumento entero booleano que determina si los paquetes multicast enviados deben retornar a los sockets locales (loopback).
 
 ## Errores
 

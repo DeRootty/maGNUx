@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/PR_GET_TIMERSLACK.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2012-2015, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/PR_GET_TIMERSLACK.2const`; SHA-256 `e3b04f97a65b7f
 
 ## Nombre
 
-`PR_GET_TIMERSLACK` - obtener el valor de tiempor "current" slack para el hilo invocante
+`PR_GET_TIMERSLACK` - obtener el valor «actual» de holgura de los temporizadores del hilo llamante
 
 ## Biblioteca
 
@@ -29,15 +29,15 @@ int prctl(PR_GET_TIMERSLACK);
 
 ## Descripción
 
-Devuelve el valor de tiempo "corriente" del hilo invocante.
+Devuelve el valor «actual» de holgura de los temporizadores (timer slack) del hilo llamante.
 
 ## Valor de retorno
 
-En cuanto al éxito, esta llamada devuelve el valor no negativo descrito anteriormente. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito, esta llamada devuelve el valor no negativo descrito anteriormente. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Archivos
 
-`/proc/`pid`/timerslack_ns`
+`/proc/pid/timerslack_ns` (donde `pid` es el identificador de proceso).
 
 ## Estándares
 

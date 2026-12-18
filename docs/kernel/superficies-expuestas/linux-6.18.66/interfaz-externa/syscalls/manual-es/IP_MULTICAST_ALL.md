@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/IP_MULTICAST_ALL.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -32,9 +32,9 @@ int setsockopt(int sockfd, IPPROTO_IP, IP_MULTICAST_ALL,
 
 Esta opción se puede utilizar para modificar la política de entrega de mensajes multicast.
 
-Si se establece a 1 (default), el socket recibirá mensajes de todos los grupos que se han unido globalmente en todo el sistema.
+Si se establece en 1 (valor predeterminado), el socket recibirá mensajes de todos los grupos a los que se haya unido el sistema en su conjunto.
 
-Si se establece a 0, entregará mensajes sólo de los grupos que se han unido explícitamente (por ejemplo, a través de `IP_ADD_MEMBERSHIP(2const)`) en este particular socket.
+Si se establece en 0, solo entregará mensajes de los grupos a los que se haya unido explícitamente este socket concreto (por ejemplo, mediante `IP_ADD_MEMBERSHIP(2const)`).
 
 ## Errores
 

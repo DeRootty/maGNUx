@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/TIOCSETD.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2002, Walter Harms <walter.harms@informatik.uni-oldenburg.de>; Copyright 2002, Andries E. Brouwer <aeb@cwi.nl>; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-1.0-or-later](licencias/GPL-1.0-or-later.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/TIOCSETD.2const`; SHA-256 `3c08beb07f783ee5a91b895
 
 ## Nombre
 
-`TIOCGETD, TIOCSETD` - conseguir o establecer la línea disciplina de la terminal
+`TIOCGETD, TIOCSETD` - obtener o establecer la disciplina de línea del terminal
 
 ## Biblioteca
 
@@ -32,15 +32,15 @@ int ioctl(int fd, TIOCSETD, const int *argp);
 
 `TIOCGETD`
 
-: Consigue la disciplina de línea del terminal.
+: Obtiene la disciplina de línea del terminal.
 
 `TIOCSETD`
 
-: Establecer la línea disciplina de la terminal.
+: Establece la disciplina de línea del terminal.
 
 ## Valor de retorno
 
-En caso de éxito, 0 es devuelto. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Véase también
 

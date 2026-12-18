@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/IP_HDRINCL.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,9 @@ Fuente exacta: `man/man2const/IP_HDRINCL.2const`; SHA-256 `a3b8bd2e4b6e7013ed7a8
 
 ## Nombre
 
-`IPPROTO_IP` - incluir un encabezado IP suministrado por el usuario
+`IPPROTO_IP` - incluir una cabecera IP proporcionada por el usuario
+
+Nota de cotejo: el título y el apartado NAME del original dicen `IPPROTO_IP`, mientras que la sinopsis identifica la opción `IP_HDRINCL`. Se conserva esta discrepancia de la fuente.
 
 ## Biblioteca
 
@@ -30,11 +32,11 @@ int setsockopt(int sockfd, IPPROTO_IP, IP_HDRINCL,
 
 ## Descripción
 
-Si está habilitado, el usuario suministra un encabezado IP delante de los datos del usuario.
+Si está habilitada la opción, el usuario proporciona una cabecera IP delante de sus datos.
 
-Válido sólo para `SOCK_RAW` sockets; véase `raw(7)` para más información.
+Válida solo para sockets `SOCK_RAW`; véase `raw(7)` para más información.
 
-Cuando esta indicador está habilitada, se ignoran los valores establecidos por `IP_OPTIONS(2const)`, `IP_TTL(2const)` y `IP_TOS(2const)`.
+Cuando este indicador está habilitado, se ignoran los valores establecidos por `IP_OPTIONS(2const)`, `IP_TTL(2const)` y `IP_TOS(2const)`.
 
 ## Errores
 

@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/NS_GET_NSTYPE.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2017, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -25,15 +25,15 @@ int ioctl(int fd, NS_GET_NSTYPE);
 
 ## Descripción
 
-La operación `NS_GET_NSTYPE` se puede utilizar para descubrir el tipo de espacio de nombres a que se refiere el descriptor de archivos `fd`.
+La operación `NS_GET_NSTYPE` se puede utilizar para descubrir el tipo de espacio de nombres a que se refiere el descriptor de archivo `fd`.
 
-`fd` se refiere a un archivo `/proc/`pid*`/ns`/**.
+`fd` hace referencia a un archivo de la forma `/proc/pid/ns/*`.
 
 ## Valor de retorno
 
-En caso de éxito, el valor de retorno es uno de los valores `CLONE_NEW`* que se pueden especificar a `clone(2)` o `unshare(2)` para crear un espacio de nombres.
+En caso de éxito, el valor de retorno es uno de los valores `CLONE_NEW*` que se pueden especificar en `clone(2)` o `unshare(2)` para crear un espacio de nombres.
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Estándares
 

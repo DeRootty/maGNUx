@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/IP_RECVOPTS.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/IP_RECVOPTS.2const`; SHA-256 `dc18374207acdf0db01f
 
 ## Nombre
 
-`IP_RECVOPTS` - recibir todas las opciones IP entrantes en el mensaje de control
+`IP_RECVOPTS` - recibir todas las opciones IP entrantes en un mensaje de control
 
 ## Biblioteca
 
@@ -30,11 +30,11 @@ int setsockopt(int sockfd, IPPROTO_IP, IP_RECVOPTS,
 
 ## Descripción
 
-Pase todas las opciones IP entrantes al usuario en un mensaje de control `IP_OPTIONS(2const)`.
+Entrega al usuario todas las opciones IP entrantes en un mensaje de control `IP_OPTIONS(2const)`.
 
-El encabezado de enrutamiento y otras opciones ya están llenas para el anfitrión local.
+La cabecera de encaminamiento y las demás opciones ya están completadas para el host local.
 
-No se admite para `SOCK_STREAM` sockets.
+No se admite en sockets `SOCK_STREAM`.
 
 ## Errores
 

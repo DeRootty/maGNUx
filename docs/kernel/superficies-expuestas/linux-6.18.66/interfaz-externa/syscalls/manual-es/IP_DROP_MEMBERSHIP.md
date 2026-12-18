@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/IP_DROP_MEMBERSHIP.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/IP_DROP_MEMBERSHIP.2const`; SHA-256 `129bd8fc5d3e8
 
 ## Nombre
 
-`IP_DROP_MEMBERSHIP` - dejar un grupo multicast
+`IP_DROP_MEMBERSHIP` - abandonar un grupo multicast
 
 ## Biblioteca
 
@@ -30,7 +30,7 @@ int setsockopt(int sockfd, IPPROTO_IP, IP_DROP_MEMBERSHIP,
 
 ## Descripción
 
-Deja un grupo multicast.
+Abandonar un grupo multicast.
 
 ## Errores
 
@@ -40,7 +40,7 @@ Vea `IPPROTO_IP(2const)`. Ver `setsockopt(2)`. Ver `ip(7)`.
 
 Linux 1.2.
 
-Para la compatibilidad, la antigua estructura `ip_mreq` sigue soportada. El núcleo determina qué estructura se está pasando basado en el tamaño que se pasa en el último argumento.
+Por compatibilidad, la antigua estructura `ip_mreq` sigue admitiéndose. El kernel determina qué estructura se ha pasado mediante el tamaño indicado en el último argumento.
 
 ## Véase también
 

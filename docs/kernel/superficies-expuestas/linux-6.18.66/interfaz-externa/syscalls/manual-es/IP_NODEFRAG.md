@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/IP_NODEFRAG.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/IP_NODEFRAG.2const`; SHA-256 `2f803795a3cb08c668a9
 
 ## Nombre
 
-`IP_NODEFRAG` - no defragmentar paquetes salientes
+`IP_NODEFRAG` - no desfragmentar los paquetes salientes
 
 ## Biblioteca
 
@@ -30,9 +30,9 @@ int setsockopt(int sockfd, IPPROTO_IP, IP_NODEFRAG,
 
 ## Descripción
 
-Si `val` es nonzero, la reasignación de paquetes salientes está deshabilitada en la capa de redfiltro.
+Si `val` es distinto de cero, se deshabilita el reensamblaje de los paquetes salientes en la capa netfilter.
 
-Esta opción es válida sólo para `SOCK_RAW` sockets.
+Esta opción solo es válida para sockets `SOCK_RAW`.
 
 ## Errores
 

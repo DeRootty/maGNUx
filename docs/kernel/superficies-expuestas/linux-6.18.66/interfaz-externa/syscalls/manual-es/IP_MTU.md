@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/IP_MTU.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/IP_MTU.2const`; SHA-256 `088dfafd6cf180f6256e75ba5
 
 ## Nombre
 
-`IP_MTU` - tamaño de unidad de transmisión máxima de ruta
+`IP_MTU` - tamaño de la unidad máxima de transmisión de la ruta
 
 ## Biblioteca
 
@@ -28,11 +28,13 @@ int getsockopt(int sockfd, IPPROTO_IP, IP_MTU,
                int *val, sizeof(int));
 ```
 
+Nota de cotejo: la sinopsis de la fuente presenta el tamaño del argumento final de `getsockopt()` como `sizeof(...)`. Se conserva su forma literal; la firma general de [`getsockopt(2)`](getsockopt.md) recibe un puntero `socklen_t *restrict optlen`, no un tamaño por valor.
+
 ## Descripción
 
-Recuperar el camino conocido actual `MTU` de la corriente socket.
+Consultar la MTU de ruta conocida actualmente para el socket en cuestión.
 
-`IP_MTU` es válida sólo para `getsockopt(2)`, y sólo se puede emplear cuando se ha conectado el socket.
+`IP_MTU` solo es válida para `getsockopt(2)` y solo puede emplearse cuando el socket se ha conectado.
 
 ## Errores
 
