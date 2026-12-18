@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/uname.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2001, Andries E. Brouwer <aeb@cwi.nl>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -28,7 +28,7 @@ int uname(struct utsname *buf);
 
 ## Descripción
 
-`uname()` devuelve la información del sistema en la estructura señalada por `buf`. La `utsname` struct se define en `<sys/utsname.h>`:
+`uname()` devuelve la información del sistema en la estructura señalada por `buf`. La estructura `utsname` se define en `<sys/utsname.h>`:
 
 ```
 struct utsname {
@@ -53,7 +53,7 @@ struct utsname {
 };
 ```
 
-La longitud de los arrays en un utsname struct no es especificada (ver `VERSIONS` y `HISTORY`); los campos son terminados por un byte null ('\0').
+La longitud de las matrices de `struct utsname` no está especificada (véanse Versiones e Historia); los campos terminan en un byte nulo (`'\0'`).
 
 ## Valor de retorno
 
@@ -79,15 +79,15 @@ La longitud de los campos de la estructura varía. Algunos sistemas operativos o
 
 `POSIX.1`-2001, SVr4, 4.4BSD.
 
-### Diferencias de biblioteca/canal C
+### Diferencias entre la biblioteca C y el kernel
 
-Con el tiempo, aumenta el tamaño del `utsname` estructura han llevado a tres versiones sucesivas de `uname()`: `sys_olduname`() (slot `__NR_oldolduname`), `sys_uname`() (slot `__NR_olduname`), y `sys_newuname`() (slot `__NR_uname)`. La primera longitud usada 9 para todos los campos; el segundo utilizado 65; el tercero también utiliza 65 pero añade el `domainname` campo. La función glibc `uname()` wrapper esconde estos detalles de las aplicaciones, invocando la versión más reciente de la llamada al sistema proporcionada por el núcleo.
+Con el tiempo, los aumentos del tamaño de la estructura `utsname` han dado lugar a tres versiones sucesivas de `uname()`: `sys_olduname()` (entrada `__NR_oldolduname`), `sys_uname()` (entrada `__NR_olduname`) y `sys_newuname()` (entrada `__NR_uname`). La primera utilizaba longitud 9 en todos los campos; la segunda, 65; la tercera también utiliza 65, pero añade el campo `domainname`. La función envoltorio `uname()` de glibc oculta estos detalles a las aplicaciones, invocando la versión más reciente de la llamada al sistema que ofrece el kernel.
 
 ## Notas
 
-El núcleo tiene el nombre, la versión y el tipo de máquina soportado incorporado. A la inversa, el campo `nodename` es configurado por el administrador para que coincida con la red (esto es lo que el `BSD` históricamente llama el "nombre de host", y se establece a través de `sethostname(2)`). De igual manera, el campo `domainname` se establece a través de `setdomainname(2)`.
+El kernel lleva incorporados el nombre, la edición (release), la versión y el tipo de máquina admitido. En cambio, el administrador configura el campo `nodename` para que coincida con la red; es lo que BSD denomina históricamente «nombre de host» y se establece mediante `sethostname(2)`. De igual manera, el campo `domainname` se establece a través de `setdomainname(2)`.
 
-Parte de la información de nombre de usuario también es accesible a través de `/proc/sys/kernel/`{`ostype`, `hostname`, `osrelease`, `version`, `domainname`}.
+Parte de la información de `utsname` también es accesible a través de `/proc/sys/kernel/`{`ostype`, `hostname`, `osrelease`, `version`, `domainname`}.
 
 ## Véase también
 

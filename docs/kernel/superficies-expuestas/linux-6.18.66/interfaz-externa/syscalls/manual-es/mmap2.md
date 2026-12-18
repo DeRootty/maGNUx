@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/mmap2.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2002, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/mmap2.2`; SHA-256 `796c4676824c27b251e64847d2dabb33bbbc
 
 ## Nombre
 
-`mmap2` - mapas o dispositivos en memoria
+`mmap2` - mapear archivos o dispositivos en memoria
 
 ## Biblioteca
 
@@ -32,9 +32,9 @@ void *syscall(SYS_mmap2, unsigned long addr, unsigned long length,
 
 ## Descripción
 
-Esto probablemente no es la llamada al sistema en la que estás interesado; en lugar de eso, vea `mmap(2)`, que describe la función de envoltura glibc que invoca esta llamada al sistema.
+Probablemente esta no sea la llamada al sistema que le interesa; véase `mmap(2)`, que describe la función envoltorio de glibc que la invoca.
 
-El `mmap2()` sistema llamada proporciona la misma interfaz que `mmap(2)`, excepto que el argumento final especifica el offset en el archivo en 4096- unidades de bytes (en lugar de bytes, como lo hace `mmap(2)`). Esto permite aplicaciones que utilizan 32-bito `off_t` para mapear archivos grandes (hasta 2^44 bytes).
+La llamada al sistema `mmap2()` ofrece la misma interfaz que `mmap(2)`, salvo que su último argumento especifica el desplazamiento dentro del archivo en unidades de 4096 bytes (en lugar de bytes, como en `mmap(2)`). Así, las aplicaciones que utilizan `off_t` de 32 bits pueden mapear archivos grandes (de hasta 2^44 bytes).
 
 ## Valor de retorno
 
@@ -48,13 +48,13 @@ En caso de éxito, `mmap2()` devuelve un puntero a la zona mapeada. En caso de e
 
 `EINVAL`
 
-: (Paneras interesantes donde el tamaño de la página no es 4096 bytes.) `offset ` 4096* no es un múltiplo del tamaño de la página del sistema.
+: (Diversas plataformas en que el tamaño de página no es de 4096 bytes.) `offset * 4096` no es múltiplo del tamaño de página del sistema.
 
 `mmap2()` también puede devolver cualquiera de los errores descritos en `mmap(2)`.
 
 ## Versiones
 
-En arquitecturas donde esta llamada al sistema está presente, la función glibc `mmap()` wrapper invoca esta llamada al sistema en lugar de la llamada al sistema `mmap(2)`.
+En arquitecturas donde esta llamada al sistema está presente, la función envoltorio `mmap()` de glibc invoca esta llamada al sistema en lugar de la llamada al sistema `mmap(2)`.
 
 Esta llamada no existe en x86-64.
 

@@ -4,13 +4,13 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (18-12-2026):** [74 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 427 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (18-12-2026):** [86 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 415 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
 | Página | Original | Estado |
 |---|---|---|
-| [_llseek.2](_llseek.md) | [roff](original/_llseek.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [_llseek.2](_llseek.md) | [roff](original/_llseek.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [accept.2](accept.md) | [roff](original/accept.2) | Borrador automático íntegro |
 | [access.2](access.md) | [roff](original/access.2) | Borrador automático íntegro |
 | [acct.2](acct.md) | [roff](original/acct.2) | Borrador automático íntegro |
@@ -21,7 +21,7 @@
 | [bdflush.2](bdflush.md) | [roff](original/bdflush.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [bind.2](bind.md) | [roff](original/bind.2) | Borrador automático íntegro |
 | [bpf.2](bpf.md) | [roff](original/bpf.2) | Borrador automático íntegro |
-| [brk.2](brk.md) | [roff](original/brk.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [brk.2](brk.md) | [roff](original/brk.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [cachestat.2](cachestat.md) | [roff](original/cachestat.2) | Borrador automático íntegro |
 | [capget.2](capget.md) | [roff](original/capget.2) | Borrador automático íntegro |
 | [chdir.2](chdir.md) | [roff](original/chdir.2) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -60,7 +60,7 @@
 | [futex.2](futex.md) | [roff](original/futex.2) | Borrador automático íntegro |
 | [futex_waitv.2](futex_waitv.md) | [roff](original/futex_waitv.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [futimesat.2](futimesat.md) | [roff](original/futimesat.2) | Borrador automático íntegro |
-| [get_kernel_syms.2](get_kernel_syms.md) | [roff](original/get_kernel_syms.2) | Borrador automático íntegro |
+| [get_kernel_syms.2](get_kernel_syms.md) | [roff](original/get_kernel_syms.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [get_mempolicy.2](get_mempolicy.md) | [roff](original/get_mempolicy.2) | Borrador automático íntegro |
 | [get_robust_list.2](get_robust_list.md) | [roff](original/get_robust_list.2) | Borrador automático íntegro |
 | [getcpu.2](getcpu.md) | [roff](original/getcpu.2) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -89,14 +89,14 @@
 | [inotify_add_watch.2](inotify_add_watch.md) | [roff](original/inotify_add_watch.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [inotify_init.2](inotify_init.md) | [roff](original/inotify_init.2) | Borrador automático íntegro |
 | [inotify_rm_watch.2](inotify_rm_watch.md) | [roff](original/inotify_rm_watch.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [io_cancel.2](io_cancel.md) | [roff](original/io_cancel.2) | Borrador automático íntegro |
+| [io_cancel.2](io_cancel.md) | [roff](original/io_cancel.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [io_destroy.2](io_destroy.md) | [roff](original/io_destroy.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [io_getevents.2](io_getevents.md) | [roff](original/io_getevents.2) | Borrador automático íntegro |
 | [io_setup.2](io_setup.md) | [roff](original/io_setup.2) | Borrador automático íntegro |
 | [io_submit.2](io_submit.md) | [roff](original/io_submit.2) | Borrador automático íntegro |
 | [ioctl.2](ioctl.md) | [roff](original/ioctl.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [ioperm.2](ioperm.md) | [roff](original/ioperm.2) | Borrador automático íntegro |
-| [iopl.2](iopl.md) | [roff](original/iopl.2) | Borrador automático íntegro |
+| [iopl.2](iopl.md) | [roff](original/iopl.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [ioprio_set.2](ioprio_set.md) | [roff](original/ioprio_set.2) | Borrador automático íntegro |
 | [ipc.2](ipc.md) | [roff](original/ipc.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [kcmp.2](kcmp.md) | [roff](original/kcmp.2) | Borrador automático íntegro |
@@ -123,7 +123,7 @@
 | [mknod.2](mknod.md) | [roff](original/mknod.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [mlock.2](mlock.md) | [roff](original/mlock.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [mmap.2](mmap.md) | [roff](original/mmap.2) | Borrador íntegro; 6 pasajes corregidos en cotejo parcial |
-| [mmap2.2](mmap2.md) | [roff](original/mmap2.2) | Borrador automático íntegro |
+| [mmap2.2](mmap2.md) | [roff](original/mmap2.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [modify_ldt.2](modify_ldt.md) | [roff](original/modify_ldt.2) | Borrador automático íntegro |
 | [mount.2](mount.md) | [roff](original/mount.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [mount_setattr.2](mount_setattr.md) | [roff](original/mount_setattr.2) | Borrador íntegro; 5 pasajes corregidos en cotejo parcial |
@@ -162,7 +162,7 @@
 | [query_module.2](query_module.md) | [roff](original/query_module.2) | Borrador automático íntegro |
 | [quotactl.2](quotactl.md) | [roff](original/quotactl.2) | Borrador automático íntegro |
 | [read.2](read.md) | [roff](original/read.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [readahead.2](readahead.md) | [roff](original/readahead.2) | Borrador automático íntegro |
+| [readahead.2](readahead.md) | [roff](original/readahead.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [readdir.2](readdir.md) | [roff](original/readdir.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [readlink.2](readlink.md) | [roff](original/readlink.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [readv.2](readv.md) | [roff](original/readv.2) | Borrador automático íntegro |
@@ -170,7 +170,7 @@
 | [recv.2](recv.md) | [roff](original/recv.2) | Borrador íntegro; 4 pasajes corregidos en cotejo parcial |
 | [recvmmsg.2](recvmmsg.md) | [roff](original/recvmmsg.2) | Borrador automático íntegro |
 | [remap_file_pages.2](remap_file_pages.md) | [roff](original/remap_file_pages.2) | Borrador automático íntegro |
-| [removexattr.2](removexattr.md) | [roff](original/removexattr.2) | Borrador automático íntegro |
+| [removexattr.2](removexattr.md) | [roff](original/removexattr.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [rename.2](rename.md) | [roff](original/rename.2) | Borrador automático íntegro |
 | [request_key.2](request_key.md) | [roff](original/request_key.2) | Borrador automático íntegro |
 | [restart_syscall.2](restart_syscall.md) | [roff](original/restart_syscall.2) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -195,7 +195,7 @@
 | [set_thread_area.2](set_thread_area.md) | [roff](original/set_thread_area.2) | Borrador automático íntegro |
 | [set_tid_address.2](set_tid_address.md) | [roff](original/set_tid_address.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [setfsgid.2](setfsgid.md) | [roff](original/setfsgid.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [setfsuid.2](setfsuid.md) | [roff](original/setfsuid.2) | Borrador automático íntegro |
+| [setfsuid.2](setfsuid.md) | [roff](original/setfsuid.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [setgid.2](setgid.md) | [roff](original/setgid.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [setns.2](setns.md) | [roff](original/setns.2) | Borrador automático íntegro |
 | [setpgid.2](setpgid.md) | [roff](original/setpgid.2) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -208,7 +208,7 @@
 | [shmctl.2](shmctl.md) | [roff](original/shmctl.2) | Borrador automático íntegro |
 | [shmget.2](shmget.md) | [roff](original/shmget.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [shmop.2](shmop.md) | [roff](original/shmop.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
-| [shutdown.2](shutdown.md) | [roff](original/shutdown.2) | Borrador automático íntegro |
+| [shutdown.2](shutdown.md) | [roff](original/shutdown.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [sigaction.2](sigaction.md) | [roff](original/sigaction.2) | Borrador íntegro; 14 pasajes corregidos en cotejo parcial |
 | [sigaltstack.2](sigaltstack.md) | [roff](original/sigaltstack.2) | Borrador automático íntegro |
 | [signal.2](signal.md) | [roff](original/signal.2) | Borrador automático íntegro |
@@ -247,14 +247,14 @@
 | [truncate.2](truncate.md) | [roff](original/truncate.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [umask.2](umask.md) | [roff](original/umask.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [umount.2](umount.md) | [roff](original/umount.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [uname.2](uname.md) | [roff](original/uname.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [uname.2](uname.md) | [roff](original/uname.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [unimplemented.2](unimplemented.md) | [roff](original/unimplemented.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [unlink.2](unlink.md) | [roff](original/unlink.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [unshare.2](unshare.md) | [roff](original/unshare.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [uretprobe.2](uretprobe.md) | [roff](original/uretprobe.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [uselib.2](uselib.md) | [roff](original/uselib.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [userfaultfd.2](userfaultfd.md) | [roff](original/userfaultfd.2) | Borrador íntegro; 5 pasajes corregidos en cotejo parcial |
-| [ustat.2](ustat.md) | [roff](original/ustat.2) | Borrador automático íntegro |
+| [ustat.2](ustat.md) | [roff](original/ustat.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [utime.2](utime.md) | [roff](original/utime.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [utimensat.2](utimensat.md) | [roff](original/utimensat.2) | Borrador automático íntegro |
 | [vfork.2](vfork.md) | [roff](original/vfork.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |

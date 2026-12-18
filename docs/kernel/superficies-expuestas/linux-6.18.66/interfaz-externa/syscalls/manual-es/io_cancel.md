@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/io_cancel.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2003, Free Software Foundation, Inc.; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-1.0-or-later](licencias/GPL-1.0-or-later.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/io_cancel.2`; SHA-256 `3e86e4c3f7e648666f461e734ad7b3bc
 
 ## Nombre
 
-`io_cancel` - cancelar una operación de I/O asombrosa
+`io_cancel` - cancelar una operación de E/S asíncrona pendiente
 
 ## Biblioteca
 
@@ -31,9 +31,11 @@ int syscall(SYS_io_cancel, aio_context_t ctx_id, struct iocb *iocb,
 
 ## Descripción
 
-`Note`: probablemente desea utilizar la función de envoltura `io_getevents(3)` proporcionada por `libaio`; véase `VERSIONS`.
+Nota: probablemente desee utilizar la función envoltorio `io_getevents(3)` proporcionada por `libaio`; véase Versiones.
 
-La llamada al sistema `io_cancel()` intenta cancelar una operación de I/O asincrónica previamente presentada con `io_submit(2)`. El argumento `iocb` describe la operación a cancelar y el argumento `ctx_id` es el contexto `AIO` al que se presentó la operación. Si la operación se cancela con éxito, el evento será copiado en la memoria señalada por `result` sin ser colocado en la cola de terminación.
+**Nota de cotejo:** se conserva la referencia a `io_getevents(3)` que aparece en el original; la sección Véase también remite asimismo a `io_cancel(3)`. No deben confundirse ambas operaciones.
+
+La llamada al sistema `io_cancel()` intenta cancelar una operación de E/S asíncrona previamente enviada mediante `io_submit(2)`. `iocb` describe la operación que se desea cancelar y `ctx_id` es el contexto AIO al que se envió. Si se cancela correctamente, el evento se copia a la memoria apuntada por `result` sin introducirse en la cola de finalización.
 
 ## Valor de retorno
 
@@ -59,7 +61,7 @@ En caso de éxito, `io_cancel()` devuelve 0. En caso de error, -1 es devuelto, y
 
 ## Versiones
 
-[*libaio*](https://pagure.io/libaio) proporciona una función de envoltura con el mismo nombre, pero diferente prototipo y valor de retorno. Probablemente desea utilizar ese envoltorio.
+[*libaio*](https://pagure.io/libaio) proporciona una función envoltorio del mismo nombre, pero con un prototipo y un valor de retorno distintos. Probablemente prefiera utilizar esa función.
 
 ## Estándares
 

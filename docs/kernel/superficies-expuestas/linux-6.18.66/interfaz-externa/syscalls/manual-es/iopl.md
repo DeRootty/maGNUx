@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/iopl.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1993, Rickard E. Faith <faith@cs.unc.edu>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/iopl.2`; SHA-256 `9ea07da25c0ca3cb7c062eb38ec39607c7764
 
 ## Nombre
 
-`iopl` - cambio de nivel de privilegios I/O
+`iopl` - cambiar el nivel de privilegios de E/S
 
 ## Biblioteca
 
@@ -28,11 +28,11 @@ Biblioteca C estándar (`libc`, `-lc`)
 
 ## Descripción
 
-`iopl()` cambia el nivel de privilegio I/O del hilo invocante, según especifican los dos bits menos significativos en `level`.
+`iopl()` cambia el nivel de privilegios de E/S del hilo invocante, según especifican los dos bits menos significativos en `level`.
 
-El nivel de privilegios I/O para un hilo normal es 0. Las permisos son heredadas de padres a hijos.
+El nivel de privilegios de E/S de un hilo normal es 0. Los permisos se heredan de padres a hijos.
 
-Esta llamada es deprecatada, es significativamente más lenta que `ioperm(2)`, y sólo se proporciona para servidores X antiguos que requieren acceso a todos los puertos 65536 I/O. Es principalmente para la arquitectura i386. En muchas otras arquitecturas no existe o siempre devolverá un error.
+Esta llamada está obsoleta, es considerablemente más lenta que `ioperm(2)` y solo se ofrece para servidores X antiguos que necesitan acceso a los 65536 puertos de E/S. Es principalmente para la arquitectura i386. En muchas otras arquitecturas no existe o siempre devolverá un error.
 
 ## Valor de retorno
 
@@ -46,11 +46,11 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `ENOSYS`
 
-: Esta llamada no es ampliada.
+: Esta llamada no está implementada.
 
 `EPERM`
 
-: El hilo invocante no tiene privilegios suficientes para llamar a `iopl()`; la capacidad `CAP_SYS_RAWIO` es necesaria para elevar el nivel de privilegios I/O por encima de su valor actual.
+: El hilo invocante no tiene privilegios suficientes para llamar a `iopl()`; la capacidad `CAP_SYS_RAWIO` es necesaria para elevar el nivel de privilegios de E/S por encima de su valor actual.
 
 ## Versiones
 
@@ -62,9 +62,9 @@ Linux.
 
 ## Historia
 
-Antes de Linux 5.5 `iopl()` permitió que el hilo desactivara las interrupciones mientras funcionaba a un nivel de privilegios I/O más alto. Esto probablemente chocará el sistema, y no se recomienda.
+Antes de Linux 5.5, `iopl()` permitía al hilo desactivar las interrupciones mientras se ejecutaba con un nivel de privilegios de E/S elevado. Esto probablemente provocaría el fallo del sistema y no se recomienda.
 
-Antes de Linux 3.7, en algunas arquitecturas (como i386), los permisos `were` heredados por el niño producido por `fork(2)` y se conservaban a través de `execve(2)`. Este comportamiento fue cambiado inadvertidamente en Linux 3.7, y no será reinstalado.
+Antes de Linux 3.7, en algunas arquitecturas (como i386), los permisos se heredaban en el proceso hijo creado mediante `fork(2)` y se conservaban tras `execve(2)`. Este comportamiento cambió inadvertidamente en Linux 3.7 y no se restablecerá.
 
 ## Véase también
 

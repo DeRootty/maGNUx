@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/shutdown.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1983-1991, The Regents of the University of California.; Copyright, the authors of the Linux man-pages project. Licencia original: [BSD-4-Clause-UC](licencias/BSD-4-Clause-UC.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/shutdown.2`; SHA-256 `4f119617fd5e3b2d734189fc977baba4f
 
 ## Nombre
 
-`shutdown` - cerrar parte de una conexión de dúplex completo
+`shutdown` - desactivar parte de una conexión dúplex completa
 
 ## Biblioteca
 
@@ -28,7 +28,7 @@ int shutdown(int sockfd, int how);
 
 ## Descripción
 
-La llamada `shutdown()` hace que todo o parte de una conexión de dúplex completo en la socket asociada a `sockfd` sea apagado. Si `how` es `SHUT_RD`, se desahuciarán más recepciones. Si `how` es `SHUT_WR`, se desahuyentarán otras transmisiones. Si `how` es `SHUT_RDWR`, se desahuyentarán más recepciones y transmisiones.
+La llamada `shutdown()` desactiva toda o parte de una conexión dúplex completa en el socket asociado a `sockfd`. Si `how` es `SHUT_RD`, se impiden las recepciones posteriores. Si es `SHUT_WR`, se impiden las transmisiones posteriores. Si es `SHUT_RDWR`, se impiden las recepciones y transmisiones posteriores.
 
 ## Valor de retorno
 
@@ -42,7 +42,7 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `EINVAL`
 
-: Se especificó un valor inválido en `how` (pero véase `BUGS`).
+: Se especificó un valor inválido en `how` (pero véase Fallos).
 
 `ENOTCONN`
 
@@ -50,7 +50,7 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `ENOTSOCK`
 
-: El descriptor de archivos `sockfd` no se refiere a socket.
+: El descriptor de archivos `sockfd` no hace referencia a un socket.
 
 ## Estándares
 
@@ -66,7 +66,7 @@ Las constantes `SHUT_RD`, `SHUT_WR`, `SHUT_RDWR` tienen el valor 0, 1, 2, respec
 
 ## Fallos
 
-Los cheques de validez de `how` se realizan en código específico de dominios, y antes de Linux 3.7 no todos los dominios realizaron estos cheques. Sobre todo, `UNIX` dominio sockets simplemente ignoran valores inválidos. Este problema se fijó para `UNIX` dominio sockets en Linux 3.7.
+La validez de `how` se comprueba en código específico de cada dominio; antes de Linux 3.7 no todos los dominios realizaban esas comprobaciones. En particular, los sockets de dominio UNIX ignoraban los valores no válidos. Este problema se corrigió para esos sockets en Linux 3.7.
 
 ## Véase también
 

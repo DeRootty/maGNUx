@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/removexattr.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2001, Andreas Grünbacher <agruen@gnu.org>; Copyright 2001, Silicon Graphics, Inc.; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-2.0-or-later](licencias/GPL-2.0-or-later.txt)
 
@@ -30,15 +30,15 @@ int fremovexattr(int fd, const char *name);
 
 ## Descripción
 
-Los atributos extendidos son `name`:`value` pares asociados con inodes (archivos, directorios, enlaces simbólicos, etc.) Son extensiones a los atributos normales que se asocian con todos los inodes en el sistema (es decir, los datos `stat(2)`). Una visión completa de los atributos extendidos conceptos se pueden encontrar en `xattr(7)`.
+Los atributos extendidos son pares nombre:valor asociados con inodos (archivos, directorios, enlaces simbólicos, etc.). Amplían los atributos normales asociados con todos los inodos del sistema (los datos de `stat(2)`). Véase `xattr(7)` para una visión completa de los conceptos relativos a atributos extendidos.
 
-`removexattr()` elimina el atributo extendido identificado por `name` y asociado con el dado `path` en el sistema de archivos.
+`removexattr()` elimina el atributo extendido identificado por `name` y asociado a la ruta `path` indicada en el sistema de archivos.
 
-`lremovexattr()` es idéntico a `removexattr()`, excepto en el caso de un enlace simbólico, donde el atributo extendido se elimina del enlace en sí mismo, no el archivo al que se refiere.
+`lremovexattr()` es idéntico a `removexattr()`, excepto en el caso de un enlace simbólico, donde el atributo extendido se elimina del propio enlace, no del archivo al que hace referencia.
 
-`fremovexattr()` es idéntico a `removexattr()`, sólo el atributo extendido se elimina del archivo abierto a que se refiere `fd` (como devuelto por `open(2)`) en lugar de `path`.
+`fremovexattr()` es idéntico a `removexattr()`, salvo que el atributo se elimina del archivo abierto al que hace referencia `fd` (devuelto por `open(2)`), en lugar de utilizar `path`.
 
-Un nombre de atributo extendido es una cadena delimitada. El `name` incluye un prefijo espacio de nombres; puede haber varios espacios de nombres descomunales asociados con un inodo individual.
+El nombre de un atributo extendido es una cadena terminada en un byte nulo. `name` incluye un prefijo de espacio de nombres; pueden existir varios espacios de nombres disjuntos asociados a un mismo inodo.
 
 ## Valor de retorno
 

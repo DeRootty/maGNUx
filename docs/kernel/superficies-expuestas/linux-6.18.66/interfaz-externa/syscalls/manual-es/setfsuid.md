@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/setfsuid.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1995, Thomas K. Dyas <tdyas@eden.rutgers.edu>; Copyright 2013-2019, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/setfsuid.2`; SHA-256 `fe7decde3f2f2898885317e5ca8524363
 
 ## Nombre
 
-`setfsuid` - establecer la identidad de usuario utilizada para cheques de sistema de archivos
+`setfsuid` - establecer la identidad de usuario utilizada para comprobaciones del sistema de archivos
 
 ## Biblioteca
 
@@ -28,17 +28,17 @@ Biblioteca C estándar (`libc`, `-lc`)
 
 ## Descripción
 
-En Linux, un proceso tiene un ID de usuario del sistema de archivos y un ID de usuario eficaz. El ID de usuario del sistema de archivos (Linux-specific) se utiliza para verificar los permisos al acceder a los objetos del sistema de archivos, mientras que el ID de usuario eficaz se utiliza para varios otros tipos de cheques de permisos (véase `credentials(7)`).
+En Linux, un proceso tiene un identificador de usuario del sistema de archivos (FSUID) y un identificador de usuario efectivo (EUID). El primero, específico de Linux, se utiliza para comprobar permisos al acceder a objetos del sistema de archivos; el segundo se utiliza en otras clases de comprobaciones de permisos (véase `credentials(7)`).
 
-Normalmente, el valor del ID de usuario del sistema de archivos del proceso es el mismo que el valor de su ID de usuario eficaz. Esto es así, porque cuando se cambia el ID de usuario eficaz de un proceso, el kernel también cambia el ID de usuario del sistema de archivos para ser el mismo valor del ID de usuario eficaz. Un proceso puede causar que el valor de su ID de usuario del sistema de archivos se diverija de su ID de usuario eficaz utilizando el uso `setfsuid()` para cambiar su ID de usuario del sistema de archivos al valor dado en `fsuid`.
+Normalmente, el FSUID de un proceso equivale a su EUID. Cada vez que cambia el EUID, el kernel iguala el FSUID al nuevo EUID. Un proceso puede hacer que ambos valores difieran utilizando `setfsuid()` para cambiar su FSUID al valor indicado en `fsuid`.
 
-Las llamadas explícitas a `setfsuid()` y `setfsgid(2)` son (fueron) generalmente utilizadas sólo por programas como el servidor Linux `NFS` que necesitan cambiar qué ID de usuario y grupo se utiliza para el acceso a archivos sin un cambio correspondiente en los IDs de usuario y grupo reales y efectivos. Un cambio en los IDs de usuario normales para un programa como el servidor `NFS` es (fue) un agujero de seguridad que puede exponerlo a señales no deseadas.
+Las llamadas explícitas a `setfsuid()` y `setfsgid(2)` se utilizaban normalmente solo en programas como el servidor NFS de Linux, que necesitaban cambiar los identificadores de usuario y grupo empleados para acceder a archivos, sin modificar los identificadores reales y efectivos correspondientes. Cambiar los identificadores de usuario ordinarios de un programa como el servidor NFS constituía una vulnerabilidad, al poder exponerlo a señales no deseadas. (Sin embargo, este problema es histórico; véase más abajo.)
 
-`setfsuid()` tendrá éxito sólo si el callador es el superusuario o si `fsuid` coincide con el ID de usuario real del callador, ID de usuario eficaz, ID de usuario guardado del sistema de configuración o ID de usuario actual.
+`setfsuid()` solo tendrá éxito si el invocante es el superusuario o si `fsuid` coincide con su identificador de usuario real, identificador de usuario efectivo, set-user-ID guardado o identificador de usuario actual del sistema de archivos.
 
 ## Valor de retorno
 
-Tanto en el éxito como en el fracaso, esta llamada devuelve el ID de usuario anterior del sistema de archivos del caller.
+Tanto si tiene éxito como si falla, esta llamada devuelve el FSUID anterior del invocante.
 
 ## Estándares
 
@@ -48,17 +48,17 @@ Linux.
 
 Linux 1.2.
 
-En el momento en que se introdujo esta llamada al sistema, un proceso podría enviar una señal a otro proceso con el mismo ID de usuario eficaz. Esto significa que si un proceso privilegiado cambió su ID de usuario eficaz para la comprobación de permisos de archivo, entonces podría volverse vulnerable a recibir señales enviadas por otro proceso (no privatizado) con el mismo ID de usuario. El atributo ID de usuario del sistema de archivos se añadió para permitir un proceso para cambiar su ID de usuario para los fines de recepción de la misma velocidad vulnerable. Desde Linux 2.0, el manejo de permisos de señal es diferente (ver `kill(2)`), con el resultado de que un proceso puede cambiar su ID de usuario eficaz sin ser vulnerable a recibir señales de procesos no deseados. Por lo tanto, `setfsuid()` es hoy día sin necesidad y debe ser evitado en nuevas aplicaciones (como por ejemplo `setfsgid(2)`).
+Cuando se introdujo esta llamada, un proceso podía enviar señales a otro con el mismo EUID. Si un proceso privilegiado cambiaba su EUID para comprobar permisos de archivo, podía hacerse vulnerable a señales enviadas por otro proceso no privilegiado con el mismo identificador. Se añadió el FSUID para permitir que un proceso cambiara su identificador a efectos de comprobación de permisos de archivo sin quedar expuesto simultáneamente a señales no deseadas. Desde Linux 2.0, las comprobaciones de permisos para señales son diferentes (véase `kill(2)`), por lo que un proceso puede cambiar su EUID sin quedar expuesto a señales de procesos no deseados. Por tanto, `setfsuid()` ya no es necesaria y debe evitarse en aplicaciones nuevas, al igual que `setfsgid(2)`.
 
-La llamada original del sistema Linux `setfsuid()` solo soportaba 16-bit IDs de usuario. Posteriormente, Linux 2.4 agregó `setfsuid32()` soportando 32-bit IDs. La función glibc `setfsuid()` wrapper se ocupa de manera transparente de la variación entre versiones del kernel.
+La llamada original del sistema Linux `setfsuid()` solo admitía identificadores de usuario de 16 bits. Posteriormente, Linux 2.4 añadió `setfsuid32()`, que admite identificadores de 32 bits. La función envoltorio `setfsuid()` de glibc se ocupa de manera transparente de la variación entre versiones del kernel.
 
-### Diferencias de biblioteca/canal C
+### Diferencias entre la biblioteca C y el kernel
 
-En glibc 2.15 y antes, cuando el envoltorio de esta llamada al sistema determina que el argumento no puede ser pasado al núcleo sin truncación entero (porque el núcleo es viejo y no soporta 32-bit ID de usuario), devolverá -1 y establecerá `errno` a `EINVAL` sin intentar la llamada al sistema.
+En glibc 2.15 y versiones anteriores, si la función envoltorio determina que el argumento no puede pasarse al kernel sin truncamiento de entero (porque el kernel antiguo no admite identificadores de usuario de 32 bits), devuelve -1 y establece `errno` a `EINVAL` sin intentar la llamada al sistema.
 
 ## Fallos
 
-No hay indicios de error de ningún tipo son devueltos al destinatario, y el hecho de que tanto llamadas exitosas como infructuosos devuelven el mismo valor hace imposible determinar directamente si la llamada tuvo éxito o no. En lugar de ello, el interlocutor debe recurrir a la búsqueda del valor de retorno de una llamada adicional como `setfsuid(-1)` (que siempre fallará), para determinar si una llamada anterior a `setfsuid()` cambió el ID de usuario del sistema de archivos. Al menos, `EPERM` debe ser devuelto cuando la llamada falla (porque el callador carece de la capacidad `CAP_SETUID`).
+No se devuelve al invocante ninguna indicación de error. Como las llamadas exitosas y fallidas devuelven el mismo valor, es imposible determinar directamente si la llamada tuvo éxito. El invocante debe examinar el valor de retorno de otra llamada, por ejemplo `setfsuid(-1)` (que siempre fallará), para averiguar si una llamada anterior a `setfsuid()` cambió el FSUID. La fuente señala que, como mínimo, debería devolverse `EPERM` cuando la llamada falla porque el invocante carece de la capacidad `CAP_SETUID`.
 
 ## Véase también
 

@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/ustat.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1995, Thomas K. Dyas <tdyas@eden.rutgers.edu>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -39,17 +39,17 @@ char    f_fname[6];   /* Filsys name */
 char    f_fpack[6];   /* Filsys pack name */
 ```
 
-Los dos últimos campos, `f_fname` y `f_fpack`, no se implementan y siempre se llenarán de bytes null ('\0').
+Los dos últimos campos, `f_fname` y `f_fpack`, no se implementan y siempre estarán rellenos de bytes nulos (`'\0'`).
 
 ## Valor de retorno
 
-En caso de éxito, se devuelve cero y se llenará la estructura `ustat` señalada por `ubuf`. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito, se devuelve cero y se rellenará la estructura `ustat` a la que apunta `ubuf`. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
 
 ## Errores
 
 `EFAULT`
 
-: `ubuf` puntos fuera de su espacio de dirección accesible.
+: `ubuf` apunta fuera del espacio de direcciones accesible.
 
 `EINVAL`
 
@@ -57,7 +57,7 @@ En caso de éxito, se devuelve cero y se llenará la estructura `ustat` señalad
 
 `ENOSYS`
 
-: El sistema de archivos montado a la que se hace referencia `dev` no soporta esta operación, ni ninguna versión de Linux antes de Linux 1.3.16.
+: El sistema de archivos montado al que hace referencia `dev` no admite esta operación, o se utiliza una versión de Linux anterior a 1.3.16.
 
 ## Estándares
 
@@ -65,13 +65,13 @@ Ninguno.
 
 ## Historia
 
-SVr4. Removido en glibc 2.28.
+SVr4. Eliminada en glibc 2.28.
 
-`ustat()` es deprecatado y sólo se ha proporcionado para compatibilidad. Todos los programas nuevos deben utilizar `statfs(2)` en lugar.
+`ustat()` está obsoleta y se proporciona únicamente por compatibilidad. Todos los programas nuevos deben utilizar `statfs(2)` en su lugar.
 
 ### Notas HP-UX
 
-La versión HP-UX de la estructura `ustat` tiene un campo adicional, `f_blksize`, que es desconocido en otros lugares. HP-UX advierte: Para algunos sistemas de archivos, el número de inodes libres no cambia. Tales sistemas de archivos devolverán -1 en el campo `f_tinode`. Para algunos sistemas de archivos, los inodes están asignados dinámicamente.
+La versión HP-UX de la estructura `ustat` tiene un campo adicional, `f_blksize`, que es desconocido en otros lugares. HP-UX advierte que en algunos sistemas de archivos el número de inodos libres no cambia: devuelven -1 en `f_tinode`. En otros sistemas de archivos los inodos se asignan dinámicamente; estos devuelven el número actual de inodos libres.
 
 ## Véase también
 

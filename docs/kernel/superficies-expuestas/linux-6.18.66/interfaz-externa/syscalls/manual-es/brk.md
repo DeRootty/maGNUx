@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/brk.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2006-2008, Michael Kerrisk <tmk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-2.0-or-later](licencias/GPL-2.0-or-later.txt)
 
@@ -27,7 +27,7 @@ int brk(void *addr);
 void *sbrk(intptr_t increment);
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
+Requisitos de macros de prueba de características para glibc (ver `feature_test_macros(7)`):
 
 `brk()`, `sbrk()`:
 
@@ -57,17 +57,17 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 ## Descripción
 
-`brk()` y `sbrk()` cambian la ubicación del intervalo del programa, que define el final del segmento de datos del proceso (es decir, el descanso del programa es la primera ubicación después del final del segmento de datos no inicializados). Aumentar el intervalo del programa tiene el efecto de asignar la memoria al proceso; disminuir el descomposición de la memoria.
+`brk()` y `sbrk()` cambian la posición del límite del segmento de datos del programa (program break), que define el final del segmento de datos del proceso: es la primera posición después del final del segmento de datos no inicializados. Aumentar este límite asigna memoria al proceso; reducirlo libera memoria.
 
-`brk()` establece el final del segmento de datos al valor especificado por `addr`, cuando ese valor es razonable, el sistema tiene suficiente memoria, y el proceso no excede su tamaño máximo de datos (ver `setrlimit(2)`).
+`brk()` establece el final del segmento de datos al valor indicado por `addr` si ese valor es válido, el sistema dispone de memoria suficiente y el proceso no supera su tamaño máximo de datos (ver `setrlimit(2)`).
 
-`sbrk()` aumenta el espacio de datos del programa por `increment` bytes. Llamar a `sbrk()` con `increment` de 0 puede ser utilizado para encontrar la ubicación actual del intervalo del programa.
+`sbrk()` incrementa el espacio de datos del programa en `increment` bytes. Invocar `sbrk()` con `increment` igual a 0 permite averiguar la posición actual del límite del segmento de datos.
 
 ## Valor de retorno
 
 En caso de éxito, `brk()` devuelve cero. En caso de error, -1 es devuelto, y `errno` se establece a `ENOMEM`.
 
-En caso de éxito, `sbrk()` devuelve el programa de descanso anterior. (Si el descanso se incrementó, entonces este valor es un puntero al comienzo de la memoria recién asignada). En caso de error, `(void `) -1 es devuelto, y errno* se establece a `ENOMEM`.
+En caso de éxito, `sbrk()` devuelve el límite anterior del segmento de datos. (Si se incrementó el límite, ese valor es un puntero al comienzo de la memoria recién asignada.) En caso de error devuelve `(void *) -1` y establece `errno` a `ENOMEM`.
 
 ## Estándares
 
@@ -81,13 +81,13 @@ Ninguno.
 
 Evite usar `brk()` y `sbrk()`: el paquete de asignación de memoria `malloc(3)` es la forma portátil y cómoda de asignar memoria.
 
-Varios sistemas utilizan varios tipos para el argumento de `sbrk()`. Común son `int`, `ssize_t`, `ptrdiff_t`, `intptr_t`.
+Varios sistemas utilizan varios tipos para el argumento de `sbrk()`. Son habituales `int`, `ssize_t`, `ptrdiff_t` e `intptr_t`.
 
-### Diferencias de biblioteca/canal C
+### Diferencias entre la biblioteca C y el kernel
 
 El valor de retorno descrito anteriormente para `brk()` corresponde al comportamiento de la función envoltorio de glibc para la llamada al sistema `brk()` de Linux. (En la mayoría de las demás implementaciones, el valor de retorno de `brk()` es el mismo; SUSv2 también lo especificaba.) Sin embargo, la llamada al sistema de Linux devuelve el nuevo límite del segmento de datos del programa (program break) en caso de éxito. En caso de fallo devuelve el límite actual. El envoltorio de glibc comprueba si el nuevo límite es menor que `addr` para proporcionar los valores de retorno 0 y -1 descritos antes.
 
-En Linux, `sbrk()` se implementa como una función de biblioteca que utiliza la llamada al sistema `brk()`, y hace algunos libros internos para que pueda devolver el antiguo valor de rotura.
+En Linux, `sbrk()` se implementa como una función de biblioteca que utiliza la llamada al sistema `brk()`, y mantiene información interna para poder devolver el valor anterior del límite.
 
 ## Véase también
 
