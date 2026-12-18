@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/sync_file_range.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-034.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2006, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/sync_file_range.2`; SHA-256 `856c91ff93a3a6b2eaed651d28
 
 ## Nombre
 
-`sync_file_range` - sincronizar un segmento de archivo con disco
+`sync_file_range` — sincronizar un segmento de un archivo con el disco
 
 ## Biblioteca
 
@@ -31,94 +31,60 @@ int sync_file_range(int fd, off_t offset, off_t nbytes,
 
 ## Descripción
 
-`sync_file_range()` permite un control fino al sincronizar el archivo abierto a que se refiere el descriptor de archivo `fd` con disco.
+`sync_file_range()` permite controlar con precisión cómo se sincroniza con el disco el archivo abierto al que hace referencia el descriptor `fd`.
 
-`offset` es el byte inicial del rango de archivos a sincronizarse. `nbytes` especifica la longitud del rango a sincronizar, en bytes; si `nbytes` es cero, entonces todos los bytes de `offset` hasta el final del archivo se sincronizan. Sincronización está en unidades del tamaño de página del sistema: `offset` se redondea a un límite de página; `(offset+nbytes-1)` se redondea.
+`offset` indica el primer byte del intervalo y `nbytes` su longitud en bytes. Si `nbytes` vale cero, se sincroniza desde `offset` hasta el final del archivo. La unidad de sincronización es la página del sistema. `offset` se redondea hacia abajo hasta un límite de página y `(offset+nbytes-1)` hacia arriba hasta un límite de página.
 
-El argumento `flags` bit-mask puede incluir cualquiera de los siguientes valores:
+La máscara de bits `flags` admite los siguientes valores.
 
-`SYNC_FILE_RANGE_WAIT_BEFORE`
+- `SYNC_FILE_RANGE_WAIT_BEFORE`. Antes de iniciar cualquier escritura, espera a que termine la escritura de todas las páginas del intervalo ya enviadas al controlador del dispositivo para ese fin.
+- `SYNC_FILE_RANGE_WRITE`. Inicia la escritura de todas las páginas modificadas del intervalo que aún no se hayan enviado para su escritura. Incluso esta operación puede bloquearse si se intenta escribir más de lo que admite la cola de solicitudes.
+- `SYNC_FILE_RANGE_WAIT_AFTER`. Tras iniciar las escrituras que correspondan, espera a que termine la escritura de todas las páginas del intervalo.
 
-: Espere a escribir todas las páginas en el rango especificado que ya se han enviado al controlador del dispositivo para su escritura antes de realizar cualquier escritura.
-
-`SYNC_FILE_RANGE_WRITE`
-
-: Inicia el registro de todas las páginas sucias en el rango especificado que no se presentan actualmente anotación. Tenga en cuenta que incluso esto puede bloquear si usted intenta escribir más que el tamaño de la cola de solicitud.
-
-`SYNC_FILE_RANGE_WAIT_AFTER`
-
-: Espera a escribir todas las páginas en el rango después de realizar cualquier escritura.
-
-Se permite la especificación `flags` como 0, como no-op.
+Se admite el valor 0 en `flags`, en cuyo caso no se realiza ninguna operación.
 
 ### Advertencia
 
-Esta llamada al sistema es extremadamente peligrosa y no debe ser utilizada en programas portátiles. Ninguna de estas operaciones escribe los metadatos del archivo. Por lo tanto, a menos que la aplicación esté ejecutando estrictamente sobreescrituras de bloques de disco ya intantiados, no hay garantías de que los datos estarán disponibles después de un accidente. No hay interfaz de usuario para saber si una escritura es puramente una sobreescritura. `btrfs`) una sobreescritura de los bloques existentes asignados es imposible. Al escribir en espacio preallocado, muchos sistemas de archivos también requieren llamadas al bloqueador, que esta llamada al sistema no se sincroniza en el disco. Esta llamada al sistema no hace la descarga de caches de disco y por lo tanto no proporciona ninguna integridad de datos en los sistemas con caches de escritura de disco volátil.
+Esta llamada al sistema es extremadamente peligrosa y debe evitarse en programas portables. Ninguna de estas operaciones escribe los metadatos del archivo. Por ello, salvo que la aplicación se limite estrictamente a sobrescribir bloques de disco ya materializados, no se garantiza que los datos estén disponibles tras un fallo del sistema. No existe una interfaz de usuario que permita determinar si una escritura es exclusivamente una sobrescritura.
 
-### Algunos detalles
+En sistemas de archivos con copia en escritura, como `btrfs`, es imposible sobrescribir los bloques ya asignados en su ubicación original. Incluso al escribir en espacio reservado de antemano, muchos sistemas de archivos necesitan recurrir al asignador de bloques. Esta llamada no sincroniza con el disco los cambios del asignador. Tampoco vacía las cachés de escritura del disco, por lo que no garantiza la integridad de los datos en sistemas con cachés de escritura volátiles.
 
-`SYNC_FILE_RANGE_WAIT_BEFORE` y `SYNC_FILE_RANGE_WAIT_AFTER` detectarán cualquier error de I/O o `ENOSPC` condiciones y devolverán estos al callador.
+### Detalles de funcionamiento
 
-Combinaciones útiles de los bits `flags` son:
+`SYNC_FILE_RANGE_WAIT_BEFORE` y `SYNC_FILE_RANGE_WAIT_AFTER` detectan y comunican a quien llama los errores de E/S y las situaciones de falta de espacio (`ENOSPC`).
 
-`SYNC_FILE_RANGE_WAIT_BEFORE | SYNC_FILE_RANGE_WRITE`
+Las siguientes combinaciones de `flags` tienen usos específicos.
 
-: Se asegura de que todas las páginas del rango especificado que estaban sucias cuando `sync_file_range()` fue llamado se colocan bajo escritura. Esta es una operación de escritura inicial para la integridad de datos.
-
-`SYNC_FILE_RANGE_WRITE`
-
-: Comience a escribir de todas las páginas sucias en el rango especificado que no están actualmente bajo escritura. Esto es una operación de flujo a disco asincrónico. Esto no es adecuado para las operaciones de integridad de datos.
-
-`SYNC_FILE_RANGE_WAIT_BEFORE` (o `SYNC_FILE_RANGE_WAIT_AFTER`)
-
-: Espere a que se complete el registro de todas las páginas en el rango especificado. Esto se puede utilizar después de una operación anterior `SYNC_FILE_RANGE_WAIT_BEFORE | SYNC_FILE_RANGE_WRITE` para esperar a la terminación de esa operación, y obtener su resultado.
-
-`SYNC_FILE_RANGE_WAIT_BEFORE | SYNC_FILE_RANGE_WRITE | SYNC_FILE_RANGE_WAIT_AFTER`
-
-: Se trata de una operación de escritura por datos-integridad que asegurará que todas las páginas en el rango especificado que estaban sucias cuando `sync_file_range()` fue llamado se comprometen al disco.
+- `SYNC_FILE_RANGE_WAIT_BEFORE | SYNC_FILE_RANGE_WRITE`. Garantiza que se pongan en curso las escrituras de todas las páginas del intervalo que estaban modificadas al llamar a `sync_file_range()`. Es la fase inicial de una operación de escritura destinada a preservar la integridad de los datos.
+- `SYNC_FILE_RANGE_WRITE`. Inicia la escritura de todas las páginas modificadas del intervalo cuya escritura aún no esté en curso. Este volcado asíncrono al disco no es adecuado para operaciones que requieran integridad de los datos.
+- `SYNC_FILE_RANGE_WAIT_BEFORE` o `SYNC_FILE_RANGE_WAIT_AFTER`. Espera a que termine la escritura de todas las páginas del intervalo. Permite esperar a que finalice una operación anterior con `SYNC_FILE_RANGE_WAIT_BEFORE | SYNC_FILE_RANGE_WRITE` y obtener su resultado.
+- `SYNC_FILE_RANGE_WAIT_BEFORE | SYNC_FILE_RANGE_WRITE | SYNC_FILE_RANGE_WAIT_AFTER`. Esta operación de escritura para preservar la integridad de los datos garantiza que se escriban en disco todas las páginas del intervalo que estaban modificadas al llamar a `sync_file_range()`. Se aplican las limitaciones de la advertencia anterior.
 
 ## Valor de retorno
 
-En caso de éxito, `sync_file_range()` regresa 0; en el fallo -1 es devuelto y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
-`EBADF`
-
-: `fd` no es un descriptor de archivos válido.
-
-`EINVAL`
-
-: `flags` especifica un bit inválido; o `offset` o `nbytes` es inválido.
-
-`EIO`
-
-: Error de I/O.
-
-`ENOMEM`
-
-: Fuera de memoria.
-
-`ENOSPC`
-
-: Fuera del espacio de disco.
-
-`ESPIPE`
-
-: `fd` se refiere a algo que no sea un archivo regular, un dispositivo de bloque, o un directorio.
+- `EBADF`. `fd` no es un descriptor de archivo válido.
+- `EINVAL`. `flags` contiene un bit no válido o el valor de `offset` o `nbytes` no es válido.
+- `EIO`. Error de E/S.
+- `ENOMEM`. Se agotó la memoria.
+- `ENOSPC`. Se agotó el espacio en disco.
+- `ESPIPE`. `fd` no designa un archivo regular, un dispositivo de bloques ni un directorio.
 
 ## Versiones
 
-### `sync_file_range2`()
+### sync_file_range2()
 
-Algunas arquitecturas (por ejemplo, PowerPC, `ARM`) necesitan argumentos 64-bit para alinearse en un par adecuado de registros. En tales arquitecturas, la firma de llamada de `sync_file_range()` mostrada en el `SYNOPSIS` forzaría un registro para ser desperdiciado como relleno entre los argumentos `fd` y `offset`. (Ver `syscall(2)` para detalles.) Por lo tanto, estas arquitecturas definen un argumento diferente
+En algunas arquitecturas, como PowerPC y ARM, los argumentos de 64 bits deben alinearse en un par de registros adecuado. En ellas, la firma de `sync_file_range()` de la sinopsis obligaría a dejar un registro de relleno entre `fd` y `offset` (véase `syscall(2)`). Por eso definen otra llamada al sistema con los argumentos reordenados.
 
 ```
 int sync_file_range2(int fd, unsigned int flags,
                      off_t offset, off_t nbytes);
 ```
 
-El comportamiento de esta llamada al sistema es exactamente igual que `sync_file_range()`.
+En todo lo demás, su comportamiento es idéntico al de `sync_file_range()`.
 
 ## Estándares
 
@@ -128,13 +94,13 @@ Linux.
 
 Linux 2.6.17.
 
-### `sync_file_range2`()
+### sync_file_range2()
 
-Una llamada de sistema con esta firma apareció por primera vez en la arquitectura `ARM` en Linux 2.6.20, con el nombre `arm_sync_file_range()`. Fue renombrada en Linux 2.6.22, cuando se agregó la llamada al sistema análogo para PowerPC. En arquitecturas donde se proporciona soporte de glibc, glibc envuelve transparentemente `sync_file_range2()` bajo el nombre `sync_file_range()`.
+Esta firma apareció por primera vez en ARM en Linux 2.6.20 con el nombre `arm_sync_file_range()`. Cambió de nombre en Linux 2.6.22, cuando se incorporó la llamada análoga para PowerPC. En las arquitecturas compatibles, glibc ofrece acceso transparente a `sync_file_range2()` bajo el nombre `sync_file_range()`.
 
 ## Notas
 
-`_FILE_OFFSET_BITS` debe definirse para ser 64 en código que toma la dirección de `sync_file_range`, si el código está destinado a ser portátil a las plataformas tradicionales 32-bit x86 y `ARM` donde la anchura de `off_t` se predetermina a 32 bits.
+El código que toma la dirección de `sync_file_range` debe definir `_FILE_OFFSET_BITS` con el valor 64 si se pretende que sea portable a plataformas tradicionales x86 y ARM de 32 bits donde `off_t` tiene por defecto una anchura de 32 bits.
 
 ## Véase también
 

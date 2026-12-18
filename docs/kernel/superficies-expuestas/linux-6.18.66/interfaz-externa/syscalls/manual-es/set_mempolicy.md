@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/set_mempolicy.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-034.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2003-2004, Andi Kleen <andi@firstfloor.org>; Copyright 2003-2004, SuSE GmbH; Copyright 2007, Lee Schermerhorn <Lee.Schermerhorn@hp.com>; Copyright 2007, Hewlett-Packard Development Company, L.P.; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft-var](licencias/Linux-man-pages-copyleft-var.txt)
 
@@ -10,11 +10,11 @@ Fuente exacta: `man/man2/set_mempolicy.2`; SHA-256 `a39c4df2695a24c14325f073efc0
 
 ## Nombre
 
-`set_mempolicy` - establecer por defecto `NUMA` política de memoria para un hilo y sus hijos
+`set_mempolicy` — establecer la política de memoria NUMA predeterminada de un hilo y sus hijos
 
 ## Biblioteca
 
-`NUMA` (Non-Uniform Memory Access) biblioteca de políticas (`libnuma`, `-lnuma`)
+Biblioteca de políticas de acceso no uniforme a memoria (NUMA) (`libnuma`, `-lnuma`)
 
 ## Sinopsis
 
@@ -29,81 +29,60 @@ long set_mempolicy(int mode, const unsigned long *nodemask,
 
 ## Descripción
 
-`set_mempolicy()` establece la política de memoria `NUMA` del hilo invocante, que consiste en un modo de política y cero o más nodos, a los valores especificados por los argumentos `mode`, `nodemask` y `maxnode`.
+`set_mempolicy()` establece la política de memoria NUMA del hilo que llama mediante los argumentos `mode`, `nodemask` y `maxnode`. La política consta de un modo y de cero o más nodos.
 
-Una máquina `NUMA` tiene diferentes controladores de memoria con diferentes distancias a CPUs específicas. La política de memoria define desde la que se asigna la memoria de nodo para el hilo.
+En una máquina NUMA, los distintos controladores de memoria se encuentran a diferentes distancias de cada CPU. La política de memoria determina de qué nodo se obtiene memoria para el hilo.
 
-Esta llamada al sistema define la política predeterminada para el hilo. La política de hilos rige la asignación de páginas en el espacio de dirección del proceso fuera de los rangos de memoria controlados por una política más específica establecida por `mbind(2)`. La política por defecto de hilo también controla la asignación de cualquier página para archivos con memoria mapeados usando el `mmap(2)` llamada con la `MAP_PRIVATE` indicador y que sólo se leen (cargado) por el hilo y de los archivos de memoria mapeados utilizando el `mmap(2)` llamada con la `MAP_SHARED` indicador, independientemente del tipo de acceso. La política se aplica sólo cuando una nueva página se asigna para el hilo. Para la memoria anónima es cuando la página es tocada por el hilo.
+Esta llamada define la política predeterminada del hilo. Rige la asignación de páginas en el espacio de direcciones del proceso fuera de las regiones sujetas a una política más específica establecida con `mbind(2)`. También rige la asignación de páginas de archivos mapeados mediante `mmap(2)` con `MAP_PRIVATE` que el hilo solo lee, así como las de archivos mapeados con `MAP_SHARED`, sea cual sea el tipo de acceso. La política se aplica únicamente al asignar una página nueva al hilo. En la memoria anónima esto sucede cuando el hilo accede a la página por primera vez.
 
-El argumento `mode` debe especificar uno de `MPOL_DEFAULT`, `MPOL_BIND`, `MPOL_INTERLEAVE`, `MPOL_WEIGHTED_INTERLEAVE`, `MPOL_PREFERRED`, `MPOL_PREFERRED_MANY`, o `MPOL_LOCAL` (que se describen en detalle a continuación). Todos los modos excepto `MPOL_DEFAULT` requieren que el callador especifique el nodo o nodos a los que se aplica el modo, a través del argumento `nodemask`.
+`mode` debe indicar uno de los siete modos descritos más adelante. Como regla general, salvo con `MPOL_DEFAULT`, los nodos a los que se aplica el modo se especifican mediante `nodemask`. Véanse los casos de conjunto vacío en `MPOL_PREFERRED` y `MPOL_LOCAL`.
 
-El argumento `mode` también puede incluir un indicador de modo opcional. Las indicadores de modo compatible son:
+### Indicadores de modo
 
-`MPOL_F_NUMA_BALANCING` (desde Linux 5.12)
+`mode` puede incluir un indicador opcional.
 
-: Cuando `mode` es `MPOL_BIND`, active el kernel `NUMA` balanceo para la tarea si es compatible con el kernel. Si el indicador no es compatible con el kernel, o se utiliza con `mode`s que no sean `MPOL_BIND`, -1 es devuelto y `errno` se establece a `EINVAL`.
+- `MPOL_F_NUMA_BALANCING` (desde Linux 5.12). Con `MPOL_BIND`, activa el equilibrado NUMA del núcleo para la tarea si el núcleo lo admite. Si no lo admite o si se utiliza con otro modo, se devuelve -1 y se establece `errno` en `EINVAL`.
+- `MPOL_F_RELATIVE_NODES` (desde Linux 2.6.26). Una máscara `nodemask` no vacía indica identificadores de nodo relativos al conjunto de identificadores permitidos por el `cpuset` actual del proceso.
+- `MPOL_F_STATIC_NODES` (desde Linux 2.6.26). Una máscara `nodemask` no vacía indica identificadores físicos de nodo. Linux conserva la correspondencia de los bits con los nodos cuando el proceso cambia de `cpuset` o cuando cambian los nodos permitidos por su `cpuset` actual.
 
-`MPOL_F_RELATIVE_NODES` (desde Linux 2.6.26)
+`nodemask` apunta a una máscara de identificadores de nodo de hasta `maxnode` bits. Su tamaño en bytes se redondea hacia arriba a un múltiplo de `sizeof(unsigned long)`. El núcleo solo utiliza los primeros `maxnode` bits. Una máscara `NULL` o un valor de `maxnode` igual a cero indican un conjunto vacío. Cuando `maxnode` vale cero, se ignora `nodemask`.
 
-: Un no vacío `nodemask` especifica IDs de nodo que son relativos al conjunto de IDs de nodo permitido por el cpuset actual del proceso.
+Cuando se requiere una máscara, esta debe incluir al menos un nodo en línea que tenga memoria y que, salvo si se especifica `MPOL_F_STATIC_NODES`, esté permitido por el `cpuset` actual del proceso. Con `MPOL_F_STATIC_NODES`, si ninguno de los nodos de la máscara requerida está permitido, se aplica temporalmente la asignación local hasta que el `cpuset` permita al menos uno de ellos.
 
-`MPOL_F_STATIC_NODES` (desde Linux 2.6.26)
+### Modos de asignación
 
-: Un no vacío `nodemask` especifica los IDs de nodo físico. Linux no remapará el `nodemask` cuando el proceso se mueve a un contexto diferente de cpuset, ni cuando el conjunto de nodos permitido por el contexto actual de cpuset del proceso cambia.
+**`MPOL_DEFAULT`**. Elimina la política específica del hilo y restablece la predeterminada del sistema, que es la asignación local. La memoria se asigna en el nodo de la CPU que originó la solicitud. `nodemask` debe ser `NULL`. Si el nodo local no tiene memoria libre, el sistema intenta obtenerla de un nodo cercano.
 
-`nodemask` puntos a una máscara de bits de ID de nodo que contiene hasta `maxnode` bits. El tamaño de la máscara de bits se redondea al siguiente múltiplo de tamaño (duración no firmada), pero el núcleo utilizará bits sólo hasta `maxnode`A `NULL` valor de `nodemask` o a `maxnode` valor de cero especifica el conjunto vacío de nodos. Si el valor de `maxnode` es cero, el `nodemask` argumentación es ignorada.
+**`MPOL_BIND`**. Restringe estrictamente la asignación a los nodos de `nodemask`. Según el manual, si hay varios, primero se asignan páginas en el nodo de menor identificador numérico hasta agotar su memoria libre. Se continúa con el siguiente identificador en orden creciente y así sucesivamente hasta agotar la memoria libre de todos los nodos indicados. Nunca se asignan páginas en nodos ajenos a la máscara.
 
-Cuando se requiere `nodemask`, debe contener al menos un nodo en línea, permitido por el contexto cpuset actual del proceso (salvo que se especifique `MPOL_F_STATIC_NODES`) y que disponga de memoria. Si se establece `MPOL_F_STATIC_NODES` en `mode` y una `nodemask` obligatoria no contiene ningún nodo permitido por el contexto cpuset actual del proceso, la política de memoria vuelve a la asignación local. Esto sustituye efectivamente la política especificada hasta que el contexto cpuset del proceso incluye uno o más de los nodos indicados por `nodemask`.
+**`MPOL_INTERLEAVE`**. Intercala las asignaciones de páginas entre los nodos de `nodemask` por orden numérico de identificador. Al repartir las páginas y los accesos entre varios nodos, se da prioridad al ancho de banda frente a la latencia. El acceso a una página concreta sigue limitado por el ancho de banda de memoria de un solo nodo.
 
-El argumento `mode` debe incluir uno de los siguientes valores:
+**`MPOL_WEIGHTED_INTERLEAVE`** (desde Linux 6.9). Intercala las asignaciones entre los nodos de `nodemask` según los pesos de `/sys/kernel/mm/mempolicy/weighted_interleave`. Por ejemplo, si están activos los bits 0, 2 y 5 y los archivos `node0`, `node2` y `node5` de ese directorio contienen respectivamente 4, 7 y 9, las páginas de la región se distribuyen entre los nodos 0, 2 y 5 en proporción 4:7:9.
 
-`MPOL_DEFAULT`
+**`MPOL_PREFERRED`**. Establece un nodo preferente. El núcleo intenta asignar allí las páginas y recurre a nodos cercanos si queda poca memoria libre. Si `nodemask` incluye varios identificadores, se elige el primer nodo de la máscara. Si `nodemask` y `maxnode` indican el conjunto vacío, se utiliza la asignación local, como en la política predeterminada del sistema.
 
-: Este modo especifica que cualquier política de memoria de hilo nodefault sea eliminada, de modo que la política de memoria "cae" a la política predeterminada del sistema. La política predeterminada del sistema es "asignación local" — es decir, asigne la memoria en el nodo de la `CPU` que activa la asignación. `nodemask` debe ser especificado como `NULL`. Si el "nodo local" no contiene memoria libre, el sistema intentará asignar la memoria de un "near".
+**`MPOL_PREFERRED_MANY`** (desde Linux 5.15). Permite indicar varios nodos preferentes para la asignación, mientras que `MPOL_PREFERRED` elige uno solo. Resulta útil cuando el tipo de memoria (no volátil, de gran ancho de banda o de un acelerador) importa más que la ubicación del nodo.
 
-`MPOL_BIND`
+**`MPOL_LOCAL`** (desde Linux 3.8). Se utiliza la asignación local en el nodo de la CPU que originó la solicitud. `nodemask` y `maxnode` deben indicar el conjunto vacío. Si queda poca memoria libre en el nodo local, el núcleo intenta utilizar otros nodos y vuelve al local en cuanto dispone de memoria. Si el `cpuset` actual del proceso excluye el nodo local, el núcleo intenta utilizar otros nodos y vuelve al local en cuanto el `cpuset` lo permite.
 
-: Este modo define una política estricta que restringe la asignación de memoria a los nodos especificados en `nodemask`Si `nodemask` especifica más de un nodo, las asignaciones de página vendrán del nodo con el menor numérico de identificación de nodo primero, hasta que ese nodo no contenga memoria libre. A continuación, las asignaciones vendrán del nodo con el siguiente nodo más alto especificado en `nodemask` y así sucesivamente, hasta que ninguno de los nodos especificados contenga memoria libre. Las páginas no serán asignadas a ningún nodo especificado en el `nodemask`.
-
-`MPOL_INTERLEAVE`
-
-: Este modo interlee asignaciones de página a través de los nodos especificados en `nodemask` en el orden numérico de ID de nodo. Esto optimiza para ancho de banda en lugar de latencia mediante la difusión de páginas y accesos de memoria a esas páginas a través de múltiples nodos. Sin embargo, los accesos a una sola página todavía se limitarán al ancho de banda de memoria de un solo nodo.
-
-`MPOL_WEIGHTED_INTERLEAVE` (desde Linux 6.9)
-
-: Este modo interlee asignaciones de página a través de los nodos especificados en `nodemask` según los pesos en `/sys/kernel/mm/mempolicy/weighted_interleave`. Por ejemplo, si los bits 0, 2, y 5 se establecen `nodemask`, y el contenido de `/sys/kernel/mm/mempolicy/weighted_interleave/node0`, `/sys/`...`/node2`, y `/sys/`...`/node5` son 4, 7, y 9, respectivamente, entonces las páginas de esta región serán asignadas en nodos 0, 2, y 5 en un 4:7:9 ratio.
-
-`MPOL_PREFERRED`
-
-: Este modo establece el nodo preferido para la asignación. El núcleo tratará de asignar páginas de este nodo primero y caer de nuevo a los nodos "cerca de" si el nodo preferido es bajo en memoria libre. Si `nodemask` especifica más de un nodo ID, el primer nodo en la máscara será seleccionado como el nodo preferido. Si los argumentos `nodemask` y `maxnode` especifican el conjunto vacío, entonces la política especifica "la asignación local por defecto"
-
-`MPOL_PREFERRED_MANY` (desde Linux 5.15)
-
-: Este modo especifica una preferencia por los nodos de los que el núcleo tratará de asignar. Esto difiere de `MPOL_PREFERRED` en que acepta un conjunto de nodos contra un solo nodo. Esta política tiene como objetivo beneficiar las asignaciones de páginas donde los tipos de memoria específicos (es decir, no volátiles, de ancho de banda alto o de memoria aceleradora) son de mayor importancia que la ubicación de nodos.
-
-`MPOL_LOCAL` (desde Linux 3.8)
-
-: Este modo especifica "asignación local"; la memoria se asigna en el nodo del `CPU` que activa la asignación (el "nodo local"). Los argumentos `nodemask` y `maxnode` deben especificar el conjunto vacío. Si el "nodo local" es bajo en memoria libre, el núcleo tratará de asignar la memoria de otros nodos. El núcleo asignará la memoria del "nodo local" siempre que la memoria esté disponible. Si el "nodo local" no está permitido por el contexto actual del proceso de cpuset, el núcleo tratará de asignar la memoria de otros nodos. El núcleo asignará la memoria del "nodo local" cuando se permita por el contexto actual del cpuset del proceso.
-
-La política de memoria de hilo se conserva a través de un `execve(2)`, y es heredada por hilos infantiles creados utilizando `fork(2)` o `clone(2)`.
+La política de memoria del hilo se conserva al ejecutar `execve(2)` y la heredan los hilos hijos creados mediante `fork(2)` o `clone(2)`.
 
 ## Valor de retorno
 
-En caso de éxito, `set_mempolicy()` devuelve 0; en error, -1 es devuelto y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
-`EFAULT`
-
-: Parte de todo el rango de memoria especificado por `nodemask` y `maxnode` puntos fuera de su espacio de dirección accesible.
-
-`EINVAL`
-
-: `mode` es inválido. O, `mode` es `MPOL_DEFAULT` y `nodemask` no está vacío, o `mode` es `MPOL_BIND` o `MPOL_INTERLEAVE` y `nodemask` está vacío. O, `maxnode` especifica más que una página vale de bits. O, `nodemask` especifica uno o más nodos ID que son mayores que el máximo admitido ID de nodo. O, ninguno de los IDs de nodo especificados por `nodemask` están en línea y permitidos por el contexto actual de cpuset del proceso, o ninguno de los nodos especificados contiene memoria. O, el argumento `mode` especificado tanto `MPOL_F_STATIC_NODES` como `MPOL_F_RELATIVE_NODES`. O, el `MPOL_F_NUMA_BALANCING` no es compatible por el kernel, o se utiliza con `mode` a diferencia de `MPOL_BIND`.
-
-`ENOMEM`
-
-: La memoria del núcleo insuficiente estaba disponible.
+- `EFAULT`. Todo o parte del intervalo de memoria indicado por `nodemask` y `maxnode` queda fuera del espacio de direcciones accesible.
+- `EINVAL`. Se cumple alguna de las condiciones siguientes.
+  - `mode` no es válido.
+  - Se utilizó `MPOL_DEFAULT` con una máscara no vacía, o `MPOL_BIND` o `MPOL_INTERLEAVE` con una máscara vacía.
+  - `maxnode` supera el número de bits que caben en una página.
+  - Algún identificador de `nodemask` supera el máximo admitido.
+  - Ningún nodo indicado está a la vez en línea y permitido por el `cpuset` actual del proceso, o ninguno tiene memoria.
+  - `mode` incluye simultáneamente `MPOL_F_STATIC_NODES` y `MPOL_F_RELATIVE_NODES`.
+  - El núcleo no admite `MPOL_F_NUMA_BALANCING` o se utilizó con un modo distinto de `MPOL_BIND`.
+- `ENOMEM`. No había suficiente memoria disponible en el núcleo.
 
 ## Estándares
 
@@ -115,9 +94,9 @@ Linux 2.6.7.
 
 ## Notas
 
-La política de memoria no se recuerda si la página se cambia. Cuando tal página se encuentra en página, utilizará la política del hilo o rango de memoria que está en vigor en el momento en que se asigna la página.
+Cuando una página pasa al área de intercambio, se pierde el recuerdo de su política de memoria. Al recuperarla, se aplica la política del hilo o de la región de memoria vigente en el momento de asignar la página.
 
-Para obtener información sobre soporte de biblioteca, consulte `numa(7)`.
+Véase `numa(7)` para conocer el soporte de la biblioteca.
 
 ## Véase también
 

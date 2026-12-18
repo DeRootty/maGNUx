@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/bind.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-034.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 1993, Rickard E. Faith <faith@cs.unc.edu>; Copyright 2005-2007, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project; Copyright 1983, The Regents of the University of California.. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/bind.2`; SHA-256 `abeb928055d935a0913d14cd196f644cced18
 
 ## Nombre
 
-`bind` - a un nombre a socket
+`bind` — asignar un nombre a un socket
 
 ## Biblioteca
 
@@ -29,13 +29,23 @@ int bind(int sockfd, const struct sockaddr *addr,
 
 ## Descripción
 
-Cuando un socket se crea con `socket(2)`, existe en un espacio de nombres (familia de dirección) pero no tiene dirección asignada a él. `bind()` asigna la dirección especificada por `addr` al socket a que se refiere el descriptor del archivo `sockfd`. `addrlen` especifica el tamaño, en bytes, de la estructura de dirección apuntada por `addr`. Tradicionalmente, esta operación se llama “asignar un nombre a un socket”.
+Al crear un socket mediante `socket(2)`, este pertenece a un espacio de nombres (una familia de direcciones), pero aún carece de dirección. `bind()` asigna la dirección especificada por `addr` al socket identificado por el descriptor de archivo `sockfd`. El argumento `addrlen` indica el tamaño en bytes de la estructura de dirección a la que apunta `addr`. Tradicionalmente se llama a esta operación «asignar un nombre a un socket».
 
-Normalmente es necesario asignar una dirección local utilizando `bind()` antes de que un `SOCK_STREAM` socket reciba conexiones (ver `accept(2)`).
+Normalmente hay que asignar una dirección local con `bind()` antes de que un socket `SOCK_STREAM` pueda recibir conexiones (véase `accept(2)`).
 
-Las reglas utilizadas en la unión de nombres varían entre las familias de direcciones. Consultar las entradas manuales en la Sección 7 para información detallada. `AF_INET`, ver `ip(7)`; para `AF_INET6`, ver `ipv6(7)`; para `AF_UNIX`, ver `unix(7)`; para `AF_APPLETALK`, ver `ddp(7)`; para `AF_PACKET`, ver `packet(7)`; para `AF_X25`, ver `x25(7)`; y `AF_NETLINK`, ver `netlink(7)`.
+Las reglas de asignación de nombres dependen de la familia de direcciones. Las páginas de la sección 7 del manual detallan cada caso.
 
-La estructura real aprobada para el argumento `addr` dependerá de la familia de dirección. La estructura `sockaddr` se define como algo como:
+| Familia | Página |
+| --- | --- |
+| `AF_INET` | `ip(7)` |
+| `AF_INET6` | `ipv6(7)` |
+| `AF_UNIX` | `unix(7)` |
+| `AF_APPLETALK` | `ddp(7)` |
+| `AF_PACKET` | `packet(7)` |
+| `AF_X25` | `x25(7)` |
+| `AF_NETLINK` | `netlink(7)` |
+
+La estructura concreta que se pasa mediante `addr` depende de la familia de direcciones. La estructura `sockaddr` tiene aproximadamente la siguiente forma.
 
 ```
 struct sockaddr {
@@ -46,103 +56,57 @@ struct sockaddr {
 }
 ```
 
-El único propósito de esta estructura es el de fundar el puntero de la estructura que pasó `addr` para evitar advertencias de compilador. `EXAMPLES` abajo.
+Esta estructura sirve únicamente para convertir el tipo del puntero a la estructura que se pasa en `addr` y evitar advertencias del compilador. Véanse los ejemplos.
 
 ## Valor de retorno
 
-En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
-`EACCES`
+- `EACCES`. La dirección está protegida y el usuario no es el superusuario.
+- `EADDRINUSE`. La dirección indicada ya está en uso.
+- `EADDRINUSE` (sockets del dominio de Internet). Se indicó el puerto cero en la estructura de dirección del socket. Al intentar asignar un puerto efímero se comprobó que todos los puertos del intervalo estaban ocupados. Véase la explicación de `/proc/sys/net/ipv4/ip_local_port_range` en `ip(7)`.
+- `EBADF`. `sockfd` no es un descriptor de archivo válido.
+- `EINVAL`. El socket ya tiene una dirección asignada.
+- `EINVAL`. `addrlen` es incorrecto o `addr` no es una dirección válida para el dominio de este socket.
+- `ENOTSOCK`. El descriptor `sockfd` no designa un socket.
+- `EADDRNOTAVAIL`. Se solicitó una interfaz inexistente o una dirección que no era local.
 
-: La dirección está protegida, y el usuario no es el superusuario.
+Los siguientes errores son específicos de los sockets del dominio UNIX (`AF_UNIX`).
 
-`EADDRINUSE`
+- `EACCES`. Se denegó el permiso de búsqueda en un componente del prefijo de la ruta. Véase también `path_resolution(7)`.
+- `EFAULT`. `addr` apunta fuera del espacio de direcciones accesible para el usuario.
+- `ELOOP`. Se encontraron demasiados enlaces simbólicos al resolver `addr`.
+- `ENAMETOOLONG`. La ruta indicada por `addr` es demasiado larga.
+- `ENOENT`. No existe un componente del prefijo de directorios de la ruta del socket.
+- `ENOMEM`. No había suficiente memoria disponible en el núcleo.
+- `ENOTDIR`. Un componente del prefijo de la ruta no es un directorio.
+- `EROFS`. El inodo del socket quedaría en un sistema de archivos de solo lectura.
 
-: La dirección dada ya está en uso.
-
-`EADDRINUSE`
-
-: (Internet domain sockets) El número de puerto se especificó como cero en la estructura de dirección socket, pero, al intentar atar a un puerto efímero, se determinó que todos los números de puerto en la gama de puertos efímeros están actualmente en uso. Ver la discusión de `/proc/sys/net/ipv4/ip_local_port_range` `ip(7)`.
-
-`EBADF`
-
-: `sockfd` no es un descriptor de archivos válido.
-
-`EINVAL`
-
-: El socket ya está destinado a una dirección.
-
-`EINVAL`
-
-: `addrlen` está equivocado, o `addr` no es una dirección válida para este dominio socket.
-
-`ENOTSOCK`
-
-: El descriptor de archivos `sockfd` no se refiere a socket.
-
-`EADDRNOTAVAIL`
-
-: Se solicitó una interfaz inexistente o la dirección solicitada no era local.
-
-Los siguientes errores son específicos a `UNIX` domain (`AF_UNIX`) sockets:
-
-`EACCES`
-
-: El permiso de búsqueda se niega en un componente del prefijo del camino. (Ver también `path_resolution(7)`.)
-
-`EFAULT`
-
-: `addr` puntos fuera del espacio de dirección accesible del usuario.
-
-`ELOOP`
-
-: Se encontraron demasiados enlaces simbólicos para resolver `addr`.
-
-`ENAMETOOLONG`
-
-: `addr` es demasiado largo.
-
-`ENOENT`
-
-: Un componente en el directorio prefijo del nombre de ruta socket no existe.
-
-`ENOMEM`
-
-: La memoria del núcleo insuficiente estaba disponible.
-
-`ENOTDIR`
-
-: Un componente del prefijo de ruta no es un directorio.
-
-`EROFS`
-
-: El inodo socket residía en un sistema de archivos solo lectura.
-
-Otros errores pueden ser generados por los módulos de protocolo subyacentes.
+Los módulos de los protocolos subyacentes pueden generar otros errores.
 
 ## Versiones
 
-Los programas portátiles deben garantizar que `addr.sun_path` es una cadena de texto nula para `AF_UNIX` sockets.
+Para los sockets `AF_UNIX`, los programas portables deben asegurarse de que `addr.sun_path` sea una cadena terminada en un carácter nulo.
 
 ## Estándares
 
-`POSIX.1`-2024.
+POSIX.1-2024.
 
 ## Historia
 
-`POSIX.1`-2001, SVr4, 4.2BSD.
+POSIX.1-2001, SVr4, 4.2BSD.
 
 ## Fallos
 
-Las opciones de proxy transparentes no se describen.
+No se describen las opciones de proxy transparente.
 
 ## Ejemplos
 
-Un ejemplo del uso de `bind()` con dominio de Internet sockets se puede encontrar en `getaddrinfo(3)`.
+En `getaddrinfo(3)` se muestra un ejemplo de uso de `bind()` con sockets del dominio de Internet.
 
-El siguiente ejemplo muestra cómo atar un stream socket en el dominio `UNIX` (`AF_UNIX`) y aceptar conexiones:
+El siguiente ejemplo muestra cómo asignar una dirección a un socket de flujo del dominio UNIX (`AF_UNIX`) y aceptar conexiones.
 
 ```
 #include <err.h>

@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (18-12-2026):** [394 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 107 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (18-12-2026):** [398 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 103 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -19,7 +19,7 @@
 | [alarm.2](alarm.md) | [roff](original/alarm.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [arch_prctl.2](arch_prctl.md) | [roff](original/arch_prctl.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [bdflush.2](bdflush.md) | [roff](original/bdflush.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [bind.2](bind.md) | [roff](original/bind.2) | Borrador automático íntegro |
+| [bind.2](bind.md) | [roff](original/bind.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [bpf.2](bpf.md) | [roff](original/bpf.2) | Borrador automático íntegro |
 | [brk.2](brk.md) | [roff](original/brk.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [cachestat.2](cachestat.md) | [roff](original/cachestat.2) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -191,7 +191,7 @@
 | [send.2](send.md) | [roff](original/send.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [sendfile.2](sendfile.md) | [roff](original/sendfile.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [sendmmsg.2](sendmmsg.md) | [roff](original/sendmmsg.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [set_mempolicy.2](set_mempolicy.md) | [roff](original/set_mempolicy.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [set_mempolicy.2](set_mempolicy.md) | [roff](original/set_mempolicy.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [set_thread_area.2](set_thread_area.md) | [roff](original/set_thread_area.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [set_tid_address.2](set_tid_address.md) | [roff](original/set_tid_address.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [setfsgid.2](setfsgid.md) | [roff](original/setfsgid.2) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -230,7 +230,7 @@
 | [swapon.2](swapon.md) | [roff](original/swapon.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [symlink.2](symlink.md) | [roff](original/symlink.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [sync.2](sync.md) | [roff](original/sync.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [sync_file_range.2](sync_file_range.md) | [roff](original/sync_file_range.2) | Borrador automático íntegro |
+| [sync_file_range.2](sync_file_range.md) | [roff](original/sync_file_range.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [sysctl.2](sysctl.md) | [roff](original/sysctl.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [sysfs.2](sysfs.md) | [roff](original/sysfs.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [sysinfo.2](sysinfo.md) | [roff](original/sysinfo.2) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -510,7 +510,7 @@
 | [dqblk.2type](dqblk.md) | [roff](original/dqblk.2type) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [dqinfo.2type](dqinfo.md) | [roff](original/dqinfo.2type) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [file_attr.2type](file_attr.md) | [roff](original/file_attr.2type) | Borrador automático íntegro |
-| [fs_disk_quota.2type](fs_disk_quota.md) | [roff](original/fs_disk_quota.2type) | Borrador automático íntegro |
+| [fs_disk_quota.2type](fs_disk_quota.md) | [roff](original/fs_disk_quota.2type) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [in_pktinfo.2type](in_pktinfo.md) | [roff](original/in_pktinfo.2type) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [ip_mreq_source.2type](ip_mreq_source.md) | [roff](original/ip_mreq_source.2type) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [ip_mreqn.2type](ip_mreqn.md) | [roff](original/ip_mreqn.2type) | Cotejo directo completo por asistente; revisión humana pendiente |
