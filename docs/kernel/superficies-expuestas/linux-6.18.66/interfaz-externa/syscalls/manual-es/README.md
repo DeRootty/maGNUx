@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (18-12-2026):** [146 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 355 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (18-12-2026):** [176 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 325 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -301,7 +301,7 @@
 | [FUTEX_CMP_REQUEUE.2const](FUTEX_CMP_REQUEUE.md) | [roff](original/FUTEX_CMP_REQUEUE.2const) | Borrador automático íntegro |
 | [FUTEX_FD.2const](FUTEX_FD.md) | [roff](original/FUTEX_FD.2const) | Borrador automático íntegro |
 | [FUTEX_LOCK_PI.2const](FUTEX_LOCK_PI.md) | [roff](original/FUTEX_LOCK_PI.2const) | Borrador automático íntegro |
-| [FUTEX_LOCK_PI2.2const](FUTEX_LOCK_PI2.md) | [roff](original/FUTEX_LOCK_PI2.2const) | Borrador automático íntegro |
+| [FUTEX_LOCK_PI2.2const](FUTEX_LOCK_PI2.md) | [roff](original/FUTEX_LOCK_PI2.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [FUTEX_REQUEUE.2const](FUTEX_REQUEUE.md) | [roff](original/FUTEX_REQUEUE.2const) | Borrador automático íntegro |
 | [FUTEX_TRYLOCK_PI.2const](FUTEX_TRYLOCK_PI.md) | [roff](original/FUTEX_TRYLOCK_PI.2const) | Borrador automático íntegro |
 | [FUTEX_UNLOCK_PI.2const](FUTEX_UNLOCK_PI.md) | [roff](original/FUTEX_UNLOCK_PI.2const) | Borrador automático íntegro |
@@ -316,7 +316,7 @@
 | [IP_BLOCK_SOURCE.2const](IP_BLOCK_SOURCE.md) | [roff](original/IP_BLOCK_SOURCE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [IP_DROP_MEMBERSHIP.2const](IP_DROP_MEMBERSHIP.md) | [roff](original/IP_DROP_MEMBERSHIP.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [IP_DROP_SOURCE_MEMBERSHIP.2const](IP_DROP_SOURCE_MEMBERSHIP.md) | [roff](original/IP_DROP_SOURCE_MEMBERSHIP.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [IP_FREEBIND.2const](IP_FREEBIND.md) | [roff](original/IP_FREEBIND.2const) | Borrador automático íntegro |
+| [IP_FREEBIND.2const](IP_FREEBIND.md) | [roff](original/IP_FREEBIND.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [IP_HDRINCL.2const](IP_HDRINCL.md) | [roff](original/IP_HDRINCL.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [IP_LOCAL_PORT_RANGE.2const](IP_LOCAL_PORT_RANGE.md) | [roff](original/IP_LOCAL_PORT_RANGE.2const) | Borrador automático íntegro |
 | [IP_MSFILTER.2const](IP_MSFILTER.md) | [roff](original/IP_MSFILTER.2const) | Borrador automático íntegro |
@@ -332,7 +332,7 @@
 | [IP_PKTINFO.2const](IP_PKTINFO.md) | [roff](original/IP_PKTINFO.2const) | Borrador automático íntegro |
 | [IP_RECVERR.2const](IP_RECVERR.md) | [roff](original/IP_RECVERR.2const) | Borrador automático íntegro |
 | [IP_RECVOPTS.2const](IP_RECVOPTS.md) | [roff](original/IP_RECVOPTS.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [IP_RECVORIGDSTADDR.2const](IP_RECVORIGDSTADDR.md) | [roff](original/IP_RECVORIGDSTADDR.2const) | Borrador automático íntegro |
+| [IP_RECVORIGDSTADDR.2const](IP_RECVORIGDSTADDR.md) | [roff](original/IP_RECVORIGDSTADDR.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [IP_RECVTOS.2const](IP_RECVTOS.md) | [roff](original/IP_RECVTOS.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [IP_RECVTTL.2const](IP_RECVTTL.md) | [roff](original/IP_RECVTTL.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [IP_RETOPTS.2const](IP_RETOPTS.md) | [roff](original/IP_RETOPTS.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -344,17 +344,17 @@
 | [IPPROTO_IP.2const](IPPROTO_IP.md) | [roff](original/IPPROTO_IP.2const) | Borrador automático íntegro |
 | [IPPROTO_IPV6.2const](IPPROTO_IPV6.md) | [roff](original/IPPROTO_IPV6.2const) | Borrador automático íntegro |
 | [IPV6_ADD_MEMBERSHIP.2const](IPV6_ADD_MEMBERSHIP.md) | [roff](original/IPV6_ADD_MEMBERSHIP.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [IPV6_ADDRFORM.2const](IPV6_ADDRFORM.md) | [roff](original/IPV6_ADDRFORM.2const) | Borrador automático íntegro |
+| [IPV6_ADDRFORM.2const](IPV6_ADDRFORM.md) | [roff](original/IPV6_ADDRFORM.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [IPV6_MTU_DISCOVER.2const](IPV6_MTU_DISCOVER.md) | [roff](original/IPV6_MTU_DISCOVER.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [IPV6_MTU.2const](IPV6_MTU.md) | [roff](original/IPV6_MTU.2const) | Borrador automático íntegro |
-| [IPV6_MULTICAST_HOPS.2const](IPV6_MULTICAST_HOPS.md) | [roff](original/IPV6_MULTICAST_HOPS.2const) | Borrador automático íntegro |
-| [IPV6_MULTICAST_IF.2const](IPV6_MULTICAST_IF.md) | [roff](original/IPV6_MULTICAST_IF.2const) | Borrador automático íntegro |
+| [IPV6_MTU.2const](IPV6_MTU.md) | [roff](original/IPV6_MTU.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
+| [IPV6_MULTICAST_HOPS.2const](IPV6_MULTICAST_HOPS.md) | [roff](original/IPV6_MULTICAST_HOPS.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
+| [IPV6_MULTICAST_IF.2const](IPV6_MULTICAST_IF.md) | [roff](original/IPV6_MULTICAST_IF.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [IPV6_MULTICAST_LOOP.2const](IPV6_MULTICAST_LOOP.md) | [roff](original/IPV6_MULTICAST_LOOP.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [IPV6_RECVERR.2const](IPV6_RECVERR.md) | [roff](original/IPV6_RECVERR.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [IPV6_RECVPKTINFO.2const](IPV6_RECVPKTINFO.md) | [roff](original/IPV6_RECVPKTINFO.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [IPV6_ROUTER_ALERT.2const](IPV6_ROUTER_ALERT.md) | [roff](original/IPV6_ROUTER_ALERT.2const) | Borrador automático íntegro |
+| [IPV6_ROUTER_ALERT.2const](IPV6_ROUTER_ALERT.md) | [roff](original/IPV6_ROUTER_ALERT.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [IPV6_RTHDR.2const](IPV6_RTHDR.md) | [roff](original/IPV6_RTHDR.2const) | Borrador automático íntegro |
-| [IPV6_UNICAST_HOPS.2const](IPV6_UNICAST_HOPS.md) | [roff](original/IPV6_UNICAST_HOPS.2const) | Borrador automático íntegro |
+| [IPV6_UNICAST_HOPS.2const](IPV6_UNICAST_HOPS.md) | [roff](original/IPV6_UNICAST_HOPS.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [IPV6_V6ONLY.2const](IPV6_V6ONLY.md) | [roff](original/IPV6_V6ONLY.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [KEYCTL_ASSUME_AUTHORITY.2const](KEYCTL_ASSUME_AUTHORITY.md) | [roff](original/KEYCTL_ASSUME_AUTHORITY.2const) | Borrador automático íntegro |
 | [KEYCTL_CHOWN.2const](KEYCTL_CHOWN.md) | [roff](original/KEYCTL_CHOWN.2const) | Borrador automático íntegro |
@@ -389,21 +389,21 @@
 | [PR_CAP_AMBIENT.2const](PR_CAP_AMBIENT.md) | [roff](original/PR_CAP_AMBIENT.2const) | Borrador automático íntegro |
 | [PR_CAPBSET_DROP.2const](PR_CAPBSET_DROP.md) | [roff](original/PR_CAPBSET_DROP.2const) | Borrador automático íntegro |
 | [PR_CAPBSET_READ.2const](PR_CAPBSET_READ.md) | [roff](original/PR_CAPBSET_READ.2const) | Borrador automático íntegro |
-| [PR_FUTEX_HASH_GET_SLOTS.2const](PR_FUTEX_HASH_GET_SLOTS.md) | [roff](original/PR_FUTEX_HASH_GET_SLOTS.2const) | Borrador automático íntegro |
+| [PR_FUTEX_HASH_GET_SLOTS.2const](PR_FUTEX_HASH_GET_SLOTS.md) | [roff](original/PR_FUTEX_HASH_GET_SLOTS.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [PR_FUTEX_HASH_SET_SLOTS.2const](PR_FUTEX_HASH_SET_SLOTS.md) | [roff](original/PR_FUTEX_HASH_SET_SLOTS.2const) | Borrador automático íntegro |
 | [PR_FUTEX_HASH.2const](PR_FUTEX_HASH.md) | [roff](original/PR_FUTEX_HASH.2const) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [PR_GET_AUXV.2const](PR_GET_AUXV.md) | [roff](original/PR_GET_AUXV.2const) | Borrador automático íntegro |
-| [PR_GET_CHILD_SUBREAPER.2const](PR_GET_CHILD_SUBREAPER.md) | [roff](original/PR_GET_CHILD_SUBREAPER.2const) | Borrador automático íntegro |
+| [PR_GET_CHILD_SUBREAPER.2const](PR_GET_CHILD_SUBREAPER.md) | [roff](original/PR_GET_CHILD_SUBREAPER.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [PR_GET_DUMPABLE.2const](PR_GET_DUMPABLE.md) | [roff](original/PR_GET_DUMPABLE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [PR_GET_ENDIAN.2const](PR_GET_ENDIAN.md) | [roff](original/PR_GET_ENDIAN.2const) | Borrador automático íntegro |
+| [PR_GET_ENDIAN.2const](PR_GET_ENDIAN.md) | [roff](original/PR_GET_ENDIAN.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [PR_GET_FP_MODE.2const](PR_GET_FP_MODE.md) | [roff](original/PR_GET_FP_MODE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [PR_GET_FPEMU.2const](PR_GET_FPEMU.md) | [roff](original/PR_GET_FPEMU.2const) | Borrador automático íntegro |
-| [PR_GET_FPEXC.2const](PR_GET_FPEXC.md) | [roff](original/PR_GET_FPEXC.2const) | Borrador automático íntegro |
+| [PR_GET_FPEMU.2const](PR_GET_FPEMU.md) | [roff](original/PR_GET_FPEMU.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
+| [PR_GET_FPEXC.2const](PR_GET_FPEXC.md) | [roff](original/PR_GET_FPEXC.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [PR_GET_IO_FLUSHER.2const](PR_GET_IO_FLUSHER.md) | [roff](original/PR_GET_IO_FLUSHER.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [PR_GET_KEEPCAPS.2const](PR_GET_KEEPCAPS.md) | [roff](original/PR_GET_KEEPCAPS.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [PR_GET_MDWE.2const](PR_GET_MDWE.md) | [roff](original/PR_GET_MDWE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [PR_GET_NO_NEW_PRIVS.2const](PR_GET_NO_NEW_PRIVS.md) | [roff](original/PR_GET_NO_NEW_PRIVS.2const) | Borrador automático íntegro |
-| [PR_GET_PDEATHSIG.2const](PR_GET_PDEATHSIG.md) | [roff](original/PR_GET_PDEATHSIG.2const) | Borrador automático íntegro |
+| [PR_GET_NO_NEW_PRIVS.2const](PR_GET_NO_NEW_PRIVS.md) | [roff](original/PR_GET_NO_NEW_PRIVS.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
+| [PR_GET_PDEATHSIG.2const](PR_GET_PDEATHSIG.md) | [roff](original/PR_GET_PDEATHSIG.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [PR_GET_SECCOMP.2const](PR_GET_SECCOMP.md) | [roff](original/PR_GET_SECCOMP.2const) | Borrador automático íntegro |
 | [PR_GET_SECUREBITS.2const](PR_GET_SECUREBITS.md) | [roff](original/PR_GET_SECUREBITS.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [PR_GET_SPECULATION_CTRL.2const](PR_GET_SPECULATION_CTRL.md) | [roff](original/PR_GET_SPECULATION_CTRL.2const) | Borrador automático íntegro |
@@ -412,9 +412,9 @@
 | [PR_GET_TID_ADDRESS.2const](PR_GET_TID_ADDRESS.md) | [roff](original/PR_GET_TID_ADDRESS.2const) | Borrador automático íntegro |
 | [PR_GET_TIMERSLACK.2const](PR_GET_TIMERSLACK.md) | [roff](original/PR_GET_TIMERSLACK.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [PR_GET_TIMING.2const](PR_GET_TIMING.md) | [roff](original/PR_GET_TIMING.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [PR_GET_TSC.2const](PR_GET_TSC.md) | [roff](original/PR_GET_TSC.2const) | Borrador automático íntegro |
-| [PR_GET_UNALIGN.2const](PR_GET_UNALIGN.md) | [roff](original/PR_GET_UNALIGN.2const) | Borrador automático íntegro |
-| [PR_MCE_KILL_CLEAR.2const](PR_MCE_KILL_CLEAR.md) | [roff](original/PR_MCE_KILL_CLEAR.2const) | Borrador automático íntegro |
+| [PR_GET_TSC.2const](PR_GET_TSC.md) | [roff](original/PR_GET_TSC.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
+| [PR_GET_UNALIGN.2const](PR_GET_UNALIGN.md) | [roff](original/PR_GET_UNALIGN.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
+| [PR_MCE_KILL_CLEAR.2const](PR_MCE_KILL_CLEAR.md) | [roff](original/PR_MCE_KILL_CLEAR.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [PR_MCE_KILL_GET.2const](PR_MCE_KILL_GET.md) | [roff](original/PR_MCE_KILL_GET.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [PR_MCE_KILL_SET.2const](PR_MCE_KILL_SET.md) | [roff](original/PR_MCE_KILL_SET.2const) | Borrador automático íntegro |
 | [PR_MCE_KILL.2const](PR_MCE_KILL.md) | [roff](original/PR_MCE_KILL.2const) | Borrador automático íntegro |
@@ -423,9 +423,9 @@
 | [PR_RISCV_SET_ICACHE_FLUSH_CTX.2const](PR_RISCV_SET_ICACHE_FLUSH_CTX.md) | [roff](original/PR_RISCV_SET_ICACHE_FLUSH_CTX.2const) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [PR_SET_CHILD_SUBREAPER.2const](PR_SET_CHILD_SUBREAPER.md) | [roff](original/PR_SET_CHILD_SUBREAPER.2const) | Borrador automático íntegro |
 | [PR_SET_DUMPABLE.2const](PR_SET_DUMPABLE.md) | [roff](original/PR_SET_DUMPABLE.2const) | Borrador automático íntegro |
-| [PR_SET_ENDIAN.2const](PR_SET_ENDIAN.md) | [roff](original/PR_SET_ENDIAN.2const) | Borrador automático íntegro |
+| [PR_SET_ENDIAN.2const](PR_SET_ENDIAN.md) | [roff](original/PR_SET_ENDIAN.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [PR_SET_FP_MODE.2const](PR_SET_FP_MODE.md) | [roff](original/PR_SET_FP_MODE.2const) | Borrador automático íntegro |
-| [PR_SET_FPEMU.2const](PR_SET_FPEMU.md) | [roff](original/PR_SET_FPEMU.2const) | Borrador automático íntegro |
+| [PR_SET_FPEMU.2const](PR_SET_FPEMU.md) | [roff](original/PR_SET_FPEMU.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [PR_SET_FPEXC.2const](PR_SET_FPEXC.md) | [roff](original/PR_SET_FPEXC.2const) | Borrador automático íntegro |
 | [PR_SET_IO_FLUSHER.2const](PR_SET_IO_FLUSHER.md) | [roff](original/PR_SET_IO_FLUSHER.2const) | Borrador automático íntegro |
 | [PR_SET_KEEPCAPS.2const](PR_SET_KEEPCAPS.md) | [roff](original/PR_SET_KEEPCAPS.2const) | Borrador automático íntegro |
@@ -452,31 +452,31 @@
 | [PR_SET_THP_DISABLE.2const](PR_SET_THP_DISABLE.md) | [roff](original/PR_SET_THP_DISABLE.2const) | Borrador automático íntegro |
 | [PR_SET_TIMERSLACK.2const](PR_SET_TIMERSLACK.md) | [roff](original/PR_SET_TIMERSLACK.2const) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [PR_SET_TIMING.2const](PR_SET_TIMING.md) | [roff](original/PR_SET_TIMING.2const) | Borrador automático íntegro |
-| [PR_SET_TSC.2const](PR_SET_TSC.md) | [roff](original/PR_SET_TSC.2const) | Borrador automático íntegro |
+| [PR_SET_TSC.2const](PR_SET_TSC.md) | [roff](original/PR_SET_TSC.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [PR_SET_UNALIGN.2const](PR_SET_UNALIGN.md) | [roff](original/PR_SET_UNALIGN.2const) | Borrador automático íntegro |
 | [PR_SET_VMA.2const](PR_SET_VMA.md) | [roff](original/PR_SET_VMA.2const) | Borrador automático íntegro |
 | [PR_SVE_GET_VL.2const](PR_SVE_GET_VL.md) | [roff](original/PR_SVE_GET_VL.2const) | Borrador automático íntegro |
 | [PR_SVE_SET_VL.2const](PR_SVE_SET_VL.md) | [roff](original/PR_SVE_SET_VL.2const) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [PR_TASK_PERF_EVENTS_DISABLE.2const](PR_TASK_PERF_EVENTS_DISABLE.md) | [roff](original/PR_TASK_PERF_EVENTS_DISABLE.2const) | Borrador automático íntegro |
-| [Q_GETFMT.2const](Q_GETFMT.md) | [roff](original/Q_GETFMT.2const) | Borrador automático íntegro |
+| [Q_GETFMT.2const](Q_GETFMT.md) | [roff](original/Q_GETFMT.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [Q_GETINFO.2const](Q_GETINFO.md) | [roff](original/Q_GETINFO.2const) | Borrador automático íntegro |
 | [Q_GETNEXTQUOTA.2const](Q_GETNEXTQUOTA.md) | [roff](original/Q_GETNEXTQUOTA.2const) | Borrador automático íntegro |
 | [Q_GETQUOTA.2const](Q_GETQUOTA.md) | [roff](original/Q_GETQUOTA.2const) | Borrador automático íntegro |
 | [Q_GETSTATS.2const](Q_GETSTATS.md) | [roff](original/Q_GETSTATS.2const) | Borrador automático íntegro |
-| [Q_QUOTAOFF.2const](Q_QUOTAOFF.md) | [roff](original/Q_QUOTAOFF.2const) | Borrador automático íntegro |
+| [Q_QUOTAOFF.2const](Q_QUOTAOFF.md) | [roff](original/Q_QUOTAOFF.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [Q_QUOTAON.2const](Q_QUOTAON.md) | [roff](original/Q_QUOTAON.2const) | Borrador automático íntegro |
 | [Q_SETINFO.2const](Q_SETINFO.md) | [roff](original/Q_SETINFO.2const) | Borrador automático íntegro |
 | [Q_SETQUOTA.2const](Q_SETQUOTA.md) | [roff](original/Q_SETQUOTA.2const) | Borrador automático íntegro |
-| [Q_SYNC.2const](Q_SYNC.md) | [roff](original/Q_SYNC.2const) | Borrador automático íntegro |
+| [Q_SYNC.2const](Q_SYNC.md) | [roff](original/Q_SYNC.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [Q_XGETNEXTQUOTA.2const](Q_XGETNEXTQUOTA.md) | [roff](original/Q_XGETNEXTQUOTA.2const) | Borrador automático íntegro |
 | [Q_XGETQSTAT.2const](Q_XGETQSTAT.md) | [roff](original/Q_XGETQSTAT.2const) | Borrador automático íntegro |
 | [Q_XGETQSTATV.2const](Q_XGETQSTATV.md) | [roff](original/Q_XGETQSTATV.2const) | Borrador automático íntegro |
 | [Q_XGETQUOTA.2const](Q_XGETQUOTA.md) | [roff](original/Q_XGETQUOTA.2const) | Borrador automático íntegro |
-| [Q_XQUOTAOFF.2const](Q_XQUOTAOFF.md) | [roff](original/Q_XQUOTAOFF.2const) | Borrador automático íntegro |
-| [Q_XQUOTAON.2const](Q_XQUOTAON.md) | [roff](original/Q_XQUOTAON.2const) | Borrador automático íntegro |
+| [Q_XQUOTAOFF.2const](Q_XQUOTAOFF.md) | [roff](original/Q_XQUOTAOFF.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
+| [Q_XQUOTAON.2const](Q_XQUOTAON.md) | [roff](original/Q_XQUOTAON.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [Q_XQUOTARM.2const](Q_XQUOTARM.md) | [roff](original/Q_XQUOTARM.2const) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [Q_XQUOTASYNC.2const](Q_XQUOTASYNC.md) | [roff](original/Q_XQUOTASYNC.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [Q_XSETQLIM.2const](Q_XSETQLIM.md) | [roff](original/Q_XSETQLIM.2const) | Borrador automático íntegro |
+| [Q_XSETQLIM.2const](Q_XSETQLIM.md) | [roff](original/Q_XSETQLIM.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [SO_PEERSEC.2const](SO_PEERSEC.md) | [roff](original/SO_PEERSEC.2const) | Borrador automático íntegro |
 | [TCSBRK.2const](TCSBRK.md) | [roff](original/TCSBRK.2const) | Borrador automático íntegro |
 | [TCSETS.2const](TCSETS.md) | [roff](original/TCSETS.2const) | Borrador automático íntegro |
@@ -490,9 +490,9 @@
 | [TIOCSETD.2const](TIOCSETD.md) | [roff](original/TIOCSETD.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [TIOCSLCKTRMIOS.2const](TIOCSLCKTRMIOS.md) | [roff](original/TIOCSLCKTRMIOS.2const) | Borrador automático íntegro |
 | [TIOCSPGRP.2const](TIOCSPGRP.md) | [roff](original/TIOCSPGRP.2const) | Borrador automático íntegro |
-| [TIOCSSOFTCAR.2const](TIOCSSOFTCAR.md) | [roff](original/TIOCSSOFTCAR.2const) | Borrador automático íntegro |
+| [TIOCSSOFTCAR.2const](TIOCSSOFTCAR.md) | [roff](original/TIOCSSOFTCAR.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [TIOCSTI.2const](TIOCSTI.md) | [roff](original/TIOCSTI.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [TIOCSWINSZ.2const](TIOCSWINSZ.md) | [roff](original/TIOCSWINSZ.2const) | Borrador automático íntegro |
+| [TIOCSWINSZ.2const](TIOCSWINSZ.md) | [roff](original/TIOCSWINSZ.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [TIOCTTYGSTRUCT.2const](TIOCTTYGSTRUCT.md) | [roff](original/TIOCTTYGSTRUCT.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [UFFDIO_API.2const](UFFDIO_API.md) | [roff](original/UFFDIO_API.2const) | Borrador automático íntegro |
 | [UFFDIO_CONTINUE.2const](UFFDIO_CONTINUE.md) | [roff](original/UFFDIO_CONTINUE.2const) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |

@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/IPV6_MTU.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/IPV6_MTU.2const`; SHA-256 `fb20e4bea342bb33a098b37
 
 ## Nombre
 
-`IPV6_MTU` - tamaño de unidad de transmisión máxima de ruta
+`IPV6_MTU` - tamaño de la unidad máxima de transmisión de la ruta
 
 ## Biblioteca
 
@@ -30,15 +30,17 @@ int getsockopt(int sockfd, IPPROTO_IPV6, IPV6_MTU,
                int *val, sizeof(int));
 ```
 
+Nota de cotejo: la sinopsis de la fuente presenta el tamaño del argumento final de `getsockopt()` como `sizeof(...)`. Se conserva su forma literal; la firma general de [`getsockopt(2)`](getsockopt.md) recibe un puntero `socklen_t *restrict optlen`, no un tamaño por valor.
+
 ## Descripción
 
 `getsockopt()`:
 
-: Retire el camino conocido actual `MTU` de la corriente socket. Valid sólo cuando se ha conectado el socket.
+: Consultar la MTU de ruta conocida actualmente para este socket. Solo es válida cuando el socket se ha conectado.
 
 `setsockopt()`:
 
-: Establecer el `MTU` para ser utilizado para el socket. El `MTU` está limitado por el dispositivo `MTU` o el camino `MTU` cuando se activa la ruta `MTU`.
+: Establecer la MTU que utilizará el socket. La MTU está limitada por la MTU del dispositivo o por la MTU de la ruta cuando está habilitado el descubrimiento de la MTU de ruta.
 
 ## Errores
 

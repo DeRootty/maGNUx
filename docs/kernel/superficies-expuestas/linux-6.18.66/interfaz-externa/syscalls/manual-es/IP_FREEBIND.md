@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/IP_FREEBIND.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/IP_FREEBIND.2const`; SHA-256 `f91153c658e24f1a2798
 
 ## Nombre
 
-`IP_FREEBIND` - acoplamiento a una dirección IP no local o inexistente
+`IP_FREEBIND` - vincularse a una dirección IP no local o inexistente
 
 ## Biblioteca
 
@@ -30,11 +30,11 @@ int setsockopt(int sockfd, IPPROTO_IP, IP_FREEBIND,
 
 ## Descripción
 
-Si está habilitada, esta opción booleana permite la unión a una dirección IP que no es local o no existe (a la vez).
+Si se habilita, esta opción booleana permite vincularse a una dirección IP no local o que no existe (todavía).
 
-Esto permite escuchar en un socket, sin requerir la interfaz de red subyacente o la dirección IP dinámica especificada para estar al día en que la aplicación está tratando de atar a ella.
+Esto permite escuchar en un socket sin exigir que la interfaz de red subyacente esté activa o que la dirección IP dinámica especificada esté disponible al intentar la aplicación vincularse a ella.
 
-Esta opción es el equivalente per-socket de la interfaz `/proc/sys/net/ipv4/ip_nonlocal_bind`.
+Esta opción es el equivalente por socket de la interfaz `/proc/sys/net/ipv4/ip_nonlocal_bind`.
 
 ## Errores
 

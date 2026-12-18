@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/Q_XQUOTAON.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1996, Andries E. Brouwer <aeb@cwi.nl>; Copyright 2010, Jan Kara <jack@suse.cz>; Copyright 2010, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -41,9 +41,9 @@ int syscall(SYS_quotactl_fd, int fd, QCMD(Q_XQUOTAON, type), 0,
 
 ## Descripción
 
-Activar cuotas para un sistema de archivos `XFS`.
+Activa las cuotas de un sistema de archivos `XFS`.
 
-`XFS` proporciona la capacidad de activar/desactivar la ejecución de límites de cuotas con la contabilidad de cuotas. Por lo tanto, `XFS` espera que `addr` sea un puntero a una int no firmada que contenga una combinación poco a poco de las siguientes indicadores (definido en `<xfs/xqm.h>`):
+`XFS` permite activar o desactivar la aplicación de los límites de cuotas junto con la contabilización de cuotas. Por ello, `XFS` espera que `addr` sea un puntero a un entero sin signo (`unsigned int`) que contenga una combinación bit a bit de los siguientes indicadores (definidos en `<xfs/xqm.h>`):
 
 ```
 XFS_QUOTA_UDQ_ACCT  /* User quota accounting */
@@ -54,7 +54,7 @@ XFS_QUOTA_PDQ_ACCT  /* Project quota accounting */
 XFS_QUOTA_PDQ_ENFD  /* Project quota limits enforcement */
 ```
 
-Esta operación requiere privilegio (`CAP_SYS_ADMIN`).
+Esta operación requiere privilegios (`CAP_SYS_ADMIN`).
 
 ## Valor de retorno
 

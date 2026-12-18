@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/PR_FUTEX_HASH_GET_SLOTS.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/PR_FUTEX_HASH_GET_SLOTS.2const`; SHA-256 `6118d0fc
 
 ## Nombre
 
-`PR_FUTEX_HASH_GET_SLOTS` - devolver el tamaño de la hah privada
+`PR_FUTEX_HASH_GET_SLOTS` - obtener el tamaño de la tabla hash privada
 
 ## Biblioteca
 
@@ -29,15 +29,15 @@ int prctl(PR_FUTEX_HASH, PR_FUTEX_HASH_GET_SLOTS);
 
 ## Descripción
 
-Devuelve el tamaño actual de la hachilla privada.
+Devuelve el tamaño actual de la tabla hash privada.
 
 ## Valor de retorno
 
-Un valor de 0 significa que no se ha asignado un hash privado y el hash global está en uso.
+Un valor de 0 significa que no se ha asignado una tabla hash privada y se está utilizando la tabla hash global.
 
-Un valor √0 especifica el tamaño del hash privado.
+Un valor mayor que 0 (`>0`) especifica el tamaño de la tabla hash privada.
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Estándares
 

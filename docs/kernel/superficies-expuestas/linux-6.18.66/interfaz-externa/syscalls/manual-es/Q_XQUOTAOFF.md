@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/Q_XQUOTAOFF.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1996, Andries E. Brouwer <aeb@cwi.nl>; Copyright 2010, Jan Kara <jack@suse.cz>; Copyright 2010, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -41,11 +41,11 @@ int syscall(SYS_quotactl_fd, int fd, QCMD(Q_XQUOTAOFF, type), 0,
 
 ## Descripción
 
-Apaga cuotas para un sistema de archivos `XFS`.
+Desactiva las cuotas de un sistema de archivos `XFS`.
 
-Como con `Q_XQUOTAON(2const)`, `XFS` filesystems esperan un puntero a una int no firmada que especifique si la contabilidad de cuotas y/o la ejecución de límite deben ser apagados (utilizando las mismas indicadores que para `Q_XQUOTAON(2const)`).
+Al igual que con `Q_XQUOTAON(2const)`, los sistemas de archivos `XFS` esperan un puntero a un entero sin signo (`unsigned int`) que especifique si debe desactivarse la contabilización de cuotas, la aplicación de sus límites o ambas (mediante los mismos indicadores que para `Q_XQUOTAON(2const)`).
 
-Esta operación requiere privilegio (`CAP_SYS_ADMIN`).
+Esta operación requiere privilegios (`CAP_SYS_ADMIN`).
 
 ## Valor de retorno
 

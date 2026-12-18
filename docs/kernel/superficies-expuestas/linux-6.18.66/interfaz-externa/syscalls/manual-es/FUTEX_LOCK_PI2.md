@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/FUTEX_LOCK_PI2.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: Permiso literal FREELY_REDISTRIBUTABLE (original adjunto: modificación y redistribución libres; sin SPDX declarado).
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/FUTEX_LOCK_PI2.2const`; SHA-256 `d088e6a9fde3b3dbd
 
 ## Nombre
 
-`FUTEX_LOCK_PI2` - bloquear una herencia prioritaria futex
+`FUTEX_LOCK_PI2` - bloquear un futex con herencia de prioridad
 
 ## Biblioteca
 
@@ -31,9 +31,9 @@ long syscall(SYS_futex, uint32_t *uaddr, FUTEX_LOCK_PI2, 0,
 
 ## Descripción
 
-Esta operación es la misma que `FUTEX_LOCK_PI(2const)`, excepto que el reloj contra el cual se mide `timeout` es seleccionable.
+Esta operación es la misma que `FUTEX_LOCK_PI(2const)`, salvo que se puede seleccionar el reloj con respecto al cual se mide `timeout`.
 
-Por defecto, el tiempo (absoluto) especificado en `timeout` se mide contra el reloj `CLOCK_MONOTONIC`.
+De forma predeterminada, el tiempo límite absoluto especificado en `timeout` se mide con respecto al reloj `CLOCK_MONOTONIC`.
 
 ## Valor de retorno
 

@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/PR_MCE_KILL_CLEAR.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2010, Andi Kleen <andi@firstfloor.org>; Copyright 2012-2015, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/PR_MCE_KILL_CLEAR.2const`; SHA-256 `f91a831fe05608
 
 ## Nombre
 
-`PR_MCE_KILL_CLEAR` - limpiar la máquina de chequear la memoria de la corrupción de la política de matar
+`PR_MCE_KILL_CLEAR` - eliminar la política de terminación ante corrupción de memoria detectada por machine check
 
 ## Biblioteca
 
@@ -29,17 +29,17 @@ int prctl(PR_MCE_KILL, PR_MCE_KILL_CLEAR, 0L, 0L, 0L);
 
 ## Descripción
 
-Limpiar la corrupción de la memoria de hilo mata la política y utilizar el predeterminado de todo el sistema.
+Elimina la política de terminación por corrupción de memoria del hilo y utiliza la política predeterminada de todo el sistema.
 
 ## Valor de retorno
 
-En caso de éxito, 0 es devuelto. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Archivos
 
 `/proc/sys/vm/memory_failure_early_kill`
 
-: Este archivo define el predeterminado a nivel de todo el sistema.
+: Este archivo define el valor predeterminado para todo el sistema.
 
 ## Estándares
 
