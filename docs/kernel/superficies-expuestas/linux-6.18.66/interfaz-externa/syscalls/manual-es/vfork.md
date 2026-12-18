@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/vfork.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-023.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 1999, Andries E. Brouwer <aeb@cwi.nl>; Copyright 2006-2017, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/vfork.2`; SHA-256 `0a9ae37a22984ea07690fa3c599aa471d0c3
 
 ## Nombre
 
-`vfork` - crear un proceso infantil y bloquear a los padres
+`vfork` — crear un proceso hijo y bloquear al padre
 
 ## Biblioteca
 
@@ -26,7 +26,7 @@ Biblioteca C estándar (`libc`, `-lc`)
 pid_t vfork(void);
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
+Macros de prueba de características requeridas por glibc (véase `feature_test_macros(7)`):
 
 `vfork()`:
 
@@ -54,43 +54,41 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 ### Descripción de Linux
 
-`vfork()`, al igual que `fork(2)`, crea un proceso infantil del proceso invocante. Para detalles y valor de retorno y errores, consulte `fork(2)`.
+Al igual que `fork(2)`, `vfork()` crea un proceso hijo del proceso invocante. Véase `fork(2)` para conocer los detalles, el valor de retorno y los errores.
 
-`vfork()` es un caso especial de `clone(2)`. Se utiliza para crear nuevos procesos sin copiar las tablas de página del proceso padre. Puede ser útil en aplicaciones sensibles al rendimiento donde se crea un niño que luego emite un `execve(2)`.
+`vfork()` es un caso especial de `clone(2)`. Permite crear procesos sin copiar las tablas de páginas del proceso padre. Puede ser útil en aplicaciones sensibles al rendimiento que crean un hijo para que llame inmediatamente a `execve(2)`.
 
-`vfork()` difiere de `fork(2)` en que el hilo invocante se suspende hasta que el niño termine (ya sea normalmente, llamando a `_exit(3)`, o anormalmente, después de la entrega de una señal fatal), o hace una llamada a `execve(2)`. Hasta ese punto, el niño comparte toda la memoria con su padre, incluyendo la pila. El niño no debe regresar de la función actual o llamar a `exit(3)` (que tendría el efecto de llamar a los controladores de salida establecidos por el proceso padre y desactivar los búferes `stdio(3)` del padre), pero puede llamar a `_exit(3)`.
+A diferencia de `fork(2)`, `vfork()` suspende el hilo invocante hasta que el hijo termina o llama a `execve(2)`. La terminación puede ser normal, mediante `_exit(3)`, o anormal, tras recibir una señal fatal. Hasta entonces, el hijo comparte con el padre toda la memoria, incluida la pila. El hijo no debe retornar de la función actual ni llamar a `exit(3)`, que ejecutaría los manejadores de salida instalados por el padre y vaciaría sus búferes de `stdio(3)`. Sí puede llamar a `_exit(3)`.
 
-Como con `fork(2)`, el proceso infantil creado por `vfork()` hereda copias de varios atributos de proceso del callador (por ejemplo, descriptores de archivos, disposiciones de señalización y directorio de trabajo actual); la llamada `vfork()` difiere sólo en el tratamiento del espacio de dirección virtual, como se describe anteriormente.
+Como con `fork(2)`, el hijo creado mediante `vfork()` hereda copias de diversos atributos del proceso invocante, como los descriptores de archivo, las disposiciones de las señales y el directorio de trabajo actual. En este aspecto, `vfork()` solo difiere en el tratamiento del espacio de direcciones virtuales descrito anteriormente.
 
-Las señales enviadas al padre llegan después de que el niño libera la memoria del padre (es decir, después de que el niño termine o llame a `execve(2)`).
+Las señales enviadas al padre se entregan una vez que el hijo deja de utilizar la memoria del padre, es decir, cuando termina o llama a `execve(2)`.
 
 ### Descripción histórica
 
-En Linux, `fork(2)` se implementa usando páginas de copia-en-escritura, por lo que la única penalización incurrida por `fork(2)` es el tiempo y la memoria requeridos para duplicar las tablas de página de los padres, y para crear una estructura de tarea única para el niño. Sin embargo, en los malos viejos tiempos un `fork(2)` requeriría hacer una copia completa del espacio de datos del callador, a menudo innecesariamente, ya que normalmente se hace un `exec(3)`. Así, para mayor eficiencia, `BSD` introdujo la llamada al sistema `vfork()`, que no copiaba completamente el espacio de dirección del proceso padre, pero tomó prestado la memoria del padre y el hilo de control hasta que se realizó una llamada a `execve(2)` o una salida.El proceso padre fue suspendido mientras el niño estaba utilizando sus recursos. El uso de `vfork()` fue complicado: por ejemplo, no modificar datos en el proceso padre dependía de saber qué variables se llevaban.
+Linux implementa `fork(2)` mediante páginas con copia en escritura. Por ello, su único coste es el tiempo y la memoria necesarios para duplicar las tablas de páginas del padre y crear una estructura de tarea propia para el hijo. Antiguamente, `fork(2)` exigía copiar por completo el espacio de datos del invocante, a menudo innecesariamente, ya que lo habitual era llamar a `exec(3)` inmediatamente después.
+
+Para mejorar la eficiencia, BSD introdujo la llamada al sistema `vfork()`. En vez de copiar íntegramente el espacio de direcciones del padre, tomaba prestados su memoria y su hilo de control hasta que se llamaba a `execve(2)` o se producía la salida. El padre permanecía suspendido mientras el hijo utilizaba sus recursos. Usar `vfork()` era delicado. Por ejemplo, para evitar modificar datos del padre había que saber qué variables se almacenaban en registros.
 
 ## Versiones
 
-Los requisitos puestos en `vfork()` por las normas son más débiles que los puestos en `fork(2)`, por lo que una implementación donde los dos son sinónimos es compatible. En particular, el programador no puede confiar en el padre que permanece bloqueado hasta que el niño termina o llama `execve(2)`, y no puede confiar en ningún comportamiento específico con respecto a la memoria compartida.
+Los estándares imponen menos requisitos a `vfork()` que a `fork(2)`, de modo que una implementación en la que ambas sean equivalentes cumple esos requisitos. En particular, el programador no puede dar por supuesto que el padre permanecerá bloqueado hasta que el hijo termine o llame a `execve(2)`, ni contar con un comportamiento concreto respecto a la memoria compartida.
 
-Algunos consideran la semántica de `vfork()` ser una mancha arquitectónica, y el 4.2BSD página de hombre: “Esta llamada al sistema se eliminará cuando se implementen los mecanismos adecuados de compartir el sistema. Los usuarios no deben depender de la semántica de compartir memoria de `vfork` como en ese caso, se hará sinónimo de `fork`. Sin embargo, aunque el hardware moderno de gestión de memoria ha disminuido la diferencia de rendimiento entre `fork(2)` y `vfork()`, hay varias razones por las que Linux y otros sistemas han retenido `vfork()`:
+Algunos consideran la semántica de `vfork()` un defecto de diseño. El manual de 4.2BSD decía lo siguiente.
 
-•
+> Esta llamada al sistema se eliminará cuando se implementen mecanismos adecuados para compartir recursos del sistema. Los usuarios no deberían depender de la semántica de memoria compartida de `vfork`, ya que entonces se hará equivalente a `fork`.
 
-: Algunas aplicaciones de rendimiento-críticas requieren la pequeña ventaja de rendimiento conferida por `vfork()`.
+Aunque el hardware moderno de gestión de memoria ha reducido la diferencia de rendimiento entre `fork(2)` y `vfork()`, Linux y otros sistemas han conservado `vfork()` por varios motivos.
 
-•
-
-: `vfork()` puede implementarse en sistemas que carecen de una unidad de gestión de memoria (`MMU`), pero `fork(2)` no se puede implementar en tales sistemas. (`POSIX.1`-2008 Retirada `vfork()` de la norma; `POSIX` racionalidad para el `posix_spawn(3)` función señala que esa función, que proporciona funcionalidad equivalente a `fork(2)`+`exec(3)`, está diseñado para ser implementable en sistemas que carecen de `MMU`.)
-
-•
-
-: En sistemas donde la memoria se limita, `vfork()` evita la necesidad de comprometer temporalmente la memoria (ver la descripción de `/proc/sys/vm/overcommit_memory` en `proc(5)`) para ejecutar un nuevo programa. (Esto puede ser especialmente beneficioso cuando un proceso padre grande desea ejecutar un programa de ayuda pequeña en un proceso infantil.) Por contraste, usar `fork(2)` en este escenario requiere o bien comprometer una cantidad de memoria igual al tamaño del proceso padre terminando (si la sobrecommisión estricta) fuera de la memoria (`OOM`) asesino.
+- Algunas aplicaciones en las que el rendimiento es crítico necesitan la pequeña ventaja que ofrece `vfork()`.
+- `vfork()` se puede implementar en sistemas sin unidad de gestión de memoria (MMU), mientras que `fork(2)` no. POSIX.1-2008 retiró `vfork()` del estándar. La justificación de POSIX para `posix_spawn(3)` indica que esta función, equivalente en funcionalidad a `fork(2)` seguido de `exec(3)`, se diseñó para poder implementarse en sistemas sin MMU.
+- Cuando la memoria es escasa, `vfork()` evita tener que comprometer memoria temporalmente para ejecutar otro programa (véase `/proc/sys/vm/overcommit_memory` en `proc(5)`). Esto puede resultar especialmente útil si un proceso padre grande quiere ejecutar un pequeño programa auxiliar en un hijo. En esas circunstancias, `fork(2)` exige comprometer tanta memoria como el tamaño del padre si se aplica un control estricto de la sobreasignación, o bien sobreasignar memoria con el riesgo de que el mecanismo de gestión de falta de memoria (OOM killer) termine algún proceso.
 
 ### Notas de Linux
 
-Los manipuladores de horquilla establecidos usando `pthread_atfork(3)` no se llaman cuando un programa multihilo que emplea la biblioteca de hilo `NPTL` llama a `vfork()`. Los manipuladores de horquillas se llaman en este caso en un programa que utiliza la biblioteca de hilo LinuxThreads. (Ver `pthreads(7)` para una descripción de las bibliotecas de hiloción de Linux.)
+Cuando un programa multihilo que utiliza NPTL llama a `vfork()`, no se invocan los manejadores de bifurcación registrados con `pthread_atfork(3)`. En esta situación sí se invocan si el programa utiliza LinuxThreads. Véase `pthreads(7)` para una descripción de las bibliotecas de hilos de Linux.
 
-Una llamada a `vfork()` es equivalente a llamar a `clone(2)` con `flags` especificado como:
+Una llamada a `vfork()` equivale a llamar a `clone(2)` con el siguiente valor de `flags`.
 
 ```
 
@@ -104,19 +102,21 @@ Ninguno.
 
 ## Historia
 
-4.3BSD; `POSIX.1`-2001 (pero marcado `OBSOLETE`). `POSIX.1`-2008 elimina la especificación de `vfork()`.
+4.3BSD y POSIX.1-2001 (marcada como obsoleta). POSIX.1-2008 eliminó la especificación de `vfork()`.
 
-El `vfork()` sistema llamada apareció 3.0BSD. In 4.4BSD se hizo sinónimo de `fork(2)` pero NetBSD lo introdujo de nuevo; ver`http://www.netbsd.org/Documentation/kernel/vfork.html`√. En Linux, ha sido equivalente a `fork(2)` hasta Linux 2.2.0-pre6 o así. Desde Linux 2.2.0-pre9 (en i386, algo más tarde en otras arquitecturas) es una llamada al sistema independiente. 2.0.112.
+La llamada al sistema `vfork()` apareció en 3.0BSD. En 4.4BSD pasó a ser equivalente a `fork(2)`, pero NetBSD volvió a introducirla (véase la [documentación de NetBSD](http://www.netbsd.org/Documentation/kernel/vfork.html)). En Linux fue equivalente a `fork(2)` hasta aproximadamente Linux 2.2.0-pre6. Desde Linux 2.2.0-pre9 en i386, y algo después en otras arquitecturas, es una llamada al sistema independiente. glibc incorporó soporte en la versión 2.0.112.
 
 ## Advertencias
 
-El proceso infantil debe tener cuidado de no modificar la memoria de manera no deseada, ya que estos cambios serán vistos por el proceso padre una vez que el niño termina o ejecuta otro programa. A este respecto, los manipuladores de señales pueden ser especialmente problemáticos: si un manejador de señales que se invoca en el niño de `vfork()` cambia la memoria, esos cambios pueden resultar en un estado de proceso inconsistente desde la perspectiva del proceso padre (por ejemplo, los cambios de memoria serían visibles en el archivo no abiertos).
+El hijo debería evitar modificar la memoria involuntariamente, pues el padre verá esos cambios cuando el hijo termine o ejecute otro programa. Los manejadores de señales pueden ser especialmente problemáticos. Si un manejador invocado en el hijo de `vfork()` modifica la memoria, el estado del proceso puede resultar incoherente desde la perspectiva del padre. Por ejemplo, el padre vería los cambios en la memoria, pero no los cambios en el estado de los descriptores de archivo abiertos.
 
-Cuando `vfork()` se llama en un proceso multihilo, sólo el hilo invocante se suspende hasta que el niño termine o ejecute un nuevo programa. Esto significa que el niño está compartiendo un espacio de dirección con otro código de ejecución. Esto puede ser peligroso si otro hilo en el proceso de padre cambia las credenciales (usando `setuid(2)` o similar), ya que ahora hay dos procesos con diferentes niveles de privilegios que se ejecutan en el mismo espacio de direcciones. Como ejemplo de los peligros, supone que un programa multitejido que funciona como root crea un niño que utiliza `vfork()`. Después de `vfork()`, un hilo en el proceso padre deja caer el proceso a un usuario no privilegiado para ejecutar algún código no confiable (por ejemplo, tal vez mediante plug-in abierto con `dlopen(3)`). En este caso, los ataques son posibles donde el proceso padre utiliza `mmap(2)` para mapear en código que será ejecutado por el proceso infantil privilegiado.
+Cuando un proceso multihilo llama a `vfork()`, solo se suspende el hilo invocante hasta que el hijo termina o ejecuta otro programa. El hijo comparte así el espacio de direcciones con otro código en ejecución. Si otro hilo del padre cambia las credenciales mediante `setuid(2)` o una función similar, dos procesos con distintos niveles de privilegios se ejecutan en el mismo espacio de direcciones.
+
+El manual ilustra el riesgo con un programa multihilo que se ejecuta como root y crea un hijo mediante `vfork()`. Después, un hilo del padre reduce los privilegios del proceso a los de un usuario sin privilegios para ejecutar código no fiable, por ejemplo, un complemento cargado con `dlopen(3)`. En ese caso cabe la posibilidad de que el proceso padre mapee mediante `mmap(2)` código que se ejecutará en el hijo privilegiado.
 
 ## Fallos
 
-Los detalles de la manipulación de la señal son oscuros y difieren entre los sistemas. La página `BSD` man afirma: "Para evitar una posible situación de estancamiento, los procesos que son niños en medio de una `vfork()` nunca se envían a `SIGTTOU` o `SIGTTIN`s; más bien, se permite la salida o `ioctl`s y los intentos de entrada resultan en una indicación de extremo".
+Los detalles del tratamiento de señales son poco claros y varían entre sistemas. Según el manual de BSD, «para evitar un posible interbloqueo, nunca se envían las señales `SIGTTOU` ni `SIGTTIN` a los procesos hijos mientras está en curso una llamada a `vfork()`. Se permiten la salida y las operaciones `ioctl`, y los intentos de lectura reciben una indicación de fin de archivo».
 
 ## Véase también
 

@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/TCSETS.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-023.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2002, Walter Harms <walter.harms@informatik.uni-oldenburg.de>; Copyright 2002, Andries E. Brouwer <aeb@cwi.nl>; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-1.0-or-later](licencias/GPL-1.0-or-later.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/TCSETS.2const`; SHA-256 `c3e57fff7d7f555aacbd0e9b2
 
 ## Nombre
 
-`TCGETS, TCSETS, TCSETSW, TCSETSF, TCGETS2, TCSETS2, TCSETSW2, TCSETSF2, TCGETA, TCSETA, TCSETAW, TCSETAF` - conseguir y establecer atributos terminales
+`TCGETS, TCSETS, TCSETSW, TCSETSF, TCGETS2, TCSETS2, TCSETSW2, TCSETSF2, TCGETA, TCSETA, TCSETAW, TCSETAF` — consultar y establecer atributos del terminal
 
 ## Biblioteca
 
@@ -56,79 +56,36 @@ struct [[deprecated]] termio;
 
 ## Descripción
 
-`TCGETS`
+| Operación | Equivalencia | Efecto en el puerto serie |
+|---|---|---|
+| `TCGETS` | `tcgetattr(fd, argp)` | Obtiene la configuración actual. |
+| `TCSETS` | `tcsetattr(fd, TCSANOW, argp)` | Establece la configuración de inmediato. |
+| `TCSETSW` | `tcsetattr(fd, TCSADRAIN, argp)` | Espera a que se transmita el contenido del búfer de salida y aplica la configuración. |
+| `TCSETSF` | `tcsetattr(fd, TCSAFLUSH, argp)` | Espera a que se transmita el contenido del búfer de salida, descarta la entrada pendiente y aplica la configuración. |
 
-: Equivalente a tcgetattr(fd, argp).
+`TCGETS2`, `TCSETS2`, `TCSETSW2` y `TCSETSF2` funcionan, respectivamente, como `TCGETS`, `TCSETS`, `TCSETSW` y `TCSETSF`, con la diferencia de que reciben un `struct termios2 *` en lugar de un `struct termios *`. Si el miembro `c_cflag` contiene el indicador `BOTHER`, las velocidades en baudios se almacenan como valores enteros en `c_ispeed` y `c_ospeed`. Estas cuatro operaciones no están disponibles en todas las arquitecturas.
 
-: Consigue la configuración actual del puerto serie.
-
-`TCSETS`
-
-: Equivalente a tcsetattr(fd, `TCSANOW`, argp).
-
-: Establecer la configuración actual del puerto serie.
-
-`TCSETSW`
-
-: Equivalente a tcsetattr(fd, `TCSADRAIN`, argp).
-
-: Permitir que el amortiguador de salida se drena, y establecer la configuración actual del puerto serie.
-
-`TCSETSF`
-
-: Equivalente a tcsetattr(fd, `TCSAFLUSH`, argp).
-
-: Permitir que el búfer de salida se drena, descarte la entrada pendiente, y establecer la configuración actual del puerto serie.
-
-Los siguientes cuatro ioctls son como `TCGETS`, `TCSETS`, `TCSETSW`, `TCSETSF`, excepto que toman un *struct termios2 ** en lugar de un *struct termios \. Si el miembro de la estructura `c_cflag` contiene el indicador `BOTHER`, entonces la tasa de baudio se almacena en los miembros de la estructura `c_ispeed` y `c_ospeed`** como valores enteros. Estos ioctls no son soportados en todas las arquitecturas.
-
-`TCGETS2`
-
-`TCSETS2`
-
-`TCSETSW2`
-
-`TCSETSF2`
-
-Los siguientes cuatro ioctls son como `TCGETS`, `TCSETS`, `TCSETSW`, `TCSETSF`, excepto que toman un *struct termio ** en lugar de un *struct termios **.
-
-`TCGETA`
-
-`TCSETA`
-
-`TCSETAW`
-
-`TCSETAF`
+`TCGETA`, `TCSETA`, `TCSETAW` y `TCSETAF` funcionan, respectivamente, como `TCGETS`, `TCSETS`, `TCSETSW` y `TCSETSF`, pero reciben un `struct termio *` en lugar de un `struct termios *`.
 
 ## Valor de retorno
 
-En caso de éxito, 0 es devuelto. En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
-`EPERM`
-
-: Un permiso insuficiente.
+`EPERM`. Permisos insuficientes.
 
 ## Historia
 
-`TCGETS2`
-
-`TCSETS2`
-
-`TCSETSW2`
-
-`TCSETSF2`
-
-: Linux 2.6.20.
+`TCGETS2`, `TCSETS2`, `TCSETSW2` y `TCSETSF2` aparecieron en Linux 2.6.20.
 
 ## Advertencias
 
-struct termios de `<asm/termbits.h>` es diferente e incompatible con struct termios de `<termios.h>`. Estas llamadas ioctl requieren struct termios de `<asm/termbits.h>`.
+La estructura `struct termios` de `<asm/termbits.h>` es distinta e incompatible con la de `<termios.h>`. Estas llamadas a `ioctl` requieren la definición de `struct termios` de `<asm/termbits.h>`.
 
 ## Ejemplos
 
-Obtener o establecer baudio arbitrario en el puerto serie.
+Consultar o establecer una velocidad arbitraria en baudios en el puerto serie.
 
 ```
 /* SPDX-License-Identifier: GPL-2.0-or-later */

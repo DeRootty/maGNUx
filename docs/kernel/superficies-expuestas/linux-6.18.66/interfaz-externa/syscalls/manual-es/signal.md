@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/signal.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-023.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2000, Andries E. Brouwer <aeb@cwi.nl>; Copyright 2007, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/signal.2`; SHA-256 `8b49c8e6502bd31f34e4372bfc8d558db90
 
 ## Nombre
 
-`signal` - `ANSI` C señalización de manejo
+`signal` — gestión de señales en C ANSI
 
 ## Biblioteca
 
@@ -32,29 +32,21 @@ sighandler_t signal(int signum, sighandler_t handler);
 
 ## Descripción
 
-`WARNING`: el comportamiento de `signal()` variando por `UNIX` versiones, y también ha variado históricamente a través de diferentes versiones de Linux. Evite su uso: use `sigaction(2)` En vez de eso, veamos. `Portability` abajo.
+**Advertencia.** El comportamiento de `signal()` varía entre versiones de UNIX y también ha cambiado históricamente entre versiones de Linux. Evite su uso y utilice `sigaction(2)` en su lugar. Véase Portabilidad.
 
-`signal()` establece la disposición de la señal `signum` a `handler`, que es o `SIG_IGN`, `SIG_DFL`, o la dirección de una función definida por programador (un "accionador de señal").
+`signal()` establece como disposición de la señal `signum` el valor de `handler`, que puede ser `SIG_IGN`, `SIG_DFL` o la dirección de una función definida por el programador (un «manejador de señales»).
 
-Si la señal `signum` se entrega al proceso, entonces uno de los siguientes sucede:
+Cuando el proceso recibe `signum`, ocurre una de las siguientes cosas.
 
-*
+- Con `SIG_IGN` se ignora la señal.
+- Con `SIG_DFL` se ejecuta la acción predeterminada asociada a la señal (véase `signal(7)`).
+- Si la disposición es una función, primero se restablece la disposición a `SIG_DFL` o se bloquea la señal (véase Portabilidad). A continuación se llama a `handler` con el argumento `signum`. Si la invocación del manejador hizo que se bloqueara la señal, esta se desbloquea al retornar el manejador.
 
-: Si la disposición se establece a `SIG_IGN`, entonces la señal es ignorada.
-
-*
-
-: Si la disposición se establece a `SIG_DFL`, entonces se produce la acción predeterminada asociada a la señal (ver `signal(7)`).
-
-*
-
-: Si la disposición se establece a una función, entonces primero se reajusta a `SIG_DFL`, o la señal se bloquea (ver `Portability` abajo), y luego `handler` se llama con argumento `signum`. Si la invocación del manejador causó que la señal se bloquee, entonces la señal se desbloquea al regresar del manejador.
-
-Las señales `SIGKILL` y `SIGSTOP` no pueden ser capturadas o ignoradas.
+Las señales `SIGKILL` y `SIGSTOP` no se pueden capturar ni ignorar.
 
 ## Valor de retorno
 
-`signal()` devuelve el valor anterior del manipulador de señal. Al fallar, devuelve `SIG_ERR`, y `errno` se establece para indicar el error.
+`signal()` devuelve el valor anterior del manejador de la señal. Si falla, devuelve `SIG_ERR` y establece `errno` para indicar el error.
 
 ## Errores
 
@@ -64,7 +56,7 @@ Las señales `SIGKILL` y `SIGSTOP` no pueden ser capturadas o ignoradas.
 
 ## Versiones
 
-El uso de `sighandler_t` es una extensión `GNU`, expuesta si `_GNU_SOURCE` se define; glibc también define (el `BSD`-derived) `sig_t` si `_BSD_SOURCE` (glibc 2.19 y anterior) o `_DEFAULT_SOURCE` (glibc 2.19 y posterior) se define. La definición estándar de `signal()` es:
+El tipo `sighandler_t` es una extensión de GNU disponible si se define `_GNU_SOURCE`. glibc también define el tipo `sig_t`, procedente de BSD, si se define `_BSD_SOURCE` (glibc 2.19 y anteriores) o `_DEFAULT_SOURCE` (glibc 2.19 y posteriores). La definición estándar de `signal()` es la siguiente.
 
 ```
 typeof(void (int)) *signal(int signum, typeof(void (int)) *handler);
@@ -72,9 +64,9 @@ typeof(void (int)) *signal(int signum, typeof(void (int)) *handler);
 
 ### Portabilidad
 
-El único uso portátil de `signal()` es establecer la disposición de una señal a `SIG_DFL` o `SIG_IGN`. La semántica al utilizar `signal()` para establecer un manipulador de señal varía a través de sistemas (y `POSIX.1` permite explícitamente esta variación); no la use para este propósito.
+El único uso portable de `signal()` consiste en establecer la disposición de una señal en `SIG_DFL` o `SIG_IGN`. El comportamiento de `signal()` al instalar un manejador varía según el sistema y POSIX.1 permite expresamente esa variación. **No utilice esta función para instalar manejadores.**
 
-`POSIX.1` resolvió el desorden portabilidad especificando `sigaction(2)`, que proporciona control explícito de la semántica cuando se invoca un manipulador de señal; use esa interfaz en lugar de `signal()`.
+POSIX.1 resolvió el problema de portabilidad al especificar `sigaction(2)`, que permite controlar explícitamente el comportamiento al invocar un manejador. Utilice esa interfaz en lugar de `signal()`.
 
 ## Estándares
 
@@ -82,41 +74,36 @@ El único uso portátil de `signal()` es establecer la disposición de una seña
 
 ## Historia
 
-`C89`, `POSIX.1`-2001.
+C89, POSIX.1-2001.
 
-En los sistemas `UNIX` originales, cuando un manejador establecido utilizando `signal()` fue invocado por la entrega de una señal, la disposición de la señal se restablecería a `SIG_DFL`, y el sistema no bloqueó la entrega de nuevos casos de la señal. Esto equivale a llamar a `sigaction(2)` con las siguientes indicadores:
+En los sistemas UNIX originales, cuando la entrega de una señal provocaba la invocación de un manejador instalado con `signal()`, la disposición se restablecía a `SIG_DFL` y el sistema no bloqueaba la entrega de nuevas instancias de la misma señal. Esto equivale a llamar a `sigaction(2)` con los siguientes indicadores.
 
 ```
 sa.sa_flags = SA_RESETHAND | SA_NODEFER;
 ```
 
-El sistema V también proporciona estos semánticos para `signal()`. Esto fue malo porque la señal podría ser entregada de nuevo antes de que el manejador tuviera la oportunidad de restablecerse. Además, las entregas rápidas de la misma señal podrían resultar en invocaciones recursivas del manejador.
+System V también ofrece este comportamiento para `signal()`. El inconveniente era que la señal podía volver a entregarse antes de que el manejador pudiera reinstalarse. Además, varias entregas rápidas de la misma señal podían provocar invocaciones recursivas del manejador.
 
-`BSD` mejoró esta situación, pero lamentablemente también cambió la semántica de la `signal()` interfaz mientras lo hace. `BSD`, cuando se invoca un manipulador de señal, la disposición de señal no se resetea, y otras instancias de la señal se bloquean de ser entregados mientras el manejador está ejecutando. Además, ciertas llamadas de sistema de bloqueo se reinician automáticamente si se interrumpe por un manipulador de señal (ver `signal(7)`). El `BSD` semántica equivale a llamar `sigaction(2)` con las siguientes indicadores:
+BSD mejoró la situación, aunque al hacerlo cambió el comportamiento de la interfaz `signal()` existente. En BSD, al invocar el manejador se conserva la disposición de la señal y se bloquea la entrega de nuevas instancias de esa señal mientras se ejecuta el manejador. Además, ciertas llamadas al sistema bloqueantes se reinician automáticamente si un manejador las interrumpe (véase `signal(7)`). El comportamiento de BSD equivale a llamar a `sigaction(2)` con estos indicadores.
 
 ```
 sa.sa_flags = SA_RESTART;
 ```
 
-La situación en Linux es la siguiente:
+En Linux hay que distinguir dos casos.
 
-•
-
-: La llamada al sistema `signal()` del kernel proporciona semántica del sistema V.
-
-•
-
-: Por defecto, en glibc 2 y más tarde, la función `signal()` wrapper no invoca la llamada al sistema del núcleo. En cambio, llama a `sigaction(2)` utilizando indicadores que suministran `BSD` semántica. Este comportamiento predeterminado se proporciona siempre y cuando se defina una macro de prueba de características adecuadas: `_BSD_SOURCE` en glibc 2.19 y anterior o `_DEFAULT_SOURCE` en glibc 2.19 y posterior. ver `feature_test_macros(7)` para más detalles.) Si tal macro de prueba de características no se define, entonces `signal()` proporciona semántica del sistema V.
+- La llamada al sistema `signal()` del núcleo ofrece la semántica de System V.
+- Por defecto, en glibc 2 y posteriores, la función envoltorio `signal()` llama a `sigaction(2)` con indicadores que proporcionan la semántica de BSD, en vez de invocar la llamada al sistema `signal()` del núcleo. Este comportamiento depende de que se defina la macro de prueba de características adecuada, `_BSD_SOURCE` en glibc 2.19 y anteriores o `_DEFAULT_SOURCE` en glibc 2.19 y posteriores. Estas macros están definidas por defecto (véase `feature_test_macros(7)`). Si no se define la macro correspondiente, `signal()` ofrece la semántica de System V.
 
 ## Notas
 
-Los efectos de `signal()` en un proceso multihilo son inespecíficos.
+Los efectos de `signal()` en un proceso multihilo no están especificados.
 
-Según `POSIX`, el comportamiento de un proceso no se define después de que ignore a `SIGFPE`, `SIGILL`, o `SIGSEGV` señal que no fue generada por `kill(2)` o `raise(3)`. La división entero por cero tiene un resultado indefinido. En algunas arquitecturas generará una señal `SIGFPE`. (También dividir el entero más negativo por -1 puede generar `SIGFPE` señal.) Igno
+Según POSIX, el comportamiento de un proceso queda indefinido si ignora una señal `SIGFPE`, `SIGILL` o `SIGSEGV` que no haya sido generada por `kill(2)` ni por `raise(3)`. El resultado de la división entera por cero es indefinido. En algunas arquitecturas genera `SIGFPE`. Dividir el entero más negativo entre -1 también puede generar `SIGFPE`. Ignorar esta señal podría provocar un bucle infinito.
 
-Vea `sigaction(2)` para más detalles sobre lo que sucede cuando la disposición `SIGCHLD` se establece a `SIG_IGN`.
+Véase `sigaction(2)` para conocer los efectos de establecer la disposición de `SIGCHLD` en `SIG_IGN`.
 
-Vea `signal-safety(7)` para una lista de las funciones asinc-signal-safe que se pueden llamar de forma segura desde dentro de un controlador de señal.
+`signal-safety(7)` enumera las funciones que se pueden invocar de forma segura desde un manejador de señales asíncronas.
 
 ## Véase también
 

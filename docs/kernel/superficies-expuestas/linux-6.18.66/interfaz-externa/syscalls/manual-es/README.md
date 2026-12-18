@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (18-12-2026):** [350 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 151 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (18-12-2026):** [354 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 147 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -53,7 +53,7 @@
 | [flock.2](flock.md) | [roff](original/flock.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [fork.2](fork.md) | [roff](original/fork.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [fsconfig.2](fsconfig.md) | [roff](original/fsconfig.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
-| [fsmount.2](fsmount.md) | [roff](original/fsmount.2) | Borrador automático íntegro |
+| [fsmount.2](fsmount.md) | [roff](original/fsmount.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [fsopen.2](fsopen.md) | [roff](original/fsopen.2) | Borrador automático íntegro |
 | [fspick.2](fspick.md) | [roff](original/fspick.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [fsync.2](fsync.md) | [roff](original/fsync.2) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -211,7 +211,7 @@
 | [shutdown.2](shutdown.md) | [roff](original/shutdown.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [sigaction.2](sigaction.md) | [roff](original/sigaction.2) | Borrador íntegro; 14 pasajes corregidos en cotejo parcial |
 | [sigaltstack.2](sigaltstack.md) | [roff](original/sigaltstack.2) | Borrador automático íntegro |
-| [signal.2](signal.md) | [roff](original/signal.2) | Borrador automático íntegro |
+| [signal.2](signal.md) | [roff](original/signal.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [signalfd.2](signalfd.md) | [roff](original/signalfd.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [sigpending.2](sigpending.md) | [roff](original/sigpending.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [sigprocmask.2](sigprocmask.md) | [roff](original/sigprocmask.2) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -257,7 +257,7 @@
 | [ustat.2](ustat.md) | [roff](original/ustat.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [utime.2](utime.md) | [roff](original/utime.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [utimensat.2](utimensat.md) | [roff](original/utimensat.2) | Borrador automático íntegro |
-| [vfork.2](vfork.md) | [roff](original/vfork.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [vfork.2](vfork.md) | [roff](original/vfork.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [vhangup.2](vhangup.md) | [roff](original/vhangup.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [vm86.2](vm86.md) | [roff](original/vm86.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [vmsplice.2](vmsplice.md) | [roff](original/vmsplice.2) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -479,7 +479,7 @@
 | [Q_XSETQLIM.2const](Q_XSETQLIM.md) | [roff](original/Q_XSETQLIM.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [SO_PEERSEC.2const](SO_PEERSEC.md) | [roff](original/SO_PEERSEC.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [TCSBRK.2const](TCSBRK.md) | [roff](original/TCSBRK.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [TCSETS.2const](TCSETS.md) | [roff](original/TCSETS.2const) | Borrador automático íntegro |
+| [TCSETS.2const](TCSETS.md) | [roff](original/TCSETS.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [TCXONC.2const](TCXONC.md) | [roff](original/TCXONC.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [TIOCCONS.2const](TIOCCONS.md) | [roff](original/TIOCCONS.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [TIOCEXCL.2const](TIOCEXCL.md) | [roff](original/TIOCEXCL.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
