@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/PR_SET_FPEXC.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, Guillem Jover <guillem@hadrons.org>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/PR_SET_FPEXC.2const`; SHA-256 `6163de080cfef6cdf15
 
 ## Nombre
 
-`PR_SET_FPEXC` - establecer el modo de excepción de punto flotante
+`PR_SET_FPEXC` - establecer el modo de excepciones de coma flotante
 
 ## Biblioteca
 
@@ -29,51 +29,51 @@ int prctl(PR_SET_FPEXC, unsigned long mode);
 
 ## Descripción
 
-Establecer el modo de excepción de punto flotante a `mode`, que puede ser uno de los siguientes valores.
+Establece el modo de excepciones de coma flotante a `mode`, que puede ser uno de los valores siguientes.
 
 `PR_FP_EXC_SW_ENABLE`
 
-: Utilizar `FPEXC` para la excepción FP permite.
+: Utiliza `FPEXC` para la habilitación de excepciones de coma flotante.
 
 `PR_FP_EXC_DIV`
 
-: Utilice `FPEXC` para dividir punto flotante por cero.
+: Utiliza `FPEXC` para la división por cero en coma flotante.
 
 `PR_FP_EXC_OVF`
 
-: Utilice `FPEXC` para el flujo desbordamiento de punto flotante.
+: Utiliza `FPEXC` para el desbordamiento de coma flotante (overflow).
 
 `PR_FP_EXC_UND`
 
-: Utilice `FPEXC` para el flujo de punto flotante.
+: Utiliza `FPEXC` para el subdesbordamiento de coma flotante (underflow).
 
 `PR_FP_EXC_RES`
 
-: Utilice `FPEXC` para el resultado de inexacto de punto flotante.
+: Utiliza `FPEXC` para el resultado inexacto de coma flotante.
 
 `PR_FP_EXC_INV`
 
-: Utilice `FPEXC` para el funcionamiento inválido de punto flotante.
+: Utiliza `FPEXC` para la operación no válida de coma flotante.
 
 `PR_FP_EXC_DISABLED`
 
-: Utilice `FPEXC` para excepciones FP deshabilitadas.
+: Utiliza `FPEXC` para las excepciones de coma flotante deshabilitadas.
 
 `PR_FP_EXC_NONRECOV`
 
-: Utilice `FPEXC` para el modo de excepción no recuperable async.
+: Utiliza `FPEXC` para el modo de excepciones asíncronas no recuperables.
 
 `PR_FP_EXC_ASYNC`
 
-: Utilice `FPEXC` para el modo de excepción recuperable async.
+: Utiliza `FPEXC` para el modo de excepciones asíncronas recuperables.
 
 `PR_FP_EXC_PRECISE`
 
-: Utilice `FPEXC` para el modo de excepción preciso.
+: Utiliza `FPEXC` para el modo de excepciones precisas.
 
 ## Valor de retorno
 
-En caso de éxito, 0 es devuelto. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 

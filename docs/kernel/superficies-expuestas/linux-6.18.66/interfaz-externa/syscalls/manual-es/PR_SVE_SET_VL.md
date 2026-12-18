@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/PR_SVE_SET_VL.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2020, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/PR_SVE_SET_VL.2const`; SHA-256 `16d4d519437f3f5a9c
 
 ## Nombre
 
-`PR_SVE_SET_VL` - establecer el hilo `SVE` longitud vectorial
+`PR_SVE_SET_VL` - establecer la longitud vectorial SVE del hilo
 
 ## Biblioteca
 
@@ -29,9 +29,9 @@ int prctl(PR_SVE_SET_VL, unsigned long val);
 
 ## Descripción
 
-Configurar la longitud del vector `SVE` del hilo, según lo especificado por `val`.
+Configura la longitud vectorial SVE del hilo según lo especificado en `val`.
 
-Los bits de `val` correspondientes a `PR_SVE_VL_LEN_MASK` deben ser fijados a los bytes de longitud vectorial deseados. Esto se interpreta como un límite superior: el kernel seleccionará la mayor longitud de vector disponible que no exceda el valor especificado. En particular, especificando `SVE_VL_MAX` (definido en `<asm/sigcontext.h>)` para los bits `PR_SVE_VL_LEN_MASK` solicita la longitud máxima de vector soportada.
+Los bits de `val` correspondientes a `PR_SVE_VL_LEN_MASK` deben establecerse a la longitud vectorial deseada, expresada en bytes. Esto se interpreta como un límite superior: el kernel seleccionará la mayor longitud de vector disponible que no exceda el valor especificado. En particular, especificar `SVE_VL_MAX` (definido en `<asm/sigcontext.h>`) en los bits de `PR_SVE_VL_LEN_MASK` solicita la longitud vectorial máxima admitida.
 
 Además, los otros bits de `val` deben ser fijados a una de las siguientes combinaciones de indicadores:
 
@@ -45,13 +45,13 @@ Además, los otros bits de `val` deben ser fijados a una de las siguientes combi
 
 `PR_SVE_SET_VL_ONEXEC`
 
-: Aplazar el cambio, de modo que se realiza en el siguiente `execve(2)` en el hilo. Además `execve(2)` llamadas se restablecerá la longitud del vector al valor configurado en `/proc/sys/abi/sve_default_vector_length`.
+: Aplaza el cambio para que se aplique en la siguiente llamada a `execve(2)` del hilo. Las llamadas a `execve(2)` posteriores a esa restablecerán la longitud vectorial al valor configurado en `/proc/sys/abi/sve_default_vector_length`.
 
 `PR_SVE_SET_VL_ONEXEC | PR_SVE_VL_INHERIT`
 
-: Aplaza el cambio, de modo que se realiza en el siguiente `execve(2)` en el hilo. Además `execve(2)` llamadas preservarán la nueva longitud del vector.
+: Aplaza el cambio para que se aplique en la siguiente llamada a `execve(2)` del hilo. Las llamadas a `execve(2)` posteriores a esa conservarán la nueva longitud vectorial.
 
-En todos los casos, se cancela cualquier cambio aplazado que haya sido previamente pendiente.
+En todos los casos se cancela cualquier cambio aplazado que estuviera pendiente anteriormente.
 
 En caso de éxito, se devuelve un valor no negativo que describe la configuración seleccionada. Si `PR_SVE_SET_VL_ONEXEC` estaba incluido en `val`, la configuración descrita por el retorno surtirá efecto en el siguiente `execve(2)`. De lo contrario, la configuración ya está en vigor cuando retorna la llamada `PR_SVE_SET_VL`. En ambos casos, el valor se codifica igual que el retorno de `PR_SVE_GET_VL`. No hay indicador explícito en el valor de retorno que corresponda a `PR_SVE_SET_VL_ONEXEC`.
 
@@ -59,7 +59,7 @@ La configuración (incluyendo cualquier cambio aplazado pendiente) se hereda a t
 
 ## Valor de retorno
 
-En caso de éxito, `PR_SVE_SET_VL` devuelve el valor no negativo descrito anteriormente. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito, `PR_SVE_SET_VL` devuelve el valor no negativo descrito anteriormente. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
@@ -89,7 +89,7 @@ Linux 4.15 (arm64).
 
 ## Advertencias
 
-Debido a que el compilador o entorno de tiempo de ejecución puede estar utilizando `SVE`, usando esta llamada sin el indicador `PR_SVE_SET_VL_ONEXEC` puede chocar el proceso invocante. Las condiciones para utilizarlo son seguras y dependientes del sistema. No lo use a menos que realmente sepa lo que está haciendo.
+Como el compilador o el entorno de ejecución pueden estar utilizando SVE, realizar esta llamada sin el indicador `PR_SVE_SET_VL_ONEXEC` puede provocar el fallo del proceso invocante. Las condiciones para utilizarla de forma segura son complejas y dependen del sistema. No la utilice a menos que sepa realmente lo que está haciendo.
 
 ## Véase también
 

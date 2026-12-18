@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/inotify_add_watch.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2005, Robert Love <rlove@rlove.org>; Copyright 2006, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-2.0-or-later](licencias/GPL-2.0-or-later.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/inotify_add_watch.2`; SHA-256 `9930824541713348d867a831
 
 ## Nombre
 
-inotify`_add_watch` - añadir un reloj a una instancia inicializada inotify
+`inotify_add_watch` - añadir una vigilancia a una instancia inotify inicializada
 
 ## Biblioteca
 
@@ -28,21 +28,21 @@ int inotify_add_watch(int fd, const char *path, uint32_t mask);
 
 ## Descripción
 
-`inotify_add_watch()` añade un nuevo reloj, o modifica un reloj existente, para el archivo cuya ubicación se especifica en `path`; el que llama debe haber leído el permiso para este archivo. `fd` argumentación es un descriptor de archivo que se refiere a inotify instancia cuya lista de relojes debe ser modificada. `path` se especifican en el `mask` discusión de la mascarilla. `inotify(7)` para una descripción de los bits que se pueden establecer `mask`.
+`inotify_add_watch()` añade una nueva vigilancia (watch) o modifica una vigilancia existente para el archivo cuya ubicación se especifica en `path`; el invocante debe tener permiso de lectura sobre ese archivo. El argumento `fd` es un descriptor de archivo que identifica la instancia inotify cuya lista de vigilancias se va a modificar. Los eventos que se deben vigilar para `path` se especifican en el argumento de máscara de bits `mask`. Véase `inotify(7)` para la descripción de los bits que se pueden establecer en `mask`.
 
-Una exitosa llamada a `inotify_add_watch()` devuelve un descriptor de reloj único para este inotify instancia, para el objeto del sistema de archivos (inode) que corresponde a `path`. Si el objeto del sistema de archivos no fue previamente siendo observado por este inotify instancia, entonces el descriptor de relojes está recién asignado. Si el objeto del sistema de archivos ya estaba siendo observado (tal vez a través de un enlace diferente al mismo objeto), entonces el descriptor es devuelto para el reloj existente.
+Una llamada a `inotify_add_watch()` que tenga éxito devuelve un descriptor de vigilancia único dentro de esa instancia inotify, correspondiente al objeto del sistema de archivos (inodo) que identifica `path`. Si esa instancia inotify no estaba vigilando previamente el objeto, se asigna un nuevo descriptor de vigilancia. Si el objeto ya estaba siendo vigilado (quizá mediante un enlace distinto al mismo objeto), se devuelve el descriptor de la vigilancia existente.
 
-El descriptor de relojes es devuelto por `read(2)`s más tarde desde el descriptor de archivos inotify. Estos lee embrague `inotify_event` estructuras (ver `inotify(7)`) indicando eventos de sistema de archivos; el descriptor de reloj dentro de esta estructura identifica el objeto para el que ocurrió el evento.
+Las llamadas posteriores a `read(2)` sobre el descriptor de archivo de inotify devuelven el descriptor de vigilancia. Esas lecturas obtienen estructuras `inotify_event` (véase `inotify(7)`) que indican eventos del sistema de archivos; el descriptor de vigilancia dentro de esa estructura identifica el objeto para el cual se produjo el evento.
 
 ## Valor de retorno
 
-En caso de éxito, `inotify_add_watch()` devuelve un descriptor de reloj (un entero no negativo). En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
+En caso de éxito, `inotify_add_watch()` devuelve un descriptor de vigilancia (un entero no negativo). En caso de error devuelve -1 y establece `errno` para indicar el error.
 
 ## Errores
 
 `EACCES`
 
-: No se permite el acceso a la información proporcionada.
+: No se permite el acceso de lectura al archivo indicado.
 
 `EBADF`
 
@@ -54,7 +54,7 @@ En caso de éxito, `inotify_add_watch()` devuelve un descriptor de reloj (un ent
 
 `EFAULT`
 
-: `path` puntos fuera del espacio de dirección accesible del proceso.
+: `path` apunta fuera del espacio de direcciones accesible del proceso.
 
 `EINVAL`
 
@@ -66,11 +66,11 @@ En caso de éxito, `inotify_add_watch()` devuelve un descriptor de reloj (un ent
 
 `ENOENT`
 
-: Un componente de directorio en `path` no existe o es un enlace simbólico colgando.
+: Un componente de directorio de `path` no existe o es un enlace simbólico cuyo destino no existe.
 
 `ENOMEM`
 
-: La memoria del núcleo insuficiente estaba disponible.
+: No había suficiente memoria disponible en el núcleo.
 
 `ENOSPC`
 

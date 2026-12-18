@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/IP_MTU_DISCOVER.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/IP_MTU_DISCOVER.2const`; SHA-256 `0a1282c91d8e29e8
 
 ## Nombre
 
-`IP_MTU_DISCOVER` - ruta de máxima transferencia de tamaño de unidad descubrimiento
+`IP_MTU_DISCOVER` - descubrimiento del tamaño de la unidad máxima de transferencia de la ruta (PMTU)
 
 ## Biblioteca
 
@@ -32,31 +32,32 @@ int getsockopt(int sockfd, IPPROTO_IP, IP_MTU_DISCOVER,
 
 ## Descripción
 
-Establecer o recibir el Patio `MTU` Discovery para un socket.
+Establece o consulta la configuración de descubrimiento de la MTU de ruta (Path MTU Discovery) para un socket.
 
-Cuando esté habilitado, Linux realizará Path `MTU` Discovery según se define en `RFC` 1191 en `SOCK_STREAM` sockets.
+Cuando está habilitado, Linux realiza el descubrimiento de la MTU de ruta según RFC 1191 en sockets `SOCK_STREAM`.
 
-Para no-`SOCK_STREAM` sockets, `IP_PMTUDISC_DO` obliga a el indicador de don't-fragment a ser puesta en todos los paquetes salientes. Es responsabilidad del usuario empaquetar los datos en los trozos `MTU` tamaño y hacer los retransmisores si es necesario. El núcleo rechazará (con `EMSGSIZE`) los datagramas que son más grandes que la ruta conocida `MTU`. `IP_PMTUDISC_WANT` fragmentará un datagram si es necesario según el camino `MTU`, o establecerá el indicador de don't-fragment de otra manera.
+Para sockets que no sean `SOCK_STREAM`, `IP_PMTUDISC_DO` obliga a establecer el indicador de no fragmentación (DF, Don't Fragment) en todos los paquetes salientes. El usuario es responsable de dividir los datos en paquetes cuyo tamaño se ajuste a la MTU y de efectuar las retransmisiones cuando sean necesarias. El núcleo rechaza con `EMSGSIZE` los datagramas mayores que la MTU conocida de la ruta. `IP_PMTUDISC_WANT` fragmenta un datagrama si es necesario conforme a la MTU de la ruta; de lo contrario, establece el indicador de no fragmentación.
 
-El predeterminado de todo el sistema puede ser removido entre `IP_PMTUDISC_WANT` y `IP_PMTUDISC_DONT` por escrito (respectivamente, valores cero y no cero) al archivo `/proc/sys/net/ipv4/ip_no_pmtu_disc`.
+La opción predeterminada para todo el sistema puede alternarse entre `IP_PMTUDISC_WANT` e `IP_PMTUDISC_DONT` escribiendo respectivamente un valor cero o distinto de cero en `/proc/sys/net/ipv4/ip_no_pmtu_disc`.
 
-|  |  |
+| Valor de descubrimiento de la MTU de ruta | Significado |
 | --- | --- |
-| Path `MTU` valor de descubrimiento | Significado |
-| `IP_PMTUDISC_WANT` | Utilice la configuración de ruta por ruta. |
-| `IP_PMTUDISC_DONT` | Nunca haga Sendero `MTU` Discovery. |
-| `IP_PMTUDISC_DO` | Siempre haga Sendero `MTU` Discovery. |
-| `IP_PMTUDISC_PROBE` | Establecer DF pero ignorar Path `MTU`. |
+| `IP_PMTUDISC_WANT` | Usa la configuración de cada ruta. |
+| `IP_PMTUDISC_DONT` | No realiza nunca el descubrimiento de la MTU de ruta. |
+| `IP_PMTUDISC_DO` | Realiza siempre el descubrimiento de la MTU de ruta. |
+| `IP_PMTUDISC_PROBE` | Establece DF pero ignora la MTU de ruta. |
 
-Cuando `PMTU` El descubrimiento está habilitado, el núcleo automáticamente mantiene el seguimiento de la ruta `MTU` por host de destino. Cuando está conectado a un par específico con `connect(2)`, el camino actualmente conocido `MTU` puede ser recuperado convenientemente utilizando el `IP_MTU(2const)` socket opción (por ejemplo, después de una `EMSGSIZE` error ocurrido). El camino `MTU` puede cambiar con el tiempo. Para sin conexión sockets con muchos destinos, el nuevo `MTU` para un destino dado también puede ser accedido a través de la cola de error (ver `IP_RECVERR(2const)`).Se solicitará un nuevo error para cada actualización `MTU`.
+Cuando el descubrimiento de la PMTU está habilitado, el núcleo mantiene automáticamente un registro de la MTU de ruta por cada host de destino. Cuando el socket está conectado a un interlocutor específico mediante `connect(2)`, se puede consultar fácilmente la MTU de ruta conocida en ese momento mediante la opción de socket `IP_MTU(2const)` (por ejemplo, tras un error `EMSGSIZE`). La MTU de la ruta puede variar con el tiempo. En sockets sin conexión y con muchos destinos, también puede consultarse la nueva MTU para un destino determinado mediante la cola de errores (véase `IP_RECVERR(2const)`). Se encola un nuevo error por cada actualización de MTU recibida.
 
-Mientras `MTU` descubrimiento está en marcha, se pueden retirar paquetes iniciales de datagram sockets. Las aplicaciones que utilizan `UDP` deben estar al tanto de esto y no tenerlo en cuenta para su estrategia de retransmisión de paquetes.
+Mientras se está descubriendo la MTU, pueden descartarse los paquetes iniciales de sockets de datagramas. Las aplicaciones UDP deben tenerlo presente y no tomarlo en cuenta para su estrategia de retransmisión de paquetes.
 
-Para arrancar el camino `MTU` proceso de descubrimiento en unconnected sockets, es posible comenzar con un tamaño de datagram grande (cabezas hasta 64 kilobytes largo) y dejar que se encoge por actualizaciones del camino `MTU`.
+Para iniciar el descubrimiento de la MTU de ruta en sockets no conectados, se puede comenzar con un datagrama de gran tamaño (el original dice «cabeceras de hasta 64 kilobytes de longitud») y dejar que se reduzca su tamaño conforme lleguen las actualizaciones de la MTU de ruta.
 
-Para obtener una estimación inicial de la ruta `MTU`, conecte un datagram socket a la dirección de destino utilizando `connect(2)` y recupere el `MTU` llamando a `getsockopt(2)` con la opción `IP_MTU(2const)`.
+Para obtener una estimación inicial de la MTU de la ruta, se conecta un socket de datagramas a la dirección de destino con `connect(2)` y se consulta la MTU llamando a `getsockopt(2)` con la opción `IP_MTU(2const)`.
 
-Es posible implementar `RFC` 4821 `MTU` probing con `SOCK_DGRAM` o `SOCK_RAW` sockets estableciendo un valor de `IP_PMTUDISC_PROBE`. Esto también es particularmente útil para herramientas de diagnóstico como `tracepath(8)` que desean enviar deliberadamente paquetes de sonda más grandes que el Sendero observado `MTU`.
+Es posible implementar la exploración de MTU descrita en RFC 4821 en sockets `SOCK_DGRAM` o `SOCK_RAW` estableciendo el valor `IP_PMTUDISC_PROBE`. Resulta especialmente útil para herramientas de diagnóstico como `tracepath(8)` que quieran enviar deliberadamente paquetes de prueba mayores que la MTU de ruta observada.
+
+> **Reserva de cotejo:** se conserva la referencia del original a «cabeceras» de hasta 64 kilobytes, sin interpretar esa expresión como un límite de tamaño de la cabecera IPv4.
 
 ## Errores
 
