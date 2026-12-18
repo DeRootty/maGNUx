@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/posix_fadvise.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-033.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2003, Abhijit Menon-Sen <ams@wiw.org>; Copyright 2010-2017, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/posix_fadvise.2`; SHA-256 `f13c0ac89b71c73d891ce7c61da6
 
 ## Nombre
 
-`posix_fadvise` - predeclare un patrón de acceso para los datos de archivos
+`posix_fadvise` — indicar de antemano el patrón de acceso a los datos de un archivo
 
 ## Biblioteca
 
@@ -26,7 +26,7 @@ Biblioteca C estándar (`libc`, `-lc`)
 int posix_fadvise(int fd, off_t offset, off_t size, int advice);
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
+Macros de prueba de características requeridas por glibc (véase `feature_test_macros(7)`):
 
 `posix_fadvise()`:
 
@@ -38,108 +38,88 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 ## Descripción
 
-Los programas pueden utilizar `posix_fadvise()` para anunciar una intención de acceder a los datos de archivos en un patrón específico en el futuro, permitiendo así que el kernel realice las optimizaciones apropiadas.
+Los programas pueden utilizar `posix_fadvise()` para comunicar al núcleo cómo prevén acceder a los datos de un archivo y permitirle aplicar las optimizaciones oportunas.
 
-La `advice` se aplica a una región (no necesariamente existente) comenzando a `offset` y extendiéndose para `size` bytes (o hasta el final del archivo si `size` es 0) dentro del archivo a que se refiere `fd`. El `advice` no es vinculante; simplemente constituye una expectativa en nombre de la aplicación.
+La indicación `advice` se aplica a una región del archivo al que hace referencia `fd`. La región puede no existir todavía. Comienza en el desplazamiento `offset` y abarca `size` bytes o, si `size` vale 0, se extiende hasta el final del archivo. La indicación expresa una previsión de la aplicación y carece de carácter vinculante.
 
-Valores admisibles para `advice` incluyen:
+Entre los valores admitidos para `advice` se encuentran los siguientes.
 
-`POSIX_FADV_NORMAL`
+**`POSIX_FADV_NORMAL`**. La aplicación no indica ningún patrón de acceso para los datos especificados. Es el supuesto predeterminado para un archivo abierto sin indicaciones.
 
-: Indica que la aplicación no tiene consejos para dar sobre su patrón de acceso para los datos especificados. Si no se da ningún consejo para un archivo abierto, esta es la suposición predeterminada.
+**`POSIX_FADV_SEQUENTIAL`**. La aplicación prevé acceder secuencialmente a los datos, leyendo primero las posiciones de menor desplazamiento.
 
-`POSIX_FADV_SEQUENTIAL`
+**`POSIX_FADV_RANDOM`**. Se accederá a los datos en orden aleatorio.
 
-: La aplicación espera acceder a los datos especificados secuencialmente (con menos compensaciones leídas antes de los más altos).
+**`POSIX_FADV_NOREUSE`**. Solo se accederá una vez a los datos.
 
-`POSIX_FADV_RANDOM`
+Antes de Linux 2.6.18, `POSIX_FADV_NOREUSE` tenía el mismo significado que `POSIX_FADV_WILLNEED`, probablemente por un fallo. Desde Linux 2.6.18 hasta Linux 6.2 no tenía efecto. Desde Linux 6.3 indica que el algoritmo de reemplazo de páginas del núcleo puede ignorar los accesos a las páginas mapeadas de la caché marcadas con este indicador. Esto resulta útil, por ejemplo, al transmitir archivos grandes de forma continua.
 
-: Los datos especificados serán accedidos en orden aleatorio.
+**`POSIX_FADV_WILLNEED`**. Se prevé acceder pronto a los datos.
 
-`POSIX_FADV_NOREUSE`
+Inicia una lectura sin bloqueo de la región indicada para incorporarla a la caché de páginas. El núcleo puede reducir la cantidad leída en función de la carga de la memoria virtual. Las solicitudes de unos pocos megabytes suelen satisfacerse por completo y rara vez resulta útil solicitar más.
 
-: Los datos especificados se accederán sólo una vez.
+**`POSIX_FADV_DONTNEED`**. No se prevé acceder a los datos en un futuro próximo.
 
-: Antes de Linux 2.6.18, `POSIX_FADV_NOREUSE` tenía la misma semántica que `POSIX_FADV_WILLNEED`. Probablemente era un error; desde Linux 2.6.18 hasta Linux 6.2 esta indicador era un no-op. Desde Linux 6.3, `POSIX_FADV_NOREUSE` indica que el algoritmo de reemplazo de página del núcleo puede ignorar el acceso a caché de página marcado por esta indicador. Esto es útil, por ejemplo, al streaming de archivos grandes.
+Intenta liberar las páginas de la caché asociadas a esa región. Al transmitir archivos grandes, por ejemplo, un programa puede pedir periódicamente al núcleo que libere los datos ya utilizados para evitar que se descarten otras páginas más útiles.
 
-`POSIX_FADV_WILLNEED`
+Se ignoran las solicitudes de descarte de páginas parciales. Se da prioridad a conservar los datos necesarios. Para que se considere el descarte de los datos, `offset` y `size` deben ser múltiplos del tamaño de página.
 
-: Los datos especificados serán accesibles en un futuro próximo.
-
-: `POSIX_FADV_WILLNEED` inicia una lectura no bloqueante de la región especificada hacia la caché de páginas. El kernel puede reducir la cantidad de datos leídos según la carga de memoria virtual. (Normalmente se satisface por completo una solicitud de unos pocos megabytes; rara vez resulta útil solicitar más.)
-
-`POSIX_FADV_DONTNEED`
-
-: Los datos especificados no serán accesibles en un futuro próximo.
-
-: `POSIX_FADV_DONTNEED` intenta liberar páginas de caché asociadas a la región especificada. Esto es útil, por ejemplo, al tiempo que se transmiten archivos grandes. Un programa puede solicitar periódicamente al kernel que publique datos de caché que ya se hayan utilizado, de modo que no se descarten páginas de caché más útiles.
-
-: Se ignoran las solicitudes de descarte de páginas parciales. Es preferible conservar los datos necesarios que descarte los datos no deseados. Si la aplicación requiere que los datos sean considerados para descarte, entonces `offset` y `size` deben ser alineados por página.
-
-: La implementación puede intentar escribir páginas sucias en la región especificada, pero esto no está garantizado. Cualquier páginas sucias no escritas no serán liberadas. Si la aplicación desea asegurarse de que las páginas sucias serán publicadas, debe llamar a `fsync(2)` o `fdatasync(2)` primero.
+La implementación puede intentar escribir en el almacenamiento las páginas modificadas de la región, pero no se garantiza que lo haga. Las páginas modificadas que sigan pendientes de escritura no se liberarán. Si la aplicación quiere asegurarse de que se liberen, debe llamar primero a `fsync(2)` o `fdatasync(2)`.
 
 ## Valor de retorno
 
-En caso de éxito, se devuelve cero. En caso de error, se devuelve un número de error.
+En caso de éxito se devuelve 0. En caso de error se devuelve directamente el número de error.
 
 ## Errores
 
-`EBADF`
-
-: El argumento `fd` no era un descriptor de archivos válido.
-
-`EINVAL`
-
-: Se especificó un valor inválido para `advice`.
-
-`ESPIPE`
-
-: El descriptor de archivos especificado se refiere a una tubería o `FIFO`. (`ESPIPE` es el error especificado por `POSIX`, pero antes de Linux 2.6.16, Linux volvió `EINVAL` en este caso.)
+- `EBADF`. `fd` no era un descriptor de archivo válido.
+- `EINVAL`. Se indicó un valor no válido en `advice`.
+- `ESPIPE`. El descriptor corresponde a una tubería o una FIFO. POSIX especifica `ESPIPE`, pero antes de Linux 2.6.16 se devolvía `EINVAL` en este caso.
 
 ## Versiones
 
-Bajo Linux, `POSIX_FADV_NORMAL` establece la ventana de readahead al tamaño predeterminado del dispositivo de respaldo; `POSIX_FADV_SEQUENTIAL` duplica este tamaño, y `POSIX_FADV_RANDOM` deshabilita el archivo readahead completamente. `POSIX_FADV_NOREUSE` no modifica el tamaño de la ventana de readahead. Estos cambios afectan a todo el archivo, no sólo la región especificada (pero otros mangos abiertos al mismo archivo no son afectados).
+En Linux, `POSIX_FADV_NORMAL` establece la ventana de lectura anticipada en el tamaño predeterminado del dispositivo de almacenamiento. `POSIX_FADV_SEQUENTIAL` duplica ese tamaño y `POSIX_FADV_RANDOM` desactiva por completo la lectura anticipada del archivo. `POSIX_FADV_NOREUSE` mantiene el tamaño de la ventana. Estos cambios se aplican al archivo entero, más allá de la región indicada, y dejan intactas las demás aperturas del mismo archivo.
 
-### Diferencias de biblioteca/canal C
+### Diferencias entre la biblioteca de C y el núcleo
 
-El nombre de la función de envoltura en la biblioteca C es `posix_fadvise()`. La llamada al sistema subyacente se llama `fadvise64()` (o, en algunas arquitecturas, `fadvise64_64()`); la diferencia entre los dos es que la llamada anterior del sistema supone que el tipo del argumento `size` es `size_t`, mientras que el último espera `loff_t` allí.
+La función envoltorio de la biblioteca de C se llama `posix_fadvise()`. La llamada al sistema subyacente es `fadvise64()` o, en algunas arquitecturas, `fadvise64_64()`. La primera espera que `size` sea de tipo `size_t` y la segunda espera `loff_t`.
 
 ### Variantes específicas de la arquitectura
 
-Algunas arquitecturas requieren 64-bit arguments to be alignment in a suitable pair of registers (ver `syscall(2)` para más detalles). En tales arquitecturas, la firma de llamada de `posix_fadvise()` mostrado en `SYNOPSIS` obligaría a un registro a desperdiciar como un acolchado entre el `fd` y `offset` argumentaciones. Por lo tanto, estas arquitecturas definen una versión del sistema que ordena los argumentos de manera adecuada, pero es exactamente igual que `posix_fadvise()`.
+Algunas arquitecturas exigen alinear los argumentos de 64 bits en un par de registros adecuado (véase `syscall(2)`). En ellas, la firma de `posix_fadvise()` que figura en la sinopsis obligaría a dejar un registro de relleno entre `fd` y `offset`. Por eso definen una variante de la llamada al sistema que reordena los argumentos y en todo lo demás equivale a `posix_fadvise()`.
 
-Por ejemplo, desde Linux 2.6.14, `ARM` tiene la siguiente llamada al sistema:
+Por ejemplo, desde Linux 2.6.14, ARM dispone de la siguiente llamada al sistema.
 
 ```
 long arm_fadvise64_64(int fd, int advice,
                       loff_t offset, loff_t size);
 ```
 
-Estos detalles de arquitectura son generalmente ocultos de aplicaciones por la función glibc `posix_fadvise()` wrapper, que invoca la llamada adecuada del sistema de arquitectura específica.
+La función envoltorio `posix_fadvise()` de glibc suele ocultar estos detalles a las aplicaciones al invocar la llamada adecuada para cada arquitectura.
 
 ## Estándares
 
-`POSIX.1`-2024.
+POSIX.1-2024.
 
 ## Historia
 
-`POSIX.1`-2001.
+POSIX.1-2001.
 
-El soporte de kernel apareció por primera vez en Linux 2.5.60; la llamada al sistema subyacente se llama `fadvise64()`. El soporte de biblioteca se ha proporcionado desde glibc 2.2, a través de la función de envoltura `posix_fadvise()`.
+Linux 2.5.60 incorporó al núcleo la llamada subyacente `fadvise64()`. La biblioteca ofrece la función envoltorio `posix_fadvise()` desde glibc 2.2.
 
-Desde Linux 3.18, el soporte para la llamada al sistema subyacente es opcional, dependiendo de la configuración de la opción `CONFIG_ADVISE_SYSCALLS`.
+Desde Linux 3.18, la disponibilidad de la llamada subyacente depende de la opción de configuración `CONFIG_ADVISE_SYSCALLS`.
 
-El tipo de `size` argumentación fue cambiado `size_t` a `off_t` in in ingles `POSIX.1`-2001 `TC1`.
+POSIX.1-2001 TC1 cambió el tipo del argumento `size` de `size_t` a `off_t`.
 
 ## Notas
 
-El contenido del caché de amortiguación del núcleo se puede limpiar a través de la interfaz `/proc/sys/vm/drop_caches` descrita en `proc(5)`.
+La interfaz `/proc/sys/vm/drop_caches`, descrita en `proc(5)`, permite vaciar la caché de búferes del núcleo.
 
-Se puede obtener una instantánea de qué páginas de un archivo son residentes en el caché de amortiguación abriendo un archivo, mapeándolo con `mmap(2)`, y luego aplicando `mincore(2)` a la asignación.
+Para saber qué páginas de un archivo residen en la caché de búferes en un momento dado, se abre el archivo, se mapea mediante `mmap(2)` y se aplica `mincore(2)` al mapeo.
 
 ## Fallos
 
-Antes de Linux 2.6.6, si `size` se especificó como 0, entonces esto fue interpretado literalmente como "cero bytes", en lugar de como "todos bytes hasta el final del archivo".
+Antes de Linux 2.6.6, el valor 0 en `size` se interpretaba literalmente como «cero bytes» en vez de «todos los bytes hasta el final del archivo».
 
 ## Véase también
 

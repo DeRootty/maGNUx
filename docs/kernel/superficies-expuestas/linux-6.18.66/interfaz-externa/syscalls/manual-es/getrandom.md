@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/getrandom.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-033.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2014, Theodore Ts'o <tytso@mit.edu>; Copyright 2015, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/getrandom.2`; SHA-256 `ee1629873f274b274a5ca5d0f90cb09a
 
 ## Nombre
 
-`getrandom` - obtener una serie de bytes aleatorios
+`getrandom` — obtener una secuencia de bytes aleatorios
 
 ## Biblioteca
 
@@ -29,51 +29,32 @@ ssize_t getrandom(size_t size;
 
 ## Descripción
 
-La llamada al sistema `getrandom()` llena el búfer apuntado por `buf` con hasta `size` bytes aleatorios. Estos bytes pueden utilizarse para sembrar generadores de números aleatorios de espacio-usuario o para propósitos criptográficos.
+La llamada al sistema `getrandom()` escribe hasta `size` bytes aleatorios en el búfer al que apunta `buf`. Estos bytes pueden emplearse como semilla para generadores de números aleatorios en espacio de usuario o con fines criptográficos.
 
-Por defecto, `getrandom()` dibuja entropy desde la fuente `urandom` (es decir, la misma fuente que el dispositivo `/dev/urandom`).Este comportamiento puede ser cambiado a través del argumento `flags`.
+De forma predeterminada, `getrandom()` obtiene entropía de `urandom`, la misma fuente que utiliza el dispositivo `/dev/urandom`. El argumento `flags` permite cambiar este comportamiento.
 
-Si la fuente `urandom` ha sido inicializada, las lecturas de hasta 256 bytes siempre devolverán tantos bytes como se solicite y no serán interrumpidas por señales. Ninguna de estas garantías se aplican para tamaños de buffer más grandes. Por ejemplo, si la llamada es interrumpida por un manipulador de señal, puede devolver un búfer parcialmente lleno, o fallar con el error `EINTR`.
+Una vez inicializada la fuente `urandom`, las lecturas de hasta 256 bytes devuelven todos los bytes solicitados y las señales no las interrumpen. Las lecturas mayores carecen de estas garantías. Por ejemplo, si un manejador de señales interrumpe la llamada, esta puede devolver un búfer parcialmente lleno o fallar con `EINTR`.
 
-Si la fuente `urandom` aún no se ha inicializado, entonces `getrandom()` bloqueará, a menos que `GRND_NONBLOCK` se especifique en `flags`.
+Si `urandom` aún no se ha inicializado, `getrandom()` se bloquea salvo que se indique `GRND_NONBLOCK` en `flags`.
 
-El argumento `flags` es una máscara de bits que puede contener cero o más de los siguientes valores ORDados juntos:
+`flags` es una máscara de bits que puede valer cero o combinar los siguientes indicadores mediante OR bit a bit.
 
-`GRND_RANDOM`
-
-: Si se establece este bit, los bytes aleatorios se extraen de la fuente `random` (es decir, la misma fuente que el dispositivo `/dev/random`) en lugar de la fuente `urandom`. La fuente `random` es limitada en base a la entropía que se puede obtener a partir del ruido ambiental. Si el número de bytes disponibles en la fuente `random` es menor de lo solicitado en `size`, la llamada devuelve sólo los bytes aleatorios disponibles. Si no hay bytes aleatorios disponibles, el comportamiento depende de la presencia de `GRND_NONBLOCK` en el argumento `flags`.
-
-`GRND_NONBLOCK`
-
-: Por defecto, cuando se lee desde la fuente `random`, `getrandom()` bloques si no hay bytes aleatorios disponibles, y cuando se lee desde la fuente `urandom`, bloquea si la piscina entropy aún no ha sido inicializada. Si se establece el indicador `GRND_NONBLOCK`, entonces `getrandom()` no bloquea en estos casos, pero en lugar de inmediato vuelve -1 con `errno` set a `EAGAIN`.
+- `GRND_RANDOM`. Selecciona la fuente `random`, la misma que utiliza `/dev/random`, en lugar de `urandom`. Según el manual, la cantidad disponible en `random` está limitada por la entropía que se puede obtener del ruido ambiental. Si hay menos bytes disponibles de los solicitados en `size`, la llamada devuelve solo los disponibles. Si no hay ninguno, el comportamiento depende de `GRND_NONBLOCK`.
+- `GRND_NONBLOCK`. Por defecto, `getrandom()` se bloquea al leer de `random` si no hay bytes aleatorios disponibles y al leer de `urandom` si aún no se ha inicializado la reserva de entropía. Con este indicador, en ambos casos devuelve inmediatamente -1 y establece `errno` en `EAGAIN`.
 
 ## Valor de retorno
 
-En cuanto al éxito, `getrandom()` devuelve el número de bytes que fueron copiados al búfer `buf`. Esto puede ser inferior al número de bytes solicitados por medio de `size` si `GRND_RANDOM` se especificó en `flags` y insuficiente entropía estaba presente en el `random` fuente o la llamada al sistema fue interrumpida por una señal.
+En caso de éxito, `getrandom()` devuelve el número de bytes copiados a `buf`. Puede ser inferior a `size` si se indicó `GRND_RANDOM` en `flags` y la fuente `random` carecía de entropía suficiente, o si una señal interrumpió la llamada.
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
-`EAGAIN`
-
-: La entropía solicitada no estaba disponible, y `getrandom()` habría bloqueado si no se hubiera fijado el indicador `GRND_NONBLOCK`.
-
-`EFAULT`
-
-: La dirección a la que se refiere `buf` está fuera del espacio de dirección accesible.
-
-`EINTR`
-
-: La llamada fue interrumpida por un manipulador de señal; vea la descripción de cómo se interrumpen `read(2)` llamadas en dispositivos "lentos" se manejan con y sin el indicador `SA_RESTART` en la página de `signal(7)` hombre.
-
-`EINVAL`
-
-: Se especificó un indicador inválida en `flags`.
-
-`ENOSYS`
-
-: La función de envoltura glibc para `getrandom()` determinó que el núcleo subyacente no implementa esta llamada al sistema.
+- `EAGAIN`. La entropía solicitada no estaba disponible y `getrandom()` se habría bloqueado de no estar activado `GRND_NONBLOCK`.
+- `EFAULT`. `buf` apunta fuera del espacio de direcciones accesible.
+- `EINTR`. Un manejador de señales interrumpió la llamada. Véase en `signal(7)` cómo se tratan las llamadas a `read(2)` interrumpidas en dispositivos «lentos», con y sin `SA_RESTART`.
+- `EINVAL`. Se especificó un indicador no válido en `flags`.
+- `ENOSYS`. La función envoltorio de glibc para `getrandom()` determinó que el núcleo no implementa esta llamada al sistema.
 
 ## Estándares
 
@@ -85,43 +66,36 @@ Linux 3.17, glibc 2.25.
 
 ## Notas
 
-Para una visión general y comparación de las diversas interfaces que pueden utilizarse para obtener aleatoriedad, véase `random(7)`.
+`random(7)` ofrece una visión general y una comparación de las interfaces para obtener datos aleatorios.
 
-A diferencia de `/dev/random` y `/dev/urandom`, `getrandom()` no implica el uso de los nombres de ruta o descriptores de archivos. Por lo tanto, `getrandom()` puede ser útil en casos en los que `chroot(2)` hace invisibles `/dev` pathnames, y donde una aplicación (por ejemplo, un daemon durante el inicio) cierra un descriptor de archivos para uno de estos archivos que fue abierto por una biblioteca.
+`getrandom()` prescinde de rutas y descriptores de archivo. Esto resulta útil cuando `chroot(2)` oculta las rutas de `/dev` o cuando una aplicación, por ejemplo un demonio durante el arranque, cierra un descriptor que una biblioteca había abierto para `/dev/random` o `/dev/urandom`.
 
 ### Número máximo de bytes devueltos
 
-En Linux 3.19 se aplican los siguientes límites:
+El manual recoge los siguientes límites por llamada para Linux 3.19.
 
-•
+- Con `urandom`, 32 MiB menos un byte en sistemas donde `int` ocupa 32 bits.
+- Con `random`, 512 bytes.
 
-: Al leer desde la fuente `urandom`, un máximo de 32Mi-1 bytes es devuelto por una sola llamada a `getrandom()` en sistemas donde `int` tiene un tamaño de 32 bits.
+### Interrupción por un manejador de señales
 
-•
+Al leer de `urandom` (sin `GRND_RANDOM`), `getrandom()` espera a que se inicialice la reserva de entropía, salvo que se indique `GRND_NONBLOCK`. Si se solicitan más de 256 bytes, espera a que se generen y se transfieran desde la memoria del núcleo a `buf`. Al leer de `random` (con `GRND_RANDOM`), espera a que haya algún byte aleatorio disponible, salvo que se indique `GRND_NONBLOCK`.
 
-: Al leer de la fuente `random`, se devuelve un máximo de 512 bytes.
+Si un manejador de señales interrumpe una llamada bloqueada al leer de `urandom`, el resultado depende de la inicialización de la reserva de entropía y del tamaño solicitado.
 
-### Interrupción por un manipulador de señal
+- Antes de la inicialización, la llamada falla con `EINTR`.
+- Con la reserva inicializada y `size > 256`, puede tener éxito con el búfer parcialmente lleno o fallar con `EINTR`.
+- Con la reserva inicializada y `size <= 256`, devuelve todos los bytes solicitados sin fallar con `EINTR`.
 
-Al leer desde la fuente `urandom` (`GRND_RANDOM` no está set), `getrandom()` bloqueará hasta que se haya inicializado la piscina entropía (a menos que se especifique el indicador `GRND_NONBLOCK`). Si se solicita leer un gran número de bytes (más que 256), `getrandom()` bloqueará hasta que esos bytes hayan sido generados y transferidos de memoria del núcleo a `buf`. Al leer desde la fuente `random` (`GRND_RANDOM` está activada), `getrandom()` bloqueará hasta que algunos bytes aleatorios estén disponibles (a menos que se especifique el indicador `GRND_NONBLOCK`).
+Al leer de `random`, un manejador de señales puede interrumpir una solicitud bloqueante de cualquier tamaño. En ese caso la llamada falla con `EINTR`.
 
-El comportamiento cuando un manejador de señales interrumpe una llamada a `getrandom()` bloqueada mientras lee de la fuente `urandom` depende del estado de inicialización del búfer de entropía y del tamaño de la solicitud, `size`. Si la entropía aún no se ha inicializado, la llamada falla con `EINTR`. Si la reserva de entropía está inicializada y la solicitud es grande (`size > 256`), la llamada tiene éxito devolviendo un búfer parcialmente lleno, o falla con `EINTR`. Si la reserva está inicializada y la solicitud es pequeña (`size <= 256`), `getrandom()` no fallará con `EINTR`; devolverá todos los bytes solicitados.
+El manual recomienda utilizar `getrandom()` para leer de `urandom` en bloques de hasta 256 bytes. El tratamiento especial de los valores pequeños de `size` se diseñó para mantener la compatibilidad con `getentropy(3)` de OpenBSD, que también admite glibc.
 
-Al leer de la fuente `random`, bloquear las solicitudes de cualquier tamaño puede ser interrumpido por un manipulador de señal (la llamada falla con el error `EINTR`).
-
-El modo de uso preferido de `getrandom()` es leer búferes pequeños (`<= 256` bytes) de la fuente `urandom`.
-
-El tratamiento especial de los pequeños valores de `size` fue diseñado para la compatibilidad con el `getentropy(3)` de OpenBSD, que hoy es apoyado por glibc.
-
-El usuario de `getrandom()` debe comprobar siempre el valor de retorno, para determinar si se produjo un error o menos bytes de lo solicitado fueron devueltos. En el caso en que `GRND_RANDOM` no se especifica y `size` es menos o igual a 256, un retorno de menos bytes de lo solicitado nunca debe ocurrir, pero el programador cuidadoso comprobará por esto de todos modos!
+**Siempre debe comprobarse el valor devuelto** para detectar errores o lecturas incompletas. Incluso sin `GRND_RANDOM` y con `size` menor o igual que 256, conviene comprobar el recuento aunque nunca deban devolverse menos bytes de los solicitados.
 
 ## Fallos
 
-En Linux 3.19, existe el siguiente error:
-
-•
-
-: Dependiendo de `CPU` carga, `getrandom()` no reacciona a interrupciones antes de leer todos los bytes solicitados.
+El manual señala un fallo en Linux 3.19. Según la carga de CPU, `getrandom()` puede no responder a las interrupciones hasta haber leído todos los bytes solicitados.
 
 ## Véase también
 

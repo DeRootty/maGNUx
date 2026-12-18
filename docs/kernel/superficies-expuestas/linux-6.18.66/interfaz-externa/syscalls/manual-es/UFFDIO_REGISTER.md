@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/UFFDIO_REGISTER.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-033.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2016, International Business Machines Corp.; Copyright 2016, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/UFFDIO_REGISTER.2const`; SHA-256 `998f36c241ea1747
 
 ## Nombre
 
-`UFFDIO_REGISTER` - registre un rango de dirección de memoria con el objeto userfaultfd
+`UFFDIO_REGISTER` — registrar un intervalo de direcciones de memoria en el objeto userfaultfd
 
 ## Biblioteca
 
@@ -49,87 +49,43 @@ struct uffdio_register {
 
 ## Descripción
 
-Registrar un rango de dirección de memoria con el objeto userfaultfd. Las páginas del rango deben ser “compatibles”. Por favor, consulte la lista de modos de registro a continuación para los backends de memoria compatibles para cada modo.
+Registra un intervalo de direcciones de memoria en el objeto `userfaultfd`. Las páginas del intervalo deben ser compatibles con el modo de registro elegido. A continuación se indican los tipos de memoria admitidos en cada modo.
 
-El campo `argp->range` define un rango de memoria que comienza a `argp->range.start` y continúa para `argp->range.len` bytes que debe ser manejado por el usuariofaultfd.
+El campo `argp->range` define el intervalo que gestionará `userfaultfd`. Comienza en `argp->range.start` y tiene una longitud de `argp->range.len` bytes.
 
-El campo `argp->mode` define el modo de operación deseado para esta región de memoria. Los siguientes valores pueden ser combinado mediante OR bit a bit para establecer el modo userfaultfd para el rango especificado:
+El campo `argp->mode` indica el modo de funcionamiento deseado para esa región. Para configurarlo se pueden combinar los siguientes valores mediante OR bit a bit, con las restricciones indicadas.
 
-`UFFDIO_REGISTER_MODE_MISSING`
+- `UFFDIO_REGISTER_MODE_MISSING`. Detecta fallos de página por ausencia de la página. En Linux 4.3 solo se admitían intervalos anónimos privados. Desde Linux 4.11 también se admiten intervalos de `hugetlbfs` y de memoria compartida.
+- `UFFDIO_REGISTER_MODE_WP`. Detecta fallos de página en páginas protegidas contra escritura. Desde Linux 5.7, el manual indica que solo son compatibles los intervalos anónimos privados.
+- `UFFDIO_REGISTER_MODE_MINOR`. Detecta fallos de página menores. En Linux 5.13 solo se admitían intervalos de `hugetlbfs`. Linux 5.14 añadió la compatibilidad con intervalos de `shmem`.
+- `UFFDIO_REGISTER_MODE_RWP` (desde Linux 7.2). Detecta fallos de página en páginas protegidas contra lectura y escritura. Una vez protegido el intervalo con `UFFDIO_RWPROTECT(2const)`, cada acceso de lectura o escritura a una página presente dentro del intervalo registrado genera una notificación. Combinar este modo con `UFFDIO_REGISTER_MODE_WP` provoca el error `EINVAL`. Se admiten intervalos anónimos, de `shmem` y de `hugetlbfs`.
 
-: Errores de página de seguimiento en páginas desaparecidas. Desde Linux 4.3, sólo los rangos anónimos privados son compatibles. Desde Linux 4.11, los rangos de memoria compartidos y los enormes tlbfs también son compatibles.
+Si la operación tiene éxito, el núcleo actualiza la máscara de bits `argp->ioctls` para indicar las operaciones de `ioctl(2)` disponibles en ese intervalo.
 
-`UFFDIO_REGISTER_MODE_WP`
+| Bit | Operación admitida |
+| --- | --- |
+| `1 << _UFFDIO_COPY` | `UFFDIO_COPY` |
+| `1 << _UFFDIO_WAKE` | `UFFDIO_WAKE` |
+| `1 << _UFFDIO_WRITEPROTECT` | `UFFDIO_WRITEPROTECT` |
+| `1 << _UFFDIO_ZEROPAGE` | `UFFDIO_ZEROPAGE` |
+| `1 << _UFFDIO_CONTINUE` | `UFFDIO_CONTINUE` |
+| `1 << _UFFDIO_POISON` | `UFFDIO_POISON` |
+| `1 << _UFFDIO_RWPROTECT` | `UFFDIO_RWPROTECT` (desde Linux 7.2) |
 
-: Errores de página de seguimiento en páginas protegidas por escrito. Desde Linux 5.7, sólo los rangos anónimos privados son compatibles.
-
-`UFFDIO_REGISTER_MODE_MINOR`
-
-: Rastrear fallas de página menores. Desde Linux 5.13, sólo los rangos de tlbfs son compatibles. Desde Linux 5.14, se agregó compatibilidad con rangos de shmem.
-
-`UFFDIO_REGISTER_MODE_RWP` (desde Linux 7.2)
-
-: Errores de página de seguimiento en páginas protegidas por lectura. Cada acceso (leer o escribir) a una página presente dentro del rango registrado genera una notificación una vez que el rango ha sido protegido con `UFFDIO_RWPROTECT(2const)`. Este modo no puede combinarse con `UFFDIO_REGISTER_MODE_WP`; intentar hacerlo falla con `EINVAL`. Anónimo, shmem y enormes rangos de tlbfs son compatibles.
-
-Si la operación es exitosa, el kernel modifica el campo `argp->ioctls` bit-mask para indicar qué operaciones `ioctl(2)` están disponibles para el rango especificado. Esta máscara de bit devuelto puede contener los siguientes bits:
-
-`1 << _UFFDIO_COPY`
-
-: La operación `UFFDIO_COPY` es compatible.
-
-`1 << _UFFDIO_WAKE`
-
-: La operación `UFFDIO_WAKE` es compatible.
-
-`1 << _UFFDIO_WRITEPROTECT`
-
-: La operación `UFFDIO_WRITEPROTECT` es compatible.
-
-`1 << _UFFDIO_ZEROPAGE`
-
-: La operación `UFFDIO_ZEROPAGE` es compatible.
-
-`1 << _UFFDIO_CONTINUE`
-
-: La operación `UFFDIO_CONTINUE` es compatible.
-
-`1 << _UFFDIO_POISON`
-
-: La operación `UFFDIO_POISON` es compatible.
-
-`1 << _UFFDIO_RWPROTECT` (desde Linux 7.2)
-
-: La operación `UFFDIO_RWPROTECT` es compatible. Esta parte se reporta sólo cuando el rango fue registrado con `UFFDIO_REGISTER_MODE_RWP` (que en sí requiere `UFFD_FEATURE_RWP` para haber sido negociado).
+El bit de `UFFDIO_RWPROTECT` solo se comunica si el intervalo se registró con `UFFDIO_REGISTER_MODE_RWP`, que a su vez exige haber negociado `UFFD_FEATURE_RWP`.
 
 ## Valor de retorno
 
-En caso de éxito, 0 es devuelto. En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
-`EBUSY`
-
-: Un mapeo en el rango especificado se registra con otro objeto de usuario.
-
-`EFAULT`
-
-: `argp` se refiere a una dirección que está fuera del espacio de dirección accesible del proceso invocante.
-
-`EINVAL`
-
-: Se especificó un bit inválido o no soportado en el campo `mode`; o el campo `mode` era cero.
-
-`EINVAL`
-
-: No hay ningún mapeo en el rango de direcciones especificados.
-
-`EINVAL`
-
-: `range.start` o `range.len` no es un múltiplo del tamaño de la página del sistema; o, `range.len` es cero; o estos campos son inválidos de otra manera.
-
-`EINVAL`
-
-: Allí como una asignación incompatible en el rango de direcciones especificado.
+- `EBUSY`. Un mapeo del intervalo indicado ya está registrado en otro objeto `userfaultfd`.
+- `EFAULT`. `argp` apunta fuera del espacio de direcciones accesible del proceso que llama.
+- `EINVAL`. El campo `mode` contiene un bit no válido o no admitido, o bien vale cero.
+- `EINVAL`. No hay ningún mapeo en el intervalo indicado.
+- `EINVAL`. `range.start` o `range.len` no es múltiplo del tamaño de página del sistema, `range.len` vale cero o estos campos no son válidos por otro motivo.
+- `EINVAL`. Hay un mapeo incompatible en el intervalo de direcciones indicado.
 
 ## Estándares
 
@@ -141,7 +97,7 @@ Linux 4.3.
 
 ## Ejemplos
 
-Vea `userfaultfd(2)`.
+Véase `userfaultfd(2)`.
 
 ## Véase también
 

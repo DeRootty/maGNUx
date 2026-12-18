@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (18-12-2026):** [390 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 111 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (18-12-2026):** [394 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 107 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -73,7 +73,7 @@
 | [getpeername.2](getpeername.md) | [roff](original/getpeername.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [getpid.2](getpid.md) | [roff](original/getpid.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [getpriority.2](getpriority.md) | [roff](original/getpriority.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [getrandom.2](getrandom.md) | [roff](original/getrandom.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
+| [getrandom.2](getrandom.md) | [roff](original/getrandom.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [getresuid.2](getresuid.md) | [roff](original/getresuid.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [getrlimit.2](getrlimit.md) | [roff](original/getrlimit.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [getrusage.2](getrusage.md) | [roff](original/getrusage.2) | Borrador automático íntegro |
@@ -153,7 +153,7 @@
 | [pivot_root.2](pivot_root.md) | [roff](original/pivot_root.2) | Borrador automático íntegro |
 | [pkey_alloc.2](pkey_alloc.md) | [roff](original/pkey_alloc.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [poll.2](poll.md) | [roff](original/poll.2) | Borrador automático íntegro |
-| [posix_fadvise.2](posix_fadvise.md) | [roff](original/posix_fadvise.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [posix_fadvise.2](posix_fadvise.md) | [roff](original/posix_fadvise.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [prctl.2](prctl.md) | [roff](original/prctl.2) | Borrador automático íntegro |
 | [pread.2](pread.md) | [roff](original/pread.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [process_madvise.2](process_madvise.md) | [roff](original/process_madvise.2) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -308,7 +308,7 @@
 | [FUTEX_WAIT_BITSET.2const](FUTEX_WAIT_BITSET.md) | [roff](original/FUTEX_WAIT_BITSET.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [FUTEX_WAIT_REQUEUE_PI.2const](FUTEX_WAIT_REQUEUE_PI.md) | [roff](original/FUTEX_WAIT_REQUEUE_PI.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [FUTEX_WAIT.2const](FUTEX_WAIT.md) | [roff](original/FUTEX_WAIT.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [FUTEX_WAKE_OP.2const](FUTEX_WAKE_OP.md) | [roff](original/FUTEX_WAKE_OP.2const) | Borrador automático íntegro |
+| [FUTEX_WAKE_OP.2const](FUTEX_WAKE_OP.md) | [roff](original/FUTEX_WAKE_OP.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [FUTEX_WAKE.2const](FUTEX_WAKE.md) | [roff](original/FUTEX_WAKE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [IP_ADD_MEMBERSHIP.2const](IP_ADD_MEMBERSHIP.md) | [roff](original/IP_ADD_MEMBERSHIP.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [IP_ADD_SOURCE_MEMBERSHIP.2const](IP_ADD_SOURCE_MEMBERSHIP.md) | [roff](original/IP_ADD_SOURCE_MEMBERSHIP.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -499,7 +499,7 @@
 | [UFFDIO_COPY.2const](UFFDIO_COPY.md) | [roff](original/UFFDIO_COPY.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [UFFDIO_MOVE.2const](UFFDIO_MOVE.md) | [roff](original/UFFDIO_MOVE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [UFFDIO_POISON.2const](UFFDIO_POISON.md) | [roff](original/UFFDIO_POISON.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [UFFDIO_REGISTER.2const](UFFDIO_REGISTER.md) | [roff](original/UFFDIO_REGISTER.2const) | Borrador automático íntegro |
+| [UFFDIO_REGISTER.2const](UFFDIO_REGISTER.md) | [roff](original/UFFDIO_REGISTER.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [UFFDIO_RWPROTECT.2const](UFFDIO_RWPROTECT.md) | [roff](original/UFFDIO_RWPROTECT.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [UFFDIO_SET_MODE.2const](UFFDIO_SET_MODE.md) | [roff](original/UFFDIO_SET_MODE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [UFFDIO_UNREGISTER.2const](UFFDIO_UNREGISTER.md) | [roff](original/UFFDIO_UNREGISTER.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
