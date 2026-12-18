@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/ioctl_vt.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-032.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 1995, James R. Van Zandt <jrv@vanzandt.mv.com>; Copyright 1995, Andries E. Brouwer <aeb@cwi.nl>; Copyright 1995, Rickard E. Faith <faith@cs.unc.edu>; Copyright 1995, H. Peter Anvin <hpa@storm.net>; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-2.0-or-later](licencias/GPL-2.0-or-later.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/ioctl_vt.2`; SHA-256 `c761069b79bfff9483c1e6b613eb53ac0
 
 ## Nombre
 
-`ioctl_vt` - ioctls para consolas terminales y consolas virtuales
+`ioctl_vt` — operaciones ioctl para terminales de consola y consolas virtuales
 
 ## Sinopsis
 
@@ -25,17 +25,11 @@ int ioctl(int fd, unsigned long op, void *argp);
 
 ## Descripción
 
-Las siguientes operaciones `ioctl(2)` específicas para Linux son compatibles con terminales de consolas y consolas virtuales.
+Linux admite las siguientes operaciones específicas de `ioctl(2)` para terminales de consola y consolas virtuales.
 
-`VT_OPENQRY`
+**`VT_OPENQRY`**. Devuelve la primera consola disponible que no esté abierta. `argp` apunta a un `int` en el que se guarda el número del terminal virtual (`1 <= *argp <= MAX_NR_CONSOLES`).
 
-: Devuelve la primera consola disponible (no abierta). `argp` apunta a un `int` que se establece al número del terminal virtual (`1 <= *argp <= MAX_NR_CONSOLES`).
-
-`VT_GETMODE`
-
-: Obtener el modo activo vt. `argp` puntos a
-
-:
+**`VT_GETMODE`**. Consulta el modo del terminal virtual activo. `argp` apunta a la siguiente estructura, en la que se guarda el modo de ese terminal.
 
 ```
 struct vt_mode {
@@ -53,23 +47,17 @@ struct vt_mode {
     
 ```
 
-: que se establece en el modo de la activa vt. `mode` se establece en uno de estos valores:
+El campo `mode` toma uno de estos valores.
 
-|  |  |
-    | --- | --- |
-| `VT_AUTO` | auto vt conmutando |
-| `VT_PROCESS` | control de proceso conmutación |
-| `VT_ACKACQ` | interruptor de reconocimiento |
+| Valor | Significado |
+| --- | --- |
+| `VT_AUTO` | Cambio automático de terminal virtual |
+| `VT_PROCESS` | Un proceso controla el cambio de terminal |
+| `VT_ACKACQ` | Confirmación del cambio de terminal |
 
-`VT_SETMODE`
+**`VT_SETMODE`**. Establece el modo del terminal virtual activo. `argp` apunta a una estructura `struct vt_mode`.
 
-: Establecer el modo activo vt. `argp` puntos a `struct vt_mode`.
-
-`VT_GETSTATE`
-
-: Obtener información global vt estado. `argp` puntos a a
-
-:
+**`VT_GETSTATE`**. Consulta el estado global de los terminales virtuales. `argp` apunta a la siguiente estructura.
 
 ```
 struct vt_stat {
@@ -83,29 +71,17 @@ struct vt_stat {
     
 ```
 
-: Para cada vt en uso, se establece el bit correspondiente en el miembro `v_state`. (Linux 1.0 a través de Linux 1.1.92.)
+Por cada terminal virtual en uso se activa el bit correspondiente de `v_state`. (De Linux 1.0 a Linux 1.1.92).
 
-`VT_RELDISP`
+**`VT_RELDISP`**. Libera una pantalla.
 
-: Libera una pantalla.
+**`VT_ACTIVATE`**. Cambia al terminal virtual indicado por `argp` (`1 <= argp <= MAX_NR_CONSOLES`).
 
-`VT_ACTIVATE`
+**`VT_WAITACTIVE`**. Espera hasta que se active el terminal virtual indicado por `argp`.
 
-: Cambia al terminal virtual `argp` (`1 <= argp <= MAX_NR_CONSOLES`).
+**`VT_DISALLOCATE`** (desde Linux 1.1.54). Libera la memoria asociada al terminal virtual indicado por `argp`.
 
-`VT_WAITACTIVE`
-
-: Espera hasta que vt `argp` haya sido activado.
-
-`VT_DISALLOCATE`
-
-: Conceda la memoria asociada con vt `argp`. (Desde Linux 1.1.54.)
-
-`VT_RESIZE`
-
-: Establecer la idea del kernel de screensize. `argp` apunta a un
-
-:
+**`VT_RESIZE`** (desde Linux 1.1.54). Establece el tamaño de pantalla que utiliza el núcleo. `argp` apunta a la siguiente estructura.
 
 ```
 struct vt_sizes {
@@ -119,13 +95,9 @@ struct vt_sizes {
     
 ```
 
-: Tenga en cuenta que esto no cambia el videomodo. Ver `resizecons(8)`. (Desde Linux 1.1.54.)
+Esta operación no cambia el modo de vídeo. Véase `resizecons(8)`.
 
-`VT_RESIZEX`
-
-: Establecer la idea del núcleo de varios parámetros de pantalla. `argp` apunta a un
-
-:
+**`VT_RESIZEX`** (desde Linux 1.3.3). Establece varios parámetros de pantalla que utiliza el núcleo. `argp` apunta a la siguiente estructura.
 
 ```
 struct vt_consize {
@@ -153,13 +125,9 @@ struct vt_consize {
     
 ```
 
-: Cualquier parámetro puede ser fijado a cero, indicando "no cambio", pero si se establecen varios parámetros, deben ser auto-consistentes. Tenga en cuenta que esto no cambia el videomodo. Ver `resizecons(8)`. (Desde Linux 1.3.3.)
+El valor cero en cualquier parámetro indica que debe conservarse su valor actual. Si se especifican varios parámetros, deben ser coherentes entre sí. Esta operación no cambia el modo de vídeo. Véase `resizecons(8)`.
 
-`VT_GETCONSIZECSRPOS`
-
-: Obtener tamaño de consola y posición de cursor. `argp` puntos a
-
-:
+**`VT_GETCONSIZECSRPOS`** (desde Linux 6.16). Obtiene el tamaño de la consola y la posición del cursor. `argp` apunta a la siguiente estructura.
 
 ```
 struct vt_consizecsrpos {
@@ -175,17 +143,13 @@ struct vt_consizecsrpos {
     
 ```
 
-: (Desde Linux 6.16.)
-
 ## Valor de retorno
 
-En caso de éxito, 0 es devuelto (excepto dónde se indica). En el fallo, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0, salvo indicación expresa. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
-`EINVAL`
-
-: `argp` es inválido.
+`EINVAL`. El argumento `argp` no es válido.
 
 ## Estándares
 

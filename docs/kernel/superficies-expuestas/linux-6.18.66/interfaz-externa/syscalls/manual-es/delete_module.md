@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/delete_module.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-032.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2012, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/delete_module.2`; SHA-256 `4599bf70c2527c91e82efba6901d
 
 ## Nombre
 
-`delete_module` - descargar un módulo de kernel
+`delete_module` — descargar un módulo del núcleo
 
 ## Biblioteca
 
@@ -28,81 +28,42 @@ Biblioteca C estándar (`libc`, `-lc`)
 int syscall(SYS_delete_module, const char *name, unsigned int flags);
 ```
 
-`Note`: glibc no proporciona envoltura para `delete_module()`, necesitando el uso de `syscall(2)`.
+**Nota.** glibc no proporciona una función envoltorio para `delete_module()`, por lo que se utiliza `syscall(2)`.
 
 ## Descripción
 
-La llamada al sistema `delete_module()` intenta eliminar la entrada de módulos cargables no utilizada identificada por `name`. Si el módulo tiene una función `exit`, entonces esa función se ejecuta antes de descargar el módulo. El argumento `flags` se utiliza para modificar el comportamiento de la llamada al sistema, como se describe a continuación.
+La llamada al sistema `delete_module()` intenta retirar la entrada del módulo cargable en desuso identificado por `name`. Si el módulo tiene una función `exit`, esta se ejecuta antes de descargarlo. El argumento `flags` modifica el comportamiento de la llamada, que requiere privilegios.
 
-La eliminación del módulo se intenta de acuerdo con las siguientes reglas:
+La retirada del módulo sigue estas reglas.
 
-(1)
+1. Si otros módulos cargados dependen de este módulo, es decir, hacen referencia a símbolos definidos en él, la llamada falla.
+2. En caso contrario, si el recuento de referencias del módulo (el número de procesos que lo utilizan en ese momento) es cero, el módulo se descarga inmediatamente.
+3. Si el recuento es distinto de cero, el comportamiento depende de los bits de `flags`. En el uso habitual (véanse las notas) siempre se indica `O_NONBLOCK` y se puede añadir `O_TRUNC`.
 
-: Si hay otros módulos cargados que dependen de (es decir, consulte los símbolos definidos en) este módulo, entonces la llamada falla.
+Cuando quedan referencias, las combinaciones de `flags` tienen los siguientes efectos.
 
-(2)
+- `flags == O_NONBLOCK`. La llamada retorna de inmediato con un error.
+- `flags == (O_NONBLOCK | O_TRUNC)`. El módulo se descarga de inmediato aunque queden referencias.
+- `(flags & O_NONBLOCK) == 0`. Si se omite `O_NONBLOCK`, se siguen estos pasos.
+  1. Se marca el módulo para impedir nuevas referencias.
+  2. Si el recuento de referencias es distinto de cero, el proceso que llama entra en un estado de espera no interrumpible (`TASK_UNINTERRUPTIBLE`). La llamada se desbloquea cuando el recuento llega a cero.
+  3. El módulo se descarga de la forma habitual.
 
-: De lo contrario, si el recuento de referencia para el módulo (es decir, el número de procesos que actualmente utilizan el módulo) es cero, el módulo se descarga inmediatamente.
+`O_TRUNC` tiene un efecto adicional. Por defecto, el intento de retirar un módulo que tiene una función `init` pero carece de función `exit` falla. Si se especifica `O_TRUNC`, se omite este requisito.
 
-(3)
-
-: Si un módulo tiene un recuento de referencia no cero, entonces el comportamiento depende de los bits establecidos en `flags`. En el uso normal (ver `NOTES`), el indicador `O_NONBLOCK` siempre se especifica, y el indicador `O_TRUNC` puede ser especificada adicionalmente.
-
-: Las diversas combinaciones para `flags` tienen el siguiente efecto:
-
-`flags == O_NONBLOCK`
-
-: La llamada regresa inmediatamente, con un error.
-
-`flags == (O_NONBLOCK | O_TRUNC)`
-
-: El módulo se descarga inmediatamente, independientemente de si tiene un recuento de referencia no cero.
-
-`(flags & O_NONBLOCK) == 0`
-
-: Si `flags` no especifica `O_NONBLOCK`, se dan los siguientes pasos:
-
-•
-
-: El módulo está marcado para que no se permita ninguna referencia nueva.
-
-•
-
-: Si el recuento de referencia del módulo es no cero, el callador se coloca en un estado de sueño ininterrumpido (`TASK_UNINTERRUPTIBLE`) hasta que el recuento de referencia sea cero, en cuyo punto la llamada desbloquea.
-
-•
-
-: El módulo se descarga de la manera habitual.
-
-La indicador `O_TRUNC` tiene un efecto adicional en las reglas descritas anteriormente. Por defecto, si un módulo tiene una función `init` pero no `exit` función, entonces un intento de eliminar el módulo falla. Sin embargo, si se especifica `O_TRUNC`, este requisito se pasa por alto.
-
-¡Usando el indicador `O_TRUNC` es peligroso! Si el núcleo no fue construido con `CONFIG_MODULE_FORCE_UNLOAD`, esta indicador es ignorada silenciosamente. (Normally, `CONFIG_MODULE_FORCE_UNLOAD` está habilitado.) Usando esta indicador taints el núcleo (`TAINT_FORCED_RMMOD`).
+**Usar `O_TRUNC` es peligroso.** Si el núcleo se compiló sin `CONFIG_MODULE_FORCE_UNLOAD`, el indicador se ignora sin aviso. Según el manual, esta opción suele estar activada. El uso del indicador deja en el núcleo la marca de descarga forzada `TAINT_FORCED_RMMOD`.
 
 ## Valor de retorno
 
-En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
-`EBUSY`
-
-: El módulo no es "en vivo" (es decir, todavía se está inicializando o ya está marcado para la eliminación); o, el módulo tiene una función `init` pero no tiene función `exit`, y `O_TRUNC` no se especificó en `flags`.
-
-`EFAULT`
-
-: `name` se refiere a una ubicación fuera del espacio de dirección accesible del proceso.
-
-`ENOENT`
-
-: No existe ningún módulo por ese nombre.
-
-`EPERM`
-
-: El callador no fue privilegiado (no tenía la capacidad `CAP_SYS_MODULE`), o la descarga del módulo es deshabilitado (ver `/proc/sys/kernel/modules_disabled` en `proc(5)`).
-
-`EWOULDBLOCK`
-
-: Otros módulos dependen de este módulo; o, `O_NONBLOCK` fue especificado en `flags`, pero el recuento de referencia de este módulo es nocero y `O_TRUNC` no se especificó en `flags`.
+- `EBUSY`. El módulo no está activo porque aún se está inicializando o ya está marcado para su retirada. También se produce si tiene función `init` pero carece de función `exit` y no se indicó `O_TRUNC` en `flags`.
+- `EFAULT`. `name` apunta fuera del espacio de direcciones accesible del proceso.
+- `ENOENT`. No existe ningún módulo con ese nombre.
+- `EPERM`. Quien llama carece de la capacidad `CAP_SYS_MODULE` o la descarga de módulos está desactivada (véase `/proc/sys/kernel/modules_disabled` en `proc(5)`).
+- `EWOULDBLOCK`. Otros módulos dependen de este o bien se indicó `O_NONBLOCK` en `flags`, el recuento de referencias es distinto de cero y se omitió `O_TRUNC`.
 
 ## Estándares
 
@@ -110,21 +71,21 @@ Linux.
 
 ## Historia
 
-El `delete_module()` no se apoya en la llamada al sistema glibc. No se proporciona ninguna declaración en los encabezados glibc, pero, a través de un quirk de historia, versiones glibc antes de glibc 2.23 exportó un `ABI` por esta llamada al sistema. Por lo tanto, para utilizar esta llamada al sistema, es (antes glibc 2.23) suficiente para declarar manualmente la interfaz en su código; alternativamente, puede invocar la llamada al sistema utilizando `syscall(2)`.
+glibc no ofrece soporte para la llamada al sistema `delete_module()`. Sus cabeceras no incluyen una declaración, aunque por razones históricas las versiones anteriores a glibc 2.23 exportaban una ABI para esta llamada. En esas versiones basta con declarar manualmente la interfaz en el código. Otra posibilidad es invocar la llamada mediante `syscall(2)`.
 
-### Linux 2.4 y antes
+### Linux 2.4 y versiones anteriores
 
-En Linux 2.4 y antes, la llamada al sistema tomó sólo un argumento:
+En Linux 2.4 y versiones anteriores, la llamada solo aceptaba un argumento.
 
-`int delete_module(const char `**nombre***);**
+`int delete_module(const char *name);`
 
-Si `name` es `NULL`, todos los módulos no utilizados marcados autolimpiados son eliminados.
+Si `name` es `NULL`, se retiran todos los módulos en desuso marcados para limpieza automática.
 
-Algunos detalles adicionales de las diferencias en el comportamiento de `delete_module()` en Linux 2.4 y anteriores no se explican actualmente en esta página manual.
+Esta página no detalla otras diferencias de comportamiento de `delete_module()` en Linux 2.4 y versiones anteriores.
 
 ## Notas
 
-El sueño ininterrumpido que puede ocurrir si `O_NONBLOCK` es omitido desde `flags` es considerado indeseable, porque el proceso de sueño se deja en un estado incalculable. Como en Linux 3.7, especificar `O_NONBLOCK` es opcional, pero en futuros kernels es probable que sea obligatorio.
+La espera no interrumpible que puede producirse al omitir `O_NONBLOCK` en `flags` se considera indeseable porque impide terminar el proceso mientras permanece en ese estado. En Linux 3.7, indicar `O_NONBLOCK` era opcional. El manual apuntaba que probablemente sería obligatorio en versiones posteriores del núcleo.
 
 ## Véase también
 

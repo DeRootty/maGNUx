@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/Q_XGETQSTATV.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-032.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 1996, Andries E. Brouwer <aeb@cwi.nl>; Copyright 2010, Jan Kara <jack@suse.cz>; Copyright 2010, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/Q_XGETQSTATV.2const`; SHA-256 `8026a0cae389ce51c80
 
 ## Nombre
 
-`Q_XGETQSTATV` - obtener `XFS` información de cuota específica
+`Q_XGETQSTATV` — obtener información sobre cuotas específica de XFS
 
 ## Biblioteca
 
@@ -70,89 +70,42 @@ struct fs_qfilestatv {
 
 ## Descripción
 
-Devuelve `XFS` información de cuota específica de sistema de ficheros en `fs_quota_statv` apuntada por `addr`.
+Devuelve información sobre cuotas específica del sistema de archivos XFS en la estructura `fs_quota_statv` a la que apunta `addr`.
 
-Esta versión de la operación (comparada a `Q_XGETQSTAT(2const)`) utiliza una estructura con soporte de versionado adecuado, junto con el diseño adecuado (todos los campos están alineados naturalmente) y el relleno para evitar el manejo de compatía especial; también proporciona la capacidad de obtener estadísticas sobre el archivo de cuota de proyecto.
+En comparación con `Q_XGETQSTAT(2const)`, esta versión permite indicar la versión de la estructura. Todos los campos tienen su alineación natural y la estructura incluye relleno para evitar tratamientos especiales de compatibilidad. También permite obtener estadísticas del archivo de cuotas de proyecto.
 
 ### struct `fs_quota_statv`
 
-`.qs_version`
+- `.qs_version`. Debe indicarse la versión de la estructura que admite la función llamada. Por ahora solo se admite `FS_QSTATV_VERSION1`. El núcleo rellena la estructura según la versión indicada.
+- `.qs_pad1`. Relleno para la alineación a 16 bits.
+- `.qs_flags`. Indicadores `XFS_QUOTA_*`.
+- `.qs_incoredqs`. Número de estructuras de cuota (*dquots*) en memoria.
+- `.qs_uquota`. Información sobre cuotas de usuario.
+- `.qs_gquota`. Información sobre cuotas de grupo.
+- `.qs_pquota`. Información sobre cuotas de proyecto.
+- `.qs_btimelimit`. Límite del temporizador de bloques.
+- `.qs_itimelimit`. Límite del temporizador de inodos.
+- `.qs_rtbtimelimit`. Límite del temporizador de bloques de tiempo real (RT).
+- `.qs_bwarnlimit`. Número máximo de advertencias.
+- `.qs_iwarnlimit`. Número máximo de advertencias.
+- `.qs_pad2`. Espacio reservado para futuras ampliaciones.
 
-: Este campo debe llenarse con la versión de la estructura apoyada por la callee (por ahora, sólo `FS_QSTAT_VERSION1` es compatible). El núcleo llenará la estructura de acuerdo con la versión proporcionada.
-
-`.qs_pad1`
-
-: Pad para alineación 16-bit.
-
-`.qs_flags`
-
-: `XFS_QUOTA_`*** flags.
-
-`.qs_incoredqs`
-
-: Número de dquots incore.
-
-`.qs_uquota`
-
-: Información de cuota de usuario.
-
-`.qs_gquota`
-
-: Información sobre los cupos de grupo.
-
-`.qs_pquota`
-
-: Información sobre los cupos de proyecto.
-
-`.qs_btimelimit`
-
-: Límite para el temporizador de bloques.
-
-`.qs_itimelimit`
-
-: Límite para el temporizador de inodes.
-
-`.qs_rtbtimelimit`
-
-: Límite para el temporizador de bloques RT.
-
-`.qs_bwarnlimit`
-
-: Límite para # de advertencias.
-
-`.qs_iwarnlimit`
-
-: Límite para # de advertencias.
-
-`.qs_pad2`
-
-: Para la prueba futura.
+> **Nota de cotejo.** La descripción inglesa dice `FS_QSTAT_VERSION1`. Se utiliza `FS_QSTATV_VERSION1` porque coincide con la sinopsis y con la definición de `linux/dqblk_xfs.h` del entorno de comprobación.
 
 ### struct `fs_qfilestatv`
 
-`.qfs_ino`
-
-: No hay número de nodo.
-
-`.qfs_nblks`
-
-: Número de BBs 512-byte-blocks.
-
-`.qfs_nextents`
-
-: Número de extensiones.
-
-`.qfs_pad`
-
-: Pad para alineación 8-byte.
+- `.qfs_ino`. Número de inodo.
+- `.qfs_nblks`. Número de bloques básicos (BB) de 512 bytes.
+- `.qfs_nextents`. Número de extensiones (*extents*).
+- `.qfs_pad`. Relleno para la alineación a 8 bytes.
 
 ## Valor de retorno
 
-Vea `quotactl(2)`.
+Véase `quotactl(2)`.
 
 ## Errores
 
-Vea `quotactl(2)`.
+Véase `quotactl(2)`.
 
 ## Estándares
 

@@ -2,7 +2,7 @@
 
 > [Biblioteca española](../README.md) · [Cribado automatizado y correcciones previas](README.md) · [Método de incorporación](../metodo.md)
 
-**18-12-2026. Estado: 386 de 501 páginas canónicas cotejadas directamente en su totalidad por el asistente; 115 pendientes (77.05 %).** No equivale a aprobación humana, prueba de comportamiento de Linux 6.18.66 ni auditoría de seguridad. El porcentaje mide la cobertura de este cotejo documental por página; no acredita una certificación individual de equivalencia de cada frase ni ausencia absoluta de errores.
+**18-12-2026. Estado: 390 de 501 páginas canónicas cotejadas directamente en su totalidad por el asistente; 111 pendientes (77.84 %).** No equivale a aprobación humana, prueba de comportamiento de Linux 6.18.66 ni auditoría de seguridad. El porcentaje mide la cobertura de este cotejo documental por página; no acredita una certificación individual de equivalencia de cada frase ni ausencia absoluta de errores.
 
 ## Lotes publicados
 
@@ -38,7 +38,8 @@
 | [CD-20261218-028](cotejo-directo-028.md) | 4 | 374 | [Manifiesto SHA-256 y blobs](cotejo-directo-028.json) · [commit](https://github.com/DeRootty/maGNUx/commit/95788f3ebe67493f92faa335ec2bda0ede06aff2) |
 | [CD-20261218-029](cotejo-directo-029.md) | 4 | 378 | [Manifiesto SHA-256 y blobs](cotejo-directo-029.json) · [commit](https://github.com/DeRootty/maGNUx/commit/dbba9d82b5a548c0bbe9452847ea690a2e604ed1) |
 | [CD-20261218-030](cotejo-directo-030.md) | 4 | 382 | [Manifiesto SHA-256 y blobs](cotejo-directo-030.json) · [commit](https://github.com/DeRootty/maGNUx/commit/f8c497e5ad435ddc186f2c7de7782de127bb98a7) |
-| [CD-20261218-031](cotejo-directo-031.md) | 4 | 386 | [Manifiesto SHA-256 y blobs](cotejo-directo-031.json) |
+| [CD-20261218-031](cotejo-directo-031.md) | 4 | 386 | [Manifiesto SHA-256 y blobs](cotejo-directo-031.json) · [commit](https://github.com/DeRootty/maGNUx/commit/e08b62bcf7bda081b295cfaacaffa72cb9084c29) |
+| [CD-20261218-032](cotejo-directo-032.md) | 4 | 390 | [Manifiesto SHA-256 y blobs](cotejo-directo-032.json) |
 
 ## Continuidad
 
