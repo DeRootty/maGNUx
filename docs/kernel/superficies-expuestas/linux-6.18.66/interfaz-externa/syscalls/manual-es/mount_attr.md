@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/mount_attr.2type) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2type/mount_attr.2type`; SHA-256 `a71207c2cd4ac840ee8599a
 
 ## Nombre
 
-`mount_attr` - qué propiedades de montaje para establecer y limpiar
+`mount_attr` - qué propiedades del montaje establecer y borrar
 
 ## Biblioteca
 
@@ -41,19 +41,19 @@ Los campos son los siguientes:
 
 `.attr_set`
 
-: Este campo especifica qué indicadores atribuibles `MOUNT_ATTR_`*** para establecer.
+: Este campo especifica qué indicadores de atributo `MOUNT_ATTR_*` se establecen (activan).
 
 `.attr_clr`
 
-: Este campo especifica qué indicadores atribuibles `MOUNT_ATTR_`*** para aclarar.
+: Este campo especifica qué indicadores de atributo `MOUNT_ATTR_*` se borran (desactivan).
 
 `.propagation`
 
-: Este campo especifica qué se aplicará la propagación de montaje. Los valores válidos de este campo son los mismos tipos de propagación descritos en `mount_namespaces(7)`.
+: Este campo especifica qué tipo de propagación del montaje se aplicará. Los valores válidos de este campo son los mismos tipos de propagación descritos en `mount_namespaces(7)`.
 
 `.userns_fd`
 
-: Este campo especifica un descriptor de archivos que indica qué espacio de nombres de usuario utilizar como referencia para montajes con ID con `MOUNT_ATTR_IDMAP`.
+: Este campo especifica un descriptor de archivo que indica qué espacio de nombres de usuario se utiliza como referencia para los montajes con asignación de identificadores (ID-mapped) mediante `MOUNT_ATTR_IDMAP`.
 
 ## Estándares
 
@@ -63,7 +63,7 @@ Linux.
 
 Linux 5.12. glibc 2.36.
 
-Los campos adicionales pueden ser anexados a la estructura, con un valor cero en un nuevo campo que resulta en el comportamiento del núcleo como si ese campo de extensión no estuviera presente. Por lo tanto, un usuario debe rellenar cero esta estructura en la inicialización.
+Pueden añadirse campos al final de la estructura. Un valor cero en un campo nuevo hace que el kernel se comporte como si dicho campo de extensión no estuviera presente. Por tanto, es obligatorio inicializar toda la estructura a cero.
 
 ## Véase también
 

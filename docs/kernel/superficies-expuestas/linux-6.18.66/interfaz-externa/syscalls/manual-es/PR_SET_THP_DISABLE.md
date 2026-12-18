@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/PR_SET_THP_DISABLE.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2014-2015, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/PR_SET_THP_DISABLE.2const`; SHA-256 `828f203ee6d0d
 
 ## Nombre
 
-`PR_SET_THP_DISABLE` - establecer el estado de los indicadores "`THP` deshabilitado" para el hilo invocante
+`PR_SET_THP_DISABLE` - establecer el estado de los indicadores de desactivación de THP del hilo invocante
 
 ## Biblioteca
 
@@ -30,9 +30,9 @@ int prctl(PR_SET_THP_DISABLE, long thp_disable, unsigned long flags,
 
 ## Descripción
 
-Establece el estado de los indicadores "`THP` deshabilitado" para el hilo invocante. Si `thp_disable` tiene un valor no cero, el indicador desactivación `THP` se establece de acuerdo con el valor de `flags`, de lo contrario se aclara.
+Establece el estado de los indicadores de desactivación de THP del hilo invocante. Si `thp_disable` tiene un valor distinto de cero, el indicador de desactivación de THP se establece según el valor de `flags`; de lo contrario se borra.
 
-Esta `prctl(2)` proporciona un método para desactivar páginas enormes transparentes para trabajos donde el código no puede ser modificado, y utilizar un gancho `malloc(3)` con `madvise(2)` no es una opción (es decir, datos asignados estadísticamente).El establecimiento de los indicadores "`THP` deshabilitado" es heredado por un niño creado a través de `fork(2)` y se conserva a través de `execve(2)`.
+Esta llamada a `prctl(2)` permite desactivar las páginas enormes transparentes (THP) para tareas cuyo código no puede modificarse y para las que no resulta posible utilizar un gancho de `malloc(3)` con `madvise(2)` (por ejemplo, datos asignados estáticamente). La configuración de los indicadores de desactivación de THP se hereda en el proceso hijo creado mediante `fork(2)` y se conserva al ejecutar `execve(2)`.
 
 El comportamiento depende del valor de `flags`:
 
@@ -42,19 +42,14 @@ El comportamiento depende del valor de `flags`:
 
 `PR_THP_DISABLE_EXCEPT_ADVISED`
 
-: La llamada `prctl(2)` desactivará las THPs para el proceso excepto cuando se aconseja el uso de THPs. Por consiguiente, las THPs sólo se utilizarán cuando:
+: La llamada a `prctl(2)` desactiva las THP para el proceso salvo cuando se recomienda su uso. Por tanto, solo se utilizarán THP cuando:
 
-•
-
-: Los controles globales `THP` se establecen a "siempre" o "madvise" y `madvise(..., MADV_HUGEPAGE)` o `madvise(..., MADV_COLLAPSE)` se utiliza.
-
-•
-
-: Los controles globales `THP` se establecen para "nunca" y `madvise(..., MADV_COLLAPSE)` se utiliza. Este es el mismo comportamiento que si los THP no se deshabilitan a nivel de proceso.
+- Los controles globales de THP están configurados en `always` o `madvise` y se usa `madvise(..., MADV_HUGEPAGE)` o `madvise(..., MADV_COLLAPSE)`.
+- Los controles globales de THP están configurados en `never` y se usa `madvise(..., MADV_COLLAPSE)`. Es el mismo comportamiento que si las THP no estuvieran desactivadas a nivel de proceso.
 
 ## Valor de retorno
 
-En caso de éxito, 0 es devuelto. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Estándares
 

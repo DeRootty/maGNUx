@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/PR_GET_SECCOMP.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2008-2015, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/PR_GET_SECCOMP.2const`; SHA-256 `8c5b7a2bcfe86fb0e
 
 ## Nombre
 
-`PR_GET_SECCOMP` - obtener el modo de computación seguro
+`PR_GET_SECCOMP` - obtener el modo de computación segura (seccomp)
 
 ## Biblioteca
 
@@ -29,35 +29,35 @@ int prctl(PR_GET_SECCOMP);
 
 ## Descripción
 
-Devuelve el modo de cálculo seguro del hilo invocante.
+Devuelve el modo de computación segura del hilo invocante.
 
-Si el callador no está en modo de computación seguro, esta operación vuelve 0; si el callador está en estricto modo de computación seguro, entonces el `prctl()` La llamada causará una `SIGKILL` señal que se enviará al proceso. Si el callador está en modo de filtro, y esta llamada al sistema está permitida por el seccomp filtros, regresa 2; de lo contrario, el proceso se mata con un `SIGKILL` señal.
+Si el invocante no se encuentra en modo de computación segura, la operación devuelve 0. Si se encuentra en modo estricto de computación segura, la llamada a `prctl()` hace que se envíe al proceso una señal `SIGKILL`. Si está en modo de filtro y sus filtros seccomp permiten esta llamada al sistema, devuelve 2; en otro caso el proceso termina por una señal `SIGKILL`.
 
-Esta operación está disponible sólo si el núcleo está configurado con `CONFIG_SECCOMP` habilitado.
+Esta operación solo está disponible si el kernel está configurado con `CONFIG_SECCOMP` habilitado.
 
 ## Valor de retorno
 
-En cuanto al éxito, esta llamada devuelve el valor no negativo descrito anteriormente. En caso de error, -1 es devuelto, y `errno` está establecido para indicar el error; o el proceso es asesinado.
+En caso de éxito, devuelve el valor no negativo descrito anteriormente. En caso de error se devuelve -1 y se establece `errno` para indicar el error, o bien termina el proceso.
 
 ## Errores
 
 `EINVAL`
 
-: El núcleo no se configuraba con `CONFIG_SECCOMP`.
+: El kernel no se configuró con `CONFIG_SECCOMP`.
 
 `SIGKILL`
 
-: El callador está en estricto modo de computación seguro.
+: El invocante está en modo estricto de computación segura.
 
 `SIGKILL`
 
-: El callador está en modo filtro, y esta llamada al sistema no está permitida por los filtros seccomp.
+: El invocante está en modo de filtro y sus filtros seccomp no permiten esta llamada al sistema.
 
 ## Archivos
 
-`/proc/`pid`/status`
+`/proc/pid/status`
 
-: Desde Linux 3.8, el campo `Seccomp` de este fichero proporciona un método para obtener la misma información, sin el riesgo de que el proceso sea asesinado; véase `proc_pid_status(5)`.
+: Desde Linux 3.8, el campo `Seccomp` de este fichero proporciona un método para obtener la misma información, sin riesgo de que termine el proceso; véase `proc_pid_status(5)`.
 
 ## Estándares
 

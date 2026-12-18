@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/KEYCTL_SEARCH.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2016, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright 2016, Eugene Syromyatnikov <evgsyr@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/KEYCTL_SEARCH.2const`; SHA-256 `06570f343a975a15a8
 
 ## Nombre
 
-`KEYCTL_SEARCH` - buscar un llavero para una llave
+`KEYCTL_SEARCH` - buscar una clave en un llavero
 
 ## Biblioteca
 
@@ -32,31 +32,31 @@ long syscall(SYS_keyctl, KEYCTL_SEARCH, key_serial_t src,
 
 ## Descripción
 
-Busque una clave en un árbol de llave, devolviendo su ID y enlazando opcionalmente a una llave especificada.
+Busca una clave en un árbol de llaveros, devuelve su identificador y, opcionalmente, la enlaza a un llavero especificado.
 
-El árbol que se debe buscar se especifica pasando el ID del llavero de la cabeza en `src`. La búsqueda se realiza pantalon primero y recursivamente.
+El árbol en el que buscar se especifica pasando el identificador de su llavero raíz en `src`. La búsqueda se realiza recursivamente y en anchura.
 
-Los argumentos `type` y `desc` especifican la clave que se debe buscar: `type` contiene el tipo clave (una cadena de caracteres null-terminated hasta 32 bytes en tamaño, incluyendo el byte null terminante), y `desc` contiene la descripción de la clave (una cadena de caracteres null-terminated hasta 4096 bytes en tamaño, incluyendo el byte null terminante).
+Los argumentos `type` y `desc` especifican la clave buscada: `type` contiene el tipo de clave (cadena terminada en nulo de hasta 32 bytes, incluido el byte nulo final) y `desc` contiene la descripción de la clave (cadena terminada en nulo de hasta 4096 bytes, incluido el byte nulo final).
 
-El llavero de origen debe conceder permiso `search` al callador. Al realizar la búsqueda recursiva, sólo se buscarán llaveros que concedan el permiso de llamada `search`. Sólo se pueden encontrar las claves con las que el callador tiene permiso `search`.
+El llavero de origen debe conceder al invocante permiso `search`. Durante la búsqueda recursiva, solo se examinan los llaveros que le conceden ese permiso. Solo se pueden encontrar claves sobre las que el invocante tenga permiso `search`.
 
-Si se encuentra la clave, su ID se devuelve como resultado de la función.
+Si se encuentra la clave, la función devuelve su identificador.
 
-Si la clave se encuentra y `dst` es nonzero, entonces, sujeto a las mismas limitaciones y reglas que `KEYCTL_LINK(2const)`, la clave está vinculada a la llave cuyo ID se especifica en `dst`. Si el llavero de destino especificado en `dst` ya contiene un enlace a una clave que tiene el mismo tipo y descripción, entonces ese enlace será desplazado por un enlace a la clave encontrada por esta operación.
+Si se encuentra la clave y `dst` es distinto de cero, se enlaza la clave al llavero cuyo identificador especifica `dst`, sujeto a las mismas restricciones y reglas que `KEYCTL_LINK(2const)`. Si el llavero de destino ya contiene un enlace a una clave del mismo tipo y descripción, se sustituye ese enlace por otro a la clave encontrada por esta operación.
 
-En lugar de los documentos de identificación existentes, la fuente (`src`) y el destino (`dst`) pueden ser uno de los identificadores de llavero especiales enumerados en `KEYCTL_GET_KEYRING_ID(2const)`.
+En lugar de identificadores de llaveros existentes válidos, el llavero de origen (`src`) y el de destino (`dst`) pueden especificarse mediante uno de los identificadores especiales de llavero enumerados en `KEYCTL_GET_KEYRING_ID(2const)`.
 
 ## Valor de retorno
 
-En cuanto al éxito, la identificación de la clave que se encontró.
+En caso de éxito se devuelve el identificador de la clave encontrada.
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
 `EINVAL`
 
-: El tamaño de la descripción en `desc` (incluyendo el byte null terminante) superó 4096 bytes.
+: El tamaño de la descripción en `desc`, incluido el byte nulo final, superó los 4096 bytes.
 
 ## Versiones
 

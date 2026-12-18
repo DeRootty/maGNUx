@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/IP_TOS.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -32,9 +32,9 @@ int getsockopt(int sockfd, IPPROTO_IP, IP_TOS,
 
 ## Descripción
 
-Establecer o recibir el campo Tipo-Of-Service (`TOS`) que se envía con cada paquete IP originado por este socket. Se utiliza para priorizar paquetes en la red.
+Establece o recupera el campo de tipo de servicio (`TOS`) enviado con cada paquete IP originado por este socket. Se utiliza para priorizar paquetes en la red.
 
-Hay algunas indicadores estándar `TOS` definidas:
+Se definen los siguientes indicadores TOS estándar:
 
 `IPTOS_LOWDELAY`
 
@@ -42,19 +42,19 @@ Hay algunas indicadores estándar `TOS` definidas:
 
 `IPTOS_THROUGHPUT`
 
-: para optimizar el rendimiento,
+: para optimizar la tasa de transferencia,
 
 `IPTOS_RELIABILITY`
 
-: para optimizar la confiabilidad,
+: para optimizar la fiabilidad,
 
 `IPTOS_MINCOST`
 
-: debe ser utilizado para "datos de artillería" donde la transmisión lenta no importa.
+: debe emplearse para datos de relleno cuando no importe que la transmisión sea lenta.
 
 Como máximo puede especificarse uno de estos valores TOS. Los demás bits son inválidos y deben ponerse a cero.
 
-Linux envía primero a `IPTOS_LOWDELAY` datagrams por defecto, pero el comportamiento exacto depende de la disciplina de cola configurada.
+Por defecto, Linux envía primero los datagramas `IPTOS_LOWDELAY`, aunque el comportamiento exacto depende de la disciplina de colas configurada.
 
 Algunos niveles de alta prioridad pueden requerir privilegios de superusuario (la capacidad `CAP_NET_ADMIN`).
 

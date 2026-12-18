@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/F_GETFD.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/F_GETFD.2const`; SHA-256 `b758ffa7f9ecc563313f87ea
 
 ## Nombre
 
-`F_GETFD, F_SETFD` - conseguir/set archivo indicadores descriptor
+`F_GETFD, F_SETFD` - obtener o establecer indicadores de un descriptor de archivo
 
 ## Biblioteca
 
@@ -29,27 +29,27 @@ int fcntl(int fd, F_SETFD, int arg);
 
 ## Descripción
 
-Estas operaciones manipulan los indicadores asociadas con un descriptor de archivos. Actualmente, sólo una de tales indicadores se define: `FD_CLOEXEC`, el indicador de cerca en el sistema. `FD_CLOEXEC` bit se establece, el descriptor de archivo se cerrará automáticamente durante un éxito `execve(2)`. (Si el `execve(2)` falla, el descriptor de archivos se deja abierto.) Si el `FD_CLOEXEC` bit no está fijado, el descriptor de archivo permanecerá abierto en un `execve(2)`.
+Estas operaciones manipulan los indicadores asociados a un descriptor de archivo. Actualmente solo está definido `FD_CLOEXEC`, el indicador de cierre al ejecutar. Si el bit `FD_CLOEXEC` está activado, el descriptor de archivo se cierra automáticamente durante una llamada a `execve(2)` que tiene éxito. (Si `execve(2)` falla, el descriptor queda abierto.) Si el bit `FD_CLOEXEC` no está activado, el descriptor permanece abierto a través de `execve(2)`.
 
 `F_GETFD`
 
-: Regresar (como resultado de la función) los indicadores descriptor de archivos; `arg` es ignorado.
+: Devuelve como resultado los indicadores del descriptor de archivo; ignora `arg`.
 
 `F_SETFD`
 
-: Establezca los indicadores descriptoras de archivos al valor especificado por `arg`.
+: Establece los indicadores del descriptor de archivo al valor especificado en `arg`.
 
 ## Valor de retorno
 
 `F_GETFD`
 
-: Valor de los indicadores descriptor de archivos.
+: Valor de los indicadores del descriptor de archivo.
 
 `F_SETFD`
 
 : Cero.
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
@@ -65,7 +65,7 @@ SVr4, 4.3BSD, `POSIX.1`-1988.
 
 ## Advertencias
 
-En programas multiteleados, utilizando `fcntl(2)` `F_SETFD` para establecer el indicador de cerca-en-exec al mismo tiempo que otro hilo realiza un `fork(2)` más `execve(2)` es vulnerable a una condición de carrera que puede filtrar de forma involuntaria el descriptor del archivo al programa ejecutado en el proceso del niño. Vea la discusión de el indicador `O_CLOEXEC` en `open(2)` para detalles y un remedio al problema.
+En programas multihilo, usar `fcntl(2)` con `F_SETFD` para establecer el indicador de cierre al ejecutar mientras otro hilo realiza un `fork(2)` seguido de `execve(2)` es vulnerable a una condición de carrera que puede transferir involuntariamente el descriptor de archivo al programa ejecutado en el proceso hijo. Véase la explicación de `O_CLOEXEC` en `open(2)` para conocer los detalles y una solución.
 
 ## Véase también
 
