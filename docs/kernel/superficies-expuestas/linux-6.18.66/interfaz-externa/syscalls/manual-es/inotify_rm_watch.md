@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/inotify_rm_watch.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques de código del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2005, Robert Love <rlove@rlove.org>; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-2.0-or-later](licencias/GPL-2.0-or-later.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/inotify_rm_watch.2`; SHA-256 `cb4fc67b182c7fd3ac7d6c337
 
 ## Nombre
 
-inotify`_rm_watch` - quitar un reloj existente de una instancia inotify
+`inotify_rm_watch` - retirar una vigilancia existente de una instancia inotify
 
 ## Biblioteca
 
@@ -28,9 +28,9 @@ int inotify_rm_watch(int fd, int wd);
 
 ## Descripción
 
-`inotify_rm_watch()` elimina el reloj asociado con el descriptor de reloj `wd` de la instancia inotify asociada con el descriptor de archivo `fd`.
+`inotify_rm_watch()` retira la vigilancia asociada al descriptor de vigilancia `wd` de la instancia inotify asociada al descriptor de archivo `fd`.
 
-La eliminación de un reloj provoca que se genere un evento `IN_IGNORED` para este descriptor de reloj. (Ver `inotify(7)`.)
+Retirar una vigilancia provoca la generación de un evento `IN_IGNORED` para ese descriptor de vigilancia. (Ver `inotify(7)`.)
 
 ## Valor de retorno
 
@@ -44,7 +44,7 @@ En caso de éxito, `inotify_rm_watch()` devuelve cero. En caso de error, -1 es d
 
 `EINVAL`
 
-: El descriptor de reloj `wd` no es válido; o `fd` no es un descriptor de archivos inotify.
+: El descriptor de vigilancia `wd` no es válido, o `fd` no es un descriptor de archivo de inotify.
 
 ## Estándares
 

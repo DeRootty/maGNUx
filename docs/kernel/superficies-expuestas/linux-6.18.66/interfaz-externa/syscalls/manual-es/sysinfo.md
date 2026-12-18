@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/sysinfo.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques de código del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1993, Dan Miner <dminer@nyx.cs.du.edu>; Copyright 2016, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/sysinfo.2`; SHA-256 `1332fe1d5cec1d8d01172c3b84599b8aa2
 
 ## Nombre
 
-`sysinfo` - información del sistema de retorno
+`sysinfo` - devolver información del sistema
 
 ## Biblioteca
 
@@ -28,9 +28,9 @@ int sysinfo(struct sysinfo *info);
 
 ## Descripción
 
-`sysinfo()` devuelve ciertas estadísticas sobre el uso de memoria y swap, así como el promedio de carga.
+`sysinfo()` devuelve ciertas estadísticas sobre el uso de la memoria y del espacio de intercambio (swap), así como la carga media.
 
-Hasta Linux 2.3.16, `sysinfo()` devolvió información en la siguiente estructura:
+Hasta Linux 2.3.16, `sysinfo()` devolvía información en la siguiente estructura:
 
 ```
 struct sysinfo {
@@ -57,7 +57,7 @@ struct sysinfo {
 };
 ```
 
-En la estructura anterior, los tamaños de la memoria y los campos de intercambio se dan en bytes.
+En la estructura anterior, los tamaños de los campos de memoria y de intercambio se expresan en bytes.
 
 Desde Linux 2.3.23 (i386) y Linux 2.3.48 (todas las arquitecturas) la estructura es:
 
@@ -94,7 +94,7 @@ struct sysinfo {
 };
 ```
 
-En la estructura anterior, los tamaños de los campos de memoria y swap se dan como múltiplos de `mem_unit` bytes.
+En la estructura anterior, los tamaños de los campos de memoria y de intercambio se expresan en unidades de `mem_unit` bytes.
 
 ## Valor de retorno
 

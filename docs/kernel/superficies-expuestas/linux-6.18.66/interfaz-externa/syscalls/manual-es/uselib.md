@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/uselib.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques de código del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1992, Drew Eckhardt <drew@cs.colorado.edu>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/uselib.2`; SHA-256 `51334b1ae7bbba2fb655b55c48e523d58ce
 
 ## Nombre
 
-`uselib` - biblioteca compartida de carga
+`uselib` - cargar una biblioteca compartida
 
 ## Sinopsis
 
@@ -24,7 +24,7 @@ Fuente exacta: `man/man2/uselib.2`; SHA-256 `51334b1ae7bbba2fb655b55c48e523d58ce
 
 ## Descripción
 
-El sistema llamada `uselib()` sirve para cargar una biblioteca compartida para ser utilizado por el proceso invocante. Se le da un nombre de ruta. La dirección donde cargar se encuentra en la biblioteca misma. La biblioteca puede tener cualquier formato binario reconocido.
+La llamada al sistema `uselib()` permite cargar una biblioteca compartida para que la utilice el proceso invocante. Recibe un nombre de ruta. La dirección de carga se obtiene de la propia biblioteca. La biblioteca puede tener cualquier formato binario reconocido.
 
 ## Valor de retorno
 
@@ -36,7 +36,7 @@ Además de todos los códigos de error devueltos por `open(2)` y `mmap(2)`, tamb
 
 `EACCES`
 
-: La biblioteca especificada por `library` no tiene permiso de lectura o ejecución, o el callador no tiene permiso de búsqueda para uno de los directorios en el prefijo de ruta. (Ver también `path_resolution(7)`.)
+: La biblioteca especificada por `library` no tiene permiso de lectura o ejecución, o el invocante carece de permiso de búsqueda para uno de los directorios en el prefijo de ruta. (Ver también `path_resolution(7)`.)
 
 `ENFILE`
 
@@ -52,11 +52,11 @@ Linux.
 
 ## Historia
 
-Esta llamada obsoleta del sistema no es apoyada por glibc. No se proporciona ninguna declaración en cabeceras glibc, pero, a través de un quirk de historia, glibc antes glibc 2.23 exportó un `ABI` para esta llamada al sistema. Por lo tanto, para utilizar esta llamada al sistema, fue suficiente para declarar manualmente la interfaz en su código; alternativamente, usted podría invocar la llamada al sistema utilizando `syscall(2)`.
+glibc no admite esta llamada obsoleta al sistema. Sus cabeceras no proporcionan ninguna declaración, aunque por una peculiaridad histórica las versiones anteriores a glibc 2.23 exportaban una ABI para ella. Por tanto, para utilizarla bastaba declarar manualmente la interfaz en el código; como alternativa, se podía invocar mediante `syscall(2)`.
 
-En versiones antiguas de libc (antes glibc 2.0), `uselib()` se utilizó para cargar las bibliotecas compartidas con nombres encontrados en una serie de nombres en el binario.
+En versiones antiguas de libc (anteriores a glibc 2.0), `uselib()` se utilizaba para cargar las bibliotecas compartidas cuyos nombres figuraban en una matriz de nombres del binario.
 
-Desde Linux 3.15, esta llamada al sistema está disponible sólo cuando el núcleo está configurado con la opción `CONFIG_USELIB`.
+Desde Linux 3.15, esta llamada al sistema está disponible sólo cuando el kernel está configurado con la opción `CONFIG_USELIB`.
 
 ## Véase también
 

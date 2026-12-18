@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/timer_delete.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques de código del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -26,7 +26,7 @@ Biblioteca en tiempo real (`librt`, `-lrt`)
 int timer_delete(timer_t timerid);
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
+Requisitos de macros de prueba de características para glibc (ver `feature_test_macros(7)`):
 
 `timer_delete()`:
 
@@ -38,11 +38,11 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 ## Descripción
 
-`timer_delete()` elimina el temporizador cuyo ID se da en `timerid`. Si el temporizador fue armado en el momento de esta llamada, se desarma antes de ser eliminado. El tratamiento de cualquier señal pendiente generada por el temporizador eliminado no es especificado.
+`timer_delete()` elimina el temporizador cuyo ID se da en `timerid`. Si el temporizador está armado (activo) en el momento de la llamada, se desarma antes de eliminarlo. No está especificado qué ocurre con las señales pendientes generadas por el temporizador eliminado.
 
 ## Valor de retorno
 
-En caso de éxito, `timer_delete()` regresa 0. En el fallo, -1 es devuelto, y `errno` se establece para indicar el error.
+Si tiene éxito, `timer_delete()` devuelve 0. Si falla, devuelve -1 y establece `errno` para indicar el error.
 
 ## Errores
 
