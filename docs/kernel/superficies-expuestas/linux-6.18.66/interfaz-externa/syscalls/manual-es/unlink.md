@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/unlink.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1992, Drew Eckhardt <drew@cs.colorado.edu>; Copyright 1993, Ian Jackson <iwj10@cus.cam.ac.uk>; Copyright 2006-2014, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/unlink.2`; SHA-256 `99089395fe07d8ea02de93c43dd080761bb
 
 ## Nombre
 
-`unlink, unlinkat` - borrar un nombre y posiblemente el archivo que se refiere
+`unlink, unlinkat` - eliminar un nombre y, posiblemente, el archivo al que se refiere
 
 ## Biblioteca
 
@@ -35,7 +35,7 @@ int unlink(const char *path);
 int unlinkat(int dirfd, const char *path, int flags);
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
+Requisitos de macros de prueba de características para glibc (véase `feature_test_macros(7)`):
 
 `unlinkat()`:
 
@@ -55,7 +55,7 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 `unlink()` elimina un nombre del sistema de archivos. Si ese nombre era el último enlace a un archivo y no hay procesos que tienen el archivo abierto, el archivo se elimina y el espacio que estaba utilizando está disponible para reutilizar.
 
-Si el nombre era el último enlace a un archivo pero cualquier proceso todavía tiene el archivo abierto, el archivo permanecerá en existencia hasta que el último descriptor de archivo que se refiere a él está cerrado.
+Si el nombre era el último enlace a un archivo, pero algún proceso lo mantiene abierto, el archivo seguirá existiendo hasta que se cierre el último descriptor de archivo que se refiere a él.
 
 Si el nombre se refiere a un enlace simbólico, el enlace se elimina.
 
@@ -65,13 +65,13 @@ Si el nombre se refiere a socket, `FIFO`, o dispositivo, el nombre para él es e
 
 La llamada al sistema `unlinkat()` funciona exactamente de la misma manera que `unlink()` o `rmdir(2)` (dependiendo de si `flags` incluye el indicador `AT_REMOVEDIR`) excepto por las diferencias descritas aquí.
 
-Si `path` es relativo, entonces se interpreta en relación al directorio a que se refiere el descriptor de ficheros `dirfd` (en vez de relativo al directorio de trabajo actual del proceso de convocatoria, como lo hace `unlink()` y `rmdir(2)` para un nombre de ruta relativo).
+Si `path` es relativo, entonces se interpreta en relación al directorio a que se refiere el descriptor de ficheros `dirfd` (en vez de relativo al directorio de trabajo actual del proceso invocante, como lo hace `unlink()` y `rmdir(2)` para un nombre de ruta relativo).
 
 Si `path` es relativo y `dirfd` es el valor especial `AT_FDCWD`, entonces `path` se interpreta en relación con el directorio de trabajo actual del proceso invocante (como `unlink()` y `rmdir(2)`).
 
 Si `path` es absoluta, entonces `dirfd` es ignorado.
 
-`flags` es una máscara de bits que puede ser especificada como 0, o mediante ORing juntos los valores de indicador que controlan la operación de `unlinkat()`. Actualmente, sólo una de tales indicadores se define:
+`flags` es una máscara de bits que puede especificarse como 0 o combinando mediante OR bit a bit los indicadores que controlan el funcionamiento de `unlinkat()`. Actualmente solo se define uno:
 
 `AT_REMOVEDIR`
 
@@ -87,15 +87,15 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `EACCES`
 
-: No se permite el acceso al directorio que contiene `path` para que el proceso sea eficaz `UID`, o uno de los directorios en `path` no permitió el permiso de búsqueda. (Ver también `path_resolution(7)`.)
+: No se permite el acceso de escritura al directorio que contiene `path` para el UID efectivo del proceso, o se denegó el permiso de búsqueda en uno de los directorios de `path`. (Ver también `path_resolution(7)`.)
 
 `EBUSY`
 
-: `path` no puede ser desenlazado porque está siendo utilizado por el sistema u otro proceso; por ejemplo, es un punto de montaje o el software cliente `NFS` lo creó para representar un inodo activo pero sin nombre ("`NFS` tonto renombrado").
+: `path` no puede ser desenlazado porque está siendo utilizado por el sistema u otro proceso; por ejemplo, es un punto de montaje o el software cliente `NFS` lo creó para representar un inodo activo pero sin nombre («NFS silly renamed», renombrado especial de NFS).
 
 `EFAULT`
 
-: `path` puntos fuera de su espacio de dirección accesible.
+: `path` apunta fuera del espacio de direcciones accesible del proceso.
 
 `EIO`
 
@@ -107,7 +107,7 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `ELOOP`
 
-: Se encontraron demasiados enlaces simbólicos para traducir `path`.
+: Se encontraron demasiados enlaces simbólicos durante la resolución de `path`.
 
 `ENAMETOOLONG`
 
@@ -115,11 +115,11 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `ENOENT`
 
-: Un componente en `path` no existe o es un enlace simbólico colgando, o `path` está vacío.
+: Un componente en `path` no existe o es un enlace simbólico cuyo destino no existe, o `path` está vacío.
 
 `ENOMEM`
 
-: La memoria del núcleo insuficiente estaba disponible.
+: No había suficiente memoria del kernel disponible.
 
 `ENOTDIR`
 
@@ -127,7 +127,7 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `EPERM`
 
-: El sistema no permite un enlace de directorios, o un enlace de directorios requiere privilegios que el proceso invocante no tiene. (Este es el retorno de error `POSIX` prescrito; como se ha indicado anteriormente, Linux vuelve a `EISDIR` para este caso.)
+: El sistema no permite desenlazar directorios, o desenlazarlos exige privilegios que el invocante no tiene. (Este es el error prescrito por POSIX; como se indicó anteriormente, Linux devuelve `EISDIR` en ese caso.)
 
 `EPERM` (solo Linux)
 
@@ -135,11 +135,11 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `EPERM` o `EACCES`
 
-: El directorio que contiene `path` tiene el conjunto pegajoso bit (`S_ISVTX`) y el efectivo del proceso `UID` no es el `UID` del archivo a eliminar ni el del directorio que lo contiene, y el proceso no es privilegiado (Linux: no tiene la capacidad `CAP_FOWNER`).
+: El directorio que contiene `path` tiene establecido el bit sticky (`S_ISVTX`), el UID efectivo del proceso no coincide con el UID del archivo que se va a eliminar ni con el del directorio que lo contiene, y el proceso carece de privilegios (Linux: no tiene la capacidad `CAP_FOWNER`).
 
 `EPERM`
 
-: El archivo que no está conectado está marcado inmutable o solo anexado. (Ver `FS_IOC_SETFLAGS(2const)`.)
+: El archivo que se pretende desenlazar está marcado como inmutable o de solo anexado. (Ver `FS_IOC_SETFLAGS(2const)`.)
 
 `EROFS`
 
@@ -179,11 +179,11 @@ Los mismos errores que se producen para `unlink()` y `rmdir(2)` también pueden 
 
 ### glibc
 
-En los núcleos más antiguos donde `unlinkat()` no está disponible, la función de envoltura glibc se remonta al uso de `unlink()` o `rmdir(2)`. Cuando `path` es relativa, glibc construye un nombre de ruta basado en el enlace simbólico en `/proc/self/fd` que corresponde al argumento `dirfd`.
+En los núcleos más antiguos donde `unlinkat()` no está disponible, la función envoltorio de glibc recurre a `unlink()` o `rmdir(2)`. Cuando `path` es relativa, glibc construye un nombre de ruta basado en el enlace simbólico en `/proc/self/fd` que corresponde al argumento `dirfd`.
 
 ## Fallos
 
-Las infelicidades en el protocolo subyacente `NFS` pueden causar la desaparición inesperada de archivos que todavía se están utilizando.
+Las deficiencias del protocolo subyacente de NFS pueden provocar la desaparición inesperada de archivos que todavía se están utilizando.
 
 ## Véase también
 

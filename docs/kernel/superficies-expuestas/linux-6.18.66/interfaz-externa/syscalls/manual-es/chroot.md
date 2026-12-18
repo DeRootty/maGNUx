@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/chroot.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1992, Drew Eckhardt <drew@cs.colorado.edu>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -26,7 +26,7 @@ Biblioteca C estándar (`libc`, `-lc`)
 int chroot(const char *path);
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
+Requisitos de macros de prueba de características para glibc (véase `feature_test_macros(7)`):
 
 `chroot()`:
 
@@ -48,15 +48,15 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 ## Descripción
 
-`chroot()` cambia el directorio raíz del proceso invocante a lo especificado en `path`. Este directorio se utilizará para los nombres de ruta que comienzan con `/`. El directorio raíz es heredado por todos los niños del proceso invocante.
+`chroot()` cambia el directorio raíz del proceso invocante a lo especificado en `path`. Este directorio se utilizará para los nombres de ruta que comienzan con `/`. Todos los procesos hijo del invocante heredan el directorio raíz.
 
 Sólo un proceso privilegiado (Linux: uno con la capacidad `CAP_SYS_CHROOT` en su espacio de nombres de usuario) puede llamar a `chroot()`.
 
-Esta llamada cambia un ingrediente en el proceso de resolución de patno y no hace nada más. En particular, no se pretende utilizar para ningún tipo de propósito de seguridad, ni para lijar completamente un proceso ni restringir llamadas al sistema de archivos. En el pasado, `chroot()` ha sido utilizado por daemons para restringirse antes de pasar caminos suministrados por usuarios no confiados a llamadas al sistema como `open(2)`. Sin embargo, si una carpeta se mueve fuera del directorio La forma más fácil de hacer es `chdir(2)` al directorio de movimiento a seguir, esperar a que se mueva hacia fuera, y luego abrir un camino como ..`/../../etc/passwd.`
+Esta llamada modifica un elemento del proceso de resolución de nombres de ruta y no hace nada más. En particular, no está destinada a ningún propósito de seguridad, ni a aislar completamente un proceso ni a restringir las llamadas al sistema de archivos. En el pasado, los demonios usaban `chroot()` para restringirse antes de pasar rutas proporcionadas por usuarios no fiables a llamadas al sistema como `open(2)`. Sin embargo, si se mueve un directorio fuera del árbol chroot, un atacante puede aprovecharlo para salir también de él. El original describe como ejemplo cambiar al directorio que va a moverse mediante `chdir(2)`, esperar a que se mueva al exterior y abrir una ruta relativa como `../../../etc/passwd`.
 
-Una variación ligeramente más difícil también funciona en algunas circunstancias si `chdir(2)` no está permitido. Si un daemon permite que se especifique un "director de raíz", eso significa generalmente que si desea evitar que los usuarios remotos accedan a archivos fuera del directorio chroot, debe asegurarse de que las carpetas nunca se mueven fuera de él.
+Una variación ligeramente más difícil también funciona en algunas circunstancias si `chdir(2)` no está permitido. Si un daemon permite que se especifique un «directorio chroot», eso significa generalmente que si desea evitar que los usuarios remotos accedan a archivos fuera del directorio chroot, debe asegurarse de que las carpetas nunca se mueven fuera de él.
 
-Esta llamada no cambia el directorio de trabajo actual, de modo que después de la llamada '`.`' pueda estar fuera del árbol arraigado en '`/`'. En particular, el superusuario puede escapar de una "caja de la cárcel" haciendo:
+Esta llamada no cambia el directorio de trabajo actual, de modo que después de la llamada '`.`' pueda estar fuera del árbol arraigado en '`/`'. En particular, el superusuario puede escapar de un «entorno chroot» haciendo:
 
 ```
 mkdir foo;
@@ -80,7 +80,7 @@ Dependiendo del sistema de archivos, se pueden devolver otros errores. A continu
 
 `EFAULT`
 
-: `path` puntos fuera de su espacio de dirección accesible.
+: `path` apunta fuera del espacio de direcciones accesible del proceso.
 
 `EIO`
 
@@ -100,7 +100,7 @@ Dependiendo del sistema de archivos, se pueden devolver otros errores. A continu
 
 `ENOMEM`
 
-: La memoria del núcleo insuficiente estaba disponible.
+: No había suficiente memoria del kernel disponible.
 
 `ENOTDIR`
 
@@ -120,9 +120,9 @@ SVr4, 4.4BSD, SUSv1 (marcado TO BE `WITHDRAWN`), SUSv2 (marcado `LEGACY`). Esta 
 
 ## Notas
 
-Un proceso de niño creado a través de `fork(2)` hereda el directorio raíz de su padre. El directorio raíz se deja sin cambios por `execve(2)`.
+Un proceso hijo creado mediante `fork(2)` hereda el directorio raíz de su padre. `execve(2)` no modifica ese directorio.
 
-El enlace simbólico mágico, `/proc/`pid`/root`, se puede utilizar para descubrir el directorio raíz de un proceso; véase `proc(5)` para más detalles.
+El enlace simbólico mágico, `/proc/<pid>/root`, se puede utilizar para descubrir el directorio raíz de un proceso; véase `proc(5)` para más detalles.
 
 FreeBSD tiene una llamada más fuerte al sistema `jail()`.
 

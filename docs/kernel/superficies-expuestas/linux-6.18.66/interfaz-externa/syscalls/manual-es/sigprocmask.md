@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/sigprocmask.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2005, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -18,7 +18,9 @@ Biblioteca C estándar (`libc`, `-lc`)
 
 ## Sinopsis
 
-#include Identificacional.h
+```
+#include <signal.h>
+```
 
 ```
 /* Prototype for the glibc wrapper function */
@@ -47,7 +49,7 @@ int syscall(SYS_rt_sigprocmask, int how,
                            old_kernel_sigset_t *_Nullable oldset);
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
+Requisitos de macros de prueba de características para glibc (véase `feature_test_macros(7)`):
 
 `sigprocmask()`:
 
@@ -59,7 +61,7 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 ## Descripción
 
-`sigprocmask()` se utiliza para buscar y/o cambiar la máscara de señal del hilo invocante. La máscara de señal es el conjunto de señales cuya entrega está bloqueada actualmente para el callador (ver también `signal(7)` para más detalles).
+`sigprocmask()` se utiliza para consultar o modificar (o ambas cosas) la máscara de señales del hilo invocante. La máscara de señales es el conjunto de señales cuya entrega está actualmente bloqueada para el invocante (ver también `signal(7)` para más detalles).
 
 El comportamiento de la llamada depende del valor de `how`, como sigue.
 
@@ -73,13 +75,13 @@ El comportamiento de la llamada depende del valor de `how`, como sigue.
 
 `SIG_SETMASK`
 
-: El conjunto de señales bloqueadas se establece en el argumento `set`.
+: El conjunto de señales bloqueadas se sustituye por el indicado en `set`.
 
-Si `oldset` no es-`NULL`, el valor anterior de la máscara de señal se almacena en `oldset`.
+Si `oldset` no es `NULL`, el valor anterior de la máscara de señal se almacena en `oldset`.
 
 Si `set` es `NULL`, entonces la máscara de señal no se cambia (es decir, `how` es ignorada), pero el valor actual de la máscara de señal se devuelve en `oldset` (si no es `NULL`).
 
-En `sigsetops(3)` se describe un conjunto de funciones para modificar e inspeccionar variables de tipo `sigset_t` ("grupos de firma").
+En `sigsetops(3)` se describe un conjunto de funciones para modificar e inspeccionar variables de tipo `sigset_t` («conjuntos de señales»).
 
 El uso de `sigprocmask()` no se especifica en un proceso multihilo; véase `pthread_sigmask(3)`.
 
@@ -91,23 +93,23 @@ El uso de `sigprocmask()` no se especifica en un proceso multihilo; véase `pthr
 
 `EFAULT`
 
-: El argumento `set` o `oldset` apunta fuera del espacio de dirección asignado del proceso.
+: El argumento `set` u `oldset` apunta fuera del espacio de direcciones asignado al proceso.
 
 `EINVAL`
 
-: O el valor especificado en `how` fue inválido o el kernel no soporta el tamaño que se pasa en `sigsetsize.`
+: El valor especificado en `how` no es válido o el kernel no admite el tamaño pasado en `sigsetsize`.
 
 ## Versiones
 
-### Diferencias de biblioteca/canal C
+### Diferencias entre la biblioteca C y el kernel
 
 La definición del núcleo de `sigset_t` difiere en tamaño de la utilizada por la biblioteca C. En esta página manual, la primera se denomina `kernel_sigset_t` (no obstante se llama `sigset_t` en las fuentes del núcleo).
 
-La función de envoltura glibc para `sigprocmask()` silenciosamente ignora los intentos de bloquear las dos señales en tiempo real que son usadas internamente por los `NPTL` aplicación de hilo. Véase `nptl(7)` para detalles.
+La función envoltorio `sigprocmask()` de glibc ignora silenciosamente los intentos de bloquear las dos señales en tiempo real usadas internamente por la implementación de hilos NPTL. Véase `nptl(7)` para detalles.
 
-La llamada original del sistema Linux fue nombrada `sigprocmask()`. Sin embargo, con la adición de señales en tiempo real en Linux 2.2, el tamaño fijo, 32-bito `sigset_t` (referido a como `old_kernel_sigset_t` en esta página manual) tipo apoyado por esa llamada al sistema ya no era adecuado para su propósito. `rt_sigprocmask()`, se añadió para apoyar una ampliación `sigset_t` tipo (referido a `kernel_sigset_t` en esta página manual). La nueva llamada al sistema toma un cuarto argumento, `size_t sigsetsize`, que especifica el tamaño de los bytes de la señal fija en `set` y `oldset`. Este argumento es actualmente necesario para tener un valor específico de arquitectura fija (igual a `sizeof(kernel_sigset_t)`).
+La llamada al sistema original de Linux se denominaba `sigprocmask()`. Con la incorporación de señales en tiempo real en Linux 2.2, el tipo `sigset_t` de tamaño fijo de 32 bits admitido por esa llamada (denominado `old_kernel_sigset_t` en esta página) dejó de ser suficiente. Se añadió `rt_sigprocmask()` para admitir un tipo `sigset_t` ampliado (denominado `kernel_sigset_t` en esta página). La nueva llamada recibe un cuarto argumento, `size_t sigsetsize`, que especifica el tamaño en bytes de los conjuntos de señales en `set` y `oldset`. Actualmente se exige que ese argumento tenga un valor fijo específico de la arquitectura, igual a `sizeof(kernel_sigset_t)`.
 
-La función glibc `sigprocmask()` wrapper esconde estos detalles de nosotros, llamando transparentemente a `rt_sigprocmask()` cuando el kernel lo proporciona.
+La función envoltorio `sigprocmask()` de glibc oculta esos detalles e invoca transparentemente `rt_sigprocmask()` cuando el kernel la proporciona.
 
 ## Estándares
 
@@ -123,7 +125,7 @@ No es posible bloquear `SIGKILL` o `SIGSTOP`. Los intentos de hacerlo son ignora
 
 Cada uno de los hilos en un proceso tiene su propia máscara de señal.
 
-Un niño creado a través de `fork(2)` hereda una copia de la máscara de señal de su padre; la máscara de señal se conserva a través de `execve(2)`.
+Un proceso hijo creado mediante `fork(2)` hereda una copia de la máscara de señales de su padre; la máscara se conserva tras `execve(2)`.
 
 Si `SIGBUS`, `SIGFPE`, `SIGILL`, o `SIGSEGV` son generados mientras están bloqueados, el resultado no está definido, a menos que la señal haya sido generada por `kill(2)`, `sigqueue(3)`, o `raise(3)`.
 

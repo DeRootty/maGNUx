@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/setreuid.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1983-1991, The Regents of the University of California.; Copyright 2009-2015, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [BSD-4-Clause-UC](licencias/BSD-4-Clause-UC.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/setreuid.2`; SHA-256 `b11767f7a0e989cb5256c750d542c81ca
 
 ## Nombre
 
-`setreuid, setregid` - establecer real y/o efectivo usuario o grupo ID
+`setreuid, setregid` - establecer los identificadores real o efectivo (o ambos) de usuario o grupo
 
 ## Biblioteca
 
@@ -27,7 +27,7 @@ int setreuid(uid_t ruid, uid_t euid);
 int setregid(gid_t rgid, gid_t egid);
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
+Requisitos de macros de prueba de características para glibc (véase `feature_test_macros(7)`):
 
 `setreuid()`, `setregid()`:
 
@@ -43,45 +43,45 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 ## Descripción
 
-`setreuid()` establece IDs de usuario reales y eficaces del proceso invocante.
+`setreuid()` establece los UID real y efectivo del proceso invocante.
 
 Proveer un valor de -1 para el ID de usuario real o efectivo obliga al sistema a dejar ese ID sin cambios.
 
-Los procesos no privilegiados sólo pueden configurar el ID de usuario eficaz en el ID de usuario real, el ID de usuario eficaz o el ID de usuario guardado.
+Los procesos no privilegiados solo pueden establecer el UID efectivo al valor del UID real, efectivo o guardado.
 
-Los usuarios no privilegiados sólo pueden configurar el ID de usuario real al ID de usuario real o al ID de usuario eficaz.
+Los usuarios no privilegiados solo pueden establecer el UID real al valor del UID real o efectivo.
 
-Si se establece el ID de usuario real (es decir, `ruid` no es -1) o el ID de usuario eficaz se establece en un valor no igual al ID de usuario real anterior, el set-user-ID se establecerá en el nuevo ID de usuario eficaz.
+Si se establece el UID real (es decir, `ruid` no es -1) o el UID efectivo se establece a un valor distinto del UID real anterior, el UID guardado (saved set-user-ID) se establece al nuevo UID efectivo.
 
-Completamente analógicamente, `setregid()` establece ID de grupo real y efectivo del proceso invocante, y todo lo anterior sostiene con "grupo" en lugar de "usuario".
+De manera completamente análoga, `setregid()` establece los GID real y efectivo del proceso invocante, y todo lo anterior es aplicable sustituyendo «usuario» por «grupo».
 
 ## Valor de retorno
 
 En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
 
-`Note`: hay casos en los que `setreuid()` puede fallar incluso cuando el callador es `UID` 0; es un grave error de seguridad para omitir la comprobación para un retorno de fallos de `setreuid()`.
+**Nota:** hay casos en que `setreuid()` puede fallar incluso cuando el invocante tiene UID 0; omitir la comprobación de un retorno de fallo de `setreuid()` constituye un grave error de seguridad.
 
 ## Errores
 
 `EAGAIN`
 
-: La llamada cambiaría el verdadero `UID` del callador (es decir, `ruid` no coincide con el verdadero `UID` del callador), pero hubo un fallo temporal al asignar las estructuras de datos necesarias del núcleo.
+: La llamada cambiaría el UID real del invocante (es decir, `ruid` no coincide con su UID real), pero hubo un fallo temporal al asignar las estructuras de datos necesarias del kernel.
 
 `EAGAIN`
 
-: `ruid` no coincide con el verdadero `UID` del callador y esta llamada traería el número de procesos pertenecientes al verdadero ID de usuario `ruid` sobre el límite de recursos `RLIMIT_NPROC` del caller. Desde Linux 3.1, este caso de error ya no ocurre (pero las aplicaciones robustas deben comprobar por este error); vea la descripción de `EAGAIN` en `execve(2)`.
+: `ruid` no coincide con el UID real del invocante y la llamada haría que el número de procesos con UID real `ruid` superase el límite de recursos `RLIMIT_NPROC` del invocante. Desde Linux 3.1 ya no se produce este caso de error (pero las aplicaciones robustas deberían comprobarlo); véase la descripción de `EAGAIN` en `execve(2)`.
 
 `EINVAL`
 
-: Uno o más de los ID de usuario o grupo de destino no es válido en este espacio de nombres de usuario.
+: Uno o más identificadores de usuario o grupo de destino no son válidos en este espacio de nombres de usuario.
 
 `EPERM`
 
-: El proceso invocante no es privilegiado (en Linux, no tiene la capacidad necesaria en su espacio de nombres de usuario: `CAP_SETUID` en el caso de `setreuid()`, o `CAP_SETGID` en el caso de `setregid()`) y un cambio distinto de (i) intercambio del ID de usuario efectivo (grupo) con el ID de usuario real (grupo) guardado, o (ii) establecer uno al valor del otro o (iii) establecer el valor efectivo (grupo) ID de ID para establecer el ID especificado.
+: El proceso invocante no tiene privilegios (en Linux, carece de la capacidad necesaria en su espacio de nombres de usuario: `CAP_SETUID` para `setreuid()` o `CAP_SETGID` para `setregid()`) y se especificó un cambio distinto de: (i) intercambiar el identificador de usuario (grupo) efectivo con el real; (ii) establecer uno al valor del otro; o (iii) establecer el identificador efectivo al valor del UID (GID) guardado.
 
 ## Versiones
 
-`POSIX.1` no especifica todos los cambios `UID` que Linux permite un proceso no privatizado.Para `setreuid()`, el ID de usuario eficaz puede ser hecho igual que el ID de usuario real o el ID de usuario guardado, y no es especificado si los procesos no privatizados pueden establecer el ID de usuario real, el ID de usuario efectivo o el ID de usuario guardado. Para `setregid()`, el ID de grupo real puede cambiarse al valor del set-group-ID guardado, y el ID de grupo efectivo puede cambiarse al valor del ID de grupo real o del conjunto-ID guardado. Los detalles precisos de lo que se permite cambiar el ID varían en las implementaciones.
+POSIX.1 no especifica todos los cambios de UID que Linux permite a un proceso no privilegiado. Para `setreuid()`, el UID efectivo puede igualarse al UID real o guardado, y no se especifica si los procesos no privilegiados pueden establecer el UID real al valor del UID real, efectivo o guardado. Para `setregid()`, el GID real puede cambiarse al GID guardado y el GID efectivo puede cambiarse al GID real o guardado. Los detalles precisos de los cambios permitidos varían entre implementaciones.
 
 `POSIX.1` no hace ninguna especificación sobre el efecto de estas llamadas en el set-user-ID guardado y set-group-ID guardado.
 
@@ -93,13 +93,13 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `POSIX.1`-2001, 4.3BSD (primero aparecido en 4.2BSD).
 
-Es posible establecer el ID de usuario eficaz (grupo) al set-user-ID guardado (configurado-grupo-ID) ya que Linux 1.1.37 (1.1.38).
+Es posible establecer el UID (GID) efectivo al UID (GID) guardado desde Linux 1.1.37 (1.1.38), respectivamente.
 
-Las llamadas originales de Linux `setreuid()` y `setregid()` solo soportaban 16-bit IDs de usuario y grupo. Posteriormente, Linux 2.4 agregó `setreuid32()` y `setregid32()`, apoyando 32-bit IDs. Las funciones glibc `setreuid()` y `setregid()` envolvper transparentemente se ocupan de las variaciones en las versiones del kernel.
+Las llamadas al sistema originales `setreuid()` y `setregid()` de Linux solo admitían identificadores de usuario y grupo de 16 bits. Linux 2.4 añadió `setreuid32()` y `setregid32()` para admitir identificadores de 32 bits. Las funciones envoltorio de glibc `setreuid()` y `setregid()` gestionan transparentemente estas variaciones entre versiones del kernel.
 
-### Diferencias de biblioteca/canal C
+### Diferencias entre la biblioteca C y el kernel
 
-A nivel del núcleo, los IDs de usuario y los IDs de grupo son un atributo per-thread. Sin embargo, `POSIX` requiere que todos los hilos en un proceso compartan las mismas credenciales. La implementación de hilo `NPTL` maneja los requisitos `POSIX` proporcionando funciones de envoltura para las diversas llamadas al sistema que cambian el proceso UIDs y GIDs. Estas funciones de envoltura (incluyendo las de `setreuid()` y `setregid()`) emplean una técnica basada en la señal para asegurar que cuando un hilo cambia las credenciales, todos los demás hilos del proceso también cambian sus credenciales. Para más información, consulte `nptl(7)`.
+En el kernel, los identificadores de usuario y grupo son atributos de cada hilo. Sin embargo, POSIX exige que todos los hilos de un proceso compartan las mismas credenciales. NPTL satisface ese requisito mediante funciones envoltorio para las distintas llamadas al sistema que modifican los UID y GID de los procesos. Dichos envoltorios (incluidos los de `setreuid()` y `setregid()`) utilizan una técnica basada en señales para garantizar que cuando un hilo cambia sus credenciales, todos los demás hilos del proceso también las cambien. Véase `nptl(7)`.
 
 ## Véase también
 

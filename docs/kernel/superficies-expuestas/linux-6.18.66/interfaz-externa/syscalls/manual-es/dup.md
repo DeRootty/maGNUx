@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/dup.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1992, Drew Eckhardt <drew@cs.colorado.edu>; Copyright 2005-2014, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -39,25 +39,25 @@ int dup3(int oldfd, int newfd, int flags);
 
 ## Descripción
 
-La llamada `dup()` sistema asigna un nuevo descriptor de archivos que se refiere a la misma descripción de archivos abiertos como el descriptor `oldfd`. (Para una explicación de descripciones de archivos abiertos, consulte `open(2)`.) El nuevo número de descriptor de archivos está garantizado que es el descriptor de archivos más bajo número que no se utilizó en el proceso invocante.
+La llamada al sistema `dup()` asigna un nuevo descriptor de archivo que se refiere a la misma descripción de archivo abierto que `oldfd` (véase `open(2)` para una explicación). Se garantiza que el número del nuevo descriptor es el menor número de descriptor que no estaba en uso en el proceso invocante.
 
-Después de un retorno exitoso, los descriptores antiguos y nuevos de archivos pueden ser utilizados invariablemente. Como los dos descriptores de archivo se refieren a la misma descripción de archivo abierto, comparten indicadores de compensación de archivos y estado de archivo; por ejemplo, si el desplazamiento del archivo se modifica utilizando `lseek(2)` en uno de los descriptores de archivos, el offset también se cambia para el otro descriptor de archivo.
+Tras un retorno exitoso, los descriptores antiguo y nuevo pueden utilizarse indistintamente. Como se refieren a la misma descripción de archivo abierto, comparten el desplazamiento en el archivo y los indicadores de estado del archivo; por ejemplo, si se modifica el desplazamiento mediante `lseek(2)` en uno de los descriptores, también cambia para el otro.
 
-Los dos descriptores de archivos no comparten indicadores descriptoras de archivos (el indicador de close-on-exec). La indicador de close-on-exec (`FD_CLOEXEC`; ver `fcntl(2)`) para el descriptor duplicado está apagado.
+Los dos descriptores no comparten los indicadores del descriptor (el indicador close-on-exec). El indicador close-on-exec (`FD_CLOEXEC`; véase `fcntl(2)`) está desactivado para el descriptor duplicado.
 
 ### `dup2()`
 
-La llamada al sistema `dup2()` realiza la misma tarea que `dup()`, pero en lugar de utilizar el descriptor de archivos no utilizado más bajo numerado, utiliza el número descriptor de archivo especificado en `newfd`. En otras palabras, el descriptor de archivos `newfd` se ajusta de modo que ahora se refiere a la misma descripción de archivo abierto que `oldfd`.
+La llamada al sistema `dup2()` realiza la misma tarea que `dup()`, pero en lugar de utilizar el descriptor de archivo no utilizado de menor número, utiliza el número descriptor de archivo especificado en `newfd`. En otras palabras, el descriptor de archivos `newfd` se ajusta de modo que ahora se refiere a la misma descripción de archivo abierto que `oldfd`.
 
 Si el descriptor de archivos `newfd` estaba previamente abierto, se cierra antes de ser reutilizado; el cierre se realiza en silencio (es decir, cualquier error durante el cierre no se reporta por `dup2()`).
 
-Los pasos de cierre y reutilización del descriptor de archivos `newfd` se realizan `atomically`. Esto es importante, porque tratar de implementar la funcionalidad equivalente utilizando `close(2)` y `dup()` estaría sujeto a condiciones de carrera, por las cuales `newfd` podría ser reutilizado entre los dos pasos. Tal reutilización podría ocurrir porque el programa principal es interrumpido por un manipulador de señal que asigna un descriptor de archivos, o porque un hilo paralelo asigna un descriptor de archivo.
+Los pasos de cierre y reutilización del descriptor `newfd` se realizan atómicamente. Esto es importante, porque tratar de implementar la funcionalidad equivalente utilizando `close(2)` y `dup()` estaría sujeto a condiciones de carrera, por las cuales `newfd` podría ser reutilizado entre los dos pasos. Tal reutilización podría ocurrir porque el programa principal es interrumpido por un manejador de señales que asigna un descriptor de archivos, o porque un hilo paralelo asigna un descriptor de archivo.
 
 Observe los siguientes puntos:
 
 •
 
-: Si `oldfd` no es un descriptor de archivos válido, entonces la llamada falla, y `newfd` no está cerrada.
+: Si `oldfd` no es un descriptor de archivos válido, entonces la llamada falla, y `newfd` no se cierra.
 
 •
 
@@ -69,7 +69,7 @@ Observe los siguientes puntos:
 
 •
 
-: El callador puede forzar el indicador de close-on-exec para ser configurada para el nuevo descriptor de archivos especificando `O_CLOEXEC` en `flags`. Ver la descripción de la misma indicador en `open(2)` por razones por las que esto puede ser útil.
+: El invocante puede forzar que se establezca el indicador close-on-exec para el nuevo descriptor de archivo especificando `O_CLOEXEC` en `flags`. Véase la descripción del mismo indicador en `open(2)` para conocer su utilidad.
 
 •
 
@@ -107,11 +107,11 @@ En caso de éxito, estas llamadas de sistema devuelven el nuevo descriptor de ar
 
 `EMFILE`
 
-: Se ha alcanzado el límite de procesamiento por número de descriptores de archivos abiertos (véase la discusión de `RLIMIT_NOFILE` en `getrlimit(2)`).
+: Se ha alcanzado el límite por proceso del número de descriptores de archivo abiertos (véase la discusión de `RLIMIT_NOFILE` en `getrlimit(2)`).
 
 `ENOMEM`
 
-: La memoria del núcleo insuficiente estaba disponible.
+: No había suficiente memoria del kernel disponible.
 
 ## Estándares
 
@@ -131,9 +131,9 @@ En caso de éxito, estas llamadas de sistema devuelven el nuevo descriptor de ar
 
 ## Notas
 
-El error devuelto por `dup2()` es diferente de que devuelto por `fcntl(`..., `F_DUPFD`, ...`)` cuando `newfd` está fuera de rango. En algunos sistemas, `dup2()` también a veces regresa `EINVAL` como `F_DUPFD`.
+El error devuelto por `dup2()` difiere del devuelto por `fcntl(..., F_DUPFD, ...)` cuando `newfd` está fuera de rango. En algunos sistemas, `dup2()` también devuelve a veces `EINVAL`, como `F_DUPFD`.
 
-Si `newfd` estaba abierto, se pierden errores que habrían sido reportados en `close(2)` tiempo. Si esto es de interés, entonces—a menos que el programa esté solo-aprobado y no asigne descriptores de archivos en controladores de señal—el enfoque correcto no es cerrar `newfd` antes de llamar `dup2()`, debido a la condición de carrera descrita anteriormente. En lugar, codigo algo como lo siguiente podría ser usado:
+Si `newfd` estaba abierto, se pierden los errores que se habrían notificado al cerrarlo mediante `close(2)`. Si esto es motivo de preocupación —salvo que el programa tenga un solo hilo y no asigne descriptores de archivo en manejadores de señales— lo correcto es no cerrar `newfd` antes de llamar a `dup2()`, debido a la condición de carrera descrita anteriormente. En su lugar podría utilizarse código como el siguiente:
 
 ```
 /* Obtain a duplicate of 'newfd' that can subsequently

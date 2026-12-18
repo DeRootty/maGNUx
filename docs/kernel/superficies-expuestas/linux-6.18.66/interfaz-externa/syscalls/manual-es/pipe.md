@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/pipe.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2005-2008, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/pipe.2`; SHA-256 `5487e60b12c4bc629dd4299c7778278a76a56
 
 ## Nombre
 
-`pipe, pipe2` - crear tubo
+`pipe, pipe2` - crear una tubería
 
 ## Biblioteca
 
@@ -55,9 +55,9 @@ struct fd_pair pipe(void);
 
 ## Descripción
 
-`pipe()` crea una tubería, un canal de datos unidireccional que se puede utilizar para la comunicación entre procesos. `pipefd` se utiliza para devolver dos descriptores de archivos que se refieren a los extremos de la tubería. `pipefd[0]` se refiere al final de lectura de la tubería. `pipefd[1]` se refiere al final de la tubería. Los datos escritos al final de la tubería se amortiguan por el núcleo hasta que se lee desde el extremo de la tubería. Para más detalles, consulte `pipe(7)`.
+`pipe()` crea una tubería, un canal de datos unidireccional que se puede utilizar para la comunicación entre procesos. El array `pipefd` devuelve dos descriptores de archivo que se refieren a los extremos de la tubería. `pipefd[0]` se refiere al extremo de lectura y `pipefd[1]` al extremo de escritura. El kernel almacena en un búfer los datos escritos por el extremo de escritura hasta que se leen por el extremo de lectura. Para más detalles, consulte `pipe(7)`.
 
-Si `flags` es 0, entonces `pipe2()` es el mismo que `pipe()`. Los siguientes valores pueden ser combinado mediante OR bit a bit en `flags` para obtener diferentes comportamientos:
+Si `flags` es 0, entonces `pipe2()` es el mismo que `pipe()`. Los siguientes valores pueden combinarse mediante OR bit a bit en `flags` para obtener diferentes comportamientos:
 
 `O_CLOEXEC`
 
@@ -65,7 +65,7 @@ Si `flags` es 0, entonces `pipe2()` es el mismo que `pipe()`. Los siguientes val
 
 `O_DIRECT` (desde Linux 3.4)
 
-: Cree una tubería que realice I/O en modo "paquete". Cada `write(2)` a la tubería se trata como un paquete separado, y `read(2)`s de la tubería leerán un paquete a la vez. Tenga en cuenta los siguientes puntos:
+: Crea una tubería que realiza E/S en modo «paquete». Cada `write(2)` en la tubería se trata como un paquete separado, y cada `read(2)` lee un paquete a la vez. Tenga en cuenta los siguientes puntos:
 
 •
 
@@ -77,19 +77,19 @@ Si `flags` es 0, entonces `pipe2()` es el mismo que `pipe()`. Los siguientes val
 
 •
 
-: No se admiten paquetes de longitud cero. (A `read(2)` que especifica un tamaño de buffer de cero es un no-op, y devuelve 0.)
+: No se admiten paquetes de longitud cero. (Una llamada a `read(2)` con tamaño de búfer cero no realiza ninguna operación y devuelve 0.)
 
 : Los núcleos más antiguos que no soportan esta indicador lo indicarán a través de un error `EINVAL`.
 
-: Desde Linux 4.5, es posible cambiar la configuración `O_DIRECT` de un descriptor de ficheros de tubo utilizando `fcntl(2)`.
+: Desde Linux 4.5, es posible cambiar la configuración `O_DIRECT` de un descriptor de archivo de la tubería utilizando `fcntl(2)`.
 
 `O_NONBLOCK`
 
-: Establecer el indicador de estado de archivo `O_NONBLOCK` en las descripciones de archivos abiertas a las que se refieren los nuevos descriptores de archivo. Usar esta indicador guarda llamadas adicionales a `fcntl(2)` para lograr el mismo resultado.
+: Establecer el indicador de estado de archivo `O_NONBLOCK` en las descripciones de archivos abiertas a las que se refieren los nuevos descriptores de archivo. Usar este indicador evita llamadas adicionales a `fcntl(2)` para obtener el mismo resultado.
 
 `O_NOTIFICATION_PIPE`
 
-: Desde Linux 5.8, el mecanismo de notificación general se construye en la parte superior de la tubería donde los empalmes del núcleo notifican mensajes en tuberías abiertas por espacio de usuario. El propietario de la tubería tiene que indicar al núcleo qué fuentes de eventos para observar y filtros también se pueden aplicar para seleccionar qué subevents deben ser colocados en la tubería.
+: Desde Linux 5.8, el mecanismo general de notificación se construye sobre las tuberías: el kernel inserta mensajes de notificación mediante splice en tuberías abiertas desde espacio de usuario. El propietario debe indicar al kernel qué fuentes de eventos observar; también se pueden aplicar filtros para seleccionar qué subeventos deben introducirse en la tubería.
 
 ## Valor de retorno
 
@@ -109,7 +109,7 @@ En Linux (y otros sistemas), `pipe()` no modifica `pipefd` en fallo. Un requisit
 
 `EMFILE`
 
-: Se ha alcanzado el límite de procesamiento por número de descriptores de archivos abiertos.
+: Se ha alcanzado el límite por proceso del número de descriptores de archivo abiertos.
 
 `ENFILE`
 
@@ -117,15 +117,15 @@ En Linux (y otros sistemas), `pipe()` no modifica `pipefd` en fallo. Un requisit
 
 `ENFILE`
 
-: Se ha alcanzado el límite duro del usuario en memoria que se puede asignar para tuberías y el callador no es privilegiado; véase `pipe(7)`.
+: Se ha alcanzado el límite duro del usuario en memoria que se puede asignar para tuberías y el invocante no tiene privilegios; véase `pipe(7)`.
 
 `ENOPKG`
 
-: (`pipe2()`) `O_NOTIFICATION_PIPE` fue aprobada en `flags` y el soporte para notificaciones (`CONFIG_WATCH_QUEUE`) no se compiló en el núcleo.
+: (`pipe2()`) se pasó `O_NOTIFICATION_PIPE` en `flags` y el soporte para notificaciones (`CONFIG_WATCH_QUEUE`) no se compiló en el núcleo.
 
 ## Versiones
 
-El Sistema V `ABI` en algunas arquitecturas permite el uso de más de un registro para devolver múltiples valores; varias arquitecturas (nombre, Alpha, IA-64, `MIPS`, SuperH, y `SPARC`/`SPARC64`) (ab) usan esta función para implementar la llamada al sistema `pipe()` de una manera funcional: la llamada no toma ningún argumento y devuelve un par de descriptores de archivo. La función glibc `pipe()` wrapper se ocupa de manera transparente de esto. Vea `syscall(2)` para información sobre registros utilizados para almacenar el segundo descriptor de archivos.
+La ABI System V permite en algunas arquitecturas usar más de un registro para devolver varios valores. Varias arquitecturas (Alpha, IA-64, MIPS, SuperH y SPARC/SPARC64) aprovechan esta característica para implementar la syscall `pipe()` de forma funcional: no recibe argumentos y, en caso de éxito, devuelve un par de descriptores de archivo. El envoltorio `pipe()` de glibc gestiona esta diferencia de forma transparente. Véase `syscall(2)` para información sobre los registros empleados para almacenar el segundo descriptor.
 
 ## Estándares
 
@@ -143,7 +143,7 @@ El Sistema V `ABI` en algunas arquitecturas permite el uso de más de un registr
 
 ## Ejemplos
 
-El siguiente programa crea una tubería, y luego `fork(2)`s para crear un proceso infantil; el niño hereda un conjunto duplicado de descriptores de archivos que se refieren a la misma tubería. Después de la `fork(2)`, cada proceso cierra el archivo descriptores que no necesita para la tubería (ver `pipe(7)`). El padre escribe la cadena contenida en el argumento de línea de comando del programa a la tubería, y el niño lee esta cadena por un tiempo
+El programa siguiente crea una tubería y después llama a `fork(2)` para crear un proceso hijo; este hereda un conjunto duplicado de descriptores de archivo que se refieren a la misma tubería. Tras `fork(2)`, cada proceso cierra los descriptores que no necesita para la tubería (véase `pipe(7)`). El padre escribe en la tubería la cadena del argumento de línea de comandos del programa; el hijo la lee de la tubería byte a byte y la reproduce en la salida estándar.
 
 ### Código fuente del programa
 
