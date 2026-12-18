@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (18-12-2026):** [341 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 160 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (18-12-2026):** [345 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 156 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -267,8 +267,8 @@
 | [getcwd.3](getcwd.md) | [roff](original/getcwd.3) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [mq_notify.3](mq_notify.md) | [roff](original/mq_notify.3) | Borrador automático íntegro |
 | [mq_open.3](mq_open.md) | [roff](original/mq_open.3) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
-| [mq_receive.3](mq_receive.md) | [roff](original/mq_receive.3) | Borrador automático íntegro |
-| [mq_send.3](mq_send.md) | [roff](original/mq_send.3) | Borrador automático íntegro |
+| [mq_receive.3](mq_receive.md) | [roff](original/mq_receive.3) | Cotejo directo completo por asistente; revisión humana pendiente |
+| [mq_send.3](mq_send.md) | [roff](original/mq_send.3) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [mq_unlink.3](mq_unlink.md) | [roff](original/mq_unlink.3) | Cotejo directo completo por asistente; revisión humana pendiente |
 
 ## Constantes y tipos: páginas adicionales (241)
@@ -281,7 +281,7 @@
 | [ioctl_kd.2](ioctl_kd.md) | [roff](original/ioctl_kd.2) | Borrador íntegro; 7 pasajes corregidos en cotejo parcial |
 | [ioctl_vt.2](ioctl_vt.md) | [roff](original/ioctl_vt.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [F_DUPFD.2const](F_DUPFD.md) | [roff](original/F_DUPFD.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [F_GET_RW_HINT.2const](F_GET_RW_HINT.md) | [roff](original/F_GET_RW_HINT.2const) | Borrador automático íntegro |
+| [F_GET_RW_HINT.2const](F_GET_RW_HINT.md) | [roff](original/F_GET_RW_HINT.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [F_GET_SEALS.2const](F_GET_SEALS.md) | [roff](original/F_GET_SEALS.2const) | Borrador automático íntegro |
 | [F_GETDELEG.2const](F_GETDELEG.md) | [roff](original/F_GETDELEG.2const) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [F_GETFD.2const](F_GETFD.md) | [roff](original/F_GETFD.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -289,7 +289,7 @@
 | [F_GETLEASE.2const](F_GETLEASE.md) | [roff](original/F_GETLEASE.2const) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [F_GETPIPE_SZ.2const](F_GETPIPE_SZ.md) | [roff](original/F_GETPIPE_SZ.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [F_GETSIG.2const](F_GETSIG.md) | [roff](original/F_GETSIG.2const) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
-| [F_NOTIFY.2const](F_NOTIFY.md) | [roff](original/F_NOTIFY.2const) | Borrador automático íntegro |
+| [F_NOTIFY.2const](F_NOTIFY.md) | [roff](original/F_NOTIFY.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [FAT_IOCTL_GET_VOLUME_ID.2const](FAT_IOCTL_GET_VOLUME_ID.md) | [roff](original/FAT_IOCTL_GET_VOLUME_ID.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [FAT_IOCTL_SET_ATTRIBUTES.2const](FAT_IOCTL_SET_ATTRIBUTES.md) | [roff](original/FAT_IOCTL_SET_ATTRIBUTES.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [FICLONE.2const](FICLONE.md) | [roff](original/FICLONE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
