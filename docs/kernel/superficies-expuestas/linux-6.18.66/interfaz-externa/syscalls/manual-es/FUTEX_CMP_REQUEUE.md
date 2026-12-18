@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/FUTEX_CMP_REQUEUE.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: Permiso literal FREELY_REDISTRIBUTABLE (original adjunto: modificación y redistribución libres; sin SPDX declarado).
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/FUTEX_CMP_REQUEUE.2const`; SHA-256 `cf6b57f957be2b
 
 ## Nombre
 
-`FUTEX_CMP_REQUEUE` - comparar a futex, despertar algunos camareros, y requeue otros
+`FUTEX_CMP_REQUEUE` - comparar un futex, despertar a algunos hilos en espera y volver a encolar a otros
 
 ## Biblioteca
 
@@ -32,15 +32,15 @@ long syscall(SYS_futex, uint32_t *uaddr, FUTEX_CMP_REQUEUE,
 
 ## Descripción
 
-Esta operación verifica primero si la ubicación `uaddr` todavía contiene el valor `val3`. Si no, la operación falla con el error `EAGAIN`. De lo contrario, la operación despierta un máximo de `val`s camareros que están esperando en el futex a `uaddr`. Si hay más que `val`s camareros, los camareros restantes se retiran de la cola de espera de la fuente futex a `uaddr` y se añaden a la cola de espera del objetivo futex a `uaddr2`. El argumento `val2` especifica un límite superior en el número de camareros que se recuestren a la futex a `uaddr2`.
+Comprueba primero si la ubicación `uaddr` aún contiene `val3`. Si no coincide, falla con `EAGAIN`. De lo contrario, despierta como máximo a `val` hilos que esperan en el futex de `uaddr`. Si hay más de `val` hilos, los restantes se retiran de la cola de espera del futex de origen (`uaddr`) y se añaden a la cola del futex de destino (`uaddr2`). El argumento `val2` establece el límite superior de hilos que se trasladan a la cola de `uaddr2`.
 
-La carga de `uaddr` es un acceso a memoria atómico (es decir, usando instrucciones de máquina atómica de la arquitectura respectiva). Esta carga, la comparación con `val3`, y la requeueización de cualquier camarero se realizan atómica y totalmente ordenada con respecto a otras operaciones en la misma palabra futex.
+La carga desde `uaddr` es un acceso atómico a memoria (mediante las instrucciones de máquina atómicas de la arquitectura correspondiente). Esta carga, la comparación con `val3` y el traslado de los hilos a la otra cola se realizan de forma atómica y con orden total respecto a las demás operaciones sobre la misma palabra futex.
 
-Valores típicos para especificar `val` son 0 o 1(Hablando `val` como `INT_MAX` no es útil, porque haría el `FUTEX_CMP_REQUEUE` operación equivalente a `FUTEX_WAKE(2const)`.) El valor límite especificado a través de `val2` es típicamente 1 o `INT_MAX`(Hablando `val2` como 0 no es útil, porque haría el `FUTEX_CMP_REQUEUE` operación equivalente a `FUTEX_WAKE(2const)`.)
+Los valores habituales de `val` son 0 o 1. (Especificar `INT_MAX` para `val` no resulta útil, porque haría que `FUTEX_CMP_REQUEUE` fuese equivalente a `FUTEX_WAKE(2const)`). El límite indicado por `val2` suele ser 1 o `INT_MAX`. (Indicar 0 en `val2` tampoco resulta útil por la misma equivalencia).
 
-La operación `FUTEX_CMP_REQUEUE` se agregó como un reemplazo para el anterior `FUTEX_REQUEUE(2const)`. La diferencia es que el cheque del valor a `uaddr` se puede utilizar para asegurar que la requeuedo sólo ocurre en ciertas condiciones, lo que permite evitar las condiciones de carrera en ciertos casos de uso.
+La operación `FUTEX_CMP_REQUEUE` se agregó como un reemplazo para el anterior `FUTEX_REQUEUE(2const)`. La diferencia es que la comprobación del valor de `uaddr` permite asegurar que el traslado a otra cola solo ocurra bajo determinadas condiciones, evitando así condiciones de carrera en ciertos casos de uso.
 
-Tanto `FUTEX_REQUEUE(2const)` como `FUTEX_CMP_REQUEUE` pueden utilizarse para evitar despertar "debajo de la manada" que podrían ocurrir cuando se utiliza `FUTEX_WAKE(2const)` en casos en los que todos los camareros que se despertan necesitan adquirir otro futex. Considere el siguiente escenario, donde múltiples hilos de camarero están esperando en B, una cola de espera implementada utilizando un futex:
+Tanto `FUTEX_REQUEUE(2const)` como `FUTEX_CMP_REQUEUE` permiten evitar el despertar masivo de hilos (problema de la estampida, thundering herd) que podría producirse con `FUTEX_WAKE(2const)` cuando todos los hilos despertados necesitan adquirir otro futex. Considérese este escenario, donde varios hilos esperan en B, una cola de espera implementada mediante un futex:
 
 ```
 lock(A)
@@ -55,13 +55,13 @@ while (!check_value(V)) {
 unlock(A);
 ```
 
-Si un hilo de vela utilizado `FUTEX_WAKE(2const)`, entonces todos los camareros esperando en B serían despertados, y todos ellos intentarían adquirir bloqueo A. Sin embargo, despertar todos los hilos de esta manera sería inútil porque todos excepto uno de los hilos bloquearía inmediatamente en el bloqueo A de nuevo. Por el contrario, una operación de requeo despierta sólo un camarero y mueve los otros camareros para bloquear A, y cuando el camarero despertador siguiente puede abrir.
+Si el hilo que despierta a los demás utilizara `FUTEX_WAKE(2const)`, se despertarían todos los hilos que esperan en B y todos intentarían adquirir el bloqueo A. Despertarlos así sería inútil porque todos salvo uno volverían a bloquearse inmediatamente al intentar adquirir A. En cambio, una operación de traslado a otra cola despierta a un único hilo y traslada a los demás a la cola del bloqueo A. Cuando el hilo despertado libera A, puede continuar el siguiente.
 
 ## Valor de retorno
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
-En caso de éxito, `FUTEX_CMP_REQUEUE` devuelve el número total de camareros que fueron despertados o recueued a la futex para la palabra futex `uaddr2`. Si este valor es mayor que `val`, entonces la diferencia es el número de camareros recueued a la futex para la palabra futex en `uaddr2`.
+En caso de éxito, `FUTEX_CMP_REQUEUE` devuelve el total de hilos despertados o trasladados a la cola del futex correspondiente a la palabra de `uaddr2`. Si es mayor que `val`, la diferencia es el número de hilos trasladados a la cola del futex de `uaddr2`.
 
 ## Errores
 
@@ -73,15 +73,15 @@ Vea `futex(2)`.
 
 `EFAULT`
 
-: `uaddr2` no apuntaba a una dirección de usuario-espacio válida.
+: `uaddr2` no apuntaba a una dirección válida del espacio de usuario.
 
 `EINVAL`
 
-: `uaddr2` no apunta a un objeto válido, es decir, la dirección no es de cuatro bytes.
+: `uaddr2` no apunta a un objeto válido, es decir, la dirección no está alineada a cuatro bytes.
 
 `EINVAL`
 
-: El núcleo detectó una incoherencia entre el estado usuario-espacio a `uaddr` y el estado del núcleo, es decir, detectó un camarero que espera en `FUTEX_LOCK_PI(2const)` o `FUTEX_LOCK_PI2(2const)` en `uaddr`.
+: El kernel detectó una incoherencia entre el estado del espacio de usuario en `uaddr` y el estado del kernel; concretamente, detectó un hilo que espera en `uaddr` mediante `FUTEX_LOCK_PI(2const)` o `FUTEX_LOCK_PI2(2const)`.
 
 ## Estándares
 

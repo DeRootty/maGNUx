@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/PR_RISCV_SET_ICACHE_FLUSH_CTX.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2024, Rivos, Inc.; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/PR_RISCV_SET_ICACHE_FLUSH_CTX.2const`; SHA-256 `67
 
 ## Nombre
 
-`PR_RISCV_SET_ICACHE_FLUSH_CTX` - instrucciones de conmutación de icache activables en el espacio de usuario
+`PR_RISCV_SET_ICACHE_FLUSH_CTX` - habilitar o deshabilitar instrucciones de vaciado de la caché de instrucciones en espacio de usuario
 
 ## Biblioteca
 
@@ -34,33 +34,33 @@ El contexto y el alcance pueden ser proporcionados utilizando `ctx` y `scope` re
 
 Cuando `scope` se establece en `PR_RISCV_SCOPE_PER_PROCESS`, todos los hilos del proceso tienen permitido emitir instrucciones de vaciado de la caché de instrucciones (icache). Cuando se migra cualquier hilo del proceso, se garantiza que la icache del hart correspondiente sea coherente con el almacenamiento de instrucciones. Esto no establece garantías fuera de la migración. Si un hilo modifica una instrucción que otro hilo podría intentar ejecutar, este último aún debe emitir una instrucción de vaciado de la icache antes de intentar ejecutar la instrucción potencialmente modificada. Debe hacerlo el programa del espacio de usuario.
 
-En el contexto per-tread (es decir, `scope` se establece a `PR_RISCV_SCOPE_PER_THREAD`) sólo el hilo llamando a esta función se permite emitir instrucciones de flushing icache. Cuando el hilo se migra, el icache de la correspondiente hart se garantizará que sea consistente con el almacenamiento de instrucciones.
+En el contexto por hilo (es decir, `scope` se establece en `PR_RISCV_SCOPE_PER_THREAD`), solo el hilo que invoca la función puede emitir instrucciones de vaciado de la caché de instrucciones. Cuando se migra ese hilo, se garantiza que la caché de instrucciones del hart correspondiente sea coherente con el almacenamiento de instrucciones.
 
-En los núcleos configurados sin `SMP`, este prctl `PR_RISCV_SET_ICACHE_FLUSH_CTX` es un nop ya que las migraciones a través de harts no ocurrirán.
+En los núcleos configurados sin `SMP`, la operación `PR_RISCV_SET_ICACHE_FLUSH_CTX` de prctl no tiene efecto (nop), puesto que no se producen migraciones entre harts.
 
 Se pueden especificar los siguientes valores para `ctx`:
 
 `PR_RISCV_CTX_SW_FENCEI_ON` (desde Linux 6.10)
 
-: Permitir vallas.i en el espacio de usuario.
+: Permite `fence.i` en espacio de usuario.
 
 `PR_RISCV_CTX_SW_FENCEI_OFF` (desde Linux 6.10)
 
-: Disallow fence.i en espacio de usuario. Todos los hilos en un proceso se verá afectado cuando `scope` se establece a `PR_RISCV_SCOPE_PER_PROCESS`. Por lo tanto, hay que tomar precaución; utilizar esta indicador sólo cuando usted puede garantizar que ningún hilo en el proceso emitirá cerca.i desde este punto en adelante.
+: Prohíbe `fence.i` en espacio de usuario. Afecta a todos los hilos del proceso cuando `scope` se establece en `PR_RISCV_SCOPE_PER_PROCESS`. Por tanto, debe usarse con precaución: solo cuando pueda garantizarse que ningún hilo del proceso emitirá `fence.i` desde ese momento.
 
 Se pueden especificar los siguientes valores para `scope`:
 
 `PR_RISCV_SCOPE_PER_PROCESS` (desde Linux 6.10)
 
-: Asegurar que la icache de cualquier hilo en este proceso sea coherente con el almacenamiento de instrucciones sobre migración.
+: Asegurar que la icache de cualquier hilo en este proceso sea coherente con el almacenamiento de instrucciones al migrar.
 
 `PR_RISCV_SCOPE_PER_THREAD` (desde Linux 6.10)
 
-: Asegurar que la icache del hilo actual sea coherente con el almacenamiento de instrucciones sobre migración.
+: Asegurar que la icache del hilo actual sea coherente con el almacenamiento de instrucciones al migrar.
 
 ## Ejemplos
 
-Los siguientes archivos están destinados a ser compilados y vinculados entre sí. La función `modify_instruction`() reemplaza una adición con cero con una adición, causando la secuencia de instrucciones en `get_value`() para cambiar de devolver un cero a devolver uno.
+Los siguientes archivos están destinados a ser compilados y vinculados entre sí. La función `modify_instruction()` sustituye una suma de cero por una suma de uno, de modo que la secuencia de instrucciones de `get_value()` pasa de devolver cero a devolver uno.
 
 ### Fuente del programa: cmodx.c
 
@@ -132,11 +132,11 @@ Value after cmodx: 1
 
 ## Estándares
 
-Linux. `RISC`-V solamente.
+Linux. RISC-V solamente.
 
 ## Historia
 
-Linux 6.10 (`RISC`-V).
+Linux 6.10 (RISC-V).
 
 ## Véase también
 

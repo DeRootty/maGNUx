@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/UFFDIO_WRITEPROTECT.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2016, International Business Machines Corp.; Copyright 2016, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/UFFDIO_WRITEPROTECT.2const`; SHA-256 `d85e013deb03
 
 ## Nombre
 
-`UFFDIO_WRITEPROTECT` - protección de escritura o de escritura-desproteger un rango de memoria registrado por el usuariofaultfd
+`UFFDIO_WRITEPROTECT` - proteger o desproteger contra escritura un intervalo de memoria registrado con userfaultfd
 
 ## Biblioteca
 
@@ -44,39 +44,39 @@ struct uffdio_writeprotect {
 
 ## Descripción
 
-Proteger o desproteger un rango de memoria registrado por el usuariofaultfd con el modo `UFFDIO_REGISTER_MODE_WP`.
+Protege o desprotege contra escritura un intervalo de memoria registrado con userfaultfd en modo `UFFDIO_REGISTER_MODE_WP`.
 
-Hay dos bits de modo que se soportan en esta estructura:
+Esta estructura admite dos bits de modo:
 
 `UFFDIO_WRITEPROTECT_MODE_WP`
 
-: Cuando se establece este bit de modo, el ioctl será una operación de protección de escritura en el rango de memoria especificado por `range`. De lo contrario será una operación de desprotección de escritura en el rango especificado, que se puede utilizar para resolver un fallo de página de protección de escritura de usuario.
+: Si está activado este bit, el ioctl protege contra escritura el intervalo de memoria indicado en `range`. Si no, elimina dicha protección, lo que permite resolver un fallo de página por protección de escritura de userfaultfd.
 
 `UFFDIO_WRITEPROTECT_MODE_DONTWAKE`
 
-: Cuando se establece este bit de modo, no despierte ningún hilo que espere la resolución de página por defecto después de la operación. Esto se puede especificar sólo si `UFFDIO_WRITEPROTECT_MODE_WP` no se especifica.
+: Si está activado este bit, la operación no despierta a ningún hilo que espere la resolución de un fallo de página. Solo puede especificarse cuando no se especifica `UFFDIO_WRITEPROTECT_MODE_WP`.
 
 ## Valor de retorno
 
-En caso de éxito, 0 es devuelto. En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
 `EINVAL`
 
-: El campo `start` o `len` de la estructura `ufdio_range` no era un múltiplo del tamaño de la página del sistema; o `len` era cero; o el rango especificado era inválido.
+: El campo `start` o `len` de la estructura `uffdio_range` (el roff contiene la errata `ufdio_range`) no era un múltiplo del tamaño de la página del sistema; o `len` era cero; o el rango especificado era inválido.
 
 `EAGAIN`
 
-: El proceso fue interrumpido; reiniciar esta llamada.
+: El proceso fue interrumpido; reinténtese la llamada.
 
 `ENOENT`
 
-: El rango especificado en `range` no es válido. Por ejemplo, la dirección virtual no existe, o no está registrada con el modo de protección de escritura por defecto de usuario.
+: El rango especificado en `range` no es válido. Por ejemplo, la dirección virtual no existe, o no está registrada con el modo de protección contra escritura de userfaultfd.
 
 `EFAULT`
 
-: Encontramos una falla genérica durante el procesamiento.
+: Se produjo un fallo genérico durante el procesamiento.
 
 ## Estándares
 

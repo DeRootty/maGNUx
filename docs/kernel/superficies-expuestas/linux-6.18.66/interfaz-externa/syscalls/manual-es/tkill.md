@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/tkill.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2003, Abhijit Menon-Sen <ams@wiw.org>; Copyright 2008, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -36,19 +36,19 @@ Biblioteca C estándar (`libc`, `-lc`)
 int tgkill(pid_t tgid, pid_t tid, int sig);
 ```
 
-`Note`: glibc no proporciona envoltura para `tkill()`, necesitando el uso de `syscall(2)`.
+Nota: glibc no ofrece un envoltorio para `tkill()`, por lo que debe usarse `syscall(2)`.
 
 ## Descripción
 
-`tgkill()` envía la señal `sig` al hilo con el ID de hilo `tid` en el grupo de hilo `tgid`. (Por contraste, `kill(2)` se puede utilizar para enviar una señal sólo a un proceso (es decir, grupo de hilo) en su conjunto, y la señal será entregada a un hilo arbitrario dentro de ese proceso.)
+`tgkill()` envía la señal `sig` al hilo cuyo identificador es `tid` en el grupo de hilos `tgid`. (En cambio, `kill(2)` solo puede enviar una señal al proceso en su conjunto —es decir, al grupo de hilos— y se entrega a un hilo arbitrario de ese proceso).
 
 `tkill()` es el predecesor obsoleto de `tgkill()`. Solo permite especificar el identificador de hilo de destino, lo que puede provocar el envío de la señal al hilo equivocado si un hilo termina y su identificador se reutiliza. Evite utilizar esta llamada al sistema.
 
-Estas son las interfaces de llamada de sistema bruto, destinadas al uso de la biblioteca de hilos internos.
+Estas son las interfaces directas de las llamadas al sistema, destinadas al uso interno de la biblioteca de hilos.
 
 ## Valor de retorno
 
-En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito, se devuelve cero. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
@@ -58,11 +58,11 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `EAGAIN`
 
-: La memoria del núcleo insuficiente estaba disponible y `sig` es una señal en tiempo real.
+: No había suficiente memoria disponible en el kernel y `sig` es una señal de tiempo real.
 
 `EINVAL`
 
-: Se especificó un ID de hilo inválido, ID de grupo de hilos o señal.
+: Se especificó un identificador de hilo, un identificador de grupo de hilos o una señal no válidos.
 
 `EPERM`
 

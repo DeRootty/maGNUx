@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/F_DUPFD.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -33,19 +33,19 @@ int fcntl(int fd, F_DUPFD_CLOEXEC, int arg);
 
 : Duplica el descriptor de archivo `fd` utilizando el descriptor disponible de menor número que sea mayor o igual que `arg`. Esto difiere de `dup2(2)`, que utiliza exactamente el descriptor especificado.
 
-: En cuanto al éxito, el nuevo descriptor de archivos es devuelto.
+: En caso de éxito se devuelve el nuevo descriptor de archivo.
 
 : Vea `dup(2)` para más detalles.
 
 `F_DUPFD_CLOEXEC`
 
-: En cuanto a `F_DUPFD`, pero además, establece el indicador de cerca-on-exec para el descriptor de archivos duplicado. Especificar esta indicador permite un programa para evitar una operación `F_SETFD(2const)` adicional para establecer el indicador `FD_CLOEXEC`. Para una explicación de por qué esta indicador es útil, consulte la descripción de `O_CLOEXEC` en `open(2)`.
+: Igual que `F_DUPFD`, pero además establece el indicador de cierre al ejecutar (close-on-exec) para el descriptor duplicado. Especificar esta operación permite evitar una llamada adicional a `F_SETFD(2const)` para establecer `FD_CLOEXEC`. Para conocer su utilidad, véase la descripción de `O_CLOEXEC` en `open(2)`.
 
 ## Valor de retorno
 
 El nuevo descriptor de archivos.
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
@@ -53,11 +53,11 @@ Vea `fcntl(2)`.
 
 `EINVAL`
 
-: `arg` es negativa o es mayor que el valor máximo permitido (ver la discusión de `RLIMIT_NOFILE` en `getrlimit(2)`).
+: `arg` es negativo o es mayor que el valor máximo permitido (ver la discusión de `RLIMIT_NOFILE` en `getrlimit(2)`).
 
 `EMFILE`
 
-: Se ha alcanzado el límite de procesamiento por número de descriptores de archivos abiertos.
+: Se ha alcanzado el límite por proceso del número de descriptores de archivo abiertos.
 
 ## Versiones
 

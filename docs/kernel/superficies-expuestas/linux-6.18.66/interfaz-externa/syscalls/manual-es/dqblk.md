@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/dqblk.2type) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1996, Andries E. Brouwer <aeb@cwi.nl>; Copyright 2010, Jan Kara <jack@suse.cz>; Copyright 2010, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -52,7 +52,7 @@ struct dqblk {
 
 `.dqb_bsoftlimit`
 
-: Límites absolutos y preferidos en bloques de cuota de disco.
+: Límites absoluto (duro) y preferido (blando), respectivamente, de bloques sujetos a cuota de disco.
 
 `.dqb_curspace`
 
@@ -62,11 +62,11 @@ struct dqblk {
 
 `.dqb_isoftlimit`
 
-: Límites absolutos y preferidos sobre el número de inodos asignados.
+: Límites absoluto (duro) y preferido (blando), respectivamente, del número de inodos asignados.
 
 `.dqb_curinodes`
 
-: Número actual de inodes asignados.
+: Número actual de inodos asignados.
 
 `.dqb_btime`
 
@@ -74,11 +74,11 @@ struct dqblk {
 
 `.dqb_itime`
 
-: Plazo límite para archivos excesivos.
+: Plazo límite por exceso en el número de archivos.
 
 `.dqb_valid`
 
-: Máscara de bits de `QIF_`*** constantes. Se establece para indicar qué campos en la estructura `dqblk` son válidos.
+: Máscara de bits de las constantes `QIF_*`. Se establece para indicar qué campos en la estructura `dqblk` son válidos.
 
 ## Estándares
 

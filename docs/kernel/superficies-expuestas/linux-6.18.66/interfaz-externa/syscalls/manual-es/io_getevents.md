@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/io_getevents.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2003, Free Software Foundation, Inc.; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-1.0-or-later](licencias/GPL-1.0-or-later.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/io_getevents.2`; SHA-256 `79ec8a192108e694469e839936e4c
 
 ## Nombre
 
-`io_getevents` - leer eventos de I/O asincrónicos desde la cola de terminación
+`io_getevents` - leer eventos de E/S asíncrona de la cola de finalización
 
 ## Biblioteca
 
@@ -32,31 +32,31 @@ int syscall(SYS_io_getevents, aio_context_t ctx_id,
 
 ## Descripción
 
-`Note`: probablemente desea utilizar la función de envoltura `io_getevents(3)` proporcionada por `libaio`; véase `VERSIONS`.
+Nota: probablemente convenga utilizar la función envoltorio `io_getevents(3)` proporcionada por `libaio`; véase Versiones.
 
-La llamada al sistema `io_getevents()` intenta leer al menos `min_nr`s eventos y hasta `nr`s eventos desde la cola de terminación del contexto `AIO` especificado por `ctx_id`.
+La llamada al sistema `io_getevents()` intenta leer al menos `min_nr` y hasta `nr` eventos de la cola de finalización del contexto `AIO` especificado por `ctx_id`.
 
-El argumento `timeout` especifica la cantidad de tiempo para esperar a los eventos, y se especifica como un tiempo relativo en una estructura `timespec(3)`.
+El argumento `timeout` especifica la cantidad de tiempo para esperar a los eventos, y se especifica como un plazo relativo en una estructura `timespec(3)`.
 
-El tiempo especificado se completará hasta la granularidad del reloj del sistema y se garantiza que no expirará temprano.
+El tiempo indicado se redondea hacia arriba a la granularidad del reloj del sistema; se garantiza que no vencerá antes del plazo.
 
-Especificar `timeout` como `NULL` significa bloquear indefinidamente hasta que se hayan obtenido al menos `min_nr`s eventos.
+Especificar `timeout` como `NULL` significa bloquear indefinidamente hasta que se hayan obtenido al menos `min_nr` eventos.
 
 ## Valor de retorno
 
-En caso de éxito, `io_getevents()` devuelve el número de eventos leídos. Esto puede ser 0, o un valor inferior a `min_nr`, si el `timeout` expirado. También puede ser un valor no cero menos que `min_nr`, si la llamada fue interrumpida por un manipulador de señal.
+En caso de éxito, `io_getevents()` devuelve el número de eventos leídos. Puede ser 0, o un número menor que `min_nr`, si venció el plazo `timeout`. También puede ser distinto de cero pero inferior a `min_nr` si la llamada fue interrumpida por un manejador de señales.
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
 `EFAULT`
 
-: O `events` o `timeout` es un puntero inválido.
+: `events` o `timeout` es un puntero no válido.
 
 `EINTR`
 
-: Interrumpido por un manipulador de señal; ver `signal(7)`.
+: Interrumpido por un manejador de señales; véase `signal(7)`.
 
 `EINVAL`
 
@@ -72,7 +72,7 @@ En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
 
 ## Versiones
 
-[*libaio*](https://pagure.io/libaio) proporciona una función de envoltura con el mismo nombre, pero diferente prototipo y valor de retorno. Probablemente desea utilizar ese envoltorio.
+[*libaio*](https://pagure.io/libaio) proporciona una función envoltorio del mismo nombre, pero con un prototipo y valor de retorno diferentes. Probablemente convenga usarla.
 
 ## Estándares
 

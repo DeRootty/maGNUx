@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/lookup_dcookie.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2003, John Levon <levon@movementarian.org>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/lookup_dcookie.2`; SHA-256 `b2764c4fc302da2cc700d9b6563
 
 ## Nombre
 
-`lookup_dcookie` - devolver el camino de entrada del directorio
+`lookup_dcookie` - devolver la ruta de una entrada de directorio
 
 ## Biblioteca
 
@@ -29,17 +29,17 @@ int syscall(size_t size;
             size_t size);
 ```
 
-`Note`: glibc no proporciona envoltura para `lookup_dcookie()`, necesitando el uso de `syscall(2)`.
+Nota: glibc no proporciona una función envoltorio para `lookup_dcookie()`, por lo que debe usarse `syscall(2)`.
 
 ## Descripción
 
-Busque la ruta completa de la entrada del directorio especificada por el valor `cookie`. La cookie es un identificador opaco que identifica una entrada de directorio particular. El búfer dado está lleno con la ruta completa de la entrada del directorio.
+Busque la ruta completa de la entrada del directorio especificada por el valor `cookie`. La cookie es un identificador opaco que identifica inequívocamente una entrada de directorio concreta. El búfer proporcionado se rellena con su ruta completa.
 
-Para `lookup_dcookie()` volver con éxito, el núcleo debe mantener una referencia de cookie a la entrada del directorio.
+Para que `lookup_dcookie()` tenga éxito, el kernel debe conservar todavía una referencia de cookie a la entrada de directorio.
 
 ## Valor de retorno
 
-En caso de éxito, `lookup_dcookie()` devuelve la longitud de la cadena de ruta copiada en el búfer. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito, `lookup_dcookie()` devuelve la longitud de la cadena de ruta copiada en el búfer. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
@@ -49,7 +49,7 @@ En caso de éxito, `lookup_dcookie()` devuelve la longitud de la cadena de ruta 
 
 `EINVAL`
 
-: El núcleo no tiene registros de entrada de cookie/directorio registrados en el momento de la búsqueda, o la cookie no se refiere a una entrada válida del directorio.
+: El kernel no tiene correspondencias registradas entre cookies y entradas de directorio al efectuar la consulta, o la cookie no hace referencia a una entrada de directorio válida.
 
 `ENAMETOOLONG`
 
@@ -57,7 +57,7 @@ En caso de éxito, `lookup_dcookie()` devuelve la longitud de la cadena de ruta 
 
 `ENOMEM`
 
-: El núcleo no pudo asignar memoria para el búfer temporal que sostiene el camino.
+: El kernel no pudo asignar memoria para el búfer temporal que contiene la ruta.
 
 `EPERM`
 
@@ -65,7 +65,7 @@ En caso de éxito, `lookup_dcookie()` devuelve la longitud de la cadena de ruta 
 
 `ERANGE`
 
-: El búfer no era lo suficientemente grande para mantener el camino de la entrada del directorio.
+: El búfer no era suficientemente grande para contener la ruta de la entrada de directorio.
 
 ## Estándares
 
@@ -79,9 +79,9 @@ El error `ENAMETOOLONG` se agregó en Linux 2.5.70.
 
 ## Notas
 
-`lookup_dcookie()` es una llamada para el sistema de usos especiales, actualmente utilizada sólo por el perfilr `oprofile(1)`. Se basa en un controlador de núcleo para registrar cookies para las entradas del directorio.
+`lookup_dcookie()` es una llamada al sistema de uso específico que, según el original, solo utiliza el perfilador `oprofile(1)`. Depende de un controlador del kernel para registrar cookies de las entradas de directorio.
 
-El camino devuelto puede ser sufijado por la cadena " (suprimido)" si se ha eliminado la entrada del directorio.
+La ruta devuelta puede llevar el sufijo literal ` (deleted)` si se ha eliminado la entrada de directorio.
 
 ## Véase también
 

@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/dqinfo.2type) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1996, Andries E. Brouwer <aeb@cwi.nl>; Copyright 2010, Jan Kara <jack@suse.cz>; Copyright 2010, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -45,21 +45,21 @@ struct dqinfo {
 
 `.dqi_bgrace`
 
-: El tiempo antes de bloquear el límite suave se convierte en límite difícil.
+: Tiempo hasta que el límite blando de bloques se convierte en límite duro.
 
 `.dqi_igrace`
 
-: El tiempo antes de inode límite suave se convierte en límite duro.
+: Tiempo hasta que el límite blando de inodos se convierte en límite duro.
 
 `.dqi_flags`
 
-: Banderas para el fichero de cuotas (**`DQF`_*****).
+: Indicadores del archivo de cuotas (`DQF_*`).
 
 `.dqi_valid`
 
-: Máscara de bits de `IIF_`*** constantes. Se establece para indicar qué campos en la estructura `dqinfo` son válidos.
+: Máscara de bits de las constantes `IIF_*`. Se establece para indicar qué campos en la estructura `dqinfo` son válidos.
 
-### `DQF_`***
+### `DQF_*`
 
 `DQF_ROOT_SQUASH`
 
@@ -67,7 +67,7 @@ struct dqinfo {
 
 `DQF_SYS_FILE`
 
-: Quota almacenada en un archivo del sistema.
+: Cuota almacenada en un archivo del sistema.
 
 ## Estándares
 

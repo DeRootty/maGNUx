@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/PR_FUTEX_HASH_SET_SLOTS.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -30,19 +30,19 @@ int prctl(PR_FUTEX_HASH, PR_FUTEX_HASH_SET_SLOTS,
 
 ## Descripción
 
-Establece el número de ranuras para utilizar para el hah privado.
+Establece el número de entradas que se utilizan para la tabla hash privada.
 
 `size`
 
-: Especifique el tamaño de la hachilla privada para asignar.
+: Especifica el tamaño de la tabla hash privada que debe asignarse.
 
 `0`
 
-: Usa el hash global. Este es el comportamiento utilizado antes de Linux 6.17.
+: Usa la tabla hash global. Este es el comportamiento utilizado antes de Linux 6.17.
 
 `>0`
 
-: Especifique el número de ranuras para asignar. El valor debe ser potencia de dos, y el valor más bajo posible es 2. El límite superior depende de la memoria disponible en el sistema. Cada ranura requiere 64 bytes de memoria. Kernels compilados con `CONFIG_PROVE_LOCKING` consumirá más que eso.
+: Especifica el número de entradas que se asignarán. El valor debe ser una potencia de dos; el mínimo posible es 2. El límite superior depende de la memoria disponible en el sistema. Cada entrada requiere 64 bytes de memoria. Los kernels compilados con `CONFIG_PROVE_LOCKING` consumirán más memoria.
 
 `flags`
 
@@ -50,7 +50,7 @@ El argumento debe ser 0.
 
 ## Valor de retorno
 
-En caso de éxito, 0 es devuelto. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
@@ -64,7 +64,7 @@ En caso de éxito, 0 es devuelto. En caso de error, -1 es devuelto, y `errno` se
 
 `EBUSY`
 
-: El hash global está en uso y no puede ser cambiado.
+: La tabla hash global está en uso y no puede cambiarse.
 
 ## Estándares
 

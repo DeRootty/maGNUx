@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/FUTEX_WAIT_REQUEUE_PI.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: Permiso literal FREELY_REDISTRIBUTABLE (original adjunto: modificación y redistribución libres; sin SPDX declarado).
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/FUTEX_WAIT_REQUEUE_PI.2const`; SHA-256 `b5fa4c7718
 
 ## Nombre
 
-`FUTEX_WAIT_REQUEUE_PI` - esperar a un no-PI futex, y potencialmente ser requeued a un PI futex
+`FUTEX_WAIT_REQUEUE_PI` - esperar en un futex sin herencia de prioridad (PI) y, posiblemente, ser encolado de nuevo en un futex con PI
 
 ## Biblioteca
 
@@ -33,17 +33,17 @@ long syscall(SYS_futex, uint32_t *uaddr, FUTEX_WAIT_REQUEUE_PI,
 
 ## Descripción
 
-Espere a que no-PI futex a `uaddr` y potencialmente se recueued (a través de una operación `FUTEX_CMP_REQUEUE_PI(2const)` en otra tarea) a un PI futex a `uaddr2`. La operación de espera en `uaddr` es la misma que para `FUTEX_WAIT(2const)`.
+Espera en el futex sin PI situado en `uaddr`, con la posibilidad de ser encolado de nuevo (mediante una operación `FUTEX_CMP_REQUEUE_PI(2const)` en otra tarea) en el futex con PI situado en `uaddr2`. La espera en `uaddr` es igual que en `FUTEX_WAIT(2const)`.
 
-El camarero puede ser eliminado de la espera en `uaddr` sin requeuear en `uaddr2` vía una operación `FUTEX_WAKE(2const)` en otra tarea. En este caso, la operación `FUTEX_WAIT_REQUEUE_PI` falla con el error `EAGAIN`.
+El hilo en espera puede retirarse de la cola de `uaddr` sin encolarse de nuevo en `uaddr2` mediante `FUTEX_WAKE(2const)` en otra tarea. En este caso, la operación `FUTEX_WAIT_REQUEUE_PI` falla con el error `EAGAIN`.
 
-Si `timeout` no es `NULL`, la estructura apunta a especificar un tiempo absoluto para la operación de espera. Si `timeout` es `NULL`, la operación puede bloquear indefinidamente.
+Si `timeout` no es `NULL`, la estructura a la que apunta especifica el plazo absoluto de la espera. Si `timeout` es `NULL`, la operación puede bloquear indefinidamente.
 
 ## Valor de retorno
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
-En caso de éxito, `FUTEX_WAIT_REQUEUE_PI` vuelve 0 si el callador fue reelaborado con éxito a la futex para la palabra futex a `uaddr2`.
+En caso de éxito, `FUTEX_WAIT_REQUEUE_PI` devuelve 0 si el invocante fue trasladado correctamente a la cola de espera del futex correspondiente a la palabra situada en `uaddr2`.
 
 ## Errores
 
@@ -55,23 +55,23 @@ Vea `futex(2)`.
 
 `EFAULT`
 
-: `uaddr2` o `timeout` no apuntaron a una dirección de usuario-espacio válida.
+: `uaddr2` o `timeout` no apuntaron a una dirección válida del espacio de usuario.
 
 `EINVAL`
 
-: El argumento `timeout` suministrado fue inválido (`tv_sec` era menos de cero, o `tv_nsec` no era menos que 1,000,000,000).
+: El argumento `timeout` suministrado no era válido (`tv_sec` era menor que cero, o `tv_nsec` no era menor que 1 000 000 000).
 
 `EINVAL`
 
-: `uaddr2` no apunta a un objeto válido, es decir, la dirección no es de cuatro bytes.
+: `uaddr2` no apunta a un objeto válido, es decir, la dirección no está alineada a cuatro bytes.
 
 `ENOSYS`
 
-: Un cheque de tiempo de ejecución determinó que la operación no está disponible. Las operaciones PI-futex no se implementan en todas las arquitecturas y no se apoyan en algunas variantes `CPU`.
+: Una comprobación en tiempo de ejecución determinó que la operación no está disponible. Las operaciones de futex con PI no están implementadas en todas las arquitecturas y no se admiten en algunas variantes de CPU.
 
 `ETIMEDOUT`
 
-: El tiempo de salida caducó antes de que la operación se completara.
+: El plazo venció antes de que la operación se completara.
 
 ## Estándares
 
