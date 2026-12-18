@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/rmdir.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1992, Drew Eckhardt <drew@cs.colorado.edu>; Copyright 1993, Ian Jackson <iwj10@cus.cam.ac.uk>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -38,7 +38,7 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `EACCES`
 
-: No se permitió el acceso a la guía que contiene `path`, o uno de los directorios en la ruta prefijo de `path` no permitió el permiso de búsqueda. (Ver también `path_resolution(7)`.)
+: No se permitió el acceso de escritura al directorio que contiene `path`, o se denegó el permiso de búsqueda en uno de los directorios del prefijo de `path`. (Ver también `path_resolution(7)`.)
 
 `EBUSY`
 
@@ -46,7 +46,7 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `EFAULT`
 
-: `path` puntos fuera de su espacio de dirección accesible.
+: `path` apunta fuera del espacio de direcciones accesible del proceso.
 
 `EINVAL`
 
@@ -62,11 +62,11 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `ENOENT`
 
-: Un componente de directorio en `path` no existe o es un enlace simbólico colgando.
+: Un componente de directorio en `path` no existe o es un enlace simbólico cuyo destino no existe.
 
 `ENOMEM`
 
-: La memoria del núcleo insuficiente estaba disponible.
+: No había suficiente memoria del kernel disponible.
 
 `ENOTDIR`
 
@@ -78,7 +78,7 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `EPERM`
 
-: El directorio que contiene `path` tiene el conjunto pegajoso bit (`S_ISVTX`) y el ID de usuario eficaz del proceso no es el ID de usuario del archivo que se borra, ni el del directorio que lo contiene, y el proceso no es privilegiado (Linux: no tiene la capacidad `CAP_FOWNER`).
+: El directorio que contiene `path` tiene establecido el bit sticky (`S_ISVTX`), el UID efectivo del proceso no coincide con el UID del archivo que se va a eliminar ni con el del directorio que lo contiene, y el proceso carece de privilegios (Linux: no tiene la capacidad `CAP_FOWNER`).
 
 `EPERM`
 
@@ -98,7 +98,7 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 ## Fallos
 
-Las infelicidades en el protocolo subyacente `NFS` pueden causar la desaparición inesperada de directorios que todavía se están utilizando.
+Las deficiencias del protocolo subyacente de NFS pueden provocar la desaparición inesperada de directorios que todavía se están utilizando.
 
 ## Véase también
 

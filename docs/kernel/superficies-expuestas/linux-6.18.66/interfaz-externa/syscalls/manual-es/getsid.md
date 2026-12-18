@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/getsid.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1996, Andries E. Brouwer <aeb@cwi.nl>; Copyright 2016, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-2.0-or-later](licencias/GPL-2.0-or-later.txt)
 
@@ -26,7 +26,7 @@ Biblioteca C estándar (`libc`, `-lc`)
 pid_t getsid(pid_t pid);
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
+Requisitos de macros de prueba de características para glibc (véase `feature_test_macros(7)`):
 
 `getsid()`:
 
@@ -44,13 +44,13 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 ## Valor de retorno
 
-En cuanto al éxito, se devuelve un ID de sesión. En caso de error, `(pid_t) -1` es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve un identificador de sesión. En caso de error se devuelve `(pid_t) -1` y se establece `errno` para indicar el error.
 
 ## Errores
 
 `EPERM`
 
-: Existe un proceso con ID de proceso `pid`, pero no está en la misma sesión que el proceso de convocatoria, y la implementación considera este error.
+: Existe un proceso con ID de proceso `pid`, pero no está en la misma sesión que el proceso invocante, y la implementación considera que esto constituye un error.
 
 `ESRCH`
 
@@ -58,7 +58,7 @@ En cuanto al éxito, se devuelve un ID de sesión. En caso de error, `(pid_t) -1
 
 ## Versiones
 
-Linux no regresa `EPERM`.
+Linux no devuelve `EPERM`.
 
 ## Estándares
 

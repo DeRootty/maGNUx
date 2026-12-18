@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/gettid.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2003, Abhijit Menon-Sen <ams@wiw.org>; Copyright 2008, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/gettid.2`; SHA-256 `442f51c434cabe48fbfa67227cd097945d7
 
 ## Nombre
 
-`gettid` - conseguir identificación de hilo
+`gettid` - obtener el identificador de hilo
 
 ## Biblioteca
 
@@ -29,11 +29,11 @@ pid_t gettid(void);
 
 ## Descripción
 
-`gettid()` devuelve el ID de hilo del callador (`TID`). En un proceso de un solo hilo, el ID de hilo es igual al ID de proceso (`PID`, como devuelto por `getpid(2)`). En un proceso multihilo, todos los hilos tienen el mismo `PID`, pero cada uno tiene un `TID` único. Para más detalles, vea la discusión de `CLONE_THREAD` en `clone(2)`.
+`gettid()` devuelve el identificador de hilo (TID) del invocante. En un proceso de un solo hilo, el ID de hilo es igual al ID de proceso (PID, tal como lo devuelve `getpid(2)`). En un proceso multihilo, todos los hilos tienen el mismo `PID`, pero cada uno tiene un `TID` único. Para más detalles, vea la discusión de `CLONE_THREAD` en `clone(2)`.
 
 ## Valor de retorno
 
-Con éxito, devuelve la identificación de hilo del hilo invocante.
+En caso de éxito, devuelve el identificador del hilo invocante.
 
 ## Errores
 
@@ -51,7 +51,7 @@ Linux 2.4.11, glibc 2.30.
 
 El ID de hilo devuelto por esta llamada no es lo mismo que un ID de hilo `POSIX` (es decir, el valor opaco devuelto por `pthread_self(3)`).
 
-En un nuevo grupo de hilos creado por una llamada `clone(2)` que no especifica el indicador `CLONE_THREAD` (o, equivalentemente, un nuevo proceso creado por `fork(2)`), el nuevo proceso es un líder del grupo de hilos, y su ID del grupo de hilos (el valor de retorno por `getpid(2)`) es el mismo que su ID de hilo (el valor de retorno por `gettid()`).
+En un nuevo grupo de hilos creado por una llamada `clone(2)` que no especifica el indicador `CLONE_THREAD` (o, equivalentemente, un nuevo proceso creado por `fork(2)`), el nuevo proceso es un líder del grupo de hilos, y su ID del grupo de hilos (el valor devuelto por `getpid(2)`) es el mismo que su ID de hilo (el valor devuelto por `gettid()`).
 
 ## Véase también
 

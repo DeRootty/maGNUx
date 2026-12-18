@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/sigpending.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2005, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -26,7 +26,7 @@ Biblioteca C estándar (`libc`, `-lc`)
 int sigpending(sigset_t *set);
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
+Requisitos de macros de prueba de características para glibc (véase `feature_test_macros(7)`):
 
 `sigpending()`:
 
@@ -38,7 +38,7 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 ## Descripción
 
-`sigpending()` devuelve el conjunto de señales que están pendientes para la entrega al hilo invocante (es decir, las señales que se han levantado mientras se bloquean). La máscara de señales pendientes se devuelve en `set`.
+`sigpending()` devuelve el conjunto de señales pendientes de entrega al hilo invocante (es decir, las señales generadas mientras estaban bloqueadas). La máscara de señales pendientes se devuelve en `set`.
 
 ## Valor de retorno
 
@@ -48,7 +48,7 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 `EFAULT`
 
-: `set` apunta a la memoria que no es una parte válida del espacio de dirección de proceso.
+: `set` apunta a memoria que no forma parte válida del espacio de direcciones del proceso.
 
 ## Estándares
 
@@ -58,9 +58,9 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 `POSIX.1`-2001.
 
-### Diferencias de biblioteca/canal C
+### Diferencias entre la biblioteca C y el kernel
 
-La llamada original del sistema Linux fue nombrada `sigpending()`. Sin embargo, con la adición de señales en tiempo real en Linux 2.2, el tamaño fijo, 32-bito `sigset_t` argumentación apoyada por esa llamada al sistema ya no era adecuada para su propósito. `rt_sigpending()`, se añadió para apoyar una ampliación `sigset_t` La nueva llamada al sistema toma un segundo argumento, `size_t sigsetsize`, que especifica el tamaño en bytes de la señal fijada en `set`. La función glibc `sigpending()` wrapper esconde estos detalles de nosotros, llamando transparentemente a `rt_sigpending()` cuando el kernel lo proporciona.
+La llamada al sistema original de Linux se denominaba `sigpending()`. Sin embargo, con la incorporación de señales en tiempo real en Linux 2.2, el argumento `sigset_t` de tamaño fijo de 32 bits admitido por esa llamada dejó de ser suficiente. Se añadió una nueva llamada al sistema, `rt_sigpending()`, para admitir un tipo `sigset_t` ampliado. La nueva llamada recibe un segundo argumento, `size_t sigsetsize`, que especifica el tamaño en bytes del conjunto de señales de `set`. La función envoltorio `sigpending()` de glibc oculta estos detalles e invoca transparentemente `rt_sigpending()` cuando el kernel la proporciona.
 
 ## Notas
 
@@ -70,7 +70,7 @@ Si una señal está bloqueada y tiene una disposición de "ignorado", no se aña
 
 El conjunto de señales que está pendiente para un hilo es la unión del conjunto de señales que está pendiente para ese hilo y el conjunto de señales que está pendiente para el proceso en su conjunto; véase `signal(7)`.
 
-Un niño creado a través de `fork(2)` tiene un conjunto de señal pendiente vacío; el conjunto de señal pendiente se conserva a través de `execve(2)`.
+Un proceso hijo creado mediante `fork(2)` tiene inicialmente un conjunto de señales pendientes vacío; ese conjunto se conserva tras `execve(2)`.
 
 ## Fallos
 
