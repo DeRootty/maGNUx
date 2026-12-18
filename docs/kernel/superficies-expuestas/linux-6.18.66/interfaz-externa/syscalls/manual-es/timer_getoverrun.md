@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/timer_getoverrun.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/timer_getoverrun.2`; SHA-256 `0a5273dbd36a4963e970b830a
 
 ## Nombre
 
-`timer_getoverrun` - conseguir el recuento de sobrecosto para un temporizador `POSIX` por proceso
+`timer_getoverrun` - obtener el recuento de vencimientos adicionales de un temporizador POSIX por proceso
 
 ## Biblioteca
 
@@ -26,7 +26,7 @@ Biblioteca en tiempo real (`librt`, `-lrt`)
 int timer_getoverrun(timer_t timerid);
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
+Requisitos de macros de prueba de características para glibc (ver `feature_test_macros(7)`):
 
 `timer_getoverrun()`:
 
@@ -38,15 +38,15 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 ## Descripción
 
-`timer_getoverrun()` devuelve el "conteo de sobrecostos" para el temporizador a que se refiere `timerid`. Una aplicación puede utilizar el recuento de sobrecostos para calcular con precisión el número de vencimientos de temporizador que habrían ocurrido a lo largo de un intervalo de tiempo determinado. Los sobrecostos de temporizador pueden ocurrir tanto cuando reciben notificaciones de vencimiento a través de señales (`SIGEV_SIGNAL`) como mediante hilos (`SIGEV_THREAD`).
+`timer_getoverrun()` devuelve el recuento de vencimientos adicionales (overrun count) del temporizador al que hace referencia `timerid`. Una aplicación puede utilizarlo para calcular con precisión cuántos vencimientos del temporizador se habrían producido en un intervalo de tiempo determinado. Pueden producirse vencimientos adicionales tanto al recibir notificaciones mediante señales (`SIGEV_SIGNAL`) como mediante hilos (`SIGEV_THREAD`).
 
 Cuando las notificaciones de vencimiento se entregan por medio de una señal, pueden producirse vencimientos adicionales (overruns) del siguiente modo. Independientemente de si se utiliza una señal de tiempo real para las notificaciones, el sistema encola como máximo una señal por temporizador. (Es el comportamiento especificado por `POSIX.1`. La alternativa, encolar una señal por cada vencimiento, podría desbordar fácilmente los límites permitidos de señales encoladas.) Por retrasos de planificación o porque la señal puede estar bloqueada temporalmente, puede transcurrir tiempo entre la generación de la señal de notificación y su entrega (p. ej., capturada por un manejador) o aceptación (p. ej., con `sigwaitinfo(2)`). En ese intervalo pueden producirse más vencimientos. El recuento de vencimientos adicionales es el número de vencimientos del temporizador ocurridos entre la generación de la señal y su entrega o aceptación.
 
-También pueden producirse sobrecostos de temporizador cuando se envían notificaciones de caducidad mediante invocación de un hilo, ya que puede haber un retraso arbitrario entre la expiración del temporizador y la invocación del hilo de notificación, y en ese intervalo de demora pueden ocurrir caducidad adicionales del temporizador.
+También pueden producirse vencimientos adicionales cuando las notificaciones se entregan invocando un hilo: puede haber un retraso arbitrario entre un vencimiento del temporizador y la invocación del hilo de notificación, durante el cual se produzcan más vencimientos.
 
 ## Valor de retorno
 
-En caso de éxito, `timer_getoverrun()` devuelve el recuento de sobrecostos del temporizador especificado; este recuento puede ser 0 si no se han producido sobrecostos. Al fallar, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito, `timer_getoverrun()` devuelve el recuento de vencimientos adicionales del temporizador indicado; puede ser 0 si no se ha producido ninguno. Al fallar, -1 es devuelto, y `errno` se establece para indicar el error.
 
 ## Errores
 
@@ -56,9 +56,9 @@ En caso de éxito, `timer_getoverrun()` devuelve el recuento de sobrecostos del 
 
 ## Versiones
 
-Cuando las notificaciones de temporizador se entregan a través de señales (`SIGEV_SIGNAL`), en Linux también es posible obtener el recuento de sobrecostos a través del campo `si_overrun` de la estructura `siginfo_t` (ver `sigaction(2)`). Esto permite una aplicación para evitar la sobrecarga de hacer una llamada al sistema para obtener el recuento de sobrecostos, pero es una extensión noportable a `POSIX.1`.
+Cuando las notificaciones de temporizador se entregan a través de señales (`SIGEV_SIGNAL`), en Linux también es posible obtener el recuento de vencimientos adicionales mediante el campo `si_overrun` de la estructura `siginfo_t` (ver `sigaction(2)`). Esto permite que una aplicación evite el coste de realizar una llamada al sistema para obtener ese recuento, pero es una extensión no portable de POSIX.1.
 
-`POSIX.1` discute timer sobrecosta sólo en el contexto de notificaciones de temporizador utilizando señales.
+POSIX.1 solo trata los vencimientos adicionales en el contexto de las notificaciones de temporizador mediante señales.
 
 ## Estándares
 
@@ -70,7 +70,7 @@ Linux 2.6. `POSIX.1`-2001.
 
 ## Fallos
 
-`POSIX.1` especifica que si el recuento de sobrecosto de temporizador es igual o superior a un máximo definido en la implementación, `DELAYTIMER_MAX`, entonces `timer_getoverrun()` debe volver `DELAYTIMER_MAX`. Sin embargo, antes de Linux 4.19, si el valor de sobrecosto de temporizador supera el entero máximo representable, los ciclos de contrarretro, comenzando una vez más de valores bajos. Desde Linux 4.19, `timer_getoverrun()` devuelve `DELAYTIMER_MAX` (definido como `INT_MAX` en `<limits.h>`) en este caso (y el valor de sobrecosto se reinicia a 0).
+POSIX.1 especifica que si el recuento de vencimientos adicionales es igual o superior al máximo definido por la implementación, `DELAYTIMER_MAX`, `timer_getoverrun()` debe devolver `DELAYTIMER_MAX`. Sin embargo, antes de Linux 4.19, si el recuento superaba el entero máximo representable, el contador daba la vuelta y volvía a valores bajos. Desde Linux 4.19, en ese caso devuelve `DELAYTIMER_MAX` (definido como `INT_MAX` en `<limits.h>`) y el recuento se reinicia a 0.
 
 ## Ejemplos
 

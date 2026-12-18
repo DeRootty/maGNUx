@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/sysfs.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1995, Thomas K. Dyas <tdyas@eden.rutgers.edu>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/sysfs.2`; SHA-256 `3281dd68e965b3f1a03695d5cab5408c3385
 
 ## Nombre
 
-`sysfs` - obtener información tipo sistema de archivos
+`sysfs` - obtener información sobre tipos de sistemas de archivos
 
 ## Sinopsis
 
@@ -24,21 +24,21 @@ Fuente exacta: `man/man2/sysfs.2`; SHA-256 `3281dd68e965b3f1a03695d5cab5408c3385
 
 Nota: si busca información sobre el sistema de archivos `sysfs` que normalmente se monta en `/sys`, consulte `sysfs(5)`.
 
-La llamada (obsolete) `sysfs()` sistema devuelve información sobre los tipos de sistemas de archivos presentes actualmente en el núcleo. La forma específica de la llamada `sysfs()` y la información devuelta depende de la `option` en efecto:
+La llamada al sistema obsoleta `sysfs()` devuelve información sobre los tipos de sistemas de archivos actualmente presentes en el kernel. La forma específica de la llamada y la información devuelta dependen de la opción `option` seleccionada:
 
 `1`
 
-: Traducir la cadena identificador del sistema de archivos `fsname` en un índice de tipo de sistema de archivos.
+: Convierte la cadena identificadora `fsname` en un índice del tipo de sistema de archivos.
 
 `2`
 
-: Traducir el índice de tipo filesystem `fs_index` en una cadena de identificador de sistema de archivos null. Esta cadena se escribirá al búfer apuntado por `buf`. Asegúrese de que `buf` tiene suficiente espacio para aceptar la cadena.
+: Convierte el índice de tipo de sistema de archivos `fs_index` en una cadena identificadora terminada en un byte nulo. La cadena se escribe en el búfer apuntado por `buf`. Asegúrese de que este tenga espacio suficiente para contenerla.
 
 `3`
 
 : Devuelve el número total de tipos de sistemas de archivos presentes actualmente en el núcleo.
 
-La numeración de los índices tipo filesystem comienza con cero.
+La numeración de los índices de tipo de sistema de archivos comienza en cero.
 
 ## Valor de retorno
 
@@ -66,7 +66,7 @@ Esta llamada al sistema derivada del sistema-V es obsoleta; no la use. En sistem
 
 ## Fallos
 
-No hay apoyo de libc o glibc. No hay manera de adivinar lo grande `buf` debe ser.
+Ni libc ni glibc ofrecen soporte para esta llamada. No hay forma de determinar el tamaño necesario de `buf`.
 
 ## Véase también
 

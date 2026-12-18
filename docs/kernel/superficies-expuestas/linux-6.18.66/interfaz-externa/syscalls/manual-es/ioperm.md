@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/ioperm.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-2.0-or-later](licencias/GPL-2.0-or-later.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/ioperm.2`; SHA-256 `10514df194d575b1586a7e20b1903c392e1
 
 ## Nombre
 
-`ioperm` - establecer permisos de puerto I/O
+`ioperm` - establecer permisos para puertos de E/S
 
 ## Biblioteca
 
@@ -28,13 +28,13 @@ int ioperm(unsigned long from, unsigned long num, int turn_on);
 
 ## Descripción
 
-`ioperm()` establece el permiso de acceso de llamada para los puertos `num` desde la dirección de puerto `from`. Si `turn_on` es nozero, entonces se habilita el permiso para los puertos especificados; de lo contrario es deshabilitado. Si `turn_on` es nozero, el hilo invocante debe ser privilegiado (`CAP_SYS_RAWIO`).
+`ioperm()` establece el permiso de acceso del hilo invocante para `num` puertos a partir de la dirección de puerto `from`. Si `turn_on` es distinto de cero, se habilita el permiso para los puertos especificados; de lo contrario, se deshabilita. Si `turn_on` no es cero, el hilo invocante debe disponer de privilegios (`CAP_SYS_RAWIO`).
 
-Antes de Linux 2.6.8, sólo se podrían especificar los primeros puertos `0x3ff` I/O de esta manera. Para más puertos, la llamada `iopl(2)` sistema tuvo que ser utilizada (con un argumento `level` de 3). Desde Linux 2.6.8, 65,536 puertos I/O se pueden especificar.
+Antes de Linux 2.6.8, solo se podían especificar de este modo los primeros `0x3ff` puertos de E/S. Para más puertos era necesario utilizar la llamada al sistema `iopl(2)` con el argumento `level` igual a 3. Desde Linux 2.6.8 se pueden especificar 65536 puertos de E/S.
 
-Las permisos son heredadas por el niño creado por `fork(2)` (pero véase `HISTORY`). Las permisos se conservan a través de `execve(2)`; esto es útil para dar permisos de acceso portuario a programas no privilegiados.
+El proceso hijo creado mediante `fork(2)` hereda los permisos (pero véase Historia). Los permisos se conservan tras `execve(2)`, lo que permite conceder acceso a puertos a programas no privilegiados.
 
-Esta llamada es principalmente para la arquitectura i386. En muchas otras arquitecturas no existe o siempre volverá un error.
+Esta llamada es principalmente para la arquitectura i386. En muchas otras arquitecturas no existe o siempre devuelve un error.
 
 ## Valor de retorno
 
@@ -48,7 +48,7 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `EIO`
 
-: (en PowerPC) Esta llamada no es compatible.
+: (en PowerPC) Esta llamada no está admitida.
 
 `ENOMEM`
 
@@ -68,11 +68,11 @@ Linux.
 
 ## Historia
 
-Antes de Linux 2.4, los permisos no fueron heredados por un niño creado por `fork(2)`.
+Antes de Linux 2.4, los procesos hijos creados mediante `fork(2)` no heredaban los permisos.
 
 ## Notas
 
-El archivo `/proc/ioports` muestra los puertos I/O que actualmente se asignan en el sistema.
+El archivo `/proc/ioports` muestra los puertos de E/S actualmente asignados en el sistema.
 
 ## Véase también
 

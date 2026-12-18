@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/io_setup.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2003, Free Software Foundation, Inc.; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-1.0-or-later](licencias/GPL-1.0-or-later.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/io_setup.2`; SHA-256 `506ab8e5de0814f310c93e4a277225945
 
 ## Nombre
 
-`io_setup` - crear un contexto de I/O asincrónico
+`io_setup` - crear un contexto de E/S asíncrona
 
 ## Biblioteca
 
@@ -30,9 +30,9 @@ long syscall(SYS_io_setup, unsigned int n, aio_context_t *ctx_idp);
 
 ## Descripción
 
-`Note`: probablemente desea utilizar la función de envoltura `io_setup(3)` proporcionada por `libaio`; véase `VERSIONS`.
+Nota: probablemente desee utilizar la función envoltorio `io_setup(3)` que proporciona `libaio`; véase Versiones.
 
-La llamada al sistema `io_setup()` crea un contexto de I/O asincrónico adecuado para el procesamiento simultáneo de las operaciones `n`. El argumento `ctx_idp` no debe apuntar a un contexto `AIO` que ya existe, y debe ser inicializado a 0 antes de la llamada. En la creación exitosa del contexto `AIO`, ``ctx_idp* se llena con la asa resultante.
+La llamada al sistema `io_setup()` crea un contexto de E/S asíncrona adecuado para procesar `n` operaciones simultáneamente. `ctx_idp` no debe apuntar a un contexto AIO ya existente y el valor `*ctx_idp` debe inicializarse a 0 antes de la llamada. Si se crea correctamente el contexto AIO, se almacena el identificador resultante en `*ctx_idp`.
 
 ## Valor de retorno
 
@@ -46,11 +46,11 @@ En caso de éxito, `io_setup()` devuelve 0. En caso de error, -1 es devuelto, y 
 
 `EFAULT`
 
-: Un puntero inválido es aprobado para `ctx_idp`.
+: Se ha pasado un puntero no válido en `ctx_idp`.
 
 `EINVAL`
 
-: ``ctx_idp* no se inicializa a 0.
+: `*ctx_idp` no se ha inicializado a 0.
 
 `EINVAL`
 
@@ -58,7 +58,7 @@ En caso de éxito, `io_setup()` devuelve 0. En caso de error, -1 es devuelto, y 
 
 `ENOMEM`
 
-: Hay recursos insuficientes para el núcleo.
+: No hay suficientes recursos del kernel disponibles.
 
 `ENOSYS`
 
@@ -66,7 +66,7 @@ En caso de éxito, `io_setup()` devuelve 0. En caso de error, -1 es devuelto, y 
 
 ## Versiones
 
-[*libaio*](https://pagure.io/libaio) proporciona una función de envoltura con el mismo nombre, pero diferente prototipo y valor de retorno. Probablemente desea utilizar ese envoltorio.
+[*libaio*](https://pagure.io/libaio) proporciona una función envoltorio del mismo nombre, pero con un prototipo y valor de retorno distintos. Probablemente prefiera utilizarla.
 
 ## Estándares
 

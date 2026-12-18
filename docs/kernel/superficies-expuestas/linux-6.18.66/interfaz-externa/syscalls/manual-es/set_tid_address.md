@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/set_tid_address.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2004, Andries E. Brouwer <aeb@cwi.nl>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -27,11 +27,11 @@ Biblioteca C estándar (`libc`, `-lc`)
 pid_t syscall(SYS_set_tid_address, int *tidptr);
 ```
 
-`Note`: glibc no proporciona envoltura para `set_tid_address()`, necesitando el uso de `syscall(2)`.
+Nota: glibc no proporciona una función envoltorio para `set_tid_address()`, por lo que es necesario utilizar `syscall(2)`.
 
 ## Descripción
 
-Para cada hilo, el núcleo mantiene dos atributos (addresses) llamados `set_child_tid` y `clear_child_tid`. Estos dos atributos contienen el valor `NULL` por defecto.
+Para cada hilo, el núcleo mantiene dos atributos (direcciones) llamados `set_child_tid` y `clear_child_tid`. Estos dos atributos contienen el valor `NULL` por defecto.
 
 `set_child_tid`
 
@@ -43,19 +43,19 @@ Para cada hilo, el núcleo mantiene dos atributos (addresses) llamados `set_chil
 
 : Si se inicia un hilo utilizando `clone(2)` con el indicador `CLONE_CHILD_CLEARTID`, `clear_child_tid` se fija en el valor pasado en el argumento `ctid` de esa llamada al sistema.
 
-El sistema llama a `set_tid_address()` establece el valor `clear_child_tid` para el hilo invocante a `tidptr`.
+La llamada al sistema `set_tid_address()` establece el valor de `clear_child_tid` del hilo invocante en `tidptr`.
 
-Cuando un hilo cuyo `clear_child_tid` no es `NULL` termina, entonces, si el hilo está compartiendo la memoria con otros hilos, entonces 0 se escribe en la dirección especificada en `clear_child_tid` y el kernel realiza la siguiente operación:
+Cuando termina un hilo cuyo `clear_child_tid` no es `NULL`, si comparte memoria con otros hilos, se escribe 0 en la dirección indicada por `clear_child_tid` y el kernel realiza la siguiente operación:
 
 ```
 futex(clear_child_tid, FUTEX_WAKE, 1, NULL, NULL, 0);
 ```
 
-El efecto de esta operación es despertar un único hilo que está realizando una futex esperar en la ubicación de la memoria. Se ignoran los errores de la operación de vela futex.
+Esta operación despierta un único hilo que está esperando mediante un futex sobre esa posición de memoria. Se ignoran los errores de la operación de despertar el futex.
 
 ## Valor de retorno
 
-`set_tid_address()` siempre devuelve el ID de hilo del callador.
+`set_tid_address()` siempre devuelve el identificador de hilo del invocante.
 
 ## Errores
 

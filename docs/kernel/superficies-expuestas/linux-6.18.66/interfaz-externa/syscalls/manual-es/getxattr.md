@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/getxattr.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2001, Andreas Grünbacher <agruen@gnu.org>; Copyright 2001, Silicon Graphics, Inc.; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-2.0-or-later](licencias/GPL-2.0-or-later.txt)
 
@@ -36,21 +36,21 @@ ssize_t fgetxattr(size_t size;
 
 ## Descripción
 
-Los atributos extendidos son `name`:`value` pares asociados con inodes (archivos, directorios, enlaces simbólicos, etc.) Son extensiones a los atributos normales que se asocian con todos los inodes en el sistema (es decir, los datos `stat(2)`). Una visión completa de los atributos extendidos conceptos se pueden encontrar en `xattr(7)`.
+Los atributos extendidos son pares `name`:`value` asociados a inodos (archivos, directorios, enlaces simbólicos, etc.). Amplían los atributos normales asociados a todos los inodos del sistema (es decir, los datos de `stat(2)`). En `xattr(7)` se ofrece una visión completa de los conceptos relativos a los atributos extendidos.
 
-`getxattr()` recupera el valor del atributo extendido identificado por `name` y asociado con el dado `path` en el sistema de archivos. El valor de atributo se coloca en el búfer apuntado por `value`; `size` especifica el tamaño de ese búfer. El valor de retorno de la llamada es el número de bytes colocado en `value`.
+`getxattr()` recupera el valor del atributo extendido identificado por `name` y asociado a la ruta especificada por `path` en el sistema de archivos. El valor de atributo se coloca en el búfer apuntado por `value`; `size` especifica el tamaño de ese búfer. El valor de retorno de la llamada es el número de bytes depositados en `value`.
 
-`lgetxattr()` es idéntico a `getxattr()`, excepto en el caso de un enlace simbólico, donde se interroga el enlace mismo, no el archivo al que se refiere.
+`lgetxattr()` es idéntico a `getxattr()`, excepto en el caso de un enlace simbólico, en cuyo caso se consulta el propio enlace, no el archivo al que apunta.
 
-`fgetxattr()` es idéntico a `getxattr()`, sólo el archivo abierto a que se refiere `fd` (como devuelto por `open(2)`) es interrogado en lugar de `path`.
+`fgetxattr()` es idéntico a `getxattr()`, salvo que se consulta el archivo abierto al que hace referencia `fd` (tal como lo devuelve `open(2)`), en lugar de `path`.
 
-Un atributo extendido `name` es una cadena delimitada nula. El nombre incluye un prefijo espacio de nombres; puede haber varios espacios de nombres descomunales asociados con un inodo individual. El valor de un atributo extendido es un trozo de datos arbitrarios textuales o binarios que se asignaron utilizando `setxattr(2)`.
+El nombre (`name`) de un atributo extendido es una cadena terminada en nulo. El nombre incluye un prefijo de espacio de nombres; puede haber varios espacios de nombres disjuntos asociados a un mismo inodo. El valor de un atributo extendido es un bloque de datos arbitrarios, textuales o binarios, asignado mediante `setxattr(2)`.
 
-Si `size` se especifica como cero, estas llamadas devuelven el tamaño actual del atributo extendido llamado (y dejan `value` sin cambios). Esto puede utilizarse para determinar el tamaño del búfer que debe ser suministrado en una llamada posterior. (Pero, tenga en cuenta que hay una posibilidad de que el valor de atributo puede cambiar entre las dos llamadas, de modo que todavía es necesario comprobar el estado de retorno de la segunda llamada.)
+Si se especifica cero en `size`, estas llamadas devuelven el tamaño actual del atributo extendido indicado por su nombre (y dejan `value` intacto). Esto permite determinar el tamaño del búfer que debe proporcionarse en una llamada posterior. (Sin embargo, el valor del atributo puede cambiar entre ambas llamadas, por lo que sigue siendo necesario comprobar el estado de retorno de la segunda llamada.)
 
 ## Valor de retorno
 
-En caso de éxito, estas llamadas devuelven un valor no negativo que es el tamaño (en bytes) del valor de atributo extendido. En el fallo, -1 es devuelto y `errno` se establece para indicar el error.
+En caso de éxito, estas llamadas devuelven un valor no negativo que es el tamaño (en bytes) del valor de atributo extendido. En caso de fallo se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
@@ -60,15 +60,15 @@ En caso de éxito, estas llamadas devuelven un valor no negativo que es el tama�
 
 `ENODATA`
 
-: El atributo no existe, o el proceso no tiene acceso a este atributo.
+: El atributo indicado por su nombre no existe, o el proceso no tiene acceso a este atributo.
 
 `ENOTSUP`
 
-: Los atributos extendidos no son compatibles con el sistema de archivos, o están deshabilitados.
+: El sistema de archivos no admite atributos extendidos, o están deshabilitados.
 
 `ERANGE`
 
-: El `size` del buffer `value` es demasiado pequeño para mantener el resultado.
+: El tamaño (`size`) del búfer `value` es demasiado pequeño para contener el resultado.
 
 Además, también pueden ocurrir los errores documentados en `stat(2)`.
 

@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/sendmmsg.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2012, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/sendmmsg.2`; SHA-256 `424de542fcda4218f81efc13298843aef
 
 ## Nombre
 
-`sendmmsg` - enviar mensajes múltiples a socket
+`sendmmsg` - enviar varios mensajes a través de un socket
 
 ## Biblioteca
 
@@ -31,9 +31,9 @@ int sendmmsg(unsigned int n;
 
 ## Descripción
 
-La llamada al sistema `sendmmsg()` es una extensión de `sendmsg(2)` que permite al callador transmitir múltiples mensajes en un socket utilizando una llamada de sistema único. (Esto tiene beneficios de rendimiento para algunas aplicaciones.)
+La llamada al sistema `sendmmsg()` es una extensión de `sendmsg(2)` que permite al invocante transmitir varios mensajes a través de un socket mediante una sola llamada al sistema. (Esto tiene beneficios de rendimiento para algunas aplicaciones.)
 
-El argumento `sockfd` es el descriptor de ficheros de la socket sobre la que se deben transmitir datos.
+El argumento `sockfd` es el descriptor de archivo del socket por el que se transmitirán los datos.
 
 El argumento `msgvec` es un puntero a una matriz de estructuras `mmsghdr`. El tamaño de esta matriz se especifica en `n`.
 
@@ -48,23 +48,23 @@ struct mmsghdr {
 };
 ```
 
-El campo `msg_hdr` es una estructura `msghdr`, como se describe en `sendmsg(2)`. El campo `msg_len` se utiliza para devolver el número de bytes enviados desde el mensaje en `msg_hdr` (es decir, el mismo valor de retorno de una sola llamada `sendmsg(2)`).
+El campo `msg_hdr` es una estructura `msghdr`, como se describe en `sendmsg(2)`. El campo `msg_len` devuelve el número de bytes enviados del mensaje descrito por `msg_hdr` (es decir, el mismo valor de retorno de una sola llamada `sendmsg(2)`).
 
-El argumento `flags` contiene indicadores ordenadas juntas. Las indicadores son las mismas que para `sendmsg(2)`.
+El argumento `flags` contiene indicadores combinados mediante OR bit a bit. Son los mismos que para `sendmsg(2)`.
 
 Una llamada bloqueante a `sendmmsg()` se bloquea hasta que se envían `n` mensajes. Una llamada no bloqueante envía tantos mensajes como sea posible (hasta el límite indicado por `n`) y retorna inmediatamente.
 
-A su regreso desde `sendmmsg()`, se actualizan los campos `msg_len` de elementos sucesivos de `msgvec` para contener el número de bytes transmitidos desde el correspondiente `msg_hdr`. El valor de retorno de la llamada indica el número de elementos de `msgvec` que se han actualizado.
+Al retornar `sendmmsg()`, se actualizan los campos `msg_len` de elementos sucesivos de `msgvec` para contener el número de bytes transmitidos desde el correspondiente `msg_hdr`. El valor de retorno de la llamada indica el número de elementos de `msgvec` que se han actualizado.
 
 ## Valor de retorno
 
-En caso de éxito, `sendmmsg()` devuelve el número de mensajes enviados desde `msgvec`; si esto es menos que `n`, el callador puede volver a entrar con otra llamada `sendmmsg()` para enviar los mensajes restantes.
+En caso de éxito, `sendmmsg()` devuelve el número de mensajes enviados desde `msgvec`; si es menor que `n`, el invocante puede reintentar mediante otra llamada a `sendmmsg()` para enviar los mensajes restantes.
 
 En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
 
 ## Errores
 
-Los errores son como `sendmsg(2)`. Un error se devuelve sólo si no se pueden enviar datagramas. Vea también `BUGS`.
+Los errores son los de `sendmsg(2)`. Solo se devuelve un error si no se pudo enviar ningún datagrama. Véase también Fallos.
 
 ## Estándares
 
@@ -76,15 +76,15 @@ Linux 3.0, glibc 2.14.
 
 ## Notas
 
-El valor especificado en `n` se puede utilizar a `UIO_MAXIOV` (1024).
+El valor especificado en `n` está limitado a `UIO_MAXIOV` (1024).
 
 ## Fallos
 
-Si se produce un error después de que se haya enviado al menos un mensaje, la llamada tiene éxito y devuelve el número de mensajes enviados. Se pierde el código de error. El callador puede retratar la transmisión, comenzando por el primer mensaje fallido, pero no hay garantía de que, si se devuelve un error, será el mismo que el que se perdió en la llamada anterior.
+Si se produce un error después de que se haya enviado al menos un mensaje, la llamada tiene éxito y devuelve el número de mensajes enviados. Se pierde el código de error. El invocante puede reintentar la transmisión, comenzando por el primer mensaje fallido, pero no hay garantía de que, si se devuelve un error, será el mismo que el que se perdió en la llamada anterior.
 
 ## Ejemplos
 
-El ejemplo a continuación utiliza `sendmmsg()` para enviar `onetwo` y tres en dos datos distintos `UDP` utilizando una llamada al sistema. El contenido del primer datagram se origina de un par de buffers.
+El ejemplo a continuación utiliza `sendmmsg()` para enviar `onetwo` y `three` en dos datagramas UDP distintos mediante una sola llamada al sistema. El contenido del primer datagrama procede de dos búferes.
 
 ```
 #define _GNU_SOURCE

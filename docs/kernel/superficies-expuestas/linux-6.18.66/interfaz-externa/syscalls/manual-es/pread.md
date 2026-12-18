@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/pread.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1999, Joseph Samuel Myers <jsm28@cam.ac.uk>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/pread.2`; SHA-256 `cb2cb82d7d9841b58385a9f0f1e15055b74f
 
 ## Nombre
 
-`pread, pwrite` - leer desde o escribir a un descriptor de archivos en un offset dado
+`pread, pwrite` - leer o escribir mediante un descriptor de archivo en un desplazamiento determinado
 
 ## Biblioteca
 
@@ -31,7 +31,7 @@ ssize_t pwrite(size_t count;
               off_t offset);
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
+Requisitos de macros de prueba de características para glibc (ver `feature_test_macros(7)`):
 
 `pread()`, `pwrite()`:
 
@@ -45,17 +45,17 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 ## Descripción
 
-`pread()` lee hasta `count` bytes desde el descriptor de archivos `fd` en offset `offset` (desde el inicio del archivo) al buffer que comienza a `buf`. El desplazamiento del archivo no se cambia.
+`pread()` lee hasta `count` bytes del descriptor `fd` en el desplazamiento `offset` (desde el inicio del archivo), depositándolos en el búfer que comienza en `buf`. No modifica el desplazamiento del archivo.
 
-`pwrite()` escribe hasta `count` bytes desde el buffer comenzando a `buf` al descriptor de archivos `fd` a offset `offset`. El desplazamiento del archivo no se ha cambiado.
+`pwrite()` escribe hasta `count` bytes del búfer que comienza en `buf` en el descriptor `fd`, en el desplazamiento `offset`. No modifica el desplazamiento del archivo.
 
-El archivo a que se refiere `fd` debe ser capaz de buscar.
+El archivo al que hace referencia `fd` debe admitir el reposicionamiento.
 
 ## Valor de retorno
 
 En caso de éxito, `pread()` devuelve el número de bytes leídos (un retorno de cero indica el final del archivo) y `pwrite()` devuelve el número de bytes escritos.
 
-Tenga en cuenta que no es un error para una llamada exitosa para transferir menos bytes de lo solicitado (ver `read(2)` y `write(2)`).
+Obsérvese que una llamada exitosa puede transferir menos bytes de los solicitados sin que ello constituya un error (ver `read(2)` y `write(2)`).
 
 En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
 
@@ -73,15 +73,15 @@ En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
 
 Se agregó en Linux 2.1.60; las entradas en la tabla de llamadas al sistema i386 se agregaron en Linux 2.1.69. El soporte de la biblioteca C (incluyendo la emulación utilizando `lseek(2)` en núcleos antiguos sin las llamadas al sistema) se agregó en glibc 2.1.
 
-### Diferencias de biblioteca/canal C
+### Diferencias entre la biblioteca C y el kernel
 
-En Linux, las llamadas al sistema subyacente se renombraron en Linux 2.6: `pread()` se convirtió en `pread64()`, y `pwrite()` se convirtió en `pwrite64()`. Los números de llamada al sistema se mantuvieron iguales. Las funciones de glibc `pread()` y `pwrite()` envolvper transparentemente se ocupan del cambio.
+En Linux, las llamadas al sistema subyacente se renombraron en Linux 2.6: `pread()` se convirtió en `pread64()`, y `pwrite()` se convirtió en `pwrite64()`. Los números de llamada al sistema se mantuvieron iguales. Las funciones envoltorio `pread()` y `pwrite()` de glibc gestionan este cambio de forma transparente.
 
-En algunas arquitecturas 32-bit, la firma de llamadas para este sistema difiere, por las razones descritas en `syscall(2)`.
+En algunas arquitecturas de 32 bits difiere la firma de invocación de estas llamadas al sistema, por las razones descritas en `syscall(2)`.
 
 ## Notas
 
-Las llamadas `pread()` y `pwrite()` son especialmente útiles en aplicaciones multiteleadas. Permiten que varios hilos realicen I/O en el mismo descriptor de archivos sin ser afectados por cambios en el desplazamiento del archivo por otros hilos.
+Las llamadas `pread()` y `pwrite()` son especialmente útiles en aplicaciones multihilo. Permiten que varios hilos realicen E/S mediante el mismo descriptor sin verse afectados por cambios del desplazamiento de archivo realizados por otros hilos.
 
 ## Fallos
 

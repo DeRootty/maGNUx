@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/readdir.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1995, Andries E. Brouwer <aeb@cwi.nl>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/readdir.2`; SHA-256 `2060a5ea67d6b97046ad7592a5ed186af1
 
 ## Nombre
 
-`readdir` - leer entrada del directorio
+`readdir` - leer una entrada de directorio
 
 ## Biblioteca
 
@@ -28,15 +28,15 @@ int syscall(SYS_readdir, unsigned int fd,
             struct old_linux_dirent *dirp, unsigned int count);
 ```
 
-`Note`: No hay definición de `struct old_linux_dirent`; véase `VERSIONS`.
+Nota: no hay definición de `struct old_linux_dirent`; véase Versiones.
 
 ## Descripción
 
-Esta no es la función que te interesa. Mira `readdir(3)` para la interfaz de biblioteca `POSIX` que conforma C. Esta página documenta la interfaz de llamada al sistema del núcleo desnudo, que es superada por `getdents(2)`.
+Esta no es la función que normalmente interesa. Consulte `readdir(3)` para la interfaz de la biblioteca C conforme a `POSIX`. Esta página documenta la interfaz directa de la llamada al sistema del núcleo, sustituida por `getdents(2)`.
 
 `readdir()` lee una estructura `old_linux_dirent` del directorio al que se refiere el descriptor `fd` y la deposita en el búfer apuntado por `dirp`. Se ignora `count`; se lee como máximo una estructura `old_linux_dirent`.
 
-La estructura `old_linux_dirent` se declara (privadamente en el archivo Linux kernel `fs/readdir.c`) como sigue:
+La estructura `old_linux_dirent` se declara (de forma privada en el archivo `fs/readdir.c` del núcleo Linux) como sigue:
 
 ```
 struct old_linux_dirent {
@@ -51,11 +51,13 @@ struct old_linux_dirent {
 }
 ```
 
-`d_ino` es un número de inodo. `d_offset` es la distancia desde el inicio del directorio a este `old_linux_dirent`. `d_reclen` es el tamaño de `d_name`, sin contar el byte de cancelación null ('\0'). `d_name` es un nombre de archivo null-terminated.
+`d_ino` es un número de inodo. `d_offset` es la distancia desde el comienzo del directorio hasta esta estructura `old_linux_dirent`. `d_reclen` es el tamaño de `d_name`, sin contar el byte nulo final (`'\0'`). `d_name` es un nombre de archivo terminado en nulo.
+
+Nota de cotejo: el texto original menciona `d_reclen`, pero la estructura mostrada declara `d_namlen`. Se conserva esta discrepancia del original, sin asumir que ambos campos sean intercambiables.
 
 ## Valor de retorno
 
-En caso de éxito, 1 es devuelto. Al final del directorio, 0 es devuelto. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 1. Al llegar al final del directorio se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
@@ -65,7 +67,7 @@ En caso de éxito, 1 es devuelto. Al final del directorio, 0 es devuelto. En cas
 
 `EFAULT`
 
-: El argumento apunta fuera del espacio de dirección del proceso invocante.
+: El argumento apunta fuera del espacio de direcciones del proceso llamante.
 
 `EINVAL`
 
@@ -81,9 +83,9 @@ En caso de éxito, 1 es devuelto. Al final del directorio, 0 es devuelto. En cas
 
 ## Versiones
 
-Usted necesitará definir la estructura `old_linux_dirent` usted mismo. Sin embargo, probablemente debe utilizar `readdir(3)` en lugar.
+Será necesario definir por cuenta propia la estructura `old_linux_dirent`. Sin embargo, probablemente convenga utilizar `readdir(3)` en su lugar.
 
-Esta llamada no existe en x86-64.
+Esta llamada al sistema no existe en x86-64.
 
 ## Estándares
 

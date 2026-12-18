@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/getdomainname.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1993, Rickard E. Faith <faith@cs.unc.edu>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/getdomainname.2`; SHA-256 `b44a418bc6586cf0180f2b4efcca
 
 ## Nombre
 
-`getdomainname, setdomainname` - get/set `NIS` nombre de dominio
+`getdomainname, setdomainname` - obtener/establecer el nombre de dominio NIS
 
 ## Biblioteca
 
@@ -29,7 +29,7 @@ int setdomainname(size_t size;
                   const char name[size], size_t size);
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
+Requisitos de macros de prueba de características para glibc (ver `feature_test_macros(7)`):
 
 `getdomainname()`, `setdomainname()`:
 
@@ -53,9 +53,11 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 Estas funciones se utilizan para acceder o cambiar el nombre de dominio `NIS` del sistema host. Más precisamente, operan en el nombre de dominio `NIS` asociado con el espacio de nombres `UTS` del proceso invocante.
 
-`setdomainname()` establece el nombre de dominio al valor dado en el array de caracteres `name`. El argumento `size` especifica el número de bytes en `name`. (Así, `name` no requiere un byte null terminante.)
+`setdomainname()` establece el nombre de dominio con el valor contenido en la matriz de caracteres `name`. `size` especifica el número de bytes de `name`; por ello, `name` no necesita un byte nulo final.
 
-`getdomainname()` devuelve el nombre de dominio null-terminated en el array de caracteres `name`, que tiene un tamaño de `size` bytes. Si el nombre de dominio null-terminated requiere más que `len` bytes, `getdomainname()` devuelve el primer `len` bytes (glibc) o da un error (libc).
+`getdomainname()` devuelve el nombre de dominio terminado en un byte nulo en la matriz de caracteres `name`, de tamaño `size` bytes. Si el nombre, incluido el byte nulo, requiere más de `len` bytes, devuelve los primeros `len` bytes (glibc) o produce un error (libc).
+
+**Nota de cotejo:** en esta última condición la fuente utiliza `len`, aunque la sinopsis llama `size` al argumento de longitud. Se conserva esa nomenclatura del original.
 
 ## Valor de retorno
 
@@ -67,7 +69,7 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `EFAULT`
 
-: `name` apuntado fuera del espacio de dirección de usuario.
+: `name` apuntaba fuera del espacio de direcciones de usuario.
 
 `EINVAL`
 
@@ -75,17 +77,17 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `EPERM`
 
-: El callador no tenía la capacidad `CAP_SYS_ADMIN` en el espacio de nombres de usuario asociado con su espacio de nombres `UTS` (ver `namespaces(7)`).
+: El invocante carecía de la capacidad `CAP_SYS_ADMIN` en el espacio de nombres de usuario asociado con su espacio de nombres `UTS` (ver `namespaces(7)`).
 
 `getdomainname()` puede fallar con los siguientes errores:
 
 `EINVAL`
 
-: Para `getdomainname()` bajo libc: `name` es `NULL` o `name` es igual o más que `size` bytes.
+: Para `getdomainname()` bajo libc: `name` es `NULL` o la longitud de `name` es igual o superior a `size` bytes.
 
 ## Versiones
 
-En la mayoría de las arquitecturas de Linux (incluyendo x86), no hay llamada al sistema `getdomainname()`; en cambio, glibc implementa `getdomainname()` como una función de biblioteca que devuelve una copia del campo `domainname` devuelta de una llamada a `uname(2)`.
+En la mayoría de las arquitecturas de Linux (incluyendo x86), no hay llamada al sistema `getdomainname()`; en cambio, glibc implementa `getdomainname()` como una función de biblioteca que devuelve una copia del campo `domainname` obtenido mediante `uname(2)`.
 
 ## Estándares
 
@@ -93,7 +95,7 @@ Ninguno.
 
 ## Historia
 
-Desde Linux 1.0, el límite sobre el tamaño de un nombre de dominio, incluyendo el byte null terminante, es 64 bytes. En los núcleos más antiguos, fue 8 bytes.
+Desde Linux 1.0, el límite sobre el tamaño de un nombre de dominio, incluido el byte nulo final, es 64 bytes. En los núcleos más antiguos, fue 8 bytes.
 
 ## Véase también
 

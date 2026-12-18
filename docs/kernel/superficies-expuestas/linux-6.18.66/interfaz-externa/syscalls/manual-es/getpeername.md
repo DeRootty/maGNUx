@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/getpeername.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1983-1991, The Regents of the University of California.; Copyright, the authors of the Linux man-pages project. Licencia original: [BSD-4-Clause-UC](licencias/BSD-4-Clause-UC.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/getpeername.2`; SHA-256 `af27de4c3088c0cf79993707c4631c
 
 ## Nombre
 
-`getpeername` - obtener el nombre de par conectado socket
+`getpeername` - obtener el nombre del socket par conectado
 
 ## Biblioteca
 
@@ -29,9 +29,9 @@ int getpeername(int sockfd, struct sockaddr *restrict addr,
 
 ## Descripción
 
-`getpeername()` devuelve la dirección del par conectado a socket `sockfd`, en el búfer apuntado por `addr`. El argumento `addrlen` debe ser inicializado para indicar la cantidad de espacio apuntado por `addr`. A cambio contiene el tamaño real del nombre devuelto (en bytes). El nombre es truncado si el búfer proporcionado es demasiado pequeño.
+`getpeername()` devuelve la dirección del par conectado al socket `sockfd`, en el búfer al que apunta `addr`. El argumento `addrlen` debe inicializarse para indicar el espacio disponible en `addr`. Al retornar, contiene el tamaño real del nombre devuelto (en bytes). Se trunca el nombre si el búfer es demasiado pequeño.
 
-La dirección devuelta se trunca si el búfer proporcionado es demasiado pequeño; en este caso, `addrlen` devolverá un valor mayor que el que se proporcionó a la llamada.
+La dirección devuelta se trunca si el búfer proporcionado es demasiado pequeño; en este caso, el valor devuelto mediante `addrlen` será superior al suministrado a la llamada.
 
 ## Valor de retorno
 
@@ -45,7 +45,7 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `EFAULT`
 
-: El argumento `addr` apunta a la memoria no en una parte válida del espacio de dirección de proceso.
+: El argumento `addr` apunta a memoria situada fuera de una parte válida del espacio de direcciones del proceso.
 
 `EINVAL`
 
@@ -53,7 +53,7 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `ENOBUFS`
 
-: En el sistema se disponía de recursos insuficientes para realizar la operación.
+: El sistema no disponía de recursos suficientes para realizar la operación.
 
 `ENOTCONN`
 
@@ -61,7 +61,7 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `ENOTSOCK`
 
-: El descriptor de archivos `sockfd` no se refiere a socket.
+: El descriptor de archivos `sockfd` no hace referencia a un socket.
 
 ## Estándares
 
@@ -73,7 +73,9 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 ## Notas
 
-Para stream sockets, una vez realizada a `connect(2)`, ya sea socket puede llamar a `getpeername()` para obtener la dirección del par socket. Por otro lado, datagram sockets son sin conexión. Llamando a `connect(2)` en un datagram socket simplemente establece la dirección de par para salir de datagrams enviados con `write(2)` o `recv(2)`. El que llama `connect(2)` puede usar `getpeername()` para obtener la dirección de pares que se estableció anteriormente para socket. Sin embargo, el par socket no es consciente de esta información, y llamar `getpeername()` sobre el par socket no devolverá ninguna información útil (a menos que a `connect(2)` También se realizó la llamada en el par. Tenga en cuenta que el receptor de un datagrama puede obtener la dirección del remitente cuando se utiliza `recvfrom(2)`.
+En los sockets de flujo, una vez ejecutado `connect(2)`, cualquiera de los dos sockets puede invocar `getpeername()` para obtener la dirección del otro. En cambio, los sockets de datagramas no están orientados a conexión. Invocar `connect(2)` en un socket de datagramas solo establece la dirección del par para datagramas salientes enviados con `write(2)` o `recv(2)`. Quien invoca `connect(2)` puede utilizar `getpeername()` para obtener la dirección del par que estableció anteriormente para ese socket. Sin embargo, el otro socket no conoce esta información y una llamada a `getpeername()` sobre él no devuelve información útil, salvo si también se invocó `connect(2)` en él. El receptor de un datagrama puede obtener la dirección del remitente mediante `recvfrom(2)`.
+
+**Nota de cotejo:** el original menciona `recv(2)` en la frase de datagramas salientes; se conserva esa referencia, que debe contrastarse con el significado de las llamadas de envío y recepción.
 
 ## Véase también
 

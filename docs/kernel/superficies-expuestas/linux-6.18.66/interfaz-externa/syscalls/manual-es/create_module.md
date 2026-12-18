@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/create_module.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1996, Free Software Foundation, Inc.; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-1.0-or-later](licencias/GPL-1.0-or-later.txt)
 
@@ -24,9 +24,9 @@ Fuente exacta: `man/man2/create_module.2`; SHA-256 `4a02d96e546dd9d4bfb111ce8e05
 
 ## Descripción
 
-`Note`: Esta llamada al sistema está presente sólo antes de Linux 2.6.
+Nota: esta llamada al sistema está presente sólo antes de Linux 2.6.
 
-`create_module()` intenta crear una entrada de módulos cargables y reservar la memoria del núcleo que será necesaria para mantener el módulo. Esta llamada al sistema requiere privilegio.
+`create_module()` intenta crear una entrada de módulo cargable y reservar la memoria del kernel necesaria para albergarlo. Esta llamada al sistema requiere privilegios.
 
 ## Valor de retorno
 
@@ -40,11 +40,11 @@ En caso de éxito, devuelve la dirección del kernel en la que residirá el mód
 
 `EFAULT`
 
-: `name` está fuera del espacio de dirección accesible del programa.
+: `name` está fuera del espacio de direcciones accesible del programa.
 
 `EINVAL`
 
-: El tamaño solicitado es demasiado pequeño incluso para la información de encabezado del módulo.
+: El tamaño solicitado es demasiado pequeño incluso para la información de la cabecera del módulo.
 
 `ENOMEM`
 
@@ -52,11 +52,11 @@ En caso de éxito, devuelve la dirección del kernel en la que residirá el mód
 
 `ENOSYS`
 
-: `create_module()` no es compatible en esta versión del kernel (por ejemplo, Linux 2.6 o posterior).
+: `create_module()` no está admitida en esta versión del kernel (por ejemplo, Linux 2.6 o posterior).
 
 `EPERM`
 
-: El callador no fue privilegiado (no tenía la capacidad `CAP_SYS_MODULE`).
+: El invocante carecía de privilegios (no tenía la capacidad `CAP_SYS_MODULE`).
 
 ## Estándares
 
@@ -64,9 +64,9 @@ Linux.
 
 ## Historia
 
-Retirado en Linux 2.6.
+Eliminada en Linux 2.6.
 
-Esta llamada obsoleta del sistema no es compatible con glibc. No se proporciona ninguna declaración en cabeceras glibc, pero, a través de un quirk de historia, versiones glibc antes glibc 2.23 exportó un `ABI` para esta llamada al sistema. Por lo tanto, para utilizar esta llamada al sistema, fue suficiente para declarar manualmente la interfaz en su código; alternativamente, usted podría invocar la llamada al sistema utilizando `syscall(2)`.
+glibc no admite esta llamada obsoleta al sistema. Sus cabeceras no proporcionan ninguna declaración, aunque por una peculiaridad histórica las versiones anteriores a glibc 2.23 exportaban una ABI para ella. Para utilizarla bastaba declarar manualmente la interfaz en el código; como alternativa, podía invocarse mediante `syscall(2)`.
 
 ## Véase también
 
