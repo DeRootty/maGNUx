@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/utime.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-022.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 1992, Drew Eckhardt <drew@cs.colorado.edu>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/utime.2`; SHA-256 `29e06b440dc1282eaffaea97085d0d933bcc
 
 ## Nombre
 
-`utime, utimes` - cambio de archivo último acceso y tiempos de modificación
+`utime`, `utimes` — cambiar las marcas de último acceso y última modificación de un archivo
 
 ## Biblioteca
 
@@ -38,15 +38,19 @@ int utimes(const char *path,
 
 ## Descripción
 
-`Note:` aplicaciones modernas pueden preferir utilizar las interfaces descritas en `utimensat(2)`.
+**Nota.** Las aplicaciones modernas pueden preferir las interfaces descritas en `utimensat(2)`.
 
-La llamada al sistema `utime()` cambia los tiempos de acceso y modificación del inodo especificado por `path` a los campos `actime` y `modtime` de `times` respectivamente. El tiempo de cambio de estado (ctime) se fijará en el momento actual, incluso si los sellos de otro tiempo no cambian.
+La llamada al sistema `utime()` asigna a las marcas de último acceso y última modificación del inodo indicado por `path` los valores de los campos `actime` y `modtime` de `times`, respectivamente. La marca del último cambio de estado (`ctime`) se actualiza a la hora actual aunque las otras marcas no cambien.
 
-Si `times` es `NULL`, entonces los tiempos de acceso y modificación del archivo se fijan en el momento actual.
+Si `times` es `NULL`, ambas marcas de acceso y modificación del archivo se fijan en la hora actual.
 
-Se permite cambiar los horarios cuando: ya sea el proceso tiene privilegios apropiados, o el ID de usuario efectivo equivale al ID de usuario del archivo, o `times` es `NULL` y el proceso tiene permiso de escritura para el archivo.
+Se permite modificar las marcas si se cumple cualquiera de estas condiciones.
 
-La estructura `utimbuf` es:
+- El proceso dispone de los privilegios adecuados.
+- El ID de usuario efectivo coincide con el ID de usuario del archivo.
+- `times` es `NULL` y el proceso tiene permiso de escritura sobre el archivo.
+
+La estructura `utimbuf` tiene la siguiente forma.
 
 ```
 struct utimbuf {
@@ -57,9 +61,9 @@ struct utimbuf {
 };
 ```
 
-La llamada al sistema `utime()` permite la especificación de los horarios con una resolución de 1 segundo.
+La llamada al sistema `utime()` permite especificar marcas de tiempo con una resolución de un segundo.
 
-La llamada al sistema `utimes()` es similar, pero el argumento `times` se refiere a un array en lugar de a una estructura. Los elementos de este array son `timeval` estructuras, que permiten una precisión de 1 microsegundo para especificar los tiempos. La estructura `timeval` es:
+La llamada al sistema `utimes()` es similar, pero su argumento `times` hace referencia a un vector de estructuras `timeval`. Estas permiten especificar las marcas con una precisión de un microsegundo. La estructura `timeval` tiene la siguiente forma.
 
 ```
 struct timeval {
@@ -70,37 +74,20 @@ struct timeval {
 };
 ```
 
-`times[0]` especifica el nuevo tiempo de acceso, y `times[1]` especifica el nuevo tiempo de modificación. Si `times` es `NULL`, entonces analógicamente a `utime()`, los tiempos de acceso y modificación del archivo se establecen a la hora actual.
+`times[0]` especifica la nueva hora de acceso y `times[1]` la nueva hora de modificación. Si `times` es `NULL`, ambas se fijan en la hora actual, como en `utime()`.
 
 ## Valor de retorno
 
-En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
-`EACCES`
-
-: Se niega el permiso de búsqueda para uno de los directorios en el camino prefijo de `path` (ver también `path_resolution(7)`).
-
-`EACCES`
-
-: `times` es `NULL`, el identificador de usuario efectivo del callador no coincide con el propietario del archivo, el callador no tiene acceso a la escritura del archivo, y el callador no es privilegiado (Linux: no tiene la `CAP_DAC_OVERRIDE` o la capacidad `CAP_FOWNER`).
-
-`EFAULT`
-
-: `path` apunta a una dirección inválida.
-
-`ENOENT`
-
-: `path` no existe.
-
-`EPERM`
-
-: `times` no es `NULL`, el efectivo del callador `UID` no coincide con el propietario del archivo, y el callador no es privilegiado (Linux: no tiene la capacidad `CAP_FOWNER`).
-
-`EROFS`
-
-: `path` reside en un sistema de archivos sólo lectura.
+- `EACCES`. Se deniega el permiso de búsqueda en alguno de los directorios del prefijo de `path` (véase también `path_resolution(7)`).
+- `EACCES`. `times` es `NULL`, el UID efectivo del invocante no coincide con el del propietario del archivo, el invocante carece de acceso de escritura al archivo y tampoco tiene privilegios (en Linux, carece tanto de `CAP_DAC_OVERRIDE` como de `CAP_FOWNER`).
+- `EFAULT`. `path` apunta a una dirección inválida.
+- `ENOENT`. `path` no existe.
+- `EPERM`. `times` es distinto de `NULL`, el UID efectivo del invocante no coincide con el del propietario del archivo y el invocante carece de privilegios (en Linux, de la capacidad `CAP_FOWNER`).
+- `EROFS`. `path` se encuentra en un sistema de archivos de solo lectura.
 
 ## Estándares
 
@@ -114,13 +101,8 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 ## Historia
 
-`utime()`
-
-: SVr4, `POSIX.1`-2001Obsoletos `POSIX.1`-2008. Retirada `POSIX.1`-2024.
-
-`utimes()`
-
-: 4.3BSD, `POSIX.1`-2001.
+- `utime()`. SVr4 y POSIX.1-2001. POSIX.1-2008 la declaró obsoleta y POSIX.1-2024 la retiró.
+- `utimes()`. 4.3BSD y POSIX.1-2001.
 
 ## Notas
 

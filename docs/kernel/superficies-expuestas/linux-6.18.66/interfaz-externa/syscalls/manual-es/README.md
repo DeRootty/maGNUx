@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (18-12-2026):** [345 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 156 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (18-12-2026):** [350 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 151 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -203,7 +203,7 @@
 | [setreuid.2](setreuid.md) | [roff](original/setreuid.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [setsid.2](setsid.md) | [roff](original/setsid.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [setuid.2](setuid.md) | [roff](original/setuid.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [setxattr.2](setxattr.md) | [roff](original/setxattr.2) | Borrador automático íntegro |
+| [setxattr.2](setxattr.md) | [roff](original/setxattr.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [sgetmask.2](sgetmask.md) | [roff](original/sgetmask.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [shmctl.2](shmctl.md) | [roff](original/shmctl.2) | Borrador automático íntegro |
 | [shmget.2](shmget.md) | [roff](original/shmget.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
@@ -255,7 +255,7 @@
 | [uselib.2](uselib.md) | [roff](original/uselib.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [userfaultfd.2](userfaultfd.md) | [roff](original/userfaultfd.2) | Borrador íntegro; 5 pasajes corregidos en cotejo parcial |
 | [ustat.2](ustat.md) | [roff](original/ustat.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [utime.2](utime.md) | [roff](original/utime.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [utime.2](utime.md) | [roff](original/utime.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [utimensat.2](utimensat.md) | [roff](original/utimensat.2) | Borrador automático íntegro |
 | [vfork.2](vfork.md) | [roff](original/vfork.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [vhangup.2](vhangup.md) | [roff](original/vhangup.2) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -276,7 +276,7 @@
 | Página | Original | Estado |
 |---|---|---|
 | [fcntl_locking.2](fcntl_locking.md) | [roff](original/fcntl_locking.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
-| [ioctl_eventpoll.2](ioctl_eventpoll.md) | [roff](original/ioctl_eventpoll.2) | Borrador automático íntegro |
+| [ioctl_eventpoll.2](ioctl_eventpoll.md) | [roff](original/ioctl_eventpoll.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [ioctl_fsmap.2](ioctl_fsmap.md) | [roff](original/ioctl_fsmap.2) | Borrador automático íntegro |
 | [ioctl_kd.2](ioctl_kd.md) | [roff](original/ioctl_kd.2) | Borrador íntegro; 7 pasajes corregidos en cotejo parcial |
 | [ioctl_vt.2](ioctl_vt.md) | [roff](original/ioctl_vt.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
@@ -446,7 +446,7 @@
 | [PR_SET_PTRACER.2const](PR_SET_PTRACER.md) | [roff](original/PR_SET_PTRACER.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [PR_SET_SECCOMP.2const](PR_SET_SECCOMP.md) | [roff](original/PR_SET_SECCOMP.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [PR_SET_SECUREBITS.2const](PR_SET_SECUREBITS.md) | [roff](original/PR_SET_SECUREBITS.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [PR_SET_SPECULATION_CTRL.2const](PR_SET_SPECULATION_CTRL.md) | [roff](original/PR_SET_SPECULATION_CTRL.2const) | Borrador automático íntegro |
+| [PR_SET_SPECULATION_CTRL.2const](PR_SET_SPECULATION_CTRL.md) | [roff](original/PR_SET_SPECULATION_CTRL.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [PR_SET_SYSCALL_USER_DISPATCH.2const](PR_SET_SYSCALL_USER_DISPATCH.md) | [roff](original/PR_SET_SYSCALL_USER_DISPATCH.2const) | Borrador automático íntegro |
 | [PR_SET_TAGGED_ADDR_CTRL.2const](PR_SET_TAGGED_ADDR_CTRL.md) | [roff](original/PR_SET_TAGGED_ADDR_CTRL.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [PR_SET_THP_DISABLE.2const](PR_SET_THP_DISABLE.md) | [roff](original/PR_SET_THP_DISABLE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -497,7 +497,7 @@
 | [UFFDIO_API.2const](UFFDIO_API.md) | [roff](original/UFFDIO_API.2const) | Borrador automático íntegro |
 | [UFFDIO_CONTINUE.2const](UFFDIO_CONTINUE.md) | [roff](original/UFFDIO_CONTINUE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [UFFDIO_COPY.2const](UFFDIO_COPY.md) | [roff](original/UFFDIO_COPY.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [UFFDIO_MOVE.2const](UFFDIO_MOVE.md) | [roff](original/UFFDIO_MOVE.2const) | Borrador automático íntegro |
+| [UFFDIO_MOVE.2const](UFFDIO_MOVE.md) | [roff](original/UFFDIO_MOVE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [UFFDIO_POISON.2const](UFFDIO_POISON.md) | [roff](original/UFFDIO_POISON.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [UFFDIO_REGISTER.2const](UFFDIO_REGISTER.md) | [roff](original/UFFDIO_REGISTER.2const) | Borrador automático íntegro |
 | [UFFDIO_RWPROTECT.2const](UFFDIO_RWPROTECT.md) | [roff](original/UFFDIO_RWPROTECT.2const) | Cotejo directo completo por asistente; revisión humana pendiente |

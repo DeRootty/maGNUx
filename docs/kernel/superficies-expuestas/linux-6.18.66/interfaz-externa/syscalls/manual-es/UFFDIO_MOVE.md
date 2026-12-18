@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/UFFDIO_MOVE.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-022.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/UFFDIO_MOVE.2const`; SHA-256 `c7124d323753c774c2a8
 
 ## Nombre
 
-`UFFDIO_MOVE` - mover atómico un trozo de memoria continuo en el rango registrado por el usuario
+`UFFDIO_MOVE` — mover atómicamente un bloque contiguo de memoria al intervalo registrado para userfault
 
 ## Biblioteca
 
@@ -47,59 +47,29 @@ struct uffdio_move {
 
 ## Descripción
 
-Atómico mueve un trozo de memoria continuo en el rango registrado por defecto del usuario y opcionalmente despierta el hilo bloqueado.
+Mueve de forma atómica un bloque contiguo de memoria al intervalo registrado para userfault y, opcionalmente, despierta al hilo bloqueado.
 
-El siguiente valor puede ser combinado mediante OR bit a bit en `.mode` para cambiar el comportamiento de la operación `UFFDIO_MOVE`:
+Para modificar el comportamiento de `UFFDIO_MOVE` se pueden combinar los siguientes indicadores en `.mode` mediante OR bit a bit.
 
-`UFFDIO_MOVE_MODE_DONTWAKE`
+- `UFFDIO_MOVE_MODE_DONTWAKE`. No despertar al hilo que espera la resolución del fallo de página.
+- `UFFDIO_MOVE_MODE_ALLOW_SRC_HOLES`. Permitir huecos en el intervalo de memoria virtual de origen que se va a mover. Si se omite este indicador, los huecos provocan el error `ENOENT`. Si se especifica, los huecos se contabilizan como memoria trasladada correctamente. Esto resulta especialmente útil para mover regiones virtuales alineadas con los límites de páginas enormes sin saber si contienen páginas enormes transparentes y sin correr el riesgo de tener que dividir una página enorme durante la operación.
 
-: No despierte el hilo que espera para la resolución por página
-
-`UFFDIO_MOVE_MODE_ALLOW_SRC_HOLES`
-
-: Permitir agujeros en el rango virtual de origen que se mueve. Cuando no se especifica, los agujeros resultarán en error `ENOENT`. Cuando se especifica, los agujeros se contabilizarán como memoria conmovida con éxito. Esto es principalmente útil para mover las regiones virtuales alineadas de gran página sin saber si hay enormes páginas transparentes en las regiones o no, pero evitando el riesgo de tener que dividir la página enorme durante la operación.
-
-El campo `.move` es utilizado por el kernel para devolver el número de bytes que se movió en realidad, o un error (un valor de estilo `errno`).El campo `.move` es sólo de salida; no es leído por la operación `UFFDIO_MOVE`.
+El núcleo utiliza el campo `.move` para devolver el número de bytes efectivamente trasladados o un error (el negativo de un código de tipo `errno`). El campo `.move` es exclusivamente de salida. La operación `UFFDIO_MOVE` no lo lee.
 
 ## Valor de retorno
 
-En caso de éxito, 0 es devuelto. En este caso, toda la zona fue movida.
-
-En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En ese caso se ha trasladado toda el área. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
-`EAGAIN`
-
-: El número de bytes movido (es decir, el valor de retorno en el campo `.move`) no equivale al valor especificado en el campo `.len`.
-
-`EINVAL`
-
-: Ya sea `.dst` o `.len` no era un múltiplo del tamaño de la página del sistema, o el rango especificado por `.src` y `.len` o `.dst` y `.len` fue inválido.
-
-`EINVAL`
-
-: Se especificó un bit inválido en el campo `.mode`.
-
-`ENOENT`
-
-: El rango de memoria virtual fuente tiene agujeros sin cortar y `UFFDIO_MOVE_MODE_ALLOW_SRC_HOLES` no está establecido.
-
-`EEXIST`
-
-: El rango de memoria virtual de destino está completamente o parcialmente mapeado.
-
-`EBUSY`
-
-: Las páginas del rango de memoria virtual de origen están o bien enfiladas o no exclusivas del proceso. `KSM` deduplica páginas o `fork(2)` `COW`- Ajusta páginas durante `fork(2)` con procesos infantiles, ya no son exclusivos. El núcleo solo puede realizar controles ligeros para detectar si las páginas son exclusivas. Para hacer la operación más probable que tenga éxito, `KSM` debe ser deshabilitado, `fork(2)` debe ser evitado o `MADV_DONTFORK` debe configurarse para el área de memoria virtual de origen antes `fork(2)`.
-
-`ENOMEM`
-
-: La asignación de la memoria necesaria para la operación falló.
-
-`ESRCH`
-
-: El proceso de destino ha salido en el momento de una operación `UFFDIO_MOVE`.
+- `EAGAIN`. El número de bytes trasladados, devuelto en `.move`, no coincide con el valor indicado en `.len`.
+- `EINVAL`. `.dst` o `.len` no era múltiplo del tamaño de página del sistema, o era inválido el intervalo definido por `.src` y `.len` o el definido por `.dst` y `.len`.
+- `EINVAL`. Se especificó un bit inválido en `.mode`.
+- `ENOENT`. El intervalo de memoria virtual de origen contiene huecos sin mapear y no se ha activado `UFFDIO_MOVE_MODE_ALLOW_SRC_HOLES`.
+- `EEXIST`. El intervalo de memoria virtual de destino está total o parcialmente mapeado.
+- `EBUSY`. Las páginas del intervalo de memoria virtual de origen están fijadas en memoria o no son exclusivas del proceso. Dejan de ser exclusivas cuando KSM las deduplica o cuando `fork(2)` las comparte con los procesos hijos mediante copia en escritura (COW). Es posible que el núcleo solo haga comprobaciones sencillas para determinar la exclusividad. Para aumentar la probabilidad de éxito se recomienda desactivar KSM, evitar `fork(2)` o configurar `MADV_DONTFORK` en el área de memoria virtual de origen antes de llamar a `fork(2)`.
+- `ENOMEM`. Falló la asignación de memoria necesaria para la operación.
+- `ESRCH`. El proceso de destino ya ha terminado al realizar la operación `UFFDIO_MOVE`.
 
 ## Estándares
 

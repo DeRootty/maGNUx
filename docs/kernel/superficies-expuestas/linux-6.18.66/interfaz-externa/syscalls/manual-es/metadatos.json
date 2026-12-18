@@ -3737,7 +3737,15 @@
       "segments": 33,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "6c532415fa4aa898f687770136ce861d1b230d0b6eab302a43805adabc849198"
+      "translation_sha256": "24ea70010aedb17dd3e984c77e8278a07dd11123de9670a9e7ce8f30cb6a842f",
+      "previous_translation_sha256": "6c532415fa4aa898f687770136ce861d1b230d0b6eab302a43805adabc849198",
+      "direct_review": {
+        "id": "CD-20261218-022",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-022.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2/sgetmask.2",
@@ -4845,13 +4853,21 @@
       "segments": 33,
       "fragment_fallbacks": 1,
       "draft": true,
-      "translation_sha256": "a6b158dea407d5bd19a717c496dc228c60baf6ed12d3814d1722c0482dea1a4e",
+      "translation_sha256": "51a551558714663ab86c062e08c3f732adaae0382c88b3ca15a0d11d92d94ebe",
       "initial_translation_sha256": "922b71c7c8aee0fe0efcd31467a0a07654f04cfee6e2381e0377ba62bac55ed7",
       "semantic_audit": {
         "date": "2026-12-17",
         "status": "revisión parcial, no validación total",
         "corrected_passages": 1,
         "report": "auditoria-semantica/README.md"
+      },
+      "previous_translation_sha256": "a6b158dea407d5bd19a717c496dc228c60baf6ed12d3814d1722c0482dea1a4e",
+      "direct_review": {
+        "id": "CD-20261218-022",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-022.md",
+        "previous_semantic_audit_preserved": true
       }
     },
     {
@@ -5365,7 +5381,15 @@
       "segments": 31,
       "fragment_fallbacks": 1,
       "draft": true,
-      "translation_sha256": "b3542bfee88fae4e36161367dc4bfd70de09797bab7ec87bf845aa04b8ea43ef"
+      "translation_sha256": "9bf5f5021a3d38d7b7c0c44511ec789a03bcf71b20ecc07c427ceae151de5d0b",
+      "previous_translation_sha256": "b3542bfee88fae4e36161367dc4bfd70de09797bab7ec87bf845aa04b8ea43ef",
+      "direct_review": {
+        "id": "CD-20261218-022",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-022.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2const/UFFDIO_COPY.2const",
@@ -6501,7 +6525,15 @@
       "segments": 30,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "03e36e6f63f899bacc21eff1d992543aad5155686bf5be70db5b3ab8a55c4807"
+      "translation_sha256": "9952b72e14b68c99b51412c6f9d66065a9be138ca68293ceb5e8b12484a9e39a",
+      "previous_translation_sha256": "03e36e6f63f899bacc21eff1d992543aad5155686bf5be70db5b3ab8a55c4807",
+      "direct_review": {
+        "id": "CD-20261218-022",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-022.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2const/PR_SET_SECUREBITS.2const",
@@ -10158,7 +10190,15 @@
       "segments": 32,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "2b0d115926b1a62440b1f9942b62e6280fbd0e2a88865e451e5395a2f82407fb"
+      "translation_sha256": "0ceca4a9548a39099280ab8b45f842f0029c3d071165aa4fd47e96db8498434a",
+      "previous_translation_sha256": "2b0d115926b1a62440b1f9942b62e6280fbd0e2a88865e451e5395a2f82407fb",
+      "direct_review": {
+        "id": "CD-20261218-022",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-022.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2type/open_how.2type",
