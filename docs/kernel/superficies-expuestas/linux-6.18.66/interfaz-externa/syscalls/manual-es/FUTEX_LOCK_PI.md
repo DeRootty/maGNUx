@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/FUTEX_LOCK_PI.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-029.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: Permiso literal FREELY_REDISTRIBUTABLE (original adjunto: modificación y redistribución libres; sin SPDX declarado).
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/FUTEX_LOCK_PI.2const`; SHA-256 `443c0af1731c20b30b
 
 ## Nombre
 
-`FUTEX_LOCK_PI` - bloquear una herencia prioritaria futex
+`FUTEX_LOCK_PI` — adquirir el bloqueo de un futex con herencia de prioridad
 
 ## Biblioteca
 
@@ -31,75 +31,47 @@ long syscall(SYS_futex, uint32_t *uaddr, FUTEX_LOCK_PI, 0,
 
 ## Descripción
 
-Esta operación se utiliza después de un intento de adquirir la bloqueo mediante una instrucción atómica de movimiento de usuarios falló porque la palabra futex tiene un valor no cero, específicamente, porque contenía la (`PID`-nombre espacio-específica) `TID` del propietario de la bloqueo.
+Esta operación se utiliza cuando falla el intento de adquirir el bloqueo mediante una instrucción atómica en modo usuario porque la palabra del futex tiene un valor distinto de cero. En concreto, contenía el identificador de hilo (TID) del propietario del bloqueo, específico del espacio de nombres de PID correspondiente.
 
-La operación verifica el valor del futex palabra en la dirección `uaddr`. Si el valor es 0, entonces el núcleo intenta fijar atómico el futex valor a la llamada del `TID`Si el futex el valor de la palabra es no cero, el núcleo fija atómico `FUTEX_WAITERS` bit, que indica el futex propietario que no puede desbloquear futex en el espacio de usuario atómico mediante el ajuste de futex valor a 0. Después de eso, el núcleo:
+La operación comprueba el valor de la palabra del futex en la dirección `uaddr`. Si vale 0, el núcleo intenta asignarle de forma atómica el TID del hilo que llama. Si el valor es distinto de cero, el núcleo activa de forma atómica el bit `FUTEX_WAITERS`. Este bit indica al propietario que ya no puede liberar el futex desde el espacio de usuario con la simple operación atómica de poner su valor a 0.
 
-(1)
+A continuación, el núcleo realiza estos pasos.
 
-: Intenta encontrar el hilo que está asociado con el propietario `TID`.
+1. Intenta localizar el hilo correspondiente al TID del propietario.
+2. Crea o reutiliza el estado interno del núcleo en nombre del propietario. Cuando llega el primer hilo en espera, aún no hay estado para este futex. El núcleo lo crea al bloquear el mutex de tiempo real (RT-mutex) y asigna la propiedad de ese mutex al propietario del futex. Si ya hay hilos en espera, reutiliza el estado existente.
+3. Asocia el hilo en espera al futex incorporándolo a la cola de espera del RT-mutex.
 
-(2)
+Si hay varios hilos en espera, se insertan en la cola por orden decreciente de prioridad. Para conocer el orden de prioridad, véase la descripción de las políticas de planificación `SCHED_DEADLINE`, `SCHED_FIFO` y `SCHED_RR` en `sched(7)`.
 
-: Crea o reutiliza el estado del kernel en nombre del propietario. (Si es el primer camarero, no hay estado del kernel para este futex, por lo que el estado del kernel se crea bloqueando el RT-mutex y el propietario futex se hace el propietario del RT-mutex. Si hay camareros existentes, entonces el estado existente se reutiliza.)
+Lo que hereda el propietario depende de la política de planificación del hilo en espera.
 
-(3)
+- Con `SCHED_DEADLINE`, hereda el ancho de banda de CPU del hilo en espera.
+- Con `SCHED_RR` o `SCHED_FIFO`, hereda la prioridad del hilo en espera.
 
-: Adjunta el camarero a la futex (es decir, el camarero está encuuado en la lista de camareros RT-mutex).
+Cuando hay bloqueos anidados, la herencia se propaga por la cadena de bloqueos y el mecanismo detecta interbloqueos.
 
-Si existe más de un camarero, el aprehendido del camarero está en orden de prioridad descendente. (Para información sobre el orden de prioridad, vea la discusión de la `SCHED_DEADLINE`, `SCHED_FIFO`, y `SCHED_RR` políticas de programación en `sched(7)`.) El dueño hereda o el camarero `CPU` ancho de banda (si el camarero está programado bajo el `SCHED_DEADLINE` política) o la prioridad del camarero (si el camarero está programado bajo el `SCHED_RR` o `SCHED_FIFO` política). Esta herencia sigue la cadena de bloqueo en el caso de bloqueo anidado y realiza la detección de bloqueo.
-
-El argumento `timeout` proporciona un tiempo de salida para el intento de bloqueo. Si `timeout` no es `NULL`, la estructura que apunta a especificar un tiempo de espera absoluto. Si `timeout` es `NULL`, la operación bloqueará indefinidamente.
+El argumento `timeout` fija el plazo para adquirir el bloqueo. Si es distinto de `NULL`, la estructura a la que apunta especifica el instante límite absoluto. Si es `NULL`, la espera no tiene límite de tiempo.
 
 ## Valor de retorno
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
-En caso de éxito, `FUTEX_LOCK_PI` regresa 0 si el futex fue bloqueado con éxito.
+`FUTEX_LOCK_PI` devuelve 0 si se adquiere el bloqueo del futex.
 
 ## Errores
 
-Vea `futex(2)`.
+Véase `futex(2)`.
 
-`EAGAIN`
-
-: El ID de hilo futex propietario de `uaddr` está a punto de salir, pero aún no ha manejado la limpieza del estado interno. Inténtalo de nuevo.
-
-`EDEADLK`
-
-: La palabra futex en `uaddr` ya está bloqueada por el callador.
-
-`EFAULT`
-
-: `timeout` no apuntaba a una dirección de usuario-espacio válida.
-
-`EINVAL`
-
-: El argumento `timeout` suministrado fue inválido (`tv_sec` era menos de cero, o `tv_nsec` no era menos que 1,000,000,000).
-
-`EINVAL`
-
-: El núcleo detectó una incoherencia entre el estado usuario-espacio a `uaddr` y el estado del núcleo. Esto indica la corrupción del estado o que el núcleo encontró un camarero en `uaddr` que está esperando a través de `FUTEX_WAIT(2const)` o `FUTEX_WAIT_BITSET(2const)`.
-
-`ENOMEM`
-
-: El núcleo no pudo asignar la memoria para mantener la información del estado.
-
-`ENOSYS`
-
-: Un cheque de tiempo de ejecución determinó que la operación no está disponible. Las operaciones PI-futex no se implementan en todas las arquitecturas y no se apoyan en algunas variantes `CPU`.
-
-`EPERM`
-
-: No se permite que el callador se adjunte a futex a `uaddr`. (Esto puede ser causado por una corrupción estatal en el espacio de usuario.)
-
-`ESRCH`
-
-: El ID de hilo en la palabra futex en `uaddr` no existe.
-
-`ETIMEDOUT`
-
-: El tiempo de salida caducó antes de que la operación se completara.
+- `EAGAIN`. El hilo propietario del futex situado en `uaddr` está a punto de terminar, pero aún no ha limpiado su estado interno. Debe volver a intentarse la operación.
+- `EDEADLK`. El hilo que llama ya posee el bloqueo del futex en `uaddr`.
+- `EFAULT`. `timeout` no apuntaba a una dirección válida del espacio de usuario.
+- `EINVAL`. El valor de `timeout` no era válido porque `tv_sec` era negativo o `tv_nsec` era mayor o igual que 1 000 000 000.
+- `EINVAL`. El núcleo detectó una incoherencia entre el estado en el espacio de usuario en `uaddr` y su propio estado. Esto indica que el estado está dañado o que el núcleo encontró un hilo que espera en `uaddr` mediante `FUTEX_WAIT(2const)` o `FUTEX_WAIT_BITSET(2const)`.
+- `ENOMEM`. El núcleo no pudo reservar memoria para almacenar la información de estado.
+- `ENOSYS`. Una comprobación en tiempo de ejecución determinó que la operación no está disponible. Las operaciones de futex con herencia de prioridad no están implementadas en todas las arquitecturas y algunas variantes de CPU no las admiten.
+- `EPERM`. El hilo que llama no tiene permiso para asociarse al futex situado en `uaddr`. Puede deberse a que el estado en el espacio de usuario esté dañado.
+- `ESRCH`. No existe ningún hilo con el identificador que contiene la palabra del futex en `uaddr`.
+- `ETIMEDOUT`. El plazo venció antes de que terminara la operación.
 
 ## Estándares
 
@@ -111,7 +83,7 @@ Linux 2.6.18.
 
 ## Advertencias
 
-A diferencia de otras operaciones `futex(2)`, el tiempo de salida se mide contra el reloj `CLOCK_REALTIME`.
+En esta operación de `futex(2)`, a diferencia de otras, el plazo se mide con el reloj `CLOCK_REALTIME`.
 
 ## Véase también
 

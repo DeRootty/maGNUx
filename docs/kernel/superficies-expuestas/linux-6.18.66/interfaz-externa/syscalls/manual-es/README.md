@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (18-12-2026):** [374 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 127 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (18-12-2026):** [378 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 123 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -175,7 +175,7 @@
 | [request_key.2](request_key.md) | [roff](original/request_key.2) | Borrador automático íntegro |
 | [restart_syscall.2](restart_syscall.md) | [roff](original/restart_syscall.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [rmdir.2](rmdir.md) | [roff](original/rmdir.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [rt_sigqueueinfo.2](rt_sigqueueinfo.md) | [roff](original/rt_sigqueueinfo.2) | Borrador automático íntegro |
+| [rt_sigqueueinfo.2](rt_sigqueueinfo.md) | [roff](original/rt_sigqueueinfo.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [sched_get_priority_max.2](sched_get_priority_max.md) | [roff](original/sched_get_priority_max.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [sched_rr_get_interval.2](sched_rr_get_interval.md) | [roff](original/sched_rr_get_interval.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [sched_setaffinity.2](sched_setaffinity.md) | [roff](original/sched_setaffinity.2) | Borrador automático íntegro |
@@ -300,7 +300,7 @@
 | [FUTEX_CMP_REQUEUE_PI.2const](FUTEX_CMP_REQUEUE_PI.md) | [roff](original/FUTEX_CMP_REQUEUE_PI.2const) | Borrador automático íntegro |
 | [FUTEX_CMP_REQUEUE.2const](FUTEX_CMP_REQUEUE.md) | [roff](original/FUTEX_CMP_REQUEUE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [FUTEX_FD.2const](FUTEX_FD.md) | [roff](original/FUTEX_FD.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [FUTEX_LOCK_PI.2const](FUTEX_LOCK_PI.md) | [roff](original/FUTEX_LOCK_PI.2const) | Borrador automático íntegro |
+| [FUTEX_LOCK_PI.2const](FUTEX_LOCK_PI.md) | [roff](original/FUTEX_LOCK_PI.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [FUTEX_LOCK_PI2.2const](FUTEX_LOCK_PI2.md) | [roff](original/FUTEX_LOCK_PI2.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [FUTEX_REQUEUE.2const](FUTEX_REQUEUE.md) | [roff](original/FUTEX_REQUEUE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [FUTEX_TRYLOCK_PI.2const](FUTEX_TRYLOCK_PI.md) | [roff](original/FUTEX_TRYLOCK_PI.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -341,7 +341,7 @@
 | [IP_TRANSPARENT.2const](IP_TRANSPARENT.md) | [roff](original/IP_TRANSPARENT.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [IP_TTL.2const](IP_TTL.md) | [roff](original/IP_TTL.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [IP_UNBLOCK_SOURCE.2const](IP_UNBLOCK_SOURCE.md) | [roff](original/IP_UNBLOCK_SOURCE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [IPPROTO_IP.2const](IPPROTO_IP.md) | [roff](original/IPPROTO_IP.2const) | Borrador automático íntegro |
+| [IPPROTO_IP.2const](IPPROTO_IP.md) | [roff](original/IPPROTO_IP.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [IPPROTO_IPV6.2const](IPPROTO_IPV6.md) | [roff](original/IPPROTO_IPV6.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [IPV6_ADD_MEMBERSHIP.2const](IPV6_ADD_MEMBERSHIP.md) | [roff](original/IPV6_ADD_MEMBERSHIP.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [IPV6_ADDRFORM.2const](IPV6_ADDRFORM.md) | [roff](original/IPV6_ADDRFORM.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -484,7 +484,7 @@
 | [TIOCCONS.2const](TIOCCONS.md) | [roff](original/TIOCCONS.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [TIOCEXCL.2const](TIOCEXCL.md) | [roff](original/TIOCEXCL.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [TIOCLINUX.2const](TIOCLINUX.md) | [roff](original/TIOCLINUX.2const) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
-| [TIOCMSET.2const](TIOCMSET.md) | [roff](original/TIOCMSET.2const) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [TIOCMSET.2const](TIOCMSET.md) | [roff](original/TIOCMSET.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [TIOCPKT.2const](TIOCPKT.md) | [roff](original/TIOCPKT.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [TIOCSCTTY.2const](TIOCSCTTY.md) | [roff](original/TIOCSCTTY.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [TIOCSETD.2const](TIOCSETD.md) | [roff](original/TIOCSETD.2const) | Cotejo directo completo por asistente; revisión humana pendiente |

@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/rt_sigqueueinfo.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-029.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2002-2011, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/rt_sigqueueinfo.2`; SHA-256 `08786f2de4375790bdf0b940c1
 
 ## Nombre
 
-`rt_sigqueueinfo, rt_tgsigqueueinfo` - colar una señal y datos
+`rt_sigqueueinfo`, `rt_tgsigqueueinfo` — poner en cola una señal junto con datos
 
 ## Biblioteca
 
@@ -31,73 +31,44 @@ int syscall(SYS_rt_tgsigqueueinfo, pid_t tgid, pid_t tid,
             int sig, siginfo_t *info);
 ```
 
-`Note`: No hay envolturas de glibc para estas llamadas al sistema; ver `NOTES`.
+**Nota.** glibc no proporciona funciones envoltorio para estas llamadas al sistema. Véase el apartado de notas.
 
 ## Descripción
 
-Las llamadas `rt_sigqueueinfo()` y `rt_tgsigqueueinfo()` son las interfaces de bajo nivel utilizadas para enviar una señal más datos a un proceso o hilo. El receptor de la señal puede obtener los datos que acompañan estableciendo un controlador de señal con el indicador `sigaction(2)` `SA_SIGINFO`.
+Las llamadas al sistema `rt_sigqueueinfo()` y `rt_tgsigqueueinfo()` son interfaces de bajo nivel para enviar una señal junto con datos a un proceso o hilo. El receptor puede obtener los datos adjuntos si instala un manejador de señales mediante `sigaction(2)` con el indicador `SA_SIGINFO`.
 
-Estas llamadas al sistema no están destinadas a uso directo de la aplicación; se les proporciona para permitir la implementación de `sigqueue(3)` y `pthread_sigqueue(3)`.
+Estas llamadas se proporcionan para implementar `sigqueue(3)` y `pthread_sigqueue(3)`. No están pensadas para que las aplicaciones las utilicen directamente.
 
-La llamada al sistema `rt_sigqueueinfo()` envía la señal `sig` al grupo de hilos con el ID `tgid`. (El término "grupo de hilo" es sinónimo de "proceso", y `tgid` corresponde al ID de proceso tradicional `UNIX`.) La señal será entregada a un miembro arbitrario del grupo de hilos (es decir, uno de los hilos que actualmente no está bloqueando la señal).
+`rt_sigqueueinfo()` envía la señal `sig` al grupo de hilos identificado por `tgid`. Aquí «grupo de hilos» equivale a «proceso» y `tgid` corresponde al identificador de proceso tradicional de UNIX. La señal se entrega a uno cualquiera de los hilos del grupo que en ese momento no la tengan bloqueada.
 
-El argumento `info` especifica los datos para acompañar la señal. Este argumento es un puntero a una estructura del tipo `siginfo_t`, descrita en `sigaction(2)` (y definida por `<sigaction.h>`). El callador debe establecer los siguientes campos en esta estructura:
+El argumento `info` especifica los datos que acompañan a la señal. Apunta a una estructura de tipo `siginfo_t`, descrita en `sigaction(2)`. El original indica que su definición se obtiene incluyendo `<sigaction.h>`.
 
-`si_code`
+> **Nota de cotejo.** En el entorno local de comprobación, GCC no encontró `<sigaction.h>`. Con `<signal.h>` aceptó la declaración `siginfo_t info;`.
 
-: Esto debe ser uno de los códigos `SI_`* en el archivo fuente del kernel de Linux `include/asm-generic/siginfo.h`. Si la señal se envía a cualquier proceso que no sea el propio callador, se aplican las siguientes restricciones:
+Quien llama debe rellenar los siguientes campos.
 
-•
+- `si_code`. Uno de los códigos `SI_*` del archivo `include/asm-generic/siginfo.h` del código fuente del núcleo de Linux. Si el destinatario es un proceso distinto del que llama, se aplican dos restricciones.
+  - El código debe ser negativo. En particular, quedan excluidos `SI_USER`, con el que el núcleo identifica una señal enviada mediante `kill(2)`, y `SI_KERNEL`, que indica una señal generada por el núcleo.
+  - Desde Linux 2.6.39 también queda excluido `SI_TKILL`, con el que el núcleo identifica una señal enviada mediante `tgkill(2)`.
+- `si_pid`. Un identificador de proceso, normalmente el del emisor.
+- `si_uid`. Un identificador de usuario, normalmente el identificador de usuario real del emisor.
+- `si_value`. Los datos de usuario que acompañan a la señal. Véase la descripción del último argumento de `sigqueue(3)`, de tipo `union sigval`.
 
-: El código no puede ser un valor mayor o igual a cero. En particular, no puede ser `SI_USER`, que es utilizado por el núcleo para indicar una señal enviada por `kill(2)`, y tampoco puede ser `SI_KERNEL`, que se utiliza para indicar una señal generada por el núcleo.
+El núcleo asigna internamente a `si_signo` el valor de `sig`, de modo que el receptor también puede obtener el número de señal a través de ese campo.
 
-•
-
-: El código no puede (ya que Linux 2.6.39) ser `SI_TKILL`, que es utilizado por el núcleo para indicar una señal enviada utilizando `tgkill(2)`.
-
-`si_pid`
-
-: Esto debe establecerse en un ID de proceso, típicamente el ID de proceso del remitente.
-
-`si_uid`
-
-: Esto debe configurarse en un ID de usuario, típicamente el ID de usuario real del remitente.
-
-`si_value`
-
-: Este campo contiene los datos del usuario para acompañar la señal. Para más información, consulte la descripción del último (unión sigval) argumento de `sigqueue(3)`.
-
-Internamente, el núcleo establece el campo `si_signo` al valor especificado en `sig`, para que el receptor de la señal también pueda obtener el número de señal a través de ese campo.
-
-La llamada al sistema `rt_tgsigqueueinfo()` es como `rt_sigqueueinfo()`, pero envía la señal y los datos al hilo único especificado por la combinación de `tgid`, un grupo de hilo ID, y `tid`, un hilo en ese grupo de hilos.
+`rt_tgsigqueueinfo()` funciona como `rt_sigqueueinfo()`, pero dirige la señal y los datos a un único hilo. `tgid` identifica el grupo y `tid` identifica al hilo dentro de ese grupo.
 
 ## Valor de retorno
 
-En caso de éxito, estos sistemas llaman a devolver 0. En caso de error, vuelven -1 y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
-`EAGAIN`
-
-: Se ha alcanzado el límite de señales que pueden ser consultadas. (Para más información, consulte `signal(7)`).
-
-`EINVAL`
-
-: `sig`, `tgid`, o `tid` fue inválido.
-
-`EPERM`
-
-: El callador no tiene permiso para enviar la señal al objetivo. Para los permisos requeridos, consulte `kill(2)`.
-
-`EPERM`
-
-: `tgid` especifica un proceso que no sea el callador y `info->si_code` es inválido.
-
-`ESRCH`
-
-: `rt_sigqueueinfo()`: No hay grupo de hilos que coincida con `tgid` fue encontrado.
-
-`rt_tgsigqueinfo()`: No hay hilo que coincida con `tgid` y `tid` fue encontrada.
+- `EAGAIN`. Se alcanzó el límite de señales que se pueden poner en cola. Véase `signal(7)`.
+- `EINVAL`. El valor de `sig`, `tgid` o `tid` no es válido.
+- `EPERM`. El proceso que llama carece de permiso para enviar la señal al destinatario. Véase `kill(2)` para conocer los permisos necesarios.
+- `EPERM`. `tgid` identifica un proceso distinto del que llama y `info->si_code` no es válido.
+- `ESRCH`. Para `rt_sigqueueinfo()`, no se encontró ningún grupo de hilos con el identificador `tgid`. Para `rt_tgsigqueueinfo()`, no se encontró ningún hilo que correspondiera a la combinación de `tgid` y `tid`.
 
 ## Estándares
 
@@ -105,19 +76,14 @@ Linux.
 
 ## Historia
 
-`rt_sigqueueinfo()`
-
-: Linux 2.2.
-
-`rt_tgsigqueueinfo()`
-
-: Linux 2.6.31.
+- `rt_sigqueueinfo()`. Linux 2.2.
+- `rt_tgsigqueueinfo()`. Linux 2.6.31.
 
 ## Notas
 
-Dado que estas llamadas al sistema no están destinadas a uso de aplicaciones, no hay funciones de envoltura glibc; use `syscall(2)` en el caso improbable que desea llamarlas directamente.
+Dado que estas llamadas no se diseñaron para el uso directo desde aplicaciones, glibc no ofrece funciones envoltorio para ellas. Si excepcionalmente se necesita invocarlas directamente, se utiliza `syscall(2)`.
 
-Como con `kill(2)`, la señal null (0) se puede utilizar para comprobar si el proceso o el hilo especificado existe.
+Al igual que con `kill(2)`, se puede utilizar la señal nula (0) para comprobar si existe el proceso o hilo indicado.
 
 ## Véase también
 
