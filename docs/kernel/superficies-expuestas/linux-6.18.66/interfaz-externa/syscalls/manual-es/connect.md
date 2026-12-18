@@ -2,15 +2,15 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/connect.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-035.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
-Autoría: Copyright 1993, Rickard E. Faith <faith@cs.unc.edu>; Copyright, the authors of the Linux man-pages project; Copyright 1983, The Regents of the University of California.. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
+Autoría: Copyright 1993, Rickard E. Faith <faith@cs.unc.edu>; Copyright, the authors of the Linux man-pages project; Copyright 1983, The Regents of the University of California.. Licencias indicadas en el roff: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt) y [BSD-4-Clause-UC](licencias/BSD-4-Clause-UC.txt).
 
 Fuente exacta: `man/man2/connect.2`; SHA-256 `e7d84d39d3e0ff5bd779e3e86431f3110023cf8bce118a6915e3055ad7704c07`. Motor local Argos en→es 1.0; revisión humana pendiente. Apartados principales cotejados: 12; segmentos con conservación literal por fragmentos: 0.
 
 ## Nombre
 
-`connect` - iniciar una conexión a socket
+`connect` — iniciar una conexión en un socket
 
 ## Biblioteca
 
@@ -29,15 +29,15 @@ int connect(int sockfd, const struct sockaddr *addr,
 
 ## Descripción
 
-La llamada al sistema `connect()` conecta el socket a que se refiere el descriptor de fichero `sockfd` a la dirección especificada por `addr`. El argumento `addrlen` especifica el tamaño de `addr`. El formato de la dirección en `addr` se determina por el espacio de dirección de socket `sockfd`; véase `socket(2)` para más detalles.
+La llamada al sistema `connect()` conecta el socket al que se refiere el descriptor de fichero `sockfd` a la dirección especificada por `addr`. El argumento `addrlen` especifica el tamaño de `addr`. El formato de la dirección contenida en `addr` viene determinado por el espacio de direcciones del socket `sockfd`; véase `socket(2)` para más detalles.
 
-Si el socket `sockfd` es de tipo `SOCK_DGRAM`, entonces `addr` es la dirección a la que se envían los datagramas por defecto, y la única dirección de la que se reciben los datagramas. Si el socket es de tipo `SOCK_STREAM` o `SOCK_SEQPACKET`, esta llamada intenta hacer una conexión a la socket que está vinculada a la dirección especificada por `addr`.
+Si el socket `sockfd` es de tipo `SOCK_DGRAM`, entonces `addr` es la dirección a la que se envían los datagramas por defecto, y la única dirección de la que se reciben los datagramas. Si el socket es de tipo `SOCK_STREAM` o `SOCK_SEQPACKET`, esta llamada intenta establecer una conexión con el socket que está vinculado a la dirección especificada por `addr`.
 
-Algunos protocolo sockets (p. ej., `UNIX` stream sockets) pueden `connect()` con éxito sólo una vez.
+Los sockets de algunos protocolos (por ejemplo, los sockets de flujo del dominio UNIX) solo pueden efectuar `connect()` con éxito una vez.
 
-Algunos protocolo sockets (por ejemplo, datagram sockets en los dominios `UNIX` e Internet) pueden usar `connect()` varias veces para cambiar su asociación.
+Los sockets de algunos protocolos (por ejemplo, los sockets de datagramas de los dominios UNIX e Internet) pueden utilizar `connect()` varias veces para cambiar su asociación.
 
-Algunos protocolo sockets (p. ej., `TCP` sockets así como datagram sockets en los dominios `UNIX` e Internet) pueden disolver la asociación conectando a una dirección con el `sa_family` miembro de `sockaddr` set a `AF_UNSPEC`; posteriormente, el socket puede conectarse a otra dirección. (`AF_UNSPEC` es compatible desde Linux 2.2.)
+Los sockets de algunos protocolos (por ejemplo, sockets TCP y sockets de datagramas de los dominios UNIX e Internet) pueden disolver la asociación conectándose a una dirección cuyo miembro `sa_family` de `sockaddr` tenga el valor `AF_UNSPEC`; a continuación, el socket puede conectarse a otra dirección. (Se admite `AF_UNSPEC` desde Linux 2.2.)
 
 ## Valor de retorno
 
@@ -45,17 +45,17 @@ Si la conexión o el vínculo tiene éxito, se devuelve cero. En caso de error, 
 
 ## Errores
 
-Los siguientes son los errores generales socket solamente. Puede haber otros códigos de error específicos de dominio.
+A continuación solo se enumeran los errores generales de sockets. Puede haber otros códigos de error específicos de dominio.
 
 `EACCES`
 
-: Para `UNIX` dominio sockets, que se identifican por nombre de ruta: Se niega el permiso de escritura en el archivo socket, o se deniega el permiso de búsqueda para uno de los directorios en el prefijo de ruta. (Ver también `path_resolution(7)`.)
+: Para sockets del dominio UNIX identificados por un nombre de ruta: se deniega el permiso de escritura sobre el fichero del socket o el permiso de búsqueda en alguno de los directorios del prefijo de la ruta. (Ver también `path_resolution(7)`.)
 
 `EACCES`
 
 `EPERM`
 
-: El usuario intentó conectarse a una dirección de radio sin tener habilitada el indicador de transmisión socket o la solicitud de conexión falló debido a una regla de cortafuegos local.
+: El usuario intentó conectarse a una dirección de difusión sin tener activado el indicador de difusión del socket, o la solicitud de conexión falló debido a una regla del cortafuegos local.
 
 `EACCES`
 
@@ -67,19 +67,19 @@ Los siguientes son los errores generales socket solamente. Puede haber otros có
 
 `EADDRNOTAVAIL`
 
-: (Internet domain sockets) El socket referido por `sockfd` no había sido previamente atado a una dirección y, al intentar atarla a un puerto efímero, se determinó que todos los números de puerto en la gama de puertos efímeros están actualmente en uso. Ver la discusión de `/proc/sys/net/ipv4/ip_local_port_range` en `ip(7)`.
+: (Sockets del dominio Internet) El socket al que se refiere `sockfd` no estaba vinculado previamente a una dirección y, al intentar vincularlo a un puerto efímero, se comprobó que todos los números de puerto del intervalo de puertos efímeros estaban en uso. Ver la discusión de `/proc/sys/net/ipv4/ip_local_port_range` en `ip(7)`.
 
 `EAFNOSUPPORT`
 
-: La dirección aprobada no tenía la familia de dirección correcta en su campo `sa_family`.
+: La dirección pasada no tenía la familia de direcciones correcta en su campo `sa_family`.
 
 `EAGAIN`
 
-: Para no bloquear `UNIX` dominio sockets, el socket no es de bloqueo, y la conexión no puede completarse inmediatamente. Para otras familias socket, no hay suficientes entradas en el caché de enrutamiento.
+: Para sockets no bloqueantes del dominio UNIX, el socket está en modo no bloqueante y no se puede completar la conexión inmediatamente. Para otras familias de sockets, no hay suficientes entradas en la caché de encaminamiento.
 
 `EALREADY`
 
-: El socket no es bloqueador y un intento de conexión anterior aún no ha sido completado.
+: El socket está en modo no bloqueante y aún no se ha completado un intento de conexión anterior.
 
 `EBADF`
 
@@ -87,11 +87,11 @@ Los siguientes son los errores generales socket solamente. Puede haber otros có
 
 `ECONNREFUSED`
 
-: A `connect()` en un flujo socket no encontró a nadie escuchando en la dirección remota.
+: Una llamada a `connect()` en un socket de flujo no encontró a nadie a la escucha en la dirección remota.
 
 `EFAULT`
 
-: La dirección socket está fuera del espacio de dirección del usuario.
+: La dirección de la estructura del socket está fuera del espacio de direcciones del usuario.
 
 `EINPROGRESS`
 
@@ -115,15 +115,15 @@ Los siguientes son los errores generales socket solamente. Puede haber otros có
 
 `EPROTOTYPE`
 
-: El tipo socket no admite el protocolo de comunicaciones solicitado. Este error puede ocurrir, por ejemplo, en un intento de conectar un datagram `UNIX` de dominio socket a un stream socket.
+: El tipo de socket no admite el protocolo de comunicaciones solicitado. Este error puede ocurrir, por ejemplo, al intentar conectar un socket de datagramas del dominio UNIX a un socket de flujo.
 
 `ETIMEDOUT`
 
-: Timeout al intentar la conexión. El servidor puede estar demasiado ocupado para aceptar nuevas conexiones. Tenga en cuenta que para IP sockets el tiempo de salida puede ser muy largo cuando los sincookies están habilitados en el servidor.
+: Se agotó el tiempo de espera al intentar establecer la conexión. El servidor puede estar demasiado ocupado para aceptar nuevas conexiones. Téngase en cuenta que, para los sockets IP, el tiempo de espera puede ser muy largo cuando están habilitadas las SYN cookies en el servidor.
 
 ## Versiones
 
-Los programas portátiles deben garantizar que `addr.sun_path` es una cadena de texto nula para `AF_UNIX` sockets.
+Los programas portables deben asegurarse de que `addr.sun_path` sea una cadena terminada en nulo para los sockets `AF_UNIX`.
 
 ## Estándares
 
@@ -135,7 +135,7 @@ Los programas portátiles deben garantizar que `addr.sun_path` es una cadena de 
 
 ## Notas
 
-Si `connect()` falla, considere el estado de la socket como no especificado. Aplicaciones portátiles deben cerrar la socket y crear una nueva para la reconexión.
+Si `connect()` falla, considérese que el estado del socket no está especificado. Las aplicaciones portables deberían cerrar el socket y crear uno nuevo para volver a conectarse.
 
 ## Ejemplos
 

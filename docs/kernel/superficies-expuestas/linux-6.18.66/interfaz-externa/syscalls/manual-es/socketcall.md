@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/socketcall.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-035.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 1995, Michael Chastain <mec@shell.portal.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-2.0-or-later](licencias/GPL-2.0-or-later.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/socketcall.2`; SHA-256 `54fe50bd90962c1e66eff7c97e853f9
 
 ## Nombre
 
-`socketcall` - socket llamadas al sistema
+`socketcall` — llamadas al sistema de sockets
 
 ## Biblioteca
 
@@ -28,32 +28,31 @@ Biblioteca C estándar (`libc`, `-lc`)
 int syscall(SYS_socketcall, int call, unsigned long *args);
 ```
 
-`Note`: glibc no proporciona envoltura para `socketcall()`, necesitando el uso de `syscall(2)`.
+**Nota:** glibc no proporciona un envoltorio para `socketcall()`, por lo que es necesario utilizar `syscall(2)`.
 
 ## Descripción
 
-`socketcall()` es un punto de entrada común del núcleo para las llamadas al sistema socket. `call` determina qué función socket para invocar. `args` apunta a un bloque que contiene los argumentos reales, que se pasan a la llamada apropiada.
+`socketcall()` es un punto de entrada común del núcleo para las llamadas al sistema de sockets. `call` determina qué función de socket se invoca. `args` apunta a un bloque que contiene los argumentos efectivos, que se transmiten a la llamada correspondiente.
 
-Los programas de usuario deben llamar a las funciones apropiadas por sus nombres habituales. Sólo los implementadores de biblioteca estándar y los hackers del núcleo necesitan saber acerca de `socketcall()`.
+Los programas de usuario deberían llamar a las funciones correspondientes por sus nombres habituales. Solo quienes implementan bibliotecas estándar y quienes desarrollan el núcleo necesitan conocer `socketcall()`.
 
-|  |  |
+| `call` | Página de manual |
 | --- | --- |
-| `call` | Página |
 | `SYS_SOCKET` | socket (2) |
 | `SYS_BIND` | bind (2) |
-| `SYS_CONNECT` | (2) |
-| `SYS_LISTEN` | escucha (2) |
-| `SYS_ACCEPT` | aceptar (2) |
+| `SYS_CONNECT` | connect (2) |
+| `SYS_LISTEN` | listen (2) |
+| `SYS_ACCEPT` | accept (2) |
 | `SYS_GETSOCKNAME` | getsockname (2) |
 | `SYS_GETPEERNAME` | getpeername (2) |
 | `SYS_SOCKETPAIR` | socketpair (2) |
-| `SYS_SEND` | enviar (2) |
+| `SYS_SEND` | send (2) |
 | `SYS_RECV` | recv (2) |
 | `SYS_SENDTO` | sendto (2) |
 | `SYS_RECVFROM` | recvfrom (2) |
-| `SYS_SHUTDOWN` | (2) |
+| `SYS_SHUTDOWN` | shutdown (2) |
 | `SYS_SETSOCKOPT` | setsockopt (2) |
-| `SYS_GETSOCKOPT` | getockopt (2) |
+| `SYS_GETSOCKOPT` | getsockopt (2) |
 | `SYS_SENDMSG` | sendmsg (2) |
 | `SYS_RECVMSG` | recvmsg (2) |
 | `SYS_ACCEPT4` | accept4 (2) |
@@ -62,13 +61,13 @@ Los programas de usuario deben llamar a las funciones apropiadas por sus nombres
 
 ## Versiones
 
-En algunas arquitecturas —por ejemplo, x86-64 y `ARM`— no hay llamada al sistema `socketcall()`; en cambio `socket(2)`, `accept(2)`, `bind(2)`, y así sucesivamente se implementan como llamadas separadas del sistema.
+En algunas arquitecturas —por ejemplo, x86-64 y ARM— no existe la llamada al sistema `socketcall()`; en su lugar, `socket(2)`, `accept(2)`, `bind(2)` y las demás están implementadas como llamadas al sistema independientes.
 
 ## Estándares
 
 Linux.
 
-En x86-32, `socketcall()` era históricamente el único punto de entrada para el sockets `API`. Sin embargo, comenzando en Linux 4.3, llamadas directas del sistema se proporcionan en x86-32 para el sockets `API`. Esto facilita la creación de `seccomp(2)` filtros que filtran sockets llamadas de sistema (para nuevos binarios de espacio-usuario que se compilan para utilizar los nuevos puntos de entrada) y también proporciona una (muy) pequeña mejora de rendimiento.
+En x86-32, `socketcall()` era históricamente el único punto de entrada de la API de sockets. Sin embargo, a partir de Linux 4.3 se ofrecen llamadas al sistema directas para la API de sockets en x86-32. Esto facilita la creación de filtros `seccomp(2)` que filtran las llamadas al sistema de sockets (para los nuevos binarios de espacio de usuario compilados para utilizar los nuevos puntos de entrada), y también supone una mejora de rendimiento (muy) pequeña.
 
 ## Véase también
 
