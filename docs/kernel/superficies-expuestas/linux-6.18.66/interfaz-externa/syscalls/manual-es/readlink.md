@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/readlink.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1983-1991, The Regents of the University of California.; Copyright 2011, Guillem Jover <guillem@hadrons.org>; Copyright 2006-2014, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [BSD-4-Clause-UC](licencias/BSD-4-Clause-UC.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/readlink.2`; SHA-256 `40bb8eab2c01b841f08dd7fbeabd21676
 
 ## Nombre
 
-`readlink, readlinkat` - valor de lectura de un enlace simbólico
+`readlink, readlinkat` - leer el valor de un enlace simbólico
 
 ## Biblioteca
 
@@ -43,7 +43,7 @@ ssize_t readlinkat(size_t bufsiz;
 
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
+Requisitos de macros de prueba de características para glibc (ver `feature_test_macros(7)`):
 
 `readlink()`:
 
@@ -71,31 +71,31 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 ## Descripción
 
-`readlink()` coloca el contenido del enlace simbólico `path` en el buffer `buf`, que tiene tamaño `bufsiz`. `readlink()` no anexa un byte null final a `buf`. Se (silently) truncate el contenido (a una longitud de `bufsiz` caracteres), en caso de que el búfer sea demasiado pequeño para mantener todo el contenido.
+`readlink()` coloca el contenido del enlace simbólico `path` en el buffer `buf`, que tiene tamaño `bufsiz`. `readlink()` no añade un byte nulo final a `buf`. Trunca silenciosamente el contenido a una longitud de `bufsiz` caracteres si el búfer es demasiado pequeño para contenerlo por completo.
 
 ### `readlinkat()`
 
 La llamada al sistema `readlinkat()` funciona exactamente de la misma manera que `readlink()`, excepto por las diferencias descritas aquí.
 
-Si `path` es relativa, entonces se interpreta en relación al directorio a que se refiere el descriptor de fichero `dirfd` (en vez de relativo al directorio de trabajo actual del proceso de convocatoria, como lo hace `readlink()` para un nombre de ruta relativo).
+Si `path` es relativa, entonces se interpreta en relación al directorio a que se refiere el descriptor de fichero `dirfd` (en vez de relativo al directorio de trabajo actual del proceso invocante, como lo hace `readlink()` para un nombre de ruta relativo).
 
 Si `path` es relativa y `dirfd` es el valor especial `AT_FDCWD`, entonces `path` se interpreta en relación con el directorio de trabajo actual del proceso invocante (como `readlink()`).
 
 Si `path` es absoluta, entonces `dirfd` es ignorado.
 
-Desde Linux 2.6.39, `path` puede ser una cadena vacía, en cuyo caso la llamada opera en el enlace simbólico a que se refiere `dirfd` (que debería haber sido obtenida utilizando `open(2)` con los indicadores `O_PATH` y `O_NOFOLLOW`).
+Desde Linux 2.6.39, `path` puede ser una cadena vacía, en cuyo caso la llamada opera sobre el enlace simbólico al que hace referencia `dirfd` (descriptor que debe haberse obtenido mediante `open(2)` con los indicadores `O_PATH` y `O_NOFOLLOW`).
 
 Vea `openat(2)` para una explicación de la necesidad de `readlinkat()`.
 
 ## Valor de retorno
 
-En caso de éxito, estas llamadas devuelven el número de bytes colocados en `buf`. (Si el valor de retorno es igual a `bufsiz`, entonces puede haber ocurrido truncación).En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
+En caso de éxito, estas llamadas devuelven el número de bytes colocados en `buf`. (Si el valor de retorno es igual a `bufsiz`, puede haberse producido un truncamiento). En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
 
 ## Errores
 
 `EACCES`
 
-: Se niega el permiso de búsqueda para un componente del prefijo del camino. (Ver también `path_resolution(7)`.)
+: Se deniega el permiso de búsqueda para un componente del prefijo de la ruta. (Ver también `path_resolution(7)`.)
 
 `EBADF`
 
@@ -103,7 +103,7 @@ En caso de éxito, estas llamadas devuelven el número de bytes colocados en `bu
 
 `EFAULT`
 
-: `buf` se extiende fuera del espacio de dirección asignado del proceso.
+: `buf` se extiende fuera del espacio de direcciones asignado al proceso.
 
 `EINVAL`
 
@@ -111,7 +111,7 @@ En caso de éxito, estas llamadas devuelven el número de bytes colocados en `bu
 
 `EINVAL`
 
-: El archivo llamado (es decir, el componente final de nombre de archivo de `path`) no es un enlace simbólico.
+: El archivo indicado (es decir, el componente final de nombre de archivo de `path`) no es un enlace simbólico.
 
 `EIO`
 
@@ -119,7 +119,7 @@ En caso de éxito, estas llamadas devuelven el número de bytes colocados en `bu
 
 `ELOOP`
 
-: Se encontraron demasiados enlaces simbólicos para traducir el nombre de ruta.
+: Se encontraron demasiados enlaces simbólicos al resolver el nombre de ruta.
 
 `ENAMETOOLONG`
 
@@ -131,7 +131,7 @@ En caso de éxito, estas llamadas devuelven el número de bytes colocados en `bu
 
 `ENOMEM`
 
-: La memoria del núcleo insuficiente estaba disponible.
+: No había suficiente memoria del kernel disponible.
 
 `ENOTDIR`
 
@@ -155,19 +155,19 @@ En caso de éxito, estas llamadas devuelven el número de bytes colocados en `bu
 
 : `POSIX.1`-2008. Linux 2.6.16, glibc 2.4.
 
-Hasta e incluyendo glibc 2.4, el tipo de retorno de `readlink()` fue declarado como `int`. Actualmente, el tipo de retorno se declara como `ssize_t`, como (nuevamente) requerido en `POSIX.1`-2001.
+Hasta glibc 2.4 inclusive, el tipo de retorno de `readlink()` se declaraba como `int`. Actualmente se declara como `ssize_t`, conforme al requisito introducido en POSIX.1-2001.
 
 ### glibc
 
-En los núcleos más antiguos donde `readlinkat()` no está disponible, la función de envoltura glibc se remonta al uso de `readlink()`. Cuando `path` es relativa, glibc construye un nombre de ruta basado en el enlace simbólico en `/proc/self/fd` que corresponde al argumento `dirfd`.
+En los núcleos más antiguos donde `readlinkat()` no está disponible, la función envoltorio de glibc recurre a `readlink()`. Cuando `path` es relativa, glibc construye un nombre de ruta basado en el enlace simbólico en `/proc/self/fd` que corresponde al argumento `dirfd`.
 
 ## Notas
 
-Usando un búfer de tamaño estatico no podría proporcionar suficiente espacio para el contenido de enlace simbólico. El tamaño requerido para el búfer puede obtenerse del valor `stat.st_size` devuelto por una llamada a `lstat(2)` en el enlace. Sin embargo, el número de bytes escritos por `readlink()` y `readlinkat()` debe ser revisado para asegurarse de que el tamaño del enlace simbólico no aumentara entre las llamadas. Al asignar dinámicamente el búfer para `readlink()` y `readlinkat()` también se dirige a un problema de portabilidad común cuando se utiliza `PATH_MAX` para el tamaño del búfer, ya que esta constante no está garantizada a ser definida por `POSIX` si el sistema no tiene tal límite.
+Un búfer de tamaño fijo puede no ofrecer espacio suficiente para el contenido del enlace simbólico. El tamaño necesario puede obtenerse del valor `stat.st_size` devuelto por `lstat(2)` sobre el enlace. No obstante, se debe comprobar el número de bytes escritos por `readlink()` y `readlinkat()` para asegurarse de que el tamaño del enlace no haya aumentado entre las llamadas. La asignación dinámica del búfer también resuelve un problema habitual de portabilidad: POSIX no garantiza que `PATH_MAX` esté definido si el sistema carece de dicho límite.
 
 ## Ejemplos
 
-El siguiente programa asigna el búfer necesario por `readlink()` dinámicamente de la información proporcionada por `lstat(2)`, cayendo de nuevo a un búfer de tamaño `PATH_MAX` en casos en los que `lstat(2)` informa un tamaño de cero.
+El siguiente programa asigna dinámicamente el búfer necesario para `readlink()` a partir de la información que proporciona `lstat(2)`; si `lstat(2)` indica un tamaño de cero, recurre a un búfer de tamaño `PATH_MAX`.
 
 ```
 #include <limits.h>

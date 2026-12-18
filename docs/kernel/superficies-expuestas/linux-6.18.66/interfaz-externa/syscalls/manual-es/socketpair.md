@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/socketpair.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1983-1991, The Regents of the University of California.; Copyright, the authors of the Linux man-pages project. Licencia original: [BSD-4-Clause-UC](licencias/BSD-4-Clause-UC.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/socketpair.2`; SHA-256 `b180e7907329cf451ed4f8f2460542c
 
 ## Nombre
 
-`socketpair` - crear un par de conectados sockets
+`socketpair` - crear un par de sockets conectados
 
 ## Biblioteca
 
@@ -28,29 +28,29 @@ int socketpair(int domain, int type, int protocol, int sv[2]);
 
 ## Descripción
 
-La llamada `socketpair()` crea un par sin nombre de conectado sockets en el `domain` especificado, de la especificada `type`, y utilizando el `protocol` opcionalmente especificado. Para más detalles de estos argumentos, consulte `socket(2)`.
+La llamada `socketpair()` crea un par de sockets conectados y sin nombre, en el dominio `domain` y del tipo `type` especificados, utilizando el protocolo `protocol` indicado opcionalmente. Para más detalles de estos argumentos, consulte `socket(2)`.
 
-Los descriptores de archivo utilizados en referencia al nuevo sockets son devueltos en `sv[0]` y `sv[1]`. Los dos sockets son indistinguibles.
+Los descriptores de archivo que hacen referencia a los nuevos sockets se devuelven en `sv[0]` y `sv[1]`. Los dos sockets son indistinguibles.
 
 ## Valor de retorno
 
-En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, `errno` se establece para indicar el error, y `sv` se deja sin cambios
+En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, `errno` se establece para indicar el error, y `sv` queda sin cambios.
 
-En Linux (y otros sistemas), `socketpair()` no modifica `sv` en fallo. Se agregó un requisito de estandarización de este comportamiento en `POSIX.1`2008 `TC2`.
+En Linux (y otros sistemas), `socketpair()` no modifica `sv` si falla. POSIX.1-2008 TC2 añadió un requisito que normaliza este comportamiento.
 
 ## Errores
 
 `EAFNOSUPPORT`
 
-: La familia de dirección especificada no está soportada en esta máquina.
+: La familia de direcciones especificada no está soportada en esta máquina.
 
 `EFAULT`
 
-: La dirección `sv` no especifica una parte válida del espacio de dirección de proceso.
+: La dirección `sv` no especifica una parte válida del espacio de direcciones del proceso.
 
 `EMFILE`
 
-: Se ha alcanzado el límite de procesamiento por número de descriptores de archivos abiertos.
+: Se ha alcanzado el límite por proceso del número de descriptores de archivo abiertos.
 
 `ENFILE`
 
@@ -58,7 +58,7 @@ En Linux (y otros sistemas), `socketpair()` no modifica `sv` en fallo. Se agreg�
 
 `EOPNOTSUPP`
 
-: El protocolo especificado no admite la creación de pares socket.
+: El protocolo especificado no admite la creación de pares de sockets.
 
 `EPROTONOSUPPORT`
 
@@ -76,7 +76,7 @@ En Linux, los únicos dominios soportados para esta llamada son `AF_UNIX` (o sin
 
 `POSIX.1`-2001, 4.2BSD.
 
-Es generalmente portátil a / desde sistemas no-`BSD` que apoyan clones de la capa `BSD` socket (incluyendo variantes del sistema V).
+Generalmente es portable desde y hacia sistemas no BSD que ofrecen implementaciones compatibles de la capa de sockets de BSD (incluidas las variantes de System V).
 
 `SOCK_CLOEXEC`
 

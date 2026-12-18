@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/close_range.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2020, Stephen Kitt <steve@sk2.org>; Copyright 2021, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -34,19 +34,19 @@ int close_range(unsigned int first, unsigned int last, int flags);
 
 ## Descripción
 
-La llamada al sistema `close_range()` cierra todos los descriptores de archivos abiertos de primera a última (incluidos).
+La llamada al sistema `close_range()` cierra todos los descriptores de archivo abiertos desde `first` hasta `last` (ambos incluidos).
 
-Los errores que cierran un descriptor de archivo dado son ignorados actualmente.
+Actualmente se ignoran los errores que se producen al cerrar un descriptor de archivo concreto.
 
 `flags` es una máscara de bits que contiene 0 o más de los siguientes:
 
 `CLOSE_RANGE_CLOEXEC` (desde Linux 5.11)
 
-: Establezca el indicador de cerca en el archivo descriptores especificados, en lugar de cerrarlos inmediatamente.
+: Establece el indicador de cierre al ejecutar un nuevo programa (close-on-exec) en los descriptores especificados, en vez de cerrarlos inmediatamente.
 
 `CLOSE_RANGE_UNSHARE`
 
-: Descomponer los descriptores de archivos especificados de cualquier otro proceso antes de cerrarlos, evitando carreras con otros hilos compartiendo la tabla de descriptor de archivos.
+: Deja de compartir los descriptores de archivo especificados con cualquier otro proceso antes de cerrarlos, evitando condiciones de carrera con otros hilos que comparten la tabla de descriptores.
 
 ## Valor de retorno
 
@@ -56,7 +56,7 @@ En caso de éxito, `close_range()` devuelve 0. En caso de error, -1 es devuelto 
 
 `EINVAL`
 
-: `flags` no es válido, o primero es mayor que el último.
+: `flags` no es válido o `first` es mayor que `last`.
 
 Lo siguiente puede ocurrir con `CLOSE_RANGE_UNSHARE` (cuando se construye la nueva tabla descriptor):
 
@@ -66,7 +66,7 @@ Lo siguiente puede ocurrir con `CLOSE_RANGE_UNSHARE` (cuando se construye la nue
 
 `ENOMEM`
 
-: La memoria del núcleo insuficiente estaba disponible.
+: No había suficiente memoria del kernel disponible.
 
 ## Estándares
 
@@ -80,9 +80,9 @@ FreeBSD. Linux 5.9, glibc 2.34.
 
 ### Cierre todos los descriptores de archivos abiertos
 
-Para evitar cerrar ciegamente los descriptores de archivos en la gama de posibles descriptores de archivos, esto se implementa a veces (en Linux) mediante la inclusión de descriptores de archivos abiertos en `/proc/self/fd/` y llamando a `close(2)` en cada uno. `close_range()` puede cuidar de esto sin necesidad de `/proc` y dentro de una sola llamada al sistema, que proporciona beneficios significativos de rendimiento.
+Para evitar cerrar ciegamente los descriptores de archivos en la gama de posibles descriptores de archivos, esto se implementa a veces (en Linux) enumerando los descriptores de archivo abiertos en `/proc/self/fd/` y llamando a `close(2)` sobre cada uno. `close_range()` puede realizar esta operación sin necesitar `/proc` y en una sola llamada al sistema, lo cual aporta ventajas de rendimiento significativas.
 
-### Descriptores de archivos de cierre antes de exec
+### Cierre de descriptores de archivo antes de exec
 
 Los descriptores de archivos pueden cerrarse de forma segura
 
@@ -99,15 +99,15 @@ unshare(CLONE_FILES);
 close_range(first, last, 0);
 ```
 
-pero puede ser más eficiente: si el rango no compartido se extiende más allá del número máximo actual de descriptores de archivos asignados en la tabla descriptor de archivos del callador (el caso común cuando el último es ~0U), el kernel descompondrá una nueva tabla de descriptor de archivos para el callador hasta el primero, copiando como pocos descriptores de archivos como sea posible. Esto evita posteriores `close(2)` llamadas enteramente; toda la operación está completada una vez que la tabla des.
+pero puede ser más eficiente: si el intervalo que deja de compartirse se extiende más allá del máximo actual de descriptores asignados en la tabla del invocante (el caso habitual cuando `last` es `~0U`), el kernel proporciona al invocante una nueva tabla de descriptores no compartida hasta `first`, copiando el menor número posible de descriptores. Así se evitan por completo las llamadas posteriores a `close(2)`; la operación termina cuando la tabla deja de compartirse.
 
-### Archivos de cierre en `exec`
+### Cierre de archivos al ejecutar `exec`
 
-Esto es particularmente útil en casos en que múltiples pre-`exec` la configuración de pasos arriesgan el conflicto entre sí. Por ejemplo, la creación de un `seccomp(2)` perfil puede entrar en conflicto con un `close_range()` llamada: si el descriptor de archivo está cerrado antes de la `seccomp(2)` El perfil está establecido, la configuración del perfil no puede utilizarlos en sí mismo, ni controlar su cierre; si los descriptores del archivo se cierran después, el seccomp El perfil no puede bloquear `close_range()` llama o cualquier retroceso. Utilizando `CLOSE_RANGE_CLOEXEC` evita esto: los descriptores pueden ser marcados antes de que se establezca el perfil `seccomp(2)`, y el perfil puede controlar el acceso a `close_range()` sin afectar el proceso invocante.
+Esto es particularmente útil cuando varios pasos de preparación previos a `exec` pueden entrar en conflicto. Por ejemplo, configurar un perfil de `seccomp(2)` puede entrar en conflicto con una llamada a `close_range()`: si se cierran los descriptores antes de configurar el perfil, su configuración no puede utilizarlos ni controlar su cierre; si se cierran después, el perfil de seccomp no puede bloquear la llamada a `close_range()` ni los mecanismos alternativos de cierre. El uso de `CLOSE_RANGE_CLOEXEC` evita este conflicto: permite marcar los descriptores antes de configurar el perfil de `seccomp(2)`, y este puede controlar el acceso a `close_range()` sin afectar al proceso invocante.
 
 ## Ejemplos
 
-El programa que se muestra a continuación abre los archivos nombrados en sus argumentos de línea de comandos, muestra la lista de archivos que ha abierto (por iterating a través de las entradas en `/proc/PID/fd`), utiliza `close_range()` para cerrar todos los descriptores de archivos mayores o iguales a 3, y luego una vez más muestra la lista del proceso de archivos abiertos. El siguiente ejemplo muestra el uso del programa:
+El programa que se muestra a continuación abre los archivos nombrados en sus argumentos de línea de comandos, muestra la lista de archivos que ha abierto (recorriendo las entradas en `/proc/PID/fd`), utiliza `close_range()` para cerrar todos los descriptores de archivos mayores o iguales a 3, y luego una vez más muestra la lista de archivos abiertos del proceso. El siguiente ejemplo muestra el uso del programa:
 
 ```
 $ touch /tmp/a /tmp/b /tmp/c;

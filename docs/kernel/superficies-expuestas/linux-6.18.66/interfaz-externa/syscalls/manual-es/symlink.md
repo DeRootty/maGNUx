@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/symlink.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1992, Drew Eckhardt <drew@cs.colorado.edu>; Copyright 2006-2014, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/symlink.2`; SHA-256 `2be7b5c8e2cef82f1238286de81c5b6006
 
 ## Nombre
 
-`symlink, symlinkat` - hacer un nuevo nombre para un archivo
+`symlink, symlinkat` - crear un nuevo nombre para un archivo
 
 ## Biblioteca
 
@@ -39,7 +39,7 @@ int symlinkat(const char *target, int newdirfd, const char *linkpath);
 
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
+Requisitos de macros de prueba de características para glibc (ver `feature_test_macros(7)`):
 
 `symlink()`:
 
@@ -69,13 +69,13 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 `symlink()` crea un enlace simbólico llamado `linkpath` que contiene la cadena `target`.
 
-Los enlaces simbólicos se interpretan en tiempo de ejecución como si el contenido del enlace hubiera sido sustituido en el camino que se sigue para encontrar un archivo o directorio.
+Los enlaces simbólicos se interpretan en tiempo de ejecución como si el contenido del enlace se hubiera insertado en la ruta que se está resolviendo para encontrar un archivo o directorio.
 
-Los enlaces simbólicos pueden contener componentes `..` de ruta, que (si se utiliza al inicio del enlace) se refieren a los directorios padres de aquello en que reside el enlace.
+Los enlaces simbólicos pueden contener componentes de ruta `..`, que, si se utilizan al comienzo del enlace, hacen referencia a los directorios ascendientes del directorio en que reside el enlace.
 
-Un enlace simbólico (también conocido como un enlace suave) puede apuntar a un archivo existente o a uno inexistente; este último caso se conoce como un enlace colgante.
+Un enlace simbólico (también conocido como un enlace blando) puede apuntar a un archivo existente o a uno inexistente; este último caso se conoce como un enlace colgante.
 
-Los permisos de un enlace simbólico son irrelevantes; la propiedad se ignora cuando sigue el enlace (excepto cuando la función `protected_symlinks` está habilitada, como se explica en `proc(5)`), pero se verifica cuando se solicita la eliminación o renombramiento del enlace y el enlace está en un directorio con el conjunto pegajoso bit (`S_ISVTX`).
+Los permisos de un enlace simbólico son irrelevantes; su propietario se ignora al seguir el enlace (salvo cuando está habilitada la función `protected_symlinks`, explicada en `proc(5)`), pero se comprueba al solicitar la eliminación o el renombrado del enlace si este reside en un directorio con el bit sticky (`S_ISVTX`) activado.
 
 Si `linkpath` existe, no será sobrescrito.
 
@@ -99,7 +99,7 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `EACCES`
 
-: Se niega el acceso al directorio que contiene `linkpath`, o uno de los directorios en el camino prefijo de `linkpath` no permitió el permiso de búsqueda. (Ver también `path_resolution(7)`.)
+: Se deniega el permiso de escritura en el directorio que contiene `linkpath`, o uno de los directorios del prefijo de ruta de `linkpath` no concede el permiso de búsqueda. (Ver también `path_resolution(7)`.)
 
 `EBADF`
 
@@ -107,7 +107,7 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `EDQUOT`
 
-: Se ha agotado la cuota de recursos del usuario en el sistema de archivos, los recursos podrían ser inodos o bloques de disco, dependiendo de la implementación del sistema de archivos.
+: Se ha agotado la cuota de recursos del usuario en el sistema de archivos. Los recursos pueden ser inodos o bloques de disco, según la implementación del sistema de archivos.
 
 `EEXIST`
 
@@ -115,7 +115,7 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `EFAULT`
 
-: `target` o `linkpath` puntos fuera de su espacio de dirección accesible.
+: `target` o `linkpath` apunta fuera del espacio de direcciones accesible.
 
 `EIO`
 
@@ -131,7 +131,7 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `ENOENT`
 
-: Un componente de directorio en `linkpath` no existe o es un enlace simbólico colgando, o `target` o `linkpath` es una cadena vacía.
+: Un componente de directorio en `linkpath` no existe o es un enlace simbólico colgante, o `target` o `linkpath` es una cadena vacía.
 
 `ENOENT`
 
@@ -139,7 +139,7 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `ENOMEM`
 
-: La memoria del núcleo insuficiente estaba disponible.
+: No había suficiente memoria del kernel disponible.
 
 `ENOSPC`
 
@@ -175,15 +175,15 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 : `POSIX.1`-2008. Linux 2.6.16, glibc 2.4.
 
-### notas de glibc
+### Notas de glibc
 
-En los núcleos más antiguos donde `symlinkat()` no está disponible, la función de envoltura glibc se remonta al uso de `symlink()`. Cuando `linkpath` es un nombre de ruta relativo, glibc construye un nombre de ruta basado en el enlace simbólico en `/proc/self/fd` que corresponde al argumento `newdirfd`.
+En los núcleos más antiguos donde `symlinkat()` no está disponible, la función envoltorio de glibc recurre a `symlink()`. Cuando `linkpath` es un nombre de ruta relativo, glibc construye un nombre de ruta basado en el enlace simbólico en `/proc/self/fd` que corresponde al argumento `newdirfd`.
 
 ## Notas
 
 No se hace ninguna comprobación de `target`.
 
-Eliminar el nombre a que se refiere un enlace simbólico eliminará el archivo (a menos que tenga otros enlaces duros). Si este comportamiento no es deseado, use `link(2)`.
+Eliminar el nombre al que hace referencia un enlace simbólico eliminará el archivo (a menos que tenga otros enlaces duros). Si no se desea ese comportamiento, utilice `link(2)`.
 
 ## Véase también
 

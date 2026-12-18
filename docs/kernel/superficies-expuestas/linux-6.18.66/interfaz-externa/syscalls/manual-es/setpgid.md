@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/setpgid.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1983-1991, Regents of the University of California.; Copyright 2007, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [BSD-4-Clause-UC](licencias/BSD-4-Clause-UC.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/setpgid.2`; SHA-256 `c721ce9975228328b1ff1e64dfd79de36a
 
 ## Nombre
 
-`setpgid, getpgid, setpgrp, getpgrp` - grupo de proceso de configuración/get
+`setpgid, getpgid, setpgrp, getpgrp` - establecer/obtener el grupo de procesos
 
 ## Biblioteca
 
@@ -37,7 +37,7 @@ int setpgrp(void);                              /* System V version */
 [[deprecated]] int setpgrp(pid_t pid, pid_t pgid);  /* BSD version */
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
+Requisitos de macros de prueba de características para glibc (ver `feature_test_macros(7)`):
 
 `getpgid()`:
 
@@ -77,45 +77,45 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 ## Descripción
 
-Todas estas interfaces están disponibles en Linux, y se utilizan para obtener y establecer el grupo de proceso ID (`PGID`) de un proceso. Las formas preferidas, `POSIX.1`-especificadas de hacer esto son: `getpgrp`(void), para recuperar el proceso invocante `PGID`; y `setpgid()`, para establecer un proceso `PGID`.
+Todas estas interfaces están disponibles en Linux y se utilizan para obtener y establecer el identificador de grupo de procesos (PGID) de un proceso. Los métodos preferidos, especificados por POSIX.1, son `getpgrp(void)` para obtener el PGID del proceso invocante y `setpgid()` para establecer el PGID de un proceso.
 
-`setpgid()` establece el `PGID` del proceso especificado por `pid` a `pgid`. Si `pid` es cero, entonces se utiliza el ID del proceso invocante. Si `pgid` es cero, entonces el `PGID` del proceso especificado por `pid` se hace el mismo que su ID de proceso. Si `setpgid()` se utiliza para trasladar un proceso de un grupo de proceso a otro (como lo hacen algunos proyectiles al crear oleoductos), ambos grupos de procesos deben formar parte de la misma sesión (ver `setsid(2)` y `credentials(7)`).En este caso, el `pgid` especifica un grupo de proceso existente a unirse y el ID de sesión de ese grupo debe coincidir con el ID de sesión del proceso de unión.
+`setpgid()` establece el `PGID` del proceso especificado por `pid` a `pgid`. Si `pid` es cero, entonces se utiliza el ID del proceso invocante. Si `pgid` es cero, entonces el `PGID` del proceso especificado por `pid` se hace el mismo que su ID de proceso. Si `setpgid()` se utiliza para trasladar un proceso de un grupo de proceso a otro (como hacen algunos intérpretes de órdenes al crear tuberías), ambos grupos de procesos deben formar parte de la misma sesión (ver `setsid(2)` y `credentials(7)`). En este caso, `pgid` especifica un grupo de procesos existente al que incorporarse y el identificador de sesión de ese grupo debe coincidir con el del proceso que se incorpora.
 
 La versión `POSIX.1` de `getpgrp()`, que no tiene argumentos, devuelve el `PGID` del proceso invocante.
 
-`getpgid()` devuelve el `PGID` del proceso especificado por `pid`. Si `pid` es cero, se utiliza el ID de proceso del proceso invocante. (Retender el `PGID` de un proceso que no sea el callador es raramente necesario, y el `POSIX.1` `getpgrp()` es preferido para esa tarea.)
+`getpgid()` devuelve el `PGID` del proceso especificado por `pid`. Si `pid` es cero, se utiliza el ID de proceso del proceso invocante. (Rara vez es necesario obtener el PGID de un proceso distinto del invocante; para esa tarea se prefiere `getpgrp()` de POSIX.1.)
 
-El sistema V-style `setpgrp()`, que no tiene argumentos, es equivalente a `setpgid(0, 0)`.
+La variante de System V de `setpgrp()`, que no tiene argumentos, es equivalente a `setpgid(0, 0)`.
 
-La llamada `BSD`-specific `setpgrp()`, que toma argumentos `pid` y `pgid`, es una función de envoltura que llama
+La variante BSD de `setpgrp()`, que recibe los argumentos `pid` y `pgid`, es una función envoltorio que llama a
 
 ```
 setpgid(pid, pgid)
 ```
 
-Dado que glibc 2.19, la función `BSD`-specific `setpgrp()` ya no está expuesta por `<unistd.h>`; las llamadas deben ser reemplazadas por la llamada `setpgid()` mostrada arriba.
+Desde glibc 2.19, la variante BSD de `setpgrp()` ya no está expuesta por `<unistd.h>`; las llamadas deben ser reemplazadas por la llamada `setpgid()` mostrada arriba.
 
-La llamada `BSD`-specific `getpgrp()`, que toma un solo argumento `pid`, es una función de envoltura que llama
+La variante BSD de `getpgrp()`, que recibe un único argumento `pid`, es una función envoltorio que llama a
 
 ```
 getpgid(pid)
 ```
 
-Como glibc 2.19, la función `BSD`-specific `getpgrp()` ya no está expuesta por `<unistd.h>`; las llamadas deben ser reemplazadas por llamadas a `POSIX.1` `getpgrp()` que no toma argumentos (si la intención es obtener el llamador `PGID`), o con la llamada `getpgid()` mostrada arriba.
+Desde glibc 2.19, la variante BSD de `getpgrp()` ya no está expuesta por `<unistd.h>`; debe sustituirse por llamadas a `getpgrp()` de POSIX.1, sin argumentos, si se desea obtener el PGID del invocante, o por la llamada a `getpgid()` mostrada arriba.
 
 ## Valor de retorno
 
-En caso de éxito, `setpgid()` y `setpgrp()` devolver cero. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito, `setpgid()` y `setpgrp()` devuelven cero. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
 
-El `POSIX.1` `getpgrp()` siempre devuelve el `PGID` del callador.
+La variante POSIX.1 de `getpgrp()` siempre devuelve el PGID del invocante.
 
-`getpgid()`, y `BSD`-specific `getpgrp()` devuelven un grupo de proceso sobre el éxito. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+`getpgid()` y la variante BSD de `getpgrp()` devuelven un identificador de grupo de procesos si tienen éxito. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
 
 ## Errores
 
 `EACCES`
 
-: Se intentó cambiar el grupo de proceso de identificación de uno de los niños del proceso de convocatoria y el niño ya había realizado un `execve(2)` (`setpgid()`, `setpgrp()`).
+: Se intentó cambiar el PGID de un hijo del proceso invocante y el hijo ya había ejecutado `execve(2)` (`setpgid()`, `setpgrp()`).
 
 `EINVAL`
 
@@ -123,7 +123,7 @@ El `POSIX.1` `getpgrp()` siempre devuelve el `PGID` del callador.
 
 `EPERM`
 
-: Se intentó trasladar un proceso a un grupo de procesos en una sesión diferente, o cambiar el grupo de proceso ID de uno de los niños del proceso de convocatoria y el niño estaba en una sesión diferente, o cambiar el grupo de proceso ID de un líder de sesión (`setpgid()`, `setpgrp()`).
+: Se intentó trasladar un proceso a un grupo de procesos en una sesión diferente, o cambiar el PGID de un hijo del proceso invocante que estaba en una sesión diferente, o cambiar el PGID de un líder de sesión (`setpgid()`, `setpgrp()`).
 
 `EPERM`
 
@@ -131,7 +131,7 @@ El `POSIX.1` `getpgrp()` siempre devuelve el `PGID` del callador.
 
 `ESRCH`
 
-: Para `getpgid()`: `pid` no coincide con ningún proceso.Para `setpgid()`: `pid` no es el proceso invocante y no es un niño del proceso invocante.
+: Para `getpgid()`: `pid` no coincide con ningún proceso. Para `setpgid()`: `pid` no corresponde al proceso invocante ni a uno de sus hijos.
 
 ## Estándares
 
@@ -161,7 +161,7 @@ El `POSIX.1` `getpgrp()` siempre devuelve el `PGID` del callador.
 
 `setpgrp()` (sin args)
 
-: `POSIX.1`-2001. Obsoleted in `POSIX.1`-2008. Removed in `POSIX.1`-2024.
+: `POSIX.1`-2001. Declarada obsoleta en POSIX.1-2008. Eliminada en POSIX.1-2024.
 
 `setpgrp()` (2 args)
 
@@ -171,15 +171,15 @@ El `POSIX.1` `getpgrp()` siempre devuelve el `PGID` del callador.
 
 ## Notas
 
-Un niño creado a través de `fork(2)` hereda el grupo de procesos de su padre ID. El `PGID` se conserva a través de un `execve(2)`.
+Un proceso hijo creado mediante `fork(2)` hereda el PGID de su padre. El PGID se conserva tras `execve(2)`.
 
-Cada grupo de procesos es miembro de una sesión y cada proceso es miembro del período de sesiones del cual es miembro su grupo de procesos. (Ver `credentials(7)`.)
+Cada grupo de procesos pertenece a una sesión, y cada proceso pertenece a la sesión de su grupo de procesos. (Ver `credentials(7)`.)
 
-Una sesión puede tener una terminal controladora. En cualquier momento, uno (y sólo uno) de los grupos de procesos en la sesión puede ser el grupo de proceso de primer plano para el terminal; los grupos de procesos restantes están en el fondo. Si se genera una señal desde el terminal (por ejemplo, escribiendo la tecla de interrupción para generar `SIGINT`), esa señal se envía al grupo de proceso de primer plano. (Ver `termios(3type)` para una descripción de los caracteres que generan señales.) Sólo el grupo de proceso del primer plano puede `read(2)` desde el terminal; si un grupo de proceso de fondo trata de `read(2)` desde el terminal, el grupo se envía una señal `SIGTTIN`, que la suspende. Las funciones `tcgetpgrp(3)` y `tcsetpgrp(3)` se utilizan para obtener/configurar el grupo de proceso de primer plano de la terminal controladora.
+Una sesión puede tener un terminal de control. En cada instante, uno y solo uno de los grupos de procesos de la sesión puede ser el grupo en primer plano del terminal; los restantes están en segundo plano. Si el terminal genera una señal (por ejemplo, al pulsar la tecla de interrupción para generar `SIGINT`), se envía al grupo en primer plano. (Véase `termios(3type)` para los caracteres que generan señales.) Solo el grupo en primer plano puede leer del terminal mediante `read(2)`; si un grupo en segundo plano intenta hacerlo, se le envía una señal `SIGTTIN` que lo suspende. `tcgetpgrp(3)` y `tcsetpgrp(3)` obtienen y establecen el grupo en primer plano del terminal de control.
 
-Las llamadas `setpgid()` y `getpgrp()` son utilizadas por programas como `bash(1)` para crear grupos de procesos para implementar el control de trabajo de shell.
+Las llamadas `setpgid()` y `getpgrp()` son utilizadas por programas como `bash(1)` para crear grupos de procesos para implementar el control de trabajos del intérprete de órdenes.
 
-Si la terminación de un proceso hace que un grupo de proceso se hunda, y si se detiene algún miembro del grupo de proceso recién huérfano, entonces se detiene un `SIGHUP` señal seguida por una `SIGCONT` Se enviará señal a cada proceso en el grupo de proceso recién huérfano. Un grupo de proceso huérfano es uno en el que el padre de cada miembro del grupo de proceso es también miembro del grupo de proceso o es miembro de un grupo de proceso en una sesión diferente (véase también `credentials(7)`).
+Si la terminación de un proceso deja huérfano a un grupo de procesos y algún miembro de ese grupo recién huérfano está detenido, se envía una señal `SIGHUP` seguida de una señal `SIGCONT` a cada proceso del grupo. Un grupo de proceso huérfano es uno en el que el padre de cada miembro del grupo de proceso es también miembro del grupo de proceso o es miembro de un grupo de proceso en una sesión diferente (véase también `credentials(7)`).
 
 ## Véase también
 
