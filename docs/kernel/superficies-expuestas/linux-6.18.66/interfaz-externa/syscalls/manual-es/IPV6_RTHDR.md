@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/IPV6_RTHDR.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/IPV6_RTHDR.2const`; SHA-256 `9ef9073ba3f7ffc1fc518
 
 ## Nombre
 
-`IPV6_RTHDR, IPV6_AUTHHDR, IPV6_DSTOPTS, IPV6_HOPOPTS, IPV6_FLOWINFO, IPV6_HOPLIMIT` - establecer la entrega de mensajes de control para los datagramas entrantes que contienen encabezados de extensión
+`IPV6_RTHDR, IPV6_AUTHHDR, IPV6_DSTOPTS, IPV6_HOPOPTS, IPV6_FLOWINFO, IPV6_HOPLIMIT` - configurar la entrega de mensajes de control para datagramas entrantes que contienen cabeceras de extensión
 
 ## Biblioteca
 
@@ -40,37 +40,37 @@ int setsockopt(int sockfd, IPPROTO_IPV6, IPV6_HOPLIMIT,
 
 ## Descripción
 
-Establecer la entrega de mensajes de control para los datagramas entrantes que contienen encabezados de extensión del paquete recibido.
+Configura la entrega de mensajes de control para los datagramas entrantes, con las cabeceras de extensión del paquete recibido.
 
 `IPV6_RTHDR`
 
-: entrega el encabezado de enrutamiento.
+: entrega la cabecera de encaminamiento.
 
 `IPV6_AUTHHDR`
 
-: entrega el encabezado de autenticación.
+: entrega la cabecera de autenticación.
 
 `IPV6_DSTOPTS`
 
-: ofrece las opciones de destino.
+: entrega las opciones de destino.
 
 `IPV6_HOPOPTS`
 
-: ofrece las opciones de hop.
+: entrega las opciones de salto.
 
 `IPV6_FLOWINFO`
 
-: entrega un entero que contiene el ID de flujo.
+: entrega un entero que contiene el identificador de flujo.
 
 `IPV6_HOPLIMIT`
 
-: entrega un entero que contiene el recuento de la manguera del paquete.
+: entrega un entero con el número de saltos del paquete.
 
-Los mensajes de control tienen el mismo tipo que la opción socket.
+Los mensajes de control tienen el mismo tipo que la opción del socket.
 
 Todas estas opciones de encabezado también se pueden configurar para los paquetes de salida poniendo el mensaje de control apropiado en el búfer de control de `sendmsg(2)`.
 
-Se permite solamente para `SOCK_DGRAM` o `SOCK_RAW` sockets.
+Solo se admite en sockets `SOCK_DGRAM` o `SOCK_RAW`.
 
 ## Errores
 

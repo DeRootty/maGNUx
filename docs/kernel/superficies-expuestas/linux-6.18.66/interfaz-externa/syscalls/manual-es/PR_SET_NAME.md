@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/PR_SET_NAME.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, Guillem Jover <guillem@hadrons.org>; Copyright 2006-2015, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -32,19 +32,19 @@ int prctl(PR_GET_NAME, char name[16]);
 
 `PR_SET_NAME`
 
-: Establecer el nombre del hilo invocante, utilizando el valor en la ubicación apuntada por `name`.
+: Establece el nombre del hilo invocante usando el valor de la dirección apuntada por `name`.
 
-: El nombre puede ser hasta 16 bytes largo, incluyendo el byte null final. Si la longitud de la cadena, incluyendo el byte null final, excede 16 bytes, la cadena está silenciosamente truncada.
+: El nombre puede tener hasta 16 bytes, incluido el byte nulo final. Si la longitud de la cadena, incluido dicho byte, supera los 16 bytes, se trunca sin aviso.
 
 `PR_GET_NAME` (desde Linux 2.6.11)
 
-: Devuelve el nombre del hilo invocante, en el búfer apuntado por `name`. La cadena devuelta será nula-terminada.
+: Devuelve el nombre del hilo invocante, en el búfer apuntado por `name`. La cadena devuelta termina en un byte nulo.
 
 Este es el mismo atributo que se puede configurar a través de `pthread_setname_np(3)` y recuperar utilizando `pthread_getname_np(3)`.
 
 ## Valor de retorno
 
-En caso de éxito, 0 es devuelto. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
@@ -54,9 +54,9 @@ En caso de éxito, 0 es devuelto. En caso de error, -1 es devuelto, y `errno` se
 
 ## Archivos
 
-`/proc/self/task/`tid`/comm`
+`/proc/self/task/tid/comm`
 
-: El atributo es igualmente accesible a través de este archivo (ver `proc_pid_comm(5)`), donde `tid` es el ID de hilo del hilo invocante, como devuelto por `gettid(2)`.
+: También se accede al atributo a través de este archivo (véase `proc_pid_comm(5)`), donde `tid` es el identificador del hilo invocante devuelto por `gettid(2)`.
 
 ## Estándares
 

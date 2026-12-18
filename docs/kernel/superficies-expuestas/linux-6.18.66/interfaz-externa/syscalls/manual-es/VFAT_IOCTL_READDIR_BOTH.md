@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/VFAT_IOCTL_READDIR_BOTH.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -32,13 +32,13 @@ int ioctl(int fd, VFAT_IOCTL_READDIR_SHORT,
 
 ## Descripción
 
-Un archivo o directorio en un sistema de archivos `FAT` siempre tiene un nombre de archivo corto que consiste en hasta 8 mayúsculas, seguido opcionalmente por un período y hasta 3 mayúsculas para la extensión de archivo. Si el nombre de archivo real no encaja en este esquema, se almacena como un nombre de archivo largo de hasta 255 `UTF`-16 caracteres.
+Un archivo o directorio en un sistema de archivos `FAT` siempre tiene un nombre de archivo corto que consiste en hasta 8 letras mayúsculas, seguidas opcionalmente de un punto y hasta 3 letras mayúsculas para la extensión de archivo. Si el nombre de archivo real no encaja en este esquema, se almacena como un nombre de archivo largo de hasta 255 caracteres UTF-16.
 
 Los nombres de archivo cortos en un directorio se pueden leer con `VFAT_IOCTL_READDIR_SHORT`. `VFAT_IOCTL_READDIR_BOTH` lee tanto los nombres cortos como los largos de los archivos.
 
 El argumento `fd` debe ser un descriptor de archivos para un directorio. Es suficiente para crear el descriptor de archivos llamando a `open(2)` con el indicador `O_RDONLY`. El descriptor de archivos se puede utilizar sólo una vez para iterar sobre las entradas del directorio llamando a `ioctl(2)` repetidamente.
 
-El argumento `entry` es un conjunto de dos elementos de las siguientes estructuras:
+El argumento `entry` es un array de dos elementos de la siguiente estructura:
 
 ```
 struct __fat_dirent {
@@ -55,15 +55,15 @@ struct __fat_dirent {
 
 La primera entrada en el array es para el nombre de archivo corto. La segunda entrada es para el nombre de archivo largo.
 
-Los campos `d_ino` y `d_off` se llenan sólo para nombres de ficheros largos. El campo `d_ino` tiene el número de inodo del directorio. El campo `d_off` tiene el offset de la entrada de archivo en el directorio. Como estos valores no están disponibles para nombres de archivo cortos, el código de usuario debe simplemente ignorarlos.
+Los campos `d_ino` y `d_off` se rellenan solo para los nombres largos. El campo `d_ino` contiene el número de inodo del directorio. `d_off` contiene el desplazamiento de la entrada del archivo en el directorio. Como estos valores no están disponibles en los nombres cortos, el código de usuario debe ignorarlos.
 
-El campo `d_reclen` contiene la longitud del nombre de archivo en el campo `d_name`. Para mantener la compatibilidad atrasada, una longitud 0 para las señales de nombre de archivo corto que se ha alcanzado el final del directorio. Sin embargo, el método preferido para detectar el final del directorio es probar el `ioctl(2)` valor de retorno. Si no existe un nombre de archivo largo, campo `d_reclen` está listo 0 y `d_name` es una cadena de caracteres de longitud 0 por el largo nombre de archivo.
+El campo `d_reclen` contiene la longitud del nombre de archivo almacenado en `d_name`. Por compatibilidad con versiones anteriores, una longitud 0 para el nombre corto indica que se ha alcanzado el final del directorio. Sin embargo, el método preferido para detectar dicho final es comprobar el valor devuelto por `ioctl(2)`. Si no existe un nombre largo, en la entrada correspondiente a este, `d_reclen` se establece en 0 y `d_name` contiene una cadena de longitud 0.
 
 ## Valor de retorno
 
-Un valor de retorno de 1 indica que se ha leído una nueva entrada de directorio y un valor de retorno de 0 señales que se ha alcanzado el final del directorio.
+Un valor devuelto de 1 indica que se ha leído una nueva entrada del directorio; el valor 0 indica que se ha alcanzado el final.
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 

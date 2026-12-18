@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/KEYCTL_SESSION_TO_PARENT.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2016, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright 2016, Eugene Syromyatnikov <evgsyr@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/KEYCTL_SESSION_TO_PARENT.2const`; SHA-256 `a6737a5
 
 ## Nombre
 
-`KEYCTL_SESSION_TO_PARENT` - establecer el proceso de sesión de los padres clavering
+`KEYCTL_SESSION_TO_PARENT` - establecer el llavero de sesión del proceso padre
 
 ## Biblioteca
 
@@ -30,33 +30,33 @@ long syscall(SYS_keyctl, KEYCTL_SESSION_TO_PARENT);
 
 ## Descripción
 
-Sustitúyase la sesión clave a la que se suscribe la `parent` del proceso de convocatoria con la sesión clave del proceso de convocatoria.
+Sustituye el llavero de sesión al que está suscrito el padre del proceso invocante por el llavero de sesión del proceso invocante.
 
-La llave se reemplazará en el proceso padre en el punto en que el padre transiciones del espacio del núcleo al espacio del usuario.
+El llavero se sustituirá en el proceso padre la próxima vez que este pase del espacio del kernel al espacio de usuario.
 
-La llave debe existir y debe conceder al callador `link` el proceso padre debe ser unificado y tener la misma propiedad efectiva que este proceso y no debe ser establecido-usuario-ID o grupo-ID. `UID` de la sesión existente del proceso padre llave (f tiene uno), así como el `UID` la sesión del callador que llave mucho coincide con la eficacia del callador `UID`.
+El llavero debe existir y conceder al invocante permiso `link`. El proceso padre debe tener un solo hilo, la misma titularidad efectiva que el proceso invocante, y no debe ser set-user-ID ni set-group-ID. Tanto el UID del llavero de sesión existente del padre (si lo tiene) como el UID del llavero de sesión del invocante deben coincidir con el UID efectivo del invocante.
 
-El hecho de que sea el proceso padre afectado por esta operación permite un programa como la cáscara para iniciar un proceso infantil que utiliza esta operación para cambiar el llavero de sesión de la cáscara. (Esto es lo que hace el comando `keyctl(1)` `new_session`).
+Que la operación afecte al proceso padre permite, por ejemplo, que un intérprete de órdenes inicie un proceso hijo que use esta operación para cambiar el llavero de sesión del intérprete. (Es lo que hace la orden `new_session` de `keyctl(1)`).
 
 ## Valor de retorno
 
-En caso de éxito, 0 es devuelto.
+En caso de éxito se devuelve 0.
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
 `EPERM`
 
-: Todos los UIDs (GIDs) del proceso padre no coinciden con el efectivo `UID` (`GID`) del proceso de convocatoria.
+: No todos los UID (GID) del proceso padre coinciden con el UID (GID) efectivo del proceso invocante.
 
 `EPERM`
 
-: El `UID` de la sesión existente de los padres llavero o el `UID` de la sesión de la persona llamada no coincidía con el efectivo `UID` del destinatario.
+: El UID del llavero de sesión existente del padre o el UID del llavero de sesión del invocante no coincide con el UID efectivo del invocante.
 
 `EPERM`
 
-: El proceso padre no está preparado para un solo hilo.
+: El proceso padre no tiene un solo hilo.
 
 `EPERM`
 

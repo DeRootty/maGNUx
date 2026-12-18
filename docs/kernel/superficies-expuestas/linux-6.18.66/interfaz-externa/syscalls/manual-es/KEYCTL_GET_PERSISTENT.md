@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/KEYCTL_GET_PERSISTENT.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2016, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright 2016, Eugene Syromyatnikov <evgsyr@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/KEYCTL_GET_PERSISTENT.2const`; SHA-256 `b3e2aa72b2
 
 ## Nombre
 
-`KEYCTL_GET_PERSISTENT` - conseguir el llavero persistente para un usuario
+`KEYCTL_GET_PERSISTENT` - obtener el llavero persistente de un usuario
 
 ## Biblioteca
 
@@ -33,37 +33,37 @@ long syscall(SYS_keyctl, KEYCTL_GET_PERSISTENT, uid_t uid,
 
 Obtener el llavero persistente (`persistent-keyring(7)`) para un usuario especificado y vincularlo a un llavero especificado.
 
-El ID de usuario se especifica en `uid`. Si se especifica el valor -1, se utiliza el ID de usuario real del destinatario. El ID del llavero de destino se especifica en `keyring`.
+El ID de usuario se especifica en `uid`. Si se especifica -1, se usa el identificador real de usuario del invocante. El ID del llavero de destino se especifica en `keyring`.
 
-El callador debe tener la capacidad `CAP_SETUID` en su espacio de nombres de usuario para buscar el llavero persistente para un ID de usuario que no coincida con el ID de usuario real o efectivo del callador.
+El invocante debe poseer la capacidad `CAP_SETUID` en su espacio de nombres de usuario para obtener el llavero persistente de un identificador de usuario que no coincida ni con su UID real ni con su UID efectivo.
 
-Si la llamada tiene éxito, se añade un enlace a la llave persistente a la llavera cuyo ID se especificó en `keyring`.
+Si la llamada tiene éxito, se añade al llavero identificado en `keyring` un enlace al llavero persistente.
 
-El callador debe tener permiso `write` en el llavero.
+El invocante debe tener permiso `write` sobre el llavero.
 
-El núcleo persistente será creado por el núcleo si aún no existe.
+El kernel crea el llavero persistente si no existe todavía.
 
-Cada vez que se realiza la operación `KEYCTL_GET_PERSISTENT`, el llavero persistente tendrá su reajuste de tiempo de expiración al valor en:
+Cada vez que se ejecuta `KEYCTL_GET_PERSISTENT`, se restablece el plazo de caducidad del llavero persistente al valor que figura en:
 
 ```
 /proc/sys/kernel/keys/persistent_keyring_expiry
 ```
 
-Si se llega el tiempo, se eliminará el llavero persistente y todo lo que se pins puede ser recogido basura.
+Cuando vence el plazo, se elimina el llavero persistente y todos los objetos que mantiene referenciados pueden ser reclamados por el recolector de objetos sin uso.
 
 Se agregaron llaveros persistentes en Linux 3.13.
 
 ## Valor de retorno
 
-En cuanto al éxito, el ID de la llave persistente.
+En caso de éxito se devuelve el identificador del llavero persistente.
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
 `EPERM`
 
-: `uid` especificó un `UID` aparte del real o efectivo del hilo invocante `UID`, y el callador no tenía la capacidad `CAP_SETUID`.
+: `uid` especificó un UID distinto tanto del real como del efectivo del hilo invocante, y este carecía de la capacidad `CAP_SETUID`.
 
 ## Versiones
 

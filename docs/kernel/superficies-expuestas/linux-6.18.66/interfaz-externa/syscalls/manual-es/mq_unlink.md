@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/mq_unlink.3) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2006, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man3/mq_unlink.3`; SHA-256 `09b95896a614ff71543ab8bc8dfdf83d
 
 ## Nombre
 
-`mq_unlink` - eliminar una cola de mensaje
+`mq_unlink` - eliminar una cola de mensajes
 
 ## Biblioteca
 
@@ -28,17 +28,17 @@ int mq_unlink(const char *name);
 
 ## Descripción
 
-`mq_unlink()` elimina la cola de mensajes especificada `name`. El nombre de la cola de mensajes se retira inmediatamente. La cola misma se destruye una vez que cualquier otro proceso que tenga la cola abierta cerrar sus descriptores refiriéndose a la cola.
+`mq_unlink()` elimina la cola de mensajes especificada en `name`. El nombre de la cola se elimina inmediatamente. La cola se destruye una vez que los demás procesos que la tengan abierta hayan cerrado todos sus descriptores que hacen referencia a ella.
 
 ## Valor de retorno
 
-En el éxito `mq_unlink()` devuelve 0; en error, -1 es devuelto, con `errno` set para indicar el error.
+En caso de éxito, `mq_unlink()` devuelve 0; en caso de error devuelve -1 y establece `errno` para indicar el error.
 
 ## Errores
 
 `EACCES`
 
-: El callador no tiene permiso para desvincular esta cola de mensaje.
+: El invocante no tiene permiso para desenlazar esta cola de mensajes.
 
 `ENAMETOOLONG`
 
@@ -46,7 +46,7 @@ En el éxito `mq_unlink()` devuelve 0; en error, -1 es devuelto, con `errno` set
 
 `ENOENT`
 
-: No hay cola de mensaje con el `name` dado.
+: No existe una cola de mensajes con el nombre dado en `name`.
 
 ## Atributos
 
@@ -54,8 +54,8 @@ Para una explicación de los términos utilizados en esta sección, véase `attr
 
 |  |  |  |
 | --- | --- | --- |
-| `Interface` | `Attribute` | `Value` |
-| `mq_unlink` () | Seguridad de los panes | MT-Safe |
+| Interfaz | Atributo | Valor |
+| `mq_unlink()` | Seguridad en hilos | MT-Safe |
 
 ## Estándares
 

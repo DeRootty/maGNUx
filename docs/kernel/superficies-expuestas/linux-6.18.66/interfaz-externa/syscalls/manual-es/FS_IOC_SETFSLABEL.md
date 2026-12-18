@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/FS_IOC_SETFSLABEL.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2018, Red Hat, Inc.; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-2.0-or-later](licencias/GPL-2.0-or-later.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/FS_IOC_SETFSLABEL.2const`; SHA-256 `b608628da43fbd
 
 ## Nombre
 
-`FS_IOC_GETFSLABEL, FS_IOC_SETFSLABEL` - conseguir o establecer una etiqueta del sistema de archivos
+`FS_IOC_GETFSLABEL, FS_IOC_SETFSLABEL` - obtener o establecer una etiqueta de un sistema de archivos
 
 ## Biblioteca
 
@@ -30,11 +30,11 @@ int ioctl(int fd, FS_IOC_SETFSLABEL, char label[FSLABEL_MAX]);
 
 ## Descripción
 
-Si un sistema de archivos admite la manipulación de etiquetas en línea, estas operaciones `ioctl(2)` pueden utilizarse para obtener o establecer la etiqueta del sistema de archivos para el sistema de archivos en el que reside `fd`. La operación `FS_IOC_SETFSLABEL` requiere privilegio (`CAP_SYS_ADMIN`).
+Si el sistema de archivos admite modificar su etiqueta mientras está en uso, estas operaciones de `ioctl(2)` permiten obtener o establecer la etiqueta del sistema de archivos al que pertenece `fd`. La operación `FS_IOC_SETFSLABEL` requiere privilegios (`CAP_SYS_ADMIN`).
 
 ## Valor de retorno
 
-En el éxito cero se devuelve. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
@@ -50,7 +50,7 @@ Los posibles errores incluyen (pero no se limitan a) los siguientes:
 
 `ENOTTY`
 
-: Esto puede aparecer si el sistema de archivos no admite la manipulación de etiquetas en línea.
+: Puede ocurrir si el sistema de archivos no admite modificar la etiqueta mientras está en uso.
 
 `EPERM`
 
@@ -64,11 +64,11 @@ Linux.
 
 Linux 4.18.
 
-Anteriormente eran conocidos como `BTRFS_IOC_GET_FSLABEL` y `BTRFS_IOC_SET_FSLABEL` y eran privados a Btrfs.
+Anteriormente eran conocidos como `BTRFS_IOC_GET_FSLABEL` y `BTRFS_IOC_SET_FSLABEL` y eran exclusivos de Btrfs.
 
 ## Notas
 
-La longitud máxima de cadena para esta interfaz es `FSLABEL_MAX`, incluyendo el byte null final ('\0').Los sistemas de archivos tienen diferentes longitudes máximas de etiqueta, que pueden o no incluir el null final. La cadena proporcionada a `FS_IOC_SETFSLABEL` debe siempre ser null-terminated, y la cadena devuelta por `FS_IOC_GETFSLABEL` siempre será null-terminated.
+La longitud máxima de cadena de esta interfaz es `FSLABEL_MAX`, incluido el byte nulo final (`'\0'`). Los sistemas de archivos tienen diferentes longitudes máximas de etiqueta, que pueden incluir o no dicho byte. La cadena suministrada a `FS_IOC_SETFSLABEL` debe terminar siempre en nulo y la devuelta por `FS_IOC_GETFSLABEL` siempre termina en nulo.
 
 ## Véase también
 
