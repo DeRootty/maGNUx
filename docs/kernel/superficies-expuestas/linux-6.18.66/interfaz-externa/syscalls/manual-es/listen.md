@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/listen.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1983-1991, The Regents of the University of California.; Copyright 2007, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [BSD-4-Clause-UC](licencias/BSD-4-Clause-UC.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/listen.2`; SHA-256 `e8039207f16b2507b2873a7140543299200
 
 ## Nombre
 
-`listen` - escuchar conexiones en socket
+`listen` — escuchar conexiones en un socket
 
 ## Biblioteca
 
@@ -28,15 +28,15 @@ int listen(int sockfd, int backlog);
 
 ## Descripción
 
-`listen()` marca el socket referido por `sockfd` como un pasivo socket, es decir, como socket que se utilizará para aceptar solicitudes de conexión entrantes utilizando `accept(2)`.
+`listen()` marca el socket al que hace referencia `sockfd` como socket pasivo, es decir, un socket que se utilizará para aceptar solicitudes de conexión entrantes mediante `accept(2)`.
 
-El argumento `sockfd` es un descriptor de archivos que se refiere a un socket de tipo `SOCK_STREAM` o `SOCK_SEQPACKET`.
+El argumento `sockfd` es un descriptor de archivo que hace referencia a un socket de tipo `SOCK_STREAM` o `SOCK_SEQPACKET`.
 
-El argumento `backlog` define la longitud máxima a la que puede crecer la cola de conexiones pendientes para `sockfd`. Si una solicitud de conexión llega cuando la cola está llena, el cliente puede recibir un error con una indicación de `ECONNREFUSED` o, si el protocolo subyacente admite la retransmisión, la solicitud puede ser ignorada para que un reinttttimiento posterior a la conexión tenga éxito.
+El argumento `backlog` define la longitud máxima que puede alcanzar la cola de conexiones pendientes de `sockfd`. Si llega una solicitud de conexión cuando la cola está llena, el cliente puede recibir un error con la indicación `ECONNREFUSED` o, si el protocolo subyacente admite retransmisiones, se puede ignorar la solicitud para que un nuevo intento de conexión posterior tenga éxito.
 
 ## Valor de retorno
 
-En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve cero. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
@@ -46,19 +46,19 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `EADDRINUSE`
 
-: (Internet domain sockets) El socket referido por `sockfd` no había sido previamente atado a una dirección y, al intentar atarla a un puerto efímero, se determinó que todos los números de puerto en la gama de puertos efímeros están actualmente en uso. Ver la discusión de `/proc/sys/net/ipv4/ip_local_port_range` en `ip(7)`.
+: (Sockets del dominio de Internet) El socket al que hace referencia `sockfd` no se había asociado previamente a una dirección y, al intentar asociarlo a un puerto efímero, se determinó que todos los números de puerto del intervalo de puertos efímeros están actualmente en uso. Véase la explicación de `/proc/sys/net/ipv4/ip_local_port_range` en `ip(7)`.
 
 `EBADF`
 
-: El argumento `sockfd` no es un descriptor de archivos válido.
+: El argumento `sockfd` no es un descriptor de archivo válido.
 
 `ENOTSOCK`
 
-: El descriptor de archivos `sockfd` no se refiere a socket.
+: El descriptor de archivo `sockfd` no hace referencia a un socket.
 
 `EOPNOTSUPP`
 
-: El socket no es de un tipo que soporta la operación `listen()`.
+: El socket no es de un tipo que admita la operación `listen()`.
 
 ## Estándares
 
@@ -70,27 +70,16 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 ## Notas
 
-Para aceptar conexiones, se realizan los siguientes pasos:
+Para aceptar conexiones se realizan los siguientes pasos:
 
-(1)
+1. Se crea un socket con `socket(2)`.
+2. Se asocia el socket a una dirección local mediante `bind(2)`, para que otros sockets puedan conectarse a él mediante `connect(2)`.
+3. Se especifica mediante `listen()` la disposición a aceptar conexiones entrantes y un límite para la cola de conexiones entrantes.
+4. Se aceptan las conexiones con `accept(2)`.
 
-: A socket se crea con `socket(2)`.
+El comportamiento del argumento `backlog` en sockets TCP cambió con Linux 2.2. Ahora especifica la longitud de la cola de sockets con conexión completamente establecida que esperan ser aceptados, en lugar del número de solicitudes de conexión incompletas. La longitud máxima de la cola de sockets con conexión incompleta se puede configurar mediante `/proc/sys/net/ipv4/tcp_max_syn_backlog`. Cuando están habilitadas las SYN cookies (syncookies), no hay una longitud máxima lógica y se ignora ese ajuste. Véase `tcp(7)` para más información.
 
-(2)
-
-: El socket está destinado a una dirección local utilizando `bind(2)`, para que otro sockets pueda ser `connect(2)`ed a ella.
-
-(3)
-
-: Se especifica la disposición de aceptar conexiones entrantes y un límite de cola para las conexiones entrantes con `listen()`.
-
-(4)
-
-: Se aceptan conexiones con `accept(2)`.
-
-El comportamiento del `backlog` argumentación sobre `TCP` sockets cambiado con Linux 2.2. Ahora especifica la longitud de la cola para `completely` establecido sockets espera para ser aceptada, en lugar del número de solicitudes de conexión incompletas. La longitud máxima de la cola para incompleta sockets se puede configurar utilizando `/proc/sys/net/ipv4/tcp_max_syn_backlog`. Cuando los sincookies están habilitados no hay una longitud máxima lógica y este ajuste es ignorado. `tcp(7)` para más información.
-
-Si el argumento `backlog` es mayor que el valor en `/proc/sys/net/core/somaxconn`, entonces se cifra silenciosamente a ese valor. Desde Linux 5.4, el valor predeterminado en este archivo es 4096; en kernels anteriores, el valor predeterminado es 128. Antes de Linux 2.4.25, este límite era un valor codificado duro, `SOMAXCONN`, con el valor 128.
+Si el argumento `backlog` supera el valor de `/proc/sys/net/core/somaxconn`, se limita silenciosamente a dicho valor. Desde Linux 5.4, el valor predeterminado de este archivo es 4096; en núcleos anteriores, es 128. Antes de Linux 2.4.25, este límite era un valor fijado en el código, `SOMAXCONN`, de 128.
 
 ## Ejemplos
 

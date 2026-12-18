@@ -634,7 +634,15 @@
       "segments": 32,
       "fragment_fallbacks": 2,
       "draft": true,
-      "translation_sha256": "c8066fefd2144dd483e76f7da1fdd9f8805c6a085251341b5b48128230feb0e0"
+      "translation_sha256": "4e31fe72c43c6a490442289eaf5aefda4d82a298f5c7f40e193b63bba0f073a8",
+      "previous_translation_sha256": "c8066fefd2144dd483e76f7da1fdd9f8805c6a085251341b5b48128230feb0e0",
+      "direct_review": {
+        "id": "CD-20261218-020",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-020.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2/exit.2",
@@ -1122,13 +1130,21 @@
       "segments": 31,
       "fragment_fallbacks": 1,
       "draft": true,
-      "translation_sha256": "c136fe9549e299ae06548cddf89c629944a7a4da0a515f3826b78cd53625f756",
+      "translation_sha256": "563dd31cb3632f0ecaca85ab73a80fc3f5550512d9bee28520434da9185b3d3c",
       "initial_translation_sha256": "18496a49e70a538fc90339b0e79c3d1c8d5192839c2dd60eb68474059c7aebaa",
       "semantic_audit": {
         "date": "2026-12-17",
         "status": "revisión parcial, no validación total",
         "corrected_passages": 1,
         "report": "auditoria-semantica/README.md"
+      },
+      "previous_translation_sha256": "c136fe9549e299ae06548cddf89c629944a7a4da0a515f3826b78cd53625f756",
+      "direct_review": {
+        "id": "CD-20261218-020",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-020.md",
+        "previous_semantic_audit_preserved": true
       }
     },
     {
@@ -1850,7 +1866,15 @@
       "segments": 31,
       "fragment_fallbacks": 1,
       "draft": true,
-      "translation_sha256": "0ab942ee9bf102f1aee8d40baf4abba3ebb23035832cbbb9c1652ad6fe4c3d8c"
+      "translation_sha256": "2d6548f95ee5a6444afa4ac51b4474883fcea245610958d41d0d7b440575b9f7",
+      "previous_translation_sha256": "0ab942ee9bf102f1aee8d40baf4abba3ebb23035832cbbb9c1652ad6fe4c3d8c",
+      "direct_review": {
+        "id": "CD-20261218-020",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-020.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2/listmount.2",
@@ -2622,7 +2646,15 @@
       "segments": 34,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "a6e921176155b2f4dd45e44814ad2cc19948fe0bf2c4252ed0c58c91e9370df0"
+      "translation_sha256": "b52451eb0bfe8b6d2700fcb63cf01199af5eb288cc61e09f07a9913af5d2a5fd",
+      "previous_translation_sha256": "a6e921176155b2f4dd45e44814ad2cc19948fe0bf2c4252ed0c58c91e9370df0",
+      "direct_review": {
+        "id": "CD-20261218-020",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-020.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2/pidfd_open.2",
@@ -3977,7 +4009,15 @@
       "segments": 30,
       "fragment_fallbacks": 3,
       "draft": true,
-      "translation_sha256": "dd3bd806483404e95ddc7b6c245e8b9e700ec1d11c437f469c30f7a9993bbabd"
+      "translation_sha256": "a2c0f1c9243762d9f7d336007fb89aaecbb55640aca43d9bb136cedee76743ce",
+      "previous_translation_sha256": "dd3bd806483404e95ddc7b6c245e8b9e700ec1d11c437f469c30f7a9993bbabd",
+      "direct_review": {
+        "id": "CD-20261218-020",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-020.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2/socket.2",

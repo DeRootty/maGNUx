@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/gethostname.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1993, Rickard E. Faith <faith@cs.unc.edu>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/gethostname.2`; SHA-256 `e923fe869dee5ceb047f09e9692c06
 
 ## Nombre
 
-`gethostname, sethostname` - nombre de host de inicio
+`gethostname`, `sethostname` — obtener o establecer el nombre de host
 
 ## Biblioteca
 
@@ -27,7 +27,7 @@ int gethostname(char *name, size_t size);
 int sethostname(const char *name, size_t size);
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
+Requisitos de macros de prueba de características para glibc (véase `feature_test_macros(7)`):
 
 `gethostname()`:
 
@@ -59,15 +59,15 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 ## Descripción
 
-Estas llamadas al sistema se utilizan para acceder o cambiar el nombre de host del sistema. Más precisamente, funcionan en el nombre de host asociado con el espacio de llamadas `UTS`.
+Estas llamadas al sistema se utilizan para acceder al nombre de host del sistema o cambiarlo. Más precisamente, operan sobre el nombre de host asociado con el espacio de nombres UTS del proceso invocante.
 
-`sethostname()` establece el nombre de host al valor dado en el array de caracteres `name`. El argumento `size` especifica el número de bytes en `name`. (Así, `name` no requiere un byte null terminante.)
+`sethostname()` establece el nombre de host al valor dado en la matriz de caracteres `name`. El argumento `size` especifica el número de bytes de `name`. (Por tanto, `name` no requiere un byte nulo final.)
 
-`gethostname()` devuelve el nombre de host null-terminated en el array de caracteres `name`, que tiene un tamaño de `size` bytes. Si el nombre de host null-terminated es demasiado grande para caber, entonces el nombre es truncado, y no se devuelve ningún error (pero vea `VERSIONS` abajo). `POSIX.1` dice que si tal truncación ocurre, entonces no se especifica si el buffer devuelto incluye un
+`gethostname()` devuelve el nombre de host terminado en un byte nulo en la matriz de caracteres `name`, de tamaño `size` bytes. Si el nombre de host terminado en nulo es demasiado grande para caber, se trunca y no se devuelve ningún error (pero véase Versiones). POSIX.1 establece que, si se produce ese truncamiento, queda sin especificar si el búfer devuelto incluye un byte nulo final.
 
 ## Valor de retorno
 
-En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve cero. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
@@ -77,23 +77,23 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `EINVAL`
 
-: `size` es negativa o, para `sethostname()`, `size` es mayor que el tamaño máximo permitido.
+: `size` es negativo o, para `sethostname()`, `size` es mayor que el máximo permitido.
 
 `ENAMETOOLONG`
 
-: (glibc `gethostname()`) `size` es más pequeño que el tamaño real. (Antes de glibc 2.1, glibc utiliza `EINVAL` para este caso.)
+: (`gethostname()` de glibc) `size` es menor que el tamaño real. (Antes de glibc 2.1, glibc utiliza `EINVAL` para este caso.)
 
 `EPERM`
 
-: Para `sethostname()`, el callador no tenía la capacidad `CAP_SYS_ADMIN` en el espacio de nombres de usuario asociado con su espacio de nombres `UTS` (ver `namespaces(7)`).
+: Para `sethostname()`, el invocante carecía de la capacidad `CAP_SYS_ADMIN` en el espacio de nombres de usuario asociado con su espacio de nombres UTS (véase `namespaces(7)`).
 
 ## Versiones
 
-SUSv2 garantiza que «los nombres de host están limitados a 255 bytes». POSIX.1 garantiza que «los nombres de host (sin contar el byte nulo final) están limitados a `HOST_NAME_MAX` bytes». En Linux, `HOST_NAME_MAX` está definido con valor 64, límite vigente desde Linux 1.0 (los kernels anteriores imponían un límite de 8 bytes).
+SUSv2 garantiza que «los nombres de host están limitados a 255 bytes». POSIX.1 garantiza que «los nombres de host (sin contar el byte nulo final) están limitados a `HOST_NAME_MAX` bytes». En Linux, `HOST_NAME_MAX` está definido con valor 64, límite vigente desde Linux 1.0 (los núcleos anteriores imponían un límite de 8 bytes).
 
-### Diferencias de biblioteca/canal C
+### Diferencias entre la biblioteca C y el núcleo
 
-El `GNU` La biblioteca C no emplea la `gethostname()` llamada al sistema; en lugar de ello, implementa `gethostname()` como una función de biblioteca que llama `uname(2)` y copias hasta `size` bytes from the returned `nodename` sobre el terreno en `name`. Habiendo realizado la copia, la función entonces comprueba si la longitud de la `nodename` era mayor o igual a `size`, y si es, entonces la función vuelve -1 con `errno` establecido `ENAMETOOLONG`; en este caso, un byte null terminante no está incluido en el devuelto `name`.
+La biblioteca C de GNU no utiliza la llamada al sistema `gethostname()`; en su lugar, implementa `gethostname()` como función de biblioteca que llama a `uname(2)` y copia hasta `size` bytes del campo `nodename` devuelto a `name`. Tras efectuar la copia, comprueba si la longitud de `nodename` era mayor o igual que `size`; si es así, la función devuelve -1 con `errno` establecido a `ENAMETOOLONG`. En este caso, el `name` devuelto no incluye un byte nulo final.
 
 ## Estándares
 
@@ -109,13 +109,13 @@ El `GNU` La biblioteca C no emplea la `gethostname()` llamada al sistema; en lug
 
 `gethostname()`
 
-: 4.2BSD, SVr4, `POSIX.1`-2001.
+: 4.2BSD, SVr4, POSIX.1-2001.
 
 `sethostname()`
 
 : 4.2BSD, SVr4.
 
-Versiones de glibc antes de glibc 2.2 manejar el caso donde la longitud de la `nodename` era mayor o igual a `size` de manera diferente: nada se copia en `name` y la función devuelve -1 con `errno` con set a `ENAMETOOLONG`.
+Las versiones de glibc anteriores a glibc 2.2 tratan de manera distinta el caso en que la longitud de `nodename` era mayor o igual que `size`: no se copia nada a `name` y la función devuelve -1 con `errno` establecido a `ENAMETOOLONG`.
 
 ## Véase también
 

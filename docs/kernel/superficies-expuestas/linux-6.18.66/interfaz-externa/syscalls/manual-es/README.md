@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (18-12-2026):** [336 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 165 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (18-12-2026):** [341 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 160 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -43,7 +43,7 @@
 | [epoll_wait.2](epoll_wait.md) | [roff](original/epoll_wait.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [eventfd.2](eventfd.md) | [roff](original/eventfd.2) | Borrador íntegro; 3 pasajes corregidos en cotejo parcial |
 | [execve.2](execve.md) | [roff](original/execve.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [execveat.2](execveat.md) | [roff](original/execveat.2) | Borrador automático íntegro |
+| [execveat.2](execveat.md) | [roff](original/execveat.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [exit.2](exit.md) | [roff](original/exit.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [exit_group.2](exit_group.md) | [roff](original/exit_group.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [fallocate.2](fallocate.md) | [roff](original/fallocate.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
@@ -68,7 +68,7 @@
 | [getdomainname.2](getdomainname.md) | [roff](original/getdomainname.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [getgid.2](getgid.md) | [roff](original/getgid.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [getgroups.2](getgroups.md) | [roff](original/getgroups.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [gethostname.2](gethostname.md) | [roff](original/gethostname.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [gethostname.2](gethostname.md) | [roff](original/gethostname.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [getitimer.2](getitimer.md) | [roff](original/getitimer.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [getpeername.2](getpeername.md) | [roff](original/getpeername.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [getpid.2](getpid.md) | [roff](original/getpid.2) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -107,7 +107,7 @@
 | [landlock_create_ruleset.2](landlock_create_ruleset.md) | [roff](original/landlock_create_ruleset.2) | Borrador automático íntegro |
 | [landlock_restrict_self.2](landlock_restrict_self.md) | [roff](original/landlock_restrict_self.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [link.2](link.md) | [roff](original/link.2) | Borrador automático íntegro |
-| [listen.2](listen.md) | [roff](original/listen.2) | Borrador automático íntegro |
+| [listen.2](listen.md) | [roff](original/listen.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [listmount.2](listmount.md) | [roff](original/listmount.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [listxattr.2](listxattr.md) | [roff](original/listxattr.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [lookup_dcookie.2](lookup_dcookie.md) | [roff](original/lookup_dcookie.2) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -146,7 +146,7 @@
 | [pause.2](pause.md) | [roff](original/pause.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [perf_event_open.2](perf_event_open.md) | [roff](original/perf_event_open.2) | Borrador íntegro; 11 pasajes corregidos en cotejo parcial |
 | [personality.2](personality.md) | [roff](original/personality.2) | Borrador automático íntegro |
-| [pidfd_getfd.2](pidfd_getfd.md) | [roff](original/pidfd_getfd.2) | Borrador automático íntegro |
+| [pidfd_getfd.2](pidfd_getfd.md) | [roff](original/pidfd_getfd.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [pidfd_open.2](pidfd_open.md) | [roff](original/pidfd_open.2) | Borrador automático íntegro |
 | [pidfd_send_signal.2](pidfd_send_signal.md) | [roff](original/pidfd_send_signal.2) | Borrador automático íntegro |
 | [pipe.2](pipe.md) | [roff](original/pipe.2) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -217,7 +217,7 @@
 | [sigprocmask.2](sigprocmask.md) | [roff](original/sigprocmask.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [sigreturn.2](sigreturn.md) | [roff](original/sigreturn.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [sigsuspend.2](sigsuspend.md) | [roff](original/sigsuspend.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [sigwaitinfo.2](sigwaitinfo.md) | [roff](original/sigwaitinfo.2) | Borrador automático íntegro |
+| [sigwaitinfo.2](sigwaitinfo.md) | [roff](original/sigwaitinfo.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [socket.2](socket.md) | [roff](original/socket.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [socketcall.2](socketcall.md) | [roff](original/socketcall.2) | Borrador automático íntegro |
 | [socketpair.2](socketpair.md) | [roff](original/socketpair.2) | Cotejo directo completo por asistente; revisión humana pendiente |

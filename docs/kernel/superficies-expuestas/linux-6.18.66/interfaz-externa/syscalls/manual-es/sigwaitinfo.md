@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/sigwaitinfo.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2002, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/sigwaitinfo.2`; SHA-256 `dd2602d75e27f69196f40874268faf
 
 ## Nombre
 
-`sigwaitinfo, sigtimedwait, rt_sigtimedwait` - sincronía esperar a las señales apagadas
+`sigwaitinfo`, `sigtimedwait`, `rt_sigtimedwait` — esperar sincrónicamente señales encoladas
 
 ## Biblioteca
 
@@ -30,7 +30,7 @@ int sigtimedwait(const sigset_t *restrict set,
                 const struct timespec *restrict timeout);
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
+Requisitos de macros de prueba de características para glibc (véase `feature_test_macros(7)`):
 
 `sigwaitinfo()`, `sigtimedwait()`:
 
@@ -42,43 +42,43 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 ## Descripción
 
-`sigwaitinfo()` suspende la ejecución del hilo invocante hasta que una de las señales en `set` esté pendiente (Si una de las señales en `set` ya está pendiente para el hilo invocante, `sigwaitinfo()` regresará inmediatamente.)
+`sigwaitinfo()` suspende la ejecución del hilo invocante hasta que una de las señales incluidas en `set` esté pendiente. (Si una de esas señales ya está pendiente para el hilo invocante, `sigwaitinfo()` retorna inmediatamente.)
 
-`sigwaitinfo()` elimina la señal del conjunto de señales pendientes y devuelve el número de señal como resultado de su función. Si el argumento `info` no es `NULL`, entonces el búfer que apunta a se utiliza para devolver una estructura de tipo `siginfo_t` (ver `sigaction(2)`) que contiene información sobre la señal.
+`sigwaitinfo()` elimina la señal del conjunto de señales pendientes y devuelve el número de señal como resultado de la función. Si `info` no es `NULL`, el búfer al que apunta se utiliza para devolver una estructura de tipo `siginfo_t` (véase `sigaction(2)`) que contiene información sobre la señal.
 
-Si hay varias señales en `set` pendientes para el callador, la señal que se recupera por `sigwaitinfo()` se determina según las reglas de orden usuales; véase `signal(7)` para más detalles.
+Si varias señales de `set` están pendientes para el invocante, la señal que recupera `sigwaitinfo()` viene determinada por las reglas habituales de ordenación; véase `signal(7)`.
 
-`sigtimedwait()` funciona exactamente de la misma manera que `sigwaitinfo()` excepto que tiene un argumento adicional, `timeout`, que especifica el intervalo para el cual el hilo está suspendido esperando una señal. (Este intervalo se redondeará hasta la granularidad del reloj del sistema, y los retrasos de programación del núcleo significan que el intervalo puede sobrecorar por una pequeña cantidad.) Este argumento es una estructura `timespec(3)`.
+`sigtimedwait()` funciona exactamente igual que `sigwaitinfo()`, salvo que tiene un argumento adicional, `timeout`, que especifica el intervalo durante el cual se suspende el hilo a la espera de una señal. (El intervalo se redondea hacia arriba a la granularidad del reloj del sistema, y las demoras de planificación del núcleo pueden hacer que se rebase ligeramente.) Ese argumento es una estructura `timespec(3)`.
 
-Si ambos campos de esta estructura se especifican como 0, se realiza una encuesta: `sigtimedwait()` regresa inmediatamente, ya sea con información sobre una señal que estaba pendiente para el callador, o con un error si ninguna de las señales en `set` estaba pendiente.
+Si ambos campos de esta estructura se especifican como 0, se realiza un sondeo: `sigtimedwait()` retorna inmediatamente, bien con información sobre una señal que estaba pendiente para el invocante, bien con un error si ninguna señal de `set` estaba pendiente.
 
 ## Valor de retorno
 
-En caso de éxito, tanto `sigwaitinfo()` como `sigtimedwait()` devuelven un número de señal (es decir, un valor mayor que cero). En el fallo ambas llamadas vuelven -1, con `errno` conjunto para indicar el error.
+En caso de éxito, tanto `sigwaitinfo()` como `sigtimedwait()` devuelven un número de señal (un valor mayor que cero). En caso de fallo ambas llamadas devuelven -1 y establecen `errno` para indicar el error.
 
 ## Errores
 
 `EAGAIN`
 
-: No hay señal en `set` se quedó pendiente dentro del periodo `timeout` especificado a `sigtimedwait()`.
+: Ninguna señal de `set` pasó a estar pendiente dentro del intervalo `timeout` especificado a `sigtimedwait()`.
 
 `EINTR`
 
-: La espera fue interrumpida por un manipulador de señal; véase `signal(7)`. (Este manejador fue para una señal que no sea una de las de `set`.)
+: Un manejador de señales interrumpió la espera; véase `signal(7)`. (Dicho manejador correspondía a una señal distinta de las incluidas en `set`.)
 
 `EINVAL`
 
-: `timeout` era inválido.
+: `timeout` no era válido.
 
 ## Versiones
 
-### Diferencias de biblioteca/canal C
+### Diferencias entre la biblioteca C y el núcleo
 
-En Linux, `sigwaitinfo()` es una función de biblioteca implementada en la parte superior de `sigtimedwait()`.
+En Linux, `sigwaitinfo()` es una función de biblioteca implementada sobre `sigtimedwait()`.
 
-Funciones de envoltura de glibc para `sigwaitinfo()` y `sigtimedwait()` ignorar silenciosamente los intentos de esperar las dos señales en tiempo real que son usadas internamente por los `NPTL` aplicación de hilo. Véase `nptl(7)` para detalles.
+Las funciones envoltorio de glibc para `sigwaitinfo()` y `sigtimedwait()` ignoran silenciosamente los intentos de esperar las dos señales de tiempo real utilizadas internamente por la implementación de hilos NPTL. Véase `nptl(7)`.
 
-La llamada original del sistema Linux fue nombrada `sigtimedwait()`. Sin embargo, con la adición de señales en tiempo real en Linux 2.2, el tamaño fijo, 32-bito `sigset_t` tipo apoyado por esa llamada al sistema ya no era adecuado para su propósito. `rt_sigtimedwait()`, se añadió para apoyar una ampliación `sigset_t` La nueva llamada al sistema toma un cuarto argumento, `size_t sigsetsize`, que especifica el tamaño en bytes de la señal fijada en `set`. Este argumento es actualmente necesario para tener el valor `sizeof(sigset_t)` (o el error `EINVAL` resultados). La función glibc `sigtimedwait()` wrapper esconde estos detalles de nosotros, llamando transparentemente a `rt_sigtimedwait()` cuando el kernel lo proporciona.
+La llamada al sistema original de Linux se denominaba `sigtimedwait()`. Sin embargo, con la incorporación de señales de tiempo real en Linux 2.2, el tipo `sigset_t` de tamaño fijo de 32 bits admitido por esa llamada dejó de ser adecuado. Por ello se añadió una nueva llamada al sistema, `rt_sigtimedwait()`, para admitir un tipo `sigset_t` ampliado. La nueva llamada al sistema recibe un cuarto argumento, `size_t sigsetsize`, que especifica el tamaño en bytes del conjunto de señales de `set`. Actualmente este argumento debe tener el valor `sizeof(sigset_t)` (de lo contrario se produce el error `EINVAL`). La función envoltorio `sigtimedwait()` de glibc oculta esos detalles, llamando transparentemente a `rt_sigtimedwait()` cuando el núcleo la proporciona.
 
 ## Estándares
 
@@ -90,17 +90,17 @@ La llamada original del sistema Linux fue nombrada `sigtimedwait()`. Sin embargo
 
 ## Notas
 
-En el uso normal, el programa de llamadas bloquea las señales en `set` a través de una llamada previa `sigprocmask(2)` (para que la disposición predeterminada de estas señales no ocurra si se encuentran pendientes entre llamadas sucesivas a `sigwaitinfo()` o `sigtimedwait()`) y no establece manipuladores para estas señales. En un programa multihilo, la señal debe ser bloqueada en todos los hilos, con el fin de evitar que la señal sea tratada de acuerdo a su disposición predeterminada en un hilo aparte de la que llama `sigwaitinfo()` o `sigtimedwait()`).
+En el uso normal, el programa invocante bloquea las señales incluidas en `set` mediante una llamada previa a `sigprocmask(2)` (para que no se aplique la disposición predeterminada de estas señales si pasan a estar pendientes entre llamadas sucesivas a `sigwaitinfo()` o `sigtimedwait()`) y no establece manejadores para ellas. En un programa multihilo, la señal debería bloquearse en todos los hilos para impedir que se trate según su disposición predeterminada en un hilo distinto del que llama a `sigwaitinfo()` o `sigtimedwait()`.
 
-El conjunto de señales que está pendiente para un hilo dado es la unión del conjunto de señales que está pendiente específicamente para ese hilo y el conjunto de señales que está pendiente para el proceso en su conjunto (ver `signal(7)`).
+El conjunto de señales pendientes para un hilo determinado es la unión del conjunto de señales pendientes específicamente para ese hilo y del conjunto de señales pendientes para el proceso en su totalidad (véase `signal(7)`).
 
-Los intentos de esperar a `SIGKILL` y `SIGSTOP` son ignorados silenciosamente.
+Los intentos de esperar `SIGKILL` y `SIGSTOP` se ignoran silenciosamente.
 
-Si se bloquean múltiples hilos de un proceso esperando la misma señal(s) en `sigwaitinfo()` o `sigtimedwait()`, entonces exactamente uno de los hilos recibirá la señal si se queda pendiente para el proceso en su conjunto; cuál de los hilos recibe la señal es indeterminado.
+Si varios hilos de un proceso están bloqueados esperando la misma señal o señales en `sigwaitinfo()` o `sigtimedwait()`, exactamente uno de ellos recibirá efectivamente la señal si esta pasa a estar pendiente para el proceso en su totalidad; es indeterminado cuál de los hilos la recibe.
 
-`sigwaitinfo()` o `sigtimedwait()`, no se puede utilizar para recibir señales que se generan sincronizadamente, como la señal `SIGSEGV` que resulta de acceder a una dirección de memoria inválida o la señal `SIGFPE` que resulta de un error aritmético. Tales señales se pueden capturar sólo a través de controlador de señal.
+`sigwaitinfo()` y `sigtimedwait()` no se pueden utilizar para recibir señales generadas de manera síncrona, como la señal `SIGSEGV` resultante de acceder a una dirección de memoria inválida o `SIGFPE` resultante de un error aritmético. Estas señales solo se pueden capturar mediante un manejador de señales.
 
-`POSIX` deja el significado de un valor `NULL` para el argumento `timeout` de `sigtimedwait()` no especificado, permitiendo la posibilidad de que esto tenga el mismo significado que una llamada a `sigwaitinfo()`, y de hecho esto es lo que se hace en Linux.
+POSIX deja sin especificar el significado de un valor `NULL` para el argumento `timeout` de `sigtimedwait()`, permitiendo que tenga el mismo significado que una llamada a `sigwaitinfo()`; efectivamente, así se hace en Linux.
 
 ## Véase también
 
