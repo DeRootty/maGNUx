@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/FUTEX_REQUEUE.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: Permiso literal FREELY_REDISTRIBUTABLE (original adjunto: modificación y redistribución libres; sin SPDX declarado).
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/FUTEX_REQUEUE.2const`; SHA-256 `bb5a8c193aa3ff6781
 
 ## Nombre
 
-`FUTEX_REQUEUE` - Desperta algunos camareros, y recuueve otros
+`FUTEX_REQUEUE` - despertar a algunos hilos en espera y volver a encolar a otros
 
 ## Biblioteca
 
@@ -35,25 +35,25 @@ Esta operación realiza la misma tarea que `FUTEX_CMP_REQUEUE(2const)`, excepto 
 
 ## Valor de retorno
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
-En caso de éxito, `FUTEX_REQUEUE` devuelve el número de camareros que fueron despertados.
+En caso de éxito, `FUTEX_REQUEUE` devuelve el número de hilos en espera que fueron despertados.
 
 ## Errores
 
-Vea `futex(2)`.
+Véase `futex(2)`.
 
 `EFAULT`
 
-: `uaddr2` no apuntaba a una dirección de usuario-espacio válida.
+: `uaddr2` no apuntaba a una dirección válida del espacio de usuario.
 
 `EINVAL`
 
-: `uaddr2` no apunta a un objeto válido, es decir, la dirección no es de cuatro bytes.
+: `uaddr2` no apunta a un objeto válido, es decir, la dirección no está alineada a cuatro bytes.
 
 `EINVAL`
 
-: El núcleo detectó una incoherencia entre el estado usuario-espacio a `uaddr` y el estado del núcleo, es decir, detectó un camarero que espera en `FUTEX_LOCK_PI(2const)` o `FUTEX_LOCK_PI2(2const)` en `uaddr`.
+: El kernel detectó una incoherencia entre el estado del espacio de usuario en `uaddr` y el estado del kernel; concretamente, detectó un hilo en espera en `FUTEX_LOCK_PI(2const)` o `FUTEX_LOCK_PI2(2const)` en `uaddr`.
 
 ## Estándares
 

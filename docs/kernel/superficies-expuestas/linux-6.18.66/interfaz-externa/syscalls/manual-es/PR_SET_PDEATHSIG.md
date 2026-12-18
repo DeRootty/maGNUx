@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/PR_SET_PDEATHSIG.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1998, Andries E. Brouwer <aeb@cwi.nl>; Copyright 2002-2015, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/PR_SET_PDEATHSIG.2const`; SHA-256 `efcad797991a954
 
 ## Nombre
 
-`PR_SET_PDEATHSIG` - establecer la señal de muerte de los padres del proceso invocante
+`PR_SET_PDEATHSIG` - establecer la señal por muerte del padre del proceso llamante
 
 ## Biblioteca
 
@@ -29,17 +29,17 @@ int prctl(PR_SET_PDEATHSIG, long sig);
 
 ## Descripción
 
-Establecer la señal de muerte de los padres del proceso invocante a `sig` (ya sea un valor de señal en el rango [`1`, `NSIG - 1`], o `0` para aclarar). Esta es la señal de que el proceso invocante se conseguirá cuando su padre muera.
+Establece la señal por muerte del padre del proceso llamante al valor `sig` (un número de señal del intervalo [`1`, `NSIG - 1`], o `0` para desactivarla). Es la señal que recibirá el proceso llamante cuando termine su padre.
 
-La señal de muerte de los padres se envía después de la terminación del hilo padre y también al término de cada proceso de subreaper (ver `PR_SET_CHILD_SUBREAPER(2const)`) a la que el callador es posteriormente reparentado. Si el hilo padre y todos los subreapers de antepasado ya han terminado por el momento de la operación `PR_SET_PDEATHSIG`, entonces no se envía señal de muerte de padre al destinatario.
+La señal por muerte del padre se envía cuando posteriormente termina el hilo padre y también cuando termina cada proceso subreaper (véase `PR_SET_CHILD_SUBREAPER(2const)`) que se reasigne como padre del llamante. Si el hilo padre y todos los subreapers antecesores ya han terminado en el momento de la operación `PR_SET_PDEATHSIG`, no se envía al llamante ninguna señal por muerte del padre.
 
-La señal de muerte de los padres está dirigida por procesos (véase `signal(7)`) y, si el niño instala un manejador utilizando el indicador `sigaction(2)` `SA_SIGINFO`, el campo `si_pid` del argumento `siginfo_t` del manejador contiene el `PID` del proceso de terminación de los padres.
+La señal por muerte del padre está dirigida al proceso (véase `signal(7)`). Si el hijo instala un manejador mediante `sigaction(2)` con el indicador `SA_SIGINFO`, el campo `si_pid` del argumento `siginfo_t` del manejador contiene el `PID` del proceso padre que termina.
 
-El ajuste de señal de muerte de padres se aclara para el niño de un `fork(2)`. También es (desde que Linux 2.4.36 / 2.6.23) aclarado al ejecutar un binario de set-user-ID o set-group-ID, o un binario que tiene capacidades asociadas (ver `capabilities(7)`); de lo contrario, este valor se conserva en `execve(2)`. La configuración de señal de muerte de padres también se aclara a partir de cambios en cualquiera de las siguientes credenciales de hilo: ID de usuario eficaz, ID de grupo eficaz, ID de usuario del sistema de archivos o ID de grupo de sistemas de archivos.
+La configuración de la señal por muerte del padre se desactiva en el proceso hijo de `fork(2)`. También se desactiva (desde Linux 2.4.36 / 2.6.23) al ejecutar un binario set-user-ID o set-group-ID, o un binario con capacidades asociadas (véase `capabilities(7)`); de lo contrario, se conserva a través de `execve(2)`. También se desactiva si cambia cualquiera de las siguientes credenciales del hilo: ID efectivo de usuario, ID efectivo de grupo, ID de usuario del sistema de archivos o ID de grupo del sistema de archivos.
 
 ## Valor de retorno
 
-En caso de éxito, 0 es devuelto. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
@@ -57,7 +57,7 @@ Linux 2.1.57.
 
 ## Advertencias
 
-El "padre" en este caso se considera el `thread` que creó este proceso. En otras palabras, la señal será enviada cuando el hilo se rescinda (a través, por ejemplo, `pthread_exit(3)`), en lugar de después de que todos los hilos en el proceso padre terminen.
+En este caso, se considera «padre» al hilo que creó este proceso. En otras palabras, la señal se envía cuando termina ese hilo (por ejemplo, mediante `pthread_exit(3)`), y no cuando hayan terminado todos los hilos del proceso padre.
 
 ## Véase también
 

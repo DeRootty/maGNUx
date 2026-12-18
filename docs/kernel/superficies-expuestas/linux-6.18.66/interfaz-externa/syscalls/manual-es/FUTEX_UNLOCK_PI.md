@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/FUTEX_UNLOCK_PI.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: Permiso literal FREELY_REDISTRIBUTABLE (original adjunto: modificación y redistribución libres; sin SPDX declarado).
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/FUTEX_UNLOCK_PI.2const`; SHA-256 `d8600375f0b0ee8b
 
 ## Nombre
 
-`FUTEX_UNLOCK_PI` - desbloquear una prioridad-herencia futex
+`FUTEX_UNLOCK_PI` - desbloquear un futex con herencia de prioridad
 
 ## Biblioteca
 
@@ -30,31 +30,31 @@ long syscall(SYS_futex, uint32_t *uaddr, FUTEX_UNLOCK_PI);
 
 ## Descripción
 
-Esta operación despierta al camarero de máxima prioridad que está esperando en `FUTEX_LOCK_PI(2const)` o `FUTEX_LOCK_PI2(2const)` en la dirección futex proporcionada por el argumento `uaddr`.
+Esta operación despierta al hilo en espera de mayor prioridad que está bloqueado en `FUTEX_LOCK_PI(2const)` o `FUTEX_LOCK_PI2(2const)` sobre la dirección de futex proporcionada por `uaddr`.
 
-Esto se llama cuando el valor de usuario-espacio en `uaddr` no puede ser cambiado atómico desde un `TID` (del propietario) a 0.
+Se invoca cuando el valor del espacio de usuario en `uaddr` no puede cambiarse atómicamente de un `TID` (el del propietario) a 0.
 
 ## Valor de retorno
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
-En caso de éxito, `FUTEX_UNLOCK_PI` regresa 0 si el futex fue desbloqueado con éxito.
+En caso de éxito, `FUTEX_UNLOCK_PI` devuelve 0 si se ha desbloqueado el futex.
 
 ## Errores
 
-Vea `futex(2)`.
+Véase `futex(2)`.
 
 `EINVAL`
 
-: El núcleo detectó una incoherencia entre el estado usuario-espacio a `uaddr` y el estado del núcleo. Esto indica la corrupción del estado o que el núcleo encontró un camarero en `uaddr` que está esperando a través de `FUTEX_WAIT(2const)` o `FUTEX_WAIT_BITSET(2const)`.
+: El kernel detectó una incoherencia entre el estado del espacio de usuario en `uaddr` y el estado del kernel. Esto indica corrupción del estado o que el kernel encontró en `uaddr` un hilo en espera mediante `FUTEX_WAIT(2const)` o `FUTEX_WAIT_BITSET(2const)`.
 
 `ENOSYS`
 
-: Un cheque de tiempo de ejecución determinó que la operación no está disponible. Las operaciones PI-futex no se implementan en todas las arquitecturas y no se apoyan en algunas variantes `CPU`.
+: Una comprobación en tiempo de ejecución determinó que la operación no está disponible. Las operaciones de futex con herencia de prioridad no se implementan en todas las arquitecturas y no se admiten en algunas variantes de CPU.
 
 `EPERM`
 
-: El callador no posee la bloqueo representada por la palabra futex.
+: El invocante no es propietario del bloqueo representado por la palabra futex.
 
 ## Estándares
 

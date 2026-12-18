@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/KEYCTL_ASSUME_AUTHORITY.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2016, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright 2016, Eugene Syromyatnikov <evgsyr@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/KEYCTL_ASSUME_AUTHORITY.2const`; SHA-256 `3409563e
 
 ## Nombre
 
-`KEYCTL_ASSUME_AUTHORITY` - asumir la autoridad para instantánear una clave
+`KEYCTL_ASSUME_AUTHORITY` - asumir la autoridad para instanciar una clave
 
 ## Biblioteca
 
@@ -30,25 +30,25 @@ long syscall(SYS_keyctl, KEYCTL_ASSUME_AUTHORITY, key_serial_t key);
 
 ## Descripción
 
-Asuma (o sumerja) la autoridad para el hilo invocante para instantánear una llave.
+Asume (o abandona) la autoridad del hilo invocante para instanciar una clave.
 
-El argumento `key` especifica un ID clave no cero para asumir autoridad, o el valor 0 para la autoridad de buceo.
+El argumento `key` indica un identificador de clave distinto de cero para asumir la autoridad, o 0 para abandonarla.
 
-Si `key` es nozero, entonces especifica el ID de una clave no incitada para la cual se debe asumir la autoridad. Esa clave puede ser instantánea utilizando uno de `KEYCTL_INSTANTIATE(2const)`, `KEYCTL_INSTANTIATE_IOV(2const)`, `KEYCTL_REJECT(2const)`, o `KEYCTL_NEGATE(2const)`. Una vez que la clave ha sido instantánea, el hilo se desvía automáticamente de la autoridad para instantáneaizar la clave.
+Si `key` no es cero, identifica una clave aún no instanciada sobre la que se desea asumir autoridad. La clave puede instanciarse mediante `KEYCTL_INSTANTIATE(2const)`, `KEYCTL_INSTANTIATE_IOV(2const)`, `KEYCTL_REJECT(2const)` o `KEYCTL_NEGATE(2const)`. Una vez instanciada la clave, el hilo abandona automáticamente la autoridad para instanciarla.
 
-La autoridad sobre una clave sólo puede asumirse si el hilo invocante tiene presente en sus llaveros la clave de autorización que está asociada con la clave especificada. (En otras palabras, la operación `KEYCTL_ASSUME_AUTHORITY` está disponible sólo desde un programa de estilo `request-key(8)`; véase `request_key(2)` para una explicación de cómo se utiliza esta operación.) El callador debe tener permiso `search` en la clave de autorización.
+Solo puede asumirse la autoridad sobre una clave si está presente en los llaveros del hilo invocante la clave de autorización asociada a la clave especificada. (En otras palabras, la operación `KEYCTL_ASSUME_AUTHORITY` solo está disponible desde un programa del tipo `request-key(8)`; véase `request_key(2)` para una explicación de su uso.) El invocante debe tener permiso `search` sobre la clave de autorización.
 
-Si la clave especificada tiene una clave de autorización que coincide, entonces se devuelve el ID de esa clave. La clave de autorización se puede leer (`KEYCTL_READ(2const)`) para obtener la información de llamada que se transmite a `request_key(2)`.
+Si la clave especificada tiene una clave de autorización correspondiente, se devuelve el identificador de esta última. Puede leerse la clave de autorización mediante `KEYCTL_READ(2const)` para obtener los datos de petición pasados a `request_key(2)`.
 
-Si el ID dado en `key` es 0, entonces la autoridad actualmente asumida es despejada (divested), y el valor 0 es devuelto.
+Si el identificador dado en `key` es 0, se abandona la autoridad actualmente asumida y se devuelve 0.
 
-El mecanismo `KEYCTL_ASSUME_AUTHORITY` permite un programa como `request-key(8)` asumir la autoridad necesaria para instantánear una nueva clave no inventantiada que fue creada como consecuencia de una llamada a `request_key(2)`. Para más información, consulte `request_key(2)` y el archivo fuente del núcleo `Documentation/security/keys/request-key.rst`.
+El mecanismo `KEYCTL_ASSUME_AUTHORITY` permite que un programa como `request-key(8)` asuma la autoridad necesaria para instanciar una clave nueva, todavía no instanciada, que se creó como consecuencia de una llamada a `request_key(2)`. Para más información, véanse `request_key(2)` y el archivo fuente del kernel `Documentation/security/keys/request-key.rst`.
 
 ## Valor de retorno
 
-En caso de éxito, ya sea 0, si el ID dado fue 0, o el ID de la clave de autorización que coincida con la clave especificada, si se proporcionó un ID clave no cero.
+En caso de éxito se devuelve 0 si se dio un identificador 0, o el identificador de la clave de autorización correspondiente si se dio un identificador distinto de cero.
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Versiones
 

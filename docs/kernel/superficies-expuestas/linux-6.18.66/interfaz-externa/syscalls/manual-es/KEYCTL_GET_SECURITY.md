@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/KEYCTL_GET_SECURITY.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2016, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright 2016, Eugene Syromyatnikov <evgsyr@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/KEYCTL_GET_SECURITY.2const`; SHA-256 `cc0c71465103
 
 ## Nombre
 
-`KEYCTL_GET_SECURITY` - manipular la instalación clave de gestión del núcleo
+`KEYCTL_GET_SECURITY` - manipular el mecanismo de gestión de claves del kernel
 
 ## Biblioteca
 
@@ -34,27 +34,27 @@ long syscall(size_t n;
 
 `KEYCTL_GET_SECURITY` (desde Linux 2.6.26)
 
-: Obtener la etiqueta de seguridad `LSM` (Linux Security Module) de la llave especificada.
+: Obtiene la etiqueta de seguridad del `LSM` (módulo de seguridad de Linux) de la clave especificada.
 
-El ID de la clave cuya etiqueta de seguridad debe ser traída se especifica en `key`. La etiqueta de seguridad (terminada por un byte null) se colocará en el búfer apuntado por `buf` argumento; el tamaño del búfer debe ser proporcionado en `n`.
+El identificador de la clave cuya etiqueta de seguridad se quiere obtener se especifica en `key`. La etiqueta de seguridad, terminada por un byte nulo, se deposita en el búfer apuntado por `buf`; el tamaño del búfer se indica en `n`.
 
-Si `buf` se especifica como `NULL` o el tamaño de búfer especificado en `n` es demasiado pequeño, el tamaño completo de la cadena de etiqueta de seguridad (incluyendo el byte null terminante) se devuelve como resultado de la función, y nada se copia al búfer.
+Si `buf` es `NULL` o el tamaño especificado en `n` es demasiado pequeño, se devuelve el tamaño completo de la cadena de la etiqueta, incluido el byte nulo final, sin copiar nada al búfer.
 
-El callador debe tener permiso `view` en la llave especificada.
+El invocante debe tener permiso `view` sobre la clave especificada.
 
-La cadena de etiqueta de seguridad devuelta se entregará en un formulario apropiado para la `LSM` en vigor. Por ejemplo, con SELinux, puede parecer:
+La cadena de la etiqueta adopta el formato apropiado para el `LSM` activo. Por ejemplo, con SELinux, podría ser:
 
 ```
 unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
 ```
 
-Si no `LSM` está actualmente en vigor, entonces una cadena vacía se coloca en el búfer.
+Si no hay ningún `LSM` activo, se deposita una cadena vacía en el búfer.
 
 ## Valor de retorno
 
-En caso de éxito, el tamaño de la cadena `LSM` de etiquetas de seguridad (incluyendo el byte null terminante), independientemente del tamaño de búfer proporcionado.
+En caso de éxito se devuelve el tamaño de la cadena de la etiqueta de seguridad del `LSM`, incluido el byte nulo final, independientemente del tamaño del búfer proporcionado.
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Versiones
 

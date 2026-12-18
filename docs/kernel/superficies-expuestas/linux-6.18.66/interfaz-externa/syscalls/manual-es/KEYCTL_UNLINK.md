@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/KEYCTL_UNLINK.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2016, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright 2016, Eugene Syromyatnikov <evgsyr@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/KEYCTL_UNLINK.2const`; SHA-256 `13c88e6931f42f8758
 
 ## Nombre
 
-`KEYCTL_UNLINK` - unlink a key de un llavero
+`KEYCTL_UNLINK` - desvincular una clave de un llavero
 
 ## Biblioteca
 
@@ -31,27 +31,27 @@ long syscall(SYS_keyctl, KEYCTL_UNLINK, key_serial_t key,
 
 ## Descripción
 
-Desvincular una llave de un llavero.
+Desvincula una clave de un llavero.
 
-El ID de la clave que se debe desvincular se especifica en `key`; el ID de la llave desde la que se debe desvincular se especifica en `keyring`.
+El identificador de la clave que se desvinculará se indica en `key`; el identificador del llavero del que se desvinculará se indica en `keyring`.
 
-Si la clave no está actualmente vinculada a la llave, un error resulta.
+Si la clave no está vinculada actualmente al llavero, se produce un error.
 
-El callador debe tener permiso `write` en el llavero desde el cual se retira la llave.
+El llamante debe disponer del permiso `write` sobre el llavero del que se retira la clave.
 
-Si se elimina el último enlace a una clave, entonces esa clave estará programada para la destrucción.
+Si se elimina el último enlace a una clave, se programa su destrucción.
 
 ## Valor de retorno
 
-En caso de éxito, 0 es devuelto.
+En caso de éxito se devuelve 0.
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
 `ENOENT`
 
-: La clave para estar sin conexión no está vinculada con el llavero.
+: La clave que se desea desvincular no está vinculada al llavero.
 
 ## Versiones
 

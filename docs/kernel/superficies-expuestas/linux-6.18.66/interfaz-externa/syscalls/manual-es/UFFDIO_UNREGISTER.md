@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/UFFDIO_UNREGISTER.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2016, International Business Machines Corp.; Copyright 2016, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/UFFDIO_UNREGISTER.2const`; SHA-256 `8f0503ee3016e7
 
 ## Nombre
 
-`UFFDIO_UNREGISTER` - sin registrar un rango de dirección de memoria desde userfaultfd
+`UFFDIO_UNREGISTER` - anular el registro de un intervalo de direcciones de memoria de userfaultfd
 
 ## Biblioteca
 
@@ -29,25 +29,25 @@ int ioctl(int fd, UFFDIO_UNREGISTER, const struct uffdio_range *argp);
 
 ## Descripción
 
-Desregistre un rango de dirección de memoria desde userfaultfd. Las páginas en el rango deben ser “compatibles” (ver `UFFDIO_REGISTER(2const)`).
+Anula el registro de un intervalo de direcciones de memoria de userfaultfd. Las páginas del intervalo deben ser «compatibles» (véase `UFFDIO_REGISTER(2const)`).
 
 ## Valor de retorno
 
-En caso de éxito, 0 es devuelto. En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
 `EINVAL`
 
-: Ya sea `argp->start` o los campos `argp->len` no eran múltiples del tamaño de la página del sistema; o el campo `argp->len` era cero; o estos campos eran inválidos de otra manera.
+: El campo `argp->start` o el campo `argp->len` no era un múltiplo del tamaño de página del sistema; o `argp->len` era cero; o estos campos eran inválidos por otro motivo.
 
 `EINVAL`
 
-: Allí como una asignación incompatible en el rango de direcciones especificado.
+: Había un mapeo incompatible en el intervalo de direcciones indicado.
 
 `EINVAL`
 
-: No había ningún mapeo en el rango de direcciones especificado.
+: No había ningún mapeo en el intervalo de direcciones indicado.
 
 ## Estándares
 

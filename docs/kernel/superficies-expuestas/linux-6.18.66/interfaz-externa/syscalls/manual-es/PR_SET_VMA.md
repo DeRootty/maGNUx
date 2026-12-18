@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/PR_SET_VMA.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2021, Colin Cross <ccross@google.com>; Copyright 2023, Nick Gregory <nick@nickgregory.me>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -30,19 +30,19 @@ int prctl(PR_SET_VMA, long attr, unsigned long addr, unsigned long size,
 
 ## Descripción
 
-Establece un atributo especificado en `attr` para áreas de memoria virtual a partir de la dirección especificada en `addr` y abarcando el tamaño especificado en `size`. `val` especifica el valor del atributo a ser fijado.
+Establece el atributo indicado en `attr` para las áreas de memoria virtual a partir de la dirección `addr` y a lo largo del tamaño `size`. `val` indica el valor del atributo que se establecerá.
 
-Tenga en cuenta que asignar un atributo a un área de memoria virtual podría evitar que se fusione con áreas de memoria virtual adyacentes debido a la diferencia en el valor de ese atributo.
+Asignar un atributo a un área de memoria virtual podría impedir su fusión con áreas adyacentes si difiere el valor del atributo.
 
 Actualmente, `attr` debe ser uno de:
 
 `PR_SET_VMA_ANON_NAME`
 
-: Establecer un nombre para áreas de memoria virtual anónimas. `val` debe ser un puntero a una cadena de duración nula que contiene el nombre. La longitud del nombre incluyendo byte null no puede exceder 80 Bytes, si `val` es `NULL`, el nombre de las áreas de memoria virtual anónimas apropiadas se restablecerá. El nombre sólo puede contener caracteres ascii imprimibles (`isprint(3)`), excepto `'['`, `']'`, `'\'`, `'$'`, y `''`.
+: Establece un nombre para áreas de memoria virtual anónimas. `val` debe apuntar a una cadena terminada en nulo que contiene el nombre. La longitud del nombre, incluido el byte nulo final, no puede superar 80 bytes. Si `val` es `NULL`, se restablece el nombre de las áreas de memoria virtual anónimas correspondientes. El nombre solo puede contener caracteres ASCII imprimibles (`isprint(3)`), excepto el corchete de apertura, el corchete de cierre, la barra inversa, el signo de dólar y el acento grave (U+0060).
 
 ## Valor de retorno
 
-En caso de éxito, 0 es devuelto. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 

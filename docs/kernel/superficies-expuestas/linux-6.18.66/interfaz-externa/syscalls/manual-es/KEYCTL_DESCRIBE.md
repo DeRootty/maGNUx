@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/KEYCTL_DESCRIBE.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2016, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright 2016, Eugene Syromyatnikov <evgsyr@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -32,31 +32,33 @@ long syscall(size_t size;
 
 ## Descripción
 
-Obtenga una cadena que describa los atributos de una clave especificada.
+Obtiene una cadena que describe los atributos de una clave especificada.
 
-La identificación de la clave que se describe se especifica en `key`. La cadena descriptiva se devuelve en el búfer apuntado por `desc`; `size` especifica el tamaño de ese búfer en bytes.
+El identificador de la clave se especifica en `key`. La cadena descriptiva se devuelve en el búfer apuntado por `desc`; `size` especifica su tamaño en bytes.
 
-La clave debe conceder el permiso de llamada `view`.
+La clave debe conceder al invocante el permiso `view`.
 
-La cadena devuelta está nula-terminada y contiene la siguiente información sobre la clave:
+La cadena devuelta termina en un byte nulo y contiene la siguiente información sobre la clave:
 
 `type`;`uid`;`gid`;`perm`;`description`
 
-En lo anterior, `type` y `description` son cadenas, `uid` y `gid` son cadenas decimales, y `perm` es una máscara de permisos hexadecimal. La cadena descriptiva está escrita con el siguiente formato:
+En lo anterior, `type` y `description` son cadenas, `uid` y `gid` son cadenas decimales y `perm` es una máscara de permisos hexadecimal. La cadena descriptiva se escribe con este formato:
 
 ```
 %s;%d;%d;%08x;%s
 ```
 
-Nota: la intención es que la cadena descriptiva debe ser extensible en futuras versiones del núcleo. En particular, el campo `description` no contiene semicolones; debe ser analizado por trabajar hacia atrás desde el extremo de la cadena para encontrar el último semicollón. Esto permite que futuros campos delimitados por semicolon se inserten en la cadena descriptiva en el futuro.
+**Nota:** se pretende que la cadena descriptiva pueda ampliarse en futuras versiones del kernel. En particular, el original indica que el campo `description` no contendrá puntos y coma; debe analizarse desde el final de la cadena hacia atrás para hallar el último punto y coma. Así podrán añadirse campos delimitados por puntos y coma en futuras versiones.
 
-Escribir al búfer se intenta solamente cuando `desc` no es-`NULL` y el tamaño de búfer especificado es lo suficientemente grande para aceptar la cadena descriptiva (incluyendo el byte null terminante). Para determinar si el tamaño de búfer era demasiado pequeño, compruebe para ver si el valor de retorno de la operación es mayor que `size`.
+Solo se intenta escribir en el búfer cuando `desc` no es `NULL` y su tamaño es suficiente para alojar la cadena descriptiva, incluido el byte nulo final. Para saber si el búfer era demasiado pequeño, compruébese si el valor devuelto por la operación es mayor que `size`.
+
+> Nota de cotejo: un comentario FIXME del roff advierte que el kernel no impone la ausencia de puntos y coma en la descripción; no debe interpretarse la intención indicada en el texto como garantía de validación.
 
 ## Valor de retorno
 
-En cuanto al éxito, el tamaño de la descripción (incluyendo el byte null terminante), independientemente del tamaño de la búfer proporcionada.
+En caso de éxito se devuelve el tamaño de la descripción, incluido el byte nulo final, independientemente del tamaño del búfer proporcionado.
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Versiones
 

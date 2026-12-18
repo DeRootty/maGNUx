@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/KEYCTL_JOIN_SESSION_KEYRING.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2016, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright 2016, Eugene Syromyatnikov <evgsyr@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/KEYCTL_JOIN_SESSION_KEYRING.2const`; SHA-256 `4780
 
 ## Nombre
 
-`KEYCTL_JOIN_SESSION_KEYRING` - reemplazar la sesión clave de este proceso se suscribe con una nueva
+`KEYCTL_JOIN_SESSION_KEYRING` - reemplazar el llavero de sesión al que está suscrito el proceso por otro
 
 ## Biblioteca
 
@@ -31,25 +31,20 @@ long syscall(SYS_keyctl, KEYCTL_JOIN_SESSION_KEYRING,
 
 ## Descripción
 
-Sustitúyase el período de sesiones que clave este proceso por un nuevo llavero de sesión.
+Sustituye el llavero de sesión del proceso por un nuevo llavero de sesión.
 
-Si `desc` es `NULL`, se crea un llavero anónimo con la descripción "_ses" y el proceso se suscribe a ese llavero como llavero de sesión, desplazando el llavero de sesión anterior.
+Si `desc` es `NULL`, se crea un llavero anónimo con la descripción "_ses" y el proceso se suscribe a él como llavero de sesión, desplazando al anterior.
 
-De lo contrario, `desc` es tratado como la descripción (nombre) de un llavero, y el comportamiento es el siguiente:
+De lo contrario, `desc` se interpreta como la descripción (nombre) de un llavero y:
 
-•
-
-: Si existe un llavero con una descripción coincidente, el proceso intentará suscribirse a ese llavero como su sesión clave si es posible; si eso no es posible, se devuelve un error. Para suscribirse al llavero, el callador debe tener permiso `search` en el llavero.
-
-•
-
-: Si no existe un llavero con una descripción que coincida, se crea un nuevo llavero con la descripción especificada, y el proceso se suscribe a ese llavero como llavero de sesión.
+- Si existe un llavero cuya descripción coincide, el proceso intenta suscribirse a él como llavero de sesión, si es posible; en caso contrario se devuelve un error. El invocante debe tener permiso `search` sobre el llavero para suscribirse.
+- Si no existe un llavero con esa descripción, se crea uno con la descripción especificada y el proceso se suscribe a él como llavero de sesión.
 
 ## Valor de retorno
 
-En cuanto al éxito, el ID de la llave de sesión unida.
+En caso de éxito se devuelve el identificador del llavero de sesión al que se ha suscrito.
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Versiones
 

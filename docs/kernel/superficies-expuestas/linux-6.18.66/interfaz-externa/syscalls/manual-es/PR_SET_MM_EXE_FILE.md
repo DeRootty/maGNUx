@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/PR_SET_MM_EXE_FILE.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2012, Cyrill Gorcunov <gorcunov@gmail.com>; Copyright 2012-2015, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/PR_SET_MM_EXE_FILE.2const`; SHA-256 `dde8637f35880
 
 ## Nombre
 
-`PR_SET_MM_EXE_FILE` - modificar los campos descriptor de memoria del núcleo
+`PR_SET_MM_EXE_FILE` - modificar campos del descriptor del mapa de memoria del kernel
 
 ## Biblioteca
 
@@ -29,13 +29,13 @@ int prctl(PR_SET_MM, PR_SET_MM_EXE_FILE, long fd, 0L, 0L);
 
 ## Descripción
 
-Supersede el enlace simbólico `/proc/`pid`/exe` con un nuevo archivo que apunta a un nuevo archivo ejecutable identificado por el descriptor de ficheros proporcionado en el argumento `fd`. El descriptor de fichero debe ser obtenido con una llamada regular `open(2)`.
+Sustituye el enlace simbólico `/proc/pid/exe` por otro que apunta a un nuevo archivo ejecutable identificado por el descriptor de archivo proporcionado en el argumento `fd`. El descriptor debe obtenerse mediante una llamada ordinaria a `open(2)`.
 
-Para cambiar el enlace simbólico, se necesita desmapar todas las áreas de memoria ejecutables existentes, incluyendo las creadas por el propio núcleo (por ejemplo, el núcleo generalmente crea al menos un área de memoria ejecutable para la sección `ELF` `.text`).
+Para cambiar el enlace simbólico es necesario desmapear todas las áreas de memoria ejecutables existentes, incluidas las creadas por el propio kernel (por ejemplo, el kernel suele crear al menos un área de memoria ejecutable para la sección ELF `.text`).
 
 ## Valor de retorno
 
-En caso de éxito, 0 es devuelto. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
@@ -45,15 +45,15 @@ En caso de éxito, 0 es devuelto. En caso de error, -1 es devuelto, y `errno` se
 
 `EBADF`
 
-: El descriptor de archivos pasó en `fd` no es válido.
+: El descriptor de archivo pasado en `fd` no es válido.
 
 `EBUSY`
 
-: Este es el segundo intento de cambiar el enlace simbólico `/proc/`pid`/exe`.
+: Es el segundo intento de cambiar el enlace simbólico `/proc/pid/exe`.
 
 ## Archivos
 
-`/proc/`pid`/exe`
+`/proc/pid/exe`
 
 ## Estándares
 
@@ -63,7 +63,7 @@ Linux.
 
 Linux 3.5.
 
-En Linux 4.9 y antes, la operación `PR_SET_MM_EXE_FILE` se puede realizar sólo una vez en la vida de un proceso; tratando de realizar la operación por segunda vez resultados en el error `EPERM`. Esta restricción se hizo cumplir por razones de seguridad que posteriormente se consideraron especulativas, y la restricción fue eliminada en Linux 4.10 porque algunas aplicaciones de espacio-usuario necesitaban realizar esta operación más de una vez.
+En Linux 4.9 y anteriores, la operación `PR_SET_MM_EXE_FILE` solo podía realizarse una vez durante la vida de un proceso; intentar realizarla por segunda vez producía el error `EPERM`. La restricción se impuso por motivos de seguridad que posteriormente se consideraron infundados; se eliminó en Linux 4.10 porque algunas aplicaciones del espacio de usuario necesitaban realizar la operación más de una vez.
 
 ## Véase también
 
