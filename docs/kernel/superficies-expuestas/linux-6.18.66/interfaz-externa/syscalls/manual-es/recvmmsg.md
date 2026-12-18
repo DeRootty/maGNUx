@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/recvmmsg.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2011, Andi Kleen <andi@firstfloor.org>; Copyright 2011, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/recvmmsg.2`; SHA-256 `afcd1479eb7c3d6d8a466627ba94dbe8b
 
 ## Nombre
 
-`recvmmsg` - recibir mensajes múltiples en socket
+`recvmmsg` - recibir varios mensajes en un socket
 
 ## Biblioteca
 
@@ -31,9 +31,9 @@ int recvmmsg(unsigned int n;
 
 ## Descripción
 
-La llamada al sistema `recvmmsg()` es una extensión de `recvmsg(2)` que permite al callador recibir múltiples mensajes de un socket utilizando una llamada de sistema único. (Esto tiene beneficios de rendimiento para algunas aplicaciones.) Una extensión adicional sobre `recvmsg(2)` es soporte para un tiempo de duración en la operación de recepción.
+La llamada al sistema `recvmmsg()` extiende `recvmsg(2)` y permite al invocante recibir varios mensajes de un socket mediante una sola llamada al sistema. (Esto mejora el rendimiento de algunas aplicaciones). También añade la posibilidad de establecer un plazo de espera de la operación de recepción.
 
-El argumento `sockfd` es el descriptor de archivos de la socket para recibir datos de.
+El argumento `sockfd` es el descriptor de archivo del socket del que se reciben los datos.
 
 El argumento `msgvec` es un puntero a una matriz de estructuras `mmsghdr`. El tamaño de esta matriz se especifica en `n`.
 
@@ -50,21 +50,21 @@ struct mmsghdr {
 
 El campo `msg_hdr` es una estructura `msghdr`, como se describe en `recvmsg(2)`. El campo `msg_len` es el número de bytes devueltos para el mensaje en la entrada. Este campo tiene el mismo valor que el valor de retorno de un solo `recvmsg(2)` en el encabezado.
 
-El argumento `flags` contiene indicadores ordenadas juntas. Las indicadores son las mismas que documentadas para `recvmsg(2)`, con la siguiente adición:
+El argumento `flags` contiene indicadores combinados mediante OR bit a bit. Son los mismos que los documentados para `recvmsg(2)`, con el siguiente adicional:
 
 `MSG_WAITFORONE` (desde Linux 2.6.34)
 
 : Se activa `MSG_DONTWAIT` después de que se haya recibido el primer mensaje.
 
-El argumento `timeout` apunta a una struct timespec (ver `clock_gettime(2)`) que define un timeout (segundos más nanosegundos) para la operación de recepción (pero ver `BUGS`!). (Este intervalo se completará hasta la granularidad del reloj del sistema, y los retrasos de programación del núcleo significan que el intervalo de bloqueo puede sobreponerse por una pequeña cantidad.) Si `timeout` es `NULL`, entonces la operación bloquea indefinidamente.
+El argumento `timeout` apunta a una estructura `struct timespec` (véase `clock_gettime(2)`) que define un plazo (segundos más nanosegundos) para la recepción (pero véase Fallos). El intervalo se redondeará hacia arriba a la granularidad del reloj del sistema, y los retrasos de planificación del kernel pueden prolongar ligeramente el tiempo de bloqueo. Si `timeout` es `NULL`, la operación se bloquea indefinidamente.
 
-Un bloqueo `recvmmsg()` bloques de llamada hasta que se hayan recibido mensajes `n` o hasta que el tiempo de salida expire. Una llamada sin bloqueo lee tantos mensajes como estén disponibles (hasta el límite especificado por `n`) y regresa inmediatamente.
+Una llamada bloqueante a `recvmmsg()` se bloquea hasta recibir `n` mensajes o hasta que venza el plazo. Una llamada no bloqueante lee tantos mensajes como estén disponibles (hasta el límite de `n`) y retorna inmediatamente.
 
 A su regreso de `recvmmsg()`, se actualizan los elementos sucesivos de `msgvec` para contener información sobre cada mensaje recibido: `msg_len` contiene el tamaño del mensaje recibido; los subcampos de `msg_hdr` se actualizan como se describe en `recvmsg(2)`. El valor de retorno de la llamada indica el número de elementos de `msgvec` que se han actualizado.
 
 ## Valor de retorno
 
-En caso de éxito, `recvmmsg()` devuelve el número de mensajes recibidos en `msgvec`; en error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito, `recvmmsg()` devuelve el número de mensajes recibidos en `msgvec`; en caso de error devuelve -1 y establece `errno`.
 
 ## Errores
 
@@ -74,7 +74,7 @@ Los errores son como `recvmsg(2)`. Además, se puede producir el siguiente error
 
 : `timeout` es inválido.
 
-Vea también `BUGS`.
+Véase también Fallos.
 
 ## Estándares
 
@@ -86,15 +86,15 @@ Linux 2.6.33, glibc 2.12.
 
 ## Fallos
 
-El argumento `timeout` no funciona como se desea. El tiempo de salida se verifica sólo después de la recepción de cada datagrama, de modo que si hasta `n-1` datagrams se reciben antes de que el tiempo de salida expira, pero luego no se reciben más datagramas, la llamada bloqueará para siempre.
+El argumento `timeout` no funciona como se pretende. El plazo solo se comprueba después de recibir cada datagrama: si se reciben hasta `n-1` datagramas antes de que venza el plazo y después no se recibe ninguno más, la llamada quedará bloqueada indefinidamente.
 
 Si se produce un error después de recibir al menos un mensaje, la llamada tiene éxito y devuelve el número de mensajes recibidos. Se espera que el código de error se devuelva en una llamada posterior a `recvmmsg()`. En la implementación actual, sin embargo, el código de error puede ser sobrescrito mientras tanto por un evento de red no relacionado en un socket, por ejemplo un paquete `ICMP`.
 
 ## Ejemplos
 
-El siguiente programa utiliza `recvmmsg()` para recibir varios mensajes en un socket y almacenarlos en múltiples búferes. La llamada regresa si todos los búferes están llenos o si el tiempo especificado ha expirado.
+El siguiente programa utiliza `recvmmsg()` para recibir varios mensajes en un socket y almacenarlos en múltiples búferes. La llamada retorna si se llenan todos los búferes o vence el plazo especificado (véase la salvedad de Fallos).
 
-Los siguientes fragmentos generan periódicamente datos `UDP`s que contienen un número aleatorio:
+El siguiente fragmento genera periódicamente datagramas UDP que contienen un número aleatorio:
 
 ```
 $ while true; do echo $RANDOM > /dev/udp/127.0.0.1/1234;

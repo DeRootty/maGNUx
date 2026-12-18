@@ -961,7 +961,15 @@
       "segments": 25,
       "fragment_fallbacks": 4,
       "draft": true,
-      "translation_sha256": "34de0d7d93621f0d88d56eb8d42f89562db01c946ba0fa9db221df7f13b5c8b9"
+      "translation_sha256": "56579f121c13313d6b49ca94e2344702ed0dd9d6e20526f306731644c27af010",
+      "previous_translation_sha256": "34de0d7d93621f0d88d56eb8d42f89562db01c946ba0fa9db221df7f13b5c8b9",
+      "direct_review": {
+        "id": "CD-20261218-017",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-017.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2/get_robust_list.2",
@@ -975,7 +983,15 @@
       "segments": 26,
       "fragment_fallbacks": 3,
       "draft": true,
-      "translation_sha256": "af73c7c2160c0c5acec797ee5dc5a9de74cf87a5f4919e2866bd48841a3d1a5a"
+      "translation_sha256": "308b9b0f85b81a165e3f896bbe5969ce582534f434b48c0955c3168163f8ce6f",
+      "previous_translation_sha256": "af73c7c2160c0c5acec797ee5dc5a9de74cf87a5f4919e2866bd48841a3d1a5a",
+      "direct_review": {
+        "id": "CD-20261218-017",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-017.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2/getcpu.2",
@@ -1479,7 +1495,15 @@
       "segments": 26,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "754d39ee10cedb17004845873105483b7cfa2ecfb7d9450a64a520aafe2acaaa"
+      "translation_sha256": "e3c4086e64c1f94e9e48c67428d7dd3e2d2b322ab8976d99d641205eec3a06ba",
+      "previous_translation_sha256": "754d39ee10cedb17004845873105483b7cfa2ecfb7d9450a64a520aafe2acaaa",
+      "direct_review": {
+        "id": "CD-20261218-017",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-017.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2/inotify_rm_watch.2",
@@ -1816,7 +1840,15 @@
       "segments": 26,
       "fragment_fallbacks": 1,
       "draft": true,
-      "translation_sha256": "0435c4b5030ad77bad843675bdfa9f7e8d7d1738ae30ea11dee104a26ce00433"
+      "translation_sha256": "95153206772b5dc8628cd4b80e40096ae2183aa8becabfea017a3e2bba59ef54",
+      "previous_translation_sha256": "0435c4b5030ad77bad843675bdfa9f7e8d7d1738ae30ea11dee104a26ce00433",
+      "direct_review": {
+        "id": "CD-20261218-017",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-017.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2/listxattr.2",
@@ -2145,7 +2177,15 @@
       "segments": 25,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "21a7da7760b9d6fc21f43431958e1e0ad7d372f2caf11792acca9c29d2060211"
+      "translation_sha256": "328acdfe63faca80acb2fa7505670c6e84a8a0b54bfd5ddc60bb4e950a88cdc9",
+      "previous_translation_sha256": "21a7da7760b9d6fc21f43431958e1e0ad7d372f2caf11792acca9c29d2060211",
+      "direct_review": {
+        "id": "CD-20261218-017",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-017.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2/mount_setattr.2",
@@ -2321,7 +2361,15 @@
       "segments": 25,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "b5cae4b93aac8a847388ecd0377d165f5174991108047988ebfcabc453ffdce2"
+      "translation_sha256": "429289a5216b0c7f7b2dfcada83ed88c71fba34982a781d14281b8fc1d118d13",
+      "previous_translation_sha256": "b5cae4b93aac8a847388ecd0377d165f5174991108047988ebfcabc453ffdce2",
+      "direct_review": {
+        "id": "CD-20261218-017",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-017.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2/nanosleep.2",
@@ -2934,7 +2982,15 @@
       "segments": 26,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "5a5ad5db1b38ac63c156feee78310ae25f07539c7bcc94aae857c46a9b555998"
+      "translation_sha256": "924bda4ba7c39044684a6dc8c254fe4946234e59351b42e7fb6b25229e98f72c",
+      "previous_translation_sha256": "5a5ad5db1b38ac63c156feee78310ae25f07539c7bcc94aae857c46a9b555998",
+      "direct_review": {
+        "id": "CD-20261218-017",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-017.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2/remap_file_pages.2",
@@ -4239,13 +4295,21 @@
       "segments": 25,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "64384766012861f0da283dca4d3c4b960ce3b2cf2700a7e6c878a17bf5d04e92",
+      "translation_sha256": "29dd3b3f4e4ae7ffc67932ff69a55d1d80ec3f237354c1eb0fa44b47a66928cd",
       "initial_translation_sha256": "ddba022f82daf1a8cdea864f6813592e07704640279668f50750d503ba1273f1",
       "semantic_audit": {
         "date": "2026-12-17",
         "status": "revisión parcial, no validación total",
         "corrected_passages": 1,
         "report": "auditoria-semantica/README.md"
+      },
+      "previous_translation_sha256": "64384766012861f0da283dca4d3c4b960ce3b2cf2700a7e6c878a17bf5d04e92",
+      "direct_review": {
+        "id": "CD-20261218-017",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-017.md",
+        "previous_semantic_audit_preserved": true
       }
     },
     {
@@ -4354,7 +4418,15 @@
       "segments": 27,
       "fragment_fallbacks": 1,
       "draft": true,
-      "translation_sha256": "62b3bfe44531db8cc16a7f3d1d957653be8551d1cd339d599608fb723a1a8d1b"
+      "translation_sha256": "390072b97ae40ddedbebfe1394d3fd1f9839490c6d9d9825971cf5cdd98a1288",
+      "previous_translation_sha256": "62b3bfe44531db8cc16a7f3d1d957653be8551d1cd339d599608fb723a1a8d1b",
+      "direct_review": {
+        "id": "CD-20261218-017",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-017.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2/timerfd_create.2",
@@ -4801,7 +4873,15 @@
       "segments": 27,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "4ff7bb6d7d9070476ab8cc665696f2b7dfa86e3d81e82540b5a8b7ab7bc8211e"
+      "translation_sha256": "502ea290999b972f4e04cfaaec02d2754b770b65ea5b9224bb1e4773cf08d688",
+      "previous_translation_sha256": "4ff7bb6d7d9070476ab8cc665696f2b7dfa86e3d81e82540b5a8b7ab7bc8211e",
+      "direct_review": {
+        "id": "CD-20261218-017",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-017.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2/wait4.2",
@@ -5132,7 +5212,15 @@
       "segments": 24,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "b134a836ae424532d72d9ccad1cacd511dcc1980f0e1ae2542537d8c65993d0f"
+      "translation_sha256": "80c7226c67e740373dd29e761a8bce94e46a23d97a2929f697ac697ad3a5d09b",
+      "previous_translation_sha256": "b134a836ae424532d72d9ccad1cacd511dcc1980f0e1ae2542537d8c65993d0f",
+      "direct_review": {
+        "id": "CD-20261218-017",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-017.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2const/UFFDIO_REGISTER.2const",
@@ -6305,7 +6393,15 @@
       "segments": 24,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "70bd9e93c34c70366003937e753bf18332473eed5a2a86ed9991dbdb2ca2c62b"
+      "translation_sha256": "32fe99868c2b322799161b07e3a365f33c83bec3f2b9e51e67d565285ac4259b",
+      "previous_translation_sha256": "70bd9e93c34c70366003937e753bf18332473eed5a2a86ed9991dbdb2ca2c62b",
+      "direct_review": {
+        "id": "CD-20261218-017",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-017.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2const/PR_SET_PTRACER.2const",
@@ -6692,7 +6788,15 @@
       "segments": 24,
       "fragment_fallbacks": 2,
       "draft": true,
-      "translation_sha256": "bf796197e7e8c28b5fdffd0c15f800000a20d077ad10432fff0fa65ad51fa348"
+      "translation_sha256": "69039fe2f276f4d7cf1666f91e595190c96a886938de947abc7ee3aa26feaa19",
+      "previous_translation_sha256": "bf796197e7e8c28b5fdffd0c15f800000a20d077ad10432fff0fa65ad51fa348",
+      "direct_review": {
+        "id": "CD-20261218-017",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-017.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2const/PR_SET_FPEXC.2const",
@@ -6764,7 +6868,15 @@
       "segments": 24,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "769e277ca78c9c4999fb826eda0c63d9ff29e447e1caaec1d4657e3b9b1c8687"
+      "translation_sha256": "552734faadaa62cd2286448460b06da8c1692aa6b0081a905d139d3b1515a930",
+      "previous_translation_sha256": "769e277ca78c9c4999fb826eda0c63d9ff29e447e1caaec1d4657e3b9b1c8687",
+      "direct_review": {
+        "id": "CD-20261218-017",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-017.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2const/PR_SET_CHILD_SUBREAPER.2const",
@@ -6829,7 +6941,15 @@
       "segments": 25,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "f0767d1da09e1e19eb8df7a2dc3d25345946e648d928c93a3e11bfe8059776de"
+      "translation_sha256": "8d244f37e0b1792329b5e485a60a4761408efa90dc40eb423950a38d27e57418",
+      "previous_translation_sha256": "f0767d1da09e1e19eb8df7a2dc3d25345946e648d928c93a3e11bfe8059776de",
+      "direct_review": {
+        "id": "CD-20261218-017",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-017.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2const/PR_MPX_ENABLE_MANAGEMENT.2const",
@@ -7107,7 +7227,15 @@
       "segments": 27,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "2d7eb5c38d37d048fa73c019c7a362a9d8f9153585d37af212df8d16e0eb65b0"
+      "translation_sha256": "f534017be654986666d49d2b7ec7b42d957f319dc9bb4036eeb4d77bcc859382",
+      "previous_translation_sha256": "2d7eb5c38d37d048fa73c019c7a362a9d8f9153585d37af212df8d16e0eb65b0",
+      "direct_review": {
+        "id": "CD-20261218-017",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-017.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2const/PR_GET_SECUREBITS.2const",
@@ -7909,7 +8037,15 @@
       "segments": 27,
       "fragment_fallbacks": 1,
       "draft": true,
-      "translation_sha256": "f108eaf6e9c794f22817c28ed876348834cb89a8d207c9ffe30e65b6e6f437d7"
+      "translation_sha256": "8611107541cd3f5d39960c613ed826471dccfd66948cfcd97d8a1519b32cb81c",
+      "previous_translation_sha256": "f108eaf6e9c794f22817c28ed876348834cb89a8d207c9ffe30e65b6e6f437d7",
+      "direct_review": {
+        "id": "CD-20261218-017",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-017.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2const/KEYCTL_INSTANTIATE.2const",
@@ -9486,7 +9622,15 @@
       "segments": 25,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "eb27d46fda944806d5dec2030cce311ffdeac302c9ea4a9f127fe9a1cbc92151"
+      "translation_sha256": "4f1a9faf45f620243fe7e7f638696ada2fbc4d659c320a5f481f86718a7f7279",
+      "previous_translation_sha256": "eb27d46fda944806d5dec2030cce311ffdeac302c9ea4a9f127fe9a1cbc92151",
+      "direct_review": {
+        "id": "CD-20261218-017",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-017.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2const/FUTEX_UNLOCK_PI.2const",
@@ -9522,7 +9666,15 @@
       "segments": 24,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "b191443de07cef607c1d09d3897c1a506066660895a8664d769706536ede967f"
+      "translation_sha256": "85aa941d3df42e2167183f17a9b5cf4b699b3cdb5a1e1cad181e6c9c33361874",
+      "previous_translation_sha256": "b191443de07cef607c1d09d3897c1a506066660895a8664d769706536ede967f",
+      "direct_review": {
+        "id": "CD-20261218-017",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-017.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2const/FUTEX_REQUEUE.2const",
@@ -9730,7 +9882,15 @@
       "segments": 25,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "23d5da419abdbf54802844903c3dbb443da062a807a4cb5b69c4ed9fa579ee3c"
+      "translation_sha256": "489e4b7b76f8f6ffc56f4d06896069d3e1c459747706d0f6d6b3f9021699f533",
+      "previous_translation_sha256": "23d5da419abdbf54802844903c3dbb443da062a807a4cb5b69c4ed9fa579ee3c",
+      "direct_review": {
+        "id": "CD-20261218-017",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-017.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2const/FAT_IOCTL_GET_VOLUME_ID.2const",

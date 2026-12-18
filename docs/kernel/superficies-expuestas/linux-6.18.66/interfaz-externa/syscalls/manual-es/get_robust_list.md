@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/get_robust_list.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2006, Red Hat, Inc; Copyright 2017, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/get_robust_list.2`; SHA-256 `227307f8dc9ec84960ee821ba8
 
 ## Nombre
 
-`get_robust_list, set_robust_list` - lista de conjuntos de robustos futexes
+`get_robust_list, set_robust_list` - obtener o establecer la lista de futex robustos
 
 ## Biblioteca
 
@@ -31,23 +31,23 @@ long syscall(SYS_set_robust_list,
              struct robust_list_head *head, size_t size);
 ```
 
-`Note`: glibc no proporciona envolturas para estas llamadas al sistema, lo que requiere el uso de `syscall(2)`.
+Nota: glibc no proporciona funciones envoltorio para estas llamadas al sistema, por lo que debe utilizarse `syscall(2)`.
 
 ## Descripción
 
-Estos sistemas llaman a tratar con robusto por ley futex listas. Estas listas se gestionan en el espacio de usuario: el núcleo sólo sabe sobre la ubicación de la cabeza de la lista. Un hilo puede informar al núcleo de la ubicación de su robusto futex lista usando `set_robust_list()`. La dirección de un hilo es robusta futex lista se puede obtener utilizando `get_robust_list()`.
+Estas llamadas al sistema gestionan las listas de futex robustos de cada hilo. Las listas se administran en espacio de usuario: el kernel solo conoce la ubicación de la cabeza de la lista. Un hilo puede comunicar al kernel dónde está su lista de futex robustos mediante `set_robust_list()`. Se puede obtener la dirección de la lista de un hilo mediante `get_robust_list()`.
 
-El propósito de la robusta futex lista es para asegurar que si un hilo accidentalmente no desbloquea futex antes de terminar o llamar `execve(2)`, otro hilo que está esperando en eso futex se notifica que el ex propietario del futex ha muerto. Esta notificación consta de dos piezas: `FUTEX_OWNER_DIED` bit está fijado en el futex palabra, y el núcleo realiza una `futex(2)` `FUTEX_WAKE` operación en uno de los hilos esperando en futex.
+La finalidad de la lista de futex robustos es garantizar que, si un hilo deja por accidente un futex sin desbloquear antes de terminar o de llamar a `execve(2)`, se notifique a otro hilo que espera en dicho futex que el anterior propietario ha terminado. La notificación consta de dos partes: se activa el bit `FUTEX_OWNER_DIED` en la palabra futex y el kernel efectúa una operación `FUTEX_WAKE` de `futex(2)` sobre uno de los hilos que esperan en el futex.
 
-El `get_robust_list()` sistema llamada devuelve la cabeza de la robusta futex lista del hilo cuyo ID de hilo se especifica en `pid`Si `pid` es 0, el jefe de la lista para el hilo invocante es devuelto. El cabezal de la lista se almacena en el lugar señalado por `head_ptr`. El tamaño del objeto señalado por ```head_ptr` se almacena en `sizep`.
+La llamada al sistema `get_robust_list()` devuelve la cabeza de la lista de futex robustos del hilo identificado en `pid`. Si `pid` vale 0, devuelve la cabeza de la lista del hilo invocante. La cabeza se almacena en la ubicación apuntada por `head_ptr`. El tamaño del objeto apuntado por `**head_ptr` se almacena en `sizep`.
 
-La autorización para emplear `get_robust_list()` se rige por un modo de acceso ptrace `PTRACE_MODE_READ_REALCREDS` check; ver `ptrace(2)`.
+El permiso para emplear `get_robust_list()` se rige por la comprobación de modo de acceso de ptrace `PTRACE_MODE_READ_REALCREDS`; véase `ptrace(2)`.
 
-La llamada al sistema `set_robust_list()` pide al núcleo que registre el jefe de la lista de robustos futexes propiedad del hilo invocante. El argumento `head` es el cabezal de lista para grabar. El argumento `size` debe ser `sizeof(`head)*.
+La llamada al sistema `set_robust_list()` solicita al kernel que registre la cabeza de la lista de futex robustos del hilo invocante. El argumento `head` es la cabeza de lista que debe registrar. El argumento `size` debería ser `sizeof(*head)`.
 
 ## Valor de retorno
 
-El sistema `set_robust_list()` y `get_robust_list()` llama a devolver cero cuando la operación es exitosa, un código de error de otra manera.
+Las llamadas al sistema `set_robust_list()` y `get_robust_list()` devuelven cero cuando la operación tiene éxito y, en otro caso, un código de error, según el enunciado del original.
 
 ## Errores
 
@@ -61,11 +61,11 @@ La llamada al sistema `get_robust_list()` puede fallar con los siguientes errore
 
 `EFAULT`
 
-: El jefe de la lista robusta futex no se puede almacenar en la ubicación `head`.
+: No puede almacenarse la cabeza de la lista de futex robustos en la ubicación `head` (nombre usado en el apartado de errores del original; el argumento de salida de get_robust_list es `head_ptr`).
 
 `EPERM`
 
-: El proceso invocante no tiene permiso para ver la robusta futex lista del hilo con el ID de hilo `pid`, y no tiene la capacidad `CAP_SYS_PTRACE`.
+: El proceso invocante no tiene permiso para consultar la lista de futex robustos del hilo identificado por `pid` y carece de `CAP_SYS_PTRACE`.
 
 `ESRCH`
 
@@ -79,11 +79,11 @@ Estas llamadas al sistema se agregaron en Linux 2.6.17.
 
 Estas llamadas al sistema no son necesarias por aplicaciones normales.
 
-Un hilo puede tener sólo una lista robusta futex; por lo tanto, las aplicaciones que deseen utilizar esta funcionalidad deben utilizar los mutex robustos proporcionados por glibc.
+Cada hilo solo puede tener una lista de futex robustos; por ello, las aplicaciones que quieran usar esta funcionalidad deberían emplear los mutex robustos de glibc.
 
-En la implementación inicial, se notificó un hilo esperando a futex que el propietario había muerto sólo si el propietario había terminado. Empezando con Linux 2.6.28, la notificación se extendió para incluir el caso en el que el propietario realiza una `execve(2)`.
+En la implementación inicial solo se notificaba al hilo en espera que el propietario había terminado cuando este finalizaba. Desde Linux 2.6.28 se amplió la notificación al caso en que el propietario llama a `execve(2)`.
 
-Los IDs de hilo mencionados en el texto principal son `kernel` IDs de hilo del tipo devuelto por `clone(2)` y `gettid(2)`.
+Los IDs de hilo mencionados en el texto principal son identificadores de hilo del kernel del tipo devuelto por `clone(2)` y `gettid(2)`.
 
 ## Véase también
 

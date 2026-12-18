@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/listmount.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/listmount.2`; SHA-256 `56f9e8a4f1cb8f5b86e12f10ee67a81d
 
 ## Nombre
 
-`listmount` - obtener una lista de ID de montaje
+`listmount` - obtener una lista de identificadores de montaje
 
 ## Biblioteca
 
@@ -42,39 +42,39 @@ struct mnt_id_req {
 };
 ```
 
-`Note`: glibc no proporciona envoltura para `listmount()`, necesitando el uso de `syscall(2)`.
+Nota: glibc no proporciona una función envoltorio para `listmount()`, por lo que debe utilizarse `syscall(2)`.
 
 ## Descripción
 
 Para acceder a los montajes en su espacio de nombres, debe tener `CAP_SYS_ADMIN` en el espacio de nombres de usuario.
 
-Esta función devuelve una lista de IDs de montaje bajo `req.mnt_id`. Esto se supone que se utilizará en conjucción con `statmount(2)` para proporcionar una manera de iterar y descubrir sistemas de archivos montados.
+Esta función devuelve una lista de IDs de montaje bajo `req.mnt_id`. Está destinada a utilizarse junto con `statmount(2)` para recorrer y descubrir los sistemas de archivos montados.
 
 ### La estructura `mnt_id_req`
 
-`req.size` es utilizado por el kernel para determinar qué struct `mnt_id_req` está siendo aprobado, siempre debe ser fijado a `sizeof(struct mnt_id_req)`.
+El kernel usa `req.size` para determinar qué estructura `mnt_id_req` se le pasa; debe establecerse siempre en `sizeof(struct mnt_id_req)`.
 
-`req.mnt_id` es el padre `mnt_id` que vamos a enumerar de, que puede ser `LSMT_ROOT` que significa el montaje de la raíz del espacio de nombres del montaje actual, o un ID de montaje obtenido de cualquiera `statx(2)` utilizando `STATX_MNT_ID_UNIQUE` o desde `listmount(2)``.`
+`req.mnt_id` es el identificador de montaje padre desde el cual se enumera. Puede ser `LSMT_ROOT`, que representa el montaje raíz del espacio de nombres de montaje actual, o un identificador obtenido mediante `statx(2)` con `STATX_MNT_ID_UNIQUE` o mediante `listmount(2)`.
 
-`req.param` se utiliza para decirle al núcleo de qué ID de montaje para iniciar la lista. Esto es útil si se requieren múltiples llamadas a `listmount(2)`. Esto se puede configurar en el último ID de montaje devuelto para reanudar de un punto anterior en la lista.
+`req.param` indica al kernel el identificador de montaje a partir del cual inicia la lista. Es útil cuando se requieren varias llamadas a `listmount(2)`. Puede establecerse al último identificador de montaje devuelto para continuar desde un punto anterior de la lista.
 
 ## Valor de retorno
 
-En caso de éxito, se devuelve el número de entradas llenadas en `mnt_ids`; 0 si no quedan más monturas. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito, se devuelve el número de entradas rellenadas en `mnt_ids`, o 0 si no quedan más montajes. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
 `EPERM`
 
-: El callador no tiene `CAP_SYS_ADMIN` en el espacio de nombres de usuario.
+: El invocante no tiene `CAP_SYS_ADMIN` en el espacio de nombres de usuario.
 
 `EFAULT`
 
-: `req` o `mnt_ids` apunta a una ubicación fuera del espacio de dirección accesible del proceso.
+: `req` o `mnt_ids` apunta a una ubicación fuera del espacio de direcciones accesible del proceso.
 
 `EINVAL`
 
-: Bandera inválida especificada en `flags`.
+: Se especificó un indicador no válido en `flags`.
 
 `EINVAL`
 
@@ -82,7 +82,7 @@ En caso de éxito, se devuelve el número de entradas llenadas en `mnt_ids`; 0 s
 
 `E2BIG`
 
-: `req` es demasiado grande, el límite es el tamaño de página de arquitecturas.
+: `req` es demasiado grande, el límite es el tamaño de página de la arquitectura.
 
 `ENOENT`
 

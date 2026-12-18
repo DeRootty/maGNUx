@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/FUTEX_TRYLOCK_PI.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: Permiso literal FREELY_REDISTRIBUTABLE (original adjunto: modificación y redistribución libres; sin SPDX declarado).
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/FUTEX_TRYLOCK_PI.2const`; SHA-256 `0dd10ae709fed54
 
 ## Nombre
 
-`FUTEX_TRYLOCK_PI` - tratar de bloquear una herencia prioritaria futex
+`FUTEX_TRYLOCK_PI` - intentar adquirir un futex con herencia de prioridad
 
 ## Biblioteca
 
@@ -30,15 +30,15 @@ long syscall(SYS_futex, uint32_t *uaddr, FUTEX_TRYLOCK_PI);
 
 ## Descripción
 
-Esta operación intenta adquirir la bloqueo en `uaddr`. Se invoca cuando una adquisición atómica de espacio-usuario no tuvo éxito porque la palabra futex no era 0.
+Intenta adquirir el bloqueo situado en `uaddr`. Se invoca cuando falló la adquisición atómica en espacio de usuario porque la palabra futex no era 0.
 
-Debido a que el núcleo tiene acceso a más información estatal que el espacio de usuario, la adquisición de la bloqueo podría tener éxito si se realiza por el núcleo en casos en que la palabra futex (es decir, la información estatal accesible al espacio de uso) contiene estado de estancamiento (`FUTEX_WAITERS` y/o `FUTEX_OWNER_DIED`). Esto puede ocurrir cuando el propietario de la futex murió. El espacio de usuario no puede manejar esta condición de manera libre de raza, pero el kernel puede fijar la futex
+Como el kernel puede acceder a más información de estado que el espacio de usuario, la adquisición del bloqueo puede tener éxito en el kernel cuando la palabra futex (estado accesible desde espacio de usuario) contiene información de estado obsoleta (`FUTEX_WAITERS` y/o `FUTEX_OWNER_DIED`). Puede ocurrir si ha terminado el propietario del futex. El espacio de usuario no puede resolverlo sin condiciones de carrera, pero el kernel puede corregirlo y adquirir el futex.
 
 ## Valor de retorno
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
-En caso de éxito, `FUTEX_TRYLOCK_PI` Returns 0 si el futex fue bloqueado con éxito.
+En caso de éxito, `FUTEX_TRYLOCK_PI` devuelve 0 si logró adquirir el futex.
 
 ## Errores
 
@@ -46,15 +46,15 @@ Vea `futex(2)`.
 
 `EAGAIN`
 
-: El ID de hilo futex propietario de `uaddr` está a punto de salir, pero aún no ha manejado la limpieza del estado interno. Inténtalo de nuevo.
+: El hilo propietario del futex de `uaddr` está a punto de terminar pero aún no ha limpiado su estado interno. Reinténtese.
 
 `EDEADLK`
 
-: La palabra futex en `uaddr` ya está bloqueada por el callador.
+: La palabra futex en `uaddr` ya está bloqueada por el invocante.
 
 `EINVAL`
 
-: El núcleo detectó una incoherencia entre el estado usuario-espacio a `uaddr` y el estado del núcleo. Esto indica la corrupción del estado o que el núcleo encontró un camarero en `uaddr` que está esperando a través de `FUTEX_WAIT(2const)` o `FUTEX_WAIT_BITSET(2const)`.
+: El kernel detectó una incoherencia entre el estado del espacio de usuario en `uaddr` y su propio estado. Indica corrupción del estado o que encontró un hilo en espera en `uaddr` mediante `FUTEX_WAIT(2const)` o `FUTEX_WAIT_BITSET(2const)`.
 
 `ENOMEM`
 
@@ -62,11 +62,11 @@ Vea `futex(2)`.
 
 `ENOSYS`
 
-: Un cheque de tiempo de ejecución determinó que la operación no está disponible. Las operaciones PI-futex no se implementan en todas las arquitecturas y no se apoyan en algunas variantes `CPU`.
+: Una comprobación en tiempo de ejecución determinó que la operación no está disponible. Las operaciones de futex con PI no están implementadas en todas las arquitecturas y no se admiten en algunas variantes de CPU.
 
 `EPERM`
 
-: No se permite que el callador se adjunte a futex a `uaddr`. (Esto puede ser causado por una corrupción estatal en el espacio de usuario.)
+: No se permite al invocante asociarse al futex de `uaddr`. (Puede deberse a una corrupción del estado en espacio de usuario).
 
 `ESRCH`
 
