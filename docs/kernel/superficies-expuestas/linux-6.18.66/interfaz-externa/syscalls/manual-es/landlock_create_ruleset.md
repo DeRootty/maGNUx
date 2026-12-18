@@ -2,15 +2,16 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/landlock_create_ruleset.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-036.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2017-2020, Mickaël Salaün <mic@digikod.net>; Copyright 2019-2020, ANSSI; Copyright 2021, Microsoft Corp.; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
 Fuente exacta: `man/man2/landlock_create_ruleset.2`; SHA-256 `c4e673a156952d8c87805d00a19f95ff7f90aef1812dbc515b43b3ec8383fcd6`. Motor local Argos en→es 1.0; revisión humana pendiente. Apartados principales cotejados: 10; segmentos con conservación literal por fragmentos: 0.
 
+
 ## Nombre
 
-`landlock_create_ruleset` - crear un nuevo reglamento de Landlock
+`landlock_create_ruleset` — crear un nuevo conjunto de reglas de Landlock
 
 ## Biblioteca
 
@@ -32,11 +33,9 @@ int syscall(SYS_landlock_create_ruleset,
 
 ## Descripción
 
-Un reglamento de Landlock identifica un conjunto de reglas (es decir, acciones en objetos). Esta llamada al sistema `landlock_create_ruleset()` crea un nuevo descriptor de archivos que identifica un ruleset. Este descriptor de archivos puede ser utilizado por `landlock_add_rule(2)` y `landlock_restrict_self(2)`. Ver `landlock(7)` para una visión global.
+Un conjunto de reglas de Landlock identifica un conjunto de reglas (es decir, acciones sobre objetos). La llamada al sistema `landlock_create_ruleset()` crea un nuevo descriptor de fichero que identifica un conjunto de reglas. Este descriptor puede ser utilizado después por `landlock_add_rule(2)` y `landlock_restrict_self(2)`. Véase `landlock(7)` para una visión general.
 
-`attr` especifica las propiedades del nuevo reglamento. Se señala a la siguiente estructura:
-
-:
+`attr` especifica las propiedades del nuevo conjunto de reglas. Apunta a la siguiente estructura:
 
 ```
 struct landlock_ruleset_attr {
@@ -56,91 +55,51 @@ struct landlock_ruleset_attr {
     
 ```
 
-: `handled_access_fs` es un bitmask de acciones de sistema de archivos manejados (ver acciones del sistema de archivos en `landlock(7)`).
+- `handled_access_fs` es una máscara de bits de las acciones del sistema de archivos gestionadas (véase **Filesystem actions** en `landlock(7)`).
+- `handled_access_net` es una máscara de bits de las acciones de red gestionadas (véase **Network actions** en `landlock(7)`).
+- `scoped` es una máscara de bits de los indicadores de alcance (véase **Scope flags** en `landlock(7)`).
+- `quiet_access_fs` es una máscara de bits de las acciones del sistema de archivos que no deberían registrarse si está establecido el indicador de silencio del objeto.
+- `quiet_access_net` es una máscara de bits de las acciones de red que no deberían registrarse si está establecido el indicador de silencio del objeto.
+- `quiet_scoped` es una máscara de bits de las acciones sujetas a restricciones de alcance que no deberían registrarse.
 
-: `handled_access_net` es un poco máscara de acciones de red manejadas (ver acciones de red en `landlock(7)`).
+Esta estructura define un conjunto de *derechos de acceso gestionados*, un conjunto de acciones sobre distintos tipos de objetos, que deberían denegarse de forma predeterminada cuando se aplique el conjunto de reglas. A la inversa, el conjunto de reglas no denegará los derechos de acceso que no se enumeren específicamente aquí cuando se aplique.
 
-: `scoped` es un poco máscara de indicadores de alcance (ver indicadores de Scope en `landlock(7)`).
+Por motivos históricos, el derecho `LANDLOCK_ACCESS_FS_REFER` siempre se deniega de forma predeterminada, incluso cuando su bit no está establecido en `handled_access_fs`. Para añadir nuevas reglas con este derecho de acceso, sigue siendo necesario establecer explícitamente dicho bit (véase **Filesystem actions** en `landlock(7)`).
 
-: `quiet_access_fs` es una máscara de acción de sistema de archivos que no debe ser registrada si se establece el indicador silenciosa per-objeto.
+Es necesario enumerar explícitamente los *derechos de acceso gestionados* por razones de compatibilidad hacia atrás. En la mayoría de los casos de uso, los procesos que utilizan Landlock *gestionarán* una amplia gama de derechos de acceso, o todos los que conozcan en el momento de la compilación (y que hayan probado con un núcleo compatible con todos ellos).
 
-: `quiet_access_net` es una máscara de acción de red que no debe ser registrada si se establece el indicador silenciosa per-objeto.
+`quiet_access_fs` y `quiet_access_net` son máscaras de bits de acciones para las que una denegación por esta capa no generará un registro si el objeto correspondiente (o sus descendientes, en las reglas del sistema de archivos) está marcado con el bit «quiet» mediante `LANDLOCK_ADD_RULE_QUIET`, incluso si normalmente se generaría un registro según los indicadores de `landlock_restrict_self(2)`. `quiet_scoped` es similar, salvo que no requiere marcar ningún objeto como silencioso (si el conjunto de reglas se crea con algún bit establecido en `quiet_scoped`, la denegación de esos recursos sujetos a restricciones de alcance no generará registro alguno). Estos tres campos están disponibles desde la versión 10 de la ABI de Landlock (véase **Quiet rule flag** en `landlock(7)`).
 
-: `quiet_scoped` es una máscara de acciones de alcance que no deben ser registradas.
+`quiet_access_fs`, `quiet_access_net` y `quiet_scoped` deben ser subconjuntos de `handled_access_fs`, `handled_access_net` y `scoped`, respectivamente.
 
-: Esta estructura define un conjunto de derechos de acceso manejados, un conjunto de acciones sobre diferentes tipos de objetos, que deben ser denegados por defecto cuando se promulgue el reglamento. Vice versa, derechos de acceso que no están específicamente enumerados aquí no van a ser negados por este reglamento cuando se promulgue.
+Esta estructura puede crecer en futuras versiones de Landlock.
 
-: Por razones históricas, la derecha `LANDLOCK_ACCESS_FS_REFER` siempre es denegada por defecto, incluso cuando su bit no está fijado en `handled_access_fs`. Para añadir nuevas reglas con este derecho de acceso, el bit debe ser fijado explícitamente (ver acciones del sistema de archivos en `landlock(7)`).
+Por razones de compatibilidad, `size` debe especificarse como `sizeof(struct landlock_ruleset_attr)`.
 
-: La lista explícita de derechos de acceso manejados es necesaria para razones de compatibilidad atrasadas. En la mayoría de los casos de uso, los procesos que utilizan Landlock `handle` una amplia gama o todos los derechos de acceso que conocen en el tiempo de construcción (y que han probado con un núcleo que los apoyó a todos).
+`flags` debe ser 0 si se utiliza `attr`. De lo contrario, `flags` puede establecerse a:
 
-: `quiet_access_fs` y `quiet_access_net` son mascaras de acciones para las cuales una negación por esta capa no activará un registro si el objeto correspondiente (o sus hijos, para reglas del sistema de archivos) está marcado con el bit "quiet" a través de `LANDLOCK_ADD_RULE_QUIET`, incluso si la tala de registro se llevaría a cabo normalmente por `landlock_restrict_self(2)` indicadores. `quiet_scoped` es similar, excepto que no requiere marcar objetos tan tranquilos (si el reglamento se crea con cualquier bits fijados en `quiet_scoped`, entonces la negación de tales recursos de alcance no activará ningún registro). Estos campos 3 están disponibles desde Landlock `ABI` versión 10 (ver indicador de regla silenciosa en `landlock(7)`).
+- `LANDLOCK_CREATE_RULESET_VERSION`: devuelve la versión más alta de la ABI de Landlock que se admite (a partir de 1). Esta versión puede utilizarse para aplicar un enfoque de seguridad de mejor esfuerzo, que se recomienda cuando el espacio de usuario no está ligado a una versión concreta del núcleo. Salvo que se indique lo contrario, todas las características documentadas en estas páginas de manual están disponibles con la versión 1.
+- `LANDLOCK_CREATE_RULESET_ERRATA`: devuelve una máscara de bits de los problemas corregidos para la versión actual de la ABI de Landlock. Si el bit N está establecido (es decir, `errata & (1 << (N - 1))`), la errata N se ha corregido en el núcleo en ejecución. Además de las versiones de la ABI, el mecanismo de erratas de Landlock registra las correcciones de problemas que pueden afectar a la compatibilidad hacia atrás o que el espacio de usuario necesita conocer. Solo se deben consultar las erratas si la aplicación depende específicamente de un comportamiento que cambió debido a la corrección. La lista completa figura en <https://docs.kernel.org/userspace-api/landlock.html#landlock-errata>. Este indicador está disponible en todas las versiones de Linux en las que se hayan corregido erratas de Landlock; esto incluye específicamente todas las versiones de corrección de fallos más recientes de los núcleos estables compatibles con Landlock.
 
-: `quiet_access_fs`, `quiet_access_net` y `quiet_scoped` deben ser subconjuntos de `handled_access_fs`, `handled_access_net` y `scoped` respectivamente.
-
-: Esta estructura puede crecer en futuras versiones de Landlock.
-
-`size` debe ser especificado como `sizeof(struct landlock_ruleset_attr)` por razones de compatibilidad.
-
-`flags` debe ser 0 si `attr` es utilizado. De lo contrario, `flags` se puede configurar a:
-
-`LANDLOCK_CREATE_RULESET_VERSION`
-
-: Devuelve la versión más alta de Landlock `ABI` (a partir de 1). Esta versión puede utilizarse para un enfoque de seguridad de mejor esfuerzo, que se alienta cuando el espacio de usuario no se fija en una versión específica del kernel.
-
-: A menos que se note otra cosa, todas las características documentadas en estas páginas manuales están disponibles con la versión 1.
-
-`LANDLOCK_CREATE_RULESET_ERRATA`
-
-: Regrese un bitmask de problemas fijos para la versión actual Landlock `ABI`. Si el bit N está fijado (es decir, `errata & (1 << (N - 1))`), entonces erratum N se ha fijado en el núcleo de ejecución.
-
-: Además de las versiones `ABI`, las pistas de los mecanismos errata de Landlock fijan para problemas que pueden afectar la compatibilidad atrasada o requieren conciencia del espacio de usuario.
-
-: Sólo comprobar errata si su aplicación se basa específicamente en el comportamiento que cambió debido a la solución.
-
-: La lista completa de errata Landlock está disponible en <`https://docs.kernel.org/userspace-api/landlock.html#landlock-errata` título.
-
-: Esta indicador está disponible en todas las versiones de Linux donde se han fijado los erratas Landlock. Esto incluye específicamente todas las versiones más recientes de bugfix de núcleos estables donde se admite Landlock.
-
-Si `LANDLOCK_CREATE_RULESET_VERSION` o `LANDLOCK_CREATE_RULESET_ERRATA` está establecido, entonces `attr` debe ser `NULL` y `size` debe ser 0.
+Si se establece `LANDLOCK_CREATE_RULESET_VERSION` o `LANDLOCK_CREATE_RULESET_ERRATA`, `attr` debe ser NULL y `size` debe ser 0.
 
 ## Valor de retorno
 
-En caso de éxito, `landlock_create_ruleset()` devuelve un nuevo descriptor de ficheros Landlock ruleset, una versión Landlock `ABI`, o un bitmask de Landlock errata, según `flags`.
+En caso de éxito, `landlock_create_ruleset()` devuelve un nuevo descriptor de fichero del conjunto de reglas de Landlock, una versión de la ABI de Landlock o una máscara de bits de erratas de Landlock, según `flags`.
 
-En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
+En caso de error, devuelve -1 y establece `errno` para indicar el error.
 
 ## Errores
 
-`landlock_create_ruleset()` puede fallar por las siguientes razones:
+`landlock_create_ruleset()` puede fallar por los siguientes motivos:
 
-`E2BIG`
-
-: `size` es demasiado grande.
-
-`EFAULT`
-
-: `attr` no era una dirección válida.
-
-`EINVAL`
-
-: Desconocido `flags`, o acceso desconocido, o alcance desconocido, o demasiado pequeño `size`.
-
-`EINVAL`
-
-: Non-`NULL` `attr` o non-zero `size` en combinación con `LANDLOCK_CREATE_RULESET_VERSION` o `LANDLOCK_CREATE_RULESET_ERRATA`.
-
-`EINVAL`
-
-: `quiet_access_fs`, `quiet_access_net`, o `quiet_scoped` no es un subconjunto del correspondiente `handled_access_fs`, `handled_access_net`, o `scoped`.
-
-`ENOMSG`
-
-: Los accesos vacíos (es decir, `attr` no especifican ningún derecho de acceso a restringir).
-
-`EOPNOTSUPP`
-
-: El bloqueo de tierra es compatible con el núcleo pero está deshabilitado en el momento de arranque.
+- `E2BIG`: `size` es demasiado grande.
+- `EFAULT`: `attr` no era una dirección válida.
+- `EINVAL`: indicadores `flags` desconocidos, acceso desconocido, alcance desconocido o `size` demasiado pequeño.
+- `EINVAL`: `attr` distinto de NULL o `size` distinto de cero en combinación con `LANDLOCK_CREATE_RULESET_VERSION` o `LANDLOCK_CREATE_RULESET_ERRATA`.
+- `EINVAL`: `quiet_access_fs`, `quiet_access_net` o `quiet_scoped` no es un subconjunto del correspondiente `handled_access_fs`, `handled_access_net` o `scoped`.
+- `ENOMSG`: accesos vacíos (es decir, `attr` no especificaba ningún derecho de acceso que restringir).
+- `EOPNOTSUPP`: el núcleo admite Landlock, pero se desactivó en el arranque.
 
 ## Estándares
 
@@ -152,7 +111,7 @@ Linux 5.13.
 
 ## Ejemplos
 
-Vea `landlock(7)`.
+Véase `landlock(7)`.
 
 ## Véase también
 

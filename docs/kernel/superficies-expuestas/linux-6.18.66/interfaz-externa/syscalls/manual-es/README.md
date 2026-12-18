@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (18-12-2026):** [402 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 99 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (18-12-2026):** [406 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 95 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -99,12 +99,12 @@
 | [iopl.2](iopl.md) | [roff](original/iopl.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [ioprio_set.2](ioprio_set.md) | [roff](original/ioprio_set.2) | Borrador automático íntegro |
 | [ipc.2](ipc.md) | [roff](original/ipc.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [kcmp.2](kcmp.md) | [roff](original/kcmp.2) | Borrador automático íntegro |
+| [kcmp.2](kcmp.md) | [roff](original/kcmp.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [kexec_load.2](kexec_load.md) | [roff](original/kexec_load.2) | Borrador automático íntegro |
 | [keyctl.2](keyctl.md) | [roff](original/keyctl.2) | Borrador automático íntegro |
 | [kill.2](kill.md) | [roff](original/kill.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [landlock_add_rule.2](landlock_add_rule.md) | [roff](original/landlock_add_rule.2) | Borrador automático íntegro |
-| [landlock_create_ruleset.2](landlock_create_ruleset.md) | [roff](original/landlock_create_ruleset.2) | Borrador automático íntegro |
+| [landlock_create_ruleset.2](landlock_create_ruleset.md) | [roff](original/landlock_create_ruleset.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [landlock_restrict_self.2](landlock_restrict_self.md) | [roff](original/landlock_restrict_self.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [link.2](link.md) | [roff](original/link.2) | Borrador automático íntegro |
 | [listen.2](listen.md) | [roff](original/listen.2) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -150,7 +150,7 @@
 | [pidfd_open.2](pidfd_open.md) | [roff](original/pidfd_open.2) | Borrador automático íntegro |
 | [pidfd_send_signal.2](pidfd_send_signal.md) | [roff](original/pidfd_send_signal.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [pipe.2](pipe.md) | [roff](original/pipe.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [pivot_root.2](pivot_root.md) | [roff](original/pivot_root.2) | Borrador automático íntegro |
+| [pivot_root.2](pivot_root.md) | [roff](original/pivot_root.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [pkey_alloc.2](pkey_alloc.md) | [roff](original/pkey_alloc.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [poll.2](poll.md) | [roff](original/poll.2) | Borrador automático íntegro |
 | [posix_fadvise.2](posix_fadvise.md) | [roff](original/posix_fadvise.2) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -360,7 +360,7 @@
 | [KEYCTL_CHOWN.2const](KEYCTL_CHOWN.md) | [roff](original/KEYCTL_CHOWN.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [KEYCTL_CLEAR.2const](KEYCTL_CLEAR.md) | [roff](original/KEYCTL_CLEAR.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [KEYCTL_DESCRIBE.2const](KEYCTL_DESCRIBE.md) | [roff](original/KEYCTL_DESCRIBE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [KEYCTL_DH_COMPUTE.2const](KEYCTL_DH_COMPUTE.md) | [roff](original/KEYCTL_DH_COMPUTE.2const) | Borrador automático íntegro |
+| [KEYCTL_DH_COMPUTE.2const](KEYCTL_DH_COMPUTE.md) | [roff](original/KEYCTL_DH_COMPUTE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [KEYCTL_GET_KEYRING_ID.2const](KEYCTL_GET_KEYRING_ID.md) | [roff](original/KEYCTL_GET_KEYRING_ID.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [KEYCTL_GET_PERSISTENT.2const](KEYCTL_GET_PERSISTENT.md) | [roff](original/KEYCTL_GET_PERSISTENT.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [KEYCTL_GET_SECURITY.2const](KEYCTL_GET_SECURITY.md) | [roff](original/KEYCTL_GET_SECURITY.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
