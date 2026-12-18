@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/PR_SVE_GET_VL.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2020, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/PR_SVE_GET_VL.2const`; SHA-256 `8e0a11f0a3cd31e1f5
 
 ## Nombre
 
-`PR_SVE_GET_VL` - conseguir el hilo `SVE` longitud vectorial
+`PR_SVE_GET_VL` - obtener la longitud de vector `SVE` del hilo
 
 ## Biblioteca
 
@@ -29,13 +29,13 @@ int prctl(PR_SVE_GET_VL);
 
 ## Descripción
 
-Consiga la configuración actual de longitud de vector `SVE`.
+Obtiene la configuración actual de la longitud de vector `SVE` del hilo.
 
-Esta operación devuelve un valor no negativo que describe la configuración `current`. Los bits correspondientes a `PR_SVE_VL_LEN_MASK` contienen los bytes de longitud vectorial configurados actualmente. La bit correspondiente a `PR_SVE_VL_INHERIT` indica si la longitud vectorial será heredada a través de `execve(2)`.
+Esta operación devuelve un valor no negativo que describe la configuración actual. Los bits correspondientes a `PR_SVE_VL_LEN_MASK` contienen la longitud de vector configurada actualmente, en bytes. El bit correspondiente a `PR_SVE_VL_INHERIT` indica si la longitud de vector se heredará a través de `execve(2)`.
 
 ## Valor de retorno
 
-En caso de éxito, `PR_SVE_GET_VL`, devuelve los valores no negativos descritos anteriormente. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito, `PR_SVE_GET_VL` devuelve el valor no negativo descrito anteriormente. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 

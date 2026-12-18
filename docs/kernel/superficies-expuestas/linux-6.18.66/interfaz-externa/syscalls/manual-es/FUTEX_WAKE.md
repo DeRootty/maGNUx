@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/FUTEX_WAKE.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: Permiso literal FREELY_REDISTRIBUTABLE (original adjunto: modificación y redistribución libres; sin SPDX declarado).
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/FUTEX_WAKE.2const`; SHA-256 `e73819b784c912fd03523
 
 ## Nombre
 
-`FUTEX_WAKE` - camareros de vela que están dentro `FUTEX_WAIT`
+`FUTEX_WAKE` - despertar a los hilos que esperan en `FUTEX_WAIT`
 
 ## Biblioteca
 
@@ -32,15 +32,15 @@ long syscall(SYS_futex, uint32_t *uaddr, FUTEX_WAKE, uint32_t val);
 
 Esta operación despierta como máximo a `val` de los hilos que esperan (por ejemplo, dentro de `FUTEX_WAIT(2const)`) sobre la palabra futex situada en la dirección `uaddr`.
 
-Más comúnmente, `val` se especifica como 1 (despertando un solo camarero) o `INT_MAX` (despertando todos los camareros).
+Lo más habitual es especificar `val` como 1 (despertar a un solo hilo en espera) o `INT_MAX` (despertar a todos los hilos en espera).
 
-No se garantiza ninguna garantía sobre qué camareros se desperdician (por ejemplo, no se garantiza que un camarero con una prioridad más alta de programación se desperte en preferencia a un camarero con una prioridad menor).
+No se garantiza qué hilos en espera se despertarán (por ejemplo, no se garantiza que un hilo con prioridad de planificación mayor se despierte antes que otro con prioridad menor).
 
 ## Valor de retorno
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
-En caso de éxito, `FUTEX_WAKE` devuelve el número de camareros que fueron despertados.
+En caso de éxito, `FUTEX_WAKE` devuelve el número de hilos en espera que fueron despertados.
 
 ## Errores
 
@@ -48,7 +48,7 @@ Vea `futex(2)`.
 
 `EINVAL`
 
-: El núcleo detectó una incoherencia entre el estado usuario-espacio a `uaddr` y el estado del núcleo, es decir, detectó un camarero que espera en `FUTEX_LOCK_PI(2const)` o `FUTEX_LOCK_PI2(2const)` en `uaddr`.
+: El kernel detectó una incoherencia entre el estado en espacio de usuario en `uaddr` y el estado del kernel; es decir, detectó un hilo que espera en `FUTEX_LOCK_PI(2const)` o `FUTEX_LOCK_PI2(2const)` sobre `uaddr`.
 
 ## Estándares
 

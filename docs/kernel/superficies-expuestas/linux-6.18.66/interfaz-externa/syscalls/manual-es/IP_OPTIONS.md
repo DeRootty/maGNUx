@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/IP_OPTIONS.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -30,23 +30,25 @@ int getsockopt(int sockfd, IPPROTO_IP, IP_OPTIONS,
                void buf[size], size_t size);
 ```
 
+Nota de cotejo: la sinopsis de la fuente presenta el argumento final de `getsockopt()` como `size_t size` por valor. Se conserva su forma literal; la firma general de [`getsockopt(2)`](getsockopt.md) recibe un puntero `socklen_t *restrict optlen`.
+
 ## Descripción
 
-Establecer o obtener las opciones IP para ser enviado con cada paquete de este socket.
+Establece o consulta las opciones IP que se enviarán con cada paquete de este socket.
 
 Los argumentos son un puntero a un búfer de memoria que contiene las opciones y la longitud del búfer.
 
-La llamada `setsockopt(2)` establece las opciones IP asociadas con un socket. El tamaño máximo de la opción para IPv4 es 40 bytes. Ver `RFC` 791 para las opciones permitidas.
+La llamada `setsockopt(2)` establece las opciones IP asociadas con un socket. El tamaño máximo de las opciones para IPv4 es de 40 bytes. Véase `RFC` 791 para las opciones permitidas.
 
-Cuando el paquete de solicitud de conexión inicial para `SOCK_STREAM` socket contiene opciones IP, las opciones IP se establecerán automáticamente a las opciones desde el paquete inicial con los encabezados de enrutamiento revertidos.
+Cuando el paquete inicial de solicitud de conexión de un socket `SOCK_STREAM` contiene opciones IP, se establecen automáticamente las opciones IP del paquete inicial, con las cabeceras de encaminamiento invertidas.
 
-Los paquetes entrantes no se permiten cambiar opciones después de que se establezca la conexión.
+No se permite que los paquetes entrantes cambien las opciones después de establecerse la conexión.
 
-El procesamiento de todas las opciones de enrutamiento de fuentes entrantes se desactiva por defecto y se puede activar utilizando la interfaz `accept_source_route` `/proc`. Otras opciones como los horarios todavía se manejan.
+El procesamiento de todas las opciones entrantes de encaminamiento en origen está deshabilitado de forma predeterminada y puede habilitarse mediante la interfaz `accept_source_route` de `/proc`. Se siguen procesando otras opciones, como las marcas de tiempo.
 
-Para datagram sockets, las opciones IP pueden ser establecidas sólo por el usuario local.
+En los sockets de datagramas, solo el usuario local puede establecer las opciones IP.
 
-Llamando a `getsockopt(2)` con `IP_OPTIONS` pone las opciones IP actuales utilizadas para enviar al búfer suministrado.
+Llamar a `getsockopt(2)` con `IP_OPTIONS` deposita en el búfer proporcionado las opciones IP utilizadas actualmente para el envío.
 
 ## Errores
 

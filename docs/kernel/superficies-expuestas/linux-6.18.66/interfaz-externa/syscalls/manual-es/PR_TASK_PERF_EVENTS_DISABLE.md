@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/PR_TASK_PERF_EVENTS_DISABLE.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2012-2015, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/PR_TASK_PERF_EVENTS_DISABLE.2const`; SHA-256 `7e40
 
 ## Nombre
 
-`PR_TASK_PERF_EVENTS_DISABLE, PR_TASK_PERF_EVENTS_ENABLE` - deshabilitar o habilitar contadores de rendimiento adjuntos al proceso invocante
+`PR_TASK_PERF_EVENTS_DISABLE, PR_TASK_PERF_EVENTS_ENABLE` - deshabilitar o habilitar contadores de rendimiento asociados al proceso llamante
 
 ## Biblioteca
 
@@ -32,15 +32,15 @@ int prctl(PR_TASK_PERF_EVENTS_ENABLE);
 
 `PR_TASK_PERF_EVENTS_DISABLE`
 
-: Desactivar todos los contadores de rendimiento adjuntos al proceso de convocatoria, independientemente de si los contadores fueron creados por este proceso u otro proceso. Los contadores de rendimiento creados por el proceso de convocatoria para otros procesos no son afectados.
+: Desactiva todos los contadores de rendimiento asociados al proceso llamante, independientemente de que hayan sido creados por este proceso o por otro. No afecta a los contadores de rendimiento creados por el proceso llamante para otros procesos.
 
 `PR_TASK_PERF_EVENTS_ENABLE`
 
-: El contrario de `PR_TASK_PERF_EVENTS_DISABLE`; habilitar contadores de rendimiento adjuntos al proceso invocante.
+: La operación inversa de `PR_TASK_PERF_EVENTS_DISABLE`: habilita los contadores de rendimiento asociados al proceso llamante.
 
 ## Valor de retorno
 
-En caso de éxito, 0 es devuelto. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Estándares
 
@@ -50,7 +50,7 @@ Linux.
 
 Linux 2.6.31.
 
-Originalmente llamado `PR_TASK_PERF_COUNTERS_DISABLE` y `PR_TASK_PERF_COUNTERS_ENABLE`; renombrado (reteniendo el mismo valor numérico) en Linux 2.6.32.
+Las operaciones se llamaban originalmente `PR_TASK_PERF_COUNTERS_DISABLE` y `PR_TASK_PERF_COUNTERS_ENABLE`; se cambiaron sus nombres (conservando los mismos valores numéricos) en Linux 2.6.32.
 
 ## Véase también
 

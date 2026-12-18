@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/open_how.2type) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -14,7 +14,7 @@ Fuente exacta: `man/man2type/open_how.2type`; SHA-256 `0744039076ff700a2ac07ddbc
 
 ## Biblioteca
 
-encabezados del kernel de Linux
+cabeceras del kernel Linux
 
 ## Sinopsis
 
@@ -40,7 +40,7 @@ Los campos son los siguientes:
 
 `flags`
 
-: Este campo especifica la creación de archivos y los indicadores de estado de archivo para utilizar al abrir el archivo.
+: Este campo especifica los indicadores de creación y de estado de archivo que se utilizarán al abrirlo.
 
 `mode`
 
@@ -48,7 +48,7 @@ Los campos son los siguientes:
 
 `resolve`
 
-: Se trata de una máscara de indicadores que modifican la forma en que se resolverán todos los componentes de un nombre de ruta (ver `path_resolution(7)` para información de fondo).
+: Es una máscara de bits de indicadores que modifican cómo se resolverán todos los componentes de un nombre de ruta (véase `path_resolution(7)` para más contexto).
 
 ## Estándares
 
@@ -56,7 +56,7 @@ Linux.
 
 ## Historia
 
-Los campos adicionales pueden ser anexados a la estructura, con un valor cero en un nuevo campo que resulta en el comportamiento del núcleo como si ese campo de extensión no estuviera presente. Por lo tanto, un usuario debe rellenar cero esta estructura en la inicialización.
+Pueden añadirse campos al final de la estructura; un valor cero en un campo nuevo hace que el kernel se comporte como si ese campo de extensión no estuviera presente. Por tanto, el usuario debe inicializar esta estructura rellenándola con ceros.
 
 ## Véase también
 

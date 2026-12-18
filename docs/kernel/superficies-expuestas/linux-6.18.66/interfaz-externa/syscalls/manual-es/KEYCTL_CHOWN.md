@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/KEYCTL_CHOWN.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2016, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright 2016, Eugene Syromyatnikov <evgsyr@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -31,21 +31,21 @@ long syscall(SYS_keyctl, KEYCTL_CHOWN, key_serial_t key,
 
 ## Descripción
 
-Cambie la propiedad (identidad de usuario y grupo) de una clave.
+Cambia la propiedad (identificadores de usuario y de grupo) de una clave.
 
-`key` contiene el ID clave. `uid` contiene el nuevo ID de usuario (o -1 en caso de que no se cambie el ID de usuario). `gid` contiene el nuevo ID de grupo (o -1 en caso de que no se cambie el ID de grupo).
+`key` contiene el identificador de la clave. `uid` contiene el nuevo ID de usuario (o -1 en caso de que no se cambie el ID de usuario). `gid` contiene el nuevo ID de grupo (o -1 en caso de que no se cambie el ID de grupo).
 
-La clave debe conceder el permiso de llamada `setattr`.
+La clave debe conceder al llamante el permiso `setattr`.
 
-Para que el `UID` sea cambiado, o para que el `GID` sea cambiado a un grupo el callador no es miembro, el callador debe tener la capacidad `CAP_SYS_ADMIN` (ver `capabilities(7)`).
+Para cambiar el `UID`, o cambiar el `GID` a un grupo al que no pertenece el llamante, este debe disponer de la capacidad `CAP_SYS_ADMIN` (véase `capabilities(7)`).
 
-Si se va a cambiar el `UID`, el nuevo usuario debe tener cuota suficiente para aceptar la clave. La deducción de cuotas se eliminará del viejo usuario al nuevo usuario si se cambia el `UID`.
+Si se va a cambiar el `UID`, el nuevo usuario debe tener cuota suficiente para aceptar la clave. Si se cambia el `UID`, el cargo de cuota se transfiere del usuario anterior al nuevo usuario.
 
 ## Valor de retorno
 
-En caso de éxito, 0 es devuelto.
+En caso de éxito se devuelve 0.
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Versiones
 

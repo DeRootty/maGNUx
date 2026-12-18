@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/PR_SET_PTRACER.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2013-2015, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/PR_SET_PTRACER.2const`; SHA-256 `132ac6e8ae267d185
 
 ## Nombre
 
-`PR_SET_PTRACER` - permitir procesos a ptrace(2) el proceso invocante
+`PR_SET_PTRACER` - permitir a procesos rastrear mediante ptrace(2) al proceso llamante
 
 ## Biblioteca
 
@@ -29,17 +29,17 @@ int prctl(PR_SET_PTRACER, long pid);
 
 ## Descripción
 
-Esto es significativo sólo cuando el Yama `LSM` está habilitado y en modo 1 ("restricted ptrace", visible a través de `/proc/sys/kernel/yama/ptrace_scope`).
+Esta operación solo tiene sentido cuando el `LSM` Yama está habilitado y en el modo 1 ("restricted ptrace", visible a través de `/proc/sys/kernel/yama/ptrace_scope`).
 
-Cuando se transmite un "digno de proceso de identificación de ptracer" en `pid`, el callador declara que el proceso de ptracer puede `ptrace(2)` el proceso invocante como si fuera un antepasado de proceso directo.
+Cuando se pasa en `pid` un identificador de proceso rastreador (ptracer), el llamante declara que ese proceso puede rastrear al proceso llamante mediante `ptrace(2)` como si fuera un antecesor directo.
 
-Cada operación `PR_SET_PTRACER` reemplaza el anterior "digno de proceso de ptracer".
+Cada operación `PR_SET_PTRACER` reemplaza el identificador de proceso rastreador anterior.
 
-Empleando `PR_SET_PTRACER` con `pid` configurado a 0, se aclara el "digno de proceso de captación" del destinatario. Si `pid` es `PR_SET_PTRACER_ANY`, las restricciones ptrace introducidas por Yama son efectivamente desactivadas para el proceso de convocatoria.
+Utilizar `PR_SET_PTRACER` con `pid` igual a 0 elimina el identificador de proceso rastreador del llamante. Si `pid` es `PR_SET_PTRACER_ANY`, se desactivan de hecho para el proceso llamante las restricciones de ptrace introducidas por Yama.
 
 ## Valor de retorno
 
-En caso de éxito, 0 es devuelto. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 

@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/PR_FUTEX_HASH.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/PR_FUTEX_HASH.2const`; SHA-256 `09841a3e0b27380979
 
 ## Nombre
 
-`PR_FUTEX_HASH` - configurar el privado futex hash
+`PR_FUTEX_HASH` - configurar la tabla hash privada de futex
 
 ## Biblioteca
 
@@ -33,9 +33,9 @@ Configura los atributos del hash subyacente utilizado por la familia de operacio
 
 Linux 6.17 implementa un hash privado para todo el proceso utilizado por todas las operaciones `futex(2)` que especifican `FUTEX_PRIVATE_FLAG` como parte de la operación. Sin configuración, el kernel asigna 16 entradas de hash una vez creado el primer hilo. Si el proceso continúa creando hilos, el kernel intenta redimensionar el hash privado según el número de hilos y CPU disponibles. El kernel solo aumentará su tamaño y se asegurará de que no supere el tamaño del hash global.
 
-El usuario puede configurar el tamaño del hash privado que también deshabilitará el tamaño automático proporcionado por el núcleo.
+El usuario puede configurar el tamaño de la tabla hash privada, lo que también deshabilita el redimensionamiento automático que realiza el kernel.
 
-El valor en `op` es una de las opciones a continuación.
+El valor de `op` es una de las siguientes opciones.
 
 `PR_FUTEX_HASH_GET_SLOTS`
 
@@ -43,7 +43,7 @@ El valor en `op` es una de las opciones a continuación.
 
 ## Valor de retorno
 
-En caso de éxito, estas llamadas devuelven un valor no negativo. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito, estas llamadas devuelven un valor no negativo. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Estándares
 

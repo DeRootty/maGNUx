@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/IP_PKTINFO.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -30,13 +30,13 @@ int setsockopt(int sockfd, IPPROTO_IP, IP_PKTINFO,
 
 ## Descripción
 
-Pase un mensaje a distancia `IP_PKTINFO` que contiene una estructura `in_pktinfo(2type)` que proporciona información sobre el paquete entrante. Esto funciona sólo para datagram orientado sockets.
+Entrega un mensaje auxiliar `IP_PKTINFO` que contiene una estructura `in_pktinfo(2type)` con información sobre el paquete entrante. Solo funciona con sockets orientados a datagramas.
 
-El argumento es un indicador que le dice a socket si el mensaje `IP_PKTINFO` debe ser aprobado o no.
+El argumento es un indicador que determina si el socket debe entregar o no el mensaje `IP_PKTINFO`.
 
-El mensaje en sí puede ser enviado/retrievado sólo como un mensaje de control con un paquete utilizando `recvmsg(2)` o `sendmsg(2)`.
+El mensaje mismo solo puede enviarse u obtenerse como mensaje de control junto con un paquete mediante `recvmsg(2)` o `sendmsg(2)`.
 
-No se admite para `SOCK_STREAM` sockets.
+No se admite en sockets `SOCK_STREAM`.
 
 ## Errores
 
@@ -44,7 +44,7 @@ Vea `IPPROTO_IP(2const)`. Ver `setsockopt(2)`. Ver `ip(7)`.
 
 ## Versiones
 
-Algunas implementaciones `BSD` sockets proporcionan `IP_RCVDSTADDR` y `IP_RECVIF` socket opciones para obtener la dirección de destino y la interfaz de los datagramas recibidos. Linux tiene el más general `IP_PKTINFO` para la misma tarea.
+Algunas implementaciones de sockets de `BSD` ofrecen las opciones de socket `IP_RCVDSTADDR` e `IP_RECVIF` para obtener la dirección de destino y la interfaz de los datagramas recibidos. Linux dispone de la opción más general `IP_PKTINFO` para la misma tarea.
 
 ## Estándares
 
@@ -56,4 +56,6 @@ Linux 2.2.
 
 ## Véase también
 
-`in_pktinfo(2const)`, `IPPROTO_IP(2const)`, `setsockopt(2)`, `ip(7)`
+`in_pktinfo(2const)`, `IPPROTO_IP(2const)`, `setsockopt(2)`, `ip(7)`.
+
+Nota de cotejo: el original remite a `in_pktinfo(2type)` en Descripción, pero a `in_pktinfo(2const)` en Véase también. Se conserva esta discrepancia; la página catalogada de la estructura es [`in_pktinfo`](in_pktinfo.md).

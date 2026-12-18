@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/IP_TRANSPARENT.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -30,15 +30,15 @@ int setsockopt(int sockfd, IPPROTO_IP, IP_TRANSPARENT,
 
 ## Descripción
 
-La configuración de esta opción booleana permite un proxy transparente en este socket.
+Activar esta opción booleana habilita el funcionamiento de proxy transparente en este socket.
 
-Esta opción socket permite que la aplicación de llamada se adhiera a una dirección IP no local y funcione tanto como cliente y servidor con la dirección extranjera como punto final local.
+Esta opción de socket permite que la aplicación llamante se vincule a una dirección IP no local y funcione como cliente y como servidor con la dirección ajena como extremo local.
 
-Esto requiere que se establezca la ruta de la ruta de forma que los paquetes que van a la dirección extranjera se enruguen a través de la caja TProxy (es decir, el sistema que acoge la aplicación que emplea la opción `IP_TRANSPARENT` socket).
+Esto requiere configurar el encaminamiento de modo que los paquetes destinados a la dirección ajena se encaminen a través del equipo TProxy (es decir, el sistema que aloja la aplicación que utiliza la opción de socket `IP_TRANSPARENT`).
 
-Para habilitar esta opción socket requiere privilegios de superusuario (la capacidad `CAP_NET_ADMIN` o `CAP_NET_RAW`).
+Habilitar esta opción de socket requiere privilegios de superusuario (la capacidad `CAP_NET_ADMIN` o `CAP_NET_RAW`).
 
-La redirección TProxy con el objetivo iptables `TPROXY` también requiere que esta opción se establezca en el redireccionado socket.
+La redirección TProxy con el objetivo `TPROXY` de iptables también requiere activar esta opción en el socket redirigido.
 
 ## Errores
 

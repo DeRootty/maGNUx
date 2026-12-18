@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/UFFDIO_WAKE.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2016, International Business Machines Corp.; Copyright 2016, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/UFFDIO_WAKE.2const`; SHA-256 `663aad3d6acca13052f9
 
 ## Nombre
 
-`UFFDIO_WAKE` - Desperta un hilo esperando la resolución por página
+`UFFDIO_WAKE` - despertar un hilo que espera la resolución de un fallo de página
 
 ## Biblioteca
 
@@ -29,19 +29,21 @@ int ioctl(int fd, UFFDIO_WAKE, const struct uffdio_range *argp);
 
 ## Descripción
 
-Desperta el hilo esperando la resolución de página por defecto en un rango de dirección de memoria especificado.
+Despierta el hilo que espera la resolución de un fallo de página en un intervalo especificado de direcciones de memoria.
 
-La operación `UFFDIO_WAKE` se utiliza en conjunto con `UFFDIO_COPY` y `UFFDIO_ZEROPAGE` operaciones que tienen la `UFFDIO_COPY_MODE_DONTWAKE` o `UFFDIO_ZEROPAGE_MODE_DONTWAKE` bits en el campo `mode`. El monitor de usuario puede realizar varias operaciones `UFFDIO_COPY` y `UFFDIO_ZEROPAGE` en un lote y luego despertar explícitamente el hilo de falla utilizando `UFFDIO_WAKE`.
+La operación `UFFDIO_WAKE` se utiliza junto con las operaciones `UFFDIO_COPY` y `UFFDIO_ZEROPAGE` que tienen activado en el campo `mode` el bit `UFFDIO_COPY_MODE_DONTWAKE` o `UFFDIO_ZEROPAGE_MODE_DONTWAKE`. El monitor de userfault puede realizar varias operaciones `UFFDIO_COPY` y `UFFDIO_ZEROPAGE` en lote y después despertar explícitamente al hilo que sufrió el fallo mediante `UFFDIO_WAKE`.
 
 ## Valor de retorno
 
-Esta operación `ioctl(2)` devuelve 0 en el éxito. En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
+Esta operación `ioctl(2)` devuelve 0 en caso de éxito. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
 `EINVAL`
 
-: El campo `start` o `len` de la estructura `ufdio_range` no era un múltiplo del tamaño de la página del sistema; o `len` era cero; o el rango especificado era inválido.
+: El campo `start` o el campo `len` de la estructura `ufdio_range` no era un múltiplo del tamaño de página del sistema; o `len` era cero; o el intervalo indicado era inválido por otro motivo.
+
+Nota de cotejo: la descripción de `EINVAL` del original escribe `ufdio_range`, mientras que la sinopsis declara `struct uffdio_range`. Se conserva esta discrepancia del original.
 
 ## Estándares
 

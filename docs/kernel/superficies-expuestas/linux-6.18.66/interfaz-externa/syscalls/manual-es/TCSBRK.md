@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/TCSBRK.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2002, Walter Harms <walter.harms@informatik.uni-oldenburg.de>; Copyright 2002, Andries E. Brouwer <aeb@cwi.nl>; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-1.0-or-later](licencias/GPL-1.0-or-later.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/TCSBRK.2const`; SHA-256 `e91f097e019410ddf913af281
 
 ## Nombre
 
-`TCSBRK, TCSBRKP, TIOCSBRK, TIOCCBRK` - enviar un descanso
+`TCSBRK, TCSBRKP, TIOCSBRK, TIOCCBRK` - enviar una señal de corte (break)
 
 ## Biblioteca
 
@@ -34,27 +34,27 @@ int ioctl(int fd, TIOCCBRK);
 
 `TCSBRK`
 
-: Equivalente a tcsendbreak(fd, arg).
+: Equivalente a `tcsendbreak(fd, arg)`.
 
-: Si el terminal está utilizando la transmisión de datos serie asincrónicos, y `arg` es cero, entonces envía un descanso (una corriente de cero bits) para entre 0.25 y 0.5 segundos. Si el terminal no está utilizando la transmisión de datos serie asincrónicos, entonces se envía un descanso, o la función vuelve sin hacer nada. Cuando `arg` es nonzero, nadie sabe qué sucederá.
+: Si el terminal utiliza transmisión asíncrona de datos en serie y `arg` vale cero, envía una señal de corte (un flujo de bits a cero) durante entre 0,25 y 0,5 segundos. Si el terminal no utiliza transmisión asíncrona de datos en serie, se envía una señal de corte o la función retorna sin hacer nada. Cuando `arg` es distinto de cero, no existe un comportamiento general definido.
 
-: (SVr4, UnixWare, Solaris y Linux tratan `tcsendbreak(fd,arg)` con no cero `arg` como `tcdrain(fd)`. Tratamientos SunOS `arg` como multiplicador, y envía un flujo de bits `arg` tiempos como se hace por cero `arg`DG/UX y `AIX` tratado `arg` (cuando no cero) como intervalo de tiempo medido en milisegundos. HP-UX ignora `arg`.)
+: (SVr4, UnixWare, Solaris y Linux tratan `tcsendbreak(fd,arg)` con `arg` distinto de cero como `tcdrain(fd)`. SunOS trata `arg` como un multiplicador y envía un flujo de bits durante `arg` veces el tiempo utilizado con `arg` igual a cero. DG/UX y `AIX` tratan `arg` (cuando no es cero) como un intervalo medido en milisegundos. HP-UX ignora `arg`.)
 
 `TCSBRKP`
 
-: Así se llama "`POSIX` version" de `TCSBRK`. Trata nozero `arg` como intervalo de tiempo medido en deciseconds, y no hace nada cuando el conductor no soporta las interrupciones.
+: La denominada «versión `POSIX`» de `TCSBRK`. Interpreta `arg` distinto de cero como un intervalo de tiempo medido en decisegundos y no hace nada cuando el controlador no admite señales de corte.
 
 `TIOCSBRK`
 
-: Enciende el descanso, es decir, empieza a enviar cero bits.
+: Activa la señal de corte, es decir, comienza a enviar bits a cero.
 
 `TIOCCBRK`
 
-: Apaga el descanso, es decir, deja de enviar cero bits.
+: Desactiva la señal de corte, es decir, deja de enviar bits a cero.
 
 ## Valor de retorno
 
-En caso de éxito, 0 es devuelto. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Véase también
 

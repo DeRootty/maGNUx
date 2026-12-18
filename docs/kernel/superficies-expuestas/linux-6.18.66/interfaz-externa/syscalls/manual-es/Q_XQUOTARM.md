@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/Q_XQUOTARM.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1996, Andries E. Brouwer <aeb@cwi.nl>; Copyright 2010, Jan Kara <jack@suse.cz>; Copyright 2010, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/Q_XQUOTARM.2const`; SHA-256 `87715f8c628223f381994
 
 ## Nombre
 
-`Q_XQUOTARM` - espacio libre de disco tomado por cuotas de disco
+`Q_XQUOTARM` - liberar espacio de disco ocupado por las cuotas de disco
 
 ## Biblioteca
 
@@ -41,11 +41,11 @@ int syscall(SYS_quotactl_fd, int fd, QCMD(Q_XQUOTARM, type), 0,
 
 ## Descripción
 
-Libere el espacio de disco tomado por cuotas de disco.
+Libera el espacio de disco ocupado por las cuotas de disco.
 
 El argumento `addr` debe ser un puntero a un valor `unsigned int` que contenga indicadores (los mismos que en el campo `.d_flags` de la estructura `fs_disk_quota(2type)`) que identifiquen qué tipos de cuota deben eliminarse.
 
-Quotas ya debe haber sido apagado.
+Las cuotas deben haberse desactivado previamente.
 
 ## Valor de retorno
 
@@ -65,11 +65,11 @@ Linux.
 
 ## Historia
 
-Buggy hasta Linux 3.16.
+Presentaba fallos hasta Linux 3.16.
 
 ## Advertencias
 
-El argumento `type` es ignorado, pero debe permanecer válido para pasar los controles preliminares de control de siscall.
+Se ignora el argumento de tipo de cuota `type`, pero debe seguir siendo válido para superar las comprobaciones preliminares del manejador de la llamada al sistema quotactl.
 
 ## Véase también
 
