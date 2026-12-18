@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/F_GET_SEALS.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-031.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/F_GET_SEALS.2const`; SHA-256 `02f54004e8e73e12c2b4
 
 ## Nombre
 
-`F_GET_SEALS, F_ADD_SEALS` - obtener / enviar sellos de archivos
+`F_GET_SEALS`, `F_ADD_SEALS` — consultar y añadir sellos de archivo
 
 ## Biblioteca
 
@@ -29,83 +29,52 @@ int fcntl(int fd, F_GET_SEALS);
 
 ## Descripción
 
-Las focas de archivo limitan el conjunto de operaciones permitidas en un archivo dado. Para cada sello que se establece en un archivo, un conjunto específico de operaciones fallará con `EPERM` en este archivo a partir de ahora. Se dice que el archivo está sellado. El conjunto predeterminado de sellos depende del tipo de archivo subyacente y sistema de archivos. Para una visión general de sellado de archivos, una discusión de su propósito, y algunos ejemplos de código, ver `memfd_create(2)`.
+Los sellos de archivo limitan las operaciones permitidas sobre un archivo. Cada sello hace que, a partir de su aplicación, determinadas operaciones fallen con `EPERM`. Se dice entonces que el archivo está sellado. Los sellos predeterminados dependen del tipo de archivo y del sistema de archivos subyacente. Véase `memfd_create(2)` para una introducción al sellado, su finalidad y ejemplos de código.
 
-Actualmente, los sellos de archivos se pueden aplicar sólo a un descriptor de archivos devuelto por `memfd_create(2)` (si se empleaba el `MFD_ALLOW_SEALING`). En otros sistemas de archivos, todas las operaciones `fcntl()` que operan en sellos volverán `EINVAL`.
+Actualmente solo se pueden aplicar sellos a un descriptor devuelto por `memfd_create(2)` si se utilizó `MFD_ALLOW_SEALING`. En otros sistemas de archivos, todas las operaciones de `fcntl()` relativas a sellos fallan con `EINVAL`.
 
-Las focas son una propiedad de un inodo. Así, todos los descriptores de archivos abiertos que se refieren a la misma inode comparten el mismo conjunto de sellos. Además, los sellos nunca se pueden eliminar, sólo se añade.
+Los sellos son una propiedad del inodo. Todos los descriptores abiertos que hacen referencia al mismo inodo comparten el mismo conjunto de sellos. Una vez añadidos, los sellos nunca se pueden retirar.
 
-`F_ADD_SEALS`
+### Operaciones
 
-: Agregue las focas dadas en el argumento de la mascarilla `arg` al conjunto de sellos del inodo a que se refiere el descriptor del archivo `fd`. Las focas no pueden ser removidas de nuevo. Una vez que esta llamada tenga éxito, las focas son ejecutadas por el núcleo inmediatamente. Si el conjunto actual de sellos incluye `F_SEAL_SEAL` (ver abajo), entonces esta llamada será rechazada `EPERM`. Agregar un sello que ya está fijado es un no-op, en caso de `F_SEAL_SEAL` no está listo ya. Para colocar un sello, el descriptor de archivos `fd` debe ser escrito.
+`F_ADD_SEALS` añade los sellos de la máscara de bits `arg` al conjunto de sellos del inodo al que hace referencia `fd`. El núcleo los aplica inmediatamente cuando la llamada tiene éxito y ya no se pueden retirar. Si el conjunto ya incluye `F_SEAL_SEAL`, la llamada falla con `EPERM`. En ausencia de `F_SEAL_SEAL`, añadir un sello que ya está presente no tiene efecto. Para añadir sellos, `fd` debe estar abierto para escritura.
 
-`F_GET_SEALS`
+`F_GET_SEALS` devuelve como resultado de la función el conjunto actual de sellos del inodo al que hace referencia `fd`. Si no hay sellos, devuelve 0. Si el archivo no admite el sellado, devuelve -1 y establece `errno` en `EINVAL`.
 
-: Regresar (como resultado de la función) el conjunto actual de sellos del inodo a que se refiere `fd`. Si no se fijan sellos, 0 es devuelto. Si el archivo no soporta sellado, -1 es devuelto y `errno` se establece a `EINVAL`.
+### Sellos disponibles
 
-Se dispone de los siguientes sellos:
+**`F_SEAL_SEAL`**. Toda llamada posterior a `fcntl()` con `F_ADD_SEALS` falla con `EPERM`. Así se impide modificar el propio conjunto de sellos. Si el conjunto inicial ya incluye `F_SEAL_SEAL`, queda fijado desde el principio.
 
-`F_SEAL_SEAL`
+**`F_SEAL_SHRINK`**. Impide reducir el tamaño del archivo. Si se intenta reducirlo con `open(2)` y el indicador `O_TRUNC`, con `truncate(2)` o con `ftruncate(2)`, la llamada falla con `EPERM`. Sigue siendo posible aumentar el tamaño.
 
-: Si se establece este sello, cualquier llamada posterior a `fcntl()` con `F_ADD_SEALS` falla con el error `EPERM`. Por lo tanto, este sello evita cualquier modificación al conjunto de sellos en sí. Si el conjunto inicial de sellos de un archivo incluye `F_SEAL_SEAL`, entonces esto efectivamente hace que el conjunto de sellos sea constante y bloqueado.
+**`F_SEAL_GROW`**. Impide aumentar el tamaño del archivo. Las escrituras con `write(2)` más allá del final del archivo y las llamadas a `truncate(2)`, `ftruncate(2)` y `fallocate(2)` fallan con `EPERM` si aumentan su tamaño. Las operaciones que mantienen o reducen el tamaño siguen funcionando de la forma habitual.
 
-`F_SEAL_SHRINK`
+**`F_SEAL_WRITE`**. Impide modificar el contenido del archivo, aunque aún permite reducir o aumentar su tamaño. Por eso suele combinarse con otro sello. Tanto `write(2)` como `fallocate(2)` (esta última solo con `FALLOC_FL_PUNCH_HOLE`) fallan con `EPERM`. También falla con `EPERM` todo intento de crear mediante `mmap(2)` un nuevo mapeo compartido con permiso de escritura.
 
-: Si se establece este sello, el archivo en cuestión no puede reducirse en tamaño. Esto afecta a `open(2)` con el indicador `O_TRUNC`, así como `truncate(2)` y `ftruncate(2)`. Esas llamadas fallan con `EPERM` si intenta reducir el archivo en cuestión. Aumentar el tamaño del archivo es posible.
+Si existe algún mapeo compartido con permiso de escritura, el intento de añadir `F_SEAL_WRITE` mediante `F_ADD_SEALS` falla con `EBUSY`. Antes de añadir el sello deben deshacerse esos mapeos. Además, si quedan operaciones de E/S asíncrona (`io_submit(2)`) pendientes en el archivo, se descartan todas las escrituras pendientes.
 
-`F_SEAL_GROW`
+**`F_SEAL_FUTURE_WRITE`** (desde Linux 5.1). Su efecto es similar al de `F_SEAL_WRITE`, pero permite seguir modificando el contenido mediante los mapeos compartidos con permiso de escritura creados antes de aplicar el sello. Intentar crear un nuevo mapeo con permiso de escritura mediante `mmap(2)` o escribir en el archivo mediante `write(2)` provoca el error `EPERM`.
 
-: Si se establece este sello, el tamaño del archivo en cuestión no puede aumentarse. Esto afecta a `write(2)` más allá del final del archivo, `truncate(2)`, `ftruncate(2)`, y `fallocate(2)`. Estas llamadas fallan con `EPERM` si las utilizas para aumentar el tamaño del archivo. Si mantienes el tamaño o lo encoges, esas llamadas todavía funcionan como se esperaba.
+Este sello permite a un proceso crear un búfer de memoria que puede seguir modificando mientras lo comparte en modo de solo lectura con otros procesos.
 
-`F_SEAL_WRITE`
+**`F_SEAL_EXEC`** (desde Linux 6.3). Impide modificar los bits de permiso de ejecución del archivo. Intentar cambiarlos mediante `fchmod(2)` o una operación similar provoca el error `EPERM`. El `memfd` conserva permanentemente su condición de ejecutable o de no ejecutable.
 
-: Si se establece este sello, no puede modificar el contenido del archivo. Tenga en cuenta que reducir o aumentar el tamaño del archivo sigue siendo posible y permitido. Por lo tanto, este sello se utiliza normalmente en combinación con uno de los otros sellos. Este sello afecta a `write(2)` y `fallocate(2)` (sólo en combinación con el indicador `FALLOC_FL_PUNCH_HOLE`). Esas llamadas fallan con `EPERM` si se establece este sello. Además, intentar crear nuevos mapas de memoria compartidos y receptivos a través de `mmap(2)` también fallará con `EPERM`.
-
-: Utilizando la operación `F_ADD_SEALS` para establecer el sello `F_SEAL_WRITE` falla con `EBUSY` si existe algún registro de asignación compartido. Tales asignaciones deben ser desatendidas antes de que pueda añadir este sello. Además, si hay alguna operación de I/O asincrónica (`io_submit(2)`) pendiente en el archivo, todos los escritos pendientes serán descartados.
-
-`F_SEAL_FUTURE_WRITE` (desde Linux 5.1)
-
-: El efecto de este sello es similar a `F_SEAL_WRITE`, pero el contenido del archivo puede ser modificado aún a través de mapas compartidos de escritura que se crearon antes de que se estableciera el sello. Cualquier intento de crear un nuevo mapeo de escritura en el archivo a través de `mmap(2)` fallará con `EPERM`. Asimismo, un intento de escribir al archivo a través de `write(2)` fallará con `EPERM`.
-
-: Utilizando este sello, un proceso puede crear un búfer de memoria que puede seguir modificando mientras comparte ese búfer en una base "sólo lectura" con otros procesos.
-
-`F_SEAL_EXEC` (desde Linux 6.3)
-
-: Si se establece este sello, los bits de modo de ejecución del archivo no pueden modificarse. Intentar cambiar los bits de modo de ejecución a través de `fchmod(2)` o similar fallarán con `EPERM`. Esto resulta en un memfd que es permanentemente ejecutable o no ejecutable permanentemente.
-
-: Añadiendo este sello implícitamente añade `F_SEAL_GROW`, `F_SEAL_SHRINK`, `F_SEAL_WRITE`, y `F_SEAL_FUTURE_WRITE`. Esto asegura que el código ejecutable no es es escribible. Todos los requisitos previos para añadir los sellos implícitos deben ser encontrados para añadir con éxito `F_SEAL_EXEC`.
+Añadir este sello añade implícitamente `F_SEAL_GROW`, `F_SEAL_SHRINK`, `F_SEAL_WRITE` y `F_SEAL_FUTURE_WRITE` para impedir que se escriba en el código ejecutable. Para añadir `F_SEAL_EXEC` deben cumplirse todos los requisitos de los sellos implícitos.
 
 ## Valor de retorno
 
-`F_GET_SEALS`
+`F_GET_SEALS` devuelve una máscara de bits que identifica los sellos del inodo al que hace referencia `fd`. `F_ADD_SEALS` devuelve 0.
 
-: Una máscara de bits que identifica los sellos que se han fijado para el inodo a que se refiere `fd`.
-
-`F_ADD_SEALS`
-
-: Cero.
-
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
-Vea `fcntl(2)`.
+Véase `fcntl(2)`.
 
-`EBUSY`
-
-: `op` es `F_ADD_SEALS`, `arg` incluye `F_SEAL_WRITE`, y existe un mapeo compartido y escrito en el archivo a que se refiere `fd`.
-
-`EINVAL`
-
-: `op` es `F_ADD_SEALS` y `arg` incluye un bit de sellado no reconocido.
-
-`EINVAL`
-
-: El sistema de archivos que contiene el inodo a que se refiere `fd` no admite sellado.
-
-`EPERM`
-
-: `op` era `F_ADD_SEALS`, pero `fd` no estaba abierto para escribir o el conjunto actual de sellos en el archivo ya incluye `F_SEAL_SEAL`.
+- `EBUSY`. `op` es `F_ADD_SEALS`, `arg` incluye `F_SEAL_WRITE` y existe un mapeo compartido con permiso de escritura del archivo al que hace referencia `fd`.
+- `EINVAL`. `op` es `F_ADD_SEALS` y `arg` incluye un bit de sellado desconocido.
+- `EINVAL`. El sistema de archivos que contiene el inodo al que hace referencia `fd` no admite el sellado.
+- `EPERM`. `op` era `F_ADD_SEALS`, pero `fd` no estaba abierto para escritura o el conjunto de sellos del archivo ya incluía `F_SEAL_SEAL`.
 
 ## Estándares
 

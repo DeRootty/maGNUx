@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/clock_nanosleep.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-031.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,17 +10,17 @@ Fuente exacta: `man/man2/clock_nanosleep.2`; SHA-256 `85c8265dd3300a492dbf0c54ef
 
 ## Nombre
 
-`clock_nanosleep` - sueño de alta resolución con reloj especificable
+`clock_nanosleep` — suspender un hilo con alta resolución y un reloj seleccionable
 
 ## Biblioteca
 
-Biblioteca C estándar (`libc`, `-lc`), desde glibc 2.17
+Desde glibc 2.17, biblioteca estándar de C (`libc`, `-lc`).
 
-Antes de glibc 2.17, biblioteca en tiempo real (`librt`, `-lrt`)
+Antes de glibc 2.17, biblioteca de tiempo real (`librt`, `-lrt`).
 
 ## Sinopsis
 
-#include יtime.h
+`#include <time.h>`
 
 ```
 int clock_nanosleep(clockid_t clockid, int flags,
@@ -28,7 +28,7 @@ int clock_nanosleep(clockid_t clockid, int flags,
                     struct timespec *_Nullable remain);
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
+Macros de prueba de características requeridas por glibc (véase `feature_test_macros(7)`):
 
 `clock_nanosleep()`:
 
@@ -40,91 +40,63 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 ## Descripción
 
-Como `nanosleep(2)`, `clock_nanosleep()` permite que el hilo invocante se duerma por un intervalo especificado con nanosegundo precisión. Diferente al permitir que el callador seleccione el reloj contra el cual se debe medir el intervalo de sueño, y al permitir que el intervalo de sueño se especifique como un valor absoluto o relativo.
+Al igual que `nanosleep(2)`, `clock_nanosleep()` permite suspender el hilo que llama durante un intervalo especificado con precisión de nanosegundos. Además, permite elegir el reloj con el que se mide la espera e indicar una duración relativa o un instante absoluto.
 
-Los valores de tiempo pasados y devueltos por esta llamada se especifican utilizando estructuras `timespec(3)`.
+Los tiempos que recibe y devuelve la llamada se expresan mediante estructuras `timespec(3)`.
 
-El argumento `clockid` especifica el reloj contra el cual se debe medir el intervalo de sueño. Este argumento puede tener uno de los siguientes valores:
+El argumento `clockid` selecciona el reloj que mide la espera. Admite los siguientes valores.
 
-`CLOCK_REALTIME`
+- `CLOCK_REALTIME`. Reloj de tiempo real ajustable y común a todo el sistema.
+- `CLOCK_TAI` (desde Linux 3.10). Reloj común a todo el sistema que se deriva de la hora civil y cuenta los segundos intercalares.
+- `CLOCK_MONOTONIC`. Reloj no ajustable y monótonamente creciente. Mide el tiempo desde un instante pasado no especificado que permanece fijo tras el arranque.
+- `CLOCK_BOOTTIME` (desde Linux 2.6.39). Equivale a `CLOCK_MONOTONIC`, con la diferencia de que también incluye el tiempo que el sistema permanece suspendido.
+- `CLOCK_PROCESS_CPUTIME_ID`. Reloj por proceso que el original describe como ajustable. Mide el tiempo de CPU consumido por todos los hilos del proceso.
 
-: Un reloj de tiempo real para todo el sistema.
+Véase `clock_getres(2)` para más detalles sobre estos relojes. También se pueden pasar en `clockid` los identificadores de reloj de CPU que devuelven `clock_getcpuclockid(3)` y `pthread_getcpuclockid(3)`.
 
-`CLOCK_TAI` (desde Linux 3.10)
+Si `flags` vale 0, `t` indica un intervalo relativo al valor actual del reloj seleccionado por `clockid`.
 
-: Un reloj de todo el sistema se deriva del tiempo de la pared pero contando segundos de salto.
+Si `flags` vale `TIMER_ABSTIME`, `t` indica un instante absoluto según el reloj seleccionado. Si ese instante es anterior o igual al valor actual del reloj, `clock_nanosleep()` retorna inmediatamente sin suspender el hilo.
 
-`CLOCK_MONOTONIC`
+`clock_nanosleep()` suspende el hilo hasta que se cumpla al menos el tiempo indicado en `t` o se entregue una señal que provoque la ejecución de un manejador de señales o la terminación del proceso.
 
-: Un reloj no ajustable, monotonicamente creciente que mide tiempo desde algún punto no especificado en el pasado que no cambia después de la puesta en marcha del sistema.
-
-`CLOCK_BOOTTIME` (desde Linux 2.6.39)
-
-: Identical a `CLOCK_MONOTONIC`, excepto que también incluye cualquier momento en que el sistema está suspendido.
-
-`CLOCK_PROCESS_CPUTIME_ID`
-
-: Un reloj de prócesis fijo que mide `CPU` tiempo consumido por todos los hilos en el proceso.
-
-Vea `clock_getres(2)` para más detalles sobre estos relojes. Además, los IDs `CPU` de reloj devueltos por `clock_getcpuclockid(3)` y `pthread_getcpuclockid(3)` también se pueden pasar en `clockid`.
-
-Si `flags` es 0, el valor especificado en `t` se interpreta como un intervalo relativo al valor actual del reloj especificado por `clockid`.
-
-Si `flags` es `TIMER_ABSTIME`, entonces `t` se interpreta como un tiempo absoluto medido por el reloj, `clockid`. Si `t` es menos o igual al valor actual del reloj, entonces `clock_nanosleep()` regresa inmediatamente sin suspender el hilo invocante.
-
-`clock_nanosleep()` suspende la ejecución del hilo invocante hasta que al menos el tiempo especificado por `t` haya transcurrido, o se envía una señal que hace que un manipulador de señal sea llamado o que rescinda el proceso.
-
-Si la llamada es interrumpida por un manipulador de señal, `clock_nanosleep()` falla con el error `EINTR`. Además, si `remain` no es `NULL`, y `flags` no fue `TIMER_ABSTIME`, devuelve el tiempo restante sin permiso en `remain`. Este valor se puede utilizar para llamar a `clock_nanosleep()` de nuevo y completar un (relative) sueño.
+Si un manejador de señales interrumpe la llamada, `clock_nanosleep()` devuelve `EINTR`. Además, si `remain` es distinto de `NULL` y `flags` no era `TIMER_ABSTIME`, se guarda en `remain` el tiempo que faltaba por esperar. Con ese valor puede volver a llamarse a `clock_nanosleep()` para completar la espera relativa.
 
 ## Valor de retorno
 
-Al dormir con éxito para el intervalo solicitado, `clock_nanosleep()` devuelve 0. Si la llamada es interrumpida por un manipulador de señal o encuentra un error, entonces devuelve uno de los números de error positivos enumerados en `ERRORS`.
+Si se completa la espera solicitada, `clock_nanosleep()` devuelve 0. Si un manejador de señales interrumpe la llamada o se produce un error, devuelve directamente uno de los números de error positivos del apartado siguiente.
 
 ## Errores
 
-`EFAULT`
-
-: `t` o `remain` especificaron una dirección inválida.
-
-`EINTR`
-
-: El sueño fue interrumpido por un manipulador de señal; ver `signal(7)`.
-
-`EINVAL`
-
-: El valor en el campo `tv_nsec` no estaba en el rango [0, 999999999] o `tv_sec` era negativo.
-
-`EINVAL`
-
-: `clockid` fue inválido. (`CLOCK_THREAD_CPUTIME_ID` no es un valor permitido para `clockid`.)
-
-`ENOTSUP`
-
-: El núcleo no soporta dormir contra este `clockid`.
+- `EFAULT`. `t` o `remain` especificaba una dirección no válida.
+- `EINTR`. Un manejador de señales interrumpió la espera. Véase `signal(7)`.
+- `EINVAL`. `tv_nsec` quedaba fuera del intervalo [0, 999999999] o `tv_sec` era negativo.
+- `EINVAL`. `clockid` no era válido. No se admite `CLOCK_THREAD_CPUTIME_ID` como valor de `clockid`.
+- `ENOTSUP`. El núcleo no admite esperas con el reloj identificado por `clockid`.
 
 ## Estándares
 
-`POSIX.1`-2024.
+POSIX.1-2024.
 
 ## Historia
 
-`POSIX.1`-2001. Linux 2.6, glibc 2.1.
+POSIX.1-2001. Linux 2.6, glibc 2.1.
 
 ## Notas
 
-Si el intervalo especificado en `t` no es un múltiplo exacto del reloj subyacente de granularidad (ver `time(7)`), entonces el intervalo será redondeado hasta el siguiente múltiplo. Además, después de que el sueño termine, puede haber un retraso antes de que el `CPU` se vuelva libre para ejecutar nuevamente el hilo invocante.
+Si el intervalo de `t` no es múltiplo exacto de la unidad mínima del reloj subyacente (véase `time(7)`), se redondea hacia arriba hasta el siguiente múltiplo. Una vez terminada la espera, la CPU aún puede tardar en quedar libre para volver a ejecutar el hilo.
 
-Usar un temporizador absoluto es útil para prevenir problemas de deriva de temporizador del tipo descrito en `nanosleep(2)`. (Estos problemas se exacerban en programas que intentan reiniciar un sueño relativo que se interrumpe repetidamente por señales.) Para realizar un sueño relativo que evita estos problemas, llame a `clock_gettime(2)` para el reloj deseado, agregue el intervalo deseado al valor de tiempo devuelto, y luego llame a `clock_nanosleep()` con el indicador `TIMER_ABSTIME`.
+Un plazo absoluto ayuda a evitar los problemas de deriva del temporizador descritos en `nanosleep(2)`. Estos se agravan cuando un programa intenta reanudar una espera relativa interrumpida repetidamente por señales. Para esperar un intervalo relativo sin acumular esa deriva, se consulta el reloj deseado mediante `clock_gettime(2)`, se suma el intervalo al valor obtenido y se llama a `clock_nanosleep()` con `TIMER_ABSTIME`.
 
-`clock_nanosleep()` nunca se reinicia después de ser interrumpido por un manipulador de señal, independientemente del uso de el indicador `sigaction(2)` `SA_RESTART`.
+Tras la interrupción por un manejador de señales, `clock_nanosleep()` nunca se reinicia automáticamente, incluso si se utilizó el indicador `SA_RESTART` de `sigaction(2)`.
 
-El argumento `remain` no se usa, e innecesario, cuando `flags` es `TIMER_ABSTIME`. (Un sueño absoluto puede ser reiniciado utilizando el mismo argumento `t`.)
+Cuando `flags` vale `TIMER_ABSTIME`, el argumento `remain` no se utiliza ni se necesita. Para reanudar una espera absoluta basta con repetir la llamada con el mismo `t`.
 
-`POSIX.1` especifica que `clock_nanosleep()` no tiene efecto en las disposiciones de las señales o en la máscara de señal.
+POSIX.1 establece que `clock_nanosleep()` no altera las disposiciones de las señales ni la máscara de señales.
 
-`POSIX.1` especifica que después de cambiar el valor del `CLOCK_REALTIME` reloj a través de `clock_settime(2)`, el nuevo valor del reloj se utilizará para determinar el tiempo en el que un hilo bloqueado en un absoluto `clock_nanosleep()` se despertará; si el nuevo valor del reloj cae más allá del final del intervalo de sueño, entonces la llamada `clock_nanosleep()` regresará inmediatamente.
+Según POSIX.1, si se modifica `CLOCK_REALTIME` mediante `clock_settime(2)`, el nuevo valor determina cuándo se despertará un hilo bloqueado en una espera absoluta de `clock_nanosleep()` con ese reloj. Si el nuevo valor supera el instante final de la espera, la llamada retorna inmediatamente.
 
-`POSIX.1` especifica que cambiar el valor del reloj `CLOCK_REALTIME` mediante `clock_settime(2)` no tendrá efecto sobre un hilo bloqueado en una llamada relativa a `clock_nanosleep()`.
+POSIX.1 también establece que cambiar `CLOCK_REALTIME` mediante `clock_settime(2)` no afecta a un hilo bloqueado en una espera relativa de `clock_nanosleep()`.
 
 ## Véase también
 

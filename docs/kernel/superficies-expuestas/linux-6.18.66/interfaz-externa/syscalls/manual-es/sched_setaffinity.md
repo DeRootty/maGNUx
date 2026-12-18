@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/sched_setaffinity.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-031.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2002, Robert Love <rlove@rlove.org>; Copyright 2006-2015, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-2.0-or-later](licencias/GPL-2.0-or-later.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/sched_setaffinity.2`; SHA-256 `227a8d31110d7aa726fb6596
 
 ## Nombre
 
-`sched_setaffinity, sched_getaffinity` - set y conseguir un hilo `CPU` máscara de afinidad
+`sched_setaffinity`, `sched_getaffinity` — establecer y consultar la máscara de afinidad de CPU de un hilo
 
 ## Biblioteca
 
@@ -32,41 +32,27 @@ int sched_getaffinity(pid_t pid, size_t cpusetsize,
 
 ## Descripción
 
-Un hilo `CPU` máscara de afinidad determina el conjunto de CPU en el que es elegible para ejecutar. En un sistema multiprocesador, establecer el `CPU` máscara de afinidad se puede utilizar para obtener beneficios de rendimiento. Por ejemplo, dedicando uno `CPU` a un hilo particular (es decir, el ajuste de la máscara de afinidad de ese hilo para especificar un solo hilo `CPU`, y establecer la máscara de afinidad de todos los demás hilos para excluir que `CPU`), es posible garantizar la máxima velocidad de ejecución Para ese hilo. Restringir un hilo para ejecutar en un solo `CPU` también evita el coste de rendimiento causado por la invalidación de caché que ocurre cuando un hilo deja de ejecutar en uno `CPU` y luego recomendaces ejecución en un `CPU` diferente.
+La máscara de afinidad de CPU de un hilo determina en qué CPU puede ejecutarse. En un sistema multiprocesador, ajustar la máscara puede mejorar el rendimiento. Por ejemplo, para que un hilo alcance su máxima velocidad de ejecución se le puede dedicar una CPU. Para ello se incluye únicamente esa CPU en la máscara del hilo y se excluye de las de todos los demás. Limitar la ejecución a una sola CPU también evita el coste de invalidar la caché cuando el hilo deja de ejecutarse en una CPU y se reanuda en otra.
 
-A `CPU` affinity mask está representada por la estructura `cpu_set_t`, un "`CPU` set", apuntado por `mask`. Un conjunto de macros para manipular `CPU` sets se describe en `CPU_SET(3)`.
+La estructura `cpu_set_t` a la que apunta `mask` representa la máscara de afinidad como un conjunto de CPU. `CPU_SET(3)` describe las macros que permiten manipular esos conjuntos.
 
-`sched_setaffinity()` establece la máscara `CPU` affinity del hilo cuyo ID es `pid` al valor especificado por `mask`. Si `pid` es cero, entonces se utiliza el hilo invocante. El argumento `cpusetsize` es la longitud (en bytes) de los datos apuntados por `mask`. Normalmente este argumento se especificará como `sizeof(cpu_set_t)`.
+`sched_setaffinity()` asigna la máscara indicada por `mask` al hilo identificado por `pid`. Si `pid` vale 0, se selecciona el hilo que llama. El argumento `cpusetsize` indica la longitud en bytes de los datos a los que apunta `mask`. Habitualmente se utiliza `sizeof(cpu_set_t)`.
 
-Si el hilo especificado por `pid` no se ejecuta actualmente en una de las CPU especificadas en `mask`, entonces ese hilo se migra a una de las CPU especificadas en `mask`.
+Si el hilo identificado por `pid` se está ejecutando en una CPU ajena al conjunto indicado por `mask`, se lo traslada a una de las CPU de ese conjunto.
 
-`sched_getaffinity()` escribe la máscara de afinidad del hilo cuyo ID es `pid` en la estructura `cpu_set_t` apuntada por `mask`. El argumento `cpusetsize` especifica el tamaño (en bytes) de `mask`. Si `pid` es cero, entonces la máscara del hilo invocante es devuelta.
+`sched_getaffinity()` escribe la máscara de afinidad del hilo identificado por `pid` en la estructura `cpu_set_t` a la que apunta `mask`. El argumento `cpusetsize` especifica el tamaño en bytes de la máscara. Si `pid` vale 0, se obtiene la máscara del hilo que llama.
 
 ## Valor de retorno
 
-En caso de éxito, `sched_setaffinity()` y `sched_getaffinity()` volver 0 (pero ver "C biblioteca/quenel diferencias" a continuación, que señala que el `sched_getaffinity()` subyacente difiere en su valor de retorno). En el fallo, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito, las funciones `sched_setaffinity()` y `sched_getaffinity()` de glibc devuelven 0. La llamada al sistema subyacente a `sched_getaffinity()` devuelve un valor distinto, como se explica en «Diferencias entre la biblioteca de C y el núcleo». En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
-`EFAULT`
-
-: Una dirección de memoria suministrada era inválida.
-
-`EINVAL`
-
-: La máscara de bits afinity `mask` no contiene procesadores que actualmente están físicamente en el sistema y permitidos al hilo según cualquier restricción que pueda ser impuesta por `cpuset` cgroups o el mecanismo "cpuset" descrito en `cpuset(7)`.
-
-`EINVAL`
-
-: (`sched_getaffinity()` y, antes de Linux 2.6.9, `sched_setaffinity()`) `cpusetsize` es más pequeño que el tamaño de la máscara de afinidad utilizada por el núcleo.
-
-`EPERM`
-
-: (`sched_setaffinity()`) El hilo invocante no tiene privilegios apropiados. El callador necesita un ID de usuario eficaz igual al ID de usuario real o ID de usuario eficaz del hilo identificado por `pid`, o debe poseer la capacidad `CAP_SYS_NICE` en el espacio de usuario del hilo `pid`.
-
-`ESRCH`
-
-: El hilo cuyo ID es `pid` no se pudo encontrar.
+- `EFAULT`. Se proporcionó una dirección de memoria no válida.
+- `EINVAL`. Ninguna CPU de `mask` está a la vez físicamente presente en el sistema y permitida para el hilo según las restricciones de los grupos de control `cpuset` o del mecanismo descrito en `cpuset(7)`.
+- `EINVAL` (en `sched_getaffinity()` y, antes de Linux 2.6.9, también en `sched_setaffinity()`). `cpusetsize` es menor que el tamaño de la máscara de afinidad del núcleo.
+- `EPERM` (`sched_setaffinity()`). El hilo que llama carece de los privilegios necesarios. Su identificador de usuario efectivo debe coincidir con el real o el efectivo del hilo identificado por `pid`, o bien debe tener la capacidad `CAP_SYS_NICE` en el espacio de nombres de usuario de ese hilo.
+- `ESRCH`. No se encontró el hilo identificado por `pid`.
 
 ## Estándares
 
@@ -76,49 +62,49 @@ Linux.
 
 Linux 2.5.8, glibc 2.3.
 
-Inicialmente, las interfaces glibc incluyeron un argumento `cpusetsize`, escrito como int no firmado. En glibc 2.3.3, se eliminó el argumento `cpusetsize`, pero luego se restauró en glibc 2.3.4, con el tipo `size_t`.
+En un principio, las interfaces de glibc incluían el argumento `cpusetsize` de tipo `unsigned int`. Se eliminó en glibc 2.3.3 y se recuperó en glibc 2.3.4 con el tipo `size_t`.
 
 ## Notas
 
-Después de una llamada a `sched_setaffinity()`, el conjunto de CPUs en el que el hilo funcionará es la intersección del conjunto especificado en el argumento `mask` y el conjunto de CPU realmente presente en el sistema. El sistema puede restringir aún más el conjunto de CPUs en el que el hilo funciona si se está utilizando el mecanismo "cpuset" descrito en `cpuset(7)`. Estas restricciones en el conjunto real de CPUs en el que el hilo se ejecutarápidamente.
+Tras llamar a `sched_setaffinity()`, el conjunto efectivo de CPU es la intersección del conjunto indicado en `mask` y el de las CPU presentes en el sistema. El mecanismo descrito en `cpuset(7)` puede restringirlo aún más. El núcleo aplica estas restricciones sin avisar.
 
-Existen varias maneras de determinar el número de CPU disponibles en el sistema, incluyendo: inspeccionar el contenido de `/proc/cpuinfo`; utilizando `sysconf(3)` para obtener los valores de los parámetros `_SC_NPROCESSORS_CONF` y `_SC_NPROCESSORS_ONLN`; e inspeccionar la lista de directorios `CPU` bajo `/sys/devices/system/cpu/`.
+Para averiguar cuántas CPU hay disponibles se puede consultar `/proc/cpuinfo`, obtener los valores de `_SC_NPROCESSORS_CONF` y `_SC_NPROCESSORS_ONLN` mediante `sysconf(3)` o examinar los directorios de CPU bajo `/sys/devices/system/cpu/`.
 
-`sched(7)` tiene una descripción del esquema de programación Linux.
+`sched(7)` describe la planificación en Linux.
 
-La máscara de afinidad es un atributo per-tread que se puede ajustar independientemente para cada uno de los hilos en un grupo de hilos. El valor de retorno de una llamada a `gettid(2)` se puede pasar en el argumento `pid`. Especificar `pid` como 0 establecerá el atributo para el hilo invocante, y pasar el valor de retorno de una llamada a `getpid(2)` establecerá el atributo para el hilo principal del grupo de hilo. (Si utilizas los hilos `POSIX` `API`, utiliza `pthread_setaffinity_np(3)` en lugar de `sched_setaffinity()`).
+La máscara de afinidad se ajusta de forma independiente para cada hilo de un grupo. Se puede pasar en `pid` el valor devuelto por `gettid(2)`. El valor 0 selecciona el hilo que llama y el devuelto por `getpid(2)` selecciona el hilo principal del grupo. Si se utiliza la API de hilos POSIX, conviene emplear `pthread_setaffinity_np(3)` en lugar de `sched_setaffinity()`.
 
-La opción de arranque `isolcpus` puede utilizarse para aislar una o más CPUs en el momento de arranque, de modo que no se programan procesos en esas CPUs. Después del uso de esta opción de arranque, la única manera de programar procesos en los CPUs aislados es a través de `sched_setaffinity()` o el mecanismo `cpuset(7)`. Para más información, consulte el archivo fuente del kernel `Documentation/admin-guide/kernel-parameters.txt`. Como se señala en ese archivo, `isolcpus` es el mecanismo preferido de aislar CPUs (versusar la alternativa de configurar manualmente la afinidad `CPU` de todos los procesos en el sistema).
+La opción de arranque `isolcpus` permite aislar una o más CPU durante el arranque para que no se planifiquen procesos en ellas. Según el manual, después solo se pueden asignar procesos a las CPU aisladas mediante `sched_setaffinity()` o el mecanismo de `cpuset(7)`. El manual remite al archivo `Documentation/admin-guide/kernel-parameters.txt` del código fuente del núcleo y señala que se prefiere `isolcpus` a ajustar manualmente la afinidad de todos los procesos del sistema.
 
-Un niño creado a través de `fork(2)` hereda la máscara de afinidad de su padre `CPU`. La máscara de afinidad se conserva a través de un `execve(2)`.
+Un proceso hijo creado con `fork(2)` hereda la máscara de afinidad de CPU de su padre. La máscara se conserva al ejecutar `execve(2)`.
 
-### Diferencias de biblioteca/canal C
+### Diferencias entre la biblioteca de C y el núcleo
 
-Esta página manual describe la interfaz glibc para las llamadas afinidad `CPU`. La interfaz de llamada al sistema real es ligeramente diferente, con la `mask` que se escribe como *unsigned long **, reflejando el hecho de que la implementación subyacente de `CPU` sets es una simple máscara de bits.
+Esta página describe la interfaz de glibc. En las llamadas directas al sistema, `mask` es de tipo `unsigned long *` porque los conjuntos de CPU se implementan como máscaras de bits.
 
-En caso de éxito, la llamada sistema `sched_getaffinity()` cruda devuelve el número de bytes colocados copiados en el búfer `mask`; éste será el mínimo de `cpusetsize` y el tamaño (en bytes) del tipo de datos `cpumask_t` que es utilizado internamente por el núcleo para representar la máscara de bit `CPU`.
+En caso de éxito, la llamada directa `sched_getaffinity()` devuelve el número de bytes copiados al búfer `mask`. Es el menor de dos valores, `cpusetsize` y el tamaño en bytes de `cpumask_t`, el tipo que el núcleo utiliza internamente para representar la máscara del conjunto de CPU.
 
-### Sistemas de manipulación con grandes máscaras `CPU` afinity
+### Sistemas con máscaras de afinidad grandes
 
-El sistema subyacente llama (que representan) `CPU` máscaras como máscaras de bits de tipo *unsigned long **) no imponen restricción sobre el tamaño del `CPU` Sin embargo, la máscara `cpu_set_t` tipo de datos usado por glibc tiene un tamaño fijo 128 bytes, que significa que el máximo `CPU` número que puede ser representado 1023. Si el núcleo `CPU` máscara de afinidad es más grande que 1024, luego llamadas de la forma:
+Las llamadas al sistema subyacentes representan las máscaras mediante `unsigned long *` y no imponen un límite a su tamaño. En cambio, el tipo `cpu_set_t` de glibc ocupa 128 bytes y el mayor número de CPU que permite representar es 1023. Si la máscara del núcleo supera los 1024 bits, una llamada como la siguiente falla con `EINVAL`.
 
 ```
 sched_getaffinity(pid, sizeof(cpu_set_t), &mask);
 ```
 
-fallar con el error `EINVAL`, el error producido por el sistema subyacente llamada para el caso donde el tamaño `mask` especificado en `cpusetsize` es menor que el tamaño de la máscara de afinidad utilizada por el núcleo. (Dependiendo del sistema `CPU` topología, la máscara de afinidad del núcleo puede ser sustancialmente mayor que el número de CPU activos en el sistema.)
+La llamada subyacente devuelve ese error cuando `cpusetsize` es menor que el tamaño de la máscara del núcleo. Según la topología del sistema, el número de bits de esa máscara puede superar ampliamente el número de CPU activas.
 
-Al trabajar en sistemas con máscaras de afinidad `CPU` gran kernel, hay que asignar dinámicamente el argumento `mask` (ver `CPU_ALLOC(3)`). Actualmente, la única manera de hacerlo es probiendo el tamaño de la máscara requerida utilizando `sched_getaffinity()` llamadas con tamaños de máscara creciente (hasta que la llamada no falla con el error `EINVAL`).
+En estos sistemas hay que reservar dinámicamente la memoria de `mask` (véase `CPU_ALLOC(3)`). Para determinar el tamaño necesario se realizan llamadas a `sched_getaffinity()` con máscaras cada vez mayores hasta que la llamada deje de fallar con `EINVAL`.
 
-Tenga en cuenta que `CPU_ALLOC(3)` puede asignar un conjunto `CPU` un poco mayor que solicitado (porque `CPU` se implementan como máscaras de bits asignadas en unidades de `sizeof(long)`). En consecuencia, `sched_getaffinity()` puede establecer bits más allá del tamaño de asignación solicitado, porque el núcleo ve algunos bits adicionales. Por lo tanto, el llamador debe iterar sobre los bits en el conjunto devuelto, contando los que se establecen, y parar al alcanzar el valor de retorno por `CPU_COUNT(3)` (en lugar de iterar sobre el número de bits solicitados para ser asignado).
+`CPU_ALLOC(3)` puede reservar un conjunto algo mayor de lo solicitado porque las máscaras se asignan en unidades de `sizeof(long)`. El núcleo ve los bits adicionales y `sched_getaffinity()` puede activar bits más allá del tamaño solicitado. Al recorrer el conjunto devuelto hay que contar los bits activos y detenerse al alcanzar la cifra devuelta por `CPU_COUNT(3)`. Limitar el recorrido al número de bits solicitado podría dejar fuera algunos bits activos.
 
 ## Ejemplos
 
-El programa siguiente crea un proceso infantil. El padre y el niño entonces cada uno se asigna a una `CPU` especificada y ejecuta los lazos idénticos que consumen algún tiempo `CPU`. Antes de terminar, el padre espera que el niño termine. El programa toma tres argumentos de línea de comando: el número `CPU` para el padre, el número `CPU` para el niño, y el número de iteraciones de lazo que ambos procesos deben realizar.
+El programa crea un proceso hijo. El padre y el hijo se asignan cada uno a la CPU indicada y ejecutan bucles idénticos que consumen tiempo de CPU. Antes de terminar, el padre espera a que termine el hijo. El programa recibe tres argumentos en la línea de órdenes, en este orden, el número de CPU del padre, el del hijo y el número de iteraciones que ejecutará cada proceso.
 
-Como la muestra se muestra a continuación, la cantidad de tiempo real y `CPU` consumido al ejecutar el programa dependerá de los efectos de caché intracore y de si los procesos están utilizando el mismo `CPU`.
+Como muestran las ejecuciones del ejemplo, el tiempo transcurrido y el tiempo de CPU dependen del comportamiento de la caché dentro del núcleo del procesador y de si ambos procesos usan la misma CPU.
 
-Empleamos por primera vez `lscpu(1)` para determinar que este sistema (x86) tiene dos núcleos, cada uno con dos CPU:
+Primero se comprueba con `lscpu(1)` que el sistema x86 del ejemplo tiene dos núcleos con dos CPU lógicas cada uno.
 
 ```
 $ lscpu | egrep -i 'core.*:|socket';
@@ -127,7 +113,7 @@ Core(s) per socket:    2
 Socket(s):             1
 ```
 
-A continuación, tiempo de funcionamiento del programa de ejemplo para tres casos: ambos procesos que se ejecutan en el mismo `CPU`; ambos procesos que se ejecutan en diferentes CPUs en el mismo núcleo; y ambos procesos que se ejecutan en diferentes CPUs en diferentes núcleos.
+Después se mide la duración en tres casos sucesivos. Los procesos se ejecutan en la misma CPU, en CPU distintas del mismo núcleo y en CPU de núcleos distintos.
 
 ```
 $ time -p ./a.out 0 0 100000000;

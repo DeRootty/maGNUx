@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (18-12-2026):** [382 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 119 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (18-12-2026):** [386 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 115 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -29,7 +29,7 @@
 | [chown.2](chown.md) | [roff](original/chown.2) | Borrador automático íntegro |
 | [chroot.2](chroot.md) | [roff](original/chroot.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [clock_getres.2](clock_getres.md) | [roff](original/clock_getres.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
-| [clock_nanosleep.2](clock_nanosleep.md) | [roff](original/clock_nanosleep.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [clock_nanosleep.2](clock_nanosleep.md) | [roff](original/clock_nanosleep.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [clone.2](clone.md) | [roff](original/clone.2) | Borrador íntegro; 15 pasajes corregidos en cotejo parcial |
 | [close.2](close.md) | [roff](original/close.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [close_range.2](close_range.md) | [roff](original/close_range.2) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -40,7 +40,7 @@
 | [dup.2](dup.md) | [roff](original/dup.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [epoll_create.2](epoll_create.md) | [roff](original/epoll_create.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [epoll_ctl.2](epoll_ctl.md) | [roff](original/epoll_ctl.2) | Borrador automático íntegro |
-| [epoll_wait.2](epoll_wait.md) | [roff](original/epoll_wait.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [epoll_wait.2](epoll_wait.md) | [roff](original/epoll_wait.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [eventfd.2](eventfd.md) | [roff](original/eventfd.2) | Borrador íntegro; 3 pasajes corregidos en cotejo parcial |
 | [execve.2](execve.md) | [roff](original/execve.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [execveat.2](execveat.md) | [roff](original/execveat.2) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -178,7 +178,7 @@
 | [rt_sigqueueinfo.2](rt_sigqueueinfo.md) | [roff](original/rt_sigqueueinfo.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [sched_get_priority_max.2](sched_get_priority_max.md) | [roff](original/sched_get_priority_max.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [sched_rr_get_interval.2](sched_rr_get_interval.md) | [roff](original/sched_rr_get_interval.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [sched_setaffinity.2](sched_setaffinity.md) | [roff](original/sched_setaffinity.2) | Borrador automático íntegro |
+| [sched_setaffinity.2](sched_setaffinity.md) | [roff](original/sched_setaffinity.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [sched_setattr.2](sched_setattr.md) | [roff](original/sched_setattr.2) | Borrador automático íntegro |
 | [sched_setparam.2](sched_setparam.md) | [roff](original/sched_setparam.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [sched_setscheduler.2](sched_setscheduler.md) | [roff](original/sched_setscheduler.2) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -282,7 +282,7 @@
 | [ioctl_vt.2](ioctl_vt.md) | [roff](original/ioctl_vt.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [F_DUPFD.2const](F_DUPFD.md) | [roff](original/F_DUPFD.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [F_GET_RW_HINT.2const](F_GET_RW_HINT.md) | [roff](original/F_GET_RW_HINT.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [F_GET_SEALS.2const](F_GET_SEALS.md) | [roff](original/F_GET_SEALS.2const) | Borrador automático íntegro |
+| [F_GET_SEALS.2const](F_GET_SEALS.md) | [roff](original/F_GET_SEALS.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [F_GETDELEG.2const](F_GETDELEG.md) | [roff](original/F_GETDELEG.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [F_GETFD.2const](F_GETFD.md) | [roff](original/F_GETFD.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [F_GETFL.2const](F_GETFL.md) | [roff](original/F_GETFL.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
