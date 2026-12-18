@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/IP_MSFILTER.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/IP_MSFILTER.2const`; SHA-256 `a5afafcd127df331927b
 
 ## Nombre
 
-`IP_MSFILTER` - Filtro de fuente multicast
+`IP_MSFILTER` - filtrado de fuentes multicast
 
 ## Biblioteca
 
@@ -46,17 +46,19 @@ struct ip_msfilter {
 
 ## Descripción
 
-Esta opción proporciona acceso al filtro avanzado de estado completo `API`.
+Esta opción proporciona acceso a la API avanzada de filtrado de estado completo.
 
-Hay dos macros, `MCAST_INCLUDE` y `MCAST_EXCLUDE`, que se pueden utilizar para especificar el modo filtrante.
+Hay dos macros, `MCAST_INCLUDE` y `MCAST_EXCLUDE`, que se pueden utilizar para especificar el modo de filtrado.
 
-Además, existe la macro `IP_MSFILTER_SIZE`(n) para determinar cuánto se necesita la memoria para almacenar `ip_msfilter` estructura con fuentes `n` en la lista de fuentes.
+Además, existe la macro `IP_MSFILTER_SIZE(n)` para determinar cuánta memoria se necesita para almacenar una estructura `ip_msfilter` con `n` fuentes en la lista de fuentes.
 
-Para la descripción completa de la fuente de filtrado multicast consulte `RFC` 3376.
+Para una descripción completa del filtrado de fuentes multicast, consulte `RFC` 3376.
 
 ## Errores
 
-Vea `IPRROTO_IP(2const)`. Ver `setsockopt(2)`. Ver `ip(7)`.
+Véase `IPRROTO_IP(2const)`, `setsockopt(2)` e `ip(7)`.
+
+Nota de cotejo: el original escribe `IPRROTO_IP` en Errores y `IPPROTO_IP` en Véase también. Se conserva la errata de la fuente y se señala el nombre catalogado [`IPPROTO_IP`](IPPROTO_IP.md).
 
 ## Estándares
 

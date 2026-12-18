@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/Q_SETINFO.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1996, Andries E. Brouwer <aeb@cwi.nl>; Copyright 2010, Jan Kara <jack@suse.cz>; Copyright 2010, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -42,9 +42,9 @@ int syscall(SYS_quotactl_fd, int fd, QCMD(Q_SETINFO, type), 0,
 
 Establecer información sobre el archivo de cuotas.
 
-El argumento `addr` debe ser un puntero a una estructura `dqinfo(2type)`. El campo `.dqi_valid` de la estructura `dqinfo(2type)` indica las entradas en la estructura que han sido establecidas por el callador.
+El argumento `addr` debe ser un puntero a una estructura `dqinfo(2type)`. El campo `.dqi_valid` de la estructura `dqinfo(2type)` indica qué entradas de la estructura ha establecido el llamante.
 
-Esta operación requiere privilegio (`CAP_SYS_ADMIN`).
+Esta operación requiere privilegios (`CAP_SYS_ADMIN`).
 
 ## Valor de retorno
 
@@ -62,8 +62,8 @@ Linux.
 
 Linux 2.4.22.
 
-Esta operación supera las operaciones `Q_SETGRACE` y `Q_SETFLAGS` en las interfaces de cuota anteriores.
+Esta operación sustituye las operaciones `Q_SETGRACE` y `Q_SETFLAGS` en las interfaces de cuota anteriores.
 
 ## Véase también
 
-`quotactl(2)`, `quotactl_fd(2)`, `Q_GETINFO(2const)` `dqinfo(2type)`
+`quotactl(2)`, `quotactl_fd(2)`, `Q_GETINFO(2const)`, `dqinfo(2type)`
