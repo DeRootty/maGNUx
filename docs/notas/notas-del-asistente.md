@@ -777,3 +777,8 @@ En cada revisión anotar fecha, conversaciones y versiones realmente examinadas,
 **Estado y evidencia:** inferencia del asistente recuperada del diálogo directo del 16-12; pendiente de validación del autor y contraste técnico, sin ensayo. Se omiten datos de cuenta y circunstancias personales.
 
 **Registro 17-12-2026:** añadida NA-0071 como aplicación concreta, sin duplicar NA-0066. Recuperación parcial; no se dispone de conversaciones completas de Alfazeth. No se alteran postulados ni prioridades.
+
+
+**Rectificación de pertinencia — 18-12-2026 (NA-0071).** Procedencia: recuperación parcial R del diálogo del 17-12. El autor exige separar conversaciones ajenas a maGNUx y autorización expresa para incorporar aportaciones externas. Se retira la consideración de NA-0071 como aplicación semiótica pertinente: es una analogía de ingeniería convencional, a lo sumo referible a ventanas pasadas, sin validación constitutiva. Se conserva el texto anterior únicamente como historial de la rectificación; no constituye propuesta activa ni antecedente autorizado para nuevas deducciones. NA-0066 y NA-0067 permanecen independientes. La semejanza conceptual no acredita pertinencia contextual. Estado: rectificada y excluida del desarrollo; evidencia conversacional parcial, sin ensayo. No se incorporan otras inferencias de conversaciones externas sin autorización expresa.
+
+**Registro 18-12-2026:** rectificación de NA-0071; recuperación parcial de diálogos del 17-12. No se asigna ID a inferencias externas de pertinencia no autorizada. Sin modificación de postulados ni prioridades.
