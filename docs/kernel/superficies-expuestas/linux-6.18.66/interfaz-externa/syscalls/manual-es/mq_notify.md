@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/mq_notify.3) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-028.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2006, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,11 +10,11 @@ Fuente exacta: `man/man3/mq_notify.3`; SHA-256 `26261b5d68b0b4fac459ea87e6ce2ec9
 
 ## Nombre
 
-`mq_notify` - registrarse para la notificación cuando se dispone de un mensaje
+`mq_notify` — registrarse para recibir un aviso cuando haya un mensaje disponible
 
 ## Biblioteca
 
-Biblioteca en tiempo real (`librt`, `-lrt`)
+Biblioteca de tiempo real (`librt`, `-lrt`)
 
 ## Sinopsis
 
@@ -29,84 +29,66 @@ int mq_notify(mqd_t mqdes, const struct sigevent *sevp);
 
 ## Descripción
 
-`mq_notify()` permite que el proceso invocante se registre o no se registre para la entrega de una notificación asincrónica cuando un nuevo mensaje llega a la cola de mensajes vacía a la que se refiere el descriptor de la cola del mensaje `mqdes`.
+`mq_notify()` permite al proceso que llama solicitar o cancelar una notificación asíncrona para cuando llegue un mensaje nuevo a la cola vacía identificada por el descriptor `mqdes`.
 
-El argumento `sevp` es un puntero a una estructura `sigevent`. Para la definición y detalles generales de esta estructura, véase `sigevent(3type)`.
+El argumento `sevp` es un puntero a una estructura `sigevent`. Véase `sigevent(3type)` para consultar su definición y características generales.
 
-Si `sevp` es un puntero no nulo, entonces `mq_notify()` registra el proceso invocante para recibir notificación de mensajes. El campo `sigev_notify` de la estructura `sigevent` a la que `sevp` puntos especifica cómo se debe realizar la notificación. Este campo tiene uno de los siguientes valores:
+Si `sevp` es un puntero no nulo, `mq_notify()` registra al proceso que llama para que reciba una notificación. El campo `sigev_notify` de la estructura `sigevent` a la que apunta `sevp` indica el mecanismo de notificación mediante uno de los valores siguientes.
 
-`SIGEV_NONE`
+- `SIGEV_NONE`. Notificación nula. El proceso queda registrado como destinatario, pero al llegar un mensaje no se envía ningún aviso.
+- `SIGEV_SIGNAL`. Se envía al proceso la señal indicada en `sigev_signo`. Véase `sigevent(3type)` para más detalles. En la estructura `siginfo_t`, `si_code` toma el valor `SI_MESGQ`, `si_pid` contiene el PID del proceso que envió el mensaje y `si_uid` contiene el identificador de usuario real de ese proceso.
+- `SIGEV_THREAD`. Al entregarse el mensaje, se invoca `sigev_notify_function` como si fuera la función de inicio de un hilo nuevo. Véase `sigevent(3type)`.
 
-: Una notificación "null": el proceso invocante se registra como el objetivo de notificación, pero cuando llega un mensaje, no se envía notificación.
+Solo un proceso a la vez puede estar registrado para recibir notificaciones de una cola de mensajes.
 
-`SIGEV_SIGNAL`
+Si `sevp` es `NULL` y el proceso que llama está registrado para recibir notificaciones de esa cola, se cancela su registro. A partir de entonces puede registrarse otro proceso.
 
-: Notificar el proceso enviando la señal especificada en `sigev_signo`. Ver `sigevent(3type)` para detalles generales. El campo `si_code` de la estructura `siginfo_t` se establecerá a `SI_MESGQ`. Además, `si_pid` se establecerá a `PID` del proceso que envió el mensaje, y `si_uid` se establecerá en el ID de usuario real del proceso de envío.
+La notificación solo se produce cuando llega un mensaje nuevo y la cola estaba vacía. Si la cola contenía mensajes al llamar a `mq_notify()`, habrá que esperar a que se vacíe y llegue un mensaje nuevo.
 
-`SIGEV_THREAD`
+Si otro proceso o hilo está esperando en `mq_receive(3)` para leer un mensaje de una cola vacía, el mensaje se entrega directamente a ese proceso o hilo. En ese caso se omite la notificación y el registro sigue vigente.
 
-: Al enviar mensajes, invoque `sigev_notify_function` como si fuera la función inicial de un nuevo hilo. Ver `sigevent(3type)` para más detalles.
-
-Sólo un proceso puede ser registrado para recibir notificación de una cola de mensaje.
-
-Si `sevp` es `NULL`, y el proceso invocante está actualmente registrado para recibir notificaciones para esta cola de mensajes, entonces se retira el registro; otro proceso puede luego registrarse para recibir una notificación de mensaje para esta cola.
-
-La notificación de mensajes sólo ocurre cuando llega un nuevo mensaje y la cola estaba previamente vacía. Si la cola no estaba vacía en el momento en que se llamó `mq_notify()`, entonces se realizará una notificación sólo después de que se vacia la cola y llega un nuevo mensaje.
-
-Si otro proceso o hilo está esperando para leer un mensaje de una cola vacía utilizando `mq_receive(3)`, entonces se ignora cualquier registro de notificación de mensajes: el mensaje se entrega al proceso o el hilo llamando a `mq_receive(3)`, y el registro de notificación de mensajes permanece en vigor.
-
-La notificación se produce una vez: después de que se envía una notificación, se retira el registro de notificación y se puede registrar otro proceso para la notificación de mensajes. Si el proceso notificado desea recibir la siguiente notificación, puede utilizar `mq_notify()` para solicitar una notificación adicional. Esto debe hacerse antes de vaciar todos los mensajes no leídos de la cola. (La colocación de la cola en modo de no bloqueo es útil para vaciar la cola de mensajes sin bloquear una vez que esté vacía.)
+Cada registro da lugar a una sola notificación. Una vez entregada, se cancela el registro y otro proceso puede registrarse. Para recibir el siguiente aviso, el proceso notificado puede volver a llamar a `mq_notify()`. Debe hacerlo antes de retirar todos los mensajes pendientes de lectura. El modo sin bloqueo permite vaciar la cola sin que la lectura se bloquee cuando ya no queden mensajes.
 
 ## Valor de retorno
 
-En el éxito `mq_notify()` devuelve 0; en error, -1 es devuelto, con `errno` set para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
-`EBADF`
+- `EBADF`. El descriptor de cola de mensajes `mqdes` no es válido.
+- `EBUSY`. Otro proceso ya se ha registrado para recibir notificaciones de esta cola.
+- `EINVAL`. El valor de `sevp->sigev_notify` no está permitido, o bien es `SIGEV_SIGNAL` y `sevp->sigev_signo` no es un número de señal válido.
+- `ENOMEM`. Memoria insuficiente.
 
-: El descriptor de cola de mensaje especificado en `mqdes` es inválido.
-
-`EBUSY`
-
-: Otro proceso ya se ha registrado para recibir notificación para esta cola de mensajes.
-
-`EINVAL`
-
-: `sevp->sigev_notify` no es uno de los valores permitidos; o `sevp->sigev_notify` es `SIGEV_SIGNAL` y `sevp->sigev_signo` no es un número de señal válido.
-
-`ENOMEM`
-
-: Recuerdo insuficiente.
-
-`POSIX.1`-2008 dice que una implementación puede generar un error `EINVAL` si `sevp` es `NULL`, y el callador no está registrado actualmente para recibir notificaciones para la cola `mqdes`.
+POSIX.1-2008 permite que una implementación genere el error `EINVAL` si `sevp` es `NULL` y el proceso que llama no está registrado en ese momento para recibir notificaciones de la cola `mqdes`.
 
 ## Atributos
 
-Para una explicación de los términos utilizados en esta sección, véase `attributes(7)`.
+Véase `attributes(7)` para una explicación de los términos empleados en este apartado.
 
-|  |  |  |
+| Interfaz | Atributo | Valor |
 | --- | --- | --- |
-| `Interface` | `Attribute` | `Value` |
-| `mq_notify` () | Seguridad de los panes | MT-Safe |
+| `mq_notify()` | Seguridad en programas con varios hilos | MT-Safe |
 
 ## Versiones
 
-### Diferencias de biblioteca/canal C
+### Diferencias entre la biblioteca de C y el núcleo
 
-En la implementación glibc, la función `mq_notify()` se implementa en la parte superior de la llamada al sistema del mismo nombre. Cuando `sevp` es `NULL`, o especifica un mecanismo de notificación distinto a `SIGEV_THREAD`, la función de biblioteca invoca directamente la llamada al sistema. Para `SIGEV_THREAD`, gran parte de la implementación reside dentro de la biblioteca, en lugar del núcleo. (Esto es necesariamente así, ya que el hilo que implica el manejo de la notificación es uno que debe ser gestionado por la biblioteca C `POSIX` aplicación de hilos.) La implementación implica el uso de una versión cruda `netlink(7)` socket y crea un nuevo hilo para cada notificación que se entrega al proceso.
+En glibc, la función de biblioteca `mq_notify()` se basa en la llamada al sistema del mismo nombre. Si `sevp` es `NULL` o indica un mecanismo distinto de `SIGEV_THREAD`, la función invoca directamente la llamada al sistema.
+
+Para `SIGEV_THREAD`, gran parte de la implementación reside en la biblioteca, ya que el hilo que atiende la notificación debe gestionarse mediante la implementación de hilos POSIX de la biblioteca de C. Se utiliza un socket de tipo *raw* de `netlink(7)` y se crea un hilo nuevo por cada notificación entregada al proceso.
 
 ## Estándares
 
-`POSIX.1`-2008.
+POSIX.1-2008.
 
 ## Historia
 
-`POSIX.1`-2001.
+POSIX.1-2001.
 
 ## Ejemplos
 
-El siguiente programa registra una solicitud de notificación para la cola de mensaje llamada en su argumento de línea de comandos. La notificación se realiza mediante la creación de un hilo. El hilo ejecuta una función que lee un mensaje de la cola y luego termina el proceso.
+El programa siguiente solicita una notificación para la cola de mensajes cuyo nombre recibe como argumento en la línea de órdenes. La notificación se realiza creando un hilo que ejecuta una función. Esta lee un mensaje de la cola y termina el proceso.
 
 ### Código fuente del programa
 

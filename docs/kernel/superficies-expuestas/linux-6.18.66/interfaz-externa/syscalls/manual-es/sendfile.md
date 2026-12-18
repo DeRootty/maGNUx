@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/sendfile.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-028.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 1998, Pawel Krawczyk; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-1-para](licencias/Linux-man-pages-1-para.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/sendfile.2`; SHA-256 `c106e7cc438e27f0c2d68c74af3d0bb25
 
 ## Nombre
 
-`sendfile` - datos de transferencia entre descriptores de archivos
+`sendfile` — transferir datos entre descriptores de archivo
 
 ## Biblioteca
 
@@ -29,67 +29,40 @@ ssize_t sendfile(int out_fd, int in_fd, off_t *_Nullable offset,
 
 ## Descripción
 
-`sendfile()` copia datos entre un descriptor de archivos y otro. Debido a que este copying se hace dentro del núcleo, `sendfile()` es más eficiente que la combinación de `read(2)` y `write(2)`, lo que requeriría transferir datos a y desde el espacio de usuario.
+`sendfile()` copia datos entre dos descriptores de archivo. Como la copia se realiza dentro del núcleo, resulta más eficiente que combinar `read(2)` y `write(2)`, lo que exigiría transferir los datos al espacio de usuario y de vuelta al núcleo.
 
-`in_fd` debe ser un descriptor de archivos abierto para la lectura y `out_fd` debe ser un descriptor abierto para la escritura.
+`in_fd` debe estar abierto para lectura y `out_fd` para escritura.
 
-Si `offset` no `NULL`, luego señala a una variable que sostiene el desplazamiento del archivo desde el cual `sendfile()` empezará a leer datos de `in_fd`. Cuando `sendfile()` devoluciones, esta variable se establecerá en el offset del byte después del último byte que se leía. `offset` no `NULL`Entonces `sendfile()` no modifica el offset del archivo `in_fd`; de lo contrario, el desplazamiento del archivo se ajusta para reflejar el número de bytes leídos a partir de `in_fd`.
+- Si `offset` es distinto de `NULL`, apunta a una variable que indica la posición del archivo desde la que `sendfile()` empezará a leer de `in_fd`. Al regresar de la llamada, la variable contiene la posición del byte siguiente al último leído. La posición de archivo asociada a `in_fd` permanece intacta.
+- Si `offset` es `NULL`, la lectura empieza en la posición de archivo actual de `in_fd`. La llamada hace avanzar esa posición tantos bytes como haya leído.
 
-Si `offset` es `NULL`, los datos serán leídos desde `in_fd` comenzando en el desplazamiento del archivo, y el desplazamiento del archivo será actualizado por la llamada.
+`count` indica el número de bytes que se solicita copiar entre los descriptores.
 
-`count` es el número de bytes para copiar entre los descriptores del archivo.
+`in_fd` debe corresponder a un archivo que admita operaciones similares a `mmap(2)`, lo que excluye los sockets. Hay una excepción desde Linux 5.12. Si `out_fd` es una tubería, `sendfile()` se traduce internamente en una operación `splice(2)` y se aplican las restricciones de esta última.
 
-El argumento `in_fd` debe corresponder a un archivo que soporta `mmap(2)`-como operaciones (es decir, no puede ser socket). Excepto desde Linux 5.12 y si `out_fd` es una tubería, en cuyo caso `sendfile()` desugars a `splice(2)` y sus restricciones se aplican.
-
-Antes de Linux 2.6.33, `out_fd` debe dirigirse a socket. Desde Linux 2.6.33 puede ser cualquier archivo. Si es deseable, entonces `sendfile()` cambia el archivo correctamente.
+Antes de Linux 2.6.33, `out_fd` debía hacer referencia a un socket (véase la salvedad en Historia). Desde Linux 2.6.33 puede designar cualquier archivo. Si el archivo de salida admite cambios de posición, `sendfile()` actualiza su posición en función de la transferencia.
 
 ## Valor de retorno
 
-Si la transferencia fue exitosa, se devuelve el número de bytes escritos a `out_fd`. Observe que una llamada exitosa a `sendfile()` puede escribir menos bytes que la solicitada; el callador debe estar preparado para retratar la llamada si hubo bytes no deseados. Vea también `NOTES`.
+Si la transferencia tiene éxito, se devuelve el número de bytes escritos en `out_fd`. Incluso en ese caso, `sendfile()` puede escribir menos bytes de los solicitados. Quien llama debe estar preparado para repetir la operación si quedan bytes por enviar. Véanse también las notas.
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
-`EAGAIN`
-
-: El no bloqueo I/O ha sido seleccionado usando `O_NONBLOCK` y el escrito bloquearía.
-
-`EBADF`
-
-: El archivo de entrada no se abrió para la lectura o el archivo de salida no fue abierto para la escritura.
-
-`EFAULT`
-
-: Mala dirección.
-
-`EINVAL`
-
-: El descriptor no es válido o bloqueado, o una operación `mmap(2)`-como no está disponible para `in_fd`, o `count` es negativa.
-
-`EINVAL`
-
-: `out_fd` tiene el conjunto `O_APPEND` flag. Esto no es actualmente compatible con `sendfile()`.
-
-`EIO`
-
-: Error no especificado mientras se lee desde `in_fd`.
-
-`ENOMEM`
-
-: Memoria insuficiente para leer desde `in_fd`.
-
-`EOVERFLOW`
-
-: `count` es demasiado grande, la operación resultaría en exceder el tamaño máximo del archivo de entrada o del archivo de salida.
-
-`ESPIPE`
-
-: `offset` no es `NULL`, pero el archivo de entrada no es deseable.
+- `EAGAIN`. Se seleccionó E/S sin bloqueo mediante `O_NONBLOCK` y la escritura se bloquearía.
+- `EBADF`. El archivo de entrada no se abrió para lectura o el de salida no se abrió para escritura.
+- `EFAULT`. Dirección incorrecta.
+- `EINVAL`. El descriptor no es válido o está bloqueado, `in_fd` no admite una operación similar a `mmap(2)` o `count` es negativo.
+- `EINVAL`. `out_fd` tiene activado `O_APPEND`, opción que `sendfile()` no admite actualmente.
+- `EIO`. Se produjo un error no especificado al leer de `in_fd`.
+- `ENOMEM`. No hay memoria suficiente para leer de `in_fd`.
+- `EOVERFLOW`. El valor de `count` es tan grande que la operación superaría el tamaño máximo del archivo de entrada o del de salida.
+- `ESPIPE`. `offset` es distinto de `NULL`, pero el archivo de entrada no admite cambios de posición.
 
 ## Versiones
 
-Otros sistemas `UNIX` implementan `sendfile()` con diferentes semántica y prototipos. No debe ser utilizado en programas portátiles.
+Otros sistemas UNIX implementan `sendfile()` con semánticas y prototipos diferentes. Debe evitarse en programas portables.
 
 ## Estándares
 
@@ -99,21 +72,21 @@ Ninguno.
 
 Linux 2.2, glibc 2.1.
 
-En Linux 2.4 y antes, `out_fd` también podría referirse a un archivo regular; esta posibilidad se fue en la serie Linux 2.6.x kernel, pero fue restaurada en Linux 2.6.33.
+En Linux 2.4 y versiones anteriores, `out_fd` también podía designar un archivo regular. Esta posibilidad desapareció en la serie 2.6.x del núcleo de Linux y se recuperó en Linux 2.6.33.
 
-La llamada original del sistema Linux `sendfile()` no fue diseñada para manejar grandes offsets de archivos. En consecuencia, Linux 2.4 agregó `sendfile64()`, con un tipo más amplio para el argumento `offset`. La función glibc `sendfile()` wrapper se ocupa de manera transparente de las diferencias del núcleo.
+La llamada al sistema `sendfile()` original de Linux no se diseñó para manejar grandes desplazamientos de archivo. Por eso Linux 2.4 incorporó `sendfile64()`, con un tipo más ancho para el argumento `offset`. La función envoltorio `sendfile()` de glibc gestiona de forma transparente las diferencias entre versiones del núcleo.
 
 ## Notas
 
-`sendfile()` transfiere como máximo `0x7ffff000` (2.147.479.552) bytes y devuelve el número de bytes efectivamente transferidos. (Esto vale tanto en sistemas de 32 como de 64 bits.)
+`sendfile()` transfiere como máximo `0x7ffff000` (2 147 479 552) bytes por llamada y devuelve el número de bytes efectivamente transferidos. Este límite se aplica tanto a sistemas de 32 bits como de 64 bits.
 
-Si planea utilizar `sendfile()` para enviar archivos a `TCP` socket, pero necesita enviar algunos datos de encabezado delante del contenido del archivo, encontrará útil emplear la opción `TCP_CORK`, descrita en `tcp(7)`, para minimizar el número de paquetes y para ajustar el rendimiento.
+Si se utiliza `sendfile()` para enviar archivos a un socket TCP y hay que enviar una cabecera antes del contenido del archivo, la opción `TCP_CORK`, descrita en `tcp(7)`, ayuda a minimizar el número de paquetes y a ajustar el rendimiento.
 
-Las solicitudes pueden desear volver a `read(2)` y `write(2)` en el caso en que `sendfile()` falla con `EINVAL` o `ENOSYS`.
+Si `sendfile()` falla con `EINVAL` o `ENOSYS`, las aplicaciones pueden recurrir a `read(2)` y `write(2)`.
 
-Si `out_fd` se refiere a una socket o pipa con soporte de copia cero, los calladores deben garantizar que las partes transferidas del archivo a que se refiere `in_fd` permanecen sin modificar hasta que el lector en el otro extremo de `out_fd` haya consumido los datos transferidos.
+Si `out_fd` designa un socket o una tubería que admite transferencias sin copia, quien llama debe garantizar que las partes transferidas del archivo de `in_fd` permanezcan intactas hasta que el lector del otro extremo de `out_fd` haya consumido los datos.
 
-La llamada `splice(2)` específica para Linux permite transferir datos entre descriptores de archivos arbitrarios proporcionados uno (o ambos) es una tubería.
+La llamada `splice(2)`, específica de Linux, permite transferir datos entre dos descriptores de archivo cualesquiera siempre que al menos uno de ellos corresponda a una tubería.
 
 ## Véase también
 

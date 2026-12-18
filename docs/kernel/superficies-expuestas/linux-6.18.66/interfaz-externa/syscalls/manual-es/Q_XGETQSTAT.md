@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/Q_XGETQSTAT.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-028.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 1996, Andries E. Brouwer <aeb@cwi.nl>; Copyright 2010, Jan Kara <jack@suse.cz>; Copyright 2010, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/Q_XGETQSTAT.2const`; SHA-256 `255b0291f6e3b620bcd2
 
 ## Nombre
 
-`Q_XGETQSTAT` - obtener `XFS` información de cuota específica
+`Q_XGETQSTAT` — obtener información sobre cuotas específica de XFS
 
 ## Biblioteca
 
@@ -67,77 +67,37 @@ struct fs_qfilestat {
 
 ## Descripción
 
-Devuelve `XFS` información de cuota específica de sistema de ficheros en la estructura `fs_quota_stat` señalada por `addr`.
+Devuelve información sobre cuotas específica del sistema de archivos XFS en la estructura `fs_quota_stat` a la que apunta `addr`.
 
-Esto es útil para saber cuánto espacio se utiliza para almacenar información de cuota, y también para obtener la cuota de estado de encendido/apagado de un determinado sistema de archivos `XFS` local.
-
-### struct `fs_quota_stat`
-
-`.qs_version`
-
-: Número de versión para futuros cambios.
-
-`.qs_flags`
-
-: `XFS_QUOTA_`{`U`,`P`,`G`}`DQ_`{`ACCT`,`ENFD`}
-
-`.qs_pad`
-
-: Desuso.
-
-`.qs_uquota`
-
-: Información de almacenamiento de cuota de usuario.
-
-`.qs_gquota`
-
-: Información de almacenamiento de cupos de grupo.
-
-`.qs_incoredqs`
-
-: Número de dquots en el núcleo.
-
-`.qs_btimelimit`
-
-: Límite para el temporizador de bloques.
-
-`.qs_itimelimit`
-
-: Límite para el temporizador de inodes.
-
-`.qs_rtbtimelimit`
-
-: Límite para el temporizador de bloques RT.
-
-`.qs_bwarnlimit`
-
-: Límite para # de advertencias.
-
-`.qs_iwarnlimit`
-
-: Límite para # de advertencias.
+Permite averiguar cuánto espacio ocupa la información de cuotas y si las cuotas están activadas o desactivadas en un sistema de archivos XFS local concreto.
 
 ### struct `fs_quota_stat`
 
-`.qfs_ino`
+- `.qs_version`. Número de versión para admitir cambios futuros.
+- `.qs_flags`. `XFS_QUOTA_{U,P,G}DQ_{ACCT,ENFD}`.
+- `.qs_pad`. Sin uso.
+- `.qs_uquota`. Información sobre el almacenamiento de las cuotas de usuario.
+- `.qs_gquota`. Información sobre el almacenamiento de las cuotas de grupo.
+- `.qs_incoredqs`. Número de estructuras de cuota (*dquots*) en memoria.
+- `.qs_btimelimit`. Límite del temporizador de bloques.
+- `.qs_itimelimit`. Límite del temporizador de inodos.
+- `.qs_rtbtimelimit`. Límite del temporizador de bloques de tiempo real (RT).
+- `.qs_bwarnlimit`. Número máximo de advertencias.
+- `.qs_iwarnlimit`. Número máximo de advertencias.
 
-: No hay número de nodo.
+### struct `fs_qfilestat`
 
-`.qfs_nblks`
-
-: Número de BBs 512-byte-blocks.
-
-`.qfs_nextents`
-
-: Número de extensiones.
+- `.qfs_ino`. Número de inodo.
+- `.qfs_nblks`. Número de bloques básicos (BB) de 512 bytes.
+- `.qfs_nextents`. Número de extensiones (*extents*).
 
 ## Valor de retorno
 
-Vea `quotactl(2)`.
+Véase `quotactl(2)`.
 
 ## Errores
 
-Vea `quotactl(2)`.
+Véase `quotactl(2)`.
 
 ## Estándares
 

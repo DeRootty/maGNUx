@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (18-12-2026):** [370 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 131 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (18-12-2026):** [374 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 127 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -133,7 +133,7 @@
 | [mq_getsetattr.2](mq_getsetattr.md) | [roff](original/mq_getsetattr.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [mremap.2](mremap.md) | [roff](original/mremap.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [msgctl.2](msgctl.md) | [roff](original/msgctl.2) | Borrador automático íntegro |
-| [msgget.2](msgget.md) | [roff](original/msgget.2) | Borrador automático íntegro |
+| [msgget.2](msgget.md) | [roff](original/msgget.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [msgop.2](msgop.md) | [roff](original/msgop.2) | Borrador íntegro; 3 pasajes corregidos en cotejo parcial |
 | [msync.2](msync.md) | [roff](original/msync.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [nanosleep.2](nanosleep.md) | [roff](original/nanosleep.2) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -189,7 +189,7 @@
 | [semget.2](semget.md) | [roff](original/semget.2) | Borrador automático íntegro |
 | [semop.2](semop.md) | [roff](original/semop.2) | Borrador automático íntegro |
 | [send.2](send.md) | [roff](original/send.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
-| [sendfile.2](sendfile.md) | [roff](original/sendfile.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [sendfile.2](sendfile.md) | [roff](original/sendfile.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [sendmmsg.2](sendmmsg.md) | [roff](original/sendmmsg.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [set_mempolicy.2](set_mempolicy.md) | [roff](original/set_mempolicy.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [set_thread_area.2](set_thread_area.md) | [roff](original/set_thread_area.2) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -265,7 +265,7 @@
 | [wait4.2](wait4.md) | [roff](original/wait4.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [write.2](write.md) | [roff](original/write.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [getcwd.3](getcwd.md) | [roff](original/getcwd.3) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
-| [mq_notify.3](mq_notify.md) | [roff](original/mq_notify.3) | Borrador automático íntegro |
+| [mq_notify.3](mq_notify.md) | [roff](original/mq_notify.3) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [mq_open.3](mq_open.md) | [roff](original/mq_open.3) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [mq_receive.3](mq_receive.md) | [roff](original/mq_receive.3) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [mq_send.3](mq_send.md) | [roff](original/mq_send.3) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -469,7 +469,7 @@
 | [Q_SETQUOTA.2const](Q_SETQUOTA.md) | [roff](original/Q_SETQUOTA.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [Q_SYNC.2const](Q_SYNC.md) | [roff](original/Q_SYNC.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [Q_XGETNEXTQUOTA.2const](Q_XGETNEXTQUOTA.md) | [roff](original/Q_XGETNEXTQUOTA.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [Q_XGETQSTAT.2const](Q_XGETQSTAT.md) | [roff](original/Q_XGETQSTAT.2const) | Borrador automático íntegro |
+| [Q_XGETQSTAT.2const](Q_XGETQSTAT.md) | [roff](original/Q_XGETQSTAT.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [Q_XGETQSTATV.2const](Q_XGETQSTATV.md) | [roff](original/Q_XGETQSTATV.2const) | Borrador automático íntegro |
 | [Q_XGETQUOTA.2const](Q_XGETQUOTA.md) | [roff](original/Q_XGETQUOTA.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [Q_XQUOTAOFF.2const](Q_XQUOTAOFF.md) | [roff](original/Q_XQUOTAOFF.2const) | Cotejo directo completo por asistente; revisión humana pendiente |

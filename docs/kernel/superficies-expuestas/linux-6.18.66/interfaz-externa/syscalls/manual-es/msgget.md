@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/msgget.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-028.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 1993, Giorgio Ciucci <giorgio@crcc.it>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/msgget.2`; SHA-256 `6d8443cf92bfac532504e04a5636afa701e
 
 ## Nombre
 
-`msgget` - conseguir un identificador de la cola del mensaje del sistema V
+`msgget` — obtener el identificador de una cola de mensajes de System V
 
 ## Biblioteca
 
@@ -28,93 +28,61 @@ int msgget(key_t key, int msgflg);
 
 ## Descripción
 
-La llamada al sistema `msgget()` devuelve el identificador de la cola del mensaje del Sistema V asociado con el valor del argumento `key`. Puede ser utilizado para obtener el identificador de una cola de mensaje creada previamente (cuando `msgflg` es cero y `key` no tiene el valor `IPC_PRIVATE`), o para crear un nuevo conjunto.
+La llamada al sistema `msgget()` devuelve el identificador de la cola de mensajes de System V asociada al valor de `key`. Permite obtener el identificador de una cola existente (cuando `msgflg` vale cero y `key` difiere de `IPC_PRIVATE`) o crear una cola nueva.
 
-Se crea una nueva cola de mensajes si `key` tiene el valor `IPC_PRIVATE` o `key` no es `IPC_PRIVATE`, no hay cola de mensaje con la tecla dada `key` existe, y `IPC_CREAT` se especifica en `msgflg`.
+Se crea una cola nueva en cualquiera de estos dos casos.
 
-Si `msgflg` especifica tanto `IPC_CREAT` como `IPC_EXCL` y una cola de mensaje ya existe para `key`, entonces `msgget()` falla con `errno` set a `EEXIST`. (Esto es análogo al efecto de la combinación `O_CREAT | O_EXCL` para `open(2)`.)
+- `key` vale `IPC_PRIVATE`.
+- `key` es distinta de `IPC_PRIVATE`, no existe ninguna cola con esa clave y `msgflg` incluye `IPC_CREAT`.
 
-Al crearse, los bits menos significativos del argumento `msgflg` definen los permisos de la cola del mensaje. Estos bits de permiso tienen el mismo formato y semántica que los permisos especificados para el argumento `mode` de `open(2)`. (Los permisos de ejecución no se utilizan.)
+Si `msgflg` incluye tanto `IPC_CREAT` como `IPC_EXCL` y ya existe una cola para `key`, `msgget()` falla y establece `errno` en `EEXIST`. El efecto es análogo al de combinar `O_CREAT | O_EXCL` en `open(2)`.
 
-Si se crea una nueva cola de mensajes, entonces se inicializa la estructura de datos asociada `msqid_ds` (véase `msgctl(2)`) de la siguiente manera:
+Al crear la cola, los bits menos significativos de `msgflg` definen sus permisos. Estos bits tienen el mismo formato y significado que los permisos del argumento `mode` de `open(2)`. Los permisos de ejecución no se utilizan.
 
-•
+Cuando se crea una cola, su estructura `msqid_ds` (véase `msgctl(2)`) se inicializa de la siguiente forma.
 
-: `msg_perm.cuid` y `msg_perm.uid` se establecen a la identificación efectiva del usuario del proceso invocante.
+- `msg_perm.cuid` y `msg_perm.uid` reciben el identificador de usuario efectivo del proceso que llama.
+- `msg_perm.cgid` y `msg_perm.gid` reciben el identificador de grupo efectivo de ese proceso.
+- Los 9 bits menos significativos de `msgflg` se copian en los 9 bits menos significativos de `msg_perm.mode`.
+- `msg_qnum`, `msg_lspid`, `msg_lrpid`, `msg_stime` y `msg_rtime` se ponen a 0.
+- `msg_ctime` toma la hora actual.
+- `msg_qbytes` toma el valor del límite del sistema `MSGMNB`.
 
-•
-
-: `msg_perm.cgid` y `msg_perm.gid` se establecen al grupo efectivo ID del proceso invocante.
-
-•
-
-: Los bits menos significativos 9 de `msg_perm.mode` se fijan en los bits menos significativos 9 de `msgflg`.
-
-•
-
-: `msg_qnum`, `msg_lspid`, `msg_lrpid`, `msg_stime`, y `msg_rtime` se fijan a 0.
-
-•
-
-: `msg_ctime` se establece a la hora actual.
-
-•
-
-: `msg_qbytes` se establece en el límite del sistema `MSGMNB`.
-
-Si la cola de mensaje ya existe los permisos son verificados, y se hace un cheque para ver si está marcada para la destrucción.
+Si la cola ya existe, se verifican los permisos y se comprueba si está marcada para su eliminación.
 
 ## Valor de retorno
 
-En caso de éxito, `msgget()` devuelve el identificador de la cola de mensajes (un entero no negativo). En el fallo, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito, `msgget()` devuelve el identificador de la cola de mensajes, un entero no negativo. En caso de error devuelve -1 y establece `errno` para indicar el error.
 
 ## Errores
 
-`EACCES`
-
-: Existe una cola de mensajes para `key`, pero el proceso invocante no tiene permiso para acceder a la cola, y no tiene la capacidad `CAP_IPC_OWNER` en el espacio de nombres de usuario que gobierna su espacio de nombres `IPC`.
-
-`EEXIST`
-
-: `IPC_CREAT` y `IPC_EXCL` fueron especificados en `msgflg`, pero ya existe una cola de mensaje para `key`.
-
-`ENOENT`
-
-: No hay cola de mensaje para `key` y `msgflg` no especificaron `IPC_CREAT`.
-
-`ENOMEM`
-
-: Hay que crear una cola de mensaje, pero el sistema no tiene suficiente memoria para la nueva estructura de datos.
-
-`ENOSPC`
-
-: Se debe crear una cola de mensajes, pero se superaría el límite del sistema para el número máximo de colas de mensajes (`MSGMNI`).
+- `EACCES`. Existe una cola para `key`, pero el proceso que llama carece tanto de permiso para acceder a ella como de la capacidad `CAP_IPC_OWNER` en el espacio de nombres de usuario que rige su espacio de nombres IPC.
+- `EEXIST`. Se especificaron `IPC_CREAT` e `IPC_EXCL` en `msgflg` y ya existe una cola para `key`.
+- `ENOENT`. No existe una cola para `key` y `msgflg` no incluye `IPC_CREAT`.
+- `ENOMEM`. Hay que crear una cola, pero el sistema carece de memoria suficiente para la nueva estructura de datos.
+- `ENOSPC`. Crear la cola supondría superar el número máximo de colas de mensajes permitido en el sistema (`MSGMNI`).
 
 ## Estándares
 
-`POSIX.1`-2024 `XSI`.
+POSIX.1-2024 XSI.
 
 ## Historia
 
-SVr4, SUSv1, `POSIX.1`2001`XSI`.
+SVr4, SUSv1, POSIX.1-2001 XSI.
 
 ### Linux
 
-Hasta Linux 2.3.20, Linux devolvería `EIDRM` para una `msgget()` en una cola de mensaje programada para la eliminación.
+Hasta Linux 2.3.20, `msgget()` devolvía el error `EIDRM` al operar sobre una cola cuya eliminación estaba programada.
 
 ## Notas
 
-`IPC_PRIVATE` no es un campo de indicador, sino un tipo `key_t`. Si este valor especial se utiliza para `key`, la llamada al sistema ignora todo pero el menor número de 9 bits de `msgflg` y crea una nueva cola de mensaje (en el éxito).
+`IPC_PRIVATE` es un valor especial de tipo `key_t` que se pasa en `key`. No es un indicador de `msgflg`. Con esta clave, la llamada solo tiene en cuenta los 9 bits menos significativos de `msgflg` y, si tiene éxito, crea una cola de mensajes nueva.
 
-A continuación se indica un límite de sistema de recursos de cola de mensajes que afectan a una llamada `msgget()`:
-
-`MSGMNI`
-
-: Limite a nivel de sistema en el número de colas de mensajes. Antes de Linux 3.19, el valor predeterminado de este límite se calculó utilizando una fórmula basada en la memoria del sistema disponible. Desde Linux 3.19, el valor predeterminado es 32,000. En Linux, este límite se puede leer y modificar a través de `/proc/sys/kernel/msgmni`.
+El límite del sistema `MSGMNI` afecta a `msgget()` porque fija el número máximo de colas de mensajes en todo el sistema. Antes de Linux 3.19, el valor predeterminado se calculaba mediante una fórmula basada en la memoria disponible. Desde Linux 3.19 es de 32 000 colas. En Linux se puede consultar y modificar mediante `/proc/sys/kernel/msgmni`.
 
 ## Fallos
 
-La elección de nombre `IPC_PRIVATE` fue quizás desafortunada, `IPC_NEW` mostraría más claramente su función.
+El nombre `IPC_PRIVATE` quizá sea poco acertado. `IPC_NEW` indicaría con mayor claridad su función.
 
 ## Véase también
 
