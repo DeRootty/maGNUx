@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/getitimer.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-025.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 1993, Darren Senn <sinster@scintilla.santa-clara.ca.us>; Copyright 2016, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: Permiso literal FREELY_REDISTRIBUTABLE (original adjunto: modificación y redistribución libres; sin SPDX declarado).
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/getitimer.2`; SHA-256 `9e16d0bd86414191b3e1a2777b18e337
 
 ## Nombre
 
-`getitimer, setitimer` - obtener o establecer valor de un temporizador de intervalos
+`getitimer`, `setitimer` — consultar o establecer el valor de un temporizador de intervalos
 
 ## Biblioteca
 
@@ -30,27 +30,15 @@ int setitimer(int which, const struct itimerval *restrict new_value,
 
 ## Descripción
 
-Estas llamadas al sistema proporcionan acceso a los temporizadores de intervalos, es decir, los temporizadores que inicialmente caducan en algún momento del futuro, y (opcionalmente) a intervalos regulares después de eso. Cuando un temporizador expira, se genera una señal para el proceso invocante, y el temporizador se restablece al intervalo especificado (si el intervalo es no cero).
+Estas llamadas permiten acceder a temporizadores de intervalos, que vencen por primera vez en un momento futuro y después, opcionalmente, a intervalos regulares. Al vencer, el temporizador genera una señal para el proceso invocante y se recarga con el intervalo indicado si este es distinto de cero.
 
-Se proporcionan tres tipos de temporizadores, especificados a través del argumento `which`, cada uno de los cuales cuenta con un reloj diferente y genera una señal diferente en la caducidad del temporizador:
+El argumento `which` selecciona uno de tres tipos de temporizador. Cada uno descuenta tiempo de un reloj distinto y genera una señal diferente en cada vencimiento.
 
-`ITIMER_REAL`
+- `ITIMER_REAL` descuenta tiempo real (tiempo de reloj de pared) y genera `SIGALRM`.
+- `ITIMER_VIRTUAL` descuenta el tiempo de CPU consumido en modo usuario por todos los hilos del proceso y genera `SIGVTALRM`.
+- `ITIMER_PROF` descuenta el tiempo total de CPU, tanto de usuario como de sistema, consumido por todos los hilos del proceso y genera `SIGPROF`. Junto con `ITIMER_VIRTUAL` permite analizar el consumo de CPU del proceso en modo usuario y en modo sistema.
 
-: Este temporizador cuenta en tiempo real (es decir, reloj de pared). En cada caducidad, se genera una señal `SIGALRM`.
-
-`ITIMER_VIRTUAL`
-
-: Este temporizador descuenta el tiempo de CPU en modo usuario consumido por el proceso. (La medición incluye el tiempo de CPU consumido por todos los hilos del proceso.) En cada vencimiento se genera una señal `SIGVTALRM`.
-
-`ITIMER_PROF`
-
-: Este temporizador descuenta el tiempo total de CPU (es decir, tanto de usuario como de sistema) consumido por el proceso. (La medición incluye el tiempo de CPU consumido por todos los hilos del proceso.) En cada vencimiento se genera una señal `SIGPROF`.
-
-: Junto con `ITIMER_VIRTUAL`, este temporizador se puede utilizar para perfilar el usuario y el sistema `CPU` tiempo consumido por el proceso.
-
-Un proceso tiene sólo uno de cada uno de los tres tipos de temporizadores.
-
-Los valores de temporizador se definen por las siguientes estructuras:
+Cada proceso dispone de un solo temporizador de cada tipo. Las siguientes estructuras definen sus valores.
 
 ```
 struct itimerval {
@@ -67,51 +55,46 @@ struct timeval {
 };
 ```
 
-### `getitimer()`
+### getitimer()
 
-La función `getitimer()` coloca el valor actual del temporizador especificado por `which` en el búfer apuntado por `curr_value`.
+`getitimer()` deposita el valor actual del temporizador seleccionado por `which` en el búfer al que apunta `curr_value`.
 
-La subestructura `it_value` se pobla con la cantidad de tiempo restante hasta la siguiente expiración del temporizador especificado. Este valor cambia a medida que el temporizador se recuenta, y se restablecerá a `it_interval` cuando el temporizador expira. Si ambos campos de `it_value` son cero, entonces este temporizador está actualmente desarmado (inactivo).
+La subestructura `it_value` contiene el tiempo restante hasta el próximo vencimiento. Este valor disminuye durante la cuenta atrás y vuelve a tomar el valor de `it_interval` al vencer. Si los dos campos de `it_value` valen cero, el temporizador está desactivado.
 
-La subestructura `it_interval` se pobla con el intervalo de tiempo. Si ambos campos de `it_interval` son cero, entonces este es un temporizador de una sola instantánea (es decir, expira sólo una vez).
+La subestructura `it_interval` contiene el intervalo del temporizador. Si sus dos campos valen cero, el temporizador es de un solo disparo, es decir, vence una sola vez.
 
-### `setitimer()`
+### setitimer()
 
-La función `setitimer()` arma o desarma el temporizador especificado por `which`, estableciendo el temporizador al valor especificado por `new_value`. Si `old_value` no es-`NULL`, el búfer que apunta se utiliza para devolver el valor anterior del temporizador (es decir, la misma información que se devuelve por `getitimer()`).
+`setitimer()` activa o desactiva el temporizador seleccionado por `which` asignándole el valor indicado en `new_value`. Si `old_value` es distinto de `NULL`, el búfer al que apunta recibe el valor anterior del temporizador, con la misma información que devuelve `getitimer()`.
 
-Si el campo en `new_value.it_value` es nozero, el temporizador está armado para expirar inicialmente en el momento especificado. Si ambos campos en `new_value.it_value` son cero, entonces el temporizador es desarmado.
+Si al menos uno de los dos campos de `new_value.it_value` es distinto de cero, el temporizador se activa para vencer por primera vez al cabo del tiempo indicado. Si ambos valen cero, se desactiva.
 
-El campo `new_value.it_interval` especifica el nuevo intervalo para el temporizador; si ambos subcampos son cero, el temporizador es de una sola instantánea.
+`new_value.it_interval` determina el nuevo intervalo del temporizador. Si sus dos subcampos valen cero, el temporizador es de un solo disparo.
 
 ## Valor de retorno
 
-En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
-`EFAULT`
-
-: `new_value`, `old_value`, o `curr_value` no es un puntero válido.
-
-`EINVAL`
-
-: `which` no es uno de `ITIMER_REAL`, `ITIMER_VIRTUAL`, o `ITIMER_PROF`; o (ya Linux 2.6.22) uno de los campos `tv_usec` en la estructura apuntada por `new_value` contiene un valor fuera del rango [0, 999999].
+- `EFAULT`. Alguno de los punteros `new_value`, `old_value` o `curr_value` no es válido.
+- `EINVAL`. `which` no es `ITIMER_REAL`, `ITIMER_VIRTUAL` ni `ITIMER_PROF`, o bien, desde Linux 2.6.22, algún campo `tv_usec` de la estructura a la que apunta `new_value` queda fuera del intervalo [0, 999999].
 
 ## Versiones
 
-Las normas no guardan relación con el significado de la llamada:
+Los estándares no especifican el significado de la siguiente llamada.
 
 ```
 setitimer(which, NULL, &old_value);
 ```
 
-Muchos sistemas (Solaris, los BSD y tal vez otros) tratan esto como equivalente a:
+Muchos sistemas, entre ellos Solaris, los BSD y quizá otros, la consideran equivalente a la siguiente consulta.
 
 ```
 getitimer(which, &old_value);
 ```
 
-En Linux, se trata de equivalir a una llamada en la que los campos `new_value` son cero; es decir, el temporizador está desactivado. No utilice esta falta de Linux: no esportable e innecesario.
+Linux la interpreta como si todos los campos de `new_value` valieran cero, lo que desactiva el temporizador. Evite esta particularidad de Linux. Es innecesaria y carece de portabilidad.
 
 ## Estándares
 
@@ -119,25 +102,25 @@ Ninguno.
 
 ## Historia
 
-4.2BSD, SVr4, SUSv1, `POSIX.1`-2001. `POSIX.1`-2008 marcado `getitimer()` y `setitimer()` obsoleto, recomendando el uso de los temporizadores `POSIX` `API` (`timer_gettime(2)`, `timer_settime(2)`, etc.) en su lugar. `POSIX.1`-2024 se los quitó.
+4.2BSD, SVr4, SUSv1 y POSIX.1-2001. POSIX.1-2008 declaró obsoletas `getitimer()` y `setitimer()` y recomendó utilizar la API de temporizadores POSIX (`timer_gettime(2)`, `timer_settime(2)`, etc.). POSIX.1-2024 retiró ambas funciones.
 
 ## Notas
 
-Las máquinas nunca expirarán antes del tiempo solicitado, pero pueden expirar un poco (corto) de vez en cuando, lo que depende de la resolución del temporizador del sistema y de la carga del sistema; véase `time(7)`. (Pero véase `BUGS` abajo.) Si el temporizador expira mientras el proceso es activo (siempre es cierto para `ITIMER_VIRTUAL`), la señal será entregada inmediatamente cuando se genere.
+Los temporizadores nunca vencen antes del instante solicitado, aunque pueden vencer un poco después según la resolución del temporizador del sistema y la carga del sistema (véase `time(7)`). Véase también Fallos. Si el temporizador vence mientras el proceso está activo, como ocurre siempre con `ITIMER_VIRTUAL`, la señal se entrega en cuanto se genera.
 
-Un niño creado a través de `fork(2)` no hereda los temporizadores de intervalo de su padre. Los temporizadores intervalorales se conservan a través de un `execve(2)`.
+Un hijo creado mediante `fork(2)` no hereda los temporizadores de intervalos de su padre. Estos temporizadores se conservan al ejecutar `execve(2)`.
 
-`POSIX.1` deja la interacción entre `setitimer()` y las tres interfaces `alarm(2)`, `sleep(3)`, y `usleep(3)` no especificada.
+POSIX.1 deja sin especificar la interacción de `setitimer()` con `alarm(2)`, `sleep(3)` y `usleep(3)`.
 
 ## Fallos
 
-La generación y entrega de una señal son distintas, y sólo una instancia de cada una de las señales enumeradas anteriormente puede estar pendiente de un proceso. Bajo carga muy pesada, un temporizador `ITIMER_REAL` puede expirar antes de que la señal de una caducidad anterior haya sido entregada. La segunda señal en tal evento se perderá.
+La generación y la entrega de una señal son sucesos distintos. Para cada proceso solo puede quedar pendiente una instancia de cada señal enumerada anteriormente. Con una carga muy elevada, un temporizador `ITIMER_REAL` puede vencer antes de que se haya entregado la señal del vencimiento anterior. En ese caso se pierde la segunda señal.
 
-Antes de Linux 2.6.16, los valores de temporizador están representados en jiffies. Si se hace una solicitud establece un temporizador con un valor cuya representación jiffies excede `MAX_SEC_IN_JIFFIES` (definido en `include/linux/jiffies.h`), entonces el temporizador se trunca silenciosamente a este valor de techo. En Linux/i386 (donde, desde Linux 2.6.13, el jiffy predeterminado es 0.004 segundos), esto significa que el valor de techo para un temporizador es aproximadamente 99.42 días. Desde Linux 2.6.16, el núcleo utiliza una representación interna diferente para los tiempos, y este techo se elimina.
+Antes de Linux 2.6.16, los valores de los temporizadores se representaban en jiffies. Si el valor solicitado, expresado en jiffies, superaba `MAX_SEC_IN_JIFFIES` (definido en `include/linux/jiffies.h`), se truncaba sin aviso a ese máximo. En Linux/i386, donde desde Linux 2.6.13 el jiffy predeterminado es de 0,004 segundos, el límite equivalía aproximadamente a 99,42 días. Desde Linux 2.6.16, el núcleo utiliza otra representación interna del tiempo y se ha eliminado ese límite.
 
-En ciertos sistemas (incluyendo i386), los kernels de Linux antes de Linux 2.6.12 tienen un error que producirá vencimientos de temporizador prematuros de hasta un jiffy bajo algunas circunstancias. Este fallo está fijado en Linux 2.6.12.
+En ciertos sistemas, incluido i386, un fallo de los núcleos anteriores a Linux 2.6.12 podía adelantar el vencimiento hasta un jiffy en determinadas circunstancias. Se corrigió en Linux 2.6.12.
 
-`POSIX.1`-2001 dice que `setitimer()` debe fallar si un `tv_usec` valor se especifica que está fuera del rango [0, 999999]. Sin embargo, hasta e incluyendo Linux 2.6.21, Linux no da un error, pero en cambio silenciosamente ajusta el valor de segundos correspondiente para el temporizador. 2.6.22 a continuación, esta no conformidad se ha reparado: un impropio `tv_usec` valor resultados en un `EINVAL` error.
+Según POSIX.1-2001, `setitimer()` debería fallar si un valor de `tv_usec` queda fuera del intervalo [0, 999999]. Hasta Linux 2.6.21 inclusive, Linux ajustaba sin aviso el valor de segundos correspondiente en vez de indicar un error. Desde Linux 2.6.22 se corrigió esa desviación del estándar y un valor incorrecto de `tv_usec` produce `EINVAL`.
 
 ## Véase también
 
