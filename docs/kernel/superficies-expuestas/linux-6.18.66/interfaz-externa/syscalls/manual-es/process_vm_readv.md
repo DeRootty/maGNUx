@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/process_vm_readv.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-030.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2011, Christopher Yeoh <cyeoh@au1.ibm.com>; Copyright 2012, Mike Frysinger <vapier@gentoo.org>; Copyright 2012, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/process_vm_readv.2`; SHA-256 `0d1ab784210104145d97a01e3
 
 ## Nombre
 
-`process_vm_readv, process_vm_writev` - datos de transferencia entre espacios de dirección de proceso
+`process_vm_readv`, `process_vm_writev` — transferir datos entre espacios de direcciones de procesos
 
 ## Biblioteca
 
@@ -37,7 +37,7 @@ ssize_t process_vm_writev(pid_t pid,
                        unsigned long flags);
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
+Macros de prueba de características requeridas por glibc (véase `feature_test_macros(7)`):
 
 `process_vm_readv()`, `process_vm_writev()`:
 
@@ -49,69 +49,53 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 ## Descripción
 
-Este sistema llama a transferir datos entre el espacio de dirección del proceso invocante ("el proceso local") y el proceso identificado por `pid` ("el proceso remoto"). Los datos se mueven directamente entre los espacios de dirección de los dos procesos, sin pasar por el espacio del núcleo.
+Estas llamadas al sistema transfieren datos entre el espacio de direcciones del proceso que llama (el proceso local) y el del proceso identificado por `pid` (el proceso remoto). Los datos pasan directamente de un espacio de direcciones al otro sin pasar por el espacio del núcleo.
 
-La llamada `process_vm_readv()` del sistema transfiere datos del proceso remoto al proceso local. Los datos que se transferirán son identificados por `remote_iov` y `riovcnt`: `remote_iov` es un puntero a un array que describe los rangos de direcciones en el proceso `pid`, y `riovcnt` especifica el número de elementos en `remote_iov`. Los datos se transfieren a los lugares especificados por `local_iov` y `liovcnt`: `local_iov` es un puntero a un array que describe los rangos de direcciones en el proceso invocante, y `liovcnt` especifica el número de elementos en `local_iov`.
+`process_vm_readv()` transfiere datos del proceso remoto al local. El origen y el destino se describen mediante dos pares de argumentos.
 
-La llamada al sistema `process_vm_writev()` es el contrario de `process_vm_readv()`, transfiere datos del proceso local al proceso remoto. Aparte de la dirección de la transferencia, los argumentos `liovcnt`, `local_iov`, `riovcnt`, y `remote_iov` tienen el mismo significado que para `process_vm_readv()`.
+- `remote_iov` apunta a un vector que describe intervalos de direcciones del proceso `pid`. `riovcnt` indica el número de elementos de ese vector.
+- `local_iov` apunta a un vector que describe los intervalos de direcciones del proceso que llama donde se depositarán los datos. `liovcnt` indica su número de elementos.
 
-Los argumentos `local_iov` y `remote_iov` apuntan a una matriz de estructuras `iovec`, descrita en `iovec(3type)`.
+`process_vm_writev()` transfiere datos en sentido inverso, del proceso local al remoto. Salvo por el sentido de la transferencia, `liovcnt`, `local_iov`, `riovcnt` y `remote_iov` tienen el mismo significado que en `process_vm_readv()`.
 
-Los buffers se procesan en orden de array. Esto significa que `process_vm_readv()` llena completamente `local_iov[0]` antes de proceder a `local_iov[1]`, etc. Asimismo, `remote_iov[0]` es leído completamente antes de proceder a `remote_iov[1]`, etc.
+Los vectores a los que apuntan `local_iov` y `remote_iov` contienen estructuras `iovec`, descritas en `iovec(3type)`.
 
-De igual manera, `process_vm_writev()` escribe todo el contenido de `local_iov[0]` antes de proceder a `local_iov[1]`, y llena completamente `remote_iov[0]` antes de proceder a `remote_iov[1]`.
+Los búferes se procesan en el orden de cada vector. `process_vm_readv()` llena por completo `local_iov[0]` antes de pasar a `local_iov[1]` y así sucesivamente. Del mismo modo, lee todo `remote_iov[0]` antes de pasar a `remote_iov[1]`.
 
-Las longitudes de `remote_iov[i].iov_len` y `local_iov[i].iov_len` no tienen que ser las mismas. Por lo tanto, es posible dividir un único buffer local en múltiples buffers remotos, o viceversa.
+Por su parte, `process_vm_writev()` escribe todo el contenido de `local_iov[0]` antes de pasar a `local_iov[1]` y llena por completo `remote_iov[0]` antes de pasar a `remote_iov[1]`.
 
-El argumento `flags` está actualmente sin usar y debe ser establecido a 0.
+Las longitudes `remote_iov[i].iov_len` y `local_iov[i].iov_len` pueden diferir. Es posible repartir un solo búfer local entre varios búferes remotos y viceversa.
 
-Los valores especificados en los argumentos `liovcnt` y `riovcnt` deben ser inferiores o iguales a `IOV_MAX` (definidos en `<limits.h>` o accesibles a través de la llamada `sysconf(_SC_IOV_MAX)`).
+Actualmente `flags` no se utiliza y debe valer 0.
 
-Los argumentos de cuenta y `local_iov` se revisan antes de realizar cualquier transferencia. Si los conteos son demasiado grandes, o `local_iov` es inválido, o las direcciones se refieren a regiones que son inaccesibles al proceso local, ninguno de los vectores será procesado y un error será devuelto inmediatamente.
+Ni `liovcnt` ni `riovcnt` pueden superar `IOV_MAX`, definido en `<limits.h>` y consultable mediante `sysconf(_SC_IOV_MAX)`.
 
-Obsérvese, sin embargo, que estas llamadas al sistema no comprueban las regiones de memoria del proceso remoto hasta inmediatamente antes de realizar la lectura o escritura. Por consiguiente, puede resultar una lectura o escritura parcial (véase VALOR DE RETORNO) si un elemento de `remote_iov` apunta a una región de memoria inválida del proceso remoto. No se intentarán más lecturas o escrituras después de ese punto. Téngase esto presente al intentar leer datos de longitud desconocida (por ejemplo, cadenas C terminadas en nulo) de un proceso remoto, evitando abarcar varias páginas de memoria (normalmente de 4 KiB) en un solo elemento iovec remoto. (En su lugar, divida la lectura remota en dos elementos de `remote_iov` que se fusionen en una única entrada de escritura `local_iov`. La primera entrada de lectura llega hasta el límite de página y la segunda empieza en el límite de la página siguiente.)
+Antes de iniciar la transferencia se comprueban ambos recuentos y `local_iov`. Si algún recuento es excesivo, `local_iov` no es válido o las direcciones locales designan regiones inaccesibles para el proceso local, se devuelve un error de inmediato sin procesar ninguno de los vectores.
 
-La autorización para leer o escribir a otro proceso se rige por un modo de acceso ptrace `PTRACE_MODE_ATTACH_REALCREDS` check; ver `ptrace(2)`.
+Las regiones de memoria del proceso remoto se comprueban justo antes de cada lectura o escritura. Por tanto, si un elemento de `remote_iov` apunta a una región no válida del proceso remoto, la transferencia puede quedar incompleta (véase el valor de retorno). A partir de ese punto no se intentan más lecturas ni escrituras.
+
+Al leer del proceso remoto datos de longitud desconocida, como cadenas de C terminadas en un carácter nulo, conviene evitar que un único elemento `iovec` remoto abarque varias páginas de memoria (normalmente de 4 KiB). La lectura remota se puede dividir en dos elementos de `remote_iov` que se reúnen en una sola entrada de escritura de `local_iov`. La primera lectura llega hasta el límite de la página y la segunda empieza al comienzo de la página siguiente.
+
+El permiso para leer o escribir en la memoria de otro proceso se determina mediante una comprobación de acceso de `ptrace` en modo `PTRACE_MODE_ATTACH_REALCREDS`. Véase `ptrace(2)`.
 
 ## Valor de retorno
 
-En caso de éxito, `process_vm_readv()` devuelve el número de bytes leídos y `process_vm_writev()` devuelve el número de bytes escritos. Este valor de retorno puede ser inferior al número total de bytes solicitados, si se produjo una lectura/escritura parcial. (Las transferencias parciales se aplican a la granularidad de las páginas en el proceso remoto. Si un elemento remoto `iovec` abarca múltiples páginas, y una de esas páginas es inválida o no residente, los datos pueden ser transferidos de/a las páginas anteriores a la página de fallo, lo que resulta en una transferencia parcial que divide un único elemento `iovec`.) El interlocutor debe comprobar el valor de retorno para determinar si se produjo una lectura/escritura parcial.
+En caso de éxito, `process_vm_readv()` devuelve el número de bytes leídos y `process_vm_writev()` el número de bytes escritos. Si la transferencia fue parcial, el resultado puede ser inferior al total solicitado.
 
-En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
+Las transferencias parciales se producen por páginas del proceso remoto. Si un elemento `iovec` remoto abarca varias páginas y una de ellas no es válida o no está residente en memoria, pueden haberse transferido datos desde o hacia las páginas anteriores al fallo. La transferencia puede quedar incompleta incluso dentro de un mismo elemento `iovec`. Quien llama debe comprobar el valor devuelto para detectar una lectura o escritura parcial.
+
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
-`EFAULT`
-
-: La memoria descrita por `local_iov` está fuera del espacio de dirección accesible del callador.
-
-`EFAULT`
-
-: La memoria descrita por `remote_iov` está fuera del espacio de dirección accesible del proceso `pid`.
-
-`EINVAL`
-
-: La suma de los valores `iov_len` de `local_iov` o `remote_iov` desborda un valor `ssize_t`.
-
-`EINVAL`
-
-: `flags` no es 0.
-
-`EINVAL`
-
-: `liovcnt` o `riovcnt` es demasiado grande.
-
-`ENOMEM`
-
-: No podía asignar memoria para copias internas de las estructuras `iovec`.
-
-`EPERM`
-
-: El callador no tiene permiso para acceder al espacio de dirección del proceso `pid`.
-
-`ESRCH`
-
-: No existe ningún proceso con ID `pid`.
+- `EFAULT`. La memoria descrita por `local_iov` queda fuera del espacio de direcciones accesible del proceso que llama.
+- `EFAULT`. La memoria descrita por `remote_iov` queda fuera del espacio de direcciones accesible del proceso `pid`.
+- `EINVAL`. La suma de los campos `iov_len` de alguno de los vectores, `local_iov` o `remote_iov`, desborda el tipo `ssize_t`.
+- `EINVAL`. `flags` es distinto de 0.
+- `EINVAL`. `liovcnt` o `riovcnt` es demasiado grande.
+- `ENOMEM`. No se pudo reservar memoria para las copias internas de las estructuras `iovec`.
+- `EPERM`. Quien llama carece de permiso para acceder al espacio de direcciones del proceso `pid`.
+- `ESRCH`. No existe ningún proceso con el identificador `pid`.
 
 ## Estándares
 
@@ -123,13 +107,13 @@ Linux 3.2, glibc 2.15.
 
 ## Notas
 
-Las transferencias de datos realizadas por `process_vm_readv()` y `process_vm_writev()` no están garantizadas para ser atómicas de ninguna manera.
+`process_vm_readv()` y `process_vm_writev()` no ofrecen ninguna garantía de atomicidad de las transferencias.
 
-Estas llamadas al sistema fueron diseñadas para permitir el paso rápido de mensajes permitiendo que los mensajes se intercambian con una sola operación de copia (en lugar de la copia doble que se requeriría al utilizar, por ejemplo, memoria compartida o tuberías).
+Estas llamadas se diseñaron para agilizar el paso de mensajes. Permiten intercambiar un mensaje con una sola operación de copia, frente a las dos que se necesitarían, por ejemplo, al usar memoria compartida o tuberías.
 
 ## Ejemplos
 
-La siguiente muestra de código muestra el uso de `process_vm_readv()`. Lee 20 bytes en la dirección `0x10000` desde el proceso con `PID` 10 y escribe el primer 10 bytes en `buf1` y el segundo 10 bytes en `buf2`.
+El ejemplo utiliza `process_vm_readv()` para leer 20 bytes a partir de la dirección `0x10000` del proceso con PID 10. Escribe los primeros 10 bytes en `buf1` y los 10 siguientes en `buf2`.
 
 ```
 #define _GNU_SOURCE

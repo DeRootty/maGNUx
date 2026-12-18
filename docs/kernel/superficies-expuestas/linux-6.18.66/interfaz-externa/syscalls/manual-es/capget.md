@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/capget.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-030.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright, Andrew Morgan <morgan@kernel.org>; Copyright 2006-2008, Michael Kerrisk <tmk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-1.0-or-later](licencias/GPL-1.0-or-later.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/capget.2`; SHA-256 `e2bd9b1c43506c7c71bdbd38c62a6640f7e
 
 ## Nombre
 
-`capget, capset` - set/get capabilities of thread(s)
+`capget`, `capset` — consultar y establecer las capacidades de uno o varios hilos
 
 ## Biblioteca
 
@@ -32,17 +32,17 @@ int syscall(SYS_capset, cap_user_header_t hdrp,
             const cap_user_data_t datap);
 ```
 
-`Note`: glibc no proporciona envolturas para estas llamadas al sistema, lo que requiere el uso de `syscall(2)`.
+**Nota.** glibc no proporciona funciones envoltorio para estas llamadas al sistema, por lo que es necesario utilizar `syscall(2)`.
 
 ## Descripción
 
-Estas dos llamadas de sistema son la interfaz de núcleo bruto para obtener y configurar capacidades de hilo. No sólo son estas llamadas específicas de sistema a Linux, pero el kernel `API` es probable que cambie y use estas llamadas de sistema (en particular el formato de los tipos `cap_user_`_t*) está sujeto a extensión con cada revisión del kernel, pero los programas antiguos seguirán funcionando.
+Estas dos llamadas al sistema constituyen la interfaz directa del núcleo para consultar y modificar las capacidades de los hilos. Son específicas de Linux. Es probable que la API del núcleo cambie y que cada revisión amplíe estas interfaces, en particular el formato de los tipos `cap_user_*_t`. Los programas antiguos seguirán funcionando.
 
-Las interfaces portátiles son `cap_set_proc(3)` y `cap_get_proc(3)`; si es posible, debe utilizar esas interfaces en aplicaciones; véase `NOTES`.
+Siempre que sea posible, las aplicaciones deben utilizar las interfaces portables `cap_set_proc(3)` y `cap_get_proc(3)`. Véanse las notas.
 
-### Datos actuales
+### Detalles de la implementación actual
 
-Ahora que se le ha advertido, algunos detalles del kernel actual. Las estructuras se definen como sigue.
+Con la salvedad anterior, las estructuras del núcleo se definen de la siguiente manera.
 
 ```
 #define _LINUX_CAPABILITY_VERSION_1  0x19980330
@@ -71,65 +71,47 @@ typedef struct __user_cap_data_struct {
 } *cap_user_data_t;
 ```
 
-Los campos `effective`, `permitted` y `inheritable` son máscaras de bit de las capacidades definidas en `capabilities(7)`. Tenga en cuenta que los valores `CAP_`* son índices de bits y necesitan ser desviados antes de ORing en los campos de bits. Para definir las estructuras para pasar a la llamada al sistema, usted tiene que utilizar los nombres `struct __user_cap_header_struct` y `struct __user_cap_data_struct` porque los tipos son sólo punteros.
+Los campos `effective`, `permitted` e `inheritable` son máscaras de bits de las capacidades definidas en `capabilities(7)`. Los valores `CAP_*` son índices de bit. Para incorporar una capacidad a la máscara mediante OR bit a bit, hay que desplazar un bit a la posición correspondiente. Para declarar las estructuras que se pasan a la llamada al sistema deben utilizarse los nombres `struct __user_cap_header_struct` y `struct __user_cap_data_struct`, ya que los nombres definidos mediante `typedef` designan punteros.
 
-Los kernels anteriores a Linux 2.6.25 prefieren 32-bit con la versión `_LINUX_CAPABILITY_VERSION_1`. Linux 2.6.25 agregó 64-bit conjuntos de capacidades, con la versión `_LINUX_CAPABILITY_VERSION_2`. Sin embargo, hubo un `API` glitch, y Linux 2.6.26 agregó `_LINUX_CAPABILITY_VERSION_3` para solucionar el problema.
+Los núcleos anteriores a Linux 2.6.25 prefieren conjuntos de capacidades de 32 bits con la versión `_LINUX_CAPABILITY_VERSION_1`. Linux 2.6.25 incorporó conjuntos de 64 bits con `_LINUX_CAPABILITY_VERSION_2`. Para corregir un problema de la API, Linux 2.6.26 introdujo `_LINUX_CAPABILITY_VERSION_3`.
 
-Tenga en cuenta que las capacidades 64-bit utilizan `datap[0]` y `datap[1]`, mientras que las capacidades 32-bit solo utilizan `datap[0]`.
+Los conjuntos de 64 bits utilizan `datap[0]` y `datap[1]`. Los de 32 bits solo utilizan `datap[0]`.
 
-En los núcleos que soportan las capacidades de archivo (apoyo de capacidades`VFS`), estas llamadas al sistema se comportan ligeramente de forma diferente. Este soporte se agregó como opción en Linux 2.6.24, y se fijó (no opcional) en Linux 2.6.33.
+El comportamiento de estas llamadas varía ligeramente en los núcleos que admiten capacidades de archivo (capacidades del VFS). Esta función se incorporó como opción en Linux 2.6.24 y pasó a ser obligatoria en Linux 2.6.33.
 
-Para `capget()`llamadas, se puede probar las capacidades de cualquier proceso especificando su ID de proceso con el valor de campo `hdrp->pid`.
+Con `capget()` se pueden consultar las capacidades de cualquier proceso indicando su identificador de proceso en `hdrp->pid`. Para más detalles sobre los datos, véase `capabilities(7)`.
 
-Para más información sobre los datos, consulte `capabilities(7)`.
+### Con capacidades del VFS
 
-### Con `VFS` soporte de capacidades
+El VFS utiliza un atributo extendido de archivo (véase `xattr(7)`) para asociar capacidades a los ejecutables. Este modelo de privilegios deja obsoleto el mecanismo del núcleo que permitía a un proceso modificar de forma asíncrona las capacidades de otro. En estos núcleos, `capset()` solo admite en `hdrp->pid` el valor 0 o, de forma equivalente, el valor devuelto por `gettid(2)`.
 
-`VFS` capacidades emplean un atributo extendido de archivo (ver `xattr(7)`) para permitir que las capacidades se anexen a ejecutables. Este modelo de privilegio obsoleta el soporte del kernel para un proceso estableciendo asincrónicamente las capacidades de otro. Es decir, en los núcleos que tienen soporte de capacidades `VFS`, al llamar `capset()`, los únicos valores permitidos para `hdrp->pid` son 0 o, equivalentemente, el valor de retorno por `gettid(2)`.
+### Sin capacidades del VFS
 
-### Sin `VFS` soporte de capacidades
+En núcleos antiguos que carecen de esta función, un hilo con la capacidad `CAP_SETPCAP` puede utilizar `capset()` para modificar tanto sus propias capacidades como las de otros hilos.
 
-En núcleos antiguos que no proporcionan `VFS` Apoyo a las capacidades `capset()` si el que llama tiene el `CAP_SETPCAP` la capacidad, ser utilizado para cambiar no sólo las propias capacidades del callador, sino también las capacidades de otros hilos. La llamada funciona en las capacidades del hilo especificado por el `pid` de la `hdrp` cuando eso no es cero, o en las capacidades del hilo invocante si `pid` es 0. Si `pid` se refiere a un proceso de un solo hilo, entonces `pid` puede ser especificado como un ID de proceso tradicional; operar en un hilo de un proceso multihilo requiere un ID de hilo del tipo devuelto por `gettid(2)`. Para `capset()`, `pid` también puede ser: -1, lo que significa realizar el cambio en todos los hilos excepto el callador y `init(1)`; o un valor inferior a -1, en cuyo caso el cambio se aplica a todos los miembros del grupo de proceso cuyo ID es `-pid`.
+Si `hdrp->pid` es 0, la llamada actúa sobre el hilo que la invoca. En otro caso, actúa sobre el hilo identificado por ese campo. Para un proceso de un solo hilo se puede indicar el identificador de proceso tradicional. Para un hilo de un proceso con varios hilos se necesita un identificador de hilo como el que devuelve `gettid(2)`.
+
+En estos núcleos, `capset()` admite además dos casos especiales para `pid`.
+
+- Con `-1`, el cambio afecta a todos los hilos excepto al que llama y a `init(1)`.
+- Con un valor inferior a `-1`, el cambio afecta a todos los miembros del grupo de procesos cuyo identificador es `-pid`.
 
 ## Valor de retorno
 
-En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
-Las llamadas fallan con el error `EINVAL`, y se establece el campo `version` de `hdrp` al valor preferido del kernel de `_LINUX_CAPABILITY_VERSION_?` cuando se especifica un valor `version` no soportado. De esta manera, se puede probar cuál es la revisión de la capacidad preferida actual.
+Si se indica una versión no admitida, las llamadas fallan con `EINVAL` y escriben en `hdrp->version` el valor `_LINUX_CAPABILITY_VERSION_?` que prefiere el núcleo. Así se puede averiguar qué versión del formato de capacidades prefiere el núcleo actual.
 
 ## Errores
 
-`EFAULT`
-
-: Mala dirección de memoria. `hdrp` no debe ser `NULL`. `datap` puede ser `NULL` sólo cuando el usuario está tratando de determinar el formato de versión de la capacidad preferida soportado por el kernel.
-
-`EINVAL`
-
-: Uno de los argumentos fue inválido.
-
-`EPERM`
-
-: Se intentó añadir una capacidad al conjunto permitido, o establecer una capacidad en el conjunto efectivo que no está en el conjunto permitido.
-
-`EPERM`
-
-: Se intentó añadir una capacidad al conjunto hereditario, y tampoco:
-
-•
-
-: esa capacidad no estaba en el conjunto de atado del callador; o
-
-•
-
-: la capacidad no estaba en el set permitido del callador y el callador carecía de la capacidad `CAP_SETPCAP` en su conjunto efectivo.
-
-`EPERM`
-
-: El callador intentó usar `capset()` para modificar las capacidades de un hilo aparte de sí mismo, pero carecía de privilegio suficiente. `VFS` capacidades, esto nunca se permite. Para los núcleos que faltan `VFS` apoyo, el `CAP_SETPCAP` (Un error en los núcleos antes de Linux 2.6.11 significa que este error también podría ocurrir si un hilo sin esta capacidad trató de cambiar sus propias capacidades especificando el `pid` el valor de retorno por el `getpid(2)`) en lugar de 0.)
-
-`ESRCH`
-
-: No hay tal hilo.
+- `EFAULT`. Dirección de memoria incorrecta. `hdrp` no puede ser `NULL`. Solo se permite que `datap` sea `NULL` cuando se intenta averiguar qué versión del formato de capacidades prefiere el núcleo.
+- `EINVAL`. Uno de los argumentos no es válido.
+- `EPERM`. Se intentó añadir una capacidad al conjunto permitido o activar en el conjunto efectivo una capacidad ausente del conjunto permitido.
+- `EPERM`. Se intentó añadir una capacidad al conjunto heredable y se cumplía alguna de estas condiciones.
+  - La capacidad quedaba fuera del conjunto límite (*bounding set*) del hilo que llama.
+  - La capacidad faltaba en el conjunto permitido del hilo y este carecía de `CAP_SETPCAP` en su conjunto efectivo.
+- `EPERM`. El hilo intentó modificar con `capset()` las capacidades de otro hilo sin privilegios suficientes. En núcleos con capacidades del VFS esta operación siempre está prohibida. En los que carecen de ellas se requiere `CAP_SETPCAP`. Debido a un fallo anterior a Linux 2.6.11, un hilo sin esta capacidad también podía recibir este error al intentar cambiar sus propias capacidades si indicaba en `pid` un valor distinto de 0 (el devuelto por `getpid(2)`) en vez de 0.
+- `ESRCH`. El hilo indicado no existe.
 
 ## Estándares
 
@@ -137,9 +119,7 @@ Linux.
 
 ## Notas
 
-La interfaz portátil a las funciones de consulta y configuración de la capacidad es proporcionada por la biblioteca `libcap` y está disponible aquí:
-
-<`http://git.kernel.org/cgit/linux/kernel/git/morgan/libcap.git`>
+La biblioteca [libcap](http://git.kernel.org/cgit/linux/kernel/git/morgan/libcap.git) proporciona la interfaz portable para consultar y modificar capacidades.
 
 ## Véase también
 

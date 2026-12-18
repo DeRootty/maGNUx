@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/process_madvise.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-030.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2021, Suren Baghdasaryan <surenb@google.com>; Copyright 2021, Minchan Kim <minchan@kernel.org>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/process_madvise.2`; SHA-256 `ea9e23ff5b5225868d932194ba
 
 ## Nombre
 
-`process_madvise` - dar consejos sobre el uso de la memoria a un proceso
+`process_madvise` — dar al núcleo indicaciones sobre el uso de la memoria de un proceso
 
 ## Biblioteca
 
@@ -30,83 +30,47 @@ ssize_t process_madvise(size_t n;
 
 ## Descripción
 
-La llamada al sistema `process_madvise()` se utiliza para dar consejos o direcciones al núcleo sobre los rangos de direcciones de otro proceso o del proceso invocante. Proporciona el asesoramiento para los rangos de direcciones descritos por `iovec` y `n`. El objetivo de dicho consejo es mejorar el rendimiento del sistema o de aplicaciones.
+La llamada al sistema `process_madvise()` proporciona al núcleo indicaciones o instrucciones sobre los intervalos de direcciones de otro proceso o del propio proceso que llama. Los argumentos `iovec` y `n` describen esos intervalos. El objetivo es mejorar el rendimiento del sistema o de la aplicación.
 
-El argumento `pidfd` es un descriptor de archivos `PID` (ver `pidfd_open(2)`) que especifica el proceso al que se debe aplicar el consejo.
+El argumento `pidfd` es un descriptor de archivo de PID (véase `pidfd_open(2)`) que identifica el proceso al que se aplicará la indicación.
 
-El puntero `iovec` apunta a una matriz de estructuras `iovec`, descrita en `iovec(3type)`.
+El puntero `iovec` apunta a un vector de estructuras `iovec`, descritas en `iovec(3type)`. El argumento `n` indica el número de elementos del vector. Su valor no debe superar `IOV_MAX`, definido en `<limits.h>` y consultable mediante `sysconf(_SC_IOV_MAX)`.
 
-`n` especifica el número de elementos en la matriz de estructuras `iovec`. Este valor debe ser inferior o igual a `IOV_MAX` (definido en `<limits.h>` o accesible a través de la llamada `sysconf(_SC_IOV_MAX)`).
+Cuando se actúa sobre otro proceso o se utiliza una versión anterior a Linux 6.13, `advice` debe tomar uno de los valores siguientes, descritos en `madvise(2)`.
 
-Si manipula otro proceso, o antes de Linux 6.13, el argumento `advice` es uno de los siguientes valores:
+- `MADV_COLD`
+- `MADV_COLLAPSE`
+- `MADV_PAGEOUT`
+- `MADV_WILLNEED`
 
-`MADV_COLD`
+Desde Linux 6.13, cuando se actúa sobre el propio proceso que llama, se admite cualquier indicación en `advice`.
 
-: Vea `madvise(2)`.
+El argumento `flags` está reservado para usos futuros y actualmente debe valer 0.
 
-`MADV_COLLAPSE`
+Los argumentos `n` e `iovec` se comprueban antes de aplicar la indicación. Si `n` es demasiado grande o `iovec` no es válido, se devuelve un error de inmediato sin aplicar la indicación a ningún intervalo.
 
-: Vea `madvise(2)`.
+Si un elemento de `iovec` apunta a una región de memoria no válida del proceso remoto, la indicación puede haberse aplicado solo a una parte del vector. El procesamiento se detiene ahí. Véase el apartado sobre el valor de retorno.
 
-`MADV_PAGEOUT`
-
-: Vea `madvise(2)`.
-
-`MADV_WILLNEED`
-
-: Vea `madvise(2)`.
-
-Desde Linux 6.13, cuando se manipula el proceso de convocatoria, se permite cualquier indicador de asesoramiento.
-
-El argumento `flags` está reservado para uso futuro; actualmente, este argumento debe ser especificado como 0.
-
-Los argumentos `n` y `iovec` se revisan antes de aplicar cualquier consejo. Si `n` es demasiado grande, o `iovec` es inválido, entonces un error será devuelto inmediatamente y no se aplicará ningún consejo.
-
-El consejo podría aplicarse a una parte de `iovec` si uno de sus elementos apunta a una región de memoria inválida en el proceso remoto. No se procesarán más elementos más allá de ese punto. (Vea la discusión sobre el asesoramiento parcial en `RETURN` `VALUE`.)
-
-Desde Linux 5.12, el permiso para solicitar asesoramiento a otro proceso se rige por ptrace modo de acceso `PTRACE_MODE_READ_FSCREDS` check (ver `ptrace(2)`); además, debido a las implicaciones de rendimiento de la aplicación del consejo, el callador debe tener la capacidad `CAP_SYS_NICE` (ver `capabilities(7)`).
+Desde Linux 5.12, para aplicar una indicación a otro proceso se comprueba el permiso de acceso de `ptrace` en modo `PTRACE_MODE_READ_FSCREDS` (véase `ptrace(2)`). Además, debido al posible efecto sobre el rendimiento, quien llama debe tener la capacidad `CAP_SYS_NICE` (véase `capabilities(7)`).
 
 ## Valor de retorno
 
-En caso de éxito, `process_madvise()` devuelve el número de bytes aconsejados. Este valor de retorno puede ser inferior al número total de bytes solicitados, si se produce un error después de que algunos elementos `iovec` ya se procesaran. El callador debe comprobar el valor de retorno para determinar si se ha producido un consejo parcial.
+En caso de éxito, `process_madvise()` devuelve el número de bytes a los que se aplicó la indicación. Puede ser inferior al total solicitado si se produjo un error después de procesar algunos elementos de `iovec`. Quien llama debe comprobar el resultado para detectar una aplicación parcial.
 
-En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
-`EBADF`
+- `EBADF`. `pidfd` no es un descriptor de archivo de PID válido.
+- `EFAULT`. La memoria descrita por `iovec` queda fuera del espacio de direcciones accesible del proceso identificado por `pidfd`.
+- `EINVAL`. `flags` es distinto de 0.
+- `EINVAL`. La suma de los campos `iov_len` del vector `iovec` desborda el tipo `ssize_t`.
+- `EINVAL`. `n` es demasiado grande.
+- `ENOMEM`. No se pudo reservar memoria para las copias internas de las estructuras `iovec`.
+- `EPERM`. Quien llama carece de permiso para acceder al espacio de direcciones del proceso identificado por `pidfd`.
+- `ESRCH`. El proceso de destino ya no existe. Ha terminado y ya se ha recogido su estado de terminación.
 
-: `pidfd` no es un descriptor válido de archivos `PID`.
-
-`EFAULT`
-
-: La memoria descrita por `iovec` está fuera del espacio de dirección accesible del proceso a que se refiere `pidfd`.
-
-`EINVAL`
-
-: `flags` no es 0.
-
-`EINVAL`
-
-: La suma de los valores `iov_len` de `iovec` desborda un valor `ssize_t`.
-
-`EINVAL`
-
-: `n` es demasiado grande.
-
-`ENOMEM`
-
-: No podía asignar memoria para copias internas de las estructuras `iovec`.
-
-`EPERM`
-
-: El callador no tiene permiso para acceder al espacio de dirección del proceso `pidfd`.
-
-`ESRCH`
-
-: El proceso objetivo no existe (es decir, ha terminado y se ha esperado).
-
-Vea `madvise(2)` para errores `advice` específicos.
+Para los errores específicos de cada valor de `advice`, véase `madvise(2)`.
 
 ## Estándares
 
@@ -116,10 +80,10 @@ Linux.
 
 Linux 5.10, glibc 2.36.
 
-El soporte para esta llamada al sistema es opcional, dependiendo de la configuración de la opción `CONFIG_ADVISE_SYSCALLS`.
+La disponibilidad de esta llamada al sistema depende de la opción de configuración `CONFIG_ADVISE_SYSCALLS`.
 
-Cuando esta llamada al sistema apareció por primera vez en Linux 5.10, el permiso para solicitar asesoramiento a otro proceso fue completamente gobernado por ptrace modo de acceso `PTRACE_MODE_ATTACH_FSCREDS` check (ver `ptrace(2)`).Este requisito se relajó en Linux 5.12 para que el callador no requiriera el control completo sobre el proceso de destino.
+Cuando se introdujo en Linux 5.10, el permiso para aplicar indicaciones a otro proceso dependía exclusivamente de la comprobación de acceso de `ptrace` en modo `PTRACE_MODE_ATTACH_FSCREDS` (véase `ptrace(2)`). En Linux 5.12 se flexibilizó este requisito para que quien llama pudiera actuar sin tener el control completo del proceso de destino.
 
 ## Véase también
 
-`madvise(2)`, `pidfd_open(2)`, `process_vm_readv(2)`, `process_vm_write(2)`
+`madvise(2)`, `pidfd_open(2)`, `process_vm_readv(2)`, `process_vm_writev(2)`

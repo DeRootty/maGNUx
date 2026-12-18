@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (18-12-2026):** [378 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 123 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (18-12-2026):** [382 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 119 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -23,7 +23,7 @@
 | [bpf.2](bpf.md) | [roff](original/bpf.2) | Borrador automático íntegro |
 | [brk.2](brk.md) | [roff](original/brk.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [cachestat.2](cachestat.md) | [roff](original/cachestat.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [capget.2](capget.md) | [roff](original/capget.2) | Borrador automático íntegro |
+| [capget.2](capget.md) | [roff](original/capget.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [chdir.2](chdir.md) | [roff](original/chdir.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [chmod.2](chmod.md) | [roff](original/chmod.2) | Borrador automático íntegro |
 | [chown.2](chown.md) | [roff](original/chown.2) | Borrador automático íntegro |
@@ -156,8 +156,8 @@
 | [posix_fadvise.2](posix_fadvise.md) | [roff](original/posix_fadvise.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [prctl.2](prctl.md) | [roff](original/prctl.2) | Borrador automático íntegro |
 | [pread.2](pread.md) | [roff](original/pread.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [process_madvise.2](process_madvise.md) | [roff](original/process_madvise.2) | Borrador automático íntegro |
-| [process_vm_readv.2](process_vm_readv.md) | [roff](original/process_vm_readv.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [process_madvise.2](process_madvise.md) | [roff](original/process_madvise.2) | Cotejo directo completo por asistente; revisión humana pendiente |
+| [process_vm_readv.2](process_vm_readv.md) | [roff](original/process_vm_readv.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [ptrace.2](ptrace.md) | [roff](original/ptrace.2) | Borrador íntegro; 4 pasajes corregidos en cotejo parcial |
 | [query_module.2](query_module.md) | [roff](original/query_module.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [quotactl.2](quotactl.md) | [roff](original/quotactl.2) | Borrador automático íntegro |
@@ -181,7 +181,7 @@
 | [sched_setaffinity.2](sched_setaffinity.md) | [roff](original/sched_setaffinity.2) | Borrador automático íntegro |
 | [sched_setattr.2](sched_setattr.md) | [roff](original/sched_setattr.2) | Borrador automático íntegro |
 | [sched_setparam.2](sched_setparam.md) | [roff](original/sched_setparam.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [sched_setscheduler.2](sched_setscheduler.md) | [roff](original/sched_setscheduler.2) | Borrador automático íntegro |
+| [sched_setscheduler.2](sched_setscheduler.md) | [roff](original/sched_setscheduler.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [sched_yield.2](sched_yield.md) | [roff](original/sched_yield.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [seccomp.2](seccomp.md) | [roff](original/seccomp.2) | Borrador íntegro; 3 pasajes corregidos en cotejo parcial |
 | [select.2](select.md) | [roff](original/select.2) | Borrador automático íntegro |
