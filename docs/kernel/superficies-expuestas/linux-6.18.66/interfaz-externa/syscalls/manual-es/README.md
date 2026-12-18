@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (18-12-2026):** [362 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 139 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (18-12-2026):** [366 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 135 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -13,7 +13,7 @@
 | [_llseek.2](_llseek.md) | [roff](original/_llseek.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [accept.2](accept.md) | [roff](original/accept.2) | Borrador automático íntegro |
 | [access.2](access.md) | [roff](original/access.2) | Borrador automático íntegro |
-| [acct.2](acct.md) | [roff](original/acct.2) | Borrador automático íntegro |
+| [acct.2](acct.md) | [roff](original/acct.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [add_key.2](add_key.md) | [roff](original/add_key.2) | Borrador automático íntegro |
 | [adjtimex.2](adjtimex.md) | [roff](original/adjtimex.2) | Borrador automático íntegro |
 | [alarm.2](alarm.md) | [roff](original/alarm.2) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -116,7 +116,7 @@
 | [mbind.2](mbind.md) | [roff](original/mbind.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [membarrier.2](membarrier.md) | [roff](original/membarrier.2) | Borrador automático íntegro |
 | [memfd_create.2](memfd_create.md) | [roff](original/memfd_create.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
-| [memfd_secret.2](memfd_secret.md) | [roff](original/memfd_secret.2) | Borrador automático íntegro |
+| [memfd_secret.2](memfd_secret.md) | [roff](original/memfd_secret.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [migrate_pages.2](migrate_pages.md) | [roff](original/migrate_pages.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [mincore.2](mincore.md) | [roff](original/mincore.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [mkdir.2](mkdir.md) | [roff](original/mkdir.2) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -227,7 +227,7 @@
 | [statmount.2](statmount.md) | [roff](original/statmount.2) | Borrador automático íntegro |
 | [statx.2](statx.md) | [roff](original/statx.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [stime.2](stime.md) | [roff](original/stime.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [swapon.2](swapon.md) | [roff](original/swapon.2) | Borrador automático íntegro |
+| [swapon.2](swapon.md) | [roff](original/swapon.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [symlink.2](symlink.md) | [roff](original/symlink.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [sync.2](sync.md) | [roff](original/sync.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [sync_file_range.2](sync_file_range.md) | [roff](original/sync_file_range.2) | Borrador automático íntegro |
@@ -295,7 +295,7 @@
 | [FICLONE.2const](FICLONE.md) | [roff](original/FICLONE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [FIDEDUPERANGE.2const](FIDEDUPERANGE.md) | [roff](original/FIDEDUPERANGE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [FIONREAD.2const](FIONREAD.md) | [roff](original/FIONREAD.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [FS_IOC_SETFLAGS.2const](FS_IOC_SETFLAGS.md) | [roff](original/FS_IOC_SETFLAGS.2const) | Borrador automático íntegro |
+| [FS_IOC_SETFLAGS.2const](FS_IOC_SETFLAGS.md) | [roff](original/FS_IOC_SETFLAGS.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [FS_IOC_SETFSLABEL.2const](FS_IOC_SETFSLABEL.md) | [roff](original/FS_IOC_SETFSLABEL.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [FUTEX_CMP_REQUEUE_PI.2const](FUTEX_CMP_REQUEUE_PI.md) | [roff](original/FUTEX_CMP_REQUEUE_PI.2const) | Borrador automático íntegro |
 | [FUTEX_CMP_REQUEUE.2const](FUTEX_CMP_REQUEUE.md) | [roff](original/FUTEX_CMP_REQUEUE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |

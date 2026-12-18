@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/FS_IOC_SETFLAGS.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-026.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2017, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/FS_IOC_SETFLAGS.2const`; SHA-256 `6a48e9e8d0881b1f
 
 ## Nombre
 
-`FS_IOC_GETFLAGS, FS_IOC_SETFLAGS` - `ioctl()` operaciones para indicadores de inode
+`FS_IOC_GETFLAGS`, `FS_IOC_SETFLAGS` — operaciones de `ioctl()` para los indicadores de inodo
 
 ## Sinopsis
 
@@ -26,7 +26,7 @@ int ioctl(int fd, FS_IOC_SETFLAGS, const int *attr);
 
 ## Descripción
 
-Varios sistemas de archivos Linux soportan la noción de indicadores inode —atributos que modifican la semántica de archivos y directorios. Estas indicadores pueden ser recuperadas y modificadas usando dos operaciones `ioctl(2)`:
+Varios sistemas de archivos de Linux admiten indicadores de inodo, atributos que modifican la semántica de archivos y directorios. Dos operaciones de `ioctl(2)` permiten consultarlos y modificarlos.
 
 ```
 int attr;
@@ -40,67 +40,26 @@ ioctl(fd, FS_IOC_SETFLAGS, &attr);  /* Update flags for inode
                                        referred to by 'fd' */
 ```
 
-Los comandos `lsattr(1)` y `chattr(1)` shell proporcionan interfaces a estas dos operaciones, permitiendo a un usuario ver y modificar los indicadores de inodo asociadas con un archivo.
+Las órdenes `lsattr(1)` y `chattr(1)` proporcionan interfaces para estas dos operaciones. Permiten al usuario consultar y modificar los indicadores del inodo asociado a un archivo.
 
-Se admiten las siguientes indicadores (seguidas con la correspondiente carta utilizada para indicar el indicador por `lsattr(1)` y `chattr(1)`):
+Junto a cada indicador se muestra la letra que utilizan `lsattr(1)` y `chattr(1)` para representarlo.
 
-`FS_APPEND_FL`a
+- `FS_APPEND_FL` (`a`). El archivo solo puede abrirse con `O_APPEND`. En un directorio impide retirar archivos de él mediante `unlink()`, `rename()` y operaciones similares. La restricción afecta incluso al superusuario. Solo un proceso con la capacidad `CAP_LINUX_IMMUTABLE` puede activar o desactivar este atributo.
+- `FS_COMPR_FL` (`c`). Almacena el archivo comprimido en disco. La mayoría de las implementaciones de los principales sistemas de archivos no admiten este indicador. Una excepción es `btrfs(5)`.
+- `FS_DIRSYNC_FL` (`D`, desde Linux 2.6.0). Escribe de forma síncrona en disco los cambios del directorio. Equivale a la opción `MS_DIRSYNC` de `mount(2)` aplicada a un directorio individual. Solo se admite en directorios.
+- `FS_IMMUTABLE_FL` (`i`). El archivo es inmutable. Ni siquiera el superusuario puede cambiar su contenido ni sus metadatos (permisos, marcas de tiempo, propietario, número de enlaces, etc.). Solo un proceso con la capacidad `CAP_LINUX_IMMUTABLE` puede activar o desactivar este atributo.
+- `FS_JOURNAL_DATA_FL` (`j`). Activa el registro de los datos del archivo en el diario de `ext3(5)` y `ext4(5)`. Si el diario funciona en modo `ordered` o `writeback`, un proceso con la capacidad `CAP_SYS_RESOURCE` puede activar este indicador para registrar las actualizaciones de datos de un archivo concreto.
+- `FS_NOATIME_FL` (`A`). Al acceder al archivo se omite la actualización de la hora de último acceso. Esto puede mejorar el rendimiento de E/S de las aplicaciones que prescinden de la precisión de esa marca de tiempo. El efecto es similar al de `MS_NOATIME` de `mount(2)`, aplicado a un archivo individual.
+- `FS_NOCOW_FL` (`C`, desde Linux 2.6.39). Excluye el archivo de las actualizaciones mediante copia en escritura. Solo surte efecto en sistemas de archivos que admiten ese mecanismo, como Btrfs. Véanse `chattr(1)` y `btrfs(5)`.
+- `FS_NODUMP_FL` (`d`). Excluye el archivo de las copias de seguridad realizadas con `dump(8)`.
+- `FS_NOTAIL_FL` (`t`). Solo se admite en Reiserfs. Desactiva la función que intenta agrupar los archivos pequeños y el fragmento final de los archivos grandes en el mismo bloque de disco que los metadatos del archivo.
+- `FS_PROJINHERIT_FL` (`P`, desde Linux 4.5). Los archivos y subdirectorios heredan el identificador de proyecto del directorio a efectos de cuotas. Solo se aplica a directorios.
+- `FS_SECRM_FL` (`s`). Marca el archivo para su borrado seguro. Ningún sistema de archivos implementa esta función debido a la sorprendente dificultad de borrar de forma segura un archivo de un soporte de almacenamiento.
+- `FS_SYNC_FL` (`S`). Hace síncronas las actualizaciones. En los archivos, todas las escrituras son síncronas, como si el archivo se abriera siempre con `O_SYNC`. En los directorios equivale a `FS_DIRSYNC_FL`.
+- `FS_TOPDIR_FL` (`T`). Marca el directorio para que la estrategia de asignación de bloques de Orlov le dé un tratamiento especial. Véase `chattr(1)` para más detalles. Solo se aplica a directorios y solo surte efecto en ext2, ext3 y ext4.
+- `FS_UNRM_FL` (`u`). Permite recuperar el archivo si se borra. Ningún sistema de archivos implementa esta función, pues es posible implementar mecanismos de recuperación de archivos fuera del núcleo.
 
-: El archivo se puede abrir solamente con el indicador `O_APPEND`. Si se aplica a un directorio, prohíbe eliminar archivos del directorio (a través de `unlink()`, `rename()` y similares). (Esta restricción se aplica incluso al superusuario.) Sólo un proceso privilegiado (`CAP_LINUX_IMMUTABLE`) puede establecer o limpiar este atributo.
-
-`FS_COMPR_FL`'c
-
-: Almacene el archivo en formato comprimido en disco. Esta indicador no está soportada por la mayoría de las implementaciones del sistema de archivos principales; una excepción es `btrfs(5)`.
-
-`FS_DIRSYNC_FL` 'D' (desde Linux 2.6.0)
-
-: Escribe cambios de directorio sincronizadamente en el disco. Esta indicador proporciona semántica equivalente a la opción `mount(2)` `MS_DIRSYNC`, pero en una base por directorio. Esta indicador se puede aplicar sólo a los directorios.
-
-`FS_IMMUTABLE_FL`'i
-
-: El archivo es inmutable: no se permiten cambios en el contenido del archivo o metadatos (permisiones, timetamps, propiedad, conteo de enlaces, etc.). (Esta restricción se aplica incluso al superusuario.) Sólo un proceso privilegiado (`CAP_LINUX_IMMUTABLE`) puede establecer o aclarar este atributo.
-
-`FS_JOURNAL_DATA_FL` 'j'
-
-: Activar la publicación de datos de archivos en `ext3(5)` y `ext4(5)`. En un sistema de archivos que se está publicando en `ordered` o `writeback` modo, un proceso privilegiado (`CAP_SYS_RESOURCE`) puede configurar esta indicador para permitir la publicación de actualizaciones de datos en una base por archivo.
-
-`FS_NOATIME_FL`'A'
-
-: No actualice el archivo el último tiempo de acceso cuando se accede al archivo. Esto puede proporcionar beneficios de rendimiento I/O para aplicaciones que no se preocupan por la exactitud de este timetamp. Esta indicador proporciona funcionalidad similar a el indicador `mount(2)` `MS_NOATIME`, pero en una base per-file.
-
-`FS_NOCOW_FL` 'C' (desde Linux 2.6.39)
-
-: El archivo no estará sujeto a actualizaciones de copia-en-escritura. Esta indicador tiene un efecto sólo en los sistemas de archivos que soportan semántica de copia-en-escritura, como Btrfs. Ver `chattr(1)` y `btrfs(5)`.
-
-`FS_NODUMP_FL`d
-
-: No incluya este archivo en copias de seguridad hechas con `dump(8)`.
-
-`FS_NOTAIL_FL`t
-
-: Esta indicador se soporta sólo en Reiserfs. Desactiva la función de embalaje de cola Reiserfs, que trata de empaquetar pequeños archivos (y el fragmento final de archivos más grandes) en el mismo bloque de disco que los metadatos de archivo.
-
-`FS_PROJINHERIT_FL` 'P' (desde Linux 4.5)
-
-: Inhered the quota project ID. Archivos y subdirectorios heredarán el ID del proyecto del directorio. Esta indicador se puede aplicar sólo a directorios.
-
-`FS_SECRM_FL`s
-
-: Marca el archivo para la eliminación segura. Esta característica no es implementada por ningún sistema de archivos, ya que la tarea de borrar de forma segura un archivo de un medio de grabación es sorprendentemente difícil.
-
-`FS_SYNC_FL` 'S'
-
-: Para los archivos, esto hace que todos escriban sincrónicos (como si todos los abiertos del archivo estuvieran con el indicador `O_SYNC`). Para los directorios, esto tiene el mismo efecto que el indicador `FS_DIRSYNC_FL`.
-
-`FS_TOPDIR_FL`'T'
-
-: Marcar un directorio para tratamiento especial bajo la estrategia de bloqueo de Orlov. Ver `chattr(1)` para detalles. Esta indicador se puede aplicar sólo a directorios y tiene un efecto sólo para ext2, ext3, y ext4.
-
-`FS_UNRM_FL`u'
-
-: Permitir que el archivo no se delegue si se elimina. Esta característica no es implementada por ningún sistema de archivos, ya que es posible implementar mecanismos de recuperación de archivos fuera del núcleo.
-
-En la mayoría de los casos, cuando cualquiera de los indicadores anteriores se establece en un directorio, el indicador es heredada por archivos y subdirectorios creados dentro de ese directorio. Las excepciones incluyen `FS_TOPDIR_FL`, que no es heredable, y `FS_DIRSYNC_FL`, que es heredado sólo por subdirectorios.
+En general, los archivos y subdirectorios creados dentro de un directorio heredan los indicadores que este tenga activados. Entre las excepciones están `FS_TOPDIR_FL`, que no se hereda, y `FS_DIRSYNC_FL`, que solo heredan los subdirectorios.
 
 ## Estándares
 
@@ -108,7 +67,7 @@ Linux.
 
 ## Notas
 
-Para cambiar los indicadores de inodo de un archivo utilizando la operación `FS_IOC_SETFLAGS`, el ID de usuario eficaz del callador debe coincidir con el propietario del archivo, o el callador debe tener la capacidad `CAP_FOWNER`.
+Para modificar los indicadores de inodo de un archivo con `FS_IOC_SETFLAGS`, el identificador de usuario efectivo del proceso que llama debe coincidir con el del propietario del archivo, o bien el proceso debe tener la capacidad `CAP_FOWNER`.
 
 ## Véase también
 

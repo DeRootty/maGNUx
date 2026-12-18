@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/memfd_secret.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-026.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2014, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright 2014, David Herrmann <dh.herrmann@gmail.com>; Copyright 2021, International Business Machines Corp.; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-2.0-or-later](licencias/GPL-2.0-or-later.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/memfd_secret.2`; SHA-256 `cdb9837baf590618a64288b6975ea
 
 ## Nombre
 
-`memfd_secret` - crear un archivo anónimo `RAM` basado en acceso a las regiones secretas de memoria
+`memfd_secret` — crear un archivo anónimo en RAM para acceder a regiones de memoria secreta
 
 ## Biblioteca
 
@@ -27,51 +27,35 @@ Biblioteca C estándar (`libc`, `-lc`)
 int syscall(SYS_memfd_secret, unsigned int flags);
 ```
 
-`Note`: glibc no proporciona envoltura para `memfd_secret()`, necesitando el uso de `syscall(2)`.
+**Nota.** glibc no ofrece una función envoltorio para `memfd_secret()`, por lo que es necesario usar `syscall(2)`.
 
 ## Descripción
 
-`memfd_secret()` crea un anónimo `RAM`-basado archivo y devuelve un descriptor de archivos que se refiere a él. El archivo proporciona una manera de crear y acceder a las regiones de memoria con mayor protección de lo habitual `RAM`- archivos basados y mapas de memoria anónimos. Una vez que todas las referencias abiertas al archivo están cerradas, se libera automáticamente. El tamaño inicial del archivo se establece en 0. Después de la llamada, el tamaño del archivo debe establecerse utilizando `ftruncate(2)`.
+`memfd_secret()` crea un archivo anónimo en RAM y devuelve un descriptor que hace referencia a él. El archivo permite crear y utilizar regiones de memoria con mayor protección que los archivos habituales en RAM y los mapeos anónimos de memoria. Se libera automáticamente cuando se cierran todas las referencias abiertas. Su tamaño inicial es 0. Tras la llamada, se debe fijar el tamaño con `ftruncate(2)`.
 
-Las áreas de memoria que respaldan el archivo creado con `memfd_secret(2)` son visibles solamente a los procesos que tienen acceso al descriptor de archivos. La región de memoria se elimina de las tablas de página del kernel y sólo las tablas de página de los procesos que sostienen el mapa descriptor de archivos la memoria física correspondiente. (Así, las páginas de la región no pueden ser accedidas por el propio núcleo, de modo que, por ejemplo, los punteros de la región no pueden ser pasados a las llamadas al sistema).
+Solo los procesos con acceso al descriptor pueden ver las áreas de memoria que respaldan el archivo creado con `memfd_secret(2)`. La región se retira de las tablas de páginas del núcleo. Únicamente las tablas de páginas de los procesos que poseen el descriptor mapean la memoria física correspondiente. Por ello, el propio núcleo no puede acceder a esas páginas y, por ejemplo, no se pueden pasar punteros a esa región a las llamadas al sistema.
 
-Los siguientes valores pueden ser combinado mediante OR bit a bit en `flags` para controlar el comportamiento de `memfd_secret()`:
+Para controlar el comportamiento de `memfd_secret()` se pueden combinar los siguientes valores en `flags` mediante OR bit a bit.
 
-`FD_CLOEXEC`
+- `FD_CLOEXEC`. Activa el cierre al ejecutar otro programa en el nuevo descriptor. Al ejecutar `execve(2)`, la región se elimina del proceso. Véase la descripción de `O_CLOEXEC` en `open(2)`.
 
-: Establecer el indicador de cerca en el nuevo descriptor de archivos, lo que hace que la región sea eliminada del proceso en `execve(2)`. Ver la descripción de el indicador `O_CLOEXEC` en `open(2)`
+El nuevo descriptor que devuelve `memfd_secret()` hace referencia a un archivo anónimo abierto para lectura y escritura (`O_RDWR`) y tiene activado `O_LARGEFILE`.
 
-Como su valor de retorno, `memfd_secret()` devuelve un nuevo descriptor de archivos que se refiere a un archivo anónimo. Este descriptor de archivo se abre tanto para lectura como para escritura (`O_RDWR`) y `O_LARGEFILE` se establece para el descriptor de archivos.
+Se aplican las reglas habituales de `fork(2)` y `execve(2)`. El proceso hijo creado por `fork(2)` hereda una copia del descriptor que hace referencia al mismo archivo. El descriptor se conserva al ejecutar `execve(2)`, salvo que se haya activado el cierre al ejecutar otro programa.
 
-Con respecto a `fork(2)` y `execve(2)`, la semántica habitual solicita el descriptor de fichero creado por `memfd_secret()`. Una copia del descriptor de fichero es hereditaria por el niño producido por `fork(2)` y se refiere al mismo fichero. El descriptor de fichero se conserva a través de `execve(2)`, a menos que se haya fijado el indicador de close-on-exec.
-
-La región de memoria está bloqueada en la memoria de la misma manera que con `mlock(2)`, de modo que nunca se escribirá en swap, y la hibernación se inhibe durante el tiempo que existan las descripciones `memfd_secret()`. Sin embargo, la implementación de `memfd_secret()` no intentará poblar toda la gama durante la llamada `mmap(2)` que adjunta la región al espacio de dirección del proceso; en lugar, las páginas sólo se asignan en realidad. La cantidad de memoria permitida para los mapas de memoria del descriptor del archivo obedece las mismas reglas que `mlock(2)` y no puede exceder `RLIMIT_MEMLOCK`.
+La región queda fijada en memoria como con `mlock(2)`, por lo que nunca se escribe en el área de intercambio. La hibernación queda inhibida mientras exista alguna descripción de archivo abierto de `memfd_secret()`. Al incorporar la región al espacio de direcciones del proceso mediante `mmap(2)`, la implementación no intenta poblar todo el intervalo. Las páginas se asignan a medida que se producen los correspondientes fallos de página. La cantidad de memoria que se puede mapear mediante el descriptor se rige por las mismas reglas que `mlock(2)` y no puede superar `RLIMIT_MEMLOCK`.
 
 ## Valor de retorno
 
-En caso de éxito, `memfd_secret()` devuelve un nuevo descriptor de archivos. En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
+En caso de éxito, `memfd_secret()` devuelve un nuevo descriptor de archivo. En caso de error devuelve -1 y establece `errno` para indicar el error.
 
 ## Errores
 
-`EINVAL`
-
-: `flags` incluye bits desconocidos.
-
-`EMFILE`
-
-: Se ha alcanzado el límite de procesamiento por número de descriptores de archivos abiertos.
-
-`ENFILE`
-
-: Se ha alcanzado el límite de todo el sistema en el número total de archivos abiertos.
-
-`ENOMEM`
-
-: No había suficiente memoria para crear un nuevo archivo anónimo.
-
-`ENOSYS`
-
-: `memfd_secret()` no se implementa en esta arquitectura, o no se ha habilitado en la línea de comandos del kernel con `secretmem_enable`=1.
+- `EINVAL`. `flags` contiene bits desconocidos.
+- `EMFILE`. Se alcanzó el límite de descriptores de archivo abiertos por proceso.
+- `ENFILE`. Se alcanzó el límite de archivos abiertos en todo el sistema.
+- `ENOMEM`. No había memoria suficiente para crear otro archivo anónimo.
+- `ENOSYS`. `memfd_secret()` no está implementada en esta arquitectura o no se habilitó mediante `secretmem_enable=1` en la línea de órdenes del núcleo.
 
 ## Estándares
 
@@ -81,27 +65,19 @@ Linux.
 
 Linux 5.14.
 
-Antes de Linux 6.5, `memfd_secret()` fue deshabilitado por defecto y sólo disponible si el administrador del sistema lo encendió usando el parámetro del kernel "secretmem.enable=y".
+Antes de Linux 6.5, `memfd_secret()` estaba desactivada de forma predeterminada. Solo estaba disponible si el administrador del sistema la activaba con el parámetro del núcleo `secretmem.enable=y`.
 
 ## Notas
 
-La llamada al sistema `memfd_secret()` está diseñada para permitir un proceso de espacio-usuario para crear una gama de memoria que sea inaccesible para cualquier otro - incluido el kernel. No hay ninguna garantía 100% de que el kernel no pueda acceder a los rangos de memoria respaldados por `memfd_secret()` en cualquier circunstancia, pero sin embargo, es mucho más difícil exfiltar datos de estas regiones.
+`memfd_secret()` está diseñada para que un proceso en espacio de usuario pueda crear un intervalo de memoria inaccesible para los demás, incluido el núcleo. No se garantiza al 100 % que el núcleo sea incapaz de acceder a esas regiones en cualquier circunstancia. Aun así, resulta mucho más difícil extraer datos de ellas.
 
-`memfd_secret()` proporciona las siguientes protecciones:
+`memfd_secret()` ofrece las siguientes protecciones.
 
-•
+- Refuerza la protección contra ataques ROP junto con los demás mecanismos de prevención del núcleo. Al carecer el núcleo de una primitiva para acceder a esta memoria, un ataque ROP con un único fragmento de código (*gadget*) no permite extraer los datos. Harían falta suficientes fragmentos para reconstruir las entradas ausentes de las tablas de páginas. Esto dificulta considerablemente el ataque, sobre todo con otras protecciones como el límite de tamaño de la pila del núcleo y la aleatorización de la disposición del espacio de direcciones.
+- Evita exponer la memoria de un proceso a otros procesos en espacio de usuario. Una vez asignada la región para el mapeo de `memfd_secret()`, el usuario no puede pasarla por accidente al núcleo para que la transmita a otro destino. Sus páginas son inaccesibles mediante el mapeo directo y `get_user_pages` las rechaza.
+- Refuerza la protección ante la explotación de fallos del núcleo. Para acceder a estas áreas desde el núcleo habría que recorrer las tablas de páginas y crear otras nuevas, o iniciar un nuevo proceso privilegiado en espacio de usuario para extraer los secretos mediante `ptrace(2)`.
 
-: Protección mejorada (en conjunto con todos los otros sistemas de prevención de ataques en canal) contra ataques `ROP`. La ausencia de cualquier primitivo en canal para acceder a la memoria respaldada por `memfd_secret()` significa que un-gadget `ROP` ataque no puede funcionar para realizar la exfiltración de datos. El atacante necesita encontrar suficientes `ROP` gadgets para reconstruir las entradas de la página faltantes, que aumenta significativamente la dificultad de la en su lugar.
-
-•
-
-: Prevenir exposiciones de memoria multiproceso de usuario-espacio. Una vez que se asigna una región para una asignación de memoria `memfd_secret()`, el usuario no puede pasar accidentalmente al núcleo para ser transmitido en algún lugar. Las páginas de memoria en esta región no pueden ser accedidas a través del mapa directo y se desagüen en `get_user_pages`.
-
-•
-
-: Difícile contra los defectos del núcleo explotados. Para acceder a las áreas de memoria respaldadas por `memfd_secret()`, un ataque lado del núcleo tendría que caminar las tablas de página y crear nuevas, o desove un nuevo proceso privilegiado de usuario-espacio para realizar secretos de exfiltración usando `ptrace(2)`.
-
-Para evitar posibles fugas de datos de las regiones de memoria respaldadas por `memfd_secret()` de una imagen de hibernación, se evita la hibernación cuando hay usuarios activos `memfd_secret()`.
+Mientras haya usuarios activos de `memfd_secret()`, se impide la hibernación para evitar posibles filtraciones de datos de esas regiones a través de la imagen de hibernación.
 
 ## Véase también
 

@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/swapon.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-026.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 1992, Drew Eckhardt <drew@cs.colorado.edu>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/swapon.2`; SHA-256 `2a94b2cbf9c9a76655ac3783de73d31cf0c
 
 ## Nombre
 
-`swapon, swapoff` - inicio/stop intercambio a fichero/dispositivo
+`swapon`, `swapoff` — activar o desactivar el intercambio en un archivo o dispositivo
 
 ## Biblioteca
 
@@ -29,69 +29,43 @@ int swapoff(const char *path);
 
 ## Descripción
 
-`swapon()` establece la zona de intercambio al dispositivo de archivo o bloque especificado por `path`. `swapoff()` detiene el intercambio al archivo o dispositivo de bloque especificado por `path`.
+`swapon()` activa como área de intercambio el archivo o dispositivo de bloques indicado por `path`. `swapoff()` deja de utilizarlo para el intercambio.
 
-Si el indicador `SWAP_FLAG_PREFER` se especifica en el argumento `swapon()` `swapflags`, la nueva área de intercambio tendrá una prioridad más alta que la predeterminada. La prioridad se codifica dentro de `swapflags` como:
+Si se incluye `SWAP_FLAG_PREFER` en el argumento `swapflags` de `swapon()`, la nueva área tendrá una prioridad superior a la predeterminada. La prioridad se codifica en `swapflags` mediante la expresión siguiente.
 
 ```
 (prio << SWAP_FLAG_PRIO_SHIFT) & SWAP_FLAG_PRIO_MASK
 ```
 
-Si el indicador `SWAP_FLAG_DISCARD` se especifica en el argumento `swapon()` `swapflags`, las páginas de swap liberadas serán descartadas antes de ser reutilizadas, si el dispositivo swap admite la operación de descarte o de trío. (Esto puede mejorar el rendimiento en algunos dispositivos de estado sólido, pero a menudo no lo hace.) Vea también `NOTES`.
+Si se incluye `SWAP_FLAG_DISCARD` en `swapflags` al llamar a `swapon()` y el dispositivo admite la operación de descarte o TRIM, se descartan las páginas de intercambio liberadas antes de reutilizarlas. Esto puede mejorar el rendimiento de algunas unidades de estado sólido, aunque a menudo no lo mejora. Véanse también las notas.
 
-Estas funciones pueden ser utilizadas sólo por un proceso privilegiado (uno con capacidad `CAP_SYS_ADMIN`).
+Solo los procesos privilegiados que tengan la capacidad `CAP_SYS_ADMIN` pueden usar estas funciones.
 
 ### Prioridad
 
-Cada área de intercambio tiene una prioridad, ya sea alta o baja. La prioridad predeterminada es baja. Dentro de las áreas de baja prioridad, las áreas más nuevas son incluso menor prioridad que las áreas de mayor edad.
+Cada área de intercambio tiene prioridad alta o baja. La predeterminada es baja. Entre las áreas de prioridad baja, las más recientes tienen menos prioridad que las antiguas.
 
-Todas las prioridades establecidas con `swapflags` son de alta prioridad, superior a la predeterminada. Pueden tener cualquier valor no negativo elegido por el llamante. Los números superiores significan mayor prioridad.
+Toda prioridad fijada mediante `swapflags` es alta y supera a la predeterminada. El proceso que llama puede elegir cualquier valor no negativo. Cuanto mayor sea el número, mayor será la prioridad.
 
-Las páginas de súbito se asignan de las áreas en orden prioritario, prioridad máxima. En las áreas con diferentes prioridades, se agota una zona de mayor prioridad antes de utilizar una zona de menor prioridad. Si dos o más áreas tienen la misma prioridad, y es la máxima prioridad disponible, las páginas se asignan de forma redonda entre ellas.
+Las páginas de intercambio se asignan por orden de prioridad decreciente. Se agota el área de mayor prioridad antes de utilizar otra de prioridad inferior. Si dos o más áreas comparten la máxima prioridad disponible, las asignaciones se reparten entre ellas por turnos cíclicos (*round-robin*).
 
-En Linux 1.3.6, el núcleo generalmente sigue estas reglas, pero hay excepciones.
+Desde Linux 1.3.6, el núcleo suele seguir estas reglas, aunque hay excepciones.
 
 ## Valor de retorno
 
-En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
-`EBUSY`
-
-: (para `swapon()`) La `path` especificada ya se está utilizando como área de intercambio.
-
-`EINVAL`
-
-: El archivo `path` existe, pero no se refiere a un archivo regular ni a un dispositivo de bloque;
-
-`EINVAL`
-
-: (`swapon()`) La ruta indicada no contiene una firma de intercambio válida o reside en un sistema de archivos en memoria como `tmpfs(5)`.
-
-`EINVAL` (desde Linux 3.4)
-
-: (`swapon()`) Se especificó un valor inválido de indicador en `swapflags`.
-
-`EINVAL`
-
-: (`swapoff()`) `path` no es actualmente una zona de intercambio.
-
-`ENFILE`
-
-: Se ha alcanzado el límite de todo el sistema en el número total de archivos abiertos.
-
-`ENOENT`
-
-: El archivo `path` no existe.
-
-`ENOMEM`
-
-: El sistema no tiene suficiente memoria para empezar a intercambiar.
-
-`EPERM`
-
-: El callador no tiene la capacidad `CAP_SYS_ADMIN`. Alternativamente, el número máximo de archivos de swap ya están en uso; véase `NOTES` abajo.
+- `EBUSY` (`swapon()`). Ya se utiliza `path` como área de intercambio.
+- `EINVAL`. La ruta `path` existe, pero no designa un archivo regular ni un dispositivo de bloques.
+- `EINVAL` (`swapon()`). La ruta indicada carece de una firma de intercambio válida o reside en un sistema de archivos en memoria como `tmpfs(5)`.
+- `EINVAL` (`swapon()`, desde Linux 3.4). Se indicó un valor de indicador no válido en `swapflags`.
+- `EINVAL` (`swapoff()`). En este momento `path` no es un área de intercambio.
+- `ENFILE`. Se alcanzó el límite de archivos abiertos en todo el sistema.
+- `ENOENT`. El archivo indicado por `path` no existe.
+- `ENOMEM`. El sistema carece de memoria suficiente para iniciar el intercambio.
+- `EPERM`. El proceso que llama carece de la capacidad `CAP_SYS_ADMIN` o ya se utiliza el número máximo de archivos de intercambio. Véanse las notas.
 
 ## Estándares
 
@@ -105,9 +79,14 @@ El argumento `swapflags` fue introducido en Linux 1.3.2.
 
 La partición o la ruta debe prepararse con `mkswap(8)`.
 
-Hay un límite superior en el número de archivos de swap que pueden ser utilizados, definido por la constante del núcleo `MAX_SWAPFILES`. Antes de Linux 2.4.10, `MAX_SWAPFILES` tiene el valor 8; ya que Linux 2.4.10, tiene el valor 32. Desde Linux 2.6.18, el límite se disminuye 2 (thus 30), desde Linux 5.19, el límite se disminuye 3 (thus: 29) si el núcleo se construye con el `CONFIG_MIGRATION` opción (que reserva dos entradas de tablas de intercambio para las características de migración de página `mbind(2)` y `migrate_pages(2)`). Desde Linux 2.6.32, el límite se reduce aún más 1 si el núcleo está construido con el `CONFIG_MEMORY_FAILURE` Opción. Desde Linux 5.14, el límite se reduce aún más por 4 si el núcleo se construye con la opción `CONFIG_DEVICE_PRIVATE`. Desde Linux 5.19, el límite se disminuye aún más por 1 si el núcleo se construye con la opción `CONFIG_PTE_MARKER`.
+La constante del núcleo `MAX_SWAPFILES` limita el número de archivos de intercambio que se pueden utilizar. Su valor era 8 antes de Linux 2.4.10 y es 32 desde esa versión. Las opciones de compilación del núcleo pueden reducir el límite.
 
-Se introdujo el disco de páginas de swap en Linux 2.6.29, y luego se hizo condicional en el indicador `SWAP_FLAG_DISCARD` en Linux 2.6.36, que todavía descarta toda la zona de swap cuando se llama `swapon()`, incluso si ese bit de el indicador no está establecido.
+- Con `CONFIG_MIGRATION`, la reducción es de 2 desde Linux 2.6.18 (quedan 30) y de 3 desde Linux 5.19 (quedan 29). El original indica que esta opción reserva dos entradas de la tabla de intercambio para la migración de páginas mediante `mbind(2)` y `migrate_pages(2)`.
+- Con `CONFIG_MEMORY_FAILURE`, se resta además 1 desde Linux 2.6.32.
+- Con `CONFIG_DEVICE_PRIVATE`, se restan además 4 desde Linux 5.14.
+- Con `CONFIG_PTE_MARKER`, se resta además 1 desde Linux 5.19.
+
+Linux 2.6.29 introdujo el descarte de páginas de intercambio. En Linux 2.6.36 pasó a depender del indicador `SWAP_FLAG_DISCARD`. Aun así, esa versión descarta toda el área de intercambio al llamar a `swapon()`, incluso si ese bit está desactivado.
 
 ## Véase también
 
