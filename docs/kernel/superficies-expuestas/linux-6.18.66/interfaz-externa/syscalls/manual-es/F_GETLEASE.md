@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/F_GETLEASE.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-027.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/F_GETLEASE.2const`; SHA-256 `3b32f2e044f1afff68240
 
 ## Nombre
 
-`F_GETLEASE, F_SETLEASE` - arrendamientos
+`F_GETLEASE`, `F_SETLEASE` — arrendamientos de archivos
 
 ## Biblioteca
 
@@ -30,69 +30,56 @@ int fcntl(int fd, F_GETLEASE);
 
 ## Descripción
 
-`F_SETLEASE` y `F_GETLEASE` se utilizan para establecer un nuevo contrato de arrendamiento, y recuperar el contrato de arrendamiento actual, en la descripción de archivo abierta a la que se refiere el descriptor de archivo `fd`. Un contrato de arrendamiento de archivos proporciona un mecanismo por el cual el proceso de mantenimiento del contrato (el "portero de arrendamiento") es notificado (a través de la entrega de una señal) cuando un proceso (el "comparador de salida") intenta `open(2)` o `truncate(2)` el archivo referido por el archivo.
+`F_SETLEASE` permite establecer un nuevo arrendamiento (*lease*) y `F_GETLEASE` permite consultar el arrendamiento vigente en la descripción de archivo abierto a la que hace referencia el descriptor `fd`.
 
-`F_SETLEASE`
+El proceso titular recibe una señal cuando otro proceso intenta abrir el archivo con `open(2)` o truncarlo con `truncate(2)`.
 
-: Establecer o eliminar un contrato de arrendamiento de archivos según cuál de los siguientes valores se especifica en el entero `arg`:
+### F_SETLEASE
 
-`F_RDLCK`
+El valor de la variable entera `arg` determina si se establece o se retira un arrendamiento de archivo.
 
-: Establezca un contrato de arrendamiento de lectura. Esto hará que el proceso invocante sea notificado cuando el archivo se abra para escribir o se trunque. Un contrato de arrendamiento de lectura se puede colocar sólo en un descriptor de archivos que se abre sólo lectura.
+- `F_RDLCK`. Establece un arrendamiento de lectura. Se avisa al proceso que llama cuando se abre el archivo para escritura o se trunca. El descriptor debe haberse abierto en modo de solo lectura.
+- `F_WRLCK`. Establece un arrendamiento de escritura. Se avisa al proceso que llama cuando se abre el archivo para lectura o escritura o se trunca. No puede haber otros descriptores abiertos para ese archivo.
+- `F_UNLCK`. Retira el arrendamiento que mantiene el proceso sobre el archivo.
 
-`F_WRLCK`
+Los arrendamientos están asociados a una descripción de archivo abierto (véase `open(2)`). Los descriptores duplicados, por ejemplo mediante `fork(2)` o `dup(2)`, comparten el mismo arrendamiento. Cualquiera de ellos permite modificarlo o liberarlo. La liberación se produce al indicar explícitamente `F_UNLCK` en cualquiera de esos descriptores o al cerrar el último de ellos.
 
-: Establezca un contrato de arrendamiento de escritura. Esto hará que el callador sea notificado cuando el archivo se abra para la lectura o escritura o se trunque. Un contrato de arrendamiento de escritura puede ser colocado en un archivo sólo si no hay otros descriptores de archivo abierto para el archivo.
+Solo se admiten arrendamientos sobre archivos regulares. Un proceso sin privilegios solo puede establecer un arrendamiento sobre un archivo cuyo UID de propietario coincida con el UID que el proceso utiliza para las operaciones del sistema de archivos. Con la capacidad `CAP_LEASE` puede hacerlo sobre cualquier archivo.
 
-`F_UNLCK`
+### F_GETLEASE
 
-: Retire nuestro contrato de arrendamiento del archivo.
+La operación devuelve el tipo asociado a `fd`. `F_RDLCK` indica lectura, `F_WRLCK` indica escritura y `F_UNLCK` indica que no hay arrendamiento. Se ignora `arg`.
 
-Los leas están asociados con una descripción de archivo abierta (véase `open(2)`). Esto significa que los descriptores de archivos duplicados (creados por, por ejemplo, `fork(2)` o `dup(2)`) se refieren al mismo contrato de arrendamiento, y este contrato puede ser modificado o liberado utilizando cualquiera de estos descriptores. Además, el contrato de arrendamiento es liberado por una operación explícita `F_UNLCK` en cualquiera de estos descriptores de archivos duplicados, o cuando todos cerrados
+### Ruptura del arrendamiento
 
-Los leas pueden ser sacados sólo en archivos regulares. Un proceso no privatizado puede llevar a cabo un contrato de arrendamiento sólo en un archivo cuyo `UID` (propista) coincide con el sistema de archivos `UID` del proceso. Un proceso con la capacidad `CAP_LEASE` puede llevar a cabo los arrendamientos en archivos arbitrarios.
+Cuando otro proceso efectúa una llamada a `open(2)` o `truncate(2)` incompatible con el arrendamiento que se estableció mediante `F_SETLEASE`, el núcleo bloquea la llamada al sistema de ese proceso y envía al titular una señal (`SIGIO` de forma predeterminada). El titular debe preparar el archivo para el acceso del otro proceso, por ejemplo volcando los búferes de la caché, y después retirar el arrendamiento o reducirlo a lectura.
 
-`F_GETLEASE`
+Para retirar el arrendamiento se utiliza `F_SETLEASE` con `arg` igual a `F_UNLCK`. Si el arrendamiento es de escritura y el otro proceso abre el archivo para lectura, basta con pasar a lectura mediante `F_SETLEASE` con `arg` igual a `F_RDLCK`.
 
-: Indica qué tipo de arrendamiento (lease) está asociado al descriptor de archivo `fd` devolviendo `F_RDLCK`, `F_WRLCK` o `F_UNLCK`, que indican respectivamente un arrendamiento de lectura, uno de escritura o la ausencia de arrendamiento. Se ignora `arg`.
+Si el titular no actúa dentro del número de segundos indicado en `/proc/sys/fs/lease-break-time`, el núcleo impone la retirada o la reducción. Desde que se inicia la ruptura, `F_GETLEASE` devuelve el tipo de destino, `F_RDLCK` o `F_UNLCK`, según lo que sea compatible con la operación solicitada. Así ocurre hasta que el titular efectúa el cambio voluntariamente o el núcleo lo impone al vencer el plazo.
 
-Cuando un proceso (el "comparador de salida") realiza un `open(2)` o `truncate(2)` que conflictos con un contrato de arrendamiento establecido a través de `F_SETLEASE`, la llamada al sistema es bloqueada por el núcleo y el kernel notifica al arrendatario enviando una señal (`SIGIO` por defecto). El titular del contrato debe responder a la recepción de esta señal haciendo cualquier limpieza que sea necesaria en preparación para el archivo para ser accedido por otro proceso (por ejemplo, de caffer down Se retira un contrato de arrendamiento mediante la operación `F_SETLEASE` especificando `arg` como `F_UNLCK`. Si el titular del contrato de arrendamiento tiene actualmente un contrato de arrendamiento de escritura en el archivo, y el rompe-arrendado está abriendo el archivo para la lectura, entonces es suficiente para que el arrendatario reduzca el contrato a un arrendamiento de lectura. Esto se hace mediante la realización de una operación `F_SETLEASE` especificando `arg` como `F_RDLCK`.
+Una vez efectuado el cambio, el núcleo permite que continúe la llamada del proceso que solicitó el acceso si sigue bloqueada.
 
-Si el titular del contrato de arrendamiento no consigue rebajar o eliminar el contrato de arrendamiento dentro del número de segundos especificados en `/proc/sys/fs/lease-break-time`, el kernel elimina o rebaja por la fuerza el contrato de arrendamiento del titular.
+Los demás pasos de la ruptura siguen su curso incluso en los siguientes casos.
 
-Una vez iniciado un contrato de arrendamiento, `F_GETLEASE` devuelve el tipo de arrendamiento objetivo (ya sea `F_RDLCK` o `F_UNLCK`, dependiendo de lo que sería compatible con el rompe-arrendado) hasta que el titular del contrato de arrendamiento reduzca o elimine el contrato de arrendamiento o el kernel lo haga por la fuerza después de que el temporizador de arrendamiento expira.
+- Un manejador de señal interrumpe la llamada a `open(2)` o `truncate(2)` bloqueada. La llamada falla con `EINTR`.
+- Una señal termina el proceso solicitante mientras está bloqueado en `open(2)` o `truncate(2)`.
+- El solicitante indica `O_NONBLOCK` al llamar a `open(2)`. La llamada falla de inmediato con `EWOULDBLOCK`.
 
-Una vez que el contrato de arrendamiento ha sido retirado o rebajado voluntariamente o por la fuerza, y asumiendo que el rompe-arrendado no ha desbloqueado su llamada al sistema, el kernel permite que la llamada al sistema del arrendatario siga adelante.
-
-Si el interruptor de arrendamiento bloqueado `open(2)` o `truncate(2)` es interrumpido por un manipulador de señal, entonces la llamada al sistema falla con el error `EINTR`, pero los otros pasos todavía ocurren como se describe anteriormente. Si el interruptor de arrendamiento es asesinado por una señal mientras bloqueado en `open(2)` o `truncate(2)`, entonces los otros pasos todavía ocurren como se describe anteriormente. Si el rompeordenadores especifica el indicador `O_NONBLOCK` al llamar `open(2)`, la llamada inmediatamente falla con el error `EWOULDBLOCK`, pero los otros pasos todavía ocurren como se describe anteriormente.
-
-La señal predeterminada para notificar al titular del arrendamiento es `SIGIO`, pero puede cambiarse mediante la operación `F_SETSIG` de `fcntl()`. Si se realiza `F_SETSIG` (incluso especificando `SIGIO`) y se establece el manejador con `SA_SIGINFO`, este recibe como segundo argumento una estructura `siginfo_t`, cuyo campo `si_fd` contiene el descriptor del archivo arrendado al que ha accedido otro proceso. (Esto es útil si el invocante tiene arrendamientos sobre varios archivos.)
+La señal predeterminada, `SIGIO`, puede cambiarse mediante la operación `F_SETSIG` de `fcntl()`. Si se utiliza `F_SETSIG`, incluso para especificar `SIGIO`, y se instala el manejador con `SA_SIGINFO`, este recibe como segundo argumento una estructura `siginfo_t`. Su campo `si_fd` contiene el descriptor del archivo sujeto a el arrendamiento al que ha accedido otro proceso. Esto resulta útil cuando el titular mantiene arrendamientos sobre varios archivos.
 
 ## Valor de retorno
 
-`F_GETLEASE`
+`F_GETLEASE` devuelve el tipo de arrendamiento asociado al descriptor de archivo. `F_SETLEASE` devuelve 0.
 
-: Tipo de arrendamiento mantenido en el descriptor de archivos.
-
-`F_SETLEASE`
-
-: Cero.
-
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
-Vea `fcntl(2)`.
+Véase `fcntl(2)`. También pueden producirse los siguientes errores.
 
-Estas operaciones también pueden fallar con los siguientes códigos de error:
-
-`EAGAIN`
-
-: La operación está prohibida porque el archivo está abierto de una manera que entrañe conflictos con el contrato de arrendamiento solicitado.
-
-`EINVAL`
-
-: La operación está prohibida porque el sistema de archivos subyacente no admite arrendamientos, o porque `fd` no representa un archivo regular.
+- `EAGAIN`. El archivo está abierto de modo incompatible con el arrendamiento que se solicita.
+- `EINVAL`. El sistema de archivos subyacente no admite arrendamientos o `fd` no designa un archivo regular.
 
 ## Estándares
 

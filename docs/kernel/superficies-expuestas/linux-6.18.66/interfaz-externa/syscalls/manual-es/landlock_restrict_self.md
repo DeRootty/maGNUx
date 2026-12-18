@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/landlock_restrict_self.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-027.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2017-2020, Mickaël Salaün <mic@digikod.net>; Copyright 2019-2020, ANSSI; Copyright 2021, Microsoft Corp.; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/landlock_restrict_self.2`; SHA-256 `d2e79b7b112c84b1617
 
 ## Nombre
 
-`landlock_restrict_self` - Hacer cumplir un reglamento de Landlock
+`landlock_restrict_self` — aplicar un conjunto de reglas de Landlock
 
 ## Biblioteca
 
@@ -30,76 +30,45 @@ int syscall(SYS_landlock_restrict_self, int ruleset_fd,
 
 ## Descripción
 
-Una vez que un reglamento Landlock se pobla con las reglas deseadas, la llamada `landlock_restrict_self()` sistema impone este reglamento sobre el hilo invocante. Ver `landlock(7)` para una visión global.
+Una vez añadidas las reglas deseadas a un conjunto de reglas de Landlock, la llamada al sistema `landlock_restrict_self()` aplica ese conjunto al hilo que la invoca. Véase `landlock(7)` para una visión general.
 
-Un hilo puede ser restringido con múltiples reglas que se componen juntos para formar el dominio Landlock del hilo. Esto puede ser visto como una pila de reglas pero se implementa de una manera más eficiente. Un dominio sólo puede ser actualizado de tal manera que las limitaciones de cada pasado y futuros reglas compuestas restringen el hilo y sus futuros hijos para toda su vida. Es posible entonces aplicar gradualmente políticas de control de acceso ajustadas con múltiples reglas independientes provenientes de diferentes fuentes (por ejemplo, configuración de sistema de entrada, política de sesión de usuario, política de aplicación integrada). Sin embargo, la mayoría de las aplicaciones sólo deben necesitar una llamada a `landlock_restrict_self()` y deben evitar números arbitrarios de tales llamadas debido al límite de reglas compuestas En lugar de ello, se alienta a los desarrolladores a construir un único reglamento personalizado con múltiples llamadas a `landlock_add_rule(2)`.
+Un hilo puede estar sujeto a varios conjuntos de reglas que se combinan para formar su dominio de Landlock. Puede imaginarse como una pila de conjuntos de reglas, aunque la implementación es más eficiente. El dominio solo puede actualizarse de manera que las restricciones de cada conjunto incorporado, tanto antes como en el futuro, se apliquen durante toda la vida del hilo y de sus futuros hijos.
 
-Para hacer cumplir un reglamento, el callador debe tener la capacidad `CAP_SYS_ADMIN` en su espacio de nombres de usuario, o el hilo debe tener ya el `no_new_privs` bit set. En cuanto a `seccomp(2)`, esto evita escenarios donde los procesos no privilegiados pueden afectar el comportamiento de los niños privilegiados (por ejemplo, debido a binarios set-user-ID). Si ese bit no fue ya establecido por un ancestro de este hilo, el hilo debe hacer
+Así se pueden aplicar gradualmente políticas de control de acceso a medida mediante conjuntos independientes de distintos orígenes, como la configuración del sistema de inicio, la política de sesión del usuario o la política integrada en la aplicación. Para la mayoría de las aplicaciones debería bastar una llamada a `landlock_restrict_self()`. Dado el límite de conjuntos que se pueden combinar, conviene evitar un número arbitrario de llamadas. Se recomienda construir un único conjunto a medida mediante varias llamadas a `landlock_add_rule(2)`.
 
-:
+Para aplicar un conjunto de reglas, el hilo debe tener la capacidad `CAP_SYS_ADMIN` en su espacio de nombres de usuario o tener ya activado el bit `no_new_privs`. Como en `seccomp(2)`, esto evita que procesos sin privilegios alteren el comportamiento de procesos hijos privilegiados, por ejemplo cuando se ejecutan binarios con el bit set-user-ID. Si ningún antecesor del hilo ha activado ese bit de `no_new_privs`, el hilo debe efectuar la llamada siguiente.
 
 ```
 prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0);
     
 ```
 
-`ruleset_fd` es un descriptor de ficheros de las reglas de Landlock obtenido con `landlock_create_ruleset(2)` y totalmente poblado con un conjunto de llamadas a `landlock_add_rule(2)`.
+`ruleset_fd` es el descriptor de un conjunto de reglas de Landlock obtenido mediante `landlock_create_ruleset(2)`. Las reglas se incorporan al conjunto mediante sucesivas llamadas a `landlock_add_rule(2)` hasta completarlo.
 
-Por defecto, el subsistema de auditoría registra los accesos denegados originados por programas que se aíslan a sí mismos. Tales eventos suelen indicar un comportamiento inesperado, como fallos o intentos de explotación. Sin embargo, para evitar un exceso de registros, las solicitudes de acceso denegadas por un dominio no creado por el programa de origen no se registran por defecto. El motivo es que los programas deberían conocer su propio comportamiento, pero no necesariamente el de otros programas. Esta configuración predeterminada es adecuada para la mayoría de los programas que se aíslan. Para casos específicos, los indicadores siguientes permiten modificar ese comportamiento de registro predeterminado.
+De forma predeterminada, el subsistema de auditoría registra las denegaciones de acceso que se originan en programas que se aíslan a sí mismos. Suelen indicar comportamientos inesperados, como fallos o intentos de explotación. Para evitar un volumen excesivo de registros, se omiten de forma predeterminada las denegaciones impuestas por un dominio que no creó el programa que solicitó el acceso. Se espera que los programas conozcan su propio comportamiento, aunque quizá desconozcan el de otros programas. Esta configuración es adecuada para la mayoría de los programas que se aíslan a sí mismos.
 
-Las indicadores `LANDLOCK_RESTRICT_SELF_LOG_SAME_EXEC_OFF` y `LANDLOCK_RESTRICT_SELF_LOG_NEW_EXEC_ON` se aplican al dominio Landlock recién creado.
+Los indicadores siguientes permiten modificar el registro en casos concretos. Los dos primeros se aplican al dominio de Landlock recién creado.
 
-`LANDLOCK_RESTRICT_SELF_LOG_SAME_EXEC_OFF` (desde Landlock `ABI` version 7)
+- `LANDLOCK_RESTRICT_SELF_LOG_SAME_EXEC_OFF` (desde la versión 7 de la ABI de Landlock). Desactiva el registro de accesos denegados al hilo que crea el dominio y a sus hijos mientras sigan ejecutando el mismo código ejecutable, sin una llamada intermedia a `execve(2)`. Está pensado para programas que ejecutan código desconocido sin invocar `execve(2)`, como los intérpretes de scripts. Los programas que solo se aíslan a sí mismos deberían dejar este indicador desactivado para que los usuarios puedan detectar intentos de acceso no autorizado en los registros del sistema.
+- `LANDLOCK_RESTRICT_SELF_LOG_NEW_EXEC_ON` (desde la versión 7 de la ABI de Landlock). Activa el registro de accesos denegados tras una llamada a `execve(2)`. Permite observar los intentos de acceso no autorizado de los nuevos programas ejecutados dentro del dominio creado. Solo se recomienda si se espera que todos los posibles ejecutables del dominio respeten las restricciones de acceso. Un exceso de entradas de auditoría podría dificultar la detección de sucesos críticos.
+- `LANDLOCK_RESTRICT_SELF_LOG_SUBDOMAINS_OFF` (desde la versión 7 de la ABI de Landlock). Desactiva el registro de accesos denegados que se originen en dominios anidados creados por quien llama o por sus descendientes. Para evitar que se oculten sucesos de seguridad importantes, conviene configurarlo en tiempo de ejecución y evitar fijarlo en el código. Es útil para entornos de ejecución de contenedores y herramientas de aislamiento que inician programas que, a su vez, crean dominios de Landlock y podrían generar demasiados registros. A diferencia de `LANDLOCK_RESTRICT_SELF_LOG_SAME_EXEC_OFF`, solo afecta a los futuros dominios anidados y deja intacto el que se está creando. Con `ruleset_fd` igual a -1 permite silenciar los registros de subdominios sin crear un dominio.
 
-: Desactiva la tala de accesos negados originados por el hilo creando el dominio Landlock, así como sus hijos, siempre y cuando continúen ejecutando el mismo código ejecutable (es decir, sin una intervención `execve(2)` llamada). Esto se pretende para programas que ejecutan código desconocido sin invocar `execve(2)`, como intérpretes de script. Programas que solo sandbox en sí no deben establecer esta indicador, por lo que los usuarios pueden ser notificados de intentos de acceso no autorizado.
+El siguiente indicador permite aplicar políticas en procesos con varios hilos.
 
-`LANDLOCK_RESTRICT_SELF_LOG_NEW_EXEC_ON` (desde Landlock `ABI` version 7)
-
-: Permite registrar accesos negados después de una llamada `execve(2)`, que ofrezca visibilidad en intentos de acceso no autorizados por programas recién ejecutados dentro del dominio creado Landlock. Esta indicador se recomienda sólo cuando se espera que todos los posibles ejecutables en el dominio cumplan con las restricciones de acceso, ya que las entradas excesivas de registro de auditoría podrían dificultar la identificación de eventos críticos.
-
-`LANDLOCK_RESTRICT_SELF_LOG_SUBDOMAINS_OFF` (desde Landlock `ABI` version 7)
-
-: Desactiva el registro de accesos denegados originados en dominios Landlock anidados y creados por el invocante o sus descendientes. Este indicador debe ajustarse según la configuración en tiempo de ejecución, no codificarse de forma fija, para evitar suprimir eventos de seguridad importantes. Es útil para entornos de ejecución de contenedores o herramientas de aislamiento que pueden lanzar programas que a su vez crean dominios Landlock y que, de otro modo, podrían generar registros excesivos. A diferencia de `LANDLOCK_RESTRICT_SELF_LOG_SAME_EXEC_OFF`, solo afecta a futuros dominios anidados, no al que se está creando. También puede utilizarse con el valor -1 de `ruleset_fd` para silenciar los registros de subdominios sin crear un dominio.
-
-La siguiente indicador apoya la aplicación de las políticas en los procesos multiteleados:
-
-`LANDLOCK_RESTRICT_SELF_TSYNC` (desde Landlock `ABI` version 8)
-
-: Aplica la nueva configuración de Landlock atópicamente a todos los hilos del proceso actual, incluyendo el dominio Landlock y la configuración de registro. Esto anula la configuración de Landlock de los hilos de hermanos, independientemente de los dominios de Landlock previamente establecidos y configuraciones de registro en esos hilos.
-
-: Si el hilo invocante está funcionando con `no_new_privs`, esta operación permite `no_new_privs` en los hilos de hermano también.
+- `LANDLOCK_RESTRICT_SELF_TSYNC` (desde la versión 8 de la ABI de Landlock). Aplica de forma atómica la nueva configuración de Landlock a todos los hilos del proceso actual, incluidos el dominio y la configuración del registro. Sustituye la configuración de los demás hilos con independencia de los dominios y ajustes de registro que tuvieran antes. Si el hilo que llama tiene activado `no_new_privs`, la operación también lo activa en los demás hilos.
 
 ## Valor de retorno
 
-En caso de éxito, `landlock_restrict_self()` devuelve 0. En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
-`landlock_restrict_self()` puede fallar por las siguientes razones:
-
-`E2BIG`
-
-: El número máximo de reglas compuestas se alcanza para el hilo invocante. Este límite es actualmente 64.
-
-`EBADF`
-
-: `ruleset_fd` no es un descriptor de archivos para el hilo actual.
-
-`EBADFD`
-
-: `ruleset_fd` no es un descriptor de ficheros descriptor de reglas.
-
-`EINVAL`
-
-: Valor inválido en `flags`.
-
-`EOPNOTSUPP`
-
-: El bloqueo de tierra es compatible con el núcleo pero está deshabilitado en el momento de arranque.
-
-`EPERM`
-
-: `ruleset_fd` no tiene acceso a la línea de reglas subyacentes, o el hilo invocante no está funcionando con `no_new_privs`, o no tiene el `CAP_SYS_ADMIN` en su espacio de nombres de usuario.
+- `E2BIG`. El hilo que llama ha alcanzado el número máximo de conjuntos de reglas que se pueden combinar. El límite actual es 64.
+- `EBADF`. `ruleset_fd` no es un descriptor de archivo del hilo actual.
+- `EBADFD`. `ruleset_fd` no es un descriptor de un conjunto de reglas.
+- `EINVAL`. El valor de `flags` no es válido.
+- `EOPNOTSUPP`. El núcleo admite Landlock, pero se desactivó durante el arranque.
+- `EPERM`. Según la enumeración del original, `ruleset_fd` carece de acceso de lectura al conjunto de reglas subyacente, el hilo que llama no tiene activado `no_new_privs` o carece de `CAP_SYS_ADMIN` en su espacio de nombres de usuario.
 
 ## Estándares
 
@@ -111,7 +80,7 @@ Linux 5.13.
 
 ## Ejemplos
 
-Vea `landlock(7)`.
+Véase `landlock(7)`.
 
 ## Véase también
 

@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (18-12-2026):** [366 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 135 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (18-12-2026):** [370 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 131 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -105,7 +105,7 @@
 | [kill.2](kill.md) | [roff](original/kill.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [landlock_add_rule.2](landlock_add_rule.md) | [roff](original/landlock_add_rule.2) | Borrador automático íntegro |
 | [landlock_create_ruleset.2](landlock_create_ruleset.md) | [roff](original/landlock_create_ruleset.2) | Borrador automático íntegro |
-| [landlock_restrict_self.2](landlock_restrict_self.md) | [roff](original/landlock_restrict_self.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
+| [landlock_restrict_self.2](landlock_restrict_self.md) | [roff](original/landlock_restrict_self.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [link.2](link.md) | [roff](original/link.2) | Borrador automático íntegro |
 | [listen.2](listen.md) | [roff](original/listen.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [listmount.2](listmount.md) | [roff](original/listmount.2) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -283,10 +283,10 @@
 | [F_DUPFD.2const](F_DUPFD.md) | [roff](original/F_DUPFD.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [F_GET_RW_HINT.2const](F_GET_RW_HINT.md) | [roff](original/F_GET_RW_HINT.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [F_GET_SEALS.2const](F_GET_SEALS.md) | [roff](original/F_GET_SEALS.2const) | Borrador automático íntegro |
-| [F_GETDELEG.2const](F_GETDELEG.md) | [roff](original/F_GETDELEG.2const) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
+| [F_GETDELEG.2const](F_GETDELEG.md) | [roff](original/F_GETDELEG.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [F_GETFD.2const](F_GETFD.md) | [roff](original/F_GETFD.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [F_GETFL.2const](F_GETFL.md) | [roff](original/F_GETFL.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [F_GETLEASE.2const](F_GETLEASE.md) | [roff](original/F_GETLEASE.2const) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
+| [F_GETLEASE.2const](F_GETLEASE.md) | [roff](original/F_GETLEASE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [F_GETPIPE_SZ.2const](F_GETPIPE_SZ.md) | [roff](original/F_GETPIPE_SZ.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [F_GETSIG.2const](F_GETSIG.md) | [roff](original/F_GETSIG.2const) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [F_NOTIFY.2const](F_NOTIFY.md) | [roff](original/F_NOTIFY.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -305,7 +305,7 @@
 | [FUTEX_REQUEUE.2const](FUTEX_REQUEUE.md) | [roff](original/FUTEX_REQUEUE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [FUTEX_TRYLOCK_PI.2const](FUTEX_TRYLOCK_PI.md) | [roff](original/FUTEX_TRYLOCK_PI.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [FUTEX_UNLOCK_PI.2const](FUTEX_UNLOCK_PI.md) | [roff](original/FUTEX_UNLOCK_PI.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [FUTEX_WAIT_BITSET.2const](FUTEX_WAIT_BITSET.md) | [roff](original/FUTEX_WAIT_BITSET.2const) | Borrador automático íntegro |
+| [FUTEX_WAIT_BITSET.2const](FUTEX_WAIT_BITSET.md) | [roff](original/FUTEX_WAIT_BITSET.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [FUTEX_WAIT_REQUEUE_PI.2const](FUTEX_WAIT_REQUEUE_PI.md) | [roff](original/FUTEX_WAIT_REQUEUE_PI.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [FUTEX_WAIT.2const](FUTEX_WAIT.md) | [roff](original/FUTEX_WAIT.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [FUTEX_WAKE_OP.2const](FUTEX_WAKE_OP.md) | [roff](original/FUTEX_WAKE_OP.2const) | Borrador automático íntegro |
