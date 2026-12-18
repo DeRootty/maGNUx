@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (18-12-2026):** [354 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 147 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (18-12-2026):** [358 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 143 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -159,7 +159,7 @@
 | [process_madvise.2](process_madvise.md) | [roff](original/process_madvise.2) | Borrador automático íntegro |
 | [process_vm_readv.2](process_vm_readv.md) | [roff](original/process_vm_readv.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [ptrace.2](ptrace.md) | [roff](original/ptrace.2) | Borrador íntegro; 4 pasajes corregidos en cotejo parcial |
-| [query_module.2](query_module.md) | [roff](original/query_module.2) | Borrador automático íntegro |
+| [query_module.2](query_module.md) | [roff](original/query_module.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [quotactl.2](quotactl.md) | [roff](original/quotactl.2) | Borrador automático íntegro |
 | [read.2](read.md) | [roff](original/read.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [readahead.2](readahead.md) | [roff](original/readahead.2) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -293,7 +293,7 @@
 | [FAT_IOCTL_GET_VOLUME_ID.2const](FAT_IOCTL_GET_VOLUME_ID.md) | [roff](original/FAT_IOCTL_GET_VOLUME_ID.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [FAT_IOCTL_SET_ATTRIBUTES.2const](FAT_IOCTL_SET_ATTRIBUTES.md) | [roff](original/FAT_IOCTL_SET_ATTRIBUTES.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [FICLONE.2const](FICLONE.md) | [roff](original/FICLONE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [FIDEDUPERANGE.2const](FIDEDUPERANGE.md) | [roff](original/FIDEDUPERANGE.2const) | Borrador automático íntegro |
+| [FIDEDUPERANGE.2const](FIDEDUPERANGE.md) | [roff](original/FIDEDUPERANGE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [FIONREAD.2const](FIONREAD.md) | [roff](original/FIONREAD.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [FS_IOC_SETFLAGS.2const](FS_IOC_SETFLAGS.md) | [roff](original/FS_IOC_SETFLAGS.2const) | Borrador automático íntegro |
 | [FS_IOC_SETFSLABEL.2const](FS_IOC_SETFSLABEL.md) | [roff](original/FS_IOC_SETFSLABEL.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -364,7 +364,7 @@
 | [KEYCTL_GET_KEYRING_ID.2const](KEYCTL_GET_KEYRING_ID.md) | [roff](original/KEYCTL_GET_KEYRING_ID.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [KEYCTL_GET_PERSISTENT.2const](KEYCTL_GET_PERSISTENT.md) | [roff](original/KEYCTL_GET_PERSISTENT.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [KEYCTL_GET_SECURITY.2const](KEYCTL_GET_SECURITY.md) | [roff](original/KEYCTL_GET_SECURITY.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [KEYCTL_INSTANTIATE.2const](KEYCTL_INSTANTIATE.md) | [roff](original/KEYCTL_INSTANTIATE.2const) | Borrador automático íntegro |
+| [KEYCTL_INSTANTIATE.2const](KEYCTL_INSTANTIATE.md) | [roff](original/KEYCTL_INSTANTIATE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [KEYCTL_INVALIDATE.2const](KEYCTL_INVALIDATE.md) | [roff](original/KEYCTL_INVALIDATE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [KEYCTL_JOIN_SESSION_KEYRING.2const](KEYCTL_JOIN_SESSION_KEYRING.md) | [roff](original/KEYCTL_JOIN_SESSION_KEYRING.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [KEYCTL_LINK.2const](KEYCTL_LINK.md) | [roff](original/KEYCTL_LINK.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -447,7 +447,7 @@
 | [PR_SET_SECCOMP.2const](PR_SET_SECCOMP.md) | [roff](original/PR_SET_SECCOMP.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [PR_SET_SECUREBITS.2const](PR_SET_SECUREBITS.md) | [roff](original/PR_SET_SECUREBITS.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [PR_SET_SPECULATION_CTRL.2const](PR_SET_SPECULATION_CTRL.md) | [roff](original/PR_SET_SPECULATION_CTRL.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [PR_SET_SYSCALL_USER_DISPATCH.2const](PR_SET_SYSCALL_USER_DISPATCH.md) | [roff](original/PR_SET_SYSCALL_USER_DISPATCH.2const) | Borrador automático íntegro |
+| [PR_SET_SYSCALL_USER_DISPATCH.2const](PR_SET_SYSCALL_USER_DISPATCH.md) | [roff](original/PR_SET_SYSCALL_USER_DISPATCH.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [PR_SET_TAGGED_ADDR_CTRL.2const](PR_SET_TAGGED_ADDR_CTRL.md) | [roff](original/PR_SET_TAGGED_ADDR_CTRL.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [PR_SET_THP_DISABLE.2const](PR_SET_THP_DISABLE.md) | [roff](original/PR_SET_THP_DISABLE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [PR_SET_TIMERSLACK.2const](PR_SET_TIMERSLACK.md) | [roff](original/PR_SET_TIMERSLACK.2const) | Cotejo directo completo por asistente; revisión humana pendiente |

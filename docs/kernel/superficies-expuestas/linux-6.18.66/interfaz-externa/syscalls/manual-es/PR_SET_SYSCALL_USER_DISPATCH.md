@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/PR_SET_SYSCALL_USER_DISPATCH.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-024.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2021, Gabriel Krisman Bertazi <krisman@collabora.com>; Copyright 2021, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/PR_SET_SYSCALL_USER_DISPATCH.2const`; SHA-256 `68c
 
 ## Nombre
 
-`PR_SET_SYSCALL_USER_DISPATCH` - establecer el mecanismo de envío de usuarios de llamadas de sistema para el hilo invocante
+`PR_SET_SYSCALL_USER_DISPATCH` — configurar para el hilo invocante el despacho de llamadas al sistema en el espacio de usuario
 
 ## Biblioteca
 
@@ -35,65 +35,41 @@ int prctl(PR_SET_SYSCALL_USER_DISPATCH, PR_SYS_DISPATCH_OFF, 0L, 0L, 0L);
 
 ## Descripción
 
-Configurar el mecanismo de despachado de usuarios de Syscall para el hilo invocante. Este mecanismo permite una aplicación para interceptar de forma selectiva las llamadas al sistema para que puedan ser manejadas dentro de la aplicación misma. La interceptación toma la forma de una señal `SIGSYS` dirigida por hilos que se entrega al hilo cuando hace una llamada al sistema. Si se intercepta, la llamada al sistema no es ejecutada por el núcleo.
+Configura el mecanismo Syscall User Dispatch para el hilo invocante. Permite que una aplicación intercepte selectivamente llamadas al sistema para gestionarlas ella misma. La interceptación consiste en entregar una señal `SIGSYS` dirigida al hilo que realiza la llamada. Cuando se intercepta una llamada, el núcleo no la ejecuta.
 
-`PR_SYS_DISPATCH_ON`
+### PR_SYS_DISPATCH_ON
 
-: Permite este mecanismo.
+Activa el mecanismo. A partir de ese momento, las llamadas al sistema se interceptan selectivamente en función de una variable de control proporcionada por el espacio de usuario. Los argumentos `off` y `size` indican, respectivamente, el desplazamiento y el tamaño de una única región contigua de memoria dentro del espacio de direcciones del proceso. Siempre se permite ejecutar las llamadas al sistema realizadas desde esa región, independientemente de la variable de control. Normalmente, la región incluye la zona de memoria que contiene la biblioteca C.
 
-: Una vez habilitado, se interceptarán más llamadas al sistema, dependiendo de una variable de control proporcionada por el espacio de usuario. En este caso, `off` y `size` respectivamente identifican el offset y tamaño de una única región de memoria contigua en el espacio de dirección de proceso desde donde se permiten llamadas al sistema siempre ejecutarse, independientemente de la variable de control. (En teoría, esta área incluiría el área de memoria que contiene la biblioteca C.)
+`switch` apunta a una variable que permite autorizar o bloquear rápidamente la ejecución de llamadas al sistema sin el coste de efectuar otra llamada para reconfigurar Syscall User Dispatch. Se puede asignar a la variable `SYSCALL_DISPATCH_FILTER_BLOCK` para bloquear la ejecución o `SYSCALL_DISPATCH_FILTER_ALLOW` para permitirla temporalmente. El núcleo comprueba el valor a la entrada de cada llamada al sistema. Cualquier valor inesperado provoca en ese momento una señal `SIGSYS` que no se puede capturar y que termina la aplicación.
 
-: `switch` apunta a una variable que es un interruptor rápido para permitir / bloquear la ejecución de llamadas al sistema sin la cabeza de hacer otra llamada al sistema para volver a configurar el despatch de usuario de Syscall. `SYSCALL_DISPATCH_FILTER_BLOCK` para bloquear llamadas al sistema desde la ejecución o `SYSCALL_DISPATCH_FILTER_ALLOW` para permitirles ejecutarlos temporalmente. Este valor es revisado por el núcleo en cada entrada de llamada al sistema, y cualquier valor inesperado elevará un valor inestable `SIGSYS` en ese momento, matando la solicitud.
+Cuando se intercepta una llamada al sistema, el núcleo envía `SIGSYS` al hilo que la originó. La estructura `siginfo_t` asociada a la señal (véase `sigaction(2)`) contiene los siguientes datos.
 
-: Cuando se intercepta una llamada de sistema, el núcleo envía una señal `SIGSYS` dirigida por hilos al hilo de activación. Se establecerán varios campos en la estructura `siginfo_t` (ver `sigaction(2)`) asociada a la señal:
+- `si_signo` contiene `SIGSYS`.
+- `si_call_addr` indica la dirección de la instrucción de llamada al sistema.
+- `si_syscall` y `si_arch` indican qué llamada al sistema se intentó efectuar.
+- `si_code` contiene `SYS_USER_DISPATCH`.
+- `si_errno` vale 0.
 
-•
+El contador de programa queda como si la llamada se hubiera efectuado. Por tanto, ya no apunta a la instrucción de llamada al sistema.
 
-: `si_signo` contendrá `SIGSYS`.
+Cuando el manejador de la señal devuelve el control al núcleo, la llamada finaliza de inmediato y el control vuelve al hilo invocante sin que la llamada se haya ejecutado. Si es necesario, como al emular la llamada en el espacio de usuario, el manejador debería fijar un valor de retorno adecuado modificando el contexto de registros almacenado en su argumento `ucontext`. Véanse `sigaction(2)`, `sigreturn(2)` y `getcontext(3)`.
 
-•
+### PR_SYS_DISPATCH_OFF
 
-: `si_call_addr` mostrará la dirección de la instrucción de llamada al sistema.
+Desactiva Syscall User Dispatch para ese hilo.
 
-•
-
-: `si_syscall` y `si_arch` indicarán qué llamada al sistema fue intentado.
-
-•
-
-: `si_code` contendrá `SYS_USER_DISPATCH`.
-
-•
-
-: `si_errno` se establecerá a 0.
-
-: El contador del programa será como si la llamada al sistema hubiera ocurrido (es decir, el contador del programa no apuntará a la instrucción de llamadas al sistema).
-
-: Cuando el manipulador de señal regrese al núcleo, la llamada al sistema completa inmediatamente y vuelve al hilo invocante, sin ser ejecutado. Si es necesario (es decir, al emular el sistema llama al espacio de usuario)., el manipulador de la señal debe establecer el valor de retorno de llamada al sistema a un valor de cuerda, modificando el contexto de registro almacenado en el espacio de usuario. `ucontext` argumentación del manipulador de señal. `sigaction(2)`, `sigreturn(2)`, y `getcontext(3)` para más información.
-
-`PR_SYS_DISPATCH_OFF`
-
-: El despachador de usuario de Syscall está desactivado para ese hilo.
-
-El ajuste no se conserva a través de `fork(2)`, `clone(2)`, o `execve(2)`.
+La configuración de este mecanismo no se conserva tras `fork(2)`, `clone(2)` ni `execve(2)`.
 
 ## Valor de retorno
 
-En caso de éxito, 0 es devuelto. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
-`EFAULT`
-
-: `switch` es una dirección inválida.
-
-`EINVAL`
-
-: `op` es `PR_SYS_DISPATCH_ON` y el rango de memoria especificado está fuera del espacio de dirección del proceso.
-
-`EINVAL`
-
-: `op` es inválido.
+- `EFAULT`. `switch` es una dirección inválida.
+- `EINVAL`. `op` vale `PR_SYS_DISPATCH_ON` y el intervalo de memoria especificado queda fuera del espacio de direcciones del proceso.
+- `EINVAL`. El valor de `op` no es válido.
 
 ## Estándares
 

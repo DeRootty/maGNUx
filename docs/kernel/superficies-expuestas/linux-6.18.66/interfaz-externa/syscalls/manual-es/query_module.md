@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/query_module.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-024.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 1996, Free Software Foundation, Inc.; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-1.0-or-later](licencias/GPL-1.0-or-later.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/query_module.2`; SHA-256 `e85cc091095ee58be524c0bcdc632
 
 ## Nombre
 
-`query_module` - consulta el núcleo para varias bits relacionadas con módulos
+`query_module` — consultar al núcleo información diversa sobre los módulos
 
 ## Sinopsis
 
@@ -27,33 +27,31 @@ Fuente exacta: `man/man2/query_module.2`; SHA-256 `e85cc091095ee58be524c0bcdc632
 
 ## Descripción
 
-`Note`: Esta llamada al sistema está presente sólo antes de Linux 2.6.
+**Nota.** Esta llamada al sistema solo existe en versiones anteriores a Linux 2.6.
 
-`query_module()` solicita información del kernel sobre módulos cargables. La información devuelta se coloca en el búfer apuntado por `buf`. El callador debe especificar el tamaño de `buf` en `bufsize`. La naturaleza y el formato precisos de la información devuelta dependen de la operación especificada por `which`. Algunas operaciones requieren `name` para identificar un módulo cargado actualmente, algunas permiten `name` ser `NULL` apropiado, indicando el kernel
+`query_module()` solicita al núcleo información sobre los módulos cargables. La información se deposita en el búfer al que apunta `buf`. El invocante debe indicar su tamaño en `bufsize`. La naturaleza y el formato exactos de la información dependen de la operación seleccionada mediante `which`. Algunas operaciones exigen que `name` identifique un módulo cargado en ese momento. Otras admiten `NULL` en `name` para indicar el propio núcleo.
 
-Los siguientes valores se pueden especificar para `which`:
+El argumento `which` admite los siguientes valores.
 
-`0`
+### 0
 
-: Devuelve el éxito, si el kernel admite `query_module()`. Se utiliza para sonda para la disponibilidad de la llamada al sistema.
+La operación tiene éxito si el núcleo admite `query_module()`. Sirve para comprobar si la llamada al sistema está disponible.
 
-`QM_MODULES`
+### QM_MODULES
 
-: Devuelve los nombres de todos los módulos cargados. El búfer devuelto consiste en una secuencia de cadenas delimitadas nula; `ret` se establece en el número de módulos.
+Devuelve los nombres de todos los módulos cargados. El búfer contiene una secuencia de cadenas terminadas en un byte nulo y `ret` recibe el número de módulos.
 
-`QM_DEPS`
+### QM_DEPS
 
-: Devuelve los nombres de todos los módulos utilizados por el módulo indicado. El búfer devuelto consiste en una secuencia de cadenas de duración nula; `ret` se establece en el número de módulos.
+Devuelve los nombres de todos los módulos que utiliza el módulo indicado. El búfer contiene una secuencia de cadenas terminadas en un byte nulo y `ret` recibe el número de módulos.
 
-`QM_REFS`
+### QM_REFS
 
-: Devuelve los nombres de todos los módulos usando el módulo indicado. Esto es el inverso de `QM_DEPS`. El búfer devuelto consiste en una secuencia de cadenas null-terminated; `ret` se establece en el número de módulos.
+Devuelve los nombres de todos los módulos que utilizan el módulo indicado. Es la relación inversa a `QM_DEPS`. El búfer contiene una secuencia de cadenas terminadas en un byte nulo y `ret` recibe el número de módulos.
 
-`QM_SYMBOLS`
+### QM_SYMBOLS
 
-: Devuelve los símbolos y valores exportados por el núcleo o el módulo indicado. El búfer devuelto es una serie de estructuras del siguiente formulario
-
-:
+Devuelve los símbolos y valores exportados por el núcleo o por el módulo indicado. El búfer contiene un vector de estructuras con la siguiente forma.
 
 ```
 struct module_symbol {
@@ -65,13 +63,11 @@ struct module_symbol {
     
 ```
 
-: seguido de cadenas de duración null. El valor de `name` es el offset de caracteres de la cadena relativa al inicio de `buf`; `ret` se establece en el número de símbolos.
+A continuación del vector se encuentran las cadenas terminadas en un byte nulo. El campo `name` indica el desplazamiento de la cadena en caracteres desde el comienzo de `buf`. En `ret` se devuelve el número de símbolos.
 
-`QM_INFO`
+### QM_INFO
 
-: Devuelve información diversa sobre el módulo indicado. El formato de búfer de salida es:
-
-:
+Devuelve información diversa sobre el módulo indicado. El búfer de salida tiene el siguiente formato.
 
 ```
 struct module_info {
@@ -85,33 +81,19 @@ struct module_info {
     
 ```
 
-: `address` es la dirección del kernel en la que reside el módulo, `size` es el tamaño del módulo en bytes, y `flags` es una máscara de `MOD_RUNNING`, `MOD_AUTOCLEAN`, y así sucesivamente, que indica el estado actual del módulo (ver el archivo fuente del kernel de Linux `include/linux/module.h`). `ret` se establece en el tamaño de la estructura `module_info`.
+El campo `address` indica la dirección del núcleo en la que reside el módulo, `size` representa su tamaño en bytes y `flags` es una máscara de indicadores como `MOD_RUNNING` y `MOD_AUTOCLEAN` que describe el estado actual del módulo (véase `include/linux/module.h` en las fuentes de Linux). En `ret` se devuelve el tamaño de la estructura `module_info`.
 
 ## Valor de retorno
 
-En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
-`EFAULT`
-
-: Al menos uno de `name`, `buf`, o `ret` estaba fuera del espacio de dirección accesible del programa.
-
-`EINVAL`
-
-: Invalid `which`; o `name` es `NULL` (indicando "el núcleo"), pero esto no está permitido con el valor especificado de `which`.
-
-`ENOENT`
-
-: No hay módulo por ese `name` existe.
-
-`ENOSPC`
-
-: El tamaño de la búfer era demasiado pequeño. `ret` se fija al tamaño mínimo necesario.
-
-`ENOSYS`
-
-: `query_module()` no es compatible en esta versión del kernel (por ejemplo, Linux 2.6 o posterior).
+- `EFAULT`. Al menos uno de los punteros `name`, `buf` o `ret` se encontraba fuera del espacio de direcciones accesible para el programa.
+- `EINVAL`. El valor de `which` no es válido, o `name` es `NULL` (indica el núcleo) y el valor especificado de `which` no lo permite.
+- `ENOENT`. No existe ningún módulo con el nombre indicado en `name`.
+- `ENOSPC`. El búfer proporcionado era demasiado pequeño. En `ret` se devuelve el tamaño mínimo necesario.
+- `ENOSYS`. Esta versión del núcleo no admite `query_module()`, como ocurre en Linux 2.6 y posteriores.
 
 ## Estándares
 
@@ -119,11 +101,11 @@ Linux.
 
 ## Versiones
 
-Retirado en Linux 2.6.
+La llamada se retiró en Linux 2.6.
 
-Algunas de las informaciones que anteriormente se disponía a través de `query_module()` pueden obtenerse de `/proc/modules`, `/proc/kallsyms`, y los archivos bajo el directorio `/sys/module`.
+Parte de la información que antes proporcionaba `query_module()` se puede obtener en `/proc/modules`, `/proc/kallsyms` y los archivos del directorio `/sys/module`.
 
-La llamada al sistema `query_module()` no es compatible con glibc. No se proporciona ninguna declaración en cabeceras glibc, pero, a través de un quirk de historia, glibc exporta un `ABI` para esta llamada al sistema. Por lo tanto, para utilizar esta llamada al sistema, es suficiente para declarar manualmente la interfaz en su código; alternativamente, puede invocar la llamada al sistema utilizando `syscall(2)`.
+glibc no ofrece soporte para la llamada al sistema `query_module()`. Sus cabeceras no incluyen ninguna declaración, aunque por razones históricas glibc sí exporta una ABI para esta llamada. Por ello, en sistemas que disponen de la llamada, basta con declarar manualmente la interfaz en el código para utilizarla. También se puede invocar mediante `syscall(2)`.
 
 ## Véase también
 

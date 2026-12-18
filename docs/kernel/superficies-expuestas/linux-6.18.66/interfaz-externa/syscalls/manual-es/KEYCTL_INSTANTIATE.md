@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/KEYCTL_INSTANTIATE.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-024.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2016, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright 2016, Eugene Syromyatnikov <evgsyr@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/KEYCTL_INSTANTIATE.2const`; SHA-256 `c11c890d7a365
 
 ## Nombre
 
-`KEYCTL_INSTANTIATE, KEYCTL_INSTANTIATE_IOV, KEYCTL_NEGATE, KEYCTL_REJECT` - funciones clave de instantánea
+`KEYCTL_INSTANTIATE`, `KEYCTL_INSTANTIATE_IOV`, `KEYCTL_NEGATE`, `KEYCTL_REJECT` — funciones de instanciación de claves
 
 ## Biblioteca
 
@@ -41,64 +41,48 @@ long syscall(SYS_keyctl, KEYCTL_REJECT, key_serial_t key,
 
 ## Descripción
 
-`KEYCTL_INSTANTIATE`
+### KEYCTL_INSTANTIATE
 
-: (Positivamente) instantánea una llave no inventante con una carga útil especificada.
+Instancia de forma positiva una clave aún sin instanciar con la carga útil indicada. El argumento `key` identifica la clave. `payload` apunta al búfer que contiene la carga útil y `n` especifica su tamaño.
 
-: La identificación de la clave para ser instantánea se proporciona en `key`.
+Si el tipo de clave lo permite, como sucede con un llavero, `payload` puede ser un puntero nulo y el tamaño del búfer puede ser 0. La operación puede fallar si la carga útil tiene un formato incorrecto o si sus datos no son válidos por cualquier otro motivo.
 
-: La carga útil clave se especifica en el búfer apuntado por `payload`; el tamaño de ese búfer se especifica en `n`.
+Si `keyring` es distinto de cero, la clave instanciada se enlaza al llavero identificado por `keyring` con las mismas restricciones y reglas que en `KEYCTL_LINK(2const)`.
 
-: La carga útil puede ser un puntero nulo y el tamaño del búfer puede ser 0 si esto es compatible con el tipo de clave (por ejemplo, es un llavero).
+El invocante debe poseer la clave de autorización adecuada. Una vez instanciada la clave pendiente, se revoca la clave de autorización. Por tanto, solo un programa del tipo `request-key(8)` puede utilizar esta operación. Véase `request_key(2)` para conocer los detalles de las claves pendientes de instanciación y del proceso de instanciación.
 
-: La operación puede fallar si los datos de carga de pago están en el formato equivocado o es de otra manera inválido.
+### KEYCTL_INSTANTIATE_IOV
 
-: Si `keyring` es nozero, entonces, sujeto a las mismas limitaciones y reglas que `KEYCTL_LINK(2const)`, la clave instantánea está vinculada a la llave cuyo ID especificado en `keyring`.
+Instancia una clave pendiente mediante una carga útil especificada en un vector de búferes. Funciona igual que `KEYCTL_INSTANTIATE`, salvo que los datos se proporcionan mediante un vector de estructuras `iovec` (véase `iovec(3type)`).
 
-: El callador debe tener la clave de autorización adecuada, y una vez que la clave no incontiguada ha sido instantánea, se revoca la clave de autorización. En otras palabras, esta operación está disponible sólo desde un programa de `request-key(8)`. Ver `request_key(2)` para una explicación de claves no inantidas y instantánea clave.
+`payload` apunta al vector y `n` indica el número de elementos que contiene. Los argumentos `key` y `keyring` se interpretan como en `KEYCTL_INSTANTIATE`.
 
-`KEYCTL_INSTANTIATE_IOV`
+### KEYCTL_NEGATE
 
-: Instantiate una llave sin incomodar con una carga útil especificada a través de un vector de buffers.
-
-: Esta operación es la misma que `KEYCTL_INSTANTIATE`, pero los datos de carga de pago se especifican como una matriz de estructuras `iovec` (ver `iovec(3type)`).
-
-: El puntero del vector de carga se especifica en `payload`. El número de elementos en el vector se especifica en `n`.
-
-: Los `key` y `keyring` se interpretan como para `KEYCTL_INSTANTIATE`.
-
-`KEYCTL_NEGATE`
-
-: Negativamente instantánea una llave inesperada.
-
-: Esta operación equivale a la llamada:
+Instancia de forma negativa una clave aún sin instanciar. Equivale a la siguiente llamada.
 
 ```
 keyctl(KEYCTL_REJECT, key, timeout, ENOKEY, keyring);
     
 ```
 
-`KEYCTL_REJECT`
+### KEYCTL_REJECT
 
-: Marcar una clave como instantánea negativa y establecer un temporizador de caducidad en la clave. Esta operación proporciona un superset de la funcionalidad de la operación anterior `KEYCTL_NEGATE`.
+Marca una clave como instanciada negativamente y activa un temporizador de caducidad para ella. Esta operación amplía la funcionalidad de la anterior, `KEYCTL_NEGATE`.
 
-: El ID de la clave que debe ser instantánea negativamente se especifica en `key`. El argumento `timeout` especifica la vida útil de la clave, en segundos. El argumento `error` especifica el error a devolver cuando una búsqueda golpea esta clave; típicamente, ésta es una de `EKEYREJECTED`, `EKEYREVOKED`, o `EKEYEXPIRED`.
+`key` especifica el identificador de la clave que se va a instanciar negativamente. `timeout` indica su tiempo de vida en segundos. `error` especifica el error que se devolverá cuando una búsqueda encuentre esta clave. Suele ser `EKEYREJECTED`, `EKEYREVOKED` o `EKEYEXPIRED`.
 
-: Si `keyring` es nozero, entonces, sujeto a las mismas limitaciones y reglas que `KEYCTL_LINK(2const)`, la clave de instantánea negativa está vinculada a la llave cuyo ID se especifica en `keyring`.
+Si `keyring` es distinto de cero, la clave instanciada negativamente se enlaza al llavero identificado por `keyring` con las mismas restricciones y reglas que en `KEYCTL_LINK(2const)`.
 
-: El callador debe tener la clave de autorización adecuada. En otras palabras, esta operación está disponible sólo desde una `request-key(8)`- programa de estilo. `request_key(2)`.
-
-: El callador debe tener la clave de autorización adecuada, y una vez que la clave no incontiguada ha sido instantánea, se revoca la clave de autorización. En otras palabras, esta operación está disponible sólo desde un programa de `request-key(8)`. Ver `request_key(2)` para una explicación de claves no inantidas y instantánea clave.
+El invocante debe poseer la clave de autorización adecuada. Solo un programa del tipo `request-key(8)` puede utilizar esta operación. Una vez instanciada la clave pendiente, se revoca la clave de autorización. Véase `request_key(2)` para conocer los detalles de las claves pendientes y su instanciación.
 
 ## Valor de retorno
 
-En caso de éxito, 0 es devuelto.
-
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Versiones
 
-Los Wrappers se suministran en la biblioteca `libkeyutils`: `keyctl_instantiate(3)`, `keyctl_instantiate_iov(3)`, `keyctl_negate(3)`, y `keyctl_reject(3)`.
+La biblioteca `libkeyutils` proporciona las funciones envoltorio `keyctl_instantiate(3)`, `keyctl_instantiate_iov(3)`, `keyctl_negate(3)` y `keyctl_reject(3)`.
 
 ## Estándares
 
@@ -106,17 +90,8 @@ Linux.
 
 ## Historia
 
-`KEYCTL_INSTANTIATE`
-
-`KEYCTL_NEGATE`
-
-: Linux 2.6.10.
-
-`KEYCTL_INSTANTIATE_IOV`
-
-`KEYCTL_REJECT`
-
-: Linux 2.6.39.
+- `KEYCTL_INSTANTIATE` y `KEYCTL_NEGATE` aparecieron en Linux 2.6.10.
+- `KEYCTL_INSTANTIATE_IOV` y `KEYCTL_REJECT` aparecieron en Linux 2.6.39.
 
 ## Véase también
 

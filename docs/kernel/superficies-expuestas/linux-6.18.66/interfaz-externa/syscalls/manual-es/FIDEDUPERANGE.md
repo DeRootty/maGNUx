@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/FIDEDUPERANGE.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 18-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-024.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2016, Oracle; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-2.0-or-later](licencias/GPL-2.0-or-later.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/FIDEDUPERANGE.2const`; SHA-256 `b5626d466b5fce2c2d
 
 ## Nombre
 
-`FIDEDUPERANGE` - compartir algunos datos de un archivo con otro archivo
+`FIDEDUPERANGE` — compartir parte de los datos de un archivo con otro
 
 ## Biblioteca
 
@@ -30,9 +30,9 @@ int ioctl(int src_fd, FIDEDUPERANGE, struct file_dedupe_range *arg);
 
 ## Descripción
 
-Si un sistema de archivos admite archivos que comparten almacenamiento físico entre múltiples archivos, esta operación `ioctl(2)` puede utilizarse para hacer que algunos de los datos en el archivo `src_fd` aparezcan en el archivo `dest_fd` compartiendo el almacenamiento subyacente si los datos de archivo son idénticos ("deduplicación"). Ambos archivos deben residir dentro del mismo sistema de archivos. Esto reduce el consumo de almacenamiento permitiendo al sistema de archivos almacenar una copia compartida del sistema de datos. Este comportamiento se conoce comúnmente como "copia en escritura".
+Si el sistema de archivos permite compartir almacenamiento físico entre archivos, esta operación de `ioctl(2)` permite que parte de los datos del archivo `src_fd` aparezcan en el archivo `dest_fd` compartiendo el almacenamiento subyacente cuando los datos son idénticos («deduplicación»). Ambos archivos deben residir en el mismo sistema de archivos. Mantener una única copia compartida reduce el espacio ocupado. Si se escribe en una región compartida, el sistema de archivos debe garantizar que los cambios afecten exclusivamente al archivo en el que se escribe. Este comportamiento se conoce como «copia en escritura».
 
-Este ioctl realiza la operación "compare y comparta si idéntica" en hasta `src_length` bytes desde el descriptor de archivos `src_fd` a offset `src_offset`. Esta información se transmite en una estructura del siguiente formulario:
+La operación compara hasta `src_length` bytes del archivo identificado por `src_fd` a partir del desplazamiento `src_offset` y comparte los datos si son idénticos. Esta información se transmite mediante la siguiente estructura.
 
 ```
 struct file_dedupe_range {
@@ -51,11 +51,11 @@ struct file_dedupe_range {
 };
 ```
 
-La deduplicación es atómica con respecto a los escritos concurrentes, por lo que no es necesario tomar bloqueos para obtener una copia deduplicada consistente.
+La deduplicación es atómica respecto a las escrituras concurrentes, por lo que se puede obtener una copia deduplicada coherente sin adquirir bloqueos.
 
-Los campos `reserved1` y `reserved2` deben ser cero.
+Los campos `reserved1` y `reserved2` deben valer cero.
 
-Los destinos para la operación de deduplicación se transmiten en el array al final de la estructura. El número de destinos se da en `dest_count`, y la información de destino se transmite en el siguiente formulario:
+El vector situado al final de la estructura especifica los destinos de la deduplicación. `dest_count` indica el número de destinos. La información de cada destino tiene la siguiente forma.
 
 ```
 struct file_dedupe_range_info {
@@ -72,49 +72,28 @@ struct file_dedupe_range_info {
 };
 ```
 
-Cada objetivo de la operación de deduplicación `src_length` bytes en el descriptor de archivos `dest_fd` contra daños y perjuicios `dest_offset`. El campo `reserved` debe ser cero. `src_fd` debe estar abierto para la lectura y `dest_fd` debe estar abierto para escribir. El tamaño combinado de la estructura `file_dedupe_range` y la estructura `file_dedupe_range_info` array no debe exceder el tamaño de la página del sistema. `src_length` es dependiente del sistema de archivos y es típicamente 16 MiB. Este límite será aplicado en silencio por el sistema de archivos. Por convención, el almacenamiento utilizado por `src_fd` se asigna a `dest_fd` y los contenidos anteriores en `dest_fd` son liberados.
+En cada destino, la operación abarca `src_length` bytes del archivo identificado por `dest_fd` a partir del desplazamiento `dest_offset`. El campo `reserved` debe valer cero. Durante la llamada, `src_fd` debe estar abierto para lectura y `dest_fd` para escritura. El tamaño conjunto de la estructura `file_dedupe_range` y del vector de estructuras `file_dedupe_range_info` no debe superar el tamaño de una página del sistema. El máximo de `src_length` depende del sistema de archivos y suele ser de 16 MiB. El sistema de archivos aplica este límite sin avisar. Por convención, el almacenamiento que utiliza `src_fd` se mapea en `dest_fd` y se libera el contenido anterior de `dest_fd`.
 
-Una vez terminado este ioctl, el número de bytes con éxito deduplicado se devuelve en `bytes_deduped` y un código de estado para la operación de deduplicación se devuelve `status`. Si ni siquiera un solo byte en el rango coincide, se ignorará la solicitud de operación de deduplicación y `status` establecido `FILE_DEDUPE_RANGE_DIFFERS`. El `status` el código está establecido `FILE_DEDUPE_RANGE_SAME` para el éxito, un código de error negativo en caso de error, o `FILE_DEDUPE_RANGE_DIFFERS` si los datos no coincidían.
+Si la llamada a `ioctl` finaliza correctamente, `bytes_deduped` indica el número de bytes deduplicados con éxito y `status` contiene el resultado de la operación para el destino correspondiente. Si difiere siquiera un byte del intervalo, se ignora la solicitud de deduplicación y `status` toma el valor `FILE_DEDUPE_RANGE_DIFFERS`.
+
+Los valores de `status` son `FILE_DEDUPE_RANGE_SAME` si la deduplicación tuvo éxito, un código de error negativo si se produjo un error o `FILE_DEDUPE_RANGE_DIFFERS` si los datos no coincidían.
 
 ## Valor de retorno
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
-Los posibles errores incluyen (pero no se limitan a) los siguientes:
+Entre los posibles errores se encuentran los siguientes.
 
-`EBADF`
-
-: `src_fd` no está abierto para la lectura; `dest_fd` no está abierto para la escritura o está abierto para el apéndice sólo escribe; o el sistema de archivos que `src_fd` reside en no soporta la deduplicación.
-
-`EINVAL`
-
-: El sistema de archivos no admite deduplicar los rangos de los archivos dados. Este error también puede aparecer si el descriptor de archivos representa un dispositivo, `FIFO`, o socket. Los sistemas de archivos de disco generalmente requieren los argumentos de compensación y longitud para alinearse con el tamaño de bloque fundamental. Ni Btrfs ni `XFS` soporte superponen los rangos de deduplicación en el mismo archivo.
-
-`EISDIR`
-
-: Uno de los archivos es un directorio y el sistema de archivos no admite regiones compartidas en directorios.
-
-`ENOMEM`
-
-: El núcleo no pudo asignar suficiente memoria para realizar la operación o `dest_count` es tan grande que la descripción de argumentos de entrada abarca más de una sola página de memoria.
-
-`EOPNOTSUPP`
-
-: Esto puede aparecer si el sistema de archivos no admite deduplicar o descriptor de archivos, o si cualquiera de los descriptores de archivos se refiere a inodes especiales.
-
-`EPERM`
-
-: `dest_fd` es inmutable.
-
-`ETXTBSY`
-
-: Uno de los archivos es un archivo de intercambio. Los archivos de swap no pueden compartir el almacenamiento.
-
-`EXDEV`
-
-: `dest_fd` y `src_fd` no están en el mismo sistema de archivos montados.
+- `EBADF`. `src_fd` no está abierto para lectura, `dest_fd` no está abierto para escritura o solo permite añadir datos al final, o el sistema de archivos de `src_fd` no admite deduplicación.
+- `EINVAL`. El sistema de archivos no permite deduplicar los intervalos de los archivos indicados. También puede ocurrir si cualquiera de los descriptores representa un dispositivo, una FIFO o un socket. Los sistemas de archivos en disco suelen exigir que el desplazamiento y la longitud estén alineados con el tamaño de bloque fundamental. Ni Btrfs ni XFS admiten intervalos de deduplicación superpuestos en un mismo archivo.
+- `EISDIR`. Uno de los archivos es un directorio y el sistema de archivos no admite regiones compartidas en directorios.
+- `ENOMEM`. El núcleo no pudo asignar memoria suficiente para realizar la operación o `dest_count` es tan grande que la descripción de los argumentos de entrada ocupa más de una página de memoria.
+- `EOPNOTSUPP`. Puede ocurrir si el sistema de archivos no admite la deduplicación para alguno de los dos descriptores o si alguno hace referencia a un inodo especial.
+- `EPERM`. El archivo identificado por `dest_fd` es inmutable.
+- `ETXTBSY`. Uno de los archivos es un archivo de intercambio. Estos archivos no pueden compartir almacenamiento.
+- `EXDEV`. `dest_fd` y `src_fd` no pertenecen al mismo sistema de archivos montado.
 
 ## Versiones
 
@@ -128,11 +107,11 @@ Linux.
 
 Linux 4.5.
 
-Anteriormente era conocido como `BTRFS_IOC_FILE_EXTENT_SAME` y era privado a Btrfs.
+Anteriormente esta operación se denominaba `BTRFS_IOC_FILE_EXTENT_SAME` y era exclusiva de Btrfs.
 
 ## Notas
 
-Debido a que una operación de copia-en-escritura requiere la asignación de nuevo almacenamiento, la operación `fallocate(2)` puede descomponer bloques compartidos para garantizar que los escritos posteriores no fallarán debido a la falta de espacio de disco.
+La copia en escritura requiere asignar almacenamiento nuevo. Por ello, `fallocate(2)` puede hacer que los bloques dejen de compartirse para garantizar que las escrituras posteriores no fallen por falta de espacio en disco.
 
 ## Véase también
 
