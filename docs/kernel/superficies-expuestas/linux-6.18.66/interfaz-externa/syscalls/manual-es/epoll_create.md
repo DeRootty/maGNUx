@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/epoll_create.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2003, Davide Libenzi <davidel@xmailserver.org>; Copyright 2009-2019, Michael Kerrisk <tk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-2.0-or-later](licencias/GPL-2.0-or-later.txt)
 
@@ -29,21 +29,21 @@ int epoll_create1(int flags);
 
 ## Descripción
 
-`epoll_create()` crea una nueva instancia `epoll(7)`. Desde Linux 2.6.8, el argumento `size` es ignorado, pero debe ser mayor que cero; véase `HISTORY`.
+`epoll_create()` crea una nueva instancia `epoll(7)`. Desde Linux 2.6.8, se ignora el argumento `size`, pero debe ser mayor que cero; véase Historia.
 
-`epoll_create()` devuelve un descriptor de archivos refiriéndose al nuevo epoll instancia. Este descriptor de archivo se utiliza para todas las llamadas posteriores a la interfaz `epoll`. Cuando ya no se requiere, el descriptor de archivo devuelto por `epoll_create()` debe ser cerrado utilizando `close(2)`. Cuando todos los descriptores de archivos que se refieren a una instancia epoll se han cerrado, el kernel destruye la instancia y libera los recursos asociados para reutilizar.
+`epoll_create()` devuelve un descriptor de archivo que identifica la nueva instancia de epoll. Este descriptor de archivo se utiliza para todas las llamadas posteriores a la interfaz `epoll`. Cuando ya no se requiere, el descriptor de archivo devuelto por `epoll_create()` debe ser cerrado utilizando `close(2)`. Cuando todos los descriptores de archivos que se refieren a una instancia epoll se han cerrado, el kernel destruye la instancia y libera los recursos asociados para reutilizar.
 
-### epoll`_create1()`
+### `epoll_create1()`
 
 Si `flags` es 0, entonces, aparte del hecho de que se retira el argumento obsoleto `size`, `epoll_create1()` es el mismo que `epoll_create()`. El siguiente valor se puede incluir en `flags` para obtener diferentes comportamientos:
 
 `EPOLL_CLOEXEC`
 
-: Establece el indicador de acceso cercano a la página web (`FD_CLOEXEC`) en el nuevo descriptor de archivos. Vea la descripción de el indicador `O_CLOEXEC` en `open(2)` por razones de por qué puede ser útil.
+: Establece el indicador de cierre al ejecutar un nuevo programa (`FD_CLOEXEC`) en el nuevo descriptor de archivo. Véase la descripción de `O_CLOEXEC` en `open(2)` para conocer su utilidad.
 
 ## Valor de retorno
 
-En caso de éxito, estos sistemas llaman a devolver un descriptor de archivos (un entero no negativo). En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito, estas llamadas al sistema devuelven un descriptor de archivo (un entero no negativo). En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
@@ -57,7 +57,7 @@ En caso de éxito, estos sistemas llaman a devolver un descriptor de archivos (u
 
 `EMFILE`
 
-: Se ha alcanzado el límite de procesamiento por número de descriptores de archivos abiertos.
+: Se ha alcanzado el límite de descriptores de archivo abiertos por proceso.
 
 `ENFILE`
 
@@ -81,9 +81,9 @@ Linux.
 
 : Linux 2.6.27, glibc 2.9.
 
-En la aplicación inicial `epoll_create()`, el argumento `size` informó al núcleo del número de descriptores de archivos que el callador esperaba añadir a la instancia `epoll`. El núcleo utilizó esta información como una pista para la cantidad de espacio para asignar inicialmente en estructuras de datos internas que describían eventos. (Si fuera necesario, el núcleo asignaría más espacio si el uso del callador excedía la insinuación dada en `size`.) Hoy en día, esta insinuación ya no es necesaria (el núcleo tamaño dinámico de las estructuras de datos requeridas sin necesidad de la insinuación), pero `size` debe ser mayor que cero, para asegurar la compatibilidad atrasada cuando se ejecutan nuevas aplicaciones `epoll` en núcleos antiguos.
+En la implementación inicial de `epoll_create()`, el argumento `size` informaba al núcleo del número de descriptores de archivo que el invocante esperaba añadir a la instancia epoll. El núcleo lo utilizaba como orientación para la cantidad de espacio que asignaba inicialmente a las estructuras de datos internas que describían los eventos. (Si era necesario, asignaba más espacio cuando el uso excedía la estimación indicada por `size`.) Actualmente no hace falta esta estimación, ya que el núcleo dimensiona dinámicamente las estructuras necesarias, pero `size` debe seguir siendo mayor que cero para garantizar la compatibilidad con núcleos antiguos al ejecutar nuevas aplicaciones epoll.
 
-Antes de Linux 2.6.29, un parámetro `/proc/sys/fs/epoll/max_user_instances` kernel limitó las epolls en vivo para cada ID de usuario real, y causó que `epoll_create()` fallara con `EMFILE` en overrun.
+Antes de Linux 2.6.29, el parámetro del núcleo `/proc/sys/fs/epoll/max_user_instances` limitaba las instancias epoll activas por identificador real de usuario y hacía que `epoll_create()` fallara con `EMFILE` si se superaba ese límite.
 
 ## Véase también
 

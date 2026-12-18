@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/PR_SET_MM.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2012, Cyrill Gorcunov <gorcunov@gmail.com>; Copyright 2012-2015, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/PR_SET_MM.2const`; SHA-256 `a61d96825885de1c96e776
 
 ## Nombre
 
-`PR_SET_MM` - modificar los campos descriptor de memoria del núcleo
+`PR_SET_MM` - modificar campos del descriptor del mapa de memoria del núcleo
 
 ## Biblioteca
 
@@ -29,7 +29,7 @@ int prctl(PR_SET_MM, long op, ...);
 
 ## Descripción
 
-Modificar ciertos campos descriptores de mapa de memoria del núcleo del proceso invocante. Normalmente estos campos son fijados por el núcleo y el cargador dinámico (ver `ld.so(8)` para más información) y una aplicación regular no debe utilizar esta característica. Sin embargo, hay casos, como programas de automodificación, donde un programa podría encontrar útil para cambiar su propio mapa de memoria.
+Modifica determinados campos del descriptor que mantiene el núcleo para el mapa de memoria del proceso invocante. Normalmente los establece el núcleo y el cargador dinámico (véase `ld.so(8)` para más información), y una aplicación ordinaria no debería utilizar esta función. Sin embargo, en algunos casos, como los programas que se modifican a sí mismos, puede resultar útil modificar el propio mapa de memoria.
 
 El proceso invocante debe tener la capacidad `CAP_SYS_RESOURCE`. El valor en `op` es una de las opciones a continuación.
 
@@ -65,7 +65,7 @@ El proceso invocante debe tener la capacidad `CAP_SYS_RESOURCE`. El valor en `op
 
 ## Valor de retorno
 
-En caso de éxito, 0 es devuelto. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
@@ -75,7 +75,7 @@ En caso de éxito, 0 es devuelto. En caso de error, -1 es devuelto, y `errno` se
 
 `EPERM`
 
-: El callador no tiene la capacidad `CAP_SYS_RESOURCE`.
+: El invocante no tiene la capacidad `CAP_SYS_RESOURCE`.
 
 ## Estándares
 
@@ -85,7 +85,7 @@ Linux.
 
 Linux 3.3.
 
-Antes de Linux 3.10, esta función está disponible sólo si el núcleo está construido con la opción `CONFIG_CHECKPOINT_RESTORE` habilitada.
+Antes de Linux 3.10, esta función solo estaba disponible si el núcleo se había compilado con la opción `CONFIG_CHECKPOINT_RESTORE` habilitada.
 
 ## Véase también
 

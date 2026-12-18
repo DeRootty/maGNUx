@@ -556,7 +556,15 @@
       "segments": 28,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "90384ef646b87493a43e669b83598804c2198571f970b756819fdc0098ef75a1"
+      "translation_sha256": "6542a37c4180cbb849266b3bdb3e1943146b7dfb1839568aeda3211ac3130214",
+      "previous_translation_sha256": "90384ef646b87493a43e669b83598804c2198571f970b756819fdc0098ef75a1",
+      "direct_review": {
+        "id": "CD-20261218-018",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-018.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2/epoll_ctl.2",
@@ -1862,7 +1870,15 @@
       "segments": 28,
       "fragment_fallbacks": 3,
       "draft": true,
-      "translation_sha256": "343b9b56a67748dc12f49459fe1adfe87cded46aa983f1ee42d37e8f3593946c"
+      "translation_sha256": "71dbf26fb62992a213cfa00c0be45fc443b500ae329dab0bb787c8c48b8ca5ca",
+      "previous_translation_sha256": "343b9b56a67748dc12f49459fe1adfe87cded46aa983f1ee42d37e8f3593946c",
+      "direct_review": {
+        "id": "CD-20261218-018",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-018.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2/lookup_dcookie.2",
@@ -5248,13 +5264,21 @@
       "segments": 28,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "b389f0389449b464690f48bcacc96699fbdfd157bb8fc638cfd57b0e4e4908eb",
+      "translation_sha256": "14bef070b3d234b376ddb6162425bab11e9fd2ed28149753de0ee2c0a78bd36b",
       "initial_translation_sha256": "1cadf7ad55af03b877c9fb017cd1596b4e1c4e619b2684adae5d6f7a435165c6",
       "semantic_audit": {
         "date": "2026-12-17",
         "status": "revisión parcial, no validación total",
         "corrected_passages": 1,
         "report": "auditoria-semantica/README.md"
+      },
+      "previous_translation_sha256": "b389f0389449b464690f48bcacc96699fbdfd157bb8fc638cfd57b0e4e4908eb",
+      "direct_review": {
+        "id": "CD-20261218-018",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-018.md",
+        "previous_semantic_audit_preserved": true
       }
     },
     {
@@ -5283,7 +5307,15 @@
       "segments": 28,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "579b4f52621b4f3112de4dfd395d028cced3cbce40e185c261fa6617ae2a6d52"
+      "translation_sha256": "b7f1e5f3839c6ba6817a8a7a828646ddf2b262855eb22d37e6196ce1662d4218",
+      "previous_translation_sha256": "579b4f52621b4f3112de4dfd395d028cced3cbce40e185c261fa6617ae2a6d52",
+      "direct_review": {
+        "id": "CD-20261218-018",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-018.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2const/UFFDIO_CONTINUE.2const",
@@ -5420,7 +5452,15 @@
       "segments": 28,
       "fragment_fallbacks": 1,
       "draft": true,
-      "translation_sha256": "317aa3da730e51776e760b4b1df10145f2cb760804c46450ba796f996739d970"
+      "translation_sha256": "4e4a7096f2f4c72fc1ba1635f06f495aa67f4858c2e17f1ac64d907c9db4be98",
+      "previous_translation_sha256": "317aa3da730e51776e760b4b1df10145f2cb760804c46450ba796f996739d970",
+      "direct_review": {
+        "id": "CD-20261218-018",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-018.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2const/TIOCSPGRP.2const",
@@ -5972,7 +6012,15 @@
       "segments": 28,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "517cefd6927b5ab7bcf841d976e499ba3aee4f845ac4f3b981523a3153c7a080"
+      "translation_sha256": "b68797d397171f43f751fc71ee1ab759b4335c36f51cb7afbc9b19c11066f865",
+      "previous_translation_sha256": "517cefd6927b5ab7bcf841d976e499ba3aee4f845ac4f3b981523a3153c7a080",
+      "direct_review": {
+        "id": "CD-20261218-018",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-018.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2const/Q_QUOTAOFF.2const",
@@ -6708,7 +6756,15 @@
       "segments": 28,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "7d37d9f48e6d4d3901e6b06dacdbdad2c3bb562f49b9ea37ecc9cb765e309789"
+      "translation_sha256": "fc3badabfcc75826056845337b3ab9f7f08022f242acc3409b560e8210359d5a",
+      "previous_translation_sha256": "7d37d9f48e6d4d3901e6b06dacdbdad2c3bb562f49b9ea37ecc9cb765e309789",
+      "direct_review": {
+        "id": "CD-20261218-018",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-018.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2const/PR_SET_MDWE.2const",
@@ -7819,7 +7875,15 @@
       "segments": 28,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "d2ffecf52efcb825c2cb5065f59617e836662b3d0a9ef8d6e228660c4d697750"
+      "translation_sha256": "605948653ad77ee041f19a2b98beb5692200bd7cf67b38eece796858109ebaa1",
+      "previous_translation_sha256": "d2ffecf52efcb825c2cb5065f59617e836662b3d0a9ef8d6e228660c4d697750",
+      "direct_review": {
+        "id": "CD-20261218-018",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-018.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2const/NS_GET_OWNER_UID.2const",
@@ -7943,7 +8007,15 @@
       "segments": 28,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "be85d4bc16dfb3654f00a4b09b90614eaf7d71005efcec274e24b352de7a18e2"
+      "translation_sha256": "39834e6f12a5fe5ef0ce884f0915a2af7f7c2084e6c3ef58f5e270935efddef7",
+      "previous_translation_sha256": "be85d4bc16dfb3654f00a4b09b90614eaf7d71005efcec274e24b352de7a18e2",
+      "direct_review": {
+        "id": "CD-20261218-018",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-018.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2const/KEYCTL_SETPERM.2const",
@@ -9868,7 +9940,15 @@
       "segments": 27,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "14f62229651ed5b06bac2278ae5928e086b3e42b37b0c51870f9c6bd982aba15"
+      "translation_sha256": "aa857a878ec6f16ae1e9b52565d3d4e9c52327f67f27e1e79ba2f18b1986b1af",
+      "previous_translation_sha256": "14f62229651ed5b06bac2278ae5928e086b3e42b37b0c51870f9c6bd982aba15",
+      "direct_review": {
+        "id": "CD-20261218-018",
+        "date": "2026-12-18",
+        "status": "cotejo directo completo por asistente; revisión humana y validación de ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-018.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2const/FAT_IOCTL_SET_ATTRIBUTES.2const",

@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/Q_QUOTAON.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 1996, Andries E. Brouwer <aeb@cwi.nl>; Copyright 2010, Jan Kara <jack@suse.cz>; Copyright 2010, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -49,17 +49,17 @@ El argumento `fmt` es el número de identificación del formato de cuota que se 
 
 `QFMT_VFS_V0`
 
-: El formato estándar `VFS` v0 de cuotas, que puede manejar 32-bit UIDs y GIDs y límites de cuota hasta 2^42 bytes y 2^32 inodes.
+: El formato estándar `VFS` v0 de cuotas, que puede manejar UID y GID de 32 bits y límites de cuota de hasta 2^42 bytes y 2^32 inodos.
 
 `QFMT_VFS_V1`
 
-: Un formato de cuota que puede manejar 32-bit UIDs y GIDs y límites de cuota de 2^63 - 1 bytes y 2^63 - 1 inodes.
+: Un formato de cuota que puede manejar UID y GID de 32 bits y límites de cuota de 2^63 - 1 bytes y 2^63 - 1 inodos.
 
-El argumento `quota_path` apunta al nombre de un archivo que contiene las cuotas para el sistema de archivos. El archivo de cuota debe existir; normalmente se crea con el programa `quotacheck(8)`
+El argumento `quota_path` apunta a la ruta de un archivo que contiene las cuotas para el sistema de archivos. El archivo de cuota debe existir; normalmente se crea con el programa `quotacheck(8)`
 
-La información de Quota también se puede almacenar en inodes de sistema ocultos para ext4, `XFS`, y otros sistemas de archivos si el sistema de archivos está configurado así. En este caso, no hay archivos de cuota visibles y no hay necesidad de utilizar `quotacheck(8)`. La información de Quota siempre se mantiene consistente por el sistema de archivos y la operación `Q_QUOTAON` sirve sólo para permitir la ejecución de límites de cuota. La presencia de inodes de sistema ocultos con información de cuota se indica por el indicador `DQF_SYS_FILE` en el campo `dqi_flags` devuelta por la operación `Q_GETINFO(2const)`.
+En ext4, XFS y otros sistemas de archivos, la información de cuotas también puede almacenarse en inodos de sistema ocultos si el sistema de archivos está configurado de ese modo. En ese caso no hay archivos de cuotas visibles ni hace falta utilizar `quotacheck(8)`. El sistema de archivos mantiene siempre coherente la información de cuotas y `Q_QUOTAON` solo sirve para activar la aplicación efectiva de los límites. El indicador `DQF_SYS_FILE` del campo `dqi_flags` devuelto por `Q_GETINFO(2const)` señala la presencia de dichos inodos ocultos.
 
-La variante `quotactl_fd()` de esta llamada no tiene los argumentos `quota_path` y `fmt`, por lo que la operación `Q_QUOTAON` de `quotactl_fd()` es solamente adecuada para trabajar con inodes de sistema ocultos.
+La variante `quotactl_fd()` de esta llamada no tiene los argumentos `quota_path` y `fmt`, por lo que la operación `Q_QUOTAON` de `quotactl_fd()` es solamente adecuada para trabajar con inodos de sistema ocultos.
 
 Esta operación requiere privilegio (`CAP_SYS_ADMIN`).
 
@@ -77,7 +77,7 @@ Vea `quotactl(2)`.
 
 `EBUSY`
 
-: Otro `Q_QUOTAON` ya se había realizado.
+: Ya se había realizado otra operación `Q_QUOTAON`.
 
 `EINVAL`
 

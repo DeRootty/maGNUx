@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/UFFDIO_POISON.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2016, International Business Machines Corp.; Copyright 2016, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/UFFDIO_POISON.2const`; SHA-256 `90615c8ac2b542ef22
 
 ## Nombre
 
-`UFFDIO_POISON` - marcar un rango de dirección como "envenenado"
+`UFFDIO_POISON` - marcar un intervalo de direcciones como "envenenado"
 
 ## Biblioteca
 
@@ -46,21 +46,21 @@ struct uffdio_poison {
 
 ## Descripción
 
-Marcar un rango de dirección como "envenenado". Los futuros accesos a estas direcciones aumentarán una señal `SIGBUS`. A diferencia de `MADV_HWPOISON` esto funciona instalando entradas de la página, en lugar de "realmente" envenenando las páginas físicas subyacentes. Esto significa que sólo afecta este espacio de dirección particular.
+Marca un intervalo de direcciones como «envenenado». Los accesos posteriores a estas direcciones provocarán una señal `SIGBUS`. A diferencia de `MADV_HWPOISON`, esto funciona instalando entradas en la tabla de páginas en vez de envenenar efectivamente las páginas físicas subyacentes. Por tanto, solo afecta a ese espacio de direcciones concreto.
 
 El siguiente valor puede ser combinado mediante OR bit a bit en `mode` para cambiar el comportamiento de la operación `UFFDIO_POISON`:
 
 `UFFDIO_POISON_MODE_DONTWAKE`
 
-: No despierte el hilo que espera para la resolución de página por defecto.
+: No despierta al hilo que está esperando la resolución del fallo de página.
 
-El campo `updated` es utilizado por el kernel para devolver el número de bytes que fueron envenenados en realidad, o un error de la misma manera que `UFFDIO_COPY`. Si el valor de retorno en el campo `updated` no coincide con el valor que se especificó en `range.len`, la operación falla con el error `EAGAIN`. El campo `updated` es sólo salida; no se lee por la operación `UFFDIO_POISON`.
+El núcleo utiliza `updated` para devolver el número de bytes efectivamente envenenados o un error, del mismo modo que en `UFFDIO_COPY`. Si el valor de retorno en el campo `updated` no coincide con el valor que se especificó en `range.len`, la operación falla con el error `EAGAIN`. El campo `updated` es exclusivamente de salida: la operación `UFFDIO_POISON` no lo lee.
 
 ## Valor de retorno
 
-En caso de éxito, 0 es devuelto. En este caso, toda la zona fue envenenada.
+En caso de éxito se devuelve 0. En este caso, toda la zona fue envenenada.
 
-En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
@@ -70,7 +70,7 @@ En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
 
 `EINVAL`
 
-: O `range.start` o `range.len` no era un múltiplo del tamaño de la página del sistema; o `range.len` era cero; o el rango especificado era inválido.
+: `range.start` o `range.len` no eran múltiplos del tamaño de página del sistema; `range.len` era cero; o el intervalo indicado no era válido.
 
 `EINVAL`
 
@@ -82,7 +82,7 @@ En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
 
 `ENOENT`
 
-: El proceso de defectuoso ha cambiado su diseño de memoria virtual simultáneamente con una operación `UFFDIO_POISON` excepcional.
+: El proceso que provocó el fallo de página ha cambiado la disposición de su memoria virtual mientras había una operación `UFFDIO_POISON` pendiente.
 
 `ENOMEM`
 
@@ -90,7 +90,7 @@ En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
 
 `ESRCH`
 
-: El proceso de descomposición ha salido en el momento de una operación `UFFDIO_POISON`.
+: El proceso que provocó el fallo de página ha terminado en el momento de una operación `UFFDIO_POISON`.
 
 ## Estándares
 

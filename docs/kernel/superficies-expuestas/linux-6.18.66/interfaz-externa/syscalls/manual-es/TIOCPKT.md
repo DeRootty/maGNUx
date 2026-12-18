@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/TIOCPKT.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2002, Walter Harms <walter.harms@informatik.uni-oldenburg.de>; Copyright 2002, Andries E. Brouwer <aeb@cwi.nl>; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-1.0-or-later](licencias/GPL-1.0-or-later.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/TIOCPKT.2const`; SHA-256 `2df6abf7ca9a78ffa17a5f8e
 
 ## Nombre
 
-`TIOCPKT, TIOCGPKT, TIOCSPTLCK, TIOCGPTLCK, TIOCGPTPEER` - pseudoterminal ioctls
+`TIOCPKT, TIOCGPKT, TIOCSPTLCK, TIOCGPTLCK, TIOCGPTPEER` - operaciones ioctl de pseudoterminales
 
 ## Biblioteca
 
@@ -39,37 +39,46 @@ int ioctl(int fd, TIOCGPTPEER, int flags);
 
 ## Descripción
 
-`TIOCPKT`
+**`TIOCPKT`**
 
-: Activar (cuando **mode* es nozero) o modo de paquete deshabilitado. Se puede aplicar al lado principal de un pseudoterminal solamente (y volverá `ENOTTY` de otro modo). En modo paquete, cada `read(2)` posterior devolverá un paquete que contiene un solo byte de control no cero, o tiene un solo byte que contiene cero ('\0') seguido de datos escritos en el lado esclavo del pseudoterminal. Si el primer byte no es `TIOCPKT_DATA` (0), es un OR de uno o más de los siguientes bits:
+Activa el modo de paquetes cuando `*mode` no es cero y lo desactiva cuando es cero. Solo puede aplicarse al extremo maestro de una pseudoterminal (en caso contrario devuelve el error `ENOTTY`). En este modo, cada llamada posterior a `read(2)` devuelve un paquete que contiene un único byte de control distinto de cero, o bien un byte cero (`\0`) seguido de los datos escritos en el extremo esclavo de la pseudoterminal. Si el primer byte no es `TIOCPKT_DATA` (0), es el OR bit a bit de uno o más de los siguientes indicadores:
 
-: | | | | --- | --- | | `TIOCPKT_FLUSHREAD` TEN La cola de lectura para el terminal está desbordada. TEN ANTE `TIOCPKT_FLUSHWRITE` TEN La cola de escritura para el terminal está desbordada. TEN ANTE `TIOCPKT_STOP` TENCIÓN A LA FINALIDAD Se detiene. TENIDO TENIDO `TIOCPKT_START` TENCIÓN A LA FINALIDAD DE LA PLANTA DE LA PLANTA `TIOCPKT_DOSTOP` TENIDO Los caracteres de inicio y de parada son ^S / ^Q . TEN TEN ANTE `TIOCPKT_NOSTOP` ANTERIOR Los caracteres de inicio y de parada no son ^S / ^Q . 
+| Indicador | Significado |
+| --- | --- |
+| `TIOCPKT_FLUSHREAD` | Se vacía la cola de lectura del terminal. |
+| `TIOCPKT_FLUSHWRITE` | Se vacía la cola de escritura del terminal. |
+| `TIOCPKT_STOP` | Se detiene la salida hacia el terminal. |
+| `TIOCPKT_START` | Se reanuda la salida hacia el terminal. |
+| `TIOCPKT_DOSTOP` | Los caracteres de inicio y parada son `^S`/`^Q`, según el orden del original. |
+| `TIOCPKT_NOSTOP` | Los caracteres de inicio y parada no son `^S`/`^Q`, según el orden del original. |
 
-: Mientras el modo de paquete está en uso, la presencia de información de estado de control que se lea desde el lado principal puede ser detectada por `select(2)` para condiciones excepcionales o `poll(2)` para el evento `POLLPRI`.
+Mientras esté activo el modo de paquetes, la presencia de información de estado de control disponible para lectura en el extremo maestro puede detectarse mediante `select(2)` para condiciones excepcionales o mediante `poll(2)` para el evento `POLLPRI`.
 
-: Este modo es utilizado por `rlogin(1)` y `rlogind(8)` para implementar un acceso remoto, localmente `^S`/`^Q` accionado a distancia.
+`rlogin(1)` y `rlogind(8)` utilizan este modo para implementar un inicio de sesión remoto con eco remoto y control de flujo local mediante `^S`/`^Q`.
 
-`TIOCGPKT`
+**`TIOCGPKT`**
 
-: Devuelve el modo de paquete actual en el entero apuntado por `mode`.
+Devuelve la configuración actual del modo de paquetes en el entero apuntado por `mode`.
 
-`TIOCSPTLCK`
+**`TIOCSPTLCK`**
 
-: Set (si ``lock es nonzero) o eliminar (si `lock` es cero) la bloqueo en el dispositivo de esclavo pseudoterminal. (Ver también `unlockpt(3)`.)
+Establece el bloqueo del dispositivo esclavo de la pseudoterminal si `*lock` es distinto de cero, o lo elimina si `*lock` es cero. Véase también `unlockpt(3)`.
 
-`TIOCGPTLCK`
+**`TIOCGPTLCK`**
 
-: Coloque el estado actual de bloqueo del dispositivo de esclavo pseudoterminal en la ubicación apuntada por `lock`.
+Deposita el estado de bloqueo actual del dispositivo esclavo de la pseudoterminal en la posición apuntada por `lock`.
 
-`TIOCGPTPEER`
+**`TIOCGPTPEER`**
 
-: Dado un descriptor de archivos en `fd` que se refiere a un maestro pseudoterminal, abierto (con el dado `open(2)`-style `flags`) y devolver un nuevo descriptor de archivos que se refiere al dispositivo de esclavo pseudoterminal par. Esta operación se puede realizar independientemente de si el nombre de ruta del dispositivo esclavo es accesible a través del espacio de nombres del proceso invocante.
+Dado un descriptor `fd` correspondiente al maestro de una pseudoterminal, abre el dispositivo esclavo correspondiente (con los indicadores `flags` del tipo usado por `open(2)`) y devuelve un nuevo descriptor de archivo que lo identifica. Puede realizarse independientemente de que la ruta del dispositivo esclavo sea accesible desde el espacio de nombres de montajes del proceso invocante.
 
-: Los programas conscientes de seguridad que interactúan con los espacios de nombres pueden desear utilizar esta operación en lugar de `open(2)` con el nombre de ruta devuelto por `ptsname(3)`, y funciones de biblioteca similares que tienen API inseguras. (Por ejemplo, la confusión puede ocurrir en algunos casos utilizando `ptsname(3)` con un nombre de ruta donde se ha montado un sistema de archivos devpts en un espacio de nombre diferente montaje.)
+Los programas que interactúan con espacios de nombres y buscan mayor seguridad pueden preferir esta operación a `open(2)` con la ruta devuelta por `ptsname(3)` u otras funciones de biblioteca de API insegura. (Por ejemplo, puede producirse confusión en algunos casos al utilizar `ptsname(3)` con una ruta en la que se haya montado un sistema de archivos devpts dentro de otro espacio de nombres de montajes.)
 
 ## Valor de retorno
 
-En caso de éxito, 0 es devuelto. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+El original indica que, en caso de éxito, se devuelve 0; en caso de error se devuelve -1 y se establece `errno` para indicar el error.
+
+> **Reserva de cotejo:** esa afirmación general no concuerda con la descripción de `TIOCGPTPEER`, que devuelve un descriptor nuevo. Además, la sinopsis fija `TIOCPKT` dos veces, pese a que la descripción incluye `TIOCGPKT`. Se reproducen las declaraciones originales sin modificarlas; debe contrastarse la correspondencia con las interfaces de Linux antes de utilizarlas.
 
 ## Errores
 

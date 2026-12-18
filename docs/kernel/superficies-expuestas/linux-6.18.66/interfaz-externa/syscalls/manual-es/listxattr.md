@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/listxattr.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2001, Andreas Grünbacher <agruen@gnu.org>; Copyright 2001, Silicon Graphics, Inc.; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-2.0-or-later](licencias/GPL-2.0-or-later.txt)
 
@@ -30,21 +30,21 @@ ssize_t flistxattr(int fd, char *_Nullable list, size_t size);
 
 ## Descripción
 
-Los atributos extendidos son `name`:`value` pares asociados con inodes (archivos, directorios, enlaces simbólicos, etc.) Son extensiones a los atributos normales que se asocian con todos los inodes en el sistema (es decir, los datos `stat(2)`). Una visión completa de los atributos extendidos conceptos se pueden encontrar en `xattr(7)`.
+Los atributos extendidos son pares `name`:`value` asociados a inodos (archivos, directorios, enlaces simbólicos, etc.). Amplían los atributos normales asociados a todos los inodos del sistema (es decir, los datos de `stat(2)`). Véase `xattr(7)` para una descripción completa de estos conceptos.
 
-`listxattr()` recupera la lista de nombres de atributos extendidos asociados con el dado `path` en el sistema de archivos. La lista recuperada se coloca en `list`, un búfer de callador alocado cuyo tamaño (en bytes) se especifica en el argumento `size`. La lista es el conjunto de nombres (noll-terminated), uno tras otro. Nombres de atributos extendidos a los que el proceso invocante no tiene acceso puede ser omitido de la lista. La longitud del nombre de atributo `list` es devuelto.
+`listxattr()` recupera la lista de nombres de atributos extendidos asociados a la ruta `path` en el sistema de archivos. Deposita la lista en `list`, un búfer asignado por el invocante cuyo tamaño en bytes se especifica en `size`. La lista contiene los nombres terminados por un byte nulo, uno tras otro. Pueden omitirse los nombres de atributos extendidos a los que el proceso invocante no tenga acceso. Se devuelve la longitud de la lista de nombres.
 
 `llistxattr()` es idéntica a `listxattr()`, excepto en el caso de un enlace simbólico, donde se recupera la lista de nombres de atributos extendidos asociados con el enlace mismo, no el archivo al que se refiere.
 
-`flistxattr()` es idéntico a `listxattr()`, sólo el archivo abierto a que se refiere `fd` (como devuelto por `open(2)`) es interrogado en lugar de `path`.
+`flistxattr()` es idéntica a `listxattr()`, excepto que consulta el archivo abierto identificado por `fd` (según lo devuelve `open(2)`) en lugar de `path`.
 
-Un atributo extendido único `name` es una cadena delimitada nula. El nombre incluye un prefijo espacio de nombres; puede haber varios espacios de nombres descomunales asociados con un inodo individual.
+El nombre `name` de un atributo extendido es una cadena terminada en un byte nulo. Incluye un prefijo de espacio de nombres; un mismo inodo puede tener varios espacios de nombres disjuntos.
 
 Si `size` se especifica como cero, estas llamadas devuelven el tamaño actual de la lista de nombres de atributos extendidos (y dejan `list` sin cambios). Esto puede utilizarse para determinar el tamaño del búfer que debe ser suministrado en una llamada posterior. (Pero, tenga en cuenta que hay una posibilidad de que el conjunto de atributos extendidos puede cambiar entre las dos llamadas, de modo que todavía es necesario comprobar el estado de retorno de la segunda llamada.)
 
 ### Ejemplo
 
-El `list` de nombres es devuelto como una matriz sin orden de cadenas de caracteres null-terminated (los nombres atributos están separados por bytes null ('\0')), como este:
+La lista `list` se devuelve como una sucesión sin ordenar de cadenas de caracteres terminadas en un byte nulo (los nombres de atributos están separados por bytes nulos `\0`), por ejemplo:
 
 ```
 user.name1\0system.name1\0user.name2\0
@@ -58,21 +58,21 @@ system.posix_acl_access\0system.posix_acl_default\0
 
 ## Valor de retorno
 
-En caso de éxito, se devuelve un número no negativo que indica el tamaño de la lista de nombres de atributos extendidos. En el fallo, -1 es devuelto y `errno` se establece para indicar el error.
+En caso de éxito, se devuelve un número no negativo que indica el tamaño de la lista de nombres de atributos extendidos. En caso de fallo se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
 `E2BIG`
 
-: El tamaño de la lista de nombres de atributos extendidos es mayor que el tamaño máximo permitido; la lista no puede ser recuperada. Esto puede suceder en los sistemas de archivos que soportan un número ilimitado de atributos extendidos por archivo, tales como `XFS`, por ejemplo. `BUGS`.
+: El tamaño de la lista de nombres de atributos extendidos es mayor que el tamaño máximo permitido; la lista no puede ser recuperada. Esto puede suceder en los sistemas de archivos que soportan un número ilimitado de atributos extendidos por archivo, tales como `XFS`, por ejemplo. Véase Fallos.
 
 `ENOTSUP`
 
-: Los atributos extendidos no son compatibles con el sistema de archivos, o están deshabilitados.
+: El sistema de archivos no admite atributos extendidos o estos están deshabilitados.
 
 `ERANGE`
 
-: El `size` del buffer `list` es demasiado pequeño para mantener el resultado.
+: El tamaño `size` del búfer `list` es insuficiente para contener el resultado.
 
 Además, también pueden ocurrir los errores documentados en `stat(2)`.
 
@@ -92,11 +92,11 @@ Como se indica en `xattr(7)`, el `VFS` impone un límite de 64 kB en el tamaño 
 
 El siguiente programa demuestra el uso de `listxattr()` y `getxattr(2)`. Para el archivo cuyo nombre de ruta se proporciona como un argumento de línea de comandos, enumera todos los atributos de archivo extendidos y sus valores.
 
-Para mantener el código simple, el programa asume que las claves de atributo y los valores son constantes durante la ejecución del programa. Un programa de producción debe esperar y manejar cambios durante la ejecución del programa. Por ejemplo, el número de bytes requeridos para las teclas de atributo podría aumentar entre las dos llamadas a `listxattr()`. Una aplicación podría manejar esta posibilidad usando un bucle que retrata la llamada (tal vez hasta un número máximo predeterminado de intentos) con un búfer más grande cada vez que falla con el error `ERANGE`. Las llamadas a `getxattr(2)` podrían manejarse de forma similar.
+Para mantener el código simple, el programa asume que las claves de atributo y los valores son constantes durante la ejecución del programa. Un programa de producción debe esperar y manejar cambios durante la ejecución del programa. Por ejemplo, el número de bytes requeridos para las claves de atributo podría aumentar entre las dos llamadas a `listxattr()`. Una aplicación podría manejar esta posibilidad usando un bucle que reintenta la llamada (tal vez hasta un número máximo predeterminado de intentos) con un búfer más grande cada vez que falla con el error `ERANGE`. Las llamadas a `getxattr(2)` podrían manejarse de forma similar.
 
 La siguiente salida fue grabada por primera vez creando un archivo, estableciendo algunos atributos de archivo extendidos, y luego enumerando los atributos con el programa de ejemplo.
 
-### Producto de ejemplo
+### Salida de ejemplo
 
 ```
 $ touch /tmp/foo;

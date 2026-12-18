@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/NS_GET_USERNS.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2017, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/NS_GET_USERNS.2const`; SHA-256 `12142c9da55b066764
 
 ## Nombre
 
-`NS_GET_USERNS, NS_GET_PARENT` - descubrir relaciones de espacio de nombres
+`NS_GET_USERNS, NS_GET_PARENT` - descubrir relaciones entre espacios de nombres
 
 ## Sinopsis
 
@@ -27,29 +27,29 @@ int ioctl(int fd, unsigned long op);
 
 Se proporcionan las siguientes operaciones `ioctl(2)` para permitir el descubrimiento de relaciones de espacio de nombres (ver `user_namespaces(7)` y `pid_namespaces(7)`).
 
-En cada caso, `fd` se refiere a un archivo `/proc/`pid*`/ns`/**. Ambas operaciones devuelven un nuevo descriptor de archivos sobre el éxito.
+En ambos casos, `fd` identifica un archivo `/proc/pid/ns/*`. Las dos operaciones devuelven un nuevo descriptor de archivo en caso de éxito.
 
 `NS_GET_USERNS`
 
-: Devuelve un descriptor de archivos que se refiere al espacio de nombres de usuario propio para el espacio de nombres a que se refiere `fd`.
+: Devuelve un descriptor de archivo que identifica el espacio de nombres de usuario propietario del espacio de nombres identificado por `fd`.
 
 `NS_GET_PARENT`
 
-: Devuelve un descriptor de archivos que se refiere al espacio de nombres de padres del espacio de nombres mencionado por `fd`. Esta operación es válida sólo para espacios de nombres jerárquicos (es decir, `PID` y espacios de nombres de usuario). Para espacios de nombres de usuario, `NS_GET_PARENT` es sinónimo de `NS_GET_USERNS`.
+: Devuelve un descriptor de archivo que identifica el espacio de nombres padre del espacio de nombres identificado por `fd`. Solo es válida para espacios de nombres jerárquicos (es decir, de PID y de usuario). Para espacios de nombres de usuario, `NS_GET_PARENT` es sinónimo de `NS_GET_USERNS`.
 
-El nuevo descriptor de archivos devuelto por estas operaciones se abre con los indicadores `O_RDONLY` y `O_CLOEXEC` (close-on-exec; véase `fcntl(2)`).
+El nuevo descriptor de archivos devuelto por estas operaciones se abre con los indicadores `O_RDONLY` y `O_CLOEXEC` (cierre al ejecutar un nuevo programa; véase `fcntl(2)`).
 
-Al aplicar `fstat(2)` al descriptor de archivos devuelto, se obtiene una estructura `stat` cuyo `st_dev` (dispositivo residente) y `st_ino` (número de registro) campos juntos identifican el espacio de nombres propio/padre. Este número de inodo puede ser igualado con el número de inodo de otro `/proc/`pid`/ns/`{`pid`,`user`} archivo para determinar si ese es el nombre propio.
+Al aplicar `fstat(2)` al descriptor devuelto se obtiene una estructura `stat` cuyos campos `st_dev` (dispositivo en el que reside el inodo) y `st_ino` (número de inodo) identifican conjuntamente el espacio de nombres propietario o padre. El número de inodo se puede comparar con el de otro archivo `/proc/pid/ns/{pid,user}` para determinar si este corresponde al espacio de nombres propietario o padre.
 
 ## Valor de retorno
 
-En caso de éxito, se devuelve un descriptor de archivos. O error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve un descriptor de archivo. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
 `EPERM`
 
-: El espacio de nombres solicitado está fuera del alcance del espacio de nombres del callador. Este error puede ocurrir si, por ejemplo, el espacio de nombres de usuario que posee es un ancestro del espacio de nombres de usuario actual del callador. También puede ocurrir en intentos de obtener el padre del usuario inicial o `PID` namespace.
+: El espacio de nombres solicitado queda fuera del ámbito de espacios de nombres del invocante. Por ejemplo, puede ocurrir si el espacio de nombres de usuario propietario es un antepasado del espacio de nombres de usuario actual del invocante. También puede ocurrir al intentar obtener el padre del espacio de nombres de usuario o de PID inicial.
 
 `ENOTTY`
 
@@ -79,14 +79,14 @@ Linux.
 
 El ejemplo que se muestra a continuación utiliza las operaciones `ioctl(2)` descritas anteriormente para realizar un simple descubrimiento de relaciones de espacio de nombres. Las siguientes sesiones de shell muestran varios ejemplos del uso de este programa.
 
-Intentar que el padre del espacio de nombres de usuario inicial falle, ya que no tiene padre:
+El intento de obtener el padre del espacio de nombres de usuario inicial falla, porque no tiene padre:
 
 ```
 $ ./ns_show /proc/self/ns/user p;
 The parent namespace is outside your namespace scope
 ```
 
-Crear un proceso que funcione `sleep(1)` que reside en nuevos espacios de usuario y `UTS` y mostrar que el nuevo `UTS` namespace se asocia con el nuevo espacio de nombres de usuario:
+Crear un proceso que ejecuta `sleep(1)` y reside en nuevos espacios de nombres de usuario y UTS, y mostrar que el nuevo espacio UTS está asociado al nuevo espacio de nombres de usuario:
 
 ```
 $ unshare -Uu sleep 1000 &
@@ -106,7 +106,7 @@ $ ./ns_show /proc/23235/ns/user p;
 Device/Inode of parent namespace is: [0,3] / 4026531837
 ```
 
-Comience una shell en un nuevo espacio de nombres de usuario, y muestre que desde dentro de esta concha, el espacio de nombres de usuario padre no puede ser descubierto. De manera similar, el `UTS` namespace (que está asociado con el espacio de nombres de usuario inicial) no se puede descubrir.
+Iniciar un intérprete de órdenes en un nuevo espacio de nombres de usuario y mostrar que desde él no se puede descubrir el espacio de nombres de usuario padre. Tampoco se puede descubrir el espacio de nombres UTS (asociado al espacio de nombres de usuario inicial).
 
 ```
 $ PS1="sh2$ " unshare -U bash;

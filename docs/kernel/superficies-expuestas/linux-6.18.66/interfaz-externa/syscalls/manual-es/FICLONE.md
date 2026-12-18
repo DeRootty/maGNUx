@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/FICLONE.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra corregida mediante cotejo directo por el asistente; revisión humana pendiente.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. El cotejo contextual de todas las secciones y la sinopsis queda documentado en el [registro de cotejo directo](auditoria-semantica/cotejo-directo.md). Pueden persistir errores no detectados. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
 
 Autoría: Copyright 2016, Oracle; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-2.0-or-later](licencias/GPL-2.0-or-later.txt)
 
@@ -30,9 +30,9 @@ int ioctl(int dest_fd, FICLONE, int src_fd);
 
 ## Descripción
 
-Si un sistema de archivos admite archivos que comparten almacenamiento físico entre múltiples archivos ("reflink"), esta operación `ioctl(2)` puede utilizarse para hacer que algunos de los datos en el archivo `src_fd` aparezcan en el archivo `dest_fd` compartiendo el almacenamiento subyacente, que es más rápido que hacer una copia física separada de los datos. Ambos archivos deben residir dentro del mismo sistema de archivos. Si un archivo debe ocurrir a una región compartida, el sistema de archivos debe asegurarse de que los cambios que se refiere al comportamiento comúnmente.
+Si un sistema de archivos permite compartir almacenamiento físico entre varios archivos (reflink), esta operación `ioctl(2)` permite que parte de los datos de `src_fd` aparezca en `dest_fd` compartiendo el almacenamiento subyacente, lo que resulta más rápido que hacer una copia física independiente. Ambos archivos deben residir en el mismo sistema de archivos. Si se escribe en una región compartida, el sistema de archivos debe garantizar que los cambios sean privados del archivo en el que se escribe. Este comportamiento se conoce como copia en escritura (copy-on-write).
 
-Este ioctl se conecta a `src_length` bytes desde el descriptor de archivos `src_fd` en offset `src_offset` en el archivo `dest_fd` en offset `dest_offset`, siempre que ambos sean archivos. Si `src_length` es cero, el ioctl se reenlaza al final del archivo fuente. Esta información se transmite en una estructura del siguiente formulario:
+Este ioctl comparte mediante reflink hasta `src_length` bytes del archivo identificado por `src_fd`, a partir del desplazamiento `src_offset`, con el archivo `dest_fd` a partir del desplazamiento `dest_offset`, siempre que ambos sean archivos. Si `src_length` es cero, comparte hasta el final del archivo de origen. Esta información se transmite mediante una estructura de la forma siguiente:
 
 ```
 struct file_clone_range {
@@ -47,13 +47,13 @@ struct file_clone_range {
 };
 ```
 
-Los clones son atómicos con respecto a los escritos concurrentes, por lo que no es necesario tomar bloqueos para obtener una copia clonada consistente.
+Las clonaciones son atómicas respecto de las escrituras concurrentes, por lo que no es necesario adquirir bloqueos para obtener una copia clonada coherente.
 
-El `FICLONE` ioctl clona archivos enteros.
+El ioctl `FICLONE` clona archivos completos.
 
 ## Valor de retorno
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
@@ -61,11 +61,11 @@ Los códigos de error pueden ser uno de, pero no se limitan a, los siguientes:
 
 `EBADF`
 
-: `src_fd` no está abierto para la lectura; `dest_fd` no está abierto para la escritura o está abierto para el apéndice sólo escribe; o el sistema de archivos que `src_fd` reside en no soporta el enlace de enlace.
+: `src_fd` no está abierto para lectura; `dest_fd` no está abierto para escritura o está abierto para escritura exclusivamente en modo de adición; o el sistema de archivos en el que reside `src_fd` no admite reflink.
 
 `EINVAL`
 
-: El sistema de archivos no admite la reenlazamiento de los rangos de los archivos dados. Este error también puede aparecer si el descriptor de archivos representa un dispositivo, `FIFO`, o socket. Los sistemas de archivos de disco generalmente requieren los argumentos de compensación y longitud para alinearse con el tamaño fundamental de bloque. `XFS` y Btrfs no admiten la superposición de los rangos de reenlatreno en el mismo archivo.
+: El sistema de archivos no permite compartir mediante reflink los rangos de los archivos indicados. También puede aparecer si alguno de los descriptores identifica un dispositivo, FIFO o socket. Los sistemas de archivos en disco suelen exigir que los desplazamientos y longitudes estén alineados con el tamaño fundamental de bloque. XFS y Btrfs no permiten rangos de reflink superpuestos en un mismo archivo.
 
 `EISDIR`
 
@@ -73,7 +73,7 @@ Los códigos de error pueden ser uno de, pero no se limitan a, los siguientes:
 
 `EOPNOTSUPP`
 
-: Esto puede aparecer si el sistema de archivos no admite la reenlazamiento de cualquier descriptor de archivos, o si cualquiera de los descriptores de archivos se refiere a inodes especiales.
+: Puede aparecer si el sistema de archivos no permite reflink para alguno de los descriptores o si alguno corresponde a un inodo especial.
 
 `EPERM`
 
@@ -95,11 +95,11 @@ Linux.
 
 Linux 4.5.
 
-Anteriormente eran conocidos como `BTRFS_IOC_CLONE` y `BTRFS_IOC_CLONE_RANGE`, y eran privados a Btrfs.
+Anteriormente se conocían como `BTRFS_IOC_CLONE` y `BTRFS_IOC_CLONE_RANGE` y eran exclusivos de Btrfs.
 
 ## Advertencias
 
-Debido a que una operación de copia-en-escritura requiere la asignación de nuevo almacenamiento, la operación `fallocate(2)` puede descomponer bloques compartidos para garantizar que los escritos posteriores no fallarán debido a la falta de espacio de disco.
+Como una operación de copia en escritura requiere asignar almacenamiento nuevo, `fallocate(2)` puede hacer que los bloques dejen de compartirse para garantizar que las escrituras posteriores no fallen por falta de espacio en disco.
 
 ## Véase también
 
