@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/semget.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 19-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-040.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 1993, Giorgio Ciucci <giorgio@crcc.it>; Copyright 2020, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/semget.2`; SHA-256 `9f2a90b71b437f78bf98ef1ef3dfce00f2f
 
 ## Nombre
 
-`semget` - conseguir un identificador de sistema V semaphore
+`semget` - obtener el identificador de un conjunto de semáforos System V
 
 ## Biblioteca
 
@@ -22,125 +22,83 @@ Biblioteca C estándar (`libc`, `-lc`)
 #include <sys/sem.h>
 ```
 
-`int semget(key_t` *key***, int***nsems***, int** *semflg***);**
+`int semget(key_t key, int nsems, int semflg);`
 
 ## Descripción
 
-La llamada al sistema `semget()` devuelve el identificador del sistema V semaphore asociado con el argumento `key`. Puede ser utilizado para obtener el identificador de un conjunto de semaforo creado previamente (cuando `semflg` es cero y `key` no tiene el valor `IPC_PRIVATE`), o para crear un nuevo conjunto.
+`semget()` devuelve el identificador del conjunto de semáforos System V asociado a `key`. Permite obtener el identificador de un conjunto ya creado (cuando `semflg` vale cero y `key` es distinto de `IPC_PRIVATE`) o crear uno nuevo.
 
-Se crea un nuevo conjunto de `nsems` semaphores si `key` tiene el valor `IPC_PRIVATE` o si no existe un conjunto de semaforas asociado a `key` y `IPC_CREAT` se especifica en `semflg`.
+Se crea un conjunto de `nsems` semáforos si `key` vale `IPC_PRIVATE` o si se cumplen ambas condiciones siguientes.
 
-Si `semflg` especifica tanto `IPC_CREAT` como `IPC_EXCL` y un conjunto de semaforas ya existe para `key`, entonces `semget()` falla con `errno` configurado a `EEXIST`. (Esto es análogo al efecto de la combinación `O_CREAT | O_EXCL` para `open(2)`.)
+- No existe ningún conjunto asociado a `key`.
+- Se ha especificado `IPC_CREAT` en `semflg`.
 
-Al crearse, los bits menos significativos 9 del argumento `semflg` definen los permisos (para propietario, grupo y otros) para el conjunto de semaforas. Estos bits tienen el mismo formato, y el mismo significado, como el argumento `mode` de `open(2)` (aunque los permisos de ejecución no son significativos para semafores, y los permisos de escritura significan permiso para alterar los valores de semaforo).
+Si `semflg` incluye tanto `IPC_CREAT` como `IPC_EXCL` y ya existe un conjunto para `key`, `semget()` falla y establece `errno` en `EEXIST`. El efecto es análogo al de `O_CREAT | O_EXCL` en `open(2)`.
 
-Al crear un nuevo conjunto de semaforas, `semget()` inicializa la estructura de datos asociada del conjunto, `semid_ds` (ver `semctl(2)`), como sigue:
+Al crear el conjunto, los 9 bits menos significativos de `semflg` definen los permisos del propietario, del grupo y de los demás usuarios. Tienen el mismo formato y significado que el argumento `mode` de `open(2)`, con dos salvedades. Los permisos de ejecución carecen de significado para los semáforos y los de escritura permiten modificar sus valores.
 
-•
+Al crear un conjunto, `semget()` inicializa su estructura de datos `semid_ds` (véase `semctl(2)`) de la siguiente forma.
 
-: `sem_perm.cuid` y `sem_perm.uid` se establecen a la identificación efectiva del usuario del proceso invocante.
+- `sem_perm.cuid` y `sem_perm.uid` reciben el ID efectivo de usuario del proceso invocante.
+- `sem_perm.cgid` y `sem_perm.gid` reciben el ID efectivo de grupo del proceso invocante.
+- Los 9 bits menos significativos de `sem_perm.mode` reciben los 9 bits menos significativos de `semflg`.
+- `sem_nsems` recibe el valor de `nsems`.
+- `sem_otime` se fija en 0.
+- `sem_ctime` se fija en la hora actual.
 
-•
+Cuando no se crea un conjunto, `nsems` puede valer 0 para indicar que la cantidad es indiferente. Al crear un conjunto, `nsems` debe ser mayor que 0 y menor o igual que el máximo de semáforos por conjunto (`SEMMSL`).
 
-: `sem_perm.cgid` y `sem_perm.gid` se establecen al grupo efectivo ID del proceso invocante.
-
-•
-
-: Los bits menos significativos 9 de `sem_perm.mode` se fijan en los bits menos significativos 9 de `semflg`.
-
-•
-
-: `sem_nsems` se establece en el valor de `nsems`.
-
-•
-
-: `sem_otime` se establece a 0.
-
-•
-
-: `sem_ctime` se establece a la hora actual.
-
-El argumento `nsems` puede ser 0 (a no importa) cuando no se crea un conjunto de semaforas. De lo contrario, `nsems` debe ser mayor que 0 y menor o igual al número máximo de semaforas por semaforo conjunto (`SEMMSL`).
-
-Si el conjunto de semaforas ya existe, los permisos se verifican.
+Si el conjunto ya existe, se comprueban los permisos.
 
 ## Valor de retorno
 
-En caso de éxito, `semget()` devuelve el identificador de conjunto de semaforas (un entero no negativo). En el fallo, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito, `semget()` devuelve el identificador del conjunto de semáforos (un entero no negativo). En caso de fallo, devuelve -1 y establece `errno` para indicar el error.
 
 ## Errores
 
-`EACCES`
-
-: Existe un conjunto de semaforas para `key`, pero el proceso invocante no tiene permiso para acceder al set, y no tiene la capacidad `CAP_IPC_OWNER` en el espacio de nombres de usuario que gobierna su espacio de nombres `IPC`.
-
-`EEXIST`
-
-: `IPC_CREAT` y `IPC_EXCL` fueron especificados en `semflg`, pero ya existe un conjunto de semaforas para `key`.
-
-`EINVAL`
-
-: `nsems` es menos que 0 o superior al límite en el número de semaforas por semaforo (`SEMMSL`).
-
-`EINVAL`
-
-: Ya existe un conjunto de semaforas correspondiente a `key`, pero `nsems` es mayor que el número de semaforas en ese conjunto.
-
-`ENOENT`
-
-: No existe ningún conjunto de semaforas para `key` y `semflg` no especificaron `IPC_CREAT`.
-
-`ENOMEM`
-
-: Se debe crear un conjunto de semaforas pero el sistema no tiene suficiente memoria para la nueva estructura de datos.
-
-`ENOSPC`
-
-: Se debe crear un conjunto de semaforas, pero se superaría el límite del sistema para el número máximo de semaforos (`SEMMNI`), o el número máximo de semaforros (`SEMMNS`).
+- `EACCES`. Existe un conjunto para `key`, pero el proceso invocante carece tanto de permiso para acceder a él como de la capacidad `CAP_IPC_OWNER` en el espacio de nombres de usuario que rige su espacio de nombres IPC.
+- `EEXIST`. Se especificaron `IPC_CREAT` e `IPC_EXCL` en `semflg` y ya existe un conjunto para `key`.
+- `EINVAL`. `nsems` es menor que 0 o supera el límite de semáforos por conjunto (`SEMMSL`).
+- `EINVAL`. Ya existe un conjunto para `key`, pero `nsems` supera el número de semáforos de ese conjunto.
+- `ENOENT`. No existe ningún conjunto para `key` y no se especificó `IPC_CREAT` en `semflg`.
+- `ENOMEM`. Hay que crear un conjunto, pero el sistema carece de memoria suficiente para la nueva estructura de datos.
+- `ENOSPC`. Crear el conjunto supondría superar el límite global de conjuntos de semáforos (`SEMMNI`) o el de semáforos en todo el sistema (`SEMMNS`).
 
 ## Estándares
 
-`POSIX.1`-2024.
+POSIX.1-2024.
 
 ## Historia
 
-SVr4, `POSIX.1`2001.
+SVr4, POSIX.1-2001.
 
 ## Notas
 
-`IPC_PRIVATE` no es un campo de indicador sino un tipo `key_t`. Si este valor especial se utiliza para `key`, la llamada al sistema ignora todo pero los bits menos significativos 9 de `semflg` y crea un nuevo conjunto de semaforas (en éxito).
+`IPC_PRIVATE` es un valor especial de tipo `key_t`, no un indicador. Si se usa como `key`, la llamada al sistema solo tiene en cuenta los 9 bits menos significativos de `semflg` y, si tiene éxito, crea un conjunto nuevo.
 
-### Iniciación de la semafora
+### Inicialización de los semáforos
 
-Los valores de las semaforas en un conjunto creado recientemente son indeterminados. (`POSIX.1`-2001 y `POSIX.1`-2008 son explícitas en este punto, aunque `POSIX.1`-2008 observa que una versión futura de la norma puede requerir una aplicación para inicializar los semaforos a 0.) Aunque Linux, como muchas otras implementaciones, inicializa los valores de semaforo a 0, una aplicación portátil no puede confiar en esto: debe inicializar explícitamente el semaforas a los valores deseados.
+Los valores de los semáforos de un conjunto recién creado son indeterminados. POSIX.1-2001 y POSIX.1-2008 lo indican expresamente, aunque POSIX.1-2008 señala que una versión futura de la norma podría exigir que la implementación los inicialice a 0. Linux, como muchas otras implementaciones, inicializa esos valores a 0. Una aplicación portable no puede darlo por supuesto y debería inicializar explícitamente los semáforos con los valores deseados.
 
-La inicialización se puede hacer utilizando `semctl(2)` `SETVAL` o `SETALL` operación. Donde varios pares no saben quién será el primero en inicializar el conjunto, comprobando para un nozero `sem_otime` en la estructura de datos asociada recuperada por una operación `semctl(2)` `IPC_STAT` puede ser utilizado para evitar carreras.
+La inicialización puede hacerse con las operaciones `SETVAL` o `SETALL` de `semctl(2)`. Si varios participantes desconocen quién inicializará primero el conjunto, pueden evitar condiciones de carrera comprobando que `sem_otime` sea distinto de cero en la estructura asociada obtenida mediante la operación `IPC_STAT` de `semctl(2)`.
 
-### Límites de semaforo
+### Límites de los semáforos
 
-Los siguientes límites de los recursos de conjunto de semaforas afectan a la llamada `semget()`:
+Los siguientes límites de recursos afectan a `semget()`.
 
-`SEMMNI`
-
-: Limite a nivel de sistema en el número de conjuntos de semaforo. Antes de Linux 3.19, el valor predeterminado de este límite era 128. Desde Linux 3.19, el valor predeterminado es 32,000. En Linux, este límite puede ser leído y modificado a través del cuarto campo de `/proc/sys/kernel/sem`.
-
-`SEMMSL`
-
-: Número máximo de semaforres por semaphore ID. Antes de Linux 3.19, el valor predeterminado de este límite fue 250. Desde Linux 3.19, el valor predeterminado es 32,000. En Linux, este límite se puede leer y modificar a través del primer campo de `/proc/sys/kernel/sem`.
-
-`SEMMNS`
-
-: Limite a nivel de todo el sistema sobre el número de semaforas: dependiente de políticas (en Linux, este límite se puede leer y modificar a través del segundo campo de `/proc/sys/kernel/sem`). Tenga en cuenta que el número de semaforas a nivel de todo el sistema también está limitado por el producto de `SEMMSL` y `SEMMNI`.
+- `SEMMNI`. Límite del número de conjuntos de semáforos en todo el sistema. Antes de Linux 3.19 su valor predeterminado era 128. Desde Linux 3.19 es 32 000. En Linux se puede consultar y modificar en el cuarto campo de `/proc/sys/kernel/sem`.
+- `SEMMSL`. Número máximo de semáforos por identificador de conjunto. Antes de Linux 3.19 su valor predeterminado era 250. Desde Linux 3.19 es 32 000. En Linux se puede consultar y modificar en el primer campo de `/proc/sys/kernel/sem`.
+- `SEMMNS`. Límite del número de semáforos en todo el sistema. Depende de la política aplicada y en Linux se puede consultar y modificar en el segundo campo de `/proc/sys/kernel/sem`. El producto de `SEMMSL` por `SEMMNI` también limita el número total de semáforos del sistema.
 
 ## Fallos
 
-La elección de nombre `IPC_PRIVATE` fue quizás desafortunada, `IPC_NEW` mostraría más claramente su función.
+Quizá el nombre `IPC_PRIVATE` no fuese el más acertado. `IPC_NEW` expresaría su función con mayor claridad.
 
 ## Ejemplos
 
-El programa que se muestra a continuación utiliza `semget()` para crear un nuevo conjunto de semaforas o recuperar el ID de un conjunto existente. Genera el `key` para `semget()` utilizando `ftok(3)`. Los dos primeros argumentos de línea de comandos se utilizan como los argumentos `pathname` y `proj_id` para `ftok(3)`. El tercer argumento de línea de comandos es un entero que especifica el argumento `nsems` para `semget()`. Las opciones de línea de comandos se pueden utilizar para especificar los indicadores `IPC_CREAT` (`-c`) y `IPC_EXCL` (`-x`) para la llamada a `semget()`. El uso de este programa se muestra a continuación.
+El programa siguiente utiliza `semget()` para crear un conjunto de semáforos u obtener el identificador de uno existente. Genera la clave `key` para `semget()` mediante `ftok(3)`. Los dos primeros argumentos de la línea de órdenes se usan como `pathname` y `proj_id` de `ftok(3)`. El tercero es un entero que especifica `nsems` para `semget()`. Las opciones `-c` y `-x` permiten especificar los indicadores `IPC_CREAT` e `IPC_EXCL`, respectivamente, en la llamada a `semget()`.
 
-Primero creamos dos archivos que se utilizarán para generar claves utilizando `ftok(3)`, crear dos conjuntos de semaforo utilizando esos archivos, y luego enumerar los conjuntos usando `ipcs(1)`:
+Primero creamos dos ficheros para generar claves con `ftok(3)`, creamos dos conjuntos de semáforos a partir de esos ficheros y los enumeramos con `ipcs(1)`.
 
 ```
 $ touch mykey mykey2;
@@ -155,14 +113,14 @@ key        semid      owner      perms      nsems
 0x70041368 10         mtk        600        2
 ```
 
-A continuación, demostramos que cuando `semctl(2)` se da el mismo `key` (como generado por los mismos argumentos a `ftok(3)`), devuelve el ID del conjunto de semaforas ya existente:
+A continuación se muestra que, al pasar a `semctl(2)` la misma clave `key` (generada con los mismos argumentos de `ftok(3)`), se obtiene el identificador del conjunto existente.
 
 ```
 $ ./t_semget -c mykey p 1;
 ID = 9
 ```
 
-Finalmente, demostramos el tipo de colisión que puede ocurrir cuando `ftok(3)` se da diferentes argumentos `pathname` que tienen el mismo número de inodo:
+Por último se muestra la colisión que puede producirse al pasar a `ftok(3)` argumentos `pathname` distintos que corresponden al mismo número de inodo.
 
 ```
 $ ln mykey link;

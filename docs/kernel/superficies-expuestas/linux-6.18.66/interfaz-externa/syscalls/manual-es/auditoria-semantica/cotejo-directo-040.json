@@ -1,0 +1,83 @@
+{
+  "id": "CD-20261219-040",
+  "date": "2026-12-19",
+  "baseline_commit": "1aa8696ba2ef0dedf0d94fddb0101737a2cd472a",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 2,
+  "reviewed": 413,
+  "pending": 88,
+  "pages": [
+    {
+      "page": "semget",
+      "source_path": "man/man2/semget.2",
+      "source_sha256": "9f2a90b71b437f78bf98ef1ef3dfce00f2fa33aa51aa710234fdcd1758ee1e83",
+      "source_git_blob": "56d53ab2bbbc0b122ff0ae727fbf305710de8bdb",
+      "previous_sha256": "ea534f659d6721dce903d9654d1b32d38bb6632efc29dcaf2fa9f71d6a9f8bd3",
+      "previous_git_blob": "b634639ae6604b9dcb40696093f7b0a593862e32",
+      "translation_sha256": "357c9fdb3882381560bcf2b38626a8c534b4b1af12e8df01fe7f58498458c7c2",
+      "translation_git_blob": "ee90621487f217cbacf1f16db1bb5df9678e5e06",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "BUGS",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "Semaphore initialization",
+        "Semaphore limits",
+        "Program source"
+      ],
+      "source_pre_blocks": null,
+      "translation_literal_blocks": 5,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261219-040-01",
+      "discrepancy": "El prototipo estaba fragmentado y ENOSPC confundía el número de conjuntos con el total de semáforos. El texto atribuía a la aplicación una posible obligación futura de la implementación.",
+      "correction": "Se recuperan la firma, las condiciones de creación, los permisos, la inicialización de semid_ds y los límites SEMMNI, SEMMSL y SEMMNS con sus campos y valores. Se distingue la inicialización explícita recomendada para aplicaciones portables."
+    },
+    {
+      "page": "accept",
+      "source_path": "man/man2/accept.2",
+      "source_sha256": "3d139d1c47692d99278f7d206001bb6da4d0b9b5814a32be3dc143f10eaf8f42",
+      "source_git_blob": "19e4b9a7042fb36038748cbc005d1d1e6354d2d6",
+      "previous_sha256": "a073cef0903c2007e35aa5f5bb19dfec3ff40a241a0d571bcb2b12d4804268bb",
+      "previous_git_blob": "131b55b785faab79c30220f29e4b4aa7839da9cd",
+      "translation_sha256": "407825eb44161f3f9528b9d50ae52e838ccce9bceba6e4b09b49d33c8297de45",
+      "translation_git_blob": "ed713a9aa3b5b308e369759a92eebf6980148dca",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "VERSIONS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "Error handling",
+        "The socklen_t type"
+      ],
+      "source_pre_blocks": null,
+      "translation_literal_blocks": 4,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261219-040-02",
+      "discrepancy": "El borrador omitía la necesidad de que addr señalara memoria escribible en EFAULT y desfiguraba el bloqueo al desaparecer la conexión pendiente y el cierre al ejecutar un programa.",
+      "correction": "Se precisan el tamaño de entrada y salida de addrlen, el truncamiento, el modo no bloqueante del socket de escucha y los indicadores del nuevo descriptor. Se recuperan la semántica de DECnet y los tipos de puntero históricos."
+    }
+  ]
+}

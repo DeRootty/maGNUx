@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/accept.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 19-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-040.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 1983-1991, The Regents of the University of California.; Copyright, the authors of the Linux man-pages project. Licencia original: [BSD-4-Clause-UC](licencias/BSD-4-Clause-UC.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/accept.2`; SHA-256 `3d139d1c47692d99278f7d206001bb6da4d
 
 ## Nombre
 
-`accept, accept4` - aceptar una conexión a socket
+`accept, accept4` - aceptar una conexión en un socket
 
 ## Biblioteca
 
@@ -39,103 +39,55 @@ int accept4(int sockfd, struct sockaddr *_Nullable restrict addr,
 
 ## Descripción
 
-El `accept()` llamada al sistema se utiliza con conexión socket tipos (tipos)`SOCK_STREAM`, `SOCK_SEQPACKET`). Extrae la primera solicitud de conexión sobre la cola de conexiones pendientes para la escucha socket, `sockfd`, crea un nuevo conectado socket, y devuelve un nuevo descriptor de archivos que se refiere a eso socket. El nuevo creado socket no está en el estado de escucha. socket `sockfd` no se ve afectada por esta llamada.
+La llamada al sistema `accept()` se utiliza con sockets orientados a conexión (`SOCK_STREAM`, `SOCK_SEQPACKET`). Extrae la primera solicitud de la cola de conexiones pendientes del socket de escucha `sockfd`, crea un nuevo socket conectado y devuelve un nuevo descriptor de fichero que hace referencia a este último. El socket recién creado no está en estado de escucha. La llamada deja intacto el socket original `sockfd`.
 
-El argumento `sockfd` es un socket que se ha creado con `socket(2)`, atado a una dirección local con `bind(2)`, y está escuchando conexiones después de un `listen(2)`.
+El argumento `sockfd` identifica un socket creado mediante `socket(2)`, vinculado a una dirección local con `bind(2)` y puesto a la escucha de conexiones mediante `listen(2)`.
 
-El argumento `addr` es un puntero a un `sockaddr` estructura. Esta estructura está llena de la dirección del par socket, como se conoce en la capa de comunicaciones. El formato exacto de la dirección devuelto `addr` está determinado por el socket's dirección familia (ver `socket(2)` y las respectivas páginas de los hombres del protocolo). `addr` es `NULL`, nada se llena; en este caso, `addrlen` no se utiliza, y también debe ser `NULL`.
+El argumento `addr` apunta a una estructura `sockaddr`. En ella se escribe la dirección del socket del otro extremo tal como la conoce la capa de comunicaciones. La familia de direcciones del socket determina el formato exacto de la dirección devuelta en `addr` (véanse `socket(2)` y las páginas de manual de los protocolos correspondientes). Si `addr` es `NULL`, no se rellena ninguna estructura. En ese caso `addrlen` no se utiliza y también debería ser `NULL`.
 
-El argumento `addrlen` es un argumento de valor-result: el callador debe inicializarlo para contener el tamaño (en bytes) de la estructura apuntada por `addr`; a su regreso contendrá el tamaño real de la dirección pares.
+`addrlen` es un argumento de entrada y salida. El invocante debe inicializar el valor al que apunta con el tamaño en bytes de la estructura indicada por `addr`. Al regresar de la llamada, ese valor será el tamaño real de la dirección del otro extremo.
 
-La dirección devuelta se trunca si el búfer proporcionado es demasiado pequeño; en este caso, `addrlen` devolverá un valor mayor que el que se proporcionó a la llamada.
+Si el búfer proporcionado es demasiado pequeño, la dirección devuelta se trunca. En tal caso, el valor devuelto a través de `addrlen` será mayor que el suministrado al llamar.
 
-Si no hay conexiones pendientes en la cola, y el socket no está marcado como un bloqueo, `accept()` bloquea el callador hasta que se presente una conexión. Si el socket es marcado sin bloqueo y no hay conexiones pendientes están presentes en la cola, `accept()` falla con el error `EAGAIN` o `EWOULDBLOCK`.
+Si la cola está vacía y el socket no está marcado como no bloqueante, `accept()` bloquea al invocante hasta que haya una conexión. Si el socket está en modo no bloqueante y no hay conexiones pendientes en la cola, `accept()` falla con `EAGAIN` o `EWOULDBLOCK`.
 
-Para ser notificado de las conexiones entrantes en una socket, puedes usar `select(2)`, `poll(2)`, o `epoll(7)`. Se entregará un evento legible cuando se trate de una nueva conexión y podrá llamar `accept()` para conseguir un socket para esa conexión. Alternativamente, puede establecer el socket para entregar `SIGIO` cuando la actividad ocurre en un socket; véase `socket(7)` para detalles.
+Para recibir avisos de conexiones entrantes en un socket se puede usar `select(2)`, `poll(2)` o `epoll(7)`. Un intento de conexión genera un evento de disponibilidad para lectura. Entonces se puede llamar a `accept()` para obtener un socket para esa conexión. También se puede configurar el socket para que envíe `SIGIO` cuando se produzca actividad en él. Véase `socket(7)` para más detalles.
 
-Si `flags` es 0, entonces `accept4()` es el mismo que `accept()`. Los siguientes valores pueden ser combinado mediante OR bit a bit en `flags` para obtener diferentes comportamientos:
+Si `flags` vale 0, `accept4()` equivale a `accept()`. Para modificar su comportamiento se pueden combinar los siguientes valores en `flags` mediante OR bit a bit.
 
-`SOCK_NONBLOCK`
-
-: Establecer el indicador de estado de archivo `O_NONBLOCK` en la descripción de archivo abierta (ver `open(2)`) a la que se refiere el nuevo descriptor de archivo. Usar esta indicador guarda llamadas adicionales a `fcntl(2)` para lograr el mismo resultado.
-
-`SOCK_CLOEXEC`
-
-: Establece el indicador de acceso cercano a la página web (`FD_CLOEXEC`) en el nuevo descriptor de archivos. Vea la descripción de el indicador `O_CLOEXEC` en `open(2)` por razones de por qué puede ser útil.
+- `SOCK_NONBLOCK`. Activa el indicador de estado de fichero `O_NONBLOCK` en la descripción de fichero abierto (véase `open(2)`) a la que hace referencia el nuevo descriptor. Así se evitan llamadas adicionales a `fcntl(2)` para conseguir el mismo efecto.
+- `SOCK_CLOEXEC`. Activa en el nuevo descriptor el indicador de cierre al ejecutar un nuevo programa (`FD_CLOEXEC`). Véase la descripción de `O_CLOEXEC` en `open(2)` para conocer su utilidad.
 
 ## Valor de retorno
 
-En caso de éxito, estos sistemas llaman a devolver un descriptor de archivos para el aceptado socket (un entero no negativo). En caso de error, -1 es devuelto, `errno` se establece para indicar el error, y `addrlen` se deja sin cambios.
+En caso de éxito, ambas llamadas devuelven un descriptor de fichero para el socket aceptado (un entero no negativo). En caso de error, devuelven -1, establecen `errno` para indicar el error y dejan `addrlen` sin cambios.
 
-### Manejo de errores
+### Tratamiento de errores
 
-Linux `accept()` (y `accept4()`) pasa errores de red ya en espera en el nuevo socket como código de error de `accept()`. Este comportamiento difiere de otros `BSD` socket implementaciones. Para una operación fiable la aplicación debe detectar los errores de red definidos para el protocolo después de `accept()` y tratarlos como `EAGAIN` por reintentar. En el caso de `TCP`/IP, estos son `ENETDOWN`, `EPROTO`, `ENOPROTOOPT`, `EHOSTDOWN`, `ENONET`, `EHOSTUNREACH`, `EOPNOTSUPP`, y `ENETUNREACH`.
+En Linux, `accept()` y `accept4()` comunican los errores de red que ya estaban pendientes en el nuevo socket como códigos de error de la propia llamada de aceptación. Este comportamiento difiere del de otras implementaciones de sockets BSD. Para funcionar de forma fiable, la aplicación debería detectar tras `accept()` los errores de red definidos para el protocolo y tratarlos como `EAGAIN`, reintentando la operación. En TCP/IP son `ENETDOWN`, `EPROTO`, `ENOPROTOOPT`, `EHOSTDOWN`, `ENONET`, `EHOSTUNREACH`, `EOPNOTSUPP` y `ENETUNREACH`.
 
 ## Errores
 
-`EAGAIN` o `EWOULDBLOCK`
+- `EAGAIN` o `EWOULDBLOCK`. El socket está en modo no bloqueante y no hay conexiones que aceptar. POSIX.1-2001 y POSIX.1-2008 permiten devolver cualquiera de los dos errores y no exigen que ambas constantes tengan el mismo valor. Una aplicación portable debería comprobar ambas posibilidades.
+- `EBADF`. `sockfd` no es un descriptor de fichero abierto.
+- `ECONNABORTED`. Se ha abortado una conexión.
+- `EFAULT`. `addr` no apunta a una zona del espacio de direcciones de usuario en la que se pueda escribir.
+- `EINTR`. Una señal capturada antes de que llegase una conexión válida interrumpió la llamada al sistema. Véase `signal(7)`.
+- `EINVAL`. El socket no está a la escucha de conexiones o `addrlen` tiene un valor inválido, por ejemplo, negativo.
+- `EINVAL`. En `accept4()`, el valor de `flags` es inválido.
+- `EMFILE`. Se ha alcanzado el límite por proceso de descriptores de fichero abiertos.
+- `ENFILE`. Se ha alcanzado el límite global del sistema para el número total de ficheros abiertos.
+- `ENOBUFS` o `ENOMEM`. No hay suficiente memoria libre. A menudo esto indica que la asignación está restringida por los límites de los búferes de los sockets y no por la memoria del sistema.
+- `ENOTSOCK`. El descriptor `sockfd` no hace referencia a un socket.
+- `EOPNOTSUPP`. El socket indicado no es de tipo `SOCK_STREAM`.
+- `EPERM`. Las reglas del cortafuegos prohíben la conexión.
+- `EPROTO`. Error de protocolo.
 
-: El socket es marcado sin bloqueo y no hay conexiones que aceptar. `POSIX.1`-2001 y `POSIX.1`-2008 permiten que el error sea devuelto para este caso, y no requieren que estas constantes tengan el mismo valor, por lo que una aplicación portátil debe comprobar para ambas posibilidades.
-
-`EBADF`
-
-: `sockfd` no es un descriptor de archivos abierto.
-
-`ECONNABORTED`
-
-: Se ha abortado una conexión.
-
-`EFAULT`
-
-: El argumento `addr` no está en una parte de la dirección del usuario.
-
-`EINTR`
-
-: La llamada al sistema fue interrumpida por una señal que fue capturada antes de que llegara una conexión válida; véase `signal(7)`.
-
-`EINVAL`
-
-: El calcetín no está escuchando conexiones, o `addrlen` es inválido (por ejemplo, es negativo).
-
-`EINVAL`
-
-: (`accept4()`) valor inválido en `flags`.
-
-`EMFILE`
-
-: Se ha alcanzado el límite de procesamiento por número de descriptores de archivos abiertos.
-
-`ENFILE`
-
-: Se ha alcanzado el límite de todo el sistema en el número total de archivos abiertos.
-
-`ENOBUFS`
-
-`ENOMEM`
-
-: No suficiente memoria gratuita. Esto significa a menudo que la asignación de memoria está limitada por los límites socket buffer, no por la memoria del sistema.
-
-`ENOTSOCK`
-
-: El descriptor de archivos `sockfd` no se refiere a socket.
-
-`EOPNOTSUPP`
-
-: El alusión socket no es de tipo `SOCK_STREAM`.
-
-`EPERM`
-
-: Las reglas de cortafuegos prohíben la conexión.
-
-`EPROTO`
-
-: Error de protocolo.
-
-Además, se pueden devolver errores de red para el nuevo socket y según se define para el protocolo. Varios núcleos de Linux pueden devolver otros errores como `ENOSR`, `ESOCKTNOSUPPORT`, `EPROTONOSUPPORT`, `ETIMEDOUT`. El valor `ERESTARTSYS` puede ser visto durante un trazo.
+También pueden devolverse los errores de red definidos por el protocolo para el nuevo socket. Distintas versiones del núcleo Linux pueden devolver otros errores como `ENOSR`, `ESOCKTNOSUPPORT`, `EPROTONOSUPPORT` o `ETIMEDOUT`. Durante una traza puede observarse el valor `ERESTARTSYS`.
 
 ## Versiones
 
-En Linux, el nuevo socket devuelto por `accept()` no hereda indicadores de estado de archivos como `O_NONBLOCK` y `O_ASYNC` de la escucha socket. Este comportamiento difiere de la canónica `BSD` sockets implementacion. Programas portátiles no deben confiar en la herencia o noherencia de indicadores de estado de archivo y siempre establece explícitamente todas los indicadores requeridas en el socket devuelto de `accept()`.
+En Linux, el nuevo socket que devuelve `accept()` no hereda del socket de escucha los indicadores de estado de fichero como `O_NONBLOCK` y `O_ASYNC`. Este comportamiento difiere del de la implementación canónica de sockets BSD. Los programas portables deberían evitar suposiciones sobre si se heredan o no estos indicadores y establecer siempre de forma explícita todos los que necesiten en el socket devuelto por `accept()`.
 
 ## Estándares
 
@@ -153,13 +105,13 @@ En Linux, el nuevo socket devuelto por `accept()` no hereda indicadores de estad
 
 ## Notas
 
-Puede que no haya una conexión esperando después de una `SIGIO` se entrega o se entrega `select(2)`, `poll(2)`, o `epoll(7)` devolver un evento de legibilidad porque la conexión pudo haber sido eliminada por un error de red asincrónico u otro hilo antes `accept()` se llama. Si esto sucede, entonces la llamada bloqueará la espera de la próxima conexión para llegar. `accept()` nunca bloquea, el pasado socket `sockfd` necesita tener `O_NONBLOCK` juego de indicadores (véase el anexo) `socket(7)`).
+Tras recibir `SIGIO` o un evento de disponibilidad para lectura de `select(2)`, `poll(2)` o `epoll(7)`, puede que ya no quede ninguna conexión pendiente. Un error de red asíncrono u otro hilo podrían haberla retirado de la cola antes de la llamada a `accept()`. En ese caso, la llamada se bloqueará hasta que llegue la siguiente conexión. Para garantizar que `accept()` nunca se bloquee, el socket `sockfd` que se pasa a la llamada debe tener activado `O_NONBLOCK` (véase `socket(7)`).
 
-Para algunos protocolos que requieren una confirmación explícita, como DECnet, `accept()` se puede pensar como simplemente descifrar la siguiente solicitud de conexión y no implicar confirmación. La confirmación puede ser implícita por una lectura normal o escribir en el nuevo descriptor de archivos, y el rechazo puede ser implícito al cerrar el nuevo socket. Actualmente, sólo DECnet tiene estos semánticos en Linux.
+En ciertos protocolos que requieren confirmación explícita, como DECnet, puede entenderse que `accept()` se limita a extraer de la cola la siguiente solicitud de conexión sin confirmarla. Una lectura o escritura ordinaria sobre el nuevo descriptor puede implicar la confirmación y el cierre del nuevo socket puede implicar el rechazo. Actualmente, solo DECnet tiene esta semántica en Linux.
 
 ### El tipo `socklen_t`
 
-En la aplicación original `BSD` sockets (y en otros sistemas antiguos) se declaró el tercer argumento de `accept()` como *int **. A `POSIX`.1g borrador estándar quería cambiarlo a *`size_t` **; más tarde `POSIX`s y glibc 2.x tienen *`socklen_t` ** .
+En la implementación original de sockets BSD y en otros sistemas antiguos, el tercer argumento de `accept()` se declaraba como `int *`. Un borrador de POSIX.1g propuso cambiarlo a `size_t *`. Las normas POSIX posteriores y glibc 2.x utilizan `socklen_t *`.
 
 ## Ejemplos
 
