@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (19-12-2026):** [407 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 94 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (19-12-2026):** [409 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 92 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -128,7 +128,7 @@
 | [mount.2](mount.md) | [roff](original/mount.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [mount_setattr.2](mount_setattr.md) | [roff](original/mount_setattr.2) | Borrador íntegro; 5 pasajes corregidos en cotejo parcial |
 | [move_mount.2](move_mount.md) | [roff](original/move_mount.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
-| [move_pages.2](move_pages.md) | [roff](original/move_pages.2) | Borrador automático íntegro |
+| [move_pages.2](move_pages.md) | [roff](original/move_pages.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [mprotect.2](mprotect.md) | [roff](original/mprotect.2) | Borrador automático íntegro |
 | [mq_getsetattr.2](mq_getsetattr.md) | [roff](original/mq_getsetattr.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [mremap.2](mremap.md) | [roff](original/mremap.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
@@ -147,7 +147,7 @@
 | [perf_event_open.2](perf_event_open.md) | [roff](original/perf_event_open.2) | Borrador íntegro; 11 pasajes corregidos en cotejo parcial |
 | [personality.2](personality.md) | [roff](original/personality.2) | Borrador automático íntegro |
 | [pidfd_getfd.2](pidfd_getfd.md) | [roff](original/pidfd_getfd.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [pidfd_open.2](pidfd_open.md) | [roff](original/pidfd_open.2) | Borrador automático íntegro |
+| [pidfd_open.2](pidfd_open.md) | [roff](original/pidfd_open.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [pidfd_send_signal.2](pidfd_send_signal.md) | [roff](original/pidfd_send_signal.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [pipe.2](pipe.md) | [roff](original/pipe.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [pivot_root.2](pivot_root.md) | [roff](original/pivot_root.2) | Cotejo directo completo por asistente; revisión humana pendiente |

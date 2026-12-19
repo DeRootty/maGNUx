@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/pidfd_open.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 19-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-038.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2019, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -27,55 +27,30 @@ Biblioteca C estándar (`libc`, `-lc`)
 int syscall(SYS_pidfd_open, pid_t pid, unsigned int flags);
 ```
 
-`Note`: glibc no proporciona envoltura para `pidfd_open()`, necesitando el uso de `syscall(2)`.
+**Nota.** glibc no proporciona un envoltorio para `pidfd_open()`, por lo que es necesario usar `syscall(2)`.
 
 ## Descripción
 
-La llamada al sistema `pidfd_open()` crea un descriptor de archivos que se refiere a la tarea a la que se hace referencia `pid`. El descriptor de archivo se devuelve como resultado de la función; el indicador de close-on-exec se establece en el descriptor de archivos.
+La llamada al sistema `pidfd_open()` crea un descriptor de fichero que hace referencia a la tarea identificada por `pid`. La función devuelve ese descriptor con el indicador de cierre al ejecutar un nuevo programa (*close-on-exec*) activado.
 
-El argumento `flags` tiene el valor 0, o contiene las siguientes indicadores:
+El argumento `flags` vale 0 o contiene los siguientes indicadores.
 
-`PIDFD_NONBLOCK` (desde Linux 5.10)
-
-: Devuelve un descriptor de archivos no bloqueantes. Si la tarea a que se refiere el descriptor de archivo aún no ha terminado, entonces un intento de esperar en el descriptor de archivo utilizando `waitid(2)` devolverá inmediatamente el error `EAGAIN` en lugar de bloquear.
-
-`PIDFD_THREAD` (desde Linux 6.9)
-
-: Crear un descriptor de archivos que se refiere a un hilo específico, en lugar de un proceso (el líder del grupo de lectura). Si esta indicador no está fijada, `pid` debe referirse a un proceso.
+- `PIDFD_NONBLOCK` (desde Linux 5.10). Devuelve un descriptor no bloqueante. Si la tarea a la que hace referencia aún no ha terminado, un intento de esperar mediante `waitid(2)` sobre ese descriptor devolverá inmediatamente el error `EAGAIN` sin bloquearse.
+- `PIDFD_THREAD` (desde Linux 6.9). Crea un descriptor que hace referencia a un hilo concreto en lugar de a un proceso (líder del grupo de hilos). Si se omite este indicador, `pid` debe identificar un proceso.
 
 ## Valor de retorno
 
-En caso de éxito, `pidfd_open()` devuelve un descriptor de archivos (un entero no negativo). En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
+En caso de éxito, `pidfd_open()` devuelve un descriptor de fichero (un entero no negativo). En caso de error, devuelve -1 y establece `errno` para indicar el error.
 
 ## Errores
 
-`EINVAL`
-
-: `flags` no es válido.
-
-`EINVAL`
-
-: `pid` no es válido.
-
-`EMFILE`
-
-: Se ha alcanzado el límite de procesamiento por número de descriptores de archivos abiertos (véase la descripción de `RLIMIT_NOFILE` en `getrlimit(2)`).
-
-`ENFILE`
-
-: Se ha alcanzado el límite de todo el sistema en el número total de archivos abiertos.
-
-`ENODEV`
-
-: El sistema de archivos anónimo no está disponible en este kernel.
-
-`ENOMEM`
-
-: La memoria del núcleo insuficiente estaba disponible.
-
-`ESRCH`
-
-: El proceso especificado por `pid` no existe.
+- `EINVAL`. El valor de `flags` no es válido.
+- `EINVAL`. El valor de `pid` no es válido.
+- `EMFILE`. Se alcanzó el límite por proceso de descriptores de fichero abiertos (véase `RLIMIT_NOFILE` en `getrlimit(2)`).
+- `ENFILE`. Se alcanzó el límite global del sistema para el número total de ficheros abiertos.
+- `ENODEV`. El sistema de archivos de inodos anónimos no está disponible en este núcleo.
+- `ENOMEM`. No había suficiente memoria del núcleo disponible.
+- `ESRCH`. El proceso especificado por `pid` no existe.
 
 ## Estándares
 
@@ -87,7 +62,7 @@ Linux 5.3.
 
 ## Notas
 
-La siguiente secuencia de código se puede utilizar para obtener un descriptor de archivos para el niño de `fork(2)`:
+La siguiente secuencia de código se puede utilizar para obtener un descriptor de archivos para el proceso hijo creado por `fork(2)`:
 
 ```
 pid = fork();
@@ -99,67 +74,32 @@ if (pid > 0) {     /* If parent */
 }
 ```
 
-Incluso si el niño ya ha terminado por el momento de la llamada `pidfd_open()`, su `PID` no se habrá reciclado y el descriptor de archivos devueltos se referirá al proceso zombi resultante. No obstante, que esto está garantizado sólo si las siguientes condiciones son verdaderas:
+Aunque el hijo ya haya terminado al llamar a `pidfd_open()`, su PID no se habrá reutilizado y el descriptor devuelto hará referencia al proceso zombi resultante. Esta garantía exige que se cumplan las tres condiciones siguientes.
 
-•
+- No se ha establecido explícitamente la disposición de `SIGCHLD` en `SIG_IGN` (véase `sigaction(2)`).
+- No se especificó `SA_NOCLDWAIT` al instalar un manejador para `SIGCHLD` ni al fijar la disposición de esa señal en `SIG_DFL` (véase `sigaction(2)`).
+- Ninguna otra parte del programa ha recogido el estado de terminación del zombi, por ejemplo, mediante un manejador de señales ejecutado de forma asíncrona o mediante `wait(2)` u otra llamada similar en otro hilo.
 
-: la disposición de `SIGCHLD` no se ha fijado explícitamente a `SIG_IGN` (ver `sigaction(2)`);
+Si falla alguna de estas condiciones, se recomienda crear el proceso hijo y el descriptor de fichero de PID que lo identifica en una misma llamada a `clone(2)` con el indicador `CLONE_PIDFD`.
 
-•
+### Usos de los descriptores de fichero de PID
 
-: el indicador `SA_NOCLDWAIT` no se especificó al establecer un manejador para `SIGCHLD` o al establecer la disposición de esa señal a `SIG_DFL` (ver `sigaction(2)`); y
+Un descriptor de fichero de PID devuelto por `pidfd_open()` (o por `clone(2)` con el indicador `CLONE_PID`) permite los siguientes usos.
 
-•
+- Enviar una señal al proceso identificado por el descriptor mediante `pidfd_send_signal(2)`.
+- Vigilar el descriptor mediante `poll(2)`, `select(2)` y `epoll(7)`. Cuando la tarea termina y pasa al estado zombi, estas interfaces indican que el descriptor está listo para lectura (`EPOLLIN`). Cuando se recoge el estado de terminación de la tarea, generan un evento de desconexión (`EPOLLHUP`). En la implementación actual no se puede leer ningún dato del descriptor. Una llamada a `read(2)` sobre él falla con `EINVAL`. La notificación de disponibilidad para lectura depende del uso de `PIDFD_THREAD` al obtener el descriptor.
+  - Con `PIDFD_THREAD`, se notifica cuando la tarea termina y pasa al estado zombi, incluso si aún quedan hilos en el grupo.
+  - Sin `PIDFD_THREAD`, solo se notifica cuando termina el último hilo del grupo.
+- Esperar mediante `waitid(2)` si el descriptor identifica a un hijo del proceso invocante.
+- Obtener mediante `pidfd_getfd(2)` un duplicado de un descriptor de fichero de otro proceso identificado por el descriptor de PID.
+- Pasar el descriptor de PID como argumento a `setns(2)` para entrar en uno o varios de los espacios de nombres del proceso al que hace referencia.
+- Pasar el descriptor de PID a `process_madvise(2)` para proporcionar indicaciones sobre los patrones de uso de memoria del proceso al que hace referencia.
 
-: el proceso zombi no fue cosechado en otro lugar del programa (por ejemplo, ya sea por un manipulador de señal asincrónicamente ejecutado o por `wait(2)` o similar en otro hilo).
-
-Si alguna de estas condiciones no se mantiene, entonces el proceso del niño (junto con un descriptor de archivo `PID` que se refiere a él) debe ser creado en lugar de usar `clone(2)` con el indicador `CLONE_PIDFD`.
-
-### Use casos para descriptores de archivos `PID`
-
-A `PID` descriptor de archivo devuelto por `pidfd_open()` (o por `clone(2)` con el indicador `CLONE_PID`) se puede utilizar para los siguientes propósitos:
-
-•
-
-: La llamada al sistema `pidfd_send_signal(2)` puede utilizarse para enviar una señal al proceso a que se refiere un descriptor de archivos `PID`.
-
-•
-
-: Un descriptor de archivos `PID` puede ser monitoreado usando `poll(2)`, `select(2)` y `epoll(7)`.
-
-: Cuando la tarea que se refiere a termina y se convierte en un zombi, estas interfaces indican que el descriptor de archivos es legible (`EPOLLIN`).Cuando se reaparece la tarea, estas interfaces producen un evento de ahorcamiento (`EPOLLHUP`).
-
-: Nota, sin embargo, que en la implementación actual, nada puede leerse desde el descriptor de archivos (`read(2)` en el descriptor de archivos falla con el error `EINVAL`).El comportamiento de votación depende de si `PIDFD_THREAD` flag fue utilizado al obtener el descriptor de archivos:
-
-•
-
-: Con `PIDFD_THREAD`, el descriptor de archivos se puede leer cuando la tarea sale y se convierte en un zombi, incluso si el grupo de hilos no está vacío.
-
-•
-
-: Sin `PIDFD_THREAD`, el descriptor de archivos se puede leer sólo cuando el último hilo en el grupo de hilo sale.
-
-•
-
-: Si el descriptor de archivos `PID` se refiere a un niño del proceso invocante, entonces se puede esperar utilizando `waitid(2)`.
-
-•
-
-: La llamada al sistema `pidfd_getfd(2)` puede utilizarse para obtener un duplicado de un descriptor de archivo de otro proceso a que se refiere un descriptor de archivos `PID`.
-
-•
-
-: Un descriptor de archivos `PID` puede ser utilizado como el argumento de `setns(2)` para pasar a uno o más de los mismos espacios de nombres como el proceso a que se refiere el descriptor de archivo.
-
-•
-
-: Un descriptor de archivos `PID` puede ser utilizado como el argumento de `process_madvise(2)` para proporcionar asesoramiento sobre los patrones de uso de la memoria del proceso a que se refiere el descriptor de archivos.
-
-La llamada al sistema `pidfd_open()` es la forma preferida de obtener un descriptor de archivos `PID` para un proceso ya existente. La alternativa es obtener un descriptor de archivos mediante la apertura de un directorio `/proc/`pid. Sin embargo, esta última técnica es posible sólo si se monta el sistema de archivos `proc(5)`; además, el descriptor de archivos obtenido de esta manera no es polinible y no se puede esperar con `waitid(2)`.
+La llamada al sistema `pidfd_open()` es el método preferido para obtener un descriptor de fichero de PID de un proceso ya existente. La alternativa consiste en abrir un directorio `/proc/pid`. Esta técnica solo es posible si está montado el sistema de archivos `proc(5)`. Además, el descriptor obtenido así no admite la supervisión mediante `poll(2)` ni la espera mediante `waitid(2)`.
 
 ## Ejemplos
 
-El programa a continuación abre un descriptor de archivos `PID` para el proceso cuyo `PID` se especifica como su argumento de línea de comandos. Luego utiliza `poll(2)` para monitorear el descriptor de archivos para la salida de proceso, como se indica en un evento `EPOLLIN`.
+El programa siguiente abre un descriptor de fichero de PID para el proceso cuyo PID se indica como argumento de la línea de órdenes. A continuación utiliza `poll(2)` para vigilar el descriptor y detectar la terminación del proceso, indicada por un evento `EPOLLIN`.
 
 ### Código fuente del programa
 

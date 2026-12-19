@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/move_pages.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 19-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-038.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2006, Silicon Graphics, Inc.; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -14,7 +14,7 @@ Fuente exacta: `man/man2/move_pages.2`; SHA-256 `80c2101d1a84b6579c2d02950215e51
 
 ## Biblioteca
 
-`NUMA` (Non-Uniform Memory Access) biblioteca de políticas (`libnuma`, `-lnuma`)
+Biblioteca de políticas NUMA (acceso no uniforme a la memoria) (`libnuma`, `-lnuma`)
 
 ## Sinopsis
 
@@ -30,103 +30,52 @@ long move_pages(int pid, unsigned long count, void *pages[count],
 
 ## Descripción
 
-`move_pages()` mueve el `pages` especificado del proceso `pid` a los nodos de memoria especificados por `nodes`. El resultado de la movida se refleja en `status`. El `flags` indica limitaciones en las páginas a mover.
+`move_pages()` traslada las páginas indicadas en `pages` del proceso `pid` a los nodos de memoria especificados en `nodes`. El resultado se refleja en `status`. Los indicadores de `flags` establecen restricciones sobre las páginas que se pueden mover.
 
-`pid` es la identificación del proceso en el que se deben mover las páginas. Si `pid` es 0, entonces `move_pages()` mueve las páginas del proceso invocante.
+`pid` identifica el proceso cuyas páginas se van a trasladar. Si vale 0, `move_pages()` traslada páginas del proceso invocante.
 
-Para mover páginas en otro proceso requiere los siguientes privilegios:
+Los requisitos para mover páginas de otro proceso dependen de la versión de Linux.
 
-•
+- Hasta Linux 4.12 inclusive, el invocante debía tener la capacidad `CAP_SYS_NICE` o bien su ID de usuario real o efectivo debía coincidir con el ID de usuario real o el ID de usuario guardado (*saved-set UID*) del proceso de destino.
+- Las reglas anteriores permitían al invocante averiguar diversas direcciones virtuales elegidas por el núcleo, lo que podía anular la aleatorización de la disposición del espacio de direcciones de un proceso con el mismo UID que el invocante. Por ello, desde Linux 4.13 el permiso se determina mediante una comprobación del modo de acceso de ptrace `PTRACE_MODE_READ_REALCREDS` respecto del proceso de destino. Véase `ptrace(2)`.
 
-: Hasta e incluyendo Linux 4.12: el callador debe ser privilegiado (`CAP_SYS_NICE`) o el ID de usuario real o efectivo del proceso invocante debe coincidir con el ID de usuario real o conjunto guardado del proceso de destino.
+`count` es el número de páginas que se van a mover y determina la longitud de los tres vectores `pages`, `nodes` y `status`.
 
-•
+`pages` es un vector de punteros a las páginas que se desea mover. Los punteros deberían estar alineados con los límites de página. Las direcciones se especifican tal como las ve el proceso identificado por `pid`.
 
-: Las reglas más antiguas permitieron al callador descubrir varias opciones de dirección virtual hechas por el núcleo que podrían llevar a la derrota de la aleatorización de dirección-espacio-función para un proceso de propiedad de la misma `UID` como el caller, las reglas se cambiaron comenzando con Linux 4.13. Como Linux 4.13, el permiso se rige por un modo de acceso ptrace `PTRACE_MODE_READ_REALCREDS` check con respecto al proceso objetivo; ver `ptrace(2)`.
+`nodes` es un vector de enteros que indica la ubicación deseada de cada página. Cada elemento es un número de nodo. Si `nodes` es `NULL`, `move_pages()` deja todas las páginas en su sitio y devuelve en `status` el nodo en el que reside actualmente cada una. Puede ser necesario consultar el estado de cada página para determinar cuáles deben trasladarse.
 
-`count` es el número de páginas a mover. Define el tamaño de los tres arrays `pages`, `nodes`, y `status`.
+`status` es un vector de enteros que devuelve el estado de cada página. Solo contiene valores válidos si `move_pages()` no devolvió un error. Inicializar previamente el vector con un valor que no pueda representar ni un nodo NUMA real ni un error válido de `status` podría ayudar a identificar las páginas migradas.
 
-`pages` es una variedad de punteros a las páginas que deben ser movidas. Estos son punteros que deben alinearse a los límites de página. Las direcciones se especifican como se ve en el proceso especificado por `pid`.
+`flags` especifica qué tipos de páginas se deben mover. Con `MPOL_MF_MOVE` solo se trasladan las páginas de uso exclusivo del proceso. Con `MPOL_MF_MOVE_ALL` también pueden trasladarse páginas compartidas por varios procesos. El proceso necesita la capacidad `CAP_SYS_NICE` para usar `MPOL_MF_MOVE_ALL`.
 
-`nodes` es una matriz de enteros que especifican la ubicación deseada para cada página. Cada elemento en el array es un número de nodo. `nodes` también puede ser `NULL`, en cuyo caso `move_pages()` no mueve ninguna página, sino que devolverá el nodo donde cada página reside actualmente, en el array `status`. Obtener el estado de cada página puede ser necesario para determinar páginas que necesitan ser movidas.
+### Estados de las páginas en el vector `status`
 
-`status` es una matriz de enteros que devuelven el estado de cada página. La matriz contiene valores válidos sólo si `move_pages()` no devolvió un error. Preinicialización de la matriz a un valor que no puede representar un nodo real numa o error válido de matriz de estado podría ayudar a identificar páginas que han sido migradas.
+Cada elemento de `status` puede devolver uno de los valores siguientes.
 
-`flags` especificar qué tipos de páginas a mover. `MPOL_MF_MOVE` significa que sólo las páginas que están en uso exclusivo por el proceso son para ser movidas. `MPOL_MF_MOVE_ALL` significa que las páginas compartidas entre múltiples procesos también pueden ser movidas. El proceso debe ser privilegiado (`CAP_SYS_NICE`) para usar `MPOL_MF_MOVE_ALL`.
-
-### Página establece en el array de estado
-
-Los siguientes valores pueden ser devueltos en cada elemento de la matriz `status`.
-
-`0..MAX_NUMNODES`
-
-: Identifica el nodo en el que reside la página.
-
-`-EACCES`
-
-: La página es mapeada por múltiples procesos y sólo se puede mover si se especifica `MPOL_MF_MOVE_ALL`.
-
-`-EBUSY`
-
-: La página está actualmente ocupada y no puede ser movida. Inténtelo de nuevo más tarde. Esto ocurre si una página está pasando por I/O u otro subsistema del kernel está manteniendo una referencia a la página.
-
-`-EFAULT`
-
-: Esta es una página cero o el área de memoria no es mapeado por el proceso.
-
-`-EIO`
-
-: Incapaz de escribir una página. La página tiene que ser escrita de nuevo para moverla ya que la página está sucia y el sistema de archivos no proporciona una función de migración que permitiría el movimiento de páginas sucias.
-
-`-EINVAL`
-
-: Una página sucia no puede ser movida. El sistema de archivos no proporciona una función de migración y no tiene capacidad para escribir páginas de atrás.
-
-`-ENOENT`
-
-: La página no está presente.
-
-`-ENOMEM`
-
-: Incapaz de asignar la memoria en el nodo objetivo.
+- `0..MAX_NUMNODES`. Identifica el nodo en el que reside la página.
+- `-EACCES`. Varios procesos tienen mapeada la página y solo puede moverse si se especifica `MPOL_MF_MOVE_ALL`.
+- `-EBUSY`. La página está ocupada y no puede moverse. Vuelva a intentarlo más tarde. Esto ocurre cuando hay una operación de E/S en curso sobre la página o cuando otro subsistema del núcleo mantiene una referencia a ella.
+- `-EFAULT`. Se trata de una página de ceros o el proceso no tiene mapeada la región de memoria.
+- `-EIO`. No se pudo volcar la página al almacenamiento de respaldo. Para moverla es necesario realizar ese volcado porque la página está modificada y el sistema de archivos carece de una función de migración que permita trasladar páginas modificadas.
+- `-EINVAL`. No se puede mover una página modificada. El sistema de archivos carece de función de migración y tampoco puede volcar las páginas al almacenamiento de respaldo.
+- `-ENOENT`. La página no está presente.
+- `-ENOMEM`. No se pudo asignar memoria en el nodo de destino.
 
 ## Valor de retorno
 
-En el éxito `move_pages()` devuelve cero. En caso de error, devuelve -1, y establece `errno` para indicar el error. Si el valor positivo es devuelto, es el número de páginas no migratorias.
+En caso de éxito, `move_pages()` devuelve cero. En caso de error, devuelve -1 y establece `errno` para indicar el error. Si devuelve un valor positivo, este indica el número de páginas que quedaron sin migrar.
 
 ## Errores
 
-Valor positivo
-
-: El número de páginas no migratorias si fueron el resultado de razones no mortales (desde Linux 4.17).
-
-`E2BIG`
-
-: Muchas páginas para mover. Desde Linux 2.6.29, el núcleo ya no genera este error.
-
-`EACCES`
-
-: Uno de los nodos objetivo no está permitido por el cpuset actual.
-
-`EFAULT`
-
-: No se podía acceder a la matriz de parámetros.
-
-`EINVAL`
-
-: Se especificó indicadores distintas de `MPOL_MF_MOVE` y `MPOL_MF_MOVE_ALL` o se intentó migrar páginas de un hilo de núcleo.
-
-`ENODEV`
-
-: Uno de los nodos objetivo no está en línea.
-
-`EPERM`
-
-: El callador especificó `MPOL_MF_MOVE_ALL` sin privilegios suficientes (`CAP_SYS_NICE`). O bien, el callador intentó mover páginas de un proceso pertenecientes a otro usuario pero no tenía privilegios de hacerlo (`CAP_SYS_NICE`).
-
-`ESRCH`
-
-: El proceso no existe.
+- **Valor positivo**. Número de páginas que quedaron sin migrar por motivos no fatales (desde Linux 4.17).
+- `E2BIG`. Se solicitó mover demasiadas páginas. Desde Linux 2.6.29 el núcleo ya no genera este error.
+- `EACCES`. El cpuset actual no permite uno de los nodos de destino.
+- `EFAULT`. No se pudo acceder al vector de parámetros.
+- `EINVAL`. Se indicaron opciones distintas de `MPOL_MF_MOVE` y `MPOL_MF_MOVE_ALL` o se intentó migrar páginas de un hilo del núcleo.
+- `ENODEV`. Uno de los nodos de destino no está en línea.
+- `EPERM`. El invocante especificó `MPOL_MF_MOVE_ALL` sin los privilegios suficientes (`CAP_SYS_NICE`) o intentó mover páginas de un proceso de otro usuario sin tener el privilegio necesario (`CAP_SYS_NICE`).
+- `ESRCH`. El proceso no existe.
 
 ## Estándares
 
@@ -144,7 +93,7 @@ Utilice `get_mempolicy(2)` con el indicador `MPOL_F_MEMS_ALLOWED` para obtener e
 
 El uso de esta función puede dar lugar a páginas cuyo lugar (nodo) viola la política de memoria establecida para las direcciones especificadas (ver `mbind(2)`) y/o el proceso especificado (ver `set_mempolicy(2)`). Es decir, la política de memoria no limita los nodos de destino utilizados por `move_pages()`.
 
-El encabezado `<numaif.h>` no está incluido con glibc, pero requiere instalar `libnuma-devel` o un paquete similar.
+La cabecera `<numaif.h>` no se incluye con glibc. Para obtenerla hay que instalar `libnuma-devel` o un paquete similar.
 
 ## Véase también
 

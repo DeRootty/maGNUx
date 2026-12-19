@@ -1,0 +1,78 @@
+{
+  "id": "CD-20261219-038",
+  "date": "2026-12-19",
+  "baseline_commit": "c4e7778f1d89ec790eeb6da0515ff07dbca2ea34",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 2,
+  "reviewed": 409,
+  "pending": 92,
+  "pages": [
+    {
+      "page": "move_pages",
+      "source_path": "man/man2/move_pages.2",
+      "source_sha256": "80c2101d1a84b6579c2d02950215e51d71171e409068259389f192179b10b577",
+      "source_git_blob": "040a2d97a359b8c8b269b1e72464f6b709fa9027",
+      "previous_sha256": "793a527f2ca6099d8e2e9161c41b0950a6b8a4b6bee0cd6c44f4f0c4ae8c2e97",
+      "previous_git_blob": "4aa13393d29565accbaa1d24675a19ae528f3b5b",
+      "translation_sha256": "82530428c86c090a9a55ae27b75aa9a1729fb1319120a4b3cf7a3f85fcd7f6a8",
+      "translation_git_blob": "dd4a787d385a92409ba2fc7161bba7ff70cfe098",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "Page states in the status array"
+      ],
+      "source_pre_blocks": null,
+      "translation_literal_blocks": 2,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261219-038-01",
+      "discrepancy": "El borrador confundía páginas sin migrar con páginas no migratorias y desfiguraba el ID guardado y la escritura de páginas modificadas.",
+      "correction": "Se precisan los permisos hasta Linux 4.12 y desde 4.13, la consulta con nodes nulo, los estados negativos por página, los errores de la llamada y el recuento positivo por causas no fatales desde Linux 4.17."
+    },
+    {
+      "page": "pidfd_open",
+      "source_path": "man/man2/pidfd_open.2",
+      "source_sha256": "f20481bef7a3259e57ca555d13ce0de9daf6c8c8a5b7366f4c3ce61a40e6c8d2",
+      "source_git_blob": "2c5152681251684cf2d7993a41702c16a2afc37d",
+      "previous_sha256": "432a70b2dcd2bbe98a45e7bbf3867d3df25c7ce98f39052fc7db6514335e839c",
+      "previous_git_blob": "fff067e05322fd3f01e57a32ebd172d3bd728475",
+      "translation_sha256": "0d94778bea97c95922fa6a5bcad768911a2046b63c7d4de522e9d4d8fab35f42",
+      "translation_git_blob": "b5149586bacc6cb2b4d0c9f1bee736706d58e8ad",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "Use cases for PID file descriptors",
+        "Program source"
+      ],
+      "source_pre_blocks": null,
+      "translation_literal_blocks": 4,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261219-038-02",
+      "discrepancy": "El borrador invertía la recomendación de usar clone con CLONE_PIDFD, confundía el grupo de hilos con uno de lectura y traducía incorrectamente la recogida del estado del hijo.",
+      "correction": "Se recuperan las tres condiciones de estabilidad del PID, el uso recomendado de clone cuando falta alguna, los límites por proceso y del sistema, los eventos EPOLLIN y EPOLLHUP y la distinción entre disponibilidad señalada y lectura efectiva."
+    }
+  ]
+}
