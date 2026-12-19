@@ -1,0 +1,46 @@
+{
+  "id": "CD-20261219-042",
+  "date": "2026-12-19",
+  "baseline_commit": "fd962db029849edeee62ea16acbc9e0357c9581e",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 416,
+  "pending": 85,
+  "pages": [
+    {
+      "page": "mprotect",
+      "source_path": "man/man2/mprotect.2",
+      "source_sha256": "1f3d731407e64134cec717734201484952b190405a975a6c660a7820218efb00",
+      "source_git_blob": "c1665bcf99eb202c98d08d0eb79bf4caf4dbcb31",
+      "previous_sha256": "538466e72d0cf77c5630d14410cd2ebc0163ffeb5336aad0f308c58ea296b5e4",
+      "previous_git_blob": "6025e14d49fcfeddce94be64d1d597098d8a5821",
+      "translation_sha256": "45481055b5b07fa783c78b6388f01adb20ad1857fd89ddcc350da4ccbb751f97",
+      "translation_git_blob": "5e1cc9eb520d5b3bb9bfed85c948d7d536161d80",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "VERSIONS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "Program source"
+      ],
+      "source_pre_blocks": null,
+      "translation_literal_blocks": 6,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261219-042-01",
+      "discrepancy": "La traducción confundía el orden de los accesos en PowerPC y la obtención de la clave mediante pkey_alloc(2). El ejemplo de ENOMEM dejaba ambiguo el número de mapeos en cada extremo.",
+      "correction": "Se precisaron la alineación, los permisos, las cinco causas de EINVAL y las tres de ENOMEM. Se aclaró cuándo x86 puede asignar una clave implícita y cuándo se utiliza el valor -1."
+    }
+  ]
+}

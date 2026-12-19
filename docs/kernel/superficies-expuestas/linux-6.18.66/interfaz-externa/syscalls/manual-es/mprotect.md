@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/mprotect.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 19-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-042.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 1995, Michael Shields <shields@tembel.org>; Copyright 2007, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -39,111 +39,111 @@ int pkey_mprotect(size_t size;
 
 ## Descripción
 
-`mprotect()` cambia las protecciones de acceso para las páginas de memoria del proceso de convocatoria que contienen cualquier parte del rango de dirección en el intervalo [`addr`, `addr`+`size`-1]. `addr` debe alinearse a un límite de página.
+`mprotect()` cambia las protecciones de acceso de todas las páginas de memoria del proceso invocante que contengan alguna parte del intervalo cerrado `[addr, addr + size - 1]`. La dirección `addr` debe coincidir con el comienzo de una página.
 
-Si el proceso invocante intenta acceder a la memoria de una manera que viola las protecciones, el núcleo genera una señal `SIGSEGV` para el proceso.
+Si el proceso intenta acceder a la memoria de una forma que infringe esas protecciones, el núcleo le envía la señal `SIGSEGV`.
 
-`prot` es una combinación de las siguientes indicadores de acceso: `PROT_NONE` o un bitwise OR de los otros valores en la siguiente lista:
+El argumento `prot` puede ser `PROT_NONE` o el resultado de combinar mediante una operación OR bit a bit los demás indicadores de acceso de la lista siguiente.
 
 `PROT_NONE`
 
-: La memoria no puede ser accedida en absoluto.
+: No se permite ningún acceso a la memoria.
 
 `PROT_READ`
 
-: La memoria puede leerse.
+: Se puede leer la memoria.
 
 `PROT_WRITE`
 
-: La memoria puede ser modificada.
+: Se puede modificar la memoria.
 
 `PROT_EXEC`
 
-: La memoria puede ser ejecutada.
+: Se puede ejecutar el código contenido en la memoria.
 
 `PROT_SEM` (desde Linux 2.5.7)
 
-: La memoria se puede utilizar para operaciones atómicas. Esta indicador se introdujo como parte de la implementación `futex(2)` (para garantizar la capacidad de realizar operaciones atómicas requeridas por comandos como `FUTEX_WAIT`), pero no se utiliza actualmente en ninguna arquitectura.
+: Se pueden realizar operaciones atómicas sobre la memoria. Este indicador se introdujo al implementar `futex(2)` para garantizar que se pudieran realizar las operaciones atómicas que requieren órdenes como `FUTEX_WAIT`. Actualmente ninguna arquitectura utiliza el indicador.
 
 `PROT_SAO` (desde Linux 2.6.26)
 
-: La memoria debe tener un fuerte acceso ordenando. Esta característica es específica para la arquitectura PowerPC (versión 2.06 de la especificación de arquitectura añade la función `SAO` `CPU`, y está disponible en `POWER` 7 o PowerPC A2, por ejemplo).
+: Se solicita una ordenación estricta de los accesos a la memoria. Esta característica es específica de PowerPC. La versión 2.06 de la especificación de la arquitectura incorporó la función de procesador `SAO`, disponible, por ejemplo, en POWER 7 y PowerPC A2.
 
-Además (ya que Linux 2.6.0), `prot` puede tener una de las siguientes indicadores:
+Desde Linux 2.6.0, `prot` puede incluir además uno de los dos indicadores siguientes.
 
 `PROT_GROWSUP`
 
-: Aplicar el modo de protección hasta el final de una asignación que crece hacia arriba. (Se crean tales asignaciones para el área de la pila en arquitecturas, por ejemplo, HP-`PARISC`, que tienen una pila de crecimiento ascendente.)
+: Extiende la protección hasta el final de un mapeo que crece hacia direcciones superiores. En arquitecturas con pila ascendente, como HP-PARISC, se crean mapeos de este tipo para la pila.
 
 `PROT_GROWSDOWN`
 
-: Aplicar el modo de protección hasta el comienzo de una asignación que crece hacia abajo (que debe ser un segmento de pila o un segmento mapeado con el conjunto de indicador `MAP_GROWSDOWN`).
+: Extiende la protección hasta el principio de un mapeo que crece hacia direcciones inferiores. Debe tratarse de un segmento de pila o de un segmento mapeado con el indicador `MAP_GROWSDOWN`.
 
-Como `mprotect()`, `pkey_mprotect()` cambia la protección en las páginas especificadas por `addr` y `size`. El argumento `pkey` especifica la clave de protección (ver `pkeys(7)`) para asignar a la memoria. La clave de protección debe ser asignada con `pkey_alloc(2)` antes de que se apruebe a `pkey_mprotect()`. Para un ejemplo del uso de esta llamada al sistema, consulte `pkeys(7)`.
+Al igual que `mprotect()`, `pkey_mprotect()` cambia la protección de las páginas que indican `addr` y `size`. El argumento `pkey` especifica la clave de protección que se asignará a la memoria. Antes de pasar una clave a `pkey_mprotect()` hay que obtenerla mediante `pkey_alloc(2)`. Véase `pkeys(7)` para más información y un ejemplo de uso.
 
 ## Valor de retorno
 
-En caso de éxito, `mprotect()` y `pkey_mprotect()` devolver cero. En caso de error, estos sistemas llaman a devolver -1, y `errno` se establece para indicar el error.
+En caso de éxito, `mprotect()` y `pkey_mprotect()` devuelven cero. En caso de error, devuelven `-1` y establecen `errno` para indicar la causa.
 
 ## Errores
 
 `EACCES`
 
-: La memoria no puede ser dada el acceso especificado. Esto puede suceder, por ejemplo, si `mmap(2)` un archivo al que tiene acceso sólo lectura, entonces pídale a `mprotect()` que lo marque `PROT_WRITE`.
+: No se pueden conceder los permisos solicitados. Por ejemplo, esto puede suceder si se mapea con `mmap(2)` un archivo al que solo se tiene acceso de lectura y después se solicita `PROT_WRITE` mediante `mprotect()`.
 
 `EINVAL`
 
-: `addr` no es un puntero válido, o no un múltiplo del tamaño de la página del sistema.
+: `addr` es un puntero no válido o su valor no es múltiplo del tamaño de página del sistema.
 
 `EINVAL`
 
-: (`pkey_mprotect()`) `pkey` no se ha asignado a `pkey_alloc(2)`
+: En `pkey_mprotect()`, la clave `pkey` no se obtuvo mediante `pkey_alloc(2)`.
 
 `EINVAL`
 
-: Tanto `PROT_GROWSUP` como `PROT_GROWSDOWN` fueron especificados en `prot`.
+: Se especificaron a la vez `PROT_GROWSUP` y `PROT_GROWSDOWN` en `prot`.
 
 `EINVAL`
 
-: Banderas inválidas especificadas en `prot`.
+: Se indicaron opciones no válidas en `prot`.
 
 `EINVAL`
 
-: (Arquitectura dePowerPC) `PROT_SAO` se especificó en `prot`, pero no está disponible la función de hardware `SAO`.
+: En PowerPC se especificó `PROT_SAO` en `prot`, pero el hardware carece de la función `SAO`.
 
 `ENOMEM`
 
-: No se pueden asignar estructuras internas del núcleo.
+: El núcleo no pudo reservar memoria para sus estructuras internas.
 
 `ENOMEM`
 
-: Las direcciones en el rango [`addr`, `addr`+`size`-1] son inválidas para el espacio de dirección del proceso, o especifican una o más páginas que no se mapean. (Antes de Linux 2.4.19, el error `EFAULT` fue producido incorrectamente para estos casos).
+: El intervalo `[addr, addr + size - 1]` contiene direcciones no válidas en el espacio de direcciones del proceso o abarca una o más páginas sin mapear. Antes de Linux 2.4.19 se devolvía por error `EFAULT` en estos casos.
 
 `ENOMEM`
 
-: Cambiar la protección de una región de memoria daría lugar al número total de asignaciones con atributos distintos (por ejemplo, lectura versus protección de lectura/escritura) que exceden el máximo permitido. (Por ejemplo, la protección de un rango `PROT_READ` en medio de una región actualmente protegida como `PROT_READ|PROT_WRITE` daría lugar a tres asignaciones: dos cartografías de lectura/escritura en cada extremo y una cartografía de sólo lectura en el centro).
+: El cambio de protección haría que el número total de mapeos con atributos distintos superase el máximo permitido. Por ejemplo, aplicar `PROT_READ` a un tramo interior de una región con `PROT_READ|PROT_WRITE` generaría tres mapeos. El central sería de solo lectura y cada uno de los extremos conservaría los permisos de lectura y escritura.
 
 ## Versiones
 
-`POSIX` dice que el comportamiento de `mprotect()` no es especificado si se aplica a una región de memoria que no se obtuvo a través de `mmap(2)`.
+POSIX deja sin especificar el comportamiento de `mprotect()` cuando se aplica a una región de memoria que no se obtuvo mediante `mmap(2)`.
 
-En Linux, siempre es posible llamar a `mprotect()` en cualquier dirección en el espacio de dirección de un proceso (excepto en el área de kernel vsyscall). En particular, puede utilizarse para cambiar las asignaciones de código existentes a ser writable.
+Linux permite invocar `mprotect()` sobre cualquier dirección del espacio de direcciones del proceso salvo las del área `vsyscall` del núcleo. En particular, permite modificar mapeos de código existentes para que se pueda escribir en ellos.
 
-Si `PROT_EXEC` tiene un efecto diferente a `PROT_READ` depende de la arquitectura de procesadores, versión del kernel y estado de proceso. Si `READ_IMPLIES_EXEC` se establece en los indicadores de personalidad del proceso (ver `personality(2)`), especificar `PROT_READ` añadirá implícitamente `PROT_EXEC`.
+Que `PROT_EXEC` tenga un efecto distinto de `PROT_READ` depende de la arquitectura del procesador, de la versión del núcleo y del estado del proceso. Si está activo el indicador de personalidad `READ_IMPLIES_EXEC` (véase `personality(2)`), especificar `PROT_READ` añade implícitamente `PROT_EXEC`.
 
-En algunas arquitecturas de hardware (por ejemplo, i386), `PROT_WRITE` implica `PROT_READ`.
+En algunas arquitecturas, como i386, `PROT_WRITE` implica `PROT_READ`.
 
-`POSIX.1` dice que una implementación puede permitir acceso distinto al especificado en `prot`, pero al mínimo puede permitir el acceso a la escritura sólo si `PROT_WRITE` ha sido establecido, y no debe permitir ningún acceso si `PROT_NONE` ha sido establecido.
+POSIX.1 permite que una implementación conceda accesos adicionales a los especificados en `prot`, con dos límites. Solo puede permitir la escritura si se ha indicado `PROT_WRITE` y debe impedir todo acceso si se ha indicado `PROT_NONE`.
 
-Las aplicaciones deben tener cuidado al mezclar el uso de `mprotect()` y `pkey_mprotect()`. En x86, cuando `mprotect()` se utiliza con `prot` configurado a `PROT_EXEC` a pkey puede ser asignado y establecido en la memoria implícitamente por el núcleo, pero sólo cuando el pkey era 0 anteriormente.
+Las aplicaciones deben actuar con cautela al combinar `mprotect()` y `pkey_mprotect()`. En x86, al llamar a `mprotect()` con `prot` igual a `PROT_EXEC`, el núcleo puede reservar una clave de protección y asignarla implícitamente a la memoria, pero solo si la clave anterior era `0`.
 
-En sistemas que no soportan las claves de protección en hardware, `pkey_mprotect()` puede ser utilizado todavía, pero `pkey` debe ser establecido a -1. Cuando se llama así, la operación de `pkey_mprotect()` es equivalente a `mprotect()`.
+En sistemas sin soporte de hardware para claves de protección se puede utilizar `pkey_mprotect()` siempre que `pkey` valga `-1`. En ese caso, la operación equivale a `mprotect()`.
 
 ## Estándares
 
 `mprotect()`
 
-: `POSIX.1`-2024.
+: `POSIX.1-2024`.
 
 `pkey_mprotect()`
 
@@ -153,7 +153,7 @@ En sistemas que no soportan las claves de protección en hardware, `pkey_mprotec
 
 `mprotect()`
 
-: SVr4, SUSv1, `POSIX.1`1996.
+: SVr4, SUSv1, `POSIX.1-1996`.
 
 `pkey_mprotect()`
 
@@ -163,9 +163,9 @@ En sistemas que no soportan las claves de protección en hardware, `pkey_mprotec
 
 ## Ejemplos
 
-El programa que aparece a continuación muestra el uso de `mprotect()`. El programa asigna cuatro páginas de memoria, hace que la tercera de estas páginas sea sólo lectura, y luego ejecuta un bucle que camina hacia arriba a través de la región asignada modificando bytes.
+El siguiente programa muestra cómo usar `mprotect()`. Reserva cuatro páginas de memoria, protege la tercera para que sea de solo lectura y recorre la región en orden ascendente de direcciones, modificando los bytes a su paso.
 
-Un ejemplo de lo que podríamos ver al ejecutar el programa es el siguiente:
+Una posible salida del programa es la siguiente.
 
 ```
 $ ./a.out
