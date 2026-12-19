@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (19-12-2026):** [418 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 83 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (19-12-2026):** [420 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 81 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -34,7 +34,7 @@
 | [close.2](close.md) | [roff](original/close.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [close_range.2](close_range.md) | [roff](original/close_range.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [connect.2](connect.md) | [roff](original/connect.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [copy_file_range.2](copy_file_range.md) | [roff](original/copy_file_range.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
+| [copy_file_range.2](copy_file_range.md) | [roff](original/copy_file_range.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [create_module.2](create_module.md) | [roff](original/create_module.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [delete_module.2](delete_module.md) | [roff](original/delete_module.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [dup.2](dup.md) | [roff](original/dup.2) | Cotejo directo completo por asistente; revisión humana pendiente |
@@ -54,7 +54,7 @@
 | [fork.2](fork.md) | [roff](original/fork.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [fsconfig.2](fsconfig.md) | [roff](original/fsconfig.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [fsmount.2](fsmount.md) | [roff](original/fsmount.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [fsopen.2](fsopen.md) | [roff](original/fsopen.2) | Borrador automático íntegro |
+| [fsopen.2](fsopen.md) | [roff](original/fsopen.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [fspick.2](fspick.md) | [roff](original/fspick.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [fsync.2](fsync.md) | [roff](original/fsync.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [futex.2](futex.md) | [roff](original/futex.2) | Borrador automático íntegro |

@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/fsopen.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 19-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-044.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -28,109 +28,82 @@ int fsopen(const char *fsname, unsigned int flags);
 
 ## Descripción
 
-La llamada al sistema `fsopen()` forma parte de la suite de instalaciones de montaje basadas en archivos descriptores en Linux.
+`fsopen()` forma parte de las llamadas al sistema de Linux que permiten gestionar montajes mediante descriptores de archivo.
 
-`fsopen()` crea un contexto de configuración de sistema de archivos en blanco dentro del núcleo para el sistema de archivos llamado por `fsname` y lo coloca en modo de creación. Luego se devuelve un nuevo descriptor de archivos asociado al contexto de configuración del sistema de archivos. El proceso invocante debe tener la capacidad `CAP_SYS_ADMIN` para crear un nuevo contexto de configuración del sistema de archivos.
+`fsopen()` crea en el núcleo un contexto de configuración vacío para el sistema de archivos identificado por `fsname`, lo pone en modo de creación y devuelve un nuevo descriptor de archivo asociado al contexto. Para crear el contexto, el proceso invocante debe tener la capacidad `CAP_SYS_ADMIN`.
 
-Un contexto de configuración de sistema de archivos es una representación en el canal de una transacción pendiente, que contiene un conjunto de parámetros de configuración que se deben aplicar al crear una nueva instancia de un sistema de archivos (o modificar la configuración de una instancia de sistema de archivos existente, como cuando se utiliza `fspick(2)`).
+El contexto representa en el núcleo una transacción pendiente. Contiene los parámetros que se aplicarán al crear una instancia del sistema de archivos o al modificar la configuración de una instancia existente, como ocurre al utilizar `fspick(2)`.
 
-Después de obtener un contexto de configuración del sistema de archivos con `fsopen()`, el flujo de trabajo general para operar en el contexto parece lo siguiente:
+Una vez obtenido el contexto con `fsopen()`, el procedimiento habitual es el siguiente.
 
-(1)
+1. Pase el descriptor del contexto a `fsconfig(2)` para especificar los parámetros del sistema de archivos. Repita la operación cuantas veces sea necesario.
+2. Pase el mismo descriptor a `fsconfig(2)` con `FSCONFIG_CMD_CREATE` para crear una instancia del sistema de archivos con la configuración indicada.
+3. Pase el descriptor del contexto a `fsmount(2)`. Esta llamada crea para la raíz de la instancia un objeto de montaje todavía sin asociar a ningún punto de montaje y lo vincula a un nuevo descriptor. El contexto pasa al modo de reconfiguración, similar al que se obtiene con `fspick(2)`. Una vez creado el objeto de montaje, se puede cerrar con seguridad el descriptor del contexto.
+4. Puede usar el descriptor del objeto de montaje como argumento `dirfd` en llamadas al sistema de la familia `*at()`. También puede pasarlo a `move_mount(2)` para asociar el objeto a un punto de montaje. Esta asociación evita que el objeto se desmonte y se destruya al cerrar su descriptor. Es posible combinar ambos usos.
 
-: Pase el descriptor de archivo contextual del sistema de archivos a `fsconfig(2)` para especificar cualquier parámetro deseado del sistema de archivos. Esto puede hacerse tantas veces como sea necesario.
+El descriptor del objeto de montaje sigue vinculado al objeto después de estas operaciones. Puede reutilizarse con `move_mount(2)` y con las llamadas `*at()` tantas veces como sea necesario.
 
-(2)
+El modo del contexto determina qué operaciones se permiten en cada fase. `fsopen()` inicia la fase de creación. Entre `FSCONFIG_CMD_CREATE` y `fsmount(2)` el contexto permanece a la espera del montaje. Al seleccionar una instancia existente con `fspick(2)`, el contexto se encuentra en la fase de reconfiguración.
 
-: Pase el mismo descriptor de archivos contextual del sistema de archivos a `fsconfig(2)` con `FSCONFIG_CMD_CREATE` para crear una instancia del sistema de archivos configurado.
+El descriptor que devuelve `fsopen()` también permite que los controladores de sistemas de archivos proporcionen información de diagnóstico más detallada que la habitual de `errno(3)`. Si se produce un error en cualquier fase, `read(2)` sobre el descriptor del contexto permite recuperar la información adicional disponible. El apartado «Interfaz de recuperación de mensajes» describe el formato.
 
-(3)
-
-: Pase el mismo descriptor de archivo contextual del sistema de archivos a `fsmount(2)` para crear un nuevo objeto de montaje desprendido para la raíz de la instancia del sistema de archivos, que se adjunta a un nuevo descriptor de archivos. (Esto también coloca el descriptor de archivo context de filesystem en modo de reconfiguración, similar al modo producido por `fspick(2)`.) Una vez que se haya creado un objeto de montaje con `fsmount(2)`, el descriptor de archivo contextual del sistema de archivo de archivo puede cerrarseguramente.
-
-(4)
-
-: Ahora que se ha creado un objeto de montaje, puede
-
-•
-
-: utilizar el descriptor de fichero de objeto de montaje desprendido como argumento `dirfd` a llamadas al sistema "*`at()`"; y/o
-
-•
-
-: adjuntar el objeto de montaje a un punto de montaje pasando el descriptor de archivo de objeto de montaje a `move_mount(2)`. Esto también evitará que el objeto de montaje sea inmontable y destruido cuando el descriptor de archivo de objeto de montaje esté cerrado.
-
-: El descriptor de fichero de objeto de montaje seguirá asociado con el objeto de montaje incluso después de realizar las operaciones anteriores, por lo que puede utilizar repetidamente el descriptor de fichero de objeto de montaje con `move_mount(2)` y/o "*`at()`" sistema llama tantas veces como sea necesario.
-
-Un contexto de sistema de archivos se moverá entre diferentes modos a lo largo de su ciclo de vida (como la fase de creación cuando se crea con `fsopen()`, la fase de reconfiguración cuando se selecciona una instancia de sistema de archivos existente con `fspick(2)`, y la fase intermedia "aguardando-mont" entre `FSCONFIG_CMD_CREATE` y `fsmount(2)`), que tiene un impacto en lo que las operaciones se permiten en el contexto de sistema de archivos.
-
-El descriptor de archivos devuelto por `fsopen()` también actúa como un canal para los controladores de sistema de archivos para proporcionar información de diagnóstico más completa que normalmente se proporciona a través de la interfaz estándar `errno(3)` para llamadas al sistema. Si un error ocurre en cualquier momento durante el flujo de trabajo mencionado anteriormente, llamando a `read(2)` en el descriptor de archivo contextual del sistema de archivos recuperará cualquier información auxiliar sobre los errores encontrados. (Ver la sección "Interfasevalo de recuperación de formato" para más detalles.
-
-`flags` se puede utilizar para controlar aspectos de la creación del descriptor de contexto de configuración del sistema de archivos. Un valor para `flags` se construye mediante bitwise ORing cero o más de las siguientes constantes:
+El argumento `flags` controla la creación del descriptor del contexto. Puede valer cero o formarse mediante una operación OR bit a bit con los indicadores admitidos.
 
 `FSOPEN_CLOEXEC`
 
-: Establece el indicador de acceso cercano a la página web (`FD_CLOEXEC`) en el nuevo descriptor de archivos. Vea la descripción de el indicador `O_CLOEXEC` en `open(2)` por razones de por qué puede ser útil.
+: Activa en el nuevo descriptor el indicador `FD_CLOEXEC`, que hace que se cierre al ejecutar con éxito un nuevo programa. Véase la explicación de `O_CLOEXEC` en `open(2)` para conocer su utilidad.
 
-Una lista de sistemas de archivos apoyados por el núcleo en ejecución (y por lo tanto una lista de valores válidos para `fsname`) se puede obtener de `/proc/filesystems`. (Ver también `proc_filesystems(5)`.)
+En `/proc/filesystems` se pueden consultar los sistemas de archivos admitidos por el núcleo en ejecución y, por tanto, los valores válidos de `fsname`. Véase también `proc_filesystems(5)`.
 
 ### Interfaz de recuperación de mensajes
 
-Al realizar operaciones en un contexto de configuración del sistema de archivos, el controlador del sistema de archivos puede optar por proporcionar información auxiliar al espacio de usuario en forma de cadenas de mensajes.
+Al operar sobre un contexto de configuración, el controlador del sistema de archivos puede enviar información adicional al espacio de usuario mediante mensajes de texto.
 
-Los descriptores de archivos contextuales de filesystem devueltos por `fsopen()` y `fspick(2)` pueden ser consultados para cadenas de mensajes en cualquier momento llamando a `read(2)` en el descriptor de archivos. Cada llamada a `read(2)` devolverá un solo mensaje, prefijado para indicar su clase:
+En cualquier momento se puede llamar a `read(2)` sobre un descriptor de contexto obtenido con `fsopen()` o `fspick(2)`. Cada lectura satisfactoria devuelve un solo mensaje con un prefijo que indica su clase.
 
-`e`*message*
+- `e mensaje` indica un error. Normalmente, la llamada al sistema que originó el mensaje también devuelve un error.
+- `w mensaje` indica una advertencia.
+- `i mensaje` indica un mensaje informativo.
 
-: Se ha registrado un mensaje de error. Esto se asocia generalmente con un error que se devuelve de la llamada correspondiente del sistema que provocó este mensaje.
+Los mensajes se retiran de la cola al leerlos. La capacidad de la cola es limitada, por lo que pueden perderse mensajes. Si la cola está vacía, `read(2)` devuelve `-1` y establece `errno` en `ENODATA`. Si el búfer `buf` de `read(2)` no puede contener el mensaje completo, la llamada devuelve `-1` y establece `errno` en `EMSGSIZE` (véase Fallos).
 
-`w`*message*
+Cada contexto tiene su propia cola, incluso si varios contextos hacen referencia a la misma instancia del sistema de archivos, como sucede al invocar varias veces `fspick(2)` sobre el mismo montaje. Los descriptores que comparten una misma descripción de archivo abierto, como los obtenidos con `dup(2)`, comparten también la cola.
 
-: Se ha registrado un mensaje de advertencia.
-
-`i`*message*
-
-: Se ha registrado un mensaje informativo.
-
-Los mensajes se eliminan de la cola como se leen. Tenga en cuenta que la cola del mensaje tiene una profundidad limitada, por lo que es posible que los mensajes se pierdan. Si no hay mensajes en la cola del mensaje, `read(2)` Volverá. -1 y `errno` se establecerá `ENODATA`Si el `buf` argumentación `read(2)` no es lo suficientemente grande para contener todo el mensaje, `read(2)` Volverá. -1 y `errno` se establecerá `EMSGSIZE`(Véase `BUGS`.)
-
-Si hay múltiples contextos de sistema de archivos que se refieren a la misma instancia del sistema de archivos (como si se llama `fspick(2)` varias veces para el mismo montaje), cada uno obtiene su propia cola de mensaje independiente. Esto no se aplica a los descriptores de archivos múltiples que están vinculados a la misma descripción de archivos abiertos subyacentes (como los creados con `dup(2)`).
-
-Las cadenas de mensajes se prefijan generalmente por el nombre del sistema de archivos o subsistema del núcleo que ha registrado el mensaje, aunque esto no siempre puede ser el caso. Consulte el código fuente del kernel de Linux para obtener detalles.
+El texto del mensaje suele comenzar con el nombre del sistema de archivos o del subsistema del núcleo que lo registró, aunque hay excepciones. Para más detalles, consúltese el código fuente del núcleo de Linux.
 
 ## Valor de retorno
 
-En caso de éxito, se devuelve un nuevo descriptor de archivos. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito, `fsopen()` devuelve un nuevo descriptor de archivo. En caso de error, devuelve `-1` y establece `errno` para indicar la causa.
 
 ## Errores
 
 `EFAULT`
 
-: `fsname` es `NULL` o un puntero a una ubicación fuera del espacio de dirección accesible del proceso invocante.
+: `fsname` es `NULL` o apunta fuera del espacio de direcciones accesible para el proceso invocante.
 
 `EINVAL`
 
-: `flags` tenía un conjunto de indicador inválida.
+: `flags` contiene un indicador no válido.
 
 `EMFILE`
 
-: El proceso invocante tiene demasiados archivos abiertos para crear más.
+: El proceso invocante ha alcanzado su límite de archivos abiertos.
 
 `ENFILE`
 
-: El sistema tiene demasiados archivos abiertos para crear más.
+: El sistema ha alcanzado su límite de archivos abiertos.
 
 `ENODEV`
 
-: El sistema de archivos llamado `fsname` no es compatible con el núcleo.
+: El núcleo no admite el sistema de archivos indicado por `fsname`.
 
 `ENOMEM`
 
-: El núcleo no pudo asignar suficiente memoria para completar la operación.
+: El núcleo no pudo reservar suficiente memoria para completar la operación.
 
 `EPERM`
 
-: El proceso invocante no tiene la capacidad necesaria `CAP_SYS_ADMIN`.
+: El proceso invocante carece de la capacidad requerida `CAP_SYS_ADMIN`.
 
 ## Estándares
 
@@ -144,15 +117,17 @@ Linux 5.2. glibc 2.36.
 
 ### Interfaz de recuperación de mensajes y `EMSGSIZE`
 
-Como se describe en la subsección de "Message retrieval interface" arriba, llamando a `read(2)` con un búfer demasiado pequeño para contener el siguiente mensaje pendiente en la cola de mensajes para el contexto de configuración del sistema de archivos causará `read(2)` para volver -1 y establecer `errno(3)` a `EMSGSIZE`.
+Si el búfer es demasiado pequeño para el siguiente mensaje de la cola del contexto, `read(2)` devuelve `-1` y establece `errno(3)` en `EMSGSIZE`.
 
-Sin embargo, esta operación fallida aún consume el mensaje de la cola del mensaje. Esto descarta efectivamente el mensaje en silencio, ya que no se copian datos en el buffer `read(2)`.
+Aunque la lectura falle, el mensaje se retira de la cola sin copiar ningún dato al búfer. El mensaje se pierde sin que se avise de su eliminación.
 
-Los programas deben cuidarse para asegurar que sus búferes sean suficientemente grandes para contener cualquier cadena de mensajes razonable, a fin de evitar perder silenciosamente valiosa información de diagnóstico.
+Para evitar la pérdida de información de diagnóstico, los programas deben reservar búferes capaces de contener cualquier mensaje de longitud razonable.
 
 ## Ejemplos
 
-Para ilustrar el flujo de trabajo para crear un nuevo montaje, lo siguiente es un ejemplo de cómo montar un sistema de archivos `ext4(5)` almacenado en `/dev/sdb1` a `/mnt`.
+El ejemplo siguiente muestra cómo montar en `/mnt` el sistema de archivos `ext4(5)` almacenado en `/dev/sdb1`.
+
+> **Nota de la revisión.** En el original falta un punto y coma al final de la llamada a `fsconfig()` que establece `"iversion"`. El bloque se reproduce tal como figura en la fuente. Para compilar el fragmento hay que añadir ese signo.
 
 ```
 int fsfd, mntfd;
@@ -168,9 +143,9 @@ mntfd = fsmount(fsfd, FSMOUNT_CLOEXEC, MOUNT_ATTR_RELATIME);
 move_mount(mntfd, "", AT_FDCWD, "/mnt", MOVE_MOUNT_F_EMPTY_PATH);
 ```
 
-Primero, se crea un contexto de configuración ext4 y se adjunta al descriptor de archivos `fsfd`. Luego, se proporcionan una serie de parámetros (como la fuente del sistema de archivos) utilizando `fsconfig(2)`, seguido por la instancia de sistema de archivos que se crea con `FSCONFIG_CMD_CREATE`. `fsmount(2)` se utiliza para crear un nuevo objeto de montaje adjunto al descriptor de archivos `mntfd`, que se adjunta al punto de montaje deseado utilizando `move_mount(2)`.
+Primero se crea el contexto de configuración de ext4 asociado al descriptor `fsfd`. Con `fsconfig(2)` se especifican parámetros como el origen del sistema de archivos y después se crea la instancia mediante `FSCONFIG_CMD_CREATE`. A continuación, `fsmount(2)` crea un objeto de montaje asociado al descriptor `mntfd`. Por último, `move_mount(2)` vincula ese objeto al punto de montaje elegido.
 
-El procedimiento anterior es funcionalmente equivalente a la siguiente operación de montaje utilizando `mount(2)`:
+El procedimiento equivale funcionalmente a la siguiente llamada a `mount(2)`.
 
 ```
 mount("/dev/sdb1", "/mnt", "ext4", MS_RELATIME,
@@ -178,7 +153,7 @@ mount("/dev/sdb1", "/mnt", "ext4", MS_RELATIME,
       "ro,noatime,acl,user_xattr,iversion");
 ```
 
-Y aquí hay un ejemplo de crear un objeto de montaje de una cuota de servidor `NFS` y establecer una etiqueta de módulo de seguridad Smack. Sin embargo, en lugar de adjuntarlo a un punto de montaje, el programa utiliza el objeto de montaje directamente para abrir un archivo desde la acción `NFS`.
+El siguiente ejemplo crea un objeto de montaje para un recurso compartido de un servidor NFS y establece una etiqueta del módulo de seguridad Smack. El programa utiliza el objeto directamente para abrir un archivo del recurso NFS sin asociarlo a un punto de montaje.
 
 ```
 int fsfd, mntfd, fd;
@@ -194,7 +169,7 @@ mntfd = fsmount(fsfd, 0, MOUNT_ATTR_NODEV);
 fd = openat(mntfd, "src/linux-5.2.tar.xz", O_RDONLY);
 ```
 
-A diferencia del ejemplo anterior, esta operación no tiene equivalente trivial con `mount(2)`, ya que no fue posible crear un objeto de montaje que no se adjunta a ningún punto de montaje.
+Esta operación carece de un equivalente sencillo con `mount(2)`, ya que antes no era posible crear un objeto de montaje sin asociarlo a un punto de montaje.
 
 ## Véase también
 

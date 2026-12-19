@@ -1,0 +1,79 @@
+{
+  "id": "CD-20261219-044",
+  "date": "2026-12-19",
+  "baseline_commit": "7f590a9786985dedfc12f00bc3de8b3bb1964688",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 2,
+  "reviewed": 420,
+  "pending": 81,
+  "pages": [
+    {
+      "page": "copy_file_range",
+      "source_path": "man/man2/copy_file_range.2",
+      "source_sha256": "2426aff5f0c3f4d847eec681254b92e3bd948facb639aa67d54ef9de19fa0e33",
+      "source_git_blob": "99457c53482c053bcb887f6fb5188665c12a5e78",
+      "previous_sha256": "939bfa661f63d1dc56cfc4412c28a9de1e3984a7902797b429a7eec078779529",
+      "previous_git_blob": "f6d56f23a2dc864f2a86038c93604d599fed3cd0",
+      "translation_sha256": "6ff864040f016f7cc77424f3801157892d42eb4d15e72e14e880e9dc1cea1eb3",
+      "translation_git_blob": "edea8188fd6e39582ce316302814a019d7f424bd",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "VERSIONS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "BUGS",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [],
+      "source_pre_blocks": null,
+      "translation_literal_blocks": 3,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261219-044-01",
+      "discrepancy": "La traducción confundía la copia dentro del núcleo con un canal y traducía reflinks como «parpadeos».",
+      "correction": "Se aclararon las posiciones de lectura y escritura, los límites de EFBIG, las condiciones de EXDEV, los archivos dispersos y la alternativa de glibc."
+    },
+    {
+      "page": "fsopen",
+      "source_path": "man/man2/fsopen.2",
+      "source_sha256": "d6a498ff7597cdc4e8b1dac3162364014a20bc474feceac45824c6ddd3c8bf26",
+      "source_git_blob": "4d4d4e034d52e775b1a565264dee35fe6ede6b3a",
+      "previous_sha256": "b37a881609d8c70b0364a0e85e553dd9b4efd4f12093e118d44a5d1e33de99fc",
+      "previous_git_blob": "068a3dfc4b16380861e7205a555971cd46aea6db",
+      "translation_sha256": "b792435c5375c428ed930a10d0d94dd32f3867efb52f6ed7214ee6f1b90b8e91",
+      "translation_git_blob": "aa7824d58c1aaf5b1fce3eebcaef7f427ee0d6ef",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "BUGS",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "Message retrieval interface",
+        "Message retrieval interface and EMSGSIZE"
+      ],
+      "source_pre_blocks": null,
+      "translation_literal_blocks": 5,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261219-044-02",
+      "discrepancy": "Se confundía el cierre al ejecutar un programa con el acceso a una página web y un recurso NFS con una cuota.",
+      "correction": "Se diferenciaron los descriptores de contexto y montaje, el efecto de FD_CLOEXEC y la pérdida del mensaje con EMSGSIZE. Una nota señala el punto y coma ausente en la línea de iversion del original sin alterar el bloque."
+    }
+  ]
+}
