@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/splice.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 19-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-037.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2006, Jens Axboe <axboe@kernel.dk>; Copyright 2006, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/splice.2`; SHA-256 `f3c832e9ce611078d7f44c386dd7798bd2e
 
 ## Nombre
 
-`splice` - datos de empalme a/desde una tubería
+`splice` - transferir datos hacia o desde una tubería
 
 ## Biblioteca
 
@@ -32,87 +32,42 @@ ssize_t splice(int fd_in, off_t *_Nullable off_in,
 
 ## Descripción
 
-`splice()` mueve datos entre dos descriptores de archivos sin copiar entre el espacio de dirección del kernel y el espacio de dirección del usuario. Transfiere hasta `size` bytes de datos del descriptor de archivos `fd_in` al descriptor de archivos `fd_out`, donde uno de los descriptores de archivos debe referirse a una tubería.
+`splice()` mueve datos entre dos descriptores de fichero sin copiarlos entre el espacio de direcciones del núcleo y el del usuario. Transfiere hasta `size` bytes de `fd_in` a `fd_out`. Al menos uno de los descriptores debe hacer referencia a una tubería.
 
-Los siguientes semánticos se aplican para `fd_in` y `off_in`:
+Para `fd_in` y `off_in` se aplican las siguientes reglas.
 
-•
+- Si `fd_in` hace referencia a una tubería, `off_in` debe ser `NULL`.
+- Si `fd_in` no hace referencia a una tubería y `off_in` es `NULL`, se leen los bytes de `fd_in` desde la posición actual del fichero y se actualiza dicha posición en consecuencia.
+- Si `fd_in` no hace referencia a una tubería y `off_in` es distinto de `NULL`, este último debe apuntar a un búfer que especifique el desplazamiento inicial desde el que se leerán los bytes de `fd_in`. En este caso se mantiene intacta la posición del fichero de `fd_in` y se actualiza en su lugar el desplazamiento al que apunta `off_in`.
 
-: Si `fd_in` se refiere a una tubería, entonces `off_in` debe ser `NULL`.
+Se aplican reglas análogas a `fd_out` y `off_out`.
 
-•
+El argumento `flags` es una máscara de bits que se obtiene combinando cero o más de los siguientes valores mediante OR bit a bit.
 
-: Si `fd_in` no se refiere a una tubería y `off_in` es `NULL`, entonces los bytes se leen desde `fd_in` comenzando desde el offset del archivo, y el offset del archivo se ajusta adecuadamente.
-
-•
-
-: Si `fd_in` no se refiere a una tubería y `off_in` no es `NULL`, entonces `off_in` debe apuntar a un búfer que especifica el offset inicial de el cual los bytes serán leídos desde `fd_in`; en este caso, el desplazamiento del archivo de `fd_in` no se cambia, y el offset apuntado por `off_in` se ajusta apropiadamente en su lugar.
-
-Se solicitan declaraciones analógicas para `fd_out` y `off_out`.
-
-El argumento `flags` es una máscara de bits que se compone por ORing juntos cero o más de los siguientes valores:
-
-`SPLICE_F_MOVE`
-
-: Intento mover páginas en lugar de copiar. Esto es sólo una pista al núcleo: las páginas pueden ser copiadas si el núcleo no puede mover las páginas de la tubería, o si los búferes de tubería no se refieren a páginas completas. La implementación inicial de esta indicador fue despreocupada: por lo tanto, comenzando en Linux 2.6.21 es un no-op (pero todavía está permitido en una llamada `splice()`); en el futuro, se puede restaurar una implementación correcta.
-
-`SPLICE_F_NONBLOCK`
-
-: No bloquee en I/O. Esto hace que las operaciones de tuberías de empalme no se bloqueen, pero `splice()` puede bloquearse sin embargo porque los descriptores de archivo que son a/desde el bloque de la barra (a menos que tengan el conjunto de el indicador `O_NONBLOCK`).
-
-`SPLICE_F_MORE`
-
-: Más datos vendrán en un empalme posterior. Esto es un consejo útil cuando el `fd_out` se refiere a un socket (ver también la descripción de `MSG_MORE` en `send(2)`, y la descripción de `TCP_CORK` en `tcp(7)`).
-
-`SPLICE_F_GIFT`
-
-: Desuso para `splice()`; véase `vmsplice(2)`.
+- **`SPLICE_F_MOVE`**. Intenta mover las páginas en lugar de copiarlas. Es solo una sugerencia al núcleo. Las páginas aún pueden copiarse si el núcleo no puede moverlas desde la tubería o si los búferes de la tubería no hacen referencia a páginas completas. La implementación inicial de este indicador tenía errores. Por ello, desde Linux 2.6.21 se admite en las llamadas a `splice()` pero carece de efecto. En el futuro podría restablecerse una implementación correcta.
+- **`SPLICE_F_NONBLOCK`**. Evita el bloqueo en la E/S de la tubería. Aunque las operaciones de `splice()` sobre la tubería pasan a ser no bloqueantes, la llamada aún puede bloquearse porque los descriptores desde los que se transfieren datos o hacia los que se transfieren pueden bloquearse, salvo que tengan activado `O_NONBLOCK`.
+- **`SPLICE_F_MORE`**. Se enviarán más datos en una operación posterior de `splice()`. Esta indicación resulta útil cuando `fd_out` hace referencia a un socket (véanse también `MSG_MORE` en `send(2)` y `TCP_CORK` en `tcp(7)`).
+- **`SPLICE_F_GIFT`**. No se utiliza en `splice()`. Véase `vmsplice(2)`.
 
 ## Valor de retorno
 
 En caso de éxito, `splice()` devuelve el número de bytes transferidos hacia o desde la tubería.
 
-Un valor de retorno de 0 significa final de entrada. Si `fd_in` se refiere a una tubería, entonces esto significa que no había datos para transferir, y no tendría sentido bloquear porque no hay escritores conectados al final de la tubería.
+El valor 0 indica el final de la entrada. Si `fd_in` hace referencia a una tubería, significa que no había datos que transferir y que no tendría sentido bloquearse porque no hay escritores conectados al extremo de escritura de la tubería.
 
-En caso de error, `splice()` devuelve -1 y `errno` se establece para indicar el error.
+En caso de error, `splice()` devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
-`EAGAIN`
-
-: `SPLICE_F_NONBLOCK` se especificó en `flags` o uno de los descriptores de archivos se había marcado como no bloque (`O_NONBLOCK`)`,` y la operación bloquearía.
-
-`EBADF`
-
-: Uno o ambos descriptores de archivos no son válidos, o no tienen el modo de escritura de lectura adecuado.
-
-`EINVAL`
-
-: El sistema de archivos objetivo no soporta el espolvoreo.
-
-`EINVAL`
-
-: El archivo objetivo se abre en modo de apéndice.
-
-`EINVAL`
-
-: Ninguno de los descriptores de archivo se refiere a una tubería.
-
-`EINVAL`
-
-: Se dio un offset para dispositivo no sembrable (por ejemplo, una tubería).
-
-`EINVAL`
-
-: `fd_in` y `fd_out` se refieren a la misma tubería.
-
-`ENOMEM`
-
-: Fuera de memoria.
-
-`ESPIPE`
-
-: O `off_in` o `off_out` no fue `NULL`, pero el descriptor de archivo correspondiente se refiere a una tubería.
+- `EAGAIN`. La operación se bloquearía y se cumple al menos una de estas condiciones. Se especificó `SPLICE_F_NONBLOCK` en `flags` o se marcó alguno de los descriptores como no bloqueante (`O_NONBLOCK`).
+- `EBADF`. Uno o ambos descriptores de fichero son inválidos o carecen del modo de lectura o escritura adecuado.
+- `EINVAL`. El sistema de archivos de destino no admite transferencias mediante `splice()`.
+- `EINVAL`. El fichero de destino está abierto en modo de adición al final (*append*).
+- `EINVAL`. Ninguno de los descriptores hace referencia a una tubería.
+- `EINVAL`. Se indicó un desplazamiento para un dispositivo que no permite posicionamiento (por ejemplo, una tubería).
+- `EINVAL`. `fd_in` y `fd_out` hacen referencia a la misma tubería.
+- `ENOMEM`. Memoria insuficiente.
+- `ESPIPE`. `off_in` u `off_out` era distinto de `NULL`, pero el descriptor correspondiente hace referencia a una tubería.
 
 ## Estándares
 
@@ -122,31 +77,23 @@ Linux.
 
 Linux 2.6.17, glibc 2.5.
 
-En Linux 2.6.30 y antes, se requiere exactamente uno de `fd_in` y `fd_out` para ser una tubería. Desde Linux 2.6.31, ambos argumentos pueden referirse a tuberías.
+Hasta Linux 2.6.30 inclusive, exactamente uno de los dos descriptores, `fd_in` o `fd_out`, debía hacer referencia a una tubería. Desde Linux 2.6.31 ambos pueden hacer referencia a tuberías.
 
 ## Notas
 
-Los tres sistemas llaman `splice()`, `vmsplice(2)` y `tee(2)`, proporcionan programas de espacio-usuario con control completo sobre un buffer de núcleo arbitrario, implementado dentro del núcleo utilizando el mismo tipo de buffer que se utiliza para una tubería. En resumen, estas llamadas al sistema realizan las siguientes tareas:
+Las tres llamadas al sistema `splice()`, `vmsplice(2)` y `tee(2)` proporcionan a los programas de espacio de usuario control completo sobre un búfer arbitrario del núcleo. El núcleo lo implementa con el mismo tipo de búfer que emplea para una tubería. En resumen, estas llamadas realizan las siguientes tareas.
 
-`splice()`
+- `splice()` mueve datos del búfer a un descriptor de fichero cualquiera, o viceversa, o de un búfer a otro.
+- `tee(2)` «copia» los datos de un búfer a otro.
+- `vmsplice(2)` «copia» datos del espacio de usuario al búfer.
 
-: mueve datos del búfer a un descriptor de archivos arbitrarios, o viceversa, o de un búfer a otro.
+Aunque se habla de copiar, generalmente se evitan las copias reales. El núcleo implementa el búfer de una tubería como un conjunto de punteros a páginas de memoria del núcleo con recuento de referencias. Para crear «copias» de las páginas de un búfer, el núcleo crea nuevos punteros a esas páginas para el búfer de salida e incrementa los contadores de referencias de las páginas. Solo se copian los punteros y las páginas del búfer permanecen sin copiar.
 
-`tee(2)`
-
-: "copias" los datos de un búfer a otro.
-
-`vmsplice(2)`
-
-: Datos de "copias" desde el espacio de usuario hasta el búfer.
-
-Aunque hablamos de copiar, generalmente se evitan copias reales. El núcleo lo hace mediante la implementación de un búfer de tubería como un conjunto de punteros con referencia a páginas de memoria del núcleo. El núcleo crea "copies" de páginas en un búfer creando nuevos punteros (para el búfer de salida) que se refieren a las páginas, y aumentando los recuentos de referencia para las páginas: sólo se copian los punteros, no las páginas del búfer.
-
-`_FILE_OFFSET_BITS` debe definirse para ser 64 en código que utiliza no-null `off_in` o `off_out` o que toma la dirección de `splice`, si el código está destinado a ser portátil a las plataformas tradicionales 32-bit x86 y `ARM` donde el ancho de `off_t` se predetermina a 32 bits.
+Si se pretende que el código sea portable a las plataformas tradicionales x86 y ARM de 32 bits donde `off_t` tiene por defecto 32 bits de anchura, se recomienda definir `_FILE_OFFSET_BITS` con el valor 64 cuando el código utilice `off_in` u `off_out` distintos de `NULL` o tome la dirección de `splice`.
 
 ## Ejemplos
 
-Vea `tee(2)` por otro ejemplo.
+Véase otro ejemplo en `tee(2)`.
 
 ```
 

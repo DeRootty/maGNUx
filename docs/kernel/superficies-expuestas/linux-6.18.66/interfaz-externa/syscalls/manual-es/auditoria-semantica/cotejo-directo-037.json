@@ -1,0 +1,43 @@
+{
+  "id": "CD-20261219-037",
+  "date": "2026-12-19",
+  "baseline_commit": "f7ec4717a1bf2176c1a9ca835b152dbfc959bffb",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "cotejo directo completo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 407,
+  "pending": 94,
+  "pages": [
+    {
+      "page": "splice",
+      "source_path": "man/man2/splice.2",
+      "source_sha256": "f3c832e9ce611078d7f44c386dd7798bd2ec47f96e79be01bededa4a49e72ad8",
+      "source_git_blob": "7f62b6e7bc7ee12e46f094e6df16a52323c865df",
+      "previous_sha256": "c4c197600792e39c0b8288744f871a1c5224518944a1573001899438336f47e0",
+      "previous_git_blob": "591c0d41601e4f7cd6aa062cdb04a291bf3867f8",
+      "translation_sha256": "46e39e7cb17f221fe35363af00283f31d99a542faa89b0ef79edbf4fe32fcc10",
+      "translation_git_blob": "9623736fd26e12409bf76f1d664bc9d5e65b8f4a",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [],
+      "source_pre_blocks": null,
+      "translation_literal_blocks": 3,
+      "literal_blocks_check": "Los tres bloques se conservan íntegros. Se contrastó el ejemplo C con el roff descontando escapes y espacios.",
+      "changed": true,
+      "correction_id": "CD-20261219-037-01",
+      "discrepancy": "El borrador perdía la aplicación de las reglas a la salida, la posibilidad de bloqueo con SPLICE_F_NONBLOCK y el significado de dos casos EINVAL. Convertía la recomendación de portabilidad en obligación.",
+      "correction": "Se distinguen la posición del fichero y el desplazamiento apuntado, el bloqueo de la tubería y el de los descriptores, los cinco casos EINVAL y ESPIPE. Se recupera el carácter recomendado de _FILE_OFFSET_BITS=64 en las condiciones indicadas."
+    }
+  ]
+}
