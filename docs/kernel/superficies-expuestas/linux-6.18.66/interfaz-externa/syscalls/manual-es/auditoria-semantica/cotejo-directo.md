@@ -2,7 +2,7 @@
 
 > [Biblioteca española](../README.md) · [Cribado automatizado y correcciones previas](README.md) · [Método de incorporación](../metodo.md)
 
-**19-12-2026. Estado: 416 de 501 páginas canónicas cotejadas directamente en su totalidad por el asistente; 85 pendientes (83.03 %).** No equivale a aprobación humana, prueba de comportamiento de Linux 6.18.66 ni auditoría de seguridad. El porcentaje mide la cobertura de este cotejo documental por página; no acredita una certificación individual de equivalencia de cada frase ni ausencia absoluta de errores.
+**19-12-2026. Estado: 418 de 501 páginas canónicas cotejadas directamente en su totalidad por el asistente; 83 pendientes (83.43 %).** No equivale a aprobación humana, prueba de comportamiento de Linux 6.18.66 ni auditoría de seguridad. El porcentaje mide la cobertura de este cotejo documental por página; no acredita una certificación individual de equivalencia de cada frase ni ausencia absoluta de errores.
 
 ## Lotes publicados
 
@@ -49,7 +49,8 @@
 | [CD-20261219-039](cotejo-directo-039.md) | 2 | 411 | [Manifiesto SHA-256 y blobs](cotejo-directo-039.json) · [commit](https://github.com/DeRootty/maGNUx/commit/1aa8696ba2ef0dedf0d94fddb0101737a2cd472a) |
 | [CD-20261219-040](cotejo-directo-040.md) | 2 | 413 | [Manifiesto SHA-256 y blobs](cotejo-directo-040.json) · [commit](https://github.com/DeRootty/maGNUx/commit/554bece36451c52f9777491255f52752a885d28f) |
 | [CD-20261219-041](cotejo-directo-041.md) | 2 | 415 | [Manifiesto SHA-256 y blobs](cotejo-directo-041.json) · [commit](https://github.com/DeRootty/maGNUx/commit/fd962db029849edeee62ea16acbc9e0357c9581e) |
-| [CD-20261219-042](cotejo-directo-042.md) | 1 | 416 | [Manifiesto SHA-256 y blobs](cotejo-directo-042.json) |
+| [CD-20261219-042](cotejo-directo-042.md) | 1 | 416 | [Manifiesto SHA-256 y blobs](cotejo-directo-042.json) · [commit](https://github.com/DeRootty/maGNUx/commit/05d98312798e8b6e70673ad2ca02aecebc6c3b55) |
+| [CD-20261219-043](cotejo-directo-043.md) | 2 | 418 | [Manifiesto SHA-256 y blobs](cotejo-directo-043.json) |
 
 ## Continuidad
 

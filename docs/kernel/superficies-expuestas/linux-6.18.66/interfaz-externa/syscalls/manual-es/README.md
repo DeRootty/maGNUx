@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (19-12-2026):** [416 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 85 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (19-12-2026):** [418 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 83 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -49,7 +49,7 @@
 | [fallocate.2](fallocate.md) | [roff](original/fallocate.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [fanotify_init.2](fanotify_init.md) | [roff](original/fanotify_init.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
 | [fanotify_mark.2](fanotify_mark.md) | [roff](original/fanotify_mark.2) | Borrador íntegro; 3 pasajes corregidos en cotejo parcial |
-| [fcntl.2](fcntl.md) | [roff](original/fcntl.2) | Borrador automático íntegro |
+| [fcntl.2](fcntl.md) | [roff](original/fcntl.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [flock.2](flock.md) | [roff](original/flock.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [fork.2](fork.md) | [roff](original/fork.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [fsconfig.2](fsconfig.md) | [roff](original/fsconfig.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
@@ -160,7 +160,7 @@
 | [process_vm_readv.2](process_vm_readv.md) | [roff](original/process_vm_readv.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [ptrace.2](ptrace.md) | [roff](original/ptrace.2) | Borrador íntegro; 4 pasajes corregidos en cotejo parcial |
 | [query_module.2](query_module.md) | [roff](original/query_module.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [quotactl.2](quotactl.md) | [roff](original/quotactl.2) | Borrador automático íntegro |
+| [quotactl.2](quotactl.md) | [roff](original/quotactl.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [read.2](read.md) | [roff](original/read.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [readahead.2](readahead.md) | [roff](original/readahead.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [readdir.2](readdir.md) | [roff](original/readdir.2) | Cotejo directo completo por asistente; revisión humana pendiente |

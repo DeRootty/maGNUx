@@ -1,0 +1,88 @@
+{
+  "id": "CD-20261219-043",
+  "date": "2026-12-19",
+  "baseline_commit": "05d98312798e8b6e70673ad2ca02aecebc6c3b55",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 2,
+  "reviewed": 418,
+  "pending": 83,
+  "pages": [
+    {
+      "page": "quotactl",
+      "source_path": "man/man2/quotactl.2",
+      "source_sha256": "574bfb3ef3d128426ecbcaa72391d1624a0571f0f607285a7daf546bbe38c3da",
+      "source_git_blob": "5def0747312c4024ff3fda246df2da10bf86b7de",
+      "previous_sha256": "753d6d3e54db184e5e182fe2819a8f8f33af4199b9165186f58175a9dfdf4cca",
+      "previous_git_blob": "3ecf3bcb089bf536994943b5a20aa46a837e5f79",
+      "translation_sha256": "9c97f575d6afbdbb6830a89e940442fd7873ee9ff483ee164ec69377dd03a535",
+      "translation_git_blob": "d098f4628ee2714fad28e563352c5c8ab6eed547",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "NOTES",
+        "STANDARDS",
+        "HISTORY",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "Alternative XFS header",
+        "quotactl() versus quotactl_fd()"
+      ],
+      "source_pre_blocks": null,
+      "translation_literal_blocks": 4,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261219-043-01",
+      "discrepancy": "Se omitía la duración predeterminada del periodo de gracia y se deformaban la macro QCMD y el nombre de bcachefs.",
+      "correction": "Se restituyó el plazo de una semana y se precisaron los límites, las variantes de la llamada y los nombres alternativos de XFS."
+    },
+    {
+      "page": "fcntl",
+      "source_path": "man/man2/fcntl.2",
+      "source_sha256": "b3e3b0d231a19c02c83a274287826e6c4f591df33ecf96ee0c2c64403e9c0be7",
+      "source_git_blob": "eb22f4aa09ca4481967b6dfcb6bb7ee753c61245",
+      "previous_sha256": "4845c0317ee9800c0c3fe45f4e4e072db9fe53a761ea94494843391ba829eaef",
+      "previous_git_blob": "ef1be57ae1ee0e415c05cd6451cdd26118d7048e",
+      "translation_sha256": "e9b25678c12a1b6590a4ec4c7f9b999ad5f89f6bc548afd5b067eb4216dcd2cc",
+      "translation_git_blob": "baa57b5fe948a07aaa7ab21b0fd17b24befa3769",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "VERSIONS",
+        "STANDARDS",
+        "HISTORY",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "Duplicating a file descriptor",
+        "File descriptor flags",
+        "File status flags",
+        "Advisory record locking",
+        "Open file description locks (non-POSIX)",
+        "Managing signals",
+        "Leases",
+        "Delegations",
+        "File and directory change notification (dnotify)",
+        "Changing the capacity of a pipe",
+        "File Sealing",
+        "File read/write hints"
+      ],
+      "source_pre_blocks": null,
+      "translation_literal_blocks": 2,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261219-043-02",
+      "discrepancy": "Se traducía un mapeo en memoria como una grabación y los bloqueos OFD como cierres.",
+      "correction": "Se corrigió la causa de EAGAIN y se distinguieron los bloqueos consultivos de registros y los asociados a la descripción de archivo abierto."
+    }
+  ]
+}

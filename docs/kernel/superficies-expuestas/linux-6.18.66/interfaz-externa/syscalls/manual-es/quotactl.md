@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/quotactl.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 19-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-043.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 1996, Andries E. Brouwer <aeb@cwi.nl>; Copyright 2010, Jan Kara <jack@suse.cz>; Copyright 2010, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -42,19 +42,19 @@ int syscall(SYS_quotactl_fd, int fd, int op, int id, caddr_t addr);
 
 ## Descripción
 
-El sistema de cuotas se puede utilizar para establecer límites por usuario, por grupo y por proyecto en la cantidad de espacio de disco utilizado en un sistema de archivos. Para cada usuario y/o grupo, se puede establecer un límite suave y un límite duro para cada sistema de archivos. El límite duro no puede ser superado. El límite suave puede ser superado, pero las advertencias se llevarán a cabo. Además, el usuario no puede exceder el límite suave durante más de la duración de la gracia después de esto, el límite suave cuenta como un límite difícil.
+El sistema de cuotas permite limitar el espacio de disco que se utiliza en un sistema de archivos por usuario, grupo y proyecto. En cada sistema de archivos se pueden fijar dos límites para cada usuario o grupo. El límite duro nunca se puede superar. El límite blando se puede superar temporalmente, lo que genera avisos. El usuario solo puede permanecer por encima del límite blando durante un periodo de gracia cada vez. Este periodo es de una semana por defecto. Una vez agotado, el límite blando pasa a aplicarse como límite duro.
 
-La `quotactl()` y `quotactl_fd()` llamadas manipulan cuotas de disco. La diferencia entre estas funciones es la forma en que se especifica el sistema de archivos, vea la descripción de los argumentos a continuación. Vea `NOTES` por qué una variante podría ser preferida por la otra.
+Las llamadas `quotactl()` y `quotactl_fd()` gestionan las cuotas de disco. Se diferencian en la forma de identificar el sistema de archivos sobre el que actúan. El apartado Notas explica cuándo conviene utilizar una u otra.
 
-El `op` argumenta indica una operación que se aplicará al usuario o ID de grupo especificado en `id`. Para inicializar `op` argumentación, usar el `QCMD`macro (subop, tipo) `type` valor o `USRQUOTA`, para cuotas de usuario, `GRPQUOTA`, para cuotas de grupo, o (desde Linux 4.1) `PRJQUOTA`, para cuotas de proyecto. `subop` el valor se describe a continuación.
+El argumento `op` indica la operación que se aplicará al identificador de usuario o grupo especificado en `id`. Para inicializar `op` se utiliza la macro `QCMD(subop, type)`. El argumento `type` vale `USRQUOTA` para cuotas de usuario, `GRPQUOTA` para cuotas de grupo o, desde Linux 4.1, `PRJQUOTA` para cuotas de proyecto.
 
-Para `quotactl()`, el argumento `special` es un puntero a una cadena delimitada nula que contiene el nombre de ruta del dispositivo especial (montado) para el sistema de archivos que está siendo manipulado.
+En `quotactl()`, `special` apunta a una cadena terminada en un byte nulo que contiene la ruta del archivo especial del dispositivo de bloques en el que reside el sistema de archivos montado.
 
-Para `quotactl_fd()`, el argumento `fd` es un descriptor de archivos (que puede abrirse con el indicador `O_PATH`) que se refiere a un archivo o directorio en el sistema de archivos que se manipula.
+En `quotactl_fd()`, `fd` es un descriptor que hace referencia a un archivo o directorio de ese sistema de archivos. Se puede abrir con el indicador `O_PATH`.
 
-El argumento `addr` es la dirección de una estructura de datos opcional, específica para operaciones, que se copia dentro o fuera del sistema. La interpretación de `addr` se da con cada operación a continuación.
+El argumento `addr` es la dirección de una estructura de datos opcional y específica de la operación. Los datos se copian hacia el núcleo o desde él. La documentación de cada operación explica cómo interpretar `addr`.
 
-El valor `subop` es una de las siguientes operaciones:
+El argumento `subop` selecciona una de las operaciones siguientes.
 
 `Q_QUOTAON(2const)`
 
@@ -76,7 +76,7 @@ El valor `subop` es una de las siguientes operaciones:
 
 `Q_GETSTATS(2const)`
 
-Para `XFS` sistemas de archivos que utilizan el Administrador `XFS` Quota (`XQM`), las operaciones anteriores se pasan por alto y se utilizan las siguientes operaciones:
+Los sistemas de archivos XFS que utilizan el gestor de cuotas de XFS (XQM) omiten las operaciones anteriores y emplean las siguientes.
 
 `Q_XQUOTAON(2const)`
 
@@ -98,17 +98,17 @@ Para `XFS` sistemas de archivos que utilizan el Administrador `XFS` Quota (`XQM`
 
 ## Valor de retorno
 
-En caso de éxito, 0 es devuelto; en error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito, ambas llamadas devuelven `0`. En caso de error, devuelven `-1` y establecen `errno` para indicar la causa.
 
 ## Errores
 
 `EFAULT`
 
-: `addr` o `special` es inválido.
+: `addr` o `special` no es válido.
 
 `EINVAL`
 
-: `op` o `type` es inválido.
+: `op` o `type` no es válido.
 
 `ENOENT`
 
@@ -116,41 +116,35 @@ En caso de éxito, 0 es devuelto; en error, -1 es devuelto, y `errno` se estable
 
 `ENOSYS`
 
-: El núcleo no se ha compilado con la opción `CONFIG_QUOTA`.
+: El núcleo se compiló sin la opción `CONFIG_QUOTA`.
 
 `ENOTBLK`
 
-: `special` no es un dispositivo de bloque.
+: `special` no designa un dispositivo de bloques.
 
 `EPERM`
 
-: El interlocutor carecía del privilegio requerido (`CAP_SYS_ADMIN`) para la operación especificada.
+: El proceso invocante carecía de la capacidad `CAP_SYS_ADMIN` necesaria para la operación solicitada.
 
 `ESRCH`
 
-: No se encuentra cuota de disco para el usuario indicado. Quotas no se han encendido para este sistema de archivos.
+: No se encontró una cuota de disco para el usuario indicado o las cuotas no se han activado en este sistema de archivos.
 
 ## Notas
 
-### Alternativa `XFS` header
+### Cabecera alternativa para XFS
 
-En lugar de `<xfs/xqm.h>` se puede utilizar `<linux/dqblk_xfs.h>`, teniendo en cuenta que hay varias discrepancias de nombres:
+Se puede utilizar `<linux/dqblk_xfs.h>` en lugar de `<xfs/xqm.h>` teniendo en cuenta las siguientes diferencias de nomenclatura.
 
-•
+- Los indicadores de activación de cuotas `XFS_QUOTA_[UGP]DQ_{ACCT,ENFD}` se definen sin la X inicial, como `FS_QUOTA_[UGP]DQ_{ACCT,ENFD}`.
+- Lo mismo ocurre con los indicadores de tipo de cuota `XFS_{USER,GROUP,PROJ}_QUOTA`, que se definen como `FS_{USER,GROUP,PROJ}_QUOTA`.
+- La cabecera `dqblk_xfs.h` define sus propias constantes `XQM_USRQUOTA`, `XQM_GRPQUOTA` y `XQM_PRJQUOTA` para los tipos de cuota disponibles. Sus valores coinciden con los de las constantes correspondientes sin el prefijo `XQM_`.
 
-: Las indicadores habilitantes de Quota (de formato `XFS_QUOTA_[UGP]DQ_{ACCT,ENFD}`) se definen sin un "X" líder, como `FS_QUOTA_[UGP]DQ_{ACCT,ENFD}`.
+### Diferencias entre `quotactl()` y `quotactl_fd()`
 
-•
+La variante original, `quotactl()`, exige indicar el dispositivo de bloques que contiene el sistema de archivos. Por eso no se puede utilizar con sistemas de archivos que carecen de un dispositivo de bloques subyacente, como `tmpfs`. Incluso cuando existe, localizarlo puede resultar difícil. Hay que examinar `/proc/self/mounts` y, en casos como `bcachefs`, interpretar además datos específicos del sistema de archivos.
 
-: Lo mismo ocurre con los indicadores `XFS_{USER,GROUP,PROJ}_QUOTA` de tipo de cuota, que se definen como `FS_{USER,GROUP,PROJ}_QUOTA`.
-
-•
-
-: El fichero `dqblk_xfs.h` header define su propio `XQM_USRQUOTA`, `XQM_GRPQUOTA`, y `XQM_PRJQUOTA` constantes para los tipos de cuotas disponibles, pero sus valores son los mismos que para las constantes sin el prefijo `XQM_`.
-
-### `quotactl()` versus `quotactl_fd`()
-
-La variante original `quotactl()` de esta llamada al sistema requiere especificar el dispositivo de bloque que contiene el sistema de archivos para operar en. Esto hace imposible utilizar en casos en los que el sistema de archivos no tiene dispositivo de bloqueo de respaldo (por ejemplo, tmpfs). Incluso cuando el dispositivo de bloque existe, puede ser difícil localizar (requiere escanear `/proc/self/mounts` e incluso un pares específico de sistema de archivos en el caso, por ejemplo, bcafches). `quotactl_fd()` en cambio trabaja en el punto de montaje, que evita esta limitación y es más simple de usar (ya que el sistema de archivos para manipular se especifica normalmente por su punto de montaje de todos modos).
+`quotactl_fd()` opera sobre el punto de montaje por medio del descriptor. Así se evita esa limitación y se simplifica el uso de la llamada, ya que el sistema de archivos suele identificarse por su punto de montaje.
 
 ## Estándares
 
