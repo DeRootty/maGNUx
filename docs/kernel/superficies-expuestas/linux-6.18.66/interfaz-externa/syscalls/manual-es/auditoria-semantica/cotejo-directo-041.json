@@ -1,0 +1,76 @@
+{
+  "id": "CD-20261219-041",
+  "date": "2026-12-19",
+  "baseline_commit": "554bece36451c52f9777491255f52752a885d28f",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 2,
+  "reviewed": 415,
+  "pending": 86,
+  "pages": [
+    {
+      "page": "add_key",
+      "source_path": "man/man2/add_key.2",
+      "source_sha256": "4b8db726635f92517f73be7ceb8472f4acfe76b5f81b1aab555e93e02abe315b",
+      "source_git_blob": "ae09649c206f2c2bda943eb22b46cec73448ff22",
+      "previous_sha256": "45e43c97d8dbf75caac9a0e302ce72495caff73c4b93136fcb8fab765d5449fe",
+      "previous_git_blob": "57ee5bf0a3b938b1d9ced3a98e05a07af2e5065b",
+      "translation_sha256": "29dad38ab970e23a26473c7c3f6f7c9c660c1e42b4ddf7830e853570612f8030",
+      "translation_git_blob": "1e0a6aa0672716cdef6d58a3a673b9d31f018333",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "Key types",
+        "Program source"
+      ],
+      "source_pre_blocks": null,
+      "translation_literal_blocks": 4,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261219-041-01",
+      "discrepancy": "El borrador atribuía el llavero de sesión al destinatario, confundía el hilo con un timbre y desfiguraba la restricción de lectura de logon.",
+      "correction": "Se identifican los cinco llaveros especiales del invocante, las condiciones de actualización o sustitución del enlace y los cuatro tipos de clave. Se aclaran la lectura desde el espacio de usuario, las cuotas, los límites y el envoltorio de libkeyutils."
+    },
+    {
+      "page": "landlock_add_rule",
+      "source_path": "man/man2/landlock_add_rule.2",
+      "source_sha256": "7011a058695e9125f07eeb9863bc22b4ec3ed1fe02c3d05215b799877c8e2e6a",
+      "source_git_blob": "7803ca872dfbb20797bf09952050f94ba56f859e",
+      "previous_sha256": "0a4f27c7f094273bba9eb7368baab4899b1abb127665d457e1257e1027132e39",
+      "previous_git_blob": "b64d360138ade9d47a55aeff3803a5fff71773e9",
+      "translation_sha256": "6870000c19f96273dd77122a13db1d14e03a1e33c04abad6b8bad98179de9823",
+      "translation_git_blob": "41603b6c0b2a6d479b36f0840f46ec42a4088f6f",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [],
+      "source_pre_blocks": null,
+      "translation_literal_blocks": 4,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261219-041-02",
+      "discrepancy": "El borrador desfiguraba los campos quiet_*, la relación entre registro y denegación, el orden de bytes del puerto y el objeto del permiso de escritura en EPERM.",
+      "correction": "Se recuperan las tres condiciones simultáneas de supresión del mensaje de auditoría, el tratamiento de allowed_access vacío y del puerto 0, la distinción entre EBADF y EBADFD y los cinco supuestos de EINVAL."
+    }
+  ]
+}

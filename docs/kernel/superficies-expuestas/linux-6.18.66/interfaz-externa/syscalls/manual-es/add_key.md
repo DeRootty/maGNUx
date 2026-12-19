@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/add_key.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 19-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-041.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2006, Red Hat, Inc.; Copyright 2016, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-2.0-or-later](licencias/GPL-2.0-or-later.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/add_key.2`; SHA-256 `4b8db726635f92517f73be7ceb8472f4ac
 
 ## Nombre
 
-`add_key` - añadir una clave a la instalación clave de gestión del núcleo
+`add_key` - añadir una clave al sistema de gestión de claves del núcleo
 
 ## Biblioteca
 
@@ -29,115 +29,53 @@ key_serial_t add_key(size_t size;
                      key_serial_t keyring);
 ```
 
-`Note`: No hay envoltura de glibc para esta llamada al sistema; ver `NOTES`.
+**Nota.** glibc no ofrece un envoltorio para esta llamada al sistema. Véase el apartado Notas.
 
 ## Descripción
 
-`add_key()` crea o actualiza una clave de la `type` y `description` dada, la instantánea con la `payload` de tamaño `size`, se adjunta a la nominada `keyring`, y devuelve el número de serie de la llave.
+`add_key()` crea o actualiza una clave con el tipo `type` y la descripción `description` indicados, la inicializa con la carga útil `payload` de tamaño `size`, la enlaza al llavero `keyring` designado y devuelve el número de serie de la clave.
 
-La clave puede ser rechazada si los datos proporcionados están en el formato equivocado o es inválida de alguna otra manera.
+La clave puede rechazarse si los datos suministrados tienen un formato incorrecto o son inválidos por algún otro motivo.
 
-Si el destino `keyring` ya contiene una llave que coincide con la especificada `type` y `description`, entonces, si el tipo clave lo soporta, esa clave será actualizada en lugar de crear una nueva clave; si no, se creará una nueva clave (con un ID diferente) y desplazará el enlace a la tecla extante desde el llavero.
+Si el llavero de destino `keyring` ya contiene una clave cuyo tipo y descripción coinciden con `type` y `description`, se actualiza esa clave siempre que su tipo lo admita. Si el tipo no admite la actualización, se crea una clave con un identificador distinto y el enlace a la nueva clave sustituye en el llavero al enlace a la clave anterior.
 
-El destino `keyring` número de serie puede ser el de un llavero válido para el cual el callador tiene permiso `write`. Alternativamente, puede ser uno de los siguientes IDs de llavero especial:
+Como destino, `keyring` puede contener el número de serie de un llavero válido sobre el que el invocante tenga permiso de escritura (*write*). También puede tomar uno de los siguientes identificadores especiales.
 
-`KEY_SPEC_THREAD_KEYRING`
-
-: Esto especifica el llavero específico del timbre (`thread-keyring(7)`).
-
-`KEY_SPEC_PROCESS_KEYRING`
-
-: Esto especifica el llavero de proceso específico del callador (`process-keyring(7)`).
-
-`KEY_SPEC_SESSION_KEYRING`
-
-: Esto especifica el llavero específico de sesión del destinatario (`session-keyring(7)`).
-
-`KEY_SPEC_USER_KEYRING`
-
-: Esto especifica el llavero `UID` específico del callador (`user-keyring(7)`).
-
-`KEY_SPEC_USER_SESSION_KEYRING`
-
-: Esto especifica el llavero de la llamada `UID`-session (`user-session-keyring(7)`).
+- `KEY_SPEC_THREAD_KEYRING`. Llavero específico del hilo invocante (`thread-keyring(7)`).
+- `KEY_SPEC_PROCESS_KEYRING`. Llavero específico del proceso invocante (`process-keyring(7)`).
+- `KEY_SPEC_SESSION_KEYRING`. Llavero específico de la sesión del invocante (`session-keyring(7)`).
+- `KEY_SPEC_USER_KEYRING`. Llavero específico del UID del invocante (`user-keyring(7)`).
+- `KEY_SPEC_USER_SESSION_KEYRING`. Llavero de sesión asociado al UID del invocante (`user-session-keyring(7)`).
 
 ### Tipos de clave
 
-La clave `type` es una cadena que especifica el tipo de clave. Internamente, el núcleo define un número de tipos clave que están disponibles en el código de gestión clave núcleo. Entre los tipos que están disponibles para el uso del espacio-usuario y pueden ser especificados como el argumento `type` a `add_key()` son los siguientes:
+`type` es una cadena que especifica el tipo de la clave. El núcleo define internamente varios tipos disponibles en el código central de gestión de claves. Entre los que pueden utilizarse desde el espacio de usuario y especificarse en el argumento `type` de `add_key()` figuran los siguientes.
 
-`"keyring"`
+- `"keyring"`. Los llaveros son claves especiales que pueden contener enlaces a secuencias de otras claves de cualquier tipo. Si se usa esta interfaz para crear un llavero, se recomienda que `payload` sea `NULL` y que `size` valga cero.
+- `"user"`. Tipo de clave de propósito general cuya carga útil pueden leer y actualizar las aplicaciones del espacio de usuario. La clave se mantiene íntegramente en la memoria del núcleo. Su carga útil es un bloque de datos arbitrarios de hasta 32 767 bytes.
+- `"logon"` (desde Linux 3.3). Este tipo es esencialmente igual a `"user"`, pero no permite leer la clave. Resulta adecuado para almacenar cargas útiles que se desea mantener fuera del alcance de lectura del espacio de usuario. Este tipo comprueba que `description` incluya un prefijo de servicio. Para ello verifica que la descripción contenga un carácter `:` precedido de otros caracteres.
+- `"big_key"` (desde Linux 3.13). Es similar a `"user"`, pero admite una carga útil de hasta 1 MiB. Si es suficientemente grande, puede almacenarse cifrada en tmpfs, cuyo contenido puede pasar al espacio de intercambio, en lugar de mantenerse en la memoria del núcleo.
 
-: Los llaveros son tipos clave especiales que pueden contener enlaces a secuencias de otras teclas de cualquier tipo. Si esta interfaz se utiliza para crear un llavero, entonces `payload` debe ser `NULL` y `size` debe ser cero.
-
-`"user"`
-
-: Este es un tipo de clave de propósito general cuya carga útil puede ser leída y actualizada por aplicaciones de usuario-espacio. La clave se mantiene enteramente dentro de la memoria del núcleo. La carga de pago para las llaves de este tipo es un bloque de datos arbitrarios de hasta 32,767 bytes.
-
-`"logon"` (desde Linux 3.3)
-
-: Este tipo de clave es esencialmente el mismo que `"user"`, pero no permite que la clave lea. Esto es adecuado para almacenar las cargas de pago que usted no desea ser legible desde el espacio de usuario.
-
-Este tipo clave ve la `description` para asegurar que esté calificado por un prefijo "servicio", comprobando para asegurar que la `description` contenga un ':' que es precedido por otros caracteres.
-
-`"big_key"` (desde Linux 3.13)
-
-: Este tipo de clave es similar a `"user"`, pero puede tener una carga útil de hasta 1 MiB. Si la carga útil clave es lo suficientemente grande, entonces puede ser almacenada encriptada en tmpfs (que puede ser intercambiada) en lugar de memoria del núcleo.
-
-Para más detalles sobre estos tipos de teclas, consulte `keyrings(7)`.
+Véase `keyrings(7)` para más detalles sobre estos tipos de clave.
 
 ## Valor de retorno
 
-En caso de éxito, `add_key()` devuelve el número de serie de la clave que creó o actualizó. En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
+En caso de éxito, `add_key()` devuelve el número de serie de la clave creada o actualizada. En caso de error, devuelve -1 y establece `errno` para indicar el error.
 
 ## Errores
 
-`EACCES`
-
-: El llavero no estaba disponible para la modificación del usuario.
-
-`EDQUOT`
-
-: La cuota clave para este usuario se superaría creando esta clave o vinculandola con la llave.
-
-`EFAULT`
-
-: Uno o más de `type`, `description`, y `payload` puntos fuera del espacio de dirección accesible del proceso.
-
-`EINVAL`
-
-: El tamaño de la cadena (incluyendo el byte null terminante) especificado en `type` o `description` superó el límite (32 bytes y 4096 bytes respectivamente).
-
-`EINVAL`
-
-: Los datos de carga útil no fueron válidos.
-
-`EINVAL`
-
-: `type` era `"logon"` y el `description` no estaba calificado con una cadena de prefijo del formulario `"service:"`.
-
-`EKEYEXPIRED`
-
-: El llavero ha expirado.
-
-`EKEYREVOKED`
-
-: El llavero ha sido revocado.
-
-`ENOKEY`
-
-: El llavero no existe.
-
-`ENOMEM`
-
-: Memoria insuficiente para crear una llave.
-
-`EPERM`
-
-: El `type` comenzó con un período ('.'). Los tipos clave que comienzan con un período se reservan a la implementación.
-
-`EPERM`
-
-: `type` fue `"keyring"` y el `description` comenzó con un periodo ('.'). Los llaveros con descripciones (nombres) que comienzan con un período se reservan a la implementación.
+- `EACCES`. El usuario no podía modificar el llavero.
+- `EDQUOT`. Crear esta clave o enlazarla al llavero superaría la cuota de claves del usuario.
+- `EFAULT`. Al menos uno de los argumentos `type`, `description` o `payload` apunta fuera del espacio de direcciones accesible para el proceso.
+- `EINVAL`. La longitud de la cadena especificada en `type` o `description`, incluido el byte nulo final, superó el límite respectivo de 32 o 4096 bytes.
+- `EINVAL`. Los datos de la carga útil eran inválidos.
+- `EINVAL`. `type` era `"logon"` y `description` carecía de un prefijo de la forma `"service:"`.
+- `EKEYEXPIRED`. El llavero ha caducado.
+- `EKEYREVOKED`. Se ha revocado el llavero.
+- `ENOKEY`. El llavero no existe.
+- `ENOMEM`. Memoria insuficiente para crear una clave.
+- `EPERM`. `type` comenzaba por un punto (`.`). Los tipos de clave que empiezan por un punto están reservados a la implementación.
+- `EPERM`. `type` era `"keyring"` y `description` comenzaba por un punto (`.`). Los llaveros cuyas descripciones (nombres) empiezan por un punto están reservados a la implementación.
 
 ## Estándares
 
@@ -149,11 +87,11 @@ Linux 2.6.10.
 
 ## Notas
 
-glibc no proporciona un envoltorio para esta llamada al sistema. Un envoltorio se proporciona en la biblioteca `libkeyutils`. (El paquete acompañante proporciona el archivo `<keyutils.h>` header.) Al emplear el envoltorio en esa biblioteca, enlace con `-lkeyutils`.
+glibc no proporciona un envoltorio para esta llamada al sistema. La biblioteca `libkeyutils` ofrece uno y el paquete que la acompaña incluye la cabecera `<keyutils.h>`. Si utiliza ese envoltorio, enlace con `-lkeyutils`.
 
 ## Ejemplos
 
-El programa de abajo crea una clave con el tipo, descripción y carga útil especificados en sus argumentos de línea de comandos, y enlaces que clave en el llavero de sesión. La siguiente sesión de shell demuestra el uso del programa:
+El programa siguiente crea una clave con el tipo, la descripción y la carga útil especificados en los argumentos de la línea de órdenes y la enlaza al llavero de sesión. La siguiente sesión de shell muestra cómo utilizarlo.
 
 ```
 $ ./a.out user mykey "Some payload";
