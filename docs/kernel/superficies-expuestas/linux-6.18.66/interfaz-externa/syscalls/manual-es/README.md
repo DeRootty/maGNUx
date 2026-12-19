@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (19-12-2026):** [409 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 92 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (19-12-2026):** [411 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md); 90 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -55,7 +55,7 @@
 | [fsconfig.2](fsconfig.md) | [roff](original/fsconfig.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [fsmount.2](fsmount.md) | [roff](original/fsmount.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [fsopen.2](fsopen.md) | [roff](original/fsopen.2) | Borrador automático íntegro |
-| [fspick.2](fspick.md) | [roff](original/fspick.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [fspick.2](fspick.md) | [roff](original/fspick.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [fsync.2](fsync.md) | [roff](original/fsync.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [futex.2](futex.md) | [roff](original/futex.2) | Borrador automático íntegro |
 | [futex_waitv.2](futex_waitv.md) | [roff](original/futex_waitv.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
@@ -97,7 +97,7 @@
 | [ioctl.2](ioctl.md) | [roff](original/ioctl.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [ioperm.2](ioperm.md) | [roff](original/ioperm.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [iopl.2](iopl.md) | [roff](original/iopl.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [ioprio_set.2](ioprio_set.md) | [roff](original/ioprio_set.2) | Borrador automático íntegro |
+| [ioprio_set.2](ioprio_set.md) | [roff](original/ioprio_set.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [ipc.2](ipc.md) | [roff](original/ipc.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [kcmp.2](kcmp.md) | [roff](original/kcmp.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [kexec_load.2](kexec_load.md) | [roff](original/kexec_load.2) | Borrador automático íntegro |

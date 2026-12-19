@@ -1,0 +1,77 @@
+{
+  "id": "CD-20261219-039",
+  "date": "2026-12-19",
+  "baseline_commit": "00f8d9b9be1a2b2f05be399869fac22fcc2a2655",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 2,
+  "reviewed": 411,
+  "pending": 90,
+  "pages": [
+    {
+      "page": "fspick",
+      "source_path": "man/man2/fspick.2",
+      "source_sha256": "47be8031d9c580b4e03020c6c38495c7259695390c0854142de4ee3bcaabfe35",
+      "source_git_blob": "6288ba13f8359f613fa3dd5011c7644212784f3a",
+      "previous_sha256": "167242c7e362f2cdd6ed301f2e9219776e5201959b76fcce23dd3014a13fb30a",
+      "previous_git_blob": "5fbda40788b095515b4a2eb4eeaf7884f472d397",
+      "translation_sha256": "88d624a2ccadff4154dfd20579b17874af3ebbadd03facb664b56709d1134e46",
+      "translation_git_blob": "35ca6ec7415e2fdda952cff1e8a1c9e4d8ec5739",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [],
+      "source_pre_blocks": null,
+      "translation_literal_blocks": 4,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261219-039-01",
+      "discrepancy": "El borrador confundía el cierre al ejecutar un programa con acceso web y deformaba la referencia a las llamadas *at().",
+      "correction": "Se restituyen la resolución de rutas, los cuatro indicadores, la exigencia de CAP_SYS_ADMIN y el efecto de reconfigurar solo los parámetros modificados explícitamente. Se revisaron las 13 entradas de errores, incluidas las dos causas de ENOENT."
+    },
+    {
+      "page": "ioprio_set",
+      "source_path": "man/man2/ioprio_set.2",
+      "source_sha256": "7447dced9420bc929892b6679218496272ff4525fbccc2dbb8d2381f74f85be2",
+      "source_git_blob": "4080de1ea3d6ceffc6f61a816f706c968023a16b",
+      "previous_sha256": "a008274ee5b0ad4009445a9bd3db5fd565436f3c9fd697c5b6dd62823810052c",
+      "previous_git_blob": "7de90cba96dc5e95a3ade27451a60fe6673852f3",
+      "translation_sha256": "8e0968a290e0719a6bfde0080e1c0c0389ce6a495de683fe59c6731cf977e6a7",
+      "translation_git_blob": "41f0e6fa02941e79eb83b66f4fea553d59cbd7c3",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "BUGS",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "Selecting an I/O scheduler",
+        "The Completely Fair Queuing (CFQ) I/O scheduler",
+        "Required permissions to set I/O priorities"
+      ],
+      "source_pre_blocks": null,
+      "translation_literal_blocks": 4,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261219-039-02",
+      "discrepancy": "Se omitía el criterio de orden dentro de una clase y se invertía quién puede sufrir inanición en la clase de tiempo real. El selector de usuario perdía la condición de coincidencia del UID real.",
+      "correction": "Se recupera la relación inversa entre nivel y número de prioridad, el grupo del invocante, las tres macros, el alcance por hilo y los dos criterios de permisos. Se distingue el riesgo para el resto del sistema en tiempo real del riesgo para el propio proceso en la clase inactiva."
+    }
+  ]
+}
