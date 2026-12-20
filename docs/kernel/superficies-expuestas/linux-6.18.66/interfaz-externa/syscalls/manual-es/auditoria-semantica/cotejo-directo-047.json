@@ -1,0 +1,50 @@
+{
+  "id": "CD-20261220-047",
+  "date": "2026-12-20",
+  "baseline_commit": "187d0607000127492d748a5cae48cdc019d1a3d4",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 423,
+  "pending": 78,
+  "pages": [
+    {
+      "page": "bpf",
+      "source_path": "man/man2/bpf.2",
+      "source_sha256": "cb489fcc275c06b348f80777428eabae85e13b96cae72d310af7fd05919661de",
+      "source_git_blob": "0dc1a4458502092598c8bbc1b54356bd884d7065",
+      "previous_sha256": "af64565ab63e031b72d3a90332d4d8204670aa1b5cdb373afba108d7a5863892",
+      "previous_git_blob": "08f4a3d9c7a5778a440e10a10c11746d63d7b492",
+      "translation_sha256": "acc86e8d2d20852ca974032be5e28b21d4edf2887838ded44b700ffa1e0e5d02",
+      "translation_git_blob": "6abca703c16c89cf7bc45d3e700228d20e1503d9",
+      "sections": [
+        "NAME",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "Extended BPF Design/Architecture",
+        "Arguments",
+        "eBPF maps",
+        "eBPF map types",
+        "eBPF programs",
+        "eBPF program types",
+        "Events"
+      ],
+      "source_pre_blocks": 20,
+      "translation_literal_blocks": 20,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261220-047-01",
+      "discrepancy": "El borrador confundía análisis estático con estadístico, indicaba eliminar campos y relleno en vez de ponerlos a cero y truncaba la explicación sobre el uso de mapas para configurar el programa. También dañaba los nombres con comodín y la distinción entre sustituciones atómicas y no atómicas.",
+      "correction": "Se restablecieron la inicialización de union bpf_attr, las condiciones de búsqueda y actualización, el flujo de las llamadas de cola y el uso de contadores individuales. Se precisaron las referencias a mapas y programas, el registro del verificador, las condiciones de error, los permisos descritos por la fuente y las versiones por arquitectura."
+    }
+  ]
+}

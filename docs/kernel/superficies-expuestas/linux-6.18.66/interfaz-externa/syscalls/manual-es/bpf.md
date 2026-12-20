@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/bpf.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 20-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-047.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2015, Alexei Starovoitov <ast@kernel.org>; Copyright 2015, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/bpf.2`; SHA-256 `cb489fcc275c06b348f80777428eabae85e13b
 
 ## Nombre
 
-`bpf` - realizar un comando en un mapa o programa extendido `BPF`
+`bpf` - ejecutar un comando sobre un mapa o programa BPF extendido
 
 ## Sinopsis
 
@@ -24,25 +24,25 @@ int bpf(int cmd, union bpf_attr *attr, unsigned int size);
 
 ## Descripción
 
-La llamada al sistema `bpf()` realiza una gama de operaciones relacionadas con filtros de paquete extendidos de Berkeley. Extended `BPF` (o eBPF) es similar al original ("clásico") `BPF` (cBPF) utilizado para filtrar paquetes de red. Tanto para programas de cBPF como para programas eBPF, el núcleo analiza estadísticamente los programas antes de cargarlos, con el fin de asegurar que no pueden dañar el sistema de ejecución.
+La llamada al sistema `bpf()` realiza diversas operaciones con la versión ampliada de los filtros de paquetes de Berkeley (*Berkeley Packet Filters*). BPF extendido (eBPF) se asemeja al BPF original o clásico (cBPF), que se usa para filtrar paquetes de red. Antes de cargar un programa de cualquiera de las dos clases, el núcleo realiza un análisis estático para asegurarse de que el programa no pueda dañar el sistema en ejecución.
 
-eBPF extiende cBPF de múltiples maneras, incluyendo la capacidad de llamar a un conjunto fijo de funciones de ayuda en canal (a través de la extensión `BPF_CALL` opcode proporcionada por eBPF) y acceder a estructuras de datos compartidas como mapas eBPF.
+Entre las ampliaciones de eBPF figuran la posibilidad de invocar un conjunto fijo de funciones auxiliares del núcleo mediante la extensión del código de operación `BPF_CALL` y el acceso a estructuras de datos compartidas, como los mapas eBPF.
 
-### Extended `BPF` Design/Architecture
+### Diseño y arquitectura de BPF extendido
 
-Los mapas eBPF son una estructura genérica de datos para el almacenamiento de diferentes tipos de datos. Los tipos de datos generalmente se tratan como bloques binarios, por lo que un usuario simplemente especifica el tamaño de la clave y el tamaño del valor en el tiempo de creación de mapas. En otras palabras, una clave/valor para un mapa dado puede tener una estructura arbitraria.
+Los mapas eBPF son estructuras genéricas para almacenar datos de distintos tipos. Por lo general, los datos se tratan como bloques binarios. Al crear un mapa basta con indicar los tamaños de las claves y de los valores. Tanto la clave como el valor pueden tener una estructura arbitraria.
 
-Un proceso de usuario puede crear múltiples mapas (con clave/valor-pairs siendo bytes opaque de datos) y acceder a ellos a través de descriptores de archivos. Diferentes programas eBPF pueden acceder a los mismos mapas en paralelo. Depende del proceso de usuario y el programa eBPF para decidir qué almacenan dentro de mapas.
+Un proceso de usuario puede crear varios mapas de pares clave-valor cuyos bytes son opacos y acceder a ellos mediante descriptores de archivo. Varios programas eBPF pueden acceder en paralelo a los mismos mapas. El proceso de usuario y el programa eBPF deciden qué almacenan en ellos.
 
-Hay un tipo de mapa especial, llamado array de programa. Este tipo de mapa almacena descriptores de archivos refiriéndose a otros programas de eBPF. Cuando se realiza una búsqueda en el mapa, el flujo de programa se redirige en el lugar al comienzo de otro programa de eBPF y no vuelve al programa de llamadas. El nivel de anidación tiene un límite fijo de 32, por lo que los bucles infinitos no pueden ser elaborados. En el momento de ejecución, los descriptores de archivo del programa almacenados en el mapa pueden ser modificados, por lo que la funcionalidad del programa puede ser alterada en función de requisitos específicos. Todos los programas a los que se refiere en un mapa de los programas deben haber sido previamente cargados en el núcleo a través de `bpf()`. Si un mapa falla, el programa actual continúa su ejecución. `BPF_MAP_TYPE_PROG_ARRAY` abajo para más detalles.
+Un tipo especial de mapa, el vector de programas, almacena descriptores de archivo que hacen referencia a otros programas eBPF. Si la búsqueda tiene éxito, la ejecución pasa directamente al comienzo de otro programa eBPF y no vuelve al programa que lo llamó. El límite fijo de 32 niveles de anidamiento impide formar bucles infinitos. Los descriptores del vector pueden cambiarse durante la ejecución para adaptar el comportamiento a necesidades concretas. Todos los programas referenciados deben haberse cargado antes en el núcleo mediante `bpf()`. Si la búsqueda falla, el programa actual sigue ejecutándose. Véase más adelante `BPF_MAP_TYPE_PROG_ARRAY`.
 
-Generalmente, los programas eBPF se cargan por el proceso de usuario y se descargan automáticamente cuando el proceso sale. En algunos casos, por ejemplo, `tc-bpf(8)`, el programa seguirá manteniendo la vida dentro del núcleo incluso después del proceso que cargó el programa. En ese caso, el subsistema tc tiene una referencia al programa eBPF después de que el descriptor de archivos haya sido cerrado por el programa de espacio-usuario. Así, si un programa específico continúa viviendo dentro del núcleo depende de cómo se adjunta más a un subsistema de núcleo dado después de que se cargara a través de `bpf()`.
+Normalmente, un proceso de usuario carga los programas eBPF y estos se descargan automáticamente cuando termina el proceso. En algunos casos, como en `tc-bpf(8)`, el programa permanece en el núcleo después de que termine el proceso que lo cargó. El subsistema `tc` conserva una referencia incluso después de que el programa de espacio de usuario cierre el descriptor. La permanencia del programa en el núcleo depende, por tanto, de cómo se vincule a un subsistema del núcleo después de cargarlo mediante `bpf()`.
 
-Cada programa eBPF es un conjunto de instrucciones que es seguro para ejecutar hasta su finalización. Un verificador de canal determina estadísticamente que el programa eBPF termina y es seguro de ejecutar. Durante la verificación, el kernel aumenta los recuentos de referencia para cada uno de los mapas que utiliza el programa eBPF, de modo que los mapas adjuntos no se pueden eliminar hasta que el programa se descarga.
+Cada programa eBPF es una secuencia de instrucciones que se puede ejecutar de forma segura hasta su conclusión. Un verificador del núcleo determina mediante análisis estático que el programa termina y que es seguro ejecutarlo. Durante la verificación, el núcleo incrementa el contador de referencias de cada mapa utilizado por el programa. Así se impide eliminar esos mapas mientras el programa siga cargado.
 
-Los programas eBPF pueden ser anexados a diferentes eventos. Estos eventos pueden ser la llegada de paquetes de red, eventos de localización, eventos de clasificación por disciplinas de búsqueda de red (para programas eBPF adjuntos a un clasificatorio `tc(8)`), y otros tipos que pueden ser añadidos en el futuro. Un nuevo evento activa la ejecución del programa eBPF, que puede almacenar información sobre el evento en mapas eBPF.
+Los programas eBPF pueden asociarse a distintos eventos, como la llegada de paquetes de red, los eventos de rastreo o los de clasificación de las disciplinas de colas de red (para programas asociados a un clasificador de `tc(8)`). En el futuro podrían añadirse otros tipos de eventos. Cada nuevo evento dispara la ejecución del programa, que puede guardar información sobre el evento en mapas eBPF. Además de almacenar datos, puede invocar un conjunto fijo de funciones auxiliares del núcleo.
 
-El mismo programa eBPF se puede adjuntar a múltiples eventos y diferentes programas eBPF pueden acceder al mismo mapa:
+Un mismo programa eBPF puede asociarse a varios eventos y distintos programas pueden acceder al mismo mapa.
 
 ```
 tracing     tracing    tracing    packet      packet     packet
@@ -65,35 +65,18 @@ event A     event B    event C    on eth0     on eth1    on eth2
 
 ### Argumentos
 
-La operación a realizar por la llamada `bpf()` sistema está determinada por el argumento `cmd`. Cada operación toma un argumento acompañante, proporcionado vía `attr`, que es un puntero a una unión de tipo `bpf_attr` (ver abajo). Los campos y rellenos no utilizados deben ser eliminados antes de la llamada.El argumento `size` es el tamaño del sindicato señalado por `attr`.
+El argumento `cmd` determina la operación que realiza `bpf()`. Cada operación recibe un argumento adicional mediante `attr`, un puntero a una unión de tipo `bpf_attr`. Antes de la llamada, **los campos no utilizados y los bytes de relleno deben ponerse a cero**. El argumento `size` indica el tamaño de la unión a la que apunta `attr`.
 
-El valor proporcionado en `cmd` es uno de los siguientes:
+| Valor de `cmd` | Operación |
+|---|---|
+| `BPF_MAP_CREATE` | Crea un mapa y devuelve un descriptor de archivo que lo identifica. El nuevo descriptor tiene activado automáticamente el cierre al ejecutar otro programa (*close-on-exec*, véase `fcntl(2)`). |
+| `BPF_MAP_LOOKUP_ELEM` | Busca por clave un elemento del mapa indicado y devuelve su valor. |
+| `BPF_MAP_UPDATE_ELEM` | Crea o actualiza un elemento (un par clave-valor) del mapa indicado. |
+| `BPF_MAP_DELETE_ELEM` | Busca por clave un elemento del mapa indicado y lo elimina. |
+| `BPF_MAP_GET_NEXT_KEY` | Busca por clave un elemento del mapa indicado y devuelve la clave del elemento siguiente. |
+| `BPF_PROG_LOAD` | Verifica y carga un programa eBPF y devuelve un nuevo descriptor de archivo asociado al programa. El cierre al ejecutar otro programa se activa automáticamente para ese descriptor (véase `fcntl(2)`). |
 
-`BPF_MAP_CREATE`
-
-: Cree un mapa y devuelva un descriptor de archivos que se refiere al mapa. La indicador descriptor de archivo close-on-exec (véase `fcntl(2)`) está habilitada automáticamente para el nuevo descriptor de archivos.
-
-`BPF_MAP_LOOKUP_ELEM`
-
-: Busque un elemento por clave en un mapa especificado y devuelva su valor.
-
-`BPF_MAP_UPDATE_ELEM`
-
-: Cree o actualice un elemento (parejo de tecla/valor) en un mapa especificado.
-
-`BPF_MAP_DELETE_ELEM`
-
-: Busque y elimine un elemento por clave en un mapa especificado.
-
-`BPF_MAP_GET_NEXT_KEY`
-
-: Busque un elemento por clave en un mapa especificado y devuelva la clave del siguiente elemento.
-
-`BPF_PROG_LOAD`
-
-: Verifica y carga un programa eBPF, devolviendo un nuevo descriptor de archivos asociado con el programa. La indicador descriptor de archivo close-on-exec (véase `fcntl(2)`) está habilitada automáticamente para el nuevo descriptor de archivos.
-
-: El sindicato `bpf_attr` consiste en varias estructuras anónimas que se utilizan por diferentes comandos `bpf()`:
+La unión `bpf_attr` contiene varias estructuras anónimas para los distintos comandos de `bpf()`.
 
 ```
 union bpf_attr {
@@ -160,35 +143,15 @@ union bpf_attr {
 } __attribute__((aligned(8)));
 ```
 
-### mapas eBPF
+### Mapas eBPF
 
-Los mapas son una estructura genérica de datos para el almacenamiento de diferentes tipos de datos. Permiten compartir datos entre los programas del kernel de eBPF, y también entre aplicaciones del kernel y del espacio de usuario.
+Los mapas almacenan datos de diversos tipos y permiten compartirlos tanto entre programas eBPF del núcleo como entre el núcleo y las aplicaciones de espacio de usuario. Los atributos de cada mapa son el tipo, el número máximo de elementos, el tamaño de la clave en bytes y el tamaño del valor en bytes.
 
-Cada tipo de mapa tiene los siguientes atributos:
+Las siguientes funciones envoltorio muestran cómo acceder a los mapas con distintos comandos de `bpf()`. Seleccionan la operación mediante el argumento `cmd`.
 
-•
+#### `BPF_MAP_CREATE`
 
-: Tipo
-
-•
-
-: máximo número de elementos
-
-•
-
-: tamaño clave en bytes
-
-•
-
-: tamaño del valor en bytes
-
-Las siguientes funciones de envoltura demuestran cómo se pueden utilizar varios comandos `bpf()` para acceder a los mapas. Las funciones utilizan el argumento `cmd` para invocar diferentes operaciones.
-
-`BPF_MAP_CREATE`
-
-: El comando `BPF_MAP_CREATE` crea un nuevo mapa, devolviendo un nuevo descriptor de archivos que se refiere al mapa.
-
-:
+El comando `BPF_MAP_CREATE` crea un mapa y devuelve un nuevo descriptor de archivo que hace referencia a él.
 
 ```
 int
@@ -218,25 +181,27 @@ bpf_create_map(enum bpf_map_type map_type,
     
 ```
 
-: El nuevo mapa tiene el tipo especificado por `map_type`, y atributos especificados en `key_size`, `value_size`, y `max_entries`. En caso de éxito, esta operación devuelve un descriptor de archivos. En caso de error, -1 es devuelto y `errno` se establece a `EINVAL`, `EPERM`, o `ENOMEM`.
+`map_type` determina el tipo del nuevo mapa. `key_size`, `value_size` y `max_entries` especifican sus demás atributos. Si la operación tiene éxito, devuelve un descriptor de archivo. Si falla, devuelve `-1` y asigna a `errno` el valor `EINVAL`, `EPERM` o `ENOMEM`.
 
-: Los atributos `key_size` y `value_size` serán utilizados por el verificador durante la carga del programa para comprobar que el programa está llamando **`bpf_map`__elem**() funciones de ayuda con una correctamente inicializada `key` y para comprobar que el programa no accede al elemento de mapa `value` más allá de la especificada `value_size`. Por ejemplo, cuando se crea un mapa con un `key_size` de 8 y el programa
+Durante la carga del programa, el verificador usa `key_size` y `value_size` para comprobar que el programa invoca las funciones auxiliares `bpf_map_*_elem()` con una clave `key` bien inicializada y que los accesos al valor `value` del elemento respetan el límite `value_size`.
+
+Por ejemplo, supóngase que se crea un mapa con `key_size` igual a 8 y que el programa eBPF realiza esta llamada.
 
 ```
 bpf_map_lookup_elem(map_fd, fp - 4)
     
 ```
 
-: el programa será rechazado, ya que la función de ayuda en canal:
+El verificador rechazará el programa. La función auxiliar del núcleo tiene la forma siguiente.
 
 ```
 bpf_map_lookup_elem(map_fd, void *key)
     
 ```
 
-: espera leer 8 bytes desde la ubicación señalada por `key`, pero la `fp - 4` (donde `fp` es la parte superior de la pila) dirección de inicio causará acceso a pilas fuera de límites.
+La función espera leer 8 bytes a partir de la dirección indicada por `key`. Si empieza en `fp - 4`, donde `fp` es la cima de la pila, la lectura se sale de los límites de la pila.
 
-: De manera similar, cuando se crea un mapa con `value_size` de 1 y el programa eBPF contiene :
+Del mismo modo, si se crea un mapa con `value_size` igual a 1 y el programa eBPF contiene las siguientes instrucciones, el verificador lo rechazará.
 
 ```
 value = bpf_map_lookup_elem(...);
@@ -244,9 +209,9 @@ value = bpf_map_lookup_elem(...);
     
 ```
 
-: el programa será rechazado, ya que accede al puntero `value` más allá del límite especificado 1 byte `value_size`.
+El acceso a través de `value` rebasa el límite de un byte fijado por `value_size`.
 
-: Actualmente, se admiten los siguientes valores para `map_type`:
+La página enumera los siguientes valores admitidos para `map_type`.
 
 ```
 enum bpf_map_type {
@@ -304,13 +269,11 @@ enum bpf_map_type {
     
 ```
 
-: `map_type` selecciona una de las implementaciones de mapas disponibles en el núcleo. Para todos los tipos de mapas, los programas eBPF acceden a mapas con las mismas funciones `bpf_map_lookup_elem()` y `bpf_map_update_elem()` helper. A continuación se presentan más detalles de los diferentes tipos de mapa.
+`map_type` selecciona una de las implementaciones de mapas del núcleo. Para todos los tipos, los programas eBPF acceden a los mapas mediante las mismas funciones auxiliares `bpf_map_lookup_elem()` y `bpf_map_update_elem()`. Más adelante se detallan los distintos tipos de mapas.
 
-`BPF_MAP_LOOKUP_ELEM`
+#### `BPF_MAP_LOOKUP_ELEM`
 
-: El comando `BPF_MAP_LOOKUP_ELEM` busca un elemento con un `key` dado en el mapa a que se refiere el descriptor de ficheros `fd`.
-
-:
+`BPF_MAP_LOOKUP_ELEM` busca el elemento con clave `key` en el mapa identificado por el descriptor de archivo `fd`.
 
 ```
 int
@@ -332,15 +295,11 @@ bpf_lookup_elem(int fd, const void *key, void *value)
     
 ```
 
-: Si se encuentra un elemento, la operación devuelve cero y almacena el valor del elemento en `value`, que debe apuntar a un búfer de `value_size` bytes.
+Si lo encuentra, devuelve cero y guarda el valor del elemento en la dirección indicada por `value`, que debe apuntar a un búfer de `value_size` bytes. Si no lo encuentra, devuelve `-1` y asigna `ENOENT` a `errno`.
 
-: Si no se encuentra ningún elemento, la operación vuelve a -1 y establece `errno` a `ENOENT`.
+#### `BPF_MAP_UPDATE_ELEM`
 
-`BPF_MAP_UPDATE_ELEM`
-
-: El comando `BPF_MAP_UPDATE_ELEM` crea o actualiza un elemento con un `key/value` dado en el mapa a que se refiere el descriptor de ficheros `fd`.
-
-:
+`BPF_MAP_UPDATE_ELEM` crea o actualiza el elemento con el par clave-valor indicado en el mapa identificado por `fd`.
 
 ```
 int
@@ -366,27 +325,17 @@ bpf_update_elem(int fd, const void *key, const void *value,
     
 ```
 
-: El argumento `flags` debe especificarse como uno de los siguientes:
+El argumento `flags` debe tomar uno de los valores siguientes.
 
-`BPF_ANY`
+- `BPF_ANY` crea un elemento nuevo o actualiza uno existente.
+- `BPF_NOEXIST` crea el elemento solo si todavía no existe.
+- `BPF_EXIST` actualiza un elemento existente.
 
-: Cree un nuevo elemento o actualice un elemento existente.
+Si la operación tiene éxito, devuelve cero. Si falla, devuelve `-1` y asigna a `errno` el valor `EINVAL`, `EPERM`, `ENOMEM` o `E2BIG`. El error `E2BIG` indica que el número de elementos ha alcanzado el límite `max_entries` fijado al crear el mapa. Si `flags` vale `BPF_NOEXIST` y la clave `key` ya existe, se obtiene `EEXIST`. Si `flags` vale `BPF_EXIST` y la clave no existe, se obtiene `ENOENT`.
 
-`BPF_NOEXIST`
+#### `BPF_MAP_DELETE_ELEM`
 
-: Cree un nuevo elemento sólo si no existiera.
-
-`BPF_EXIST`
-
-: Actualizar un elemento existente.
-
-: En caso de éxito, la operación devuelve cero. En error, -1 es devuelto y `errno` se establece a `EINVAL`, `EPERM`, `ENOMEM`, o `E2BIG`. `E2BIG` indica que el número de elementos en el mapa alcanzó el límite `max_entries` especificado en el tiempo de creación del mapa. `EEXIST` será devuelto si `flags` especifica `BPF_NOEXIST` y el elemento con `key` ya existe en el mapa. `ENOENT` será devuelto si `flags` especifica `BPF_EXIST` y el elemento con `key` no existe en el mapa.
-
-`BPF_MAP_DELETE_ELEM`
-
-: El comando `BPF_MAP_DELETE_ELEM` elimina el elemento cuya clave es `key` del mapa a que se refiere el descriptor de ficheros `fd`.
-
-:
+`BPF_MAP_DELETE_ELEM` elimina el elemento con clave `key` del mapa identificado por `fd`.
 
 ```
 int
@@ -406,13 +355,11 @@ bpf_delete_elem(int fd, const void *key)
     
 ```
 
-: En caso de éxito, se devuelve cero. Si el elemento no se encuentra, -1 es devuelto y `errno` se establece a `ENOENT`.
+Si la operación tiene éxito, devuelve cero. Si no encuentra el elemento, devuelve `-1` y asigna `ENOENT` a `errno`.
 
-`BPF_MAP_GET_NEXT_KEY`
+#### `BPF_MAP_GET_NEXT_KEY`
 
-: El comando `BPF_MAP_GET_NEXT_KEY` busca un elemento por `key` en el mapa a que se refiere el descriptor de fichero `fd` y establece el puntero `next_key` a la clave del siguiente elemento.
-
-:
+`BPF_MAP_GET_NEXT_KEY` busca la clave `key` en el mapa identificado por `fd` y entrega la clave del elemento siguiente a través de `next_key`.
 
 ```
 int
@@ -434,81 +381,49 @@ bpf_get_next_key(int fd, const void *key, void *next_key)
     
 ```
 
-: Si `key` se encuentra, la operación devuelve cero y establece el `next_key` puntero a la clave del siguiente elemento. Si `key` no se encuentra, la operación devuelve cero y establece la `next_key` puntero a la clave del primer elemento. Si `key` es el último elemento, -1 es devuelto y `errno` está listo `ENOENT`. Otros posibles `errno` valores `ENOMEM`, `EFAULT`, `EPERM`, y `EINVAL`. Este método se puede utilizar para iterar sobre todos los elementos del mapa.
+- Si encuentra `key` y hay otro elemento a continuación, devuelve cero y entrega la clave del elemento siguiente en `next_key`.
+- Si no encuentra `key`, devuelve cero y entrega la clave del primer elemento en `next_key`.
+- Si `key` corresponde al último elemento, devuelve `-1` y asigna `ENOENT` a `errno`.
 
-`close(map_fd)`
+Otros valores posibles de `errno` son `ENOMEM`, `EFAULT`, `EPERM` y `EINVAL`. Este método permite recorrer todos los elementos del mapa.
 
-: Eliminar el mapa a que se refiere el descriptor de archivos `map_fd`. Cuando el programa de usuario-espacio que creó una salida de mapa, todos los mapas se eliminarán automáticamente (pero ver `NOTES`).
+#### `close(map_fd)`
 
-### Tipos de mapa de eBPF
+Elimina el mapa al que se refiere el descriptor de archivo `map_fd`. Al terminar el programa de espacio de usuario que creó el mapa, todos los mapas se eliminarán automáticamente (véase, no obstante, **Notas**).
 
-Se admiten los siguientes tipos de mapas:
+### Tipos de mapas eBPF
 
-`BPF_MAP_TYPE_HASH`
+Se admiten los tipos de mapas que se describen a continuación.
 
-: Los mapas de mesa de hash tienen las siguientes características:
+#### `BPF_MAP_TYPE_HASH`
 
-•
+Los mapas basados en tablas hash están optimizados para la búsqueda rápida.
 
-: Los mapas son creados y destruidos por programas de espacio-usuario. Tanto los programas de usuario-espacio como los de eBPF pueden realizar búsquedas, actualizaciones y operaciones de eliminación.
+- Los programas de espacio de usuario crean y destruyen los mapas. Tanto estos programas como los programas eBPF pueden buscar, actualizar y eliminar elementos.
+- El núcleo se encarga de reservar y liberar la memoria de los pares clave-valor.
+- Cuando se alcanza `max_entries`, la función auxiliar `map_update_elem()` falla al intentar insertar un elemento nuevo. Este límite impide que los programas eBPF agoten la memoria.
+- `map_update_elem()` sustituye los elementos existentes de forma atómica.
 
-•
+#### `BPF_MAP_TYPE_ARRAY`
 
-: El núcleo se encarga de asignar y liberar pares clave/valor.
+Los mapas de tipo vector se optimizan para que la búsqueda sea lo más rápida posible. En el futuro, el verificador o el compilador JIT podría reconocer operaciones `lookup()` con clave constante y sustituirlas por un puntero constante. Incluso si la clave varía, se puede optimizar el acceso mediante aritmética directa de punteros, ya que los punteros y `value_size` permanecen constantes durante toda la vida del programa eBPF. Así, el verificador o el compilador JIT podría insertar en línea el cuerpo de `array_map_lookup_elem()` sin impedir el acceso simultáneo al mapa desde el espacio de usuario.
 
-•
+- Al inicializar el vector se reserva espacio para todos los elementos y se les asigna el valor cero.
+- La clave es un índice del vector y debe ocupar exactamente cuatro bytes.
+- `map_delete_elem()` falla con `EINVAL` porque no se pueden eliminar elementos.
+- `map_update_elem()` sustituye los elementos de forma **no atómica**. Para actualizaciones atómicas se debe emplear una tabla hash. Hay un caso especial en los vectores. La función atómica intrínseca `__sync_fetch_and_add()` se puede aplicar a contadores atómicos de 32 y 64 bits. Puede actuar sobre el valor completo si representa un único contador o sobre cada contador por separado si el valor es una estructura con varios contadores. Es frecuente usarla para agrupar y contabilizar eventos.
 
-: El ayudante `map_update_elem()` no insertará nuevo elemento cuando se alcance el límite `max_entries`. (Esto asegura que los programas eBPF no pueden agotar la memoria.)
+Entre los usos de estos mapas figuran los siguientes.
 
-•
+- Conservar variables «globales» de eBPF. En un vector de un solo elemento con clave (índice) 0, el valor contiene un conjunto de variables «globales» que permite mantener el estado entre eventos.
+- Agrupar eventos de rastreo en un número fijo de categorías.
+- Contabilizar eventos de red, como el número y el tamaño de los paquetes.
 
-: `map_update_elem()` reemplaza los elementos existentes atópicamente.
+#### `BPF_MAP_TYPE_PROG_ARRAY` (desde Linux 4.2)
 
-: Los mapas de mesa de hash están optimizados para la velocidad de búsqueda.
+Un vector de programas es un mapa de tipo vector cuyos valores solo contienen descriptores de archivo que hacen referencia a otros programas eBPF. Tanto `key_size` como `value_size` deben ser exactamente de cuatro bytes. Este mapa se usa junto con la función auxiliar `bpf_tail_call()`.
 
-`BPF_MAP_TYPE_ARRAY`
-
-: Los mapas de Array tienen las siguientes características:
-
-•
-
-: Optimizado para una búsqueda más rápida posible. En el futuro el verificador/`JIT` compilador puede reconocer `lookup()` operaciones que emplean una clave constante y optimizarla en puntero constante. Es posible optimizar una clave no constante en aritmética puntero directo, ya que los punteros y `value_size` son constantes para la vida del programa eBPF. En otras palabras, `array_map_lookup_elem()` puede ser 'inlineado' por el verificador/`JIT` mientras preserva el acceso simultáneo a este mapa desde el espacio de usuario.
-
-•
-
-: Todos los elementos de array pre-alocados y cero inicializados en tiempo init
-
-•
-
-: La clave es un índice de matriz, y debe ser exactamente cuatro bytes.
-
-•
-
-: `map_delete_elem()` falla con el error `EINVAL`, ya que los elementos no se pueden eliminar.
-
-•
-
-: `map_update_elem()` reemplaza elementos en una forma `nonatomic`; para actualizaciones atómicas, se debe utilizar un mapa de tabla de hash. Sin embargo hay un caso especial que también puede ser utilizado con arrays: el atómico incorporado `__sync_fetch_and_add()` puede ser utilizado en 32 y 64 bits atomic counters. Por ejemplo, se puede aplicar en el valor entero si representa un contador único, o en caso de múltiples Esto es muy a menudo útil para la agregación y contabilidad de eventos.
-
-: Entre los usos para los mapas de arrays se encuentran los siguientes:
-
-•
-
-: Como variables "global" eBPF: una matriz de elemento 1 cuya clave es (index) 0 y donde el valor es una colección de variables "global" que los programas eBPF pueden utilizar para mantener el estado entre eventos.
-
-•
-
-: Agregar eventos de localización en un conjunto fijo de cubos.
-
-•
-
-: Contabilidad de eventos de networking, por ejemplo, número de paquetes y tamaños de paquetes.
-
-`BPF_MAP_TYPE_PROG_ARRAY` (desde Linux 4.2)
-
-: Un mapa de array de programa es un tipo especial de mapa de array cuyos valores de mapa contienen sólo descriptores de archivos que se refieren a otros programas de eBPF. Así, tanto el `key_size` como `value_size` deben ser exactamente cuatro bytes. Este mapa se utiliza junto con el ayudante `bpf_tail_call()`.
-
-: Esto significa que un programa eBPF con un mapa de matriz de programa adjunto a él puede llamar desde el lado del kernel en:
+Un programa eBPF que tenga asociado un vector de programas puede invocar desde el núcleo la siguiente función.
 
 ```
 void bpf_tail_call(void *context, void *prog_map,
@@ -517,15 +432,15 @@ void bpf_tail_call(void *context, void *prog_map,
     
 ```
 
-: y por lo tanto, reemplazar su propio flujo de programa con el del programa en el array de programa dado, si está presente. Esto puede ser considerado como una especie de tabla de saltos a un programa diferente de eBPF. El programa invocado entonces reutilizará la misma pila. Cuando se ha realizado un salto en el nuevo programa, ya no volverá al viejo programa.
+Si hay un programa en la posición indicada del vector, su flujo de ejecución sustituye al del programa actual. El vector actúa como una tabla de saltos a otros programas eBPF. El programa invocado reutiliza la misma pila. Una vez efectuado el salto, la ejecución no vuelve al programa anterior.
 
-: Si no se encuentra ningún programa eBPF en el índice dado del array de programa (porque la ranura del mapa no contiene un descriptor de archivo de programa válido, el índice de búsqueda/llave especificado está fuera de límites, o el límite de 32 llamadas anidadas ha sido excedido), la ejecución continúa con el programa actual eBPF. Esto se puede utilizar como un paso de caída para casos predeterminados.
+La ejecución continúa en el programa actual si la posición no contiene un descriptor de programa válido, si el índice o clave está fuera de los límites del vector o si se ha superado el límite de 32 llamadas anidadas. Esto permite tratar los casos predeterminados en el código que sigue a la llamada.
 
-: Un mapa de array de programa es útil, por ejemplo, en la localización o en la red, para manejar llamadas o protocolos individuales del sistema en sus propios subprogramas y utilizar sus identificadores como índice de mapa individual. Este enfoque puede resultar en beneficios de rendimiento, y también hace posible superar el límite máximo de instrucción de un solo programa de EBPF. En entornos dinámicos, un daemon del espacio-usuario podría sustituir atómicos subprogramas individuales en las políticas de ejecución para cambiar el tiempo completo con nuevas conductas.
+En el rastreo o el procesamiento de red, por ejemplo, puede dedicarse un subprograma a cada llamada al sistema o protocolo y usar su identificador como índice del mapa. Esta organización puede mejorar el rendimiento y permite superar el límite de instrucciones de un solo programa eBPF. En entornos dinámicos, un demonio de espacio de usuario podría sustituir de forma atómica subprogramas concretos por versiones nuevas durante la ejecución para modificar el comportamiento general, por ejemplo, ante un cambio de las políticas globales.
 
-### eBPF programs
+### Programas eBPF
 
-El comando `BPF_PROG_LOAD` se utiliza para cargar un programa eBPF en el núcleo. El valor de retorno de este comando es un nuevo descriptor de archivos asociado con este programa eBPF.
+El comando `BPF_PROG_LOAD` carga un programa eBPF en el núcleo y devuelve un nuevo descriptor de archivo asociado al programa.
 
 ```
 char bpf_log_buf[LOG_BUF_SIZE];
@@ -559,9 +474,7 @@ bpf_prog_load(enum bpf_prog_type type,
 }
 ```
 
-`prog_type` es uno de los tipos de programas disponibles:
-
-:
+`prog_type` selecciona uno de los tipos de programa disponibles.
 
 ```
 enum bpf_prog_type {
@@ -619,53 +532,32 @@ enum bpf_prog_type {
     
 ```
 
-Para más detalles de los tipos de programas de eBPF, consulte a continuación.
+Más adelante se detallan los tipos de programas eBPF. Los restantes campos de `bpf_attr` se establecen del modo siguiente.
 
-Los campos restantes de `bpf_attr` se establecen como sigue:
+| Campo | Contenido |
+|---|---|
+| `insns` | Vector de instrucciones de tipo `struct bpf_insn`. |
+| `insn_cnt` | Número de instrucciones del programa al que apunta `insns`. |
+| `license` | Cadena que identifica la licencia. Para invocar funciones auxiliares marcadas como `gpl_only`, la licencia debe ser compatible con la GPL. Se aplican las mismas reglas que a los módulos del núcleo, por lo que también se admiten licencias duales como «Dual BSD/GPL». |
+| `log_buf` | Puntero a un búfer reservado por quien hace la llamada. En él, el verificador del núcleo puede guardar el registro de verificación. El autor del programa puede consultar esta cadena de varias líneas para entender por qué el verificador concluyó que el programa eBPF era inseguro. El formato de salida puede cambiar en cualquier momento a medida que evolucione el verificador. |
+| `log_size` | Tamaño del búfer al que apunta `log_buf`. Si no caben todos los mensajes del verificador, se devuelve `-1` y se asigna `ENOSPC` a `errno`. |
+| `log_level` | Nivel de detalle de los mensajes del verificador. Con el valor cero no se genera un registro. En ese caso, `log_buf` debe ser un puntero nulo y `log_size` debe valer cero. |
 
-•
+Al aplicar `close(2)` al descriptor que devolvió `BPF_PROG_LOAD` se descarga el programa eBPF (véase, no obstante, **Notas**).
 
-: `insns` es una matriz de instrucciones `struct bpf_insn`.
+Los programas eBPF pueden acceder a los mapas para intercambiar datos entre sí y con programas de espacio de usuario. Por ejemplo, pueden procesar eventos como los de kprobe o la llegada de paquetes y almacenar sus datos en un mapa para que un programa de espacio de usuario los recupere después. En sentido inverso, un programa de espacio de usuario puede usar el mapa para configurar el programa eBPF. Escribe valores que el programa eBPF consulta para modificar su comportamiento durante la ejecución.
 
-•
+### Tipos de programas eBPF
 
-: `insn_cnt` es el número de instrucciones en el programa a que se refiere `insns`.
+El tipo de programa eBPF (`prog_type`) determina qué funciones auxiliares del núcleo puede invocar. También determina el formato de la entrada o contexto, `struct bpf_context`, el bloque de datos que recibe el programa eBPF como primer argumento.
 
-•
+Por ejemplo, los conjuntos de funciones auxiliares de un programa de rastreo y de un filtro de socket pueden coincidir en parte, pero no son idénticos. Asimismo, la entrada de un programa de rastreo es un conjunto de valores de registros, mientras que la de un filtro de socket es un paquete de red. En el futuro podrían ampliarse las funciones disponibles para cada tipo de programa.
 
-: `license` es una cadena de licencia, que debe ser `GPL` compatible para llamar funciones de ayuda marcadas `gpl_only`. (Las reglas de licencia son las mismas que para módulos de kernel, de modo que también se puedan utilizar licencias duales, como "Dual `BSD`/`GPL`".)
+La página recoge los siguientes tipos admitidos.
 
-•
+**`BPF_PROG_TYPE_SOCKET_FILTER`** (desde Linux 3.19)
 
-: `log_buf` es un puntero a un buffer alfamado en el que el verificador en el canal puede almacenar el registro de verificación. Este registro es una cadena multilínea que puede ser verificada por el autor del programa para entender cómo llegó el verificador a la conclusión de que el programa eBPF es inseguro. El formato de la salida puede cambiar en cualquier momento a medida que el verificador evoluciona.
-
-•
-
-: `log_size` tamaño del búfer apuntado por `log_buf`. Si el tamaño del búfer no es lo suficientemente grande para almacenar todos los mensajes verificadores, -1 es devuelto y `errno` se establece a `ENOSPC`.
-
-•
-
-: `log_level` verbosity level of the verifier. Un valor de cero significa que el verificador no proporcionará un registro; en este caso, `log_buf` debe ser un puntero null, y `log_size` debe ser cero.
-
-Aplicando `close(2)` al descriptor de archivos devuelto por `BPF_PROG_LOAD` descargará el programa eBPF (pero ver `NOTES`).
-
-Los mapas son accesibles desde programas eBPF y se utilizan para intercambiar datos entre programas eBPF y entre programas eBPF y programas de usuario-espacio. Por ejemplo, los programas eBPF pueden procesar varios eventos (como kprobe, paquetes) y almacenar sus datos en un mapa, y los programas de usuario-espacio pueden buscar datos del mapa. Por el contrario, los programas de usuario-espacio pueden usar un mapa como mecanismo de configuración, populando el mapa con valores revisados
-
-### Tipos de programa de eBPF
-
-El tipo de programa eBPF (`prog_type`) determina el subconjunto de funciones de ayuda del kernel que el programa puede llamar. El tipo de programa también determina la entrada del programa (contexto) – el formato de `struct bpf_context` (que es el bloque de datos que se pasa al programa eBPF como primer argumento).
-
-Por ejemplo, un programa de localización no tiene exactamente el mismo subconjunto de funciones de ayudador como un programa de filtro socket (aunque pueden tener algunos ayudantes en común). De igual manera, la entrada (contexto) para un programa de localización es un conjunto de valores de registro, mientras que para un filtro socket es un paquete de red.
-
-El conjunto de funciones disponibles para los programas de eBPF de un tipo determinado puede aumentar en el futuro.
-
-Se admiten los siguientes tipos de programas:
-
-`BPF_PROG_TYPE_SOCKET_FILTER` (desde Linux 3.19)
-
-: Actualmente, el conjunto de funciones para `BPF_PROG_TYPE_SOCKET_FILTER` es:
-
-:
+El conjunto de funciones que se indica para `BPF_PROG_TYPE_SOCKET_FILTER` es el siguiente.
 
 ```
 bpf_map_lookup_elem(map_fd, void *key)
@@ -680,25 +572,17 @@ bpf_map_delete_elem(map_fd, void *key)
     
 ```
 
-: El argumento `bpf_context` es un puntero a `struct __sk_buff`.
+El argumento `bpf_context` es un puntero a `struct __sk_buff`.
 
-`BPF_PROG_TYPE_KPROBE` (desde Linux 4.1)
-
-: [Que se documente]
-
-`BPF_PROG_TYPE_SCHED_CLS` (desde Linux 4.1)
-
-: [Que se documente]
-
-`BPF_PROG_TYPE_SCHED_ACT` (desde Linux 4.1)
-
-: [Que se documente]
+- `BPF_PROG_TYPE_KPROBE` (desde Linux 4.1) queda pendiente de documentación en el original.
+- `BPF_PROG_TYPE_SCHED_CLS` (desde Linux 4.1) queda pendiente de documentación en el original.
+- `BPF_PROG_TYPE_SCHED_ACT` (desde Linux 4.1) queda pendiente de documentación en el original.
 
 ### Eventos
 
-Una vez que se carga un programa, se puede adjuntar a un evento. Varios subsistemas de núcleo tienen diferentes maneras de hacerlo.
+Una vez cargado un programa, se puede asociar a un evento. Cada subsistema del núcleo dispone de sus propios mecanismos para hacerlo.
 
-Desde Linux 3.19, la siguiente llamada adjuntará el programa `prog_fd` a socket `sockfd`, que fue creada por una llamada anterior a `socket(2)`:
+Desde Linux 3.19, la siguiente llamada asocia el programa identificado por `prog_fd` al socket `sockfd`, creado previamente con `socket(2)`.
 
 ```
 setsockopt(sockfd, SOL_SOCKET, SO_ATTACH_BPF,
@@ -706,7 +590,7 @@ setsockopt(sockfd, SOL_SOCKET, SO_ATTACH_BPF,
            &prog_fd, sizeof(prog_fd));
 ```
 
-Desde Linux 4.1, la siguiente llamada puede ser utilizada para adjuntar el programa eBPF a que se refiere el descriptor de archivos `prog_fd` a un descriptor de archivos de eventos de perf, `event_fd`, que fue creado por una llamada anterior a `perf_event_open(2)`:
+Desde Linux 4.1, esta otra llamada permite asociar el programa eBPF identificado por el descriptor `prog_fd` al descriptor de evento de perf `event_fd`, creado previamente con `perf_event_open(2)`.
 
 ```
 ioctl(event_fd, PERF_EVENT_IOC_SET_BPF, prog_fd);
@@ -714,71 +598,26 @@ ioctl(event_fd, PERF_EVENT_IOC_SET_BPF, prog_fd);
 
 ## Valor de retorno
 
-Para una llamada exitosa, el valor de retorno depende de la operación:
+En caso de éxito, `BPF_MAP_CREATE` devuelve el nuevo descriptor de archivo asociado al mapa eBPF y `BPF_PROG_LOAD` devuelve el nuevo descriptor asociado al programa eBPF. Todos los demás comandos devuelven cero.
 
-`BPF_MAP_CREATE`
-
-: El nuevo descriptor de archivos asociado con el mapa de eBPF.
-
-`BPF_PROG_LOAD`
-
-: El nuevo descriptor de archivos asociado con el programa eBPF.
-
-Todos los demás comandos
-
-: Cero.
-
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve `-1` y se asigna a `errno` el valor que indica la causa.
 
 ## Errores
 
-`E2BIG`
-
-: El programa eBPF es demasiado grande o un mapa alcanzó el límite `max_entries` (número máximo de elementos).
-
-`EACCES`
-
-: Para `BPF_PROG_LOAD`, aunque todas las instrucciones del programa son válidas, el programa ha sido rechazado porque se consideró inseguro. Esto puede ser porque pudo haber accedido a una región de memoria no autorizada o a una pila/registrado no inicializada o porque las restricciones de la función no coinciden con los tipos reales o porque hubo un acceso de memoria mal alineado. En este caso, se recomienda llamar a `bpf()` nuevamente con `log_level = 1` y examinar la razón específica `log_buf`
-
-`EAGAIN`
-
-: Para `BPF_PROG_LOAD`, indica que se bloquean los recursos necesarios. Esto sucede cuando el verificador detecta señales pendientes mientras está comprobando la validez del programa bpf. En este caso, llame a `bpf()` nuevamente con los mismos parámetros.
-
-`EBADF`
-
-: `fd` no es un descriptor de archivos abierto.
-
-`EFAULT`
-
-: Uno de los punteros (`key` o `value` o `log_buf` o `insns`) está fuera del espacio de dirección accesible.
-
-`EINVAL`
-
-: El valor especificado en `cmd` no es reconocido por este kernel.
-
-`EINVAL`
-
-: Para `BPF_MAP_CREATE`, ya sea `map_type` o atributos son inválidos.
-
-`EINVAL`
-
-: Para **`BPF_MAP`_*_ELEM** comandos, algunos de los campos de `union bpf_attr` que no son utilizados por este comando no se establecen a cero.
-
-`EINVAL`
-
-: Para `BPF_PROG_LOAD`, indica un intento de cargar un programa inválido. Los programas eBPF pueden considerarse inválidos debido a instrucciones no reconocidas, el uso de campos reservados, salta fuera de rango, bucles infinitos o llamadas de funciones desconocidas.
-
-`ENOENT`
-
-: Para `BPF_MAP_LOOKUP_ELEM` o `BPF_MAP_DELETE_ELEM`, indica que el elemento con el `key` dado no fue encontrado.
-
-`ENOMEM`
-
-: No puede asignar suficiente memoria.
-
-`EPERM`
-
-: La llamada se hizo sin privilegio suficiente (sin la capacidad `CAP_SYS_ADMIN`).
+| Error | Causa |
+|---|---|
+| `E2BIG` | El programa eBPF es demasiado grande o un mapa ha alcanzado el número máximo de elementos, `max_entries`. |
+| `EACCES` | En `BPF_PROG_LOAD`, aunque todas las instrucciones son válidas, el verificador ha rechazado el programa por considerarlo inseguro. Entre las causas posibles figuran un acceso a una zona de memoria prohibida, a una posición de pila o a un registro sin inicializar, una incompatibilidad entre las restricciones de una función y los tipos reales o un acceso a memoria mal alineado. Se recomienda repetir la llamada a `bpf()` con `log_level = 1` y consultar en `log_buf` el motivo concreto indicado por el verificador. |
+| `EAGAIN` | En `BPF_PROG_LOAD`, los recursos necesarios están bloqueados. Esto sucede cuando el verificador detecta señales pendientes mientras comprueba la validez del programa. Basta con volver a llamar a `bpf()` con los mismos parámetros. |
+| `EBADF` | `fd` no es un descriptor de archivo abierto. |
+| `EFAULT` | Alguno de los punteros `key`, `value`, `log_buf` o `insns` queda fuera del espacio de direcciones accesible. |
+| `EINVAL` | Este núcleo no reconoce el valor de `cmd`. |
+| `EINVAL` | En `BPF_MAP_CREATE`, el tipo `map_type` o los atributos no son válidos. |
+| `EINVAL` | En los comandos `BPF_MAP_*_ELEM`, alguno de los campos de `union bpf_attr` que el comando no usa tiene un valor distinto de cero. |
+| `EINVAL` | En `BPF_PROG_LOAD`, se intentó cargar un programa no válido. Puede deberse a instrucciones desconocidas, uso de campos reservados, saltos fuera de rango, bucles infinitos o llamadas a funciones desconocidas. |
+| `ENOENT` | En `BPF_MAP_LOOKUP_ELEM` o `BPF_MAP_DELETE_ELEM`, no se encontró el elemento con la clave `key` indicada. |
+| `ENOMEM` | No se puede reservar suficiente memoria. |
+| `EPERM` | Se hizo la llamada sin privilegios suficientes (sin la capacidad `CAP_SYS_ADMIN`). |
 
 ## Estándares
 
@@ -790,87 +629,38 @@ Linux 3.18.
 
 ## Notas
 
-Antes de Linux 4.4, todos los comandos `bpf()` requieren que el callador tenga la capacidad `CAP_SYS_ADMIN`. Desde Linux 4.4 en adelante, un usuario no privilegiado puede crear programas limitados de tipo `BPF_PROG_TYPE_SOCKET_FILTER` y mapas asociados. Sin embargo, no pueden almacenar punteros del núcleo dentro de los mapas y se limitan actualmente a las siguientes funciones de ayuda:
+Antes de Linux 4.4, todos los comandos de `bpf()` exigían la capacidad `CAP_SYS_ADMIN`. A partir de Linux 4.4, un usuario sin privilegios puede crear programas de tipo `BPF_PROG_TYPE_SOCKET_FILTER` con ciertas limitaciones y sus mapas asociados. No puede almacenar punteros del núcleo en los mapas y, según esta edición, solo dispone de las funciones auxiliares `get_random`, `get_smp_processor_id`, `tail_call` y `ktime_get_ns`.
 
-•
+Se puede bloquear el acceso sin privilegios escribiendo el valor 1 en `/proc/sys/kernel/unprivileged_bpf_disabled`.
 
-: `get_random`
+Los procesos pueden compartir objetos eBPF (mapas y programas). Tras `fork(2)`, por ejemplo, el proceso hijo hereda descriptores de archivo que hacen referencia a los mismos objetos eBPF. Estos descriptores también se pueden transferir a través de sockets de dominio UNIX y duplicar de la forma habitual con `dup(2)` y llamadas similares. Un objeto eBPF solo se libera después de que se hayan cerrado todos los descriptores que hacen referencia a él.
 
-•
+Los programas eBPF se pueden escribir en un subconjunto de C que `clang` compila a código de bytes eBPF. El subconjunto que describe la página omite, entre otras características, los bucles, las variables globales, las funciones con número variable de argumentos, los números en coma flotante y el paso de estructuras como argumentos de funciones. Los archivos `samples/bpf/*_kern.c` del árbol de fuentes del núcleo contienen ejemplos.
 
-: `get_smp_processor_id`
+El núcleo incluye un compilador en tiempo de ejecución (JIT) que traduce el código de bytes eBPF a código máquina nativo para mejorar el rendimiento. Antes de Linux 4.15, la compilación JIT estaba desactivada por omisión. Se podía controlar escribiendo en `/proc/sys/net/core/bpf_jit_enable` una cadena con uno de los siguientes enteros.
 
-•
+| Valor | Efecto |
+|---|---|
+| `0` | Desactiva la compilación JIT (valor predeterminado). |
+| `1` | Compilación normal. |
+| `2` | Modo de depuración. Los códigos de operación generados se vuelcan en hexadecimal en el registro del núcleo. Después se pueden desensamblar mediante el programa `tools/net/bpf_jit_disasm.c` incluido en el árbol de fuentes del núcleo. |
 
-: `tail_call`
+Desde Linux 4.15 se puede configurar el núcleo con `CONFIG_BPF_JIT_ALWAYS_ON`. En ese caso, el compilador JIT está siempre activo y `bpf_jit_enable` se inicializa a 1 y no se puede modificar. Esta opción se incorporó para mitigar uno de los ataques de Spectre contra el intérprete BPF.
 
-•
+La página enumera las siguientes arquitecturas con compilador JIT para eBPF. La última columna recoge las versiones que el original indica también para cBPF.
 
-: `ktime_get_ns`
-
-El acceso no privilegiado puede bloquearse escribiendo el valor 1 al archivo `/proc/sys/kernel/unprivileged_bpf_disabled`.
-
-Los objetos eBPF (mapas y programas) pueden ser compartidos entre procesos. Por ejemplo, después de `fork(2)`, el niño hereda descriptores de archivos que se refieren a los mismos objetos de EBPF. Además, descriptores de archivos que se refieren a objetos de eBPF pueden ser transferidos `UNIX` dominio sockets. Descriptores de archivos que se refieren a objetos de eBPF pueden ser duplicados de la manera habitual, utilizando `dup(2)` y llamadas similares. Un objeto eBPF se desalocó sólo después de que todos los descriptores de archivos que se refieren al objeto hayan sido cerrados.
-
-Los programas eBPF pueden ser escritos en una C restringida que se compila (utilizando el compilador `clang`) en eBPF bytecode. Se omiten varias características de esta C restringida, como bucles, variables globales, funciones variadicas, números de puntos flotantes y estructuras de paso como argumentos de función. Algunos ejemplos se pueden encontrar en los archivos `samples/bpf/`_kern.c* en el árbol fuente del núcleo.
-
-El núcleo contiene un compilador de tiempo justo (`JIT`) que traduce el bytecode eBPF en código de máquina nativo para un mejor rendimiento. Antes de Linux 4.15, el compilador `JIT` está deshabilitado por defecto, pero su operación puede ser controlada por escribir una de las siguientes cadenas de enteros al archivo `/proc/sys/net/core/bpf_jit_enable`:
-
-`0`
-
-: Desactivar `JIT` compilacion (por defecto).
-
-`1`
-
-: Compilación normal.
-
-`2`
-
-: Modo de depuración. Los ocódigos generados se depositan en hexadecimal en el registro del núcleo. Estos occódigos pueden entonces ser desmontados utilizando el programa `tools/net/bpf_jit_disasm.c` proporcionado en el árbol fuente del núcleo.
-
-Desde Linux 4.15, el núcleo puede configurarse con la opción `CONFIG_BPF_JIT_ALWAYS_ON`. En este caso, el compilador `JIT` siempre está habilitado, y el `bpf_jit_enable` se inicializa a 1 y es inmutable. (Esta opción de configuración del kernel se proporcionó como una mitigación para uno de los ataques de Spectre contra el intérprete `BPF`.)
-
-El compilador `JIT` para eBPF está disponible actualmente para las siguientes arquitecturas:
-
-•
-
-: x86-64 (desde Linux 3.18; cBPF desde Linux 3.0);
-
-•
-
-: `ARM32` (desde Linux 3.18; cBPF desde Linux 3.4);
-
-•
-
-: `SPARC` 32 (desde Linux 3.18; cBPF desde Linux 3.5);
-
-•
-
-: `ARM`64 (since Linux 3.18);
-
-•
-
-: s390 (desde Linux 4.1; cBPF desde Linux 3.7);
-
-•
-
-: PowerPC 64 (desde Linux 4.8; cBPF desde Linux 3.1);
-
-•
-
-: `SPARC` 64 (desde Linux 4.12);
-
-•
-
-: x86-32 (desde Linux 4.18);
-
-•
-
-: `MIPS` 64 (desde Linux 4.18; cBPF desde Linux 3.16);
-
-•
-
-: riscv (desde Linux 5.1).
+| Arquitectura | eBPF desde Linux | cBPF desde Linux |
+|---|---|---|
+| x86-64 | 3.18 | 3.0 |
+| ARM32 | 3.18 | 3.4 |
+| SPARC 32 | 3.18 | 3.5 |
+| ARM-64 | 3.18 | — |
+| s390 | 4.1 | 3.7 |
+| PowerPC 64 | 4.8 | 3.1 |
+| SPARC 64 | 4.12 | — |
+| x86-32 | 4.18 | — |
+| MIPS 64 | 4.18 | 3.16 |
+| riscv | 5.1 | — |
 
 ## Ejemplos
 
@@ -981,10 +771,10 @@ main(int argc, char *argv[])
 }
 ```
 
-Algunos códigos de trabajo completos se pueden encontrar en el directorio `samples/bpf` en el árbol fuente del núcleo.
+En el directorio `samples/bpf` del árbol de fuentes del núcleo se pueden encontrar ejemplos completos y funcionales.
 
 ## Véase también
 
 `seccomp(2)`, `bpf-helpers(7)`, `socket(7)`, `tc(8)`, `tc-bpf(8)`
 
-Tanto clásica como extendida `BPF` se explican en el archivo fuente del núcleo `Documentation/networking/filter.rst`.
+El archivo `Documentation/networking/filter.rst` del árbol de fuentes del núcleo explica tanto BPF clásico como BPF extendido.
