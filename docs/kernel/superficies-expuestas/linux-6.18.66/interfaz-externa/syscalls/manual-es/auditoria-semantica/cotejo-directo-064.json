@@ -1,0 +1,46 @@
+{
+  "id": "CD-20261220-064",
+  "date": "2026-12-20",
+  "baseline_commit": "d2003fe3b567a1d5f7c0095087d70b2776122d6f",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 443,
+  "pending": 58,
+  "pages": [
+    {
+      "page": "madvise",
+      "source_path": "man/man2/madvise.2",
+      "source_sha256": "bcdd1a7aace056ac91ca843d974b33c0354134aebee23123bbdc1a41bb276269",
+      "source_git_blob": "de511cb2e3eae45c5a254045d55e4ab3d266f101",
+      "previous_sha256": "a8e7c27e6a26be6204327ec7ddf4352fcd5b6713febab447ddcaca90bf793cff",
+      "previous_git_blob": "00528d1bb0e92be5d24123e80065718d29d830d4",
+      "translation_sha256": "33c77906dcdfceff266773138b687f3620f8ed7eb585a2a0bae5b2178df2db13",
+      "translation_git_blob": "9af55ec3770639920c2732b5f5541c676e566293",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "VERSIONS",
+        "STANDARDS",
+        "HISTORY",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "Conventional advice values",
+        "Linux-specific advice values",
+        "Linux"
+      ],
+      "source_pre_blocks": 3,
+      "translation_literal_blocks": 3,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261220-064-01",
+      "discrepancy": "El borrador truncaba MADV_SOFT_OFFLINE y MADV_FREE, omitía la condición de mapeo anónimo privado para el llenado con ceros en MADV_DONTNEED y confundía la herencia de guardas tras fork con un «tenedor».",
+      "correction": "Se recuperan la conservación de datos al cambiar de marco físico, la cancelación de la liberación al escribir y las reglas de herencia. Se precisan también la consolidación de THP, la preparación de las tablas de páginas y los errores con efectos parciales."
+    }
+  ]
+}
