@@ -1,0 +1,48 @@
+{
+  "id": "CD-20261220-052",
+  "date": "2026-12-20",
+  "baseline_commit": "c5e5a2529d1ea12dcba2e79f9be6e847002fb66c",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 430,
+  "pending": 71,
+  "pages": [
+    {
+      "page": "fallocate",
+      "source_path": "man/man2/fallocate.2",
+      "source_sha256": "340a69f0dbaccb634ff9981c8af57ea1306f35774de414edc3558d361f55e29e",
+      "source_git_blob": "a38e504a5298830a60e91df0eeb73fc53af3ed07",
+      "previous_sha256": "deffdf069d034b53a46a05a07b6392b2e0472fbd16351693fd5359dd8978b954",
+      "previous_git_blob": "264ec212ee45f3d2b898406ea5148569ea5b43dd",
+      "translation_sha256": "4a060f2ed0848d0c2fafa24831f105edf8857383dbab91c92decdb3db5dff5f8",
+      "translation_git_blob": "3442ade433fabb7e6980f8ed1089b3e328046b92",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "Allocating disk space",
+        "Deallocating file space",
+        "Collapsing file space",
+        "Zeroing file space",
+        "Writing zeroes in file space",
+        "Increasing file space"
+      ],
+      "source_pre_blocks": 2,
+      "translation_literal_blocks": 2,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261220-052-01",
+      "discrepancy": "La traducción confundía liberar con localizar espacio, perdía el OR obligatorio con FALLOC_FL_KEEP_SIZE y truncaba la reducción del tamaño al eliminar un intervalo. Extendía a todo el archivo la garantía sobre los metadatos de las escrituras posteriores a FALLOC_FL_WRITE_ZEROES.",
+      "correction": "Se distinguieron reserva, liberación, eliminación, puesta a cero lógica, escritura física de ceros e inserción. Se cotejaron los límites relativos al final del archivo, la granularidad y los indicadores incompatibles. Se conserva len en la segunda entrada EFBIG porque así figura en el roff, aunque la sinopsis llama size al argumento."
+    }
+  ]
+}
