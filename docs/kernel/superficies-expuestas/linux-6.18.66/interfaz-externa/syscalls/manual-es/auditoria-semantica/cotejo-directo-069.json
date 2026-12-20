@@ -1,0 +1,55 @@
+{
+  "id": "CD-20261220-069",
+  "date": "2026-12-20",
+  "baseline_commit": "a7111d095996f4b772ad27f9b8b32d067e61fbe1",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 448,
+  "pending": 53,
+  "pages": [
+    {
+      "page": "mmap",
+      "source_path": "man/man2/mmap.2",
+      "source_sha256": "8446f9f8951047c799c484662a38bcac83b57a2b25524ae308046502856969c5",
+      "source_git_blob": "100e99b90cd4a228e24e6e43bc925cac6a89221a",
+      "previous_sha256": "477fa17ac959d11d8bd245ea913389b3ffd186da5c470289d9b7df74cd609c31",
+      "previous_git_blob": "3f40b4a73ac39a167900bb01f6e5f3ac00d2007c",
+      "translation_sha256": "1ed5d1bb18102ca6a0a80ea16dfd684aded3dff3a6afbe73827c66a6184a4c00",
+      "translation_git_blob": "c7a0f4ed0ec6b65f2357c5b27fa8373d7503dd5f",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "ATTRIBUTES",
+        "VERSIONS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "CAVEATS",
+        "BUGS",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "The flags argument",
+        "munmap()",
+        "C library/kernel differences",
+        "Using MAP_FIXED safely",
+        "Timestamps changes for file-backed mappings",
+        "Huge page (Huge TLB) mappings",
+        "Program source"
+      ],
+      "source_pre_blocks": 4,
+      "translation_literal_blocks": 4,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261220-069-01",
+      "discrepancy": "El borrador había perdido el asterisco de (void *) -1, traducía la seguridad en entornos multihilo como «seguridad de los panes» y desfiguraba el riesgo de sobrescribir otro mapeo con MAP_FIXED.",
+      "correction": "Se corrigieron el valor de MAP_FAILED, el atributo MT-Safe, las reglas de solapamiento y la diferencia entre MAP_LOCKED y mlock(2). Se recuperaron también el final del pasaje de MAP_STACK y las referencias a proc(5)."
+    }
+  ]
+}

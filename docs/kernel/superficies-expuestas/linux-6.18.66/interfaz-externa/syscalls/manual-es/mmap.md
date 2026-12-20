@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/mmap.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 20-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote y pruebas de mapeos](auditoria-semantica/cotejo-directo-069.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 1996, Andries E. Brouwer <aeb@cwi.nl>; Copyright 2006-2007, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/mmap.2`; SHA-256 `8446f9f8951047c799c484662a38bcac83b57
 
 ## Nombre
 
-`mmap, munmap` - mapa o unmap archivos o dispositivos en memoria
+`mmap, munmap` - mapear o desmapear archivos o dispositivos en memoria
 
 ## Biblioteca
 
@@ -30,107 +30,107 @@ int munmap(size_t length;
            void addr[length], size_t length);
 ```
 
-Vea `VERSIONS` para información sobre los requisitos de macro de la prueba de características.
+Véase «Versiones» para conocer los requisitos relativos a las macros de prueba de características.
 
 ## Descripción
 
-`mmap()` crea una nueva asignación en el espacio de dirección virtual del proceso de convocatoria. La dirección de inicio para la nueva asignación se especifica en `addr`. El argumento `length` especifica la longitud de la asignación (que debe ser mayor que 0).
+`mmap()` crea un mapeo en el espacio de direcciones virtuales del proceso que llama. `addr` indica la dirección inicial y `length` especifica la longitud del mapeo, que debe ser mayor que 0.
 
-Si `addr` es `NULL`, entonces el núcleo elige la dirección (alineada por página) a la que crear el mapeo; este es el método más portátil de crear un nuevo mapeo. Si `addr` no es `NULL`, entonces el núcleo lo toma como una pista sobre dónde colocar el mapeo; en Linux, el kernel elegirá un límite de página cercano (pero siempre superior o igual al valor especificado por `/proc/sys/vm/mmap_min_addr`) y tratar de crear allí. Si existe otra asignación ya, el núcleo elige una nueva dirección que puede o no depender de la pista. La dirección del nuevo mapeo se devuelve como resultado de la llamada.
+Si `addr` es `NULL`, el núcleo elige una dirección alineada con el comienzo de una página. Este es el método más portable de crear un mapeo. Si `addr` es distinto de `NULL`, el núcleo lo interpreta como una sugerencia. En Linux elige un comienzo de página cercano, siempre igual o superior al valor de `/proc/sys/vm/mmap_min_addr`, e intenta crear allí el mapeo. Si esa ubicación ya está ocupada, elige otra dirección, para lo cual puede tener en cuenta o ignorar la sugerencia. La llamada devuelve la dirección del nuevo mapeo.
 
-Los contenidos de una asignación de archivos (en oposición a una asignación anónima; véase `MAP_ANONYMOUS` abajo), se inicializan utilizando `length` bytes comenzando a offset `offset` en el archivo (o otro objeto) a que se refiere el descriptor de archivos `fd`. `offset` debe ser un múltiplo del tamaño de la página como devuelto por `sysconf(_SC_PAGE_SIZE)`.
+En un mapeo de archivo, el contenido inicial se toma de los `length` bytes que comienzan en el desplazamiento `offset` del archivo u otro objeto al que hace referencia el descriptor `fd`. Para los mapeos anónimos, véase `MAP_ANONYMOUS`. El valor de `offset` debe ser múltiplo del tamaño de página que devuelve `sysconf(_SC_PAGE_SIZE)`.
 
-Después de que la llamada `mmap()` haya regresado, el descriptor de archivos, `fd`, puede cerrarse inmediatamente sin invalidar la asignación.
+En cuanto termina `mmap()`, se puede cerrar `fd` sin invalidar el mapeo.
 
-El argumento `prot` describe la protección de memoria deseada de la asignación (y no debe contravenir con el modo abierto del archivo). Es `PROT_NONE` o el bitwise OR de una o más de las siguientes indicadores:
+El argumento `prot` especifica la protección de memoria deseada y debe ser compatible con el modo de apertura del archivo. Puede valer `PROT_NONE` o combinar uno o más permisos mediante una operación OR bit a bit.
 
 `PROT_EXEC`
 
-: Las páginas pueden ser ejecutadas.
+: Se permite ejecutar código en las páginas.
 
 `PROT_READ`
 
-: Las páginas pueden leerse.
+: Se permite leer las páginas.
 
 `PROT_WRITE`
 
-: Las páginas pueden ser escritas.
+: Se permite escribir en las páginas.
 
 `PROT_NONE`
 
-: Las páginas no pueden ser accedidas.
+: Se prohíbe todo acceso a las páginas.
 
-### El argumento de los indicadores
+### El argumento `flags`
 
-El argumento `flags` determina si las actualizaciones de la asignación son visibles a otros procesos de mapeo de la misma región, y si las actualizaciones se llevan a cabo al archivo subyacente. Este comportamiento se determina incluyendo exactamente uno de los siguientes valores en `flags`:
+El argumento `flags` determina si los cambios en el mapeo son visibles para otros procesos que mapean la misma región y si se propagan al archivo subyacente. Debe incluir exactamente uno de los valores siguientes.
 
 `MAP_SHARED`
 
-: Compartir este mapeo. Las actualizaciones de la asignación son visibles a otros procesos de mapeo de la misma región, y (en el caso de cartografías respaldadas por archivos) se llevan al archivo subyacente. (Para controlar precisamente cuando las actualizaciones se llevan a cabo al archivo subyacente requiere el uso de `msync(2)`.)
+: Crea un mapeo compartido. Los cambios son visibles para otros procesos que mapean la misma región y, si un archivo respalda el mapeo, se propagan a ese archivo. Para controlar con precisión cuándo se propagan, se requiere `msync(2)`.
 
 `MAP_SHARED_VALIDATE` (desde Linux 4.15)
 
-: Esta indicador proporciona el mismo comportamiento que `MAP_SHARED` excepto que `MAP_SHARED` mapeos ignoran indicadores desconocidas en `flags`. Por contraste, al crear una asignación utilizando `MAP_SHARED_VALIDATE`, el núcleo verifica que todas los indicadores pasadas son conocidas y falla el mapeo con el error `EOPNOTSUPP` para indicadores desconocidas. Este tipo de mapeo también es necesario para poder usar algunas indicadores de mapeo (p.ej., `MAP_SYNC`).
+: Comparte el mapeo como `MAP_SHARED` y además comprueba los indicadores recibidos en `flags`. Mientras que `MAP_SHARED` ignora los indicadores desconocidos, con `MAP_SHARED_VALIDATE` el núcleo rechaza el mapeo con `EOPNOTSUPP` si encuentra alguno. Este tipo de mapeo es necesario para usar ciertos indicadores, como `MAP_SYNC`.
 
 `MAP_PRIVATE`
 
-: Crear una asignación de copia en escritura privada. Las actualizaciones de la asignación no son visibles a otros procesos de mapeo del mismo archivo, y no se llevan al archivo subyacente. No se especifica si los cambios realizados en el archivo después de la llamada `mmap()` son visibles en la región mapeada.
+: Crea un mapeo privado con copia en escritura. Las modificaciones del mapeo no son visibles para otros procesos que mapean el mismo archivo ni se propagan al archivo subyacente. Queda sin especificar si los cambios que se hagan en el archivo después de llamar a `mmap()` serán visibles en la región mapeada.
 
-Tanto `MAP_SHARED` como `MAP_PRIVATE` se describen en `POSIX.1`-2001 y `POSIX.1`-2008. `MAP_SHARED_VALIDATE` es una extensión Linux.
+POSIX.1-2001 y POSIX.1-2008 describen tanto `MAP_SHARED` como `MAP_PRIVATE`. `MAP_SHARED_VALIDATE` es una extensión de Linux.
 
-Además, cero o más de los siguientes valores pueden ser ORed en `flags`:
+A ese valor se le pueden añadir en `flags` cero o más de los siguientes indicadores mediante una operación OR bit a bit.
 
 `MAP_32BIT` (desde Linux 2.4.20, 2.6)
 
-: Poner el mapeo en el primero 2 Gigabytes del espacio de dirección de proceso. Esta indicador está soportada sólo en x86-64, para 64-bit programas. Se agregó para permitir que las pilas de hilos se asignaran en algún lugar en el primero 2 GB de memoria, para mejorar el rendimiento de la red de contextos en algunos primeros momentos 64-procesadores de bits.64 los procesadores ya no tienen este problema de rendimiento, por lo que el uso de esta indicador no es necesario en esos sistemas. La indicador `MAP_32BIT` es ignorada cuando se establece `MAP_FIXED`.
+: Sitúa el mapeo en los primeros 2 GB del espacio de direcciones del proceso. Solo se admite en programas de 64 bits sobre x86-64. Se introdujo para situar las pilas de los hilos en esos primeros 2 GB y mejorar el rendimiento de los cambios de contexto en algunos de los primeros procesadores de 64 bits. Los procesadores x86-64 modernos ya no presentan ese problema, por lo que pueden prescindir de este indicador. Si se especifica `MAP_FIXED`, se ignora `MAP_32BIT`.
 
 `MAP_ANON`
 
-: Sinónimo para `MAP_ANONYMOUS`; se proporciona compatibilidad con otras implementaciones.
+: Sinónimo de `MAP_ANONYMOUS` que se ofrece por compatibilidad con otras implementaciones.
 
 `MAP_ANONYMOUS`
 
-: El mapeo no está respaldado por ningún archivo; su contenido se inicializa a cero. Se ignora el argumento `fd`; sin embargo, algunas implementaciones requieren `fd` ser -1 si `MAP_ANONYMOUS` (o `MAP_ANON`) se especifica, y las aplicaciones portátiles deben asegurar esto. El argumento `offset` debe ser cero. Soporte para `MAP_ANONYMOUS` en conjunto con `MAP_SHARED` se agregó en Linux 2.4.
+: Ningún archivo respalda el mapeo y el contenido se inicializa a cero. Se ignora `fd`, aunque algunas implementaciones exigen que valga -1 cuando se indica `MAP_ANONYMOUS` o `MAP_ANON`. Por portabilidad, las aplicaciones deben pasar -1. El argumento `offset` debe valer cero. Linux admite la combinación de `MAP_ANONYMOUS` y `MAP_SHARED` desde la versión 2.4.
 
 `MAP_DENYWRITE`
 
-: Esta indicador es ignorada. (Hace mucho —Linux 2.0 y antes— señaló que los intentos de escribir al archivo subyacente deben fallar con `ETXTBSY`. Pero esta era una fuente de ataques de denegación de servicio.)
+: Se ignora. En Linux 2.0 y versiones anteriores indicaba que los intentos de escribir en el archivo subyacente debían fallar con `ETXTBSY`. Este comportamiento facilitaba los ataques de denegación de servicio.
 
 `MAP_EXECUTABLE`
 
-: Esta indicador es ignorada.
+: Se ignora.
 
 `MAP_FILE`
 
-: Bandera de compatibilidad.
+: Se conserva por compatibilidad y se ignora.
 
 `MAP_FIXED`
 
-: No interpretes `addr` como una pista: colocar la asignación en exactamente esa dirección. `addr` debe estar alineado adecuadamente: para la mayoría de las arquitecturas es suficiente un múltiplo del tamaño de la página; sin embargo, algunas arquitecturas pueden imponer restricciones adicionales. `addr` y `length` se desecharán las páginas de cualquier map(s) existente(s), luego la parte superpuesta de la asignación(s) existente(s) se descartará. Si la dirección especificada no puede ser usada, `mmap()` fracasará.
+: Exige que el mapeo comience exactamente en `addr`. La dirección debe estar debidamente alineada. En la mayoría de las arquitecturas basta con que sea múltiplo del tamaño de página, aunque algunas imponen restricciones adicionales. Si la región definida por `addr` y `length` se solapa con páginas de uno o varios mapeos existentes, se descarta la parte superpuesta de esos mapeos. Si la dirección indicada no se puede utilizar, `mmap()` falla.
 
-: Software que aspira a ser portátil debe utilizar el indicador `MAP_FIXED` con cuidado, teniendo en cuenta que la distribución exacta de las cartografías de memoria de un proceso se permite cambiar significativamente entre versiones Linux, versiones de la biblioteca C y versiones del sistema operativo. Lea cuidadosamente la discusión de esta indicador en `NOTES`!
+: Los programas que aspiren a ser portables deben usar `MAP_FIXED` con cautela. La distribución exacta de los mapeos de un proceso puede variar considerablemente entre versiones de Linux, de la biblioteca de C y del sistema operativo. **Lea con atención el apartado «Uso seguro de MAP_FIXED» en «Notas».**
 
 `MAP_FIXED_NOREPLACE` (desde Linux 4.17)
 
-: Este indicador se comporta como `MAP_FIXED` respecto al cumplimiento de `addr`, pero `MAP_FIXED_NOREPLACE` nunca sobrescribe un rango ya mapeado. Si el rango solicitado entrara en conflicto con un mapeo existente, la llamada falla con `EEXIST`. Así, permite intentar mapear un rango de direcciones de forma atómica respecto a otros hilos: uno tendrá éxito y todos los demás notificarán un fallo.
+: Exige la dirección `addr` igual que `MAP_FIXED`, pero conserva todos los mapeos preexistentes. Si el intervalo solicitado se solapa con alguno de ellos, la llamada falla con `EEXIST`. Esto permite intentar mapear un intervalo de forma atómica respecto a otros hilos. Si varios compiten por el mismo intervalo libre, uno lo consigue y los demás reciben un error.
 
-: Tenga en cuenta que los núcleos antiguos que no reconocen el indicador `MAP_FIXED_NOREPLACE` típicamente (a continuación, detectando una colisión con un mapeo preexistente) se remontan a un tipo de comportamiento “no-`MAP_FIXED`”: devolverán una dirección diferente de la dirección solicitada. Por lo tanto, el software compatible con retroceso debe comprobar la dirección devuelta contra la dirección solicitada.
+: Los núcleos antiguos que no reconocen `MAP_FIXED_NOREPLACE` suelen comportarse, en caso de colisión, como si se hubiera omitido `MAP_FIXED`. Pueden devolver una dirección distinta de la solicitada. Para mantener la compatibilidad con esos núcleos, el programa debe comparar ambas direcciones.
 
 `MAP_GROWSDOWN`
 
-: Esta indicador se utiliza para las pilas. Indica al sistema de memoria virtual del núcleo que la asignación debe extenderse hacia abajo en la memoria. Tocar una dirección en la página "guardia" debajo del mapeo hará que la asignación crezca por una página. Este crecimiento se puede repetir hasta que la asignación crezca dentro de una página del extremo alto de la siguiente asignación inferior, en cuyo punto tocar la página "guard" resultará en una señal `SIGSEGV`.
+: Se utiliza para las pilas. Indica al subsistema de memoria virtual del núcleo que el mapeo debe crecer hacia direcciones inferiores. Al acceder a una dirección de la página de guarda situada justo debajo del mapeo, este crece una página. El crecimiento puede repetirse hasta que solo quede una página de separación respecto al extremo superior del siguiente mapeo situado más abajo. Llegado ese punto, acceder a la página de guarda genera `SIGSEGV`.
 
 `MAP_HUGETLB` (desde Linux 2.6.32)
 
-: Asignar la asignación usando páginas "huge". Vea el archivo fuente del kernel de Linux `Documentation/admin-guide/mm/hugetlbpage.rst` para más información, así como `NOTES`, a continuación.
+: Crea el mapeo con páginas enormes. Véanse `Documentation/admin-guide/mm/hugetlbpage.rst` en las fuentes de Linux y el apartado «Notas».
 
 `MAP_HUGE_2MB`
 
 `MAP_HUGE_1GB` (desde Linux 3.8)
 
-: Utilizado en conjunto con `MAP_HUGETLB` para seleccionar tamaños de página de bigtlb alternativos (respectivamente, 2 MB y 1 GB) en sistemas que soportan múltiples tamaños de página de bigtlb.
+: Se combinan con `MAP_HUGETLB` para seleccionar páginas hugetlb de 2 MB y 1 GB, respectivamente, en sistemas que admiten varios tamaños.
 
-: Más generalmente, el tamaño de página enorme deseado se puede configurar mediante la codificación de la base-2 logarithm del tamaño de página deseado en los seis bits en el offset `MAP_HUGE_SHIFT`. (Un valor de cero en este campo de bits proporciona el tamaño de página enorme por defecto; el tamaño de página enorme por defecto se puede descubrir a través del campo `Hugepagesize` expuesto por `/proc/meminfo`.) Por lo tanto, las dos constantes anteriores se definen como:
+: En general, se puede indicar el tamaño deseado codificando su logaritmo en base 2 en los seis bits que comienzan en la posición `MAP_HUGE_SHIFT`. El valor cero selecciona el tamaño de página enorme predeterminado, que puede consultarse en el campo `Hugepagesize` de `/proc/meminfo`. De ahí las definiciones de las dos constantes anteriores.
 
 ```
 #define MAP_HUGE_2MB    (21 << MAP_HUGE_SHIFT)
@@ -138,91 +138,91 @@ Además, cero o más de los siguientes valores pueden ser ORed en `flags`:
     
 ```
 
-: La gama de tamaños de página enormes que son compatibles con el sistema puede ser descubierta por la lista de subdirectorios en `/sys/kernel/mm/hugepages`.
+: Los subdirectorios de `/sys/kernel/mm/hugepages` indican los tamaños de página enorme que admite el sistema.
 
 `MAP_LOCKED` (desde Linux 2.5.37)
 
-: Marcar la región mapeada para ser bloqueada de la misma manera que `mlock(2)`. Esta implementación tratará de poblar (prefault) toda la gama, pero el `mmap()` La llamada no falla `ENOMEM` Si esto falla, por lo tanto, las fallas mayores pueden ocurrir más adelante. `mlock(2)`. Uno debe usar `mmap()` más `mlock(2)` cuando las fallas principales no son aceptables después de la inicialización de la asignación. `MAP_LOCKED` La indicador es ignorada en los núcleos más antiguos.
+: Marca la región para bloquearla en memoria como hace `mlock(2)`. La implementación intenta resolver de antemano los fallos de página de todo el intervalo. Si no consigue cargarlo por completo, `mmap()` no devuelve `ENOMEM` por ese motivo. Aún pueden producirse fallos de página mayores, por lo que la garantía es más débil que la de `mlock(2)`. Si esos fallos son inadmisibles después de inicializar el mapeo, se debe llamar a `mmap()` y después a `mlock(2)`. Los núcleos antiguos ignoran `MAP_LOCKED`.
 
 `MAP_NONBLOCK` (desde Linux 2.5.46)
 
-: Esta indicador es significativa sólo en combinación con `MAP_POPULATE`. No realices lectura-ahead: crea entradas de tablas de página sólo para páginas que ya están presentes en `RAM`. Desde Linux 2.6.23, esta indicador causa `MAP_POPULATE` no hacer nada. Un día, la combinación de `MAP_POPULATE` y `MAP_NONBLOCK` puede ser reimplementada.
+: Solo tiene sentido junto con `MAP_POPULATE`. Solicita omitir la lectura anticipada y crear entradas en las tablas de páginas únicamente para las páginas que ya residen en RAM. Desde Linux 2.6.23, este indicador deja sin efecto `MAP_POPULATE`. En el futuro podría volver a implementarse la combinación de `MAP_POPULATE` y `MAP_NONBLOCK`.
 
 `MAP_NORESERVE`
 
-: No reserve espacio de intercambio para esta asignación. Cuando se reserva espacio de intercambio, se garantiza que es posible modificar la asignación. Cuando el espacio de intercambio no está reservado se puede obtener `SIGSEGV` a una escritura si no hay memoria física disponible. Vea también la discusión del archivo `/proc/sys/vm/overcommit_memory` en `proc_sys_vm(5)`. Antes Linux 2.6, esta indicador tenía efecto sólo para asignaciones de códigos privados.
+: Omite la reserva de espacio de intercambio para el mapeo. La reserva de ese espacio ofrece en principio la garantía de poder modificar el mapeo (véase la salvedad de Linux en «Fallos»). Sin reserva, una escritura puede generar `SIGSEGV` si no hay memoria física disponible. Véase también la descripción de `/proc/sys/vm/overcommit_memory` en `proc_sys_vm(5)`. Antes de Linux 2.6, este indicador solo tenía efecto en mapeos privados con permiso de escritura.
 
 `MAP_POPULATE` (desde Linux 2.5.46)
 
-: Prepara anticipadamente (prefault) las tablas de páginas de un mapeo. Para un mapeo de archivo, provoca la lectura anticipada del archivo. Esto ayuda a reducir los bloqueos causados después por fallos de página. `mmap()` no falla si no puede prepararse el mapeo (por ejemplo, debido a limitaciones en el número de páginas enormes mapeadas cuando se utiliza `MAP_HUGETLB`). La compatibilidad con `MAP_POPULATE` junto con mapeos privados se añadió en Linux 2.6.23.
+: Prepara las tablas de páginas del mapeo resolviendo de antemano los fallos de página. En un mapeo de archivo provoca la lectura anticipada del archivo. Esto ayuda a reducir las esperas posteriores por fallos de página. Si no se puede completar la preparación, por ejemplo, por un límite en el número de páginas enormes mapeadas con `MAP_HUGETLB`, `mmap()` no falla por ese motivo. Desde Linux 2.6.23 se admite `MAP_POPULATE` con mapeos privados.
 
 `MAP_STACK` (desde Linux 2.6.27)
 
-: Asignar el mapeo en una dirección adecuada para un proceso o una pila de hilos.
+: Solicita una dirección adecuada para la pila de un proceso o de un hilo.
 
-: Esta indicador es actualmente un no-op en Linux. Sin embargo, al emplear esta indicador, las aplicaciones pueden asegurar que obtengan soporte transparente si el indicador se implementa en el futuro. Por lo tanto, se utiliza en la aplicación de hilo glibc para permitir que algunas arquitecturas (más tarde) requieren un tratamiento especial para las asignaciones de pilas. Otra razón para emplear esta indicador es portabilidad: `MAP_STACK` existe (y tiene un efecto) en algunos otros sistemas (SDe.
+: Actualmente carece de efecto en Linux. Las aplicaciones que lo usan podrán beneficiarse de una futura implementación sin tener que modificarse. Por ese motivo, la implementación de hilos de glibc lo utiliza en previsión de que ciertas arquitecturas requieran un tratamiento especial al asignar pilas. También favorece la portabilidad, ya que `MAP_STACK` tiene efecto en otros sistemas, entre ellos algunas variantes de BSD.
 
 `MAP_SYNC` (desde Linux 4.15)
 
-: Esta indicador está disponible sólo con el tipo de asignación `MAP_SHARED_VALIDATE`; mapeos de tipo `MAP_SHARED` ignorará silenciosamente esta indicador. Esta indicador es soportada sólo para archivos que soportan `DAX` (carto de memoria persistente). Para otros archivos, la creación de una asignación con esta indicador resulta en un error `EOPNOTSUPP`.
+: Solo está disponible con `MAP_SHARED_VALIDATE`. Los mapeos `MAP_SHARED` lo ignoran sin avisar. Solo se admite en archivos compatibles con DAX (mapeo directo de memoria persistente). En los demás archivos, el intento de crear el mapeo con este indicador y validación devuelve `EOPNOTSUPP`.
 
-: Las cartografías de archivos compartidos con esta indicador proporcionan la garantía de que si bien se mapea la memoria en el espacio de dirección del proceso, será visible en el mismo archivo en el mismo offset incluso después de que el sistema se estrelle o se reinicie. Junto con el uso de las instrucciones `CPU` apropiadas, esto proporciona a los usuarios de tales mapas una manera más eficiente de hacer que las modificaciones de datos persistan.
+: En un mapeo compartido de archivo con este indicador, mientras la memoria esté mapeada con permiso de escritura en el espacio de direcciones del proceso, se garantiza que seguirá siendo visible en el mismo archivo y en el mismo desplazamiento incluso después de una caída o un reinicio del sistema. En combinación con las instrucciones de CPU adecuadas, esto permite hacer persistentes los cambios de forma más eficiente.
 
 `MAP_UNINITIALIZED` (desde Linux 2.6.33)
 
-: No despejar páginas anónimas. Esta indicador tiene como objetivo mejorar el rendimiento en dispositivos incrustados. Esta indicador se honra sólo si el núcleo fue configurado con la opción `CONFIG_MMAP_ALLOW_UNINITIALIZED`. Debido a las implicaciones de seguridad, esa opción está normalmente habilitada sólo en dispositivos incrustados (es decir, dispositivos donde uno tiene control completo del contenido de la memoria del usuario).
+: Solicita que se omita la puesta a cero de las páginas anónimas para mejorar el rendimiento en dispositivos empotrados. Solo se respeta si el núcleo se configuró con `CONFIG_MMAP_ALLOW_UNINITIALIZED`. Por sus implicaciones de seguridad, esta opción suele habilitarse únicamente en dispositivos empotrados donde se controla por completo el contenido de la memoria de usuario.
 
-De los indicadores anteriores, sólo `MAP_FIXED` se especifica en `POSIX.1`-2001 y `POSIX.1`-2008. Sin embargo, la mayoría de los sistemas también admiten `MAP_ANONYMOUS` (o su sinónimo `MAP_ANON`).
+De estos indicadores adicionales, POSIX.1-2001 y POSIX.1-2008 solo especifican `MAP_FIXED`. La mayoría de los sistemas también admiten `MAP_ANONYMOUS` o su sinónimo `MAP_ANON`.
 
 ### `munmap()`
 
-La llamada al sistema `munmap()` elimina las asignaciones para el rango de dirección especificado, y causa nuevas referencias a direcciones dentro del rango para generar referencias de memoria inválidas. La región también se desmapaga automáticamente cuando el proceso se termina. Por otro lado, cerrar el descriptor de archivos no desmapa la región.
+`munmap()` elimina los mapeos del intervalo de direcciones indicado. Las referencias posteriores a esas direcciones pasan a ser accesos a memoria no válidos. La región se desmapea automáticamente cuando termina el proceso. Cerrar el descriptor de archivo conserva el mapeo.
 
-La dirección `addr` debe ser un múltiplo del tamaño de la página (pero `length` no necesita ser). Todas las páginas que contienen una parte del rango indicado están desactivadas, y las referencias posteriores a estas páginas generarán `SIGSEGV`. No es un error si el rango indicado no contiene ninguna página mapeada.
+La dirección `addr` debe ser múltiplo del tamaño de página. La longitud `length` puede no serlo. Se desmapean todas las páginas que contengan alguna parte del intervalo y los accesos posteriores a esas páginas generarán `SIGSEGV`. Si el intervalo no contiene páginas mapeadas, la llamada no produce un error por ese motivo.
 
 ## Valor de retorno
 
-En caso de éxito, `mmap()` devuelve un puntero a la zona mapeada. En caso de error, se devuelve el valor `MAP_FAILED` (es decir, `(void `) -1) y se establece el error errno* para indicar el error.
+En caso de éxito, `mmap()` devuelve un puntero a la región mapeada. En caso de error, devuelve `MAP_FAILED`, es decir, `(void *) -1`, y establece `errno` para indicar la causa.
 
-En caso de éxito, `munmap()` regresa 0. En el fallo, devuelve -1, y `errno` se establece para indicar el error (probablemente a `EINVAL`).
+En caso de éxito, `munmap()` devuelve 0. Si falla, devuelve -1 y establece `errno` para indicar la causa, probablemente `EINVAL`.
 
 ## Errores
 
 `EACCES`
 
-: Un descriptor de archivos se refiere a un archivo no regular. O se solicitó una asignación de archivos, pero `fd` no está abierto para la lectura. O `MAP_SHARED` fue solicitado y `PROT_WRITE` está establecido, pero `fd` no está abierto en modo de lectura/escritura (`O_RDWR`). O `PROT_WRITE` está establecido, pero el archivo es sólo apéndice.
+: El descriptor hace referencia a un archivo que no es ordinario, o se solicitó un mapeo de archivo sin que `fd` estuviera abierto para lectura. También se produce si se combinan `MAP_SHARED` y `PROT_WRITE` sin haber abierto `fd` para lectura y escritura (`O_RDWR`), o si se solicita `PROT_WRITE` para un archivo que solo permite añadir datos al final.
 
 `EAGAIN`
 
-: El archivo ha sido bloqueado, o se ha bloqueado demasiada memoria (véase `setrlimit(2)`).
+: El archivo está bloqueado o se ha bloqueado demasiada memoria (véase `setrlimit(2)`).
 
 `EBADF`
 
-: `fd` no es un descriptor de archivos válido (y `MAP_ANONYMOUS` no fue establecido).
+: `fd` no es un descriptor válido y se omitió `MAP_ANONYMOUS`.
 
 `EEXIST`
 
-: `MAP_FIXED_NOREPLACE` se especificó en `flags`, y el rango cubierto por `addr` y `length` choca con una asignación existente.
+: Se indicó `MAP_FIXED_NOREPLACE` en `flags` y el intervalo definido por `addr` y `length` se solapa con un mapeo existente.
 
 `EINVAL`
 
-: No nos gusta `addr`, `length`, o `offset` (por ejemplo, son demasiado grandes o no alineados en un límite de página).
+: Alguno de los argumentos `addr`, `length` u `offset` es inválido, por ejemplo, por un valor excesivo o por incumplir un requisito de alineación de página.
 
 `EINVAL`
 
-: (desde Linux 2.6.12) `length` fue 0.
+: Desde Linux 2.6.12, `length` vale 0.
 
 `EINVAL`
 
-: `flags` no contenía ninguna de `MAP_PRIVATE`, `MAP_SHARED`, o `MAP_SHARED_VALIDATE`.
+: `flags` no incluye ninguno de los valores `MAP_PRIVATE`, `MAP_SHARED` o `MAP_SHARED_VALIDATE`.
 
 `ENFILE`
 
-: Se ha alcanzado el límite de todo el sistema en el número total de archivos abiertos.
+: Se alcanzó el límite del sistema para el número total de archivos abiertos.
 
 `ENODEV`
 
-: El sistema de archivos subyacente del archivo especificado no admite la asignación de memoria.
+: El sistema de archivos que contiene el archivo indicado no admite mapeos en memoria.
 
 `ENOMEM`
 
@@ -230,124 +230,131 @@ En caso de éxito, `munmap()` regresa 0. En el fallo, devuelve -1, y `errno` se 
 
 `ENOMEM`
 
-: El número máximo de asignaciones del proceso se habría superado. Este error también puede ocurrir para `munmap()`, cuando se desmapan una región en medio de un mapeo existente, ya que esto resulta en dos cartografías más pequeñas en cada lado de la región que se desmapa.
+: Se superaría el número máximo de mapeos del proceso. También puede ocurrir con `munmap()` al desmapear una región interior de un mapeo existente, pues quedan dos mapeos más pequeños, uno a cada lado de la región desmapeada.
 
 `ENOMEM`
 
-: (desde Linux 4.7) El límite `RLIMIT_DATA` del proceso, descrito en `getrlimit(2)`, habría sido excedido.
+: Desde Linux 4.7, se superaría el límite `RLIMIT_DATA` del proceso, descrito en `getrlimit(2)`.
 
 `ENOMEM`
 
-: No nos gusta `addr`, porque supera el espacio de dirección virtual de la `CPU`.
+: `addr` queda fuera del espacio de direcciones virtuales de la CPU.
 
 `EOVERFLOW`
 
-: En arquitectura de 32 bits con la extensión de archivos grandes (es decir, usando `off_t` de 64 bits): la suma del número de páginas utilizadas por `length` y el número de páginas utilizadas por `offset` desbordaría un `unsigned long` (32 bits).
+: En una arquitectura de 32 bits con la extensión para archivos grandes (`off_t` de 64 bits), la suma del número de páginas correspondiente a `length` y el correspondiente a `offset` desbordaría un `unsigned long` de 32 bits.
 
 `EPERM`
 
-: El argumento `prot` pide `PROT_EXEC` pero el área mapeada pertenece a un archivo en un sistema de archivos que fue montado sin-exec.
+: `prot` solicita `PROT_EXEC` y el archivo de la región mapeada está en un sistema de archivos montado con la ejecución deshabilitada.
 
 `EPERM`
 
-: La operación fue prevenida por un sello de archivo; véase `fcntl(2)`.
+: Un sello del archivo impidió la operación. Véase `fcntl(2)`.
 
 `EPERM`
 
-: La indicador `MAP_HUGETLB` fue especificada, pero el callador no fue privilegiado (no tenía la capacidad `CAP_IPC_LOCK`) y no es miembro del grupo `hugetlb_shm_group`; vea la descripción de `/proc/sys/vm/hugetlb_shm_group` en `proc_sys_vm(5)`.
+: Se indicó `MAP_HUGETLB`, pero el proceso carece de la capacidad `CAP_IPC_LOCK` y tampoco pertenece al grupo `hugetlb_shm_group`. Véase la descripción de `/proc/sys/vm/hugetlb_shm_group` en `proc_sys_vm(5)`.
 
 `ETXTBSY`
 
-: `MAP_DENYWRITE` fue establecido pero el objeto especificado por `fd` está abierto para la escritura.
+: Se especificó `MAP_DENYWRITE` y el objeto indicado por `fd` está abierto para escritura.
 
-El uso de una región mapeada puede resultar en estas señales:
+> **Nota de cotejo.** El original conserva esta entrada histórica. En la descripción de `MAP_DENYWRITE` indica que Linux ignora actualmente ese indicador.
+
+El uso de una región mapeada puede generar las señales siguientes.
 
 `SIGSEGV`
 
-: Intento de escribir en una región mapeada como sólo lectura.
+: Se intentó escribir en una región mapeada para solo lectura.
 
 `SIGBUS`
 
-: Intento de acceso a una página del búfer que se encuentra más allá del final del archivo mapeado. Para una explicación del tratamiento de los bytes en la página que corresponde al final de un archivo mapeado que no es un múltiplo del tamaño de la página, véase `NOTES`.
+: Se intentó acceder a una página del búfer situada más allá del final del archivo mapeado. Si el tamaño del archivo no es múltiplo del tamaño de página, véase en «Notas» cómo se tratan los bytes de la página que contiene el final del archivo.
 
 ## Atributos
 
-Para una explicación de los términos utilizados en esta sección, véase `attributes(7)`.
+Para la explicación de los términos utilizados en este apartado, véase `attributes(7)`.
 
-|  |  |  |
+| Interfaz | Atributo | Valor |
 | --- | --- | --- |
-| `Interface` | `Attribute` | `Value` |
-| mmap (), munmap () | Seguridad de los panes | MT-Safe |
+| `mmap()`, `munmap()` | Seguridad en entornos multihilo | MT-Safe |
 
 ## Versiones
 
-En algunas arquitecturas de hardware (por ejemplo, i386), `PROT_WRITE` implica `PROT_READ`. Es dependiente de la arquitectura si `PROT_READ` implica `PROT_EXEC` o no. Los programas portátiles siempre deben establecer `PROT_EXEC` si tienen la intención de ejecutar código en la nueva asignación.
+En algunas arquitecturas, como i386, `PROT_WRITE` implica `PROT_READ`. También depende de la arquitectura que `PROT_READ` implique `PROT_EXEC`. Los programas portables deben indicar siempre `PROT_EXEC` si van a ejecutar código en el nuevo mapeo.
 
-La forma portátil de crear una asignación es especificar `addr` como 0 (`NULL`), y omitir `MAP_FIXED` desde `flags`. En este caso, el sistema elige la dirección para la asignación; la dirección es elegida para no contravenir cualquier asignación existente, y no será 0Si el `MAP_FIXED` indicador se especifica, y `addr` es 0 (`NULL`), entonces la dirección mapeado será 0 (`NULL`).
+La forma portable de crear un mapeo consiste en pasar 0 (`NULL`) en `addr` y omitir `MAP_FIXED` en `flags`. El sistema elige una dirección distinta de 0 que no entre en conflicto con ningún mapeo existente. Si se indica `MAP_FIXED` y `addr` vale 0 (`NULL`), la dirección del mapeo, si se consigue crearlo, será 0 (`NULL`).
 
-Algunas constantes `flags` se definen solamente si se definen macros de prueba de características adecuadas (posiblemente por defecto): `_DEFAULT_SOURCE` con glibc 2.19 o posterior; o `_BSD_SOURCE` o `_SVID_SOURCE` en glibc 2.19 y anterior. (Empleando) `_GNU_SOURCE` También basta, y requerir que la macro específicamente hubiera sido más lógica, ya que estas indicadores son todas específicas para Linux.) Las indicadores relevantes son: `MAP_32BIT`, `MAP_ANONYMOUS` (y el sinónimo `MAP_ANON`), `MAP_DENYWRITE`, `MAP_EXECUTABLE`, `MAP_FILE`, `MAP_GROWSDOWN`, `MAP_HUGETLB`, `MAP_LOCKED`, `MAP_NONBLOCK`, `MAP_NORESERVE`, `MAP_POPULATE`, y `MAP_STACK`.
+Ciertas constantes de `flags` solo están disponibles si se definen las macros de prueba de características adecuadas, a veces de forma predeterminada. Se utiliza `_DEFAULT_SOURCE` con glibc 2.19 o posterior, o bien `_BSD_SOURCE` o `_SVID_SOURCE` con glibc 2.19 o anterior. También basta con `_GNU_SOURCE`. Según el original, habría sido más lógico exigir específicamente esta macro, dado que los indicadores en cuestión son específicos de Linux.
 
-### Diferencias de biblioteca/canal C
+Los indicadores afectados son `MAP_32BIT`, `MAP_ANONYMOUS` y su sinónimo `MAP_ANON`, `MAP_DENYWRITE`, `MAP_EXECUTABLE`, `MAP_FILE`, `MAP_GROWSDOWN`, `MAP_HUGETLB`, `MAP_LOCKED`, `MAP_NONBLOCK`, `MAP_NORESERVE`, `MAP_POPULATE` y `MAP_STACK`.
 
-Esta página describe la interfaz proporcionada por la función glibc `mmap()` wrapper. Originalmente, esta función invocó una llamada al sistema del mismo nombre. Desde Linux 2.4, esa llamada al sistema ha sido superada por `mmap2(2)`, y hoy en día la función glibc `mmap()` wrapper invoca `mmap2(2)` con un valor ajustado adecuado para `offset`.
+### Diferencias entre la biblioteca de C y el núcleo
+
+Esta página describe la interfaz de la función `mmap()` de glibc, que encapsula la llamada al sistema. Originalmente, la función invocaba una llamada del mismo nombre. El original describe la sustitución de esa llamada por `mmap2(2)` a partir de Linux 2.4 y explica que la función `mmap()` de glibc invoca `mmap2(2)` con el valor de `offset` debidamente ajustado.
 
 ## Estándares
 
-`POSIX.1`-2024.
+POSIX.1-2024.
 
 ## Historia
 
-SVr4, 4.4BSD, SUSv1, `POSIX.1`-1996.
+SVr4, 4.4BSD, SUSv1, POSIX.1-1996.
 
-En `POSIX`s sistemas en los que `mmap()`, `msync(2)` y `munmap()` están disponibles, `_POSIX_MAPPED_FILES` se define en `<unistd.h>` a un valor mayor que 0. (Ver también `sysconf(3)`.)
+En los sistemas POSIX que ofrecen `mmap()`, `msync(2)` y `munmap()`, la cabecera `<unistd.h>` define `_POSIX_MAPPED_FILES` con un valor mayor que 0. Véase también `sysconf(3)`.
 
 ## Notas
 
-La memoria mapeada por `mmap()` se conserva a través de `fork(2)`, con los mismos atributos.
+La memoria mapeada con `mmap()` se conserva tras `fork(2)` con los mismos atributos.
 
-Un archivo se mapea en varios tamaños de la página. Para un archivo que no es un múltiplo del tamaño de la página, los bytes restantes en la página parcial al final de la asignación se cero cuando se mapean, y las modificaciones a esa región no se escriben al archivo. El efecto de cambiar el tamaño del archivo subyacente de una asignación en las páginas que corresponden a regiones agregadas o eliminadas del archivo no es especificado.
+Los archivos se mapean en múltiplos del tamaño de página. Si el tamaño del archivo no es un múltiplo exacto, al crear el mapeo se rellenan con ceros los bytes sobrantes de la última página parcial. Las modificaciones de esos bytes no se escriben en el archivo. Si cambia el tamaño del archivo subyacente, queda sin especificar el efecto sobre las páginas correspondientes a las regiones añadidas o eliminadas.
 
-Una aplicación puede determinar qué páginas de una asignación son actualmente residentes en el búfer/página caché utilizando `mincore(2)`.
+Con `mincore(2)`, una aplicación puede averiguar qué páginas de un mapeo residen en ese momento en la caché de búferes o de páginas.
 
-### Usando `MAP_FIXED` de forma segura
+### Uso seguro de `MAP_FIXED`
 
-El único uso seguro para `MAP_FIXED` es donde el rango de dirección especificado por `addr` y `length` fue reservado previamente utilizando otra asignación; de lo contrario, el uso de `MAP_FIXED` es peligroso porque elimina forzosamente mapas preexistentes, lo que facilita que un proceso multihilo corrompa su propio espacio de dirección.
+El único uso seguro de `MAP_FIXED` se da cuando el intervalo definido por `addr` y `length` se ha reservado previamente mediante otro mapeo. En los demás casos, `MAP_FIXED` puede eliminar por la fuerza mapeos preexistentes y hacer que un proceso multihilo corrompa su propio espacio de direcciones.
 
-Por ejemplo, suponga que ese hilo A se ve a través de `/proc/`pid`/maps` para localizar un rango de direcciones no utilizado que puede mapear utilizando `MAP_FIXED`, mientras que el hilo B adquiere simultáneamente parte o todo ese mismo rango de direcciones. `mmap(MAP_FIXED)`, que efectivamente coagular la asignación que el hilo B creó. En este escenario, el hilo B no necesita crear una asignación directamente; simplemente haciendo una llamada de biblioteca que, internamente, utiliza `dlopen(3)` para cargar otra biblioteca compartida, bastará. La llamada `dlopen(3)` mapeará la biblioteca en el espacio de dirección del proceso. Además, casi cualquier llamada de biblioteca puede ser implementada de una manera que agrega mapas de memoria al espacio de dirección, ya sea con esta técnica, o simplemente asignando memoria. Ejemplos incluyen `brk(2)`, `malloc(3)`, `pthread_create(3)`, y las bibliotecas `PAM` <`http://www.linux-pam.org` iOS.
+Supongamos que el hilo A examina `/proc/<pid>/maps` para localizar un intervalo libre que pueda mapear con `MAP_FIXED`. Mientras tanto, el hilo B ocupa todo ese intervalo o parte de él. Cuando A llama a `mmap()` con `MAP_FIXED`, sobrescribe el mapeo creado por B.
 
-Desde Linux 4.17, un programa multihilo puede utilizar el indicador `MAP_FIXED_NOREPLACE` para evitar el peligro descrito anteriormente al intentar crear una asignación a una dirección fija que no ha sido reservada por un mapeo preexistente.
+B puede haber creado ese mapeo indirectamente. Basta con llamar a una función de biblioteca que utilice `dlopen(3)` para cargar otra biblioteca compartida. `dlopen(3)` mapeará la biblioteca en el espacio de direcciones del proceso. Casi cualquier función de biblioteca podría añadir mapeos de esta forma o simplemente al asignar memoria. Entre los ejemplos se encuentran `brk(2)`, `malloc(3)`, `pthread_create(3)` y las [bibliotecas PAM](http://www.linux-pam.org).
 
-### Cambios de Timestamps para mapas respaldados por archivos
+Desde Linux 4.17, un programa multihilo puede evitar este riesgo mediante `MAP_FIXED_NOREPLACE` cuando intente crear un mapeo en una dirección fija que no haya reservado mediante un mapeo anterior.
 
-Para los mapeos respaldados por archivos, el campo `st_atime` para el archivo mapeado puede ser actualizado en cualquier momento entre la `mmap()` y el desmapping correspondiente; la primera referencia a una página mapeado actualizará el campo si no ha sido ya.
+### Cambios en las marcas de tiempo de los archivos mapeados
 
-El campo `st_ctime` y `st_mtime` para un archivo mapeado con `PROT_WRITE` y `MAP_SHARED` se actualizará después de escribir a la región mapeada, y antes de una `msync(2)` posterior con el indicador `MS_SYNC` o `MS_ASYNC`, si se produce.
+El campo `st_atime` del archivo puede actualizarse en cualquier momento entre la llamada a `mmap()` y el desmapeo correspondiente. El primer acceso a una página mapeada lo actualizará si aún no se ha hecho.
 
-### Mapas de página de gran alcance (Huge `TLB`)
+En un archivo mapeado con `PROT_WRITE` y `MAP_SHARED`, los campos `st_ctime` y `st_mtime` se actualizarán después de escribir en la región mapeada y antes de una llamada posterior a `msync(2)` con `MS_SYNC` o `MS_ASYNC`, si la hubiera.
 
-Para las asignaciones que emplean páginas enormes, los requisitos para los argumentos de `mmap()` y `munmap()` difieren algo de los requisitos para las asignaciones que utilizan el tamaño de página del sistema nativo.
+### Mapeos con páginas enormes (Huge TLB)
 
-Para `mmap()`, `offset` debe ser un múltiplo del tamaño de página enorme subyacente. El sistema alinea automáticamente `length` para ser un múltiplo del tamaño de página enorme subyacente.
+Con páginas enormes, los requisitos de los argumentos de `mmap()` y `munmap()` difieren ligeramente de los aplicables al tamaño de página nativo del sistema.
 
-Para `munmap()`, tanto `addr` como `length` deben ser múltiplos del tamaño de página enorme subyacente.
+En `mmap()`, `offset` debe ser múltiplo del tamaño de la página enorme subyacente. El sistema ajusta automáticamente `length` a un múltiplo de ese tamaño.
+
+En `munmap()`, tanto `addr` como `length` deben ser múltiplos del tamaño de la página enorme subyacente.
 
 ## Advertencias
 
-A diferencia de las implementaciones típicas `malloc(3)`, `mmap()` no impide crear objetos mayores que `PTRDIFF_MAX`. Objetos que son mayores que `PTRDIFF_MAX` sólo trabajan de formas limitadas en C (en particular, la substracción puntero resulta en comportamientos indefinidos si el resultado sería más grande que `PTRDIFF_MAX`).Además, `GCC` también supone que ningún objeto es más grande que `PTRDIFF_MAX`. `PTRDIFF_MAX` es generalmente la mitad del tamaño de la dirección espacial; así para 32-bit procesos, es generalmente `0x7fffffff` (casi 2 GiB).
+Las implementaciones habituales de `malloc(3)` impiden crear objetos mayores que `PTRDIFF_MAX`. `mmap()` sí permite crearlos, pero en C solo se pueden utilizar de forma limitada. En particular, restar dos punteros tiene comportamiento indefinido si el resultado supera `PTRDIFF_MAX`. Además, GCC presupone que ningún objeto supera ese tamaño. `PTRDIFF_MAX` suele ser aproximadamente la mitad del tamaño del espacio de direcciones. En procesos de 32 bits suele valer `0x7fffffff` (casi 2 GiB).
 
 ## Fallos
 
-En Linux no hay garantías como las sugeridas anteriormente bajo `MAP_NORESERVE`. Por defecto, cualquier proceso puede ser asesinado en cualquier momento cuando el sistema se queda sin memoria.
+Linux no ofrece las garantías que sugiere la descripción de `MAP_NORESERVE`. Con la configuración predeterminada, si se agota la memoria del sistema, el núcleo puede terminar cualquier proceso en cualquier momento.
 
-Antes de Linux 2.6.7, el indicador `MAP_POPULATE` solo tiene efecto si `prot` se especifica como `PROT_NONE`.
+Antes de Linux 2.6.7, `MAP_POPULATE` solo tenía efecto si `prot` valía `PROT_NONE`.
 
-SUSv3 especifica que `mmap()` debe fallar si `length` es 0. Sin embargo, antes de Linux 2.6.12, `mmap()` tenía éxito en ese caso: no creaba ningún mapeo y la llamada devolvía `addr`. Desde Linux 2.6.12, falla con `EINVAL` en ese caso.
+SUSv3 especifica que `mmap()` debe fallar si `length` vale 0. Antes de Linux 2.6.12, la llamada tenía éxito en ese caso, devolvía `addr` y no creaba ningún mapeo. Desde Linux 2.6.12 falla con `EINVAL`.
 
-`POSIX` especifica que el sistema siempre rellenará con ceros cualquier página parcial al final del objeto y nunca escribirá ninguna modificación del objeto más allá de su final. En Linux, si se escriben datos en esa página parcial más allá del final del objeto, permanecen en la caché de páginas incluso después de cerrar y desmapear el archivo; aunque nunca se escriban al archivo, mapeos posteriores pueden ver el contenido modificado. En algunos casos podría solucionarse llamando a `msync(2)` antes del desmapeo; sin embargo, esto no funciona en `tmpfs(5)` (por ejemplo, con la interfaz de memoria compartida POSIX descrita en `shm_overview(7)`).
+POSIX exige que el sistema rellene siempre con ceros la parte sobrante de la última página parcial del objeto y que nunca escriba modificaciones más allá del final del objeto. En Linux, si se escriben datos en esa página parcial más allá del final del objeto, permanecen en la caché de páginas incluso después de cerrar y desmapear el archivo. Aunque nunca se escriban en el propio archivo, pueden resultar visibles en mapeos posteriores.
+
+En algunos casos puede remediarse llamando a `msync(2)` antes de desmapear. Esta solución no funciona en `tmpfs(5)`, por ejemplo, cuando se utiliza la interfaz de memoria compartida POSIX descrita en `shm_overview(7)`.
 
 ## Ejemplos
 
-El siguiente programa imprime parte del archivo especificado en su primer argumento de línea de comandos a la salida estándar. El rango de bytes a imprimir se especifica mediante valores de offset y longitud en los argumentos de segunda y tercera línea de comandos. El programa crea una asignación de memoria de las páginas requeridas del archivo y luego utiliza `write(2)` para producir los bytes deseados.
+El programa siguiente escribe en la salida estándar una parte del archivo indicado en el primer argumento de la línea de órdenes. El segundo y el tercer argumento indican el desplazamiento y la longitud del intervalo de bytes que se mostrará. El programa mapea en memoria las páginas necesarias del archivo y llama a `write(2)` para enviar los bytes solicitados a la salida.
 
 ### Código fuente del programa
 
@@ -458,6 +465,6 @@ main(int argc, char *argv[])
 
 `ftruncate(2)`, `getpagesize(2)`, `memfd_create(2)`, `mincore(2)`, `mlock(2)`, `mmap2(2)`, `mprotect(2)`, `mremap(2)`, `msync(2)`, `remap_file_pages(2)`, `setrlimit(2)`, `shmat(2)`, `userfaultfd(2)`, `shm_open(3)`, `shm_overview(7)`
 
-Las descripciones de los siguientes archivos en `proc(5)`: `/proc/`pid`/maps`, `/proc/`pid`/map_files`, y `/proc/`pid`/smaps`.
+Véanse también en `proc(5)` las descripciones de `/proc/<pid>/maps`, `/proc/<pid>/map_files` y `/proc/<pid>/smaps`.
 
-B.O. Gallmeister, `POSIX.4`, O'Reilly, pp. 128–129 y 389391.
+B. O. Gallmeister, POSIX.4, O'Reilly, págs. 128–129 y 389–391.
