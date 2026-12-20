@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/clone.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 20-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-050.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 1992, Drew Eckhardt <drew@cs.colorado.edu>; Copyright 2001-2019, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-1.0-or-later](licencias/GPL-1.0-or-later.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/clone.2`; SHA-256 `2940e7d867ba1f6b7d166caf9e38bc257b39
 
 ## Nombre
 
-`clone, clone3` - crear un proceso infantil
+`clone, clone3` - crear un proceso hijo
 
 ## Biblioteca
 
@@ -52,45 +52,38 @@ int clone(typeof(int (void *_Nullable)) *fn,
 long syscall(SYS_clone3, struct clone_args *cl_args, size_t size);
 ```
 
-`Note`: glibc no proporciona envoltura para `clone3()`, necesitando el uso de `syscall(2)`.
+**Nota.** glibc no ofrece una función envoltorio para `clone3()`, por lo que hay que utilizar `syscall(2)`.
 
 ## Descripción
 
-Estos llamados del sistema crean un nuevo proceso ("niños"), de una manera similar a `fork(2)`.
+Estas llamadas al sistema crean un proceso nuevo (el hijo) de modo similar a `fork(2)`. Permiten controlar con más precisión que `fork(2)` qué partes del contexto de ejecución comparten el proceso que realiza la llamada y el hijo. Por ejemplo, se puede decidir si comparten el espacio de direcciones virtuales, la tabla de descriptores de archivo y la tabla de manejadores de señales. También permiten situar al nuevo proceso en espacios de nombres separados (véase `namespaces(7)`).
 
-En contraste con `fork(2)`, estas llamadas al sistema permiten controlar con mayor precisión qué partes del contexto de ejecución comparten el proceso invocante y el proceso hijo. Por ejemplo, el invocante puede decidir si ambos procesos comparten el espacio de direcciones virtuales, la tabla de descriptores de archivo y la tabla de manejadores de señales. Estas llamadas también permiten situar el nuevo proceso hijo en espacios de nombres separados (véase `namespaces(7)`).
+En esta página, «proceso que llama» suele corresponder a «proceso padre». Véanse, no obstante, las descripciones de `CLONE_PARENT` y `CLONE_THREAD`.
 
-Tenga en cuenta que en esta página manual, "proceso de escalado" normalmente corresponde a "proceso de padres". Pero vea las descripciones de `CLONE_PARENT` y `CLONE_THREAD` a continuación.
+Se describen las siguientes interfaces.
 
-Esta página describe las siguientes interfaces:
+- La función envoltorio `clone()` de glibc y la llamada al sistema subyacente. El texto principal describe la función de glibc. Hacia el final se detallan las diferencias con la llamada directa al sistema.
+- La llamada al sistema `clone3()`, más reciente.
 
-•
+En lo que sigue, «la llamada de clonación» se refiere a los aspectos comunes a todas estas interfaces.
 
-: La función glibc `clone()` envolvper y la llamada al sistema subyacente en la que se basa. El texto principal describe la función del envoltorio; las diferencias para la llamada al sistema crudo se describen hacia el final de esta página.
+### La función envoltorio `clone()`
 
-•
+Cuando se crea un proceso hijo con la función envoltorio `clone()`, el hijo comienza a ejecutarse invocando la función a la que apunta `fn`. Con `fork(2)`, el hijo continúa a partir del punto de la llamada a `fork(2)`. El argumento `arg` se pasa a la función `fn`.
 
-: La nueva llamada al sistema `clone3()`.
+Cuando `fn(arg)` retorna, el hijo termina. **El entero que devuelve `fn` es el estado de salida del hijo.** El hijo también puede terminar explícitamente llamando a `_exit(3)` o al recibir una señal mortal.
 
-En el resto de esta página, se utiliza la terminología "la llamada clon" al notar detalles que se aplican a todas estas interfaces.
+El argumento `stack` indica dónde se encuentra la pila del hijo. Como el hijo y el proceso que llama pueden compartir memoria, el hijo no puede ejecutarse en la misma pila que el proceso que llama. Este debe reservar memoria para la pila del hijo y pasar a `clone()` un puntero a esa zona. En todos los procesadores que ejecutan Linux, salvo los HP PA, la pila crece hacia direcciones menores. Por ello, `stack` suele apuntar a la dirección más alta de la zona reservada para la pila del hijo. `clone()` no permite comunicar al núcleo el tamaño de esa zona.
 
-### Función de envoltura `clone()`
-
-Cuando el proceso infantil se crea con la función de envoltura `clone()`, comienza la ejecución llamando a la función señalada por el argumento `fn`. (Esto difiere de `fork(2)`, donde la ejecución continúa en el niño desde el punto de la llamada `fork(2)`.) El argumento `arg` se transmite como el argumento de la función `fn`.
-
-Cuando la función `fn``arg`) devuelve, el proceso del niño termina. El número de teléfono devuelto por `fn` es el estado de salida para el proceso del niño. El proceso del niño también puede terminar explícitamente llamando a `_exit(3)` o después de recibir una señal fatal.
-
-El `stack` argumentación especifica la ubicación de la pila utilizada por el proceso del niño. Dado que el proceso del niño y el proceso invocante puede compartir la memoria, no es posible que el proceso del niño se ejecute en la misma pila que el proceso invocante. El proceso invocante debe por lo tanto establecer espacio de memoria para el apilamiento del niño y pasar un puntero a este espacio para `clone()`. Las estacas crecen hacia abajo en todos los procesadores que ejecutan Linux (excepto los procesadores HP PA), por lo que `stack` usualmente apunta a la dirección más alta del espacio de memoria establecido para el pilar del niño. Tenga en cuenta que `clone()` no proporciona un medio por el cual el callador puede informar al núcleo del tamaño del área de la pila.
-
-Los argumentos restantes a `clone()` se discuten a continuación.
+Los demás argumentos de `clone()` se describen más adelante.
 
 ### `clone3()`
 
-La llamada al sistema `clone3()` proporciona un superconjunto de la funcionalidad de la interfaz `clone()` más antigua. También proporciona una serie de mejoras `API`, incluyendo: espacio para bits adicionales de indicadores; separación limpia en el uso de diversos argumentos; y la capacidad de especificar el tamaño de la zona de pila del niño.
+La llamada al sistema `clone3()` ofrece toda la funcionalidad de la interfaz anterior `clone()` y la amplía. La API deja espacio para más bits de indicadores, separa con mayor claridad el uso de los distintos argumentos y permite especificar el tamaño de la zona de pila del hijo.
 
-Como con `fork(2)`, `clone3()` regresa tanto en el padre como en el niño. Devuelve 0 en el proceso del niño y devuelve el `PID` del niño en el padre.
+Al igual que `fork(2)`, `clone3()` retorna tanto en el padre como en el hijo. Devuelve 0 en el hijo y el PID del hijo en el padre.
 
-El argumento `cl_args` de `clone3()` es una estructura del siguiente formulario:
+El argumento `cl_args` de `clone3()` apunta a una estructura de esta forma.
 
 ```
 struct clone_args {
@@ -133,54 +126,51 @@ struct clone_args {
 };
 ```
 
-El argumento `size` que se suministra a `clone3()` debe ser inicializado al tamaño de esta estructura. (La existencia del argumento `size` permite futuras extensiones a la estructura `clone_args`.)
+El argumento `size` de `clone3()` debe inicializarse con el tamaño de esta estructura. Su presencia permite ampliar `clone_args` en el futuro.
 
-La pila para el proceso del niño se especifica a través de `cl_args.stack`, que apunta al byte más bajo del área de la pila, y `cl_args.stack_size`, que especifica el tamaño de la pila en bytes. En el caso donde el `CLONE_VM` indicador (ver abajo) se especifica, una pila debe ser asignada explícitamente y especificada. De lo contrario, estos dos campos pueden ser especificados como `NULL` y 0, lo que hace que el niño use el mismo área de apilamiento que el padre (en el propio espacio de dirección virtual del niño).
+El campo `cl_args.stack` apunta al byte de menor dirección de la zona de pila del hijo y `cl_args.stack_size` indica su tamaño en bytes. Si se especifica `CLONE_VM` (véase más adelante), es obligatorio reservar e indicar explícitamente una pila. En caso contrario, se pueden indicar `NULL` y 0, respectivamente, para que el hijo utilice la misma zona de pila que el padre dentro de su propio espacio de direcciones virtuales.
 
-Los campos restantes en el argumento `cl_args` se discuten a continuación.
+Los demás campos de `cl_args` se describen más adelante.
 
-### Equivalencia entre `clone()` y `clone3()` argumentos
+### Correspondencia entre los argumentos de `clone()` y `clone3()`
 
-A diferencia de la interfaz `clone()` más antigua, donde se transmiten argumentos individualmente, en la nueva interfaz `clone3()` los argumentos se empaquetan en la estructura `clone_args` mostrada anteriormente. Esta estructura permite un superconjunto de la información transmitida a través de los argumentos `clone()`.
+`clone()` recibe los argumentos por separado. `clone3()` los agrupa en la estructura `clone_args` descrita anteriormente, que permite transmitir toda la información de `clone()` y datos adicionales.
 
-En el cuadro siguiente se muestra la equivalencia entre los argumentos de `clone()` y los campos en el argumento `clone_args` suministrado a `clone3()`:
+| Argumento de `clone()` | Campo de `cl_args` en `clone3()` | Observaciones |
+|---|---|---|
+| `flags & ~0xff` | `flags` | Para la mayoría de los indicadores. Véanse los detalles más adelante. |
+| `parent_tid` | `pidfd` | Véase `CLONE_PIDFD`. |
+| `child_tid` | `child_tid` | Véase `CLONE_CHILD_SETTID`. |
+| `parent_tid` | `parent_tid` | Véase `CLONE_PARENT_SETTID`. |
+| `flags & 0xff` | `exit_signal` | |
+| `stack` | `stack` | |
+| — | `stack_size` | |
+| `tls` | `tls` | Véase `CLONE_SETTLS`. |
+| — | `set_tid` | Se detalla más adelante. |
+| — | `set_tid_size` | |
+| — | `cgroup` | Véase `CLONE_INTO_CGROUP`. |
 
-|  |  |  |
-| --- | --- | --- |
-| `clone()` | `clone3()` | Notas |
-|  | `cl_args` field |
-| `flags & ~0xff` | `flags` | Para la mayoría de los indicadores; detalles a continuación |
-| `parent_tid` | `pidfd` | Véase `CLONE_PIDFD` |
-| `child_tid` | `child_tid` | Véase `CLONE_CHILD_SETTID` |
-| `parent_tid` | `parent_tid` | Véase `CLONE_PARENT_SETTID` |
-| `flags & 0xff` | `exit_signal` |
-| `stack` | `stack` |
-| --- | `stack_size` |
-| `tls` | `tls` | Véase `CLONE_SETTLS` |
-| --- | `set_tid` | A continuación se presentan los detalles |
-| --- | `set_tid_size` |
-| --- | `cgroup` | Véase `CLONE_INTO_CGROUP` |
+### Señal de terminación del hijo
 
-### La señal de terminación del niño
+Cuando termina el hijo se puede enviar una señal al padre. La señal se indica en el byte menos significativo de `flags` para `clone()` o en `cl_args.exit_signal` para `clone3()`. Si se indica un valor distinto de `SIGCHLD`, el padre debe especificar `__WALL` o `__WCLONE` al esperar al hijo con `wait(2)`. Si se indica cero, no se envía señal al padre cuando termina el hijo.
 
-Cuando el proceso del niño termina, se puede enviar una señal al padre. La señal de terminación se especifica en el byte bajo de `flags` (`clone()`) o en `cl_args.exit_signal` (`clone3()`). Si esta señal se especifica como cualquier otra cosa que `SIGCHLD`, entonces el proceso padre debe especificar las opciones `__WALL` o `__WCLONE` cuando espera para el niño con `wait(2)`. Si no hay señal terminada, entonces no se especifica el proceso cero.
+### El vector `set_tid`
 
-### El array `set_tid`
+Por omisión, el núcleo elige el siguiente PID secuencial para el proceso nuevo en cada espacio de nombres de PID en el que esté presente. Al crear un proceso con `clone3()` se puede utilizar el vector `set_tid`, disponible desde Linux 5.5, para elegir PID concretos en algunos de esos espacios o en todos ellos.
 
-Por defecto, el núcleo elige el siguiente `PID` secuencial para el nuevo proceso en cada uno de los espacios de nombres `PID` donde está presente. Al crear un proceso con `clone3()`, el array `set_tid` (disponible desde Linux 5.5) se puede utilizar para seleccionar PIDs específicos para el proceso en algunos o todos los espacios de nombres `PID` donde está presente. Si el `PID` del proceso recién creado debe ser fijado sólo para el actual `PID` namespace o en el nuevo `PID` namespace (si `flags` contiene `CLONE_NEWPID`) el primer elemento en el array `set_tid` debe ser el `PID` deseado y `set_tid_size` necesita ser 1.
+Para elegir el PID únicamente en el espacio de nombres de PID actual o en el recién creado (si `flags` contiene `CLONE_NEWPID`), el primer elemento de `set_tid` debe contener el PID deseado y `set_tid_size` debe valer 1.
 
-Si el `PID` del proceso recién creado debe tener un valor determinado en múltiples `PID` namespaces, entonces el array `set_tid` puede tener múltiples entradas. La primera entrada define el `PID` en el espacio de nombres más anidado `PID` y cada una de las siguientes entradas contiene el `PID` en el ancestro correspondiente `PID` namespace. El número de `PID` namespaces en los que se debe configurar un `PID` es definido por `set_tid_size` que no puede ser mayor que el número de espacios de nombres actualmente anidados `PID`.
+Para elegir valores en varios espacios, `set_tid` puede contener varias entradas. La primera fija el PID en el espacio de nombres más interno. Las siguientes contienen los PID de los correspondientes espacios antecesores, en orden ascendente de parentesco. `set_tid_size` indica en cuántos espacios de nombres se desea fijar un PID y no puede superar el número de espacios de nombres de PID anidados en ese momento.
 
-Para crear un proceso con los siguientes PIDs en una jerarquía `PID` namespace:
+Supóngase que se quiere crear un proceso con los siguientes PID en una jerarquía de espacios de nombres.
 
-|  |  |  |
-| --- | --- | --- |
-| `PID` NS level | Solicitada `PID` | Notas |
-| 0 | 31496 | Más allá `PID` espacio de nombres |
-| 1 | 42 |
-| 2 | 7 | Innermost `PID` namespace |
+| Nivel del espacio de nombres de PID | PID solicitado | Posición |
+|---|---|---|
+| 0 | 31496 | Espacio más externo |
+| 1 | 42 | |
+| 2 | 7 | Espacio más interno |
 
-Establecer el array para:
+El vector se configura del siguiente modo.
 
 ```
 set_tid[0] = 7;
@@ -189,7 +179,7 @@ set_tid[2] = 31496;
 set_tid_size = 3;
 ```
 
-Si sólo los PID en los dos espacios de nombres más interiores `PID` necesitan ser especificados, establecer el array a:
+Si solo se necesitan PID determinados en los dos espacios más internos, basta con lo siguiente.
 
 ```
 set_tid[0] = 7;
@@ -197,447 +187,297 @@ set_tid[1] = 42;
 set_tid_size = 2;
 ```
 
-El `PID` en los espacios de nombres `PID` fuera de los dos espacios de nombres más íntimos `PID` es seleccionado de la misma manera que cualquier otro `PID` es seleccionado.
+En los espacios exteriores a esos dos, el núcleo elige el PID de la forma habitual.
 
-La función `set_tid` requiere `CAP_SYS_ADMIN` o (desde Linux 5.9) `CAP_CHECKPOINT_RESTORE` en todos los espacios de nombres de usuario del objetivo `PID` namespaces.
+El uso de `set_tid` exige `CAP_SYS_ADMIN` o, desde Linux 5.9, `CAP_CHECKPOINT_RESTORE` en **todos** los espacios de nombres de usuario propietarios de los espacios de nombres de PID de destino.
 
-Los usuarios pueden elegir solamente un `PID` mayor que 1 en un espacio de nombres dado `PID` si un proceso `init` (es decir, un proceso con `PID` 1) ya existe en ese espacio de nombres. De lo contrario, la entrada `PID` para este `PID` namespace debe ser 1.
+Solo se puede elegir un PID mayor que 1 en un espacio de nombres de PID si en él ya existe un proceso `init` (un proceso con PID 1). De lo contrario, la entrada de ese espacio de nombres debe valer 1.
 
-### Las indicadores máscara
+### La máscara de indicadores
 
-Tanto `clone()` como `clone3()` permiten una máscara de bits de indicadores que modifique su comportamiento y permite al callador especificar lo que se comparte entre el proceso invocante y el proceso infantil. Esta máscara de bits —el argumento `flags` de `clone()` o el campo `cl_args.flags` pasado a `clone3()`— se denomina la máscara `flags` en el resto de esta página.
+Tanto `clone()` como `clone3()` admiten una máscara de bits que modifica su comportamiento y permite especificar qué comparten el proceso que llama y su hijo. En esta página se denomina máscara `flags` al argumento `flags` de `clone()` o al campo `cl_args.flags` de `clone3()`.
 
-La máscara `flags` se especifica como un bitwise OR de cero o más de las constantes enumeradas a continuación. Excepto como se indica a continuación, estas indicadores están disponibles (y tienen el mismo efecto) tanto en `clone()` como en `clone3()`.
+La máscara se forma mediante el OR bit a bit de cero o más de las constantes siguientes. Salvo donde se indique lo contrario, los indicadores están disponibles y tienen el mismo efecto en ambas interfaces.
 
-`CLONE_CHILD_CLEARTID` (desde Linux 2.5.49)
+#### `CLONE_CHILD_CLEARTID` (desde Linux 2.5.49)
 
-: Limpiar (cero) el ID de hilo infantil en la ubicación señalada por `child_tid` (`clone()`) o `cl_args.child_tid` (`clone3()`) en memoria infantil cuando el niño sale, y hacer un despertar en la futex a esa dirección. La dirección involucrada puede ser cambiada por la llamada al sistema `set_tid_address(2)`. Esto se utiliza por las bibliotecas de hilo.
+Al terminar el hijo, pone a cero el identificador de hilo en la dirección de la memoria del hijo indicada por `child_tid` en `clone()` o por `cl_args.child_tid` en `clone3()` y realiza una operación de despertar sobre el futex de esa dirección. La llamada al sistema `set_tid_address(2)` permite cambiar la dirección. Las bibliotecas de hilos utilizan este mecanismo.
 
-`CLONE_CHILD_SETTID` (desde Linux 2.5.49)
+#### `CLONE_CHILD_SETTID` (desde Linux 2.5.49)
 
-: Almacene el ID de hilo infantil en la ubicación señalada por `child_tid` (`clone()`) o `cl_args.child_tid` (`clone3()`) en la memoria del niño. La operación de la tienda completa antes de que la llamada clone devuelve el control al espacio de usuario en el proceso del niño. (Nota que la operación de la tienda no haya finalizado antes de que la llamada de clones regrese en el proceso, que es relevante si el indicador `CLONE_VM` también está empleada).
+Guarda el identificador de hilo del hijo en la dirección de la memoria del hijo indicada por `child_tid` en `clone()` o por `cl_args.child_tid` en `clone3()`. La escritura termina antes de que la llamada de clonación devuelva el control al espacio de usuario **en el hijo**. En cambio, cuando la llamada retorna en el padre, la escritura podría no haber terminado. Esto es relevante si se utiliza también `CLONE_VM`.
 
-`CLONE_CLEAR_SIGHAND` (desde Linux 5.5)
+#### `CLONE_CLEAR_SIGHAND` (desde Linux 5.5)
 
-: Por defecto, las disposiciones de señal en el hilo de los niños son las mismas que en el padre. Si esta indicador se especifica, entonces todas las señales que se manejan en el padre (y no se fijan a `SIG_IGN`) se reasientan a sus disposiciones predeterminadas (`SIG_DFL`) en el niño.
+Por omisión, el hilo hijo hereda las disposiciones de las señales del padre. Con este indicador, todas las señales que el padre maneja y que no tienen la disposición `SIG_IGN` recuperan en el hijo su disposición predeterminada (`SIG_DFL`).
 
-: Especificar esta indicador junto con `CLONE_SIGHAND` es no sensible y desabrochada.
+Combinar este indicador con `CLONE_SIGHAND` carece de sentido y está prohibido.
 
-`CLONE_DETACHED` (histórica)
+#### `CLONE_DETACHED` (histórico)
 
-: Durante un tiempo (durante la serie de desarrollo Linux 2.5) hubo un indicador `CLONE_DETACHED`, que hizo que el padre no recibira una señal cuando el niño terminó. En última instancia, el efecto de esta indicador fue subsumido bajo el indicador `CLONE_THREAD` y para el momento en que se lanzó Linux 2.6.0, esta indicador no tuvo efecto. Desde Linux 2.6.2, la necesidad de dar esta indicador junto con `CLONE_THREAD` desapareció.
+Durante parte de la serie de desarrollo Linux 2.5, `CLONE_DETACHED` impedía que el padre recibiera una señal al terminar el hijo. Más adelante, `CLONE_THREAD` incorporó ese comportamiento. Cuando se publicó Linux 2.6.0, `CLONE_DETACHED` ya no tenía efecto. Desde Linux 2.6.2 tampoco es necesario especificarlo junto con `CLONE_THREAD`.
 
-: Esta indicador todavía está definida, pero generalmente se ignora cuando se llama `clone()`. Sin embargo, vea la descripción de `CLONE_PIDFD` para algunas excepciones.
+El indicador sigue definido, aunque `clone()` suele ignorarlo. Véanse las excepciones en `CLONE_PIDFD`.
 
-`CLONE_FILES` (desde Linux 2.0)
+#### `CLONE_FILES` (desde Linux 2.0)
 
-: Si `CLONE_FILES` se establece, el proceso invocante y el proceso del niño comparten la misma tabla de descriptor de archivo. Cualquier descriptor de archivo creado por el proceso invocante o por el proceso del niño también es válido en el otro proceso. De manera similar, si uno de los procesos cierra un descriptor de archivos, o cambia sus indicadores asociadas (utilizando el archivo `fcntl(2)` `F_SETFD` operación), el otro proceso también se ve afectado. Si un proceso que comparte una tabla descriptor de archivos `execve(2)`, su tabla descriptor de archivos se duplica (sin compartir).
+Con `CLONE_FILES`, el proceso que llama y el hijo comparten la tabla de descriptores de archivo. Todo descriptor creado por uno de los procesos también es válido en el otro. Si uno cierra un descriptor o cambia sus indicadores mediante la operación `F_SETFD` de `fcntl(2)`, el cambio también afecta al otro. Si un proceso que comparte la tabla llama a `execve(2)`, obtiene una copia de la tabla y deja de compartirla.
 
-: Si `CLONE_FILES` no está establecido, el proceso del niño hereda una copia de todos los descriptores de archivos abiertos en el proceso invocante en el momento de la llamada clon. Las operaciones posteriores que abren o cierran los descriptores de archivos, o cambian los indicadores descriptores de archivos, realizadas por el proceso invocante o el proceso del niño no afectan al otro proceso. No obstante, cabe señalar que los descriptores de archivos duplicados del niño se refieren a las mismas descripciones de archivos abiertas que los descriptores de archivo correspondientes en el proceso invocante, y por lo tanto comparten offsets de archivos y indicadores de estado de archivo (véase `open(2)`).
+Sin `CLONE_FILES`, el hijo hereda una copia de todos los descriptores abiertos en el proceso que llama en el momento de la clonación. Las operaciones posteriores de apertura, cierre o cambio de indicadores de descriptor que realice cualquiera de los dos procesos no afectan al otro. Sin embargo, los descriptores duplicados del hijo apuntan a las mismas **descripciones de archivo abierto** que los correspondientes descriptores del proceso que llama. Por ello comparten las posiciones en los archivos y los indicadores de estado de los archivos (véase `open(2)`).
 
-`CLONE_FS` (desde Linux 2.0)
+#### `CLONE_FS` (desde Linux 2.0)
 
-: Si se establece `CLONE_FS`, el callador y el proceso infantil comparten la misma información del sistema de archivos. Esto incluye la raíz del sistema de archivos, el directorio de trabajo actual y el umask. Cualquier llamada a `chroot(2)`, `chdir(2)`, o `umask(2)` realizada por el proceso invocante o el proceso de niño también afecta al otro proceso.
+Con `CLONE_FS`, el proceso que llama y el hijo comparten la información del sistema de archivos. Esto incluye la raíz del sistema de archivos, el directorio de trabajo actual y la máscara `umask`. Las llamadas a `chroot(2)`, `chdir(2)` o `umask(2)` de cualquiera de los dos afectan también al otro.
 
-: Si `CLONE_FS` no está establecido, el proceso infantil funciona en una copia de la información del sistema de archivos del proceso invocante en el momento de la llamada clon. Llama a `chroot(2)`, `chdir(2)`, o `umask(2)` realizada más tarde por uno de los procesos no afectan el otro proceso.
+Sin `CLONE_FS`, el hijo utiliza una copia de la información del proceso que llama en el momento de la clonación. Las llamadas posteriores a `chroot(2)`, `chdir(2)` o `umask(2)` de uno de los procesos no afectan al otro.
 
-`CLONE_INTO_CGROUP` (desde Linux 5.7)
+#### `CLONE_INTO_CGROUP` (desde Linux 5.7)
 
-: Por defecto, un proceso infantil se coloca en la misma versión 2 cgroup como su padre. La indicador `CLONE_INTO_CGROUP` permite que el proceso del niño se cree en una versión diferente 2 cgroup. (Nota que `CLONE_INTO_CGROUP` tiene efecto sólo para la versión 2 cgroups.)
+Por omisión, el hijo se sitúa en el mismo grupo de control de versión 2 (cgroup v2) que el padre. `CLONE_INTO_CGROUP` permite crearlo en otro cgroup v2. El indicador solo tiene efecto en los grupos de control de versión 2.
 
-: Para colocar el proceso del niño en un grupo diferente, el callador especifica `CLONE_INTO_CGROUP` in in ingles `cl_args.flags` y pasa un descriptor de archivos que se refiere a una versión 2 cgroup en el `cl_args.cgroup` campo. (Este descriptor de archivos se puede obtener mediante la apertura de un directorio cgroup v2 utilizando cualquiera `O_RDONLY` o el `O_PATH` indicador.) Tenga en cuenta que todas las restricciones habituales (descritas en `cgroups(7)`) en la colocación de un proceso en una versión 2 Cgroup aplica.
+Para elegir otro grupo se especifica `CLONE_INTO_CGROUP` en `cl_args.flags` y se pasa en `cl_args.cgroup` un descriptor de archivo que haga referencia a un cgroup v2. Puede obtenerse abriendo el directorio de ese grupo con `O_RDONLY` u `O_PATH`. Se aplican todas las restricciones habituales para situar procesos en un cgroup v2, descritas en `cgroups(7)`.
 
-: Entre los casos de uso posible para `CLONE_INTO_CGROUP` se encuentran los siguientes:
+Entre los posibles usos figuran los siguientes.
 
-•
+- Un gestor de servicios puede iniciar cada servicio directamente en un grupo dedicado distinto del grupo del padre. Así se evitan las fluctuaciones en la contabilidad de recursos que produciría crear primero al hijo en el grupo del padre y moverlo después al grupo de destino. Crearlo directamente en el grupo de destino también cuesta considerablemente menos que trasladarlo tras su creación.
+- Se pueden crear procesos hijos congelados desde el principio situándolos en un grupo congelado. Véase en `cgroups(7)` la descripción del controlador de congelación.
+- Las aplicaciones con hilos e incluso las implementaciones de hilos que utilizan grupos de control para limitar cada hilo por separado pueden definir una distribución fija de grupos y crear después cada hilo directamente en su grupo de destino.
 
-: El hecho de que un gestor de servicios despachara directamente nuevos servicios en grupos dedicados, eliminando el sistema de contabilidad que se produciría si el proceso de niño se creó por primera vez en el mismo grupo que el padre y luego se trasladó al grupo de destino. Además, el desperdicio del proceso de los niños directamente en un grupo de destino es significativamente más barato que el traslado del proceso de los niños al grupo de destino.
+#### `CLONE_IO` (desde Linux 2.6.25)
 
-•
+Con `CLONE_IO`, el nuevo proceso comparte el contexto de entrada/salida (E/S) del proceso que llama. Sin él, dispone de su propio contexto de E/S, como ocurre con `fork(2)`.
 
-: La indicador `CLONE_INTO_CGROUP` también permite la creación de procesos infantiles congelados al escurrirlos en un grupo congelado. (Ver `cgroups(7)` para una descripción del controlador congelador.)
+El contexto de E/S es la unidad que utiliza el planificador de disco para representar la planificación de las operaciones de E/S de un proceso. El planificador trata como una sola entidad a los procesos que comparten contexto, de modo que comparten el tiempo de disco. Algunos planificadores permiten que dos procesos con el mismo contexto intercalen sus accesos al disco. Cuando varios hilos realizan operaciones de E/S en nombre de un mismo proceso, por ejemplo con `aio_read(3)`, conviene emplear `CLONE_IO` para mejorar el rendimiento.
 
-•
+Si el núcleo se ha configurado sin `CONFIG_BLOCK`, este indicador no tiene efecto.
 
-: Para aplicaciones en hilo (o incluso implementaciones de hilos que hacen uso de grupos para limitar los hilos individuales), es posible establecer un diseño de grupo fijo antes de desbarrar cada hilo directamente en su grupo de destino.
+#### `CLONE_NEWCGROUP` (desde Linux 4.6)
 
-`CLONE_IO` (desde Linux 2.6.25)
+Crea el proceso en un nuevo espacio de nombres de grupos de control. Si se omite, el proceso se crea en el mismo espacio de nombres de grupos de control que el proceso que llama, como con `fork(2)`. Véase `cgroup_namespaces(7)`.
 
-: Si se establece `CLONE_IO`, el nuevo proceso comparte un contexto I/O con el proceso de convocatoria. Si esta indicador no está fijada, entonces (como con `fork(2)`) el nuevo proceso tiene su propio contexto I/O.
+Solo un proceso privilegiado (`CAP_SYS_ADMIN`) puede utilizar `CLONE_NEWCGROUP`.
 
-: El contexto I/O es el alcance I/O del programador de disco (es decir, lo que el programador I/O utiliza para programar modelos de la I/O del proceso). Si los procesos comparten el mismo contexto I/O, se tratan como uno por el programador I/O. Como consecuencia, se obtienen para compartir tiempo de disco. Para algunos programadores I/O, si dos procesos comparten un contexto I/O permitido, se acceden a su disco. Si varios hilos están haciendo I/O en nombre del mismo proceso (`aio_read(3)`, por ejemplo), deben emplear `CLONE_IO` para mejorar el rendimiento de I/O.
+#### `CLONE_NEWIPC` (desde Linux 2.6.19)
 
-: Si el núcleo no está configurado con la opción `CONFIG_BLOCK`, esta indicador es un no-op.
+Crea el proceso en un nuevo espacio de nombres de IPC. Si se omite, comparte el espacio de nombres de IPC del proceso que llama, como con `fork(2)`. Véase `ipc_namespaces(7)`.
 
-`CLONE_NEWCGROUP` (desde Linux 4.6)
+Solo un proceso privilegiado (`CAP_SYS_ADMIN`) puede utilizar `CLONE_NEWIPC`. No se puede combinar con `CLONE_SYSVSEM`.
 
-: Crea el proceso en un nuevo espacio de nombres de grupo. Si esta indicador no está fijada, entonces (como con `fork(2)`) el proceso se crea en los mismos espacios de nombres de grupo que el proceso invocante.
+#### `CLONE_NEWNET` (desde Linux 2.6.24)
 
-: Para más información sobre los espacios de nombres de grupos, consulte `cgroup_namespaces(7)`.
+La implementación de este indicador se completó hacia Linux 2.6.29.
 
-: Sólo un proceso privilegiado (`CAP_SYS_ADMIN`) puede emplear `CLONE_NEWCGROUP`.
+Crea el proceso en un nuevo espacio de nombres de red. Si se omite, comparte el espacio de nombres de red del proceso que llama, como con `fork(2)`. Véase `network_namespaces(7)`.
 
-`CLONE_NEWIPC` (desde Linux 2.6.19)
+Solo un proceso privilegiado (`CAP_SYS_ADMIN`) puede utilizar `CLONE_NEWNET`.
 
-: Si se establece `CLONE_NEWIPC`, entonces crear el proceso en un nuevo `IPC` namespace. Si esta indicador no está fijada, entonces (como con `fork(2)`), el proceso se crea en el mismo `IPC` namespace como el proceso invocante.
+#### `CLONE_NEWNS` (desde Linux 2.4.19)
 
-: Para más información sobre `IPC` namespaces, consulte `ipc_namespaces(7)`.
+El hijo comienza a ejecutarse en un nuevo espacio de nombres de montaje que se inicializa con una copia del espacio del padre. Sin `CLONE_NEWNS`, el hijo permanece en el mismo espacio de nombres de montaje que el padre. Véanse `namespaces(7)` y `mount_namespaces(7)`.
 
-: Sólo un proceso privilegiado (`CAP_SYS_ADMIN`) puede emplear `CLONE_NEWIPC`. Esta indicador no puede ser especificada junto con `CLONE_SYSVSEM`.
+Solo un proceso privilegiado (`CAP_SYS_ADMIN`) puede utilizar `CLONE_NEWNS`. No se permite combinarlo con `CLONE_FS` en la misma llamada de clonación.
 
-`CLONE_NEWNET` (desde Linux 2.6.24)
+#### `CLONE_NEWPID` (desde Linux 2.6.24)
 
-: (La implementación de esta indicador fue completada solamente por Linux 2.6.29.)
+Crea el proceso en un nuevo espacio de nombres de PID. Si se omite, comparte el espacio de nombres de PID del proceso que llama, como con `fork(2)`. Véanse `namespaces(7)` y `pid_namespaces(7)`.
 
-: Si `CLONE_NEWNET` está establecido, entonces crear el proceso en un nuevo espacio de nombres de red. Si esta indicador no está fijada, entonces (como con `fork(2)`) el proceso se crea en el mismo espacio de nombres de red como el proceso invocante.
+Solo un proceso privilegiado (`CAP_SYS_ADMIN`) puede utilizar `CLONE_NEWPID`. No se puede combinar con `CLONE_THREAD`.
 
-: Para más información sobre los espacios de red, consulte `network_namespaces(7)`.
+#### `CLONE_NEWUSER`
 
-: Sólo un proceso privilegiado (`CAP_SYS_ADMIN`) puede emplear `CLONE_NEWNET`.
+Este indicador empezó a tener efecto en `clone()` en Linux 2.6.23. Linux 3.5 incorporó la semántica actual de `clone()` para este indicador y Linux 3.8 incorporó los últimos cambios necesarios para poder utilizar plenamente los espacios de nombres de usuario.
 
-`CLONE_NEWNS` (desde Linux 2.4.19)
+Crea el proceso en un nuevo espacio de nombres de usuario. Si se omite, comparte el espacio de nombres de usuario del proceso que llama, como con `fork(2)`. Véanse `namespaces(7)` y `user_namespaces(7)`.
 
-: Si se establece `CLONE_NEWNS`, el niño clonado se inicia en un nuevo espacio de nombres de montaje, inicializado con una copia del espacio de nombres del padre. Si `CLONE_NEWNS` no está establecido, el niño vive en el mismo espacio de nombres de montaje que el padre.
+Antes de Linux 3.8, para usar `CLONE_NEWUSER` se exigían las tres capacidades `CAP_SYS_ADMIN`, `CAP_SETUID` y `CAP_SETGID`. Desde Linux 3.8 no hacen falta privilegios para crear un espacio de nombres de usuario.
 
-: Para más información sobre los espacios de montaje, consulte `namespaces(7)` y `mount_namespaces(7)`.
+El indicador es incompatible con `CLONE_THREAD` y con `CLONE_PARENT`. Por motivos de seguridad tampoco se puede combinar con `CLONE_FS`.
 
-: Sólo un proceso privilegiado (`CAP_SYS_ADMIN`) puede emplear `CLONE_NEWNS`. No se permite especificar tanto `CLONE_NEWNS` como `CLONE_FS` en la misma llamada de clon.
+#### `CLONE_NEWUTS` (desde Linux 2.6.19)
 
-`CLONE_NEWPID` (desde Linux 2.6.24)
+Crea el proceso en un nuevo espacio de nombres UTS. Sus identificadores se inicializan copiando los del espacio UTS del proceso que llama. Si se omite, el proceso comparte el espacio de nombres UTS del proceso que llama, como con `fork(2)`. Véase `uts_namespaces(7)`.
 
-: Si se establece `CLONE_NEWPID`, entonces crear el proceso en un nuevo `PID` namespace. Si esta indicador no está fijada, entonces (como con `fork(2)`) el proceso se crea en el mismo `PID` namespace como el proceso invocante.
+Solo un proceso privilegiado (`CAP_SYS_ADMIN`) puede utilizar `CLONE_NEWUTS`.
 
-: Para más información sobre `PID` namespaces, consulte `namespaces(7)` y `pid_namespaces(7)`.
+#### `CLONE_PARENT` (desde Linux 2.3.12)
 
-: Sólo un proceso privilegiado (`CAP_SYS_ADMIN`) puede emplear `CLONE_NEWPID`. Esta indicador no puede ser especificada junto con `CLONE_THREAD`.
+Con `CLONE_PARENT`, el padre del hijo nuevo, según `getppid(2)`, será el mismo que el del proceso que realiza la llamada. Sin este indicador, el padre del hijo será el proceso que realiza la llamada, como en `fork(2)`.
 
-`CLONE_NEWUSER`
+La señal que se genera al terminar el hijo se envía al padre identificado por `getppid(2)`. Por tanto, con `CLONE_PARENT`, el destinatario es el padre del proceso que hizo la llamada.
 
-: (Esta indicador se convirtió en significativa para `clone()` en Linux 2.6.23, la corriente `clone()` semantics se fusionó en Linux 3.5, y las piezas finales para hacer los espacios de usuario completamente utilizables fueron fusionadas en Linux 3.8.)
+Ni el proceso `init` global (PID 1 en el espacio de nombres de PID inicial) ni los procesos `init` de otros espacios de nombres de PID pueden usar `CLONE_PARENT` en sus llamadas de clonación. Esta restricción evita crear árboles de procesos con varias raíces y procesos zombis cuyo estado de terminación nadie podría recoger en el espacio de nombres de PID inicial.
 
-: Si se establece `CLONE_NEWUSER`, entonces crear el proceso en un nuevo espacio de nombres de usuario. Si esta indicador no está fijada, entonces (como con `fork(2)`) el proceso se crea en el mismo espacio de nombres de usuario como el proceso invocante.
+#### `CLONE_PARENT_SETTID` (desde Linux 2.5.49)
 
-: Para más información sobre los espacios de nombres de usuario, consulte `namespaces(7)` y `user_namespaces(7)`.
+Guarda el identificador de hilo del hijo en la dirección de la memoria del padre indicada por `parent_tid` en `clone()` o por `cl_args.parent_tid` en `clone3()`. En Linux 2.5.32 a 2.5.48, el indicador `CLONE_SETTID` cumplía esta función. La escritura termina antes de que la llamada de clonación devuelva el control al espacio de usuario.
 
-: Antes de Linux 3.8, el uso de `CLONE_NEWUSER` requiere que el callador tenga tres capacidades: `CAP_SYS_ADMIN`, `CAP_SETUID`, y `CAP_SETGID`. Empezando con Linux 3.8, no se necesitan privilegios para crear un espacio de nombres de usuario.
+#### `CLONE_PID` (de Linux 2.0 a Linux 2.5.15)
 
-: Esta indicador no puede especificarse en conjunto con `CLONE_THREAD` o `CLONE_PARENT`. Por razones de seguridad, `CLONE_NEWUSER` no puede ser especificado en conjunto con `CLONE_FS`.
+Creaba al hijo con el mismo identificador de proceso que el proceso que hacía la llamada. El original señala que tenía poca utilidad fuera de la experimentación con el sistema. Desde Linux 2.3.21, solo el proceso de arranque del sistema (PID 0) podía especificarlo. El indicador desapareció por completo de las fuentes del núcleo en Linux 2.5.16. Después, el núcleo ignoraba el bit sin avisar si aparecía en la máscara `flags`. Mucho más tarde se reutilizó el bit para `CLONE_PIDFD`.
 
-`CLONE_NEWUTS` (desde Linux 2.6.19)
+#### `CLONE_PIDFD` (desde Linux 5.2)
 
-: Si se establece `CLONE_NEWUTS`, entonces crear el proceso en un nuevo `UTS` namespace, cuyos identificadores se inicializan duplicando los identificadores del `UTS` namespace del proceso invocante. Si esta indicador no está fijada, entonces (como con `fork(2)`) el proceso se crea en el mismo `UTS` namespace como el proceso invocante.
+Asigna un descriptor de archivo de PID que hace referencia al hijo y lo guarda en una dirección especificada de la memoria del padre. El nuevo descriptor lleva activado el indicador de cierre al ejecutar otro programa (*close-on-exec*). Los usos de estos descriptores se describen en `pidfd_open(2)`.
 
-: Para más información sobre `UTS` namespaces, consulte `uts_namespaces(7)`.
+- En `clone3()`, la dirección de destino se indica mediante `cl_args.pidfd`.
+- En `clone()`, se indica mediante `parent_tid`. Como este argumento se utiliza para devolver el descriptor de PID, `clone()` no permite combinar `CLONE_PIDFD` con `CLONE_PARENT_SETTID`.
 
-: Sólo un proceso privilegiado (`CAP_SYS_ADMIN`) puede emplear `CLONE_NEWUTS`.
+Desde Linux 6.9, si se combina `CLONE_PIDFD` con `CLONE_THREAD`, el descriptor de PID obtenido identifica un hilo concreto. Si se omite `CLONE_THREAD`, identifica al líder del grupo de hilos.
 
-`CLONE_PARENT` (desde Linux 2.3.12)
+`clone()` devuelve un error si se combina el indicador obsoleto `CLONE_DETACHED` con `CLONE_PIDFD`. En `clone3()` basta especificar `CLONE_DETACHED` para que se produzca un error. Este comportamiento permite reutilizar en el futuro el bit de `CLONE_DETACHED` para ampliar la funcionalidad de los descriptores de PID.
 
-: Si se establece `CLONE_PARENT`, el padre del nuevo niño (como lo devuelve `getppid(2)`) será el mismo que el del proceso invocante.
+#### `CLONE_PTRACE` (desde Linux 2.2)
 
-: Si `CLONE_PARENT` no está establecido, entonces (como con `fork(2)`) el padre del niño es el proceso invocante.
+Si se especifica `CLONE_PTRACE` y se está rastreando el proceso que llama, también se rastrea al hijo (véase `ptrace(2)`).
 
-: Tenga en cuenta que es el proceso padre, tal como lo devuelve `getppid(2)`, que se indica cuando el niño termina, de modo que si se establece `CLONE_PARENT`, entonces se señale al padre del proceso invocante, en lugar del proceso invocante en sí mismo.
+#### `CLONE_SETTLS` (desde Linux 2.5.32)
 
-: La indicador `CLONE_PARENT` no puede ser utilizada en llamadas clonadas por el proceso global de entrada (`PID` 1 en el espacio inicial `PID` namespace) y procesos de entrada en otros `PID` namespaces. Esta restricción impide la creación de árboles de proceso multirraídos, así como la creación de zombies no reabsibles en el espacio inicial `PID` namespace.
+Establece el descriptor de almacenamiento local del hilo (TLS, *Thread Local Storage*) en el valor de `tls`.
 
-`CLONE_PARENT_SETTID` (desde Linux 2.5.49)
+La interpretación de `tls` y su efecto dependen de la arquitectura.
 
-: Almacene el ID de hilo infantil en la ubicación señalada por `parent_tid` (`clone()`) o `cl_args.parent_tid` (`clone3()`) en la memoria del padre. (En Linux 2.5.32-2.5.48 había un indicador `CLONE_SETTID` que hizo esto.) La operación de la tienda completa antes de que la llamada clone devuelve el control al espacio de usuario.
+- En x86 se interpreta como `struct user_desc *` (véase `set_thread_area(2)`).
+- En x86-64 es el nuevo valor del registro de base de `%fs` (véase el argumento `ARCH_SET_FS` de `arch_prctl(2)`).
+- En arquitecturas con un registro dedicado al TLS, es el nuevo valor de ese registro.
 
-`CLONE_PID` (Linux 2.0 a Linux 2.5.15)
+El uso de este indicador requiere conocimientos detallados. Por regla general debería reservarse para las bibliotecas que implementan hilos.
 
-: Si `CLONE_PID` está establecido, el proceso infantil se crea con el mismo proceso ID que el proceso invocante. Esto es bueno para hackear el sistema, pero de otra manera no mucho uso. Desde Linux 2.3.21 en adelante, esta indicador podría ser especificada sólo por el proceso de arranque del sistema (`PID` 0). La indicador desapareció completamente de las fuentes del kernel en Linux 2.5.16. Posteriormente, el kernel ignoraba este bit si se especificaba en el `flags`. Mucho más tarde, el mismo bit fue reciclado para su uso como el indicador `CLONE_PIDFD`.
+#### `CLONE_SIGHAND` (desde Linux 2.0)
 
-`CLONE_PIDFD` (desde Linux 5.2)
+Con `CLONE_SIGHAND`, el proceso que llama y el hijo comparten la tabla de manejadores de señales. Si uno usa `sigaction(2)` para cambiar el comportamiento asociado a una señal, el cambio también afecta al otro. Sin embargo, cada proceso conserva su propia máscara de señales y su propio conjunto de señales pendientes. Así, uno puede bloquear o desbloquear señales con `sigprocmask(2)` sin afectar al otro.
 
-: Si se especifica esta indicador, se asigna un descriptor de archivo `PID` que se refiere al proceso del niño y se coloca en una ubicación especificada en la memoria del padre. La indicador de cierre-on-exec se establece en este nuevo descriptor de archivo. `PID` descriptores de archivos se pueden utilizar para los propósitos descritos en `pidfd_open(2)`.
+Sin `CLONE_SIGHAND`, el hijo hereda una copia de los manejadores de señales del proceso que llama en el momento de la clonación. Las llamadas posteriores a `sigaction(2)` de un proceso no afectan al otro.
 
-•
+Desde Linux 2.6.0, si se especifica `CLONE_SIGHAND`, la máscara `flags` debe incluir también `CLONE_VM`.
 
-: Al utilizar `clone3()`, el descriptor de archivos `PID` se coloca en la ubicación señalada por `cl_args.pidfd`.
+#### `CLONE_STOPPED` (desde Linux 2.6.0)
 
-•
+Con este indicador, el hijo comenzaba detenido como si hubiera recibido `SIGSTOP`. Para reanudarlo había que enviarle `SIGCONT`.
 
-: Al utilizar `clone()`, el descriptor de archivos `PID` se coloca en la ubicación señalada por `parent_tid`. Como el argumento `parent_tid` se utiliza para devolver el descriptor de archivos `PID`, `CLONE_PIDFD` no se puede utilizar con `CLONE_PARENT_SETTID` al llamar `clone()`.
+El indicador se declaró obsoleto en Linux 2.6.25 y se eliminó por completo en Linux 2.6.38. A partir de entonces el núcleo lo ignoraba sin avisar ni devolver un error. En Linux 4.6 se reutilizó el bit para `CLONE_NEWCGROUP`.
 
-: Si `CLONE_PIDFD` se especifica junto con `CLONE_THREAD`, el descriptor de archivos obtenido `PID` se refiere a un hilo específico, en lugar de un líder de grupo de hilos si `CLONE_THREAD` no se especifica. Esta función está disponible desde Linux 6.9.
+#### `CLONE_SYSVSEM` (desde Linux 2.5.10)
 
-: Si el indicador obsoleta `CLONE_DETACHED` se especifica junto a `CLONE_PIDFD` cuando se llama `clone()`, se devuelve un error. Un error también resulta si `CLONE_DETACHED` se especifica al llamar `clone3()`. Este comportamiento de error garantiza que la parte correspondiente a `CLONE_DETACHED` se puede reutilizar para más funciones descriptor de archivos `PID` en el futuro.
+Con `CLONE_SYSVSEM`, el hijo y el proceso que llama comparten una única lista de valores de ajuste de semáforos de System V (`semadj`, véase `semop(2)`). La lista acumula los valores `semadj` de todos los procesos que la comparten. Los ajustes de los semáforos solo se aplican cuando el último proceso que comparte la lista termina o deja de compartirla mediante `unshare(2)`. Sin este indicador, el hijo tiene su propia lista `semadj`, inicialmente vacía.
 
-`CLONE_PTRACE` (desde Linux 2.2)
+#### `CLONE_THREAD` (desde Linux 2.4.0)
 
-: Si se especifica `CLONE_PTRACE`, y se está rastreando el proceso invocante, entonces rastrea al niño también (ver `ptrace(2)`).
+Con `CLONE_THREAD`, el hijo se incorpora al grupo de hilos del proceso que llama. Para facilitar la lectura, en el resto de esta explicación de `CLONE_THREAD` se llama «hilo» a cada proceso de un grupo de hilos.
 
-`CLONE_SETTLS` (desde Linux 2.5.32)
+Linux 2.4 incorporó los grupos de hilos para admitir el modelo de hilos POSIX, en el que varios hilos comparten un único PID. Internamente, ese PID compartido es el identificador del grupo de hilos (TGID). Desde Linux 2.4, `getpid(2)` devuelve el TGID de quien llama.
 
-: El descriptor `TLS` (Tread Local Storage) se establece a `tls`.
+Los hilos de un grupo se distinguen por sus identificadores de hilo (TID), únicos en todo el sistema. Quien crea un hilo recibe su TID como resultado de la función. Cada hilo puede consultar su propio TID con `gettid(2)`.
 
-: La interpretación de `tls` y el efecto resultante es dependiente de la arquitectura. En x86, `tls` se interpreta como un *estructura `user_desc` \(ver `set_thread_area(2)`). En x86-64 es el nuevo valor que se establecerá para el registro base de %fs (ver elARCH`_SET_FS`** argumento a `arch_prctl(2)`). En arquitecturas con un registro dedicado `TLS`, es el nuevo valor de ese registro.
+Si la llamada de clonación omite `CLONE_THREAD`, el hilo resultante se sitúa en un grupo nuevo cuyo TGID coincide con el TID del hilo. Ese hilo es el líder del grupo nuevo.
 
-: El uso de esta indicador requiere conocimientos detallados y generalmente no debe utilizarse excepto en las bibliotecas que implementan el hilodo.
+Un hilo creado con `CLONE_THREAD` tiene el mismo proceso padre que el proceso que realizó la llamada de clonación, como con `CLONE_PARENT`. Por tanto, `getppid(2)` devuelve el mismo valor para todos los hilos del grupo. Cuando termina un hilo creado con `CLONE_THREAD`, el hilo que lo creó no recibe `SIGCHLD` ni otra señal de terminación. Tampoco se puede obtener el estado de ese hilo mediante `wait(2)`. Se dice que el hilo está desvinculado (*detached*).
 
-`CLONE_SIGHAND` (desde Linux 2.0)
+Cuando han terminado todos los hilos del grupo, se envía `SIGCHLD` u otra señal de terminación al proceso padre del grupo.
 
-: Si se establece `CLONE_SIGHAND`, el proceso invocante y el proceso infantil comparten la misma tabla de manipuladores de señal. Si el proceso invocante o el proceso infantil llama a `sigaction(2)` para cambiar el comportamiento asociado con una señal, el comportamiento también se cambia en el otro proceso. Sin embargo, el proceso invocante y los procesos infantiles todavía tienen máscaras de señal y conjuntos de señales pendientes. Así, uno de ellos puede bloquear o desbloquear señales usando `sigprocmask(2)` sin afectar el otro proceso.
+Si cualquier hilo del grupo llama a `execve(2)`, terminan todos los hilos salvo el líder del grupo y el nuevo programa se ejecuta en el líder.
 
-: Si `CLONE_SIGHAND` no está establecido, el proceso del niño hereda una copia de los manipuladores de señal del proceso invocante en el momento de la llamada clon. Llama a `sigaction(2)` realizada más tarde por uno de los procesos no tienen efecto en el otro proceso.
+Si un hilo crea un hijo mediante `fork(2)`, cualquier hilo del grupo puede esperar a ese hijo mediante `wait(2)`.
 
-: Desde Linux 2.6.0, la máscara `flags` también debe incluir `CLONE_VM` si se especifica `CLONE_SIGHAND`.
+Desde Linux 2.5.35, especificar `CLONE_THREAD` obliga a incluir también `CLONE_SIGHAND` en la máscara `flags`. A su vez, desde Linux 2.6.0, `CLONE_SIGHAND` exige `CLONE_VM`.
 
-`CLONE_STOPPED` (desde Linux 2.6.0)
+Las disposiciones y las acciones de las señales se aplican al proceso completo. Si se entrega a un hilo una señal sin manejador, la acción correspondiente afecta a todos los miembros del grupo, ya sea terminar, detenerse, continuar o ignorar la señal.
 
-: Si se establece `CLONE_STOPPED`, el niño se detiene inicialmente (como si se le envió una señal `SIGSTOP`), y debe ser reanudado enviando una señal `SIGCONT`.
+Cada hilo posee su propia máscara de señales, que se establece mediante `sigprocmask(2)`.
 
-: Esta indicador fue `deprecated` desde Linux 2.6.25 hacia adelante, y fue `removed` en conjunto en Linux 2.6.38. Desde entonces, el núcleo ignora silenciosamente sin error. Empezando con Linux 4.6, el mismo bit fue reutilizado para el indicador `CLONE_NEWCGROUP`.
+Una señal puede dirigirse a un proceso o a un hilo.
 
-`CLONE_SYSVSEM` (desde Linux 2.5.10)
+- Una señal dirigida al proceso tiene como destino un grupo de hilos (un TGID). Se entrega a un hilo elegido arbitrariamente entre los que no bloquean la señal. Puede proceder del núcleo por un motivo distinto de una excepción de hardware o haberse enviado mediante `kill(2)` o `sigqueue(3)`.
+- Una señal dirigida a un hilo se entrega a ese hilo concreto. Puede haberse enviado mediante `tgkill(2)` o `pthread_sigqueue(3)` o deberse a que el hilo ejecutó una instrucción de máquina que provocó una excepción de hardware. Por ejemplo, un acceso no válido a memoria puede provocar `SIGSEGV` y una excepción de coma flotante puede provocar `SIGFPE`.
 
-: Si `CLONE_SYSVSEM` se establece, entonces el niño y el proceso invocante comparten una sola lista de ajuste de semaforo del sistema V (`semadj`) valores (ver `semop(2)`). En este caso, la lista compartida se acumula `semadj` valores en todos los procesos que comparten la lista, y los ajustes semaforos se realizan sólo cuando el último proceso que comparte la lista termina (o deja de compartir la lista usando la lista) `unshare(2)`). Si esta indicador no está fijada, entonces el niño tiene una `semadj` lista que está inicialmente vacía.
+`sigpending(2)` devuelve la unión de las señales pendientes dirigidas al proceso y las pendientes para el hilo que llama.
 
-`CLONE_THREAD` (desde Linux 2.4.0)
+Si se entrega al grupo una señal dirigida al proceso y el grupo ha instalado un manejador para ella, el manejador se invoca en **un solo hilo**, elegido arbitrariamente entre los que no la han bloqueado. Si varios hilos del grupo esperan aceptar la misma señal mediante `sigwaitinfo(2)`, el núcleo elige arbitrariamente uno de ellos para recibirla.
 
-: Si se establece `CLONE_THREAD`, el niño se coloca en el mismo grupo de hilos que el proceso invocante. Para hacer el resto de la discusión de `CLONE_THREAD` más legible, el término "tele" se utiliza para referirse a los procesos dentro de un grupo de hilos.
+#### `CLONE_UNTRACED` (desde Linux 2.5.46)
 
-: Los grupos de thread fueron una característica agregada en Linux 2.4 para apoyar la noción `POSIX` de hilos de un conjunto de hilos que comparten un solo `PID`. Internamente, este compartido `PID` es el llamado identificador de grupo de hilos (`TGID`) para el grupo de hilos. Desde Linux 2.4, llama a `getpid(2)` devolver el `TGID` del callador.
+Con `CLONE_UNTRACED`, un proceso que realiza el rastreo no puede imponer `CLONE_PTRACE` a este hijo.
 
-: Los hilos dentro de un grupo pueden distinguirse por sus IDs de hilo únicas (`TID`). Un nuevo hilo `TID` está disponible como resultado de la función devuelto al callador, y un hilo puede obtener su propio `TID` utilizando `gettid(2)`.
+#### `CLONE_VFORK` (desde Linux 2.2)
 
-: Cuando se hace una llamada de clonación sin especificar `CLONE_THREAD`, el hilo resultante se coloca en un nuevo grupo de hilos cuyo `TGID` es el mismo que el hilo `TID`. Este hilo es el `leader` del nuevo grupo de hilos.
+Con `CLONE_VFORK` se suspende la ejecución del proceso que llama hasta que el hijo libera sus recursos de memoria virtual mediante `execve(2)` o `_exit(3)`, como con `vfork(2)`.
 
-: Un nuevo hilo creado con `CLONE_THREAD` tiene el mismo proceso padre que el proceso que hizo la llamada clon (es decir, como `CLONE_PARENT`Así que eso llama `getppid(2)` devolver el mismo valor para todos los hilos en un grupo de hilos. `CLONE_THREAD` el hilo termina, el hilo que lo creó no es enviado un `SIGCHLD` (o otra señal de terminación); ni puede obtenerse el estado de tal hilo utilizando `wait(2)`. (Se dice que el hilo es `detached`.)
+Sin `CLONE_VFORK`, tanto el proceso que llama como el hijo pueden ser seleccionados por el planificador tras la llamada. La aplicación no debe presuponer ningún orden concreto de ejecución.
 
-: Después de que todos los hilos en un grupo de hilos terminen el proceso padre del grupo de hilos se envía una señal `SIGCHLD` (o otra terminación).
+#### `CLONE_VM` (desde Linux 2.0)
 
-: Si alguno de los hilos en un grupo de hilos realiza un `execve(2)`, entonces todos los hilos que no sean el líder del grupo de hilos se terminan, y el nuevo programa se ejecuta en el líder del grupo de hilos.
+Con `CLONE_VM`, el proceso que llama y el hijo se ejecutan en el mismo espacio de memoria. Las escrituras de cualquiera de los dos son visibles para el otro. Las operaciones que establecen o eliminan correspondencias de memoria mediante `mmap(2)` o `munmap(2)` en cualquiera de ellos afectan también al otro.
 
-: Si uno de los hilos en un grupo de hilos crea un niño usando `fork(2)`, entonces cualquier hilo en el grupo puede `wait(2)` para ese niño.
+Sin `CLONE_VM`, el hijo se ejecuta en una copia independiente del espacio de memoria del proceso que llama en el momento de la clonación. Al igual que con `fork(2)`, si uno escribe en memoria o establece o elimina correspondencias de archivos, esas operaciones no afectan al otro.
 
-: Desde Linux 2.5.35, la máscara `flags` también debe incluir `CLONE_SIGHAND` si se especifica `CLONE_THREAD` (y notar que, ya que Linux 2.6.0, `CLONE_SIGHAND` también requiere `CLONE_VM` ser incluido).
-
-: Las disposiciones y acciones de la señal son a nivel de proceso: si una señal sin manipular se entrega a un hilo, entonces afectará (terminar, detener, continuar, ser ignorado en) todos los miembros del grupo de hilos.
-
-: Cada hilo tiene su propia máscara de señal, según lo establecido por `sigprocmask(2)`.
-
-: Una señal puede ser dirigida por procesos o redirigida por hilos. Una señal dirigida por procesos es dirigida a un grupo de hilos (es decir, a `TGID`), y se entrega a un hilo seleccionado arbitrariamente de entre aquellos que no están bloqueando la señal. Una señal puede ser dirigida por procesos porque fue generada por el núcleo por razones distintas a una excepción hardware, o porque fue enviada utilizando `kill(2)` o `sigqueue(3)`. Una señal puede ser el hilo dirigido porque fue enviado usando `tgkill(2)` o `pthread_sigqueue(3)`, o porque el hilo ejecutó una instrucción de lenguaje de máquina que provocó una excepción de hardware (por ejemplo, acceso de memoria inválido que activa `SIGSEGV` o una excepción de punto flotante que activa `SIGFPE`).
-
-: Una llamada a `sigpending(2)` devuelve un conjunto de señal que es la unión de las señales de proceso pendientes y las señales que están pendientes para el hilo invocante.
-
-: Si una señal dirigida por el proceso se envía a un grupo de hilos, y el grupo de hilos ha instalado un manipulador para la señal, entonces el manipulador se invoca en exactamente uno, miembro seleccionado arbitrariamente del grupo de hilos que no ha bloqueado la señal. Si varios hilos en un grupo están esperando aceptar la misma señal utilizando `sigwaitinfo(2)`, el kernel seleccionará arbitrariamente uno de estos hilos para recibir la señal.
-
-`CLONE_UNTRACED` (desde Linux 2.5.46)
-
-: Si se especifica `CLONE_UNTRACED`, entonces un proceso de localización no puede obligar a `CLONE_PTRACE` en este proceso infantil.
-
-`CLONE_VFORK` (desde Linux 2.2)
-
-: Si se establece `CLONE_VFORK`, la ejecución del proceso de convocatoria se suspende hasta que el niño ponga sus recursos de memoria virtual mediante una llamada a `execve(2)` o `_exit(3)` (como con `vfork(2)`).
-
-: Si `CLONE_VFORK` no está establecido, entonces tanto el proceso invocante como el niño son programables después de la llamada, y una solicitud no debe depender de la ejecución que ocurra en ningún orden particular.
-
-`CLONE_VM` (desde Linux 2.0)
-
-: Si se establece `CLONE_VM`, el proceso invocante y el proceso infantil se ejecutan en el mismo espacio de memoria. En particular, los escritos de memoria realizados por el proceso invocante o por el proceso infantil también son visibles en el otro proceso. Además, cualquier mapeo de memoria o desenmascaramiento realizado con `mmap(2)` o `munmap(2)` por el niño o el proceso invocante también afecta al otro proceso.
-
-: Si `CLONE_VM` no está establecido, el proceso infantil se ejecuta en una copia separada del espacio de memoria del proceso invocante en el momento de la llamada clon. La memoria escribe o registra mapas de archivos/reuniones realizados por uno de los procesos no afectan al otro, como con `fork(2)`.
-
-: Si se especifica el indicador `CLONE_VM` y no se especifica el indicador `CLONE_VFORK`, entonces cualquier pila de señal alternativa que fue establecida por `sigaltstack(2)` se despeja en el proceso del niño.
+Si se especifica `CLONE_VM` y se omite `CLONE_VFORK`, se desactiva en el hijo toda pila alternativa de señales que se hubiera establecido con `sigaltstack(2)`.
 
 ## Valor de retorno
 
-En caso de éxito, la identificación de hilo del proceso infantil se devuelve en el hilo de ejecución del callador. Al fallar, -1 es devuelto en el contexto del callador, no se crea ningún proceso infantil, y `errno` se establece para indicar el error.
+En caso de éxito, el hilo que realiza la llamada recibe el identificador de hilo del hijo. En caso de fallo se devuelve `-1` en el contexto de quien llama, no se crea ningún hijo y se asigna a `errno` el valor que indica el error.
 
 ## Errores
 
-`E2BIG` (solo `clone3()`)
-
-: El núcleo no soporta alguna funcionalidad solicitada en esta llamada `clone3()`: El argumento de tamaño es mayor que lo que soporta el núcleo, y hay valores no cero en la estructura después del tamaño soportado por el núcleo.
-
-`E2BIG` (solo `clone3()`)
-
-: El argumento de tamaño es mayor que el tamaño de la página.
-
-`EACCES` (solo `clone3()`)
-
-: `CLONE_INTO_CGROUP` se especificó en `cl_args.flags`, pero las restricciones (descritas en `cgroups(7)`) sobre la colocación del proceso infantil en la versión 2 cgroup a que se refiere `cl_args.cgroup` no se cumplen.
-
-`EAGAIN`
-
-: Demasiados procesos ya se están ejecutando; ver `fork(2)`.
-
-`EBUSY` (solo `clone3()`)
-
-: `CLONE_INTO_CGROUP` se especificó en `cl_args.flags`, pero el descriptor de fichero especificado en `cl_args.cgroup` se refiere a una versión 2 cgroup en la que se habilita un controlador de dominio.
-
-`EEXIST` (solo `clone3()`)
-
-: Uno (o más) de los PIDs especificados en `set_tid` ya existe en el correspondiente `PID` namespace.
-
-`EINVAL`
-
-: Tanto `CLONE_SIGHAND` como `CLONE_CLEAR_SIGHAND` fueron especificados en la máscara `flags`.
-
-`EINVAL`
-
-: `CLONE_SIGHAND` fue especificado en la máscara `flags`, pero `CLONE_VM` no fue. (Desde Linux 2.6.0.)
-
-`EINVAL`
-
-: `CLONE_THREAD` fue especificado en la máscara `flags`, pero `CLONE_SIGHAND` no fue. (Desde Linux 2.5.35.)
-
-`EINVAL`
-
-: `CLONE_THREAD` fue especificado en la máscara `flags`, pero el proceso actual previamente llamado `unshare(2)` con el indicador `CLONE_NEWPID` o utilizado `setns(2)` para reasociarse con un espacio de nombres `PID`.
-
-`EINVAL`
-
-: Tanto `CLONE_FS` como `CLONE_NEWNS` fueron especificados en la máscara `flags`.
-
-`EINVAL` (desde Linux 3.9)
-
-: Tanto `CLONE_NEWUSER` como `CLONE_FS` fueron especificados en la máscara `flags`.
-
-`EINVAL`
-
-: Tanto `CLONE_NEWIPC` como `CLONE_SYSVSEM` fueron especificados en la máscara `flags`.
-
-`EINVAL`
-
-: `CLONE_NEWPID` y uno (o ambos) de `CLONE_THREAD` o `CLONE_PARENT` fueron especificados en la máscara `flags`.
-
-`EINVAL`
-
-: `CLONE_NEWUSER` y `CLONE_THREAD` fueron especificados en la máscara `flags`.
-
-`EINVAL` (desde Linux 2.6.32)
-
-: Se especificó `CLONE_PARENT` y el proceso invocante es un proceso init.
-
-`EINVAL`
-
-: Regresado por la función glibc `clone()` wrapper cuando `fn` o `stack` se especifica como `NULL`.
-
-`EINVAL`
-
-: `CLONE_NEWIPC` se especificó en la máscara `flags`, pero el núcleo no fue configurado con las opciones `CONFIG_SYSVIPC` y `CONFIG_IPC_NS`.
-
-`EINVAL`
-
-: `CLONE_NEWNET` se especificó en la máscara `flags`, pero el núcleo no fue configurado con la opción `CONFIG_NET_NS`.
-
-`EINVAL`
-
-: `CLONE_NEWPID` se especificó en la máscara `flags`, pero el núcleo no fue configurado con la opción `CONFIG_PID_NS`.
-
-`EINVAL`
-
-: `CLONE_NEWUSER` se especificó en la máscara `flags`, pero el núcleo no fue configurado con la opción `CONFIG_USER_NS`.
-
-`EINVAL`
-
-: `CLONE_NEWUTS` se especificó en la máscara `flags`, pero el núcleo no fue configurado con la opción `CONFIG_UTS_NS`.
-
-`EINVAL`
-
-: `stack` no está alineado a un límite adecuado para esta arquitectura. Por ejemplo, en aarch64, `stack` debe ser un múltiplo de 16.
-
-`EINVAL` (solo `clone3()`)
-
-: `CLONE_DETACHED` fue especificado en la máscara `flags`.
-
-`EINVAL` (solo `clone()`)
-
-: `CLONE_PIDFD` fue especificado junto con `CLONE_DETACHED` en la máscara `flags`.
-
-`EINVAL` (antes Linux 6.9)
-
-: `CLONE_PIDFD` fue especificado junto con `CLONE_THREAD` en la máscara `flags`.
-
-`EINVAL` (solo `clone()`)
-
-: `CLONE_PIDFD` fue especificado junto con `CLONE_PARENT_SETTID` en la máscara `flags`.
-
-`EINVAL` (solo `clone3()`)
-
-: `set_tid_size` es mayor que el número de espacios de nombres anidados `PID`.
-
-`EINVAL` (solo `clone3()`)
-
-: Uno de los PID especificados en `set_tid` era un inválido.
-
-`EINVAL` (solo `clone3()`)
-
-: `CLONE_THREAD` o `CLONE_PARENT` se especificó en la máscara `flags`, pero se especificó una señal en `exit_signal`.
-
-`EINVAL` (AArch64 solamente, Linux 4.6 y anterior)
-
-: `stack` no se alineaba a un límite 128-bit.
-
-`ENOMEM`
-
-: No puede asignar suficiente memoria para asignar una estructura de tarea para el niño, o para copiar aquellas partes del contexto del callador que necesitan ser copiadas.
-
-`ENOSPC` (desde Linux 3.7)
-
-: `CLONE_NEWPID` se especificó en la máscara `flags`, pero el límite en la profundidad de anidación de `PID` namespaces habría sido excedido; véase `pid_namespaces(7)`.
-
-`ENOSPC` (desde Linux 4.9; de antemano `EUSERS`)
-
-: `CLONE_NEWUSER` se especificó en el `flags` Máscara, y la llamada causaría que el límite en el número de espacios de nombres de usuario anidados fuera superado. `user_namespaces(7)`.
-
-: Desde Linux 3.11 a Linux 4.8, el error diagnosticado en este caso fue `EUSERS`.
-
-`ENOSPC` (desde Linux 4.9)
-
-: Uno de los valores en la máscara `flags` especifica la creación de un nuevo espacio de nombres de usuario, pero hacerlo habría causado que se excediera el límite definido por el archivo correspondiente en `/proc/sys/user`. Para más detalles, véase `namespaces(7)`.
-
-`EOPNOTSUPP` (solo `clone3()`)
-
-: `CLONE_INTO_CGROUP` fue especificado en `cl_args.flags`, pero el descriptor de fichero especificado en `cl_args.cgroup` se refiere a una versión 2 cgroup que está en el estado de dominio inválido.
-
-`EPERM`
-
-: `CLONE_NEWCGROUP`, `CLONE_NEWIPC`, `CLONE_NEWNET`, `CLONE_NEWNS`, `CLONE_NEWPID`, o `CLONE_NEWUTS` fue especificado por un proceso no privilegiado (proceso sin `CAP_SYS_ADMIN`).
-
-`EPERM`
-
-: `CLONE_PID` fue especificado por un proceso que no sea el proceso 0. (Este error se produce sólo en Linux 2.5.15 y antes.)
-
-`EPERM`
-
-: `CLONE_NEWUSER` se especificó en la máscara `flags`, pero ya sea el ID de usuario eficaz o el ID de grupo efectivo del callador no tiene una asignación en el espacio de nombres de los padres (ver `user_namespaces(7)`).
-
-`EPERM` (desde Linux 3.9)
-
-: `CLONE_NEWUSER` fue especificado en la máscara `flags` y el callador está en un entorno chroot (es decir, el directorio raíz del callador no coincide con el directorio raíz del espacio de nombres de montaje en el que reside).
-
-`EPERM` (solo `clone3()`)
-
-: `set_tid_size` era mayor que cero, y el callador carece de la capacidad `CAP_SYS_ADMIN` en uno o más de los espacios de nombres de usuario que poseen los correspondientes `PID` namespaces.
-
-`ERESTARTNOINTR` (desde Linux 2.6.17)
-
-: La llamada al sistema fue interrumpida por una señal y se reiniciará. (Esto sólo se puede ver durante un rastro.)
-
-`EUSERS` (Linux 3.11 a Linux 4.8)
-
-: `CLONE_NEWUSER` se especificó en la máscara `flags`, y el límite en el número de espacios de nombres de usuario anidados sería superado. Vea la discusión del error `ENOSPC` arriba.
+| Error | Causa |
+|---|---|
+| `E2BIG` (solo `clone3()`) | El núcleo no admite parte de la funcionalidad solicitada. El argumento `size` supera el tamaño admitido por el núcleo y la parte de la estructura que excede ese tamaño contiene valores distintos de cero. |
+| `E2BIG` (solo `clone3()`) | El argumento `size` supera el tamaño de página. |
+| `EACCES` (solo `clone3()`) | Se indicó `CLONE_INTO_CGROUP` en `cl_args.flags`, pero no se cumplen las restricciones de `cgroups(7)` para situar al hijo en el cgroup v2 indicado por `cl_args.cgroup`. |
+| `EAGAIN` | Ya hay demasiados procesos en ejecución. Véase `fork(2)`. |
+| `EBUSY` (solo `clone3()`) | Se indicó `CLONE_INTO_CGROUP` en `cl_args.flags` y el descriptor de `cl_args.cgroup` identifica un cgroup v2 que tiene activado un controlador de dominio. |
+| `EEXIST` (solo `clone3()`) | Al menos uno de los PID indicados en `set_tid` ya existe en el espacio de nombres de PID correspondiente. |
+| `EINVAL` | La máscara `flags` combina `CLONE_SIGHAND` y `CLONE_CLEAR_SIGHAND`. |
+| `EINVAL` (desde Linux 2.6.0) | `flags` incluye `CLONE_SIGHAND` sin `CLONE_VM`. |
+| `EINVAL` (desde Linux 2.5.35) | `flags` incluye `CLONE_THREAD` sin `CLONE_SIGHAND`. |
+| `EINVAL` | `flags` incluye `CLONE_THREAD` y el proceso actual había llamado a `unshare(2)` con `CLONE_NEWPID` o había usado `setns(2)` para volver a asociarse a un espacio de nombres de PID. |
+| `EINVAL` | `flags` combina `CLONE_FS` y `CLONE_NEWNS`. |
+| `EINVAL` (desde Linux 3.9) | `flags` combina `CLONE_NEWUSER` y `CLONE_FS`. |
+| `EINVAL` | `flags` combina `CLONE_NEWIPC` y `CLONE_SYSVSEM`. |
+| `EINVAL` | `flags` incluye `CLONE_NEWPID` junto con `CLONE_THREAD`, `CLONE_PARENT` o ambos. |
+| `EINVAL` | `flags` combina `CLONE_NEWUSER` y `CLONE_THREAD`. |
+| `EINVAL` (desde Linux 2.6.32) | Se especificó `CLONE_PARENT` y quien llama es un proceso `init`. |
+| `EINVAL` | La función envoltorio `clone()` de glibc devuelve este error si `fn` o `stack` vale `NULL`. |
+| `EINVAL` | `flags` incluye `CLONE_NEWIPC`, pero el núcleo no se configuró con las dos opciones necesarias, `CONFIG_SYSVIPC` y `CONFIG_IPC_NS`. |
+| `EINVAL` | `flags` incluye `CLONE_NEWNET`, pero el núcleo se configuró sin `CONFIG_NET_NS`. |
+| `EINVAL` | `flags` incluye `CLONE_NEWPID`, pero el núcleo se configuró sin `CONFIG_PID_NS`. |
+| `EINVAL` | `flags` incluye `CLONE_NEWUSER`, pero el núcleo se configuró sin `CONFIG_USER_NS`. |
+| `EINVAL` | `flags` incluye `CLONE_NEWUTS`, pero el núcleo se configuró sin `CONFIG_UTS_NS`. |
+| `EINVAL` | La alineación de `stack` no es adecuada para esta arquitectura. Por ejemplo, en aarch64 debe ser múltiplo de 16. |
+| `EINVAL` (solo `clone3()`) | `flags` incluye `CLONE_DETACHED`. |
+| `EINVAL` (solo `clone()`) | `flags` combina `CLONE_PIDFD` y `CLONE_DETACHED`. |
+| `EINVAL` (antes de Linux 6.9) | `flags` combina `CLONE_PIDFD` y `CLONE_THREAD`. |
+| `EINVAL` (solo `clone()`) | `flags` combina `CLONE_PIDFD` y `CLONE_PARENT_SETTID`. |
+| `EINVAL` (solo `clone3()`) | `set_tid_size` supera el número de espacios de nombres de PID anidados. |
+| `EINVAL` (solo `clone3()`) | Alguno de los PID indicados en `set_tid` no era válido. |
+| `EINVAL` (solo `clone3()`) | `flags` incluye `CLONE_THREAD` o `CLONE_PARENT` y se especificó una señal en `exit_signal`. |
+| `EINVAL` (solo AArch64, Linux 4.6 y anteriores) | `stack` no estaba alineado a un límite de 128 bits. |
+| `ENOMEM` | No se pudo reservar memoria suficiente para la estructura de tarea del hijo o para copiar las partes del contexto de quien llama que debían duplicarse. |
+| `ENOSPC` (desde Linux 3.7) | Se indicó `CLONE_NEWPID` en `flags` y se habría superado el límite de profundidad de anidamiento de los espacios de nombres de PID. Véase `pid_namespaces(7)`. |
+| `ENOSPC` (desde Linux 4.9, antes `EUSERS`) | Se indicó `CLONE_NEWUSER` en `flags` y se habría superado el límite de espacios de nombres de usuario anidados. Véase `user_namespaces(7)`. Entre Linux 3.11 y Linux 4.8 se devolvía `EUSERS` en este caso. |
+| `ENOSPC` (desde Linux 4.9) | Un valor de `flags` solicitaba crear un espacio de nombres de usuario y se habría superado el límite definido por el archivo correspondiente de `/proc/sys/user`. Véase `namespaces(7)`. |
+| `EOPNOTSUPP` (solo `clone3()`) | Se indicó `CLONE_INTO_CGROUP` en `cl_args.flags` y el descriptor de `cl_args.cgroup` identifica un cgroup v2 en estado `domain invalid`. |
+| `EPERM` | Un proceso sin privilegios (sin `CAP_SYS_ADMIN`) especificó `CLONE_NEWCGROUP`, `CLONE_NEWIPC`, `CLONE_NEWNET`, `CLONE_NEWNS`, `CLONE_NEWPID` o `CLONE_NEWUTS`. |
+| `EPERM` | Un proceso distinto del proceso 0 especificó `CLONE_PID`. Este error solo se da en Linux 2.5.15 y anteriores. |
+| `EPERM` | Se indicó `CLONE_NEWUSER` en `flags` y el UID efectivo o el GID efectivo de quien llama carece de correspondencia en el espacio de nombres padre. Véase `user_namespaces(7)`. |
+| `EPERM` (desde Linux 3.9) | Se indicó `CLONE_NEWUSER` en `flags` y quien llama se encuentra en un entorno `chroot`. Su directorio raíz no coincide con el directorio raíz del espacio de nombres de montaje al que pertenece. |
+| `EPERM` (solo `clone3()`) | `set_tid_size` era mayor que cero y quien llama carece de `CAP_SYS_ADMIN` en uno o más de los espacios de nombres de usuario propietarios de los espacios de nombres de PID correspondientes. |
+| `ERESTARTNOINTR` (desde Linux 2.6.17) | Una señal interrumpió la llamada al sistema y esta se reiniciará. Solo se puede observar durante un rastreo. |
+| `EUSERS` (Linux 3.11 a Linux 4.8) | Se indicó `CLONE_NEWUSER` en `flags` y se habría superado el límite de espacios de nombres de usuario anidados. Véase la explicación de `ENOSPC` anterior. |
 
 ## Versiones
 
-La función glibc `clone()` wrapper hace algunos cambios en la memoria apuntada por `stack` (cambios necesarios para configurar la pila correctamente para el niño) `before` invocando la llamada al sistema `clone()`. Así, en los casos en que `clone()` se utiliza para crear niños recursivamente, no use el búfer empleado para la pila de los padres como la pila del niño.
+La función envoltorio `clone()` de glibc modifica la memoria a la que apunta `stack` **antes** de invocar la llamada al sistema `clone()` para preparar correctamente la pila del hijo. Por tanto, si se utiliza `clone()` para crear hijos recursivamente, no se debe reutilizar como pila del hijo el búfer de la pila del padre.
 
-En i386, `clone()` no debe ser llamado a través de vsyscall, sino directamente a través de `int $0x80`.
+En i386 se debe invocar `clone()` directamente mediante `int $0x80` y evitar la vía de vsyscall.
 
-### Diferencias de biblioteca/canal C
+### Diferencias entre la biblioteca de C y el núcleo
 
-La llamada al sistema `clone()` cruda corresponde más de cerca a `fork(2)` en que la ejecución en el niño continúa desde el punto de la llamada. Como tal, se omiten los argumentos `fn` y `arg` de la función de envoltura `clone()`.
+La llamada directa al sistema `clone()` se parece más a `fork(2)` porque el hijo continúa ejecutándose a partir del punto de la llamada. Por ello se omiten los argumentos `fn` y `arg` de la función envoltorio `clone()`.
 
-En contraste con el envoltorio glibc, el crudo `clone()` sistema llamada acepta `NULL` como un `stack` argumentación (y `clone3()` de la misma manera `cl_args.stack` para ser `NULL`). En este caso, el niño utiliza un duplicado de la pila del padre. (Semántica de copia-en-escritura asegura que el niño obtiene copias separadas de las páginas de la pila cuando cualquiera de los procesos modifica la pila.) En este caso, para una correcta operación, el niño obtiene copias separadas de las páginas de la pila. `CLONE_VM` no debe especificarse la opción. (Si el niño `shares` la memoria del padre debido al uso de el indicador `CLONE_VM`, entonces no se produce una duplicación de copia a escritura y es probable que el caos resulte.)
+La llamada directa al sistema `clone()` admite `NULL` en `stack`, a diferencia de la función de glibc. `clone3()` también admite `NULL` en `cl_args.stack`. En ese caso, el hijo utiliza una copia de la pila del padre. La copia en escritura garantiza al hijo copias separadas de las páginas de la pila cuando cualquiera de los procesos la modifica. Para que esto funcione correctamente se debe omitir `CLONE_VM`. Si el hijo comparte la memoria del padre por haberse indicado `CLONE_VM`, la duplicación por copia en escritura no se produce y es muy probable que el resultado sea caótico.
 
-El orden de los argumentos también difiere en la llamada de la sistema crudo, y hay variaciones en los argumentos a través de las arquitecturas, como se detalla en los párrafos siguientes.
+El orden de los argumentos de la llamada directa también es distinto y varía según la arquitectura.
 
-La interfaz de llamada de sistema crudo en x86-64 y algunas otras arquitecturas (incluyendo sh, tile y alpha) es:
+En x86-64 y algunas otras arquitecturas, entre ellas sh, tile y alpha, la interfaz de la llamada directa es la siguiente.
 
 ```
 long clone(unsigned long flags, void *stack,
@@ -645,7 +485,7 @@ long clone(unsigned long flags, void *stack,
            unsigned long tls);
 ```
 
-En x86-32, y varias otras arquitecturas comunes (incluyendo la puntuación, `ARM`, `ARM` 64, PA-`RISC`, arc, Power PC, xtensa y `MIPS`), se revierte el orden de los dos últimos argumentos:
+En x86-32 y otras arquitecturas habituales, entre ellas score, ARM, ARM 64, PA-RISC, arc, Power PC, xtensa y MIPS, se invierte el orden de los dos últimos argumentos.
 
 ```
 long clone(unsigned long flags, void *stack,
@@ -653,7 +493,7 @@ long clone(unsigned long flags, void *stack,
           int *child_tid);
 ```
 
-En las arquitecturas nítidas y s390, se revierte el orden de los dos primeros argumentos:
+En cris y s390 se invierte el orden de los dos primeros argumentos.
 
 ```
 long clone(void *stack, unsigned long flags,
@@ -661,7 +501,7 @@ long clone(void *stack, unsigned long flags,
            unsigned long tls);
 ```
 
-En la arquitectura de microblaze se suministra un argumento adicional:
+En microblaze se proporciona un argumento adicional.
 
 ```
 long clone(unsigned long flags, void *stack,
@@ -670,9 +510,9 @@ long clone(unsigned long flags, void *stack,
            unsigned long tls);
 ```
 
-### negro, m68k, y sparc
+### blackfin, m68k y sparc
 
-Las convenciones de argumentación sobre la aleta negra, m68k y sparc son diferentes de las descripciones anteriores. Para más detalles, consulte la fuente del núcleo (y glibc).
+Las convenciones de paso de argumentos en blackfin, m68k y sparc difieren de las anteriores. Para más detalles, consúltense las fuentes del núcleo y de glibc.
 
 ## Estándares
 
@@ -680,31 +520,35 @@ Linux.
 
 ## Historia
 
-`clone3()`
+`clone3()` se incorporó en Linux 5.3.
 
-: Linux 5.3.
+### Linux 2.4 y anteriores
 
-### Linux 2.4 y antes
+En la serie Linux 2.4.x, `CLONE_THREAD` generalmente no hacía que el hilo nuevo tuviese el mismo padre que el proceso que llamaba. Sin embargo, de Linux 2.4.7 a Linux 2.4.18, `CLONE_THREAD` implicaba `CLONE_PARENT`, como en Linux 2.6.0 y posteriores.
 
-En la serie Linux 2.4.x, `CLONE_THREAD` generalmente no hace que el padre del nuevo hilo sea el mismo que el padre del proceso invocante. Sin embargo, desde Linux 2.4.7 a Linux 2.4.18 el indicador `CLONE_THREAD` implicó el indicador `CLONE_PARENT` (como en Linux 2.6.0 y más tarde).
-
-En Linux 2.4 y antes, `clone()` no toma argumentos `parent_tid`, `tls`, y `child_tid`.
+En Linux 2.4 y anteriores, `clone()` no recibía los argumentos `parent_tid`, `tls` y `child_tid`.
 
 ### ia64
 
-En ia64 se utilizó una interfaz diferente: `__clone2(2)`.
+En ia64 se utilizaba una interfaz distinta, `__clone2(2)`.
 
 ## Notas
 
-Un uso de estas llamadas al sistema es implementar los hilos: múltiples flujos de control en un programa que se ejecutan simultáneamente en un espacio de dirección compartido.
+Uno de los usos de estas llamadas al sistema es implementar hilos, es decir, varios flujos de control de un programa que se ejecutan de forma concurrente en un espacio de direcciones compartido.
 
-La llamada al sistema `kcmp(2)` puede utilizarse para comprobar si dos procesos comparten varios recursos como una tabla descriptor de archivos, las operaciones de deshacer de semaforo del sistema V o un espacio virtual de dirección.
+La llamada al sistema `kcmp(2)` permite comprobar si dos procesos comparten recursos como la tabla de descriptores de archivo, las operaciones de reversión de los semáforos de System V o el espacio de direcciones virtuales.
 
-Los manipuladores registrados usando `pthread_atfork(3)` no se ejecutan durante una llamada de clonación.
+Durante una llamada de clonación no se ejecutan los manejadores registrados mediante `pthread_atfork(3)`.
 
 ## Fallos
 
-`GNU` C versiones de la biblioteca 2.3.4 hasta e incluyendo 2.24 contenía una función de envoltura para `getpid(2)` que realizaba caché de PIDs. Este caché dependía del soporte en el envoltorio glibc para `clone()`, pero las limitaciones en la implementación significaban que el caché no estaba actualizado en algunas circunstancias. En particular, si se entrega una señal al niño inmediatamente después de la llamada `clone()`, entonces una llamada a `getpid(2)` en un manejador para la señal podría devolver el `PID` del proceso invocante ("el padre"), si el envoltorio clonado no hubiera tenido aún la oportunidad de actualizar el caché `PID` en el niño. (Esta discusión ignora el caso en que se creó el niño usando `CLONE_THREAD`, cuando `getpid(2)` debe devolver el mismo valor en el niño y en el proceso que se llama `clone()`, ya que el callador y el niño están en el mismo grupo de hilos. El problema de estalla-cache también no ocurre si el argumento `flags` incluye `CLONE_VM`.) Para obtener la verdad, a veces fue necesario usar código como el siguiente:
+Desde la versión 2.3.4 hasta la 2.24, ambas inclusive, la biblioteca de C de GNU incluía una función envoltorio de `getpid(2)` que guardaba los PID en caché. Esta caché dependía de la función envoltorio `clone()` de glibc. Por limitaciones de la implementación, en determinadas circunstancias la caché quedaba desactualizada.
+
+En particular, si se entregaba una señal al hijo inmediatamente después de la llamada a `clone()` y la función envoltorio aún no había podido actualizar la caché del hijo, una llamada a `getpid(2)` desde el manejador de esa señal podía devolver el PID del proceso que había hecho la llamada («el padre»).
+
+Queda fuera de esta explicación el caso de un hijo creado con `CLONE_THREAD`. En ese caso, `getpid(2)` debe devolver el mismo valor en el hijo y en el proceso que llamó a `clone()`, pues ambos pertenecen al mismo grupo de hilos. El problema de la caché desactualizada tampoco se da cuando `flags` incluye `CLONE_VM`.
+
+Para obtener el PID real, a veces era necesario recurrir a código como el siguiente.
 
 ```
 #include <syscall.h>
@@ -712,21 +556,16 @@ pid_t mypid;
 mypid = syscall(SYS_getpid);
 ```
 
-Debido al problema de estalla-cache, así como otros problemas observados en `getpid(2)`, la función de caché `PID` fue eliminada en glibc 2.25.
+Debido a este problema y a los demás descritos en `getpid(2)`, glibc 2.25 eliminó la caché de PID.
 
 ## Ejemplos
 
-El siguiente programa demuestra el uso de `clone()` crear un proceso infantil que se ejecute en un proceso separado `UTS` espacio de nombres. El niño cambia el nombre de host en su `UTS` namespace. Tanto el padre como el niño luego muestran el nombre de host del sistema, haciendo posible ver que el nombre de host difiere en el `UTS` por ejemplo del uso de este programa, vea `setns(2)`.
+El siguiente programa utiliza `clone()` para crear un hijo que se ejecuta en un espacio de nombres UTS independiente. El hijo cambia el nombre del equipo en su espacio UTS. A continuación, tanto el padre como el hijo muestran el nombre del equipo, lo que permite observar que los nombres difieren entre ambos espacios UTS. Véase un ejemplo de uso del programa en `setns(2)`.
 
-Dentro del programa de muestra, asignamos la memoria que se utilizará para la pila del niño utilizando `mmap(2)` en lugar de `malloc(3)` por las siguientes razones:
+El programa reserva la memoria de la pila del hijo con `mmap(2)` en vez de `malloc(3)` por dos motivos.
 
-•
-
-: `mmap(2)` asigna un bloque de memoria que comienza en un límite de página y es un múltiplo del tamaño de la página. Esto es útil si queremos establecer una página de guardia (una página con protección `PROT_NONE`) al final de la pila utilizando `mprotect(2)`.
-
-•
-
-: Podemos especificar el indicador `MAP_STACK` para solicitar una asignación que sea adecuada para una pila. Por el momento, esta indicador es una no-op en Linux, pero existe y tiene efecto en algunos otros sistemas, por lo que debemos incluirla para portabilidad.
+- `mmap(2)` reserva un bloque que comienza en un límite de página y cuyo tamaño es múltiplo del tamaño de página. Esto facilita colocar al final de la pila una página de guarda (una página con protección `PROT_NONE`) mediante `mprotect(2)`.
+- El indicador `MAP_STACK` permite solicitar una correspondencia apropiada para una pila. Por el momento carece de efecto en Linux, pero existe y tiene efecto en otros sistemas, por lo que conviene incluirlo por portabilidad.
 
 ### Código fuente del programa
 

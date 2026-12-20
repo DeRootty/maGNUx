@@ -1,0 +1,57 @@
+{
+  "id": "CD-20261220-050",
+  "date": "2026-12-20",
+  "baseline_commit": "831b84ba40a885bc590296c03e3b40bb36421484",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 427,
+  "pending": 74,
+  "pages": [
+    {
+      "page": "clone",
+      "source_path": "man/man2/clone.2",
+      "source_sha256": "2940e7d867ba1f6b7d166caf9e38bc257b390920ca3c78f558c125d02a9ab1db",
+      "source_git_blob": "93ec2f95f9bb625f38fa1625b7258fc26fd31d7d",
+      "previous_sha256": "7a7507a43d64823f37d5170a2d739194e769ca3078b287139e4a8161ab4b7be7",
+      "previous_git_blob": "969e2ba969f4ade59a6c9d3e37df97b64c6216db",
+      "translation_sha256": "e1799228d97379fd5f929e7c61e412cd77406bef9e4c5666675c3c7250dc280d",
+      "translation_git_blob": "41748884e6d156f692cdfc4059f67d9c64d3071e",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "VERSIONS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "BUGS",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "The clone() wrapper function",
+        "clone3()",
+        "Equivalence between clone() and clone3() arguments",
+        "The child termination signal",
+        "The set_tid array",
+        "The flags mask",
+        "C library/kernel differences",
+        "blackfin, m68k, and sparc",
+        "Linux 2.4 and earlier",
+        "ia64",
+        "Program source"
+      ],
+      "source_pre_blocks": 15,
+      "translation_literal_blocks": 15,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261220-050-01",
+      "discrepancy": "El borrador confundía al proceso que llama con el padre, convertía el entero devuelto por fn en un «número de teléfono» y perdía la condición de señal cero. Traducía literalmente los nombres de las arquitecturas score, cris y blackfin y desfiguraba el tipo de TLS y ARCH_SET_FS.",
+      "correction": "Se distinguieron la función de glibc, la llamada directa y clone3(). Se cotejaron las máscaras de la señal, las pilas y las variantes de ABI, los PID de set_tid, los 28 indicadores, las condiciones de envío de señales, las referencias a init, los cambios históricos y las 43 entradas de error. Se restituyeron la distinción entre PID, TID y TGID, el efecto de CLONE_PARENT, el alcance de wait(2) y los requisitos de CLONE_THREAD."
+    }
+  ]
+}
