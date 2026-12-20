@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (20-12-2026)** [439 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 62 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (20-12-2026)** [440 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 61 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -100,7 +100,7 @@
 | [ioprio_set.2](ioprio_set.md) | [roff](original/ioprio_set.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [ipc.2](ipc.md) | [roff](original/ipc.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [kcmp.2](kcmp.md) | [roff](original/kcmp.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [kexec_load.2](kexec_load.md) | [roff](original/kexec_load.2) | Borrador automático íntegro |
+| [kexec_load.2](kexec_load.md) | [roff](original/kexec_load.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [keyctl.2](keyctl.md) | [roff](original/keyctl.2) | Borrador automático íntegro |
 | [kill.2](kill.md) | [roff](original/kill.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [landlock_add_rule.2](landlock_add_rule.md) | [roff](original/landlock_add_rule.2) | Cotejo directo completo por asistente, revisión humana pendiente |

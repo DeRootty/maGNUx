@@ -2096,7 +2096,15 @@
       "segments": 68,
       "fragment_fallbacks": 2,
       "draft": true,
-      "translation_sha256": "9d9519085d6880098aaa9313277cef16ddfe71b560adbb9130276a2e4c42a1ca"
+      "translation_sha256": "27eec3fde383ae4ca9c131b4f3ab5ae12039a4642eb64d877a8a019e03b8adc1",
+      "previous_translation_sha256": "9d9519085d6880098aaa9313277cef16ddfe71b560adbb9130276a2e4c42a1ca",
+      "direct_review": {
+        "id": "CD-20261220-061",
+        "date": "2026-12-20",
+        "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-061.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2/keyctl.2",

@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/kexec_load.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 20-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-061.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2010, Intel Corp.; Copyright 2014, Vivek Goyal <vgoyal@redhat.com>; Copyright 2015, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/kexec_load.2`; SHA-256 `a6fc0dd1737ded2ddc980c8d5ad9804
 
 ## Nombre
 
-`kexec_load, kexec_file_load` - cargar un nuevo núcleo para la ejecución posterior
+`kexec_load, kexec_file_load` - cargar un nuevo núcleo para ejecutarlo más adelante
 
 ## Biblioteca
 
@@ -34,25 +34,25 @@ long syscall(SYS_kexec_file_load, int kernel_fd, int initrd_fd,
              unsigned long flags);
 ```
 
-`Note`: glibc no proporciona envolturas para estas llamadas al sistema, lo que requiere el uso de `syscall(2)`.
+**Nota.** glibc no proporciona funciones de biblioteca que encapsulen estas llamadas al sistema, por lo que es necesario utilizar `syscall(2)`.
 
 ## Descripción
 
-La llamada al sistema `kexec_load()` carga un nuevo núcleo que puede ejecutarse más adelante por `reboot(2)`.
+La llamada al sistema `kexec_load()` carga un nuevo núcleo que se puede ejecutar más adelante mediante `reboot(2)`.
 
-El argumento `flags` es una máscara de bits que controla el funcionamiento de la llamada. Los siguientes valores pueden ser especificados en `flags`:
+El argumento `flags` es una máscara de bits que controla el comportamiento de la llamada. Admite los siguientes indicadores.
 
 `KEXEC_ON_CRASH` (desde Linux 2.6.13)
 
-: Ejecute el nuevo núcleo automáticamente en un fallo del sistema. Este " kernel de malla" se carga en un área de memoria reservada que se determina en el momento de arranque utilizando el parámetro de línea de comando `crashkernel` kernel. La ubicación de esta memoria reservada se exporta al espacio de usuario a través del archivo `/proc/iomem`, en una entrada etiquetada "Número de código". Una aplicación de espacio-usuario puede analizar este archivo y preparar una lista de segmentos (ver como destino reservado). Si se especifica esta indicador, el kernel comprueba que los segmentos de destino especificados en `segments` entran dentro de la región reservada.
+: Hace que el nuevo núcleo se ejecute automáticamente si se produce un fallo del sistema. Este núcleo de recuperación se carga en una zona de memoria reservada que se determina durante el arranque mediante el parámetro `crashkernel` de la línea de órdenes del núcleo. El archivo `/proc/iomem` expone su ubicación al espacio de usuario en una entrada con la etiqueta literal `Crash kernel`. Una aplicación puede analizar ese archivo y preparar una lista de segmentos que tengan como destino la memoria reservada. Cuando se especifica este indicador, el núcleo comprueba que los segmentos de destino descritos en `segments` queden dentro de la región reservada.
 
 `KEXEC_PRESERVE_CONTEXT` (desde Linux 2.6.27)
 
-: Preserve el hardware y los estados de software del sistema antes de ejecutar el nuevo núcleo. Esto podría utilizarse para suspender el sistema. Esta indicador está disponible sólo si el núcleo fue configurado con `CONFIG_KEXEC_JUMP`, y es eficaz sólo si `nr_segments` es mayor que 0.
+: Conserva el estado del hardware y del software del sistema antes de ejecutar el nuevo núcleo. Puede utilizarse para suspender el sistema. Este indicador solo está disponible si el núcleo se configuró con `CONFIG_KEXEC_JUMP` y solo surte efecto si `nr_segments` es mayor que cero.
 
-Las mordidas de alto orden (correspondiendo a la máscara `0xffff0000`) de `flags` contiene la arquitectura del núcleo a ser ejecutado. Especifique (OR) la constante `KEXEC_ARCH_DEFAULT` para utilizar la arquitectura actual, o una de las siguientes constantes de arquitectura `KEXEC_ARCH_386`, `KEXEC_ARCH_68K`, `KEXEC_ARCH_X86_64`, `KEXEC_ARCH_PPC`, `KEXEC_ARCH_PPC64`, `KEXEC_ARCH_IA_64`, `KEXEC_ARCH_ARM`, `KEXEC_ARCH_S390`, `KEXEC_ARCH_SH`, `KEXEC_ARCH_MIPS`, y `KEXEC_ARCH_MIPS_LE`. La arquitectura debe ser ejecutable en el `CPU` del sistema.
+Los bits de mayor peso de `flags`, correspondientes a la máscara `0xffff0000`, indican la arquitectura del núcleo que se va a ejecutar. Para utilizar la arquitectura actual, combine los indicadores mediante una operación OR bit a bit con `KEXEC_ARCH_DEFAULT`. También puede especificar una de las constantes `KEXEC_ARCH_386`, `KEXEC_ARCH_68K`, `KEXEC_ARCH_X86_64`, `KEXEC_ARCH_PPC`, `KEXEC_ARCH_PPC64`, `KEXEC_ARCH_IA_64`, `KEXEC_ARCH_ARM`, `KEXEC_ARCH_S390`, `KEXEC_ARCH_SH`, `KEXEC_ARCH_MIPS` o `KEXEC_ARCH_MIPS_LE`. La CPU del sistema debe poder ejecutar código de la arquitectura elegida.
 
-El argumento `entry` es la dirección de entrada física en la imagen del núcleo. El argumento `nr_segments` es el número de segmentos apuntados por el puntero `segments`; el núcleo impone un límite (arbitrario) de 16 en el número de segmentos. El argumento `segments` es una matriz de estructuras `kexec_segment` que definen el diseño del núcleo:
+El argumento `entry` indica la dirección física del punto de entrada de la imagen del núcleo. El argumento `nr_segments` indica el número de segmentos a los que apunta `segments`. El núcleo impone un límite arbitrario de 16 segmentos. El argumento `segments` es un vector de estructuras `kexec_segment` que describen la distribución de la imagen del núcleo en memoria.
 
 ```
 struct kexec_segment {
@@ -67,103 +67,95 @@ struct kexec_segment {
 };
 ```
 
-La imagen del núcleo definida por `segments` se copia desde el proceso invocante al núcleo ya sea en memoria regular o en memoria reservada (si se establece `KEXEC_ON_CRASH`). El núcleo realiza primero varios controles de cordura sobre la información transmitida en `segments`. Si estos cheques pasan, el núcleo copia los datos del segmento a la memoria del núcleo. Cada segmento especificado en `segments` se copia de la siguiente manera:
+La imagen descrita por `segments` se copia desde el proceso invocante a la memoria del núcleo, ya sea a memoria ordinaria o, si se ha activado `KEXEC_ON_CRASH`, a memoria reservada. El núcleo comprueba primero la coherencia de los datos de `segments`. Si superan las comprobaciones, copia cada segmento del modo siguiente.
 
-•
+- `buf` y `bufsz` identifican la región de origen en el espacio de direcciones virtuales del proceso invocante. El valor de `bufsz` no puede superar el de `memsz`.
+- `mem` y `memsz` indican la dirección física inicial y la longitud de la región de destino. Ambos valores deben ser múltiplos del tamaño de página del sistema.
+- Se copian `bufsz` bytes del búfer de origen al búfer de destino del núcleo. Si `bufsz` es menor que `memsz`, se rellenan con ceros los bytes restantes del búfer de destino.
 
-: `buf` y `bufsz` identifican una región de memoria en el espacio de dirección virtual del callador que es la fuente de la copia. El valor en `bufsz` no puede exceder el valor en el campo `memsz`.
+En un reinicio normal mediante `kexec`, sin `KEXEC_ON_CRASH`, los datos de los segmentos se cargan en cualquier zona de memoria disponible. Se trasladan a su destino definitivo al reiniciar mediante `kexec`, por ejemplo, cuando se ejecuta `kexec(8)` con la opción `-e`.
 
-•
+Si se activa `KEXEC_ON_CRASH` para actuar en caso de pánico del núcleo, los datos de los segmentos se cargan en la memoria reservada en el momento de la llamada. Tras el fallo, el mecanismo `kexec` solo tiene que transferir el control al núcleo de recuperación.
 
-: `mem` y `memsz` especificar un rango de dirección física que es el objetivo de la copia. Los valores especificados en ambos campos deben ser múltiples del tamaño de la página del sistema.
+La llamada `kexec_load()` solo está disponible si el núcleo se configuró con `CONFIG_KEXEC`.
 
-•
+### `kexec_file_load()`
 
-: `bufsz` bytes se copian del búfer fuente al búfer del núcleo objetivo. Si `bufsz` es menos que `memsz`, entonces los bytes de exceso en el búfer del núcleo se desconectan.
+La llamada `kexec_file_load()` funciona de forma similar a `kexec_load()`, pero recibe otros argumentos. Lee la imagen del núcleo del archivo al que hace referencia el descriptor `kernel_fd` y el disco RAM inicial (`initrd`) del archivo identificado por `initrd_fd`. El argumento `cmdline` apunta a un búfer que contiene la línea de órdenes del nuevo núcleo. El argumento `cmdline_len` especifica el tamaño de ese búfer. El último byte debe ser un byte nulo (`'\0'`).
 
-En caso de un kexec normal (es decir, no se establece el indicador `KEXEC_ON_CRASH`), los datos del segmento se cargan en cualquier memoria disponible y se trasladan al destino final a la hora de reinicio kexec (por ejemplo, cuando el comando `kexec(8)` se ejecuta con la opción `-e`).
-
-En caso de kexec sobre el pánico (es decir, se establece el indicador `KEXEC_ON_CRASH`), los datos del segmento se cargan a la memoria reservada en el momento de la llamada, y, después de un accidente, el mecanismo kexec simplemente pasa el control a ese núcleo.
-
-La llamada al sistema `kexec_load()` está disponible sólo si el núcleo fue configurado con `CONFIG_KEXEC`.
-
-### `kexec_file_load`()
-
-El `kexec_file_load()` llamada al sistema es similar a `kexec_load()`, pero toma un conjunto diferente de argumentos. Lee el kernel para ser cargado del archivo referido por el descriptor de archivo `kernel_fd`, y el initrd (inicial `RAM` disco) a ser cargado de archivo a que se refiere el descriptor del archivo `initrd_fd`. El `cmdline` argumentación es un puntero a un búfer que contiene la línea de comandos para el nuevo núcleo. `cmdline_len` argumentación especifica el tamaño del búfer. El último byte en el búfer debe ser un byte null ('\0').
-
-El argumento `flags` es una máscara de bits que modifica el comportamiento de la llamada. Los siguientes valores pueden ser especificados en `flags`:
+El argumento `flags` es una máscara de bits que modifica el comportamiento de la llamada. Admite los siguientes indicadores.
 
 `KEXEC_FILE_UNLOAD`
 
-: Descarga el kernel cargado actualmente.
+: Retira de la memoria la imagen del núcleo que se había cargado para su ejecución posterior mediante `kexec`.
 
 `KEXEC_FILE_ON_CRASH`
 
-: Cargue el nuevo núcleo en la región de memoria reservada para el núcleo de choque (como para `KEXEC_ON_CRASH`). Este kernel está arrancado si el kernel actualmente en funcionamiento se bloquea.
+: Carga el nuevo núcleo en la región de memoria reservada para el núcleo de recuperación, como hace `KEXEC_ON_CRASH`. El nuevo núcleo arranca si falla el que está en ejecución.
 
 `KEXEC_FILE_NO_INITRAMFS`
 
-: Carga initrd/initramfs es opcional. Especifique esta indicador si no se cargan initramfs. Si esta indicador está fijada, se ignora el valor pasado en `initrd_fd`.
+: La carga de `initrd` o `initramfs` es opcional. Especifique este indicador si no se va a cargar un `initramfs`. En ese caso se ignora el valor de `initrd_fd`.
 
-La llamada al sistema `kexec_file_load()` se agregó para proporcionar soporte para sistemas donde la carga "kexec" debe limitarse a solamente los núcleos que se firman. Esta llamada al sistema está disponible sólo si el núcleo fue configurado con `CONFIG_KEXEC_FILE`.
+La llamada `kexec_file_load()` se incorporó para dar soporte a sistemas en los que la carga mediante `kexec` debe restringirse a núcleos firmados. Solo está disponible si el núcleo se configuró con `CONFIG_KEXEC_FILE`.
 
 ## Valor de retorno
 
-En caso de éxito, estas llamadas de sistema devuelven 0. En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
+En caso de éxito, ambas llamadas devuelven `0`. En caso de error, devuelven `-1` y establecen `errno` para indicar la causa.
 
 ## Errores
 
 `EADDRNOTAVAIL`
 
-: Las indicadores `KEXEC_ON_CRASH` fueron especificadas, pero la región especificada por los campos `mem` y `memsz` de una de las entradas `segments` está fuera del rango de memoria reservada para el núcleo de choque.
+: Se especificó `KEXEC_ON_CRASH`, pero la región que describen `mem` y `memsz` en una de las entradas de `segments` queda fuera del intervalo de memoria reservado para el núcleo de recuperación.
 
 `EADDRNOTAVAIL`
 
-: El valor en un campo `mem` o `memsz` en una de las entradas `segments` no es un múltiplo del tamaño de la página del sistema.
+: El valor de `mem` o `memsz` en una de las entradas de `segments` no es múltiplo del tamaño de página del sistema.
 
 `EBADF`
 
-: `kernel_fd` o `initrd_fd` no es un descriptor de archivos válido.
+: `kernel_fd` o `initrd_fd` no es un descriptor de archivo válido.
 
 `EBUSY`
 
-: Otro núcleo de fallo ya está siendo cargado o un núcleo de choque ya está en uso.
+: Ya se está cargando otro núcleo de recuperación o hay uno en uso.
 
 `EINVAL`
 
-: `flags` es inválido.
+: El valor de `flags` no es válido.
 
 `EINVAL`
 
-: El valor de un campo `bufsz` en una de las entradas `segments` supera el valor en el campo correspondiente `memsz`.
+: En una entrada de `segments`, `bufsz` supera el valor de `memsz` de esa misma entrada.
 
 `EINVAL`
 
-: `nr_segments` supera `KEXEC_SEGMENT_MAX` (16).
+: `nr_segments` supera el límite `KEXEC_SEGMENT_MAX` (16).
 
 `EINVAL`
 
-: Dos o más de los búferes de destino del núcleo se superponen.
+: Dos o más búferes de destino del núcleo se solapan.
 
 `EINVAL`
 
-: El valor en `cmdline[cmdline_len-1]` no es '\0'.
+: El valor de `cmdline[cmdline_len-1]` es distinto de `'\0'`.
 
 `EINVAL`
 
-: El archivo a que se refiere `kernel_fd` o `initrd_fd` está vacío (longitud cero).
+: El archivo al que hace referencia `kernel_fd` o `initrd_fd` está vacío (longitud cero).
 
 `ENOEXEC`
 
-: `kernel_fd` no se refiere a un archivo abierto, o el kernel no puede cargar este archivo. Actualmente, el archivo debe ser un bzImage y contener un kernel x86 que se puede cargar por encima de 4 GiB en memoria (ver el archivo fuente del núcleo `Documentation/arch/x86/boot.rst`).
+: `kernel_fd` no hace referencia a un archivo abierto o el núcleo no puede cargar el archivo. Según esta edición del manual, el archivo debe tener el formato `bzImage` y contener un núcleo x86 que pueda cargarse por encima de los 4 GiB de memoria. Véase `Documentation/arch/x86/boot.rst` en el árbol de fuentes del núcleo.
 
 `ENOMEM`
 
-: No podía asignar memoria.
+: No se pudo reservar memoria.
 
 `EPERM`
 
-: El callador no tiene la capacidad `CAP_SYS_BOOT`.
+: El proceso invocante carece de la capacidad `CAP_SYS_BOOT`.
 
 ## Estándares
 
@@ -183,4 +175,4 @@ Linux.
 
 `reboot(2)`, `syscall(2)`, `kexec(8)`
 
-Los archivos fuente del núcleo `Documentation/kdump/kdump.rst` y `Documentation/admin-guide/kernel-parameters.txt`
+Archivos del árbol de fuentes del núcleo `Documentation/kdump/kdump.rst` y `Documentation/admin-guide/kernel-parameters.txt`

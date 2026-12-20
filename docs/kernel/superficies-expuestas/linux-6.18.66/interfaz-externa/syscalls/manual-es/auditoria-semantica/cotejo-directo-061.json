@@ -1,0 +1,43 @@
+{
+  "id": "CD-20261220-061",
+  "date": "2026-12-20",
+  "baseline_commit": "b681937bc8472b5dac4c8eda1aa17a4555d8a1a9",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 440,
+  "pending": 61,
+  "pages": [
+    {
+      "page": "kexec_load",
+      "source_path": "man/man2/kexec_load.2",
+      "source_sha256": "a6fc0dd1737ded2ddc980c8d5ad9804360220fbeba50d01997366d1795f43f12",
+      "source_git_blob": "a8cda6c2df03bd059cd6567a7dc19ab9633ccbf1",
+      "previous_sha256": "9d9519085d6880098aaa9313277cef16ddfe71b560adbb9130276a2e4c42a1ca",
+      "previous_git_blob": "699634605fae976e264b1b0cba517cb24455be99",
+      "translation_sha256": "27eec3fde383ae4ca9c131b4f3ab5ae12039a4642eb64d877a8a019e03b8adc1",
+      "translation_git_blob": "33990558132f1057d44793f16560a57229d335db",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "kexec_file_load()"
+      ],
+      "source_pre_blocks": 3,
+      "translation_literal_blocks": 3,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261220-061-01",
+      "discrepancy": "El borrador sustituía la etiqueta «Crash kernel» de /proc/iomem por «Número de código» y describía el relleno con ceros como una desconexión de bytes.",
+      "correction": "Se restituyó la etiqueta literal y se aclararon los intervalos de memoria, el relleno con ceros, el momento de la copia y la diferencia entre la imagen preparada y el núcleo en ejecución."
+    }
+  ]
+}
