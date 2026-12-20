@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/futex.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 20-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-055.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2015, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: Permiso literal FREELY_REDISTRIBUTABLE (original adjunto: modificación y redistribución libres; sin SPDX declarado).
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/futex.2`; SHA-256 `ef2d871a1f7a42f9a667ca285362aab1e7ce
 
 ## Nombre
 
-futex - bloqueo rápido del espacio-usuario
+`futex` - bloqueo rápido en el espacio de usuario
 
 ## Biblioteca
 
@@ -30,41 +30,41 @@ long syscall(SYS_futex, uint32_t *uaddr, int op, ...);
 
 ## Descripción
 
-El `futex()` sistema llamada proporciona un método para esperar hasta que una determinada condición se haga realidad. Se utiliza típicamente como un edificio de bloqueo en el contexto de la sincronización de memoria compartida. futexes, la mayoría de las operaciones de sincronización se realizan en el espacio de usuario. Un programa de usuario-espacio emplea el `futex()` sistema sólo llama cuando es probable que el programa tiene que bloquear por un tiempo más largo hasta que la condición se hace realidad. `futex()` operaciones se pueden utilizar para despertar cualquier proceso o hilo esperando una condición particular.
+La llamada al sistema `futex()` permite esperar hasta que se cumpla una condición. Se suele utilizar para bloquear un hilo en mecanismos de sincronización mediante memoria compartida. Con los futex, la mayoría de las operaciones de sincronización se realizan en el espacio de usuario. Para esperar, el programa solo recurre a `futex()` cuando prevé que tendrá que permanecer bloqueado durante un tiempo prolongado. Otras operaciones de `futex()` permiten despertar a los procesos o hilos que esperan una condición determinada.
 
-A futex es un valor 32-bit –referido a abajo como una palabra futex—cuya dirección se suministra a la llamada `futex()` sistema. (Futexes 32 bits en tamaño en todas las plataformas, incluyendo 64-bit.) Todas las operaciones futex se rigen por este valor. Para compartir un futex entre procesos, el futex se coloca en una región de memoria compartida, creada usando (por ejemplo) `mmap(2)` o `shmat(2)`. (Así, la palabra futex puede tener diferentes direcciones virtuales en diferentes procesos, pero estas direcciones se refieren a la misma ubicación en la memoria física.) En un programa multihilo, es suficiente colocar la palabra futex en una variable global compartida por todos.
+Un futex es un valor de 32 bits, denominado en adelante *palabra futex*, cuya dirección se pasa a `futex()`. Tiene 32 bits en todas las plataformas, incluso en los sistemas de 64 bits. Este valor rige todas las operaciones sobre el futex. Para compartirlo entre procesos, se coloca en una región de memoria compartida creada, por ejemplo, con `mmap(2)` o `shmat(2)`. Así, la palabra puede tener direcciones virtuales distintas en cada proceso, pero todas remiten a la misma ubicación en la memoria física. En un programa multihilo basta con situarla en una variable global compartida por todos los hilos.
 
-Al ejecutar una operación futex que solicita bloquear un hilo, el núcleo bloqueará sólo si la palabra futex tiene el valor que el hilo invocante suministrado (como uno de los argumentos de la llamada `futex()`) como el valor esperado de la palabra futex. La carga del valor de la palabra futex, la comparación de ese valor con el valor esperado, y el bloqueo real sucederá atómico y se ordenará totalmente con respecto a operaciones concurrentes realizadas por otros hilos en la misma palabra futex. Por lo tanto, la palabra futex se utiliza para conectar la sincronización en el espacio de usuario con la implementación de bloqueo por el núcleo. Analógicamente a una operación de comparación y cambio atómico que potencialmente cambia la memoria compartida, bloquear a través de un futex es una operación de comparación y bloqueo atómico.
+Cuando una operación solicita bloquear un hilo, el núcleo solo lo bloquea si la palabra futex contiene el valor esperado que el hilo ha pasado como argumento a `futex()`. La lectura de la palabra, la comparación con el valor esperado y el bloqueo efectivo forman una operación atómica. Esta operación queda totalmente ordenada con respecto a las operaciones concurrentes que otros hilos realizan sobre la misma palabra. Así, la palabra futex vincula la sincronización en el espacio de usuario con el bloqueo que realiza el núcleo. Del mismo modo que una operación atómica de comparación e intercambio puede modificar la memoria compartida, la espera mediante un futex constituye una operación atómica de comparación y bloqueo.
 
-Un uso de futexes es para implementar bloqueos. El estado de la bloqueo (es decir, adquirida o no adquirida) puede ser representado como un indicador atomicalmente accedida en memoria compartida. En el caso no deseado, un hilo puede acceder o modificar el estado de bloqueo con instrucciones atómicas, por ejemplo, cambiarlo de no adquirido a adquirido mediante una instrucción atómica de comparación y cambio. (Tales instrucciones se realizan enteramente en modo de usuario, y el kernel no mantiene información sobre el estado de bloqueo.) Por otro lado, un hilo puede ser incapaz de adquirir una bloqueo porque ya es adquirido por otro hilo. Luego puede pasar el indicador de la bloqueo como una palabra futex y el valor que representa el estado adquirido como el valor esperado a una operación de espera `futex()`. Esta operación `futex()` bloqueará si y sólo si la bloqueo sigue siendo adquirida (es decir, el valor en la palabra futex sigue igualando el "estado requerido"). Al liberar la bloqueo, un hilo tiene que restablecer el estado de bloqueo para no adquirir y luego ejecutar una operación futex que despierta los hilos bloqueados en el indicador de bloqueo utilizado como una palabra futex (esto puede ser optimizado para evitar innecesariamente despertar). Vea `futex(7)` para más detalles sobre cómo utilizar futexes.
+Los futex permiten implementar cerrojos. Un indicador en memoria compartida al que se accede de forma atómica puede representar el estado del cerrojo, libre o adquirido. Cuando no hay contención, un hilo puede consultar o modificar ese estado mediante instrucciones atómicas. Por ejemplo, una instrucción de comparación e intercambio permite pasar de libre a adquirido de forma atómica. Estas instrucciones se ejecutan íntegramente en modo de usuario y el núcleo no conserva información sobre el estado del cerrojo.
 
-Además de la funcionalidad básica de espera y despertura futex, hay más operaciones futex destinadas a apoyar casos de uso más complejos.
+Si otro hilo ya tiene el cerrojo, el hilo que intenta adquirirlo puede solicitar una operación de espera de `futex()`. Para ello utiliza el indicador del cerrojo como palabra futex y especifica como valor esperado el que representa el estado adquirido. La operación bloquea al hilo si y solo si el cerrojo sigue adquirido, es decir, si la palabra aún contiene ese valor. Para liberar el cerrojo, el propietario debe marcarlo primero como libre y después ejecutar una operación de futex que despierte a los hilos bloqueados en ese indicador. Es posible optimizar este procedimiento para evitar despertares innecesarios. Véase `futex(7)` para más detalles.
 
-Tenga en cuenta que no es necesario inicializar ni destruir explícitamente futexes; el núcleo mantiene un futex (es decir, el artefacto de implementación interno del kernel) solo mientras que las operaciones como `FUTEX_WAIT(2const)` se están realizando en una palabra futex particular.
+Además de las operaciones básicas de espera y activación de hilos, existen otras para casos más complejos.
+
+Los futex no requieren inicialización ni destrucción explícitas en el núcleo. El núcleo solo mantiene la representación interna de un futex mientras se realizan operaciones como `FUTEX_WAIT(2const)` sobre la palabra correspondiente.
 
 ### Argumentos
 
-El argumento `uaddr` apunta a la palabra futex. En todas las plataformas, futexes son números enteros de cuatro bytes que deben alinearse en un límite de cuatro bytes. La operación para realizar en el futex se especifica en el argumento `op`.
+El argumento `uaddr` apunta a la palabra futex. En todas las plataformas es un entero de cuatro bytes cuya dirección debe ser múltiplo de cuatro. El argumento `op` indica qué operación se debe realizar.
 
-### Operaciones de Futex
+### Operaciones sobre futex
 
-El argumento `op` consiste en dos partes: un comando que especifica la operación a realizar, combinado mediante OR bit a bit con cero o más opciones que modifican el comportamiento de la operación. Las opciones que pueden ser incluidas en `op` son las siguientes:
+El argumento `op` combina mediante una operación OR bit a bit la orden que selecciona la operación y cero o más opciones que modifican su comportamiento. Se admiten las siguientes opciones.
 
 `FUTEX_PRIVATE_FLAG` (desde Linux 2.6.22)
 
-: Este bit de opción se puede utilizar con todas las operaciones futex. Le dice al núcleo que el futex es proceso-privado y no compartido con otro proceso (es decir, se está utilizando para sincronizar sólo entre hilos del mismo proceso). Esto permite al kernel hacer algunas optimizaciones adicionales de rendimiento.
+: Este bit se puede usar con todas las operaciones de futex. Indica al núcleo que el futex es privado del proceso y que solo se utiliza para sincronizar hilos de ese mismo proceso. Esto permite al núcleo aplicar optimizaciones adicionales.
 
-: Como conveniencia, `<linux/futex.h>` define un conjunto de constantes con el sufijo `_PRIVATE` que son equivalentes de todas las operaciones enumeradas a continuación, pero con el `FUTEX_PRIVATE_FLAG` ORed en el valor constante. Por lo tanto, hay `FUTEX_WAIT_PRIVATE`, `FUTEX_WAKE_PRIVATE`, etc.
+: La cabecera `<linux/futex.h>` facilita el uso de esta opción mediante constantes con el sufijo `_PRIVATE`. Sus valores ya incorporan `FUTEX_PRIVATE_FLAG` mediante una operación OR bit a bit con la orden correspondiente. Dos ejemplos son `FUTEX_WAIT_PRIVATE` y `FUTEX_WAKE_PRIVATE`.
 
 `FUTEX_CLOCK_REALTIME` (desde Linux 2.6.28)
 
-: Esta opción sólo puede utilizarse con `FUTEX_WAIT_BITSET(2const)`, `FUTEX_WAIT_REQUEUE_PI(2const)`, (desde Linux 4.5) `FUTEX_WAIT(2const)`, y (desde Linux 5.14) `FUTEX_LOCK_PI2(2const)`operaciones.
+: Según este apartado del original, la opción solo puede utilizarse con `FUTEX_WAIT_BITSET(2const)`, `FUTEX_WAIT_REQUEUE_PI(2const)`, `FUTEX_WAIT(2const)` (desde Linux 4.5) y `FUTEX_LOCK_PI2(2const)` (desde Linux 5.14).
 
-: Si esta opción está establecida, el kernel mide la `timeout` contra el reloj `CLOCK_REALTIME`.
+: Con la opción activada, el núcleo mide el tiempo de espera `timeout` según el reloj `CLOCK_REALTIME`. Si se omite, utiliza `CLOCK_MONOTONIC`.
 
-: Si esta opción no está establecida, el kernel mide la `timeout` contra el reloj `CLOCK_MONOTONIC`.
-
-La operación especificada en `op` es una de las siguientes:
+La orden especificada en `op` puede ser una de las siguientes.
 
 `FUTEX_WAIT(2const)`
 
@@ -82,56 +82,43 @@ La operación especificada en `op` es una de las siguientes:
 
 `FUTEX_WAKE_BITSET(2const)`
 
-### Prioridad-herencia futexes
+### Futex con herencia de prioridad
 
-Linux apoya la herencia prioritaria (PI) futexes para manejar problemas de inversión de prioridad que pueden encontrarse con bloqueos futex normales. La inversión de prioridad es el problema que ocurre cuando se bloquea una tarea de alta prioridad esperando adquirir una bloqueo realizada por una tarea de baja prioridad, mientras que las tareas de una prioridad intermedia previenen continuamente la tarea de baja prioridad de `CPU`. En consecuencia, la tarea de baja prioridad no progresa en la liberación del bloqueo, y la tarea de alta prioridad sigue bloqueada.
+Linux admite futex con herencia de prioridad (PI) para resolver problemas de inversión de prioridad que pueden surgir con los cerrojos ordinarios basados en futex. La inversión se produce cuando una tarea de prioridad alta queda bloqueada a la espera de un cerrojo en poder de una tarea de prioridad baja y otras tareas de prioridad intermedia desalojan continuamente de la CPU a esta última. La tarea de prioridad baja no consigue avanzar hasta liberar el cerrojo y la de prioridad alta permanece bloqueada.
 
-La herencia prioritaria es un mecanismo para abordar el problema de la inversión de prioridad. Con este mecanismo, cuando una tarea de alta prioridad se bloquea por una bloqueo que se realiza mediante una tarea de baja prioridad, la prioridad de la tarea de baja prioridad se eleva temporalmente a la de la tarea de alta prioridad, de modo que no se desprenda por ninguna tarea de nivel intermedio, y puede así avanzar hacia la liberación del bloqueo. Para ser eficaz, la herencia prioritaria debe ser transitiva, lo que significa que si una tarea de alta prioridad bloquea una bloqueo sostenida por una tarea de menor prioridad que se bloquea por una bloqueo que se mantiene en otra tarea de prioridad intermedia (y así sucesivamente, para cadenas de longitud arbitraria), entonces ambas tareas (o más generalmente, todas las tareas en una cadena de bloqueo) tienen sus prioridades elevadas para ser la misma tarea de alta prioridad.
+La herencia de prioridad eleva temporalmente la prioridad de la tarea que posee el cerrojo hasta igualar la de la tarea de prioridad alta que espera por él. Así, las tareas de prioridad intermedia no pueden desalojar a la propietaria y esta puede avanzar hasta liberar el cerrojo. Para que el mecanismo sea eficaz, la herencia debe ser transitiva. Si la propietaria espera a su vez otro cerrojo en poder de una tercera tarea, ambas heredan la prioridad alta. Lo mismo se aplica a todas las tareas de una cadena de cerrojos de cualquier longitud.
 
-Desde una perspectiva de usuario-espacio, lo que hace a futex PI-aware es un acuerdo de política (descrito abajo) entre el espacio de usuario y el núcleo sobre el valor de la palabra futex, junto con el uso de las operaciones PI-futex descritas a continuación. (A diferencia de las otras operaciones futex descritas anteriormente, las operaciones PI-futex están diseñadas para la implementación de mecanismos `IPC`).
+Desde el espacio de usuario, un futex admite herencia de prioridad cuando el programa y el núcleo siguen las mismas reglas para interpretar la palabra futex y se utilizan las operaciones PI descritas a continuación. Estas operaciones se diseñaron para implementar mecanismos muy concretos de comunicación entre procesos (IPC).
 
-Las operaciones PI-futex descritas a continuación difieren de las otras operaciones futex en que imponen política sobre el uso del valor de la palabra futex:
+Las operaciones PI imponen las siguientes reglas sobre el valor de la palabra futex.
 
-•
-
-: Si no se adquiere la bloqueo, el valor de futex word será 0.
-
-•
-
-: Si se adquiere la bloqueo, el valor de la palabra futex será el ID de hilo (`TID`; véase `gettid(2)`) del hilo de propiedad.
-
-•
-
-: Si la bloqueo es propiedad y hay hilos que contender para la bloqueo, entonces el bit `FUTEX_WAITERS` se establecerá en el valor de la palabra futex; en otras palabras, este valor es:
+- Si el cerrojo está libre, el valor debe ser `0`.
+- Si está adquirido, la palabra debe contener el identificador de hilo (TID, véase `gettid(2)`) del propietario.
+- Si tiene propietario y otros hilos compiten por adquirirlo, también debe estar activo el bit `FUTEX_WAITERS`. El valor resultante es el siguiente.
 
 ```
 FUTEX_WAITERS | TID
     
 ```
 
-: (Nota que es inválida para una palabra PI futex para no tener propietario y `FUTEX_WAITERS` set.)
+En un futex PI no es válido tener activo `FUTEX_WAITERS` sin que haya propietario.
 
-Con esta política en su lugar, una aplicación del espacio-usuario puede adquirir una bloqueo no solicitada o liberar una bloqueo utilizando instrucciones atómicas ejecutadas en modo de usuario (por ejemplo, una operación de comparación y cambio como `cmpxchg` en la arquitectura x86). Adquirir una bloqueo simplemente consiste en usar el comparado y el intercambio para establecer atómico el futex valor de palabra para el callador `TID` si su valor anterior era 0. Liberar una bloqueo requiere usar el comparador y cambiar para establecer el valor de futex word a 0 si el valor anterior era el esperado `TID`.
+Con estas reglas, una aplicación puede adquirir un cerrojo libre o liberarlo mediante instrucciones atómicas en modo de usuario, como `cmpxchg` en x86. Para adquirirlo, la operación de comparación e intercambio escribe el TID del hilo invocante en la palabra futex si su valor anterior era `0`. Para liberarlo, escribe `0` si el valor anterior coincidía con el TID esperado.
 
-Si un futex ya es adquirido (es decir, tiene un valor no cero), los camareros deben emplear las operaciones `FUTEX_LOCK_PI(2const)` o `FUTEX_LOCK_PI2(2const)` para adquirir la bloqueo. Si otros hilos están esperando la bloqueo, entonces el bit `FUTEX_WAITERS` se establece en el valor futex; en este caso, el propietario de la bloqueo debe emplear la operación `FUTEX_UNLOCK_PI(2const)` para liberar la bloqueo.
+Si el futex ya está adquirido y su valor es distinto de cero, los hilos en espera deben usar `FUTEX_LOCK_PI(2const)` o `FUTEX_LOCK_PI2(2const)` para adquirir el cerrojo. Cuando hay otros hilos en espera, el bit `FUTEX_WAITERS` está activo. En ese caso, el propietario debe liberar el cerrojo mediante `FUTEX_UNLOCK_PI(2const)`.
 
-En los casos en que los calladores se ven obligados al núcleo (es decir, requeridos para realizar una llamada `futex()`), se ocupan directamente de un llamado RT-mutex, un mecanismo de bloqueo del núcleo que implementa la semántica de prioridad necesaria de heredabilidad. Después de que se adquiere el RT-mutex, el valor futex se actualiza en consecuencia, antes de que el hilo invocante regrese al espacio de usuario.
+Cuando los hilos tienen que entrar en el núcleo mediante una llamada a `futex()`, operan directamente sobre un mecanismo de exclusión mutua del núcleo denominado *RT-mutex*, que implementa la herencia de prioridad requerida. Una vez adquirido el RT-mutex, el núcleo actualiza la palabra futex antes de devolver el control al hilo en el espacio de usuario.
 
-Es importante señalar que el núcleo actualizará el valor de la palabra futex antes de regresar al espacio de usuario. (Esto impide la posibilidad de que el valor de la palabra futex termine en un estado inválido, como tener un propietario pero el valor es 0, o tener camareros pero no tener el conjunto `FUTEX_WAITERS` bit.)
+Es esencial que la actualización preceda al regreso al espacio de usuario. Así se evitan estados incoherentes, como que la palabra valga `0` pese a haber un propietario o que haya hilos en espera sin que esté activo `FUTEX_WAITERS`.
 
-Si futex tiene un RT-mutex asociado en el núcleo (es decir, hay camareros bloqueados) y el propietario del futex/RT-mutex muere inesperadamente, luego el núcleo limpia el RT-mutex y lo entrega al siguiente camarero. Esto a su vez requiere que el valor del espacio-usuario se actualice en consecuencia. Para indicar que esto es necesario, el kernel establece el `FUTEX_OWNER_DIED` en el futex palabra junto con el ID de hilo del nuevo propietario. El espacio de usuario puede detectar esta situación a través de la presencia del bit `FUTEX_OWNER_DIED` y luego es responsable de limpiar el estado de estancamiento dejado por el propietario muerto.
+Si el futex tiene asociado un RT-mutex en el núcleo porque hay hilos bloqueados en espera y el propietario de ambos termina inesperadamente, el núcleo limpia el RT-mutex y se lo entrega al siguiente hilo en espera. También debe actualizar el valor en el espacio de usuario. Para señalar lo ocurrido, el núcleo activa el bit `FUTEX_OWNER_DIED` en la palabra futex junto con el TID del nuevo propietario. El programa puede detectar esa situación mediante `FUTEX_OWNER_DIED` y es responsable de sanear el estado que dejó el propietario anterior.
 
-PI futexes se operan especificando uno de los valores que se enumeran a continuación en `op`. Tenga en cuenta que las operaciones PI futex deben ser utilizadas como operaciones emparejadas y están sujetas a algunos requisitos adicionales:
+Para operar sobre un futex PI se especifica en `op` uno de los valores enumerados más abajo. Las operaciones deben emparejarse y cumplir estos requisitos adicionales.
 
-•
+- `FUTEX_LOCK_PI(2const)`, `FUTEX_LOCK_PI2(2const)` y `FUTEX_TRYLOCK_PI(2const)` se emparejan con `FUTEX_UNLOCK_PI(2const)`. Solo se puede llamar a `FUTEX_UNLOCK_PI(2const)` si el hilo invocante es propietario del futex según las reglas anteriores. En caso contrario se produce `EPERM`.
+- `FUTEX_WAIT_REQUEUE_PI(2const)` se empareja con `FUTEX_CMP_REQUEUE_PI(2const)`. Los hilos deben trasladarse desde la cola de un futex sin PI a la de otro futex distinto con PI. De lo contrario se produce `EINVAL`. El número de hilos que se solicita despertar debe ser exactamente `1`. Cualquier otro valor produce `EINVAL`.
 
-: `FUTEX_LOCK_PI(2const)`, `FUTEX_LOCK_PI2(2const)`, y `FUTEX_TRYLOCK_PI(2const)` par con `FUTEX_UNLOCK_PI(2const)`. `FUTEX_UNLOCK_PI(2const)` debe ser llamado sólo a futex propiedad del hilo invocante, según la definición de la política de valor, de lo contrario el error `EPERM` resultados.
-
-•
-
-: `FUTEX_WAIT_REQUEUE_PI(2const)` pares con `FUTEX_CMP_REQUEUE_PI(2const)`. Esto debe realizarse desde un no-PI futex a un PI diferente futex (o el error `EINVAL` resultados). Adicionalmente, el número de camareros a despertar debe ser 1 (o el error `EINVAL` resultados).
-
-Las operaciones PI futex son las siguientes:
+Las operaciones de futex con herencia de prioridad son las siguientes.
 
 `FUTEX_LOCK_PI(2const)`
 
@@ -145,39 +132,41 @@ Las operaciones PI futex son las siguientes:
 
 `FUTEX_WAIT_REQUEUE_PI(2const)`
 
-El `FUTEX_WAIT_REQUEUE_PI(2const)` y `FUTEX_CMP_REQUEUE_PI(2const)` se añadieron a apoyar un caso de uso bastante específico: apoyo para la atención prioritaria de la heredencia `POSIX` variables de condición de hilos. La idea es que estas operaciones siempre deben ser emparejadas, para asegurar que el espacio de usuario y el núcleo permanezcan en sincronía. `FUTEX_WAIT_REQUEUE_PI(2const)` operación, la aplicación del espacio-usuario pre-especifique el objetivo de la requeue que tiene lugar en el `FUTEX_CMP_REQUEUE_PI(2const)` operación.
+Las operaciones `FUTEX_WAIT_REQUEUE_PI(2const)` y `FUTEX_CMP_REQUEUE_PI(2const)` se incorporaron para dar soporte a las variables de condición de los hilos POSIX con herencia de prioridad. Deben utilizarse siempre juntas para mantener sincronizados el espacio de usuario y el núcleo. Por eso, al ejecutar `FUTEX_WAIT_REQUEUE_PI(2const)`, la aplicación especifica de antemano el destino del traslado de hilos que realizará `FUTEX_CMP_REQUEUE_PI(2const)`.
 
 ## Valor de retorno
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error, la llamada devuelve `-1` y establece `errno` para indicar la causa.
 
-El valor de retorno del éxito depende de la operación.
+En caso de éxito, el valor devuelto depende de la operación.
 
 ## Errores
 
 `EACCES`
 
-: No lea el acceso a la memoria de una palabra futex.
+: No se dispone de permiso de lectura sobre la memoria que contiene la palabra futex.
 
 `EFAULT`
 
-: `uaddr` no apuntaba a una dirección de usuario-espacio válida.
+: `uaddr` no apuntaba a una dirección válida del espacio de usuario.
 
 `EINVAL`
 
-: `uaddr` no apunta a un objeto válido, es decir, la dirección no es de cuatro bytes.
+: `uaddr` no apunta a un objeto válido porque la dirección no está alineada a un múltiplo de cuatro bytes.
 
 `EINVAL`
 
-: Inválido argumento.
+: Se proporcionó un argumento no válido.
 
 `ENOSYS`
 
-: Operación inválida especificada en `op`.
+: La operación especificada en `op` no es válida.
 
 `ENOSYS`
 
-: La opción `FUTEX_CLOCK_REALTIME` se especificó en `op`, pero la operación acompañante no fue `FUTEX_WAIT_BITSET(2const)`, `FUTEX_WAIT_REQUEUE_PI(2const)`, ni `FUTEX_LOCK_PI2(2const)`.
+: Se especificó `FUTEX_CLOCK_REALTIME` en `op` y la operación que lo acompañaba no era `FUTEX_WAIT_BITSET(2const)`, `FUTEX_WAIT_REQUEUE_PI(2const)` ni `FUTEX_LOCK_PI2(2const)`.
+
+> **Nota de la revisión.** El original incluye `FUTEX_WAIT` desde Linux 4.5 en la lista de operaciones compatibles con `FUTEX_CLOCK_REALTIME` del apartado «Operaciones sobre futex», pero lo omite en la lista de excepciones de `ENOSYS`. Se conservan ambas formulaciones. Queda pendiente comprobar esta combinación en Linux 6.18.66.
 
 ## Estándares
 
@@ -187,11 +176,11 @@ Linux.
 
 Linux 2.6.0.
 
-El soporte inicial futex se fusionó en Linux 2.5.7 pero con diferentes semántica de lo que se describió anteriormente. Una llamada al sistema de cuatro ejes con la semántica descrita en esta página fue introducida en Linux 2.5.40. Se agregó un quinto argumento en Linux 2.5.70, y se añadió un sexto argumento en Linux 2.6.7.
+Linux 2.5.7 incorporó el soporte inicial para futex con una semántica distinta de la descrita aquí. Linux 2.5.40 introdujo una llamada al sistema de cuatro argumentos con la semántica de esta página. Linux 2.5.70 añadió un quinto argumento y Linux 2.6.7, un sexto.
 
 ## Ejemplos
 
-El programa que aparece a continuación demuestra el uso de futexes en un programa donde un proceso padre y un proceso infantil utilizan un par de futexes ubicado dentro de un mapeo anónimo compartido para sincronizar el acceso a un recurso compartido: el terminal. Los dos procesos cada escribe `nloops` (un argumento de línea de comandos que se destina a 5 si se omite) mensajes al terminal y emplea un protocolo de sincronización que asegura que alternan en escribir mensajes.
+El programa siguiente muestra cómo un proceso padre y su hijo utilizan dos futex situados en un mapeo anónimo compartido para sincronizar el acceso al terminal. Cada proceso escribe `nloops` mensajes. El argumento de línea de órdenes `nloops` vale `5` por defecto. El protocolo de sincronización garantiza que los procesos se turnen al escribir. Una ejecución puede producir la siguiente salida.
 
 ```
 $ ./futex_demo;
@@ -402,36 +391,26 @@ main(int argc, char *argv[])
 
 `get_robust_list(2)`, `restart_syscall(2)`, `pthread_mutexattr_getprotocol(3)`, `futex(7)`, `sched(7)`
 
-Los siguientes archivos fuente del núcleo:
+Archivos del árbol de fuentes del núcleo
 
-•
+- `Documentation/locking/pi-futex.rst`
 
-: `Documentation/locking/pi-futex.rst`
+- `Documentation/locking/futex-requeue-pi.rst`
 
-•
+- `Documentation/locking/rt-mutex.rst`
 
-: `Documentation/locking/futex-requeue-pi.rst`
+- `Documentation/locking/rt-mutex-design.rst`
 
-•
-
-: `Documentation/locking/rt-mutex.rst`
-
-•
-
-: `Documentation/locking/rt-mutex-design.rst`
-
-•
-
-: `Documentation/robust-futex-ABI.rst`
+- `Documentation/robust-futex-ABI.rst`
 
 Franke, H., Russell, R. y Kirwood, M., 2002.
 
-[*Fuss, Futexes and Furwocks: Fast Userlevel Locking in Linux*](http://kernel.org/doc/ols/2002/ols2002-pages-479-495.pdf) (desde los procedimientos del Simposio de Ottawa Linux 2002).
+[*Fuss, Futexes and Furwocks: Fast Userlevel Locking in Linux*](http://kernel.org/doc/ols/2002/ols2002-pages-479-495.pdf) (actas del Ottawa Linux Symposium de 2002).
 
 Hart, D., 2009. [*A futex overview and update*](http://lwn.net/Articles/360699/).
 
-Hart, D. y Guniguntala, D., 2009. [*Requeue-PI: Making glibc Condvars PI-Aware*](http://lwn.net/images/conf/rtlws11/papers/proc/p10.pdf) (desde los procedimientos del Taller Linux 2009 en tiempo real).
+Hart, D. y Guniguntala, D., 2009. [*Requeue-PI: Making glibc Condvars PI-Aware*](http://lwn.net/images/conf/rtlws11/papers/proc/p10.pdf) (actas del Real-Time Linux Workshop de 2009).
 
 Drepper, U., 2011. [*Futexes Are Tricky*](http://www.akkadia.org/drepper/futex.pdf).
 
-Biblioteca de ejemplo de Futex, [futex-\*.tar.bz2](https://mirrors.kernel.org/pub/linux/kernel/people/rusty/).
+Biblioteca de ejemplo para futex, [futex-\*.tar.bz2](https://mirrors.kernel.org/pub/linux/kernel/people/rusty/).

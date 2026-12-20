@@ -1123,7 +1123,15 @@
       "segments": 104,
       "fragment_fallbacks": 4,
       "draft": true,
-      "translation_sha256": "1710a697bfb8eab719fff3d6a92b6b5ac7ac6afd93628f59a127206b2a963ce6"
+      "translation_sha256": "ef368c4b640eaefd30cb21f3b2fd4ff7cfc93965203e70eaf6a09ee5950bba76",
+      "previous_translation_sha256": "1710a697bfb8eab719fff3d6a92b6b5ac7ac6afd93628f59a127206b2a963ce6",
+      "direct_review": {
+        "id": "CD-20261220-055",
+        "date": "2026-12-20",
+        "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-055.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2/futex_waitv.2",

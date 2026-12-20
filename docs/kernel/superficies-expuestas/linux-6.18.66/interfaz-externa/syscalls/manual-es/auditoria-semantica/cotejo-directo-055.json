@@ -1,0 +1,47 @@
+{
+  "id": "CD-20261220-055",
+  "date": "2026-12-20",
+  "baseline_commit": "0a700abc55aeee7ba3a5315f007335dd1ffcecf4",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 434,
+  "pending": 67,
+  "pages": [
+    {
+      "page": "futex",
+      "source_path": "man/man2/futex.2",
+      "source_sha256": "ef2d871a1f7a42f9a667ca285362aab1e7ce69ddd4ff461761f251a42f14c7c8",
+      "source_git_blob": "b7b7a2e383e4839cd53c11eb19e2df837471f398",
+      "previous_sha256": "1710a697bfb8eab719fff3d6a92b6b5ac7ac6afd93628f59a127206b2a963ce6",
+      "previous_git_blob": "4fbda663ff3875f05e742d4811b8090589913c5c",
+      "translation_sha256": "ef368c4b640eaefd30cb21f3b2fd4ff7cfc93965203e70eaf6a09ee5950bba76",
+      "translation_git_blob": "6e1bc44c3b76007ff7ba66af0f54d243f4f7af90",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "Arguments",
+        "Futex operations",
+        "Priority-inheritance futexes",
+        "Program source"
+      ],
+      "source_pre_blocks": 5,
+      "translation_literal_blocks": 5,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261220-055-01",
+      "discrepancy": "El borrador traducía «waiters» como «camareros», confundía la ausencia de contención con un caso no deseado y atribuía a la dirección un tamaño de cuatro bytes en vez de exigir su alineación.",
+      "correction": "Se aclararon la comparación y el bloqueo atómicos, la herencia transitiva de prioridad, la propiedad del cerrojo, el traslado de hilos entre colas y la recuperación tras la muerte del propietario."
+    }
+  ]
+}
