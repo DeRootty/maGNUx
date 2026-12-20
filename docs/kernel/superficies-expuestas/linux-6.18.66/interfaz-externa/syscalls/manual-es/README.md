@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (20-12-2026)** [427 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 74 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (20-12-2026)** [429 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 72 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -39,9 +39,9 @@
 | [delete_module.2](delete_module.md) | [roff](original/delete_module.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [dup.2](dup.md) | [roff](original/dup.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [epoll_create.2](epoll_create.md) | [roff](original/epoll_create.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [epoll_ctl.2](epoll_ctl.md) | [roff](original/epoll_ctl.2) | Borrador automático íntegro |
+| [epoll_ctl.2](epoll_ctl.md) | [roff](original/epoll_ctl.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [epoll_wait.2](epoll_wait.md) | [roff](original/epoll_wait.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [eventfd.2](eventfd.md) | [roff](original/eventfd.2) | Borrador íntegro; 3 pasajes corregidos en cotejo parcial |
+| [eventfd.2](eventfd.md) | [roff](original/eventfd.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [execve.2](execve.md) | [roff](original/execve.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [execveat.2](execveat.md) | [roff](original/execveat.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [exit.2](exit.md) | [roff](original/exit.2) | Cotejo directo completo por asistente; revisión humana pendiente |

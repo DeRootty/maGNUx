@@ -1,0 +1,80 @@
+{
+  "id": "CD-20261220-051",
+  "date": "2026-12-20",
+  "baseline_commit": "7279bb55aef0720a58b3e5670bc8a0a4d20d50e3",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 2,
+  "reviewed": 429,
+  "pending": 72,
+  "pages": [
+    {
+      "page": "epoll_ctl",
+      "source_path": "man/man2/epoll_ctl.2",
+      "source_sha256": "70ded9e2303bc1df155f881c5cea1178816d320b32f0de3189bb4a3f7fc1bd06",
+      "source_git_blob": "27d47142d9e1db941da65b78a0bea5abb85bef66",
+      "previous_sha256": "0634c144880b7b3eae242a1f02708ef5200f70d8db2dd6e9bafe8a6d0bde3eb8",
+      "previous_git_blob": "3feae6b504cf87bc1aeca76f801c39fca94690e8",
+      "translation_sha256": "f2937ee45f78de678796f74f63e87a46a7f25d0ceab8ce70cabf40736f1bd46c",
+      "translation_git_blob": "c3362bfcd8a473ec65a45c952665d7c3228acaa8",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "BUGS",
+        "SEE ALSO"
+      ],
+      "subsections": [],
+      "source_pre_blocks": 2,
+      "translation_literal_blocks": 2,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261220-051-01",
+      "discrepancy": "El borrador glosaba la baja del descriptor como «registrar», confundía la notificación única con una instantánea y mezclaba el cierre del descriptor de epoll con la retirada del descriptor vigilado.",
+      "correction": "Se recuperaron los cuatro límites del período de procesamiento de EPOLLWAKEUP, la omisión silenciosa sin CAP_BLOCK_SUSPEND y su causa histórica. Se precisaron el fin de archivo tras consumir los datos, el rearme, la entrega a una o más instancias exclusivas y los cinco supuestos de EINVAL."
+    },
+    {
+      "page": "eventfd",
+      "source_path": "man/man2/eventfd.2",
+      "source_sha256": "930949b511a032c5a3fef3354e62dfa7a5d404b461e285e2c928c2e479bbee92",
+      "source_git_blob": "6984b855726cc89c1253ecc27278435ad1f94862",
+      "previous_sha256": "1e488e461e8cbc78dfb776ad135dc2b1e0d301cd191111190e2fdf913326887b",
+      "previous_git_blob": "979bbc4e4f85e58d9751ce58296e7900c16659e3",
+      "translation_sha256": "db94a84ea37112b149afd748b5d1f8dc6c5d483f8f6c02d0ab6305a03340a807",
+      "translation_git_blob": "5e712cfe36c97bfcca41905adefbacd5ca2317c7",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "ATTRIBUTES",
+        "VERSIONS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "C library/kernel differences",
+        "Additional glibc features",
+        "Program source"
+      ],
+      "source_pre_blocks": 5,
+      "translation_literal_blocks": 5,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261220-051-02",
+      "discrepancy": "El borrador confundía FD_CLOEXEC con el acceso a una página web, el límite por proceso con un límite de procesamiento y la seguridad entre hilos con «seguridad de los panes». La explicación del ejemplo perdía la llamada a fork().",
+      "correction": "Se distinguieron contador ordinario y semáforo, escritura máxima y desbordamiento por KAIO, herencia de descriptores, límites EMFILE y ENFILE y las interfaces eventfd() y eventfd2(). Se recuperaron la ruta de fdinfo y la multiplexación de eventos."
+    }
+  ]
+}

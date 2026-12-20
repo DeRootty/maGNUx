@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/eventfd.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 20-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-051.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2008, Michael Kerrisk <tk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-2.0-or-later](licencias/GPL-2.0-or-later.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/eventfd.2`; SHA-256 `930949b511a032c5a3fef3354e62dfa7a5
 
 ## Nombre
 
-`eventfd` - crear un descriptor de archivos para la notificación de eventos
+`eventfd` - crear un descriptor de archivo para notificar eventos
 
 ## Biblioteca
 
@@ -28,126 +28,85 @@ int eventfd(unsigned int initval, int flags);
 
 ## Descripción
 
-`eventfd()` crea un «objeto eventfd» que las aplicaciones del espacio de usuario pueden utilizar como mecanismo de espera y notificación de eventos y que el kernel puede utilizar para notificar eventos a esas aplicaciones. El objeto contiene un contador entero de 64 bits sin signo (`uint64_t`) mantenido por el kernel. El contador se inicializa con el valor especificado en el argumento `initval`.
+`eventfd()` crea un «objeto eventfd» que las aplicaciones de espacio de usuario pueden utilizar para esperar y notificar eventos. El núcleo también puede usarlo para notificar eventos a esas aplicaciones. El objeto contiene un contador entero de 64 bits sin signo (`uint64_t`) que mantiene el núcleo. El contador se inicializa con el valor del argumento `initval`.
 
-Como su valor de retorno, `eventfd()` devuelve un nuevo descriptor de archivos que puede ser utilizado para referirse al objeto eventfd.
+`eventfd()` devuelve un nuevo descriptor de archivo que permite hacer referencia al objeto eventfd.
 
-Los siguientes valores pueden ser combinado mediante OR bit a bit en `flags` para cambiar el comportamiento de `eventfd()`:
+Para modificar el comportamiento de `eventfd()` se pueden combinar en `flags` los siguientes valores mediante el OR bit a bit.
 
-`EFD_CLOEXEC` (desde Linux 2.6.27)
+| Indicador | Efecto |
+|---|---|
+| `EFD_CLOEXEC` (desde Linux 2.6.27) | Activa en el nuevo descriptor el indicador de cierre al ejecutar otro programa (`FD_CLOEXEC`). La descripción de `O_CLOEXEC` en `open(2)` explica su utilidad. |
+| `EFD_NONBLOCK` (desde Linux 2.6.27) | Activa el indicador de estado `O_NONBLOCK` en la descripción de archivo abierto a la que apunta el nuevo descriptor (véase `open(2)`). Ahorra las llamadas adicionales a `fcntl(2)` necesarias para obtener el mismo resultado. |
+| `EFD_SEMAPHORE` (desde Linux 2.6.30) | Da a las lecturas del nuevo descriptor un comportamiento similar al de un semáforo, según se detalla más adelante. |
 
-: Establece el indicador de acceso cercano a la página web (`FD_CLOEXEC`) en el nuevo descriptor de archivos. Vea la descripción de el indicador `O_CLOEXEC` en `open(2)` por razones de por qué puede ser útil.
+Hasta Linux 2.6.26 inclusive, el argumento `flags` no se utilizaba y debía valer cero.
 
-`EFD_NONBLOCK` (desde Linux 2.6.27)
+Se pueden realizar las siguientes operaciones sobre el descriptor que devuelve `eventfd()`.
 
-: Establecer el indicador de estado de archivo `O_NONBLOCK` en la descripción de archivo abierta (ver `open(2)`) a la que se refiere el nuevo descriptor de archivo. Usar esta indicador guarda llamadas adicionales a `fcntl(2)` para lograr el mismo resultado.
+**`read(2)`**
 
-`EFD_SEMAPHORE` (desde Linux 2.6.30)
+Cada lectura correcta entrega un entero de 8 bytes. Si el búfer proporcionado tiene menos de 8 bytes, `read(2)` falla con `EINVAL`. El entero se entrega en el orden de bytes nativo de la máquina.
 
-: Proporcione semántica similar a semáfora para lecturas del nuevo descriptor de archivos.
+El comportamiento de `read(2)` depende del valor del contador y de si se especificó `EFD_SEMAPHORE` al crear el descriptor.
 
-Hasta Linux 2.6.26, el argumento `flags` no se utiliza, y debe ser especificado como cero.
+- Si el contador es distinto de cero y se omitió `EFD_SEMAPHORE`, la lectura entrega 8 bytes con el valor del contador y lo pone a cero.
+- Si el contador es distinto de cero y se especificó `EFD_SEMAPHORE`, la lectura entrega 8 bytes con el valor 1 y reduce el contador en una unidad.
+- Si el contador vale cero al llamar a `read(2)`, la llamada se bloquea hasta que el contador deje de valer cero y entonces procede como se acaba de describir. Si el descriptor está en modo no bloqueante, la llamada falla con `EAGAIN`.
 
-Las siguientes operaciones se pueden realizar en el descriptor de archivos devuelto por `eventfd()`:
+**`write(2)`**
 
-`read(2)`
+`write(2)` suma al contador el entero de 8 bytes proporcionado en el búfer. El valor máximo que se puede almacenar de este modo es el mayor entero sin signo de 64 bits menos 1, es decir, `0xfffffffffffffffe`. Si la suma superase ese máximo, `write(2)` se bloquea hasta que se realiza una lectura con `read(2)` sobre el descriptor o falla con `EAGAIN` si el descriptor está en modo no bloqueante.
 
-: Cada `read(2)` de éxito devuelve un 8-byte integer. A `read(2)` falla con el error `EINVAL` si el tamaño del búfer suministrado es menor que 8 bytes.
+`write(2)` falla con `EINVAL` si el búfer proporcionado tiene menos de 8 bytes o si se intenta escribir el valor `0xffffffffffffffff`.
 
-: El valor de retorno por `read(2)` está en orden de byte host, es decir, el orden de byte nativo para los enteros en la máquina de acogida.
+**`poll(2)`, `select(2)` y operaciones similares**
 
-: La semántica de `read(2)` depende de si el contador de eventfd tiene actualmente un valor no cero y si el indicador `EFD_SEMAPHORE` se especificó al crear el descriptor de archivo eventfd:
+El descriptor admite `poll(2)`, de forma análoga `epoll(7)`, y también `select(2)`.
 
-•
+- Está listo para lectura si el contador es mayor que 0. Así se indica en `readfds` de `select(2)` y mediante `POLLIN` en `poll(2)`.
+- Está listo para escritura si se puede escribir un valor de al menos 1 sin bloquearse. Así se indica en `writefds` de `select(2)` y mediante `POLLOUT` en `poll(2)`.
+- Si se detecta un desbordamiento del contador, `select(2)` señala que el descriptor está listo tanto para lectura como para escritura y `poll(2)` devuelve un evento `POLLERR`. Como se ha indicado, `write(2)` nunca puede desbordar el contador. Sin embargo, podría desbordarse si el subsistema KAIO realizara 2⁶⁴ notificaciones de eventfd, algo teóricamente posible pero improbable en la práctica. Tras un desbordamiento, `read(2)` entrega el valor máximo de `uint64_t`, es decir, `0xffffffffffffffff`.
 
-: Si `EFD_SEMAPHORE` no fue especificado y el contador de eventfd tiene un valor no cero, entonces un `read(2)` devuelve 8 bytes que contiene ese valor, y el valor del contador se restablece a cero.
+El descriptor eventfd también admite las otras interfaces de multiplexación de descriptores de archivo, `pselect(2)` y `ppoll(2)`.
 
-•
+**`close(2)`**
 
-: Si `EFD_SEMAPHORE` fue especificado y el contador de eventfd tiene un valor no cero, entonces un `read(2)` devuelve 8 bytes que contiene el valor 1, y el valor del contador es decrementado por 1.
+El descriptor debe cerrarse cuando deje de ser necesario. Cuando se han cerrado todos los descriptores asociados al mismo objeto eventfd, el núcleo libera los recursos del objeto.
 
-•
-
-: Si el contador de eventfd es cero en el momento de la llamada a `read(2)`, entonces la llamada se bloquea hasta que el contador se convierte en nocero (a qué hora, el `read(2)` procede como se describe anteriormente) o falla con el error `EAGAIN` si el descriptor de archivo se ha hecho sin bloqueo.
-
-`write(2)`
-
-: Una llamada a `write(2)` suma al contador el valor entero de 8 bytes proporcionado en su búfer. El valor máximo que puede almacenar el contador es el mayor valor de 64 bits sin signo menos 1 (es decir, 0xfffffffffffffffe). Si la suma hiciera que el valor del contador superase ese máximo, `write(2)` se bloquea hasta que se realiza un `read(2)` sobre el descriptor, o falla con el error `EAGAIN` si el descriptor está en modo no bloqueante.
-
-: A `write(2)` falla con el error `EINVAL` si el tamaño del búfer suministrado es menor que 8 bytes, o si se intenta escribir el valor 0xffffffffffffffff.
-
-`poll(2)`
-
-`select(2)`
-
-(y similar)
-
-: El descriptor de archivos devueltos soporta `poll(2)` (y analógicamente `epoll(7)`) y `select(2)`, como sigue:
-
-•
-
-: El descriptor de archivo es legible (el `select(2)` `readfds` argumentación; `poll(2)` `POLLIN` indicador) si el contador tiene un valor mayor que 0.
-
-•
-
-: El descriptor de archivo es writable (el `select(2)` `writefds` argumentación; `poll(2)` `POLLOUT` indicador) si es posible escribir un valor de al menos "1"sin bloquear.
-
-•
-
-: Si se detectó un desbordamiento del contador, `select(2)` indica que el descriptor de archivo está listo tanto para lectura como para escritura y `poll(2)` devuelve un evento `POLLERR`. Como se ha indicado, `write(2)` no puede desbordar el contador. Sin embargo, puede producirse un desbordamiento si el subsistema `KAIO` realiza 2^64 notificaciones de eventfd (teóricamente posible, pero improbable en la práctica). Si se ha producido un desbordamiento, `read(2)` devuelve el valor máximo de `uint64_t` (es decir, 0xffffffffffffffff).
-
-: El descriptor de archivos eventfd también admite las otras API de multixing descriptor de archivos: `pselect(2)` y `ppoll(2)`.
-
-`close(2)`
-
-: Cuando el descriptor de archivo ya no es necesario, debe cerrarse. Cuando todos los descriptores de archivos asociados con el mismo objeto eventfd han sido cerrados, los recursos para objeto son liberados por el núcleo.
-
-Una copia del descriptor de archivos creado por `eventfd()` es heredado por el niño producido por `fork(2)`. El descriptor de archivo duplicado está asociado con el mismo objeto eventfd. Los descriptores de archivos creados por `eventfd()` se conservan a través de `execve(2)`, a menos que se haya fijado el indicador de close-on-exec.
+El proceso hijo creado por `fork(2)` hereda una copia del descriptor creado por `eventfd()`. El descriptor duplicado está asociado al mismo objeto eventfd. Los descriptores creados por `eventfd()` se conservan al ejecutar `execve(2)`, salvo que tengan activado el indicador de cierre al ejecutar otro programa.
 
 ## Valor de retorno
 
-En caso de éxito, `eventfd()` devuelve un nuevo descriptor de archivo eventfd. En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
+En caso de éxito, `eventfd()` devuelve un nuevo descriptor de archivo eventfd. En caso de error, devuelve `-1` y asigna a `errno` el valor que indica la causa.
 
 ## Errores
 
-`EINVAL`
-
-: Se especificó un valor no compatible en `flags`.
-
-`EMFILE`
-
-: Se ha alcanzado el límite de procesamiento por número de descriptores de archivos abiertos.
-
-`ENFILE`
-
-: Se ha alcanzado el límite de todo el sistema en el número total de archivos abiertos.
-
-`ENODEV`
-
-: No podía montar (interno) dispositivo anónimo de inodo.
-
-`ENOMEM`
-
-: No había suficiente memoria para crear un nuevo descriptor de archivos eventfd.
+| Error | Causa |
+|---|---|
+| `EINVAL` | Se especificó un valor no admitido en `flags`. |
+| `EMFILE` | Se ha alcanzado el límite de descriptores de archivo abiertos por proceso. |
+| `ENFILE` | Se ha alcanzado el límite del sistema para el número total de archivos abiertos. |
+| `ENODEV` | No se pudo montar el dispositivo interno de inodos anónimos. |
+| `ENOMEM` | No había memoria suficiente para crear otro descriptor eventfd. |
 
 ## Atributos
 
-Para una explicación de los términos utilizados en esta sección, véase `attributes(7)`.
+Los términos de esta sección se explican en `attributes(7)`.
 
-|  |  |  |
-| --- | --- | --- |
-| `Interface` | `Attribute` | `Value` |
-| eventfd () | Seguridad de los panes | MT-Safe |
+| Interfaz | Atributo | Valor |
+|---|---|---|
+| `eventfd()` | Seguridad entre hilos | `MT-Safe` |
 
 ## Versiones
 
-### Diferencias de biblioteca/canal C
+### Diferencias entre la biblioteca de C y el núcleo
 
-Hay dos llamadas subyacentes del sistema Linux: `eventfd()` y el más reciente `eventfd2()`. La llamada anterior del sistema no implementa un argumento `flags`. Esta última llamada al sistema implementa los valores `flags` descritos anteriormente. La función de envoltura glibc utilizará `eventfd2()` donde está disponible.
+Linux ofrece dos llamadas al sistema subyacentes, `eventfd()` y la más reciente `eventfd2()`. La primera carece del argumento `flags` y la segunda admite los valores de `flags` descritos anteriormente. La función envoltorio de glibc utiliza `eventfd2()` cuando está disponible.
 
-### Características adicionales de glibc
+### Funciones adicionales de glibc
 
-La biblioteca `GNU` C define un tipo adicional, y dos funciones que intentan abstractar algunos de los detalles de la lectura y escritura en un descriptor de archivo eventfd:
+La biblioteca de C de GNU define un tipo adicional y dos funciones para simplificar algunos detalles de la lectura y la escritura en un descriptor eventfd.
 
 ```
 typedef uint64_t eventfd_t;
@@ -155,37 +114,32 @@ int eventfd_read(int fd, eventfd_t *value);
 int eventfd_write(int fd, eventfd_t value);
 ```
 
-Las funciones realizan las operaciones de lectura y escritura en un descriptor de archivo eventfd, devolviendo 0 si el número correcto de bytes fue transferido, o -1 de otra manera.
+Estas funciones leen y escriben en un descriptor eventfd. Devuelven 0 si se transfirió el número correcto de bytes y `-1` en caso contrario.
 
 ## Estándares
 
-Linux, `GNU`.
+Linux, GNU.
 
 ## Historia
 
-`eventfd()`
-
-: Linux 2.6.22, glibc 2.8.
-
-`eventfd2()`
-
-: Linux 2.6.27 (ver `VERSIONS`). Desde glibc 2.9, el envoltorio `eventfd()` empleará la llamada al sistema `eventfd2()`, si es compatible con el núcleo.
+- `eventfd()` se incorporó en Linux 2.6.22 y glibc 2.8.
+- `eventfd2()` se incorporó en Linux 2.6.27 (véase **Versiones**). Desde glibc 2.9, la función envoltorio `eventfd()` emplea la llamada al sistema `eventfd2()` si el núcleo la admite.
 
 ## Notas
 
-Las aplicaciones pueden utilizar un descriptor de archivos eventfd en lugar de una tubería (ver `pipe(2)`) en todos los casos en que se utiliza una tubería simplemente para señalizar eventos. La cabeza superior del kernel de un descriptor de archivo eventfd es mucho menor que la de una tubería, y sólo se requiere un descriptor de archivo (ver los dos necesarios para una tubería).
+Las aplicaciones pueden utilizar un descriptor eventfd en lugar de una tubería (véase `pipe(2)`) siempre que la única finalidad de esta sea notificar eventos. El coste para el núcleo es mucho menor con eventfd y basta un descriptor de archivo, frente a los dos que requiere una tubería.
 
-Cuando se utiliza en el núcleo, un descriptor de archivos eventfd puede proporcionar un puente del núcleo al espacio de usuario, permitiendo, por ejemplo, funcionalidades como `KAIO` (kernel `AIO`) para indicar a un descriptor de archivos que alguna operación está completa.
+Desde el núcleo, un descriptor eventfd permite comunicar eventos al espacio de usuario. Por ejemplo, el subsistema de E/S asíncrona del núcleo (KAIO) puede indicar a través de un descriptor que una operación ha terminado.
 
-Un punto clave sobre un descriptor de archivos eventfd es que puede ser monitoreado como cualquier otro descriptor de archivos usando `select(2)`, `poll(2)`, o `epoll(7)`Esto significa que una aplicación puede monitorear simultáneamente la preparación de archivos "tradicionales" y la preparación de otros mecanismos del núcleo que soportan la interfaz de eventfd. (Sin la interfaz de evento. `eventfd()` interfaz, estos mecanismos no podrían ser multiplexados a través de `select(2)`, `poll(2)`, o `epoll(7)`.)
+Una propiedad fundamental de eventfd es que se puede vigilar el descriptor con `select(2)`, `poll(2)` o `epoll(7)` igual que cualquier otro descriptor de archivo. De esta forma, una aplicación puede observar simultáneamente la disponibilidad de archivos «tradicionales» y la de otros mecanismos del núcleo que admiten eventfd. Sin la interfaz `eventfd()`, estos mecanismos no podrían multiplexarse mediante `select(2)`, `poll(2)` o `epoll(7)`.
 
-El valor actual de un contador de eventfd se puede ver a través de la entrada para el descriptor de archivo correspondiente en el proceso `/proc/`pid`/fdinfo` directorio. `proc(5)` para más detalles.
+El valor actual del contador se puede consultar en la entrada del descriptor correspondiente dentro del directorio `/proc/pid/fdinfo` del proceso. Véase `proc(5)` para más detalles.
 
 ## Ejemplos
 
-El siguiente programa crea un descriptor de archivos eventfd y luego tene para crear un proceso infantil. Mientras el padre duerme brevemente, el niño escribe cada uno de los enteros suministrados en los argumentos de línea de comandos del programa al descriptor de archivos eventfd. Cuando el padre ha terminado de dormir, se lee desde el descriptor de archivo eventfd.
+El programa siguiente crea un descriptor eventfd y llama a `fork()` para crear un proceso hijo. Mientras el padre duerme brevemente, el hijo escribe en el descriptor cada entero que se ha pasado al programa como argumento de la línea de órdenes. Al despertar, el padre lee del descriptor.
 
-La siguiente sesión de shell muestra una muestra del programa:
+Esta sesión de intérprete de órdenes muestra una ejecución del programa.
 
 ```
 $ ./a.out 1 2 4 7 14
