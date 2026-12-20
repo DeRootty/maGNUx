@@ -1,8 +1,10 @@
-# Linux 6.18.66 — registro de fuentes de Zalackware
+# Linux 6.18.66 — registro de fuentes dernelizables
 
 > [Superficies del kernel](../README.md) · [Glosario](glosario.md) · [Registro editorial](registro.md)
 
 **Verificación del 05-12-2026:** [tag v6.18.66](https://kernel.googlesource.com/pub/scm/linux/kernel/git/stable/linux-stable/+/refs/tags/v6.18.66), publicado 30-11-2026, objeto tag `d2199cda202ca66d86c51ae2b38f5c1d282669b1`, commit `2c7bb1d0212c23234a9f85123eb7a36eecc76776`. [Archivo de releases](https://www.kernel.org/pub/linux/kernel/v6.x/). No se ha descargado ni verificado criptográficamente el tarball o la firma; no se ha compilado.
+
+Este registro reúne fuentes de Linux 6.18.66 que pueden estudiarse para la [dernelización](../../../manifesto/horizonte-dernelizacion.md). «Dernelizables» indica que son candidatas a estudio, no que ya estén integradas, que deban pasar todas por el Dernel o que el kernel vanilla aplique contratos semióticos. El [Dernel](../../../identidad/09-dernel.md#operativa-humana-y-ejecución-en-modo-estricto) describe cómo se plantea mediar las operaciones autorizadas sin asumir las competencias de ROOT ni de COMM.
 
 ## Fuentes de orientación
 

@@ -100,6 +100,16 @@ Su tarea es responder:
 
 ---
 
+### Operativa humana y ejecución en modo estricto
+
+El Dernel dota al sistema de capacidad de **operativa humana**: dentro de su competencia, traduce las operaciones autorizadas para que su resultado, sea ejecución o denegación, pueda apreciarse en el plano orgánico. Que un proceso figure como iniciado no demuestra que haya prestado el servicio esperado. Trilobytes puede hacer visible el resultado en la sesión; el Dernel no es la interfaz de usuario ni el motor que ejecuta la operación material.
+
+En un sistema estrictamente semiótico, una operación de aplicación solo se remite al kernel cuando se ha respetado la soberanía de todas las capas que intervienen. Cada capa acredita las condiciones que le corresponden. **El Dernel traduce la operación autorizada; no crea la autorización al traducirla.** En el modo protegido descrito en la [dernelización](../manifesto/horizonte-dernelizacion.md), el Dernel es el frontend para Userland y xMETUpeD conserva la interlocución material con el kernel.
+
+Por ejemplo, el consentimiento orgánico para instalar una aplicación no sustituye su contrato de ejecución. Si falta un contrato exigible o no es válido, en modo estricto se deniega el arranque antes de traducir o remitir al kernel las operaciones de esa ejecución. Que la aplicación pudiera ejecutarse sobre Linux convencional no justifica una vía alternativa en modo estricto. La persona puede recibir una respuesta que indique qué condición contractual impidió el arranque, sin confundir la denegación con un fallo del kernel.
+
+Esta regla describe el diseño de maGNUx. No acredita que Linux vanilla implemente esa mediación ni modifica por sí sola el modo de compatibilidad. El [registro de fuentes dernelizables de Linux 6.18.66](../kernel/superficies-expuestas/linux-6.18.66/README.md) sirve de referencia para estudiar las interfaces, no como prueba de que el modo estricto ya funcione.
+
 ### Adminland sostiene la capacidad; Userland consume la capacidad
 
 Dernel administra la instalación y retirada de software, la configuración, supervisión y ejecución de servicios, la gestión de usuarios y grupos, permisos ordinarios, dependencias y registros administrativos. Puede modificar propiedades de ejecución y distribuir cuotas dentro de los límites ROOT y COMM previamente concedidos. El hecho de que una acción sea administrativa no le autoriza a ampliar su exposición de red, modificar políticas comunicativas o disponer de reservas materiales fuera de contrato. Userland incluye actividades no interactivas y servicios de aplicación: no equivale únicamente a la sesión de una persona.
