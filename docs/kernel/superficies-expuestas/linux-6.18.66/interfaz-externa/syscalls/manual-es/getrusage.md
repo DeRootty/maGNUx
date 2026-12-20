@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/getrusage.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 20-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-058.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 1992, Drew Eckhardt <drew@cs.colorado.edu>; Copyright 2002, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/getrusage.2`; SHA-256 `f048e3b368594258164311f94dbab1e3
 
 ## Nombre
 
-`getrusage` - obtener el uso de recursos
+`getrusage` - consultar el consumo de recursos
 
 ## Biblioteca
 
@@ -28,21 +28,21 @@ int getrusage(int who, struct rusage *usage);
 
 ## Descripción
 
-`getrusage()` devuelve las medidas de uso de recursos para `who`, que pueden ser una de las siguientes:
+`getrusage()` devuelve estadísticas sobre el consumo de recursos. El argumento `who` determina a quién corresponden las estadísticas.
 
 `RUSAGE_SELF`
 
-: Estadísticas de uso de recursos de retorno para el proceso de convocatoria, que es la suma de recursos utilizados por todos los hilos en el proceso.
+: Devuelve las estadísticas del proceso invocante. Se suma el consumo de recursos de todos los hilos del proceso.
 
 `RUSAGE_CHILDREN`
 
-: Las estadísticas de uso de los recursos de retorno para todos los niños del proceso de convocatoria que han terminado y han sido esperadas. Estas estadísticas incluirán los recursos utilizados por los nietos, y los descendientes eliminados, si todos los descendientes que intervienen esperaron a sus hijos terminados.
+: Devuelve las estadísticas de todos los procesos hijos del invocante que ya han terminado y cuyo estado de terminación ha recogido el invocante. También se incluye el consumo de los procesos nietos y de los descendientes de generaciones posteriores si, en cada generación intermedia, los procesos esperaron a sus respectivos hijos y recogieron su estado de terminación.
 
 `RUSAGE_THREAD` (desde Linux 2.6.26)
 
-: Las estadísticas de uso de recursos de retorno para el hilo invocante. La macro de prueba `_GNU_SOURCE` debe definirse (antes de incluir cualquier archivo de cabecera) para obtener la definición de esta constante desde `<sys/resource.h>`.
+: Devuelve las estadísticas del hilo invocante. Para que `<sys/resource.h>` defina esta constante, hay que definir la macro de prueba de características `_GNU_SOURCE` antes de incluir cualquier archivo de cabecera.
 
-Los usos de recursos se devuelven en la estructura señalada por `usage`, que tiene el siguiente formulario:
+La llamada guarda las estadísticas en la estructura a la que apunta `usage`. Su definición es la siguiente.
 
 ```
 struct rusage {
@@ -81,116 +81,117 @@ struct rusage {
 };
 ```
 
-No todos los campos se completan; los campos no mantenidos se fijan a cero por el núcleo. (Los campos no mantenidos se proporcionan para la compatibilidad con otros sistemas, y porque pueden un día ser compatibles en Linux.) Los campos se interpretan como sigue:
+El núcleo pone a cero los campos para los que no recopila estadísticas. Estos campos se conservan por compatibilidad con otros sistemas y para que Linux pueda admitirlos en el futuro. Los campos se interpretan del siguiente modo.
 
 `ru_utime`
 
-: Esta es la cantidad total de tiempo gastado ejecutando en modo de usuario, expresado en una estructura `timeval` (segundos más microsegundos).
+: Tiempo total de CPU consumido en modo de usuario, expresado en segundos y microsegundos mediante una estructura `timeval`.
 
 `ru_stime`
 
-: Esta es la cantidad total de tiempo gastado ejecutando en modo kernel, expresado en una estructura `timeval` (segundos más microsegundos).
+: Tiempo total de CPU consumido en modo núcleo, expresado en segundos y microsegundos mediante una estructura `timeval`.
 
 `ru_maxrss` (desde Linux 2.6.32)
 
-: Este es el tamaño máximo de conjunto residente utilizado (en KiB). Para `RUSAGE_CHILDREN`, este es el tamaño de conjunto residente del niño más grande, no el tamaño máximo de conjunto de la árbol de proceso.
+: Tamaño máximo del conjunto residente, en KiB. Con `RUSAGE_CHILDREN` se devuelve el mayor de los máximos individuales de los procesos hijos. Este dato no mide el máximo de memoria residente del árbol de procesos en su conjunto.
 
-`ru_ixrss` (no mantenido)
+`ru_ixrss` (sin estadísticas)
 
-: Este campo no se utiliza actualmente en Linux.
+: Linux no utiliza actualmente este campo.
 
-`ru_idrss` (no mantenido)
+`ru_idrss` (sin estadísticas)
 
-: Este campo no se utiliza actualmente en Linux.
+: Linux no utiliza actualmente este campo.
 
-`ru_isrss` (no mantenido)
+`ru_isrss` (sin estadísticas)
 
-: Este campo no se utiliza actualmente en Linux.
+: Linux no utiliza actualmente este campo.
 
 `ru_minflt`
 
-: El número de fallas de página que se prestan sin ninguna actividad de I/O; aquí, la actividad I/O se evita por “reclamar” un marco de página de la lista de páginas que esperan reasignación.
+: Número de fallos de página menores, resueltos sin operaciones de entrada o salida. En este caso se evita la entrada o salida al recuperar un marco de página de la lista de páginas pendientes de reasignación.
 
 `ru_majflt`
 
-: El número de fallas de página que se han atendido que requieren actividad I/O.
+: Número de fallos de página mayores, cuya resolución requirió operaciones de entrada o salida.
 
-`ru_nswap` (no mantenido)
+`ru_nswap` (sin estadísticas)
 
-: Este campo no se utiliza actualmente en Linux.
+: Linux no utiliza actualmente este campo.
 
 `ru_inblock` (desde Linux 2.6.22)
 
-: El número de veces que el sistema de archivos tuvo que realizar la entrada.
+: Número de veces que el sistema de archivos tuvo que realizar una operación de entrada.
 
 `ru_oublock` (desde Linux 2.6.22)
 
-: El número de veces que el sistema de archivos tuvo que realizar la salida.
+: Número de veces que el sistema de archivos tuvo que realizar una operación de salida.
 
-`ru_msgsnd` (no mantenido)
+`ru_msgsnd` (sin estadísticas)
 
-: Este campo no se utiliza actualmente en Linux.
+: Linux no utiliza actualmente este campo.
 
-`ru_msgrcv` (no mantenido)
+`ru_msgrcv` (sin estadísticas)
 
-: Este campo no se utiliza actualmente en Linux.
+: Linux no utiliza actualmente este campo.
 
-`ru_nsignals` (no mantenido)
+`ru_nsignals` (sin estadísticas)
 
-: Este campo no se utiliza actualmente en Linux.
+: Linux no utiliza actualmente este campo.
 
 `ru_nvcsw` (desde Linux 2.6)
 
-: El número de veces que un interruptor de contexto resultó debido a un proceso que renuncia voluntariamente al procesador antes de que se completó su rebanada de tiempo (generalmente para esperar disponibilidad de un recurso).
+: Número de cambios de contexto voluntarios. Se producen cuando un proceso cede el procesador antes de agotar su turno de ejecución, normalmente para esperar a que un recurso esté disponible.
 
 `ru_nivcsw` (desde Linux 2.6)
 
-: El número de veces que un interruptor de contexto dio lugar a que un proceso de prioridad más alto se volviera ejecutable o porque el proceso actual excedía su rebanada de tiempo.
+: Número de cambios de contexto involuntarios. Se producen cuando un proceso de mayor prioridad pasa a estar listo para ejecutarse o cuando el proceso en ejecución agota su turno.
 
 ## Valor de retorno
 
-En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito, `getrusage()` devuelve `0`. En caso de error, devuelve `-1` y establece `errno` para indicar la causa.
 
 ## Errores
 
 `EFAULT`
 
-: `usage` puntos fuera del espacio de dirección accesible.
+: `usage` apunta fuera del espacio de direcciones accesible.
 
 `EINVAL`
 
-: `who` es inválido.
+: El valor de `who` no es válido.
 
 ## Atributos
 
-Para una explicación de los términos utilizados en esta sección, véase `attributes(7)`.
+Véase `attributes(7)` para la explicación de los términos de este apartado.
 
-|  |  |  |
+| Interfaz | Atributo | Valor |
 | --- | --- | --- |
-| `Interface` | `Attribute` | `Value` |
-| () | Seguridad de los panes | MT-Safe |
+| `getrusage()` | Seguridad en programas multihilo | `MT-Safe` |
 
 ## Estándares
 
-`POSIX.1`-2024.
+POSIX.1-2024.
 
-`POSIX.1` especifica `getrusage()`, pero especifica sólo los campos `ru_utime` y `ru_stime`.
+POSIX.1 especifica `getrusage()`, pero solo define los campos `ru_utime` y `ru_stime`.
 
-`RUSAGE_THREAD` es Linux-specifico.
+`RUSAGE_THREAD` es específico de Linux.
 
 ## Historia
 
-4.3BSD, SVr4, SUSv1, `POSIX.1`-2001 `XSI`.
+4.3BSD, SVr4, SUSv1, POSIX.1-2001 XSI.
 
-Antes de Linux 2.6.9, si la disposición de `SIGCHLD` se establece a `SIG_IGN`, los usos de recursos de los procesos infantiles se incluyen automáticamente en el valor de retorno por `RUSAGE_CHILDREN`, aunque `POSIX.1`-2001 prohíbe explícitamente esto. Esta no conformidad se rectifica en Linux 2.6.9 y más tarde.
+Antes de Linux 2.6.9, si se configuraba `SIGCHLD` con la disposición `SIG_IGN`, el consumo de recursos de los procesos hijos se incluía automáticamente en las estadísticas devueltas con `RUSAGE_CHILDREN`, pese a que POSIX.1-2001 lo prohíbe expresamente. Esta desviación del estándar se corrigió en Linux 2.6.9.
 
-La definición de estructura que se muestra al inicio de esta página fue tomada de 4.3BSD Reno.
+La definición de la estructura que figura al principio de esta página procede de 4.3BSD Reno.
 
-Los sistemas antiguos proporcionaron una función `vtimes()` con un propósito similar a `getrusage()`. Para compatibilidad atrasada, glibc (hasta Linux 2.32) también proporciona `vtimes()`. Todas las nuevas aplicaciones deben ser escritas usando `getrusage()`. (Ya que Linux 2.33, glibc ya no proporciona una aplicación `vtimes()`.)
+Los sistemas antiguos ofrecían la función `vtimes()`, de finalidad similar a `getrusage()`. Por compatibilidad con programas anteriores, glibc también proporcionaba `vtimes()`. Las aplicaciones nuevas deben utilizar `getrusage()`.
+
+> **Nota de la revisión.** El original dice «Linux 2.32» y «Linux 2.33» al describir la transición entre versiones de glibc. El [anuncio oficial de glibc 2.33](https://www.sourceware.org/pipermail/libc-alpha/2021-February/122207.html) confirma la retirada de `<sys/vtimes.h>` y de `vtimes()` para programas nuevos. La biblioteca mantuvo el símbolo por compatibilidad con binarios antiguos.
 
 ## Notas
 
-Las métricas de uso de recursos se conservan a través de un `execve(2)`.
+Las estadísticas de consumo de recursos se conservan al ejecutar `execve(2)`.
 
 ## Véase también
 

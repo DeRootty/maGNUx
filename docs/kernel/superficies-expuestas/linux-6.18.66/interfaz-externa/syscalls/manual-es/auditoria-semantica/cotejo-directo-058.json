@@ -1,0 +1,43 @@
+{
+  "id": "CD-20261220-058",
+  "date": "2026-12-20",
+  "baseline_commit": "d350e724a26de92981b76f4637241fb789f285fc",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 437,
+  "pending": 64,
+  "pages": [
+    {
+      "page": "getrusage",
+      "source_path": "man/man2/getrusage.2",
+      "source_sha256": "f048e3b368594258164311f94dbab1e3576c826486f435534f73dafd1198167b",
+      "source_git_blob": "bc0badaca81295a54be0888aafa7982b85dfa868",
+      "previous_sha256": "0b1e69ff8530a0aa5504c561ef7d4f848b7929cb3e058ff934bbf7ff49409627",
+      "previous_git_blob": "54bb0d860f45c584ddd06740e4e4f510a3d02482",
+      "translation_sha256": "3fc57696a1834dabce620c41947c7921afe60f03b88c4419a176a3a091dc6aab",
+      "translation_git_blob": "e32d040d163cc476fba0a4b6c300ae12aeedcb31",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "ATTRIBUTES",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "SEE ALSO"
+      ],
+      "subsections": [],
+      "source_pre_blocks": 3,
+      "translation_literal_blocks": 3,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261220-058-01",
+      "discrepancy": "El borrador confundía los descendientes de generaciones posteriores con procesos eliminados, invertía la causalidad de los cambios involuntarios de contexto y omitía el nombre de la función en la tabla de atributos.",
+      "correction": "Se aclararon la recogida del estado de los hijos, la memoria residente máxima y la seguridad multihilo. Una nota con la fuente de glibc aclara las versiones citadas por el original para vtimes()."
+    }
+  ]
+}
