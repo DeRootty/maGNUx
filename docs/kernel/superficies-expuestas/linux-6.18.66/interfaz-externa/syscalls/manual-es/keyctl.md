@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/keyctl.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 20-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-062.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2016, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright 2016, Eugene Syromyatnikov <evgsyr@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/keyctl.2`; SHA-256 `78c76d70eeda2d279cf6874a548b31e3411
 
 ## Nombre
 
-`keyctl` - manipular la instalación clave de gestión del núcleo
+`keyctl` - gestionar las claves del núcleo
 
 ## Biblioteca
 
@@ -30,11 +30,11 @@ long syscall(SYS_keyctl, int op, ...);
 
 ## Descripción
 
-`keyctl()` permite que los programas de usuario-espacio realicen la manipulación de claves.
+`keyctl()` permite a los programas del espacio de usuario gestionar las claves del núcleo.
 
-La operación realizada por `keyctl()` se determina por el valor del argumento `op`. Cada una de estas operaciones está envuelta por la biblioteca `libkeyutils` (provista por el paquete `keyutils`) en funciones individuales (ver `keyctl(3)`) para permitir que el compilador pueda comprobar tipos.
+El argumento `op` determina la operación que se realizará. La biblioteca `libkeyutils`, incluida en el paquete `keyutils`, ofrece una función específica para cada operación. Así, el compilador puede comprobar los tipos de los argumentos (véase `keyctl(3)`).
 
-Los valores permitidos para `op` son:
+El manual enumera los siguientes valores de `op`.
 
 `KEYCTL_GET_KEYRING_ID(2const)`
 
@@ -88,9 +88,9 @@ Los valores permitidos para `op` son:
 
 ## Valor de retorno
 
-Para una llamada exitosa, el valor de retorno depende de la operación.
+En caso de éxito, el valor devuelto depende de la operación.
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error, `keyctl()` devuelve `-1` y establece `errno` para indicar la causa.
 
 ## Errores
 
@@ -100,39 +100,39 @@ En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
 
 `EDQUOT`
 
-: La cuota clave para el usuario del callador sería excedida creando una llave o vinculandola con el llavero.
+: Crear la clave o vincularla al llavero haría que se superase la cuota de claves del usuario del proceso invocante.
 
 `EINVAL`
 
-: El tamaño de la cadena (incluyendo el byte null terminante) especificado en `arg3` (el tipo clave) o `arg4` (la descripción clave) superó el límite (32 bytes y 4096 bytes respectivamente).
+: La cadena que especifica el tipo de clave en `arg3` superó los 32 bytes o la que especifica su descripción en `arg4` superó los 4096 bytes. En ambos límites se cuenta el byte nulo final.
 
 `EKEYEXPIRED`
 
-: Se encontró o especificó una llave caducada.
+: Se encontró o se especificó una clave caducada.
 
 `EKEYREJECTED`
 
-: Se encontró o especificó una llave rechazada.
+: Se encontró o se especificó una clave rechazada.
 
 `EKEYREVOKED`
 
-: Se encontró o especificó una llave revocada.
+: Se encontró o se especificó una clave revocada.
 
 `ENOKEY`
 
-: No se encontró llave que coincida o se especificó una llave inválida.
+: No se encontró ninguna clave que coincidiera con los criterios de búsqueda o se especificó una clave no válida.
 
 `ENOMEM`
 
-: Una de las rutinas de asignación de memoria del núcleo falló durante la ejecución de la síscall.
+: Durante la llamada al sistema falló una de las rutinas de asignación de memoria del núcleo.
 
 `ENOTDIR`
 
-: Se esperaba una clave de tipo llavero, pero se proporcionó el ID de una llave con un tipo diferente.
+: Se esperaba una clave de tipo llavero (`keyring`), pero se proporcionó el identificador de una clave de otro tipo.
 
 ## Versiones
 
-Un envoltorio se proporciona en la biblioteca `libkeyutils`. (El paquete acompañante proporciona el archivo `<keyutils.h>` header.) Sin embargo, en lugar de utilizar esta llamada al sistema directamente, probablemente desea utilizar las diversas funciones de biblioteca mencionadas en las descripciones de operaciones individuales arriba.
+La biblioteca `libkeyutils` ofrece una función que encapsula esta llamada al sistema. El paquete correspondiente incluye la cabecera `<keyutils.h>`. El manual recomienda utilizar las funciones de biblioteca específicas que se describen en las páginas de cada operación.
 
 ## Estándares
 
@@ -144,11 +144,13 @@ Linux 2.6.10.
 
 ## Ejemplos
 
-El programa que aparece a continuación proporciona subconjunto de la funcionalidad del programa `request-key(8)` proporcionado por el paquete `keyutils`. Para fines informativos, el programa registra varias informaciones en un archivo de registro.
+El programa siguiente implementa parte de la funcionalidad de `request-key(8)`, incluido en el paquete `keyutils`. Con fines ilustrativos, el programa escribe diversos datos en un archivo de registro.
 
-Como se describe en `request_key(2)`, el programa `request-key(8)` se invoca con argumentos de línea de comandos que describen una clave que debe ser instantánea. El programa de ejemplo sembra y registra estos argumentos. El programa asume autoridad para instantánear la clave solicitada, y luego instantánea esa clave.
+Como se explica en `request_key(2)`, los argumentos de la línea de órdenes con los que se invoca `request-key(8)` describen la clave que se debe instanciar. El programa de ejemplo lee y registra esos argumentos. A continuación, asume la autoridad necesaria para instanciar la clave solicitada y la instancia.
 
-La siguiente sesión de shell demuestra el uso de este programa. En la sesión, compilamos el programa y luego lo usamos para reemplazar temporalmente el programa estándar `request-key(8)`. (Nota que temporalmente desactivar el programa estándar `request-key(8)` puede no estar seguro en algunos sistemas.) Mientras que nuestro programa de ejemplo está instalado, utilizamos el programa de ejemplo mostrado en `request_key(2)` para solicitar una clave.
+La sesión de terminal que sigue muestra cómo se compila el programa y cómo se utiliza para sustituir temporalmente al programa estándar `request-key(8)`. Mientras el sustituto está instalado, se solicita una clave con el programa de ejemplo de `request_key(2)`.
+
+> **Advertencia.** En algunos sistemas puede ser peligroso desactivar temporalmente el programa estándar `request-key(8)`.
 
 ```
 $ cc -o key_instantiate key_instantiate.c -lkeyutils;
@@ -159,7 +161,7 @@ Key ID is 20d035bf
 $ sudo mv /sbin/request-key.backup /sbin/request-key;
 ```
 
-Mirando el archivo de registro creado por este programa, podemos ver los argumentos de línea de comandos suministrados a nuestro programa de ejemplo:
+El archivo de registro creado por el programa muestra los argumentos que recibió en la línea de órdenes.
 
 ```
 $ cat /tmp/key_instantiate.log;
@@ -187,25 +189,14 @@ Destination keyring:  256e6a6
 Auth key description: .request_key_auth;1000;1000;0b010000;20d035bf
 ```
 
-Las últimas líneas de la salida anterior muestran que el programa de ejemplo fue capaz de buscar:
+Las últimas líneas del registro muestran que el programa pudo obtener los siguientes datos.
 
-•
+- La descripción de la clave pendiente de instanciación, incluido su nombre (`mykey`).
+- La carga útil de la clave de autorización, formada por los datos `somepayloaddata` que se pasaron a `request_key(2)`.
+- El llavero de destino indicado en la llamada a `request_key(2)`.
+- La descripción de la clave de autorización. El nombre de esta clave coincide con el identificador de la clave solicitada (`20d035bf`).
 
-: la descripción de la clave que debe ser instantánea, que incluye el nombre de la clave (`mykey`);
-
-•
-
-: la carga útil de la clave de autorización, que consistía en los datos (`somepayloaddata`) pasados a `request_key(2)`;
-
-•
-
-: el llavero de destino que se especificó en la llamada a `request_key(2)`; y
-
-•
-
-: la descripción de la clave de autorización, donde podemos ver que el nombre de la clave de autorización coincide con el ID de la clave que debe ser instantánea (`20d035bf`).
-
-El programa de ejemplo en `request_key(2)` especificó el llavero de destino como `KEY_SPEC_SESSION_KEYRING`. Al examinar el contenido de `/proc/keys`, podemos ver que esto se tradujo al ID del llavero de destino (`0256e6a6`) mostrado en la salida de registro arriba; también podemos ver la clave de nueva creación con el nombre `mykey` y ID `20d035bf`.
+El programa de ejemplo de `request_key(2)` indicó `KEY_SPEC_SESSION_KEYRING` como llavero de destino. La salida de `/proc/keys` muestra que ese valor se tradujo en el identificador `0256e6a6`, que en el registro anterior aparece sin el cero inicial. También se ve la clave recién creada, de nombre `mykey` e identificador `20d035bf`.
 
 ```
 $ cat /proc/keys | egrep 'mykey|256e6a6';
@@ -488,4 +479,4 @@ main(int argc, char *argv[])
 
 `keyctl(1)`, `add_key(2)`, `request_key(2)`, `keyctl(3)`, `recursive_key_scan(3)`, `recursive_session_key_scan(3)`, `capabilities(7)`, `credentials(7)`, `keyrings(7)`, `keyutils(7)`, `persistent-keyring(7)`, `process-keyring(7)`, `session-keyring(7)`, `thread-keyring(7)`, `user-keyring(7)`, `user_namespaces(7)`, `user-session-keyring(7)`, `request-key(8)`
 
-Los archivos fuente del núcleo bajo `Documentation/security/keys/`.
+Archivos del árbol de fuentes del núcleo en `Documentation/security/keys/`.

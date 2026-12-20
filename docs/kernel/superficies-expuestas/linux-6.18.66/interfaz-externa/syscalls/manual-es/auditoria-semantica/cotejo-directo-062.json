@@ -1,0 +1,45 @@
+{
+  "id": "CD-20261220-062",
+  "date": "2026-12-20",
+  "baseline_commit": "6df9e138ad0fab7873c017b6f65ff3572f3c2256",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 441,
+  "pending": 60,
+  "pages": [
+    {
+      "page": "keyctl",
+      "source_path": "man/man2/keyctl.2",
+      "source_sha256": "78c76d70eeda2d279cf6874a548b31e34119ee55384c852c1e5574a2646d740e",
+      "source_git_blob": "185760616e58007578769036ae457d8e91a3f7f7",
+      "previous_sha256": "10a8132f0a842fc47db5470dff400c750d35187e39f4f5043b5055471ea66910",
+      "previous_git_blob": "d4fc6c9f4920ccaf74af6dd773a96b6ffcf98f99",
+      "translation_sha256": "59cad3d1f33cec0943464ecb50cd8682ecefe3415099404866fcd65aa7cb3de1",
+      "translation_git_blob": "bcacc8732ddae1b476e00c2e4b41c4f8b2f976fb",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "VERSIONS",
+        "STANDARDS",
+        "HISTORY",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "Program source"
+      ],
+      "source_pre_blocks": 6,
+      "translation_literal_blocks": 6,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261220-062-01",
+      "discrepancy": "El borrador traducía la instanciación de claves como «instantánear» y alternaba entre «llave» y «clave». La advertencia del ejemplo resultaba ambigua.",
+      "correction": "Se precisaron la cuota, los límites en bytes y la relación entre la clave solicitada, la clave de autorización y el llavero de destino. Se destacó la advertencia del original sobre la sustitución temporal de request-key."
+    }
+  ]
+}
