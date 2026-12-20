@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/chmod.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 20-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-048.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 1992, Drew Eckhardt <drew@cs.colorado.edu>; Copyright 2006-2014, Michael Kerrisk <tmk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/chmod.2`; SHA-256 `4c08b643e86700b9cb05ee2cdde84c60c901
 
 ## Nombre
 
-`chmod, fchmod, fchmodat` - cambio de permisos de un archivo
+`chmod, fchmod, fchmodat` - cambiar los permisos de un archivo
 
 ## Biblioteca
 
@@ -36,7 +36,7 @@ int fchmod(int fd, mode_t mode);
 int fchmodat(int dirfd, const char *path, mode_t mode, int flags);
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
+Macros de prueba de características que exige glibc (véase `feature_test_macros(7)`).
 
 ```
 fchmod():
@@ -64,7 +64,7 @@ fchmod():
         _BSD_SOURCE || _XOPEN_SOURCE >= 500
 ```
 
-`fchmodat()`:
+Para `fchmodat()` se aplican los requisitos siguientes.
 
 ```
 
@@ -80,201 +80,100 @@ fchmod():
 
 ## Descripción
 
-El sistema `chmod()` y `fchmod()` llama a cambiar el modo de archivo bits. (El modo de archivo consiste en los bits de permiso de archivo más el set-user-ID, set-group-ID y bits pegajosos.) Estas llamadas al sistema difieren solamente en cómo se especifica el archivo:
+Las llamadas al sistema `chmod()` y `fchmod()` cambian los bits de modo de un archivo. El modo comprende los bits de permisos y los bits `set-user-ID`, `set-group-ID` y *sticky*. Las dos llamadas solo difieren en cómo se identifica el archivo.
 
-•
+- `chmod()` cambia el modo del archivo indicado por `path`. Si se trata de un enlace simbólico, se sigue el enlace.
+- `fchmod()` cambia el modo del archivo al que apunta el descriptor abierto `fd`.
 
-: `chmod()` cambia el modo del archivo especificado cuyo nombre de ruta se da en `path`, que se desentiende si es un enlace simbólico.
+El nuevo modo se indica en `mode`, una máscara formada mediante el OR bit a bit de cero o más de los siguientes valores.
 
-•
+| Bit | Valor octal | Significado |
+|---|---|---|
+| `S_ISUID` | `04000` | `set-user-ID`. Establece el identificador de usuario efectivo del proceso al ejecutar `execve(2)`. |
+| `S_ISGID` | `02000` | `set-group-ID`. Establece el identificador de grupo efectivo del proceso al ejecutar `execve(2)`. También indica bloqueo obligatorio según `fcntl(2)` o que los archivos nuevos toman el grupo del directorio padre según `chown(2)` y `mkdir(2)`. |
+| `S_ISVTX` | `01000` | Bit *sticky*. Restringe la eliminación según se describe en `unlink(2)`. |
+| `S_IRUSR` | `00400` | Lectura por el propietario. |
+| `S_IWUSR` | `00200` | Escritura por el propietario. |
+| `S_IXUSR` | `00100` | Ejecución o búsqueda por el propietario. La búsqueda se aplica a los directorios y permite acceder a sus entradas. |
+| `S_IRGRP` | `00040` | Lectura por el grupo. |
+| `S_IWGRP` | `00020` | Escritura por el grupo. |
+| `S_IXGRP` | `00010` | Ejecución o búsqueda por el grupo. |
+| `S_IROTH` | `00004` | Lectura por los demás usuarios. |
+| `S_IWOTH` | `00002` | Escritura por los demás usuarios. |
+| `S_IXOTH` | `00001` | Ejecución o búsqueda por los demás usuarios. |
 
-: `fchmod()` cambia el modo del archivo a que se refiere el descriptor de archivo abierto `fd`.
+El UID efectivo del proceso que llama debe coincidir con el del propietario del archivo o el proceso debe tener privilegios. En Linux se requiere para ello la capacidad `CAP_FOWNER`.
 
-El nuevo modo de archivo se especifica en `mode`, que es una máscara de bit creada por ORing juntos cero o más de los siguientes:
+Si el proceso carece de privilegios (en Linux, de la capacidad `CAP_FSETID`) y el grupo del archivo no coincide ni con el GID efectivo del proceso ni con ninguno de sus GID suplementarios, se desactiva el bit `S_ISGID` sin que se devuelva un error.
 
-`S_ISUID` (04000)
+Como medida de seguridad, según el sistema de archivos, al escribir en un archivo pueden desactivarse los bits de ejecución `set-user-ID` y `set-group-ID`. En Linux esto ocurre si el proceso que escribe carece de la capacidad `CAP_FSETID`. En algunos sistemas de archivos, solo el superusuario puede activar el bit *sticky*, que puede tener un significado especial. Para el bit *sticky* y los bits `set-user-ID` y `set-group-ID` en directorios, véase `inode(7)`.
 
-: set-user-ID (indúzcase el ID de usuario eficaz del proceso de inicio en `execve(2)`)
-
-`S_ISGID` (02000)
-
-: set-group-ID (set process effective group ID on `execve(2)`; mandatory locking, como se describe en `fcntl(2)`; tomar un nuevo grupo de archivos desde el directorio padre, como se describe en `chown(2)` y `mkdir(2)`)
-
-`S_ISVTX` (01000)
-
-: bit pegajoso (marca de eliminación restringida, como se describe en `unlink(2)`)
-
-`S_IRUSR` (00400)
-
-: leído por el propietario
-
-`S_IWUSR` (00200)
-
-: escrito por el propietario
-
-`S_IXUSR` (00100)
-
-: ejecuta/busca por propietario ("busca" se aplica para directorios, y significa que las entradas dentro del directorio pueden ser accedidas)
-
-`S_IRGRP` (00040)
-
-: leído por el grupo
-
-`S_IWGRP` (00020)
-
-: escrito por grupo
-
-`S_IXGRP` (00010)
-
-: ejecución/búsqueda por grupo
-
-`S_IROTH` (00004)
-
-: leído por otros
-
-`S_IWOTH` (00002)
-
-: escrito por otros
-
-`S_IXOTH` (00001)
-
-: ejecuta/busca por otros
-
-El efectivo `UID` del proceso invocante debe coincidir con el propietario del archivo, o el proceso debe ser privilegiado (Linux: debe tener la capacidad `CAP_FOWNER`).
-
-Si el proceso invocante no es privilegiado (Linux: no tiene la capacidad `CAP_FSETID`), y el grupo del archivo no coincide con el ID de grupo efectivo del proceso o uno de sus IDs de grupo suplementarios, el bit `S_ISGID` será apagado, pero esto no causará un error para ser devuelto.
-
-Como medida de seguridad, dependiendo del sistema de archivos, los bits de ejecución set-user-ID y set-group-ID pueden ser apagados si se escribe un archivo. (En Linux, esto ocurre si el proceso de escritura no tiene el `CAP_FSETID` () En algunos sistemas de archivos, sólo el superusuario puede establecer la parte pegajosa, que puede tener un significado especial. Para el bit pegajoso, y para bits de sistema-ID y conjunto-grupo-ID en directorios, ver `inode(7)`.
-
-En `NFS` sistemas de archivos, restringir los permisos influirá inmediatamente en los archivos ya abiertos, porque el control de acceso se realiza en el servidor, pero los archivos abiertos son mantenidos por el cliente. Ampliar los permisos puede ser retrasado para otros clientes si el caché de atributo está habilitado en ellos.
+En los sistemas de archivos NFS, restringir los permisos afecta inmediatamente a los archivos ya abiertos porque el servidor controla el acceso y el cliente gestiona los archivos abiertos. Si otros clientes tienen activada la caché de atributos, una ampliación de permisos puede tardar en surtir efecto en ellos.
 
 ### `fchmodat()`
 
-La llamada al sistema `fchmodat()` funciona exactamente de la misma manera que `chmod()`, excepto por las diferencias descritas aquí.
+`fchmodat()` funciona como `chmod()` con las diferencias siguientes.
 
-Si `path` es relativa, entonces se interpreta en relación al directorio a que se refiere el descriptor de fichero `dirfd` (en vez de relativo al directorio de trabajo actual del proceso de convocatoria, como lo hace `chmod()` para un nombre de ruta relativo).
+- Si `path` es una ruta relativa, se interpreta a partir del directorio al que apunta el descriptor de archivo `dirfd`. Para las rutas relativas, `chmod()` toma como referencia el directorio de trabajo actual del proceso que llama.
+- Si `path` es relativa y `dirfd` tiene el valor especial `AT_FDCWD`, se utiliza el directorio de trabajo actual del proceso, como en `chmod()`.
+- Si `path` es absoluta, se ignora `dirfd`.
 
-Si `path` es relativa y `dirfd` es el valor especial `AT_FDCWD`, entonces `path` se interpreta en relación con el directorio de trabajo actual del proceso invocante (como `chmod()`).
+El argumento `flags` puede valer 0 o incluir los siguientes indicadores.
 
-Si `path` es absoluta, entonces `dirfd` es ignorado.
+- `AT_EMPTY_PATH` (desde Linux 6.6). Si `path` es una cadena vacía, la llamada opera sobre el archivo al que apunta `dirfd`. El descriptor puede haberse obtenido con el indicador `O_PATH` de `open(2)`. En este caso, `dirfd` puede referirse a cualquier tipo de archivo, incluidos los directorios. Si `dirfd` vale `AT_FDCWD`, se opera sobre el directorio de trabajo actual. Este indicador es específico de Linux. Para obtener su definición hay que definir `_GNU_SOURCE`.
+- `AT_SYMLINK_NOFOLLOW`. Si `path` es un enlace simbólico, la llamada actúa sobre el propio enlace sin seguirlo.
 
-`flags` puede ser 0, o incluir las siguientes indicadores:
-
-`AT_EMPTY_PATH` (desde Linux 6.6)
-
-: Si `path` es una cadena vacía, opera en el archivo a que se refiere `dirfd` (que puede haber sido obtenido utilizando el indicador `open(2)` `O_PATH`). En este caso, `dirfd` puede referirse a cualquier tipo de archivo, no sólo un directorio. Si `dirfd` es `AT_FDCWD`, la llamada funciona en el directorio de trabajo actual. Esta indicador es Linux-specific; define `_GNU_SOURCE` para obtener su definición.
-
-`AT_SYMLINK_NOFOLLOW`
-
-: Si `path` es un enlace simbólico, no lo desreferencie: en cambio, operen en el enlace mismo.
-
-Vea `openat(2)` para una explicación de la necesidad de `fchmodat()`.
+En `openat(2)` se explica por qué se necesita `fchmodat()`.
 
 ## Valor de retorno
 
-En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve cero. En caso de error se devuelve `-1` y se asigna a `errno` el valor que indica la causa.
 
 ## Errores
 
-Dependiendo del sistema de archivos, se pueden devolver errores distintos a los enumerados a continuación.
+Estos son los errores más generales de `chmod()`. Según el sistema de archivos, pueden producirse otros.
 
-Los errores más generales para `chmod()` se enumeran a continuación:
-
-`EACCES`
-
-: El permiso de búsqueda se niega en un componente del prefijo del camino. (Ver también `path_resolution(7)`.)
-
-`EBADF`
-
-: (`fchmod()`) El descriptor de fichero `fd` no es válido.
-
-`EBADF`
-
-: (`fchmodat()`) `path` es relativa pero `dirfd` no es `AT_FDCWD` ni un descriptor de archivos válido.
-
-`EFAULT`
-
-: `path` puntos fuera de su espacio de dirección accesible.
-
-`EINVAL`
-
-: (`fchmodat()`) Bandera inválida especificada en `flags`.
-
-`EIO`
-
-: Se produjo un error de I/O.
-
-`ELOOP`
-
-: Se encontraron demasiados enlaces simbólicos para resolver `path`.
-
-`ENAMETOOLONG`
-
-: `path` es demasiado largo.
-
-`ENOENT`
-
-: El archivo no existe.
-
-`ENOMEM`
-
-: La memoria del núcleo insuficiente estaba disponible.
-
-`ENOTDIR`
-
-: Un componente del prefijo de ruta no es un directorio.
-
-`ENOTDIR`
-
-: (`fchmodat()`) `path` es relativa y `dirfd` es un descriptor de archivos que se refiere a un archivo distinto de un directorio.
-
-`ENOTSUP`
-
-: (`fchmodat()`) `flags` especificado `AT_SYMLINK_NOFOLLOW`, que no es compatible.
-
-`EPERM`
-
-: El efectivo `UID` no coincide con el propietario del archivo, y el proceso no es privilegiado (Linux: no tiene la capacidad `CAP_FOWNER`).
-
-`EPERM`
-
-: El archivo está marcado inmutable o solo anexado. (Ver `FS_IOC_SETFLAGS(2const)`.)
-
-`EROFS`
-
-: El archivo nombrado reside en un sistema de archivos sólo lectura.
+| Error | Causa |
+|---|---|
+| `EACCES` | Se deniega el permiso de búsqueda en un componente del prefijo de la ruta. Véase también `path_resolution(7)`. |
+| `EBADF` | En `fchmod()`, `fd` no es un descriptor de archivo válido. |
+| `EBADF` | En `fchmodat()`, `path` es relativa y `dirfd` no es ni `AT_FDCWD` ni un descriptor de archivo válido. |
+| `EFAULT` | `path` apunta fuera del espacio de direcciones accesible para el proceso. |
+| `EINVAL` | En `fchmodat()`, se especificó un indicador no válido en `flags`. |
+| `EIO` | Se produjo un error de entrada/salida. |
+| `ELOOP` | Se encontraron demasiados enlaces simbólicos al resolver `path`. |
+| `ENAMETOOLONG` | La ruta `path` es demasiado larga. |
+| `ENOENT` | El archivo no existe. |
+| `ENOMEM` | No había suficiente memoria en el núcleo. |
+| `ENOTDIR` | Un componente del prefijo de la ruta no es un directorio. |
+| `ENOTDIR` | En `fchmodat()`, `path` es relativa y `dirfd` es un descriptor que apunta a un archivo que no es un directorio. |
+| `ENOTSUP` | En `fchmodat()`, se especificó en `flags` el indicador `AT_SYMLINK_NOFOLLOW`, que no está admitido. |
+| `EPERM` | El UID efectivo no coincide con el del propietario y el proceso carece de privilegios (en Linux, de la capacidad `CAP_FOWNER`). |
+| `EPERM` | El archivo está marcado como inmutable o solo admite añadir datos al final. Véase `FS_IOC_SETFLAGS(2const)`. |
+| `EROFS` | El archivo indicado reside en un sistema de archivos de solo lectura. |
 
 ## Versiones
 
-### Diferencias de biblioteca/canal C
+### Diferencias entre la biblioteca de C y el núcleo
 
-La función de envoltura `GNU` C de la biblioteca `fchmodat()` implementa la interfaz especificada `POSIX` descrita en esta página. Esta interfaz difiere de la llamada al sistema Linux subyacente, que no tiene un argumento `flags`.
+La función envoltorio `fchmodat()` de la biblioteca de C de GNU implementa la interfaz especificada por POSIX que se describe en esta página. La llamada al sistema `fchmodat()` subyacente de Linux carece del argumento `flags`.
 
-### notas de glibc
+### Notas sobre glibc
 
-En los núcleos más antiguos donde `fchmodat()` no está disponible, la función de envoltura glibc se remonta al uso de `chmod()`. Cuando `path` es un nombre de ruta relativo, glibc construye un nombre de ruta basado en el enlace simbólico en `/proc/self/fd` que corresponde al argumento `dirfd`.
+En núcleos antiguos que carecen de `fchmodat()`, la función envoltorio de glibc recurre a `chmod()`. Si `path` es relativa, glibc construye una ruta a partir del enlace simbólico de `/proc/self/fd` que corresponde al argumento `dirfd`.
 
 ## Estándares
 
-`POSIX.1`-2024.
+POSIX.1-2024.
 
 ## Historia
 
-`chmod()`
-
-: SVr4, `POSIX.1`1988, 4.4BSD.
-
-`fchmod()`
-
-: SVr4, 4.4BSD, SUSv1, `POSIX.1`-1996.
-
-`fchmodat()`
-
-: `POSIX.1`-2008. Linux 2.6.16, glibc 2.4.
-
-`AT_SYMLINK_NOFOLLOW`
-
-: `POSIX.1`-2008, glibc 2.32, Linux 6.5.
+| Interfaz o indicador | Antecedentes |
+|---|---|
+| `chmod()` | SVr4, POSIX.1-1988, 4.4BSD. |
+| `fchmod()` | SVr4, 4.4BSD, SUSv1, POSIX.1-1996. |
+| `fchmodat()` | POSIX.1-2008. Linux 2.6.16, glibc 2.4. |
+| `AT_SYMLINK_NOFOLLOW` | POSIX.1-2008, glibc 2.32, Linux 6.5. |
 
 ## Véase también
 

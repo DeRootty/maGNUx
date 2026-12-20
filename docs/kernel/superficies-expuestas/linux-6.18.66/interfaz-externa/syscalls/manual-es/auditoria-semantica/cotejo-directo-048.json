@@ -1,0 +1,85 @@
+{
+  "id": "CD-20261220-048",
+  "date": "2026-12-20",
+  "baseline_commit": "0eabb250930ae38447c687e5c0261d88190843ab",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 2,
+  "reviewed": 425,
+  "pending": 76,
+  "pages": [
+    {
+      "page": "chmod",
+      "source_path": "man/man2/chmod.2",
+      "source_sha256": "4c08b643e86700b9cb05ee2cdde84c60c901132fc129666ba39b5d841c6d9b0f",
+      "source_git_blob": "36553384830d3bc309a52b3416fa5ca200a9c02e",
+      "previous_sha256": "d5a1af250d229d158869cc4458be9a02d7e602ad76221948cb49cb6ef6c4eb83",
+      "previous_git_blob": "71ff7d7d7c8789f3764e1ec6981f18ca45eca1b6",
+      "translation_sha256": "59ad8641724ed0d7705ea2618dd7d38f12d58ba616167fbb7afb12c3b48c38bc",
+      "translation_git_blob": "1d7f0ab051a01dae7892daf5b8e7c684b4e453cc",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "VERSIONS",
+        "STANDARDS",
+        "HISTORY",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "fchmodat()",
+        "C library/kernel differences",
+        "glibc notes"
+      ],
+      "source_pre_blocks": 6,
+      "translation_literal_blocks": 6,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261220-048-01",
+      "discrepancy": "La expresión «se desentiende» ocultaba que chmod() sigue el enlace. El párrafo sobre escritura quedaba cortado en CAP_FSETID y parte de la descripción de S_ISGID seguía en inglés.",
+      "correction": "Se cotejaron los doce bits y sus valores octales. Se precisaron el requisito de CAP_FOWNER, el borrado de S_ISGID sin error cuando concurren las dos condiciones y los efectos sobre NFS. Se distinguieron la interfaz de glibc y la llamada fchmodat() del núcleo, y se conservaron las versiones de cada indicador."
+    },
+    {
+      "page": "chown",
+      "source_path": "man/man2/chown.2",
+      "source_sha256": "d291a3ec0aed9bc5dc032c9898e49fb9c25247bae81c318f22024bc9427a171d",
+      "source_git_blob": "2e311e6b7b5bc1510da707027f718a69fd572107",
+      "previous_sha256": "24ebcdbc07ea0b2346cb3bf06a263b44bee4abda190d4e82025da11180a27eea",
+      "previous_git_blob": "a70e778b83c90a8c8fb224a2a0bdd0b293563df1",
+      "translation_sha256": "43f06645992a49175e780f41250f26e1d097e4a60232fe14f9c6fb28279f783f",
+      "translation_git_blob": "fb5041837d449816936e9836db831b64161bd166",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "VERSIONS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "fchownat()",
+        "Ownership of new files",
+        "glibc notes",
+        "NFS",
+        "Historical details",
+        "Program source"
+      ],
+      "source_pre_blocks": 7,
+      "translation_literal_blocks": 7,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261220-048-02",
+      "discrepancy": "El borrador extendía a todo archivo no ejecutable una excepción que depende del permiso de ejecución del grupo. La explicación del efecto de la caché NFS se interrumpía antes de identificar a los otros clientes.",
+      "correction": "Se restituyó la condición sobre S_IXGRP para conservar S_ISGID, el efecto de -1 sobre cada identificador y el vaciado de los conjuntos de capacidades del archivo. Se distinguieron la herencia de grupo al crear archivos, la revocación y el retraso en NFS y las variantes históricas de 16 y 32 bits."
+    }
+  ]
+}
