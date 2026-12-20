@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/membarrier.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 20-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote y discrepancias sobre el registro y `flags`](auditoria-semantica/cotejo-directo-066.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -28,124 +28,127 @@ Biblioteca C estándar (`libc`, `-lc`)
 int syscall(SYS_membarrier, int cmd, unsigned int flags, int cpu_id);
 ```
 
-`Note`: glibc no proporciona envoltura para `membarrier()`, necesitando el uso de `syscall(2)`.
+glibc no proporciona una función que encapsule `membarrier()`, por lo que es necesario usar `syscall(2)`.
 
 ## Descripción
 
-La llamada al sistema `membarrier()` ayuda a reducir las instrucciones de la barrera de memoria requeridas para ordenar accesos de memoria en sistemas multi-core. Sin embargo, esta llamada al sistema es más pesada que una barrera de memoria, por lo que utilizarlo eficazmente no es tan simple como reemplazar las barreras de memoria con esta llamada al sistema, pero requiere comprensión de los detalles a continuación.
+La llamada al sistema `membarrier()` permite reducir el coste de las instrucciones de barrera de memoria necesarias para ordenar los accesos a memoria en sistemas multinúcleo. La llamada en sí cuesta más que una barrera de memoria. Para aprovecharla hay que entender en qué circunstancias conviene sustituir las barreras, como se explica a continuación.
 
-Es necesario hacer uso de barreras de memoria teniendo en cuenta que una barrera de memoria siempre necesita ser igualada con sus contrapartes de la barrera de memoria, o que el modelo de memoria de la arquitectura no requiere las barreras que coinciden.
+Cada barrera de memoria debe tener sus correspondientes barreras en los demás puntos de sincronización, salvo que el modelo de memoria de la arquitectura permita prescindir de ellas.
 
-Hay casos en los que un lado de las barreras de juego (que nos referiremos como "lado rápido") se ejecuta mucho más a menudo que el otro (que nos referiremos como "lado lento"). Este es un objetivo principal para el uso de `membarrier()`. La idea clave es reemplazar, para estas barreras de coincidencia, las barreras de memoria de lado rápido por simples barreras de compilador, por ejemplo:
+A veces, una de las dos rutas que contienen barreras correspondientes se ejecuta con mucha más frecuencia que la otra. Las denominaremos «ruta rápida» y «ruta lenta», respectivamente. Este caso se presta especialmente al uso de `membarrier()`. La idea es sustituir las barreras de memoria de la ruta rápida por simples barreras del compilador, como la siguiente.
 
 ```
 asm volatile ("" : : : "memory")
 ```
 
-y reemplazar las barreras de memoria de la cara lenta por llamadas a `membarrier()`.
+En la ruta lenta se sustituyen las barreras de memoria por llamadas a `membarrier()`.
 
-Esto añadirá sobrecarga al lado lento, y eliminará la sobrecarga del lado rápido, lo que dará lugar a un aumento general de rendimiento mientras el lado lento sea poco frecuente que la sobrecarga de las llamadas `membarrier()` no supere el rendimiento en el lado rápido.
+Así se reduce el coste de la ruta rápida y aumenta el de la lenta. El rendimiento global mejora siempre que la ruta lenta se ejecute con tan poca frecuencia que el coste adicional de las llamadas a `membarrier()` sea inferior al ahorro en la ruta rápida.
 
-El argumento `cmd` es uno de los siguientes:
+El argumento `cmd` admite los comandos siguientes.
 
 `MEMBARRIER_CMD_QUERY` (desde Linux 4.3)
 
-: Consultar el conjunto de comandos soportados. El valor de retorno de la llamada es una máscara de comandos soportados. `MEMBARRIER_CMD_QUERY`, que tiene el valor 0, no está incluido en esta máscara de bits. Este comando siempre es compatible (en los kernels donde se proporciona `membarrier()`).
+: Devuelve una máscara de bits que identifica los comandos admitidos. El propio `MEMBARRIER_CMD_QUERY` vale 0 y queda fuera de la máscara. Todos los núcleos que ofrecen `membarrier()` admiten esta consulta.
 
 `MEMBARRIER_CMD_GLOBAL` (desde Linux 4.16)
 
-: Asegúrese de que todos los hilos de todos los procesos en el sistema pasan a través de un estado donde todos los accesos de memoria a direcciones de usuario-espacio coinciden con el orden del programa entre entrada y regreso de la llamada `membarrier()` sistema. Todos los hilos en el sistema son dirigidos por este comando.
+: Abarca todos los hilos de todos los procesos del sistema. Garantiza que, entre la entrada en `membarrier()` y su retorno, cada hilo pasa por un estado en el que todos sus accesos a direcciones del espacio de usuario respetan el orden del programa.
 
 `MEMBARRIER_CMD_GLOBAL_EXPEDITED` (desde Linux 4.16)
 
-: Ejecute una barrera de memoria en todos los hilos de funcionamiento de todos los procesos que previamente se registraron con `MEMBARRIER_CMD_REGISTER_GLOBAL_EXPEDITED`.
+: Ejecuta una barrera de memoria en todos los hilos en ejecución de los procesos registrados previamente mediante `MEMBARRIER_CMD_REGISTER_GLOBAL_EXPEDITED`.
 
-: Al regresar de la llamada al sistema, el hilo invocante tiene una garantía de que todos los hilos de funcionamiento han pasado a través de un estado donde todos los accesos de memoria a direcciones de usuario-espacio coinciden con el orden del programa entre entrada y regreso de la llamada al sistema (los hilos no corrientes son de facto en tal estado). Esta garantía se proporciona sólo para los hilos de procesos que anteriormente se registraron con `MEMBARRIER_CMD_REGISTER_GLOBAL_EXPEDITED`.
+: Al retornar la llamada, el hilo que la efectuó tiene la garantía de que, durante la llamada, cada uno de esos hilos pasó por un estado en el que todos sus accesos a direcciones del espacio de usuario respetaban el orden del programa. Los hilos que no están en ejecución ya se encuentran de hecho en ese estado. La garantía solo cubre los hilos de los procesos registrados con `MEMBARRIER_CMD_REGISTER_GLOBAL_EXPEDITED`.
 
-: Dado que el registro es sobre la intención de recibir las barreras, es válido invocar `MEMBARRIER_CMD_GLOBAL_EXPEDITED` de un proceso que no ha empleado `MEMBARRIER_CMD_REGISTER_GLOBAL_EXPEDITED`.
+: El registro indica la intención de recibir barreras. Por tanto, un proceso puede emitir `MEMBARRIER_CMD_GLOBAL_EXPEDITED` aunque él mismo no se haya registrado con `MEMBARRIER_CMD_REGISTER_GLOBAL_EXPEDITED`.
 
-: Los comandos "expedidos" completan más rápido que los no-expedidos; nunca bloquean, pero tienen la desventaja de causar sobrecarga adicional.
+: Los comandos acelerados terminan antes que los ordinarios y nunca se bloquean, aunque añaden sobrecarga.
 
 `MEMBARRIER_CMD_REGISTER_GLOBAL_EXPEDITED` (desde Linux 4.16)
 
-: Registrar la intención del proceso de recibir `MEMBARRIER_CMD_GLOBAL_EXPEDITED` barreras de memoria.
+: Registra la intención del proceso de recibir barreras de memoria `MEMBARRIER_CMD_GLOBAL_EXPEDITED`.
 
 `MEMBARRIER_CMD_PRIVATE_EXPEDITED` (desde Linux 4.14)
 
-: Ejecute una barrera de memoria en cada hilo de funcionamiento perteneciente al mismo proceso que el hilo invocante.
+: Ejecuta una barrera de memoria en cada hilo en ejecución del proceso al que pertenece el hilo que llama.
 
-: Al regresar de la llamada al sistema, el hilo invocante tiene una garantía de que todos sus hermanos de hilos de funcionamiento han pasado por un estado donde todos los accesos de memoria a direcciones de usuario-espacio coinciden con el orden del programa entre entrada y regreso de la llamada al sistema (los hilos no corrientes son de facto en tal estado). Esta garantía se proporciona sólo para los hilos en el mismo proceso que el hilo invocante.
+: Al retornar la llamada, el hilo que la efectuó tiene la garantía de que, durante la llamada, todos los demás hilos en ejecución de su proceso pasaron por un estado en el que todos sus accesos a direcciones del espacio de usuario respetaban el orden del programa. Los hilos que no están en ejecución ya se encuentran de hecho en ese estado. La garantía se limita a los hilos del mismo proceso.
 
-: Los comandos "expedidos" completan más rápido que los no-expedidos; nunca bloquean, pero tienen la desventaja de causar sobrecarga adicional.
+: Los comandos acelerados terminan antes que los ordinarios y nunca se bloquean, aunque añaden sobrecarga.
 
-: Un proceso debe registrar su intención de utilizar el comando privado acelerado antes de utilizarlo.
+: El proceso debe registrar de antemano su intención de usar este comando privado acelerado.
 
 `MEMBARRIER_CMD_REGISTER_PRIVATE_EXPEDITED` (desde Linux 4.14)
 
-: Registrar la intención del proceso de usar `MEMBARRIER_CMD_PRIVATE_EXPEDITED`.
+: Registra la intención del proceso de usar `MEMBARRIER_CMD_PRIVATE_EXPEDITED`.
 
 `MEMBARRIER_CMD_PRIVATE_EXPEDITED_SYNC_CORE` (desde Linux 4.16)
 
-: Además de proporcionar las garantías de pedido de memoria descritas en `MEMBARRIER_CMD_PRIVATE_EXPEDITED`, a su regreso del sistema, el llamado hilo tiene una garantía de que todos sus hermanos de hilos de ejecución han ejecutado una instrucción de serialización de núcleo. Esta garantía se proporciona sólo para los hilos en el mismo proceso que el hilo invocante.
+: Además de las garantías de ordenación de memoria de `MEMBARRIER_CMD_PRIVATE_EXPEDITED`, al retornar la llamada se garantiza al hilo que la efectuó que todos los demás hilos en ejecución de su proceso han ejecutado una instrucción que serializa la ejecución en el núcleo del procesador. La garantía se limita a los hilos del mismo proceso.
 
-: Los comandos "expedidos" completan más rápido que los no-expedidos, nunca bloquean, pero tienen la desventaja de causar sobrecarga adicional.
+: Los comandos acelerados terminan antes que los ordinarios y nunca se bloquean, aunque añaden sobrecarga.
 
-: Un proceso debe registrar su intención de utilizar el comando central de sincronización acelerada privada antes de utilizarlo.
+: El proceso debe registrar de antemano su intención de usar esta variante de sincronización del núcleo del procesador.
 
 `MEMBARRIER_CMD_REGISTER_PRIVATE_EXPEDITED_SYNC_CORE` (desde Linux 4.16)
 
-: Registrar la intención del proceso de usar `MEMBARRIER_CMD_PRIVATE_EXPEDITED_SYNC_CORE`.
+: Registra la intención del proceso de usar `MEMBARRIER_CMD_PRIVATE_EXPEDITED_SYNC_CORE`.
 
 `MEMBARRIER_CMD_PRIVATE_EXPEDITED_RSEQ` (desde Linux 5.10)
 
-: Asegurar el hilo invocante, a su regreso de la llamada al sistema, que todos sus hermanos de hilo conductor tienen algunas secciones críticas rseq actualmente en funcionamiento si `flags` parámetro es 0; si `flags` parámetro es `MEMBARRIER_CMD_FLAG_CPU`, entonces esta operación se realiza sólo en `CPU` indicado por `cpu_id`. Esta garantía se proporciona sólo para los hilos en el mismo proceso que el hilo invocante.
+: Si `flags` vale 0, al retornar la llamada se garantiza al hilo que la efectuó que se han reiniciado las secciones críticas rseq que estuvieran ejecutando los demás hilos en ejecución de su proceso. Si `flags` vale `MEMBARRIER_CMD_FLAG_CPU`, la operación se limita a la CPU indicada por `cpu_id`. La garantía solo cubre los hilos del mismo proceso.
 
-: `RSEQ` membarrier sólo está disponible en el formulario "privado acelerado".
+: La barrera `RSEQ` solo está disponible en la variante privada acelerada.
 
-: Un proceso debe registrar su intención de utilizar el comando rseq acelerado privado antes de utilizarlo.
+: El proceso debe registrar de antemano su intención de utilizar este comando.
 
 `MEMBARRIER_CMD_REGISTER_PRIVATE_EXPEDITED_RSEQ` (desde Linux 5.10)
 
-: Registrar la intención del proceso de usar `MEMBARRIER_CMD_PRIVATE_EXPEDITED_RSEQ`.
+: Registra la intención del proceso de usar `MEMBARRIER_CMD_PRIVATE_EXPEDITED_RSEQ`.
 
 `MEMBARRIER_CMD_SHARED` (desde Linux 4.3)
 
-: Este es un alias para `MEMBARRIER_CMD_GLOBAL` que existe para la compatibilidad con el encabezado hacia atrás.
+: Es un alias de `MEMBARRIER_CMD_GLOBAL` que se conserva por compatibilidad con versiones anteriores de las cabeceras.
 
-El argumento `flags` debe ser especificado como 0 a menos que el comando sea `MEMBARRIER_CMD_PRIVATE_EXPEDITED_RSEQ`, en cuyo caso `flags` puede ser 0 o `MEMBARRIER_CMD_FLAG_CPU`.
+El argumento `flags` debe valer 0, salvo para `MEMBARRIER_CMD_PRIVATE_EXPEDITED_RSEQ`, que admite tanto 0 como `MEMBARRIER_CMD_FLAG_CPU`.
 
-El argumento `cpu_id` es ignorado a menos que `flags` sea `MEMBARRIER_CMD_FLAG_CPU`, en cuyo caso debe especificar el `CPU` apuntado por este comando membarrier.
+Se ignora `cpu_id` salvo cuando `flags` vale `MEMBARRIER_CMD_FLAG_CPU`. En ese caso, `cpu_id` debe identificar la CPU a la que se dirige el comando.
 
-Todos los accesos de memoria realizados en orden de programa de cada hilo objetivo están garantizados para ser ordenados con respecto a `membarrier()`.
+Se garantiza que todos los accesos a memoria que cada hilo afectado efectúa en el orden del programa quedan ordenados con respecto a `membarrier()`.
 
-Si utilizamos el semántico `barrier()` para representar una barrera compiladora que obliga a los accesos de memoria a realizar en el orden del programa a través de la barrera, y `smp_mb()` para representar barreras de memoria explícitas para ordenar la memoria completa a través de la barrera, tenemos la siguiente tabla de pedidos para cada par de `barrier()`, `membarrier()`, y `smp_mb()`. El pedido de pares se detalla (O: ordenado, X: no ordenado):
+En la tabla, `barrier()` representa una barrera del compilador que obliga a respetar el orden del programa en los accesos a memoria a ambos lados de la barrera. `smp_mb()` representa una barrera de memoria explícita que impone una ordenación completa entre ambos lados. Para cada pareja de operaciones, O indica que se garantiza la ordenación y X que no se garantiza.
 
-|  |  |  |  |
+| Operación | `barrier()` | `smp_mb()` | `membarrier()` |
 | --- | --- | --- | --- |
-|  | `barrier()` | `smp_mb`() | `membarrier()` |
 | `barrier()` | X | X | O |
-| `smp_mb`() | X | O | O |
+| `smp_mb()` | X | O | O |
 | `membarrier()` | O | O | O |
 
 ## Valor de retorno
 
-En caso de éxito, la operación `MEMBARRIER_CMD_QUERY` devuelve una máscara de comandos soportados, y las operaciones `MEMBARRIER_CMD_GLOBAL`, `MEMBARRIER_CMD_GLOBAL_EXPEDITED`, `MEMBARRIER_CMD_REGISTER_GLOBAL_EXPEDITED`, `MEMBARRIER_CMD_PRIVATE_EXPEDITED`, `MEMBARRIER_CMD_REGISTER_PRIVATE_EXPEDITED`, `MEMBARRIER_CMD_PRIVATE_EXPEDITED_SYNC_CORE`, y `MEMBARRIER_CMD_REGISTER_PRIVATE_EXPEDITED_SYNC_CORE` devuelven cero. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito, `MEMBARRIER_CMD_QUERY` devuelve una máscara de bits de los comandos admitidos. Las operaciones `MEMBARRIER_CMD_GLOBAL`, `MEMBARRIER_CMD_GLOBAL_EXPEDITED`, `MEMBARRIER_CMD_REGISTER_GLOBAL_EXPEDITED`, `MEMBARRIER_CMD_PRIVATE_EXPEDITED`, `MEMBARRIER_CMD_REGISTER_PRIVATE_EXPEDITED`, `MEMBARRIER_CMD_PRIVATE_EXPEDITED_SYNC_CORE` y `MEMBARRIER_CMD_REGISTER_PRIVATE_EXPEDITED_SYNC_CORE` devuelven cero. En caso de error, la llamada devuelve -1 y establece `errno` para indicar la causa.
 
-Para un comando dado, con `flags` set a 0, esta llamada al sistema está garantizada a devolver siempre el mismo valor hasta reiniciar. Otras llamadas con los mismos argumentos llevarán al mismo resultado. Por lo tanto, con `flags` set a 0, el manejo de errores se requiere sólo para la primera llamada a `membarrier()`.
+Según el original, para un comando dado con `flags` igual a 0 se garantiza que la llamada devolverá siempre el mismo valor hasta el siguiente reinicio del sistema. Las llamadas posteriores con los mismos argumentos darán el mismo resultado. De ahí que el original considere necesario gestionar los errores solo en la primera llamada a `membarrier()` con `flags` igual a 0.
+
+> **Nota de cotejo.** El registro previo puede cambiar el resultado con los mismos argumentos. Véanse las [pruebas del lote 066](auditoria-semantica/cotejo-directo-066.md).
 
 ## Errores
 
 `EINVAL`
 
-: `cmd` es inválido, o `flags` no es cero, o el comando `MEMBARRIER_CMD_GLOBAL` está deshabilitado porque se ha establecido el parámetro `nohz_full` `CPU`, o los comandos `MEMBARRIER_CMD_PRIVATE_EXPEDITED_SYNC_CORE` y `MEMBARRIER_CMD_REGISTER_PRIVATE_EXPEDITED_SYNC_CORE` no son implementados por la arquitectura.
+: `cmd` no es válido, `flags` es distinto de cero, `MEMBARRIER_CMD_GLOBAL` está deshabilitado porque se ha configurado el parámetro de CPU `nohz_full`, o la arquitectura no implementa `MEMBARRIER_CMD_PRIVATE_EXPEDITED_SYNC_CORE` y `MEMBARRIER_CMD_REGISTER_PRIVATE_EXPEDITED_SYNC_CORE`.
+
+> **Nota de cotejo.** La descripción de `MEMBARRIER_CMD_PRIVATE_EXPEDITED_RSEQ` admite expresamente `MEMBARRIER_CMD_FLAG_CPU`. La enumeración de causas de `EINVAL` del original omite esta excepción.
 
 `ENOSYS`
 
-: La llamada al sistema `membarrier()` no es implementada por este núcleo.
+: Este núcleo no implementa la llamada al sistema `membarrier()`.
 
 `EPERM`
 
-: El proceso actual no se registró antes de utilizar comandos acelerados privados.
+: El proceso actual utilizó un comando privado acelerado sin haberse registrado antes.
 
 ## Estándares
 
@@ -155,7 +158,7 @@ Linux.
 
 Linux 4.3.
 
-Antes de Linux 5.10, el prototipo era:
+Antes de Linux 5.10 se utilizaba el siguiente prototipo.
 
 ```
 int membarrier(int cmd, int flags);
@@ -163,15 +166,15 @@ int membarrier(int cmd, int flags);
 
 ## Notas
 
-Una instrucción de barrera de memoria es parte de la instrucción de arquitecturas con modelos de memoria de orden débil. Ordena accesos de memoria antes de la barrera y después de la barrera con respecto a las barreras de juego en otros núcleos. Por ejemplo, una cerca de carga puede ordenar cargas antes y después de esa cerca con respecto a las tiendas ordenadas por las cercas de la tienda.
+Las arquitecturas con modelos de memoria de ordenación débil incluyen instrucciones de barrera de memoria. Una barrera ordena los accesos a memoria anteriores y posteriores a ella con respecto a las barreras correspondientes de otros núcleos del procesador. Por ejemplo, una barrera de lectura puede ordenar las lecturas anteriores y posteriores a ella con respecto a las escrituras ordenadas mediante barreras de escritura.
 
-Orden del programa es el orden en el que se ordenan instrucciones en el código de montaje del programa.
+El orden del programa es el orden en que aparecen las instrucciones en el código ensamblador del programa.
 
-Ejemplos en los que `membarrier()` puede ser útil incluyen implementaciones de bibliotecas de lectura-Copy-Update y recolectores de basura.
+Entre las aplicaciones de `membarrier()` se encuentran las implementaciones de bibliotecas Read-Copy-Update y los recolectores de basura.
 
 ## Ejemplos
 
-Asumiendo una aplicación multiteleada donde "`fast_path`()" se ejecuta con mucha frecuencia, y donde "`slow_path`()" se ejecuta de forma infrecuente, el siguiente código (x86) se puede transformar utilizando `membarrier()`:
+Supongamos una aplicación multihilo que ejecuta `fast_path()` con mucha frecuencia y `slow_path()` en contadas ocasiones. El siguiente código para x86 se puede transformar mediante `membarrier()`.
 
 ```
 #include <stdlib.h>
@@ -232,7 +235,7 @@ main(void)
 }
 ```
 
-El código anterior se transforma en utilizar `membarrier()` se convierte en:
+Tras aplicar la transformación, el código queda así.
 
 ```
 #define _GNU_SOURCE

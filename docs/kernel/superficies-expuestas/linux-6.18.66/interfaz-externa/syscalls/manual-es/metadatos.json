@@ -2403,7 +2403,15 @@
       "segments": 76,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "b606abc309f8dc7b823bbcef6a8da533772d13df19bddf490a47c41cda9647ed"
+      "translation_sha256": "af80caa2519bc146133d784168eaf69264da5748696645c377a2938db0358fc9",
+      "previous_translation_sha256": "b606abc309f8dc7b823bbcef6a8da533772d13df19bddf490a47c41cda9647ed",
+      "direct_review": {
+        "id": "CD-20261220-066",
+        "date": "2026-12-20",
+        "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-066.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2/memfd_create.2",

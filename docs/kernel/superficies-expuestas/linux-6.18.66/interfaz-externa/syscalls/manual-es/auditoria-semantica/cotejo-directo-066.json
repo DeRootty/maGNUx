@@ -1,0 +1,42 @@
+{
+  "id": "CD-20261220-066",
+  "date": "2026-12-20",
+  "baseline_commit": "fd9d142b7c8d666aa0e0d5c079977da66a467cd1",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 445,
+  "pending": 56,
+  "pages": [
+    {
+      "page": "membarrier",
+      "source_path": "man/man2/membarrier.2",
+      "source_sha256": "a4f208e3f7c33532c173ea3d120b67872c184548b9b7a655a2e77119e14ada70",
+      "source_git_blob": "a6809b8956b67042c04fc540359b94d3c21090ee",
+      "previous_sha256": "b606abc309f8dc7b823bbcef6a8da533772d13df19bddf490a47c41cda9647ed",
+      "previous_git_blob": "191fe11b3844c8b13232f0d6960028e3d1f3aa9c",
+      "translation_sha256": "af80caa2519bc146133d784168eaf69264da5748696645c377a2938db0358fc9",
+      "translation_git_blob": "59c846b3dd539159de7120aaa97ff99b3cd714e7",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "EXAMPLES"
+      ],
+      "subsections": [],
+      "source_pre_blocks": 6,
+      "translation_literal_blocks": 6,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261220-066-01",
+      "discrepancy": "El borrador omitía el reinicio de las secciones críticas rseq y traducía las barreras correspondientes como «barreras de juego» y las escrituras como «tiendas».",
+      "correction": "Se restituye el reinicio de las secciones críticas y se precisa el alcance de cada comando. El registro global acelerado identifica a los receptores. El emisor puede usar ese comando sin registrarse. Las variantes privadas aceleradas requieren registro previo para su uso."
+    }
+  ]
+}
