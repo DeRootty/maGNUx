@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (20-12-2026)** [437 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 64 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (20-12-2026)** [438 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 63 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -85,7 +85,7 @@
 | [getuid.2](getuid.md) | [roff](original/getuid.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [getxattr.2](getxattr.md) | [roff](original/getxattr.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [idle.2](idle.md) | [roff](original/idle.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [init_module.2](init_module.md) | [roff](original/init_module.2) | Borrador automático íntegro |
+| [init_module.2](init_module.md) | [roff](original/init_module.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [inotify_add_watch.2](inotify_add_watch.md) | [roff](original/inotify_add_watch.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [inotify_init.2](inotify_init.md) | [roff](original/inotify_init.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [inotify_rm_watch.2](inotify_rm_watch.md) | [roff](original/inotify_rm_watch.2) | Cotejo directo completo por asistente; revisión humana pendiente |

@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/init_module.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 20-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-059.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 1996, Free Software Foundation, Inc.; Copyright 2012, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/init_module.2`; SHA-256 `06aac256685c9f3891bc636f2ac35b
 
 ## Nombre
 
-`init_module, finit_module` - cargar un módulo de núcleo
+`init_module, finit_module` - cargar un módulo del núcleo
 
 ## Biblioteca
 
@@ -33,133 +33,125 @@ int syscall(SYS_finit_module, int fd,
             const char *param_values, int flags);
 ```
 
-`Note`: glibc no proporciona envolturas para estas llamadas al sistema, lo que requiere el uso de `syscall(2)`.
+**Nota.** glibc no proporciona funciones de biblioteca que encapsulen estas llamadas al sistema, por lo que es necesario utilizar `syscall(2)`.
 
 ## Descripción
 
-`init_module()` carga una imagen `ELF` en el espacio del núcleo, realiza cualquier reubicación de símbolos necesaria, inicializa los parámetros del módulo a los valores proporcionados por el callador, y luego ejecuta la función `init` del módulo. Esta llamada al sistema requiere privilegio.
+`init_module()` carga una imagen ELF en el espacio del núcleo, realiza las reubicaciones de símbolos necesarias, inicializa los parámetros del módulo con los valores que proporciona el proceso invocante y, por último, ejecuta la función `init` del módulo. Esta llamada requiere privilegios.
 
-El argumento `module_image` apunta a un buffer que contiene la imagen binaria que se carga; `size` especifica el tamaño de ese búfer. La imagen del módulo debe ser una imagen válida `ELF`, construida para el núcleo de ejecución.
+El argumento `module_image` apunta a un búfer que contiene la imagen binaria que se va a cargar. El argumento `size` indica el tamaño del búfer. La imagen debe ser una imagen ELF válida, compilada para el núcleo en ejecución.
 
-El argumento `param_values` es una cadena que contiene especificaciones delimitadas por espacio de los valores para los parámetros del módulo (definidos dentro del módulo utilizando `module_param()` y `module_param_array()`). El núcleo analiza esta cadena e inicializa los parámetros especificados. Cada una de las especificaciones del parámetro tiene el formulario:
+El argumento `param_values` es una cadena que especifica los valores de los parámetros definidos en el módulo mediante `module_param()` y `module_param_array()`. Las especificaciones se separan con espacios. El núcleo analiza la cadena e inicializa los parámetros indicados. Cada especificación tiene la forma siguiente.
 
-`name`[`=`*valor*[`,`*valor*...]]
+`name[=value[,value...]]`
 
-El parámetro `name` es uno de los definidos dentro del módulo utilizando `module_param`() (ver el archivo fuente del kernel de Linux `include/linux/moduleparam.h`). El parámetro `value` es opcional en el caso de los parámetros `bool` y `invbool`. Los valores para los parámetros de matriz se especifican como una lista separada por coma.
+El nombre `name` corresponde a un parámetro definido en el módulo mediante `module_param()`. Véase el archivo `include/linux/moduleparam.h` del código fuente de Linux. En los parámetros de tipo `bool` e `invbool`, el valor `value` es opcional. Para los parámetros de tipo vector, los valores se indican en una lista separada por comas.
 
-### `finit_module`()
+### `finit_module()`
 
-El `finit_module()` la llamada al sistema es como `init_module()`, pero lee el módulo que se carga desde el descriptor de archivo `fd`. Es útil cuando la autenticidad de un módulo de núcleo se puede determinar desde su ubicación en el sistema de archivos; en los casos en que es posible, se puede evitar la sobrecarga de utilizar módulos criptográficos para determinar la autenticidad de un módulo. `param_values` argumentación es como `init_module()`.
+`finit_module()` funciona como `init_module()`, pero lee el módulo desde el descriptor de archivo `fd`. Resulta útil cuando la ubicación del módulo en el sistema de archivos permite determinar su autenticidad. En esos casos se puede evitar el coste adicional de recurrir a módulos firmados criptográficamente para determinarla. El argumento `param_values` tiene el mismo significado que en `init_module()`.
 
-El argumento `flags` modifica la operación de `finit_module()`. Es un valor de máscara de bit creado por ORing juntos cero o más de las siguientes indicadores:
+El argumento `flags` modifica el comportamiento de `finit_module()`. Es una máscara de bits que se obtiene al combinar mediante una operación OR bit a bit cero o más de los indicadores siguientes.
 
 `MODULE_INIT_IGNORE_MODVERSIONS`
 
-: Ignora los hashes de la versión del símbolo.
+: Omite la comprobación de los valores hash de versión de los símbolos.
 
 `MODULE_INIT_IGNORE_VERMAGIC`
 
-: Ignora la versión del núcleo magia.
+: Omite la comprobación de la cadena de identificación de la versión del núcleo (`vermagic`).
 
 `MODULE_INIT_COMPRESSED_FILE` (desde Linux 5.17)
 
-: Use descompresión de módulos en canal.
+: Solicita que el propio núcleo descomprima el módulo.
 
-Hay algunos controles de seguridad incorporados en un módulo para asegurar que coincida con el núcleo en el que se carga. Estos cheques se registran cuando el módulo se construye y verifica cuando se carga el módulo. En primer lugar, el módulo registra una cadena "vermagic" que contiene el número de versión del núcleo y características prominentes (como el tipo `CPU`). En segundo lugar, si el módulo fue construido con la opción de configuración `CONFIG_MODVERSIONS` activado, se registra una versión hash para cada símbolo del módulo. Este hash se basa en los tipos de argumentos y el valor de retorno de la función que se llama por el símbolo. En este caso, se ignora el número de versión del kernel dentro de la cadena "vermagic", ya que se supone que la versión de símbolo tiene el número suficientemente confiable.
+Al compilar el módulo se registran datos que permiten comprobar su compatibilidad con el núcleo en el momento de la carga. En primer lugar, el módulo registra una cadena `vermagic` que contiene el número de versión del núcleo y características relevantes, como el tipo de CPU. En segundo lugar, si se compiló el módulo con `CONFIG_MODVERSIONS` activada, se registra un hash de versión por cada símbolo que utiliza el módulo. Este hash se basa en los tipos de los argumentos y del valor de retorno de la función identificada por el símbolo. En ese caso se omite el número de versión del núcleo incluido en `vermagic`, ya que los hashes de versión de los símbolos se consideran suficientemente fiables.
 
-Utilizando el indicador `MODULE_INIT_IGNORE_VERMAGIC` indica que se debe ignorar la cadena "vermagic", y el indicador `MODULE_INIT_IGNORE_MODVERSIONS` indica que se debe ignorar la versión del símbolo. Si el núcleo se construye para permitir la carga forzada (es decir, configurada con `CONFIG_MODULE_FORCE_LOAD`), entonces la carga continúa, de lo contrario falla con el error `ENOEXEC` como se espera para los módulos malformados.
+`MODULE_INIT_IGNORE_VERMAGIC` indica que se debe ignorar la cadena `vermagic` y `MODULE_INIT_IGNORE_MODVERSIONS` indica que se deben ignorar los hashes de versión de los símbolos. Si el núcleo se compiló con `CONFIG_MODULE_FORCE_LOAD` para permitir la carga forzada, la carga continúa. En caso contrario, falla con `ENOEXEC`, como ocurre con los módulos mal formados.
 
-Si el núcleo se construyó con `CONFIG_MODULE_DECOMPRESS`, se puede utilizar la función de descompresión en el canal. El código del espacio-usuario puede comprobar si el núcleo admite la descompresión leyendo el atributo `/sys/module/compression`. Si el núcleo soporta la descompresión, el archivo comprimido puede pasar directamente a `finit_module()` utilizando el indicador `MODULE_INIT_COMPRESSED_FILE`. El descompresor del módulo de en el canal soporta los siguientes algoritmos de compresión:
+Si el núcleo se compiló con `CONFIG_MODULE_DECOMPRESS`, puede descomprimir módulos. Los programas del espacio de usuario pueden consultar el atributo `/sys/module/compression` para averiguar si el núcleo ofrece esta función. Si la admite, se puede pasar el archivo comprimido directamente a `finit_module()` con el indicador `MODULE_INIT_COMPRESSED_FILE`. El descompresor de módulos del núcleo admite los siguientes algoritmos.
 
-•
+- `gzip` (desde Linux 5.17)
+- `xz` (desde Linux 5.17)
+- `zstd` (desde Linux 6.2)
 
-: `gzip` (desde Linux 5.17)
-
-•
-
-: `xz` (desde Linux 5.17)
-
-•
-
-: `zstd` (desde Linux 6.2)
-
-El núcleo solo implementa un método de descompresión único. Esto se selecciona durante la generación del módulo en consecuencia al método de compresión elegido en la configuración del kernel.
+Cada compilación del núcleo incorpora un único método de descompresión. Se selecciona al generar los módulos de acuerdo con el método de compresión elegido en la configuración del núcleo.
 
 ## Valor de retorno
 
-En caso de éxito, estos sistemas llaman a devolver 0. En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
+En caso de éxito, ambas llamadas devuelven `0`. En caso de error, devuelven `-1` y establecen `errno` para indicar la causa.
 
 ## Errores
 
 `EBADMSG` (desde Linux 3.7)
 
-: La firma del módulo es malformada.
+: El formato de la firma del módulo es incorrecto.
 
 `EBUSY`
 
-: Tiempo de espera mientras intenta resolver una referencia de símbolo por este módulo.
+: Se agotó el tiempo de espera al intentar resolver una referencia del módulo a un símbolo.
 
 `EFAULT`
 
-: Un argumento de dirección se refiere a una ubicación que está fuera del espacio de dirección accesible del proceso.
+: Una dirección pasada como argumento quedaba fuera del espacio de direcciones accesible para el proceso.
 
 `ENOKEY` (desde Linux 3.7)
 
-: La firma del módulo es inválida o el núcleo no tiene una clave para este módulo. Este error se devuelve sólo si el núcleo fue configurado con `CONFIG_MODULE_SIG_FORCE`; si el kernel no se configura con esta opción, entonces un módulo inválido o no firmado simplemente taintiza el núcleo.
+: La firma del módulo no es válida o el núcleo carece de una clave para ese módulo. Según el manual, este error solo se devuelve si el núcleo se configuró con `CONFIG_MODULE_SIG_FORCE`. Sin esa opción, la carga de un módulo con firma no válida o sin firma deja una marca en el núcleo (*taint*).
 
 `ENOMEM`
 
-: Fuera de memoria.
+: No hay memoria suficiente.
 
 `EPERM`
 
-: El callador no fue privilegiado (no tenía la capacidad `CAP_SYS_MODULE`), o la carga del módulo está deshabilitada (ver `/proc/sys/kernel/modules_disabled` en `proc(5)`).
+: El proceso invocante carecía de la capacidad `CAP_SYS_MODULE` o la carga de módulos está deshabilitada. Véase `/proc/sys/kernel/modules_disabled` en `proc(5)`.
 
-Los siguientes errores pueden ocurrir adicionalmente para `init_module()`:
+En `init_module()` también pueden producirse los siguientes errores.
 
 `EEXIST`
 
-: Un módulo con este nombre ya está cargado.
+: Ya hay un módulo cargado con ese nombre.
 
 `EINVAL`
 
-: `param_values` es inválido, o parte de la imagen `ELF` en `module_image` contiene inconsistencias.
+: `param_values` no es válido o alguna parte de la imagen ELF de `module_image` contiene incoherencias.
 
 `ENOEXEC`
 
-: La imagen binaria suministrada en `module_image` no es una imagen `ELF`, o es una imagen `ELF` que es inválida o para una arquitectura diferente.
+: La imagen binaria de `module_image` no está en formato ELF, es una imagen ELF no válida o corresponde a otra arquitectura.
 
-Los siguientes errores pueden ocurrir adicionalmente para `finit_module()`:
+En `finit_module()` también pueden producirse los siguientes errores.
 
 `EBADF`
 
-: El archivo a que se refiere `fd` no se abre para la lectura.
+: El archivo al que hace referencia `fd` no está abierto para lectura.
 
 `EFBIG`
 
-: El archivo a que se refiere `fd` es demasiado grande.
+: El archivo al que hace referencia `fd` es demasiado grande.
 
 `EINVAL`
 
-: `flags` es inválido.
+: El valor de `flags` no es válido.
 
 `EINVAL`
 
-: Los controles de cordura descompresor fallaron, mientras que la carga de un módulo comprimido con el indicador `MODULE_INIT_COMPRESSED_FILE` set.
+: Fallaron las comprobaciones de coherencia del descompresor al cargar un módulo comprimido con el indicador `MODULE_INIT_COMPRESSED_FILE`.
 
 `ENOEXEC`
 
-: `fd` no se refiere a un archivo abierto.
+: `fd` no hace referencia a un archivo abierto.
 
 `EOPNOTSUPP` (desde Linux 5.17)
 
-: La indicador `MODULE_INIT_COMPRESSED_FILE` se establece para cargar un módulo comprimido, y el núcleo fue construido sin `CONFIG_MODULE_DECOMPRESS`.
+: Se especificó `MODULE_INIT_COMPRESSED_FILE` para cargar un módulo comprimido, pero el núcleo se compiló sin `CONFIG_MODULE_DECOMPRESS`.
 
 `ETXTBSY` (desde Linux 4.7)
 
-: El archivo a que se refiere `fd` se abre para leer-escritura.
+: El archivo al que hace referencia `fd` está abierto para lectura y escritura.
 
-Además de los errores anteriores, si la función `init` del módulo se ejecuta y devuelve un error, entonces `init_module()` o `finit_module()` fallas y `errno` se establece al valor de retorno por la función `init`.
+Además de los errores anteriores, si se ejecuta la función `init` del módulo y esta devuelve un error, la llamada a `init_module()` o `finit_module()` falla y `errno` indica el error devuelto por `init`.
 
 ## Estándares
 
@@ -171,21 +163,21 @@ Linux.
 
 : Linux 3.8.
 
-El `init_module()` no se apoya en la llamada al sistema glibc. No se proporciona ninguna declaración en los encabezados glibc, pero, a través de un quirk de historia, versiones glibc antes de glibc 2.23 exportó un `ABI` por esta llamada al sistema. Por lo tanto, para utilizar esta llamada al sistema, es (antes glibc 2.23) suficiente para declarar manualmente la interfaz en su código; alternativamente, puede invocar la llamada al sistema utilizando `syscall(2)`.
+glibc no ofrece una función para invocar `init_module()` ni declara la interfaz en sus cabeceras. Por motivos históricos, las versiones anteriores a glibc 2.23 sí exportaban una interfaz binaria (ABI) para esta llamada al sistema. En esas versiones bastaba con declarar manualmente la interfaz en el código. También se puede recurrir a `syscall(2)`.
 
-### Linux 2.4 y antes
+### Linux 2.4 y versiones anteriores
 
-En Linux 2.4 y antes, la llamada al sistema `init_module()` era bastante diferente:
+En Linux 2.4 y versiones anteriores, la interfaz de `init_module()` era muy distinta.
 
 `#include <linux/module.h>`
 
-`int init_module(const char `**nombre***, struct module ****image***);**
+`int init_module(const char *name, struct module *image);`
 
-(Las aplicaciones de usuario-espacio pueden detectar qué versión de `init_module()` está disponible llamando a `query_module()`; esta última llamada falla con el error `ENOSYS` en Linux 2.6 y más tarde.)
+Las aplicaciones del espacio de usuario pueden determinar qué versión de `init_module()` está disponible mediante `query_module()`. Esta última llamada falla con `ENOSYS` en Linux 2.6 y versiones posteriores.
 
-La versión anterior de la llamada al sistema carga la imagen del módulo reubicado apuntada por `image` en el espacio del núcleo y ejecuta la función `init` del módulo. El callador es responsable de proporcionar la imagen reubicada (ya que Linux 2.6, la llamada al sistema `init_module()` hace la reubicación).
+La versión antigua carga en el espacio del núcleo la imagen ya reubicada a la que apunta `image` y ejecuta la función `init` del módulo. El proceso invocante debía proporcionar la imagen reubicada. Desde Linux 2.6, la propia llamada `init_module()` realiza la reubicación.
 
-La imagen del módulo comienza con una estructura de módulos y sigue el código y los datos según corresponda. Desde Linux 2.2, la estructura del módulo se define como sigue:
+La imagen del módulo comienza con una estructura `module`, seguida del código y los datos que correspondan. A partir de Linux 2.2, la estructura de esta interfaz antigua se definía así.
 
 ```
 struct module {
@@ -226,13 +218,13 @@ struct module {
 };
 ```
 
-Se espera que todos los campos punteros, con excepción de `next` y `refs`, se señalen dentro del cuerpo del módulo y se inicialicen según corresponda para el espacio del núcleo, es decir, reubicado con el resto del módulo.
+Salvo `next` y `refs`, todos los campos de tipo puntero deben apuntar al interior del módulo e inicializarse para el espacio del núcleo. Esto implica reubicarlos junto con el resto del módulo.
 
 ## Notas
 
-La información sobre los módulos cargados actualmente se puede encontrar en `/proc/modules` y en los árboles de archivos bajo los subdirectorios per-module bajo `/sys/module`.
+Se puede consultar información sobre los módulos cargados en `/proc/modules` y en los árboles de archivos de los subdirectorios que corresponden a cada módulo en `/sys/module`.
 
-Vea el archivo fuente del kernel de Linux `include/linux/module.h` para información de fondo útil.
+El archivo `include/linux/module.h` del código fuente de Linux ofrece información adicional.
 
 ## Véase también
 

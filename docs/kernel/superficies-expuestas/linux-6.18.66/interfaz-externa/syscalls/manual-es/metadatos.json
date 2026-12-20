@@ -1781,7 +1781,15 @@
       "segments": 79,
       "fragment_fallbacks": 2,
       "draft": true,
-      "translation_sha256": "3817c07918fc3a36674f80451fd6f6d0290a6b29e1c5ce85e60b0c4c730abfa3"
+      "translation_sha256": "5db2735b67fcb8a7296462f8ed916a90a8af43c69884f555b547aac022fbc02a",
+      "previous_translation_sha256": "3817c07918fc3a36674f80451fd6f6d0290a6b29e1c5ce85e60b0c4c730abfa3",
+      "direct_review": {
+        "id": "CD-20261220-059",
+        "date": "2026-12-20",
+        "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-059.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2/inotify_add_watch.2",
