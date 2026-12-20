@@ -890,13 +890,21 @@
       "segments": 110,
       "fragment_fallbacks": 6,
       "draft": true,
-      "translation_sha256": "dd1b9d749eb6341990e49f3dc59befb04fd9f0b44dba77d931a5882516ba8015",
+      "translation_sha256": "9a64e18ca2fffe242872f36e198ebe83d19c4c553bb8dc53bb9201d3b1175a5f",
       "initial_translation_sha256": "6b1ea29a8c681dd8fe85b91e98d3b56fdc9a9c58f5026147f4366443e966a1b9",
       "semantic_audit": {
         "date": "2026-12-17",
         "status": "revisión parcial, no validación total",
         "corrected_passages": 2,
         "report": "auditoria-semantica/README.md"
+      },
+      "previous_translation_sha256": "dd1b9d749eb6341990e49f3dc59befb04fd9f0b44dba77d931a5882516ba8015",
+      "direct_review": {
+        "id": "CD-20261220-053",
+        "date": "2026-12-20",
+        "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-053.md",
+        "previous_semantic_audit_preserved": true
       }
     },
     {
@@ -911,13 +919,21 @@
       "segments": 162,
       "fragment_fallbacks": 9,
       "draft": true,
-      "translation_sha256": "a37bfef346479cab07f711c18bdacb2de57cb3d7277026f3ceeef48022724429",
+      "translation_sha256": "3898d5c96847d46cc51c24d603dfd473126699e4b57c1714a1c2cd580337ecb1",
       "initial_translation_sha256": "38c61e0c01cc0f2414225d3fe7ae9c138e06b6e21f32d2e5fdd53f637e29911b",
       "semantic_audit": {
         "date": "2026-12-17",
         "status": "revisión parcial, no validación total",
         "corrected_passages": 3,
         "report": "auditoria-semantica/README.md"
+      },
+      "previous_translation_sha256": "a37bfef346479cab07f711c18bdacb2de57cb3d7277026f3ceeef48022724429",
+      "direct_review": {
+        "id": "CD-20261220-053",
+        "date": "2026-12-20",
+        "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-053.md",
+        "previous_semantic_audit_preserved": true
       }
     },
     {

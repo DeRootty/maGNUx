@@ -1,0 +1,76 @@
+{
+  "id": "CD-20261220-053",
+  "date": "2026-12-20",
+  "baseline_commit": "e7ef7f6a9fc90bb261980375deec679bf1d211b4",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 2,
+  "reviewed": 432,
+  "pending": 69,
+  "pages": [
+    {
+      "page": "fanotify_init",
+      "source_path": "man/man2/fanotify_init.2",
+      "source_sha256": "97ca3f18eccb20c314bdc05724e2a68d30f05692d50524439318e1fe167f7131",
+      "source_git_blob": "1e59483b828c22d7e47465e633a641025028803d",
+      "previous_sha256": "dd1b9d749eb6341990e49f3dc59befb04fd9f0b44dba77d931a5882516ba8015",
+      "previous_git_blob": "d00a65f1dcbf5c10daff4a0826a8b16651694a16",
+      "translation_sha256": "9a64e18ca2fffe242872f36e198ebe83d19c4c553bb8dc53bb9201d3b1175a5f",
+      "translation_git_blob": "d3da79b9fd5bd4491edfa4514939cf85fce9ca8b",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "VERSIONS",
+        "STANDARDS",
+        "HISTORY",
+        "BUGS",
+        "SEE ALSO"
+      ],
+      "subsections": [],
+      "source_pre_blocks": 2,
+      "translation_literal_blocks": 2,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261220-053-01",
+      "discrepancy": "El borrador sustituía operadores OR por fragmentos de texto en las dos máscaras compuestas, confundía el modo no bloqueante con el bloqueo y perdía la condición que determina si se comunica un evento de un archivo desvinculado todavía abierto.",
+      "correction": "Se restituyeron ambas máscaras, las clases y su orden de entrega. Se separaron el descriptor de cola y los de los eventos, los identificadores de archivo y los descriptores, la información del padre y del objeto hijo y los límites sin CAP_SYS_ADMIN."
+    },
+    {
+      "page": "fanotify_mark",
+      "source_path": "man/man2/fanotify_mark.2",
+      "source_sha256": "1fbea139be790310f5ce0d9e32d434f1087fb44c42576f4839e5fbd44419deb5",
+      "source_git_blob": "a480d3622fe78d5f0a4b9cef4861cfcc75aff01d",
+      "previous_sha256": "a37bfef346479cab07f711c18bdacb2de57cb3d7277026f3ceeef48022724429",
+      "previous_git_blob": "6d28990d3790f687ce3f8ab4e47e6d8515196c8b",
+      "translation_sha256": "3898d5c96847d46cc51c24d603dfd473126699e4b57c1714a1c2cd580337ecb1",
+      "translation_git_blob": "bd9b86c72b60ff8b21dc9edb3b960e5822c9c7a6",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "BUGS",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "FAN_OPEN_EXEC and FAN_OPEN_EXEC_PERM"
+      ],
+      "source_pre_blocks": 4,
+      "translation_literal_blocks": 4,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261220-053-02",
+      "discrepancy": "La traducción decía que mask debía ser «inevitable», rompía tres expresiones de OR y confundía no fijar un inodo en caché con no introducirlo en ella. Se perdía el efecto de añadir una máscara de exclusión a un directorio.",
+      "correction": "Se restituyeron la máscara no vacía, los indicadores de exclusión, las reglas de persistencia y expulsión, el alcance sobre hijos inmediatos y los requisitos de eventos de montaje y permiso. Se diferenciaron la ejecución directa y la lectura por un intérprete, los tres casos EEXIST y los supuestos de EXDEV."
+    }
+  ]
+}

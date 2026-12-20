@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (20-12-2026)** [430 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 71 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (20-12-2026)** [432 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 69 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -47,8 +47,8 @@
 | [exit.2](exit.md) | [roff](original/exit.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [exit_group.2](exit_group.md) | [roff](original/exit_group.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [fallocate.2](fallocate.md) | [roff](original/fallocate.2) | Cotejo directo completo por asistente, revisión humana pendiente |
-| [fanotify_init.2](fanotify_init.md) | [roff](original/fanotify_init.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
-| [fanotify_mark.2](fanotify_mark.md) | [roff](original/fanotify_mark.2) | Borrador íntegro; 3 pasajes corregidos en cotejo parcial |
+| [fanotify_init.2](fanotify_init.md) | [roff](original/fanotify_init.2) | Cotejo directo completo por asistente, revisión humana pendiente |
+| [fanotify_mark.2](fanotify_mark.md) | [roff](original/fanotify_mark.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [fcntl.2](fcntl.md) | [roff](original/fcntl.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [flock.2](flock.md) | [roff](original/flock.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [fork.2](fork.md) | [roff](original/fork.2) | Cotejo directo completo por asistente; revisión humana pendiente |

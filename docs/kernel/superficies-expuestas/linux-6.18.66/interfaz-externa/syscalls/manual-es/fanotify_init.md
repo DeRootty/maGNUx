@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/fanotify_init.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 20-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-053.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/fanotify_init.2`; SHA-256 `97ca3f18eccb20c314bdc05724e2
 
 ## Nombre
 
-fanotify_init - crear e iniciar fanotify grupo
+`fanotify_init` - crear e inicializar un grupo fanotify
 
 ## Biblioteca
 
@@ -29,185 +29,142 @@ int fanotify_init(unsigned int flags, unsigned int event_f_flags);
 
 ## Descripción
 
-Para una visión general de la fanotify `API`, vea `fanotify(7)`.
+Véase `fanotify(7)` para una visión general de la API de fanotify.
 
-`fanotify_init()` inicializa un nuevo grupo fanotify y devuelve un descriptor de archivos para la cola de evento asociada con el grupo.
+`fanotify_init()` inicializa un grupo fanotify nuevo y devuelve un descriptor de archivo para la cola de eventos asociada al grupo.
 
-El descriptor se utiliza en llamadas a `fanotify_mark(2)` para especificar los archivos, directorios, montajes o sistemas de archivos sobre los que se generarán eventos fanotify. Estos se reciben leyendo el descriptor. Algunos solo son informativos e indican que se ha accedido a un archivo. Otros permiten determinar si otra aplicación puede acceder a un archivo o directorio. El permiso de acceso a objetos del sistema de archivos se concede escribiendo en el descriptor.
+El descriptor se pasa a `fanotify_mark(2)` para especificar los archivos, directorios, montajes o sistemas de archivos sobre los que se generarán eventos. Los eventos se reciben leyendo del descriptor. Algunos solo informan de que se ha accedido a un archivo. Otros permiten decidir si se autoriza a otra aplicación a acceder a un archivo o directorio. Para conceder acceso a un objeto del sistema de archivos se escribe en el descriptor.
 
-Múltiples programas pueden estar utilizando la interfaz fanotify al mismo tiempo para monitorear los mismos archivos.
+Varios programas pueden utilizar fanotify simultáneamente para vigilar los mismos archivos.
 
-El número de grupos fanotify por usuario es limitado. Ver `fanotify(7)` para más detalles sobre este límite.
+El número de grupos fanotify por usuario está limitado. Véanse los detalles en `fanotify(7)`.
 
-El argumento `flags` contiene un campo multi-bit que define la clase de notificación de la aplicación de escucha y otros campos de bits únicos que especifican el comportamiento del descriptor de archivos.
+**Clases de notificación**
 
-Si existen múltiples oyentes para eventos de permiso, la clase de notificación se utiliza para establecer la secuencia en la que los oyentes reciben los eventos.
+El argumento `flags` contiene un campo de varios bits que define la clase de notificación de la aplicación que escucha los eventos y otros campos de un bit que determinan el comportamiento del descriptor.
 
-Sólo una de las siguientes clases de notificación puede ser especificada en `flags`:
+Si varias aplicaciones escuchan eventos de permiso, la clase de notificación determina el orden de entrega. Solo se puede especificar una de las siguientes clases en `flags`.
 
-`FAN_CLASS_PRE_CONTENT`
+| Clase | Eventos y finalidad |
+|---|---|
+| `FAN_CLASS_PRE_CONTENT` | Permite recibir notificaciones de acceso y eventos para decidir si se autoriza el acceso a un archivo. Está pensada para aplicaciones que podrían tener que escribir datos antes de que pueda accederse al contenido definitivo, como los gestores de almacenamiento jerárquico. Requiere `CAP_SYS_ADMIN`. |
+| `FAN_CLASS_CONTENT` | Permite recibir notificaciones de acceso y eventos para decidir si se autoriza el acceso. Está pensada para aplicaciones que necesitan acceder a los archivos cuando ya contienen los datos definitivos, como los programas de detección de software malicioso. Requiere `CAP_SYS_ADMIN`. |
+| `FAN_CLASS_NOTIF` | Clase predeterminada. Se puede omitir. Solo permite recibir notificaciones de que se ha accedido a un archivo. No permite decidir sobre el permiso antes del acceso. |
 
-: Este valor permite la recepción de eventos notificando que se ha accedido a un archivo y eventos para decisiones de permisos si se puede acceder a un archivo. Se pretende que los oyentes de eventos que puedan necesitar escribir datos a los archivos antes de que se puedan acceder a sus datos finales. Esta clase de notificación puede ser utilizada por gestores de almacenamiento jerárquicos, por ejemplo. El uso de esta indicador requiere la capacidad `CAP_SYS_ADMIN`.
+Los eventos se entregan primero a las aplicaciones de clase `FAN_CLASS_PRE_CONTENT`, después a las de clase `FAN_CLASS_CONTENT` y por último a las de clase `FAN_CLASS_NOTIF`. Dentro de una misma clase el orden de notificación está indefinido.
 
-`FAN_CLASS_CONTENT`
+**Bits adicionales de `flags`**
 
-: Este valor permite la recepción de eventos notificando que se ha accedido a un archivo y eventos para decisiones de permisos si se puede acceder a un archivo. Se pretende para los oyentes de eventos que necesitan acceder a archivos cuando ya contienen su contenido final. Esta clase de notificación puede ser utilizada por programas de detección de malware, por ejemplo. El uso de esta indicador requiere la capacidad `CAP_SYS_ADMIN`.
+| Indicador | Efecto |
+|---|---|
+| `FAN_CLOEXEC` | Activa en el nuevo descriptor el indicador de cierre al ejecutar otro programa (`FD_CLOEXEC`). Véase `O_CLOEXEC` en `open(2)`. |
+| `FAN_NONBLOCK` | Activa el modo no bloqueante (`O_NONBLOCK`) en el descriptor. Si no hay datos, `read(2)` falla con `EAGAIN` sin bloquearse. |
+| `FAN_UNLIMITED_QUEUE` | Elimina el límite de eventos en la cola descrito en `fanotify(7)`. Requiere `CAP_SYS_ADMIN`. |
+| `FAN_UNLIMITED_MARKS` | Elimina el límite de marcas fanotify por usuario descrito en `fanotify(7)`. Requiere `CAP_SYS_ADMIN`. |
+| `FAN_REPORT_TID` (desde Linux 4.20) | El campo `pid` de la estructura `struct fanotify_event_metadata` entregada mediante `read(2)` contiene el identificador de hilo (TID) en lugar del identificador de proceso (PID). Véase `fanotify(7)`. Requiere `CAP_SYS_ADMIN`. |
+| `FAN_ENABLE_AUDIT` (desde Linux 4.15) | Permite generar registros de auditoría de las decisiones de acceso tomadas mediante eventos de permiso. Para generar un registro hay que marcar la respuesta al evento con `FAN_AUDIT`. Requiere `CAP_AUDIT_WRITE`. |
 
-`FAN_CLASS_NOTIF`
+**`FAN_REPORT_FID`** (desde Linux 5.1)
 
-: Este es el valor predeterminado. No necesita ser especificado. Este valor sólo permite la recepción de eventos notificando que se ha accedido a un archivo. Las decisiones de permiso antes de que se acceda al archivo no son posibles.
+Permite recibir información adicional sobre el objeto del sistema de archivos asociado al evento. Junto a la estructura genérica de metadatos del evento se incluye un registro de tipo `FAN_EVENT_INFO_TYPE_FID` con información sobre el objeto. Un identificador de archivo (*file handle*) sustituye al descriptor de archivo que representaría al objeto. Esta opción resulta útil para aplicaciones a las que les conviene identificar el objeto mediante ese identificador.
 
-Los oyentes con diferentes clases de notificación recibirán eventos en el orden `FAN_CLASS_PRE_CONTENT`, `FAN_CLASS_CONTENT`, `FAN_CLASS_NOTIF`. El orden de notificación para los oyentes en la misma clase de notificación no está definido.
+También sirve para aplicaciones que vigilan un directorio o un sistema de archivos y necesitan recibir eventos de modificación de entradas de directorio (`FAN_CREATE`, `FAN_DELETE`, `FAN_MOVE` y `FAN_RENAME`) u otros como `FAN_ATTRIB`, `FAN_DELETE_SELF` y `FAN_MOVE_SELF`. Todos estos eventos requieren un grupo fanotify que identifique los objetos mediante identificadores de archivo.
 
-Los siguientes bits se pueden configurar también en `flags`:
+Sin `FAN_REPORT_TARGET_FID`, en las modificaciones de entradas de directorio el registro de información identifica el directorio modificado y no identifica el objeto hijo creado, eliminado o trasladado.
 
-`FAN_CLOEXEC`
+Combinar este indicador con `FAN_CLASS_CONTENT` o `FAN_CLASS_PRE_CONTENT` está prohibido y produce `EINVAL`. Véase `fanotify(7)`.
 
-: Establece el indicador de acceso cercano (`FD_CLOEXEC`) en el nuevo descriptor de archivos. Ver la descripción de el indicador `O_CLOEXEC` en `open(2)`.
+**`FAN_REPORT_DIR_FID`** (desde Linux 5.9)
 
-`FAN_NONBLOCK`
+Salvo las excepciones siguientes, los eventos del grupo incluyen información adicional sobre el directorio asociado al evento. Junto a la estructura genérica de metadatos se incluye un registro `FAN_EVENT_INFO_TYPE_DFID` con información sobre el directorio.
 
-: Permite el indicador de bloqueo (`O_NONBLOCK`) para el descriptor de archivos. La lectura del descriptor de archivos no bloqueará. En lugar, si no hay datos disponibles, `read(2)` falla con el error `EAGAIN`.
+Si el evento afecta a un objeto que no es un directorio, el registro contiene un identificador de archivo que identifica al directorio padre. No se garantiza que, al recibir el evento, ese directorio se encuentre en la ubicación descrita por el identificador.
 
-`FAN_UNLIMITED_QUEUE`
+Al combinar este indicador con `FAN_REPORT_FID`, un evento sobre un objeto que no sea un directorio puede incluir dos registros, uno para el objeto y otro para el directorio padre.
 
-: Retire el límite en el número de eventos en la cola de eventos. Vea `fanotify(7)` para obtener más información sobre este límite. El uso de esta indicador requiere la capacidad `CAP_SYS_ADMIN`.
+En algunos casos el objeto carece de padre, por ejemplo, si el evento afecta a un archivo desvinculado que sigue abierto. Al no haber un directorio asociado al evento, con `FAN_REPORT_FID` se comunica el evento con un único registro que identifica al propio objeto. **Sin `FAN_REPORT_FID` no se comunica el evento.** Véase `fanotify(7)`.
 
-`FAN_UNLIMITED_MARKS`
+**`FAN_REPORT_NAME`** (desde Linux 5.9)
 
-: Eliminar el límite en el número de fanotifys por usuario. Ver `fanotify(7)` para más detalles sobre este límite. El uso de esta indicador requiere la capacidad `CAP_SYS_ADMIN`.
+Los eventos incluyen información adicional sobre el nombre de la entrada de directorio asociada. Este indicador exige `FAN_REPORT_DIR_FID`. Si falta, se devuelve `EINVAL`. También se puede combinar con `FAN_REPORT_FID`.
 
-`FAN_REPORT_TID` (desde Linux 4.20)
+El registro adicional `FAN_EVENT_INFO_TYPE_DFID_NAME` acompaña a la estructura genérica de metadatos y sustituye al registro `FAN_EVENT_INFO_TYPE_DFID`. Contiene un identificador de archivo correspondiente a un directorio seguido de un nombre que identifica una entrada de ese directorio.
 
-: Informe de identificación de hilo (`TID`) en lugar de ID de proceso (`PID`) en el campo `pid` del `struct fanotify_event_metadata` suministrado a `read(2)` (ver `fanotify(7)`). El uso de esta indicador requiere la capacidad `CAP_SYS_ADMIN`.
+- Para `FAN_CREATE`, `FAN_DELETE` y `FAN_MOVE`, el nombre es el de la entrada creada, eliminada o trasladada, respectivamente.
+- `FAN_RENAME` puede contener dos registros. `FAN_EVENT_INFO_TYPE_OLD_DFID_NAME` identifica la entrada anterior y `FAN_EVENT_INFO_TYPE_NEW_DFID_NAME` identifica la nueva.
+- Para los demás eventos sobre un directorio se comunica el identificador del propio directorio y el nombre `.`.
+- Para los demás eventos sobre un objeto que no sea un directorio se comunica el identificador del directorio padre y el nombre de una entrada en la que se encontraba el objeto cuando ocurrió el evento.
 
-`FAN_ENABLE_AUDIT` (desde Linux 4.15)
+La finalidad es poder pasar el identificador del directorio a `open_by_handle_at(2)` para obtener un descriptor de directorio abierto y utilizar ese descriptor junto con el nombre recibido en una llamada a `fstatat(2)`.
 
-: Habilita la generación de registros de auditoría sobre la mediación de accesos realizada por eventos de permiso. Para que se genere un registro de auditoría, la respuesta al evento de permiso debe marcarse con el indicador `FAN_AUDIT`. Utilizar este indicador requiere la capacidad `CAP_AUDIT_WRITE`.
+La misma regla de `FAN_EVENT_INFO_TYPE_DFID` se aplica a `FAN_EVENT_INFO_TYPE_DFID_NAME`. Si un objeto que no es un directorio carece de padre, el evento se omite o se comunica sin información sobre la entrada de directorio. No se garantiza que el objeto siga en la ubicación descrita por esa entrada cuando se reciba el evento. Véase `fanotify(7)`.
 
-`FAN_REPORT_FID` (desde Linux 5.1)
+**`FAN_REPORT_DFID_NAME`** equivale a `(FAN_REPORT_DIR_FID | FAN_REPORT_NAME)`.
 
-: Este valor permite la recepción de eventos que contienen información adicional sobre el objeto del sistema de archivos subyacente correlacionado a un evento. Un registro adicional del tipo `FAN_EVENT_INFO_TYPE_FID` encapsula la información sobre el objeto y se incluye junto con la estructura de metadatos de eventos genéricos. El descriptor de archivos que se utiliza para representar el objeto correlacionado a un evento se sustituye con una manija de archivo. Además, puede utilizarse para aplicaciones que monitoricen un directorio o un sistema de archivos que estén interesados en los eventos de modificación de entrada del directorio `FAN_CREATE`, `FAN_DELETE`, `FAN_MOVE`, y `FAN_RENAME`, o en eventos como `FAN_ATTRIB`, `FAN_DELETE_SELF`, y `FAN_MOVE_SELF`. Todos los eventos anteriores requieren un grupo fanotify que identifique objetos de sistema de archivos por mangos de archivos. Tenga en cuenta que sin el indicador `FAN_REPORT_TARGET_FID`, para los eventos de modificación de entrada del directorio, hay un registro de información que identifica el directorio modificado y no el objeto niño creado/deletado/movido. El uso de `FAN_CLASS_CONTENT` o `FAN_CLASS_PRE_CONTENT` no está permitido con esta indicador y resultará en el error `EINVAL`. Ver `fanotify(7)` para más detalles.
+**`FAN_REPORT_TARGET_FID`** (desde Linux 5.17, 5.15.154 y 5.10.220)
 
-`FAN_REPORT_DIR_FID` (desde Linux 5.9)
+Los eventos que modifican una entrada de directorio incluyen información adicional sobre el objeto hijo asociado. Hay que combinar este indicador con `FAN_REPORT_FID`, `FAN_REPORT_DIR_FID` y `FAN_REPORT_NAME`. En caso contrario se devuelve `EINVAL`.
 
-: Los eventos para fanotify grupos inicializados con esta indicador contendrán (ver excepciones abajo) información adicional sobre un objeto de directorio correlacionado con un evento. Un registro adicional de tipo `FAN_EVENT_INFO_TYPE_DFID` encapsula la información sobre el objeto de directorio y se incluye junto con la estructura de metadatos de eventos genéricos. Para eventos que ocurren en un objeto no-directorio, la estructura adicional incluye una manija de archivos que identifica el objeto de directorio matriz. Tenga en cuenta que no hay garantía de que el objeto del sistema de directorios se encuentre en la ubicación descrita por el fichero mango de información en el momento en que se recibe el evento. Cuando se combina con el indicador `FAN_REPORT_FID`, se pueden reportar dos registros con eventos que ocurren en un objeto no directorio, uno para identificar el objeto no-directorio y otro para identificar el objeto del directorio padre. Tenga en cuenta que en algunos casos, un objeto de sistema de archivo padre, por ejemplo, cuando un evento se produce un En ese caso, con el `FAN_REPORT_FID` indicador, el evento se reportará con un solo registro para identificar el objeto no-directorio en sí mismo, porque no hay directorio asociado con el evento. `FAN_REPORT_FID` indicador, no se informará de ningún evento. `fanotify(7)` para más detalles.
+Para `FAN_CREATE`, `FAN_DELETE`, `FAN_MOVE` y `FAN_RENAME` se comunica un registro adicional `FAN_EVENT_INFO_TYPE_FID` junto a los registros de tipo `FAN_EVENT_INFO_TYPE_DFID`, `FAN_EVENT_INFO_TYPE_DFID_NAME`, `FAN_EVENT_INFO_TYPE_OLD_DFID_NAME` y `FAN_EVENT_INFO_TYPE_NEW_DFID_NAME` que correspondan. El registro adicional contiene un identificador de archivo que identifica al objeto hijo al que se refiere la entrada de directorio.
 
-`FAN_REPORT_NAME` (desde Linux 5.9)
+**`FAN_REPORT_DFID_NAME_TARGET`** equivale a `(FAN_REPORT_DFID_NAME | FAN_REPORT_FID | FAN_REPORT_TARGET_FID)`.
 
-: Los eventos para fanotify grupos inicializados con esta indicador contienen información adicional sobre el nombre de la entrada del directorio correlacionado con un evento. Esta indicador debe ser proporcionada en conjunción con el indicador `FAN_REPORT_DIR_FID`. Proporcionar este valor de el indicador sin `FAN_REPORT_DIR_FID` resultará en el error `EINVAL`. Esta indicador puede combinarse con el indicador `FAN_REPORT_FID`. Un registro adicional de tipo `FAN_EVENT_INFO_TYPE_DFID_NAME`, que encapsula la información sobre la entrada del directorio, se incluye junto con la estructura genérica de metadatos de eventos y sustituye el registro de información adicional de tipo `FAN_EVENT_INFO_TYPE_DFID`. El registro adicional incluye una manija de archivos que identifica un objeto de sistema de archivos del directorio seguido de un nombre que identifica una entrada en ese directorio. `FAN_CREATE`, `FAN_DELETE`, y `FAN_MOVE`, el nombre reportado es el de la entrada de directorio creado/deletado/movido. El evento `FAN_RENAME` puede contener dos registros de información. Uno de tipo `FAN_EVENT_INFO_TYPE_OLD_DFID_NAME` identificando la entrada del directorio antiguo, y otro de tipo `FAN_EVENT_INFO_TYPE_NEW_DFID_NAME` identificando la nueva entrada del directorio. Para otros eventos que ocurren en un objeto del directorio, el mango del fichero reportado es el del objeto del directorio en sí y el nombre reportado es '.'. Para otros eventos que ocurren en un objeto no-directorio, el mango del directorio del nombre del directorio es el nombre del evento La lógica detrás de esta lógica es que el mango de archivo del directorio reportado puede ser pasado a `open_by_handle_at(2)` para obtener un descriptor de archivos de directorio abierto y que descriptor de archivos junto con el nombre reportado se puede utilizar para llamar `fstatat(2)`. La misma regla que se aplica a tipo de registro `FAN_EVENT_INFO_TYPE_DFID` también se aplica a tipo de registro `FAN_EVENT_INFO_TYPE_DFID_NAME`: si un objeto no directorio no tiene padre, ya sea el evento no será reportado o se informará sin la información de entrada del directorio. Tenga en cuenta que no hay garantía de que el objeto del sistema de archivos se encuentre en la ubicación descrita por la información de entrada del directorio en el momento en que se recibe el evento. `fanotify(7)` para más detalles.
+**`FAN_REPORT_MNT`** (desde Linux 6.14)
 
-`FAN_REPORT_DFID_NAME`
+Permite recibir información adicional sobre el montaje asociado al evento. Un registro `FAN_EVENT_INFO_TYPE_MNT` con información sobre el montaje acompaña a la estructura genérica de metadatos. Combinar este indicador con `FAN_CLASS_CONTENT`, `FAN_CLASS_PRE_CONTENT` o cualquiera de los indicadores que componen `FAN_REPORT_DFID_NAME_TARGET` está prohibido y produce `EINVAL`. Véase `fanotify(7)`.
 
-: Se trata de un sinónimo para (`FAN_REPORT_DIR_FID`tención`FAN_REPORT_NAME`).
+**`FAN_REPORT_PIDFD`** (desde Linux 5.15 y 5.10.220)
 
-`FAN_REPORT_TARGET_FID` (desde Linux 5.17, 5.15.154, y 5.10.220)
+Junto a la estructura genérica `fanotify_event_metadata` se incluye un registro adicional `FAN_EVENT_INFO_TYPE_PIDFD` con un descriptor de PID (pidfd) del proceso que generó el evento. Es equivalente al que devuelve `pidfd_open(2)`. Permite a las aplicaciones determinar de forma fiable si el proceso que generó el evento ha terminado o si se ha reutilizado su identificador.
 
-: Los eventos para fanotify grupos inicializados con esta indicador contienen información adicional sobre el niño correlacionado con eventos de modificación de entrada del directorio. Esta indicador debe ser proporcionada en conjunción con los indicadores `FAN_REPORT_FID`, `FAN_REPORT_DIR_FID` y `FAN_REPORT_NAME`. o el error `EINVAL` será devuelto. Para los eventos de modificación de entrada del directorio `FAN_CREATE`, `FAN_DELETE`, `FAN_MOVE`, y `FAN_RENAME`, se reporta un registro adicional de tipo `FAN_EVENT_INFO_TYPE_FID`, además de los registros de información de tipo `FAN_EVENT_INFO_TYPE_DFID`, `FAN_EVENT_INFO_TYPE_DFID_NAME`, `FAN_EVENT_INFO_TYPE_OLD_DFID_NAME`, y `FAN_EVENT_INFO_TYPE_NEW_DFID_NAME`. El registro adicional incluye un mango de archivos que identifica el objeto del sistema de ficheros que se refiere a la entrada del directorio.
+La combinación de `FAN_REPORT_TID` con `FAN_REPORT_PIDFD` no se admite y devuelve `EINVAL`. Esta página atribuye la limitación a que la API de pidfd solo permite crear descriptores para líderes de grupos de hilos. Plantea que la restricción podría desaparecer si se admite crear estos descriptores para los demás hilos. Véase `fanotify(7)` para más detalles sobre los registros de información.
 
-`FAN_REPORT_DFID_NAME_TARGET`
+**`FAN_REPORT_FD_ERROR`** (desde Linux 6.13, 6.12.4 y 6.6.66)
 
-: Se trata de un sinónimo para (`FAN_REPORT_DFID_NAME`fort`FAN_REPORT_FID`tención`FAN_REPORT_TARGET_FID`).
+Los eventos pueden incluir un código de error que explique por qué no se pudo abrir un descriptor de archivo. Normalmente, el miembro `.fd` de `fanotify_event_metadata` contiene un descriptor abierto asociado al objeto del evento o `FAN_NOFD` si no se pudo abrir. Con este indicador, en caso de fallo, `.fd` contiene un valor de error negativo en lugar de `FAN_NOFD`.
 
-`FAN_REPORT_MNT` (desde Linux 6.14)
+Si el grupo se inicializó también con `FAN_REPORT_PIDFD` y no se pudo abrir el descriptor de proceso, el miembro `.pidfd` de `fanotify_event_info_pidfd` también contiene un valor de error negativo. Véase `fanotify(7)`.
 
-: Este valor permite la recepción de eventos que contienen información adicional sobre el montaje subyacente correlacionado a un evento. Un registro adicional de tipo `FAN_EVENT_INFO_TYPE_MNT` encapsula la información sobre el montaje y se incluye junto con la estructura genérica de metadatos de eventos. `FAN_CLASS_CONTENT`, `FAN_CLASS_PRE_CONTENT`, o cualquiera de los `FAN_REPORT_DFID_NAME_TARGET` indicadores junto con esta indicador no está permitido y resultará en el error `EINVAL`. Véase `fanotify(7)` para más detalles.
+**Argumento `event_f_flags`**
 
-`FAN_REPORT_PIDFD` (desde Linux 5.15 y 5.10.220)
+Especifica los indicadores de estado que se establecerán en las descripciones de archivo abierto creadas para los eventos fanotify. Véase la descripción de `flags` en `open(2)`.
 
-: Eventos de fanotify grupos inicializados con esta indicador contendrán un registro de información adicional junto a la estructura genérica `fanotify_event_metadata`. Este registro de información será de tipo `FAN_EVENT_INFO_TYPE_PIDFD` y contendrá un pidfd para el proceso que fue responsable de generar un evento. Un pidfd devuelto en este objeto de registro de información no es diferente al pidfd que se devuelve al llamar `pidfd_open(2)`. El uso de este registro de información es para aplicaciones que pueden interesarse en determinar con fiabilidad si el proceso responsable de generar un evento ha sido reciclado o terminado. El uso de el indicador `FAN_REPORT_TID` junto con `FAN_REPORT_PIDFD` no está actualmente soportado y el intento de hacerlo resultará en el error `EINVAL` siendo devuelto. Esta limitación es impuesta actualmente por el pidfd `API` ya que actualmente sólo es compatible con la creación de los líderes pidfdgroup. Crear pidfds para líderes no pertenecientes al grupo puede ser apoyado en algún momento del futuro, por lo que esta restricción puede eventualmente ser levantada. Para más detalles sobre los registros de información, consulte `fanotify(7)`.
+El campo de varios bits que indica el modo de acceso admite `O_RDONLY` para solo lectura, `O_WRONLY` para solo escritura y `O_RDWR` para lectura y escritura.
 
-`FAN_REPORT_FD_ERROR` (desde Linux 6.13 y 6.12.4 y 6.6.66)
+Se pueden activar bits adicionales en `event_f_flags`. Los más útiles son los siguientes.
 
-: Eventos en fanotify grupos inicializados con esta indicador pueden contener un código de error que explica la razón de no abrir un descriptor de archivos. `.fd` miembro del `fanotify_event_metadata` estructura normalmente contiene un descriptor de archivo abierto asociado con el objeto del evento o `FAN_NOFD` en caso de que un descriptor de archivo no se pudiera abrir. Para un grupo inicializado con esta indicador, en lugar de `FAN_NOFD`, el `.fd` miembro del `fanotify_event_metadata` estructura contendrá un valor de error negativo. Cuando el grupo también se inicializa con el indicador `FAN_REPORT_PIDFD`, en caso de que no se pueda abrir un descriptor de archivo de proceso, el `.pidfd` miembro de la estructura `fanotify_event_info_pidfd` también tendrá un valor de error negativo. Para más detalles, consulte `fanotify(7)`.
+- `O_LARGEFILE` permite trabajar con archivos mayores de 2 GB. En un sistema de 32 bits, omitirlo produce `EOVERFLOW` al intentar abrir un archivo grande vigilado por un grupo fanotify.
+- `O_CLOEXEC` (desde Linux 3.18) activa el cierre del descriptor al ejecutar otro programa. Véase la descripción de `O_CLOEXEC` en `open(2)` para conocer su utilidad.
 
-El argumento `event_f_flags` define los indicadores de estado de archivo que se establecerán en las descripciones de archivos abiertas que se crean para eventos fanotify. Para más detalles de estas indicadores, consulte la descripción de los valores `flags` en `open(2)`. `event_f_flags` incluye un campo de múltiples bits para el modo de acceso. Este campo puede tomar los siguientes valores:
-
-`O_RDONLY`
-
-: Este valor solo permite el acceso de lectura.
-
-`O_WRONLY`
-
-: Este valor solo permite escribir acceso.
-
-`O_RDWR`
-
-: Este valor permite el acceso de lectura y escritura.
-
-Se pueden establecer bits adicionales en `event_f_flags`. Los valores más útiles son:
-
-`O_LARGEFILE`
-
-: Permitir soporte para archivos superiores a 2 GB. Si no se fija esta indicador, se producirá un error `EOVERFLOW` al intentar abrir un archivo grande que es monitoreado por un grupo fanotify en un sistema 32-bit.
-
-`O_CLOEXEC` (desde Linux 3.18)
-
-: Habilitar el indicador de cerca en el archivo descriptor. Vea la descripción de el indicador `O_CLOEXEC` en `open(2)` por razones por las que esto puede ser útil.
-
-También se permiten las siguientes: `O_APPEND`, `O_DSYNC`, `O_NOATIME`, `O_NONBLOCK`, y `O_SYNC`. Especificar cualquier otra indicador en `event_f_flags` produce el error `EINVAL` (pero véase `BUGS`).
+También se permiten `O_APPEND`, `O_DSYNC`, `O_NOATIME`, `O_NONBLOCK` y `O_SYNC`. Cualquier otro indicador en `event_f_flags` produce `EINVAL` (véase **Fallos**).
 
 ## Valor de retorno
 
-En caso de éxito, `fanotify_init()` devuelve un nuevo descriptor de archivos. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito, `fanotify_init()` devuelve un nuevo descriptor de archivo. En caso de error, devuelve `-1` y asigna a `errno` el valor que indica la causa.
 
 ## Errores
 
-`EINVAL`
-
-: Se aprobó un valor inválido en `flags` o `event_f_flags`. `FAN_ALL_INIT_FLAGS` (deprecido desde Linux 4.20) define todos los bits permitidos para `flags`.
-
-`EMFILE`
-
-: El número de grupos fanotify para este usuario supera el límite. Ver `fanotify(7)` para más detalles sobre este límite.
-
-`EMFILE`
-
-: Se ha alcanzado el límite de procesamiento por número de descriptores de archivos abiertos.
-
-`ENOMEM`
-
-: La asignación de memoria para el grupo de notificación no se logró.
-
-`ENOSYS`
-
-: Este kernel no implementa `fanotify_init()`. El fanotify `API` está disponible solamente si el kernel fue configurado con `CONFIG_FANOTIFY`.
-
-`EPERM`
-
-: La operación no está permitida porque el callador carece de la capacidad necesaria.
+| Error | Causa |
+|---|---|
+| `EINVAL` | Se pasó un valor no válido en `flags` o `event_f_flags`. `FAN_ALL_INIT_FLAGS`, declarado obsoleto desde Linux 4.20, define todos los bits admitidos para `flags`. |
+| `EMFILE` | El número de grupos fanotify de este usuario supera el límite. Véase `fanotify(7)`. |
+| `EMFILE` | Se alcanzó el límite de descriptores de archivo abiertos por proceso. |
+| `ENOMEM` | Falló la reserva de memoria para el grupo de notificación. |
+| `ENOSYS` | Este núcleo no implementa `fanotify_init()`. La API de fanotify solo está disponible si el núcleo se configuró con `CONFIG_FANOTIFY`. |
+| `EPERM` | La operación no está permitida porque quien llama carece de una capacidad necesaria. |
 
 ## Versiones
 
-Antes de Linux 5.13 (y 5.10.220), llamando a `fanotify_init()` requiere la capacidad `CAP_SYS_ADMIN`. Desde Linux 5.13 (y 5.10.220), los usuarios pueden llamar `fanotify_init()` sin la capacidad `CAP_SYS_ADMIN` para crear e inicializar un grupo fanotify con funcionalidad limitada.
+Antes de Linux 5.13 (y 5.10.220) se necesitaba `CAP_SYS_ADMIN` para llamar a `fanotify_init()`. Desde Linux 5.13 (y 5.10.220), los usuarios sin esa capacidad pueden llamar a `fanotify_init()` para crear e inicializar un grupo fanotify con funciones limitadas.
 
-Las limitaciones impuestas a un oyente de eventos creado por un usuario sin
+Las aplicaciones de escucha creadas por un usuario sin `CAP_SYS_ADMIN` están sujetas a las siguientes restricciones.
 
-: `CAP_SYS_ADMIN` la capacidad es la siguiente:
-
-•
-
-: El usuario no puede solicitar una cola de evento ilimitada utilizando `FAN_UNLIMITED_QUEUE`.
-
-•
-
-: El usuario no puede solicitar un número ilimitado de marcas utilizando `FAN_UNLIMITED_MARKS`.
-
-•
-
-: El usuario no puede solicitar utilizar clases de notificación `FAN_CLASS_CONTENT` o `FAN_CLASS_PRE_CONTENT`. Esto significa que el usuario no puede solicitar permisos.
-
-•
-
-: El usuario debe crear un grupo que identifique objetos del sistema de archivos por mangos de archivos, por ejemplo, proporcionando el indicador `FAN_REPORT_FID`.
-
-•
-
-: El usuario se limita a sólo marcar inodes. No se permite la capacidad de marcar un montaje o sistema de archivos a través de `fanotify_mark()` a través del uso de `FAN_MARK_MOUNT` o `FAN_MARK_FILESYSTEM`.
-
-•
-
-: El objeto de evento en la cola de evento está limitado en términos de la información que se pone a disposición del usuario no privilegiado. Un usuario tampoco recibirá el pid que generó el evento, a menos que el proceso de escucha en sí generó el evento.
+- No se puede solicitar una cola de eventos ilimitada mediante `FAN_UNLIMITED_QUEUE`.
+- No se puede solicitar un número ilimitado de marcas mediante `FAN_UNLIMITED_MARKS`.
+- No se pueden seleccionar `FAN_CLASS_CONTENT` ni `FAN_CLASS_PRE_CONTENT`. En consecuencia, no se pueden solicitar eventos de permiso.
+- Es obligatorio crear un grupo que identifique los objetos mediante identificadores de archivo, por ejemplo, especificando `FAN_REPORT_FID`.
+- Solo se pueden marcar inodos. `fanotify_mark()` no permite marcar un montaje ni un sistema de archivos con `FAN_MARK_MOUNT` o `FAN_MARK_FILESYSTEM` en este caso.
+- Se limita la información del evento que la cola pone a disposición del usuario sin privilegios. Solo recibe el PID del proceso que generó el evento si fue el propio proceso que escucha quien lo generó.
 
 ## Estándares
 
@@ -219,17 +176,9 @@ Linux 2.6.37.
 
 ## Fallos
 
-El siguiente error estaba presente antes de Linux 3.18:
+Antes de Linux 3.18 se ignoraba `O_CLOEXEC` si se pasaba en `event_f_flags`.
 
-•
-
-: El `O_CLOEXEC` es ignorado cuando se pasa en `event_f_flags`.
-
-El siguiente error estaba presente antes de Linux 3.14:
-
-•
-
-: El argumento `event_f_flags` no se revisa para indicadores inválidas. Las indicadores que están destinadas sólo para uso interno, como `FMODE_EXEC`, se pueden configurar, y por lo tanto se establecerán para los descriptores de archivos devueltos cuando se lea desde el descriptor de archivos fanotify.
+Antes de Linux 3.14 no se comprobaba si `event_f_flags` contenía indicadores no válidos. Era posible especificar indicadores de uso exclusivamente interno, como `FMODE_EXEC`, que quedaban entonces activados en los descriptores devueltos al leer del descriptor fanotify.
 
 ## Véase también
 

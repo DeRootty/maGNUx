@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/fanotify_mark.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 20-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-053.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/fanotify_mark.2`; SHA-256 `1fbea139be790310f5ce0d9e32d4
 
 ## Nombre
 
-fanotify_mark - añadir, eliminar o modificar una marca fanotify en un objeto del sistema de archivos
+`fanotify_mark` - añadir, eliminar o modificar una marca fanotify en un objeto del sistema de archivos
 
 ## Biblioteca
 
@@ -30,279 +30,159 @@ int fanotify_mark(int fanotify_fd, unsigned int flags,
 
 ## Descripción
 
-Para una visión general de la fanotify `API`, vea `fanotify(7)`.
+Véase `fanotify(7)` para una visión general de la API de fanotify.
 
-`fanotify_mark()` añade, elimina o modifica una marca fanotify en un objeto de sistema de archivos. El callador debe tener permiso de lectura en el objeto del sistema de archivos que se va a marcar.
+`fanotify_mark()` añade, elimina o modifica una marca fanotify sobre un objeto del sistema de archivos. Quien realiza la llamada debe tener permiso de lectura sobre el objeto que se va a marcar.
 
-El argumento `fanotify_fd` es un descriptor de archivos devuelto por `fanotify_init(2)`.
+`fanotify_fd` es un descriptor de archivo devuelto por `fanotify_init(2)`.
 
-`flags` es una máscara de bits que describe la modificación para realizar. Debe incluir exactamente uno de los siguientes valores:
+**Operación solicitada en `flags`**
 
-`FAN_MARK_ADD`
+`flags` es una máscara de bits que describe la modificación. Debe incluir exactamente uno de los valores siguientes.
 
-: Los eventos en `mask` se añadirán a la máscara de marca (o a la máscara de ignorante). `mask` debe ser inevitable o el error `EINVAL` ocurrirá.
+- `FAN_MARK_ADD` añade los eventos de `mask` a la máscara de la marca o a la máscara de exclusión. Si `mask` está vacía, se produce el error `EINVAL`.
+- `FAN_MARK_REMOVE` retira los eventos de `mask` de la máscara de la marca o de la máscara de exclusión. Si `mask` está vacía, se produce el error `EINVAL`.
+- `FAN_MARK_FLUSH` elimina del grupo fanotify todas las marcas de sistemas de archivos, todas las de montajes o todas las de directorios y archivos. Con `FAN_MARK_MOUNT` en `flags` elimina las de montajes. Con `FAN_MARK_FILESYSTEM` elimina las de sistemas de archivos. En otro caso, elimina las de directorios y archivos. Solo se puede combinar `FAN_MARK_FLUSH` con uno, como máximo, de los indicadores `FAN_MARK_MNTNS`, `FAN_MARK_MOUNT` o `FAN_MARK_FILESYSTEM`. Se ignora `mask`.
 
-`FAN_MARK_REMOVE`
+Si no se especifica ninguna de estas operaciones o se elige más de una, la llamada falla con `EINVAL`.
 
-: Los eventos en el argumento `mask` serán eliminados de la máscara de marca (o de la máscara de ignorante). `mask` debe ser inevitable o el error `EINVAL` ocurrirá.
+**Indicadores adicionales de `flags`**
 
-`FAN_MARK_FLUSH`
+Se pueden incorporar a `flags`, mediante el OR bit a bit, cero o más de los siguientes valores.
 
-: Elimina del grupo fanotify todas las marcas de sistemas de archivos, todas las marcas de montajes o todas las marcas de directorios y archivos. Si `flags` contiene `FAN_MARK_MOUNT`, elimina todas las marcas de montajes del grupo. Si `flags` contiene `FAN_MARK_FILESYSTEM`, elimina todas las marcas de sistemas de archivos. En otro caso, elimina todas las marcas de directorios y archivos. Con `FAN_MARK_FLUSH` no puede utilizarse ningún indicador distinto de `FAN_MARK_MNTNS`, `FAN_MARK_MOUNT` o `FAN_MARK_FILESYSTEM`, y como máximo puede utilizarse uno de ellos. Se ignora `mask`.
+**`FAN_MARK_DONT_FOLLOW`**. Si `path` es un enlace simbólico, marca el propio enlace. Por omisión, `fanotify_mark()` sigue el enlace y marca el archivo de destino.
 
-Si no se especifica ninguno de los valores anteriores, o más de uno se especifica, la llamada falla con el error `EINVAL`.
+**`FAN_MARK_ONLYDIR`**. Si el objeto que se va a marcar no es un directorio, se produce el error `ENOTDIR`.
 
-Además, cero o más de los siguientes valores pueden ser ORed en `flags`:
+**`FAN_MARK_MNTNS`** (desde Linux 6.14). Marca el espacio de nombres de montaje indicado por `path`. Si la ruta no representa un espacio de nombres de montaje, como el identificado por `/proc/pid/ns/mnt`, la llamada falla con `EINVAL`. Se requiere un grupo fanotify inicializado con `FAN_REPORT_MNT`.
 
-`FAN_MARK_DONT_FOLLOW`
+**`FAN_MARK_MOUNT`**. Marca el montaje indicado por `path`. Si la ruta no es en sí un punto de montaje, se marca el montaje que la contiene. Se vigilan todos los directorios, subdirectorios y archivos del montaje.
 
-: Si `path` es un enlace simbólico, marca el enlace en sí mismo, en lugar del archivo al que se refiere. (Por defecto, `fanotify_mark()` dereferencias `path` si es un enlace simbólico.)
+Cuando `flags` contiene `FAN_MARK_MOUNT`, la máscara `mask` no puede incluir eventos que exijan identificar los objetos del sistema de archivos mediante identificadores de archivo (*file handles*), como `FAN_CREATE`, `FAN_ATTRIB`, `FAN_MOVE` y `FAN_DELETE_SELF`. Intentarlo produce `EINVAL`. El uso de `FAN_MARK_MOUNT` requiere `CAP_SYS_ADMIN`.
 
-`FAN_MARK_ONLYDIR`
+**`FAN_MARK_FILESYSTEM`** (desde Linux 4.20). Marca el sistema de archivos que contiene `path`. Se vigilan todos sus archivos y directorios desde cualquier punto de montaje. Requiere `CAP_SYS_ADMIN`.
 
-: Si el objeto del sistema de archivos a ser marcado no es un directorio, el error `ENOTDIR` será levantado.
+**`FAN_MARK_IGNORED_MASK`**. Añade los eventos de `mask` a la máscara de exclusión o los retira de ella. Los indicadores `FAN_ONDIR` y `FAN_EVENT_ON_CHILD` no tienen efecto cuando se pasan junto con este indicador.
 
-`FAN_MARK_MNTNS` (desde Linux 6.14)
+Si `FAN_ONDIR` y `FAN_EVENT_ON_CHILD` se establecen en la máscara de la marca, su efecto sobre los eventos de la máscara de exclusión está indefinido y depende de la versión del núcleo Linux. En concreto, antes de Linux 5.9, establecer una máscara de marca en un archivo y una marca con máscara de exclusión en su directorio padre no hacía que se ignorasen los eventos del archivo, con independencia del estado de `FAN_EVENT_ON_CHILD` en la máscara de la marca del directorio padre.
 
-: Marca el espacio de nombres de montaje especificado por `path`. Si `path` no representa un espacio de nombres de montaje (por ejemplo `/proc/`pid`/ns/mnt`), la llamada falla con el error `EINVAL`. Se requiere un grupo fanotify que fue inicializado con el indicador `FAN_REPORT_MNT`.
+Si se intenta actualizar la máscara de exclusión mediante `FAN_MARK_IGNORED_MASK` en una marca que ya se había actualizado con `FAN_MARK_IGNORE`, la actualización falla con `EEXIST`.
 
-`FAN_MARK_MOUNT`
+**`FAN_MARK_IGNORE`** (desde Linux 6.0, 5.15.154 y 5.10.220). Como `FAN_MARK_IGNORED_MASK`, añade los eventos de `mask` a la máscara de exclusión o los retira de ella. Con `FAN_MARK_IGNORE`, los indicadores `FAN_ONDIR` y `FAN_EVENT_ON_CHILD` sí tienen efecto en la máscara de exclusión.
 
-: Marca el montaje especificado por `path`. Si `path` no es en sí mismo un punto de montaje, se marca el montaje que lo contiene. Se monitorizan todos los directorios, subdirectorios y archivos contenidos en él. Los eventos que requieren identificar los objetos del sistema de archivos mediante identificadores de archivo (file handles), como `FAN_CREATE`, `FAN_ATTRIB`, `FAN_MOVE` y `FAN_DELETE_SELF`, no pueden suministrarse como máscara cuando `flags` contiene `FAN_MARK_MOUNT`. Intentar hacerlo provoca la devolución del error `EINVAL`. Usar este indicador requiere la capacidad `CAP_SYS_ADMIN`.
+En concreto, los eventos sobre directorios solo se ignoran si se especifica `FAN_ONDIR` junto con `FAN_MARK_IGNORE`. Si se combina `FAN_EVENT_ON_CHILD` con `FAN_MARK_IGNORE`, se ignoran los eventos sobre los hijos. Supóngase que la máscara de la marca de un directorio incluye `FAN_CREATE` y `FAN_ONDIR` y su máscara de exclusión incluye `FAN_CREATE` pero omite `FAN_ONDIR`. En ese caso solo se reciben eventos de creación de subdirectorios.
 
-`FAN_MARK_FILESYSTEM` (desde Linux 4.20)
+Al utilizar `FAN_MARK_IGNORE` para añadir eventos a la máscara de exclusión de una marca de montaje, de sistema de archivos o de inodo de directorio, hay que especificar también `FAN_MARK_IGNORED_SURV_MODIFY`. De lo contrario se obtiene `EINVAL` o `EISDIR`.
 
-: Marcar el sistema de archivos especificado por `path`. El sistema de archivos que contiene `path` será marcado. Todos los archivos y directorios contenidos del sistema de archivos desde cualquier punto de montaje serán monitorizados. El uso de esta indicador requiere la capacidad `CAP_SYS_ADMIN`.
+**`FAN_MARK_IGNORED_SURV_MODIFY`**. Mantiene la máscara de exclusión cuando se produce un evento de modificación. Sin este indicador, una modificación del objeto marcado borra la máscara de exclusión.
 
-`FAN_MARK_IGNORED_MASK`
+Se suele omitir el indicador para suprimir eventos como `FAN_OPEN` sobre un archivo concreto hasta que cambie su contenido. Resulta mucho menos útil suprimir los eventos de un sistema de archivos entero, de un montaje o de todos los archivos de un directorio hasta que cambie el contenido de algún archivo. Por eso, `FAN_MARK_IGNORE` exige `FAN_MARK_IGNORED_SURV_MODIFY` en las marcas de montaje, de sistema de archivos o de inodo de directorio.
 
-: Los eventos en `mask` se añadirán o se eliminarán de la máscara de ignorar. Tenga en cuenta que los indicadores `FAN_ONDIR`, y `FAN_EVENT_ON_CHILD` no tienen efecto cuando se proporciona con esta indicador. El efecto de establecer los indicadores `FAN_ONDIR`, y `FAN_EVENT_ON_CHILD` en la máscara de marca de los eventos que se establecen en la máscara de ignorado es indefinido y depende de la versión del kernel de Linux. Específicamente, antes de Linux 5.9, establecer una máscara de marca en un archivo y una marca con máscara de ignorar en su directorio padre no resultaría en ignorar eventos en el archivo, independientemente de el indicador `FAN_EVENT_ON_CHILD` en la máscara de marca del directorio principal. Cuando la máscara de ignorar se actualiza con el indicador `FAN_MARK_IGNORED_MASK` en una marca que se actualizó previamente con el indicador `FAN_MARK_IGNORE`, la actualización falla con error `EEXIST`.
+Una vez activado, este indicador no puede retirarse de la marca. Si se actualiza sin él la máscara de exclusión de una marca que ya se había actualizado con `FAN_MARK_IGNORE` y `FAN_MARK_IGNORED_SURV_MODIFY`, la operación falla con `EEXIST`.
 
-`FAN_MARK_IGNORE` (desde Linux 6.0, 5.15.154, y 5.10.220)
+**`FAN_MARK_IGNORE_SURV`** equivale a `(FAN_MARK_IGNORE | FAN_MARK_IGNORED_SURV_MODIFY)`.
 
-: Esta indicador tiene un efecto similar al establecer `FAN_MARK_IGNORED_MASK` indicador. `mask` se añadirá o se eliminará de la máscara ignorante. `FAN_MARK_IGNORED_MASK` indicador, esta indicador también tiene el efecto de que `FAN_ONDIR`, y `FAN_EVENT_ON_CHILD` los indicadores tienen efecto en la máscara de ignorar. Específicamente, a menos que la `FAN_ONDIR` indicador se establece con `FAN_MARK_IGNORE`, los eventos en directorios no serán ignorados. Si el indicador `FAN_EVENT_ON_CHILD` se establece con `FAN_MARK_IGNORE`, los eventos sobre niños serán ignorados. Por ejemplo, una marca en un directorio con combinación de una máscara con `FAN_CREATE` evento y `FAN_ONDIR` indicador y una máscara de ignorante con `FAN_CREATE` evento y sin `FAN_ONDIR` indicador, resultará en conseguir sólo los eventos para la creación de subdirectorios. `FAN_MARK_IGNORE` indicador para añadir a una máscara ignorante de un montaje, sistema de archivos o marca de inodo de directorio, la `FAN_MARK_IGNORED_SURV_MODIFY` La indicador debe ser especificada. `EINVAL` o `EISDIR` error.
+**`FAN_MARK_EVICTABLE`** (desde Linux 5.19, 5.15.154 y 5.10.220). Al crear una marca de inodo con este indicador, el inodo no queda fijado en la caché de inodos. El sistema puede expulsarlo de la caché cuando la presión de memoria es elevada. Si lo expulsa, también se pierde la marca.
 
-`FAN_MARK_IGNORED_SURV_MODIFY`
+Al actualizar la máscara de una marca expulsable sin especificar ese indicador, el inodo queda fijado en la caché y la marca deja de ser expulsable. Si se intenta actualizar una marca no expulsable con `FAN_MARK_EVICTABLE`, la marca sigue sin ser expulsable y la actualización falla con `EEXIST`.
 
-: La máscara de ignorar sobrevivirá a eventos de modificación. Si esta indicador no está fijada, la máscara de ignorar se aclara cuando se produce un evento de modificación en el objeto marcado. Omitir esta indicador se utiliza normalmente para suprimir eventos (por ejemplo, `FAN_OPEN`) para un archivo específico, hasta que el contenido de ese archivo específico haya sido modificado. Es mucho menos útil suprimir eventos en un sistema de archivos completo, o montar, o en todos los archivos dentro de un directorio, hasta que el contenido de algún archivo modificado. Por esta razón, el indicador `FAN_MARK_IGNORE` requiere el indicador `FAN_MARK_IGNORED_SURV_MODIFY` en una marca de montaje, sistema de archivos o inode directorio. Esta indicador no puede ser eliminada de una marca una vez establecida. Cuando la máscara de ignorante se actualiza sin esta indicador en una marca que se actualizó previamente con los indicadores `FAN_MARK_IGNORE` y `FAN_MARK_IGNORED_SURV_MODIFY`, la actualización falla con error `EEXIST`.
+Los montajes y los sistemas de archivos no son objetos expulsables. Intentar crear una marca de cualquiera de estos dos tipos con `FAN_MARK_EVICTABLE` produce `EINVAL`.
 
-`FAN_MARK_IGNORE_SURV`
+Por ejemplo, se pueden combinar marcas de inodo y de montaje para reducir los eventos de rutas que no interesan. La aplicación que escucha lee los eventos, examina la ruta comunicada y, si no le interesa, establece una marca con máscara de exclusión sobre el directorio. Las marcas de inodo expulsables permiten aplicar este método a muchos directorios sin fijar todos los inodos en la caché y arriesgarse a agotar la memoria del sistema.
 
-: Se trata de un sinónimo para (`FAN_MARK_IGNORE`tención`FAN_MARK_IGNORED_SURV_MODIFY`).
+**Eventos de `mask`**
 
-`FAN_MARK_EVICTABLE` (desde Linux 5.19, 5.15.154, y 5.10.220)
+`mask` es la máscara de bits que especifica qué eventos se desea recibir o ignorar.
 
-: Cuando se crea una marca de inodo con esta indicador, el objeto inode no se colocará en el caché de inodo, por lo tanto, permitiendo que el objeto inode sea desalojado del caché de inodo cuando la presión de memoria en el sistema es alta. El desalojo del objeto inodo resulta en la marca de desalojo también se pierde. Cuando se actualiza la máscara de una marca de inodo desechable sin usar el indicador `FAN_MARK_EVICATBLE`, el inodo marcado se fija en caché de inodo y la marca ya no es desviable. Cuando la máscara de una marca de inodo no desalojable se actualiza con el indicador `FAN_MARK_EVICTABLE`, la marca de inodo sigue siendo no desalojable y la actualización falla con error `EEXIST`. Los montajes y sistemas de archivos no son objetos desalojables, por lo tanto, un intento de crear una marca de montaje o una marca de sistema de archivos con el indicador `FAN_MARK_EVICTABLE`, resultará en el error `EINVAL`. Por ejemplo, las marcas de inodo se pueden utilizar en combinación con marcas de montaje para reducir la cantidad de eventos de caminos no interesantes. El oyente del evento lee eventos, revisa si la ruta reportada en el evento es de interés, y si no es un directorio Las marcas de inodo desalojable permiten utilizar este método para un gran número de directorios sin la preocupación de fijar todas las inodes y agotar la memoria del sistema.
+| Evento | Cuándo se genera |
+|---|---|
+| `FAN_ACCESS` | Al acceder mediante lectura a un archivo o directorio (véase **Fallos**). |
+| `FAN_MODIFY` | Al modificar un archivo mediante escritura. |
+| `FAN_CLOSE_WRITE` | Al cerrar un archivo abierto para escritura. |
+| `FAN_CLOSE_NOWRITE` | Al cerrar un archivo o directorio abierto en modo de solo lectura. |
+| `FAN_OPEN` | Al abrir un archivo o directorio. |
+| `FAN_OPEN_EXEC` (desde Linux 5.0) | Al abrir un archivo con intención de ejecutarlo. Véase **Notas**. |
 
-`mask` define qué eventos se escucharán (o que se ignorarán). Es una máscara de bits compuesta de los siguientes valores:
+Los eventos del cuadro siguiente requieren un grupo fanotify que identifique los objetos del sistema de archivos mediante identificadores de archivo.
 
-`FAN_ACCESS`
+| Evento | Cuándo se genera |
+|---|---|
+| `FAN_ATTRIB` (desde Linux 5.1) | Al cambiar los metadatos de un archivo o directorio. |
+| `FAN_CREATE` (desde Linux 5.1) | Al crear un archivo o directorio dentro de un directorio padre marcado. |
+| `FAN_DELETE` (desde Linux 5.1) | Al eliminar un archivo o directorio de un directorio padre marcado. |
+| `FAN_DELETE_SELF` (desde Linux 5.1) | Al eliminar el propio archivo o directorio marcado. |
+| `FAN_MOVED_FROM` (desde Linux 5.1) | Al trasladar un archivo o directorio desde un directorio padre marcado. |
+| `FAN_MOVED_TO` (desde Linux 5.1) | Al trasladar un archivo o directorio a un directorio padre marcado. |
+| `FAN_RENAME` (desde Linux 5.17, 5.15.154 y 5.10.220) | Reúne la información de `FAN_MOVED_FROM` y `FAN_MOVED_TO` en un solo evento con hasta dos registros de información. Si el objeto que se va a marcar no es un directorio, se produce `ENOTDIR`. |
+| `FAN_MOVE_SELF` (desde Linux 5.1) | Al trasladar el propio archivo o directorio marcado. |
 
-: Cree un evento cuando se accede a un archivo o directorio (pero véase `BUGS`) (read).
+**`FAN_MNT_ATTACH` y `FAN_MNT_DETACH`** (ambos desde Linux 6.14). Generan un evento al incorporar un montaje a un espacio de nombres de montaje marcado o al separarlo de él, respectivamente. Usarlos sobre una marca de inodo, montaje o sistema de archivos produce `EINVAL`. Se requieren un grupo inicializado con `FAN_REPORT_MNT` y el indicador de marca `FAN_MARK_MNTNS`. El evento incluye un registro adicional `FAN_EVENT_INFO_TYPE_MNT`. Véase `fanotify(7)`.
 
-`FAN_MODIFY`
+**`FAN_FS_ERROR`** (desde Linux 5.16, 5.15.154 y 5.10.220). Genera un evento al detectarse un error del sistema de archivos que provoca incoherencias en sus metadatos. Cada evento del búfer de lectura incluye un registro adicional `FAN_EVENT_INFO_TYPE_ERROR`. Se requiere un grupo fanotify que identifique los objetos mediante identificadores de archivo. Estos eventos dependen del soporte del sistema de archivos subyacente. Cuando se redactó el original, solo ext4 comunicaba eventos `FAN_FS_ERROR`. Véase `fanotify(7)`.
 
-: Cree un evento cuando un archivo sea modificado (escribir).
+Los tres eventos de permiso siguientes requieren un descriptor fanotify creado con `FAN_CLASS_PRE_CONTENT` o `FAN_CLASS_CONTENT`.
 
-`FAN_CLOSE_WRITE`
+- `FAN_OPEN_PERM` se genera cuando se solicita permiso para abrir un archivo o directorio.
+- `FAN_OPEN_EXEC_PERM` (desde Linux 5.0) se genera cuando se solicita permiso para abrir un archivo para ejecutarlo. Véase **Notas**.
+- `FAN_ACCESS_PERM` se genera cuando se solicita permiso para leer un archivo o directorio.
 
-: Cree un evento cuando se cierre un archivo de escritura.
+**`FAN_PRE_ACCESS`** (desde Linux 6.14). Genera un evento antes de leer o escribir en un intervalo de un archivo para que la aplicación que escucha pueda modificar el contenido antes de que se acceda a ese intervalo. Cada evento del búfer de lectura incluye un registro adicional `FAN_EVENT_INFO_TYPE_RANGE`. Se requiere un descriptor fanotify creado con `FAN_CLASS_PRE_CONTENT`.
 
-`FAN_CLOSE_NOWRITE`
+**`FAN_ONDIR`**. Genera eventos sobre directorios, por ejemplo, al llamar a `opendir(3)`, `readdir(3)` (véase **Fallos**) y `closedir(3)`. Sin este indicador solo se generan eventos para archivos. En eventos de entradas de directorio como `FAN_CREATE`, `FAN_DELETE`, `FAN_MOVED_FROM` y `FAN_MOVED_TO` se necesita `FAN_ONDIR` para generar eventos al modificar entradas de subdirectorios, por ejemplo, con `mkdir(2)` o `rmdir(2)`.
 
-: Cree un evento cuando se cierre un archivo o directorio solo lectura.
+**`FAN_EVENT_ON_CHILD`**. Genera eventos para los hijos inmediatos de los directorios marcados. Carece de efecto al marcar montajes y sistemas de archivos.
 
-`FAN_OPEN`
+No se generan eventos para los hijos de los subdirectorios de un directorio marcado. En particular, las modificaciones de entradas efectuadas dentro de esos subdirectorios no generan `FAN_CREATE`, `FAN_DELETE`, `FAN_MOVED_FROM` ni `FAN_MOVED_TO`. Tampoco se generan `FAN_DELETE_SELF` ni `FAN_MOVE_SELF` para los hijos de los directorios marcados. Para vigilar árboles de directorios completos hay que marcar el montaje o sistema de archivos correspondiente.
 
-: Cree un evento cuando se abra un archivo o directorio.
+Se definen dos valores compuestos.
 
-`FAN_OPEN_EXEC` (desde Linux 5.0)
+- `FAN_CLOSE` indica el cierre de un archivo y equivale a `(FAN_CLOSE_WRITE | FAN_CLOSE_NOWRITE)`.
+- `FAN_MOVE` indica el traslado de un archivo o directorio y equivale a `(FAN_MOVED_FROM | FAN_MOVED_TO)`.
 
-: Cree un evento cuando se abra un archivo con la intención de ejecutarse. Consulte `NOTES` para más detalles.
+**Selección del objeto que se va a marcar**
 
-`FAN_ATTRIB` (desde Linux 5.1)
+El descriptor `dirfd` y la ruta `path` determinan el objeto del sistema de archivos.
 
-: Crear un evento cuando los metadatos para un archivo o directorio han cambiado. Se requiere un grupo fanotify que identifique objetos del sistema de archivos por mangos de archivos.
+| Condición | Objeto |
+|---|---|
+| `path` vale `NULL` | El objeto identificado por `dirfd`. |
+| `path` es absoluta | El objeto indicado por `path`. Se ignora `dirfd`. |
+| `path` es relativa y `dirfd` es distinto de `AT_FDCWD` | Se interpreta `path` a partir del directorio al que apunta `dirfd`. |
+| `path` es relativa y `dirfd` vale `AT_FDCWD` | Se interpreta `path` a partir del directorio de trabajo actual. |
 
-`FAN_CREATE` (desde Linux 5.1)
-
-: Crear un evento cuando se ha creado un archivo o directorio en un directorio marcado de padres. Se requiere un grupo fanotify que identifique objetos del sistema de archivos por mangos de archivos.
-
-`FAN_DELETE` (desde Linux 5.1)
-
-: Cree un evento cuando se haya eliminado un archivo o directorio en un directorio marcado de padres. Se requiere un grupo fanotify que identifique objetos del sistema de archivos por mangos de archivos.
-
-`FAN_DELETE_SELF` (desde Linux 5.1)
-
-: Crear un evento cuando se elimina un archivo marcado o directorio en sí mismo. Se requiere un grupo fanotify que identifique objetos del sistema de archivos por mangos de archivos.
-
-`FAN_MOVED_FROM` (desde Linux 5.1)
-
-: Cree un evento cuando se haya movido un archivo o directorio desde un directorio marcado de padres. Se requiere un grupo fanotify que identifique objetos del sistema de archivos por mangos de archivos.
-
-`FAN_MOVED_TO` (desde Linux 5.1)
-
-: Crear un evento cuando un archivo o directorio se ha trasladado a un directorio marcado de padres. Se requiere un grupo fanotify que identifique objetos del sistema de archivos por mangos de archivos.
-
-`FAN_RENAME` (desde Linux 5.17, 5.15.154, y 5.10.220)
-
-: Este evento contiene la misma información proporcionada por los eventos `FAN_MOVED_FROM` y `FAN_MOVED_TO`, sin embargo está representado por un solo evento con hasta dos registros de información. Se requiere un grupo fanotify que identifique objetos del sistema de archivos por mangos de archivos. Si el objeto del sistema de archivos a ser marcado no es un directorio, se planteará el error `ENOTDIR`.
-
-`FAN_MOVE_SELF` (desde Linux 5.1)
-
-: Crear un evento cuando se ha movido un archivo marcado o un directorio en sí mismo. Se requiere un grupo fanotify que identifique objetos del sistema de archivos por mangos de archivos.
-
-`FAN_MNT_ATTACH`
-
-`FAN_MNT_DETACH` (ambos desde Linux 6.14)
-
-: Crear un evento cuando un montaje fue conectado o separado de un marcado espacio de nombres de montaje, respectivamente. Un intento de establecer esta indicador en una marca de inodo, montaje o sistema de archivos resultará en el error `EINVAL`. An fanotify grupo que fue inicializado con indicador `FAN_REPORT_MNT` y el indicador de marca `FAN_MARK_MNTNS` se requiere un registro de información adicional de tipo `FAN_EVENT_INFO_TYPE_MNT` es devuelto con el evento. Ver `fanotify(7)` para más detalles.
-
-`FAN_FS_ERROR` (desde Linux 5.16, 5.15.154, y 5.10.220)
-
-: Cree un evento cuando se detecta un error de sistema de archivos que conduce a metadatos inconsistentes de sistema de archivos. `FAN_EVENT_INFO_TYPE_ERROR` se devuelve para cada evento en el buffer de lectura. fanotify grupo que identifica objetos del sistema de archivos por mangos de archivos es necesario. Los eventos de este tipo dependen del soporte del sistema de archivos subyacente. En el momento de escribir, sólo el `ext4` informes de los sistemas de archivos `FAN_FS_ERROR` eventos. `fanotify(7)` para más detalles.
-
-`FAN_OPEN_PERM`
-
-: Crear un evento cuando se solicite un permiso para abrir un archivo o directorio. Se requiere un descriptor de archivo fanotify creado con `FAN_CLASS_PRE_CONTENT` o `FAN_CLASS_CONTENT`.
-
-`FAN_OPEN_EXEC_PERM` (desde Linux 5.0)
-
-: Crear un evento cuando se solicite un permiso para abrir un archivo para su ejecución. fanotify archivo descriptor creado con `FAN_CLASS_PRE_CONTENT` o `FAN_CLASS_CONTENT` es necesario. `NOTES` para más detalles.
-
-`FAN_ACCESS_PERM`
-
-: Crear un evento cuando se solicite un permiso para leer un archivo o directorio. Se requiere un descriptor de archivo fanotify creado con `FAN_CLASS_PRE_CONTENT` o `FAN_CLASS_CONTENT`.
-
-`FAN_PRE_ACCESS` (desde Linux 6.14)
-
-: Crear un evento antes de leer o escribir acceso a un rango de archivos, que proporciona una oportunidad para que el oyente del evento modifique el contenido del archivo antes de acceder al contenido en el rango especificado. Se requiere un registro adicional de información de tipo `FAN_EVENT_INFO_TYPE_RANGE` para cada evento en el buffer de lectura. Se requiere un descriptor de archivo fanotify creado con `FAN_CLASS_PRE_CONTENT`.
-
-`FAN_ONDIR`
-
-: Crear eventos para directorios, por ejemplo, cuando `opendir(3)`, `readdir(3)` (pero veamos) `BUGS`), y `closedir(3)` sin esta indicador, los eventos se crean sólo para archivos. En el contexto de eventos de entrada de directorios, como `FAN_CREATE`, `FAN_DELETE`, `FAN_MOVED_FROM`, y `FAN_MOVED_TO`, especificando el indicador `FAN_ONDIR` es necesario para crear eventos cuando las entradas de subdirectorio se modifican (es decir, `mkdir(2)`/ `rmdir(2)`).
-
-`FAN_EVENT_ON_CHILD`
-
-: Los eventos para los niños inmediatos de los directorios marcados serán creados. La indicador no tiene efecto al marcar monturas y sistemas de archivos. Tenga en cuenta que los eventos no se generan para los niños de los subdirectorios de directorios marcados. Más específicamente, la entrada del directorio modificaciones eventos `FAN_CREATE`, `FAN_DELETE`, `FAN_MOVED_FROM`, y `FAN_MOVED_TO` no se generan para ninguna modificación de entrada realizada dentro de subdirectorios de directorios marcados. Tenga en cuenta que los eventos `FAN_DELETE_SELF` y `FAN_MOVE_SELF` no se generan para niños de directorios marcados. Para monitorear los árboles de directorio completo es necesario marcar el montaje o sistema de archivos correspondiente.
-
-Se definen los siguientes valores compuestos:
-
-`FAN_CLOSE`
-
-: Se cierra un archivo (`FAN_CLOSE_WRITE`tención`FAN_CLOSE_NOWRITE`).
-
-`FAN_MOVE`
-
-: Se ha movido un archivo o directorio (`FAN_MOVED_FROM`tención`FAN_MOVED_TO`).
-
-El objeto del sistema de ficheros a marcar está determinado por el descriptor de fichero `dirfd` y el nombre de ruta especificado en `path`:
-
-•
-
-: Si `path` es `NULL`, `dirfd` define el objeto del sistema de archivos a ser marcado.
-
-•
-
-: Si `path` es absoluto, define el objeto del sistema de archivos a ser marcado, y `dirfd` es ignorado.
-
-•
-
-: Si `path` es relativo, y `dirfd` no tiene el valor `AT_FDCWD`, entonces el objeto del sistema de archivos a ser marcado se determina interpretando `path` relativo el directorio a que se refiere `dirfd`.
-
-•
-
-: Si `path` es relativa, y `dirfd` tiene el valor `AT_FDCWD`, entonces el objeto del sistema de archivos a ser marcado se determina interpretando `path` en relación con el directorio de trabajo actual. (Ver `openat(2)` para una explicación de por qué el argumento `dirfd` es útil.)
+Véase `openat(2)` para una explicación de la utilidad de `dirfd`.
 
 ## Valor de retorno
 
-En caso de éxito, `fanotify_mark()` devuelve 0. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito, `fanotify_mark()` devuelve 0. En caso de error, devuelve `-1` y asigna a `errno` el valor que indica la causa.
 
 ## Errores
 
-`EBADF`
+| Error | Causa |
+|---|---|
+| `EBADF` | Se pasó un descriptor de archivo no válido en `fanotify_fd`. |
+| `EBADF` | `path` es relativa y `dirfd` no es ni `AT_FDCWD` ni un descriptor de archivo válido. |
+| `EEXIST` | La marca del objeto indicado por `dirfd` y `path` se había actualizado sin `FAN_MARK_EVICTABLE` y se intentó actualizarla con `FAN_MARK_EVICTABLE`. |
+| `EEXIST` | La marca del objeto indicado por `dirfd` y `path` se había actualizado con `FAN_MARK_IGNORE` y se intentó actualizarla con `FAN_MARK_IGNORED_MASK`. |
+| `EEXIST` | La marca del objeto indicado por `dirfd` y `path` se había actualizado con `FAN_MARK_IGNORE` y `FAN_MARK_IGNORED_SURV_MODIFY` y se intentó actualizarla solo con `FAN_MARK_IGNORE`. |
+| `EINVAL` | Se pasó un valor no válido en `flags` o `mask`, o `fanotify_fd` no era un descriptor fanotify. |
+| `EINVAL` | `mask` contiene un indicador de eventos de permiso (`FAN_OPEN_PERM` o `FAN_ACCESS_PERM`) y se cumple al menos una de estas condiciones. El descriptor fanotify se abrió con `FAN_CLASS_NOTIF` o el grupo identifica los objetos mediante identificadores de archivo. |
+| `EINVAL` | El grupo se inicializó sin `FAN_REPORT_FID` y al menos uno de los tipos de evento de `mask` lo requiere. |
+| `EINVAL` | `flags` combina `FAN_MARK_IGNORE` con `FAN_MARK_MOUNT` o `FAN_MARK_FILESYSTEM`, pero omite `FAN_MARK_IGNORED_SURV_MODIFY`. |
+| `EISDIR` | `flags` incluye `FAN_MARK_IGNORE` sin `FAN_MARK_IGNORED_SURV_MODIFY` y `dirfd` y `path` identifican un directorio. |
+| `ENODEV` | El objeto indicado por `dirfd` y `path` pertenece a un sistema de archivos que comunica un `fsid` igual a cero, por ejemplo, `fuse(4)`. Solo puede ocurrir en grupos que identifican los objetos mediante identificadores de archivo. Desde Linux 6.8 puede producirse al intentar añadir una marca de montaje o de sistema de archivos. |
+| `ENOENT` | El objeto indicado por `dirfd` y `path` no existe o se intenta retirar una marca de un objeto sin marcar. |
+| `ENOMEM` | No se pudo reservar la memoria necesaria. |
+| `ENOSPC` | El número de marcas del usuario supera el límite y no se especificó `FAN_UNLIMITED_MARKS` al crear el descriptor con `fanotify_init(2)`. Véase `fanotify(7)`. |
+| `ENOSYS` | Este núcleo no implementa `fanotify_mark()`. La API de fanotify solo está disponible si el núcleo se configuró con `CONFIG_FANOTIFY`. |
+| `ENOTDIR` | `flags` contiene `FAN_MARK_ONLYDIR` y `dirfd` y `path` no identifican un directorio. |
+| `ENOTDIR` | `mask` contiene `FAN_RENAME` y `dirfd` y `path` no identifican un directorio. |
+| `ENOTDIR` | El objeto indicado por `dirfd` y `path` no es un directorio. Se utiliza `FAN_MARK_IGNORE` en `flags` o el grupo se inicializó con `FAN_REPORT_TARGET_FID`. Además, `mask` incluye eventos de modificación de entradas de directorio (como `FAN_CREATE` o `FAN_DELETE`) o indicadores de eventos de directorio (como `FAN_ONDIR` o `FAN_EVENT_ON_CHILD`). |
+| `EOPNOTSUPP` | El objeto indicado por `path` pertenece a un sistema de archivos que no admite la codificación de identificadores de archivo. Solo puede ocurrir en grupos que identifican así los objetos. Una llamada a `name_to_handle_at(2)` con `AT_HANDLE_FID` (desde Linux 6.5) permite comprobar si el sistema de archivos admite notificaciones con estos identificadores. |
+| `EPERM` | La operación no está permitida porque quien llama carece de una capacidad necesaria. |
+| `EXDEV` | El objeto indicado por `path` reside en un subvolumen de un sistema de archivos, por ejemplo `btrfs(5)`, que utiliza un `fsid` distinto del que usa el superbloque raíz. Este error solo puede darse en grupos que identifican los objetos mediante identificadores de archivo. |
 
-: Un descriptor de archivos inválido fue aprobado en `fanotify_fd`.
-
-`EBADF`
-
-: `path` es relativa pero `dirfd` no es `AT_FDCWD` ni un descriptor de archivos válido.
-
-`EEXIST`
-
-: El objeto del sistema de archivos indicado por `dirfd` y `path` tiene una marca que se actualizó sin el indicador `FAN_MARK_EVICTABLE`, y el usuario intentó actualizar la marca con `FAN_MARK_EVICTABLE` flag.
-
-`EEXIST`
-
-: El objeto del sistema de archivos indicado por `dirfd` y `path` tiene una marca que se actualizó con el indicador `FAN_MARK_IGNORE`, y el usuario intentó actualizar la marca con `FAN_MARK_IGNORED_MASK` flag.
-
-`EEXIST`
-
-: El objeto del sistema de archivos indicado por `dirfd` y `path` tiene una marca que se actualizó con los indicadores `FAN_MARK_IGNORE` y `FAN_MARK_IGNORED_SURV_MODIFY`, y el usuario intentó actualizar la marca sólo con el indicador `FAN_MARK_IGNORE`.
-
-`EINVAL`
-
-: Se aprobó un valor inválido en `flags` o `mask`, o `fanotify_fd` no fue un descriptor de archivos fanotify.
-
-`EINVAL`
-
-: El descriptor de archivos fanotify fue abierto con `FAN_CLASS_NOTIF` o el grupo fanotify identifica objetos de sistema de archivos por mangos de archivos y máscara contiene un indicador para eventos de permiso (`FAN_OPEN_PERM` o `FAN_ACCESS_PERM`).
-
-`EINVAL`
-
-: El grupo fue inicializado sin `FAN_REPORT_FID` pero uno o más tipos de eventos especificados en el `mask` lo requieren.
-
-`EINVAL`
-
-: `flags` contiene `FAN_MARK_IGNORE`, y ya sea `FAN_MARK_MOUNT` o `FAN_MARK_FILESYSTEM`, pero no contiene `FAN_MARK_IGNORED_SURV_MODIFY`.
-
-`EISDIR`
-
-: `flags` contiene `FAN_MARK_IGNORE`, pero no contiene `FAN_MARK_IGNORED_SURV_MODIFY`, y `dirfd` y `path` especificar un directorio.
-
-`ENODEV`
-
-: El objeto del sistema de archivos indicado por `dirfd` y `path` está asociado con un sistema de archivos que informa cero `fsid` (p. ej., `fuse(4)`). Este error se puede devolver sólo con un grupo fanotify que identifica objetos del sistema de archivos por mangos de archivos. Desde Linux 6.8, este error se puede devolver al intentar añadir una marca de montaje o sistema de archivos.
-
-`ENOENT`
-
-: El objeto del sistema de archivos indicado por `dirfd` y `path` no existe. Este error también ocurre cuando se trata de eliminar una marca de un objeto que no está marcado.
-
-`ENOMEM`
-
-: No se puede asignar la memoria necesaria.
-
-`ENOSPC`
-
-: El número de marcas para este usuario supera el límite y el indicador `FAN_UNLIMITED_MARKS` no se especificó cuando el descriptor de archivo fanotify fue creado con `fanotify_init(2)`. Ver `fanotify(7)` para más detalles sobre este límite.
-
-`ENOSYS`
-
-: Este kernel no implementa `fanotify_mark()`. El fanotify `API` está disponible solamente si el kernel fue configurado con `CONFIG_FANOTIFY`.
-
-`ENOTDIR`
-
-: `flags` contiene `FAN_MARK_ONLYDIR`, y `dirfd` y `path` no especifican un directorio.
-
-`ENOTDIR`
-
-: `mask` contiene `FAN_RENAME`, y `dirfd` y `path` no especifican un directorio.
-
-`ENOTDIR`
-
-: `flags` contiene `FAN_MARK_IGNORE`, o el grupo fanotify fue inicializado con el indicador `FAN_REPORT_TARGET_FID`, y `mask` contiene eventos de modificación de directorios (por ejemplo, `FAN_CREATE`, `FAN_DELETE`), o indicadores de eventos de directorio (por ejemplo, `FAN_ONDIR`, `FAN_EVENT_ON_CHILD`), y `dirfd` y `path` no especifican un directorio.
-
-`EOPNOTSUPP`
-
-: El objeto indicado por `path` está asociado con un sistema de archivos que no admite la codificación de mangos de archivos. Este error se puede devolver sólo con un grupo fanotify que identifica objetos de sistema de archivos por mangos de archivos. Llamar a `name_to_handle_at(2)` con el indicador `AT_HANDLE_FID` (since Linux 6.5) se puede utilizar como prueba para comprobar si un sistema de archivos soporta la presentación de eventos con mangos de archivos.
-
-`EPERM`
-
-: La operación no está permitida porque el callador carece de la capacidad necesaria.
-
-`EXDEV`
-
-: El objeto del sistema de archivos indicado por `path` reside dentro de un subvolumen del sistema de archivos (por ejemplo, `btrfs(5)`) que utiliza un `fsid` diferente a su superbloque raíz. Este error se puede devolver sólo con un grupo fanotify que identifica objetos del sistema de archivos por mangos de archivos. Desde Linux 6.8, este error será devuelto cuando trate de añadir una marca de montaje o sistema de archivos en un subvolumen, cuando trate de añadir marcas de inodo en diferentes subvolúmenes, o cuando trate de añadir marcas de inodo en un `btrfs(5)` subvolumen y en otro sistema de archivos. Desde Linux 6.8, este error también será devuelto cuando trate de añadir marcas en diferentes sistemas de archivos, donde uno de los sistemas de archivos reporta cero `fsid` (por ejemplo, `fuse(4)`).
+Desde Linux 6.8 se devuelve `EXDEV` al intentar añadir una marca de montaje o de sistema de archivos sobre un subvolumen, al añadir marcas de inodo en distintos subvolúmenes o al añadir marcas de inodo en un subvolumen de `btrfs(5)` y en otro sistema de archivos. Desde Linux 6.8 también se devuelve al intentar añadir marcas en sistemas de archivos distintos cuando uno de ellos comunica un `fsid` igual a cero, como sucede, por ejemplo, con `fuse(4)`.
 
 ## Estándares
 
@@ -316,17 +196,17 @@ Linux 2.6.37.
 
 ### `FAN_OPEN_EXEC` y `FAN_OPEN_EXEC_PERM`
 
-Al utilizar `FAN_OPEN_EXEC` o `FAN_OPEN_EXEC_PERM` dentro de la `mask`, los eventos de estos tipos serán devueltos sólo cuando se produzca la ejecución directa de un programa. Más concretamente, esto significa que los eventos de estos tipos serán generados para archivos que se abren utilizando `execve(2)`, `execveat(2)`, o `uselib(2)`. Los eventos de estos tipos no serán planteados en la situación en que un intérprete se transmite (o lee) un archivo para interpretación.
+Si se incluye `FAN_OPEN_EXEC` o `FAN_OPEN_EXEC_PERM` en `mask`, solo se reciben estos eventos cuando se ejecuta directamente un programa. En concreto, se generan para los archivos que se abren mediante `execve(2)`, `execveat(2)` o `uselib(2)`. No se generan por el hecho de pasar un archivo a un intérprete para que lo interprete ni cuando este lo lee para interpretarlo.
 
-Además, si se ha colocado una marca en el enlace dinámico de Linux, un usuario también debe esperar recibir un evento para él cuando se ha abierto un objeto `ELF` con éxito utilizando `execve(2)` o `execveat(2)`.
+Si también se ha marcado el enlazador dinámico de Linux, cabe esperar otro evento para él cuando se abra correctamente un objeto ELF mediante `execve(2)` o `execveat(2)`.
 
-Por ejemplo, si se invocan los siguientes `ELF` binarios y se ha colocado una marca `FAN_OPEN_EXEC` en /:
+Supóngase que se ha colocado una marca `FAN_OPEN_EXEC` sobre `/` y se invoca el siguiente ejecutable ELF.
 
 ```
 $ /bin/echo foo
 ```
 
-La solicitud de escucha en este caso recibiría `FAN_OPEN_EXEC`s eventos tanto para el binario `ELF` como para el intérprete, respectivamente:
+La aplicación que escucha recibiría eventos `FAN_OPEN_EXEC` tanto para el ejecutable ELF como para su intérprete, respectivamente.
 
 ```
 /bin/echo
@@ -335,19 +215,11 @@ La solicitud de escucha en este caso recibiría `FAN_OPEN_EXEC`s eventos tanto p
 
 ## Fallos
 
-Los siguientes fallos estaban presentes antes de Linux 3.16:
+Antes de Linux 3.16 se daban los siguientes fallos.
 
-•
-
-: Si `flags` contiene `FAN_MARK_FLUSH`, `dirfd`, y `path` debe especificar un objeto de sistema de archivos válido, aunque este objeto no se utilice.
-
-•
-
-: `readdir(2)` no genera un evento `FAN_ACCESS`.
-
-•
-
-: Si `fanotify_mark()` es llamado con `FAN_MARK_FLUSH`, `flags` no es revisado para valores inválidos.
+- Si `flags` contenía `FAN_MARK_FLUSH`, `dirfd` y `path` debían especificar un objeto válido del sistema de archivos aunque no se utilizara.
+- `readdir(2)` no generaba un evento `FAN_ACCESS`.
+- Si se llamaba a `fanotify_mark()` con `FAN_MARK_FLUSH`, no se comprobaba si `flags` contenía valores no válidos.
 
 ## Véase también
 
