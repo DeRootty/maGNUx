@@ -1,0 +1,42 @@
+{
+  "id": "CD-20261220-065",
+  "date": "2026-12-20",
+  "baseline_commit": "b6e12f7673ef2134e33716ea3e3babd62d198bbc",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 444,
+  "pending": 57,
+  "pages": [
+    {
+      "page": "mbind",
+      "source_path": "man/man2/mbind.2",
+      "source_sha256": "9f4fd73e455c655d9f342a451961b5bca6f863fe1469e7b4262dbbfb3d64ed50",
+      "source_git_blob": "0d6f64a79f14bbdcada7c68bb4e8e847920c3f47",
+      "previous_sha256": "68c5fecd205901de204e4aa46b008a95b96b1c206ada6b70ac9c5885fd1f13d0",
+      "previous_git_blob": "2b23abefd45a050ad498ed01e5e1dee53b95a790",
+      "translation_sha256": "9e7e03672ec4bbc9f52155cdcacd4297948991e91011fd368c31a3b0d6d50c4b",
+      "translation_git_blob": "34acb355770015aeb1a7beae00834673dd2bc66d",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "SEE ALSO"
+      ],
+      "subsections": [],
+      "source_pre_blocks": 2,
+      "translation_literal_blocks": 2,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261220-065-01",
+      "discrepancy": "El borrador invertía el sentido de MPOL_DEFAULT, desfiguraba la restricción de MPOL_BIND y omitía el límite de ancho de banda de una sola página con MPOL_INTERLEAVE.",
+      "correction": "Se aclaran la política heredada del hilo, la asignación local, los identificadores relativos al cpuset, la migración de páginas compartidas y la condición de desbordamiento de addr + size. Se comprobó el orden de los tres indicadores de modo, siete modos y cinco errores."
+    }
+  ]
+}
