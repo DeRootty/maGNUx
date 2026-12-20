@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (20-12-2026)** [445 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 56 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (20-12-2026)** [446 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 55 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -115,7 +115,7 @@
 | [madvise.2](madvise.md) | [roff](original/madvise.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [mbind.2](mbind.md) | [roff](original/mbind.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [membarrier.2](membarrier.md) | [roff](original/membarrier.2) | Cotejo directo completo por asistente, revisión humana pendiente |
-| [memfd_create.2](memfd_create.md) | [roff](original/memfd_create.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [memfd_create.2](memfd_create.md) | [roff](original/memfd_create.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [memfd_secret.2](memfd_secret.md) | [roff](original/memfd_secret.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [migrate_pages.2](migrate_pages.md) | [roff](original/migrate_pages.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [mincore.2](mincore.md) | [roff](original/mincore.2) | Cotejo directo completo por asistente; revisión humana pendiente |

@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/memfd_create.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 20-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote y pruebas de sellado](auditoria-semantica/cotejo-directo-067.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2014, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright 2014, David Herrmann <dh.herrmann@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-2.0-or-later](licencias/GPL-2.0-or-later.txt)
 
@@ -29,25 +29,25 @@ int memfd_create(const char *name, unsigned int flags);
 
 ## Descripción
 
-`memfd_create()` crea un archivo anónimo y devuelve un descriptor de archivos que se refiere a él. El archivo se comporta como un archivo regular, y así puede ser modificado, truncado, memoria-mapped, y así sucesivamente. Sin embargo, a diferencia de un archivo regular, vive en `RAM` y tiene un almacenamiento de respaldo volátil. Una vez que todas las referencias al archivo se eliminan, se libera automáticamente. Por lo tanto, los archivos creados por `memfd_create()` tienen la misma semántica que otras asignaciones de memoria anónimas como las asignadas utilizando `mmap(2)` con el indicador `MAP_ANONYMOUS`.
+`memfd_create()` crea un archivo anónimo y devuelve un descriptor que hace referencia a él. Se comporta como un archivo ordinario y permite, entre otras operaciones, modificarlo, truncarlo y mapearlo en memoria. Reside en RAM y su almacenamiento es volátil. Se libera automáticamente cuando desaparece la última referencia al archivo. Todas las páginas que lo respaldan utilizan memoria anónima. Por eso, los archivos creados con `memfd_create()` tienen la misma semántica que otras asignaciones de memoria anónima, como las que se obtienen mediante `mmap(2)` con `MAP_ANONYMOUS`.
 
-El tamaño inicial del archivo se establece a 0. Después de la llamada, el tamaño del archivo debe ser establecido utilizando `ftruncate(2)`. (Alternativamente, el archivo puede ser poblado por llamadas a `write(2)` o similar.)
+El tamaño inicial del archivo es 0. Después de la llamada, se debe establecer el tamaño con `ftruncate(2)`. También se puede llenar el archivo mediante llamadas a `write(2)` o funciones similares.
 
-El nombre suministrado en `name` se utiliza como nombre de archivo y se mostrará como el objetivo del enlace simbólico correspondiente en el directorio `/proc/self/fd/`. El nombre mostrado siempre está prefijado con `memfd:` y sirve sólo para fines de depuración. Los nombres no afectan el comportamiento del descriptor de archivos, y como tales archivos múltiples pueden tener el mismo nombre sin ningún efecto secundario.
+El nombre indicado en `name` se utiliza como nombre de archivo y aparece en el destino del enlace simbólico correspondiente del directorio `/proc/self/fd/`. El nombre mostrado lleva siempre el prefijo `memfd:` y solo sirve para depurar. El nombre no influye en el comportamiento del descriptor, por lo que varios archivos pueden tener el mismo nombre sin efectos secundarios.
 
-Los siguientes valores pueden ser combinado mediante OR bit a bit en `flags` para cambiar el comportamiento de `memfd_create()`:
+Para modificar el comportamiento de `memfd_create()` se pueden combinar en `flags` los siguientes valores mediante una operación OR bit a bit.
 
 `MFD_CLOEXEC`
 
-: Establece el indicador de acceso cercano a la página web (`FD_CLOEXEC`) en el nuevo descriptor de archivos. Vea la descripción de el indicador `O_CLOEXEC` en `open(2)` por razones de por qué puede ser útil.
+: Activa en el nuevo descriptor el indicador `FD_CLOEXEC` de cierre al ejecutar un nuevo programa. Para conocer su utilidad, véase la descripción de `O_CLOEXEC` en `open(2)`.
 
 `MFD_ALLOW_SEALING`
 
-: Permitir operaciones de sellado en este archivo. Vea la discusión de las operaciones `F_ADD_SEALS` y `F_GET_SEALS` en `fcntl(2)`, y también `NOTES`, a continuación. El conjunto inicial de sellos está vacío. Si esta indicador no está establecida, el conjunto inicial de sellos será `F_SEAL_SEAL`, lo que significa que no se pueden establecer otros sellos en el archivo.
+: Permite aplicar sellos al archivo. Véanse las operaciones `F_ADD_SEALS` y `F_GET_SEALS` de `fcntl(2)` y el apartado «Notas». El conjunto inicial de sellos está vacío. Si se omite este indicador, el archivo empieza con el sello `F_SEAL_SEAL`, que impide añadir otros sellos.
 
 `MFD_HUGETLB` (desde Linux 4.14)
 
-: El archivo anónimo se creará en el sistema de archivos de bigtlbfs utilizando páginas enormes. Vea el archivo fuente del kernel de Linux `Documentation/admin-guide/mm/hugetlbpage.rst` para más información sobre bigtlbfs. Especificar tanto `MFD_HUGETLB` como `MFD_ALLOW_SEALING` en `flags` es compatible desde Linux 4.16.
+: Crea el archivo anónimo en el sistema de archivos hugetlbfs con páginas enormes. Para más información sobre hugetlbfs, véase `Documentation/admin-guide/mm/hugetlbpage.rst` en las fuentes de Linux. Desde Linux 4.16 se pueden combinar `MFD_HUGETLB` y `MFD_ALLOW_SEALING` en `flags`.
 
 `MFD_HUGE_2MB`
 
@@ -55,45 +55,47 @@ Los siguientes valores pueden ser combinado mediante OR bit a bit en `flags` par
 
 ...
 
-: Utilizado en conjunto con `MFD_HUGETLB` para seleccionar tamaños de página de bigtlb alternativos (respectivamente, 2 MB, 1 GB, ...) en sistemas que soportan múltiples tamaños de página de bigtlb. Definiciones para tamaños de página grandes conocidos se incluyen en el archivo de encabezado `<linux/memfd.h>.`
+: En sistemas que admiten varios tamaños de página hugetlb, estos indicadores se combinan con `MFD_HUGETLB` para seleccionar tamaños alternativos de 2 MB, 1 GB, etc., respectivamente. La cabecera `<linux/memfd.h>` contiene las definiciones de los tamaños de página enorme conocidos.
 
-: Para más detalles sobre la codificación de grandes tamaños de página no incluidos en el archivo de encabezado, vea la discusión de las constantes de nombre similar en `mmap(2)`.
+: Para codificar tamaños de página enorme que no figuren en la cabecera, véase la explicación de las constantes de nombre similar en `mmap(2)`.
 
-Los bits no utilizados en `flags` deben ser 0.
+Los bits de `flags` que no se utilicen deben valer 0.
 
-Como su valor de retorno, `memfd_create()` devuelve un nuevo descriptor de archivos que puede ser utilizado para referirse al archivo. Este descriptor de archivo se abre tanto para lectura como para escritura (`O_RDWR`) y `O_LARGEFILE` se establece para el descriptor de archivos.
+`memfd_create()` devuelve un nuevo descriptor que permite hacer referencia al archivo. El descriptor se abre para lectura y escritura (`O_RDWR`) y tiene activado `O_LARGEFILE`.
 
-Con respecto a `fork(2)` y `execve(2)`, la semántica habitual solicita el descriptor de fichero creado por `memfd_create()`. Una copia del descriptor de fichero es hereditaria por el niño producido por `fork(2)` y se refiere al mismo fichero. El descriptor de fichero se conserva a través de `execve(2)`, a menos que se haya fijado el indicador de close-on-exec.
+Al descriptor creado por `memfd_create()` se le aplican las reglas habituales de `fork(2)` y `execve(2)`. El proceso hijo creado por `fork(2)` hereda una copia del descriptor que hace referencia al mismo archivo. El descriptor se conserva al ejecutar `execve(2)`, salvo que se haya activado el indicador de cierre al ejecutar un nuevo programa.
 
 ## Valor de retorno
 
-En caso de éxito, `memfd_create()` devuelve un nuevo descriptor de archivos. En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
+En caso de éxito, `memfd_create()` devuelve un nuevo descriptor de archivo. En caso de error, devuelve -1 y establece `errno` para indicar la causa.
 
 ## Errores
 
 `EFAULT`
 
-: La dirección en `name` apunta a la memoria inválida.
+: La dirección indicada en `name` apunta a una zona de memoria no válida.
 
 `EINVAL`
 
-: `flags` incluye bits desconocidos.
+: `flags` contiene bits desconocidos.
 
 `EINVAL`
 
-: `name` era demasiado largo. (El límite es 249 bytes, excluyendo el byte null terminante.)
+: El nombre indicado en `name` es demasiado largo. El límite es de 249 bytes, sin contar el byte nulo final.
 
 `EINVAL`
 
-: Tanto `MFD_HUGETLB` como `MFD_ALLOW_SEALING` fueron especificados en `flags`.
+: Se especificaron a la vez `MFD_HUGETLB` y `MFD_ALLOW_SEALING` en `flags`.
+
+> **Nota de cotejo.** El original enumera esta causa sin indicar la versión. En «Descripción» señala que la combinación se admite desde Linux 4.16. Véase la [prueba del lote 067](auditoria-semantica/cotejo-directo-067.md).
 
 `EMFILE`
 
-: Se ha alcanzado el límite de procesamiento por número de descriptores de archivos abiertos.
+: Se ha alcanzado el límite de descriptores de archivo abiertos por proceso.
 
 `ENFILE`
 
-: Se ha alcanzado el límite de todo el sistema en el número total de archivos abiertos.
+: Se ha alcanzado el límite del sistema para el número total de archivos abiertos.
 
 `ENOMEM`
 
@@ -101,7 +103,7 @@ En caso de éxito, `memfd_create()` devuelve un nuevo descriptor de archivos. En
 
 `EPERM`
 
-: La indicador `MFD_HUGETLB` fue especificada, pero el callador no fue privilegiado (no tenía la capacidad `CAP_IPC_LOCK`) y no es miembro del grupo `hugetlb_shm_group`; vea la descripción de `/proc/sys/vm/hugetlb_shm_group` en `proc_sys_vm(5)`.
+: Se especificó `MFD_HUGETLB`, pero el proceso que llama carece de la capacidad `CAP_IPC_LOCK` y tampoco pertenece al grupo `hugetlb_shm_group`. Véase la descripción de `/proc/sys/vm/hugetlb_shm_group` en `proc_sys_vm(5)`.
 
 ## Estándares
 
@@ -113,59 +115,45 @@ Linux 3.17, glibc 2.27.
 
 ## Notas
 
-La llamada al sistema `memfd_create()` proporciona una alternativa sencilla para montar manualmente un sistema de archivos `tmpfs(5)` y crear y abrir un archivo en ese sistema de archivos. El propósito principal de `memfd_create()` es crear archivos y descriptores de archivos asociados que se utilizan con las API de sellado de archivos proporcionados por `fcntl(2)`.
+`memfd_create()` ofrece una alternativa sencilla a montar manualmente un sistema de archivos `tmpfs(5)` y crear y abrir en él un archivo. Su finalidad principal es crear archivos y obtener los descriptores correspondientes para usarlos con las interfaces de sellado de archivos de `fcntl(2)`.
 
-La llamada al sistema `memfd_create()` también tiene usos sin sellado de archivos (por eso se desactiva el sellado de archivos, a menos que se solicite explícitamente con el indicador `MFD_ALLOW_SEALING`). En particular, puede ser utilizado como alternativa para crear archivos en `tmp` o como alternativa a usar la `open(2)` `O_TMPFILE` en casos en los que no hay intención de vincular el archivo resultante en el sistema de archivos.
+También se puede usar `memfd_create()` sin sellar el archivo. Por eso el sellado está deshabilitado salvo que se solicite expresamente mediante `MFD_ALLOW_SEALING`. En particular, cuando no se pretende enlazar el archivo resultante al sistema de archivos, se puede recurrir a `memfd_create()` como alternativa a crear archivos en `tmp` o a usar `open(2)` con `O_TMPFILE`.
 
 ### Sellado de archivos
 
-En ausencia de sellado de archivos, los procesos que se comunican mediante memoria compartida deben confiar entre sí o tomar medidas frente a la posibilidad de que un par no fiable manipule la región de modo problemático. Por ejemplo, ese par podría modificar su contenido en cualquier momento o reducir su tamaño. La primera posibilidad expone al proceso local a condiciones de carrera entre comprobación y uso (TOCTOU), que normalmente se afrontan copiando los datos de la región antes de comprobarlos y utilizarlos. La segunda expone al proceso local a señales `SIGBUS` cuando intenta acceder a una posición de la región que ya no existe. (Afrontar esta posibilidad requiere un manejador de la señal `SIGBUS`.)
+Sin sellado, los procesos que se comunican mediante memoria compartida deben confiar entre sí o tomar precauciones ante posibles manipulaciones de la región compartida por parte de un proceso en el que no confíen. Por ejemplo, ese proceso podría cambiar los datos en cualquier momento o reducir el tamaño de la región.
 
-Tratar con pares no confiados impone una complejidad extra en el código que emplea la memoria compartida. La sellación de memoria permite eliminar esa complejidad extra, permitiendo que un proceso funcione seguro en el conocimiento de que su par no puede modificar la memoria compartida de una manera no deseada.
+En el primer caso, los datos pueden cambiar entre la comprobación y el uso, lo que da lugar a una condición de carrera (TOCTOU). Lo habitual es copiar los datos de la región compartida antes de comprobarlos y utilizarlos. En el segundo caso, el proceso local puede recibir `SIGBUS` al intentar acceder a una posición que ya no existe en la región compartida. Para tratar esta situación se necesita un manejador de `SIGBUS`.
 
-Un ejemplo de la utilización del mecanismo de sellado es el siguiente:
+Estas precauciones complican el código que utiliza memoria compartida. El sellado permite eliminar esa complejidad adicional al garantizar que el otro proceso no pueda efectuar las modificaciones prohibidas por los sellos.
 
-(1)
+El siguiente ejemplo muestra cómo se utiliza el mecanismo de sellado.
 
-: El primer proceso crea un archivo `tmpfs(5)` utilizando `memfd_create()`. La llamada produce un descriptor de archivos usado en pasos posteriores.
+1. El primer proceso crea un archivo de `tmpfs(5)` con `memfd_create()`. La llamada devuelve el descriptor que se utilizará en los pasos siguientes.
 
-(2)
+2. El primer proceso fija el tamaño del archivo con `ftruncate(2)`, lo mapea con `mmap(2)` y escribe los datos deseados en la memoria compartida.
 
-: El primer proceso tamaño el archivo creado en el paso anterior utilizando `ftruncate(2)`, mapea con `mmap(2)`, y pobla la memoria compartida con los datos deseados.
+3. El primer proceso utiliza la operación `F_ADD_SEALS` de `fcntl(2)` para aplicar uno o más sellos que restrinjan las modificaciones posteriores del archivo. Para aplicar `F_SEAL_WRITE`, primero debe desmapear el mapeo compartido con permiso de escritura del paso anterior. Una alternativa de efecto similar es `F_SEAL_FUTURE_WRITE`, que impide escribir mediante `write(2)` y crear nuevos mapeos compartidos con permiso de escritura mediante `mmap(2)`, pero permite seguir escribiendo a través de los mapeos compartidos con ese permiso que ya existían.
 
-(3)
+4. Un segundo proceso obtiene un descriptor del archivo de `tmpfs(5)` y lo mapea. Hay varias posibilidades.
 
-: El primer proceso utiliza el `fcntl(2)` `F_ADD_SEALS` operación para colocar una o más sellos en el archivo, con el fin de restringir nuevas modificaciones en el archivo. (Si coloca el sello `F_SEAL_WRITE`, entonces será necesario primero deshacer la cartografía compartida de escritura creada en el paso anterior. De lo contrario, comportamiento similar a `F_SEAL_WRITE` se puede lograr utilizando `F_SEAL_FUTURE_WRITE`, que evitará futuros escritos a través `mmap(2)` y `write(2)` de tener éxito manteniendo las cartografías comunes existentes).
+   - El proceso que llamó a `memfd_create()` transfiere el descriptor al segundo proceso mediante un socket de dominio UNIX (véanse `unix(7)` y `cmsg(3)`). El segundo proceso mapea el archivo con `mmap(2)`.
+   - El segundo proceso se crea mediante `fork(2)` y hereda automáticamente el descriptor y el mapeo. En este caso y en el siguiente, el original presupone una relación de confianza entre ambos procesos porque se ejecutan con el mismo identificador de usuario. En esas circunstancias, normalmente no haría falta sellar el archivo.
+   - El segundo proceso abre `/proc/<pid>/fd/<fd>`. Aquí `<pid>` es el PID del primer proceso, el que llamó a `memfd_create()`, y `<fd>` es el número del descriptor que devolvió esa llamada en dicho proceso. El segundo proceso mapea después el archivo con `mmap(2)`.
 
-(4)
-
-: Un segundo proceso obtiene un descriptor de archivos para el archivo `tmpfs(5)` y lo mapea. Entre las posibles formas en que esto podría suceder son las siguientes:
-
-•
-
-: El proceso que llamó a `memfd_create()` podría transferir el descriptor de archivos resultante al segundo proceso a través de un dominio `UNIX` socket (ver `unix(7)` y `cmsg(3)`). El segundo proceso luego mapea el archivo utilizando `mmap(2)`.
-
-•
-
-: El segundo proceso se crea a través de `fork(2)` y así automáticamente hereda el descriptor de archivos y la asignación. (Nota que en este caso y el siguiente, hay una relación de confianza natural entre los dos procesos, ya que se ejecutan bajo el mismo ID de usuario. Por lo tanto, sellado de archivos no sería normalmente necesario.)
-
-•
-
-: El segundo proceso abre el archivo `/proc/`pid`/fd/`fd, donde `<pid>` es el `PID` del primer proceso (el que llamó `memfd_create()`), y `<fd>` es el número del descriptor de archivo devuelto por la llamada a `memfd_create()` en ese proceso. El segundo proceso luego mapea el archivo utilizando `mmap(2)`.
-
-(5)
-
-: El segundo proceso utiliza la operación `fcntl(2)` `F_GET_SEALS` para recuperar la máscara de bits de sellos que se ha aplicado al archivo. Esta máscara de bits se puede inspeccionar para determinar qué tipo de restricciones se han colocado en modificaciones de archivos. Si se desea, el segundo proceso puede aplicar más sellos para imponer restricciones adicionales (siempre que el sello `F_SEAL_SEAL` no se haya aplicado todavía).
+5. El segundo proceso consulta la máscara de bits de los sellos aplicados al archivo mediante la operación `F_GET_SEALS` de `fcntl(2)`. Puede examinar la máscara para conocer las restricciones que afectan a las modificaciones del archivo. Si lo desea, puede añadir más sellos para imponer restricciones adicionales, siempre que aún no se haya aplicado `F_SEAL_SEAL`.
 
 ## Ejemplos
 
-A continuación se muestran dos programas de ejemplo que demuestran el uso de `memfd_create()` y el sellado de archivos `API`.
+Los dos programas siguientes ilustran el uso de `memfd_create()` y de la interfaz de sellado de archivos.
 
-El primer programa, `t_memfd_create.c`, crea un archivo `tmpfs(5)` utilizando `memfd_create()`, establece un tamaño para el archivo, lo mapea en memoria, y opcionalmente coloca algunos sellos en el archivo. El programa acepta hasta tres argumentos de línea de comando, de los cuales se requieren los primeros dos. El primer argumento es el nombre para asociarse con el archivo, el segundo argumento es el tamaño que se establece para el archivo, y el tercer argumento opcional que se establece un stringal
+El primer programa, `t_memfd_create.c`, crea un archivo de `tmpfs(5)` con `memfd_create()`, fija su tamaño, lo mapea en memoria y, opcionalmente, le aplica sellos. Admite hasta tres argumentos en la línea de órdenes. Los dos primeros son obligatorios e indican el nombre que se asociará al archivo y su tamaño, respectivamente. El tercer argumento es opcional y consiste en una cadena de caracteres que identifica los sellos que se aplicarán al archivo.
 
-El segundo programa, `t_get_seals.c`, se puede utilizar para abrir un archivo existente que fue creado a través de `memfd_create()` e inspeccionar el conjunto de sellos que se han aplicado a ese archivo.
+> **Nota de cotejo.** Aunque el original describe el mapeo, el código de ejemplo omite expresamente las instrucciones para mapear el archivo y escribir los datos.
 
-La siguiente sesión de shell demuestra el uso de estos programas. Primero creamos un archivo `tmpfs(5)` y establecemos algunos sellos en él:
+El segundo programa, `t_get_seals.c`, permite abrir un archivo ya creado con `memfd_create()` y consultar los sellos que se le han aplicado.
+
+La siguiente sesión de shell muestra cómo utilizar estos programas. Primero se crea un archivo de `tmpfs(5)` y se le aplican algunos sellos.
 
 ```
 $ ./t_memfd_create my_memfd_file 4096 sw &
@@ -173,7 +161,7 @@ $ ./t_memfd_create my_memfd_file 4096 sw &
 PID: 11775; fd: 3; /proc/11775/fd/3
 ```
 
-En este punto, el programa `t_memfd_create` continúa funcionando en segundo plano. Desde otro programa, podemos obtener un descriptor de archivos para el archivo creado por `memfd_create()` abriendo el archivo `/proc/`pid`/fd` que corresponde al descriptor de archivos abierto por `memfd_create()`. Utilizando ese nombre, inspeccionamos el contenido del enlace simbólico `/proc/`pid`/fd` y usamos el programa `t_get_seals`
+En este punto, `t_memfd_create` sigue ejecutándose en segundo plano. Otro programa puede obtener un descriptor del archivo creado por `memfd_create()` abriendo la entrada de `/proc/<pid>/fd/` correspondiente al descriptor devuelto por la llamada. Con esa ruta se examina el destino del enlace simbólico y se utiliza `t_get_seals` para consultar los sellos aplicados al archivo.
 
 ```
 $ readlink /proc/11775/fd/3;
@@ -182,7 +170,7 @@ $ ./t_get_seals /proc/11775/fd/3;
 Existing seals: WRITE SHRINK
 ```
 
-### Fuente del programa: `t_memfd_create`.c
+### Código fuente de `t_memfd_create.c`
 
 ```
 #define _GNU_SOURCE
@@ -303,7 +291,7 @@ main(int argc, char *argv[])
 }
 ```
 
-### Fuente del programa: `t_get_seals`.c
+### Código fuente de `t_get_seals.c`
 
 ```
 #define _GNU_SOURCE

@@ -1,0 +1,47 @@
+{
+  "id": "CD-20261220-067",
+  "date": "2026-12-20",
+  "baseline_commit": "4ace33d508ee0c5f8d24c2414a74beeee114a1d3",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 446,
+  "pending": 55,
+  "pages": [
+    {
+      "page": "memfd_create",
+      "source_path": "man/man2/memfd_create.2",
+      "source_sha256": "0460566981b17925a43b01b943a5ff40d93851476dc02c0550a0daed31cc7962",
+      "source_git_blob": "e328c581db7d2a2351ff76909f3db303cea115e5",
+      "previous_sha256": "591edb2bc682f3a255fe2aa4ce61f1dc1f9a42e741254366324a47680d79661e",
+      "previous_git_blob": "72906c959b777685e7eeff590545e43bce8e2d90",
+      "translation_sha256": "4bcd49c89bb643f396640cbdb0e837327ec1c7a7ec0071851f46821de9acebed",
+      "translation_git_blob": "103a996f178704bbea99520b94643a46e8f13432",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "File sealing",
+        "Program source: t_memfd_create.c",
+        "Program source: t_get_seals.c"
+      ],
+      "source_pre_blocks": 6,
+      "translation_literal_blocks": 6,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261220-067-01",
+      "discrepancy": "El borrador confundía el cierre al ejecutar un programa con un acceso web, alteraba el nombre hugetlbfs y dejaba truncada la explicación del tercer argumento del ejemplo y de la consulta de sellos.",
+      "correction": "Se recuperó la referencia a la memoria anónima que respalda todas las páginas y se aclararon la herencia del descriptor, la diferencia entre los límites por proceso y del sistema, y las restricciones sobre mapeos compartidos."
+    }
+  ]
+}
