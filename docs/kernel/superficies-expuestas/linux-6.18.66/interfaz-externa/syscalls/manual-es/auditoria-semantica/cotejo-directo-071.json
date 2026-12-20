@@ -1,0 +1,42 @@
+{
+  "id": "CD-20261220-071",
+  "date": "2026-12-20",
+  "baseline_commit": "92027f000aefa1d03dc7616aac0d9361af2e8864",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 450,
+  "pending": 51,
+  "pages": [
+    {
+      "page": "move_mount",
+      "source_path": "man/man2/move_mount.2",
+      "source_sha256": "86be836d95697e9c4a130c1a8b3ddb8dafdf4e0d3342e24280181dde7a042647",
+      "source_git_blob": "01abe2efcd3791690c8676c181c4927f9a06e898",
+      "previous_sha256": "360dc3489aec3dbef8cda5f4a40a1f3592f6687a13bfc7471f300186c4e15e1d",
+      "previous_git_blob": "4a193d41662e9412810502ef82dddfd455053e1c",
+      "translation_sha256": "a1c7d91f72d70b0a700a9c471d9dd1461fa5581420d3231e2d41d9c67f5f1ba3",
+      "translation_git_blob": "766c28dcf522ea583d4d80e0e0fbf4fd1d10f85a",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [],
+      "source_pre_blocks": 9,
+      "translation_literal_blocks": 9,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261220-071-01",
+      "discrepancy": "El borrador desfiguraba los argumentos de ruta vacía, traducía la resolución del enlace simbólico como «desdénlo» y confundía actualizar un árbol con acelerarlo.",
+      "correction": "Se precisaron el papel de cada descriptor, el seguimiento de enlaces, la modificación del destino con MOVE_MOUNT_SET_GROUP y las nueve reglas de MOVE_MOUNT_BENEATH."
+    }
+  ]
+}

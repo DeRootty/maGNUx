@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (20-12-2026)** [449 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 52 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (20-12-2026)** [450 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 51 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -127,7 +127,7 @@
 | [modify_ldt.2](modify_ldt.md) | [roff](original/modify_ldt.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [mount.2](mount.md) | [roff](original/mount.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [mount_setattr.2](mount_setattr.md) | [roff](original/mount_setattr.2) | Cotejo directo completo por asistente, revisión humana pendiente |
-| [move_mount.2](move_mount.md) | [roff](original/move_mount.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [move_mount.2](move_mount.md) | [roff](original/move_mount.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [move_pages.2](move_pages.md) | [roff](original/move_pages.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [mprotect.2](mprotect.md) | [roff](original/mprotect.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [mq_getsetattr.2](mq_getsetattr.md) | [roff](original/mq_getsetattr.2) | Cotejo directo completo por asistente; revisión humana pendiente |

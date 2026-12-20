@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/move_mount.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 20-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote y discrepancia de los indicadores de automontaje](auditoria-semantica/cotejo-directo-071.md). Quedan pendientes la revisión humana y la validación en ejecución en Linux 6.18.66. Para decisiones de autorización o ABI deben consultarse el original y la interfaz del núcleo.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/move_mount.2`; SHA-256 `86be836d95697e9c4a130c1a8b3ddb8
 
 ## Nombre
 
-`move_mount` - mover o adjuntar objeto de montaje al sistema de archivos
+`move_mount` - mover un objeto de montaje o incorporarlo al sistema de archivos
 
 ## Biblioteca
 
@@ -31,189 +31,154 @@ int move_mount(int from_dirfd, const char *from_path,
 
 ## Descripción
 
-La llamada al sistema `move_mount()` forma parte de la suite de instalaciones de montaje basadas en archivos descriptores en Linux.
+`move_mount()` forma parte del conjunto de llamadas de Linux que gestionan montajes mediante descriptores de archivo.
 
-`move_mount()` mueve el objeto de montaje indicado por `from_dirfd` y `from_path` al camino indicado por `to_dirfd` y `to_path`. El objeto de montaje que se mueve puede ser un punto de montaje existente en el espacio de nombre actual del montaje, o un objeto de montaje desprendido creado por `fsmount(2)` o `open_tree(2)` con `OPEN_TREE_CLONE`.
+`move_mount()` mueve el objeto de montaje identificado por `from_dirfd` y `from_path` a la ruta indicada por `to_dirfd` y `to_path`. El origen puede ser un punto de montaje existente en el espacio de nombres de montaje actual o un objeto de montaje separado creado mediante `fsmount(2)` o mediante `open_tree(2)` con `OPEN_TREE_CLONE`.
 
-Para acceder al objeto de montaje fuente o al punto de montaje de destino, no se requieren permisos en el objeto mismo, pero si se suministra el nombre de ruta, se requiere el permiso de ejecución (búsqueda) en todos los directorios especificados en `from_path` o `to_path`.
+Para acceder al objeto de montaje de origen o al punto de montaje de destino no se requieren permisos sobre el propio objeto. Si se proporciona una ruta, se necesita permiso de ejecución (búsqueda) en todos los directorios que se recorren al resolver `from_path` o `to_path`.
 
-El proceso invocante debe tener la capacidad `CAP_SYS_ADMIN` para mover o adjuntar un objeto de montaje.
+El proceso que llama debe tener la capacidad `CAP_SYS_ADMIN` para mover o incorporar un objeto de montaje.
 
-Como las llamadas al sistema de la familia `*at()`, `move_mount()` utiliza `from_dirfd` y `to_dirfd` junto con `from_path` y `to_path` para determinar, respectivamente, los objetos de origen y destino sobre los que operar, de la manera siguiente:
+Como las llamadas al sistema de la familia `*at()`, `move_mount()` combina cada ruta con su descriptor. El par `from_dirfd` y `from_path` identifica el origen. El par `to_dirfd` y `to_path` identifica el destino. Las reglas siguientes se aplican por separado a cada par.
 
-•
+- Si la ruta es absoluta, se ignora el descriptor correspondiente.
+- Si la ruta es relativa y el descriptor tiene el valor especial `AT_FDCWD`, se toma como base el directorio de trabajo actual del proceso que llama, como en `open(2)`.
+- Si la ruta es relativa y se proporciona un descriptor de directorio, se toma como base ese directorio. En este caso debe haberse abierto para lectura (`O_RDONLY`) o con el indicador `O_PATH`.
+- Si la ruta es una cadena vacía y `flags` incluye el indicador `MOVE_MOUNT_*_EMPTY_PATH` correspondiente, la operación se realiza directamente sobre el descriptor. En este caso puede hacer referencia a cualquier tipo de archivo, incluidos los directorios.
 
-: Si el nombre de ruta dado en **_path* es absoluto, entonces se ignora el correspondiente **_dirfd*.
+Véase en `openat(2)` la explicación de la utilidad de los argumentos `*_dirfd`.
 
-•
-
-: Si el nombre de ruta dado en **_path* es relativo y el correspondiente **_dirfd* es el valor especial `AT_FDCWD`, entonces **_path* se interpreta en relación con el directorio de trabajo actual del proceso invocante (como `open(2)`).
-
-•
-
-: Si el nombre de ruta dado en **_path* es relativo, entonces se interpreta en relación con el directorio a que se refiere el correspondiente descriptor de ficheros **_dirfd* (en vez de relativo al directorio de trabajo actual del proceso de convocatoria, como lo hace `open(2)` para un nombre de ruta relativo).En este caso, el correspondiente **_dirfd* debe ser un directorio que se abrió para la lectura (`O_RDONLY`) o utilizando el indicador `O_PATH`.
-
-•
-
-: Si **_path es una cadena vacía, y los indicadores* contiene la `MOVE_MOUNT_`*****_EMPTY_PATH` flag, then the corresponding file descriptor `_dirfd* correspondiente se opera directamente. En este caso, el **_dirfd* correspondiente puede referirse a cualquier tipo de archivo, no sólo a un directorio.
-
-Vea `openat(2)` para una explicación de por qué los argumentos **_dirfd* son útiles.
-
-`flags` se puede utilizar para controlar aspectos de la búsqueda de ruta tanto para los objetos fuente y destino, como otras propiedades de la operación de montaje. Un valor para `flags` se construye mediante bitwise ORing cero o más de las siguientes constantes:
+El argumento `flags` controla aspectos de la resolución de las rutas de origen y destino, además de otras propiedades de la operación. Se forma combinando cero o más de las constantes siguientes mediante una operación OR bit a bit.
 
 `MOVE_MOUNT_F_EMPTY_PATH`
 
-: Si `from_path` es una cadena vacía, opere en el archivo a que se refiere `from_dirfd` (que puede haber sido obtenido de `open(2)`, `fsmount(2)`, o `open_tree(2)`). En este caso, `from_dirfd` puede referirse a cualquier tipo de archivo, no sólo a un directorio. Si `from_dirfd` es `AT_FDCWD`, `move_mount()` operará en el directorio de trabajo actual del proceso invocante.
+: Si `from_path` es una cadena vacía, la operación se aplica al archivo al que se refiere `from_dirfd`. Este descriptor puede haberse obtenido mediante `open(2)`, `fsmount(2)` u `open_tree(2)` y puede referirse a cualquier tipo de archivo. Si `from_dirfd` vale `AT_FDCWD`, `move_mount()` actúa sobre el directorio de trabajo actual del proceso que llama.
 
-: Este es el mecanismo más común utilizado para adjuntar objetos de montaje desprendido producidos por `fsmount(2)` y `open_tree(2)` a un punto de montaje.
+: Es el mecanismo más habitual para incorporar a un punto de montaje los objetos de montaje separados que producen `fsmount(2)` y `open_tree(2)`.
 
 `MOVE_MOUNT_T_EMPTY_PATH`
 
-: Como con `MOVE_MOUNT_F_EMPTY_PATH`, excepto operando en `to_dirfd` y `to_path`.
+: Aplica la regla de `MOVE_MOUNT_F_EMPTY_PATH` al destino, indicado por `to_dirfd` y `to_path`.
 
 `MOVE_MOUNT_F_SYMLINKS`
 
-: Si `from_path` hace referencia a un enlace simbólico, entonces desdénlo. El comportamiento predeterminado para `move_mount()` no es seguir enlaces simbólicos.
+: Si `from_path` hace referencia a un enlace simbólico, lo sigue. De forma predeterminada, `move_mount()` no sigue el enlace simbólico final.
 
 `MOVE_MOUNT_T_SYMLINKS`
 
-: Como con `MOVE_MOUNT_F_SYMLINKS`, excepto operando en `to_dirfd` y `to_path`.
+: Aplica la regla de `MOVE_MOUNT_F_SYMLINKS` al destino, indicado por `to_dirfd` y `to_path`.
+
+> **Nota de cotejo para Linux 6.18.66.** Las dos entradas siguientes conservan los nombres y el sentido del manual. La [cabecera de Linux 6.18.66](https://github.com/gregkh/linux/blob/v6.18.66/include/uapi/linux/mount.h) define `MOVE_MOUNT_F_AUTOMOUNTS` y `MOVE_MOUNT_T_AUTOMOUNTS`. En la [implementación](https://github.com/gregkh/linux/blob/v6.18.66/fs/namespace.c#L4529), esos indicadores activan `LOOKUP_AUTOMOUNT` para el origen y el destino, respectivamente. Los dos nombres con `NO_AUTOMOUNT` del manual no figuran en esa cabecera y no deben utilizarse como sinónimos de los anteriores.
 
 `MOVE_MOUNT_F_NO_AUTOMOUNT`
 
-: No automonte el componente terminal ("basename") de `from_path` si es un directorio que es un punto de automount. Esto permite que un objeto de montaje que tiene un punto de automount en su raíz para ser movido y evita el desencadenamiento no deseado de un punto de automount. Esta indicador no tiene efecto si el punto de automount ya se ha montado encima.
+: Según el manual, evita activar el montaje automático del último componente de `from_path` si ese componente es un directorio que sirve de punto de automontaje. Así se puede mover un objeto de montaje cuya raíz sea un punto de automontaje sin activarlo accidentalmente. El indicador carece de efecto si ya se ha montado algo sobre ese punto.
 
 `MOVE_MOUNT_T_NO_AUTOMOUNT`
 
-: Como con `MOVE_MOUNT_F_NO_AUTOMOUNT`, excepto operar en `to_dirfd` y `to_path`. Esto permite montar manualmente un punto de automontaje.
+: Según el manual, aplica la regla de `MOVE_MOUNT_F_NO_AUTOMOUNT` al destino, indicado por `to_dirfd` y `to_path`. Permite montar manualmente sobre un punto de automontaje.
 
 `MOVE_MOUNT_SET_GROUP` (desde Linux 5.15)
 
-: Agregue el objeto de montaje privado adjunto indicado por `to_dirfd` y `to_path` en el "grupo de par" de la distribución de montaje adjunta no-privada-proagación del objeto de montaje indicado por `from_dirfd` y `from_path`.
+: Añade el montaje de destino, indicado por `to_dirfd` y `to_path` y de propagación privada, al grupo de pares de propagación del montaje de origen, indicado por `from_dirfd` y `from_path` y de propagación no privada. Ambos montajes deben estar ya incorporados a la jerarquía.
 
-: A diferencia de otras operaciones `move_mount()`, esta operación no mueve ni adjunta ningún objeto de montaje. En lugar de ello, sólo actualiza los metadatos de objetos de montaje adjuntos. (También, toma nota cuidadosa del pedido de argumentos, el objeto de montaje que está siendo modificado por esta operación es el especificado por `to_dirfd` y `to_path`.)
+: Esta operación solo actualiza los metadatos de los montajes existentes. No mueve ni incorpora ningún objeto de montaje. Es importante respetar el orden de los argumentos porque **el montaje que se modifica es el de destino**, identificado por `to_dirfd` y `to_path`.
 
-: Esto hace posible crear primero un árbol de montaje que consiste sólo en monturas privadas y luego configurar el diseño de propagación deseado después. (Vea la sección "`SHARED` `SUBTREES`" de `mount_namespaces(7)` para más información sobre la propagación de montaje y grupos de pares.)
+: De este modo se puede crear primero un árbol compuesto únicamente por montajes privados y configurar después la propagación deseada. Véase el apartado «SHARED SUBTREES» de `mount_namespaces(7)` para más información sobre propagación y grupos de pares.
 
 `MOVE_MOUNT_BENEATH` (desde Linux 6.5)
 
-: Si el camino indicado por `to_dirfd` y `to_path` es un objeto de montaje existente, en lugar de adjuntar o mover el objeto de montaje indicado por `from_dirfd` y `from_path` en la parte superior de la pila de montaje, adjuntar o moverlo debajo del montaje superior actual en la pila de montaje.
+: Si `to_dirfd` y `to_path` identifican un montaje existente, el objeto de origen indicado por `from_dirfd` y `from_path` se incorpora o se mueve justo debajo del montaje que ocupa la cima de la pila de destino. El montaje superior permanece visible.
 
-: Después de utilizar `MOVE_MOUNT_BENEATH`, es posible a `umount(2)` el montaje superior para revelar el objeto de montaje que se adjuntaba debajo de él anteriormente. Esto permite el reemplazo sin costuras (y atómico) de los árboles de montaje intrincado, que pueden ser utilizados para "acelerar" un árbol de montaje con una versión más reciente.
+: Después de utilizar `MOVE_MOUNT_BENEATH`, se puede desmontar el montaje superior con `umount(2)` para dejar visible el que se colocó debajo. Esto permite sustituir de forma atómica y sin interrupciones árboles de montajes complejos, por ejemplo, para actualizar un árbol a una versión más reciente.
 
-: Esta operación tiene varias restricciones:
+La operación `MOVE_MOUNT_BENEATH` está sujeta a las siguientes restricciones y reglas de propagación.
 
-•
+1. No se puede incorporar un montaje por debajo de la raíz del sistema de archivos con esta operación, incluso si la raíz se estableció con `chroot(2)` o `pivot_root(2)`. Para montar por debajo de la raíz se debe utilizar `pivot_root(2)`.
+2. El destino indicado por `to_dirfd` y `to_path` no puede ser un montaje separado, como los creados con `open_tree(2)` y `OPEN_TREE_CLONE` o con `fsmount(2)`.
+3. Tanto el montaje superior de la pila de destino como su montaje padre deben pertenecer al espacio de nombres de montaje del proceso que llama.
+4. El proceso debe tener privilegios suficientes para desmontar el montaje superior del destino. Así demuestra que está autorizado a dejar visible el montaje subyacente.
+5. Los eventos de propagación que desencadena esta operación de `move_mount()`, descritos en `mount_namespaces(7)`, se calculan tomando como referencia al padre del montaje superior actual de la pila de destino.
+6. El montaje de destino no puede ser un antecesor del montaje de origen en el árbol de montajes.
+7. El montaje de origen no puede tener otros montajes superpuestos. De permitirse, se podrían crear dos montajes en el mismo punto de montaje del mismo padre, lo que el original denomina «shadow mounts».
+8. El padre del montaje superior de destino no puede propagar al propio montaje superior. De hacerlo, `MOVE_MOUNT_BENEATH` propagaría el objeto desde el padre hasta el montaje superior y se frustraría el propósito de colocarlo debajo.
+9. El padre del montaje superior de destino tampoco puede propagar al objeto que se pretende colocar debajo. Se produciría un problema de propagación análogo al del punto anterior, que también impediría conseguir el efecto de `MOVE_MOUNT_BENEATH`.
 
-: Los objetos de montaje no pueden ser acoplados bajo la raíz del sistema de archivos, incluyendo casos en los que la raíz del sistema de archivos fue configurada por `chroot(2)` o `pivot_root(2)`. Para montar debajo de la raíz del sistema de archivos, `pivot_root(2)` debe ser utilizado.
-
-•
-
-: La ruta de destino indicada por `to_dirfd` y `to_path` no debe ser un objeto de montaje separado, como los producidos por `open_tree(2)` con `OPEN_TREE_CLONE` o `fsmount(2)`.
-
-•
-
-: El montaje superior actual de la pila de montaje del camino objetivo y su montaje de padre deben estar en el espacio de nombres del proceso invocante.
-
-•
-
-: El callador debe tener suficientes privilegios para desmontar el montaje superior de la pila de montaje del camino objetivo, para demostrar que tienen privilegios para revelar el montaje subyacente.
-
-•
-
-: Los eventos de propagación de montaje desencadenados por esta operación `move_mount()` (como se describe en `mount_namespaces(7)`) se calculan sobre la base del montaje de los padres del montaje superior actual de la pila de montaje de la ruta de destino.
-
-•
-
-: El montaje del camino objetivo no puede ser un antepasado en el árbol del monte del objeto de montaje fuente.
-
-•
-
-: El objeto de montaje fuente no debe tener sobremontes, de lo contrario sería posible crear "montes sombra" (es decir, dos monturas montadas en el mismo montura de padre en el mismo punto de montaje).
-
-•
-
-: No es posible mover un montaje debajo de un montaje superior si el montaje padre del montaje superior actual se propaga al montaje superior mismo. De lo contrario, `MOVE_MOUNT_BENEATH` haría que el objeto de montaje se propagara al montaje superior del montaje padre, derrotando el propósito de utilizar `MOVE_MOUNT_BENEATH`.
-
-•
-
-: No es posible mover un montaje debajo de un montaje superior si el montaje padre del montaje superior actual se propaga al objeto de montaje que se monta debajo. De lo contrario, esto causaría un problema de propagación similar al punto anterior, también derrotando el propósito de utilizar `MOVE_MOUNT_BENEATH`.
-
-Si `from_dirfd` es un descriptor de fichero de objeto de montaje y `move_mount()` está operando directamente en él, `from_dirfd` permanecerá asociado con el objeto de montaje después de `move_mount()` éxitos, por lo que puede utilizar repetidamente `from_dirfd` con `move_mount(2)` y/o "*`at()`" sistema llama tantas veces como sea necesario.
+Si `from_dirfd` es un descriptor de un objeto de montaje y `move_mount()` opera directamente sobre él, el descriptor sigue asociado al objeto una vez que la llamada termina con éxito. Puede reutilizarse tantas veces como sea necesario con `move_mount(2)`, con llamadas de la familia `*at()` o con ambas.
 
 ## Valor de retorno
 
-En caso de éxito, `move_mount()` devuelve 0. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito, `move_mount()` devuelve 0. En caso de error, devuelve -1 y establece `errno` para indicar la causa.
 
 ## Errores
 
 `EACCES`
 
-: Se niega el permiso de búsqueda para uno de los directorios en el camino prefijo de uno de `from_path` o `to_path`. (Ver también `path_resolution(7)`.)
+: Se denegó el permiso de búsqueda en alguno de los directorios del prefijo de `from_path` o `to_path`. Véase también `path_resolution(7)`.
 
 `EBADF`
 
-: Uno de `from_dirfd` o `to_dirfd` no es un descriptor de archivos válido.
+: `from_dirfd` o `to_dirfd` no es un descriptor de archivo válido.
 
 `EFAULT`
 
-: Uno de `from_path` o `to_path` es `NULL` o un puntero a una ubicación fuera del espacio de dirección accesible del proceso invocante.
+: `from_path` o `to_path` es `NULL` o apunta fuera del espacio de direcciones accesible para el proceso que llama.
 
 `EINVAL`
 
-: Bandera inválida especificada en `flags`.
+: Se especificó un indicador inválido en `flags`.
 
 `EINVAL`
 
-: El camino indicado por `from_dirfd` y `from_path` no es un objeto de montaje.
+: La ruta indicada por `from_dirfd` y `from_path` no identifica un objeto de montaje.
 
 `EINVAL`
 
-: El tipo de objeto de montaje del objeto de montaje fuente y el inodo de destino no son compatibles (es decir, la fuente es un archivo, pero el objetivo es un directorio, o viceversa).
+: El tipo del objeto de montaje de origen es incompatible con el del inodo de destino. El origen es un archivo y el destino un directorio, o viceversa.
 
 `EINVAL`
 
-: El objeto de montaje fuente o el camino de destino no están en el espacio de nombres del proceso invocante (o un espacio de nombres de montaje anónimo del proceso invocante).
+: El objeto de montaje de origen o la ruta de destino se encuentra fuera tanto del espacio de nombres de montaje del proceso que llama como de los espacios de nombres de montaje anónimos de ese proceso.
 
 `EINVAL`
 
-: El montaje de origen del objeto matriz de montaje ha compartido la propagación de montaje, y por lo tanto no se puede mover (como se describe en `mount_namespaces(7)`).
+: El montaje padre del objeto de origen tiene propagación compartida, lo que impide mover el objeto de origen. Véase `mount_namespaces(7)`.
 
 `EINVAL`
 
-: El montaje fuente tiene `MS_UNBINDABLE` monturas infantiles, pero el camino de destino reside en un árbol de montaje con propagación de montaje compartido, lo que de otra manera haría que los monturas inbinables se propagaran (como se describe en `mount_namespaces(7)`).
+: El montaje de origen tiene montajes hijos marcados con `MS_UNBINDABLE` y la ruta de destino pertenece a un árbol con propagación compartida. De permitirse la operación, se propagarían esos montajes no enlazables. Véase `mount_namespaces(7)`.
 
 `EINVAL`
 
-: `MOVE_MOUNT_BENEATH` fue intentado, pero una de las restricciones enumeradas fue violada.
+: Se intentó usar `MOVE_MOUNT_BENEATH` sin cumplir alguna de las restricciones enumeradas anteriormente.
 
 `ELOOP`
 
-: Demasiados enlaces simbólicos encontrados al resolver uno de `from_path` o `to_path`.
+: Se encontraron demasiados enlaces simbólicos al resolver `from_path` o `to_path`.
 
 `ENAMETOOLONG`
 
-: Uno de `from_path` o `to_path` es más largo que `PATH_MAX`.
+: La longitud de `from_path` o `to_path` supera `PATH_MAX`.
 
 `ENOENT`
 
-: No existe un componente de uno de `from_path` o `to_path`.
+: Algún componente de `from_path` o `to_path` no existe.
 
 `ENOENT`
 
-: Uno de `from_path` o `to_path` es una cadena vacía, pero la correspondiente `MOVE_MOUNT_`*****`_EMPTY_PATH`** indicador no se especifica en `flags`.
+: `from_path` o `to_path` es una cadena vacía y falta en `flags` el indicador correspondiente, `MOVE_MOUNT_F_EMPTY_PATH` para el origen o `MOVE_MOUNT_T_EMPTY_PATH` para el destino.
 
 `ENOTDIR`
 
-: Un componente del prefijo de ruta de uno de `from_path` o `to_path` no es un directorio, o uno de `from_path` o `to_path` es relativo y el correspondiente `from_dirfd` o `to_dirfd` es un descriptor de archivos que se refiere a un archivo distinto de un directorio.
+: Algún componente del prefijo de `from_path` o `to_path` no es un directorio, o bien una de las rutas es relativa y el descriptor correspondiente (`from_dirfd` o `to_dirfd`) se refiere a un archivo que no es un directorio.
 
 `ENOMEM`
 
-: El núcleo no pudo asignar suficiente memoria para completar la operación.
+: El núcleo no pudo reservar suficiente memoria para completar la operación.
 
 `EPERM`
 
-: El proceso invocante no tiene la capacidad necesaria `CAP_SYS_ADMIN`.
+: El proceso que llama carece de la capacidad necesaria, `CAP_SYS_ADMIN`.
 
 ## Estándares
 
@@ -225,19 +190,19 @@ Linux 5.2, glibc 2.36.
 
 ## Ejemplos
 
-`move_mount()` se puede utilizar para mover monturas adjuntas como las siguientes:
+Se puede usar `move_mount()` para mover un montaje ya incorporado a la jerarquía.
 
 ```
 move_mount(AT_FDCWD, "/a", AT_FDCWD, "/b", 0);
 ```
 
-Esto movería el objeto de montaje montado en `/a` a `/b`. El procedimiento anterior es funcionalmente equivalente a la siguiente operación de montaje utilizando `mount(2)`:
+Esta llamada trasladaría el montaje de `/a` a `/b`. La siguiente operación con `mount(2)` es funcionalmente equivalente.
 
 ```
 mount("/a", "/b", NULL, MS_MOVE, NULL);
 ```
 
-`move_mount()` también se puede utilizar en conjunción con descriptores de archivos devueltos desde `open_tree(2)` o `open(2)`:
+También se puede usar `move_mount()` con descriptores devueltos por `open_tree(2)` o `open(2)`.
 
 ```
 int fd = open_tree(AT_FDCWD, "/mnt", 0); /* open("/mnt", O_PATH); */
@@ -246,9 +211,9 @@ move_mount(fd, "", AT_FDCWD, "/mnt3", MOVE_MOUNT_F_EMPTY_PATH);
 move_mount(fd, "", AT_FDCWD, "/mnt4", MOVE_MOUNT_F_EMPTY_PATH);
 ```
 
-Esto movería el objeto de montaje montado en `/mnt` a `/mnt2`, luego `/mnt3`, y luego `/mnt4`.
+El montaje situado inicialmente en `/mnt` se movería primero a `/mnt2`, después a `/mnt3` y finalmente a `/mnt4`.
 
-Si el objeto de montaje de origen indicado por `from_dirfd` y `from_path` es un objeto de montaje separado, `move_mount()` se puede utilizar para adjuntarlo a un punto de montaje:
+Si `from_dirfd` y `from_path` identifican un montaje separado, `move_mount()` permite incorporarlo a un punto de montaje.
 
 ```
 int fsfd, mntfd;
@@ -260,20 +225,20 @@ mntfd = fsmount(fsfd, FSMOUNT_CLOEXEC, MOUNT_ATTR_NODEV);
 move_mount(mntfd, "", AT_FDCWD, "/home", MOVE_MOUNT_F_EMPTY_PATH);
 ```
 
-Esto crearía un nuevo contexto de configuración de sistema de archivos para ext4, configurarlo, crear un objeto de montaje desprendido, y luego adjuntarlo a `/home`. El procedimiento anterior es funcionalmente equivalente a la siguiente operación de montaje utilizando `mount(2)`:
+En este ejemplo se crearía un contexto de configuración para un sistema de archivos ext4, se configuraría, se crearía un montaje separado y se incorporaría a `/home`. La siguiente operación con `mount(2)` es funcionalmente equivalente.
 
 ```
 mount("/dev/sda1", "/home", "ext4", MS_NODEV, "user_xattr");
 ```
 
-La misma operación también funciona con monturas desmontadas creadas con `open_tree(2)` con `OPEN_TREE_CLONE`:
+El mismo procedimiento sirve para incorporar montajes de enlace (bind mounts) separados creados con `open_tree(2)` y `OPEN_TREE_CLONE`.
 
 ```
 int mntfd = open_tree(AT_FDCWD, "/home/cyphar", OPEN_TREE_CLONE);
 move_mount(mntfd, "", AT_FDCWD, "/root", MOVE_MOUNT_F_EMPTY_PATH);
 ```
 
-Esto crearía un nuevo bind-mount de `/home/cyphar` como objeto de montaje desmontado, y luego se adjunta a `/root`. El procedimiento anterior es funcionalmente equivalente a la siguiente operación de montaje utilizando `mount(2)`:
+Se crearía un montaje de enlace de `/home/cyphar` como objeto de montaje separado y después se incorporaría a `/root`. La siguiente operación con `mount(2)` es funcionalmente equivalente.
 
 ```
 mount("/home/cyphar", "/root", NULL, MS_BIND, NULL);
