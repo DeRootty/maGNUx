@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (20-12-2026)** [438 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 63 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (20-12-2026)** [439 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 62 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -93,7 +93,7 @@
 | [io_destroy.2](io_destroy.md) | [roff](original/io_destroy.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [io_getevents.2](io_getevents.md) | [roff](original/io_getevents.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [io_setup.2](io_setup.md) | [roff](original/io_setup.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [io_submit.2](io_submit.md) | [roff](original/io_submit.2) | Borrador automático íntegro |
+| [io_submit.2](io_submit.md) | [roff](original/io_submit.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [ioctl.2](ioctl.md) | [roff](original/ioctl.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [ioperm.2](ioperm.md) | [roff](original/ioperm.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [iopl.2](iopl.md) | [roff](original/iopl.2) | Cotejo directo completo por asistente; revisión humana pendiente |

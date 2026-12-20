@@ -1964,7 +1964,15 @@
       "segments": 73,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "ed241970e4c3c4b93be8c68bd9cc19399c9f81278024faac5102b80720ff0f55"
+      "translation_sha256": "9675df36555fa93cf851672a01e5f6847a94d68a9428b021b8c58907e366654c",
+      "previous_translation_sha256": "ed241970e4c3c4b93be8c68bd9cc19399c9f81278024faac5102b80720ff0f55",
+      "direct_review": {
+        "id": "CD-20261220-060",
+        "date": "2026-12-20",
+        "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-060.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2/ioperm.2",

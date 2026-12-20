@@ -1,0 +1,42 @@
+{
+  "id": "CD-20261220-060",
+  "date": "2026-12-20",
+  "baseline_commit": "85b86ceffe13fa48852f35f4a025b9e551db2273",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 439,
+  "pending": 62,
+  "pages": [
+    {
+      "page": "io_submit",
+      "source_path": "man/man2/io_submit.2",
+      "source_sha256": "1e14723e10e65f721b7af58a6efa7dea446929cad7744dcf83a45cc4e78b7482",
+      "source_git_blob": "6674128102cd592eaed3d6c6a6140aaac5405b25",
+      "previous_sha256": "ed241970e4c3c4b93be8c68bd9cc19399c9f81278024faac5102b80720ff0f55",
+      "previous_git_blob": "2f12bfeccfd7d9360967aa9748272ba2a380a352",
+      "translation_sha256": "9675df36555fa93cf851672a01e5f6847a94d68a9428b021b8c58907e366654c",
+      "translation_git_blob": "f44ec32a3f0fc5e6153a1bd495fee44416c27ba3",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "VERSIONS",
+        "STANDARDS",
+        "HISTORY",
+        "SEE ALSO"
+      ],
+      "subsections": [],
+      "source_pre_blocks": 4,
+      "translation_literal_blocks": 4,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261220-060-01",
+      "discrepancy": "El borrador traducía el sondeo como votación, dejaba incompleta la explicación de RWF_NOAPPEND y deformaba la referencia al primer bloque de control.",
+      "correction": "Se aclararon el vector de punteros, las condiciones de finalización, la escritura atómica y los errores de envío. Una nota señala que la introducción del original cita io_setup(3) mientras que Versiones remite a la función homónima io_submit(3)."
+    }
+  ]
+}

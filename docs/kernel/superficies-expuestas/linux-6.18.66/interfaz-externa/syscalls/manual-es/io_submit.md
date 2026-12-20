@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/io_submit.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 20-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-060.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2003, Free Software Foundation, Inc.; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-1.0-or-later](licencias/GPL-1.0-or-later.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/io_submit.2`; SHA-256 `1e14723e10e65f721b7af58a6efa7dea
 
 ## Nombre
 
-`io_submit` - enviar bloques de I/O asincrónicos para el procesamiento
+`io_submit` - enviar bloques de solicitudes de E/S asíncrona para su procesamiento
 
 ## Biblioteca
 
@@ -31,11 +31,11 @@ int syscall(SYS_io_submit, aio_context_t ctx_id,
 
 ## Descripción
 
-`Note`: probablemente desea utilizar la función de envoltura `io_setup(3)` proporcionada por `libaio`; véase `VERSIONS`.
+**Nota de la revisión.** La nota inicial del original recomienda la función `io_setup(3)` de `libaio` y remite al apartado «Versiones». Ese apartado describe la función homónima de la llamada que se documenta aquí, `io_submit(3)`, también citada en «Véase también».
 
-El sistema `io_submit()` llama a las colas `n` I/O a los bloques de solicitud para procesar en el contexto `AIO` `ctx_id`. El argumento `iocbpp` debe ser una matriz de bloques de control `n` `AIO`, que se enviará al contexto `ctx_id`.
+La llamada al sistema `io_submit()` pone en cola `n` bloques de solicitud de entrada y salida (E/S) para que se procesen en el contexto de E/S asíncrona (AIO) identificado por `ctx_id`. El argumento `iocbpp` apunta a un vector de `n` punteros a los bloques de control que se envían a ese contexto.
 
-La estructura `iocb` (I/O bloque de control) definida en `linux/aio_abi.h` define los parámetros que controlan la operación I/O.
+La estructura `iocb` (bloque de control de E/S), definida en `linux/aio_abi.h`, contiene los parámetros de la operación.
 
 ```
 #include <linux/aio_abi.h>
@@ -65,53 +65,51 @@ struct iocb {
 };
 ```
 
-Los campos de esta estructura son los siguientes:
+Los campos de esta estructura se interpretan del modo siguiente.
 
 `aio_data`
 
-: Estos datos se copian en el campo `data` de la estructura `io_event` al finalizar la I/O (ver `io_getevents(2)`).
+: Cuando termina la operación de E/S, estos datos se copian en el campo `data` de la estructura `io_event` (véase `io_getevents(2)`).
 
 `aio_key`
 
-: Este es un campo interno utilizado por el núcleo. No modifique este campo después de una llamada `io_submit()`.
+: Campo de uso interno del núcleo. No debe modificarse después de llamar a `io_submit()`.
 
 `aio_rw_flags`
 
-: Esto define los indicadores R/W pasadas con estructura. Los valores válidos son:
+: Contiene los indicadores de lectura y escritura que se pasan en la estructura. Los valores válidos se describen a continuación.
 
 `RWF_APPEND` (desde Linux 4.16)
 
-: Anexa los datos al final del archivo. Vea la descripción de el indicador del mismo nombre en `pwritev2(2)` así como la descripción de `O_APPEND` en `open(2)`. Se ignora el campo `aio_offset`. El offset del archivo no se cambia.
+: Añade los datos al final del archivo. Se ignora `aio_offset` y la posición actual del archivo permanece intacta. Véanse el indicador del mismo nombre en `pwritev2(2)` y `O_APPEND` en `open(2)`.
 
 `RWF_DSYNC` (desde Linux 4.13)
 
-: Escribe la operación completa según el requisito de la integridad de datos I/O sincronizada. Vea la descripción de el indicador del mismo nombre en `pwritev2(2)` así como la descripción de `O_DSYNC` en `open(2)`.
+: La escritura se considera completa cuando cumple los requisitos de integridad de los datos de la E/S sincronizada. Véanse el indicador del mismo nombre en `pwritev2(2)` y `O_DSYNC` en `open(2)`.
 
 `RWF_HIPRI` (desde Linux 4.13)
 
-: Solicitud de alta prioridad, votación si es posible
+: Solicita una operación de alta prioridad y utiliza sondeo cuando es posible.
 
 `RWF_NOWAIT` (desde Linux 4.14)
 
-: No espere si el I/O bloqueará operaciones como asignaciones de bloques de archivos, el flujo de página sucio, las bloqueos de mutex o un dispositivo de bloqueo congestionado dentro del núcleo. Si se cumplen alguna de estas condiciones, el bloque de control se devuelve inmediatamente con un valor de retorno de `-EAGAIN` en el campo `res` de la estructura `io_event` (ver `io_getevents(2)`).
+: Evita la espera si la E/S tendría que bloquearse, por ejemplo, para asignar bloques al archivo, escribir páginas modificadas en disco, adquirir un mutex o esperar a que se descongestione un dispositivo de bloques en el núcleo. En esos casos, el bloque de control se devuelve de inmediato y el campo `res` de la estructura `io_event` contiene `-EAGAIN` (véase `io_getevents(2)`).
 
 `RWF_SYNC` (desde Linux 4.13)
 
-: Escribe la operación completa según el requisito de la integridad de archivo I/O sincronizada. Vea la descripción de el indicador del mismo nombre en `pwritev2(2)` así como la descripción de `O_SYNC` en `open(2)`.
+: La escritura se considera completa cuando cumple los requisitos de integridad del archivo de la E/S sincronizada. Véanse el indicador del mismo nombre en `pwritev2(2)` y `O_SYNC` en `open(2)`.
 
 `RWF_NOAPPEND` (desde Linux 6.9)
 
-: No hon `O_APPEND` `open(2)` flag. Ver la descripción de `RWF_NOAPPEND` en `pwritev2(2)`.
+: Omite el efecto del indicador `O_APPEND` de `open(2)` para esta operación. Véase `RWF_NOAPPEND` en `pwritev2(2)`.
 
 `RWF_ATOMIC` (desde Linux 6.11)
 
-: Escribe un bloque de datos de tal manera que un escrito nunca se desgarra de la falla de energía o similar. Ver la descripción de `RWF_ATOMIC` en `pwritev2(2)`. Para uso con `IOCB_CMD_PWRITEV`, el límite de vectores superior es `stx_atomic_write_segments_max.` Ver `STATX_WRITE_ATOMIC` y `stx_atomic_write_segments_max` descripción en `statx(2)`.
+: Escribe un bloque de datos de modo que un corte de alimentación o un fallo similar no deje el bloque parcialmente actualizado. Véase `RWF_ATOMIC` en `pwritev2(2)`. Con `IOCB_CMD_PWRITEV`, el número máximo de segmentos del vector viene dado por `stx_atomic_write_segments_max`. Véanse `STATX_WRITE_ATOMIC` y `stx_atomic_write_segments_max` en `statx(2)`.
 
 `aio_lio_opcode`
 
-: Esto define el tipo de I/O a ser realizado por la estructura `iocb`. Los valores válidos se definen por el enum definido en `linux/aio_abi.h`:
-
-:
+: Indica el tipo de operación de E/S que solicita el bloque `iocb`. La siguiente enumeración de `linux/aio_abi.h` define los valores válidos.
 
 ```
 enum {
@@ -137,91 +135,91 @@ enum {
 
 `aio_reqprio`
 
-: Esto define la prioridad de las solicitudes.
+: Prioridad de la solicitud.
 
 `aio_fildes`
 
-: El descriptor de archivos en el que se realizará la operación I/O.
+: Descriptor de archivo sobre el que se realizará la operación de E/S.
 
 `aio_buf`
 
-: Este es el búfer utilizado para transferir datos para una operación de lectura o escritura.
+: Dirección del búfer utilizado para transferir los datos en una lectura o escritura.
 
 `aio_nbytes`
 
-: Este es el tamaño del búfer apuntado por `aio_buf`.
+: Tamaño del búfer al que apunta `aio_buf`.
 
 `aio_offset`
 
-: Este es el desplazamiento del archivo en el que se realizará la operación I/O.
+: Desplazamiento dentro del archivo en el que se realizará la operación de E/S.
 
 `aio_flags`
 
-: Este es el conjunto de indicadores asociadas con la estructura `iocb`. Los valores válidos son:
+: Conjunto de indicadores asociados a la estructura `iocb`. Se admiten los dos valores siguientes.
 
 `IOCB_FLAG_RESFD`
 
-: El control I/O asincrónico debe indicar el descriptor de archivo mencionado en `aio_resfd` al finalizar.
+: Al finalizar la operación de E/S asíncrona, se debe enviar una notificación al descriptor de archivo indicado en `aio_resfd`.
 
 `IOCB_FLAG_IOPRIO` (desde Linux 4.18)
 
-: Interpretar el campo `aio_reqprio` como `IOPRIO_VALUE` definido por `linux/ioprio.h`.
+: Interpreta el campo `aio_reqprio` como un valor `IOPRIO_VALUE` según la definición de `linux/ioprio.h`.
 
 `aio_resfd`
 
-: El descriptor de archivo para indicar en caso de terminación I/O asincrónica.
+: Descriptor de archivo al que se notificará la finalización de la operación de E/S asíncrona.
 
 ## Valor de retorno
 
-En caso de éxito, `io_submit()` devuelve el número de `iocb`s enviados (que puede ser inferior a `n`, o 0 si `n` es cero).
+En caso de éxito, `io_submit()` devuelve el número de bloques `iocb` enviados. La cifra puede ser inferior a `n`. Si `n` vale cero, devuelve cero.
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error, devuelve `-1` y establece `errno` para indicar la causa.
 
 ## Errores
 
 `EAGAIN`
 
-: Hay recursos insuficientes para colar cualquier `iocb`s.
+: No hay recursos suficientes para poner en cola ni un solo bloque `iocb`.
 
 `EBADF`
 
-: El descriptor de archivo especificado en el primer `iocb` es inválido.
+: El descriptor de archivo especificado en el primer bloque `iocb` no es válido.
 
 `EFAULT`
 
-: Una de las estructuras de datos apunta a datos inválidos.
+: Una de las estructuras de datos apunta a datos no válidos.
 
 `EINVAL`
 
-: El contexto `AIO` especificado por `ctx_id` es inválido.
+: El contexto AIO identificado por `ctx_id` no es válido.
 
 `EINVAL`
 
-: `n` es menos que 0.
+: `n` es menor que cero.
 
 `EINVAL`
 
-: La `iocb` a ``iocbpp[0]* no es debidamente inicializada.
+: El bloque de control `*iocbpp[0]` no está correctamente inicializado.
 
 `EINVAL`
 
-: La operación especificada es inválida para el descriptor de archivos en la `iocb`.
+: La operación especificada no es válida para el descriptor de archivo indicado en el bloque `iocb`.
 
 `EINVAL`
 
-: El valor en el campo `aio_reqprio` es inválido.
+: El valor del campo `aio_reqprio` no es válido.
 
 `ENOSYS`
 
-: `io_submit()` no se implementa en esta arquitectura.
+: Esta arquitectura carece de una implementación de `io_submit()`.
 
 `EPERM`
 
-: El campo `aio_reqprio` se establece con la clase `IOPRIO_CLASS_RT`, pero el contexto de presentación no tiene la capacidad `CAP_SYS_ADMIN`.
+: El campo `aio_reqprio` especifica la clase `IOPRIO_CLASS_RT`, pero el contexto desde el que se envía la solicitud carece de la capacidad `CAP_SYS_ADMIN`.
 
 ## Versiones
 
-[*libaio*](https://pagure.io/libaio) proporciona una función de envoltura con el mismo nombre, pero diferente prototipo y valor de retorno. Probablemente desea utilizar ese envoltorio.
+La biblioteca [libaio](https://pagure.io/libaio) proporciona una función del mismo nombre con un prototipo y un valor de retorno diferentes. El manual recomienda utilizar esa función de biblioteca.
 
 ## Estándares
 
