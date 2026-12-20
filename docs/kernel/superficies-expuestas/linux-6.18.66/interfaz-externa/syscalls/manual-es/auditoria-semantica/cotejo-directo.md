@@ -2,7 +2,7 @@
 
 > [Biblioteca española](../README.md) · [Cribado automatizado y correcciones previas](README.md) · [Método de incorporación](../metodo.md)
 
-**20-12-2026. El asistente ha cotejado íntegramente 432 de 501 páginas canónicas (86,23 %). Quedan 69 pendientes.** No equivale a aprobación humana, prueba de comportamiento de Linux 6.18.66 ni auditoría de seguridad. El porcentaje mide la cobertura de este cotejo documental por página; no acredita una certificación individual de equivalencia de cada frase ni ausencia absoluta de errores.
+**20-12-2026. El asistente ha cotejado íntegramente 433 de 501 páginas canónicas (86,43 %). Quedan 68 pendientes.** No equivale a aprobación humana, prueba de comportamiento de Linux 6.18.66 ni auditoría de seguridad. El porcentaje mide la cobertura de este cotejo documental por página; no acredita una certificación individual de equivalencia de cada frase ni ausencia absoluta de errores.
 
 ## Lotes publicados
 
@@ -60,7 +60,8 @@
 | [CD-20261220-050](cotejo-directo-050.md) | 1 | 427 | [Manifiesto SHA-256 y blobs](cotejo-directo-050.json) · [commit](https://github.com/DeRootty/maGNUx/commit/7279bb55aef0720a58b3e5670bc8a0a4d20d50e3) |
 | [CD-20261220-051](cotejo-directo-051.md) | 2 | 429 | [Manifiesto SHA-256 y blobs](cotejo-directo-051.json) · [commit](https://github.com/DeRootty/maGNUx/commit/c5e5a2529d1ea12dcba2e79f9be6e847002fb66c) |
 | [CD-20261220-052](cotejo-directo-052.md) | 1 | 430 | [Manifiesto SHA-256 y blobs](cotejo-directo-052.json) · [commit](https://github.com/DeRootty/maGNUx/commit/e7ef7f6a9fc90bb261980375deec679bf1d211b4) |
-| [CD-20261220-053](cotejo-directo-053.md) | 2 | 432 | [Manifiesto SHA-256 y blobs](cotejo-directo-053.json) |
+| [CD-20261220-053](cotejo-directo-053.md) | 2 | 432 | [Manifiesto SHA-256 y blobs](cotejo-directo-053.json) · [commit](https://github.com/DeRootty/maGNUx/commit/28faedf140f6b05084d6c9e9633d30814288f17c) |
+| [CD-20261220-054](cotejo-directo-054.md) | 1 | 433 | [Manifiesto SHA-256 y blobs](cotejo-directo-054.json) |
 
 ## Continuidad
 

@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (20-12-2026)** [432 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 69 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (20-12-2026)** [433 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 68 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -52,7 +52,7 @@
 | [fcntl.2](fcntl.md) | [roff](original/fcntl.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [flock.2](flock.md) | [roff](original/flock.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [fork.2](fork.md) | [roff](original/fork.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [fsconfig.2](fsconfig.md) | [roff](original/fsconfig.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [fsconfig.2](fsconfig.md) | [roff](original/fsconfig.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [fsmount.2](fsmount.md) | [roff](original/fsmount.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [fsopen.2](fsopen.md) | [roff](original/fsopen.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [fspick.2](fspick.md) | [roff](original/fspick.2) | Cotejo directo completo por asistente, revisión humana pendiente |

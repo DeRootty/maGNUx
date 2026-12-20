@@ -1,0 +1,48 @@
+{
+  "id": "CD-20261220-054",
+  "date": "2026-12-20",
+  "baseline_commit": "28faedf140f6b05084d6c9e9633d30814288f17c",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 433,
+  "pending": 68,
+  "pages": [
+    {
+      "page": "fsconfig",
+      "source_path": "man/man2/fsconfig.2",
+      "source_sha256": "60d15d3ac2cc3a2266d146830853a619465fa40b15ec6a499bf0f7f5420f8b58",
+      "source_git_blob": "6d2c2b575d0444b5edc72b2864387421c2cef2da",
+      "previous_sha256": "555140cbcee0fe4b04e0871d3bacc039971280b789360fa5e17f26541a84f458",
+      "previous_git_blob": "76241b77803c5ea91127a02973257c59ee99ca68",
+      "translation_sha256": "ca033e536c1f0a92cb7f966cefe41e8a91bf1c29e7df0e36b56a2a602b916bc2",
+      "translation_git_blob": "7ceaaa1ae5b42c878546bc08acaa69d52b613978",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "CAVEATS",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "Generic filesystem parameters",
+        "Mount attributes and filesystem parameters",
+        "Filesystem parameter types"
+      ],
+      "source_pre_blocks": 5,
+      "translation_literal_blocks": 5,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261220-054-01",
+      "discrepancy": "El borrador invertía el sentido de «unintuitive», dejaba incompleta la explicación de las rutas vacías y dificultaba entender cuándo se reutiliza una instancia y qué parámetros se ignoran.",
+      "correction": "Se aclararon las órdenes de creación y reconfiguración, las excepciones para ro y rw, los efectos sobre montajes compartidos y la interpretación de aux. Se restituyó la referencia al código fuente del núcleo y se corrigió la advertencia sobre los tipos admitidos por cada controlador."
+    }
+  ]
+}

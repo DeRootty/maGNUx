@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/fsconfig.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 20-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-054.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/fsconfig.2`; SHA-256 `60d15d3ac2cc3a2266d146830853a6194
 
 ## Nombre
 
-`fsconfig` - configurar el contexto del sistema de archivos nuevo o existente
+`fsconfig` - configurar un contexto de sistema de archivos nuevo o existente
 
 ## Biblioteca
 
@@ -30,169 +30,169 @@ int fsconfig(int fd, unsigned int cmd,
 
 ## Descripción
 
-La llamada al sistema `fsconfig()` forma parte de la suite de instalaciones de montaje basadas en archivos descriptores en Linux.
+`fsconfig()` forma parte de las llamadas al sistema de Linux que permiten gestionar montajes mediante descriptores de archivo.
 
-`fsconfig()` sirve para proporcionar parámetros y emitir órdenes sobre el contexto de configuración del sistema de archivos asociado al descriptor `fd`. Los contextos de configuración pueden crearse con `fsopen(2)` o instanciarse a partir de una instancia de sistema de archivos existente mediante `fspick(2)`.
+Con `fsconfig()` se proporcionan parámetros y se dan órdenes al contexto de configuración del sistema de archivos asociado al descriptor `fd`. Se puede crear un contexto con `fsopen(2)` u obtenerlo a partir de una instancia existente mediante `fspick(2)`.
 
-El argumento `cmd` indica el comando a ser emitido. Algunos comandos suministran parámetros al contexto (equivalente a opciones de montaje especificadas con `mount(8)`), mientras que otros son meta-operaciones en el contexto del sistema de archivos. La lista de valores válidos `cmd` son:
+El argumento `cmd` selecciona la orden. Algunas órdenes establecen parámetros equivalentes a las opciones de montaje de `mount(8)`. Otras actúan sobre el propio contexto. Los valores válidos de `cmd` se describen a continuación.
 
 `FSCONFIG_SET_FLAG`
 
-: Establecer el parámetro indicador llamado por `key`. `value` debe ser `NULL`, y `aux` debe ser 0.
+: Activa el indicador identificado por `key`. El argumento `value` debe ser `NULL` y `aux` debe valer `0`.
 
 `FSCONFIG_SET_STRING`
 
-: Establecer el parámetro de cadena llamado por `key` al valor especificado por `value`. `value` puntos a una cadena delimitada null, y `aux` debe ser 0.
+: Asigna al parámetro identificado por `key` la cadena a la que apunta `value`. La cadena debe terminar en un byte nulo y `aux` debe valer `0`.
 
 `FSCONFIG_SET_BINARY`
 
-: Establecer el parámetro blob llamado por `key` al contenido del bloque binario especificado por `value`. `value` puntos al inicio de un blob que es `aux` bytes de longitud.
+: Asigna al parámetro identificado por `key` el contenido de un bloque de datos binarios. El puntero `value` señala el comienzo de un búfer de `aux` bytes.
 
 `FSCONFIG_SET_FD`
 
-: Establecer el parámetro de archivo llamado por `key` a la descripción de archivo abierta a la que se hace referencia por el descriptor de archivo `aux`. `value` debe ser `NULL`.
+: Asigna al parámetro de archivo identificado por `key` la descripción de archivo abierto a la que hace referencia el descriptor `aux`. El argumento `value` debe ser `NULL`.
 
-: También puede utilizar `FSCONFIG_SET_STRING` para parámetros de archivo, con `value` configurado a una cadena delimitada null que contiene una representación base-10 del número descriptor de archivos. Este mecanismo está destinado principalmente a compatibilidad con programas antiguos `mount(2)`, y sólo funciona para parámetros que solo aceptan argumentos descriptores de archivos.
+: Para parámetros de archivo también se puede usar `FSCONFIG_SET_STRING` si `value` apunta a una cadena terminada en un byte nulo que contiene el número del descriptor en base diez. Este mecanismo facilita la compatibilidad con programas antiguos basados en `mount(2)` y solo funciona con parámetros que admiten exclusivamente descriptores de archivo.
 
 `FSCONFIG_SET_PATH`
 
-: Establecer el parámetro ruta llamado por `key` al objeto en una ruta proporcionada, resuelto de una manera similar a `openat(2)`. `value` puntos a una cadena de nombre null-terminated pathname, y `aux` es equivalente al argumento `dirfd` a `openat(2)`. Ver `openat(2)` para una explicación de la necesidad de `FSCONFIG_SET_PATH`.
+: Asigna al parámetro de ruta identificado por `key` el objeto que se obtiene al resolver la ruta de forma similar a `openat(2)`. El puntero `value` señala una cadena de ruta terminada en un byte nulo. El argumento `aux` equivale a `dirfd` en `openat(2)`. Véase `openat(2)` para entender la utilidad de `FSCONFIG_SET_PATH`.
 
-: También puede utilizar `FSCONFIG_SET_STRING` para parámetros de ruta, cuyo comportamiento es equivalente a `FSCONFIG_SET_PATH` con `aux` configurado a `AT_FDCWD`.
+: Para parámetros de ruta también se puede utilizar `FSCONFIG_SET_STRING`. Su efecto equivale al de `FSCONFIG_SET_PATH` con `aux` igual a `AT_FDCWD`.
 
 `FSCONFIG_SET_PATH_EMPTY`
 
-: Como con `FSCONFIG_SET_PATH`, excepto que si `value` es una cadena vacía, el descriptor de archivos especificado por `aux` se opera directamente y puede ser cualquier tipo de archivo (no sólo un directorio). Esto es equivalente al comportamiento de `AT_EMPTY_PATH` con la mayoría "`at()" system calls. If `aux* es `AT_FDCWD`, el parámetro se establecerá en el directorio de trabajo actual del proceso invocante.
+: Funciona como `FSCONFIG_SET_PATH`, con una salvedad. Si `value` apunta a una cadena vacía, se opera directamente sobre el descriptor indicado por `aux`, que puede referirse a cualquier tipo de archivo, incluidos los directorios. Este comportamiento equivale al de `AT_EMPTY_PATH` en la mayoría de las llamadas `*at()`. Si la cadena está vacía y `aux` vale `AT_FDCWD`, se asigna al parámetro el directorio de trabajo actual del proceso invocante.
 
 `FSCONFIG_CMD_CREATE`
 
-: Este comando instruye al controlador del sistema de archivos para instantáneaizar una instancia del sistema de archivos en el núcleo con los parámetros especificados en el contexto de configuración del sistema de archivos. `key` y `value` deben ser `NULL`, y `aux` debe ser 0.
+: Ordena al controlador que cree en el núcleo una instancia del sistema de archivos con los parámetros del contexto. Los argumentos `key` y `value` deben ser `NULL` y `aux` debe valer `0`.
 
-: Este comando sólo se puede emitir una vez en la vida de un contexto del sistema de archivos. Si la operación tiene éxito, el contexto del sistema de archivos asociado con descriptor de archivos `fd` ahora hace referencia a la instancia del sistema de archivos creado, y se coloca en un modo especial "aguardante-montaje" que permite utilizar `fsmount(2)` para crear un objeto de montaje de la instancia del sistema de archivos. Si la operación falla, en la mayoría de los casos el contexto del sistema de archivos se coloca en un modo fallido y no puede utilizarse para otras operaciones `fsconfig()` (aunque todavía puede recuperar mensajes de diagnóstico a través de la interfaz de recuperación de mensajes, como se describe en la subsección correspondiente de `fsopen(2)`).
+: Solo se puede dar esta orden una vez durante la vida del contexto. Si tiene éxito, el contexto asociado a `fd` pasa a hacer referencia a la instancia creada y queda a la espera del montaje. En ese estado, `fsmount(2)` permite crear un objeto de montaje a partir de la instancia. Si la operación falla, en la mayoría de los casos el contexto queda en estado de fallo y ya no admite más operaciones de `fsconfig()`. Aun así, se pueden recuperar mensajes de diagnóstico mediante la interfaz descrita en `fsopen(2)`.
 
-: Este comando sólo puede ser emitido contra contextos de configuración de sistemas de archivos creados con `fsopen(2)`. Para crear una instancia de sistema de archivos, el proceso invocante debe tener la capacidad `CAP_SYS_ADMIN`.
+: La orden solo se admite en contextos creados con `fsopen(2)`. Para crear una instancia, el proceso invocante necesita la capacidad `CAP_SYS_ADMIN`.
 
-: Una cosa importante de la que tener conciencia es que el núcleo Linux `silently` reutilizar las instancias extant filesystem dependiendo del tipo de sistema de archivos y los parámetros configurados (cada controlador de sistema de archivos tiene su propia política para cómo se reutilizan las instancias del sistema de archivos). `FSCONFIG_CMD_CREATE` puede, de hecho, ser una referencia a una instancia extant filesystem en el kernel. (Para referencia, este comportamiento también se aplica a `mount(2)`.)
+: Según el tipo de sistema de archivos y los parámetros configurados, el núcleo puede reutilizar una instancia existente sin avisar. Cada controlador aplica su propia política de reutilización. Por tanto, la instancia que se obtiene con `FSCONFIG_CMD_CREATE` puede ser una referencia a una instancia que ya existía en el núcleo. Esto también sucede con `mount(2)`.
 
-: Un efecto secundario de este comportamiento es que si se reutiliza una instancia extant filesystem, todos los parámetros configurados para este contexto de configuración del sistema de archivos son ignorados silenciosamente (con la excepción de los parámetros `ro` y `rw` flag; si el estado de el indicador sólo lectura en la instancia extant del sistema de archivos y el contexto de configuración del sistema de archivos no coinciden, esta operación devolverá `EBUSY`). Esto también significa que los comandos `FSCONFIG_CMD_RECONFIGURE` emitidos contra la instancia "creada" del sistema de archivos también afectarán a cualquier objeto de montaje asociado con la instancia extant filesystem.
+: Si se reutiliza una instancia, el núcleo ignora sin avisar **todos los parámetros configurados en el contexto**, salvo los indicadores `ro` y `rw`. Si el estado de solo lectura de la instancia existente difiere del solicitado en el contexto, la operación falla con `EBUSY`. Además, las órdenes `FSCONFIG_CMD_RECONFIGURE` que se apliquen a la instancia obtenida afectarán a todos los objetos de montaje asociados a esa instancia.
 
-: Los programas que necesitan para asegurar que creen una nueva instancia del sistema de archivos con parámetros específicos (en particular, los parámetros relacionados con la seguridad como `acl` para habilitar `POSIX` ACLs—como se describe en `acl(5)`) deben utilizar `FSCONFIG_CMD_CREATE_EXCL` en lugar.
+: Los programas que deban garantizar la creación de una instancia nueva con parámetros concretos deben usar `FSCONFIG_CMD_CREATE_EXCL`. Esto es especialmente importante para parámetros de seguridad como `acl`, que activa las listas de control de acceso POSIX descritas en `acl(5)`.
 
 `FSCONFIG_CMD_CREATE_EXCL` (desde Linux 6.6)
 
-: Como con `FSCONFIG_CMD_CREATE`, excepto que el núcleo está instruido para no reutilizar las instancias extant filesystem. Si la operación se vería obligada a reutilizar una instancia extant filesystem, esta operación devolverá `EBUSY` en lugar.
+: Funciona como `FSCONFIG_CMD_CREATE`, pero prohíbe al núcleo reutilizar instancias existentes. Si la única posibilidad fuera reutilizar una instancia, la operación fallaría con `EBUSY`.
 
-: Como resultado (a diferencia de `FSCONFIG_CMD_CREATE`), si esta operación tiene éxito entonces el proceso invocante puede estar seguro de que todos los parámetros configurados con éxito con `fsconfig()` se aplicarán en realidad a la instancia creadora del sistema de archivos.
+: Por tanto, si la orden tiene éxito, el proceso invocante tiene la garantía de que se aplicarán a la instancia creada todos los parámetros que haya configurado correctamente con `fsconfig()`.
 
 `FSCONFIG_CMD_RECONFIGURE`
 
-: Este comando instruye al controlador del sistema de archivos para aplicar los parámetros especificados en el contexto de configuración del sistema de archivos al ejemplo extant filesystem referenciado por el contexto de configuración del sistema de archivos. `key` y `value` debe ser `NULL`, y `aux` debe ser 0.
+: Ordena al controlador que aplique los parámetros del contexto a la instancia existente a la que este hace referencia. Los argumentos `key` y `value` deben ser `NULL` y `aux` debe valer `0`.
 
-: Esto se pretende principalmente para usar con `fspick(2)`, pero también puede ser utilizado para modificar los parámetros de una instancia del sistema de archivos después de `FSCONFIG_CMD_CREATE` fue utilizado para crearlo y se creó un objeto de montaje usando `fsmount(2)`. Para reconfigurar una instancia extant del sistema de archivos, el proceso invocante debe tener la capacidad `CAP_SYS_ADMIN`.
+: Se utiliza principalmente con `fspick(2)`. También puede modificar los parámetros de una instancia tras crearla con `FSCONFIG_CMD_CREATE` y crear un objeto de montaje con `fsmount(2)`. Para reconfigurar una instancia, el proceso invocante necesita la capacidad `CAP_SYS_ADMIN`.
 
-: Si la operación tiene éxito, el contexto del sistema de archivos se reajusta pero permanece en modo de reconfiguración y por lo tanto puede ser reutilizado para comandos posteriores `FSCONFIG_CMD_RECONFIGURE`. Si la operación falla, en la mayoría de los casos el contexto del sistema de archivos se coloca en un modo fallido y no puede ser utilizado para ninguna otra operación `fsconfig()` (aunque puede todavía recuperar mensajes de diagnóstico a través de la interfaz de recuperación de mensaje, como se describe en la subsección correspondiente de `fsopen(2)`).
+: Si la operación tiene éxito, el contexto se reinicia y permanece en modo de reconfiguración. Se puede reutilizar para otras órdenes `FSCONFIG_CMD_RECONFIGURE`. Si la operación falla, en la mayoría de los casos el contexto queda en estado de fallo y ya no admite más operaciones de `fsconfig()`. Aun así, se pueden recuperar mensajes de diagnóstico mediante la interfaz descrita en `fsopen(2)`.
 
-Los parámetros especificados con `FSCONFIG_SET_`*\ no surtan efecto hasta que se emita un comando `FSCONFIG_CMD_CREATE` o `FSCONFIG_CMD_RECONFIGURE`** correspondiente.
+Los parámetros establecidos mediante `FSCONFIG_SET_*` solo surten efecto cuando se da la orden correspondiente de creación (`FSCONFIG_CMD_CREATE`) o reconfiguración (`FSCONFIG_CMD_RECONFIGURE`).
 
 ## Valor de retorno
 
-En caso de éxito, `fsconfig()` devuelve 0. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito, `fsconfig()` devuelve `0`. En caso de error, devuelve `-1` y establece `errno` para indicar la causa.
 
 ## Errores
 
-Si se produce un error, el controlador del sistema de archivos puede proporcionar información adicional sobre el error a través de la interfaz de recuperación de mensajes para contextos de configuración de sistemas de archivos. Esta información adicional puede recuperarse en cualquier momento llamando a `read(2)` en el contexto de instancia del sistema de archivos referenciado por el descriptor de archivos `fd`. (Vea la subsección "Interfase de recuperación de mensajes" en `fsopen(2)` para más detalles en el formato de mensaje.)
+Si se produce un error, el controlador puede proporcionar información adicional mediante la interfaz de recuperación de mensajes del contexto. Se puede consultar en cualquier momento con `read(2)` sobre el descriptor `fd` que hace referencia a la instancia o al contexto de configuración. Véase «Interfaz de recuperación de mensajes» en `fsopen(2)` para conocer el formato de los mensajes.
 
-Incluso después de que se produzca un error, el contexto de configuración del sistema de archivos no se invalida, por lo que todavía puede utilizarse con otros comandos `fsconfig()`. Esto significa que los usuarios pueden probar el soporte para parámetros del sistema de archivos en una base por parámetro, y ajustar los parámetros que desean establecer.
+Por regla general, un error no invalida el contexto de configuración y este sigue admitiendo otras órdenes de `fsconfig()`. Así se puede comprobar qué parámetros admite el sistema de archivos, uno por uno, y ajustar la selección. Ténganse en cuenta las excepciones descritas en las órdenes de creación y reconfiguración.
 
-Los valores de error que se indican a continuación son el resultado de errores independientes tipo filesystem. Cada tipo de sistema de archivos puede tener sus propios errores especiales y su propio comportamiento especial.
-
-`EACCES`
-
-: No se puede buscar un componente de un camino proporcionado como parámetro de ruta. (Ver también `path_resolution(7)`.)
+Los errores siguientes son independientes del tipo de sistema de archivos. Cada tipo puede tener errores y comportamientos propios. Para más detalles, consúltese el código fuente del núcleo de Linux.
 
 `EACCES`
 
-: `FSCONFIG_CMD_CREATE` fue intentado para un sistema de archivos sólo lectura sin especificar el parámetro de indicador '`ro`'.
+: Faltaba permiso de búsqueda en un componente de la ruta proporcionada como parámetro. Véase también `path_resolution(7)`.
 
 `EACCES`
 
-: Un parámetro de dispositivo de bloque especificado se encuentra en un sistema de archivos montado con la opción `MS_NODEV`.
+: Se intentó ejecutar `FSCONFIG_CMD_CREATE` para un sistema de archivos de solo lectura sin indicar `ro`.
+
+`EACCES`
+
+: El dispositivo de bloques indicado como parámetro se encuentra en un sistema de archivos montado con la opción `MS_NODEV`.
 
 `EBADF`
 
-: El descriptor de archivos dado por `fd` (o posiblemente por `aux`, dependiendo del comando) es inválido.
+: El descriptor indicado por `fd` o, según la orden, por `aux`, no es válido.
 
 `EBUSY`
 
-: El contexto del sistema de archivos asociado con `fd` está en el estado equivocado para el comando dado.
+: El estado del contexto asociado a `fd` no permite ejecutar la orden indicada.
 
 `EBUSY`
 
-: La instancia del sistema de archivos no puede ser reconfigurada como sólo lectura con `FSCONFIG_CMD_RECONFIGURE` porque algunos programas todavía mantienen los archivos abiertos para la escritura.
+: `FSCONFIG_CMD_RECONFIGURE` no puede pasar la instancia a modo de solo lectura porque algunos programas aún mantienen archivos abiertos para escritura.
 
 `EBUSY`
 
-: Se solicitó una nueva instancia de sistema de archivos con `FSCONFIG_CMD_CREATE_EXCL` pero ya existía una superbloque coincidente.
+: Se solicitó una instancia nueva mediante `FSCONFIG_CMD_CREATE_EXCL`, pero ya existía un superbloque coincidente.
 
 `EFAULT`
 
-: Uno de los argumentos apunta a una ubicación fuera del espacio de dirección accesible del proceso invocante.
+: Uno de los punteros apunta fuera del espacio de direcciones accesible para el proceso invocante.
 
 `EINVAL`
 
-: `fd` no se refiere a un contexto de configuración de sistema de archivos o instancia de sistema de archivos.
+: `fd` no hace referencia a un contexto de configuración ni a una instancia de un sistema de archivos.
 
 `EINVAL`
 
-: Uno de los valores de `key`, `value`, y/o `aux` fueron fijados a un valor no cero cuando `cmd` requirió que sean cero (o `NULL`).
+: Uno o varios de los argumentos `key`, `value` y `aux` tenían un valor distinto de cero o de `NULL` cuando `cmd` exigía el valor nulo correspondiente.
 
 `EINVAL`
 
-: El parámetro llamado `key` no se puede configurar utilizando el tipo especificado con `cmd`.
+: El parámetro identificado por `key` no admite el tipo especificado en `cmd`.
 
 `EINVAL`
 
-: Uno de los parámetros de origen se refiere a una superbloque inválida.
+: Uno de los parámetros de origen hacía referencia a un superbloque no válido.
 
 `ELOOP`
 
-: Demasiados enlaces encontrados durante la resolución de patítulo de un argumento de ruta.
+: Se encontraron demasiados enlaces al resolver una ruta.
 
 `ENAMETOOLONG`
 
-: Un argumento de ruta fue más largo que `PATH_MAX`.
+: La longitud de una ruta superaba `PATH_MAX`.
 
 `ENOENT`
 
-: Un argumento de trayectoria tenía un componente inexistente.
+: Un componente de la ruta no existía.
 
 `ENOENT`
 
-: Un argumento de ruta es una cadena vacía, pero `cmd` no es `FSCONFIG_SET_PATH_EMPTY`.
+: Se proporcionó una cadena vacía como ruta y `cmd` era distinto de `FSCONFIG_SET_PATH_EMPTY`.
 
 `ENOMEM`
 
-: El núcleo no pudo asignar suficiente memoria para completar la operación.
+: El núcleo no pudo reservar suficiente memoria para completar la operación.
 
 `ENOTBLK`
 
-: El parámetro llamado por `key` debe ser un dispositivo de bloque, pero el valor del parámetro proporcionado no era un dispositivo de bloque.
+: El parámetro identificado por `key` requiere un dispositivo de bloques y el valor proporcionado no corresponde a uno.
 
 `ENOTDIR`
 
-: Un componente del prefijo de ruta de un argumento de ruta no era un directorio.
+: Un componente del prefijo de la ruta no era un directorio.
 
 `EOPNOTSUPP`
 
-: El comando dado por `cmd` no es válido.
+: La orden indicada en `cmd` no es válida.
 
 `ENXIO`
 
-: El mayor número de un parámetro de dispositivo de bloques está fuera de rango.
+: El número mayor del dispositivo de bloques indicado como parámetro está fuera del intervalo permitido.
 
 `EPERM`
 
-: El comando dado por `cmd` fue `FSCONFIG_CMD_CREATE`, `FSCONFIG_CMD_CREATE_EXCL`, o `FSCONFIG_CMD_RECONFIGURE`, pero el proceso invocante no tiene la capacidad necesaria `CAP_SYS_ADMIN`.
+: El proceso invocante carece de la capacidad `CAP_SYS_ADMIN` necesaria para ejecutar la orden solicitada, ya sea `FSCONFIG_CMD_CREATE`, `FSCONFIG_CMD_CREATE_EXCL` o `FSCONFIG_CMD_RECONFIGURE`.
 
 ## Estándares
 
@@ -206,57 +206,57 @@ Linux 5.2. glibc 2.36.
 
 ### Parámetros genéricos del sistema de archivos
 
-Cada controlador de sistema de archivos es responsable de analizar la mayoría de los parámetros especificados con `fsconfig()`, lo que significa que los sistemas de archivos individuales pueden tener comportamientos muy diferentes cuando se encuentran con los parámetros del mismo nombre. En general, no debe asumir que el comportamiento de `fsconfig()` al especificar un parámetro a un tipo de sistema de archivos se corresponda con el comportamiento del mismo parámetro con un tipo de sistema de archivos diferente.
+Cada controlador interpreta la mayoría de los parámetros que recibe mediante `fsconfig()`. Un mismo nombre de parámetro puede dar lugar a comportamientos muy distintos según el tipo de sistema de archivos. En general, no debe suponerse que su efecto sea el mismo en dos tipos diferentes.
 
-Sin embargo, los siguientes parámetros genéricos se aplican a todos los sistemas de archivos y tienen un comportamiento unificado. Se establecen utilizando el comando `FSCONFIG_SET_`*** listado.
+Los siguientes parámetros genéricos se comportan igual en todos los sistemas de archivos. Para cada uno se indica la orden `FSCONFIG_SET_*` que permite establecerlo.
 
 `ro` y `rw` (`FSCONFIG_SET_FLAG`)
 
-: Configure si la instancia del sistema de archivos es sólo lectura.
+: Determinan si la instancia funciona en modo de solo lectura o de lectura y escritura.
 
 `dirsync` (`FSCONFIG_SET_FLAG`)
 
-: Haga cambios de directorio en este ejemplo de sistema de archivos sincronizados.
+: Hace que las modificaciones de los directorios de esta instancia se realicen de forma síncrona.
 
 `sync` y `async` (`FSCONFIG_SET_FLAG`)
 
-: Configure si escribe en este ejemplo del sistema de archivos se hará sincronizado (como si el indicador `O_SYNC` a `open(2)` se especificó para todos los archivos se abre en este caso del sistema de archivos).
+: Determinan si las escrituras en la instancia son síncronas. El modo síncrono equivale a especificar `O_SYNC` en `open(2)` cada vez que se abre un archivo en esa instancia.
 
 `lazytime` y `nolazytime` (`FSCONFIG_SET_FLAG`)
 
-: Configure si reducir las actualizaciones en disco de los tiempostamps inode en esta instancia del sistema de archivos (como se describe en la sección `MS_LAZYTIME` de `mount(2)`).
+: Determinan si se reduce la frecuencia con que se actualizan en disco las marcas de tiempo de los inodos de esta instancia. Véase `MS_LAZYTIME` en `mount(2)`.
 
 `mand` y `nomand` (`FSCONFIG_SET_FLAG`)
 
-: Configure si la instancia del sistema de archivos debe permitir el bloqueo obligatorio. Desde Linux 5.15, el bloqueo obligatorio ha sido deprecado y establecer esta indicador es un no-op.
+: Determinan si la instancia permite el bloqueo obligatorio. Desde Linux 5.15, el bloqueo obligatorio se considera obsoleto y establecer este indicador no tiene efecto.
 
 `source` (`FSCONFIG_SET_STRING`)
 
-: Este parámetro es equivalente al parámetro `source` que se pasa a `mount(2)` para el mismo tipo de sistema de archivos, y es generalmente el nombre de ruta de un dispositivo de bloque que contiene el sistema de archivos. Este parámetro sólo puede ser fijado una vez por transacción contextual de configuración del sistema de archivos.
+: Equivale al argumento `source` de `mount(2)` para el mismo tipo de sistema de archivos. Suele ser la ruta del dispositivo de bloques que contiene el sistema de archivos. Solo se puede establecer una vez por transacción del contexto de configuración.
 
-Además, cualquier parámetro de sistema de archivos asociado con Linux Security Modules (LSMs) también es genérico con respecto al sistema de archivos subyacente. Vea la documentación para el `LSM` que desea configurar para más detalles.
+Los parámetros asociados a los módulos de seguridad de Linux (LSM) también son genéricos respecto al sistema de archivos subyacente. Consúltese la documentación del módulo que se desee configurar.
 
-### Atributos de montaje y parámetros de sistema de archivos
+### Atributos de montaje y parámetros del sistema de archivos
 
-Algunos parámetros del sistema de archivos (tradicionalmente asociados con opciones de estilo `mount(8)`) tienen un atributo de montaje de hermano con comportamiento superficialmente similar al de la cara de usuario.
+Algunos parámetros del sistema de archivos, tradicionalmente asociados a opciones de `mount(8)`, tienen un atributo de montaje análogo cuyo efecto puede parecer similar al usuario.
 
-Para una descripción de la distinción entre atributos de montaje y parámetros de sistema de archivos, vea la subsección "Atributos de montaje y parámetros de sistema de archivos" de `mount_setattr(2)`.
+El apartado «Atributos de montaje y parámetros del sistema de archivos» de `mount_setattr(2)` explica la distinción.
 
 ## Advertencias
 
-### Tipos de parámetro del sistema de archivos
+### Tipos de parámetros del sistema de archivos
 
-Como resultado de que cada controlador de sistema de archivos sea responsable de analizar la mayoría de los parámetros especificados con `fsconfig()`, algunos controladores de sistema de archivos pueden tener un comportamiento intuitivo con respecto a los comandos `FSCONFIG_SET_`*** se permite configurar un parámetro dado.
+Como cada controlador interpreta la mayoría de los parámetros de `fsconfig()`, a veces resulta poco intuitivo determinar qué órdenes `FSCONFIG_SET_*` admite para un parámetro concreto.
 
-Para que los parámetros del sistema de archivos sean compatibles con `mount(2)`, deben ser parseables como cadenas; esto casi universalmente significa que `FSCONFIG_SET_STRING` también puede ser utilizado para configurarlos. Sin embargo, otros comandos `FSCONFIG_SET_`*** deben ser seleccionados por cada parser de parámetro del controlador de sistema de archivos.
+Para mantener la compatibilidad con `mount(2)`, los parámetros deben poder interpretarse como cadenas. Por ello, casi siempre se pueden configurar con `FSCONFIG_SET_STRING`. El analizador de parámetros de cada controlador debe admitir expresamente las demás órdenes `FSCONFIG_SET_*`.
 
-Una de las instancias más visibles de esta inconsistencia es que muchos sistemas de archivos no admiten configurar parámetros de ruta con `FSCONFIG_SET_PATH` (a pesar del nombre), lo que puede llevar a errores un tanto confusos `EINVAL`. (Por ejemplo, el parámetro genérico `source`, que suele ser una ruta, sólo puede configurarse con `FSCONFIG_SET_STRING`.)
+Muchos sistemas de archivos no permiten configurar parámetros de ruta mediante `FSCONFIG_SET_PATH`, pese al nombre de la orden. Esto puede provocar errores `EINVAL` difíciles de interpretar. Por ejemplo, el parámetro genérico `source` suele ser una ruta, pero solo se puede configurar con `FSCONFIG_SET_STRING`.
 
-Al escribir programas que utilizan `fsconfig()` para configurar parámetros con comandos distintos de `FSCONFIG_SET_STRING`, los usuarios deben verificar que los comandos `FSCONFIG_SET_`*** utilizados para configurar cada parámetro son compatibles con el controlador correspondiente del sistema de archivos.
+Si un programa utiliza órdenes distintas de `FSCONFIG_SET_STRING`, compruebe que el controlador correspondiente admite la orden `FSCONFIG_SET_*` elegida para cada parámetro.
 
 ## Ejemplos
 
-Para ilustrar los diferentes tipos de indicadores que se pueden configurar con `fsconfig()`, aquí se encuentran algunos ejemplos de algunos sistemas de archivos diferentes que se están creando:
+Estos ejemplos de creación de sistemas de archivos muestran distintos tipos de indicadores y parámetros que se pueden configurar con `fsconfig()`.
 
 ```
 int fsfd, mntfd;
@@ -277,7 +277,7 @@ mntfd = fsmount(fsfd, FSMOUNT_CLOEXEC, MOUNT_ATTR_NOSUID);
 move_mount(mntfd, "", AT_FDCWD, "/mnt", MOVE_MOUNT_F_EMPTY_PATH);
 ```
 
-Por lo general, especificar el mismo parámetro llamado por `key` varias veces con `fsconfig()` hace que el valor del parámetro sea reemplazado. Sin embargo, algunos sistemas de archivos pueden tener un comportamiento único:
+Por lo general, si se especifica varias veces el mismo parámetro `key` mediante `fsconfig()`, el nuevo valor sustituye al anterior. Algunos sistemas de archivos se comportan de otra manera. En este ejemplo, cada uso de `lowerdir+` añade un directorio a la pila de capas inferiores.
 
 ```
 
@@ -296,7 +296,7 @@ mntfd = fsmount(fsfd, FSMOUNT_CLOEXEC, 0);
 move_mount(mntfd, "", AT_FDCWD, "/mnt", MOVE_MOUNT_F_EMPTY_PATH);
 ```
 
-Y aquí hay un ejemplo de cómo `fspick(2)` se puede utilizar con `fsconfig()` para reconfigurar los parámetros de una instancia extant filesystem apegado a `/proc`:
+El siguiente ejemplo combina `fspick(2)` y `fsconfig()` para reconfigurar una instancia existente del sistema de archivos montado en `/proc`.
 
 ```
 int fsfd = fspick(AT_FDCWD, "/proc", FSPICK_CLOEXEC);
