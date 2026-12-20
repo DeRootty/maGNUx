@@ -1,0 +1,49 @@
+{
+  "id": "CD-20261220-057",
+  "date": "2026-12-20",
+  "baseline_commit": "4e6f0960a9ef582fab09dbd2cea56bee20837281",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 436,
+  "pending": 65,
+  "pages": [
+    {
+      "page": "getrlimit",
+      "source_path": "man/man2/getrlimit.2",
+      "source_sha256": "750761e8315e53e5489f37ad0f11703359b063c9b08ea35f26218223a46aa586",
+      "source_git_blob": "ea5e9fac89d6651cf47470c0f0b3bcea5ce7383c",
+      "previous_sha256": "339f21972887e61d95d46a3a343927cc131b70bc5aae50d65ffbd848ab7eac6f",
+      "previous_git_blob": "69cf9f3ce5ed2a16ddfc93364f91b042a92f401a",
+      "translation_sha256": "aba7b45f3eff6487db06fc9c9082ff3c080ccba3cf6a1d0b699e78d9f1e0eb84",
+      "translation_git_blob": "20fdfd5275f7bfd2647eaa06af5eaf3386c026b0",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "ATTRIBUTES",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "BUGS",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "prlimit()",
+        "C library/kernel ABI differences",
+        "Representation of \\[dq]large\\[dq] resource limit values on 32-bit platforms"
+      ],
+      "source_pre_blocks": 10,
+      "translation_literal_blocks": 10,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261220-057-01",
+      "discrepancy": "El borrador mezclaba los identificadores de usuario y grupo en la comprobación de permisos de prlimit(), omitía la dirección del redondeo de límites de memoria y confundía las señales encoladas con consultas.",
+      "correction": "Se separaron los requisitos de capacidad y de coincidencia de credenciales. Se aclararon los límites blando y duro, el cómputo de memoria y tiempo de CPU, la seguridad multihilo y las diferencias entre la biblioteca de C y la ABI del núcleo."
+    }
+  ]
+}

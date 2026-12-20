@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (20-12-2026)** [435 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 66 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (20-12-2026)** [436 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 65 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -75,7 +75,7 @@
 | [getpriority.2](getpriority.md) | [roff](original/getpriority.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [getrandom.2](getrandom.md) | [roff](original/getrandom.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [getresuid.2](getresuid.md) | [roff](original/getresuid.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [getrlimit.2](getrlimit.md) | [roff](original/getrlimit.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
+| [getrlimit.2](getrlimit.md) | [roff](original/getrlimit.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [getrusage.2](getrusage.md) | [roff](original/getrusage.2) | Borrador automático íntegro |
 | [getsid.2](getsid.md) | [roff](original/getsid.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [getsockname.2](getsockname.md) | [roff](original/getsockname.2) | Cotejo directo completo por asistente; revisión humana pendiente |
