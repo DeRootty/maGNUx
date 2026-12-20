@@ -1,0 +1,49 @@
+{
+  "id": "CD-20261220-045",
+  "date": "2026-12-20",
+  "baseline_commit": "90299f6868b346358b8a6456e931f2d2e1fd474c",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 421,
+  "pending": 80,
+  "pages": [
+    {
+      "page": "access",
+      "source_path": "man/man2/access.2",
+      "source_sha256": "4595940e5099710ba678c8bc3444e199c06ccf70b439e748af032d5be277dd79",
+      "source_git_blob": "af738d1c7402892af80598670039631900608d15",
+      "previous_sha256": "a90c50d7e4e79c6458ec1bb5cfbe0bc2e248f04ec48593d92ad121f6c72cd50b",
+      "previous_git_blob": "46c9f3295cefa0204b5b2b0df3a5a25246acc03a",
+      "translation_sha256": "797afb8f890388b5d79e5f5ca371e40f9a4fb29811ffe16a45f3bfd94be2dd21",
+      "translation_git_blob": "ea0ad32dd38287c159c63832b18d89d884ed4e73",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "VERSIONS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "BUGS",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "faccessat()",
+        "faccessat2()",
+        "C library/kernel differences",
+        "glibc notes"
+      ],
+      "source_pre_blocks": 7,
+      "translation_literal_blocks": 7,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261220-045-01",
+      "discrepancy": "El borrador decía que access() «se desentiende» del enlace simbólico e invertía el efecto de AT_SYMLINK_NOFOLLOW. Se perdía el motivo para consultar los permisos del usuario que invocó un programa setuid.",
+      "correction": "Se aclararon el seguimiento del enlace, los identificadores reales y efectivos, las capacidades y la comprobación de todos los permisos solicitados. Se distinguieron los tres argumentos de la llamada faccessat() de la interfaz de glibc y del soporte de flags en faccessat2(). Se recuperaron la advertencia sobre el intervalo entre comprobación y apertura, las condiciones de búsqueda, la traducción de UID en NFS y los límites históricos de ACL, X_OK y MS_NOEXEC."
+    }
+  ]
+}
