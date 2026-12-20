@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (20-12-2026)** [421 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 80 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (20-12-2026)** [422 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 79 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -15,7 +15,7 @@
 | [access.2](access.md) | [roff](original/access.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [acct.2](acct.md) | [roff](original/acct.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [add_key.2](add_key.md) | [roff](original/add_key.2) | Cotejo directo completo por asistente, revisión humana pendiente |
-| [adjtimex.2](adjtimex.md) | [roff](original/adjtimex.2) | Borrador automático íntegro |
+| [adjtimex.2](adjtimex.md) | [roff](original/adjtimex.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [alarm.2](alarm.md) | [roff](original/alarm.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [arch_prctl.2](arch_prctl.md) | [roff](original/arch_prctl.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [bdflush.2](bdflush.md) | [roff](original/bdflush.2) | Cotejo directo completo por asistente; revisión humana pendiente |

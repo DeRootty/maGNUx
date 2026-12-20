@@ -1,0 +1,45 @@
+{
+  "id": "CD-20261220-046",
+  "date": "2026-12-20",
+  "baseline_commit": "c7612342476033a0d6f64093fd6845fb863a4f73",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 422,
+  "pending": 79,
+  "pages": [
+    {
+      "page": "adjtimex",
+      "source_path": "man/man2/adjtimex.2",
+      "source_sha256": "dda568d436016a32e5b40c84439123d7c004194729d9f99fc78e6a9fe1940e0a",
+      "source_git_blob": "3547ea49b360fcc276cc21a2c23b86e68b4df67c",
+      "previous_sha256": "6d6a2c4f5529d422ddb91705137c7c9df4289f7b62f2c0d0e8b413b615490e3d",
+      "previous_git_blob": "3074038a92d4b1b7fa355d43735707e07d65ca21",
+      "translation_sha256": "e8309cb0342d5a3237ec08ca91174cee5d2bd345756b19f1baf679cee56ca37c",
+      "translation_git_blob": "75a4050d16bb888afa67eab33701c9586afcaa88",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "ATTRIBUTES",
+        "STANDARDS",
+        "NOTES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "clock_adjtime ()",
+        "ntp_adjtime ()"
+      ],
+      "source_pre_blocks": 6,
+      "translation_literal_blocks": 6,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261220-046-01",
+      "discrepancy": "El borrador traducía tick como «garrapata», confundía los bits modificables con bits «estables» y perdía el requisito de escritura de EFAULT. También confundía la conexión en caliente con la velocidad del dispositivo.",
+      "correction": "Se aclararon la escala de frecuencia, la resolución, los segundos intercalares, las cuatro condiciones de TIME_ERROR y la capacidad CAP_SYS_TIME. Se separaron el estado del reloj y el fallo de la llamada, y se precisaron los equivalentes MOD_ de la función de biblioteca."
+    }
+  ]
+}
