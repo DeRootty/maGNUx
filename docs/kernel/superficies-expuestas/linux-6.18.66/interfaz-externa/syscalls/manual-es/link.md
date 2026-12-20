@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/link.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 20-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-063.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 1992, Drew Eckhardt <drew@cs.colorado.edu>; Copyright 1993, Ian Jackson <iwj10@cus.cam.ac.uk>; Copyright 2006-2014, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/link.2`; SHA-256 `6ce7a25af4baf728f554a0d6e711600ec5f09
 
 ## Nombre
 
-`link, linkat` - hacer un nuevo nombre para un archivo
+`link, linkat` - crear un nombre adicional para un archivo
 
 ## Biblioteca
 
@@ -36,9 +36,7 @@ int linkat(int olddirfd, const char *oldpath,
            int newdirfd, const char *newpath, int flags);
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
-
-`linkat()`:
+Macros de prueba de características que requiere glibc para `linkat()` (véase `feature_test_macros(7)`). Desde glibc 2.10 se requiere `_POSIX_C_SOURCE >= 200809L`. En versiones anteriores se requería `_ATFILE_SOURCE`.
 
 ```
 
@@ -54,35 +52,33 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 ## Descripción
 
-`link()` crea un nuevo enlace (también conocido como un enlace duro) a un archivo existente.
+`link()` crea un enlace físico (también llamado enlace duro) a un archivo existente.
 
-Si `newpath` existe, no será sobrescrito.
+Si `newpath` ya existe, la llamada no lo sobrescribe.
 
-Este nuevo nombre puede ser utilizado exactamente como el antiguo para cualquier operación; ambos nombres se refieren al mismo archivo (y así tienen los mismos permisos y la propiedad) y es imposible decir cuál nombre era el "original".
+El nuevo nombre se puede utilizar igual que el anterior en cualquier operación. Ambos nombres designan el mismo archivo y, por tanto, comparten los permisos y la titularidad. No es posible distinguir cuál de los dos nombres era el original.
 
 ### `linkat()`
 
-La llamada al sistema `linkat()` funciona exactamente de la misma manera que `link()`, excepto por las diferencias descritas aquí.
+La llamada al sistema `linkat()` funciona igual que `link()`, con las diferencias que se describen a continuación.
 
-Si el nombre de ruta dado en `oldpath` es relativo, entonces se interpreta en relación con el directorio a que se refiere el descriptor de ficheros `olddirfd` (en vez de relativo al directorio de trabajo actual del proceso invocante, como lo hace `link()` para un nombre de ruta relativo).
+Si `oldpath` es una ruta relativa, `linkat()` la interpreta con respecto al directorio identificado por el descriptor `olddirfd`. En cambio, `link()` toma como referencia para las rutas relativas el directorio de trabajo actual del proceso invocante.
 
-Si `oldpath` es relativa y `olddirfd` es el valor especial `AT_FDCWD`, entonces `oldpath` se interpreta en relación con el directorio de trabajo actual del proceso invocante (como `link()`).
+Si `oldpath` es relativa y `olddirfd` tiene el valor especial `AT_FDCWD`, la ruta se interpreta con respecto al directorio de trabajo actual del proceso invocante, como en `link()`.
 
-Si `oldpath` es absoluta, entonces `olddirfd` es ignorado.
+Si `oldpath` es absoluta, se ignora `olddirfd`.
 
-La interpretación de `newpath` es como `oldpath`, excepto que un nombre de ruta relativo se interpreta en relación con el directorio a que se refiere el descriptor de fichero `newdirfd`.
+Para `newpath` se aplican las mismas reglas, con `newdirfd` como descriptor del directorio de referencia para las rutas relativas.
 
-Los siguientes valores pueden ser combinado mediante OR bit a bit en `flags`:
+En `flags` se pueden combinar los siguientes indicadores mediante una operación OR bit a bit.
 
 `AT_EMPTY_PATH` (desde Linux 2.6.39)
 
-: Si `oldpath` es una cadena vacía, crear un enlace al archivo referenciado por `olddirfd` (que puede haber sido obtenida usando el `open(2)` `O_PATH` indicador). En este caso, `olddirfd` puede referirse a cualquier tipo de archivo excepto un directorio. Esto generalmente no funcionará si el archivo tiene un recuento de enlace de cero (archivos creados con `O_TMPFILE` y sin `O_EXCL` es una excepción). El callador debe tener el `CAP_DAC_READ_SEARCH` la capacidad para utilizar esta indicador. Esta indicador es específica para Linux; definir `_GNU_SOURCE` para obtener su definición.
+: Si `oldpath` es una cadena vacía, se crea un enlace al archivo al que hace referencia `olddirfd`. Este descriptor puede haberse obtenido mediante `open(2)` con el indicador `O_PATH`. En este caso, `olddirfd` puede referirse a cualquier tipo de archivo salvo a un directorio. Por lo general, la operación no funciona si el contador de enlaces del archivo vale cero. Una excepción son los archivos creados con `O_TMPFILE` sin `O_EXCL`. Para utilizar este indicador, el proceso invocante debe tener la capacidad `CAP_DAC_READ_SEARCH`. El indicador es específico de Linux. Para obtener su definición hay que definir `_GNU_SOURCE`.
 
 `AT_SYMLINK_FOLLOW` (desde Linux 2.6.18)
 
-: Por defecto, `linkat()`, no dereference `oldpath` si es un enlace simbólico (como `link()`). La indicador `AT_SYMLINK_FOLLOW` puede ser especificada en `flags` para que `oldpath` sea dereferida si es un enlace simbólico. Si se monta procfs, esto se puede utilizar como una alternativa a `AT_EMPTY_PATH`, como esta:
-
-:
+: Por defecto, si `oldpath` designa un enlace simbólico, `linkat()` crea un enlace físico al propio enlace simbólico, igual que `link()`. Si se incluye `AT_SYMLINK_FOLLOW` en `flags`, la llamada sigue el enlace simbólico y crea el enlace físico a su destino. Si `procfs` está montado, esta opción puede utilizarse como alternativa a `AT_EMPTY_PATH` del siguiente modo.
 
 ```
 linkat(AT_FDCWD, "/proc/self/fd/<fd>", newdirfd,
@@ -91,23 +87,23 @@ linkat(AT_FDCWD, "/proc/self/fd/<fd>", newdirfd,
     
 ```
 
-Antes de Linux 2.6.18, el argumento `flags` no se utilizó, y tuvo que ser especificado como 0.
+Antes de Linux 2.6.18, el argumento `flags` no se utilizaba y debía valer `0`.
 
-Vea `openat(2)` para una explicación de la necesidad de `linkat()`.
+Véase `openat(2)` para entender la utilidad de `linkat()`.
 
 ## Valor de retorno
 
-En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito, ambas llamadas devuelven cero. En caso de error, devuelven `-1` y establecen `errno` para indicar la causa.
 
 ## Errores
 
 `EACCES`
 
-: Se niega el acceso a la guía que contiene `newpath`, o se deniega el permiso de búsqueda para uno de los directorios en el prefijo de ruta `oldpath` o `newpath`. (Ver también `path_resolution(7)`.)
+: Se denegó el permiso de escritura en el directorio que contendría la entrada `newpath` o el permiso de búsqueda en alguno de los directorios del prefijo de `oldpath` o `newpath`. Véase también `path_resolution(7)`.
 
 `EDQUOT`
 
-: La cuota de bloques de disco del usuario en el sistema de archivos se ha agotado.
+: El usuario ha agotado su cuota de bloques de disco en el sistema de archivos.
 
 `EEXIST`
 
@@ -115,136 +111,136 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `EFAULT`
 
-: `oldpath` o `newpath` puntos fuera de su espacio de dirección accesible.
+: `oldpath` o `newpath` apunta fuera del espacio de direcciones accesible para el proceso.
 
 `EIO`
 
-: Se produjo un error de I/O.
+: Se produjo un error de entrada o salida.
 
 `ELOOP`
 
-: Se encontraron demasiados enlaces simbólicos en la resolución `oldpath` o `newpath`.
+: Se encontraron demasiados enlaces simbólicos al resolver `oldpath` o `newpath`.
 
 `EMLINK`
 
-: El archivo a que se refiere `oldpath` ya tiene el número máximo de enlaces a él. Por ejemplo, en un sistema de archivos `ext4(5)` que no emplea la función `dir_index`, el límite en el número de enlaces duros a un archivo es 65,000; en `btrfs(5)`, el límite es 65,535 links.
+: El archivo al que hace referencia `oldpath` ya tiene el número máximo de enlaces. Por ejemplo, en un sistema de archivos `ext4(5)` sin la característica `dir_index`, el límite es de 65 000 enlaces físicos por archivo. En `btrfs(5)` es de 65 535.
 
 `ENAMETOOLONG`
 
-: `oldpath` o `newpath` era demasiado largo.
+: La ruta `oldpath` o `newpath` era demasiado larga.
 
 `ENOENT`
 
-: Un componente de directorio en `oldpath` o `newpath` no existe o es un enlace simbólico colgando.
+: Algún componente de directorio de `oldpath` o `newpath` no existe o es un enlace simbólico cuyo destino no existe.
 
 `ENOMEM`
 
-: La memoria del núcleo insuficiente estaba disponible.
+: El núcleo no disponía de suficiente memoria.
 
 `ENOSPC`
 
-: El dispositivo que contiene el archivo no tiene espacio para la nueva entrada del directorio.
+: El dispositivo que contiene el archivo carece de espacio para la nueva entrada de directorio.
 
 `ENOTDIR`
 
-: Un componente utilizado como directorio en `oldpath` o `newpath` no es, de hecho, un directorio.
+: Algún componente de `oldpath` o `newpath` que debía ser un directorio es de otro tipo.
 
 `EPERM`
 
-: `oldpath` es un directorio.
+: `oldpath` designa un directorio.
 
 `EPERM`
 
-: El sistema de archivos que contiene `oldpath` y `newpath` no admite la creación de enlaces duros.
+: El sistema de archivos que contiene `oldpath` y `newpath` no admite la creación de enlaces físicos.
 
 `EPERM` (desde Linux 3.6)
 
-: El callador no tiene permiso para crear un enlace duro con este archivo (ver la descripción de `/proc/sys/fs/protected_hardlinks` en `proc_sys_fs(5)`).
+: El proceso invocante carece de permiso para crear un enlace físico a este archivo. Véase la descripción de `/proc/sys/fs/protected_hardlinks` en `proc_sys_fs(5)`.
 
 `EPERM`
 
-: `oldpath` está marcada inmutable o solo anexa. (Ver `FS_IOC_SETFLAGS(2const)`.)
+: El archivo indicado por `oldpath` está marcado como inmutable o solo permite añadir datos al final. Véase `FS_IOC_SETFLAGS(2const)`.
 
 `EROFS`
 
-: El archivo está en un sistema de archivos sólo lectura.
+: El archivo reside en un sistema de archivos de solo lectura.
 
 `EXDEV`
 
-: `oldpath` y `newpath` no están en el mismo sistema de archivos montados. (Linux permite montar un sistema de archivos en múltiples puntos, pero `link()` no funciona en diferentes montajes, incluso si el mismo sistema de archivos está montado en ambos.)
+: `oldpath` y `newpath` pertenecen a montajes distintos. Linux permite montar un sistema de archivos en varios puntos, pero `link()` no puede crear enlaces entre montajes distintos, aunque en ambos esté montado el mismo sistema de archivos.
 
-Los siguientes errores adicionales pueden ocurrir para `linkat()`:
+En `linkat()` también pueden producirse los siguientes errores.
 
 `EBADF`
 
-: `oldpath` (`newpath`) es relativo pero `olddirfd` (`newdirfd`) no es `AT_FDCWD` ni un descriptor de fichero válido.
+: `oldpath` es relativa y `olddirfd` no es `AT_FDCWD` ni un descriptor válido, o se da la misma situación con `newpath` y `newdirfd`.
 
 `EINVAL`
 
-: Se especificó un valor de indicador inválida en `flags`.
+: Se especificó un indicador no válido en `flags`.
 
 `ENOENT`
 
-: `AT_EMPTY_PATH` fue especificado en `flags`, pero el callador no tenía la capacidad `CAP_DAC_READ_SEARCH`.
+: Se indicó `AT_EMPTY_PATH` en `flags`, pero el proceso invocante carecía de la capacidad `CAP_DAC_READ_SEARCH`.
 
 `ENOENT`
 
-: Se intentó conectarse al archivo `/proc/self/fd/NN` correspondiente a un descriptor de archivos creado con
-
-:
+: Se intentó crear un enlace a través de la entrada `/proc/self/fd/NN` correspondiente a un descriptor obtenido mediante la siguiente llamada.
 
 ```
 open(path, O_TMPFILE | O_EXCL, mode);
     
 ```
 
-: Vea `open(2)`.
+: Véase `open(2)`.
 
 `ENOENT`
 
-: Se intentó conectar a un archivo `/proc/self/fd/NN` correspondiente a un archivo que se ha eliminado.
+: Se intentó crear un enlace a través de una entrada `/proc/self/fd/NN` correspondiente a un archivo que ya se había eliminado.
 
 `ENOENT`
 
-: `oldpath` es un nombre relativo y `olddirfd` se refiere a un directorio que se ha eliminado, o `newpath` es un nombre relativo y `newdirfd` se refiere a un directorio que se ha borrado.
+: `oldpath` es relativa y `olddirfd` hace referencia a un directorio eliminado, o `newpath` es relativa y `newdirfd` hace referencia a un directorio eliminado.
 
 `ENOTDIR`
 
-: `oldpath` es relativa y `olddirfd` es un descriptor de archivos que se refiere a un archivo distinto de un directorio; o similar para `newpath` y `newdirfd`
+: `oldpath` es relativa y `olddirfd` es un descriptor válido que hace referencia a un archivo que no es un directorio, o se da la misma situación con `newpath` y `newdirfd`.
 
 `EPERM`
 
-: `AT_EMPTY_PATH` fue especificado en `flags`, `oldpath` es una cadena vacía, y `olddirfd` se refiere a un directorio.
+: Se indicó `AT_EMPTY_PATH` en `flags`, `oldpath` es una cadena vacía y `olddirfd` hace referencia a un directorio.
 
 ## Versiones
 
-`POSIX.1`-2001 dice que `link()` debe dereferir `oldpath` si es un enlace simbólico. Sin embargo, como Linux 2.0, Linux no lo hace: si `oldpath` es un enlace simbólico, entonces `newpath` se crea como un enlace (hard) al mismo fichero simbólico (es decir, `newpath` se convierte en un enlace simbólico al mismo archivo que `oldpath` se refiere a la implementación). `POSIX.1`-2008 cambia la especificación de `link()`, haciendo que sea dependiente de la implementación ya sea `oldpath` es dereferido si es un enlace simbólico. Para un control preciso sobre el tratamiento de enlaces simbólicos al crear un enlace, use `linkat()`.
+POSIX.1-2001 establecía que `link()` debía seguir el enlace simbólico si `oldpath` designaba uno. Desde Linux 2.0, Linux crea en `newpath` un enlace físico al propio archivo de enlace simbólico. Así, ambos nombres designan el mismo enlace simbólico. Otras implementaciones se comportan como Linux.
+
+POSIX.1-2008 modificó la especificación de `link()` y dejó a cada implementación la decisión de seguir o no el enlace simbólico indicado por `oldpath`. Para controlar de forma explícita cómo se tratan los enlaces simbólicos al crear un enlace, utilice `linkat()`.
 
 ### glibc
 
-En los núcleos más antiguos donde `linkat()` no está disponible, la función de envoltura glibc se remonta al uso de `link()`, a menos que se especifique el `AT_SYMLINK_FOLLOW`. Cuando `oldpath` y `newpath` son nombres de ruta relativos, glibc construye los nombres de ruta basados en los enlaces simbólicos en `/proc/self/fd` que corresponden a los argumentos `olddirfd` y `newdirfd`.
+En núcleos antiguos que carecen de `linkat()`, la función de glibc recurre a `link()`, salvo que se haya especificado `AT_SYMLINK_FOLLOW`. Cuando `oldpath` y `newpath` son relativas, glibc construye las rutas a partir de los enlaces simbólicos de `/proc/self/fd` que corresponden a `olddirfd` y `newdirfd`.
 
 ## Estándares
 
-`POSIX.1`-2024.
+POSIX.1-2024.
 
 ## Historia
 
 `link()`
 
-: 4.3BSD, SVr4, `POSIX.1`-1988 (pero véase `VERSIONS`).
+: 4.3BSD, SVr4, POSIX.1-1988 (véase Versiones).
 
 `linkat()`
 
-: `POSIX.1`-2008, glibc 2.4, Linux 2.6.16.
+: POSIX.1-2008, glibc 2.4, Linux 2.6.16.
 
 ## Notas
 
-Enlaces difíciles, como creado por `link()`, no pueden abarcar sistemas de archivos. Utilice `symlink(2)` si esto es necesario.
+Los enlaces físicos que crea `link()` no pueden atravesar los límites de un sistema de archivos. Si necesita enlazar archivos entre sistemas de archivos distintos, utilice `symlink(2)`.
 
 ## Fallos
 
-En `NFS` filesystems, el código de devolución puede estar mal en caso de que el servidor `NFS` realice la creación de enlaces y muere antes de que pueda decirlo. Utilice `stat(2)` para averiguar si el enlace fue creado.
+En NFS, el código de retorno puede ser incorrecto si el servidor crea el enlace y falla antes de comunicarlo. Utilice `stat(2)` para comprobar si se creó el enlace.
 
 ## Véase también
 

@@ -1,0 +1,47 @@
+{
+  "id": "CD-20261220-063",
+  "date": "2026-12-20",
+  "baseline_commit": "2a912941de926e3101e03e283c386d295e04a1ac",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 442,
+  "pending": 59,
+  "pages": [
+    {
+      "page": "link",
+      "source_path": "man/man2/link.2",
+      "source_sha256": "6ce7a25af4baf728f554a0d6e711600ec5f0946a5068c8f2116e2013f2397885",
+      "source_git_blob": "c0a4969845ff522ce75c3ebdabba0e6e7302cbc6",
+      "previous_sha256": "65dc84a96a86921243f65ca2f570797849b8255063a120fba7e633f0b6ab387b",
+      "previous_git_blob": "06e109cd26bc34b24140e3478f7ea9f6d3c82bf8",
+      "translation_sha256": "ced1ee911f8d463394454c51923839eed83f2b15231ad6858cddc1db8dc5a698",
+      "translation_git_blob": "1d45a12f3e01c6cbd048224cbe00b84856f7b5f5",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "VERSIONS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "BUGS",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "linkat()",
+        "glibc"
+      ],
+      "source_pre_blocks": 7,
+      "translation_literal_blocks": 7,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261220-063-01",
+      "discrepancy": "El borrador traducía los enlaces físicos como «enlaces difíciles», omitía el permiso de escritura en EACCES y dejaba ambiguo el tratamiento del enlace simbólico de origen.",
+      "correction": "Se aclararon la resolución de rutas relativas, los permisos de directorio, el efecto de AT_SYMLINK_FOLLOW y la restricción entre montajes distintos del mismo sistema de archivos."
+    }
+  ]
+}
