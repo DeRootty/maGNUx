@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/futex_waitv.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 20-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-056.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [MIT](licencias/MIT.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/futex_waitv.2`; SHA-256 `9e09adfbc1848842d28625e1584531
 
 ## Nombre
 
-futex_waitv - esperar a `FUTEX_WAKE` operación en un vector de futexes
+`futex_waitv` - esperar una operación `FUTEX_WAKE` en un vector de futex
 
 ## Biblioteca
 
@@ -47,25 +47,21 @@ struct futex_waitv {
 
 ## Descripción
 
-Implementa la operación `FUTEX_WAIT_MULTIPLE`, análoga a una atómica sincrónica paralela `FUTEX_WAIT(2const)` o `FUTEX_WAIT_PRIVATE` en hasta `FUTEX_WAITV_MAX` futex palabras. Para una descripción general de futexes, vea `futex(7)`; para una descripción de la interfaz general, véase `futex(2)`; para minutiae general de futex esperando, vea la página anterior.
+`futex_waitv()` implementa la operación `FUTEX_WAIT_MULTIPLE`. Equivale a realizar de forma síncrona, atómica y en paralelo una espera de tipo `FUTEX_WAIT(2const)` o `FUTEX_WAIT_PRIVATE` sobre un máximo de `FUTEX_WAITV_MAX` palabras futex. Véase `futex(7)` para una introducción a los futex, `futex(2)` para la interfaz general y `FUTEX_WAIT(2const)` para los detalles de la espera.
 
-Esta operación prueba que los valores de futex palabras `waiters`[].`uaddr[0]` todavía contienen los valores esperados respectivos `waiters`[].`val`, y si es así, duerme esperando una operación `FUTEX_WAKE(2const)` en cualquiera de las palabras futex, y devuelve el índice de `a` camarero cuyo futex fue despertado.
+Para cada entrada `i` del vector `waiters`, la llamada comprueba que la palabra futex situada en la dirección indicada por `waiters[i].uaddr` aún contiene el valor esperado `waiters[i].val`. Si todos los valores coinciden, el hilo se bloquea hasta que una operación `FUTEX_WAKE(2const)` lo despierte en cualquiera de esas palabras. La llamada devuelve el índice de una de las entradas cuya palabra provocó el despertar.
 
-Si el hilo comienza a dormir, se considera un camarero en todas las palabras dadas futex. Si alguno de los valores futex no coinciden con sus respectivos `waiters`[].`val`, la llamada falla inmediatamente con el error `EAGAIN`.
+Cuando el hilo se bloquea, queda a la espera en todas las palabras futex del vector. Si al comprobar los valores hay al menos uno que no coincide con su correspondiente `waiters[i].val`, la llamada falla de inmediato con `EAGAIN`.
 
-Si `timeout` es `NULL`, la llamada bloquea indefinidamente. De lo contrario, ``timeout especifica un plazo medido contra reloj de reloj de reloj de reloj de reloj de reloj*. Este intervalo se completará hasta la granularidad del reloj del sistema, y está garantizado que no expirará temprano.
+Si `timeout` es `NULL`, la espera no tiene límite de tiempo. En caso contrario, `*timeout` especifica un instante límite absoluto según el reloj indicado por `clockid`. El intervalo se redondea hacia arriba a la resolución del reloj del sistema, de modo que el plazo nunca vence antes del instante especificado.
 
-Se admiten los siguientes relojes:
+Se admiten los relojes `CLOCK_MONOTONIC` y `CLOCK_REALTIME`.
 
-`CLOCK_MONOTONIC`
-
-`CLOCK_REALTIME`
-
-Las palabras de Futex para monitorear son dadas por `struct futex_waitv`, cuyos campos son análogos a los parámetros `FUTEX_WAIT(2const)`, excepto `.__reserved` debe ser 0 y `.flags` debe contener exactamente un indicador de tamaño, ORed con algunas otras indicadores.
+Cada estructura `struct futex_waitv` identifica una palabra que se va a vigilar. Sus campos son análogos a los argumentos de `FUTEX_WAIT(2const)`. El campo `.__reserved` debe valer `0`. El campo `.flags` de cada entrada debe incluir exactamente un indicador de tamaño, que puede combinarse con otros indicadores mediante una operación OR bit a bit. El argumento global `flags` de la llamada debe valer `0`.
 
 `FUTEX2_SIZE_U32`
 
-: `.val` y `.uaddr[]` son enteros de 32 bits sin signo.
+: El valor esperado `.val` y las palabras en la dirección indicada por `.uaddr` se interpretan como enteros sin signo de 32 bits.
 
 `FUTEX2_SIZE_U8`
 
@@ -73,97 +69,99 @@ Las palabras de Futex para monitorear son dadas por `struct futex_waitv`, cuyos 
 
 `FUTEX2_SIZE_U64`
 
-: Estas se definen, pero no se admiten (`EINVAL`).
+: Estos indicadores están definidos, pero la operación no admite esos tamaños y devuelve el error `EINVAL`.
 
 `FUTEX2_NUMA`
 
-: El futex palabra es seguido por otra palabra del mismo tamaño (`.uaddr` puntos `uint`N`_t[2]` más que `uint`N`_t`. La palabra es dada por `.uaddr[1]`), que puede ser `FUTEX_NO_NODE` (todos los bits) o un `NUMA` Nodo número.
+: A la palabra futex le sigue otra palabra del mismo tamaño. La dirección de `.uaddr` corresponde a un vector `uintN_t[2]` en lugar de a un único `uintN_t`. El segundo elemento, que el manual denota por `.uaddr[1]`, es la palabra NUMA. Puede contener `FUTEX_NO_NODE` (todos los bits a uno) o el número de un nodo NUMA.
 
-: Si la palabra `NUMA` es `FUTEX_NO_NODE`, el número de nodo del procesador en el que ejecuta la síscall está escrito a ella. (Excepto que en una condición `EINVAL` o `EFAULT`, esto sucede a todos los camareros cuyo `.flags` tienen `FUTEX2_NUMA` set.)
+: Si la palabra NUMA contiene `FUTEX_NO_NODE`, el núcleo escribe en ella el número del nodo del procesador que ejecuta la llamada. Salvo en caso de `EINVAL` o `EFAULT`, esta regla se aplica a todas las entradas cuyo campo `.flags` incluye `FUTEX2_NUMA`.
 
-: Los futexes se colocan en el nodo `NUMA` dado por la palabra `NUMA`. Los futexes sin esta indicador se colocan en un nodo aleatorio.
+: El núcleo sitúa cada futex en el nodo indicado por su palabra NUMA. Si se omite este indicador, el núcleo elige un nodo al azar.
 
 `FUTEX2_PRIVATE`
 
-: Por defecto, futex es compartido (como `FUTEX_WAIT(2const)`), y puede ser accedido por múltiples procesos; esta indicador espera en una palabra privada futex, donde todos los usuarios deben utilizar el mismo mapa de memoria virtual (como `FUTEX_WAIT_PRIVATE`; esto significa que son parte del mismo proceso). Privado futexes son más rápidos que los compartidos.
+: Por defecto, el futex es compartido, como en `FUTEX_WAIT(2const)`, y varios procesos pueden acceder a él. Con este indicador se espera sobre una palabra futex privada, como en `FUTEX_WAIT_PRIVATE`. Todos los que la utilizan deben compartir el mismo mapa de memoria virtual, lo que normalmente significa que pertenecen al mismo proceso. Los futex privados son más rápidos que los compartidos.
 
-Los programas deben asignar a `.uaddr` lanzando un puntero a `uintptr_t`.
+Para asignar una dirección a `.uaddr`, el programa debe convertir el puntero al tipo `uintptr_t`.
 
 ## Valor de retorno
 
-Devuelve un índice a una entrada arbitraria en `waiters` correspondiente a algunos despertador-up futex. Esto no implica información sobre otros camareros.
+En caso de éxito, la llamada devuelve el índice de una entrada cualquiera de `waiters` correspondiente a un futex que haya provocado un despertar. El índice devuelto no permite deducir qué ha ocurrido con las demás entradas.
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error, devuelve `-1` y establece `errno` para indicar la causa.
 
 ## Errores
 
 `EFAULT`
 
-: `waiters` puntos fuera del espacio de dirección accesible.
+: `waiters` apunta fuera del espacio de direcciones accesible.
 
 `EFAULT`
 
-: `timeout` no es `NULL` y puntos fuera del espacio de dirección accesible.
+: `timeout` es distinto de `NULL` y apunta fuera del espacio de direcciones accesible.
 
 `EFAULT`
 
-: Cualquier `waiters`[].`uaddr` puntos de campo fuera del espacio de dirección accesible.
+: Algún campo `waiters[i].uaddr` indica una dirección fuera del espacio de direcciones accesible.
 
 `EINVAL`
 
-: Cualquier campo `waiters`[].`uaddr` no apunta a un objeto válido, es decir, la dirección no se alinea adecuadamente para el especificado `FUTEX2_SIZE_`*****.**
+: Algún campo `waiters[i].uaddr` indica una dirección que no cumple la alineación exigida por el tamaño `FUTEX2_SIZE_*` especificado.
 
 `EINVAL`
 
-: `flags` no era 0.
+: El argumento global `flags` es distinto de `0`.
 
 `EINVAL`
 
-: `n` no estaba en el rango [`1`, `FUTEX_WAITV_MAX`].
+: El número de entradas `n` está fuera del intervalo cerrado `[1, FUTEX_WAITV_MAX]`.
 
 `EINVAL`
 
-: `timeout` no era `NULL` y `clockid` no era un reloj válido.
+: `timeout` es distinto de `NULL` y `clockid` no identifica un reloj válido.
 
 `EINVAL`
 
-: ``timeout es denormal (antes de la epoca o `tv_nsec`* no en el rango [`0`, `999'999'999`]).
+: El valor de `*timeout` no está normalizado. El instante es anterior al origen del reloj o `tv_nsec` está fuera del intervalo cerrado `[0, 999'999'999]`.
 
 `EINVAL`
 
-: Cualquier campo `waiters`[].`flags` contiene un indicador desconocida.
+: Algún campo `waiters[i].flags` contiene un indicador desconocido.
 
 `EINVAL`
 
-: Cualquier campo `waiters`[].`flags` no contiene exactamente un indicador de tamaño, o contiene una no soportada.
+: Algún campo `waiters[i].flags` no contiene exactamente un indicador de tamaño o especifica un tamaño no admitido.
 
 `EINVAL`
 
-: Cualquier campo `waiters`[].`__reserved` no es 0.
+: Algún campo `waiters[i].__reserved` es distinto de `0`.
 
 `EINVAL`
 
-: Cualquier campo `waiters`[].`value` tiene más bits que permitidos que los indicadores de tamaño.
+: El valor esperado de alguna entrada, `waiters[i].val`, tiene bits a uno fuera del ancho permitido por el indicador de tamaño.
 
 `EINVAL`
 
-: `FUTEX2_NUMA` fue establecido en `waiters`[].`flags`, y la palabra `NUMA` (que es el mismo tamaño que la palabra futex) es demasiado pequeña para contener el índice más alto posible de un dominio `NUMA` (por ejemplo, `FUTEX2_SIZE_U8` y hay al menos 255 posible `NUMA` dominios).
+: Se ha indicado `FUTEX2_NUMA` en `waiters[i].flags` y la palabra NUMA, del mismo tamaño que la palabra futex, no puede representar el índice máximo posible de un dominio NUMA. El original pone como ejemplo `FUTEX2_SIZE_U8` con al menos 255 dominios NUMA posibles.
 
 `EINVAL`
 
-: `FUTEX2_NUMA` fue establecido en `waiters`[].`flags`, y la palabra `NUMA` es mayor que el máximo posible `NUMA` nodo y no `FUTEX_NO_NODE`.
+: Se ha indicado `FUTEX2_NUMA` en `waiters[i].flags` y el valor de la palabra NUMA supera el número máximo posible de nodo NUMA y es distinto de `FUTEX_NO_NODE`.
 
 `ETIMEDOUT`
 
-: El tiempo transcurrido antes de que se despertara cualquier futex.
+: El plazo venció antes de que se produjera un despertar en cualquiera de los futex.
 
 `EAGAIN` o `EWOULDBLOCK`
 
-: El valor en `.uaddr[0]` no era igual al valor esperado `.val` en el momento de la llamada.
+: En el momento de la llamada, el valor de alguna palabra `.uaddr[0]` no coincidía con el valor esperado `.val`.
 
 `EINTR`
 
-: La operación fue interrumpida por una señal (ver `signal(7)`).
+: Una señal interrumpió la operación. Véase `signal(7)`.
+
+> **Nota de la revisión.** En una de las entradas de `EINVAL`, el original llama `waiters[].value` al campo del valor esperado. Aquí se usa `val`, tal como figura en la declaración de `struct futex_waitv` y en el ejemplo.
 
 ## Estándares
 
@@ -175,7 +173,7 @@ Linux 5.16.
 
 ## Ejemplos
 
-El programa siguiente ejecuta una operación de tiempo lineal en 10 hilos, muestra los resultados en tiempo real y espera como máximo 1 segundo por cada nuevo resultado. Los primeros 3 hilos operan sobre los mismos datos (terminan al mismo tiempo). `!` indica el futex que despertó cada `futex_waitv()`.
+El programa siguiente ejecuta una operación de tiempo lineal en 10 hilos, muestra los resultados en tiempo real y espera como máximo un segundo por cada resultado nuevo. Los tres primeros hilos trabajan con los mismos datos y tardan lo mismo en completar la operación. El signo `!` identifica el futex que despertó al hilo en cada llamada a `futex_waitv()`.
 
 ```
 $ ./futex_waitv
@@ -275,4 +273,4 @@ main(void)
 
 `futex(2)`, `FUTEX_WAIT(2const)`, `FUTEX_WAKE(2const)`, `futex(7)`
 
-Archivo fuente de kernel `Documentation/userspace-api/futex2.rst`
+Archivo del árbol de fuentes del núcleo `Documentation/userspace-api/futex2.rst`

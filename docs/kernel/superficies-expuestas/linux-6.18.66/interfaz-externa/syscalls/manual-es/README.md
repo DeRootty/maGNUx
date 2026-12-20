@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (20-12-2026)** [434 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 67 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (20-12-2026)** [435 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 66 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -58,7 +58,7 @@
 | [fspick.2](fspick.md) | [roff](original/fspick.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [fsync.2](fsync.md) | [roff](original/fsync.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [futex.2](futex.md) | [roff](original/futex.2) | Cotejo directo completo por asistente, revisión humana pendiente |
-| [futex_waitv.2](futex_waitv.md) | [roff](original/futex_waitv.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
+| [futex_waitv.2](futex_waitv.md) | [roff](original/futex_waitv.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [futimesat.2](futimesat.md) | [roff](original/futimesat.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [get_kernel_syms.2](get_kernel_syms.md) | [roff](original/get_kernel_syms.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [get_mempolicy.2](get_mempolicy.md) | [roff](original/get_mempolicy.2) | Cotejo directo completo por asistente; revisión humana pendiente |
