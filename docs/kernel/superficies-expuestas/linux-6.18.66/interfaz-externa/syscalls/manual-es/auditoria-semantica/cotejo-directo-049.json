@@ -1,0 +1,49 @@
+{
+  "id": "CD-20261220-049",
+  "date": "2026-12-20",
+  "baseline_commit": "39e0aea8a0bc3e71533fd621270a7c47d637fd1f",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 426,
+  "pending": 75,
+  "pages": [
+    {
+      "page": "clock_getres",
+      "source_path": "man/man2/clock_getres.2",
+      "source_sha256": "a2deef9444a71bde2db6b96bb2c067bc17cabe6aec73ad4615edd686bbf448c9",
+      "source_git_blob": "4f58faf4fb55cd91e9a9982b1cba1f14c796fe44",
+      "previous_sha256": "df068ad0b33e6477eb4b50568a18842db4a9deb25da14df1fe13e4ee8ee732e5",
+      "previous_git_blob": "3d791033b8d85b93529b0407191be13c08addc67",
+      "translation_sha256": "0d2021f1129eb260ac521d61a1ee23d58e04c0932f9abaf8d50e63a533cf2f0f",
+      "translation_git_blob": "8995590aa9f47c659e53cf6539495c74586224c4",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "ATTRIBUTES",
+        "VERSIONS",
+        "STANDARDS",
+        "HISTORY",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "Dynamic clocks",
+        "C library/kernel differences",
+        "Historical note for SMP systems",
+        "Program source"
+      ],
+      "source_pre_blocks": 7,
+      "translation_literal_blocks": 7,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261220-049-01",
+      "discrepancy": "La traducción calificaba de «no estables» los relojes de CPU que Linux no permite ajustar, convertía los privilegios en «premios» y truncaba la garantía sobre lecturas monotónicas iguales. El desfase futuro de TAI aparecía como una certeza.",
+      "correction": "Se distinguieron resolución, ajuste y estabilidad, la inclusión del tiempo de suspensión, las esperas relativas y absolutas, y el carácter condicional del desfase de TAI. Se revisaron las cuatro causas de EINVAL, los límites de time_t, los relojes dinámicos, la seguridad entre hilos y las notas históricas sobre SMP."
+    }
+  ]
+}

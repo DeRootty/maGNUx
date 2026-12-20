@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/clock_getres.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 20-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-049.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Pueden persistir errores. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2003, Nick Clifford <zaf@nrc.co.nz>; Copyright 2003, Andries E. Brouwer <aeb@cwi.nl>; Copyright 2020, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -33,9 +33,9 @@ int clock_gettime(clockid_t clockid, struct timespec *tp);
 int clock_settime(clockid_t clockid, const struct timespec *tp);
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
+Macros de prueba de características que exige glibc (véase `feature_test_macros(7)`).
 
-`clock_getres()`, `clock_gettime()`, `clock_settime()`:
+El requisito es común a `clock_getres()`, `clock_gettime()` y `clock_settime()`.
 
 ```
 
@@ -45,77 +45,77 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 ## Descripción
 
-La función `clock_getres()` encuentra la resolución (precisión) del reloj especificado `clockid`, y, si `res` no es`NULL`, almacena en la estructura timespec apuntado por `res`. La resolución de los relojes depende de la implementación y no puede ser configurada por un proceso determinado. Si el valor de tiempo señalado por el argumento `tp` de `clock_settime()` no es un múltiple de `res`, entonces se trunca a un múltiplo de `res`.
+`clock_getres()` determina la resolución (precisión) del reloj identificado por `clockid`. Si `res` es distinto de `NULL`, la guarda en la estructura `struct timespec` a la que apunta `res`. La resolución depende de la implementación y un proceso individual no puede configurarla. Si el valor temporal al que apunta el argumento `tp` de `clock_settime()` no es múltiplo de la resolución `res`, se trunca a un múltiplo de ella.
 
-Las funciones `clock_gettime()` y `clock_settime()` recuperar y fijar el tiempo del reloj especificado `clockid`.
+`clock_gettime()` obtiene la hora del reloj indicado por `clockid` y `clock_settime()` la establece. Los argumentos `res` y `tp` hacen referencia a estructuras `timespec(3)`.
 
-Los argumentos `res` y `tp` son estructuras `timespec(3)`.
+`clockid` identifica el reloj sobre el que se desea actuar. Un reloj puede ser común a todo el sistema y visible para todos los procesos, o propio de un proceso si solo mide el tiempo dentro de él.
 
-El argumento `clockid` es el identificador del reloj en particular en el que actuar. Un reloj puede ser a nivel de todo el sistema y por lo tanto visible para todos los procesos, o por proceso si mide tiempo sólo dentro de un solo proceso.
+Todas las implementaciones admiten el reloj de tiempo real del sistema, `CLOCK_REALTIME`. Su valor representa los segundos y nanosegundos transcurridos desde el origen de la escala temporal (*Epoch*). Cambiar la hora de este reloj afecta a los temporizadores fijados para un instante absoluto, pero deja intactos los que miden un intervalo relativo.
 
-Todas las implementaciones apoyan el reloj en tiempo real de todo el sistema, que es identificado por `CLOCK_REALTIME`. Su tiempo representa segundos y nanosegundos desde la época. Cuando su tiempo se cambia, los temporizadores para un intervalo relativo no son afectados, pero los temporizadores para un punto absoluto en el tiempo son afectados.
+Se pueden implementar otros relojes. No se especifica cómo interpretar sus valores temporales ni qué efecto tienen sobre los temporizadores.
 
-Se pueden implementar más relojes. La interpretación de los valores de tiempo correspondientes y el efecto en los temporizadores no es especificada.
+Las versiones suficientemente recientes de glibc y del núcleo Linux admiten los relojes siguientes.
 
-Versiones muy recientes de glibc y el kernel de Linux soportan los siguientes relojes:
+**`CLOCK_REALTIME`**
 
-`CLOCK_REALTIME`
+Reloj ajustable de todo el sistema que mide la hora civil. Para ponerlo en hora se necesitan los privilegios adecuados. Le afectan tanto los saltos en la hora del sistema (por ejemplo, un cambio manual del administrador) como los ajustes de frecuencia que realizan NTP y aplicaciones similares mediante `adjtime(3)`, `adjtimex(2)`, `clock_adjtime(2)` y `ntp_adjtime(3)`.
 
-: Un reloj sistema-amplio que mide tiempo real (es decir, en la pared). La configuración de este reloj requiere privilegios apropiados. Este reloj se ve afectado por saltos discontinuous en el tiempo del sistema (por ejemplo, si el administrador del sistema cambia manualmente el reloj), y por ajustes de frecuencia realizados por `NTP` y aplicaciones similares a través de `adjtime(3)`, `adjtimex(2)`, `clock_adjtime(2)`, y `ntp_adjtime(3)`. Este reloj normalmente cuenta el número de segundos desde 1970-01-01 00:00:00 Tiempo Universal Coordinado (`UTC`) excepto que ignora los segundos salto; cerca de un salto segundo que se ajusta normalmente por `NTP` para permanecer aproximadamente en sincronía con `UTC`.
+Normalmente cuenta los segundos transcurridos desde el 1970-01-01 a las 00:00:00 del tiempo universal coordinado (UTC) sin contar los segundos intercalares. En torno a un segundo intercalar, NTP suele ajustarlo para mantenerlo aproximadamente sincronizado con UTC.
 
-`CLOCK_REALTIME_ALARM` (desde Linux 3.0; Linux-specific)
+**`CLOCK_REALTIME_ALARM`** (desde Linux 3.0, específico de Linux)
 
-: Como `CLOCK_REALTIME`, pero sólo estable indirectamente por el establecimiento `CLOCK_REALTIME`, y se comporta de manera diferente si el sistema está suspendido. `timer_create(2)`.
+Se asemeja a `CLOCK_REALTIME`, pero solo se puede ajustar indirectamente al ajustar `CLOCK_REALTIME` y se comporta de forma distinta si el sistema está suspendido. Véase `timer_create(2)`.
 
-`CLOCK_REALTIME_COARSE` (desde Linux 2.6.32; Linux-specific)
+**`CLOCK_REALTIME_COARSE`** (desde Linux 2.6.32, específico de Linux)
 
-: Una versión más rápida pero menos precisa de `CLOCK_REALTIME`. Es fijable sólo indirectamente estableciendo `CLOCK_REALTIME`. Usar cuando usted necesita muy rápido, pero no tiempos finos. Requiere soporte por arquitectura, y probablemente también soporte de arquitectura para esta indicador en el `vdso(7)`.
+Versión más rápida y menos precisa de `CLOCK_REALTIME`. Solo se puede ajustar indirectamente al ajustar `CLOCK_REALTIME`. Es útil cuando se necesitan marcas de tiempo con mucha rapidez y basta una resolución más baja. Requiere soporte específico de la arquitectura y probablemente también que la arquitectura admita este indicador en la `vdso(7)`.
 
-`CLOCK_TAI` (desde Linux 3.10; Linux-specific)
+**`CLOCK_TAI`** (desde Linux 3.10, específico de Linux)
 
-: Un reloj de todo el sistema derivado del tiempo de pared pero contando segundos de salto. Este reloj no experimenta ajustes del reloj causado por insertar segundos de salto como `CLOCK_REALTIME` cuenta segundos desde entonces 1970-01-01 00:00 `TAI` (1969-12-31 23:59:50 `UTC`), por lo que su época es diez segundos antes `CLOCK_REALTIME`Es. Sin embargo, su implementación requiere ayuda de `NTP`, y si esa ayuda no está disponible se comporta como `CLOCK_REALTIME` en lugar.
+Reloj de todo el sistema derivado de la hora civil que cuenta los segundos intercalares. No experimenta los ajustes que sufre `CLOCK_REALTIME` al insertar un segundo intercalar. Cuenta los segundos desde el 1970-01-01 a las 00:00 TAI (1969-12-31 a las 23:59:50 UTC). Su origen se sitúa, por tanto, diez segundos antes que el de `CLOCK_REALTIME`. Su implementación requiere la ayuda de NTP. Si esta falta, se comporta como `CLOCK_REALTIME`.
 
-: Su relación con `CLOCK_REALTIME` para los tempoles antes 1972 es sólo aproximado, ya que el segundo salto de régimen fue introducido en 1972-01-01. Debido a que se planea suspender los segundos de salto, su valor a partir de ahora seguirá siendo exactamente 37 segundos más grandes que `CLOCK_REALTIME`'s durante muchos años, después de lo cual su compensación de `CLOCK_REALTIME`'s probablemente será ajustado por algún otro mecanismo aún no especificado. Es sólo fijable indirectamente estableciendo `CLOCK_REALTIME`.
+Para las marcas de tiempo anteriores a 1972, la relación con `CLOCK_REALTIME` solo es aproximada porque el régimen de segundos intercalares se introdujo el 1972-01-01. Ante la previsión de suprimir los segundos intercalares, la página estima que, durante muchos años, su valor probablemente superará al de `CLOCK_REALTIME` en exactamente 37 segundos. Después, es probable que se ajuste el desfase mediante otro mecanismo aún sin especificar. Este reloj solo se puede ajustar indirectamente al ajustar `CLOCK_REALTIME`.
 
-: El acrónimo `TAI` representa el "temps atomique international" francés o el tiempo internacional atómico.
+La sigla TAI procede del francés *temps atomique international*, tiempo atómico internacional.
 
-`CLOCK_MONOTONIC`
+**`CLOCK_MONOTONIC`**
 
-: Un reloj no ajustable en todo el sistema que representa tiempo monotónico desde entonces —como lo describe `POSIX`—"un punto no especificado en el pasado".En Linux, ese punto corresponde al número de segundos que el sistema ha estado funcionando desde que fue arrancado.
+Reloj de todo el sistema que no se puede poner en hora. Mide el tiempo monotónico transcurrido desde lo que POSIX denomina «un instante no especificado del pasado». En Linux indica los segundos de funcionamiento del sistema desde el arranque.
 
-: El reloj `CLOCK_MONOTONIC` no se ve afectado por saltos discontinuas en el tiempo del sistema (por ejemplo, si el administrador del sistema cambia manualmente el reloj), pero se ve afectado por ajustes de frecuencia. Este reloj no cuenta el tiempo que el sistema está suspendido. Todas las variantes `CLOCK_MONOTONIC` garantizan que el tiempo devuelto por llamadas consecutivas no va hacia atrás, pero las llamadas sucesivas pueden —dependiendo de la arquitectura— volver valores idénticos (no-.
+Los saltos en la hora del sistema, como un cambio manual del administrador, no afectan a `CLOCK_MONOTONIC`. Los ajustes de frecuencia sí le afectan. Excluye el tiempo durante el que el sistema permanece suspendido. Todas las variantes de `CLOCK_MONOTONIC` garantizan que el tiempo devuelto por llamadas consecutivas nunca retrocede. Según la arquitectura, dos llamadas sucesivas pueden devolver **el mismo valor**.
 
-`CLOCK_MONOTONIC_COARSE` (desde Linux 2.6.32; Linux-specific)
+**`CLOCK_MONOTONIC_COARSE`** (desde Linux 2.6.32, específico de Linux)
 
-: Una versión más rápida pero menos precisa de `CLOCK_MONOTONIC`. Usar cuando necesites tiempos muy rápidos, pero no finos. Requiere soporte por arquitectura, y probablemente también soporte de arquitectura para esta indicador en el `vdso(7)`.
+Versión más rápida y menos precisa de `CLOCK_MONOTONIC`. Es útil cuando se necesitan marcas de tiempo con mucha rapidez y basta una resolución más baja. Requiere soporte específico de la arquitectura y probablemente también que la arquitectura admita este indicador en la `vdso(7)`.
 
-`CLOCK_MONOTONIC_RAW` (desde Linux 2.6.28; Linux-specific)
+**`CLOCK_MONOTONIC_RAW`** (desde Linux 2.6.28, específico de Linux)
 
-: Similar a `CLOCK_MONOTONIC`, pero proporciona acceso a un tiempo basado en hardware crudo que no está sujeto a ajustes de frecuencia. Este reloj no cuenta el tiempo que el sistema está suspendido.
+Similar a `CLOCK_MONOTONIC`, pero da acceso al tiempo que mide directamente el hardware, sin ajustes de frecuencia. Excluye el tiempo de suspensión del sistema.
 
-`CLOCK_BOOTTIME` (desde Linux 2.6.39; Linux-specific)
+**`CLOCK_BOOTTIME`** (desde Linux 2.6.39, específico de Linux)
 
-: Un reloj no ajustable a nivel de todo el sistema que es idéntico a `CLOCK_MONOTONIC`, excepto que también incluye cualquier momento en que el sistema está suspendido. Esto permite a las aplicaciones conseguir un reloj monotónico de suspensión-aware sin tener que lidiar con las complicaciones de `CLOCK_REALTIME`, que puede tener discontinuidades si el tiempo se cambia utilizando `settimeofday(2)` o similar.
+Reloj de todo el sistema que no se puede poner en hora. Es idéntico a `CLOCK_MONOTONIC` salvo que incluye el tiempo de suspensión. Las aplicaciones disponen así de un reloj monotónico que tiene en cuenta las suspensiones y evita las complicaciones de `CLOCK_REALTIME`, que puede presentar discontinuidades si se cambia la hora con `settimeofday(2)` o una operación similar.
 
-`CLOCK_BOOTTIME_ALARM` (desde Linux 3.0; Linux-specific)
+**`CLOCK_BOOTTIME_ALARM`** (desde Linux 3.0, específico de Linux)
 
-: Como `CLOCK_BOOTTIME`, pero se comporta de manera diferente si el sistema está suspendido. `timer_create(2)`.
+Como `CLOCK_BOOTTIME`, pero se comporta de forma distinta si el sistema está suspendido. Véase `timer_create(2)`.
 
-`CLOCK_PROCESS_CPUTIME_ID` (desde Linux 2.6.12)
+**`CLOCK_PROCESS_CPUTIME_ID`** (desde Linux 2.6.12)
 
-: Este reloj mide `CPU` tiempo consumido por este proceso (es decir, `CPU` tiempo consumido por todos los hilos en el proceso). En Linux, este reloj no es estable.
+Mide el tiempo de CPU consumido por el proceso, es decir, por todos sus hilos en conjunto. En Linux no se puede modificar el valor de este reloj.
 
-`CLOCK_THREAD_CPUTIME_ID` (desde Linux 2.6.12)
+**`CLOCK_THREAD_CPUTIME_ID`** (desde Linux 2.6.12)
 
-: Este reloj mide `CPU` tiempo consumido por este hilo. En Linux, este reloj no es estable.
+Mide el tiempo de CPU consumido por el hilo que realiza la llamada. En Linux no se puede modificar el valor de este reloj.
 
-Linux también implementa instancias de reloj dinámicas como se describe a continuación.
+Linux también implementa las instancias de reloj dinámicas que se describen a continuación.
 
 ### Relojes dinámicos
 
-Además de los ID de reloj de estilo System-V de código duro descritos anteriormente, Linux también admite operaciones de reloj `POSIX` en ciertos dispositivos de carácter. Estos dispositivos se llaman relojes "dinámicos", y son compatibles desde Linux 2.6.39.
+Además de los identificadores de reloj fijos al estilo de System V descritos anteriormente, Linux admite operaciones de reloj POSIX sobre ciertos dispositivos de caracteres. Estos dispositivos se denominan relojes «dinámicos» y se admiten desde Linux 2.6.39.
 
-Utilizando las macros apropiadas, los descriptores de archivos abiertos pueden convertirse en ID de reloj y pasar a `clock_gettime()`, `clock_settime()`, y `clock_adjtime(2)`. El siguiente ejemplo muestra cómo convertir un descriptor de archivos en un ID de reloj dinámico.
+Con las macros adecuadas se pueden convertir descriptores de archivo abiertos en identificadores de reloj y pasarlos a `clock_gettime()`, `clock_settime()` y `clock_adjtime(2)`. El ejemplo muestra la conversión de un descriptor en un identificador de reloj dinámico.
 
 ```
 #define CLOCKFD 3
@@ -131,98 +131,68 @@ clock_gettime(clkid, &ts);
 
 ## Valor de retorno
 
-`clock_gettime()`, `clock_settime()`, y `clock_getres()` volver 0 para el éxito. En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
+`clock_gettime()`, `clock_settime()` y `clock_getres()` devuelven 0 en caso de éxito. En caso de error devuelven `-1` y asignan a `errno` el valor que indica la causa.
 
 ## Errores
 
-`EACCES`
-
-: `clock_settime()` no tiene permiso de escritura para el dispositivo dinámico `POSIX` reloj indicado.
-
-`EFAULT`
-
-: `tp` puntos fuera del espacio de dirección accesible.
-
-`EINVAL`
-
-: El `clockid` especificado es inválido por una de dos razones. O el valor positivo codificado de estilo System-V está fuera de rango, o el ID de reloj dinámico no se refiere a una instancia válida de un objeto de reloj.
-
-`EINVAL`
-
-: (`clock_settime()`): `tp.tv_sec` es negativo o `tp.tv_nsec` está fuera de la gama [0, 999,999,999].
-
-`EINVAL`
-
-: El `clockid` especificado en una llamada a `clock_settime()` no es un reloj fijo.
-
-`EINVAL` (desde Linux 4.3)
-
-: Una llamada a `clock_settime()` con `clockid` de `CLOCK_REALTIME` intentó fijar el tiempo a un valor inferior al valor actual del reloj `CLOCK_MONOTONIC`.
-
-`ENODEV`
-
-: El dispositivo de alta velocidad (como `USB` por ejemplo) representado por una dinámica `clk_id` ha desaparecido después de que se abrió su dispositivo de carácter.
-
-`ENOTSUP`
-
-: La operación no está respaldada por el dispositivo dinámico `POSIX` reloj especificado.
-
-`EOVERFLOW`
-
-: El tempo no encajaría en `time_t` Esto puede suceder si un ejecutable con 32-bito `time_t` se ejecuta en un 64-bit kernel cuando el tiempo es 2038-01-19 03:14:08 `UTC` o más tarde. Sin embargo, cuando el tiempo del sistema está fuera de `time_t` rango en otras situaciones, el comportamiento es indefinido.
-
-`EPERM`
-
-: `clock_settime()` no tiene permiso para fijar el reloj indicado.
+| Error | Causa |
+|---|---|
+| `EACCES` | `clock_settime()` carece de permiso de escritura sobre el dispositivo de reloj POSIX dinámico indicado. |
+| `EFAULT` | `tp` apunta fuera del espacio de direcciones accesible. |
+| `EINVAL` | El `clockid` indicado no es válido. El valor positivo fijo al estilo de System V está fuera de rango o el identificador de reloj dinámico no hace referencia a una instancia válida de un objeto de reloj. |
+| `EINVAL` | En `clock_settime()`, `tp.tv_sec` es negativo o `tp.tv_nsec` queda fuera del intervalo cerrado de 0 a 999 999 999. |
+| `EINVAL` | El `clockid` pasado a `clock_settime()` identifica un reloj cuyo valor no se puede modificar. |
+| `EINVAL` (desde Linux 4.3) | Una llamada a `clock_settime()` con `clockid` igual a `CLOCK_REALTIME` intentó fijar una hora inferior al valor actual de `CLOCK_MONOTONIC`. |
+| `ENODEV` | El dispositivo que admite conexión en caliente (por ejemplo, USB) identificado por un `clk_id` dinámico desapareció después de abrirse su dispositivo de caracteres. |
+| `ENOTSUP` | El dispositivo de reloj POSIX dinámico indicado no admite la operación. |
+| `EOVERFLOW` | La marca de tiempo no cabe en el intervalo representable por `time_t`. Puede ocurrir con un ejecutable que emplea un `time_t` de 32 bits sobre un núcleo de 64 bits a partir del 2038-01-19 a las 03:14:08 UTC, inclusive. En otras situaciones en que la hora del sistema quede fuera del intervalo de `time_t`, el comportamiento es indefinido. |
+| `EPERM` | `clock_settime()` carece de permiso para ajustar el reloj indicado. |
 
 ## Atributos
 
-Para una explicación de los términos utilizados en esta sección, véase `attributes(7)`.
+Los términos de esta sección se explican en `attributes(7)`.
 
-|  |  |  |
-| --- | --- | --- |
-| `Interface` | `Attribute` | `Value` |
-| `clock_getres` (), `clock_gettime` (), `clock_settime` () | Seguridad de los panes | MT-Safe |
+| Interfaz | Atributo | Valor |
+|---|---|---|
+| `clock_getres()`, `clock_gettime()`, `clock_settime()` | Seguridad entre hilos | `MT-Safe` |
 
 ## Versiones
 
-`POSIX.1` especifica lo siguiente:
+POSIX.1 establece que ajustar `CLOCK_REALTIME` mediante `clock_settime()` no debe afectar a los hilos bloqueados en espera de un servicio de tiempo relativo basado en ese reloj, incluida la función `nanosleep()`, ni al vencimiento de los temporizadores relativos basados en él. Estos servicios deben vencer al transcurrir el intervalo relativo solicitado, con independencia de los valores anterior y nuevo del reloj.
 
-Establecer el valor del reloj `CLOCK_REALTIME` mediante `clock_settime()` no tendrá efecto en los hilos bloqueados en espera de un servicio de tiempo relativo basado en ese reloj, incluida la función `nanosleep()`, ni en el vencimiento de temporizadores relativos basados en él. Por consiguiente, estos servicios vencerán cuando transcurra el intervalo relativo solicitado, con independencia del valor nuevo o anterior del reloj.
+Según POSIX.1-2001, un proceso con los «privilegios adecuados» puede ajustar `CLOCK_PROCESS_CPUTIME_ID` y `CLOCK_THREAD_CPUTIME_ID` mediante `clock_settime()`. En Linux ninguno de estos relojes admite ese ajuste, de modo que ningún proceso dispone de tales «privilegios adecuados».
 
-Según `POSIX.1`-2001, un proceso con "premios apropiados" puede establecer los relojes `CLOCK_PROCESS_CPUTIME_ID` y `CLOCK_THREAD_CPUTIME_ID` utilizando `clock_settime()`. En Linux, estos relojes no son estables (es decir, ningún proceso tiene "premios apropiados").
+### Diferencias entre la biblioteca de C y el núcleo
 
-### Diferencias de biblioteca/canal C
-
-En algunas arquitecturas, se proporciona una implementación de `clock_gettime()` en la `vdso(7)`.
+En algunas arquitecturas, la `vdso(7)` proporciona una implementación de `clock_gettime()`.
 
 ## Estándares
 
-`POSIX.1`-2024.
+POSIX.1-2024.
 
 ## Historia
 
-`POSIX.1`-1996, Linux 2.6.
+POSIX.1-1996, Linux 2.6.
 
-En los sistemas `POSIX` en los que se encuentran disponibles estas funciones, el símbolo `_POSIX_TIMERS` se define en `<unistd.h>` a un valor mayor que 0. `POSIX.1`-2008 hace que estas funciones sean obligatorias.
+En los sistemas POSIX que ofrecen estas funciones, `<unistd.h>` define el símbolo `_POSIX_TIMERS` con un valor mayor que 0. POSIX.1-2008 hizo obligatorias estas funciones.
 
-Los símbolos `_POSIX_MONOTONIC_CLOCK`, `_POSIX_CPUTIME`, `_POSIX_THREAD_CPUTIME` indican que `CLOCK_MONOTONIC`, `CLOCK_PROCESS_CPUTIME_ID`, `CLOCK_THREAD_CPUTIME_ID` están disponibles. (Ver también `sysconf(3)`.)
+Los símbolos `_POSIX_MONOTONIC_CLOCK`, `_POSIX_CPUTIME` y `_POSIX_THREAD_CPUTIME` indican la disponibilidad de `CLOCK_MONOTONIC`, `CLOCK_PROCESS_CPUTIME_ID` y `CLOCK_THREAD_CPUTIME_ID`, respectivamente. Véase también `sysconf(3)`.
 
-`POSIX.1`-2024 hizo `CLOCK_MONOTONIC` obligatorio.
+POSIX.1-2024 hizo obligatorio `CLOCK_MONOTONIC`.
 
-### Nota histórica para sistemas `SMP`
+### Nota histórica sobre los sistemas SMP
 
-Antes de que Linux agregue el soporte del kernel para `CLOCK_PROCESS_CPUTIME_ID` y `CLOCK_THREAD_CPUTIME_ID`, glibc implementó estos relojes en muchas plataformas utilizando registros de temporizador de los CPUs (`TSC` en i386, AR.`ITC` en Itanium). Estos registros pueden diferir entre CPUs y como consecuencia estos relojes pueden devolver resultados falsos si un proceso se migra a otro `CPU`.
+Antes de que el núcleo Linux incorporara `CLOCK_PROCESS_CPUTIME_ID` y `CLOCK_THREAD_CPUTIME_ID`, glibc implementaba estos relojes en muchas plataformas mediante registros de temporización de las CPU (TSC en i386 y AR.ITC en Itanium). Los registros pueden diferir entre CPU, por lo que estos relojes pueden devolver resultados erróneos si el proceso migra a otra CPU.
 
-Si los CPU en un sistema `SMP` tienen diferentes fuentes de reloj, entonces no hay manera de mantener una correlación entre los registros de temporizador ya que cada `CPU` se ejecutará a una frecuencia ligeramente diferente. Si es así, entonces `clock_getcpuclockid(0)` devolverá `ENOENT` para significar esta condición. Los dos relojes serán útiles sólo si se puede asegurar que un proceso se queda en un determinado `CPU`.
+Si las CPU de un sistema SMP tienen fuentes de reloj distintas, cada una funciona a una frecuencia ligeramente diferente y resulta imposible mantener una correlación entre los registros de temporización. En ese caso, `clock_getcpuclockid(0)` devuelve `ENOENT` para indicar esta circunstancia. Ambos relojes solo serán útiles si se puede garantizar que el proceso permanezca en una CPU determinada.
 
-Los procesadores en un sistema `SMP` no comienzan todo exactamente al mismo tiempo y por lo tanto los registros de temporizador se ejecutan normalmente en un offset. Algunas arquitecturas incluyen código que intenta limitar estos offsets en el arranque. Sin embargo, el código no puede garantizar afinar con precisión los offsets. glibc no contiene disposiciones para tratar estos offsets (a diferencia del kernel de Linux). Típicamente estos offsets son pequeños y por lo tanto los efectos pueden ser insignificantes.
+Los procesadores de un sistema SMP no arrancan todos exactamente al mismo tiempo, por lo que suele haber un desfase entre sus registros de temporización. Algunas arquitecturas incluyen código que intenta limitar estos desfases durante el arranque, aunque no puede garantizar un ajuste preciso. El núcleo Linux cuenta con mecanismos para tratar estos desfases de los que glibc carece. Por lo general son pequeños y sus efectos pueden ser insignificantes en la mayoría de los casos.
 
-Desde glibc 2.4, las funciones de envoltura para las llamadas al sistema descritas en esta página evitan los problemas mencionados empleando la implementación del kernel de `CLOCK_PROCESS_CPUTIME_ID` y `CLOCK_THREAD_CPUTIME_ID`, en sistemas que proporcionan tal implementación (es decir, Linux 2.6.12 y posterior).
+Desde glibc 2.4, las funciones envoltorio de las llamadas al sistema descritas en esta página evitan estos problemas utilizando las implementaciones de `CLOCK_PROCESS_CPUTIME_ID` y `CLOCK_THREAD_CPUTIME_ID` del núcleo en los sistemas que las proporcionan (Linux 2.6.12 y posteriores).
 
 ## Ejemplos
 
-El programa que aparece a continuación muestra el uso de `clock_gettime()` y `clock_getres()` con varios relojes. Este es un ejemplo de lo que podemos ver al ejecutar el programa:
+El programa siguiente muestra el uso de `clock_gettime()` y `clock_getres()` con varios relojes. Una ejecución podría producir esta salida.
 
 ```
 $ ./clock_times x;
