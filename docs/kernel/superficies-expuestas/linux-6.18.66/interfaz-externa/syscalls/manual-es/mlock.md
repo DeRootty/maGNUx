@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/mlock.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 20-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote y pruebas de residencia en RAM](auditoria-semantica/cotejo-directo-068.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 1996, Thomas Kuhn; Copyright 2004, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-2.0-or-later](licencias/GPL-2.0-or-later.txt)
 
@@ -38,107 +38,111 @@ int munlockall(void);
 
 ## Descripción
 
-`mlock()`, `mlock2()`, y `mlockall()` bloquear parte o todo el espacio de dirección virtual del proceso invocante a `RAM`, evitando que la memoria sea anotada a la zona de intercambio.
+`mlock()`, `mlock2()` y `mlockall()` bloquean en RAM la totalidad o una parte del espacio de direcciones virtuales del proceso que llama. Así se impide que esa memoria pase al área de intercambio.
 
-`munlock()` y `munlockall()` realizan la operación transversal, desbloqueando parte o todo el espacio de dirección virtual del proceso invocante, de modo que las páginas del rango de dirección virtual especificado puedan ser intercambiadas de nuevo si es requerido por el administrador de memoria del núcleo.
+`munlock()` y `munlockall()` realizan la operación inversa. Desbloquean la totalidad o una parte del espacio de direcciones virtuales del proceso para que el gestor de memoria del núcleo pueda volver a trasladar al área de intercambio las páginas del intervalo especificado cuando lo necesite.
 
-El bloqueo de memoria y el desbloqueo se realizan en unidades de páginas enteras.
+El bloqueo y el desbloqueo se realizan por páginas completas.
 
-### `mlock()`, `mlock2()`, y `munlock()`
+### `mlock()`, `mlock2()` y `munlock()`
 
-`mlock()` bloquea páginas en el rango de dirección comenzando por `addr` y continuando para `size` bytes. Todas las páginas que contienen una parte del rango de dirección especificado están garantizadas para ser residentes en `RAM` cuando la llamada regrese con éxito; las páginas están garantizadas para permanecer en `RAM` hasta que se desbloquee más tarde.
+`mlock()` bloquea las páginas del intervalo de `size` bytes que comienza en `addr`. Cuando la llamada termina con éxito, todas las páginas que contienen alguna parte del intervalo residen en RAM y se garantiza que permanecerán en ella hasta que se desbloqueen.
 
-`mlock2()` también bloquea páginas en el rango especificado comenzando a `addr` y continuando para `size` bytes. Sin embargo, el estado de las páginas contenidas en ese rango después de que la llamada regrese dependerá con éxito del valor en el argumento `flags`.
+`mlock2()` también bloquea las páginas del intervalo de `size` bytes que comienza en `addr`. El estado de las páginas al terminar la llamada con éxito depende del argumento `flags`.
 
-El argumento `flags` puede ser 0 o la siguiente constante:
+El argumento `flags` puede valer 0 o tomar el valor de la siguiente constante.
 
 `MLOCK_ONFAULT`
 
-: Cierre páginas que actualmente son residentes y marcan todo el rango para que las páginas no residentes restantes estén cerradas cuando son pobladas por una falla de página.
+: Bloquea las páginas que ya residen en RAM y marca todo el intervalo para que las demás se bloqueen cuando se carguen al resolver un fallo de página.
 
-Si `flags` es 0, `mlock2()` se comporta exactamente igual que `mlock()`.
+Si `flags` vale 0, `mlock2()` se comporta exactamente igual que `mlock()`.
 
-`munlock()` desbloquea páginas en el rango de dirección comenzando a `addr` y continuando para `size` bytes. Después de esta llamada, todas las páginas que contienen una parte del rango de memoria especificado pueden ser trasladadas a espacio de intercambio externo de nuevo por el núcleo.
+`munlock()` desbloquea las páginas del intervalo de `size` bytes que comienza en `addr`. A partir de ese momento, el núcleo puede volver a trasladar al espacio de intercambio externo todas las páginas que contengan alguna parte del intervalo.
 
 ### `mlockall()` y `munlockall()`
 
-`mlockall()` bloquea todas las páginas mapeadas en el espacio de dirección del proceso invocante. Esto incluye las páginas del segmento de código, datos y pila, así como bibliotecas compartidas, datos del núcleo del espacio de usuario, memoria compartida y archivos de memoria. Todas las páginas mapeados están garantizados para ser residentes en `RAM` cuando la llamada regrese con éxito; las páginas están garantizadas para permanecer en `RAM` hasta que más tarde desbloquee.
+`mlockall()` permite bloquear todas las páginas mapeadas en el espacio de direcciones del proceso que llama. Esto incluye las páginas de los segmentos de código, datos y pila, las bibliotecas compartidas, los datos del núcleo en el espacio de usuario, la memoria compartida y los archivos mapeados en memoria. Al bloquear todos los mapeos actuales sin diferir la carga, se garantiza que, al terminar la llamada con éxito, todas las páginas mapeadas residen en RAM y permanecerán en ella hasta que se desbloqueen.
 
-El argumento `flags` se construye como el bitwise OR de una o más de las siguientes constantes:
+El argumento `flags` se forma combinando una o más de las constantes siguientes mediante una operación OR bit a bit.
 
 `MCL_CURRENT`
 
-: Cierre todas las páginas que se mapean actualmente en el espacio de dirección del proceso.
+: Bloquea todas las páginas que ya están mapeadas en el espacio de direcciones del proceso.
 
 `MCL_FUTURE`
 
-: Cierre todas las páginas que se mapee en el espacio de dirección del proceso en el futuro. Éstas podrían ser, por ejemplo, nuevas páginas requeridas por un montón y pila crecientes, así como nuevos archivos de memoria o regiones de memoria compartidas.
+: Bloquea todas las páginas que se mapeen en el futuro en el espacio de direcciones del proceso. Por ejemplo, las que se necesiten al crecer el montículo (heap) o la pila, y las de nuevos archivos mapeados en memoria o nuevas regiones de memoria compartida.
 
 `MCL_ONFAULT` (desde Linux 4.4)
 
-: Usados junto con `MCL_CURRENT`, `MCL_FUTURE`, o ambos. Marcar todo el corriente (con `MCL_CURRENT`) o futuro (con `MCL_FUTURE`) asignaciones para bloquear páginas cuando se defecten. Cuando se utilizan con `MCL_CURRENT`, todas las páginas presentes están bloqueadas, pero `mlockall()` no fallará en las páginas no presentes. Cuando se utilizan con `MCL_FUTURE`, todas las asignaciones futuras serán marcadas para bloquear páginas cuando se defecten, pero no serán creadas, `MCL_ONFAULT` debe ser utilizado con `MCL_CURRENT` o `MCL_FUTURE` o ambos.
+: Debe combinarse con `MCL_CURRENT`, con `MCL_FUTURE` o con ambos. Marca los mapeos actuales, los futuros o ambos para que las páginas se bloqueen cuando se incorporen a la memoria al resolver un fallo de página.
 
-Si se ha especificado `MCL_FUTURE`, entonces una llamada posterior del sistema (por ejemplo, `mmap(2)`, `sbrk(2)`, `malloc(3)`), puede fallar si causaría que el número de bytes bloqueados supere el máximo permitido (ver abajo). En las mismas circunstancias, el crecimiento de la pila puede también fallar: el núcleo negará la expansión de la pila y entregará una señal `SIGSEGV` al proceso.
+: Con `MCL_CURRENT`, se bloquean todas las páginas presentes y `mlockall()` no provoca fallos de página para cargar las ausentes. Con `MCL_FUTURE`, los nuevos mapeos quedan marcados para bloquear sus páginas cuando se carguen, sin que el bloqueo obligue a cargarlas al crear el mapeo.
 
-`munlockall()` desbloquea todas las páginas mapeadas en el espacio de dirección del proceso invocante.
+Si se ha especificado `MCL_FUTURE`, una llamada posterior, por ejemplo a `mmap(2)`, `sbrk(2)` o `malloc(3)`, puede fallar si el número de bytes bloqueados fuera a superar el máximo permitido (véase «Límites y permisos»). En esas mismas circunstancias también puede fallar el crecimiento de la pila. El núcleo denegará la ampliación y enviará al proceso la señal `SIGSEGV`.
+
+`munlockall()` desbloquea todas las páginas mapeadas en el espacio de direcciones del proceso que llama.
 
 ## Valor de retorno
 
-En caso de éxito, estos sistemas llaman a devolver 0. En caso de error, -1 es devuelto, `errno` se establece para indicar el error, y no se hacen cambios en ninguna bloqueo en el espacio de dirección del proceso.
+En caso de éxito, estas llamadas al sistema devuelven 0. En caso de error, devuelven -1, establecen `errno` para indicar la causa y dejan intactos los bloqueos del espacio de direcciones del proceso.
 
 ## Errores
 
 `EAGAIN`
 
-: (`mlock()`, `mlock2()` y `munlock()`) No se pudo bloquear una parte o la totalidad del rango de direcciones especificado.
+: Con `mlock()`, `mlock2()` o `munlock()`, no se pudo bloquear una parte o la totalidad del intervalo indicado.
 
 `EINVAL`
 
-: (`mlock()`, `mlock2()`, y `munlock()`) El resultado de la adición `addr`+`size` fue inferior a `addr` (por ejemplo, la adición puede haber dado lugar a un desbordamiento).
+: Con `mlock()`, `mlock2()` o `munlock()`, el resultado de `addr + size` fue menor que `addr`, por ejemplo, debido a un desbordamiento de la suma.
 
 `EINVAL`
 
-: (`mlock2()`) Unknown `flags` fueron especificados.
+: En `mlock2()`, se especificaron indicadores desconocidos en `flags`.
 
 `EINVAL`
 
-: (`mlockall()`) Unknown `flags` fueron especificados o `MCL_ONFAULT` fue especificado sin `MCL_FUTURE` o `MCL_CURRENT`.
+: En `mlockall()`, se especificaron indicadores desconocidos en `flags` o se indicó `MCL_ONFAULT` sin incluir ni `MCL_FUTURE` ni `MCL_CURRENT`.
 
 `EINVAL`
 
-: (No en Linux) `addr` no era un múltiplo del tamaño de la página.
+: En sistemas distintos de Linux que exigen alineación, `addr` no era múltiplo del tamaño de página.
 
 `ENOMEM`
 
-: (`mlock()`, `mlock2()`, y `munlock()`) Algunos de los rangos de direcciones especificados no corresponden a las páginas mapeadas en el espacio de dirección del proceso.
+: Con `mlock()`, `mlock2()` o `munlock()`, parte del intervalo indicado no corresponde a páginas mapeadas en el espacio de direcciones del proceso.
 
 `ENOMEM`
 
-: (`mlock()`, `mlock2()`, y `munlock()`) La bloqueo o desbloqueo de una región daría lugar al número total de asignaciones con atributos distintos (por ejemplo, bloqueados contra desbloqueados) que superan el máximo permitido. (Por ejemplo, el desbloqueo de un rango en medio de un mapeo actualmente bloqueado daría lugar a tres asignaciones: dos cartografías bloqueadas a cada extremo y una cartografía des abiertas en el centro).
+: Con `mlock()`, `mlock2()` o `munlock()`, bloquear o desbloquear la región haría que el número total de mapeos con atributos distintos superase el máximo permitido. Por ejemplo, desbloquear un intervalo interior de un mapeo bloqueado daría lugar a tres mapeos, uno bloqueado en cada extremo y otro desbloqueado en el centro.
 
 `ENOMEM`
 
-: (Linux 2.6.9 y más tarde) el callador tenía un límite de recursos blando no cero `RLIMIT_MEMLOCK`, pero trató de bloquear más memoria que el límite permitido. Este límite no se aplica si el proceso es privilegiado (`CAP_IPC_LOCK`).
+: Desde Linux 2.6.9, el proceso tenía un límite flexible `RLIMIT_MEMLOCK` distinto de cero e intentó bloquear más memoria de la permitida. Este límite no se aplica a los procesos con la capacidad `CAP_IPC_LOCK`.
 
 `ENOMEM`
 
-: (Linux 2.4 y antes) el proceso invocante trató de bloquear más de la mitad de `RAM`.
+: En Linux 2.4 y versiones anteriores, el proceso intentó bloquear más de la mitad de la RAM.
 
 `EPERM`
 
-: El callador no tiene privilegio, pero necesita privilegio (`CAP_IPC_LOCK`) para realizar la operación solicitada.
+: El proceso carece de la capacidad `CAP_IPC_LOCK` que requiere la operación solicitada.
 
 `EPERM`
 
-: (`munlockall()`) (Linux 2.6.8 y anterior) El callador no fue privilegiado (`CAP_IPC_LOCK`).
+: En Linux 2.6.8 y versiones anteriores, el proceso que llamó a `munlockall()` carecía de la capacidad `CAP_IPC_LOCK`.
 
 ## Versiones
 
 ### Linux
 
-Bajo Linux, `mlock()`, `mlock2()`, y `munlock()` redondean automáticamente `addr` hacia el límite de página más cercano. Sin embargo, la especificación `POSIX.1` de `mlock()` y `munlock()` permite una implementación para exigir que `addr` esté alineada la página, por lo que las aplicaciones portátiles deben asegurar esto.
+En Linux, `mlock()`, `mlock2()` y `munlock()` redondean automáticamente `addr` hacia abajo hasta el comienzo de la página que contiene esa dirección. POSIX.1 permite que las implementaciones de `mlock()` y `munlock()` exijan que `addr` esté alineada con el comienzo de una página. Las aplicaciones portables deben asegurarse de ello.
 
-El `VmLck` campo del campo Linux-specifico `/proc/`pid`/status` archivo muestra cuántos kilobytes de memoria el proceso con ID `PID` ha bloqueado el uso `mlock()`, `mlock2()`, `mlockall()`, y `mmap(2)` `MAP_LOCKED`.
+En Linux, el campo `VmLck` de `/proc/<pid>/status` indica cuántos kilobytes de memoria ha bloqueado el proceso con ese PID mediante `mlock()`, `mlock2()`, `mlockall()` o `mmap(2)` con `MAP_LOCKED`.
+
+> **Nota de cotejo.** Con bloqueo diferido, `VmLck` puede contabilizar páginas que todavía no residen en RAM. Véase la [comparación con mincore(2)](auditoria-semantica/cotejo-directo-068.md).
 
 ## Estándares
 
@@ -150,15 +154,15 @@ El `VmLck` campo del campo Linux-specifico `/proc/`pid`/status` archivo muestra 
 
 `munlockall()`
 
-: `POSIX.1`-2024.
+: POSIX.1-2024.
 
 `mlock2()`
 
 : Linux.
 
-En `POSIX` sistemas en los que se encuentran `mlock()` y `munlock()`, `_POSIX_MEMLOCK_RANGE` se define en `<unistd.h>` y el número de bytes en una página se puede determinar desde la constante `PAGESIZE` (si se define) en `<limits.h>` o llamando a `sysconf(_SC_PAGESIZE)`.
+En los sistemas POSIX que disponen de `mlock()` y `munlock()`, la cabecera `<unistd.h>` define `_POSIX_MEMLOCK_RANGE`. El tamaño de página en bytes se puede obtener de la constante `PAGESIZE` de `<limits.h>`, si está definida, o mediante `sysconf(_SC_PAGESIZE)`.
 
-En los sistemas `POSIX` en los que se encuentran `mlockall()` y `munlockall()`, `_POSIX_MEMLOCK` se define en `<unistd.h>` a un valor mayor que 0. (Ver también `sysconf(3)`.)
+En los sistemas POSIX que disponen de `mlockall()` y `munlockall()`, la cabecera `<unistd.h>` define `_POSIX_MEMLOCK` con un valor mayor que 0. Véase también `sysconf(3)`.
 
 ## Historia
 
@@ -170,7 +174,7 @@ En los sistemas `POSIX` en los que se encuentran `mlockall()` y `munlockall()`, 
 
 `munlockall()`
 
-: SVr4, `POSIX.1`1996.
+: SVr4, POSIX.1-1996.
 
 `mlock2()`
 
@@ -178,35 +182,37 @@ En los sistemas `POSIX` en los que se encuentran `mlockall()` y `munlockall()`, 
 
 ## Notas
 
-El bloqueo de memoria tiene dos aplicaciones principales: algoritmos en tiempo real y procesamiento de datos de alta seguridad. Las aplicaciones en tiempo real requieren tiempo determinista, y, como programación, paging es una causa importante de retrasos inesperados de ejecución de programas. Las aplicaciones en tiempo real también cambiarán a un programador en tiempo real con `sched_setscheduler(2)`. El software de seguridad criptográfica a menudo maneja bytes críticos como contraseñas o claves secretas como estructuras de datos. Como resultado de la paging, estos secretos podrían ser transferidos a un medio de tienda de swap persistente, donde podrían ser accesibles al enemigo mucho después de que el software de seguridad haya borrado los secretos en `RAM` y terminado. (Pero tenga en cuenta que el modo de suspensión en los ordenadores portátiles y algunos ordenadores de escritorio guardará una copia de `RAM` del sistema al disco, independientemente de las bloqueos de memoria.)
+Las dos aplicaciones principales del bloqueo de memoria son los algoritmos en tiempo real y el tratamiento de datos que requieren un alto grado de seguridad. Las aplicaciones en tiempo real necesitan tiempos de ejecución deterministas. La paginación, al igual que la planificación de tareas, es una causa importante de retrasos imprevistos. Estas aplicaciones suelen seleccionar también un planificador de tiempo real mediante `sched_setscheduler(2)`.
 
-Procesos en tiempo real que están utilizando `mlockall()` Para evitar retrasos en fallas de página debe reservar suficientes páginas bloqueadas antes de entrar en la sección crítica de tiempo, de modo que ninguna falla de página puede ser causada por llamadas de función. Esto se puede lograr llamando una función que asigna una variable automática suficientemente grande (un array) y escribe a la memoria ocupada por este array para tocar estas páginas de pila. De esta manera, suficientes páginas serán mapeados para la pila y se pueden bloquear en `RAM`. El dummy escribe asegura que ni siquiera se puedan producir errores de página de copia en escritura en la sección crítica.
+Los programas de seguridad criptográfica suelen almacenar en estructuras de datos información sensible, como contraseñas o claves secretas. La paginación podría trasladar estos datos a un medio de intercambio persistente, donde un atacante podría acceder a ellos mucho después de que el programa los hubiera borrado de la RAM y hubiera terminado. Conviene recordar que la suspensión a disco de los portátiles y de algunos equipos de sobremesa guarda en disco una copia de la RAM del sistema, incluso si hay bloqueos de memoria.
 
-Las bloqueos de memoria no son heredadas por un niño creado a través de `fork(2)` y se eliminan automáticamente (desbloquean) durante una `execve(2)` o cuando el proceso termina. Los ajustes `mlockall()` `MCL_FUTURE` y `MCL_FUTURE | MCL_ONFAULT` no son heredados por un niño creado a través de `fork(2)` y se limpian durante una `execve(2)`.
+Los procesos en tiempo real que usan `mlockall()` para evitar retrasos por fallos de página deben reservar suficientes páginas de pila bloqueadas antes de entrar en la sección con requisitos temporales críticos. Así se evita que las llamadas a funciones provoquen fallos de página. Para ello se puede llamar a una función que reserve una variable automática suficientemente grande, por ejemplo un vector, y escriba en la memoria que ocupa para acceder a las páginas de la pila. De ese modo se mapean suficientes páginas de pila y se pueden bloquear en RAM. Estas escrituras preparatorias evitan incluso los fallos de página por copia en escritura en la sección crítica.
 
-Tenga en cuenta que `fork(2)` preparará el espacio de dirección para una operación de copia-en-escritura. La consecuencia es que cualquier acceso de escritura que siga causará una falla de página que a su vez puede causar altas demoras para un proceso en tiempo real. Por lo tanto, es crucial no invocar `fork(2)` después de una operación `mlockall()` o `mlock()`, ni siquiera desde un hilo que se ejecuta a baja prioridad dentro de un proceso que también tiene un hilo corriendo a alta prioridad.
+El hijo creado por `fork(2)` no hereda los bloqueos de memoria. Estos se eliminan automáticamente durante `execve(2)` o al terminar el proceso. El hijo tampoco hereda las opciones `MCL_FUTURE` y `MCL_FUTURE | MCL_ONFAULT` de `mlockall()`, que también se borran durante `execve(2)`.
 
-El bloqueo de memoria en un rango de dirección se elimina automáticamente si el rango de dirección se desmapa vía `munmap(2)`.
+`fork(2)` prepara el espacio de direcciones para la copia en escritura. Por ello, una escritura posterior en una página sujeta a copia provocará un fallo de página que puede introducir una latencia elevada en un proceso en tiempo real. Es crucial evitar `fork(2)` después de `mlockall()` o `mlock()` en este contexto, incluso desde un hilo de baja prioridad si en el mismo proceso hay otro hilo de prioridad elevada.
 
-Las bloqueos de memoria no apilan, es decir, páginas que han sido bloqueadas varias veces por llamadas a `mlock()`, `mlock2()`, o `mlockall()` serán desbloqueadas por una sola llamada a `munlock()` para el rango correspondiente o por `munlockall()`. Páginas que se mapean a varias ubicaciones o por varios procesos permanecen encerrados en `RAM` mientras estén bloqueadas al menos en una ubicación o por lo menos un proceso.
+Al desmapear un intervalo de direcciones mediante `munmap(2)`, se elimina automáticamente su bloqueo.
 
-Si una llamada a `mlockall()` que utiliza el indicador `MCL_FUTURE` es seguida por otra llamada que no especifica esta indicador, los cambios realizados por la llamada `MCL_FUTURE` se perderán.
+Los bloqueos de memoria no se acumulan. Si se bloquean varias veces las mismas páginas mediante `mlock()`, `mlock2()` o `mlockall()`, basta una sola llamada a `munlock()` sobre el intervalo correspondiente o a `munlockall()` para desbloquearlas. Las páginas mapeadas en varias direcciones o por varios procesos permanecen bloqueadas en RAM mientras al menos una de esas direcciones o uno de esos procesos mantenga el bloqueo.
 
-La indicador `mlock2()` `MLOCK_ONFAULT` y el indicador `mlockall()` `MCL_ONFAULT` permiten un bloqueo de memoria eficiente para aplicaciones que tratan de grandes asignaciones donde sólo se toca una porción (pequeña) de páginas en la asignación. En tales casos, bloquear todas las páginas en una asignación incurriría en una penalización significativa para el bloqueo de memoria.
+Si después de llamar a `mlockall()` con `MCL_FUTURE` se vuelve a llamar a `mlockall()` sin ese indicador, se pierden los efectos de `MCL_FUTURE`.
+
+Los indicadores `MLOCK_ONFAULT` de `mlock2()` y `MCL_ONFAULT` de `mlockall()` permiten bloquear memoria de forma eficiente cuando una aplicación solo accede a una pequeña parte de las páginas de un mapeo grande. En esos casos, bloquear de inmediato todas las páginas tendría un coste considerable.
 
 ### Límites y permisos
 
-En Linux 2.6.8 y antes, un proceso debe ser privilegiado (`CAP_IPC_LOCK`) para bloquear la memoria y el límite de recursos blando `RLIMIT_MEMLOCK` define un límite en cuanto a la memoria que el proceso puede bloquear.
+En Linux 2.6.8 y versiones anteriores, el proceso necesitaba la capacidad `CAP_IPC_LOCK` para bloquear memoria. El límite flexible `RLIMIT_MEMLOCK` fijaba la cantidad máxima que podía bloquear.
 
-Desde Linux 2.6.9, no hay límites en la cantidad de memoria que un proceso privilegiado puede bloquear y el límite de recursos blando `RLIMIT_MEMLOCK` define en cambio un límite en cuanto a la memoria un proceso no privilegiado puede bloquear.
+Desde Linux 2.6.9, los procesos con esa capacidad pueden bloquear memoria sin límite de cantidad. El límite flexible `RLIMIT_MEMLOCK` determina cuánta memoria puede bloquear un proceso sin ese privilegio.
 
 ## Fallos
 
-En Linux 4.8 y antes, un error en la contabilidad del núcleo de memoria bloqueada para procesos no privilegiados (es decir, sin `CAP_IPC_LOCK`) significaba que si la región especificada por `addr` y `size` superaba una bloqueo existente, entonces los bytes ya bloqueados en la región superpuesta se contabilizaban dos veces al comprobar contra el límite. Tal doble contabilidad podría calcular incorrectamente un valor de "memoria total bloqueada" para el proceso que superó el límite `RLIMIT_MEMLOCK`, con el resultado de que `mlock()` y `mlock2()` fallarían en solicitudes que deberían haber tenido éxito. Este fallo fue fijado en Linux 4.9.
+En Linux 4.8 y versiones anteriores, el núcleo contabilizaba incorrectamente la memoria bloqueada de los procesos sin `CAP_IPC_LOCK`. Si la región indicada por `addr` y `size` se solapaba con un bloqueo existente, los bytes ya bloqueados de la zona común se contaban dos veces al comprobar el límite. El total calculado podía superar indebidamente `RLIMIT_MEMLOCK` y hacer que `mlock()` y `mlock2()` rechazaran solicitudes que debían haber prosperado. El fallo se corrigió en Linux 4.9.
 
-En Linux 2.4 serie de núcleos hasta e incluyendo Linux 2.4.17, un error causó que el indicador `mlockall()` `MCL_FUTURE` fuera heredada a través de `fork(2)`. Esto fue rectificado en Linux 2.4.18.
+En la serie Linux 2.4, hasta la versión 2.4.17 inclusive, un fallo hacía que el hijo heredase a través de `fork(2)` el indicador `MCL_FUTURE` de `mlockall()`. Se corrigió en Linux 2.4.18.
 
-Desde Linux 2.6.9, si un proceso privilegiado llama a `mlockall(MCL_FUTURE)` y luego deja privilegios (perde la capacidad `CAP_IPC_LOCK` por ejemplo, estableciendo su efectiva `UID` a un valor no cero), entonces posteriores asignaciones de memoria (por ejemplo, `mmap(2)`, `brk(2)`) fallarán si se encuentra el límite de recursos `RLIMIT_MEMLOCK`.
+Desde Linux 2.6.9, si un proceso privilegiado llama a `mlockall(MCL_FUTURE)` y después pierde la capacidad `CAP_IPC_LOCK`, por ejemplo al establecer un UID efectivo distinto de cero, las asignaciones de memoria posteriores, como las realizadas con `mmap(2)` o `brk(2)`, fallarán si se alcanza el límite `RLIMIT_MEMLOCK`.
 
 ## Véase también
 

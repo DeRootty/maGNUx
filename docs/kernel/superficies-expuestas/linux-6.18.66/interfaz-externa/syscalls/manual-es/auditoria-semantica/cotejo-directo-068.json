@@ -1,0 +1,49 @@
+{
+  "id": "CD-20261220-068",
+  "date": "2026-12-20",
+  "baseline_commit": "17ce8c916dd8be52e49ebbb86c5c9f6c838827db",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 447,
+  "pending": 54,
+  "pages": [
+    {
+      "page": "mlock",
+      "source_path": "man/man2/mlock.2",
+      "source_sha256": "6e72edb4e7efe7cdda04de608e2458536ffa69954acde03d701bf34d37b94184",
+      "source_git_blob": "62afa37dfe10df62da395c699b3fd5f88182cf4a",
+      "previous_sha256": "13c53c54b7b1b0e230efa1650948aaa707a8000b07d55da8e2118ec72243a543",
+      "previous_git_blob": "77a6b0bf49127b44755a01158b2d5bee0a21f72f",
+      "translation_sha256": "0e50bf35b54bd8bfd2b3f47c51018645742e83c4ed194c6c38eaf0879a7d3776",
+      "translation_git_blob": "ddf40f04aaa8ed834416ead2609c89026ef771b0",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "VERSIONS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "BUGS",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "mlock(), mlock2(), and munlock()",
+        "mlockall() and munlockall()",
+        "Linux",
+        "Limits and permissions"
+      ],
+      "source_pre_blocks": 3,
+      "translation_literal_blocks": 3,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261220-068-01",
+      "discrepancy": "El borrador confundía el bloqueo de páginas con su cierre y la carga al resolver un fallo de página con el fallo de una llamada. Tampoco precisaba la dirección del redondeo de addr.",
+      "correction": "Se distinguen el bloqueo inmediato y el diferido, el redondeo hacia abajo y los efectos de los intervalos solapados. Se precisan los límites, la herencia y las precauciones para procesos en tiempo real."
+    }
+  ]
+}
