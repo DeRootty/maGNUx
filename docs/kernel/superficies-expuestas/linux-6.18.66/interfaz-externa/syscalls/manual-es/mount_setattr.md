@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/mount_setattr.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 20-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote y comprobaciones del ejemplo](auditoria-semantica/cotejo-directo-070.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Para decisiones de autorización o ABI debe consultarse el original.
 
 Autoría: Copyright 2021, Christian Brauner <brauner@kernel.org>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/mount_setattr.2`; SHA-256 `1581b5f9dc67256418e6e720153e
 
 ## Nombre
 
-`mount_setattr` - cambiar las propiedades de un árbol de montaje o montaje
+`mount_setattr` - cambiar las propiedades de un montaje o árbol de montajes
 
 ## Biblioteca
 
@@ -30,37 +30,37 @@ int mount_setattr(int dirfd, const char *path, unsigned int flags,
 
 ## Descripción
 
-La llamada al sistema `mount_setattr()` forma parte de la suite de instalaciones de montaje basadas en archivos descriptores en Linux.
+`mount_setattr()` forma parte del conjunto de llamadas de Linux que gestionan montajes mediante descriptores de archivo.
 
-`mount_setattr()` cambia las propiedades de montaje de un monte o de un árbol de montaje completo. `path` es relativo, entonces se interpreta en relación con el directorio a que se refiere el descriptor del archivo `dirfd`Si `dirfd` es el valor especial `AT_FDCWD`Entonces `path` se interpreta en relación con el directorio de trabajo actual del proceso invocante. `path` es la cuerda vacía y `AT_EMPTY_PATH` se especifica en `flags`, entonces las propiedades de montaje del montaje identificadas por `dirfd` han cambiado. (Ver `openat(2)` para una explicación de por qué el argumento `dirfd` es útil.)
+Permite cambiar las propiedades de un montaje o de todo un árbol de montajes. Si `path` es una ruta relativa, se interpreta tomando como base el directorio al que apunta el descriptor `dirfd`. Si `dirfd` tiene el valor especial `AT_FDCWD`, la base es el directorio de trabajo actual del proceso que llama. Si `path` es la cadena vacía y `flags` incluye `AT_EMPTY_PATH`, se modifican las propiedades del montaje identificado por `dirfd`. Véase en `openat(2)` la explicación de la utilidad de `dirfd`.
 
-El `mount_setattr()` sistema llamada utiliza una estructura extensible (`struct mount_attr`) para permitir futuras extensiones. Cualquier extensión no plana a `mount_setattr()` se implementará como nuevos campos anexados a esta estructura, con un valor cero en un nuevo campo que resulta en el comportamiento del núcleo como si ese campo de extensión no estuviera presente. Por lo tanto, el callador debe rellenar cero esta estructura en inicialización. `NOTES` para más detalles.
+Para admitir ampliaciones futuras, `mount_setattr()` usa una estructura extensible (`struct mount_attr`). Las ampliaciones que no consistan en indicadores se implementarán añadiendo campos al final de la estructura. Cuando un campo nuevo vale cero, el núcleo actúa como si ese campo no existiera. Por ello, **es obligatorio inicializar la estructura a cero**. Véase «Extensibilidad» en «Notas».
 
-El `size` argumentación debe ser especificado como `sizeof(struct mount_attr)`. Sin embargo, si el callador está utilizando un núcleo que admite un `struct mount_attr`, pero el callador no tiene la intención de hacer uso de estas características, es posible pasar el tamaño de una versión anterior de la estructura junto con la estructura extendida. Esto permite al kernel no copiar partes posteriores de la estructura que no se utilizan de todos modos. Con cada extensión que cambia el tamaño de `struct mount_attr`, el núcleo expondrá una definición de la forma `MOUNT_ATTR_SIZE_VER`*Número. Por ejemplo, la macro para el tamaño de la versión inicial de struct `mount_attr`* es `MOUNT_ATTR_SIZE_VER0`.
+Por lo general, se debe pasar `sizeof(struct mount_attr)` en `size`. Si el núcleo admite una versión ampliada de `struct mount_attr` y la aplicación no necesita las funciones nuevas, puede pasar la estructura ampliada junto con el tamaño de una versión anterior. Así, el núcleo evita copiar la parte final que no se utiliza. Cada ampliación que cambie el tamaño de `struct mount_attr` dará lugar a una definición de la forma `MOUNT_ATTR_SIZE_VER` seguida del número de versión. Por ejemplo, `MOUNT_ATTR_SIZE_VER0` indica el tamaño de la versión inicial.
 
-El argumento `flags` puede utilizarse para alterar el comportamiento de resolución de patname. Los valores soportados son:
+El argumento `flags` permite modificar la resolución de la ruta y el alcance de la operación. Se admiten los siguientes valores.
 
 `AT_EMPTY_PATH`
 
-: Si `path` es la cadena vacía, cambia las propiedades de montaje en `dirfd`.
+: Si `path` es la cadena vacía, modifica las propiedades del montaje al que se refiere el propio `dirfd`.
 
 `AT_RECURSIVE`
 
-: Cambia las propiedades de montaje de todo el árbol de montaje.
+: Modifica las propiedades de todo el árbol de montajes.
 
 `AT_SYMLINK_NOFOLLOW`
 
-: No sigas los enlaces simbólicos que siguen.
+: Si el último componente de la ruta es un enlace simbólico, no lo sigue.
 
 `AT_NO_AUTOMOUNT`
 
-: No actives automontes.
+: Evita activar montajes automáticos.
 
-El argumento `attr` de `mount_setattr()` es un puntero a una estructura `mount_attr`, descrito en `mount_attr(2type)`.
+El argumento `attr` de `mount_setattr()` apunta a una estructura `mount_attr`, descrita en `mount_attr(2type)`.
 
-Los miembros `attr_set` y `attr_clr` se utilizan para especificar las propiedades de montaje que se supone que se deben configurar o limpiar para un árbol de montaje o montaje. Las indicadores establecidas en `attr_set` permiten una propiedad en un árbol de montaje o montaje, y los indicadores establecidas en `attr_clr` eliminar una propiedad de un árbol de montaje o montaje.
+Los campos `attr_set` y `attr_clr` indican qué propiedades se deben activar y desactivar, respectivamente, en el montaje o árbol de montajes.
 
-Al cambiar las propiedades de montaje, el núcleo primero despejará los indicadores especificadas en el campo `attr_clr`, y luego establecerá los indicadores especificadas en el campo `attr_set`. Por ejemplo, estos ajustes:
+El núcleo primero desactiva los indicadores de `attr_clr` y después activa los de `attr_set`. Considérese la siguiente configuración.
 
 ```
 struct mount_attr attr = {
@@ -71,7 +71,7 @@ struct mount_attr attr = {
 };
 ```
 
-son equivalentes a los siguientes pasos:
+Equivale a realizar las siguientes operaciones.
 
 ```
 unsigned int current_mnt_flags = mnt->mnt_flags;
@@ -94,205 +94,204 @@ current_mnt_flags |= attr->attr_set;
 mnt->mnt_flags = current_mnt_flags;
 ```
 
-Como resultado de este cambio, el árbol de montaje o montaje (a) es sólo lectura; (b) bloquea la ejecución de programas de set-user-ID y set-group-ID; (c) permite la ejecución de programas; y (d) permite el acceso a dispositivos.
+El montaje o árbol de montajes queda en modo de solo lectura, con la restricción sobre programas con los bits set-user-ID y set-group-ID. Se permite ejecutar programas y acceder a dispositivos.
 
-Se garantiza que se identifiquen múltiples cambios con el mismo conjunto de indicadores solicitadas en `attr_clr` y `attr_set` después de que se hayan aplicado los cambios.
+> **Nota de cotejo.** El resumen del ejemplo en el original habla de bloquear la ejecución de programas con esos bits. La definición de `MOUNT_ATTR_NOSUID` que sigue precisa que se ignora su efecto y el de las capacidades del archivo. La prohibición de ejecutar programas corresponde a `MOUNT_ATTR_NOEXEC`, que aquí se desactiva.
 
-Los siguientes atributos de montaje se pueden especificar en los campos `attr_set` o `attr_clr`:
+Una vez aplicados los cambios, la operación es idempotente. Repetirla con los mismos indicadores en `attr_clr` y `attr_set` deja los atributos en el mismo estado.
+
+Los campos `attr_set` y `attr_clr` admiten los siguientes atributos, con las restricciones que se indican en cada caso.
 
 `MOUNT_ATTR_RDONLY`
 
-: Si se establece en `attr_set`, hace que el montaje sólo lectura. Si se establece en `attr_clr`, elimina el ajuste de sólo lectura si se establece en el montaje.
+: En `attr_set`, pone el montaje en modo de solo lectura. En `attr_clr`, retira ese atributo si estaba activo.
 
 `MOUNT_ATTR_NOSUID`
 
-: Si se establece en `attr_set`, el montaje no debe honrar los bits de configuración-ID y set-group-ID y las capacidades de archivo al ejecutar programas. Si se establece en `attr_clr`, se aclara el set-user-ID, set-group-ID y la restricción de la capacidad de archivo si se establece en este montaje.
+: En `attr_set`, hace que al ejecutar programas en este montaje se ignoren los bits set-user-ID y set-group-ID y las capacidades de los archivos. En `attr_clr`, elimina esta restricción si estaba activa.
 
 `MOUNT_ATTR_NODEV`
 
-: Si se establece en `attr_set`, previene el acceso a dispositivos en este montaje. Si se establece en `attr_clr`, elimina la restricción que impidió el acceso a dispositivos en este montaje.
+: En `attr_set`, impide el acceso a dispositivos a través de este montaje. En `attr_clr`, elimina esa restricción.
 
 `MOUNT_ATTR_NOEXEC`
 
-: Si se establece en `attr_set`, previene ejecutar programas en este montaje. Si se establece en `attr_clr`, elimina la restricción que impidió ejecutar programas en este montaje.
+: En `attr_set`, impide ejecutar programas en este montaje. En `attr_clr`, elimina esa restricción.
 
 `MOUNT_ATTR_NOSYMFOLLOW`
 
-: Si se establece en `attr_set`, previene seguir enlaces simbólicos en este montaje. Si se establece en `attr_clr`, elimina la restricción que impidió seguir enlaces simbólicos en este montaje.
+: En `attr_set`, impide seguir enlaces simbólicos en este montaje. En `attr_clr`, elimina esa restricción.
 
 `MOUNT_ATTR_NODIRATIME`
 
-: Si se establece en `attr_set`, impide actualizar el tiempo de acceso de los directorios de este montaje. Si se establece en `attr_clr`, elimina la restricción que impedía actualizarlo. `MOUNT_ATTR_NODIRATIME` puede combinarse con otros ajustes de tiempo de acceso y está implícito en el ajuste noatime. Todos los demás ajustes de tiempo de acceso son mutuamente excluyentes.
+: En `attr_set`, impide actualizar la marca de tiempo del último acceso a los directorios del montaje. En `attr_clr`, elimina esa restricción. `MOUNT_ATTR_NODIRATIME` puede combinarse con otros ajustes de tiempo de acceso y está implícito en `noatime`. Los demás ajustes de tiempo de acceso se excluyen entre sí.
 
-`MOUNT_ATTR__ATIME` - cambio de configuración de acceso
+`MOUNT_ATTR__ATIME`
 
-: Los valores de tiempo de acceso que se enumeran a continuación son una enumeración que incluye el valor cero, expresado en los bits definidos por la máscara `MOUNT_ATTR__ATIME`. Aunque estos bits son una enumeración (en contraste con las otras indicadores de montaje como `MOUNT_ATTR_NOEXEC`), se pasan en `attr_set` y `attr_clr` para la consistencia con `fsmount(2)`, que introdujo este comportamiento.
+: La máscara `MOUNT_ATTR__ATIME` delimita los bits que codifican los modos de actualización del tiempo de acceso. Los valores que se describen a continuación forman una enumeración que incluye el cero. Aunque no son indicadores independientes como `MOUNT_ATTR_NOEXEC`, se pasan en `attr_set` y `attr_clr` por coherencia con `fsmount(2)`, que introdujo esta convención.
 
-: Tenga en cuenta que, dado que los valores de tiempo de acceso son una enumeración en lugar de valores bit, un callador que desea pasar a un entorno de acceso diferente no puede simplemente especificar el ajuste de tiempo de acceso en `attr_set`, sino también incluir `MOUNT_ATTR__ATIME` en el campo `attr_clr`. El núcleo verificará que `MOUNT_ATTR__ATIME` no está parcialmente establecido en `attr_clr` (es decir, todos los bits en el campo `MOUNT_ATTR__ATIME` bits están ya sea establecidos o claros), y que `attr_set` no tiene ningún bits de acceso fijado si `MOUNT_ATTR__ATIME` no está establecido en `attr_clr`.
+: Para cambiar de modo hay que indicar el valor deseado en `attr_set` e incluir la máscara completa `MOUNT_ATTR__ATIME` en `attr_clr`. El núcleo comprueba que en `attr_clr` estén activados todos los bits de la máscara o ninguno. Si la máscara está ausente de `attr_clr`, el núcleo comprueba que `attr_set` tampoco tenga activado ningún bit de ese campo.
 
 `MOUNT_ATTR_RELATIME`
 
-: Cuando un archivo se accede a través de esta montura, actualice el último tiempo de acceso del archivo (a veces) sólo si el valor actual de la hora es inferior o igual a la última hora de modificación del archivo (mtime) o el último tiempo de cambio de estado (ctime).
+: Al acceder a un archivo a través de este montaje, se actualiza la marca del último acceso (`atime`) solo si su valor actual es anterior o igual a la hora de la última modificación del archivo (`mtime`) o a la del último cambio de estado (`ctime`).
 
-: Para habilitar este ajuste de tiempo de acceso en un árbol de montaje o montaje, `MOUNT_ATTR_RELATIME` debe ser establecido en `attr_set` y `MOUNT_ATTR__ATIME` debe ser establecido en el campo `attr_clr`.
+: Para seleccionar este modo en el montaje o árbol de montajes, indique `MOUNT_ATTR_RELATIME` en `attr_set` y `MOUNT_ATTR__ATIME` en `attr_clr`.
 
 `MOUNT_ATTR_NOATIME`
 
-: No actualice los tiempos de acceso para (todos los tipos de) archivos en esta montura.
+: Suprime la actualización del tiempo de acceso para todos los tipos de archivo de este montaje.
 
-: Para habilitar este ajuste de tiempo de acceso en un árbol de montaje o montaje, `MOUNT_ATTR_NOATIME` debe ser establecido en `attr_set` y `MOUNT_ATTR__ATIME` debe ser establecido en el campo `attr_clr`.
+: Para seleccionar este modo en el montaje o árbol de montajes, indique `MOUNT_ATTR_NOATIME` en `attr_set` y `MOUNT_ATTR__ATIME` en `attr_clr`.
 
 `MOUNT_ATTR_STRICTATIME`
 
-: Siempre actualiza la última hora de acceso (a veces) cuando se accede a los archivos en esta montura.
+: Actualiza siempre la marca del último acceso (`atime`) al acceder a los archivos de este montaje.
 
-: Para habilitar este ajuste de tiempo de acceso en un árbol de montaje o montaje, `MOUNT_ATTR_STRICTATIME` debe ser establecido en `attr_set` y `MOUNT_ATTR__ATIME` debe ser establecido en el campo `attr_clr`.
+: Para seleccionar este modo en el montaje o árbol de montajes, indique `MOUNT_ATTR_STRICTATIME` en `attr_set` y `MOUNT_ATTR__ATIME` en `attr_clr`.
 
 `MOUNT_ATTR_IDMAP`
 
-: Si se establece en `attr_set`, crea un montaje con ID. El mapeo de ID se toma desde el espacio de nombres de usuario especificado en `userns_fd` y se adjunta al montaje.
+: En `attr_set`, crea un montaje con mapeo de identificadores. Se toma el mapeo del espacio de nombres de usuario indicado por `userns_fd` y se asocia al montaje.
 
-: Puesto que no se admite para cambiar el mapeo de ID de un montaje después de haber sido identificado, es inválido especificar `MOUNT_ATTR_IDMAP` en `attr_clr`.
+: Una vez aplicado el mapeo de identificadores, no se admite cambiarlo. Por ello, especificar `MOUNT_ATTR_IDMAP` en `attr_clr` es inválido.
 
-: Para más detalles, consulte la subsección "Monturas con tapas IP" bajo `NOTES`.
+: Véase «Montajes con mapeo de identificadores» en «Notas».
 
-El campo `propagation` se utiliza para especificar el tipo de propagación del árbol de montaje o montaje. Este campo tiene el valor cero, lo que significa dejar el tipo de propagación sin cambios, o tiene uno de los siguientes valores:
+El campo `propagation` fija el tipo de propagación del montaje o árbol de montajes. El valor cero conserva el tipo actual. Para modificarlo se elige uno de los valores siguientes.
 
 `MS_PRIVATE`
 
-: Convierte todas las monturas en monturas privadas.
+: Convierte todos los montajes afectados en privados.
 
 `MS_SHARED`
 
-: Convierte todas las monturas en monturas compartidas.
+: Convierte todos los montajes afectados en compartidos.
 
 `MS_SLAVE`
 
-: Convierte todas las monturas en monturas dependientes.
+: Convierte todos los montajes afectados en dependientes.
 
 `MS_UNBINDABLE`
 
-: Convierte todos los montajes en montajes no enlazables (unbindable).
+: Convierte todos los montajes afectados en montajes no enlazables (unbindable).
 
-Para más detalles sobre los tipos de propagación mencionados, consulte `mount_namespaces(7)`.
+Para más información sobre estos tipos de propagación, véase `mount_namespaces(7)`.
 
 ## Valor de retorno
 
-En caso de éxito, `mount_setattr()` devuelve cero. En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
+En caso de éxito, `mount_setattr()` devuelve cero. En caso de error, devuelve -1 y establece `errno` para indicar la causa.
 
 ## Errores
 
 `EBADF`
 
-: `path` es relativa pero `dirfd` no es `AT_FDCWD` ni un descriptor de archivos válido.
+: `path` es una ruta relativa y `dirfd` no es `AT_FDCWD` ni un descriptor de archivo válido.
 
 `EBADF`
 
-: `userns_fd` no es un descriptor de archivos válido.
+: `userns_fd` no es un descriptor de archivo válido.
 
 `EBUSY`
 
-: El callador intentó cambiar el montaje a `MOUNT_ATTR_RDONLY`, pero el montaje todavía tiene archivos abiertos para escribir.
+: Se intentó activar `MOUNT_ATTR_RDONLY` mientras aún había archivos abiertos para escritura en el montaje.
 
 `EBUSY`
 
-: El callador trató de crear un montaje con ID de critura `MOUNT_ATTR_IDMAP` y especificar `userns_fd`, pero el montaje todavía mantiene los archivos abiertos para escribir.
+: Se intentó crear un montaje con mapeo de identificadores mediante `MOUNT_ATTR_IDMAP` y `userns_fd` mientras aún había archivos abiertos para escritura en el montaje.
 
 `EINVAL`
 
-: El nombre de ruta especificado a través de los argumentos `dirfd` y `path` a `mount_setattr()` no es un punto de montaje.
+: La ruta indicada por `dirfd` y `path` en la llamada a `mount_setattr()` no corresponde a un punto de montaje.
 
 `EINVAL`
 
-: Se estableció un valor no compatible en `flags`.
+: `flags` contiene un valor no admitido.
 
 `EINVAL`
 
-: Se especificó un valor no soportado en el campo `attr_set` de `mount_attr`.
+: El campo `attr_set` de `mount_attr` contiene un valor no admitido.
 
 `EINVAL`
 
-: Se especificó un valor no soportado en el campo `attr_clr` de `mount_attr`.
+: El campo `attr_clr` de `mount_attr` contiene un valor no admitido.
 
 `EINVAL`
 
-: Se especificó un valor no soportado en el campo `propagation` de `mount_attr`.
+: El campo `propagation` de `mount_attr` contiene un valor no admitido.
 
 `EINVAL`
 
-: Más de uno de `MS_SHARED`, `MS_SLAVE`, `MS_PRIVATE`, o `MS_UNBINDABLE` fue establecido en el campo `propagation` de `mount_attr`.
+: Se indicó más de uno de los valores `MS_SHARED`, `MS_SLAVE`, `MS_PRIVATE` y `MS_UNBINDABLE` en el campo `propagation` de `mount_attr`.
 
 `EINVAL`
 
-: Se especificó un ajuste de tiempo de acceso en el campo `attr_set` sin que `MOUNT_ATTR__ATIME` se estableciera en el campo `attr_clr`.
+: Se indicó un modo de actualización del tiempo de acceso en `attr_set` sin incluir `MOUNT_ATTR__ATIME` en `attr_clr`.
 
 `EINVAL`
 
-: `MOUNT_ATTR_IDMAP` fue especificado en `attr_clr`.
+: Se especificó `MOUNT_ATTR_IDMAP` en `attr_clr`.
 
 `EINVAL`
 
-: Se especificó un valor descriptor de ficheros en `userns_fd` que supera `INT_MAX`.
+: El valor del descriptor indicado en `userns_fd` supera `INT_MAX`.
 
 `EINVAL`
 
-: Un valor descriptor de archivos válido se especificó en `userns_fd`, pero el descriptor de archivos no se refería a un espacio de nombres de usuario.
+: `userns_fd` es un descriptor válido, pero no se refiere a un espacio de nombres de usuario.
 
 `EINVAL`
 
-: El sistema de archivos subyacente no admite monturas con ID.
+: El sistema de archivos subyacente no admite montajes con mapeo de identificadores.
 
 `EINVAL`
 
-: El montaje que se debe identificar no es un montaje separado; es decir, el montaje no ha sido visible previamente en un espacio de montaje.
+: El montaje al que se pretende aplicar el mapeo de identificadores no es un montaje separado (detached).
+
+> **Nota de cotejo.** La aclaración de esta entrada en el original dice que el montaje no ha sido visible antes en un espacio de nombres de montaje. Esa es precisamente una condición exigida en «Notas» para el montaje separado. La aclaración contradice el motivo del error.
 
 `EINVAL`
 
-: Se especificó un ajuste parcial de tiempo de acceso en `attr_clr` en lugar de `MOUNT_ATTR__ATIME` siendo establecido.
+: En `attr_clr` solo se activó una parte de los bits de la máscara `MOUNT_ATTR__ATIME`.
 
 `EINVAL`
 
-: El montaje está situado fuera del espacio de nombres de montaje del invocante.
+: El montaje se encuentra fuera del espacio de nombres de montaje del proceso que llama.
 
 `EINVAL`
 
-: El sistema de archivos subyacente se ha montado en un espacio de nombres de montaje que es propiedad de un espacio de nombres de usuario no inicial
+: El sistema de archivos subyacente se montó en un espacio de nombres de montaje que pertenece a un espacio de nombres de usuario distinto del inicial.
 
 `ENOENT`
 
-: Un nombre de ruta estaba vacío o tenía un componente inexistente.
+: La ruta estaba vacía o alguno de sus componentes no existía.
 
 `ENOMEM`
 
-: Al cambiar la propagación de montaje a `MS_SHARED`, se necesita asignar un nuevo ID de grupo par para todos los montajes sin un conjunto de ID de grupo par. Esta asignación falló porque no había suficiente memoria para asignar las estructuras internas pertinentes.
+: Al cambiar la propagación a `MS_SHARED`, cada montaje que aún carezca de identificador de grupo de pares necesita uno nuevo. No hubo memoria suficiente para reservar las estructuras internas necesarias.
 
 `ENOSPC`
 
-: Al cambiar la propagación de montaje a `MS_SHARED`, se necesita asignar un nuevo ID de grupo par para todos los montajes sin un conjunto de ID de grupo par. Esta asignación falló porque el kernel se ha quedado sin IDs.
+: Al cambiar la propagación a `MS_SHARED`, cada montaje que aún carezca de identificador de grupo de pares necesita uno nuevo. La asignación falló porque el núcleo agotó los identificadores disponibles.
 
 `EPERM`
 
-: Uno de los montajes tenía al menos uno de `MOUNT_ATTR_NOATIME`, `MOUNT_ATTR_NODEV`, `MOUNT_ATTR_NODIRATIME`, `MOUNT_ATTR_NOEXEC`, `MOUNT_ATTR_NOSUID`, o `MOUNT_ATTR_RDONLY` set y el indicador está bloqueada. Los atributos de montaje se bloquean en un montaje si:
+: En alguno de los montajes estaba activo y bloqueado al menos uno de los indicadores `MOUNT_ATTR_NOATIME`, `MOUNT_ATTR_NODEV`, `MOUNT_ATTR_NODIRATIME`, `MOUNT_ATTR_NOEXEC`, `MOUNT_ATTR_NOSUID` o `MOUNT_ATTR_RDONLY`. Estos atributos se bloquean en las siguientes situaciones.
 
-•
-
-: Se crea un nuevo árbol de montaje o montaje que causa la propagación de montaje en los espacios de nombres de usuario (es decir, la propagación a un espacio de nombres de montaje propiedad de un espacio de nombres de usuario diferente). El núcleo bloqueará los indicadores mencionadas para evitar que estas propiedades sensibles sean alteradas.
-
-•
-
-: Se crea un nuevo par de espacios de nombres de montaje y de usuario. Esto sucede, por ejemplo, al especificar `CLONE_NEWUSER | CLONE_NEWNS` en `unshare(2)`, `clone(2)` o `clone3(2)`. Los indicadores mencionados quedan bloqueados en el nuevo espacio de nombres de montaje para impedir que se alteren propiedades sensibles. Dado que el nuevo espacio de nombres de montaje pertenece al nuevo espacio de nombres de usuario, un proceso invocante privilegiado en el nuevo espacio de nombres de usuario podría, en ausencia de ese bloqueo, alterar propiedades sensibles del montaje (por ejemplo, remontar para lectura y escritura un montaje marcado como de solo lectura en ese nuevo espacio de nombres de montaje).
+- Al crear un montaje o árbol de montajes, la propagación cruza espacios de nombres de usuario, es decir, llega a un espacio de nombres de montaje que pertenece a otro espacio de nombres de usuario. El núcleo bloquea esos indicadores para proteger las propiedades sensibles.
+- Se crean juntos un espacio de nombres de montaje y otro de usuario, por ejemplo, mediante `CLONE_NEWUSER | CLONE_NEWNS` en `unshare(2)`, `clone(2)` o `clone3(2)`. Los indicadores quedan bloqueados en el nuevo espacio de nombres de montaje. Como este pertenece al nuevo espacio de nombres de usuario, sin el bloqueo un proceso con privilegios en ese espacio de usuario podría alterar propiedades sensibles. Por ejemplo, podría volver a montar para lectura y escritura un montaje marcado como de solo lectura.
 
 `EPERM`
 
-: Un valor descriptor de archivo válido se especificó en `userns_fd`, pero el descriptor de archivo se refiere al espacio de nombres de usuario inicial.
+: `userns_fd` es un descriptor válido, pero se refiere al espacio de nombres de usuario inicial.
 
 `EPERM`
 
-: Se intentó agregar un mapeo de identificación a un montaje que ya está identificado.
+: Se intentó añadir un mapeo de identificadores a un montaje que ya tenía uno.
 
 `EPERM`
 
-: El callador no tiene `CAP_SYS_ADMIN` en el espacio de nombres de usuario inicial.
+: El proceso que llama carece de `CAP_SYS_ADMIN` en el espacio de nombres de usuario inicial.
 
 ## Estándares
 
@@ -304,159 +303,78 @@ Linux 5.12, glibc 2.36.
 
 ## Notas
 
-### Montajes con tarjeta de identificación
+### Montajes con mapeo de identificadores
 
-Crear un montaje con ID permite cambiar la propiedad de todos los archivos ubicados bajo un montaje. Por lo tanto, los montajes con ID permiten cambiar la propiedad de una manera temporal y localizada. Es un cambio localizado porque los cambios de propiedad son visibles sólo a través de un montaje específico. Todos los demás usuarios y lugares donde el sistema de archivos está expuesto no son afectados. Es un cambio temporal porque los cambios de propiedad están ligados a la vida útil del montaje.
+Un montaje con mapeo de identificadores permite cambiar de manera local y temporal la propiedad que se observa para todos los archivos situados bajo ese montaje. El cambio es local porque solo se percibe al acceder a través de ese montaje concreto. Los demás usuarios y los otros puntos donde se expone el sistema de archivos quedan al margen del cambio. Es temporal porque dura lo que dura el montaje.
 
-Cada vez que los usuarios interactúan con el sistema de archivos a través de un montaje con ID, el mapeo de ID del montaje se aplicará a los IDs de usuario y grupo asociados con objetos del sistema de archivos. Esto abarca los IDs de usuario y grupo asociados con inodes y también las siguientes teclas `xattr(7)`:
+Cada vez que se accede al sistema de archivos a través de un montaje de este tipo, se aplica su mapeo a los identificadores de usuario y grupo asociados con los objetos del sistema de archivos. Esto incluye los identificadores de los inodos y los que figuran en las siguientes claves de atributos extendidos (`xattr(7)`).
 
-•
+- `security.capability`, cuando las capacidades del sistema de archivos se almacenan o devuelven en el formato `VFS_CAP_REVISION_3`, que guarda junto a ellas un identificador de usuario raíz (véase `capabilities(7)`).
+- `system.posix_acl_access` y `system.posix_acl_default`, cuando se guardan identificadores de usuario o grupo en entradas `ACL_USER` o `ACL_GROUP`.
 
-: `security.capability`, cada vez que las capacidades del sistema de archivos se almacenan o devuelven en el formato `VFS_CAP_REVISION_3`, que almacena un ID de usuario raíz junto con las capacidades (ver `capabilities(7)`).
+Para crear un montaje con mapeo de identificadores deben cumplirse todas las condiciones siguientes.
 
-•
+1. El proceso que llama debe tener la capacidad `CAP_SYS_ADMIN` en el espacio de nombres de usuario en el que se montó el sistema de archivos.
+2. El sistema de archivos subyacente debe admitir montajes con mapeo de identificadores. La tabla recoge los sistemas y versiones que enumera el original.
+3. El montaje debe carecer de un mapeo de identificadores previo. Una vez aplicado, no se puede modificar.
+4. No debe haber archivos abiertos para escritura en el montaje.
+5. Debe tratarse de un montaje separado, creado con `open_tree(2)` y `OPEN_TREE_CLONE`, que aún no haya sido visible en ningún espacio de nombres de montaje. Es decir, todavía no se habrá incorporado a la jerarquía del sistema de archivos mediante una llamada como `move_mount(2)`.
 
-: `system.posix_acl_access` y `system.posix_acl_default`, siempre que los IDs de usuario o IDs de grupo se almacenan en `ACL_USER` o `ACL_GROUP` entradas.
+| Sistema de archivos | Compatibilidad desde Linux |
+| --- | --- |
+| `xfs(5)` | 5.12 |
+| `ext4(5)` | 5.12 |
+| `FAT` | 5.12 |
+| `btrfs(5)` | 5.15 |
+| `ntfs3` | 5.15 |
+| `f2fs` | 5.18 |
+| `erofs` | 5.19 |
+| `overlayfs` | 5.19 para las capas inferiores y superiores con mapeo de identificadores |
+| `squashfs` | 6.2 |
+| `tmpfs` | 6.3 |
+| `cephfs` | 6.7 |
+| `hugetlbfs` | 6.9 |
 
-Las siguientes condiciones deben cumplirse para crear un montaje con ID:
+Se pueden crear mapeos para identificadores de usuario, grupo y proyecto. Un mapeo establece la correspondencia de un intervalo de identificadores de usuario o grupo con otro intervalo o con el mismo. En los archivos de mapeo, cada entrada consta de tres números separados por espacios en blanco. Los dos primeros indican el identificador de usuario o grupo inicial en cada uno de los dos espacios de nombres de usuario. El tercero indica cuántos identificadores abarca el intervalo.
 
-•
+Por ejemplo, la entrada de usuario `1000 1001 1` hace corresponder el identificador de usuario 1000 del espacio de nombres del proceso que llama con el 1001 de su espacio de nombres de usuario antecesor. Como la longitud del intervalo es 1, solo se mapea el identificador 1000.
 
-: El callador debe tener la capacidad `CAP_SYS_ADMIN` en el espacio de nombres de usuario en el sistema de archivos montado.
+Se pueden especificar hasta 340 mapeos por cada tipo de identificador. Cuando un identificador de usuario o grupo carece de correspondencia, los archivos que le pertenecen aparecen con el identificador de desbordamiento de usuario o de grupo, respectivamente.
 
-•
+Para más información sobre la configuración de los mapeos, véase `user_namespaces(7)`.
 
-: El sistema de archivos subyacente debe soportar monturas con ID. Actualmente, los siguientes sistemas de archivos soportan monturas con ID:
+Lo habitual es que el espacio de nombres de usuario que se pasa en `userns_fd` junto con `MOUNT_ATTR_IDMAP` en `attr_set` sea el de un contenedor. También puede ser un espacio de nombres de usuario asociado a la sesión de un usuario, como ocurre con los directorios personales portables de `systemd-homed.service(8)`. Se puede crear incluso un espacio de nombres de usuario dedicado exclusivamente al mapeo de identificadores de un montaje.
 
-•
+Entre los usos de estos montajes se encuentran los siguientes.
 
-: `xfs(5)` (desde Linux 5.12)
+- Compartir archivos o sistemas de archivos entre varios usuarios o equipos, especialmente en situaciones complejas. Por ejemplo, `systemd-homed.service(8)` permite trasladar el directorio personal a un dispositivo de almacenamiento externo y usarlo en equipos que asignan al usuario identificadores de usuario y grupo distintos. Así es posible incluso asignar identificadores aleatorios al iniciar sesión.
+- Compartir archivos o sistemas de archivos del anfitrión con contenedores sin privilegios sin tener que cambiar la propiedad de forma permanente con `chown(2)`.
+- Aplicar un mapeo de identificadores al sistema de archivos raíz de un contenedor. Se evita el cambio permanente de propiedad con `chown(2)`, cuyo coste puede ser prohibitivo en sistemas de archivos raíz grandes.
+- Compartir archivos o sistemas de archivos entre contenedores cuyos intervalos de identificadores mapeados no se solapan.
+- Comprobar permisos de control de acceso discrecional (`DAC`) en sistemas de archivos que carecen del concepto de propietario.
+- Cambiar de forma eficiente la propiedad visible en cada montaje. En conjuntos de archivos grandes, el cambio es instantáneo porque basta una sola llamada a `mount_setattr()` para todos los archivos. Resulta especialmente útil para cambiar la propiedad de todo el sistema de archivos raíz de una máquina virtual o de un contenedor.
+- Tener en cuenta la propiedad actual. El mapeo determina exactamente a qué identificador debe corresponder cada identificador de usuario o grupo de origen. Por sí sola, `chown(2)` se limita a asignar los identificadores de usuario y grupo indicados, con independencia de la propiedad anterior.
+- Limitar el cambio de propiedad a montajes concretos y al tiempo durante el que existan. Un cambio con `chown(2)` tiene alcance global y permanente.
 
-•
+### Atributos de montaje y parámetros del sistema de archivos
 
-: `ext4(5)` (desde Linux 5.12)
+Algunos atributos de montaje, asociados tradicionalmente a las opciones de `mount(8)`, tienen un parámetro equivalente del sistema de archivos con un efecto aparentemente similar para el usuario. Por ejemplo, la opción `-o ro` de `mount(8)` puede referirse al parámetro de solo lectura del sistema de archivos o al atributo de solo lectura del montaje. Ambos hacen que los montajes afectados sean de solo lectura, pero difieren en su alcance.
 
-•
+Cada objeto de montaje tiene sus propios atributos. Así, varios montajes derivados de una misma instancia de un sistema de archivos pueden tener atributos distintos. Los parámetros de la instancia, llamados «indicadores del superbloque» por los desarrolladores del núcleo, se aplican a todos los montajes derivados de esa instancia.
 
-: `FAT` (desde Linux 5.12)
-
-•
-
-: `btrfs(5)` (desde Linux 5.15)
-
-•
-
-: `ntfs3` (desde Linux 5.15)
-
-•
-
-: `f2fs` (desde Linux 5.18)
-
-•
-
-: `erofs` (desde Linux 5.19)
-
-•
-
-: `overlayfs` (bajo y superior capas cubiertas por IP soportadas desde Linux 5.19)
-
-•
-
-: `squashfs` (desde Linux 6.2)
-
-•
-
-: `tmpfs` (desde Linux 6.3)
-
-•
-
-: `cephfs` (desde Linux 6.7)
-
-•
-
-: `hugetlbfs` (desde Linux 6.9)
-
-•
-
-: El montaje no debe ser ya identificado. Esto implica también que el mapeo de identificación de un montaje no puede ser alterado.
-
-•
-
-: El monte no debe tener ningún escritor.
-
-•
-
-: El montaje debe ser un montaje separado; es decir, debe haber sido creado llamando a `open_tree(2)` con el indicador `OPEN_TREE_CLONE` y no debe haber sido ya visible en un espacio de nombres de montaje. (Para poner las cosas de otra manera: el montaje no debe haber sido acoplado a la jerarquía del sistema de archivos con una llamada de sistema como `move_mount(2)`.)
-
-Se pueden crear asignaciones de identificación para IDs de usuario, IDs de grupo y IDs de proyecto. Un mapeo de ID es esencialmente una asignación de una gama de IDs de usuario o grupo en otra o la misma gama de IDs de usuario o grupo. Los mapeos de ID se escriben para mapear archivos como tres números separados por espacio blanco. Los dos primeros números especifican el ID de usuario inicial o grupo en cada uno de los dos espacios de nombres de usuario. Por ejemplo, una asignación para IDs de usuario como "1000 1001 1" indicaría que el ID de usuario 1000 en el espacio de nombres de usuario del callador se asigna al ID de usuario 1001 en su espacio de nombres de usuario del antepasado. Puesto que el rango de mapa es 1, solo se mapea el ID de usuario 1000.
-
-Es posible especificar hasta 340 asignaciones de ID para cada tipo de mapeo de ID. Si no se mapean los IDs de usuario o ID de grupo, todos los archivos de propiedad de ese usuario o ID de grupo no registrado aparecerán como propiedad del ID de usuario de desbordamiento o ID de grupo de desbordamiento respectivamente.
-
-En `user_namespaces(7)` se pueden encontrar más detalles sobre la configuración de las asignaciones de identificación.
-
-En el caso común, el espacio de nombres de usuario pasó en `userns_fd` (junto con `MOUNT_ATTR_IDMAP` en `attr_set`) para crear un montaje con ID será el espacio de nombres de usuario de un contenedor. En otros escenarios será un espacio de nombres de usuario dedicado asociado con la sesión de inicio de un usuario como es el caso de directorios portátiles en `systemd-homed.service(8)`). También está perfectamente bien crear un espacio de nombres de usuario dedicado para el nombre de ID
-
-Los montajes con ID pueden ser útiles en los siguientes escenarios y en una variedad de otros escenarios:
-
-•
-
-: Compartir archivos o sistemas de archivos entre múltiples usuarios o múltiples máquinas, especialmente en escenarios complejos. Por ejemplo, los montajes con ID se utilizan para implementar directorios portátiles en `systemd-homed.service(8)`, donde permiten a los usuarios mover su directorio de inicio a un dispositivo de almacenamiento externo y utilizarlo en múltiples ordenadores donde se les asignan diferentes IDs de usuario y IDs de grupo. Esto hace posible asignar IDs de usuario aleatorios e IDs de grupo a la hora de inicio de sesión.
-
-•
-
-: Compartir archivos o sistemas de archivos del host con contenedores no privilegiados. Esto permite a un usuario evitar tener que cambiar de propiedad permanentemente a través de `chown(2)`.
-
-•
-
-: ID mapping a container root filesystem. Los usuarios no necesitan cambiar la propiedad permanentemente a través de `chown(2)`. Especialmente para grandes sistemas de archivos raíz, utilizando `chown(2)` puede ser prohibitivamente caro.
-
-•
-
-: Compartir archivos o sistemas de archivos entre contenedores con cartografías de identificación no superpuestas.
-
-•
-
-: Implementar acceso discrecional (`DAC`) chequeo de permisos para sistemas de ficheros que carecen de un concepto de propiedad.
-
-•
-
-: En contraste con `chown(2)`, cambiar la propiedad de grandes conjuntos de archivos es instantánea con monturas con ID. Esto es especialmente útil cuando la propiedad de un sistema de archivos raíz completo de una máquina o contenedor virtual se va a cambiar como se mencionó anteriormente. Con monturas con ID-mapped, una llamada única `mount_setattr()` sistema será suficiente para cambiar la propiedad de todos los archivos.
-
-•
-
-: Teniendo en cuenta la propiedad actual. Los mapeos de ID especifican precisamente a qué se supone que se debe asignar un ID de usuario o grupo. Esto contrasta con la llamada al sistema `chown(2)` que no puede por sí misma tomar la propiedad actual de los archivos que cambia en cuenta. Simplemente cambia la propiedad a la identificación de usuario especificada y ID de grupo.
-
-•
-
-: Cambios de propiedad restringidos local y temporalmente. Los montajes con mapeo de identificadores (ID-mapped) posibilitan cambiar la propiedad localmente, restringiendo los cambios a montajes concretos, y temporalmente, pues solo se aplican mientras existe el montaje. En cambio, modificar la propiedad mediante `chown(2)` la cambia global y permanentemente.
-
-### Atributos de montaje y parámetros de sistema de archivos
-
-Algunos atributos de montaje (tradicionalmente asociados con opciones de estilo `mount(8)`) tienen un parámetro de sistema de archivos de hermanos con comportamiento superficialmente similar al usuario. Por ejemplo, la opción `-o ro` a `mount(8)` puede referirse al parámetro "read-only" del sistema de archivos, o el atributo de montaje "read-only". Ambos resultados en objetos de montaje se vuelven sólo lectura, pero tienen diferentes comportamientos.
-
-La distinción entre estos dos tipos de opción es que los atributos de objetos de montaje se aplican por objeto de montaje (que permiten diferentes objetos de montaje derivados de una instancia de sistema de archivos dada para tener diferentes atributos), mientras que los parámetros de instancia de sistema de ficheros ("marcas de bloqueo" en la parlanza de desarrollador de núcleo) se aplican a todos los objetos de montaje derivados de la misma instancia del sistema de archivos.
-
-Al utilizar `mount(2)`, la línea entre estos dos tipos de opciones de montaje se borró. Sin embargo, con `mount_setattr()` y `fsconfig(2)`, la distinción se hace mucho más clara. Los atributos de montaje se configuran con `mount_setattr()`, mientras que los parámetros de sistema de archivos se configuran utilizando `fsconfig(2)`.
+Con `mount(2)` la distinción entre ambos tipos de opciones era poco clara. Las interfaces más recientes separan ambas tareas. `mount_setattr()` configura atributos de montaje y `fsconfig(2)` configura parámetros del sistema de archivos.
 
 ### Extensibilidad
 
-Para permitir la extensibilidad futura, `mount_setattr()` requiere la aplicación de espacio-usuario para especificar el tamaño de la estructura `mount_attr` que está pasando. Al proporcionar esta información, es posible que `mount_setattr()` proporcione tanto hacia adelante como hacia atrás-compatibilidad, con `size` actuando como un número de versión implícita. (Porque los nuevos campos de extensión siempre serán anexados, el tamaño de la estructura siempre aumentará.) Este diseño de extensibilidad es muy similar a otras llamadas al sistema como `perf_setattr(2)`, `perf_event_open(2)`, `clone3(2)` y `openat2(2)`.
+Para admitir futuras ampliaciones, `mount_setattr()` exige que la aplicación de espacio de usuario indique el tamaño de la estructura `mount_attr` que entrega. Como los campos nuevos se añaden siempre al final, cada ampliación aumenta el tamaño. Por eso `size` sirve de número de versión implícito y permite mantener la compatibilidad con versiones anteriores y posteriores. Este diseño se parece al de `perf_setattr(2)`, `perf_event_open(2)`, `clone3(2)` y `openat2(2)`.
 
-Deje que `usize` sea el tamaño de la estructura especificado por la aplicación de espacio-usuario, y permita que `ksize` sea el tamaño de la estructura que el núcleo soporta, entonces hay tres casos a considerar:
+Sea `usize` el tamaño de la estructura que declara la aplicación y `ksize` el tamaño que admite el núcleo. Hay tres casos.
 
-•
+- Si `ksize` es igual a `usize`, las versiones coinciden y el núcleo puede utilizar `attr` tal como lo recibe.
+- Si `ksize` es mayor que `usize`, el núcleo admite campos que la aplicación desconoce. Interpreta como ceros los campos omitidos. Como el valor cero en cada campo añadido carece de efecto, se mantiene la compatibilidad con aplicaciones anteriores.
+- Si `ksize` es menor que `usize`, la aplicación conoce campos que el núcleo no admite. El núcleo puede ignorarlos si todos valen cero. Si alguno tiene un valor distinto de cero, la llamada devuelve -1 y establece `errno` en `E2BIG`. Así se admite el uso de estructuras de versiones posteriores cuando no se necesitan sus ampliaciones.
 
-: Si `ksize` es igual a `usize`, entonces no hay desajuste de la versión y `attr` se puede utilizar verbatim.
-
-•
-
-: Si `ksize` es mayor que `usize`, entonces hay algunos campos de extensión que el kernel soporta que la aplicación del espacio-usuario no es consciente. Debido a que un valor cero en cualquier campo de extensión añadido significa un no-op, el kernel trata todos los campos de extensión no proporcionados por la aplicación del espacio-usuario como tener valores cero. Esto proporciona compatibilidad atrasada.
-
-•
-
-: Si `ksize` es más pequeño que `usize`, entonces hay algunos campos de extensión que la aplicación usuario-espacio es consciente de pero que el kernel no soporta. Debido a que cualquier campo de extensión debe tener sus valores cero significan un no-op, el núcleo puede ignorar con seguridad los campos de extensión no soportados si son todos cero. Si cualquier campo de extensión no compatible es no-cero, entonces -1 es devuelto y `errno` está listo `E2BIG`Esto proporciona compatibilidad con los avances.
-
-Debido a que la definición de `struct mount_attr` puede cambiar en el futuro (con nuevos campos que se agregan cuando se actualizan los encabezados del sistema), las aplicaciones del espacio-usuario deben cambiar cero-fill `struct mount_attr` para asegurar que recompilar el programa con nuevos encabezados no resultará en errores espurios en el tiempo de ejecución. La forma más simple es utilizar un inicializador designado:
+Las nuevas cabeceras del sistema pueden añadir campos a `struct mount_attr`. Para evitar errores imprevistos en tiempo de ejecución al recompilar con esas cabeceras, las aplicaciones deben inicializar la estructura a cero. La forma más sencilla es usar un inicializador designado.
 
 ```
 struct mount_attr attr = {
@@ -467,7 +385,7 @@ struct mount_attr attr = {
 };
 ```
 
-Alternativamente, la estructura puede ser llenada de cero usando `memset(3)` o funciones similares:
+Otra posibilidad es poner a cero la estructura mediante `memset(3)` o una función similar.
 
 ```
 struct mount_attr attr;
@@ -476,7 +394,7 @@ attr.attr_set = MOUNT_ATTR_RDONLY;
 attr.attr_clr = MOUNT_ATTR_NODEV;
 ```
 
-Una aplicación de espacio-usuario que desea determinar qué extensiones soporta el núcleo de funcionamiento puede hacerlo mediante la realización de una búsqueda binaria en `size` con una estructura que tiene cada byte nonzero (para encontrar el valor más grande que no produce un error de `E2BIG`).
+Para averiguar qué ampliaciones admite el núcleo en ejecución, una aplicación puede realizar una búsqueda binaria sobre `size` con una estructura en la que cada byte tenga un valor distinto de cero. Se busca el mayor tamaño que no produzca el error `E2BIG`.
 
 ## Ejemplos
 

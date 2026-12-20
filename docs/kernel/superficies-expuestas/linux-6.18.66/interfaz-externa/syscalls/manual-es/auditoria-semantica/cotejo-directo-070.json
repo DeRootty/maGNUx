@@ -1,0 +1,47 @@
+{
+  "id": "CD-20261220-070",
+  "date": "2026-12-20",
+  "baseline_commit": "1f42befcf82403996f42e98205953fda220b99d2",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 449,
+  "pending": 52,
+  "pages": [
+    {
+      "page": "mount_setattr",
+      "source_path": "man/man2/mount_setattr.2",
+      "source_sha256": "1581b5f9dc67256418e6e720153e6ea555ad0b1f72bc9dd027c7ff243424c37b",
+      "source_git_blob": "a491a231386cfcff37a4b7f545159fae091be442",
+      "previous_sha256": "db06184e2d6745593b870a3e84a989230f818c38466c9f077a573f8cef19191c",
+      "previous_git_blob": "5b2de9d43b2be6e22c2ba9527a650afb31b48357",
+      "translation_sha256": "e80251927278e2678b6c43eea5fdb99c00264c98ef36f2d7b880b8dc6a8daf93",
+      "translation_git_blob": "9e0c3898a064cc8615b775bb7854e65466ce3bb0",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "ID-mapped mounts",
+        "Mount attributes and filesystem parameters",
+        "Extensibility"
+      ],
+      "source_pre_blocks": 7,
+      "translation_literal_blocks": 7,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261220-070-01",
+      "discrepancy": "El borrador perdía la garantía de idempotencia, traducía atime como «a veces» y omitía que el tercer número de cada entrada de mapeo indica la longitud del intervalo.",
+      "correction": "Se precisan el orden de attr_clr y attr_set, la máscara completa MOUNT_ATTR__ATIME, los cambios locales y temporales de propiedad y la diferencia entre atributos del montaje y parámetros del superbloque."
+    }
+  ]
+}
