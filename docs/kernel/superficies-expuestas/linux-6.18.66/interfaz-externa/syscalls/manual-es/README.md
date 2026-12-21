@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (21-12-2026)** [467 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 34 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (21-12-2026)** [468 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 33 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -185,7 +185,7 @@
 | [sched_yield.2](sched_yield.md) | [roff](original/sched_yield.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [seccomp.2](seccomp.md) | [roff](original/seccomp.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [select.2](select.md) | [roff](original/select.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [semctl.2](semctl.md) | [roff](original/semctl.2) | Borrador íntegro; 3 pasajes corregidos en cotejo parcial |
+| [semctl.2](semctl.md) | [roff](original/semctl.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [semget.2](semget.md) | [roff](original/semget.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [semop.2](semop.md) | [roff](original/semop.2) | Borrador automático íntegro |
 | [send.2](send.md) | [roff](original/send.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |

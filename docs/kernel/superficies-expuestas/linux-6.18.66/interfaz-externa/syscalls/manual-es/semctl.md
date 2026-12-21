@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/semctl.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra cotejada directamente por el asistente (21-12-2026).** Véase [lote CD-20261221-086](auditoria-semantica/cotejo-directo-086.md). Revisión humana y validación de comportamiento en el núcleo Linux 6.18.66 pendientes. No es documentación oficial. Para decisiones de autorización o ABI debe contrastarse el original.
 
 Autoría: Copyright 1993, Giorgio Ciucci <giorgio@crcc.it>; Copyright 2004-2005, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,11 +10,11 @@ Fuente exacta: `man/man2/semctl.2`; SHA-256 `1fc9b67da35b88c6575c85ca9dd15b37b35
 
 ## Nombre
 
-`semctl` - Operaciones de control de semaforos del sistema V
+`semctl` — operaciones de control de semáforos de System V
 
 ## Biblioteca
 
-Biblioteca C estándar (`libc`, `-lc`)
+Biblioteca C estándar (`libc`, `-lc`).
 
 ## Sinopsis
 
@@ -28,9 +28,9 @@ int semctl(int semid, int semnum, int op, ...);
 
 ## Descripción
 
-`semctl()` realiza la operación de control especificada por `op` en el conjunto de semaforo del Sistema V identificado por `semid`, o en el semaforo `semnum`-th de ese conjunto. (Los semaforos en un conjunto se numeran a partir de 0.)
+`semctl()` realiza la operación de control especificada por `op` sobre el conjunto de semáforos de System V identificado por `semid`, o sobre el semáforo de índice `semnum` de dicho conjunto. (Los semáforos de un conjunto se numeran a partir de 0).
 
-Esta función tiene tres o cuatro argumentos, dependiendo de `op`. Cuando hay cuatro, el cuarto tiene el tipo de semun sindical. El programa de llamadas debe definir este sindicato de la siguiente manera:
+Esta función tiene tres o cuatro argumentos, dependiendo de `op`. Cuando tiene cuatro, el cuarto es de tipo `union semun`. El *programa invocante* debe definir esta unión del siguiente modo:
 
 ```
 union semun {
@@ -68,21 +68,21 @@ Los campos de la estructura `semid_ds` son los siguientes:
 
 `sem_perm`
 
-: Esta es una estructura `ipc_perm` (ver abajo) que especifica los permisos de acceso en el conjunto de semáforos.
+: Es una estructura `ipc_perm` (véase más abajo) que especifica los permisos de acceso al conjunto de semáforos.
 
 `sem_otime`
 
-: Hora de última llamada al sistema `semop(2)`.
+: Hora de la última llamada al sistema `semop(2)`.
 
 `sem_ctime`
 
-: Tiempo de creación de conjunto de semaforas o tiempo de última `semctl()` `IPCSET`, `SETVAL`, o `SETALL` operación.
+: Hora de creación del conjunto de semáforos o de la última operación `IPCSET`, `SETVAL` o `SETALL` de `semctl()`. (El original escribe `IPCSET`; en la lista de operaciones se usa `IPC_SET`).
 
 `sem_nsems`
 
-: Número de semaforas en el set. Cada semaforo del conjunto es referenciado por un entero no negativo que va desde `0` hasta `sem_nsems-1`.
+: Número de semáforos del conjunto. Cada semáforo del conjunto se referencia mediante un entero no negativo que va desde `0` hasta `sem_nsems-1`.
 
-La estructura `ipc_perm` se define como sigue (los campos destacados se establecen utilizando `IPC_SET`):
+La estructura `ipc_perm` se define como sigue (los campos destacados en el original, `uid`, `gid` y `mode`, se pueden establecer mediante `IPC_SET`):
 
 ```
 struct ipc_perm {
@@ -103,42 +103,40 @@ struct ipc_perm {
 };
 ```
 
-Los bits 9 menos significativos del campo `mode` de la estructura `ipc_perm` definen los permisos de acceso para el segmento de memoria compartida. Los bits de permiso son los siguientes:
+Los 9 bits menos significativos del campo `mode` de la estructura `ipc_perm` definen los permisos de acceso al segmento de memoria compartida. (El original dice «segmento de memoria compartida» en este párrafo de la página de semáforos). Los bits de permiso son los siguientes:
 
-|  |  |
+| Bits | Permiso |
 | --- | --- |
-| 0400 | Lea por usuario |
-| 0200 | Escriba por usuario |
-| 0040 | Leer por grupo |
-| 0020 | Escribir por grupo |
-| 0004 | Leer por otros |
-| 0002 | Escribir por otros |
+| 0400 | Lectura por el usuario |
+| 0200 | Escritura por el usuario |
+| 0040 | Lectura por el grupo |
+| 0020 | Escritura por el grupo |
+| 0004 | Lectura por otros |
+| 0002 | Escritura por otros |
 
-En efecto, "escribir" significa "alter" para un conjunto de semaforas. Bits 0100, 0010, y 0001 (los bits de ejecución) no son utilizados por el sistema.
+A efectos prácticos, «escritura» significa «modificación» en un conjunto de semáforos. El sistema no utiliza los bits 0100, 0010 ni 0001 (los bits de ejecución).
 
-Valores válidos para `op` son:
+Los valores válidos de `op` son los siguientes:
 
 `IPC_STAT`
 
-: Copiar información de la estructura de datos del núcleo asociada a `semid` en la estructura `semid_ds` señalada por `arg.buf`. Se ignora el argumento `semnum`. El proceso invocante debe haber leído el permiso en el conjunto de semaforas.
+: Copia la información de la estructura de datos del núcleo asociada a `semid` a la estructura `semid_ds` a la que apunta `arg.buf`. Se ignora el argumento `semnum`. El proceso invocante debe tener permiso de lectura sobre el conjunto de semáforos.
 
 `IPC_SET`
 
-: Escriba los valores de algunos miembros de la estructura `semid_ds` apuntada por `arg.buf` a la estructura de datos del núcleo asociada con este conjunto de semaforas, actualizando también su `sem_ctime` miembro.
+: Escribe los valores de algunos miembros de la estructura `semid_ds` a la que apunta `arg.buf` en la estructura de datos del núcleo asociada a este conjunto de semáforos; actualiza también su miembro `sem_ctime`.
 
-: Los siguientes miembros de la estructura se actualizan: `sem_perm.uid`, `sem_perm.gid`, y (los bits menos significativos 9) `sem_perm.mode`.
+: Se actualizan los siguientes miembros de la estructura: `sem_perm.uid`, `sem_perm.gid` y los 9 bits menos significativos de `sem_perm.mode`.
 
-: El efectivo `UID` del proceso de convocatoria debe corresponder al propietario (`sem_perm.uid`) o creador (`sem_perm.cuid`) del conjunto de semaforas, o el callador debe ser privilegiado. El argumento `semnum` es ignorado.
+: El UID efectivo del proceso invocante debe coincidir con el del propietario (`sem_perm.uid`) o con el del creador (`sem_perm.cuid`) del conjunto de semáforos, o bien el invocante debe ser privilegiado. Se ignora el argumento `semnum`.
 
 `IPC_RMID`
 
-: Retirar inmediatamente el conjunto de semaforas, despertando todos los procesos bloqueados en `semop(2)` llamadas al conjunto (con un error de retorno y `errno` establecido `EIDRM`). El ID de usuario eficaz del proceso invocante debe coincidir con el creador o propietario del conjunto de semaforas, o el callador debe ser privilegiado. `semnum` es ignorado.
+: Elimina inmediatamente el conjunto de semáforos y despierta a todos los procesos bloqueados en llamadas a `semop(2)` sobre dicho conjunto (que retornan un error con `errno` establecido a `EIDRM`). El identificador de usuario efectivo del proceso invocante debe coincidir con el del creador o del propietario del conjunto de semáforos, o bien el invocante debe ser privilegiado. Se ignora el argumento `semnum`.
 
-`IPC_INFO` (Linux-specific)
+`IPC_INFO` (específico de Linux)
 
-: Información de retorno sobre límites y parámetros de semaforo a nivel de todo el sistema en la estructura apuntada por `arg.__buf`. Esta estructura es de tipo `seminfo`, definida en `<sys/sem.h>` si se define la macro de prueba de características `_GNU_SOURCE`:
-
-:
+: Devuelve información sobre los límites y parámetros de semáforos de todo el sistema en la estructura a la que apunta `arg.__buf`. Esta estructura es de tipo `seminfo`, definido en `<sys/sem.h>` si está definida la macro de prueba de características `_GNU_SOURCE`:
 
 ```
 struct seminfo {
@@ -180,153 +178,153 @@ struct seminfo {
     
 ```
 
-: La `semmsl`, `semmns`, `semopm`, y `semmni` configuración se pueden cambiar a través de `/proc/sys/kernel/sem`; ver `proc(5)` para más detalles.
+: Los parámetros `semmsl`, `semmns`, `semopm` y `semmni` pueden modificarse mediante `/proc/sys/kernel/sem`; véase `proc(5)` para más detalles.
 
-`SEM_INFO` (Linux-specific)
+`SEM_INFO` (específico de Linux)
 
-: Regrese una estructura `seminfo` que contiene la misma información que para `IPC_INFO`, excepto que los siguientes campos se devuelven con información sobre los recursos del sistema consumidos por semaforres: el campo `semusz` devuelve el número de conjuntos de semaforas que existen actualmente en el sistema; y el campo `semaem` devuelve el número total de semaforas en todos los conjuntos de semaforas del sistema.
+: Devuelve una estructura `seminfo` que contiene la misma información que `IPC_INFO`, salvo que los siguientes campos contienen información sobre los recursos del sistema consumidos por los semáforos: el campo `semusz` devuelve el número de conjuntos de semáforos que existen actualmente en el sistema; y el campo `semaem` devuelve el número total de semáforos de todos los conjuntos de semáforos del sistema.
 
-`SEM_STAT` (Linux-specific)
+`SEM_STAT` (específico de Linux)
 
-: Devuelve una estructura `semid_ds` como para `IPC_STAT`. Sin embargo, el argumento `semid` no es un identificador semaforo, sino un índice en la matriz interna del núcleo que mantiene información sobre todos los conjuntos de semaforo en el sistema.
+: Devuelve una estructura `semid_ds` como en `IPC_STAT`. Sin embargo, el argumento `semid` no es un identificador de semáforo, sino un índice en la matriz interna del núcleo que mantiene información sobre todos los conjuntos de semáforos del sistema.
 
-`SEM_STAT_ANY` (Linux-specific, desde Linux 4.17)
+`SEM_STAT_ANY` (específico de Linux, desde Linux 4.17)
 
-: Devuelve una estructura `semid_ds` como para `SEM_STAT`. Sin embargo, `sem_perm.mode` no se registra para acceder a la lectura para `semid`, lo que significa que cualquier usuario puede emplear esta operación (como cualquier usuario puede leer `/proc/sysvipc/sem` para obtener la misma información).
+: Devuelve una estructura `semid_ds` como en `SEM_STAT`. Sin embargo, no se comprueba `sem_perm.mode` para verificar el permiso de lectura sobre `semid`, por lo que cualquier usuario puede emplear esta operación (del mismo modo que cualquier usuario puede leer `/proc/sysvipc/sem` para obtener la misma información).
 
 `GETALL`
 
-: Regresar `semval` (es decir, el valor actual) para todos los semaforos del set en `arg.array`. Se ignora el argumento `semnum`. El proceso invocante debe haber leído el permiso en el conjunto de semaforas.
+: Devuelve `semval` (es decir, el valor actual) de todos los semáforos del conjunto en `arg.array`. Se ignora el argumento `semnum`. El proceso invocante debe tener permiso de lectura sobre el conjunto de semáforos.
 
 `GETNCNT`
 
-: Devuelve el valor `semncnt` para el semaforo `semnum`-th del conjunto (es decir, el número de procesos que esperan el valor del semaforo para aumentar).El proceso invocante debe haber leído el permiso en el conjunto de semáforos.
+: Devuelve el valor de `semncnt` del semáforo de índice `semnum` del conjunto (es decir, el número de procesos que esperan a que aumente el valor del semáforo). El proceso invocante debe tener permiso de lectura sobre el conjunto de semáforos.
 
 `GETPID`
 
-: Devuelve el valor `sempid` para el semaforo `semnum`-th del set. Este es el `PID` del proceso que por última vez realizó una operación en ese semaforo (pero vea `VERSIONS`).El proceso invocante debe haber leído el permiso en el conjunto de semáforos.
+: Devuelve el valor de `sempid` del semáforo de índice `semnum` del conjunto. Es el PID del proceso que realizó la última operación sobre ese semáforo (pero véase VERSIONES). El proceso invocante debe tener permiso de lectura sobre el conjunto de semáforos.
 
 `GETVAL`
 
-: Regresar `semval` (es decir, el valor semaforo) para el semaforo `semnum`-th del conjunto. El proceso invocante debe haber leído el permiso en el conjunto de semaforas.
+: Devuelve `semval` (es decir, el valor del semáforo) del semáforo de índice `semnum` del conjunto. El proceso invocante debe tener permiso de lectura sobre el conjunto de semáforos.
 
 `GETZCNT`
 
-: Devuelve el valor `semzcnt` para el semaforo `semnum`-th del conjunto (es decir, el número de procesos que esperan que el valor semaforo se convierta en 0). El proceso invocante debe haber leído el permiso en el conjunto de semaforas.
+: Devuelve el valor de `semzcnt` del semáforo de índice `semnum` del conjunto (es decir, el número de procesos que esperan a que el valor del semáforo sea 0). El proceso invocante debe tener permiso de lectura sobre el conjunto de semáforos.
 
 `SETALL`
 
-: Establece los valores `semval` de todos los semáforos del conjunto usando `arg.array` y actualiza el miembro `sem_ctime` de la estructura `semid_ds` asociada. Se eliminan las entradas de deshacer (véase `semop(2)`) de los semáforos modificados en todos los procesos. Si los cambios de valor permiten continuar llamadas `semop(2)` bloqueadas en otros procesos, se despierta a esos procesos. Se ignora el argumento `semnum`. El proceso invocante debe poseer permiso de modificación (escritura) sobre el conjunto de semáforos.
+: Establece los valores `semval` de todos los semáforos del conjunto mediante `arg.array` y actualiza también el miembro `sem_ctime` de la estructura `semid_ds` asociada al conjunto. Se borran, en todos los procesos, las entradas de deshacer (véase `semop(2)`) correspondientes a los semáforos modificados. Si los cambios en los valores de los semáforos permiten que las llamadas a `semop(2)` bloqueadas en otros procesos prosigan, se despierta a esos procesos. Se ignora el argumento `semnum`. El proceso invocante debe tener permiso de modificación (escritura) sobre el conjunto de semáforos.
 
 `SETVAL`
 
-: Establece el valor del semáforo (`semval`) en `arg.val` para el semáforo de índice `semnum` del conjunto, actualizando asimismo el miembro `sem_ctime` de la estructura `semid_ds` asociada. Se eliminan las entradas de deshacer de los semáforos modificados en todos los procesos. Si los cambios permiten continuar llamadas `semop(2)` bloqueadas en otros procesos, se despierta a esos procesos. El proceso invocante debe tener permiso de modificación sobre el conjunto de semáforos.
+: Establece el valor del semáforo (`semval`) de índice `semnum` del conjunto al valor de `arg.val` y actualiza también el miembro `sem_ctime` de la estructura `semid_ds` asociada al conjunto. Se borran, en todos los procesos, las entradas de deshacer correspondientes a los semáforos modificados. Si los cambios en los valores de los semáforos permiten que las llamadas a `semop(2)` bloqueadas en otros procesos prosigan, se despierta a esos procesos. El proceso invocante debe tener permiso de modificación sobre el conjunto de semáforos.
 
 ## Valor de retorno
 
-En cuanto al éxito, `semctl()` devuelve un valor no negativo dependiendo de `op` como sigue:
+En caso de éxito, `semctl()` devuelve un valor no negativo que depende de `op`, como sigue:
 
 `GETNCNT`
 
-: el valor de `semncnt`.
+: El valor de `semncnt`.
 
 `GETPID`
 
-: el valor de `sempid`.
+: El valor de `sempid`.
 
 `GETVAL`
 
-: el valor de `semval`.
+: El valor de `semval`.
 
 `GETZCNT`
 
-: el valor de `semzcnt`.
+: El valor de `semzcnt`.
 
 `IPC_INFO`
 
-: el índice de la entrada más alta utilizada en la matriz interna del núcleo registra información sobre todos los conjuntos de semaforo. (Esta información se puede utilizar con operaciones repetidos `SEM_STAT` o `SEM_STAT_ANY` para obtener información sobre todos los conjuntos de semaforo en el sistema.)
+: El índice de la entrada utilizada de mayor índice en la matriz interna del núcleo que registra información sobre todos los conjuntos de semáforos. (Esta información se puede utilizar con operaciones repetidas `SEM_STAT` o `SEM_STAT_ANY` para obtener información sobre todos los conjuntos de semáforos del sistema).
 
 `SEM_INFO`
 
-: en cuanto a `IPC_INFO`.
+: Como para `IPC_INFO`.
 
 `SEM_STAT`
 
-: el identificador del conjunto de semaforas cuyo índice se dio en `semid`.
+: El identificador del conjunto de semáforos cuyo índice se proporcionó en `semid`.
 
 `SEM_STAT_ANY`
 
-: en cuanto a `SEM_STAT`.
+: Como para `SEM_STAT`.
 
-Todos los otros valores `op` retornan 0 en el éxito.
+Para todos los demás valores de `op`, devuelve 0 en caso de éxito.
 
-Al fallo, `semctl()` devuelve -1 y establece `errno` para indicar el error.
+En caso de fallo, `semctl()` devuelve -1 y establece `errno` para indicar el error.
 
 ## Errores
 
 `EACCES`
 
-: El argumento `op` tiene uno de los valores `GETALL`, `GETPID`, `GETVAL`, `GETNCNT`, `GETZCNT`, `IPC_STAT`, `SEM_STAT`, `SEM_STAT_ANY`, `SETALL`, o `SETVAL` y el proceso invocante no tiene los permisos requeridos en el conjunto de semaforas y no tiene el `CAP_IPC_OWNER` la capacidad en el espacio de nombres de usuario que gobierna su `IPC` Namespace.
+: El argumento `op` tiene uno de los valores `GETALL`, `GETPID`, `GETVAL`, `GETNCNT`, `GETZCNT`, `IPC_STAT`, `SEM_STAT`, `SEM_STAT_ANY`, `SETALL` o `SETVAL`, y el proceso invocante carece de los permisos requeridos sobre el conjunto de semáforos y de la capacidad `CAP_IPC_OWNER` en el espacio de nombres de usuario que gobierna su espacio de nombres IPC. (Se conserva la enumeración del original, incluida la operación `SEM_STAT_ANY`, cuya descripción anterior no exige comprobar el permiso de lectura).
 
 `EFAULT`
 
-: La dirección señalada por `arg.buf` o `arg.array` no es accesible.
+: No se puede acceder a la dirección a la que apunta `arg.buf` o `arg.array`.
 
 `EIDRM`
 
-: El conjunto de semáforos fue eliminado.
+: Se eliminó el conjunto de semáforos.
 
 `EINVAL`
 
-: Valor inválido para `op` o `semid`. O: para una operación `SEM_STAT`, el valor índice especificado en `semid` se refiere a una ranura de array que actualmente no se utiliza.
+: Valor no válido para `op` o `semid`. O bien, en una operación `SEM_STAT`, el valor del índice especificado en `semid` se refiere a una posición de la matriz que no se utiliza actualmente.
 
 `EPERM`
 
-: El argumento `op` tiene el valor `IPC_SET` o `IPC_RMID` pero el ID de usuario eficaz del proceso invocante no es el creador (como se encuentra en `sem_perm.cuid`) o el propietario (como se encuentra en `sem_perm.uid`) del conjunto de semaforas, y el proceso no tiene la capacidad `CAP_SYS_ADMIN`.
+: El argumento `op` tiene el valor `IPC_SET` o `IPC_RMID`, pero el identificador de usuario efectivo del proceso invocante no es el del creador (registrado en `sem_perm.cuid`) ni el del propietario (registrado en `sem_perm.uid`) del conjunto de semáforos, y el proceso carece de la capacidad `CAP_SYS_ADMIN`.
 
 `ERANGE`
 
-: El argumento `op` tiene el valor `SETALL` o `SETVAL` y el valor a el que se va a establecer `semval` (para alguna semafora del set) es inferior a 0 o superior al límite de implementación `SEMVMX`.
+: El argumento `op` tiene el valor `SETALL` o `SETVAL` y el valor que se pretende asignar a `semval` (para algún semáforo del conjunto) es menor que 0 o mayor que el límite de la implementación `SEMVMX`.
 
 ## Versiones
 
-`POSIX.1` especifica que el campo `sem_nsems` de la estructura `semid_ds` es de tipo `unsigned short`, tal como está definido en la mayoría de los otros sistemas. También se definía así en Linux 2.2 y anteriores, pero desde Linux 2.4 es de tipo `unsigned long`.
+POSIX.1 especifica que el campo `sem_nsems` de la estructura `semid_ds` es de tipo `unsigned short`, y así se define en la mayoría de los demás sistemas. También se definía así en Linux 2.2 y anteriores, pero desde Linux 2.4 el campo es de tipo `unsigned long`.
 
-### El valor sempid
+### El valor de sempid
 
-`POSIX.1` define `sempid` como el "proceso ID de [la] última operación" en un semaforo, y señala explícitamente que este valor se establece por una exitosa llamada `semop(2)`, con la implicación de que ninguna otra interfaz afecta el valor `sempid`.
+POSIX.1 define `sempid` como el «ID del proceso de la última operación» sobre un semáforo, e indica explícitamente que dicho valor se establece mediante una llamada a `semop(2)` que termina con éxito, lo que implica que ninguna otra interfaz afecta al valor de `sempid`.
 
-Mientras que algunas implementaciones se conforman con el comportamiento especificado en `POSIX.1`, otros no. (La culpa aquí probablemente se encuentra con `POSIX.1` en la medida en que probablemente no pudo capturar toda la gama de comportamientos de implementación existentes.) Varias otras implementaciones también actualizan `sempid` para las otras operaciones que actualizan el valor de un semaforo: el `SETVAL` y `SETALL` operaciones, así como los ajustes semaforos realizados en la terminación del proceso como consecuencia del uso del `SEM_UNDO` indicador (véase el anexo) `semop(2)`).
+Aunque algunas implementaciones se ajustan al comportamiento especificado en POSIX.1, otras no. (Probablemente la responsabilidad recaiga aquí en POSIX.1, en la medida en que posiblemente no recogió toda la variedad de comportamientos de las implementaciones existentes). Otras implementaciones también actualizan `sempid` para las demás operaciones que modifican el valor de un semáforo: las operaciones `SETVAL` y `SETALL`, así como los ajustes de semáforos efectuados al terminar un proceso como consecuencia del uso del indicador `SEM_UNDO` (véase `semop(2)`).
 
-Linux también actualiza `sempid` para operaciones `SETVAL` y ajustes de semaforo. Sin embargo, algo inconsistente, hasta e incluyendo Linux 4.5, el kernel no actualizó `sempid` para operaciones `SETALL`. Esto fue rectificado en Linux 4.6.
+Linux también actualiza `sempid` en las operaciones `SETVAL` y en los ajustes de semáforos. Sin embargo, de forma un tanto incoherente, hasta Linux 4.5 inclusive, el núcleo no actualizaba `sempid` en las operaciones `SETALL`. Esto se corrigió en Linux 4.6.
 
 ## Estándares
 
-`POSIX.1`-2024.
+POSIX.1-2024.
 
 ## Historia
 
-`POSIX.1`2001, SVr4.
+POSIX.1-2001, SVr4.
 
-Varios campos en a `struct semid_ds` fueron escritos como `short` bajo Linux 2.2 y se han convertido en `long` bajo Linux 2.4. Para aprovechar esto, una recompilación bajo glibc-2.1.91 o posterior debe bastar. (El núcleo distingue las llamadas antiguas y nuevas de un indicador `IPC_64` en `op`.)
+En Linux 2.2, varios campos de `struct semid_ds` eran de tipo `short` y pasaron a ser de tipo `long` en Linux 2.4. Para aprovechar este cambio debería bastar con recompilar con glibc-2.1.91 o posterior. (El núcleo distingue las llamadas antiguas de las nuevas mediante un indicador `IPC_64` en `op`).
 
-En algunas versiones anteriores de glibc, el sindicato `semun` se definió en `<sys/sem.h>`, pero `POSIX.1` requiere que el callador defina este sindicato. En versiones de glibc donde este sindicato no se define, el macro `_SEM_SEMUN_UNDEFINED` se define en `<sys/sem.h>`.
+En algunas versiones anteriores de glibc, la unión `semun` se definía en `<sys/sem.h>`, pero POSIX.1 exige que el invocante defina esta unión. En las versiones de glibc en que esta unión *no* se define, se define la macro `_SEM_SEMUN_UNDEFINED` en `<sys/sem.h>`.
 
 ## Notas
 
-Las operaciones `IPC_INFO`, `SEM_STAT` y `SEM_INFO` son utilizadas por el programa `ipcs(1)` para proporcionar información sobre recursos asignados. En el futuro, pueden modificarse o trasladarse a una interfaz de sistema de archivos `/proc`.
+El programa `ipcs(1)` utiliza las operaciones `IPC_INFO`, `SEM_STAT` y `SEM_INFO` para proporcionar información sobre los recursos asignados. En el futuro podrían modificarse o trasladarse a una interfaz del sistema de archivos `/proc`.
 
-El siguiente límite de sistema en conjuntos de semaforas afecta a una llamada `semctl()`:
+El siguiente límite del sistema relativo a los conjuntos de semáforos afecta a una llamada a `semctl()`:
 
 `SEMVMX`
 
-: Valor máximo para `semval`: dependiente de la implementación (32767).
+: Valor máximo de `semval`: depende de la implementación (32767).
 
-Para mayor portabilidad, es mejor llamar siempre a `semctl()` con cuatro argumentos.
+Para una mayor portabilidad, es preferible invocar siempre `semctl()` con cuatro argumentos.
 
 ## Ejemplos
 
-Vea `shmop(2)`.
+Véase `shmop(2)`.
 
 ## Véase también
 
