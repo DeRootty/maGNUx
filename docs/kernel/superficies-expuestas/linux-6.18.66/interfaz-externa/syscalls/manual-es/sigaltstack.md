@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/sigaltstack.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo completo por asistente, 21-12-2026 (CD-20261221-094). Revisión semántica humana pendiente.** Traducción inicial automática del 17-12-2026; cotejada y rectificada frente al original roff, conservando los bloques literales. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original. [Registro del cotejo](auditoria-semantica/cotejo-directo-094.md).
 
 Autoría: Copyright 2001-2017, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/sigaltstack.2`; SHA-256 `bff55b5a71e701bf4b718090ba4870
 
 ## Nombre
 
-`sigaltstack` - set y/o conseguir contexto de pila de señal
+`sigaltstack` — establecer y/u obtener el contexto de la pila de señales
 
 ## Biblioteca
 
@@ -27,7 +27,7 @@ int sigaltstack(const stack_t *_Nullable restrict ss,
                 stack_t *_Nullable restrict old_ss);
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
+Requisitos de macros de comprobación de características de glibc (véase `feature_test_macros(7)`):
 
 `sigaltstack()`:
 
@@ -43,25 +43,17 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 ## Descripción
 
-`sigaltstack()` permite un hilo para definir una nueva pila de señal alternativa y/o recuperar el estado de una pila de señal alternativa existente. Una pila de señal alternativa se utiliza durante la ejecución de un controlador de señal si el establecimiento de ese manejador (ver `sigaction(2)`) lo solicitó.
+`sigaltstack()` permite que un hilo defina una nueva pila de señales alternativa y/u obtenga el estado de una pila de señales alternativa existente. Se utiliza una pila de señales alternativa durante la ejecución de un manejador de señales si se solicitó al establecer dicho manejador (véase `sigaction(2)`).
 
-La secuencia normal de eventos para usar una pila de señal alternativa es la siguiente:
+La secuencia normal para utilizar una pila de señales alternativa es la siguiente:
 
-1.
+1. Asignar un área de memoria que se utilizará para la pila de señales alternativa.
+2. Utilizar `sigaltstack()` para informar al sistema de la existencia y ubicación de la pila de señales alternativa.
+3. Al establecer un manejador de señales mediante `sigaction(2)`, informar al sistema de que debe ejecutarse en la pila de señales alternativa, especificando el indicador `SA_ONSTACK`.
 
-: Asignar un área de memoria para ser utilizado para la pila de señal alternativa.
+El argumento `ss` se utiliza para especificar una nueva pila de señales alternativa, mientras que `old_ss` se utiliza para obtener información sobre la pila de señales establecida en ese momento. Si solo interesa realizar una de estas tareas, el otro argumento puede especificarse como `NULL`.
 
-2.
-
-: Utilice `sigaltstack()` para informar al sistema de la existencia y ubicación de la pila de señal alternativa.
-
-3.
-
-: Al establecer un manipulador de señal utilizando `sigaction(2)`, informe al sistema que el manipulador de señal debe ejecutarse en la pila de señal alterna especificando el indicador `SA_ONSTACK`.
-
-El argumento `ss` se utiliza para especificar una nueva pila de señal alternativa, mientras que el argumento `old_ss` se utiliza para recuperar información sobre la pila de señal establecida actualmente. Si estamos interesados en realizar sólo una de estas tareas, entonces el otro argumento se puede especificar como `NULL`.
-
-El tipo `stack_t` utilizado para escribir los argumentos de esta función se define como sigue:
+El tipo `stack_t`, utilizado para declarar el tipo de los argumentos de esta función, se define del siguiente modo:
 
 ```
 typedef struct {
@@ -74,112 +66,111 @@ typedef struct {
 } stack_t;
 ```
 
-Para establecer una nueva pila de señal alternativa, los campos de esta estructura se establecen de la siguiente manera:
+Para establecer una nueva pila de señales alternativa, los campos de esta estructura se configuran como sigue:
 
 `ss.ss_flags`
 
-: Este campo contiene 0, o la siguiente indicador:
+: Este campo contiene 0 o el siguiente indicador:
 
 `SS_AUTODISARM` (desde Linux 4.7)
 
-: Limpiar la configuración de la pila de señal alternativa en la entrada al controlador de señal. Cuando el controlador de señal regrese, se restablecen los ajustes de la pila de señal alterna anterior.
+: Elimina la configuración de la pila de señales alternativa al entrar en el manejador de señales. Cuando el manejador retorna, se restaura la configuración anterior de la pila de señales alternativa.
 
-: Esta indicador fue agregada para que sea seguro cambiar de distancia del manipulador de señal con `swapcontext(3)`. Sin esta indicador, una señal posteriormente manejada corromperá el estado del manipulador de señal conmutado. En los núcleos donde esta indicador no está soportada, `sigaltstack()` falla con el error `EINVAL` cuando se suministra esta indicador.
+: Este indicador se añadió para que fuera seguro transferir la ejecución fuera del manejador de señales mediante `swapcontext(3)`. Sin este indicador, una señal manejada posteriormente corromperá el estado del manejador de señales cuyo contexto se abandonó. En los núcleos que no admiten este indicador, `sigaltstack()` falla con el error `EINVAL` cuando se proporciona dicho indicador.
 
 `ss.ss_sp`
 
-: Este campo especifica la dirección inicial de la pila. Cuando se invoca un manipulador de señal en la pila alternativa, el núcleo alinea automáticamente la dirección dada en `ss.ss_sp` a un límite de dirección adecuado para la arquitectura del hardware subyacente.
+: Este campo especifica la dirección inicial de la pila. Cuando se invoca un manejador de señales en la pila alternativa, el núcleo alinea automáticamente la dirección indicada en `ss.ss_sp` a un límite de dirección adecuado para la arquitectura de hardware subyacente.
 
 `ss.ss_size`
 
-: Este campo especifica el tamaño de la pila. La constante `SIGSTKSZ` se define como lo suficientemente grande para cubrir los requisitos de tamaño habitual para una pila de señal alternativa, y la constante `MINSIGSTKSZ` define el tamaño mínimo requerido para ejecutar un manipulador de señal.
+: Este campo especifica el tamaño de la pila. La constante `SIGSTKSZ` se define con un valor suficientemente grande para cubrir los requisitos habituales de tamaño de una pila de señales alternativa, y la constante `MINSIGSTKSZ` define el tamaño mínimo necesario para ejecutar un manejador de señales.
 
-Para desactivar una pila existente, especifique `ss.ss_flags` como `SS_DISABLE`. En este caso, el kernel ignora cualquier otra indicador en `ss.ss_flags` y los campos restantes en `ss`.
+Para deshabilitar una pila existente, especifique `SS_DISABLE` en `ss.ss_flags`. En este caso, el núcleo ignora cualquier otro indicador en `ss.ss_flags` y los restantes campos de `ss`.
 
-Si `old_ss` no es `NULL`, entonces se utiliza para devolver información sobre la pila de señal alternativa que estaba en efecto antes de la llamada a `sigaltstack()`. Los campos `old_ss.ss_sp` y `old_ss.ss_size` devuelven la dirección de inicio y el tamaño de esa pila. La `old_ss.ss_flags` puede devolver cualquiera de los siguientes valores:
+Si `old_ss` no es `NULL`, se utiliza para devolver información sobre la pila de señales alternativa que estaba vigente antes de la llamada a `sigaltstack()`. Los campos `old_ss.ss_sp` y `old_ss.ss_size` devuelven la dirección inicial y el tamaño de esa pila. El campo `old_ss.ss_flags` puede devolver cualquiera de los valores siguientes:
 
 `SS_ONSTACK`
 
-: El hilo está ejecutando actualmente en la pila de señal alternativa. (Nota que no es posible cambiar la pila de señal alternativa si el hilo está ejecutando actualmente en ella.)
+: El hilo se está ejecutando actualmente en la pila de señales alternativa. (Téngase en cuenta que no se puede cambiar la pila de señales alternativa mientras el hilo se esté ejecutando en ella.)
 
 `SS_DISABLE`
 
-: La pila de señal alternativa está actualmente deshabilitada.
+: La pila de señales alternativa está deshabilitada en ese momento.
 
-: Alternativamente, este valor se devuelve si el hilo está ejecutando actualmente en una pila de señal alternativa que se estableció utilizando el indicador `SS_AUTODISARM`. En este caso, es seguro alejarse del manipulador de señal con `swapcontext(3)`. También es posible configurar una pila de señal alternativa diferente utilizando una llamada adicional a `sigaltstack()`.
+: Como alternativa, se devuelve este valor si el hilo está ejecutándose en una pila de señales alternativa que se estableció con el indicador `SS_AUTODISARM`. En ese caso, es seguro transferir la ejecución fuera del manejador de señales mediante `swapcontext(3)`. También es posible establecer una pila de señales alternativa diferente mediante otra llamada a `sigaltstack()`.
 
 `SS_AUTODISARM`
 
-: La pila de señal alternativa ha sido marcada para ser autodesarmada como se describe anteriormente.
+: La pila de señales alternativa se ha marcado para desarmarse automáticamente, según se ha descrito anteriormente.
 
-Al especificar `ss` como `NULL`, y `old_ss` como valor no-`NULL`, se puede obtener la configuración actual para la pila de señal alterna sin cambiarlas.
+Especificando `ss` como `NULL` y un valor no nulo para `old_ss`, se puede obtener la configuración vigente de la pila de señales alternativa sin modificarla.
 
 ## Valor de retorno
 
-`sigaltstack()` devuelve 0 en el éxito, o -1 en el fracaso con `errno` set para indicar el error.
+`sigaltstack()` devuelve 0 si tiene éxito, o -1 si falla, y en este último caso establece `errno` para indicar el error.
 
 ## Errores
 
 `EFAULT`
 
-: Ya sea `ss` o `old_ss` no es `NULL` y apunta a una zona fuera del espacio de dirección del proceso.
+: Alguno de los argumentos `ss` u `old_ss` no es `NULL` y apunta a un área fuera del espacio de direcciones del proceso.
 
 `EINVAL`
 
-: `ss` no es `NULL` y el campo `ss_flags` contiene un indicador inválida.
+: `ss` no es `NULL` y el campo `ss_flags` contiene un indicador no válido.
 
 `ENOMEM`
 
-: El tamaño especificado de la nueva pila de señal alternativa `ss.ss_size` era inferior a `MINSIGSTKSZ`.
+: El tamaño especificado para la nueva pila de señales alternativa, `ss.ss_size`, era inferior a `MINSIGSTKSZ`.
 
 `EPERM`
 
-: Se intentó cambiar la pila de señal alternativa mientras estaba activa (es decir, el hilo ya estaba ejecutando en la pila de señal alternativa actual).
+: Se intentó cambiar la pila de señales alternativa mientras estaba activa (es decir, el hilo ya se estaba ejecutando en la pila de señales alternativa vigente).
 
 ## Atributos
 
 Para una explicación de los términos utilizados en esta sección, véase `attributes(7)`.
 
-|  |  |  |
+| Interfaz | Atributo | Valor |
 | --- | --- | --- |
-| `Interface` | `Attribute` | `Value` |
-| () | Seguridad de los panes | MT-Safe |
+| `sigaltstack()` | Seguridad en entornos multihilo | MT-Safe |
 
 ## Estándares
 
-`POSIX.1`-2024.
+POSIX.1-2024.
 
-`SS_AUTODISARM` es una extensión Linux.
+`SS_AUTODISARM` es una extensión de Linux.
 
 ## Historia
 
-`POSIX.1`2001, SUSv2, SVr4.
+POSIX.1-2001, SUSv2, SVr4.
 
 ## Notas
 
-El uso más común de una pila de señal alternativa es manejar la señal `SIGSEGV` que se genera si el espacio disponible para la pila estándar está agotado: en este caso, un manipulador de señal para `SIGSEGV` no puede ser invocado en la pila estándar; si queremos manejarla, debemos utilizar una pila de señal alternativa.
+El uso más habitual de una pila de señales alternativa consiste en manejar la señal `SIGSEGV` que se genera si se agota el espacio disponible para la pila estándar: en ese caso, no puede invocarse un manejador de `SIGSEGV` en la pila estándar; si se desea manejarla, debe utilizarse una pila de señales alternativa.
 
-Estableciendo una pila de señal alternativa es útil si un hilo espera que pueda agotar su pila estándar. Esto puede ocurrir, por ejemplo, porque la pila crece tan grande que encuentra el montón ascendente, o alcanza un límite establecido por una llamada a `setrlimit(RLIMIT_STACK, &rlim)`. Si la pila estándar está agotada, el núcleo envía el hilo una señal `SIGSEGV`. En estas circunstancias la única manera de capturar esta señal está en una pila de señal alternativa.
+Establecer una pila de señales alternativa resulta útil si un hilo prevé que podría agotar su pila estándar. Esto puede suceder, por ejemplo, porque la pila crezca tanto que se encuentre con el área de memoria dinámica (heap) que crece hacia arriba, o porque alcance un límite establecido mediante una llamada a `setrlimit(RLIMIT_STACK, &rlim)`. Si se agota la pila estándar, el núcleo envía al hilo una señal `SIGSEGV`. En esas circunstancias, la única forma de capturar esta señal es hacerlo en una pila de señales alternativa.
 
-En la mayoría de las arquitecturas de hardware soportadas por Linux, las pilas crecen hacia abajo. `sigaltstack()` automáticamente tiene en cuenta la dirección del crecimiento de las pilas.
+En la mayoría de las arquitecturas de hardware admitidas por Linux, las pilas crecen hacia abajo. `sigaltstack()` tiene en cuenta automáticamente la dirección de crecimiento de la pila.
 
-Las funciones llamadas desde un manipulador de señal ejecutando en una pila de señal alternativa también utilizarán la pila de señal alternativa. (Esto también se aplica a cualquier controlador invocado para otras señales mientras el hilo está ejecutando en la pila de señal alternativa.) A diferencia de la pila estándar, el sistema no extiende automáticamente la pila de señal alternativa. El funcionamiento del tamaño asignado de la pila de señal alternativa llevará a resultados impredecibles.
+Las funciones llamadas desde un manejador de señales que se ejecute en una pila de señales alternativa también utilizarán esa pila. (Esto se aplica igualmente a cualquier manejador invocado para otras señales mientras el hilo se esté ejecutando en la pila de señales alternativa.) A diferencia de lo que sucede con la pila estándar, el sistema no amplía automáticamente la pila de señales alternativa. Rebasar el tamaño asignado a la pila de señales alternativa producirá resultados impredecibles.
 
-Una llamada exitosa a `execve(2)` elimina cualquier pila de señal alternativa existente. Un proceso de niño creado a través de `fork(2)` hereda una copia de la configuración de la pila de señal alternativa de su padre. Lo mismo también es cierto para un proceso de niño creado utilizando `clone(2)`, a menos que los indicadores de clones incluyan `CLONE_VM` y no incluya `CLONE_VFORK`, en cuyo caso cualquier pila de señal alternativa que se estableció en el padre está deshabilitado en el proceso del niño.
+Una llamada satisfactoria a `execve(2)` elimina cualquier pila de señales alternativa existente. Un proceso hijo creado mediante `fork(2)` hereda una copia de la configuración de la pila de señales alternativa de su proceso padre. Lo mismo sucede con un proceso hijo creado mediante `clone(2)`, salvo si los indicadores de clonación incluyen `CLONE_VM` y no incluyen `CLONE_VFORK`; en ese caso, toda pila de señales alternativa establecida en el padre se deshabilita en el proceso hijo.
 
-`sigaltstack()` supera la llamada `sigstack()` más antigua. Para compatibilidad con retroceso, glibc también proporciona `sigstack()`. Todas las nuevas aplicaciones deben ser escritas usando `sigaltstack()`.
+`sigaltstack()` sustituye a la antigua llamada `sigstack()`. Por compatibilidad con versiones anteriores, glibc también proporciona `sigstack()`. Todas las aplicaciones nuevas deberían escribirse utilizando `sigaltstack()`.
 
 ### Historia
 
-4.2BSD tenía una llamada al sistema `sigstack()`. Usaba una estructura ligeramente diferente, y tenía la mayor desventaja que el callador tenía que saber la dirección del crecimiento de la pila.
+4.2BSD disponía de la llamada al sistema `sigstack()`. Utilizaba una estructura ligeramente diferente y tenía como principal inconveniente que el llamante debía conocer la dirección de crecimiento de la pila.
 
 ## Fallos
 
-En Linux 2.2 y antes, la única indicador que se puede especificar en `ss.sa_flags` Estaba en el `SS_DISABLE`. En el camino hasta la liberación de Linux 2.4 kernel, se hizo un cambio para permitir `sigaltstack()` permitir `ss.ss_flags==SS_ONSTACK` con el mismo significado que `ss.ss_flags==0` (es decir, la inclusión de `SS_ONSTACK` in in ingles `ss.ss_flags` es un no-op). En otras implementaciones, y según `POSIX.1`, `SS_ONSTACK` aparece sólo como un indicador notificada `old_ss.ss_flags`. En Linux, no hay necesidad de especificar `SS_ONSTACK` en `ss.ss_flags`, y de hecho debe evitarse por motivos de portabilidad: varios otros sistemas dan un error si `SS_ONSTACK` se especifica en `ss.ss_flags`.
+En Linux 2.2 y anteriores, el único indicador que se podía especificar en `ss.sa_flags` era `SS_DISABLE`. En el periodo previo a la publicación del núcleo Linux 2.4, se introdujo un cambio para que `sigaltstack()` admitiera `ss.ss_flags==SS_ONSTACK` con el mismo significado que `ss.ss_flags==0` (es decir, incluir `SS_ONSTACK` en `ss.ss_flags` no tiene efecto). En otras implementaciones, y según POSIX.1, `SS_ONSTACK` aparece únicamente como un indicador devuelto en `old_ss.ss_flags`. En Linux nunca es necesario especificar `SS_ONSTACK` en `ss.ss_flags` y, de hecho, debe evitarse hacerlo por motivos de portabilidad: varios otros sistemas devuelven un error si se especifica `SS_ONSTACK` en `ss.ss_flags`.
 
 ## Ejemplos
 
-El siguiente segmento de código muestra el uso de `sigaltstack()` (y `sigaction(2)`) para instalar una pila de señal alternativa que es empleada por un manipulador para la señal `SIGSEGV`:
+El siguiente fragmento de código demuestra el uso de `sigaltstack()` (y `sigaction(2)`) para instalar una pila de señales alternativa para que la utilice un manejador de la señal `SIGSEGV`:
 
 ```
 stack_t ss;

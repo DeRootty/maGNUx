@@ -1,0 +1,48 @@
+{
+  "id": "CD-20261221-094",
+  "date": "2026-12-21",
+  "baseline_commit": "de991c5a20cb3876981ebd8c285faa6b322a4bcf",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 476,
+  "pending": 25,
+  "pages": [
+    {
+      "page": "sigaltstack",
+      "source_path": "man/man2/sigaltstack.2",
+      "source_sha256": "bff55b5a71e701bf4b718090ba4870df8e9b4a6608f66241088ddd5ac8b59e62",
+      "source_git_blob": "01514da6e4d3521ce1fa4ec701b74340da022eb0",
+      "previous_sha256": "daf708189aa5837d60b69f866dfff50d6fef3c26c5c5b69081c1c51d1b85fc41",
+      "previous_git_blob": "04cb1ba6569f870598155ccc31aea2d631dcb5cc",
+      "translation_sha256": "3ecf0fe66d7bda73b73f3d28061278e93fc1d7d2bc34e5c783d6d5cae7cf0a4c",
+      "translation_git_blob": "cea5f366e2900e022973d1cce4dd629f7f8aa040",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "ATTRIBUTES",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "BUGS",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "History"
+      ],
+      "source_pre_blocks": 5,
+      "translation_literal_blocks": 5,
+      "literal_blocks_check": "Los cinco bloques permanecen idénticos al borrador previo. Se contrastaron la inclusión, el prototipo con _Nullable restrict, la expresión lógica de macros de glibc, los tipos y campos de stack_t y el fragmento ilustrativo con el roff, normalizando espacios de presentación y escapes tipográficos.",
+      "changed": true,
+      "correction_id": "CD-20261221-094-01",
+      "discrepancy": "El borrador deformaba los requisitos de macros de glibc, el establecimiento y la consulta de la pila alternativa, el cambio de contexto seguro de SS_AUTODISARM, la seguridad multihilo (perdía además el nombre de la interfaz en la tabla), el formato de POSIX.1-2001, el agotamiento y rebasamiento de la pila, y las condiciones de herencia. Era impreciso en los errores y la descripción histórica de SS_ONSTACK.",
+      "correction": "Se restituyeron en castellano las tres etapas de establecimiento de una pila alternativa, las condiciones independientes de ss y old_ss, los tres campos de stack_t y sus tipos, la restauración de la configuración al retornar, la corrupción sin SS_AUTODISARM, las condiciones de EINVAL y SS_DISABLE, y los tres posibles estados devueltos en old_ss.ss_flags. Se precisaron el retorno y los cuatro errores, el atributo MT-Safe, los estándares e historia, la señal SIGSEGV al agotarse la pila estándar, el crecimiento y rebasamiento de la pila alternativa, la eliminación mediante execve y la herencia por fork y clone, preservando la conjunción CLONE_VM y no CLONE_VFORK. Se conservó la distinción histórica entre sigaltstack, la llamada al sistema sigstack y su provisión por glibc, y la advertencia de portabilidad sobre SS_ONSTACK.",
+      "source_discrepancies": "Se conserva literalmente ss.sa_flags en BUGS porque así figura en el roff, aunque la estructura y el resto de la página utilizan ss.ss_flags. Se conserva la expresión sa.sa_handler = handler(); del ejemplo, pese a que su comentario habla de la dirección de un manejador; no se modifica ni se certifica el código ilustrativo. Los comentarios roff sobre el commit de SS_AUTODISARM, la duda FIXME sobre el diseño de la API y el cambio histórico previo a Linux 2.4 permanecen intactos en el original; no se convierten en requisitos normativos."
+    }
+  ]
+}
