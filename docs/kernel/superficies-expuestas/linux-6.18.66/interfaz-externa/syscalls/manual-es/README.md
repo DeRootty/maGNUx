@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (21-12-2026)** [480 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 21 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (21-12-2026)** [481 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 20 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -224,7 +224,7 @@
 | [splice.2](splice.md) | [roff](original/splice.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [stat.2](stat.md) | [roff](original/stat.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [statfs.2](statfs.md) | [roff](original/statfs.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [statmount.2](statmount.md) | [roff](original/statmount.2) | Borrador automático íntegro |
+| [statmount.2](statmount.md) | [roff](original/statmount.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [statx.2](statx.md) | [roff](original/statx.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
 | [stime.2](stime.md) | [roff](original/stime.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [swapon.2](swapon.md) | [roff](original/swapon.2) | Cotejo directo completo por asistente; revisión humana pendiente |

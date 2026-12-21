@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/statmount.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo completo por asistente, 21-12-2026 (CD-20261221-099). Revisión semántica humana pendiente.** Traducción inicial automática del 17-12-2026; cotejada y rectificada frente al original roff, conservando los bloques literales. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original. [Registro del cotejo](auditoria-semantica/cotejo-directo-099.md).
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/statmount.2`; SHA-256 `f63ae0ee07329fdec7f08eb496fb48ca
 
 ## Nombre
 
-`statmount` - obtener un estado de montaje
+`statmount` — obtener el estado de un montaje
 
 ## Biblioteca
 
@@ -83,151 +83,149 @@ struct statmount {
 };
 ```
 
-`Note`: glibc no proporciona envoltura para `statmount()`, necesitando el uso de `syscall(2)`.
+**Nota:** glibc no proporciona una función envoltorio para `statmount()`, por lo que es necesario utilizar `syscall(2)`.
 
 ## Descripción
 
-Para acceder a la categoría de montaje, el callador debe tener `CAP_SYS_ADMIN` en el espacio de nombres de usuario. En caso de acceder a un montaje en un espacio de nombres de montaje extranjero (espejado a través de `req.mnt_ns_id` o `req.mnt_ns_fd`), el espacio de nombres de montaje extranjero debe ser hijo del espacio de nombres actual.
+Para acceder al estado de un montaje, el llamante debe disponer de `CAP_SYS_ADMIN` en el espacio de nombres de usuario. En caso de acceder a un montaje en un espacio de nombres de montaje ajeno (especificado mediante `req.mnt_ns_id` o `req.mnt_ns_fd`), dicho espacio de nombres de montaje debería ser hijo del espacio de nombres actual.
 
-Esta función devuelve información sobre un montaje, almacenando en el búfer apuntado por `smbuf`. El búfer devuelto es un estatmount de estructura que es de tamaño `bufsize` con los campos rellenados como se describe a continuación. `flags` debe ser 0 o `STATMOUNT_BY_FD`.
+Esta función devuelve información acerca de un montaje, almacenándola en el búfer al que apunta `smbuf`. El búfer devuelto es una `struct statmount` de tamaño `bufsize`, cuyos campos se rellenan como se describe a continuación. `flags` debe ser 0 o `STATMOUNT_BY_FD`.
 
-(Nota que el espacio reservado y el relleno se omite.)
+(Téngase en cuenta que se omiten el espacio reservado y el relleno.)
 
 ### La estructura `mnt_id_req`
 
-`req.size` es utilizado por el kernel para determinar en qué `struct mnt_id_req` se está pasando; siempre debe ser fijado a `sizeof(struct mnt_id_req)`.
+El núcleo utiliza `req.size` para determinar qué `struct mnt_id_req` se le está pasando; siempre debería establecerse a `sizeof(struct mnt_id_req)`.
 
-`req.mnt_ns_fd` se puede obtener desde `PIDFD_GET_MNT_NAMESPACE` `ioctl(2)` operación o abriendo un descriptor de archivos a `/proc/`pid`/ns/mnt` y se utiliza para especificar un espacio de nombres de montaje extranjero en el que se puede consultar `req.mnt_id` (desde Linux 6.18).
+`req.mnt_ns_fd` puede obtenerse mediante la operación `PIDFD_GET_MNT_NAMESPACE` de `ioctl(2)` o abriendo un descriptor de archivo de `/proc/pid/ns/mnt`; se utiliza para especificar un espacio de nombres de montaje ajeno en el que consultar `req.mnt_id` (desde Linux 6.18).
 
-`req.mnt_fd` es un descriptor de archivos en un montaje. Si se especifica el indicador `STATMOUNT_BY_FD`, `req.mnt_id` y `req.mnt_ns_id` son ceroed, la función devolverá información sobre el montaje del descriptor de archivos está en (ya que Linux 7.0).
+`req.mnt_fd` es un descriptor de archivo situado en un montaje. Si se especifica el indicador `STATMOUNT_BY_FD` y se ponen a cero `req.mnt_id` y `req.mnt_ns_id`, la función devolverá información sobre el montaje en el que se encuentra el descriptor de archivo (desde Linux 7.0).
 
-El fd también puede estar en un montaje que ha sido lazimente sin montar (ver `umount2(2)` con `MNT_DETACH`). En este caso, `STATMOUNT_MNT_POINT` y `STATMOUNT_MNT_NS_ID` serán sin montar, ya que un montaje no montado ya no es parte del sistema de archivos.
+El descriptor de archivo también puede estar en un montaje que haya sido desmontado de forma diferida (véase `umount2(2)` con `MNT_DETACH`). En este caso, los indicadores `STATMOUNT_MNT_POINT` y `STATMOUNT_MNT_NS_ID` no estarán establecidos, puesto que un montaje desmontado ya no forma parte del sistema de archivos.
 
-`req.mnt_id` se puede obtener desde `statx(2)` utilizando `STATX_MNT_ID_UNIQUE` o desde `listmount(2)` y se utiliza como identificador para consultar el estado del punto de montaje deseado.
+`req.mnt_id` puede obtenerse mediante `statx(2)`, usando `STATX_MNT_ID_UNIQUE`, o mediante `listmount(2)`, y se utiliza como identificador para consultar el estado del punto de montaje deseado.
 
-`req.param` se utiliza para decirle al núcleo que campos el callador está interesado en. Es una combinación ORed de las siguientes constantes
+`req.param` se utiliza para indicar al núcleo qué campos interesan al llamante. Es una combinación mediante OR bit a bit de las siguientes constantes:
 
-|  |  |
+| Constante | Campos solicitados/obtenidos |
 | --- | --- |
-| `STATMOUNT_SB_BASIC` | /` Want/got sb_` */ |
-| `STATMOUNT_MNT_BASIC` | /` Want/got mnt_` */ |
-| `STATMOUNT_PROPAGATE_FROM` | /` Want/got propagate_from `/ |
-| `STATMOUNT_MNT_ROOT` | /` Want/got mnt_root `/ |
-| `STATMOUNT_MNT_POINT` | /` Want/got mnt_point `/ |
-| `STATMOUNT_FS_TYPE` | /` Want/got fs_type `/ |
-| `STATMOUNT_MNT_NS_ID` | /` Want/got mnt_ns_id `/ |
-| `STATMOUNT_MNT_OPTS` | /` Want/got mnt_opts `/ |
-| `STATMOUNT_FS_SUBTYPE` | /` Want/got fs_subtype `/ |
-| `STATMOUNT_SB_SOURCE` | /` Want/got sb_source `/ |
-| `STATMOUNT_OPT_ARRAY` | /` Want/got opt_{num,array} `/ |
-| `STATMOUNT_OPT_SEC_ARRAY` | /` Want/got opt_sec_{num,array} `/ |
-| `STATMOUNT_MNT_UIDMAP` | /` Want/got uidmap{_num,} `/ |
-| `STATMOUNT_MNT_GIDMAP` | /` Want/got gidmap{_num,} `/ |
-| `STATMOUNT_SUPPORTED_MASK` | /` Want/got supported mask flags `/ |
+| `STATMOUNT_SB_BASIC` | `sb_*` |
+| `STATMOUNT_MNT_BASIC` | `mnt_*` |
+| `STATMOUNT_PROPAGATE_FROM` | `propagate_from` |
+| `STATMOUNT_MNT_ROOT` | `mnt_root` |
+| `STATMOUNT_MNT_POINT` | `mnt_point` |
+| `STATMOUNT_FS_TYPE` | `fs_type` |
+| `STATMOUNT_MNT_NS_ID` | `mnt_ns_id` |
+| `STATMOUNT_MNT_OPTS` | `mnt_opts` |
+| `STATMOUNT_FS_SUBTYPE` | `fs_subtype` |
+| `STATMOUNT_SB_SOURCE` | `sb_source` |
+| `STATMOUNT_OPT_ARRAY` | `opt_{num,array}` |
+| `STATMOUNT_OPT_SEC_ARRAY` | `opt_sec_{num,array}` |
+| `STATMOUNT_MNT_UIDMAP` | `uidmap{_num,}` |
+| `STATMOUNT_MNT_GIDMAP` | `gidmap{_num,}` |
+| `STATMOUNT_SUPPORTED_MASK` | Indicadores de la máscara admitida |
 
-En general, el núcleo no rechaza valores en `req.param` aparte de los anteriores. (Para una excepción, consulte `EINVAL` en errores.) En cambio, simplemente informa al callador qué valores son soportados por este kernel y sistema de archivos a través del campo `statmount.mask`. Por lo tanto, no simplemente establecer `req.param` a `UINT_MAX` (todas las bits set), como uno o más bits pueden, en el futuro, ser utilizados para especificar una extensión para.
+En general, el núcleo **no** rechaza valores de `req.param` distintos de los anteriores. (Para una excepción, véase `EINVAL` en Errores.) En lugar de ello, simplemente informa al llamante, mediante el campo `statmount.mask`, de qué valores admite este núcleo y sistema de archivos. Por tanto, **no** se debe establecer sin más `req.param` a `UINT_MAX` (todos los bits a uno), ya que en el futuro podrían utilizarse uno o más bits para especificar una ampliación del búfer.
 
-`req.mnt_ns_id` se puede obtener de `NS_GET_MNTNS_ID` `ioctl(2)` operación y se utiliza para especificar un espacio de nombres de montaje extranjero en el que se puede consultar `req.mnt_id` (desde Linux 6.11).
+`req.mnt_ns_id` puede obtenerse mediante la operación `NS_GET_MNTNS_ID` de `ioctl(2)` y se utiliza para especificar un espacio de nombres de montaje ajeno en el que consultar `req.mnt_id` (desde Linux 6.11).
 
 ### La información devuelta
 
-La información de estado para el montaje objetivo se devuelve en la estructura `statmount` señalada por `smbuf`.
+La información de estado del montaje consultado se devuelve en la estructura `statmount` a la que apunta `smbuf`.
 
-Los campos en la estructura `statmount` son:
+Los campos de la estructura `statmount` son:
 
 `smbuf.size`
 
-: El tamaño de la estructura devuelta `smbuf`, incluyendo cualquiera de los campos de cuerdas que fueron rellenados.
+: El tamaño de la estructura `smbuf` devuelta, incluidos los campos de cadenas que se hayan rellenado.
 
 `smbuf.mnt_opts` (desde Linux 6.11)
 
-: El offset a la ubicación en el `smbuf.str` búfer que contiene una lista separada de coma de opciones de montaje, similiar a los que están en `proc_pid_mountinfo(5)``.` Es una cuerda de término nulo.
+: El desplazamiento hasta la posición del búfer `smbuf.str` que contiene una lista de opciones de montaje separadas por comas, similar a las de `proc_pid_mountinfo(5)`. Es una cadena terminada en un byte nulo.
 
 `smbuf.mask`
 
-: La combinación ORed de `STATMOUNT_`*** indicadores indicando qué campos se llenaron y por lo tanto válidos. El kernel puede devolver campos que no se solicitaron, y puede no devolver campos que se solicitaron, dependiendo de lo que el sistema de archivos de respaldo y el kernel soporta. En cualquier caso, `req.param` no será igual a `mask`.
+: Combinación mediante OR bit a bit de los indicadores `STATMOUNT_*` que indican qué campos se han rellenado y son, por tanto, válidos. El núcleo puede devolver campos que no se hayan solicitado y puede no devolver campos que sí se hayan solicitado, según lo que admitan el sistema de archivos subyacente y el núcleo. En cualquiera de estos dos casos, `req.param` no será igual a `mask`.
 
-`smbuf.sb_dev_major`
+`smbuf.sb_dev_major`, `smbuf.sb_dev_minor`
 
-`smbuf.sb_dev_minor`
-
-: El dispositivo que se monta en este punto de montaje.
+: El dispositivo montado en este punto de montaje.
 
 `smbuf.sb_magic`
 
-: El sistema de archivos específico super bloque magia.
+: El valor mágico del superbloque, específico del sistema de archivos.
 
 `smbuf.sb_flags`
 
-: Las indicadores que se fijan en la super bloque, una combinación ORed de `SB_RDONLY`, `SB_SYNCHRONOUS`, `SB_DIRSYNC`, `SB_LAZYTIME`.
+: Los indicadores establecidos en el superbloque, en una combinación mediante OR bit a bit de `SB_RDONLY`, `SB_SYNCHRONOUS`, `SB_DIRSYNC`, `SB_LAZYTIME`.
 
 `smbuf.fs_type`
 
-: El offset a la ubicación en el búfer `smbuf.str` que contiene la representación de cadena del sistema de archivos montado. Es una cadena delimitada nula.
+: El desplazamiento hasta la posición del búfer `smbuf.str` que contiene la representación en forma de cadena del sistema de archivos montado. Es una cadena terminada en un byte nulo.
 
 `smbuf.mnt_id`
 
-: El único ID de montaje del montaje.
+: El identificador único de montaje del montaje.
 
 `smbuf.mnt_parent_id`
 
-: El único ID de montaje del punto de montaje de los padres de este montaje. Si este es el punto de montaje raíz entonces `smbuf.mnt_id == smbuf.parent_mount_id`.
+: El identificador único de montaje del punto de montaje padre de este montaje. Si se trata del punto de montaje raíz, entonces `smbuf.mnt_id == smbuf.parent_mount_id`.
 
 `smbuf.mnt_id_old`
 
-: Esto corresponde al ID de montaje que se exporta por `/proc/`pid`/mountinfo`.
+: Corresponde al identificador de montaje publicado por `/proc/pid/mountinfo`.
 
 `smbuf.mnt_parent_id_old`
 
-: Esto corresponde al ID de montaje de los padres que se exporta por `/proc/`pid`/mountinfo`.
+: Corresponde al identificador del montaje padre publicado por `/proc/pid/mountinfo`.
 
 `smbuf.mnt_attr`
 
-: Las indicadores `MOUNT_ATTR_`*** se fijan en este punto de montaje.
+: Los indicadores `MOUNT_ATTR_*` establecidos en este punto de montaje.
 
 `smbuf.mnt_propagation`
 
-: Las indicadores de propagación de montaje, que pueden ser una de `MS_SHARED`, `MS_SLAVE`, `MS_PRIVATE`, `MS_UNBINDABLE`.
+: Los indicadores de propagación del montaje, que pueden ser uno de `MS_SHARED`, `MS_SLAVE`, `MS_PRIVATE`, `MS_UNBINDABLE`.
 
 `smbuf.mnt_peer_group`
 
-: El ID del grupo de pares compartido.
+: El identificador del grupo de pares compartido.
 
 `smbuf.mnt_master`
 
-: El punto de montaje recibe su propagación de este ID de montaje.
+: El punto de montaje recibe la propagación de este identificador de montaje.
 
 `smbuf.propagate_from`
 
-: La identificación del espacio de nombres que propagamos.
+: El identificador del espacio de nombres desde el que se recibió la propagación.
 
 `smbuf.mnt_root`
 
-: El offset a la ubicación en el búfer `smbuf.str` que contiene la representación de cadena del montaje relativo a la raíz del sistema de archivos. Es una cadena de duración nula.
+: El desplazamiento hasta la posición del búfer `smbuf.str` que contiene la representación en forma de cadena del montaje con respecto a la raíz del sistema de archivos. Es una cadena terminada en un byte nulo.
 
 `smbuf.mnt_point`
 
-: El offset a la ubicación en el búfer `smbuf.str` que contiene la representación de cadena del montaje relativo a la raíz actual (es decir, si usted está en un `chroot`). Es una cadena de duración nula.
+: El desplazamiento hasta la posición del búfer `smbuf.str` que contiene la representación en forma de cadena del montaje con respecto a la raíz actual (por ejemplo, si se está dentro de un `chroot`). Es una cadena terminada en un byte nulo.
 
 `smbuf.mnt_ns_id` (desde Linux 6.11)
 
-: La identificación única del espacio de montaje que pertenece al montaje.
+: El identificador único del espacio de nombres de montaje al que pertenece el montaje.
 
 `smbuf.fs_subtype` (desde Linux 6.13)
 
-: El offset a la ubicación en el buffer `smbuf.str` que contiene la representación de cadena del subtipo del sistema de archivos. Esto es particularmente útil para desambiguar `FUSE` monturas. Es una cadena delimitada nula.
+: El desplazamiento hasta la posición del búfer `smbuf.str` que contiene la representación en forma de cadena del subtipo del sistema de archivos. Es especialmente útil para distinguir los montajes FUSE. Es una cadena terminada en un byte nulo.
 
 `smbuf.sb_source` (desde Linux 6.13)
 
-: El offset a la ubicación en la `smbuf.str` que contiene la fuente del montaje. Es una cadena delimitada nula.
+: El desplazamiento hasta la posición de `smbuf.str` que contiene el origen del montaje. Es una cadena terminada en un byte nulo.
 
 `smbuf.opt_num` (desde Linux 6.13)
 
-: El número de opciones de sistema de archivos se establece en el montaje.
+: El número de opciones del sistema de archivos establecidas en el montaje.
 
 `smbuf.opt_array` (desde Linux 6.13)
 
-: El offset a la ubicación en el búfer `smbuf.str` que contiene opciones de sistema de archivos separados por bytes null. Se pueden iterar con la ayuda de `smbuf.opt_num`.
+: El desplazamiento hasta la posición del búfer `smbuf.str` que contiene las opciones del sistema de archivos separadas por bytes nulos. Se pueden recorrer con ayuda de `smbuf.opt_num`.
 
 `smbuf.opt_sec_num` (desde Linux 6.13)
 
@@ -235,61 +233,61 @@ Los campos en la estructura `statmount` son:
 
 `smbuf.opt_sec_array` (desde Linux 6.13)
 
-: El offset a la ubicación en el búfer `smbuf.str` que contiene opciones de seguridad separadas por bytes null. Pueden ser iterados con la ayuda de `smbuf.opt_sec_num`.
+: El desplazamiento hasta la posición del búfer `smbuf.str` que contiene las opciones de seguridad separadas por bytes nulos. Se pueden recorrer con ayuda de `smbuf.opt_sec_num`.
 
 `smbuf.mnt_uidmap_num` (desde Linux 6.15)
 
-: El número de cartografías uid aplicadas en el montaje. Si `smbuf.mask` tiene `STATMOUNT_MNT_UIDMAP` set y este campo es 0, entonces los mapas uid aplicados en el montaje no pueden ser resueltos en el espacio de nombres de usuario del caller.
+: El número de correspondencias de UID aplicadas al montaje. Si el indicador `STATMOUNT_MNT_UIDMAP` está establecido en `smbuf.mask` y este campo vale 0, las correspondencias de UID aplicadas al montaje no pueden resolverse en el espacio de nombres de usuario del llamante.
 
 `smbuf.mnt_uidmap` (desde Linux 6.15)
 
-: El offset a la ubicación en el buffer `smbuf.str` que contiene cartografías uid como cadenas consecutivas de duración nula. Se pueden iterar con la ayuda de `smbuf.mnt_uidmap_num`. Toda la gama de cartografías uid debe ser resolvable en el espacio de nombres de usuario del callador.
+: El desplazamiento hasta la posición del búfer `smbuf.str` que contiene las correspondencias de UID como cadenas consecutivas terminadas en bytes nulos. Se pueden recorrer con ayuda de `smbuf.mnt_uidmap_num`. Todo el intervalo de correspondencias de UID debe poder resolverse en el espacio de nombres de usuario del llamante.
 
 `smbuf.mnt_gidmap_num` (desde Linux 6.15)
 
-: El número de mapas gid aplicados en el montaje. Si `smbuf.mask` tiene `STATMOUNT_MNT_GIDMAP` set y este campo es 0, entonces los mapas gid aplicados en el montaje no se pueden resolver en el espacio de nombres de usuario del caller.
+: El número de correspondencias de GID aplicadas al montaje. Si el indicador `STATMOUNT_MNT_GIDMAP` está establecido en `smbuf.mask` y este campo vale 0, las correspondencias de GID aplicadas al montaje no pueden resolverse en el espacio de nombres de usuario del llamante.
 
 `smbuf.mnt_gidmap` (desde Linux 6.15)
 
-: El offset a la ubicación en el buffer `smbuf.str` que contiene mapas gid como cadenas consecutivas de duración nula. Se pueden iterar con la ayuda de `smbuf.mnt_gidmap_num`. Toda la gama de mapas gid debe ser resolvable en el espacio de nombres de usuario del callador.
+: El desplazamiento hasta la posición del búfer `smbuf.str` que contiene las correspondencias de GID como cadenas consecutivas terminadas en bytes nulos. Se pueden recorrer con ayuda de `smbuf.mnt_gidmap_num`. Todo el intervalo de correspondencias de GID debe poder resolverse en el espacio de nombres de usuario del llamante.
 
 `smbuf.supported_mask` (desde Linux 6.15)
 
-: La combinación ORed de los indicadores `STATMOUNT_`*** apoyadas por el núcleo actual.
+: Combinación mediante OR bit a bit de los indicadores `STATMOUNT_*` admitidos por el núcleo actual.
 
 ## Valor de retorno
 
-En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve cero. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
 `EPERM`
 
-: Se niega la autorización para acceder a este montaje.
+: Se deniega el permiso de acceder al montaje.
 
 `EFAULT`
 
-: `req` o `smbuf` apunta a una ubicación fuera del espacio de dirección accesible del proceso.
+: `req` o `smbuf` apunta a una posición fuera del espacio de direcciones accesible del proceso.
 
 `EINVAL`
 
-: Bandera inválida especificada en `flags`.
+: Indicador no válido especificado en `flags`.
 
 `EINVAL`
 
-: `req` es de tamaño insuficiente para ser utilizado.
+: El tamaño de `req` es insuficiente para utilizarlo.
 
 `EINVAL`
 
-: Se establecieron `req.mnt_ns_id` y `req.mnt_ns_fd`.
+: Se han establecido tanto `req.mnt_ns_id` como `req.mnt_ns_fd`.
 
 `EINVAL`
 
-: `req.mnt_id` o `req.mnt_ns_id` se especificó junto a `req.mnt_fd`.
+: Se ha especificado `req.mnt_id` o `req.mnt_ns_id` junto con `req.mnt_fd`.
 
 `EBADF`
 
-: `req.mnt_fd` es un descriptor de archivos inválido.
+: `req.mnt_fd` no es un descriptor de archivo válido.
 
 `E2BIG`
 
@@ -297,7 +295,7 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `EOVERFLOW`
 
-: El tamaño de `smbuf` es demasiado pequeño para contener ya sea `smbuf.fs_type`, `smbuf.mnt_root`, o `smbuf.mnt_point`. Asignar un búfer más grande y retratar la llamada.
+: El tamaño de `smbuf` es insuficiente para contener alguno de `smbuf.fs_type`, `smbuf.mnt_root` o `smbuf.mnt_point`. Asigne un búfer mayor y vuelva a intentar la llamada.
 
 `ENOENT`
 
@@ -305,7 +303,7 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `ENOMEM`
 
-: Fuera de memoria (es decir, memoria del núcleo).
+: Memoria agotada (es decir, memoria del núcleo).
 
 ## Estándares
 
