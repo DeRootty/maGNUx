@@ -1,0 +1,48 @@
+{
+  "id": "CD-20261221-091",
+  "date": "2026-12-21",
+  "baseline_commit": "937d2809fc3fad10505b2ac2dddefd5ce40cbe12",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 473,
+  "pending": 28,
+  "pages": [
+    {
+      "page": "shmget",
+      "source_path": "man/man2/shmget.2",
+      "source_sha256": "77cd4a11392ae1b0f6fa3f8f11abd2dc37c42059e7cd53b867075a65b1a7cd96",
+      "source_git_blob": "4b11e446554f5319fa2864b8f0c2c0271791c892",
+      "previous_sha256": "3e480a6662f27694ae6c5ee2c6a8102c0a1bc36551f879da92b78651b2a85498",
+      "previous_git_blob": "afd986a631a64be6082f02278629a7543ab990bc",
+      "translation_sha256": "0a1dd1011622c4fd58270ea3fce039073e2afe6680c0441b4e919f7400bfe14f",
+      "translation_git_blob": "94bb15dc189bc810c4717a5042177b167aac6769",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "BUGS",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "Shared memory limits",
+        "Linux notes"
+      ],
+      "source_pre_blocks": 6,
+      "translation_literal_blocks": 6,
+      "literal_blocks_check": "Los seis bloques permanecen idénticos al borrador previo. Se contrastaron la sinopsis, las definiciones de constantes y las tres fórmulas con el roff, normalizando espacios de presentación y escapes tipográficos.",
+      "changed": true,
+      "correction_id": "CD-20261221-091-01",
+      "discrepancy": "El borrador no precisaba el redondeo hacia arriba del tamaño, oscurecía las condiciones alternativas de creación, deformaba hugetlb como «bigtlb» y el logaritmo en base 2, confundía las unidades de SHMALL y la ausencia de limitación, los nueve bits de modo y la condición de membresía del grupo hugetlb_shm_group.",
+      "correction": "Se restituyeron las condiciones de creación y acceso, los seis indicadores, las definiciones de tamaño de página grande y la semántica de SHM_NORESERVE, las seis reglas de inicialización de shmid_ds, la distinción entre clave IPC_PRIVATE y los indicadores, las nueve entradas de error, los cuatro límites SHMALL, SHMMAX, SHMMIN y SHMMNI, el dato de ausencia de un límite SHMSEG y sus antecedentes históricos. Se cotejaron las referencias, la sinopsis y las fórmulas, conservando los seis bloques literales.",
+      "source_discrepancies": "Se conserva la afirmación de NOTES según la cual IPC_PRIVATE hace ignorar los bits de shmflg salvo los nueve menos significativos, sin extrapolar su interacción efectiva con SHM_HUGETLB u otros indicadores. La enumeración fuente de la inicialización de shmid_ds no incluye shm_cpid; no se agrega una regla de comportamiento ausente del original. Se mantiene la fórmula ULONG_MAX - 2^24 en su notación matemática del roff; no debe interpretarse como una expresión C con operador XOR. La formulación inicial «create a new set» se traslada como crear un segmento nuevo, según el contexto inmediato. No se verifican aquí estos extremos frente al código del núcleo."
+    }
+  ]
+}
