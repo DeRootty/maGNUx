@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/prctl.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 21-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-078.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Para decisiones de autorización o ABI deben consultarse el original y la interfaz del núcleo.
 
 Autoría: Copyright 1998, Andries E. Brouwer <aeb@cwi.nl>; Copyright 2002-2015, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, Guillem Jover <guillem@hadrons.org>; Copyright 2010, Andi Kleen <andi@firstfloor.org>; Copyright 2012, Cyrill Gorcunov <gorcunov@gmail.com>; Copyright 2014, Dave Hansen <dave.hansen@linux.intel.com>; Copyright 2016, Eugene Syromyatnikov <evgsyr@gmail.com>; Copyright 2018, Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/prctl.2`; SHA-256 `9ecd0f7b12934aa7b415a6c784928efded51
 
 ## Nombre
 
-`prctl` - operaciones en un proceso o hilo
+`prctl` - operaciones sobre un proceso o hilo
 
 ## Biblioteca
 
@@ -29,9 +29,9 @@ int prctl(int op, ...);
 
 ## Descripción
 
-`prctl()` manipula diversos aspectos del comportamiento del hilo invocante o proceso.
+`prctl()` modifica diversos aspectos del comportamiento del hilo o proceso invocante.
 
-`prctl()` se llama con un primer argumento que describe qué hacer, y otros argumentos con un significado dependiendo del primero. El primer argumento puede ser:
+El primer argumento de `prctl()` indica qué operación realizar, y el significado de los argumentos adicionales depende del primero. El primer argumento puede ser cualquiera de los enumerados a continuación.
 
 `PR_CAP_AMBIENT`
 
@@ -159,27 +159,27 @@ int prctl(int op, ...);
 
 ## Valor de retorno
 
-En caso de éxito, se devuelve un valor no negativo. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve un valor no negativo. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
 `EINVAL`
 
-: El valor de `op` no es reconocido, o no es compatible con este sistema.
+: El valor de `op` no se reconoce o no está admitido en este sistema.
 
 `EINVAL`
 
-: Un argumento no utilizado es no cero.
+: Un argumento que no se utiliza tiene un valor distinto de cero.
 
 ## Versiones
 
-`IRIX` tiene una llamada al sistema `prctl()` (también introducida en Linux 2.1.44 como `irix_prctl` en la arquitectura `MIPS`), con prototipo
+IRIX dispone de una llamada al sistema `prctl()` (introducida también en Linux 2.1.44 con el nombre `irix_prctl` en la arquitectura MIPS), con el siguiente prototipo.
 
 ```
 ptrdiff_t prctl(int op, int arg2, int arg3);
 ```
 
-y operaciones para obtener el número máximo de procesos por usuario, obtener el número máximo de procesadores que el proceso invocante puede utilizar, averiguar si un proceso específico está bloqueado, obtener o establecer el tamaño máximo de la pila, etc.
+Ofrece operaciones para obtener el número máximo de procesos por usuario, obtener el número máximo de procesadores que puede utilizar el proceso invocante, averiguar si un proceso dado está bloqueado en ese momento, obtener o establecer el tamaño máximo de la pila, entre otras.
 
 ## Estándares
 
@@ -191,9 +191,9 @@ Linux 2.1.57, glibc 2.0.6
 
 ## Advertencias
 
-El prototipo del envoltorio de libc utiliza una lista de argumentos variadistas. Esto hace necesario pasar los argumentos con la anchura correcta. Cuando las constantes numéricas pasadas, como 0, usan un sufijo: `0L`.
+El prototipo de la función envoltorio de libc utiliza una lista de argumentos de longitud variable. Por ello, es necesario pasar cada argumento con la anchura correcta. Al pasar constantes numéricas como 0, se debe utilizar un sufijo, por ejemplo, `0L`.
 
-El uso descuidado de algunas operaciones `prctl()` puede confundir el entorno de tiempo de ejecución del espacio-usuario, por lo que estas operaciones deben ser utilizadas con cuidado.
+El uso descuidado de algunas operaciones de `prctl()` puede perturbar el entorno de ejecución del espacio de usuario, por lo que deben emplearse con precaución.
 
 ## Véase también
 

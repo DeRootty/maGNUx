@@ -3153,7 +3153,15 @@
       "segments": 80,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "654ba1ee73d03f21df106c11282dc8ca74c00ce2624f45e362d8e8c03ea51d31"
+      "translation_sha256": "c10fcc4e342cb95cbd2cf02654d714f3885c66927947b3e20c10a08d545672c4",
+      "previous_translation_sha256": "654ba1ee73d03f21df106c11282dc8ca74c00ce2624f45e362d8e8c03ea51d31",
+      "direct_review": {
+        "id": "CD-20261221-078",
+        "date": "2026-12-21",
+        "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-078.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2/pidfd_getfd.2",
@@ -3299,7 +3307,15 @@
       "segments": 102,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "6716e1147f8e5441ec05f791f1411c404eb63d64b0f39256b1777042b0cc8698"
+      "translation_sha256": "e1c39bd1a4c300b8d938238018428c5a74742ac168e44010cc5b7214b4b1c0d6",
+      "previous_translation_sha256": "6716e1147f8e5441ec05f791f1411c404eb63d64b0f39256b1777042b0cc8698",
+      "direct_review": {
+        "id": "CD-20261221-078",
+        "date": "2026-12-21",
+        "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-078.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2/posix_fadvise.2",
@@ -3342,7 +3358,15 @@
       "segments": 80,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "f101e7063557f4b44bf4a38b897e23239dc4e457761cc5f5fc605a01728f3771"
+      "translation_sha256": "9342bd19848d5fdfac3e696bde75bdad8db96a99461e79fa3192b228c853f09c",
+      "previous_translation_sha256": "f101e7063557f4b44bf4a38b897e23239dc4e457761cc5f5fc605a01728f3771",
+      "direct_review": {
+        "id": "CD-20261221-078",
+        "date": "2026-12-21",
+        "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-078.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2/pread.2",
