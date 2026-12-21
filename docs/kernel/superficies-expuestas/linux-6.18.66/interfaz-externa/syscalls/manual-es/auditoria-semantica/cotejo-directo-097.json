@@ -1,0 +1,47 @@
+{
+  "id": "CD-20261221-097",
+  "date": "2026-12-21",
+  "baseline_commit": "9ad0634bdd612a5be386f8119296926e2cb49ab4",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 479,
+  "pending": 22,
+  "pages": [
+    {
+      "page": "stat",
+      "source_path": "man/man2/stat.2",
+      "source_sha256": "59683cf949320f4f1c72d878ed5a0fc7b2dbb94cf208701afa02abe8ee068ecb",
+      "source_git_blob": "5264cafb6969629405b5d14a56c21810dd13c072",
+      "previous_sha256": "c5064f7cbbffd498633cf1eb91f33540e4424f93e9da25d2773a2cfafb076fc4",
+      "previous_git_blob": "9471ff5b7606ffa49d617edf610f2f209c76bd58",
+      "translation_sha256": "43fbf1b1737bf8045acfbe842bf7ad8cd8e2f2a58e613d234c6bf21efe0ef80e",
+      "translation_git_blob": "066ab41cf8bdb4adc05eb2665b2bc6f967f0568e",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "The stat structure",
+        "fstatat()",
+        "C library/kernel differences"
+      ],
+      "source_pre_blocks": 7,
+      "translation_literal_blocks": 7,
+      "literal_blocks_check": "Los siete bloques permanecen idénticos al borrador previo. Se contrastaron las inclusiones, los cuatro prototipos, las expresiones de requisitos de macros y el programa de ejemplo frente al roff, normalizando espacios de presentación y escapes tipográficos.",
+      "changed": true,
+      "correction_id": "CD-20261221-097-01",
+      "discrepancy": "El borrador deformaba los requisitos de macros de glibc, la estructura stat (traducida como estatura), la información de estado de distintos instantes, el proceso llamante, la combinación de flags, el enlace simbólico, los límites del prefijo de ruta y las diferencias entre biblioteca C y núcleo. La descripción de las tres llamadas históricas de 32 bits, tamaños de campos, relleno y reempaquetado por glibc mezclaba inglés, errores terminológicos y una frase sin cierre.",
+      "correction": "Se cotejaron los cuatro prototipos y requisitos de macros, la ausencia de permisos sobre el archivo y la exigencia de búsqueda en los directorios para stat, fstatat y lstat; la diferencia entre enlace y destino y el descriptor de fstat; la posibilidad de estados de distintos instantes en st_mode/st_uid; las rutas relativas y absolutas, AT_FDCWD, AT_EMPTY_PATH (incluido NULL desde Linux 6.11), O_PATH, _GNU_SOURCE, AT_NO_AUTOMOUNT y sus cambios históricos, y AT_SYMLINK_NOFOLLOW. Se precisaron el retorno y las trece entradas de errores, incluida la correspondencia off_t/ino_t/blkcnt_t y el límite (1<<31)-1 sin -D_FILE_OFFSET_BITS=64 en 32 bits. Se restituyeron los requisitos de POSIX.1-2001 y POSIX.1-2008, la portabilidad de st_blocks/st_blksize, las tres variantes de llamada al sistema y sus estructuras, la expansión de UID/GID, los componentes de nanosegundos, la función envoltorio glibc y fstatat64/newfstatat. Se preservó el ejemplo completo y las referencias.",
+      "source_discrepancies": "Se conservan en el original los comentarios históricos sobre i_mutex, el commit de AT_EMPTY_PATH, la antigua macro _ATFILE_SOURCE, los errores documentados en SVr4, las definiciones de Linux 2.4 y la nota de Andries Brouwer sobre _STAT_VER y _MKNOD_VER, sin elevarlos a requisitos actuales de ABI. El ejemplo se conserva sin compilar ni ejecutar. No se garantiza que la lectura de stat sea una instantánea atómica ni se certifican permisos en ejecución."
+    }
+  ]
+}
