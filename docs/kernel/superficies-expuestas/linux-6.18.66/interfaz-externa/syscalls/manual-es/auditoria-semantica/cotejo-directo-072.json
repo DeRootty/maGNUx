@@ -1,0 +1,45 @@
+{
+  "id": "CD-20261221-072",
+  "date": "2026-12-21",
+  "baseline_commit": "0450f1e99d830b3cf5ac65f7ff4098d8eaa464fd",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 451,
+  "pending": 50,
+  "pages": [
+    {
+      "page": "mremap",
+      "source_path": "man/man2/mremap.2",
+      "source_sha256": "92ba9596864920e47a3d6f50c64a3323e16230970cd2a72f8577729f462cbdda",
+      "source_git_blob": "eaa30b3c147b849f002adaac32207d7972ca0257",
+      "previous_sha256": "e832a43803f338afd3734d0ddeb58a5177221b4927ce70443673da7c96cd3b87",
+      "previous_git_blob": "74669671d8229a8b7776d2c7bf40c8fef0770f48",
+      "translation_sha256": "3dd646cea8b8ee005706aaae350e2debd3e39337211a177ca91a3c48f86d6d0f",
+      "translation_git_blob": "13f9ab3b45af41561194abf4de9eb213706b079b",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "BUGS",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "MREMAP_DONTUNMAP use cases"
+      ],
+      "source_pre_blocks": 2,
+      "translation_literal_blocks": 2,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261221-072-01",
+      "discrepancy": "El borrador traducía «shrink» como «loquero» o «psiquiatra», truncaba la condición sobre el tamaño tras el traslado y confundía el solapamiento de intervalos con exceder un límite.",
+      "correction": "Se restituyeron los límites de los mapeos al reducir y trasladar, la conservación de huecos, el alcance de la atomicidad, el tipo del quinto argumento y el valor MAP_FAILED. Se cotejaron las diez causas de EINVAL y las dos entradas de ENOMEM."
+    }
+  ]
+}
