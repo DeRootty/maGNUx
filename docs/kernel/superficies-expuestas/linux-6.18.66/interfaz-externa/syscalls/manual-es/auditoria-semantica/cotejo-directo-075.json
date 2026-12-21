@@ -1,0 +1,50 @@
+{
+  "id": "CD-20261221-075",
+  "date": "2026-12-21",
+  "baseline_commit": "998352fc9a366dea12605f36376d37dbc1874864",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 455,
+  "pending": 46,
+  "pages": [
+    {
+      "page": "open_by_handle_at",
+      "source_path": "man/man2/open_by_handle_at.2",
+      "source_sha256": "ae863c15f0a1e9f20c31fd73e161f7879b0d999e03b23f751b7cfb86b22b341e",
+      "source_git_blob": "0f5e42b238aad86d988fdf2e3357297b744c0e31",
+      "previous_sha256": "8a6e3ad41cb144a07461663c9f56a2b4ed7604bb2ede6c35fbd087c7b00a777f",
+      "previous_git_blob": "75d8984b3bfe7f99f50e7ff054d6d0bb337d5c3d",
+      "translation_sha256": "97dffe6d695b0a4bcf7995f81218d112660d56a94794aa721137886e3edc895a",
+      "translation_git_blob": "4fcb47c6eddb39933a5df999402322b7ee4ac813",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "VERSIONS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "name_to_handle_at()",
+        "open_by_handle_at()",
+        "Obtaining a persistent filesystem ID",
+        "Program source: t_name_to_handle_at.c",
+        "Program source: t_open_by_handle_at.c"
+      ],
+      "source_pre_blocks": 7,
+      "translation_literal_blocks": 7,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261221-075-01",
+      "discrepancy": "El borrador alternaba «mango», «manija» y «control» para file handle. Traducía invalid como «nulo», omitía la barra final para activar el automontaje y truncaba la búsqueda del punto de montaje.",
+      "correction": "Se distinguieron identificador opaco, identificador de montaje y descriptor abierto. Se recuperaron los dos sentidos de EOVERFLOW, las cuatro combinaciones de ruta y descriptor, las restricciones de los indicadores y las catorce entradas de error."
+    }
+  ]
+}
