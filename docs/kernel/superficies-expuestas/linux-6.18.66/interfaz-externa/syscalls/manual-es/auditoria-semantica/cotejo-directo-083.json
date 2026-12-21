@@ -1,0 +1,46 @@
+{
+  "id": "CD-20261221-083",
+  "date": "2026-12-21",
+  "baseline_commit": "06702a66b465451fa5c1f9ac6efd66ef45d7d664",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 465,
+  "pending": 36,
+  "pages": [
+    {
+      "page": "sched_setattr",
+      "source_path": "man/man2/sched_setattr.2",
+      "source_sha256": "4f1ad651969681da2a1b60893b38479c83199ddcd26f439c216b719337bfe8f7",
+      "source_git_blob": "dfeaed13c0935fea753bf486e5998c3a4cf0dbc1",
+      "previous_sha256": "ba2eb8fbc0966c452dc0d30a3954c5ffc7f8bce5e42234d9834fb22d62674253",
+      "previous_git_blob": "053cd7fe36719efd673b6db38217c6a9a656f0ec",
+      "translation_sha256": "de621cdb6ec4be4184b46023cccba69f35e960b98b6ac586b5852a3c01e623f7",
+      "translation_git_blob": "22cf4b59d2bd7610d7d457ff5e43a8289d94176e",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "BUGS",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "sched_setattr()",
+        "sched_getattr()"
+      ],
+      "source_pre_blocks": 3,
+      "translation_literal_blocks": 3,
+      "literal_blocks_check": "Los tres bloques literales se conservaron íntegros y cotejaron con el roff",
+      "changed": true,
+      "correction_id": "CD-20261221-083-01",
+      "discrepancy": "El borrador deformaba round-robin, FIFO, los indicadores combinados mediante OR y la dirección de SIGXCPU; omitía el contraste entre el núcleo antiguo y la estructura de usuario de mayor tamaño. La fórmula de utilización estaba rota y la descripción de sched_getattr y de los bytes fuera del búfer era imprecisa.",
+      "correction": "Se restituyeron las seis políticas, los diez campos de sched_attr, las cinco constantes SCHED_FLAG descritas, la distinción entre los campos sched_flags y el argumento flags, las condiciones de tamaño y extensión ABI, prioridades y tiempos en nanosegundos, la fórmula de utilización y sus límites, los dos mecanismos de reinicio y las catorce entradas de error. Se cotejaron los prototipos, los tres bloques literales, las notas históricas, los envoltorios, los dos errores históricos y las referencias. Se conservó la discrepancia del original: en ERRORS aparece EINVAL para un indicador distinto de SCHED_FLAG_RESET_ON_FORK, aunque DESCRIPTION describe otros indicadores; se mantiene también la grafía SCHED_FLAG_UTIL_CLAMP en EOPNOTSUPP. Su resolución requiere cotejo con el código del kernel y pruebas, no una modificación unilateral de la traducción."
+    }
+  ]
+}
