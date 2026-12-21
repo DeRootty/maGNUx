@@ -1,0 +1,49 @@
+{
+  "id": "CD-20261221-088",
+  "date": "2026-12-21",
+  "baseline_commit": "6f60045b8c0c608c3c668caf9b18e96760bc2e37",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 470,
+  "pending": 31,
+  "pages": [
+    {
+      "page": "send",
+      "source_path": "man/man2/send.2",
+      "source_sha256": "e94809fae5e60c5cf288b232ab3f76c64b1beb920b5fd55d444ea74e270ec508",
+      "source_git_blob": "a081fe8952525fc1c331f3af26ca3877404dfc0f",
+      "previous_sha256": "1557f031ea2002a8a87e0c134df0541b290ad9edbdab975d608cb4df451b912d",
+      "previous_git_blob": "704b2ec271254a9c74effc557920367cf70b2b4f",
+      "translation_sha256": "be6e149006e4450189f364e495cd21876b8bca97db6be91c3d73e7bb5a4c8b4e",
+      "translation_git_blob": "87873f17a7ac61da0c943a920c412d74ab42d2e5",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "VERSIONS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "BUGS",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "The flags argument",
+        "sendmsg()"
+      ],
+      "source_pre_blocks": 5,
+      "translation_literal_blocks": 5,
+      "literal_blocks_check": "Los cinco bloques permanecen idénticos al borrador previo. Se contrastaron la sinopsis, las llamadas equivalentes y la estructura msghdr con el roff, normalizando espacios de presentación y escapes tipográficos.",
+      "changed": true,
+      "correction_id": "CD-20261221-088-01",
+      "discrepancy": "El borrador invertía la condición de bloqueo del búfer de envío, confundía la atomicidad con «atópicamente», y no distinguía correctamente un socket orientado a conexión de uno que está conectado. Deformaba la función de la capa de enlace, el encaminamiento, la granularidad por llamada de MSG_MORE, el establecimiento de conexión Fast Open, la E/S vectorial, el tamaño del búfer de control, el ámbito de SIGPIPE y varios errores.",
+      "correction": "Se restituyeron las tres interfaces, las equivalencias de send, el direccionamiento y tamaños, los ocho indicadores, el alcance por llamada frente a la descripción de archivo abierto, las condiciones de envío atómico, los siete miembros de msghdr, los datos auxiliares y el retorno sin garantía implícita de entrega. Se cotejaron las dieciocho entradas de error, incluyendo los dos casos de EAGAIN y los dos de EACCES, los tipos POSIX/glibc, las versiones históricas y referencias. Se conservaron los cinco bloques literales.",
+      "source_discrepancies": "Se conserva la formulación inicial de send() para un socket conectado, y la descripción específica de MSG_FASTOPEN con su connect() implícito, sin sustituir el texto por una inferencia de implementación. La sinopsis usa la notación de tamaño anticipado de los parámetros del manual; se conserva literalmente y no se afirma que sea una declaración portable compilable. Los comentarios del roff no se modificaron."
+    }
+  ]
+}
