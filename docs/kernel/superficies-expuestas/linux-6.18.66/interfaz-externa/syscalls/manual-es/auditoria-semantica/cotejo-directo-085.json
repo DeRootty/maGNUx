@@ -1,0 +1,52 @@
+{
+  "id": "CD-20261221-085",
+  "date": "2026-12-21",
+  "baseline_commit": "536a7666f33fbd083df728d8074652abbf341a7d",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 467,
+  "pending": 34,
+  "pages": [
+    {
+      "page": "seccomp",
+      "source_path": "man/man2/seccomp.2",
+      "source_sha256": "7dd603b9c0e46845fb7c45d6ab16f8992fa39e4d5262658bfba82f994eef497c",
+      "source_git_blob": "af1d147bc98b361be7e3d4c86680cc78882bf82e",
+      "previous_sha256": "8558d254e56d8044d84d9fa1c296c22a8c2dc32a1b21d652b1383b3d29b0a790",
+      "previous_git_blob": "9d50d668aefc2d2e37a3a6382df89ba80380b733",
+      "translation_sha256": "16a6a3d314ae907d41f69a86fc2400dfa71e4c33a2e22a1dbde009c58a6dfcfd",
+      "translation_git_blob": "cb60121840781899a2ba442bd29d16a9130ff527",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "Filters",
+        "/proc interfaces",
+        "Audit logging of seccomp actions",
+        "Architecture support for seccomp BPF",
+        "Caveats",
+        "Seccomp-specific BPF details",
+        "Program source"
+      ],
+      "source_pre_blocks": 15,
+      "translation_literal_blocks": 15,
+      "literal_blocks_check": "Los quince bloques literales del borrador se conservaron íntegros, cotejando identificadores, constantes, arquitectura, código y ejemplos con el roff",
+      "changed": true,
+      "correction_id": "CD-20261221-085-01",
+      "discrepancy": "El borrador deformaba la relación entre el proceso invocante, las condiciones de privilegio, la mitigación de Speculative Store Bypass y los criterios de sincronización de hilos. Omitía la regla de selección de la acción de mayor precedencia encontrada primero; confundía el volcado de memoria con «basurero», la dirección de SIGSYS y el registro de auditoría con el inicio de sesión. También alteraba el sentido de varios párrafos de ABI, los operandos BPF, el nombre Tile y las referencias bibliográficas.",
+      "correction": "Se restituyeron las cuatro operaciones, los seis indicadores de filtro, las restricciones de modo estricto, los requisitos CAP_SYS_ADMIN/no_new_privs y los resultados de sincronización; se cotejaron las tres estructuras de filtros, el contexto arquitectónico, el truncamiento de argumentos, la composición del valor de retorno de 32 bits y las ocho acciones de retorno en precedencia decreciente. Se recuperaron los dos archivos de /proc, las cinco reglas de auditoría, los retornos y las doce entradas de error, los límites BPF, la lista de arquitecturas y versiones, las particularidades vDSO, los envoltorios, los tres detalles de BPF, los cinco ejemplos de terminal, el programa y sus referencias. Se mantuvieron los quince bloques literales y los comentarios históricos del roff; se restauraron las referencias bibliográficas y sus destinos.",
+      "source_discrepancies": "Discrepancias de la fuente, no rectificadas unilateralmente: (i) la sección RETURN VALUE presenta 0 como retorno de éxito y el ID del hilo para TSYNC, mientras que DESCRIPTION también documenta el descriptor de notificación de NEW_LISTENER y el error ESRCH de TSYNC_ESRCH; (ii) el párrafo introductorio del ejemplo indica ENOSYS para arquitectura incorrecta, mientras que el código de la misma página devuelve SECCOMP_RET_KILL_PROCESS en ese caso; (iii) el bloque struct seccomp_notif_sizes carece de llave de apertura en el roff y se conserva tal cual; (iv) la entrada de EACCES conserva la disyunción del original, aunque la descripción anterior establece requisitos alternativos. Queda pendiente su cotejo frente al código del núcleo y la revisión humana; no se ha compilado ni ejecutado el ejemplo."
+    }
+  ]
+}
