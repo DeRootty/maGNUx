@@ -1,0 +1,44 @@
+{
+  "id": "CD-20261221-090",
+  "date": "2026-12-21",
+  "baseline_commit": "939338e295b18810b2119da82a4cb2706d1cc2f1",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 472,
+  "pending": 29,
+  "pages": [
+    {
+      "page": "shmctl",
+      "source_path": "man/man2/shmctl.2",
+      "source_sha256": "3c1e7f0e4f953a807cc320368e3be74a76755309d05772b89515db2f82f36a64",
+      "source_git_blob": "2d4008a8735792c309e5bdbf35e771ef52a4594c",
+      "previous_sha256": "a700dd871215cd0fe1a56e39751e189af3b1ccfae6dc3c9d2acab12bd9b03b21",
+      "previous_git_blob": "aa084c74c1dd6a3c37f02286db5858a03903a352",
+      "translation_sha256": "890197fc03def3ee94e1ea3f76c2d1840bcab1047568b10dd2165a727e2de74f",
+      "translation_git_blob": "3b11279e0fb09824cf050d3c9c16a70e9963c5ad",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "VERSIONS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "SEE ALSO"
+      ],
+      "subsections": [],
+      "source_pre_blocks": 6,
+      "translation_literal_blocks": 6,
+      "literal_blocks_check": "Los seis bloques permanecen idénticos al borrador previo. Se contrastaron la sinopsis y las cuatro estructuras con el roff, normalizando espacios de presentación y escapes tipográficos, y se indicó qué campos estaban resaltados.",
+      "changed": true,
+      "correction_id": "CD-20261221-090-01",
+      "discrepancy": "El borrador deformaba la temporalidad de shm_dtime y shm_ctime, confundía al invocante privilegiado con el destinatario, los bits no utilizados con bits desactivados, la carga por fallo de página con páginas «culpadas», la conversión de tipo con un reparto, la excepción de permisos SHM_STAT_ANY y los efectos del bloqueo en memoria, además de perder la distinción entre UID real y efectivo y las versiones de POSIX.",
+      "correction": "Se restituyeron los ocho campos de shmid_ds, los campos configurables de ipc_perm y la tabla de permisos octales; se cotejaron las nueve operaciones, el marcado para destrucción y la desvinculación final, SHM_DEST y SHM_LOCKED, las cuatro estructuras, los límites y contadores de memoria y swapping, las capacidades CAP_IPC_OWNER, CAP_SYS_ADMIN y CAP_IPC_LOCK, el límite blando RLIMIT_MEMLOCK, los retornos y las siete entradas de error. Se conservaron los seis bloques literales, incluida la información de resaltado restituida en el texto.",
+      "source_discrepancies": "Se conserva que RETURN VALUE enumera el identificador de segmento para SHM_STAT, no para SHM_STAT_ANY, aunque la descripción presenta esta última operación como análoga y ambas aparecen en la iteración de los índices. También se conserva la diferencia entre el comentario de shm_nattch (número de vinculaciones actuales) y la descripción (número de procesos con el segmento adjunto), así como los umbrales históricos Linux 2.6.10 en DESCRIPTION y 2.6.9 en ERRORS; los comentarios del roff dan contexto histórico adicional. No se resuelven unilateralmente estas particularidades de la fuente, ni se verifica aquí la afirmación de los bits de ejecución/SHM_EXEC frente al kernel."
+    }
+  ]
+}
