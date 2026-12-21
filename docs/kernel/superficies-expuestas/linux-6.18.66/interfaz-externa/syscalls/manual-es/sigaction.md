@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/sigaction.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra cotejada directamente por el asistente (21-12-2026).** Véase [lote CD-20261221-093](auditoria-semantica/cotejo-directo-093.md). Revisión humana y validación de comportamiento en el núcleo Linux 6.18.66 pendientes. No es documentación oficial. Para decisiones de autorización o ABI debe contrastarse el original.
 
 Autoría: Copyright 1994-1995, Mike Battersby <mib@deakin.edu.au>; Copyright 2004-2005, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,11 +10,11 @@ Fuente exacta: `man/man2/sigaction.2`; SHA-256 `f43c759f9f13f65c365744a97ec9e227
 
 ## Nombre
 
-`sigaction, rt_sigaction` - examinar y cambiar una acción de señal
+`sigaction`, `rt_sigaction` — examinar y cambiar una acción de señal
 
 ## Biblioteca
 
-Biblioteca C estándar (`libc`, `-lc`)
+Biblioteca C estándar (`libc`, `-lc`).
 
 ## Sinopsis
 
@@ -28,7 +28,7 @@ int sigaction(int signum,
               struct sigaction *_Nullable restrict oldact);
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
+Requisitos de macros de prueba de características para glibc (véase `feature_test_macros(7)`):
 
 `sigaction()`:
 
@@ -48,13 +48,13 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 ## Descripción
 
-La llamada al sistema `sigaction()` se utiliza para cambiar la acción que se realiza mediante un proceso de recepción de una señal específica. (Ver `signal(7)` para una visión general de las señales.)
+La llamada al sistema `sigaction()` se utiliza para cambiar la acción que realiza un proceso al recibir una señal determinada. (Véase `signal(7)` para una descripción general de las señales).
 
 `signum` especifica la señal y puede ser cualquier señal válida excepto `SIGKILL` y `SIGSTOP`.
 
-Si `act` no es-`NULL`, la nueva acción para señal `signum` se instala desde `act`. Si `oldact` no es-`NULL`, la acción anterior se guarda en `oldact`.
+Si `act` no es NULL, se instala la nueva acción para la señal `signum` a partir de `act`. Si `oldact` no es NULL, se guarda la acción anterior en `oldact`.
 
-La estructura `sigaction` se define como algo como:
+La estructura `sigaction` se define de forma similar a la siguiente:
 
 ```
 struct sigaction {
@@ -71,83 +71,75 @@ struct sigaction {
 };
 ```
 
-En algunas arquitecturas interviene una unión (`union`): no asigne valores simultáneamente a `sa_handler` y `sa_sigaction`.
+En algunas arquitecturas interviene una unión: no se asignen valores a la vez a `sa_handler` y a `sa_sigaction`.
 
-El campo `sa_restorer` no está destinado a uso de la aplicación. (`POSIX` no especifica un campo `sa_restorer`.) Algunos detalles adicionales del propósito de este campo se pueden encontrar en `sigreturn(2)`.
+El campo `sa_restorer` no está destinado al uso por aplicaciones. (POSIX no especifica un campo `sa_restorer`). En `sigreturn(2)` se ofrecen detalles adicionales sobre la finalidad de este campo.
 
-`sa_handler` especifica la acción que se asocia con `signum` y puede ser una de las siguientes:
+`sa_handler` especifica la acción que se asociará con `signum` y puede tener uno de los valores siguientes:
 
-•
+- `SIG_DFL`, para la acción predeterminada.
+- `SIG_IGN`, para ignorar esta señal.
+- Un puntero a una función manejadora de señales. Esta función recibe el número de señal como único argumento.
 
-: `SIG_DFL` para la acción predeterminada.
+Si se especifica `SA_SIGINFO` en `sa_flags`, `sa_sigaction` (en lugar de `sa_handler`) especifica la función manejadora de señales para `signum`. Esta función recibe tres argumentos, como se describe más abajo.
 
-•
+`sa_mask` especifica una máscara de señales que se deben bloquear (es decir, añadir a la máscara de señales del hilo en el que se invoca el manejador) durante la ejecución del manejador de señales. Además, se bloqueará la señal que activó el manejador, salvo que se utilice el indicador `SA_NODEFER`.
 
-: `SIG_IGN` para ignorar esta señal.
-
-•
-
-: Un puntero a una función de manejo de señales. Esta función recibe el número de señal como su único argumento.
-
-Si `SA_SIGINFO` se especifica en `sa_flags`, entonces `sa_sigaction` (en lugar de `sa_handler`) especifica la función de dirección de señal para `signum`. Esta función recibe tres argumentos, como se describe a continuación.
-
-`sa_mask` especifica una máscara de señales que deben ser bloqueadas (es decir, agregada a la máscara de señal del hilo en el que se invoca el manipulador de señal) durante la ejecución del manipulador de señal. Además, la señal que activa el manejador será bloqueada, a menos que se utilice el indicador `SA_NODEFER`.
-
-`sa_flags` especifica un conjunto de indicadores que modifican el comportamiento de la señal. Se forma por el bitwise OR de cero o más de los siguientes:
+`sa_flags` especifica un conjunto de indicadores que modifican el comportamiento de la señal. Se forma mediante la operación OR bit a bit de cero o más de los siguientes:
 
 `SA_NOCLDSTOP`
 
-: Si `signum` es `SIGCHLD`, no recibe notificación cuando se detienen los procesos infantiles (es decir, cuando reciben uno de `SIGSTOP`, `SIGTSTP`, `SIGTTIN`, o `SIGTTOU`) o reanuden (es decir, reciben `SIGCONT`) (ver `wait(2)`). Esta indicador es significativa sólo cuando se establece un manipulador para `SIGCHLD`.
+: Si `signum` es `SIGCHLD`, no se reciben notificaciones cuando los procesos hijos se detienen (es decir, cuando reciben una de las señales `SIGSTOP`, `SIGTSTP`, `SIGTTIN` o `SIGTTOU`) o reanudan su ejecución (es decir, reciben `SIGCONT`) (véase `wait(2)`). Este indicador solo tiene sentido al establecer un manejador para `SIGCHLD`.
 
 `SA_NOCLDWAIT` (desde Linux 2.6)
 
-: Si `signum` es `SIGCHLD`, no transforme a los niños en zombies cuando terminan. Vea también `waitpid(2)`. Esta indicador es significativa sólo cuando se establece un manejador para `SIGCHLD`, o cuando se establece la disposición de esa señal a `SIG_DFL`.
+: Si `signum` es `SIGCHLD`, no se convierte a los procesos hijos en zombis cuando terminan. Véase también `waitpid(2)`. Este indicador solo tiene sentido al establecer un manejador para `SIGCHLD` o al establecer la disposición de esa señal a `SIG_DFL`.
 
-: Si el indicador `SA_NOCLDWAIT` se establece al establecer un manejador para `SIGCHLD`, `POSIX.1` deja sin especificar si se genera una señal `SIGCHLD` cuando se termina un proceso de niño. En Linux, se genera una señal `SIGCHLD` en este caso; en algunas otras implementaciones, no lo es.
+: Si se establece el indicador `SA_NOCLDWAIT` al establecer un manejador para `SIGCHLD`, POSIX.1 no especifica si se genera una señal `SIGCHLD` al terminar un proceso hijo. En Linux se genera una señal `SIGCHLD` en este caso; en algunas otras implementaciones no se genera.
 
 `SA_NODEFER`
 
-: No agregue la señal a la máscara de señal del hilo mientras el manejador está ejecutando, a menos que la señal se especifique en `act.sa_mask`. En consecuencia, una instancia adicional de la señal puede ser entregado al hilo mientras está ejecutando el manejador. Esta indicador es significativa sólo cuando se establece un manipulador de señal.
+: No añade la señal a la máscara de señales del hilo mientras se ejecuta el manejador, salvo que la señal esté especificada en `act.sa_mask`. Por consiguiente, se puede entregar otra instancia de la señal al hilo mientras este ejecuta el manejador. Este indicador solo tiene sentido al establecer un manejador de señales.
 
-: `SA_NOMASK` es un sinónimo obsoleto y no estándar para esta indicador.
+: `SA_NOMASK` es un sinónimo obsoleto y no estándar de este indicador.
 
 `SA_ONSTACK`
 
-: Llame al controlador de señal en una pila de señal alternativa proporcionada por `sigaltstack(2)`. Si una pila alternativa no está disponible, se utilizará la pila predeterminada. Esta indicador es significativa sólo cuando se establece un controlador de señal.
+: Invoca el manejador de señales en una pila alternativa de señales proporcionada mediante `sigaltstack(2)`. Si no está disponible una pila alternativa, se utilizará la pila predeterminada. Este indicador solo tiene sentido al establecer un manejador de señales.
 
 `SA_RESETHAND`
 
-: Restaurar la acción de señal al predeterminado al entrar al manipulador de señal. Esta indicador es significativa sólo cuando se establece un manipulador de señal.
+: Restablece la acción de la señal a la predeterminada al entrar en el manejador de señales. Este indicador solo tiene sentido al establecer un manejador de señales.
 
-: `SA_ONESHOT` es un sinónimo obsoleto y no estándar para esta indicador.
+: `SA_ONESHOT` es un sinónimo obsoleto y no estándar de este indicador.
 
 `SA_RESTART`
 
-: Proporcionar comportamiento compatible con `BSD` señal semántica haciendo que ciertas llamadas al sistema sean reparables a través de las señales. Esta indicador sólo tiene sentido cuando se establece un manipulador de señal. `signal(7)` para una discusión de la llamada al sistema de reiniciación.
+: Proporciona un comportamiento compatible con la semántica de señales de BSD al permitir que determinadas llamadas al sistema se reinicien tras una señal. Este indicador solo tiene sentido al establecer un manejador de señales. Véase `signal(7)` para una descripción del reinicio de llamadas al sistema.
 
 `SA_RESTORER`
 
-: No está destinado al uso por aplicaciones. Este indicador lo utilizan bibliotecas C para indicar que el campo `sa_restorer` contiene la dirección de un «trampolín de señales». Véase `sigreturn(2)` para más detalles.
+: *No está destinado al uso por aplicaciones*. Las bibliotecas C utilizan este indicador para señalar que el campo `sa_restorer` contiene la dirección de un «trampolín de señales». Véase `sigreturn(2)` para más detalles.
 
 `SA_SIGINFO` (desde Linux 2.2)
 
-: El manipulador de señales toma tres argumentos, no uno. En este caso, `sa_sigaction` debe ser fijado en lugar de `sa_handler`. Esta indicador es significativa sólo cuando se establece un manipulador de señal.
+: El manejador de señales recibe tres argumentos, no uno. En este caso se debe establecer `sa_sigaction` en lugar de `sa_handler`. Este indicador solo tiene sentido al establecer un manejador de señales.
 
 `SA_UNSUPPORTED` (desde Linux 5.11)
 
-: Se utiliza para sonda dinámica para soporte de bits de indicador.
+: Se utiliza para comprobar dinámicamente la compatibilidad con los bits de indicadores.
 
-: Si un intento de registrar un manejador tiene éxito con esta indicador establecida en `act->sa_flags` junto con otras indicadores que son potencialmente no compatibles por el núcleo, y una llamada inmediatamente posterior `sigaction()` que especifica el mismo número de señal y con un argumento no-`NULL` `oldact` rinde `SA_UNSUPPORTED` `clear` en `oldact->sa_flags`, entonces `oldact->sa_flags` puede ser utilizado como un bitmask describiendo cuál de los hechos potencialmente no soportados Vea la sección "Probación Dinámica para soporte de bits de indicador" abajo para más detalles.
+: Si un intento de registrar un manejador tiene éxito con este indicador establecido en `act->sa_flags` junto con otros indicadores que podrían no estar admitidos por el núcleo, y una llamada a `sigaction()` inmediatamente posterior que especifique el mismo número de señal y un argumento `oldact` no nulo devuelve el bit `SA_UNSUPPORTED` desactivado en `oldact->sa_flags`, entonces se puede utilizar `oldact->sa_flags` como máscara de bits que describe cuáles de los indicadores cuya compatibilidad era incierta están realmente admitidos. Para más detalles, véase la subsección «Comprobación dinámica de la compatibilidad con bits de indicadores» más abajo.
 
 `SA_EXPOSE_TAGBITS` (desde Linux 5.11)
 
-: Normalmente, cuando se entrega una señal, se limpia un conjunto de bits de etiquetas de arquitectura específica desde el campo `si_addr` de `siginfo_t`. Si esta indicador está establecida, un subconjunto de arquitectura específico de los bits de etiquetas se conservará en `si_addr`.
+: Normalmente, al entregar una señal se borran del campo `si_addr` de `siginfo_t` ciertos bits de etiqueta específicos de la arquitectura. Si se establece este indicador, se conservará en `si_addr` un subconjunto de los bits de etiqueta específico de la arquitectura.
 
-: Programas que necesitan ser compatibles con versiones Linux mayores de 5.11 deben usar `SA_UNSUPPORTED` para la sonda de soporte.
+: Los programas que deban ser compatibles con versiones de Linux anteriores a 5.11 deben utilizar `SA_UNSUPPORTED` para comprobar la compatibilidad.
 
-### El argumento `siginfo_t` a un manipulador `SA_SIGINFO`
+### El argumento siginfo_t de un manejador SA_SIGINFO
 
-Cuando el indicador `SA_SIGINFO` se especifica en `act.sa_flags`, la dirección del manipulador de señal se transmite a través del campo `act.sa_sigaction`. Este manejador toma tres argumentos, como sigue:
+Cuando se especifica el indicador `SA_SIGINFO` en `act.sa_flags`, la dirección del manejador de señales se pasa mediante el campo `act.sa_sigaction`. Este manejador recibe tres argumentos, como sigue:
 
 ```
 void
@@ -158,21 +150,21 @@ handler(int sig, siginfo_t *info, void *ucontext)
 }
 ```
 
-Estos tres argumentos son los siguientes
+Estos tres argumentos son los siguientes:
 
 `sig`
 
-: El número de la señal que causó invocación del manejador.
+: El número de la señal que provocó la invocación del manejador.
 
 `info`
 
-: Un puntero a `siginfo_t`, que es una estructura que contiene más información sobre la señal, como se describe a continuación.
+: Un puntero a un `siginfo_t`, que es una estructura que contiene más información acerca de la señal, como se describe más abajo.
 
 `ucontext`
 
-: Esta es una puntero a una estructura `ucontext_t`, lanzada a *void **. La estructura señalada por este campo contiene información de contexto de señal que fue guardada en la pila de espacio-usuario por el núcleo; para detalles, véase `sigreturn(2)`. Más información sobre la estructura `ucontext_t` se puede encontrar en `getcontext(3)` y `signal(7)`. Comúnmente, la función handler no hace uso alguno del tercer argumento.
+: Es un puntero a una estructura `ucontext_t`, convertido al tipo `void *`. La estructura a la que apunta este campo contiene información del contexto de la señal que el núcleo guardó en la pila del espacio de usuario; para más detalles, véase `sigreturn(2)`. Se puede encontrar más información sobre la estructura `ucontext_t` en `getcontext(3)` y `signal(7)`. Normalmente, la función manejadora no hace uso del tercer argumento.
 
-El tipo de datos `siginfo_t` es una estructura con los siguientes campos:
+El tipo de datos `siginfo_t` es una estructura con los campos siguientes:
 
 ```
 siginfo_t {
@@ -249,67 +241,39 @@ siginfo_t {
 }
 ```
 
-`si_signo`, `si_errno` y `si_code` se definen para todas las señales. (`si_errno` generalmente no se usa en Linux.) El resto de la estructura puede ser un sindicato, de modo que uno debe leer solamente los campos que son significativos para la señal dada:
+`si_signo`, `si_errno` y `si_code` están definidos para todas las señales. (`si_errno` generalmente no se utiliza en Linux). El resto de la estructura puede ser una unión, por lo que solo deben leerse los campos que tengan significado para la señal dada:
 
-•
+- Las señales enviadas mediante `kill(2)` y `sigqueue(3)` rellenan `si_pid` y `si_uid`. Además, las señales enviadas mediante `sigqueue(3)` rellenan `si_int` y `si_ptr` con los valores especificados por el emisor de la señal; véase `sigqueue(3)` para más detalles.
+- Las señales enviadas por temporizadores POSIX.1b (desde Linux 2.6) rellenan `si_overrun` y `si_timerid`. El campo `si_timerid` es un identificador interno utilizado por el núcleo para identificar el temporizador; no es el mismo que el identificador de temporizador devuelto por `timer_create(2)`. El campo `si_overrun` es el recuento de expiraciones adicionales del temporizador (overruns); es la misma información que se obtiene mediante una llamada a `timer_getoverrun(2)`. Estos campos son extensiones no estándar de Linux.
+- Las señales enviadas para la notificación de colas de mensajes (véase la descripción de `SIGEV_SIGNAL` en `mq_notify(3)`) rellenan `si_int`/`si_ptr` con el `sigev_value` suministrado a `mq_notify(3)`; `si_pid` con el ID de proceso del emisor del mensaje; y `si_uid` con el ID de usuario real del emisor del mensaje.
+- `SIGCHLD` rellena `si_pid`, `si_uid`, `si_status`, `si_utime` y `si_stime`, proporcionando información sobre el proceso hijo. El campo `si_pid` es el ID de proceso del hijo; `si_uid` es el ID de usuario real del hijo. El campo `si_status` contiene el estado de salida del hijo (si `si_code` es `CLD_EXITED`) o el número de la señal que hizo que el proceso cambiara de estado. `si_utime` y `si_stime` contienen el tiempo de CPU en modo usuario y en modo sistema que utilizó el proceso hijo; estos campos no incluyen los tiempos utilizados por los procesos hijos por los que se ha efectuado una espera (a diferencia de `getrusage(2)` y `times(2)`). Hasta Linux 2.6, y desde Linux 2.6.27, estos campos informan del tiempo de CPU en unidades de `sysconf(_SC_CLK_TCK)`. En los núcleos Linux 2.6 anteriores a Linux 2.6.27, un fallo hacía que estos campos informaran del tiempo en unidades del jiffy (configurable) del sistema (véase `time(7)`).
+- `SIGILL`, `SIGFPE`, `SIGSEGV`, `SIGBUS` y `SIGTRAP` rellenan `si_addr` con la dirección del fallo. En algunas arquitecturas estas señales rellenan también el campo `si_trapno`.
 
-: Las señales enviadas con `kill(2)` y `sigqueue(3)` rellenan `si_pid` y `si_uid`. Además, las señales enviadas con `sigqueue(3)` rellenan `si_int` y `si_ptr` con los valores especificados por el remitente de la señal; véase `sigqueue(3)` para más detalles.
+  Algunos suberrores de `SIGBUS`, en particular `BUS_MCEERR_AO` y `BUS_MCEERR_AR`, rellenan también `si_addr_lsb`. Este campo indica el bit menos significativo de la dirección comunicada y, por tanto, la extensión de la corrupción. Por ejemplo, si se corrompió una página completa, `si_addr_lsb` contiene `log2(sysconf(_SC_PAGESIZE))`. Cuando se entrega `SIGTRAP` en respuesta a un evento de `ptrace(2)` (`PTRACE_EVENT_foo`), no se rellena `si_addr`, pero `si_pid` y `si_uid` se rellenan con el ID de proceso y el ID de usuario, respectivamente, responsables de entregar la trampa. En el caso de `seccomp(2)`, se mostrará el proceso trazado como el que entrega el evento. `BUS_MCEERR_*` y `si_addr_lsb` son extensiones específicas de Linux.
 
-•
+  El suberror `SEGV_BNDERR` de `SIGSEGV` rellena `si_lower` y `si_upper`.
 
-: Signales enviados por `POSIX`.1b temporizadores (desde Linux 2.6) relleno `si_overrun` y `si_timerid`. El `si_timerid` campo es un ID interno utilizado por el kernel para identificar el temporizador; no es el mismo que el ID de temporizador devuelto por el `timer_create(2)`. El `si_overrun` campo es el recuento de sobrecostos del temporizador; esta es la misma información que se obtiene por una llamada a `timer_getoverrun(2)`. Estos campos son extensiones Linux no estándar.
+  El suberror `SEGV_PKUERR` de `SIGSEGV` rellena `si_pkey`.
+- `SIGIO`/`SIGPOLL` (los dos nombres son sinónimos en Linux) rellena `si_band` y `si_fd`. El evento `si_band` es una máscara de bits que contiene los mismos valores que `poll(2)` coloca en el campo `revents`. El campo `si_fd` indica el descriptor de archivo para el que se produjo el evento de E/S; para más detalles, véase la descripción de `F_SETSIG` en `fcntl(2)`.
+- `SIGSYS`, generada (desde Linux 3.5) cuando un filtro seccomp devuelve `SECCOMP_RET_TRAP`, rellena `si_call_addr`, `si_syscall`, `si_arch`, `si_errno` y otros campos, como se describe en `seccomp(2)`.
 
-•
+### El campo si_code
 
-: Las señales enviadas para la notificación de la cola de mensajes (ver la descripción de `SIGEV_SIGNAL` en `mq_notify(3)`) rellenan `si_int`/`si_ptr`, con el `sigev_value` suministrado a `mq_notify(3)`; `si_pid`, con el ID de proceso del remitente de mensajes; y `si_uid`, con el ID de usuario real del remitente de mensajes.
-
-•
-
-: `SIGCHLD` llena `si_pid`, `si_uid`, `si_status`, `si_utime`, y `si_stime`, proporcionando información sobre el niño. El campo `si_pid` es el ID de proceso del niño; `si_uid` es el ID de usuario real del niño. El campo `si_status` contiene el estado de salida del niño (si `si_code` es `CLD_EXITED`), o el número de señal que causó el proceso. Los `si_utime` y `si_stime` contienen el usuario y el sistema `CPU` tiempo utilizado por el proceso infantil; estos campos no incluyen los tiempos utilizados por los niños esperados (a diferencia de `getrusage(2)` y `times(2)`). Hasta Linux 2.6, y desde Linux 2.6.27, estos campos informan `CPU` tiempo en unidades de `sysconf(_SC_CLK_TCK)`. En Linux 2.6 kernels antes de Linux 2.6.27, un error significaba que estos campos reportaron tiempo en unidades del sistema (configurable) jiffy (ver `time(7)`).
-
-•
-
-: `SIGILL`, `SIGFPE`, `SIGSEGV`, `SIGBUS`, y `SIGTRAP` rellenar `si_addr` con la dirección de la falla. En algunas arquitecturas, estas señales también llenan el campo `si_trapno`.
-
-: Algunos suberrores de `SIGBUS`, en particular `BUS_MCEERR_AO` y `BUS_MCEERR_AR`, también rellenan `si_addr_lsb`. Este campo indica el bit menos significativo de la dirección reportada y por lo tanto el alcance de la corrupción. Por ejemplo, si una página completa fue corrompida, `si_addr_lsb` contiene `log2(sysconf(_SC_PAGESIZE))`. Cuando `SIGTRAP` se entrega en respuesta a un evento `ptrace(2)` (`PTRACE_EVENT_foo`), `si_addr` no es poblada, pero `si_pid` y `si_uid` son pobladas con el ID de proceso y ID de usuario correspondientes responsables de entregar la trampa. En el caso de `seccomp(2)`, el trazado se mostrará como entrega del evento. `BUS_MCEERR_`* y `si_addr_lsb` son extensiones específicas para Linux.
-
-: El suberror `SEGV_BNDERR` de `SIGSEGV` populates `si_lower` y `si_upper`.
-
-: El suberror `SEGV_PKUERR` de `SIGSEGV` populates `si_pkey`.
-
-•
-
-: `SIGIO`/`SIGPOLL` (los dos nombres son sinónimos en Linux) se llenan `si_band` y `si_fd`. El `si_band` evento es una máscara de bit que contiene los mismos valores que se llenan en el `revents` sobre el terreno por `poll(2)`. El `si_fd` campo indica el descriptor de archivos para el que ocurrió el evento I/O; para más detalles, vea la descripción `F_SETSIG` in in ingles `fcntl(2)`.
-
-•
-
-: `SIGSYS`, generado (desde Linux 3.5) cuando un filtro seccomp devuelve `SECCOMP_RET_TRAP`, se llena en `si_call_addr`, `si_syscall`, `si_arch`, `si_errno`, y otros campos como se describe en `seccomp(2)`.
-
-### El campo `si_code`
-
-El campo `si_code` dentro del argumento `siginfo_t` que se transmite a un manipulador de señal `SA_SIGINFO` es un valor (no una máscara de bit) indicando por qué se envió esta señal. Para un evento `ptrace(2)`, `si_code` contendrá `SIGTRAP` y tendrá el evento ptrace en el alto byte:
+El campo `si_code` del argumento `siginfo_t` que se pasa a un manejador de señales `SA_SIGINFO` es un valor (no una máscara de bits) que indica por qué se envió esta señal. Para un evento de `ptrace(2)`, `si_code` contendrá `SIGTRAP` y tendrá el evento ptrace en el byte alto:
 
 ```
 (SIGTRAP | PTRACE_EVENT_foo << 8).
 ```
 
-Para un evento no-`ptrace(2)`, los valores que pueden aparecer en `si_code` se describen en el resto de esta sección. Desde glibc 2.20, las definiciones de la mayoría de estos símbolos se obtienen de `<signal.h>` definiendo macros de prueba de características (antes de incluir cualquier archivo de cabecera) como sigue:
+Para un evento que no sea de `ptrace(2)`, los valores que pueden aparecer en `si_code` se describen en el resto de esta subsección. Desde glibc 2.20, las definiciones de la mayoría de estos símbolos se obtienen de `<signal.h>` definiendo macros de prueba de características (antes de incluir *cualquier* archivo de cabecera) del modo siguiente:
 
-•
+- `_XOPEN_SOURCE` con el valor 500 o superior;
+- `_XOPEN_SOURCE` y `_XOPEN_SOURCE_EXTENDED`; o
+- `_POSIX_C_SOURCE` con el valor 200809L o superior.
 
-: `_XOPEN_SOURCE` con el valor 500 o mayor;
+Para las constantes `TRAP_*`, las definiciones de los símbolos solo se proporcionan en los dos primeros casos. Antes de glibc 2.20 no se requerían macros de prueba de características para obtener estos símbolos.
 
-•
-
-: `_XOPEN_SOURCE` y `_XOPEN_SOURCE_EXTENDED`; o
-
-•
-
-: `_POSIX_C_SOURCE` con el valor 200809L o mayor.
-
-Para las constantes `TRAP_`*, las definiciones de símbolo se proporcionan sólo en los dos primeros casos. Antes de glibc 2.20, no se requerían macros de prueba de características para obtener estos símbolos.
-
-Para una señal regular, la siguiente lista muestra los valores que se pueden colocar en `si_code` para cualquier señal, junto con la razón por la que se generó la señal.
+Para una señal ordinaria, la siguiente lista muestra los valores que se pueden colocar en `si_code` para cualquier señal, junto con el motivo por el que se generó la señal.
 
 `SI_USER`
 
@@ -317,7 +281,7 @@ Para una señal regular, la siguiente lista muestra los valores que se pueden co
 
 `SI_KERNEL`
 
-: Enviado por el núcleo.
+: Enviada por el núcleo.
 
 `SI_QUEUE`
 
@@ -325,19 +289,19 @@ Para una señal regular, la siguiente lista muestra los valores que se pueden co
 
 `SI_TIMER`
 
-: `POSIX`, o `setitimer(2)` o `alarm(2)` temporizador expirado.
+: Expiró un temporizador POSIX, de `setitimer(2)` o de `alarm(2)`.
 
 `SI_MESGQ` (desde Linux 2.6.6)
 
-: `POSIX` mensaje estado de cola cambiado; ver `mq_notify(3)`.
+: Cambió el estado de una cola de mensajes POSIX; véase `mq_notify(3)`.
 
 `SI_ASYNCIO`
 
-: `AIO` completado.
+: Finalizó una operación de E/S asíncrona (AIO).
 
 `SI_SIGIO`
 
-: `SIGIO` encolada (solo hasta Linux 2.2; desde Linux 2.4, `SIGIO`/`SIGPOLL` rellena `si_code` como se describe a continuación).
+: `SIGIO` puesta en cola (solo hasta Linux 2.2; a partir de Linux 2.4, `SIGIO`/`SIGPOLL` rellena `si_code` como se describe más abajo).
 
 `SI_TKILL` (desde Linux 2.4.19)
 
@@ -345,117 +309,117 @@ Para una señal regular, la siguiente lista muestra los valores que se pueden co
 
 `SI_ASYNCNL`
 
-: Async name lookup completion.
+: Finalizó una resolución asíncrona de nombres.
 
 Los siguientes valores se pueden colocar en `si_code` para una señal `SIGILL`:
 
 `ILL_ILLOPC`
 
-: Ocodificación ilegal.
+: Código de operación no válido.
 
 `ILL_ILLOPN`
 
-: Operador ilegal.
+: Operando no válido.
 
 `ILL_ILLADR`
 
-: Modo de abordaje ilegal.
+: Modo de direccionamiento no válido.
 
 `ILL_ILLTRP`
 
-: Una trampa ilegal.
+: Trampa no válida.
 
 `ILL_PRVOPC`
 
-: Oopcode prerrogado.
+: Código de operación privilegiado.
 
 `ILL_PRVREG`
 
-: Registro prerrogado.
+: Registro privilegiado.
 
 `ILL_COPROC`
 
-: Error de coprocesador.
+: Error del coprocesador.
 
 `ILL_BADSTK`
 
-: Error de pila interna.
+: Error interno de pila.
 
 Los siguientes valores se pueden colocar en `si_code` para una señal `SIGFPE`:
 
 `FPE_INTDIV`
 
-: Dividencia de enteros por cero.
+: División entera por cero.
 
 `FPE_INTOVF`
 
-: Rebosa de entero.
+: Desbordamiento de entero.
 
 `FPE_FLTDIV`
 
-: Dividencia de punto flotante por cero.
+: División en coma flotante por cero.
 
 `FPE_FLTOVF`
 
-: Desbordamiento de punto flotante.
+: Desbordamiento en coma flotante.
 
 `FPE_FLTUND`
 
-: Desbordamiento de punto flotante.
+: Subdesbordamiento en coma flotante (underflow).
 
 `FPE_FLTRES`
 
-: Resultado inexacto de punto flotante.
+: Resultado inexacto en coma flotante.
 
 `FPE_FLTINV`
 
-: Operación inválida de punto de inundación.
+: Operación de coma flotante no válida.
 
 `FPE_FLTSUB`
 
-: Subscript out of range.
+: Subíndice fuera de rango.
 
 `FPE_FLTUNK` (desde Linux 4.17)
 
-: Excepción de punto flotante no diagnosticada.
+: Excepción de coma flotante no diagnosticada.
 
 `FPE_CONDTRAP` (solo PARISC)
 
-: Trampa con condición.
+: Trampa al cumplirse una condición.
 
 Los siguientes valores se pueden colocar en `si_code` para una señal `SIGSEGV`:
 
 `SEGV_MAPERR`
 
-: Dirección no mapeada para el objeto.
+: Dirección no mapeada a un objeto.
 
 `SEGV_ACCERR`
 
-: Permisos inválidos para objeto mapeado.
+: Permisos no válidos para el objeto mapeado.
 
 `SEGV_BNDERR` (desde Linux 3.19)
 
-: Controles de destino fallados.
+: Fallo en las comprobaciones de límites de dirección.
 
 `SEGV_PKUERR` (desde Linux 4.6)
 
-: El acceso fue denegado por las llaves de protección de memoria. Ver `pkeys(7)`. La clave de protección que se aplicó a este acceso está disponible a través de `si_pkey`.
+: Las claves de protección de memoria denegaron el acceso. Véase `pkeys(7)`. La clave de protección aplicada a este acceso está disponible mediante `si_pkey`.
 
 `SEGV_ACCADI` (desde Linux 4.17; solo SPARC)
 
-: Datos de aplicación Integridad no activada para objeto mapeado.
+: La integridad de datos de aplicaciones (Application Data Integrity) no está habilitada para el objeto mapeado.
 
 `SEGV_ADIDERR` (desde Linux 4.17; solo SPARC)
 
-: Descomposición de errores de detección de corrupción de memoria.
+: Error disruptivo de detección de corrupción de memoria (Disrupting Memory Corruption Detection).
 
 `SEGV_ADIPERR` (desde Linux 4.17; solo SPARC)
 
-: Precisa de detección de corrupción de memoria.
+: Excepción precisa de detección de corrupción de memoria (Precise Memory Corruption Detection).
 
 `SEGV_MTEAERR` (desde Linux 5.10; solo ARM)
 
-: Error de extensión de etiquetado de memoria asincrónico.
+: Error asíncrono de la extensión de etiquetado de memoria (Memory Tagging Extension).
 
 `SEGV_MTESERR` (desde Linux 5.10; solo ARM)
 
@@ -463,13 +427,13 @@ Los siguientes valores se pueden colocar en `si_code` para una señal `SIGSEGV`:
 
 `SEGV_CPERR` (desde Linux 6.10)
 
-: Falla de protección de control.
+: Fallo de protección de control.
 
 Los siguientes valores se pueden colocar en `si_code` para una señal `SIGBUS`:
 
 `BUS_ADRALN`
 
-: Alineación de dirección inválida.
+: Alineación de dirección no válida.
 
 `BUS_ADRERR`
 
@@ -477,77 +441,77 @@ Los siguientes valores se pueden colocar en `si_code` para una señal `SIGBUS`:
 
 `BUS_OBJERR`
 
-: Error de hardware específico de objetos.
+: Error de hardware específico del objeto.
 
 `BUS_MCEERR_AR` (desde Linux 2.6.32)
 
-: Error de memoria de hardware consumido en un cheque de máquina; acción necesaria.
+: Error de memoria de hardware consumido en una comprobación de máquina (machine check); se requiere actuar.
 
 `BUS_MCEERR_AO` (desde Linux 2.6.32)
 
-: Error de memoria de hardware detectado en proceso pero no consumido; acción opcional.
+: Error de memoria de hardware detectado en el proceso, pero no consumido; la actuación es opcional.
 
 Los siguientes valores se pueden colocar en `si_code` para una señal `SIGTRAP`:
 
 `TRAP_BRKPT`
 
-: Punto de ruptura del proceso.
+: Punto de interrupción del proceso.
 
 `TRAP_TRACE`
 
-: Trampa de traza de proceso.
+: Trampa de trazado del proceso.
 
 `TRAP_BRANCH` (desde Linux 2.4; solo IA64)
 
-: Proceso tomado trampa de rama.
+: Trampa por un salto tomado por el proceso.
 
 `TRAP_HWBKPT` (desde Linux 2.4; solo IA64)
 
-: Punto de ruptura / punto de mira.
+: Punto de interrupción o punto de vigilancia de hardware.
 
 `TRAP_UNK` (desde Linux 4.18)
 
-: Una trampa sin diagnosticar.
+: Trampa no diagnosticada.
 
 `TRAP_PERF` (desde Linux 5.13 y glibc 2.43)
 
-: Evento de perf con sigtrap=1.
+: Evento de perf con `sigtrap=1`.
 
 Los siguientes valores se pueden colocar en `si_code` para una señal `SIGCHLD`:
 
 `CLD_EXITED`
 
-: El niño ha salido.
+: El proceso hijo ha terminado.
 
 `CLD_KILLED`
 
-: El niño fue asesinado.
+: Se mató al proceso hijo.
 
 `CLD_DUMPED`
 
-: El niño terminó anormalmente.
+: El proceso hijo terminó de forma anómala.
 
 `CLD_TRAPPED`
 
-: El niño trazado ha atrapado.
+: El proceso hijo trazado ha incurrido en una trampa.
 
 `CLD_STOPPED`
 
-: El niño se ha detenido.
+: El proceso hijo se ha detenido.
 
 `CLD_CONTINUED` (desde Linux 2.6.9)
 
-: El niño detenido ha continuado.
+: El proceso hijo que estaba detenido ha reanudado su ejecución.
 
 Los siguientes valores se pueden colocar en `si_code` para una señal `SIGIO`/`SIGPOLL`:
 
 `POLL_IN`
 
-: Entrada de datos disponible.
+: Datos de entrada disponibles.
 
 `POLL_OUT`
 
-: Hay buffers disponibles.
+: Búferes de salida disponibles.
 
 `POLL_MSG`
 
@@ -555,11 +519,11 @@ Los siguientes valores se pueden colocar en `si_code` para una señal `SIGIO`/`S
 
 `POLL_ERR`
 
-: Error de I/O.
+: Error de E/S.
 
 `POLL_PRI`
 
-: Se dispone de una aportación de alta prioridad.
+: Entrada de alta prioridad disponible.
 
 `POLL_HUP`
 
@@ -569,105 +533,105 @@ Los siguientes valores se pueden colocar en `si_code` para una señal `SIGSYS`:
 
 `SYS_SECCOMP` (desde Linux 3.5 y glibc 2.43)
 
-: Provocado por una regla de filtro `seccomp(2)`.
+: Provocado por una regla de un filtro de `seccomp(2)`.
 
 `SYS_USER_DISPATCH` (desde Linux 5.11 y glibc 2.43)
 
-: El envío de usuarios de Syscall se activa.
+: Se activó el despacho de llamadas al sistema en espacio de usuario (Syscall User Dispatch).
 
 El siguiente valor se puede colocar en `si_code` para una señal `SIGEMT`:
 
 `EMT_TAGOVF` (solo SPARC)
 
-: Rebosa de la etiqueta.
+: Desbordamiento de etiqueta.
 
-### Probing dinámico para soporte de bits de indicador
+### Comprobación dinámica de la compatibilidad con bits de indicadores
 
-La llamada `sigaction()` a Linux acepta bits desconocidos establecidos en `act->sa_flags` sin error. El comportamiento del kernel comenzando con Linux 5.11 es que un segundo `sigaction()` despeja bits desconocidos de `oldact->sa_flags`. Sin embargo, históricamente, una segunda llamada `sigaction()` normalmente dejaría esos bits en `oldact->sa_flags`.
+La llamada `sigaction()` en Linux acepta sin error bits desconocidos establecidos en `act->sa_flags`. El comportamiento del núcleo a partir de Linux 5.11 consiste en que una segunda llamada a `sigaction()` borra los bits desconocidos de `oldact->sa_flags`. Sin embargo, históricamente una segunda llamada a `sigaction()` solía dejar esos bits establecidos en `oldact->sa_flags`.
 
-Esto significa que el soporte para nuevas indicadores no puede ser detectado simplemente mediante pruebas para un indicador en `sa_flags`, y un programa debe probar que `SA_UNSUPPORTED` ha sido despejado antes de confiar en el contenido de `sa_flags`.
+Esto significa que no se puede detectar la compatibilidad con nuevos indicadores comprobando simplemente si un indicador está establecido en `sa_flags`; un programa debe comprobar que `SA_UNSUPPORTED` se ha borrado antes de confiar en el contenido de `sa_flags`.
 
-Como el comportamiento del manejador de señal no puede garantizarse a menos que el cheque pase, es prudente bloquear la señal afectada mientras registra el manejador y realiza el cheque en este caso, o donde esto no es posible, por ejemplo si la señal es sincronizada, emitir el segundo `sigaction()` en el manejador de señal en sí mismo.
+Puesto que no se puede garantizar el comportamiento del manejador de señales si la comprobación no tiene éxito, es prudente bloquear la señal afectada mientras se registra el manejador y se realiza la comprobación o, cuando esto no es posible (por ejemplo, si la señal es síncrona), efectuar la segunda llamada a `sigaction()` en el propio manejador de señales.
 
-En los núcleos que no soportan un indicador específica, el comportamiento del kernel es como si el indicador no fuera establecida, incluso si el indicador se fijó en `act->sa_flags`.
+En los núcleos que no admiten un indicador determinado, el comportamiento del núcleo es como si no se hubiese establecido el indicador, incluso si se estableció en `act->sa_flags`.
 
-Las indicadores `SA_NOCLDSTOP`, `SA_NOCLDWAIT`, `SA_SIGINFO`, `SA_ONSTACK`, `SA_RESTART`, `SA_NODEFER`, `SA_RESETHAND`, y, si se define por la arquitectura, `SA_RESTORER` no se puede probar fiablemente para utilizar este mecanismo, porque fueron introducidos antes de Linux 5.11. Sin embargo, en general, los programas pueden asumir que estas indicadores son compatibles, ya que todas han sido compatibles desde Linux 2.6, que fue liberado en el año 2003.
+No se puede comprobar de forma fiable mediante este mecanismo la compatibilidad con los indicadores `SA_NOCLDSTOP`, `SA_NOCLDWAIT`, `SA_SIGINFO`, `SA_ONSTACK`, `SA_RESTART`, `SA_NODEFER`, `SA_RESETHAND` y, si está definido por la arquitectura, `SA_RESTORER`, porque se introdujeron antes de Linux 5.11. Sin embargo, en general los programas pueden suponer que estos indicadores están admitidos, pues todos lo están desde Linux 2.6, que se publicó en el año 2003.
 
-Vea `EXAMPLES` abajo para una demostración del uso de `SA_UNSUPPORTED`.
+Véase EJEMPLOS más abajo para una demostración del uso de `SA_UNSUPPORTED`.
 
 ## Valor de retorno
 
-`sigaction()` devuelve 0 sobre el éxito; en error, -1 es devuelto, y `errno` se establece para indicar el error.
+`sigaction()` devuelve 0 en caso de éxito; en caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
 `EFAULT`
 
-: `act` o `oldact` apunta a la memoria que no es una parte válida del espacio de dirección de proceso.
+: `act` u `oldact` apunta a memoria que no es una parte válida del espacio de direcciones del proceso.
 
 `EINVAL`
 
-: Se especificó una señal inválida. Esto también se generará si se intenta cambiar la acción para `SIGKILL` o `SIGSTOP`, que no puede ser capturada o ignorada.
+: Se especificó una señal no válida. Este error también se genera si se intenta cambiar la acción de `SIGKILL` o `SIGSTOP`, que no se pueden capturar ni ignorar.
 
 ## Versiones
 
-### Diferencias de biblioteca/canal C
+### Diferencias entre la biblioteca C y el núcleo
 
-La función de envoltura glibc para `sigaction()` da un error (`EINVAL`) sobre intentos de cambiar la disposición de las dos señales en tiempo real utilizadas internamente por `NPTL` aplicación de hilo. Véase `nptl(7)` para detalles.
+La función envoltorio de glibc para `sigaction()` devuelve un error (`EINVAL`) ante los intentos de cambiar la disposición de las dos señales de tiempo real utilizadas internamente por la implementación de hilos NPTL. Véase `nptl(7)` para más detalles.
 
-Sobre arquitecturas donde reside la trampolina de señal en la biblioteca C, la función de envoltura glibc `sigaction()` coloca la dirección del código trampolín en el `act.sa_restorer` campo y establece el `SA_RESTORER` indicador en `act.sa_flags` campo. `sigreturn(2)`.
+En las arquitecturas en las que el trampolín de señales reside en la biblioteca C, la función envoltorio de glibc para `sigaction()` coloca la dirección del código del trampolín en el campo `act.sa_restorer` y establece el indicador `SA_RESTORER` en el campo `act.sa_flags`. Véase `sigreturn(2)`.
 
-La llamada original del sistema Linux fue nombrada `sigaction()`. Sin embargo, con la adición de señales en tiempo real en Linux 2.2, el tamaño fijo, 32-bito `sigset_t` tipo apoyado por esa llamada al sistema ya no era adecuado para su propósito. `rt_sigaction()`, se añadió para apoyar una ampliación `sigset_t` La nueva llamada al sistema toma un cuarto argumento, `size_t sigsetsize`, que especifica el tamaño en bytes de la señal se establece en `act.sa_mask` y `oldact.sa_mask`. Este argumento es actualmente necesario para tener el valor `sizeof(sigset_t)` (o el error `EINVAL` resultados). La función glibc `sigaction()` wrapper esconde estos detalles de nosotros, llamando transparentemente a `rt_sigaction()` cuando el kernel lo proporciona.
+La llamada al sistema original de Linux se denominaba `sigaction()`. Sin embargo, con la incorporación de las señales de tiempo real en Linux 2.2, el tipo `sigset_t` de tamaño fijo de 32 bits que admitía aquella llamada al sistema dejó de ser adecuado. Por ello se añadió una nueva llamada al sistema, `rt_sigaction()`, para admitir un tipo `sigset_t` de mayor tamaño. La nueva llamada al sistema recibe un cuarto argumento, `size_t sigsetsize`, que especifica el tamaño en bytes de los conjuntos de señales en `act.sa_mask` y `oldact.sa_mask`. Actualmente este argumento debe tener el valor `sizeof(sigset_t)` (en caso contrario, se produce el error `EINVAL`). La función envoltorio `sigaction()` de glibc oculta estos detalles, llamando de forma transparente a `rt_sigaction()` cuando el núcleo la proporciona.
 
 ## Estándares
 
-`POSIX.1`-2024.
+POSIX.1-2024.
 
 ## Historia
 
-`POSIX.1`2001, SVr4.
+POSIX.1-2001, SVr4.
 
-`POSIX.1`-1990 de la acción para `SIGCHLD` a `SIG_IGN`. `POSIX.1`-2001 y más tarde permitir esta posibilidad, para que ignorar `SIGCHLD` se puede utilizar para prevenir la creación de zombis (ver `wait(2)`). Sin embargo, el histórico `BSD` y comportamientos del sistema V para ignorar `SIGCHLD` diferente, de modo que el único método completamente portátil de asegurar que los niños terminados no se conviertan en zombis es atrapar el `SIGCHLD` señal y realizar a `wait(2)` o similar.
+POSIX.1-1990 no permitía establecer la acción de `SIGCHLD` a `SIG_IGN`. POSIX.1-2001 y posteriores permiten esta posibilidad, de modo que se puede utilizar el hecho de ignorar `SIGCHLD` para evitar la creación de zombis (véase `wait(2)`). No obstante, el comportamiento histórico de BSD y de System V al ignorar `SIGCHLD` difiere, por lo que el único método completamente portable para garantizar que los procesos hijos terminados no se conviertan en zombis es capturar la señal `SIGCHLD` y efectuar una llamada a `wait(2)` o similar.
 
-`POSIX.1`-1990 especificado únicamente `SA_NOCLDSTOP`. `POSIX.1`-2001 añadido `SA_NOCLDWAIT`, `SA_NODEFER`, `SA_ONSTACK`, `SA_RESETHAND`, `SA_RESTART`, y `SA_SIGINFO` como `XSI` extensiones. `POSIX.1`-2008 movido `SA_NODEFER`, `SA_RESETHAND`, `SA_RESTART`, y `SA_SIGINFO` a las especificaciones de base. El uso de estos últimos valores en `sa_flags` puede ser menos portátil en aplicaciones destinadas a implementaciones más antiguas `UNIX`.
+POSIX.1-1990 solo especificaba `SA_NOCLDSTOP`. POSIX.1-2001 añadió `SA_NOCLDWAIT`, `SA_NODEFER`, `SA_ONSTACK`, `SA_RESETHAND`, `SA_RESTART` y `SA_SIGINFO` como extensiones XSI. POSIX.1-2008 trasladó `SA_NODEFER`, `SA_RESETHAND`, `SA_RESTART` y `SA_SIGINFO` a las especificaciones de base. El uso de estos últimos valores en `sa_flags` puede ser menos portable en aplicaciones destinadas a implementaciones UNIX más antiguas.
 
-La indicador `SA_RESETHAND` es compatible con el indicador SVr4 del mismo nombre.
+El indicador `SA_RESETHAND` es compatible con el indicador de SVr4 del mismo nombre.
 
-La indicador `SA_NODEFER` es compatible con el indicador SVr4 del mismo nombre bajo kernels 1.3.9 y más tarde. En los núcleos más antiguos la implementación de Linux permitió la recepción de cualquier señal, no sólo la que estamos instalando (realmente sobrescribiendo cualquier configuración `sa_mask`).
+El indicador `SA_NODEFER` es compatible con el indicador de SVr4 del mismo nombre en los núcleos 1.3.9 y posteriores. En núcleos más antiguos, la implementación de Linux permitía la recepción de cualquier señal, no solo la señal cuya acción estábamos instalando (lo que anulaba en la práctica cualquier configuración de `sa_mask`).
 
 ## Notas
 
-Un niño creado a través de `fork(2)` hereda una copia de las disposiciones de señal de su padre. Durante una `execve(2)`, las disposiciones de las señales manejadas se reasientan al defecto; las disposiciones de las señales ignoradas se dejan sin cambios.
+Un proceso hijo creado mediante `fork(2)` hereda una copia de las disposiciones de señales de su padre. Durante un `execve(2)`, las disposiciones de las señales manejadas se restablecen a la predeterminada; las disposiciones de las señales ignoradas permanecen inalteradas.
 
-Según `POSIX`, el comportamiento de un proceso no se define después de que ignore a `SIGFPE`, `SIGILL`, o `SIGSEGV` señal que no fue generada por `kill(2)` o `raise(3)`. La división entero por cero tiene un resultado indefinido. En algunas arquitecturas generará una señal `SIGFPE`. (También dividir el entero más negativo por -1 puede generar `SIGFPE` señal.) Igno
+Según POSIX, el comportamiento de un proceso es indefinido después de ignorar una señal `SIGFPE`, `SIGILL` o `SIGSEGV` que no haya sido generada mediante `kill(2)` o `raise(3)`. La división entera por cero tiene un resultado indefinido. En algunas arquitecturas generará una señal `SIGFPE`. (Dividir el entero más negativo por -1 también puede generar `SIGFPE`). Ignorar esta señal podría dar lugar a un bucle infinito.
 
-`sigaction()` se puede llamar con un segundo argumento `NULL` para consultar el controlador de señal actual. También se puede utilizar para comprobar si una señal dada es válida para la máquina actual llamando con `NULL` segundo y tercer argumentos.
+Se puede llamar a `sigaction()` con un segundo argumento NULL para consultar el manejador actual de la señal. También se puede utilizar para comprobar si una señal dada es válida en la máquina actual, llamándola con el segundo y el tercer argumento NULL.
 
-No es posible bloquear `SIGKILL` o `SIGSTOP` (por especificarlos en `sa_mask`). Los intentos de hacerlo son ignorados silenciosamente.
+No es posible bloquear `SIGKILL` ni `SIGSTOP` (especificándolas en `sa_mask`). Los intentos de hacerlo se ignoran silenciosamente.
 
-Vea `sigsetops(3)` para más detalles sobre la manipulación de conjuntos de señales.
+Véase `sigsetops(3)` para más detalles sobre la manipulación de conjuntos de señales.
 
-Vea `signal-safety(7)` para una lista de las funciones asinc-signal-safe que se pueden llamar de forma segura desde dentro de un controlador de señal.
+Véase `signal-safety(7)` para una lista de funciones seguras frente a señales asíncronas (async-signal-safe) que se pueden invocar de forma segura desde un manejador de señales.
 
-`POSIX` sólo garantías `SI_TIMER` para las señales creadas por `timer_create`(2). Las implementaciones son libres para proporcionar también para otros tipos de temporizadores. El comportamiento de Linux coincide con NetBSD.
+POSIX solo garantiza `SI_TIMER` para las señales creadas mediante `timer_create(2)`. Las implementaciones pueden proporcionarlo también para otros tipos de temporizadores. El comportamiento de Linux coincide con el de NetBSD.
 
-### Indocumentados
+### Sin documentar
 
-Antes de introducirse `SA_SIGINFO`, también era posible obtener información adicional sobre la señal. Se hacía proporcionando un manejador de señales `sa_handler` con un segundo argumento de tipo `struct sigcontext`, la misma estructura que se pasa en el campo `uc_mcontext` de la estructura `ucontext` suministrada (mediante un puntero) en el tercer argumento del manejador `sa_sigaction`. Consulte las fuentes relevantes del kernel Linux para más detalles. Este uso es actualmente obsoleto.
+Antes de la introducción de `SA_SIGINFO`, también era posible obtener información adicional sobre la señal. Se hacía proporcionando un manejador de señales `sa_handler` con un segundo argumento de tipo `struct sigcontext`, que es la misma estructura que se pasa en el campo `uc_mcontext` de la estructura `ucontext` que se pasa (mediante un puntero) en el tercer argumento del manejador `sa_sigaction`. Véanse las fuentes relevantes del núcleo Linux para más detalles. Este uso es actualmente obsoleto.
 
 ## Fallos
 
-Cuando se entrega una señal resultante de una excepción de hardware con una `SA_SIGINFO` manejador, el núcleo no siempre proporciona valores significativos para todos los campos de los `siginfo_t` que son relevantes para esa señal. Por ejemplo, cuando el x86 `int` la instrucción se llama con un argumento prohibido (cualquier número más que 3 o 128), a `SIGSEGV` señal es entregada, pero la `siginfo_t` pasó al manipulador de señal tiene todos sus campos además de `si_signo` y `si_code` establecido a cero, incluso si otros campos deben ser set (como ejemplo, `si_addr` debe ser no cero para todas las señales `SIGSEGV`).
+Cuando se entrega una señal resultante de una excepción de hardware a un manejador `SA_SIGINFO`, el núcleo no siempre proporciona valores significativos para todos los campos de `siginfo_t` relevantes para esa señal. Por ejemplo, cuando se invoca la instrucción `int` de x86 con un argumento prohibido (cualquier número distinto de 3 o 128), se entrega una señal `SIGSEGV`, pero el `siginfo_t` pasado al manejador de señales tiene todos sus campos, salvo `si_signo` y `si_code`, establecidos a cero, incluso si deberían estar establecidos otros campos (por ejemplo, `si_addr` debería ser distinto de cero para todas las señales `SIGSEGV`).
 
-Hasta e incluyendo Linux 2.6.13, especificando `SA_NODEFER` en `sa_flags` evita que la señal entregada no sólo sea enmascarada durante la ejecución del manejador, sino también las señales especificadas en `sa_mask`. Este fallo fue fijo en Linux 2.6.14.
+Hasta Linux 2.6.13 inclusive, especificar `SA_NODEFER` en `sa_flags` impedía enmascarar durante la ejecución del manejador no solo la señal entregada, sino también las señales especificadas en `sa_mask`. Este fallo se corrigió en Linux 2.6.14.
 
 ## Ejemplos
 
-Vea `mprotect(2)`.
+Véase `mprotect(2)`.
 
-### Probing for flag support
+### Comprobación de la compatibilidad con indicadores
 
-El siguiente programa de ejemplo sale con status `EXIT_SUCCESS` si `SA_EXPOSE_TAGBITS` está determinado a ser apoyado, y `EXIT_FAILURE` de otra manera.
+El siguiente programa de ejemplo termina con el estado `EXIT_SUCCESS` si se determina que `SA_EXPOSE_TAGBITS` está admitido y con `EXIT_FAILURE` en caso contrario.
 
 ```
 #include <signal.h>
