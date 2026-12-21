@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/shmop.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra cotejada directamente por el asistente (21-12-2026).** Véase [lote CD-20261221-092](auditoria-semantica/cotejo-directo-092.md). Revisión humana y validación de comportamiento en el núcleo Linux 6.18.66 pendientes. No es documentación oficial. Para decisiones de autorización o ABI debe contrastarse el original.
 
 Autoría: Copyright 1993, Giorgio Ciucci <giorgio@crcc.it>; Copyright 2020, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,11 +10,11 @@ Fuente exacta: `man/man2/shmop.2`; SHA-256 `1c376f673064d641ae01367cb9066e32a86f
 
 ## Nombre
 
-`shmat, shmdt` - Sistema V operaciones de memoria compartida
+`shmat`, `shmdt` — operaciones sobre memoria compartida de System V
 
 ## Biblioteca
 
-Biblioteca C estándar (`libc`, `-lc`)
+Biblioteca C estándar (`libc`, `-lc`).
 
 ## Sinopsis
 
@@ -29,75 +29,51 @@ int shmdt(const void *shmaddr);
 
 ## Descripción
 
-### `shmat()`
+### shmat()
 
-`shmat()` adjunta el segmento de memoria compartido del Sistema V identificado por `shmid` al espacio de dirección del proceso invocante. La dirección de fijación es especificada por `shmaddr` con uno de los siguientes criterios:
+`shmat()` adjunta el segmento de memoria compartida de System V identificado por `shmid` al espacio de direcciones del proceso invocante. La dirección en la que se adjunta se especifica mediante `shmaddr` según uno de los criterios siguientes:
 
-•
+- Si `shmaddr` es NULL, el sistema elige una dirección adecuada (no utilizada) y alineada a página en la que adjuntar el segmento.
+- Si `shmaddr` no es NULL y se especifica `SHM_RND` en `shmflg`, el segmento se adjunta en la dirección igual a `shmaddr` redondeada hacia abajo al múltiplo más próximo de `SHMLBA`.
+- En caso contrario, `shmaddr` debe ser una dirección alineada a página en la que se adjuntará el segmento.
 
-: Si `shmaddr` es `NULL`, el sistema elige una dirección alineada a la página adecuada (no usada) para adjuntar el segmento.
+Además de `SHM_RND`, se pueden especificar los siguientes indicadores en el argumento de máscara de bits `shmflg`:
 
-•
+`SHM_EXEC` (específico de Linux; desde Linux 2.6.9)
 
-: Si `shmaddr` no es `NULL` y `SHM_RND` se especifica en `shmflg`, el agregado se produce en la dirección igual a `shmaddr` redondeada al múltiplo más cercano de `SHMLBA`.
-
-•
-
-: De lo contrario, `shmaddr` debe ser una dirección alineada a la página en la que se produce el agregado.
-
-Además de `SHM_RND`, las siguientes indicadores pueden ser especificadas en el argumento `shmflg` bit-mask:
-
-`SHM_EXEC` (Linux-specific; desde Linux 2.6.9)
-
-: Permitir que el contenido del segmento sea ejecutado. El callador debe haber realizado el permiso en el segmento.
+: Permite ejecutar el contenido del segmento. El invocante debe tener permiso de ejecución sobre el segmento.
 
 `SHM_RDONLY`
 
-: Adjuntar el segmento para el acceso sólo lectura. El proceso debe haber leído el permiso para el segmento. Si esta indicador no está especificada, el segmento se adjunta para el acceso de lectura y escritura, y el proceso debe haber leído y escrito permiso para el segmento. No hay noción de un segmento de memoria compartido sólo por escrito.
+: Adjunta el segmento para acceso de solo lectura. El proceso debe tener permiso de lectura sobre el segmento. Si no se especifica este indicador, se adjunta el segmento para acceso de lectura y escritura, y el proceso debe tener permisos de lectura y escritura sobre él. No existe la noción de un segmento de memoria compartida de solo escritura.
 
-`SHM_REMAP` (Linux-specific)
+`SHM_REMAP` (específico de Linux)
 
-: Esta indicador especifica que la asignación del segmento debe reemplazar cualquier asignación existente en el rango que comience a `shmaddr` y continúe por el tamaño del segmento. (Normalmente, un error `EINVAL` resultaría si una asignación ya existe en este rango de direcciones.) En este caso, `shmaddr` no debe ser `NULL`.
+: Este indicador especifica que el mapeo del segmento debe sustituir cualquier mapeo existente en el intervalo que comienza en `shmaddr` y se extiende a lo largo del tamaño del segmento. (Normalmente se produciría un error `EINVAL` si ya existiera un mapeo en ese intervalo de direcciones). En este caso, `shmaddr` no debe ser NULL.
 
-El valor `brk(2)` del proceso invocante no se altera por el agregado. El segmento se desprendirá automáticamente en la salida del proceso. El mismo segmento puede ser apegado como lectura y como lectura-escritura, y más de una vez, en el espacio de dirección del proceso.
+El valor de `brk(2)` del proceso invocante no se altera al adjuntar el segmento. El segmento se separará automáticamente al terminar el proceso. Se puede adjuntar un mismo segmento tanto para lectura como para lectura y escritura, y más de una vez, en el espacio de direcciones del proceso.
 
-Una exitosa llamada `shmat()` actualiza a los miembros de la estructura `shmid_ds` (ver `shmctl(2)`) asociada al segmento de memoria compartido como sigue:
+Una llamada a `shmat()` que termina con éxito actualiza los miembros de la estructura `shmid_ds` (véase `shmctl(2)`) asociada con el segmento de memoria compartida del siguiente modo:
 
-•
+- `shm_atime` se establece a la hora actual.
+- `shm_lpid` se establece al ID del proceso invocante.
+- `shm_nattch` se incrementa en uno.
 
-: `shm_atime` se establece a la hora actual.
+### shmdt()
 
-•
+`shmdt()` separa del espacio de direcciones del proceso invocante el segmento de memoria compartida situado en la dirección especificada por `shmaddr`. El segmento que se va a separar debe estar actualmente adjuntado, con `shmaddr` igual al valor que devolvió la llamada a `shmat()` con la que se adjuntó.
 
-: `shm_lpid` se establece en el proceso-ID del proceso invocante.
+Si la llamada a `shmdt()` termina con éxito, el sistema actualiza los miembros de la estructura `shmid_ds` asociada con el segmento de memoria compartida del siguiente modo:
 
-•
-
-: `shm_nattch` es incrementado por uno.
-
-### `shmdt()`
-
-`shmdt()` desprende el segmento de memoria compartido ubicado en la dirección especificada por `shmaddr` desde el espacio de dirección del proceso invocante. El segmento a-ser-detached debe estar conectado actualmente con `shmaddr` igual al valor de retorno por la llamada adjuntando `shmat()`.
-
-En una exitosa llamada `shmdt()`, el sistema actualiza a los miembros de la estructura `shmid_ds` asociada al segmento de memoria compartido de la siguiente manera:
-
-•
-
-: `shm_dtime` se establece a la hora actual.
-
-•
-
-: `shm_lpid` se establece en el proceso-ID del proceso invocante.
-
-•
-
-: `shm_nattch` es decrementado por uno. Si se convierte en 0 y el segmento está marcado para la eliminación, el segmento se elimina.
+- `shm_dtime` se establece a la hora actual.
+- `shm_lpid` se establece al ID del proceso invocante.
+- `shm_nattch` se decrementa en uno. Si pasa a valer 0 y el segmento está marcado para su eliminación, el segmento se elimina.
 
 ## Valor de retorno
 
-En caso de éxito, `shmat()` devuelve la dirección del segmento de memoria compartida adjunto; en error, `(void `) -1 es devuelto, y errno* se establece para indicar el error.
+En caso de éxito, `shmat()` devuelve la dirección del segmento de memoria compartida que se ha adjuntado; en caso de error, devuelve `(void *) -1` y establece `errno` para indicar el error.
 
-En caso de éxito, `shmdt()` devuelve 0; en el error -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito, `shmdt()` devuelve 0; en caso de error, devuelve -1 y establece `errno` para indicar el error.
 
 ## Errores
 
@@ -105,63 +81,63 @@ En caso de éxito, `shmdt()` devuelve 0; en el error -1 es devuelto, y `errno` s
 
 `EACCES`
 
-: El proceso invocante no tiene los permisos necesarios para el tipo de adjuntado solicitado, y no tiene la capacidad `CAP_IPC_OWNER` en el espacio de nombres de usuario que gobierna su `IPC` espacio de nombres.
+: El proceso invocante no tiene los permisos requeridos para el tipo de adjunción solicitado ni posee la capacidad `CAP_IPC_OWNER` en el espacio de nombres de usuario que gobierna su espacio de nombres IPC.
 
 `EIDRM`
 
-: `shmid` apunta a un identificador eliminado.
+: `shmid` hace referencia a un identificador eliminado.
 
 `EINVAL`
 
-: Valor `shmid` inválido; valor `shmaddr` no alineado (es decir, no alineado a página y sin especificar `SHM_RND`) o inválido; no se puede asociar el segmento en `shmaddr`; o se especificó `SHM_REMAP` y `shmaddr` era `NULL`.
+: Valor de `shmid` no válido; valor de `shmaddr` no alineado (es decir, no alineado a página sin que se haya especificado `SHM_RND`) o no válido; no es posible adjuntar el segmento en `shmaddr`; o se especificó `SHM_REMAP` y `shmaddr` era NULL.
 
 `ENOMEM`
 
-: No podía asignar la memoria para el descriptor o para las tablas de página.
+: No se pudo asignar memoria para el descriptor o para las tablas de páginas.
 
 `shmdt()` puede fallar con uno de los siguientes errores:
 
 `EINVAL`
 
-: No hay segmento de memoria compartido a `shmaddr`; o, `shmaddr` no está alineado en un límite de página.
+: No hay ningún segmento de memoria compartida adjuntado en `shmaddr`, o bien `shmaddr` no está alineado a un límite de página.
 
 ## Estándares
 
-`POSIX.1`-2008.
+POSIX.1-2008.
 
 ## Historia
 
-`POSIX.1`2001, SVr4.
+POSIX.1-2001, SVr4.
 
-En SVID 3 (o quizá antes), el tipo del argumento `shmaddr` cambió de `char *` a `const void *` y el tipo devuelto por `shmat()` pasó de `char *` a `void *`.
+En SVID 3 (o quizá antes), el tipo del argumento `shmaddr` cambió de `char *` a `const void *`, y el tipo devuelto por `shmat()` cambió de `char *` a `void *`.
 
-`POSIX.1`-2024 cambió el código de error de `(void `) -1* a `SHM_FAILED`.
+POSIX.1-2024 cambió el código de error de `(void *) -1` a `SHM_FAILED`.
 
 ## Notas
 
-Después de `fork(2)`, el niño hereda los segmentos de memoria compartidos adjuntos.
+Después de un `fork(2)`, el proceso hijo hereda los segmentos de memoria compartida adjuntados.
 
-Después de un `execve(2)`, todos los segmentos de memoria compartidos adjuntos se separan del proceso.
+Después de un `execve(2)`, se separan del proceso todos los segmentos de memoria compartida adjuntados.
 
-En `_exit(3)`, todos los segmentos de memoria compartidos adjuntos se desprevendieron del proceso.
+Al efectuar `_exit(3)`, se separan del proceso todos los segmentos de memoria compartida adjuntados.
 
-Utilizar `shmat()` con `shmaddr` igual a `NULL` es la forma preferida y portátil de adjuntar un segmento de memoria compartido. Tenga en cuenta que el segmento de memoria compartido adjunto de esta manera puede ser anexado a diferentes direcciones en diferentes procesos. Por lo tanto, cualquier puntero mantenido dentro de la memoria compartida debe ser hecho relativo (típicamente a la dirección de inicio del segmento), en lugar de absoluto.
+Utilizar `shmat()` con `shmaddr` igual a NULL es la forma preferida y portable de adjuntar un segmento de memoria compartida. Hay que tener presente que el segmento adjuntado de este modo puede estar adjuntado en direcciones distintas en procesos diferentes. Por tanto, todos los punteros que se mantengan dentro de la propia memoria compartida deben ser relativos (normalmente a la dirección inicial del segmento), en lugar de absolutos.
 
-En Linux, es posible adjuntar un segmento de memoria compartido incluso si ya está marcado para ser eliminado. Sin embargo, `POSIX.1` no especifica este comportamiento y muchas otras implementaciones no lo apoyan.
+En Linux es posible adjuntar un segmento de memoria compartida incluso si ya está marcado para su eliminación. Sin embargo, POSIX.1 no especifica ese comportamiento y muchas otras implementaciones no lo admiten.
 
-El parámetro siguiente del sistema afecta a `shmat()`:
+El parámetro del sistema siguiente afecta a `shmat()`:
 
 `SHMLBA`
 
-: Segmento de la dirección de límite bajo múltiple. Al especificar explícitamente una dirección adjunta en una llamada a `shmat()`, el callador debe asegurarse de que la dirección es un múltiplo de este valor. Esto es necesario en algunas arquitecturas, para asegurar bien `CPU` rendimiento de caché o para asegurar que diferentes agregados del mismo segmento tengan puntos de vista coherentes dentro del `CPU` Cache. `SHMLBA` es normalmente un número múltiple del tamaño de la página del sistema. (En muchas arquitecturas de Linux, `SHMLBA` es el mismo que el tamaño de la página del sistema.)
+: Múltiplo de alineación de la dirección del límite inferior del segmento. Al especificar explícitamente una dirección en la que adjuntar un segmento mediante una llamada a `shmat()`, el invocante debe asegurarse de que la dirección sea un múltiplo de este valor. Esto es necesario en algunas arquitecturas, ya sea para garantizar un buen rendimiento de la caché de la CPU o para garantizar que las distintas vinculaciones de un mismo segmento tengan vistas coherentes dentro de la caché de la CPU. `SHMLBA` es normalmente algún múltiplo del tamaño de página del sistema. (En muchas arquitecturas de Linux, `SHMLBA` coincide con el tamaño de página del sistema).
 
-La implementación no impone un límite intrínseco por proceso sobre el número de segmentos de memoria compartidos (`SHMSEG`).
+La implementación no impone un límite intrínseco por proceso sobre el número de segmentos de memoria compartida (`SHMSEG`).
 
 ## Ejemplos
 
-Los dos programas que se muestran a continuación intercambian una cadena usando un segmento de memoria compartido. A continuación se proporcionan más detalles sobre los programas. En primer lugar, se muestra una sesión de shell que demuestra su uso.
+Los dos programas que se muestran más abajo intercambian una cadena utilizando un segmento de memoria compartida. Más adelante se ofrecen detalles adicionales sobre los programas. Primero se muestra una sesión del intérprete de órdenes para demostrar su uso.
 
-En una ventana terminal, ejecutamos el programa "reader", que crea un segmento de memoria compartido del Sistema V y un conjunto de semaforo del Sistema V. El programa imprime los IDs de los objetos creados, y luego espera que el semáforo cambie el valor.
+En una ventana de terminal ejecutamos el programa «lector», que crea un segmento de memoria compartida de System V y un conjunto de semáforos de System V. El programa imprime los identificadores de los objetos creados y luego espera a que cambie el valor del semáforo.
 
 ```
 $ ./svshm_string_read;
@@ -169,21 +145,21 @@ shmid = 1114194
 semid = 15
 ```
 
-En otra ventana de terminal, ejecutamos el programa "escritor".El programa "escritor" toma tres argumentos de línea de comandos: los IDs del segmento de memoria compartido y conjunto de semaforas creados por el "lector", y una cadena. Se adjunta el segmento de memoria compartida existente, copia la cadena a la memoria compartida, y modifica el valor de semaforo.
+En otra ventana de terminal ejecutamos el programa «escritor». Este programa recibe tres argumentos de línea de órdenes: los identificadores del segmento de memoria compartida y del conjunto de semáforos creados por el lector, y una cadena. Adjunta el segmento de memoria compartida existente, copia la cadena a la memoria compartida y modifica el valor del semáforo.
 
 ```
 $ ./svshm_string_write 1114194 15 'Hello, world';
 ```
 
-Volviendo al terminal donde se ejecuta el "leido", vemos que el programa ha dejado de esperar el semáforo y ha impreso la cuerda que fue copiada en el segmento de memoria compartida por el escritor:
+Al volver al terminal en el que se está ejecutando el lector, vemos que el programa ha dejado de esperar al semáforo y ha impreso la cadena que el escritor copió al segmento de memoria compartida:
 
 ```
 Hello, world
 ```
 
-### Fuente del programa: `svshm_string`.h
+### Código fuente del programa: svshm_string.h
 
-El siguiente fichero de cabecera está incluido por los programas "reader" y "writer":
+Los programas lector y escritor incluyen el siguiente archivo de cabecera:
 
 ```
 /* svshm_string.h
@@ -212,9 +188,9 @@ union semun {                   /* Used in calls to semctl() */
 #endif  // include guard
 ```
 
-### Fuente del programa: `svshm_string_read`.c
+### Código fuente del programa: svshm_string_read.c
 
-El programa "reader" crea un segmento de memoria compartido y un conjunto de semaforas que contiene un semaforo. Luego adjunta el objeto de memoria compartido en su espacio de dirección e inicializa el valor de semaforo a 1. Finalmente, el programa espera que el valor de semaforo se convierta en 0, y después imprime la cadena que ha sido copiada en el segmento de memoria compartido por el "escritor".
+El programa lector crea un segmento de memoria compartida y un conjunto de semáforos que contiene un semáforo. A continuación adjunta el objeto de memoria compartida a su espacio de direcciones e inicializa el valor del semáforo a 1. Por último, el programa espera a que el valor del semáforo sea 0 y después imprime la cadena que el escritor ha copiado al segmento de memoria compartida.
 
 ```
 /* svshm_string_read.c
@@ -306,9 +282,9 @@ main(void)
 }
 ```
 
-### Fuente del programa: `svshm_string_write`.c
+### Código fuente del programa: svshm_string_write.c
 
-El programa de escritores toma tres argumentos de línea de comandos: los IDs del segmento de memoria compartido y conjunto de semaforas que ya han sido creados por el "reader", y una cadena. Se adjunta el segmento de memoria compartido en su espacio de dirección, y luego decree el valor semaforo a 0 para informar al "reader" que ahora puede examinar el contenido de la memoria compartida.
+El programa escritor recibe tres argumentos de línea de órdenes: los identificadores del segmento de memoria compartida y del conjunto de semáforos que ya ha creado el lector, y una cadena. Adjunta el segmento de memoria compartida a su espacio de direcciones y después decrementa el valor del semáforo hasta 0 para indicar al lector que ya puede examinar el contenido de la memoria compartida.
 
 ```
 /* svshm_string_write.c

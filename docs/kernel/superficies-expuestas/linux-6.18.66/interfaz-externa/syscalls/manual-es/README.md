@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (21-12-2026)** [473 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 28 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (21-12-2026)** [474 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 27 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -207,7 +207,7 @@
 | [sgetmask.2](sgetmask.md) | [roff](original/sgetmask.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [shmctl.2](shmctl.md) | [roff](original/shmctl.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [shmget.2](shmget.md) | [roff](original/shmget.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [shmop.2](shmop.md) | [roff](original/shmop.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
+| [shmop.2](shmop.md) | [roff](original/shmop.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [shutdown.2](shutdown.md) | [roff](original/shutdown.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [sigaction.2](sigaction.md) | [roff](original/sigaction.2) | Borrador íntegro; 14 pasajes corregidos en cotejo parcial |
 | [sigaltstack.2](sigaltstack.md) | [roff](original/sigaltstack.2) | Borrador automático íntegro |
