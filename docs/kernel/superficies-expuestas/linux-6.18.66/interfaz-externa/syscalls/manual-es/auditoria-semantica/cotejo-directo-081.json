@@ -1,0 +1,46 @@
+{
+  "id": "CD-20261221-081",
+  "date": "2026-12-21",
+  "baseline_commit": "95c6523b81973ad19f954f5a0bd8b1e4c1c3129a",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 463,
+  "pending": 38,
+  "pages": [
+    {
+      "page": "rename",
+      "source_path": "man/man2/rename.2",
+      "source_sha256": "2beca89b19e83b775a5909395c1010265d5526a6faf81e6861f15588a52a9eaf",
+      "source_git_blob": "39bb59bf82fc6834d7f0968e6aee8ff1c106122c",
+      "previous_sha256": "c21513dad6a713be341aabb39d88c0edad908a648a2c38c5a7cdac7b45210424",
+      "previous_git_blob": "83c083422a25c009827b5e441d516ae81efb4c3f",
+      "translation_sha256": "f5f30581a739e7bd3635576a004639785d7bf3a214ab9f3d434aae54268fd532",
+      "translation_git_blob": "f6d38a98db2827a2a7f42f1c92b241512f926ff8",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "BUGS",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "renameat()",
+        "renameat2()",
+        "glibc notes"
+      ],
+      "source_pre_blocks": 6,
+      "translation_literal_blocks": 6,
+      "literal_blocks_check": "Los seis bloques literales se conservaron íntegros y cotejaron con el roff",
+      "changed": true,
+      "correction_id": "CD-20261221-081-01",
+      "discrepancy": "El borrador desfiguraba el significado de la sustitución atómica («atópicamente»), la operación whiteout y su efecto sobre la capa inferior, la semántica de los requisitos de macros de glibc y del bit sticky, las condiciones de EBUSY, ENOMEM y los privilegios de EPERM/EACCES. El párrafo de NFS era difícil de interpretar.",
+      "correction": "Se restituyeron la garantía de sustitución sin intervalo de ausencia, la posible coexistencia de ambas rutas, las reglas de rutas absolutas y relativas, el intercambio atómico y las restricciones de los tres indicadores RENAME_*. Se recuperaron los requisitos, ejemplos, lista y versiones de sistemas de archivos, el significado de whiteout, las capacidades CAP_MKNOD y CAP_FOWNER, los 17 errores generales, dos adicionales para renameat/renameat2 y siete específicos de renameat2, las diferencias del envoltorio y el fallo de las RPC retransmitidas en NFS. Se comprobaron los tres prototipos, las macros y los seis bloques literales conservados."
+    }
+  ]
+}

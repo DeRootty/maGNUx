@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/rename.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 21-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-081.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Para decisiones de autorización o ABI deben consultarse el original y la interfaz del núcleo.
 
 Autoría: Copyright 1992, Drew Eckhardt <drew@cs.colorado.edu>; Copyright 1993-1995, Ian Jackson <iwj10@cus.cam.ac.uk>; Copyright 2006-2014, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -38,7 +38,7 @@ int renameat2(int olddirfd, const char *oldpath,
              int newdirfd, const char *newpath, unsigned int flags);
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
+Requisitos de macros de prueba de características para glibc (véase `feature_test_macros(7)`):
 
 ```
 renameat():
@@ -60,111 +60,100 @@ renameat2():
 
 ## Descripción
 
-`rename()` renombra un archivo, moviendolo entre directorios si es necesario. Cualquier otro enlace duro al archivo (como creado utilizando `link(2)`) no se ve afectado. Descriptores de archivo abierto para `oldpath` también son no afectados.
+`rename()` cambia el nombre de un archivo, trasladándolo entre directorios si es necesario. No se ve afectado ningún otro enlace duro al archivo (como los creados mediante `link(2)`). Tampoco se ven afectados los descriptores de archivo abiertos para `oldpath`.
 
-Varias restricciones determinan si la operación de renombre tiene éxito: véase `ERRORS` abajo.
+Varias restricciones determinan si la operación de cambio de nombre tiene éxito; véase «Errores» más adelante.
 
-Si `newpath` ya existe, será reemplazado atópicamente, de modo que no hay punto en el que otro proceso que intenta acceder a `newpath` se encuentra perdido. Sin embargo, probablemente habrá una ventana en la que tanto `oldpath` como `newpath` se refieren al archivo que se renombra.
+Si `newpath` ya existe, se sustituirá de forma atómica, de modo que no habrá ningún instante en el que otro proceso que intente acceder a `newpath` encuentre que no existe. Sin embargo, probablemente habrá un intervalo durante el cual tanto `oldpath` como `newpath` hagan referencia al archivo cuyo nombre se está cambiando.
 
-Si `oldpath` y `newpath` son enlaces duros existentes que se refieren al mismo archivo, entonces `rename()` no hace nada, y devuelve un estado de éxito.
+Si `oldpath` y `newpath` son enlaces duros existentes que hacen referencia al mismo archivo, `rename()` no realiza ninguna acción y devuelve un estado de éxito.
 
-Si `newpath` existe pero la operación falla por alguna razón, `rename()` garantiza dejar un caso de `newpath` en su lugar.
+Si `newpath` existe pero la operación falla por algún motivo, `rename()` garantiza que quede una instancia de `newpath` en su lugar.
 
-`oldpath` puede especificar un directorio. En este caso, `newpath` no debe existir, o debe especificar un directorio vacío.
+`oldpath` puede especificar un directorio. En ese caso, `newpath` debe o bien no existir o bien especificar un directorio vacío.
 
-Si `oldpath` se refiere a un enlace simbólico, el enlace se renombra; si `newpath` se refiere a un enlace simbólico, el enlace será sobrescrito.
+Si `oldpath` hace referencia a un enlace simbólico, se cambia el nombre del enlace; si `newpath` hace referencia a un enlace simbólico, se sobrescribe el enlace.
 
 ### `renameat()`
 
-La llamada al sistema `renameat()` funciona exactamente de la misma manera que `rename()`, excepto por las diferencias descritas aquí.
+La llamada al sistema `renameat()` funciona exactamente del mismo modo que `rename()`, salvo por las diferencias descritas aquí.
 
-Si el nombre de ruta dado en `oldpath` es relativo, entonces se interpreta en relación con el directorio a que se refiere el descriptor de ficheros `olddirfd` (en vez de relativo al directorio de trabajo actual del proceso invocante, como lo hace `rename()` para un nombre de ruta relativo).
+Si el nombre de ruta dado en `oldpath` es relativo, se interpreta con respecto al directorio al que hace referencia el descriptor de archivo `olddirfd` (en lugar de interpretarse con respecto al directorio de trabajo actual del proceso invocante, como hace `rename()` para un nombre de ruta relativo).
 
-Si `oldpath` es relativa y `olddirfd` es el valor especial `AT_FDCWD`, entonces `oldpath` se interpreta en relación con el directorio de trabajo actual del proceso invocante (como `rename()`).
+Si `oldpath` es relativo y `olddirfd` tiene el valor especial `AT_FDCWD`, `oldpath` se interpreta con respecto al directorio de trabajo actual del proceso invocante (como en `rename()`).
 
-Si `oldpath` es absoluta, entonces `olddirfd` es ignorado.
+Si `oldpath` es absoluto, se ignora `olddirfd`.
 
-La interpretación de `newpath` es como `oldpath`, excepto que un nombre de ruta relativo se interpreta en relación con el directorio a que se refiere el descriptor de fichero `newdirfd`.
+`newpath` se interpreta del mismo modo que `oldpath`, salvo que un nombre de ruta relativo se interpreta con respecto al directorio al que hace referencia el descriptor de archivo `newdirfd`.
 
-Vea `openat(2)` para una explicación de la necesidad de `renameat()`.
+Véase `openat(2)` para una explicación de la necesidad de `renameat()`.
 
 ### `renameat2()`
 
-`renameat2()` tiene un argumento adicional `flags`. Una llamada `renameat2()` con un argumento cero `flags` es equivalente a `renameat()`.
+`renameat2()` tiene un argumento adicional, `flags`. Una llamada a `renameat2()` con el argumento `flags` igual a cero es equivalente a `renameat()`.
 
-El argumento `flags` es una máscara de bits que consiste en cero o más de las siguientes indicadores:
+El argumento `flags` es una máscara de bits compuesta por cero o más de los siguientes indicadores:
 
 `RENAME_EXCHANGE`
 
-: Intercambio atómico `oldpath` y `newpath`. Ambos nombres de ruta deben existir pero pueden ser de diferentes tipos (por ejemplo, uno podría ser un directorio no vacío y el otro un enlace simbólico).
+: Intercambia atómicamente `oldpath` y `newpath`. Ambos nombres de ruta deben existir, pero pueden ser de tipos diferentes (p. ej., uno podría ser un directorio no vacío y el otro un enlace simbólico).
 
 `RENAME_NOREPLACE`
 
-: No sobreescribas `newpath` del renombre. Regresa un error si `newpath` ya existe.
+: No sobrescribir `newpath` en el cambio de nombre. Devuelve un error si `newpath` ya existe.
 
-: `RENAME_NOREPLACE` no se puede emplear junto con `RENAME_EXCHANGE`.
+: `RENAME_NOREPLACE` no puede utilizarse junto con `RENAME_EXCHANGE`.
 
-: `RENAME_NOREPLACE` requiere soporte del sistema de archivos subyacente. Se agregó soporte para varios sistemas de archivos de la siguiente manera:
+: `RENAME_NOREPLACE` requiere que el sistema de archivos subyacente lo admita. El soporte para distintos sistemas de archivos se añadió del siguiente modo:
 
-•
-
-: ext4 (Linux 3.15);
-
-•
-
-: btrfs, tmpfs, and cifs (Linux 3.17);
-
-•
-
-: xfs (Linux 4.0);
-
-•
-
-: La compatibilidad con muchos otros sistemas de archivos se agregó en Linux 4.9, incluyendo ext2, minix, reiserfs, jfs, vfat, y bpf.
+  - ext4 (Linux 3.15);
+  - btrfs, tmpfs y cifs (Linux 3.17);
+  - xfs (Linux 4.0);
+  - en Linux 4.9 se añadió el soporte para muchos otros sistemas de archivos, incluidos ext2, minix, reiserfs, jfs, vfat y bpf.
 
 `RENAME_WHITEOUT` (desde Linux 3.18)
 
-: Esta operación tiene sentido solamente para las implementaciones de sistemas de archivos superpuestos/sinión.
+: Esta operación solo tiene sentido para implementaciones de sistemas de archivos superpuestos o de unión (overlay/union).
 
-: Especificar `RENAME_WHITEOUT` crea un objeto "blanco" en la fuente del renombre al mismo tiempo que realiza el renombre. Toda la operación es atómica, de modo que si el renombre tiene éxito, también se habrá creado el blanqueamiento.
+: Especificar `RENAME_WHITEOUT` crea un objeto «whiteout» (marca de ocultación) en el origen del cambio de nombre a la vez que realiza dicho cambio. Toda la operación es atómica, por lo que, si el cambio de nombre tiene éxito, también se habrá creado el objeto whiteout.
 
-: Un "whiteout" es un objeto que tiene significado especial en las construcciones de sistemas de archivos de unión/sobrelay. En estas construcciones existen múltiples capas y sólo la superior se modifica. Un blanqueamiento en una capa superior ocultará efectivamente un archivo de coincidencia en la capa inferior, haciendo que parezca como si el archivo no existiera.
+: Un «whiteout» es un objeto con un significado especial en las estructuras de sistemas de archivos de unión o superpuestos. En estas estructuras existen varias capas y solo se modifica la superior. Un whiteout en una capa superior oculta efectivamente un archivo correspondiente de la capa inferior, como si ese archivo no existiera.
 
-: Cuando se renombra un archivo que existe en la capa inferior, el archivo se copia primero (si no ya está en la capa superior) y luego se renombra en la capa superior de escritura de lectura. Al mismo tiempo, el archivo fuente necesita ser "blanco" (para que la versión del archivo fuente en la capa inferior se haga invisible). Toda la operación debe hacerse atómicamente.
+: Cuando se cambia el nombre de un archivo que existe en la capa inferior, primero se copia el archivo a la capa superior (si aún no está en ella) y después se cambia su nombre en esa capa superior de lectura y escritura. Al mismo tiempo, es necesario ocultar mediante un whiteout el archivo de origen (para que la versión del archivo de origen de la capa inferior quede invisible). Toda la operación debe realizarse atómicamente.
 
-: Cuando no es parte de una unión/sobrecarga, el blanqueamiento aparece como un dispositivo de carácter con un {0,0} número de dispositivo. (Nota que otras implementaciones sindicales/superiores pueden emplear diferentes métodos para almacenar entradas de blanqueamiento; específicamente, `BSD` unión montaje emplea un tipo de inodo separado, `DT_WHT`, que, aunque apoyado por algunos sistemas de archivos disponibles en Linux, como `CODA` y `XFS`, es ignorado por el código de soporte de blanqueamiento del núcleo, como de Linux 4.19, al menos.)
+: Cuando no forma parte de una unión o superposición de sistemas de archivos, el whiteout aparece como un dispositivo de caracteres con número de dispositivo {0,0}. (Obsérvese que otras implementaciones de unión o superposición pueden utilizar distintos métodos para almacenar las entradas whiteout; concretamente, el montaje de unión de BSD utiliza un tipo de inodo separado, `DT_WHT`, que, aunque algunos sistemas de archivos disponibles en Linux, como CODA y XFS, lo admiten, el código de soporte de whiteout del núcleo ignora, al menos en Linux 4.19.)
 
-: `RENAME_WHITEOUT` requiere los mismos privilegios que crear un nodo de dispositivo (es decir, la capacidad `CAP_MKNOD`).
+: `RENAME_WHITEOUT` requiere los mismos privilegios que la creación de un nodo de dispositivo (es decir, la capacidad `CAP_MKNOD`).
 
-: `RENAME_WHITEOUT` no se puede emplear junto con `RENAME_EXCHANGE`.
+: `RENAME_WHITEOUT` no puede utilizarse junto con `RENAME_EXCHANGE`.
 
-: `RENAME_WHITEOUT` requiere soporte del sistema de archivos subyacente. Entre los sistemas de archivos que lo soportan son tmpfs (ya que Linux 3.18), ext4 (desde Linux 3.18), `XFS` (desde Linux 4.1), f2fs (desde Linux 4.2), btrfs (desde Linux 4.7), y ubifs (desde Linux 4.9).
+: `RENAME_WHITEOUT` requiere que el sistema de archivos subyacente lo admita. Entre los sistemas de archivos que lo admiten se encuentran tmpfs (desde Linux 3.18), ext4 (desde Linux 3.18), XFS (desde Linux 4.1), f2fs (desde Linux 4.2), btrfs (desde Linux 4.7) y ubifs (desde Linux 4.9).
 
 ## Valor de retorno
 
-En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve cero. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
 `EACCES`
 
-: Se niega el permiso de escritura para el directorio que contiene `oldpath` o `newpath`, o, el permiso de búsqueda se niega para uno de los directorios en el prefijo de ruta de `oldpath` o `newpath`, o `oldpath` es un directorio y no permite el permiso de escritura (necesitado para actualizar la entrada `..`). (Ver también `path_resolution(7)`.)
+: Se deniega el permiso de escritura en el directorio que contiene `oldpath` o `newpath`; o se deniega el permiso de búsqueda en uno de los directorios del prefijo de ruta de `oldpath` o `newpath`; o `oldpath` es un directorio en el que no se concede permiso de escritura (necesario para actualizar la entrada `..`). (Véase también `path_resolution(7)`.)
 
 `EBUSY`
 
-: El renombre falla porque `oldpath` o `newpath` es un directorio que está en uso por algún proceso (tal vez como directorio de trabajo actual, o como directorio raíz, o porque estaba abierto para la lectura) o está en uso por el sistema (por ejemplo como punto de montaje), mientras que el sistema considera este un error. (Nota que no hay necesidad de devolverlo) `EBUSY` en tales casos—no hay nada malo en hacer el renombre de todos modos—pero se permite volver `EBUSY` si el sistema no puede manejar tales situaciones de otra manera).
+: El cambio de nombre falla porque `oldpath` o `newpath` es un directorio que está utilizando algún proceso (quizá como directorio de trabajo actual, como directorio raíz o porque se abrió para lectura), o que está utilizando el sistema (por ejemplo, como punto de montaje), y el sistema considera que esto es un error. (Obsérvese que no es obligatorio devolver `EBUSY` en tales casos—no hay nada incorrecto en realizar de todos modos el cambio de nombre—, pero se permite devolver `EBUSY` si el sistema no puede manejar tales situaciones de otro modo.)
 
 `EDQUOT`
 
-: La cuota de bloques de disco del usuario en el sistema de archivos se ha agotado.
+: Se ha agotado la cuota de bloques de disco del usuario en el sistema de archivos.
 
 `EFAULT`
 
-: `oldpath` o `newpath` puntos fuera de su espacio de dirección accesible.
+: `oldpath` o `newpath` apunta fuera del espacio de direcciones accesible.
 
 `EINVAL`
 
-: El nuevo nombre de ruta contenía un prefijo de ruta del viejo, o, más generalmente, se intentó hacer un directorio un subdirectorio de sí mismo.
+: El nuevo nombre de ruta contenía un prefijo de ruta del antiguo o, de modo más general, se intentó convertir un directorio en un subdirectorio de sí mismo.
 
 `EISDIR`
 
@@ -172,7 +161,7 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `ELOOP`
 
-: Se encontraron demasiados enlaces simbólicos en la resolución `oldpath` o `newpath`.
+: Se encontraron demasiados enlaces simbólicos al resolver `oldpath` o `newpath`.
 
 `EMLINK`
 
@@ -184,11 +173,11 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `ENOENT`
 
-: El enlace llamado por `oldpath` no existe; o, un componente de directorio en `newpath` no existe; o, `oldpath` o `newpath` es una cadena vacía.
+: No existe el enlace designado por `oldpath`; o no existe un componente de directorio de `newpath`; o `oldpath` o `newpath` es una cadena vacía.
 
 `ENOMEM`
 
-: La memoria del núcleo insuficiente estaba disponible.
+: No había suficiente memoria disponible en el núcleo.
 
 `ENOSPC`
 
@@ -196,35 +185,35 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `ENOTDIR`
 
-: Un componente utilizado como directorio en `oldpath` o `newpath` no es, de hecho, un directorio. O, `oldpath` es un directorio, y `newpath` existe pero no es un directorio.
+: Un componente utilizado como directorio en `oldpath` o `newpath` no es realmente un directorio. O bien `oldpath` es un directorio y `newpath` existe pero no es un directorio.
 
 `ENOTEMPTY` o `EEXIST`
 
-: `newpath` es un directorio no vacío, es decir, contiene entradas que no sean "." y "..".
+: `newpath` es un directorio no vacío, es decir, contiene entradas distintas de "." y "..".
 
 `EPERM` o `EACCES`
 
-: El directorio que contiene `oldpath` tiene el conjunto pegajoso bit (`S_ISVTX`) y el ID de usuario eficaz del proceso no es el ID de usuario del archivo que se borra, ni el del directorio que lo contiene, y el proceso no es privilegiado (Linux: no tiene la capacidad `CAP_FOWNER`); o `newpath` es un archivo existente y el directorio que contiene tiene el conjunto pegajoso de bits y el ID de usuario eficaz del proceso no es el ID de usuario del archivo a ser reemplazado ni el del directorio que lo contiene, y el proceso no es privilegiado (Linux: no tiene la capacidad `CAP_FOWNER`); o el sistema de archivos que contiene `oldpath` no admite la renaming del tipo solicitado.
+: El directorio que contiene `oldpath` tiene establecido el bit sticky (`S_ISVTX`), el ID de usuario efectivo del proceso no es ni el ID de usuario del archivo que se va a eliminar ni el del directorio que lo contiene, y el proceso no es privilegiado (en Linux: no tiene la capacidad `CAP_FOWNER`); o `newpath` es un archivo existente cuyo directorio contenedor tiene establecido el bit sticky, el ID de usuario efectivo del proceso no es ni el ID de usuario del archivo que se va a sustituir ni el del directorio que lo contiene, y el proceso no es privilegiado (en Linux: no tiene la capacidad `CAP_FOWNER`); o el sistema de archivos que contiene `oldpath` no admite el tipo de cambio de nombre solicitado.
 
 `EROFS`
 
-: El archivo está en un sistema de archivos sólo lectura.
+: El archivo está en un sistema de archivos de solo lectura.
 
 `EXDEV`
 
-: `oldpath` y `newpath` no están en el mismo sistema de archivos montados. (Linux permite montar un sistema de archivos en varios puntos, pero `rename()` no funciona en diferentes puntos de montaje, incluso si el mismo sistema de archivos está montado en ambos.)
+: `oldpath` y `newpath` no están en el mismo sistema de archivos montado. (Linux permite montar un sistema de archivos en varios puntos, pero `rename()` no funciona entre distintos puntos de montaje, aunque el mismo sistema de archivos esté montado en ambos.)
 
-Los siguientes errores adicionales pueden ocurrir para `renameat()` y `renameat2()`:
+Pueden producirse los siguientes errores adicionales para `renameat()` y `renameat2()`:
 
 `EBADF`
 
-: `oldpath` (`newpath`) es relativo pero `olddirfd` (`newdirfd`) no es un descriptor de fichero válido.
+: `oldpath` (`newpath`) es relativo, pero `olddirfd` (`newdirfd`) no es un descriptor de archivo válido.
 
 `ENOTDIR`
 
-: `oldpath` es relativa y `olddirfd` es un descriptor de archivos que se refiere a un archivo distinto de un directorio; o similar para `newpath` y `newdirfd`
+: `oldpath` es relativo y `olddirfd` es un descriptor de archivo que hace referencia a un archivo que no es un directorio; o el caso análogo para `newpath` y `newdirfd`.
 
-Los siguientes errores adicionales pueden ocurrir para `renameat2()`:
+Pueden producirse los siguientes errores adicionales para `renameat2()`:
 
 `EEXIST`
 
@@ -232,19 +221,19 @@ Los siguientes errores adicionales pueden ocurrir para `renameat2()`:
 
 `EINVAL`
 
-: Se especificó un indicador inválida en `flags`.
+: Se especificó un indicador no válido en `flags`.
 
 `EINVAL`
 
-: Tanto `RENAME_NOREPLACE` como `RENAME_EXCHANGE` fueron especificados en `flags`.
+: Se especificaron tanto `RENAME_NOREPLACE` como `RENAME_EXCHANGE` en `flags`.
 
 `EINVAL`
 
-: Tanto `RENAME_WHITEOUT` como `RENAME_EXCHANGE` fueron especificados en `flags`.
+: Se especificaron tanto `RENAME_WHITEOUT` como `RENAME_EXCHANGE` en `flags`.
 
 `EINVAL`
 
-: El sistema de archivos no admite una de los indicadores en `flags`.
+: El sistema de archivos no admite uno de los indicadores de `flags`.
 
 `ENOENT`
 
@@ -252,17 +241,17 @@ Los siguientes errores adicionales pueden ocurrir para `renameat2()`:
 
 `EPERM`
 
-: `RENAME_WHITEOUT` fue especificado en `flags`, pero el callador no tiene la capacidad `CAP_MKNOD`.
+: Se especificó `RENAME_WHITEOUT` en `flags`, pero el invocante no tiene la capacidad `CAP_MKNOD`.
 
 ## Estándares
 
 `rename()`
 
-: `C11`, `POSIX.1`-2024.
+: C11, POSIX.1-2024.
 
 `renameat()`
 
-: `POSIX.1`-2024.
+: POSIX.1-2024.
 
 `renameat2()`
 
@@ -272,23 +261,23 @@ Los siguientes errores adicionales pueden ocurrir para `renameat2()`:
 
 `rename()`
 
-: `C89`, `POSIX.1`-2001, 4.3BSD.
+: C89, POSIX.1-2001, 4.3BSD.
 
 `renameat()`
 
-: `POSIX.1`-2008. Linux 2.6.16, glibc 2.4.
+: POSIX.1-2008. Linux 2.6.16, glibc 2.4.
 
 `renameat2()`
 
 : Linux 3.15, glibc 2.28.
 
-### notas de glibc
+### Notas de glibc
 
-En los núcleos más antiguos donde `renameat()` no está disponible, la función de envoltura glibc se remonta al uso de `rename()`. Cuando `oldpath` y `newpath` son nombres de ruta relativos, glibc construye los nombres de ruta basados en los enlaces simbólicos en `/proc/self/fd` que corresponden a los argumentos `olddirfd` y `newdirfd`.
+En los núcleos más antiguos en los que `renameat()` no está disponible, la función envoltorio de glibc recurre a `rename()`. Cuando `oldpath` y `newpath` son nombres de ruta relativos, glibc construye nombres de ruta basados en los enlaces simbólicos de `/proc/self/fd` correspondientes a los argumentos `olddirfd` y `newdirfd`.
 
 ## Fallos
 
-Encendida `NFS` sistema de archivos, no puede asumir que si la operación falló, el archivo no fue renombrado. Si el servidor hace la operación de renombre y luego se bloquea, el retransmitido `RPC` que se procesará cuando el servidor esté levantado de nuevo causa un fracaso. Se espera que la aplicación se ocupe de esto. `link(2)` por un problema similar.
+En los sistemas de archivos NFS no se puede suponer que, si la operación ha fallado, no se haya cambiado el nombre del archivo. Si el servidor realiza el cambio de nombre y después se bloquea, la RPC retransmitida que se procesará cuando el servidor esté de nuevo operativo provoca un fallo. Se espera que la aplicación gestione esta situación. Véase `link(2)` para un problema similar.
 
 ## Véase también
 
