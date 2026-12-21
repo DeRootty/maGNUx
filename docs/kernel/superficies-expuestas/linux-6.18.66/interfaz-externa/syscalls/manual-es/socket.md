@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/socket.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo completo por asistente, 21-12-2026 (CD-20261221-096). Revisión semántica humana pendiente.** Traducción inicial automática del 17-12-2026; cotejada y rectificada frente al original roff, conservando los bloques literales. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original. [Registro del cotejo](auditoria-semantica/cotejo-directo-096.md).
 
 Autoría: Copyright 1983-1991, The Regents of the University of California.; Copyright, the authors of the Linux man-pages project. Licencia original: [BSD-4-Clause-UC](licencias/BSD-4-Clause-UC.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/socket.2`; SHA-256 `24c3e05fe0d95a1079e47df7d2a5f777335
 
 ## Nombre
 
-socket - crear un punto final para la comunicación
+`socket` — crear un extremo de comunicación
 
 ## Biblioteca
 
@@ -28,162 +28,161 @@ int socket(int domain, int type, int protocol);
 
 ## Descripción
 
-`socket()` crea un punto final para la comunicación y devuelve un descriptor de archivos que se refiere a ese punto final. El descriptor de archivo devuelto por una llamada exitosa será el descriptor de archivos más bajo número no está abierto actualmente para el proceso.
+`socket()` crea un extremo de comunicación y devuelve un descriptor de archivo que hace referencia a dicho extremo. El descriptor de archivo devuelto por una llamada satisfactoria será el de menor número entre los que no estén abiertos en ese momento para el proceso.
 
-El argumento `domain` especifica un dominio de comunicación; esto selecciona la familia de protocolo que se utilizará para la comunicación. Estas familias se definen en `<sys/socket.h>`. Los formatos actualmente comprendidos por el kernel de Linux incluyen:
+El argumento `domain` especifica un dominio de comunicación; con ello se selecciona la familia de protocolos que se utilizará para la comunicación. Estas familias se definen en `<sys/socket.h>`. Entre los formatos que reconoce actualmente el núcleo de Linux se incluyen:
 
-|  |  |  |
+| Nombre | Finalidad | Página del manual |
 | --- | --- | --- |
-| Nombre | Propósito | Página |
-| `AF_UNIX` | Comunicación local | unix (7) |
-| `AF_LOCAL` | Sinónimo de `AF_UNIX` |  |
-| `AF_INET` | Protocolos de Internet IPv4 | ip (7) |
-| `AF_AX25` | Protocolo Amateur radio AX.25 | . ax25 (4) |
-| `AF_IPX` | `IPX` - Protocolos de Novell |
-| `AF_APPLETALK` | AppleTalk | ddp (7) |
-| `AF_X25` | `ITU`-T X.25 / `ISO`/`IEC` 8208 protocolo | x25 (7) |
-| `AF_INET6` | Protocolos de Internet IPv6 | ipv6 (7) |
-| `AF_DECnet` | Protocolo de DECet sockets |
-| `AF_KEY` | Protocolo de gestión clave, desarrollado originalmente para su uso con IPsec |
-| `AF_NETLINK` | dispositivo de interfaz de usuario de kernel | netlink (7) |
-| `AF_PACKET` | Interfaz de paquete de bajo nivel | paquete (7) |
-| `AF_RDS` | . Protocolo sobre los programas de datos fiables (`RDS`) | . rds (7) rds-rdma (7) |
-| `AF_PPPOX` | Genérico `PPP` capa de transporte, para la instalación de túneles L2 (`L2TP` y PPPoE) |
-| `AF_LLC` | . Control de enlaces lógicos (`IEEE` 802.2 `LLC`) protocolo |
-| `AF_IB` | . Dirigir a los nativos InfiniBand |
-| `AF_MPLS` | . Interruptor de etiquetas multiprotocolos |
-| `AF_CAN` | . Controller Area Network automotriz bus protocol |
-| `AF_TIPC` | . `TIPC`, protocolo "cluster domain sockets" |
-| `AF_BLUETOOTH` | . Protocolo de bajo nivel de Bluetooth socket |
-| `AF_ALG` | . Interfaz al cripto del núcleo `API` |
-| `AF_VSOCK` | . `VSOCK` (originally "VMWare VSockets") protocolo para la comunicación hipervisor-invitado | vsock (7) |
-| `AF_KCM` | . `KCM` (interfase de conexión de canal) |
-| `AF_XDP` | . `XDP` (carril de datos de impresión) interfaz |
+| `AF_UNIX` | Comunicación local | `unix(7)` |
+| `AF_LOCAL` | Sinónimo de `AF_UNIX` | |
+| `AF_INET` | Protocolos de Internet IPv4 | `ip(7)` |
+| `AF_AX25` | Protocolo AX.25 de radioaficionados | `ax25(4)` |
+| `AF_IPX` | IPX — protocolos de Novell | |
+| `AF_APPLETALK` | AppleTalk | `ddp(7)` |
+| `AF_X25` | Protocolo ITU-T X.25 / ISO/IEC 8208 | `x25(7)` |
+| `AF_INET6` | Protocolos de Internet IPv6 | `ipv6(7)` |
+| `AF_DECnet` | Sockets del protocolo DECet | |
+| `AF_KEY` | Protocolo de gestión de claves, desarrollado originalmente para su uso con IPsec | |
+| `AF_NETLINK` | Dispositivo de interfaz de usuario del núcleo | `netlink(7)` |
+| `AF_PACKET` | Interfaz de paquetes de bajo nivel | `packet(7)` |
+| `AF_RDS` | Protocolo Reliable Datagram Sockets (RDS) | `rds(7)`, `rds-rdma(7)` |
+| `AF_PPPOX` | Capa de transporte PPP genérica para establecer túneles L2 (L2TP y PPPoE) | |
+| `AF_LLC` | Protocolo de control de enlace lógico (IEEE 802.2 LLC) | |
+| `AF_IB` | Direccionamiento nativo de InfiniBand | |
+| `AF_MPLS` | Conmutación de etiquetas multiprotocolo | |
+| `AF_CAN` | Protocolo de bus de automoción Controller Area Network | |
+| `AF_TIPC` | TIPC, protocolo de sockets de dominio de clúster (cluster domain sockets) | |
+| `AF_BLUETOOTH` | Protocolo de sockets Bluetooth de bajo nivel | |
+| `AF_ALG` | Interfaz con la API criptográfica del núcleo | |
+| `AF_VSOCK` | Protocolo VSOCK (originalmente «VMWare VSockets») para la comunicación entre hipervisor e invitado | `vsock(7)` |
+| `AF_KCM` | Interfaz KCM (multiplexor de conexiones del núcleo) | |
+| `AF_XDP` | Interfaz XDP (express data path) | |
 
-En `address_families(7)` se pueden encontrar más detalles de las familias de direcciones mencionadas, así como información sobre varias otras familias de direcciones.
+En `address_families(7)` se encuentran más detalles acerca de las familias de direcciones anteriores, así como información sobre otras familias de direcciones.
 
-El socket tiene el indicado `type`, que especifica la semántica de comunicación. Los tipos actualmente definidos son:
+El socket tiene el tipo indicado por `type`, que especifica la semántica de la comunicación. Los tipos definidos actualmente son los siguientes:
 
 `SOCK_STREAM`
 
-: Proporciona secuencias secuenciadas, fiables, de dos vías, flujos de byte basados en la conexión. Se puede apoyar un mecanismo de transmisión de datos fuera de banda.
+: Proporciona flujos de bytes ordenados, fiables, bidireccionales y orientados a conexión. Puede admitirse un mecanismo de transmisión de datos fuera de banda.
 
 `SOCK_DGRAM`
 
-: Admite los datagramas (menajes sin conexión, sin fiabilidad de una longitud máxima fija).
+: Admite datagramas (mensajes sin conexión, no fiables y de longitud máxima fija).
 
 `SOCK_SEQPACKET`
 
-: Proporciona una ruta de transmisión de datos secuenciada, fiable y de dos vías para datagramas de longitud máxima fija; un consumidor debe leer un paquete completo con cada llamada al sistema de entrada.
+: Proporciona una vía de transmisión de datos ordenada, fiable, bidireccional y orientada a conexión para datagramas de longitud máxima fija; el consumidor debe leer un paquete completo con cada llamada al sistema de entrada.
 
 `SOCK_RAW`
 
-: Proporciona acceso a protocolos de red cruda.
+: Proporciona acceso directo a los protocolos de red (raw).
 
 `SOCK_RDM`
 
-: Proporciona una capa de datagrama confiable que no garantiza el orden.
+: Proporciona una capa de datagramas fiable que no garantiza el orden.
 
 `SOCK_PACKET`
 
-: Obsoleto y no debe ser utilizado en nuevos programas; ver `packet(7)`.
+: Obsoleto; no debe utilizarse en programas nuevos. Véase `packet(7)`.
 
-Algunos tipos socket pueden no ser implementados por todas las familias de protocolo.
+Algunos tipos de socket pueden no estar implementados por todas las familias de protocolos.
 
-Desde Linux 2.6.27, el argumento `type` sirve un segundo propósito: además de especificar un tipo socket, puede incluir el bitwise OR de cualquiera de los siguientes valores, para modificar el comportamiento de `socket()`:
+Desde Linux 2.6.27, el argumento `type` tiene una segunda finalidad: además de especificar un tipo de socket, puede incluir, mediante una operación OR bit a bit, cualquiera de los valores siguientes para modificar el comportamiento de `socket()`:
 
 `SOCK_NONBLOCK`
 
-: Establecer el indicador de estado de archivo `O_NONBLOCK` en la descripción de archivo abierta (ver `open(2)`) a la que se refiere el nuevo descriptor de archivo. Usar esta indicador guarda llamadas adicionales a `fcntl(2)` para lograr el mismo resultado.
+: Establece el indicador de estado del archivo `O_NONBLOCK` en la descripción de archivo abierto (véase `open(2)`) a la que hace referencia el nuevo descriptor de archivo. El uso de este indicador ahorra llamadas adicionales a `fcntl(2)` para obtener el mismo resultado.
 
 `SOCK_CLOEXEC`
 
-: Establece el indicador de acceso cercano a la página web (`FD_CLOEXEC`) en el nuevo descriptor de archivos. Vea la descripción de el indicador `O_CLOEXEC` en `open(2)` por razones de por qué puede ser útil.
+: Establece el indicador de cierre al ejecutar un nuevo programa (`FD_CLOEXEC`) en el nuevo descriptor de archivo. Véase la descripción del indicador `O_CLOEXEC` en `open(2)` para conocer las razones por las que puede resultar útil.
 
-El `protocol` especifica un protocolo particular que se utilizará con el socket. Normalmente sólo existe un protocolo único para apoyar a un socket tipo dentro de una familia de protocolo determinada, en cuyo caso `protocol` puede especificarse como 0. Sin embargo, es posible que existan muchos protocolos, en cuyo caso se debe especificar un protocolo particular de esta manera. El número de protocolo a utilizar es específico para el “dominio de comunicación” en el que se debe realizar la comunicación; véase `protocols(5)`. Vea `getprotoent(3)` sobre cómo mapear cadenas de nombre de protocolo a números de protocolo.
+El argumento `protocol` especifica un protocolo concreto que se utilizará con el socket. Normalmente existe un único protocolo que admite un determinado tipo de socket dentro de una familia de protocolos dada, en cuyo caso `protocol` puede especificarse como 0. Sin embargo, pueden existir varios protocolos, en cuyo caso deberá especificarse de esta forma un protocolo concreto. El número de protocolo que se debe utilizar es específico del «dominio de comunicación» en el que tendrá lugar la comunicación; véase `protocols(5)`. Véase `getprotoent(3)` para saber cómo asociar cadenas con nombres de protocolos a números de protocolo.
 
-Los sockets de tipo `SOCK_STREAM` son flujos de bytes bidireccionales simultáneos (full-duplex). No conservan los límites de los registros. Un socket de flujo debe estar conectado antes de poder enviar o recibir datos. Se establece la conexión con otro socket mediante `connect(2)`. Una vez conectado, pueden transferirse datos utilizando `read(2)` y `write(2)` o alguna variante de las llamadas `send(2)` y `recv(2)`. Al finalizar la sesión puede realizarse un `close(2)`. También se pueden transmitir datos fuera de banda como se describe en `send(2)` y recibirlos como se describe en `recv(2)`.
+Los sockets de tipo `SOCK_STREAM` son flujos de bytes bidireccionales simultáneos (full-duplex). No conservan los límites de los registros. Un socket de flujo debe estar en estado conectado antes de poder enviar o recibir datos a través de él. Se establece la conexión con otro socket mediante una llamada a `connect(2)`. Una vez conectado, pueden transferirse datos utilizando las llamadas `read(2)` y `write(2)` o alguna variante de las llamadas `send(2)` y `recv(2)`. Al finalizar la sesión puede realizarse una llamada a `close(2)`. También se pueden transmitir datos fuera de banda como se describe en `send(2)` y recibirlos como se describe en `recv(2)`.
 
-Los protocolos de comunicaciones que implementan `SOCK_STREAM` asegurarse de que los datos no se pierdan o se duplican. Si un pedazo de datos para los que el protocolo de par tiene espacio de amortiguación no se puede transmitir con éxito dentro de un tiempo razonable, entonces la conexión se considera muerta. `SO_KEEPALIVE` está habilitado en socket el protocolo verifica de una manera específica protocolo si el otro extremo sigue vivo. `SIGPIPE` señal se eleva si un proceso envía o recibe en una corriente rota; Esto causa procesos ingenuos, que no manejan la señal, para salir. `SOCK_SEQPACKET` sockets emplean las mismas llamadas al sistema que `SOCK_STREAM` sockets. La única diferencia es que `read(2)` llamadas devolverán sólo la cantidad de datos solicitados, y cualquier dato que permanezca en el paquete de llegada será descartado. También se conservan todos los límites de mensajes en los datagramas entrantes.
+Los protocolos de comunicaciones que implementan `SOCK_STREAM` garantizan que los datos no se pierdan ni se dupliquen. Si un fragmento de datos para el que el protocolo del otro extremo dispone de espacio de búfer no puede transmitirse satisfactoriamente en un tiempo razonable, la conexión se considera perdida. Cuando `SO_KEEPALIVE` está habilitado en el socket, el protocolo comprueba, de forma específica de ese protocolo, si el otro extremo sigue activo. Se genera una señal `SIGPIPE` si un proceso envía o recibe datos a través de un flujo roto; esto provoca la terminación de los procesos desprevenidos que no manejan la señal.
 
-`SOCK_DGRAM` y `SOCK_RAW` sockets permiten el envío de datagramas a corresponsales nombrados en `sendto(2)`llamadas. Los datosgramas son recibidos generalmente con `recvfrom(2)`, que devuelve el siguiente datagram junto con la dirección de su remitente.
+Los sockets `SOCK_SEQPACKET` emplean las mismas llamadas al sistema que los sockets `SOCK_STREAM`. La única diferencia es que las llamadas a `read(2)` devuelven únicamente la cantidad de datos solicitada y se descarta cualquier dato restante del paquete entrante. También se conservan todos los límites de mensajes de los datagramas entrantes.
 
-`SOCK_PACKET` es un tipo obsoleto socket para recibir paquetes crudos directamente desde el controlador del dispositivo. Usa `packet(7)` en lugar.
+Los sockets `SOCK_DGRAM` y `SOCK_RAW` permiten enviar datagramas a los destinatarios especificados en las llamadas a `sendto(2)`. Los datagramas suelen recibirse mediante `recvfrom(2)`, que devuelve el siguiente datagrama junto con la dirección de su remitente.
 
-An `fcntl(2)` `F_SETOWN` operación se puede utilizar para especificar un grupo de proceso o proceso para recibir un `SIGURG` señal cuando los datos fuera de banda llegan o `SIGPIPE` señal cuando una `SOCK_STREAM` Esta operación también puede utilizarse para establecer el grupo de proceso o proceso que recibe la notificación I/O y asincrónica de eventos I/O a través de la I/O `SIGIO`. Uso `F_SETOWN` equivale a un `ioctl(2)` llamada con la `FIOSETOWN` o `SIOCSPGRP` argumento.
+`SOCK_PACKET` es un tipo de socket obsoleto para recibir paquetes sin procesar directamente del controlador del dispositivo. Utilícese `packet(7)` en su lugar.
 
-Cuando la red indica una condición de error al módulo de protocolo (por ejemplo, usando un mensaje `ICMP` para IP) se establece el indicador de error pendiente para socket. La siguiente operación en este socket devolverá el código de error del error pendiente. Para algunos protocolos, es posible habilitar una cola de error per-socket para recuperar información detallada sobre el error; vea `IP_RECVERR` en `ip(7)`.
+Una operación `F_SETOWN` de `fcntl(2)` puede utilizarse para especificar un proceso o grupo de procesos que recibirá una señal `SIGURG` cuando lleguen datos fuera de banda, o una señal `SIGPIPE` cuando una conexión `SOCK_STREAM` se interrumpa inesperadamente. Esta operación también puede utilizarse para establecer el proceso o grupo de procesos que recibe la E/S y la notificación asíncrona de los eventos de E/S mediante `SIGIO`. El uso de `F_SETOWN` equivale a una llamada a `ioctl(2)` con el argumento `FIOSETOWN` o `SIOCSPGRP`.
 
-La operación de sockets es controlada por socket level `options`. Estas opciones se definen en `<sys/socket.h>`. Las funciones `setsockopt(2)` y `getsockopt(2)` se utilizan para configurar y obtener opciones.
+Cuando la red notifica una condición de error al módulo de protocolo (por ejemplo, mediante un mensaje ICMP para IP), se establece el indicador de error pendiente del socket. La siguiente operación sobre ese socket devolverá el código del error pendiente. Para algunos protocolos es posible habilitar una cola de errores por socket, a fin de obtener información detallada acerca del error; véase `IP_RECVERR` en `ip(7)`.
+
+El funcionamiento de los sockets se controla mediante opciones de nivel de socket. Estas opciones se definen en `<sys/socket.h>`. Las funciones `setsockopt(2)` y `getsockopt(2)` se utilizan para establecer y obtener las opciones.
 
 ## Valor de retorno
 
-En caso de éxito, se devuelve un descriptor de archivos para el nuevo socket. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve un descriptor de archivo para el nuevo socket. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
 `EACCES`
 
-: Se niega la autorización para crear un socket del tipo y/o protocolo especificado.
+: Se deniega el permiso para crear un socket del tipo y/o protocolo especificado.
 
 `EAFNOSUPPORT`
 
-: La aplicación no apoya a la familia de dirección especificada.
+: La implementación no admite la familia de direcciones especificada.
 
 `EINVAL`
 
-: Protocolo desconocido, o familia de protocolo no disponible.
+: Protocolo desconocido o familia de protocolos no disponible.
 
 `EINVAL`
 
-: Banderas inválidas en `type`.
+: Indicadores no válidos en `type`.
 
 `EMFILE`
 
-: Se ha alcanzado el límite de procesamiento por número de descriptores de archivos abiertos.
+: Se ha alcanzado el límite por proceso del número de descriptores de archivo abiertos.
 
 `ENFILE`
 
-: Se ha alcanzado el límite de todo el sistema en el número total de archivos abiertos.
+: Se ha alcanzado el límite del sistema para el número total de archivos abiertos.
 
 `ENOBUFS` o `ENOMEM`
 
-: La socket no puede crearse hasta que se liberen suficientes recursos.
+: No hay memoria suficiente disponible. El socket no puede crearse hasta que se liberen suficientes recursos.
 
 `EPROTONOSUPPORT`
 
 : El tipo de protocolo o el protocolo especificado no se admite dentro de este dominio.
 
-Otros errores pueden ser generados por los módulos de protocolo subyacentes.
+Los módulos de protocolo subyacentes pueden generar otros errores.
 
 ## Versiones
 
-`POSIX.1`-2024 especifica `SOCK_CLOFORK`, pero Linux no lo soporta.
+POSIX.1-2024 especifica `SOCK_CLOFORK`, pero Linux no lo admite.
 
 ## Estándares
 
-`POSIX.1`-2024.
+POSIX.1-2024.
 
 ## Historia
 
-`POSIX.1`-2001, 4.2BSD.
+POSIX.1-2001, 4.2BSD.
 
-Es generalmente portátil a / desde sistemas no-`BSD` que apoyan clones de la capa `BSD` socket (incluyendo variantes del sistema V).
+Generalmente es portable a y desde sistemas no BSD que admiten clones de la capa de sockets de BSD (incluidas las variantes de System V).
 
-Las constantes de manifiesto utilizadas bajo 4.x `BSD` para familias de protocolo son `PF_UNIX`, `PF_INET`, etc., mientras que `AF_UNIX`, `AF_INET`, etc. son usadas para familias de direcciones. Sin embargo, ya la página `BSD` hombre promete: "La familia de protocolo generalmente es la misma que la familia de dirección", y los estándares posteriores utilizan AF_* en todas partes.
+Las constantes simbólicas utilizadas en 4.x BSD para las familias de protocolos son `PF_UNIX`, `PF_INET`, etc., mientras que `AF_UNIX`, `AF_INET`, etc. se utilizan para las familias de direcciones. Sin embargo, ya la página de manual de BSD afirma que «la familia de protocolos suele ser la misma que la familia de direcciones», y los estándares posteriores utilizan `AF_*` en todos los casos.
 
-`SOCK_NONBLOCK`
+`SOCK_NONBLOCK`, `SOCK_CLOEXEC`
 
-`SOCK_CLOEXEC`
-
-: `POSIX.1`-2024.
+: POSIX.1-2024.
 
 ## Ejemplos
 
-Un ejemplo del uso de `socket()` se muestra en `getaddrinfo(3)`.
+En `getaddrinfo(3)` se muestra un ejemplo de uso de `socket()`.
 
 ## Véase también
 
 `accept(2)`, `bind(2)`, `close(2)`, `connect(2)`, `fcntl(2)`, `getpeername(2)`, `getsockname(2)`, `getsockopt(2)`, `ioctl(2)`, `listen(2)`, `read(2)`, `recv(2)`, `select(2)`, `send(2)`, `shutdown(2)`, `socketpair(2)`, `write(2)`, `getprotoent(3)`, `address_families(7)`, `ip(7)`, `socket(7)`, `tcp(7)`, `udp(7)`, `unix(7)`
 
-“Un Tutorial de Comunicación Interprocesal 4.3BSD” y “`BSD` Interprocess Communication Tutorial”, reimprimido en `UNIX Programmer's Supplementary Documents Volume 1.`
+«An Introductory 4.3BSD Interprocess Communication Tutorial» y «BSD Interprocess Communication Tutorial», reimpresos en *UNIX Programmer's Supplementary Documents Volume 1*.
