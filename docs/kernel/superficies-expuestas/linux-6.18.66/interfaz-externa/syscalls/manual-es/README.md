@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (21-12-2026)** [461 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 40 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (21-12-2026)** [462 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 39 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -167,7 +167,7 @@
 | [readlink.2](readlink.md) | [roff](original/readlink.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [readv.2](readv.md) | [roff](original/readv.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [reboot.2](reboot.md) | [roff](original/reboot.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [recv.2](recv.md) | [roff](original/recv.2) | Borrador íntegro; 4 pasajes corregidos en cotejo parcial |
+| [recv.2](recv.md) | [roff](original/recv.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [recvmmsg.2](recvmmsg.md) | [roff](original/recvmmsg.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [remap_file_pages.2](remap_file_pages.md) | [roff](original/remap_file_pages.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [removexattr.2](removexattr.md) | [roff](original/removexattr.2) | Cotejo directo completo por asistente; revisión humana pendiente |

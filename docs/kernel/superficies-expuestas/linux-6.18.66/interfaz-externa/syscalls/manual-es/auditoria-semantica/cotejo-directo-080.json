@@ -1,0 +1,49 @@
+{
+  "id": "CD-20261221-080",
+  "date": "2026-12-21",
+  "baseline_commit": "2471d5d6aea37ff9d32008d5d22a42bd8862954d",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 462,
+  "pending": 39,
+  "pages": [
+    {
+      "page": "recv",
+      "source_path": "man/man2/recv.2",
+      "source_sha256": "84ce49863514a05a9ef076b50bb1f2fefb878c7757e4688c21b458a41ab9593f",
+      "source_git_blob": "82854dbaadc8e4a46d47149ed95530e5ad0a9572",
+      "previous_sha256": "25d9c57e8b914be24221f66516568459a07812d7ccab0a135e25a4eb9c061832",
+      "previous_git_blob": "301ab180acbafe910ba8789603b4e89e37a7a5f0",
+      "translation_sha256": "0e4ddb69af39ada22fcd401a3355a1d8e5f857303a2b09893db7c7e027578c1a",
+      "translation_git_blob": "9b71b2b5c757610968f8f72204690261b11d045c",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "VERSIONS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "The flags argument",
+        "recvfrom()",
+        "recv()",
+        "recvmsg()"
+      ],
+      "source_pre_blocks": 8,
+      "translation_literal_blocks": 8,
+      "literal_blocks_check": "Los ocho bloques literales conservados sin alteración y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261221-080-01",
+      "discrepancy": "El borrador confundía close-on-exec con «acceso directo», errores encolados con errores provocados y el argumento de entrada/salida addrlen con una referencia de valor. Omitía la condición que determina cuándo se trunca la dirección devuelta y cuándo addrlen supera el tamaño suministrado. Distorsionaba también los datos fuera de banda, MSG_ERRQUEUE y la condición de bloqueo/expiración para EAGAIN/EWOULDBLOCK.",
+      "correction": "Se restituyeron las condiciones de bloqueo y retorno, las siete opciones de entrada y sus restricciones, los seis indicadores de salida de msg_flags, los campos y las condiciones de recvfrom y recvmsg, la comparación de read y recv ante un datagrama de tamaño cero, los tres casos de retorno cero, las nueve entradas de error, los tipos POSIX/glibc y los apartados históricos y de referencias. Se verificaron los tres prototipos y las tres estructuras (sock_extended_err, msghdr y cmsghdr) y se conservaron los ocho bloques literales sin alteración. Se mantuvo la grafía msg_iovec de la fuente en el párrafo de MSG_ERRQUEUE, aunque la estructura publicada en la misma página declara msg_iov; no se corrige unilateralmente una discrepancia del original."
+    }
+  ]
+}
