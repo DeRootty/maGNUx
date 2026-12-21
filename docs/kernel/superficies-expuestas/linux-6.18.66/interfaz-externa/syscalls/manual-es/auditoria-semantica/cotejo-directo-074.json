@@ -1,0 +1,57 @@
+{
+  "id": "CD-20261221-074",
+  "date": "2026-12-21",
+  "baseline_commit": "bb3d99d002330b38e93aba092fbcc288f600ac89",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 454,
+  "pending": 47,
+  "pages": [
+    {
+      "page": "open",
+      "source_path": "man/man2/open.2",
+      "source_sha256": "145a6f784af3c7dbeb92dd3905e8f2bd202a456d3d0207b8705e5d4a6c7d591e",
+      "source_git_blob": "6d2b6e5eb11a76fb3f6a4397a1b341e70c8345b3",
+      "previous_sha256": "2b952c5a27f62c90cddc81a9248d31dc89c083691b4bfa4d20a2132cddc151c5",
+      "previous_git_blob": "8d33ba82c39eb562022b175e106711a392a3a0ca",
+      "translation_sha256": "be3d5ebbb3b0669bf593db723e497822673952b111fd700fff07d40f36c15bdc",
+      "translation_git_blob": "4e64f6e2204f470c7131542c40b61fe5675ce9e0",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "VERSIONS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "BUGS",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "creat()",
+        "openat()",
+        "openat2(2)",
+        "Synchronized I/O",
+        "C library/kernel differences",
+        "POSIX",
+        "Open file descriptions",
+        "NFS",
+        "FIFOs",
+        "File access mode",
+        "Rationale for openat() and other directory file descriptor APIs",
+        "O_DIRECT"
+      ],
+      "source_pre_blocks": 9,
+      "translation_literal_blocks": 9,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261221-074-01",
+      "discrepancy": "La frase del descriptor devuelto quedaba truncada. El borrador convertía el operador OR de O_NONBLOCK | O_WRONLY en «Silencio», omitía que el directorio de trabajo podía ser propio de cada hilo y confundía transferir la hora de modificación con eliminar metadatos.",
+      "correction": "Se distinguieron descriptor, descripción de archivo abierto e inodo, los modos de acceso y los permisos de creación. Se restituyeron la regla del menor descriptor libre, las condiciones de O_PATH y O_TMPFILE, las garantías de O_DSYNC y O_SYNC, los límites de O_DIRECT y el uso de openat() en la función envoltorio de glibc."
+    }
+  ]
+}

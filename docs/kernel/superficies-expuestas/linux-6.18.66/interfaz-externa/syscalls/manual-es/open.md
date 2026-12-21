@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/open.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 21-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-074.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Para decisiones de autorización o ABI deben consultarse el original y la interfaz del núcleo.
 
 Autoría: Copyright 1992, Drew Eckhardt <drew@cs.colorado.edu>; Copyright 2006-2014, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/open.2`; SHA-256 `145a6f784af3c7dbeb92dd3905e8f2bd202a4
 
 ## Nombre
 
-`open, openat, creat` - abrir y posiblemente crear un archivo
+`open`, `openat`, `creat` — abrir un archivo y, si procede, crearlo
 
 ## Biblioteca
 
@@ -44,9 +44,7 @@ int openat2(int dirfd, const char *path,
            const struct open_how *how, size_t size);
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
-
-`openat()`:
+Macros de selección de características que requiere glibc para `openat()` (véase `feature_test_macros(7)`).
 
 ```
 
@@ -62,233 +60,158 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 ## Descripción
 
-La llamada al sistema `open()` abre el archivo especificado por `path`. Si el archivo especificado no existe, puede opcionalmente (si `O_CREAT` se especifica en `flags`) ser creado por `open()`.
+La llamada al sistema `open()` abre el archivo cuya ruta se indica en `path`. Si el archivo no existe, `open()` puede crearlo si se especifica `O_CREAT` en `flags`.
 
-El valor de retorno de `open()` es un descriptor de archivos, un pequeño entero no negativo que es un índice a una entrada en la tabla de descriptores de archivos abiertos del proceso. El descriptor de archivos se utiliza en llamadas posteriores del sistema (`read(2)`, `write(2)`, `lseek(2)`, `fcntl(2)`, etc.) para referirse al archivo abierto. El descriptor de archivo devuelto por una llamada exitosa será el número más bajo
+`open()` devuelve un *descriptor de archivo*, un entero pequeño y no negativo que sirve de índice en la tabla de descriptores de archivo abiertos del proceso. Las llamadas al sistema posteriores, como `read(2)`, `write(2)`, `lseek(2)` y `fcntl(2)`, utilizan el descriptor para referirse al archivo abierto. Si la llamada tiene éxito, devuelve el descriptor de menor número que el proceso no tenga abierto en ese momento.
 
-Por defecto, el nuevo descriptor de archivos se establece para permanecer abierto a través de `execve(2)` (es decir, el indicador descriptor de archivos `FD_CLOEXEC` descrita en `fcntl(2)` es inicialmente deshabilitada); el indicador `O_CLOEXEC`, descrita a continuación, se puede utilizar para cambiar este default. El desplazamiento del archivo se establece al comienzo del archivo (ver `lseek(2)`).
+Por omisión, el nuevo descriptor permanece abierto al ejecutar `execve(2)`. El indicador de descriptor `FD_CLOEXEC`, descrito en `fcntl(2)`, está inicialmente desactivado. El indicador `O_CLOEXEC` descrito más adelante permite cambiar este comportamiento. El desplazamiento inicial corresponde al comienzo del archivo (véase `lseek(2)`).
 
-Una llamada a `open()` crea una nueva descripción de archivos abiertos, una entrada en la tabla de archivos abiertos a nivel de todo el sistema. La descripción de archivos abierta registra el desplazamiento del archivo y los indicadores de estado de archivo (ver abajo). Un descriptor de archivos es una referencia a una descripción de archivo abierta; esta referencia no se ve afectada si `path` es posteriormente eliminado o modificado para referirse a un archivo diferente. Para más detalles sobre descripciones de archivos abiertos, consulte `NOTES`.
+Cada llamada a `open()` crea una nueva *descripción de archivo abierto*, es decir, una entrada en la tabla de archivos abiertos del sistema. En ella se registran el desplazamiento y los indicadores de estado del archivo (véase más adelante). El descriptor de archivo es una referencia a esa descripción. La referencia se mantiene aunque después se elimine `path` o se modifique para que designe otro archivo. Véanse más detalles en **Notas**.
 
-El argumento `flags` debe incluir uno de los siguientes modos de acceso: `O_RDONLY`, `O_WRONLY`, o `O_RDWR`. Estas solicitudes abren el archivo solo lectura, escritura, o lectura/escritura, respectivamente.
+El argumento `flags` debe incluir un modo de acceso. `O_RDONLY` solicita abrir el archivo solo para lectura, `O_WRONLY` solo para escritura y `O_RDWR` para lectura y escritura.
 
-Además, los indicadores de creación de archivos y los indicadores de estado de archivo pueden ser combinado mediante OR bit a bit en `flags`. Las indicadores de creación de archivos son `O_CLOEXEC`, `O_CREAT`, `O_DIRECTORY`, `O_EXCL`, `O_NOCTTY`, `O_NOFOLLOW`, `O_TMPFILE`, y `O_TRUNC`. Las indicadores de estado de archivo son todas los indicadores restantes enumeradas a continuación. La distinción entre estos dos grupos de indicadores es que los indicadores de creación de archivos afectan la semántica de la operación abierta en sí, mientras que los indicadores de estado de archivo afectan la semántica de las operaciones posteriores de I/O. Las indicadores de estado de archivo pueden ser recuperadas y (en algunos casos) modificadas; véase `fcntl(2)` para detalles.
+Además, en `flags` pueden combinarse mediante una operación OR bit a bit cero o más indicadores de creación y de estado del archivo.
 
-La lista completa de indicadores de creación de archivos y indicadores de estado de archivo es la siguiente:
+- Los indicadores de creación afectan a la propia apertura. Son `O_CLOEXEC`, `O_CREAT`, `O_DIRECTORY`, `O_EXCL`, `O_NOCTTY`, `O_NOFOLLOW`, `O_TMPFILE` y `O_TRUNC`.
+- Los demás indicadores de la lista siguiente son indicadores de estado. Afectan a las operaciones de entrada y salida (E/S) posteriores. Pueden consultarse y, en algunos casos, modificarse. Véase `fcntl(2)`.
 
-`O_APPEND`
+A continuación se detallan todos los indicadores de creación y de estado del archivo.
 
-: El archivo se abre en modo de apéndice. Antes de cada `write(2)`, el desplazamiento del archivo se coloca al final del archivo, como si con `lseek(2)`. La modificación del desplazamiento del archivo y la operación de escritura se realizan como un solo paso atómico.
+**`O_APPEND`**
 
-: `O_APPEND` puede llevar a archivos dañados en `NFS` sistemas de archivos si más de un proceso anexa datos a un archivo a la vez. Esto es porque `NFS` no admite depender de un archivo, por lo que el núcleo cliente tiene que simularlo, que no se puede hacer sin una condición de carrera.
+Abre el archivo para añadir datos al final. Antes de cada `write(2)` se sitúa el desplazamiento al final del archivo, como si se llamara a `lseek(2)`. El ajuste del desplazamiento y la escritura constituyen una única operación atómica.
 
-`O_ASYNC`
+En sistemas de archivos NFS, si varios procesos añaden datos a la vez al mismo archivo, `O_APPEND` puede provocar la corrupción del archivo. Como NFS no admite la operación de añadir datos al final, el núcleo del cliente debe simularla y no puede hacerlo sin que exista una condición de carrera.
 
-: Activar I/O con transmisión de señal: generar una señal (`SIGIO` por defecto, pero esto puede cambiarse a través `fcntl(2)`) cuando la entrada o salida se hace posible en este descriptor de archivo. Esta función está disponible sólo para terminales, pseudoterminales, sockets, y (desde Linux 2.6Pipas y FIFOs. `fcntl(2)` para más detalles. Vea también `BUGS`- Abajo.
+**`O_ASYNC`**
 
-`O_CLOEXEC` (desde Linux 2.6.23)
+Activa la E/S dirigida por señales. Cuando se hace posible una operación de entrada o de salida en este descriptor, se genera una señal. Por omisión es `SIGIO`, aunque puede cambiarse mediante `fcntl(2)`. Esta función solo está disponible para terminales, pseudoterminales, sockets y, desde Linux 2.6, tuberías y FIFO. Véanse `fcntl(2)` y el apartado **Fallos**.
 
-: Permite el indicador de cerca en el archivo descriptor. Especificar esta indicador permite un programa para evitar operaciones adicionales `fcntl(2)` `F_SETFD` para establecer el indicador `FD_CLOEXEC`.
+**`O_CLOEXEC` (desde Linux 2.6.23)**
 
-: Tenga en cuenta que el uso de esta indicador es esencial en algunos programas multiteleados, ya que el uso de una operación `fcntl(2)` `F_SETFD` para establecer el indicador `FD_CLOEXEC` no basta para evitar las condiciones de carrera donde un hilo abre un descriptor de archivos e intenta establecer su indicador de cerca en el sistema usando `fcntl(2)` al mismo tiempo que otro hilo hace un `fork(2)` más `execve(2)`. Dependiendo del orden de ejecución, la carrera puede llevar al descriptor de archivos devuelto por `open()` siendo filtrado sin querer al programa ejecutado por el proceso infantil creado por `fork(2)`. (Este tipo de carrera es en principio posible para cualquier llamada al sistema que crea un descriptor de archivos cuya indicador de cerca en el sistema debería establecerse, y varias otras llamadas al sistema Linux proporcionan un equivalente de el indicador `O_CLOEXEC` para tratar este problema.
+Activa el cierre del nuevo descriptor al ejecutar otro programa. Evita tener que efectuar una operación adicional `F_SETFD` con `fcntl(2)` para activar `FD_CLOEXEC`.
 
-`O_CREAT`
+En algunos programas multihilo es imprescindible usar este indicador. Si un hilo abre un descriptor e intenta activar después `FD_CLOEXEC` mediante una operación `F_SETFD` de `fcntl(2)` mientras otro hilo llama a `fork(2)` y luego a `execve(2)`, la operación separada no basta para evitar una condición de carrera. Según el orden de ejecución, el programa que ejecute el proceso hijo creado por `fork(2)` podría recibir involuntariamente el descriptor devuelto por `open()`. En principio, esta carrera puede producirse con cualquier llamada al sistema que cree un descriptor cuyo cierre al ejecutar otro programa deba activarse. Varias llamadas de Linux ofrecen un indicador equivalente a `O_CLOEXEC` para resolver el problema.
 
-: Si `path` no existe, cree que es un archivo regular.
+**`O_CREAT`**
 
-: El propietario (identificación de usuario) del nuevo archivo se establece en el ID de usuario eficaz del proceso.
+Si `path` no existe, lo crea como archivo ordinario.
 
-: La propiedad del grupo (identidad del grupo) del nuevo archivo se establece ya sea en el ID del grupo efectivo del proceso (System V semantics) o en el ID del grupo del directorio padre (`BSD` semantics). En Linux, el comportamiento depende de si el bit del modo set-group-ID se establece en el directorio padre: si ese bit está establecido, entonces se aplican `BSD` semántica; de lo contrario, semántica del sistema V se aplican. Para algunos sistemas de archivos, el comportamiento también depende de las opciones de montaje `bsdgroups` y `sysvgroups` descritas en `mount(8)`.
+El identificador del usuario propietario del nuevo archivo se establece en el UID efectivo del proceso.
 
-: El argumento `mode` especifica los bits de modo de archivo que se aplicarán al crear un archivo nuevo. Si en `flags` no se especifica ni `O_CREAT` ni `O_TMPFILE`, se ignora `mode` (por tanto puede indicarse como 0 o simplemente omitirse). Debe proporcionarse `mode` si `flags` contiene `O_CREAT` o `O_TMPFILE`; de no proporcionarse, se utilizarán algunos bytes arbitrarios de la pila como modo del archivo.
+El grupo propietario del nuevo archivo puede ser el grupo efectivo del proceso (semántica de System V) o el grupo del directorio padre (semántica de BSD). En Linux, si el directorio padre tiene activado el bit de modo *set-group-ID*, se aplica la semántica de BSD. En caso contrario, se aplica la de System V. En algunos sistemas de archivos también influyen las opciones de montaje `bsdgroups` y `sysvgroups` descritas en `mount(8)`.
 
-: El modo efectivo es modificado por `umask` del proceso de la manera habitual: en ausencia de un `ACL` predeterminado, el modo del archivo creado es (mode & ~umask).
+El argumento `mode` especifica los bits de modo que se aplican al crear un archivo. Si `flags` no contiene `O_CREAT` ni `O_TMPFILE`, se ignora `mode`, que puede valer 0 u omitirse. Si se especifica `O_CREAT` u `O_TMPFILE`, **es obligatorio proporcionar `mode`**. Si se omite, se utilizarán como modo del archivo unos bytes arbitrarios de la pila.
 
-: Tenga en cuenta que `mode` se aplica sólo a los futuros accesos del archivo recién creado; la llamada `open()` que crea un archivo de sólo lectura puede devolver un descriptor de archivos de lectura/escritura.
+La máscara `umask` del proceso modifica el modo efectivo de la forma habitual. Si no hay una lista de control de acceso (ACL) predeterminada, el modo del archivo creado es `(mode & ~umask)`.
 
-: Se proporcionan las siguientes constantes simbólicas para `mode`:
+`mode` solo se aplica a los accesos futuros al archivo recién creado. La llamada a `open()` que crea un archivo de solo lectura puede devolver un descriptor que permita tanto leer como escribir.
 
-`S_IRWXU`
+Para `mode` se proporcionan las siguientes constantes simbólicas. Los valores son octales.
 
-: 00700 usuario (propietario del fichero) ha leído, escribe y ejecuta permiso
+| Permisos | Usuario propietario | Grupo | Otros |
+|---|---|---|---|
+| Lectura, escritura y ejecución | `S_IRWXU` (`00700`) | `S_IRWXG` (`00070`) | `S_IRWXO` (`00007`) |
+| Lectura | `S_IRUSR` (`00400`) | `S_IRGRP` (`00040`) | `S_IROTH` (`00004`) |
+| Escritura | `S_IWUSR` (`00200`) | `S_IWGRP` (`00020`) | `S_IWOTH` (`00002`) |
+| Ejecución | `S_IXUSR` (`00100`) | `S_IXGRP` (`00010`) | `S_IXOTH` (`00001`) |
 
-`S_IRUSR`
+POSIX no especifica qué efecto tiene activar otros bits en `mode`. Linux también tiene en cuenta los siguientes.
 
-: 00400 usuario ha leído el permiso
+| Constante | Valor octal | Significado |
+|---|---|---|
+| `S_ISUID` | `0004000` | Bit *set-user-ID*. |
+| `S_ISGID` | `0002000` | Bit *set-group-ID* (véase `inode(7)`). |
+| `S_ISVTX` | `0001000` | Bit de permanencia (*sticky bit*, véase `inode(7)`). |
 
-`S_IWUSR`
+**`O_DIRECT` (desde Linux 2.4.10)**
 
-: 00200 usuario tiene permiso de escritura
+Intenta minimizar los efectos de la caché en la E/S de este archivo. Por lo general empeora el rendimiento, pero resulta útil en casos concretos, como el de las aplicaciones que gestionan su propia caché. Los datos se transfieren directamente entre el archivo y los búferes del espacio de usuario. Por sí solo, `O_DIRECT` intenta realizar la transferencia de forma síncrona, pero no ofrece las garantías de `O_SYNC` sobre la transferencia de los datos y los metadatos necesarios. Para garantizar la E/S síncrona hay que combinar `O_SYNC` con `O_DIRECT`. Véase **Notas**.
 
-`S_IXUSR`
+En `raw(8)` se describe una interfaz de semántica similar para dispositivos de bloques, cuyo uso ya se desaconseja.
 
-: 00100 usuario ha ejecutado permiso
+**`O_DIRECTORY`**
 
-`S_IRWXG`
+Hace que `open()` falle si `path` no designa un directorio. Se añadió en Linux 2.1.126 para evitar problemas de denegación de servicio al llamar a `opendir(3)` sobre una FIFO o un dispositivo de cinta.
 
-: 00070 grupo ha leído, escribe y ejecuta permiso
+**`O_DSYNC`**
 
-`S_IRGRP`
+Las escrituras en el archivo se completan según los requisitos de la E/S sincronizada para la integridad de los datos.
 
-: 00040 grupo ha leído el permiso
+Cuando `write(2)` u otra operación similar devuelve el control, ya se han transferido al hardware los datos de salida y los metadatos del archivo necesarios para recuperarlos. Equivale a llamar a `fdatasync(2)` después de cada `write(2)`. Véase **Versiones**.
 
-`S_IWGRP`
+**`O_EXCL`**
 
-: 00020 grupo tiene permiso de escritura
+Garantiza que sea esta llamada la que cree el archivo. Si se combina con `O_CREAT` y `path` ya existe, `open()` falla con `EEXIST`.
 
-`S_IXGRP`
+Con estos dos indicadores no se sigue el enlace simbólico final. Si `path` es un enlace simbólico, `open()` falla sea cual sea el destino del enlace.
 
-: 00010 grupo ha ejecutado permiso
+Por lo general, el comportamiento de `O_EXCL` sin `O_CREAT` no está definido. Hay una excepción. Desde Linux 2.6 se puede utilizar `O_EXCL` sin `O_CREAT` si `path` designa un dispositivo de bloques. Si el sistema ya utiliza el dispositivo, por ejemplo, porque está montado, `open()` falla con `EBUSY`.
 
-`S_IRWXO`
+En NFS, `O_EXCL` solo se admite con NFSv3 o posterior y un núcleo 2.6 o posterior. En entornos NFS sin compatibilidad con `O_EXCL`, los programas que dependen de este indicador para establecer bloqueos presentan una condición de carrera.
 
-: 00007 otros han leído, escriben y ejecutan permiso
+Un programa portable que necesite establecer un bloqueo atómico mediante un archivo de bloqueo sin depender de que NFS admita `O_EXCL` puede crear en el mismo sistema de archivos un archivo de nombre único, por ejemplo, incorporando el nombre del equipo y el PID. Después puede utilizar `link(2)` para crear un enlace a ese archivo con el nombre del archivo de bloqueo. Si `link(2)` devuelve 0, se ha adquirido el bloqueo. En otro caso, se comprueba mediante `stat(2)` si el número de enlaces del archivo de nombre único ha aumentado a 2. De ser así, también se ha adquirido el bloqueo.
 
-`S_IROTH`
+**`O_LARGEFILE`**
 
-: 00004 otros han leído permiso
+En el contexto de la compatibilidad con archivos grandes (LFS), permite abrir archivos cuyo tamaño no se puede representar con `off_t`, pero sí con `off64_t`. Para disponer de esta definición hay que definir la macro `_LARGEFILE64_SOURCE` antes de incluir cualquier cabecera. En sistemas de 32 bits, para acceder a archivos grandes se recomienda definir la macro de selección de características `_FILE_OFFSET_BITS` con el valor 64 en vez de utilizar `O_LARGEFILE` (véase `feature_test_macros(7)`).
 
-`S_IWOTH`
+**`O_NOATIME` (desde Linux 2.6.8)**
 
-: 00002 otros tienen permiso de escribir
+Evita que al leer el archivo mediante `read(2)` se actualice la hora del último acceso (`st_atime` en el inodo).
 
-`S_IXOTH`
+Solo se puede utilizar si se cumple al menos una de estas condiciones.
 
-: 00001 otros tienen permiso de ejecución
+- El UID efectivo del proceso coincide con el UID del propietario del archivo.
+- El proceso llamante tiene la capacidad `CAP_FOWNER` en su espacio de nombres de usuario y el UID del propietario del archivo tiene una correspondencia en ese espacio.
 
-: Según `POSIX`, el efecto cuando se establecen otros bits en `mode` no es especificado. En Linux, los siguientes bits también se honran en `mode`:
+Está pensado para programas de indexación y copias de seguridad, en los que puede reducir considerablemente la actividad de disco. Puede carecer de efecto en algunos sistemas de archivos, como NFS, donde el servidor mantiene la hora de acceso.
 
-`S_ISUID`
+**`O_NOCTTY`**
 
-: 0004000 set-user-ID bit
+Si `path` designa un dispositivo terminal (véase `tty(4)`), este no se convertirá en el terminal de control del proceso, aunque el proceso carezca de uno.
 
-`S_ISGID`
+**`O_NOFOLLOW`**
 
-: 0002000 set-group-ID bit (ver `inode(7)`).
+Si el último componente de `path` (el nombre base) es un enlace simbólico, la apertura falla con `ELOOP`. Se siguen los enlaces simbólicos de los componentes anteriores. El error `ELOOP` de este caso es indistinguible del que se produce al encontrar demasiados enlaces simbólicos durante la resolución de los componentes del prefijo de la ruta.
 
-`S_ISVTX`
+Es una extensión de FreeBSD que se incorporó a Linux 2.1.126 y después se normalizó en POSIX.1-2008. Véase también `O_PATH` más adelante.
 
-: 0001000 sticky bit (ver `inode(7)`).
+**`O_NONBLOCK` u `O_NDELAY`**
 
-`O_DIRECT` (desde Linux 2.4.10)
+Siempre que sea posible, abre el archivo en modo no bloqueante. Ni `open()` ni las operaciones de E/S posteriores sobre el descriptor devuelto harán esperar al proceso llamante.
 
-: Trate de minimizar los efectos de caché del I/O a y desde este archivo. En general esto degradará el rendimiento, pero es útil en situaciones especiales, como cuando las aplicaciones hacen su propio caché. El archivo I/O se hace directamente a/desde los buffers de espacio-usuario. La indicador `O_DIRECT` por sí sola hace un esfuerzo para transferir datos sincronicamente, pero no da las garantías de el indicador `O_SYNC` que los datos y metadatos necesarios son transferidos. Para garantizar la I/O sincronizada, `O_SYNC` debe ser utilizado además de `O_DIRECT`. Véase `NOTES` para más discusión.
+Este indicador no afecta al funcionamiento de `poll(2)`, `select(2)`, `epoll(7)` ni de interfaces similares. Estas solo informan de si un descriptor está «listo», es decir, de si una operación de E/S sobre el descriptor con `O_NONBLOCK` **desactivado** se efectuaría sin bloquearse.
 
-: Una interfaz semánticamente similar (pero deprecatada) para dispositivos bloque se describe en `raw(8)`.
+En archivos ordinarios y dispositivos de bloques, el indicador carece de efecto. Cuando se requiera actividad del dispositivo, las operaciones de E/S se bloquearán brevemente, esté o no activado `O_NONBLOCK`. Como en el futuro podría implementarse la semántica de `O_NONBLOCK` para estos archivos y dispositivos, las aplicaciones que lo especifiquen no deberían depender de que las operaciones se bloqueen.
 
-`O_DIRECTORY`
+Para las FIFO (tuberías con nombre), véase también `fifo(7)`. Sobre el efecto de `O_NONBLOCK` en combinación con bloqueos obligatorios y con arrendamientos de archivos, véase `fcntl(2)`.
 
-: Si `path` no es un directorio, haga que `open()` falle. Esta indicador fue agregada en Linux 2.1.126, para evitar problemas de denegación de servicio si `opendir(3)` es llamada a un `FIFO` o dispositivo de cinta.
+**`O_PATH` (desde Linux 2.6.39)**
 
-`O_DSYNC`
+Obtiene un descriptor que permite señalar una ubicación en el árbol del sistema de archivos y realizar operaciones que actúan exclusivamente sobre el descriptor. El archivo en sí no se abre. Otras operaciones sobre el archivo, como `read(2)`, `write(2)`, `fchmod(2)`, `fchown(2)`, `fgetxattr(2)`, `ioctl(2)` y `mmap(2)`, fallan con `EBADF`.
 
-: Las operaciones de escritura en el archivo se completarán de acuerdo con los requisitos de terminación de integridad I/O `data` sincronizada.
+El descriptor obtenido admite las siguientes operaciones.
 
-: Para cuando `write(2)` (y similar) retorno, los datos de salida se han transferido al hardware subyacente, junto con cualquier metadato de archivo que se requiera para recuperar esos datos (es decir, como cada uno de ellos `write(2)` fue seguido por una llamada a `fdatasync(2)`). Véase `VERSIONS`.
+- Cerrarlo con `close(2)`.
+- Utilizar `fchdir(2)` si se refiere a un directorio (desde Linux 3.5).
+- Utilizar `fstat(2)` (desde Linux 3.6).
+- Utilizar `fstatfs(2)` (desde Linux 3.12).
+- Duplicarlo con `dup(2)`, la operación `F_DUPFD` de `fcntl(2)` u otras equivalentes.
+- Consultar y modificar sus indicadores de descriptor con `F_GETFD` y `F_SETFD` de `fcntl(2)`.
+- Consultar los indicadores de estado del archivo abierto con `F_GETFL` de `fcntl(2)`. El resultado incluye el bit `O_PATH`.
+- Pasarlo como argumento `dirfd` a `openat()` y a las demás llamadas al sistema de la familia `*at()`. Esto incluye `linkat(2)` con `AT_EMPTY_PATH` (o a través de procfs con `AT_SYMLINK_FOLLOW`), incluso si el archivo no es un directorio.
+- Enviarlo a otro proceso mediante un socket de dominio UNIX (véase `SCM_RIGHTS` en `unix(7)`).
 
-`O_EXCL`
+Cuando `flags` incluye `O_PATH`, de los demás indicadores solo se tienen en cuenta `O_CLOEXEC`, `O_DIRECTORY` y `O_NOFOLLOW`.
 
-: Asegúrese de que esta llamada crea el archivo: si esta indicador se especifica en conjunto con `O_CREAT`, y `path` ya existe, entonces `open()` falla con el error `EEXIST`.
+Abrir un archivo o directorio con `O_PATH` no requiere permisos sobre el propio objeto, aunque sí permiso de ejecución en los directorios del prefijo de la ruta. Según la operación posterior, se pueden comprobar los permisos pertinentes. Por ejemplo, `fchdir(2)` requiere permiso de ejecución sobre el directorio al que se refiere el descriptor recibido. En cambio, obtener una referencia a un objeto abriéndolo con `O_RDONLY` exige tener permiso de lectura sobre él, aun cuando la operación posterior, como `fchdir(2)` o `fstat(2)`, no lo requiera.
 
-: Cuando se especifican estas dos indicadores, no se siguen enlaces simbólicos: si `path` es un enlace simbólico, entonces `open()` falla independientemente de dónde puntos de enlace simbólicos.
+Si `path` es un enlace simbólico y se especifica también `O_NOFOLLOW`, la llamada devuelve un descriptor del propio enlace. Pasarlo como `dirfd` a `fchownat(2)`, `fstatat(2)`, `linkat(2)` o `readlinkat(2)` junto con una ruta vacía permite que estas llamadas actúen sobre el enlace simbólico.
 
-: En general, el comportamiento de `O_EXCL` no está definido si se utiliza sin `O_CREAT`. Hay una excepción: en Linux 2.6 y más tarde, `O_EXCL` se puede utilizar sin `O_CREAT` si `path` se refiere a un dispositivo de bloque. Si el dispositivo de bloque está en uso por el sistema (por ejemplo, montado), `open()` falla con el error `EBUSY`.
+Si `path` designa un punto de automontaje aún sin activar, sobre el que por tanto no hay montado otro sistema de archivos, la llamada devuelve un descriptor del directorio de automontaje sin provocar el montaje. Después puede utilizarse `fstatfs(2)` para determinar si se trata efectivamente de un punto de automontaje sin activar (`.f_type == AUTOFS_SUPER_MAGIC`).
 
-: En `NFS`, `O_EXCL` solo se soporta cuando se utiliza NFSv3 o más tarde en kernel 2.6 o más tarde. En `NFS` entornos donde no se proporciona soporte `O_EXCL`, programas que dependen de él para realizar tareas de bloqueo contendrán una condición de carrera. Programas portátiles que quieren realizar bloqueo de archivos atómicos usando un fichero de bloqueo, y necesitan evitar la dependencia en `NFS` soporte para `O_EXCL`, pueden crear un archivo único en el mismo sistema de archivos (por ejemplo, incorporando el nombre de host y `PID`), y utilizar `link(2)` para hacer un enlace al fichero de bloqueo. Si `link(2)` devuelve 0, la bloqueo es exitosa. De lo contrario, utilice `stat(2)` en el archivo único para comprobar si su cuenta de enlace ha aumentado a 2, en cuyo caso la bloqueo también es exitosa.
-
-`O_LARGEFILE`
-
-: (`LFS`) Permitir archivos cuyos tamaños no pueden ser representados en un `off_t` (pero puede ser representado en un `off64_t`Para ser abierto. `_LARGEFILE64_SOURCE` macro debe definirse (antes de incluir cualquier fichero de cabecera) para obtener esta definición. `_FILE_OFFSET_BITS` macro de prueba de características a 64 (Más que usar `O_LARGEFILE`) es el método preferido de acceder a archivos grandes en 32- sistemas de bits (véase `feature_test_macros(7)`).
-
-`O_NOATIME` (desde Linux 2.6.8)
-
-: No actualice el archivo la última vez de acceso (`st_atime` en el inode) cuando el archivo es `read(2)`.
-
-: Esta indicador sólo puede ser empleada si una de las siguientes condiciones es verdadera:
-
-•
-
-: El efectivo `UID` del proceso coincide con el propietario `UID` del archivo.
-
-•
-
-: El proceso invocante tiene la capacidad `CAP_FOWNER` en su espacio de nombres de usuario y el propietario `UID` del archivo tiene una asignación en el espacio de nombres.
-
-: Esta indicador está destinada a usarse mediante programas de indexación o respaldo, donde su uso puede reducir significativamente la cantidad de actividad de disco. Esta indicador puede no ser eficaz en todos los sistemas de archivos. Un ejemplo es `NFS`, donde el servidor mantiene el tiempo de acceso.
-
-`O_NOCTTY`
-
-: Si `path` se refiere a un dispositivo terminal —ver `tty(4)`— no se convertirá en el terminal controlador del proceso, incluso si el proceso no tiene uno.
-
-`O_NOFOLLOW`
-
-: Si el componente de seguimiento (es decir, nombre de base) de `path` es un enlace simbólico, entonces el abierto falla, con el error `ELOOP`. Se seguirá el enlace simbólico en componentes anteriores del nombre de ruta. (Nota que el error `ELOOP` que puede ocurrir en este caso es indistinguible desde el caso en que falla una apertura porque hay demasiados enlaces simbólicos encontrados al resolver componentes en el camino prefix.)
-
-: Esta indicador es una extensión FreeBSD, que se agregó en Linux 2.1.126, y posteriormente se ha estandarizado en `POSIX.1`-2008.
-
-: Vea también `O_PATH` abajo.
-
-`O_NONBLOCK` o `O_NDELAY`
-
-: Siempre que sea posible, el archivo se abre en modo no bloqueante. Ni `open()` ni ninguna operación de E/S posterior sobre el descriptor devuelto harán esperar al proceso invocante.
-
-: Tenga en cuenta que el ajuste de esta indicador no tiene efecto en la operación de `poll(2)`, `select(2)`, `epoll(7)`, y similar, ya que esas interfaces simplemente informan al callador sobre si un descriptor de archivos está "listo", lo que significa que una operación I/O realizada en el descriptor de archivos con el indicador `O_NONBLOCK` `clear` no bloquearía.
-
-: Tenga en cuenta que esta indicador no tiene efecto para archivos regulares y dispositivos de bloqueo; es decir, las operaciones I/O bloquearán (de forma rápida) cuando se requiere actividad del dispositivo, independientemente de si `O_NONBLOCK` está establecido. Puesto que `O_NONBLOCK` semantics podría eventualmente ser implementado, las aplicaciones no deben depender de bloquear el comportamiento cuando se especifique esta indicador para archivos regulares y dispositivos de bloqueo.
-
-: Para el manejo de FIFOs (nombre de tuberías), consulte también `fifo(7)`. Para una discusión del efecto de `O_NONBLOCK` en conjunto con bloqueos de archivos obligatorios y con arrendamientos de archivos, consulte `fcntl(2)`.
-
-`O_PATH` (desde Linux 2.6.39)
-
-: Obtenga un descriptor de archivos que puede utilizarse para dos fines: indicar una ubicación en el árbol del sistema de archivos y realizar operaciones que actúen puramente a nivel descriptor de archivos. El archivo en sí no se abre, y otras operaciones de archivos (por ejemplo, `read(2)`, `write(2)`, `fchmod(2)`, `fchown(2)`, `fgetxattr(2)`, `ioctl(2)`, `mmap(2)`) fallan con el error `EBADF`.
-
-: Las siguientes operaciones se pueden realizar en el descriptor de archivos resultante:
-
-•
-
-: `close(2)`.
-
-•
-
-: `fchdir(2)`, si el descriptor de archivos se refiere a un directorio (desde Linux 3.5).
-
-•
-
-: `fstat(2)` (desde Linux 3.6).
-
-•
-
-: `fstatfs(2)` (desde Linux 3.12).
-
-•
-
-: Duplicando el descriptor de archivo (`dup(2)`, `fcntl(2)` `F_DUPFD`, etc.).
-
-•
-
-: Cómo llegar y establecer indicadores descriptoras de archivos (`fcntl(2)` `F_GETFD` y `F_SETFD`).
-
-•
-
-: Recuperar indicadores de estado de archivo abierto utilizando la operación `fcntl(2)` `F_GETFL`: los indicadores devueltas incluirán el bit `O_PATH`.
-
-•
-
-: Pasando el descriptor de archivos como el argumento `dirfd` de `openat()` y las otras llamadas al sistema "*`at()`". Esto incluye `linkat(2)` con `AT_EMPTY_PATH` (o via procfs utilizando `AT_SYMLINK_FOLLOW`) incluso si el archivo no es un directorio.
-
-•
-
-: Pasando el descriptor de archivos a otro proceso a través de un dominio `UNIX` socket (ver `SCM_RIGHTS` en `unix(7)`).
-
-: Cuando `O_PATH` se especifica en `flags`, se ignoran bits de indicador distintos a `O_CLOEXEC`, `O_DIRECTORY` y `O_NOFOLLOW`.
-
-: Abrir un archivo o directorio con el indicador `O_PATH` no requiere permisos en el objeto mismo (pero requiere el permiso de ejecución en los directorios en el prefijo de ruta).Dependiendo de la operación posterior, se puede realizar un cheque para permisos de archivo adecuados (por ejemplo, `fchdir(2)` requiere permiso de ejecución en el directorio referido por su argumento descriptor de archivo). Por el contrario, obtener una referencia a un objeto del sistema de archivos abriendo con el indicador `O_RDONLY` requiere que el destinatario tenga permiso de lectura sobre el objeto, incluso cuando la operación posterior (por ejemplo, `fchdir(2)`, `fstat(2)`) no requiere permiso de lectura sobre el objeto.
-
-: Si `path` es un enlace simbólico y también se especifica el indicador `O_NOFOLLOW`, la llamada devuelve un descriptor de archivos refiriéndose al enlace simbólico. Este descriptor de archivos se puede utilizar como el argumento `dirfd` en llamadas a `fchownat(2)`, `fstatat(2)`, `linkat(2)`, y `readlinkat(2)` con un nombre de ruta vacío para que las llamadas funcionen en el enlace simbólico.
-
-: Si `path` se refiere a un punto de automontaje que aún no se ha activado, por lo que ningún otro sistema de archivos se monta en él, entonces la llamada devuelve un descriptor de archivos refiriéndose al directorio de automount sin activar un montaje. `fstatfs(2)` entonces se puede utilizar para determinar si es, de hecho, un punto de automount sin procesar (`.f_type == AUTOFS_SUPER_MAGIC`).
-
-: Un uso de `O_PATH` para archivos regulares es proporcionar el equivalente de `POSIX.1`'s `O_EXEC` funcionalidad. Esto nos permite abrir un archivo para el cual hemos ejecutado permiso pero no leemos permiso, y luego ejecutar ese archivo, con pasos como los siguientes:
+Un uso de `O_PATH` en archivos ordinarios es proporcionar el equivalente de `O_EXEC` de POSIX.1. Permite abrir un archivo sobre el que se tiene permiso de ejecución pero no de lectura y ejecutarlo después con una secuencia como esta.
 
 ```
 char buf[PATH_MAX];
@@ -298,19 +221,19 @@ execl(buf, "some_prog", (char *) NULL);
     
 ```
 
-: Un descriptor de archivos `O_PATH` también puede ser aprobado como el argumento de `fexecve(3)`.
+También puede pasarse un descriptor `O_PATH` como argumento a `fexecve(3)`.
 
-`O_SYNC`
+**`O_SYNC`**
 
-: Las operaciones de escritura en el archivo se completarán según los requisitos de terminación de integridad sincronizada I/O `file` (en contraste con la terminación de integridad sincronizada I/O `data` proporcionada por `O_DSYNC`.)
+Las escrituras se completan según los requisitos de la E/S sincronizada para la integridad del *archivo*. `O_DSYNC` proporciona la garantía correspondiente a la integridad de los *datos*.
 
-: Para cuando `write(2)` (o similar) los retornos, los datos de salida y los metadatos de archivos asociados se han transferido al hardware subyacente (es decir, como cada uno de ellos `write(2)` fue seguido por una llamada a `fsync(2)`). Véase `VERSIONS`.
+Cuando `write(2)` u otra operación similar devuelve el control, ya se han transferido al hardware los datos de salida y los metadatos asociados del archivo. Equivale a llamar a `fsync(2)` después de cada `write(2)`. Véase **Versiones**.
 
-`O_TMPFILE` (desde Linux 3.11)
+**`O_TMPFILE` (desde Linux 3.11)**
 
-: Crear un archivo regular sin nombre. El argumento `path` especifica un directorio; un inodo sin nombre será creado en el sistema de archivos de ese directorio. Cualquier cosa escrita al archivo resultante se perderá cuando el último descriptor de archivo esté cerrado, a menos que el archivo se le dé un nombre.
+Crea un archivo ordinario temporal sin nombre. El argumento `path` especifica un directorio. En el sistema de archivos de ese directorio se crea un inodo sin nombre. Todo lo escrito en el archivo se pierde al cerrar el último descriptor, salvo que se le dé un nombre al archivo.
 
-: `O_TMPFILE` debe especificarse con uno de `O_RDWR` o `O_WRONLY` y, opcionalmente, `O_EXCL`. Si `O_EXCL` no se especifica, entonces `linkat(2)` puede ser utilizado para vincular el archivo temporal al sistema de archivos, haciéndolo permanente, utilizando código como el siguiente:
+`O_TMPFILE` debe combinarse con `O_RDWR` u `O_WRONLY` y, opcionalmente, con `O_EXCL`. Si se omite `O_EXCL`, se puede hacer permanente el archivo temporal enlazándolo al sistema de archivos con `linkat(2)` mediante código como el siguiente.
 
 ```
 char path[PATH_MAX];
@@ -334,393 +257,227 @@ linkat(AT_FDCWD, path, AT_FDCWD, "/path/for/file",
     
 ```
 
-: En este caso, el argumento `open()` `mode` determina el modo de permiso de archivo, como con `O_CREAT`.
+En este caso, el argumento `mode` de `open()` determina los permisos del archivo, igual que con `O_CREAT`.
 
-: Especificar `O_EXCL` en conjunto con `O_TMPFILE` impide que un archivo temporal se vincule al sistema de archivos de la manera anterior. (Nota que el significado de `O_EXCL` en este caso es diferente del significado de `O_EXCL` de otro modo.)
+Combinar `O_EXCL` con `O_TMPFILE` impide enlazar el archivo temporal al sistema de archivos del modo indicado. En esta combinación, `O_EXCL` tiene un significado diferente del habitual.
 
-: Hay dos casos de uso principal para `O_TMPFILE`:
+Hay dos usos principales de `O_TMPFILE`.
 
-•
+1. Mejorar la funcionalidad de `tmpfile(3)`. Permite crear sin condiciones de carrera archivos temporales que se eliminan automáticamente al cerrarse, que nunca son accesibles por un nombre de ruta, que no están expuestos a ataques mediante enlaces simbólicos y que no obligan al llamante a idear nombres únicos.
+2. Crear un archivo inicialmente invisible, escribir en él los datos y ajustar sus atributos mediante `fchown(2)`, `fchmod(2)`, `fsetxattr(2)` u otras operaciones. Una vez completo, se enlaza al sistema de archivos de forma atómica con `linkat(2)`, como se ha descrito antes.
 
-: Mejora de la funcionalidad `tmpfile(3)`: creación sin carrera de archivos temporales que (1) se eliminan automáticamente cuando se cierran; (2) nunca se puede llegar a través de cualquier nombre de ruta; (3) no están sujetos a ataques de enlace; y (4) no requieren que el callador desvise nombres únicos.
+`O_TMPFILE` requiere que el sistema de archivos subyacente lo admita. Solo algunos sistemas de archivos de Linux lo hacen. En la implementación inicial eran ext2, ext3, ext4, UDF, Minix y tmpfs. Después se añadieron XFS (Linux 3.15), Btrfs y F2FS (Linux 3.16) y ubifs (Linux 4.9).
 
-•
+**`O_TRUNC`**
 
-: Crear un archivo que sea inicialmente invisible, que luego se pobla con datos y se ajusta para tener atributos apropiados del sistema de archivos (`fchown(2)`, `fchmod(2)`, `fsetxattr(2)`, etc.) antes de estar atómicomente conectado al sistema de archivos en un estado completamente formado (utilizando `linkat(2)` como se describe anteriormente).
-
-: `O_TMPFILE` requiere el apoyo del sistema de archivos subyacente; sólo un subconjunto de sistemas de archivos Linux proporcionan ese soporte. En la implementación inicial, el soporte se proporcionó en el ext2, ext3, ext4, `UDF`, Minix y los sistemas de archivos tmpfs. Posteriormente se ha añadido el soporte para otros sistemas de archivos de la siguiente manera: `XFS` (Linux 3.15); Btrfs (Linux 3.16); `F2FS` (Linux 3.16); y ubifs (Linux 4.9)
-
-`O_TRUNC`
-
-: Si el archivo ya existe y es un archivo regular y el modo de acceso permite escribir (es decir, es `O_RDWR` o `O_WRONLY`) se truncará a la longitud 0. Si el archivo es un archivo `FIFO` o terminal del dispositivo, se ignora el indicador `O_TRUNC`. De lo contrario, el efecto de `O_TRUNC` no es especificado.
+Si el archivo ya existe, es ordinario y el modo de acceso permite escribir (`O_RDWR` u `O_WRONLY`), se trunca a una longitud de 0. Si es una FIFO o un archivo de dispositivo terminal, se ignora `O_TRUNC`. En los demás casos su efecto no está especificado.
 
 ### `creat()`
 
-Una llamada a `creat()` es equivalente a llamar a `open()` con `flags` igual a `O_CREAT|O_WRONLY|O_TRUNC`.
+Llamar a `creat()` equivale a llamar a `open()` con `flags` igual a `O_CREAT|O_WRONLY|O_TRUNC`.
 
 ### `openat()`
 
-La llamada al sistema `openat()` funciona exactamente de la misma manera que `open()`, excepto por las diferencias descritas aquí.
+La llamada al sistema `openat()` funciona exactamente igual que `open()`, salvo por las diferencias descritas aquí. El uso de `dirfd` depende de `path`.
 
-El argumento `dirfd` se utiliza en conjunto con el argumento `path` como sigue:
+- Si `path` es una ruta absoluta, se ignora `dirfd`.
+- Si `path` es relativa y `dirfd` tiene el valor especial `AT_FDCWD`, se interpreta la ruta respecto del directorio de trabajo actual del proceso llamante, igual que en `open()`.
+- En los demás casos de ruta relativa, se toma como base el directorio al que se refiere el descriptor `dirfd` en lugar del directorio de trabajo actual que utilizaría `open()`. El directorio debe haberse abierto para lectura (`O_RDONLY`) o con `O_PATH`.
 
-•
-
-: Si el nombre de ruta dado en `path` es absoluto, entonces `dirfd` es ignorado.
-
-•
-
-: Si el nombre de ruta dado en `path` es relativo y `dirfd` es el valor especial `AT_FDCWD`, entonces `path` se interpreta en relación al directorio de trabajo actual del proceso invocante (como `open()`).
-
-•
-
-: Si el nombre de ruta dado en `path` es relativo, entonces se interpreta en relación con el directorio a que se refiere el descriptor de ficheros `dirfd` (en vez de relativo al directorio de trabajo actual del proceso de convocatoria, como lo hace `open()` para un nombre de ruta relativo).En este caso, `dirfd` debe ser un directorio que fue abierto para la lectura (`O_RDONLY`) o utilizando el indicador `O_PATH`.
-
-Si el nombre de ruta dado en `path` es relativo, y `dirfd` no es un descriptor de archivos válido, un error (`EBADF`) resultados. (Especificar un número descriptor de archivos inválido en `dirfd` puede ser utilizado como un medio para asegurar que `path` es absoluto.)
+Si `path` es relativa y `dirfd` es un descriptor no válido, se produce el error `EBADF`. Pasar en `dirfd` un número de descriptor no válido permite exigir que `path` sea absoluta.
 
 ### `openat2(2)`
 
-La llamada al sistema `openat2(2)` es una extensión de `openat()`, y proporciona un superconjunto de las características de `openat()`. Se documenta por separado, en `openat2(2)`.
+La llamada al sistema `openat2(2)` amplía `openat()` y ofrece todas sus funciones y otras adicionales. Se documenta por separado en `openat2(2)`.
 
 ## Valor de retorno
 
-En caso de éxito, `open()`, `openat()`, y `creat()` devuelve el nuevo descriptor de archivos (un entero no negativo). En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
+En caso de éxito, `open()`, `openat()` y `creat()` devuelven el nuevo descriptor de archivo, un entero no negativo. En caso de error, devuelven `-1` y establecen `errno` para indicar la causa.
 
 ## Errores
 
-`open()`, `openat()`, y `creat()` pueden fallar con los siguientes errores:
-
-`EACCES`
-
-: No se permite el acceso solicitado al archivo, o se deniega el permiso de búsqueda para uno de los directorios en el prefijo de ruta de `path`, o el archivo aún no existía y no se permite el acceso a la lista de padres. (Ver también `path_resolution(7)`.)
-
-`EACCES`
-
-: Donde se especifica `O_CREAT`, se habilita el `protected_fifos` o `protected_regular` sysctl, el archivo ya existe y es un `FIFO` o archivo regular, el propietario del fichero no es ni el usuario actual ni el propietario del directorio conteniendo, y el directorio contiene tanto mundial- o grupo-escrito como pegajoso. Para más detalles, consulte las descripciones de `/proc/sys/fs/protected_fifos` y `/proc/sys/fs/protected_regular` en `proc_sys_fs(5)`.
-
-`EBADF`
-
-: (`openat()`) `path` es relativa pero `dirfd` no es `AT_FDCWD` ni un descriptor de archivos válido.
-
-`EBUSY`
-
-: `O_EXCL` fue especificado en `flags` y `path` se refiere a un dispositivo de bloque que está en uso por el sistema (por ejemplo, se monta).
-
-`EDQUOT`
-
-: Cuando se especifica `O_CREAT`, el archivo no existe, y se ha agotado la cuota del usuario de bloques de disco o inodes en el sistema de archivos.
-
-`EEXIST`
-
-: `path` ya existe y `O_CREAT` y `O_EXCL` fueron utilizados.
-
-`EFAULT`
-
-: `path` puntos fuera de su espacio de dirección accesible.
-
-`EFBIG`
-
-: Vea `EOVERFLOW`.
-
-`EINTR`
-
-: Mientras que bloqueado esperando para completar una apertura de un dispositivo lento (por ejemplo, a `FIFO`; ver `fifo(7)`), la llamada fue interrumpida por un manipulador de señal; ver `signal(7)`.
-
-`EINVAL`
-
-: El sistema de archivos no admite el indicador `O_DIRECT`. Ver `NOTES` para más información.
-
-`EINVAL`
-
-: Valor inválido en `flags`.
-
-`EINVAL`
-
-: `O_TMPFILE` fue especificado en `flags`, pero no `O_WRONLY` ni `O_RDWR` fue especificado.
-
-`EINVAL`
-
-: `O_CREAT` y `O_DIRECTORY` fueron ambos especificados en los indicadores, y la versión del kernel de Linux es 6.4 o posterior. (Los núcleos de la alicadeza eran inconsistentes en esta área, y `POSIX` no especifica el comportamiento.)
-
-`EINVAL`
-
-: `O_CREAT` fue especificado en `flags` y el componente final ("basename") de la nueva ficha `path` es inválido (por ejemplo, contiene caracteres no permitidos por el sistema de archivos subyacente).
-
-`EINVAL`
-
-: El componente final ("basename") de `path` es inválido (por ejemplo, contiene caracteres no permitidos por el sistema de archivos subyacente).
-
-`EISDIR`
-
-: `path` se refiere a un directorio y el acceso solicitado a la escritura (es decir, `O_WRONLY` o `O_RDWR` está establecido).
-
-`EISDIR`
-
-: `path` se refiere a un directorio existente, `O_TMPFILE` y uno de `O_WRONLY` o `O_RDWR` fueron especificados en `flags`, pero esta versión del kernel no proporciona la funcionalidad `O_TMPFILE`.
-
-`ELOOP`
-
-: Se encontraron demasiados enlaces simbólicos para resolver `path`.
-
-`ELOOP`
-
-: `path` era un enlace simbólico, y `flags` especificado `O_NOFOLLOW` pero no `O_PATH`.
-
-`EMFILE`
-
-: Se ha alcanzado el límite de procesamiento por número de descriptores de archivos abiertos (véase la descripción de `RLIMIT_NOFILE` en `getrlimit(2)`).
-
-`ENAMETOOLONG`
-
-: `path` era demasiado largo.
-
-`ENFILE`
-
-: Se ha alcanzado el límite de todo el sistema en el número total de archivos abiertos.
-
-`ENODEV`
-
-: `path` se refiere a un archivo especial del dispositivo y no existe el dispositivo correspondiente. (Esto es un error del kernel de Linux; en esta situación `ENXIO` debe ser devuelto.)
-
-`ENOENT`
-
-: `O_CREAT` no está establecido y el archivo no existe.
-
-`ENOENT`
-
-: Un componente de directorio en `path` no existe o es un enlace simbólico colgando.
-
-`ENOENT`
-
-: `path` se refiere a un directorio inexistente, `O_TMPFILE` y uno de `O_WRONLY` o `O_RDWR` fueron especificados en `flags`, pero esta versión del kernel no proporciona la funcionalidad `O_TMPFILE`.
-
-`ENOMEM`
-
-: El archivo llamado es un `FIFO`, pero la memoria para el buffer `FIFO` no se puede asignar porque se ha alcanzado el límite duro de usuario en la asignación de memoria para tuberías y el callador no es privilegiado; véase `pipe(7)`.
-
-`ENOMEM`
-
-: La memoria del núcleo insuficiente estaba disponible.
-
-`ENOSPC`
-
-: `path` fue a ser creado pero el dispositivo que contiene `path` no tiene espacio para el nuevo archivo.
-
-`ENOTDIR`
-
-: Un componente utilizado como directorio en `path` no es, de hecho, un directorio, o `O_DIRECTORY` fue especificado y `path` no era un directorio.
-
-`ENOTDIR`
-
-: (`openat()`) `path` es un nombre relativo y `dirfd` es un descriptor de archivos que se refiere a un archivo distinto de un directorio.
-
-`ENXIO`
-
-: `O_NONBLOCK` Silencio `O_WRONLY` está establecido, el archivo llamado es a `FIFO`, y ningún proceso tiene la `FIFO` abierta para la lectura.
-
-`ENXIO`
-
-: El archivo es un archivo especial de dispositivo y no existe ningún dispositivo correspondiente.
-
-`ENXIO`
-
-: El archivo es un `UNIX` dominio socket.
-
-`EOPNOTSUPP`
-
-: El sistema de archivos que contiene `path` no admite `O_TMPFILE`.
-
-`EOVERFLOW`
-
-: `path` se refiere a un archivo regular que es demasiado grande para ser abierto.El escenario habitual aquí es que una aplicación compilada en una plataforma 32-bit sin `-D_FILE_OFFSET_BITS=64` trató de abrir un archivo cuyo tamaño supera `(1<<31)-1` bytes; vea también `O_LARGEFILE` arriba. Este es el error especificado por `POSIX.1`; antes Linux 2.6.24, Linux dio el error `EFBIG` para este caso.
-
-`EPERM`
-
-: Se especificó el indicador `O_NOATIME`, pero el ID de usuario eficaz del callador no coincidió con el propietario del archivo y el callador no fue privilegiado.
-
-`EPERM`
-
-: La operación fue prevenida por un sello de archivo; véase `fcntl(2)`.
-
-`EROFS`
-
-: `path` se refiere a un archivo en un sistema de archivos sólo lectura y se solicitó acceso a escritura.
-
-`ETXTBSY`
-
-: `path` se refiere a una imagen ejecutable que actualmente se está ejecutando y se solicitó acceso a la escritura.
-
-`ETXTBSY`
-
-: `path` se refiere a un archivo que actualmente se utiliza como archivo de intercambio, y se especificó el indicador `O_TRUNC`.
-
-`ETXTBSY`
-
-: `path` se refiere a un archivo que actualmente está siendo leído por el núcleo (por ejemplo, para la carga de módulos/firmware), y se solicitó acceso a escritura.
-
-`EWOULDBLOCK`
-
-: Se especificó el indicador `O_NONBLOCK` y se celebró un contrato de arrendamiento incompatible en el archivo (véase `fcntl(2)`).
+`open()`, `openat()` y `creat()` pueden fallar con los siguientes errores.
+
+| Error | Causa |
+|---|---|
+| `EACCES` | Se deniega el acceso solicitado al archivo o el permiso de búsqueda en alguno de los directorios del prefijo de `path`. También ocurre si el archivo aún no existe y se deniega el permiso de escritura en el directorio padre. Véase `path_resolution(7)`. |
+| `EACCES` | Se especificó `O_CREAT` y está activado el parámetro sysctl `protected_fifos` o `protected_regular`. El archivo ya existe y es una FIFO o un archivo ordinario. Su propietario no es el usuario actual ni el propietario del directorio que lo contiene. Ese directorio permite escribir a todo el mundo o al grupo y tiene activado el bit de permanencia. Véanse `/proc/sys/fs/protected_fifos` y `/proc/sys/fs/protected_regular` en `proc_sys_fs(5)`. |
+| `EBADF` | En `openat()`, `path` es relativa y `dirfd` no es `AT_FDCWD` ni un descriptor válido. |
+| `EBUSY` | `flags` incluye `O_EXCL` y `path` designa un dispositivo de bloques que el sistema ya utiliza, por ejemplo, porque está montado. |
+| `EDQUOT` | Se especificó `O_CREAT`, el archivo no existe y el usuario ha agotado su cuota de bloques de disco o de inodos en el sistema de archivos. |
+| `EEXIST` | `path` ya existe y se usaron juntos `O_CREAT` y `O_EXCL`. |
+| `EFAULT` | `path` apunta fuera del espacio de direcciones accesible para el llamante. |
+| `EFBIG` | Véase `EOVERFLOW`. |
+| `EINTR` | Un manejador de señales interrumpió la llamada mientras estaba bloqueada a la espera de que se completase la apertura de un dispositivo lento, como una FIFO. Véanse `fifo(7)` y `signal(7)`. |
+| `EINVAL` | El sistema de archivos no admite `O_DIRECT`. Véase **Notas**. |
+| `EINVAL` | Hay un valor no válido en `flags`. |
+| `EINVAL` | `flags` contiene `O_TMPFILE` sin `O_WRONLY` ni `O_RDWR`. |
+| `EINVAL` | `flags` contiene a la vez `O_CREAT` y `O_DIRECTORY` y el núcleo Linux es de la versión 6.4 o posterior. El comportamiento de los núcleos anteriores variaba y POSIX no lo especifica. |
+| `EINVAL` | Se especificó `O_CREAT` en `flags` y el último componente de `path` (nombre base) del nuevo archivo no es válido. Por ejemplo, contiene caracteres que el sistema de archivos subyacente no admite. |
+| `EINVAL` | El último componente de `path` (nombre base) no es válido. Por ejemplo, contiene caracteres que el sistema de archivos subyacente no admite. |
+| `EISDIR` | `path` designa un directorio y se ha solicitado acceso de escritura (`O_WRONLY` u `O_RDWR`). |
+| `EISDIR` | `path` designa un directorio existente. Se especificó `O_TMPFILE` junto con `O_WRONLY` u `O_RDWR` en `flags`, pero esta versión del núcleo no ofrece la funcionalidad de `O_TMPFILE`. |
+| `ELOOP` | Se encontraron demasiados enlaces simbólicos al resolver `path`. |
+| `ELOOP` | `path` era un enlace simbólico y se especificó `O_NOFOLLOW` sin `O_PATH` en `flags`. |
+| `EMFILE` | Se alcanzó el límite de descriptores de archivo abiertos por proceso. Véase `RLIMIT_NOFILE` en `getrlimit(2)`. |
+| `ENAMETOOLONG` | `path` era demasiado larga. |
+| `ENFILE` | Se alcanzó el límite de archivos abiertos en todo el sistema. |
+| `ENODEV` | `path` designa un archivo especial de dispositivo para el que no existe el dispositivo correspondiente. El manual identifica este resultado como un fallo del núcleo Linux, ya que en este caso se debe devolver `ENXIO`. |
+| `ENOENT` | No se especificó `O_CREAT` y el archivo indicado no existe. |
+| `ENOENT` | Un componente de directorio de `path` no existe o es un enlace simbólico cuyo destino no existe. |
+| `ENOENT` | `path` designa un directorio inexistente. Se especificó `O_TMPFILE` junto con `O_WRONLY` u `O_RDWR` en `flags`, pero esta versión del núcleo no ofrece la funcionalidad de `O_TMPFILE`. |
+| `ENOMEM` | El archivo indicado es una FIFO y no se puede asignar memoria a su búfer porque se ha alcanzado el límite estricto por usuario de memoria para tuberías y el llamante carece de privilegios. Véase `pipe(7)`. |
+| `ENOMEM` | No había suficiente memoria del núcleo disponible. |
+| `ENOSPC` | Se iba a crear `path`, pero el dispositivo que contiene esa ruta carece de espacio para el nuevo archivo. |
+| `ENOTDIR` | Un componente de `path` utilizado como directorio no lo es, o bien se especificó `O_DIRECTORY` y `path` no designa un directorio. |
+| `ENOTDIR` | En `openat()`, `path` es relativa y el descriptor `dirfd` hace referencia a un archivo que no es un directorio. |
+| `ENXIO` | Se especificó `O_NONBLOCK \| O_WRONLY`, el archivo indicado es una FIFO y ningún proceso la tiene abierta para lectura. |
+| `ENXIO` | El archivo es un archivo especial de dispositivo y el dispositivo correspondiente no existe. |
+| `ENXIO` | El archivo es un socket de dominio UNIX. |
+| `EOPNOTSUPP` | El sistema de archivos que contiene `path` no admite `O_TMPFILE`. |
+| `EOVERFLOW` | `path` designa un archivo ordinario demasiado grande para abrirlo. El caso habitual es el de una aplicación compilada en una plataforma de 32 bits sin `-D_FILE_OFFSET_BITS=64` que intenta abrir un archivo de más de `(1<<31)-1` bytes. Véase también `O_LARGEFILE`. POSIX.1 especifica este error. Antes de Linux 2.6.24, Linux devolvía `EFBIG` en este caso. |
+| `EPERM` | Se especificó `O_NOATIME`, el UID efectivo del llamante no coincidía con el del propietario del archivo y el llamante carecía de privilegios. |
+| `EPERM` | Un sello del archivo impidió la operación. Véase `fcntl(2)`. |
+| `EROFS` | Se solicitó acceso de escritura a un archivo designado por `path` en un sistema de archivos de solo lectura. |
+| `ETXTBSY` | Se solicitó acceso de escritura y `path` designa una imagen ejecutable que está en ejecución. |
+| `ETXTBSY` | Se especificó `O_TRUNC` y `path` designa un archivo que se está utilizando como archivo de intercambio. |
+| `ETXTBSY` | Se solicitó acceso de escritura y `path` designa un archivo que el núcleo está leyendo, por ejemplo, para cargar un módulo o firmware. |
+| `EWOULDBLOCK` | Se especificó `O_NONBLOCK` y sobre el archivo había un arrendamiento incompatible. Véase `fcntl(2)`. |
 
 ## Versiones
 
-El efecto (no definido) de `O_RDONLY | O_TRUNC` varía entre implementaciones. En muchos sistemas el archivo es realmente truncado.
+El efecto de `O_RDONLY | O_TRUNC` no está definido y varía según la implementación. En muchos sistemas el archivo se trunca efectivamente.
 
-### I/O sincronizado
+### E/S sincronizada
 
-La opción `POSIX.1`-2008 "synchronized I/O" especifica diferentes variantes de I/O sincronizado, y especifica los indicadores `open()` `O_SYNC`, `O_DSYNC` y `O_RSYNC` para controlar el comportamiento. Independientemente de si una implementación apoya esta opción, debe al menos apoyar el uso de `O_SYNC` para archivos regulares.
+La opción de E/S sincronizada de POSIX.1-2008 especifica varias modalidades y los indicadores de `open()` que controlan su comportamiento, `O_SYNC`, `O_DSYNC` y `O_RSYNC`. Incluso las implementaciones que no admitan esta opción deben permitir al menos el uso de `O_SYNC` en archivos ordinarios.
 
-Linux implementa `O_SYNC` y `O_DSYNC`, pero no `O_RSYNC`. Algo incorrecto, glibc define `O_RSYNC` para tener el mismo valor que `O_SYNC`. (`O_RSYNC` se define en el fichero encabezado Linux `<asm/fcntl.h>` en HP PA-`RISC`, pero no se utiliza.)
+Linux implementa `O_SYNC` y `O_DSYNC`, pero no `O_RSYNC`. Con cierta impropiedad, glibc define `O_RSYNC` con el mismo valor que `O_SYNC`. En HP PA-RISC, la cabecera de Linux `<asm/fcntl.h>` define `O_RSYNC`, aunque no se utiliza.
 
-`O_SYNC` proporciona finalización sincronizada de E/S con integridad del archivo, lo que significa que las operaciones de escritura vuelcan los datos y todos los metadatos asociados al hardware subyacente. `O_DSYNC` proporciona finalización sincronizada de E/S con integridad de los datos: las escrituras vuelcan los datos al hardware, pero solo las actualizaciones de metadatos necesarias para que una lectura posterior pueda completarse correctamente. La finalización con integridad de datos puede reducir el número de operaciones de disco requeridas por aplicaciones que no necesitan las garantías de integridad del archivo.
+Con `O_SYNC` la E/S sincronizada se completa con garantía de integridad del archivo. Las escrituras transfieren al hardware tanto los datos como todos los metadatos asociados. Con `O_DSYNC` se garantiza la integridad de los datos. Las escrituras transfieren al hardware los datos y solo aquellas actualizaciones de metadatos que sean necesarias para que una lectura posterior pueda completarse correctamente. Esta segunda modalidad puede reducir el número de operaciones de disco de las aplicaciones que no precisan la garantía de integridad del archivo.
 
-Para entender la diferencia entre los dos tipos de terminación, considere dos piezas de metadatos de archivo: el archivo última modificación timestamp (`st_mtime`) y la longitud del archivo. Todas las operaciones de escritura actualizarán el último tiempo de modificación del archivo, pero sólo escribe que añadir datos al final del archivo cambiará la longitud del archivo. El último tempo de modificación no es necesario para asegurar que una lectura completa con éxito, pero la longitud del archivo es. Así, `O_DSYNC` sólo garantizaría la descarga de actualizaciones a los metadatos de longitud de archivo (donde como `O_SYNC` también siempre se eliminarían los últimos metadatos de tempestad de modificación).
+Para entender la diferencia, considérese la hora de la última modificación (`st_mtime`) y la longitud del archivo. Todas las escrituras actualizan la hora de modificación, pero solo las que añaden datos al final del archivo cambian su longitud. Para que una lectura se complete correctamente se necesita conocer la longitud del archivo, pero no la hora de modificación. Por tanto, de estos dos metadatos, `O_DSYNC` solo garantiza que se transfieran las actualizaciones de la longitud. `O_SYNC` garantiza que también se transfiera siempre la hora de la última modificación.
 
-Antes de Linux 2.6.33, Linux implementó solamente el indicador `O_SYNC` para `open()`. Sin embargo, cuando se especificó esa indicador, la mayoría de los sistemas de archivos realmente proporcionaron el equivalente de terminación de integridad sincronizada I/O `data` (es decir, `O_SYNC` se implementó como el equivalente de `O_DSYNC`).
+Antes de Linux 2.6.33, de estos indicadores Linux solo implementaba `O_SYNC` para `open()`. Sin embargo, al especificarlo, la mayoría de los sistemas de archivos ofrecían en la práctica la garantía de integridad de los datos, equivalente a `O_DSYNC`.
 
-Desde Linux 2.6.33, se proporciona el soporte `O_SYNC` adecuado. Sin embargo, para asegurar la compatibilidad binaria atrasada, `O_DSYNC` se definió con el mismo valor que el histórico `O_SYNC`, y `O_SYNC` se definió como un nuevo valor de indicador (dos bits) que incluye el valor de el indicador `O_DSYNC`. Esto asegura que las aplicaciones compiladas contra nuevos encabezados obtengan al menos `O_DSYNC` semántica antes de Linux 2.6.33.
+Desde Linux 2.6.33, `O_SYNC` se admite con su semántica completa. Para conservar la compatibilidad binaria con versiones anteriores, se asignó a `O_DSYNC` el valor histórico de `O_SYNC` y a `O_SYNC` un nuevo valor de dos bits que incluye el de `O_DSYNC`. Así, las aplicaciones compiladas con las nuevas cabeceras obtienen al menos la semántica de `O_DSYNC` en núcleos anteriores a Linux 2.6.33.
 
-### Diferencias de biblioteca/canal C
+### Diferencias entre la biblioteca de C y el núcleo
 
-Desde glibc 2.26, la función glibc wrapper para `open()` emplea la llamada al sistema `openat()`, en lugar de la llamada al sistema `open()` del kernel. Para ciertas arquitecturas, esto también es cierto antes de glibc 2.26.
+Desde glibc 2.26, la función envoltorio de glibc para `open()` utiliza la llamada al sistema `openat()` en lugar de la llamada `open()` del núcleo. En algunas arquitecturas ya lo hacía antes de glibc 2.26.
 
-### `POSIX`
+### POSIX
 
-`POSIX.1`-2024 especifica `O_CLOFORK`, pero Linux no lo soporta.
+POSIX.1-2024 especifica `O_CLOFORK`, pero Linux no lo admite.
 
 ## Estándares
 
-`open()`
-
-`creat()`
-
-`openat()`
-
-: `POSIX.1`-2024.
-
-`openat2(2)`
-
-: Linux.
-
-`O_DIRECT`
-
-`O_NOATIME`
-
-`O_PATH`
-
-`O_TMPFILE`
-
-: Linux.
+| Interfaz o indicador | Estándar o sistema |
+|---|---|
+| `open()`, `creat()`, `openat()` | POSIX.1-2024 |
+| `openat2(2)` | Linux |
+| `O_DIRECT`, `O_NOATIME`, `O_PATH`, `O_TMPFILE` | Linux |
 
 ## Historia
 
-`open()`
-
-`creat()`
-
-: SVr4, 4.3BSD, `POSIX.1`-2001.
-
-`openat()`
-
-: `POSIX.1`-2008. Linux 2.6.16, glibc 2.4.
-
-`O_CLOEXEC`
-
-`O_DIRECTORY`
-
-`O_NOFOLLOW`
-
-: `POSIX.1`-2008.
+| Interfaz o indicador | Antecedentes |
+|---|---|
+| `open()`, `creat()` | SVr4, 4.3BSD, POSIX.1-2001 |
+| `openat()` | POSIX.1-2008. Linux 2.6.16, glibc 2.4 |
+| `O_CLOEXEC`, `O_DIRECTORY`, `O_NOFOLLOW` | POSIX.1-2008 |
 
 ## Notas
 
-Bajo Linux, el indicador `O_NONBLOCK` se utiliza a veces en casos en los que se quiere abrir pero no necesariamente tiene la intención de leer o escribir. Por ejemplo, esto puede ser usado para abrir un dispositivo con el fin de conseguir un descriptor de archivos para uso con `ioctl(2)`.
+En Linux, a veces se utiliza `O_NONBLOCK` para abrir un archivo sin que se tenga necesariamente la intención de leer o escribir en él. Por ejemplo, se puede abrir un dispositivo para obtener un descriptor que se utilizará con `ioctl(2)`.
 
-Tenga en cuenta que `open()` puede abrir archivos especiales de dispositivo, pero `creat()` no puede crearlos; use `mknod(2)` en su lugar.
+`open()` puede abrir archivos especiales de dispositivo, pero `creat()` no puede crearlos. Para crearlos se utiliza `mknod(2)`.
 
-Si el archivo es creado recientemente, su `st_atime`, `st_ctime`, `st_mtime` campos (respectivamente, tiempo de último acceso, tiempo de cambio de estado y tiempo de última modificación; véase `stat(2)`) están fijados a la hora actual, y también son el `st_ctime` y `st_mtime` campos del directorio padre. De lo contrario, si el archivo es modificado debido a `O_TRUNC` indicador, su `st_ctime` y `st_mtime` los campos están fijados a la hora actual.
+Si se crea un archivo, sus campos `st_atime`, `st_ctime` y `st_mtime` se establecen en la hora actual, al igual que `st_ctime` y `st_mtime` del directorio padre. Esos tres campos corresponden, respectivamente, a la hora del último acceso, del último cambio de estado y de la última modificación (véase `stat(2)`). Si el archivo ya existía y se modifica por efecto de `O_TRUNC`, sus campos `st_ctime` y `st_mtime` se establecen en la hora actual.
 
-Los archivos en los `/proc/`pid`/fd` directorio mostrar los descriptores de archivo abierto del proceso con el `PID` `pid`. Los archivos en los `/proc/`pid`/fdinfo` directorio mostrar aún más información sobre estos descriptores de archivos. `proc(5)` para más detalles de ambos directorios.
+Los archivos de `/proc/pid/fd` muestran los descriptores de archivo abiertos del proceso con PID `pid`. Los archivos de `/proc/pid/fdinfo` ofrecen más información sobre esos descriptores. Para más detalles sobre ambos directorios, véase `proc(5)`.
 
-El fichero encabezado Linux `<asm/fcntl.h>` no define `O_ASYNC`; el sinónimo (`BSD`-derived) `FASYNC` se define en su lugar.
+La cabecera de Linux `<asm/fcntl.h>` define `FASYNC`, sinónimo procedente de BSD, en lugar de `O_ASYNC`.
 
-### Descripción del archivo abierto
+### Descripciones de archivo abierto
 
-El término descripción de archivos abiertos es el utilizado por `POSIX` para referirse a las entradas en la tabla de archivos abiertos a todo el sistema. En otros contextos, este objeto también se llama "objeto de archivo abierto", una "manija de archivo", una "introducción de tabla de archivos abiertos", o —en la parlance del kernel-developer—un archivo struct.
+POSIX utiliza el término *descripción de archivo abierto* para referirse a cada entrada de la tabla de archivos abiertos del sistema. En otros contextos también se habla de «objeto de archivo abierto», «manejador de archivo» (*file handle*), «entrada de la tabla de archivos abiertos» o, en el lenguaje de los desarrolladores del núcleo, de una `struct file`.
 
-Cuando un descriptor de archivos se duplica (utilizando `dup(2)` o similar), el duplicado se refiere a la misma descripción de archivos abiertos como el descriptor de archivo original, y los dos descriptores de archivos por consiguiente comparten los indicadores de compensación de archivos y estado de archivo. Tal compartir también puede ocurrir entre procesos: un proceso de niño creado a través de `fork(2)` hereda duplicados de los descriptores de archivos de su padre, y esos duplicados se refieren a las mismas descripciones de archivo abiertos.
+Al duplicar un descriptor mediante `dup(2)` u otra operación similar, el duplicado hace referencia a la misma descripción de archivo abierto que el original. Por ello, ambos descriptores comparten el desplazamiento y los indicadores de estado del archivo. Esto también puede ocurrir entre procesos. Un hijo creado mediante `fork(2)` hereda duplicados de los descriptores de su padre que hacen referencia a las mismas descripciones de archivo abierto.
 
-Cada `open()` de un archivo crea una nueva descripción de archivo abierto; por lo tanto, puede haber múltiples descripciones de archivos abiertas correspondientes a un inodo de archivo.
+Cada apertura del archivo mediante `open()` crea una nueva descripción de archivo abierto. Por tanto, a un mismo inodo pueden corresponderle varias descripciones.
 
-En Linux, se puede utilizar la operación `kcmp(2)` `KCMP_FILE` para probar si dos descriptores de archivos (en el mismo proceso o en dos procesos diferentes) se refieren a la misma descripción de archivos abiertos.
+En Linux se puede utilizar la operación `KCMP_FILE` de `kcmp(2)` para comprobar si dos descriptores del mismo proceso o de procesos distintos se refieren a la misma descripción de archivo abierto.
 
-### `NFS`
+### NFS
 
-Hay muchas infelicidades en el protocolo subyacente `NFS`, afectando entre otros `O_SYNC` y `O_NDELAY`.
+El protocolo subyacente a NFS presenta numerosas deficiencias que afectan, entre otros, a `O_SYNC` y `O_NDELAY`.
 
-En `NFS` filesystems con `UID` mapping habilitado, `open()` puede devolver un descriptor de archivos pero, por ejemplo, `read(2)` solicitudes se niegan con `EACCES`. Esto es porque el cliente realiza `open()` comprobando los permisos, pero `UID` asignación es realizada por el servidor cuando lee y escribe solicitudes.
+En sistemas de archivos NFS con traducción de UID activada, `open()` puede devolver un descriptor y, sin embargo, denegarse después, por ejemplo, las peticiones de `read(2)` con `EACCES`. El cliente comprueba los permisos al realizar `open()`, mientras que el servidor traduce los UID al recibir las peticiones de lectura y escritura.
 
-### FIFOs
+### FIFO
 
-Abrir el final de lectura o escritura de una `FIFO` bloques hasta que el otro extremo también se abra (por otro proceso o hilo). Ver `fifo(7)` para más detalles.
+La apertura de un extremo de una FIFO para lectura o escritura se bloquea hasta que otro proceso o hilo abre también el otro extremo. Véase `fifo(7)` para más detalles.
 
-### Modo de acceso a archivos
+### Modo de acceso al archivo
 
-A diferencia de los otros valores que pueden ser especificados en `flags`, los valores del modo de acceso `O_RDONLY`, `O_WRONLY`, y `O_RDWR` no especifican bits individuales. Más bien, definen el orden bajo dos bits de `flags`, y se definen respectivamente como 0, 1, y 2. En otras palabras, la combinación `O_RDONLY | O_WRONLY` es un error lógico, y ciertamente no tiene el mismo significado que `O_RDWR`.
+A diferencia de los demás valores que admite `flags`, los modos de acceso `O_RDONLY`, `O_WRONLY` y `O_RDWR` no designan bits independientes. Codifican los dos bits menos significativos de `flags` y valen, respectivamente, 0, 1 y 2. Por tanto, combinar `O_RDONLY | O_WRONLY` es un error lógico. No equivale a `O_RDWR`.
 
-Linux se reserva el modo de acceso especial y no estándar 3 (binario 11) en `flags` para significar: consultar para leer y escribir permiso en el archivo y devolver un descriptor de archivos que no se puede utilizar para leer o escribir. Este modo de acceso no estándar es utilizado por algunos controladores Linux para devolver un descriptor de archivos que se utilizará sólo para operaciones `ioctl(2)` específicas para dispositivos.
+Linux reserva en `flags` el modo de acceso especial no estándar 3 (11 en binario). Con este modo se comprueban los permisos de lectura y escritura del archivo y se devuelve un descriptor que no permite leer ni escribir. Algunos controladores de Linux lo utilizan para devolver un descriptor destinado exclusivamente a las operaciones `ioctl(2)` específicas del dispositivo.
 
-### Rationale para `openat()` y otros directorios descriptor APIs
+### Por qué se introdujeron `openat()` y otras interfaces con descriptor de directorio
 
-`openat()` y las otras funciones de sistema de llamadas y biblioteca que toman un argumento descriptor de fichero directorio (es decir, `execveat(2)`, `faccessat(2)`, `fanotify_mark(2)`, `fchmodat(2)`, `fchownat(2)`, `fspick(2)`, `fstatat(2)`, `futimesat(2)`, `linkat(2)`, `mkdirat(2)`, `mknodat(2)`, `mount_setattr(2)`, `move_mount(2)`, `name_to_handle_at(2)`, `open_tree(2)`, `openat2(2)`, `readlinkat(2)`, `renameat(2)`, `renameat2(2)`, `statx(2)`, `symlinkat(2)`, `unlinkat(2)`, `utimensat(2)`, `mkfifoat(3)`, y `scandirat(3)`) dirijan dos problemas con las interfaces anteriores que los precedieron. Aquí, la explicación es en términos de la llamada `openat()`, pero la racionalidad es análoga para las otras interfaces.
+`openat()` y las demás llamadas al sistema y funciones de biblioteca que reciben un descriptor de directorio resuelven dos problemas de las interfaces anteriores. La explicación utiliza `openat()`, pero el razonamiento es análogo para `execveat(2)`, `faccessat(2)`, `fanotify_mark(2)`, `fchmodat(2)`, `fchownat(2)`, `fspick(2)`, `fstatat(2)`, `futimesat(2)`, `linkat(2)`, `mkdirat(2)`, `mknodat(2)`, `mount_setattr(2)`, `move_mount(2)`, `name_to_handle_at(2)`, `open_tree(2)`, `openat2(2)`, `readlinkat(2)`, `renameat(2)`, `renameat2(2)`, `statx(2)`, `symlinkat(2)`, `unlinkat(2)`, `utimensat(2)`, `mkfifoat(3)` y `scandirat(3)`.
 
-Primero, `openat()` permite una aplicación para evitar condiciones de carrera que podrían ocurrir al utilizar `open()` para abrir archivos en directorios distintos al actual directorio de trabajo. Estas condiciones de carrera resultan del hecho de que algún componente del directorio prefijo dado a `open()` podría ser cambiado en paralelo con la llamada a `open()`. Supongamos, por ejemplo, que deseamos crear el archivo `dir1/dir2/xxx.dep` si el archivo `dir1/dir2/xxx` existe. El problema es que entre el control de existencias y el paso de creación de archivos, `dir1` o `dir2` (que puede ser enlaces simbólicos) se puede modificar para apuntar a una ubicación diferente. Tales razas pueden ser evitadas mediante la apertura de un descriptor de archivos para el directorio de destino, y luego especificar ese descriptor de archivos como el `dirfd` argumentación de (en inglés) `fstatat(2)` y `openat()`. El uso del `dirfd` archivo descriptor también tiene otros beneficios:
+En primer lugar, `openat()` permite evitar condiciones de carrera que podrían producirse al utilizar `open()` para abrir archivos en directorios distintos del directorio de trabajo actual. Algún componente del prefijo de directorios pasado a `open()` podría cambiar mientras se ejecuta la llamada.
 
-•
+Supongamos que deseamos crear `dir1/dir2/xxx.dep` si existe `dir1/dir2/xxx`. Entre la comprobación de existencia y la creación del archivo, `dir1` o `dir2`, que podrían ser enlaces simbólicos, podrían modificarse para apuntar a otro lugar. Para evitar esta carrera se puede abrir el directorio de destino y pasar después su descriptor como argumento `dirfd`, por ejemplo, a `fstatat(2)` y `openat()`. Utilizar `dirfd` tiene otras dos ventajas.
 
-: el descriptor de archivos es una referencia estable al directorio, incluso si el directorio es renombrado; y
+- El descriptor proporciona una referencia estable al directorio aunque se le cambie el nombre.
+- Mantener abierto el descriptor impide desmontar el sistema de archivos subyacente, al igual que cuando un proceso tiene en él su directorio de trabajo actual.
 
-•
+En segundo lugar, `openat()` permite implementar un «directorio de trabajo actual» para cada hilo mediante uno o varios descriptores que mantiene la aplicación. También se puede conseguir mediante técnicas basadas en `/proc/self/fd/dirfd`, aunque con menor eficiencia.
 
-: el descriptor de archivos abierto impide que el sistema de archivos subyacente sea desmontado, al igual que cuando un proceso tiene un directorio de trabajo actual en un sistema de archivos.
+El argumento `dirfd` de estas interfaces se puede obtener abriendo un directorio con `open()` u `openat()` y el indicador `O_RDONLY` u `O_PATH`. Otra posibilidad es aplicar `dirfd(3)` a un flujo de directorio creado con `opendir(3)`.
 
-En segundo lugar, `openat()` permite la implementación de un "director de trabajo actual", a través de descriptor de ficheros mantenido por la aplicación. (Esta funcionalidad también puede ser obtenida mediante trucos basados en el uso de `/proc/self/fd/`dirfd, pero menos eficiente.)
-
-El argumento `dirfd` para estas APIs se puede obtener utilizando `open()` o `openat()` para abrir un directorio (con `O_RDONLY` o el indicador `O_PATH`). Alternativamente, un descriptor de archivos puede obtenerse aplicando `dirfd(3)` a un stream de directorio creado utilizando `opendir(3)`.
-
-Cuando estas API reciben un argumento `dirfd` de `AT_FDCWD` o el nombre de ruta especificado es absoluto, entonces manejan su argumento de patname de la misma manera que las API convencionales correspondientes. Sin embargo, en este caso, varias de las API tienen un argumento `flags` que proporciona acceso a la funcionalidad que no está disponible con las API convencionales correspondientes.
+Si `dirfd` vale `AT_FDCWD` o la ruta indicada es absoluta, estas interfaces tratan la ruta igual que las interfaces convencionales correspondientes. Incluso en ese caso, varias ofrecen mediante el argumento `flags` funciones que las interfaces convencionales no proporcionan.
 
 ### `O_DIRECT`
 
-El `O_DIRECT` La indicador puede imponer restricciones de alineación a la longitud y dirección de los búferes de espacio de usuario y el desplazamiento del archivo de I/Os. En Linux las restricciones de alineación varían según el sistema de archivos y la versión del kernel y puede estar ausente por completo. `O_DIRECT` Los OI también varían; pueden fallar con `EINVAL` o volver a la O.I.
+`O_DIRECT` puede imponer requisitos de alineación a la longitud y la dirección de los búferes del espacio de usuario y al desplazamiento en el archivo de las operaciones de E/S. En Linux estos requisitos varían según el sistema de archivos y la versión del núcleo. Incluso pueden no existir. El tratamiento de las operaciones con `O_DIRECT` que no respetan la alineación también varía. Pueden fallar con `EINVAL` o pasar a efectuarse mediante E/S con búfer.
 
-Desde Linux 6.1, `O_DIRECT` se pueden consultar restricciones de soporte y alineación para un archivo utilizando `statx(2)`, utilizando el indicador `STATX_DIOALIGN`. Soporte para `STATX_DIOALIGN` varía según sistema de ficheros; véase `statx(2)`.
+Desde Linux 6.1 se puede consultar mediante `statx(2)` con el indicador `STATX_DIOALIGN` si un archivo admite `O_DIRECT` y qué restricciones de alineación se aplican. La disponibilidad de `STATX_DIOALIGN` depende del sistema de archivos. Véase `statx(2)`.
 
-Algunos sistemas de archivos proporcionan sus propias interfaces para buscar restricciones de alineación `O_DIRECT`, por ejemplo la operación `XFS_IOC_DIOINFO` en `xfsctl(3)`. `STATX_DIOALIGN` debe ser utilizado en lugar de cuando esté disponible.
+Algunos sistemas de archivos ofrecen interfaces propias para consultar las restricciones de alineación de `O_DIRECT`, como la operación `XFS_IOC_DIOINFO` de `xfsctl(3)`. Siempre que esté disponible, se debería utilizar `STATX_DIOALIGN` con preferencia a estas interfaces.
 
-Si no hay ninguna de las anteriores disponibles, entonces las restricciones directas de soporte y alineación de I/O sólo pueden ser asumidas de características conocidas del sistema de archivos, el archivo individual, el dispositivo de almacenamiento subyacente y la versión del kernel. 2.4, la mayoría de los sistemas de archivos basados en dispositivos de bloque requieren que el desplazamiento del archivo y la dirección de longitud y memoria de todos los segmentos I/O sean múltiples del tamaño del bloque del sistema de archivos (típicamente 4096 bytes). En Linux 2.6.0, esto se relajó al tamaño lógico del bloque del dispositivo de bloque (típicamente 512 bytes). El tamaño lógico del bloque del dispositivo de bloques se puede determinar utilizando la operación `ioctl(2)` `BLKSSZGET` o desde la concha utilizando el comando:
+Si no se dispone de ninguna de ellas, solo cabe deducir si se admite la E/S directa y qué alineación se exige a partir de las características conocidas del sistema de archivos, del archivo en particular, de los dispositivos de almacenamiento subyacentes y de la versión del núcleo.
+
+En Linux 2.4, la mayoría de los sistemas de archivos sobre dispositivos de bloques exigen que el desplazamiento del archivo y la longitud y la dirección de memoria de todos los segmentos de E/S sean múltiplos del tamaño de bloque del sistema de archivos (normalmente 4096 bytes). En Linux 2.6.0 se redujo esta exigencia al tamaño de bloque lógico del dispositivo de bloques (normalmente 512 bytes). Se puede determinar dicho tamaño mediante la operación `BLKSSZGET` de `ioctl(2)` o desde el intérprete de órdenes con el comando siguiente.
 
 ```
 blockdev --getss
 ```
 
-Las operaciones de E/S con `O_DIRECT` nunca deben ejecutarse simultáneamente con la llamada al sistema `fork(2)` si el búfer es un mapeo privado (es decir, cualquier mapeo creado mediante `mmap(2)` con `MAP_PRIVATE`, lo que incluye memoria asignada en el montón y búferes asignados estáticamente). Esas operaciones, ya sean solicitadas mediante una interfaz de E/S asíncrona o desde otro hilo del proceso, deben completarse antes de invocar `fork(2)`. De no hacerlo, pueden producirse corrupción de datos y comportamiento indefinido en el padre y el hijo. La restricción no se aplica si el búfer para la E/S con `O_DIRECT` se creó con `shmat(2)` o con `mmap(2)` y `MAP_SHARED`. Tampoco se aplica si se indicó `MADV_DONTFORK` para el búfer mediante `madvise(2)`, asegurando que no estará disponible para el hijo después de `fork(2)`.
+Las operaciones de E/S con `O_DIRECT` nunca deben ejecutarse al mismo tiempo que la llamada al sistema `fork(2)` si el búfer es un mapeo privado. Esto comprende cualquier mapeo creado mediante `mmap(2)` con `MAP_PRIVATE`, incluida la memoria asignada en el montón y los búferes asignados estáticamente. Tanto si se solicitaron mediante una interfaz de E/S asíncrona como si se iniciaron desde otro hilo del proceso, esas operaciones deben finalizar antes de llamar a `fork(2)`. De lo contrario, los datos pueden corromperse y el comportamiento de los procesos padre e hijo puede quedar indefinido.
 
-La indicador `O_DIRECT` fue introducida en `SGI` `IRIX`, donde tiene restricciones de alineación similares a las de Linux 2.4. `IRIX` también tiene una llamada `fcntl(2)` para pedir alineaciones apropiadas, y tamaños. FreeBSD 4.x introdujo un indicador del mismo nombre, pero sin restricciones de alineación.
+La restricción no se aplica si el búfer de la E/S con `O_DIRECT` se creó con `shmat(2)` o con `mmap(2)` y `MAP_SHARED`. Tampoco se aplica si se indicó `MADV_DONTFORK` para el búfer mediante `madvise(2)`, lo que garantiza que el hijo no dispondrá de él después de `fork(2)`.
 
-`O_DIRECT` soporte se agregó en Linux 2.4.10. Los kernels de Linux más antiguos simplemente ignoran esta indicador. Algunos sistemas de archivos pueden no implementar el indicador, en cuyo caso `open()` falla con el error `EINVAL` si se utiliza.
+El indicador `O_DIRECT` apareció en SGI IRIX, donde impone restricciones de alineación similares a las de Linux 2.4. IRIX también ofrece una llamada a `fcntl(2)` para consultar las alineaciones y tamaños adecuados. FreeBSD 4.x introdujo un indicador del mismo nombre sin restricciones de alineación.
 
-Las aplicaciones deben evitar mezclar `O_DIRECT` y normal I/O al mismo archivo, y especialmente para superar regiones byte en el mismo archivo. Incluso cuando el sistema de archivos maneja correctamente los problemas de coherencia en esta situación, la entrada I/O global es probable que sea más lenta que usar el modo solo. Asimismo, las aplicaciones deben evitar mezclar `mmap(2)` de archivos con I/O directo a los mismos archivos.
+Linux incorporó `O_DIRECT` en la versión 2.4.10. Los núcleos Linux anteriores simplemente lo ignoran. Algunos sistemas de archivos pueden no implementarlo, en cuyo caso `open()` falla con `EINVAL` si se utiliza.
 
-El comportamiento de `O_DIRECT` con `NFS` Los núcleos más antiguos o los núcleos configurados de ciertas maneras, pueden no soportar esta combinación. `NFS` protocolo no soporta pasar el indicador al servidor, por lo que `O_DIRECT` I/O pasara el caché de página sólo en el cliente; el servidor puede todavía cache el I/O. El cliente pide al servidor que haga el I/O sincrónico para preservar la semántica sincronizada de `O_DIRECT`. Algunos servidores se realizarán mal bajo estas circunstancias, especialmente si el tamaño I/O es pequeño. Algunos servidores también pueden configurarse para mentir a los clientes sobre el I/O habiendo alcanzado un almacenamiento estable; esto evitará la penalización de rendimiento en algún riesgo a la integridad de datos en caso de fallo de potencia del servidor. El cliente Linux `NFS` no coloca restricciones de alineación en `O_DIRECT` I/O.
+Las aplicaciones deberían evitar mezclar `O_DIRECT` y E/S ordinaria sobre un mismo archivo, especialmente en intervalos de bytes que se solapen. Aunque el sistema de archivos resuelva correctamente los problemas de coherencia, es probable que el rendimiento global de la E/S sea inferior al que se obtendría con cualquiera de los modos por separado. También se debería evitar combinar `mmap(2)` y E/S directa sobre los mismos archivos.
 
-En resumen, `O_DIRECT` es una herramienta potencialmente potente que debe ser utilizada con precaución. Se recomienda que las aplicaciones traten el uso de `O_DIRECT` como una opción de rendimiento que se deshabilita por defecto.
+El comportamiento de `O_DIRECT` en NFS difiere del de los sistemas de archivos locales. Los núcleos antiguos o con ciertas configuraciones pueden no admitir esta combinación. El protocolo NFS no permite pasar este indicador al servidor, por lo que la E/S con `O_DIRECT` solo evita la caché de páginas en el cliente. El servidor aún puede utilizar su propia caché. Para preservar la semántica síncrona de `O_DIRECT`, el cliente pide al servidor que realice la E/S de forma síncrona. En estas condiciones, algunos servidores ofrecen un rendimiento bajo, especialmente si las transferencias son pequeñas.
+
+Algunos servidores también pueden configurarse para comunicar al cliente que los datos ya han llegado al almacenamiento estable aunque no sea así. Se evita la pérdida de rendimiento a costa de cierto riesgo para la integridad de los datos si el servidor pierde la alimentación eléctrica. El cliente NFS de Linux no impone restricciones de alineación a la E/S con `O_DIRECT`.
+
+`O_DIRECT` puede ser una herramienta potente y debe utilizarse con cautela. Se recomienda que las aplicaciones lo traten como una opción de rendimiento desactivada por omisión.
 
 ## Fallos
 
-Actualmente, no es posible habilitar el I/O impulsado por señal especificando `O_ASYNC` al llamar a `open()`; utilizar `fcntl(2)` para habilitar esta indicador.
+Actualmente no se puede activar la E/S dirigida por señales especificando `O_ASYNC` al llamar a `open()`. Para activar este indicador se debe utilizar `fcntl(2)`.
 
-Se debe comprobar por dos códigos de error diferentes, `EISDIR` y `ENOENT`, cuando se trata de determinar si el núcleo admite la funcionalidad `O_TMPFILE`.
+Para determinar si el núcleo ofrece la funcionalidad de `O_TMPFILE` hay que comprobar dos códigos de error distintos, `EISDIR` y `ENOENT`.
 
 ## Véase también
 

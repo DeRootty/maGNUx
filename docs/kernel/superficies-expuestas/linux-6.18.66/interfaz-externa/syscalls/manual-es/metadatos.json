@@ -3001,13 +3001,21 @@
       "segments": 325,
       "fragment_fallbacks": 15,
       "draft": true,
-      "translation_sha256": "2b952c5a27f62c90cddc81a9248d31dc89c083691b4bfa4d20a2132cddc151c5",
+      "translation_sha256": "be3d5ebbb3b0669bf593db723e497822673952b111fd700fff07d40f36c15bdc",
       "initial_translation_sha256": "841fab2b20bb9e943972866bd788d3a44d41cb43243e5777fb4cf0d40c8db35e",
       "semantic_audit": {
         "date": "2026-12-17",
         "status": "revisión parcial, no validación total",
         "corrected_passages": 4,
         "report": "auditoria-semantica/README.md"
+      },
+      "previous_translation_sha256": "2b952c5a27f62c90cddc81a9248d31dc89c083691b4bfa4d20a2132cddc151c5",
+      "direct_review": {
+        "id": "CD-20261221-074",
+        "date": "2026-12-21",
+        "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-074.md",
+        "previous_semantic_audit_preserved": true
       }
     },
     {
