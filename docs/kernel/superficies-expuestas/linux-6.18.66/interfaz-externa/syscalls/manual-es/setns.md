@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/setns.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Traducción íntegra cotejada directamente por el asistente (21-12-2026).** Véase [lote CD-20261221-089](auditoria-semantica/cotejo-directo-089.md). Revisión humana y validación de comportamiento en el núcleo Linux 6.18.66 pendientes. No es documentación oficial. Para decisiones de autorización o ABI debe contrastarse el original.
 
 Autoría: Copyright 2011, Eric W. Biederman <ebiederm@xmission.com>; Copyright 2011-2012, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-2.0-only](licencias/GPL-2.0-only.txt)
 
@@ -10,11 +10,11 @@ Fuente exacta: `man/man2/setns.2`; SHA-256 `34777281034954bfe461ed3a8a7197ac8252
 
 ## Nombre
 
-`setns` - reasociar hilo con un espacio de nombres
+`setns` — reasociar un hilo con un espacio de nombres
 
 ## Biblioteca
 
-Biblioteca C estándar (`libc`, `-lc`)
+Biblioteca C estándar (`libc`, `-lc`).
 
 ## Sinopsis
 
@@ -29,174 +29,169 @@ int setns(int fd, int nstype);
 
 ## Descripción
 
-La llamada al sistema `setns()` permite que el hilo invocante se mueva en diferentes espacios de nombres. El argumento `fd` es uno de los siguientes:
+La llamada al sistema `setns()` permite al hilo invocante trasladarse a otros espacios de nombres. El argumento `fd` es uno de los siguientes:
 
-•
-
-: un descriptor de archivos que se refiere a uno de los enlaces mágicos en un directorio `/proc/`pid`/ns/` (o un montaje de bind a tal enlace);
-
-•
-
-: a `PID` descriptor de archivos (ver `pidfd_open(2)`).
+- Un descriptor de archivo que hace referencia a uno de los enlaces mágicos de un directorio `/proc/pid/ns/` (o a un montaje de enlace, bind mount, de dicho enlace).
+- Un descriptor de archivo PID (véase `pidfd_open(2)`).
 
 El argumento `nstype` se interpreta de manera diferente en cada caso.
 
-### fd se refiere a un enlace `/proc/`pid`/ns/`
+### fd hace referencia a un enlace /proc/pid/ns/
 
-Si `fd` se refiere a un enlace `/proc/`pid`/ns/`, entonces `setns()` reasocia el hilo invocante con el espacio de nombres asociado con ese enlace, sujeto a cualquier limitación impuesta por el argumento `nstype`. En este uso, cada llamada a `setns()` cambia sólo una de las membresías del espacio de nombres del callador.
+Si `fd` hace referencia a un enlace `/proc/pid/ns/`, `setns()` reasocia al hilo invocante con el espacio de nombres asociado a ese enlace, con sujeción a las restricciones que imponga el argumento `nstype`. En este uso, cada llamada a `setns()` modifica la pertenencia del invocante a un solo espacio de nombres.
 
-El argumento `nstype` especifica qué tipo de espacio de nombres puede reasociarse con el hilo invocante. Este argumento puede tener uno de los siguientes valores:
+El argumento `nstype` especifica el tipo de espacio de nombres con el que puede reasociarse el hilo invocante. Este argumento puede tener *uno* de los siguientes valores:
 
 `0`
 
-: Permitir que cualquier tipo de espacio de nombres se une.
+: Permite incorporarse a cualquier tipo de espacio de nombres.
 
 `CLONE_NEWCGROUP` (desde Linux 4.6)
 
-: `fd` debe referirse a un espacio de nombres de grupo.
+: `fd` debe hacer referencia a un espacio de nombres de cgroup.
 
 `CLONE_NEWIPC` (desde Linux 3.0)
 
-: `fd` debe referirse a un espacio de nombres `IPC`.
+: `fd` debe hacer referencia a un espacio de nombres IPC.
 
 `CLONE_NEWNET` (desde Linux 3.0)
 
-: `fd` debe referirse a un espacio de nombres de red.
+: `fd` debe hacer referencia a un espacio de nombres de red.
 
 `CLONE_NEWNS` (desde Linux 3.8)
 
-: `fd` debe referirse a un espacio de nombres de montaje.
+: `fd` debe hacer referencia a un espacio de nombres de montaje.
 
 `CLONE_NEWPID` (desde Linux 3.8)
 
-: `fd` debe referirse a un espacio de nombres descendente `PID`.
+: `fd` debe hacer referencia a un espacio de nombres PID descendiente.
 
 `CLONE_NEWTIME` (desde Linux 5.8)
 
-: `fd` debe referirse a un espacio de nombres de tiempo.
+: `fd` debe hacer referencia a un espacio de nombres de tiempo.
 
 `CLONE_NEWUSER` (desde Linux 3.8)
 
-: `fd` debe referirse a un espacio de nombres de usuario.
+: `fd` debe hacer referencia a un espacio de nombres de usuario.
 
 `CLONE_NEWUTS` (desde Linux 3.0)
 
-: `fd` debe referirse a un espacio de nombres `UTS`.
+: `fd` debe hacer referencia a un espacio de nombres UTS.
 
-Especificar `nstype` como 0 basta si el callador sabe (o no le importa) a qué tipo de espacio de nombres se refiere `fd`. Especificar un valor no cero para `nstype` es útil si el callador no sabe a qué tipo de espacio de nombre se refiere `fd` y quiere asegurar que el espacio de nombres sea de un tipo particular. (El callador puede no saber el tipo del espacio de nombres a que se refiere `fd` si el descriptor de archivos fue abierto por otro proceso y, por ejemplo, pasó al callador a través de un dominio `UNIX` socket.)
+Especificar 0 para `nstype` es suficiente si el invocante sabe (o no le importa) a qué tipo de espacio de nombres hace referencia `fd`. Especificar un valor distinto de cero para `nstype` resulta útil si el invocante no sabe a qué tipo de espacio de nombres hace referencia `fd` y quiere asegurarse de que el espacio de nombres es de un tipo determinado. (El invocante podría no conocer el tipo de espacio de nombres al que hace referencia `fd` si otro proceso abrió el descriptor de archivo y, por ejemplo, se lo pasó mediante un socket de dominio UNIX).
 
-### fd es un descriptor de archivos `PID`
+### fd es un descriptor de archivo PID
 
-Desde Linux 5.8, `fd` puede referirse a un descriptor de archivos `PID` obtenido de `pidfd_open(2)` o `clone(2)`. En este uso, `setns()` atomically mueve el hilo invocante en uno o más de los mismos espacios de nombres como el hilo referido por `fd`.
+Desde Linux 5.8, `fd` puede hacer referencia a un descriptor de archivo PID obtenido mediante `pidfd_open(2)` o `clone(2)`. En este uso, `setns()` traslada atómicamente al hilo invocante a uno o más de los mismos espacios de nombres que el hilo al que hace referencia `fd`.
 
-El argumento `nstype` es una máscara de bits especificada por ORing juntos una o más de las constantes `CLONE_NEW`* namespace enumeradas anteriormente. El caller se mueve en cada uno de los espacios de nombres de los hilos de destino que se especifican en `nstype`; los miembros del callador en los espacios de nombres restantes se quedan sin cambios.
+El argumento `nstype` es una máscara de bits que se especifica combinando mediante OR *una o más* de las constantes de espacio de nombres `CLONE_NEW*` enumeradas más arriba. El invocante se traslada a cada uno de los espacios de nombres del hilo de destino que se especifican en `nstype`; su pertenencia a los demás espacios de nombres permanece inalterada.
 
-Por ejemplo, el siguiente código trasladaría al callador al mismo usuario, red y `UTS` namespaces como `PID` 1234, pero dejaría sin cambios los otros miembros del espacio de nombres del callador:
+Por ejemplo, el código siguiente trasladaría al invocante a los mismos espacios de nombres de usuario, red y UTS que PID 1234, pero dejaría inalterada su pertenencia a los demás espacios de nombres:
 
 ```
 int fd = pidfd_open(1234, 0);
 setns(fd, CLONE_NEWUSER | CLONE_NEWNET | CLONE_NEWUTS);
 ```
 
-### Detalles para tipos de espacio de nombres específicos
+### Detalles de tipos específicos de espacios de nombres
 
-Observe los siguientes detalles y restricciones al reasociarse con tipos de espacio de nombres específicos:
+Obsérvense los detalles y las restricciones siguientes al reasociarse con tipos específicos de espacios de nombres:
 
 Espacios de nombres de usuario
 
-: Un proceso que se reasocia con un espacio de nombres de usuario debe tener la capacidad `CAP_SYS_ADMIN` en el espacio de nombres de usuario objetivo. (Esto implica necesariamente que sólo es posible unir un espacio de nombres de usuario descendente.) Al unir con éxito un espacio de nombres de usuario, se otorga un proceso todas las capacidades en ese espacio de nombres, independientemente de sus IDs de usuario y grupo.
+: Un proceso que se reasocia con un espacio de nombres de usuario debe poseer la capacidad `CAP_SYS_ADMIN` en el espacio de nombres de usuario de destino. (Esto implica necesariamente que solo es posible incorporarse a un espacio de nombres de usuario descendiente). Cuando un proceso se incorpora con éxito a un espacio de nombres de usuario, obtiene todas las capacidades en dicho espacio de nombres, con independencia de sus identificadores de usuario y grupo.
 
-: Un proceso multitelector puede no cambiar el espacio de nombres de usuario con `setns()`.
+: Un proceso multihilo no puede cambiar de espacio de nombres de usuario mediante `setns()`.
 
-: No se permite utilizar `setns()` para reingresar el espacio de nombres de usuario actual del callador. Esto evita que un callador que haya dejado de recuperar las capacidades mediante una llamada a `setns()`.
+: No está permitido utilizar `setns()` para volver a entrar en el espacio de nombres de usuario actual del invocante. Esto impide que un invocante que haya renunciado a capacidades las recupere mediante una llamada a `setns()`.
 
-: Por razones de seguridad, un proceso no puede unirse a un nuevo espacio de nombres de usuario si está compartiendo atributos relacionados con el sistema de archivos (los atributos cuyo compartir está controlado por la `clone(2)` `CLONE_FS` flag) con otro proceso.
+: Por razones de seguridad, un proceso no puede incorporarse a un nuevo espacio de nombres de usuario si está compartiendo con otro proceso atributos relacionados con el sistema de archivos (los atributos cuyo uso compartido controla el indicador `CLONE_FS` de `clone(2)`).
 
-: Para más detalles sobre los espacios de nombres de usuario, consulte `user_namespaces(7)`.
+: Para más detalles sobre los espacios de nombres de usuario, véase `user_namespaces(7)`.
 
-Espacios de nombre de montaje
+Espacios de nombres de montaje
 
-: Cambiar el espacio de nombres de montaje requiere que el callador posea tanto las capacidades `CAP_SYS_CHROOT` como `CAP_SYS_ADMIN` en su propio espacio de nombres de usuario y `CAP_SYS_ADMIN` en el espacio de nombres de usuario que posee el espacio de nombres de montaje de destino.
+: Cambiar de espacio de nombres de montaje requiere que el invocante posea tanto la capacidad `CAP_SYS_CHROOT` como `CAP_SYS_ADMIN` en su propio espacio de nombres de usuario y, además, `CAP_SYS_ADMIN` en el espacio de nombres de usuario propietario del espacio de nombres de montaje de destino.
 
-: Un proceso no puede unirse a un nuevo espacio de nombres de montaje si está compartiendo atributos relacionados con el sistema de archivos (los atributos cuyo compartir está controlado por la `clone(2)` `CLONE_FS` flag) con otro proceso.
+: Un proceso no puede incorporarse a un nuevo espacio de nombres de montaje si está compartiendo con otro proceso atributos relacionados con el sistema de archivos (los atributos cuyo uso compartido controla el indicador `CLONE_FS` de `clone(2)`).
 
-: Vea `user_namespaces(7)` para más detalles sobre la interacción de los espacios de nombres de usuario y los espacios de montaje.
+: Véase `user_namespaces(7)` para más detalles sobre la interacción entre los espacios de nombres de usuario y los espacios de nombres de montaje.
 
-`PID` namespaces
+Espacios de nombres PID
 
-: Para reasociarse con un nuevo espacio de nombres `PID`, el callador debe tener la capacidad `CAP_SYS_ADMIN` tanto en su propio espacio de nombres de usuario como en el espacio de nombres de usuario que posee el objetivo `PID` namespace.
+: Para reasociarse con un nuevo espacio de nombres PID, el invocante debe poseer la capacidad `CAP_SYS_ADMIN` tanto en su propio espacio de nombres de usuario como en el espacio de nombres de usuario propietario del espacio de nombres PID de destino.
 
-: La reasociación del espacio de nombres `PID` tiene algo diferente de otros tipos de espacio de nombres. La reasociación del hilo invocante con un `PID` namespace cambia solamente el espacio `PID` que posteriormente creó procesos infantiles del callador será colocado en; no cambia el espacio de nombre `PID` del propio callador.
+: La reasociación del espacio de nombres PID difiere en cierto modo de la de los otros tipos de espacios de nombres. Reasociar el hilo invocante con un espacio de nombres PID solo cambia el espacio de nombres PID en el que se situarán los procesos hijos que cree posteriormente el invocante; no cambia el espacio de nombres PID del propio invocante.
 
-: La reasociación con un `PID` namespace se permite solamente si el objetivo `PID` namespace es un descendiente (hijo, nieto, etc.) de, o es el mismo que, el actual `PID` namespace del callador.
+: Solo se permite reasociarse con un espacio de nombres PID si el espacio de nombres PID de destino es descendiente (hijo, nieto, etc.) del espacio de nombres PID actual del invocante, o es ese mismo espacio de nombres.
 
-: Para más detalles sobre `PID` namespaces, consulte `pid_namespaces(7)`.
+: Para más detalles sobre los espacios de nombres PID, véase `pid_namespaces(7)`.
 
-Espacios de nombres de grupos
+Espacios de nombres de cgroup
 
-: Para reasociarse con un nuevo espacio de nombres de grupo, el callador debe tener la capacidad `CAP_SYS_ADMIN` tanto en su propio espacio de nombres de usuario como en el espacio de nombres de usuario que posee el espacio de nombres de grupo de destino.
+: Para reasociarse con un nuevo espacio de nombres de cgroup, el invocante debe poseer la capacidad `CAP_SYS_ADMIN` tanto en su propio espacio de nombres de usuario como en el espacio de nombres de usuario propietario del espacio de nombres de cgroup de destino.
 
-: Utilizar `setns()` para cambiar el espacio de nombres de grupo de llamadas no cambia la membresía de los grupos de llamadas.
+: Utilizar `setns()` para cambiar el espacio de nombres de cgroup del invocante no cambia su pertenencia a los cgroups.
 
-Espacios de nombre del tiempo
+Espacios de nombres de tiempo
 
-: Para reasociarse con un nuevo espacio de nombres de tiempo, el callador debe tener la capacidad `CAP_SYS_ADMIN` tanto en su propio espacio de nombres de usuario como en el espacio de nombres de usuario que posee el espacio de nombres de destino.
+: Para reasociarse con un nuevo espacio de nombres de tiempo, el invocante debe poseer la capacidad `CAP_SYS_ADMIN` tanto en su propio espacio de nombres de usuario como en el espacio de nombres de usuario propietario del espacio de nombres de destino.
 
-: Un proceso multiteleada puede no cambiar el espacio de nombres de tiempo con `setns()`.
+: Un proceso multihilo no puede cambiar de espacio de nombres de tiempo mediante `setns()`.
 
-Red, `IPC`, y `UTS` namespaces
+Espacios de nombres de red, IPC y UTS
 
-: Para reasociarse con una nueva red, `IPC`, tiempo, o `UTS` namespace, el callador debe tener la capacidad `CAP_SYS_ADMIN` tanto en su propio espacio de nombres de usuario como en el espacio de nombres de usuario que posee el espacio de destino.
+: Para reasociarse con un nuevo espacio de nombres de red, IPC, tiempo o UTS, el invocante debe poseer la capacidad `CAP_SYS_ADMIN` tanto en su propio espacio de nombres de usuario como en el espacio de nombres de usuario propietario del espacio de nombres de destino.
 
 ## Valor de retorno
 
-En caso de éxito, `setns()` regresa 0. En el fallo, -1 es devuelto y `errno` se establece para indicar el error.
+En caso de éxito, `setns()` devuelve 0. En caso de fallo se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
 `EBADF`
 
-: `fd` no es un descriptor de archivos válido.
+: `fd` no es un descriptor de archivo válido.
 
 `EINVAL`
 
-: `fd` se refiere a un espacio de nombres cuyo tipo no coincide con el especificado en `nstype`.
+: `fd` hace referencia a un espacio de nombres cuyo tipo no coincide con el especificado en `nstype`.
 
 `EINVAL`
 
-: Hay un problema con la reasociación del hilo con el espacio de nombres especificado.
+: Hay un problema al reasociar el hilo con el espacio de nombres especificado.
 
 `EINVAL`
 
-: El callador intentó unirse a un antepasado (padre, abuelo, etc.) `PID` espacio de nombres.
+: El invocante intentó incorporarse a un espacio de nombres PID antecesor (padre, abuelo, etc.).
 
 `EINVAL`
 
-: El callador intentó unirse al espacio de nombres de usuario en el que ya es miembro.
+: El invocante intentó incorporarse al espacio de nombres de usuario del que ya es miembro.
 
 `EINVAL`
 
-: El caller comparte el sistema de archivos (`CLONE_FS`) estado (en particular, el directorio raíz) con otros procesos e intentó unirse a un nuevo espacio de nombres de usuario.
+: El invocante comparte el estado del sistema de archivos (`CLONE_FS`), en particular el directorio raíz, con otros procesos e intentó incorporarse a un nuevo espacio de nombres de usuario.
 
 `EINVAL`
 
-: El callador está multihilo e intentó unirse a un nuevo espacio de nombres de usuario.
+: El invocante es multihilo e intentó incorporarse a un nuevo espacio de nombres de usuario.
 
 `EINVAL`
 
-: `fd` es un descriptor de archivos `PID` y `nstype` es inválido (por ejemplo, es 0).
+: `fd` es un descriptor de archivo PID y `nstype` no es válido (por ejemplo, es 0).
 
 `ENOMEM`
 
-: No puede asignar suficiente memoria para cambiar el espacio de nombre especificado.
+: No se puede asignar memoria suficiente para cambiar el espacio de nombres especificado.
 
 `EPERM`
 
-: El hilo invocante no tenía la capacidad necesaria para esta operación.
+: El hilo invocante no poseía la capacidad requerida para esta operación.
 
 `ESRCH`
 
-: `fd` es un descriptor de archivos `PID` pero el proceso que se refiere ya no existe (es decir, ha terminado y ha sido esperado).
+: `fd` es un descriptor de archivo PID, pero el proceso al que hace referencia ya no existe (es decir, ha terminado y su terminación ya se ha recogido mediante una operación de espera).
 
 ## Estándares
 
@@ -208,17 +203,17 @@ Linux 3.0, glibc 2.14.
 
 ## Notas
 
-Para más información sobre los enlaces mágicos `/proc/`pid`/ns/`, consulte `namespaces(7)`.
+Para más información sobre los enlaces mágicos `/proc/pid/ns/`, véase `namespaces(7)`.
 
-No todos los atributos que se pueden compartir cuando se crea un nuevo hilo usando `clone(2)` se puede cambiar usando `setns()`.
+No todos los atributos que se pueden compartir al crear un nuevo hilo mediante `clone(2)` se pueden cambiar mediante `setns()`.
 
 ## Ejemplos
 
-El programa de abajo toma dos o más argumentos. El primer argumento especifica el nombre de ruta de un archivo namespace en un directorio `/proc/`pid`/ns/`. Los argumentos restantes especifican un comando y sus argumentos. El programa abre el archivo namespace, se une a ese espacio de nombres utilizando `setns()`, y ejecuta el comando especificado dentro de ese espacio de nombres.
+El programa que se muestra a continuación recibe dos o más argumentos. El primer argumento especifica la ruta de un archivo de espacio de nombres de un directorio `/proc/pid/ns/` existente. Los demás argumentos especifican un comando y sus argumentos. El programa abre el archivo de espacio de nombres, se incorpora a ese espacio mediante `setns()` y ejecuta el comando especificado dentro de dicho espacio de nombres.
 
-La siguiente sesión de shell demuestra el uso de este programa (compilado como un binario llamado `ns_exec`) en conjunto con el programa `CLONE_NEWUTS` ejemplo en la página `clone(2)` hombre (compliado como un binario llamado `newuts`).
+La siguiente sesión del intérprete de órdenes demuestra el uso de este programa (compilado como un binario denominado `ns_exec`) junto con el programa de ejemplo de `CLONE_NEWUTS` de la página de manual `clone(2)` (compilado como un binario denominado `newuts`).
 
-Comenzamos ejecutando el programa de ejemplo en `clone(2)` en segundo plano. Ese programa crea un niño en un espacio de nombres `UTS` separado. El niño cambia el nombre de host en su espacio de nombres, y luego ambos procesos muestran los nombres de host en sus espacios de nombres `UTS`, para que podamos ver que son diferentes.
+Comenzamos ejecutando en segundo plano el programa de ejemplo de `clone(2)`. Dicho programa crea un proceso hijo en un espacio de nombres UTS separado. El hijo modifica el nombre del equipo (hostname) en su espacio de nombres y, a continuación, ambos procesos muestran los nombres de equipo de sus respectivos espacios de nombres UTS, de modo que podemos ver que son diferentes.
 
 ```
 $ su;                   # Need privilege for namespace operations
@@ -232,7 +227,7 @@ uts.nodename in parent: antero
 antero
 ```
 
-Luego ejecutamos el programa que se muestra a continuación, utilizando para ejecutar una concha. Dentro de esa concha, verificamos que el nombre de host es el que el niño creó por el primer programa:
+A continuación ejecutamos el programa que se muestra más abajo, utilizándolo para ejecutar un intérprete de órdenes. Dentro de ese intérprete comprobamos que el nombre del equipo es el que estableció el proceso hijo creado por el primer programa:
 
 ```
 # ./ns_exec /proc/3550/ns/uts /bin/bash;
