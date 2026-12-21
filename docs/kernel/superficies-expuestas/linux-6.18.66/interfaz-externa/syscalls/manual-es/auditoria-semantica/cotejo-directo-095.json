@@ -1,0 +1,56 @@
+{
+  "id": "CD-20261221-095",
+  "date": "2026-12-21",
+  "baseline_commit": "721668e633a91817f47201403491e7b1818b87d0",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 477,
+  "pending": 24,
+  "pages": [
+    {
+      "page": "signalfd",
+      "source_path": "man/man2/signalfd.2",
+      "source_sha256": "48187dadc19bddca815628f56ba6ec594a17ed45cc7090e20360faa47c0a41cc",
+      "source_git_blob": "2e1222bde23d01b3b821652b81c3412aabbd20f0",
+      "previous_sha256": "ec22b81fa703128d7d6af9cba07df6aec63d3fac7c12ca98ec2bd8f6e8e33030",
+      "previous_git_blob": "c10ee9e07df3ebba800b676d014801a76136afe0",
+      "translation_sha256": "f630d261e81565efa9de7f3e197ca2fdf7a3deb976596daed038cb52e6897b6a",
+      "translation_git_blob": "99fb0530af91fa136b1545b0e634149162912587",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "VERSIONS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "BUGS",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "The signalfd_siginfo structure",
+        "fork(2) semantics",
+        "Semantics of file descriptor passing",
+        "execve(2) semantics",
+        "Thread semantics",
+        "epoll(7) semantics",
+        "C library/kernel differences",
+        "Limitations",
+        "Program source"
+      ],
+      "source_pre_blocks": 5,
+      "translation_literal_blocks": 5,
+      "literal_blocks_check": "Los cinco bloques permanecen idénticos al borrador previo. Se contrastaron la inclusión, el prototipo, los tipos y campos de signalfd_siginfo, la sesión de shell y el programa completo frente al roff, normalizando espacios y escapes de presentación.",
+      "changed": true,
+      "correction_id": "CD-20261221-095-01",
+      "discrepancy": "El borrador deformaba la asociación de un conjunto de señales al descriptor, close-on-exec, el bloqueo y las condiciones de lectura, la multiplexación de descriptores, la transferencia por sockets UNIX, los límites por proceso y por sistema y la distinción entre llamada al sistema y función envoltorio. Había dos frases truncadas: el retorno de read (total de bytes leídos) y la lectura única de cada ocurrencia cuando la señal figura en varias máscaras. Las limitaciones relativas a señales síncronas y programas auxiliares eran imprecisas. La sección epoll ya había sido corregida durante el cribado parcial.",
+      "correction": "Se restituyeron las condiciones de fd igual y distinto de -1, la máscara y las señales SIGKILL/SIGSTOP ignoradas, los dos indicadores combinables por OR bit a bit y sus versiones, la diferencia entre descripción de archivo abierto y descriptor, el tamaño mínimo de búfer, el retorno, el consumo y bloqueo de señales, EAGAIN y la disponibilidad para lectura. Se cotejaron los campos y tipos de signalfd_siginfo, la vigencia de los campos según ssi_code, la semántica de fork, transferencia, execve, hilos y epoll (cuya rectificación anterior se conservó íntegra), el retorno y las siete entradas de errores, las dos llamadas al sistema y sizemask frente al envoltorio glibc, las versiones históricas, las limitaciones de señales síncronas, el desbloqueo antes de execve y la alternativa con manejador tradicional, el fallo histórico, los ejemplos y las referencias.",
+      "source_discrepancies": "Se conserva el bloque ilustrativo de signalfd_siginfo tal como está en la fuente: el comentario de ssi_tid no cierra con */ y pad[X] no define un tamaño concreto. Por tanto no se presenta como definición C compilable ni como descripción exhaustiva de la ABI del núcleo. Se preservan en el roff los comentarios históricos sobre ssi_trapno, ssi_addr_lsb, sizemask, glibc 2.7 y la corrección incluida en Linux 2.6.24.5; no se transforman en afirmaciones normativas adicionales. No se compiló ni ejecutó el ejemplo."
+    }
+  ]
+}
