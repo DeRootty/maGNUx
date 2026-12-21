@@ -3059,7 +3059,15 @@
       "segments": 96,
       "fragment_fallbacks": 2,
       "draft": true,
-      "translation_sha256": "1de4415eb8b608ed220b7bf3e1769566f709b518f54d9cd548960222f5bb6a94"
+      "translation_sha256": "deed7a804cfd118f48f070b2958fb0d5dcb2dfe69c9af2c9c3143e75e263912f",
+      "previous_translation_sha256": "1de4415eb8b608ed220b7bf3e1769566f709b518f54d9cd548960222f5bb6a94",
+      "direct_review": {
+        "id": "CD-20261221-076",
+        "date": "2026-12-21",
+        "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-076.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2/openat2.2",

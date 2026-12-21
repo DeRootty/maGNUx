@@ -1,0 +1,47 @@
+{
+  "id": "CD-20261221-076",
+  "date": "2026-12-21",
+  "baseline_commit": "e3da2771b85b21e722edbb678d553e40ce79aa59",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 456,
+  "pending": 45,
+  "pages": [
+    {
+      "page": "open_tree",
+      "source_path": "man/man2/open_tree.2",
+      "source_sha256": "7667e6d8939dab620ea684996fd3b7053189f03419ac12052648da95d3bc1006",
+      "source_git_blob": "1f18a2735610e74ed78163381c793e5b4156d60c",
+      "previous_sha256": "1de4415eb8b608ed220b7bf3e1769566f709b518f54d9cd548960222f5bb6a94",
+      "previous_git_blob": "e5ed26f979fe14b04cccfe337413595e95c948e3",
+      "translation_sha256": "deed7a804cfd118f48f070b2958fb0d5dcb2dfe69c9af2c9c3143e75e263912f",
+      "translation_git_blob": "9afcbdd0619ce9621f1f7c2eaa42f8d4e703d868",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "open_tree_attr()",
+        "Mount propagation",
+        "open_tree_attr()"
+      ],
+      "source_pre_blocks": 12,
+      "translation_literal_blocks": 12,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261221-076-01",
+      "discrepancy": "El borrador describía FD_CLOEXEC como «acceso cercano a la página web», alteraba el operador de O_PATH | O_NOFOLLOW y desfiguraba el desmontaje diferido y la propagación.",
+      "correction": "Se separaron la apertura y la clonación, los seis indicadores, las condiciones de aplicación de atributos y los catorce supuestos de error. Se distinguió el montaje separado de una copia independiente de los archivos. Se conservaron los ocho fragmentos de ejemplo."
+    }
+  ]
+}
