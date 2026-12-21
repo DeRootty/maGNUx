@@ -4022,7 +4022,15 @@
       "segments": 114,
       "fragment_fallbacks": 1,
       "draft": true,
-      "translation_sha256": "4fe09a6f6f8534273d8ee24560325560dce6b7059c13483040ceff8c6916eabf"
+      "translation_sha256": "48bb0b8f613b56eb113be6fbf3b20c1b0b7f57beaf422f69f5918ae29c5a2384",
+      "previous_translation_sha256": "4fe09a6f6f8534273d8ee24560325560dce6b7059c13483040ceff8c6916eabf",
+      "direct_review": {
+        "id": "CD-20261221-084",
+        "date": "2026-12-21",
+        "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-084.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2/semctl.2",

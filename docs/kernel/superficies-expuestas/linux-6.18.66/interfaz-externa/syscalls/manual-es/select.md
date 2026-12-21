@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/select.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 21-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-084.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Para decisiones de autorización o ABI deben consultarse el original y la interfaz del núcleo.
 
 Autoría: Copyright 1992, Drew Eckhardt <drew@cs.colorado.edu>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/select.2`; SHA-256 `df79b108d6d8d02b36a2eea013f73f1488f
 
 ## Nombre
 
-`select, pselect, FD_CLR, FD_ISSET, FD_SET, FD_ZERO, fd_set` - multixing I/O sincronizado
+`select, pselect, FD_CLR, FD_ISSET, FD_SET, FD_ZERO, fd_set` - multiplexación síncrona de E/S
 
 ## Biblioteca
 
@@ -48,7 +48,7 @@ int pselect(int nfds, fd_set *_Nullable restrict readfds,
            const sigset_t *_Nullable restrict sigmask);
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
+Requisitos de macros de prueba de características para glibc (véase `feature_test_macros(7)`):
 
 `pselect()`:
 
@@ -60,37 +60,37 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 ## Descripción
 
-`WARNING`: `select()` puede monitorizar solamente los números descriptores de ficheros que son inferiores a `FD_SETSIZE` (1024)—un límite injustificado para muchas aplicaciones modernas—y esta limitación no cambiará. Todas las aplicaciones modernas deben usar `poll(2)` o `epoll(7)`, que no sufren esta limitación.
+**Advertencia:** `select()` únicamente puede supervisar descriptores de archivo cuyo número sea menor que `FD_SETSIZE` (1024) —un límite injustificadamente bajo para muchas aplicaciones modernas— y esta limitación no cambiará. En su lugar, todas las aplicaciones modernas deberían utilizar `poll(2)` o `epoll(7)`, que no tienen esta limitación.
 
-`select()` permite un programa para monitorear múltiples descriptores de archivos, esperando hasta que uno o más de los descriptores de archivos se vuelvan "listos" para alguna clase de operación I/O (por ejemplo, entrada posible). Un descriptor de archivos se considera listo si es posible realizar una operación I/O correspondiente (por ejemplo, `read(2)`, o un `write(2)` suficientemente pequeño) sin bloqueo.
+`select()` permite que un programa supervise varios descriptores de archivo, esperando hasta que uno o más de ellos estén «listos» para alguna clase de operación de E/S (p. ej., entrada posible). Se considera que un descriptor de archivo está listo si es posible realizar una operación de E/S correspondiente (p. ej., `read(2)` o un `write(2)` suficientemente pequeño) sin bloquearse.
 
 ### `fd_set`
 
-Un tipo de estructura que puede representar un conjunto de descriptores de archivos. Según `POSIX`, el número máximo de descriptores de archivos en una estructura `fd_set` es el valor de la macro `FD_SETSIZE`.
+Tipo de estructura que puede representar un conjunto de descriptores de archivo. Según POSIX, el número máximo de descriptores de archivo en una estructura `fd_set` es el valor de la macro `FD_SETSIZE`.
 
-### Juego de descriptor de archivos
+### Conjuntos de descriptores de archivo
 
-Los principales argumentos de `select()` son tres "sets" de descriptores de archivos (declarados con el tipo `fd_set`), que permiten al callador esperar tres clases de eventos en el conjunto especificado de descriptores de archivos. Cada uno de los argumentos `fd_set` puede ser especificado como `NULL` si no hay descriptores de archivo que se deben observar para la clase correspondiente de eventos.
+Los argumentos principales de `select()` son tres «conjuntos» de descriptores de archivo (declarados con el tipo `fd_set`), que permiten al invocante esperar tres clases de sucesos sobre el conjunto especificado de descriptores de archivo. Cada uno de los argumentos `fd_set` puede especificarse como NULL si no se ha de supervisar ningún descriptor de archivo en la clase de sucesos correspondiente.
 
-Nota bien: A su regreso, cada uno de los conjuntos descriptor de archivos se modifica en su lugar para indicar qué descriptores de archivo están actualmente "listos". Por lo tanto, si se utiliza `select()` dentro de un bucle, los conjuntos deben ser reinicializados antes de cada llamada.
+**Obsérvese bien:** al retornar, cada conjunto de descriptores de archivo se modifica in situ para indicar qué descriptores de archivo están actualmente «listos». Por tanto, si se utiliza `select()` dentro de un bucle, los conjuntos *deben reinicializarse* antes de cada llamada.
 
-El contenido de un conjunto descriptor de archivos se puede manipular utilizando los siguientes macros:
+El contenido de un conjunto de descriptores de archivo puede manipularse mediante las siguientes macros:
 
 `FD_ZERO()`
 
-: Esta macro se aclara (remove todos los descriptores de archivos de) `set`. Debe ser empleado como el primer paso en la inicialización de un conjunto descriptor de archivos.
+: Esta macro vacía `set` (elimina de él todos los descriptores de archivo). Debe utilizarse como primer paso de la inicialización de un conjunto de descriptores de archivo.
 
 `FD_SET()`
 
-: Esta macro añade el descriptor de archivos `fd` a `set`. Añadiendo un descriptor de archivos que ya está presente en el conjunto es un no-op, y no produce un error.
+: Esta macro añade el descriptor de archivo `fd` a `set`. Añadir un descriptor de archivo que ya esté presente en el conjunto no tiene efecto y no produce un error.
 
 `FD_CLR()`
 
-: Esta macro elimina el descriptor de archivos `fd` de `set`. La eliminación de un descriptor de archivos que no está presente en el conjunto es un no-op, y no produce un error.
+: Esta macro elimina el descriptor de archivo `fd` de `set`. Eliminar un descriptor de archivo que no esté presente en el conjunto no tiene efecto y no produce un error.
 
 `FD_ISSET()`
 
-: `select()` modifica el contenido de los sets según las reglas descritas a continuación. Después de llamar a `select()`, el macro `FD_ISSET()` puede ser utilizado para probar si un descriptor de archivos sigue presente en un conjunto. `FD_ISSET()` devuelve nozero si el descriptor de archivos `fd` está presente en `set`, y cero si no lo es.
+: `select()` modifica el contenido de los conjuntos según las reglas descritas más adelante. Después de llamar a `select()`, puede utilizarse la macro `FD_ISSET()` para comprobar si un descriptor de archivo sigue presente en un conjunto. `FD_ISSET()` devuelve un valor distinto de cero si el descriptor de archivo `fd` está presente en `set`, y cero si no lo está.
 
 ### Argumentos
 
@@ -98,69 +98,53 @@ Los argumentos de `select()` son los siguientes:
 
 `readfds`
 
-: Los descriptores de archivo en este conjunto se observan para ver si están listos para leer. Un descriptor de archivos está listo para leer si una operación de lectura no bloqueará; en particular, un descriptor de archivos también está listo en el extremo del archivo.
+: Se supervisan los descriptores de archivo de este conjunto para comprobar si están listos para lectura. Un descriptor de archivo está listo para lectura si una operación de lectura no se bloqueará; en particular, un descriptor de archivo también está listo al alcanzar el final del archivo.
 
-: Después de que `select()` haya regresado, `readfds` será desbloqueado de todos los descriptores de archivos excepto para aquellos que estén listos para leer.
+: Después de que `select()` retorne, se eliminarán de `readfds` todos los descriptores de archivo salvo los que estén listos para lectura.
 
 `writefds`
 
-: Los descriptores de archivo en este conjunto se observan para ver si están listos para escribir. Un descriptor de archivos está listo para escribir si una operación de escritura no bloqueará. Sin embargo, incluso si un descriptor de archivo indica como writable, un gran escrito puede todavía bloquear.
+: Se supervisan los descriptores de archivo de este conjunto para comprobar si están listos para escritura. Un descriptor de archivo está listo para escritura si una operación de escritura no se bloqueará. Sin embargo, aunque un descriptor de archivo indique que admite escritura, una escritura grande podría bloquearse.
 
-: Después de que `select()` haya regresado, `writefds` será despejado de todos los descriptores de archivos excepto para aquellos que estén listos para escribir.
+: Después de que `select()` retorne, se eliminarán de `writefds` todos los descriptores de archivo salvo los que estén listos para escritura.
 
 `exceptfds`
 
-: Los descriptores de archivo en este conjunto se observan para "condiciones excepcionales". Para ejemplos de algunas condiciones excepcionales, vea la discusión de `POLLPRI` en `poll(2)`.
+: Se supervisan los descriptores de archivo de este conjunto en busca de «condiciones excepcionales». Para ejemplos de algunas condiciones excepcionales, véase la explicación de `POLLPRI` en `poll(2)`.
 
-: Después de que `select()` haya regresado, `exceptfds` será despejado de todos los descriptores de archivos excepto aquellos para los cuales se ha producido una condición excepcional.
+: Después de que `select()` retorne, se eliminarán de `exceptfds` todos los descriptores de archivo salvo aquellos en los que se haya producido una condición excepcional.
 
 `nfds`
 
-: Este argumento debe ser fijado al descriptor de ficheros más numerado en cualquiera de los tres sets, más 1. Los descriptores de fichero indicados en cada conjunto son revisados, hasta este límite (pero véase `BUGS`).
+: Este argumento debe establecerse al número más alto de descriptor de archivo de cualquiera de los tres conjuntos, más 1. Se comprueban los descriptores de archivo indicados en cada conjunto hasta ese límite (pero véase «Fallos»).
 
 `timeout`
 
-: El argumento `timeout` es una estructura `timeval` (mostrada abajo) que especifica el intervalo que `select()` debe bloquear esperando que un descriptor de archivo se prepare. La llamada bloqueará hasta:
+: El argumento `timeout` es una estructura `timeval` (que se muestra más adelante) que especifica el intervalo durante el que `select()` debe bloquearse esperando a que un descriptor de archivo esté listo. La llamada se bloqueará hasta que ocurra alguna de las siguientes circunstancias:
 
-•
+  - un descriptor de archivo está listo;
+  - un manejador de señal interrumpe la llamada; o
+  - expira el tiempo de espera.
 
-: un descriptor de archivos se hace listo;
+: Obsérvese que el intervalo `timeout` se redondeará hacia arriba a la granularidad del reloj del sistema, y los retrasos de planificación del núcleo pueden hacer que el intervalo de bloqueo se exceda en una pequeña cantidad.
 
-•
+: Si ambos campos de la estructura `timeval` son cero, `select()` retorna inmediatamente. (Esto es útil para el sondeo.)
 
-: la llamada es interrumpida por un manipulador de señal; o
-
-•
-
-: el tiempo de salida expira.
-
-: Tenga en cuenta que el intervalo `timeout` se redondeará hasta la granularidad del reloj del sistema, y los retrasos de programación del núcleo significan que el intervalo de bloqueo puede sobrecorrirse por una pequeña cantidad.
-
-: Si ambos campos de la estructura `timeval` son cero, entonces `select()` regresa inmediatamente. (Esto es útil para la votación.)
-
-: Si `timeout` se especifica como `NULL`, `select()` bloques esperando indefinidamente un descriptor de archivos para estar listo.
+: Si `timeout` se especifica como NULL, `select()` se bloquea indefinidamente esperando a que un descriptor de archivo esté listo.
 
 ### `pselect()`
 
-La llamada al sistema `pselect()` permite una aplicación para esperar con seguridad hasta que un descriptor de archivos se prepare o hasta que se detecte una señal.
+La llamada al sistema `pselect()` permite que una aplicación espere de forma segura hasta que un descriptor de archivo esté listo o se capture una señal.
 
-La operación de `select()` y `pselect()` es idéntica, aparte de estas tres diferencias:
+El funcionamiento de `select()` y `pselect()` es idéntico, salvo por estas tres diferencias:
 
-•
+- `select()` utiliza un tiempo de espera de tipo `struct timeval` (con segundos y microsegundos), mientras que `pselect()` utiliza un `struct timespec` (con segundos y nanosegundos).
+- `select()` puede actualizar el argumento `timeout` para indicar cuánto tiempo quedaba. `pselect()` no modifica este argumento.
+- `select()` no tiene argumento `sigmask` y se comporta como `pselect()` cuando se llama con `sigmask` igual a NULL.
 
-: `select()` utiliza un timeout que es un timeval de struct (con segundos y microsegundos), mientras que `pselect()` utiliza una especie de tiempo de struct (con segundos y nanosegundos).
+`sigmask` es un puntero a una máscara de señales (véase `sigprocmask(2)`); si no es NULL, `pselect()` sustituye primero la máscara de señales actual por aquella a la que apunta `sigmask`, después realiza la operación «select» y, finalmente, restaura la máscara de señales original. (Si `sigmask` es NULL, la máscara de señales no se modifica durante la llamada a `pselect()`.)
 
-•
-
-: `select()` puede actualizar el argumento `timeout` para indicar cuánto tiempo se quedó. `pselect()` no cambia este argumento.
-
-•
-
-: `select()` no tiene argumento `sigmask`, y se comporta como `pselect()` llamado con `NULL` `sigmask`.
-
-`sigmask` es un puntero a una máscara de señal (ver `sigprocmask(2)`); si no es `NULL`, entonces `pselect()` reemplaza primero la máscara de señal actual por el apuntado por `sigmask`, entonces hace la función "seleccionar" y luego restaura la máscara de señal original. (Si `sigmask` es `NULL`, la máscara de señal no se modifica durante la llamada `pselect()`.)
-
-Aparte de la diferencia en la precisión del argumento `timeout`, la siguiente llamada `pselect()`:
+Aparte de la diferencia de precisión del argumento `timeout`, la siguiente llamada a `pselect()`:
 
 ```
 ready = pselect(nfds, &readfds, &writefds, &exceptfds,
@@ -168,7 +152,7 @@ ready = pselect(nfds, &readfds, &writefds, &exceptfds,
                 timeout, &sigmask);
 ```
 
-es equivalente a `atomically` ejecutando las siguientes llamadas:
+equivale a ejecutar *atómicamente* las siguientes llamadas:
 
 ```
 sigset_t origmask;
@@ -177,11 +161,11 @@ ready = select(nfds, &readfds, &writefds, &exceptfds, timeout);
 pthread_sigmask(SIG_SETMASK, &origmask, NULL);
 ```
 
-La razón por la que se necesita `pselect()` es que si se quiere esperar una señal o un descriptor de archivos para estar listo, entonces se necesita una prueba atómica para prevenir las condiciones de carrera. (Suponga que el manipulador de la señal establece un indicador global y devuelve. Luego una prueba de esta indicador global seguido de una llamada de `select()` podría colgar indefinidamente si la señal llegó justo después de la prueba, pero justo antes de la llamada. Por el contrario, `pselect()` permite una a las primeras señales de bloque, manejar las señales que han llegado, luego llamar `pselect()` con el `sigmask` deseado, evitando la carrera.)
+Se necesita `pselect()` porque, si se quiere esperar a que llegue una señal o a que un descriptor de archivo esté listo, se necesita una comprobación atómica para evitar condiciones de carrera. (Supóngase que el manejador de señales establece un indicador global y retorna. Una comprobación posterior de ese indicador global seguida de una llamada a `select()` podría quedar bloqueada indefinidamente si la señal llegase justo después de la comprobación, pero justo antes de la llamada. En cambio, `pselect()` permite bloquear primero las señales, procesar las señales que hayan llegado y después llamar a `pselect()` con la `sigmask` deseada, evitando la condición de carrera.)
 
-### El tiempo fuera
+### El tiempo de espera
 
-El argumento `timeout` para `select()` es una estructura del siguiente tipo:
+El argumento `timeout` de `select()` es una estructura del siguiente tipo:
 
 ```
 struct timeval {
@@ -192,83 +176,83 @@ struct timeval {
 };
 ```
 
-El argumento correspondiente para `pselect()` es una estructura `timespec(3)`.
+El argumento correspondiente de `pselect()` es una estructura `timespec(3)`.
 
-En Linux, `select()` Modifica `timeout` para reflejar la cantidad de tiempo que no durmió; la mayoría de las demás implementaciones no hacen esto. (`POSIX.1` permite o bien comportamiento.) Esto causa problemas tanto cuando el código Linux que lee `timeout` se porta a otros sistemas operativos, y cuando el código se porta a Linux que reutiliza un timeval de struct para múltiples `select()`s en un bucle sin reinicializarlo. Considerar `timeout` para ser indefinido después `select()` regresa.
+En Linux, `select()` modifica `timeout` para reflejar la cantidad de tiempo durante la que no se ha dormido (el tiempo de espera restante); la mayoría de las demás implementaciones no lo hacen. (POSIX.1 permite cualquiera de los dos comportamientos.) Esto causa problemas tanto cuando se porta a otros sistemas operativos código de Linux que lee `timeout` como cuando se porta a Linux código que reutiliza un `struct timeval` en varias llamadas a `select()` dentro de un bucle sin reinicializarlo. Considérese `timeout` indefinido después de que `select()` retorne.
 
 ## Valor de retorno
 
-En caso de éxito, `select()` y `pselect()` devuelven el número de descriptores de ficheros contenidos en los tres conjuntos descriptores devueltos (es decir, el número total de bits que se establecen en `readfds`, `writefds`, `exceptfds`).El valor de retorno puede ser cero si el tiempo de salida expirado antes de que cualquier descriptor de archivo se haya preparado.
+En caso de éxito, `select()` y `pselect()` devuelven el número de descriptores de archivo contenidos en los tres conjuntos de descriptores devueltos (es decir, el número total de bits establecidos en `readfds`, `writefds` y `exceptfds`). El valor de retorno puede ser cero si el tiempo de espera expiró antes de que algún descriptor de archivo estuviera listo.
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error; los conjuntos descriptores de archivos no están modificados, y `timeout` se convierte en undefinido.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error; los conjuntos de descriptores de archivo no se modifican, y `timeout` queda indefinido.
 
 ## Errores
 
 `EBADF`
 
-: Un descriptor de archivos inválido fue dado en uno de los conjuntos. (Quizás un descriptor de archivo que ya estaba cerrado, o uno en el que se ha producido un error.) Sin embargo, vea `BUGS`.
+: Se especificó un descriptor de archivo no válido en alguno de los conjuntos. (Quizá un descriptor de archivo que ya estaba cerrado o uno en el que se ha producido un error.) Sin embargo, véase «Fallos».
 
 `EINTR`
 
-: Una señal fue captada; ver `signal(7)`.
+: Se capturó una señal; véase `signal(7)`.
 
 `EINVAL`
 
-: `nfds` es negativa o supera el límite de recursos `RLIMIT_NOFILE` (ver `getrlimit(2)`).
+: `nfds` es negativo o supera el límite de recursos `RLIMIT_NOFILE` (véase `getrlimit(2)`).
 
 `EINVAL`
 
-: El valor contenido en `timeout` es inválido.
+: El valor contenido en `timeout` no es válido.
 
 `ENOMEM`
 
-: Incapaz de asignar memoria para tablas internas.
+: No ha sido posible reservar memoria para las tablas internas.
 
 ## Versiones
 
-En algunos otros sistemas `UNIX`, `select()` puede fallar con el error `EAGAIN` si el sistema no asigna recursos internos del kernel, en lugar de `ENOMEM` como Linux. `POSIX` especifica este error para `poll(2)`, pero no para `select()`. Los programas portátiles pueden desear comprobar para `EAGAIN` y bucle, al igual que con `EINTR`.
+En algunos otros sistemas UNIX, `select()` puede fallar con el error `EAGAIN` si el sistema no consigue reservar recursos internos del núcleo, en lugar de devolver `ENOMEM`, como hace Linux. POSIX especifica este error para `poll(2)`, pero no para `select()`. Los programas portables podrían comprobar si se produce `EAGAIN` y repetir la llamada en un bucle, al igual que con `EINTR`.
 
 ## Estándares
 
-`POSIX.1`-2024.
+POSIX.1-2024.
 
 ## Historia
 
 `select()`
 
-: `POSIX.1`-2001, 4.4BSD (primero aparecido en 4.2BSD).
+: POSIX.1-2001, 4.4BSD (apareció por primera vez en 4.2BSD).
 
-: Generalmente portátil a / desde sistemas no-`BSD` que apoyan clones de la capa `BSD` socket (incluyendo variantes del sistema V). Sin embargo, tenga en cuenta que la variante del sistema V normalmente establece la variable de tiempo antes de regresar, pero la variante `BSD` no lo hace.
+: Generalmente puede portarse desde y hacia sistemas que no sean BSD pero que admitan clones de la capa de sockets de BSD (incluidas las variantes de System V). Obsérvese, sin embargo, que la variante de System V suele establecer la variable del tiempo de espera antes de retornar, pero la variante de BSD no lo hace.
 
 `pselect()`
 
-: Linux 2.6.16. `POSIX`.1g, `POSIX.1`-2001.
+: Linux 2.6.16. POSIX.1g, POSIX.1-2001.
 
-: Antes de esto, fue emulado en glibc (pero ver `BUGS`).
+: Antes de ello, se emulaba en glibc (pero véase «Fallos»).
 
 `fd_set`
 
-: `POSIX.1`-2001.
+: POSIX.1-2001.
 
 ## Notas
 
-El encabezado siguiente también proporciona el tipo `fd_set`: `<sys/time.h>`.
+El siguiente archivo de cabecera también proporciona el tipo `fd_set`: `<sys/time.h>`.
 
-Un `fd_set` es un buffer de tamaño fijo. Ejecutar `FD_CLR()` o `FD_SET()` con un valor de `fd` que es negativo o es igual o mayor a `FD_SETSIZE` resultará en un comportamiento indefinido. Además, `POSIX` requiere `fd` ser un descriptor de archivos válido.
+Un `fd_set` es un búfer de tamaño fijo. Ejecutar `FD_CLR()` o `FD_SET()` con un valor de `fd` negativo, igual o mayor que `FD_SETSIZE`, provoca un comportamiento indefinido. Además, POSIX requiere que `fd` sea un descriptor de archivo válido.
 
-La operación de `select()` y `pselect()` no se ve afectada por el indicador `O_NONBLOCK`.
+El funcionamiento de `select()` y `pselect()` no se ve afectado por el indicador `O_NONBLOCK`.
 
-### El truco de auto-pipa
+### La técnica de la autotubería (self-pipe trick)
 
-En sistemas que carecen de `pselect()`, confiable (y más portátil) se puede conseguir el atraque de señal utilizando el truco de auto-pipe. En esta técnica, un manipulador de señal escribe un byte a una tubería cuyo otro extremo es monitoreado por `select()` en el programa principal. (Para evitar posiblemente bloquear al escribir a una tubería que puede estar llena o leer desde una tubería que puede ser vacía, no se bloquea I/O se utiliza al leer y escribir la tubería).
+En los sistemas que carecen de `pselect()`, puede lograrse una captura fiable de señales (y más portable) mediante la técnica de la autotubería. En esta técnica, un manejador de señales escribe un byte en una tubería cuyo otro extremo supervisa `select()` en el programa principal. (Para evitar un posible bloqueo al escribir en una tubería que puede estar llena, o al leer de una tubería que puede estar vacía, se utiliza E/S no bloqueante al leer de la tubería y escribir en ella.)
 
-### Emular `usleep(3)`
+### Emulación de `usleep(3)`
 
-Antes de la llegada de `usleep(3)`, algún código empleaba una llamada a `select()` con los tres sets vacíos, `nfds` cero, y un no-`NULL` `timeout` como una manera bastante portátil de dormir con precisión de subsegundo.
+Antes de la aparición de `usleep(3)`, había código que utilizaba una llamada a `select()` con los tres conjuntos vacíos, `nfds` igual a cero y `timeout` distinto de NULL como una forma bastante portable de dormir con precisión inferior a un segundo.
 
-### Correspondencia entre las notificaciones `select()` y `poll()`
+### Correspondencia entre las notificaciones de `select()` y `poll()`
 
-Dentro de la fuente del núcleo Linux, encontramos las siguientes definiciones que muestran la correspondencia entre las notificaciones legibles, de carácter obligatorio y de condiciones excepcionales de `select()` y las notificaciones de eventos proporcionadas por `poll(2)` y `epoll(7)`:
+En el código fuente del núcleo Linux se encuentran las siguientes definiciones, que muestran la correspondencia entre las notificaciones de lectura posible, escritura posible y condición excepcional de `select()` y las notificaciones de sucesos proporcionadas por `poll(2)` y `epoll(7)`:
 
 ```
 #define POLLIN_SET  (EPOLLRDNORM | EPOLLRDBAND | EPOLLIN |
@@ -286,19 +270,19 @@ Dentro de la fuente del núcleo Linux, encontramos las siguientes definiciones q
                    /* Exceptional condition */
 ```
 
-### Aplicaciones multiteadas
+### Aplicaciones multihilo
 
-Si un descriptor de archivo que está siendo monitorizado por `select()` está cerrado en otro hilo, el resultado no es especificado. En algunos sistemas `UNIX`, `select()` desbloquea y devuelve, con una indicación de que el descriptor de archivo está listo (una operación posterior I/O probablemente fallará con un error, a menos que otro proceso vuelva a abrir el descriptor de archivo entre el tiempo `select()` devuelto y la operación I/O se realiza). En Linux (y algunos otros sistemas), cerrar el descriptor de archivos en otro hilo no tiene efecto en `select()`. En resumen, cualquier aplicación que se base en un comportamiento particular en este escenario debe ser considerada buggy.
+Si se cierra en otro hilo un descriptor de archivo que está supervisando `select()`, el resultado no está especificado. En algunos sistemas UNIX, `select()` se desbloquea y retorna indicando que el descriptor de archivo está listo (una operación de E/S posterior probablemente fallará con un error, salvo que otro proceso reabra el descriptor de archivo entre el momento en que `select()` retornó y el momento en que se realiza la operación de E/S). En Linux (y algunos otros sistemas), cerrar el descriptor de archivo en otro hilo no tiene efecto sobre `select()`. En resumen, cualquier aplicación que dependa de un comportamiento concreto en este supuesto debe considerarse defectuosa.
 
-### Diferencias de biblioteca/canal C
+### Diferencias entre la biblioteca C y el núcleo
 
-El kernel de Linux permite conjuntos descriptores de archivos de tamaño arbitrario, determinando la longitud de los conjuntos a ser verificados desde el valor de `nfds`. Sin embargo, en la implementación de glibc, el tipo `fd_set` se fija en tamaño. Vea también `BUGS`.
+El núcleo Linux permite conjuntos de descriptores de archivo de tamaño arbitrario y determina la longitud de los conjuntos que se van a comprobar a partir del valor de `nfds`. Sin embargo, en la implementación de glibc, el tipo `fd_set` tiene un tamaño fijo. Véase también «Fallos».
 
-La interfaz `pselect()` descrita en esta página se implementa por glibc. La llamada al sistema Linux subyacente se llama `pselect6()`. Esta llamada al sistema tiene un comportamiento algo diferente de la función de envoltura glibc.
+La interfaz `pselect()` descrita en esta página está implementada por glibc. La llamada al sistema Linux subyacente se denomina `pselect6()`. Esta llamada al sistema tiene un comportamiento algo distinto del de la función envoltorio de glibc.
 
-La llamada al sistema Linux `pselect6()` modifica su argumento `timeout`. Sin embargo, la función de envoltura glibc oculta este comportamiento utilizando una variable local para el argumento de timeout que se transmite a la llamada al sistema. Por lo tanto, la función glibc `pselect()` no modifica su argumento `timeout`; este es el comportamiento requerido por `POSIX.1`-2001.
+La llamada al sistema Linux `pselect6()` modifica su argumento `timeout`. Sin embargo, la función envoltorio de glibc oculta este comportamiento utilizando una variable local como argumento de tiempo de espera que se pasa a la llamada al sistema. Por tanto, la función `pselect()` de glibc no modifica su argumento `timeout`; este es el comportamiento que exige POSIX.1-2001.
 
-El argumento final de la llamada al sistema `pselect6()` no es un *`sigset_t` ** puntero, sino que es en cambio una estructura de la forma:
+El último argumento de la llamada al sistema `pselect6()` no es un puntero `sigset_t *`, sino una estructura de la siguiente forma:
 
 ```
 struct {
@@ -311,27 +295,27 @@ struct {
 };
 ```
 
-Esto permite que el sistema llame para obtener tanto un puntero al conjunto de señales y su tamaño, al tiempo que permite que la mayoría de las arquitecturas apoyen un máximo de 6 argumentos a una llamada al sistema. Vea `sigprocmask(2)` para una discusión de la diferencia entre el núcleo y la noción de libc del conjunto de señales.
+Esto permite que la llamada al sistema obtenga tanto un puntero al conjunto de señales como su tamaño, teniendo en cuenta que la mayoría de las arquitecturas admiten como máximo seis argumentos en una llamada al sistema. Véase `sigprocmask(2)` para conocer la diferencia entre el concepto de conjunto de señales del núcleo y el de libc.
 
 ### Detalles históricos de glibc
 
-glibc 2.0 proporcionó una versión incorrecta de `pselect()` que no tomó un argumento `sigmask`.
+glibc 2.0 proporcionaba una versión incorrecta de `pselect()` que no aceptaba un argumento `sigmask`.
 
-Desde glibc 2.1 hasta glibc 2.2.1, se debe definir `_GNU_SOURCE` para obtener la declaración de `pselect()` desde `<sys/select.h>`.
+Desde glibc 2.1 hasta glibc 2.2.1, es necesario definir `_GNU_SOURCE` para obtener la declaración de `pselect()` de `<sys/select.h>`.
 
 ## Fallos
 
-`POSIX` permite una implementación para definir un límite superior, anunciado a través de la constante `FD_SETSIZE`, en la gama de descriptores de archivos que se pueden especificar en un conjunto descriptor de archivos. El kernel de Linux no impone límite fijo, pero la implementación glibc hace `fd_set` un tipo de tamaño fijo, con `FD_SETSIZE` definido como 1024, y los macros `FD_`*() que operan de acuerdo a ese límite. Para monitorear descriptores de archivos más grande que 1023, utilice `poll(2)` o `epoll(7)` en lugar.
+POSIX permite que una implementación defina un límite superior, anunciado mediante la constante `FD_SETSIZE`, para el intervalo de descriptores de archivo que pueden especificarse en un conjunto de descriptores de archivo. El núcleo Linux no impone un límite fijo, pero la implementación de glibc hace que `fd_set` sea un tipo de tamaño fijo, con `FD_SETSIZE` definido como 1024 y las macros `FD_*()` operando conforme a ese límite. Para supervisar descriptores de archivo mayores que 1023, utilícese `poll(2)` o `epoll(7)` en su lugar.
 
-La implementación de los argumentos `fd_set` como argumentos de valor-result es un error de diseño que se evita en `poll(2)` y `epoll(7)`.
+La implementación de los argumentos `fd_set` como argumentos de entrada y salida (value-result) es un error de diseño que se evita en `poll(2)` y `epoll(7)`.
 
-Según `POSIX`, `select()` debe comprobar todos los descriptores de archivos especificados en los tres conjuntos descriptores de archivos, hasta el límite `nfds-1`. Sin embargo, la implementación actual ignora cualquier descriptor de fichero en estos conjuntos que sea mayor que el número máximo de descriptor de archivo que el proceso actual tiene abierto. Según `POSIX`, cualquier descriptor de archivo especificado en uno de los conjuntos debe resultar en el error `EBADF`.
+Según POSIX, `select()` debe comprobar todos los descriptores de archivo especificados en los tres conjuntos de descriptores de archivo, hasta el límite `nfds-1`. Sin embargo, la implementación actual ignora cualquier descriptor de archivo de dichos conjuntos cuyo número sea mayor que el máximo número de descriptor de archivo que el proceso tenga abierto en ese momento. Según POSIX, cualquiera de esos descriptores de archivo que se especifique en alguno de los conjuntos debería provocar el error `EBADF`.
 
-Comenzando con glibc 2.1, glibc proporcionó una emulación de `pselect()` que se implementó utilizando `sigprocmask(2)` y `select()`. Esta implementación permaneció vulnerable a la condición de la raza misma que `pselect()` fue diseñado para prevenir. Las versiones modernas de glibc usan la llamada (gratis de raza) `pselect()` sistema en los núcleos donde se proporciona.
+A partir de glibc 2.1, glibc proporcionaba una emulación de `pselect()` implementada mediante `sigprocmask(2)` y `select()`. Esa implementación seguía siendo vulnerable precisamente a la condición de carrera que `pselect()` se diseñó para impedir. Las versiones modernas de glibc utilizan la llamada al sistema `pselect()` (sin esa condición de carrera) en los núcleos que la proporcionan.
 
-En Linux, `select()` puede reportar un descriptor de archivos socket como "listo para leer", mientras que sin embargo, un bloque de lectura posterior. Esto podría ocurrir por ejemplo cuando los datos han llegado pero al examinar tiene la suma de comprobación incorrecta y se descarta. Puede haber otras circunstancias en las que un descriptor de archivos se informa espuriosamente como listo. Por lo tanto, puede ser más seguro utilizar `O_NONBLOCK` en sockets que no debe bloquear.
+En Linux, `select()` puede indicar que un descriptor de archivo de socket está «listo para lectura», aunque una lectura posterior se bloquee. Esto puede suceder, por ejemplo, cuando han llegado datos, pero al examinarlos se comprueba que tienen una suma de comprobación incorrecta y se descartan. Puede haber otras circunstancias en las que se indique erróneamente que un descriptor de archivo está listo. Por tanto, puede ser más seguro utilizar `O_NONBLOCK` en los sockets que no deban bloquearse.
 
-En Linux, `select()` también modifica `timeout` si la llamada es interrumpida por un manipulador de señal (es decir, la devolución de error `EINTR`). Esto no está permitido por `POSIX.1`. La llamada al sistema Linux `pselect()` tiene el mismo comportamiento, pero el envoltorio glibc oculta este comportamiento copiando internamente el `timeout` a una variable local y pasando esa variable a la llamada al sistema.
+En Linux, `select()` también modifica `timeout` si un manejador de señales interrumpe la llamada (es decir, cuando retorna con el error `EINTR`). POSIX.1 no permite esto. La llamada al sistema Linux `pselect()` tiene el mismo comportamiento, pero el envoltorio de glibc lo oculta copiando internamente `timeout` a una variable local y pasando esa variable a la llamada al sistema.
 
 ## Ejemplos
 
@@ -388,4 +372,4 @@ main(void)
 
 `accept(2)`, `connect(2)`, `poll(2)`, `read(2)`, `recv(2)`, `restart_syscall(2)`, `send(2)`, `sigprocmask(2)`, `write(2)`, `timespec(3)`, `epoll(7)`, `time(7)`
 
-Para un tutorial con discusión y ejemplos, vea `select_tut(2)`.
+Para un tutorial con explicaciones y ejemplos, véase `select_tut(2)`.
