@@ -2,7 +2,7 @@
 
 > [Biblioteca española](../README.md) · [Cribado automatizado y correcciones previas](README.md) · [Método de incorporación](../metodo.md)
 
-**21-12-2026. El asistente ha cotejado íntegramente 460 de 501 páginas canónicas (91,82 %). Quedan 41 pendientes.** No equivale a aprobación humana, prueba de comportamiento de Linux 6.18.66 ni auditoría de seguridad. El porcentaje mide la cobertura de este cotejo documental por página; no acredita una certificación individual de equivalencia de cada frase ni ausencia absoluta de errores.
+**21-12-2026. El asistente ha cotejado íntegramente 461 de 501 páginas canónicas (92,02 %). Quedan 40 pendientes.** No equivale a aprobación humana, prueba de comportamiento de Linux 6.18.66 ni auditoría de seguridad. El porcentaje mide la cobertura de este cotejo documental por página; no acredita una certificación individual de equivalencia de cada frase ni ausencia absoluta de errores.
 
 ## Lotes publicados
 
@@ -86,6 +86,7 @@
 | [CD-20261221-076](cotejo-directo-076.md) | 1 | 456 | [Manifiesto SHA-256 y blobs](cotejo-directo-076.json) · [commit](https://github.com/DeRootty/maGNUx/commit/12e03aeb7421535aa62dfa6e98a743252f7e1782) |
 | [CD-20261221-077](cotejo-directo-077.md) | 1 | 457 | [Manifiesto SHA-256 y blobs](cotejo-directo-077.json) · [commit](https://github.com/DeRootty/maGNUx/commit/45e25f10a9b32b253c79089b06f8ac99d2d0a8e0) |
 | [CD-20261221-078](cotejo-directo-078.md) | 3 | 460 | [Manifiesto SHA-256 y blobs](cotejo-directo-078.json) |
+| [CD-20261221-079](cotejo-directo-079.md) | 1 | 461 | [Manifiesto SHA-256 y blobs](cotejo-directo-079.json) |
 
 ## Continuidad
 

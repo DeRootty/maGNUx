@@ -1,0 +1,50 @@
+{
+  "id": "CD-20261221-079",
+  "date": "2026-12-21",
+  "baseline_commit": "92a4dfef1a539c727248c47a8f0273f0bd343808",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 461,
+  "pending": 40,
+  "pages": [
+    {
+      "page": "readv",
+      "source_path": "man/man2/readv.2",
+      "source_sha256": "c993221abe0100b8bf5c8efb56f5653da60285999e2a1d9c0b89f28dfc9ca143",
+      "source_git_blob": "26293219238ff51329f857d29ad2b5d66417c1e6",
+      "previous_sha256": "9ab19410e6c52e3a5ae8d21d296503c1cfdb4515bdfb8f83c56dfe204fc85593",
+      "previous_git_blob": "00dda91da0a4863d4e17cf3314eb301384a585e6",
+      "translation_sha256": "d843772e187340c80aa83aa1494e40010e3d96f4e1288dd87dfd99d20a2604f2",
+      "translation_git_blob": "e69f427a7d6affce7b21796283c02f1ef9aebc18",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "VERSIONS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "BUGS",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "preadv() and pwritev()",
+        "preadv2() and pwritev2()",
+        "C library/kernel differences",
+        "Historical C library/kernel differences"
+      ],
+      "source_pre_blocks": 6,
+      "translation_literal_blocks": 6,
+      "literal_blocks_check": "Los seis bloques literales del borrador se conservaron íntegros y se cotejaron con el roff (prototipos, macros y ejemplo).",
+      "changed": true,
+      "correction_id": "CD-20261221-079-01",
+      "discrepancy": "El borrador deformaba los conceptos scatter/gather, los requisitos de macros de prueba y de posicionamiento, el sondeo del dispositivo y la semántica por escritura de los indicadores RWF_*. En RWF_NOWAIT introducía un retorno inexistente; en RWF_ATOMIC mezclaba una afirmación de permiso con la prohibición del desplazamiento de 48 KiB, y desfiguraba el significado de torn-write protection. En RWF_DONTCACHE perdía el sentido de la retirada de caché y de writeback. También deterioraba la signatura ABI directa y la historia de los envoltorios de glibc.",
+      "correction": "Se restituyeron los seis prototipos, entrada dispersa y salida agrupada, orden de matriz, atomicidad respecto a otros procesos/hilos, los desplazamientos y sus actualizaciones, los ocho indicadores y sus límites, los dos casos de retorno de RWF_NOWAIT, la alineación natural, límites y protección ante fallos de RWF_ATOMIC, las garantías y excepciones de RWF_DONTCACHE, las cinco entradas de error, los dos argumentos de ABI cruda, los estándares, la historia, límites de IOV_MAX, el fallo de Linux 5.9/5.10 y el ejemplo. Se conservaron los seis bloques literales sin alteración; se mantuvo el roff original, con comentarios históricos y atribuciones."
+    }
+  ]
+}
