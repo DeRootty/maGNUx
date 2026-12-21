@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/statfs.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo completo por asistente, 21-12-2026 (CD-20261221-098). Revisión semántica humana pendiente.** Traducción inicial automática del 17-12-2026; cotejada y rectificada frente al original roff, conservando los bloques literales. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original. [Registro del cotejo](auditoria-semantica/cotejo-directo-098.md).
 
 Autoría: Copyright 2003, Andries E. Brouwer <aeb@cwi.nl>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/statfs.2`; SHA-256 `174521dd80181470d752bde78d77dcc98f1
 
 ## Nombre
 
-`statfs, fstatfs` - obtener estadísticas de sistemas de archivos
+`statfs`, `fstatfs` — obtener estadísticas de un sistema de archivos
 
 ## Biblioteca
 
@@ -27,11 +27,11 @@ int statfs(const char *path, struct statfs *buf);
 int fstatfs(int fd, struct statfs *buf);
 ```
 
-A menos que necesites el campo `f_type`, deberías usar la interfaz estándar `statvfs(3)` en su lugar.
+Salvo que se necesite el campo `f_type`, se debería utilizar en su lugar la interfaz estándar `statvfs(3)`.
 
 ## Descripción
 
-La llamada al sistema `statfs()` devuelve información sobre un sistema de archivos montado. `path` es el nombre de ruta de cualquier archivo dentro del sistema de archivos montado. `buf` es un puntero a una estructura `statfs` definida aproximadamente como sigue:
+La llamada al sistema `statfs()` devuelve información acerca de un sistema de archivos montado. `path` es la ruta de cualquier archivo dentro de dicho sistema de archivos. `buf` es un puntero a una estructura `statfs` definida aproximadamente como sigue:
 
 ```
 struct statfs {
@@ -161,73 +161,73 @@ XFS_SUPER_MAGIC       0x58465342
 _XIAFS_SUPER_MAGIC    0x012fd16d /* Linux 2.0 and earlier */
 ```
 
-La mayoría de estas constantes `MAGIC` se definen en `/usr/include/linux/magic.h`, y algunas se codifican en fuentes de núcleo.
+La mayoría de estas constantes MAGIC están definidas en `/usr/include/linux/magic.h` y algunas están incorporadas directamente en el código fuente del núcleo.
 
-El campo `f_flags` es una máscara de bits que indica opciones de montaje para el sistema de archivos. Contiene cero o más de los siguientes bits:
+El campo `f_flags` es una máscara de bits que indica las opciones de montaje del sistema de archivos. Contiene cero o más de los siguientes bits:
 
 `ST_MANDLOCK`
 
-: El bloqueo obligatorio está permitido en el sistema de archivos (ver `fcntl(2)`).
+: Se permite el bloqueo obligatorio en el sistema de archivos (véase `fcntl(2)`).
 
 `ST_NOATIME`
 
-: No actualice los tiempos de acceso; véase `mount(2)`.
+: No se actualizan las marcas temporales de acceso; véase `mount(2)`.
 
 `ST_NODEV`
 
-: Permitir el acceso a los archivos especiales del dispositivo en este sistema de archivos.
+: No se permite el acceso a los archivos especiales de dispositivo de este sistema de archivos.
 
 `ST_NODIRATIME`
 
-: No actualice los tiempos de acceso del directorio; ver `mount(2)`.
+: No se actualizan las marcas temporales de acceso a los directorios; véase `mount(2)`.
 
 `ST_NOEXEC`
 
-: La ejecución de programas está desapercibida en este sistema de archivos.
+: No se permite la ejecución de programas en este sistema de archivos.
 
 `ST_NOSUID`
 
-: Los bits set-user-ID y set-group-ID son ignorados por `exec(3)` para archivos ejecutables en este sistema de archivos
+: `exec(3)` ignora los bits set-user-ID y set-group-ID de los archivos ejecutables de este sistema de archivos.
 
 `ST_RDONLY`
 
-: Este sistema de archivos se monta solo lectura.
+: Este sistema de archivos está montado en modo de solo lectura.
 
 `ST_RELATIME`
 
-: Actualizar el tiempo en relación con mtime/ctime; ver `mount(2)`.
+: Se actualiza `atime` en relación con `mtime`/`ctime`; véase `mount(2)`.
 
 `ST_SYNCHRONOUS`
 
-: Los escritos se sincronizan inmediatamente con el sistema de archivos (ver la descripción de `O_SYNC` en `open(2)`).
+: Las escrituras se sincronizan inmediatamente con el sistema de archivos (véase la descripción de `O_SYNC` en `open(2)`).
 
 `ST_NOSYMFOLLOW` (desde Linux 5.10)
 
-: No se siguen los enlaces simbólicos cuando se resuelven los caminos; véase `mount(2)`.
+: No se siguen los enlaces simbólicos al resolver rutas; véase `mount(2)`.
 
-Nadie sabe qué se supone que `f_fsid` contiene (pero vea abajo).
+No se sabe con certeza qué debe contener `f_fsid` (pero véase más abajo).
 
-Los campos que no están definidos para un sistema de archivos en particular se fijan a 0.
+Los campos que no están definidos para un sistema de archivos concreto se establecen a 0.
 
-`fstatfs()` devuelve la misma información sobre un archivo abierto que se hace referencia por descriptor `fd`.
+`fstatfs()` devuelve la misma información acerca de un archivo abierto al que hace referencia el descriptor `fd`.
 
 ## Valor de retorno
 
-En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve cero. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
 `EACCES`
 
-: (`statfs()`) Se niega el permiso de búsqueda para un componente del prefijo de la ruta `path`. (Ver también `path_resolution(7)`.)
+: (`statfs()`) Se deniega el permiso de búsqueda para un componente del prefijo de `path`. (Véase también `path_resolution(7)`.)
 
 `EBADF`
 
-: (`fstatfs()`) `fd` no es un descriptor de fichero abierto válido.
+: (`fstatfs()`) `fd` no es un descriptor de archivo abierto válido.
 
 `EFAULT`
 
-: `buf` o `path` apunta a una dirección inválida.
+: `buf` o `path` apunta a una dirección no válida.
 
 `EINTR`
 
@@ -235,23 +235,23 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `EIO`
 
-: Se produjo un error de I/O mientras se leía del sistema de archivos.
+: Se produjo un error de E/S al leer del sistema de archivos.
 
 `ELOOP`
 
-: (`statfs()`) Se encontraron demasiados enlaces simbólicos en la traducción `path`.
+: (`statfs()`) Se encontraron demasiados enlaces simbólicos al resolver `path`.
 
 `ENAMETOOLONG`
 
-: (`statfs()`) `path` es demasiado largo.
+: (`statfs()`) `path` es demasiado larga.
 
 `ENOENT`
 
-: (`statfs()`) El archivo a que se refiere `path` no existe.
+: (`statfs()`) El archivo al que hace referencia `path` no existe.
 
 `ENOMEM`
 
-: La memoria del núcleo insuficiente estaba disponible.
+: No había suficiente memoria del núcleo disponible.
 
 `ENOSYS`
 
@@ -259,21 +259,21 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 
 `ENOTDIR`
 
-: (`statfs()`) Un componente del prefijo de ruta de `path` no es un directorio.
+: (`statfs()`) Un componente del prefijo de `path` no es un directorio.
 
 `EOVERFLOW`
 
-: Algunos valores eran demasiado grandes para ser representados en la estructura devuelta.
+: Algunos valores eran demasiado grandes para poder representarse en la estructura devuelta.
 
 ## Versiones
 
 ### El campo `f_fsid`
 
-Solaris, Irix y POSIX cuentan con una llamada al sistema `statvfs(2)` que devuelve una `struct statvfs` (definida en `<sys/statvfs.h>`) que contiene un `unsigned long f_fsid`. Linux, SunOS, HP-UX y 4.4BSD cuentan con `statfs()`, que devuelve una `struct statfs` (definida en `<sys/vfs.h>`) que contiene un `fsid_t f_fsid`, donde `fsid_t` se define como `struct { int val[2]; }`. Lo mismo sucede en FreeBSD, excepto que utiliza el archivo de cabecera `<sys/mount.h>`.
+Solaris, Irix y POSIX cuentan con una llamada al sistema `statvfs(2)` que devuelve una `struct statvfs` (definida en `<sys/statvfs.h>`), que contiene un campo `f_fsid` de tipo `unsigned long`. Linux, SunOS, HP-UX y 4.4BSD cuentan con una llamada al sistema `statfs()` que devuelve una `struct statfs` (definida en `<sys/vfs.h>`), que contiene un campo `f_fsid` de tipo `fsid_t`, donde `fsid_t` se define como `struct { int val[2]; }`. Lo mismo sucede en FreeBSD, excepto que utiliza el archivo de cabecera `<sys/mount.h>`.
 
-La idea general es que `f_fsid` contiene algunas cosas aleatorias tales que el par (`f_fsid`,`ino`) determina un archivo. Algunos sistemas operativos usan (una variación en) el número de dispositivo, o el número de dispositivo combinado con el tipo de sistema de archivos. Varios sistemas operativos restringen la entrega del `f_fsid` campo al superusuario solamente (y cero para usuarios no privilegiados), porque este campo se utiliza en la mangota del sistema de archivos cuando `NFS`- Exportado, y repartirlo es una preocupación de seguridad.
+La idea general es que `f_fsid` contiene ciertos datos aleatorios de modo que el par (`f_fsid`, `ino`) identifica unívocamente un archivo. Algunos sistemas operativos utilizan el número de dispositivo (o una variante del mismo), o el número de dispositivo combinado con el tipo de sistema de archivos. Varios sistemas operativos limitan la entrega del campo `f_fsid` únicamente al superusuario (y lo ponen a cero para los usuarios sin privilegios), porque se utiliza en el identificador de archivo (filehandle) del sistema de archivos cuando se exporta mediante NFS, y revelarlo plantea un problema de seguridad.
 
-Bajo algunos sistemas operativos, el `fsid` puede ser utilizado como el segundo argumento a la llamada al sistema `sysfs(2)`.
+En algunos sistemas operativos, `fsid` puede utilizarse como segundo argumento de la llamada al sistema `sysfs(2)`.
 
 ## Estándares
 
@@ -281,21 +281,21 @@ Linux.
 
 ## Historia
 
-El Linux `statfs()` fue inspirado por el 4.4BSD uno (pero no utilizan la misma estructura).
+La llamada `statfs()` de Linux se inspiró en la de 4.4BSD (aunque no utilizan la misma estructura).
 
-El Linux original `statfs()` y `fstatfs()` las llamadas al sistema no fueron diseñadas con tamaños de archivo extremadamente grandes en mente. Posteriormente, Linux 2.6 nuevo `statfs64()` y `fstatfs64()` sistema llama que emplea una nueva estructura, `statfs64`. La nueva estructura contiene los mismos campos que el original `statfs` estructura, pero los tamaños de los diversos campos se incrementan, para acomodar grandes tamaños de archivos. `statfs()` y `fstatfs()` Las funciones de encintado se ocupan transparentemente de las diferencias del núcleo.
+Las llamadas al sistema originales `statfs()` y `fstatfs()` de Linux no se diseñaron teniendo en cuenta archivos de tamaño extremadamente grande. Posteriormente, Linux 2.6 añadió las nuevas llamadas al sistema `statfs64()` y `fstatfs64()`, que emplean una nueva estructura, `statfs64`. La nueva estructura contiene los mismos campos que la estructura `statfs` original, pero se ha aumentado el tamaño de varios campos para admitir archivos de gran tamaño. Las funciones envoltorio `statfs()` y `fstatfs()` de glibc gestionan de forma transparente las diferencias del núcleo.
 
-`LSB` ha deprecatado las llamadas de la biblioteca `statfs()` y `fstatfs()` y nos dice que use `statvfs(3)` y `fstatvfs(3)` en lugar.
+LSB ha declarado obsoletas las llamadas de biblioteca `statfs()` y `fstatfs()` e indica que se utilicen en su lugar `statvfs(3)` y `fstatvfs(3)`.
 
 ## Notas
 
-El tipo `__fsword_t` utilizado para varios campos en la definición de estructura `statfs` es un tipo interno glibc, no destinado a uso público. Esto deja al programador en un poco de conundrum al intentar copiar o comparar estos campos a variables locales en un programa. Usar int no firmado para tales variables basta en la mayoría de los sistemas.
+El tipo `__fsword_t`, utilizado para varios campos de la definición de la estructura `statfs`, es un tipo interno de glibc que no está destinado al uso público. Esto plantea un dilema al programador cuando intenta copiar estos campos a variables locales de un programa o compararlos con ellas. Utilizar `unsigned int` para tales variables es suficiente en la mayoría de los sistemas.
 
-Algunos sistemas tienen solamente `<sys/vfs.h>`, otros sistemas también tienen `<sys/statfs.h>`, donde el primero incluye el último. Así que parece incluir el primero es la mejor opción.
+Algunos sistemas solo disponen de `<sys/vfs.h>`; otros disponen también de `<sys/statfs.h>`, y el primero incluye el segundo. Por ello, parece que incluir el primero es la mejor opción.
 
 ## Fallos
 
-Desde Linux 2.6.38 hasta e incluyendo Linux 3.1, `fstatfs()` falló con el error `ENOSYS` para descriptores de archivos creados por `pipe(2)`.
+Desde Linux 2.6.38 hasta Linux 3.1 inclusive, `fstatfs()` fallaba con el error `ENOSYS` para los descriptores de archivo creados mediante `pipe(2)`.
 
 ## Véase también
 
