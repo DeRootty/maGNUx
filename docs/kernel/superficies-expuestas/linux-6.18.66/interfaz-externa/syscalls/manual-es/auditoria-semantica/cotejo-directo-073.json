@@ -1,0 +1,78 @@
+{
+  "id": "CD-20261221-073",
+  "date": "2026-12-21",
+  "baseline_commit": "87671ae830753198ec967cf092ee5cd77f50fd2a",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 2,
+  "reviewed": 453,
+  "pending": 48,
+  "pages": [
+    {
+      "page": "msgctl",
+      "source_path": "man/man2/msgctl.2",
+      "source_sha256": "63eec54f561c4a9ada099b3e38449fdb4f29aa052eb19b0500425c5d0f5baec7",
+      "source_git_blob": "690ed9f8126c2c9251daf177d714104ae47d69ff",
+      "previous_sha256": "dffce6d07fdb34622a90bbc73afb484edcfcab66e0ab35b8e15ddf3e4bba3233",
+      "previous_git_blob": "b412501aa05f5e8580f037beec219e03c51a7e86",
+      "translation_sha256": "cb71f472ce7dc4fb09243f05d9e8788de1fe6d14dbf7c5bb2d7ad1b07b26ad10",
+      "translation_git_blob": "28fa787a7ee1e82041215cd1cf2790e381b24df4",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "SEE ALSO"
+      ],
+      "subsections": [],
+      "source_pre_blocks": 5,
+      "translation_literal_blocks": 5,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261221-073-01",
+      "discrepancy": "El borrador confundía tener permiso de lectura con «haber leído el permiso», traducía la conversión de tipo como «reparto» y presentaba la omisión de la comprobación de modo como falta de registro.",
+      "correction": "Se distinguieron índice e identificador, los nueve campos de msqid_ds, los campos de ipc_perm modificables y las siete operaciones. Se separaron las dos causas de EPERM y las capacidades CAP_IPC_OWNER, CAP_SYS_ADMIN y CAP_SYS_RESOURCE."
+    },
+    {
+      "page": "msgop",
+      "source_path": "man/man2/msgop.2",
+      "source_sha256": "5ffa78a074c46a7ad03cd0213cf0eb717627a51f3ae676bdcddde77ceae92daf",
+      "source_git_blob": "f3ef59fd12a258e452740d118a1a4d909a1080fc",
+      "previous_sha256": "64e8e4948f0e3ea1a8a9c100a5e96e3752b0b6a819e08743014646e5513d8118",
+      "previous_git_blob": "4788b9f199d3a767d4263d4e2a9aec007fb92e25",
+      "translation_sha256": "844ffa854eda63f33da38668f043025848458a2230a734a5ae669e54aaf4a0a9",
+      "translation_git_blob": "6dc523ff5634ab72d972449901843e27fc25fdc3",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "BUGS",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "msgsnd()",
+        "msgrcv()",
+        "Program source"
+      ],
+      "source_pre_blocks": 7,
+      "translation_literal_blocks": 7,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261221-073-02",
+      "discrepancy": "La versión provisional confundía el permiso de lectura con «leer el permiso», la memoria bloqueada con memoria «cerrada» y deformaba los tipos de puntero históricos. La selección por tipo o posición y las condiciones de espera requerían separar cada supuesto.",
+      "correction": "Se aclararon los dos límites de llenado, la selección por el menor tipo admisible, la copia sin extracción, el truncamiento y el efecto de las señales. Se contrastaron las siete entradas de error de envío, las once de recepción y el programa completo."
+    }
+  ]
+}

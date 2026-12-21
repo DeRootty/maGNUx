@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (21-12-2026)** [451 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 50 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (21-12-2026)** [453 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 48 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -132,9 +132,9 @@
 | [mprotect.2](mprotect.md) | [roff](original/mprotect.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [mq_getsetattr.2](mq_getsetattr.md) | [roff](original/mq_getsetattr.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [mremap.2](mremap.md) | [roff](original/mremap.2) | Cotejo directo completo por asistente, revisión humana pendiente |
-| [msgctl.2](msgctl.md) | [roff](original/msgctl.2) | Borrador automático íntegro |
+| [msgctl.2](msgctl.md) | [roff](original/msgctl.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [msgget.2](msgget.md) | [roff](original/msgget.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [msgop.2](msgop.md) | [roff](original/msgop.2) | Borrador íntegro; 3 pasajes corregidos en cotejo parcial |
+| [msgop.2](msgop.md) | [roff](original/msgop.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [msync.2](msync.md) | [roff](original/msync.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [nanosleep.2](nanosleep.md) | [roff](original/nanosleep.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [nfsservctl.2](nfsservctl.md) | [roff](original/nfsservctl.2) | Cotejo directo completo por asistente; revisión humana pendiente |

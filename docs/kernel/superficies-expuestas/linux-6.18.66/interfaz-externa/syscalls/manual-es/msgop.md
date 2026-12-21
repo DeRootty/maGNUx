@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/msgop.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 21-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-073.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Para decisiones de autorización o ABI deben consultarse el original y la interfaz del núcleo.
 
 Autoría: Copyright 1993, Giorgio Ciucci <giorgio@crcc.it>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/msgop.2`; SHA-256 `5ffa78a074c46a7ad03cd0213cf0eb717627
 
 ## Nombre
 
-`msgrcv, msgsnd` - Operaciones de cola de mensajes del Sistema V
+`msgrcv`, `msgsnd` — operaciones sobre colas de mensajes de System V
 
 ## Biblioteca
 
@@ -36,9 +36,9 @@ int msgsnd(size_t msgsz;
 
 ## Descripción
 
-Las llamadas `msgsnd()` y `msgrcv()` se utilizan para enviar mensajes y recibir mensajes desde una cola de mensajes del Sistema V. El proceso invocante debe tener permiso de escritura en la cola del mensaje para enviar un mensaje, y leer el permiso para recibir un mensaje.
+Las llamadas al sistema `msgsnd()` y `msgrcv()` permiten enviar mensajes a una cola de mensajes de System V y recibirlos de ella, respectivamente. El proceso llamante necesita permiso de escritura sobre la cola para enviar un mensaje y permiso de lectura para recibirlo.
 
-El argumento `msgp` es un puntero a una estructura definida por el callador de la siguiente forma general:
+`msgp` apunta a una estructura que define el llamante y que tiene la siguiente forma general.
 
 ```
 struct msgbuf {
@@ -49,233 +49,145 @@ struct msgbuf {
 };
 ```
 
-El campo `mtext` es un array (o otra estructura) cuyo tamaño es especificado por `msgsz`, un valor entero no negativo. Se permite mensajes de longitud cero (es decir, no `mtext` campo) El campo `mtype` debe tener un valor entero estrictamente positivo. Este valor se puede utilizar por el proceso de recepción para la selección de mensajes (ver la descripción de `msgrcv()` abajo).
+El campo `mtext` es una matriz u otra estructura cuyo tamaño se indica en `msgsz`, un entero no negativo. Se permiten mensajes de longitud cero, es decir, sin campo `mtext`. El campo `mtype` debe contener un entero estrictamente positivo. El proceso receptor puede utilizarlo para seleccionar mensajes (véase `msgrcv()` más adelante).
 
 ### `msgsnd()`
 
-La llamada al sistema `msgsnd()` anexa una copia del mensaje apuntado por `msgp` a la cola de mensajes cuyo identificador es especificado por `msqid`.
+`msgsnd()` añade al final de la cola identificada por `msqid` una copia del mensaje al que apunta `msgp`.
 
-Si hay espacio suficiente en la cola, `msgsnd()` tiene éxito inmediatamente. La capacidad de cola se rige por el campo `msg_qbytes` en la estructura de datos asociada para la cola de mensajes. Durante la creación de la cola este campo se inicializa a `MSGMNB` bytes, pero este límite se puede modificar utilizando `msgctl(2)`. Se considera que la cola de mensaje está llena si cualquiera de las siguientes condiciones es verdad:
+Si hay espacio suficiente en la cola, `msgsnd()` tiene éxito de inmediato. El campo `msg_qbytes` de la estructura de datos asociada a la cola determina su capacidad. Al crear la cola, este campo se inicializa a `MSGMNB` bytes. El límite se puede modificar con `msgctl(2)`.
 
-•
+Se considera que la cola está llena si se cumple cualquiera de estas condiciones.
 
-: Añadiendo un nuevo mensaje a la cola, el número total de bytes en la cola superaría el tamaño máximo de la cola (el campo `msg_qbytes`).
+- Al añadir el mensaje, el número total de bytes de la cola superaría el máximo indicado por `msg_qbytes`.
+- Al añadir el mensaje, el número total de mensajes de la cola superaría el valor de `msg_qbytes`. Esta comprobación evita que se introduzca un número ilimitado de mensajes de longitud cero. Aunque no contienen datos, consumen memoria bloqueada del núcleo.
 
-•
+Si falta espacio, `msgsnd()` se bloquea por omisión hasta que haya espacio disponible. Si `msgflg` incluye `IPC_NOWAIT`, la llamada falla de inmediato con `EAGAIN`.
 
-: Agregar otro mensaje a la cola haría que el número total de mensajes en la cola superase el tamaño máximo de la cola (el campo `msg_qbytes`). Este cheque es necesario para evitar que se coloque un número ilimitado de mensajes de cero longitud en la cola. Aunque tales mensajes no contienen datos, sin embargo consumen (cerrado) memoria del núcleo.
+Una llamada a `msgsnd()` que está bloqueada también puede fallar en los siguientes casos.
 
-Si el espacio insuficiente está disponible en la cola, entonces el comportamiento predeterminado de `msgsnd()` es bloquear hasta que el espacio esté disponible. Si `IPC_NOWAIT` se especifica en `msgflg`, entonces la llamada falla con el error `EAGAIN`.
+- Si se elimina la cola, `errno` toma el valor `EIDRM`.
+- Si el proceso captura una señal, `errno` toma el valor `EINTR`. Véase `signal(7)`. Cuando un manejador de señales interrumpe `msgsnd()`, la llamada nunca se reinicia automáticamente, con independencia de cómo se haya configurado `SA_RESTART` al instalar el manejador.
 
-Una llamada bloqueada `msgsnd()` también puede fallar si:
-
-•
-
-: la cola se retira, en cuyo caso la llamada al sistema falla con `errno` set a `EIDRM`; o
-
-•
-
-: se capta una señal, en cuyo caso la llamada al sistema falla con `errno` configurado a `EINTR`; véase `signal(7)`. (`msgsnd()` nunca se reinicia automáticamente después de ser interrumpida por un manipulador de señal, independientemente del ajuste de el indicador `SA_RESTART` al establecer un manipulador de señal.)
-
-Al completarse correctamente la operación, la estructura de datos de la cola de mensajes se actualiza de la manera siguiente:
-
-•
-
-: `msg_lspid` se establece en el proceso de identificación del proceso invocante.
-
-•
-
-: `msg_qnum` es incrementado por 1.
-
-•
-
-: `msg_stime` se establece a la hora actual.
+Tras un envío correcto, la estructura de datos de la cola registra en `msg_lspid` el identificador del proceso llamante, incrementa `msg_qnum` en 1 y asigna a `msg_stime` la hora actual.
 
 ### `msgrcv()`
 
-La llamada al sistema `msgrcv()` elimina un mensaje de la cola especificada por `msqid` y lo coloca en el búfer apuntado por `msgp`.
+`msgrcv()` retira un mensaje de la cola indicada por `msqid` y lo coloca en el búfer al que apunta `msgp`.
 
-El argumento `msgsz` especifica el tamaño máximo en bytes del miembro `mtext` de la estructura apuntada por `msgp`. Si el texto del mensaje es más largo que `msgsz`, el comportamiento depende de si se especificó `MSG_NOERROR` en `msgflg`. Si se especifica, el texto se trunca (y se pierde la parte truncada); si no se especifica, el mensaje no se elimina de la cola y la llamada al sistema falla, devuelve -1 y establece `errno` en `E2BIG`.
+`msgsz` especifica el tamaño máximo en bytes del miembro `mtext` de la estructura a la que apunta `msgp`. Si el texto del mensaje supera ese tamaño, la presencia de `MSG_NOERROR` en `msgflg` determina el resultado.
 
-A menos que `MSG_COPY` se especifique en `msgflg` (ver abajo), el argumento `msgtyp` especifica el tipo de mensaje solicitado, como sigue:
+- Con `MSG_NOERROR`, se trunca el texto del mensaje y se pierde la parte descartada.
+- Sin `MSG_NOERROR`, el mensaje permanece en la cola. La llamada falla, devuelve `-1` y establece `errno` en `E2BIG`.
 
-•
+Salvo que `msgflg` incluya `MSG_COPY` (véase más adelante), `msgtyp` indica el tipo de mensaje solicitado.
 
-: Si `msgtyp` es 0, entonces se lee el primer mensaje en la cola.
+| Valor de `msgtyp` | Mensaje seleccionado |
+|---|---|
+| `msgtyp == 0` | El primero de la cola. |
+| `msgtyp > 0` | El primero de tipo `msgtyp`. Si `msgflg` incluye `MSG_EXCEPT`, se lee el primero cuyo tipo sea distinto de `msgtyp`. |
+| `msgtyp < 0` | Se elige el tipo más bajo de entre los que no superen el valor absoluto de `msgtyp` y se lee el primer mensaje de ese tipo. |
 
-•
+`msgflg` es una máscara de bits que se construye combinando cero o más de los siguientes indicadores mediante la operación OR bit a bit (`|`).
 
-: Si `msgtyp` es mayor que 0, entonces se lee el primer mensaje en la cola del tipo `msgtyp`, a menos que `MSG_EXCEPT` se especifique en `msgflg`, en cuyo caso se leerá el primer mensaje en la cola del tipo no igual a `msgtyp`.
+**`IPC_NOWAIT`**
 
-•
+Si la cola no contiene ningún mensaje del tipo solicitado, la llamada vuelve de inmediato con un error y establece `errno` en `ENOMSG`.
 
-: Si `msgtyp` es menos que 0, entonces se leerá el primer mensaje en la cola con el tipo más bajo menos o igual al valor absoluto de `msgtyp`.
+**`MSG_COPY` (desde Linux 3.8)**
 
-El argumento `msgflg` es una máscara de bits construida por ORing juntos cero o más de las siguientes indicadores:
+Obtiene una copia del mensaje situado en la posición ordinal que indica `msgtyp` sin retirarlo de la cola. Las posiciones se numeran a partir de 0.
 
-`IPC_NOWAIT`
+Este indicador debe combinarse con `IPC_NOWAIT`. Si no hay un mensaje en la posición indicada, la llamada falla de inmediato con `ENOMSG`. No se pueden especificar a la vez `MSG_COPY` y `MSG_EXCEPT` en `msgflg`, pues dan interpretaciones incompatibles a `msgtyp`.
 
-: Regrese inmediatamente si no hay mensaje del tipo solicitado en la cola. La llamada al sistema falla con `errno` set a `ENOMSG`.
+`MSG_COPY` se añadió para implementar el mecanismo de creación de puntos de control y restauración del núcleo. Solo está disponible si el núcleo se compiló con la opción `CONFIG_CHECKPOINT_RESTORE`.
 
-`MSG_COPY` (desde Linux 3.8)
+**`MSG_EXCEPT`**
 
-: Nodestructivamente busque una copia del mensaje en la posición ordinal en la cola especificada por `msgtyp` (los mensajes se consideran numerados a partir de 0).
+Con `msgtyp` mayor que 0, permite leer el primer mensaje de la cola cuyo tipo sea distinto de `msgtyp`.
 
-: Esta indicador debe especificarse junto con `IPC_NOWAIT`, con el resultado de que, si no hay mensaje disponible en la posición dada, la llamada falla inmediatamente con el error `ENOMSG`. Debido a que alteran el significado de `msgtyp` en formas ortogonales, `MSG_COPY` y `MSG_EXCEPT` no se pueden especificar ambos en `msgflg`.
+**`MSG_NOERROR`**
 
-: La indicador `MSG_COPY` se agregó para la implementación de la instalación de la restauración del núcleo de control y sólo está disponible si el núcleo fue construido con la opción `CONFIG_CHECKPOINT_RESTORE`.
+Trunca el texto del mensaje si supera los `msgsz` bytes.
 
-`MSG_EXCEPT`
+Si no hay ningún mensaje del tipo solicitado y `msgflg` no incluye `IPC_NOWAIT`, el proceso llamante queda bloqueado hasta que se dé alguna de estas circunstancias.
 
-: Utilizado con `msgtyp` mayor que 0 para leer el primer mensaje en la cola con el tipo de mensaje que difiere de `msgtyp`.
+- Se añade a la cola un mensaje del tipo solicitado.
+- Se elimina la cola del sistema. La llamada falla y establece `errno` en `EIDRM`.
+- El proceso captura una señal. La llamada falla y establece `errno` en `EINTR`. Cuando un manejador de señales interrumpe `msgrcv()`, la llamada nunca se reinicia automáticamente, con independencia de cómo se haya configurado `SA_RESTART` al instalar el manejador.
 
-`MSG_NOERROR`
+Tras una recepción correcta, la estructura de datos de la cola registra en `msg_lrpid` el identificador del proceso llamante, decrementa `msg_qnum` en 1 y asigna a `msg_rtime` la hora actual.
 
-: Para truncar el texto del mensaje si es más largo que `msgsz` bytes.
-
-Si no hay ningún mensaje del tipo solicitado y `IPC_NOWAIT` no se especifica en `msgflg`, el proceso invocante se bloquea hasta que se produzca una de las siguientes condiciones:
-
-•
-
-: En la cola se coloca un mensaje del tipo deseado.
-
-•
-
-: La cola de mensajes se retira del sistema. En este caso, la llamada al sistema falla con `errno` set a `EIDRM`.
-
-•
-
-: El proceso invocante capta una señal. En este caso, la llamada al sistema falla con `errno` set a `EINTR`. (`msgrcv()` nunca se reinicia automáticamente después de ser interrumpida por un manipulador de señal, independientemente de la configuración de el indicador `SA_RESTART` al establecer un manipulador de señal.)
-
-Al completarse correctamente la operación, la estructura de datos de la cola de mensajes se actualiza de la manera siguiente:
-
-: `msg_lrpid` se establece en el proceso de identificación del proceso invocante.
-
-: `msg_qnum` es decrementado por 1.
-
-: `msg_rtime` se establece a la hora actual.
+> **Nota de cotejo.** El original describe aquí la recepción que retira un mensaje. La ruta de `MSG_COPY` en Linux 6.18.66 devuelve una copia sin actualizar esos campos. Véase el [contraste con el código del núcleo](auditoria-semantica/cotejo-directo-073.md#selección-y-copia-de-mensajes).
 
 ## Valor de retorno
 
-En caso de éxito, `msgsnd()` devuelve 0 y `msgrcv()` devuelve el número de bytes copiados en el array `mtext`. En el fallo, ambas funciones vuelven -1 y se establece `errno` para indicar el error.
+En caso de éxito, `msgsnd()` devuelve 0 y `msgrcv()` devuelve el número de bytes que se han copiado efectivamente en `mtext`. En caso de error, ambas funciones devuelven `-1` y establecen `errno` para indicar la causa.
 
 ## Errores
 
-`msgsnd()` puede fallar con los siguientes errores:
+**Errores de `msgsnd()`**
 
-`EACCES`
+| Error | Causa |
+|---|---|
+| `EACCES` | El proceso llamante carece de permiso de escritura sobre la cola y de la capacidad `CAP_IPC_OWNER` en el espacio de nombres de usuario que rige su espacio de nombres IPC. |
+| `EAGAIN` | El límite `msg_qbytes` impide enviar el mensaje y `msgflg` incluye `IPC_NOWAIT`. |
+| `EFAULT` | La dirección a la que apunta `msgp` es inaccesible. |
+| `EIDRM` | Se eliminó la cola de mensajes. |
+| `EINTR` | El proceso capturó una señal mientras esperaba a que hubiera espacio en la cola llena. |
+| `EINVAL` | El valor de `msqid` no es válido, `mtype` no es positivo o `msgsz` está fuera del intervalo permitido (es menor que 0 o mayor que el valor del sistema `MSGMAX`). |
+| `ENOMEM` | El sistema no tiene memoria suficiente para copiar el mensaje al que apunta `msgp`. |
 
-: El proceso invocante no tiene permiso de escribir en la cola de mensajes, y no tiene la capacidad `CAP_IPC_OWNER` en el espacio de nombres de usuario que gobierna su `IPC` namespace.
+**Errores de `msgrcv()`**
 
-`EAGAIN`
+| Error | Causa |
+|---|---|
+| `E2BIG` | El texto del mensaje supera los `msgsz` bytes y `msgflg` no incluye `MSG_NOERROR`. |
+| `EACCES` | El proceso llamante carece de permiso de lectura sobre la cola y de la capacidad `CAP_IPC_OWNER` en el espacio de nombres de usuario que rige su espacio de nombres IPC. |
+| `EFAULT` | La dirección a la que apunta `msgp` es inaccesible. |
+| `EIDRM` | Se eliminó la cola mientras el proceso esperaba recibir un mensaje. |
+| `EINTR` | El proceso capturó una señal mientras esperaba recibir un mensaje. Véase `signal(7)`. |
+| `EINVAL` | El valor de `msqid` no era válido o `msgsz` era menor que 0. |
+| `EINVAL` (desde Linux 3.14) | `msgflg` incluía `MSG_COPY` sin `IPC_NOWAIT`. |
+| `EINVAL` (desde Linux 3.14) | `msgflg` incluía a la vez `MSG_COPY` y `MSG_EXCEPT`. |
+| `ENOMSG` | `msgflg` incluía `IPC_NOWAIT` y la cola no contenía mensajes del tipo solicitado. |
+| `ENOMSG` | `msgflg` incluía `IPC_NOWAIT` y `MSG_COPY` y la cola contenía menos de `msgtyp` mensajes. |
+| `ENOSYS` (desde Linux 3.8) | `msgflg` incluía `MSG_COPY` e `IPC_NOWAIT` y el núcleo se configuró sin `CONFIG_CHECKPOINT_RESTORE`. |
 
-: El mensaje no se puede enviar debido al límite `msg_qbytes` para la cola y `IPC_NOWAIT` fue especificado en `msgflg`.
-
-`EFAULT`
-
-: La dirección señalada por `msgp` no es accesible.
-
-`EIDRM`
-
-: La cola del mensaje fue eliminada.
-
-`EINTR`
-
-: Dormir en una condición de cola de mensaje completo, el proceso cogió una señal.
-
-`EINVAL`
-
-: Valor inválido `msqid`, o valor no positivo `mtype`, o valor inválido `msgsz` (menos que 0 o mayor que el valor del sistema `MSGMAX`).
-
-`ENOMEM`
-
-: El sistema no tiene suficiente memoria para hacer una copia del mensaje apuntado por `msgp`.
-
-`msgrcv()` puede fallar con los siguientes errores:
-
-`E2BIG`
-
-: La longitud de texto del mensaje es mayor que `msgsz` y `MSG_NOERROR` no se especifica en `msgflg`.
-
-`EACCES`
-
-: El proceso invocante no tiene permiso de lectura en la cola de mensajes, y no tiene la capacidad `CAP_IPC_OWNER` en el espacio de nombres de usuario que gobierna su `IPC` namespace.
-
-`EFAULT`
-
-: La dirección señalada por `msgp` no es accesible.
-
-`EIDRM`
-
-: Mientras el proceso estaba durmiendo para recibir un mensaje, la cola del mensaje fue eliminada.
-
-`EINTR`
-
-: Mientras el proceso estaba durmiendo para recibir un mensaje, el proceso captó una señal; véase `signal(7)`.
-
-`EINVAL`
-
-: `msqid` era inválido, o `msgsz` era menos que 0.
-
-`EINVAL` (desde Linux 3.14)
-
-: `msgflg` especificó `MSG_COPY`, pero no `IPC_NOWAIT`.
-
-`EINVAL` (desde Linux 3.14)
-
-: `msgflg` especificó tanto `MSG_COPY` como `MSG_EXCEPT`.
-
-`ENOMSG`
-
-: `IPC_NOWAIT` fue especificado en `msgflg` y no existía ningún mensaje del tipo solicitado en la cola del mensaje.
-
-`ENOMSG`
-
-: `IPC_NOWAIT` y `MSG_COPY` fueron especificados en `msgflg` y la cola contiene menos de `msgtyp` mensajes.
-
-`ENOSYS` (desde Linux 3.8)
-
-: Tanto `MSG_COPY` como `IPC_NOWAIT` fueron especificados en `msgflg`, y este kernel fue configurado sin `CONFIG_CHECKPOINT_RESTORE`.
+> **Nota de cotejo.** La segunda entrada de `ENOMSG` conserva la desigualdad del original. Como la numeración empieza en cero, con `N` mensajes tampoco existe la posición `N`. Véase el [informe del lote](auditoria-semantica/cotejo-directo-073.md#selección-y-copia-de-mensajes).
 
 ## Estándares
 
-`POSIX.1`-2024 `XSI`.
+POSIX.1-2024 XSI.
 
-Las indicadores `MSG_EXCEPT` y `MSG_COPY` son específicas para Linux; sus definiciones pueden ser obtenidas definiendo el macro de prueba de características `_GNU_SOURCE`.
+Los indicadores `MSG_EXCEPT` y `MSG_COPY` son específicos de Linux. Para obtener sus definiciones se puede definir la macro de selección de características `_GNU_SOURCE`.
 
 ## Historia
 
-SVr4, SUSv1, `POSIX.1`2001`XSI`.
+SVr4, SUSv1, POSIX.1-2001 XSI.
 
-El argumento `msgp` se declara como *struct msgbuf ** en glibc 2.0 y 2.1. Se declara como *void ** en glibc 2.2 y más tarde, según lo exija SUSv2 y SUSv3.
+En glibc 2.0 y 2.1, el argumento `msgp` se declara como `struct msgbuf *`. A partir de glibc 2.2 se declara como `void *`, tal como exigen SUSv2 y SUSv3.
 
 ## Notas
 
-Los siguientes límites de los recursos de cola de mensajes afectan a la llamada `msgsnd()`:
+Los siguientes límites de los recursos de las colas de mensajes afectan a `msgsnd()`.
 
-`MSGMAX`
+- **`MSGMAX`** es el tamaño máximo del texto de un mensaje, en bytes. El valor predeterminado es de 8192 bytes. En Linux se puede consultar y modificar mediante `/proc/sys/kernel/msgmax`.
+- **`MSGMNB`** es el número máximo de bytes que puede contener una cola de mensajes. El valor predeterminado es de 16384 bytes. En Linux se puede consultar y modificar mediante `/proc/sys/kernel/msgmnb`. Un proceso privilegiado (en Linux, con la capacidad `CAP_SYS_RESOURCE`) puede aumentar la capacidad de una cola por encima de `MSGMNB` mediante la operación `IPC_SET` de `msgctl(2)`.
 
-: Tamaño máximo de un texto de mensaje, en bytes (valor predeterminado: 8192 bytes). En Linux, este límite se puede leer y modificar a través de `/proc/sys/kernel/msgmax`.
-
-`MSGMNB`
-
-: Número máximo de bytes que se pueden realizar en una cola de mensajes (valor predeterminado: 16384 bytes). En Linux, este límite se puede leer y modificar a través de `/proc/sys/kernel/msgmnb`. Un proceso privilegiado (Linux: un proceso con la capacidad `CAP_SYS_RESOURCE`) puede aumentar el tamaño de una cola de mensaje más allá de `MSGMNB` utilizando la operación `msgctl(2)` `IPC_SET`.
-
-La aplicación no tiene límites intrínsecos a nivel de todo el sistema sobre el número de encabezados de mensajes (`MSGTQL`) y el número de bytes en la reserva de mensajes (`MSGPOOL`).
+La implementación no impone límites intrínsecos para el conjunto del sistema sobre el número de cabeceras de mensaje (`MSGTQL`) ni sobre el número de bytes de la reserva de memoria para mensajes (`MSGPOOL`).
 
 ## Fallos
 
-En Linux 3.13 y antes, si `msgrcv()` fue llamado con el `MSG_COPY` indicador, pero sin `IPC_NOWAIT`, y la cola del mensaje contenía menos que `msgtyp` mensajes, entonces la llamada bloquearía hasta que el siguiente mensaje esté escrito a la cola. En ese momento, la llamada devolvería una copia del mensaje, `regardless` de si ese mensaje estaba en la posición ordinal `msgtyp`. Este fallo está fijo en Linux 3.14.
+En Linux 3.13 y versiones anteriores, si se llamaba a `msgrcv()` con `MSG_COPY` pero sin `IPC_NOWAIT` y la cola contenía menos de `msgtyp` mensajes, la llamada se bloqueaba hasta que se escribía el siguiente mensaje en la cola. En ese momento devolvía una copia de ese mensaje, con independencia de que ocupara o no la posición ordinal `msgtyp`. Este fallo se corrigió en Linux 3.14.
 
-Especificar tanto `MSG_COPY` como `MSC_EXCEPT` en `msgflg` es un error lógico (ya que estas indicadores imponen diferentes interpretaciones en `msgtyp`).En Linux 3.13 y anteriormente, este error no fue diagnosticado por `msgrcv()`. Este error se fija en Linux 3.14.
+Especificar simultáneamente `MSG_COPY` y `MSG_EXCEPT` en `msgflg` es un error lógico, pues estos indicadores dan interpretaciones diferentes a `msgtyp`. En Linux 3.13 y versiones anteriores, `msgrcv()` no detectaba el error. El fallo se corrigió en Linux 3.14.
+
+> **Nota de cotejo.** Solo en este último párrafo el original escribe `MSC_EXCEPT`. Se ha empleado `MSG_EXCEPT`, el nombre utilizado en la descripción, en los errores y en el código del núcleo.
 
 ## Ejemplos
 
-El programa que figura a continuación muestra el uso de `msgsnd()` y `msgrcv()`.
-
-El programa de ejemplo se ejecuta primero con la opción `-s` para enviar un mensaje y luego ejecutar de nuevo con la opción `-r` para recibir un mensaje.
-
-La siguiente sesión de shell muestra una muestra del programa:
+El siguiente programa ilustra el uso de `msgsnd()` y `msgrcv()`. Primero se ejecuta con la opción `-s` para enviar un mensaje y luego con `-r` para recibirlo. Esta sesión de intérprete de órdenes muestra un ejemplo de ejecución.
 
 ```
 $ ./a.out -s

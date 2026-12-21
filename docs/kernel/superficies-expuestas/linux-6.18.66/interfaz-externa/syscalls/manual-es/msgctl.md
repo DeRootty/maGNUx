@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/msgctl.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 21-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-073.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Para decisiones de autorización o ABI deben consultarse el original y la interfaz del núcleo.
 
 Autoría: Copyright 1993, Giorgio Ciucci <giorgio@crcc.it>; Copyright 2004-2005, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/msgctl.2`; SHA-256 `63eec54f561c4a9ada099b3e38449fdb4f2
 
 ## Nombre
 
-`msgctl` - Operaciones de control de mensajes del Sistema V
+`msgctl` - operaciones de control de mensajes de System V
 
 ## Biblioteca
 
@@ -28,9 +28,9 @@ int msgctl(int msqid, int op, struct msqid_ds *buf);
 
 ## Descripción
 
-`msgctl()` realiza la operación de control especificada por `op` en la cola de mensaje del Sistema V con identificador `msqid`.
+`msgctl()` realiza la operación de control indicada por `op` sobre la cola de mensajes de System V cuyo identificador es `msqid`.
 
-La estructura de datos `msqid_ds` se define en `<sys/msg.h>` como sigue:
+El archivo de cabecera `<sys/msg.h>` define la estructura de datos `msqid_ds` de la siguiente forma.
 
 ```
 struct msqid_ds {
@@ -57,45 +57,19 @@ struct msqid_ds {
 };
 ```
 
-Los campos de la estructura `msqid_ds` son los siguientes:
+| Campo de `msqid_ds` | Significado |
+|---|---|
+| `msg_perm` | Estructura `ipc_perm` que especifica los permisos de acceso a la cola (véase más adelante). |
+| `msg_stime` | Instante de la última llamada al sistema `msgsnd(2)`. |
+| `msg_rtime` | Instante de la última llamada al sistema `msgrcv(2)`. |
+| `msg_ctime` | Instante en que se creó la cola o se efectuó la última operación `IPC_SET` mediante `msgctl()`. |
+| `msg_cbytes` | Número total de bytes de los mensajes que hay actualmente en la cola. Es una extensión de Linux que POSIX no especifica. |
+| `msg_qnum` | Número de mensajes que hay actualmente en la cola. |
+| `msg_qbytes` | Número máximo de bytes de texto de mensajes que admite la cola. |
+| `msg_lspid` | Identificador del proceso que efectuó la última llamada al sistema `msgsnd(2)`. |
+| `msg_lrpid` | Identificador del proceso que efectuó la última llamada al sistema `msgrcv(2)`. |
 
-`msg_perm`
-
-: Esta es una estructura `ipc_perm` (ver abajo) que especifica los permisos de acceso en la cola del mensaje.
-
-`msg_stime`
-
-: Hora de la última llamada al sistema `msgsnd(2)`.
-
-`msg_rtime`
-
-: Hora de la última llamada al sistema `msgrcv(2)`.
-
-`msg_ctime`
-
-: Tiempo de creación de cola o tiempo de última `msgctl()` `IPC_SET` operación.
-
-`msg_cbytes`
-
-: Número de bytes en todos los mensajes actualmente en la cola del mensaje. Esta es una extensión Linux no estándar que no se especifica en `POSIX`.
-
-`msg_qnum`
-
-: Número de mensajes actualmente en la cola de mensajes.
-
-`msg_qbytes`
-
-: Número máximo de bytes de texto de mensaje permitido en la cola del mensaje.
-
-`msg_lspid`
-
-: ID del proceso que realizó la última llamada al sistema `msgsnd(2)`.
-
-`msg_lrpid`
-
-: ID del proceso que realizó la última llamada al sistema `msgrcv(2)`.
-
-La estructura `ipc_perm` se define como sigue (los campos destacados se establecen utilizando `IPC_SET`):
+La estructura `ipc_perm` se define a continuación. Sus campos `uid`, `gid` y `mode` se pueden modificar con `IPC_SET`.
 
 ```
 struct ipc_perm {
@@ -116,42 +90,37 @@ struct ipc_perm {
 };
 ```
 
-Los bits 9 menos significativos del campo `mode` de la estructura `ipc_perm` definen los permisos de acceso para la cola de mensajes. Los bits de permiso son los siguientes:
+Los 9 bits menos significativos de `mode` en `ipc_perm` definen los permisos de acceso a la cola de mensajes.
 
-|  |  |
-| --- | --- |
-| 0400 | Lea por usuario |
-| 0200 | Escriba por usuario |
-| 0040 | Leer por grupo |
-| 0020 | Escribir por grupo |
-| 0004 | Leer por otros |
-| 0002 | Escribir por otros |
+| Clase | Lectura | Escritura |
+|---|---|---|
+| Usuario propietario | `0400` | `0200` |
+| Grupo | `0040` | `0020` |
+| Otros | `0004` | `0002` |
 
-Bits 0100, 0010, y 0001 (los bits de ejecución) son desactivados por el sistema.
+El sistema no utiliza los bits de ejecución `0100`, `0010` y `0001`.
 
-Valores válidos para `op` son:
+El argumento `op` admite las operaciones siguientes.
 
-`IPC_STAT`
+**`IPC_STAT`**
 
-: Copiar información de la estructura de datos del núcleo asociada a `msqid` en la estructura `msqid_ds` señalada por `buf`. El callador debe haber leído el permiso en la cola del mensaje.
+Copia la información de la estructura de datos del núcleo asociada a `msqid` en la estructura `msqid_ds` a la que apunta `buf`. El proceso llamante debe tener permiso de lectura sobre la cola.
 
-`IPC_SET`
+**`IPC_SET`**
 
-: Escriba los valores de algunos miembros de la estructura `msqid_ds` apuntada por `buf` a la estructura de datos del núcleo asociada a esta cola de mensajes, actualizando también su `msg_ctime` miembro.
+Copia los valores de determinados campos de la estructura `msqid_ds` a la que apunta `buf` en la estructura del núcleo asociada a la cola. También actualiza el campo `msg_ctime` de esta última.
 
-: Los siguientes miembros de la estructura se actualizan: `msg_qbytes`, `msg_perm.uid`, `msg_perm.gid`, y (los menos significativos 9 bits de) `msg_perm.mode`.
+Se actualizan `msg_qbytes`, `msg_perm.uid`, `msg_perm.gid` y los 9 bits menos significativos de `msg_perm.mode`.
 
-: El efectivo `UID` del proceso de convocatoria debe corresponder al propietario (`msg_perm.uid`) o creador (`msg_perm.cuid`) de la cola de mensajes, o el callador debe tener el privilegio.El privilegio apropiado (Linux: la capacidad `CAP_SYS_RESOURCE`) es necesario para elevar el valor `msg_qbytes` más allá del parámetro del sistema `MSGMNB`.
+El UID efectivo del proceso llamante debe coincidir con el del propietario (`msg_perm.uid`) o el del creador (`msg_perm.cuid`) de la cola, salvo que el proceso tenga los privilegios necesarios. Elevar `msg_qbytes` por encima del parámetro del sistema `MSGMNB` requiere un privilegio específico, que en Linux es la capacidad `CAP_SYS_RESOURCE`.
 
-`IPC_RMID`
+**`IPC_RMID`**
 
-: Eliminar inmediatamente la cola de mensajes, despertar todos los procesos de lectores de espera y escritores (con un retorno de error y `errno` establecido a `EIDRM`).El proceso invocante debe tener privilegios apropiados o su ID de usuario eficaz debe ser el de su creador o propietario de la cola de mensaje. El tercer argumento a `msgctl()` se ignora en este caso.
+Elimina la cola de inmediato y despierta a todos los procesos que esperan para leer o escribir. Las llamadas en espera devuelven un error con `errno` igual a `EIDRM`. El proceso que solicita la eliminación debe tener los privilegios adecuados o un UID efectivo igual al del creador o al del propietario de la cola. En esta operación se ignora el tercer argumento de `msgctl()`.
 
-`IPC_INFO` (Linux-specific)
+**`IPC_INFO` (específica de Linux)**
 
-: Información de devoluciones sobre los límites y parámetros de cola de mensajes en todo el sistema en la estructura señalada por `buf`. Esta estructura es de tipo `msginfo` (por lo tanto, se requiere un reparto), definida en `<sys/msg.h>` si se define el macro de prueba de características `_GNU_SOURCE`:
-
-:
+Devuelve los límites y parámetros de las colas de mensajes del sistema en la estructura a la que apunta `buf`. La estructura es de tipo `msginfo`, por lo que se requiere una conversión explícita del tipo del puntero. La cabecera `<sys/msg.h>` define esta estructura si está definida la macro de selección de características `_GNU_SOURCE`.
 
 ```
 struct msginfo {
@@ -197,65 +166,62 @@ struct msginfo {
     
 ```
 
-: La configuración `msgmni`, `msgmax` y `msgmnb` se puede cambiar a través de archivos `/proc` del mismo nombre; véase `proc(5)` para más detalles.
+Los valores de `msgmni`, `msgmax` y `msgmnb` se pueden modificar mediante los archivos del mismo nombre en `/proc`. Para más detalles, véase `proc(5)`.
 
-`MSG_INFO` (Linux-specific)
+**`MSG_INFO` (específica de Linux)**
 
-: Regrese una estructura `msginfo` que contiene la misma información que para `IPC_INFO`, excepto que los siguientes campos se devuelven con información sobre los recursos del sistema consumidos por colas de mensajes: el campo `msgpool` devuelve el número de colas de mensajes que existen actualmente en el sistema; el campo `msgmap` devuelve el número total de mensajes en todas las colas del sistema; y el campo `msgtql` devuelve el número total de bytes en todos los mensajes en todos los mensajes.
+Devuelve una estructura `msginfo` con la misma información que `IPC_INFO`, excepto en tres campos que indican los recursos consumidos por las colas del sistema.
 
-`MSG_STAT` (Linux-specific)
+| Campo | Valor devuelto con `MSG_INFO` |
+|---|---|
+| `msgpool` | Número de colas de mensajes que existen en el sistema. |
+| `msgmap` | Número total de mensajes de todas las colas del sistema. |
+| `msgtql` | Número total de bytes de todos los mensajes de todas las colas del sistema. |
 
-: Devuelve una estructura `msqid_ds` como para `IPC_STAT`. Sin embargo, el argumento `msqid` no es un identificador de cola, sino un índice en la matriz interna del kernel que mantiene información sobre todas las colas de mensajes en el sistema.
+**`MSG_STAT` (específica de Linux)**
 
-`MSG_STAT_ANY` (Linux-specific, desde Linux 4.17)
+Devuelve una estructura `msqid_ds` como `IPC_STAT`. En este caso, `msqid` designa un índice dentro de la tabla interna en la que el núcleo mantiene información sobre todas las colas del sistema. Aquí no se pasa un identificador de cola.
 
-: Devuelve una estructura `msqid_ds` como para `MSG_STAT`. Sin embargo, `msg_perm.mode` no se registra para acceder a la lectura para `msqid`, lo que significa que cualquier usuario puede emplear esta operación (como cualquier usuario puede leer `/proc/sysvipc/msg` para obtener la misma información).
+**`MSG_STAT_ANY` (específica de Linux, desde Linux 4.17)**
+
+Devuelve una estructura `msqid_ds` como `MSG_STAT`. Omite la comprobación de `msg_perm.mode` para determinar si se permite el acceso de lectura a la cola indicada por `msqid`. Por ello, cualquier usuario puede emplear esta operación, del mismo modo que puede leer `/proc/sysvipc/msg` para obtener la misma información.
 
 ## Valor de retorno
 
-En cuanto al éxito, `IPC_STAT`, `IPC_SET`, y `IPC_RMID` Regreso 0. Un éxito `IPC_INFO` o `MSG_INFO` operación devuelve el índice de la entrada más alta utilizada en la matriz interna del kernel registrando información sobre todas las colas de mensajes. (Esta información se puede utilizar con repetidos `MSG_STAT` o `MSG_STAT_ANY` operaciones para obtener información sobre todas las colas en el sistema.) `MSG_STAT` o `MSG_STAT_ANY` operación devuelve el identificador de la cola cuyo índice se dio en `msqid`.
+En caso de éxito, el resultado depende de la operación.
 
-Al fallar, -1 es devuelto y `errno` se establece para indicar el error.
+| Operación | Resultado |
+|---|---|
+| `IPC_STAT`, `IPC_SET`, `IPC_RMID` | `0`. |
+| `IPC_INFO`, `MSG_INFO` | El índice más alto en uso en la tabla interna de colas del núcleo. Permite consultar todas las colas mediante sucesivas operaciones `MSG_STAT` o `MSG_STAT_ANY`. |
+| `MSG_STAT`, `MSG_STAT_ANY` | El identificador de la cola cuyo índice se pasó en `msqid`. |
+
+En caso de error, `msgctl()` devuelve `-1` y establece `errno` para indicar la causa.
 
 ## Errores
 
-`EACCES`
-
-: El argumento `op` es igual a `IPC_STAT` o `MSG_STAT`, pero el proceso de convocatoria no tiene permiso de lectura en la cola de mensajes `msqid`, y no tiene la capacidad `CAP_IPC_OWNER` en el espacio de nombres de usuario que gobierna su espacio de nombres `IPC`.
-
-`EFAULT`
-
-: El argumento `op` tiene el valor `IPC_SET` o `IPC_STAT`, pero la dirección señalada por `buf` no es accesible.
-
-`EIDRM`
-
-: La cola del mensaje fue eliminada.
-
-`EINVAL`
-
-: Valor inválido para `op` o `msqid`. O: para una operación `MSG_STAT`, el valor índice especificado en `msqid` se refiere a una ranura de array que actualmente no se utiliza.
-
-`EPERM`
-
-: El argumento `op` tiene el valor `IPC_SET` o `IPC_RMID`, pero el ID de usuario eficaz del proceso invocante no es el creador (como se encuentra en `msg_perm.cuid`) o el propietario (como se encuentra en `msg_perm.uid`) de la cola de mensajes, y el callador no es privilegiado (Linux: no tiene la capacidad `CAP_SYS_ADMIN`).
-
-`EPERM`
-
-: Se intentó (`IPC_SET`) aumentar `msg_qbytes` más allá del parámetro del sistema `MSGMNB`, pero el callador no es privilegiado (Linux: no tiene la capacidad `CAP_SYS_RESOURCE`).
+| Error | Causa |
+|---|---|
+| `EACCES` | `op` es `IPC_STAT` o `MSG_STAT`. El proceso llamante carece de permiso de lectura sobre la cola indicada por `msqid` y de la capacidad `CAP_IPC_OWNER` en el espacio de nombres de usuario que rige su espacio de nombres IPC. |
+| `EFAULT` | `op` es `IPC_SET` o `IPC_STAT` y la dirección a la que apunta `buf` es inaccesible. |
+| `EIDRM` | Se eliminó la cola de mensajes. |
+| `EINVAL` | El valor de `op` o de `msqid` no es válido. En una operación `MSG_STAT` también puede ocurrir que el índice indicado por `msqid` corresponda a una posición de la tabla que no está en uso. |
+| `EPERM` | `op` es `IPC_SET` o `IPC_RMID`. El UID efectivo del proceso llamante no coincide ni con el del creador (`msg_perm.cuid`) ni con el del propietario (`msg_perm.uid`) de la cola y el proceso carece de los privilegios necesarios (en Linux, de la capacidad `CAP_SYS_ADMIN`). |
+| `EPERM` | Se intentó elevar `msg_qbytes` por encima de `MSGMNB` mediante `IPC_SET` sin los privilegios necesarios (en Linux, sin la capacidad `CAP_SYS_RESOURCE`). |
 
 ## Estándares
 
-`POSIX.1`-2024 `XSI`.
+POSIX.1-2024 XSI.
 
 ## Historia
 
-SVr4, SUSv1, `POSIX.1`2001`XSI`.
+SVr4, SUSv1, POSIX.1-2001 XSI.
 
-Varios campos en la `struct msqid_ds` fueron escritos como `short` bajo Linux 2.2 y se han convertido en `long` bajo Linux 2.4. Para aprovechar esto, una recompilación bajo glibc-2.1.91 o posterior debe bastar. (El núcleo distingue las llamadas antiguas y nuevas de un indicador `IPC_64` en `op`.)
+Varios campos de `struct msqid_ds` que en Linux 2.2 eran de tipo `short` pasaron a ser de tipo `long` en Linux 2.4. Para aprovechar este cambio debería bastar con volver a compilar con glibc 2.1.91 o posterior. El núcleo distingue las llamadas antiguas de las nuevas mediante el indicador `IPC_64` de `op`.
 
 ## Notas
 
-Las operaciones `IPC_INFO`, `MSG_STAT` y `MSG_INFO` son utilizadas por el programa `ipcs(1)` para proporcionar información sobre recursos asignados. En el futuro, pueden modificarse o trasladarse a una interfaz de sistema de archivos `/proc`.
+El programa `ipcs(1)` utiliza las operaciones `IPC_INFO`, `MSG_STAT` y `MSG_INFO` para ofrecer información sobre los recursos asignados. En el futuro podrían modificarse o trasladarse a una interfaz del sistema de archivos `/proc`.
 
 ## Véase también
 
