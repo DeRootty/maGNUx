@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/request_key.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 21-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-082.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Para decisiones de autorización o ABI deben consultarse el original y la interfaz del núcleo.
 
 Autoría: Copyright 2006, Red Hat, Inc.; Copyright 2016, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-2.0-or-later](licencias/GPL-2.0-or-later.txt)
 
@@ -10,11 +10,11 @@ Fuente exacta: `man/man2/request_key.2`; SHA-256 `dfc23e166d78fa98a70ab3da036a92
 
 ## Nombre
 
-`request_key` - solicitar una clave de la instalación de gestión clave del núcleo
+`request_key` - solicitar una clave al mecanismo de gestión de claves del núcleo
 
 ## Biblioteca
 
-Utilidades de gestión clave de Linux (`libkeyutils`, `-lkeyutils`)
+Utilidades de gestión de claves de Linux (`libkeyutils`, `-lkeyutils`)
 
 ## Sinopsis
 
@@ -30,195 +30,133 @@ key_serial_t request_key(const char *type, const char *description,
 
 ## Descripción
 
-`request_key()` intenta encontrar una clave de la `type` dada con una descripción (nombre) que coincida con la especificada `description`. Si no se puede encontrar tal clave, entonces se crea opcionalmente la clave. Si se encuentra o se crea la clave, `request_key()` se adjunta a la llave cuyo ID se especifica en `dest_keyring` y devuelve el número de serie de la clave.
+`request_key()` intenta encontrar una clave del tipo `type` indicado cuya descripción (nombre) coincida con la `description` especificada. Si no se encuentra tal clave, opcionalmente se crea. Si se encuentra o se crea la clave, `request_key()` la vincula al llavero cuyo ID se especifica en `dest_keyring` y devuelve el número de serie de la clave.
 
-`request_key()` busca una clave que coincida en todas las claves adjuntas al proceso invocante. Las claves se buscan en el orden: llavero específico para hilos, llavero específico para procesos y luego llavero para sesión.
+`request_key()` busca primero recursivamente una clave coincidente en todos los llaveros vinculados al proceso invocante. Los llaveros se buscan en este orden: llavero específico del hilo, llavero específico del proceso y, después, llavero de sesión.
 
-Si `request_key()` es llamado de un programa invocado por `request_key()` en nombre de algún otro proceso para generar una clave, entonces se buscarán las claves de ese otro proceso, utilizando el ID de usuario de otro proceso, ID de grupo, ID de grupo suplementario y contexto de seguridad para determinar el acceso.
+Si `request_key()` se llama desde un programa invocado por `request_key()` en nombre de otro proceso para generar una clave, se buscará a continuación en los llaveros de ese otro proceso, utilizando el ID de usuario, el ID de grupo, los ID de grupos suplementarios y el contexto de seguridad de dicho proceso para determinar el acceso.
 
-La búsqueda del árbol de llaveros es pantalón: las teclas en cada llavero que se busca se verifican para un partido antes de que se recurra a cualquier llavero para niños. Sólo se pueden buscar llaves para las que el callador tiene permiso `search`, y sólo llaveros para los que el callador tiene permiso `search`.
+La búsqueda del árbol de llaveros se realiza en anchura: se comprueba si alguna de las claves de cada llavero en el que se busca coincide antes de descender recursivamente a sus llaveros hijos. Solo pueden encontrarse claves para las que el invocante tenga permiso de búsqueda (`search`), y solo pueden explorarse llaveros para los que el invocante tenga permiso de búsqueda (`search`).
 
-Si la clave no se encuentra y `callout` es `NULL`, entonces la llamada falla con el error `ENOKEY`.
+Si no se encuentra la clave y `callout` es NULL, la llamada falla con el error `ENOKEY`.
 
-Si la clave no se encuentra y `callout` no es `NULL`, el kernel intenta invocar un programa de espacio-usuario para instantánear la clave. Los detalles se dan a continuación.
+Si no se encuentra la clave y `callout` no es NULL, el núcleo intenta invocar un programa de espacio de usuario para instanciar la clave. Los detalles se indican más adelante.
 
-El número de serie `dest_keyring` puede ser el de un llavero válido para el cual el callador tiene permiso `write`, o puede ser uno de los siguientes IDs de llavero especiales:
+El número de serie `dest_keyring` puede ser el de un llavero válido para el que el invocante tenga permiso de escritura (`write`), o puede ser uno de los siguientes ID especiales de llavero:
 
 `KEY_SPEC_THREAD_KEYRING`
 
-: Esto especifica el llavero específico del timbre (ver `thread-keyring(7)`).
+: Especifica el llavero específico del hilo del invocante (véase `thread-keyring(7)`).
 
 `KEY_SPEC_PROCESS_KEYRING`
 
-: Esto especifica el llavero de proceso específico del callador (ver `process-keyring(7)`).
+: Especifica el llavero específico del proceso del invocante (véase `process-keyring(7)`).
 
 `KEY_SPEC_SESSION_KEYRING`
 
-: Esto especifica el llavero específico de sesión del callador (ver `session-keyring(7)`).
+: Especifica el llavero específico de la sesión del invocante (véase `session-keyring(7)`).
 
 `KEY_SPEC_USER_KEYRING`
 
-: Esto especifica el llavero `UID` específico del callador (ver `user-keyring(7)`).
+: Especifica el llavero específico del UID del invocante (véase `user-keyring(7)`).
 
 `KEY_SPEC_USER_SESSION_KEYRING`
 
-: Esto especifica el llavero de la llamada `UID`-sesión (ver `user-session-keyring(7)`).
+: Especifica el llavero de sesión del UID del invocante (véase `user-session-keyring(7)`).
 
-Cuando se especifica `dest_keyring` como 0 y no se ha realizado ninguna construcción clave, no se hace ningún enlace adicional.
+Cuando `dest_keyring` se especifica como 0 y no se ha construido ninguna clave, no se realiza ninguna vinculación adicional.
 
-De lo contrario, si `dest_keyring` es 0 y se construye una nueva llave, la nueva clave estará vinculada a la llave "default". Más precisamente, cuando el núcleo intenta determinar a qué llaver la llave nueva debe estar vinculada, se intenta las siguientes claves, comenzando con el conjunto de llavero a través de la operación `keyctl(2)` `KEYCTL_SET_REQKEY_KEYRING` y continuando en el orden que se muestra a continuación hasta encontrar la primera llave que existe:
+Por el contrario, si `dest_keyring` es 0 y se construye una clave nueva, esta se vincula al llavero «predeterminado». Más precisamente, cuando el núcleo intenta determinar a qué llavero debe vincular la clave recién construida, prueba los siguientes llaveros, comenzando por el llavero establecido mediante la operación `KEYCTL_SET_REQKEY_KEYRING` de `keyctl(2)` y continuando en el orden que se muestra a continuación hasta encontrar el primer llavero que exista:
 
-•
+- El llavero del solicitante (`KEY_REQKEY_DEFL_REQUESTOR_KEYRING`, desde Linux 2.6.29).
+- El llavero específico del hilo (`KEY_REQKEY_DEFL_THREAD_KEYRING`; véase `thread-keyring(7)`).
+- El llavero específico del proceso (`KEY_REQKEY_DEFL_PROCESS_KEYRING`; véase `process-keyring(7)`).
+- El llavero específico de la sesión (`KEY_REQKEY_DEFL_SESSION_KEYRING`; véase `session-keyring(7)`).
+- El llavero de sesión del ID de usuario del proceso (`KEY_REQKEY_DEFL_USER_SESSION_KEYRING`; véase `user-session-keyring(7)`). Se espera que este llavero exista siempre.
+- El llavero específico del UID (`KEY_REQKEY_DEFL_USER_KEYRING`; véase `user-keyring(7)`). También se espera que este llavero exista siempre.
 
-: El llavero del solicitante (`KEY_REQKEY_DEFL_REQUESTOR_KEYRING`, desde Linux 2.6.29).
+Si la operación `KEYCTL_SET_REQKEY_KEYRING` de `keyctl(2)` especifica `KEY_REQKEY_DEFL_DEFAULT` (o no se realiza ninguna operación `KEYCTL_SET_REQKEY_KEYRING`), el núcleo busca un llavero desde el principio de la lista.
 
-•
+### Solicitud de instanciación de una clave en espacio de usuario
 
-: El llavero específico para hilos (`KEY_REQKEY_DEFL_THREAD_KEYRING`; véase `thread-keyring(7)`).
-
-•
-
-: El llavero específico del proceso (`KEY_REQKEY_DEFL_PROCESS_KEYRING`; véase `process-keyring(7)`).
-
-•
-
-: El llavero específico de sesión (`KEY_REQKEY_DEFL_SESSION_KEYRING`; véase `session-keyring(7)`).
-
-•
-
-: El llavero de sesión para el ID de usuario del proceso (`KEY_REQKEY_DEFL_USER_SESSION_KEYRING`; véase `user-session-keyring(7)`). Se espera que este llavero siempre exista.
-
-•
-
-: La llave `UID`-specific (`KEY_REQKEY_DEFL_USER_KEYRING`; véase `user-keyring(7)`). Esta llavero también se espera que exista siempre.
-
-Si la operación `keyctl(2)` `KEYCTL_SET_REQKEY_KEYRING` especifica `KEY_REQKEY_DEFL_DEFAULT` (o no `KEYCTL_SET_REQKEY_KEYRING` se realiza), el núcleo busca una llave desde el principio de la lista.
-
-### Solicitud de instantánea del espacio-usuario de una clave
-
-Si el núcleo no puede encontrar una clave que coincida con `type` y `description`, y `callout` no es `NULL`, el kernel intenta invocar un programa de usuario-espacio para instantánear una clave con el `type` y `description` dado. En este caso, se realizan los siguientes pasos:
+Si el núcleo no puede encontrar una clave que coincida con `type` y `description`, y `callout` no es NULL, intenta invocar un programa de espacio de usuario para instanciar una clave con el `type` y la `description` indicados. En este caso se realizan los siguientes pasos:
 
 (1)
 
-: El núcleo crea una llave no invencionada, U, con la `type` y `description` solicitada.
+: El núcleo crea una clave U sin instanciar, con el `type` y la `description` solicitados.
 
 (2)
 
-: El núcleo crea una clave de autorización, V, que se refiere a la clave U y registra los hechos que el callador de `request_key()` es:
+: El núcleo crea una clave de autorización V que hace referencia a la clave U y registra el hecho de que el invocante de `request_key()` es:
 
-(2.1)
+  (2.1) el contexto en el que debe instanciarse y protegerse la clave U; y
 
-: el contexto en el que la clave U debe ser instantánea y segura, y
+  (2.2) el contexto desde el cual pueden satisfacerse las solicitudes de claves asociadas.
 
-(2.2)
+: La clave de autorización se construye del siguiente modo:
 
-: el contexto desde el cual las solicitudes clave asociadas pueden estar satisfechas.
-
-: La clave de autorización se construye de la siguiente manera:
-
-•
-
-: El tipo clave es `".request_key_auth"`.
-
-•
-
-: La clave `UID` y `GID` son los mismos que los identificadores correspondientes del sistema de archivos del proceso de solicitud.
-
-•
-
-: Las claves otorgan permisos `view`, `read` y `search` al poseedor clave, así como permiso `view` para el usuario clave.
-
-•
-
-: La descripción (nombre) de la clave es la cadena hexadecimal que representa el ID de la clave que debe ser instantánea en el programa de solicitud.
-
-•
-
-: La carga útil de la clave se toma de los datos especificados en `callout_info`.
-
-•
-
-: Internamente, el núcleo también registra el `PID` del proceso que llamó `request_key()`.
+  - El tipo de clave es `".request_key_auth"`.
+  - El UID y el GID de la clave son iguales a los correspondientes identificadores de sistema de archivos del proceso solicitante.
+  - La clave concede al poseedor de la clave los permisos de visualización (`view`), lectura (`read`) y búsqueda (`search`), así como el permiso de visualización (`view`) al usuario de la clave.
+  - La descripción (nombre) de la clave es la cadena hexadecimal que representa el ID de la clave que se ha de instanciar en el programa solicitante.
+  - La carga útil de la clave se obtiene de los datos especificados en `callout_info`.
+  - Internamente, el núcleo registra también el PID del proceso que llamó a `request_key()`.
 
 (3)
 
-: El núcleo crea un proceso que ejecuta un servicio de usuario-espacio como `request-key(8)` con un nuevo llavero de sesión que contiene un enlace a la clave de autorización, V.
+: El núcleo crea un proceso que ejecuta un servicio de espacio de usuario como `request-key(8)` con un nuevo llavero de sesión que contiene un enlace a la clave de autorización V.
 
-: Este programa se suministra con los siguientes argumentos de línea de comandos:
+: Se suministran a este programa los siguientes argumentos de la línea de órdenes:
 
-[0]
+  [0] La cadena `"/sbin/request-key"`.
 
-: La cadena `"/sbin/request-key"`.
+  [1] La cadena `"create"` (indica que se ha de crear una clave).
 
-[1]
+  [2] El ID de la clave que debe instanciarse.
 
-: La cadena `"create"` (indicando que se debe crear una clave).
+  [3] El UID de sistema de archivos del invocante de `request_key()`.
 
-[2]
+  [4] El GID de sistema de archivos del invocante de `request_key()`.
 
-: El ID de la llave que debe ser instantánea.
+  [5] El ID del llavero de hilo del invocante de `request_key()`. Puede ser cero si no se ha creado dicho llavero.
 
-[3]
+  [6] El ID del llavero de proceso del invocante de `request_key()`. Puede ser cero si no se ha creado dicho llavero.
 
-: El sistema de archivos `UID` del callador de `request_key()`.
+  [7] El ID del llavero de sesión del invocante de `request_key()`.
 
-[4]
-
-: El sistema de archivos `GID` del callador de `request_key()`.
-
-[5]
-
-: El ID del llavero de hilo del callador de `request_key()`. Esto puede ser cero si ese llavero no ha sido creado.
-
-[6]
-
-: El ID del proceso clave del callador de `request_key()`. Esto puede ser cero si ese llavero no ha sido creado.
-
-[7]
-
-: El ID de la sesión clave del callador de `request_key()`.
-
-: `Note`: cada uno de los argumentos de línea de comandos que es un ID clave se codifica en `decimal` (a diferencia de los IDs clave mostrados en `/proc/keys`, que se muestran como valores hexadecimales).
+: *Nota:* cada argumento de la línea de órdenes que sea un ID de clave se codifica en decimal (a diferencia de los ID de clave que se muestran en `/proc/keys`, donde se presentan como valores hexadecimales).
 
 (4)
 
-: El programa se despertó en el paso anterior:
+: El programa creado en el paso anterior:
 
-•
+  - Asume la autoridad para instanciar la clave U mediante la operación `KEYCTL_ASSUME_AUTHORITY` de `keyctl(2)` (normalmente mediante la función `keyctl_assume_authority(3)`).
+  - Obtiene los datos de invocación a partir de la carga útil de la clave de autorización V (mediante la operación `KEYCTL_READ` de `keyctl(2)` o, más comúnmente, la función `keyctl_read(3)`, con el valor `KEY_SPEC_REQKEY_AUTH_KEY` como ID de clave).
+  - Instancia la clave (o ejecuta mediante exec otro programa que realiza esa tarea), especificando la carga útil y el llavero de destino. (Se puede acceder al llavero de destino que el solicitante especificó al llamar a `request_key()` mediante el ID especial de clave `KEY_SPEC_REQUESTOR_KEYRING`.) La instanciación se realiza mediante la operación `KEYCTL_INSTANTIATE` de `keyctl(2)` (o, más comúnmente, la función `keyctl_instantiate(3)`). En este momento finaliza la llamada a `request_key()` y el programa solicitante puede continuar su ejecución.
 
-: Supone la autoridad para instantánear la clave U usando la `keyctl(2)` `KEYCTL_ASSUME_AUTHORITY` operación (típicamente a través de la `keyctl_assume_authority(3)` función).
+Si estos pasos no tienen éxito, se devuelve el error `ENOKEY` al invocante de `request_key()` y se instala una clave temporal instanciada negativamente en el llavero especificado por `dest_keyring`. Esta caducará al cabo de unos segundos, pero hasta que lo haga provocará que las llamadas posteriores a `request_key()` fallen. La finalidad de esta clave instanciada negativamente es evitar que procesos (posiblemente distintos) realicen solicitudes reiteradas (que requieren invocaciones costosas de `request-key(8)`) de una clave que no puede instanciarse positivamente en ese momento.
 
-•
+Una vez instanciada la clave, se revoca la clave de autorización (`KEY_SPEC_REQKEY_AUTH_KEY`) y deja de ser accesible el llavero de destino (`KEY_SPEC_REQUESTOR_KEYRING`) desde el programa `request-key(8)`.
 
-: Obtiene los datos de llamada de la carga útil de la clave de autorización V (utilizando la operación `keyctl(2)` `KEYCTL_READ` (o, más comúnmente, la función `keyctl_read(3)`) con un valor clave de identificación de `KEY_SPEC_REQKEY_AUTH_KEY`).
-
-•
-
-: Instantiates the key (o execs another program that performs that task), specifying the payload and destination keyring. (The destination keyring that the requestor specified when calling `request_key()` can be accessed using the special key ID `KEY_SPEC_REQUESTOR_KEYRING`.) La instantánea se realiza utilizando la operación `keyctl(2)` `KEYCTL_INSTANTIATE` (o, más comúnmente, la función `keyctl_instantiate(3)`). En este punto, el programa `request_key()` solicitando puede continuar ejecutando,
-
-Si estos pasos no tienen éxito, entonces se devolverá un error `ENOKEY` al callador de `request_key()` y se instalará una clave temporal y negativamente instantánea en el llavero especificado por `dest_keyring`. Esto expirará después de unos segundos, pero causará que las llamadas posteriores a `request_key()` fallen hasta que lo haga. El propósito de esta clave de instantánea negativa es prevenir (posiblemente diferentes) procesos que hacen solicitudes repetidas (que requieren llamadas costosas `request-key(8)`) para una clave que no puede (en el momento) ser positivamente instantánea.
-
-Una vez que se ha instantáneado la clave de autorización (`KEY_SPEC_REQKEY_AUTH_KEY`) se revoca, y el llavero de destino (`KEY_SPEC_REQUESTOR_KEYRING`) ya no es accesible desde el programa `request-key(8)`.
-
-Si se crea una clave, entonces, independientemente de si es una clave válida o una clave de instantánea negativa, desplazará cualquier otra clave con el mismo tipo y descripción del llavero especificado en `dest_keyring`.
+Si se crea una clave, independientemente de que sea válida o esté instanciada negativamente, desplazará a cualquier otra clave del mismo tipo y descripción del llavero especificado en `dest_keyring`.
 
 ## Valor de retorno
 
-En caso de éxito, `request_key()` devuelve el número de serie de la clave que encontró o causó ser creada. En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
+En caso de éxito, `request_key()` devuelve el número de serie de la clave que encontró o cuya creación provocó. En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
 `EACCES`
 
-: El llavero no estaba disponible para la modificación del usuario.
+: El llavero no estaba disponible para su modificación por parte del usuario.
 
 `EDQUOT`
 
-: La cuota clave para este usuario se superaría creando esta clave o vinculandola con la llave.
+: La cuota de claves del usuario se superaría al crear esta clave o vincularla al llavero.
 
 `EFAULT`
 
-: Uno de `type`, `description`, o `callout_info` puntos fuera del espacio de dirección accesible del proceso.
+: Uno de `type`, `description` o `callout_info` apunta fuera del espacio de direcciones accesible del proceso.
 
 `EINTR`
 
@@ -226,35 +164,35 @@ En caso de éxito, `request_key()` devuelve el número de serie de la clave que 
 
 `EINVAL`
 
-: El tamaño de la cadena (incluyendo el byte null terminante) especificado en `type` o `description` superó el límite (32 bytes y 4096 bytes respectivamente).
+: El tamaño de la cadena especificada en `type` o `description` (incluido el byte nulo final) superó el límite (32 bytes y 4096 bytes, respectivamente).
 
 `EINVAL`
 
-: El tamaño de la cadena (incluyendo el byte null terminante) especificado en `callout_info` superó el tamaño de la página del sistema.
+: El tamaño de la cadena especificada en `callout_info` (incluido el byte nulo final) superó el tamaño de página del sistema.
 
 `EKEYEXPIRED`
 
-: Se encontró una llave caducada, pero no se pudo obtener ningún reemplazo.
+: Se encontró una clave caducada, pero no se pudo obtener ninguna de sustitución.
 
 `EKEYREJECTED`
 
-: El intento de generar una nueva clave fue rechazado.
+: Se rechazó el intento de generar una clave nueva.
 
 `EKEYREVOKED`
 
-: Se encontró una llave revocada, pero no se pudo obtener ningún reemplazo.
+: Se encontró una clave revocada, pero no se pudo obtener ninguna de sustitución.
 
 `ENOKEY`
 
-: No se encontró llave.
+: No se encontró ninguna clave coincidente.
 
 `ENOMEM`
 
-: Memoria insuficiente para crear una llave.
+: Memoria insuficiente para crear una clave.
 
 `EPERM`
 
-: El argumento `type` comenzó con un período ('.').
+: El argumento `type` comenzaba con un punto ('.').
 
 ## Estándares
 
@@ -264,13 +202,13 @@ Linux.
 
 Linux 2.6.10.
 
-La capacidad de instantáneas de llaves a petición se agregó en Linux 2.6.13.
+La capacidad de instanciar claves a petición se añadió en Linux 2.6.13.
 
 ## Ejemplos
 
-El programa que aparece a continuación demuestra el uso de `request_key()`. Los argumentos `type`, `description` y `callout_info` para la llamada al sistema se toman de los valores suministrados en los argumentos de línea de comandos. La llamada especifica el llavero de sesión como el llavero de destino.
+El programa que se muestra a continuación demuestra el uso de `request_key()`. Los argumentos `type`, `description` y `callout_info` de la llamada al sistema se toman de los valores suministrados en los argumentos de la línea de órdenes. La llamada especifica el llavero de sesión como llavero de destino.
 
-Para demostrar este programa, creamos primero una entrada adecuada en el archivo `/etc/request-key.conf`.
+Para demostrar este programa, primero creamos una entrada adecuada en el archivo `/etc/request-key.conf`.
 
 ```
 $ sudo sh;
@@ -279,9 +217,9 @@ $ sudo sh;
 # exit;
 ```
 
-Esta entrada especifica que cuando una nueva tecla "usuario" con el prefijo "mtk:" debe ser instantánea, esa tarea debe realizarse a través de la operación `keyctl(1)` command's `instantiate`. Los argumentos suministrados a la operación `instantiate` son: el ID de la llave no invencionada (`%k`); los datos de llamada suministrados a la llamada `request_key()` (`%c`); y el llavero de sesión (`%S`) del solicitante (es decir, el llamador de `request_key()`). Ver `request-key.conf(5)` para más detalles de estos especificadores `%`.
+Esta entrada especifica que, cuando deba instanciarse una nueva clave de tipo «user» con el prefijo «mtk:», dicha tarea se realizará mediante la operación `instantiate` de la orden `keyctl(1)`. Los argumentos suministrados a la operación `instantiate` son: el ID de la clave sin instanciar (`%k`); los datos de invocación suministrados a la llamada a `request_key()` (`%c`); y el llavero de sesión (`%S`) del solicitante (es decir, el invocante de `request_key()`). Véase `request-key.conf(5)` para conocer los detalles de estos especificadores `%`.
 
-Luego ejecutamos el programa y revisamos el contenido de `/proc/keys` para verificar que la clave solicitada ha sido instantánea:
+Después ejecutamos el programa y comprobamos el contenido de `/proc/keys` para verificar que se ha instanciado la clave solicitada:
 
 ```
 $ ./t_request_key user mtk:key1 "Payload data";
@@ -289,7 +227,7 @@ $ grep '2dddaf50' /proc/keys;
 2dddaf50 I--Q---  1 perm 3f010000  1000  1000 user  mtk:key1: 12
 ```
 
-Por otro ejemplo del uso de este programa, véase `keyctl(2)`.
+Para otro ejemplo de uso de este programa, véase `keyctl(2)`.
 
 ### Código fuente del programa
 
