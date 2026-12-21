@@ -1,0 +1,47 @@
+{
+  "id": "CD-20261221-101",
+  "date": "2026-12-21",
+  "baseline_commit": "6c1cb771549913252c81753014723bdf5abdff14",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 483,
+  "pending": 18,
+  "pages": [
+    {
+      "page": "syslog",
+      "source_path": "man/man2/syslog.2",
+      "source_sha256": "fe56d0846b6514d5812098cc77e86aeef1a477afde367b1e26b7bc2a2851bef4",
+      "source_git_blob": "19a4541ca8835c3927b4ae05bdf1d056cecc5dd1",
+      "previous_sha256": "321e6e92835a400b0255f961a39d3f2aab2e4aa3eadbd1973f46f6c987dd50bc",
+      "previous_git_blob": "75646eae1a7a4bc92bfe3df100411388f64b14cd",
+      "translation_sha256": "b61f6a04019544f0e78939cc84ca48630d123c0ac2400ff9284fae742eb0145c",
+      "translation_git_blob": "f99eecf3ff79288a185c26a989fb6430d24ae4ad",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "The kernel log buffer",
+        "Commands",
+        "/proc/sys/kernel/printk",
+        "The log level"
+      ],
+      "source_pre_blocks": 4,
+      "translation_literal_blocks": 4,
+      "literal_blocks_check": "Los cuatro bloques permanecen idénticos al borrador previo. Se contrastaron inclusiones y prototipos de syscall y klogctl con el roff, y se verificó la coincidencia exacta y el orden de los once pares comando/número y ocho pares constante/nivel.",
+      "changed": true,
+      "correction_id": "CD-20261221-101-01",
+      "discrepancy": "El borrador confundía vaciar con abrir en el nombre, las operaciones de lectura y sus límites, y el vaciado lógico del búfer circular. Era impreciso en los cambios históricos y reglas de privilegios (frase truncada tras CAP_SYS_ADMIN), el significado de dmesg_restrict, los valores predeterminados y mínimos de console_loglevel, las condiciones de impresión, los retornos y errores. Traducía argumentos como discusiones, una traza como rastro y la omisión de nivel explícito como omisión al nivel predeterminado.",
+      "correction": "Se restituyó la diferencia entre syslog(2), syslog(3) y el envoltorio klogctl, el tamaño del búfer y la historia de LOG_BUF_LEN y CONFIG_LOG_BUF_SHIFT, los once comandos 0–10 (incluidos bloqueo, lectura única, límite máximo, retorno, lectura no destructiva, efecto lógico de vaciado y argumentos ignorados), la conservación y restauración del nivel de consola, y los cambios de privilegios de Linux 2.6.37, incluida la condición dmesg_restrict=0 para procesos sin privilegios en 3 y 10. Se precisaron los cuatro enteros de /proc/sys/kernel/printk, los valores predeterminados e históricos, la comparación estricta de nivel inferior, la tabla de los ocho niveles, los retornos específicos, las cuatro entradas de errores, incluida la falta de CONFIG_PRINTK y la observación de ERESTARTSYS solo durante una traza, estándares, historia y referencias.",
+      "source_discrepancies": "Se conservan los cuatro bloques literales, incluido el prototipo mostrado como int syscall. Se conservan len en los comandos 2 y 3 y buf y level en EINVAL porque así figuran en el roff, pese a que la sinopsis usa size y bufp; no se certifica una ABI a partir de esa nomenclatura. Se preserva la expresión «no se imprimen mensajes» del comando 6 y la explicación de nivel estrictamente inferior tal como las presenta la fuente, sin verificar posibles excepciones de comportamiento del núcleo. Los comentarios históricos de configuración y commits, libc4/libc5 y glibc 2.0 se mantienen en el roff. No se realizaron operaciones de lectura, modificación ni vaciado real de registros."
+    }
+  ]
+}

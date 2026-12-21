@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (21-12-2026)** [482 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 19 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (21-12-2026)** [483 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 18 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -234,7 +234,7 @@
 | [sysctl.2](sysctl.md) | [roff](original/sysctl.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [sysfs.2](sysfs.md) | [roff](original/sysfs.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [sysinfo.2](sysinfo.md) | [roff](original/sysinfo.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [syslog.2](syslog.md) | [roff](original/syslog.2) | Borrador automático íntegro |
+| [syslog.2](syslog.md) | [roff](original/syslog.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [tee.2](tee.md) | [roff](original/tee.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [time.2](time.md) | [roff](original/time.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [timer_create.2](timer_create.md) | [roff](original/timer_create.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |

@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/syslog.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo completo por asistente, 21-12-2026 (CD-20261221-101). Revisión semántica humana pendiente.** Traducción inicial automática del 17-12-2026; cotejada y rectificada frente al original roff, conservando los bloques literales. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original. [Registro del cotejo](auditoria-semantica/cotejo-directo-101.md).
 
 Autoría: Copyright 1995, Andries E. Brouwer <aeb@cwi.nl>; Copyright 2012-2014, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/syslog.2`; SHA-256 `fe56d0846b6514d5812098cc77e86aeef1a
 
 ## Nombre
 
-`syslog, klogctl` - leer y/o abrir el anillo de mensaje del núcleo; set `console_loglevel`
+`syslog`, `klogctl` — leer y/o vaciar el búfer circular de mensajes del núcleo; establecer `console_loglevel`
 
 ## Biblioteca
 
@@ -38,131 +38,136 @@ int klogctl(int type, char *bufp, int size);
 
 ## Descripción
 
-`Note`: Probablemente, usted está buscando la función de la biblioteca C `syslog()`, que habla a `syslogd(8)`; ver `syslog(3)` para obtener más información.
+**Nota:** probablemente se esté buscando la función `syslog()` de la biblioteca C, que se comunica con `syslogd(8)`; véase `syslog(3)` para más detalles.
 
-Esta página describe la llamada al sistema del kernel `syslog()`, que se utiliza para controlar el búfer del kernel `printk`(); la función de envoltura glibc para la llamada al sistema se llama `klogctl()`.
+Esta página describe la llamada al sistema `syslog()` del núcleo, que se utiliza para controlar el búfer de `printk()` del núcleo; la función envoltorio de glibc para la llamada al sistema se denomina `klogctl()`.
 
 ### El búfer de registro del núcleo
 
-El núcleo tiene un búfer cíclico de tamaño `LOG_BUF_LEN` en los que los mensajes se dan como argumentos a la función del núcleo `printk()` se almacenan (sin importar su nivel de registro). En los núcleos tempranos, `LOG_BUF_LEN` tenía el valor 4096; desde Linux 1.3.54, era 8192; desde Linux 2.1.113, era 16384; desde Linux 2.4.23/2.6, el valor es una opción de configuración del kernel (`CONFIG_LOG_BUF_SHIFT`, valor predeterminado dependiente de la arquitectura). Desde Linux 2.6.6, el tamaño puede ser consultado con el tipo de comando 10 (ver abajo).
+El núcleo dispone de un búfer circular de tamaño `LOG_BUF_LEN` en el que se almacenan los mensajes pasados como argumentos a la función `printk()` del núcleo (independientemente de su nivel de registro). En los primeros núcleos, `LOG_BUF_LEN` tenía el valor 4096; desde Linux 1.3.54 era 8192; desde Linux 2.1.113 era 16384; desde Linux 2.4.23/2.6, el valor es una opción de configuración del núcleo (`CONFIG_LOG_BUF_SHIFT`, con un valor predeterminado que depende de la arquitectura). Desde Linux 2.6.6 se puede consultar el tamaño mediante el comando de tipo 10 (véase más abajo).
 
 ### Comandos
 
-El argumento `type` determina la acción que esta función ha adoptado. La lista siguiente especifica los valores para `type`. Los nombres simbólicos se definen en la fuente del núcleo, pero no se exportan al espacio de usuario; o bien necesitará utilizar los números, o definir los nombres usted mismo.
+El argumento `type` determina la acción que realiza esta función. La lista siguiente especifica los valores de `type`. Los nombres simbólicos están definidos en el código fuente del núcleo, pero no se exportan al espacio de usuario; habrá que utilizar los números o definir los nombres de forma explícita.
 
 `SYSLOG_ACTION_CLOSE` (0)
 
-: Cerrar el registro. Actualmente a `NOP`.
+: Cerrar el registro. Actualmente no realiza ninguna operación (NOP).
 
 `SYSLOG_ACTION_OPEN` (1)
 
-: Abrir el registro. Actualmente a `NOP`.
+: Abrir el registro. Actualmente no realiza ninguna operación (NOP).
 
 `SYSLOG_ACTION_READ` (2)
 
-: Lea desde el registro. La llamada espera hasta que el bloque de registro del núcleo no esté vacío, y luego lee a la mayoría de los bytes `len` en el búfer apuntado por `bufp`. La llamada devuelve el número de bytes leídos. Los bytes leídos desde el registro desaparecen del búfer de registro: la información se puede leer sólo una vez. Esta es la función ejecutada por el núcleo cuando un programa de usuario lee `/proc/kmsg`.
+: Leer del registro. La llamada espera hasta que el búfer de registro del núcleo no esté vacío y, a continuación, lee como máximo `len` bytes en el búfer al que apunta `bufp`. Devuelve el número de bytes leídos. Los bytes leídos del registro desaparecen del búfer de registro: la información solo puede leerse una vez. Esta es la función que ejecuta el núcleo cuando un programa de usuario lee `/proc/kmsg`.
 
 `SYSLOG_ACTION_READ_ALL` (3)
 
-: Lea todos los mensajes que quedan en el búfer de anillo, colocándolos en el búfer apuntado por `bufp`. La llamada lee los últimos bytes `len` del búfer de registro (nodestructivamente), pero no leerá más de lo que se escribió en el búfer desde el último comando "búfer de anillo claro" (ver comando 5 abajo)).
+: Leer todos los mensajes que quedan en el búfer circular y colocarlos en el búfer al que apunta `bufp`. La llamada lee los últimos `len` bytes del búfer de registro (de forma no destructiva), pero no lee más de lo que se escribió en el búfer desde el último comando de vaciado del búfer circular (véase el comando 5 más abajo). La llamada devuelve el número de bytes leídos.
 
 `SYSLOG_ACTION_READ_CLEAR` (4)
 
-: Lea y despeje todos los mensajes que quedan en el búfer de anillo. La llamada hace exactamente lo mismo que para un `type` de 3, pero también ejecuta el comando "Búfer de anillo claro".
+: Leer y vaciar todos los mensajes que quedan en el búfer circular. La llamada realiza exactamente lo mismo que con un `type` de 3, pero además ejecuta el comando de vaciado del búfer circular.
 
 `SYSLOG_ACTION_CLEAR` (5)
 
-: La llamada ejecuta sólo el comando "clear ring buffer". Los argumentos `bufp` y `size` son ignorados.
+: La llamada ejecuta únicamente el comando de vaciado del búfer circular. Se ignoran los argumentos `bufp` y `size`.
 
-: Este comando no aclara el buffer de anillo. En cambio, establece una variable de contabilidad del núcleo que determina los resultados devueltos por comandos 3 (`SYSLOG_ACTION_READ_ALL`) y 4 (`SYSLOG_ACTION_READ_CLEAR`). Este comando no tiene efecto en los comandos 2 (`SYSLOG_ACTION_READ`) y 9 (`SYSLOG_ACTION_SIZE_UNREAD`).
+: Este comando no vacía realmente el búfer circular. En su lugar, establece una variable de control interno del núcleo que determina los resultados que devuelven los comandos 3 (`SYSLOG_ACTION_READ_ALL`) y 4 (`SYSLOG_ACTION_READ_CLEAR`). No tiene efecto sobre los comandos 2 (`SYSLOG_ACTION_READ`) y 9 (`SYSLOG_ACTION_SIZE_UNREAD`).
 
 `SYSLOG_ACTION_CONSOLE_OFF` (6)
 
-: El comando guarda el valor actual de `console_loglevel` y luego se establece `console_loglevel` a `minimum_console_loglevel`, de modo que no se imprimen mensajes a la consola. Antes de Linux 2.6.32, el comando simplemente se establece `console_loglevel` a `minimum_console_loglevel`. Ver la discusión de `/proc/sys/kernel/printk`, abajo.
+: El comando guarda el valor actual de `console_loglevel` y después establece `console_loglevel` a `minimum_console_loglevel`, de modo que no se imprimen mensajes en la consola. Antes de Linux 2.6.32, simplemente establecía `console_loglevel` a `minimum_console_loglevel`. Véase la explicación de `/proc/sys/kernel/printk` más abajo.
 
-: Los argumentos `bufp` y `size` son ignorados.
+: Se ignoran los argumentos `bufp` y `size`.
 
 `SYSLOG_ACTION_CONSOLE_ON` (7)
 
-: Si se ha realizado un comando `SYSLOG_ACTION_CONSOLE_OFF` anterior, este comando restaura `console_loglevel` al valor que fue guardado por ese comando. Antes de Linux 2.6.32, este comando simplemente establece `console_loglevel` a `default_console_loglevel`. Ver la discusión de `/proc/sys/kernel/printk`, abajo.
+: Si se ha ejecutado anteriormente un comando `SYSLOG_ACTION_CONSOLE_OFF`, este comando restaura `console_loglevel` al valor guardado por aquel. Antes de Linux 2.6.32, simplemente establecía `console_loglevel` a `default_console_loglevel`. Véase la explicación de `/proc/sys/kernel/printk` más abajo.
 
-: Los argumentos `bufp` y `size` son ignorados.
+: Se ignoran los argumentos `bufp` y `size`.
 
 `SYSLOG_ACTION_CONSOLE_LEVEL` (8)
 
-: La llamada establece `console_loglevel` al valor dado en `size`, que debe ser un entero entre 1 y 8 (inclusive).El núcleo ejecuta silenciosamente un valor mínimo de `minimum_console_loglevel` para `size`. Vea la sección de nivel de registro para detalles. El argumento `bufp` es ignorado.
+: La llamada establece `console_loglevel` al valor indicado en `size`, que debe ser un entero entre 1 y 8, ambos inclusive. El núcleo impone silenciosamente `minimum_console_loglevel` como valor mínimo de `size`. Véase la sección dedicada al nivel de registro para más detalles.
+
+: Se ignora el argumento `bufp`.
 
 `SYSLOG_ACTION_SIZE_UNREAD` (9) (desde Linux 2.4.10)
 
-: La llamada devuelve el número de bytes que se pueden leer actualmente en el buffer de registro del núcleo a través del comando 2 (`SYSLOG_ACTION_READ`). Los argumentos `bufp` y `size` son ignorados.
+: La llamada devuelve el número de bytes actualmente disponibles para su lectura en el búfer de registro del núcleo mediante el comando 2 (`SYSLOG_ACTION_READ`).
+
+: Se ignoran los argumentos `bufp` y `size`.
 
 `SYSLOG_ACTION_SIZE_BUFFER` (10) (desde Linux 2.6.6)
 
-: Este comando devuelve el tamaño total del buffer de registro del núcleo. Los argumentos `bufp` y `size` son ignorados.
+: Este comando devuelve el tamaño total del búfer de registro del núcleo.
 
-Todos los comandos excepto 3 y 10 requieren privilegio. En Linux kernels antes de Linux 2.6.37, los tipos de comando 3 y 10 se permiten procesos no privilegiados; ya que Linux 2.6.37, estos comandos se permiten a procesos no privatizados solamente si `/proc/sys/kernel/dmesg_restrict` tiene el valor 0. Antes de Linux 2.6.37, "privileged" significa que el caller tiene la `CAP_SYS_ADMIN` Desde Linux 2.6.37, "privileged" significa que el callador tiene la capacidad `CAP_SYS_ADMIN` (ahora deprecatada para este propósito) o la (nueva) capacidad `CAP_SYSLOG`.
+: Se ignoran los argumentos `bufp` y `size`.
+
+Todos los comandos excepto el 3 y el 10 requieren privilegios. En los núcleos Linux anteriores a Linux 2.6.37, se permite a los procesos sin privilegios utilizar los comandos de tipo 3 y 10; desde Linux 2.6.37, solo se permite a los procesos sin privilegios utilizar estos comandos si `/proc/sys/kernel/dmesg_restrict` tiene el valor 0. Antes de Linux 2.6.37, «privilegiado» significa que el llamante dispone de la capacidad `CAP_SYS_ADMIN`. Desde Linux 2.6.37, «privilegiado» significa que el llamante dispone de la capacidad `CAP_SYS_ADMIN` (actualmente desaconsejada para esta finalidad) o de la (nueva) capacidad `CAP_SYSLOG`.
 
 ### `/proc/sys/kernel/printk`
 
-`/proc/sys/kernel/printk` es un archivo de escritura que contiene cuatro valores enteros que influyen en el comportamiento del kernel `printk()` al imprimir o registrar mensajes de error. Los cuatro valores son:
+`/proc/sys/kernel/printk` es un archivo en el que se puede escribir y que contiene cuatro valores enteros que influyen en el comportamiento de `printk()` del núcleo al imprimir o registrar mensajes de error. Los cuatro valores son:
 
 `console_loglevel`
 
-: Sólo los mensajes con un nivel de registro inferior al valor de este valor se imprimen a la consola. `DEFAULT_CONSOLE_LOGLEVEL` (7), pero está listo para 4 si la línea de comando del núcleo contiene la palabra "quiet", 10 si la línea de comando del núcleo contiene la palabra "debug", y 15 en caso de falla del núcleo (el 10 y 15 son sólo tontos, y equivalentes a 8). El valor de `console_loglevel` se puede configurar (a un valor en el rango 1–8) por una llamada `syslog()` con `type` de 8.
+: Solo se imprimen en la consola los mensajes con un nivel de registro inferior a este valor. El valor predeterminado de este campo es `DEFAULT_CONSOLE_LOGLEVEL` (7), pero se establece a 4 si la línea de órdenes del núcleo contiene la palabra «quiet», a 10 si contiene la palabra «debug» y a 15 en caso de fallo del núcleo (10 y 15 carecen de utilidad adicional y equivalen a 8). El valor de `console_loglevel` puede establecerse (en el intervalo de 1 a 8) mediante una llamada a `syslog()` con `type` igual a 8.
 
 `default_message_loglevel`
 
-: Este valor se utilizará como nivel de registro para los mensajes `printk()` que no tienen un nivel explícito. Hasta e incluyendo Linux 2.6.38, el valor predeterminado codificado por el valor predeterminado para este campo fue 4 (`KERN_WARNING`); ya que Linux 2.6.39, el valor predeterminado se define por la opción configuración del kernel `CONFIG_DEFAULT_MESSAGE_LOGLEVEL`, que predetermina 4.
+: Este valor se utiliza como nivel de registro de los mensajes de `printk()` que no tienen un nivel explícito. Hasta Linux 2.6.38 inclusive, el valor predeterminado codificado directamente para este campo era 4 (`KERN_WARNING`); desde Linux 2.6.39, el valor predeterminado viene definido por la opción de configuración del núcleo `CONFIG_DEFAULT_MESSAGE_LOGLEVEL`, cuyo valor predeterminado es 4.
 
 `minimum_console_loglevel`
 
-: El valor en este campo es el valor mínimo al que se puede configurar `console_loglevel`.
+: El valor de este campo es el valor mínimo que se puede asignar a `console_loglevel`.
 
 `default_console_loglevel`
 
-: Este es el valor predeterminado de `console_loglevel`.
+: Es el valor predeterminado de `console_loglevel`.
 
 ### El nivel de registro
 
-Cada mensaje `printk`() tiene su propio nivel de registro. Si el nivel de registro no se especifica explícitamente como parte del mensaje, se omite a `default_message_loglevel`. El significado convencional del nivel de registro es el siguiente:
+Cada mensaje de `printk()` tiene su propio nivel de registro. Si el nivel de registro no se especifica explícitamente como parte del mensaje, se utiliza el valor de `default_message_loglevel`. El significado convencional del nivel de registro es el siguiente:
 
-|  |  |  |
-| --- | --- | --- |
-| Constante de la pila | Valor de nivel | `Meaning` |
+| Constante del núcleo | Nivel | Significado |
+| --- | ---: | --- |
 | `KERN_EMERG` | 0 | El sistema es inutilizable |
 | `KERN_ALERT` | 1 | Se deben tomar medidas inmediatamente |
 | `KERN_CRIT` | 2 | Condiciones críticas |
 | `KERN_ERR` | 3 | Condiciones de error |
-| `KERN_WARNING` | 4 | Condiciones de alerta |
-| `KERN_NOTICE` | 5 | Estado normal pero significativo |
+| `KERN_WARNING` | 4 | Condiciones de advertencia |
+| `KERN_NOTICE` | 5 | Condición normal pero significativa |
 | `KERN_INFO` | 6 | Información |
-| `KERN_DEBUG` | 7 | Mensajes de nivel de depuración |
+| `KERN_DEBUG` | 7 | Mensajes de depuración |
 
-La rutina del kernel `printk()` imprimirá un mensaje en la consola sólo si tiene un nivel de registro inferior al valor de `console_loglevel`.
+La rutina `printk()` del núcleo solo imprimirá un mensaje en la consola si tiene un nivel de registro inferior al valor de `console_loglevel`.
 
 ## Valor de retorno
 
-Para `type` iguales a 2, 3, o 4, una llamada exitosa `syslog()` devuelve el número de bytes leído. `type` 9, `syslog()` devuelve el número de bytes disponibles actualmente para ser leído en el buffer de registro del núcleo. `type` 10, `syslog()` devuelve el tamaño total del búfer de registro del núcleo. Para otros valores de `type`, 0 es devuelto por el éxito.
+Para `type` igual a 2, 3 o 4, una llamada satisfactoria a `syslog()` devuelve el número de bytes leídos. Para `type` igual a 9, `syslog()` devuelve el número de bytes actualmente disponibles para su lectura en el búfer de registro del núcleo. Para `type` igual a 10, `syslog()` devuelve el tamaño total del búfer de registro del núcleo. Para los demás valores de `type`, se devuelve 0 si la llamada tiene éxito.
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
 `EINVAL`
 
-: Malas discusiones (por ejemplo, mala `type`; o para `type` 2, 3, o 4, `buf` es `NULL`, o `size` es menos que cero; o para `type` 8, el `level` está fuera del rango 1 a 8).
+: Argumentos no válidos (por ejemplo, `type` no válido; o, para `type` 2, 3 o 4, `buf` es `NULL` o `size` es inferior a cero; o, para `type` 8, `level` está fuera del intervalo de 1 a 8).
 
 `ENOSYS`
 
-: Esta llamada al sistema `syslog()` no está disponible, porque el núcleo fue compilado con la opción `CONFIG_PRINTK` configuración del kernel deshabilitado.
+: Esta llamada al sistema `syslog()` no está disponible porque el núcleo se compiló con la opción de configuración `CONFIG_PRINTK` deshabilitada.
 
 `EPERM`
 
-: Se intentó cambiar `console_loglevel` o despejar el búfer de anillo de mensaje del núcleo por un proceso sin privilegio suficiente (más precisamente: sin la capacidad `CAP_SYS_ADMIN` o `CAP_SYSLOG`).
+: Un proceso sin privilegios suficientes intentó cambiar `console_loglevel` o vaciar el búfer circular de mensajes del núcleo (más precisamente, sin disponer de la capacidad `CAP_SYS_ADMIN` o `CAP_SYSLOG`).
 
 `ERESTARTSYS`
 
-: La llamada al sistema fue interrumpida por una señal; nada se leía. (Esto sólo se puede ver durante un rastro.)
+: La llamada al sistema fue interrumpida por una señal; no se leyó nada. (Esto solo puede observarse durante una traza.)
 
 ## Estándares
 
@@ -170,7 +175,7 @@ Linux.
 
 ## Historia
 
-Desde el principio, la gente señaló que es lamentable que una llamada al sistema y una rutina de biblioteca del mismo nombre sean animales completamente diferentes.
+Desde el principio se señaló que resulta desafortunado que una llamada al sistema y una rutina de biblioteca del mismo nombre sean cosas completamente distintas.
 
 ## Véase también
 
