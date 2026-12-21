@@ -1,0 +1,45 @@
+{
+  "id": "CD-20261221-077",
+  "date": "2026-12-21",
+  "baseline_commit": "12e03aeb7421535aa62dfa6e98a743252f7e1782",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 457,
+  "pending": 44,
+  "pages": [
+    {
+      "page": "openat2",
+      "source_path": "man/man2/openat2.2",
+      "source_sha256": "3eb9f02bff9576546b7bab50936580c53acbe8d5da98accede9f91c64cadad13",
+      "source_git_blob": "dbc1f1e4988ad2c208974f78b547693eecf61189",
+      "previous_sha256": "2e8ed995b4ede6a0d0d2e4b24d2829be4d8d3cd7c80bba7113a23ce82ee2b9e8",
+      "previous_git_blob": "c31d4884df326875f1cb2e9d5bd98593af1074b6",
+      "translation_sha256": "eb9de6cbf684e60565b09265c0f787de599742b87c5beac015e3c429a14938f6",
+      "translation_git_blob": "647e80b7e948880f26af27101ac7dea9baeeef73",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "The open_how structure",
+        "Extensibility"
+      ],
+      "source_pre_blocks": 4,
+      "translation_literal_blocks": 4,
+      "literal_blocks_check": "Bloques conservados íntegros y cotejados con el roff",
+      "changed": true,
+      "correction_id": "CD-20261221-077-01",
+      "discrepancy": "El borrador llamaba «pequeña masa» a la máscara de bits de resolve, introducía una doble negación en RESOLVE_BENEATH y perdía la prohibición de cruzar montajes en RESOLVE_NO_XDEV. La comparación de las versiones de open_how no explicaba con claridad el efecto del relleno.",
+      "correction": "Se restituyeron los seis indicadores de resolución, los casos de enlace final con O_PATH y O_NOFOLLOW, las once entradas adicionales de error y los tres casos de tamaño. Se separó el contenido de la edición 6.20 de la disponibilidad en Linux 6.18.66."
+    }
+  ]
+}

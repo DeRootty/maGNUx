@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (21-12-2026)** [456 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 45 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (21-12-2026)** [457 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 44 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -142,7 +142,7 @@
 | [open.2](open.md) | [roff](original/open.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [open_by_handle_at.2](open_by_handle_at.md) | [roff](original/open_by_handle_at.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [open_tree.2](open_tree.md) | [roff](original/open_tree.2) | Cotejo directo completo por asistente, revisión humana pendiente |
-| [openat2.2](openat2.md) | [roff](original/openat2.2) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [openat2.2](openat2.md) | [roff](original/openat2.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [pause.2](pause.md) | [roff](original/pause.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [perf_event_open.2](perf_event_open.md) | [roff](original/perf_event_open.2) | Borrador íntegro; 11 pasajes corregidos en cotejo parcial |
 | [personality.2](personality.md) | [roff](original/personality.2) | Borrador automático íntegro |

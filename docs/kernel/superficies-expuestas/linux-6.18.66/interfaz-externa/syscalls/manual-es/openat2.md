@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/openat2.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo por el asistente el 21-12-2026.** Traducción automática inicial del 17-12-2026. [Informe del lote](auditoria-semantica/cotejo-directo-077.md). Quedan pendientes la revisión humana y la validación en Linux 6.18.66. Para decisiones de autorización o ABI deben consultarse el original y la interfaz del núcleo.
 
 Autoría: Copyright 2019, Aleksa Sarai <cyphar@cyphar.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/openat2.2`; SHA-256 `3eb9f02bff9576546b7bab50936580c53a
 
 ## Nombre
 
-`openat2` - abrir y posiblemente crear un archivo (extended)
+`openat2` - abrir un archivo y, si procede, crearlo (interfaz ampliada)
 
 ## Biblioteca
 
@@ -30,157 +30,118 @@ long syscall(SYS_openat2, int dirfd, const char *path,
              struct open_how *how, size_t size);
 ```
 
-`Note`: glibc no proporciona envoltura para `openat2()`, necesitando el uso de `syscall(2)`.
+Según el manual, glibc no proporciona una función envoltorio para `openat2()`, por lo que es necesario utilizar `syscall(2)`.
 
 ## Descripción
 
-La llamada al sistema `openat2()` es una extensión de `openat(2)` y proporciona un superconjunto de su funcionalidad.
+`openat2()` amplía la llamada al sistema `openat(2)` y ofrece todas sus funciones.
 
-La llamada al sistema `openat2()` abre el archivo especificado por `path`. Si el archivo especificado no existe, puede crearse opcionalmente (si `O_CREAT` se especifica en `how.flags`).
+La llamada al sistema `openat2()` abre el archivo cuya ruta indica `path`. Si el archivo no existe, la llamada puede crearlo si `how.flags` incluye `O_CREAT`.
 
-Como en `openat(2)`, si `path` es relativo, se interpreta respecto al directorio identificado por el descriptor `dirfd` (o respecto al directorio de trabajo actual del proceso invocante si `dirfd` vale `AT_FDCWD`). Si `path` es absoluto, se ignora `dirfd` salvo que `how.resolve` contenga `RESOLVE_IN_ROOT`, en cuyo caso `path` se resuelve respecto a `dirfd`.
+Al igual que en `openat(2)`, una ruta relativa se interpreta respecto del directorio al que hace referencia el descriptor `dirfd`. Si `dirfd` tiene el valor especial `AT_FDCWD`, se utiliza el directorio de trabajo actual del proceso llamante. Si `path` es una ruta absoluta, se ignora `dirfd`, salvo que `how.resolve` incluya `RESOLVE_IN_ROOT`, en cuyo caso se resuelve respecto de `dirfd`.
 
-En lugar de tomar un solo argumento `flags`, se aprueba una estructura extensible (`how`) para permitir futuras extensiones. El argumento `size` debe ser especificado como `sizeof(struct open_how)`.
+Para permitir futuras ampliaciones, se pasa una estructura extensible mediante `how` en lugar de un único argumento `flags`. El valor de `size` debe ser `sizeof(struct open_how)`.
 
 ### La estructura `open_how`
 
-El argumento `how` especifica cómo debe abrirse `path`, y actúa como superconjunto de los argumentos `flags` y `mode` a `openat(2)`. Este argumento es un puntero a una estructura `open_how`, descrita en `open_how(2type)`.
+El argumento `how` especifica cómo abrir `path` y abarca las funciones de los argumentos `flags` y `mode` de `openat(2)`. Es un puntero a una estructura `open_how`, descrita en `open_how(2type)`.
 
-Cualquier futura extensión a `openat2()` será implementada como nuevos campos anexados a la estructura `open_how`, con un valor cero en un nuevo campo que resulta en el comportamiento del núcleo como si ese campo de extensión no estuviera presente. Por lo tanto, el callador debe rellenar cero esta estructura sobre la inicialización. (Vea la sección "Extensibilidad" de la `NOTES` para más detalles sobre por qué es necesario).
+Las futuras ampliaciones de `openat2()` se implementarán añadiendo campos al final de `open_how`. Si un campo nuevo vale cero, el núcleo se comportará como si ese campo no existiera. Por tanto, el llamante **debe inicializar a cero toda la estructura**. Véase la explicación en **Extensibilidad**, dentro de **Notas**.
 
-Los campos de la estructura `open_how` son los siguientes:
+Los campos de `open_how` son los siguientes.
 
-`flags`
+**`flags`**
 
-: Este campo especifica la creación de archivos y los indicadores de estado de archivo para utilizar al abrir el archivo. Todas los indicadores `O_`* definidas para `openat(2)` son válidas `openat2()` valores de indicador.
+Especifica los indicadores de creación y de estado que se utilizarán al abrir el archivo. Todos los indicadores `O_*` definidos para `openat(2)` son válidos en `openat2()`. Mientras que `openat(2)` ignora los bits desconocidos en `flags`, `openat2()` devuelve un error si `how.flags` contiene indicadores desconocidos o incompatibles entre sí.
 
-: Mientras que `openat(2)` ignora bits desconocidos en su argumento `flags`, `openat2()` devuelve un error si se especifican indicadores desconocidas o conflictivas en `how.flags`.
+`openat2()` admite además **`OPENAT2_REGULAR` (desde Linux 7.2)**, que solo permite abrir el archivo indicado en `path` si es un archivo ordinario.
 
-: `openat2()` también soporta las siguientes indicadores adicionales:
+> **Nota de cotejo.** El manual describe aquí una versión posterior al núcleo de referencia de maGNUx. `OPENAT2_REGULAR` no figura entre los indicadores de apertura válidos de Linux 6.18.66. Véase el [contraste de versiones](auditoria-semantica/cotejo-directo-077.md#alcance-de-la-versión).
 
-`OPENAT2_REGULAR` (desde Linux 7.2)
+**`mode`**
 
-: Abra el archivo especificado por `path` sólo si es un archivo regular.
+Indica el modo del archivo nuevo con la misma semántica que el argumento `mode` de `openat(2)`.
 
-`mode`
+`openat(2)` ignora los bits de `mode` ajenos a la máscara `07777`. Si `how.mode` contiene alguno de esos bits, `openat2()` devuelve un error. También devuelve un error si `how.mode` es distinto de cero y `how.flags` no contiene ni `O_CREAT` ni `O_TMPFILE`.
 
-: Este campo especifica el modo para el nuevo archivo, con semántica idéntica al argumento `mode` de `openat(2)`.
+**`resolve`**
 
-: Mientras que `openat(2)` ignora bits distintos a los de la gama `07777` en su argumento `mode`, `openat2()` devuelve un error si `how.mode` contiene bits distintos a `07777`. De igual manera, se devuelve un error si `openat2()` es llamado con un nozero `how.mode` y `how.flags` no contiene `O_CREAT` o `O_TMPFILE`.
+Es una máscara de bits cuyos indicadores modifican la forma de resolver **todos** los componentes de `path` (véase `path_resolution(7)`). Su finalidad principal es permitir que los programas de confianza restrinjan cómo se resuelven las rutas que no son de confianza o las situadas dentro de directorios que no son de confianza.
 
-`resolve`
+A continuación se enumeran todos los indicadores de `resolve`.
 
-: Se trata de una pequeña masa de indicadores que modifican la forma en que se resolverán todos los componentes de `path`. (Ver `path_resolution(7)` para información de fondo.)
+**`RESOLVE_BENEATH`**
 
-: El caso de uso primario para estas indicadores es permitir que los programas de confianza restrinjan cómo se resuelven los caminos no confiados (o los caminos dentro de directorios no confiados). La lista completa de los indicadores `resolve` es la siguiente:
+Impide que la resolución tenga éxito si en algún paso se sale del árbol de directorios que tiene por raíz el directorio indicado por `dirfd`. Se rechazan tanto los enlaces simbólicos con destino absoluto como las rutas absolutas en `path`.
 
-`RESOLVE_BENEATH`
+Actualmente este indicador también impide resolver enlaces mágicos (véase más adelante), pero ese comportamiento podría cambiar. Para garantizar que no se resuelvan, el llamante debería especificar expresamente `RESOLVE_NO_MAGICLINKS`.
 
-: No permita que la resolución de ruta tenga éxito si ningún componente de la resolución no es descendiente del directorio indicado por `dirfd`. Esto hace que se deschacen enlaces simbólicos absolutos (y valores absolutos de `path`).
+**`RESOLVE_IN_ROOT`**
 
-: Actualmente, esta indicador también deshabilita la resolución de enlace mágico (ver abajo). Sin embargo, esto puede cambiar en el futuro. Por lo tanto, para asegurar que los enlaces mágicos no se resuelven, el callador debe especificar explícitamente `RESOLVE_NO_MAGICLINKS`.
+Trata el directorio indicado por `dirfd` como directorio raíz durante la resolución de `path`. Los destinos absolutos de los enlaces simbólicos se interpretan respecto de `dirfd`. Si un componente del prefijo de `path` equivale al directorio indicado por `dirfd`, un componente `..` que lo siga inmediatamente también equivale a ese directorio, del mismo modo que `/..` equivale tradicionalmente a `/`. Si `path` es absoluta, también se interpreta respecto de `dirfd`.
 
-`RESOLVE_IN_ROOT`
+El efecto es como si el proceso llamante hubiera utilizado `chroot(2)` para sustituir temporalmente su directorio raíz por el indicado por `dirfd`. Mientras que `chroot(2)` cambia de forma permanente la raíz del sistema de archivos del proceso, `RESOLVE_IN_ROOT` permite restringir eficazmente la resolución de la ruta para cada apertura por separado.
 
-: Trate el directorio a que se refiere `dirfd` como el directorio raíz mientras se resuelve `path`. Enlaces simbólicos absolutos se interpretan en relación con `dirfd`. Si un componente de prefijo `path` equates to `dirfd`, luego un inmediatamente después `..` componente ecuatorialmente `dirfd` (como `/..` tradicionalmente equivalente a `/`). Si `path` es absoluto, también se interpreta en relación con `dirfd`.
+Actualmente este indicador también impide resolver enlaces mágicos. Como esto podría cambiar, para garantizar que no se resuelvan se debería especificar expresamente `RESOLVE_NO_MAGICLINKS`.
 
-: El efecto de esta indicador es como si el proceso invocante hubiera utilizado `chroot(2)` (temporalmente) modificar su directorio raíz (al directorio a que se refiere `dirfd`). Sin embargo, a diferencia de `chroot(2)` (que cambia la raíz del sistema de archivos permanentemente para un proceso), `RESOLVE_IN_ROOT` permite un programa para restringir eficientemente la resolución de ruta en una base per-abierta.
+**`RESOLVE_NO_MAGICLINKS`**
 
-: Actualmente, esta indicador también deshabilita la resolución de enlace mágico. Sin embargo, esto puede cambiar en el futuro. Por lo tanto, para asegurar que los enlaces mágicos no se resuelven, el callador debe especificar explícitamente `RESOLVE_NO_MAGICLINKS`.
+Impide resolver cualquier enlace mágico durante la resolución de la ruta.
 
-`RESOLVE_NO_MAGICLINKS`
+Los enlaces mágicos son objetos parecidos a los enlaces simbólicos que se encuentran sobre todo en `proc(5)`. Algunos ejemplos son `/proc/pid/exe` y `/proc/pid/fd/*`. Véase `symlink(7)` para más detalles.
 
-: Desactivar toda resolución de enlace mágico durante la resolución de ruta.
+Abrir un enlace mágico sin saberlo puede entrañar riesgos para algunas aplicaciones.
 
-: Los enlaces mágicos son objetos simbólicos similares a los enlaces que se encuentran en `proc(5)`; ejemplos incluyen `/proc/`pid`/exe` y `/proc/`pid*`/fd`/**. (Ver `symlink(7)` para más detalles.)
+- Si el proceso que abre la ruta es un proceso de control sin terminal de control en ese momento (véase `credentials(7)`), al abrir un enlace mágico de `/proc/pid/fd` que apunte a un terminal adquiriría un terminal de control.
+- En un entorno con contenedores, un enlace mágico de `/proc` puede hacer referencia a un objeto externo al contenedor y permitir así salir de él.
 
-: La apertura de enlaces mágicos sin saberlo puede ser arriesgada para algunas aplicaciones. Ejemplos de tales riesgos incluyen los siguientes:
+Por estos riesgos, una aplicación puede optar por desactivar la resolución de enlaces mágicos mediante `RESOLVE_NO_MAGICLINKS`.
 
-•
+Si el último componente de `path` (nombre base) es un enlace mágico, `how.resolve` contiene `RESOLVE_NO_MAGICLINKS` y `how.flags` incluye tanto `O_PATH` como `O_NOFOLLOW`, se devuelve un descriptor `O_PATH` que hace referencia al propio enlace mágico.
 
-: Si el proceso de apertura de un nombre de ruta es un proceso de control que actualmente no tiene terminal de control (ver `credentials(7)`), a continuación, abrir un enlace mágico dentro `/proc/`pid`/fd` que sucede a referirse a un terminal haría que el proceso adquiriría un terminal controlador.
+**`RESOLVE_NO_SYMLINKS`**
 
-•
+Impide resolver enlaces simbólicos durante la resolución de la ruta. Esta opción implica `RESOLVE_NO_MAGICLINKS`.
 
-: En un entorno containerizzato, un enlace mágico dentro de `/proc` puede referirse a un objeto fuera del contenedor, y por lo tanto puede proporcionar un medio para escapar del contenedor.
+Si el último componente de `path` (nombre base) es un enlace simbólico, `how.resolve` contiene `RESOLVE_NO_SYMLINKS` y `how.flags` incluye tanto `O_PATH` como `O_NOFOLLOW`, se devuelve un descriptor `O_PATH` que hace referencia al propio enlace simbólico.
 
-: Debido a estos riesgos, una aplicación puede preferir deshabilitar la resolución de enlaces mágicos usando el indicador `RESOLVE_NO_MAGICLINKS`.
+`RESOLVE_NO_SYMLINKS` afecta al tratamiento de los enlaces simbólicos en todos los componentes de `path`. El indicador de creación `O_NOFOLLOW` de `how.flags` solo afecta al último componente.
 
-: Si el componente de seguimiento (es decir, nombre de base) de `path` es un enlace mágico, `how.resolve` contiene `RESOLVE_NO_MAGICLINKS`, y `how.flags` contiene tanto `O_PATH` como `O_NOFOLLOW`, entonces se devolverá un descriptor de archivos `O_PATH` que hace referencia al enlace mágico.
+Dado el uso generalizado de los enlaces simbólicos, se recomienda que las aplicaciones permitan configurar el uso de `RESOLVE_NO_SYMLINKS`, salvo cuando responda a un objetivo de seguridad concreto. Activarlo indiscriminadamente en todas las llamadas a `openat2()` sin una razón específica de seguridad puede provocar errores inesperados en sistemas que antes funcionaban. Por ejemplo, una nueva versión de la distribución podría cambiar una ruta del sistema utilizada por la aplicación e introducir en ella un enlace simbólico.
 
-`RESOLVE_NO_SYMLINKS`
+**`RESOLVE_NO_XDEV`**
 
-: Desactivar la resolución de enlaces simbólicos durante la resolución de ruta. Esta opción implica `RESOLVE_NO_MAGICLINKS`.
+Prohíbe atravesar puntos de montaje al resolver la ruta, incluidos todos los montajes por vínculo (*bind mounts*). Por tanto, `path` debe estar en el mismo montaje que el directorio indicado por `dirfd` o, si `dirfd` vale `AT_FDCWD`, en el mismo montaje que el directorio de trabajo actual.
 
-: Si el componente de seguimiento (es decir, nombre de base) de `path` es un enlace simbólico, `how.resolve` contiene `RESOLVE_NO_SYMLINKS`, y `how.flags` contiene tanto `O_PATH` como `O_NOFOLLOW`, entonces se devolverá un descriptor de archivos `O_PATH` que hace referencia al enlace simbólico.
+Los montajes por vínculo son de uso frecuente. Se recomienda que las aplicaciones permitan configurar el uso de `RESOLVE_NO_XDEV`, salvo cuando obedezca a un objetivo de seguridad concreto. Aplicarlo indiscriminadamente a todas las llamadas a `openat2()` sin una razón específica de seguridad puede causar errores inesperados en sistemas que antes funcionaban. Por ejemplo, una nueva versión de la distribución podría modificar una ruta del sistema que utiliza la aplicación e introducir en ella un montaje por vínculo.
 
-: Tenga en cuenta que el efecto de el indicador `RESOLVE_NO_SYMLINKS`, que afecta el tratamiento de enlaces simbólicos en todos los componentes de `path`, difiere del efecto de el indicador de creación de archivos `O_NOFOLLOW` (en `how.flags`), que afecta el manejo de enlaces simbólicos sólo en el componente final de `path`.
+**`RESOLVE_CACHED` (desde Linux 5.12)**
 
-: Se alienta a las aplicaciones que emplean el indicador `RESOLVE_NO_SYMLINKS` a que hagan su uso configurable (a menos que se utilice para un propósito específico de seguridad), ya que los enlaces simbólicos son muy utilizados por los usuarios finales. La configuración de esta indicador indiscriminadamente, es decir, para fines no relacionados específicamente con la seguridad, para todos los usos de `openat2()` puede resultar en errores espurios en sistemas funcionales anteriores. Esto puede ocurrir si, por ejemplo, se modifica un nombre de ruta del sistema que se utiliza mediante una aplicación (por ejemplo, en una nueva versión de distribución) de modo que un componente de nombre de ruta (ahora) contenga un enlace simbólico.
+Hace que la apertura falle salvo que todos los componentes de la ruta se encuentren ya en la caché de búsqueda del núcleo. Si la búsqueda requiere cualquier revalidación u operación de E/S, `openat2()` falla con `EAGAIN`. De este modo se puede realizar una apertura rápida sin tener que delegarla en otro hilo ni recurrir a otros mecanismos que la aplicación utilice para las operaciones lentas.
 
-`RESOLVE_NO_XDEV`
-
-: Traversal de montaje de puntos durante la resolución de ruta (incluyendo todos los montajes de bind). Por lo tanto, `path` debe estar en el mismo montaje que el directorio a que se refiere `dirfd`, o en el mismo montaje que el directorio de trabajo actual si `dirfd` se especifica como `AT_FDCWD`.
-
-: Se alienta a las aplicaciones que emplean el indicador `RESOLVE_NO_XDEV` a que hagan su uso configurable (a menos que se utilice para un propósito específico de seguridad), ya que los montajes de bind son ampliamente utilizados por los usuarios finales. La configuración de esta indicador indiscriminadamente, es decir, para fines no relacionados específicamente con la seguridad, para todos los usos de `openat2()` puede resultar en errores espurios en sistemas previamente funcionales. Esto puede ocurrir si, por ejemplo, se modifica un nombre de ruta del sistema que se utiliza mediante una aplicación (por ejemplo, en una nueva versión de distribución) de modo que un componente de nombre de ruta (ahora) contenga un montura de unión.
-
-`RESOLVE_CACHED` (desde Linux 5.12)
-
-: Hacer que la operación abierta falle a menos que todos los componentes de ruta ya estén presentes en la caché de búsqueda del kernel. Si se necesita algún tipo de revalidación o I/O para satisfacer la búsqueda, `openat2()` falla con el error `EAGAIN`. Esto es útil para proporcionar un rápido paso abierto que se puede realizar sin recurrir a la descarga de hilos, u otros mecanismos que una aplicación podría utilizar para descargar operaciones más lentas.
-
-: Si hay otros bits que no sean los enumerados anteriormente que se establecen en `how.resolve`, se devuelve un error.
+Si se activa en `how.resolve` algún bit distinto de los enumerados, se devuelve un error.
 
 ## Valor de retorno
 
-En caso de éxito, se devuelve un nuevo descriptor de archivos. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito se devuelve un nuevo descriptor de archivo. En caso de error se devuelve `-1` y se establece `errno` para indicar la causa.
 
 ## Errores
 
-El conjunto de errores devueltos por `openat2()` incluye todos los errores devueltos por `openat(2)`, así como los siguientes errores adicionales:
+`openat2()` puede devolver todos los errores de `openat(2)` y, además, los siguientes.
 
-`E2BIG`
-
-: Una extensión que este kernel no soporta fue especificada en `how`. (Vea la sección "Extensibilidad" de `NOTES` para más detalles sobre cómo se manejan las extensiones.)
-
-`EAGAIN`
-
-: `how.resolve` contiene `RESOLVE_IN_ROOT` o `RESOLVE_BENEATH`, y el núcleo no pudo asegurar que un componente ".." no escapara (debido a una condición de carrera o ataque potencial). El llamante puede optar por volver a la llamada `openat2()`.
-
-`EAGAIN`
-
-: `RESOLVE_CACHED` fue establecido, y la operación abierta no se puede realizar utilizando sólo la información de caché. El callador debe volver a entrar sin `RESOLVE_CACHED` set en `how.resolve`.
-
-`EINVAL`
-
-: Se especificó un indicador desconocida o valor inválido en `how`.
-
-`EINVAL`
-
-: `mode` no es cero, pero `how.flags` no contiene `O_CREAT` o `O_TMPFILE`.
-
-`EINVAL`
-
-: `size` era más pequeño que cualquier versión conocida de `struct open_how`.
-
-`ELOOP`
-
-: `how.resolve` contiene `RESOLVE_NO_SYMLINKS`, y uno de los componentes del camino fue un enlace simbólico (o enlace mágico).
-
-`ELOOP`
-
-: `how.resolve` contiene `RESOLVE_NO_MAGICLINKS`, y uno de los componentes de la ruta fue un enlace mágico.
-
-`EXDEV`
-
-: `how.resolve` contiene `RESOLVE_IN_ROOT` o `RESOLVE_BENEATH`, y se detectó una fuga de la raíz durante la resolución de la ruta.
-
-`EXDEV`
-
-: `how.resolve` contiene `RESOLVE_NO_XDEV`, y un componente de ruta cruza un punto de montaje.
-
-`EFTYPE`
-
-: `how.flags` contiene `OPENAT2_REGULAR` flag y la ruta no es un archivo regular.
+| Error | Causa |
+|---|---|
+| `E2BIG` | Se especificó en `how` una extensión que el núcleo no admite. Véase **Extensibilidad** en **Notas**. |
+| `EAGAIN` | `how.resolve` incluye `RESOLVE_IN_ROOT` o `RESOLVE_BENEATH` y, a causa de una condición de carrera o de un posible ataque, el núcleo no pudo garantizar que un componente `..` se mantuviera dentro del árbol permitido. El llamante puede volver a intentar la llamada a `openat2()`. |
+| `EAGAIN` | Se especificó `RESOLVE_CACHED` y la apertura no puede completarse únicamente con la información de la caché. El llamante debería repetir la operación sin `RESOLVE_CACHED` en `how.resolve`. |
+| `EINVAL` | Se especificó en `how` un indicador desconocido o un valor no válido. |
+| `EINVAL` | `mode` es distinto de cero y `how.flags` no contiene ni `O_CREAT` ni `O_TMPFILE`. |
+| `EINVAL` | `size` era inferior al tamaño de la menor versión conocida de `struct open_how`. |
+| `ELOOP` | `how.resolve` incluye `RESOLVE_NO_SYMLINKS` y uno de los componentes de la ruta era un enlace simbólico o mágico. |
+| `ELOOP` | `how.resolve` incluye `RESOLVE_NO_MAGICLINKS` y uno de los componentes de la ruta era un enlace mágico. |
+| `EXDEV` | `how.resolve` incluye `RESOLVE_IN_ROOT` o `RESOLVE_BENEATH` y se detectó una salida de la raíz permitida al resolver la ruta. |
+| `EXDEV` | `how.resolve` incluye `RESOLVE_NO_XDEV` y un componente de la ruta cruza un punto de montaje. |
+| `EFTYPE` | `how.flags` incluye `OPENAT2_REGULAR` y la ruta no designa un archivo ordinario. |
 
 ## Estándares
 
@@ -190,29 +151,23 @@ Linux.
 
 Linux 5.6.
 
-La semántica de `RESOLVE_BENEATH` fueron modeladas después de la `O_BENEATH` de FreeBSD, pero evitaron un fallo de corrección bien conocido en la implementación de FreeBSD que lo hizo efectivamente inseguro. Más tarde, FreeBSD 13 introdujo `O_RESOLVE_BENEATH` para reemplazar el inseguro `O_BENEATH`. La semántica `O_RESOLVE_BENEATH` de FreeBSD se basa en la `RESOLVE_BENEATH` de Linux y los dos ahora son funcionales.
+La semántica de `RESOLVE_BENEATH` se inspiró en la de `O_BENEATH` de FreeBSD, pero evitó un conocido defecto de la implementación de FreeBSD que la hacía insegura en la práctica. Posteriormente, FreeBSD 13 introdujo `O_RESOLVE_BENEATH` para sustituir al inseguro `O_BENEATH`. La semántica de `O_RESOLVE_BENEATH` de FreeBSD se basa en la de `RESOLVE_BENEATH` de Linux y actualmente ambas opciones son funcionalmente equivalentes.
 
 ## Notas
 
 ### Extensibilidad
 
-Para permitir la extensibilidad futura, `openat2()` requiere la aplicación de espacio-usuario para especificar el tamaño de la estructura `open_how` que está pasando. Al proporcionar esta información, es posible que `openat2()` proporcione tanto hacia adelante como hacia atrás-compatibilidad, con `size` actuando como un número de versión implícita. (Porque los nuevos campos de extensión siempre serán anexados, el tamaño de la estructura siempre aumentará.) Este diseño de extensibilidad es muy similar a otras llamadas al sistema como `sched_setattr(2)`, `perf_event_open(2)`, y `clone3(2)`.
+Para permitir futuras ampliaciones, `openat2()` exige a la aplicación del espacio de usuario que indique el tamaño de la estructura `open_how` que le pasa. De este modo, `size` actúa como número de versión implícito y permite mantener la compatibilidad con versiones anteriores y posteriores. Como los campos nuevos siempre se añaden al final, el tamaño de la estructura aumenta con cada ampliación. El diseño es muy similar al de otras llamadas al sistema, como `sched_setattr(2)`, `perf_event_open(2)` y `clone3(2)`.
 
-Si dejamos que `usize` sea el tamaño de la estructura especificado por la aplicación usuario-espacio, y `ksize` sea el tamaño de la estructura que el núcleo soporta, entonces hay tres casos a considerar:
+Sea `usize` el tamaño que indica la aplicación del espacio de usuario y `ksize` el tamaño de la estructura que admite el núcleo. Hay tres casos.
 
-•
+- **`ksize == usize`.** Las versiones coinciden y se puede utilizar `how` tal cual.
+- **`ksize > usize`.** El núcleo admite campos de extensión que la aplicación desconoce. Como el valor cero en un campo añadido indica que no se solicita ninguna acción, el núcleo trata todos los campos que la aplicación no ha proporcionado como si valieran cero. Así se mantiene la compatibilidad con aplicaciones anteriores.
+- **`ksize < usize`.** La aplicación conoce campos que el núcleo no admite. Como el valor cero debe carecer de efecto en cualquier campo de extensión, el núcleo puede ignorar con seguridad los campos que no admite si todos sus bytes son cero. Si algún campo no admitido tiene un valor distinto de cero, la llamada devuelve `-1` y establece `errno` en `E2BIG`. De esta forma se mantiene la compatibilidad con aplicaciones posteriores.
 
-: Si `ksize` es igual a `usize`, entonces no hay desajuste de la versión y `how` se puede utilizar verbatim.
+La definición de `struct open_how` puede cambiar en el futuro al añadirse campos cuando se actualicen las cabeceras del sistema. Las aplicaciones del espacio de usuario deberían inicializar a cero toda la estructura para evitar que la recompilación con cabeceras nuevas provoque errores inesperados en tiempo de ejecución.
 
-•
-
-: Si `ksize` es mayor que `usize`, entonces hay algunos campos de extensión que el kernel soporta que la aplicación del espacio-usuario no es consciente. Debido a que un valor cero en cualquier campo de extensión añadido significa un no-op, el kernel trata todos los campos de extensión no proporcionados por la aplicación del espacio-usuario como tener valores cero. Esto proporciona compatibilidad atrasada.
-
-•
-
-: Si `ksize` es más pequeño que `usize`, entonces hay algunos campos de extensión que la aplicación usuario-espacio es consciente de pero que el kernel no soporta. Debido a que cualquier campo de extensión debe tener sus valores cero significan un no-op, el núcleo puede ignorar con seguridad los campos de extensión no soportados si son todos-cero. Si cualquier campo de extensión no soportado es no-cero, entonces -1 es devuelto y `errno` está listo `E2BIG`Esto proporciona compatibilidad con los avances.
-
-Debido a que la definición de `struct open_how` puede cambiar en el futuro (con nuevos campos que se agregan cuando se actualizan los encabezados del sistema), las aplicaciones del espacio-usuario deben cambiar cero-fill `struct open_how` para asegurar que recompilar el programa con nuevos encabezados no resultará en errores espurios en el tiempo de ejecución. La forma más simple es utilizar un inicializador designado:
+La forma más sencilla es utilizar un inicializador designado.
 
 ```
 struct open_how how = { .flags = O_RDWR,
@@ -220,7 +175,7 @@ struct open_how how = { .flags = O_RDWR,
                         .resolve = RESOLVE_IN_ROOT };
 ```
 
-o explícitamente utilizando `memset(3)` o similar:
+Otra posibilidad es inicializar explícitamente la estructura mediante `memset(3)` u otra función similar.
 
 ```
 struct open_how how;
@@ -229,7 +184,7 @@ how.flags = O_RDWR;
 how.resolve = RESOLVE_IN_ROOT;
 ```
 
-Una aplicación de espacio-usuario que desea determinar qué extensiones soporta el núcleo de funcionamiento puede hacerlo mediante la realización de una búsqueda binaria en `size` con una estructura que tiene cada byte nonzero (para encontrar el valor más grande que no produce un error de `E2BIG`).
+Para determinar qué extensiones admite el núcleo en ejecución, una aplicación del espacio de usuario puede realizar una búsqueda binaria sobre `size` con una estructura en la que todos los bytes sean distintos de cero. Se busca el mayor valor de `size` que no produzca el error `E2BIG`.
 
 ## Véase también
 
