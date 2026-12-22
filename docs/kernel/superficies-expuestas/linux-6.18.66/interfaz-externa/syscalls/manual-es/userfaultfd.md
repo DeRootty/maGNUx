@@ -2,15 +2,17 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/userfaultfd.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo completo por asistente, 22-12-2026 (CD-20261222-117). Revisión semántica humana pendiente.** Traducción inicial automática del 17-12-2026; cotejada y rectificada frente al original roff, conservando los bloques literales. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original. [Registro del cotejo](auditoria-semantica/cotejo-directo-117.md).
 
 Autoría: Copyright 2016, International Business Machines Corp.; Copyright 2017, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
 Fuente exacta: `man/man2/userfaultfd.2`; SHA-256 `b11b11e570081a69077914e51e8d9bc1c7fa50c30a2883d2a38539c0738203a1`. Motor local Argos en→es 1.0; revisión humana pendiente. Apartados principales cotejados: 12; segmentos con conservación literal por fragmentos: 5.
 
+> **Nota editorial de alcance:** la fuente atribuye las funcionalidades RWP a Linux 7.2. Se conservan por fidelidad al original, sin atribuirlas a Linux 6.18.66. Los nombres de campos y constantes que presentan discrepancias en la fuente se señalan en el registro del cotejo; no se modifican los bloques originales.
+
 ## Nombre
 
-`userfaultfd` - crear un descriptor de archivos para manejar fallas de página en el espacio de usuario
+`userfaultfd` — crea un descriptor de archivo para gestionar fallos de página en el espacio de usuario
 
 ## Biblioteca
 
@@ -29,133 +31,133 @@ Biblioteca C estándar (`libc`, `-lc`)
 int syscall(SYS_userfaultfd, int flags);
 ```
 
-`Note`: glibc no proporciona envoltura para `userfaultfd()`, necesitando el uso de `syscall(2)`.
+*Nota:* glibc no proporciona una función envolvente para `userfaultfd()`, por lo que es necesario utilizar `syscall(2)`.
 
 ## Descripción
 
-`userfaultfd()` crea un nuevo objeto de usuario que se puede utilizar para la delegación de la manipulación de página por defecto a una aplicación de espacio-usuario, y devuelve un descriptor de archivos que se refiere al nuevo objeto. El nuevo objeto de usuario se configura utilizando `ioctl(2)`.
+`userfaultfd()` crea un nuevo objeto userfaultfd que puede utilizarse para delegar la gestión de fallos de página a una aplicación del espacio de usuario y devuelve un descriptor de archivo que hace referencia al nuevo objeto. El nuevo objeto userfaultfd se configura mediante `ioctl(2)`.
 
-Una vez configurado el objeto de usuariofaultfd, la aplicación puede utilizar `read(2)` para recibir notificaciones de usuariofaultfd. Las lecturas de userfaultfd pueden ser bloqueadas o no bloqueantes, dependiendo del valor de `flags` utilizado para la creación de la llamada de usuario o llamadas posteriores a `fcntl(2)`.
+Una vez configurado el objeto userfaultfd, la aplicación puede utilizar `read(2)` para recibir notificaciones de userfaultfd. Las lecturas de userfaultfd pueden ser bloqueantes o no bloqueantes, según el valor de `flags` empleado al crear el userfaultfd o según las llamadas posteriores a `fcntl(2)`.
 
-Los siguientes valores pueden ser combinado mediante OR bit a bit en `flags` para cambiar el comportamiento de `userfaultfd()`:
+Los siguientes valores pueden combinarse mediante una operación OR bit a bit en `flags` para modificar el comportamiento de `userfaultfd()`:
 
 `O_CLOEXEC`
 
-: Habilitar el indicador de cerca en el archivo descriptor. Ver la descripción de el indicador `O_CLOEXEC` en `open(2)`.
+: Habilita el indicador de cierre al ejecutar un nuevo programa (close-on-exec) para el nuevo descriptor de archivo userfaultfd. Véase la descripción del indicador `O_CLOEXEC` en `open(2)`.
 
 `O_NONBLOCK`
 
-: Permite la operación de no bloqueo para el objeto userfaultfd. Vea la descripción de el indicador `O_NONBLOCK` en `open(2)`.
+: Habilita el funcionamiento no bloqueante del objeto userfaultfd. Véase la descripción del indicador `O_NONBLOCK` en `open(2)`.
 
 `UFFD_USER_MODE_ONLY`
 
-: Esta es un indicador de usuario específica que se introdujo en Linux 5.11. Cuando se establece, el objeto de usuario por defecto sólo podrá manejar fallos de página originados desde el espacio de usuario en las regiones registradas. Cuando se activa una falla originada por el núcleo en el rango registrado con este userfaultfd, se entregará una señal `SIGBUS`.
+: Es un indicador específico de userfaultfd que se introdujo en Linux 5.11. Cuando se establece, el objeto userfaultfd solo puede gestionar fallos de página originados en el espacio de usuario en las regiones registradas. Cuando se desencadena un fallo originado en el núcleo en un rango registrado con este userfaultfd, se entrega una señal `SIGBUS`.
 
-Cuando el último descriptor de archivo que se refiere a un objeto de usuario por defecto está cerrado, todos los rangos de memoria que fueron registrados con el objeto son sin registro y los eventos no leídos son desbordados.
+Cuando se cierra el último descriptor de archivo que hace referencia a un objeto userfaultfd, se anula el registro de todos los rangos de memoria registrados con el objeto y se descartan los eventos no leídos.
 
 Userfaultfd admite varios modos de registro:
 
 `UFFDIO_REGISTER_MODE_MISSING` (desde Linux 4.10)
 
-: Cuando se registre con `UFFDIO_REGISTER_MODE_MISSING` mode, el espacio-usuario recibirá una notificación por página cuando se accede a una página que falta. El hilo defectuoso se detendrá de la ejecución hasta que la falla de la página se resuelva desde el espacio-usuario por `UFFDIO_COPY` o un `UFFDIO_ZEROPAGE` ioctl.
+: Al registrar con el modo `UFFDIO_REGISTER_MODE_MISSING`, el espacio de usuario recibe una notificación de fallo de página cuando se accede a una página ausente. Se detiene la ejecución del hilo que ha provocado el fallo hasta que este se resuelva desde el espacio de usuario mediante una operación ioctl `UFFDIO_COPY` o `UFFDIO_ZEROPAGE`.
 
 `UFFDIO_REGISTER_MODE_MINOR` (desde Linux 5.13)
 
-: Cuando se registre con `UFFDIO_REGISTER_MODE_MINOR` modo, el espacio-usuario recibirá una notificación por página cuando se produce una falta de página menor. Es decir, cuando una página de respaldo está en la caché de página, pero las entradas de tabla de página aún no existen. El hilo defectuoso será detenido de la ejecución hasta que la falla de la página se resuelva desde el espacio-usuario por un `UFFDIO_CONTINUE` ioctl.
+: Al registrar con el modo `UFFDIO_REGISTER_MODE_MINOR`, el espacio de usuario recibe una notificación de fallo de página cuando se produce un fallo menor, es decir, cuando existe una página de respaldo en la caché de páginas, pero aún no existen las entradas de la tabla de páginas. Se detiene la ejecución del hilo que ha provocado el fallo hasta que este se resuelva desde el espacio de usuario mediante una operación ioctl `UFFDIO_CONTINUE`.
 
 `UFFDIO_REGISTER_MODE_WP` (desde Linux 5.7)
 
-: Cuando se registre con `UFFDIO_REGISTER_MODE_WP` mode, el espacio-usuario recibirá una notificación por página cuando se escribe una página protegida por escrito. El hilo defectuoso será detenido de la ejecución hasta que el espacio-usuario escriba-desprotege la página usando un `UFFDIO_WRITEPROTECT` ioctl.
+: Al registrar con el modo `UFFDIO_REGISTER_MODE_WP`, el espacio de usuario recibe una notificación de fallo de página cuando se escribe en una página protegida contra escritura. Se detiene la ejecución del hilo que ha provocado el fallo hasta que el espacio de usuario retire la protección contra escritura de la página mediante una operación ioctl `UFFDIO_WRITEPROTECT`.
 
 `UFFDIO_REGISTER_MODE_RWP` (desde Linux 7.2)
 
-: Cuando se registre con `UFFDIO_REGISTER_MODE_RWP` modo, el espacio de usuario recibirá una notificación por página por defecto sobre cualquier acceso —leer o escribir— a una página presente dentro del rango. Por defecto, el hilo defectuoso será detenido de ejecución hasta que el espacio de usuario retire la protección utilizando un ioctl `UFFDIO_RWPROTECT`; si se negoció `UFFD_FEATURE_RWP_ASYNC`, el núcleo restablece el acceso en su lugar y el hilo defectuado continúa sin bloquear.
+: Al registrar con el modo `UFFDIO_REGISTER_MODE_RWP`, el espacio de usuario recibe una notificación de fallo de página ante cualquier acceso —lectura o escritura— a una página presente dentro del rango. De manera predeterminada, se detiene la ejecución del hilo que ha provocado el fallo hasta que el espacio de usuario retire la protección mediante una operación ioctl `UFFDIO_RWPROTECT`; si se negoció `UFFD_FEATURE_RWP_ASYNC`, el núcleo restablece el acceso en el lugar y el hilo que ha provocado el fallo continúa sin bloquearse.
 
-: `UFFDIO_REGISTER_MODE_RWP` y `UFFDIO_REGISTER_MODE_WP` no pueden combinarse en la misma gama; intentar registrarse con ambos bits set falla con `EINVAL`. Ver la sección "Userfaultfd read-write-protect" a continuación.
+: `UFFDIO_REGISTER_MODE_RWP` y `UFFDIO_REGISTER_MODE_WP` no pueden combinarse en el mismo rango; un intento de registro con ambos bits establecidos falla con `EINVAL`. Véase el apartado «Modo de protección contra lectura y escritura de userfaultfd» más adelante.
 
-Múltiples modos pueden ser habilitados al mismo tiempo para el mismo rango de memoria.
+Se pueden habilitar varios modos a la vez para el mismo rango de memoria.
 
-Desde Linux 4.14, una notificación por defecto de página por usuario puede insertar selectivamente información de identificación de hilo en la notificación. Es necesario habilitar esta función explícitamente utilizando el bit `UFFD_FEATURE_THREAD_ID` cuando se inicializa el contexto de la falla de usuario. Por defecto, la presentación de informes de identificación de hilo está deshabilitada.
+Desde Linux 4.14, una notificación de fallo de página de userfaultfd puede incorporar de forma selectiva información sobre el identificador del hilo que provocó el fallo. Es necesario habilitar explícitamente esta funcionalidad mediante el bit `UFFD_FEATURE_THREAD_ID` al inicializar el contexto userfaultfd. De manera predeterminada, no se comunica el identificador del hilo.
 
-### Usage
+### Uso
 
-El mecanismo de usuariofaultfd está diseñado para permitir un hilo en un programa multihilo para realizar la paging del espacio-usuario para los otros hilos en el proceso. Cuando se produce una falla de página para una de las regiones registradas al objeto userfaultfd, el hilo de falla se pone a dormir y se genera un evento que se puede leer a través del descriptor de archivos de userfaultfd. `ioctl_userfaultfd(2)`. Al prestar servicios a los eventos de falla de la página, el hilo de manipulación de fallas puede desencadenar un despertar para el hilo de dormir.
+El mecanismo userfaultfd está concebido para permitir que un hilo de un programa multihilo realice la paginación en el espacio de usuario para los demás hilos del proceso. Cuando se produce un fallo de página en una de las regiones registradas en el objeto userfaultfd, el hilo que ha provocado el fallo queda en espera y se genera un evento que puede leerse por medio del descriptor de archivo userfaultfd. El hilo encargado de gestionar los fallos lee eventos de este descriptor y los atiende mediante las operaciones descritas en `ioctl_userfaultfd(2)`. Al atender los eventos de fallo de página, el hilo gestor puede provocar el despertar del hilo en espera.
 
-Es posible que los hilos de falla y los hilos de manipulación de fallas funcionen en el contexto de diferentes procesos. En este caso, estos hilos pueden pertenecer a diferentes programas, y el programa que ejecuta los hilos de falla no cooperará necesariamente con el programa que maneja los fallos de la página. En tal modo no cooperativo, el proceso que monitoriza fallos de usuario y maneja fallas de la página necesita ser consciente de los cambios en el diseño virtual.
+Es posible que los hilos que provocan los fallos y los que los gestionan se ejecuten en el contexto de procesos distintos. En este caso, los hilos pueden pertenecer a programas diferentes, y el programa que ejecuta los hilos que provocan los fallos no cooperará necesariamente con el programa que gestiona los fallos de página. En este modo no cooperativo, el proceso que monitoriza userfaultfd y gestiona los fallos de página debe conocer los cambios en la disposición de la memoria virtual del proceso que provoca los fallos, para evitar la corrupción de memoria.
 
-Como Linux 4.11, userfaultfd también puede notificar los hilos de manipulación de fallas sobre cambios en el diseño de memoria virtual del proceso de defectuación. Además, si el proceso de defectuación invoca `fork(2)`, los objetos de usuario predeterminados asociados con el padre pueden ser duplicados en el proceso de niño creado y el monitor predeterminado se notificará (a través de `UFFD_EVENT_FORK` descrito a continuación) sobre el descriptor de archivo asociado al usuario a diferencia de las fallas de página que tienen que ser sincronizadas y requieren un despertar explícito o implícito, todos los demás eventos se entregan de forma asincrónica y el proceso no cooperativo se reanudará la ejecución tan pronto como el administrador de la falla de usuario ejecuta `read(2)`. El gestor de la falla de usuario debe sincronizar cuidadosamente llamadas a `UFFDIO_COPY` con el procesamiento de eventos.
+Desde Linux 4.11, userfaultfd también puede notificar a los hilos encargados de gestionar los fallos los cambios en la disposición de la memoria virtual del proceso que provoca los fallos. Además, si dicho proceso invoca `fork(2)`, los objetos userfaultfd asociados al proceso padre pueden duplicarse en el proceso hijo, y se notificará al monitor userfaultfd (mediante `UFFD_EVENT_FORK`, descrito más adelante) el descriptor de archivo asociado a los objetos userfault creados para el proceso hijo; esto permite que el monitor userfaultfd realice la paginación en el espacio de usuario para dicho proceso hijo. A diferencia de los fallos de página, que tienen que ser síncronos y requieren un despertar explícito o implícito, todos los demás eventos se entregan de forma asíncrona y el proceso no cooperativo reanuda su ejecución en cuanto el gestor userfaultfd ejecuta `read(2)`. El gestor userfaultfd debe sincronizar cuidadosamente las llamadas a `UFFDIO_COPY` con el procesamiento de eventos.
 
-El modelo asincrónico actual de la entrega de eventos es óptimo para las implementaciones de gestores de usuario no cooperativo de hilo.
+El modelo asíncrono actual de entrega de eventos es óptimo para implementaciones monohilo de gestores userfaultfd no cooperativos.
 
 Desde Linux 5.7, userfaultfd permite el seguimiento síncrono de páginas modificadas mediante el nuevo modo de registro de protección contra escritura. Antes de utilizarlo se debe comprobar el bit de funcionalidad `UFFD_FEATURE_PAGEFAULT_FLAG_WP`. De forma similar al modo original de páginas ausentes de userfaultfd, el modo de protección contra escritura genera una notificación userfaultfd cuando se escribe en la página protegida. El usuario debe resolver el fallo de página retirando la protección de la página que lo provocó y despertando al hilo afectado para que continúe. Véase el apartado «Modo de protección contra escritura de userfaultfd».
 
-Desde Linux 7.2, userfaultfd puede hacer seguimiento de protección de lectura-escritura, que atrapa cada acceso (leer o escribir) a una página presente dentro de un rango registrado. Uno debe comprobar en contra de la característica bit `UFFD_FEATURE_RWP` antes de usar esta característica, y opcionalmente negociar `UFFD_FEATURE_RWP_ASYNC` para tener permisos de página de auto-restore del núcleo sin enviar una notificación. Este modo está destinado a un seguimiento de inicio de trabajo por parte de los administradores de memoria VM y las páginas de llamadas independientes Para más información, consulte la sección "Modo de protección de lectura por defecto de Userfaultfd".
+Desde Linux 7.2, userfaultfd puede realizar el seguimiento mediante protección contra lectura y escritura, que intercepta todos los accesos (de lectura o escritura) a una página presente dentro de un rango registrado. Antes de utilizar esta funcionalidad debe comprobarse el bit `UFFD_FEATURE_RWP` y, de forma opcional, negociarse `UFFD_FEATURE_RWP_ASYNC` para que el núcleo restablezca automáticamente los permisos de la página al producirse un fallo sin entregar una notificación. Este modo está destinado al seguimiento del conjunto de trabajo (working set) por gestores de memoria de máquinas virtuales e invocantes similares; después, las páginas frías pueden expulsarse mediante interfaces independientes del núcleo. Véase el apartado «Modo de protección contra lectura y escritura de userfaultfd».
 
-### Operación de Usuarios por defecto
+### Funcionamiento de userfaultfd
 
-Después de que el objeto userfaultfd se crea con `userfaultfd()`, la aplicación debe habilitarlo utilizando la operación `UFFDIO_API` `ioctl(2)`. Esta operación permite un apretón de manos de dos pasos entre el núcleo y el espacio de usuario para determinar qué versión `API` y características soporta el núcleo, y luego para habilitar esas características desea espacio de usuario. Esta operación debe realizarse antes de cualquiera de las otras operaciones `ioctl(2)` descritas a continuación (o esas operaciones fallan con el error `EINVAL`).
+Después de crear el objeto userfaultfd con `userfaultfd()`, la aplicación debe habilitarlo mediante la operación `UFFDIO_API` de `ioctl(2)`. Esta operación permite una negociación en dos pasos entre el núcleo y el espacio de usuario para determinar qué versión de la API y qué funcionalidades admite el núcleo, y después habilitar las funcionalidades que desea el espacio de usuario. Esta operación debe realizarse antes de cualquiera de las demás operaciones `ioctl(2)` descritas más adelante (en caso contrario, estas fallan con el error `EINVAL`).
 
-Después de un éxito `UFFDIO_API` operación, la aplicación luego registra rangos de direcciones de memoria utilizando el `UFFDIO_REGISTER` `ioctl(2)` después de la terminación exitosa de una `UFFDIO_REGISTER` operación, una falla de página que se produzca en el rango de memoria solicitado y que satisfaga el modo definido en el tiempo de registro, será remitida por el kernel a la aplicación del espacio-usuario. La aplicación puede entonces utilizar varios (por ejemplo, `UFFDIO_COPY`, `UFFDIO_ZEROPAGE`, o `UFFDIO_CONTINUE`) `ioctl(2)` operaciones para resolver la falla de la página.
+Tras una operación `UFFDIO_API` exitosa, la aplicación registra rangos de direcciones de memoria mediante la operación `UFFDIO_REGISTER` de `ioctl(2)`. Una vez completada satisfactoriamente una operación `UFFDIO_REGISTER`, el núcleo remite a la aplicación del espacio de usuario los fallos de página que se produzcan en el rango de memoria solicitado y cumplan el modo definido al registrarlo. La aplicación puede entonces utilizar diversas operaciones `ioctl(2)` (por ejemplo, `UFFDIO_COPY`, `UFFDIO_ZEROPAGE` o `UFFDIO_CONTINUE`) para resolver el fallo de página.
 
-Desde Linux 4.14, si la aplicación establece la función `UFFD_FEATURE_SIGBUS` utilizando la `UFFDIO_API` `ioctl(2)`, no se enviará notificación por defecto a la página al espacio de usuario. En lugar de ello, se entrega una señal `SIGBUS` al proceso de defectuación. Con esta función, el usuario puede ser utilizado para fines de robustez para simplemente capturar cualquier acceso a áreas dentro del rango de dirección registrado que no tienen páginas asignadas, sin tener que escuchar eventos de usuariofault. No se necesitará ningún monitor de usuario por defecto para tratar estos accesos de memoria. Por ejemplo, esta función puede ser útil para aplicaciones que quieran evitar que el núcleo se asignen automáticamente páginas y orificios de llenado en archivos de escaso cuando el agujero se accede a través de un mapeo de memoria.
+Desde Linux 4.14, si la aplicación establece el bit de funcionalidad `UFFD_FEATURE_SIGBUS` mediante la operación `UFFDIO_API` de `ioctl(2)`, no se remite ninguna notificación de fallo de página al espacio de usuario. En su lugar, se entrega una señal `SIGBUS` al proceso que provoca el fallo. Con esta funcionalidad, userfaultfd puede utilizarse con fines de robustez para interceptar simplemente cualquier acceso a zonas dentro del rango de direcciones registrado en las que no haya páginas asignadas, sin tener que escuchar eventos de userfaultfd. No se necesita un monitor userfaultfd para gestionar dichos accesos a la memoria. Por ejemplo, esta funcionalidad puede ser útil para aplicaciones que deseen impedir que el núcleo asigne páginas automáticamente y rellene huecos en archivos dispersos cuando se accede a un hueco mediante un mapeo de memoria.
 
-La función `UFFD_FEATURE_SIGBUS` es heredada implícitamente a través de `fork(2)` si se utiliza en combinación con `UFFD_FEATURE_FORK`.
+La funcionalidad `UFFD_FEATURE_SIGBUS` se hereda implícitamente a través de `fork(2)` cuando se utiliza en combinación con `UFFD_FEATURE_FORK` (nombre tal como figura en el original).
 
-Los detalles de las diversas operaciones `ioctl(2)` se pueden encontrar en `ioctl_userfaultfd(2)`.
+Los detalles de las distintas operaciones `ioctl(2)` se encuentran en `ioctl_userfaultfd(2)`.
 
-Desde Linux 4.11, eventos distintos a la página-predeterminada pueden habilitarse durante la operación `UFFDIO_API`.
+Desde Linux 4.11 pueden habilitarse eventos distintos de los fallos de página durante la operación `UFFDIO_API`.
 
-Hasta Linux 4.11, userfaultfd se puede utilizar sólo con asignaciones anónimas de memoria privada. Desde Linux 4.11, userfaultfd también se puede utilizar con enormestlbfs y asignaciones de memoria compartidas.
+Hasta Linux 4.11, userfaultfd solo puede utilizarse con mapeos de memoria privados anónimos. Desde Linux 4.11, userfaultfd también puede utilizarse con hugetlbfs y mapeos de memoria compartida.
 
-### Modo de protección de escritura por defecto de usuario (desde Linux 5.7)
+### Modo de protección contra escritura de userfaultfd (desde Linux 5.7)
 
-Desde Linux 5.7, userfaultfd admite el modo de protección de escritura para memoria anónima. El usuario necesita comprobar la disponibilidad de esta característica utilizando `UFFDIO_API` ioctl contra la característica bit `UFFD_FEATURE_PAGEFAULT_FLAG_WP` antes de usar esta función.
+Desde Linux 5.7, userfaultfd admite el modo de protección contra escritura para memoria anónima. Antes de utilizar esta funcionalidad, el usuario debe comprobar su disponibilidad mediante la operación ioctl `UFFDIO_API`, consultando el bit de funcionalidad `UFFD_FEATURE_PAGEFAULT_FLAG_WP`.
 
-Desde Linux 5.19, el modo de protección de escritura también fue soportado en los tipos de memoria de shmem y bigtlbfs. Se puede detectar con la característica bit `UFFD_FEATURE_WP_HUGETLBFS_SHMEM`.
+Desde Linux 5.19, el modo de protección contra escritura también se admite en los tipos de memoria shmem y hugetlbfs. Puede detectarse mediante el bit de funcionalidad `UFFD_FEATURE_WP_HUGETLBFS_SHMEM`.
 
-Para registrarse con el modo de protección de escritura por defecto del usuario, el usuario necesita iniciar el `UFFDIO_REGISTER` ioctl con el modo `UFFDIO_REGISTER_MODE_WP` set. Tenga en cuenta que es legal monitorear el mismo rango de memoria con múltiples modos. Por ejemplo, el usuario puede hacer `UFFDIO_REGISTER` con el modo establecido a `UFFDIO_REGISTER_MODE_MISSING | UFFDIO_REGISTER_MODE_WP`. Cuando sólo hay `UFFDIO_REGISTER_MODE_WP` registrado, el espacio de usuario no recibirá ninguna notificación cuando se escribe una página perdida. En cambio, el espacio-usuario recibirá una notificación por página de protección de escritura sólo cuando una página existente pero protegida por escrito se escribió.
+Para registrar con el modo de protección contra escritura de userfaultfd, el usuario debe iniciar la operación ioctl `UFFDIO_REGISTER` con el modo `UFFDIO_REGISTER_MODE_WP` establecido. Obsérvese que es válido monitorizar el mismo rango de memoria con varios modos. Por ejemplo, el usuario puede efectuar `UFFDIO_REGISTER` con el modo establecido en `UFFDIO_REGISTER_MODE_MISSING | UFFDIO_REGISTER_MODE_WP`. Cuando solo está registrado `UFFDIO_REGISTER_MODE_WP`, el espacio de usuario no recibe ninguna notificación al escribir en una página ausente. En cambio, recibe una notificación de fallo de página por protección contra escritura únicamente cuando se escribe en una página existente pero protegida contra escritura.
 
-Después de que el `UFFDIO_REGISTER` ioctl completó con `UFFDIO_REGISTER_MODE_WP` mode set, el usuario puede escribir-proteger cualquier memoria existente dentro del rango usando el ioctl `UFFDIO_WRITEPROTECT` donde `uffdio_writeprotect.mode` debe ser configurado a `UFFDIO_WRITEPROTECT_MODE_WP`.
+Una vez completada la operación ioctl `UFFDIO_REGISTER` con el modo `UFFDIO_REGISTER_MODE_WP` establecido, el usuario puede proteger contra escritura cualquier memoria existente dentro del rango mediante la operación ioctl `UFFDIO_WRITEPROTECT`, donde `uffdio_writeprotect.mode` debe establecerse en `UFFDIO_WRITEPROTECT_MODE_WP`.
 
-Cuando ocurra un evento de protección de escritura, el espacio-usuario recibirá una notificación por página por defecto cuyo `uffd_msg.pagefault.flags` estará con `UFFD_PAGEFAULT_FLAG_WP` flag set. Nota: ya que solo los escritos pueden desencadenar este tipo de falla, las notificaciones de protección de escritura siempre tendrán el bit `UFFD_PAGEFAULT_FLAG_WRITE` junto con el bit `UFFD_PAGEFAULT_FLAG_WP`.
+Cuando se produce un evento de protección contra escritura, el espacio de usuario recibe una notificación de fallo de página con el indicador `UFFD_PAGEFAULT_FLAG_WP` establecido en `uffd_msg.pagefault.flags`. Nota: dado que solo las escrituras pueden desencadenar este tipo de fallo, las notificaciones de protección contra escritura siempre tienen establecido el bit `UFFD_PAGEFAULT_FLAG_WRITE` junto con el bit `UFFD_PAGEFAULT_FLAG_WP`.
 
-Para resolver una falla de página de protección de escritura, el usuario debe iniciar otro `UFFDIO_WRITEPROTECT` ioctl, cuyo `uffd_msg.pagefault.flags` debe tener el indicador `UFFDIO_WRITEPROTECT_MODE_WP` despejada en la página o rango defectuoso.
+Para resolver un fallo de página por protección contra escritura, el usuario debe iniciar otra operación ioctl `UFFDIO_WRITEPROTECT`, cuyo `uffd_msg.pagefault.flags` debe tener desactivado el indicador `UFFDIO_WRITEPROTECT_MODE_WP` para la página o el rango que ha provocado el fallo (campo tal como figura en el original; véase el registro del cotejo).
 
-### Modo de falla menor de Usuario (desde Linux 5.13)
+### Modo de fallo menor de userfaultfd (desde Linux 5.13)
 
-Desde Linux 5.13, userfaultfd admite el modo de falla menor. En este modo, los mensajes de falla no se producen para fallas importantes (donde la página estaba desaparecida), sino para fallas menores, donde existe una página en el caché de la página, pero las entradas de la tabla de página aún no están presentes. El usuario necesita comprobar la disponibilidad de esta característica utilizando la `UFFDIO_API` ioctl con los bits de características adecuados establecidos antes de usar esta característica: `UFFD_FEATURE_MINOR_HUGETLBFS` desde Linux 5.13, o `UFFD_FEATURE_MINOR_SHMEM` desde Linux 5.14.
+Desde Linux 5.13, userfaultfd admite el modo de fallo menor. En este modo, los mensajes de fallo no se producen por fallos mayores (en los que la página estaba ausente), sino por fallos menores, en los que existe una página en la caché de páginas pero aún no están presentes las entradas de la tabla de páginas. Antes de utilizar esta funcionalidad, el usuario debe comprobar su disponibilidad mediante la operación ioctl `UFFDIO_API` con los bits de funcionalidad apropiados establecidos: `UFFD_FEATURE_MINOR_HUGETLBFS` desde Linux 5.13, o `UFFD_FEATURE_MINOR_SHMEM` desde Linux 5.14.
 
-Para registrarse con el modo de falla menor de usuario, el usuario necesita iniciar el `UFFDIO_REGISTER` ioctl con el modo `UFFD_REGISTER_MODE_MINOR` set.
+Para registrar con el modo de fallo menor de userfaultfd, el usuario debe iniciar la operación ioctl `UFFDIO_REGISTER` con el modo `UFFD_REGISTER_MODE_MINOR` establecido (nombre tal como figura en el original).
 
-Cuando se produce una falta menor, el espacio-usuario recibirá una notificación por página por defecto cuyo `uffd_msg.pagefault.flags` tendrá el conjunto de indicador `UFFD_PAGEFAULT_FLAG_MINOR`.
+Cuando se produce un fallo menor, el espacio de usuario recibe una notificación de fallo de página cuyo campo `uffd_msg.pagefault.flags` tiene establecido el indicador `UFFD_PAGEFAULT_FLAG_MINOR`.
 
-Para resolver un defecto de página menor, el manejador debe decidir si el contenido de la página existente debe ser modificado primero. Si es así, esto debe hacerse en el lugar a través de un segundo, mapa no registrado por usuariofd a la misma página de respaldo (por ejemplo, mediante la asignación del archivo shmem o bigtlbfs dos veces). Una vez que la página se considera "hasta la fecha", la falla puede resolverse iniciando un ioctl `UFFDIO_CONTINUE`, que instala las entradas de la tabla de página y (por defecto) despierta el hilo de fallas.
+Para resolver un fallo de página menor, el gestor debe decidir si primero es necesario modificar el contenido de la página existente. En caso afirmativo, debe hacerlo directamente mediante un segundo mapeo de la misma página de respaldo, no registrado en userfaultfd (por ejemplo, mapeando dos veces el archivo shmem o hugetlbfs). Una vez que se considera que la página está «actualizada», el fallo puede resolverse iniciando una operación ioctl `UFFDIO_CONTINUE`, que instala las entradas de la tabla de páginas y, de manera predeterminada, despierta al hilo o hilos que provocaron el fallo.
 
-El modo de falla menor admite sólo la memoria de gran cantidad (ya que Linux 5.13) y la memoria de shmem (desde Linux 5.14).
+El modo de fallo menor solo admite memoria respaldada por hugetlbfs (desde Linux 5.13) y por shmem (desde Linux 5.14).
 
-### Modo de protección de lectura por defecto (desde Linux 7.2)
+### Modo de protección contra lectura y escritura de userfaultfd (desde Linux 7.2)
 
-Desde Linux 7.2, userfaultfd admite el modo de protección de lectura-escritura. A diferencia del modo de protección de escritura, cada acceso —leer o escribir— a una página protegida genera una notificación de usuario por defecto. Funciona en mapas anónimos, shmem y bigtlbfs.
+Desde Linux 7.2, userfaultfd admite el modo de protección contra lectura y escritura. A diferencia del modo de protección contra escritura, todos los accesos —de lectura o escritura— a una página protegida generan una notificación userfaultfd. Funciona con mapeos anónimos, shmem y hugetlbfs.
 
-El usuario necesita comprobar la disponibilidad de esta función utilizando el `UFFDIO_API` ioctl contra el bit de la función `UFFD_FEATURE_RWP` antes de usar este modo. Ver `UFFDIO_API(2const)` para la secuencia de descubrimiento recomendada.
+Antes de utilizar este modo, el usuario debe comprobar la disponibilidad de esta funcionalidad mediante la operación ioctl `UFFDIO_API`, consultando el bit `UFFD_FEATURE_RWP`. Véase `UFFDIO_API(2const)` para conocer la secuencia de detección recomendada.
 
-Para registrarse con el modo de protección de lectura de la página de usuario, el usuario necesita iniciar el `UFFDIO_REGISTER` ioctl con el modo `UFFDIO_REGISTER_MODE_RWP` set. `UFFDIO_REGISTER_MODE_RWP` no se puede combinar con `UFFDIO_REGISTER_MODE_WP`; sin embargo, se puede combinar con `UFFDIO_REGISTER_MODE_MISSING` cuando el callador también quiere notificaciones para las poblaciones de página frescas.
+Para registrar con el modo de protección contra lectura y escritura de userfaultfd, el usuario debe iniciar la operación ioctl `UFFDIO_REGISTER` con el modo `UFFDIO_REGISTER_MODE_RWP` establecido. `UFFDIO_REGISTER_MODE_RWP` no puede combinarse con `UFFDIO_REGISTER_MODE_WP`; sin embargo, puede combinarse con `UFFDIO_REGISTER_MODE_MISSING` cuando el invocante desea también notificaciones al incorporar páginas nuevas.
 
-Después de la inscripción, el usuario puede leer-escribir-proteger cualquier memoria existente dentro del rango utilizando el `UFFDIO_RWPROTECT` ioctl donde `uffdio_rwprotect.mode` se establece a `UFFDIO_RWPROTECT_MODE_RWP`. La protección de lectura-escritura sólo afecta a páginas que actualmente están pobladas en el rango; las direcciones no pobladas permanecen impopuladas y caen a través del camino normal de página perdido en el primer acceso.
+Tras el registro, el usuario puede proteger contra lectura y escritura cualquier memoria existente dentro del rango mediante la operación ioctl `UFFDIO_RWPROTECT`, donde `uffdio_rwprotect.mode` se establece en `UFFDIO_RWPROTECT_MODE_RWP`. La protección contra lectura y escritura solo afecta a las páginas que ya están presentes en el rango; las direcciones sin páginas presentes siguen sin tenerlas y, al primer acceso, siguen la vía normal de tratamiento de páginas ausentes.
 
-Para los mapas anónimos, la protección se conserva en la página de recuperación (los paseos marcadores en la entrada de intercambio) y la migración. Para mapas con shmem y archivos respaldados, la protección se disminuye cuando la página de respaldo es reclamada y debe ser re-armada por el llamante. La protección tampoco se conserva en operaciones que dejan explícitamente la página subyacente: `MADV_DONTNEED` en memoria anónima, agujero-punch en shmem, truncation de un archivo de mapeo. Los californadores deben re-arm el rango con `UFFDIO_RWPROTECT` después de cualquier operación de este tipo.
+En los mapeos anónimos, la protección se conserva durante la recuperación de páginas para liberar memoria (reclaim; el marcador acompaña a la entrada de intercambio, swap) y la migración. En los mapeos shmem y respaldados por archivos, la protección se pierde cuando se recupera la memoria de la página de respaldo y el invocante debe volver a activarla. Tampoco se conserva la protección durante operaciones que descartan explícitamente la página subyacente: `MADV_DONTNEED` en memoria anónima, perforación de huecos (hole-punch) en shmem o truncamiento de un mapeo de archivo. Los invocantes deben volver a activar la protección del rango con `UFFDIO_RWPROTECT` después de cualquiera de dichas operaciones.
 
-Cuando se produce un fallo de acceso a una página protegida, el espacio de usuario recibe una notificación de fallo de página cuyo campo `uffd_msg.pagefault.flags` tiene activado el bit `UFFD_PAGEFAULT_FLAG_RWP`.
+Cuando se produce un fallo de acceso a una página protegida, el espacio de usuario recibe una notificación de fallo de página cuyo campo `uffd_msg.pagefault.flags` tiene establecido el bit `UFFD_PAGEFAULT_FLAG_RWP`.
 
-Para resolver una falla de página de protección de lectura, el usuario inicia otro `UFFDIO_RWPROTECT` ioctl cuyo `uffdio_rwprotect.mode` tiene el indicador `UFFDIO_RWPROTECT_MODE_RWP` despejada. Esto restaura los permisos originales `VMA` en las páginas afectadas y despierta cualquier hilo bloqueado (a menos que `UFFDIO_RWPROTECT_MODE_DONTWAKE` también está establecido).
+Para resolver un fallo de página por protección contra lectura y escritura, el usuario inicia otra operación ioctl `UFFDIO_RWPROTECT` cuyo campo `uffdio_rwprotect.mode` tiene desactivado el indicador `UFFDIO_RWPROTECT_MODE_RWP`. Esto restablece los permisos originales de la VMA (área de memoria virtual) en las páginas afectadas y despierta a los hilos bloqueados (a menos que también esté establecido `UFFDIO_RWPROTECT_MODE_DONTWAKE`).
 
-Si `UFFD_FEATURE_RWP_ASYNC` fue negociado junto a `UFFD_FEATURE_RWP`, el núcleo resuelve fallos de acceso en su lugar sin enviar una notificación: los permisos de página se restauran automáticamente y el hilo de falla continúa. Los calladores pueden posteriormente reconstruir qué páginas fueron tocadas inspeccionando el bit `PAGE_IS_ACCESSED` devuelto por el `PAGEMAP_SCAN` ioctl descrito en `ioctl_userfaultfd(2)` y `Documentation/admin-guide/mm/pagemap.rst` en la fuente Linux.
+Si se negoció `UFFD_FEATURE_RWP_ASYNC` junto con `UFFD_FEATURE_RWP`, el núcleo resuelve directamente los fallos de acceso sin entregar una notificación: los permisos de la página se restablecen automáticamente y el hilo que provocó el fallo continúa. Los invocantes pueden reconstruir posteriormente a qué páginas se ha accedido inspeccionando el bit `PAGE_IS_ACCESSED` devuelto por la operación ioctl `PAGEMAP_SCAN`, descrita en `ioctl_userfaultfd(2)` y en `Documentation/admin-guide/mm/pagemap.rst` del código fuente del núcleo Linux (referencias tal como figuran en el original).
 
-El modo asinc puede ser removido en tiempo de ejecución utilizando el `UFFDIO_SET_MODE` ioctl, que permite un solo conmutador de usuario por defecto entre detección de asinc y desalojo sincrónico sin reinscribir el rango.
+El modo asíncrono puede alternarse en tiempo de ejecución mediante la operación ioctl `UFFDIO_SET_MODE`, que permite que un único userfaultfd cambie entre detección asíncrona y expulsión síncrona sin volver a registrar el rango.
 
-### Lectura de la estructura de usuariofaultfd
+### Lectura de la estructura userfaultfd
 
-Cada `read(2)` del descriptor de ficheros de userfaultfd devuelve una o más estructuras `uffd_msg`, cada una de las cuales describe un evento de página o un evento requerido para el uso de la falla de usuario no cooperativo:
+Cada llamada a `read(2)` sobre el descriptor de archivo userfaultfd devuelve una o más estructuras `uffd_msg`, cada una de las cuales describe un evento de fallo de página o un evento necesario para el uso no cooperativo de userfaultfd:
 
 ```
 struct uffd_msg {
@@ -214,123 +216,123 @@ struct uffd_msg {
 } __packed;
 ```
 
-Si hay varios eventos disponibles y el búfer suministrado es lo suficientemente grande, `read(2)` devuelve tantos eventos como se ajusten en el búfer suministrado. Si el búfer suministrado a `read(2)` es más pequeño que el tamaño de la estructura `uffd_msg`, el `read(2)` falla con el error `EINVAL`.
+Si hay varios eventos disponibles y el búfer suministrado es lo suficientemente grande, `read(2)` devuelve tantos eventos como quepan en él. Si el búfer suministrado a `read(2)` es menor que el tamaño de la estructura `uffd_msg`, la llamada a `read(2)` falla con el error `EINVAL`.
 
 Los campos establecidos en la estructura `uffd_msg` son los siguientes:
 
 `event`
 
-: El tipo de evento. Dependiendo del tipo de evento, diferentes campos del sindicato `arg` representan los detalles necesarios para el procesamiento del evento. Los eventos no por página se generan sólo cuando la característica apropiada se habilita durante `API` apretón de manos con `UFFDIO_API` `ioctl(2)`.
+: Tipo de evento. Según el tipo de evento, distintos campos de la unión `arg` representan los detalles necesarios para procesarlo. Los eventos distintos de los fallos de página solo se generan cuando la funcionalidad correspondiente está habilitada durante la negociación de la API mediante la operación `UFFDIO_API` de `ioctl(2)`.
 
 : Los siguientes valores pueden aparecer en el campo `event`:
 
 `UFFD_EVENT_PAGEFAULT` (desde Linux 4.3)
 
-: Un evento por página. Los detalles por página se pueden encontrar en el campo `pagefault`.
+: Evento de fallo de página. Los detalles del fallo de página están disponibles en el campo `pagefault`.
 
 `UFFD_EVENT_FORK` (desde Linux 4.11)
 
-: Generado cuando el proceso de defectuación invoca `fork(2)` (o `clone(2)` sin el indicador `CLONE_VM`). Los detalles del evento están disponibles en el campo `fork`.
+: Se genera cuando el proceso que provoca los fallos invoca `fork(2)` (o `clone(2)` sin el indicador `CLONE_VM`). Los detalles del evento están disponibles en el campo `fork`.
 
 `UFFD_EVENT_REMAP` (desde Linux 4.11)
 
-: Generado cuando el proceso de defectuación invoca `mremap(2)`. Los detalles del evento están disponibles en el campo `remap`.
+: Se genera cuando el proceso que provoca los fallos invoca `mremap(2)`. Los detalles del evento están disponibles en el campo `remap`.
 
 `UFFD_EVENT_REMOVE` (desde Linux 4.11)
 
-: Generado cuando el proceso de defectuación invoca `madvise(2)` con `MADV_DONTNEED` o `MADV_REMOVE` consejos. Los detalles del evento están disponibles en el campo `remove`.
+: Se genera cuando el proceso que provoca los fallos invoca `madvise(2)` con la indicación `MADV_DONTNEED` o `MADV_REMOVE`. Los detalles del evento están disponibles en el campo `remove`.
 
 `UFFD_EVENT_UNMAP` (desde Linux 4.11)
 
-: Generado cuando el proceso de defectuación unmaps un rango de memoria, ya sea explícitamente utilizando `munmap(2)` o implícitamente durante `mmap(2)` o `mremap(2)`. Los detalles del evento están disponibles en el campo `remove`.
+: Se genera cuando el proceso que provoca los fallos elimina el mapeo de un rango de memoria, bien explícitamente mediante `munmap(2)` o bien implícitamente durante `mmap(2)` o `mremap(2)`. Los detalles del evento están disponibles en el campo `remove`.
 
 `pagefault.address`
 
-: La dirección que provocó la falla de la página.
+: Dirección que desencadenó el fallo de página.
 
 `pagefault.flags`
 
-: Una máscara de indicadores que describen el evento. Para `UFFD_EVENT_PAGEFAULT`, la siguiente indicador puede aparecer:
+: Máscara de bits de indicadores que describen el evento. Para `UFFD_EVENT_PAGEFAULT` pueden aparecer los siguientes indicadores:
 
 `UFFD_PAGEFAULT_FLAG_WP`
 
-: Si está activado este indicador, el fallo de página se debió a una protección contra escritura.
+: Si está establecido este indicador, el fallo se debe a protección contra escritura.
 
 `UFFD_PAGEFAULT_FLAG_MINOR`
 
-: Si esta indicador está fijada, entonces la culpa fue una falta menor.
+: Si está establecido este indicador, el fallo es menor.
 
 `UFFD_PAGEFAULT_FLAG_RWP` (desde Linux 7.2)
 
-: Si esta indicador está fijada, entonces la culpa fue una falla de protección de lectura.
+: Si está establecido este indicador, el fallo se debe a protección contra lectura y escritura.
 
 `UFFD_PAGEFAULT_FLAG_WRITE`
 
-: Si está activado este indicador, el fallo de página se debió a una escritura.
+: Si está establecido este indicador, el fallo se debe a una escritura.
 
-Si no se fijan `UFFD_PAGEFAULT_FLAG_WP`, `UFFD_PAGEFAULT_FLAG_MINOR`, ni `UFFD_PAGEFAULT_FLAG_RWP`, entonces la culpa fue una falta perdida.
+Si no está establecido ninguno de los indicadores `UFFD_PAGEFAULT_FLAG_WP`, `UFFD_PAGEFAULT_FLAG_MINOR` ni `UFFD_PAGEFAULT_FLAG_RWP`, el fallo se debe a una página ausente.
 
 `pagefault.feat.pid`
 
-: El ID de hilo que provocó la falla de la página.
+: Identificador del hilo que desencadenó el fallo de página (nombre de campo tal como aparece en la descripción original, aunque en la estructura mostrada arriba figura `ptid`).
 
 `fork.ufd`
 
-: El descriptor de archivos asociado con el objeto de usuario creado para el niño creado por `fork(2)`.
+: Descriptor de archivo asociado al objeto userfault creado para el proceso hijo creado por `fork(2)`.
 
 `remap.from`
 
-: La dirección original del rango de memoria que fue rematada utilizando `mremap(2)`.
+: Dirección original del rango de memoria que se volvió a mapear mediante `mremap(2)`.
 
 `remap.to`
 
-: La nueva dirección del rango de memoria que fue rematada utilizando `mremap(2)`.
+: Nueva dirección del rango de memoria que se volvió a mapear mediante `mremap(2)`.
 
 `remap.len`
 
-: El tamaño original del rango de memoria que fue rematado utilizando `mremap(2)`.
+: Tamaño original del rango de memoria que se volvió a mapear mediante `mremap(2)`.
 
 `remove.start`
 
-: La dirección de inicio del rango de memoria que fue liberado utilizando `madvise(2)` o sin etiquetar
+: Dirección inicial del rango de memoria que se liberó mediante `madvise(2)` o cuyo mapeo se eliminó.
 
 `remove.end`
 
-: La dirección final del rango de memoria que fue liberado utilizando `madvise(2)` o sin etiquetar
+: Dirección final del rango de memoria que se liberó mediante `madvise(2)` o cuyo mapeo se eliminó.
 
-A `read(2)` en un descriptor de archivos de userfaultfd puede fallar con los siguientes errores:
+Una llamada a `read(2)` sobre un descriptor de archivo userfaultfd puede fallar con los siguientes errores:
 
 `EINVAL`
 
-: El objeto userfaultfd aún no ha sido habilitado usando la operación `UFFDIO_API` `ioctl(2)`
+: El objeto userfaultfd aún no se ha habilitado mediante la operación `UFFDIO_API` de `ioctl(2)`.
 
 Si el indicador `O_NONBLOCK` está activado en la descripción de archivo abierto asociada, el descriptor userfaultfd puede monitorizarse mediante `poll(2)`, `select(2)` y `epoll(7)`. Cuando hay eventos disponibles, el descriptor indica que está listo para lectura. Si `O_NONBLOCK` no está activado, `poll(2)` indica siempre la condición `POLLERR`, y `select(2)` indica que el descriptor está listo tanto para lectura como para escritura.
 
 ## Valor de retorno
 
-En caso de éxito, `userfaultfd()` devuelve un nuevo descriptor de archivos que se refiere al objeto userfaultfd. En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de éxito, `userfaultfd()` devuelve un nuevo descriptor de archivo que hace referencia al objeto userfaultfd. En caso de error, se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
 `EINVAL`
 
-: Se especificó un valor no compatible en `flags`.
+: Se especificó un valor no admitido en `flags`.
 
 `EMFILE`
 
-: Se ha alcanzado el límite de procesamiento por número de descriptores de archivos abiertos
+: Se ha alcanzado el límite por proceso del número de descriptores de archivo abiertos.
 
 `ENFILE`
 
-: Se ha alcanzado el límite de todo el sistema en el número total de archivos abiertos.
+: Se ha alcanzado el límite de todo el sistema en cuanto al número total de archivos abiertos.
 
 `ENOMEM`
 
-: La memoria del núcleo insuficiente estaba disponible.
+: No se disponía de suficiente memoria del núcleo.
 
 `EPERM` (desde Linux 5.2)
 
-: El callador no es privilegiado (no tiene la capacidad `CAP_SYS_PTRACE` en el espacio de nombres de usuario inicial), y `/proc/sys/vm/unprivileged_userfaultfd` tiene el valor 0.
+: El invocante no es privilegiado (no posee la capacidad `CAP_SYS_PTRACE` en el espacio de nombres de usuario inicial) y `/proc/sys/vm/unprivileged_userfaultfd` tiene el valor 0.
 
 ## Estándares
 
@@ -340,29 +342,29 @@ Linux.
 
 Linux 4.3.
 
-Se agregó soporte para enormes tlbfs y áreas de memoria compartidas y eventos no por página en Linux 4.11
+En Linux 4.11 se añadió soporte para hugetlbfs, las áreas de memoria compartida y los eventos distintos de los fallos de página.
 
-El modo de protección de lectura-escritura (`UFFDIO_REGISTER_MODE_RWP`, `UFFD_FEATURE_RWP`, `UFFDIO_RWPROTECT`) se agregó en Linux 7.2, junto con `UFFD_FEATURE_RWP_ASYNC` y el modo de ejecución `UFFDIO_SET_MODE`.
+El modo de protección contra lectura y escritura (`UFFDIO_REGISTER_MODE_RWP`, `UFFD_FEATURE_RWP`, `UFFDIO_RWPROTECT`) se añadió en Linux 7.2, junto con `UFFD_FEATURE_RWP_ASYNC` y el mecanismo de alternancia de modo en tiempo de ejecución `UFFDIO_SET_MODE`.
 
 ## Notas
 
-El mecanismo de usuariofaultfd puede utilizarse como alternativa a las técnicas tradicionales de pavimentación de espacio-usuario basadas en el uso de la señal `SIGSEGV` y `mmap(2)`. También se puede utilizar para implementar la restauración perezosa para mecanismos de control/restore, así como la migración post-copia para permitir (cercamente) ejecución sin interrupción al transferir máquinas virtuales y contenedores Linux de un host a otro.
+El mecanismo userfaultfd puede utilizarse como alternativa a las técnicas tradicionales de paginación en el espacio de usuario basadas en el uso de la señal `SIGSEGV` y `mmap(2)`. También puede utilizarse para implementar la restauración diferida (lazy restore) en mecanismos de punto de control y restauración (checkpoint/restore), así como la migración poscopia (post-copy), para permitir una ejecución (casi) ininterrumpida al transferir máquinas virtuales y contenedores Linux de un host a otro.
 
 ## Fallos
 
-Si la `UFFD_FEATURE_EVENT_FORK` está habilitada y una llamada al sistema de la familia `fork(2)` es interrumpida por una señal o falló, se puede crear un descriptor de usuario predeterminado de establo. En este caso, se entregará un espurio `UFFD_EVENT_FORK` al monitor de usuario.
+Si está habilitada `UFFD_FEATURE_EVENT_FORK` y una llamada al sistema de la familia `fork(2)` es interrumpida por una señal o falla, podría crearse un descriptor userfaultfd obsoleto. En ese caso, se entrega un evento `UFFD_EVENT_FORK` espurio al monitor userfaultfd.
 
 ## Ejemplos
 
-El programa que aparece a continuación muestra el uso del mecanismo de usuariofaultfd. El programa crea dos hilos, uno de los cuales actúa como el manejador de página por defecto para el proceso, para las páginas en una región de página cero creada utilizando `mmap(2)`.
+El programa siguiente demuestra el uso del mecanismo userfaultfd. El programa crea dos hilos, uno de los cuales actúa como gestor de fallos de página del proceso para las páginas de una región de paginación bajo demanda inicializada a cero que se crea mediante `mmap(2)`.
 
-El programa toma un argumento de línea de comandos, que es el número de páginas que se crearán en un mapeo cuyos fallos de página se manejarán a través de userfaultfd. Después de crear un objeto de usuariofaultfd, el programa crea un mapeo privado anónimo del tamaño especificado y registra el rango de dirección de ese mapeo utilizando la operación `UFFDIO_REGISTER` `ioctl(2)`.
+El programa recibe un argumento de la línea de órdenes: el número de páginas que se crearán en un mapeo cuyos fallos de página se gestionarán mediante userfaultfd. Después de crear un objeto userfaultfd, el programa crea un mapeo anónimo privado del tamaño especificado y registra el rango de direcciones de dicho mapeo mediante la operación `UFFDIO_REGISTER` de `ioctl(2)`. El programa crea a continuación un segundo hilo que realizará la tarea de gestionar los fallos de página.
 
-El hilo principal luego camina a través de las páginas de los bytes de tracción de mapas de páginas sucesivas. Debido a que las páginas no han sido accedidas, el primer acceso de un byte en cada página activará un evento de página por defecto en el descriptor de archivos de userfaultfd.
+El hilo principal recorre después las páginas del mapeo, leyendo bytes de páginas sucesivas. Puesto que todavía no se ha accedido a las páginas, el primer acceso a un byte de cada página desencadena un evento de fallo de página en el descriptor de archivo userfaultfd.
 
-Cada uno de los eventos por página se maneja por el segundo hilo, que se sienta en una entrada de procesamiento de bucle del descriptor de archivo de userfaultfd. En cada iteración de bucle, el segundo hilo primero llama `poll(2)` para comprobar el estado del descriptor de archivos, y luego lee un evento del descriptor de archivo. Todos estos eventos deben ser `UFFD_EVENT_PAGEFAULT` eventos, que el hilo maneja copiando una página de datos en la región de fallas utilizando la `UFFDIO_COPY` `ioctl(2)` operación.
+El segundo hilo gestiona cada uno de los eventos de fallo de página; permanece en un bucle procesando la entrada del descriptor de archivo userfaultfd. En cada iteración del bucle, el segundo hilo llama primero a `poll(2)` para comprobar el estado del descriptor y después lee un evento del descriptor de archivo. Todos estos eventos deberían ser eventos `UFFD_EVENT_PAGEFAULT`, que el hilo gestiona copiando una página de datos en la región que provocó el fallo mediante la operación `UFFDIO_COPY` de `ioctl(2)`.
 
-Lo siguiente es un ejemplo de lo que vemos al ejecutar el programa:
+A continuación se muestra un ejemplo de la salida que se observa al ejecutar el programa:
 
 ```
 $ ./userfaultfd_demo 3;
@@ -697,4 +699,4 @@ main(int argc, char *argv[])
 
 `fcntl(2)`, `ioctl(2)`, `ioctl_userfaultfd(2)`, `madvise(2)`, `mmap(2)`
 
-`Documentation/admin-guide/mm/userfaultfd.rst` en el árbol fuente del núcleo Linux
+`Documentation/admin-guide/mm/userfaultfd.rst` en el árbol de código fuente del núcleo Linux.
