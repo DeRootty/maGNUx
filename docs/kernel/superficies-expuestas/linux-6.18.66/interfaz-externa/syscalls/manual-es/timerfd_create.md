@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/timerfd_create.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo completo por asistente, 22-12-2026 (CD-20261222-103). Revisión semántica humana pendiente.** Traducción inicial automática del 17-12-2026; cotejada y rectificada frente al original roff, conservando los bloques literales. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original. [Registro del cotejo](auditoria-semantica/cotejo-directo-103.md).
 
 Autoría: Copyright 2008, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-2.0-or-later](licencias/GPL-2.0-or-later.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/timerfd_create.2`; SHA-256 `585e8b842ff9ba52317d97e0b49
 
 ## Nombre
 
-`timerfd_create, timerfd_settime, timerfd_gettime` - temporizadores que notifican a través de descriptores de archivos
+`timerfd_create, timerfd_settime, timerfd_gettime` — temporizadores que notifican mediante descriptores de archivo
 
 ## Biblioteca
 
@@ -35,133 +35,133 @@ int timerfd_gettime(int fd, struct itimerspec *curr_value);
 
 ## Descripción
 
-Estas llamadas al sistema crean y operan en un temporizador que entrega notificaciones de vencimiento del temporizador a través de un descriptor de archivos. Proporcionan una alternativa al uso de `setitimer(2)` o `timer_create(2)`, con la ventaja de que el descriptor de archivos puede ser monitoreado por `select(2)`, `poll(2)`, y `epoll(7)`.
+Estas llamadas al sistema crean y operan sobre un temporizador que proporciona notificaciones de vencimiento mediante un descriptor de archivo. Constituyen una alternativa a `setitimer(2)` o `timer_create(2)`, con la ventaja de que el descriptor de archivo puede supervisarse mediante `select(2)`, `poll(2)` y `epoll(7)`.
 
-El uso de estas tres llamadas de sistema es análogo al uso de `timer_create(2)`, `timer_settime(2)`, y `timer_gettime(2)`. (No hay análogo de `timer_getoverrun(2)`, ya que esa funcionalidad es proporcionada por `read(2)`, como se describe a continuación.)
+El uso de estas tres llamadas al sistema es análogo al de `timer_create(2)`, `timer_settime(2)` y `timer_gettime(2)`. (No hay un equivalente de `timer_getoverrun(2)`, puesto que esa funcionalidad la proporciona `read(2)`, como se describe más adelante).
 
-### `timerfd_create`()
+### `timerfd_create()`
 
-`timerfd_create()` crea un nuevo objeto timer, y devuelve un descriptor de archivos que se refiere a ese temporizador. El argumento `clockid` especifica el reloj que se utiliza para marcar el progreso del temporizador, y debe ser uno de los siguientes:
+`timerfd_create()` crea un nuevo objeto temporizador y devuelve un descriptor de archivo que hace referencia a él. El argumento `clockid` especifica el reloj que se utiliza para medir el avance del temporizador y debe ser uno de los siguientes:
 
 `CLOCK_REALTIME`
 
-: Un reloj de tiempo real para todo el sistema.
+: Reloj de tiempo real de todo el sistema que puede ajustarse.
 
 `CLOCK_MONOTONIC`
 
-: Un reloj monotonicamente inestable que mide tiempo desde algún punto no especificado en el pasado que no cambia después de la puesta en marcha del sistema.
+: Reloj no ajustable y monótonamente creciente que mide el tiempo desde algún punto no especificado del pasado, que no cambia tras el arranque del sistema.
 
-`CLOCK_BOOTTIME` (Desde Linux 3.15)
+`CLOCK_BOOTTIME` (desde Linux 3.15)
 
-: Como `CLOCK_MONOTONIC`, este es un reloj monotonicamente creciente. Sin embargo, mientras que el reloj `CLOCK_MONOTONIC` no mide el tiempo mientras un sistema se suspende, el `CLOCK_BOOTTIME` reloj incluye el tiempo durante el cual se suspende el sistema. Esto es útil para aplicaciones que necesitan ser de suspensión-aware. `CLOCK_REALTIME` no es adecuado para tales aplicaciones, ya que ese reloj se ve afectado por cambios discontinuos al reloj del sistema.
+: Al igual que `CLOCK_MONOTONIC`, es un reloj monótonamente creciente. Sin embargo, mientras que `CLOCK_MONOTONIC` no mide el tiempo durante el cual el sistema está suspendido, `CLOCK_BOOTTIME` sí lo incluye. Esto es útil para las aplicaciones que necesitan tener en cuenta la suspensión. `CLOCK_REALTIME` no es adecuado para tales aplicaciones, puesto que le afectan los cambios discontinuos del reloj del sistema.
 
 `CLOCK_REALTIME_ALARM` (desde Linux 3.11)
 
-: Este reloj es como `CLOCK_REALTIME`, pero despertará el sistema si está suspendido. El callador debe tener la capacidad `CAP_WAKE_ALARM` para establecer un temporizador contra este reloj.
+: Este reloj es como `CLOCK_REALTIME`, pero despertará al sistema si está suspendido. El llamante debe poseer la capacidad `CAP_WAKE_ALARM` para configurar un temporizador basado en este reloj.
 
 `CLOCK_BOOTTIME_ALARM` (desde Linux 3.11)
 
-: Este reloj es como `CLOCK_BOOTTIME`, pero despertará el sistema si está suspendido. El callador debe tener la capacidad `CAP_WAKE_ALARM` para establecer un temporizador contra este reloj.
+: Este reloj es como `CLOCK_BOOTTIME`, pero despertará al sistema si está suspendido. El llamante debe poseer la capacidad `CAP_WAKE_ALARM` para configurar un temporizador basado en este reloj.
 
-Vea `clock_getres(2)` para más detalles sobre los relojes anteriores.
+Véase `clock_getres(2)` para más detalles sobre estos relojes.
 
-El valor actual de cada uno de estos relojes se puede recuperar utilizando `clock_gettime(2)`.
+El valor actual de cada uno de estos relojes puede obtenerse mediante `clock_gettime(2)`.
 
-Empezando con Linux 2.6.27, los siguientes valores pueden ser combinado mediante OR bit a bit en `flags` para cambiar el comportamiento de `timerfd_create()`:
+A partir de Linux 2.6.27, los siguientes valores pueden combinarse mediante OR bit a bit en `flags` para modificar el comportamiento de `timerfd_create()`:
 
 `TFD_NONBLOCK`
 
-: Establecer el indicador de estado de archivo `O_NONBLOCK` en la descripción de archivo abierta (ver `open(2)`) a la que se refiere el nuevo descriptor de archivo. Usar esta indicador guarda llamadas adicionales a `fcntl(2)` para lograr el mismo resultado.
+: Activa el indicador de estado de archivo `O_NONBLOCK` en la descripción de archivo abierta (véase `open(2)`) a la que hace referencia el nuevo descriptor de archivo. Usar este indicador evita llamadas adicionales a `fcntl(2)` para obtener el mismo resultado.
 
 `TFD_CLOEXEC`
 
-: Establece el indicador de acceso cercano a la página web (`FD_CLOEXEC`) en el nuevo descriptor de archivos. Vea la descripción de el indicador `O_CLOEXEC` en `open(2)` por razones de por qué puede ser útil.
+: Activa el indicador de cierre al ejecutar (`FD_CLOEXEC`) en el nuevo descriptor de archivo. Véase la descripción del indicador `O_CLOEXEC` en `open(2)` para conocer las razones por las que puede resultar útil.
 
-En versiones de Linux hasta 2.6.26, `flags` debe ser especificado como cero.
+En las versiones de Linux hasta la 2.6.26 inclusive, debe especificarse cero en `flags`.
 
-### `timerfd_settime`()
+### `timerfd_settime()`
 
-`timerfd_settime()`armas (armas) o desarmas (stops) el temporizador a que se refiere el descriptor de fichero `fd`.
+`timerfd_settime()` arma (inicia) o desarma (detiene) el temporizador al que hace referencia el descriptor de archivo `fd`.
 
-El argumento `new_value` especifica la caducidad inicial y el intervalo para el temporizador. La estructura `itimerspec` utilizada para este argumento se describe en `itimerspec(3type)`.
+El argumento `new_value` especifica el vencimiento inicial y el intervalo del temporizador. La estructura `itimerspec` utilizada para este argumento se describe en `itimerspec(3type)`.
 
-`new_value.it_value` especifica la caducidad inicial del temporizador, en segundos y nanosegundos. Configurar el campo de `new_value.it_value` a un valor no cero arma el temporizador. Configurar ambos campos de `new_value.it_value` a cero desarma el temporizador.
+`new_value.it_value` especifica el vencimiento inicial del temporizador, en segundos y nanosegundos. Establecer cualquiera de los dos campos de `new_value.it_value` a un valor distinto de cero arma el temporizador. Establecer ambos a cero lo desarma.
 
-La configuración de uno o ambos campos de `new_value.it_interval` a valores no cero especifica el período, en segundos y nanosegundos, para las expiraciones de temporizador repetidas después de la caducidad inicial. Si ambos campos de `new_value.it_interval` son cero, el temporizador expira una vez, en el tiempo especificado por `new_value.it_value`.
+Establecer uno o ambos campos de `new_value.it_interval` a valores distintos de cero especifica el período, en segundos y nanosegundos, de los vencimientos repetidos del temporizador tras el vencimiento inicial. Si ambos campos de `new_value.it_interval` son cero, el temporizador vence una sola vez, en el instante especificado por `new_value.it_value`.
 
-Por defecto, el tiempo inicial de caducidad especificado en `new_value` se interpreta en relación con el tiempo actual en el reloj del temporizador en el momento de la llamada (es decir, `new_value.it_value` especifica un tiempo relativo al valor actual del reloj especificado por `clockid`). Se puede seleccionar un tiempo de salida absoluto a través del argumento `flags`.
+Por omisión, el instante de vencimiento inicial especificado en `new_value` se interpreta con relación al tiempo actual del reloj del temporizador en el momento de la llamada (es decir, `new_value.it_value` especifica un tiempo relativo al valor actual del reloj indicado por `clockid`). Puede seleccionarse un vencimiento absoluto mediante el argumento `flags`.
 
 El argumento `flags` es una máscara de bits que puede incluir los siguientes valores:
 
 `TFD_TIMER_ABSTIME`
 
-: Interpretar `new_value.it_value` como valor absoluto en el reloj del temporizador. El temporizador expirará cuando el valor del reloj del temporizador alcance el valor especificado en `new_value.it_value`.
+: Interpreta `new_value.it_value` como un valor absoluto en el reloj del temporizador. El temporizador vencerá cuando el valor de su reloj alcance el especificado en `new_value.it_value`.
 
 `TFD_TIMER_CANCEL_ON_SET`
 
-: Si esta indicador se especifica junto con `TFD_TIMER_ABSTIME` y el reloj para este temporizador es `CLOCK_REALTIME` o `CLOCK_REALTIME_ALARM`, entonces marque este temporizador como cancelable si el reloj en tiempo real sufre un cambio discontinuous (`settimeofday(2)`, `clock_settime(2)`, o similar). Cuando tales cambios ocurren, un `read(2)` actual o futuro del descriptor de archivos fallará con el error `ECANCELED`.
+: Si se especifica este indicador junto con `TFD_TIMER_ABSTIME` y el reloj del temporizador es `CLOCK_REALTIME` o `CLOCK_REALTIME_ALARM`, se marca el temporizador como cancelable si el reloj de tiempo real experimenta un cambio discontinuo (`settimeofday(2)`, `clock_settime(2)` o similar). Cuando se producen tales cambios, una llamada actual o futura a `read(2)` sobre el descriptor de archivo fallará con el error `ECANCELED`.
 
-Si el argumento `old_value` no es `NULL`, entonces la estructura `itimerspec` que apunta a se utiliza para devolver el ajuste del temporizador que estaba vigente en el momento de la llamada; vea la descripción de `timerfd_gettime()`s siguientes.
+Si el argumento `old_value` no es `NULL`, la estructura `itimerspec` a la que apunta se utiliza para devolver la configuración del temporizador que estaba vigente en el momento de la llamada; véase seguidamente la descripción de `timerfd_gettime()`.
 
-### `timerfd_gettime`()
+### `timerfd_gettime()`
 
-`timerfd_gettime()` devuelve, en `curr_value`, una estructura `itimerspec` que contiene el ajuste actual del temporizador a que se refiere el descriptor de fichero `fd`.
+`timerfd_gettime()` devuelve en `curr_value` una estructura `itimerspec` que contiene la configuración actual del temporizador al que hace referencia el descriptor de archivo `fd`.
 
-El campo `it_value` devuelve la cantidad de tiempo hasta que el temporizador expirará. Si ambos campos de esta estructura son cero, entonces el temporizador está actualmente desarmado. Este campo siempre contiene un valor relativo, independientemente de si el indicador `TFD_TIMER_ABSTIME` fue especificada al establecer el temporizador.
+El campo `it_value` devuelve el tiempo restante hasta el próximo vencimiento del temporizador. Si ambos campos de esta estructura son cero, el temporizador está actualmente desarmado. Este campo siempre contiene un valor relativo, se haya especificado o no el indicador `TFD_TIMER_ABSTIME` al configurar el temporizador.
 
-El campo `it_interval` devuelve el intervalo del temporizador. Si ambos campos de esta estructura son cero, entonces el temporizador se establece para expirar una vez, en el momento especificado por `curr_value.it_value`.
+El campo `it_interval` devuelve el intervalo del temporizador. Si ambos campos de esta estructura son cero, el temporizador está configurado para vencer una sola vez, en el tiempo indicado por `curr_value.it_value`.
 
-### Operando en un descriptor de archivo timer
+### Operaciones sobre un descriptor de archivo de temporizador
 
-El descriptor de archivos devuelto por `timerfd_create()` soporta las siguientes operaciones adicionales:
+El descriptor de archivo devuelto por `timerfd_create()` admite las siguientes operaciones adicionales:
 
 `read(2)`
 
-: Si el temporizador ya ha expirado una o más veces desde que sus ajustes fueron modificados por última vez utilizando `timerfd_settime()`, o desde el último éxito `read(2)`, entonces el búfer dado a `read(2)` devuelve un integer no firmado 8-byte (`uint64_t`) conteniendo el número de vencimientos que han ocurrido. (El valor de retorno está en orden de byte host—es decir, el orden de byte nativo para los números en host.
+: Si el temporizador ha vencido una o más veces desde la última modificación de su configuración mediante `timerfd_settime()`, o desde la última llamada satisfactoria a `read(2)`, el búfer proporcionado a `read(2)` recibe un entero sin signo de 8 bytes (`uint64_t`) que contiene el número de vencimientos producidos. (El valor obtenido está en el orden de bytes del equipo anfitrión, es decir, su orden de bytes nativo para los enteros).
 
-: Si no se han producido caducidad de temporizador en el momento de la `read(2)`, la llamada se bloquea hasta la siguiente expiración del temporizador, o falla con el error `EAGAIN` si el descriptor de fichero se ha hecho sin bloqueo (a través del uso de la operación `fcntl(2)` `F_SETFL` para establecer el indicador `O_NONBLOCK`).
+: Si no se ha producido ningún vencimiento en el momento de `read(2)`, la llamada se bloquea hasta el siguiente vencimiento o falla con el error `EAGAIN` si el descriptor de archivo se ha configurado como no bloqueante (mediante la operación `F_SETFL` de `fcntl(2)` para establecer el indicador `O_NONBLOCK`).
 
-: A `read(2)` falla con el error `EINVAL` si el tamaño del búfer suministrado es menor que 8 bytes.
+: Una llamada a `read(2)` falla con el error `EINVAL` si el tamaño del búfer proporcionado es inferior a 8 bytes.
 
-: Si el reloj asociado es `CLOCK_REALTIME` o `CLOCK_REALTIME_ALARM`, el temporizador es absoluto (`TFD_TIMER_ABSTIME`), y el indicador `TFD_TIMER_CANCEL_ON_SET` fue especificada al llamar `timerfd_settime()`, entonces `read(2)` falla con el error `ECANCELED` si el reloj en tiempo real sufre un cambio discontinua. (Esto permite que la aplicación de lectura descubra tales cambios discontinuous al reloj.)
+: Si el reloj asociado es `CLOCK_REALTIME` o `CLOCK_REALTIME_ALARM`, el temporizador es absoluto (`TFD_TIMER_ABSTIME`) y se especificó el indicador `TFD_TIMER_CANCEL_ON_SET` al llamar a `timerfd_settime()`, `read(2)` falla con el error `ECANCELED` si el reloj de tiempo real experimenta un cambio discontinuo. (Esto permite a la aplicación lectora detectar tales cambios discontinuos del reloj).
 
-: Si el reloj asociado es `CLOCK_REALTIME` o `CLOCK_REALTIME_ALARM`, el temporizador es absoluto (`TFD_TIMER_ABSTIME`), y el indicador `TFD_TIMER_CANCEL_ON_SET` no se especifica cuando se llama `timerfd_settime()`, entonces un cambio negativo discontinua al reloj (por ejemplo, `clock_settime(2)`) puede causar `read(2)` para desbloquear, pero devolver un valor 0 (es decir, no hay bytes leído), si el cambio de reloj ocurre después de que el tiempo expira, pero antes de que el `read(2)` en el descriptor de archivos.
+: Si el reloj asociado es `CLOCK_REALTIME` o `CLOCK_REALTIME_ALARM`, el temporizador es absoluto (`TFD_TIMER_ABSTIME`) y **no** se especificó el indicador `TFD_TIMER_CANCEL_ON_SET` al llamar a `timerfd_settime()`, un cambio discontinuo hacia atrás del reloj (por ejemplo, mediante `clock_settime(2)`) puede hacer que `read(2)` se desbloquee pero devuelva 0 (es decir, no se ha leído ningún byte), si el cambio del reloj ocurre después del vencimiento, pero antes de la llamada a `read(2)` sobre el descriptor de archivo.
 
 `poll(2)`
 
 `select(2)`
 
-(y similar)
+(y similares)
 
-: El descriptor de archivos es legible (el argumento `select(2)` `readfds`; el indicador `poll(2)` `POLLIN`) si se han producido una o más vencimientos de temporizador.
+: El descriptor de archivo está listo para lectura (argumento `readfds` de `select(2)`; indicador `POLLIN` de `poll(2)`) si se han producido uno o más vencimientos del temporizador.
 
-: El descriptor de archivos también admite las otras API de multixing descriptor de archivos: `pselect(2)`, `ppoll(2)`, y `epoll(7)`.
+: El descriptor de archivo admite también las demás API de multiplexación de descriptores de archivo: `pselect(2)`, `ppoll(2)` y `epoll(7)`.
 
 `ioctl(2)`
 
-: Se admite el siguiente comando timerfd-specific:
+: Se admite la siguiente orden específica de timerfd:
 
 `TFD_IOC_SET_TICKS` (desde Linux 3.17)
 
-: Ajuste el número de vencimientos del temporizador que han ocurrido. El argumento es un puntero a un no cero 8- Byte Integer (inteligente)`uint64_t`*) conteniendo el nuevo número de vencimientos. Una vez que se establece el número, cualquier camarero del temporizador se despierta. El único propósito de este comando es restaurar las vencimientos con el propósito de punto de control/restore. Esta operación está disponible sólo si el núcleo fue configurado con el `CONFIG_CHECKPOINT_RESTORE` Opción.
+: Ajusta el número de vencimientos del temporizador que se han producido. El argumento es un puntero a un entero de 8 bytes distinto de cero (`uint64_t *`) que contiene el nuevo número de vencimientos. Una vez establecido el número, se despierta a quienes estén esperando en el temporizador. La única finalidad de esta orden es restaurar los vencimientos para la operación de punto de control y restauración (checkpoint/restore). Esta operación solo está disponible si el núcleo se configuró con la opción `CONFIG_CHECKPOINT_RESTORE`.
 
 `close(2)`
 
-: Cuando el descriptor de archivo ya no es necesario, debe cerrarse. Cuando todos los descriptores de archivos asociados con el mismo objeto timer han sido cerrados, el temporizador se desarma y sus recursos son liberados por el núcleo.
+: Cuando el descriptor de archivo deje de ser necesario, debe cerrarse. Cuando se hayan cerrado todos los descriptores de archivo asociados con el mismo objeto temporizador, el temporizador se desarma y el núcleo libera sus recursos.
 
-### `fork(2)` semantics
+### Semántica de `fork(2)`
 
-Después de `fork(2)`, el niño hereda una copia del descriptor de archivos creado por `timerfd_create()`. El descriptor de archivo se refiere al mismo objeto timer subyacente como el descriptor de archivo correspondiente en el padre, y `read(2)`s en el niño devolverá información sobre las vencimientos del cronómetro.
+Tras un `fork(2)`, el proceso hijo hereda una copia del descriptor de archivo creado por `timerfd_create()`. El descriptor hace referencia al mismo objeto temporizador subyacente que el descriptor correspondiente en el padre, y las llamadas a `read(2)` del hijo devolverán información sobre los vencimientos del temporizador.
 
-### `execve(2)` semantics
+### Semántica de `execve(2)`
 
-Un descriptor de archivos creado por `timerfd_create()` se conserva a través de `execve(2)`, y continúa generando expiraciones de temporizador si el temporizador estaba armado.
+Un descriptor de archivo creado por `timerfd_create()` se conserva a través de `execve(2)` y continúa generando vencimientos si el temporizador estaba armado.
 
 ## Valor de retorno
 
-En caso de éxito, `timerfd_create()` devuelve un nuevo descriptor de archivos. En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
+En caso de éxito, `timerfd_create()` devuelve un nuevo descriptor de archivo. En caso de error, devuelve -1 y establece `errno` para indicar el error.
 
-`timerfd_settime()` y `timerfd_gettime()` volver 0 en el éxito; en el error vuelven -1, y se ponen `errno` para indicar el error.
+`timerfd_settime()` y `timerfd_gettime()` devuelven 0 en caso de éxito; en caso de error devuelven -1 y establecen `errno` para indicar el error.
 
 ## Errores
 
@@ -169,41 +169,41 @@ En caso de éxito, `timerfd_create()` devuelve un nuevo descriptor de archivos. 
 
 `EINVAL`
 
-: El `clockid` no es válido.
+: `clockid` no es válido.
 
 `EINVAL`
 
-: `flags` es inválido; o, en Linux 2.6.26 o antes, `flags` es no cero.
+: `flags` no es válido; o, en Linux 2.6.26 o anteriores, `flags` es distinto de cero.
 
 `EMFILE`
 
-: Se ha alcanzado el límite de procesamiento por número de descriptores de archivos abiertos.
+: Se ha alcanzado el límite por proceso del número de descriptores de archivo abiertos.
 
 `ENFILE`
 
-: Se ha alcanzado el límite de todo el sistema en el número total de archivos abiertos.
+: Se ha alcanzado el límite de todo el sistema del número total de archivos abiertos.
 
 `ENODEV`
 
-: No podía montar (interno) dispositivo anónimo de inodo.
+: No se pudo montar el dispositivo (interno) de inodos anónimos.
 
 `ENOMEM`
 
-: No había memoria del núcleo insuficiente para crear el temporizador.
+: No había suficiente memoria del núcleo para crear el temporizador.
 
 `EPERM`
 
-: `clockid` era `CLOCK_REALTIME_ALARM` o `CLOCK_BOOTTIME_ALARM` pero el callador no tenía la capacidad `CAP_WAKE_ALARM`.
+: `clockid` era `CLOCK_REALTIME_ALARM` o `CLOCK_BOOTTIME_ALARM`, pero el llamante no poseía la capacidad `CAP_WAKE_ALARM`.
 
 `timerfd_settime()` y `timerfd_gettime()` pueden fallar con los siguientes errores:
 
 `EBADF`
 
-: `fd` no es un descriptor de archivos válido.
+: `fd` no es un descriptor de archivo válido.
 
 `EFAULT`
 
-: `new_value`, `old_value`, o `curr_value` no es un puntero válido.
+: `new_value`, `old_value` o `curr_value` no es un puntero válido.
 
 `EINVAL`
 
@@ -213,15 +213,15 @@ En caso de éxito, `timerfd_create()` devuelve un nuevo descriptor de archivos. 
 
 `ECANCELED`
 
-: Vea `NOTES`.
+: Véase Notas.
 
 `EINVAL`
 
-: `new_value` no es debidamente inicializado (uno de los `tv_nsec`s cae fuera del rango cero a 999,999,999).
+: `new_value` no está correctamente inicializado (uno de los campos `tv_nsec` está fuera del intervalo de 0 a 999 999 999).
 
 `EINVAL`
 
-: `flags` es inválido.
+: `flags` no es válido.
 
 ## Estándares
 
@@ -233,39 +233,26 @@ Linux 2.6.25, glibc 2.8.
 
 ## Notas
 
-Suponga el siguiente escenario para `CLOCK_REALTIME` o `CLOCK_REALTIME_ALARM` timer que fue creado con `timerfd_create()`:
+Supóngase el siguiente escenario para un temporizador `CLOCK_REALTIME` o `CLOCK_REALTIME_ALARM` creado mediante `timerfd_create()`:
 
-(1)
+1. El temporizador se ha iniciado (`timerfd_settime()`) con los indicadores `TFD_TIMER_ABSTIME` y `TFD_TIMER_CANCEL_ON_SET`;
+2. posteriormente se realiza un cambio discontinuo (por ejemplo, mediante `settimeofday(2)`) en el reloj `CLOCK_REALTIME`; y
+3. el llamante vuelve a llamar a `timerfd_settime()` para rearmar el temporizador (sin realizar primero una llamada a `read(2)` sobre el descriptor de archivo).
 
-: El temporizador ha sido iniciado (`timerfd_settime()`) con los indicadores `TFD_TIMER_ABSTIME` y `TFD_TIMER_CANCEL_ON_SET`;
+En este caso sucede lo siguiente:
 
-(2)
-
-: Posteriormente se realiza un cambio discontinua (por ejemplo, `settimeofday(2)`) al reloj `CLOCK_REALTIME`; y
-
-(3)
-
-: el callador una vez más llama a `timerfd_settime()` para reorganizar el temporizador (sin hacer primero un `read(2)` en el descriptor de archivos).
-
-En este caso se producen los siguientes:
-
-•
-
-: El `timerfd_settime()` devuelve -1 con `errno` configurado a `ECANCELED`. (Esto permite al callador saber que el temporizador anterior fue afectado por un cambio discontinua al reloj.)
-
-•
-
-: El temporizador se reorganiza con éxito con la configuración proporcionada en la segunda `timerfd_settime()` llamada. (Esto fue probablemente un accidente de implementación, pero no será fijado ahora, en caso de que haya aplicaciones que dependen de este comportamiento.)
+- `timerfd_settime()` devuelve -1 con `errno` establecido a `ECANCELED`. (Esto permite al llamante saber que el temporizador anterior se vio afectado por un cambio discontinuo del reloj).
+- El temporizador **se rearma satisfactoriamente** con la configuración proporcionada en la segunda llamada a `timerfd_settime()`. (Probablemente esto fue un accidente de implementación, pero no se corregirá ahora por si existen aplicaciones que dependen de este comportamiento).
 
 ## Fallos
 
-Actualmente, `timerfd_create()` admite menos tipos de ID de reloj que `timer_create(2)`.
+Actualmente, `timerfd_create()` admite menos tipos de identificadores de reloj que `timer_create(2)`.
 
 ## Ejemplos
 
-El siguiente programa crea un temporizador y luego monitorea su progreso. El programa acepta hasta tres argumentos de línea de comandos. El primer argumento especifica el número de segundos para la caducidad inicial del temporizador. El segundo argumento especifica el intervalo para el temporizador, en segundos. El tercer argumento especifica el número de veces que el programa debe permitir que el temporizador caduque antes de terminar. Los argumentos segundo y tercero de línea de comando son opcionales.
+El siguiente programa crea un temporizador y después supervisa su avance. El programa admite hasta tres argumentos de línea de órdenes. El primero especifica el número de segundos hasta el vencimiento inicial del temporizador. El segundo especifica el intervalo del temporizador, en segundos. El tercero especifica el número de veces que el programa debe permitir que venza el temporizador antes de terminar. El segundo y el tercer argumento son opcionales.
 
-La siguiente sesión de shell demuestra el uso del programa:
+La siguiente sesión del intérprete de órdenes demuestra el uso del programa:
 
 ```
 $ a.out 3 1 100

@@ -2,7 +2,7 @@
 
 > [Biblioteca española](../README.md) · [Cribado automatizado y correcciones previas](README.md) · [Método de incorporación](../metodo.md)
 
-**22-12-2026. El asistente ha cotejado íntegramente 484 de 501 páginas canónicas (96,61 %). Quedan 17 pendientes.** No equivale a aprobación humana, prueba de comportamiento de Linux 6.18.66 ni auditoría de seguridad. El porcentaje mide la cobertura de este cotejo documental por página; no acredita una certificación individual de equivalencia de cada frase ni ausencia absoluta de errores.
+**22-12-2026. El asistente ha cotejado íntegramente 485 de 501 páginas canónicas (96,81 %). Quedan 16 pendientes.** No equivale a aprobación humana, prueba de comportamiento de Linux 6.18.66 ni auditoría de seguridad. El porcentaje mide la cobertura de este cotejo documental por página; no acredita una certificación individual de equivalencia de cada frase ni ausencia absoluta de errores.
 
 ## Lotes publicados
 
@@ -109,7 +109,8 @@
 | [CD-20261221-099](cotejo-directo-099.md) | 1 | 481 | [Manifiesto SHA-256 y blobs](cotejo-directo-099.json) · [commit](https://github.com/DeRootty/maGNUx/commit/e47560b80fec17038019dac109d7c6675e238732) |
 | [CD-20261221-100](cotejo-directo-100.md) | 1 | 482 | [Manifiesto SHA-256 y blobs](cotejo-directo-100.json) · [commit](https://github.com/DeRootty/maGNUx/commit/6c1cb771549913252c81753014723bdf5abdff14) |
 | [CD-20261221-101](cotejo-directo-101.md) | 1 | 483 | [Manifiesto SHA-256 y blobs](cotejo-directo-101.json) · [commit](https://github.com/DeRootty/maGNUx/commit/5ecfe2832f85a10e971908cac8475d33b17d6e19) |
-| [CD-20261222-102](cotejo-directo-102.md) | 1 | 484 | [Manifiesto SHA-256 y blobs](cotejo-directo-102.json) |
+| [CD-20261222-102](cotejo-directo-102.md) | 1 | 484 | [Manifiesto SHA-256 y blobs](cotejo-directo-102.json) · [commit](https://github.com/DeRootty/maGNUx/commit/173af339e0a69529a745a511162985e18579440f) |
+| [CD-20261222-103](cotejo-directo-103.md) | 1 | 485 | [Manifiesto SHA-256 y blobs](cotejo-directo-103.json) |
 
 ## Continuidad
 
