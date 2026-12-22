@@ -2,7 +2,7 @@
 
 > [Biblioteca española](../README.md) · [Cribado automatizado y correcciones previas](README.md) · [Método de incorporación](../metodo.md)
 
-**22-12-2026. El asistente ha cotejado íntegramente 500 de 501 páginas canónicas (99,80 %). Queda 1 pendiente.** No equivale a aprobación humana, prueba de comportamiento de Linux 6.18.66 ni auditoría de seguridad. El porcentaje mide la cobertura de este cotejo documental por página; no acredita una certificación individual de equivalencia de cada frase ni ausencia absoluta de errores.
+**22-12-2026. El asistente ha cotejado íntegramente 501 de 501 páginas canónicas (100,00 %). No quedan páginas pendientes de este nivel de cotejo.** No equivale a aprobación humana, prueba de comportamiento de Linux 6.18.66 ni auditoría de seguridad. El porcentaje mide la cobertura de este cotejo documental por página; no acredita una certificación individual de equivalencia de cada frase ni ausencia absoluta de errores.
 
 ## Lotes publicados
 
@@ -125,10 +125,15 @@
 | [CD-20261222-115](cotejo-directo-115.md) | 1 | 497 | [Manifiesto SHA-256 y blobs](cotejo-directo-115.json) · [commit](https://github.com/DeRootty/maGNUx/commit/f8aec8296f518c9f0de168628fd2a091754ce4d7) |
 | [CD-20261222-116](cotejo-directo-116.md) | 1 | 498 | [Manifiesto SHA-256 y blobs](cotejo-directo-116.json) · [commit](https://github.com/DeRootty/maGNUx/commit/ca9755df19c0133cb8370df6310d15ac93ae1f13) |
 | [CD-20261222-117](cotejo-directo-117.md) | 1 | 499 | [Manifiesto SHA-256 y blobs](cotejo-directo-117.json) · [commit](https://github.com/DeRootty/maGNUx/commit/2eca4ad98fac582bbdcd5511dc325dde661c082b) |
-| [CD-20261222-118](cotejo-directo-118.md) | 1 | 500 | [Manifiesto SHA-256 y blobs](cotejo-directo-118.json) |
+| [CD-20261222-118](cotejo-directo-118.md) | 1 | 500 | [Manifiesto SHA-256 y blobs](cotejo-directo-118.json) · [commit](https://github.com/DeRootty/maGNUx/commit/3dbe5333eda9f7f978de34c7338e5be90f321ae9) |
+| [CD-20261222-119](cotejo-directo-119.md) | 1 | 501 | [Manifiesto SHA-256 y blobs](cotejo-directo-119.json) |
+
+## Cierre del cotejo documental
+
+Los 119 manifiestos contienen 501 entradas únicas, correspondientes exactamente a las 501 páginas canónicas del índice; 494 figuran en `metadatos.json` y las siete traducciones previas permanecen identificadas en sus manifiestos. Las huellas de fuente y traducción de las 494 páginas con metadatos coinciden con su registro de cotejo. El cierre mide cobertura documental, no una certificación de ausencia de errores.
 
 ## Continuidad
 
-El [cotejo parcial de perf_event_open(2)](perf_event_open-parcial.md) conserva el fragmento ya cotejado y las huellas de las versiones utilizadas. Esta página sigue pendiente hasta que el cotejo completo se integre y se publiquen sus evidencias.
+El [cotejo parcial de perf_event_open(2)](perf_event_open-parcial.md) conserva el fragmento ya cotejado y las huellas de las versiones utilizadas. El fragmento queda integrado en el [lote final CD-20261222-119](cotejo-directo-119.md). El documento parcial se conserva sin modificaciones como evidencia histórica.
 
 El [método del primer lote](cotejo-directo-001.md#procedimiento-reproducible) exige comparar todas las secciones y unidades de sentido, incluyendo las que no produjeron alertas automáticas. Revisar originales y versiones publicadas, conservar historial de rectificaciones y comprobar hashes y enlaces. El índice muestra el estado de cada página. No contar nuevamente aliases ni páginas con revisión previa vigente. Al modificar una página revisada, verificar su huella y cotejar el cambio antes de certificar el estado. Las estadísticas del cribado automático son históricas, no se suman al cotejo directo.
