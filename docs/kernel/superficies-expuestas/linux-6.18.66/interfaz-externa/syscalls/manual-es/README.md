@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (22-12-2026)** [485 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 16 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (22-12-2026)** [486 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 15 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -250,7 +250,7 @@
 | [uname.2](uname.md) | [roff](original/uname.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [unimplemented.2](unimplemented.md) | [roff](original/unimplemented.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [unlink.2](unlink.md) | [roff](original/unlink.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [unshare.2](unshare.md) | [roff](original/unshare.2) | Borrador íntegro; 2 pasajes corregidos en cotejo parcial |
+| [unshare.2](unshare.md) | [roff](original/unshare.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [uretprobe.2](uretprobe.md) | [roff](original/uretprobe.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [uselib.2](uselib.md) | [roff](original/uselib.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [userfaultfd.2](userfaultfd.md) | [roff](original/userfaultfd.2) | Borrador íntegro; 5 pasajes corregidos en cotejo parcial |

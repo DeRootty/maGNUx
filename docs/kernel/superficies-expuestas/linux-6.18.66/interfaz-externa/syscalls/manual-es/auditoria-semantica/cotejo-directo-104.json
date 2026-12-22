@@ -1,0 +1,46 @@
+{
+  "id": "CD-20261222-104",
+  "date": "2026-12-22",
+  "baseline_commit": "dd3768ea3911a8d43dd9a2a731e8b26a9025d5b0",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 486,
+  "pending": 15,
+  "pages": [
+    {
+      "page": "unshare",
+      "source_path": "man/man2/unshare.2",
+      "source_sha256": "7521193342c844e3549779aad58045f31706775ca018672fff3ed763f6874781",
+      "source_git_blob": "5484dde97d395abb7df5f0fa63e0f57400226854",
+      "previous_sha256": "30267ce98c7eaad3d92b3df34a4da17cda502cc37a1c228aad3bdc2cf93e1929",
+      "previous_git_blob": "65a7081506f42232aacfc64e913dc311b9db18e4",
+      "translation_sha256": "eb81785b05021636ce64c56081991c4091f1b1b1c76040e190574f1999840474",
+      "translation_git_blob": "4de42657fd03f56bd039deea50f5e22d0451b88e",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "Program source"
+      ],
+      "source_pre_blocks": 4,
+      "translation_literal_blocks": 4,
+      "literal_blocks_check": "Los cuatro bloques permanecen idénticos al borrador previo. Se contrastaron la macro, inclusión y prototipo, la sesión de shell y el programa completo frente al roff, normalizando espacios y escapes de presentación.",
+      "changed": true,
+      "correction_id": "CD-20261222-104-01",
+      "discrepancy": "El borrador traducía dejar de compartir como hacer inamovible o descomponer el contexto, confundía proceso hijo con niño, deformaba el requisito monohilo de CLONE_NEWUSER («no se enganche») y la asignación de identificadores efectivos al espacio de nombres padre. Era impreciso en los ajustes de semáforos System V, los límites de anidamiento, la configuración del núcleo y la descripción del ejemplo.",
+      "correction": "Se cotejaron los once indicadores principales, diferenciando los que invierten los efectos de clone(2) de los que crean espacios de nombres, los requisitos CAP_SYS_ADMIN, las implicaciones automáticas y las versiones de incorporación. Se precisó que CLONE_NEWPID y CLONE_NEWTIME no trasladan al llamante al nuevo espacio de nombres y que el primer hijo del nuevo espacio PID asume el identificador 1 y el papel de init. Se restituyeron las asignaciones UID/GID, el efecto de CLONE_SYSVSEM al desaparecer la última referencia a semadj, las condiciones de CLONE_THREAD, CLONE_VM y CLONE_SIGHAND, el caso flags=0, los retornos y las dieciséis entradas de error, los límites y sus versiones, la excepción de CAP_SYS_ADMIN en el espacio de nombres original al crear simultáneamente un espacio de usuario y otro tipo, la historia, el ejemplo y las referencias. Se conservó la sustancia de los dos pasajes corregidos en el cribado parcial.",
+      "source_discrepancies": "El original denomina «UTS IPC namespace» al espacio UTS en una oración; se conserva esta formulación, registrando que el indicador CLONE_NEWUTS y el resto de la entrada se refieren a UTS, no a CLONE_NEWIPC. La tercera entrada ENOSPC dice expresamente «new user namespace»; se conserva sin generalizarla. La nota sitúa las limitaciones en Linux 3.8 y el roff contiene un FIXME que pide su revisión para núcleos actuales. Se conserva el programa, que llama a execvp sin crear un hijo, aunque incluye opciones PID y tiempo cuyo efecto sobre los hijos se explica en la descripción. No se modifican los comentarios históricos sobre PAM, montajes, implicaciones de indicadores o señales. No se ejecutó ni compiló el programa ni se verificaron los espacios de nombres del núcleo de destino."
+    }
+  ]
+}

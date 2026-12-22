@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/unshare.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo completo por asistente, 22-12-2026 (CD-20261222-104). Revisión semántica humana pendiente.** Traducción inicial automática del 17-12-2026; cotejada y rectificada frente al original roff, conservando los bloques literales. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original. [Registro del cotejo](auditoria-semantica/cotejo-directo-104.md).
 
 Autoría: Copyright 2006, Janak Desai <janak@us.ibm.com>; Copyright 2006-2012, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-1.0-or-later](licencias/GPL-1.0-or-later.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/unshare.2`; SHA-256 `7521193342c844e3549779aad58045f317
 
 ## Nombre
 
-`unshare` - disociar partes del contexto de ejecución del proceso
+`unshare` — disociar partes del contexto de ejecución del proceso
 
 ## Biblioteca
 
@@ -29,135 +29,135 @@ int unshare(int flags);
 
 ## Descripción
 
-`unshare()` permite un proceso (o hilo) para disociar partes de su contexto de ejecución que actualmente se están compartiendo con otros procesos (o hilos). Parte del contexto de ejecución, como el espacio de nombres de montaje, se comparte implícitamente cuando se crea un nuevo proceso utilizando `fork(2)` o `vfork(2)`, mientras que otras partes, como la memoria virtual, pueden compartirse mediante solicitud explícita al crear un proceso o un hilo utilizando `clone(2)`.
+`unshare()` permite a un proceso (o hilo) disociar partes de su contexto de ejecución que en ese momento comparte con otros procesos (o hilos). Parte del contexto de ejecución, como el espacio de nombres de montaje, se comparte implícitamente al crear un nuevo proceso mediante `fork(2)` o `vfork(2)`, mientras que otras partes, como la memoria virtual, pueden compartirse mediante una solicitud explícita al crear un proceso o hilo mediante `clone(2)`.
 
-El uso principal de `unshare()` es permitir un proceso para controlar su contexto de ejecución compartido sin crear un nuevo proceso.
+El uso principal de `unshare()` es permitir que un proceso controle su contexto de ejecución compartido sin crear un nuevo proceso.
 
-El argumento `flags` es una máscara de bits que especifica qué partes del contexto de ejecución deben ser inamovibles. Este argumento se especifica mediante ORing juntos cero o más de las siguientes constantes:
+El argumento `flags` es una máscara de bits que especifica qué partes del contexto de ejecución deben dejar de compartirse. Este argumento se especifica combinando mediante OR bit a bit cero o más de las siguientes constantes:
 
 `CLONE_FILES`
 
-: Invierte el efecto de el indicador `clone(2)` `CLONE_FILES`. Descompone la tabla descriptor de archivos, de modo que el proceso invocante ya no comparte su archivo descriptores con ningún otro proceso.
+: Invierte el efecto del indicador `CLONE_FILES` de `clone(2)`. Deja de compartir la tabla de descriptores de archivo, de modo que el proceso llamante deja de compartir sus descriptores de archivo con cualquier otro proceso.
 
 `CLONE_FS`
 
-: Invierte el efecto de el indicador `clone(2)` `CLONE_FS`. Atributos de sistema de archivos Unshare, para que el proceso invocante ya no comparta su directorio raíz (`chroot(2)`), directorio actual (`chdir(2)`), o umask (`umask(2)`) atributos con cualquier otro proceso.
+: Invierte el efecto del indicador `CLONE_FS` de `clone(2)`. Deja de compartir los atributos del sistema de archivos, de modo que el proceso llamante deja de compartir con cualquier otro proceso los atributos de directorio raíz (`chroot(2)`), directorio actual (`chdir(2)`) o máscara de modo de creación `umask` (`umask(2)`).
 
 `CLONE_NEWCGROUP` (desde Linux 4.6)
 
-: Este indicador tiene el mismo efecto que `CLONE_NEWCGROUP` de `clone(2)`: deja de compartir el espacio de nombres cgroup. Su uso requiere la capacidad `CAP_SYS_ADMIN`.
+: Este indicador tiene el mismo efecto que el indicador `CLONE_NEWCGROUP` de `clone(2)`. Deja de compartir el espacio de nombres de cgroup. El uso de `CLONE_NEWCGROUP` requiere la capacidad `CAP_SYS_ADMIN`.
 
 `CLONE_NEWIPC` (desde Linux 2.6.19)
 
-: Esta indicador tiene el mismo efecto que el indicador `clone(2)` `CLONE_NEWIPC`. Descompone el espacio `IPC` namespace, de modo que el proceso invocante tenga una copia privada del espacio `IPC` que no se comparte con ningún otro proceso. La especificación de esta indicador implica automáticamente `CLONE_SYSVSEM` también. El uso de `CLONE_NEWIPC` requiere la capacidad `CAP_SYS_ADMIN`.
+: Este indicador tiene el mismo efecto que el indicador `CLONE_NEWIPC` de `clone(2)`. Deja de compartir el espacio de nombres IPC, de modo que el proceso llamante tiene una copia privada del espacio de nombres IPC que no comparte con ningún otro proceso. Especificar este indicador implica también automáticamente `CLONE_SYSVSEM`. El uso de `CLONE_NEWIPC` requiere la capacidad `CAP_SYS_ADMIN`.
 
 `CLONE_NEWNET` (desde Linux 2.6.24)
 
-: Esta indicador tiene el mismo efecto que el indicador `clone(2)` `CLONE_NEWNET`. Descompone el espacio de nombres de red, de modo que el proceso invocante se traslade a un nuevo espacio de nombres de red que no se comparte con ningún proceso ya existente. El uso de `CLONE_NEWNET` requiere la capacidad `CAP_SYS_ADMIN`.
+: Este indicador tiene el mismo efecto que el indicador `CLONE_NEWNET` de `clone(2)`. Deja de compartir el espacio de nombres de red, de modo que el proceso llamante se traslada a un nuevo espacio de nombres de red que no comparte con ningún proceso previamente existente. El uso de `CLONE_NEWNET` requiere la capacidad `CAP_SYS_ADMIN`.
 
 `CLONE_NEWNS`
 
-: Esta indicador tiene el mismo efecto que el indicador `clone(2)` `CLONE_NEWNS`. Descompone el espacio de nombres de montaje, de modo que el proceso invocante tenga una copia privada de su espacio de nombres que no se comparte con ningún otro proceso. La especificación de esta indicador implica automáticamente `CLONE_FS` también. El uso de `CLONE_NEWNS` requiere la capacidad `CAP_SYS_ADMIN`. Para más información, consulte `mount_namespaces(7)`.
+: Este indicador tiene el mismo efecto que el indicador `CLONE_NEWNS` de `clone(2)`. Deja de compartir el espacio de nombres de montaje, de modo que el proceso llamante tiene una copia privada de su espacio de nombres que no comparte con ningún otro proceso. Especificar este indicador implica también automáticamente `CLONE_FS`. El uso de `CLONE_NEWNS` requiere la capacidad `CAP_SYS_ADMIN`. Para más información, véase `mount_namespaces(7)`.
 
 `CLONE_NEWPID` (desde Linux 3.8)
 
-: Esta indicador tiene el mismo efecto que el `clone(2)` `CLONE_NEWPID` indicador. `PID` espacio de nombres, para que el proceso invocante tenga un nuevo `PID` namespace para sus hijos que no se comparte con ningún proceso ya existente. El proceso invocante no se mueve en el nuevo espacio de nombres. El primer niño creado por el proceso invocante tendrá el ID de proceso 1 y asumirá el papel de `init(1)` en el nuevo espacio de nombres. `CLONE_NEWPID` implica automáticamente `CLONE_THREAD` también. El uso de `CLONE_NEWPID` requiere la capacidad `CAP_SYS_ADMIN`. Para más información, consulte `pid_namespaces(7)`.
+: Este indicador tiene el mismo efecto que el indicador `CLONE_NEWPID` de `clone(2)`. Deja de compartir el espacio de nombres de PID, de modo que el proceso llamante dispone de un nuevo espacio de nombres de PID para sus hijos que no comparte con ningún proceso previamente existente. El proceso llamante **no** se traslada al nuevo espacio de nombres. El primer hijo creado por el proceso llamante tendrá el identificador de proceso 1 y asumirá la función de `init(1)` en el nuevo espacio de nombres. `CLONE_NEWPID` implica también automáticamente `CLONE_THREAD`. El uso de `CLONE_NEWPID` requiere la capacidad `CAP_SYS_ADMIN`. Para más información, véase `pid_namespaces(7)`.
 
 `CLONE_NEWTIME` (desde Linux 5.6)
 
-: Descomponer el espacio de nombres de tiempo, de modo que el proceso de convocatoria tenga un nuevo espacio de nombres de tiempo para sus hijos que no se comparte con ningún proceso ya existente. El proceso invocante no se mueve en el nuevo espacio de nombres. El uso de `CLONE_NEWTIME` requiere la capacidad `CAP_SYS_ADMIN`. Para más información, consulte `time_namespaces(7)`.
+: Deja de compartir el espacio de nombres de tiempo, de modo que el proceso llamante dispone de un nuevo espacio de nombres de tiempo para sus hijos que no comparte con ningún proceso previamente existente. El proceso llamante **no** se traslada al nuevo espacio de nombres. El uso de `CLONE_NEWTIME` requiere la capacidad `CAP_SYS_ADMIN`. Para más información, véase `time_namespaces(7)`.
 
 `CLONE_NEWUSER` (desde Linux 3.8)
 
-: Esta indicador tiene el mismo efecto que el indicador `clone(2)` `CLONE_NEWUSER`. Descompone el espacio de nombres de usuario, de modo que el proceso invocante se traslade a un nuevo espacio de nombres de usuario que no se comparte con ningún proceso ya existente. Como con el proceso de niño creado por `clone(2)` con el indicador `CLONE_NEWUSER`, el callador obtiene un conjunto completo de capacidades en el nuevo espacio de nombres.
+: Este indicador tiene el mismo efecto que el indicador `CLONE_NEWUSER` de `clone(2)`. Deja de compartir el espacio de nombres de usuario, de modo que el proceso llamante se traslada a un nuevo espacio de nombres de usuario que no comparte con ningún proceso previamente existente. Al igual que el proceso hijo creado mediante `clone(2)` con el indicador `CLONE_NEWUSER`, el llamante obtiene un conjunto completo de capacidades en el nuevo espacio de nombres.
 
-: `CLONE_NEWUSER` requiere que el proceso invocante no se enganche; especificar `CLONE_NEWUSER` implica automáticamente `CLONE_THREAD`. Puesto que Linux 3.9, `CLONE_NEWUSER` también implica automáticamente `CLONE_FS`. `CLONE_NEWUSER` requiere que el ID de usuario y el ID de grupo del proceso invocante se mapee a ID de usuario y ID de grupo en el espacio de nombres de usuario del proceso invocante al momento de la llamada.
+: `CLONE_NEWUSER` requiere que el proceso llamante no sea multihilo; especificar `CLONE_NEWUSER` implica automáticamente `CLONE_THREAD`. Desde Linux 3.9, `CLONE_NEWUSER` también implica automáticamente `CLONE_FS`. `CLONE_NEWUSER` requiere que los identificadores de usuario y grupo del proceso llamante estén asignados a identificadores de usuario y grupo en el espacio de nombres de usuario del proceso llamante en el momento de la llamada.
 
-: Para más información sobre los espacios de nombres de usuario, consulte `user_namespaces(7)`.
+: Para más información sobre los espacios de nombres de usuario, véase `user_namespaces(7)`.
 
 `CLONE_NEWUTS` (desde Linux 2.6.19)
 
-: Esta indicador tiene el mismo efecto que la `clone(2)` `CLONE_NEWUTS` flag. Descompone el `UTS` `IPC` namespace, de modo que el proceso invocante tenga una copia privada del espacio `UTS` que no se comparte con ningún otro proceso. El uso de `CLONE_NEWUTS` requiere la capacidad `CAP_SYS_ADMIN`.
+: Este indicador tiene el mismo efecto que el indicador `CLONE_NEWUTS` de `clone(2)`. Deja de compartir el espacio de nombres IPC de UTS, de modo que el proceso llamante tiene una copia privada del espacio de nombres UTS que no comparte con ningún otro proceso. El uso de `CLONE_NEWUTS` requiere la capacidad `CAP_SYS_ADMIN`.
 
 `CLONE_SYSVSEM` (desde Linux 2.6.26)
 
-: Esta indicador revierte el efecto de los valores `clone(2)` `CLONE_SYSVSEM` flag. Unshare System V semaphore adjustment (`semadj`) para que el proceso de convocatoria tenga una nueva lista vacía `semadj` que no se comparte con ningún otro proceso. Si este es el último proceso que tiene una referencia a la actual lista `semadj` del proceso, entonces los ajustes en esa lista se aplican a los semaphores correspondientes, como se describe en `semop(2)`.
+: Este indicador invierte el efecto del indicador `CLONE_SYSVSEM` de `clone(2)`. Deja de compartir los valores de ajuste de semáforos System V (`semadj`), de modo que el proceso llamante tiene una nueva lista `semadj` vacía que no comparte con ningún otro proceso. Si este es el último proceso que tiene una referencia a la lista `semadj` actual del proceso, los ajustes de esa lista se aplican a los semáforos correspondientes, como se describe en `semop(2)`.
 
-Además, `CLONE_THREAD`, `CLONE_SIGHAND` y `CLONE_VM` pueden especificarse en `flags` si el invocante es monohilo (es decir, no comparte su espacio de direcciones con otro proceso o hilo). En este caso, esos indicadores no tienen efecto. (Nótese también que especificar `CLONE_THREAD` implica automáticamente `CLONE_VM`, y especificar `CLONE_VM` implica automáticamente `CLONE_SIGHAND`.) Si el proceso es multihilo, el uso de estos indicadores provoca un error.
+Además, pueden especificarse `CLONE_THREAD`, `CLONE_SIGHAND` y `CLONE_VM` en `flags` si el llamante tiene un solo hilo (es decir, no comparte su espacio de direcciones con otro proceso o hilo). En este caso, estos indicadores no tienen efecto. (Nótese también que especificar `CLONE_THREAD` implica automáticamente `CLONE_VM`, y especificar `CLONE_VM` implica automáticamente `CLONE_SIGHAND`). Si el proceso es multihilo, el uso de estos indicadores provoca un error.
 
-Si `flags` se especifica como cero, entonces `unshare()` es un no-op; no se hacen cambios en el contexto de ejecución del proceso invocante.
+Si se especifica cero en `flags`, `unshare()` es una operación sin efecto; no se modifica el contexto de ejecución del proceso llamante.
 
 ## Valor de retorno
 
-En caso de éxito, se devuelve cero. En el fallo, -1 es devuelto y `errno` se establece para indicar el error.
+En caso de éxito se devuelve cero. En caso de fallo se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
 `EINVAL`
 
-: Se especificó un bit inválido en `flags`.
+: Se especificó un bit no válido en `flags`.
 
 `EINVAL`
 
-: `CLONE_THREAD`, `CLONE_SIGHAND`, o `CLONE_VM` fue especificado en `flags`, y el callador es multitreaded.
+: Se especificó `CLONE_THREAD`, `CLONE_SIGHAND` o `CLONE_VM` en `flags`, y el llamante es multihilo.
 
 `EINVAL`
 
-: `CLONE_NEWIPC` se especificó en `flags`, pero el núcleo no fue configurado con las opciones `CONFIG_SYSVIPC` y `CONFIG_IPC_NS`.
+: Se especificó `CLONE_NEWIPC` en `flags`, pero el núcleo no se configuró con las opciones `CONFIG_SYSVIPC` y `CONFIG_IPC_NS`.
 
 `EINVAL`
 
-: `CLONE_NEWNET` se especificó en `flags`, pero el núcleo no fue configurado con la opción `CONFIG_NET_NS`.
+: Se especificó `CLONE_NEWNET` en `flags`, pero el núcleo no se configuró con la opción `CONFIG_NET_NS`.
 
 `EINVAL`
 
-: `CLONE_NEWPID` se especificó en `flags`, pero el núcleo no fue configurado con la opción `CONFIG_PID_NS`.
+: Se especificó `CLONE_NEWPID` en `flags`, pero el núcleo no se configuró con la opción `CONFIG_PID_NS`.
 
 `EINVAL`
 
-: `CLONE_NEWUSER` se especificó en `flags`, pero el núcleo no fue configurado con la opción `CONFIG_USER_NS`.
+: Se especificó `CLONE_NEWUSER` en `flags`, pero el núcleo no se configuró con la opción `CONFIG_USER_NS`.
 
 `EINVAL`
 
-: `CLONE_NEWUTS` se especificó en `flags`, pero el núcleo no fue configurado con la opción `CONFIG_UTS_NS`.
+: Se especificó `CLONE_NEWUTS` en `flags`, pero el núcleo no se configuró con la opción `CONFIG_UTS_NS`.
 
 `EINVAL`
 
-: `CLONE_NEWPID` fue especificado en `flags`, pero el proceso ha llamado previamente `unshare()` con el indicador `CLONE_NEWPID`.
+: Se especificó `CLONE_NEWPID` en `flags`, pero el proceso ya había llamado anteriormente a `unshare()` con el indicador `CLONE_NEWPID`.
 
 `ENOMEM`
 
-: No puede asignar suficiente memoria para copiar partes del contexto de llamada que necesitan ser inamovibles.
+: No se puede asignar memoria suficiente para copiar las partes del contexto del llamante que deben dejar de compartirse.
 
 `ENOSPC` (desde Linux 3.7)
 
-: `CLONE_NEWPID` se especificó en indicadores, pero el límite en la profundidad de anidación de `PID` espacios de nombres habría sido superado; véase `pid_namespaces(7)`.
+: Se especificó `CLONE_NEWPID` en `flags`, pero se habría superado el límite de profundidad de anidamiento de los espacios de nombres de PID; véase `pid_namespaces(7)`.
 
-`ENOSPC` (desde Linux 4.9; de antemano `EUSERS`)
+`ENOSPC` (desde Linux 4.9; anteriormente `EUSERS`)
 
-: `CLONE_NEWUSER` se especificó en `flags`, y la llamada causaría que el límite en el número de espacios de nombres de usuario anidados se excediera. `user_namespaces(7)`.
+: Se especificó `CLONE_NEWUSER` en `flags`, y la llamada provocaría que se superase el límite del número de espacios de nombres de usuario anidados. Véase `user_namespaces(7)`.
 
-: Desde Linux 3.11 a Linux 4.8, el error diagnosticado en este caso fue `EUSERS`.
+: Desde Linux 3.11 hasta Linux 4.8, el error indicado en este caso era `EUSERS`.
 
 `ENOSPC` (desde Linux 4.9)
 
-: Uno de los valores en `flags` especifica la creación de un nuevo espacio de nombres de usuario, pero hacerlo habría causado que se excediera el límite definido por el archivo correspondiente en `/proc/sys/user`. Para más detalles, véase `namespaces(7)`.
+: Uno de los valores en `flags` especificaba la creación de un nuevo espacio de nombres de usuario, pero hacerlo habría provocado que se superase el límite definido por el archivo correspondiente en `/proc/sys/user`. Para más detalles, véase `namespaces(7)`.
 
 `EPERM`
 
-: El proceso de convocatoria no tenía los privilegios necesarios para esta operación.
+: El proceso llamante no tenía los privilegios necesarios para esta operación.
 
 `EPERM`
 
-: `CLONE_NEWUSER` se especificó en `flags`, pero ya sea el ID de usuario eficaz o el ID de grupo efectivo del callador no tiene una asignación en el espacio de nombres de los padres (ver `user_namespaces(7)`).
+: Se especificó `CLONE_NEWUSER` en `flags`, pero el identificador de usuario efectivo o el identificador de grupo efectivo del llamante carece de una asignación en el espacio de nombres padre (véase `user_namespaces(7)`).
 
 `EPERM` (desde Linux 3.9)
 
-: `CLONE_NEWUSER` fue especificado en `flags` y el callador está en un entorno chroot (es decir, el directorio raíz del callador no coincide con el directorio raíz del montura namespace en el que reside).
+: Se especificó `CLONE_NEWUSER` en `flags` y el llamante está en un entorno chroot (es decir, el directorio raíz del llamante no coincide con el directorio raíz del espacio de nombres de montaje en el que reside).
 
-`EUSERS` (desde Linux 3.11 a Linux 4.8)
+`EUSERS` (desde Linux 3.11 hasta Linux 4.8)
 
-: `CLONE_NEWUSER` se especificó en `flags`, y el límite en el número de espacios de nombres de usuario anidados sería superado. Ver la discusión del error `ENOSPC` arriba.
+: Se especificó `CLONE_NEWUSER` en `flags` y se superaría el límite del número de espacios de nombres de usuario anidados. Véase anteriormente la explicación del error `ENOSPC`.
 
 ## Estándares
 
@@ -169,13 +169,13 @@ Linux 2.6.16.
 
 ## Notas
 
-No todos los atributos de proceso que se pueden compartir cuando se crea un nuevo proceso utilizando `clone(2)` se pueden sin compartir utilizando `unshare()`. En particular, como en kernel 3.8, `unshare()` no implementa indicadores que revierten los efectos de `CLONE_SIGHAND`, `CLONE_THREAD`, o `CLONE_VM`. Tal funcionalidad se puede añadir en el futuro, si es necesario.
+No todos los atributos de proceso que pueden compartirse al crear un nuevo proceso mediante `clone(2)` pueden dejar de compartirse mediante `unshare()`. En particular, a la altura de la versión 3.8 del núcleo, `unshare()` no implementa indicadores que inviertan los efectos de `CLONE_SIGHAND`, `CLONE_THREAD` o `CLONE_VM`. Dicha funcionalidad podría añadirse en el futuro, si fuera necesario.
 
-Crear todo tipo de espacio de nombres, excepto los espacios de nombres de usuario, requiere la capacidad `CAP_SYS_ADMIN`. Sin embargo, ya que crear un espacio de nombres de usuario confiere automáticamente un conjunto completo de capacidades, creando tanto un espacio de nombres de usuario como cualquier otro tipo de espacio de nombres en la misma llamada `unshare()` no requiere la capacidad `CAP_SYS_ADMIN` en el espacio de nombres original.
+La creación de espacios de nombres de cualquier clase, excepto los espacios de nombres de usuario, requiere la capacidad `CAP_SYS_ADMIN`. Sin embargo, dado que crear un espacio de nombres de usuario confiere automáticamente un conjunto completo de capacidades, crear tanto un espacio de nombres de usuario como cualquier otro tipo de espacio de nombres en la misma llamada a `unshare()` no requiere la capacidad `CAP_SYS_ADMIN` en el espacio de nombres original.
 
 ## Ejemplos
 
-El programa que aparece a continuación proporciona una sencilla implementación del comando `unshare(1)`, que descompone uno o más espacios de nombres y ejecuta el comando suministrado en sus argumentos de línea de comandos. Aquí hay un ejemplo del uso de este programa, ejecutando una concha en un nuevo espacio de nombres de montaje, y verificando que la concha original y la nueva concha están en espacios de montaje separados:
+El programa siguiente proporciona una implementación sencilla de la orden `unshare(1)`, que deja de compartir uno o más espacios de nombres y ejecuta la orden proporcionada mediante sus argumentos de línea de órdenes. A continuación se muestra un ejemplo de uso del programa, ejecutando un intérprete de órdenes en un nuevo espacio de nombres de montaje y verificando que el intérprete original y el nuevo están en espacios de nombres de montaje separados:
 
 ```
 $ readlink /proc/$$/ns/mnt;
@@ -185,7 +185,7 @@ $ sudo ./unshare -m /bin/bash;
 mnt:[4026532325]
 ```
 
-La diferencia de salida de los dos comandos `readlink(1)` muestra que los dos shells están en diferentes espacios de montaje.
+Los distintos resultados de las dos órdenes `readlink(1)` muestran que los dos intérpretes de órdenes están en espacios de nombres de montaje distintos.
 
 ### Código fuente del programa
 
@@ -280,4 +280,4 @@ main(int argc, char *argv[])
 
 `unshare(1)`, `clone(2)`, `fork(2)`, `kcmp(2)`, `setns(2)`, `vfork(2)`, `namespaces(7)`
 
-`Documentation/userspace-api/unshare.rst` en el árbol fuente del núcleo Linux
+`Documentation/userspace-api/unshare.rst` en el árbol de fuentes del núcleo Linux
