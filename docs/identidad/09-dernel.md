@@ -2,6 +2,8 @@
 
 > [⬆ Subir a sección](README.md) · [📚 Índice docs](../README.md) · [🏠 Inicio](../../README.md)
 
+**Continuación del estudio Dernel || Kernel:** [Dernelización del kernel](../manifesto/horizonte-dernelizacion.md). Desde allí se accede a la superficie del kernel candidata a estudio y a la documentación técnica en español.
+
 > Dernel expresa una intuición importante: el sistema necesita una capa capaz de **traducir soberanía material en capacidad operativa legítima**.
 
 ---

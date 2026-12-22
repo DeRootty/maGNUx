@@ -6,6 +6,12 @@
 
 Este registro reúne fuentes de Linux 6.18.66 que pueden estudiarse para la [dernelización](../../../manifesto/horizonte-dernelizacion.md). «Dernelizables» indica que son candidatas a estudio, no que ya estén integradas, que deban pasar todas por el Dernel o que el kernel vanilla aplique contratos semióticos. El [Dernel](../../../identidad/09-dernel.md#operativa-humana-y-ejecución-en-modo-estricto) describe cómo se plantea mediar las operaciones autorizadas sin asumir las competencias de ROOT ni de COMM.
 
+## Documentación española incorporada
+
+**[Biblioteca española de Linux man-pages 6.20 — 501 páginas cotejadas](interfaz-externa/syscalls/manual-es/README.md)** · [Catálogo de syscalls x86](interfaz-externa/syscalls/README.md) · [Interfaz externa](interfaz-externa/README.md).
+
+Estos materiales se conservan en el repositorio. El cotejo directo del manual está completo (501/501), sin perjuicio de la revisión humana, la comprobación en ejecución y las demás superficies pendientes.
+
 ## Fuentes de orientación
 
 | ID | Fuente oficial (HTML de rama, no traducción fijada al parche) | Trabajo |

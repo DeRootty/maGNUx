@@ -1,12 +1,22 @@
 # Superficies expuestas de Linux
 
-> [Kernel y CONFIG_*](../README.md) · [Relaciones](../../relaciones/README.md) · [Zalackware](../../../zalty/zalackware/README.md)
+> [Dernelización](../../manifesto/horizonte-dernelizacion.md) · [Dernel || Kernel](../../identidad/09-dernel.md) · [Kernel y CONFIG_*](../README.md) · [Relaciones](../../relaciones/README.md) · [Zalackware](../../../zalty/zalackware/README.md)
 
 **Estado:** programa documental aprobado, inventario selectivo inicial; primer corte de traducción de interfaz externa incorporado el 17-12-2026; inspección exhaustiva pendiente. Referencia Zalackware: Linux 6.18.66, tag oficial confirmado el 05-12-2026.
 
 La superficie es el conjunto de interfaces y condiciones que permiten construir, observar y operar un sistema sobre Linux. No toda superficie es negociable ni toda función interna es exportada. Distinguimos construcción (Kconfig/Kbuild), arranque, UAPI/ABI operativa, diagnóstico y límites. No se adjudica al espacio de usuario la competencia del kernel.
 
-[Registro versionado de fuentes](linux-6.18.66/README.md) · [Glosario semilla](linux-6.18.66/glosario.md) · [Método de traducción](linux-6.18.66/registro.md) · [Interfaz externa: primera edición en español](linux-6.18.66/interfaz-externa/README.md).
+## Superficie dernelizable — documentación técnica
+
+- **[Biblioteca española de Linux man-pages 6.20](linux-6.18.66/interfaz-externa/syscalls/manual-es/README.md):** 501 páginas con traducción íntegra y cotejo directo documental completo por asistente (22-12-2026). 260 vinculadas al catálogo de syscalls x86 y 241 complementarias. Los originales y las traducciones se conservan dentro del repositorio. Revisión humana y validación en ejecución pendientes.
+- [Catálogo de syscalls x86 de Linux 6.18.66](linux-6.18.66/interfaz-externa/syscalls/README.md): inventario de 470 denominaciones y sus referencias funcionales.
+- [Interfaz externa: edición española](linux-6.18.66/interfaz-externa/README.md): documentos UAPI/ABI, inventarios y límites de cobertura.
+- [Registro de cotejo de las 501 páginas](linux-6.18.66/interfaz-externa/syscalls/manual-es/auditoria-semantica/cotejo-directo.md): 119 lotes, evidencias y límites de la revisión.
+- [Registro versionado de fuentes](linux-6.18.66/README.md) · [Glosario semilla](linux-6.18.66/glosario.md) · [Método de traducción](linux-6.18.66/registro.md).
+
+El cierre de las 501 páginas no equivale al inventario exhaustivo de toda la superficie externa ni a una clasificación de competencias ROOT, COMM, ADMIN y Userland. Las demás familias de superficies siguen su propio proceso de investigación.
+
+## Familias de superficies
 
 | Familia | Tema | Prioridad |
 |---|---|---|

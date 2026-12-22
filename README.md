@@ -76,7 +76,7 @@ La numeración es editorial y local a cada índice. Las ampliaciones temáticas 
 | 6.2 | [KernelPanicShut: recuperación de GRUB](docs/arquitectura/kernel-panic-shut.md) |
 | 6.3 | [xMETUpeD: interfaz ROOT](zalty/components/xMETUpeD/README.md) · [Primer hito ROOT](zalty/reingenieria/constitucion-userland/01-hito-root.md) |
 | 7 | [xGNUpeD](docs/identidad/07-xgnuped.md) |
-| 8 | [Dernel](docs/identidad/09-dernel.md) |
+| 8 | [Dernel \|\| Kernel](docs/identidad/09-dernel.md) |
 | 9 | [Trilobytes: coherencia y representación](docs/identidad/08-trilobytes.md) |
 | 10 | [Especificación de mediación Trilobytes](docs/propuesta-tecnica/03-trilobytes-mediacion-spec.md) |
 | 10.1 | [Alfa: identidad, propietario y contextos terminales](docs/identidad/12-usuario-alfa.md) |
@@ -181,7 +181,7 @@ Los documentos nuevos actúan como columna vertebral. Los documentos antiguos qu
 
 ## Zalackware — programa de constitución pública Rn
 
-[Zalackware](zalty/zalackware/README.md) · [Acreditación](zalty/zalackware/acreditacion.md) · [Constitución LFS–Slackware](zalty/reingenieria/constitucion-userland/README.md) · [Superficies del kernel](docs/kernel/superficies-expuestas/README.md) · [Relaciones y lenguajes](docs/relaciones/README.md).
+[Zalackware](zalty/zalackware/README.md) · [Acreditación](zalty/zalackware/acreditacion.md) · [Constitución LFS–Slackware](zalty/reingenieria/constitucion-userland/README.md) · [Relaciones y lenguajes](docs/relaciones/README.md).
 
 Zalackware es la identidad pública en construcción; el cierre constitutivo acreditado conduce a Zalty OS. No hay releases Rn acreditadas todavía.
 

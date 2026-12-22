@@ -40,7 +40,7 @@ La numeración es editorial y local a cada índice. Las ampliaciones temáticas 
 | 10.1 | Arquitectura | [Dominio Alfa y arranque](arquitectura/07-dominio-alfa.md) | Investiga seL4 en RAM, NPU/GPU y descubrimiento por Linux. |
 | 11 | Identidad | [xGNUpeD](identidad/07-xgnuped.md) | Define identidad distributiva, conmutativa, asociativa y comunicativa. |
 | 12 | Identidad | [Trilobytes](identidad/08-trilobytes.md) | Integra coherencia, logon, login y legitimación orgánica. |
-| 13 | Identidad | [Dernel](identidad/09-dernel.md) | Explica la licencia operativa y la traducción entre kernel, host y guest. |
+| 13 | Identidad | [Dernel \|\| Kernel](identidad/09-dernel.md) | Licencia operativa, relación entre kernel, host y guest, y acceso a la dernelización. |
 | 14 | Identidad | [Host y Guest](identidad/10-host-guest.md) | Refunde Host, Guest, VMKZ, VMDZ y plano delegado. |
 | 15 | Identidad | [Root y dominios](identidad/11-root-dominios.md) | Delimita dominios raíz, autoridad y administración. |
 | 15.1 | Identidad | [Alfa y roles en sesión](identidad/12-usuario-alfa.md) | Distingue Metal Users, Alfa y Alfabeth, agentes y contextos de sesión. |

@@ -1,6 +1,6 @@
 # Biblioteca española de Linux man-pages 6.20
 
-> [Catálogo de syscalls x86](../README.md) · [Interfaz externa](../../README.md) · [Fuentes](../fuentes-man-pages.md) · [Constantes y tipos](../constantes-tipos.md) · [Método y trazabilidad](metodo.md) · [Cotejo semántico y correcciones](auditoria-semantica/README.md)
+> [Superficie dernelizable](../../../../README.md) · [Catálogo de syscalls x86](../README.md) · [Interfaz externa](../../README.md) · [Fuentes](../fuentes-man-pages.md) · [Constantes y tipos](../constantes-tipos.md) · [Método y trazabilidad](metodo.md) · [Cotejo semántico y correcciones](auditoria-semantica/README.md)
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 

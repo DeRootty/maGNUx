@@ -2,7 +2,9 @@
 
 **09-12-2026.** Desarrollo del manifiesto autorizado editorialmente por el autor. Las premisas se distinguen de las hipótesis asistidas; no acredita implementación ni altera el camino crítico Linux vanilla + SysVinit hasta login.
 
-[Manifiesto](01-manifiesto.md) · [Dernel](../identidad/09-dernel.md) · [SEMIX](../lenguajes/semix/compatibilidad.md) · [Hélice](04-helice-alfa-continuidad.md) · [Cuaderno del asistente](../notas/notas-del-asistente.md)
+[Manifiesto](01-manifiesto.md) · [Dernel || Kernel](../identidad/09-dernel.md) · [SEMIX](../lenguajes/semix/compatibilidad.md) · [Hélice](04-helice-alfa-continuidad.md) · [Cuaderno del asistente](../notas/notas-del-asistente.md) · [Inicio de maGNUx](../../README.md)
+
+**Continuación documental:** [Superficie dernelizable](../kernel/superficies-expuestas/README.md) — inventario de interfaces expuestas, documentación española y originales de referencia. Se trata de superficies candidatas a estudio, no de competencias ya delegadas ni de mecanismos de mediación acreditados.
 
 ## 1. Continuidad sin refactorización obligatoria
 
