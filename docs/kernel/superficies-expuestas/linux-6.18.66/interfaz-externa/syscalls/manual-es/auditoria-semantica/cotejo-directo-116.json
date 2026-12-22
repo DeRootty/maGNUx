@@ -1,0 +1,40 @@
+{
+  "id": "CD-20261222-116",
+  "date": "2026-12-22",
+  "baseline_commit": "f8aec8296f518c9f0de168628fd2a091754ce4d7",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 498,
+  "pending": 3,
+  "pages": [
+    {
+      "page": "ioctl_kd",
+      "source_path": "man/man2/ioctl_kd.2",
+      "source_sha256": "c29936564f65069c713e0ae66f693b49869978621ede712e6fa6c477fe516bf2",
+      "source_git_blob": "c943a9fd4c3be88f6e1b0b50d7b4187b246a8970",
+      "previous_sha256": "7ed1e714d40341a6009b9c5053f2bbc01c21b58f04463064816a90ec21a2a487",
+      "previous_git_blob": "7ed5c25854dbc2958a1c70ea31a5d7780e700898",
+      "translation_sha256": "23e86e21e1714bdf41b6bf3965afe07f4a2548195728127cf54eb7878b2fe1a8",
+      "translation_git_blob": "62d701f0ee7814a5c981c308fa71470e75f00cc8",
+      "sections": [
+        "NAME",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "SEE ALSO"
+      ],
+      "subsections": [],
+      "source_pre_blocks": 11,
+      "translation_literal_blocks": 11,
+      "literal_blocks_check": "Los once bloques literales (inclusiones, sinopsis y nueve estructuras) se conservaron idénticos al borrador y se cotejaron frente al roff con normalización del espaciado de presentación. Se cotejaron asimismo las cuatro tablas, sus constantes, valores y significados.",
+      "changed": true,
+      "correction_id": "CD-20261222-116-01",
+      "discrepancy": "El borrador confundía los bits de menor peso con pedazos, el bloqueo de mayúsculas con tapas, la tarjeta de vídeo con videoconferencia y vaciar una tabla con limpiar una mesa. Dañaba la expresión del tono (desplazamiento de 16 bits y Ctrl-G), omitía colores predeterminados y deformaba los mapas Unicode-a-fuente, la tecla Meta, los códigos de exploración y las cadenas terminadas en nulo.",
+      "correction": "Se cotejaron siete apartados, las 39 operaciones ioctl de Descripción y la entrada EINVAL. Se restituyeron la distinción de LED frente a indicadores de teclado, la dirección de las operaciones, el paso de puntero frente a valor según la fuente, máscaras 0x7 y 0x70, permisos de E/S, modos texto/gráficos, períodos en ciclos y duración en milisegundos, la expresión (125<<16) + 0x637 y Ctrl-G, los 16 colores predeterminados en orden, los tamaños 48 y 8192 bytes y las condiciones EINVAL y ENOMEM. Se precisaron invalidación del mapa Unicode, SIGWINCH, valores predeterminados del arranque, E_TABSZ, U+F000, nueve estructuras, cinco modos de teclado, tecla Meta, límites de tablas y códigos, cadenas de función, acentos, equivalencia de códigos entre 1 y 88, el intervalo de 89 a 255, KDSIGACCEPT y retornos. Se mantuvo la sustancia de los siete pasajes del cotejo parcial anterior.",
+      "source_discrepancies": "El original incluye un comentario FIXME con siete operaciones sin documentar, dos de ellas no implementadas según Linux 2.6.27, y un comentario con el commit histórico de K_OFF. Se conservaron en el roff; la traducción del texto visible no afirma que la cobertura ioctl sea exhaustiva. Las formulaciones de tipos de argp (incluidas las referencias a long) y el rango de señal 1 <= argp <= NSIG se conservan como en la fuente; no se certifica su ABI ni su vigencia en 6.18.66. Se conserva la referencia histórica linux/drivers/char/keyboard.c sin sustituirla por una ruta contemporánea."
+    }
+  ]
+}
