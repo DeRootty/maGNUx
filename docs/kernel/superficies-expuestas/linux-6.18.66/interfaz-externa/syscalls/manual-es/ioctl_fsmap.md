@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/ioctl_fsmap.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo completo por asistente, 22-12-2026 (CD-20261222-115). Revisión semántica humana pendiente.** Traducción inicial automática del 17-12-2026; cotejada y rectificada frente al original roff, conservando los bloques literales. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original. [Registro del cotejo](auditoria-semantica/cotejo-directo-115.md).
 
 Autoría: Copyright 2017, Oracle; Copyright, the authors of the Linux man-pages project. Licencia original: [GPL-2.0-or-later](licencias/GPL-2.0-or-later.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2/ioctl_fsmap.2`; SHA-256 `19da39fdd40b366cc37775fec17cd8
 
 ## Nombre
 
-`ioctl_fsmap, FS_IOC_GETFSMAP` - recuperar el diseño físico del sistema de archivos
+`ioctl_fsmap, FS_IOC_GETFSMAP` — obtener la disposición física del sistema de archivos
 
 ## Biblioteca
 
@@ -30,9 +30,9 @@ int ioctl(int fd, FS_IOC_GETFSMAP, struct fsmap_head * arg);
 
 ## Descripción
 
-Esta operación `ioctl(2)` recupera cartografías de extensión física para un sistema de archivos. Esta información se puede utilizar para descubrir qué archivos se mapean a un bloque físico, examinar el espacio libre, o encontrar bloques malos conocidos, entre otras cosas.
+Esta operación `ioctl(2)` obtiene las correspondencias de las extensiones físicas de un sistema de archivos. Esta información puede utilizarse, entre otras cosas, para descubrir qué archivos están mapeados a un bloque físico, examinar el espacio libre o encontrar bloques defectuosos conocidos.
 
-El único argumento a esta operación debe ser un puntero a un solo `struct fsmap_head`:
+El único argumento de esta operación debe ser un puntero a una única estructura `struct fsmap_head`:
 
 ```
 struct fsmap {
@@ -71,45 +71,45 @@ struct fsmap_head {
 };
 ```
 
-Los dos elementos de matriz `fmh_keys` especifican la clave de mapeo inverso más baja y más alta para la que la aplicación quisiera información de asignación física. Una clave de cartografía inversa consiste en el tuple (dispositivo, bloque, propietario, offset). Los campos de propietario y offset son parte de la clave porque algunos sistemas de archivos soportan compartir bloques físicos entre múltiples archivos y por lo tanto pueden devolver múltiples cartografías para un bloque físico dado.
+Los dos elementos del array `fmh_keys` especifican la clave de mapeo inverso inferior y la superior para las que la aplicación desea obtener información del mapeo físico. Una clave de mapeo inverso consta de la tupla (dispositivo, bloque, propietario, desplazamiento). Los campos de propietario y desplazamiento forman parte de la clave porque algunos sistemas de archivos permiten compartir bloques físicos entre varios archivos y, por tanto, pueden devolver varios mapeos para un mismo bloque físico.
 
-Los mapeos del sistema de archivos se copian en el array `fmh_recs`, que inmediatamente sigue los datos del encabezado.
+Los mapeos del sistema de archivos se copian al array `fmh_recs`, que sigue inmediatamente a los datos de cabecera.
 
-### Campos de struct `fsmap_head`
+### Campos de `struct fsmap_head`
 
-El campo `fmh_iflags` es una máscara de bits que se pasa al núcleo para alterar la salida. No hay indicadores actualmente definidas, por lo que el callador debe establecer este valor a cero.
+El campo `fmh_iflags` es una máscara de bits que se pasa al núcleo para modificar la salida. Actualmente no hay ningún indicador definido, por lo que el llamante debe establecer este valor a cero.
 
-El campo `fmh_oflags` es una máscara de indicadores fijadas por el núcleo en relación con las asignaciones devueltas. Si `FMH_OF_DEV_T` está establecido, entonces el campo `fmr_device` representa una estructura `dev_t` que contiene los números principales y menores del dispositivo de bloque.
+El campo `fmh_oflags` es una máscara de bits de indicadores que establece el núcleo acerca de los mapeos devueltos. Si se establece `FMH_OF_DEV_T`, el campo `fmr_device` representa una estructura `dev_t` que contiene los números mayor y menor del dispositivo de bloques.
 
-El campo `fmh_count` contiene el número de elementos en el array que se pasa al núcleo. Si este valor es 0, `fmh_entries` se establecerá al número de registros que habrían sido devueltos si el array hubiera sido suficientemente grande; no se devolverá información de asignación.
+El campo `fmh_count` contiene el número de elementos del array que se pasa al núcleo. Si este valor es 0, se establecerá `fmh_entries` al número de registros que se habrían devuelto si el array hubiera sido suficientemente grande; no se devolverá información de mapeo.
 
-El campo `fmh_entries` contiene el número de elementos en el array `fmh_recs` que contienen información útil.
+El campo `fmh_entries` contiene el número de elementos del array `fmh_recs` que contienen información útil.
 
-Los campos `fmh_reserved` deben ser fijados a cero.
+Los campos `fmh_reserved` deben establecerse a cero.
 
-### Llaves
+### Claves
 
-Los dos registros clave en `fsmap_head.fmh_keys` especificar los registros de menor y mayor extensión en el espacio clave que el callador quiere devuelto. Un sistema de archivos que puede compartir bloques entre archivos que probablemente requiere el tuple (`device`, `physical`, `owner`, `offset`, `flags`) para indexar un registro de mapas de sistemas de archivos. Los sistemas de archivos clásicos no compartidos pueden identificar cualquier registro con sólo (`device`, `physical`, `flags`). Por ejemplo, si la tecla baja se establece a (8:0, 36864, 0, 0, 0), el sistema de archivos sólo devolverá los registros de las extensiones que comiencen o superior 36 KiB en disco. Si la tecla alta se establece a (8:0, 1048576, 0, 0, 0), sólo los registros abajo 1 MiB será devuelto. El formato de `fmr_device` en las teclas debe coincidir con el formato del mismo campo en los registros de salida, según se define a continuación. Por convención, el campo `fsmap_head.fmh_keys[0]` debe contener la tecla baja y `fsmap_head.fmh_keys[1]` debe contener la llave alta para la operación.
+Los dos registros de clave de `fsmap_head.fmh_keys` especifican los registros de extensión inferior y superior del espacio de claves que el llamante desea que se devuelvan. Un sistema de archivos capaz de compartir bloques entre archivos probablemente requiere la tupla (`device`, `physical`, `owner`, `offset`, `flags`) para indexar de forma unívoca cualquier registro de mapeo del sistema de archivos. Los sistemas de archivos clásicos que no comparten bloques podrían ser capaces de identificar cualquier registro únicamente con (`device`, `physical`, `flags`). Por ejemplo, si la clave inferior se establece a (8:0, 36864, 0, 0, 0), el sistema de archivos solo devolverá registros de extensiones que comiencen en 36 KiB o más adelante en el disco. Si la clave superior se establece a (8:0, 1048576, 0, 0, 0), solo se devolverán los registros situados por debajo de 1 MiB. El formato de `fmr_device` en las claves debe coincidir con el formato de ese mismo campo en los registros de salida, según se define más adelante. Por convención, el campo `fsmap_head.fmh_keys[0]` debe contener la clave inferior y `fsmap_head.fmh_keys[1]` debe contener la clave superior de la operación.
 
-Para mayor comodidad, si `fmr_length` se establece en la tecla baja, se añadirá a `fmr_block` o `fmr_offset` según corresponda. El callador puede aprovechar esta sutileza para configurar llamadas posteriores mediante la copia `fsmap_head.fmh_recs[fsmap_head.fmh_entries - 1]` en la tecla baja. La función `fsmap_advance` (definida en `linux/fsmap.h`) proporciona esta funcionalidad.
+Por comodidad, si se establece `fmr_length` en la clave inferior, se añadirá a `fmr_block` o a `fmr_offset`, según corresponda. El llamante puede aprovechar este detalle para preparar llamadas posteriores copiando `fsmap_head.fmh_recs[fsmap_head.fmh_entries - 1]` a la clave inferior. La función `fsmap_advance` (definida en `linux/fsmap.h`) proporciona esta funcionalidad.
 
-### Campos de estructura fsmap
+### Campos de `struct fsmap`
 
-El campo `fmr_device` identifica de forma única el dispositivo de almacenamiento subyacente. Si el indicador `FMH_OF_DEV_T` se establece en el campo `fmh_oflags` del encabezado, este campo contiene un `dev_t` del que se pueden extraer números mayores y menores. Si el indicador no está fijada, este campo contiene un valor que debe ser único para cada dispositivo de almacenamiento único.
+El campo `fmr_device` identifica de forma unívoca el dispositivo de almacenamiento subyacente. Si se establece el indicador `FMH_OF_DEV_T` en el campo `fmh_oflags` de la cabecera, este campo contiene un `dev_t` del que pueden extraerse los números mayor y menor. Si el indicador no está establecido, este campo contiene un valor que debe ser único para cada dispositivo de almacenamiento distinto.
 
-El campo `fmr_physical` contiene la dirección de disco de la extensión en bytes.
+El campo `fmr_physical` contiene la dirección de la extensión en el disco, en bytes.
 
-El campo `fmr_owner` contiene el propietario del alcance. Este es un número de inodo a menos que `FMR_OF_SPECIAL_OWNER` se establezca en el campo `fmr_flags`, en cuyo caso el valor es determinado por el sistema de archivos. Vea la sección abajo sobre los valores del propietario para más detalles.
+El campo `fmr_owner` contiene el propietario de la extensión. Se trata de un número de inodo salvo si se establece `FMR_OF_SPECIAL_OWNER` en el campo `fmr_flags`, en cuyo caso el valor lo determina el sistema de archivos. Véase más adelante la sección sobre valores de propietario para más detalles.
 
-El campo `fmr_offset` contiene la dirección lógica en el registro de asignación en bytes. Este campo no tiene sentido si los indicadores `FMR_OF_SPECIAL_OWNER` o `FMR_OF_EXTENT_MAP` se establecen en `fmr_flags`.
+El campo `fmr_offset` contiene la dirección lógica del registro de mapeo, en bytes. Este campo carece de significado si se establecen los indicadores `FMR_OF_SPECIAL_OWNER` o `FMR_OF_EXTENT_MAP` en `fmr_flags`.
 
-El campo `fmr_length` contiene la longitud de la extensión en bytes.
+El campo `fmr_length` contiene la longitud de la extensión, en bytes.
 
-El campo `fmr_flags` es una máscara de medida de indicadores estatales. Los bits son:
+El campo `fmr_flags` es una máscara de bits de indicadores de estado de la extensión. Los bits son:
 
 `FMR_OF_PREALLOC`
 
-: El alcance se asigna pero aún no está escrito.
+: La extensión está asignada, pero todavía no se ha escrito en ella.
 
 `FMR_OF_ATTR_FORK`
 
@@ -117,11 +117,11 @@ El campo `fmr_flags` es una máscara de medida de indicadores estatales. Los bit
 
 `FMR_OF_EXTENT_MAP`
 
-: Esta extensión contiene información de mapa de extensión para el propietario.
+: Esta extensión contiene información del mapa de extensiones del propietario.
 
 `FMR_OF_SHARED`
 
-: Parte de este alcance puede ser compartido.
+: Algunas partes de esta extensión pueden estar compartidas.
 
 `FMR_OF_SPECIAL_OWNER`
 
@@ -129,13 +129,13 @@ El campo `fmr_flags` es una máscara de medida de indicadores estatales. Los bit
 
 `FMR_OF_LAST`
 
-: Este es el último registro en el conjunto de datos.
+: Es el último registro del conjunto de datos.
 
 El campo `fmr_reserved` se establecerá a cero.
 
-### Valores de propiedad
+### Valores de propietario
 
-En general, el valor del campo `fmr_owner` para las extensiones no metadatas debe ser un número inodo. Sin embargo, los sistemas de archivos no tienen la obligación de informar números inode; pueden en cambio informar `FMR_OWN_UNKNOWN` si el número de inodo no puede recuperarse fácilmente, si el callador carece de privilegio suficiente, si el sistema de archivos no soporta números de inodo estables, o por cualquier otra razón. Si un sistema de archivos desea condicionar la notificación de números de inodo basados en capacidades de proceso, se insta enérgicamente a que la capacidad `CAP_SYS_ADMIN` se utilice para este propósito.
+En general, el valor del campo `fmr_owner` para extensiones que no sean de metadatos debería ser un número de inodo. Sin embargo, los sistemas de archivos no tienen la obligación de comunicar números de inodo; en su lugar pueden comunicar `FMR_OWN_UNKNOWN` si el número de inodo no puede recuperarse fácilmente, si el llamante carece de privilegios suficientes, si el sistema de archivos no admite números de inodo estables o por cualquier otro motivo. Si un sistema de archivos desea condicionar la comunicación de números de inodo a las capacidades del proceso, se recomienda encarecidamente utilizar la capacidad `CAP_SYS_ADMIN` para este fin.
 
 Los siguientes valores especiales de propietario son genéricos para todos los sistemas de archivos:
 
@@ -145,13 +145,13 @@ Los siguientes valores especiales de propietario son genéricos para todos los s
 
 `FMR_OWN_UNKNOWN`
 
-: Esta medida está en uso pero su propietario no es conocido o no se recupera fácilmente.
+: Esta extensión está en uso, pero se desconoce su propietario o no puede recuperarse fácilmente.
 
 `FMR_OWN_METADATA`
 
-: Esta medida es metadatos de sistemas de archivos.
+: Esta extensión contiene metadatos del sistema de archivos.
 
-`XFS` puede devolver los siguientes valores especiales de propietario:
+XFS puede devolver los siguientes valores especiales de propietario:
 
 `XFS_FMR_OWN_FREE`
 
@@ -159,41 +159,41 @@ Los siguientes valores especiales de propietario son genéricos para todos los s
 
 `XFS_FMR_OWN_UNKNOWN`
 
-: Esta medida está en uso pero su propietario no es conocido o no se recupera fácilmente.
+: Esta extensión está en uso, pero se desconoce su propietario o no puede recuperarse fácilmente.
 
 `XFS_FMR_OWN_FS`
 
-: Metadatos de sistema de archivos estáticos que existe en una dirección fija. Estos son el superblock AG, el `AGF`, el `AGFL`, y los encabezados `AGI`.
+: Metadatos estáticos del sistema de archivos que existen en una dirección fija. Se trata del superbloque del grupo de asignación (AG) y las cabeceras AGF, AGFL y AGI.
 
 `XFS_FMR_OWN_LOG`
 
-: La revista del sistema de archivos.
+: El registro de transacciones (journal) del sistema de archivos.
 
 `XFS_FMR_OWN_AG`
 
-: Metadatos de grupo de alojamiento, como los árboles libres del espacio y los bloques de cartografía inversa.
+: Metadatos del grupo de asignación, como los árboles B de espacio libre y los árboles B de mapeo inverso.
 
 `XFS_FMR_OWN_INOBT`
 
-: Los árboles de inodo y libre de inodo.
+: Los árboles B de inodos y de inodos libres.
 
 `XFS_FMR_OWN_INODES`
 
-: No hay registros.
+: Registros de inodos.
 
 `XFS_FMR_OWN_REFC`
 
-: Información de referencia.
+: Información de recuento de referencias.
 
 `XFS_FMR_OWN_COW`
 
-: Esta medida se utiliza para preparar una copia-en-escritura.
+: Esta extensión se utiliza para preparar una copia en escritura.
 
-`XFS_FMR_OWN_DEFECTIVE:`
+`XFS_FMR_OWN_DEFECTIVE`:
 
-: Esta medida ha sido marcada defectuosa ya sea por el sistema de archivos o el dispositivo subyacente.
+: Esta extensión ha sido marcada como defectuosa por el sistema de archivos o por el dispositivo subyacente.
 
-ext4 puede devolver los siguientes valores especiales del propietario:
+ext4 puede devolver los siguientes valores especiales de propietario:
 
 `EXT4_FMR_OWN_FREE`
 
@@ -201,39 +201,39 @@ ext4 puede devolver los siguientes valores especiales del propietario:
 
 `EXT4_FMR_OWN_UNKNOWN`
 
-: Esta medida está en uso pero su propietario no es conocido o no se recupera fácilmente.
+: Esta extensión está en uso, pero se desconoce su propietario o no puede recuperarse fácilmente.
 
 `EXT4_FMR_OWN_FS`
 
-: Metadatos de sistema de archivos estaticos que existe en una dirección fija. Este es el superblock y los descriptores del grupo.
+: Metadatos estáticos del sistema de archivos que existen en una dirección fija. Se trata del superbloque y los descriptores de grupo.
 
 `EXT4_FMR_OWN_LOG`
 
-: La revista del sistema de archivos.
+: El registro de transacciones (journal) del sistema de archivos.
 
 `EXT4_FMR_OWN_INODES`
 
-: No hay registros.
+: Registros de inodos.
 
 `EXT4_FMR_OWN_BLKBM`
 
-: Mapa de bits bloque.
+: Mapa de bits de bloques.
 
 `EXT4_FMR_OWN_INOBM`
 
-: Inode bit map.
+: Mapa de bits de inodos.
 
 ## Valor de retorno
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
-El error colocado en `errno` puede ser uno de, pero no se limita a, el siguiente:
+El error establecido en `errno` puede ser, entre otros, uno de los siguientes:
 
 `EBADF`
 
-: `fd` no está abierto para la lectura.
+: `fd` no está abierto para lectura.
 
 `EBADMSG`
 
@@ -241,11 +241,11 @@ El error colocado en `errno` puede ser uno de, pero no se limita a, el siguiente
 
 `EFAULT`
 
-: El puntero pasó no fue mapeado a una dirección de memoria válida.
+: El puntero pasado no estaba mapeado a una dirección de memoria válida.
 
 `EINVAL`
 
-: El array no es lo suficientemente largo, las teclas no apuntan a una parte válida del sistema de archivos, los puntos clave bajos a un punto más alto en el espacio de dirección de almacenamiento físico del sistema de archivos que la clave alta, o un valor no cero fue pasado en uno de los campos que debe ser cero.
+: El array no tiene longitud suficiente, las claves no apuntan a una parte válida del sistema de archivos, la clave inferior apunta a un punto más alto en el espacio de direcciones de almacenamiento físico del sistema de archivos que la clave superior, o se ha pasado un valor distinto de cero en uno de los campos que deben ser cero.
 
 `ENOMEM`
 
@@ -257,13 +257,13 @@ El error colocado en `errno` puede ser uno de, pero no se limita a, el siguiente
 
 `EUCLEAN`
 
-: Los metadatos del sistema de archivos son corruptos y necesitan reparación.
+: Los metadatos del sistema de archivos están corruptos y necesitan reparación.
 
 ## Estándares
 
 Linux.
 
-No todos los sistemas de archivos lo apoyan.
+No todos los sistemas de archivos admiten esta operación.
 
 ## Historia
 
@@ -271,7 +271,7 @@ Linux 4.12.
 
 ## Ejemplos
 
-Vea `io/fsmap.c` en la distribución `xfsprogs` para un programa de muestra.
+Véase `io/fsmap.c` en la distribución `xfsprogs` para un programa de ejemplo.
 
 ## Véase también
 

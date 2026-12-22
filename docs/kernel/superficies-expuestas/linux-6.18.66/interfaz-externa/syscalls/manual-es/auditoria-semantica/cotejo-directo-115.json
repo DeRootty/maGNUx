@@ -1,0 +1,48 @@
+{
+  "id": "CD-20261222-115",
+  "date": "2026-12-22",
+  "baseline_commit": "5efd18572d6956d48f1f093e7f48b1b5668c373f",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 497,
+  "pending": 4,
+  "pages": [
+    {
+      "page": "ioctl_fsmap",
+      "source_path": "man/man2/ioctl_fsmap.2",
+      "source_sha256": "19da39fdd40b366cc37775fec17cd80c923998d8ffa021f6a2e21d268da06b3f",
+      "source_git_blob": "79d831dac930984695f431c324f34d2a29ebd429",
+      "previous_sha256": "a68b1415d671f6666326250fe65a636eb46ec96ab9d7850f51f14eb888b44b67",
+      "previous_git_blob": "5084c0600fe9ae1c1c06dd929d7da79fc0865ccf",
+      "translation_sha256": "cb80178dd2be97915e9962fc9024bc4d53e3c7fc3ce2fa0817a0b392f46e0682",
+      "translation_git_blob": "4082045635fa0f8b2146a254d2b9b803d2e540c4",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "EXAMPLES",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "Fields of struct fsmap_head",
+        "Keys",
+        "Fields of struct fsmap",
+        "Owner values"
+      ],
+      "source_pre_blocks": 3,
+      "translation_literal_blocks": 3,
+      "literal_blocks_check": "Los tres bloques literales se cotejaron frente al roff y permanecen idénticos al borrador: inclusión, sinopsis y las dos estructuras con sus tipos, campos y comentarios.",
+      "changed": true,
+      "correction_id": "CD-20261222-115-01",
+      "discrepancy": "El borrador confundía registros de inodos con ausencia de registros, journal con revista, extensiones con otros conceptos y deformaba la relación entre dirección física, desplazamiento lógico, identificador de propietario y unidades de medida. También presentaba formulaciones imprecisas en las claves, el recorrido y la terminación de la consulta, las banderas y las condiciones de errores.",
+      "correction": "Se cotejaron las diez secciones y cuatro subsecciones: las estructuras fsmap_head y fsmap, sus campos de entrada y salida, campos reservados, fmh_count=0, fmh_entries, claves mínima y máxima, continuación del recorrido, orden de registros, direcciones físicas y desplazamientos lógicos en bytes, identificadores de dispositivos, propietarios, seis banderas FMR_OF y valores especiales genéricos, XFS y ext4. Se restituyeron los registros de inodos XFS_FMR_OWN_INODES y EXT4_FMR_OWN_INODES, el journal, los mapas de bits, las condiciones de acceso y los siete errores. Se preservaron el ejemplo, la historia, la autoría y la licencia.",
+      "source_discrepancies": "El original menciona fmr_block al explicar la clave de continuación, aunque declara fmr_physical en la estructura; se reproduce esa mención y se registra la incoherencia sin modificar el roff. La descripción de dev_t, el comentario de fmh_count y las distintas enumeraciones de los campos que ordenan las claves se preservan tal como se presentan. La sección de retorno especifica únicamente el error; no se añade un retorno exitoso no documentado. CAP_SYS_ADMIN se presenta como recomendación de la fuente, no como condición universal certificada."
+    }
+  ]
+}
