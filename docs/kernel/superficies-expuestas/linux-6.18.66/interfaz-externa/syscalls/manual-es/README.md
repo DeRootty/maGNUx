@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (22-12-2026)** [490 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 11 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (22-12-2026)** [491 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 10 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -375,7 +375,7 @@
 | [KEYCTL_SESSION_TO_PARENT.2const](KEYCTL_SESSION_TO_PARENT.md) | [roff](original/KEYCTL_SESSION_TO_PARENT.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [KEYCTL_SET_REQKEY_KEYRING.2const](KEYCTL_SET_REQKEY_KEYRING.md) | [roff](original/KEYCTL_SET_REQKEY_KEYRING.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [KEYCTL_SET_TIMEOUT.2const](KEYCTL_SET_TIMEOUT.md) | [roff](original/KEYCTL_SET_TIMEOUT.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [KEYCTL_SETPERM.2const](KEYCTL_SETPERM.md) | [roff](original/KEYCTL_SETPERM.2const) | Borrador automático íntegro |
+| [KEYCTL_SETPERM.2const](KEYCTL_SETPERM.md) | [roff](original/KEYCTL_SETPERM.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [KEYCTL_UNLINK.2const](KEYCTL_UNLINK.md) | [roff](original/KEYCTL_UNLINK.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [KEYCTL_UPDATE.2const](KEYCTL_UPDATE.md) | [roff](original/KEYCTL_UPDATE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [NS_GET_NSTYPE.2const](NS_GET_NSTYPE.md) | [roff](original/NS_GET_NSTYPE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |

@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/KEYCTL_SETPERM.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo completo por asistente, 22-12-2026 (CD-20261222-109). Revisión semántica humana pendiente.** Traducción inicial automática del 17-12-2026; cotejada y rectificada frente al original roff, conservando los bloques literales. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original. [Registro del cotejo](auditoria-semantica/cotejo-directo-109.md).
 
 Autoría: Copyright 2016, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright 2016, Eugene Syromyatnikov <evgsyr@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/KEYCTL_SETPERM.2const`; SHA-256 `31c84de345bac7aff
 
 ## Nombre
 
-`KEYCTL_SETPERM` - cambiar la máscara de permisos en una llave
+`KEYCTL_SETPERM` — cambiar la máscara de permisos de una clave
 
 ## Biblioteca
 
@@ -31,41 +31,41 @@ long syscall(SYS_keyctl, KEYCTL_SETPERM, key_serial_t key,
 
 ## Descripción
 
-Cambie los permisos de la clave con el ID proporcionado en el argumento `key` a los permisos proporcionados en el argumento `perms`.
+Cambia los permisos de la clave cuyo identificador se proporciona en el argumento `key` a los permisos proporcionados en el argumento `perms`.
 
-Si el callador no tiene la capacidad `CAP_SYS_ADMIN`, puede cambiar permisos sólo para las teclas que posee. (Más precisamente: el sistema de archivos `UID` debe coincidir con el `UID` de la llave.)
+Si el llamante no posee la capacidad `CAP_SYS_ADMIN`, solo puede cambiar los permisos de las claves de las que es propietario. (Más precisamente: el UID de sistema de archivos del llamante debe coincidir con el UID de la clave).
 
-La clave debe conceder permiso `setattr` al callador `regardless` de las capacidades del callador.
+La clave debe conceder al llamante el permiso `setattr`, **independientemente** de las capacidades del llamante.
 
-Los permisos en `perms` especifican máscaras de operaciones disponibles para cada una de las siguientes categorías de usuarios:
+Los permisos de `perms` especifican máscaras de las operaciones disponibles para cada una de las siguientes categorías de usuarios:
 
 `possessor` (desde Linux 2.6.14)
 
-: Este es el permiso otorgado a un proceso que posee la clave (ha adjuntado búsqueda a uno de los llaveros del proceso); véase `keyrings(7)`.
+: Es el permiso concedido a un proceso que posee la clave (la tiene vinculada de forma que sea localizable mediante búsqueda en uno de los llaveros del proceso); véase `keyrings(7)`.
 
 `user`
 
-: Este es el permiso otorgado a un proceso cuyo sistema de archivos `UID` coincide con el `UID` de la clave.
+: Es el permiso concedido a un proceso cuyo UID de sistema de archivos coincide con el UID de la clave.
 
 `group`
 
-: Este es el permiso otorgado a un proceso cuyo sistema de archivos `GID` o cualquiera de sus GIDs complementarios coincide con el `GID` de la clave.
+: Es el permiso concedido a un proceso cuyo GID de sistema de archivos o cualquiera de sus GID suplementarios coincide con el GID de la clave.
 
 `other`
 
-: Este es el permiso otorgado a otros procesos que no coinciden con las categorías `user` y `group`.
+: Es el permiso concedido a otros procesos que no encajan en las categorías `user` y `group`.
 
-Las categorías `user`, `group` y `other` son exclusivas: si un proceso coincide con la categoría `user`, no recibirá permisos otorgados en la categoría `group`; si un proceso coincide con la categoría `user` o `group`, entonces no recibirá permisos otorgados en la categoría `other`.
+Las categorías `user`, `group` y `other` son excluyentes: si un proceso encaja en la categoría `user`, no recibirá los permisos concedidos en la categoría `group`; si un proceso encaja en la categoría `user` o `group`, no recibirá los permisos concedidos en la categoría `other`.
 
-La categoría `possessor` otorga permisos que son acumulativos con las subvenciones de la categoría `user`, `group`, o `other`.
+La categoría `possessor` concede permisos que se acumulan con los concedidos por la categoría `user`, `group` u `other`.
 
-Cada máscara de permiso es de ocho bits de tamaño, con sólo seis bits actualmente utilizados. Los permisos disponibles son:
+Cada máscara de permisos tiene ocho bits, de los que actualmente solo se utilizan seis. Los permisos disponibles son:
 
 `view`
 
-: Este permiso permite leer atributos de una clave.
+: Este permiso permite leer los atributos de una clave.
 
-: Este permiso es necesario para la operación `KEYCTL_DESCRIBE(2const)`.
+: Es necesario para la operación `KEYCTL_DESCRIBE(2const)`.
 
 Los bits de permiso para cada categoría son:
 
@@ -79,11 +79,11 @@ Los bits de permiso para cada categoría son:
 
 `read`
 
-: Este permiso permite leer la carga útil de una llave.
+: Este permiso permite leer la carga útil de una clave.
 
-: Este permiso es necesario para la operación `KEYCTL_READ(2const)`.
+: Es necesario para la operación `KEYCTL_READ(2const)`.
 
-: Los bits de permiso para cada categoría son
+: Los bits de permiso para cada categoría son:
 
 `KEY_POS_READ`
 
@@ -95,9 +95,9 @@ Los bits de permiso para cada categoría son:
 
 `write`
 
-: Este permiso permite actualizar o instantáneamente la carga útil de una llave. Para un llavero, permite que las teclas estén conectadas y no estén conectadas desde el llavero,
+: Este permiso permite actualizar o instanciar la carga útil de una clave. En un llavero, permite enlazar claves al llavero y desenlazarlas de él.
 
-: Este permiso es necesario para las operaciones `KEYCTL_UPDATE(2const)`, `KEYCTL_REVOKE(2const)`, `KEYCTL_CLEAR(2const)`, `KEYCTL_LINK(2const)` y `KEYCTL_UNLINK(2const)`.
+: Es necesario para las operaciones `KEYCTL_UPDATE(2const)`, `KEYCTL_REVOKE(2const)`, `KEYCTL_CLEAR(2const)`, `KEYCTL_LINK(2const)` y `KEYCTL_UNLINK(2const)`.
 
 : Los bits de permiso para cada categoría son:
 
@@ -111,9 +111,9 @@ Los bits de permiso para cada categoría son:
 
 `search`
 
-: Este permiso permite buscar llaveros y encontrar llaves. Las búsquedas pueden repetirse únicamente en llaveros anidados que tienen un conjunto de permiso `search`.
+: Este permiso permite realizar búsquedas en llaveros y encontrar claves. Las búsquedas solo pueden recorrer recursivamente llaveros anidados que tengan establecido el permiso `search`.
 
-: Este permiso es necesario para las operaciones `KEYCTL_GET_KEYRING_ID(2const)`, `KEYCTL_JOIN_SESSION_KEYRING(2const)`, `KEYCTL_SEARCH(2const)` y `KEYCTL_INVALIDATE (2const)`.
+: Es necesario para las operaciones `KEYCTL_GET_KEYRING_ID(2const)`, `KEYCTL_JOIN_SESSION_KEYRING(2const)`, `KEYCTL_SEARCH(2const)` y `KEYCTL_INVALIDATE(2const)`.
 
 : Los bits de permiso para cada categoría son:
 
@@ -127,9 +127,9 @@ Los bits de permiso para cada categoría son:
 
 `link`
 
-: Este permiso permite que una llave o llavero esté vinculada.
+: Este permiso permite establecer un enlace a una clave o llavero.
 
-: Este permiso es necesario para las operaciones `KEYCTL_LINK(2const)` y `KEYCTL_SESSION_TO_PARENT(2const)`.
+: Es necesario para las operaciones `KEYCTL_LINK(2const)` y `KEYCTL_SESSION_TO_PARENT(2const)`.
 
 : Los bits de permiso para cada categoría son:
 
@@ -143,9 +143,9 @@ Los bits de permiso para cada categoría son:
 
 `setattr` (desde Linux 2.6.15)
 
-: Este permiso permite que se cambie una tecla `UID`, `GID` y permisos.
+: Este permiso permite modificar el UID, el GID y la máscara de permisos de una clave.
 
-: Este permiso es necesario para las operaciones `KEYCTL_REVOKE(2const)`, `KEYCTL_CHOWN(2const)` y `KEYCTL_SETPERM (2const)`.
+: Es necesario para las operaciones `KEYCTL_REVOKE(2const)`, `KEYCTL_CHOWN(2const)` y `KEYCTL_SETPERM(2const)`.
 
 : Los bits de permiso para cada categoría son:
 
@@ -157,7 +157,7 @@ Los bits de permiso para cada categoría son:
 
 `KEY_OTH_SETATTR`
 
-Como conveniencia, las siguientes macros se definen como máscaras para todos los bits de permiso en cada una de las categorías de usuarios:
+Por comodidad, se definen las siguientes macros como máscaras para todos los bits de permiso de cada una de las categorías de usuarios:
 
 `KEY_POS_ALL`
 
@@ -169,15 +169,15 @@ Como conveniencia, las siguientes macros se definen como máscaras para todos lo
 
 ## Valor de retorno
 
-En caso de éxito, 0 es devuelto.
+En caso de éxito se devuelve 0.
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
 `EINVAL`
 
-: `operation` fue `KEYCTL_SETPERM` y se especificó un bit de permiso inválido en `perms`.
+: `operation` era `KEYCTL_SETPERM` y se especificó un bit de permiso no válido en `perms`.
 
 ## Versiones
 
