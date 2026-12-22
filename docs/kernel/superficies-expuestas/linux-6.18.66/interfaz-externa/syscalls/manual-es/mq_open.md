@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/mq_open.3) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo completo por asistente, 22-12-2026 (CD-20261222-107). Revisión semántica humana pendiente.** Traducción inicial automática del 17-12-2026; cotejada y rectificada frente al original roff, conservando los bloques literales. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original. [Registro del cotejo](auditoria-semantica/cotejo-directo-107.md).
 
 Autoría: Copyright 2006, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,11 +10,11 @@ Fuente exacta: `man/man3/mq_open.3`; SHA-256 `1c130ba54ff8695eb393395c88d7db79d2
 
 ## Nombre
 
-`mq_open` - abrir una cola de mensaje
+`mq_open` — abrir una cola de mensajes
 
 ## Biblioteca
 
-Biblioteca en tiempo real (`librt`, `-lrt`)
+Biblioteca de tiempo real (`librt`, `-lrt`)
 
 ## Sinopsis
 
@@ -32,43 +32,43 @@ mqd_t mq_open(const char *name, int oflag, mode_t mode,
 
 ## Descripción
 
-`mq_open()` crea una nueva cola de mensajes `POSIX` o abre una cola existente. La cola es identificada por `name`. Para más detalles de la construcción de `name`, consulte `mq_overview(7)`.
+`mq_open()` crea una nueva cola de mensajes POSIX o abre una cola existente. La cola se identifica mediante `name`. Para conocer los detalles de la construcción de `name`, véase `mq_overview(7)`.
 
-El argumento `oflag` especifica indicadores que controlan el funcionamiento de la llamada. (Definiciones de los valores de los indicadores se pueden obtener incluyendo `<fcntl.h>`.) Exactamente una de las siguientes debe ser especificada en `oflag`:
+El argumento `oflag` especifica los indicadores que controlan la operación de la llamada. (Las definiciones de los valores de los indicadores pueden obtenerse incluyendo `<fcntl.h>`). Debe especificarse exactamente uno de los siguientes indicadores en `oflag`:
 
 `O_RDONLY`
 
-: Abra la cola para recibir mensajes solamente.
+: Abre la cola únicamente para recibir mensajes.
 
 `O_WRONLY`
 
-: Abre la cola para enviar mensajes solamente.
+: Abre la cola únicamente para enviar mensajes.
 
 `O_RDWR`
 
-: Abra la cola para enviar y recibir mensajes.
+: Abre la cola tanto para enviar como para recibir mensajes.
 
-Cero o más de las siguientes indicadores pueden ser `OR`ed en `oflag`:
+Además, pueden combinarse mediante OR bit a bit cero o más de los siguientes indicadores en `oflag`:
 
 `O_CLOEXEC` (desde Linux 2.6.26)
 
-: Establece el indicador de cerca en el archivo descriptor de la cola de mensajes. Consulte `open(2)` para una discusión de por qué esta indicador es útil.
+: Activa el indicador de cierre al ejecutar en el descriptor de cola de mensajes. Véase `open(2)` para una explicación de por qué resulta útil este indicador.
 
 `O_CREAT`
 
-: Crear la cola de mensaje si no existe. El propietario (identidad de usuario) de la cola de mensaje se establece en el ID de usuario eficaz del proceso invocante. La propiedad del grupo ( ID del grupo) se establece en el ID de grupo efectivo del proceso invocante.
+: Crea la cola de mensajes si no existe. Se establece como propietario (identificador de usuario) de la cola de mensajes el identificador de usuario efectivo del proceso llamante. Se establece como grupo propietario (identificador de grupo) el identificador de grupo efectivo del proceso llamante.
 
 `O_EXCL`
 
-: Si `O_CREAT` fue especificado en `oflag`, y una cola con el `name` dado ya existe, entonces falla con el error `EEXIST`.
+: Si se especificó `O_CREAT` en `oflag` y ya existe una cola con el `name` indicado, falla con el error `EEXIST`.
 
 `O_NONBLOCK`
 
-: Abre la cola en modo no bloqueante. En circunstancias en las que `mq_receive(3)` y `mq_send(3)` se bloquearían normalmente, estas funciones fallan en su lugar con el error `EAGAIN`.
+: Abre la cola en modo no bloqueante. En circunstancias en las que `mq_receive(3)` y `mq_send(3)` normalmente se bloquearían, estas funciones fallan en su lugar con el error `EAGAIN`.
 
-Si `O_CREAT` se especifica en `oflag`, entonces deben suministrarse dos argumentos adicionales.El argumento `mode` especifica los permisos para ser colocados en la nueva cola, como para `open(2)`. (Definiciones simbólicas para los permisos bits pueden obtenerse incluyendo `<sys/stat.h>`.) Los ajustes de permisos se enmascaran contra el umask del proceso.
+Si se especifica `O_CREAT` en `oflag`, deben proporcionarse dos argumentos adicionales. El argumento `mode` especifica los permisos que se establecen en la nueva cola, como en `open(2)`. (Las definiciones simbólicas de los bits de permisos pueden obtenerse incluyendo `<sys/stat.h>`). A los permisos se les aplica la máscara `umask` del proceso.
 
-Los campos de `struct mq_attr` apuntan a `attr` especifican el número máximo de mensajes y el tamaño máximo de los mensajes que la cola permitirá. Esta estructura se define como sigue:
+Los campos de la estructura `struct mq_attr` a la que apunta `attr` especifican el número máximo de mensajes y el tamaño máximo de los mensajes que admitirá la cola. Esta estructura se define del siguiente modo:
 
 ```
 struct mq_attr {
@@ -85,39 +85,39 @@ struct mq_attr {
 };
 ```
 
-Sólo los campos `mq_maxmsg` y `mq_msgsize` se emplean al llamar `mq_open()`; los valores en los campos restantes son ignorados.
+Solo se utilizan los campos `mq_maxmsg` y `mq_msgsize` al llamar a `mq_open()`; se ignoran los valores de los restantes campos.
 
-Si `attr` es `NULL`, entonces la cola se crea con atributos predeterminados definidos por la implementación. Desde Linux 3.5, dos archivos `/proc` pueden ser utilizados para controlar estos defectos; véase `mq_overview(7)` para detalles.
+Si `attr` es `NULL`, se crea la cola con los atributos predeterminados definidos por la implementación. Desde Linux 3.5, pueden utilizarse dos archivos de `/proc` para controlar estos valores predeterminados; véase `mq_overview(7)` para más detalles.
 
 ## Valor de retorno
 
-En caso de éxito, `mq_open()` devuelve un descriptor de cola de mensajes para ser utilizado por otras funciones de cola de mensajes. En caso de error, `mq_open()` devuelve `(mqd_t) -1`, con `errno` set para indicar el error.
+En caso de éxito, `mq_open()` devuelve un descriptor de cola de mensajes para su uso por otras funciones de colas de mensajes. En caso de error, `mq_open()` devuelve `(mqd_t) -1`, y establece `errno` para indicar el error.
 
 ## Errores
 
 `EACCES`
 
-: La cola existe, pero el callador no tiene permiso para abrirla en el modo especificado.
+: La cola existe, pero el llamante no tiene permiso para abrirla en el modo especificado.
 
 `EACCES`
 
-: `name` contenía más de un slash.
+: `name` contenía más de una barra (/).
 
 `EEXIST`
 
-: Tanto `O_CREAT` como `O_EXCL` fueron especificados en `oflag`, pero ya existe una cola con este `name`.
+: Se especificaron tanto `O_CREAT` como `O_EXCL` en `oflag`, pero ya existe una cola con ese `name`.
 
 `EINVAL`
 
-: `name` no sigue el formato en `mq_overview(7)`.
+: `name` no sigue el formato indicado en `mq_overview(7)`.
 
 `EINVAL`
 
-: `O_CREAT` se especificó en `oflag`, y `attr` no `NULL`, pero `attr->mq_maxmsg` o `attr->mq_msqsize` no fue válido. Ambos campos deben ser mayores que cero. En un proceso que no es privatizado (no tiene el `CAP_SYS_RESOURCE` capacidad), `attr->mq_maxmsg` debe ser inferior o igual a la `msg_max` límite y `attr->mq_msgsize` debe ser inferior o igual a la `msgsize_max` límite. Además, incluso en un proceso privilegiado, `attr->mq_maxmsg` no puede exceder el límite `HARD_MAX`. (Ver `mq_overview(7)` para detalles de estos límites.)
+: Se especificó `O_CREAT` en `oflag` y `attr` no era `NULL`, pero `attr->mq_maxmsg` o `attr->mq_msqsize` no era válido. Ambos campos deben ser mayores que cero. En un proceso sin privilegios (que no posee la capacidad `CAP_SYS_RESOURCE`), `attr->mq_maxmsg` debe ser menor o igual al límite `msg_max`, y `attr->mq_msgsize` debe ser menor o igual al límite `msgsize_max`. Además, incluso en un proceso privilegiado, `attr->mq_maxmsg` no puede exceder el límite `HARD_MAX`. (Véase `mq_overview(7)` para más detalles sobre estos límites).
 
 `EMFILE`
 
-: Se ha alcanzado el límite de procesamiento por número de descriptores de archivo abierto y de cola de mensajes (véase la descripción de `RLIMIT_NOFILE` en `getrlimit(2)`).
+: Se ha alcanzado el límite por proceso del número de descriptores de archivo y de cola de mensajes abiertos (véase la descripción de `RLIMIT_NOFILE` en `getrlimit(2)`).
 
 `ENAMETOOLONG`
 
@@ -125,50 +125,49 @@ En caso de éxito, `mq_open()` devuelve un descriptor de cola de mensajes para s
 
 `ENFILE`
 
-: Se ha alcanzado el límite de todo el sistema en el número total de archivos abiertos y colas de mensajes.
+: Se ha alcanzado el límite de todo el sistema del número total de archivos y colas de mensajes abiertos.
 
 `ENOENT`
 
-: La indicador `O_CREAT` no se especificó en `oflag`, y no existe cola con este `name`.
+: No se especificó el indicador `O_CREAT` en `oflag` y no existe ninguna cola con ese `name`.
 
 `ENOENT`
 
-: `name` fue sólo "/" seguido por ningún otro personaje.
+: `name` era únicamente "/" sin ningún otro carácter a continuación.
 
 `ENOMEM`
 
-: Recuerdo insuficiente.
+: Memoria insuficiente.
 
 `ENOSPC`
 
-: Espacio insuficiente para la creación de una nueva cola de mensajes. Esto probablemente ocurrió porque se encontró el límite `queues_max`; véase `mq_overview(7)`.
+: Espacio insuficiente para crear una nueva cola de mensajes. Probablemente ocurrió porque se alcanzó el límite `queues_max`; véase `mq_overview(7)`.
 
 ## Atributos
 
 Para una explicación de los términos utilizados en esta sección, véase `attributes(7)`.
 
-|  |  |  |
-| --- | --- | --- |
-| `Interface` | `Attribute` | `Value` |
-| `mq_open` () | Seguridad de los panes | MT-Safe |
+| Interfaz | Atributo | Valor |
+|---|---|---|
+| `mq_open()` | Seguridad en presencia de hilos | MT-Safe |
 
 ## Versiones
 
-### Diferencias de biblioteca/canal C
+### Diferencias entre la biblioteca C y el núcleo
 
-La función `mq_open()` biblioteca se implementa en la parte superior de una llamada al sistema del mismo nombre. La función bibliotecaria realiza el cheque que el `name` comienza con un slash (/), dando el error `EINVAL` si no lo hace. La llamada al sistema del kernel espera `name` para contener no slash precedente, por lo que la función de la biblioteca C pasa `name` sin el slash anterior (es decir, `name+1`) a la llamada al sistema.
+La función de biblioteca `mq_open()` está implementada sobre una llamada al sistema del mismo nombre. La función de biblioteca comprueba que `name` empiece por una barra (/), y produce el error `EINVAL` si no es así. La llamada al sistema del núcleo espera que `name` no contenga esa barra inicial, por lo que la función de la biblioteca C pasa `name` sin dicha barra inicial (es decir, `name+1`) a la llamada al sistema.
 
 ## Estándares
 
-`POSIX.1`-2008.
+POSIX.1-2008.
 
 ## Historia
 
-`POSIX.1`-2001.
+POSIX.1-2001.
 
 ## Fallos
 
-Antes de Linux 2.6.14, el umask de proceso no se aplicó a los permisos especificados en `mode`.
+Antes de Linux 2.6.14, la máscara `umask` del proceso no se aplicaba a los permisos especificados en `mode`.
 
 ## Véase también
 

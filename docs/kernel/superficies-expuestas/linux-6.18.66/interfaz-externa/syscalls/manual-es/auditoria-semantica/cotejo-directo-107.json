@@ -1,0 +1,47 @@
+{
+  "id": "CD-20261222-107",
+  "date": "2026-12-22",
+  "baseline_commit": "99a78bf95f5a63bbb3d332cfdaf95eb6dfb2a24f",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 489,
+  "pending": 12,
+  "pages": [
+    {
+      "page": "mq_open",
+      "source_path": "man/man3/mq_open.3",
+      "source_sha256": "1c130ba54ff8695eb393395c88d7db79d26a66c1804259dc60974dac9e912278",
+      "source_git_blob": "de0bf63088403cc6aaae05e6c8c9a397281af794",
+      "previous_sha256": "f95f989dab48e7a5a63d2b5a64474230a34cd3b5f9e1ae14c13fa17826ae9770",
+      "previous_git_blob": "7cf9e696be350cea0fe309d9e2f8dfe1a6cd0a16",
+      "translation_sha256": "15354b86c6f371516f2cc05f319f7c57b063027bda1a19f0d6eb1f5f1a5ec070",
+      "translation_git_blob": "1067adaa9ace485c3478f53758e9eddd953c170b",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "ATTRIBUTES",
+        "VERSIONS",
+        "STANDARDS",
+        "HISTORY",
+        "BUGS",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "C library/kernel differences"
+      ],
+      "source_pre_blocks": 3,
+      "translation_literal_blocks": 3,
+      "literal_blocks_check": "Los tres bloques permanecen idénticos al borrador previo. Se contrastaron las inclusiones, los prototipos y la estructura mq_attr con sus cuatro campos y comentarios frente al roff, normalizando espacios y escapes de presentación. Se conservó MT-Safe.",
+      "changed": true,
+      "correction_id": "CD-20261222-107-01",
+      "discrepancy": "El borrador deformaba el significado de O_CLOEXEC, describía la propiedad por UID y GID de modo impreciso, confundía un proceso sin privilegios con uno no privatizado, los límites por proceso con límites de procesamiento, los valores predeterminados con defectos y la falta de memoria con recuerdo insuficiente. La descripción de la estructura y la diferencia entre el nombre POSIX y el argumento al núcleo eran poco claras.",
+      "correction": "Se cotejaron las doce secciones, los tres modos mutuamente excluyentes de acceso, los cuatro indicadores adicionales combinables, la creación condicional y propiedad, O_EXCL, el comportamiento no bloqueante EAGAIN y la aplicación de umask a mode. Se restituyeron los argumentos adicionales, la dirección del puntero attr, los cuatro campos con dos utilizados y dos ignorados, el caso attr=NULL y los atributos predeterminados controlables desde Linux 3.5. Se precisaron el retorno (mqd_t) -1, las doce entradas de error, los límites msg_max, msgsize_max, HARD_MAX, la capacidad CAP_SYS_RESOURCE, RLIMIT_NOFILE, queues_max, MT-Safe y el paso de name+1 al núcleo tras comprobar la barra inicial en el envoltorio de la biblioteca. Se cotejaron estándares, historia, el fallo anterior a Linux 2.6.14 y referencias. Se conservó la sustancia del pasaje corregido anteriormente.",
+      "source_discrepancies": "En una entrada EINVAL el roff escribe attr->mq_msqsize, mientras la estructura y las demás menciones usan attr->mq_msgsize; se conserva el identificador de aquella entrada y se registra la errata, sin tratarlo como un miembro ABI válido. La descripción visible de O_CREAT habla de UID/GID efectivos; un comentario del roff señala que en Linux se usan los identificadores del sistema de archivos. Se mantiene la distinción entre el texto visible y dicho comentario, sin resolverla mediante una garantía propia de autorización. Los comentarios sobre sem_open y commits permanecen en el roff; no se ejecutaron llamadas ni se comprobaron permisos o límites del núcleo."
+    }
+  ]
+}
