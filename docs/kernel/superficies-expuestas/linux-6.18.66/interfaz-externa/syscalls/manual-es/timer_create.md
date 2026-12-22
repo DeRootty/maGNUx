@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/timer_create.2) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo completo por asistente, 22-12-2026 (CD-20261222-102). Revisión semántica humana pendiente.** Traducción inicial automática del 17-12-2026; cotejada y rectificada frente al original roff, conservando los bloques literales. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original. [Registro del cotejo](auditoria-semantica/cotejo-directo-102.md).
 
 Autoría: Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,11 +10,11 @@ Fuente exacta: `man/man2/timer_create.2`; SHA-256 `85b21a575f485e9b0963bc8c4dbf8
 
 ## Nombre
 
-`timer_create` - crear un temporizador `POSIX` por proceso
+`timer_create` — crear un temporizador POSIX por proceso
 
 ## Biblioteca
 
-Biblioteca en tiempo real (`librt`, `-lrt`)
+Biblioteca de tiempo real (`librt`, `-lrt`)
 
 ## Sinopsis
 
@@ -29,7 +29,7 @@ int timer_create(clockid_t clockid,
                  timer_t *restrict timerid);
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
+Requisitos de macros de comprobación de características de glibc (véase `feature_test_macros(7)`):
 
 `timer_create()`:
 
@@ -41,161 +41,153 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 ## Descripción
 
-`timer_create()` crea un nuevo temporizador de intervalos de proceso. El ID del nuevo temporizador es devuelto en el bófer apuntado por `timerid`, que debe ser un puntero no nulo. Este ID es único dentro del proceso, hasta que se elimina el temporizador. El nuevo temporizador se desarmó inicialmente.
+`timer_create()` crea un nuevo temporizador de intervalos por proceso. El identificador del nuevo temporizador se devuelve en el búfer al que apunta `timerid`, que debe ser un puntero no nulo. Este identificador es único dentro del proceso hasta que se elimina el temporizador. El nuevo temporizador está inicialmente desarmado.
 
-El argumento `clockid` especifica el reloj que el nuevo temporizador utiliza para medir el tiempo. Puede especificarse como uno de los siguientes valores:
+El argumento `clockid` especifica el reloj que utiliza el nuevo temporizador para medir el tiempo. Puede especificarse uno de los valores siguientes:
 
 `CLOCK_REALTIME`
 
-: Un reloj de tiempo real para todo el sistema.
+: Un reloj de tiempo real de todo el sistema que puede ajustarse.
 
 `CLOCK_MONOTONIC`
 
-: Un reloj monotonicamente inestable que mide tiempo desde algún punto no especificado en el pasado que no cambia después de la puesta en marcha del sistema.
+: Un reloj monótonamente creciente que no puede ajustarse y que mide el tiempo desde algún instante no especificado del pasado que no cambia tras el arranque del sistema.
 
 `CLOCK_PROCESS_CPUTIME_ID` (desde Linux 2.6.12)
 
-: Un reloj que mide (usuario y sistema) `CPU` tiempo consumido por (todos los hilos en) el proceso invocante.
+: Un reloj que mide el tiempo de CPU (de usuario y de sistema) consumido por todos los hilos del proceso llamante.
 
 `CLOCK_THREAD_CPUTIME_ID` (desde Linux 2.6.12)
 
-: Un reloj que mide (usuario y sistema) `CPU` tiempo consumido por el hilo invocante.
+: Un reloj que mide el tiempo de CPU (de usuario y de sistema) consumido por el hilo llamante.
 
-`CLOCK_BOOTTIME` (Desde Linux 2.6.39)
+`CLOCK_BOOTTIME` (desde Linux 2.6.39)
 
-: Como `CLOCK_MONOTONIC`, este es un reloj monotonicamente creciente. Sin embargo, mientras que el reloj `CLOCK_MONOTONIC` no mide el tiempo mientras un sistema se suspende, el `CLOCK_BOOTTIME` reloj incluye el tiempo durante el cual se suspende el sistema. Esto es útil para aplicaciones que necesitan ser de suspensión-aware. `CLOCK_REALTIME` no es adecuado para tales aplicaciones, ya que ese reloj se ve afectado por cambios discontinuos al reloj del sistema.
+: Como `CLOCK_MONOTONIC`, es un reloj monótonamente creciente. Sin embargo, mientras que `CLOCK_MONOTONIC` no mide el tiempo durante el que un sistema está suspendido, `CLOCK_BOOTTIME` sí incluye ese tiempo. Es útil para aplicaciones que necesitan tener en cuenta la suspensión. `CLOCK_REALTIME` no es adecuado para tales aplicaciones, ya que el reloj se ve afectado por cambios discontinuos del reloj del sistema.
 
 `CLOCK_REALTIME_ALARM` (desde Linux 3.0)
 
-: Este reloj es como `CLOCK_REALTIME`, pero despertará el sistema si está suspendido. El callador debe tener la capacidad `CAP_WAKE_ALARM` para establecer un temporizador contra este reloj.
+: Este reloj es como `CLOCK_REALTIME`, pero despertará al sistema si está suspendido. El llamante debe disponer de la capacidad `CAP_WAKE_ALARM` para establecer un temporizador basado en este reloj.
 
 `CLOCK_BOOTTIME_ALARM` (desde Linux 3.0)
 
-: Este reloj es como `CLOCK_BOOTTIME`, pero despertará el sistema si está suspendido. El callador debe tener la capacidad `CAP_WAKE_ALARM` para establecer un temporizador contra este reloj.
+: Este reloj es como `CLOCK_BOOTTIME`, pero despertará al sistema si está suspendido. El llamante debe disponer de la capacidad `CAP_WAKE_ALARM` para establecer un temporizador basado en este reloj.
 
 `CLOCK_TAI` (desde Linux 3.10)
 
-: Un reloj de todo el sistema se deriva del tiempo de la pared pero contando segundos de salto.
+: Un reloj de todo el sistema derivado del tiempo del reloj de pared, pero que cuenta los segundos intercalares.
 
-Vea `clock_getres(2)` para más detalles sobre los relojes anteriores.
+Véase `clock_getres(2)` para más detalles sobre los relojes anteriores.
 
-Además de los valores anteriores, `clockid` puede ser especificado como `clockid` devuelto por una llamada a `clock_getcpuclockid(3)` o `pthread_getcpuclockid(3)`.
+Además de los valores anteriores, `clockid` puede especificarse como el identificador de reloj devuelto por una llamada a `clock_getcpuclockid(3)` o `pthread_getcpuclockid(3)`.
 
-El argumento `sevp` apunta a una estructura `sigevent` que especifica cómo debe notificarse el callador cuando el temporizador expira. Para la definición y detalles generales de esta estructura, consulte `sigevent(3type)`.
+El argumento `sevp` apunta a una estructura `sigevent` que especifica cómo debe notificarse al llamante cuando expire el temporizador. Para la definición y los detalles generales de esta estructura, véase `sigevent(3type)`.
 
-El campo `sevp.sigev_notify` puede tener los siguientes valores:
+El campo `sevp.sigev_notify` puede tener los valores siguientes:
 
 `SIGEV_NONE`
 
-: No avises con asincrónicamente cuando el temporizador expira. El progreso del temporizador puede ser monitoreado usando `timer_gettime(2)`.
+: No notificar de forma asíncrona cuando expire el temporizador. Puede supervisarse su progreso mediante `timer_gettime(2)`.
 
 `SIGEV_SIGNAL`
 
-: Cuando vence el temporizador, genera la señal `sigev_signo` para el proceso. Véase `sigevent(3type)` para los detalles generales. El campo `si_code` de la estructura `siginfo_t` se establece en `SI_TIMER`. En cualquier momento, se encola como máximo una señal en el proceso para un temporizador dado; véase `timer_getoverrun(2)` para más detalles.
+: Al expirar el temporizador, generar la señal `sigev_signo` para el proceso. Véase `sigevent(3type)` para los detalles generales. El campo `si_code` de la estructura `siginfo_t` se establece en `SI_TIMER`. En cualquier instante, para un temporizador dado, hay como máximo una señal encolada para el proceso; véase `timer_getoverrun(2)` para más detalles.
 
 `SIGEV_THREAD`
 
-: Cuando expira el plazo, invoque `sigev_notify_function` como si fuera la función de inicio de un nuevo hilo. `sigevent(3type)` para detalles.
+: Al expirar el temporizador, invocar `sigev_notify_function` como si fuera la función de inicio de un hilo nuevo. Véase `sigevent(3type)` para más detalles.
 
-`SIGEV_THREAD_ID` (Linux-specific)
+`SIGEV_THREAD_ID` (específico de Linux)
 
-: En cuanto a `SIGEV_SIGNAL`, pero la señal se dirige al hilo cuyo ID se da en `sigev_notify_thread_id`, que debe ser un hilo en el mismo proceso que el callador. El campo `sigev_notify_thread_id` especifica un ID de hilo del núcleo, es decir, el valor de retorno por `clone(2)` o `gettid(2)`. Esta indicador está destinada sólo para su uso mediante bibliotecas de hilo.
+: Como `SIGEV_SIGNAL`, pero la señal se dirige al hilo cuyo identificador se indica en `sigev_notify_thread_id`, que debe ser un hilo del mismo proceso que el llamante. El campo `sigev_notify_thread_id` especifica un identificador de hilo del núcleo, es decir, el valor devuelto por `clone(2)` o `gettid(2)`. Este indicador está destinado únicamente al uso por bibliotecas de hilos.
 
-Especificar `sevp` como `NULL` es equivalente a especificar un puntero a una estructura `sigevent` en la que `sigev_notify` es `SIGEV_SIGNAL`, `sigev_signo` es `SIGALRM`, y `sigev_value.sival_int` es el cdd del cd del cd del cd.
+Especificar `sevp` como `NULL` equivale a especificar un puntero a una estructura `sigevent` en la que `sigev_notify` es `SIGEV_SIGNAL`, `sigev_signo` es `SIGALRM` y `sigev_value.sival_int` es el identificador del temporizador.
 
 ## Valor de retorno
 
-En caso de éxito, `timer_create()` devuelve 0, y el ID del nuevo temporizador se coloca en ``timerid`. On failure, -1 is returned, and `errno* se establece para indicar el error.
+En caso de éxito, `timer_create()` devuelve 0 y el identificador del nuevo temporizador se almacena en `*timerid`. En caso de fallo se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
 `EAGAIN`
 
-: Error temporal durante la asignación del núcleo de estructuras temporizador.
+: Error temporal durante la asignación de estructuras de temporizador por el núcleo.
 
 `EINVAL`
 
-: Clock ID, `sigev_notify`, `sigev_signo`, o `sigev_notify_thread_id` es inválido.
+: El identificador de reloj, `sigev_notify`, `sigev_signo` o `sigev_notify_thread_id` no es válido.
 
 `ENOMEM`
 
-: No podía asignar memoria.
+: No se pudo asignar memoria.
 
 `ENOTSUP`
 
-: El núcleo no admite crear un temporizador contra este `clockid`.
+: El núcleo no admite la creación de un temporizador basado en este `clockid`.
 
 `EPERM`
 
-: `clockid` era `CLOCK_REALTIME_ALARM` o `CLOCK_BOOTTIME_ALARM` pero el callador no tenía la capacidad `CAP_WAKE_ALARM`.
+: `clockid` era `CLOCK_REALTIME_ALARM` o `CLOCK_BOOTTIME_ALARM`, pero el llamante no disponía de la capacidad `CAP_WAKE_ALARM`.
 
 ## Versiones
 
-### Diferencias de biblioteca/canal C
+### Diferencias entre la biblioteca C y el núcleo
 
-Parte de la implementación de los temporizadores `POSIX` `API` es proporcionado por glibc. En particular:
+Parte de la implementación de la API de temporizadores POSIX la proporciona glibc. En particular:
 
-•
-
-: Gran parte de la funcionalidad para `SIGEV_THREAD` se implementa dentro de glibc, en lugar del kernel. (Esto es necesariamente así, ya que el hilo involucrado en el manejo de la notificación es uno que debe ser gestionado por la biblioteca C `POSIX` aplicación de hilos.) Aunque la notificación entregada al proceso es a través de un hilo, internamente la implementación `NPTL` utiliza un valor `sigev_notify` de `SIGEV_THREAD_ID` junto con una señal en tiempo real que se reserva por la implementación (ver `nptl(7)`).
-
-•
-
-: La implementación del caso predeterminado donde `evp` es `NULL` se maneja dentro de glibc, que invoca la llamada al sistema subyacente con una estructura `sigevent` adecuadamente poblada.
-
-•
-
-: Los IDs de temporizador presentados a nivel de usuario se mantienen por glibc, que mapea estos IDs a los IDs de temporizador empleados por el kernel.
+- Gran parte de la funcionalidad de `SIGEV_THREAD` se implementa en glibc y no en el núcleo. (Necesariamente es así, puesto que el hilo que maneja la notificación debe ser gestionado por la implementación de hilos POSIX de la biblioteca C.) Aunque la notificación se entrega al proceso por medio de un hilo, internamente la implementación NPTL utiliza `SIGEV_THREAD_ID` como valor de `sigev_notify`, junto con una señal de tiempo real reservada por la implementación (véase `nptl(7)`).
+- El caso predeterminado en el que `evp` es `NULL` se maneja dentro de glibc, que invoca la llamada al sistema subyacente con una estructura `sigevent` rellenada adecuadamente.
+- Los identificadores de temporizadores presentados al nivel de usuario los mantiene glibc, que establece una correspondencia entre ellos y los identificadores de temporizadores empleados por el núcleo.
 
 ## Estándares
 
-`POSIX.1`-2024.
+POSIX.1-2024.
 
 ## Historia
 
-Linux 2.6. `POSIX.1`-2001.
+Linux 2.6. POSIX.1-2001.
 
-Antes de Linux 2.6, glibc proporcionó una implementación incompleta del espacio-usuario (`CLOCK_REALTIME` temporizadores solamente) `POSIX` hilos, y antes de glibc 2.17, la implementación se remonta a esta técnica en sistemas que ejecutan núcleos mayores que Linux 2.6.
+Antes de Linux 2.6, glibc proporcionaba una implementación incompleta en el espacio de usuario (solo temporizadores `CLOCK_REALTIME`) mediante hilos POSIX y, antes de glibc 2.17, la implementación recurre a esta técnica en sistemas que ejecutan núcleos anteriores a Linux 2.6.
 
 ## Notas
 
-Un programa puede crear varios temporizadores de intervalo usando `timer_create()`.
+Un programa puede crear varios temporizadores de intervalos mediante `timer_create()`.
 
-Las máquinas no son heredadas por el niño de un `fork(2)`, y son desarmadas y eliminadas durante un `execve(2)`.
+Los temporizadores no son heredados por el proceso hijo de un `fork(2)), y se desarman y eliminan durante un `execve(2)`.
 
-El núcleo prealloca una "señal en tiempo real de la demanda" para cada temporizador creado utilizando `timer_create()`. En consecuencia, el número de temporizadores se limita por el límite de recursos `RLIMIT_SIGPENDING` (ver `setrlimit(2)`).
+El núcleo asigna previamente una «señal de tiempo real encolada» a cada temporizador creado mediante `timer_create()`. En consecuencia, el número de temporizadores está limitado por el límite de recursos `RLIMIT_SIGPENDING` (véase `setrlimit(2)`).
 
-Los temporizadores creados por `timer_create()` son conocidos comúnmente como "`POSIX` (interval) timers".Los temporizadores `POSIX` `API` consisten en las siguientes interfaces:
+Los temporizadores creados por `timer_create()` se conocen habitualmente como «temporizadores POSIX (de intervalos)». La API de temporizadores POSIX consta de las interfaces siguientes:
 
 `timer_create()`
 
-: Crea un temporizador.
+: Crear un temporizador.
 
 `timer_settime(2)`
 
-: Arm (start) o desarmar (stop) un temporizador.
+: Armar (iniciar) o desarmar (detener) un temporizador.
 
 `timer_gettime(2)`
 
-: Trae el tiempo restante hasta la siguiente expiración de un temporizador, junto con el intervalo de configuración del temporizador.
+: Obtener el tiempo restante hasta la próxima expiración de un temporizador, junto con la configuración de su intervalo.
 
 `timer_getoverrun(2)`
 
-: Devuelve el recuento de sobrecostos para la última expiración del temporizador.
+: Devolver el recuento de expiraciones adicionales correspondiente a la última expiración del temporizador.
 
 `timer_delete(2)`
 
 : Desarmar y eliminar un temporizador.
 
-Desde Linux 3.10, el `/proc/`pid`/timers` archivo se puede utilizar para la lista de `POSIX` temporizadores para el proceso con `PID` `pid`. Véase `proc(5)` para más información.
+Desde Linux 3.10, puede utilizarse el archivo `/proc/pid/timers` para enumerar los temporizadores POSIX del proceso con PID `pid`. Véase `proc(5)` para más información.
 
-Desde Linux 4.10, el soporte para temporizadores `POSIX` es una opción configurable que se activa por defecto. El soporte de kernel puede ser deshabilitado a través de la opción `CONFIG_POSIX_TIMERS`.
+Desde Linux 4.10, la compatibilidad con los temporizadores POSIX es una opción configurable habilitada de forma predeterminada. Puede deshabilitarse el soporte en el núcleo mediante la opción `CONFIG_POSIX_TIMERS`.
 
 ## Ejemplos
 
-El programa de abajo toma dos argumentos: un período de sueño en segundos, y una frecuencia de temporizador en nanosegundos. El programa establece un manejador para la señal que utiliza para el temporizador, bloquea esa señal, crea y arma un temporizador que expira con la frecuencia dada, duerme para el número especificado de segundos, y luego desbloquea la señal del temporizador. Suponiendo que el temporizador caducó al menos una vez mientras el programa dur, el manillador de la notificación será invocado, el manillador de señal de señal de la señal de la información. El programa termina después de una invocación del manipulador de señal.
+El programa siguiente acepta dos argumentos: un período de espera (sleep) en segundos y la frecuencia del temporizador expresada en nanosegundos. El programa establece un manejador para la señal que utiliza para el temporizador, bloquea dicha señal, crea y arma un temporizador que expira con la frecuencia indicada, duerme durante el número de segundos especificado y luego desbloquea la señal del temporizador. Suponiendo que el temporizador haya expirado al menos una vez mientras el programa dormía, se invocará el manejador de señales, que muestra cierta información sobre la notificación del temporizador. El programa termina después de una invocación del manejador de señales.
 
-En el siguiente ejemplo de ejecución, el programa duerme para 1 segundo, después de crear un temporizador que tiene una frecuencia de 100 nanosegundos. Para el momento en que la señal se desbloquea y entrega, ha habido alrededor de diez millones de sobrecostos.
+En la ejecución de ejemplo siguiente, el programa duerme durante 1 segundo tras crear un temporizador que tiene una frecuencia de 100 nanosegundos. Cuando se desbloquea y entrega la señal, se han producido alrededor de diez millones de expiraciones adicionales.
 
 ```
 $ ./a.out 1 100;
