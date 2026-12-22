@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/UFFDIO_API.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo completo por asistente, 22-12-2026 (CD-20261222-111). Revisión semántica humana pendiente.** Traducción inicial automática del 17-12-2026; cotejada y rectificada frente al original roff, conservando los bloques literales. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original. [Registro del cotejo](auditoria-semantica/cotejo-directo-111.md).
 
 Autoría: Copyright 2016, International Business Machines Corp.; Copyright 2016, Michael Kerrisk <mtk.manpages@gmail.com>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/UFFDIO_API.2const`; SHA-256 `c56b36e159aaef7074691
 
 ## Nombre
 
-`UFFDIO_API` - habilitar el funcionamiento del usuariofaultfd y realizar `API` handshake
+`UFFDIO_API` — habilitar el funcionamiento de userfaultfd y realizar la negociación de la API
 
 ## Biblioteca
 
@@ -45,137 +45,137 @@ struct uffdio_api {
 
 ## Descripción
 
-Activar el funcionamiento del usuariofaultfd y realizar `API`handhake.
+Habilita el funcionamiento de userfaultfd y realiza la negociación de la API.
 
-El campo `api` denota la versión `API` solicitada por la aplicación. El núcleo verifica que puede apoyar la versión solicitada `API`, y establece los campos `features` y `ioctls` para introducir máscaras que representan todas las características disponibles y las operaciones genéricas `ioctl(2)` disponibles.
+El campo `api` designa la versión de la API solicitada por la aplicación. El núcleo verifica que puede admitir la versión de la API solicitada y establece los campos `features` e `ioctls` a máscaras de bits que representan todas las características disponibles y las operaciones genéricas `ioctl(2)` disponibles.
 
-Antes de Linux 4.11, el campo `features` debe ser inicializado a cero antes de la llamada a `UFFDIO_API`, y cero (es decir, no hay bits de características) se coloca en el campo `features` por el kernel al regreso de `ioctl(2)`.
+Antes de Linux 4.11, el campo `features` debe inicializarse a cero antes de la llamada a `UFFDIO_API`, y el núcleo coloca un cero (es decir, ningún bit de característica) en el campo `features` al retornar de `ioctl(2)`.
 
-Desde Linux 4.11, userfaultfd soporta funciones que deben ser activadas explícitamente. Para habilitar cualquiera de las características, es necesario establecer los bits de función correspondientes en `features` cuando se emite el `UFFDIO_API` ioctl.
+Desde Linux 4.11, userfaultfd admite características que deben habilitarse explícitamente. Para habilitar cualquiera de ellas, deben establecerse los bits de característica correspondientes en `features` al realizar la operación ioctl `UFFDIO_API`.
 
-Por razones históricas, se necesita un usuario temporal para probar lo que el usuario predeterminado cuenta con el núcleo soporta. La aplicación necesita crear un usuario temporal predeterminado, emitir un `UFFDIO_API` ioctl con `features` establecido a cero. Después de que el `UFFDIO_API` ioctl regrese con éxito, `features` debe contener todas las funciones de usuario que el kernel soporta. El usuario temporal cerrado después de que el probe sea seguro.
+Por razones históricas se necesita un userfaultfd temporal para sondear qué características de userfaultfd admite el núcleo. La aplicación debe crear un userfaultfd temporal y realizar una operación ioctl `UFFDIO_API` con `features` establecido a cero. Una vez que la operación ioctl `UFFDIO_API` retorna satisfactoriamente, `features` debe contener todas las características de userfaultfd que admite el núcleo. El userfaultfd temporal puede cerrarse sin riesgo después del sondeo.
 
-Si la aplicación establece bits de características sin soporte, el núcleo se dará cero a la estructura de `uffdio_api` devuelta y devolver `EINVAL`.
+Si la aplicación establece bits de características no admitidas, el núcleo pondrá a cero la estructura `uffdio_api` devuelta y devolverá `EINVAL`.
 
-Los bits de características siguientes pueden ser fijados:
+Pueden establecerse los siguientes bits de características:
 
 `UFFD_FEATURE_EVENT_FORK` (desde Linux 4.11)
 
-: Cuando esta función está habilitada, los objetos de usuario predeterminados asociados con un proceso de padre se duplican en el proceso del niño durante `fork(2)` y se entrega un evento `UFFD_EVENT_FORK` al monitor de usuariofaultfd
+: Cuando se habilita esta característica, los objetos userfaultfd asociados a un proceso padre se duplican en el proceso hijo durante `fork(2)` y se entrega un evento `UFFD_EVENT_FORK` al monitor de userfaultfd.
 
 `UFFD_FEATURE_EVENT_REMAP` (desde Linux 4.11)
 
-: Si esta característica está habilitada, cuando el proceso de defectuación invoque `mremap(2)`, el monitor de usuariofaultfd recibirá un evento de tipo `UFFD_EVENT_REMAP`.
+: Si se habilita esta característica, cuando el proceso que provoca el fallo invoca `mremap(2)`, el monitor de userfaultfd recibe un evento de tipo `UFFD_EVENT_REMAP`.
 
 `UFFD_FEATURE_EVENT_REMOVE` (desde Linux 4.11)
 
-: Si esta función está habilitada, cuando el proceso de defectuación llame a `madvise(2)` con el valor de consejo `MADV_DONTNEED` o `MADV_REMOVE` para liberar un área de memoria virtual el monitor de usuario por defecto recibirá un evento de tipo `UFFD_EVENT_REMOVE`.
+: Si se habilita esta característica, cuando el proceso que provoca el fallo llama a `madvise(2)` con el valor de recomendación `MADV_DONTNEED` o `MADV_REMOVE` para liberar un área de memoria virtual, el monitor de userfaultfd recibe un evento de tipo `UFFD_EVENT_REMOVE`.
 
 `UFFD_FEATURE_EVENT_UNMAP` (desde Linux 4.11)
 
-: Si esta función está habilitada, cuando el proceso de defectuación desmapa la memoria virtual explícitamente con `munmap(2)`, o implícitamente durante `mmap(2)` o `mremap(2)`, el monitor de usuario desprevendrá un evento de tipo `UFFD_EVENT_UNMAP`.
+: Si se habilita esta característica, cuando el proceso que provoca el fallo elimina un mapeo de memoria virtual, ya sea explícitamente mediante `munmap(2)` o implícitamente durante `mmap(2)` o `mremap(2)`, el monitor de userfaultfd recibe un evento de tipo `UFFD_EVENT_UNMAP`.
 
 `UFFD_FEATURE_MISSING_HUGETLBFS` (desde Linux 4.11)
 
-: Si se establece este bit de características, el núcleo admite la inscripción de rangos de usuariofaultfd en áreas de memoria virtual de bigtlbfs
+: Si se establece este bit de característica, el núcleo admite registrar rangos de userfaultfd en áreas de memoria virtual de hugetlbfs.
 
 `UFFD_FEATURE_MISSING_SHMEM` (desde Linux 4.11)
 
-: Si se establece esta característica bit, el kernel admite registrar rangos de usuariofaultfd en áreas de memoria compartidas. Esto incluye todas las APIs de memoria compartida del kernel: memoria compartida del sistema V, `tmpfs(5)`, asignaciones compartidas de `/dev/zero`, `mmap(2)` con el conjunto de indicador `MAP_SHARED`, `memfd_create(2)`, etc.
+: Si se establece este bit de característica, el núcleo admite registrar rangos de userfaultfd en áreas de memoria compartida. Esto incluye todas las API de memoria compartida del núcleo: memoria compartida System V, `tmpfs(5)`, mapeos compartidos de `/dev/zero`, `mmap(2)` con el indicador `MAP_SHARED` establecido, `memfd_create(2)`, etc.
 
 `UFFD_FEATURE_SIGBUS` (desde Linux 4.14)
 
-: Si se establece esta función, no se entregarán eventos por página (`UFFD_EVENT_PAGEFAULT`). En lugar de ello, se enviará una señal `SIGBUS` al proceso de defectuación. Las aplicaciones que utilicen esta función no requerirán el uso de un monitor de usuario por defecto para procesar los accesos de memoria a las regiones registradas con userfaultfd.
+: Si se establece este bit de característica, no se entregará ningún evento de fallo de página (`UFFD_EVENT_PAGEFAULT`). En su lugar se enviará una señal `SIGBUS` al proceso que provoca el fallo. Las aplicaciones que utilicen esta característica no necesitarán un monitor de userfaultfd para procesar los accesos a memoria en las regiones registradas con userfaultfd.
 
 `UFFD_FEATURE_THREAD_ID` (desde Linux 4.14)
 
-: Si se establece esta característica bit, `uffd_msg.pagefault.feat.ptid` se establecerá en el ID de hilo defectuada para cada mensaje predeterminado de página.
+: Si se establece este bit de característica, `uffd_msg.pagefault.feat.ptid` se establecerá al identificador del hilo que ha sufrido el fallo para cada mensaje de fallo de página.
 
 `UFFD_FEATURE_PAGEFAULT_FLAG_WP` (desde Linux 5.10)
 
-: Si se establece esta característica bit, el usuariofaultfd soporta fallas de protección de escritura para memoria anónima. (Nota que el soporte de shmem / bigtlbfs se indica por una característica separada.)
+: Si se establece este bit de característica, userfaultfd admite fallos por protección contra escritura en memoria anónima. (Nótese que la compatibilidad con shmem/hugetlbfs se indica mediante una característica separada).
 
 `UFFD_FEATURE_MINOR_HUGETLBFS` (desde Linux 5.13)
 
-: Si se establece este bit de características, el núcleo admite registrar rangos de usuario por defecto en modo menor en áreas de memoria respaldadas por enormestlbfs.
+: Si se establece este bit de característica, el núcleo admite registrar rangos de userfaultfd en modo minor (fallos menores) en áreas de memoria respaldadas por hugetlbfs.
 
 `UFFD_FEATURE_MINOR_SHMEM` (desde Linux 5.14)
 
-: Si se establece este bit de características, el núcleo admite registrar rangos de usuario por defecto en modo menor en áreas de memoria respaldadas por el shmem.
+: Si se establece este bit de característica, el núcleo admite registrar rangos de userfaultfd en modo minor en áreas de memoria respaldadas por shmem.
 
 `UFFD_FEATURE_EXACT_ADDRESS` (desde Linux 5.18)
 
-: Si se establece este bit de características, `uffd_msg.pagefault.address` se establecerá en la dirección exacta de página por defecto que fue reportada por el hardware, y no enmascarará el offset dentro de la página. Tenga en cuenta que las versiones antiguas de Linux pueden indicar la dirección exacta, aunque el bit de la característica no esté fijado.
+: Si se establece este bit de característica, `uffd_msg.pagefault.address` se establecerá a la dirección exacta del fallo de página comunicada por el hardware, sin enmascarar el desplazamiento dentro de la página. Nótese que las versiones antiguas de Linux también podrían indicar la dirección exacta, aunque el bit de característica no esté establecido.
 
 `UFFD_FEATURE_WP_HUGETLBFS_SHMEM` (desde Linux 5.19)
 
-: Si se establece esta característica bit, el usuariofaultfd soporta fallas de protección de escritura para la memoria de enormestlbfs y shmem / tmpfs.
+: Si se establece este bit de característica, userfaultfd admite fallos por protección contra escritura en memoria hugetlbfs y shmem/tmpfs.
 
 `UFFD_FEATURE_WP_UNPOPULATED` (desde Linux 6.4)
 
-: Si se establece esta característica bit, el núcleo manejará memoria anónima de la misma manera que la memoria de archivo, permitiendo al usuario escribir-protect entradas de tabla de página no pobladas.
+: Si se establece este bit de característica, el núcleo tratará la memoria anónima del mismo modo que la memoria respaldada por archivos, permitiendo al usuario proteger contra escritura entradas no pobladas de las tablas de páginas.
 
 `UFFD_FEATURE_POISON` (desde Linux 6.6)
 
-: Si se establece esta característica bit, el núcleo admite la resolución de fallos con el ioctl `UFFDIO_POISON`.
+: Si se establece este bit de característica, el núcleo admite resolver fallos mediante la operación ioctl `UFFDIO_POISON`.
 
 `UFFD_FEATURE_WP_ASYNC` (desde Linux 6.7)
 
-: Si se establece este bit de características, las fallas de protección de escritura se resolverían asincrónicamente por el núcleo.
+: Si se establece este bit de característica, los fallos por protección contra escritura serían resueltos de forma asíncrona por el núcleo.
 
 `UFFD_FEATURE_MOVE` (desde Linux 6.8)
 
-: Si se establece esta característica bit, el núcleo admite la resolución de fallos con el ioctl `UFFDIO_MOVE`.
+: Si se establece este bit de característica, el núcleo admite resolver fallos mediante la operación ioctl `UFFDIO_MOVE`.
 
 `UFFD_FEATURE_RWP` (desde Linux 7.2)
 
-: Si se establece este bit de características, el núcleo admite el seguimiento de la protección de lectura y escritura, y el modo de registro `UFFDIO_REGISTER_MODE_RWP` y el ioctl `UFFDIO_RWPROTECT` están disponibles.
+: Si se establece este bit de característica, el núcleo admite el seguimiento de la protección de lectura y escritura, y pasan a estar disponibles el modo de registro `UFFDIO_REGISTER_MODE_RWP` y la operación ioctl `UFFDIO_RWPROTECT`.
 
 `UFFD_FEATURE_RWP_ASYNC` (desde Linux 7.2)
 
-: Si se establece esta característica bit, el núcleo resolverá las fallas de protección de lectura en su lugar sin enviar una notificación, restaurará automáticamente los permisos de página y permitirá que el hilo defectuoso continúe. Esta parte requiere `UFFD_FEATURE_RWP` que se establezca en la misma llamada `UFFDIO_API`. El modo async también puede ser removido en tiempo de ejecución utilizando el `UFFDIO_SET_MODE(2const)` ioctl.
+: Si se establece este bit de característica, el núcleo resolverá los fallos por protección de lectura y escritura en el propio lugar, sin entregar una notificación, restaurando automáticamente los permisos de página y permitiendo que continúe el hilo que ha sufrido el fallo. Este bit requiere que `UFFD_FEATURE_RWP` esté establecido en la misma llamada a `UFFDIO_API`. El modo asíncrono también puede activarse o desactivarse en tiempo de ejecución mediante la operación ioctl `UFFDIO_SET_MODE(2const)`.
 
-El campo `argp->ioctls` devuelto puede contener los siguientes bits:
+El campo devuelto `argp->ioctls` puede contener los siguientes bits:
 
 `1 << _UFFDIO_API`
 
-: La operación `UFFDIO_API` es compatible.
+: Se admite la operación `UFFDIO_API`.
 
 `1 << _UFFDIO_REGISTER`
 
-: La operación `UFFDIO_REGISTER` es compatible.
+: Se admite la operación `UFFDIO_REGISTER`.
 
 `1 << _UFFDIO_UNREGISTER`
 
-: La operación `UFFDIO_UNREGISTER` es compatible.
+: Se admite la operación `UFFDIO_UNREGISTER`.
 
 `1 << _UFFDIO_SET_MODE` (desde Linux 7.2)
 
-: La operación `UFFDIO_SET_MODE` es compatible. Se trata de un ioctl de nivel de descriptor y se reporta una vez por userfaultfd, independiente de cualquier rango registrado.
+: Se admite la operación `UFFDIO_SET_MODE`. Es una operación ioctl a nivel de descriptor de archivo, y se comunica una vez por cada userfaultfd, con independencia de cualquier rango registrado.
 
 ## Valor de retorno
 
-En caso de éxito, 0 es devuelto.
+En caso de éxito se devuelve 0.
 
-En caso de error, -1 es devuelto y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
 `EFAULT`
 
-: `argp` se refiere a una dirección que está fuera del espacio de dirección accesible del proceso invocante.
+: `argp` hace referencia a una dirección que está fuera del espacio de direcciones accesible del proceso llamante.
 
 `EINVAL`
 
-: La versión `API` solicitada en el campo `api` no es compatible con este kernel, o el campo `features` pasado al kernel incluye bits de características que no son compatibles con la versión actual del kernel.
+: La versión de la API solicitada en el campo `api` no es admitida por este núcleo, o el campo `features` pasado al núcleo incluye bits de características que no admite la versión actual del núcleo.
 
 `EINVAL`
 
-: Una llamada anterior `UFFDIO_API` ya ha habilitado una o más características para este usuariofaultfd. Llamar a `UFFDIO_API` dos veces, la primera vez sin conjunto de características, se permite explícitamente según el apretón de manos de detección de dos pasos.
+: Una llamada anterior a `UFFDIO_API` ya habilitó una o más características para este userfaultfd. Se permite explícitamente llamar a `UFFDIO_API` dos veces, la primera sin ninguna característica establecida, de acuerdo con la negociación de detección de características en dos pasos.
 
 `EPERM`
 
-: La función `UFFD_FEATURE_EVENT_FORK` fue habilitada, pero el proceso invocante no tiene la capacidad `CAP_SYS_PTRACE`.
+: Se habilitó la característica `UFFD_FEATURE_EVENT_FORK`, pero el proceso llamante no posee la capacidad `CAP_SYS_PTRACE`.
 
 ## Estándares
 
@@ -187,15 +187,15 @@ Linux 4.3.
 
 ## Advertencias
 
-Si se produce un error, el núcleo puede cero la estructura `uffdio_api` proporcionada. El callador debe tratar su contenido como no especificado, y reiniciarlo antes de volver a intentar otra llamada `UFFDIO_API`.
+Si se produce un error, el núcleo puede poner a cero la estructura `uffdio_api` proporcionada. El llamante debe considerar su contenido como no especificado y reinicializarla antes de volver a intentar otra llamada a `UFFDIO_API`.
 
 ## Fallos
 
-Para detectar las características de usuario disponibles y habilitar algún subconjunto de esas características, el descriptor de archivo de userfaultfd debe cerrarse después de la primera operación `UFFDIO_API` que las consultas cuentan con disponibilidad y reapertura antes de la segunda operación `UFFDIO_API` que permite realmente las características deseadas.
+Para detectar las características disponibles de userfaultfd y habilitar un subconjunto de ellas, debe cerrarse el descriptor de archivo de userfaultfd tras la primera operación `UFFDIO_API` que consulta la disponibilidad de las características, y volver a abrirse antes de la segunda operación `UFFDIO_API` que habilita efectivamente las características deseadas.
 
 ## Ejemplos
 
-Vea `userfaultfd(2)`.
+Véase `userfaultfd(2)`.
 
 ## Véase también
 

@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (22-12-2026)** [492 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 9 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (22-12-2026)** [493 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 8 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -494,7 +494,7 @@
 | [TIOCSTI.2const](TIOCSTI.md) | [roff](original/TIOCSTI.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [TIOCSWINSZ.2const](TIOCSWINSZ.md) | [roff](original/TIOCSWINSZ.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [TIOCTTYGSTRUCT.2const](TIOCTTYGSTRUCT.md) | [roff](original/TIOCTTYGSTRUCT.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [UFFDIO_API.2const](UFFDIO_API.md) | [roff](original/UFFDIO_API.2const) | Borrador automático íntegro |
+| [UFFDIO_API.2const](UFFDIO_API.md) | [roff](original/UFFDIO_API.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [UFFDIO_CONTINUE.2const](UFFDIO_CONTINUE.md) | [roff](original/UFFDIO_CONTINUE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [UFFDIO_COPY.2const](UFFDIO_COPY.md) | [roff](original/UFFDIO_COPY.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [UFFDIO_MOVE.2const](UFFDIO_MOVE.md) | [roff](original/UFFDIO_MOVE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
