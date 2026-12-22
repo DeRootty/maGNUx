@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (22-12-2026)** [499 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 2 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (22-12-2026)** [500 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Queda 1 pendiente de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -158,7 +158,7 @@
 | [pread.2](pread.md) | [roff](original/pread.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [process_madvise.2](process_madvise.md) | [roff](original/process_madvise.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [process_vm_readv.2](process_vm_readv.md) | [roff](original/process_vm_readv.2) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [ptrace.2](ptrace.md) | [roff](original/ptrace.2) | Borrador íntegro; 4 pasajes corregidos en cotejo parcial |
+| [ptrace.2](ptrace.md) | [roff](original/ptrace.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [query_module.2](query_module.md) | [roff](original/query_module.2) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [quotactl.2](quotactl.md) | [roff](original/quotactl.2) | Cotejo directo completo por asistente, revisión humana pendiente |
 | [read.2](read.md) | [roff](original/read.2) | Cotejo directo completo por asistente; revisión humana pendiente |

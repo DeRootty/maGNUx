@@ -1,0 +1,62 @@
+{
+  "id": "CD-20261222-118",
+  "date": "2026-12-22",
+  "baseline_commit": "2eca4ad98fac582bbdcd5511dc325dde661c082b",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 500,
+  "pending": 1,
+  "pages": [
+    {
+      "page": "ptrace",
+      "source_path": "man/man2/ptrace.2",
+      "source_sha256": "c63c97b30b438794aa4acfcc5a6a34da94bc0db4d9f884467d1e22f6b74154d3",
+      "source_git_blob": "64c58701354cf9984cb0f3fe6b6a470efd4f1c52",
+      "previous_sha256": "bb38675b92ee0ccf214d4786fc259b4be85ce56fe6f93d79d9e4c2f6a6076238",
+      "previous_git_blob": "531e3fb7d4a5d15fb17d0b232ee04ac95f23eff2",
+      "translation_sha256": "621043fe21c90b98edad31e19de16449ea5644354999f13e9afeba5dbb8a3e46",
+      "translation_git_blob": "5b02db497f01372a11d9aaf701ebc80f4d5a4716",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "BUGS",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "Death under ptrace",
+        "Stopped states",
+        "Signal-delivery-stop",
+        "Signal injection and suppression",
+        "Group-stop",
+        "PTRACE_EVENT stops",
+        "Syscall-stops",
+        "PTRACE_EVENT_SECCOMP stops (Linux 3.5 to Linux 4.7)",
+        "PTRACE_EVENT_SECCOMP stops (since Linux 4.8)",
+        "PTRACE_SINGLESTEP stops",
+        "Informational and restarting ptrace commands",
+        "Attaching and detaching",
+        "execve(2) under ptrace",
+        "Real parent",
+        "Ptrace access mode checking",
+        "/proc/sys/kernel/yama/ptrace_scope",
+        "C library/kernel differences"
+      ],
+      "source_pre_blocks": 32,
+      "translation_literal_blocks": 32,
+      "literal_blocks_check": "Los 32 bloques literales se conservaron idénticos al borrador. Se contrastaron la inclusión y la sinopsis (dos bloques Markdown procedentes de una región nf del roff), y los otros 30 bloques EX/nf coinciden con el original tras normalizar escapes y espacios de presentación. No se ejecutó el trazado ni se compilaron fragmentos.",
+      "changed": true,
+      "correction_id": "CD-20261222-118-01",
+      "discrepancy": "El borrador deformaba la relación trazador/trazado y su naturaleza por hilo, confundía direcciones y desplazamientos, trasladaba datos en sentido incorrecto, omitía argumentos ignorados y restricciones, truncaba secuencias de eventos, señales y reanudaciones, mezclaba parada de grupo, de entrega de señal y de llamada al sistema, alteraba condiciones y negaciones de comprobaciones de acceso, confundía commoncap, credenciales y capacidades, y deformaba los valores de retorno y fallos históricos.",
+      "correction": "Se cotejaron las once secciones y diecisiete subsecciones, incluida toda la lista de operaciones: PEEK/POKE, registros y señales, opciones, máscaras, eventos, continuciones, arquitectura, TLS, filtros y estructuras de información de llamada al sistema. Se restituyeron las cuatro clases de paradas, condiciones de ESRCH, waitpid, WIFSTOPPED, WNOHANG, __WALL, inyección/supresión y reinicio, efectos de SIGCONT y señales de parada, los eventos y su codificación, las distinciones históricas de seccomp entre Linux 3.5–4.7 y desde 4.8, el marcador de ausencia de documentación de SINGLESTEP, la secuencia de vinculación/desvinculación y las carreras, el cambio de identificador durante execve, padre real, retornos y seis errores. Se cotejó el algoritmo de acceso por pasos 1–6, sus condiciones conjuntivas y alternativas, los modos internos de acceso y modificadores, UID/GID reales y de sistema de archivos, capacidades efectivas y permitidas, dumpable, commoncap, restricciones de Yama 0–3 y distinción entre ABI de llamada y envoltorio glibc. Se restauró la descripción de fallos históricos, se mantuvo la sustancia de los cuatro pasajes del cotejo parcial anterior y se comprobó la presencia de los 120 identificadores técnicos extraídos del texto visible y las versiones citadas.",
+      "source_discrepancies": "En vinculación, el original enumera PTRACE_O_TRACEFORK, PTRACE_O_TRACEVFORK y PTRACE_O_TRACECLONE pero invierte el orden respectivo de las descripciones de vfork y fork respecto a las definiciones individuales; se conserva y se señala. En execve, la frase sobre WIFEXITED afirma «hasta que haya al menos otro hilo vivo», frente a Fallos, que indica que no se entrega hasta que terminan todos los demás hilos; se preservan ambas y se registra su contradicción. La fuente utiliza iov.len, presenta PTRACE_SET_SYSCALL tanto en un FIXME histórico como en la descripción visible, y conserva la formulación sobre el padre del trazado y la generalización inicial de execve/SIGTRAP; se mantienen tal como figuran y con las salvedades de la propia página. El original indica que los detalles de PTRACE_SINGLESTEP stops siguen sin documentarse; no se rellenan por inferencia. Las afirmaciones históricas, los comentarios FIXME, las referencias a confirmaciones de fallos antiguas y los nombres internos PTRACE_MODE_* no se presentan como validación del ABI, el comportamiento actual o los permisos efectivos de Linux 6.18.66. No se cambiaron políticas Yama, seccomp ni capacidades del sistema."
+    }
+  ]
+}
