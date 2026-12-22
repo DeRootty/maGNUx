@@ -9014,7 +9014,15 @@
       "segments": 64,
       "fragment_fallbacks": 0,
       "draft": true,
-      "translation_sha256": "93500dae1bdd008993bb18ff0b760a70af3221d0246cd4b19d77937b7e8da5a6"
+      "translation_sha256": "382a333b0e31972f5f7bb4686aaa83c80d2e0a79df7a5e0eeb0d1bd54acf80d4",
+      "previous_translation_sha256": "93500dae1bdd008993bb18ff0b760a70af3221d0246cd4b19d77937b7e8da5a6",
+      "direct_review": {
+        "id": "CD-20261222-112",
+        "date": "2026-12-22",
+        "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+        "report": "auditoria-semantica/cotejo-directo-112.md",
+        "previous_semantic_audit_preserved": false
+      }
     },
     {
       "path": "man/man2const/NS_GET_USERNS.2const",

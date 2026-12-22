@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/PAGEMAP_SCAN.2const) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo completo por asistente, 22-12-2026 (CD-20261222-112). Revisión semántica humana pendiente.** Traducción inicial automática del 17-12-2026; cotejada y rectificada frente al original roff, conservando los bloques literales. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original. [Registro del cotejo](auditoria-semantica/cotejo-directo-112.md).
 
 Autoría: Copyright 2023, Collabora; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man2const/PAGEMAP_SCAN.2const`; SHA-256 `5512419abdbf983c1cb
 
 ## Nombre
 
-`PAGEMAP_SCAN` - conseguir y/o claras indicadores de página
+`PAGEMAP_SCAN` — obtener y/o borrar indicadores de página
 
 ## Biblioteca
 
@@ -62,119 +62,119 @@ struct page_region {
 
 ## Descripción
 
-Esta `ioctl(2)` se utiliza para obtener y descifrar opcionalmente algunas indicadores específicas de las entradas de la tabla de página. La información se devuelve con `PAGE_SIZE` granularidad.
+Esta operación `ioctl(2)` se utiliza para obtener y, opcionalmente, borrar determinados indicadores de las entradas de la tabla de páginas. La información se devuelve con una granularidad de `PAGE_SIZE`.
 
-Para comenzar a rastrear el estado escrito (flag) de una página o rango de memoria, el `UFFD_FEATURE_WP_ASYNC` debe ser habilitado por `UFFDIO_API` `ioctl(2)` en `userfaultfd` y el rango de memoria debe estar registrado con `UFFDIO_REGISTER` `ioctl(2)` en modo `UFFDIO_REGISTER_MODE_WP`.
+Para comenzar a realizar el seguimiento del estado de escritura (indicador) de una página o rango de memoria, debe habilitarse `UFFD_FEATURE_WP_ASYNC` mediante la operación `ioctl(2)` `UFFDIO_API` sobre userfaultfd, y debe registrarse el rango de memoria mediante la operación `ioctl(2)` `UFFDIO_REGISTER` en modo `UFFDIO_REGISTER_MODE_WP`.
 
-### Banderas de página compatibles
+### Indicadores de página admitidos
 
-Se admiten las siguientes indicadores de entrada de la página:
+Se admiten los siguientes indicadores de las entradas de la tabla de páginas:
 
 `PAGE_IS_WPALLOWED`
 
-: La página tiene una protección de escritura asincrónica habilitada.
+: La página tiene habilitada la protección asíncrona contra escritura.
 
 `PAGE_IS_WRITTEN`
 
-: La página ha sido escrita desde el momento en que fue escrito protegido.
+: Se ha escrito en la página desde que se protegió contra escritura.
 
 `PAGE_IS_FILE`
 
-: La página está respaldada.
+: La página está respaldada por un archivo.
 
 `PAGE_IS_PRESENT`
 
-: La página está presente en la memoria.
+: La página está presente en memoria.
 
 `PAGE_IS_SWAPPED`
 
-: La página está intercambiada.
+: La página se encuentra en el espacio de intercambio.
 
 `PAGE_IS_PFNZERO`
 
-: La página tiene cero `PFN`.
+: La página tiene un PFN igual a cero.
 
 `PAGE_IS_HUGE`
 
-: La página es `THP` o Hugetlb respaldado.
+: La página está respaldada por THP o Hugetlb.
 
-### Operaciones de apoyo
+### Operaciones admitidas
 
-La operación de la compra se realiza siempre si se especifica el búfer de salida. Las otras operaciones son las siguientes:
+La operación de obtención siempre se realiza si se especifica el búfer de salida. Las demás operaciones son las siguientes:
 
 `PM_SCAN_WP_MATCHING`
 
-: Escribe proteger las páginas concordadas.
+: Protege contra escritura las páginas que coinciden con los criterios de selección.
 
 `PM_SCAN_CHECK_WPASYNC`
 
-: Aborta el escaneo cuando se encuentra una página que no tiene habilitada la protección de Userfaultfd Asynchronous Write.
+: Interrumpe el recorrido cuando se encuentra una página que no tiene habilitada la protección asíncrona contra escritura de userfaultfd.
 
-### El argumento `struct` `pm_scan_arg`
+### El argumento `struct pm_scan_arg`
 
 `size`
 
-: Este campo debe ser fijado al tamaño de la estructura en bytes, como en `sizeof(struct pm_scan_arg)`.
+: Este campo debe establecerse al tamaño de la estructura en bytes, como en `sizeof(struct pm_scan_arg)`.
 
-indicadores
+`flags`
 
-: Las operaciones que se realizarán se especifican en ella.
+: Especifica las operaciones que deben realizarse.
 
 `start`
 
-: La dirección inicial del escaneo se especifica en ella.
+: Especifica la dirección inicial del recorrido.
 
 `end`
 
-: La dirección final del escaneo se especifica en él.
+: Especifica la dirección final del recorrido.
 
 `walk_end`
 
-: El núcleo devuelve la dirección final del escáner en él. El `walk_end` igual a `end` significa que el escaneo ha completado en todo el rango.
+: El núcleo devuelve en este campo la dirección en la que ha terminado el recorrido. Que `walk_end` sea igual a `end` significa que el recorrido ha abarcado todo el rango.
 
 `vec`
 
-: Dirección de `page_region` array para salida.
+: Dirección del array de estructuras `page_region` destinado a la salida.
 
 `vec_len`
 
-: La longitud de la matriz `page_region` struct.
+: Longitud del array de estructuras `page_region`.
 
 `max_pages`
 
-: Es el límite opcional para el número de páginas de salida requeridas.
+: Límite opcional del número de páginas de salida solicitado.
 
 `category_inverted`
 
-: `PAGE_IS_`*** categorías que los valores coinciden con 0 en lugar de 1.
+: Categorías `PAGE_IS_*` cuyos valores coinciden con el criterio de selección si son 0 en vez de 1.
 
 `category_mask`
 
-: Saltar páginas para las cuales ninguna categoría `PAGE_IS_`*** no coincide.
+: Omite las páginas para las que alguna de las categorías `PAGE_IS_*` seleccionadas no coincide.
 
 `category_anyof_mask`
 
-: Saltar páginas para las que no hay partidos de categoría `PAGE_IS_`***.
+: Omite las páginas para las que ninguna de las categorías `PAGE_IS_*` seleccionadas coincide.
 
 `return_mask`
 
-: `PAGE_IS_`*** categorías que se van a informar en `page_region`.
+: Categorías `PAGE_IS_*` que deben comunicarse en `page_region`.
 
 ## Valor de retorno
 
-En caso de error, -1 es devuelto, y `errno` se establece para indicar el error.
+En caso de error se devuelve -1 y se establece `errno` para indicar el error.
 
 ## Errores
 
-Los códigos de error pueden ser uno de, pero no se limitan a, los siguientes:
+Los códigos de error pueden ser, entre otros, los siguientes:
 
 `EINVAL`
 
-: Inválidos argumentos i.e., inválidos `size` del argumento, inválidos `flags`, inválidos `categories`, la dirección `start` no está alineada con `PAGE_SIZE`, o `vec_len` se especifica cuando `vec` es `NULL`.
+: Argumentos no válidos: por ejemplo, `size` del argumento no válido, `flags` no válidos, `categories` no válidas, la dirección `start` no está alineada con `PAGE_SIZE` o se especifica `vec_len` cuando `vec` es `NULL`.
 
 `EFAULT`
 
-: Invalid `arg` pointer, invalid `vec` pointer, o rango de dirección inválido especificado por `start` y `end`.
+: Puntero `arg` no válido, puntero `vec` no válido o rango de direcciones no válido especificado mediante `start` y `end`.
 
 `ENOMEM`
 
@@ -182,7 +182,7 @@ Los códigos de error pueden ser uno de, pero no se limitan a, los siguientes:
 
 `EINTR`
 
-: La señal fatal está pendiente.
+: Hay una señal fatal pendiente.
 
 ## Estándares
 

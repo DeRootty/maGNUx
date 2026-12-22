@@ -1,0 +1,46 @@
+{
+  "id": "CD-20261222-112",
+  "date": "2026-12-22",
+  "baseline_commit": "02d5bd0339c7490fdc921b7c83d532ecb5ed0b22",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 494,
+  "pending": 7,
+  "pages": [
+    {
+      "page": "PAGEMAP_SCAN",
+      "source_path": "man/man2const/PAGEMAP_SCAN.2const",
+      "source_sha256": "5512419abdbf983c1cbf8aecf5b719a3d231c2a812403ed3350b492b16a08f16",
+      "source_git_blob": "17ca0b7856a4b2719b455ddc42ef1928a9008e91",
+      "previous_sha256": "93500dae1bdd008993bb18ff0b760a70af3221d0246cd4b19d77937b7e8da5a6",
+      "previous_git_blob": "1b1783e248f278a1030bb40c6ea1193172205829",
+      "translation_sha256": "382a333b0e31972f5f7bb4686aaa83c80d2e0a79df7a5e0eeb0d1bd54acf80d4",
+      "translation_git_blob": "ffa0e7c74564cca70fcef83262781a70aab6f032",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "HISTORY",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "Supported page flags",
+        "Supported operations",
+        "The \\f[I]struct pm_scan_arg\\f[] argument"
+      ],
+      "source_pre_blocks": 6,
+      "translation_literal_blocks": 6,
+      "literal_blocks_check": "Los seis bloques, incluido uno vacío procedente del renderizado de la fuente, permanecen idénticos al borrador previo. Se contrastaron inclusiones, prototipo, las dos estructuras, sus doce y tres campos __u64 respectivamente. Se comprobó el orden de los siete PAGE_IS y dos PM_SCAN.",
+      "changed": true,
+      "correction_id": "CD-20261222-112-01",
+      "discrepancy": "El borrador confundía obtener y borrar indicadores con conseguir y descifrar, y la operación get con compra. Perdía la condición de respaldo por archivo de PAGE_IS_FILE, la protección contra escritura de PM_SCAN_WP_MATCHING, el identificador flags y, especialmente, la lógica de selección de category_mask y category_anyof_mask. Deformaba la descripción de los punteros y errores.",
+      "correction": "Se cotejaron las nueve secciones y tres subsecciones, la granularidad PAGE_SIZE, el requisito UFFD_FEATURE_WP_ASYNC y el registro en UFFDIO_REGISTER_MODE_WP para seguimiento de escritura. Se restituyeron los siete indicadores de página, dos operaciones adicionales y la obtención condicionada al búfer de salida. Se distinguieron los doce campos pm_scan_arg: tamaños, direcciones, terminación walk_end=end, salida, límite y las cuatro máscaras de categorías. En particular category_inverted selecciona coincidencia con 0, category_mask descarta si alguna categoría seleccionada no coincide, category_anyof_mask descarta si ninguna coincide y return_mask determina las categorías devueltas. Se preservaron el retorno en error, las cuatro entradas de errores, requisitos de alineación, historia Linux 6.7 y referencias.",
+      "source_discrepancies": "El original solo especifica el retorno -1 con errno en caso de error y no define aquí explícitamente el valor de éxito; no se añadió una interpretación no documentada. Se mantiene la expresión categories en EINVAL y la lista de indicadores de esta edición sin extrapolar a otras versiones. La admisión de cada operación y la lógica de selección no se probaron en ejecución en Linux 6.18.66."
+    }
+  ]
+}

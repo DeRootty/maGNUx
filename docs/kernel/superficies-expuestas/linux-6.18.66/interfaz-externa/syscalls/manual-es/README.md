@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (22-12-2026)** [493 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 8 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (22-12-2026)** [494 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 7 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -381,7 +381,7 @@
 | [NS_GET_NSTYPE.2const](NS_GET_NSTYPE.md) | [roff](original/NS_GET_NSTYPE.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [NS_GET_OWNER_UID.2const](NS_GET_OWNER_UID.md) | [roff](original/NS_GET_OWNER_UID.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [NS_GET_USERNS.2const](NS_GET_USERNS.md) | [roff](original/NS_GET_USERNS.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [PAGEMAP_SCAN.2const](PAGEMAP_SCAN.md) | [roff](original/PAGEMAP_SCAN.2const) | Borrador automático íntegro |
+| [PAGEMAP_SCAN.2const](PAGEMAP_SCAN.md) | [roff](original/PAGEMAP_SCAN.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [PR_CAP_AMBIENT_CLEAR_ALL.2const](PR_CAP_AMBIENT_CLEAR_ALL.md) | [roff](original/PR_CAP_AMBIENT_CLEAR_ALL.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [PR_CAP_AMBIENT_IS_SET.2const](PR_CAP_AMBIENT_IS_SET.md) | [roff](original/PR_CAP_AMBIENT_IS_SET.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [PR_CAP_AMBIENT_LOWER.2const](PR_CAP_AMBIENT_LOWER.md) | [roff](original/PR_CAP_AMBIENT_LOWER.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
