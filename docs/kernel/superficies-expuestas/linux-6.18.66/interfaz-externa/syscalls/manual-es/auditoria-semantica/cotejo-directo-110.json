@@ -1,0 +1,42 @@
+{
+  "id": "CD-20261222-110",
+  "date": "2026-12-22",
+  "baseline_commit": "e4f464c729717231dec3ad20f907a1f568d4dcd7",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 492,
+  "pending": 9,
+  "pages": [
+    {
+      "page": "file_attr",
+      "source_path": "man/man2type/file_attr.2type",
+      "source_sha256": "cbfe46d22b55213cd0db354143673a5983fe97c9afec22b55c5bfcba97475a21",
+      "source_git_blob": "bbe7b508f9a0db27f8aa4542cbfa8a4b1cf59ce9",
+      "previous_sha256": "e9584251211b086810cf0a8440ff3817d5f40b68ab9da3d3f91db9d59900b01d",
+      "previous_git_blob": "cacdfda41601a0c74860f9e1150131d50e889447",
+      "translation_sha256": "f5be294b4d35cf77fab093261f101da5f7ede79a58e57d26682ed4d33eb2b40c",
+      "translation_git_blob": "a7c900a73260788bcdb60ab1eb4413630257a259",
+      "sections": [
+        "NAME",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "HISTORY",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "Flags",
+        "Linux v6.17",
+        "Linux v7.2"
+      ],
+      "source_pre_blocks": 2,
+      "translation_literal_blocks": 2,
+      "literal_blocks_check": "Los dos bloques permanecen idénticos al borrador previo. Se contrastaron la inclusión, la estructura, los cinco campos y sus tipos y comentarios frente al roff. Se comprobó la igualdad exacta y el orden de los veinte identificadores FS_XFLAG.",
+      "changed": true,
+      "correction_id": "CD-20261222-110-01",
+      "discrepancy": "El borrador deformaba los conceptos de extensión de datos, sugerencia de tamaño de asignación, copia en escritura, número de extensiones de solo lectura y agrupación por identificador de proyecto. Traducía fs-verity como frivolidad y omitía que las comparaciones de nombres distinguen o no entre mayúsculas y minúsculas. Era impreciso en las escrituras, las opciones exclusivas de directorios y las condiciones de soporte.",
+      "correction": "Se cotejaron las cinco secciones y tres subsecciones, la estructura file_attr con sus cinco campos, la máscara FS_XFLAG_*, las sugerencias de tamaño en bytes, el campo fa_nextents de solo lectura rellenado por file_getattr e ignorado por file_setattr, las cuotas de proyecto y CoW. Se restituyeron los once indicadores generales, los cuatro exclusivos de directorios y cinco de solo lectura (incluidos DAX, filestream, fs-verity, CASEFOLD y CASENONPRESERVING), la advertencia de que no todos los sistemas de archivos admiten todos los indicadores, las versiones Linux v6.17 y v7.2 y las referencias.",
+      "source_discrepancies": "El original consigna la introducción de file_attr en Linux v6.17 y de FS_XFLAG_CASEFOLD y FS_XFLAG_CASENONPRESERVING en Linux v7.2; se conserva esta distinción y no se atribuyen los dos últimos indicadores a Linux v6.18.66. Se conserva el uso de tipos u64/u32 en la sinopsis sin convertirlo en una certificación de los encabezados de usuario de la versión objetivo. La disponibilidad por sistema de archivos y el comportamiento de cada indicador no se comprobaron en ejecución."
+    }
+  ]
+}

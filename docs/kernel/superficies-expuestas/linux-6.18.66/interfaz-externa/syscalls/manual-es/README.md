@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (22-12-2026)** [491 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 10 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (22-12-2026)** [492 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 9 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -509,7 +509,7 @@
 | [VFAT_IOCTL_READDIR_BOTH.2const](VFAT_IOCTL_READDIR_BOTH.md) | [roff](original/VFAT_IOCTL_READDIR_BOTH.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [dqblk.2type](dqblk.md) | [roff](original/dqblk.2type) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [dqinfo.2type](dqinfo.md) | [roff](original/dqinfo.2type) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [file_attr.2type](file_attr.md) | [roff](original/file_attr.2type) | Borrador automático íntegro |
+| [file_attr.2type](file_attr.md) | [roff](original/file_attr.2type) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [fs_disk_quota.2type](fs_disk_quota.md) | [roff](original/fs_disk_quota.2type) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [in_pktinfo.2type](in_pktinfo.md) | [roff](original/in_pktinfo.2type) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [ip_mreq_source.2type](ip_mreq_source.md) | [roff](original/ip_mreq_source.2type) | Cotejo directo completo por asistente; revisión humana pendiente |
