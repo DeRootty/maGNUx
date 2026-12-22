@@ -4,7 +4,7 @@
 
 **Edición no oficial, 17-12-2026.** Contiene todas las 260 páginas canónicas localizadas para el catálogo de syscalls x86 y las 241 adicionales a las que remiten las entradas de constantes/tipos. No se duplican páginas por aliases ni las siete traducciones previas. Las 494 páginas nuevas se incorporaron como traducciones automáticas de texto completo; su estado de cotejo actual figura abajo. Todas las páginas siguen pendientes de revisión humana; no se certifica su comportamiento ni que el manual de Linux abarque todas las interfaces del kernel.
 
-**Estado del cotejo (22-12-2026)** [494 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 7 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
+**Estado del cotejo (22-12-2026)** [495 de 501 páginas cotejadas directamente en su totalidad](auditoria-semantica/cotejo-directo.md). Quedan 6 pendientes de este nivel de cotejo. El [cribado anterior](auditoria-semantica/README.md) comparó automáticamente 501 páginas y documentó 206 pasajes corregidos en 104 páginas. Revisión humana y validación de ejecución pendientes.
 
 ## Páginas relacionadas con las syscalls (260)
 
@@ -483,7 +483,7 @@
 | [TCXONC.2const](TCXONC.md) | [roff](original/TCXONC.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [TIOCCONS.2const](TIOCCONS.md) | [roff](original/TIOCCONS.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [TIOCEXCL.2const](TIOCEXCL.md) | [roff](original/TIOCEXCL.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
-| [TIOCLINUX.2const](TIOCLINUX.md) | [roff](original/TIOCLINUX.2const) | Borrador íntegro; 1 pasaje corregido en cotejo parcial |
+| [TIOCLINUX.2const](TIOCLINUX.md) | [roff](original/TIOCLINUX.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [TIOCMSET.2const](TIOCMSET.md) | [roff](original/TIOCMSET.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [TIOCPKT.2const](TIOCPKT.md) | [roff](original/TIOCPKT.2const) | Cotejo directo completo por asistente; revisión humana pendiente |
 | [TIOCSCTTY.2const](TIOCSCTTY.md) | [roff](original/TIOCSCTTY.2const) | Cotejo directo completo por asistente; revisión humana pendiente |

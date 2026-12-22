@@ -1,0 +1,40 @@
+{
+  "id": "CD-20261222-113",
+  "date": "2026-12-22",
+  "baseline_commit": "af96313e7f8cfe1c6d384c74b702480068736979",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 495,
+  "pending": 6,
+  "pages": [
+    {
+      "page": "TIOCLINUX",
+      "source_path": "man/man2const/TIOCLINUX.2const",
+      "source_sha256": "66151aebae0eb13ce983e45add91be19675ffe132e24ab8edb2cafe37cd94ebf",
+      "source_git_blob": "65463d2bd002a1d6a067628bbdfe00bab7a1d716",
+      "previous_sha256": "ce59bd806c55f7c2cc15906cbbf13a402f15d9b27fe9d145b78eb61672fa2cd9",
+      "previous_git_blob": "ce4e167ec33aaa5d0ba5b16e787cca1c9187cdc0",
+      "translation_sha256": "4ff1bb13d5447135d6f18d26e5cf8f08c446bb3dbc0650a27e1f1b051f4a46de",
+      "translation_git_blob": "c1910719892359fa2ef125fe3ffb9fe1016c59e3",
+      "sections": [
+        "NAME",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "STANDARDS",
+        "SEE ALSO"
+      ],
+      "subsections": [],
+      "source_pre_blocks": 3,
+      "translation_literal_blocks": 3,
+      "literal_blocks_check": "Los tres bloques permanecen idénticos al borrador previo. Se contrastaron inclusiones, prototipo y estructura de selección frente al roff, normalizando espacios de presentación. Se comprobó el orden de los 19 subcódigos y se restauró literalmente la expresión C *(((int32_t *)&subcode) + 1) que estaba dañada fuera de los bloques.",
+      "changed": true,
+      "correction_id": "CD-20261222-113-01",
+      "discrepancy": "El borrador omitía la operación de volcado del subcódigo 0, confundía el resaltado de selección con un punto, el pegado de selección con sabores, el modo de ratón y sus teclas modificadoras con una modificación de información, y el apagado de la visualización con encender. Dañaba la expresión de C de TIOCL_SCROLLCONSOLE y traducía bracketed paste como pasta. Era impreciso en las rutas de dispositivos, permisos y coordenadas.",
+      "correction": "Se cotejaron los siete apartados, los diecinueve subcódigos, seis modos de selección, la estructura apuntada por argp, coordenadas y origen fila=columna=1, el permiso de superusuario o propietario del terminal, CAP_SYS_ADMIN desde Linux 6.7 para los cuatro modos indicados y los subcódigos PASTESEL y SELLOADLUT, y EINVAL al no habilitar notificación de ratón. Se restituyeron los subcódigos históricos 0, 1, 8, 9 y 16 con intervalos y dispositivos, la tabla 256 bits, shift_state, report_mouse, los tres modos VESA, la redirección de mensajes, los VT en primer plano, scroll, blank y unblank, el pegado entre delimitadores desde Linux 6.16, retornos y errores. Se mantuvo la sustancia del pasaje corregido anteriormente.",
+      "source_discrepancies": "La afirmación inicial sobre superusuario o propietario se conserva junto con las restricciones adicionales CAP_SYS_ADMIN de Linux 6.7, sin derivar una política de autorización vigente. Se conserva la advertencia histórica sobre apagado frecuente de monitores dentro del pasaje VESA y su versión, sin generalizarla a pantallas modernas. Se restaura literalmente la expresión de direccionamiento de lines que aparece en el roff, sin promoverla como código compilado ni inferir alineamiento/ABI. No se realizaron operaciones ioctl de consola ni se comprobó su comportamiento."
+    }
+  ]
+}
