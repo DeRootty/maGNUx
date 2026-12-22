@@ -1,0 +1,49 @@
+{
+  "id": "CD-20261222-106",
+  "date": "2026-12-22",
+  "baseline_commit": "b1571ca932f50f2bf38b3e9a3e9b06f77bd3d6fb",
+  "source_edition": "Linux man-pages 6.20",
+  "status": "Cotejo directo por asistente, revisión humana y ejecución pendientes",
+  "reviewed_in_batch": 1,
+  "reviewed": 488,
+  "pending": 13,
+  "pages": [
+    {
+      "page": "getcwd",
+      "source_path": "man/man3/getcwd.3",
+      "source_sha256": "e6c44ca98bc37cd5218c9605faef4be5afea8d379c028dd07dd1f130601e4620",
+      "source_git_blob": "4dffde609d2eaceaa771321f9a23d832e7b5578b",
+      "previous_sha256": "547e521a3fe96c4270f3a7f4fc69bd537b3988ad8722ecc18ffb17e1c0e37684",
+      "previous_git_blob": "d88e466a60dc1a61ad67bbaeedd1548623bbd6c5",
+      "translation_sha256": "f1e4ee7988a2a435e99729564aab147fa0d59ea0df7ea27c637bd652b83385f8",
+      "translation_git_blob": "65f6d30f3b01461616b3f56fc54f1f95cf76f267",
+      "sections": [
+        "NAME",
+        "LIBRARY",
+        "SYNOPSIS",
+        "DESCRIPTION",
+        "RETURN VALUE",
+        "ERRORS",
+        "ATTRIBUTES",
+        "VERSIONS",
+        "VERSIONS",
+        "STANDARDS",
+        "HISTORY",
+        "NOTES",
+        "BUGS",
+        "SEE ALSO"
+      ],
+      "subsections": [
+        "C library/kernel differences"
+      ],
+      "source_pre_blocks": 5,
+      "translation_literal_blocks": 5,
+      "literal_blocks_check": "Los cinco bloques permanecen idénticos al borrador previo. Se contrastaron la inclusión, los prototipos y las dos expresiones de requisitos de macros de glibc frente al roff, normalizando espacios y escapes de presentación. Se cotejaron las dos filas de atributos MT-Safe y MT-Safe env.",
+      "changed": true,
+      "correction_id": "CD-20261222-106-01",
+      "discrepancy": "El borrador deformaba los requisitos de macros de prueba de características, la terminación nula de la cadena, las reglas de asignación dinámica y liberación de memoria y el significado de PATH_MAX. Traducía EACCES como permiso de registro y ENOENT como directorio inconexo; deformaba la seguridad de hilos. Traducía la cadena literal (unreachable) de dos formas y omitía que cambiar el directorio a otro espacio de nombres de montaje puede provocar este caso, perdiendo una condición relevante para separar rutas y contextos.",
+      "correction": "Se cotejaron las catorce secciones, incluida la duplicación de VERSIONS, y la subsección de diferencias biblioteca/núcleo. Se precisó el byte nulo final en los límites, la distinción entre buf proporcionado y asignación dinámica de glibc, size=0, PWD correcto, free, ausencia de malloc en getwd, su obsolescencia y la dependencia de PATH_MAX del sistema de archivos. Se conservaron los retornos y las ocho entradas de error, los dos atributos, estándares e historia. Se restituyeron los límites PATH_MAX y tamaño de página anteriores a Linux 3.12, la alternativa de biblioteca, la cadena literal (unreachable), su introducción en Linux 2.6.36, las condiciones chroot y espacio de nombres de montaje, la comprobación de los caracteres iniciales '/' o '(' para datos no fiables, el cambio de glibc 2.27 a ENOENT, la consulta histórica de /proc/self/cwd, la condición EACCES y el uso alternativo de fchdir. Se conservó la sustancia del pasaje corregido anteriormente.",
+      "source_discrepancies": "Se conservan los dos encabezados VERSIONS del roff como dos secciones Versiones, y la notación de prototipo con declaración anticipada de size y [[deprecated]] tal como figura en la fuente; no se presenta la sinopsis como prueba de compilación. Se conserva la afirmación de retorno de buf incluso aunque el caso documentado anteriormente buf=NULL de glibc devuelve un puntero recién asignado; se distingue dicha extensión en Descripción. Se preservan las afirmaciones de la fuente sobre los límites, el prefijo (unreachable), las versiones y los comentarios históricos; no se comprobó el código ni el comportamiento de glibc o del núcleo."
+    }
+  ]
+}

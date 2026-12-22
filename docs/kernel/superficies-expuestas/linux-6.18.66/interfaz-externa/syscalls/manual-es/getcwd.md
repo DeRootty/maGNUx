@@ -2,7 +2,7 @@
 
 > [Índice de traducciones](README.md) · [Original roff de man-pages 6.20](original/getcwd.3) · [Fuentes](../fuentes-man-pages.md)
 
-**Traducción automática íntegra, provisional, sin revisión semántica humana.** 17-12-2026. Se tradujo el texto visible de la página completa; se conservan los bloques literales del original renderizado. Los identificadores y cifras protegidos se cotejaron automáticamente; la traducción puede contener errores de sentido y terminología. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original.
+**Cotejo directo completo por asistente, 22-12-2026 (CD-20261222-106). Revisión semántica humana pendiente.** Traducción inicial automática del 17-12-2026; cotejada y rectificada frente al original roff, conservando los bloques literales. No es documentación oficial ni una validación de comportamiento en el kernel v6.18.66. Para decisiones de autorización o ABI se debe contrastar el original. [Registro del cotejo](auditoria-semantica/cotejo-directo-106.md).
 
 Autoría: Copyright 1993, Thomas Koenig <ig25@rz.uni-karlsruhe.de>; Copyright, the authors of the Linux man-pages project. Licencia original: [Linux-man-pages-copyleft](licencias/Linux-man-pages-copyleft.txt)
 
@@ -10,7 +10,7 @@ Fuente exacta: `man/man3/getcwd.3`; SHA-256 `e6c44ca98bc37cd5218c9605faef4be5afe
 
 ## Nombre
 
-`getcwd, getwd, get_current_dir_name` - obtener el directorio de trabajo actual
+`getcwd, getwd, get_current_dir_name` — obtener el directorio de trabajo actual
 
 ## Biblioteca
 
@@ -32,7 +32,7 @@ char *get_current_dir_name(void);
 [[deprecated]] char *getwd(char buf[PATH_MAX]);
 ```
 
-Requisitos para el análisis de imágenes para el macro (ver `feature_test_macros(7)`):
+Requisitos de macros de prueba de características para glibc (véase `feature_test_macros(7)`):
 
 `get_current_dir_name()`:
 
@@ -62,33 +62,33 @@ Requisitos para el análisis de imágenes para el macro (ver `feature_test_macro
 
 ## Descripción
 
-Estas funciones devuelven una cadena delimitada con un nombre de ruta absoluto que es el directorio de trabajo actual del proceso invocante. El nombre de ruta se devuelve como resultado de la función y a través del argumento `buf`, si está presente.
+Estas funciones devuelven una cadena terminada en un byte nulo que contiene un nombre de ruta absoluto correspondiente al directorio de trabajo actual del proceso llamante. El nombre de ruta se devuelve como resultado de la función y a través del argumento `buf`, si está presente.
 
-La función `getcwd()` copia un nombre de ruta absoluto del directorio de trabajo actual al array apuntado por `buf`, que es de longitud `size`.
+La función `getcwd()` copia un nombre de ruta absoluto del directorio de trabajo actual al array al que apunta `buf`, cuya longitud es `size`.
 
-Si la longitud del nombre de ruta absoluto del directorio de trabajo actual, incluyendo el byte null terminante, supera `size` bytes, `NULL` es devuelto, y `errno` se establece a `ERANGE`; una aplicación debe verificar por este error, y asignar un búfer más grande si es necesario.
+Si la longitud del nombre de ruta absoluto del directorio de trabajo actual, incluido el byte nulo de terminación, supera `size` bytes, se devuelve `NULL` y se establece `errno` a `ERANGE`; una aplicación debe comprobar si se produce este error y asignar un búfer mayor si es necesario.
 
-Como extensión a la norma `POSIX.1`-2001, glibc's `getcwd()` asigna el búfer dinámicamente utilizando `malloc(3)` si `buf` es `NULL`. En este caso, el búfer asignado tiene la longitud `size` a menos que `size` sea cero, cuando `buf` se asigna lo más grande posible. El callador debe `free(3)` el búfer devuelto.
+Como extensión al estándar POSIX.1-2001, `getcwd()` de glibc asigna dinámicamente el búfer mediante `malloc(3)` si `buf` es `NULL`. En este caso, el búfer asignado tiene una longitud de `size` bytes, salvo si `size` es cero, en cuyo caso se asigna un búfer tan grande como sea necesario. El llamante debe liberar el búfer devuelto mediante `free(3)`.
 
-`get_current_dir_name()` `malloc(3)` un array lo suficientemente grande como para mantener el nombre de ruta absoluto del directorio de trabajo actual. Si se establece la variable de entorno `PWD`, y su valor es correcto, entonces ese valor será devuelto. El callador debe `free(3)` el búfer devuelto.
+`get_current_dir_name()` asigna mediante `malloc(3)` un array suficientemente grande para contener el nombre de ruta absoluto del directorio de trabajo actual. Si la variable de entorno `PWD` está establecida y su valor es correcto, se devuelve dicho valor. El llamante debe liberar el búfer devuelto mediante `free(3)`.
 
-`getwd()` no `malloc(3)` cualquier memoria. El argumento `buf` debe ser un puntero a un array al menos `PATH_MAX` bytes long. Si la longitud del nombre de ruta absoluto del directorio de trabajo actual, incluyendo el byte de null terminante, excede `PATH_MAX` bytes, `NULL` es devuelto, y `errno` se establece a `ENAMETOOLONG`. (Nota que en algunos sistemas no sea constante `PATH_MAX` Además, su valor puede depender del sistema de archivos, véase `pathconf(3)`.) Por razones de portabilidad y seguridad, el uso de `getwd()` es deprecado.
+`getwd()` no asigna memoria mediante `malloc(3)`. El argumento `buf` debe ser un puntero a un array de al menos `PATH_MAX` bytes de longitud. Si la longitud del nombre de ruta absoluto del directorio de trabajo actual, incluido el byte nulo de terminación, excede `PATH_MAX` bytes, se devuelve `NULL` y se establece `errno` a `ENAMETOOLONG`. (Nótese que, en algunos sistemas, `PATH_MAX` puede no ser una constante en tiempo de compilación; además, su valor puede depender del sistema de archivos, véase `pathconf(3)`). Por razones de portabilidad y seguridad, el uso de `getwd()` está obsoleto.
 
 ## Valor de retorno
 
-En caso de éxito, estas funciones devuelven un puntero a una cadena que contiene el nombre de ruta del directorio de trabajo actual. En el caso de `getcwd()` y `getwd()` este es el mismo valor que `buf`.
+En caso de éxito, estas funciones devuelven un puntero a una cadena que contiene el nombre de ruta del directorio de trabajo actual. En el caso de `getcwd()` y `getwd()`, este valor es el mismo que `buf`.
 
-Al fallar, estas funciones devuelven `NULL`, y `errno` se establece para indicar el error. El contenido del array apuntado por `buf` no se define en error.
+En caso de fallo, estas funciones devuelven `NULL` y se establece `errno` para indicar el error. El contenido del array al que apunta `buf` queda indefinido en caso de error.
 
 ## Errores
 
 `EACCES`
 
-: Se denegaba la autorización para leer o registrar un componente del nombre de archivo.
+: Se denegó el permiso para leer o buscar un componente del nombre de archivo.
 
 `EFAULT`
 
-: `buf` apunta a una mala dirección.
+: `buf` apunta a una dirección no válida.
 
 `EINVAL`
 
@@ -100,53 +100,52 @@ Al fallar, estas funciones devuelven `NULL`, y `errno` se establece para indicar
 
 `ENAMETOOLONG`
 
-: `getwd()`: El tamaño de la cadena de nombre de ruta absoluta de null-terminated supera `PATH_MAX` bytes.
+: `getwd()`: el tamaño de la cadena terminada en un byte nulo que contiene el nombre de ruta absoluto excede `PATH_MAX` bytes.
 
 `ENOENT`
 
-: El directorio de trabajo actual ha sido inconexo.
+: El directorio de trabajo actual ha sido desenlazado (se ha eliminado su entrada de directorio).
 
 `ENOMEM`
 
-: Fuera de memoria.
+: Memoria insuficiente.
 
 `ERANGE`
 
-: El argumento `size` es menos que la longitud del nombre de ruta absoluto del directorio de trabajo, incluyendo el byte null final. Necesita asignar un array más grande y probar de nuevo.
+: El argumento `size` es menor que la longitud del nombre de ruta absoluto del directorio de trabajo, incluido el byte nulo de terminación. Es necesario asignar un array mayor e intentarlo de nuevo.
 
 ## Atributos
 
 Para una explicación de los términos utilizados en esta sección, véase `attributes(7)`.
 
-|  |  |  |
-| --- | --- | --- |
-| `Interface` | `Attribute` | `Value` |
-| getcwd (), getwd () | Seguridad de los panes | MT-Safe |
-| `get_current_dir_name` () | Seguridad de los panes | MT-Safe env |
+| Interfaz | Atributo | Valor |
+|---|---|---|
+| `getcwd()`, `getwd()` | Seguridad en presencia de hilos | MT-Safe |
+| `get_current_dir_name()` | Seguridad en presencia de hilos | MT-Safe env |
 
 ## Versiones
 
-`POSIX.1`-2001 deja el comportamiento de `getcwd()` no especificado si `buf` es `NULL`.
+POSIX.1-2001 deja sin especificar el comportamiento de `getcwd()` si `buf` es `NULL`.
 
-`POSIX.1`-2001 no define ningún error para `getwd()`.
+POSIX.1-2001 no define ningún error para `getwd()`.
 
 ## Versiones
 
-### Diferencias de biblioteca/canal C
+### Diferencias entre la biblioteca C y el núcleo
 
-En Linux, el kernel proporciona una llamada al sistema `getcwd()` que las funciones descritas en esta página utilizarán cuando sea posible. La llamada al sistema recibe los mismos argumentos que la función de biblioteca homónima, pero puede devolver como máximo `PATH_MAX` bytes. (Antes de Linux 3.12, el límite de longitud de ruta devuelta era el tamaño de página del sistema. En muchas arquitecturas, tanto `PATH_MAX` como el tamaño de página del sistema son de 4096 bytes, pero en algunas el tamaño de página es mayor.) Si la ruta del directorio de trabajo actual supera este límite, la llamada al sistema falla con `ENAMETOOLONG`. En ese caso, las funciones de biblioteca recurren a una implementación alternativa, más lenta, que devuelve la ruta completa.
+En Linux, el núcleo proporciona una llamada al sistema `getcwd()`, que las funciones descritas en esta página utilizarán cuando sea posible. La llamada al sistema recibe los mismos argumentos que la función de biblioteca homónima, pero está limitada a devolver como máximo `PATH_MAX` bytes. (Antes de Linux 3.12, el límite de tamaño del nombre de ruta devuelto era el tamaño de página del sistema. En muchas arquitecturas, tanto `PATH_MAX` como el tamaño de página del sistema son de 4096 bytes, pero unas pocas arquitecturas tienen un tamaño de página mayor). Si la longitud del nombre de ruta del directorio de trabajo actual supera este límite, la llamada al sistema falla con el error `ENAMETOOLONG`. En este caso, las funciones de biblioteca recurren a una implementación alternativa (más lenta) que devuelve el nombre de ruta completo.
 
-Tras un cambio en Linux 2.6.36, el nombre de ruta devuelto por la llamada al sistema `getcwd()` se prefijará con la cadena "(inalcanzable)" si el directorio actual no está por debajo del directorio raíz del proceso actual (por ejemplo, porque el proceso establece una nueva raíz del sistema de archivos utilizando `chroot(2)` sin cambiar su directorio actual en la nueva raíz). Tal comportamiento también puede ser causado por un usuario no privilegiado al cambiar el directorio actual. Al tratar los nombres de las fuentes no confiadas, los calladores de las funciones descritas en esta página (antes de glibc 2.27) o la llamada al sistema cruda `getcwd()` deben considerar comprobar si el nombre de ruta devuelto comienza con '/' o '(' para evitar malinterpretar un camino inalcanzable como un nombre de ruta relativo.
+Tras un cambio en Linux 2.6.36, se antepone la cadena literal `(unreachable)` al nombre de ruta devuelto por la llamada al sistema `getcwd()` si el directorio actual no está por debajo del directorio raíz del proceso actual (por ejemplo, porque el proceso estableció una nueva raíz del sistema de archivos mediante `chroot(2)` sin cambiar su directorio actual a un directorio de la nueva raíz). Este comportamiento también puede ser provocado por un usuario sin privilegios al cambiar el directorio actual a otro espacio de nombres de montaje. Al tratar con nombres de ruta de fuentes no fiables, los llamantes de las funciones descritas en esta página (antes de glibc 2.27) o de la llamada al sistema `getcwd()` directa deberían considerar comprobar si el nombre de ruta devuelto empieza por `/` o por `(`, para evitar interpretar erróneamente una ruta inalcanzable como un nombre de ruta relativo.
 
 ## Estándares
 
 `getcwd()`
 
-: `POSIX.1`-2008.
+: POSIX.1-2008.
 
 `get_current_dir_name()`
 
-: `GNU`.
+: GNU.
 
 `getwd()`
 
@@ -156,21 +155,21 @@ Tras un cambio en Linux 2.6.36, el nombre de ruta devuelto por la llamada al sis
 
 `getcwd()`
 
-: `POSIX.1`-2001.
+: POSIX.1-2001.
 
 `getwd()`
 
-: `POSIX.1`-2001, pero marcado `LEGACY`. Removido en `POSIX.1`-2008. Usar `getcwd()` en lugar.
+: POSIX.1-2001, pero marcado como LEGACY (heredado). Eliminado en POSIX.1-2008. Úsese `getcwd()` en su lugar.
 
-Bajo Linux, estas funciones hacen uso de la llamada al sistema `getcwd()` (disponible desde Linux 2.1.92). En sistemas antiguos se preguntarían `/proc/self/cwd`. Si tanto el sistema llama y proc filesystem falta, se llama una implementación genérica. Sólo en ese caso pueden estas llamadas fallar bajo Linux con `EACCES`.
+En Linux, estas funciones utilizan la llamada al sistema `getcwd()` (disponible desde Linux 2.1.92). En sistemas más antiguos consultaban `/proc/self/cwd`. Si faltan tanto la llamada al sistema como el sistema de archivos proc, se recurre a una implementación genérica. Solo en ese caso pueden fallar estas llamadas en Linux con `EACCES`.
 
 ## Notas
 
-Estas funciones se utilizan a menudo para guardar la ubicación del directorio de trabajo actual con el propósito de volver a él más tarde. Abrir el directorio actual (".) y llamar a `fchdir(2)` para regresar es generalmente una alternativa más rápida y confiable cuando hay suficientes descriptores de archivos disponibles, especialmente en plataformas distintas de Linux.
+Estas funciones se utilizan a menudo para guardar la ubicación del directorio de trabajo actual con el fin de volver a él más tarde. Abrir el directorio actual (`.`) y llamar a `fchdir(2)` para regresar suele ser una alternativa más rápida y fiable cuando se dispone de suficientes descriptores de archivo, especialmente en plataformas distintas de Linux.
 
 ## Fallos
 
-Desde el cambio Linux 2.6.36 que agregó "(no alcanzable)" en las circunstancias descritas anteriormente, la implementación glibc de `getcwd()` no se ha ajustado a `POSIX` y devuelto un nombre relativo cuando el contrato `API` requiere un nombre de ruta absoluto. Con glibc 2.27 en adelante esto es corregido; llamar a `getcwd()` de tal nombre de ruta ahora resultará en fracaso con `ENOENT`.
+Desde el cambio de Linux 2.6.36 que añadió `(unreachable)` en las circunstancias descritas anteriormente, la implementación de `getcwd()` de glibc incumplía POSIX y devolvía un nombre de ruta relativo cuando el contrato de la API exigía un nombre de ruta absoluto. A partir de glibc 2.27 se corrige este problema; llamar a `getcwd()` desde una ruta de ese tipo ahora da lugar a un fallo con `ENOENT`.
 
 ## Véase también
 
