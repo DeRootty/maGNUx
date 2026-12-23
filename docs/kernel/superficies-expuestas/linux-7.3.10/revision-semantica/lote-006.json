@@ -1,0 +1,536 @@
+{
+  "lote": "006",
+  "fecha": "2026-12-23",
+  "base": {
+    "tag": "v6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+  },
+  "destino": {
+    "tag": "v7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "estado": "revision_estatica_focalizada",
+  "alcance": "FUSE 7.46 y bufpool/zero-copy; Btrfs REMAP_TREE y formato persistente; F2FS alias y operaciones de nombres; XFS healthmon, verify media, RTGROUP_GEOMETRY",
+  "pruebas_ejecutadas": false,
+  "fuentes_consultadas": [
+    {
+      "path": "fs/fuse/dev.c",
+      "base_blob": "56bc4381c287438c1e30d3fd989f616997ff9b58",
+      "target_blob": "115841edb11f1262afd5a6ef273006c9a3e6e091",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/fuse/dev.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/fuse/dev.c"
+    },
+    {
+      "path": "fs/fuse/dev_uring.c",
+      "base_blob": "b52d5c2bd4e429c6870dfb9b9f07397ce593b2ea",
+      "target_blob": "c6dd420c4034a6b7281af8a492ee13c6e1162476",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/fuse/dev_uring.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/fuse/dev_uring.c"
+    },
+    {
+      "path": "fs/xfs/xfs_ioctl.c",
+      "base_blob": "7084311ace79992881a5ba23ed55fbe08005749e",
+      "target_blob": "96ca3e480cb9fe5902acb5085ec2346b0bd56d61",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/xfs/xfs_ioctl.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/xfs/xfs_ioctl.c"
+    },
+    {
+      "path": "include/uapi/linux/fuse.h",
+      "base_blob": "c13e1f9a2f12bd39f535188cb5466688eba42263",
+      "target_blob": "7435e09c87fee0a71cc694f9ab484a3c74f95282",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/fuse.h",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/fuse.h"
+    },
+    {
+      "path": "include/uapi/linux/f2fs.h",
+      "base_blob": "795e262583552d2cfb4b5bd9767b3e31672c3e65",
+      "target_blob": "4409ada2fecb102cda2bc8821a53aec547b403c6",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/f2fs.h",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/f2fs.h"
+    },
+    {
+      "path": "fs/fuse/inode.c",
+      "base_blob": "091a375c32a8dcaba370fa58884092feb341975a",
+      "target_blob": "e9552be3637bc95adaa28815056466f21b675f56",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/fuse/inode.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/fuse/inode.c"
+    },
+    {
+      "path": "fs/xfs/libxfs/xfs_fs.h",
+      "base_blob": "12463ba766da053530e19b34c6a8344c67da3cd8",
+      "target_blob": "185f09f327c00c33fbb58aee03770107d31cb028",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/xfs/libxfs/xfs_fs.h",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/xfs/libxfs/xfs_fs.h"
+    },
+    {
+      "path": "fs/fuse/fuse_i.h",
+      "base_blob": "7d26159af4059ad598f1ddd2907c59585c3267b6",
+      "target_blob": "5f8616c9eceeeb023ddac5b4edfa28b6c9647743",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/fuse/fuse_i.h",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/fuse/fuse_i.h"
+    },
+    {
+      "path": "fs/btrfs/ioctl.c",
+      "base_blob": "84305ed0dc70e95781177d7aec7230d31e53ea60",
+      "target_blob": "37ffee9c06bd9356ea53a507c2103db2392b4e4e",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/btrfs/ioctl.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/btrfs/ioctl.c"
+    },
+    {
+      "path": "fs/btrfs/volumes.c",
+      "base_blob": "3aa2f327ed7e64562e1062beb25b3053ac4068c2",
+      "target_blob": "f2c3ebbe5cab7780ba65bdae304134b018b668d8",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/btrfs/volumes.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/btrfs/volumes.c"
+    },
+    {
+      "path": "fs/f2fs/super.c",
+      "base_blob": "65ae5989a38cd7b0340fed2ee545f312824520db",
+      "target_blob": "c422a0d15260c013acb54484bd9ee1bb18c8b054",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/f2fs/super.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/f2fs/super.c"
+    },
+    {
+      "path": "fs/xfs/xfs_verify_media.c",
+      "base_blob": null,
+      "target_blob": "b75c81f8fcc037aeefa287db47ac3e851919f123",
+      "base_url": null,
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/xfs/xfs_verify_media.c"
+    },
+    {
+      "path": "include/uapi/linux/btrfs_tree.h",
+      "base_blob": "fc29d273845d8406cec45ffb4eaba284f1016c50",
+      "target_blob": "cc3b9f7dccafa28eec9b29f2b90ada75464a0df6",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/btrfs_tree.h",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/btrfs_tree.h"
+    },
+    {
+      "path": "fs/btrfs/fs.h",
+      "base_blob": "8687cf6952d00a6a6c96fea87c2db465d30fd00f",
+      "target_blob": "10e15a319b93de61f5eeaf775bd22876c0a2d8ec",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/btrfs/fs.h",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/btrfs/fs.h"
+    },
+    {
+      "path": "fs/xfs/xfs_healthmon.c",
+      "base_blob": null,
+      "target_blob": "05d6f0494139dfa0f9a32fb66b8e51367bcb8ca6",
+      "base_url": null,
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/xfs/xfs_healthmon.c"
+    },
+    {
+      "path": "fs/f2fs/file.c",
+      "base_blob": "d6798d795e3d3865f16944190ba57b9517cfed9e",
+      "target_blob": "c477e6d15314500b4bbdca845f13e83d1e3fcf73",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/f2fs/file.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/f2fs/file.c"
+    },
+    {
+      "path": "fs/btrfs/super.c",
+      "base_blob": "61a0575fd162aef7d18f7b178ff35dd0cf3bb9d1",
+      "target_blob": "2c9b29aa59a2e477e5be2345b8e52078d1c7028a",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/btrfs/super.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/btrfs/super.c"
+    },
+    {
+      "path": "include/uapi/linux/btrfs.h",
+      "base_blob": "fb89c5c37eb045f3c8b726db13ca13bac5eb6e29",
+      "target_blob": "0a13baf3d8d1446d5a51a9cfecd8087e8ce3d2da",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/btrfs.h",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/btrfs.h"
+    },
+    {
+      "path": "fs/f2fs/f2fs.h",
+      "base_blob": "82c3c4ebcb3e672fdaaa79120fd07ea634259513",
+      "target_blob": "f0024647153ddbb4d3420aed61f4cac6b7e61eb9",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/f2fs/f2fs.h",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/f2fs/f2fs.h"
+    },
+    {
+      "path": "fs/fuse/file.c",
+      "base_blob": "238de178611b690e80181d9d410cbd87322d0707",
+      "target_blob": "0e8858ceafbf86561eacc194075576bf65317539",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/fuse/file.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/fuse/file.c"
+    },
+    {
+      "path": "fs/xfs/xfs_healthmon.h",
+      "base_blob": null,
+      "target_blob": "fa3deb187a2b313b1f062b7a6fea6ea23bfb1e02",
+      "base_url": null,
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/xfs/xfs_healthmon.h"
+    },
+    {
+      "path": "fs/btrfs/ctree.h",
+      "base_blob": "5e5856bd84d1fcd38c77ae4585fcca76f0639f91",
+      "target_blob": "00d4c4184e76af8781867ad4c59bc1338c78dcc6",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/btrfs/ctree.h",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/btrfs/ctree.h"
+    },
+    {
+      "path": "fs/btrfs/Kconfig",
+      "base_blob": "4438637c8900cdfe64d6d00404d547785930639e",
+      "target_blob": "4b10d78ed99b1639904cf4b98d2f8ee81b706c3f",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/btrfs/Kconfig",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/btrfs/Kconfig"
+    },
+    {
+      "path": "fs/xfs/xfs_verify_media.h",
+      "base_blob": null,
+      "target_blob": "dc6eee9c88636b147bdf0cc3bb436391fa0255b3",
+      "base_url": null,
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/xfs/xfs_verify_media.h"
+    },
+    {
+      "path": "fs/btrfs/tree-checker.c",
+      "base_blob": "baaca330e5dba83f406eed41a1239f0de6349370",
+      "target_blob": "4b1e47173c637c20c1ad9caca4968baf9eb19fd7",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/btrfs/tree-checker.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/btrfs/tree-checker.c"
+    },
+    {
+      "path": "include/linux/f2fs_fs.h",
+      "base_blob": "81c309b27467e99159d75b3ee9ded49e3d514089",
+      "target_blob": "bb2b6cd5d5070e9daebc550c09f8600e0fdd9ee4",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/f2fs_fs.h",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/linux/f2fs_fs.h"
+    },
+    {
+      "path": "fs/xfs/Kconfig",
+      "base_blob": "b99da294e9a310a3612e9f142b66c67b7a15f472",
+      "target_blob": "b99da294e9a310a3612e9f142b66c67b7a15f472",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/xfs/Kconfig",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/xfs/Kconfig"
+    },
+    {
+      "path": "fs/f2fs/data.c",
+      "base_blob": "868af1675510943dab318eb882cdd63f01b5377b",
+      "target_blob": "e0abc159b796cd15b02fb0f827c8ac833ad2f72e",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/f2fs/data.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/f2fs/data.c"
+    },
+    {
+      "path": "fs/fuse/Kconfig",
+      "base_blob": "3a4ae632c94aa8b6f57f8a3dd08fe70f1573c846",
+      "target_blob": "3a4ae632c94aa8b6f57f8a3dd08fe70f1573c846",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/fuse/Kconfig",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/fuse/Kconfig"
+    },
+    {
+      "path": "fs/btrfs/sysfs.c",
+      "base_blob": "204edb659304bb1742d2b6ddfe1831a483a0b742",
+      "target_blob": "71b1ec6c06433b8ecfaf4ac03e9e71b60bd1cfeb",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/btrfs/sysfs.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/btrfs/sysfs.c"
+    },
+    {
+      "path": "fs/btrfs/relocation.c",
+      "base_blob": "fcb0ab937de5c568f0cdd6089874c26cbbe32e7a",
+      "target_blob": "da54db75e7a9b9d90cbc03fbf6a5f68c3675924d",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/btrfs/relocation.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/btrfs/relocation.c"
+    },
+    {
+      "path": "fs/f2fs/namei.c",
+      "base_blob": "2e5085d199b2d772ef333f78b26300525516e4f9",
+      "target_blob": "ff86ee07290d1802bb89e88543fecee5336f3891",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/f2fs/namei.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/f2fs/namei.c"
+    },
+    {
+      "path": "fs/btrfs/disk-io.c",
+      "base_blob": "08680c2511e3ae7cf6adfe1d7d6be1891f2eaa7e",
+      "target_blob": "bbea7253fa2b060e22fbce505495981c0ef6abff",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/btrfs/disk-io.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/btrfs/disk-io.c"
+    },
+    {
+      "path": "fs/xfs/Makefile",
+      "base_blob": "5bf501cf827172f836f718faafc1695ec8ecb979",
+      "target_blob": "399a207f2d0e7117c7e22def7c7bee6a6226b921",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/xfs/Makefile",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/xfs/Makefile"
+    },
+    {
+      "path": "fs/f2fs/segment.c",
+      "base_blob": "1097e688d165f5148b54081d8465b273718b2717",
+      "target_blob": "c1d78939ce845f0dfdfbce9d8431d178d68578b4",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/f2fs/segment.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/f2fs/segment.c"
+    },
+    {
+      "path": "fs/fuse/Makefile",
+      "base_blob": "22ad9538dfc4b80c6d9b52235bdfead6a6567ae4",
+      "target_blob": "245e67852b03e8c8e76a23c86ae75e2c0ac185b3",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/fuse/Makefile",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/fuse/Makefile"
+    },
+    {
+      "path": "fs/btrfs/bio.c",
+      "base_blob": "48fc3200966093b01a8e3a81f7950ea73b3aa89e",
+      "target_blob": "068df493179702df9728e64a502c3250e22d1a25",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/btrfs/bio.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/btrfs/bio.c"
+    },
+    {
+      "path": "fs/xfs/libxfs/xfs_rtgroup.c",
+      "base_blob": "9186c58e83d50c0ab80f1e850d2114e0715075e5",
+      "target_blob": "fe7222bbe449d989ef58ebf9fb820f5cd0210b09",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/xfs/libxfs/xfs_rtgroup.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/xfs/libxfs/xfs_rtgroup.c"
+    },
+    {
+      "path": "fs/btrfs/extent-tree.c",
+      "base_blob": "2f207bca62720083c6733af99425333e7288bf05",
+      "target_blob": "aa423c690af2a2311a5f4a0f569a91fbab5acc9f",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/btrfs/extent-tree.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/btrfs/extent-tree.c"
+    },
+    {
+      "path": "fs/btrfs/block-group.c",
+      "base_blob": "3d23bf6340b61d934e8070a4d7a55c865d6a0dd5",
+      "target_blob": "483a309255758920695bafec226d6a85895bb4ef",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/btrfs/block-group.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/btrfs/block-group.c"
+    }
+  ],
+  "notas_fuentes": "null significa blob no obtenido; consulta selectiva de funciones y cabeceras. No se incluye ruta sin blob obtenido en ambos lados.",
+  "man_pages": {
+    "base": "6.20",
+    "destino": "6.21",
+    "seleccion_documental": 501,
+    "relacionadas": [
+      {
+        "path": "man/man2/fcntl.2",
+        "translation": "fcntl.md",
+        "old_sha256": "b3e3b0d231a19c02c83a274287826e6c4f591df33ecf96ee0c2c64403e9c0be7",
+        "new_sha256": "71cdcea55575846c987ad5af326a06842d622a63af4cb7722049c5e0a5839045",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/fsync.2",
+        "translation": "fsync.md",
+        "old_sha256": "1fca7b666dfb1bc4b840a5d1b36f010602abd2ad644b450c96cbaabf2461f5fb",
+        "new_sha256": "1fca7b666dfb1bc4b840a5d1b36f010602abd2ad644b450c96cbaabf2461f5fb",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/ioctl.2",
+        "translation": "ioctl.md",
+        "old_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "new_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC"
+      },
+      {
+        "path": "man/man2/link.2",
+        "translation": "link.md",
+        "old_sha256": "6ce7a25af4baf728f554a0d6e711600ec5f0946a5068c8f2116e2013f2397885",
+        "new_sha256": "6ce7a25af4baf728f554a0d6e711600ec5f0946a5068c8f2116e2013f2397885",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/mount.2",
+        "translation": "mount.md",
+        "old_sha256": "82dc601c7dbad7a6a7c242c9347ea955a72d49095eb6e89794ed0956aa61535f",
+        "new_sha256": "2a4be22e424e63704097a68574ac076e94314c3f179199f8e1b9680613cbc63a",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/open.2",
+        "translation": "open.md",
+        "old_sha256": "145a6f784af3c7dbeb92dd3905e8f2bd202a456d3d0207b8705e5d4a6c7d591e",
+        "new_sha256": "79370d9a92723f1ef29f4163e94ed35a49fb1db722a02e6e912347b830d66956",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/poll.2",
+        "translation": "poll.md",
+        "old_sha256": "5b25095965996ebe6d115af4d4086892bd1774a0dc3215fa223630359b081b57",
+        "new_sha256": "d6e65ced5ca8dbdb41b1ee0cb546b3821993913dcbc7213fc32bfe2c0040863f",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/read.2",
+        "translation": "read.md",
+        "old_sha256": "338ffacab563d4ba3b5a13918a108bc564f8d285d7a06eca15e487447202d697",
+        "new_sha256": "8b97a7009d27f23b331d7d46c15fffbcacd660ccb11f802b8ab1d89552e6d4dc",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/readv.2",
+        "translation": "readv.md",
+        "old_sha256": "c993221abe0100b8bf5c8efb56f5653da60285999e2a1d9c0b89f28dfc9ca143",
+        "new_sha256": "c993221abe0100b8bf5c8efb56f5653da60285999e2a1d9c0b89f28dfc9ca143",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/rename.2",
+        "translation": "rename.md",
+        "old_sha256": "2beca89b19e83b775a5909395c1010265d5526a6faf81e6861f15588a52a9eaf",
+        "new_sha256": "db68f0b057994e455001ea063a01e2325eefc6eb408e840058adce7c3eeeb4fd",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/statfs.2",
+        "translation": "statfs.md",
+        "old_sha256": "174521dd80181470d752bde78d77dcc98f1bd5a478ef3f90ef1003e92ebbcaec",
+        "new_sha256": "174521dd80181470d752bde78d77dcc98f1bd5a478ef3f90ef1003e92ebbcaec",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/unlink.2",
+        "translation": "unlink.md",
+        "old_sha256": "99089395fe07d8ea02de93c43dd080761bb0b9adcc9d6277081c2d4c5eb88230",
+        "new_sha256": "99089395fe07d8ea02de93c43dd080761bb0b9adcc9d6277081c2d4c5eb88230",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/write.2",
+        "translation": "write.md",
+        "old_sha256": "4bec21b46f12e201aa448bd637bdd2301f3a9a687462c21c6647e5a3c138e4d0",
+        "new_sha256": "ee1deb458d54a57ea5f0ad0b3e6ff734d05fc5030c340b374e89bb5aec2f496a",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      }
+    ],
+    "estado": "cribado_hash_no_revision_textual"
+  },
+  "hallazgos": [
+    {
+      "interfaz": "FUSE",
+      "estado": "cambio de protocolo y layout confirmado",
+      "detalle": "7.45 a 7.46; READ_ONCE de índice adicional en REGISTER, compatibilidad de binarios históricos pendiente de prueba"
+    },
+    {
+      "interfaz": "BTRFS",
+      "estado": "incompatibilidad persistente condicional confirmada estáticamente",
+      "detalle": "REMAP_TREE bit 17; solo CONFIG_BTRFS_EXPERIMENTAL en destino; montaje de base rechaza bit desconocido"
+    },
+    {
+      "interfaz": "F2FS",
+      "estado": "denegaciones específicas de nombres confirmadas",
+      "detalle": "link/unlink/rename/exchange de alias comprueban marca y retornan EPERM"
+    },
+    {
+      "interfaz": "XFS",
+      "estado": "contrato de descriptor y progreso parcial confirmado",
+      "detalle": "HEALTH_MONITOR retorna fd; VERIFY_MEDIA puede retornar 0 con rango incompleto"
+    }
+  ],
+  "pendiente": [
+    "Pruebas de ejecución con kernels configurados y herramientas fijadas",
+    "Cobertura restante de FS, dispositivos y memoria",
+    "Revisión de traducciones",
+    "Revisión humana"
+  ]
+}

@@ -31,6 +31,8 @@
 
 - Lote 005: [dispositivos de bloques](revision-semantica/almacenamiento-bloques.md), [atributos, cierre forzado y consultas Btrfs](revision-semantica/atributos-y-fs.md), [memoria y NUMA](revision-semantica/memoria.md) y [cruce con man-pages](revision-semantica/man-pages-lote-005.md). Se identifican diferencias de PAGE_IS_WRITTEN, get_mempolicy y dos aspectos de contrato/compatibilidad de bloque que requieren prueba.
 
+- Lote 006: [FUSE 7.46](revision-semantica/fuse.md), [Btrfs REMAP_TREE](revision-semantica/btrfs-remap.md), [F2FS alias](revision-semantica/f2fs-alias.md), [XFS salud y medios](revision-semantica/xfs-salud.md) y [cruce con man-pages](revision-semantica/man-pages-lote-006.md). Se distingue incompatibilidad persistente condicional de la compatibilidad de syscall.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.
