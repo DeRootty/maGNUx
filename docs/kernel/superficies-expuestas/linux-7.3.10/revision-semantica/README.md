@@ -20,7 +20,11 @@ Los lotes fijan evidencia de las dos revisiones exactas del kernel. Se mantienen
 | 004 | [io_uring: formatos SQE, rewind, timeout, socket y bucle BPF](io-uring.md) | Cambios confirmados; pruebas y cobertura exhaustiva pendientes |
 | 004 | [io_uring: restricciones de anillo/tarea y filtros BPF](io-uring-restricciones.md) | Cambio semántico de lista clásica confirmado; pruebas pendientes |
 | 004 | [ZCRX: cabecera, registro, control, eventos y consultas](io-uring-zcrx.md) | Cambios confirmados; pruebas por hardware y ABI pendientes |
+| 005 | [Dispositivos de bloques: zonas, trazas, uring_cmd](almacenamiento-bloques.md) | Cambios confirmados; dos diferencias de contrato/compat pendientes de prueba |
+| 005 | [Atributos, cierre forzado y consultas Btrfs](atributos-y-fs.md) | Cambios confirmados; matriz por FS y pruebas pendientes |
+| 005 | [Memoria: userfaultfd, PAGEMAP_SCAN, NUMA y mseal](memoria.md) | Cambios semánticos confirmados; pruebas y cobertura exhaustiva pendientes |
+| 005 | [Cruce con man-pages](man-pages-lote-005.md) | Cribado por hash; revisión textual pendiente |
 
-[Manifiesto de evidencia del lote 004](lote-004.json) · [Manifiesto de evidencia del lote 003](lote-003.json) · [Manifiesto de evidencia del lote 002](lote-002.json) · [Manifiesto de evidencia del lote 001](lote-001.json).
+[Manifiesto de evidencia del lote 005](lote-005.json) · [Manifiesto de evidencia del lote 004](lote-004.json) · [Manifiesto de evidencia del lote 003](lote-003.json) · [Manifiesto de evidencia del lote 002](lote-002.json) · [Manifiesto de evidencia del lote 001](lote-001.json).
 
-Siguiente: UAPI de almacenamiento y memoria; retomar BPF y los contratos de io_uring aún pendientes; continuar después con el resto del inventario y los contratos de namespaces pendientes. El orden podrá adaptarse a las dependencias entre operaciones. No se expresa un porcentaje de cierre semántico usando el número de rutas cambiadas como sustituto de la cobertura por contrato.
+Siguiente: completar contratos específicos de sistemas de archivos y dispositivos (FUSE, Btrfs, F2FS, XFS) y memoria pendientes; retomar BPF y los contratos de io_uring aún pendientes; continuar después con el resto del inventario y los contratos de namespaces pendientes. El orden podrá adaptarse a las dependencias entre operaciones. No se expresa un porcentaje de cierre semántico usando el número de rutas cambiadas como sustituto de la cobertura por contrato.

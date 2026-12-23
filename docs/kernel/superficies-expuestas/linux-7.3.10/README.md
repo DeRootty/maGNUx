@@ -29,6 +29,8 @@
 
 - Lote 004: [io_uring: nuevos formatos y operaciones](revision-semantica/io-uring.md), [restricciones y filtros BPF](revision-semantica/io-uring-restricciones.md), [recepción ZCRX y consultas](revision-semantica/io-uring-zcrx.md). Se identifica un cambio de alcance en las listas clásicas de restricciones y una laguna de cobertura nominal en las 501 fichas.
 
+- Lote 005: [dispositivos de bloques](revision-semantica/almacenamiento-bloques.md), [atributos, cierre forzado y consultas Btrfs](revision-semantica/atributos-y-fs.md), [memoria y NUMA](revision-semantica/memoria.md) y [cruce con man-pages](revision-semantica/man-pages-lote-005.md). Se identifican diferencias de PAGE_IS_WRITTEN, get_mempolicy y dos aspectos de contrato/compatibilidad de bloque que requieren prueba.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.
