@@ -44,7 +44,7 @@ La asociación no equivale por sí sola a adjuntar, inicializar o registrar el m
 
 - CONFIG_BPF_SYSCALL y el soporte de tipos de programa, mapa y JIT condicionan el contrato realizable; si la syscall no está implementada, ENOSYS.
 - Las capacidades, el control sysctl de BPF no privilegiado, BPF token, LSM y permisos por descriptor son controles diferentes; la ampliación de firma no los sustituye. Token no equivale a autorización universal.
-- Las nuevas operaciones de tracing múltiple (FSESSION, FENTRY_MULTI, FEXIT_MULTI, FSESSION_MULTI, link TRACING_MULTI), el parámetro por fd para uprobe múltiple y los nuevos helpers quedan identificados en UAPI, pendientes de cotejo detallado de autorización, formatos, cobertura por arquitectura y semántica. No se da por cerrada bpf(2).
+- Las nuevas operaciones de tracing de sesión y múltiple (FSESSION, FENTRY_MULTI, FEXIT_MULTI, FSESSION_MULTI, link TRACING_MULTI), el parámetro por fd para uprobe múltiple y los nuevos helpers se cotejan en el lote 008: [tracing](bpf-tracing.md) y [helpers](bpf-helpers.md); siguen pendientes la matriz completa de autorización, cobertura por arquitectura y pruebas. No se da por cerrada bpf(2).
 
 ## 4. Pruebas posteriores
 

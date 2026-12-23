@@ -33,7 +33,13 @@ Los lotes fijan evidencia de las dos revisiones exactas del kernel. Se mantienen
 | 007 | [BPF: mapas, per-CPU y ring buffer](bpf-mapas.md) | Nuevos tipos y cambios semánticos confirmados; pruebas pendientes |
 | 007 | [seccomp: convención interna y parámetros BPF](seccomp.md) | Equivalencia localizada y efecto indirecto; pruebas pendientes |
 | 007 | [Cruce con man-pages](man-pages-lote-007.md) | Cribado por hash; revisión textual pendiente |
+| 008 | [BPF tracing: sesiones, enlaces múltiples y cgroups](bpf-tracing.md) | Cambios confirmados; pruebas y cobertura exhaustiva pendientes |
+| 008 | [BPF helpers: dynptr y red](bpf-helpers.md) | Cambios de tamaños, flags y efectos confirmados; pruebas pendientes |
+| 008 | [perf: callchain diferida, data_src y fdinfo](perf-event.md) | Cambios confirmados; PMU, pruebas y revisión exhaustiva pendientes |
+| 008 | [audit: máscara y formato de registro](audit.md) | Cambios semánticos confirmados; pruebas pendientes |
+| 008 | [ptrace: dumpability, autoreap y macros x86](ptrace.md) | Cambios confirmados; matriz de autoridad y pruebas pendientes |
+| 008 | [Cruce con man-pages](man-pages-lote-008.md) | Cribado por hash; revisión textual pendiente |
 
-[Manifiesto de evidencia del lote 007](lote-007.json) · [Manifiesto de evidencia del lote 006](lote-006.json) · [Manifiesto de evidencia del lote 005](lote-005.json) · [Manifiesto de evidencia del lote 004](lote-004.json) · [Manifiesto de evidencia del lote 003](lote-003.json) · [Manifiesto de evidencia del lote 002](lote-002.json) · [Manifiesto de evidencia del lote 001](lote-001.json).
+[Manifiesto de evidencia del lote 008](lote-008.json) · [Manifiesto de evidencia del lote 007](lote-007.json) · [Manifiesto de evidencia del lote 006](lote-006.json) · [Manifiesto de evidencia del lote 005](lote-005.json) · [Manifiesto de evidencia del lote 004](lote-004.json) · [Manifiesto de evidencia del lote 003](lote-003.json) · [Manifiesto de evidencia del lote 002](lote-002.json) · [Manifiesto de evidencia del lote 001](lote-001.json).
 
-Siguiente: BPF tracing y helpers, perf, audit y ptrace; retomar interfaces io_uring pendientes y completar memoria, dispositivos/FS, namespaces y resto del inventario. El orden podrá adaptarse a las dependencias entre operaciones. No se expresa un porcentaje de cierre semántico usando el número de rutas cambiadas como sustituto de la cobertura por contrato.
+Siguiente: completar contratos de dumpability y consumidores indirectos (credenciales, namespaces, procfs y memoria de otras tareas), retomar io_uring y resto de familias de memoria, dispositivos/FS, red y namespaces. El orden podrá adaptarse a las dependencias entre operaciones. No se expresa un porcentaje de cierre semántico usando el número de rutas cambiadas como sustituto de la cobertura por contrato.

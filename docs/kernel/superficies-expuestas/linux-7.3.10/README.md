@@ -35,6 +35,8 @@
 
 - Lote 007: [BPF: firma de tres a cinco argumentos y asociación STRUCT_OPS](revision-semantica/bpf-syscall.md), [mapas y ring buffer](revision-semantica/bpf-mapas.md), [seccomp](revision-semantica/seccomp.md) y [cruce con man-pages](revision-semantica/man-pages-lote-007.md). Cambio de firma sin renumeración, nuevos tamaños de transferencia y sobrescritura optativa confirmados estáticamente.
 
+- Lote 008: [BPF tracing](revision-semantica/bpf-tracing.md), [helpers](revision-semantica/bpf-helpers.md), [perf_event_open](revision-semantica/perf-event.md), [audit](revision-semantica/audit.md), [ptrace](revision-semantica/ptrace.md) y [cruce con man-pages](revision-semantica/man-pages-lote-008.md). Nuevos contratos de observación, validación de máscara audit, formato de registro y cambios en el fundamento de autorización de ptrace.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.

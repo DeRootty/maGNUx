@@ -1,0 +1,306 @@
+{
+  "lote": "008",
+  "fecha": "2026-12-23",
+  "base": {
+    "version": "6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+  },
+  "destino": {
+    "version": "7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "estado": "cotejo-estatico-focalizado",
+  "fuentes": [
+    {
+      "path": "include/uapi/linux/bpf.h",
+      "base_blob": "a4250e713112f3c4c7cda559713b51f0b2cdde07",
+      "target_blob": "732b35cc08d1c2836f0162d25ab5b782c3aa7e27"
+    },
+    {
+      "path": "kernel/bpf/syscall.c",
+      "base_blob": "a076c1bc41ac37b15bc2d0d4513f7880a5cf94dd",
+      "target_blob": "2ae40bfcf8a862c5a191669dc230ad9a5d304ec1"
+    },
+    {
+      "path": "kernel/bpf/trampoline.c",
+      "base_blob": "98704c030a20b23c9ee6057cc82c813df4c5f07b",
+      "target_blob": "a85280c0918ad3f238c188bee1df50251e69ad32"
+    },
+    {
+      "path": "kernel/bpf/verifier.c",
+      "base_blob": "a004c959696365c12217b951d82da00af318911a",
+      "target_blob": "ec3e02ae6b98a8d1149ff06cb69d5746495bbbaa"
+    },
+    {
+      "path": "kernel/trace/bpf_trace.c",
+      "base_blob": "01a8b85c21857840b25643f7560d4798280ff64c",
+      "target_blob": "6642a89be46d3c8e584e4ef10e58cc8b5fe83376"
+    },
+    {
+      "path": "kernel/bpf/cgroup_iter.c",
+      "base_blob": "f04a468cf6a72688121ced9e4ddcf0555b7758c5",
+      "target_blob": "fd51fe3d92cca4368ad19f49c90680f164f44cb4"
+    },
+    {
+      "path": "include/linux/bpf.h",
+      "base_blob": "2d8cb15fb9ba73bff999b5161cd6d1cffc4bfd63",
+      "target_blob": "c2dbc6b85044687e580fe2324457dcbe4dcc1099"
+    },
+    {
+      "path": "kernel/bpf/helpers.c",
+      "base_blob": "5271bc5178ea3911bff766cdceebc86bb74bfcaa",
+      "target_blob": "7c533e5aae4cd50ec59bdc888407fdeb0be576ff"
+    },
+    {
+      "path": "net/core/filter.c",
+      "base_blob": "8b76dd12010387b01888f2cd88259f26974fe78d",
+      "target_blob": "759f9793f6a0eff615b454ded49134640e36d8ed"
+    },
+    {
+      "path": "include/uapi/linux/perf_event.h",
+      "base_blob": "97c1de3707a2f8d31e541980903513707825cfbc",
+      "target_blob": "c49fc76292f7981bf12860245c0859335d5287ff"
+    },
+    {
+      "path": "kernel/events/core.c",
+      "base_blob": "eea5cab38bc8183a6390a336af62327ed9d7ae63",
+      "target_blob": "6f83fe43085a105e5d71474eed104fdf789abec1"
+    },
+    {
+      "path": "kernel/events/callchain.c",
+      "base_blob": "575154dbd23194ad05174c7f625fdcc792f700fc",
+      "target_blob": "9d24b6e0c91f1fa91eea04b240a6c162a59d9888"
+    },
+    {
+      "path": "kernel/unwind/deferred.c",
+      "base_blob": "dc6040aae3ee1949e91e01386556549f1ab95f80",
+      "target_blob": "5bea473142549b907b02da52e0fda3e94d5b5230"
+    },
+    {
+      "path": "fs/proc/fd.c",
+      "base_blob": "5d6dac7fd1c8e70f2f36e3d49f1ab73f14d786b8",
+      "target_blob": "0f9a1556f2a347c35469e3142856a37f89dbcdff"
+    },
+    {
+      "path": "include/uapi/linux/audit.h",
+      "base_blob": "14a1c1fe013acecb12ea6bf81690965421baa7ff",
+      "target_blob": "e8f5ce677df734a2ac2500dfd249872abdfd3e15"
+    },
+    {
+      "path": "include/linux/audit.h",
+      "base_blob": "09d06684174baed0deabd92e821778dc08bd262b",
+      "target_blob": "45abb3722d304cbcc0aca0006d1aeb15944ca680"
+    },
+    {
+      "path": "kernel/audit.c",
+      "base_blob": "b2612f7ca6311a6620307bec1a36b6e5f6d93b54",
+      "target_blob": "9412af9144bc9a8db057f553a276c4256798d95d"
+    },
+    {
+      "path": "kernel/auditsc.c",
+      "base_blob": "c547add130284451bd78e11d410d729cb63d3da4",
+      "target_blob": "2b9ce0b525111fe544d03a9c95fcd6b98695beb4"
+    },
+    {
+      "path": "net/netfilter/xt_AUDIT.c",
+      "base_blob": "b6a015aee0cecc50bc5db9e42a9426e3d2c2efc0",
+      "target_blob": "4c18606b8654bad220052fa4ae53052d77d6504c"
+    },
+    {
+      "path": "net/netfilter/nft_log.c",
+      "base_blob": "575021f6ee33cde2a7f7eb6cf97dba1b607d7281",
+      "target_blob": "0d868eea6257d2c75f8851a2b28d139e198d7f9f"
+    },
+    {
+      "path": "include/uapi/linux/ptrace.h",
+      "base_blob": "5f8ef615675230833e2f7895d09d32dbe6ea1288",
+      "target_blob": "5f8ef615675230833e2f7895d09d32dbe6ea1288"
+    },
+    {
+      "path": "arch/x86/include/uapi/asm/ptrace-abi.h",
+      "base_blob": "5823584dea132ba8bc8f50c3a9ff44bcfff2fd22",
+      "target_blob": "3656955c6faad30be520edb9308a82fa17e77018"
+    },
+    {
+      "path": "kernel/ptrace.c",
+      "base_blob": "4fc881fc02e4e9bf15d23c5752a10501b3c01ab0",
+      "target_blob": "4e9822a87aabbc4f457b7b6d04e4fea1be080e61"
+    },
+    {
+      "path": "arch/x86/kernel/ptrace.c",
+      "base_blob": "3dcadc13f09ad33e82750c6b658f1f5cbe4d8b8f",
+      "target_blob": "3dcadc13f09ad33e82750c6b658f1f5cbe4d8b8f"
+    },
+    {
+      "path": "include/linux/sched/exec_state.h",
+      "base_blob": null,
+      "target_blob": "9b61782510b8e4aef8c5d0a64f7a789a680eed19"
+    },
+    {
+      "path": "kernel/exec_state.c",
+      "base_blob": null,
+      "target_blob": "6034f4b4808fead06c90abe15f0d3348622c9f64"
+    },
+    {
+      "path": "kernel/fork.c",
+      "base_blob": "0c46d69fab6f17e132ff9c1c7ed54bd3151528c8",
+      "target_blob": "74131c171d656e7f0c9d6e3f8cd42c2cab242d6d"
+    },
+    {
+      "path": "fs/exec.c",
+      "base_blob": "3f301138e65a0949b14eefe9453d19add28777b9",
+      "target_blob": "e738144cee6bac432090813c54e54d0afbfa072a"
+    },
+    {
+      "path": "kernel/sys.c",
+      "base_blob": "bc89bd13311190baa95d8eddfdba75ad1ec56e14",
+      "target_blob": "755bfa5ccd92c632298a84954e79e662cef0e442"
+    },
+    {
+      "path": "include/linux/sched/coredump.h",
+      "base_blob": "b7fafe9990734c7d55b7ddf71e5e61a1291c9ec7",
+      "target_blob": "20957ccde3b587152b50636ed38842046af6f8ef"
+    }
+  ],
+  "contratos": [
+    {
+      "nombre": "BPF tracing",
+      "delta": "fsession; multi link; BTF IDs and cookies",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "uprobe_multi",
+      "delta": "path_fd",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "cgroup iterator",
+      "delta": "immediate children",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "BPF dynptr",
+      "delta": "u32-to-u64 arguments and checks",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "BPF network helpers",
+      "delta": "VLAN, peer egress, GSO decap, socket-create option",
+      "estado": "confirmed-static-partial"
+    },
+    {
+      "nombre": "perf_event_open",
+      "delta": "deferred callchain flags, record 22, context; data_src; fdinfo; exec race",
+      "estado": "confirmed-static-partial"
+    },
+    {
+      "nombre": "AUDIT_SET",
+      "delta": "reject unknown mask before changes",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "AUDIT_NETFILTER_PKT",
+      "delta": "port fields; unknown marker and missing fields",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "ptrace",
+      "delta": "exec-state dumpability and namespace; autoreap detach; x86 header visibility",
+      "estado": "confirmed-static-partial"
+    }
+  ],
+  "manual": [
+    {
+      "path": "man/man2/bpf.2",
+      "status": "changed",
+      "screening": "requires-content-review",
+      "base_sha256": "cb489fcc275c06b348f80777428eabae85e13b96cae72d310af7fd05919661de",
+      "target_sha256": "b47575cb9ddbd7e835e62830549ba43134701d2c3df087608c433cf9dca2198b"
+    },
+    {
+      "path": "man/man2/clone.2",
+      "status": "changed",
+      "screening": "normalized-identical",
+      "base_sha256": "2940e7d867ba1f6b7d166caf9e38bc257b390920ca3c78f558c125d02a9ab1db",
+      "target_sha256": "c09707e4d889828123105cf370c7bcb3964bee987e115b0f2f71d49cb5f368f7"
+    },
+    {
+      "path": "man/man2/execve.2",
+      "status": "changed",
+      "screening": "normalized-identical",
+      "base_sha256": "79cdd0741c208331e6d8dabf0d47e3d41e3969e01038c17936af6908627da4ae",
+      "target_sha256": "5bdf84f075b184dd5ab1e31793113e0fb7e6cc936c27dcb68dc55be09dc76553"
+    },
+    {
+      "path": "man/man2/getsockopt.2",
+      "status": "changed",
+      "screening": "normalized-identical",
+      "base_sha256": "14a25b55a4b98e08908042ac026e2885d30c5ccc7a072dbf19fd1d154b217b77",
+      "target_sha256": "f526940bdc76883822984cbe5cc14a0c2e3485419c6de0dfbf4b6e35284384ce"
+    },
+    {
+      "path": "man/man2/mmap.2",
+      "status": "changed",
+      "screening": "requires-content-review",
+      "base_sha256": "8446f9f8951047c799c484662a38bcac83b57a2b25524ae308046502856969c5",
+      "target_sha256": "7bce2d74f79812712a5aa3b727215eb7339ff9681f92661ef294a1ed98855ce6"
+    },
+    {
+      "path": "man/man2/perf_event_open.2",
+      "status": "changed",
+      "screening": "requires-content-review",
+      "base_sha256": "f804cde9c3d0cc934d93525eb70e9be34daadb9cacd54c38eb4ca313c2aee85e",
+      "target_sha256": "0e3f9cf06460da2e4753a0149004efdb25c8fcaac6b9b6e1280d51600d8eeed8"
+    },
+    {
+      "path": "man/man2/poll.2",
+      "status": "changed",
+      "screening": "normalized-identical",
+      "base_sha256": "5b25095965996ebe6d115af4d4086892bd1774a0dc3215fa223630359b081b57",
+      "target_sha256": "d6e65ced5ca8dbdb41b1ee0cb546b3821993913dcbc7213fc32bfe2c0040863f"
+    },
+    {
+      "path": "man/man2/prctl.2",
+      "status": "identical",
+      "screening": null,
+      "base_sha256": "9ecd0f7b12934aa7b415a6c784928efded5165ab1d444eefa3eb01bbe7b0683f",
+      "target_sha256": "9ecd0f7b12934aa7b415a6c784928efded5165ab1d444eefa3eb01bbe7b0683f"
+    },
+    {
+      "path": "man/man2/ptrace.2",
+      "status": "changed",
+      "screening": "requires-content-review",
+      "base_sha256": "c63c97b30b438794aa4acfcc5a6a34da94bc0db4d9f884467d1e22f6b74154d3",
+      "target_sha256": "f8292feb4173b5146498b57066748b502a5b0aafea56e7b9c3d8136c3b64bc9c"
+    },
+    {
+      "path": "man/man2/read.2",
+      "status": "changed",
+      "screening": "normalized-identical",
+      "base_sha256": "338ffacab563d4ba3b5a13918a108bc564f8d285d7a06eca15e487447202d697",
+      "target_sha256": "8b97a7009d27f23b331d7d46c15fffbcacd660ccb11f802b8ab1d89552e6d4dc"
+    },
+    {
+      "path": "man/man2/socket.2",
+      "status": "identical",
+      "screening": null,
+      "base_sha256": "24c3e05fe0d95a1079e47df7d2a5f777335f0418cc0b0ee507f6772e50108f54",
+      "target_sha256": "24c3e05fe0d95a1079e47df7d2a5f777335f0418cc0b0ee507f6772e50108f54"
+    },
+    {
+      "path": "man/man2/wait4.2",
+      "status": "identical",
+      "screening": null,
+      "base_sha256": "71d93221ce9d5a31e6f5b007a12ec41183795dc56ef559ad69c03641087bde12",
+      "target_sha256": "71d93221ce9d5a31e6f5b007a12ec41183795dc56ef559ad69c03641087bde12"
+    }
+  ],
+  "pendiente": [
+    "Pruebas de ejecución por ABI/configuración/hardware",
+    "Matriz exhaustiva de kfuncs, helpers, verificador y prueba BPF link info ENOSPC",
+    "PMU productoras de mem_region, PMU invitadas y contabilidad de perf",
+    "Audit PATH y formato de otros tipos",
+    "Consumidores indirectos de ptrace_may_access y estado de ejecución",
+    "revisión textual man-pages y humana"
+  ]
+}
