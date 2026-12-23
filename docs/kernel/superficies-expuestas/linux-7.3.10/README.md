@@ -47,6 +47,8 @@
 
 - Lote 013: [archivos fijos](revision-semantica/io-uring-archivos-fijos.md), [rutas, apertura y auditoría](revision-semantica/io-uring-rutas-vfs.md), [E/S y consejo](revision-semantica/io-uring-es-archivo.md), [epoll, pipes y atributos de socket](revision-semantica/io-uring-epoll-pipe-xattr.md) y [cruce con man-pages](revision-semantica/man-pages-lote-013.md). Restricciones de O_PATH y UNLINKAT, validación de iovec y offset FADVISE, nueva condición de despertar y habilitación user.* en sockets; pruebas pendientes.
 
+- Lote 014: [URING_CMD y NVMe](revision-semantica/io-uring-cmd-nvme.md), [ublk control/descriptores](revision-semantica/ublk-control.md), [batch](revision-semantica/ublk-batch.md), [memoria e integridad](revision-semantica/ublk-datos.md), [otros consumidores](revision-semantica/io-uring-cmd-consumidores.md) y [cruce con man-pages](revision-semantica/man-pages-lote-014.md). Seis features y seis comandos nuevos ublk, stride negociado, entregas por lotes y discriminación de addr; NVMe mantiene UAPI pero cambia admisión/terminación en IOPOLL y expone diagnóstico.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.

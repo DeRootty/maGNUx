@@ -94,5 +94,9 @@ La comparación de cabeceras por blob y de sus definiciones proporciona evidenci
 | [io_uring: rutas y audit](revision-semantica/io-uring-rutas-vfs.md) | O_EMPTYPATH, OPENAT2_REGULAR, captura y audit, campos UNLINKAT; RECV_ZC. | Lote 013; condiciones y pruebas pendientes. |
 | [io_uring: E/S archivo](revision-semantica/io-uring-es-archivo.md) | iovec con buffer seleccionado y offset FADVISE; FTRUNCATE equivalente local. | Lote 013; pruebas pendientes. |
 | [io_uring: epoll, pipe y xattr](revision-semantica/io-uring-epoll-pipe-xattr.md) | Despertar del pipe y permiso user.* sobre sockets; límites sockfs. | Lote 013; pruebas pendientes. |
+| [URING_CMD y NVMe](revision-semantica/io-uring-cmd-nvme.md) | UAPI NVMe intacta; ADMIN ordinario en IOPOLL; finalización local y diagnóstico sysfs. | Lote 014; pruebas pendientes. |
+| [ublk control](revision-semantica/ublk-control.md) | Negociación, campo io_desc_size, parada condicionada y parámetros. | Lote 014; salvedad de autoridad y pruebas pendientes. |
+| [ublk batch](revision-semantica/ublk-batch.md) | PREP/COMMIT/FETCH; retorno en bytes, selección de buffer y tags. | Lote 014; pruebas pendientes. |
+| [ublk datos](revision-semantica/ublk-datos.md) | SHMEM_ZC e integridad; nuevo significado de addr y offset. | Lote 014; pruebas pendientes. |
 
 Estas fichas no convierten los símbolos internos `sys_*` en una API pública de C; documentan la frontera de invocación. Ninguna prueba de ejecución ha sido realizada.

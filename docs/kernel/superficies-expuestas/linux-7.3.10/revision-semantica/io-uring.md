@@ -96,3 +96,7 @@ El lote 011 documenta la ampliación semántica de operaciones existentes y no c
 
 - [Archivos fijos](io-uring-archivos-fijos.md), [rutas, apertura y auditoría](io-uring-rutas-vfs.md), [E/S de archivo](io-uring-es-archivo.md), [epoll, pipes y atributos](io-uring-epoll-pipe-xattr.md), [cruce documental](man-pages-lote-013.md).
 - La revisión de consumidores específicos de URING_CMD queda para el lote 014; no se declara cerrado io_uring.
+
+## Continuación: lote 014
+
+[URING_CMD y NVMe](io-uring-cmd-nvme.md), [ublk control y descriptor](ublk-control.md), [batch](ublk-batch.md), [memoria compartida e integridad](ublk-datos.md) y [otros consumidores](io-uring-cmd-consumidores.md) amplían el cotejo de consumidores. Los contratos diferenciados por cmd_op y fd no equivalen a nuevas syscalls. Aún no se declara cerrado io_uring.

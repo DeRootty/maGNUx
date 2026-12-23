@@ -1,0 +1,364 @@
+{
+  "lote": "014",
+  "fecha": "2026-12-23",
+  "base": {
+    "version": "6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+  },
+  "destino": {
+    "version": "7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "estado": "cotejo-estatico-focalizado",
+  "fuentes": [
+    {
+      "path": "Documentation/block/ublk.rst",
+      "base_blob": "e14200c8dc254c27f8239a7c27a2561eaeff4ab2",
+      "target_blob": "ed3285e361ad5f923215e486a5c891ce1cda1a61"
+    },
+    {
+      "path": "block/blk-mq.c",
+      "base_blob": "50c5c53e940f3e925fca03c039fac27f60bc222f",
+      "target_blob": "b75733e1785b44fdd9b1fffba587ff11bd7f8643"
+    },
+    {
+      "path": "block/ioctl.c",
+      "base_blob": "c038a4b27b573b525b8ac192e4a0b04ffcc7959a",
+      "target_blob": "96da0c87802be19046874786faea198977f585d1"
+    },
+    {
+      "path": "drivers/block/Kconfig",
+      "base_blob": "77d6944489905b0e21659f27fcae3c5b541d8f95",
+      "target_blob": "858320b6ebb7eff3055a0a11db8574fbb8f7fc0b"
+    },
+    {
+      "path": "drivers/block/ublk_drv.c",
+      "base_blob": "a955a3ea471d31ee4b9e9832c31926d769bfa99b",
+      "target_blob": "9a9b701e32ccb83e080da77a7ef127144cfe4e16"
+    },
+    {
+      "path": "drivers/nvme/host/Kconfig",
+      "base_blob": "31974c7dd20c9174961eac91e3823e939d325daa",
+      "target_blob": "31974c7dd20c9174961eac91e3823e939d325daa"
+    },
+    {
+      "path": "drivers/nvme/host/core.c",
+      "base_blob": "b034866abc53878c07c59ff9c423d892d500fb09",
+      "target_blob": "f1b7d7c50d65f701b8a8c573e848ac670cf823b7"
+    },
+    {
+      "path": "drivers/nvme/host/ioctl.c",
+      "base_blob": "2c0d00352f919c1bcc367d409f7aa8a209fd2e10",
+      "target_blob": "f2904c7fe0abc4c6d0f6f776f9ac75db29a7d3d4"
+    },
+    {
+      "path": "drivers/nvme/host/multipath.c",
+      "base_blob": "99606292f48469b0314f163550b2f9557cd6ca5c",
+      "target_blob": "0803ce3bc91547d676343a6ac16d27158c6c85b8"
+    },
+    {
+      "path": "drivers/nvme/host/nvme.h",
+      "base_blob": "5c070055ac115c094a9546fe4dc4993bc1d890c4",
+      "target_blob": "11d82eb62f67758e5539a9df1c064cc1c99646fb"
+    },
+    {
+      "path": "drivers/nvme/host/sysfs.c",
+      "base_blob": "2b6085359a95025feb45fe6d4a5c2faf8bf2376e",
+      "target_blob": "86e46f788ff3d237aaca5b0e40679978158b6f2e"
+    },
+    {
+      "path": "include/linux/blk-mq.h",
+      "base_blob": "7eec82e4275819ca5863b584b27fa72039ba8aeb",
+      "target_blob": "9268b79de247baff7d86b113d7774bff80a04f61"
+    },
+    {
+      "path": "include/linux/blk_types.h",
+      "base_blob": "47fe5631d9e2a1e5dbcea3c00a64d98422dc79cf",
+      "target_blob": "98e21b4cbf328d8213e5690b79b9a99651b47801"
+    },
+    {
+      "path": "include/linux/io_uring/cmd.h",
+      "base_blob": "7509025b40711f286193f2d68cdd63e82719b787",
+      "target_blob": "42801f0b6456e1f74bacc556291ddbaf8bff5e3c"
+    },
+    {
+      "path": "include/uapi/linux/blkdev.h",
+      "base_blob": "66373cd1a83ace3200b11c06eb87a471b1e1ec4d",
+      "target_blob": "57b0bbd04e2bc1eba3497761ea07c8bd22dd0019"
+    },
+    {
+      "path": "include/uapi/linux/fs.h",
+      "base_blob": "beb4c2d1e41cb1bb3f97ea626eeefb7bfb1b777c",
+      "target_blob": "34c6f219462a592b75156ecc06ca19a6e5fbe0db"
+    },
+    {
+      "path": "include/uapi/linux/io_uring.h",
+      "base_blob": "ef5b734b5a419ed99bc8c078e779237a29dd8dc0",
+      "target_blob": "909fb7aea638eb0714ca4d91f58b6d419725f1b6"
+    },
+    {
+      "path": "include/uapi/linux/io_uring/mock_file.h",
+      "base_blob": "debeee8e4527d70c2fcf3fb96137681b7baa11ea",
+      "target_blob": "debeee8e4527d70c2fcf3fb96137681b7baa11ea"
+    },
+    {
+      "path": "include/uapi/linux/nvme_ioctl.h",
+      "base_blob": "2f76cba6716637baff53e167a6141b68420d75c3",
+      "target_blob": "2f76cba6716637baff53e167a6141b68420d75c3"
+    },
+    {
+      "path": "include/uapi/linux/ublk_cmd.h",
+      "base_blob": "ec77dabba45b23f21d148f7f381100c7b1d0601c",
+      "target_blob": "33b25dd13965f86590c03d13dda0568a0e2b2bd0"
+    },
+    {
+      "path": "io_uring/Kconfig",
+      "base_blob": "4b949c42c0bf93dd54b0a319f1d15a8fc80c2571",
+      "target_blob": "a283d9e53787fdb1b0146bde8ff715d45d0c720a"
+    },
+    {
+      "path": "io_uring/cmd_net.c",
+      "base_blob": "5cb5d9850c158467ce4c2d0bcf4accfc3354f1cc",
+      "target_blob": "90d4ec7cc7615c0ca78de91e6c68b24bab4ab6e9"
+    },
+    {
+      "path": "io_uring/kbuf.c",
+      "base_blob": "6659f56e91fc68c9128d78c781e578ad734c0de0",
+      "target_blob": "78d29008919aaef1bf2ae9fe54cac2bbba20a224"
+    },
+    {
+      "path": "io_uring/mock_file.c",
+      "base_blob": "45d3735b2708ed3f4c3c925c918d84fed84c648f",
+      "target_blob": "b318ed697998e4ae752ef0e753aa1cbb0179dd6e"
+    },
+    {
+      "path": "io_uring/opdef.c",
+      "base_blob": "0a3b684d72d80348814d504a66c09b1c91eff0a2",
+      "target_blob": "cf3aa2242cd76b2c69d43862e7a87cc910bdb477"
+    },
+    {
+      "path": "io_uring/rsrc.c",
+      "base_blob": "36a9bc279e74ee77e5189441a7b75e6008407eaa",
+      "target_blob": "082482df5acefbc5a231ea6f283f036503648539"
+    },
+    {
+      "path": "io_uring/rw.c",
+      "base_blob": "48ef87b4697bbd4fd5857ccf7c45a1a948f108a0",
+      "target_blob": "0426c27f3c4c91e3b8bf1050f7dcf35fea960fd6"
+    },
+    {
+      "path": "io_uring/uring_cmd.c",
+      "base_blob": "526fdf1034993d269c6710445ffd7c1fb983863d",
+      "target_blob": "3baf6459c1c856746d67c41d807bd53a75fc5a78"
+    },
+    {
+      "path": "net/socket.c",
+      "base_blob": "fcf86543b2d497d5de4268a89ecd495bbe881cfe",
+      "target_blob": "13b4755d655170d70e00881b28353f91b2cacf6c"
+    }
+  ],
+  "contratos": [
+    {
+      "id": "L014-A",
+      "descripcion": "formatos SQE y CQE NVMe; códigos UAPI intactos",
+      "ficha": "io-uring-cmd-nvme.md",
+      "estado": "incorporación-transversal-formato"
+    },
+    {
+      "id": "L014-B",
+      "descripcion": "ADMIN en anillo IOPOLL por emisión ordinaria; no sondeada",
+      "ficha": "io-uring-cmd-nvme.md",
+      "estado": "admisión-confirmada"
+    },
+    {
+      "id": "L014-C",
+      "descripcion": "fin local de NVMe IOPOLL, task work remoto, flag multipath y status",
+      "ficha": "io-uring-cmd-nvme.md",
+      "estado": "cambio-confirmado-pruebas-pendientes"
+    },
+    {
+      "id": "L014-D",
+      "descripcion": "diag sysfs y contadores mutables",
+      "ficha": "io-uring-cmd-nvme.md",
+      "estado": "incorporación-confirmada"
+    },
+    {
+      "id": "L014-E",
+      "descripcion": "nuevos flags y códigos de control ublk, negociación",
+      "ficha": "ublk-control.md",
+      "estado": "incorporación-confirmada"
+    },
+    {
+      "id": "L014-F",
+      "descripcion": "io_desc_size en antiguo pad0; stride, mmap y límites",
+      "ficha": "ublk-control.md",
+      "estado": "cambio-ABI-condicional"
+    },
+    {
+      "id": "L014-G",
+      "descripcion": "TRY_STOP_DEV y salvedad CAP_SYS_ADMIN",
+      "ficha": "ublk-control.md",
+      "estado": "cambio-confirmado-concurrencia-pendiente"
+    },
+    {
+      "id": "L014-H",
+      "descripcion": "NO_AUTO_PART_SCAN y restablecimiento SET_PARAMS",
+      "ficha": "ublk-control.md",
+      "estado": "cambio-confirmado"
+    },
+    {
+      "id": "L014-I",
+      "descripcion": "nuevo dominio batch y estructura SQE",
+      "ficha": "ublk-batch.md",
+      "estado": "incorporación-confirmada"
+    },
+    {
+      "id": "L014-J",
+      "descripcion": "PREP revierte preparación; COMMIT prefijo en bytes",
+      "ficha": "ublk-batch.md",
+      "estado": "incorporación-confirmada"
+    },
+    {
+      "id": "L014-K",
+      "descripcion": "FETCH multishot tags y buffer seleccionado",
+      "ficha": "ublk-batch.md",
+      "estado": "incorporación-confirmada-concurrencia-pendiente"
+    },
+    {
+      "id": "L014-L",
+      "descripcion": "SHMEM_ZC registro idx, permisos, longitud, pins",
+      "ficha": "ublk-datos.md",
+      "estado": "incorporación-confirmada"
+    },
+    {
+      "id": "L014-M",
+      "descripcion": "discriminación addr índice/offset, coexistencia tabla fija",
+      "ficha": "ublk-datos.md",
+      "estado": "cambio-semántico-confirmado"
+    },
+    {
+      "id": "L014-N",
+      "descripcion": "integridad parámetros y selector de offset bit62",
+      "ficha": "ublk-datos.md",
+      "estado": "incorporación-confirmada"
+    },
+    {
+      "id": "L014-O",
+      "descripcion": "GETSOCKNAME local/par complementa lote004",
+      "ficha": "io-uring-cmd-consumidores.md",
+      "estado": "cruce-confirmado-previo"
+    },
+    {
+      "id": "L014-P",
+      "descripcion": "mock, reset de zona previo y cobertura restante",
+      "ficha": "io-uring-cmd-consumidores.md",
+      "estado": "equivalencia-local-y-límites"
+    }
+  ],
+  "manual": {
+    "selection": [
+      {
+        "path": "man/man2/close.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/fallocate.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/fcntl.2",
+        "status": "changed",
+        "screening": "requires-content-review"
+      },
+      {
+        "path": "man/man2/getpeername.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/getsockname.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/ioctl.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/memfd_create.2",
+        "status": "changed",
+        "screening": "requires-content-review"
+      },
+      {
+        "path": "man/man2/mlock.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/mmap.2",
+        "status": "changed",
+        "screening": "requires-content-review"
+      },
+      {
+        "path": "man/man2/mprotect.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/open.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/poll.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/pread.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/read.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/readv.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/socket.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/statx.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/write.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      }
+    ],
+    "counts": {
+      "identical": 8,
+      "normalized": 7,
+      "review": 3
+    }
+  },
+  "limitaciones": [
+    "No compilación, ejecución, rendimiento medido ni verificación criptográfica de tags.",
+    "Sin revisión textual 6.21, sin traducción nueva de originales.",
+    "No inventario exhaustivo de consumidores URING_CMD, drivers NVMe/ublk, combinaciones de transportes, dispositivos, LSM, compat, concurrencia ni documentación ABI de sysfs.",
+    "Discrepancias/alcance de TRY_STOP_DEV y tamaño mínimo REG_BUF identificados por lectura, no reproducidos. No asignación de autoridad maGNUx."
+  ],
+  "siguiente": "015: MM/VFS, consejos madvise/process_madvise, fadvise, mapeos y efectos/validaciones; después epoll ioctl, otros dispositivos/FS, red y demás interfaces."
+}

@@ -52,3 +52,7 @@ Comprobar informes V1 y V2 con ambas opciones de caché, descriptores, retornos 
 - `block/fops.c`: [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/block/fops.c) · [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/block/fops.c).
 - `kernel/trace/blktrace.c`: [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/kernel/trace/blktrace.c) · [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/kernel/trace/blktrace.c).
 - `include/linux/blktrace_api.h`: [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/blktrace_api.h) · [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/linux/blktrace_api.h).
+
+## Continuación: lote 014
+
+[URING_CMD y NVMe](io-uring-cmd-nvme.md) conserva distinción de tipo/ordinal/estructura. [ublk control](ublk-control.md), [batch](ublk-batch.md) y [memoria e integridad](ublk-datos.md) documentan un protocolo independiente de bloques con seis comandos nuevos y nuevos flags negociables. No se extrapola BLOCK_URING_CMD_ZONE_RESET_ALL a los cmd_op de dichos controladores.
