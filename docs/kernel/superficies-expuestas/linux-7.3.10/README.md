@@ -25,6 +25,8 @@
 - Lote 001: [Landlock ABI 7 → 11](revision-semantica/landlock.md) y [cabecera de capacidades](revision-semantica/capability.md).
 - Lote 002: [creación de procesos](revision-semantica/procesos.md), [pidfd](revision-semantica/pidfd.md), [prctl](revision-semantica/prctl.md) y [cruce con man-pages](revision-semantica/man-pages-lote-002.md).
 
+- Lote 003: [montajes y namespaces](revision-semantica/montajes.md), [raíz VFS](revision-semantica/raiz-vfs.md), [delegaciones](revision-semantica/delegaciones.md), [apertura](revision-semantica/apertura.md) y [cruce con man-pages](revision-semantica/man-pages-lote-003.md).
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.

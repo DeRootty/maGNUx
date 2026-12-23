@@ -1,0 +1,673 @@
+{
+  "lote": "003",
+  "fecha": "2026-12-23",
+  "base": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+  "destino": "ea5adf2e9e933a41805de530979d773340ee0cc0",
+  "alcance": "Cotejo estático focalizado de montaje, raíces VFS, delegaciones y apertura",
+  "clasificacion_rutas_inventario": [
+    {
+      "ruta": "include/uapi/linux/mount.h",
+      "estado": "cambio ABI/UAPI"
+    },
+    {
+      "ruta": "include/uapi/linux/fcntl.h",
+      "estado": "cambio ABI/UAPI"
+    },
+    {
+      "ruta": "include/uapi/asm-generic/fcntl.h",
+      "estado": "cambio UAPI y reformulación numéricamente equivalente de flags previamente existentes"
+    },
+    {
+      "ruta": "include/uapi/linux/openat2.h",
+      "estado": "cambio UAPI"
+    },
+    {
+      "ruta": "include/uapi/linux/magic.h",
+      "estado": "constantes NULL_FS_MAGIC/FAIL_FS_MAGIC verificadas; otras adiciones pendientes"
+    },
+    {
+      "ruta": "include/uapi/linux/nsfs.h",
+      "estado": "NS_GET_ID/NS_GET_MNTNS_ID ya existentes; adiciones para listns pendientes"
+    }
+  ],
+  "evidencia": [
+    {
+      "ruta": "fs/statmount.c",
+      "blob_base": null,
+      "blob_destino": null,
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/statmount.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/statmount.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "include/uapi/linux/fcntl.h",
+      "blob_base": "3741ea1b73d8500061567b6590ccf5fb4c6770f0",
+      "blob_destino": "e43e3de3e9ee44a209448ebe1f907394a7c07ad6",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/fcntl.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/fcntl.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "include/uapi/linux/mount.h",
+      "blob_base": "5d3f8c9e3a6256b4441a6d7af2e1347f78971777",
+      "blob_destino": "2204708dbf7a583ab21669e1efa4921c64b2efe5",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/mount.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/mount.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "fs/namespace.c",
+      "blob_base": "34e0d14c454baf272a9de27a66c90a88d92441d7",
+      "blob_destino": "61f410f866a712489bde8da3f8695dd8a68b07c8",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/namespace.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/namespace.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "fs/fcntl.c",
+      "blob_base": "80236993b404dcd0c197d1cbe137ad248f7ad5f3",
+      "blob_destino": "9b71bc9d71d1591c16ed106384d6f07a18883d05",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/fcntl.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/fcntl.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "include/linux/filelock.h",
+      "blob_base": "c2ce8ba05d068b451ecf8f513b7e532819a29944",
+      "blob_destino": "e909db319067f56688d968e8fc7d1b6d99b4d2d7",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/filelock.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/linux/filelock.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "fs/locks.c",
+      "blob_base": "bf5e0d05a026911ca1472dc13acfabcc56b9795b",
+      "blob_destino": "6e4ff7fcec053e8823129d2dea77ec13f4488bc3",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/locks.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/locks.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "include/linux/fs.h",
+      "blob_base": "e5e36d0bc9c48318e6949be04cc4b3862d2aa4ed",
+      "blob_destino": "0296f1f98986ea0be41e58aad7f15e72130e2446",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/fs.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/linux/fs.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "fs/fs_context.c",
+      "blob_base": "93b7ebf8d92795cf9cc1c825be094dec94c8aac6",
+      "blob_destino": "a50584df97bea7f7fdbb2ed499895d648dca1a70",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/fs_context.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/fs_context.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "fs/open.c",
+      "blob_base": "3d5ff8f58d5c915fe9d10f60a10ae4744b67eab0",
+      "blob_destino": "d7d9fcc666ab5ff7a48972b6bdd5684581c03762",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/open.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/open.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "kernel/nsproxy.c",
+      "blob_base": "3d4ee4d6e6b541c17abf4790b90bb3f8ac196eae",
+      "blob_destino": "028019f3e387c44a95b1d60c1e229b820cf2ab00",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/kernel/nsproxy.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/kernel/nsproxy.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "fs/super.c",
+      "blob_base": "0877e043a09c65c87d4a662ba6c20d1f7a708396",
+      "blob_destino": "c5a0658f7aaf303908c4e37d55e0beff4955d637",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/super.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/super.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "include/linux/mount.h",
+      "blob_base": "b16ba5d456057aa842078a098578625222574b4e",
+      "blob_destino": "b16ba5d456057aa842078a098578625222574b4e",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/mount.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/linux/mount.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "include/linux/mnt_namespace.h",
+      "blob_base": "0acd1089d149cf1633deeffe3dccc328ccb89498",
+      "blob_destino": "0acd1089d149cf1633deeffe3dccc328ccb89498",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/mnt_namespace.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/linux/mnt_namespace.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "fs/file.c",
+      "blob_base": "a02de41c6a18c92abbb2c9eb85318e04b8cf0c45",
+      "blob_destino": "4364cfe38efc6a0a6bbe2b3177e085441b294406",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/file.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/file.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "fs/failfs.c",
+      "blob_base": null,
+      "blob_destino": "66a36da3d236d6d2964781a100cdb4a3b4f22b98",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/failfs.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/failfs.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "fs/nsfs.c",
+      "blob_base": "8586a578a2b82fea3bd12ac27cc8462cb378cb1a",
+      "blob_destino": "0ef4e1455b7a0cdc8daedd2f2c5df46e9f271b67",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/nsfs.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/nsfs.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "fs/nullfs.c",
+      "blob_base": null,
+      "blob_destino": "e7221bc8aedb622c59d0292245c0cb4f5d0273c6",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/nullfs.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/nullfs.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "fs/namei.c",
+      "blob_base": "39169df7bcaeabef2b4ed4d36a533c2b16a5f9d1",
+      "blob_destino": "2f877ed843dbd93f36fc46f15307f4a6a06d43e5",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/namei.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/namei.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "fs/ext4/file.c",
+      "blob_base": "149a7fe5a0962949fcc5f5c204f2360cf2f2792a",
+      "blob_destino": "a7172fa9169c3d8147dd95142f3ae7d325f1c55a",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/ext4/file.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/ext4/file.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "fs/read_write.c",
+      "blob_base": "96528614d4f333e83f86c9ef91d5d0b9b7c3d33f",
+      "blob_destino": "97a11b67f625254c0b5fb88f2bdd5075afe5104c",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/read_write.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/read_write.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "fs/stat.c",
+      "blob_base": "484b61ccc115291405759a41d5dacd28207d36ef",
+      "blob_destino": "3138fb2160b9765ff307f75bc3f3cf3d3a3b4313",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/stat.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/stat.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "fs/ext4/dir.c",
+      "blob_base": "290a9aeac15f1f0ea7b05c12c4b02856b0a2d0ff",
+      "blob_destino": "e921e12acbd749c2eaa2737c9de357cb4e7069be",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/ext4/dir.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/ext4/dir.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "fs/nfs/file.c",
+      "blob_base": "d1c138a416cfb565f12eff2f735890a1ba3577aa",
+      "blob_destino": "e1bdd10b35f10d793dd8cd131cc2a1f69615a169",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/nfs/file.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/nfs/file.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "include/uapi/linux/magic.h",
+      "blob_base": "bb575f3ab45e59aff283602f8e7c8af13e8bcc6a",
+      "blob_destino": "66a91c8b1cb918a5b938ae1f7c6c4f5651433f85",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/magic.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/magic.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "fs/xfs/xfs_file.c",
+      "blob_base": "e00b6c2b7af06ebbe61f1aaf32f20d5c43098494",
+      "blob_destino": "5b201c8dffbe4073afcd476f61d6454e2e6d34fe",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/xfs/xfs_file.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/xfs/xfs_file.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "fs/libfs.c",
+      "blob_base": "373677e2540bc127ce6cea9a7d9f526db0814681",
+      "blob_destino": "53b3d125664067f49d6feacb93881617edb0b729",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/libfs.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/libfs.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "include/uapi/asm-generic/fcntl.h",
+      "blob_base": "613475285643b3354c31b3b2567ccf8bccbd7148",
+      "blob_destino": "883cfd7de2effaf9c8d1c0e7bf190c8bad1b5639",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/asm-generic/fcntl.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/asm-generic/fcntl.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "security/security.c",
+      "blob_base": "a611a63af574b5c8416d8031ffa93f2f361b6d08",
+      "blob_destino": "cf1862b5720ef905f692e92ce0c0cb8ca65f8ec9",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/security/security.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/security/security.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "include/uapi/linux/openat2.h",
+      "blob_base": "a5feb7604948791c7a34ec0876c24a97eb5a375b",
+      "blob_destino": "575c2c59d14a9bb637d132f2c19cb6ba13ec4d37",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/openat2.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/openat2.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "include/uapi/linux/nsfs.h",
+      "blob_base": "e098759ec917ac489dc94cd11e97414831c4022e",
+      "blob_destino": "007fed5971b468c735895ab875cb8fcc96200ff7",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/nsfs.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/nsfs.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "include/linux/fcntl.h",
+      "blob_base": "a332e79b3207957d0b8b614679a151e986a07544",
+      "blob_destino": "6ad6b9e7a226af4de778c0bdf30d0657f2700ef1",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/fcntl.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/linux/fcntl.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "fs/attr.c",
+      "blob_base": "3f2cce4e4ad175559e7ac292714e77e26aa0dec6",
+      "blob_destino": "71888ac903c27ddacc51dfd64e3be58f868d7e20",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/attr.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/attr.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "init/do_mounts.c",
+      "blob_base": "6af29da8889ebf675b98cef92ad80923adec79f9",
+      "blob_destino": "b088021b1546d8bdd9111f521174af308a8dbe67",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/init/do_mounts.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/init/do_mounts.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "fs/ioctl.c",
+      "blob_base": "1c152c2b1b67deb7c156ce513dea072aaa0ebdea",
+      "blob_destino": "1c152c2b1b67deb7c156ce513dea072aaa0ebdea",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/ioctl.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/ioctl.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "fs/init.c",
+      "blob_base": "07f592ccdba868509d0f3aaf9936d8d890fdbec5",
+      "blob_destino": "33e312d74f588f71087546290ad53cb0a1adbdf4",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/init.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/init.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "fs/proc_namespace.c",
+      "blob_base": "5c555db68aa2129576aa7c545b7b0294b87e1e5e",
+      "blob_destino": "036356c0a55bb9cc3521e19e03db6abc0d71281f",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/proc_namespace.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/proc_namespace.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "fs/tmpfs.c",
+      "blob_base": null,
+      "blob_destino": null,
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/tmpfs.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/tmpfs.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "fs/pipe.c",
+      "blob_base": "ec1742bad3e794fada814fa409659fa77dc97f9e",
+      "blob_destino": "61806a013fdecacc656853c4805c58c7a303c10a",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/pipe.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/pipe.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "mm/shmem.c",
+      "blob_base": "ab6b2e5f44160c717e3d8ac5d972ff4bf594373e",
+      "blob_destino": "ada091a3a70241cb20dc4b2f677f41546bf5738a",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/mm/shmem.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/mm/shmem.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "tools/testing/selftests/filesystems/failfs/failfs_test.c",
+      "blob_base": null,
+      "blob_destino": "29a3c294127e32601ba7b3c13596321a61affaeb",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/filesystems/failfs/failfs_test.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/filesystems/failfs/failfs_test.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "tools/testing/selftests/filesystems/open_tree_ns/open_tree_ns_covered_test.c",
+      "blob_base": null,
+      "blob_destino": "27f5cddfb9ef7a9d170282722806037bc0f48fac",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/filesystems/open_tree_ns/open_tree_ns_covered_test.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/filesystems/open_tree_ns/open_tree_ns_covered_test.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "tools/testing/selftests/filesystems/fsmount_ns/fsmount_ns_test.c",
+      "blob_base": null,
+      "blob_destino": "b70b3051eed48faab1e4413de3a2b1575c013baf",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/filesystems/fsmount_ns/fsmount_ns_test.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/filesystems/fsmount_ns/fsmount_ns_test.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "tools/testing/selftests/filesystems/open_tree_ns/open_tree_ns_test.c",
+      "blob_base": null,
+      "blob_destino": "82f3c8c02c9ac8e31fc430fe71f1ba4a9b972835",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/filesystems/open_tree_ns/open_tree_ns_test.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/filesystems/open_tree_ns/open_tree_ns_test.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "tools/testing/selftests/filesystems/empty_mntns/empty_mntns_test.c",
+      "blob_base": null,
+      "blob_destino": "43e296b97d84b0d2cf50095ec2e130007b261597",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/filesystems/empty_mntns/empty_mntns_test.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/filesystems/empty_mntns/empty_mntns_test.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "tools/testing/selftests/filesystems/openat2/emptypath_test.c",
+      "blob_base": null,
+      "blob_destino": "be37ccba57ecfe18b56fdbfecb6677496f971b9c",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/filesystems/openat2/emptypath_test.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/filesystems/openat2/emptypath_test.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "tools/testing/selftests/filesystems/statmount/statmount_test.c",
+      "blob_base": "6e53430423d2712b6f9338d2957e862540faa0c2",
+      "blob_destino": "60c2c544db6a4884e3c6fc5bde08dbe8578b5f61",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/filesystems/statmount/statmount_test.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/filesystems/statmount/statmount_test.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "tools/testing/selftests/filesystems/openat2/openat2_test.c",
+      "blob_base": null,
+      "blob_destino": "6f5afbe2d8d3101e2e4ede33e9c09ba4a64759d0",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/filesystems/openat2/openat2_test.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/filesystems/openat2/openat2_test.c",
+      "revision": "consulta selectiva"
+    }
+  ],
+  "cruce_man_pages": [
+    {
+      "path": "man/man2/chdir.2",
+      "translation": "chdir.md",
+      "old_sha256": "9a62cc2efe99d0c26b1ea3a1cbd4817f63b83a2d604c20fc7e18473c4f0b296a",
+      "new_sha256": "9a62cc2efe99d0c26b1ea3a1cbd4817f63b83a2d604c20fc7e18473c4f0b296a",
+      "status": "identical",
+      "new_license": "Linux-man-pages-copyleft"
+    },
+    {
+      "path": "man/man2/fcntl.2",
+      "translation": "fcntl.md",
+      "old_sha256": "b3e3b0d231a19c02c83a274287826e6c4f591df33ecf96ee0c2c64403e9c0be7",
+      "new_sha256": "71cdcea55575846c987ad5af326a06842d622a63af4cb7722049c5e0a5839045",
+      "status": "changed",
+      "screening": "requires-content-review",
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
+    },
+    {
+      "path": "man/man2/fsconfig.2",
+      "translation": "fsconfig.md",
+      "old_sha256": "60d15d3ac2cc3a2266d146830853a619465fa40b15ec6a499bf0f7f5420f8b58",
+      "new_sha256": "60d15d3ac2cc3a2266d146830853a619465fa40b15ec6a499bf0f7f5420f8b58",
+      "status": "identical",
+      "new_license": "Linux-man-pages-copyleft"
+    },
+    {
+      "path": "man/man2/fsmount.2",
+      "translation": "fsmount.md",
+      "old_sha256": "9e66231e7afb20da9a388e716e9baf2ec7bc2c74e9ad6f5f65e00e84ef38730e",
+      "new_sha256": "9e66231e7afb20da9a388e716e9baf2ec7bc2c74e9ad6f5f65e00e84ef38730e",
+      "status": "identical",
+      "new_license": "Linux-man-pages-copyleft"
+    },
+    {
+      "path": "man/man2/fsopen.2",
+      "translation": "fsopen.md",
+      "old_sha256": "d6a498ff7597cdc4e8b1dac3162364014a20bc474feceac45824c6ddd3c8bf26",
+      "new_sha256": "d6a498ff7597cdc4e8b1dac3162364014a20bc474feceac45824c6ddd3c8bf26",
+      "status": "identical",
+      "new_license": "Linux-man-pages-copyleft"
+    },
+    {
+      "path": "man/man2/ioctl.2",
+      "translation": "ioctl.md",
+      "old_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+      "new_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+      "status": "identical",
+      "new_license": "BSD-4-Clause-UC"
+    },
+    {
+      "path": "man/man2/listmount.2",
+      "translation": "listmount.md",
+      "old_sha256": "56f9e8a4f1cb8f5b86e12f10ee67a81d1826c960f39e925d18b34dd4224ec0cc",
+      "new_sha256": "4e48b9f76681a6124a1fcfe7907abf7e3783f1648394a0706ced82137567cc56",
+      "status": "changed",
+      "screening": "normalized-identical",
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
+    },
+    {
+      "path": "man/man2/mkdir.2",
+      "translation": "mkdir.md",
+      "old_sha256": "5e9cbb14f4d43da7612f21920a295e6fb270cec4047cdcf2dd8b94c8360844e9",
+      "new_sha256": "5e9cbb14f4d43da7612f21920a295e6fb270cec4047cdcf2dd8b94c8360844e9",
+      "status": "identical",
+      "new_license": "GPL-1.0-or-later"
+    },
+    {
+      "path": "man/man2/mount.2",
+      "translation": "mount.md",
+      "old_sha256": "82dc601c7dbad7a6a7c242c9347ea955a72d49095eb6e89794ed0956aa61535f",
+      "new_sha256": "2a4be22e424e63704097a68574ac076e94314c3f179199f8e1b9680613cbc63a",
+      "status": "changed",
+      "screening": "requires-content-review",
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
+    },
+    {
+      "path": "man/man2/open.2",
+      "translation": "open.md",
+      "old_sha256": "145a6f784af3c7dbeb92dd3905e8f2bd202a456d3d0207b8705e5d4a6c7d591e",
+      "new_sha256": "79370d9a92723f1ef29f4163e94ed35a49fb1db722a02e6e912347b830d66956",
+      "status": "changed",
+      "screening": "normalized-identical",
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": true,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
+    },
+    {
+      "path": "man/man2/open_tree.2",
+      "translation": "open_tree.md",
+      "old_sha256": "7667e6d8939dab620ea684996fd3b7053189f03419ac12052648da95d3bc1006",
+      "new_sha256": "7667e6d8939dab620ea684996fd3b7053189f03419ac12052648da95d3bc1006",
+      "status": "identical",
+      "new_license": "Linux-man-pages-copyleft"
+    },
+    {
+      "path": "man/man2/openat2.2",
+      "translation": "openat2.md",
+      "old_sha256": "3eb9f02bff9576546b7bab50936580c53acbe8d5da98accede9f91c64cadad13",
+      "new_sha256": "3eb9f02bff9576546b7bab50936580c53acbe8d5da98accede9f91c64cadad13",
+      "status": "identical",
+      "new_license": "Linux-man-pages-copyleft"
+    },
+    {
+      "path": "man/man2/pivot_root.2",
+      "translation": "pivot_root.md",
+      "old_sha256": "d3b1291f2a23157a182c7683102a15cf140d0f41d90ddf5e6e2210b3f42c6a4c",
+      "new_sha256": "d9bee176e9f9533b8cb41200f529f84f94dc0633e773c5bb5d671a4dcd3db9cc",
+      "status": "changed",
+      "screening": "normalized-identical",
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
+    },
+    {
+      "path": "man/man2/rename.2",
+      "translation": "rename.md",
+      "old_sha256": "2beca89b19e83b775a5909395c1010265d5526a6faf81e6861f15588a52a9eaf",
+      "new_sha256": "db68f0b057994e455001ea063a01e2325eefc6eb408e840058adce7c3eeeb4fd",
+      "status": "changed",
+      "screening": "requires-content-review",
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
+    },
+    {
+      "path": "man/man2/setns.2",
+      "translation": "setns.md",
+      "old_sha256": "34777281034954bfe461ed3a8a7197ac8252426a3bd497100765049bf4083ab5",
+      "new_sha256": "f28895862e313d43f4089300143decd74c1d58599d246c81d8d3dc9f52cb0a0f",
+      "status": "changed",
+      "screening": "normalized-identical",
+      "new_license": "GPL-2.0-only",
+      "notice_review": {
+        "old_license": [
+          "GPL-2.0-only"
+        ],
+        "new_license": [
+          "GPL-2.0-only"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
+    },
+    {
+      "path": "man/man2/statfs.2",
+      "translation": "statfs.md",
+      "old_sha256": "174521dd80181470d752bde78d77dcc98f1bd5a478ef3f90ef1003e92ebbcaec",
+      "new_sha256": "174521dd80181470d752bde78d77dcc98f1bd5a478ef3f90ef1003e92ebbcaec",
+      "status": "identical",
+      "new_license": "Linux-man-pages-copyleft"
+    },
+    {
+      "path": "man/man2/statmount.2",
+      "translation": "statmount.md",
+      "old_sha256": "f63ae0ee07329fdec7f08eb496fb48cad7753d8942f7ba9c30819eca38070ad0",
+      "new_sha256": "f63ae0ee07329fdec7f08eb496fb48cad7753d8942f7ba9c30819eca38070ad0",
+      "status": "identical",
+      "new_license": "Linux-man-pages-copyleft"
+    },
+    {
+      "path": "man/man2/umount.2",
+      "translation": "umount.md",
+      "old_sha256": "5048cff71a24a0208a3b8b5d4cee9a032bbe16fa0a2d3223265beaacf6c577da",
+      "new_sha256": "5048cff71a24a0208a3b8b5d4cee9a032bbe16fa0a2d3223265beaacf6c577da",
+      "status": "identical",
+      "new_license": "Linux-man-pages-copyleft"
+    },
+    {
+      "path": "man/man2/unlink.2",
+      "translation": "unlink.md",
+      "old_sha256": "99089395fe07d8ea02de93c43dd080761bb0b9adcc9d6277081c2d4c5eb88230",
+      "new_sha256": "99089395fe07d8ea02de93c43dd080761bb0b9adcc9d6277081c2d4c5eb88230",
+      "status": "identical",
+      "new_license": "Linux-man-pages-copyleft"
+    }
+  ],
+  "pruebas_ejecutadas": false,
+  "cierre_semantico": false
+}

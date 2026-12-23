@@ -12,7 +12,12 @@ Los lotes fijan evidencia de las dos revisiones exactas del kernel. Se mantienen
 | 002 | [pidfd: liberación e información](pidfd.md) | Cambios confirmados; pruebas pendientes |
 | 002 | [prctl 79–81: RSEQ y CFI](prctl.md) | Contratos confirmados; disponibilidad y pruebas pendientes |
 | 002 | [Cruce con man-pages](man-pages-lote-002.md) | Cribado contrastado con fuente kernel; revisión textual pendiente |
+| 003 | [Montajes y namespaces](montajes.md) | Cambios confirmados; pruebas y cobertura exhaustiva pendientes |
+| 003 | [Raíz VFS: nullfs, failfs, pivot_root](raiz-vfs.md) | Cambios confirmados; validación en arranque pendiente |
+| 003 | [fcntl y delegaciones](delegaciones.md) | Cambios confirmados; matriz por FS y pruebas pendientes |
+| 003 | [Apertura: O_EMPTYPATH y OPENAT2_REGULAR](apertura.md) | Cambios confirmados; pruebas pendientes |
+| 003 | [Cruce con man-pages](man-pages-lote-003.md) | Cribado contrastado con fuente kernel; revisión textual pendiente |
 
-[Manifiesto de evidencia del lote 002](lote-002.json) · [Manifiesto de evidencia del lote 001](lote-001.json).
+[Manifiesto de evidencia del lote 003](lote-003.json) · [Manifiesto de evidencia del lote 002](lote-002.json) · [Manifiesto de evidencia del lote 001](lote-001.json).
 
-Siguiente: mount, fcntl, permisos y namespaces; después io_uring y resto del inventario. El orden podrá adaptarse a las dependencias entre operaciones. No se expresa un porcentaje de cierre semántico usando el número de rutas cambiadas como sustituto de la cobertura por contrato.
+Siguiente: io_uring y, en su caso, UAPI de almacenamiento y memoria; continuar después con el resto del inventario y los contratos de namespaces pendientes. El orden podrá adaptarse a las dependencias entre operaciones. No se expresa un porcentaje de cierre semántico usando el número de rutas cambiadas como sustituto de la cobertura por contrato.
