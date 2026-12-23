@@ -1,0 +1,212 @@
+{
+  "lote": "007",
+  "fecha": "2026-12-23",
+  "base": {
+    "version": "6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+  },
+  "destino": {
+    "version": "7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "estado": "cotejo-estatico-focalizado",
+  "fuentes": [
+    {
+      "path": "include/uapi/linux/bpf.h",
+      "base_blob": "a4250e713112f3c4c7cda559713b51f0b2cdde07",
+      "target_blob": "732b35cc08d1c2836f0162d25ab5b782c3aa7e27"
+    },
+    {
+      "path": "kernel/bpf/syscall.c",
+      "base_blob": "a076c1bc41ac37b15bc2d0d4513f7880a5cf94dd",
+      "target_blob": "2ae40bfcf8a862c5a191669dc230ad9a5d304ec1"
+    },
+    {
+      "path": "kernel/bpf/log.c",
+      "base_blob": "a05ef527a0ad80e4ff3fa99af2f2af5415c5a067",
+      "target_blob": "d850a7863d2edf130cded8b69ed94651fc9ef2b9"
+    },
+    {
+      "path": "kernel/bpf/bpf_struct_ops.c",
+      "base_blob": "472c93b3ff1b6a3d581ac85a9d1f08ffb8c93a87",
+      "target_blob": "f374a5ccbfbd84f104f9bc3ce67924d7ad64ff3f"
+    },
+    {
+      "path": "kernel/bpf/token.c",
+      "base_blob": "0bbe412f854e90123daf1fad39b9130aa7eed6f7",
+      "target_blob": "aea49f1a25938cd4135a3dee07c76de31409bd47"
+    },
+    {
+      "path": "kernel/bpf/Kconfig",
+      "base_blob": "eb3de35734f09222afc136fe7f3931954b64bc46",
+      "target_blob": "eb3de35734f09222afc136fe7f3931954b64bc46"
+    },
+    {
+      "path": "include/linux/syscalls.h",
+      "base_blob": "a3e3c8f3dd65c78969eb5b38c356d83deda7f5b7",
+      "target_blob": "8413b624ad4782b5456d0eb7f6743377df078fcc"
+    },
+    {
+      "path": "include/linux/bpf.h",
+      "base_blob": "2d8cb15fb9ba73bff999b5161cd6d1cffc4bfd63",
+      "target_blob": "c2dbc6b85044687e580fe2324457dcbe4dcc1099"
+    },
+    {
+      "path": "include/linux/bpf_types.h",
+      "base_blob": "fa78f49d4a9a640deb19376eaafe77cfe00420e1",
+      "target_blob": "e5906829aa6f375a2891eab95f449a5aeaef8fab"
+    },
+    {
+      "path": "kernel/bpf/hashtab.c",
+      "base_blob": "95e9a760a7be382da97418902322864269da4bfc",
+      "target_blob": "d41fe658ae8478ce7992f84a984f2fb4854bf9f5"
+    },
+    {
+      "path": "kernel/bpf/arraymap.c",
+      "base_blob": "859fb807ea899bf1471716910c44e0c71fae7051",
+      "target_blob": "133f189bf6d2707172d94a7d408dbf8d330c88f1"
+    },
+    {
+      "path": "kernel/bpf/bpf_insn_array.c",
+      "base_blob": null,
+      "target_blob": "61d6a076dfdb67ccfe11e450fc0fb28af392de71"
+    },
+    {
+      "path": "kernel/bpf/ringbuf.c",
+      "base_blob": "bdc524c8ed798a0219b8b251719addcb3df22732",
+      "target_blob": "3f1013d8054464a3c5bf4f94521800d00c2c07d7"
+    },
+    {
+      "path": "kernel/bpf/verifier.c",
+      "base_blob": "a004c959696365c12217b951d82da00af318911a",
+      "target_blob": "ec3e02ae6b98a8d1149ff06cb69d5746495bbbaa"
+    },
+    {
+      "path": "kernel/bpf/Makefile",
+      "base_blob": "7fd0badfacb12f46c0d0e496e36892aaed1b09e0",
+      "target_blob": "90255d80e5be6df6b4fa97a4b006e6ae198e2db2"
+    },
+    {
+      "path": "include/uapi/linux/seccomp.h",
+      "base_blob": "dbfc9b37fcaee47e0d9c0431abd32797a4a52d1d",
+      "target_blob": "dbfc9b37fcaee47e0d9c0431abd32797a4a52d1d"
+    },
+    {
+      "path": "include/linux/seccomp.h",
+      "base_blob": "9b959972bf4a2257b0625d108490e14ebf6b52fd",
+      "target_blob": "fcb3eb9825e501b07924b4028a1ce031d07d1025"
+    },
+    {
+      "path": "kernel/seccomp.c",
+      "base_blob": "7fc3b3b13875a42e8d24df98f94165e0e7a1d791",
+      "target_blob": "94c7ba80a8f744a4a4715172a14b54749b81a03d"
+    },
+    {
+      "path": "kernel/entry/common.c",
+      "base_blob": "f62e1d1b2063ea58723cde9e5b619487282ca09a",
+      "target_blob": "e3d381fd3d2514a550fc06e64ea33c0b8e75828f"
+    },
+    {
+      "path": "include/linux/entry-common.h",
+      "base_blob": "7177436f0f9ee6f912783d5c90e520726a4d3f35",
+      "target_blob": "15278416f8860724d90bb2f8862017fdf678771e"
+    }
+  ],
+  "contratos": [
+    {
+      "nombre": "bpf",
+      "delta": "signature-3-to-5-conditional-common-attrs",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "BPF_PROG_ASSOC_STRUCT_OPS",
+      "delta": "new-command",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "BPF_F_CPU / BPF_F_ALL_CPUS",
+      "delta": "input-output-buffer-size-and-CPU-selection",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "BPF_MAP_TYPE_INSN_ARRAY / RHASH",
+      "delta": "new-map-types",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "BPF_F_RB_OVERWRITE",
+      "delta": "opt-in-overwrite-and-consumer-loss",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "seccomp",
+      "delta": "internal-return-convention-equivalent-in-reviewed-branches; indirect-bpf-argument-contract",
+      "estado": "focused-static"
+    }
+  ],
+  "manual": [
+    {
+      "path": "man/man2/bpf.2",
+      "status": "changed",
+      "screening": "requires-content-review",
+      "base_sha256": "cb489fcc275c06b348f80777428eabae85e13b96cae72d310af7fd05919661de",
+      "target_sha256": "b47575cb9ddbd7e835e62830549ba43134701d2c3df087608c433cf9dca2198b"
+    },
+    {
+      "path": "man/man2/mmap.2",
+      "status": "changed",
+      "screening": "requires-content-review",
+      "base_sha256": "8446f9f8951047c799c484662a38bcac83b57a2b25524ae308046502856969c5",
+      "target_sha256": "7bce2d74f79812712a5aa3b727215eb7339ff9681f92661ef294a1ed98855ce6"
+    },
+    {
+      "path": "man/man2/perf_event_open.2",
+      "status": "changed",
+      "screening": "requires-content-review",
+      "base_sha256": "f804cde9c3d0cc934d93525eb70e9be34daadb9cacd54c38eb4ca313c2aee85e",
+      "target_sha256": "0e3f9cf06460da2e4753a0149004efdb25c8fcaac6b9b6e1280d51600d8eeed8"
+    },
+    {
+      "path": "man/man2/poll.2",
+      "status": "changed",
+      "screening": "normalized-identical",
+      "base_sha256": "5b25095965996ebe6d115af4d4086892bd1774a0dc3215fa223630359b081b57",
+      "target_sha256": "d6e65ced5ca8dbdb41b1ee0cb546b3821993913dcbc7213fc32bfe2c0040863f"
+    },
+    {
+      "path": "man/man2/prctl.2",
+      "status": "identical",
+      "screening": null,
+      "base_sha256": "9ecd0f7b12934aa7b415a6c784928efded5165ab1d444eefa3eb01bbe7b0683f",
+      "target_sha256": "9ecd0f7b12934aa7b415a6c784928efded5165ab1d444eefa3eb01bbe7b0683f"
+    },
+    {
+      "path": "man/man2/ptrace.2",
+      "status": "changed",
+      "screening": "requires-content-review",
+      "base_sha256": "c63c97b30b438794aa4acfcc5a6a34da94bc0db4d9f884467d1e22f6b74154d3",
+      "target_sha256": "f8292feb4173b5146498b57066748b502a5b0aafea56e7b9c3d8136c3b64bc9c"
+    },
+    {
+      "path": "man/man2/read.2",
+      "status": "changed",
+      "screening": "normalized-identical",
+      "base_sha256": "338ffacab563d4ba3b5a13918a108bc564f8d285d7a06eca15e487447202d697",
+      "target_sha256": "8b97a7009d27f23b331d7d46c15fffbcacd660ccb11f802b8ab1d89552e6d4dc"
+    },
+    {
+      "path": "man/man2/seccomp.2",
+      "status": "changed",
+      "screening": "requires-content-review",
+      "base_sha256": "7dd603b9c0e46845fb7c45d6ab16f8992fa39e4d5262658bfba82f994eef497c",
+      "target_sha256": "0dceed25fc3c8920e7edadc448c4554a0710a1ac2de6a64eb1d138c5d1f3f694"
+    }
+  ],
+  "pendiente": [
+    "BPF tracing múltiple, uprobes, nuevos helpers y cobertura completa por comando",
+    "matriz por arquitectura y configuración",
+    "perf/audit/ptrace y resto de io_uring",
+    "revisión textual man-pages",
+    "ejecución y verificación humana"
+  ]
+}

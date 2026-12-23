@@ -33,6 +33,8 @@
 
 - Lote 006: [FUSE 7.46](revision-semantica/fuse.md), [Btrfs REMAP_TREE](revision-semantica/btrfs-remap.md), [F2FS alias](revision-semantica/f2fs-alias.md), [XFS salud y medios](revision-semantica/xfs-salud.md) y [cruce con man-pages](revision-semantica/man-pages-lote-006.md). Se distingue incompatibilidad persistente condicional de la compatibilidad de syscall.
 
+- Lote 007: [BPF: firma de tres a cinco argumentos y asociación STRUCT_OPS](revision-semantica/bpf-syscall.md), [mapas y ring buffer](revision-semantica/bpf-mapas.md), [seccomp](revision-semantica/seccomp.md) y [cruce con man-pages](revision-semantica/man-pages-lote-007.md). Cambio de firma sin renumeración, nuevos tamaños de transferencia y sobrescritura optativa confirmados estáticamente.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.

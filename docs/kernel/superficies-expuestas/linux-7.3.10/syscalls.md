@@ -19,7 +19,7 @@ Se comparó cada fila numérica de las dos tablas, indexada por número y etique
 | `rseq_slice_yield` | 471 | 471 | 471 | Cesión de CPU ligada a extensión temporal RSEQ |
 | `fchroot` | 472 | 472 | 472 | Cambio de raíz de resolución mediante descriptor |
 
-Para x32 se aplica `__X32_SYSCALL_BIT = 0x40000000` al número base; la compatibilidad efectiva depende del kernel configurado. No se eliminan ni renumeran filas de la base ni cambian sus campos de destino. Esto no demuestra que sus implementaciones, permisos o semántica sigan iguales.
+Para x32 se aplica `__X32_SYSCALL_BIT = 0x40000000` al número base; la compatibilidad efectiva depende del kernel configurado. No se eliminan ni renumeran filas de la base ni cambian sus campos de destino. Esto no demuestra que sus implementaciones, permisos o semántica sigan iguales. **Ejemplo confirmado: bpf cambia de tres a cinco argumentos con activación explícita de los atributos comunes, conservando el número de syscall.** Véase [lote 007](revision-semantica/bpf-syscall.md).
 
 ## Nuevas llamadas: fichas diferenciales basadas en el código de 7.3.10
 
@@ -70,6 +70,7 @@ La comparación de cabeceras por blob y de sus definiciones proporciona evidenci
 | [Btrfs](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/btrfs_tree.h) | REMAP_TREE incompatibilidad persistente, nuevos tipos de item; ioctl específicos en lote 005. | [Lote 006: Btrfs](revision-semantica/btrfs-remap.md); pruebas pendientes. |
 | [F2FS](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/f2fs.h) | Reserva, liberación, estado alias y denegaciones de nombres. | [Lote 006: F2FS](revision-semantica/f2fs-alias.md); pruebas pendientes. |
 | [XFS](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/xfs/libxfs/xfs_fs.h) | Health monitor, verificación de medios, geometría. | [Lote 006: XFS](revision-semantica/xfs-salud.md); pruebas pendientes. |
-| [seccomp](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/seccomp.h) | Blob idéntico en ambas revisiones. | No deducir inmutabilidad de sus mecanismos, analizar implementación y compatibilidad. |
+| [BPF](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/bpf.h) | Firma ampliada, nuevos comandos/tipos de mapa, per-CPU y ring buffer sobrescribible. | [Lote 007: syscall](revision-semantica/bpf-syscall.md) y [mapas](revision-semantica/bpf-mapas.md); cobertura focalizada, pruebas pendientes. |
+| [seccomp](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/seccomp.h) | Blob idéntico; convención interna de permiso cambia a bool; nueva firma BPF altera entradas a considerar por filtros. | [Lote 007: seccomp](revision-semantica/seccomp.md); equivalencia localizada de decisión, no global. |
 
 Estas fichas no convierten los símbolos internos `sys_*` en una API pública de C; documentan la frontera de invocación. Ninguna prueba de ejecución ha sido realizada.

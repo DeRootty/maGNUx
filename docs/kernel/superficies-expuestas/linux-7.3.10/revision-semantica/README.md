@@ -29,7 +29,11 @@ Los lotes fijan evidencia de las dos revisiones exactas del kernel. Se mantienen
 | 006 | [F2FS alias](f2fs-alias.md) | Cambios de ioctl y nombres confirmados; pruebas pendientes |
 | 006 | [XFS monitor de salud, medios y geometría](xfs-salud.md) | Cambios confirmados; pruebas pendientes |
 | 006 | [Cruce con man-pages](man-pages-lote-006.md) | Cribado por hash; revisión textual pendiente |
+| 007 | [BPF: firma, atributo común y asociación STRUCT_OPS](bpf-syscall.md) | Firma ampliada con compatibilidad condicionada; pruebas pendientes |
+| 007 | [BPF: mapas, per-CPU y ring buffer](bpf-mapas.md) | Nuevos tipos y cambios semánticos confirmados; pruebas pendientes |
+| 007 | [seccomp: convención interna y parámetros BPF](seccomp.md) | Equivalencia localizada y efecto indirecto; pruebas pendientes |
+| 007 | [Cruce con man-pages](man-pages-lote-007.md) | Cribado por hash; revisión textual pendiente |
 
-[Manifiesto de evidencia del lote 006](lote-006.json) · [Manifiesto de evidencia del lote 005](lote-005.json) · [Manifiesto de evidencia del lote 004](lote-004.json) · [Manifiesto de evidencia del lote 003](lote-003.json) · [Manifiesto de evidencia del lote 002](lote-002.json) · [Manifiesto de evidencia del lote 001](lote-001.json).
+[Manifiesto de evidencia del lote 007](lote-007.json) · [Manifiesto de evidencia del lote 006](lote-006.json) · [Manifiesto de evidencia del lote 005](lote-005.json) · [Manifiesto de evidencia del lote 004](lote-004.json) · [Manifiesto de evidencia del lote 003](lote-003.json) · [Manifiesto de evidencia del lote 002](lote-002.json) · [Manifiesto de evidencia del lote 001](lote-001.json).
 
-Siguiente: BPF y seccomp, retomando los contratos de control de ejecución relacionados y las interfaces de io_uring aún pendientes; después completar memoria y otras familias de dispositivos/FS; continuar después con el resto del inventario y los contratos de namespaces pendientes. El orden podrá adaptarse a las dependencias entre operaciones. No se expresa un porcentaje de cierre semántico usando el número de rutas cambiadas como sustituto de la cobertura por contrato.
+Siguiente: BPF tracing y helpers, perf, audit y ptrace; retomar interfaces io_uring pendientes y completar memoria, dispositivos/FS, namespaces y resto del inventario. El orden podrá adaptarse a las dependencias entre operaciones. No se expresa un porcentaje de cierre semántico usando el número de rutas cambiadas como sustituto de la cobertura por contrato.
