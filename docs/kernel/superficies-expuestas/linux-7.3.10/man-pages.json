@@ -933,7 +933,20 @@
       "new_sha256": "e0a35af85e3a441a7e639972094ac9961868054ecf8c7781b4e77a490f09c425",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "BSD-4-Clause-UC"
+      "new_license": "BSD-4-Clause-UC",
+      "notice_review": {
+        "old_license": [
+          "BSD-4-Clause-UC"
+        ],
+        "new_license": [
+          "BSD-4-Clause-UC"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": true,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/access.2",
@@ -942,7 +955,20 @@
       "new_sha256": "f741658fa5a9e757a8ce1b5a500949734ebfa07dec6fddba6ae248cc587f06e9",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": true,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/acct.2",
@@ -959,7 +985,20 @@
       "new_sha256": "2c59b613f70f00230a6cfac0baf04839b235dfb537fdb4d6a29f0c7f11d20c5a",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "GPL-2.0-or-later"
+      "new_license": "GPL-2.0-or-later",
+      "notice_review": {
+        "old_license": [
+          "GPL-2.0-or-later"
+        ],
+        "new_license": [
+          "GPL-2.0-or-later"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/adjtimex.2",
@@ -968,7 +1007,20 @@
       "new_sha256": "fdc559ba3609af33599712b614580e99410304ef34a8ec0995052c400b170518",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "GPL-2.0-or-later"
+      "new_license": "GPL-2.0-or-later",
+      "notice_review": {
+        "old_license": [
+          "GPL-2.0-or-later"
+        ],
+        "new_license": [
+          "GPL-2.0-or-later"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/alarm.2",
@@ -1001,7 +1053,22 @@
       "new_sha256": "35d197fc49544275cd496ff8e422acafea9bd943c9b188b6c5b3db6aa99e4e10",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "GPL-2.0-or-later"
+      "new_license": "GPL-2.0-or-later",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft",
+          "BSD-4-Clause-UC"
+        ],
+        "new_license": [
+          "GPL-2.0-or-later",
+          "BSD-4-Clause-UC"
+        ],
+        "license_changed": true,
+        "attribution_changed": false,
+        "comment_changed": true,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/bpf.2",
@@ -1010,7 +1077,20 @@
       "new_sha256": "b47575cb9ddbd7e835e62830549ba43134701d2c3df087608c433cf9dca2198b",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/brk.2",
@@ -1019,7 +1099,20 @@
       "new_sha256": "4426c78d0267371c2a5447783697dd46aaae860626ceb010ce0e645a08350311",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "GPL-2.0-or-later"
+      "new_license": "GPL-2.0-or-later",
+      "notice_review": {
+        "old_license": [
+          "GPL-2.0-or-later"
+        ],
+        "new_license": [
+          "GPL-2.0-or-later"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": true,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/cachestat.2",
@@ -1036,7 +1129,20 @@
       "new_sha256": "9e9cc8fde0bd58c19eb83fcc57481239290a54d9d693d97e068d14bfe6445538",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "GPL-1.0-or-later"
+      "new_license": "GPL-1.0-or-later",
+      "notice_review": {
+        "old_license": [
+          "GPL-1.0-or-later"
+        ],
+        "new_license": [
+          "GPL-1.0-or-later"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/chdir.2",
@@ -1061,7 +1167,20 @@
       "new_sha256": "5888ce74f548c2d5afa54bc06b48da263feac120960c01d800de4b9946e24179",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/chroot.2",
@@ -1078,7 +1197,20 @@
       "new_sha256": "51057f2db10d356fcf09f612aefe0dd073d37923440447f6270e7fe112f8e6c3",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/clock_nanosleep.2",
@@ -1095,7 +1227,20 @@
       "new_sha256": "c09707e4d889828123105cf370c7bcb3964bee987e115b0f2f71d49cb5f368f7",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "GPL-1.0-or-later"
+      "new_license": "GPL-1.0-or-later",
+      "notice_review": {
+        "old_license": [
+          "GPL-1.0-or-later"
+        ],
+        "new_license": [
+          "GPL-1.0-or-later"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/close.2",
@@ -1112,7 +1257,20 @@
       "new_sha256": "10c361058548f9610f37961e03604530afe2e2ffcfa29145c80d4a6ed5a9ff2a",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/connect.2",
@@ -1121,7 +1279,22 @@
       "new_sha256": "4a25af0a7ae6823867080ff7f3899ad3cfc03fe25ed480e319e5c685a69ec0fd",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "GPL-2.0-or-later"
+      "new_license": "GPL-2.0-or-later",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft",
+          "BSD-4-Clause-UC"
+        ],
+        "new_license": [
+          "GPL-2.0-or-later",
+          "BSD-4-Clause-UC"
+        ],
+        "license_changed": true,
+        "attribution_changed": false,
+        "comment_changed": true,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/copy_file_range.2",
@@ -1130,7 +1303,20 @@
       "new_sha256": "291fc0fba85a843ce9df5fdb975cb65fce7a8fab40d4c49d688fb6af6ef4d6db",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/create_module.2",
@@ -1171,7 +1357,20 @@
       "new_sha256": "ea2c98a1617950549a4bfcee70f4443226f570772a10c33b94e787a698de6396",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "GPL-2.0-or-later"
+      "new_license": "GPL-2.0-or-later",
+      "notice_review": {
+        "old_license": [
+          "GPL-2.0-or-later"
+        ],
+        "new_license": [
+          "GPL-2.0-or-later"
+        ],
+        "license_changed": false,
+        "attribution_changed": true,
+        "comment_changed": true,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/epoll_wait.2",
@@ -1180,7 +1379,20 @@
       "new_sha256": "7a7ddefe33ae5076f4d333b7928c04f17e04169275aebddbf962547a7eb5ad08",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "GPL-2.0-or-later"
+      "new_license": "GPL-2.0-or-later",
+      "notice_review": {
+        "old_license": [
+          "GPL-2.0-or-later"
+        ],
+        "new_license": [
+          "GPL-2.0-or-later"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/eventfd.2",
@@ -1189,7 +1401,20 @@
       "new_sha256": "cf23c3e68f1894d0255847badf04bef8446c00525297b882d26450b5b42ec2fc",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "GPL-2.0-or-later"
+      "new_license": "GPL-2.0-or-later",
+      "notice_review": {
+        "old_license": [
+          "GPL-2.0-or-later"
+        ],
+        "new_license": [
+          "GPL-2.0-or-later"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/execve.2",
@@ -1198,7 +1423,20 @@
       "new_sha256": "5bdf84f075b184dd5ab1e31793113e0fb7e6cc936c27dcb68dc55be09dc76553",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": true,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/execveat.2",
@@ -1239,7 +1477,20 @@
       "new_sha256": "a9c5645fc923779f720bf018f0fdcb269c8dea933e9fdcaf59f6f76e6a5dc74b",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/fanotify_mark.2",
@@ -1248,7 +1499,20 @@
       "new_sha256": "adabe1d4349c12f5a3f4eefc009afc2bbc3ee56bc29f138589e6389086fb9035",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/fcntl.2",
@@ -1257,7 +1521,20 @@
       "new_sha256": "71cdcea55575846c987ad5af326a06842d622a63af4cb7722049c5e0a5839045",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/flock.2",
@@ -1266,7 +1543,20 @@
       "new_sha256": "44121fb47049ed18d9d0108a892d30ba6632a70528d5c6b9b7020055f680d70e",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/fork.2",
@@ -1323,7 +1613,16 @@
       "new_sha256": "0a69cffe6e8c74f7d6938ed743071907badce2a70fd086096331a6e2d4289800",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": null
+      "new_license": null,
+      "notice_review": {
+        "old_license": [],
+        "new_license": [],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/futex_waitv.2",
@@ -1332,7 +1631,20 @@
       "new_sha256": "6423c23687ca08adc0d433c213d13612f2a479cdbc360867f4e0ead1b90d6c01",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "MIT"
+      "new_license": "MIT",
+      "notice_review": {
+        "old_license": [
+          "MIT"
+        ],
+        "new_license": [
+          "MIT"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/futimesat.2",
@@ -1357,7 +1669,20 @@
       "new_sha256": "a658039ec31b4d627b6bcd2a34f65e05186181d42aff08af5b40326557b5b722",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft-var"
+      "new_license": "Linux-man-pages-copyleft-var",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft-var"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft-var"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/get_robust_list.2",
@@ -1366,7 +1691,20 @@
       "new_sha256": "f39a7058b66d4f3faa2680e055e09f3387d5d8a36e922d43a1f61d593fa8c5f0",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/getcpu.2",
@@ -1383,7 +1721,20 @@
       "new_sha256": "fdd06daf1eeead8c9fe6f16e59464e658eeb8a96078e020eb4ff35f7d77ce3e9",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/getdomainname.2",
@@ -1392,7 +1743,20 @@
       "new_sha256": "7931ed702450a84ac85158bca808b041266f362d9d4e7a849feeba19a004e2ad",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/getgid.2",
@@ -1409,7 +1773,20 @@
       "new_sha256": "bc45f5c37641c7a51054ab053839f917bfa46a10e0e2cfbe8d3f79090cb94430",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/gethostname.2",
@@ -1450,7 +1827,20 @@
       "new_sha256": "d84cd3190b0140e7f1e702a60f5ef7b3b671387f0c7793dbff5fbab2ca18976a",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "BSD-4-Clause-UC"
+      "new_license": "BSD-4-Clause-UC",
+      "notice_review": {
+        "old_license": [
+          "BSD-4-Clause-UC"
+        ],
+        "new_license": [
+          "BSD-4-Clause-UC"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/getrandom.2",
@@ -1459,7 +1849,20 @@
       "new_sha256": "bab1fb4bd3b8eae0795b8eb507c372edad9ea27d9f429cce945e645b400997b7",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/getresuid.2",
@@ -1476,7 +1879,20 @@
       "new_sha256": "78ad4071021db3ed1c6cff49dcc2d572d98512fc414bf878e0a80467559552f4",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/getrusage.2",
@@ -1509,7 +1925,20 @@
       "new_sha256": "f526940bdc76883822984cbe5cc14a0c2e3485419c6de0dfbf4b6e35284384ce",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "BSD-4-Clause-UC"
+      "new_license": "BSD-4-Clause-UC",
+      "notice_review": {
+        "old_license": [
+          "BSD-4-Clause-UC"
+        ],
+        "new_license": [
+          "BSD-4-Clause-UC"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/gettid.2",
@@ -1542,7 +1971,20 @@
       "new_sha256": "17f39d3433ee4b276ba93a587c3d92672dd729b81c2ed303e575b476ba01012f",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "GPL-2.0-or-later"
+      "new_license": "GPL-2.0-or-later",
+      "notice_review": {
+        "old_license": [
+          "GPL-2.0-or-later"
+        ],
+        "new_license": [
+          "GPL-2.0-or-later"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/idle.2",
@@ -1559,7 +2001,20 @@
       "new_sha256": "1f31d2bd08ae20af1efb978e1ade83c08fc180b080147f537f407288f98e5b23",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/inotify_add_watch.2",
@@ -1648,7 +2103,20 @@
       "new_sha256": "abf81d95f1230d6cb44428c78140f3fe04c12c6b84a0fea84095d24e44f704bd",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "GPL-2.0-or-later"
+      "new_license": "GPL-2.0-or-later",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "GPL-2.0-or-later"
+        ],
+        "license_changed": true,
+        "attribution_changed": false,
+        "comment_changed": true,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/ioprio_set.2",
@@ -1657,7 +2125,20 @@
       "new_sha256": "61a7182d84cdea10d260725979f12dc8eba0381ed6d8f14b58849276c9a16359",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "GPL-2.0-or-later"
+      "new_license": "GPL-2.0-or-later",
+      "notice_review": {
+        "old_license": [
+          "GPL-2.0-or-later"
+        ],
+        "new_license": [
+          "GPL-2.0-or-later"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/ipc.2",
@@ -1674,7 +2155,20 @@
       "new_sha256": "1f12329d4d1ea0401c39e391564abc66c0e555707d1d6276974011e12d3fa3d4",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/kexec_load.2",
@@ -1683,7 +2177,20 @@
       "new_sha256": "5949ada37cc21cf63c8bd196f95a420cad19ba672d71d213a057233e704b5e7b",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/keyctl.2",
@@ -1692,7 +2199,20 @@
       "new_sha256": "23db5ca85682fb811f053fe7beee212dfc9e6c0e99c7393693b8d3b4f143b7c6",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/kill.2",
@@ -1709,7 +2229,20 @@
       "new_sha256": "5790950d659b8426af77553ea0b52922b0e3796ea1bd5e0e3b1c6e753b2f63b1",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/landlock_create_ruleset.2",
@@ -1750,7 +2283,20 @@
       "new_sha256": "4e48b9f76681a6124a1fcfe7907abf7e3783f1648394a0706ced82137567cc56",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/listxattr.2",
@@ -1759,7 +2305,20 @@
       "new_sha256": "fef79c535e8d8be5ffcdf91cf8498e2987877b9463642b0f262409c4449c0dba",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "GPL-2.0-or-later"
+      "new_license": "GPL-2.0-or-later",
+      "notice_review": {
+        "old_license": [
+          "GPL-2.0-or-later"
+        ],
+        "new_license": [
+          "GPL-2.0-or-later"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/lookup_dcookie.2",
@@ -1768,7 +2327,20 @@
       "new_sha256": "80c8d0fb8fa6e16314bc4d717a0772970bd7217e8afcd1c5225b14dee8432eb1",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/lseek.2",
@@ -1785,7 +2357,20 @@
       "new_sha256": "75f53930bc4a832fd2bd10a99032b49190141c291088fa8b5e464337973ba6e4",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/mbind.2",
@@ -1794,7 +2379,20 @@
       "new_sha256": "b5da02d949ddfd5056c01ca81a4cb70df31f846b7b20c3f25086163dc12432cc",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft-var"
+      "new_license": "Linux-man-pages-copyleft-var",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft-var"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft-var"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/membarrier.2",
@@ -1803,7 +2401,20 @@
       "new_sha256": "848a6cfee8c457e5c2330e83398a1164ddb59b5195efdb66b1a5ac3ac06ee2aa",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/memfd_create.2",
@@ -1812,7 +2423,20 @@
       "new_sha256": "de92c54ee042e5e64bdea129a09331a1bd0803db55eedc57f88c41df784c9a01",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "GPL-2.0-or-later"
+      "new_license": "GPL-2.0-or-later",
+      "notice_review": {
+        "old_license": [
+          "GPL-2.0-or-later"
+        ],
+        "new_license": [
+          "GPL-2.0-or-later"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/memfd_secret.2",
@@ -1829,7 +2453,20 @@
       "new_sha256": "e89598f0e64354e0f912de5cf51b743a1d2bb8c6c6457b7ce106ec8ddbe834fe",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft-2-para"
+      "new_license": "Linux-man-pages-copyleft-2-para",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft-2-para"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft-2-para"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/mincore.2",
@@ -1838,7 +2475,20 @@
       "new_sha256": "e0707181f6c12e62e12e2c9a72751151b99e45c375f7d0781695451d1aee8e23",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/mkdir.2",
@@ -1863,7 +2513,20 @@
       "new_sha256": "8cc2646a46b65181ebabcdba873b4461c7e1bedba0aa26412e0756fcda83eeea",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "GPL-2.0-or-later"
+      "new_license": "GPL-2.0-or-later",
+      "notice_review": {
+        "old_license": [
+          "GPL-2.0-or-later"
+        ],
+        "new_license": [
+          "GPL-2.0-or-later"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/mmap.2",
@@ -1872,7 +2535,20 @@
       "new_sha256": "7bce2d74f79812712a5aa3b727215eb7339ff9681f92661ef294a1ed98855ce6",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/mmap2.2",
@@ -1889,7 +2565,20 @@
       "new_sha256": "9115958b9095a07c62c22735501662ef1588247773ea6ad62b9a6726deede8f1",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "GPL-2.0-or-later"
+      "new_license": "GPL-2.0-or-later",
+      "notice_review": {
+        "old_license": [
+          "GPL-2.0-or-later"
+        ],
+        "new_license": [
+          "GPL-2.0-or-later"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/mount.2",
@@ -1898,7 +2587,20 @@
       "new_sha256": "2a4be22e424e63704097a68574ac076e94314c3f179199f8e1b9680613cbc63a",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/mount_setattr.2",
@@ -1907,7 +2609,20 @@
       "new_sha256": "961c5d7c6a13707df945ff5a71f0bc3fe011bff967e221600dce8456834fa062",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/move_mount.2",
@@ -1932,7 +2647,20 @@
       "new_sha256": "3f8db0627b6cdd7d0e5c488eeee70ef56a37139374f89ccc4fcf7da3855e4a93",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/mq_getsetattr.2",
@@ -1949,7 +2677,20 @@
       "new_sha256": "c11539c32f987f376f0160ac9db6936921fd698924c44f80e5d6d029eb6d30d3",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "GPL-2.0-or-later"
+      "new_license": "GPL-2.0-or-later",
+      "notice_review": {
+        "old_license": [
+          "GPL-2.0-or-later"
+        ],
+        "new_license": [
+          "GPL-2.0-or-later"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/msgctl.2",
@@ -1974,7 +2715,20 @@
       "new_sha256": "d022ded03c16000cdffcc597ee605cc4422efe051d1b52336e24b5b7b407f84a",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/msync.2",
@@ -1983,7 +2737,20 @@
       "new_sha256": "fc67dd83825cfedf29e2bd0e83bda98e0d2a4dac602df19be536442939981af8",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/nanosleep.2",
@@ -2016,7 +2783,20 @@
       "new_sha256": "79370d9a92723f1ef29f4163e94ed35a49fb1db722a02e6e912347b830d66956",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": true,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/open_by_handle_at.2",
@@ -2025,7 +2805,20 @@
       "new_sha256": "6c398540e521c657e5e9231b6902378d1f63984370f986e8fd9cf24c1ef75162",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/open_tree.2",
@@ -2058,7 +2851,20 @@
       "new_sha256": "0e3f9cf06460da2e4753a0149004efdb25c8fcaac6b9b6e1280d51600d8eeed8",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "GPL-2.0-or-later"
+      "new_license": "GPL-2.0-or-later",
+      "notice_review": {
+        "old_license": [
+          "GPL-2.0-or-later"
+        ],
+        "new_license": [
+          "GPL-2.0-or-later"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/personality.2",
@@ -2067,7 +2873,20 @@
       "new_sha256": "98b30789e5f4f3f0fa806b803b54d419a24ba2a34c6f204de47a61603837aad5",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/pidfd_getfd.2",
@@ -2084,7 +2903,20 @@
       "new_sha256": "7ca5559432876bf9bf6186f3ab68ed67c89cbf91b26ead9e4847aeefeac17118",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/pidfd_send_signal.2",
@@ -2093,7 +2925,20 @@
       "new_sha256": "96cafbec46c95a5ee5a4d3e0387385f741de512ba54609faba9e26511b99098f",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/pipe.2",
@@ -2102,7 +2947,20 @@
       "new_sha256": "bad444d7b3cb98cc868cddca4090f85a52a51203fdfce3fcd997cea5cbf404ba",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/pivot_root.2",
@@ -2111,7 +2969,20 @@
       "new_sha256": "d9bee176e9f9533b8cb41200f529f84f94dc0633e773c5bb5d671a4dcd3db9cc",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/pkey_alloc.2",
@@ -2128,7 +2999,20 @@
       "new_sha256": "d6e65ced5ca8dbdb41b1ee0cb546b3821993913dcbc7213fc32bfe2c0040863f",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/posix_fadvise.2",
@@ -2153,7 +3037,20 @@
       "new_sha256": "f9a27c2c5460c2a378e83f0ba2d76db467dd05d384fcddd2224fe38e9a85e147",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/process_madvise.2",
@@ -2178,7 +3075,20 @@
       "new_sha256": "f8292feb4173b5146498b57066748b502a5b0aafea56e7b9c3d8136c3b64bc9c",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "GPL-2.0-or-later"
+      "new_license": "GPL-2.0-or-later",
+      "notice_review": {
+        "old_license": [
+          "GPL-2.0-or-later"
+        ],
+        "new_license": [
+          "GPL-2.0-or-later"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/query_module.2",
@@ -2187,7 +3097,20 @@
       "new_sha256": "b6251c5498828a1be95f9bd7107339ef6a9561d8915770108207e2fe4248f6fc",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "GPL-1.0-or-later"
+      "new_license": "GPL-1.0-or-later",
+      "notice_review": {
+        "old_license": [
+          "GPL-1.0-or-later"
+        ],
+        "new_license": [
+          "GPL-1.0-or-later"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/quotactl.2",
@@ -2204,7 +3127,20 @@
       "new_sha256": "8b97a7009d27f23b331d7d46c15fffbcacd660ccb11f802b8ab1d89552e6d4dc",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/readahead.2",
@@ -2229,7 +3165,20 @@
       "new_sha256": "ae0aec6f8dab76c23ff5e2f09f5bcbc672d6fdd7386a6baff0a6dbb768d7ac4c",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "BSD-4-Clause-UC"
+      "new_license": "BSD-4-Clause-UC",
+      "notice_review": {
+        "old_license": [
+          "BSD-4-Clause-UC"
+        ],
+        "new_license": [
+          "BSD-4-Clause-UC"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/readv.2",
@@ -2254,7 +3203,20 @@
       "new_sha256": "808c11ae2737f4603ee488d9c3cee24da043d3b5727d293a27af2358563d3d65",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "BSD-4-Clause-UC"
+      "new_license": "BSD-4-Clause-UC",
+      "notice_review": {
+        "old_license": [
+          "BSD-4-Clause-UC"
+        ],
+        "new_license": [
+          "BSD-4-Clause-UC"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/recvmmsg.2",
@@ -2263,7 +3225,20 @@
       "new_sha256": "455042a4dbfe83f131db924750580a79574d1e51a1226c261d041b681b4865a3",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/remap_file_pages.2",
@@ -2272,7 +3247,20 @@
       "new_sha256": "1c5da9b2110c5b469c576aaca25f38570fb195c0d52d38f1ee2b068801615414",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/removexattr.2",
@@ -2289,7 +3277,20 @@
       "new_sha256": "db68f0b057994e455001ea063a01e2325eefc6eb408e840058adce7c3eeeb4fd",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/request_key.2",
@@ -2298,7 +3299,20 @@
       "new_sha256": "e24a526516c2d2ced12c7f6a1e56c4f8ef4cb0d97018b3f6c58c8474db036aa5",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "GPL-2.0-or-later"
+      "new_license": "GPL-2.0-or-later",
+      "notice_review": {
+        "old_license": [
+          "GPL-2.0-or-later"
+        ],
+        "new_license": [
+          "GPL-2.0-or-later"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/restart_syscall.2",
@@ -2347,7 +3361,20 @@
       "new_sha256": "e10201233c10a1343ea55223e46929c97c45bc86d7e13cc4311136d96d4f8758",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "GPL-2.0-or-later"
+      "new_license": "GPL-2.0-or-later",
+      "notice_review": {
+        "old_license": [
+          "GPL-2.0-or-later"
+        ],
+        "new_license": [
+          "GPL-2.0-or-later"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/sched_setattr.2",
@@ -2356,7 +3383,20 @@
       "new_sha256": "a268613ebeceda9969455757fb979cc7729811d979742fb2cff5023a656f9af0",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": true,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/sched_setparam.2",
@@ -2389,7 +3429,20 @@
       "new_sha256": "0dceed25fc3c8920e7edadc448c4554a0710a1ac2de6a64eb1d138c5d1f3f694",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/select.2",
@@ -2398,7 +3451,20 @@
       "new_sha256": "be77b13ed9901e5cb30318bb44df2ca913105fd0610ddee6028047bf315131d4",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": true,
+        "comment_changed": true,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/semctl.2",
@@ -2415,7 +3481,20 @@
       "new_sha256": "9d8a8706a6406ab26301e8905bb928b9d13b26917fa43c0b68fdf6e7929f8c76",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/semop.2",
@@ -2432,7 +3511,20 @@
       "new_sha256": "93c10d96586648f6984a883bb9adb15289eb52d394ca6cd5bbac2a11770a92ee",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "BSD-4-Clause-UC"
+      "new_license": "BSD-4-Clause-UC",
+      "notice_review": {
+        "old_license": [
+          "BSD-4-Clause-UC"
+        ],
+        "new_license": [
+          "BSD-4-Clause-UC"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/sendfile.2",
@@ -2449,7 +3541,20 @@
       "new_sha256": "16be06f64d7e437bdd43e80739ae1bdf75fe8b6b23f602300ccba0fdfa6e8cec",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/set_mempolicy.2",
@@ -2506,7 +3611,20 @@
       "new_sha256": "f28895862e313d43f4089300143decd74c1d58599d246c81d8d3dc9f52cb0a0f",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "GPL-2.0-only"
+      "new_license": "GPL-2.0-only",
+      "notice_review": {
+        "old_license": [
+          "GPL-2.0-only"
+        ],
+        "new_license": [
+          "GPL-2.0-only"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/setpgid.2",
@@ -2531,7 +3649,20 @@
       "new_sha256": "32393103cb182d003b8834cc638726ac28012f72085f5dacc9f3d649b035e5c8",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "GPL-2.0-or-later"
+      "new_license": "GPL-2.0-or-later",
+      "notice_review": {
+        "old_license": [
+          "BSD-4-Clause-UC"
+        ],
+        "new_license": [
+          "GPL-2.0-or-later"
+        ],
+        "license_changed": true,
+        "attribution_changed": true,
+        "comment_changed": true,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/setsid.2",
@@ -2556,7 +3687,20 @@
       "new_sha256": "b2916975b4030bc3f1586231d1010b781bb3cd8a9245e6e87678271492563d72",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "GPL-2.0-or-later"
+      "new_license": "GPL-2.0-or-later",
+      "notice_review": {
+        "old_license": [
+          "GPL-2.0-or-later"
+        ],
+        "new_license": [
+          "GPL-2.0-or-later"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/sgetmask.2",
@@ -2581,7 +3725,20 @@
       "new_sha256": "3381b4763c36691af02eb3ef073aa4417bd8b5445406cafbff2d9539b5bb8987",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/shmop.2",
@@ -2590,7 +3747,20 @@
       "new_sha256": "1dcf79ec2cbe40b41d6dfca5cf615497d766c21dec8cf6e398cdba2608fb71f3",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/shutdown.2",
@@ -2607,7 +3777,20 @@
       "new_sha256": "4c941618e791c5e023248c3f691ec84c47ccb21981e52d6c81ce157e149746e0",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/sigaltstack.2",
@@ -2712,7 +3895,20 @@
       "new_sha256": "66129a5d4ab0bd66e92060bb6fbf05f6f70265e5794635c4938f1f3e23efbf07",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/statfs.2",
@@ -2769,7 +3965,20 @@
       "new_sha256": "88cabac3306f4864365b4bff5831ea327c6430ac3daea71aaec2b1604ed8174c",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": true,
+        "comment_changed": true,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/sync_file_range.2",
@@ -2818,7 +4027,20 @@
       "new_sha256": "580324aaec07e38bf9538fbbcf904d7a2447baeac70da533ce87d5fa4788d405",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/time.2",
@@ -2835,7 +4057,20 @@
       "new_sha256": "71ebf7a3e7d32022ec98479484b1bc058b4980d981e17cc4b82a68b31041c02f",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/timer_delete.2",
@@ -2868,7 +4103,20 @@
       "new_sha256": "4e831f0b388c851e72c201af5cb9dad075b1f4474b5dd034a4c05e7df7012a25",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "GPL-2.0-or-later"
+      "new_license": "GPL-2.0-or-later",
+      "notice_review": {
+        "old_license": [
+          "GPL-2.0-or-later"
+        ],
+        "new_license": [
+          "GPL-2.0-or-later"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/times.2",
@@ -2941,7 +4189,20 @@
       "new_sha256": "f59db788ebd0309592e8f55ec0ecdfd5cbf2aecf55c4577d83161f5934ff3401",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "GPL-1.0-or-later"
+      "new_license": "GPL-1.0-or-later",
+      "notice_review": {
+        "old_license": [
+          "GPL-1.0-or-later"
+        ],
+        "new_license": [
+          "GPL-1.0-or-later"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/uretprobe.2",
@@ -2966,7 +4227,20 @@
       "new_sha256": "7226aad589bc5478c07bfb5fb46ba08ffb8574121cca197575d56504973b9a52",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/ustat.2",
@@ -3031,7 +4305,20 @@
       "new_sha256": "0ed5992ef1b7fadb61e79217d87c41ed05801683d6667a20ae24d3bdf0214305",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/wait4.2",
@@ -3048,7 +4335,20 @@
       "new_sha256": "ee1deb458d54a57ea5f0ad0b3e6ff734d05fc5030c340b374e89bb5aec2f496a",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man3/getcwd.3",
@@ -3057,7 +4357,20 @@
       "new_sha256": "a927a22e34736b8486164aa87213f558fe171e0d976a9ac2091aaf908b3c3be6",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man3/mq_notify.3",
@@ -3066,7 +4379,20 @@
       "new_sha256": "f078956d58a385876b5fd157a7941c7fc42fef7bfd7706721514b9e6f98e73a7",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man3/mq_open.3",
@@ -3083,7 +4409,20 @@
       "new_sha256": "17aaf4a605f4f90ff2499d35fa05c3ee2c0fc87097491f2d92a31e151053a867",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man3/mq_send.3",
@@ -3092,7 +4431,20 @@
       "new_sha256": "4fb988948534f91b3390d56ff0c15c4f85b62e65753a9b3b982eaa59c086d188",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man3/mq_unlink.3",
@@ -3109,7 +4461,20 @@
       "new_sha256": "d2de350cd663c1e546f53d76c024ee094c7bdbc7fc79ee911b7ecf5934f69761",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/ioctl_eventpoll.2",
@@ -3118,7 +4483,20 @@
       "new_sha256": "573ce54ef0d551f8640889dbb7a6bb7874bd05f8fc6de9d4a6869b5464c6530f",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2/ioctl_fsmap.2",
@@ -3231,7 +4609,20 @@
       "new_sha256": "0e7759ac1095f915ab260920dd96ae562721baa81b8e4f8227eed44d68569610",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2const/FAT_IOCTL_SET_ATTRIBUTES.2const",
@@ -3240,7 +4631,20 @@
       "new_sha256": "f795576048f8472f25b5d5c8935639a4cd925768a0c21ccfffbcb61a03bdbb80",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2const/FICLONE.2const",
@@ -3273,7 +4677,20 @@
       "new_sha256": "aae4f7b4885a8b2660a4341c58f5d4671457d099545678244a55acd892ea511b",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2const/FS_IOC_SETFSLABEL.2const",
@@ -3450,7 +4867,20 @@
       "new_sha256": "7b017f44bc182ea50d3598464f41c164d92729dddff056dad9517672b44ec443",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": true
+      }
     },
     {
       "path": "man/man2const/IP_LOCAL_PORT_RANGE.2const",
@@ -3587,7 +5017,20 @@
       "new_sha256": "05491fdb998317eecdb4f2b77e995f2686f3a1e6bee045dbcf16e96eec651e22",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2const/IP_RETOPTS.2const",
@@ -3764,7 +5207,20 @@
       "new_sha256": "254f62d161ab420c84ee1c3370f91aa31813a76778683c5c8bb03802243c71c7",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2const/KEYCTL_CHOWN.2const",
@@ -3781,7 +5237,20 @@
       "new_sha256": "abcd80e9b3f0fa24b732bc8441ab0133569c06ccf964716c0b52c320b04fce20",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": true,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2const/KEYCTL_DESCRIBE.2const",
@@ -3790,7 +5259,20 @@
       "new_sha256": "781c6abaeaa58dffef0e202308f4f483c94dab13f5a56d306d46cc22f27c14d1",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2const/KEYCTL_DH_COMPUTE.2const",
@@ -3799,7 +5281,20 @@
       "new_sha256": "6463614d724cb683ca658ea955da0eaf7bccffbb97ae2f6d1075884926140790",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2const/KEYCTL_GET_KEYRING_ID.2const",
@@ -3824,7 +5319,20 @@
       "new_sha256": "78abedf90ab449d2f3bee17fef7acaabe00ec0425987ee636d4e295971e222a0",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2const/KEYCTL_INSTANTIATE.2const",
@@ -3833,7 +5341,20 @@
       "new_sha256": "43d83bf98fc9a4d4d8e529c3cd47b3556c2d7d7e75f7cf391ac6bb4a2f4a88b4",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2const/KEYCTL_INVALIDATE.2const",
@@ -3866,7 +5387,20 @@
       "new_sha256": "e07b8b78f374b0d9e69fe8d368d30c4ccf9ecc07cfc6ad7e8aae6a202b1f860e",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2const/KEYCTL_RESTRICT_KEYRING.2const",
@@ -3939,7 +5473,20 @@
       "new_sha256": "c7754f5472778c8087a8afbcae286379b9d6f257be75d8ce36515df87e4652d5",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2const/NS_GET_NSTYPE.2const",
@@ -3964,7 +5511,20 @@
       "new_sha256": "5ec15d8b3f27d5a2fd3d526e51b665acb6b60f891d12ece5fe9ca8d649377b13",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2const/PAGEMAP_SCAN.2const",
@@ -4061,7 +5621,20 @@
       "new_sha256": "be70025beed3c2ce1a2b479c64d4abd7c2b68a4325f3ba42099b952c8e00ef27",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2const/PR_GET_CHILD_SUBREAPER.2const",
@@ -4270,7 +5843,20 @@
       "new_sha256": "6f8c62fa61d2ebde704be042ef6f8e65ae0d4c37303a5bbebcb0767547fa151a",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2const/PR_PAC_RESET_KEYS.2const",
@@ -4279,7 +5865,20 @@
       "new_sha256": "2a3e211ef85a2803b85395ba946540ea182a179095126eaab24450543be1397e",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2const/PR_RISCV_SET_ICACHE_FLUSH_CTX.2const",
@@ -4288,7 +5887,20 @@
       "new_sha256": "8fb7dabf40ea0e211a83ff4de46bd51e686bae8ed5a2cad4c7a853b3f3068fcd",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2const/PR_SET_CHILD_SUBREAPER.2const",
@@ -4305,7 +5917,20 @@
       "new_sha256": "60163ff6ca5489ee6da397889fb3f36c23519b9e7e5e84ee0f126bfc7c7a1dfb",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2const/PR_SET_ENDIAN.2const",
@@ -4322,7 +5947,20 @@
       "new_sha256": "a9c981c8bf32a35f1aec25d30071163266c8ef652df4ed32f7aff108de1adbf8",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2const/PR_SET_FPEMU.2const",
@@ -4459,7 +6097,20 @@
       "new_sha256": "98799e09e7543f90024ad2a5fa1244dd9dde907646a7b23aee07ef2de518ed96",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2const/PR_SET_PDEATHSIG.2const",
@@ -4476,7 +6127,20 @@
       "new_sha256": "b1ccd180d6be0708d702fb5637aa46a41938d66dd455a58d73615929d53780b0",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2const/PR_SET_SECCOMP.2const",
@@ -4501,7 +6165,20 @@
       "new_sha256": "f492e8f3d0e0896d10e46ee1dc883d5001bc985301e28af14b303ecf7de3e2ec",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2const/PR_SET_SYSCALL_USER_DISPATCH.2const",
@@ -4510,7 +6187,20 @@
       "new_sha256": "7aff3078eb3161e3d35bff4d63e413d5b30bddc6e6d6c5f4340339871fa15baa",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2const/PR_SET_TAGGED_ADDR_CTRL.2const",
@@ -4519,7 +6209,20 @@
       "new_sha256": "55ab0b887ba9f7869bcf899b3d92c783ff25ea4ae320ef1e6a696b0674c51caa",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2const/PR_SET_THP_DISABLE.2const",
@@ -4560,7 +6263,20 @@
       "new_sha256": "12905bc8192d5f674f324cdf6eae26cdc5bd5a136eadad455eed2c2387547a1a",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2const/PR_SET_VMA.2const",
@@ -4577,7 +6293,20 @@
       "new_sha256": "6f689adacd92c412fea9eea384711ec439c76a7222d750d02d741a47e45e2854",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2const/PR_SVE_SET_VL.2const",
@@ -4586,7 +6315,20 @@
       "new_sha256": "94f3e2f1cb0ab092d0aee90df5c8f591b43de5ebd507e8bfd9909ca3c0962bc9",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2const/PR_TASK_PERF_EVENTS_DISABLE.2const",
@@ -4771,7 +6513,22 @@
       "new_sha256": "d74f5bf9cb0d4903f27b055613f5c4c349f7ffe679ba49ded714b8e91ae12beb",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "GPL-1.0-or-later"
+      "new_license": "GPL-1.0-or-later",
+      "notice_review": {
+        "old_license": [
+          "GPL-1.0-or-later",
+          "GPL-2.0-or-later */"
+        ],
+        "new_license": [
+          "GPL-1.0-or-later",
+          "GPL-2.0-or-later */"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2const/TCXONC.2const",
@@ -4972,7 +6729,20 @@
       "new_sha256": "54b19e13965fa96aa34152f71ae68277a5781a83764e24d793aae672fdd0abb8",
       "status": "changed",
       "screening": "requires-content-review",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2const/UFFDIO_ZEROPAGE.2const",
@@ -4989,7 +6759,20 @@
       "new_sha256": "ed4f1b411d6f555da0124e7a861d36fa4409f54d72d6e13ac53e04ffc3997d1b",
       "status": "changed",
       "screening": "normalized-identical",
-      "new_license": "Linux-man-pages-copyleft"
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
     },
     {
       "path": "man/man2type/dqblk.2type",
@@ -5063,5 +6846,13 @@
       "status": "identical",
       "new_license": "Linux-man-pages-copyleft"
     }
-  ]
+  ],
+  "legal_screening": {
+    "date": "2026-12-23",
+    "changed_pages_with_spdx_notice_delta": 4,
+    "changed_pages_with_attribution_delta": 4,
+    "changed_pages_with_roff_comment_delta": 14,
+    "changed_pages_with_title_non_date_delta": 1,
+    "scope": "Inspección de los avisos literales de las 137 páginas con diferencia de bytes; no es dictamen jurídico. Puede haber múltiples avisos SPDX en secciones del mismo documento."
+  }
 }

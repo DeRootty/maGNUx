@@ -16,6 +16,21 @@ Los 501 nombres canónicos se obtuvieron del README histórico y se cruzaron con
 
 El cribado elimina temporalmente comentarios roff, líneas .TH, cambios de párrafo (.P, \\& y líneas vacías) y normaliza espacios, comillas y \\~; no se modifica ningún original. Los 83 casos requieren comprobar especialmente licencias, atribuciones, fecha/título y presentación de ejemplos antes de declarar equivalencia. Los 54 casos se identifican abajo por tipo de diferencia observada. La igualdad textual, incluso byte a byte, no implica igualdad del comportamiento del kernel. No se vuelve a contabilizar el cotejo anterior como revisión de 6.21.
 
+## Diferencial de licencias, atribuciones y comentarios
+
+Comprobación adicional de las 137 páginas modificadas: **4 cambian uno o más avisos SPDX, 4 modifican líneas de atribución de copyright, 14 modifican comentarios roff y 1 cambia el título/cabecera más allá de la fecha** (IP_HDRINCL). Las categorías se solapan; no son cambios de comportamiento. Los avisos se registran literalmente en `notice_review` del manifiesto. En particular, el resultado del cribado de texto no autoriza a reutilizar sin atención los avisos de 6.20.
+
+| Página | Avisos SPDX de 6.20 | Avisos SPDX de 6.21 |
+|---|---|---|
+| bind(2) | Linux-man-pages-copyleft; BSD-4-Clause-UC | GPL-2.0-or-later; BSD-4-Clause-UC |
+| connect(2) | Linux-man-pages-copyleft; BSD-4-Clause-UC | GPL-2.0-or-later; BSD-4-Clause-UC |
+| iopl(2) | Linux-man-pages-copyleft | GPL-2.0-or-later |
+| setreuid(2) | BSD-4-Clause-UC | GPL-2.0-or-later |
+
+La coexistencia de varios avisos en un archivo no se interpreta como una expresión SPDX combinada: pueden corresponder a secciones distintas. Se preservarán los avisos completos y la nueva atribución al incorporar las fuentes de la edición 6.21; las traducciones y avisos históricos de 6.20 no se relicencian ni se sobrescriben.
+
+Atribuciones añadidas: epoll_ctl(2), select(2), setreuid(2) y sync(2). Los demás cambios de comentarios afectan a referencias o nombres históricos de sistemas. La edición de 6.21 anuncia correcciones de copyright, por lo que estos cambios se registran separadamente de la ABI. [Anuncio del mantenedor](https://lkml.iu.edu/2612.2/10821.html).
+
 ## Nuevas entradas del manual de sección 2
 
 También se compararon todas las entradas literales (incluidas remisiones) de man2, man2const y man2type: 885 → 889; 742 idénticas, 143 modificadas, cuatro incorporaciones, ninguna eliminación de ruta. No se cuentan aliases como operaciones adicionales. El manifiesto registra cada delta de esta inspección.
@@ -67,7 +82,7 @@ Clasificación preliminar de los pasajes que no se igualan tras el cribado. No s
 | [sched_setaffinity.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/sched_setaffinity.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
 | [seccomp.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/seccomp.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
 | [shmget.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/shmget.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
-| [timerfd_create.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/timerfd_create.md) | Cambia la descripción de EINVAL para new_value: tv_nsec > 999999999 o tv_sec < 0; no deducir que ahora admite nanosegundos negativos. Ambos fs/timerfd.c llaman itimerspec64_valid; contrastar validador completo. |
+| [timerfd_create.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/timerfd_create.md) | Cambia la descripción de EINVAL para new_value: tv_nsec > 999999999 o tv_sec < 0; no deducir que ahora admite nanosegundos negativos. Ambos fs/timerfd.c llaman itimerspec64_valid; los dos validadores tienen blobs idénticos y rechazan tv_sec negativo y tv_nsec fuera de rango (incluido negativo por conversión a unsigned long). Corrección/precisión documental, no cambio observado del validador. |
 | [unshare.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/unshare.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
 | [userfaultfd.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/userfaultfd.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
 | [fcntl_locking.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/fcntl_locking.md) | Actualiza referencia a linux.git/Documentation/filesystems y elimina explicación de rutas/nombres antiguos. Diferencia documental histórica. |
@@ -93,7 +108,7 @@ Clasificación preliminar de los pasajes que no se igualan tras el cribado. No s
 ### Fuentes adicionales para distinguir documentación de semántica
 
 - [fanotify.h de base](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/fanotify.h) y [destino](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/fanotify.h): mismo blob `e710967c7c2633a4df06b50221061f88340cd7e6`; las versiones históricas corregidas del manual no son una novedad de 7.3.
-- [timerfd.c base](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/timerfd.c) y [destino](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/timerfd.c): ambos comprueban `itimerspec64_valid(new)`. La precisión del texto de error exige cotejar la función validadora, no anunciar un cambio de contrato.
+- [timerfd.c base](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/timerfd.c) y [destino](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/timerfd.c): ambos comprueban `itimerspec64_valid(new)`. Se contrastaron también [include/linux/time.h](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/linux/time.h#L62-L69) (blob idéntico `16cf4522d6f338176f1fa753360e8bdec2c7bc8d`) y [include/linux/time64.h](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/linux/time64.h#L97-L106) (blob idéntico `9934331c7b86b7fb981c7aec0494ac2f5e72977e`): ambos campos it_interval/it_value son validados y la conversión a unsigned long rechaza también tv_nsec negativo. El nuevo texto 6.21 no debe interpretarse como admisión de nanosegundos negativos.
 - [landlock.h destino](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/landlock.h): los nuevos derechos UDP constan en la cabecera; es un caso de cambio declarativo UAPI, además de diferencia documental.
 - [namei.c base](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/namei.c) y [destino](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/namei.c): las combinaciones de flags de rename se comprueban en ambos; la eliminación de una frase relativa a CAP_MKNOD en el manual no basta para una conclusión sobre permisos.
 
