@@ -24,6 +24,8 @@ La [cabecera UAPI de capacidades](capability.md) no introduce números nuevos po
 
 Contrastar cambios de identidad real/efectiva/fs, pérdida de conjuntos de capacidades, exec de binario no legible por el ejecutor, transición setuid/setgid, PR_GET/SET_DUMPABLE, fork y CLONE_VM, sin mm y namespace anidado. Verificar pdeath_signal y decisiones de los consumidores, con y sin LSM. Validar core_pattern, %d, filesystem de resolución, filtros, signo de fallo y correlación del evento con el resultado. No se declara seguridad adicional del conjunto ni se asignan anillos maGNUx.
 
+**Adenda lote 010:** [exec e identidad](exec-identidad.md) y [ELF/coredump](elf-coredump.md) amplían los efectos de la transición, el contexto de limpieza, avisos y diferencias de identidad; mantienen pendientes las pruebas de ejecución.
+
 ## Fuentes primarias fijadas
 
 - `kernel/cred.c`: [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/kernel/cred.c) · [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/kernel/cred.c)

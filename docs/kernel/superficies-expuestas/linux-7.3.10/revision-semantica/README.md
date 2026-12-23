@@ -44,7 +44,12 @@ Los lotes fijan evidencia de las dos revisiones exactas del kernel. Se mantienen
 | 009 | [Namespaces, listns y handles](namespaces-visibilidad.md) | Cambios confirmados y discrepancia de buffer; pruebas pendientes |
 | 009 | [procfs: subset, red y propiedad](procfs.md) | Cambios semánticos confirmados; pruebas pendientes |
 | 009 | [Cruce con man-pages](man-pages-lote-009.md) | Cribado por hash; revisión textual pendiente |
+| 010 | [binfmt_misc: registro, activación y cuota](binfmt-misc.md) | Cambios confirmados; discrepancias preexistentes y pruebas pendientes |
+| 010 | [binfmt_misc BPF](binfmt-misc-bpf.md) | Nuevo tipo B, struct_ops y kfuncs; pruebas pendientes |
+| 010 | [Exec: identidad y sustitución de loader](exec-identidad.md) | Cambios semánticos confirmados; casos combinados y pruebas pendientes |
+| 010 | [ELF, auxv, regset y coredump](elf-coredump.md) | Cambios confirmados; hardware y pruebas pendientes |
+| 010 | [Cruce con man-pages](man-pages-lote-010.md) | Cribado por hash; revisión textual pendiente |
 
-[Manifiesto de evidencia del lote 009](lote-009.json) · [Manifiesto de evidencia del lote 008](lote-008.json) · [Manifiesto de evidencia del lote 007](lote-007.json) · [Manifiesto de evidencia del lote 006](lote-006.json) · [Manifiesto de evidencia del lote 005](lote-005.json) · [Manifiesto de evidencia del lote 004](lote-004.json) · [Manifiesto de evidencia del lote 003](lote-003.json) · [Manifiesto de evidencia del lote 002](lote-002.json) · [Manifiesto de evidencia del lote 001](lote-001.json).
+[Manifiesto de evidencia del lote 010](lote-010.json) · [Manifiesto de evidencia del lote 009](lote-009.json) · [Manifiesto de evidencia del lote 008](lote-008.json) · [Manifiesto de evidencia del lote 007](lote-007.json) · [Manifiesto de evidencia del lote 006](lote-006.json) · [Manifiesto de evidencia del lote 005](lote-005.json) · [Manifiesto de evidencia del lote 004](lote-004.json) · [Manifiesto de evidencia del lote 003](lote-003.json) · [Manifiesto de evidencia del lote 002](lote-002.json) · [Manifiesto de evidencia del lote 001](lote-001.json).
 
-Siguiente: exec, identidad del ejecutable y formatos binarios (binfmt_misc/ELF), completar coredump, retomar io_uring y resto de familias de memoria, dispositivos/FS, red y namespaces. El orden podrá adaptarse a las dependencias entre operaciones. No se expresa un porcentaje de cierre semántico usando el número de rutas cambiadas como sustituto de la cobertura por contrato.
+Siguiente: retomar io_uring, operaciones y registros pendientes, continuar familias de memoria, dispositivos/FS, red, namespaces y demás interfaces. El orden podrá adaptarse a las dependencias entre operaciones. No se expresa un porcentaje de cierre semántico usando el número de rutas cambiadas como sustituto de la cobertura por contrato.

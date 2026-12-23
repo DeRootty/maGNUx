@@ -1,0 +1,442 @@
+{
+  "lote": "010",
+  "fecha": "2026-12-23",
+  "base": {
+    "version": "6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+  },
+  "destino": {
+    "version": "7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "estado": "cotejo-estatico-focalizado",
+  "fuentes": [
+    {
+      "path": "fs/binfmt_misc.c",
+      "base_blob": "9dadd2c14ab5e592a6c4682ca56bd9e2e5c647f2",
+      "target_blob": "620da85948b4d5ab0be01a363ec56d47e4e88be9"
+    },
+    {
+      "path": "include/linux/binfmts.h",
+      "base_blob": "65abd5ab8836cc283a9ffcf4c218a2e74c5b5f93",
+      "target_blob": "f686a37f7a0a049884bd9c8d993d0d84c39c7da9"
+    },
+    {
+      "path": "include/uapi/linux/binfmts.h",
+      "base_blob": "c6f9450efc120af7f82a3615e8f2aeed5d4924d9",
+      "target_blob": "aafc07d78b80a8905799f448141998a72618a9c3"
+    },
+    {
+      "path": "include/linux/binfmt_misc.h",
+      "base_blob": null,
+      "target_blob": "8045b10dd3e5c59013afae2d053ffd0b535561c6"
+    },
+    {
+      "path": "fs/Kconfig.binfmt",
+      "base_blob": "1949e25c7741b198c3c429260c90b519f8d85244",
+      "target_blob": "daeac4889d03efb3b5adb91f99e6481b116e6a40"
+    },
+    {
+      "path": "kernel/ucount.c",
+      "base_blob": "56d55664779420bfb6c3f27ab3a94e1a7b3584a2",
+      "target_blob": "94b70502dc9ded4de4a946b73141119efc3a26fe"
+    },
+    {
+      "path": "include/linux/user_namespace.h",
+      "base_blob": "9a9aebbf96b9f2a2f44ca4517bc36cdcf0d83c02",
+      "target_blob": "e38d9e60569f0067f3f0a699d2d0ac8c0d9d4a89"
+    },
+    {
+      "path": "kernel/user_namespace.c",
+      "base_blob": "702f934e69a9796119b18461f7cbb98ab5af4626",
+      "target_blob": "ba7da181dd760c547b1b2ae89bfa183628820fb0"
+    },
+    {
+      "path": "fs/exec.c",
+      "base_blob": "3f301138e65a0949b14eefe9453d19add28777b9",
+      "target_blob": "e738144cee6bac432090813c54e54d0afbfa072a"
+    },
+    {
+      "path": "Documentation/admin-guide/binfmt-misc.rst",
+      "base_blob": "59cd902e35497468f29f68b112f579f9b5de002b",
+      "target_blob": "d26b63a27c259bb95b14f9a7f35f1507f29aa0dd"
+    },
+    {
+      "path": "tools/testing/selftests/exec/Makefile",
+      "base_blob": "45a3cfc435cfd7ccacad36036231ecc2d34bc930",
+      "target_blob": "bb10d9523e7fc81a71346967944ead0794a82a62"
+    },
+    {
+      "path": "tools/testing/selftests/exec/binfmt_misc_disabled.c",
+      "base_blob": null,
+      "target_blob": "47c9e8a4ee42aad49ca803827e4f3fd6acef77ab"
+    },
+    {
+      "path": "tools/testing/selftests/exec/binfmt_misc_interplimit.c",
+      "base_blob": null,
+      "target_blob": "bf611c5517842c17c04211af119de06a356ea103"
+    },
+    {
+      "path": "tools/testing/selftests/exec/binfmt_misc_selfpin.c",
+      "base_blob": null,
+      "target_blob": "5286b0604eed2565bf1a7833e1d0b4b81cc851c6"
+    },
+    {
+      "path": "fs/binfmt_misc_bpf.c",
+      "base_blob": null,
+      "target_blob": "a3e26e8a402702383ee075b27a0c7b55a1a6883d"
+    },
+    {
+      "path": "tools/testing/selftests/exec/binfmt_misc_bpf.c",
+      "base_blob": null,
+      "target_blob": "b2a4518901b0f919e598c88538c5887a18e80e2b"
+    },
+    {
+      "path": "fs/namei.c",
+      "base_blob": "39169df7bcaeabef2b4ed4d36a533c2b16a5f9d1",
+      "target_blob": "2f877ed843dbd93f36fc46f15307f4a6a06d43e5"
+    },
+    {
+      "path": "include/linux/namei.h",
+      "base_blob": "fed86221c69c4bdb6fbd30d985e0af03e20f7b3e",
+      "target_blob": "86d657b24fc6a163f6206c821fe4453e327de5e4"
+    },
+    {
+      "path": "include/uapi/linux/fcntl.h",
+      "base_blob": "3741ea1b73d8500061567b6590ccf5fb4c6770f0",
+      "target_blob": "e43e3de3e9ee44a209448ebe1f907394a7c07ad6"
+    },
+    {
+      "path": "fs/binfmt_elf.c",
+      "base_blob": "e4653bb99946b1d9be67ff625d4344ca41d6e7ca",
+      "target_blob": "06d0df1053823eef18c714584d6215570c510cfd"
+    },
+    {
+      "path": "fs/binfmt_elf_fdpic.c",
+      "base_blob": "7834ca77877db794d48bb3aca4e5564a9a78b10a",
+      "target_blob": "068c46875c74423a1ee6f56cdd1a855820b092e9"
+    },
+    {
+      "path": "fs/binfmt_script.c",
+      "base_blob": "637daf6e4d4520f21d0cbfee242337f97e06d882",
+      "target_blob": "637daf6e4d4520f21d0cbfee242337f97e06d882"
+    },
+    {
+      "path": "include/uapi/linux/auxvec.h",
+      "base_blob": "cc61cb9b3e9af86a41b50d5221a1b94f4d6591bb",
+      "target_blob": "cc61cb9b3e9af86a41b50d5221a1b94f4d6591bb"
+    },
+    {
+      "path": "kernel/fork.c",
+      "base_blob": "0c46d69fab6f17e132ff9c1c7ed54bd3151528c8",
+      "target_blob": "74131c171d656e7f0c9d6e3f8cd42c2cab242d6d"
+    },
+    {
+      "path": "kernel/sys.c",
+      "base_blob": "bc89bd13311190baa95d8eddfdba75ad1ec56e14",
+      "target_blob": "755bfa5ccd92c632298a84954e79e662cef0e442"
+    },
+    {
+      "path": "security/commoncap.c",
+      "base_blob": "6bd4adeb4795cf7a429a75dd19913c6b310f3b06",
+      "target_blob": "3399535808fec77f905573a75093b901f359d1c2"
+    },
+    {
+      "path": "fs/proc/base.c",
+      "base_blob": "8480745351605be75b065dde8dc4836d71db91b0",
+      "target_blob": "1455de58e53cf0446e1674cdbfd096cfdf2acaa9"
+    },
+    {
+      "path": "include/linux/sched/exec_state.h",
+      "base_blob": null,
+      "target_blob": "9b61782510b8e4aef8c5d0a64f7a789a680eed19"
+    },
+    {
+      "path": "tools/testing/selftests/exec/binfmt_misc_transparent.c",
+      "base_blob": null,
+      "target_blob": "2ebf73de8018cb99970ba9e109f2cec6d44514b2"
+    },
+    {
+      "path": "tools/testing/selftests/exec/binfmt_misc_loader.c",
+      "base_blob": null,
+      "target_blob": "1e14dcd274afb8d57aa85dc6bc74a188568956ed"
+    },
+    {
+      "path": "arch/x86/include/uapi/asm/auxvec.h",
+      "base_blob": "6beb55bbefa40b475fea660075be2836b1771246",
+      "target_blob": "bdde9e18f94eebeb6a01342aadd34213f42cc950"
+    },
+    {
+      "path": "include/uapi/linux/rseq.h",
+      "base_blob": "c233aae5eac90be68a27b5f2c22cde10a3e7acd2",
+      "target_blob": "ca6fe1f9d05e7ee50f58629b8a9062f988908d84"
+    },
+    {
+      "path": "include/linux/rseq.h",
+      "base_blob": "69553e7c14c18c26a40b714ea34de55b521da4e0",
+      "target_blob": "7ef79b25e714b92b20ac05ef9a1e121f0a92fbc6"
+    },
+    {
+      "path": "mm/mmap.c",
+      "base_blob": "9bf16cc92f18532c3c53ac47e16d612aa9c1ce6b",
+      "target_blob": "6f22cd76be4f38a287fc6ab975dc8bdf6edeee98"
+    },
+    {
+      "path": "mm/mseal.c",
+      "base_blob": "3d2f06046e90b3c106fa7360c9a9334cae5a3492",
+      "target_blob": "7a8ac66dc215f3f748f9dded2cdfcaf52da0606e"
+    },
+    {
+      "path": "include/uapi/linux/elf.h",
+      "base_blob": "819ded2d39de2bfcfca3c25a52c8b8cd51a01c12",
+      "target_blob": "ee30dcd80901fc1fca274339466caf9dcf9f3b85"
+    },
+    {
+      "path": "arch/riscv/include/uapi/asm/ptrace.h",
+      "base_blob": "beff8df80ac9c36914bf75bf23de6ffff1b803f1",
+      "target_blob": "3de2b7124aff3e03c9ba7370a76e75fabde4131c"
+    },
+    {
+      "path": "arch/riscv/kernel/ptrace.c",
+      "base_blob": "32cd48a4cebb86065531761486ce7cc8e7412819",
+      "target_blob": "a0055743d3ba504637e93e5acabe846a2ece4f8b"
+    },
+    {
+      "path": "fs/coredump.c",
+      "base_blob": "b3cc7c0531ee1cce56fe0cbb298a5646cef67388",
+      "target_blob": "98f72f23331a03e0d5cc93ddc8814e48fc5e0eec"
+    },
+    {
+      "path": "include/linux/coredump.h",
+      "base_blob": "68861da4cf7c2ff6f36f52791066c31990efd1b1",
+      "target_blob": "7b38ee2e7913be0a07e88bf6058d8bff9720a339"
+    },
+    {
+      "path": "include/uapi/linux/coredump.h",
+      "base_blob": "dc3789b78af021b8ba68db8f4514e88193987d20",
+      "target_blob": "dc3789b78af021b8ba68db8f4514e88193987d20"
+    },
+    {
+      "path": "include/trace/events/coredump.h",
+      "base_blob": null,
+      "target_blob": "c7b9c53fc49869014dda122fcbefdaaeb2238f2e"
+    },
+    {
+      "path": "fs/pidfs.c",
+      "base_blob": "19ffb1f0bd27a11ba9b7f04e89997125cd971df4",
+      "target_blob": "c3e12616cb6b048bf65101525da9512917876ee4"
+    },
+    {
+      "path": "fs/fs_struct.c",
+      "base_blob": "a0b40ad5e7423e745980aae104da23fc43ba289c",
+      "target_blob": "56dc79b065bd478af5e84c0725937741601c4c64"
+    },
+    {
+      "path": "include/linux/fs_struct.h",
+      "base_blob": "baf200ab5c7777c2b08c3aa977fd37a413b09c26",
+      "target_blob": "97eef8d3863dd3227c11d624768cd06229eaa269"
+    },
+    {
+      "path": "include/uapi/linux/pidfd.h",
+      "base_blob": "6ccbabd9a68d8175fac811166a09069a2fce8ac7",
+      "target_blob": "0919246a1611c4bf2075353544d129136e911d45"
+    }
+  ],
+  "contratos": [
+    {
+      "nombre": "binfmt_misc registro",
+      "delta": "T,L,D,B; incompatibilidades y delimitador; ruta absoluta C no F",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "binfmt_misc activación",
+      "delta": "primera publicación, prioridad, unlink, formato, eliminación entradas D",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "max_binfmt_misc_interpreters",
+      "delta": "cuota y sujeto de carga; intérpretes retenidos",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "binfmt_misc_ops",
+      "delta": "tipo B, match/load, ámbito userns y vida struct_ops",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "bpf_binprm_*",
+      "delta": "cuatro kfuncs y flags por ejecución; vínculos sellados",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "execve / execveat",
+      "delta": "prototipos conservados, precedencia de errno y nuevo estado de ejecución",
+      "estado": "confirmed-static-partial"
+    },
+    {
+      "nombre": "T",
+      "delta": "auxv bit 1, argv, fd, identidad y denegación de escritura",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "L",
+      "delta": "sustitución PT_INTERP (ELF/FDPIC) y descarte según formato",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "PR_SET_MM_MAP",
+      "delta": "contrato localizado de función idéntico, sin concesión por T",
+      "estado": "confirmed-static-partial"
+    },
+    {
+      "nombre": "ELF auxv",
+      "delta": "RSEQ 28/32 → 33/64; AT_VECTOR_SIZE_ARCH compilación",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "ELF memoria y nota RISC-V",
+      "delta": "MMAP_PAGE_ZERO; NT_RISCV_USER_CFI",
+      "estado": "confirmed-static-partial"
+    },
+    {
+      "nombre": "coredump",
+      "delta": "credencial de limpieza, avisos sysctl, traza y pidfd",
+      "estado": "confirmed-static-partial"
+    }
+  ],
+  "manual": {
+    "selection": [
+      {
+        "path": "man/man2/access.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/bpf.2",
+        "status": "changed",
+        "screening": "requires-content-review"
+      },
+      {
+        "path": "man/man2/capget.2",
+        "status": "changed",
+        "screening": "requires-content-review"
+      },
+      {
+        "path": "man/man2/chroot.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/clone.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/execve.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/execveat.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/fcntl.2",
+        "status": "changed",
+        "screening": "requires-content-review"
+      },
+      {
+        "path": "man/man2/getrlimit.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/mmap.2",
+        "status": "changed",
+        "screening": "requires-content-review"
+      },
+      {
+        "path": "man/man2/mount.2",
+        "status": "changed",
+        "screening": "requires-content-review"
+      },
+      {
+        "path": "man/man2/open.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/openat2.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/personality.2",
+        "status": "changed",
+        "screening": "requires-content-review"
+      },
+      {
+        "path": "man/man2/pidfd_getfd.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/prctl.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/ptrace.2",
+        "status": "changed",
+        "screening": "requires-content-review"
+      },
+      {
+        "path": "man/man2/read.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/readlink.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/setuid.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/stat.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/unlink.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/wait.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/write.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      }
+    ],
+    "counts": {
+      "identical": 7,
+      "normalized": 10,
+      "review": 7
+    }
+  },
+  "limitaciones": [
+    "No compilación, ejecución ni certificación de seguridad. Selftests localizados y examinados, no ejecutados.",
+    "No revisión exhaustiva de todos los formatos, arquitecturas, funciones BPF, LSM, coredump o dependencias.",
+    "Cribado del manual por manifiesto previo, no traducción íntegra 6.21."
+  ],
+  "siguiente": "Retomar io_uring; contratación de operaciones, registros y compatibilidad en rutas pendientes. Continuar familias de memoria, red, dispositivos/FS, namespaces y demás interfaces."
+}

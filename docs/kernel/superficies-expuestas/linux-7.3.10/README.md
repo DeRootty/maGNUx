@@ -39,6 +39,8 @@
 
 - Lote 009: [credenciales y dumpability](revision-semantica/credenciales-dumpability.md), [acceso entre procesos](revision-semantica/acceso-entre-procesos.md), [namespaces y handles](revision-semantica/namespaces-visibilidad.md), [procfs](revision-semantica/procfs.md) y [cruce con man-pages](revision-semantica/man-pages-lote-009.md). Nueva condición de setns, vida activa de namespaces, buffer obligatorio de NEXT/PREV, y autoridad del montador en procfs restringido.
 
+- Lote 010: [registro binfmt_misc](revision-semantica/binfmt-misc.md), [handlers BPF](revision-semantica/binfmt-misc-bpf.md), [exec e identidad](revision-semantica/exec-identidad.md), [ELF y coredump](revision-semantica/elf-coredump.md) y [cruce con man-pages](revision-semantica/man-pages-lote-010.md). Flags T/L/D, cuota de intérpretes y nueva selección B; identidad observable, precedencia de errores, auxv RSEQ y nota RISC-V.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.
