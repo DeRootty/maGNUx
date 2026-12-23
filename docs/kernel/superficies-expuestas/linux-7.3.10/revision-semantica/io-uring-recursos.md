@@ -56,3 +56,7 @@ Véase también [mapeos y redimensionado](io-uring-memoria-colas.md) y [operacio
 - `io_uring/rw.c`: [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/io_uring/rw.c) · [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/rw.c).
 - `io_uring/net.c`: [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/io_uring/net.c) · [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/net.c).
 - `io_uring/io_uring.c`: [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/io_uring/io_uring.c) · [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/io_uring.c).
+
+## Continuación: lote 013
+
+[Instalación, actualización y cierre de archivos fijos](io-uring-archivos-fijos.md): nuevo EBADF para FMODE_PATH al instalar directamente. [Lectura vectorial y buffers seleccionados](io-uring-es-archivo.md): nueva validación de longitud del iovec en preparación; tratamiento del resultado al devolver buffers. No equivale a cambios de valor de opcode.

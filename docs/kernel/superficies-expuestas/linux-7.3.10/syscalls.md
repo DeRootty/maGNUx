@@ -90,5 +90,9 @@ La comparación de cabeceras por blob y de sus definiciones proporciona evidenci
 | [io_uring: espera y tiempo](revision-semantica/io-uring-espera-tiempo.md) | Namespace de tiempo en plazos absolutos, reserva CQE32 y cambios de IOPOLL; [task_work](revision-semantica/io-uring-task-work.md). | Lote 012; pruebas pendientes. |
 | [io_uring: poll, NAPI y futex](revision-semantica/io-uring-poll-futex.md) | Activación poll, ciclo de IDs NAPI, FUTEX_WAITV y WAITID localizado. | Lote 012; pruebas pendientes. |
 | [io_uring: bucle BPF struct_ops](revision-semantica/io-uring-bucle-bpf.md) | Modo alternativo de enter con callback BPF, dos kfuncs y autoridad de carga. | Lote 012; no nueva syscall ni nueva firma; pruebas pendientes. |
+| [io_uring: archivos fijos](revision-semantica/io-uring-archivos-fijos.md) | OPENAT/2 directo con O_PATH rechazado; orden receive_fd. | Lote 013; pruebas pendientes. |
+| [io_uring: rutas y audit](revision-semantica/io-uring-rutas-vfs.md) | O_EMPTYPATH, OPENAT2_REGULAR, captura y audit, campos UNLINKAT; RECV_ZC. | Lote 013; condiciones y pruebas pendientes. |
+| [io_uring: E/S archivo](revision-semantica/io-uring-es-archivo.md) | iovec con buffer seleccionado y offset FADVISE; FTRUNCATE equivalente local. | Lote 013; pruebas pendientes. |
+| [io_uring: epoll, pipe y xattr](revision-semantica/io-uring-epoll-pipe-xattr.md) | Despertar del pipe y permiso user.* sobre sockets; límites sockfs. | Lote 013; pruebas pendientes. |
 
 Estas fichas no convierten los símbolos internos `sys_*` en una API pública de C; documentan la frontera de invocación. Ninguna prueba de ejecución ha sido realizada.

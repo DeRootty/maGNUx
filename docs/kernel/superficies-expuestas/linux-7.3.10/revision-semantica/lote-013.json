@@ -1,0 +1,476 @@
+{
+  "lote": "013",
+  "fecha": "2026-12-23",
+  "base": {
+    "version": "6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+  },
+  "destino": {
+    "version": "7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "estado": "cotejo-estatico-focalizado",
+  "fuentes": [
+    {
+      "path": "fs/eventpoll.c",
+      "base_blob": "25eaddff35700c7a66c6d3fea9bb4a181cd4fa03",
+      "target_blob": "c6e1d683e247fc1721bebe412dba1cd6338d1388"
+    },
+    {
+      "path": "fs/file.c",
+      "base_blob": "a02de41c6a18c92abbb2c9eb85318e04b8cf0c45",
+      "target_blob": "4364cfe38efc6a0a6bbe2b3177e085441b294406"
+    },
+    {
+      "path": "fs/internal.h",
+      "base_blob": "51107fd515145b7c679ce289589353f8aab52b3c",
+      "target_blob": "67aa0444351b1acb22365920312d1e9983606a90"
+    },
+    {
+      "path": "fs/namei.c",
+      "base_blob": "39169df7bcaeabef2b4ed4d36a533c2b16a5f9d1",
+      "target_blob": "2f877ed843dbd93f36fc46f15307f4a6a06d43e5"
+    },
+    {
+      "path": "fs/open.c",
+      "base_blob": "3d5ff8f58d5c915fe9d10f60a10ae4744b67eab0",
+      "target_blob": "d7d9fcc666ab5ff7a48972b6bdd5684581c03762"
+    },
+    {
+      "path": "fs/pipe.c",
+      "base_blob": "ec1742bad3e794fada814fa409659fa77dc97f9e",
+      "target_blob": "61806a013fdecacc656853c4805c58c7a303c10a"
+    },
+    {
+      "path": "fs/splice.c",
+      "base_blob": "aa2086da95940a68be24eac5e90e89ee7d015273",
+      "target_blob": "facf72ca9c5eb01cc680e081edfac67426c9f517"
+    },
+    {
+      "path": "fs/stat.c",
+      "base_blob": "484b61ccc115291405759a41d5dacd28207d36ef",
+      "target_blob": "3138fb2160b9765ff307f75bc3f3cf3d3a3b4313"
+    },
+    {
+      "path": "fs/sync.c",
+      "base_blob": "2955cd4c77a3edf3a58ed67dd6c62786b713c1b2",
+      "target_blob": "4a84dd837b8637df1e935e71e0c6faaaf4fffab8"
+    },
+    {
+      "path": "fs/xattr.c",
+      "base_blob": "733ee0a99b1675adf4307556134b8915ad6778db",
+      "target_blob": "3170d8b9213f71877f952746801e06a8730c31a4"
+    },
+    {
+      "path": "include/linux/eventpoll.h",
+      "base_blob": "ccb478eb174bc2e4454cee59f805f10cfd5bb5fb",
+      "target_blob": "de1c738aa8ad9ee1b9408214be9c7304ab914a88"
+    },
+    {
+      "path": "include/linux/file.h",
+      "base_blob": "27484b444d3155685cdbb89f546f26ef66e3e1b4",
+      "target_blob": "27484b444d3155685cdbb89f546f26ef66e3e1b4"
+    },
+    {
+      "path": "include/linux/fs.h",
+      "base_blob": "e5e36d0bc9c48318e6949be04cc4b3862d2aa4ed",
+      "target_blob": "0296f1f98986ea0be41e58aad7f15e72130e2446"
+    },
+    {
+      "path": "include/linux/namei.h",
+      "base_blob": "fed86221c69c4bdb6fbd30d985e0af03e20f7b3e",
+      "target_blob": "86d657b24fc6a163f6206c821fe4453e327de5e4"
+    },
+    {
+      "path": "include/linux/pipe_fs_i.h",
+      "base_blob": "9d42d473d201bb6faba744722c94d5bdc3b4c398",
+      "target_blob": "6402930282e592c81f5f61fa9f8fcbc725c2982a"
+    },
+    {
+      "path": "include/linux/xattr.h",
+      "base_blob": "86b0d47984a16d935dd1c45ca80a3b8bb5b7295b",
+      "target_blob": "54ac3cbc133f86fa31cb9666af9bee8a101a92c2"
+    },
+    {
+      "path": "include/uapi/linux/io_uring.h",
+      "base_blob": "ef5b734b5a419ed99bc8c078e779237a29dd8dc0",
+      "target_blob": "909fb7aea638eb0714ca4d91f58b6d419725f1b6"
+    },
+    {
+      "path": "include/uapi/linux/io_uring/bpf_filter.h",
+      "base_blob": null,
+      "target_blob": "ce7d78ab13b30c27a396ccf98faa086736e39744"
+    },
+    {
+      "path": "include/uapi/linux/openat2.h",
+      "base_blob": "a5feb7604948791c7a34ec0876c24a97eb5a375b",
+      "target_blob": "575c2c59d14a9bb637d132f2c19cb6ba13ec4d37"
+    },
+    {
+      "path": "io_uring/advise.c",
+      "base_blob": "0073f74e3658c527af43f240d039c7462b3347b7",
+      "target_blob": "0073f74e3658c527af43f240d039c7462b3347b7"
+    },
+    {
+      "path": "io_uring/epoll.c",
+      "base_blob": "8d4610246ba0aaa352315daa046c4933eccd39d9",
+      "target_blob": "b9db8bde27ec8c708a3e0b5e7b176e4201599a84"
+    },
+    {
+      "path": "io_uring/filetable.c",
+      "base_blob": "cb1838c9fc37766fe56459b197a413c7ac200462",
+      "target_blob": "f547ab1193b10302adac9432b5472e5bb29d969c"
+    },
+    {
+      "path": "io_uring/filetable.h",
+      "base_blob": "7717ea9efd0e0d4185db5f4884f12080712ce86f",
+      "target_blob": "c348233a34115b1ddade7527b9ee5f0390f50d37"
+    },
+    {
+      "path": "io_uring/fs.c",
+      "base_blob": "37079a414eabbad1ad9c41338edeb567cccbdf1c",
+      "target_blob": "26ea841a22e700a5429280a923680b9ea7e619f5"
+    },
+    {
+      "path": "io_uring/io_uring.c",
+      "base_blob": "df5f33a0f937be5f852f7d84e78f0098c5e4c658",
+      "target_blob": "67afa59a1d40a5baa19a4827930de4a4f198ba3f"
+    },
+    {
+      "path": "io_uring/opdef.c",
+      "base_blob": "0a3b684d72d80348814d504a66c09b1c91eff0a2",
+      "target_blob": "cf3aa2242cd76b2c69d43862e7a87cc910bdb477"
+    },
+    {
+      "path": "io_uring/openclose.c",
+      "base_blob": "a7ad98952d0ae3fd988d32f1a1934166f20c0e95",
+      "target_blob": "29fe31f16a2b2105033a402089e202f58f19a2b9"
+    },
+    {
+      "path": "io_uring/register.c",
+      "base_blob": "de49874e8502ac47a868f5665f8141be63fd29df",
+      "target_blob": "6f491ba9c44cb5f8a53d51365c0f7dfbb7442e25"
+    },
+    {
+      "path": "io_uring/rsrc.c",
+      "base_blob": "36a9bc279e74ee77e5189441a7b75e6008407eaa",
+      "target_blob": "082482df5acefbc5a231ea6f283f036503648539"
+    },
+    {
+      "path": "io_uring/rw.c",
+      "base_blob": "48ef87b4697bbd4fd5857ccf7c45a1a948f108a0",
+      "target_blob": "0426c27f3c4c91e3b8bf1050f7dcf35fea960fd6"
+    },
+    {
+      "path": "io_uring/splice.c",
+      "base_blob": "e81ebbb91925d3f302c3d86db94cd1b39bc813fd",
+      "target_blob": "e81ebbb91925d3f302c3d86db94cd1b39bc813fd"
+    },
+    {
+      "path": "io_uring/statx.c",
+      "base_blob": "5111e9befbfee0773e98d81d740a0a0942c9c41d",
+      "target_blob": "7bcae4a6c4a369dee74bc7be1f139b67a723a5f0"
+    },
+    {
+      "path": "io_uring/sync.c",
+      "base_blob": "ab7fa1cd7dd639074190ff991aa2ae7121170ba5",
+      "target_blob": "ab7fa1cd7dd639074190ff991aa2ae7121170ba5"
+    },
+    {
+      "path": "io_uring/truncate.c",
+      "base_blob": "487baf23b44e26233d565073ef1503b25d995c36",
+      "target_blob": "c88d8bd8d20e4de3cd81e5069dd17b279c285d39"
+    },
+    {
+      "path": "io_uring/xattr.c",
+      "base_blob": "322b94ff9e4bb27d5595c2aa807cc53bf114d6f0",
+      "target_blob": "5303df3f247f4bd318e1bc372e2b25827d7f8d5e"
+    },
+    {
+      "path": "kernel/auditsc.c",
+      "base_blob": "c547add130284451bd78e11d410d729cb63d3da4",
+      "target_blob": "2b9ce0b525111fe544d03a9c95fcd6b98695beb4"
+    },
+    {
+      "path": "lib/iov_iter.c",
+      "base_blob": "a9918931055a835f08f589cd0fe004d1f3949d9a",
+      "target_blob": "55c0dc7e10741b680b1923adcc5b1190eef0054d"
+    },
+    {
+      "path": "mm/fadvise.c",
+      "base_blob": "588fe76c5a142ef982c77be0def7c33ca785db8a",
+      "target_blob": "b63fe21416ff21f305a6010520db0f074bbeb10b"
+    },
+    {
+      "path": "mm/madvise.c",
+      "base_blob": "c500f1cbd498726b1188eae964a94b2b13332cb2",
+      "target_blob": "302bf7fbd495faed566de2c76c00de3120efe255"
+    },
+    {
+      "path": "net/socket.c",
+      "base_blob": "fcf86543b2d497d5de4268a89ecd495bbe881cfe",
+      "target_blob": "13b4755d655170d70e00881b28353f91b2cacf6c"
+    }
+  ],
+  "contratos": [
+    {
+      "id": "L013-A",
+      "descripcion": "O_PATH directo: nuevo EBADF en instalación, registro fd ordinario continúa rechazándolo",
+      "ficha": "io-uring-archivos-fijos.md",
+      "estado": "cambio-confirmado"
+    },
+    {
+      "id": "L013-B",
+      "descripcion": "límite local y orden receive_fd; CLOSE y exportación conservados localmente",
+      "ficha": "io-uring-archivos-fijos.md",
+      "estado": "orden-confirmado-efectos-concurrentes-pendientes"
+    },
+    {
+      "id": "L013-C",
+      "descripcion": "O_EMPTYPATH, OPENAT2_REGULAR y datos BPF preparados",
+      "ficha": "io-uring-rutas-vfs.md",
+      "estado": "incorporación-confirmada"
+    },
+    {
+      "id": "L013-D",
+      "descripcion": "captura al preparar; alta audit al emitir; reintento con copia de kernel",
+      "ficha": "io-uring-rutas-vfs.md",
+      "estado": "cambio-confirmado-audit-pendiente"
+    },
+    {
+      "id": "L013-E",
+      "descripcion": "UNLINKAT reserva campos; STATX directo y SQE distinguidos",
+      "ficha": "io-uring-rutas-vfs.md",
+      "estado": "validación-confirmada"
+    },
+    {
+      "id": "L013-F",
+      "descripcion": "audit_skip RECV_ZC",
+      "ficha": "io-uring-rutas-vfs.md",
+      "estado": "cambio-confirmado"
+    },
+    {
+      "id": "L013-G",
+      "descripcion": "iovec seleccionado: longitud con signo inválido rechazada antes",
+      "ficha": "io-uring-es-archivo.md",
+      "estado": "validación-confirmada"
+    },
+    {
+      "id": "L013-H",
+      "descripcion": "completado DIO y resultado no negativo al helper de buffer",
+      "ficha": "io-uring-es-archivo.md",
+      "estado": "ruta-confirmada-efectos-pendientes"
+    },
+    {
+      "id": "L013-I",
+      "descripcion": "FTRUNCATE convención de argumento invertida; límite conservado",
+      "ficha": "io-uring-es-archivo.md",
+      "estado": "equivalencia-local"
+    },
+    {
+      "id": "L013-J",
+      "descripcion": "FADVISE offset negativo; blobs adaptadores iguales; MADVISE por revisar",
+      "ficha": "io-uring-es-archivo.md",
+      "estado": "cambio-confirmado-dependencias-pendientes"
+    },
+    {
+      "id": "L013-K",
+      "descripcion": "EPOLL_CTL clave file/fd y validaciones conservadas",
+      "ficha": "io-uring-epoll-pipe-xattr.md",
+      "estado": "equivalencia-local"
+    },
+    {
+      "id": "L013-L",
+      "descripcion": "PIPE: contrato creación conservado, condición despertar por escritura",
+      "ficha": "io-uring-epoll-pipe-xattr.md",
+      "estado": "cambio-confirmado-efectos-pendientes"
+    },
+    {
+      "id": "L013-M",
+      "descripcion": "user.* sockets, permisos y cuota de sockfs",
+      "ficha": "io-uring-epoll-pipe-xattr.md",
+      "estado": "incorporación-confirmada"
+    }
+  ],
+  "manual": {
+    "selection": [
+      {
+        "path": "man/man2/close.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/close_range.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/epoll_create.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/epoll_ctl.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/epoll_wait.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/fallocate.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/fcntl.2",
+        "status": "changed",
+        "screening": "requires-content-review"
+      },
+      {
+        "path": "man/man2/fsync.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/getxattr.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/link.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/listxattr.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/madvise.2",
+        "status": "changed",
+        "screening": "requires-content-review"
+      },
+      {
+        "path": "man/man2/mkdir.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/open.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/openat2.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/pipe.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/poll.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/posix_fadvise.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/read.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/readv.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/removexattr.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/rename.2",
+        "status": "changed",
+        "screening": "requires-content-review"
+      },
+      {
+        "path": "man/man2/setxattr.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/splice.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/statx.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/symlink.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/sync_file_range.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/tee.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/truncate.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/unlink.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/write.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/ioctl_eventpoll.2",
+        "status": "changed",
+        "screening": "requires-content-review"
+      },
+      {
+        "path": "man/man2type/open_how.2type",
+        "status": "identical",
+        "screening": null
+      }
+    ],
+    "counts": {
+      "identical": 17,
+      "normalized": 12,
+      "review": 4
+    }
+  },
+  "limitaciones": [
+    "No compilación, ejecución ni verificación criptográfica de tags.",
+    "No cotejo textual 6.21 ni equivalencia frase a frase.",
+    "No cobertura exhaustiva de VFS, MM, drivers URING_CMD, sistemas de archivos ni combinaciones de concurrencia y compat.",
+    "No porcentaje de cierre semántico ni asignación de autoridad maGNUx."
+  ],
+  "siguiente": "014: consumidores de URING_CMD y dispositivos; continuar MM/VFS y demás interfaces, incluyendo ioctl epoll y MADVISE."
+}

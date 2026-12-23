@@ -45,6 +45,8 @@
 
 - Lote 012: [espera, relojes y CQE](revision-semantica/io-uring-espera-tiempo.md), [task_work y ciclo de vida](revision-semantica/io-uring-task-work.md), [poll, NAPI y futex](revision-semantica/io-uring-poll-futex.md), [bucle BPF struct_ops](revision-semantica/io-uring-bucle-bpf.md) y [cruce con man-pages](revision-semantica/man-pages-lote-012.md). Conversión de plazos absolutos, espacio CQE32, cambios de ejecución/sondeo y condiciones de asociación BPF.
 
+- Lote 013: [archivos fijos](revision-semantica/io-uring-archivos-fijos.md), [rutas, apertura y auditoría](revision-semantica/io-uring-rutas-vfs.md), [E/S y consejo](revision-semantica/io-uring-es-archivo.md), [epoll, pipes y atributos de socket](revision-semantica/io-uring-epoll-pipe-xattr.md) y [cruce con man-pages](revision-semantica/man-pages-lote-013.md). Restricciones de O_PATH y UNLINKAT, validación de iovec y offset FADVISE, nueva condición de despertar y habilitación user.* en sockets; pruebas pendientes.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.

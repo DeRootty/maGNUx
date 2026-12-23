@@ -91,3 +91,8 @@ El lote 011 documenta la ampliación semántica de operaciones existentes y no c
 - `io_uring/loop.c`: [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/loop.c).
 - `io_uring/bpf-ops.c`: [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/bpf-ops.c).
 - `io_uring/Kconfig`: [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/io_uring/Kconfig) · [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/Kconfig).
+
+## Continuación del cotejo: lote 013
+
+- [Archivos fijos](io-uring-archivos-fijos.md), [rutas, apertura y auditoría](io-uring-rutas-vfs.md), [E/S de archivo](io-uring-es-archivo.md), [epoll, pipes y atributos](io-uring-epoll-pipe-xattr.md), [cruce documental](man-pages-lote-013.md).
+- La revisión de consumidores específicos de URING_CMD queda para el lote 014; no se declara cerrado io_uring.
