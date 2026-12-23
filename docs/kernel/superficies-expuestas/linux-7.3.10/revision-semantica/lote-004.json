@@ -1,0 +1,374 @@
+{
+  "lote": "004",
+  "fecha": "2026-12-23",
+  "base": {
+    "tag": "v6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+  },
+  "destino": {
+    "tag": "v7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "alcance": "io_uring: UAPI y revisión estática focalizada de formatos SQE, rewind, timeout, uring_cmd, restricciones, filtros BPF y ZCRX; no análisis exhaustivo de todas las operaciones",
+  "estado": "revision_estatica_focalizada",
+  "pruebas_ejecutadas": false,
+  "fuentes_consultadas": [
+    {
+      "path": "io_uring/io_uring.h",
+      "base_blob": "4f1d20d28f727d380087367b393845308613df26",
+      "target_blob": "e9893135524eb1d29498a18f3681d64a454d2bd4",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/io_uring/io_uring.h",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/io_uring.h"
+    },
+    {
+      "path": "include/uapi/linux/io_uring/zcrx.h",
+      "base_blob": null,
+      "target_blob": "99b8636fdabbc270faa8bf8990fb642b28dec76d",
+      "base_url": null,
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/io_uring/zcrx.h"
+    },
+    {
+      "path": "include/uapi/linux/io_uring.h",
+      "base_blob": "ef5b734b5a419ed99bc8c078e779237a29dd8dc0",
+      "target_blob": "909fb7aea638eb0714ca4d91f58b6d419725f1b6",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/io_uring.h",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/io_uring.h"
+    },
+    {
+      "path": "io_uring/io_uring.c",
+      "base_blob": "df5f33a0f937be5f852f7d84e78f0098c5e4c658",
+      "target_blob": "67afa59a1d40a5baa19a4827930de4a4f198ba3f",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/io_uring/io_uring.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/io_uring.c"
+    },
+    {
+      "path": "io_uring/opdef.c",
+      "base_blob": "0a3b684d72d80348814d504a66c09b1c91eff0a2",
+      "target_blob": "cf3aa2242cd76b2c69d43862e7a87cc910bdb477",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/io_uring/opdef.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/opdef.c"
+    },
+    {
+      "path": "io_uring/register.c",
+      "base_blob": "de49874e8502ac47a868f5665f8141be63fd29df",
+      "target_blob": "6f491ba9c44cb5f8a53d51365c0f7dfbb7442e25",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/io_uring/register.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/register.c"
+    },
+    {
+      "path": "io_uring/timeout.c",
+      "base_blob": "36c8f3dae27a5f168fa89f553fc332fdfa8f9eda",
+      "target_blob": "cdc41634c324e7f007edfe454910ff3b29d10a2f",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/io_uring/timeout.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/timeout.c"
+    },
+    {
+      "path": "io_uring/opdef.h",
+      "base_blob": "c2f0907ed78cc901497fa1bf73d86f5d029cfc38",
+      "target_blob": "667f981e63b05dab6f052e8b9978f32f8afc01b5",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/io_uring/opdef.h",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/opdef.h"
+    },
+    {
+      "path": "io_uring/zcrx.h",
+      "base_blob": "a48871b5adad2dfe11ff788ac56d94760758e799",
+      "target_blob": "d4a54b4e17fd887707172869fc97d31e7f83d63d",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/io_uring/zcrx.h",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/zcrx.h"
+    },
+    {
+      "path": "io_uring/net.c",
+      "base_blob": "e8d5d17fc754ba77c857fb4544c5d95c59613db2",
+      "target_blob": "7ba978b36d0f07adfbc55291562e451a0f8e434b",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/io_uring/net.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/net.c"
+    },
+    {
+      "path": "io_uring/zcrx.c",
+      "base_blob": "b725dab917323f9d3e86d562ae1e382f5222af8c",
+      "target_blob": "9ee53a458dbf582c9911f569dfde901b3ba96ec1",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/io_uring/zcrx.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/zcrx.c"
+    },
+    {
+      "path": "io_uring/rsrc.c",
+      "base_blob": "36a9bc279e74ee77e5189441a7b75e6008407eaa",
+      "target_blob": "082482df5acefbc5a231ea6f283f036503648539",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/io_uring/rsrc.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/rsrc.c"
+    },
+    {
+      "path": "include/linux/io_uring_types.h",
+      "base_blob": "bdfc3cf7d989d01076870117081947112f646af5",
+      "target_blob": "61d4a9e3549ea78ef2c8412422da17c991aa8fb3",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/io_uring_types.h",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/linux/io_uring_types.h"
+    },
+    {
+      "path": "io_uring/memmap.c",
+      "base_blob": "3855452f48e2972611ef67429a709df9164388ed",
+      "target_blob": "8d88fc7221afa98af4379240b637ed16719ba660",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/io_uring/memmap.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/memmap.c"
+    },
+    {
+      "path": "include/uapi/linux/io_uring/bpf_filter.h",
+      "base_blob": null,
+      "target_blob": "ce7d78ab13b30c27a396ccf98faa086736e39744",
+      "base_url": null,
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/io_uring/bpf_filter.h"
+    },
+    {
+      "path": "io_uring/bpf_filter.h",
+      "base_blob": null,
+      "target_blob": "66a776cf25b426d101b9160ca7341fc362540ef5",
+      "base_url": null,
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/bpf_filter.h"
+    },
+    {
+      "path": "io_uring/query.c",
+      "base_blob": "e0b42e07eb080992d74d4cf693277811d3b702a7",
+      "target_blob": "7bce2ec162c128599ee1c31629515dc73a88bb50",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/io_uring/query.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/query.c"
+    },
+    {
+      "path": "io_uring/bpf_filter.c",
+      "base_blob": null,
+      "target_blob": "4a21511c481163fdec2b6dc35cf0def8f45328a0",
+      "base_url": null,
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/bpf_filter.c"
+    },
+    {
+      "path": "io_uring/tctx.c",
+      "base_blob": "0e4445d3a83c9e0d4c15cf75edbe2cbe5c69f814",
+      "target_blob": "c6b7f5647f7906dece10c038c488806e47df0251",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/io_uring/tctx.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/tctx.c"
+    },
+    {
+      "path": "include/uapi/linux/io_uring/query.h",
+      "base_blob": "3539ccbfd0644ce1a0b289513510e6584d1784a2",
+      "target_blob": "e6493e4a7a4d81d31386153dee14f8c57cf06a94",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/io_uring/query.h",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/io_uring/query.h"
+    },
+    {
+      "path": "io_uring/Kconfig",
+      "base_blob": "4b949c42c0bf93dd54b0a319f1d15a8fc80c2571",
+      "target_blob": "a283d9e53787fdb1b0146bde8ff715d45d0c720a",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/io_uring/Kconfig",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/Kconfig"
+    },
+    {
+      "path": "io_uring/uring_cmd.c",
+      "base_blob": "526fdf1034993d269c6710445ffd7c1fb983863d",
+      "target_blob": "3baf6459c1c856746d67c41d807bd53a75fc5a78",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/io_uring/uring_cmd.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/uring_cmd.c"
+    },
+    {
+      "path": "include/linux/io_uring.h",
+      "base_blob": "85fe4e6b275c7de260ea9a8552b8e1c3e7f7e5ec",
+      "target_blob": "d1aa4edfc2a59adf4aa0c074247ba65cc1618398",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/io_uring.h",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/linux/io_uring.h"
+    },
+    {
+      "path": "kernel/fork.c",
+      "base_blob": "0c46d69fab6f17e132ff9c1c7ed54bd3151528c8",
+      "target_blob": "74131c171d656e7f0c9d6e3f8cd42c2cab242d6d",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/kernel/fork.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/kernel/fork.c"
+    },
+    {
+      "path": "net/socket.c",
+      "base_blob": "fcf86543b2d497d5de4268a89ecd495bbe881cfe",
+      "target_blob": "13b4755d655170d70e00881b28353f91b2cacf6c",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/socket.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/net/socket.c"
+    },
+    {
+      "path": "io_uring/nop.c",
+      "base_blob": "2f9aa4883261994cd4617a71326260f218baf27a",
+      "target_blob": "60ab19604b36facd860f11b8846f782c44a7e2f2",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/io_uring/nop.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/nop.c"
+    },
+    {
+      "path": "Documentation/networking/iou-zcrx.rst",
+      "base_blob": "54a72e172bdc5c35718eae82b167622d5a013346",
+      "target_blob": "7f3f4b2e6cf2f74641159fe57c17f0ad7d0a462a",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/Documentation/networking/iou-zcrx.rst",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/Documentation/networking/iou-zcrx.rst"
+    },
+    {
+      "path": "io_uring/sqpoll.c",
+      "base_blob": "66405f4630e7150a2d62234ee53691bc2b629615",
+      "target_blob": "144688e08225db00e72546ef88c7c1f7db7c4bc8",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/io_uring/sqpoll.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/sqpoll.c"
+    },
+    {
+      "path": "io_uring/cmd_net.c",
+      "base_blob": "5cb5d9850c158467ce4c2d0bcf4accfc3354f1cc",
+      "target_blob": "90d4ec7cc7615c0ca78de91e6c68b24bab4ab6e9",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/io_uring/cmd_net.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/cmd_net.c"
+    },
+    {
+      "path": "io_uring/loop.c",
+      "base_blob": null,
+      "target_blob": "2340459164a1ad9bf05322c5465122f3aa2c125c",
+      "base_url": null,
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/loop.c"
+    },
+    {
+      "path": "io_uring/openclose.c",
+      "base_blob": "a7ad98952d0ae3fd988d32f1a1934166f20c0e95",
+      "target_blob": "29fe31f16a2b2105033a402089e202f58f19a2b9",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/io_uring/openclose.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/openclose.c"
+    },
+    {
+      "path": "io_uring/bpf-ops.c",
+      "base_blob": null,
+      "target_blob": "419a515a3a0df9f47a2d926d075c1d267242c8cf",
+      "base_url": null,
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/bpf-ops.c"
+    },
+    {
+      "path": "io_uring/Makefile",
+      "base_blob": "bc4e4a3fa0a50a322023de2613c0a3f2253a5fb7",
+      "target_blob": "c54e328d141049845738b806ef61cd861435f715",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/io_uring/Makefile",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/Makefile"
+    },
+    {
+      "path": "io_uring/fdinfo.c",
+      "base_blob": "23674b0be0d08b71d41c7885da62ffc1b54b4d3a",
+      "target_blob": "30027fd4604556f04c6b6551129c0cf8e7db2032",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/io_uring/fdinfo.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/fdinfo.c"
+    },
+    {
+      "path": "tools/testing/selftests/drivers/net/hw/iou-zcrx.c",
+      "base_blob": "62456df947bc56119e9b67c8cec02c8c4dd7559a",
+      "target_blob": "f6a8fc5fac2418e49aee2c18745713b5003c0773",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/drivers/net/hw/iou-zcrx.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/drivers/net/hw/iou-zcrx.c"
+    },
+    {
+      "path": "tools/testing/selftests/drivers/net/hw/iou-zcrx.py",
+      "base_blob": "712c806508b58756249159049f3c61ea46292419",
+      "target_blob": "b7a225fe4beae0cd9ac3f9914ce33f32b2a9f3ab",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/drivers/net/hw/iou-zcrx.py",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/drivers/net/hw/iou-zcrx.py"
+    },
+    {
+      "path": "io_uring/wait.c",
+      "base_blob": null,
+      "target_blob": "fb1c082993a7e0954f5a184c2d99b63611884280",
+      "base_url": null,
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/wait.c"
+    },
+    {
+      "path": "io_uring/rsrc.h",
+      "base_blob": "a3ca6ba66596fb3759836b046009ba9448901526",
+      "target_blob": "9ef88383b3636af752160de3dc5dd23e0257a434",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/io_uring/rsrc.h",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/rsrc.h"
+    },
+    {
+      "path": "io_uring/rw.c",
+      "base_blob": "48ef87b4697bbd4fd5857ccf7c45a1a948f108a0",
+      "target_blob": "0426c27f3c4c91e3b8bf1050f7dcf35fea960fd6",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/io_uring/rw.c",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/io_uring/rw.c"
+    },
+    {
+      "path": "include/uapi/linux/bpf.h",
+      "base_blob": "a4250e713112f3c4c7cda559713b51f0b2cdde07",
+      "target_blob": "732b35cc08d1c2836f0162d25ab5b782c3aa7e27",
+      "base_url": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/bpf.h",
+      "target_url": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/bpf.h"
+    }
+  ],
+  "notas_fuentes": "null indica que no se obtuvo un blob en ese lado; las cabeceras nuevas se corroboran con el inventario diferencial. No se incluye una ruta sin blob en ambos lados. Consulta selectiva; no implica lectura exhaustiva de todos los cambios de cada archivo.",
+  "man_pages": {
+    "base": "6.20",
+    "destino": "6.21",
+    "seleccion_documental": 501,
+    "entradas_nominales_io_uring_en_seleccion": 0,
+    "relacionadas": [
+      {
+        "path": "man/man2/bpf.2",
+        "translation": "bpf.md",
+        "old_sha256": "cb489fcc275c06b348f80777428eabae85e13b96cae72d310af7fd05919661de",
+        "new_sha256": "b47575cb9ddbd7e835e62830549ba43134701d2c3df087608c433cf9dca2198b",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/getpeername.2",
+        "translation": "getpeername.md",
+        "old_sha256": "af27de4c3088c0cf79993707c4631c3524e93e0ae2b29165808f7610d78640d7",
+        "new_sha256": "af27de4c3088c0cf79993707c4631c3524e93e0ae2b29165808f7610d78640d7",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC"
+      },
+      {
+        "path": "man/man2/getsockname.2",
+        "translation": "getsockname.md",
+        "old_sha256": "a0edb6539150033b8e665bab175c5ef624ff5028aa00b1ed5646890cabcf7f32",
+        "new_sha256": "a0edb6539150033b8e665bab175c5ef624ff5028aa00b1ed5646890cabcf7f32",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC"
+      },
+      {
+        "path": "man/man2/seccomp.2",
+        "translation": "seccomp.md",
+        "old_sha256": "7dd603b9c0e46845fb7c45d6ab16f8992fa39e4d5262658bfba82f994eef497c",
+        "new_sha256": "0dceed25fc3c8920e7edadc448c4554a0710a1ac2de6a64eb1d138c5d1f3f694",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      }
+    ],
+    "estado": "cribado_hash_no_revision_textual"
+  },
+  "pendiente": [
+    "Pruebas ABI y comportamiento con ambas revisiones",
+    "Cobertura restante de recursos, mmap, cancelación y opcodes",
+    "Revisión de configuración y verificador BPF",
+    "Incorporación eventual del manual de liburing con versión fijada",
+    "Revisión humana"
+  ]
+}

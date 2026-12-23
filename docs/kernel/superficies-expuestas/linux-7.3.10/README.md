@@ -27,6 +27,8 @@
 
 - Lote 003: [montajes y namespaces](revision-semantica/montajes.md), [raíz VFS](revision-semantica/raiz-vfs.md), [delegaciones](revision-semantica/delegaciones.md), [apertura](revision-semantica/apertura.md) y [cruce con man-pages](revision-semantica/man-pages-lote-003.md).
 
+- Lote 004: [io_uring: nuevos formatos y operaciones](revision-semantica/io-uring.md), [restricciones y filtros BPF](revision-semantica/io-uring-restricciones.md), [recepción ZCRX y consultas](revision-semantica/io-uring-zcrx.md). Se identifica un cambio de alcance en las listas clásicas de restricciones y una laguna de cobertura nominal en las 501 fichas.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.

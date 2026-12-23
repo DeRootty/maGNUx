@@ -17,7 +17,10 @@ Los lotes fijan evidencia de las dos revisiones exactas del kernel. Se mantienen
 | 003 | [fcntl y delegaciones](delegaciones.md) | Cambios confirmados; matriz por FS y pruebas pendientes |
 | 003 | [Apertura: O_EMPTYPATH y OPENAT2_REGULAR](apertura.md) | Cambios confirmados; pruebas pendientes |
 | 003 | [Cruce con man-pages](man-pages-lote-003.md) | Cribado contrastado con fuente kernel; revisión textual pendiente |
+| 004 | [io_uring: formatos SQE, rewind, timeout, socket y bucle BPF](io-uring.md) | Cambios confirmados; pruebas y cobertura exhaustiva pendientes |
+| 004 | [io_uring: restricciones de anillo/tarea y filtros BPF](io-uring-restricciones.md) | Cambio semántico de lista clásica confirmado; pruebas pendientes |
+| 004 | [ZCRX: cabecera, registro, control, eventos y consultas](io-uring-zcrx.md) | Cambios confirmados; pruebas por hardware y ABI pendientes |
 
-[Manifiesto de evidencia del lote 003](lote-003.json) · [Manifiesto de evidencia del lote 002](lote-002.json) · [Manifiesto de evidencia del lote 001](lote-001.json).
+[Manifiesto de evidencia del lote 004](lote-004.json) · [Manifiesto de evidencia del lote 003](lote-003.json) · [Manifiesto de evidencia del lote 002](lote-002.json) · [Manifiesto de evidencia del lote 001](lote-001.json).
 
-Siguiente: io_uring y, en su caso, UAPI de almacenamiento y memoria; continuar después con el resto del inventario y los contratos de namespaces pendientes. El orden podrá adaptarse a las dependencias entre operaciones. No se expresa un porcentaje de cierre semántico usando el número de rutas cambiadas como sustituto de la cobertura por contrato.
+Siguiente: UAPI de almacenamiento y memoria; retomar BPF y los contratos de io_uring aún pendientes; continuar después con el resto del inventario y los contratos de namespaces pendientes. El orden podrá adaptarse a las dependencias entre operaciones. No se expresa un porcentaje de cierre semántico usando el número de rutas cambiadas como sustituto de la cobertura por contrato.
