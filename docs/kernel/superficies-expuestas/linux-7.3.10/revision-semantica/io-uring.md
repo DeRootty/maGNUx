@@ -73,6 +73,10 @@ Probar ambos kernels con binarios y configuraciones fijados, incluyendo SQE de 6
 
 El lote 011 documenta la ampliación semántica de operaciones existentes y no cierra las rutas pendientes de io_uring.
 
+## Continuación del cotejo (lote 012)
+
+[Espera y namespace de tiempo](io-uring-espera-tiempo.md) · [Trabajo diferido](io-uring-task-work.md) · [Poll, NAPI y futex](io-uring-poll-futex.md) · [Bucle BPF, carga y autoridad](io-uring-bucle-bpf.md). El nuevo bucle escoge una ruta alternativa de enter, no el contrato ordinario aplicado a nuevos flags. Se verifica además el comentario de TASKRUN_FLAG y la discrepancia preexistente de selección de actualización de timeout enlazado.
+
 ## Fuentes primarias
 
 - `include/uapi/linux/io_uring.h`: [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/io_uring.h) · [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/io_uring.h).

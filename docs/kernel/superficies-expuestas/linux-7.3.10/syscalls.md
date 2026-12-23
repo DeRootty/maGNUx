@@ -87,5 +87,8 @@ La comparación de cabeceras por blob y de sus definiciones proporciona evidenci
 | [ELF, auxv y coredump](revision-semantica/elf-coredump.md) | AT_FLAGS nuevo; RSEQ 33/64; AT_VECTOR_SIZE_ARCH para código de usuario; regset RISC-V y contexto de limpieza. | Lote 010; pruebas pendientes. |
 | [io_uring: recursos, memoria y colas](revision-semantica/io-uring-recursos.md) | Límite buffer y contabilidad, selección, [mapeos y resize](revision-semantica/io-uring-memoria-colas.md); fdinfo. | Lote 011; pruebas pendientes. |
 | [io_uring: operaciones y finalización](revision-semantica/io-uring-operaciones-red.md) | Buffers fijos SEND/RECV, vector SEND_ZC y addr3; [cancelación, MSG_RING e IOPOLL](revision-semantica/io-uring-cancelacion.md). | Lote 011; cambios sin renumeración de syscall; pruebas pendientes. |
+| [io_uring: espera y tiempo](revision-semantica/io-uring-espera-tiempo.md) | Namespace de tiempo en plazos absolutos, reserva CQE32 y cambios de IOPOLL; [task_work](revision-semantica/io-uring-task-work.md). | Lote 012; pruebas pendientes. |
+| [io_uring: poll, NAPI y futex](revision-semantica/io-uring-poll-futex.md) | Activación poll, ciclo de IDs NAPI, FUTEX_WAITV y WAITID localizado. | Lote 012; pruebas pendientes. |
+| [io_uring: bucle BPF struct_ops](revision-semantica/io-uring-bucle-bpf.md) | Modo alternativo de enter con callback BPF, dos kfuncs y autoridad de carga. | Lote 012; no nueva syscall ni nueva firma; pruebas pendientes. |
 
 Estas fichas no convierten los símbolos internos `sys_*` en una API pública de C; documentan la frontera de invocación. Ninguna prueba de ejecución ha sido realizada.

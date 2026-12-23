@@ -39,6 +39,10 @@ La recolección `io_do_iopoll` pasa de cortar un prefijo de peticiones completas
 
 Probar cancelación por selector inválido sin cancelar trabajo destinado a otra operación, selector válido y ANY; contrastar cancelación sincrónica separadamente. MSG_RING en anillos de CQE16, CQE32 y MIXED, receptores deshabilitados y rutas directas/remotas. URING_CMD en anillo IOPOLL con dispositivos de prueba que tengan o no callback de sondeo, I/O ordinaria directa/no directa; medir resultados y flags en terminaciones intercaladas, errores, timeout y cancelación. Comparar enter/register por fd ordinario e índice registrado. No ejecutadas.
 
+## Continuación (lote 012)
+
+[Task_work y vida del submitter](io-uring-task-work.md) amplía el cotejo del camino remoto de MSG_RING; permanecen pendientes los efectos de cierre. [Espera y CQE](io-uring-espera-tiempo.md) documenta el cambio adicional en el objetivo de espera IOPOLL y la reserva de espacio de CQE32.
+
 ## Fuentes fijadas
 
 - `include/uapi/linux/io_uring.h`: [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/io_uring.h) · [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/io_uring.h).

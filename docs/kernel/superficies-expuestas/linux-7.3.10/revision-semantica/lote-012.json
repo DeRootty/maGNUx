@@ -1,0 +1,457 @@
+{
+  "lote": "012",
+  "fecha": "2026-12-23",
+  "base": {
+    "version": "6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+  },
+  "destino": {
+    "version": "7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "estado": "cotejo-estatico-focalizado",
+  "fuentes": [
+    {
+      "path": "include/linux/futex.h",
+      "base_blob": "01febbc9ef1eea0e9eeda57775b197695c27dca6",
+      "target_blob": "a895d8c69d663851f82662f39a85ea9d69ffe74b"
+    },
+    {
+      "path": "include/linux/io_uring_types.h",
+      "base_blob": "bdfc3cf7d989d01076870117081947112f646af5",
+      "target_blob": "61d4a9e3549ea78ef2c8412422da17c991aa8fb3"
+    },
+    {
+      "path": "include/linux/time_namespace.h",
+      "base_blob": "06a83e198dedc0d0fccae7abee993829e2d2f917",
+      "target_blob": "58bd9728df5838aa84684f03d3d5da05477e3142"
+    },
+    {
+      "path": "include/uapi/linux/bpf.h",
+      "base_blob": "a4250e713112f3c4c7cda559713b51f0b2cdde07",
+      "target_blob": "732b35cc08d1c2836f0162d25ab5b782c3aa7e27"
+    },
+    {
+      "path": "include/uapi/linux/io_uring.h",
+      "base_blob": "ef5b734b5a419ed99bc8c078e779237a29dd8dc0",
+      "target_blob": "909fb7aea638eb0714ca4d91f58b6d419725f1b6"
+    },
+    {
+      "path": "io_uring/Kconfig",
+      "base_blob": "4b949c42c0bf93dd54b0a319f1d15a8fc80c2571",
+      "target_blob": "a283d9e53787fdb1b0146bde8ff715d45d0c720a"
+    },
+    {
+      "path": "io_uring/Makefile",
+      "base_blob": "bc4e4a3fa0a50a322023de2613c0a3f2253a5fb7",
+      "target_blob": "c54e328d141049845738b806ef61cd861435f715"
+    },
+    {
+      "path": "io_uring/bpf-ops.c",
+      "base_blob": null,
+      "target_blob": "419a515a3a0df9f47a2d926d075c1d267242c8cf"
+    },
+    {
+      "path": "io_uring/bpf-ops.h",
+      "base_blob": null,
+      "target_blob": "0e27927ac860a7a8e1c3970a97385c8fc2bc686a"
+    },
+    {
+      "path": "io_uring/cancel.c",
+      "base_blob": "471d6f2e5f18fc1b6e7f5f4cf9d021c8db6ea99e",
+      "target_blob": "e0eb66ec33cecd622053746c2839213344ac839f"
+    },
+    {
+      "path": "io_uring/eventfd.c",
+      "base_blob": "89b6e0f67e55935597559c3bf05dac651107cbbb",
+      "target_blob": "63fe6e5d79bad05946fc221e68f720a289436134"
+    },
+    {
+      "path": "io_uring/futex.c",
+      "base_blob": "5986ce2a121e0ef1dd4c77c5d6a880c6daf39015",
+      "target_blob": "8a85ae20964b3bd86eb76e8422d54a0679b5936e"
+    },
+    {
+      "path": "io_uring/io-wq.c",
+      "base_blob": "0d74e365d54a186f986a0c0ec500751f7aa6d26c",
+      "target_blob": "d2ef08d65ec89e899568b01859268fd0734ea458"
+    },
+    {
+      "path": "io_uring/io_uring.c",
+      "base_blob": "df5f33a0f937be5f852f7d84e78f0098c5e4c658",
+      "target_blob": "67afa59a1d40a5baa19a4827930de4a4f198ba3f"
+    },
+    {
+      "path": "io_uring/io_uring.h",
+      "base_blob": "4f1d20d28f727d380087367b393845308613df26",
+      "target_blob": "e9893135524eb1d29498a18f3681d64a454d2bd4"
+    },
+    {
+      "path": "io_uring/loop.c",
+      "base_blob": null,
+      "target_blob": "2340459164a1ad9bf05322c5465122f3aa2c125c"
+    },
+    {
+      "path": "io_uring/loop.h",
+      "base_blob": null,
+      "target_blob": "4dd4fb3aefefca0b6403fa7e736cbda2eaad9b0b"
+    },
+    {
+      "path": "io_uring/mpscq.h",
+      "base_blob": null,
+      "target_blob": "da9474497cc8ea852e291a064cb7186cfe9159bf"
+    },
+    {
+      "path": "io_uring/msg_ring.c",
+      "base_blob": "87b4d306cf1b6ab8d8864644aed595ff26fd7966",
+      "target_blob": "3067c93439919a0efc3608e53a56c15d40dd8f39"
+    },
+    {
+      "path": "io_uring/napi.c",
+      "base_blob": "46f5854f05efa43cc360a7503eb376ec774c5806",
+      "target_blob": "54c1b328a89d31926f0e146ef14b5f4b3e70817d"
+    },
+    {
+      "path": "io_uring/napi.h",
+      "base_blob": "fa742f42e09b472356ca549a146912506c98d0c9",
+      "target_blob": "e0aecccc5065b9bf4600b3fc57e87af385af573f"
+    },
+    {
+      "path": "io_uring/opdef.c",
+      "base_blob": "0a3b684d72d80348814d504a66c09b1c91eff0a2",
+      "target_blob": "cf3aa2242cd76b2c69d43862e7a87cc910bdb477"
+    },
+    {
+      "path": "io_uring/poll.c",
+      "base_blob": "2594c1f04e705bcf0c088b99e5b04845ed8a5525",
+      "target_blob": "fc1800c7097b539e86acc03bdf8e60c6eadef59a"
+    },
+    {
+      "path": "io_uring/poll.h",
+      "base_blob": "5647c5138932bfd473b727c70af17ed0523b01a3",
+      "target_blob": "5647c5138932bfd473b727c70af17ed0523b01a3"
+    },
+    {
+      "path": "io_uring/register.c",
+      "base_blob": "de49874e8502ac47a868f5665f8141be63fd29df",
+      "target_blob": "6f491ba9c44cb5f8a53d51365c0f7dfbb7442e25"
+    },
+    {
+      "path": "io_uring/sqpoll.c",
+      "base_blob": "66405f4630e7150a2d62234ee53691bc2b629615",
+      "target_blob": "144688e08225db00e72546ef88c7c1f7db7c4bc8"
+    },
+    {
+      "path": "io_uring/tctx.c",
+      "base_blob": "0e4445d3a83c9e0d4c15cf75edbe2cbe5c69f814",
+      "target_blob": "c6b7f5647f7906dece10c038c488806e47df0251"
+    },
+    {
+      "path": "io_uring/timeout.c",
+      "base_blob": "36c8f3dae27a5f168fa89f553fc332fdfa8f9eda",
+      "target_blob": "cdc41634c324e7f007edfe454910ff3b29d10a2f"
+    },
+    {
+      "path": "io_uring/tw.c",
+      "base_blob": null,
+      "target_blob": "0b5066f9722450af10562c1c53fcf005a0ec85ac"
+    },
+    {
+      "path": "io_uring/tw.h",
+      "base_blob": null,
+      "target_blob": "3ade5ad577fda55d9769c5e4b2302142c04fd8f9"
+    },
+    {
+      "path": "io_uring/wait.c",
+      "base_blob": null,
+      "target_blob": "fb1c082993a7e0954f5a184c2d99b63611884280"
+    },
+    {
+      "path": "io_uring/wait.h",
+      "base_blob": null,
+      "target_blob": "eb5ae8a6fc942787885d6a5c50db6a31d1b528fe"
+    },
+    {
+      "path": "io_uring/waitid.c",
+      "base_blob": "172cf770b29b2629237bf01ec420eeffd0e5b505",
+      "target_blob": "172cf770b29b2629237bf01ec420eeffd0e5b505"
+    },
+    {
+      "path": "kernel/bpf/bpf_struct_ops.c",
+      "base_blob": "472c93b3ff1b6a3d581ac85a9d1f08ffb8c93a87",
+      "target_blob": "f374a5ccbfbd84f104f9bc3ce67924d7ad64ff3f"
+    },
+    {
+      "path": "kernel/bpf/syscall.c",
+      "base_blob": "a076c1bc41ac37b15bc2d0d4513f7880a5cf94dd",
+      "target_blob": "2ae40bfcf8a862c5a191669dc230ad9a5d304ec1"
+    },
+    {
+      "path": "kernel/bpf/token.c",
+      "base_blob": "0bbe412f854e90123daf1fad39b9130aa7eed6f7",
+      "target_blob": "aea49f1a25938cd4135a3dee07c76de31409bd47"
+    },
+    {
+      "path": "kernel/futex/waitwake.c",
+      "base_blob": "67eeaabbeb3d97f810b096bd25be91a9a1d8f639",
+      "target_blob": "d4483d15d30a5d3fa2d4968338a3542313a40cf7"
+    },
+    {
+      "path": "kernel/time/namespace.c",
+      "base_blob": "632f3315728474593768d6d8ac634ce0d9e7074e",
+      "target_blob": "635f7e544bcc25f82f739a17ed2a9f8b5b71a098"
+    }
+  ],
+  "contratos": [
+    {
+      "nombre": "GETEVENTS absoluto",
+      "delta": "Conversión explícita timens_ktime_to_host antes de esperar",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "TIMEOUT/LINK_TIMEOUT absoluto",
+      "delta": "Conversión según reloj; valor inmediato ya registrado en lote 004",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "TIMEOUT_REMOVE actualización",
+      "delta": "Conversión ABS con reloj del objeto; discrepancia preexistente de UPDATE y LINK_TIMEOUT_UPDATE",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "Carreras LINK_TIMEOUT",
+      "delta": "Cambio de retirada de cadena y propietario de expiración",
+      "estado": "confirmed-static-partial"
+    },
+    {
+      "nombre": "Esperas registradas y ordinarias",
+      "delta": "Equivalencia localizada de lectura de argumento, sigmask y errores; armado de despertar distinto",
+      "estado": "confirmed-static-partial"
+    },
+    {
+      "nombre": "IOPOLL espera",
+      "delta": "Total de CQE pendientes en vez de contar sólo resultados del sondeo; salida al producir CQE distinta",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "CQE32/CQE_MIXED",
+      "delta": "Reserva de último slot y relleno F_SKIP sólo para MIXED; ocupación acotada",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "TASKRUN_FLAG",
+      "delta": "Corrección editorial contraste UAPI/implementación, no nuevo requisito",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "task_work",
+      "delta": "Cola FIFO mpscq, recuperación por lotes y distinta estrategia de despertar; no nueva garantía de orden",
+      "estado": "confirmed-static-partial"
+    },
+    {
+      "nombre": "Cierre local y fallback",
+      "delta": "Drenado de cola en cancelación, referencias por tarea; efectos MSG_RING en cierre pendientes",
+      "estado": "confirmed-static-partial"
+    },
+    {
+      "nombre": "io-wq",
+      "delta": "Reintentos reiniciables y espera diagnóstica en cierre; KCOV",
+      "estado": "confirmed-static-partial"
+    },
+    {
+      "nombre": "EVENTFD",
+      "delta": "Rutas locales de señalización equivalentes; cambia cola de productores",
+      "estado": "confirmed-static-partial"
+    },
+    {
+      "nombre": "POLL_ADD/POLL_REMOVE",
+      "delta": "Publicación de retirada release y lectura única de eventos",
+      "estado": "confirmed-static-partial"
+    },
+    {
+      "nombre": "poll de anillo",
+      "delta": "Registro de waiter antes de activación; máscaras conservadas",
+      "estado": "confirmed-static-partial"
+    },
+    {
+      "nombre": "Registro/desregistro NAPI",
+      "delta": "Estado INACTIVE, comprobación de modo y purga de IDs",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "FUTEX_WAITV",
+      "delta": "Propiedad y asignación del vector; marca despiertos también al perder propiedad de completar",
+      "estado": "confirmed-static-partial"
+    },
+    {
+      "nombre": "FUTEX_WAKE / WAITID",
+      "delta": "FLAGS_STRICT conservado; waitid.c mismo blob, dependencias pendientes",
+      "estado": "confirmed-static-partial"
+    },
+    {
+      "nombre": "BPF struct_ops",
+      "delta": "Configuración, permisos generales de carga, asociación y exclusiones de anillo",
+      "estado": "confirmed-static-partial"
+    },
+    {
+      "nombre": "BPF loop en enter",
+      "delta": "Ruta alternativa antes de envío/espera ordinarios, STOP/CONTINUE y errores",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "BPF kfuncs",
+      "delta": "Dos funciones; contexto BPF ocultado al emitir SQE, tres regiones con longitud comprobada",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "Retirada BPF loop",
+      "delta": "Borrado de asociación por link/anillo; despertar/tiempo de retirada no acreditado",
+      "estado": "confirmed-static-partial"
+    }
+  ],
+  "manual": {
+    "selection": [
+      {
+        "path": "man/man2/bpf.2",
+        "status": "changed",
+        "screening": "requires-content-review"
+      },
+      {
+        "path": "man/man2/clock_getres.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/clock_nanosleep.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/clone.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/close.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/epoll_create.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/epoll_ctl.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/epoll_wait.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/eventfd.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/futex.2",
+        "status": "changed",
+        "screening": "requires-content-review"
+      },
+      {
+        "path": "man/man2/futex_waitv.2",
+        "status": "changed",
+        "screening": "requires-content-review"
+      },
+      {
+        "path": "man/man2/mmap.2",
+        "status": "changed",
+        "screening": "requires-content-review"
+      },
+      {
+        "path": "man/man2/nanosleep.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/poll.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/prctl.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/sched_yield.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/seccomp.2",
+        "status": "changed",
+        "screening": "requires-content-review"
+      },
+      {
+        "path": "man/man2/setns.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/sigaction.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/signalfd.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/sigprocmask.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/socket.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/timerfd_create.2",
+        "status": "changed",
+        "screening": "requires-content-review"
+      },
+      {
+        "path": "man/man2/unshare.2",
+        "status": "changed",
+        "screening": "requires-content-review"
+      },
+      {
+        "path": "man/man2/wait.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/ioctl_eventpoll.2",
+        "status": "changed",
+        "screening": "requires-content-review"
+      }
+    ],
+    "counts": {
+      "identical": 9,
+      "normalized": 9,
+      "review": 8
+    }
+  },
+  "limitaciones": [
+    "No compilación, ejecución ni certificación de seguridad. Pruebas propuestas, no ejecutadas.",
+    "No cierre exhaustivo de io_uring: quedan operaciones/registro de archivos, rutas VFS/dispositivos, dependencias BPF y futex generales, selftests, otras configuraciones y arquitecturas.",
+    "Cribado del manual por manifiesto previo; incluye páginas repetidas en otros lotes, no traducción íntegra 6.21."
+  ],
+  "siguiente": "Lote 013: completar operaciones y registros restantes de io_uring: ficheros fijos, apertura/cierre, pipe, splice, sync, statx, xattr, advise, truncate, epoll y consumidores de URING_CMD; distinguir refactor de delta de contrato. Continuar familias de memoria, red, dispositivos/FS, namespaces y demás interfaces."
+}

@@ -43,6 +43,8 @@
 
 - Lote 011: [recursos y buffers](revision-semantica/io-uring-recursos.md), [memoria, resize y fdinfo](revision-semantica/io-uring-memoria-colas.md), [operaciones de socket](revision-semantica/io-uring-operaciones-red.md), [cancelación e IOPOLL](revision-semantica/io-uring-cancelacion.md) y [cruce con man-pages](revision-semantica/man-pages-lote-011.md). Límites, admisión de flags, identidad de notificaciones, errores y efectos de finalización confirmados estáticamente.
 
+- Lote 012: [espera, relojes y CQE](revision-semantica/io-uring-espera-tiempo.md), [task_work y ciclo de vida](revision-semantica/io-uring-task-work.md), [poll, NAPI y futex](revision-semantica/io-uring-poll-futex.md), [bucle BPF struct_ops](revision-semantica/io-uring-bucle-bpf.md) y [cruce con man-pages](revision-semantica/man-pages-lote-012.md). Conversión de plazos absolutos, espacio CQE32, cambios de ejecución/sondeo y condiciones de asociación BPF.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.

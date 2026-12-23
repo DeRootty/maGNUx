@@ -44,6 +44,10 @@ La frontera del kernel incluye operaciones mediadas por una cola y políticas pe
 
 Pendiente: ensayos comparativos de ambas categorías de lista (incluida la vacía), entrada fd=-1 y anillo local, estado deshabilitado, clonación de tarea y anillo, anillos previamente abiertos, errores de permisos, composición de filtros y tamaños PDU; reproducir con configuración BPF y seccomp explícita. No se han ejecutado.
 
+## Distinción del bucle de ejecución (lote 012)
+
+[Bucle BPF struct_ops](io-uring-bucle-bpf.md): selección alternativa de enter, asociación y dos kfuncs específicos; no confundir con el filtro de admisión por SQE. Se contrastan las capacidades para carga de mapa/programa y la autoridad del descriptor sin declarar una nueva política maGNUx.
+
 ## Fuentes primarias
 
 - `include/uapi/linux/io_uring.h`: [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/io_uring.h) · [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/io_uring.h).
