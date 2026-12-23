@@ -19,6 +19,11 @@
 - [RSEQ, namespaces, credenciales y otras interfaces](syscalls.md#candidatos-de-cambio-en-operaciones-existentes): primeros cambios y candidatos con fuente fijada; pendiente contrastar implementación y configuración de cada contrato.
 - [Diferencial del corpus man-pages 6.20 → 6.21](man-pages.md) · [Manifiesto SHA-256](man-pages.json): 501/501 originales base contrastados contra el tarball; 364 idénticos y 137 modificados. Cuatro nuevas entradas de sección 2, no necesariamente nuevas en Linux 7.3.
 
+## Revisión semántica por lotes
+
+- [Índice y estado de los lotes](revision-semantica/README.md).
+- Lote 001: [Landlock ABI 7 → 11](revision-semantica/landlock.md) y [cabecera de capacidades](revision-semantica/capability.md).
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.

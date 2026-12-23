@@ -1,0 +1,233 @@
+{
+  "lote": "001",
+  "fecha": "2026-12-23",
+  "base": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+  "destino": "ea5adf2e9e933a41805de530979d773340ee0cc0",
+  "alcance": "Revisión estática focalizada de Landlock y edición de capability.h; no exhaustiva",
+  "clasificacion_rutas_inventario": [
+    {
+      "ruta": "include/uapi/linux/landlock.h",
+      "estado": "cambio ABI/UAPI confirmado"
+    },
+    {
+      "ruta": "Documentation/userspace-api/landlock.rst",
+      "estado": "cambio documental y semántico confirmado"
+    },
+    {
+      "ruta": "include/uapi/linux/capability.h",
+      "estado": "editorial; no certifica implementación"
+    }
+  ],
+  "evidencia": [
+    {
+      "ruta": "include/uapi/linux/landlock.h",
+      "blob_base": "3a7debc21b52ed3bc3a832219cddf328e4cf43f3",
+      "blob_destino": "abcc4da38f66492defe67cdfcfae25c937e18755",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/landlock.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/landlock.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "Documentation/userspace-api/landlock.rst",
+      "blob_base": "1d0c2c15c22e3e683ec36385d5898b570c219867",
+      "blob_destino": "120f6fc0e573be586e1c848d2e0f4958abc137e1",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/Documentation/userspace-api/landlock.rst",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/Documentation/userspace-api/landlock.rst",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "security/landlock/syscalls.c",
+      "blob_base": "0116e9f93ffe30b432a16a48ee341ccb29405963",
+      "blob_destino": "b6200ce5b726c84441fc69a81a15c95d0f580823",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/security/landlock/syscalls.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/security/landlock/syscalls.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "security/landlock/Kconfig",
+      "blob_base": "3f1493402052ecde9c263a77651bcdc7b67281ed",
+      "blob_destino": "7aeac29160e8cedd0c52a78502ca34dd1283e96d",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/security/landlock/Kconfig",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/security/landlock/Kconfig",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "security/landlock/limits.h",
+      "blob_base": "65b5ff0516747fe4bff544920dd7238c137b5d0c",
+      "blob_destino": "1a7c5fb8f6fd5a51c432037c8ffe8407d0148c24",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/security/landlock/limits.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/security/landlock/limits.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "security/landlock/net.c",
+      "blob_base": "9224d9b26429f13e5645ffb83f249af1bb6fd4ac",
+      "blob_destino": "8fd73cf4bd15b403cee5e9d20054b9e1e038633a",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/security/landlock/net.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/security/landlock/net.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "security/landlock/fs.c",
+      "blob_base": "4fa57e255dde8cf737f711fe3287679edc798ccd",
+      "blob_destino": "2ab67bcad1983300f1215a31a70d52b32c35dd39",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/security/landlock/fs.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/security/landlock/fs.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "security/landlock/tsync.c",
+      "blob_base": null,
+      "blob_destino": "cfa73a2a67cad739f6d7c16562b768e99e4942ec",
+      "base": null,
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/security/landlock/tsync.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "security/landlock/cred.c",
+      "blob_base": "cc419de75cd6bd4be7b629098d723bd32d57c085",
+      "blob_destino": "03449c26247e557208c453250a5edf534f4dea7f",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/security/landlock/cred.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/security/landlock/cred.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "security/landlock/task.c",
+      "blob_base": "492a5ff62b08245a9e7b269bffbd2a1d5d8e291e",
+      "blob_destino": "d9eae86fc5529c857792a04071e0554e334bea6b",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/security/landlock/task.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/security/landlock/task.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "security/landlock/log.c",
+      "blob_base": null,
+      "blob_destino": "a8578a6f2ce99a79aecf73cb0040108c8e665938",
+      "base": null,
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/security/landlock/log.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "security/landlock/trace.c",
+      "blob_base": null,
+      "blob_destino": "225dbf37bab0954469e12ceb211a002c73010ecf",
+      "base": null,
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/security/landlock/trace.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "security/landlock/ruleset.c",
+      "blob_base": "7573778dbdf24eace779411c598f55bf3d754c3a",
+      "blob_destino": "edf9396deac6525194c010cbe2360ea9c24df3f8",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/security/landlock/ruleset.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/security/landlock/ruleset.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "include/uapi/linux/capability.h",
+      "blob_base": "ea5a0899ecf02ce39fb4d7f02f453e2bb021d72f",
+      "blob_destino": "06f206faee0415bdc3c575d39f6d6da915b52f13",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/capability.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/capability.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "security/landlock/errata/abi-1.h",
+      "blob_base": "80930957e84d242438efba9d0a4fbc061a585f0c",
+      "blob_destino": "315ea7e0fe5049c0ae67a020de7a4bc5c24ebb2d",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/security/landlock/errata/abi-1.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/security/landlock/errata/abi-1.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "security/landlock/errata/abi-4.h",
+      "blob_base": "c052ee54f89f605f38b31953d90237bbf5fe4c9c",
+      "blob_destino": "9784ca645073052ad75fdb5399588350eebc8eee",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/security/landlock/errata/abi-4.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/security/landlock/errata/abi-4.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "security/landlock/errata/abi-6.h",
+      "blob_base": "df7bc0e1fdf4728ffeffeea687bcf44e4494678a",
+      "blob_destino": "5cb1475c7ea8c91069b60dc023c6270d9bcb62cc",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/security/landlock/errata/abi-6.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/security/landlock/errata/abi-6.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "Documentation/admin-guide/LSM/landlock.rst",
+      "blob_base": "9e61607def087f85c71eff6dd0d321d7516a5d03",
+      "blob_destino": "2998552bb730eadf8554cf0e810e9032804e21dd",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/Documentation/admin-guide/LSM/landlock.rst",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/Documentation/admin-guide/LSM/landlock.rst",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "Documentation/trace/events-landlock.rst",
+      "blob_base": null,
+      "blob_destino": "304a8d06273ee3294f770b1eabc4ccaed4fdb1f0",
+      "base": null,
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/Documentation/trace/events-landlock.rst",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "tools/testing/selftests/landlock/tsync_test.c",
+      "blob_base": null,
+      "blob_destino": "2b53596c986e08f549f3685584b3b3fcf5e02ae8",
+      "base": null,
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/landlock/tsync_test.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "tools/testing/selftests/landlock/net_test.c",
+      "blob_base": "822c23425d15aaae5afc6eb6556f930591a6dde5",
+      "blob_destino": "50b637354b51dbaf03ec8239f3674a3a64fc2ff5",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/landlock/net_test.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/landlock/net_test.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "tools/testing/selftests/landlock/fs_test.c",
+      "blob_base": "ab5d7f792ee2ab685221df116360a5f895424244",
+      "blob_destino": "84a9385aa009e5fac552e5c5c8bfa0ea28c1655a",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/landlock/fs_test.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/landlock/fs_test.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "tools/testing/selftests/landlock/base_test.c",
+      "blob_base": "7b69002239d7e9e99c24c3fc88423374d2ed82c6",
+      "blob_destino": "d20ab8f0862ce76c0ac13d372f14c9ee2ec44a43",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/landlock/base_test.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/landlock/base_test.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "tools/testing/selftests/landlock/trace_test.c",
+      "blob_base": null,
+      "blob_destino": "f9b293a9dd565b8f004161055668003fdeacce6d",
+      "base": null,
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/landlock/trace_test.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "tools/testing/selftests/landlock/trace_fs_test.c",
+      "blob_base": null,
+      "blob_destino": "64014ade3a0e96a240318d3acf2b59ba722ab3db",
+      "base": null,
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/landlock/trace_fs_test.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "tools/testing/selftests/landlock/audit_test.c",
+      "blob_base": "aa6df1b4d42e6353f12ea1629e20c21a8f3126e8",
+      "blob_destino": "4bea8c880a4d3f08d7dee57226b140a901a87ff7",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/landlock/audit_test.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/landlock/audit_test.c",
+      "revision": "consulta selectiva"
+    }
+  ],
+  "pruebas_ejecutadas": false,
+  "cierre_semantico": false
+}
