@@ -23,6 +23,7 @@
 
 - [Índice y estado de los lotes](revision-semantica/README.md).
 - Lote 001: [Landlock ABI 7 → 11](revision-semantica/landlock.md) y [cabecera de capacidades](revision-semantica/capability.md).
+- Lote 002: [creación de procesos](revision-semantica/procesos.md), [pidfd](revision-semantica/pidfd.md), [prctl](revision-semantica/prctl.md) y [cruce con man-pages](revision-semantica/man-pages-lote-002.md).
 
 ## Método y criterio de cierre
 

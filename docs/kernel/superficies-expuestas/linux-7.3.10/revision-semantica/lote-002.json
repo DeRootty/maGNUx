@@ -1,0 +1,463 @@
+{
+  "lote": "002",
+  "fecha": "2026-12-23",
+  "base": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+  "destino": "ea5adf2e9e933a41805de530979d773340ee0cc0",
+  "alcance": "Cotejo estático focalizado de nuevos flags de clone3/unshare, ciclo de vida de pidfd, ioctl PIDFD_GET_INFO y opciones prctl 79–81",
+  "clasificacion_rutas_inventario": [
+    {
+      "ruta": "include/uapi/linux/sched.h",
+      "estado": "cambio ABI/UAPI confirmado"
+    },
+    {
+      "ruta": "include/uapi/linux/pidfd.h",
+      "estado": "cambio ABI/UAPI; PIDFD_AUTOKILL interno, no flag pidfd_open"
+    },
+    {
+      "ruta": "include/uapi/linux/prctl.h",
+      "estado": "cambio ABI/UAPI confirmado"
+    }
+  ],
+  "evidencia": [
+    {
+      "ruta": "include/uapi/linux/pidfd.h",
+      "blob_base": "6ccbabd9a68d8175fac811166a09069a2fce8ac7",
+      "blob_destino": "0919246a1611c4bf2075353544d129136e911d45",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/pidfd.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/pidfd.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "kernel/fork.c",
+      "blob_base": "0c46d69fab6f17e132ff9c1c7ed54bd3151528c8",
+      "blob_destino": "74131c171d656e7f0c9d6e3f8cd42c2cab242d6d",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/kernel/fork.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/kernel/fork.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "include/uapi/linux/prctl.h",
+      "blob_base": "51c4e8c82b1e98899c00d2e4609ca35432176533",
+      "blob_destino": "b6ec6f6937195f2e9b32dc606535342f3a1ebd9b",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/prctl.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/prctl.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "include/uapi/linux/sched.h",
+      "blob_base": "359a14cc76a4038aeacef14b2915d5ce60d0cf44",
+      "blob_destino": "33a4624285cd41798cab3e58c825602b5b5f538f",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/sched.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/sched.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "kernel/exit.c",
+      "blob_base": "39ce4d610090f3c2677f366964adce345fb6597a",
+      "blob_destino": "25a68e1a960529dbeb2dd3f966d81a21f8fe1399",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/kernel/exit.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/kernel/exit.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "kernel/sys.c",
+      "blob_base": "bc89bd13311190baa95d8eddfdba75ad1ec56e14",
+      "blob_destino": "755bfa5ccd92c632298a84954e79e662cef0e442",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/kernel/sys.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/kernel/sys.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "kernel/signal.c",
+      "blob_base": "8fb8e03f39557b2f381b2e7255671fbac688bc6f",
+      "blob_destino": "69a9c2a494b409bbe558487c4109799daec6f239",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/kernel/signal.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/kernel/signal.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "kernel/pid.c",
+      "blob_base": "9dfc327394f1057ca35035da253b8fb2670d9c87",
+      "blob_destino": "95b8ccfa82690698768d45322ca48a8c03a26857",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/kernel/pid.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/kernel/pid.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "kernel/nsproxy.c",
+      "blob_base": "3d4ee4d6e6b541c17abf4790b90bb3f8ac196eae",
+      "blob_destino": "028019f3e387c44a95b1d60c1e229b820cf2ab00",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/kernel/nsproxy.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/kernel/nsproxy.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "include/linux/pid.h",
+      "blob_base": "003a1027d219f08d91abc1a2939835731b824240",
+      "blob_destino": "ddaef0bbc8ba3a4cba14fde76377a8bc97f0cb9e",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/pid.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/linux/pid.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "include/linux/sched.h",
+      "blob_base": "d3e1262da4354cc789758e30c2001bf190c37de4",
+      "blob_destino": "bdfd662e2c37bc7b5ecbe51450f24f1eeb2c1c7f",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/sched.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/linux/sched.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "fs/pidfs.c",
+      "blob_base": "19ffb1f0bd27a11ba9b7f04e89997125cd971df4",
+      "blob_destino": "c3e12616cb6b048bf65101525da9512917876ee4",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/pidfs.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/pidfs.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "include/linux/sched/task.h",
+      "blob_base": "525aa2a632b2f37c2f96a2acff78553ac9ba6412",
+      "blob_destino": "e0c1ca8c6a1884b764c25566e18194518a23440c",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/sched/task.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/linux/sched/task.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "kernel/cred.c",
+      "blob_base": "dbf6b687dc5c5a25cf2eb8af933c64f26c444b3f",
+      "blob_destino": "3df4e15bd67ffe4e63c0fd0ce31bdc5c10d20faf",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/kernel/cred.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/kernel/cred.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "kernel/rseq.c",
+      "blob_base": "07b0b46ec640f0401a437b9c1549ca6383926365",
+      "blob_destino": "e75e3a5e312c8aaba50c95d3fa4de8c728778ebc",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/kernel/rseq.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/kernel/rseq.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "fs/namespace.c",
+      "blob_base": "34e0d14c454baf272a9de27a66c90a88d92441d7",
+      "blob_destino": "61f410f866a712489bde8da3f8695dd8a68b07c8",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/namespace.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/namespace.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "include/linux/prctl.h",
+      "blob_base": null,
+      "blob_destino": null,
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/prctl.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/linux/prctl.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "include/linux/rseq.h",
+      "blob_base": "69553e7c14c18c26a40b714ea34de55b521da4e0",
+      "blob_destino": "7ef79b25e714b92b20ac05ef9a1e121f0a92fbc6",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/rseq.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/linux/rseq.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "fs/fcntl.c",
+      "blob_base": "80236993b404dcd0c197d1cbe137ad248f7ad5f3",
+      "blob_destino": "9b71bc9d71d1591c16ed106384d6f07a18883d05",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/fcntl.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/fcntl.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "fs/file_table.c",
+      "blob_base": "987e01da993894af9655d670cefc25dc57eef832",
+      "blob_destino": "e2665eaa6f8c2ac063ebe6da062d278cc1a3b25a",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/file_table.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/file_table.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "fs/file.c",
+      "blob_base": "a02de41c6a18c92abbb2c9eb85318e04b8cf0c45",
+      "blob_destino": "4364cfe38efc6a0a6bbe2b3177e085441b294406",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/file.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/file.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "arch/riscv/kernel/usercfi.c",
+      "blob_base": null,
+      "blob_destino": "86141e5bab8227231861f44a11e7f419ea40343b",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/arch/riscv/kernel/usercfi.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/arch/riscv/kernel/usercfi.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "arch/riscv/include/asm/processor.h",
+      "blob_base": "da5426122d280b53b8ba8f764ea6f1b9f93ca994",
+      "blob_destino": "815715c67f9407cb1f6944db16441e0b0b9cb3a3",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/arch/riscv/include/asm/processor.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/arch/riscv/include/asm/processor.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "fs/coredump.c",
+      "blob_base": "b3cc7c0531ee1cce56fe0cbb298a5646cef67388",
+      "blob_destino": "98f72f23331a03e0d5cc93ddc8814e48fc5e0eec",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/coredump.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/coredump.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "include/linux/processor.h",
+      "blob_base": "dc78bdc7079a2c61e5aba2a38f905d5bcdcc593e",
+      "blob_destino": "dc78bdc7079a2c61e5aba2a38f905d5bcdcc593e",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/processor.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/linux/processor.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "arch/x86/kernel/process.c",
+      "blob_base": "d5cd2177f18a5428554a0fd55745a0292900174f",
+      "blob_destino": "346c438ac88019bed0a572b0df8e00e0cac370aa",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/arch/x86/kernel/process.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/arch/x86/kernel/process.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "tools/testing/selftests/rseq/slice_test.c",
+      "blob_base": null,
+      "blob_destino": "e402d4440bc27f4f086bfcab109112dc966fd0b2",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/rseq/slice_test.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/rseq/slice_test.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "tools/testing/selftests/pidfd/pidfd_info_test.c",
+      "blob_base": "91b216baff0705c109a0e8c2f5327428e3bf1aeb",
+      "blob_destino": "597012ed195f0fdc02993a4b9c60b963c86bc73d",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/pidfd/pidfd_info_test.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/pidfd/pidfd_info_test.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "tools/testing/selftests/pidfd/pidfd_autoreap_test.c",
+      "blob_base": null,
+      "blob_destino": "1c586482f25b914b8cf9de17a29e9ffca6176f72",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/pidfd/pidfd_autoreap_test.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/pidfd/pidfd_autoreap_test.c",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "include/linux/sched/signal.h",
+      "blob_base": "720e617d5bd38bbd5c50a6f577f0d519cdbfefa2",
+      "blob_destino": "bfb84f025b67719bac12a8dda018f557f313b3aa",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/sched/signal.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/linux/sched/signal.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "include/linux/fcntl.h",
+      "blob_base": "a332e79b3207957d0b8b614679a151e986a07544",
+      "blob_destino": "6ad6b9e7a226af4de778c0bdf30d0657f2700ef1",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/fcntl.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/linux/fcntl.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "include/linux/syscalls.h",
+      "blob_base": "a3e3c8f3dd65c78969eb5b38c356d83deda7f5b7",
+      "blob_destino": "8413b624ad4782b5456d0eb7f6743377df078fcc",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/linux/syscalls.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "include/linux/compat.h",
+      "blob_base": "8da0a15c95f4e0f335a3220b0c8f6debf5ac593c",
+      "blob_destino": "8da0a15c95f4e0f335a3220b0c8f6debf5ac593c",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/compat.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/linux/compat.h",
+      "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "arch/riscv/include/asm/usercfi.h",
+      "blob_base": null,
+      "blob_destino": "61ee02cee29720e40b71f53364ac8798f77ae846",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/arch/riscv/include/asm/usercfi.h",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/arch/riscv/include/asm/usercfi.h",
+      "revision": "consulta selectiva"
+    }
+  ],
+  "cruce_man_pages": [
+    {
+      "path": "man/man2/clone.2",
+      "translation": "clone.md",
+      "old_sha256": "2940e7d867ba1f6b7d166caf9e38bc257b390920ca3c78f558c125d02a9ab1db",
+      "new_sha256": "c09707e4d889828123105cf370c7bcb3964bee987e115b0f2f71d49cb5f368f7",
+      "status": "changed",
+      "screening": "normalized-identical",
+      "new_license": "GPL-1.0-or-later",
+      "notice_review": {
+        "old_license": [
+          "GPL-1.0-or-later"
+        ],
+        "new_license": [
+          "GPL-1.0-or-later"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
+    },
+    {
+      "path": "man/man2/close.2",
+      "translation": "close.md",
+      "old_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+      "new_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+      "status": "identical",
+      "new_license": "Linux-man-pages-copyleft"
+    },
+    {
+      "path": "man/man2/fcntl.2",
+      "translation": "fcntl.md",
+      "old_sha256": "b3e3b0d231a19c02c83a274287826e6c4f591df33ecf96ee0c2c64403e9c0be7",
+      "new_sha256": "71cdcea55575846c987ad5af326a06842d622a63af4cb7722049c5e0a5839045",
+      "status": "changed",
+      "screening": "requires-content-review",
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
+    },
+    {
+      "path": "man/man2/ioctl.2",
+      "translation": "ioctl.md",
+      "old_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+      "new_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+      "status": "identical",
+      "new_license": "BSD-4-Clause-UC"
+    },
+    {
+      "path": "man/man2/pidfd_getfd.2",
+      "translation": "pidfd_getfd.md",
+      "old_sha256": "02d1bd7cba2d31718c49d717ed6758ac1463d3ab9e8e0600aa65bb6296d8ad02",
+      "new_sha256": "02d1bd7cba2d31718c49d717ed6758ac1463d3ab9e8e0600aa65bb6296d8ad02",
+      "status": "identical",
+      "new_license": "Linux-man-pages-copyleft"
+    },
+    {
+      "path": "man/man2/pidfd_open.2",
+      "translation": "pidfd_open.md",
+      "old_sha256": "f20481bef7a3259e57ca555d13ce0de9daf6c8c8a5b7366f4c3ce61a40e6c8d2",
+      "new_sha256": "7ca5559432876bf9bf6186f3ab68ed67c89cbf91b26ead9e4847aeefeac17118",
+      "status": "changed",
+      "screening": "normalized-identical",
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
+    },
+    {
+      "path": "man/man2/pidfd_send_signal.2",
+      "translation": "pidfd_send_signal.md",
+      "old_sha256": "92593c2d2aaa4c2a472e5eaa204a79dded5a2aa52c5e41b2a6abfaf87e771122",
+      "new_sha256": "96cafbec46c95a5ee5a4d3e0387385f741de512ba54609faba9e26511b99098f",
+      "status": "changed",
+      "screening": "normalized-identical",
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
+    },
+    {
+      "path": "man/man2/prctl.2",
+      "translation": "prctl.md",
+      "old_sha256": "9ecd0f7b12934aa7b415a6c784928efded5165ab1d444eefa3eb01bbe7b0683f",
+      "new_sha256": "9ecd0f7b12934aa7b415a6c784928efded5165ab1d444eefa3eb01bbe7b0683f",
+      "status": "identical",
+      "new_license": "Linux-man-pages-copyleft"
+    },
+    {
+      "path": "man/man2/unshare.2",
+      "translation": "unshare.md",
+      "old_sha256": "7521193342c844e3549779aad58045f31706775ca018672fff3ed763f6874781",
+      "new_sha256": "f59db788ebd0309592e8f55ec0ecdfd5cbf2aecf55c4577d83161f5934ff3401",
+      "status": "changed",
+      "screening": "requires-content-review",
+      "new_license": "GPL-1.0-or-later",
+      "notice_review": {
+        "old_license": [
+          "GPL-1.0-or-later"
+        ],
+        "new_license": [
+          "GPL-1.0-or-later"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
+    },
+    {
+      "path": "man/man2/wait.2",
+      "translation": "wait.md",
+      "old_sha256": "6b812363b6caa579ad5cdb40d2ccfb4eb1d44d1de85bf533d77fb9f82c7acb8d",
+      "new_sha256": "0ed5992ef1b7fadb61e79217d87c41ed05801683d6667a20ae24d3bdf0214305",
+      "status": "changed",
+      "screening": "normalized-identical",
+      "new_license": "Linux-man-pages-copyleft",
+      "notice_review": {
+        "old_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "new_license": [
+          "Linux-man-pages-copyleft"
+        ],
+        "license_changed": false,
+        "attribution_changed": false,
+        "comment_changed": false,
+        "header_changed": true,
+        "header_non_date_changed": false
+      }
+    }
+  ],
+  "pruebas_ejecutadas": false,
+  "cierre_semantico": false
+}
