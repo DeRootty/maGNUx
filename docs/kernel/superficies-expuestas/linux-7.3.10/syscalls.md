@@ -1,0 +1,70 @@
+# Diferencial de syscalls x86 — Linux 6.18.66 → 7.3.10
+
+> [Índice diferencial](README.md) · [Catálogo base de 470 nombres](../linux-6.18.66/interfaz-externa/syscalls/README.md) · [Evidencia JSON](inventario.json)
+
+Se comparó cada fila numérica de las dos tablas, indexada por número y etiqueta ABI, incluyendo nombre, símbolo de entrada y campos de compatibilidad; se ignoran comentarios y espacios al comparar filas. Originales de destino: [x86-64/x32](original/arch/x86/entry/syscalls/syscall_64.tbl) y [i386](original/arch/x86/entry/syscalls/syscall_32.tbl). [Licencias correspondientes, iguales por blob a los archivos del árbol de destino](../linux-6.18.66/interfaz-externa/README.md#unidades-publicadas). SPDX de las tablas: GPL-2.0 WITH Linux-syscall-note.
+
+| ABI | 6.18.66 | 7.3.10 | Diferencia |
+|---|---:|---:|---:|
+| common | 336 | 339 | +3 |
+| 64 | 47 | 47 | 0 |
+| x32 exclusiva | 36 | 36 | 0 |
+| i386 | 459 | 462 | +3 |
+| **Filas totales** | **878** | **884** | **+6** |
+| **Nombres literales únicos** | **470** | **473** | **+3** |
+
+| Nueva denominación | x86-64 (common) | x32 (base) | i386 | Función |
+|---|---:|---:|---:|---|
+| `listns` | 470 | 470 | 470 | Enumeración de identificadores de namespaces |
+| `rseq_slice_yield` | 471 | 471 | 471 | Cesión de CPU ligada a extensión temporal RSEQ |
+| `fchroot` | 472 | 472 | 472 | Cambio de raíz de resolución mediante descriptor |
+
+Para x32 se aplica `__X32_SYSCALL_BIT = 0x40000000` al número base; la compatibilidad efectiva depende del kernel configurado. No se eliminan ni renumeran filas de la base ni cambian sus campos de destino. Esto no demuestra que sus implementaciones, permisos o semántica sigan iguales.
+
+## Nuevas llamadas: fichas diferenciales basadas en el código de 7.3.10
+
+### listns (470)
+
+Fuentes: [declaración](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/linux/syscalls.h#L441-L447), [UAPI nsfs.h](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/nsfs.h#L95-L127), [implementación](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/kernel/nstree.c#L403-L780), [regla de visibilidad](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/kernel/nscommon.c#L313-L317).
+
+- Argumentos de la syscall: puntero a `struct ns_id_req` (primera versión 32 bytes), vector de identificadores de 64 bits, cantidad máxima de elementos (`size_t`), flags (`unsigned int`). El campo `ns_id` es un cursor; se buscan IDs mayores al último. `ns_type=0` no restringe por tipo; `user_ns_id=0` no filtra por user namespace, y `LISTNS_CURRENT_USER` selecciona el del llamante. La estructura declara campos reservados.
+- Se filtran namespaces por el tipo, situación activa y visibilidad. El código permite identificar namespaces propios; la visibilidad global requiere estar en el PID namespace inicial y superar la comprobación de CAP_SYS_ADMIN en su user namespace. No confundir enumerar un ID con adquirir autorización para entrar en ese namespace.
+- Retorno: número de IDs escritos, posiblemente cero. Errores observados: EINVAL (flags no nulos, tamaño inferior a 32 bytes, `spare` distinto de cero o filtro de user namespace no válido), E2BIG (tamaño mayor que PAGE_SIZE o error de extensión de estructura cuando corresponda), EOPNOTSUPP (tipos desconocidos), EOVERFLOW (más de 1.000.000 elementos), EFAULT (acceso/copia), ENOENT (no existe ID posterior al cursor en la búsqueda). El código puede escribir parcialmente el vector antes de EFAULT; no se promete instantánea coherente.
+- Observación editorial: el comentario de `ns_id_req` menciona `statns` y `@param` y habla de «mount id»; no se convierte ese comentario en evidencia de una syscall x86 statns: no hay fila con ese nombre en las dos tablas fijadas. La interpretación del cursor se fundamenta en `nstree.c`.
+- KSE-09/15. Pendiente corroborar comportamiento en configuraciones reales y disponibilidad de envoltorio de biblioteca. No hay página nominal man2/listns.2 en los tarballs comparados.
+
+### rseq_slice_yield (471)
+
+Fuentes: [declaración](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/linux/syscalls.h#L967-L969), [implementación](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/kernel/rseq.c#L799-L818), [documentación RSEQ](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/Documentation/userspace-api/rseq.rst), [configuración](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/init/Kconfig#L2030-L2054), [fallback de syscall](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/kernel/sys_ni.c#L395-L397).
+
+- Sin argumentos. El mecanismo requiere RSEQ habilitado, soporte de extensión de quantum del planificador, opción de arranque habilitada, y región RSEQ registrada por hilo en modo optimizado V2. Se activa/consulta mediante `prctl(PR_RSEQ_SLICE_EXTENSION, ...)`; la UAPI expone estado de solicitud y concesión de extensión.
+- Devuelve 1 si la cesión tuvo lugar dentro de la extensión concedida; 0 si nunca se concedió o fue revocada por agotar tiempo, por otra syscall o por desplanificación tras una interrupción. La entrada al kernel gestiona la cesión, y el cuerpo consulta y limpia el estado de cesión; no equivale a `sched_yield`.
+- La documentación distingue legacy (región de 32 bytes; actualización incondicional de campos ID tras cambio de contexto y antes de señales) y V2 (actualización condicional, comprobación estricta de campos de solo lectura y extensiones opcionales). Debe examinarse también `rseq` y `membarrier`. No afirmar que interponer una syscall sea semánticamente neutro durante una cesión.
+- KSE-09/10. El fallback condicional puede dar ENOSYS cuando la llamada no está implementada en la configuración efectiva. No hay página nominal man2/rseq_slice_yield.2 en 6.21. Envoltorio de biblioteca y ensayos pendientes.
+
+### fchroot (472)
+
+Fuentes: [declaración](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/linux/syscalls.h#L457-L460), [implementación](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/open.c#L621-L665), [descriptor especial](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/fcntl.h#L125-L128).
+
+- Argumentos: descriptor de tipo `int` y `unsigned int flags`, actualmente flags debe ser cero. Cambia la raíz de búsqueda de rutas; no modifica por sí sola el directorio de trabajo ni constituye un aislamiento completo.
+- Ruta normal: descriptor válido para directorio, comprobación de permiso MAY_EXEC | MAY_CHDIR, CAP_SYS_CHROOT en el user namespace actual y control del LSM (`security_path_chroot`). Errores explícitos: EINVAL, EBADF, ENOTDIR, EPERM, además de los devueltos por los controles de permisos/LSM.
+- Caso especial `FD_FAILFS_ROOT` (-10004): se usa la raíz failfs. Sin CAP_SYS_CHROOT se requiere no_new_privs; el estado de sistema de archivos no puede estar compartido (`current->fs->users == 1`) y no puede existir chroot previo. Esas comprobaciones dan EPERM o EINVAL según la condición. El control de seguridad LSM sigue aplicándose. Retorno 0 si se cambia la raíz, error en otro caso.
+- KSE-04/15. No se atribuye a esta llamada seguridad suficiente de sandbox. No hay página nominal man2/fchroot.2 en 6.21. Envoltorio y verificación experimental pendientes.
+
+## Candidatos de cambio en operaciones existentes
+
+La comparación de cabeceras por blob y de sus definiciones proporciona evidencia de cambios declarativos, no suficiente para certificar todas sus semánticas. Las referencias enlazan al árbol de destino.
+
+| Interfaz | Diferencial observado | Trabajo pendiente |
+|---|---|---|
+| [Landlock](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/landlock.h) | `LANDLOCK_ADD_RULE_QUIET`, `LANDLOCK_RESTRICT_SELF_TSYNC`, `LANDLOCK_RESTRICT_SELF_NO_NEW_PRIVS`, `LANDLOCK_ACCESS_FS_RESOLVE_UNIX`, derechos UDP BIND y CONNECT_SEND (la cabecera indica ABI 10 para UDP). | Versiones, permisos, sincronización entre hilos y pruebas de denegación. |
+| [clone/unshare](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/sched.h) | `CLONE_AUTOREAP`, `CLONE_NNP`, `CLONE_PIDFD_AUTOKILL`, `CLONE_EMPTY_MNTNS`, `UNSHARE_EMPTY_MNTNS`; reformulación numéricamente equivalente de CLONE_CLEAR_SIGHAND y CLONE_INTO_CGROUP. | Validez de combinación y reglas de espera, privilegios y cierre de pidfd. |
+| [pidfd](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/pidfd.h) | `PIDFD_AUTOKILL`, extensiones de máscaras de información y tamaños de estructura VER2=80 y VER3=88. | Quién puede adquirir descriptor, cuándo surte efecto y retrocompatibilidad. |
+| [prctl](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/prctl.h) | Operaciones 79 de extensión RSEQ, 80/81 de CFI con sus opciones. | Alcance por arquitectura y datos de éxito/error. |
+| [mount](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/mount.h) | `OPEN_TREE_NAMESPACE`, `FSMOUNT_NAMESPACE`, `STATMOUNT_BY_FD`. | Relación entre nuevos namespaces, descriptores y privilegios. |
+| [fcntl](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/fcntl.h) | `F_GETDELEG`, `F_SETDELEG`, `FD_FAILFS_ROOT`. | Semántica de delegación de archivos y permisos. |
+| [io_uring](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/io_uring.h) | `IORING_SETUP_SQE_MIXED`, `IORING_SETUP_SQ_REWIND`, `IORING_TIMEOUT_IMMEDIATE_ARG`; dos macros ZCRX dejan de estar en esta cabecera, existe ahora `linux/io_uring/zcrx.h`. | Operaciones, estructuras, traslado de símbolos y ejecución asíncrona; no se declara retirada sin rastreo. |
+| [fs.h](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/fs.h) | Nuevos FS_XFLAG (verity, casefold, casenonpreserving), BLKTRACESETUP2, PAGE_IS_ACCESSED, FS_IOC_SHUTDOWN y flags. | ABI específica de filesystem/dispositivo y permisos. |
+| [seccomp](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/seccomp.h) | Blob idéntico en ambas revisiones. | No deducir inmutabilidad de sus mecanismos, analizar implementación y compatibilidad. |
+
+Estas fichas no convierten los símbolos internos `sys_*` en una API pública de C; documentan la frontera de invocación. Ninguna prueba de ejecución ha sido realizada.

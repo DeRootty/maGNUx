@@ -16,6 +16,11 @@ La superficie es el conjunto de interfaces y condiciones que permiten construir,
 
 El cierre de las 501 páginas no equivale al inventario exhaustivo de toda la superficie externa ni a una clasificación de competencias ROOT, COMM, ADMIN y Userland. Las demás familias de superficies siguen su propio proceso de investigación.
 
+## Continuidad diferencial — Linux 7.3 LTS
+
+- **[Linux 7.3.10 — diferencial de la superficie dernelizable](linux-7.3.10/README.md)** (23-12-2026): comparación con 6.18.66, tres nuevas syscalls x86, manifiesto de rutas ABI/UAPI, primeras fichas de semántica y diferencial man-pages 6.20 → 6.21 (364 originales idénticos, 137 modificados).
+- La base 6.18.66 y las 501 páginas de man-pages 6.20 se conservan; no se cambia todavía la referencia aprobada para pruebas de Zalackware. La revisión de todas las operaciones modificadas permanece abierta.
+
 ## Familias de superficies
 
 | Familia | Tema | Prioridad |

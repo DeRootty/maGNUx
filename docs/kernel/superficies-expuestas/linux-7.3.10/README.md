@@ -1,0 +1,30 @@
+# Linux 7.3.10 LTS — diferencial de la superficie dernelizable
+
+> [Superficies expuestas](../README.md) · [Referencia histórica 6.18.66](../linux-6.18.66/README.md) · [Biblioteca española 6.20](../linux-6.18.66/interfaz-externa/syscalls/manual-es/README.md)
+
+**Primer corte: 23-12-2026.** Comparación de dos revisiones exactas del kernel vanilla. El objetivo es actualizar la documentación sin rehacer las 501 traducciones ya cotejadas. No se sustituye la referencia de las pruebas de Zalackware ni se aprueba una migración.
+
+| Fuente | Base | Destino |
+|---|---|---|
+| Kernel vanilla | [v6.18.66](https://github.com/gregkh/linux/tree/2c7bb1d0212c23234a9f85123eb7a36eecc76776) | [v7.3.10](https://github.com/gregkh/linux/tree/ea5adf2e9e933a41805de530979d773340ee0cc0) |
+| Commit | `2c7bb1d0212c23234a9f85123eb7a36eecc76776` | `ea5adf2e9e933a41805de530979d773340ee0cc0` |
+| Linux man-pages (independiente) | 6.20 | 6.21 (20-12-2026) |
+
+[Calendario oficial LTS](https://www.kernel.org/releases.html): las ramas 7.3 y 6.18 se mantienen a largo plazo. Se fija 7.3.10, publicada el 19-12-2026, en lugar de la punta móvil linux-7.3.y; objeto del tag `b91e0e378a9a4fe3738e381f1c0a64422ac64cd3`. La revisión 7.3 inicial es `c03c1a14507dfaf8b856c2608f9ac216021fc222`; este estudio no separa todavía las novedades de cada versión intermedia de los parches de mantenimiento.
+
+## Resultado del primer corte
+
+- [Diferencial de syscalls x86](syscalls.md): **473 nombres frente a 470**; tres nuevas denominaciones (seis filas), ningún cambio en los campos no comentados de las filas preexistentes.
+- [Inventario diferencial ABI/UAPI](inventario.md) · [Manifiesto de cambios y blobs](inventario.json): comparación completa de los cinco subárboles delimitados, sin truncamiento. No equivale al inventario de todas las operaciones.
+- [RSEQ, namespaces, credenciales y otras interfaces](syscalls.md#candidatos-de-cambio-en-operaciones-existentes): primeros cambios y candidatos con fuente fijada; pendiente contrastar implementación y configuración de cada contrato.
+- [Diferencial del corpus man-pages 6.20 → 6.21](man-pages.md) · [Manifiesto SHA-256](man-pages.json): 501/501 originales base contrastados contra el tarball; 364 idénticos y 137 modificados. Cuatro nuevas entradas de sección 2, no necesariamente nuevas en Linux 7.3.
+
+## Método y criterio de cierre
+
+1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.
+2. Contrastar las diferencias por operación: número, tipo, tamaño/alineación, flags, errores, permisos, capacidades, comportamiento, efectos laterales, compatibilidad/ABI y condiciones de disponibilidad. Consultar implementación y pruebas pertinentes incluso si el contenido de una cabecera no cambia.
+3. Separar cambios del kernel de los del manual y de glibc. El original en castellano de 6.20 se conserva; cada actualización se documenta como adenda vinculada al original, no como una falsa traducción de 6.21. Revisar también los alias y las licencias, incluso si el cambio solo parece editorial.
+4. Cruzar cada cambio efectivo con las familias KSE y las operaciones documentadas; registrar la evidencia de versiones, fuente, limitaciones y prueba pendiente. No adjudicar competencias ROOT/COMM/ADMIN/Trilobytes sin una evaluación posterior.
+5. Cerrar solo cuando cada delta relevante tenga clasificación y verificación; registrar de manera independiente los cambios de semántica que no se reflejen en los archivos enumerados y la revisión humana.
+
+**Estado:** inventario diferencial de rutas y tablas terminado en el alcance definido; revisión semántica por operación e incorporación diferencial del manual en curso. No se ha compilado, ejecutado ni comprobado firma criptográfica de los kernels; tampoco se ha comprobado en ejecución la ABI. Las demás arquitecturas no están cubiertas por el catálogo numérico x86.

@@ -1,0 +1,100 @@
+# Diferencial del manual español: man-pages 6.20 → 6.21
+
+> [Índice diferencial](README.md) · [Manifiesto SHA-256 completo](man-pages.json) · [Biblioteca histórica de 501 páginas](../linux-6.18.66/interfaz-externa/syscalls/manual-es/README.md)
+
+Man-pages 6.21 se publicó el 20-12-2026; es un proyecto independiente del kernel, documenta también la interfaz de la biblioteca C. Se descargaron los [tarballs originales](https://www.kernel.org/pub/linux/docs/man-pages/) y se verificó igualdad de su SHA-256 con [sha256sums.asc](https://www.kernel.org/pub/linux/docs/man-pages/sha256sums.asc); **no** se validó la firma OpenPGP. Base: `180f0d16a2142dd9671760ac0afeadcc25e861f695eb420293e1206a87ca083f`; destino: `074b40760c7cf9ad5c8c26e92616435d433870a5d78cbaf6269aeea11b833aa6`.
+
+Los 501 nombres canónicos se obtuvieron del README histórico y se cruzaron con las 494 entradas de metadatos y las siete iniciales (hashes de fuentes-man-pages). Cada SHA-256 calculado de los originales 6.20 coincide con la huella registrada; no hay duplicados canónicos. Se comparó cada misma ruta en 6.21.
+
+| Estado de las 501 páginas | Número |
+|---|---:|
+| Original idéntico byte a byte; traducción anterior reutilizable respecto a esta comparación | 364 |
+| Original distinto; igualdad tras cribado de marcas/editorial | 83 |
+| Original distinto; diferencia residual tras cribado | 54 |
+| Ruta desaparecida | 0 |
+| **Total original distinto** | **137** |
+
+El cribado elimina temporalmente comentarios roff, líneas .TH, cambios de párrafo (.P, \\& y líneas vacías) y normaliza espacios, comillas y \\~; no se modifica ningún original. Los 83 casos requieren comprobar especialmente licencias, atribuciones, fecha/título y presentación de ejemplos antes de declarar equivalencia. Los 54 casos se identifican abajo por tipo de diferencia observada. La igualdad textual, incluso byte a byte, no implica igualdad del comportamiento del kernel. No se vuelve a contabilizar el cotejo anterior como revisión de 6.21.
+
+## Nuevas entradas del manual de sección 2
+
+También se compararon todas las entradas literales (incluidas remisiones) de man2, man2const y man2type: 885 → 889; 742 idénticas, 143 modificadas, cuatro incorporaciones, ninguna eliminación de ruta. No se cuentan aliases como operaciones adicionales. El manifiesto registra cada delta de esta inspección.
+
+| Página nueva en 6.21 | Ya disponible en 6.18.66 | Consulta |
+|---|---|---|
+| file_getattr(2) | Syscall 468, desde Linux 6.17 según el manual | [Ficha ES](manual-es/file_getattr.md) |
+| file_setattr(2) | Syscall 469, desde Linux 6.17 según el manual | [Ficha ES](manual-es/file_setattr.md) |
+| F_CREATED_QUERY(2const) | Operación fcntl, desde Linux 6.12 según el manual | [Ficha ES](manual-es/F_CREATED_QUERY.md) |
+| F_DUPFD_QUERY(2const) | Operación fcntl, desde Linux 6.10 según el manual | [Ficha ES](manual-es/F_DUPFD_QUERY.md) |
+
+Las dos syscalls figuran en las tablas antiguas; las operaciones F_* figuran en el [código base fcntl.c](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/fcntl.c). El manual 6.21 no incluye una página nominal man2 para listns, rseq_slice_yield ni fchroot: las fichas del [diferencial de syscalls](syscalls.md) se fundamentan en código y documentación del kernel. No se infiere que falte toda mención a ellas en cualquier documento externo.
+
+## Primer registro semántico de los 54 residuos
+
+Clasificación preliminar de los pasajes que no se igualan tras el cribado. No se declara cerrado el cotejo de las 137 páginas: faltan la incorporación íntegra de cambios a traducciones, revisión de avisos y verificación del contrato en ambos kernels. Las notas siguientes son adendas españolas de consulta y deben leerse junto al manual histórico correspondiente.
+
+| Página de base | Diferencia observada 6.21 |
+|---|---|
+| [add_key.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/add_key.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
+| [adjtimex.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/adjtimex.md) | El nuevo sinopsis separa clock_adjtime con _GNU_SOURCE y <time.h>; añade ERANGE cuando el desplazamiento de frecuencia queda fuera del intervalo del reloj indicado; cita max_adjustment de PTP. Contrastar kernel y libc. |
+| [bind.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/bind.md) | EACCES: se explicita también falta de permiso de escritura en el directorio donde se crearía el socket, además de búsqueda en el prefijo. |
+| [bpf.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/bpf.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
+| [capget.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/capget.md) | Enlace a libcap cambia de HTTP a HTTPS. |
+| [fanotify_init.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/fanotify_init.md) | FAN_REPORT_MNT: corrección histórica 6.14 → 6.15; las cabeceras fanotify.h son idénticas entre los dos kernels fijados. |
+| [fanotify_mark.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/fanotify_mark.md) | FAN_MARK_MNTNS y FAN_MNT_ATTACH/FAN_MNT_DETACH: corrección de versión 6.14 → 6.15 (no incorporación posterior a 6.18.66). |
+| [fcntl.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/fcntl.md) | Añade referencias a F_DUPFD_QUERY y F_CREATED_QUERY, ya implementadas en 6.18.66. Nuevas páginas específicas abajo. |
+| [flock.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/flock.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
+| [futex.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/futex.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
+| [futex_waitv.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/futex_waitv.md) | Actualiza ejemplo de C: macro my_futex_waitv_a para derivar countof(w) del vector real; revisión de referencias. No cambia por sí mismo el contrato de la syscall. |
+| [get_robust_list.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/get_robust_list.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
+| [getgroups.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/getgroups.md) | Retira #include <stddef.h> del ejemplo. No equivale por sí mismo a una modificación de ABI. |
+| [getpriority.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/getpriority.md) | Normaliza referencia a sched-nice-design.rst y elimina la anotación histórica desde 2.6.23; conservar como diferencia de documentación histórica. |
+| [ioprio_set.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/ioprio_set.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
+| [kexec_load.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/kexec_load.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
+| [keyctl.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/keyctl.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
+| [landlock_add_rule.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/landlock_add_rule.md) | Pasa de puertos TCP a TCP/UDP; distingue rango efímero global y por socket, incluye enlace explícito a IP_LOCAL_PORT_RANGE, bind implícito por envío UDP, precisa CONFIG_INET para EAFNOSUPPORT y documenta EINVAL por tipo de regla inválido. La cabecera 7.3.10 diferencia derechos TCP (ABI 4) y UDP (ABI 10). Verificar versión de ABI en ejecución. |
+| [madvise.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/madvise.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
+| [memfd_create.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/memfd_create.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
+| [migrate_pages.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/migrate_pages.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
+| [mmap.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/mmap.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
+| [mount.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/mount.md) | Ajuste de frase que introduce un límite; no se observa cambio numérico en el pasaje. |
+| [mount_setattr.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/mount_setattr.md) | Corrige referencia errónea perf_setattr → sched_setattr. |
+| [perf_event_open.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/perf_event_open.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
+| [personality.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/personality.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
+| [ptrace.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/ptrace.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
+| [rename.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/rename.md) | Elimina la afirmación de requisito CAP_MKNOD para RENAME_WHITEOUT. No concluir que se retiró una comprobación entre 6.18.66 y 7.3.10: debe investigarse la ruta VFS/filesystem y la historia previa. |
+| [request_key.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/request_key.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
+| [sched_setaffinity.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/sched_setaffinity.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
+| [seccomp.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/seccomp.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
+| [shmget.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/shmget.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
+| [timerfd_create.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/timerfd_create.md) | Cambia la descripción de EINVAL para new_value: tv_nsec > 999999999 o tv_sec < 0; no deducir que ahora admite nanosegundos negativos. Ambos fs/timerfd.c llaman itimerspec64_valid; contrastar validador completo. |
+| [unshare.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/unshare.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
+| [userfaultfd.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/userfaultfd.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
+| [fcntl_locking.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/fcntl_locking.md) | Actualiza referencia a linux.git/Documentation/filesystems y elimina explicación de rutas/nombres antiguos. Diferencia documental histórica. |
+| [ioctl_eventpoll.2](../linux-6.18.66/interfaz-externa/syscalls/manual-es/ioctl_eventpoll.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
+| [IP_HDRINCL.2const](../linux-6.18.66/interfaz-externa/syscalls/manual-es/IP_HDRINCL.md) | Ajusta título/nombre de IPPROTO_IP a IP_HDRINCL. |
+| [IP_RECVTTL.2const](../linux-6.18.66/interfaz-externa/syscalls/manual-es/IP_RECVTTL.md) | Sinopsis cambia int opt genérico por la constante IP_RECVTTL. |
+| [KEYCTL_ASSUME_AUTHORITY.2const](../linux-6.18.66/interfaz-externa/syscalls/manual-es/KEYCTL_ASSUME_AUTHORITY.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
+| [PR_MPX_ENABLE_MANAGEMENT.2const](../linux-6.18.66/interfaz-externa/syscalls/manual-es/PR_MPX_ENABLE_MANAGEMENT.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
+| [PR_PAC_RESET_KEYS.2const](../linux-6.18.66/interfaz-externa/syscalls/manual-es/PR_PAC_RESET_KEYS.md) | Ajuste de puntuación y referencia al kernel. |
+| [PR_RISCV_SET_ICACHE_FLUSH_CTX.2const](../linux-6.18.66/interfaz-externa/syscalls/manual-es/PR_RISCV_SET_ICACHE_FLUSH_CTX.md) | Cambio de presentación de nombres de programas de ejemplo. |
+| [PR_SET_DUMPABLE.2const](../linux-6.18.66/interfaz-externa/syscalls/manual-es/PR_SET_DUMPABLE.md) | Ajusta gramática y referencia al argumento dumpable en vez de arg2. |
+| [PR_SET_FP_MODE.2const](../linux-6.18.66/interfaz-externa/syscalls/manual-es/PR_SET_FP_MODE.md) | Corrección gramatical de la condición de compatibilidad O32 FPXX/O32 FP64A. |
+| [PR_SET_NO_NEW_PRIVS.2const](../linux-6.18.66/interfaz-externa/syscalls/manual-es/PR_SET_NO_NEW_PRIVS.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
+| [PR_SET_PTRACER.2const](../linux-6.18.66/interfaz-externa/syscalls/manual-es/PR_SET_PTRACER.md) | Añade EINVAL si falta CONFIG_SECURITY_YAMA y actualiza enlace de código. No prueba por sí solo un cambio de autorización entre kernels. |
+| [PR_SET_SPECULATION_CTRL.2const](../linux-6.18.66/interfaz-externa/syscalls/manual-es/PR_SET_SPECULATION_CTRL.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
+| [PR_SET_SYSCALL_USER_DISPATCH.2const](../linux-6.18.66/interfaz-externa/syscalls/manual-es/PR_SET_SYSCALL_USER_DISPATCH.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
+| [PR_SET_TAGGED_ADDR_CTRL.2const](../linux-6.18.66/interfaz-externa/syscalls/manual-es/PR_SET_TAGGED_ADDR_CTRL.md) | Sustituye support por mode y corrige referencia documental; revisar significado del identificador. |
+| [PR_SET_UNALIGN.2const](../linux-6.18.66/interfaz-externa/syscalls/manual-es/PR_SET_UNALIGN.md) | Sustituye referencia a arg2 por flag y precisa Tru64 UNIX. |
+| [PR_SVE_GET_VL.2const](../linux-6.18.66/interfaz-externa/syscalls/manual-es/PR_SVE_GET_VL.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
+| [PR_SVE_SET_VL.2const](../linux-6.18.66/interfaz-externa/syscalls/manual-es/PR_SVE_SET_VL.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
+| [UFFDIO_WRITEPROTECT.2const](../linux-6.18.66/interfaz-externa/syscalls/manual-es/UFFDIO_WRITEPROTECT.md) | Normalización o actualización de referencia a archivos del árbol fuente Linux (revisión editorial pendiente de enlace/ubicación exacta). |
+
+### Fuentes adicionales para distinguir documentación de semántica
+
+- [fanotify.h de base](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/fanotify.h) y [destino](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/fanotify.h): mismo blob `e710967c7c2633a4df06b50221061f88340cd7e6`; las versiones históricas corregidas del manual no son una novedad de 7.3.
+- [timerfd.c base](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/timerfd.c) y [destino](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/timerfd.c): ambos comprueban `itimerspec64_valid(new)`. La precisión del texto de error exige cotejar la función validadora, no anunciar un cambio de contrato.
+- [landlock.h destino](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/landlock.h): los nuevos derechos UDP constan en la cabecera; es un caso de cambio declarativo UAPI, además de diferencia documental.
+- [namei.c base](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/namei.c) y [destino](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/namei.c): las combinaciones de flags de rename se comprueban en ambos; la eliminación de una frase relativa a CAP_MKNOD en el manual no basta para una conclusión sobre permisos.
+
+**Siguiente corte:** completar revisión de 137 cambios (empezar por adiciones/error/permisos, después referencias/licencias/formato) y vincular cada operación afectada a los deltas de UAPI/ABI. Las cuatro nuevas fichas se incorporan separadas de la colección 6.20; no se aumenta artificialmente el antiguo contador 501.
