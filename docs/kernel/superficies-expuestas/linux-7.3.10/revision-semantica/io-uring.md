@@ -64,6 +64,15 @@ Trazabilidad SHA-256 en el manifiesto del lote; no se han modificado las traducc
 
 Probar ambos kernels con binarios y configuraciones fijados, incluyendo SQE de 64/128 en cada modo, borde de anillo, SQARRAY/SQPOLL, recuento de envío frente a CQE, flags inválidos, timeout relativo/absoluto y namespace de tiempo, actualización y errores, consulta de socket y LSM, y bucle BPF habilitado/deshabilitado y desconexión de la asociación. Revisar además cambios de contratos de recursos registrados, mmap y cancelación que no se agotan en esta ficha. No se han ejecutado estos casos.
 
+## Continuación del cotejo (lote 011)
+
+- [Recursos registrados y buffers proporcionados](io-uring-recursos.md).
+- [Regiones mapeadas, resize y fdinfo](io-uring-memoria-colas.md).
+- [Operaciones de socket y finalización zero-copy](io-uring-operaciones-red.md).
+- [Cancelación, MSG_RING, IOPOLL](io-uring-cancelacion.md).
+
+El lote 011 documenta la ampliación semántica de operaciones existentes y no cierra las rutas pendientes de io_uring.
+
 ## Fuentes primarias
 
 - `include/uapi/linux/io_uring.h`: [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/io_uring.h) · [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/io_uring.h).

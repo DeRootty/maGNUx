@@ -85,5 +85,7 @@ La comparación de cabeceras por blob y de sus definiciones proporciona evidenci
 | [binfmt_misc](revision-semantica/binfmt-misc.md) | T/L/D, cuota, unlink y prioridad por publicación; [BPF tipo B](revision-semantica/binfmt-misc-bpf.md). | Lote 010; pruebas pendientes. |
 | [execve / execveat](revision-semantica/exec-identidad.md) | Transparencia y PT_INTERP; nueva precedencia de error; identidad de exe y descriptor; persistencia de prototipos. | Lote 010; pruebas pendientes. |
 | [ELF, auxv y coredump](revision-semantica/elf-coredump.md) | AT_FLAGS nuevo; RSEQ 33/64; AT_VECTOR_SIZE_ARCH para código de usuario; regset RISC-V y contexto de limpieza. | Lote 010; pruebas pendientes. |
+| [io_uring: recursos, memoria y colas](revision-semantica/io-uring-recursos.md) | Límite buffer y contabilidad, selección, [mapeos y resize](revision-semantica/io-uring-memoria-colas.md); fdinfo. | Lote 011; pruebas pendientes. |
+| [io_uring: operaciones y finalización](revision-semantica/io-uring-operaciones-red.md) | Buffers fijos SEND/RECV, vector SEND_ZC y addr3; [cancelación, MSG_RING e IOPOLL](revision-semantica/io-uring-cancelacion.md). | Lote 011; cambios sin renumeración de syscall; pruebas pendientes. |
 
 Estas fichas no convierten los símbolos internos `sys_*` en una API pública de C; documentan la frontera de invocación. Ninguna prueba de ejecución ha sido realizada.

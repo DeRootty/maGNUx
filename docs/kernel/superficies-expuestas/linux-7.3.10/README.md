@@ -41,6 +41,8 @@
 
 - Lote 010: [registro binfmt_misc](revision-semantica/binfmt-misc.md), [handlers BPF](revision-semantica/binfmt-misc-bpf.md), [exec e identidad](revision-semantica/exec-identidad.md), [ELF y coredump](revision-semantica/elf-coredump.md) y [cruce con man-pages](revision-semantica/man-pages-lote-010.md). Flags T/L/D, cuota de intérpretes y nueva selección B; identidad observable, precedencia de errores, auxv RSEQ y nota RISC-V.
 
+- Lote 011: [recursos y buffers](revision-semantica/io-uring-recursos.md), [memoria, resize y fdinfo](revision-semantica/io-uring-memoria-colas.md), [operaciones de socket](revision-semantica/io-uring-operaciones-red.md), [cancelación e IOPOLL](revision-semantica/io-uring-cancelacion.md) y [cruce con man-pages](revision-semantica/man-pages-lote-011.md). Límites, admisión de flags, identidad de notificaciones, errores y efectos de finalización confirmados estáticamente.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.

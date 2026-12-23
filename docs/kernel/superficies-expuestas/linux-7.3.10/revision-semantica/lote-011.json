@@ -1,0 +1,307 @@
+{
+  "lote": "011",
+  "fecha": "2026-12-23",
+  "base": {
+    "version": "6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+  },
+  "destino": {
+    "version": "7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "estado": "cotejo-estatico-focalizado",
+  "fuentes": [
+    {
+      "path": "include/linux/io_uring_types.h",
+      "base_blob": "bdfc3cf7d989d01076870117081947112f646af5",
+      "target_blob": "61d4a9e3549ea78ef2c8412422da17c991aa8fb3"
+    },
+    {
+      "path": "include/uapi/linux/io_uring.h",
+      "base_blob": "ef5b734b5a419ed99bc8c078e779237a29dd8dc0",
+      "target_blob": "909fb7aea638eb0714ca4d91f58b6d419725f1b6"
+    },
+    {
+      "path": "io_uring/cancel.c",
+      "base_blob": "471d6f2e5f18fc1b6e7f5f4cf9d021c8db6ea99e",
+      "target_blob": "e0eb66ec33cecd622053746c2839213344ac839f"
+    },
+    {
+      "path": "io_uring/fdinfo.c",
+      "base_blob": "23674b0be0d08b71d41c7885da62ffc1b54b4d3a",
+      "target_blob": "30027fd4604556f04c6b6551129c0cf8e7db2032"
+    },
+    {
+      "path": "io_uring/io_uring.c",
+      "base_blob": "df5f33a0f937be5f852f7d84e78f0098c5e4c658",
+      "target_blob": "67afa59a1d40a5baa19a4827930de4a4f198ba3f"
+    },
+    {
+      "path": "io_uring/kbuf.c",
+      "base_blob": "6659f56e91fc68c9128d78c781e578ad734c0de0",
+      "target_blob": "78d29008919aaef1bf2ae9fe54cac2bbba20a224"
+    },
+    {
+      "path": "io_uring/kbuf.h",
+      "base_blob": "d1d00e040dfe18a7ad4b412d5f2bb88a7a9348fd",
+      "target_blob": "4a7dccc0ac23730c2c2fb8f014155f2ef5aa56d0"
+    },
+    {
+      "path": "io_uring/memmap.c",
+      "base_blob": "3855452f48e2972611ef67429a709df9164388ed",
+      "target_blob": "8d88fc7221afa98af4379240b637ed16719ba660"
+    },
+    {
+      "path": "io_uring/memmap.h",
+      "base_blob": "8128be8e5ebc34e090237b9187531bae46e1d61a",
+      "target_blob": "0714bb5a9616ef7abda7ea3568f36c36974de8b6"
+    },
+    {
+      "path": "io_uring/msg_ring.c",
+      "base_blob": "87b4d306cf1b6ab8d8864644aed595ff26fd7966",
+      "target_blob": "3067c93439919a0efc3608e53a56c15d40dd8f39"
+    },
+    {
+      "path": "io_uring/net.c",
+      "base_blob": "e8d5d17fc754ba77c857fb4544c5d95c59613db2",
+      "target_blob": "7ba978b36d0f07adfbc55291562e451a0f8e434b"
+    },
+    {
+      "path": "io_uring/opdef.c",
+      "base_blob": "0a3b684d72d80348814d504a66c09b1c91eff0a2",
+      "target_blob": "cf3aa2242cd76b2c69d43862e7a87cc910bdb477"
+    },
+    {
+      "path": "io_uring/register.c",
+      "base_blob": "de49874e8502ac47a868f5665f8141be63fd29df",
+      "target_blob": "6f491ba9c44cb5f8a53d51365c0f7dfbb7442e25"
+    },
+    {
+      "path": "io_uring/rsrc.c",
+      "base_blob": "36a9bc279e74ee77e5189441a7b75e6008407eaa",
+      "target_blob": "082482df5acefbc5a231ea6f283f036503648539"
+    },
+    {
+      "path": "io_uring/rsrc.h",
+      "base_blob": "a3ca6ba66596fb3759836b046009ba9448901526",
+      "target_blob": "9ef88383b3636af752160de3dc5dd23e0257a434"
+    },
+    {
+      "path": "io_uring/rw.c",
+      "base_blob": "48ef87b4697bbd4fd5857ccf7c45a1a948f108a0",
+      "target_blob": "0426c27f3c4c91e3b8bf1050f7dcf35fea960fd6"
+    },
+    {
+      "path": "io_uring/sqpoll.c",
+      "base_blob": "66405f4630e7150a2d62234ee53691bc2b629615",
+      "target_blob": "144688e08225db00e72546ef88c7c1f7db7c4bc8"
+    },
+    {
+      "path": "io_uring/uring_cmd.c",
+      "base_blob": "526fdf1034993d269c6710445ffd7c1fb983863d",
+      "target_blob": "3baf6459c1c856746d67c41d807bd53a75fc5a78"
+    }
+  ],
+  "contratos": [
+    {
+      "nombre": "Registro/actualización buffer",
+      "delta": "Umbral 1 GiB → 1 TiB con condiciones y nuevos errores; longitud size_t; límite array de páginas",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "Contabilidad de páginas compuestas",
+      "delta": "Referencias por anillo y última referencia; folios de 4 GiB o más; CAP_IPC_LOCK/MM pinned_vm",
+      "estado": "confirmed-static-partial"
+    },
+    {
+      "nombre": "Clonación de buffers",
+      "delta": "Comparte contadores; añade referencias compuestas; balance combinado pendiente",
+      "estado": "confirmed-static-partial"
+    },
+    {
+      "nombre": "PROVIDE_BUFFERS",
+      "delta": "Capacidad clásica 65535 → 65536; retorno parcial conservado",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "Buffer ring",
+      "delta": "access_ok, ENOBUFS/EFAULT según camino; MAX_RW_COUNT",
+      "estado": "confirmed-static-partial"
+    },
+    {
+      "nombre": "mmap",
+      "delta": "Propagación EINVAL en get_unmapped_area; NOMMU: tamaño exacto y referencias",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "MEM_REGION",
+      "delta": "Cargo de páginas extra y fallback; publicar después de copia de descriptor",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "RESIZE_RINGS",
+      "delta": "Preserva orden mediante sq_array; SQE_MIXED; EOVERFLOW en frontera",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "fdinfo",
+      "delta": "NO_SQARRAY, 128B mixto, flags, PID namespace, longitud size_t",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "SEND/RECV",
+      "delta": "FIXED_BUF para operaciones sencillas; exclusiones explícitas",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "SEND_ZC/SENDMSG_ZC",
+      "delta": "Vector fijo SEND_ZC, addr3 user_data de notificación, flags y vida recurso",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "RECVMSG y otros sockets",
+      "delta": "Restaura descriptor cmsg, no repite dirección, cambia precedencia local; helper compat pendiente",
+      "estado": "confirmed-static-partial"
+    },
+    {
+      "nombre": "ASYNC_CANCEL_OP",
+      "delta": "Validación de los 32 bits de sqe.len antes de convertir a u8",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "MSG_RING",
+      "delta": "CQE_F_32 sólo si destino CQE32/MIXED; task_work y EOWNERDEAD pendiente",
+      "estado": "confirmed-static-partial"
+    },
+    {
+      "nombre": "URING_CMD IOPOLL",
+      "delta": "IOPOLL por petición sólo si callback; emisión normal alternativa",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "Recolección IOPOLL",
+      "delta": "Recorre completas no contiguas; OR flags; consumo no negativo",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "Identificación de anillo",
+      "delta": "Helper común, equivalencia localizada de errores, referencias",
+      "estado": "confirmed-static-partial"
+    }
+  ],
+  "manual": {
+    "selection": [
+      {
+        "path": "man/man2/close.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/dup.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/epoll_wait.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/fcntl.2",
+        "status": "changed",
+        "screening": "requires-content-review"
+      },
+      {
+        "path": "man/man2/futex.2",
+        "status": "changed",
+        "screening": "requires-content-review"
+      },
+      {
+        "path": "man/man2/getpeername.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/getrlimit.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/getsockname.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/ioctl.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/mlock.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/mmap.2",
+        "status": "changed",
+        "screening": "requires-content-review"
+      },
+      {
+        "path": "man/man2/mremap.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/poll.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/read.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/readv.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/recv.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/send.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/socket.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/socketpair.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/write.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      }
+    ],
+    "counts": {
+      "identical": 8,
+      "normalized": 9,
+      "review": 3
+    }
+  },
+  "limitaciones": [
+    "No compilación, ejecución ni certificación de seguridad; pruebas propuestas no ejecutadas.",
+    "No cierre exhaustivo de io_uring; faltan espera, task_work, poll, BPF loop/struct_ops, registros y operaciones restantes, dependencias externas y arquitecturas.",
+    "Cribado del manual por manifiesto previo, no traducción íntegra 6.21."
+  ],
+  "siguiente": "Lote 012: cotejar espera y finalización, task_work, poll y bucle BPF; revisar operaciones/registros restantes antes de continuar familias de memoria, red, dispositivos/FS, namespaces y demás interfaces."
+}
