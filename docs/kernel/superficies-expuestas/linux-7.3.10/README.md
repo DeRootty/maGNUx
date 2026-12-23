@@ -37,6 +37,8 @@
 
 - Lote 008: [BPF tracing](revision-semantica/bpf-tracing.md), [helpers](revision-semantica/bpf-helpers.md), [perf_event_open](revision-semantica/perf-event.md), [audit](revision-semantica/audit.md), [ptrace](revision-semantica/ptrace.md) y [cruce con man-pages](revision-semantica/man-pages-lote-008.md). Nuevos contratos de observación, validación de máscara audit, formato de registro y cambios en el fundamento de autorización de ptrace.
 
+- Lote 009: [credenciales y dumpability](revision-semantica/credenciales-dumpability.md), [acceso entre procesos](revision-semantica/acceso-entre-procesos.md), [namespaces y handles](revision-semantica/namespaces-visibilidad.md), [procfs](revision-semantica/procfs.md) y [cruce con man-pages](revision-semantica/man-pages-lote-009.md). Nueva condición de setns, vida activa de namespaces, buffer obligatorio de NEXT/PREV, y autoridad del montador en procfs restringido.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.

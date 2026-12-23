@@ -34,6 +34,8 @@ PTRACE_GET_RSEQ_CONFIGURATION pasa a leer task->rseq.usrptr, len y sig del objet
 
 Probar attach y accesos posteriores en tarea dumpable/no dumpable, cambio por PR_SET_DUMPABLE, transición exec, namespace de usuario distinto y con/sin capacidad apropiada, caso sin mm donde proceda, CLONE_VM y fork, credenciales del trazador y política LSM. Comprobar errores observables por tipo de petición y consumidores indirectos de ptrace_may_access (procfs, perf y otras interfaces) en un lote dedicado. Revisar detach y wait con autoreap y parent/tracer separados. Compilar ejemplos de macros x86 con y sin condiciones de preprocesador. No se ha cambiado el kernel ni aplicado una política de maGNUx.
 
+**Adenda lote 009:** [credenciales y dumpability](credenciales-dumpability.md), [consumidores indirectos](acceso-entre-procesos.md) y [procfs](procfs.md) identifican controles locales y efectos adicionales; las pruebas de la matriz siguen pendientes.
+
 ## Fuentes primarias fijadas
 
 - [include/uapi/linux/ptrace.h (6.18.66)](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/ptrace.h) · [include/uapi/linux/ptrace.h (7.3.10)](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/ptrace.h)

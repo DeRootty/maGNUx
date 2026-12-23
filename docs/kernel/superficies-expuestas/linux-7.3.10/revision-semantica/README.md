@@ -39,7 +39,12 @@ Los lotes fijan evidencia de las dos revisiones exactas del kernel. Se mantienen
 | 008 | [audit: máscara y formato de registro](audit.md) | Cambios semánticos confirmados; pruebas pendientes |
 | 008 | [ptrace: dumpability, autoreap y macros x86](ptrace.md) | Cambios confirmados; matriz de autoridad y pruebas pendientes |
 | 008 | [Cruce con man-pages](man-pages-lote-008.md) | Cribado por hash; revisión textual pendiente |
+| 009 | [Credenciales, dumpability y coredump](credenciales-dumpability.md) | Cambios confirmados; matriz de ejecución pendiente |
+| 009 | [Acceso entre procesos](acceso-entre-procesos.md) | Controles locales y dependencia indirecta; pruebas pendientes |
+| 009 | [Namespaces, listns y handles](namespaces-visibilidad.md) | Cambios confirmados y discrepancia de buffer; pruebas pendientes |
+| 009 | [procfs: subset, red y propiedad](procfs.md) | Cambios semánticos confirmados; pruebas pendientes |
+| 009 | [Cruce con man-pages](man-pages-lote-009.md) | Cribado por hash; revisión textual pendiente |
 
-[Manifiesto de evidencia del lote 008](lote-008.json) · [Manifiesto de evidencia del lote 007](lote-007.json) · [Manifiesto de evidencia del lote 006](lote-006.json) · [Manifiesto de evidencia del lote 005](lote-005.json) · [Manifiesto de evidencia del lote 004](lote-004.json) · [Manifiesto de evidencia del lote 003](lote-003.json) · [Manifiesto de evidencia del lote 002](lote-002.json) · [Manifiesto de evidencia del lote 001](lote-001.json).
+[Manifiesto de evidencia del lote 009](lote-009.json) · [Manifiesto de evidencia del lote 008](lote-008.json) · [Manifiesto de evidencia del lote 007](lote-007.json) · [Manifiesto de evidencia del lote 006](lote-006.json) · [Manifiesto de evidencia del lote 005](lote-005.json) · [Manifiesto de evidencia del lote 004](lote-004.json) · [Manifiesto de evidencia del lote 003](lote-003.json) · [Manifiesto de evidencia del lote 002](lote-002.json) · [Manifiesto de evidencia del lote 001](lote-001.json).
 
-Siguiente: completar contratos de dumpability y consumidores indirectos (credenciales, namespaces, procfs y memoria de otras tareas), retomar io_uring y resto de familias de memoria, dispositivos/FS, red y namespaces. El orden podrá adaptarse a las dependencias entre operaciones. No se expresa un porcentaje de cierre semántico usando el número de rutas cambiadas como sustituto de la cobertura por contrato.
+Siguiente: exec, identidad del ejecutable y formatos binarios (binfmt_misc/ELF), completar coredump, retomar io_uring y resto de familias de memoria, dispositivos/FS, red y namespaces. El orden podrá adaptarse a las dependencias entre operaciones. No se expresa un porcentaje de cierre semántico usando el número de rutas cambiadas como sustituto de la cobertura por contrato.

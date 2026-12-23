@@ -1,0 +1,417 @@
+{
+  "lote": "009",
+  "fecha": "2026-12-23",
+  "base": {
+    "version": "6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+  },
+  "destino": {
+    "version": "7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "estado": "cotejo-estatico-focalizado",
+  "fuentes": [
+    {
+      "path": "kernel/cred.c",
+      "base_blob": "dbf6b687dc5c5a25cf2eb8af933c64f26c444b3f",
+      "target_blob": "3df4e15bd67ffe4e63c0fd0ce31bdc5c10d20faf"
+    },
+    {
+      "path": "kernel/sys.c",
+      "base_blob": "bc89bd13311190baa95d8eddfdba75ad1ec56e14",
+      "target_blob": "755bfa5ccd92c632298a84954e79e662cef0e442"
+    },
+    {
+      "path": "kernel/fork.c",
+      "base_blob": "0c46d69fab6f17e132ff9c1c7ed54bd3151528c8",
+      "target_blob": "74131c171d656e7f0c9d6e3f8cd42c2cab242d6d"
+    },
+    {
+      "path": "kernel/exec_state.c",
+      "base_blob": null,
+      "target_blob": "6034f4b4808fead06c90abe15f0d3348622c9f64"
+    },
+    {
+      "path": "include/linux/sched/exec_state.h",
+      "base_blob": null,
+      "target_blob": "9b61782510b8e4aef8c5d0a64f7a789a680eed19"
+    },
+    {
+      "path": "include/linux/sched/coredump.h",
+      "base_blob": "b7fafe9990734c7d55b7ddf71e5e61a1291c9ec7",
+      "target_blob": "20957ccde3b587152b50636ed38842046af6f8ef"
+    },
+    {
+      "path": "fs/exec.c",
+      "base_blob": "3f301138e65a0949b14eefe9453d19add28777b9",
+      "target_blob": "e738144cee6bac432090813c54e54d0afbfa072a"
+    },
+    {
+      "path": "security/commoncap.c",
+      "base_blob": "6bd4adeb4795cf7a429a75dd19913c6b310f3b06",
+      "target_blob": "3399535808fec77f905573a75093b901f359d1c2"
+    },
+    {
+      "path": "kernel/capability.c",
+      "base_blob": "829f49ae07b965876fbab3b292e635ba5e8c484a",
+      "target_blob": "90e6ab62f6db5cefd9355a52e43c090eea1c352f"
+    },
+    {
+      "path": "include/uapi/linux/capability.h",
+      "base_blob": "ea5a0899ecf02ce39fb4d7f02f453e2bb021d72f",
+      "target_blob": "06f206faee0415bdc3c575d39f6d6da915b52f13"
+    },
+    {
+      "path": "fs/coredump.c",
+      "base_blob": "b3cc7c0531ee1cce56fe0cbb298a5646cef67388",
+      "target_blob": "98f72f23331a03e0d5cc93ddc8814e48fc5e0eec"
+    },
+    {
+      "path": "include/trace/events/coredump.h",
+      "base_blob": null,
+      "target_blob": "c7b9c53fc49869014dda122fcbefdaaeb2238f2e"
+    },
+    {
+      "path": "include/linux/fs_struct.h",
+      "base_blob": "baf200ab5c7777c2b08c3aa977fd37a413b09c26",
+      "target_blob": "97eef8d3863dd3227c11d624768cd06229eaa269"
+    },
+    {
+      "path": "fs/fs_struct.c",
+      "base_blob": "a0b40ad5e7423e745980aae104da23fc43ba289c",
+      "target_blob": "56dc79b065bd478af5e84c0725937741601c4c64"
+    },
+    {
+      "path": "kernel/ptrace.c",
+      "base_blob": "4fc881fc02e4e9bf15d23c5752a10501b3c01ab0",
+      "target_blob": "4e9822a87aabbc4f457b7b6d04e4fea1be080e61"
+    },
+    {
+      "path": "mm/process_vm_access.c",
+      "base_blob": "656d3e88755b6f3bc3157777844b306ae5fec7e5",
+      "target_blob": "656d3e88755b6f3bc3157777844b306ae5fec7e5"
+    },
+    {
+      "path": "kernel/pid.c",
+      "base_blob": "9dfc327394f1057ca35035da253b8fb2670d9c87",
+      "target_blob": "95b8ccfa82690698768d45322ca48a8c03a26857"
+    },
+    {
+      "path": "kernel/kcmp.c",
+      "base_blob": "7c1a65bd5f8d3b47e237c83258d5a416138fdb61",
+      "target_blob": "76476aeee067b9b746e3cf42b34d1376fe2e4308"
+    },
+    {
+      "path": "kernel/nsproxy.c",
+      "base_blob": "3d4ee4d6e6b541c17abf4790b90bb3f8ac196eae",
+      "target_blob": "028019f3e387c44a95b1d60c1e229b820cf2ab00"
+    },
+    {
+      "path": "fs/proc/base.c",
+      "base_blob": "8480745351605be75b065dde8dc4836d71db91b0",
+      "target_blob": "1455de58e53cf0446e1674cdbfd096cfdf2acaa9"
+    },
+    {
+      "path": "fs/proc/task_mmu.c",
+      "base_blob": "f706477899f14b24a48de52c6e7ca863633d36b4",
+      "target_blob": "a0b12cfb34c32bbeb06a9022469f6999be8f4815"
+    },
+    {
+      "path": "fs/proc/namespaces.c",
+      "base_blob": "ea6ec61a0430b95cd77c36ccc0acf90c00925604",
+      "target_blob": "ea6ec61a0430b95cd77c36ccc0acf90c00925604"
+    },
+    {
+      "path": "fs/proc/fd.c",
+      "base_blob": "5d6dac7fd1c8e70f2f36e3d49f1ab73f14d786b8",
+      "target_blob": "0f9a1556f2a347c35469e3142856a37f89dbcdff"
+    },
+    {
+      "path": "fs/proc/array.c",
+      "base_blob": "38f96af7b521be02926674e7482a95be857de747",
+      "target_blob": "f6f75d206762ac6f1452b1c8f6269a4cb15a9b58"
+    },
+    {
+      "path": "kernel/user_namespace.c",
+      "base_blob": "702f934e69a9796119b18461f7cbb98ab5af4626",
+      "target_blob": "ba7da181dd760c547b1b2ae89bfa183628820fb0"
+    },
+    {
+      "path": "include/uapi/linux/nsfs.h",
+      "base_blob": "e098759ec917ac489dc94cd11e97414831c4022e",
+      "target_blob": "007fed5971b468c735895ab875cb8fcc96200ff7"
+    },
+    {
+      "path": "kernel/nstree.c",
+      "base_blob": "b24a320a11a683e7b3645677fbdb06ab72ce8e87",
+      "target_blob": "a756ae2e7881a926ac8ce6dbcbaea0aeb2a0d7ce"
+    },
+    {
+      "path": "kernel/nscommon.c",
+      "base_blob": "22b5c5d0385f583095a2851117d5c834918a82d5",
+      "target_blob": "3166c1fd844afd6141f0042e1455604693872da5"
+    },
+    {
+      "path": "include/linux/ns_common.h",
+      "base_blob": "08ff44e63145651aa6d1e28ca656fce36dd0ce11",
+      "target_blob": "c8e227a3f9e22b14d83cc90fd433ad3c15544ac9"
+    },
+    {
+      "path": "fs/nsfs.c",
+      "base_blob": "8586a578a2b82fea3bd12ac27cc8462cb378cb1a",
+      "target_blob": "0ef4e1455b7a0cdc8daedd2f2c5df46e9f271b67"
+    },
+    {
+      "path": "fs/fhandle.c",
+      "base_blob": "831dc3b69225b5deb24bad715e66c53552f13b49",
+      "target_blob": "c547074651ceea1fb4637f79963eedea246c8499"
+    },
+    {
+      "path": "fs/exportfs/expfs.c",
+      "base_blob": "ab470783e798d59ccc898f07660f81695a3128e2",
+      "target_blob": "b5768f94fbb59d45c76e06c1c326fc856c01bd66"
+    },
+    {
+      "path": "fs/namespace.c",
+      "base_blob": "34e0d14c454baf272a9de27a66c90a88d92441d7",
+      "target_blob": "61f410f866a712489bde8da3f8695dd8a68b07c8"
+    },
+    {
+      "path": "fs/proc/root.c",
+      "base_blob": "1e24e085c7d5a191148064fa68301d9acd0fc43e",
+      "target_blob": "99adddfeb4a44c89ddcb9e72643973878ef8f9fe"
+    },
+    {
+      "path": "fs/proc/internal.h",
+      "base_blob": "ff47feecba59ea89310fa921e52bc5e7fadb3d46",
+      "target_blob": "b1913f851b705da7079dae36454a63291e6b4fdd"
+    },
+    {
+      "path": "include/linux/proc_fs.h",
+      "base_blob": "f139377f4b319c9d839943ae3d53bc28f250889d",
+      "target_blob": "47d7deaeed8fffdc7197f007e391d49a5d663d14"
+    },
+    {
+      "path": "fs/proc/proc_net.c",
+      "base_blob": "184cddeb8215cb6f2a4be568acc3e77eae5c0f28",
+      "target_blob": "00cc385bce21214579b073391a08ee0f82d640d1"
+    },
+    {
+      "path": "include/linux/fs.h",
+      "base_blob": "e5e36d0bc9c48318e6949be04cc4b3862d2aa4ed",
+      "target_blob": "0296f1f98986ea0be41e58aad7f15e72130e2446"
+    },
+    {
+      "path": "fs/super.c",
+      "base_blob": "0877e043a09c65c87d4a662ba6c20d1f7a708396",
+      "target_blob": "c5a0658f7aaf303908c4e37d55e0beff4955d637"
+    },
+    {
+      "path": "fs/sysfs/mount.c",
+      "base_blob": "4aa18ae2963056b4c80fa547378840f37d6afe3c",
+      "target_blob": "88c10823fcafaacda5966e7636629a0e2d04a82d"
+    },
+    {
+      "path": "fs/kernfs/mount.c",
+      "base_blob": "f1c9d9fbcaf3a1cdfad8bd387556e366e243c784",
+      "target_blob": "a0be784bfb0646d0c01230db6a11a2ffa810f594"
+    },
+    {
+      "path": "Documentation/filesystems/proc.rst",
+      "base_blob": "cf7eee2d9b61d7509d08a826c43d3143a0b96aa5",
+      "target_blob": "c102b62023cdc1892c49d41884fb83b2cc1c19e6"
+    }
+  ],
+  "contratos": [
+    {
+      "nombre": "PR_GET/SET_DUMPABLE y commit_creds",
+      "delta": "estado y namespace de ejecución, efectos indirectos",
+      "estado": "confirmed-static-partial"
+    },
+    {
+      "nombre": "process_vm y pidfd_getfd / kcmp / procfs / setns(pidfd)",
+      "delta": "controles locales conservados; fundamento ptrace cambia; real_fs",
+      "estado": "confirmed-static-partial"
+    },
+    {
+      "nombre": "setns user namespace",
+      "delta": "chroot + nueva exigencia CAP_SYS_CHROOT",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "listns",
+      "delta": "IDs iniciales, filtro por propietario, campos reservados y actividad",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "nsfs handle",
+      "delta": "búsqueda unificada con tipo/inum cero; actividad; errno externo",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "NS_MNT_GET_NEXT/PREV",
+      "delta": "buffer de salida deja de ser opcional; discrepancia con comentario",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "procfs subset=pid",
+      "delta": "variante restringida; reconfiguración inmutable",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "procfs PID/net",
+      "delta": "credencial de montador; CAP_NET_ADMIN; traducción de errores",
+      "estado": "confirmed-static"
+    },
+    {
+      "nombre": "procfs task_dump_owner",
+      "delta": "estado de ejecución aunque no haya mm",
+      "estado": "confirmed-static-partial"
+    },
+    {
+      "nombre": "coredump",
+      "delta": "resolución desde userspace_init_fs y nueva traza de intento",
+      "estado": "confirmed-static-partial"
+    }
+  ],
+  "manual": {
+    "selection": [
+      {
+        "path": "man/man2/capget.2",
+        "status": "changed",
+        "screening": "requires-content-review"
+      },
+      {
+        "path": "man/man2/chroot.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/clone.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/execve.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/fsconfig.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/fsmount.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/fsopen.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/getdents.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/ioctl.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/kcmp.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/mount.2",
+        "status": "changed",
+        "screening": "requires-content-review"
+      },
+      {
+        "path": "man/man2/open_by_handle_at.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/pidfd_getfd.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/prctl.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/process_vm_readv.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/ptrace.2",
+        "status": "changed",
+        "screening": "requires-content-review"
+      },
+      {
+        "path": "man/man2/readlink.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/setfsgid.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/setfsuid.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/setgid.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/setns.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/setresuid.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/setuid.2",
+        "status": "identical",
+        "screening": null
+      },
+      {
+        "path": "man/man2/stat.2",
+        "status": "changed",
+        "screening": "normalized-identical"
+      },
+      {
+        "path": "man/man2/unshare.2",
+        "status": "changed",
+        "screening": "requires-content-review"
+      }
+    ],
+    "counts": {
+      "identical": 13,
+      "normalized": 8,
+      "review": 4
+    }
+  },
+  "limitaciones": [
+    "No compilación ni ejecución; no certificación de seguridad.",
+    "Revisión focalizada, no exhaustiva por syscall, arquitectura, LSM, procfs ni formato de volcado.",
+    "Cribado del manual por manifiesto previo, no traducción íntegra 6.21."
+  ],
+  "siguiente": "Exec, identidad del ejecutable y formatos binarios (binfmt_misc/ELF); completar coredump; continuar familias pendientes, incluido io_uring."
+}

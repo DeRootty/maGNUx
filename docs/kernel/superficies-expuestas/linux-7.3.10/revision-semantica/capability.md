@@ -9,3 +9,5 @@ Comparación de `include/uapi/linux/capability.h` ([6.18.66](https://github.com/
 **Clasificación:** editorial para esta ruta únicamente. No se extiende esa conclusión a la lógica de comprobación de capacidades, credenciales, namespaces ni a las syscalls que las utilizan. Landlock demuestra precisamente que puede modificarse una condición de autorización sin crear una capacidad nueva.
 
 [Registro del lote](lote-001.json) · [Revisión de Landlock](landlock.md).
+
+**Adenda lote 009:** [credenciales](credenciales-dumpability.md), [setns](namespaces-visibilidad.md#1-setns-nueva-condición-de-autorización) y [procfs](procfs.md) contrastan nuevas condiciones de autorización con números CAP_* preexistentes; no se generaliza la equivalencia del encabezado a la implementación.

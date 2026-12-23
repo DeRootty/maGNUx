@@ -33,6 +33,8 @@ Fuentes: [declaración](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805
 - Observación editorial: el comentario de `ns_id_req` menciona `statns` y `@param` y habla de «mount id»; no se convierte ese comentario en evidencia de una syscall x86 statns: no hay fila con ese nombre en las dos tablas fijadas. La interpretación del cursor se fundamenta en `nstree.c`.
 - KSE-09/15. Pendiente corroborar comportamiento en configuraciones reales y disponibilidad de envoltorio de biblioteca. No hay página nominal man2/listns.2 en los tarballs comparados.
 
+Adenda: [vida activa, filtros, campos reservados y handles de namespaces (lote 009)](revision-semantica/namespaces-visibilidad.md).
+
 ### rseq_slice_yield (471)
 
 Fuentes: [declaración](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/linux/syscalls.h#L967-L969), [implementación](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/kernel/rseq.c#L799-L818), [documentación RSEQ](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/Documentation/userspace-api/rseq.rst), [configuración](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/init/Kconfig#L2030-L2054), [fallback de syscall](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/kernel/sys_ni.c#L395-L397).
@@ -76,5 +78,10 @@ La comparación de cabeceras por blob y de sus definiciones proporciona evidenci
 | [perf_event_open](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/perf_event.h) | Dos flags antes reservados, registro 22, mem_region y salida fdinfo. | [Lote 008: perf](revision-semantica/perf-event.md); pruebas pendientes. |
 | [Audit](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/kernel/audit.c) | AUDIT_SET rechaza bits desconocidos; AUDIT_NETFILTER_PKT cambia campos y marcador. | [Lote 008: audit](revision-semantica/audit.md); protocolo netlink, no nueva syscall. |
 | [ptrace](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/kernel/ptrace.c) | Estado dumpable y namespace de ejecución; autoreap; visibilidad C de offsets x86. | [Lote 008: ptrace](revision-semantica/ptrace.md); pruebas y consumidores indirectos pendientes. |
+
+| [Credenciales y PR_GET/SET_DUMPABLE](revision-semantica/credenciales-dumpability.md) | Estado de ejecución y namespace asociados; cambio indirecto de autorización y nueva traza de coredump. | Lote 009; pruebas pendientes. |
+| [Acceso entre procesos](revision-semantica/acceso-entre-procesos.md) | Controles locales ptrace conservados en consumidores examinados; fundamento distinto; KCMP_FS, cwd/root y Umask consultan real_fs. | Lote 009; pruebas pendientes. |
+| [setns, listns, nsfs y handles](revision-semantica/namespaces-visibilidad.md) | CAP_SYS_CHROOT adicional para unión de userns en chroot; actividad; handles por ID; NEXT/PREV requiere buffer. | Lote 009; discrepancia comentario/código, pruebas pendientes. |
+| [procfs](revision-semantica/procfs.md) | subset=pid inmutable, variante restringida y credencial del montador para net; propiedad aun sin mm. | Lote 009; pruebas pendientes. |
 
 Estas fichas no convierten los símbolos internos `sys_*` en una API pública de C; documentan la frontera de invocación. Ninguna prueba de ejecución ha sido realizada.
