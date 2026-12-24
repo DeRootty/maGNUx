@@ -102,3 +102,7 @@ Las iniciativas de NixOS (especificaciones contractuales del metal) y Kubernetes
 ## Estabilidad del ensayo y contraste externo — 15-12-2026
 
 Fijar protocolo, fuentes, configuración y criterios antes de ejecutar; separar nuevas inferencias del ensayo activo. Toda revisión de criterio se versiona, justifica y contrasta de nuevo cuando proceda. No congelar el vocabulario de investigación ni convertir horizontes en requisitos. La revisión asistida por otra IA es contraste documental, no acreditación independiente de ejecución ni autoridad constitutiva. [Registro del contraste](contraste-externo-ia-20261215.md).
+
+## Referencia metodológica — 24-12-2026
+
+[Base axiomática de idoneidad instrumental](../manifesto/base-axiomatica-idoneidad-instrumental.md): asunciones de laboratorio y contraste entre mecánica teorizada y observada, sin asignación de competencias ni acreditación experimental.
