@@ -66,6 +66,7 @@ La numeración es editorial y local a cada índice. Las ampliaciones temáticas 
 | 4.4 | [Soberanía intercomputacional: monarquía y federación](docs/manifesto/horizonte-soberania-intercomputacional.md) |
 | 4.5 | [Factorización de ingenierías y no fragmentación constitutiva](docs/manifesto/horizonte-factorizacion-ingenierias.md) |
 | 4.6 | [Método de investigación y maduración](docs/notas/metodologia-investigacion.md) |
+| 4.6.1 | [Base axiomática de idoneidad instrumental](docs/manifesto/base-axiomatica-idoneidad-instrumental.md) |
 | 4.7 | [SEMIX y máquina semiótica](docs/lenguajes/semix/README.md) |
 | 4.8 | [Alfabeth: el ábaco semiótico y el nudo gordiano](docs/manifesto/horizonte-alfabeth-hal9000.md) |
 | 4.9 | [Soberanía contributiva y reciprocidad económica](docs/manifesto/03-reciprocidad-economica-computacional.md) |
