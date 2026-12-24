@@ -50,3 +50,7 @@ No se modifica el estado de traducción GCC ni se anticipa la acreditación de u
 ## Encapsulaciones testigo — horizonte distributivo del 08-12-2026
 
 El autor propone que cada Rn pueda ofrecer un artefacto descargable autónomo, construido a partir de su ingeniería acreditada: juego en primer plano, pruebas de las competencias de la release en segundo plano e informe independiente. [Colección R1–R4](encapsulaciones-testigo.md): hardware, comunicación/criptografía, contratos/cuentas y sesiones/IA/delegación. La ingeniería de initramfs semiótico y los juegos son realizaciones posteriores opcionales, no puertas de acreditación de Rn. No hay nuevas imágenes disponibles. [Recuperación basal](../../docs/arquitectura/kernel-panic-shut.md).
+
+## Referencia metodológica — 24-12-2026
+
+[Base axiomática de idoneidad instrumental](../../docs/manifesto/base-axiomatica-idoneidad-instrumental.md): asunciones de laboratorio y contraste entre mecánica teorizada y observada, sin asignación de competencias ni acreditación experimental.
