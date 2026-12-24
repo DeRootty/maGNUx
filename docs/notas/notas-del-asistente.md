@@ -794,3 +794,22 @@ En cada revisión anotar fecha, conversaciones y versiones realmente examinadas,
 **Estado y evidencia:** I/R, propuesta recuperada de extracto de respuesta del 19-12; premisa explícita del autor, inferencia sin aceptación individual acreditada ni ensayo. Referencias documentales cotejadas el 20-12: blobs e546269e8c60f2bd79ecc1b0accf669772116bca (biblioteca) y 74d6af70b0fe2d7ae62ca322a3c7eaa6df0a0b1f (anillos).
 
 **Registro 20-12-2026:** añadida NA-0072, 72 registros históricos. Recuperación parcial de conversaciones del 19–20-12; sin acceso a Alfazeth. Las alusiones a access(2) no permiten recuperar una inferencia arquitectónica específica con precisión suficiente; se reservan. Se excluyen resultados ordinarios de cotejo y no se alteran postulados ni prioridades.
+
+
+### NA-0073 — Dualidad declarativa y runtime; SpinTensor y frontera instrumental pendiente
+
+**Fecha y procedencia:** 24-12-2026, diálogo directo; registro expresamente autorizado por el autor.
+
+**Premisas del autor:** reproducir la relación maGNUx (declaración filosófica) / Zalty OS (materialización) en los ámbitos Metal Host / xMETUpeD, Distro Hopping / xGNUpeD, Dernel / xDERNELUpeD y Trilobytes / xUSRUpeD. El autor contempla renombrar xSPINTCKUpeD como SpinTensor en el plano filosófico y xRIPPUpeR en el runtime. Su finalidad propuesta es proporcionar en tiempo real las llamadas al kernel dernelizado. La máscara pública del Dernel ocuparía frente a Userland el lugar de la interfaz nativa del kernel; la analogía de la rotonda expresa mediación y encaminamiento, no una topología ejecutiva acreditada. El autor manifiesta incertidumbre sobre los alcances de ingeniería del aislamiento kernel/Dernel.
+
+**I — inferencias del asistente:** distinguir necesidad declarada de realización técnica; investigar aislamiento frente a elusión, conservación de semántica y contexto de llamadas, y latencia y garantías temporales. seccomp, ptrace, namespaces, LSM, io_uring, IPC y virtualización son candidatos de estudio, no soluciones elegidas ni suficientes por sí mismos. No confundir rapidez con tiempo real. La posición de SpinTensor/xRIPPUpeR respecto de xDERNELUpeD y xMETUpeD, la habilitación de Userland y la sustitución efectiva de la interfaz nativa quedan abiertas; el esquema conversacional no fija una cadena de ejecución.
+
+**Dependencias y prioridad expresa del autor:** antes de otras tareas pendientes de maGNUx, auditar la coherencia y continuidad pedagógica de la [base axiomática de idoneidad instrumental](../manifesto/base-axiomatica-idoneidad-instrumental.md) en todo el corpus, incluyendo calidad funcional y documental, contradicciones, navegación y recuento actualizado de fichas de syscalls respecto de las 501 páginas originales. Primer contraste de nueve documentos; auditoría integral y recuento pendientes. No promover SpinTensor a ingeniería consolidada por anticipación. Conservar la prioridad práctica de Linux vanilla + SysVinit hasta login.
+
+**Control de continuidad solicitado por el autor:** antes de materializar avances que puedan depender de cuestiones abiertas, consultar este cuaderno y el estado de sus dependencias; advertir al autor de posibles contradicciones, premisas pendientes o saltos de maduración, incluso si una nueva propuesta parece olvidar una cuestión anterior. Distinguir advertencia de veto: el autor conserva la decisión de revisar prioridades o autorizar la promoción explícitamente. No bloquear tareas independientes ni convertir toda nota histórica en requisito. Mantener trazabilidad de la resolución o aplazamiento de cada dependencia pertinente.
+
+**Conexiones:** [Dernel](../identidad/09-dernel.md), [dernelización](../manifesto/horizonte-dernelizacion.md), [método de investigación](metodologia-investigacion.md), NA-0072 y [biblioteca de API externa](../kernel/superficies-expuestas/linux-6.18.66/interfaz-externa/syscalls/manual-es/README.md).
+
+**Estado y evidencia:** propuestas del autor e inferencias del asistente diferenciadas; registro autorizado, denominaciones provisionales para SpinTensor/xRIPPUpeR, sin ensayo ni acreditación de aislamiento, intermediación o tiempo real. No modifica el manifiesto ni asigna competencias nuevas.
+
+**Registro 24-12-2026:** añadida NA-0073 por autorización directa; se registra la prioridad urgente y el control de dependencias solicitado por el autor.
