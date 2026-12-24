@@ -416,3 +416,7 @@ Dernel existe correctamente si permite responder:
 La [dernelización del kernel](../manifesto/horizonte-dernelizacion.md) prolonga la licencia operativa sin exigir refactorización previa; no atribuye a ADMIN la observación de todas las capas ni la frontera COMM.
 
 La licencia operativa adquiere una frontera explícita: el autor establece que **el Dernel se muestra al userland y el kernel solo se muestra a xMETUpeD**. Dernel es frontend, no motor ni autoridad ROOT. La continuidad de la ABI convencional es una cuestión de ingeniería por acreditar, no una licencia para eludir la protección. Véanse [dernelización](../manifesto/horizonte-dernelizacion.md) y [resolución peer](../arquitectura/resolucion-peer.md).
+
+## Referencia metodológica — 24-12-2026
+
+[Base axiomática de idoneidad instrumental](../manifesto/base-axiomatica-idoneidad-instrumental.md): asunciones de laboratorio y contraste entre mecánica teorizada y observada, sin asignación de competencias ni acreditación experimental.
