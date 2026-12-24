@@ -113,3 +113,7 @@ La continuidad se desarrolla mediante [resolución peer](../arquitectura/resoluc
 ## Horizonte Oscuro
 
 [Horizonte Oscuro de maGNUx](horizonte-oscuro.md): exposición de ideas en la frontera entre ciencia ficción y ciencia en sus límites, incluida la economía semiótica de comunicación entre IA. No constituye programa de investigación ni desarrollo.
+
+## Referencia metodológica — 24-12-2026
+
+[Base axiomática de idoneidad instrumental](base-axiomatica-idoneidad-instrumental.md): asunciones de laboratorio y contraste entre mecánica teorizada y observada, sin asignación de competencias ni acreditación experimental.
