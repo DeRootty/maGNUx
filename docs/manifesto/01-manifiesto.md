@@ -281,18 +281,26 @@ La separación entre control y operación adquiere una consecuencia en el propio
 
 xGNUpeD expresa su cometido en su nombre: la **x** remite a la familia Unix/Linux; **GNU**, a la operativa administrativa y de usuario; y **peD**, unido semánticamente a la U de GNU en **UpeD**, expresa la función de levantar una distribución sobre el núcleo Linux. No se trata de tres entidades, sino de una denominación que vincula linaje, entorno operativo y propósito constitutivo.
 
-El kernel, bajo ROOT, proporciona el sustrato material y los recursos primarios. xGNUpeD, bajo COMM, compone esos recursos y constituye objetos funcionales de la distribución, habilitando el **Adminland**: el dominio en el que Dernel puede ejercer ADMIN. Dernel, desde ese dominio, concede las licencias y habilita el **Userland**, donde el usuario ordinario podrá operar sin confundirse con la autoridad administrativa.
+**Precisión constitutiva del autor — 24-12-2026.** El kernel proporciona el sustrato instrumental, la abstracción del hardware y los recursos primarios, pero no constituye por sí mismo la soberanía semiótica de ROOT. Es necesario levantar xMETUpeD para capacitar a `root` en el reconocimiento y ejercicio semiótico de la soberanía de la máquina. La cuenta privilegiada convencional de Linux no equivale por sí sola a esta identidad constituida.
+
+Sobre esa base, xGNUpeD puede constituir los recursos comunicativos y capacitar a `rcomm` como Metal User. Sin la constitución semiótica basal de ROOT, la disponibilidad instrumental de comunicaciones no basta para legitimar esa escalada. Dernel capacita a `radmin` en el dominio administrativo; Trilobytes capacita a Alfa en el dominio de usuario, sin constituir una cuarta soberanía.
+
+| Componente | Identidad habilitada | Dominio | Representación terminal |
+|---|---|---|---|
+| xMETUpeD | `root` (ROOT) | Rootland | `derootty` |
+| xGNUpeD | `rcomm` (COMM) | Commland | `dercommtty` |
+| Dernel | `radmin` (ADMIN) | Adminland | `deradmintty` |
+| Trilobytes | Alfa | Userland | `derusertty` |
 
 ```text
-Kernel / ROOT
-  → xGNUpeD / COMM
-      → habilitación del Adminland
-          → Dernel / ADMIN
-              → habilitación del Userland
-                  → Trilobytes: revelado contractual de la sesión
+Kernel (fundamento instrumental)
+  → xMETUpeD / root / Rootland / derootty
+      → xGNUpeD / rcomm / Commland / dercommtty
+          → Dernel / radmin / Adminland / deradmintty
+              → Trilobytes / Alfa / Userland / derusertty
 ```
 
-**Cada estrato constitutivo habilita las condiciones de existencia del siguiente, sin transferirle necesariamente su propia autoridad.** Adminland y Userland son dominios funcionales de la teoría, no dos nuevos niveles de privilegios ya implementados en Linux ni autoridades adicionales. La secuencia expresa precedencia constitutiva, no un calendario rígido de procesos: los estratos permanecen vivos y pueden interactuar después del arranque.
+**Cada escalón habilita las condiciones de constitución del siguiente sin sustituir al componente que capacita su identidad ni transferirle necesariamente su propia autoridad.** Los cuatro dominios son funcionales y semióticos, no cuatro niveles de privilegios nativos de Linux ni cuatro soberanías. La secuencia expresa precedencia constitutiva, no un calendario rígido de procesos. Su realización queda pendiente de acreditación experimental. Véase la [base axiomática de idoneidad instrumental](base-axiomatica-idoneidad-instrumental.md).
 
 La distinción se desarrolla en [los tres estratos](../arquitectura/03-estratos.md) y [el inicio estratificado](../arquitectura/04-inicio-sistema.md).
 
@@ -312,7 +320,7 @@ Un servicio web ilustra esta distinción: Apache como infraestructura se adminis
 
 ### Composición ecológica y revelado contractual
 
-En la formulación RGBA del 23-11-2026, el kernel constituye el ecosistema natural de recursos y mecanismos; xGNUpeD/COMM y Dernel/ADMIN constituyen estructuras funcionales que dependen de él. R representa ROOT, G representa COMM y B representa ADMIN. Los contratos iluminan qué capacidades, objetos y relaciones declarados por cada autoridad competente pueden manifestarse para una sesión. No crean recursos materiales ni conceden permisos que los controles nativos niegan.
+En la formulación RGBA del 23-11-2026, el kernel proporciona el ecosistema instrumental de recursos y mecanismos; xMETUpeD constituye la base semiótica de ROOT, sobre la que se articulan xGNUpeD/COMM y Dernel/ADMIN. R representa ROOT, G representa COMM y B representa ADMIN. Los contratos iluminan qué capacidades, objetos y relaciones declarados por cada autoridad competente pueden manifestarse para una sesión. No crean recursos materiales ni conceden permisos que los controles nativos niegan.
 
 Una organización administrativa o comunicativa puede degradarse mientras el kernel sigue vivo. La salud del ecosistema material y la de sus formas funcionales deben observarse de manera diferenciada. La IA sigue siendo accesoria a la continuidad esencial del Host.
 
@@ -461,7 +469,7 @@ o puede actuar legítimamente para buscar servicios en su nombre?
 
 La ampliación de **Trilobytes** propone ambos modelos mediante un agente de representación computacional. En uno coordina la **oferta** hacia el usuario; en el otro representa su **demanda** y procura servicios dentro del contrato autorizado.
 
-Se preservan los tres ámbitos de maGNUx: **ROOT / Kernel**, **COMM / xGNUpeD** y **ADMIN / Dernel**. Trilobytes se relaciona transversalmente con los tres, como una *escalera de incendios* de un edificio de tres plantas, sin constituir una cuarta soberanía.
+Se preservan los tres ámbitos de maGNUx: **ROOT / xMETUpeD (sobre el kernel)**, **COMM / xGNUpeD** y **ADMIN / Dernel**. Trilobytes se relaciona transversalmente con los tres, como una *escalera de incendios* de un edificio de tres plantas, sin constituir una cuarta soberanía.
 
 La intermediación activa necesita **tres delegaciones positivas independientes** —ROOT, COMM y ADMIN—, más un mandato que determine a quién representa. Esta autorización conjunta **no somete ROOT a Dernel** ni transfiere irrestrictamente privilegios al agente.
 
@@ -538,7 +546,7 @@ qué teoría estructural necesita para el futuro.
 
 Esta formulación del manifiesto debe leerse junto con el [Volumen I — De la Britania romana a la Commonwealth](volumen-i-britania-roma-commonwealth.md) y el [Volumen II — La Commonwealth del silicio](volumen-ii-commonwealth-del-silicio.md).
 
-El capítulo 23 del Volumen II afina la secuencia de constitución **kernel/ROOT → xGNUpeD/COMM → Dernel/ADMIN** y distingue los arranques excepcionales de mantenimiento del arranque ordinario que activa **Trilobytes** bajo la concurrencia de tres delegaciones positivas. En régimen cotidiano, xGNUpeD habilita el Adminland; Dernel, desde ADMIN, habilita el Userland y concede una identidad operativa **no ADMIN**. Trilobytes revela la sesión y, bajo las delegaciones y el mandato correspondientes, media entre los ámbitos competentes: el usuario decide la actividad; las autoridades mantienen límites y continuidad verificables.
+El capítulo 23 del Volumen II constituye un antecedente de la secuencia de arranque y distingue los arranques excepcionales de mantenimiento del arranque ordinario que activa **Trilobytes** bajo la concurrencia de tres delegaciones positivas. Conforme a la precisión constitutiva del 24-12-2026, la secuencia vigente distingue kernel instrumental → xMETUpeD/root/Rootland → xGNUpeD/rcomm/Commland → Dernel/radmin/Adminland → Trilobytes/Alfa/Userland. Dernel conserva la competencia de concesión de licencias administrativas sin constituir por sí solo Userland. Trilobytes revela la sesión y, bajo las delegaciones y el mandato correspondientes, media entre los ámbitos competentes: el usuario decide la actividad; las autoridades mantienen límites y continuidad verificables.
 
 La analogía de conquista del silicio, fundamentos militarizados y Commonwealth es conceptual: no constituye reivindicación de poder político ni afirmación de viabilidad ya demostrada.
 
