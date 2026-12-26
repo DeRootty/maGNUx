@@ -15,8 +15,10 @@
 | Z-R202 | R2 | Un plan distributivo identifica versiones, dependencias, propietarios de archivos y conflictos; instalación aislada y recuperación | plan, manifiesto, ensayo positivo/negativo |
 | Z-R301 | R3 | duped 01 gobierna políticas del motor sin apropiarse de competencias ROOT o COMM | contrato, autorización y denegación |
 | Z-R401 | R4 | pid 01 representa estados reales y no anuncia capacidades no concedidas | registro de sesión y restricciones |
-| Z-R402 | R4 | Intermediación solo bajo mandato y tres delegaciones válidas; modo sin Alfa sigue viable | pruebas de concesión y denegación |
+| Z-R402 | R4 | Intermediación solo bajo mandato y tres delegaciones válidas; modo básico sin Alfabeth sigue viable | pruebas de concesión y denegación |
 | Z-C01 | Cierre | Repetición de pruebas previas, límites explícitos y revisión del corpus y de los artefactos | acta de aceptación y release |
+
+**Precisión de lectura de Z-R402:** «modo sin Alfa» era la denominación histórica del modo sin IA. Se conserva el mismo requisito de prueba, ahora expresado conforme al Metal User Alfa y al agente Alfabeth. No se convierte una denegación de transparencia en permiso de sesión ni se modifica el criterio de rechazo de Z-R102, pendiente de AX-04.
 
 Cada resultado se clasificará pendiente, ejecutado con éxito, ejecutado con fallo o no aplicable justificado. No se computan los no aplicables como éxitos. La evidencia negativa se conserva. La licencia sistémica de Zalty no sustituye las licencias de software. No se afirma que estas pruebas agoten todos los criterios del manifiesto.
 

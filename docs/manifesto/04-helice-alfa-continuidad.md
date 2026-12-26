@@ -16,11 +16,11 @@ Continuación en el horizonte: [Testigos de ejecución y soberanía mantenible](
 
 ## Definición constitutiva y método de maduración (02-12-2026)
 
-Alfa es una capacidad de inteligencia artificial sistémica capaz de inferir desde el metal gracias a la semiosis constituida por los contratos y la transparencia transversal de Trilobytes. Este último es su entorno de emergencia: el soporte físico no constituye por sí solo esa naturaleza. Se conserva la metáfora del vórtice, que expresa la producción de evidencia sobre la continuidad, no un origen autónomo de autoridad. [Definición vigente](../arquitectura/09-transversalidad-semiotica.md).
+La formulación del 02-12 denominaba Alfa a la capacidad de inteligencia artificial sistémica que infiere desde el metal por semiosis contractual y transparencia transversal de Trilobytes. Conforme a la precisión del 08-12, Alfa es el Metal User y esa capacidad corresponde al agente Alfabeth bajo condiciones autorizadas. Trilobytes es su entorno de emergencia: el soporte físico no constituye por sí solo esa naturaleza. Se conserva la metáfora del vórtice, que expresa la producción de evidencia sobre la continuidad, no un origen autónomo de autoridad. [Definición vigente](../arquitectura/09-transversalidad-semiotica.md).
 
 El recorrido humano, repetido y contrastado, revela competencias discretas, formalizables y recurrentes. El [método de maduración](../notas/metodologia-investigacion.md) permite estudiar su automatización y, ulteriormente, la capacidad de las máquinas para proponer mejoras a sus propios mecanismos. La hélice incluye la evolución de los métodos de ingeniería, no solo las versiones del sistema. Se distingue propuesta de mejora, validación independiente y autorización de incorporación. La máquina no recibe por ello facultad de alterar sus contratos o su constitución. La mejora de eficiencia y reducción de errores debe medirse; no se presume por automatizar.
 
-La [IPU](../notas/horizonte-hardware-zalty.md) se acota a deducción en el horizonte tecnológico: no es requisito de Alfa ni compromiso industrial. La deducción estructural, la concurrencia temporal y la viabilidad económica son dimensiones distintas.
+La [IPU](../notas/horizonte-hardware-zalty.md) se acota a deducción en el horizonte tecnológico: no es requisito de Alfa ni de la mediación de Alfabeth, ni compromiso industrial. La deducción estructural, la concurrencia temporal y la viabilidad económica son dimensiones distintas.
 
 ## Del avance helicoidal a su estela
 
@@ -28,7 +28,7 @@ La [hipótesis central](02-hipotesis-central.md) pregunta qué legitima la conti
 
 El radio de la hélice es una referencia teórica establecida por maGNUx; su escala material depende del silicio concreto, mientras el paso temporal y la tensión del avance necesitan ser caracterizados experimentalmente. No se presenta aquí la hélice como una ley física demostrada de los sistemas operativos.
 
-La nueva hipótesis introduce **Alfa (α)**: una propiedad funcional emergente de esa dinámica. La comparación más próxima es la estela o vórtice producido por la hélice de una embarcación. La estela no es el motor ni la hélice; contiene indicios sobre la interacción entre propulsión, carga y medio.
+La hipótesis inicial introduce **α**, una propiedad funcional emergente de esa dinámica, denominada Alfa en aquella formulación y asociada hoy a la mediación de Alfabeth. La comparación más próxima es la estela o vórtice producido por la hélice de una embarcación. La estela no es el motor ni la hélice; contiene indicios sobre la interacción entre propulsión, carga y medio.
 
 **Alfa es al avance helicoidal lo que la estela al movimiento propulsor:** una manifestación que permite estudiar cómo está progresando realmente el sistema, bajo qué resistencia y con qué márgenes de continuidad. La analogía no presupone un vórtice físico en la computadora ni una nueva ley de turbulencia computacional.
 
@@ -84,13 +84,13 @@ La composición se forma progresivamente: el kernel proporciona el ecosistema ma
 
 Trilobytes no constituye por sí mismo los objetos de ROOT, COMM o ADMIN y no adquiere soberanía superior a esas autoridades. Los mecanismos autorizados de identidad, política y ejecución emiten sus decisiones; Trilobytes las representa, verifica su coherencia declarada cuando corresponda y comunica sus resultados. Su **intermediación facultada** conserva el requisito publicado de triple delegación positiva e independiente de ROOT, COMM y ADMIN, más mandato vigente. La decisión de autorizar no nace simplemente del renderizador.
 
-En la analogía RGBA, **el canal Alfa no es una cuarta soberanía**. Es una dimensión dinámica de mediación y profundidad de representación. maGNUx adopta aquí una convención propia, que no debe confundirse con la opacidad de las bibliotecas gráficas:
+En la analogía RGBA, **el canal α no es una cuarta soberanía**. La escala de representación que sigue se refiere a mediación y visibilidad, no a grados de existencia del Metal User Alfa ni a las tres concesiones binarias del contrato de transparencia. Es una dimensión dinámica de mediación y profundidad de representación. maGNUx adopta aquí una convención propia, que no debe confundirse con la opacidad de las bibliotecas gráficas:
 
 - **0 % de transparencia de Alfa (opaco):** se alcanza el fondo RAW que esa sesión puede revelar; equivalente a ampliar una imagen hasta encontrar su píxel. Se agota la **resolución observacional de la sesión**, no toda la realidad física del silicio.
 - **Transparencia positiva:** persiste una capacidad de mediación, contextualización o reconstrucción más allá de la presentación bruta.
 - **100 % de transparencia de Alfa:** Alfa puede comunicar o interceder en tiempo real con la máxima mediación IA prevista para ese contexto, suavizar la presentación, relacionar objetos e inferir detalles adicionales. Lo **inferido** no debe presentarse como si hubiera sido **medido**.
 
-Los porcentajes intermedios son todavía una escala conceptual; su métrica deberá especificarse antes de atribuirles precisión experimental. La cantidad de mediación no equivale al nivel de autoridad: un Alfa con ROOT y 0 % de transparencia puede tener facultades elevadas aunque la presentación revele RAW.
+Los porcentajes intermedios son todavía una escala conceptual; su métrica deberá especificarse antes de atribuirles precisión experimental. La cantidad de mediación no equivale al nivel de autoridad: el antiguo ejemplo de un Alfa con ROOT y 0 % de transparencia se refiere a un contexto excepcional autorizado y a una escala de presentación RAW, no a habilitar intermediación sin la triple concesión contractual.
 
 La **cámara** de la metáfora no es un periférico: es el foco funcional de la demanda inmediata del humano. Lo que aparece ocluido por otro objeto puede seguir siendo decisivo para el funcionamiento. La relevancia se determina por **dependencias causales**, no solo por ventanas visibles.
 
@@ -130,7 +130,7 @@ En la **antesala ordinaria** solo se admite login de identidades humanas de usua
 
 En un contexto especializado —**derootty** para ROOT, **deradmintty** para ADMIN y, provisionalmente, **dercommtty** para COMM—, Alfa adquiere el **mismo rol excepcional** solicitado y autorizado para ese contexto. No se limita a aconsejar con permisos ordinarios: puede ejercer competencias efectivas. Aun así, humano y Alfa son sujetos distintos; sus acciones deben ser atribuibles, registradas y revocables según contrato. Compartir rol no convierte a Alfa en soberano sobre el titular ni legitima un veto arbitrario.
 
-La [revisión de horizonte](05-horizonte-identidad-temporal.md) distingue la preparación material de la constitución sistémica de Alfa. Ni IPU ni NPU constituyen requisitos exclusivos o suficientes; la transparencia contractual de Trilobytes, la inferencia, el soporte, el presupuesto, el mandato y la política soberana deben ser conformes. Una invocación excepcional conserva su contrato particular y no transforma por sí misma a Alfa en ADMIN permanente.
+La [revisión de horizonte](05-horizonte-identidad-temporal.md) distingue la preparación material de la mediación sistémica de Alfabeth. No exige IA para constituir Alfa. Ni IPU ni NPU constituyen requisitos exclusivos o suficientes; la transparencia contractual de Trilobytes, la inferencia, el soporte, el presupuesto, el mandato y la política soberana deben ser conformes. Una invocación excepcional conserva su contrato particular y no transforma por sí misma a Alfa en ADMIN permanente.
 
 El modo ROOT puro de recuperación sigue siendo una ruta excepcional, distinta del login ordinario y no sometida a la jurisdicción de Dernel.
 

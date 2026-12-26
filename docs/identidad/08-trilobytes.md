@@ -10,7 +10,7 @@
 
 ## En pocas palabras
 
-**Precisión constitutiva vigente (02-12-2026):** Trilobytes puede arrancar sin las tres concesiones de transparencia. Su función básica de protección de acceso no depende de la mediación transversal ni de Alfa. Su transparencia se constituye contractualmente mediante ROOT, COMM y ADMIN, y es el entorno de emergencia de Alfa sistémico. [Transversalidad, lobbies y polarización](../arquitectura/09-transversalidad-semiotica.md).
+**Precisión constitutiva (02-12-2026; lectura conforme al 08-12 y 24-12):** Trilobytes puede arrancar y constituir Alfa/Userland sin las tres concesiones de transparencia. Su protección básica de acceso no depende de la mediación transversal ni de Alfabeth. Una sesión ordinaria requiere sus comprobaciones propias; no se abre automáticamente por el mero arranque de Trilobytes. La transparencia transversal concedida por ROOT, COMM y ADMIN fundamenta el alcance sistémico de la mediación de Alfabeth, no la identidad de Alfa. [Transversalidad, lobbies y polarización](../arquitectura/09-transversalidad-semiotica.md).
 
 **Trilobytes** revela la composición y coherencia de identidad, política, operación y sesión orgánica. El concepto original de «verificador» se precisa: los componentes competentes autentican, aplican políticas y emiten resultados; Trilobytes los comprueba en la medida de su contrato y los **renderiza** sin constituirse en su autoridad. La intermediación facultada requiere triple delegación positiva y mandato válido.
 
@@ -276,9 +276,9 @@ La escalera simboliza conexión transversal e independencia funcional potencial.
 
 ### La triple luz verde
 
-Cada luz representa una parte del contrato de transparencia. Ante triple denegación, Trilobytes permanece como barrera de coherencia frente a accesos no legítimos; el enforcement corresponde a mecanismos competentes. Los seis estados parciales no tienen todavía facultades definidas. Triple habilitación no equivale a permiso ilimitado ni a suficiencia material de Alfa.
+Cada luz representa una parte del contrato de transparencia. Ante triple denegación, Trilobytes permanece como barrera de coherencia frente a accesos no legítimos; el enforcement corresponde a mecanismos competentes. Los seis estados parciales no tienen todavía facultades definidas. Triple habilitación no equivale a permiso ilimitado ni a suficiencia material de Alfabeth.
 
-La intermediación solo queda habilitada si concurren **delegaciones positivas, explícitas y vigentes de ROOT, COMM y ADMIN**, cada una dentro de su ámbito. No basta la aprobación de dos; tampoco la ausencia de oposición. La triple habilitación **no subordina ROOT al Dernel**, ni equivale a conceder todas las facultades de las tres autoridades al agente.
+La intermediación solo queda habilitada si concurren **delegaciones positivas, explícitas, independientes y vigentes de ROOT, COMM y ADMIN**, cada una dentro de su ámbito, además de un mandato válido y la autorización concreta aplicable. No basta la aprobación de dos; tampoco la ausencia de oposición. La triple habilitación **no subordina ROOT al Dernel**, ni equivale a conceder todas las facultades de las tres autoridades al agente.
 
 La composición tradicional del manifiesto `hroot + croot + droot = root` se mantiene distinta: describe un antecedente de la articulación de competencias, no las cuatro identidades constitutivas vigentes, mientras que esta triple delegación legitima únicamente a **Trilobytes como intermediario**. La validación de coherencia puede existir antes de que se habilite la intermediación.
 
@@ -324,7 +324,7 @@ Ejemplo: COMM declara una degradación intermitente de red. En `3/$`, Trilobytes
 
 **Regla de diseño:** Trilobytes permite el diálogo y muestra con claridad si algo es un hecho observado, una evaluación humana, una inferencia α o una decisión autorizada. La presencia de IA no debe desposeer al sujeto humano de su juicio ni eludir la política contractual; el mandato puede definir otros destinatarios o representados, pero debe identificarlos explícitamente.
 
-La semiótica estructural y el revelado de Trilobytes siguen disponibles cuando Alfa no está disponible. Esa separación sostiene la continuidad ordinaria de maGNUx.
+La semiótica estructural y el revelado de Trilobytes siguen disponibles cuando Alfabeth no está disponible, si sus propios mecanismos y contratos son conformes. Esa separación sostiene la continuidad ordinaria de maGNUx.
 
 La definición vigente de identidad transversal y de los modos Alfa/Trilobytes se encuentra en la [revisión de horizonte IPU](../manifesto/05-horizonte-identidad-temporal.md). El [modelo original](../manifesto/04-modelo-ecologico-rgba.md) y su [especificación provisional](../propuesta-tecnica/04-sesion-rgba-spec.md) conservan las formulaciones de origen y los ejemplos no ejecutados.
 
@@ -334,7 +334,7 @@ La definición vigente de identidad transversal y de los modos Alfa/Trilobytes s
 
 La [hipótesis helicoidal](../manifesto/04-helice-alfa-continuidad.md) distingue el RAW revelado por Trilobytes de la imagen interpretada por **Alfa**. Este puede adquirir roles contextuales y participar en la gestión de recursos sin convertir a Trilobytes en una nueva soberanía. La [identidad Alfa y los terminales der*tty](12-usuario-alfa.md) desarrollan la antesala de login de usuarios normales; la [especificación de observabilidad](../propuesta-tecnica/04-alfa-observabilidad-spec.md) define cómo diferenciar telemetría medida de inferencias.
 
-La [revisión del horizonte de identidad](../manifesto/05-horizonte-identidad-temporal.md) precisa Alfa y Trilobytes como dos expresiones funcionales de la misma identidad transversal: revelado constitutivo (3/$) y mediación interpretativa (α/$). Trilobytes puede operar sin Alfa; Alfa sistémico depende de su transparencia contractual. La IPU no es requisito de activación; los recursos compartidos o especializados requieren suficiencia, presupuesto y autorización. No se modifican las tres delegaciones para intermediación ni se fusiona la identidad humana con la de Alfa.
+La [revisión del horizonte de identidad](../manifesto/05-horizonte-identidad-temporal.md) distingue dos modos funcionales: revelado ordinario (3/$) y mediación interpretativa (α/$). Ambos conservan Alfa como identidad máquina ordinaria cuando se ha constituido Userland; el segundo añade la mediación autorizada de Alfabeth. La IPU no es requisito de activación; los recursos compartidos o especializados requieren suficiencia, presupuesto y autorización. No se modifican las tres delegaciones para intermediación ni se fusiona la identidad humana con la de Alfa o con la del agente IA.
 
 ## Criterio de aceptación conceptual
 

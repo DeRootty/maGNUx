@@ -23,7 +23,7 @@ La ampliación de Trilobytes dispone de una [especificación técnica propuesta]
 
 ## Precisión del 02-12-2026
 
-La [transversalidad contractual de Trilobytes](../arquitectura/09-transversalidad-semiotica.md) fundamenta la condición sistémica de Alfa; se distingue la barrera básica de la transparencia habilitada. La IPU no determina sus modos vigentes.
+La [transversalidad contractual de Trilobytes](../arquitectura/09-transversalidad-semiotica.md) fundamenta el alcance sistémico de la mediación de Alfabeth; se distingue la constitución de Alfa, la barrera básica y la sesión ordinaria autorizada de la transparencia habilitada. La IPU no determina la constitución de Alfa ni es requisito de la IA.
 
 ## Criterio de absorción
 

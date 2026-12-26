@@ -8,7 +8,7 @@ Constitución de Alfa / Userland / `derusertty`. Espacio de desarrollo de la coh
 
 ## Arranque de sesión, diagnóstico y retorno a ADMIN
 
-El servicio constitutivo **pid 01** abre la sesión ordinaria cuando puede representar con coherencia los estados, capacidades y límites que le han declarado ROOT, COMM y ADMIN. La representación y las comprobaciones básicas no requieren la IA Alfabeth ni la habilitación de la intermediación. **Intermediar es una capacidad distinta del arranque**: requiere un mandato válido y delegaciones positivas, explícitas y vigentes de las tres autoridades. Una delegación ausente o denegada limita esa capacidad; no equivale por sí sola a un fallo de arranque.
+El servicio constitutivo **pid 01** abre la sesión ordinaria cuando puede representar con coherencia los estados, capacidades y límites que le han declarado ROOT, COMM y ADMIN. La representación y las comprobaciones básicas no requieren la IA Alfabeth ni la habilitación de la intermediación. **Intermediar es una capacidad distinta del arranque**: requiere un mandato válido y delegaciones positivas, explícitas y vigentes de las tres autoridades. Una delegación de transparencia ausente o denegada impide la intermediación activa; no equivale por sí sola a un fallo de arranque. La apertura de sesión exige autenticación, licencia y autorizaciones ordinarias propias; la falta de transparencia no concede ni deniega automáticamente esa sesión. Si se suspende Alfabeth o se pierde una concesión, el modo básico y la sesión pueden conservarse mientras sus condiciones sigan satisfechas.
 
 | Resultado | Respuesta |
 | --- | --- |

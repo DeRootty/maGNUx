@@ -42,7 +42,7 @@ La pregunta principal es: **¿puede un sistema comunitario de contratos, evidenc
 
 ## 3. Marco constitutivo de maGNUx
 
-La arquitectura de referencia distingue **kernel instrumental → xMETUpeD/ROOT/Rootland → xGNUpeD/COMM/Commland → Dernel/ADMIN/Adminland → Trilobytes/Alfa/Userland** [1]. La formulación inicial de esta propuesta vinculaba el arranque ordinario de Trilobytes a las tres delegaciones positivas; su alcance se contrasta separadamente en la auditoría AX-02, sin alterar aquí las condiciones de intermediación. La soberanía contributiva no se identifica con una supuesta potestad de ROOT para fijar precios o conceder pagos.
+La arquitectura de referencia distingue **kernel instrumental → xMETUpeD/ROOT/Rootland → xGNUpeD/COMM/Commland → Dernel/ADMIN/Adminland → Trilobytes/Alfa/Userland** [1]. La formulación inicial de esta propuesta vinculaba el arranque ordinario de Trilobytes a las tres delegaciones positivas. Conforme a la [rectificación del alcance de la transparencia](../arquitectura/09-transversalidad-semiotica.md#3-la-protección-anterior-a-la-transparencia), esa exigencia corresponde a la intermediación facultada, junto con mandato válido y límites específicos; no al arranque, la protección de acceso ni la sesión ordinaria autorizada. Ni Alfa ni el uso ordinario del sistema dependen de la disponibilidad de Alfabeth. La soberanía contributiva no se identifica con una supuesta potestad de ROOT para fijar precios o conceder pagos.
 
 En esta propuesta, la infraestructura económica sería **un conjunto de servicios y contratos de espacio de usuario**, separada del arranque crítico y del núcleo. Su integración se distribuiría así:
 

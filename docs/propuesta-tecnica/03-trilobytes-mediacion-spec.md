@@ -16,7 +16,7 @@ Esta precisión no altera la triple luz verde para **la intermediación de Trilo
 
 ### Rectificación constitutiva (02-12-2026)
 
-Cada una de las tres concesiones representa una parte del contrato de transparencia. Los lobbies xuped 01, duped 01 y pid 01 se corresponden con la interlocución ante ROOT, COMM y ADMIN. Trilobytes puede arrancar con denegación total y actuar como barrera básica de coherencia del acceso, independientemente de Alfa. El guard y los ejecutores autorizados deben hacer efectiva la protección; no se presupone que el agente de representación pueda imponer decisiones soberanas. La triple luz verde y el mandato siguen siendo necesarios para intermediación; no son permisos ilimitados. No se asignan nuevas facultades a las seis combinaciones parciales. La transparencia habilitada es condición constitutiva del Alfa sistémico.
+Cada una de las tres concesiones representa una parte del contrato de transparencia. Los lobbies xuped 01, duped 01 y pid 01 se corresponden con la interlocución ante ROOT, COMM y ADMIN. Trilobytes puede arrancar y constituir Alfa/Userland con denegación total de transparencia y actuar como barrera básica de coherencia del acceso, independientemente de Alfabeth. El guard y los ejecutores autorizados deben hacer efectiva la protección; no se presupone que el agente de representación pueda imponer decisiones soberanas. La triple luz verde y el mandato siguen siendo necesarios para intermediación; no son permisos ilimitados. No se asignan nuevas facultades a las seis combinaciones parciales. La transparencia habilitada es condición del alcance sistémico de la mediación de Alfabeth (denominada Alfa sistémico en la formulación original), no de Alfa como Metal User.
 
 Las pruebas [TS-P01–TS-P06](../arquitectura/09-transversalidad-semiotica.md) amplían el programa propuesto: denegación total, combinaciones y expiración, límites y revocación, fundamentación inferencial, separación de soporte físico y transparencia, y retorno seguro. Esta precisión no declara implementada la barrera, no fija el mecanismo IPC y no sustituye las responsabilidades de PID 1 de Linux. No se altera el prototipo HostID v0.1.
 
@@ -33,7 +33,7 @@ La nueva función no sustituye Logon/Login, la verificación de sesión, xGNUpeD
 | Coherencia | Recoger verificaciones auténticas de identidad, estado, política, licencia y legitimidad; revelar si el sistema acepta, degrada o niega. | Validadores y ejecutores competentes con evidencia. |
 | Intermediación | Interpretar peticiones; representar intereses; descubrir, proponer y coordinar servicios. | Triple delegación positiva vigente y mandato concreto. |
 
-**Revelar una verificación** de sesión no equivale a **estar habilitado** para intermediar. Si no se obtiene la triple delegación, la segunda función permanece deshabilitada; las verificaciones necesarias para el funcionamiento seguro pueden continuar.
+**Revelar una verificación** de sesión no equivale a **estar habilitado** para intermediar. Si no se obtiene la triple delegación, la segunda función permanece deshabilitada; las verificaciones necesarias para el funcionamiento seguro pueden continuar. La sesión ordinaria tiene sus propias condiciones de identidad, autenticación, licencia y autorización; no se deniega por la mera falta de transparencia ni se concede por el mero arranque. La intermediación tampoco se concede automáticamente por una sesión válida. Un fallo de sus condiciones propias puede impedir la sesión aunque todas las delegaciones de transparencia sean positivas.
 
 ## Tres ámbitos y metáfora del edificio
 
@@ -149,7 +149,7 @@ INTERMEDIACION_HABILITADA
 INTERMEDIACION_SUSPENDIDA
 ~~~
 
-Un estado degradado o de rescate puede conservar comprobaciones y diagnóstico; no debe inventar la delegación ausente. La ruta ROOT pura se define fuera de la jurisdicción de Dernel: su existencia no supone que Trilobytes reciba automáticamente la luz verde.
+El modelo representa el eje de intermediación, no todos los estados de inicio ni el estado de autenticación de la sesión. COHERENCIA_VALIDADA no equivale a login autorizado. INTERMEDIACION_SUSPENDIDA no implica automáticamente pérdida de sesión: las funciones ordinarias autorizadas pueden conservarse; un fallo de sus condiciones propias exige retención o recuperación según contrato. Un estado degradado o de rescate puede conservar comprobaciones y diagnóstico; no debe inventar la delegación ausente. La ruta ROOT pura se define fuera de la jurisdicción de Dernel: su existencia no supone que Trilobytes reciba automáticamente la luz verde.
 
 ## Descomposición inicial en Go
 
@@ -176,7 +176,7 @@ En una primera iteración puede aprovecharse systemd, OpenRC u otro supervisor. 
 
 ## Relación con la nueva arquitectura de Alfa
 
-Alfa es la propiedad emergente postulada por el movimiento helicoidal y, en su traducción computacional, la expresión inteligente de la misma identidad transversal que Trilobytes revela sin IA, conforme a la [revisión posterior del horizonte](../manifesto/05-horizonte-identidad-temporal.md). La [arquitectura de dominio temprano](../arquitectura/07-dominio-alfa.md) propone NPU para inferencia y seL4 para control aislado compatible; el [contrato de observabilidad](04-alfa-observabilidad-spec.md) define cómo documentar inferencias y evidencia. Estas son investigaciones posteriores a la mediación v0.3, **no funciones presentes en el prototipo Zalty/HostID**.
+La formulación helicoidal original llamaba Alfa a la propiedad emergente de inteligencia sistémica. Conforme a la [revisión del horizonte](../manifesto/05-horizonte-identidad-temporal.md) y a la [identidad vigente](../identidad/12-usuario-alfa.md), Alfa es el Metal User ordinario de Trilobytes; la expresión inteligente corresponde a Alfabeth bajo las condiciones de transparencia, mandato y soporte aplicables. La [arquitectura de dominio temprano](../arquitectura/07-dominio-alfa.md) propone NPU para inferencia y seL4 para control aislado compatible; el [contrato de observabilidad](04-alfa-observabilidad-spec.md) define cómo documentar inferencias y evidencia. Estas son investigaciones posteriores a la mediación v0.3, **no funciones presentes en el prototipo Zalty/HostID**.
 
 ## Roadmap y exclusiones
 

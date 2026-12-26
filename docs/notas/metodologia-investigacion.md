@@ -71,7 +71,7 @@ No implica que el repositorio no contenga trabajos o evidencias anteriores; no s
 
 ## 4. De la investigación manual a Alfa
 
-**Postulado del autor:** el recorrido que hoy hacemos manualmente constituye la referencia del conocimiento que se quiere hacer automatizable; Alfa es una IA sistémica capaz de inferir desde el metal por contratos y semiosis. La metodología define sus condiciones de investigación: discriminar conocimiento, hipótesis, prueba, evidencia e insuficiencia de información.
+**Postulado del autor:** el recorrido que hoy hacemos manualmente constituye la referencia del conocimiento que se quiere hacer automatizable; en la formulación inicial Alfa designaba una IA sistémica capaz de inferir desde el metal por contratos y semiosis. La precisión del 08-12 denomina Alfabeth al agente IA y Alfa al Metal User ordinario. La metodología define las condiciones de investigación de esa capacidad inferencial: discriminar conocimiento, hipótesis, prueba, evidencia e insuficiencia de información.
 
 **Propuesta asistida:** separar automatización operativa (ejecución de procedimientos definidos) y automatización evolutiva (observación de recurrencias, propuestas de mejora y generación de preguntas de contraste). La segunda no es autorización automática para modificar su código, contratos, privilegios, política, firmware o criterios de aceptación. Mantener separación entre proponente, verificador y autoridad competente; validar fuera del ámbito que propone cuando sea necesario. Los cambios candidatos se ensayan con recursos y mandato autorizados, control de versiones, evidencia reproducible, límites de impacto y mecanismos de restitución. No se presume que Alfa pueda cambiar autónomamente su propia constitución.
 

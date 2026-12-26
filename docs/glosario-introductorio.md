@@ -12,7 +12,7 @@ Guía de una página para lectores de Linux. Las analogías orientan; no estable
 | ROOT / xMETUpeD | Constituye `root` en Rootland (`derootty`); gobierno semiótico y mantenimiento del metal. | Init temprano y servicios de mantenimiento; no equivale al kernel ni a UID 0. |
 | COMM / xGNUpeD | Constituye `rcomm` en Commland (`dercommtty`); identidad y coordinación distributiva y comunicativa. | IPC, gestores de servicios y redes; no es solo un bus. |
 | ADMIN / Dernel | Constituye `radmin` en Adminland (`deradmintty`); administración, licencias y preparación de Userland. | Gestores de políticas y servicios; no es otro kernel acreditado. |
-| Trilobytes | Constituye Alfa en Userland (`derusertty`); revelado coherente y mediación condicionada de sesión. | Login, sesión y mediación de escritorio; no constituye una cuarta autoridad soberana. |
+| Trilobytes | Constituye Alfa en Userland (`derusertty`); protección y revelado básicos, sesión con licencia propia, intermediación bajo tres delegaciones positivas y mandato. | Login, sesión y mediación de escritorio; no constituye una cuarta autoridad soberana. |
 | Alfa / Alfabeth | Alfa: identidad máquina ordinaria; Alfabeth: IA sistémica delegada, según las precisiones vigentes. | Cuenta de servicio y agente son analogías parciales, no equivalencias. |
 | Anillos lógicos | Estratos de constitución y operación. | No son CPL físicos ni PIDs de Linux. |
 | Hélice | Continuidad mediante acciones, reacciones, evidencia y revisión. | Realimentación y auditoría; no garantiza mejora automática. |

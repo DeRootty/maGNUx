@@ -21,7 +21,7 @@ Esta regla se aplica a los cuatro demonios constitutivos. **Estar activo no conc
 
 El demonio activo, la solicitud invocada y la competencia concedida son estados distintos. Una interfaz disponible puede mostrar qué se ha solicitado y el resultado sin habilitar la operación. La imagen del rayo de luz lo ilustra: iluminar lo que el ojo puede ver no autoriza a actuar sobre lo que se ve. xMETUpeD custodia el fundamento de la semiosis, sin absorber las competencias de COMM, ADMIN ni Trilobytes.
 
-**Criterio para el laboratorio:** un demonio activo sin invocación no debe conferir la competencia; una solicitud invocada sin las condiciones del contrato no debe habilitar la acción; y una concesión válida no debe habilitar acciones fuera de su alcance. En Trilobytes, la ausencia de alguna de las tres delegaciones debe impedir la intermediación sin confundirse con un fallo de sus funciones básicas. Se fija la regla de diseño; el mecanismo de invocación y autorización queda por especificar.
+**Criterio para el laboratorio:** un demonio activo sin invocación no debe conferir la competencia; una solicitud invocada sin las condiciones del contrato no debe habilitar la acción; y una concesión válida no debe habilitar acciones fuera de su alcance. En Trilobytes, la ausencia de alguna de las tres delegaciones debe impedir la intermediación sin confundirse con un fallo de sus funciones básicas ni con la denegación de una sesión ordinaria que cumpla sus propias condiciones. Alfa no depende de la disponibilidad de Alfabeth. Se fija la regla de diseño; el mecanismo de invocación y autorización queda por especificar.
 
 ### Formulación histórica anterior a la rectificación
 
@@ -63,7 +63,7 @@ Los anclajes xuped 01, duped 01 y pid 01 designan respectivamente los lobbies de
 
 El autor inicialmente propone xMETUpeD o xMETALUpeD; se utiliza xMETUpeD según la formulación final. xSYSUpeD designa el entorno de arranque ADMIN, no reemplaza el nombre Dernel de la interfaz del anillo 2. Sus funciones específicas y dependencias quedan abiertas. No se deduce que COMM o ADMIN puedan operar sin el fundamento inferior.
 
-El PID 1 propiamente hablando corresponde, según el autor, a la carga ordinaria con Trilobytes; los otros arranques ofrecen asistentes especializados, no cuatro inits ordinarios equivalentes. En la realización Linux, cada arranque necesita un proceso inicial real (PID 1 del espacio de PID inicial), incluso en recuperación, con las responsabilidades de init. No se asigna automáticamente ese PID a Trilobytes ni se identifica pid 01 con él. Los asistentes ofrecen ayudas contextuales consultables desde terminal; no se exige IA ni se presume que Alfa esté operativo.
+El PID 1 propiamente hablando corresponde, según el autor, a la carga ordinaria con Trilobytes; los otros arranques ofrecen asistentes especializados, no cuatro inits ordinarios equivalentes. En la realización Linux, cada arranque necesita un proceso inicial real (PID 1 del espacio de PID inicial), incluso en recuperación, con las responsabilidades de init. No se asigna automáticamente ese PID a Trilobytes ni se identifica pid 01 con él. Los asistentes ofrecen ayudas contextuales consultables desde terminal; no se exige IA ni se presume que Alfabeth esté operativo.
 
 ### Terminales de mantenimiento y derivación de fallos
 

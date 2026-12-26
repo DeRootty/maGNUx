@@ -229,7 +229,7 @@ Pero la fase práctica de maGNUx no empieza sustituyendo Linux por seL4. Empieza
 
 La ruta ordinaria aquí descrita continúa siendo el laboratorio Linux/initramfs de Zalty. Sobre ella se estudia una variante **posterior**, no implementada, donde un dominio de control basado en seL4 se prepara en RAM reservada antes de Linux y se ofrece al kernel como **dispositivo lógico identificable**, con NPU para inferencia y otros aceleradores cuando proceda. No debe confundirse «cargado en RAM» con «ejecutado por la NPU»: seL4 exige un procesador compatible, y el descubrimiento por Linux necesita mecanismos de plataforma y controlador.
 
-La extensión queda especificada en [07 — Dominio Alfa: arranque y procesamiento heterogéneo](07-dominio-alfa.md); el sistema principal debe poder continuar si Alfa está ausente o caído, conforme a la política de arranque.
+La extensión queda especificada en [07 — Dominio Alfa: arranque y procesamiento heterogéneo](07-dominio-alfa.md); el sistema principal debe poder continuar si el agente IA Alfabeth está ausente o caído, conforme a la política de arranque. La preparación de su soporte no sustituye la constitución de Alfa por Trilobytes.
 
 ---
 
@@ -382,7 +382,7 @@ Por eso `/run/maGNUx` en Zalty funciona como ensayo de raíz semiótica viva, y 
 
 ## Precisión del autor (01-12-2026): modos e interfaces
 
-El arranque normal mediante Trilobytes activa la ruta ordinaria de init; los modos ROOT/xMETUpeD, COMM/xGNUpeD y ADMIN/xSYSUpeD ofrecen intervención especializada. Cada ruta Linux sigue necesitando PID 1 real; no se asigna de forma automática a cada identificador lógico. La secuencia de este documento expresa dependencias, no obliga a constituir todo el sistema en recuperación. Véase [anillos y anclajes](08-anillos-anclajes-arranque.md).
+El arranque normal mediante Trilobytes activa la ruta ordinaria de init sin depender de las tres partes del contrato de transparencia ni de Alfabeth; la apertura de sesión queda sujeta a sus propias verificaciones. La intermediación transversal sí requiere las tres partes positivas vigentes y mandato. Por otro lado, los modos ROOT/xMETUpeD, COMM/xGNUpeD y ADMIN/xSYSUpeD ofrecen intervención especializada. Cada ruta Linux sigue necesitando PID 1 real; no se asigna de forma automática a cada identificador lógico. La secuencia de este documento expresa dependencias, no obliga a constituir todo el sistema en recuperación. Véase [anillos y anclajes](08-anillos-anclajes-arranque.md).
 
 ## Criterio de aceptación conceptual
 

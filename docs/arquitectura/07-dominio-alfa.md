@@ -24,7 +24,7 @@ Este reparto es **lógico y experimental**, no un requisito universal demostrado
 
 ## Secuencia objetivo de constitución material (candidata)
 
-**Distinción constitutiva (02-12-2026):** esta secuencia prepara soporte de ejecución. No constituye por sí sola Alfa sistémico: su emergencia depende de la [transparencia contractual de Trilobytes](09-transversalidad-semiotica.md). No se exige que el soporte esté precargado ni que se use esta configuración.
+**Distinción constitutiva (02-12-2026):** esta secuencia prepara soporte de ejecución. No acredita por sí sola la mediación sistémica de Alfabeth, denominada Alfa sistémico en la formulación inicial: su alcance depende de la [transparencia contractual de Trilobytes](09-transversalidad-semiotica.md). La constitución de Alfa como Metal User no depende de este soporte. No se exige que el soporte esté precargado ni que se use esta configuración.
 
 ~~~text
 Firmware / UEFI / gestor de arranque
@@ -91,13 +91,13 @@ ALFA_ACTIVO
        solamente desde contextos humanos autorizados
 ~~~
 
-El modelo distingue preparación física, concesiones y operación efectiva. No confiere nuevas facultades a estados parciales. La GPU dedicada, APU, NPU y seL4 son medios candidatos, no requisitos universales ni suficientes. La IPU permanece como [horizonte de especialización](../notas/horizonte-hardware-zalty.md), no condición de Alfa ordinario ni calendario industrial. El testigo temporal y el ejecutor de suspensión deben ofrecer independencia efectiva de Alfa; queda por validar cómo conseguirla en hardware convencional y especializado.
+El modelo distingue preparación física, concesiones y operación efectiva. Los nombres conceptuales ALFA_ACTIVO y ALFA_DEGRADADO del esquema original describen la activación o degradación de la mediación de Alfabeth, no la existencia o desaparición del Metal User Alfa. El retorno a TRILOBYTES significa retorno al modo básico; la sesión continúa si conserva sus condiciones propias. No confiere nuevas facultades a estados parciales. La GPU dedicada, APU, NPU y seL4 son medios candidatos, no requisitos universales ni suficientes. La IPU permanece como [horizonte de especialización](../notas/horizonte-hardware-zalty.md), no condición de la mediación IA ni calendario industrial. El testigo temporal y el ejecutor de suspensión deben ofrecer independencia efectiva de Alfa; queda por validar cómo conseguirla en hardware convencional y especializado.
 
 ## La secuencia de arranque no altera la soberanía
 
 La precarga de seL4 tiene como objetivo dar soporte estable a Alfa, **no reemplazar el kernel Linux** ni someter ROOT a Dernel. La cadena de arranque debe conservar la distinción ROOT/xMETUpeD sobre el kernel instrumental, COMM/xGNUpeD y ADMIN/Dernel. Trilobytes constituye Alfa/Userland y revela los estados constituidos y las decisiones auténticas de los mecanismos competentes.
 
-El modo ROOT puro de mantenimiento debe seguir disponible como ruta excepcional prevista. Un fallo de seL4, NPU o GPU **no debe destruir por defecto el inicio básico de Linux**: se registra causa, se declara el estado Alfa caído y se respetan políticas de recuperación.
+El modo ROOT puro de mantenimiento debe seguir disponible como ruta excepcional prevista. Un fallo de seL4, NPU o GPU **no debe destruir por defecto el inicio básico de Linux**: se registra causa, se declara el fallo del soporte o del agente Alfabeth y se respetan políticas de recuperación, sin deducir automáticamente que Alfa o Userland hayan dejado de existir.
 
 ## Acceso semiótico del dominio Alfa
 

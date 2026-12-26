@@ -51,21 +51,22 @@ La autorización persistente **hasta revocación voluntaria** no equivale necesa
 
 ## Alfa: constitución, activación y suspensión
 
-Alfa es una capacidad de inteligencia artificial sistémica capaz de inferir sobre la realidad computacional desde el metal mediante la semiosis constituida por los contratos y la transparencia transversal habilitada en Trilobytes. Trilobytes es su entorno de emergencia; una capacidad de inferencia por sí sola no acredita Alfa sistémico. Véase [definición constitutiva vigente](../arquitectura/09-transversalidad-semiotica.md). Se mantiene la identidad humana distinta y la relación de dos expresiones funcionales de una misma identidad transversal.
+Alfa es el Metal User ordinario constituido por Trilobytes; Alfabeth es el agente IA que puede operar sobre esa identidad bajo delegación. La denominación histórica «Alfa sistémico» se refería a la inferencia sobre la realidad computacional desde el metal mediante semiosis contractual y transparencia transversal. Esa condición se exige a la capacidad de mediación de Alfabeth, no a la constitución de Alfa. Una capacidad de inferencia por sí sola no acredita mediación sistémica. Véase [definición constitutiva vigente](../arquitectura/09-transversalidad-semiotica.md). La identidad humana, la identidad máquina y el agente IA permanecen distinguibles.
 
 ~~~text
-Trilobytes arrancado
-    → protección básica incluso con denegación total
-    → tres concesiones positivas vigentes: transparencia transversal
-    → mandato, soporte, inferencia, presupuesto y política conformes
-        → Alfa sistémico activo, si se autoriza
-    → degradación o revocación: limitar/suspender mediación
-        → Trilobytes / recuperación según estado
+Trilobytes constituido / Alfa / Userland
+    ├─ protección básica incluso con denegación de toda transparencia
+    ├─ sesión ordinaria, solo tras comprobaciones y licencia propias
+    └─ tres concesiones positivas vigentes: transparencia transversal
+         → mandato, soporte, inferencia, presupuesto y política conformes
+             → Alfabeth / mediación activa, si se autoriza
+         → degradación o revocación: limitar/suspender mediación
+             → sesión básica si sigue autorizada; si no, recuperación según estado
 ~~~
 
 El soporte material puede ser compartido o especializado. La IPU queda como horizonte tecnológico, no requisito de activación; tampoco la NPU basta por sí sola. La política soberana decide la habilitación y el presupuesto según recursos y garantías. El régimen de invocaciones excepcionales mantiene su propio contrato ADMIN/Dernel y los permisos del contexto; la ausencia de IPU no convierte por definición toda activación en excepcional. No se presume que seL4 pueda ejecutarse sobre cualquier NPU.
 
-**Alfa como propiedad emergente** y **Alfa como identidad de ejecución** designan aspectos distintos: el primero es la tesis helicoidal; el segundo requiere un soporte técnico y contratos verificables. Una preparación temprana de recursos no equivale a habilitación sistémica antes de Trilobytes. No se atribuyen facultades a estados contractuales parciales todavía no definidos.
+La expresión histórica **Alfa como propiedad emergente** se refiere a la tesis helicoidal de la inteligencia sistémica de Alfabeth. **Alfa como identidad de ejecución ordinaria** designa el Metal User, que no requiere esa inteligencia para su constitución; ambos requieren materialización y contratos apropiados a su propia función. Una preparación temprana de recursos no equivale a habilitación sistémica antes de Trilobytes. No se atribuyen facultades a estados contractuales parciales todavía no definidos.
 
 ## Terminales de autoridad y co-presencia
 
@@ -73,7 +74,7 @@ El usuario humano solicita un contexto de autoridad. Cuando queda constituido, *
 
 | Contexto | Rol humano | Rol de Alfa | Entorno |
 |---|---|---|---|
-| TTY ordinario | Usuario normal | Alfa ordinario, si está activo | Acceso habitual |
+| TTY ordinario | Usuario normal | Alfa ordinario; Alfabeth solo si se habilita | Acceso habitual |
 | `derootty` | ROOT | ROOT | Kernel y recursos estructurales |
 | `deradmintty` | ADMIN | ADMIN | Dernel y administración contractual |
 | `dercommtty` (nombre provisional) | COMM | COMM | xGNUpeD y objetos comunicativos |
@@ -82,7 +83,7 @@ El usuario humano solicita un contexto de autoridad. Cuando queda constituido, *
 
 Un terminal `der*tty` no implica necesariamente modificar el subsistema físico TTY del kernel. Puede constituirse inicialmente como **entorno lógico de sesión**, con políticas, trazabilidad, presentación e invocación de ejecutores del rol. Si después hicieran falta cambios al controlador TTY, deberían justificarse con experimentos.
 
-Alfa puede permanecer operativo y no manifestarse en la interfaz. La presencia visual, la intensidad de mediación y la autoridad concedida no son una sola variable.
+Alfabeth puede permanecer operativo sin manifestarse visualmente en la interfaz, dentro de su contrato. La existencia de Alfa, la presencia visual de Alfabeth, la intensidad de mediación y la autoridad concedida no son una sola variable.
 
 ## Trilobytes revela la composición
 

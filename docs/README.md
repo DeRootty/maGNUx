@@ -96,7 +96,7 @@ El [artículo académico del manifiesto](manifesto/03-reciprocidad-economica-com
 
 ## Ampliación oficial: Trilobytes
 
-La [descripción de Trilobytes](identidad/08-trilobytes.md) mantiene su función de coherencia de sesión y añade la representación contractual de intereses. La [especificación de legitimación e intermediación](propuesta-tecnica/03-trilobytes-mediacion-spec.md) formaliza la triple delegación positiva ROOT/COMM/ADMIN y deja claro que todavía es una propuesta, no una implementación de Zalty.
+La [descripción de Trilobytes](identidad/08-trilobytes.md) mantiene su función de coherencia de sesión y añade la representación contractual de intereses. La [especificación de legitimación e intermediación](propuesta-tecnica/03-trilobytes-mediacion-spec.md) formaliza la triple delegación positiva ROOT/COMM/ADMIN y el mandato para intermediación, no para el arranque básico ni la sesión ordinaria autorizada. Alfa existe sin Alfabeth; estas capacidades son propuestas, no una implementación acreditada de Zalty.
 
 ---
 

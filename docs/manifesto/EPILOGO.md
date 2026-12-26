@@ -114,6 +114,8 @@ El autor precisa que las entidades superiores no se limitan a representar objeto
 
 El ensayo contemporáneo (antecedente de la rectificación constitutiva del 24-12-2026) [La Commonwealth del silicio](volumen-ii-commonwealth-del-silicio.md) documenta la tríada ROOT/kernel, COMM/xGNUpeD y ADMIN/Dernel, la triple delegación de Trilobytes y la diferenciación semiótica entre sintaxis, significado operativo y dimensión normativo-contractual. La IA queda delimitada como servicio interpretativo, no como fuente soberana de poder. Esta distinción conecta el conocimiento del sistema con su interpretación legítima bajo contrato, y prepara conceptualmente el dominio Alfa.
 
+**Nota de lectura posterior (AX-02):** la [precisión constitutiva del 02-12](../arquitectura/09-transversalidad-semiotica.md#3-la-protección-anterior-a-la-transparencia) distingue arranque básico y sesión ordinaria legítima de intermediación facultada por tres concesiones y mandato. El relato cronológico no restablece la exigencia inicial de triple delegación para arrancar Trilobytes. La [distinción del 08-12](../identidad/12-usuario-alfa.md) identifica Alfa como Metal User y Alfabeth como IA.
+
 ### 23–25 de noviembre de 2026 — Alfa y la retroalimentación de la continuidad
 
 **Evidencia: D para las formulaciones del corpus publicado; R para las atribuciones conversacionales no verificadas independientemente.** Véanse [Hélice, Alfa y evidencia](04-helice-alfa-continuidad.md), [Dominio Alfa](../arquitectura/07-dominio-alfa.md) y [Observabilidad y evidencia](../propuesta-tecnica/04-alfa-observabilidad-spec.md).

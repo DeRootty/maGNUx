@@ -68,18 +68,18 @@ La hélice distingue la referencia geométrica de maGNUx de la escala material d
 
 ## 5. Trilobytes y Alfa: dos expresiones de una misma identidad
 
-Trilobytes revela el RAW constituido por ROOT, COMM y ADMIN. Alfa añade mediación inteligente y un modelo temporal interpretativo. No constituyen una cuarta y quinta autoridad ni dos identidades sistémicas rivales. Son dos expresiones funcionales de la misma identidad transversal; las acciones de cada sujeto y contexto siguen siendo atribuibles. La identidad humana permanece distinta.
+Trilobytes revela el RAW constituido por ROOT, COMM y ADMIN y constituye Alfa/Userland como cuarto dominio funcional. El título conserva la expresión histórica de dos modos de una identidad transversal; conforme a la rectificación del 08-12, Alfa es el Metal User ordinario y Alfabeth añade mediación inteligente y un modelo temporal interpretativo cuando está autorizada. No constituyen autoridades adicionales. Las acciones de cada agente y contexto siguen siendo atribuibles; la identidad humana permanece distinta.
 
-**Precisión constitutiva del 02-12-2026:** Trilobytes puede arrancar sin transparencia transversal, incluso con las tres partes del contrato denegadas, conservando su función básica de barrera de coherencia. Su transparencia habilitada por los tres ámbitos es el fundamento de la emergencia sistémica de Alfa. Alfa infiere desde el metal gracias a la semiosis constituida por los contratos y a esa transparencia. Véase [transversalidad y polarización](../arquitectura/09-transversalidad-semiotica.md). La triple luz verde no constituye permiso ilimitado ni prueba de disponibilidad material.
+**Precisión constitutiva del 02-12-2026:** Trilobytes puede arrancar sin transparencia transversal, incluso con las tres partes del contrato denegadas, conservando su función básica de barrera de coherencia. Su transparencia habilitada por los tres ámbitos es el fundamento del alcance sistémico de la inferencia de Alfabeth (denominada Alfa sistémico en la terminología inicial). La inferencia desde el metal se apoya en la semiosis constituida por los contratos y esa transparencia; no es condición de existencia de Alfa. Véase [transversalidad y polarización](../arquitectura/09-transversalidad-semiotica.md). La triple luz verde no constituye permiso ilimitado ni prueba de disponibilidad material.
 
 | Modo | Condición objetivo | Presentación ordinaria |
 |---|---|---|
 | Trilobytes | Arranque y función básica; mediación IA no disponible, no autorizada o suspendida; distinguir sesión autorizada de barrera de acceso | 3/$ solo en sesión válida |
-| Alfa sistémico | Transparencia transversal, inferencia suficiente, soporte preparado, presupuesto, política y contratos conformes | α/$ solo en sesión válida |
+| Alfa con Alfabeth (mediación inteligente) | Transparencia transversal, mandato válido, inferencia suficiente, soporte preparado, presupuesto, política y contratos conformes | α/$ solo en sesión válida |
 
 La activación sobre recursos compartidos o especializados se estudia según su suficiencia y política soberana; no se exige IPU para el modo ordinario. Las invocaciones excepcionales de rol conservan sus propios contratos. La implementación actual de Zalty no ofrece todavía estos modos. En equipos sin recursos suficientes no se presume rendimiento aceptable.
 
-La soberanía del hardware precede a la activación de Alfa. Su propietario puede mantener un modo instrumental y habilitar capacidades adicionales cuando su contrato y recursos lo permiten. No usar una capacidad no implica necesariamente infrautilización perjudicial. En el régimen experimental presente, la continuidad esencial de la máquina no debe depender de una IA. La transición a Trilobytes debe conservar, o declarar comprometida, la evidencia y no fingir una continuidad ausente. La triple delegación positiva ROOT/COMM/ADMIN y el mandato siguen siendo necesarios para la intermediación activa.
+La soberanía del hardware precede a la activación del agente Alfabeth. Su propietario puede mantener un modo instrumental y habilitar capacidades adicionales cuando su contrato y recursos lo permiten. No usar una capacidad no implica necesariamente infrautilización perjudicial. En el régimen experimental presente, la continuidad esencial de la máquina no debe depender de una IA. El retorno al modo básico de Trilobytes sin mediación debe conservar, o declarar comprometida, la evidencia y no fingir una continuidad ausente. No elimina Alfa ni exige cerrar por sí solo una sesión que continúe autorizada. La triple delegación positiva ROOT/COMM/ADMIN y el mandato siguen siendo necesarios para la intermediación activa.
 
 ## 6. IPU: deducción en el horizonte de especialización tecnológica
 
@@ -124,20 +124,20 @@ No confundir:
 
 La detección estadística señala una desviación; no demuestra por sí sola error, causalidad ni intención. Una violación de un invariante contractual no debe compensarse estadísticamente con otras mejoras. Las alarmas requieren corroboración independiente y diagnóstico de causa cuando resulte posible.
 
-Congelar la referencia de aprendizaje ante alarma no explicada. Aceptar una nueva referencia solo tras validar la transformación, registrar la anterior y medir regresiones. No permitir que el aprendizaje normalice un deterioro gradual. El testigo debe seguir funcionando en ausencia de Alfa en la medida que permita el soporte; una caída del testigo se declara como falta de evidencia, no como normalidad.
+Congelar la referencia de aprendizaje ante alarma no explicada. Aceptar una nueva referencia solo tras validar la transformación, registrar la anterior y medir regresiones. No permitir que el aprendizaje normalice un deterioro gradual. El testigo debe seguir funcionando en ausencia de Alfabeth en la medida que permita el soporte; una caída del testigo se declara como falta de evidencia, no como normalidad.
 
 ## 8. Degradación, desactivación y retorno a Trilobytes
 
-Alfa puede solicitar su propia suspensión si su actividad amenaza la continuidad que pretende preservar. No debe ser juez único de su fiabilidad. Un ejecutor independiente, bajo las competencias correspondientes, debe poder limitar o revocar su mediación aunque Alfa discrepe.
+Alfabeth puede solicitar la suspensión de su propia mediación si su actividad amenaza la continuidad que pretende preservar. No debe ser juez único de su fiabilidad. Un ejecutor independiente, bajo las competencias correspondientes, debe poder limitar o revocar esa mediación aunque Alfabeth discrepe; la suspensión del agente no elimina por sí misma Alfa/Userland.
 
 La desactivación puede responder a decisión soberana, mantenimiento, falta de recursos, degradación inferencial, ruptura de contrato o pérdida de evidencia identitaria. Distinguir fallo de inferencia, saturación, revocación contractual y corrupción del registro; la ausencia de IPU no constituye por sí misma fallo. No se debe borrar la trayectoria ni fabricar recuerdos para simular una recuperación.
 
 ~~~text
-TRILOBYTES → autorización + capacidades + presupuesto → ALFA_ACTIVA
-ALFA_ACTIVA → desviación → diagnóstico y contraste independiente
-             → si procede: limitar, preservar estado, suspender
-             → TRILOBYTES / modo de recuperación si se requiere
-             → revalidación → nueva activación autorizada
+TRILOBYTES / Alfa → autorización + capacidades + presupuesto → mediación ALFABETH
+mediación ALFABETH → desviación → diagnóstico y contraste independiente
+                   → si procede: limitar, preservar estado, suspender
+                   → TRILOBYTES / Alfa; recuperación si se requiere
+                   → revalidación → nueva activación autorizada
 ~~~
 
 La reactivación exige comprobaciones de integridad, suficiencia, autorización y compatibilidad. Definir histéresis y tiempo de estabilización antes del ensayo para evitar oscilaciones. Un fallo del mecanismo de seguridad exige una ruta segura independiente; si no puede verificarse el estado, la recuperación no equivale a continuidad acreditada.
