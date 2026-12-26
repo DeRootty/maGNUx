@@ -19,10 +19,10 @@ El autor aprueba la nomenclatura Zalackware R1, R2, … Rn. Rn mide el grado de 
 | Publicación | Anillo lógico | Componente acumulado | Servicio constitutivo | Condición de salida |
 |---|---:|---|---|---|
 | Semilla, sin grado R | — | Linux + SysVinit + userland | PID 1 convencional | Login TTY y recuperación reproducibles |
-| Zalackware R1 | 0 | xMETUpeD / ROOT | xuped 01 | Semiosis mínima, autonomía ROOT y Zortage/xuped 02 |
-| Zalackware R2 | 1 | xGNUpeD / COMM | guped 01 | Mediación, perfil COMM de Zortage y confianza criptográfica |
-| Zalackware R3 | 2 | Dernel / ADMIN | duped 01 | Gobierno administrativo y marco de ingeniería contractual |
-| Cierre R4 | 3 | Trilobytes / sesión | pid 01 | Representación coherente, sesión DEV y verificación integral |
+| Zalackware R1 | 0 | xMETUpeD / ROOT / Rootland | xuped 01 | Semiosis mínima, autonomía ROOT y Zortage/xuped 02 |
+| Zalackware R2 | 1 | xGNUpeD / COMM / Commland | guped 01 | Mediación, perfil COMM de Zortage y confianza criptográfica |
+| Zalackware R3 | 2 | Dernel / ADMIN / Adminland | duped 01 | Gobierno administrativo y marco de ingeniería contractual |
+| Cierre R4 | 3 | Trilobytes / Alfa / Userland | pid 01 | Representación coherente, sesión DEV y verificación integral |
 | Zalty OS | conjunto | Sistema constituido | cuatro constitutivos y especializados según alcance | Cierre acreditado conforme al alcance declarado |
 
 R4 designa la fase de cierre y transición de identidad; no se declara que exista una release intermedia ni que baste con arrancar los cuatro servicios. El alcance acreditado debe indicar expresamente propiedades no activas (por ejemplo conmutación en identidad única), límites y configuración. Las versiones R1–R3 se proyectan descargables por terceros con sus instrucciones y evidencias. La continuidad de Zalackware como banco permanente después del cierre es propuesta de ingeniería, no obligación nueva.

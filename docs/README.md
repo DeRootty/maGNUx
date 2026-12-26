@@ -88,7 +88,7 @@ La numeración es editorial y local a cada índice. Las ampliaciones temáticas 
 
 ## Base constitutiva de la Commonwealth del silicio
 
-El manifiesto se amplía con el [Volumen I histórico](manifesto/volumen-i-britania-roma-commonwealth.md) y el [Volumen II constitutivo](manifesto/volumen-ii-commonwealth-del-silicio.md). Este último desarrolla la secuencia ROOT/kernel → COMM/xGNUpeD → ADMIN/Dernel, los modos de mantenimiento y el arranque ordinario con Trilobytes, sin confundir ADMIN con la identidad no administrativa del usuario.
+El manifiesto se amplía con el [Volumen I histórico](manifesto/volumen-i-britania-roma-commonwealth.md) y el [Volumen II constitutivo](manifesto/volumen-ii-commonwealth-del-silicio.md). Este último conserva el antecedente conceptual de las tres autoridades, los modos de mantenimiento y Trilobytes. La [constitución vigente](manifesto/01-manifiesto.md#constitución-de-la-distribución-y-habilitación-de-dominios) distingue cuatro dominios funcionales sobre el kernel instrumental.
 
 ## Soberanía contributiva y auditoría de ramas
 

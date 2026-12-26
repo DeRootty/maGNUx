@@ -18,7 +18,7 @@ COMM
 → mediación, comunicación, coherencia y reconciliación
 
 ADMIN
-→ autoridad administrativa de Dernel; licencia y habilitación del Userland
+→ autoridad administrativa de Dernel; licencia y preparación del paso a Userland
 ```
 
 La idea central no es añadir una capa decorativa sobre Linux. Es evitar que el sistema confunda:
@@ -82,22 +82,18 @@ maGNUx propone separarlos con claridad para evitar que la operación cotidiana a
 ## Diagrama general
 
 ```text
-┌─────────────────────────────────────┐
-│              ADMIN                  │
-│  Dernel en el Adminland              │
-│  licencia y habilitación Userland    │
-├─────────────────────────────────────┤
-│               COMM                  │
-│  mediación y coherencia              │
-│  IPC, DBus, Kommu, estado, política  │
-├─────────────────────────────────────┤
-│               ROOT                  │
-│  autoridad estructural               │
-│  kernel, initramfs, identidad        │
-└─────────────────────────────────────┘
+Kernel Linux (instrumento material)
+  ↓
+xMETUpeD · root (ROOT) · Rootland · derootty
+  ↓
+xGNUpeD · rcomm (COMM) · Commland · dercommtty
+  ↓
+Dernel · radmin (ADMIN) · Adminland · deradmintty
+  ↓
+Trilobytes · Alfa · Userland · derusertty
 ```
 
-Entre COMM y ADMIN existe el umbral del **Adminland**, habilitado por xGNUpeD. Entre ADMIN y la actividad ordinaria existe el umbral del **Userland**, habilitado por Dernel. Ambos son dominios constitutivos, no soberanías adicionales; Trilobytes revela la sesión de manera transversal.
+La secuencia distingue **tres autoridades soberanas y cuatro dominios funcionales semióticos**. El kernel reconoce y gobierna materialmente los recursos; xMETUpeD constituye ROOT en Rootland. Cada capa constituye su identidad y dominio y prepara las condiciones del siguiente, sin constituirlo en su lugar ni transferirle automáticamente su propia autoridad. Trilobytes constituye Alfa y Userland y revela la sesión de manera transversal dentro de sus condiciones. [Constitución vigente](../manifesto/01-manifiesto.md#constitución-de-la-distribución-y-habilitación-de-dominios).
 
 Estos estratos no deben leerse como etapas desechables. Cada uno permanece vivo durante el ciclo de vida del sistema.
 
@@ -105,7 +101,7 @@ Estos estratos no deben leerse como etapas desechables. Cada uno permanece vivo 
 
 ## ROOT
 
-ROOT no es solo el superusuario clásico ni una equivalencia simple con el kernel.
+ROOT no es el superusuario clásico ni el kernel por sí mismo: adquiere su soberanía semiótica mediante xMETUpeD, sobre los mecanismos materiales del kernel.
 
 ROOT es la raíz estructural del sistema: la instancia que garantiza:
 
@@ -114,7 +110,7 @@ ROOT es la raíz estructural del sistema: la instancia que garantiza:
 - base material;
 - orientación del arranque;
 - persistencia del fundamento;
-- autoridad sobre hardware, comunicación y licencia operativa.
+- gobierno contractual del fundamento material del que dependen la comunicación y la licencia operativa, sin absorber las competencias propias de COMM o ADMIN.
 
 ROOT absorbe aquí los conceptos antiguos de:
 
@@ -160,7 +156,7 @@ COMM absorbe conceptos antiguos como:
 - comunicación entre Host y Guest;
 - comunicación entre Dernel y Trilobytes.
 
-xGNUpeD expresa COMM: levanta la distribución sobre los recursos del kernel, constituye objetos funcionales y habilita el Adminland en el que Dernel podrá operar. COMM es el estrato que permite decir:
+xGNUpeD constituye rcomm (COMM) y Commland sobre los recursos mediados por xMETUpeD: levanta la distribución, constituye objetos funcionales y prepara las condiciones para que Dernel constituya Adminland. COMM es el estrato que permite decir:
 
 ```text
 las partes del sistema no solo hablan;
@@ -171,7 +167,7 @@ hablan bajo una coherencia común.
 
 ## ADMIN
 
-ADMIN es la máxima autoridad administrativa dentro del contrato de Dernel, no una autoridad sobre ROOT. Dernel opera en el Adminland habilitado por xGNUpeD y, mediante licencia operativa, habilita el Userland. El entorno de usuario resultante contiene el Linux reconocible:
+ADMIN es la máxima autoridad administrativa dentro del contrato de Dernel, no una autoridad sobre ROOT. Dernel constituye radmin y Adminland sobre las condiciones preparadas por xGNUpeD; mediante licencia operativa prepara el paso a Trilobytes, que constituye Alfa y Userland. El entorno de usuario resultante contiene el Linux reconocible:
 
 - shells;
 - servicios;
@@ -186,7 +182,7 @@ ADMIN es la máxima autoridad administrativa dentro del contrato de Dernel, no u
 
 ADMIN no equivale al usuario ordinario ni a sus procesos. Su ámbito administrativo hace posible un Userland útil y gobernable, sin confundirse con el fundamento que lo legitima.
 
-La relación entre ADMIN y el Userland habilitado permite situar los conceptos antiguos de:
+La relación entre ADMIN y el Userland constituido por Trilobytes permite situar los conceptos antiguos de:
 
 - operación delegada;
 - Guest;
@@ -259,10 +255,10 @@ La raíz efectiva del sistema emerge cuando estos dominios quedan articulados ba
 maGNUx no concibe el arranque como una escalera que se tira después de subir.
 
 ```text
-ROOT permanece
-  COMM permanece → Adminland habilitado
-    ADMIN permanece → Userland habilitado
-      Trilobytes revela la sesión
+xMETUpeD / ROOT / Rootland permanece
+  xGNUpeD / COMM / Commland permanece
+    Dernel / ADMIN / Adminland permanece
+      Trilobytes / Alfa / Userland constituye y revela la sesión
 ```
 
 El punto crucial es que ADMIN no reemplaza a COMM, y COMM no reemplaza a ROOT.
@@ -301,9 +297,9 @@ Los tres estratos persistentes admiten una representación espacial:
 |---|---|---|
 | Alta | **Dernel** | **ADMIN** |
 | Media | **xGNUpeD** | **COMM** |
-| Baja | **Kernel** | **ROOT** |
+| Baja | **xMETUpeD**, sobre el kernel instrumental | **ROOT** |
 
-**Trilobytes es la escalera de incendios**, una conexión transversal entre los tres ámbitos. No constituye otra planta ni altera la distinción entre control y operación.
+**Trilobytes es la escalera de incendios**, una conexión transversal entre los tres ámbitos. No constituye una cuarta planta de autoridad soberana; sí constituye el cuarto dominio funcional, Userland, sin alterar la distinción entre control y operación.
 
 La metáfora no sustituye el orden temporal del arranque ni implica que Trilobytes tenga acceso ilimitado a todas las plantas. La identidad se constituye tempranamente; la intermediación transversal es una **función posterior y condicionada**.
 
@@ -329,7 +325,7 @@ Véanse el [modelo ecológico RGBA](../manifesto/04-modelo-ecologico-rgba.md) y 
 
 ## Anillos lógicos y anclajes (01-12-2026)
 
-Los tres estratos de autoridad se mantienen. El autor distingue cuatro anillos operativos y sus interfaces: kernel/xMETUpeD, xuped 01/xGNUpeD, duped 01/Dernel y pid 01/Trilobytes. El cuarto anillo no constituye una cuarta autoridad. [Formulación y límites](08-anillos-anclajes-arranque.md).
+Los tres estratos de autoridad se mantienen. El autor distingue cuatro anillos operativos: xMETUpeD/Rootland (sobre el kernel), xGNUpeD/Commland, Dernel/Adminland y Trilobytes/Userland. Los anclajes y los nombres de demonio se detallan en el documento siguiente. El cuarto anillo no constituye una cuarta autoridad. [Formulación y límites](08-anillos-anclajes-arranque.md).
 
 ## Criterio de aceptación conceptual
 

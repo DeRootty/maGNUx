@@ -33,7 +33,7 @@ Especificación del autor: la máquina es raíz durante el arranque. R designa l
 | Dernel | RADMIN | DERADMIN | deradmintty |
 | Trilobytes | RALFA | Identidad orgánica por precisar | deralfatty (pregunta abierta) |
 
-RALFA es el estado user por defecto sin sesión humana y autoridad bajo la que se ejecutan los procesos desde Trilobytes, según el planteamiento del autor. Precisar su relación con credenciales particulares y sesiones humanas; no se establece DERALFA como cuarta identidad privilegiada. Se conserva Trilobytes como denominación editorial existente; variante Threelobytes pendiente. Las denominaciones COMM/ADMIN/Alfa anteriores se conservan como antecedentes y deben interpretarse con esta precisión, sin borrar historia.
+RALFA es el estado user por defecto sin sesión humana y autoridad bajo la que se ejecutan los procesos desde Trilobytes, según el planteamiento del autor. Precisar su relación con credenciales particulares y sesiones humanas; no se establece DERALFA como cuarta identidad privilegiada. Se conserva Trilobytes como denominación editorial existente; variante Threelobytes pendiente. Esta tabla conserva las denominaciones y preguntas del 11-12. **Rectificación del 24-12-2026:** los Metal Users y dominios vigentes son `root` (ROOT) / Rootland / `derootty`; `rcomm` (COMM) / Commland / `dercommtty`; `radmin` (ADMIN) / Adminland / `deradmintty`; Alfa / Userland / `derusertty`. La pregunta histórica sobre `deralfatty` queda superada como nombre de la terminal ordinaria. La relación R–DER y las acreditaciones humanas conservan su propio ámbito de investigación. [Constitución vigente](01-manifiesto.md#constitución-de-la-distribución-y-habilitación-de-dominios).
 
 ## 5. Conflicto y hélice
 

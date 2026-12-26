@@ -2,13 +2,13 @@
 
 > [Componentes](../README.md) · [Zalty OS](../../readme.md) · [maGNUx](../../../README.md)
 
-Espacio de desarrollo de la coherencia, representación y mediación de sesión. Su transparencia contractual no implica privilegios indiscriminados.
+Constitución de Alfa / Userland / `derusertty`. Espacio de desarrollo de la coherencia, representación y mediación de sesión. Su transparencia contractual no implica privilegios indiscriminados.
 
 **Estado:** espacio reservado para código fuente; sin implementación añadida en esta incorporación.
 
 ## Arranque de sesión, diagnóstico y retorno a ADMIN
 
-El servicio constitutivo **pid 01** abre la sesión ordinaria cuando puede representar con coherencia los estados, capacidades y límites que le han declarado ROOT, COMM y ADMIN. La representación y las comprobaciones básicas no requieren Alfa ni la habilitación de la intermediación. **Intermediar es una capacidad distinta del arranque**: requiere un mandato válido y delegaciones positivas, explícitas y vigentes de las tres autoridades. Una delegación ausente o denegada limita esa capacidad; no equivale por sí sola a un fallo de arranque.
+El servicio constitutivo **pid 01** abre la sesión ordinaria cuando puede representar con coherencia los estados, capacidades y límites que le han declarado ROOT, COMM y ADMIN. La representación y las comprobaciones básicas no requieren la IA Alfabeth ni la habilitación de la intermediación. **Intermediar es una capacidad distinta del arranque**: requiere un mandato válido y delegaciones positivas, explícitas y vigentes de las tres autoridades. Una delegación ausente o denegada limita esa capacidad; no equivale por sí sola a un fallo de arranque.
 
 | Resultado | Respuesta |
 | --- | --- |

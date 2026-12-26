@@ -42,13 +42,13 @@ La pregunta principal es: **¿puede un sistema comunitario de contratos, evidenc
 
 ## 3. Marco constitutivo de maGNUx
 
-La arquitectura de referencia conserva la secuencia conceptual **Kernel/ROOT → xGNUpeD/COMM → Dernel/ADMIN**, y habilita Trilobytes en arranque ordinario únicamente bajo las tres delegaciones positivas exigidas por el manifiesto [1]. La soberanía contributiva no se identifica con una supuesta potestad de ROOT para fijar precios o conceder pagos.
+La arquitectura de referencia distingue **kernel instrumental → xMETUpeD/ROOT/Rootland → xGNUpeD/COMM/Commland → Dernel/ADMIN/Adminland → Trilobytes/Alfa/Userland** [1]. La formulación inicial de esta propuesta vinculaba el arranque ordinario de Trilobytes a las tres delegaciones positivas; su alcance se contrasta separadamente en la auditoría AX-02, sin alterar aquí las condiciones de intermediación. La soberanía contributiva no se identifica con una supuesta potestad de ROOT para fijar precios o conceder pagos.
 
 En esta propuesta, la infraestructura económica sería **un conjunto de servicios y contratos de espacio de usuario**, separada del arranque crítico y del núcleo. Su integración se distribuiría así:
 
 | Entidad | Competencia propuesta y límites |
 |---|---|
-| ROOT / Kernel | Mecanismos nativos para proteger procesos, identidades, claves, almacenamiento y canales; **no determina precios ni adjudica fondos**. |
+| ROOT / xMETUpeD sobre el kernel | Contratos materiales y mecanismos nativos del kernel para proteger procesos, identidades, claves, almacenamiento y canales; **no determina precios ni adjudica fondos**. |
 | COMM / xGNUpeD | Intercambio de pruebas, contratos y notificaciones entre participantes autorizados; no equivale exclusivamente a conectividad de red. |
 | ADMIN / Dernel | Aplicación de las políticas locales de autorización y del marco contractual aceptado; no administra por sí mismo un fondo comunitario mundial. |
 | Trilobytes | Representación autorizada del usuario y ayuda para consultar, registrar o impugnar aportaciones dentro de un mandato explícito. |

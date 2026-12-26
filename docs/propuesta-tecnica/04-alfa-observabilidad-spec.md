@@ -51,7 +51,7 @@ La fuente viva debe permitir relacionar recursos con la función a la que contri
 | Campo | Función |
 |---|---|
 | Identidad de objeto y actividad | Identificador estable en su ciclo de vida; servicio, aplicación, sesión o carga. |
-| Dominio funcional | ROOT, COMM, Adminland, Userland o atribución compartida/indeterminada. |
+| Dominio funcional | Rootland, Commland, Adminland, Userland o atribución compartida/indeterminada. |
 | Competencias y contrato | Autoridades responsables, versión, vigencia y alcance; no un permiso implícito. |
 | Referencia material | Identificador de cgroup, proceso con identidad de arranque, socket, recurso o muestra; no dirección física obligatoria. |
 | Atribución | Exclusiva, compartida, estimada o indeterminada; método, unidad, intervalo y confianza. |

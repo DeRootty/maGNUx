@@ -80,7 +80,7 @@ El valor de esta propuesta frente a herramientas existentes es una pregunta expe
 
 Trilobytes **revela o renderiza la composición resultante de las capas interactuantes**. La expresión RAW no designa bytes sin procesar procedentes directamente de cada transistor, sino el **estado de máquina observable con su procedencia**, antes de que Alfa lo enriquezca mediante interpretación e inferencia. Esa representación puede incluir mediciones físicas, contadores, políticas, eventos y estados derivados; cada fuente debe distinguirse.
 
-La composición se forma progresivamente: ROOT proporciona el ecosistema primario; COMM/xGNUpeD levanta la distribución y habilita el Adminland; ADMIN/Dernel habilita el Userland. La sesión revelada por Trilobytes contiene tanto objetos primarios como los objetos emergentes de los estratos superiores, según contratos y capacidades. Habilitar un dominio no equivale a revelar una sesión.
+La composición se forma progresivamente: el kernel proporciona el ecosistema material; xMETUpeD constituye ROOT/Rootland; xGNUpeD constituye COMM/Commland y levanta la distribución; Dernel constituye ADMIN/Adminland y prepara las condiciones de licencia para Trilobytes, que constituye Alfa/Userland. La sesión revelada por Trilobytes contiene tanto objetos primarios como los objetos emergentes de los estratos superiores, según contratos y capacidades. Habilitar un dominio no equivale a revelar una sesión.
 
 Trilobytes no constituye por sí mismo los objetos de ROOT, COMM o ADMIN y no adquiere soberanía superior a esas autoridades. Los mecanismos autorizados de identidad, política y ejecución emiten sus decisiones; Trilobytes las representa, verifica su coherencia declarada cuando corresponda y comunica sus resultados. Su **intermediación facultada** conserva el requisito publicado de triple delegación positiva e independiente de ROOT, COMM y ADMIN, más mandato vigente. La decisión de autorizar no nace simplemente del renderizador.
 
@@ -124,7 +124,7 @@ Esta secuencia ilustra funciones, no un orden rígido de procesos; puede existir
 
 ## La identidad Alfa no sustituye al usuario humano
 
-La [Commonwealth del silicio](volumen-ii-commonwealth-del-silicio.md) conserva tres ámbitos de soberanía: **ROOT ↔ kernel**, **COMM ↔ xGNUpeD** y **ADMIN ↔ Dernel**. «ADMIN es a Dernel lo que ROOT es al kernel» describe competencias, no subordinación del kernel a Dernel.
+La [Commonwealth del silicio](volumen-ii-commonwealth-del-silicio.md) conserva el antecedente de tres ámbitos de soberanía. La constitución vigente distingue **ROOT ↔ xMETUpeD** (sobre el kernel instrumental), **COMM ↔ xGNUpeD** y **ADMIN ↔ Dernel**. Trilobytes constituye Alfa/Userland sin añadir una soberanía.
 
 En la **antesala ordinaria** solo se admite login de identidades humanas de usuario normal. Una identidad ordinaria puede tener reconocido el atributo de propietario del hardware. El propietario puede solicitar roles ROOT, ADMIN o COMM, incluso autorización persistente hasta revocación, y establecer delegaciones excepcionales a otros usuarios mediante una tabla de roles. Identidad, titularidad, rol y alcance de operación permanecen diferenciados.
 

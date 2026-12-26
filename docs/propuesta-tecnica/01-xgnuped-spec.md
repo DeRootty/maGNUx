@@ -5,7 +5,7 @@
 > [⬆ Subir a sección](README.md) · [📚 Índice docs](../README.md) · [🏠 Inicio](../../README.md)
 
 **Estado:** Borrador técnico v0.2, delimitación constitutiva revisada 07-12-2026  
-**Ámbito constitutivo:** COMM (sobre recursos de ROOT)  
+**Ámbito constitutivo:** `rcomm` (COMM) / Commland / `dercommtty` (sobre recursos de ROOT)  
 **Precedencia:** después de xMETUpeD y su semiosis mínima comprobada, antes del Dernel  
 **Implementación inicial histórica:** ensayo HostID v0.1 en initramfs; no equivale a guped 01  
 
@@ -24,7 +24,7 @@ xGNUpeD es el estrato COMM que constituye la identidad sistémica y levanta la d
 | Identidad distributiva, asociativa, conmutativa y comunicativa | Articula información material y distributiva con procedencia y contrato; no inventa la identidad física ni autoriza recursos ROOT. |
 | Levantamiento de la distribución | Opera sobre recursos legítimos de ROOT y las compatibilidades declaradas en /LoaD/; conmutación inicialmente inactiva en Zalackware. |
 | Demonios de negociación | COMM los levanta con las condiciones iniciales necesarias sin depender circularmente de Dernel; ADMIN los configura después. |
-| Habilitación de Adminland | Comprueba sus precondiciones y entrega identidad y condiciones a Dernel; no concede licencia ADMIN. |
+| Preparación del paso a ADMIN | Comprueba las precondiciones y entrega identidad y condiciones a Dernel; no constituye Adminland ni concede licencia ADMIN. |
 | Mantenimiento y retención | Si guped 01 falla, usa mantenimiento COMM si disponible; de otro modo xMETUpeD retiene el paso. La actividad no concede competencia; la invocación queda sometida a contrato. |
 
 Criterios candidatos: guped 01 debe iniciar sin Dernel cuando ROOT ha acreditado sus precondiciones; distinguir datos desconocidos de declaraciones verificadas, negociar dentro de su competencia y comprobar el rechazo de acciones no autorizadas. Debe conservar evidencia de fallos y no bloquear el mantenimiento ROOT. Véanse [anillos y anclajes](../arquitectura/08-anillos-anclajes-arranque.md) y [acreditación Zalackware R2](../../zalty/zalackware/acreditacion.md). Estas condiciones no acreditan implementación.
@@ -42,7 +42,7 @@ generada o leída durante initramfs
 antes de entregar control al sistema raíz ordinario.
 ```
 
-La especificación no intenta cerrar todo xGNUpeD. Define el subconjunto mínimo que puede probarse ahora. La arquitectura objetivo le atribuye el levantamiento de la distribución y la habilitación del Adminland para Dernel. HostID es un ensayo parcial de identidad, no una implementación de esa habilitación ni del dominio COMM completo. El espacio de usuario temprano de initramfs no equivale al Userland definitivo de maGNUx.
+La especificación no intenta cerrar todo xGNUpeD. Define el subconjunto mínimo que puede probarse ahora. La arquitectura objetivo le atribuye el levantamiento de la distribución y la constitución de Commland, preparando el paso a Dernel. HostID es un ensayo parcial de identidad, no una implementación del dominio COMM completo. El espacio de usuario temprano de initramfs no equivale al Userland definitivo de maGNUx.
 
 ---
 

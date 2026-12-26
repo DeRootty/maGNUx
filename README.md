@@ -100,7 +100,7 @@ La numeración es editorial y local a cada índice. Las ampliaciones temáticas 
 ## Nueva base constitutiva: Commonwealth del silicio
 
 - [Volumen I — Roma, Britania y Commonwealth](docs/manifesto/volumen-i-britania-roma-commonwealth.md): historia de los dominios imperiales y su evolución.
-- [Volumen II — Commonwealth del silicio](docs/manifesto/volumen-ii-commonwealth-del-silicio.md): continuidad histórica aplicada a maGNUx; ROOT/kernel, COMM/xGNUpeD, ADMIN/Dernel, modos de mantenimiento y Trilobytes en el arranque ordinario.
+- [Volumen II — Commonwealth del silicio](docs/manifesto/volumen-ii-commonwealth-del-silicio.md): continuidad histórica aplicada a maGNUx; antecedente del reparto de autoridades, mantenimiento y Trilobytes. Véase la [constitución vigente de los cuatro dominios](docs/manifesto/01-manifiesto.md#constitución-de-la-distribución-y-habilitación-de-dominios).
 
 - [Artículo académico — Reciprocidad económica y soberanía contributiva](docs/manifesto/03-reciprocidad-economica-computacional.md): registro verificable, evaluación asistida por IA y financiación del mantenimiento del software libre.
 

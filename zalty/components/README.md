@@ -6,10 +6,10 @@ Espacios reservados para el código de los componentes de Zalty OS. maGNUx decla
 
 | Componente | Ámbito | Estado | Superficies iniciales |
 |---|---|---|---|
-| [xMETUpeD](xMETUpeD/README.md) | ROOT, interfaz del kernel | Documentación, sin implementación | [ROOT](xMETUpeD/superficies/README.md) |
-| [xGNUpeD](xGNUpeD/README.md) | COMM | Documentación, sin implementación | [COMM](xGNUpeD/superficies/README.md) |
-| [Dernel](Dernel/README.md) | ADMIN | Documentación, sin implementación | [ADMIN](Dernel/superficies/README.md) |
-| [Trilobytes](Trilobytes/README.md) | Representación y coherencia de sesión | Documentación, sin implementación | [Sesión](Trilobytes/superficies/README.md) |
+| [xMETUpeD](xMETUpeD/README.md) | ROOT / Rootland / `derootty` | Documentación, sin implementación | [ROOT](xMETUpeD/superficies/README.md) |
+| [xGNUpeD](xGNUpeD/README.md) | COMM / Commland / `dercommtty` | Documentación, sin implementación | [COMM](xGNUpeD/superficies/README.md) |
+| [Dernel](Dernel/README.md) | ADMIN / Adminland / `deradmintty` | Documentación, sin implementación | [ADMIN](Dernel/superficies/README.md) |
+| [Trilobytes](Trilobytes/README.md) | Alfa / Userland / `derusertty` | Documentación, sin implementación | [Sesión](Trilobytes/superficies/README.md) |
 
 La nomenclatura constitutiva actual es xMETUpeD/xuped 01, xGNUpeD/guped 01, Dernel/duped 01 y Trilobytes/pid 01. Véase [programa de reingeniería de la inicialización](../reingenieria/README.md).
 

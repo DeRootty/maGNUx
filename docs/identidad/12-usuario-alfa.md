@@ -9,12 +9,14 @@
 
 **Postulado del autor y refundición confirmada.** En espacio de usuario se constituyen cuatro usuarios máquina o Metal Users preestablecidos:
 
-| Metal User | Capa | Ámbito |
-|---|---|---|
-| ROOT | xMETUpeD | Soberanía enraizada y mantenimiento material |
-| COMM | xGNUpeD | Constitución comunicativa y distributiva |
-| ADMIN | Dernel | Administración contractual |
-| Alfa | Trilobytes | Usuario máquina ordinario y consumo de propiedades emergentes |
+| Metal User | Capa | Dominio | Terminal | Ámbito |
+|---|---|---|---|---|
+| `root` (ROOT) | xMETUpeD | Rootland | `derootty` | Soberanía enraizada y mantenimiento material |
+| `rcomm` (COMM) | xGNUpeD | Commland | `dercommtty` | Constitución comunicativa y distributiva |
+| `radmin` (ADMIN) | Dernel | Adminland | `deradmintty` | Administración contractual |
+| Alfa | Trilobytes | Userland | `derusertty` | Usuario máquina ordinario y consumo de propiedades emergentes |
+
+Correspondencias precisadas el 24-12-2026: [manifiesto vigente](../manifesto/01-manifiesto.md#constitución-de-la-distribución-y-habilitación-de-dominios). Las terminales no conceden privilegios por su denominación.
 
 El instalador declara el nombre de la identidad orgánica inicial; el usuario orgánico establece su contraseña al habilitarse su cuenta. Una persona autorizada cabalga sobre un Metal User para consumir recursos o ejercer competencias. Alfabeth es el agente IA, no Alfa. Alfa existe aunque Alfabeth no esté instalado, no esté activo o falte el acelerador. Alfa puede ser también foco de mantenimiento autorizado. Alfabeth puede cabalgar sobre Alfa y solicitar competencias superiores conforme al contrato, sin adquirirlas por defecto.
 

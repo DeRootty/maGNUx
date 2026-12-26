@@ -10,7 +10,7 @@
 
 ## En pocas palabras
 
-**Dernel** es la capa que, desde el **Adminland habilitado por xGNUpeD**, convierte la identidad estructural del Host en **licencia operativa** para el Guest y habilita el **Userland**. ADMIN es su autoridad propia dentro de ese contrato; el usuario ordinario no hereda esa autoridad.
+**Dernel** constituye **Adminland** y capacita a `radmin` (ADMIN; terminal `deradmintty`) a partir de las condiciones preparadas por xGNUpeD. Convierte la identidad estructural del Host en **licencia operativa** para el Guest y prepara las condiciones de Userland, cuya constitución corresponde a Trilobytes. ADMIN es su autoridad propia dentro de ese contrato; el usuario ordinario no hereda esa autoridad.
 
 No sustituye al kernel. No es un init completo. No es simplemente un gestor de servicios.
 
@@ -82,11 +82,13 @@ Media entre:
 
 ```text
 Host estructural
-(kernel + xGNUpeD + identidad temprana)
+(kernel instrumental + xMETUpeD/Rootland + xGNUpeD/Commland)
         ↓
 Adminland (Dernel / ADMIN)
         ↓ licencia operativa
-Userland / Guest operativo
+Trilobytes / Alfa / Userland
+        ↓
+Guest operativo
 (entorno de usuario, servicios y sesión)
 ```
 
@@ -248,9 +250,10 @@ arranque + supervisión + sesión + política + operación
 Dernel propone separar:
 
 ```text
-identidad y Adminland → xGNUpeD
-licencia y Userland   → Dernel
-revelado de sesión    → Trilobytes
+fundamento semiótico / Rootland → xMETUpeD
+identidad distributiva / Commland → xGNUpeD
+licencia / Adminland → Dernel
+constitución de Userland y revelado de sesión → Trilobytes
 servicios concretos → init/supervisor compatible
 ```
 
@@ -334,7 +337,7 @@ Trilobytes
 
 ## Relación con Root
 
-Dernel root (`droot`) forma parte de la composición de autoridad raíz descrita en maGNUx:
+Como antecedente conceptual de la distribución de competencias (no como denominación vigente de los cuatro dominios), Dernel root (`droot`) forma parte de la composición de autoridad raíz descrita en maGNUx:
 
 ```text
 hroot + croot + droot = root
@@ -353,17 +356,17 @@ La raíz completa emerge cuando esos dominios se coordinan.
 ## Secuencia conceptual
 
 ```text
-Kernel
+Kernel (instrumento material)
   ↓
-xGNUpeD
+xMETUpeD / ROOT / Rootland
   ↓
-Adminland habilitado
+xGNUpeD / COMM / Commland
   ↓
-Dernel run time / ADMIN
+Dernel run time / ADMIN / Adminland
   ↓
-Dernel guest: licencia y habilitación Userland
+Dernel guest: licencia y condiciones de entrada
   ↓
-Trilobytes
+Trilobytes / Alfa / Userland
   ↓
 Logon
   ↓
@@ -376,7 +379,7 @@ Sesión operativa
 
 ## ADMIN, delegación y mandato de intermediación
 
-Se propone expresar la relación funcional como **ADMIN es a Dernel lo que ROOT es al Kernel**. ADMIN ejerce la máxima autoridad administrativa **dentro del contrato Dernel**, no sobre la soberanía de ROOT.
+Se propone expresar la relación funcional como **ADMIN es a Dernel lo que ROOT es a xMETUpeD** (el kernel es el instrumento material, no la autoridad semiótica). ADMIN ejerce la máxima autoridad administrativa **dentro del contrato Dernel**, no sobre la soberanía de ROOT.
 
 Dernel sigue traduciendo identidad del Host en **licencia operativa del Guest**. Esa licencia no debe confundirse con la eventual **delegación positiva de ADMIN a Trilobytes** para que pueda ejercer intermediación. Son decisiones relacionadas, pero distintas:
 

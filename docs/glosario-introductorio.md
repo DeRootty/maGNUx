@@ -9,10 +9,10 @@ Guía de una página para lectores de Linux. Las analogías orientan; no estable
 | Metal / Host ID | Fundamento material e identidad constitutiva del host; primer contrato. | machine-id, inventario hardware: no acreditan por sí solos soberanía. |
 | Identidad, autoridad, competencia | Quién actúa, quién legitima y qué puede ejercer. | UID, credenciales, capabilities y LSM son mecanismos, no equivalentes completos. |
 | Contrato / semiosis | Relacionar identidad, acción autorizada, reacción y significado verificable. | Políticas, interfaces y auditoría; declarar no equivale a hacer cumplir. |
-| ROOT / xMETUpeD | Interfaz basal de gobierno y mantenimiento del metal. | Init temprano y servicios de mantenimiento; no equivale al kernel ni a UID 0. |
-| COMM / xGNUpeD | Constitución y coordinación comunicativa entre entidades. | IPC, gestores de servicios y redes; no es solo un bus. |
-| ADMIN / Dernel | Administración contractual y habilitación del userland. | Gestores de políticas y servicios; no es otro kernel acreditado. |
-| Trilobytes | Composición coherente y mediación de sesión bajo delegaciones. | Login, sesión y mediación de escritorio; no constituye una cuarta autoridad soberana. |
+| ROOT / xMETUpeD | Constituye `root` en Rootland (`derootty`); gobierno semiótico y mantenimiento del metal. | Init temprano y servicios de mantenimiento; no equivale al kernel ni a UID 0. |
+| COMM / xGNUpeD | Constituye `rcomm` en Commland (`dercommtty`); identidad y coordinación distributiva y comunicativa. | IPC, gestores de servicios y redes; no es solo un bus. |
+| ADMIN / Dernel | Constituye `radmin` en Adminland (`deradmintty`); administración, licencias y preparación de Userland. | Gestores de políticas y servicios; no es otro kernel acreditado. |
+| Trilobytes | Constituye Alfa en Userland (`derusertty`); revelado coherente y mediación condicionada de sesión. | Login, sesión y mediación de escritorio; no constituye una cuarta autoridad soberana. |
 | Alfa / Alfabeth | Alfa: identidad máquina ordinaria; Alfabeth: IA sistémica delegada, según las precisiones vigentes. | Cuenta de servicio y agente son analogías parciales, no equivalencias. |
 | Anillos lógicos | Estratos de constitución y operación. | No son CPL físicos ni PIDs de Linux. |
 | Hélice | Continuidad mediante acciones, reacciones, evidencia y revisión. | Realimentación y auditoría; no garantiza mejora automática. |

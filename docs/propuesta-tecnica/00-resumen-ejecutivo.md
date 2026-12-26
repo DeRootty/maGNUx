@@ -25,29 +25,29 @@ El kernel reconoce y arbitra recursos materiales. Se propone que xMETUpeD interp
 ```text
 firmware / bootloader
   ↓
-kernel Linux — fundamento material ROOT
+kernel Linux — instrumento material
   ↓
-anillo 0 — xMETUpeD / xuped 01 — ROOT
+anillo 0 — xMETUpeD / xuped 01 — root (ROOT) / Rootland
   semiosis mínima, mantenimiento y verificación material
   ↓ condición de ROOT comprobada
-anillo 1 — xGNUpeD / guped 01 — COMM
+anillo 1 — xGNUpeD / guped 01 — rcomm (COMM) / Commland
   identidad sistémica, distribución y demonios de negociación
-  ↓ Adminland habilitado
-anillo 2 — Dernel / duped 01 — ADMIN
+  ↓ condiciones distributivas comprobadas
+anillo 2 — Dernel / duped 01 — radmin (ADMIN) / Adminland
   configuración, licencia y límites de operación
-  ↓ Userland habilitado
-anillo 3 — Trilobytes / pid 01
+  ↓ condiciones de licencia comprobadas
+anillo 3 — Trilobytes / pid 01 — Alfa / Userland
   representación, coherencia y sesión ordinaria
 ```
 
 La secuencia representa dependencias constitutivas y no un árbol de procesos ni los anillos físicos x86. Cada estrato permanece operativo en su competencia. Los nombres de demonio no son PID Linux. En el piloto puede conservarse SysVinit como PID 1; la asignación futura se decidirá mediante evidencia. Un demonio activo no concede competencia: la invocación se somete a su contrato y puede ser denegada.
 
-| Anillo | Componente | Responsabilidad | Mantenimiento previsto |
+| Anillo | Componente y dominio | Responsabilidad | Terminal prevista |
 |---:|---|---|---|
-| 0 | [xMETUpeD](../../zalty/components/xMETUpeD/README.md), xuped 01 | Semiosis mínima del fundamento ROOT, lectura de contratos, operación material autorizada y verificación; habilita el paso a COMM. | `derootty.bin` (`/#`) |
-| 1 | [xGNUpeD](01-xgnuped-spec.md), guped 01 | Constituye la identidad distributiva, asociativa, conmutativa y comunicativa sobre ROOT; levanta la distribución y los demonios de negociación; habilita Adminland. | `dercommtty.bin` (`/&`) |
-| 2 | [Dernel](02-dernel-spec.md), duped 01 | Configura los demonios levantados por COMM, gobierna licencia y política administrativa; habilita Userland. | `deradmintty.bin` (`/>`), entorno xSYSUpeD |
-| 3 | [Trilobytes](03-trilobytes-mediacion-spec.md), pid 01 | Representa la composición de los estratos, verifica coherencia y revela la sesión; intermedia solo con mandato y triple delegación positiva. | Sesión ordinaria `/$` o panel básico |
+| 0 | [xMETUpeD](../../zalty/components/xMETUpeD/README.md), xuped 01 · `root` / Rootland | Constitución de ROOT, lectura de contratos, operación material autorizada y verificación; habilita el paso a COMM. | `derootty` (`derootty.bin`, `/#`) |
+| 1 | [xGNUpeD](01-xgnuped-spec.md), guped 01 · `rcomm` / Commland | Constituye COMM y la identidad distributiva, asociativa, conmutativa y comunicativa sobre ROOT; levanta la distribución y los demonios de negociación; prepara las condiciones de Adminland. | `dercommtty` (`dercommtty.bin`, `/&`) |
+| 2 | [Dernel](02-dernel-spec.md), duped 01 · `radmin` / Adminland | Constituye ADMIN; configura los demonios levantados por COMM, gobierna licencia y política administrativa; prepara las condiciones contractuales de Userland. | `deradmintty` (`deradmintty.bin`, `/>`), entorno xSYSUpeD |
+| 3 | [Trilobytes](03-trilobytes-mediacion-spec.md), pid 01 · Alfa / Userland | Constituye el dominio ordinario; representa la composición de los estratos, verifica coherencia y revela la sesión; intermedia solo con mandato y triple delegación positiva. | `derusertty`: sesión ordinaria `/$` o panel básico |
 
 Las tres autoridades son ROOT, COMM y ADMIN. Trilobytes no es una cuarta soberanía; Alfa/Alfabeth tampoco constituye un quinto anillo. Véanse [anillos y anclajes](../arquitectura/08-anillos-anclajes-arranque.md) y [transversalidad](../arquitectura/09-transversalidad-semiotica.md).
 
@@ -93,9 +93,9 @@ No se cambia aquí el código, el ABI, los criterios históricos de HostID v0.1 
 |---|---|---|
 | Semilla | Linux vanilla, SysVinit y login TTY reproducible. | Pendiente de evidencia del perfil real. |
 | R1 | xMETUpeD / xuped 01: semiosis mínima y mantenimiento ROOT independiente; [Zortage / xuped 02](../../zalty/components/xMETUpeD/zortage/README.md) como primer consumidor. | Propuesta y criterios de prueba. |
-| R2 | xGNUpeD / guped 01: identidad y levantamiento distributivo, contrato inicial sin Dernel, negociación y habilitación de Adminland. [Zryptage / guped 02](../../zalty/components/xGNUpeD/zryptage/README.md), nombre de trabajo. | Propuesta; conmutación inicialmente inactiva. |
-| R3 | Dernel / duped 01: política ADMIN y configuración de demonios, sin absorber ROOT/COMM. [Zamework / duped 02](../../zalty/components/Dernel/zamework/README.md), nombre de trabajo. | Propuesta. |
-| R4 | Trilobytes / pid 01: sesión, representación y mediación condicionada. | Propuesta. |
+| R2 | xGNUpeD / guped 01: identidad y levantamiento distributivo, contrato inicial sin Dernel, negociación y constitución de Commland; preparación del paso a Dernel. [Zryptage / guped 02](../../zalty/components/xGNUpeD/zryptage/README.md), nombre de trabajo. | Propuesta; conmutación inicialmente inactiva. |
+| R3 | Dernel / duped 01: constitución de Adminland, política ADMIN y configuración de demonios, sin absorber ROOT/COMM. [Zamework / duped 02](../../zalty/components/Dernel/zamework/README.md), nombre de trabajo. | Propuesta. |
+| R4 | Trilobytes / pid 01: constitución de Alfa/Userland, sesión, representación y mediación condicionada. | Propuesta. |
 | Horizonte | Alfa, seL4, aceleradores, SEMIX y hardware especializado. | Investigación; no requisito para acreditar R1. |
 
 ## Entregables y navegación

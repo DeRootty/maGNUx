@@ -34,10 +34,11 @@ Una interfaz común con adaptadores específicos es una posibilidad de ingenier�
 La meta es arrancar Zalty, iniciar sesión como usuario ordinario, solicitar una delegación temporal COMM, conmutar de filosofía comunitaria y continuar utilizando el sistema sin nuevo login ni reinicio del kernel.
 
 ~~~text
-Arranque → kernel / ROOT
-         → xGNUpeD / COMM, contexto distributivo A
-         → Adminland → Dernel / ADMIN → Userland
-         → Trilobytes (o Alfa activo) → sesión ordinaria
+Arranque → kernel (instrumento)
+         → xMETUpeD / ROOT / Rootland
+         → xGNUpeD / COMM / Commland, contexto distributivo A
+         → Dernel / ADMIN / Adminland
+         → Trilobytes / Alfa / Userland → sesión ordinaria
          → solicitud de COMM → autorización acotada
          → transición A → B → revocación del contexto excepcional
          → misma sesión, comprobaciones y evidencia de continuidad

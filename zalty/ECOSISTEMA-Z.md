@@ -40,10 +40,10 @@ La compatibilidad requiere expresar los cuatro pasos semióticos constitutivos m
 
 | Anillo lógico | Interfaz | Demonio constitutivo | Ámbito |
 |---|---|---|---|
-| 0 | xMETUpeD | xuped 01 | ROOT / material |
-| 1 | xGNUpeD | guped 01 | COMM / distributivo |
-| 2 | Dernel | duped 01 | ADMIN / administrativo |
-| 3 | Trilobytes | pid 01 | Usuario / representación |
+| 0 | xMETUpeD | xuped 01 | ROOT / Rootland (material) |
+| 1 | xGNUpeD | guped 01 | COMM / Commland (distributivo) |
+| 2 | Dernel | duped 01 | ADMIN / Adminland (administrativo) |
+| 3 | Trilobytes | pid 01 | Alfa / Userland (representación) |
 
 La mera existencia de esos nombres no demuestra conformidad. Deben acreditarse las propiedades, competencias, comportamientos y relaciones contractuales correspondientes. Los identificadores son semióticos y no equivalen automáticamente a PID numéricos de Linux.
 

@@ -6,6 +6,8 @@
 
 ---
 
+**Nota de lectura (24-12-2026):** este documento conserva la descomposición histórica de la raíz en competencias (`hroot`, `croot`, `droot`). No debe confundirse con el Metal User `root` (ROOT), constituido por xMETUpeD en Rootland, ni con las otras identidades constitutivas `rcomm` (COMM), `radmin` (ADMIN) y Alfa. La [constitución vigente](../manifesto/01-manifiesto.md#constitución-de-la-distribución-y-habilitación-de-dominios) distingue cuatro dominios funcionales y tres autoridades soberanas, sin convertir sus competencias en una cuenta única.
+
 ## En pocas palabras
 
 En maGNUx, `root` no es solo el superusuario. Es la convergencia de varios dominios de autoridad que, coordinados, permiten que el sistema exista, comunique, administre y opere.

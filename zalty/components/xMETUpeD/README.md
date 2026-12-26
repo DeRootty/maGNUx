@@ -2,7 +2,7 @@
 
 > [Componentes](../README.md) · [Zalty OS](../../readme.md) · [maGNUx](../../../README.md)
 
-Interfaz del ámbito ROOT en la arquitectura maGNUx. No equivale por sí misma al kernel ni implica modificarlo.
+Capa constitutiva de `root` (ROOT) / Rootland / `derootty` sobre el kernel instrumental. No equivale al kernel ni implica modificarlo.
 
 El servicio constitutivo propio de xMETUpeD es xuped 01. SysVinit es la primera referencia de reingeniería, junto con otros sistemas init; véase el [programa común](../../reingenieria/README.md).
 

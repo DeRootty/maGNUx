@@ -19,13 +19,13 @@ Asocia:
 - la comunidad o linaje del sistema;
 - y el lenguaje base con el que el Dernel podrá comunicarse con el kernel.
 
-Su fundamento previo es [xMETUpeD / xuped 01](../../zalty/components/xMETUpeD/README.md): semiosis mínima de ROOT sobre el kernel. xGNUpeD consume ese fundamento y constituye la identidad sistémica de COMM; no lo sustituye ni asume su autoridad material.
+Su fundamento previo es [xMETUpeD / xuped 01](../../zalty/components/xMETUpeD/README.md): semiosis mínima de ROOT sobre el kernel. xGNUpeD consume ese fundamento y constituye `rcomm` (COMM) en Commland, con terminal `dercommtty`; no lo sustituye ni asume su autoridad material.
 
-No es reducible a un `init` ni a un reemplazo de systemd. Es la **finalización semiótica de la carga del kernel** y el levantamiento constitutivo de la distribución: además de declarar identidad, compone recursos y objetos funcionales bajo COMM para habilitar el Adminland.
+No es reducible a un `init` ni a un reemplazo de systemd. Es el **levantamiento constitutivo de la distribución** sobre la semiosis material ya establecida por xMETUpeD: además de declarar identidad, compone recursos y objetos funcionales bajo COMM para preparar las condiciones de constitución de Adminland por Dernel.
 
 ### Significado de xGNUpeD
 
-La **x** remite a la familia Unix/Linux; **GNU** representa la operativa administrativa y de usuario; **peD**, unido a la U de GNU (**UpeD**), expresa el cometido de levantar una distribución sobre el núcleo Linux. La U compartida enlaza el entorno GNU con su constitución funcional. No atribuye a xGNUpeD la autoridad ADMIN: prepara el dominio en el que Dernel la ejercerá.
+La **x** remite a la familia Unix/Linux; **GNU** representa la operativa administrativa y de usuario; **peD**, unido a la U de GNU (**UpeD**), expresa el cometido de levantar una distribución sobre el núcleo Linux. La U compartida enlaza el entorno GNU con su constitución funcional. No atribuye a xGNUpeD la autoridad ADMIN: prepara las condiciones para que Dernel constituya el dominio en el que la ejercerá.
 
 ---
 
@@ -314,7 +314,7 @@ xGNUpeD se sitúa antes en la pregunta:
 ¿qué tiene que quedar declarado para que ese sistema pueda existir con identidad propia?
 ```
 
-Por eso la comparación con systemd es razonable, pero xGNUpeD es más que un gestor de arranque y servicios: constituye la distribución y habilita el Adminland. Dernel habilita después el Userland; Trilobytes revela la sesión. En Linux real no existe un PID 0 de userland; el eventual proceso init (PID 1), supervisor o gestor de servicios pertenece al diseño técnico, que puede reutilizar mecanismos existentes.
+Por eso la comparación con systemd es razonable, pero xGNUpeD es más que un gestor de arranque y servicios: constituye la distribución y Commland. Dernel constituye Adminland y concede las licencias pertinentes; Trilobytes constituye Userland y revela la sesión. En Linux real no existe un PID 0 de userland; el eventual proceso init (PID 1), supervisor o gestor de servicios pertenece al diseño técnico, que puede reutilizar mecanismos existentes.
 
 ---
 
@@ -354,9 +354,10 @@ El Dernel necesita saber sobre qué host concede licencia operativa.
 No puede conceder licencia sobre una máquina abstracta. Necesita una identidad de base:
 
 ```text
-xGNUpeD declara identidad, levanta la distribución y habilita Adminland.
-Dernel ejerce ADMIN, concede licencia y habilita Userland.
-Trilobytes verifica coherencia y revela la sesión.
+xMETUpeD constituye ROOT y Rootland sobre el kernel.
+xGNUpeD constituye COMM y Commland y levanta la distribución.
+Dernel constituye ADMIN y Adminland; concede licencia operativa.
+Trilobytes constituye Alfa y Userland, verifica y revela la sesión.
 ```
 
 Sin xGNUpeD, el Dernel sería una autoridad sin sujeto claro.
@@ -366,24 +367,20 @@ Sin xGNUpeD, el Dernel sería una autoridad sin sujeto claro.
 ## Secuencia de identidad
 
 ```text
-Kernel
-  └── xMETUpeD / xuped 01: fundamento ROOT
+Kernel (instrumento material)
+  └── xMETUpeD / xuped 01 / ROOT / Rootland
        ↓
-      xGNUpeD / guped 01
+      xGNUpeD / guped 01 / COMM / Commland
         ├── identidad distributiva
         ├── identidad asociativa
         ├── identidad conmutativa
         └── identidad comunicativa
               ↓
-            Adminland
+            Dernel / ADMIN / Adminland
+              ↓ licencia operativa
+            Trilobytes / Alfa / Userland
               ↓
-            Dernel / ADMIN
-              ↓
-            Userland
-              ↓
-          Trilobytes
-              ↓
-        Sesión de usuario
+            Sesión de usuario
 ```
 
 ---

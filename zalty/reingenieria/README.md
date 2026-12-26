@@ -14,10 +14,10 @@ No se afirma que toda función de esos proyectos sea pertinente ni que deba copi
 
 | Paso / anillo lógico | Interfaz | Demonio constitutivo | Naturaleza |
 |---|---|---|---|
-| 0 | xMETUpeD | xuped 01 | Material / ROOT |
-| 1 | xGNUpeD | guped 01 | Distributiva / COMM |
-| 2 | Dernel | duped 01 | Administrativa / ADMIN |
-| 3 | Trilobytes | pid 01 | Usuario y representación |
+| 0 | xMETUpeD | xuped 01 | ROOT / Rootland |
+| 1 | xGNUpeD | guped 01 | COMM / Commland |
+| 2 | Dernel | duped 01 | ADMIN / Adminland |
+| 3 | Trilobytes | pid 01 | Alfa / Userland |
 
 En funcionamiento ordinario plenamente constituido, los cuatro servicios deberán permanecer vivos en RAM y ser observables y auditables. Se distingue el servicio propio de cada estrato del interlocutor que consume sus capacidades. Esta nomenclatura sustituye las asociaciones anteriores que adscribían xuped 01 a COMM o duped 01 al servicio propio de xGNUpeD. Los tres contratos de transparencia de Trilobytes conservan su independencia; no se presupone que nombres de demonios equivalgan a nombres de lobbies, sockets o identificadores numéricos de procesos.
 

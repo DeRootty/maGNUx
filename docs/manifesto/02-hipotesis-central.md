@@ -280,12 +280,12 @@ Un sistema maGNUx debería poder responder, como mínimo:
 | Pregunta | Capa que empieza a responder |
 |---|---|
 | ¿Qué arranca? | bootloader, kernel, initramfs. |
-| ¿Desde dónde se legitima? | contrato OS, init_ID, xGNUpeD. |
-| ¿Qué identidad tiene? | xGNUpeD. |
-| ¿Qué autoridad concede operación? | Dernel. |
+| ¿Desde dónde se legitima? | xMETUpeD / ROOT / Rootland sobre el instrumento Linux, mediante contratos comprobados. |
+| ¿Qué identidad material y distributiva tiene? | xMETUpeD establece el fundamento material semiótico; xGNUpeD constituye COMM/Commland e identidad distributiva. |
+| ¿Qué autoridad concede licencia operativa? | Dernel / ADMIN / Adminland. |
 | ¿Qué coherencia se revela en la sesión? | Trilobytes. |
 | ¿Qué comunica estados y eventos? | COMM / Kommu. |
-| ¿Qué usa el usuario? | Userland / Guest habilitado por Dernel. |
+| ¿Qué usa el usuario? | Userland / Guest constituido por Trilobytes, bajo las licencias y demás condiciones aplicables. |
 | ¿A qué actividad contribuye un recurso y quién puede gobernarlo? | Referencias semióticas, contratos y evidencia de ROOT, COMM y ADMIN. |
 | ¿Qué amenaza la continuidad y cómo se contrasta? | Alfa, cuando esté disponible y autorizado, con verificaciones independientes. |
 
@@ -323,14 +323,14 @@ kernel + init + servicios + sesión
 hacia:
 
 ```text
-ROOT + COMM + ADMIN
-con identidad temprana,
-contrato operativo,
-licencia Dernel
-y coherencia Trilobytes.
+kernel como instrumento
+→ xMETUpeD / ROOT / Rootland
+→ xGNUpeD / COMM / Commland
+→ Dernel / ADMIN / Adminland
+→ Trilobytes / Alfa / Userland
 ```
 
-Ese es el punto de partida del resto de la documentación. La habilitación del Adminland y del Userland permite distinguir entre las capacidades que un servicio ofrece y las actividades que las consumen. El contrato de continuidad deberá conservar esa distinción incluso cuando ambas utilicen un mismo proceso, espacio de memoria o canal de comunicación.
+Ese es el punto de partida del resto de la documentación. La constitución diferenciada de Adminland por Dernel y Userland por Trilobytes permite distinguir entre las capacidades que un servicio ofrece y las actividades que las consumen. El contrato de continuidad deberá conservar esa distinción incluso cuando ambas utilicen un mismo proceso, espacio de memoria o canal de comunicación.
 
 Se postula un direccionamiento semiótico que relacione identidad funcional, finalidad, procedencia material, competencia, contrato y estado de los recursos. La atribución no se confunde con la asignación física ni sustituye los mecanismos de control de acceso. Una consecuencia verificable de la hipótesis sería que el sistema pudiera explicar con mayor precisión qué actividad origina un consumo o una anomalía y a qué autoridad corresponde resolverla, sin degradar el aislamiento ni exceder su presupuesto de recursos. Véanse [los estratos](../arquitectura/03-estratos.md) y [la continuidad de Alfa](04-helice-alfa-continuidad.md).
 

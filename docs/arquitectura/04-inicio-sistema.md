@@ -342,26 +342,22 @@ metal / firmware
   ↓
 bootloader
   ↓
-kernel Linux
+kernel Linux: instrumento material
   ↓
-xMETUpeD / xuped 01: semiosis mínima ROOT
+xMETUpeD / xuped 01: root (ROOT) · Rootland · derootty
   ↓
-xGNUpeD / guped 01 (COMM): identidad y levantamiento de la distribución
+xGNUpeD / guped 01: rcomm (COMM) · Commland · dercommtty
   ↓
-Adminland habilitado
+Dernel / duped 01: radmin (ADMIN) · Adminland · deradmintty
   ↓
-Dernel / duped 01 (ADMIN): licencia operativa
-  ↓
-Userland habilitado
-  ↓
-Trilobytes / pid 01: revelado de la sesión
+Trilobytes / pid 01: Alfa · Userland · derusertty; revelado de la sesión
   ↓
 operación ordinaria de usuario
 ```
 
 ---
 
-La secuencia expresa dependencias constitutivas, no una asignación de PID ni un orden obligatorio de todos los hilos. En Linux convencional PID 0 corresponde a tareas del kernel y PID 1 a init. En maGNUx, xGNUpeD no se identifica con un PID 0 de usuario inexistente; su cometido es levantar la distribución antes de habilitar el Adminland. Trilobytes se aproxima funcionalmente al umbral inaugural de PID 1, sin que ello obligue a sustituir init ni a asumir todas sus responsabilidades.
+La secuencia expresa dependencias constitutivas, no una asignación de PID ni un orden obligatorio de todos los hilos. En Linux convencional PID 0 corresponde a tareas del kernel y PID 1 a init. En maGNUx, xGNUpeD no se identifica con un PID 0 de usuario inexistente; su cometido es constituir Commland y levantar la distribución, preparando las condiciones para que Dernel constituya Adminland. Dernel prepara a su vez las condiciones contractuales para Trilobytes, sin constituir Userland en su lugar. Trilobytes se aproxima funcionalmente al umbral inaugural de PID 1, sin que ello obligue a sustituir init ni a asumir todas sus responsabilidades.
 
 El initramfs, que ya es espacio de usuario temprano en sentido técnico Linux, permite ensayar etapas de esta constitución antes del Userland definitivo de maGNUx. La forma de separar y proteger los dominios, el supervisor de procesos y la eventual asignación de PID quedan pendientes de diseño y validación.
 

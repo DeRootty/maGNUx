@@ -112,7 +112,7 @@ El autor precisa que las entidades superiores no se limitan a representar objeto
 
 #### 22 de noviembre — Commonwealth del silicio
 
-El ensayo contemporáneo [La Commonwealth del silicio](volumen-ii-commonwealth-del-silicio.md) documenta la tríada ROOT/kernel, COMM/xGNUpeD y ADMIN/Dernel, la triple delegación de Trilobytes y la diferenciación semiótica entre sintaxis, significado operativo y dimensión normativo-contractual. La IA queda delimitada como servicio interpretativo, no como fuente soberana de poder. Esta distinción conecta el conocimiento del sistema con su interpretación legítima bajo contrato, y prepara conceptualmente el dominio Alfa.
+El ensayo contemporáneo (antecedente de la rectificación constitutiva del 24-12-2026) [La Commonwealth del silicio](volumen-ii-commonwealth-del-silicio.md) documenta la tríada ROOT/kernel, COMM/xGNUpeD y ADMIN/Dernel, la triple delegación de Trilobytes y la diferenciación semiótica entre sintaxis, significado operativo y dimensión normativo-contractual. La IA queda delimitada como servicio interpretativo, no como fuente soberana de poder. Esta distinción conecta el conocimiento del sistema con su interpretación legítima bajo contrato, y prepara conceptualmente el dominio Alfa.
 
 ### 23–25 de noviembre de 2026 — Alfa y la retroalimentación de la continuidad
 
@@ -135,6 +135,8 @@ El autor asigna a Alfa la función de diagnosticar si la versión compilada, con
 **Aportación asistida.** Se distingue el PID 0 del kernel Linux del PID 1 que ejecuta init, y la precedencia constitutiva del orden real de ejecución de procesos. Se formula el principio según el cual cada estrato habilita las condiciones de existencia del siguiente sin transferirle necesariamente su autoridad.
 
 **Deriva.** La teoría diferencia arranque del kernel, levantamiento de distribución, habilitación administrativa, habilitación de usuario y revelado de sesión. El Adminland y el Userland quedan como dominios arquitectónicos diferenciados, no como nuevas autoridades ni espacios de privilegio nativos ya existentes en Linux. La realización mediante initramfs, supervisores o cambios de arquitectura sigue abierta. Véanse el [manifiesto](01-manifiesto.md), [los estratos](../arquitectura/03-estratos.md) y [el inicio estratificado](../arquitectura/04-inicio-sistema.md).
+
+**Nota de lectura posterior (24-12-2026):** la atribución constitutiva anterior corresponde al 27-11 y se conserva por trazabilidad. La [rectificación vigente](01-manifiesto.md#constitución-de-la-distribución-y-habilitación-de-dominios) distingue xMETUpeD/ROOT/Rootland, xGNUpeD/COMM/Commland, Dernel/ADMIN/Adminland y Trilobytes/Alfa/Userland. Cada capa constituye su dominio y prepara las condiciones del siguiente; el kernel es el instrumento material.
 
 #### Del dominio habilitado al significado de sus recursos
 

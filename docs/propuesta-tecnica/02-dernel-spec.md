@@ -3,21 +3,21 @@
 > [⬆ Subir a sección](README.md) · [📚 Índice docs](../README.md) · [🏠 Inicio](../../README.md)
 
 **Estado:** Borrador técnico v0.2  
-**Ámbito constitutivo:** ADMIN, en el Adminland habilitado por xGNUpeD  
-**Dependencia vigente:** fundamento ROOT comprobado y Adminland habilitado por xGNUpeD / guped 01; HostID válido por sí solo no basta  
+**Ámbito constitutivo:** `radmin` (ADMIN) / Adminland / `deradmintty`  
+**Dependencia vigente:** fundamento ROOT y Commland comprobados, condiciones preparadas por xGNUpeD / guped 01; HostID válido por sí solo no basta  
 **Implementación histórica v0.1:** política leída por initramfs + validador mínimo  
 
 ---
 
 ## Delimitación vigente de ADMIN (07-12-2026)
 
-[Dernel / duped 01](../../zalty/components/Dernel/README.md) ejerce ADMIN sobre el Adminland que ha habilitado [xGNUpeD](01-xgnuped-spec.md), a su vez dependiente de la semiosis mínima de [xMETUpeD / ROOT](../../zalty/components/xMETUpeD/README.md). Dernel configura los demonios de negociación levantados por COMM, establece licencias y límites administrativos y habilita Userland. No decide la admisión material de ROOT ni sustituye las competencias distributivas o comunicativas de COMM. Un fallo sin interfaz ADMIN utilizable se deriva a COMM para retener sus dependientes, sin transferirle autoridad ADMIN.
+[Dernel / duped 01](../../zalty/components/Dernel/README.md) constituye ADMIN y Adminland a partir de las condiciones preparadas por [xGNUpeD](01-xgnuped-spec.md), a su vez dependiente de la semiosis mínima de [xMETUpeD / ROOT](../../zalty/components/xMETUpeD/README.md). Dernel configura los demonios de negociación levantados por COMM, establece licencias y límites administrativos y prepara las condiciones para que Trilobytes constituya Userland. No decide la admisión material de ROOT ni sustituye las competencias distributivas o comunicativas de COMM. Un fallo sin interfaz ADMIN utilizable se deriva a COMM para retener sus dependientes, sin transferirle autoridad ADMIN.
 
 Las secciones siguientes preservan el diseño y los criterios del ensayo HostID v0.1. La política histórica concentra decisiones en initramfs y puede permitir o denegar switch_root dentro de ese laboratorio; no es una concesión soberana sobre ROOT ni el contrato definitivo de arranque. Sus estructuras C y ejemplos de configuración no se modifican. Para el reparto vigente véanse [anillos](../arquitectura/08-anillos-anclajes-arranque.md) y [resumen ejecutivo](00-resumen-ejecutivo.md).
 
 ## En pocas palabras
 
-Dernel es la capa de **licencia operativa**: ejerce ADMIN en el Adminland habilitado por xGNUpeD y habilita el Userland bajo contrato. La política mínima de v0.1 ensaya continuidad y licencia, pero no constituye aún ambos dominios diferenciados.
+Dernel es la capa de **licencia operativa**: constituye ADMIN en Adminland y concede licencias bajo contrato; Trilobytes constituye Alfa y Userland. La política mínima de v0.1 ensaya continuidad y licencia, pero no constituye aún ambos dominios diferenciados.
 
 En el prototipo v0.1 no se implementa todavía como subsistema completo. Se expresa como una política mínima que decide:
 

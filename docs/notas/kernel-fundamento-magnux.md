@@ -4,6 +4,8 @@
 
 **Fecha:** 28-11-2026. **Estado:** postulado del autor y contraste técnico asistido; requisitos y modificaciones aún por determinar.
 
+**Nota de lectura (rectificación del 24-12-2026):** la atribución original de habilitación de Userland a Dernel se conserva abajo como antecedente. El kernel es el instrumento material; xMETUpeD constituye ROOT/Rootland, xGNUpeD COMM/Commland, Dernel ADMIN/Adminland y Trilobytes Alfa/Userland. Dernel conserva la licencia y prepara las condiciones del sucesor. [Constitución vigente](../manifesto/01-manifiesto.md#constitución-de-la-distribución-y-habilitación-de-dominios).
+
 ## 1. Postulado del autor
 
 El kernel Linux compilado para albergar maGNUx debe recoger las generalidades del sistema, no las particularidades de las distribuciones. Debe reconocer la existencia operativa de maGNUx, tener en cuenta /LoaD/ y disponer de las condiciones necesarias para dinamizar sus interacciones. El autor prevé intervenir sobre el código del kernel cuando estén claras las especificaciones y los requisitos de base de Zalty, ampliando su compatibilidad sin pretender rehacer su estructura original.

@@ -14,7 +14,7 @@
 
 **Trilobytes** revela la composición y coherencia de identidad, política, operación y sesión orgánica. El concepto original de «verificador» se precisa: los componentes competentes autentican, aplican políticas y emiten resultados; Trilobytes los comprueba en la medida de su contrato y los **renderiza** sin constituirse en su autoridad. La intermediación facultada requiere triple delegación positiva y mandato válido.
 
-xGNUpeD declara la identidad, levanta la distribución y habilita el Adminland. Dernel ejerce ADMIN desde ese dominio, concede licencia y habilita el Userland. Trilobytes encuentra así un RAW constitutivo compuesto por los recursos y objetos emergentes de ROOT, COMM y ADMIN, y revela el resultado de las comprobaciones autorizadas sobre la actividad que va a desplegarse. No fabrica por sí solo esos canales ni convierte al usuario ordinario en ADMIN.
+xMETUpeD constituye ROOT y Rootland sobre el kernel; xGNUpeD constituye COMM y Commland, declara identidad y levanta la distribución. Dernel constituye ADMIN y Adminland, concede licencia y prepara las condiciones de entrada a Trilobytes. Trilobytes constituye Alfa y Userland (terminal `derusertty`) y encuentra así un RAW constitutivo compuesto por los recursos y objetos emergentes de ROOT, COMM y ADMIN, y revela el resultado de las comprobaciones autorizadas sobre la actividad que va a desplegarse. No fabrica por sí solo esos canales ni convierte al usuario ordinario en ADMIN.
 
 No es solo login. No es solo autenticación. No es solo auditoría.
 
@@ -187,12 +187,11 @@ El autor sitúa a Trilobytes como interfaz del anillo lógico 3, con anclaje pid
 Trilobytes actúa en el umbral entre Host y Guest:
 
 ```text
-Host estructural
-  → xGNUpeD / COMM
-  → Adminland habilitado
-  → Dernel / ADMIN
-  → Userland habilitado
-  → Trilobytes
+Host material / kernel
+  → xMETUpeD / ROOT / Rootland
+  → xGNUpeD / COMM / Commland
+  → Dernel / ADMIN / Adminland
+  → Trilobytes / Alfa / Userland
   → Guest operativo / sesión del usuario
 ```
 
@@ -207,12 +206,11 @@ Una forma intuitiva de entender Trilobytes es la carrera de relevos.
 Cada capa del sistema corre un tramo:
 
 ```text
-kernel
-→ xGNUpeD
-→ Adminland
-→ Dernel
-→ Userland
-→ Trilobytes
+kernel (instrumento)
+→ xMETUpeD / Rootland
+→ xGNUpeD / Commland
+→ Dernel / Adminland
+→ Trilobytes / Userland
 → sesión
 ```
 
@@ -272,7 +270,7 @@ No se trata de una etimología histórica, sino de la **intención conceptual de
 
 ### El edificio y su escalera de incendios
 
-La planta baja es el **Kernel**, ante el que opera **ROOT**; la planta media es **xGNUpeD**, ante el que opera **COMM**; la planta alta es **Dernel**, ante el que opera **ADMIN**. **Trilobytes es la escalera de incendios** que relaciona las tres plantas, no una cuarta planta ni un nivel de autoridad superior.
+La planta baja es **xMETUpeD/ROOT**, sobre el kernel instrumental; la planta media es **xGNUpeD/COMM**; la planta alta es **Dernel/ADMIN**. **Trilobytes es la escalera de incendios** que relaciona las tres plantas de autoridad. Constituye Userland como cuarto dominio funcional, no una cuarta planta soberana ni un nivel de autoridad superior.
 
 La escalera simboliza conexión transversal e independencia funcional potencial. No constituye una vía para evitar controles, suplantar autoridades ni apropiarse de privilegios.
 
@@ -282,7 +280,7 @@ Cada luz representa una parte del contrato de transparencia. Ante triple denegac
 
 La intermediación solo queda habilitada si concurren **delegaciones positivas, explícitas y vigentes de ROOT, COMM y ADMIN**, cada una dentro de su ámbito. No basta la aprobación de dos; tampoco la ausencia de oposición. La triple habilitación **no subordina ROOT al Dernel**, ni equivale a conceder todas las facultades de las tres autoridades al agente.
 
-La composición tradicional del manifiesto `hroot + croot + droot = root` se mantiene distinta: describe los dominios constitutivos de ROOT, mientras que esta triple delegación legitima únicamente a **Trilobytes como intermediario**. La validación de coherencia puede existir antes de que se habilite la intermediación.
+La composición tradicional del manifiesto `hroot + croot + droot = root` se mantiene distinta: describe un antecedente de la articulación de competencias, no las cuatro identidades constitutivas vigentes, mientras que esta triple delegación legitima únicamente a **Trilobytes como intermediario**. La validación de coherencia puede existir antes de que se habilite la intermediación.
 
 ### A quién representa
 
@@ -357,14 +355,13 @@ Trilobytes existe correctamente si permite responder:
 
 ```text
 Kernel
-  └── xGNUpeD
-        └── Adminland habilitado
-              └── Dernel / ADMIN
-                    └── Userland habilitado
-                          └── Trilobytes
-                                ├── Logon
-                                ├── Login
-                                └── Sesión del usuario
+  └── xMETUpeD / ROOT / Rootland
+        └── xGNUpeD / COMM / Commland
+              └── Dernel / ADMIN / Adminland
+                    └── Trilobytes / Alfa / Userland
+                          ├── Logon
+                          ├── Login
+                          └── Sesión del usuario
 ```
 
 ---

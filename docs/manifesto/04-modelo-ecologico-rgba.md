@@ -25,11 +25,11 @@ La finalidad es producir una sesión coherente y auditable que pueda degradarse 
 
 | Canal | Dominio | Competencia y objetos |
 | --- | --- | --- |
-| **R (rojo)** | **ROOT / kernel** | Autoridad estructural, recursos materiales reconocidos, primitivas e interfaces del sistema. |
+| **R (rojo)** | **ROOT / xMETUpeD sobre el kernel** | Autoridad estructural semiótica; recursos materiales reconocidos, primitivas e interfaces proporcionados por el kernel. |
 | **G (verde)** | **COMM / xGNUpeD** | Identidad, comunicación, mediación y objetos funcionales constituidos al consumir recursos del kernel. |
 | **B (azul)** | **ADMIN / Dernel** | Licencia, administración y objetos organizativos constituidos al utilizar recursos R y servicios G. |
 
-Esta relación expresa **dependencia funcional**, no una escalera de privilegios CPU ni una sumisión de ROOT a Dernel. El kernel es el sustrato técnico que permite ejecutar y proteger los demás dominios; cada uno mantiene su ámbito y sus contratos.
+La correspondencia R/G/B describe las tres autoridades, no el número de dominios: Rootland, Commland, Adminland y Userland se constituyen según el [manifiesto vigente](01-manifiesto.md#constitución-de-la-distribución-y-habilitación-de-dominios). Esta relación expresa **dependencia funcional**, no una escalera de privilegios CPU ni una sumisión de ROOT a Dernel. El kernel es el sustrato técnico que permite ejecutar y proteger los demás dominios; cada uno mantiene su ámbito y sus contratos.
 
 Un objeto de Dernel puede carecer de representación nativa como objeto del kernel, aunque dependa de procesos, memoria, archivos y comunicaciones que este soporta. xGNUpeD ocupa una posición intermedia: transforma recursos en servicios y relaciones con significado propio. En consecuencia, el sistema revela **existencia material y existencia funcional emergente**. La trazabilidad debe conservar el enlace entre ambas.
 

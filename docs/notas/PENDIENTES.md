@@ -8,7 +8,7 @@
 
 | ID | Tarea | Estado y referencia |
 |---|---|---|
-| T-014 | **Auditoría integral de la base axiomática de idoneidad instrumental** (prioridad máxima por instrucción del autor) | Inventario y cribado del corte completos; contraste sustantivo, rectificaciones AX-01 a AX-06 y revisión de cierre pendientes. [NA-0076](notas-del-asistente.md#na-0076--auditoría-axiomática-integral-cobertura-de-inventario-contraste-y-rectificaciones). T-005 es dependencia documental; no se adelantan otras derivaciones. La semilla Linux vanilla + SysVinit hasta login conserva su prioridad práctica. |
+| T-014 | **Auditoría integral de la base axiomática de idoneidad instrumental** (prioridad máxima por instrucción del autor) | Inventario y cribado completos; AX-01 rectificado y contrastado documentalmente ([NA-0077](notas-del-asistente.md#na-0077--ax-01-coherencia-constitutiva-de-los-dominios)); siguiente AX-02. AX-03–AX-06 y revisión integral de cierre pendientes. [NA-0076](notas-del-asistente.md#na-0076--auditoría-axiomática-integral-cobertura-de-inventario-contraste-y-rectificaciones). T-005 es dependencia documental; no se adelantan otras derivaciones. La semilla Linux vanilla + SysVinit hasta login conserva su prioridad práctica. |
 
 ## Estados independientes
 

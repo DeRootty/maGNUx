@@ -16,7 +16,10 @@ continuacion_de: "volumen-i-britania-roma-commonwealth.md"
 ## De los imperios informáticos a la cooperación semiótico-contractual: la hipótesis maGNUx
 
 **Volumen II · Continuación del dossier _De la Britania romana a la Commonwealth_**  
-**Fecha de elaboración: 22 de noviembre de 2026**  
+**Fecha de elaboración: 22 de noviembre de 2026**
+
+> **Nota de lectura (24-12-2026):** se conserva este ensayo como antecedente histórico. Su reparto original de competencias y etapas no sustituye la constitución vigente: kernel instrumental → xMETUpeD/ROOT/Rootland → xGNUpeD/COMM/Commland → Dernel/ADMIN/Adminland → Trilobytes/Alfa/Userland. Consúltese el [manifiesto vigente](01-manifiesto.md#constitución-de-la-distribución-y-habilitación-de-dominios), también para distinguir arranque básico e intermediación.
+  
 **Marco de investigación: manifiesto maGNUx · identidad xGNUpeD · Dernel · Trilobytes**
 
 > **Tesis del volumen.** Del mismo modo que las comunidades humanas desarrollaron distintas instituciones sobre una tierra compartida, la informática produjo diversas familias de sistemas operativos capaces de gobernar máquinas construidas sobre principios físicos comunes. Al conectarse, esas máquinas formaron un espacio de cooperación y conflicto en el que aparecieron monopolios, dependencias corporativas, estándares, licencias y comunidades abiertas. **maGNUx propone investigar una nueva forma de relación entre esos dominios: una «Commonwealth del silicio» basada en autonomía de las autoridades nativas, contratos declarados, nodos semióticos e inteligencia operativa opcional.** Esta expresión designa una *analogía de gobernanza*, no una federación jurídicamente existente ni un nuevo Estado.

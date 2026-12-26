@@ -42,6 +42,8 @@ kernel — ROOT
             ↳ pid 01 — interfaz Trilobytes
 ~~~
 
+**Lectura vigente desde el 24-12-2026:** el esquema anterior conserva los anclajes originales; «kernel — ROOT» no atribuye semiosis al kernel. Las correspondencias constitutivas son xMETUpeD / `root` / Rootland / `derootty`; xGNUpeD / `rcomm` / Commland / `dercommtty`; Dernel / `radmin` / Adminland / `deradmintty`; Trilobytes / Alfa / Userland / `derusertty`. [Manifiesto](../manifesto/01-manifiesto.md#constitución-de-la-distribución-y-habilitación-de-dominios).
+
 El esquema representa relaciones de anclaje, no parentesco de procesos, orden rígido de todos los hilos ni concesión automática de privilegios. Trilobytes mantiene su función transversal y la triple delegación positiva para intermediación; su anclaje al Dernel no convierte a ADMIN en soberano sobre ROOT o COMM. Alfa no se redefine como quinto anillo. La IPU queda acotada al horizonte tecnológico según la revisión del 02-12-2026.
 
 **Contraste asistido:** son anillos lógicos maGNUx, no una asignación de CPL x86. Linux x86_64 convencional ejecuta el núcleo en CPL 0 y los procesos de usuario en CPL 3; las interfaces pueden ensayarse en espacio de usuario con protección material del kernel. Identificador lógico, PID/TID Linux, credencial, contrato y capacidad efectiva son entidades distintas. No se presupone el uso de los cuatro anillos físicos.
@@ -54,7 +56,7 @@ Los anclajes xuped 01, duped 01 y pid 01 designan respectivamente los lobbies de
 
 | Selección | Interfaz/entorno | Finalidad |
 |---|---|---|
-| ROOT (Kernel) | xMETUpeD | Intervención material sin depender de COMM o ADMIN operativos. |
+| ROOT (sobre el kernel instrumental) | xMETUpeD | Intervención material sin depender de COMM o ADMIN operativos. |
 | COMM | xGNUpeD | Intervención comunicativa y distributiva. |
 | ADMIN (Dernel) | xSYSUpeD | Intervención administrativa. |
 | Normal | Trilobytes | Inicialización ordinaria y sesión. |
@@ -65,7 +67,7 @@ El PID 1 propiamente hablando corresponde, según el autor, a la carga ordinaria
 
 ### Terminales de mantenimiento y derivación de fallos
 
-Las tres terminales corresponden a **autoridades distintas**, no a tres grados de superusuario. Sus nombres de ejecutable y sus prompts identifican la interfaz prevista; ni el nombre ni el prompt conceden permisos.
+Las tres terminales de mantenimiento corresponden a **autoridades distintas**, no a tres grados de superusuario. `derusertty` corresponde al cuarto dominio, Userland, y no es una cuarta terminal privilegiada. Sus nombres de ejecutable y sus prompts identifican la interfaz prevista; ni el nombre ni el prompt conceden permisos.
 
 | Autoridad | Entorno de mantenimiento | Ejecutable previsto | Prompt | Competencia |
 |---|---|---|---|---|
@@ -167,7 +169,9 @@ En el dominio monárquico el servidor reconoce Host ID 00 / Metal 00 como servid
 
 ## 8. El arranque como habilitación progresiva de Metal Users — 08-12-2026
 
-**Precisión del autor:** las etapas del arranque habilitan los Metal Users hacia sus estratos sistémicos. Kernel y Metal 00 preceden al primer estrato de userland. xMETUpeD habilita ROOT/Rootland (xuped 01); xGNUpeD habilita COMM y prepara Adminland (guped 01); Dernel habilita ADMIN y Userland (duped 01); Trilobytes habilita Alfa y la sesión ordinaria (pid 01). Los nombres de demonios no equivalen a números PID Linux ni a anillos físicos de privilegios.
+**Precisión histórica del autor (08-12-2026):** las etapas del arranque habilitan los Metal Users hacia sus estratos sistémicos. Kernel y Metal 00 preceden al primer estrato de userland. xMETUpeD habilita ROOT/Rootland (xuped 01); xGNUpeD habilita COMM y prepara Adminland (guped 01); Dernel habilita ADMIN y Userland (duped 01); Trilobytes habilita Alfa y la sesión ordinaria (pid 01). Los nombres de demonios no equivalen a números PID Linux ni a anillos físicos de privilegios.
+
+**Rectificación constitutiva (24-12-2026):** xMETUpeD constituye ROOT/Rootland; xGNUpeD constituye COMM/Commland; Dernel constituye ADMIN/Adminland; Trilobytes constituye Alfa/Userland. Preparar las condiciones del sucesor no equivale a constituirlo ni a conceder automáticamente sus permisos. La formulación anterior se conserva como antecedente.
 
 **I:** distinguir carga, constitución, habilitación, acreditación del agente y concesión de competencia; no deben suponerse simultáneas. ROOT puede estar habilitado sin sesión orgánica. El arranque habilita identidades funcionales; la sesión acredita agentes; el contrato legitima competencias. El único sucesor constitutivo que admite xMETUpeD es guped 01; esto no excluye servicios propios ni auxiliares. [Delimitación de R1](../../zalty/reingenieria/constitucion-userland/01-hito-root.md).
 

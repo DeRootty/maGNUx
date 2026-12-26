@@ -11,12 +11,14 @@ El autor plantea extender la soberanía de una computadora a la relación entre 
 El fundamento común parte de la secuencia constitutiva vigente y de la precisión del autor sobre Rootland:
 
 ```text
-Kernel → xMETUpeD → Rootland
-       → xGNUpeD → Adminland
-       → Dernel → Userland → Trilobytes → Logon
+Kernel (instrumento)
+  → xMETUpeD / ROOT / Rootland
+  → xGNUpeD / COMM / Commland
+  → Dernel / ADMIN / Adminland
+  → Trilobytes / Alfa / Userland → Logon
 ```
 
-Rootland es el dominio preparado por xMETUpeD sobre el fundamento material; no equivale al kernel ni a /root. El perímetro técnico de cada dominio permanece sujeto a investigación. La constitución de dominios no exige una correspondencia unívoca entre un gestor y sus consumidores.
+Rootland es el dominio constituido por xMETUpeD sobre el fundamento material; no equivale al kernel ni a /root. El perímetro técnico de cada dominio permanece sujeto a investigación. La constitución de dominios no exige una correspondencia unívoca entre un gestor y sus consumidores.
 
 **Desarrollo asistido (I):** distinguir identidad material, identidad sistémica, pertenencia, autorización, competencia y estado. La topología física de una red, la distribución lógica de componentes y el régimen de autoridad son dimensiones diferenciables. Un contrato expresa condiciones de relación; la política determina qué contratos se habilitan y bajo qué criterios; la soberanía determina dónde reside la autoridad constitutiva. Una conexión no concede por sí misma autoridad.
 
@@ -27,13 +29,13 @@ Los dos ejes siguientes comparten ese punto cero. Su desarrollo puede mantenerse
 **Postulado del autor:** el servidor constituye la autoridad máxima del sistema común, arranca xMETUpeD y carga xGNUpeD centralizado. Cada estación conectada solo carga su Dernel y Trilobytes, en lo relativo a los componentes constitutivos maGNUx.
 
 ```text
-Servidor: kernel → xMETUpeD → Rootland → xGNUpeD
+Servidor: kernel → xMETUpeD/Rootland → xGNUpeD/Commland
                                              │
                                     fundamento COMM común
                                              │
                  ┌───────────────────────────┴────────────────────┐
           Estación A                                       Estación B
-          Dernel → Userland → Trilobytes                   Dernel → Userland → Trilobytes
+          Dernel/Adminland → Trilobytes/Userland       Dernel/Adminland → Trilobytes/Userland
 ```
 
 Cada estación conserva su administración operativa y su interfaz de sesión dentro de la autoridad y condiciones que le habilita el sistema central. No necesita constituir otro xGNUpeD propio.

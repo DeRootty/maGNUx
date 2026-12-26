@@ -2,17 +2,17 @@
 
 > [Componentes](../README.md) · [Zalty OS](../../readme.md) · [maGNUx](../../../README.md)
 
-Ámbito ADMIN: espacio de desarrollo de la administración y legitimidad contractual. Las interfaces y anclajes se formalizarán conforme avance la investigación.
+Ámbito `radmin` (ADMIN) / Adminland / `deradmintty`: espacio de desarrollo de la administración y legitimidad contractual. Las interfaces y anclajes se formalizarán conforme avance la investigación.
 
 **Estado:** espacio reservado para código fuente; sin implementación añadida en esta incorporación.
 
 ## Arranque, mantenimiento y retención en ADMIN
 
-El servicio constitutivo **duped 01** parte del ámbito administrativo habilitado por [xGNUpeD](../xGNUpeD/README.md). ADMIN está listo para su tramo cuando puede comprobar el contrato operativo y establecer las condiciones administrativas que necesitan sus dependientes: licencias, configuración de los demonios levantados por COMM y límites de operación, según corresponda. Ninguna de esas tareas le otorga autoridad material ROOT ni le permite sustituir a COMM.
+El servicio constitutivo **duped 01** constituye Adminland a partir de las condiciones preparadas por [xGNUpeD](../xGNUpeD/README.md). ADMIN está listo para su tramo cuando puede comprobar el contrato operativo y establecer las condiciones administrativas que necesitan sus dependientes: licencias, configuración de los demonios levantados por COMM y límites de operación, según corresponda. Ninguna de esas tareas le otorga autoridad material ROOT ni le permite sustituir a COMM.
 
 | Resultado | Respuesta |
 | --- | --- |
-| **ADMIN listo** | Dernel habilita los servicios de Userland cuyas condiciones administrativas estén satisfechas y el paso ordinario a [Trilobytes](../Trilobytes/README.md). |
+| **ADMIN listo** | Dernel licencia los servicios cuyas condiciones administrativas estén satisfechas y habilita el paso ordinario a [Trilobytes](../Trilobytes/README.md), que constituye Alfa/Userland. |
 | **ADMIN no listo, con interfaz básica** | El fallo se atiende en mantenimiento ADMIN, en el entorno xSYSUpeD previsto para ese ámbito. La interfaz básica no debe depender del servicio administrativo que ha fallado. |
 | **ADMIN sin interfaz utilizable** | xGNUpeD conserva el control desde su interfaz de mantenimiento COMM, en éxtasis ante el fallo de Dernel. Retiene los servicios que requieren ADMIN sin asumir sus atribuciones. |
 

@@ -95,7 +95,7 @@ El modelo distingue preparación física, concesiones y operación efectiva. No 
 
 ## La secuencia de arranque no altera la soberanía
 
-La precarga de seL4 tiene como objetivo dar soporte estable a Alfa, **no reemplazar el kernel Linux** ni someter ROOT a Dernel. La cadena de arranque debe conservar la distinción ROOT/kernel, COMM/xGNUpeD y ADMIN/Dernel. Trilobytes revela los estados constituidos y las decisiones auténticas de los mecanismos competentes.
+La precarga de seL4 tiene como objetivo dar soporte estable a Alfa, **no reemplazar el kernel Linux** ni someter ROOT a Dernel. La cadena de arranque debe conservar la distinción ROOT/xMETUpeD sobre el kernel instrumental, COMM/xGNUpeD y ADMIN/Dernel. Trilobytes constituye Alfa/Userland y revela los estados constituidos y las decisiones auténticas de los mecanismos competentes.
 
 El modo ROOT puro de mantenimiento debe seguir disponible como ruta excepcional prevista. Un fallo de seL4, NPU o GPU **no debe destruir por defecto el inicio básico de Linux**: se registra causa, se declara el estado Alfa caído y se respetan políticas de recuperación.
 

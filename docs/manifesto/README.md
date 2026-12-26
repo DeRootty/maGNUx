@@ -50,7 +50,7 @@ La numeración es editorial y local a cada índice. Las ampliaciones temáticas 
 El corpus del manifiesto incorpora dos volúmenes complementarios:
 
 - [Volumen I — De la Britania romana a la Commonwealth](volumen-i-britania-roma-commonwealth.md): precedente histórico para distinguir imperio, separación, autonomía y asociación.
-- [Volumen II — La Commonwealth del silicio](volumen-ii-commonwealth-del-silicio.md): propone una soberanía operativa semiótico-contractual y una constitución de arranque: **kernel/ROOT → xGNUpeD/COMM → Dernel/ADMIN → Trilobytes (arranque ordinario bajo triple delegación) → identidad de usuario no ADMIN**.
+- [Volumen II — La Commonwealth del silicio](volumen-ii-commonwealth-del-silicio.md): ensayo antecedente de la soberanía operativa semiótico-contractual. Para la secuencia constitutiva y condiciones vigentes prevalece el [manifiesto](01-manifiesto.md#constitución-de-la-distribución-y-habilitación-de-dominios).
 
 La «conquista de la tierra del silicio» designa metafóricamente la constitución de una autoridad técnica delimitada por la arquitectura de hardware, no una reivindicación militar o política real. El Volumen II distingue los modos especiales de mantenimiento de la sesión ordinaria, en la que Trilobytes funciona como «escalera de incendios» que permite la cooperación entre Kernel y Dernel, conservando sus respectivas competencias.
 
