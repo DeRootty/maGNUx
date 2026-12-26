@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 1930 entradas: 1814 archivos, 116 directorios y 0 submódulos. 1080 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `9d65ea61250af575eeff59d7e662561ad41d2266bff43eff067c58b3980c0d0e`.
+**Inventario generado de las rutas versionadas.** 1932 entradas: 1816 archivos, 116 directorios y 0 submódulos. 1080 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `023023455e49cb3c0e4624d1ef0e57ed2dec78c3723a3ce0946c09b8399e6e7d`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -18,6 +18,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │       ├── gcc-corpus-audit.yml
 │       ├── gcc-indices-html.yml
 │       ├── gcc-translation.yml
+│       ├── http-monitor.yml
 │       └── navigation-audit.yml
 ├── AGENTS.md
 ├── arch/
@@ -1822,6 +1823,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   ├── audit-navigation.py
 │   ├── consolidate-gcc-indices.py
 │   ├── document-graph.py
+│   ├── monitor-http.py
 │   └── README.md
 ├── tools/
 │   └── traduccion-gcc/

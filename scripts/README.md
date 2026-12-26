@@ -20,6 +20,23 @@ python3 scripts/audit-navigation.py --external --output navigation-audit.json
 
 El analizador comprueba Markdown, referencias, enlaces HTML, destinos Git y anclas según una aproximación de la normalización GitHub; comprueba HTTP externo si se solicita. Salida 0: ningún fallo ni incertidumbre detectados; 1: destino roto o ancla no localizada por el analizador; 2: resultados inciertos. El JSON conserva todas las ocurrencias, no sólo los fallos. El workflow usa permisos de lectura, no modifica archivos ni corrige enlaces automáticamente. HTTP puede depender de autenticación, región o contenido dinámico; no equivale a una prueba visual de todos los navegadores.
 
+## Seguimiento independiente de HTTP (T-005)
+
+[Comparador](monitor-http.py) · [Workflow HTTP](../.github/workflows/http-monitor.yml) · [Criterio y procedimiento](../docs/NAVIGATION.md#t-005--criterio-de-cierre-documental-y-seguimiento-http-independiente-26-12-2026).
+
+El control interno queda en el workflow de navegación. El externo ejecuta el mismo auditor y conserva su resultado; el diferencial se produce incluso con código 1 o 2, sin cambiarlo. Se conservan los dos artefactos separados. El comparador no hace peticiones HTTP ni modifica archivos de referencia. Para reproducirlo, descargar los informes `navigation-audit.json` de los cortes correspondientes, conservar sus IDs y el SHA de cada commit y ejecutar:
+
+```sh
+python3 scripts/monitor-http.py --selftest
+python3 scripts/monitor-http.py --validate-report navigation-audit.json
+python3 scripts/monitor-http.py --current navigation-audit.json \
+  --current-commit "$SHA_ACTUAL" --current-run "$RUN_ACTUAL" \
+  --previous navigation-audit-anterior.json --previous-commit "$SHA_ANTERIOR" \
+  --previous-run "$RUN_ANTERIOR" --output http-monitor.json
+```
+
+Si no existe base, omitir las tres opciones `--previous*`; el informe distingue este supuesto. El índice de evidencias incluye los cinco archivos iniciales de T-005 y futuros registros diferenciales publicados con el mismo formato. Los JSON de seguimiento son artefactos de trabajo, no se incorporan automáticamente al repositorio.
+
 ## Generar y comprobar el árbol navegable
 
 [Generador del grafo](document-graph.py) · [Política de navegación](../docs/NAVIGATION.md) · [Inventario](../TREE.md).

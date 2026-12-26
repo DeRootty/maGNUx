@@ -94,6 +94,32 @@ La [ejecución de revisión 47556520675](https://github.com/DeRootty/maGNUx/acti
 
 El inventario literal de `TREE.md` debe renderizarse como un único bloque de código sin autoconvertir nombres de archivos en URLs; el catálogo debe enlazar a todos los Markdown vigentes. El generador comprueba ambos invariantes. Se distinguen resultados del grafo, auditoría interna de destinos y referencias, y auditoría externa HTTP. Las incertidumbres externas no invalidan por sí solas la prueba interna, ni autorizan a declarar verificado el enlace externo. Consultar el [informe de enlaces](../LINK_CHECK_REPORT.md) y la ejecución de la revisión correspondiente. La revisión de contenido y los ensayos de software son controles distintos.
 
+## T-005 — Criterio de cierre documental y seguimiento HTTP independiente (26-12-2026)
+
+La navegación interna y la disponibilidad de fuentes externas tienen competencias de comprobación distintas. El cierre documental de T-005 se refiere a **un corte identificado por commit y ejecución**, no a una garantía de que Internet permanezca accesible.
+
+El acta de cierre requiere, conjuntamente:
+
+1. Grafo completo y auditoría interna sin roturas, incertidumbres ni regeneración pendiente en el corte de referencia.
+2. Inventario HTTP completo del corte, con recuento separado por URL exacta y por ocurrencia. Toda incertidumbre del corte debe contar con contraste documental fechado y trazable (objeto Git, archivo de la publicación, reintento HTTP o fuente oficial/metadatos con sus límites), o quedar explícitamente rectificada como literal no destinado a enlace. No se computa un literal rectificado como fuente válida.
+3. Ninguna rotura confirmada pendiente de rectificación en el corte ni otra rotura conocida posterior sin tratamiento; un 404/410 observado se investiga antes de retirar o sustituir una referencia. Un error de acceso a una vista no demuestra por sí solo inexistencia de la fuente.
+4. Seguimiento externo operativo, con registros completos, diferencial reproducible y cola explícita de revisión. Las nuevas incertidumbres posteriores al corte se gestionan como mantenimiento, sin extensión automática del alcance del acta ni certificación implícita de esos nuevos destinos. En el acta se declara el corte observado más reciente y su cola pendiente, separadamente del corte contrastado.
+
+**Mecanismo:** [integridad interna](../.github/workflows/navigation-audit.yml) continúa en cada push a master, pull request y ejecución manual. El [seguimiento HTTP](../.github/workflows/http-monitor.yml) se ejecuta por separado los lunes a las 04:17 UTC, manualmente sobre master o al modificar su workflow/comparador. Se evita multiplicar peticiones por cada edición documental; cada ejecución mantiene el auditor existente y sus códigos de salida (0 correcto, 1 rotura observada, 2 incertidumbre), sin transformar los 403, 429, 5xx o tiempos de espera en éxitos. Las verificaciones de rangos de líneas mediante fuente raw conservan su naturaleza; no se equiparan a un HTTP 200 de la vista original. El workflow utiliza permisos de lectura, no publica correcciones automáticas y no se ejecuta simultáneamente con otra instancia propia.
+
+El [comparador](../scripts/monitor-http.py) usa los informes completos del auditor, verifica su coherencia, coteja URLs literales sin normalizar entre cortes y preserva los recuentos por destino y por ocurrencia. Selecciona la última ejecución completada de master con artefacto disponible del nuevo flujo (incluidas las ejecuciones fallidas por HTTP); durante la transición usa el flujo anterior. Si no encuentra base conserva el corte actual sin atribuir recuperaciones; si el artefacto seleccionado es ilegible o incoherente el contraste falla explícitamente. Se conservan el JSON bruto `navigation-audit` y el JSON diferencial `http-monitor` como artefactos de Actions durante 90 días solicitados (sujetos a la política de retención del repositorio), con commits, IDs y hashes SHA-256 de los informes y archivos de evidencia. Los informes técnicos de contraste publicados en el repositorio permanecen independientes de la caducidad de los artefactos.
+
+| Observación | Seguimiento |
+|---|---|
+| URL nueva o recurrente incierta con evidencia documental previa | Conservar estado incierto, citar evidencia fechada; no declarar un nuevo éxito. |
+| URL nueva o recurrente incierta sin evidencia previa | Cola de contraste por URL exacta, con todas sus ocurrencias en el JSON bruto. |
+| Rotura observada (incluido 404/410 o rango inválido) | Revisión prioritaria aunque tenga evidencia anterior: reintento razonado, identificación de fuente y rectificación si se confirma. |
+| URL antes incierta que ahora es correcta | Recuperación observada por el auditor en ese corte, no garantía futura. |
+| URL desaparecida del inventario | Baja del corpus, no recuperación HTTP; contrastar su cambio editorial cuando proceda. |
+| Artefacto ausente, parcial o inconsistente | No presumir continuidad ni éxito; repetir control si falta evidencia utilizable. |
+
+Los registros [NA-0084](notas/notas-del-asistente.md#na-0084--t-005-contraste-de-incertidumbres-externas) y [NA-0085](notas/notas-del-asistente.md#na-0085--t-005-contraste-diferencial-de-nuevas-incertidumbres) son la base documental inicial. Los futuros contrastes se incorporan como archivos `docs/notas/t005-diferencial-*.json` con fecha, corte verificable y registros por URL, tipo de evidencia y prueba correspondiente, precedidos de revisión humana o asistida; la mera aparición en la cola no constituye corroboración. El comparador localiza registros previos, no vuelve a autenticar su contenido, no genera evidencia de fuente y no emite el acta por sí mismo. La [nota NA-0086](notas/notas-del-asistente.md#na-0086--t-005-criterio-y-seguimiento-http-independiente) registra el cambio y sus límites.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Índice de sección](README.md)

@@ -1,0 +1,79 @@
+name: Seguimiento HTTP externo maGNUx
+on:
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/http-monitor.yml'
+      - 'scripts/monitor-http.py'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: magnux-http-monitor
+  cancel-in-progress: false
+jobs:
+  external:
+    name: Disponibilidad HTTP y contraste diferencial
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: python3 -m pip install markdown-it-py==4.0.0 linkify-it-py==2.0.3
+      - run: python3 scripts/monitor-http.py --selftest
+      - name: Auditar HTTP sin ocultar incertidumbres
+        id: audit
+        run: python3 scripts/audit-navigation.py --external --output navigation-audit.json
+      - name: Comparar con el corte anterior conservado
+        if: always() && (steps.audit.outcome == 'success' || steps.audit.outcome == 'failure')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/monitor-http.py --validate-report navigation-audit.json
+          base=()
+          # La ejecución anterior puede haber fallado por HTTP 403/429; no filtrar por éxito.
+          # Al migrar de workflow, reutilizar la última auditoría antigua con artefacto íntegro.
+          for workflow in http-monitor.yml navigation-audit.yml; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?branch=master&status=completed&per_page=20" \
+              --jq '.workflow_runs[] | [.id, .head_sha] | @tsv' > "$RUNNER_TEMP/http-candidates.tsv"
+            while IFS=$'\t' read -r run sha; do
+              [[ -n "$run" && "$run" != "$GITHUB_RUN_ID" ]] || continue
+              artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" \
+                --jq '.artifacts[] | select(.name == "navigation-audit" and .expired == false) | .id')
+              [[ -n "$artifact" ]] || continue
+              gh run download "$run" --repo "$GITHUB_REPOSITORY" --name navigation-audit --dir "$RUNNER_TEMP/http-previous"
+              python3 scripts/monitor-http.py --validate-report "$RUNNER_TEMP/http-previous/navigation-audit.json"
+              base=(--previous "$RUNNER_TEMP/http-previous/navigation-audit.json" --previous-commit "$sha" --previous-run "$run")
+              echo "Base anterior: $run ($sha), artefacto $artifact"
+              break 2
+            done < "$RUNNER_TEMP/http-candidates.tsv"
+          done
+          if [[ ${#base[@]} -eq 0 ]]; then
+            echo "Sin artefacto anterior disponible; se registrará sin base, no como recuperación."
+          fi
+          python3 scripts/monitor-http.py --current navigation-audit.json \
+            --current-commit "$GITHUB_SHA" --current-run "$GITHUB_RUN_ID" "${base[@]}" --output http-monitor.json
+      - name: Conservar auditoría HTTP completa
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: navigation-audit
+          path: navigation-audit.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Conservar contraste y cola de revisión
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: http-monitor
+          path: http-monitor.json
+          if-no-files-found: error
+          retention-days: 90
