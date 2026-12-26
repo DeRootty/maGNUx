@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 1929 entradas: 1813 archivos, 116 directorios y 0 submódulos. 1080 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `af16e7a82a7fca4d29eb1f791bb5145a63234d17fa82dff40379bfbcaea56fe9`.
+**Inventario generado de las rutas versionadas.** 1930 entradas: 1814 archivos, 116 directorios y 0 submódulos. 1080 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `9d65ea61250af575eeff59d7e662561ad41d2266bff43eff067c58b3980c0d0e`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1788,6 +1788,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │   ├── PENDIENTES.md
 │   │   ├── README.md
 │   │   ├── registro-rectificaciones-rrpac.md
+│   │   ├── t005-diferencial-20261226.json
 │   │   ├── t005-linux-6.18.66-20261226.json
 │   │   ├── t005-linux-7.3.10-20261226.json
 │   │   ├── t005-man-pages-6.20-20261226.json

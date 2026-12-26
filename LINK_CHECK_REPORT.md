@@ -2,6 +2,31 @@
 
 > [🏠 Inicio](README.md)
 
+## T-005 — Contraste diferencial de incertidumbres, 26-12-2026
+
+**Cortes comparados:** [382c125](https://github.com/DeRootty/maGNUx/commit/382c125dbeef4e9866454e4ada47d56a42724aa9), [ejecución anterior](https://github.com/DeRootty/maGNUx/actions/runs/51990912193), y [67718a8](https://github.com/DeRootty/maGNUx/commit/67718a8588086e88e520e34ac2263b29f79d426b), [ejecución actual](https://github.com/DeRootty/maGNUx/actions/runs/51993974409). En ambas, la integridad interna concluyó con éxito. El último trabajo HTTP registró 13.091 ocurrencias, 10.166 correctas, 2.925 inciertas y cero roturas confirmadas (2.771 respuestas 429, 100 respuestas 403 y 54 tiempos de espera/520). Su artefacto tiene ID 17930232143; el digest del ZIP comunicado por Actions se conserva en la evidencia, sin afirmar descarga verificada. Se contrastan las entradas completas de los logs con sus totales y el inventario HTTP del árbol actual.
+
+| Diferencial por URL exacta | Destinos distintos | Ocurrencias anteriores | Ocurrencias actuales inciertas |
+|---|---:|---:|---:|
+| Recurrentes | 1530 | 2190 | 2188 |
+| Ya no inciertos | 508 | 565 | 0 |
+| Nuevos inciertos | 533 | 0 | 737 |
+| **Total incierto de cada corte** | **2038 anteriores / 2063 actuales** | **2755** | **2925** |
+
+De los 508 destinos que salen del conjunto incierto, 492 siguen presentes (544 ocurrencias HTTP correctas en el último control) y 16 ya no aparecen en el inventario (21 ocurrencias previas: 19 literales y dos URLs históricas sustituidas). Los 1530 recurrentes conservan evidencia previa por URL exacta: 978 objetos Git, 534 rutas de man-pages, 15 fuentes alternativas o metadatos y tres reintentos HTTP 200 fechados. La evidencia anterior no equivale a una nueva respuesta HTTP correcta.
+
+| Contraste exclusivo de las nuevas incertidumbres | Destinos distintos | Ocurrencias |
+|---|---:|---:|
+| Objeto Git en revisión identificada (ruta y tipo exactos) | 472 | 626 |
+| Ruta presente en tarball man-pages 6.20 (SHA-256 de archivo) | 57 | 107 |
+| Reintento individual HTTP 200 | 2 | 2 |
+| Fuente oficial o metadatos corroborados, vista original sin resolver | 2 | 2 |
+| **Total nuevo contrastado** | **533** | **737** |
+
+**Evidencia:** [registro diferencial por destino](docs/notas/t005-diferencial-20261226.json); [NA-0085](docs/notas/notas-del-asistente.md#na-0085--t-005-contraste-diferencial-de-nuevas-incertidumbres). Se comprueban los objetos Git por árboles no truncados, SHA y tipo, incluidas las dos referencias de árbol y la etiqueta v6.18.66 resuelta a su commit. Se verifica el SHA-256 del tarball contra el registro, la presencia de las 57 rutas nuevas y el hash de cada miembro; no se valida la firma OpenPGP ni la vista cgit. De las 737 ocurrencias nuevas, 735 corresponden a 429, una a tiempo de espera y una a 403. Linux-PAM (URL HTTP citada, redirigida al proyecto oficial) y GCC PR21683 responden HTTP 200; para Hurd la vista Savannah no se recupera, pero el índice oficial de GNU identifica su repositorio. Se incorpora ese índice como alternativa en [Hurd](docs/Hurd.MD) conservando el destino original. La ficha editorial ISO/IEC 9899:2024, referencia 82075, queda identificada; la petición directa sigue devolviendo 403 y no se presume acceso íntegro a la norma.
+
+**Resultado y siguiente paso:** 2063/2063 destinos distintos y 2925/2925 ocurrencias inciertas del corte 67718a8 cuentan con contraste documental (2188 por evidencia anterior, 737 por contraste nuevo). No se ha detectado rotura confirmada en ese corte. No se convierte la corroboración documental en HTTP correcto ni se declara disponibilidad persistente. El siguiente paso de T-005 consiste en definir el criterio de cierre documental y el procedimiento de seguimiento independiente de disponibilidad externa: preservar los estados HTTP reales, contrastar los nuevos destinos y gestionar las roturas que lleguen a confirmarse. Después, emitir el acta de cierre documental con sus límites. No se modifica aquí el auditor, su criterio de salida, sus workflows ni los objetivos de las restantes prioridades; no se inicia ninguna prueba de ingeniería.
+
 ## T-005 — Contraste de incertidumbres externas, 26-12-2026
 
 **Corte:** [382c125](https://github.com/DeRootty/maGNUx/commit/382c125dbeef4e9866454e4ada47d56a42724aa9), cierre T-014. El [grafo](https://github.com/DeRootty/maGNUx/actions/runs/51990912207) y el trabajo de integridad interna de la [auditoría publicada](https://github.com/DeRootty/maGNUx/actions/runs/51990912193) concluyeron con éxito. El trabajo HTTP registró 13.111 ocurrencias externas, 10.356 correctas y 2.755 inciertas, cero roturas confirmadas; 2.714 de las inciertas eran respuestas 429. Se recuperaron los 2.755 registros del log, equivalentes a 2.038 URLs distintas, en concordancia con el total publicado del trabajo. El artefacto original del corte tiene ID 17929315193 (SHA-256 del ZIP comunicado por Actions: `cd9866e67f34bcd528ec4ebf5ac77c1c55434d5eeafa6401d2d63ac05510b942`); no se confunde ese hash comunicado con una descarga local verificada.
