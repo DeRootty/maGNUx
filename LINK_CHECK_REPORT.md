@@ -2,6 +2,40 @@
 
 > [🏠 Inicio](README.md)
 
+## T-005 — Acta de cierre documental, 26-12-2026
+
+**Dictamen:** cerrada T-005 en su alcance documental, por instrucción del autor. El acta se refiere al corte HTTP inmutable [a7da362](https://github.com/DeRootty/maGNUx/commit/a7da362e5cf44ed40847a7f407c7d1ef820f3a8b), cuyo seguimiento y cola han sido contrastados, y al corte de publicación de evidencias [e17f662](https://github.com/DeRootty/maGNUx/commit/e17f6620fa59c2cecdacea2fa298766ded7ed1c9), con regresión interna publicada satisfactoriamente. El commit que integra esta acta es su referencia de cierre; no se presume la disponibilidad externa de documentos añadidos tras el corte HTTP.
+
+### Comprobación de las condiciones de cierre
+
+| Condición establecida en la política de navegación | Evidencia y resultado |
+|---|---|
+| 1. Grafo completo e integridad interna | En a7da362: [grafo](https://github.com/DeRootty/maGNUx/actions/runs/51997126274) y [auditoría interna](https://github.com/DeRootty/maGNUx/actions/runs/51997126360) correctos. En e17f662: [grafo](https://github.com/DeRootty/maGNUx/actions/runs/52017138206) y [auditoría interna](https://github.com/DeRootty/maGNUx/actions/runs/52017138180) correctos: 1080/1080 documentos alcanzables, 10019 relaciones, cero huérfanos, errores o regeneración pendiente; 47056 ocurrencias de enlaces: 14174 rutas internas, 4721 anclas, 14460 referencias Git y 603 mailto sintácticamente válidos; 13098 HTTP omitidos en ese control interno. **Cumplida.** |
+| 2. Contraste completo del inventario HTTP del corte | [Primera ejecución independiente](https://github.com/DeRootty/maGNUx/actions/runs/51997126323): 4822 destinos y 13096 ocurrencias externas; 1925 destinos/9553 ocurrencias correctas según auditor, 2897 destinos/3543 ocurrencias inciertas. Los nueve registros fechados cubren todas las incertidumbres: 1970 destinos/2556 ocurrencias con evidencia anterior y 927/987 contrastados en NA-0087. **Cumplida: 100 % del contraste documental del corte.** |
+| 3. Tratamiento de roturas confirmadas | Cero roturas observadas en ese control; los 530 rangos del último lote fueron comprobados mediante sus fuentes Git, sin hallar un rango inválido. No consta otra rotura posterior sin tratamiento al consultar las ejecuciones; no se afirma ausencia de roturas no observadas. **Cumplida.** |
+| 4. Seguimiento externo operativo y trazable | Workflow independiente activo, ejecución inicial validada (código 2 HTTP conservado; diferencial y ambos artefactos generados con éxito). Descarga y cotejo de los dos ZIP en este cierre: integridad y correspondencia verificadas; cola sin evidencia del corte igual a cero tras cruzar los registros. **Cumplida.** |
+
+### Revalidación de los artefactos y trazabilidad
+
+El cierre refuerza el cotejo anterior, que se había basado en los logs y metadatos: se descargaron los artefactos de la ejecución 51997126323, se verificaron los SHA-256 de los ZIP frente a los digests publicados por Actions y se leyó cada JSON íntegro.
+
+| Artefacto | ID | SHA-256 del ZIP verificado | SHA-256 del JSON extraído |
+|---|---|---|---|
+| navigation-audit | 17931347050 | `11933764db093583a15232003c56660bc8a60ffd861f5a269662af6b749e449c` | `658f3a28e0025549e7b2e42300403628ce4f6ee2d4dd44c7e0273bca6f825519` |
+| http-monitor | 17930509948 | `3a1bf3555c3be8358ecae4350d2236ea7bee8a5ff9fac477067ca31a95239104` | `f23a3dd679d94d440f63cdbf3dc3dbb9feb5e04f83e4a43d843783ca5b465917` |
+
+El comparador versionado leyó el JSON bruto y validó sus totales; su SHA-256 coincide con el consignado en el diferencial. Las 927 URLs exactas de la cola del diferencial coinciden con los cuatro registros de NA-0087 y sus 987 ocurrencias. El cruce del conjunto de incertidumbres del JSON bruto con los nueve registros versionados (3484 URLs históricas) da 2897/2897 destinos y 3543/3543 ocurrencias con evidencia, cero destinos sin evidencia y cero roturas registradas. La retención de artefactos es temporal; los informes y pruebas documentales de fuente permanecen versionados. No se incorporan los ZIP al repositorio.
+
+### Alcance, límites y mantenimiento posterior
+
+- Se cierra la auditoría documental de navegación y el contraste de las incertidumbres del corte identificado; no se transforma el resultado original HTTP incierto en correcto.
+- No se certifican disponibilidad permanente de Internet, licencias, equivalencia lingüística, semántica de contenidos, conformidad POSIX ni ejecución o acreditación de Zalty.
+- El [seguimiento HTTP independiente](.github/workflows/http-monitor.yml) permanece activo con periodicidad semanal, ejecución manual y diferencial. Una incidencia nueva sin evidencia pasa a la cola de revisión y una rotura observada exige tratamiento prioritario. Si una evidencia del corte cerrado resulta refutada, se registra la rectificación o reapertura motivada de T-005, sin alterar el acta histórica.
+- La última observación HTTP disponible al emitir el acta es a7da362. El cierre y los datos de e17f662 no constituyen una nueva auditoría externa de master. No se fuerza otro barrido masivo para obtener un resultado verde.
+- T-014/AX-01–AX-06 mantienen su cierre documental. T-001/GCC-R01, T-002 y las demás cuestiones conservan sus estados; no se inicia ninguna prioridad posterior ni prueba de ejecución en este cambio. La semilla Linux vanilla + SysVinit hasta login conserva la prioridad práctica.
+
+**Trazabilidad:** [política de cierre y seguimiento](docs/NAVIGATION.md#t-005--criterio-de-cierre-documental-y-seguimiento-http-independiente-26-12-2026), [NA-0087 y contraste inicial](docs/notas/notas-del-asistente.md#na-0087--t-005-validación-del-seguimiento-y-contraste-de-su-cola-inicial), [NA-0088](docs/notas/notas-del-asistente.md#na-0088--t-005-acta-de-cierre-documental) y [registro de prioridades](docs/notas/PENDIENTES.md). El acta se integra con los controles locales de grafo, integridad interna, comparador y estructura GCC antes de publicar; las verificaciones de publicación quedan asociadas al commit de cierre.
+
 ## T-005 — Validación del seguimiento y contraste de su cola inicial, 26-12-2026
 
 **Corte:** [a7da362](https://github.com/DeRootty/maGNUx/commit/a7da362e5cf44ed40847a7f407c7d1ef820f3a8b), [primera ejecución independiente 51997126323](https://github.com/DeRootty/maGNUx/actions/runs/51997126323), job 160768495751. Grafo e integridad interna pasaron por separado; el auditor HTTP concluyó con código 2 (incertidumbre), no por roturas. La comparación con el corte e3cca3d (run 51995891527, artefacto 17930182709) y el guardado de ambos informes finalizaron correctamente. Actions confirmó los artefactos `navigation-audit` 17931347050 y `http-monitor` 17930509948, retención hasta 26-03-2027; sus digests comunicados se preservan en los registros. Se corroboran los totales y el procedimiento en los logs, sin afirmar descarga local del ZIP.
