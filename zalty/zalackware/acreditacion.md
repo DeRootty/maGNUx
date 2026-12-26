@@ -9,7 +9,7 @@
 | Z-S01 | Semilla | Arranca dos veces con fuentes y configuración registradas; login TTY, shell y apagado | consola, manifiesto, configuración |
 | Z-S02 | Semilla | Un fallo de raíz o init se distingue de un fallo de login; existe recuperación documentada | traza negativa en VM |
 | Z-R101 | R1 | xuped 01 y dependencias propias operan sin COMM, ADMIN ni Trilobytes; dueño efectivo de PID 1 identificado | árbol de procesos, interfaz ROOT |
-| Z-R102 | R1 | Cada capacidad piloto se observa, invoca y verifica bajo condiciones legítimas; un rechazo no cambia el estado | ficha, resultado, estado anterior/posterior |
+| Z-R102 | R1 | Cada capacidad piloto se observa, invoca y verifica bajo condiciones legítimas; una denegación impide el efecto no autorizado sobre el estado protegido y no lo altera por esa operación. Se comprueban por separado los efectos legítimos de protección y evidencia. | ficha, alcance protegido, resultado, estado anterior/posterior, testigo y control de efectos |
 | Z-R103 | R1 | Semiosis mínima válida y retención/mantenimiento ROOT ante fallo | logs de arranque normal y negativo |
 | Z-R201 | R2 | guped 01 arranca con política inicial sin Dernel; sincronización de catálogo autenticado no instala paquetes | catálogo, procedencia, hash, rechazo |
 | Z-R202 | R2 | Un plan distributivo identifica versiones, dependencias, propietarios de archivos y conflictos; instalación aislada y recuperación | plan, manifiesto, ensayo positivo/negativo |
@@ -18,9 +18,28 @@
 | Z-R402 | R4 | Intermediación solo bajo mandato y tres delegaciones válidas; modo básico sin Alfabeth sigue viable | pruebas de concesión y denegación |
 | Z-C01 | Cierre | Repetición de pruebas previas, límites explícitos y revisión del corpus y de los artefactos | acta de aceptación y release |
 
-**Precisión de lectura de Z-R402:** «modo sin Alfa» era la denominación histórica del modo sin IA. Se conserva el mismo requisito de prueba, ahora expresado conforme al Metal User Alfa y al agente Alfabeth. No se convierte una denegación de transparencia en permiso de sesión ni se modifica el criterio de rechazo de Z-R102, pendiente de AX-04.
+**Precisión de lectura de Z-R402:** «modo sin Alfa» era la denominación histórica del modo sin IA. Se conserva el mismo requisito de prueba, ahora expresado conforme al Metal User Alfa y al agente Alfabeth. No se convierte una denegación de transparencia en permiso de sesión. El criterio de rechazo Z-R102 se precisa a continuación (AX-04), sin alterar las condiciones de Z-R402.
 
-Cada resultado se clasificará pendiente, ejecutado con éxito, ejecutado con fallo o no aplicable justificado. No se computan los no aplicables como éxitos. La evidencia negativa se conserva. La licencia sistémica de Zalty no sustituye las licencias de software. No se afirma que estas pruebas agoten todos los criterios del manifiesto.
+Cada resultado se clasificará pendiente, ejecutado con éxito, ejecutado con fallo o no aplicable justificado. No se computan los no aplicables como éxitos. Un ensayo ejecutado con evidencia inconcluyente se registra como tal y no se computa como éxito ni como incumplimiento demostrado. La evidencia negativa se conserva. La licencia sistémica de Zalty no sustituye las licencias de software. No se afirma que estas pruebas agoten todos los criterios del manifiesto.
+
+## Precisión de Z-R102 — 26-12-2026
+
+**AX-04 (I/P, rectificación del criterio propuesto, no resultado):** «un rechazo no cambia el estado» se refiere a la operación denegada y al estado que el contrato debe preservar, no a la totalidad del estado físico y lógico de la máquina. Antes de ensayar se delimitan el objeto, identidad, condiciones de acceso, efectos prohibidos y transiciones protegidas, incluidas las indirectas o transitorias y la entrega de información. Se fijan también los efectos propios de protección que sí están autorizados y las observaciones que permiten discriminar unos de otros.
+
+Una denegación puede generar un testigo, registrar una excepción o consumir recursos de contabilidad; puede activar una medida de protección previamente establecida, como retener un paso dependiente. Tales actuaciones necesitan fundamento y autoridad propios, alcance y límites verificables. No son permisos para ejecutar parte de la operación denegada, conceder privilegios, revelar información protegida o cambiar arbitrariamente el recurso bajo la etiqueta de auditoría. La pérdida de un testigo no convierte la denegación en autorización ni demuestra que el efecto prohibido no se produjo. No todo intento requiere exportar un evento: su tratamiento y destino se sujetan a los contratos aplicables.
+
+| Situación que se contrasta | Resultado que se puede acreditar con observaciones suficientes |
+|---|---|
+| Solicitud no admitida por contrato, o denegada por control nativo antes del efecto prohibido | No se produce el efecto no autorizado ni se cambia el estado protegido por esa actuación. Distinguir quién deniega y, si no se invoca el motor, no inventar una respuesta del kernel. |
+| Actuación autorizada y concluida | Contrastar su efecto real con el esperado y las condiciones de continuidad o cese. Un retorno formal no basta por sí solo. |
+| Fallo, interrupción o revocación después de iniciar la actuación | Registrar alcance, efectos parciales o ya consumados, estado de los pendientes, medidas legítimas de retención/recuperación y límites. No reclasificar automáticamente como denegación previa. No prometer reversión ni reintentar sin comprobar la semántica. |
+| Evidencia incompleta, contradictoria o atribución incierta | Resultado no acreditado; declarar la indeterminación y conservar la evidencia disponible. |
+
+**Contraste candidato de aplicación (no nuevas puertas Rn):** sobre una capacidad piloto inocua y aislada, comparar una ejecución sin solicitud, una autorizada y otra denegada; comprobar el estado protegido anterior y posterior, ausencia del efecto indebido durante la operación, salidas accesibles al solicitante y registro legítimo. Un cambio simultáneo de otro actor no se atribuye a la solicitud por mera coincidencia; si es necesario, aislar o identificar la intervención concurrente mediante controles. Una instantánea final igual a la inicial no demuestra por sí sola ausencia de efectos intermedios ni de divulgación. Verificar los casos de fallo o revocación durante la ejecución y, si se declara recuperación, comprobar su alcance y efectos residuales.
+
+Por ejemplo, negar el encendido de una luminaria no impide que el sistema registre ese intento: la luz debe permanecer bajo su condición legítima, no necesariamente apagada, y el registro necesita su propia autorización. No se presupone que una syscall sea una transacción reversible. Las [fichas Linux de write](../../docs/kernel/superficies-expuestas/linux-6.18.66/interfaz-externa/syscalls/manual-es/write.md) y [close](../../docs/kernel/superficies-expuestas/linux-6.18.66/interfaz-externa/syscalls/manual-es/close.md) ilustran respectivamente una transferencia parcial y un error que puede notificarse tras liberar el descriptor; el [diferencial Landlock](../../docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/landlock.md) distingue permiso y registro de denegación. Son referencias documentales, no pruebas de Zalackware.
+
+La precisión desarrolla las asunciones de actuación, gobernabilidad y observabilidad de la [idoneidad instrumental](../../docs/manifesto/base-axiomatica-idoneidad-instrumental.md). Se mantiene la exigencia de denegación efectiva; no se modifica retrospectivamente ningún resultado ni se fija una taxonomía de Reaction, campos del contrato, un protocolo de revocación o un mecanismo de enforcement. Aplicar esta lectura a los controles negativos del resto de Rn sin anticipar dependencias; todos siguen pendientes.
 
 ## Ampliación propuesta — servicios 02
 

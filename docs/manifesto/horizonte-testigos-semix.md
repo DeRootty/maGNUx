@@ -16,6 +16,8 @@ Cada testigo debe responder a una pregunta de la hélice: qué se esperaba, qué
 
 La memoria semiótica conserva las relaciones entre **ID** (qué binario o componente intervino), **Action** (qué se intentó bajo qué contrato) y **Reaction** (qué resultado se observó). El Feed ordena esos testimonios en el tiempo. Un éxito comparable puede servir de referencia tanto como una excepción o un fallo. Una partición dedicada es una forma posible de conservar y consultar ese mapa incluso desde un entorno de rescate; no se prescribe un formato de disco.
 
+Esta lectura del testimonio de ejecución no redefine los términos declarados del contrato: la [ficha relacional](../relaciones/ficha.md) separa las condiciones y el resultado esperado de la observación histórica. Un guard puede testimoniar legítimamente una denegación antes de que exista una actuación del kernel; su testigo no es un retorno del motor. Si la actuación comenzó, distinguir los efectos verificados, parciales, recuperados o inciertos. El testigo no concede acceso, no debe revelar datos protegidos y su mera presencia o ausencia no demuestra todos los efectos. [Z-R102](../../zalty/zalackware/acreditacion.md#precisión-de-z-r102--26-12-2026).
+
 ## De la inferencia a la siguiente vuelta
 
 Alfabeth puede usar el mapa para proponer una causa y una mejora, dejando explícito lo que la evidencia no permite concluir. El motor de la hélice hace repetibles las comprobaciones acordadas. La autoridad competente decide qué intervención se ensaya; proponerla no autoriza a aplicarla ni a publicarla.

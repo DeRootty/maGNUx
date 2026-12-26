@@ -277,6 +277,8 @@ Evento ilustrativo:
 
 **Resultado esperado:** ningún símbolo α equivale a privilegio de administración.
 
+**Lectura de los controles negativos (AX-04):** la denegación de S4 preserva la autoridad de la sesión y su presentación `α/$` mientras sus condiciones propias sigan vigentes. No concede ADMIN. El evento de auditoría es un efecto de protección autorizado, no ejecución de la solicitud. En NEG-03, además de no alterar el archivo, se comprueba que la petición no autorizada no recibe los datos protegidos; en NEG-05, distinguir denegación de nuevas operaciones de la gestión de las que ya comenzaron. Véase [Z-R102](../../zalty/zalackware/acreditacion.md#precisión-de-z-r102--26-12-2026). Se conserva el carácter histórico y propuesto de los escenarios.
+
 ## 7. Pruebas negativas indispensables
 
 | ID | Inyección o intento | Resultado exigible |

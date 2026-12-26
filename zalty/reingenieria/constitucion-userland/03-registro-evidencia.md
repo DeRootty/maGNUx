@@ -15,15 +15,17 @@
 | .config, kernel, rootfs, initramfs y sus hashes | — |
 | Programa efectivo, PID/PPID, credenciales | — |
 | Superficies utilizadas (KSE / REL) | — |
-| Precondiciones y estado inicial | — |
+| Precondiciones, estado inicial y ámbito protegido en caso de denegación | — |
 | Comando/entrada y código de retorno | — |
 | Resultado esperado y observado | — |
 | Evidencia (consola, logs, traza, manifiesto) | — |
-| Control negativo y recuperación | — |
+| Control negativo: decisión, efectos protegidos, testigo autorizado y recuperación comprobada si procede | — |
 | Diferencia respecto al corte previo | — |
 | Estado y revisión de aceptación | pendiente |
 
 La evidencia puede contener rutas, nombres de usuario, identificadores materiales o credenciales. Antes de publicar, eliminar secretos y datos no necesarios; conservar hashes y un registro de la redacción sin falsear resultados. El estado esperado no se presenta como observado. Un fallo sin diagnóstico es un resultado válido de investigación, no una acreditación.
+
+En pruebas de rechazo, registrar por separado la decisión de admisión, la eventual invocación al motor, el resultado y los efectos efectivamente observados, incluidos los parciales o de protección legítima. Ante ausencia de datos, no afirmar que nada ocurrió. Identificar las actuaciones concurrentes relevantes y el alcance de la recuperación; conservar la incertidumbre si no se puede atribuir un efecto. [Precisión Z-R102](../../zalackware/acreditacion.md#precisión-de-z-r102--26-12-2026). Son datos del registro de pruebas, no nuevos campos de ID–Action–Reaction.
 
 ## Registro maestro inicial
 

@@ -35,6 +35,8 @@ Jerarquía funcional propuesta, no árbol de procesos obtenido. El servicio xupe
 
 /boot/metal/ representa las capacidades negociables y sus términos ID–Action–Reaction, no un volcado indiscriminado de /sys ni de /proc. La fuente de verdad material sigue siendo el kernel. No se presume que un socket por sí solo autentique ni que Linux interprete semiosis. Las declaraciones persistentes se relacionan con identidades vivas al arrancar; estados, fallos y resultados se registran aparte. /LoaD/ conserva su función distributiva ya documentada; no se redefine aquí.
 
+**Precisión experimental (AX-04):** antes del piloto Z-R102, delimitar qué protege la denegación: recurso, estado y efectos de la operación no permitida, incluidos datos que no deban entregarse. El rechazo contractual previo no es una Reaction del kernel si no se le remitió la operación; distinguirlo de los retornos y efectos materiales de una actuación ya iniciada. Registrar el rechazo según las competencias y condiciones autorizadas, sin sobrescribir contratos ni confundir su testigo con la operación denegada. [Criterio Z-R102](../../zalackware/acreditacion.md#precisión-de-z-r102--26-12-2026).
+
 ## Selección del corte
 
 1. Reproducir la semilla sin modificaciones.

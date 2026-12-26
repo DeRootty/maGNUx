@@ -67,7 +67,7 @@ La [semilla Linux + SysVinit](../../zalty/reingenieria/constitucion-userland/pra
 1. Reproducir el arranque hasta login TTY con fuentes, configuración, dependencias y evidencias registradas.
 2. Identificar las responsabilidades efectivas de PID 1 y conservar las obligaciones necesarias.
 3. Seleccionar una operación material legítima, registrar su fuente, precondiciones y efectos, e interpretar su contrato sin modificar inicialmente Linux.
-4. Encapsular observación, invocación autorizada y verificación; contrastar estado anterior y posterior, incluyendo una denegación sin cambio indebido.
+4. Encapsular observación, invocación autorizada y verificación; contrastar estado protegido anterior y posterior, ausencia de efectos no autorizados y evidencia legítima de la denegación. Distinguirla de un fallo después de iniciar la actuación ([Z-R102](../../zalty/zalackware/acreditacion.md#precisión-de-z-r102--26-12-2026)).
 5. Acreditar la independencia de mantenimiento ROOT respecto a COMM, ADMIN y Trilobytes; ensayar fallo, retención y recuperación.
 6. Justificar cualquier carencia real antes de plantear un anclaje en Linux. Una ausencia de interfaz durante una fase puede deberse a configuración o dependencias, no necesariamente a falta de código en el kernel.
 

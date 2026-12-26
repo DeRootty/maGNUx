@@ -232,6 +232,8 @@ Los mecanismos competentes deben poder emitir tres resultados, que Trilobytes pr
 
 La capacidad de negar es esencial para el sistema; **no implica que el renderizador tenga poder soberano de veto**. La denegación debe aplicarla el ejecutor o guard autorizado, y Trilobytes debe revelarla con evidencia.
 
+Revelar legítimamente una denegación no ejecuta la acción denegada ni convierte el testigo en permiso de acceso a los datos del recurso. La barrera de sesión, la decisión del guard, el efecto sobre el estado protegido y su representación son comprobaciones distinguibles; la pérdida de un testigo no acredita que la operación fuera inocua. En caso de fallo tras iniciar una operación, se revela su alcance verificado o su incertidumbre, no una denegación previa ficticia. [Criterio de aceptación Z-R102](../../zalty/zalackware/acreditacion.md#precisión-de-z-r102--26-12-2026).
+
 ---
 
 ## Relación con Dernel

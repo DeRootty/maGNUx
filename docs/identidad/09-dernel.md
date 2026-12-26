@@ -114,6 +114,8 @@ En un sistema estrictamente semiótico, una operación de aplicación solo se re
 
 Por ejemplo, el consentimiento orgánico para instalar una aplicación no sustituye su contrato de ejecución. Si falta un contrato exigible o no es válido, en modo estricto se deniega el arranque antes de traducir o remitir al kernel las operaciones de esa ejecución. Que la aplicación pudiera ejecutarse sobre Linux convencional no justifica una vía alternativa en modo estricto. La persona puede recibir una respuesta que indique qué condición contractual impidió el arranque, sin confundir la denegación con un fallo del kernel.
 
+En el contraste de esa frontera, impedir una ejecución no autorizada es distinto de impedir cualquier modificación del estado de la máquina. Un testigo legítimo del rechazo puede existir sin producir ni conceder el efecto denegado; sus datos y divulgación también están sujetos a contrato. Si el motor no recibió la operación, no se le atribuye un resultado. Si ya fue invocada, una devolución de error no demuestra que todos sus efectos se hayan evitado o revertido. [Precisión de aceptación Z-R102](../../zalty/zalackware/acreditacion.md#precisión-de-z-r102--26-12-2026).
+
 Esta regla describe el diseño de maGNUx. No acredita que Linux vanilla implemente esa mediación ni modifica por sí sola el modo de compatibilidad. El [registro de fuentes dernelizables de Linux 6.18.66](../kernel/superficies-expuestas/linux-6.18.66/README.md) sirve de referencia para estudiar las interfaces, no como prueba de que el modo estricto ya funcione.
 
 ### Adminland sostiene la capacidad; Userland consume la capacidad

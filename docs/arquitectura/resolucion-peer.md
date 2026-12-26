@@ -35,6 +35,8 @@ Como hipótesis asistidas: carga, resolución y retorno son tres estados candida
 
 La relación con la homeostasis es una inferencia: máquinas especializadas podrían resolver actividad reglada sin intervención permanente de Alfabeth. No se confunde resolución local con autorización de otras capas ni con revelación consciente por Alfa. Véanse [hélice](../manifesto/04-helice-alfa-continuidad.md) y [bus](05-bus-arranque.md).
 
+**Distinción de contraste (AX-04, I/P):** la admisión no equivale a culminación. Si una solicitud se deniega antes de remitir la actuación al kernel, el resultado de esa decisión se testimonia bajo su propia autoridad, sin inventar una Reaction material. Si Action00 ya se materializó y falla Action01, la secuencia no se considera resuelta como un todo ni necesariamente revertida. El tratamiento de ActionNN pendientes, la validez de las condiciones durante la ejecución, el alcance real de los efectos y la eventual recuperación deben contrastarse sin inferir aceptación por silencio o éxito por mera devolución de ActionTT. No se fijan estados o formato de retorno. [Criterio Z-R102](../../zalty/zalackware/acreditacion.md#precisión-de-z-r102--26-12-2026).
+
 ## 4. Contraste propuesto
 
 Prototipo inocuo con instrucciones finitas y resultados conocidos: comprobar orden, admisión, depósito unitario, composición, retorno y trazabilidad; ensayar saturación, fallo, interrupción y ausencia de piezas. Medir pérdida, latencia y memoria. Contrastar la frontera con Linux y el frontend Dernel sin atribuir al prototipo protección integral ni compatibilidad universal. Se conserva la prioridad Linux vanilla + SysVinit hasta login.

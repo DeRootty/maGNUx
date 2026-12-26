@@ -42,6 +42,8 @@ En otro campo se conserva el grado de recuperación y atribución de fuentes del
 
 Aplicadas a la [idoneidad instrumental](../manifesto/base-axiomatica-idoneidad-instrumental.md), estas distinciones impiden convertir una referencia técnica de Linux en prueba de maGNUx, o una fuente compilable, un ejemplo de salida o un plan de ensayo en evidencia E. La referencia de Linux describe sus medios; la asunción instrumental fija qué se espera de ellos; el postulado y la propuesta expresan lo que se quiere contrastar. Solo el resultado observado de una ejecución con condiciones identificadas acredita aquello que efectivamente se ensayó. Una divergencia no se atribuye de antemano al instrumento ni a la composición propia.
 
+En un control negativo, la condición esperada no es inmovilidad global del sistema sino ausencia atribuible de efectos no autorizados en el ámbito protegido, con evidencia y medidas de protección previstas por separado. Fijar ese ámbito y sus controles antes del ensayo; una coincidencia de instantáneas no acredita por sí sola ausencia de efectos transitorios o de divulgación. Distinguir rechazo de admisión, fallo durante actuación e incertidumbre, sin corregir resultados retrospectivamente. [Precisión de Z-R102](../../zalty/zalackware/acreditacion.md#precisión-de-z-r102--26-12-2026).
+
 Las inferencias ad hoc del asistente se registran en [Notas del asistente](notas-del-asistente.md), con puntos de conexión, origen, estado y rectificaciones. Este cuaderno complementa el registro maestro; no sustituye el juicio de aceptación del autor.
 
 ## 3. Registro maestro inicial

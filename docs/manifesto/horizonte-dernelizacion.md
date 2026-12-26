@@ -18,6 +18,8 @@ En el diseño propuesto, la semiosis no depende de que el ejecutable la conozca.
 
 La reiteración y diversidad de ejecuciones enriquecen el mapa semiótico. Este puede servir a ingenieros o a herramientas de asistencia SEMIX y Alfabeth para estudiar una eventual refactorización. No se garantiza cobertura exhaustiva, reconstrucción exacta del código ni equivalencia funcional; los puntos de observación y mecanismos de correlación quedan por acreditar.
 
+El reporte también distingue una solicitud denegada de una actuación del motor que falla o concluye parcialmente. Si se impidió la invocación, no debe fabricarse un resultado del kernel: puede existir un testigo de la decisión del guard autorizado. Si hubo ejecución, se contrastan la expectativa de Reaction y los efectos efectivamente observados, declarando lagunas o incertidumbre. No confundir registrar una denegación con haber concedido la operación, ni la ausencia de evento con ausencia de efectos. [Criterio de contraste Z-R102](../../zalty/zalackware/acreditacion.md#precisión-de-z-r102--26-12-2026).
+
 ## 3. Soberanía y fronteras
 
 El software ejecutado no adquiere autoridad para imponer límites a la capacidad de observación de la máquina soberana. La máquina testimonia su propia actividad. xGNUpeD, desde COMM, marca las fronteras interdominios y resuelve qué evidencia puede salir, con qué destinatario y finalidad.

@@ -42,13 +42,15 @@ Propuesta de contraste (P): con la semilla ya acreditada, seleccionar una capaci
 
 | Caso en VM | Evidencia esperada |
 |---|---|
-| No hay solicitud, o la solicitud no está autorizada | El servicio de ensayo no arranca; el login y el cierre de sesión siguen funcionando. |
+| No hay solicitud, o la solicitud no está autorizada | El servicio de ensayo no arranca ni escribe su registro de actividad; el login y el cierre de sesión siguen funcionando. Distinguir ausencia de solicitud de denegación observada por la ruta de admisión, que puede producir un testigo autorizado separado. |
 | Solicitud autorizada | El ejecutor inicia el servicio una vez y el registro distingue «lanzado» de «listo». |
 | Servicio lanzado pero no confirma dentro del plazo | No se da paso al siguiente tramo; se registra el vencimiento; la TTY sigue disponible. |
 | Piloto no disponible | SysVinit sigue ejerciendo PID 1, se mantiene la recuperación prevista y ningún inicio dependiente queda autorizado por defecto. |
 | Retorno a A | Arranque y apagado de referencia recuperados desde la imagen o instantánea anterior. |
 
 Al cierre, adjuntar la matriz, trazas de A y B y una lista de cambios con sus pruebas. **Solo si se demuestra que una obligación no puede verificarse o supervisarse fuera de PID 1 se estudia incorporarla al responsable PID 1.** Si se llega a derivar y distribuir código de SysVinit, registrar procedencia y preservar los avisos y la licencia aplicable.
+
+Para el contraste negativo, el registro escrito por el servicio de prueba es distinto del testigo de la decisión del piloto. Comprobar con observaciones de proceso y de efectos que el servicio no se lanzó por otra vía, no solo que falta su línea de log; distinguir arranque denegado de un servicio lanzado que falla o no confirma disponibilidad. Aplicar la [precisión de Z-R102](../../../zalackware/acreditacion.md#precisión-de-z-r102--26-12-2026), sin convertir este ensayo posterior en la primera mutación de ROOT.
 
 [Primer hito ROOT publicado](https://github.com/DeRootty/maGNUx/blob/master/zalty/reingenieria/constitucion-userland/01-hito-root.md) · [Manifiesto de xMETUpeD](https://github.com/DeRootty/maGNUx/blob/master/zalty/components/xMETUpeD/README.md) · [Registro de evidencia](https://github.com/DeRootty/maGNUx/blob/master/zalty/reingenieria/constitucion-userland/03-registro-evidencia.md)
 
