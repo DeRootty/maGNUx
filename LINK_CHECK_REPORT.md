@@ -2,6 +2,33 @@
 
 > [🏠 Inicio](README.md)
 
+## T-005 — Validación del seguimiento y contraste de su cola inicial, 26-12-2026
+
+**Corte:** [a7da362](https://github.com/DeRootty/maGNUx/commit/a7da362e5cf44ed40847a7f407c7d1ef820f3a8b), [primera ejecución independiente 51997126323](https://github.com/DeRootty/maGNUx/actions/runs/51997126323), job 160768495751. Grafo e integridad interna pasaron por separado; el auditor HTTP concluyó con código 2 (incertidumbre), no por roturas. La comparación con el corte e3cca3d (run 51995891527, artefacto 17930182709) y el guardado de ambos informes finalizaron correctamente. Actions confirmó los artefactos `navigation-audit` 17931347050 y `http-monitor` 17930509948, retención hasta 26-03-2027; sus digests comunicados se preservan en los registros. Se corroboran los totales y el procedimiento en los logs, sin afirmar descarga local del ZIP.
+
+| Magnitud | e3cca3d | a7da362 |
+|---|---:|---:|
+| Ocurrencias externas | 13094 | 13096 |
+| HTTP correctas por el auditor | 9215 | 9553 |
+| Ocurrencias inciertas | 3879 | 3543 |
+| URLs distintas inciertas | 2962 | 2897 |
+| URLs inciertas sin evidencia anterior | 443 | 927 |
+| Roturas confirmadas | 0 | 0 |
+
+El diferencial automático registra 2353 URLs recurrentes inciertas (2942 ocurrencias), 544 que pasan de correctas a inciertas (601 ocurrencias), 609 que pasan de inciertas a correctas (937 ocurrencias) y una nueva URL correcta (dos ocurrencias). De las 2897 inciertas, 1970 tenían evidencia documental previa (2556 ocurrencias); se recuperan 3543 registros inciertos del log y se obtienen las 927 URLs pendientes (987 ocurrencias) por diferencia exacta con los cinco registros versionados. El crecimiento de la cola no equivale a aparición de roturas.
+
+| Clasificación de la cola contrastada | Destinos | Ocurrencias |
+|---|---:|---:|
+| Objetos Git Linux y GCC (incluidos rangos de líneas) | 879 | 930 |
+| Archivos man-pages 6.20 | 5 | 5 |
+| Ejecuciones históricas corroboradas mediante API | 11 | 15 |
+| Reintento HTTP 200 | 32 | 37 |
+| **Total** | **927** | **987** |
+
+**Evidencia:** [Linux rutas](docs/notas/t005-diferencial-20261226-seguimiento-linux-rutas.json), [Linux rangos 1](docs/notas/t005-diferencial-20261226-seguimiento-linux-lineas-1.json), [Linux rangos 2](docs/notas/t005-diferencial-20261226-seguimiento-linux-lineas-2.json) y [GCC, man-pages y referencias restantes](docs/notas/t005-diferencial-20261226-seguimiento-resto.json). Se verificaron 348 rutas Linux sin ancla, 504 rangos de líneas Linux, 26 rangos GCC y una ruta GCC sin ancla, en las revisiones citadas. Se recuperaron los árboles exactos de los commits Git y, para los rangos, 36 archivos fuente distintos por revisión/ruta; se comprobaron SHA-1 de objeto, SHA-256 de bytes y límites inclusivos de cada rango. Las etiquetas remiten a los commits verificados. Los cinco miembros de man-pages se recuperaron del tarball cuyo SHA-256 coincide con el registro; no se verificó firma OpenPGP ni la vista cgit. Las 11 ejecuciones históricas se identificaron mediante API (ID, commit, resultado) sin atribuirles un nuevo HTTP 200 de la vista web. Las 32 referencias restantes respondieron 200 en reintento directo, incluidas las dos anclas de la wiki sanitizers que se localizaron en el HTML recibido.
+
+**Resultado:** las 2897/2897 URLs distintas y 3543/3543 ocurrencias inciertas del corte de referencia a7da362 tienen evidencia documental fechada (1970 anteriores + 927 nuevas); el comparador vuelve a cargar los nueve registros con 3484 URLs históricas verificadas, y la cola sin evidencia de este corte queda en cero. Los resultados HTTP originales no se recalifican. No se identificaron rangos inválidos, roturas confirmadas ni motivos para sustituir enlaces; no se cambian fuentes, código, auditor ni workflows. El mecanismo independiente está validado de extremo a extremo en su primera ejecución. Queda emitir, por separado, el acta de cierre documental de T-005, sin extender el dictamen a cortes futuros. [NA-0087](docs/notas/notas-del-asistente.md#na-0087--t-005-validación-del-seguimiento-y-contraste-de-su-cola-inicial).
+
 ## T-005 — Criterio y seguimiento HTTP independiente, 26-12-2026
 
 **Criterio:** [política de navegación y cierre documental](docs/NAVIGATION.md#t-005--criterio-de-cierre-documental-y-seguimiento-http-independiente-26-12-2026). La evidencia de fuente fechada se separa de la disponibilidad HTTP. El control interno permanece al publicar; el [workflow externo](.github/workflows/http-monitor.yml) se programa semanalmente y admite ejecución manual sobre master. El [comparador](scripts/monitor-http.py) verifica informes completos, registra transiciones por URL literal y separa roturas observadas e incertidumbres sin evidencia documental previa. El auditor original y sus códigos de salida permanecen intactos. Se conservan los dos artefactos y los registros documentales históricos. No se emite acta automática.
