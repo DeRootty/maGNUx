@@ -6,7 +6,7 @@
 **Estado:** arquitectura y programa experimental; ninguna de las cuatro capas constitutivas se acredita implementada por este documento.  
 **Base práctica vigente:** Linux vanilla, SysVinit y reconstrucción hasta login TTY; initramfs/QEMU como banco de pruebas auxiliar.  
 **Arquitectura de referencia inicial:** x86_64.  
-**Implementación experimental:** Zalty, mediante [Zalackware Rn](../../zalty/zalackware/README.md).
+**Programa de implementación experimental:** Zalty, mediante [Zalackware Rn](../../zalty/zalackware/README.md).
 
 ## En pocas palabras
 

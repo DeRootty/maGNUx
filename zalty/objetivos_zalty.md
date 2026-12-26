@@ -4,6 +4,8 @@
 
 Este documento recoge los objetivos iniciales de Zalty como distribución GNU/Linux compatible con el manifiesto maGNUx.
 
+Se conserva como antecedente de diseño, no como informe de resultados: los ejemplos de versiones, estados, informes de agente, diagnósticos y contratos son ilustrativos, incluso cuando se redactan como salidas de una máquina. No prueban la existencia de una instalación con esos estados. El [programa Zalackware](zalackware/README.md) distingue la referencia nativa, el ensayo y el grado acreditado.
+
 Zalty parte de una idea central:
 
 ```text

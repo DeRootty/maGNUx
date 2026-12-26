@@ -10,7 +10,7 @@
 
 ## La cuestión que se abre después del protosistema raíz
 
-El arranque actual de Zalty ensaya HostID, política y comunicación temprana sobre Linux/initramfs. La propuesta Alfa investiga una etapa futura: **instanciar antes del Linux ordinario un dominio de ejecución con memoria reservada**, para que Linux descubra después su interfaz como un recurso del sistema.
+Los artefactos históricos HostID v0.1 de Zalty están destinados a ensayar identidad, política y comunicación temprana sobre Linux/initramfs; su existencia no acredita una ejecución QEMU. La semilla Linux vanilla + SysVinit hasta login conserva la prioridad práctica. La propuesta Alfa investiga una etapa futura: **instanciar antes del Linux ordinario un dominio de ejecución con memoria reservada**, para que Linux descubra después su interfaz como un recurso del sistema.
 
 No es «instalar un segundo kernel dentro del archivo RAM» y esperar que Linux lo reconozca. RAM almacena código y estado, pero **el micronúcleo seL4 necesita instrucciones ejecutadas por un procesador compatible**. Una NPU especializada en operaciones tensoriales no ejecuta necesariamente un sistema operativo.
 

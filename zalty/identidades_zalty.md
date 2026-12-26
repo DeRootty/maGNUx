@@ -2,6 +2,8 @@
 
 > Documento conceptual sobre la aparición de tres identidades fundamentales dentro del modelo maGNUx/Zalty: `root`, `admin` y `comm`.
 
+Antecedente conceptual: la aparición de las identidades semióticas pertenece al diseño por verificar. La existencia de cuentas y credenciales nativas de Linux no acredita autoridad semiótica. Rige la [constitución de cuatro dominios](../docs/manifesto/01-manifiesto.md#constitución-de-la-distribución-y-habilitación-de-dominios).
+
 [⬅ Volver al índice de Zalty](readme.md) · [Objetivos de Zalty](objetivos_zalty.md)
 
 ---

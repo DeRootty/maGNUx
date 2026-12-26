@@ -8,6 +8,8 @@
 
 ## En pocas palabras
 
+Los estratos expresan competencias de la arquitectura objetivo, no anillos físicos de privilegio ni capas ya instaladas. Su contraste parte de las capacidades nativas de Linux y de la [idoneidad instrumental](../manifesto/base-axiomatica-idoneidad-instrumental.md); Zalackware organiza el programa de ensayos de constitución progresiva de los dominios.
+
 maGNUx organiza el sistema en tres estratos persistentes:
 
 ```text

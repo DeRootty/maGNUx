@@ -6,13 +6,15 @@
 
 **Continuación documental:** [Superficie dernelizable](../kernel/superficies-expuestas/README.md) — inventario de interfaces expuestas, documentación española y originales de referencia. Se trata de superficies candidatas a estudio, no de competencias ya delegadas ni de mecanismos de mediación acreditados.
 
+La [idoneidad instrumental](base-axiomatica-idoneidad-instrumental.md) distingue la mecánica nativa del kernel —que incluye sus propias comprobaciones— del comportamiento que se espera al componerla con lógica semiótica. La frontera exclusiva, las referencias protegidas y los informes Action/Reaction de este texto pertenecen al diseño por demostrar; no se supone que Linux ya las ofrezca ni que el inventario agote su superficie de interacción.
+
 ## 1. Continuidad sin refactorización obligatoria
 
 La no fragmentación del ecosistema se extiende a las aplicaciones: dernelizar el kernel significa habilitar su ejecución convencional dentro del dominio semiótico sin exigir una versión Z. No significa trasladar indiscriminadamente código del kernel a ADMIN ni sustituir Linux. La aplicación no Z se reconoce como tal; se informa al usuario de las diferencias de garantías y, si acepta dentro de sus competencias y se satisfacen las demás condiciones, se resuelve su contrato de ejecución. La autorización no concede privilegios ajenos ni garantiza compatibilidad binaria.
 
 ## 2. El estado de reporte
 
-La semiosis no depende de que el ejecutable la conozca. xMETUpeD prepara la organización semiótica de RAM y reconoce los formatos de almacenamiento semiótico previstos; las capas y sus demonios reportan Reaction de los Action observados dentro de sus competencias. Al ejecutar una aplicación no Z, los demonios entran en estado de reporte. El binario original sirve de referencia común para correlacionar testimonios sin exigir su modificación.
+En el diseño propuesto, la semiosis no depende de que el ejecutable la conozca. xMETUpeD prepararía la organización semiótica de RAM y reconocería los formatos de almacenamiento semiótico previstos; las capas y sus demonios reportarían Reaction de los Action observados dentro de sus competencias. Al ejecutar una aplicación no Z, los demonios entrarían en estado de reporte. El binario original sirve de referencia común para correlacionar testimonios sin exigir su modificación.
 
 La reiteración y diversidad de ejecuciones enriquecen el mapa semiótico. Este puede servir a ingenieros o a herramientas de asistencia SEMIX y Alfabeth para estudiar una eventual refactorización. No se garantiza cobertura exhaustiva, reconstrucción exacta del código ni equivalencia funcional; los puntos de observación y mecanismos de correlación quedan por acreditar.
 
@@ -42,7 +44,7 @@ La dernelización prolonga la [factorización de ingenierías](horizonte-factori
 
 ## 7. De la continuidad del ecosistema a la frontera de exposición
 
-La continuidad de aplicaciones conduce a precisar la dernelización: el kernel es el motor operativo y xMETUpeD materializa las bases semióticas. El autor establece que, en modo de protección, el kernel solo se muestra a xMETUpeD y acepta órdenes exclusivamente de este; el Dernel se muestra al userland como frontend del kernel. No se transfiere la soberanía material a ADMIN ni se altera la competencia interdominios de COMM. La autonomía interna del motor no se confunde con la recepción de órdenes externas.
+La continuidad de aplicaciones conduce a precisar la dernelización: el kernel es el motor operativo y xMETUpeD materializa las bases semióticas. El autor establece como objetivo que, en el modo de protección propuesto, el kernel solo se muestra a xMETUpeD y acepta órdenes exclusivamente de este; el Dernel se muestra al userland como frontend del kernel. No se transfiere la soberanía material a ADMIN ni se altera la competencia interdominios de COMM. La autonomía interna del motor no se confunde con la recepción de órdenes externas.
 
 La compatibilidad de las aplicaciones convencionales sigue siendo el objetivo: preservar las interfaces que necesitan sin permitir una interlocución que eluda la frontera protegida. Linux vanilla es el punto de partida experimental, no una realización actual de ese modo. La mediación de syscalls, ABI, memoria compartida y demás interfaces requiere investigación; no se ha elegido un mecanismo ni demostrado compatibilidad. El autor contempla proponer a los desarrolladores de Linux adaptaciones frontera que suavicen el acoplamiento. Primero se contrastarán los mecanismos existentes y se justificarán las carencias; no se presupone aceptación upstream ni un fork.
 

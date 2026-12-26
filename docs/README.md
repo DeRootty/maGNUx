@@ -12,6 +12,8 @@ La documentación nueva funciona como columna vertebral. Los conceptos del corpu
 
 El resumen ejecutivo permite una primera orientación; las especificaciones iniciales se ofrecen como consulta, no como conocimientos previos exigidos. Para adquirir los fundamentos, se continúa con el manifiesto y la hipótesis central, el arquetipado, el método y la base axiomática; con esas referencias se vuelve a las especificaciones y se estudia la arquitectura antes de pasar al ensayo en Zalty.
 
+El lector puede contrastar la arquitectura objetivo con las capacidades nativas descritas en el [inventario de superficies expuestas de Linux](kernel/superficies-expuestas/README.md). La [base de idoneidad instrumental](manifesto/base-axiomatica-idoneidad-instrumental.md) es el puente entre esas referencias y la experiencia: los antecedentes de arranque soberano conservados al final del índice son modelos de diseño, no constataciones de funciones ya implantadas.
+
 La numeración es editorial y local a cada índice. Las ampliaciones temáticas se ordenan como 4.1, 4.2, 4.3… (antes bis, ter, quater); no son números de archivo, anillos, PIDs, releases ni IDs de rectificación. Se mantienen los números de los apartados principales y las rutas históricas.
 
 | Orden | Plano | Entrada | Función |

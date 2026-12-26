@@ -6,6 +6,8 @@
 
 ## El límite reconocido
 
+Este antecedente examina el horizonte de cooperación entre hardware y software, no una dependencia demostrada. La necesidad de hardware especializado o de intervención sobre el kernel queda por contrastar; no es requisito previo de la semilla Linux vanilla + SysVinit ni de la existencia de Alfa.
+
 maGNUx reconoce explícitamente un límite: ciertos cambios **no madurarán por completo si el hardware no acompaña**.
 
 El software puede:
@@ -98,6 +100,8 @@ Estos hacks **no son excluyentes**, sino necesarios aunque el hardware esté deb
 ---
 
 ## La posición de maGNUx ante esto
+
+El diagrama conserva la contraposición conceptual del estudio inicial: «estado actual» refleja la situación de partida que se pretendía investigar, no un registro de software arrancado ni una prueba de que todo hardware carezca de soporte. Los hacks, el initramfs semiótico y el hardware especializado son líneas de investigación cuya necesidad y suficiencia se pondrían a prueba. No se exigen para la semilla Linux vanilla + SysVinit ni para la existencia ordinaria de Alfa; aplica la [idoneidad instrumental](../manifesto/base-axiomatica-idoneidad-instrumental.md).
 
 ```
 Estado actual:

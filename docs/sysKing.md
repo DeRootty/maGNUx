@@ -4,6 +4,8 @@
 
 Este documento desarrolla el punto **1. Soberanía sistémica** dentro de maGNUx.
 
+**Nota de alcance (26-12-2026):** se conserva el antecedente conceptual de la soberanía temprana, incluidos sus diagramas y propuestas de cargador y microkernel. Que un firmware busque una instrucción externa no acredita semiosis, y las capacidades nativas dependen de la plataforma. Los modos soberanos y `/boot/metal` descritos son objetivos y convenciones de diseño, no funciones nativas de UEFI o Linux acreditadas. La [idoneidad instrumental](manifesto/base-axiomatica-idoneidad-instrumental.md) permite estudiar los mecanismos existentes antes de intervenir; la [ruta vigente de Zalackware](../zalty/zalackware/README.md) empieza con Linux vanilla + SysVinit hasta login.
+
 La soberanía del sistema puede entenderse como el gobierno de un sistema ya constituido. La soberanía sistémica apunta antes: al criterio por el cual el hardware acepta convertirse en sistema.
 
 La hipótesis central es:
@@ -354,6 +356,8 @@ modo soberano
 ---
 
 ## 10. GRUB, seL4 y maGNUxBoot
+
+Las tres fases siguientes son una trayectoria histórica propuesta, no el camino crítico vigente ni una secuencia ejecutada. Una alternativa de cargador o microkernel solo puede evaluarse después de delimitar lo que la semilla permite y lo que el contraste requiere. La constitución de ROOT corresponde a xMETUpeD, no a xGNUpeD ni al cargador por sí solo.
 
 GRUB sabe cargar.
 

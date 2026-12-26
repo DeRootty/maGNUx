@@ -4,6 +4,8 @@ maGNUx es un corpus filosófico, teórico y metodológico para la constitución 
 
 Zalty OS es la materialización experimental promovida por el autor, no la única posible. Otras comunidades pueden constituir sistemas con identidad propia y contrastar estos principios mediante decisiones tecnológicas diferentes. La finalidad prevalece sobre la continuidad del proyecto: una realización independiente que alcance la soberanía semiótica puede hacer innecesario maGNUx.
 
+Para leer su desarrollo técnico conviene distinguir lo que Linux ofrece de forma nativa, lo que maGNUx asume de sus instrumentos como referencia de laboratorio y lo que declara como arquitectura objetivo. [La idoneidad instrumental](docs/manifesto/base-axiomatica-idoneidad-instrumental.md) permite contrastar esos planos; [Zalackware](zalty/zalackware/README.md) organiza los ensayos desde la semilla Linux vanilla + SysVinit. Ni una descripción del diseño ni la documentación de una interfaz acreditan que Zalty OS ya la ejerza.
+
 La traducción de comentarios del kernel deja de ser un objetivo activo por decisión del autor (15-12-2026). Se conserva el trabajo histórico; esta decisión no cancela GCC ES Técnico. [Principio de finalidad](docs/manifesto/01-manifiesto.md#primacía-de-la-finalidad-y-pluralidad-de-materializaciones--15-12-2026).
 
 [Nota del autor sobre crítica y trato](docs/manifesto/nota-autor-critica-y-trato.md)

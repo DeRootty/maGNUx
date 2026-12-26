@@ -4,6 +4,8 @@
 
 > Punto **1.5 — Arranque soberano**. Kernelización, cerraduras, xGNUpeD y dernelización en el modo soberano de maGNUx.
 
+**Alcance histórico y experimental (26-12-2026):** este texto conserva una formulación temprana del modo soberano como arquitectura objetivo. «Cerradura» y «llave» son abstracciones del contrato; no designan una categoría nativa del kernel Linux ni una implementación acreditada. Los presentes y los diagramas de las secciones siguientes describen ese modelo. La [constitución vigente de los dominios](manifesto/01-manifiesto.md#constitución-de-la-distribución-y-habilitación-de-dominios) distingue xMETUpeD/ROOT, xGNUpeD/COMM, Dernel/ADMIN y Trilobytes/Alfa; sus competencias prevalecen sobre las atribuciones tempranas de este antecedente. La [idoneidad instrumental](manifesto/base-axiomatica-idoneidad-instrumental.md) y el [programa Zalackware](../zalty/zalackware/README.md) sitúan primero Linux vanilla + SysVinit hasta login y después el contraste de mecanismos existentes; no requieren introducir cerraduras en Linux, sustituir el cargador ni mantener un fork antes de ese contraste. «Modo compatibilidad» y «Zalty» en esta clasificación antigua no equivalen a una publicación acreditada de Zalackware o Zalty OS.
+
 Este documento define una pieza conceptual central dentro de maGNUx: la relación entre arranque temprano, kernel, cerraduras, xGNUpeD, identidades soberanas, soberanía de nodos y mallas, y dernelización del software.
 
 La idea principal es que el sistema no debe entenderse únicamente como una secuencia técnica de arranque, sino como una cadena de legitimidad. Cada capa recibe una herencia, la transforma y la entrega a la siguiente.
@@ -124,6 +126,8 @@ En Linux actual, estas cerraduras no existen todavía como categoría soberana f
 
 ## 3. Interfaces compatibles y cerraduras soberanas
 
+Esta bifurcación representa el diseño entonces planteado. Linux ya dispone de mecanismos nativos de control de acceso; «interfaz expuesta» no significa acceso libre, y las credenciales y comprobaciones del kernel no equivalen todavía a la legitimidad semiótica de maGNUx. El cierre por defecto de todos los recursos que se formula aquí es un objetivo del modo soberano, no una propiedad atribuida al Linux vanilla ni una solución de ingeniería ya elegida.
+
 El punto **3.1** funciona como una bifurcación conceptual.
 
 Desde el relevo del kernel pueden aparecer dos modos de salida:
@@ -210,6 +214,8 @@ Aquí los recursos se administran según el modelo Linux existente: permisos sob
 ---
 
 ## 5. 3.1.3 como arranque en modo soberano
+
+La gestión raíz que el modelo temprano asignaba a xGNUpeD corresponde en la constitución vigente a xMETUpeD; COMM compone y negocia dentro de su competencia. Las metáforas de esta sección se preservan como antecedente de esa separación, no como permiso para anticipar la autoridad del sucesor.
 
 El punto **3.1.3 — Arranque en modo soberano: xGNUpeD como gestor de identidades para el levantamiento soberano raíz** introduce una segunda vía.
 
@@ -558,6 +564,8 @@ Ahí aparece la dernelización.
 ---
 
 ## 14. Dernelización del software
+
+La equivalencia metafórica entre kernelización y cerradura pertenece al modelo histórico. En el [horizonte actual de dernelización](manifesto/horizonte-dernelizacion.md), el motor Linux conserva su competencia material; la exclusividad de la interfaz protegida a través de xMETUpeD y Dernel es un postulado por contrastar, no una capacidad nativa ni una mediación ya demostrada.
 
 La dernelización es dotar de utilidad a las cerraduras.
 

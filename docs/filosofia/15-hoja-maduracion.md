@@ -25,6 +25,8 @@
 
 ## Lo razonable esperar
 
+Esta estimación temprana conserva su valor como horizonte: no acredita la necesidad de modificar hardware o firmware. La [referencia instrumental](../manifesto/base-axiomatica-idoneidad-instrumental.md) exige contrastar primero qué puede resolverse sobre herramientas existentes; las extensiones más profundas no son requisitos previos de la [semilla Zalackware](../../zalty/zalackware/README.md).
+
 ### ✅ Razonable a corto/medio plazo
 
 - Una mejor formulación del problema del gobierno interno del sistema.

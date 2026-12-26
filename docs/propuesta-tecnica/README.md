@@ -4,6 +4,8 @@
 
 Esta sección abre la lectura técnica de maGNUx. Su función es condensar la hipótesis general en una forma evaluable: qué declara maGNUx, qué problema intenta resolver y qué piezas técnicas necesitaría para madurar.
 
+Las especificaciones son propuestas de contraste, no pruebas superadas. Se interpretan con la [base de idoneidad instrumental](../manifesto/base-axiomatica-idoneidad-instrumental.md): distinguir el soporte nativo, la expectativa de laboratorio, el diseño propuesto y el resultado efectivamente observado.
+
 ## Lectura única de propuesta técnica
 
 | Orden | Documento | Función |

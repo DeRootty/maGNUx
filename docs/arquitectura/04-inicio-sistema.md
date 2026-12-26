@@ -11,6 +11,8 @@
 
 Este documento absorbe la línea antigua de arranque temprano, protosistema raíz, initramfs, seL4, Hurd e init_ID dentro de una sola lectura.
 
+La permanencia de los estratos es un postulado de la arquitectura objetivo. Las descripciones de arranque y las variantes de esta página no constituyen una traza de ejecución. La [referencia instrumental](../manifesto/base-axiomatica-idoneidad-instrumental.md) se obtiene primero sobre la [semilla Linux vanilla + SysVinit hasta login](../../zalty/zalackware/README.md); los artefactos históricos initramfs/HostID se conservan como banco auxiliar, no como prueba de constitución de los dominios.
+
 La pregunta central es:
 
 ```text
@@ -227,7 +229,7 @@ Pero la fase práctica de maGNUx no empieza sustituyendo Linux por seL4. Empieza
 
 ### Extensión futura: preconstitución del dominio Alfa
 
-La ruta ordinaria aquí descrita continúa siendo el laboratorio Linux/initramfs de Zalty. Sobre ella se estudia una variante **posterior**, no implementada, donde un dominio de control basado en seL4 se prepara en RAM reservada antes de Linux y se ofrece al kernel como **dispositivo lógico identificable**, con NPU para inferencia y otros aceleradores cuando proceda. No debe confundirse «cargado en RAM» con «ejecutado por la NPU»: seL4 exige un procesador compatible, y el descubrimiento por Linux necesita mecanismos de plataforma y controlador.
+La ruta A de esta propuesta histórica es el laboratorio Linux/initramfs de Zalty; el programa vigente empieza por la semilla Linux vanilla + SysVinit. Sobre ella se estudia una variante **posterior**, no implementada, donde un dominio de control basado en seL4 se prepara en RAM reservada antes de Linux y se ofrece al kernel como **dispositivo lógico identificable**, con NPU para inferencia y otros aceleradores cuando proceda. No debe confundirse «cargado en RAM» con «ejecutado por la NPU»: seL4 exige un procesador compatible, y el descubrimiento por Linux necesita mecanismos de plataforma y controlador.
 
 La extensión queda especificada en [07 — Dominio Alfa: arranque y procesamiento heterogéneo](07-dominio-alfa.md); el sistema principal debe poder continuar si el agente IA Alfabeth está ausente o caído, conforme a la política de arranque. La preparación de su soporte no sustituye la constitución de Alfa por Trilobytes.
 
@@ -239,8 +241,8 @@ La propuesta RGBA del 23-11-2026 distingue dos rutas; no modifica la secuencia c
 
 | Ruta | Estado | Alcance |
 |---|---|---|
-| A — Zalty/Linux + initramfs | Laboratorio actual, con ensayos de sesión aún propuestos | Verificar contratos, identidad, trazabilidad de objetos y transiciones 3/$ ↔ α/$ con colaboración IA simulada. |
-| B — seL4 + aceleradores + GNU/Linux | Arquitectura objetivo, no demostrada | Constituir el dominio Alfa antes del montaje de la raíz Linux definitiva; validar la coexistencia, la propiedad de dispositivos y el aislamiento. |
+| A — Zalty/Linux + initramfs | Antecedente de laboratorio auxiliar, con ensayos de sesión aún propuestos | Verificar contratos, identidad, trazabilidad de objetos y transiciones 3/$ ↔ α/$ con colaboración IA simulada. |
+| B — seL4 + aceleradores + GNU/Linux | Arquitectura objetivo, no demostrada | Estudiar el soporte de ejecución temprano denominado dominio Alfa en la propuesta original, antes del montaje de la raíz Linux definitiva; validar la coexistencia, la propiedad de dispositivos y el aislamiento. No equivale a constituir Alfa/Userland. |
 
 «Antes de montar /» se refiere a la raíz definitiva; no significa necesariamente que no se haya ejecutado ningún kernel Linux. La preparación anterior a Linux descrita en la extensión precedente es una variante propuesta. seL4 requiere un procesador compatible; la NPU realiza operaciones neuronales. El acceso temprano a los ficheros persistentes de /boot/metal/ exige localizadores válidos antes de su montaje ordinario.
 
@@ -324,6 +326,8 @@ xGNUpeD / COMM
 systemd fue un paso decisivo, pero sigue ordenando desde dentro de un host que ya se presupone válido.
 
 ### Con maGNUx
+
+Objetivos de la constitución soberana, no resultados del arranque acreditados. La comparación anterior es conceptual; no establece una superioridad de rendimiento o seguridad medida.
 
 - identidad previa;
 - contrato de arranque;

@@ -180,7 +180,7 @@ La formulación helicoidal original llamaba Alfa a la propiedad emergente de int
 
 ## Roadmap y exclusiones
 
-**v0.1 (existente):** HostID, boot-validator, early-comm y Dernel policy en initramfs/QEMU; no modificar su alcance.  
+**v0.1 (artefactos existentes):** HostID, boot-validator, early-comm y Dernel policy para un banco initramfs/QEMU; la presencia de fuentes no acredita una ejecución ni la constitución de los dominios. No modificar su alcance.  
 **v0.2/v0.3 (propuesta):** contrato de delegaciones, guard en Go, agente CLI, simulación controlada de servicios y revocación.  
 **Posteriormente:** integración con gestores de servicios reales, interfaces reforzadas en ZLinux solo si se demuestra su necesidad.
 

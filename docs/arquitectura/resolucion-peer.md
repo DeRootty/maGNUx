@@ -2,6 +2,8 @@
 
 **09-12-2026.** Desarrollo conceptual autorizado por el autor. [Arquitectura](README.md) · [Dernelización](../manifesto/horizonte-dernelizacion.md) · [Cuaderno del asistente](../notas/notas-del-asistente.md)
 
+**Estado del diseño:** peer, admisión y Reaction describen la resolución semiótica que se quiere construir. No son primitivas nativas de Linux acreditadas bajo esos nombres, ni una prueba de interceptación exclusiva de llamadas. Su contraste sigue la [base de idoneidad instrumental](../manifesto/base-axiomatica-idoneidad-instrumental.md), conservando el motor y sus comprobaciones nativas.
+
 ## 1. Continuidad interpretativa
 
 Los antecedentes peer recuperados del planteamiento temprano se precisan ahora para evitar la fragmentación interpretativa entre capas. Cada tarea ejecutada requiere memoria de trabajo interpretativo: como piezas de un puzle, los datos adquieren significado conjunto. El autor define peer-in como estados de semáforo que regulan la entrada de piezas a esa memoria y peer-out como bloque interpretativo ya resuelto. No se identifican con pares de red ni con permisos por sí solos. Los estados concretos del semáforo quedan por definir.

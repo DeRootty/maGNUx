@@ -4,6 +4,8 @@
 
 Esta hoja de ruta separa lo que puede demostrarse hoy sobre Linux estándar de lo que deberá madurar hacia integración estructural más profunda. El [manifiesto de Zalty OS](../MANIFESTO.md) incorpora el programa distributivo Slackware–Portage como línea experimental complementaria; sus pruebas no sustituyen las del arranque temprano.
 
+Las fases siguientes se conservan como planificación conceptual histórica, no como resultados ni como orden que sustituya a [Zalackware Rn](../zalackware/README.md): semilla Linux vanilla + SysVinit hasta login, contraste de mecanismos existentes y constitución progresiva. Cualquier integración estructural posterior queda condicionada al contraste.
+
 ## Fase 1 — Initramfs semiótico compatible
 
 Objetivo: demostrar que un kernel Linux estándar puede participar en una arquitectura semiótica sin ser modificado.

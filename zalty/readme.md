@@ -4,7 +4,7 @@
 
 Zalty OS es la identidad a la que aspira la distribución GNU/Linux de maGNUx. [Zalackware Rn](zalackware/README.md) es su identidad pública en construcción, hasta el cierre constitutivo acreditado. Esta precisión del 05-12-2026 no certifica una release.
 
-Zalty no sustituye el manifiesto maGNUx. Lo implementa, lo prueba y lo somete a fricción técnica.
+Zalty no sustituye el manifiesto maGNUx. Su programa experimental aspira a materializarlo, probarlo y someterlo a fricción técnica. La documentación y los artefactos conservados no acreditan por sí mismos su ejecución ni el cierre constitutivo; la semilla convencional es la primera referencia de contraste.
 
 ## Índice
 

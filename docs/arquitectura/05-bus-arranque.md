@@ -8,6 +8,8 @@
 
 El **bus de comunicación de arranque** es la infraestructura conceptual que permite que el sistema no arranque como una suma muda de piezas, sino como una secuencia coordinada de identidad, estado, validación y continuidad.
 
+Su representación de `/boot/metal`, los estados y las relaciones de contrato son propuestas a contrastar sobre mecanismos nativos; Linux no constituye ese bus semiótico por el mero hecho de montar un sistema de archivos. Véase la [idoneidad instrumental](../manifesto/base-axiomatica-idoneidad-instrumental.md).
+
 No se trata de un bus físico en sentido estricto. Es una forma de nombrar la comunicación temprana necesaria entre:
 
 - firmware;

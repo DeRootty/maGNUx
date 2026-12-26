@@ -4,6 +4,8 @@
 
 Este documento explica qué son los símbolos `CONFIG_*` del kernel Linux, cómo condicionan la compilación y qué relación tienen con las capacidades que después quedan disponibles en tiempo de ejecución para un init PID 1 o cualquier otro programa de espacio de usuario.
 
+**Alcance:** Kconfig es un mecanismo nativo de configuración de la construcción de Linux. Habilitar soporte no demuestra que la función esté disponible para un proceso concreto: importan también la plataforma, los módulos cargados, el estado, las credenciales y las condiciones de uso. La [superficie expuesta](kernel/superficies-expuestas/README.md) es una referencia de interfaces, no un listado exhaustivo de operaciones internas ni una prueba de mediación semiótica. Se parte de la [idoneidad instrumental](manifesto/base-axiomatica-idoneidad-instrumental.md); los ejemplos de contrato de arranque son candidatos de diseño.
+
 La idea central es:
 
 ```text
@@ -307,6 +309,8 @@ maGNUx-init extremo hipotético
 ---
 
 ## 9. Ejemplo de contrato de arranque
+
+El siguiente ejemplo ilustra cómo contrastar soporte configurado con disponibilidad efectiva. No define una política acreditada de Zalackware; la eventual respuesta de cierre, incluido un panic, se evaluaría según el contrato y el comportamiento observado. Una comprobación de `.config` por sí sola no acredita el resultado.
 
 Un init puede definir un contrato mínimo como:
 

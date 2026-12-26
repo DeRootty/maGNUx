@@ -8,6 +8,8 @@
 
 ## 1. Postulado del autor
 
+La formulación original siguiente expresa el horizonte de maGNUx, no una lista de capacidades presentes en Linux ni un encargo inmediato de modificarlo. Su contraste comienza por la semilla Linux vanilla + SysVinit hasta login, conforme a la [base axiomática](../manifesto/base-axiomatica-idoneidad-instrumental.md) y al [programa Zalackware](../../zalty/zalackware/README.md). Se probarán primero los mecanismos nativos aplicables; solo una insuficiencia delimitada por el contraste justificaría estudiar una intervención. Se conserva el postulado sin presuponer un fork.
+
 El kernel Linux compilado para albergar maGNUx debe recoger las generalidades del sistema, no las particularidades de las distribuciones. Debe reconocer la existencia operativa de maGNUx, tener en cuenta /LoaD/ y disponer de las condiciones necesarias para dinamizar sus interacciones. El autor prevé intervenir sobre el código del kernel cuando estén claras las especificaciones y los requisitos de base de Zalty, ampliando su compatibilidad sin pretender rehacer su estructura original.
 
 La intención se distingue de una simple personalización de la distribución. El kernel constituye el fundamento material y operativo de los estratos superiores; xGNUpeD concreta la compatibilidad distributiva y COMM la ejerce bajo contrato. Dernel conserva la competencia ADMIN y habilita Userland. El kernel no debe incorporar la lista de distribuciones ni sus políticas de paquetes ni la política monetaria.

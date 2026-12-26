@@ -2,6 +2,8 @@
 
 Scripts administrativos para construir un initramfs experimental de Zalty OS usando dracut sobre un Linux ya existente.
 
+Estos scripts son artefactos de un banco auxiliar; su presencia no acredita que el módulo previsto exista, que el initramfs arranque ni que Zalty OS esté constituido. La semilla del [programa Zalackware](../../zalackware/README.md) conserva la prioridad práctica.
+
 Este directorio no contiene el modulo dracut en si. El modulo vive en:
 
 ```text

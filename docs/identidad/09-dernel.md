@@ -10,6 +10,8 @@
 
 ## En pocas palabras
 
+La descripción de Dernel expresa su función en la arquitectura objetivo. No presupone que exista un frontend protegido implantado sobre Linux; el [contraste instrumental](../manifesto/base-axiomatica-idoneidad-instrumental.md) distingue esa expectativa del motor nativo y de los ensayos acreditados.
+
 **Dernel** constituye **Adminland** y capacita a `radmin` (ADMIN; terminal `deradmintty`) a partir de las condiciones preparadas por xGNUpeD. Convierte la identidad estructural del Host en **licencia operativa** para el Guest y prepara las condiciones de Userland, cuya constitución corresponde a Trilobytes. ADMIN es su autoridad propia dentro de ese contrato; el usuario ordinario no hereda esa autoridad.
 
 No sustituye al kernel. No es un init completo. No es simplemente un gestor de servicios.
@@ -418,7 +420,7 @@ Dernel existe correctamente si permite responder:
 
 La [dernelización del kernel](../manifesto/horizonte-dernelizacion.md) prolonga la licencia operativa sin exigir refactorización previa; no atribuye a ADMIN la observación de todas las capas ni la frontera COMM.
 
-La licencia operativa adquiere una frontera explícita: el autor establece que **el Dernel se muestra al userland y el kernel solo se muestra a xMETUpeD**. Dernel es frontend, no motor ni autoridad ROOT. La continuidad de la ABI convencional es una cuestión de ingeniería por acreditar, no una licencia para eludir la protección. Véanse [dernelización](../manifesto/horizonte-dernelizacion.md) y [resolución peer](../arquitectura/resolucion-peer.md).
+La licencia operativa adquiere una frontera explícita: el autor establece como objetivo del modo protegido que **el Dernel se muestra al userland y el kernel solo se muestra a xMETUpeD** (no es el estado de Linux vanilla). Dernel es frontend, no motor ni autoridad ROOT. La continuidad de la ABI convencional es una cuestión de ingeniería por acreditar, no una licencia para eludir la protección. Véanse [dernelización](../manifesto/horizonte-dernelizacion.md) y [resolución peer](../arquitectura/resolucion-peer.md).
 
 ## Referencia metodológica — 24-12-2026
 

@@ -2,6 +2,8 @@
 
 > Distribución GNU/Linux basada en el manifiesto maGNUx.
 
+**Alcance de esta presentación histórica:** describe el objetivo de Zalty, no una distribución ya constituida. La identidad pública en construcción es [Zalackware Rn](zalackware/README.md); no se acredita aquí ninguna release ni grado. Los ejemplos de arranque, particiones y contratos son propuestas: `/boot/metal` expresa una convención de maGNUx, no una categoría semiótica nativa de Linux. La [idoneidad instrumental](../docs/manifesto/base-axiomatica-idoneidad-instrumental.md) sitúa primero el contraste de la semilla Linux vanilla + SysVinit.
+
 Zalty nace como una primera implementación práctica del manifiesto maGNUx dentro del ecosistema GNU/Linux.
 
 Su objetivo inicial es explorar una distribución capaz de incorporar soberanía sistémica, arranque temprano declarativo y nodos semióticos, sin abandonar la base técnica imperativa propia de Linux.

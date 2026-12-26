@@ -40,6 +40,8 @@ Se conserva la clasificación documental existente de cada cuaderno (D, H, P, E 
 
 En otro campo se conserva el grado de recuperación y atribución de fuentes del epílogo; R señala recuperación parcial pendiente de corroboración, no un tipo de hipótesis. Las etiquetas nuevas no elevan automáticamente entradas antiguas ni sustituyen los identificadores GCC/Gentoo ni la distinción de evidencia histórica. La autoría y el estado de validación son campos separados.
 
+Aplicadas a la [idoneidad instrumental](../manifesto/base-axiomatica-idoneidad-instrumental.md), estas distinciones impiden convertir una referencia técnica de Linux en prueba de maGNUx, o una fuente compilable, un ejemplo de salida o un plan de ensayo en evidencia E. La referencia de Linux describe sus medios; la asunción instrumental fija qué se espera de ellos; el postulado y la propuesta expresan lo que se quiere contrastar. Solo el resultado observado de una ejecución con condiciones identificadas acredita aquello que efectivamente se ensayó. Una divergencia no se atribuye de antemano al instrumento ni a la composición propia.
+
 Las inferencias ad hoc del asistente se registran en [Notas del asistente](notas-del-asistente.md), con puntos de conexión, origen, estado y rectificaciones. Este cuaderno complementa el registro maestro; no sustituye el juicio de aceptación del autor.
 
 ## 3. Registro maestro inicial
