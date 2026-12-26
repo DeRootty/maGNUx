@@ -49,19 +49,19 @@ No se modificaron los originales ingleses ni los postulados constitutivos, el c�
 
 ### Particiones del índice
 
-- [resultados-01.json](resultados-01.json): 26 páginas (_llseek.md – create_module.md).
-- [resultados-02.json](resultados-02.json): 34 páginas (delete_module.md – getpid.md).
-- [resultados-03.json](resultados-03.json): 39 páginas (getpriority.md – madvise.md).
-- [resultados-04.json](resultados-04.json): 25 páginas (mbind.md – nice.md).
-- [resultados-05.json](resultados-05.json): 11 páginas (open.md – pipe.md).
-- [resultados-06.json](resultados-06.json): 28 páginas (pivot_root.md – sched_setaffinity.md).
-- [resultados-07.json](resultados-07.json): 30 páginas (sched_setattr.md – shutdown.md).
-- [resultados-08.json](resultados-08.json): 28 páginas (sigaction.md – time.md).
-- [resultados-09.json](resultados-09.json): 42 páginas (timer_create.md – UFFDIO_POISON.md).
-- [resultados-10.json](resultados-10.json): 73 páginas (UFFDIO_MOVE.md – PR_SET_FP_MODE.md).
-- [resultados-11.json](resultados-11.json): 73 páginas (PR_SET_FPEXC.md – IP_TTL.md).
-- [resultados-12.json](resultados-12.json): 70 páginas (IP_TRANSPARENT.md – FS_IOC_SETFLAGS.md).
-- [resultados-13.json](resultados-13.json): 15 páginas (ioctl_fsmap.md – dqblk.md).
+- [resultados-01.json](resultados-01.json): 26 páginas (`_llseek.md` – `create_module.md`).
+- [resultados-02.json](resultados-02.json): 34 páginas (`delete_module.md` – `getpid.md`).
+- [resultados-03.json](resultados-03.json): 39 páginas (`getpriority.md` – `madvise.md`).
+- [resultados-04.json](resultados-04.json): 25 páginas (`mbind.md` – `nice.md`).
+- [resultados-05.json](resultados-05.json): 11 páginas (`open.md` – `pipe.md`).
+- [resultados-06.json](resultados-06.json): 28 páginas (`pivot_root.md` – `sched_setaffinity.md`).
+- [resultados-07.json](resultados-07.json): 30 páginas (`sched_setattr.md` – `shutdown.md`).
+- [resultados-08.json](resultados-08.json): 28 páginas (`sigaction.md` – `time.md`).
+- [resultados-09.json](resultados-09.json): 42 páginas (`timer_create.md` – `UFFDIO_POISON.md`).
+- [resultados-10.json](resultados-10.json): 73 páginas (`UFFDIO_MOVE.md` – `PR_SET_FP_MODE.md`).
+- [resultados-11.json](resultados-11.json): 73 páginas (`PR_SET_FPEXC.md` – `IP_TTL.md`).
+- [resultados-12.json](resultados-12.json): 70 páginas (`IP_TRANSPARENT.md` – `FS_IOC_SETFLAGS.md`).
+- [resultados-13.json](resultados-13.json): 15 páginas (`ioctl_fsmap.md` – `dqblk.md`).
 
 <!-- magnux:navigation:start -->
 

@@ -8,7 +8,7 @@
 |---|---|
 | Separación declaración/autoridad, prioridad vanilla, distinción hipótesis/evidencia | Indicios de inteligibilidad; conservar y contrastar materialmente. |
 | Entrada gradual y GCC español | Valor documental autónomo; añadir glosario de analogías limitadas. |
-| 384 archivos, 337 Markdown | Coincide con el inventario generado TREE.md consultado; no es recuento vivo ni métrica de calidad o progreso. |
+| 384 archivos, 337 Markdown | Coincide con el inventario generado `TREE.md` consultado; no es recuento vivo ni métrica de calidad o progreso. |
 | Alcance creciente y poco código acreditado | Riesgo de dispersión; mantener horizontes separados del camino crítico. No congelar pensamiento ni confundir documentación con ejecución. |
 | Terminología propia | Reducir barrera de entrada sin sustituir definiciones. |
 | Descripción GitHub desactualizada | Observación por verificar en metadatos; propuesta: «Arquitectura de investigación para el gobierno semiótico de sistemas operativos; Zalty, laboratorio GNU/Linux experimental». |

@@ -7,7 +7,7 @@
 > Propósito: ofrecer un equivalente conceptual a un listado de mnemónicos ISA, pero aplicado al lenguaje C.
 > En C no existen “mnemónicos” como en ensamblador; lo equivalente son sus **palabras clave**, **operadores**, **directivas de preprocesador**, **cabeceras estándar**, **tipos**, **macros** y **funciones de biblioteca estándar**.
 
-* Fuente: [ANSI C / ISO C](https://www.iso.org/es/contents/data/standard/08/20/82075.html?utm_source=chatgpt.com)
+* Fuente: [ANSI C / ISO C](https://www.iso.org/standard/82075.html)
 
 [WG14 N3220 — Working Draft, C2y / cercano a C23](https://www.open-std.org/jtc1/sc22/wg14/www/docs/n3220.pdf)
 > La propia página de proyectos de WG14 lista C23 = ISO/IEC 9899:2024 y señala N3220, 2024-02-22 como “similar draft”

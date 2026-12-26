@@ -78,7 +78,7 @@ zalty/ ejecuta.
 
 ## Invariante de navegación integral (05-12-2026)
 
-Todo Markdown versionado de la rama (incluidas las extensiones `.MD` y los `readme.md` en minúsculas) debe ser alcanzable desde [README raíz](../README.md), tener una entrada en su índice de sección más próximo y permitir retorno directo tanto al índice como a la raíz. Los directorios sin README propio se adscriben al índice ancestro más cercano; si coexisten README.md y readme.md, se prefiere el primero como índice y se enlaza el segundo como documento distinto. No se crean enlaces a rutas ficticias ni se usa una copia histórica como sustituto de la ruta vigente.
+Todo Markdown versionado de la rama (incluidas las extensiones `.MD` y los `readme.md` en minúsculas) debe ser alcanzable desde [README raíz](../README.md), tener una entrada en su índice de sección más próximo y permitir retorno directo tanto al índice como a la raíz. Los directorios sin README propio se adscriben al índice ancestro más cercano; si coexisten `README.md` y `readme.md`, se prefiere el primero como índice y se enlaza el segundo como documento distinto. No se crean enlaces a rutas ficticias ni se usa una copia histórica como sustituto de la ruta vigente.
 
 La única excepción material actual al retorno dentro del propio texto es la [sección invariante Funding Free Software](laboratorios/gentoo/aula-gcc/manual/originales/Funding-Free-Software.md): se preserva su hash y se enlaza desde la [traducción informativa](laboratorios/gentoo/aula-gcc/manual/financiacion-informativa.md), su índice de sección y el catálogo. El lector puede retornar mediante la ruta superior del visor GitHub. No se altera una sección invariante para cumplir una regla de interfaz.
 
@@ -92,7 +92,7 @@ La [ejecución de revisión 47556520675](https://github.com/DeRootty/maGNUx/acti
 
 ### Criterio de aceptación y regresión (06-12-2026)
 
-El inventario literal de TREE.md debe renderizarse como un único bloque de código sin autoconvertir nombres de archivos en URLs; el catálogo debe enlazar a todos los Markdown vigentes. El generador comprueba ambos invariantes. Se distinguen resultados del grafo, auditoría interna de destinos y referencias, y auditoría externa HTTP. Las incertidumbres externas no invalidan por sí solas la prueba interna, ni autorizan a declarar verificado el enlace externo. Consultar el [informe de enlaces](../LINK_CHECK_REPORT.md) y la ejecución de la revisión correspondiente. La revisión de contenido y los ensayos de software son controles distintos.
+El inventario literal de `TREE.md` debe renderizarse como un único bloque de código sin autoconvertir nombres de archivos en URLs; el catálogo debe enlazar a todos los Markdown vigentes. El generador comprueba ambos invariantes. Se distinguen resultados del grafo, auditoría interna de destinos y referencias, y auditoría externa HTTP. Las incertidumbres externas no invalidan por sí solas la prueba interna, ni autorizan a declarar verificado el enlace externo. Consultar el [informe de enlaces](../LINK_CHECK_REPORT.md) y la ejecución de la revisión correspondiente. La revisión de contenido y los ensayos de software son controles distintos.
 
 <!-- magnux:navigation:start -->
 

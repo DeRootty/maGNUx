@@ -4,6 +4,8 @@
 
 Fecha: 17-12-2026. Fuente: Linux vanilla 6.18.66, commit `2c7bb1d0212c23234a9f85123eb7a36eecc76776`. El inventario fija rutas y blobs, no presupone permisos ni implementación. Los directorios de ABI contienen registros documentales de interfaces que el kernel expone; cada archivo puede contener muchos registros. La traducción y el inventario de sus operaciones individuales no se consideran cerrados.
 
+**T-005 (26-12-2026):** las 1220 rutas de esta revisión que recibieron HTTP 429 en el último control fueron verificadas por objeto Git (revisión, árbol padre, tipo blob y SHA). [Evidencia por ruta](../../../../../notas/t005-linux-6.18.66-20261226.json). Si la vista web está temporalmente limitada, se conserva la referencia al objeto exacto; esa verificación no certifica disponibilidad HTTP permanente ni contenido traducido.
+
 | Directorio | Archivos | Alcance |
 |---|---:|---|
 | [ABI/stable](abi-stable.md) | 49 | Interfaces documentadas estables |

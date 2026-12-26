@@ -8,6 +8,8 @@ Autoría: Copyright 1995, Michael Chastain <mec@shell.portal.com>; Copyright 201
 
 Fuente exacta: `man/man2/adjtimex.2`; SHA-256 `dda568d436016a32e5b40c84439123d7c004194729d9f99fc78e6a9fe1940e0a`. Motor local Argos en→es 1.0; revisión humana pendiente. Apartados principales cotejados: 10; segmentos con conservación literal por fragmentos: 1.
 
+**Nota editorial de navegación (26-12-2026):** el enlace histórico al BIPM en el original roff es `http://www.bipm.org/en/bipm/tai/tai.html`; no se pudo recuperar esa ruta en el control HTTP. El vínculo de consulta enlaza a la página oficial vigente sobre metrología del tiempo, que explica la relación TAI–UTC. Se conserva el original, sin alterar la traducción semántica.
+
 ## Nombre
 
 `adjtimex, clock_adjtime, ntp_adjtime` - ajustar el reloj del núcleo
@@ -151,7 +153,7 @@ while (buf.time.tv_usec < 0) {
 |---|---|
 | `ADJ_MICRO` (desde Linux 2.6.26) | Selecciona la resolución de microsegundos. |
 | `ADJ_NANO` (desde Linux 2.6.26) | Selecciona la resolución de nanosegundos. Solo se debe especificar uno de los dos indicadores `ADJ_MICRO` y `ADJ_NANO`. |
-| `ADJ_TAI` (desde Linux 2.6.26) | Fija el desfase del tiempo atómico internacional (TAI) a partir de `buf.constant`. No debe combinarse con `ADJ_TIMECONST`, pues ambos modos utilizan el mismo campo. El [BIPM](http://www.bipm.org/en/bipm/tai/tai.html) explica el TAI y su diferencia con el UTC. |
+| `ADJ_TAI` (desde Linux 2.6.26) | Fija el desfase del tiempo atómico internacional (TAI) a partir de `buf.constant`. No debe combinarse con `ADJ_TIMECONST`, pues ambos modos utilizan el mismo campo. El [BIPM](https://www.bipm.org/en/time-metrology) explica el TAI y su diferencia con el UTC. |
 | `ADJ_TICK` | Fija la duración de un pulso del reloj a partir de `buf.tick`. |
 
 También puede asignarse a `modes` una de las dos máscaras de varios bits que se describen a continuación. En ese caso no se deben especificar otros bits en `modes`.

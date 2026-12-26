@@ -2,7 +2,9 @@
 
 > [Guía de syscalls](README.md) · [Repertorio funcional español](referencia-es.md)
 
-Fecha: 17-12-2026. Se descargó el [tarball original](https://www.kernel.org/pub/linux/docs/man-pages/man-pages-6.20.tar.xz), SHA-256 `180f0d16a2142dd9671760ac0afeadcc25e861f695eb420293e1206a87ca083f`, igual al listado [sha256sums.asc](https://www.kernel.org/pub/linux/docs/man-pages/sha256sums.asc). La firma OpenPGP del listado/tarball no se validó. El hash por página se obtuvo del tarball, no de la vista web del tag, que puede diferir en metadatos de fecha. Edición independiente de Linux v6.18.66; la tabla de ese kernel es la autoridad para los números y ABI. 
+Fecha: 17-12-2026. Se descargó el [tarball original](https://www.kernel.org/pub/linux/docs/man-pages/man-pages-6.20.tar.xz), SHA-256 `180f0d16a2142dd9671760ac0afeadcc25e861f695eb420293e1206a87ca083f`, igual al listado [sha256sums.asc](https://www.kernel.org/pub/linux/docs/man-pages/sha256sums.asc). La firma OpenPGP del listado/tarball no se validó. El hash por página se obtuvo del tarball, no de la vista web del tag, que puede diferir en metadatos de fecha. Edición independiente de Linux v6.18.66; la tabla de ese kernel es la autoridad para los números y ABI.
+
+**T-005 (26-12-2026):** la vista cgit puede responder con límites HTTP 429. Se recuperó de nuevo el tarball oficial, con el SHA-256 arriba indicado; las 557 rutas únicas afectadas aparecen en él y se registran sus hashes individuales en [evidencia de contraste](../../../../../notas/t005-man-pages-6.20-20261226.json). Para consultar el contenido disponen de la biblioteca local y del tarball; no se sustituye la referencia cgit ni se asegura igualdad byte a byte con su vista o disponibilidad permanente.
 
 Todas las páginas canónicas de este manifiesto se redistribuyen con su original íntegro, traducción provisional y licencia aplicable, en la [biblioteca de manuales](manual-es/README.md). El listado registra procedencia; no certifica que las páginas coincidan en todos sus detalles con 6.18.66. Las referencias a man3 solo se usan cuando la página 2 remite a ellas; no constituyen documentación de glibc.
 

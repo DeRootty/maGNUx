@@ -64,9 +64,9 @@ El UID efectivo del proceso se copia en el UID guardado; análogamente, el GID e
 
 El UID real, el GID real y los grupos suplementarios del proceso no cambian con execve().
 
-Si el ejecutable es un binario a.out enlazado dinámicamente que contiene stubs de bibliotecas compartidas, al comienzo de la ejecución se llama al enlazador dinámico ld.so(8) para llevar a memoria los objetos compartidos necesarios y enlazar el ejecutable con ellos.
+Si el ejecutable es un binario a.out enlazado dinámicamente que contiene stubs de bibliotecas compartidas, al comienzo de la ejecución se llama al enlazador dinámico `ld.so(8)` para llevar a memoria los objetos compartidos necesarios y enlazar el ejecutable con ellos.
 
-Si es un ejecutable ELF enlazado dinámicamente, se usa el intérprete indicado en el segmento PT_INTERP para cargar los objetos compartidos necesarios. Para los binarios enlazados con glibc, suele ser /lib/ld-linux.so.2 (ld-linux.so(8)).
+Si es un ejecutable ELF enlazado dinámicamente, se usa el intérprete indicado en el segmento PT_INTERP para cargar los objetos compartidos necesarios. Para los binarios enlazados con glibc, suele ser `/lib/ld-linux.so.2` (`ld-linux.so(8)`).
 
 ### Efecto sobre atributos del proceso
 
@@ -292,7 +292,7 @@ argv[4]: world
 
 ## Véase también
 
-chmod(2), execveat(2), fork(2), get_robust_list(2), ptrace(2), exec(3), fexecve(3), getauxval(3), getopt(3), system(3), capabilities(7), credentials(7), environ(7), path_resolution(7), ld.so(8).
+chmod(2), execveat(2), fork(2), get_robust_list(2), ptrace(2), exec(3), fexecve(3), getauxval(3), getopt(3), system(3), capabilities(7), credentials(7), environ(7), path_resolution(7), `ld.so(8)`.
 
 <!-- magnux:navigation:start -->
 

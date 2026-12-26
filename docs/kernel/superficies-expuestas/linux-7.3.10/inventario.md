@@ -4,6 +4,8 @@
 
 Comparación reproducible de los árboles Git de las revisiones fijadas. Se cuentan únicamente objetos blob (incluidos enlaces simbólicos si los hubiera); se compara la ruta relativa, el SHA de objeto y el modo. Ambos árboles se obtuvieron por subárbol, con `truncated=false`. Se desglosan las entradas de ABI por familia para preservar su clasificación; se cuenta también el archivo README de ABI, que explica la clasificación.
 
+**T-005 (26-12-2026):** 198 rutas de la revisión de destino afectadas por HTTP 429 se volvieron a verificar por objeto Git exacto, incluidos los documentos diferenciales. [Evidencia por ruta](../../../notas/t005-linux-7.3.10-20261226.json). El resultado no certifica disponibilidad web, contrato semántico ni ejecución.
+
 | Subárbol | Base | Destino | Añadidos | Retirados de ruta | Modificados | Idénticos |
 |---|---:|---:|---:|---:|---:|---:|
 | `Documentation/ABI` | 660 | 699 | 40 | 1 | 62 | 597 |

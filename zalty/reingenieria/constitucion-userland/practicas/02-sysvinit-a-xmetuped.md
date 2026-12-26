@@ -9,7 +9,7 @@
 
 ¿Qué parte de SysVinit conviene conservar como mecanismo de ejecución y qué decisión debe pasar a un contrato semiótico de xMETUpeD? La respuesta se entrega como **mapa comentado del código, lista razonada de cambios y evidencia de un primer cambio aislado**. No basta con renombrar el binario ni con añadir una llamada antes de `login`.
 
-Anclar la lectura en [SysVinit 3.01](https://github.com/slicer69/sysvinit/tree/3.01), referencia de la semilla Slackware64 15.0. Antes de comparar una ejecución, identificar también el paquete de distribución o el fuente reconstruido, sus parches efectivos, opciones de compilación y hash. La etiqueta upstream no acredita que el binario de Slackware sea idéntico. Leer en paralelo el [inittab de la semilla](https://slackware.nl/slackware/slackware64-15.0/source/a/sysvinit-scripts/scripts/inittab), los scripts `rc.S`, `rc.M`, `rc.K` y `rc.6` efectivos y los programas que delegan.
+Anclar la lectura en [SysVinit 3.01](https://github.com/slicer69/sysvinit/tree/3.01), referencia de la semilla Slackware64 15.0. Antes de comparar una ejecución, identificar también el paquete de distribución o el fuente reconstruido, sus parches efectivos, opciones de compilación y hash. La etiqueta upstream no acredita que el binario de Slackware sea idéntico. Leer en paralelo el [inittab de la semilla](https://mirrors.slackware.com/slackware/slackware64-15.0/source/a/sysvinit-scripts/scripts/inittab), los scripts `rc.S`, `rc.M`, `rc.K` y `rc.6` efectivos y los programas que delegan.
 
 ## 1. Lectura comentada: de dónde sale cada responsabilidad
 

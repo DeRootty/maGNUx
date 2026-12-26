@@ -379,9 +379,9 @@ Al compilar archivos que residen en el directorio *old*, registra cualquier refe
 
 Para las opciones `-f*-prefix-map`, normalmente la comparación del prefijo *old* con el nombre de archivo al que normalmente se haría referencia en el resultado de la compilación se realiza mediante comparación textual de los prefijos, o ignorando las mayúsculas y minúsculas en sistemas de archivos que no las distinguen y considerando iguales las barras y las barras inversas en los sistemas de archivos basados en DOS. `-fcanon-prefix-map` hace que tales comparaciones se realicen sobre las rutas canonizadas de *old* y del nombre de archivo referenciado.
 
-### -fplugin=name.so
+### `-fplugin=name.so`
 
-Carga el código del complemento contenido en el archivo *name.so*, que se supone que es un objeto compartido que el compilador cargará mediante `dlopen`. El nombre base del archivo de objeto compartido se utiliza para identificar el complemento a efectos del análisis de argumentos (véase `-fplugin-arg-name-key=value` más adelante). Cada complemento debe definir las funciones de devolución de llamada especificadas en la API de complementos.
+Carga el código del complemento contenido en el archivo `name.so`, que se supone que es un objeto compartido que el compilador cargará mediante `dlopen`. El nombre base del archivo de objeto compartido se utiliza para identificar el complemento a efectos del análisis de argumentos (véase `-fplugin-arg-name-key=value` más adelante). Cada complemento debe definir las funciones de devolución de llamada especificadas en la API de complementos.
 
 ### -fplugin-arg-name-key=value
 

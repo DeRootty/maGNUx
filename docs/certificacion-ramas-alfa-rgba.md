@@ -98,7 +98,7 @@ Se verificó que el título y el cuerpo original completo de cada archivo perman
 | [e2ac4a3](https://github.com/DeRootty/maGNUx/commit/e2ac4a32c65a7f4832d408fd10fbb4c74819709a) | docs(identidad): definir Alfa, propietario y terminales de autoridad | Absorbido; modos revisados |
 | [d9012a2](https://github.com/DeRootty/maGNUx/commit/d9012a22ca9eb2b131f8e74b95d1da23bf0e3766) | docs(arquitectura): dominio seL4 NPU GPU y descubrimiento Linux | Absorbido; modos y GPU revisados |
 | [504e242](https://github.com/DeRootty/maGNUx/commit/504e2425a21c684a86795653b6890eb9e00da4bd) | docs(devops): especificar fuente viva y evidencia Alfa reproducible | Absorbido íntegro y ampliado |
-| [0395e2a](https://github.com/DeRootty/maGNUx/commit/0395e2aacad231d5003e2abd8026c6f8c1b633d2) | docs: enlazar Alfa desde README.md | Navegación conservada |
+| [0395e2a](https://github.com/DeRootty/maGNUx/commit/0395e2aacad231d5003e2abd8026c6f8c1b633d2) | docs: enlazar Alfa desde `README.md` | Navegación conservada |
 | [56c0099](https://github.com/DeRootty/maGNUx/commit/56c00999162d3ab3d93f8285dba9f18d06479453) | docs: enlazar Alfa desde docs/README.md | Navegación conservada |
 | [f6735c0](https://github.com/DeRootty/maGNUx/commit/f6735c07e854d400c7383fc16b1ef68b087b70d9) | docs: integrar Alfa en navegación docs/manifesto/README.md | Navegación conservada |
 | [37027dc](https://github.com/DeRootty/maGNUx/commit/37027dc61a7426eb2cc5361639db73ee73f70a0e) | docs: integrar Alfa en navegación docs/arquitectura/README.md | Navegación conservada |

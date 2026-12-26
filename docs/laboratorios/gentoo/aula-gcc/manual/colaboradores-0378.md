@@ -91,7 +91,7 @@
 - Michael Meissner, por la infraestructura LRS, ia32, m32r, v850, m88k, MIPS, powerpc, haifa, soporte de depuración ECOFF y otros trabajos diversos.
 - Jason Merrill, por su dirección mediante el comité directivo y dirigir el esfuerzo G++.
 - Martin Michlmayr, por probar GCC en varias arquitecturas utilizando todo el archivo Debian.
-- David Miller, por su dirección mediante el comité directivo, mucho trabajo SPARC, mejoras en jump.cc y enlace con los desarrolladores del kernel Linux.
+- David Miller, por su dirección mediante el comité directivo, mucho trabajo SPARC, mejoras en `jump.cc` y enlace con los desarrolladores del kernel Linux.
 - Gary Miller portó GCC a máquinas Charles River Data Systems.
 - Alfred Minarik, por correcciones de cadenas e ios de libstdc++ y hacer compatible con espacios de nombres toda su batería de pruebas.
 - Mark Mitchell, por su dirección mediante el comité directivo, una ingente cantidad de trabajo C++, elevar cargas y almacenamientos fuera de bucles, mejorar el análisis de alias, soporte ISO C de `restrict` y gestionar las versiones de 2000 a 2011.

@@ -28,7 +28,7 @@
 - Janus Weil, por contribuciones a GNU Fortran.
 - Zack Weinberg, por un importante trabajo en cpplib y diversas otras correcciones.
 - Matt Welsh, por ayudar con el soporte de Linux Threads en GCJ.
-- Urban Widmark, por ayudar a corregir java.io.
+- Urban Widmark, por ayudar a corregir `java.io`.
 - Mark Wielaard, por nuevo código de la biblioteca Java y su trabajo de integración con Classpath.
 - Dale Wiles ayudó a portar GCC a Tahoe.
 - Bob Wilson, de Tensilica, Inc., por la adaptación Xtensa.

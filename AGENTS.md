@@ -1,4 +1,4 @@
-# AGENTS.md — maGNUx
+# `AGENTS.md` — maGNUx
 
 > [Inicio / Home](README.md) · [Política de inferencia y relicenciamiento / AI licensing policy](LICENSING-AI.md) · [Licencia / License](LICENSE)
 

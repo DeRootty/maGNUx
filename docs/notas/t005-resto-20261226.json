@@ -1,0 +1,1325 @@
+{
+  "fecha": "2026-12-26",
+  "corte": "382c125dbeef4e9866454e4ada47d56a42724aa9",
+  "run": 51990912193,
+  "job": 160748682488,
+  "artefacto": 17929315193,
+  "archivo": "navigation-audit.json",
+  "limite": "Contraste posterior de referencias, no certificación HTTP, semántica, lingüística ni de ejecución. Las ocurrencias se cuentan en el corte, no en el árbol rectificado.",
+  "metodo": "Reintento individual HTTP, inspección de títulos y ancla atpack; cotejo de fuentes alternativas y metadatos de editores cuando persisten bloqueos. El índice web no certifica el acceso HTTP directo. Sin cambios de criterios del auditor.",
+  "resumen_destinos": {
+    "git-object": 1418,
+    "man-pages-archive": 557,
+    "literal-formateado": 14,
+    "fuente-corroborada-http-no-resuelto": 17,
+    "http-200": 32
+  },
+  "resumen_ocurrencias": {
+    "literal-formateado": 19,
+    "fuente-corroborada-http-no-resuelto": 21,
+    "git-object": 1690,
+    "man-pages-archive": 976,
+    "http-200": 49
+  },
+  "literales_adicionales_8_ocurrencias": {
+    "http://README.md": 3,
+    "http://AGENTS.md": 1,
+    "http://readme.md": 1,
+    "http://nice.md": 1,
+    "http://ld-linux.so": 1,
+    "http://jump.cc": 1
+  },
+  "referencias_restantes": [
+    {
+      "url_original": "http://TREE.md",
+      "ocurrencias": 4,
+      "estado": "literal-formateado",
+      "evidencia": {
+        "nota": "Nombre de ruta, archivo, opción o identificador técnico, no URL intencionada; marcado como código en el texto."
+      },
+      "origenes": [
+        [
+          "LINK_CHECK_REPORT.md",
+          23,
+          "<urlopen error [Errno -3] Temporary failure in name resolution>"
+        ],
+        [
+          "LINK_CHECK_REPORT.md",
+          35,
+          "<urlopen error [Errno -3] Temporary failure in name resolution>"
+        ],
+        [
+          "docs/NAVIGATION.md",
+          95,
+          "<urlopen error [Errno -3] Temporary failure in name resolution>"
+        ],
+        [
+          "docs/notas/contraste-externo-ia-20261215.md",
+          11,
+          "<urlopen error [Errno -3] Temporary failure in name resolution>"
+        ]
+      ]
+    },
+    {
+      "url_original": "http://dqblk.md",
+      "ocurrencias": 1,
+      "estado": "literal-formateado",
+      "evidencia": {
+        "nota": "Nombre de ruta, archivo, opción o identificador técnico, no URL intencionada; marcado como código en el texto."
+      },
+      "origenes": [
+        [
+          "docs/kernel/superficies-expuestas/linux-6.18.66/interfaz-externa/syscalls/manual-es/auditoria-semantica/README.md",
+          64,
+          "<urlopen error [Errno -2] Name or service not known>"
+        ]
+      ]
+    },
+    {
+      "url_original": "http://getpid.md",
+      "ocurrencias": 1,
+      "estado": "literal-formateado",
+      "evidencia": {
+        "nota": "Nombre de ruta, archivo, opción o identificador técnico, no URL intencionada; marcado como código en el texto."
+      },
+      "origenes": [
+        [
+          "docs/kernel/superficies-expuestas/linux-6.18.66/interfaz-externa/syscalls/manual-es/auditoria-semantica/README.md",
+          53,
+          "<urlopen error [Errno -2] Name or service not known>"
+        ]
+      ]
+    },
+    {
+      "url_original": "http://getpriority.md",
+      "ocurrencias": 1,
+      "estado": "literal-formateado",
+      "evidencia": {
+        "nota": "Nombre de ruta, archivo, opción o identificador técnico, no URL intencionada; marcado como código en el texto."
+      },
+      "origenes": [
+        [
+          "docs/kernel/superficies-expuestas/linux-6.18.66/interfaz-externa/syscalls/manual-es/auditoria-semantica/README.md",
+          54,
+          "<urlopen error [Errno -2] Name or service not known>"
+        ]
+      ]
+    },
+    {
+      "url_original": "http://java.io",
+      "ocurrencias": 1,
+      "estado": "literal-formateado",
+      "evidencia": {
+        "nota": "Nombre de ruta, archivo, opción o identificador técnico, no URL intencionada; marcado como código en el texto."
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/gentoo/aula-gcc/manual/colaboradores-0380-0381.md",
+          31,
+          "HTTP 403"
+        ]
+      ]
+    },
+    {
+      "url_original": "http://ld.so",
+      "ocurrencias": 2,
+      "estado": "literal-formateado",
+      "evidencia": {
+        "nota": "Nombre de ruta, archivo, opción o identificador técnico, no URL intencionada; marcado como código en el texto."
+      },
+      "origenes": [
+        [
+          "docs/kernel/superficies-expuestas/linux-6.18.66/interfaz-externa/syscalls/manual-es/execve.md",
+          67,
+          "<urlopen error [Errno -2] Name or service not known>"
+        ],
+        [
+          "docs/kernel/superficies-expuestas/linux-6.18.66/interfaz-externa/syscalls/manual-es/execve.md",
+          295,
+          "<urlopen error [Errno -2] Name or service not known>"
+        ]
+      ]
+    },
+    {
+      "url_original": "http://madvise.md",
+      "ocurrencias": 1,
+      "estado": "literal-formateado",
+      "evidencia": {
+        "nota": "Nombre de ruta, archivo, opción o identificador técnico, no URL intencionada; marcado como código en el texto."
+      },
+      "origenes": [
+        [
+          "docs/kernel/superficies-expuestas/linux-6.18.66/interfaz-externa/syscalls/manual-es/auditoria-semantica/README.md",
+          54,
+          "<urlopen error [Errno -2] Name or service not known>"
+        ]
+      ]
+    },
+    {
+      "url_original": "http://mbind.md",
+      "ocurrencias": 1,
+      "estado": "literal-formateado",
+      "evidencia": {
+        "nota": "Nombre de ruta, archivo, opción o identificador técnico, no URL intencionada; marcado como código en el texto."
+      },
+      "origenes": [
+        [
+          "docs/kernel/superficies-expuestas/linux-6.18.66/interfaz-externa/syscalls/manual-es/auditoria-semantica/README.md",
+          55,
+          "<urlopen error [Errno -2] Name or service not known>"
+        ]
+      ]
+    },
+    {
+      "url_original": "http://name.so",
+      "ocurrencias": 2,
+      "estado": "literal-formateado",
+      "evidencia": {
+        "nota": "Nombre de ruta, archivo, opción o identificador técnico, no URL intencionada; marcado como código en el texto."
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/gentoo/aula-gcc/manual/03-02-tipo-salida.md",
+          382,
+          "timed out"
+        ],
+        [
+          "docs/laboratorios/gentoo/aula-gcc/manual/03-02-tipo-salida.md",
+          384,
+          "timed out"
+        ]
+      ]
+    },
+    {
+      "url_original": "http://open.md",
+      "ocurrencias": 1,
+      "estado": "literal-formateado",
+      "evidencia": {
+        "nota": "Nombre de ruta, archivo, opción o identificador técnico, no URL intencionada; marcado como código en el texto."
+      },
+      "origenes": [
+        [
+          "docs/kernel/superficies-expuestas/linux-6.18.66/interfaz-externa/syscalls/manual-es/auditoria-semantica/README.md",
+          56,
+          "HTTP 402"
+        ]
+      ]
+    },
+    {
+      "url_original": "http://pipe.md",
+      "ocurrencias": 1,
+      "estado": "literal-formateado",
+      "evidencia": {
+        "nota": "Nombre de ruta, archivo, opción o identificador técnico, no URL intencionada; marcado como código en el texto."
+      },
+      "origenes": [
+        [
+          "docs/kernel/superficies-expuestas/linux-6.18.66/interfaz-externa/syscalls/manual-es/auditoria-semantica/README.md",
+          56,
+          "<urlopen error [Errno -5] No address associated with hostname>"
+        ]
+      ]
+    },
+    {
+      "url_original": "http://shutdown.md",
+      "ocurrencias": 1,
+      "estado": "literal-formateado",
+      "evidencia": {
+        "nota": "Nombre de ruta, archivo, opción o identificador técnico, no URL intencionada; marcado como código en el texto."
+      },
+      "origenes": [
+        [
+          "docs/kernel/superficies-expuestas/linux-6.18.66/interfaz-externa/syscalls/manual-es/auditoria-semantica/README.md",
+          58,
+          "<urlopen error [Errno -2] Name or service not known>"
+        ]
+      ]
+    },
+    {
+      "url_original": "http://sigaction.md",
+      "ocurrencias": 1,
+      "estado": "literal-formateado",
+      "evidencia": {
+        "nota": "Nombre de ruta, archivo, opción o identificador técnico, no URL intencionada; marcado como código en el texto."
+      },
+      "origenes": [
+        [
+          "docs/kernel/superficies-expuestas/linux-6.18.66/interfaz-externa/syscalls/manual-es/auditoria-semantica/README.md",
+          59,
+          "<urlopen error [Errno -2] Name or service not known>"
+        ]
+      ]
+    },
+    {
+      "url_original": "http://time.md",
+      "ocurrencias": 1,
+      "estado": "literal-formateado",
+      "evidencia": {
+        "nota": "Nombre de ruta, archivo, opción o identificador técnico, no URL intencionada; marcado como código en el texto."
+      },
+      "origenes": [
+        [
+          "docs/kernel/superficies-expuestas/linux-6.18.66/interfaz-externa/syscalls/manual-es/auditoria-semantica/README.md",
+          59,
+          "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)>"
+        ]
+      ]
+    },
+    {
+      "url_original": "http://www.bipm.org/en/bipm/tai/tai.html",
+      "ocurrencias": 1,
+      "estado": "fuente-corroborada-http-no-resuelto",
+      "evidencia": {
+        "status": "301",
+        "effective": "http://www.bipm.org/en/bipm/tai/tai.html",
+        "type": "text/html; charset=iso-8859-1",
+        "exit": 3,
+        "title": "",
+        "error": "curl: (3) The redirect target URL could not be parsed: Bad hostname",
+        "fuente_alternativa": "https://www.bipm.org/en/time-metrology",
+        "contraste": "Página oficial BIPM sobre TAI/UTC recuperada con HTTP 200; enlace original preservado en roff y nota; sustitución editorial."
+      },
+      "origenes": [
+        [
+          "docs/kernel/superficies-expuestas/linux-6.18.66/interfaz-externa/syscalls/manual-es/adjtimex.md",
+          154,
+          "<urlopen error [Errno -2] Name or service not known>"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://academic.oup.com/edited-volume/40223/chapter/345917708",
+      "ocurrencias": 1,
+      "estado": "fuente-corroborada-http-no-resuelto",
+      "evidencia": {
+        "status": "403",
+        "effective": "https://academic.oup.com/edited-volume/40223/chapter/345917708",
+        "type": "text/html; charset=UTF-8",
+        "exit": 0,
+        "title": "Just a moment...",
+        "error": "",
+        "fuente_alternativa": "https://oup.silverchair-cdn.com/book-minimal/40223/chapter-minimal/345917708",
+        "contraste": "Vista del editor recuperada mediante apertura de la URL citada: Introduction, The Oxford Handbook of Roman Britain; DOI 10.1093/oxfordhb/9780199697731.002.0004."
+      },
+      "origenes": [
+        [
+          "docs/manifesto/volumen-i-britania-roma-commonwealth.md",
+          208,
+          "HTTP 403"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://commonslibrary.parliament.uk/research-briefings/cbp-10649/",
+      "ocurrencias": 1,
+      "estado": "fuente-corroborada-http-no-resuelto",
+      "evidencia": {
+        "status": "403",
+        "effective": "https://commonslibrary.parliament.uk/research-briefings/cbp-10649/",
+        "type": "text/html; charset=UTF-8",
+        "exit": 0,
+        "title": "Just a moment...",
+        "error": "",
+        "fuente_alternativa": "https://commonslibrary.parliament.uk/research-briefings/cbp-10649/",
+        "contraste": "The United Kingdom and independence, apertura web de URL exacta."
+      },
+      "origenes": [
+        [
+          "docs/manifesto/volumen-i-britania-roma-commonwealth.md",
+          220,
+          "HTTP 403"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://commonslibrary.parliament.uk/research-briefings/cbp-12240/",
+      "ocurrencias": 2,
+      "estado": "fuente-corroborada-http-no-resuelto",
+      "evidencia": {
+        "status": "403",
+        "effective": "https://commonslibrary.parliament.uk/research-briefings/cbp-12240/",
+        "type": "text/html; charset=UTF-8",
+        "exit": 0,
+        "title": "Just a moment...",
+        "error": "",
+        "fuente_alternativa": "https://commonslibrary.parliament.uk/research-briefings/CBP-12240/",
+        "contraste": "The birth of the Commonwealth: A century since the 1926 Balfour Declaration; ficha oficial indexada."
+      },
+      "origenes": [
+        [
+          "docs/manifesto/volumen-i-britania-roma-commonwealth.md",
+          232,
+          "HTTP 403"
+        ],
+        [
+          "docs/manifesto/volumen-i-britania-roma-commonwealth.md",
+          258,
+          "HTTP 403"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://commonslibrary.parliament.uk/research-briefings/cbp-8611/",
+      "ocurrencias": 1,
+      "estado": "fuente-corroborada-http-no-resuelto",
+      "evidencia": {
+        "status": "403",
+        "effective": "https://commonslibrary.parliament.uk/research-briefings/cbp-8611/",
+        "type": "text/html; charset=UTF-8",
+        "exit": 0,
+        "title": "Just a moment...",
+        "error": "",
+        "fuente_alternativa": "https://commonslibrary.parliament.uk/research-briefings/cbp-8611/",
+        "contraste": "The Crown Dependencies; ficha oficial indexada."
+      },
+      "origenes": [
+        [
+          "docs/manifesto/volumen-i-britania-roma-commonwealth.md",
+          264,
+          "HTTP 403"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://commonslibrary.parliament.uk/research-briefings/cbp-9478/",
+      "ocurrencias": 1,
+      "estado": "fuente-corroborada-http-no-resuelto",
+      "evidencia": {
+        "status": "403",
+        "effective": "https://commonslibrary.parliament.uk/research-briefings/cbp-9478/",
+        "type": "text/html; charset=UTF-8",
+        "exit": 0,
+        "title": "Just a moment...",
+        "error": "",
+        "fuente_alternativa": "https://commonslibrary.parliament.uk/research-briefings/CBP-9478/",
+        "contraste": "What is the Commonwealth, and how does it work?; ficha oficial indexada."
+      },
+      "origenes": [
+        [
+          "docs/manifesto/volumen-i-britania-roma-commonwealth.md",
+          254,
+          "HTTP 403"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://commonslibrary.parliament.uk/research-briefings/cbp-9706/",
+      "ocurrencias": 1,
+      "estado": "fuente-corroborada-http-no-resuelto",
+      "evidencia": {
+        "status": "403",
+        "effective": "https://commonslibrary.parliament.uk/research-briefings/cbp-9706/",
+        "type": "text/html; charset=UTF-8",
+        "exit": 0,
+        "title": "Just a moment...",
+        "error": "",
+        "fuente_alternativa": "https://commonslibrary.parliament.uk/research-briefings/cbp-9706/",
+        "contraste": "The Overseas Territories: An introduction and relations with the UK; ficha oficial indexada."
+      },
+      "origenes": [
+        [
+          "docs/manifesto/volumen-i-britania-roma-commonwealth.md",
+          262,
+          "HTTP 403"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://dl.acm.org/doi/pdf/10.1145/3733699",
+      "ocurrencias": 1,
+      "estado": "fuente-corroborada-http-no-resuelto",
+      "evidencia": {
+        "status": "403",
+        "effective": "https://dl.acm.org/doi/pdf/10.1145/3733699",
+        "type": "text/html; charset=UTF-8",
+        "exit": 0,
+        "title": "Just a moment...",
+        "error": "",
+        "fuente_alternativa": "https://api.crossref.org/works/10.1145/3733699",
+        "contraste": "HTTP 200 de Crossref, DOI y título Sandboxing: Foolproof Boundaries vs. Unbounded Foolishness, Kelly y Fuh. No se recuperó el PDF ACM."
+      },
+      "origenes": [
+        [
+          "docs/kernel/superficies-expuestas/linux-6.18.66/interfaz-externa/syscalls/manual-es/seccomp.md",
+          633,
+          "HTTP 403"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://doi.org/10.1137/25M1806703",
+      "ocurrencias": 1,
+      "estado": "fuente-corroborada-http-no-resuelto",
+      "evidencia": {
+        "status": "403",
+        "effective": "https://epubs.siam.org/doi/10.1137/25M1806703",
+        "type": "text/html; charset=UTF-8",
+        "exit": 0,
+        "title": "Just a moment...",
+        "error": "",
+        "fuente_alternativa": "https://epubs.siam.org/doi/10.1137/25M1806703",
+        "contraste": "Ficha editorial indexada: From Knots to Four-Manifolds, Ciprian Manolescu, DOI exacto. No se certifica el acceso directo al DOI."
+      },
+      "origenes": [
+        [
+          "docs/manifesto/horizonte-alfabeth-hal9000.md",
+          82,
+          "HTTP 403"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://escholarship.org/uc/item/3mz2d0kk",
+      "ocurrencias": 1,
+      "estado": "fuente-corroborada-http-no-resuelto",
+      "evidencia": {
+        "status": "403",
+        "effective": "https://escholarship.org/uc/item/3mz2d0kk",
+        "type": "text/html",
+        "exit": 0,
+        "title": "ERROR: The request could not be satisfied",
+        "error": "",
+        "fuente_alternativa": "https://escholarship.org/content/qt3mz2d0kk/qt3mz2d0kk.pdf",
+        "contraste": "Portada eScholarship recuperada por búsqueda: título, DOI 10.1145/3449249 y permalink exacto. La ficha directa exige desafío JavaScript."
+      },
+      "origenes": [
+        [
+          "docs/manifesto/03-reciprocidad-economica-computacional.md",
+          232,
+          "HTTP 403"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://gcc.gnu.org/wiki/avr-gcc#atpack",
+      "ocurrencias": 1,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://gcc.gnu.org/wiki/avr-gcc#atpack",
+        "type": "text/html; charset=utf-8",
+        "title": "avr-gcc - GCC Wiki",
+        "ancla": "atpack presente en HTML"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md",
+          3119,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://github.com/JetBrains/kotlin",
+      "ocurrencias": 1,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://github.com/JetBrains/kotlin",
+        "type": "text/html; charset=utf-8",
+        "title": "GitHub - JetBrains/kotlin: The Kotlin Programming Language. · GitHub"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/aula-estudios/README.md",
+          94,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://github.com/NixOS/nixpkgs",
+      "ocurrencias": 2,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://github.com/NixOS/nixpkgs",
+        "type": "text/html; charset=utf-8",
+        "title": "GitHub - NixOS/nixpkgs: Nix Packages collection &amp; NixOS · GitHub"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/aula-estudios/README.md",
+          21,
+          "HTTP 429"
+        ],
+        [
+          "docs/manifesto/horizonte-factorizacion-ingenierias.md",
+          53,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://github.com/ValveSoftware/Proton",
+      "ocurrencias": 2,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://github.com/ValveSoftware/Proton",
+        "type": "text/html; charset=utf-8",
+        "title": "GitHub - ValveSoftware/Proton: Compatibility tool for Steam Play based on Wine and additional components · GitHub"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/aula-estudios/README.md",
+          25,
+          "HTTP 429"
+        ],
+        [
+          "docs/lenguajes/semix/antecedentes.md",
+          12,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://github.com/flatpak/flatpak",
+      "ocurrencias": 1,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://github.com/flatpak/flatpak",
+        "type": "text/html; charset=utf-8",
+        "title": "GitHub - flatpak/flatpak: Linux application sandboxing and distribution framework · GitHub"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/aula-estudios/README.md",
+          26,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/frontends.texi",
+      "ocurrencias": 2,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/frontends.texi",
+        "type": "text/html; charset=utf-8",
+        "title": "gcc/gcc/doc/frontends.texi at releases/gcc-16.1.0 · gcc-mirror/gcc · GitHub"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/gentoo/aula-gcc/manual/01-lenguajes.md",
+          5,
+          "HTTP 429"
+        ],
+        [
+          "docs/laboratorios/gentoo/aula-gcc/manual/indices-suplemento.md",
+          11,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/gcc.texi",
+      "ocurrencias": 2,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/gcc.texi",
+        "type": "text/html; charset=utf-8",
+        "title": "gcc/gcc/doc/gcc.texi at releases/gcc-16.1.0 · gcc-mirror/gcc · GitHub"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/gentoo/aula-gcc/manual/00-edicion-y-licencia.md",
+          32,
+          "HTTP 429"
+        ],
+        [
+          "docs/laboratorios/gentoo/aula-gcc/protocolo-historico.md",
+          35,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi",
+      "ocurrencias": 7,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/invoke.texi",
+        "type": "text/html; charset=utf-8",
+        "title": "gcc/gcc/doc/invoke.texi at releases/gcc-16.1.0 · gcc-mirror/gcc · GitHub"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/gentoo/aula-gcc/manual/03-01-resumen-opciones.md",
+          5,
+          "HTTP 429"
+        ],
+        [
+          "docs/laboratorios/gentoo/aula-gcc/manual/03-02-tipo-salida.md",
+          5,
+          "HTTP 429"
+        ],
+        [
+          "docs/laboratorios/gentoo/aula-gcc/manual/03-03-compilar-cpp.md",
+          5,
+          "HTTP 429"
+        ],
+        [
+          "docs/laboratorios/gentoo/aula-gcc/manual/03-15-ensamblador.md",
+          5,
+          "HTTP 429"
+        ],
+        [
+          "docs/laboratorios/gentoo/aula-gcc/manual/03-introduccion.md",
+          5,
+          "HTTP 429"
+        ],
+        [
+          "docs/laboratorios/gentoo/aula-gcc/manual/indices-suplemento.md",
+          13,
+          "HTTP 429"
+        ],
+        [
+          "docs/laboratorios/gentoo/aula-gcc/manual/indices-suplemento.md",
+          14,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/standards.texi",
+      "ocurrencias": 2,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.1.0/gcc/doc/standards.texi",
+        "type": "text/html; charset=utf-8",
+        "title": "gcc/gcc/doc/standards.texi at releases/gcc-16.1.0 · gcc-mirror/gcc · GitHub"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/gentoo/aula-gcc/manual/02-estandares.md",
+          5,
+          "HTTP 429"
+        ],
+        [
+          "docs/laboratorios/gentoo/aula-gcc/manual/indices-suplemento.md",
+          12,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://github.com/gentoo/portage",
+      "ocurrencias": 1,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://github.com/gentoo/portage",
+        "type": "text/html; charset=utf-8",
+        "title": "GitHub - gentoo/portage: [MIRROR] Package management system · GitHub"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/aula-estudios/README.md",
+          20,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://github.com/kcp-dev/kcp",
+      "ocurrencias": 2,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://github.com/kcp-dev/kcp",
+        "type": "text/html; charset=utf-8",
+        "title": "GitHub - kcp-dev/kcp: Kubernetes-like control planes for form-factors and use-cases beyond Kubernetes and container workloads. · GitHub"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/aula-estudios/README.md",
+          22,
+          "HTTP 429"
+        ],
+        [
+          "docs/manifesto/horizonte-factorizacion-ingenierias.md",
+          61,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://github.com/kubernetes/kubernetes",
+      "ocurrencias": 2,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://github.com/kubernetes/kubernetes",
+        "type": "text/html; charset=utf-8",
+        "title": "GitHub - kubernetes/kubernetes: Production-Grade Container Scheduling and Management · GitHub"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/aula-estudios/README.md",
+          22,
+          "HTTP 429"
+        ],
+        [
+          "docs/manifesto/horizonte-factorizacion-ingenierias.md",
+          53,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://github.com/openjdk/jdk/tree/master/src/hotspot",
+      "ocurrencias": 1,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://github.com/openjdk/jdk/tree/master/src/hotspot",
+        "type": "text/html; charset=utf-8",
+        "title": "jdk/src/hotspot at master · openjdk/jdk · GitHub"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/aula-estudios/README.md",
+          24,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://github.com/openjdk/jdk/tree/master/src/hotspot/cpu",
+      "ocurrencias": 1,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://github.com/openjdk/jdk/tree/master/src/hotspot/cpu",
+        "type": "text/html; charset=utf-8",
+        "title": "jdk/src/hotspot/cpu at master · openjdk/jdk · GitHub"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/aula-estudios/README.md",
+          35,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://github.com/openjdk/jdk/tree/master/src/hotspot/share/classfile",
+      "ocurrencias": 1,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://github.com/openjdk/jdk/tree/master/src/hotspot/share/classfile",
+        "type": "text/html; charset=utf-8",
+        "title": "jdk/src/hotspot/share/classfile at master · openjdk/jdk · GitHub"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/aula-estudios/README.md",
+          35,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://github.com/openjdk/jdk/tree/master/src/hotspot/share/interpreter",
+      "ocurrencias": 1,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://github.com/openjdk/jdk/tree/master/src/hotspot/share/interpreter",
+        "type": "text/html; charset=utf-8",
+        "title": "jdk/src/hotspot/share/interpreter at master · openjdk/jdk · GitHub"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/aula-estudios/README.md",
+          35,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://github.com/openjdk/jdk/tree/master/src/hotspot/share/runtime",
+      "ocurrencias": 1,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://github.com/openjdk/jdk/tree/master/src/hotspot/share/runtime",
+        "type": "text/html; charset=utf-8",
+        "title": "jdk/src/hotspot/share/runtime at master · openjdk/jdk · GitHub"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/aula-estudios/README.md",
+          35,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://github.com/slicer69/sysvinit",
+      "ocurrencias": 4,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://github.com/slicer69/sysvinit",
+        "type": "text/html; charset=utf-8",
+        "title": "GitHub - slicer69/sysvinit: Classic init software for Linux · GitHub"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/aula-estudios/README.md",
+          19,
+          "HTTP 429"
+        ],
+        [
+          "docs/laboratorios/aula-estudios/sysxinit.md",
+          39,
+          "HTTP 429"
+        ],
+        [
+          "docs/manifesto/horizonte-factorizacion-ingenierias.md",
+          59,
+          "HTTP 429"
+        ],
+        [
+          "zalty/reingenieria/README.md",
+          112,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://github.com/slicer69/sysvinit/blob/main/src/init.c",
+      "ocurrencias": 1,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://github.com/slicer69/sysvinit/blob/main/src/init.c",
+        "type": "text/html; charset=utf-8",
+        "title": "sysvinit/src/init.c at main · slicer69/sysvinit · GitHub"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/aula-estudios/sysxinit.md",
+          39,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://github.com/systemd/systemd",
+      "ocurrencias": 1,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://github.com/systemd/systemd",
+        "type": "text/html; charset=utf-8",
+        "title": "GitHub - systemd/systemd: The systemd System and Service Manager · GitHub"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/aula-estudios/README.md",
+          80,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://github.com/termux/termux-app",
+      "ocurrencias": 1,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://github.com/termux/termux-app",
+        "type": "text/html; charset=utf-8",
+        "title": "GitHub - termux/termux-app: Termux - a terminal emulator application for Android OS extendible by variety of packages. · GitHub"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/aula-estudios/README.md",
+          56,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://github.com/torvalds/linux",
+      "ocurrencias": 1,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://github.com/torvalds/linux",
+        "type": "text/html; charset=utf-8",
+        "title": "GitHub - torvalds/linux: Linux kernel source tree · GitHub"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/aula-estudios/README.md",
+          19,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://github.com/torvalds/linux/blob/master/fs/exec.c",
+      "ocurrencias": 1,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://github.com/torvalds/linux/blob/master/fs/exec.c",
+        "type": "text/html; charset=utf-8",
+        "title": "linux/fs/exec.c at master · torvalds/linux · GitHub"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/aula-estudios/ram-semiotica.md",
+          31,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://github.com/torvalds/linux/blob/master/include/linux/sched.h",
+      "ocurrencias": 1,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://github.com/torvalds/linux/blob/master/include/linux/sched.h",
+        "type": "text/html; charset=utf-8",
+        "title": "linux/include/linux/sched.h at master · torvalds/linux · GitHub"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/aula-estudios/ram-semiotica.md",
+          31,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://github.com/torvalds/linux/blob/master/init/main.c",
+      "ocurrencias": 1,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://github.com/torvalds/linux/blob/master/init/main.c",
+        "type": "text/html; charset=utf-8",
+        "title": "linux/init/main.c at master · torvalds/linux · GitHub"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/aula-estudios/ram-semiotica.md",
+          31,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://github.com/torvalds/linux/blob/master/kernel/fork.c",
+      "ocurrencias": 1,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://github.com/torvalds/linux/blob/master/kernel/fork.c",
+        "type": "text/html; charset=utf-8",
+        "title": "linux/kernel/fork.c at master · torvalds/linux · GitHub"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/aula-estudios/ram-semiotica.md",
+          31,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://github.com/torvalds/linux/blob/master/kernel/pid.c",
+      "ocurrencias": 1,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://github.com/torvalds/linux/blob/master/kernel/pid.c",
+        "type": "text/html; charset=utf-8",
+        "title": "linux/kernel/pid.c at master · torvalds/linux · GitHub"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/aula-estudios/ram-semiotica.md",
+          31,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://github.com/torvalds/linux/tree/master/drivers/android",
+      "ocurrencias": 1,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://github.com/torvalds/linux/tree/master/drivers/android",
+        "type": "text/html; charset=utf-8",
+        "title": "linux/drivers/android at master · torvalds/linux · GitHub"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/aula-estudios/README.md",
+          104,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://github.com/waydroid/waydroid",
+      "ocurrencias": 1,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://github.com/waydroid/waydroid",
+        "type": "text/html; charset=utf-8",
+        "title": "GitHub - waydroid/waydroid: Waydroid uses a container-based approach to boot a full Android system on a regular GNU/Linux system like Ubuntu. · GitHub"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/aula-estudios/README.md",
+          76,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://heritagecollections.parliament.uk/stories/the-transatlantic-slave-trade/",
+      "ocurrencias": 1,
+      "estado": "fuente-corroborada-http-no-resuelto",
+      "evidencia": {
+        "status": "403",
+        "effective": "https://heritagecollections.parliament.uk/stories/the-transatlantic-slave-trade/",
+        "type": "text/html; charset=UTF-8",
+        "exit": 0,
+        "title": "Just a moment...",
+        "error": "",
+        "fuente_alternativa": "https://heritagecollections.parliament.uk/stories/the-transatlantic-slave-trade/",
+        "contraste": "Contenido de UK Parliament recuperado por búsqueda."
+      },
+      "origenes": [
+        [
+          "docs/manifesto/03-reciprocidad-economica-computacional.md",
+          222,
+          "HTTP 403"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://opensource.samsung.com/",
+      "ocurrencias": 1,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://opensource.samsung.com/main",
+        "type": "text/html;charset=UTF-8",
+        "title": "Samsung Open Source"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/aula-estudios/README.md",
+          76,
+          "HTTP 520"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://slackware.nl/slackware/slackware64-15.0/source/a/sysvinit-scripts/scripts/inittab",
+      "ocurrencias": 4,
+      "estado": "fuente-corroborada-http-no-resuelto",
+      "evidencia": {
+        "status": "503",
+        "effective": "https://slackware.nl/slackware/slackware64-15.0/source/a/sysvinit-scripts/scripts/inittab",
+        "type": "text/plain",
+        "exit": 0,
+        "title": "",
+        "error": "",
+        "fuente_alternativa": "https://mirrors.slackware.com/slackware/slackware64-15.0/source/a/sysvinit-scripts/scripts/inittab",
+        "contraste": "Tres espejos (mirrors.slackware.com, slackware.uk y mirrors.aliyun.com) entregaron 2367 bytes idénticos SHA-256 14f5be3c5e2ea80fb0845ea461e1301227bc2284fcfc2f57d8ab0ca655c037c8. No se acreditó igualdad con el servidor original inaccesible; dos enlaces de prácticas sustituidos, dos notas históricas conservadas."
+      },
+      "origenes": [
+        [
+          "docs/notas/notas-del-asistente.md",
+          207,
+          "<urlopen error _ssl.c:983: The handshake operation timed out>"
+        ],
+        [
+          "docs/notas/notas-del-asistente.md",
+          281,
+          "<urlopen error _ssl.c:983: The handshake operation timed out>"
+        ],
+        [
+          "zalty/reingenieria/constitucion-userland/practicas/01-lenovo-vanilla-sysvinit.md",
+          78,
+          "<urlopen error _ssl.c:983: The handshake operation timed out>"
+        ],
+        [
+          "zalty/reingenieria/constitucion-userland/practicas/02-sysvinit-a-xmetuped.md",
+          12,
+          "<urlopen error _ssl.c:983: The handshake operation timed out>"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://sourceware.org/PR31124",
+      "ocurrencias": 2,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://sourceware.org/bugzilla/show_bug.cgi?id=31124",
+        "type": "text/html; charset=UTF-8",
+        "title": "31124 &ndash; AVR: Support new Emulations for Devices with FLMAP"
+      },
+      "origenes": [
+        [
+          "docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md",
+          3389,
+          "HTTP 429"
+        ],
+        [
+          "docs/laboratorios/gentoo/aula-gcc/manual/03-20-objetivos.md",
+          3863,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://www.iso.org/es/contents/data/standard/08/20/82075.html?utm_source=chatgpt.com",
+      "ocurrencias": 1,
+      "estado": "fuente-corroborada-http-no-resuelto",
+      "evidencia": {
+        "status": "403",
+        "effective": "https://www.iso.org/es/contents/data/standard/08/20/82075.html?utm_source=chatgpt.com",
+        "type": "text/html; charset=UTF-8",
+        "exit": 0,
+        "title": "Just a moment...",
+        "error": "",
+        "fuente_alternativa": "https://www.iso.org/standard/82075.html",
+        "contraste": "Metadatos oficiales ISO/IEC 9899:2024 quinta edición; acceso del índice de búsqueda, no texto normativo; URL canónica sin seguimiento, también HTTP 403 en acceso directo."
+      },
+      "origenes": [
+        [
+          "docs/ISOC23.md",
+          10,
+          "HTTP 403"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://www.jpl.nasa.gov/news/nasas-perseverance-rover-completes-first-ai-planned-drive-on-mars/",
+      "ocurrencias": 1,
+      "estado": "http-200",
+      "evidencia": {
+        "status": "200",
+        "effective": "https://www.jpl.nasa.gov/news/nasas-perseverance-rover-completes-first-ai-planned-drive-on-mars/",
+        "type": "text/html;charset=utf-8",
+        "title": "NASA’s Perseverance Rover Completes First AI-Planned Drive on Mars | NASA Jet Propulsion Laboratory (JPL)"
+      },
+      "origenes": [
+        [
+          "docs/manifesto/horizonte-alfabeth-hal9000.md",
+          80,
+          "HTTP 403"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://www.metmuseum.org/pt/essays/the-roman-empire-27-b-c-393-a-d",
+      "ocurrencias": 1,
+      "estado": "fuente-corroborada-http-no-resuelto",
+      "evidencia": {
+        "status": "429",
+        "effective": "https://www.metmuseum.org/pt/essays/the-roman-empire-27-b-c-393-a-d",
+        "type": "text/html; charset=utf-8",
+        "exit": 0,
+        "title": "Vercel Security Checkpoint",
+        "error": "",
+        "fuente_alternativa": "https://www.metmuseum.org/pt/essays/the-roman-empire-27-b-c-393-a-d",
+        "contraste": "Página exacta recuperada mediante apertura web: The Roman Empire (27 B.C.–393 A.D.), Christopher S. Lightfoot."
+      },
+      "origenes": [
+        [
+          "docs/manifesto/volumen-i-britania-roma-commonwealth.md",
+          198,
+          "HTTP 429"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/act-of-union-1707/key-dates/",
+      "ocurrencias": 1,
+      "estado": "fuente-corroborada-http-no-resuelto",
+      "evidencia": {
+        "status": "403",
+        "effective": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/act-of-union-1707/key-dates/",
+        "type": "text/html; charset=UTF-8",
+        "exit": 0,
+        "title": "Just a moment...",
+        "error": "",
+        "fuente_alternativa": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/act-of-union-1707/key-dates/",
+        "contraste": "Act of Union 1707: Key dates; contenido institucional indexado."
+      },
+      "origenes": [
+        [
+          "docs/manifesto/volumen-i-britania-roma-commonwealth.md",
+          224,
+          "HTTP 403"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/act-of-union-1707/overview/the-articles-constitution-and-trade/",
+      "ocurrencias": 1,
+      "estado": "fuente-corroborada-http-no-resuelto",
+      "evidencia": {
+        "status": "403",
+        "effective": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/act-of-union-1707/overview/the-articles-constitution-and-trade/",
+        "type": "text/html; charset=UTF-8",
+        "exit": 0,
+        "title": "Just a moment...",
+        "error": "",
+        "fuente_alternativa": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/act-of-union-1707/overview/the-articles-constitution-and-trade/",
+        "contraste": "The Articles, constitution and trade; contenido institucional indexado."
+      },
+      "origenes": [
+        [
+          "docs/manifesto/volumen-i-britania-roma-commonwealth.md",
+          222,
+          "HTTP 403"
+        ]
+      ]
+    },
+    {
+      "url_original": "https://www.winehq.org/about",
+      "ocurrencias": 1,
+      "estado": "fuente-corroborada-http-no-resuelto",
+      "evidencia": {
+        "status": "403",
+        "effective": "https://www.winehq.org/about",
+        "type": "text/html; charset=UTF-8",
+        "exit": 0,
+        "title": "Just a moment...",
+        "error": "",
+        "fuente_alternativa": "https://www.winehq.org/about/",
+        "contraste": "Página About Wine indexada; petición directa HTTP 403."
+      },
+      "origenes": [
+        [
+          "docs/lenguajes/semix/antecedentes.md",
+          11,
+          "HTTP 403"
+        ]
+      ]
+    }
+  ]
+}
