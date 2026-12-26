@@ -24,6 +24,24 @@ No es un embudo lineal: un postulado arquitectónico expresa una decisión de di
 
 Al trasladar el arquetipo a una maqueta que emplea herramientas ya existentes, la primera referencia del ensayo es lo que se espera de esos instrumentos. La [base axiomática de idoneidad instrumental](../manifesto/base-axiomatica-idoneidad-instrumental.md) desarrolla esta parte del método: separar actuación, mando y condición, formular expectativas antes de ejecutar, caracterizar el instrumento cuando sea viable y contrastar la mecánica teorizada con la observada. Así una discrepancia no se atribuye de antemano ni a nuestra ingeniería ni a la herramienta. Se trata de asunciones revisables, no de garantías comprobadas o competencias asignadas.
 
+<a id="condicion-documental-ax-05"></a>
+
+**Condición transversal de suficiencia documental (AX-05, I/P — 26-12-2026).** Para cada afirmación instrumental que se pretenda someter a contraste, registrar una referencia que permita a un tercero identificar y revisar la expectativa **antes** de observar el resultado. No es una octava asunción ni una exigencia de documentación perfecta o exhaustiva. La unidad de evaluación es la afirmación delimitada y su perfil, no el manual, el proyecto o el instrumento entero.
+
+| Dimensión de contraste | Comprobación documentable |
+|---|---|
+| Fuente y versión | Enlace o artefacto identificable, edición/revisión exacta, sección, símbolo o archivo y rango pertinentes; distinguir el original, traducción, código, norma, inferencia y evidencia. |
+| Alcance | Instrumento y operación, plataforma, arquitectura, ABI/API, fase, recurso o tipo de entrada; distinguir lo especificado de aquello solo observado o deducido. |
+| Configuración y dependencias | Perfil al que se aplica la expectativa: opciones, hardware, software, bibliotecas y configuración relevantes; diferenciar configuración prevista y efectiva, cuando corresponda. |
+| Precondiciones y garantías | Entradas válidas, estado inicial, autoridad, condiciones de validez y efecto/resultado esperado, incluidos errores y controles pertinentes; indicar qué fuente sustenta cada expectativa. |
+| Límites y salvedades | Casos no cubiertos, excepciones, discrepancias entre fuentes, traducción pendiente, tolerancia y límites de observación. Identificar lo desconocido y la comprobación que permitiría aclararlo. |
+
+El dictamen documental se registra por afirmación y revisión: **suficiente para formular la expectativa delimitada** cuando esos campos pueden justificarse (un campo inaplicable lleva justificación); **insuficiente** si falta información decisiva y se identifica qué falta; **indeterminado** si el alcance o las fuentes aplicables resultan ambiguos o contradictorios y aún no permiten resolver la expectativa. No rellenar mediante suposición un campo decisivo. Un análisis estático o un ensayo exploratorio pueden aportar datos para resolver esos estados, sin convertir la falta de especificación en defecto del instrumento. Vincular el dictamen con su evidencia documental y anotar qué permitiría revisarlo. Si aparece nueva información, conservar las revisiones y reevaluar de forma explícita.
+
+El dictamen es independiente del estado editorial (inventario, traducción, cotejo, certificación) y del resultado experimental (pendiente, positivo, negativo o inconcluyente). La suficiencia documental no acredita que el comportamiento se materialice; la falta de una prueba de ejecución no invalida por sí sola una expectativa bien fundada. Una observación exploratoria tampoco demuestra conformidad o incumplimiento de una garantía indeterminada; si hay evidencia parcial, delimitar qué se ha podido observar. No se modifica la matriz Rn ni se introduce una puerta adicional de acreditación.
+
+Aplicaciones: [superficies Linux](../kernel/superficies-expuestas/README.md), [GCC ES Técnico](../gcc/README.md), [ficha relacional](../relaciones/ficha.md) y [protocolo de la semilla Zalackware](../../zalty/reingenieria/constitucion-userland/02-protocolo-semilla.md). La comprobación de AX-05 y los casos de contraste quedan en [NA-0081](notas-del-asistente.md#na-0081--ax-05-suficiencia-documental-del-contraste).
+
 ## 2. Dos ejes de clasificación
 
 Se conserva la clasificación documental existente de cada cuaderno (D, H, P, E y las convenciones del epílogo, incluida R). No se cambia retroactivamente el significado de sus siglas. Para el registro maestro se proponen campos explícitos, no una escala única:

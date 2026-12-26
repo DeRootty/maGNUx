@@ -42,4 +42,6 @@ resultado:
 
 Distinguir observación, explicación, predicción y ausencia de evidencia. Para cada arista de la traza incluir ubicación en código, versión y mecanismo que la justifica. La primera fase no exige inferencia automática. El objetivo es que otra persona pueda repetir los comandos y obtener resultados contrastables.
 
+Antes de ejecutar una prueba de conformidad, asociar a su expectativa la referencia documental (edición, apartado, fuente, perfil, precondiciones y límites) y el dictamen de suficiencia, insuficiencia o indeterminación, con las salvedades y la comprobación pendiente si procede. Conservarlo junto al registro anterior, no en sustitución de su resultado. Una traza exploratoria puede identificar una discrepancia sin acreditar un defecto del compilador. [AX-05](../../notas/metodologia-investigacion.md#condicion-documental-ax-05).
+
 **Criterio para avanzar:** terminar y verificar la metodología Gentoo antes de diseñar el traslado a Slackware y Arch. No se da por demostrada ninguna hipótesis arquitectónica de maGNUx a partir de un ensayo mínimo.

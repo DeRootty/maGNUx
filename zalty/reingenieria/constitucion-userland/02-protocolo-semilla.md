@@ -19,6 +19,8 @@ Perfil piloto propuesto: VM x86-64, disco virtual desechable, consola serie capt
 
 Separar árbol de fuentes, salida de compilación, raíz huésped y evidencias. No confundir la selección de GCC para traducir con su uso acreditado para construir este kernel. Registrar si se reutilizan binarios de Slackware o se reconstruyen; etiquetar cada variante y no llamar LFS puro a la mezcla.
 
+**AX-05 — comprobación de referencia antes de una conclusión de conformidad:** para cada expectativa SEED-Pxx fijar el instrumento y versión real, fuente concreta, condiciones del perfil, precondiciones, resultado esperado y límites. Indicarlos en el [registro de evidencia](03-registro-evidencia.md) junto al dictamen documental del [método](../../../docs/notas/metodologia-investigacion.md#condicion-documental-ax-05). Si falta un dato decisivo (por ejemplo, el binario real de SysVinit o la configuración que permite montar la raíz), anotar insuficiencia o indeterminación y qué consulta/ensayo exploratorio permitirá resolverla; no deducir éxito o defecto. No se exige terminar toda la documentación Linux/GCC para caracterizar un caso bien delimitado. Los controles de aceptación y la prioridad de Linux vanilla + SysVinit hasta login permanecen intactos.
+
 ## 1. Secuencia de experimentación
 
 | Prueba | Cambio único o unidad controlada | Observación de aceptación | Control negativo |

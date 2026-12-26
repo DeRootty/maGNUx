@@ -4,6 +4,8 @@
 
 **Primer corte: 23-12-2026.** Comparación de dos revisiones exactas del kernel vanilla. El objetivo es actualizar la documentación sin rehacer las 501 traducciones ya cotejadas. No se sustituye la referencia de las pruebas de Zalackware ni se aprueba una migración.
 
+**Aplicación de AX-05 (26-12-2026):** los 473 nombres del catálogo de destino frente a 470 del de base, el inventario de archivos y las fichas semánticas miden objetos diferentes. Una equivalencia numérica o de rutas no demuestra equivalencia contractual. Por cada operación, conservar las dos revisiones exactas, el contrato de argumentos, disponibilidad, autoridad, dependencias y límites; diferenciar lo contrastado estáticamente de lo que depende del perfil y de la ejecución. Si no puede determinarse la expectativa en una revisión, registrar el punto indeterminado sin ampliar por inferencia el alcance de la ficha. [Condición documental AX-05](../../../notas/metodologia-investigacion.md#condicion-documental-ax-05). No se declara cerrado el diferencial ni se inicia otro lote por esta precisión.
+
 | Fuente | Base | Destino |
 |---|---|---|
 | Kernel vanilla | [v6.18.66](https://github.com/gregkh/linux/tree/2c7bb1d0212c23234a9f85123eb7a36eecc76776) | [v7.3.10](https://github.com/gregkh/linux/tree/ea5adf2e9e933a41805de530979d773340ee0cc0) |

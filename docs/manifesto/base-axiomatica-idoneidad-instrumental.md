@@ -36,6 +36,8 @@ En Linux se espera poder identificar mecanismos elementales de reconocimiento, a
 
 La mecánica teorizada fija expectativas antes del ensayo; la mecánica observada registra lo que efectivamente ocurre. Para cada prueba se fijarán versión y fuente del instrumento, hardware, configuración, dependencias, precondiciones, procedimiento, resultados esperados, tolerancias, controles y evidencias. Los criterios se versionarán y no se modificarán retrospectivamente para acomodar resultados.
 
+**Precisión metodológica (AX-05, 26-12-2026):** para que una expectativa sobre el instrumento sea contrastable, se identificará qué garantía se invoca, su fuente y versión, el alcance aplicable, la configuración, las precondiciones y los límites. Esta suficiencia documental es relativa a la afirmación que se quiere comprobar, no una propiedad de perfección o totalidad de los manuales ni una octava asunción. Si un dato decisivo falta o las fuentes no permiten determinar qué esperar, registrar la insuficiencia o indeterminación conforme al [método de investigación](../notas/metodologia-investigacion.md#condicion-documental-ax-05); no atribuir un defecto ni un éxito a partir de esa carencia. Puede continuarse la exploración, identificándola como tal y sin fingir la existencia de una garantía establecida.
+
 Primero se caracteriza el instrumento sin la lógica nueva cuando sea viable; después se incorpora la ingeniería de forma incremental y se contrastan ambos comportamientos. Se conservan resultados negativos e inconcluyentes. La documentación y el análisis estático no equivalen a ejecución acreditada.
 
 ## 5. Aislamiento de desviaciones

@@ -15,6 +15,8 @@
 7. Mantener traducción y notas de investigación separadas. Clasificar D/H/P/E; no fabricar pruebas ni extrapolar resultados entre laboratorios.
 8. Solo tras completar el cotejo, revisión humana y auditoría documental, certificar una edición concreta mediante commit y registro de aceptación.
 
+**Alcance experimental (AX-05):** la cobertura por bloque o fila de índice, la fidelidad y la certificación de la edición, y la garantía aplicable a una versión del compilador son dictámenes independientes. Cuando se emplee una unidad del manual como referencia de ensayo, identificar el apartado y revisión aplicables y comprobar si las condiciones descritas coinciden con el perfil efectivo; conservar discrepancias y límites según el [método](../../../notas/metodologia-investigacion.md#condicion-documental-ax-05). No se alteran los controles de GCC-R01 ni se declara un cierre editorial.
+
 ## Inventario operativo de la cola
 
 El [registro vivo](manual/registro-bloques.md) conserva cada intervalo y blob. Esta tabla deriva de sus 383 filas; los extremos son identificadores de cola, no necesariamente intervalos continuos para un mismo archivo.
