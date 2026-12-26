@@ -699,6 +699,8 @@ La analogía es normativa y exploratoria: las máquinas no son Estados soberanos
 
 ### 23.6. Condiciones de continuidad y falsación
 
+> **Nota de lectura de cierre (T-014, 26-12-2026):** se conservan las condiciones originales como antecedente. El punto 3 no es un criterio vigente de login: la triple delegación corresponde a la transparencia transversal y, con mandato, a la intermediación activa. El punto 4 se interpreta distinguiendo la licencia de ADMIN de la constitución de Alfa/Userland por Trilobytes. Véanse la [precisión de 23.3](#233-dos-familias-de-arranque-constitución-y-vida-ordinaria) y la [constitución vigente](01-manifiesto.md#constitución-de-la-distribución-y-habilitación-de-dominios). No se declara acreditada ninguna de las condiciones.
+
 Esta declaración sería técnicamente valiosa si un prototipo consiguiera demostrar al menos:
 
 1. Secuencia de constitución verificable ROOT → COMM → ADMIN y registro de sus estados.

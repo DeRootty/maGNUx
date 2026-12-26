@@ -12,6 +12,8 @@
 
 ## 1. Ámbitos y responsabilidades
 
+> **Nota de lectura de cierre (T-014, 26-12-2026):** la asociación histórica «ROOT / R: kernel» no identifica al instrumento con el Metal User. Según la [rectificación constitutiva del 24-12](../manifesto/01-manifiesto.md#constitución-de-la-distribución-y-habilitación-de-dominios), xMETUpeD constituye ROOT/Rootland sobre el kernel instrumental; Trilobytes constituye Alfa/Userland. Se preserva el modelo RGBA como antecedente, sin ratificar sus ejemplos ni su realización técnica.
+
 - **ROOT / R**: kernel y autoridad estructural; proporciona recursos y mecanismos de aplicación de privilegios.
 - **COMM / G**: xGNUpeD; declara identidades de comunicación, servicios y objetos funcionales.
 - **ADMIN / B**: Dernel; declara políticas, licencias y objetos de administración.
