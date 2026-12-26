@@ -274,3 +274,9 @@ main(void)
 `futex(2)`, `FUTEX_WAIT(2const)`, `FUTEX_WAKE(2const)`, `futex(7)`
 
 Archivo del árbol de fuentes del núcleo `Documentation/userspace-api/futex2.rst`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -252,3 +252,9 @@ main(int argc, char *argv[])
 ## Véase también
 
 `chdir(2)`, `chroot(2)`, `mount(2)`, `stat(2)`, `initrd(4)`, `mount_namespaces(7)`, `pivot_root(8)`, `switch_root(8)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

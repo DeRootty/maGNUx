@@ -64,3 +64,9 @@ Desde el punto de vista del kernel, el PID (compartido por todos los hilos de un
 ## Véase también
 
 `clone(2)`, `fork(2)`, `gettid(2)`, `kill(2)`, `exec(3)`, `mkstemp(3)`, `tempnam(3)`, `tmpfile(3)`, `tmpnam(3)`, `credentials(7)`, `pid_namespaces(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

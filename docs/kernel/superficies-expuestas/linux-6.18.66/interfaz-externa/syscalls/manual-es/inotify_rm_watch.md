@@ -57,3 +57,9 @@ Linux 2.6.13.
 ## Véase también
 
 `inotify_add_watch(2)`, `inotify_init(2)`, `inotify(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

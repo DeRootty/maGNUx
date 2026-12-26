@@ -28,3 +28,9 @@ El programa se compiló con GCC y `-Wall -Werror`. Sin origen ni destino rechaz�
 Estas pruebas comprueban cómo prepara los argumentos el programa. No se ejecutaron operaciones reales sobre montajes ni se verificaron los permisos, la propagación o el mapeo de identificadores en el núcleo.
 
 Se conservaron el original, la autoría y la licencia. Quedan pendientes la revisión humana y las pruebas en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

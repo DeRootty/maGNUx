@@ -204,3 +204,9 @@ Se puede encontrar otro ejemplo de uso de `semop()` en `shmop(2)`.
 ## Véase también
 
 `clone(2)`, `semctl(2)`, `semget(2)`, `sigaction(2)`, `capabilities(7)`, `sem_overview(7)`, `sysvipc(7)`, `time(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

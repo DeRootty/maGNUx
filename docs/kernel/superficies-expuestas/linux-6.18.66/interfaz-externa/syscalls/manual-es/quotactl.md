@@ -159,3 +159,9 @@ Linux.
 ## Véase también
 
 `quota(1)`, `getrlimit(2)`, `quotacheck(8)`, `quotaon(8)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

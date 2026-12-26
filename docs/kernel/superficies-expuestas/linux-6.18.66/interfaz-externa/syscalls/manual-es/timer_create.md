@@ -364,3 +364,9 @@ main(int argc, char *argv[])
 ## Véase también
 
 `clock_gettime(2)`, `setitimer(2)`, `timer_delete(2)`, `timer_getoverrun(2)`, `timer_settime(2)`, `timerfd_create(2)`, `clock_getcpuclockid(3)`, `pthread_getcpuclockid(3)`, `pthreads(7)`, `sigevent(3type)`, `signal(7)`, `time(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

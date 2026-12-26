@@ -58,3 +58,9 @@ Fuentes: ([base](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123e
 Matriz de flags, descriptores nsfs frente a O_PATH, combinación y autoridad en namespaces de usuario distintos, protección de montajes cubiertos, fsmount desde contexto y error posterior, setns, statmount por descriptor ordinario/O_PATH/0, desmontaje y máscara de campos, compatibilidad de mnt_id_req de 24 y 32 bytes.
 Pruebas upstream consultadas (sin ejecución): [open_tree_ns](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/filesystems/open_tree_ns/open_tree_ns_test.c), [coberturas](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/filesystems/open_tree_ns/open_tree_ns_covered_test.c), [fsmount_ns](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/filesystems/fsmount_ns/fsmount_ns_test.c), [statmount](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/filesystems/statmount/statmount_test.c).
 Ver también [nullfs/failfs y pivot_root](raiz-vfs.md).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

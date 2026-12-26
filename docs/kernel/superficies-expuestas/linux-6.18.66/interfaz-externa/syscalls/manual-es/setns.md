@@ -284,3 +284,9 @@ main(int argc, char *argv[])
 ## Véase también
 
 `nsenter(1)`, `clone(2)`, `fork(2)`, `unshare(2)`, `vfork(2)`, `namespaces(7)`, `unix(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

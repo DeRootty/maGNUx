@@ -21,3 +21,9 @@ Se cotejaron los trece apartados del original (`NAME`, `LIBRARY`, `SYNOPSIS`, `D
 | Traducción revisada | `cea5f366e2900e022973d1cce4dd629f7f8aa040` | `3ecf0fe66d7bda73b73f3d28061278e93fc1d7d2bc34e5c783d6d5cae7cf0a4c` |
 
 Se contrastaron los 93 manifiestos anteriores: sus 475 entradas corresponden a páginas únicas y ninguna corresponde a sigaltstack(2). Las siete páginas iniciales están incluidas en ese acumulado y las 468 entradas restantes coinciden con las páginas marcadas en metadatos.json. Se conservaron el roff, la autoría, la licencia y los comentarios históricos. Esta fase es documental. Quedan pendientes la revisión humana, la comprobación frente al código del núcleo y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

@@ -373,3 +373,9 @@ main(int argc, char *argv[])
 ## Véase también
 
 `prlimit(1)`, `dup(2)`, `fcntl(2)`, `fork(2)`, `getrusage(2)`, `mlock(2)`, `mmap(2)`, `open(2)`, `quotactl(2)`, `sbrk(2)`, `shmctl(2)`, `malloc(3)`, `sigqueue(3)`, `ulimit(3)`, `core(5)`, `capabilities(7)`, `cgroups(7)`, `credentials(7)`, `signal(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

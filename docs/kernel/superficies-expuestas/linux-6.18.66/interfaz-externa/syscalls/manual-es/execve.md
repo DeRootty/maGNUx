@@ -293,3 +293,9 @@ argv[4]: world
 ## Véase también
 
 chmod(2), execveat(2), fork(2), get_robust_list(2), ptrace(2), exec(3), fexecve(3), getauxval(3), getopt(3), system(3), capabilities(7), credentials(7), environ(7), path_resolution(7), ld.so(8).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

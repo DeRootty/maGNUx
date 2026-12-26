@@ -186,3 +186,9 @@ En `getaddrinfo(3)` se muestra un ejemplo de uso de `socket()`.
 `accept(2)`, `bind(2)`, `close(2)`, `connect(2)`, `fcntl(2)`, `getpeername(2)`, `getsockname(2)`, `getsockopt(2)`, `ioctl(2)`, `listen(2)`, `read(2)`, `recv(2)`, `select(2)`, `send(2)`, `shutdown(2)`, `socketpair(2)`, `write(2)`, `getprotoent(3)`, `address_families(7)`, `ip(7)`, `socket(7)`, `tcp(7)`, `udp(7)`, `unix(7)`
 
 «An Introductory 4.3BSD Interprocess Communication Tutorial» y «BSD Interprocess Communication Tutorial», reimpresos en *UNIX Programmer's Supplementary Documents Volume 1*.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

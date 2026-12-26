@@ -144,3 +144,9 @@ Un ejemplo del uso de `connect()` se muestra en `getaddrinfo(3)`.
 ## Véase también
 
 `accept(2)`, `bind(2)`, `getsockname(2)`, `listen(2)`, `socket(2)`, `path_resolution(7)`, `selinux(8)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

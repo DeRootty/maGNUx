@@ -50,3 +50,9 @@ Linux 6.17.
 ## Véase también
 
 `prctl(2)`, `PR_FUTEX_HASH(2const)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

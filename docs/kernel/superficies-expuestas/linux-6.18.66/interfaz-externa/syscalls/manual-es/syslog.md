@@ -180,3 +180,9 @@ Desde el principio se señaló que resulta desafortunado que una llamada al sist
 ## Véase también
 
 `dmesg(1)`, `syslog(3)`, `capabilities(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -157,3 +157,9 @@ POSIX.1-2024.
 ## Véase también
 
 `dup2(2)`, `flock(2)`, `open(2)`, `socket(2)`, `lockf(3)`, `capabilities(7)`, `feature_test_macros(7)`, `lslocks(8)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

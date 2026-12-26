@@ -38,3 +38,9 @@ Comparación directa de todos los apartados visibles del original roff y de su t
 - [IP_PASSSEC](../IP_PASSSEC.md) presenta `sizeof(...)` como último argumento de `getsockopt()`. Se conserva su sinopsis literal, con nota sobre la firma general en [getsockopt(2)](../getsockopt.md); se mantiene la alerta de lotes anteriores.
 - [IP_MSFILTER](../IP_MSFILTER.md) conserva la errata `IPRROTO_IP` en Errores de la fuente y señala el nombre catalogado [IPPROTO_IP](../IPPROTO_IP.md).
 - No se atribuye aprobación al autor ni se modifican postulados constitutivos.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

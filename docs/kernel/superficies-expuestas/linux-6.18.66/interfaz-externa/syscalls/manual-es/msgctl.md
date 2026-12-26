@@ -226,3 +226,9 @@ El programa `ipcs(1)` utiliza las operaciones `IPC_INFO`, `MSG_STAT` y `MSG_INFO
 ## Véase también
 
 `msgget(2)`, `msgrcv(2)`, `msgsnd(2)`, `capabilities(7)`, `mq_overview(7)`, `sysvipc(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

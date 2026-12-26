@@ -19,3 +19,9 @@ Un programa en C compilado con GCC y pthreads midió los incrementos de tiempo d
 - El selector 9999 produjo −1 con EINVAL.
 
 Los 57 manifiestos anteriores contienen 436 páginas distintas. Se conservaron el original, la autoría y la licencia. Quedan pendientes la revisión humana y las pruebas en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

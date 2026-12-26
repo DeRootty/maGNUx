@@ -21,3 +21,9 @@ Se cotejaron los once apartados del original (`NAME`, `LIBRARY`, `SYNOPSIS`, `DE
 | Traducción revisada | `5b02db497f01372a11d9aaf701ebc80f4d5a4716` | `621043fe21c90b98edad31e19de16449ea5644354999f13e9afeba5dbb8a3e46` |
 
 Se contrastó el inventario de los 117 manifiestos anteriores: sus 499 entradas corresponden a páginas únicas y ninguna corresponde a ptrace(2). Se conservaron el roff, la autoría, la licencia, los comentarios históricos y las evidencias del cribado parcial. Esta fase es documental. Quedan pendientes la revisión humana, la comprobación frente al código del núcleo y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

@@ -82,3 +82,9 @@ Entre las API enumeradas a continuación están `read()` y `readv(2)`. Entre los
 ## Véase también
 
 `close(2)`, `fcntl(2)`, `ioctl(2)`, `lseek(2)`, `open(2)`, `pread(2)`, `readdir(2)`, `readlink(2)`, `readv(2)`, `select(2)`, `write(2)`, `fread(3)`.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

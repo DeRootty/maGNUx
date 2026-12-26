@@ -96,3 +96,9 @@ Entre las API enumeradas a continuación están `write()` y `writev(2)`. Entre l
 ## Véase también
 
 `close(2)`, `fcntl(2)`, `fsync(2)`, `ioctl(2)`, `lseek(2)`, `open(2)`, `pwrite(2)`, `read(2)`, `select(2)`, `writev(2)`, `fwrite(3)`.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

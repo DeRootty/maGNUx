@@ -2800,3 +2800,9 @@ main(void)
 `perf(1)`, `fcntl(2)`, `mmap(2)`, `open(2)`, `prctl(2)`, `read(2)`
 
 `Documentation/admin-guide/perf-security.rst` en el árbol de código fuente del núcleo.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

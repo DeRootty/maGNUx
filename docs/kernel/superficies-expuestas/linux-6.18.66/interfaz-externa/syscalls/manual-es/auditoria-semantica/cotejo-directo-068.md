@@ -30,3 +30,9 @@ Al bloquear después las páginas 2 y 3, VmLck subió a 12 KiB. Un único munloc
 Estas comprobaciones no midieron latencias de tiempo real ni forzaron el intercambio de páginas.
 
 Se conservaron el original, la autoría y la licencia. Quedan pendientes la revisión humana y las pruebas en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

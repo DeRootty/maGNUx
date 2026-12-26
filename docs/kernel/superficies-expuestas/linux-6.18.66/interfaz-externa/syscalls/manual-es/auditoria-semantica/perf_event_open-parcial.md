@@ -520,3 +520,9 @@ Si `type` es `kprobe` o `uprobe`, se activa `retprobe` (bit 0 de `config`, véas
 
 : Puede utilizarse `sample_freq` si se desea emplear una frecuencia en lugar de un período. En este caso se activa el indicador `freq`. El núcleo ajustará el período de muestreo para intentar alcanzar la frecuencia deseada. El ajuste se realiza al ritmo de los ticks del temporizador.
 <!-- END PERF_EVENT_OPEN REPLACEMENT 11-502 -->
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

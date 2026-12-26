@@ -207,3 +207,9 @@ Véase `shmop(2)`.
 ## Véase también
 
 `memfd_create(2)`, `shmat(2)`, `shmctl(2)`, `shmdt(2)`, `ftok(3)`, `capabilities(7)`, `shm_overview(7)`, `sysvipc(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

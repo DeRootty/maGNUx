@@ -71,3 +71,9 @@ glibc no admite esta llamada obsoleta al sistema. Sus cabeceras no proporcionan 
 ## Véase también
 
 `delete_module(2)`, `init_module(2)`, `query_module(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -106,3 +106,9 @@ Linux 6.19.
 ## Véase también
 
 `fcntl(2)`, `F_SETLEASE(2const)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

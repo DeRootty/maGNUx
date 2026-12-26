@@ -689,3 +689,9 @@ main(int argc, char *argv[])
 ## Véase también
 
 `fork(2)`, `futex(2)`, `getpid(2)`, `gettid(2)`, `kcmp(2)`, `mmap(2)`, `pidfd_open(2)`, `set_thread_area(2)`, `set_tid_address(2)`, `setns(2)`, `tkill(2)`, `unshare(2)`, `wait(2)`, `capabilities(7)`, `namespaces(7)`, `pthreads(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

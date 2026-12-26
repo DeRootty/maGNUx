@@ -16,3 +16,9 @@ Se cotejaron todas las secciones con el roff de Linux man-pages 6.20. Se conserv
 ## Observaciones
 
 Se verificaron los nombres y el orden de los 22 campos de fs_disk_quota. GCC aceptó el ejemplo completo de bind y la comprobación de la firma de sync_file_range con sus macros de la sinopsis mediante `-Wall -Wextra -Werror -fsyntax-only`. No se ejecutaron los programas. En set_mempolicy se mantienen los casos de máscara vacía descritos para MPOL_PREFERRED y MPOL_LOCAL junto a la regla general del manual.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

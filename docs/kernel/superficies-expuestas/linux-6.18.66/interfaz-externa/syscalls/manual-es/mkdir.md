@@ -180,3 +180,9 @@ El protocolo subyacente de NFS presenta numerosas deficiencias; algunas afectan 
 ## Véase también
 
 `mkdir(1)`, `chmod(2)`, `chown(2)`, `mknod(2)`, `mount(2)`, `rmdir(2)`, `stat(2)`, `umask(2)`, `unlink(2)`, `acl(5)`, `path_resolution(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

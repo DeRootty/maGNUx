@@ -25,13 +25,6 @@ Una simulación no acredita dos arquitecturas físicas; una recompilación de fu
 Aula I GCC: frontends, tipos, compilación, enlace, ABI, representación intermedia, símbolos, observabilidad; no decidir que GCC deba alojar el compilador SEMIX. Aula II: procedencias, versiones, dependencias y patrimonios bajo Zortage. Aula III: reconstrucción del sistema, superficies expuestas y verificación efectiva de capacidades. El paso a diseño formal de lenguaje requiere primero resultados del piloto y contraste de antecedentes.
 
 **E:** ninguna prueba ejecutada en este corte. La cola GCC permanece en su registro editorial.
-
-<!-- magnux:navigation:start -->
-
-> Navegación: [Inicio de maGNUx](../../../README.md)
-
-<!-- magnux:navigation:end -->
-
 ## Contraste de dureza semiótica — 12-12-2026
 
 Propuesta autorizada para publicación; ensayos pendientes. Ampliar SX-P05 a JVM/ART, además de Wasm/WASI. Realizar la misma práctica ID–Action–Reaction con requisitos equivalentes en (A) motor existente sin modificar, lógica y bibliotecas de aplicación; (B) motor existente adaptado; (C) motor experimental SEMIX, cuando exista. Registrar también mediación del host y mecanismos externos, sin atribuir al motor garantías de otra capa. No exigir construir C si A o B satisfacen los requisitos.
@@ -45,3 +38,9 @@ Propuesta autorizada para publicación; ensayos pendientes. Ampliar SX-P05 a JVM
 | Coste | Recursos, latencia, complejidad y mantenimiento |
 
 Fijar versiones, operación, entorno y criterios de aceptación antes de comparar; no confundir cantidad de código con seguridad ni ausencia de elusión observada con prueba universal. La dureza debe demostrarse, no inferirse de la antigüedad o propósito original del motor. No se fija métrica agregada ni umbral; no hay resultados. [Ruta Android/Kotlin](../../laboratorios/aula-estudios/README.md).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

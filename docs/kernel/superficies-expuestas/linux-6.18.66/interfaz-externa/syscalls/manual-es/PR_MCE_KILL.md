@@ -60,3 +60,9 @@ Linux 2.6.32.
 ## Véase también
 
 `prctl(2)`, `PR_MCE_KILL_CLEAR(2const)`, `PR_MCE_KILL_SET(2const)`, `PR_MCE_KILL_GET(2const)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

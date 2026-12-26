@@ -19,3 +19,9 @@ Se cotejaron los 13 apartados del original (`NAME`, `LIBRARY`, `SYNOPSIS`, `DESC
 | Traducción revisada | `e69f427a7d6affce7b21796283c02f1ef9aebc18` | `d843772e187340c80aa83aa1494e40010e3d96f4e1288dd87dfd99d20a2604f2` |
 
 Se contrastaron los 78 manifiestos anteriores: sus 460 entradas son únicas y ninguna corresponde a readv(2). El original roff, autoría, licencia y comentarios históricos permanecen inalterados. Esta fase es documental. Quedan pendientes la revisión humana, la comprobación frente al código del núcleo y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

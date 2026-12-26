@@ -65,3 +65,9 @@ Linux 2.4.22.
 ## Véase también
 
 `quotactl(2)`, `quotactl_fd(2)`, `Q_SETINFO(2const)`, `dqinfo(2type)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

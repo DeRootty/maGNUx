@@ -13,3 +13,9 @@ Se distinguen la posición del fichero y el desplazamiento apuntado, el bloqueo 
 Se cotejaron los 11 apartados de Linux man-pages 6.20, incluidas las tres variantes de entrada y sus equivalentes de salida, los cuatro indicadores, el final de entrada sin escritores, los errores, el cambio de Linux 2.6.31, los recuentos de referencias, el ejemplo y las referencias cruzadas. Los tres bloques se conservan íntegros. Se contrastó el ejemplo C con el roff descontando escapes y espacios.
 
 Se conservaron el original, sus comentarios, las atribuciones, la licencia y el historial de corrección parcial. Los 36 manifiestos previos contienen 406 páginas distintas y ninguna corresponde a splice. El cotejo documental por asistente deja pendientes la revisión humana y las pruebas de ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

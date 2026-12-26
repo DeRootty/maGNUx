@@ -36,3 +36,9 @@ Fuentes: [fallback](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de53
 ## 4. Verificación pendiente
 
 Probar en ambas revisiones con configuración y hardware documentados: números 79–81, argumentos reservados, arquitectura sin soporte, RSEQ registrado v1/v2, flags y disponibilidad real de la extensión, copia de memoria de usuario; en hardware RISC-V con disponibilidad de landing pads, matriz de GET/SET y bloqueo. No se han ejecutado estas pruebas. La ficha no pretende inventariar todas las demás opciones de prctl ni todo RSEQ/CFI.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

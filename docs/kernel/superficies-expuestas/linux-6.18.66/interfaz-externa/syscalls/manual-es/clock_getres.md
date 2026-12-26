@@ -300,3 +300,9 @@ main(int argc, char *[])
 ## Véase también
 
 `date(1)`, `gettimeofday(2)`, `settimeofday(2)`, `time(2)`, `adjtime(3)`, `clock_getcpuclockid(3)`, `ctime(3)`, `ftime(3)`, `pthread_getcpuclockid(3)`, `sysconf(3)`, `timespec(3)`, `time(7)`, `time_namespaces(7)`, `vdso(7)`, `hwclock(8)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

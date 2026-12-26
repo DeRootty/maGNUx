@@ -83,3 +83,9 @@ El encabezado `<numaif.h>` no está incluido con glibc, pero requiere instalar `
 `get_mempolicy(2)`, `mbind(2)`, `set_mempolicy(2)`, `numa(3)`, `numa_maps(5)`, `cpuset(7)`, `numa(7)`, `migratepages(8)`, `numastat(8)`
 
 `Documentation/vm/page_migration.rst` en el árbol fuente del núcleo Linux
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

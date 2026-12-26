@@ -26,3 +26,9 @@ Comparación directa de todos los apartados visibles del original roff y de su t
 ## Límites
 
 UFFDIO_SET_MODE figura en la historia del original como Linux 7.2, posterior al kernel de referencia 6.18.66; se conserva como página del inventario man-pages 6.20 con una nota explícita que impide confundir cobertura documental con presencia de la operación. PR_MPX_ENABLE_MANAGEMENT es histórica (eliminada en 5.4). VFAT_IOCTL_READDIR_BOTH conserva el tipo literal `uint32_t short` indicado por el original, sin asumir que su declaración sea compilable; las firmas de IPV6_RTHDR también se conservan según roff. No se atribuye aprobación al autor ni se modifican postulados constitutivos.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

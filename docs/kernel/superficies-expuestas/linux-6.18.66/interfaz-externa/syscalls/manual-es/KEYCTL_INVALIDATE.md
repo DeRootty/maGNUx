@@ -61,3 +61,9 @@ Linux 3.5.
 ## Véase también
 
 `keyctl(2)`, `keyctl_invalidate(3)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

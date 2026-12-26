@@ -33,3 +33,9 @@ Hasta ahora hay dos casos de uso principales de `no_new_privs`:
 - Por sí solo, `no_new_privs` puede utilizarse para reducir la superficie de ataque disponible para un usuario sin privilegios. Si todo lo que se ejecuta con determinado uid tiene `no_new_privs` activado, ese uid no podrá elevar sus privilegios atacando directamente binarios setuid, setgid o que utilicen capacidades de archivo (fcap); primero tendría que comprometer algo que no tuviera activado el bit `no_new_privs`.
 
 En el futuro, podrían ponerse otras funcionalidades potencialmente peligrosas del kernel a disposición de tareas sin privilegios si `no_new_privs` está activado. En principio, varias opciones de `unshare(2)` y `clone(2)` serían seguras con `no_new_privs` activado, y `no_new_privs` + `chroot` es considerablemente menos peligroso que chroot por sí solo.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

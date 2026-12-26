@@ -518,3 +518,9 @@
 | [open_how.2type](open_how.md) | [roff](original/open_how.2type) | Cotejo directo completo por asistente; revisión humana pendiente |
 
 La edición de man-pages no es idéntica a la versión del kernel. Las páginas de sección 3 se incluyen únicamente cuando una página de la sección 2 remite a ellas, no como traducción general de glibc. Para nombres sin página en la edición consultar [el manifiesto de correspondencias](../fuentes-man-pages.md).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

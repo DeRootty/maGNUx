@@ -27,3 +27,9 @@ Se contrastaron los fragmentos de código con la fuente sin ejecutar los ejemplo
 | Traducción revisada | `4e64f6e2204f470c7131542c40b61fe5675ce9e0` | `be3d5ebbb3b0669bf593db723e497822673952b111fd700fff07d40f36c15bdc` |
 
 Se han conservado los originales, los comentarios históricos, la autoría y las licencias. Quedan pendientes la revisión humana y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

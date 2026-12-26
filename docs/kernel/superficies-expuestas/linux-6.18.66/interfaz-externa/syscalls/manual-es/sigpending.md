@@ -79,3 +79,9 @@ Hasta e incluyendo glibc 2.2.1, hay un error en la función de envoltura para `s
 ## Véase también
 
 `kill(2)`, `sigaction(2)`, `signal(2)`, `sigprocmask(2)`, `sigsuspend(2)`, `sigsetops(3)`, `signal(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

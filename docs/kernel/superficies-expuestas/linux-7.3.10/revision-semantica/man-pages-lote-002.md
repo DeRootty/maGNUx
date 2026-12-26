@@ -20,3 +20,9 @@ El corpus de manuales tiene versionado independiente del kernel. La clasificaci�
 **Desfase confirmado por evidencia independiente:** close(2), ioctl(2) y prctl(2) son idénticas entre ambas ediciones, mientras se constatan cambios en el código del kernel que afectan a contratos concretos de esas operaciones. Para clone(2) y wait(2) el cribado anterior tampoco encontró diferencias textuales residuales. Eso distingue el contraste documental del contraste de implementación: no se puede sustituir uno por el otro. Las fichas de este lote registran las novedades operativas como adendas de fuente kernel. No se atribuye al manual una afirmación que no se haya contrastado leyendo el texto correspondiente. Fcntl(2) y unshare(2) mantienen su revisión directa de contenido y equivalencia inglés-castellano pendiente.
 
 Se conserva el corpus español histórico y la trazabilidad de licencias. No hay sustitución de traducciones ni una certificación frase a frase de los archivos 6.21.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

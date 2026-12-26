@@ -129,3 +129,9 @@ Antes de Linux 2.6.37, los valores de `timeout` superiores a aproximadamente `LO
 ## Véase también
 
 `epoll_create(2)`, `epoll_ctl(2)`, `epoll(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

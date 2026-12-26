@@ -84,3 +84,9 @@ Los errores devueltos por `dup2(2)` son diferentes de los devueltos por `F_DUPFD
 ## Véase también
 
 `dup2(2)`, `fcntl(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

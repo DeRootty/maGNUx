@@ -157,3 +157,9 @@ Para solicitar expresamente la asignación local en un intervalo, utilice `MPOL_
 ## Véase también
 
 `get_mempolicy(2)`, `getcpu(2)`, `mmap(2)`, `set_mempolicy(2)`, `shmat(2)`, `shmget(2)`, `numa(3)`, `cpuset(7)`, `numa(7)`, `numactl(8)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

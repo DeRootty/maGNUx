@@ -470,5 +470,8 @@ Establece identidad de usuario según credenciales y permisos; incluye la varian
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:696`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L696) — `asmlinkage long sys_setuid(uid_t uid);`.
 - **[Manual completo en castellano (borrador automático)](manual-es/setuid.md)**.
 
+<!-- magnux:navigation:start -->
 
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
 
+<!-- magnux:navigation:end -->

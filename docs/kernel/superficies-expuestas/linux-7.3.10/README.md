@@ -60,3 +60,16 @@
 5. Cerrar solo cuando cada delta relevante tenga clasificación y verificación; registrar de manera independiente los cambios de semántica que no se reflejen en los archivos enumerados y la revisión humana.
 
 **Estado:** inventario diferencial de rutas y tablas terminado en el alcance definido; revisión semántica por operación e incorporación diferencial del manual en curso. No se ha compilado, ejecutado ni comprobado firma criptográfica de los kernels; tampoco se ha comprobado en ejecución la ABI. Las demás arquitecturas no están cubiertas por el catálogo numérico x86.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../README.md)
+
+**Documentos de esta sección**
+
+- [manual-es/F_CREATED_QUERY.md](manual-es/F_CREATED_QUERY.md)
+- [manual-es/F_DUPFD_QUERY.md](manual-es/F_DUPFD_QUERY.md)
+- [manual-es/file_getattr.md](manual-es/file_getattr.md)
+- [manual-es/file_setattr.md](manual-es/file_setattr.md)
+
+<!-- magnux:navigation:end -->

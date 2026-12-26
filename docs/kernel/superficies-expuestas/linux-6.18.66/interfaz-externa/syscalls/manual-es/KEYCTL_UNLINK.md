@@ -68,3 +68,9 @@ Linux 2.6.10.
 ## Véase también
 
 `keyctl(2)`, `keyctl_unlink(3)`, `KEYCTL_LINK(2const)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

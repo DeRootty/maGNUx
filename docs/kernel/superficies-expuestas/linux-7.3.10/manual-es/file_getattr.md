@@ -113,3 +113,9 @@ main(int argc, char *argv[])
 ## Véase también
 
 [file_setattr(2)](file_setattr.md), file_attr(2type), ioctl(2), ioctl_fs(2), openat(2), ioctl_xfs_fssetxattr(2).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md) · [Índice de sección](../README.md)
+
+<!-- magnux:navigation:end -->

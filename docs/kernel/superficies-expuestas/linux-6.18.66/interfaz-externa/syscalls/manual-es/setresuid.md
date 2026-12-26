@@ -85,3 +85,9 @@ Las llamadas al sistema originales `setresuid()` y `setresgid()` de Linux solo a
 ## Véase también
 
 `getresuid(2)`, `getuid(2)`, `setfsgid(2)`, `setfsuid(2)`, `setreuid(2)`, `setuid(2)`, `capabilities(7)`, `credentials(7)`, `user_namespaces(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

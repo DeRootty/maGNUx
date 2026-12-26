@@ -153,3 +153,9 @@ Linux.
 ## Véase también
 
 `fallocate(1)`, `ftruncate(2)`, `posix_fadvise(3)`, `posix_fallocate(3)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

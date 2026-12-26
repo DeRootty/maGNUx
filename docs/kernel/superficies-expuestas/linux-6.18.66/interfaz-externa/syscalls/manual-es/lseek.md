@@ -153,3 +153,9 @@ Algunos dispositivos no admiten el reposicionamiento, y POSIX no especifica cuá
 ## Véase también
 
 `dup(2)`, `fallocate(2)`, `fork(2)`, `open(2)`, `fseek(3)`, `posix_fallocate(3)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

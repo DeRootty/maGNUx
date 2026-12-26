@@ -74,3 +74,9 @@ Debido a estas limitaciones, esta llamada al sistema está obsoleta en favor de 
 ## Véase también
 
 `create_module(2)`, `delete_module(2)`, `init_module(2)`, `query_module(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

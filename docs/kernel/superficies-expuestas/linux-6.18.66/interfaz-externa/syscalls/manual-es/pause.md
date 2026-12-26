@@ -51,3 +51,9 @@ int pause(void);
 ## Véase también
 
 `kill(2)`, `select(2)`, `signal(2)`, `sigsuspend(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

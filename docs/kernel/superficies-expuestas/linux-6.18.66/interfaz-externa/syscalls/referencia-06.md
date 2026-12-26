@@ -260,5 +260,8 @@ Espera disponibilidad de descriptores; _newselect identifica variante histórica
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:1196`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L1196) — `asmlinkage long sys_old_select(struct sel_arg_struct __user *arg);`.
 - **[Manual completo en castellano (borrador automático)](manual-es/select.md)**.
 
+<!-- magnux:navigation:start -->
 
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
 
+<!-- magnux:navigation:end -->

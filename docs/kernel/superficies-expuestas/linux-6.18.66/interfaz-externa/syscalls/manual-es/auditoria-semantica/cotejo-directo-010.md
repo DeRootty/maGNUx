@@ -48,3 +48,9 @@ Comparación directa de todos los apartados visibles del original roff y de su t
 - Tres páginas de opciones de sockets presentan `sizeof(...)` como último argumento de `getsockopt()`. Se conserva su sinopsis literal, con nota que remite a la firma general en [getsockopt(2)](../getsockopt.md) y su [original fijado](../original/getsockopt.2). Se mantiene la alerta del lote anterior.
 - Para la nota sobre child subreaper se cotejó el apartado DESCRIPTION de [PR_SET_CHILD_SUBREAPER original](../original/PR_SET_CHILD_SUBREAPER.2const). No se contabiliza esa página adicional hasta efectuar su cotejo íntegro.
 - No se atribuye aprobación al autor ni se modifican postulados constitutivos.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

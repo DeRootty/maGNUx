@@ -365,3 +365,9 @@ main(int argc, char *argv[])
 ## Véase también
 
 `brk(2)`, `mmap(2)`, `shmctl(2)`, `shmget(2)`, `capabilities(7)`, `shm_overview(7)`, `sysvipc(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

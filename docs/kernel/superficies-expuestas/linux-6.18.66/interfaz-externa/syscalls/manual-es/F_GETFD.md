@@ -70,3 +70,9 @@ En programas multihilo, usar `fcntl(2)` con `F_SETFD` para establecer el indicad
 ## Véase también
 
 `fcntl(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

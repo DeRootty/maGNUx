@@ -121,3 +121,9 @@ Antes de Linux 1.3.20, Linux no esperaba que I/O se completara antes de regresar
 ## Véase también
 
 `sync(1)`, `fdatasync(2)`, `fsync(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

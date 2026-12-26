@@ -58,3 +58,9 @@ Probar P/O/C/F y todas las nuevas combinaciones válidas e inválidas, precedenc
 - `tools/testing/selftests/exec/binfmt_misc_disabled.c`: 6.18.66: ruta ausente (404) · [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/exec/binfmt_misc_disabled.c)
 - `tools/testing/selftests/exec/binfmt_misc_interplimit.c`: 6.18.66: ruta ausente (404) · [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/exec/binfmt_misc_interplimit.c)
 - `tools/testing/selftests/exec/binfmt_misc_selfpin.c`: 6.18.66: ruta ausente (404) · [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/exec/binfmt_misc_selfpin.c)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

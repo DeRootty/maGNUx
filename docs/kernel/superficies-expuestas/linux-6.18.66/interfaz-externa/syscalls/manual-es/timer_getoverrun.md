@@ -79,3 +79,9 @@ Vea `timer_create(2)`.
 ## Véase también
 
 `clock_gettime(2)`, `sigaction(2)`, `signalfd(2)`, `sigwaitinfo(2)`, `timer_create(2)`, `timer_delete(2)`, `timer_settime(2)`, `signal(7)`, `time(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

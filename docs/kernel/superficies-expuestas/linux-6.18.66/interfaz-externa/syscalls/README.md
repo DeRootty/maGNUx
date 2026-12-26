@@ -506,3 +506,9 @@ Los números enlazan a la línea fuente correspondiente. El estado de la última
 ## Comprobación
 
 Se extrajo cada línea que comienza por un número seguido de espacio o tabulación. Se preservaron nombre, número, ABI, campos de destino y referencia de línea. La tabla numérica registra también entradas sin destino y el símbolo `sys_ni_syscall`. El número de nombres se obtuvo eliminando duplicaciones del campo de nombre de las 878 filas, no mediante una selección por subsistemas o por consumidores.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

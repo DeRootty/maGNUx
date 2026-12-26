@@ -52,3 +52,9 @@ Linux 2.3.15.
 ## Véase también
 
 `signal(2)`, `PR_SET_PDEATHSIG(2const)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

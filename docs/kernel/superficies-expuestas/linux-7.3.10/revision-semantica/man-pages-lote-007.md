@@ -20,3 +20,9 @@ El cribado procede de [man-pages.json](../man-pages.json) y del [inventario del 
 No se registraron diferencias de avisos SPDX ni de atribución en esas ocho entradas según el cribado. Los SHA-256 completos están en el manifiesto (y en el registro lote 007). No se declara discrepancia texto-código hasta leer el texto pertinente del manual 6.21: se registra necesidad de cotejar explícitamente la firma de cinco argumentos, semántica per-CPU y sobrescritura. Una página con bytes idénticos tampoco demuestra que todo el contrato asociado permanezca igual.
 
 Continuar con revisión textual, incorporación de adendas y posterior revisión humana frase a frase.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

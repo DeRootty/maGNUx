@@ -155,3 +155,9 @@ Se introducen `FS_XFLAG_CASEFOLD` y `FS_XFLAG_CASENONPRESERVING` para permitir q
 ## Véase también
 
 `file_getattr(2)`, `file_setattr(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

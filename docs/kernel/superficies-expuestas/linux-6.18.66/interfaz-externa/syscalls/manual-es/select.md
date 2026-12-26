@@ -373,3 +373,9 @@ main(void)
 `accept(2)`, `connect(2)`, `poll(2)`, `read(2)`, `recv(2)`, `restart_syscall(2)`, `send(2)`, `sigprocmask(2)`, `write(2)`, `timespec(3)`, `epoll(7)`, `time(7)`
 
 Para un tutorial con explicaciones y ejemplos, véase `select_tut(2)`.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

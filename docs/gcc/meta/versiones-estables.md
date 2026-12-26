@@ -20,3 +20,9 @@ Fuente: [registro oficial de publicaciones](https://gcc.gnu.org/releases.html). 
 5. Publicar edición identificada por versión, con registro de fuentes, hashes, cambios, cobertura y revisión humana pendiente cuando corresponda. Actualizar índices de relevancia maGNUx separadamente del manual.
 
 [Comparación preliminar 16.1.0 → 16.2.0](comparacion-16.1.0-16.2.0.md): 23 archivos directos comparados, 21 iguales y 2 distintos. Inventario transitivo y traducción pendientes; no se certifica ninguna traducción nueva. GCC-R01 sigue vigente para la base: [rectificaciones](../../laboratorios/gentoo/aula-gcc/rectificaciones-r01.md). [Portal GCC](../README.md).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

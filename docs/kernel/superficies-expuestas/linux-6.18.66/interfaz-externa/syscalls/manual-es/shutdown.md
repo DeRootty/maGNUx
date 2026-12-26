@@ -71,3 +71,9 @@ La validez de `how` se comprueba en código específico de cada dominio; antes d
 ## Véase también
 
 `close(2)`, `connect(2)`, `socket(2)`, `socket(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

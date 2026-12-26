@@ -65,3 +65,9 @@ Si termina un proceso que es líder de sesión, se envía una señal `SIGHUP` a 
 ## Véase también
 
 `setsid(1)`, `getsid(2)`, `setpgid(2)`, `setpgrp(2)`, `tcgetsid(3)`, `credentials(7)`, `sched(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

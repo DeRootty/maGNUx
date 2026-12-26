@@ -11,3 +11,9 @@ El borrador confundía análisis estático con estadístico, indicaba eliminar c
 Se cotejaron los 10 apartados y los 20 bloques literales. Los 18 bloques .EX coinciden con la traducción tras normalizar escapes de roff, líneas vacías y espacios marginales. Se cotejaron aparte la cabecera y el prototipo. Las tres entradas pendientes de documentación en el original siguen identificadas como tales. Las listas históricas de tipos, funciones y arquitecturas no se extrapolan a otra versión.
 
 Los 46 manifiestos anteriores contienen 422 páginas distintas. Ninguna se repite en este lote. Se conservaron los originales roff con sus comentarios, las atribuciones, las licencias y el historial de correcciones. El manifiesto recoge las secciones, los identificadores de blob de Git y las huellas SHA-256 del original, del borrador y de la traducción revisada. Quedan pendientes la revisión humana y la comprobación en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

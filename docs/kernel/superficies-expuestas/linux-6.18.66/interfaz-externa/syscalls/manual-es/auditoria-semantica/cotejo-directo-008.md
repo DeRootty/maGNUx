@@ -36,3 +36,9 @@ Comparación directa de todos los apartados visibles del original roff y de su t
 ## Límites
 
 Se conserva la notación de intervalo de cachestat del original, la sección vacía Notas de futimesat, la discrepancia len/size de getdomainname y la referencia a recv(2) para datagramas salientes de getpeername, esta última señalada como posible incoherencia. En readdir se señala la discordancia d_reclen/d_namlen de la fuente, sin resolverla por conjetura. Ninguna corrección implica aprobación del autor ni cambios de postulados constitutivos.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

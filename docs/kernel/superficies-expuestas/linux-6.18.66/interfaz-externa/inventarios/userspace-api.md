@@ -485,3 +485,9 @@
 | [`Documentation/userspace-api/tee.rst`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/Documentation/userspace-api/tee.rst) | `e2368dbc34511212452bb447f68a696c0ef6602e` |
 | [`Documentation/userspace-api/unshare.rst`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/Documentation/userspace-api/unshare.rst) | `877e90a352389653cb38d93d0bce9d14c0b28a09` |
 | [`Documentation/userspace-api/vduse.rst`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/Documentation/userspace-api/vduse.rst) | `bdb880e01132595e179253faa8401371449441ac` |
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

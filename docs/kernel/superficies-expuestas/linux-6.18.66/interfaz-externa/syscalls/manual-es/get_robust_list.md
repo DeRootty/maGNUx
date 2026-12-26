@@ -90,3 +90,9 @@ Los IDs de hilo mencionados en el texto principal son identificadores de hilo de
 `futex(2)`, `pthread_mutexattr_setrobust(3)`
 
 `Documentation/robust-futexes.rst` y `Documentation/robust-futex-ABI.rst` en el árbol fuente del núcleo Linux
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

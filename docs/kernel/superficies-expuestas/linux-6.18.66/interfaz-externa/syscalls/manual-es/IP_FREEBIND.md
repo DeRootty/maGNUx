@@ -51,3 +51,9 @@ Linux 2.4.
 ## Véase también
 
 `IPPROTO_IP(2const)`, `setsockopt(2)`, `proc_sys_net_ipv4(5)`, `ip(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

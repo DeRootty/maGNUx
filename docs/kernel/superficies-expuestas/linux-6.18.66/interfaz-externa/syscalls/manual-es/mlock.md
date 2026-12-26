@@ -217,3 +217,9 @@ Desde Linux 2.6.9, si un proceso privilegiado llama a `mlockall(MCL_FUTURE)` y d
 ## Véase también
 
 `mincore(2)`, `mmap(2)`, `setrlimit(2)`, `shmctl(2)`, `sysconf(3)`, `proc(5)`, `capabilities(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

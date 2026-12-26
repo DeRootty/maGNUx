@@ -111,3 +111,9 @@ Linux no permite cambiar las marcas de tiempo de un archivo inmutable ni estable
 ## Véase también
 
 `chattr(1)`, `touch(1)`, `futimesat(2)`, `stat(2)`, `utimensat(2)`, `futimens(3)`, `futimes(3)`, `inode(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

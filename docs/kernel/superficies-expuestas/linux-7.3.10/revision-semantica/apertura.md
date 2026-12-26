@@ -30,3 +30,9 @@ Fuentes: [validación](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805d
 ## 4. Pendiente
 
 Ejecutar pruebas de archivos regulares, directorios, symlinks, dispositivos y FIFO; modo O_PATH, permisos/LSM, fd inválido, cadena vacía, flags desconocidos en ambas familias, F_GETFL, compat y caminos de atomic_open por filesystem. No se declara una revisión exhaustiva de open, de todas sus flags ni de cada arquitectura.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

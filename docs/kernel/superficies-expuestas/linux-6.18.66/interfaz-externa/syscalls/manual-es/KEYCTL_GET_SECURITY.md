@@ -71,3 +71,9 @@ Linux 2.6.26.
 ## Véase también
 
 `keyctl(2)`, `keyctl_get_security(3)`, `keyctl_get_security_alloc(3)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

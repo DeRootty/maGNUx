@@ -192,3 +192,9 @@ main(int argc, char *argv[])
 ## Véase también
 
 `splice(2)`, `vmsplice(2)`, `pipe(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

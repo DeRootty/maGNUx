@@ -142,3 +142,9 @@ Las macros para operar con estructuras `timeval` se describen en `timeradd(3)`.
 ## Véase también
 
 `date(1)`, `adjtimex(2)`, `clock_gettime(2)`, `time(2)`, `ctime(3)`, `ftime(3)`, `timeradd(3)`, `capabilities(7)`, `time(7)`, `vdso(7)`, `hwclock(8)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

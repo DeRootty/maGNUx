@@ -211,3 +211,9 @@ main(int argc, char *argv[])
 ## Véase también
 
 `lscpu(1)`, `nproc(1)`, `taskset(1)`, `clone(2)`, `getcpu(2)`, `getpriority(2)`, `gettid(2)`, `nice(2)`, `sched_get_priority_max(2)`, `sched_get_priority_min(2)`, `sched_getscheduler(2)`, `sched_setscheduler(2)`, `setpriority(2)`, `CPU_SET(3)`, `get_nprocs(3)`, `pthread_setaffinity_np(3)`, `sched_getcpu(3)`, `capabilities(7)`, `cpuset(7)`, `sched(7)`, `numactl(8)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

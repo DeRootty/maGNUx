@@ -22,3 +22,9 @@
 | CD-20261218-003-12 | [nice(2)](../nice.md) · [original](../original/nice.2) | 11 / 3 | El nombre técnico nice se traducía por bueno/agradable; la diferencia syscall/libc era opaca. | Se conserva valor nice, límites, inversión prioridad/valor, RLIMIT_NICE, CAP_SYS_NICE, comprobación errno y retorno 0 de syscall cruda frente al envoltorio. |
 
 Se conserva la notación de sinopsis de las fuentes, aun cuando describa una invocación por syscall y no una declaración C portable. El cotejo cubre todas las secciones visibles, no las líneas comentadas no renderizadas del roff. No se realizan pruebas de ejecución ni se infiere que las llamadas se utilicen en SysVinit. Quedan 470 páginas pendientes. Revisión humana y validación de implementación pendientes.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

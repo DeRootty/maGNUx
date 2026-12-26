@@ -17,3 +17,9 @@ Se cotejaron los apartados completos de Linux man-pages 6.20 directamente en rof
 ## Reservas sobre la fuente
 
 Se conserva la notación de la sinopsis de setxattr y el ejemplo original de ioctl_eventpoll, incluido el formato %lu para busy_poll_usecs, declarado como uint32_t. No se ha compilado ese ejemplo. Los bloques literales contabilizados incluyen dos bloques vacíos heredados de la conversión inicial.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

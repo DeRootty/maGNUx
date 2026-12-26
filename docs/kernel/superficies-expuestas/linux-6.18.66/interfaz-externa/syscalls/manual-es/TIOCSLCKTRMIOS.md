@@ -65,3 +65,9 @@ Téngase en cuenta que `struct termios` de `<asm/termbits.h>` es distinta e inco
 ## Véase también
 
 `ioctl(2)`, `ioctl_tty(2)`, `TCSETS(2const)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

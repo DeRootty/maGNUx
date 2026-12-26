@@ -16,3 +16,9 @@ Se cotejaron los apartados completos de Linux man-pages 6.20 directamente en rof
 ## Reservas sobre la fuente
 
 En clock_nanosleep se restauró `#include <time.h>` desde el roff fuera de los bloques literales. GCC aceptó una comprobación de la firma con `_POSIX_C_SOURCE=200112L` y el ejemplo de sched_setaffinity pasó `gcc -Wall -Wextra -fsyntax-only`. No se ejecutaron los programas. La descripción de CLOCK_PROCESS_CPUTIME_ID como ajustable y la preferencia por isolcpus frente al ajuste manual se atribuyen al manual, sin comprobarlas en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

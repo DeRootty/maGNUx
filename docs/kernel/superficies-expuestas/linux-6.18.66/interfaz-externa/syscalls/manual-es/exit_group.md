@@ -52,3 +52,9 @@ Desde glibc 2.3, esta es la llamada al sistema que invoca la función envoltorio
 ## Véase también
 
 `exit(2)`, `_exit(3)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

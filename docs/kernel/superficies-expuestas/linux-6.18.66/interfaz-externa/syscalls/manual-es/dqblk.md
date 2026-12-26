@@ -91,3 +91,9 @@ Linux 2.4.22.
 ## Véase también
 
 `Q_GETQUOTA(2const)`, `Q_SETQUOTA(2const)`, `nextdqblk(2type)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

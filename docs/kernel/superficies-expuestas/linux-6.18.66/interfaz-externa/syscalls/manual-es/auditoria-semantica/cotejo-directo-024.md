@@ -16,3 +16,9 @@ Se cotejaron los apartados completos de Linux man-pages 6.20 directamente en rof
 ## Reservas sobre la fuente
 
 En KEYCTL_REJECT se agrupan los dos párrafos que reiteran el requisito de autorización y se mantiene la revocación posterior. En FIDEDUPERANGE se conserva el apartado de retorno limitado al caso de error y se describe el resultado por destino en la descripción. La página histórica query_module documenta una interfaz retirada en Linux 2.6. La indicación de arquitectura de PR_SET_SYSCALL_USER_DISPATCH se conserva según el original.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

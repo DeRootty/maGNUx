@@ -141,3 +141,9 @@ Linux 6.10 (RISC-V).
 ## Véase también
 
 `prctl(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

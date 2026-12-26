@@ -88,3 +88,9 @@ Antes de Linux 2.6.29, el parámetro del núcleo `/proc/sys/fs/epoll/max_user_in
 ## Véase también
 
 `close(2)`, `epoll_ctl(2)`, `epoll_wait(2)`, `ioctl_eventpoll(2)`, `epoll(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

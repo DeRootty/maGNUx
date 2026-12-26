@@ -28,3 +28,9 @@ En Linux 6.18.64 x86_64 se compilaron los siete fragmentos dentro de un programa
 No se accedió a los dispositivos del ejemplo ni se modificaron montajes. La inspección del código de Linux 6.18.66 no demuestra el comportamiento en ejecución.
 
 Se conservaron el original, la autoría y la licencia. Quedan pendientes la revisión humana y las pruebas en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

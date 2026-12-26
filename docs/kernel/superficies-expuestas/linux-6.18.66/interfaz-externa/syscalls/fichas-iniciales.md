@@ -70,3 +70,9 @@
 ---
 
 Estas fichas no sustituyen las siete páginas completas ni delimitan el manual. Para ampliar cada nombre del catálogo se registrará la página de referencia aplicable, la licencia, la ABI efectiva, sus posibles suboperaciones, dependencias, semántica, errores y estados de revisión. No se acredita que una llamada esté autorizada a xuped por haberla documentado.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

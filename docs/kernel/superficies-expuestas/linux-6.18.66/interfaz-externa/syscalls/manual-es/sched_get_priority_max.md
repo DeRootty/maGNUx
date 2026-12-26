@@ -60,3 +60,9 @@ En caso de éxito, `sched_get_priority_max()` y `sched_get_priority_min()` devue
 ## Véase también
 
 `sched_getaffinity(2)`, `sched_getparam(2)`, `sched_getscheduler(2)`, `sched_setaffinity(2)`, `sched_setparam(2)`, `sched_setscheduler(2)`, `sched(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

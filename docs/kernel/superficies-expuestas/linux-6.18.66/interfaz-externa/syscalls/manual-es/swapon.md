@@ -91,3 +91,9 @@ Linux 2.6.29 introdujo el descarte de páginas de intercambio. En Linux 2.6.36 p
 ## Véase también
 
 `mkswap(8)`, `swapoff(8)`, `swapon(8)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

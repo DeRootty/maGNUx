@@ -52,3 +52,9 @@ Se han cotejado 10 páginas con todas sus secciones visibles, incluida la sinops
 - Las conclusiones sobre el comportamiento de POSIX, versiones históricas, libc y otros sistemas son traducciones de lo que declara man-pages, no una prueba independiente.
 - Las tres páginas derivadas de traducción automática están ahora corregidas por el asistente. Las siete iniciales quedan cotejadas; no se las vuelve a traducir desde cero. Para las 491 restantes, el índice mantiene su estado previo de borrador o revisión parcial. Las alertas anteriores quedan como historial y no se declaran resueltas solo por una puntuación automática.
 - Siguiente lote recomendado: open, dup, pipe, chdir, setsid, getpid, getppid, setuid, setgid, señales, temporización y sincronización. Una auditoría posterior de SysVinit tendrá que relacionar archivo/línea, función, argumento, propósito y vía de invocación con estas fichas. Ninguna regla de maGNUx sobre autoridad ni implementación del dernel se decide en esta revisión.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

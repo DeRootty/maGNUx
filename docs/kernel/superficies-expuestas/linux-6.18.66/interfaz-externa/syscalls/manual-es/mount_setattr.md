@@ -580,3 +580,9 @@ main(int argc, char *argv[])
 ## Véase también
 
 `newgidmap(1)`, `newuidmap(1)`, `clone(2)`, `mount(2)`, `unshare(2)`, `proc(5)`, `capabilities(7)`, `mount_namespaces(7)`, `user_namespaces(7)`, `xattr(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

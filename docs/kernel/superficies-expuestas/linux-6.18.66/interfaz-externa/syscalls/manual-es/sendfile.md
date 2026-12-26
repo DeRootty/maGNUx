@@ -91,3 +91,9 @@ La llamada `splice(2)`, específica de Linux, permite transferir datos entre dos
 ## Véase también
 
 `copy_file_range(2)`, `mmap(2)`, `open(2)`, `socket(2)`, `splice(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

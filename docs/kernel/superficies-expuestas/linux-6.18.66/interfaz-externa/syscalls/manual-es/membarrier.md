@@ -340,3 +340,9 @@ main(int argc, char *argv[])
     exit(EXIT_SUCCESS);
 }
 ```
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

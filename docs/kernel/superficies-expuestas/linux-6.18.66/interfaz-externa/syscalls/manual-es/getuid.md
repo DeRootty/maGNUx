@@ -54,3 +54,9 @@ En la arquitectura Alpha, en lugar de las dos llamadas al sistema `getuid()` y `
 ## Véase también
 
 `getresuid(2)`, `setreuid(2)`, `setuid(2)`, `credentials(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

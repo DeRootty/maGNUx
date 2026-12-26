@@ -16,3 +16,9 @@ Se cotejaron los apartados completos de Linux man-pages 6.20 directamente en rof
 ## Reservas sobre la fuente
 
 En ESRCH se ha corregido `rt_tgsigqueinfo()` según la sinopsis (`rt_tgsigqueueinfo()`). Se ha conservado la referencia original a `<sigaction.h>` con una nota separada. GCC no encontró esa cabecera localmente y sí aceptó `siginfo_t info;` con `<signal.h>`. El ejemplo de TIOCMSET pasó `gcc -Wall -Wextra -fsyntax-only` sin ejecutarse. En IPPROTO_IP se ha mantenido la notación de la sinopsis del manual. Las 31 opciones se cotejaron por nombre y orden.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

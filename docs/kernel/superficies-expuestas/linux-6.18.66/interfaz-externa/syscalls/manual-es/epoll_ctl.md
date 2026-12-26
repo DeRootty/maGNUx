@@ -123,3 +123,9 @@ Si se indica `EPOLLWAKEUP` en `flags` y quien llama carece de `CAP_BLOCK_SUSPEND
 ## Véase también
 
 `epoll_create(2)`, `epoll_wait(2)`, `ioctl_eventpoll(2)`, `poll(2)`, `epoll(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

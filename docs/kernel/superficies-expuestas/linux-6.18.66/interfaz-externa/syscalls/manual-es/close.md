@@ -97,3 +97,9 @@ POSIX.1-2024 estandarizó el comportamiento de HP-UX, por lo que Linux y muchas 
 ## Véase también
 
 `close_range(2)`, `fcntl(2)`, `fsync(2)`, `open(2)`, `shutdown(2)`, `unlink(2)`, `fclose(3)`.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

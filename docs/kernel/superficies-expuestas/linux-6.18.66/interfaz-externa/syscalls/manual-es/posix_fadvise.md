@@ -124,3 +124,9 @@ Antes de Linux 2.6.6, el valor 0 en `size` se interpretaba literalmente como «c
 ## Véase también
 
 `fincore(1)`, `mincore(2)`, `readahead(2)`, `sync_file_range(2)`, `posix_fallocate(3)`, `posix_madvise(3)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

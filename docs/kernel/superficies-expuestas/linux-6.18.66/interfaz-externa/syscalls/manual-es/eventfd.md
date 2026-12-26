@@ -238,3 +238,9 @@ main(int argc, char *argv[])
 ## Véase también
 
 `futex(2)`, `pipe(2)`, `poll(2)`, `read(2)`, `select(2)`, `signalfd(2)`, `timerfd_create(2)`, `write(2)`, `epoll(7)`, `sem_overview(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

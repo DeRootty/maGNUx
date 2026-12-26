@@ -27,3 +27,9 @@ Se comprobó la sintaxis de los ocho fragmentos en funciones separadas con GCC, 
 | Traducción revisada | `9afcbdd0619ce9621f1f7c2eaa42f8d4e703d868` | `deed7a804cfd118f48f070b2958fb0d5dcb2dfe69c9af2c9c3143e75e263912f` |
 
 Se han conservado los originales, los comentarios históricos, la autoría y las licencias. Quedan pendientes la revisión humana y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

@@ -93,3 +93,9 @@ Linux 2.6.13.
 ## Véase también
 
 `keyctl(2)`, `keyctl_set_reqkey_keyring(3)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

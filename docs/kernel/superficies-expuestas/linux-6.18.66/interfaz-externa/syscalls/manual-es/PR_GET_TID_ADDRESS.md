@@ -58,3 +58,9 @@ Tenga en cuenta que dado que la llamada `prctl()` carece de una implementación 
 ## Véase también
 
 `prctl(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

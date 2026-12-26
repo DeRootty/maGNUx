@@ -29,3 +29,9 @@ La ABI es siempre "i386" en este archivo.
 - 223 no se utiliza.
 - 251 está disponible para su reutilización (fue brevemente sys_set_zone_reclaim).
 - 285 sys_setaltroot.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -188,3 +188,9 @@ Las deficiencias del protocolo subyacente de NFS pueden provocar la desaparició
 ## Véase también
 
 `rm(1)`, `unlink(1)`, `chmod(2)`, `link(2)`, `mknod(2)`, `open(2)`, `rename(2)`, `rmdir(2)`, `mkfifo(3)`, `remove(3)`, `path_resolution(7)`, `symlink(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

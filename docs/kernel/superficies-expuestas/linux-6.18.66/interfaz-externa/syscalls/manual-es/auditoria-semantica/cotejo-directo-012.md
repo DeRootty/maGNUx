@@ -58,3 +58,9 @@ Comparación directa de todos los apartados visibles del original roff y de su t
 - [IP_LOCAL_PORT_RANGE](../IP_LOCAL_PORT_RANGE.md) e [IP_OPTIONS](../IP_OPTIONS.md) presentan el último argumento de `getsockopt()` por valor. Se conserva la sinopsis literal y se señala su diferencia con [getsockopt(2)](../getsockopt.md).
 - En [UFFDIO_WAKE](../UFFDIO_WAKE.md), `ufdio_range` en Errores difiere de `uffdio_range` en Sinopsis; en [IP_PKTINFO](../IP_PKTINFO.md), la sección de in_pktinfo cambia entre 2type y 2const; en [PR_CAP_AMBIENT_RAISE](../PR_CAP_AMBIENT_RAISE.md), la Descripción y EPERM mencionan distintos identificadores. Se señalan las discordancias sin corregir por conjetura el original.
 - No se atribuye aprobación al autor ni se modifican postulados constitutivos.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

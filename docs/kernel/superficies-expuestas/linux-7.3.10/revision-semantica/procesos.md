@@ -53,3 +53,9 @@ Evidencia: [normalización clone](https://github.com/gregkh/linux/blob/ea5adf2e9
 Afecta a clone3(2), clone(2) cuando se usa CLONE_PARENT desde un grupo autoreap, unshare(2), wait(2), prctl(2), y a las interfaces de consulta por pidfd. Ver [pidfd y cierre](pidfd.md) para el cambio de semántica de liberación. Ver [prctl](prctl.md) para las nuevas operaciones. No se cambia el catálogo histórico ni se asignan las operaciones a cuentas maGNUx.
 
 Pendiente de ejecución: matriz de nuevos flags y errores en ambos kernels, grupo multihilo, ptrace, reparentado, herencia NNP y combinación con user/mount namespace; verificar root/cwd, montajes y autorización efectiva.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

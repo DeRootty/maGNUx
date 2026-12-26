@@ -79,3 +79,9 @@ Linux 2.4, glibc 2.3.
 ## Véase también
 
 `getfattr(1)`, `setfattr(1)`, `getxattr(2)`, `listxattr(2)`, `open(2)`, `removexattr(2)`, `stat(2)`, `symlink(7)`, `xattr(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

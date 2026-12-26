@@ -71,3 +71,9 @@ Esta operación sustituye las operaciones `Q_SETQLIM` y `Q_SETUSE` en las interf
 ## Véase también
 
 `quotactl(2)`, `quotactl_fd(2)`, `dqblk(2type)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

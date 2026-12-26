@@ -43,3 +43,9 @@ Fuentes: [failfs](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de5309
 ## 5. Pendientes
 
 Comprobar arranque desde initramfs sobre configuraciones equivalentes, inventario de montajes y statfs, pivot_root en rutas válidas e inválidas y sin autoridad, cwd/raíz failfs y estado compartido; ejecución de las pruebas upstream. No se ha compilado ni arrancado ninguno de los kernels.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

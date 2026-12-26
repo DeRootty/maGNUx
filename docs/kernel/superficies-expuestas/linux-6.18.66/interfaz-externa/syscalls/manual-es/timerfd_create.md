@@ -409,3 +409,9 @@ main(int argc, char *argv[])
 ## Véase también
 
 `eventfd(2)`, `poll(2)`, `read(2)`, `select(2)`, `setitimer(2)`, `signalfd(2)`, `timer_create(2)`, `timer_gettime(2)`, `timer_settime(2)`, `timespec(3)`, `epoll(7)`, `time(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

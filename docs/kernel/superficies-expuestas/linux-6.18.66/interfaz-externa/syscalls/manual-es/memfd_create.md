@@ -362,3 +362,9 @@ main(int argc, char *argv[])
 ## Véase también
 
 `fcntl(2)`, `ftruncate(2)`, `memfd_secret(2)`, `mmap(2)`, `shmget(2)`, `shm_open(3)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

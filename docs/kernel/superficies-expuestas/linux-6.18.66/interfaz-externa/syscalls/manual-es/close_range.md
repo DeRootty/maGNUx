@@ -232,3 +232,9 @@ main(int argc, char *argv[])
 ## Véase también
 
 `close(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

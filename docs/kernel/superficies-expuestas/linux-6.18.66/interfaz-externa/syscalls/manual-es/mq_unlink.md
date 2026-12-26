@@ -68,3 +68,9 @@ Para una explicación de los términos utilizados en esta sección, véase `attr
 ## Véase también
 
 `mq_close(3)`, `mq_getattr(3)`, `mq_notify(3)`, `mq_open(3)`, `mq_receive(3)`, `mq_send(3)`, `mq_overview(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

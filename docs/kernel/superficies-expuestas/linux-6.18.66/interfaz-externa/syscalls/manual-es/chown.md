@@ -233,3 +233,9 @@ main(int argc, char *argv[])
 ## Véase también
 
 `chgrp(1)`, `chown(1)`, `chmod(2)`, `flock(2)`, `path_resolution(7)`, `symlink(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -21,3 +21,9 @@ Se cotejaron los nueve apartados del original (`NAME`, `LIBRARY`, `SYNOPSIS`, `D
 | Traducción revisada | `ffa0e7c74564cca70fcef83262781a70aab6f032` | `382a333b0e31972f5f7bb4686aaa83c80d2e0a79df7a5e0eeb0d1bd54acf80d4` |
 
 Se contrastó el inventario de los 111 manifiestos anteriores: sus 493 entradas corresponden a páginas únicas y ninguna corresponde a PAGEMAP_SCAN(2const). Se conservaron el roff, la autoría y la licencia. Esta fase es documental. Quedan pendientes la revisión humana, la comprobación frente al código del núcleo y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

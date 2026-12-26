@@ -55,3 +55,9 @@ La [resolución peer en xMETUpeD](../arquitectura/resolucion-peer.md) aporta el 
 ## Continuación del 11-12-2026
 
 [Constitución soberana](horizonte-constitucion-soberana.md): host único, guest, tabla inicial xMETUpeD, transformación COMM, vía soberana sin tabla de compatibilidad y excepciones de ejecución. Esta precisión complementa la frontera de exposición; implementación pendiente.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

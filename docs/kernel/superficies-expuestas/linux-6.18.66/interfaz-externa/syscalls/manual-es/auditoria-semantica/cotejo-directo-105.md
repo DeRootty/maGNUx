@@ -21,3 +21,9 @@ Se cotejaron los trece apartados del original (`NAME`, `LIBRARY`, `SYNOPSIS`, `D
 | Traducción revisada | `1535f6c8265bdd959ca420185bf5a16614886f28` | `d60e1799eec106acc0c71d26d54d16c649ebab1d51d665182e4057bd934c7cfd` |
 
 Se contrastó el inventario de los 104 manifiestos anteriores: sus 486 entradas corresponden a páginas únicas y ninguna corresponde a utimensat(2). Se conservaron el roff, la autoría, la licencia y los comentarios históricos. Esta fase es documental. Quedan pendientes la revisión humana, la comprobación frente al código del núcleo y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

@@ -96,3 +96,9 @@ Como el compilador o el entorno de ejecución pueden estar utilizando SVE, reali
 `prctl(2)`, `PR_SVE_GET_VL(2const)`
 
 Para más información, consulte el archivo fuente del núcleo `Documentation/arch/arm64/sve.rst`.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

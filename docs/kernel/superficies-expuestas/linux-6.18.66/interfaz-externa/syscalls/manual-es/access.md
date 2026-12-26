@@ -233,3 +233,9 @@ Antes de Linux 2.6.20, estas llamadas ignoraban el efecto del indicador `MS_NOEX
 ## Véase también
 
 `chmod(2)`, `chown(2)`, `open(2)`, `setgid(2)`, `setuid(2)`, `stat(2)`, `euidaccess(3)`, `credentials(7)`, `path_resolution(7)`, `symlink(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

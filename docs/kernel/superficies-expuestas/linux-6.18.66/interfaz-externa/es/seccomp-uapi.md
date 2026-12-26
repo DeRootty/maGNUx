@@ -79,3 +79,9 @@ En caso de éxito, el valor devuelto por `SECCOMP_IOCTL_NOTIF_ADDFD` es el núme
 ---
 
 **Nota de cotejo (editorial, no traducción):** el comentario del original escribe `0x8000000` al explicar el signo. La macro inmediatamente posterior usa `0x80000000U`; se conserva el literal original y se señala esa discrepancia, sin cambiar el código.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

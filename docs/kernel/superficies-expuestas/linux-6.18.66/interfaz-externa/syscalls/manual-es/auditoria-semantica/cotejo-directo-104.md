@@ -21,3 +21,9 @@ Se cotejaron los once apartados del original (`NAME`, `LIBRARY`, `SYNOPSIS`, `DE
 | Traducción revisada | `4de42657fd03f56bd039deea50f5e22d0451b88e` | `eb81785b05021636ce64c56081991c4091f1b1b1c76040e190574f1999840474` |
 
 Se contrastó el inventario de los 103 manifiestos anteriores: sus 485 entradas corresponden a páginas únicas y ninguna corresponde a unshare(2). Se conservaron el roff, la autoría, la licencia, los comentarios históricos y las evidencias del cribado parcial. Esta fase es documental. Quedan pendientes la revisión humana, la comprobación frente al código del núcleo y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

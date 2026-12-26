@@ -23,3 +23,9 @@ Durante la preparación se publicó concurrentemente el lote 019. Se cruzaron la
 ## Límites y reservas documentales
 
 En execveat(2) el roff presenta un caso de error por descriptor inválido sin identificar el código; se conserva esa omisión explícitamente. No se modifica la fuente ni se pretende resolver la cuestión por inferencia. Las sinopsis se conservan según la notación editorial de man-pages. El cotejo no equivale a aprobación humana, ejecución en Linux 6.18.66, comprobación contra el código fuente del núcleo ni auditoría de seguridad.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

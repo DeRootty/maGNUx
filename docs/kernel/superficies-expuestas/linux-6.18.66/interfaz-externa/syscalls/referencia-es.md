@@ -494,3 +494,9 @@
 - [`waitpid`](referencia-01.md#waitpid)
 - [`write`](referencia-04.md#write)
 - [`writev`](referencia-04.md#writev)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

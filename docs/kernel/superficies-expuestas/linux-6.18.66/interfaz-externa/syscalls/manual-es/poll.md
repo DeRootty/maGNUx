@@ -361,3 +361,9 @@ main(int argc, char *argv[])
 ## Véase también
 
 `restart_syscall(2)`, `select(2)`, `select_tut(2)`, `timespec(3)`, `epoll(7)`, `time(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

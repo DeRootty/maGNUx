@@ -36,3 +36,9 @@ Comparación directa de todos los apartados visibles del original roff y de su t
 ## Límites
 
 En `setfsgid`, la fuente dice «filesystem user ID» en la enumeración de condiciones de éxito de una llamada que opera sobre GID. Se conserva la lectura literal con una nota explícita; la condición requiere contraste con la implementación de Linux 6.18.66, no se toma como política de autorización. En `sched_get_priority_max` se respeta la formulación general de la fuente sobre máximo mayor que mínimo y su precisión posterior de prioridad cero para las restantes políticas. Se conservan los ejemplos y declaraciones históricos. El cotejo documental no demuestra que Linux 6.18.66 implemente todas las funciones descritas ni que estas páginas cubran todas las suboperaciones de las interfaces. Ninguna corrección implica aprobación del autor ni cambios de postulados constitutivos.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

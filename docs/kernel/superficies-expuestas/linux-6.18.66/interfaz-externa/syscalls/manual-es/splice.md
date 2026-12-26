@@ -160,3 +160,9 @@ main(void)
 ## Véase también
 
 `copy_file_range(2)`, `sendfile(2)`, `tee(2)`, `vmsplice(2)`, `pipe(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

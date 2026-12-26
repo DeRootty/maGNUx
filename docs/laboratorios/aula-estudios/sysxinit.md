@@ -56,3 +56,9 @@ El autor rectifica el traslado generalizado a Go y aprueba expresamente las just
 **Motivaciones aprobadas:** xMETUpeD, por criticidad, proximidad al kernel, constitución del host y homeostasis, prioriza seguridad de memoria, control de recursos y ausencia de recolector obligatorio; Rust reduce clases de errores, no garantiza seguridad. xGNUpeD encaja con concurrencia, comunicación, resolución contractual y criptografía en Go. Dernel se decidirá tras conocer las necesidades reales de control y las competencias descubiertas en SysVinit. Trilobytes utilizará inicialmente Go o Rust como lenguaje instrumental.
 
 El traslado de Trilobytes a SEMIX constituye un hito de acreditación propuesto por el asistente y aprobado por el autor: demostrar que la máquina semiótica puede sostener su entorno de usuario mediante su propio lenguaje. Requiere madurez razonable de Trilobytes y pruebas de depuración del motor SEMIX; no se fijan umbrales, fechas ni implementación. Véase [SEMIX](../../lenguajes/semix/README.md). No se altera el camino crítico inicial ni la obligación de preservar licencias.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

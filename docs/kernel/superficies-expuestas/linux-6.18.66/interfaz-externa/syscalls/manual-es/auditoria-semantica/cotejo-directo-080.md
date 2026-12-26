@@ -19,3 +19,9 @@ Se cotejaron los 12 apartados del original (`NAME`, `LIBRARY`, `SYNOPSIS`, `DESC
 | Traducción revisada | `9b71b2b5c757610968f8f72204690261b11d045c` | `0e4ddb69af39ada22fcd401a3355a1d8e5f857303a2b09893db7c7e027578c1a` |
 
 Se contrastaron los 78 manifiestos iniciales y el nuevo manifiesto 079, publicado y verificado en la base de este lote. Sus 461 entradas son únicas y ninguna corresponde a recv(2). Se conservaron los registros del cribado semántico previo, el original roff, autoría, comentarios históricos y licencia. Esta fase es documental. Quedan pendientes la revisión humana, la comprobación frente al código del núcleo y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

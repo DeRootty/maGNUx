@@ -86,3 +86,9 @@ Es posible que la biblioteca de hilos ya esté usando `FS`. Es muy probable que 
 `mmap(2)`, `modify_ldt(2)`, `prctl(2)`, `set_thread_area(2)`
 
 *AMD X86-64 Programmer’s Manual*
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

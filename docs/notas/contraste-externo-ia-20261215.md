@@ -22,3 +22,9 @@ Durante una ejecución, fijar versión del protocolo, fuentes, configuración y 
 Referencias: [inventario](../../TREE.md), [método](metodologia-investigacion.md), [glosario](../glosario-introductorio.md), [protocolo semilla](../../zalty/reingenieria/constitucion-userland/02-protocolo-semilla.md), [hito ROOT](../../zalty/reingenieria/constitucion-userland/01-hito-root.md), [licencia IA](../../LICENSING-AI.md).
 
 Estado: contraste documental autorizado; ninguna prueba nueva ni revisión jurídica realizada. El autor conserva autoridad sobre postulados y decisiones; ninguna IA se convierte en acreditador por emitir una valoración.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

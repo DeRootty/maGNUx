@@ -172,3 +172,9 @@ Antes de Linux 2.6.14, la máscara `umask` del proceso no se aplicaba a los perm
 ## Véase también
 
 `mq_close(3)`, `mq_getattr(3)`, `mq_notify(3)`, `mq_receive(3)`, `mq_send(3)`, `mq_unlink(3)`, `mq_overview(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

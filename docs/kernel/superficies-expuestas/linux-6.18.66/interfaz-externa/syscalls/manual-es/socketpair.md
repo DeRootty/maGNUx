@@ -87,3 +87,9 @@ Generalmente es portable desde y hacia sistemas no BSD que ofrecen implementacio
 ## Véase también
 
 `pipe(2)`, `read(2)`, `socket(2)`, `write(2)`, `socket(7)`, `unix(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

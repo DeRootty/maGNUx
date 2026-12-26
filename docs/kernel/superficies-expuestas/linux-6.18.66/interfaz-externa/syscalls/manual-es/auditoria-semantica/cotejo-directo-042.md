@@ -13,3 +13,9 @@ Se cotejaron los 12 apartados y los 6 bloques literales.
 El código C coincide con el original tras normalizar los escapes roff y los espacios. GCC aceptó el ejemplo con `-Wall -fsyntax-only`. Se conserva la advertencia sobre el uso de `printf()` en el manejador de señales.
 
 Se conservaron los originales, comentarios, atribuciones y licencias. Los 41 manifiestos anteriores contienen 415 páginas distintas y ninguna coincide con este lote. Quedan pendientes la revisión humana y las pruebas de ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

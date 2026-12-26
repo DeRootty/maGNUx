@@ -98,3 +98,9 @@ Una limitación de las convenciones de llamadas al sistema de Linux en algunas a
 ## Véase también
 
 `time(1)`, `getrusage(2)`, `wait(2)`, `clock(3)`, `sysconf(3)`, `time(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

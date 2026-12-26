@@ -374,3 +374,9 @@ main(int argc, char *argv[])
 ## Véase también
 
 `msgctl(2)`, `msgget(2)`, `capabilities(7)`, `mq_overview(7)`, `sysvipc(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

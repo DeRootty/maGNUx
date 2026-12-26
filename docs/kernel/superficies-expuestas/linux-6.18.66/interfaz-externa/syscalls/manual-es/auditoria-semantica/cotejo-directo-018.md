@@ -26,3 +26,9 @@ Comparación directa de todos los apartados visibles del original roff y de su t
 ## Límites y reservas documentales
 
 La sinopsis de TIOCPKT repite el nombre de la operación donde el texto describe también TIOCGPKT, y su retorno genérico de 0 no concuerda con el descriptor nuevo de TIOCGPTPEER; en KEYCTL_SET_REQKEY_KEYRING el patrón de constantes que menciona el retorno no abarca todas las opciones enumeradas. Se señalan estas incoherencias en las traducciones, sin modificar los originales ni resolverlas por conjetura. No se atribuye aprobación al autor ni se modifican postulados constitutivos.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

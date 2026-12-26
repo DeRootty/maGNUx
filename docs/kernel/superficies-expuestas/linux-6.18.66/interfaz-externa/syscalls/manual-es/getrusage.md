@@ -196,3 +196,9 @@ Las estadísticas de consumo de recursos se conservan al ejecutar `execve(2)`.
 ## Véase también
 
 `clock_gettime(2)`, `getrlimit(2)`, `times(2)`, `wait(2)`, `wait4(2)`, `clock(3)`, `proc_pid_stat(5)`, `proc_pid_io(5)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

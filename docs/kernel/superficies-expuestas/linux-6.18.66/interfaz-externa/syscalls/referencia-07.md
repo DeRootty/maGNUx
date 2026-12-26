@@ -209,5 +209,8 @@ Crea un par conectado de sockets.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:774`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L774) — `asmlinkage long sys_socketpair(int, int, int, int __user *);`.
 - **[Manual completo en castellano (borrador automático)](manual-es/socketpair.md)**.
 
+<!-- magnux:navigation:start -->
 
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
 
+<!-- magnux:navigation:end -->

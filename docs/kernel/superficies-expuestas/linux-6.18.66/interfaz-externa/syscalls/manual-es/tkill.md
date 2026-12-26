@@ -93,3 +93,9 @@ Vea la descripción de `CLONE_THREAD` en `clone(2)` para una explicación de los
 ## Véase también
 
 `clone(2)`, `gettid(2)`, `kill(2)`, `rt_sigqueueinfo(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

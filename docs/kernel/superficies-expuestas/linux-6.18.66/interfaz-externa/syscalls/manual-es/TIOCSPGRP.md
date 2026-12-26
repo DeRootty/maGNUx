@@ -66,3 +66,9 @@ En caso de éxito se devuelve 0. En caso de error se devuelve -1 y se establece 
 ## Véase también
 
 `ioctl(2)`, `ioctl_tty(2)`, `tcgetpgrp(3)`, `tcsetpgrp(3)`, `tcgetsid(3)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

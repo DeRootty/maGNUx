@@ -276,3 +276,9 @@ Véase `io/fsmap.c` en la distribución `xfsprogs` para un programa de ejemplo.
 ## Véase también
 
 `ioctl(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

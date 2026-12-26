@@ -487,3 +487,9 @@ main(int argc, char *argv[])
 `open(2)`, `libblkid(3)`, `blkid(8)`, `findfs(8)`, `mount(8)`
 
 Consúltese también la documentación de `libblkid` y `libmount` en la [última versión de util-linux](https://www.kernel.org/pub/linux/utils/util-linux/).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

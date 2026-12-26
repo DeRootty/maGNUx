@@ -25,3 +25,9 @@ Se seleccionan entradas relacionadas del corpus histórico (no catálogo complet
 El manual genérico ioctl.2, idéntico, no cubre por ese hecho las nuevas operaciones privadas de FUSE/F2FS/XFS/Btrfs. link.2 y unlink.2 permanecen idénticas pero F2FS introduce denegaciones en sus métodos de alias; rename.2 se modificó, requiere análisis textual, no se presupone que recoja ese cambio. Las páginas de read/poll/write fueron cribadas como normalized-identical; el nuevo descriptor XFS y el protocolo FUSE requieren su propia ficha. mount.2 y fcntl.2 modificadas: no atribuir los deltas a los features específicos sin cotejar texto.
 
 Pendiente: cotejo textual diferencial, fuentes y versiones concretas de libfuse, btrfs-progs, f2fs-tools y xfsprogs si se incorporan al corpus. No se debe equiparar el catálogo de llamadas genéricas con el de todos los protocolos y formatos persistentes.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

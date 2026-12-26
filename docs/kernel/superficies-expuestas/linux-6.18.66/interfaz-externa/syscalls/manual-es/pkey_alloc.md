@@ -85,3 +85,9 @@ Vea `pkeys(7)`.
 ## Véase también
 
 `pkey_mprotect(2)`, `pkeys(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

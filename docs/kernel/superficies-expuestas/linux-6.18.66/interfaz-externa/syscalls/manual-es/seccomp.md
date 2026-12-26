@@ -631,3 +631,9 @@ Los archivos fuente del núcleo `Documentation/networking/filter.rst` y `Documen
 McCanne, S. y Jacobson, V. (1992), *The BSD Packet Filter: A New Architecture for User-level Packet Capture*, actas de la conferencia USENIX de invierno de 1993. [Artículo](http://www.tcpdump.org/papers/bpf-usenix93.pdf).
 
 Terence Kelly y Edison Fuh (2025), *Sandboxing: Foolproof Boundaries vs. Unbounded Foolishness*. [Artículo](https://dl.acm.org/doi/pdf/10.1145/3733699).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

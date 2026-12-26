@@ -92,3 +92,9 @@ Antes de Linux 2.6.21, `mincore()` no devolvía información correcta para mapeo
 ## Véase también
 
 `fincore(1)`, `madvise(2)`, `mlock(2)`, `mmap(2)`, `posix_fadvise(2)`, `posix_madvise(3)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

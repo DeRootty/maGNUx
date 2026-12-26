@@ -127,3 +127,9 @@ En AT&T UNIX System V Release 4 `fd` necesita ser abierto para escribir. Esto es
 ## Véase también
 
 `sync(1)`, `bdflush(2)`, `open(2)`, `posix_fadvise(2)`, `pwritev(2)`, `sync(2)`, `sync_file_range(2)`, `fflush(3)`, `fileno(3)`, `hdparm(8)`, `mount(8)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

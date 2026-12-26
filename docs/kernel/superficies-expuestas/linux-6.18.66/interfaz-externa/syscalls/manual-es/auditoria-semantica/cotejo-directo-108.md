@@ -21,3 +21,9 @@ Se cotejaron los diez apartados del original (`NAME`, `LIBRARY`, `SYNOPSIS`, `DE
 | Traducción revisada | `36431ff6367a7b803c9109a5db62ae7a1c097fcc` | `8e09279e2050f07757333effbe7c6918d0014997466be6b6377a26f9d46d62c1` |
 
 Se contrastó el inventario de los 107 manifiestos anteriores: sus 489 entradas corresponden a páginas únicas y ninguna corresponde a F_GETSIG(2const). Se conservaron el roff, la autoría, la licencia, los comentarios históricos y las evidencias del cribado parcial. Esta fase es documental. Quedan pendientes la revisión humana, la comprobación frente al código del núcleo y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

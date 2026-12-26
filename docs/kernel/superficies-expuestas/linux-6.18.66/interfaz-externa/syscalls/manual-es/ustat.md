@@ -76,3 +76,9 @@ La versión HP-UX de la estructura `ustat` tiene un campo adicional, `f_blksize`
 ## Véase también
 
 `stat(2)`, `statfs(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

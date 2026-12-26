@@ -45,3 +45,9 @@ Linux.
 ## Historia
 
 Retirado en Linux 2.3.13.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -56,3 +56,9 @@ Linux 2.4.22, Linux 2.5.68.
 ## Véase también
 
 `IP_ADD_SOURCE_MEMBERSHIP(2const)`, `IP_BLOCK_SOURCE(2const)`, `IP_DROP_SOURCE_MEMBERSHIP(2const)`, `IP_UNBLOCK_SOURCE(2const)`, `ip(7)`.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

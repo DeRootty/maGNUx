@@ -65,3 +65,9 @@ No se devuelve al invocante ninguna indicación de error; como las llamadas exit
 ## Véase también
 
 `kill(2)`, `setfsuid(2)`, `capabilities(7)`, `credentials(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

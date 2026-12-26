@@ -70,3 +70,9 @@ En caso de éxito, se devuelve cero. En caso de error, -1 es devuelto, y `errno`
 ## Véase también
 
 `bind(2)`, `socket(2)`, `getifaddrs(3)`, `ip(7)`, `socket(7)`, `unix(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -129,3 +129,9 @@ fprintf(stderr, "epoll prefer busy poll: %u\n", params.prefer_busy_poll);
 `linux.git/Documentation/networking/napi.rst`
 
 `linux.git/Documentation/admin-guide/sysctl/net.rst`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

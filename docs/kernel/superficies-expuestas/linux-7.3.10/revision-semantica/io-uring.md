@@ -100,3 +100,9 @@ El lote 011 documenta la ampliación semántica de operaciones existentes y no c
 ## Continuación: lote 014
 
 [URING_CMD y NVMe](io-uring-cmd-nvme.md), [ublk control y descriptor](ublk-control.md), [batch](ublk-batch.md), [memoria compartida e integridad](ublk-datos.md) y [otros consumidores](io-uring-cmd-consumidores.md) amplían el cotejo de consumidores. Los contratos diferenciados por cmd_op y fd no equivalen a nuevas syscalls. Aún no se declara cerrado io_uring.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

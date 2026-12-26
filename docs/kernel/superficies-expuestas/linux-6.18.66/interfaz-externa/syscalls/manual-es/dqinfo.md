@@ -82,3 +82,9 @@ Antes de Linux 4.0, `DQF_ROOT_SQUASH` se había definido en privado como `V1_DQF
 ## Véase también
 
 `Q_GETINFO(2const)`, `Q_SETINFO(2const)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

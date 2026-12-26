@@ -90,3 +90,9 @@ La espera no interrumpible que puede producirse al omitir `O_NONBLOCK` en `flags
 ## Véase también
 
 `create_module(2)`, `init_module(2)`, `query_module(2)`, `lsmod(8)`, `modprobe(8)`, `rmmod(8)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

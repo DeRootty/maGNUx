@@ -126,3 +126,9 @@ Para garantizar que `umount()` no se propague de esta manera, antes de invocarla
 ## Véase también
 
 `mount(2)`, `mount_namespaces(7)`, `path_resolution(7)`, `mount(8)`, `umount(8)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -16,3 +16,9 @@ Se cotejaron todas las secciones con el roff de Linux man-pages 6.20. Se conserv
 ## Observaciones
 
 En FUTEX_WAKE_OP se eliminaron las líneas vacías que interrumpían la macro FUTEX_OP. El texto coincide con el roff tras interpretar el escape de barra inversa. GCC aceptó la comprobación estática `FUTEX_OP(2, 3, 4, 5) == 0x24003005`. La fuente de UFFDIO_REGISTER sitúa RWP en Linux 7.2, posterior al 6.18.66 del catálogo. Los límites de getrandom se reproducen con su referencia histórica a Linux 3.19.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

@@ -96,3 +96,9 @@ Linux.
 ## Véase también
 
 `keyctl(2)`, `keyctl_instantiate(3)`, `keyctl_instantiate_iov(3)`, `keyctl_negate(3)`, `keyctl_reject(3)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

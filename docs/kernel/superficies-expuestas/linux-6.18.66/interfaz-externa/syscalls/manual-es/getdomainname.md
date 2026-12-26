@@ -100,3 +100,9 @@ Desde Linux 1.0, el límite sobre el tamaño de un nombre de dominio, incluido e
 ## Véase también
 
 `gethostname(2)`, `sethostname(2)`, `uname(2)`, `uts_namespaces(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

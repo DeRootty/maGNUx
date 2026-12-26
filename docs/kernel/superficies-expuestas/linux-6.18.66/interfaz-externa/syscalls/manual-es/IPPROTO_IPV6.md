@@ -91,3 +91,9 @@ Vea `setsockopt(2)`. Ver `ipv6(7)`.
 ## Véase también
 
 `setsockopt(2)`, `cmsg(3)`, `ipv6(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

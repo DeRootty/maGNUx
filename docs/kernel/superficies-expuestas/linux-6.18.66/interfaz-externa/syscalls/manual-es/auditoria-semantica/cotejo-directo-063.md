@@ -17,3 +17,9 @@ Un programa en C compilado con GCC en un directorio temporal comprobó que los d
 Mediante lstat y fstatat se verificó que link y linkat sin indicadores enlazaron el propio enlace simbólico. Con AT_SYMLINK_FOLLOW, el inodo resultante fue el del archivo de destino. También se comprobaron EEXIST, EBADF, ENOTDIR y EINVAL.
 
 No se probaron NFS, enlaces entre montajes ni AT_EMPTY_PATH. Los 62 manifiestos anteriores contienen 441 páginas distintas. Se conservaron el original, la autoría y la licencia. Quedan pendientes la revisión humana y las pruebas en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

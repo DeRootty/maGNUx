@@ -341,5 +341,8 @@ Entrada x86 histórica al modo virtual 8086; su disponibilidad depende de arquit
 - **Declaración:** sin coincidencia directa en las tres cabeceras cotejadas; consultar destino de tabla y fuente aplicable.
 - **[Manual completo en castellano (borrador automático)](manual-es/vm86.md)**.
 
+<!-- magnux:navigation:start -->
 
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
 
+<!-- magnux:navigation:end -->

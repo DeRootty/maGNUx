@@ -222,3 +222,9 @@ agetgroups(size_t *ngids)
 ## Véase también
 
 `getgid(2)`, `setgid(2)`, `getgrouplist(3)`, `group_member(3)`, `initgroups(3)`, `capabilities(7)`, `credentials(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

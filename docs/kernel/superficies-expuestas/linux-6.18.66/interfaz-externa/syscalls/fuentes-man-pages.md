@@ -321,3 +321,9 @@ Todas las páginas canónicas de este manifiesto se redistribuyen con su origina
 | `ulimit` | [man/man2/unimplemented.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/unimplemented.2?h=man-pages-6.20) | referencia de familia (no página nominal) |
 | `uprobe` | [arch/x86/kernel/uprobes.c](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/arch/x86/kernel/uprobes.c#L818) | sin página localizada en la edición |
 | `utimensat_time64` | [man/man2/utimensat.2](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2/utimensat.2?h=man-pages-6.20) | referencia de familia (no página nominal) |
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

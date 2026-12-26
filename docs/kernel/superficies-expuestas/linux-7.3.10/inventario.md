@@ -42,3 +42,9 @@ El inventario anterior de 659 registros ABI excluía README; aquí hay 660 blobs
 - KSE-10/11/14/16/17/18: memoria, cgroups, IPC, módulos, energía y observabilidad; seguir las rutas cambiadas del manifiesto y verificar cambios efectivos fuera de estos subárboles.
 
 **Límites:** los cinco subárboles no incluyen las implementaciones completas, Kconfig ni todas las cabeceras específicas de otras arquitecturas; no son el universo de entradas a userland. No se declara seguridad, compatibilidad binaria total o estabilidad por coincidencia de blob.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../README.md)
+
+<!-- magnux:navigation:end -->

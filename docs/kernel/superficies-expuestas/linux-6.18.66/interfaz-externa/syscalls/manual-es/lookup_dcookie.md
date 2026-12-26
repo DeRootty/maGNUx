@@ -86,3 +86,9 @@ La ruta devuelta puede llevar el sufijo literal ` (deleted)` si se ha eliminado 
 ## Véase también
 
 `oprofile(1)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -21,3 +21,9 @@ Se cotejaron los trece apartados del original (`NAME`, `LIBRARY`, `SYNOPSIS`, `D
 | Traducción revisada | `5b9318dead2d58c80f00e67eb6d3bd6c2f6c6c13` | `6d2b405876d89415806e3e7b2dc1ab6bc05e5f8eb82576af7bcfbf6ed61866a2` |
 
 Se contrastaron los 92 manifiestos anteriores: sus 474 entradas corresponden a páginas únicas y ninguna corresponde a sigaction(2). Se conservaron el original roff, la autoría, la licencia y los comentarios históricos. Esta fase es documental. Quedan pendientes la revisión humana, la comprobación frente al código del núcleo y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

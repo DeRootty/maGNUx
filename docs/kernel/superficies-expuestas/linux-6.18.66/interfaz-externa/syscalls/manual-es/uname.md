@@ -92,3 +92,9 @@ Parte de la información de `utsname` también es accesible a través de `/proc/
 ## Véase también
 
 `uname(1)`, `getdomainname(2)`, `gethostname(2)`, `uts_namespaces(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

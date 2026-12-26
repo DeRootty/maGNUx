@@ -75,3 +75,9 @@ Debido a la falta de soporte de cadena de herramientas, `PR_MPX_ENABLE_MANAGEMEN
 `prctl(2)`
 
 Para más información sobre Intel `MPX`, consulte el archivo fuente del núcleo `Documentation/x86/intel_mpx.rst`.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -88,3 +88,9 @@ Si el sistema falla, no se genera un registro contable para los programas que se
 ## Véase también
 
 `acct(5)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

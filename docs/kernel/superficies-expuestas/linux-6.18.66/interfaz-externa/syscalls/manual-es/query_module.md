@@ -110,3 +110,9 @@ glibc no ofrece soporte para la llamada al sistema `query_module()`. Sus cabecer
 ## Véase también
 
 `create_module(2)`, `delete_module(2)`, `get_kernel_syms(2)`, `init_module(2)`, `lsmod(8)`, `modinfo(8)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

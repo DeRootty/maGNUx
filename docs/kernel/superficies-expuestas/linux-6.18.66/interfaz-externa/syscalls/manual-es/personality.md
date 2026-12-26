@@ -193,3 +193,9 @@ Linux 1.1.20, glibc 2.3.
 ## Véase también
 
 `setarch(8)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

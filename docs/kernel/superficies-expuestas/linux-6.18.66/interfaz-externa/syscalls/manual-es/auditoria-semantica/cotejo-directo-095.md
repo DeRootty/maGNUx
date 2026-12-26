@@ -21,3 +21,9 @@ Se cotejaron los trece apartados del original (`NAME`, `LIBRARY`, `SYNOPSIS`, `D
 | Traducción revisada | `99fb0530af91fa136b1545b0e634149162912587` | `f630d261e81565efa9de7f3e197ca2fdf7a3deb976596daed038cb52e6897b6a` |
 
 Se contrastaron los 94 manifiestos anteriores: sus 476 entradas corresponden a páginas únicas y ninguna corresponde a signalfd(2). Se conservaron el roff, la autoría, la licencia, los comentarios históricos y la evidencia del cribado parcial. Esta fase es documental. Quedan pendientes la revisión humana, la comprobación frente al código del núcleo y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

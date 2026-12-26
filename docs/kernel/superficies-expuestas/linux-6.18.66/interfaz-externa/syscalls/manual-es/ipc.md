@@ -49,3 +49,9 @@ Linux.
 ## Véase también
 
 `msgctl(2)`, `msgget(2)`, `msgrcv(2)`, `msgsnd(2)`, `semctl(2)`, `semget(2)`, `semop(2)`, `semtimedop(2)`, `shmat(2)`, `shmctl(2)`, `shmdt(2)`, `shmget(2)`, `sysvipc(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

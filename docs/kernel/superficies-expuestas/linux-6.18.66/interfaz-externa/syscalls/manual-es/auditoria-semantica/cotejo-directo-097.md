@@ -21,3 +21,9 @@ Se cotejaron los diez apartados del original (`NAME`, `LIBRARY`, `SYNOPSIS`, `DE
 | Traducción revisada | `066ab41cf8bdb4adc05eb2665b2bc6f967f0568e` | `43fbf1b1737bf8045acfbe842bf7ad8cd8e2f2a58e613d234c6bf21efe0ef80e` |
 
 Se contrastaron los 96 manifiestos anteriores: sus 478 entradas corresponden a páginas únicas y ninguna corresponde a stat(2). Se conservaron el roff, la autoría, la licencia y los comentarios históricos. Esta fase es documental. Quedan pendientes la revisión humana, la comprobación frente al código del núcleo y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

@@ -21,3 +21,9 @@ Se cotejaron los doce apartados del original (`NAME`, `LIBRARY`, `SYNOPSIS`, `DE
 | Traducción revisada | `1067adaa9ace485c3478f53758e9eddd953c170b` | `15354b86c6f371516f2cc05f319f7c57b063027bda1a19f0d6eb1f5f1a5ec070` |
 
 Se contrastó el inventario de los 106 manifiestos anteriores: sus 488 entradas corresponden a páginas únicas y ninguna corresponde a mq_open(3). Se conservaron el roff, la autoría, la licencia, los comentarios históricos y las evidencias del cribado parcial. Esta fase es documental. Quedan pendientes la revisión humana, la comprobación frente al código del núcleo y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

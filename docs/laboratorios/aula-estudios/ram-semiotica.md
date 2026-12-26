@@ -31,3 +31,9 @@ Artix es referente comparativo propuesto para separar paquetes funcionales de ad
 Fuentes de partida (sin auditoría de revisión): [Linux init](https://github.com/torvalds/linux/blob/master/init/main.c), [tareas](https://github.com/torvalds/linux/blob/master/include/linux/sched.h), [creación](https://github.com/torvalds/linux/blob/master/kernel/fork.c), [PID](https://github.com/torvalds/linux/blob/master/kernel/pid.c), [exec](https://github.com/torvalds/linux/blob/master/fs/exec.c), [LSM](https://docs.kernel.org/security/lsm.html), [Artix](https://wiki.artixlinux.org/).
 
 Conexiones: [Aula general y Binder](README.md), [anillos](../../arquitectura/08-anillos-anclajes-arranque.md), [método](../../notas/metodologia-investigacion.md), [cuaderno](../../notas/notas-del-asistente.md). Evidencia: diálogo directo y autorización editorial del 15-12-2026; ningún ensayo, modificación del kernel ni dependencia acreditada.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

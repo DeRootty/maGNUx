@@ -104,3 +104,9 @@ Así, parece que la nueva estructura solo aportó inconvenientes: no ayuda a hac
 ## Véase también
 
 execve(2), fcntl(2), ioctl_console(2), ioctl_fat(2), ioctl_fs(2), ioctl_fsmap(2), ioctl_nsfs(2), ioctl_tty(2), ioctl_userfaultfd(2), ioctl_eventpoll(2), open(2), sd(4), tty(4).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

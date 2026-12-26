@@ -49,3 +49,9 @@ Linux 1.2.
 ## Véase también
 
 `IPPROTO_IP(2const)`, `in_addr(2type)`, `ip_mreqn(2type)`, `setsockopt(2)`, `ip(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

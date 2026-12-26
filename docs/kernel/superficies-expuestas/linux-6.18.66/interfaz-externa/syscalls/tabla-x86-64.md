@@ -431,3 +431,9 @@ Campos de destino: se reproducen sin interpretar el punto de entrada, su posible
 | SC-64-545 | [545](../original/arch/x86/entry/syscalls/syscall_64.tbl#L437) | `x32` | `execveat` | `compat_sys_execveat` | Destino declarado |
 | SC-64-546 | [546](../original/arch/x86/entry/syscalls/syscall_64.tbl#L438) | `x32` | `preadv2` | `compat_sys_preadv64v2` | Destino declarado |
 | SC-64-547 | [547](../original/arch/x86/entry/syscalls/syscall_64.tbl#L439) | `x32` | `pwritev2` | `compat_sys_pwritev64v2` | Destino declarado |
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

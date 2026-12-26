@@ -129,3 +129,9 @@ FreeBSD tiene una llamada más fuerte al sistema `jail()`.
 ## Véase también
 
 `chroot(1)`, `chdir(2)`, `pivot_root(2)`, `path_resolution(7)`, `switch_root(8)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

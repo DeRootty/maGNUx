@@ -279,3 +279,9 @@ Hasta Linux 5.3, `sched_getattr()` fallaba con el error `EFBIG` si la estructura
 ## Véase también
 
 `chrt(1)`, `nice(2)`, `sched_get_priority_max(2)`, `sched_get_priority_min(2)`, `sched_getaffinity(2)`, `sched_getparam(2)`, `sched_getscheduler(2)`, `sched_rr_get_interval(2)`, `sched_setaffinity(2)`, `sched_setparam(2)`, `sched_setscheduler(2)`, `sched_yield(2)`, `setpriority(2)`, `pthread_getschedparam(3)`, `pthread_setschedparam(3)`, `pthread_setschedprio(3)`, `capabilities(7)`, `cpuset(7)`, `sched(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

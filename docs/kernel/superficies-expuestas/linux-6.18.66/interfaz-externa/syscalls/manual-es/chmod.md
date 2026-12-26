@@ -178,3 +178,9 @@ POSIX.1-2024.
 ## Véase también
 
 `chmod(1)`, `chown(2)`, `execve(2)`, `open(2)`, `stat(2)`, `inode(7)`, `path_resolution(7)`, `symlink(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -300,3 +300,9 @@ Desde Linux 2.6.38 hasta Linux 3.1 inclusive, `fstatfs()` fallaba con el error `
 ## Véase también
 
 `stat(2)`, `statvfs(3)`, `path_resolution(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -16,3 +16,9 @@ Se cotejaron los apartados completos de Linux man-pages 6.20 directamente en rof
 ## Reservas sobre la fuente
 
 En Q_XGETQSTAT el original repite `struct fs_quota_stat` en el segundo subtítulo. La traducción emplea `struct fs_qfilestat` para los tres campos `qfs_`, tal como los declara la sinopsis. En sendfile se remite a Historia para la excepción de los archivos regulares en Linux 2.4 y anteriores. El ejemplo de mq_notify pasó la comprobación `gcc -Wall -Wextra -fsyntax-only` sin ejecutarse.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

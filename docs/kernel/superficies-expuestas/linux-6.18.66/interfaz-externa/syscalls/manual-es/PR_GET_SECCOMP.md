@@ -70,3 +70,9 @@ Linux 2.6.23.
 ## Véase también
 
 `prctl(2)`, `PR_SET_SECCOMP(2const)`, `seccomp(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

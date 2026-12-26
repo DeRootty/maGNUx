@@ -228,3 +228,9 @@ main(void)
 ## Véase también
 
 `clone(2)`, `unshare(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

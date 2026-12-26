@@ -385,3 +385,9 @@
 | [`ip_mreqn.2type`](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2type/ip_mreqn.2type?h=man-pages-6.20) | `f613d202e9f96cbda675930a153f4ca5302ed1d1b8a9c11c4490b87ed28998bc` | [ip_mreqn.2type](manual-es/ip_mreqn.md) |
 | [`mount_attr.2type`](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2type/mount_attr.2type?h=man-pages-6.20) | `a71207c2cd4ac840ee8599a8b4d4adc386882e0961969bb248cfd63b144b2f74` | [mount_attr.2type](manual-es/mount_attr.md) |
 | [`open_how.2type`](https://git.kernel.org/pub/scm/docs/man-pages/man-pages.git/tree/man/man2type/open_how.2type?h=man-pages-6.20) | `0744039076ff700a2ac07ddbcf4cd3b17eac8b8523fe5eec6c735cc7ec403cc2` | [open_how.2type](manual-es/open_how.md) |
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

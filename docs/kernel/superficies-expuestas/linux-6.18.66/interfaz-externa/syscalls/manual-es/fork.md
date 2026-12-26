@@ -137,3 +137,9 @@ main(void)
 ## Véase también
 
 clone(2), execve(2), exit(2), _exit(3), setrlimit(2), unshare(2), vfork(2), wait(2), daemon(3), _Fork(3), pthread_atfork(3), capabilities(7), credentials(7).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

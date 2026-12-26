@@ -102,3 +102,9 @@ En este ejemplo hay una diferencia importante. `mount(2)` desactivará todos los
 ## Véase también
 
 `fsconfig(2)`, `fsmount(2)`, `fsopen(2)`, `mount(2)`, `mount_setattr(2)`, `move_mount(2)`, `open_tree(2)`, `mount_namespaces(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -312,3 +312,9 @@ Linux.
 ## Véase también
 
 `listmount(2)`, `statx(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

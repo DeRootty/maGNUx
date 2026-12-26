@@ -19,3 +19,9 @@
 | CD-20261217-002-09 | [getgid(2)](../getgid.md) · [original](../original/getgid.2) | 9 / 2 | Arquitectura Alpha traducida como Alfa y asignación de registros confusa. | Se preservan GID real/efectivo, getxgid y las diferencias históricas de 16/32 bits; éxito incondicional sin cambiar errno. |
 
 Las nueve páginas se han revisado en todos sus apartados de fuente, incluyendo los que no precisaron cambios. Las referencias a comportamiento histórico, POSIX, libc, NPTL y otras arquitecturas se traducen como afirmaciones de la fuente y no se certifican independientemente. Las menciones a Alpha se conservan porque forman parte del original, sin ampliar el ámbito x86 del proyecto. No se afirma que estas llamadas hayan sido auditadas en el código de SysVinit. Quedan 482 páginas por cotejar directamente: priorizar open, dup, pipe, umask y otras interfaces de procesos, señales y sincronización. No se modifica la revisión anterior ni se atribuye aprobación humana.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

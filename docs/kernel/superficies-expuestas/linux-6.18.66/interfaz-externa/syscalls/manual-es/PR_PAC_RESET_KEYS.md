@@ -86,3 +86,9 @@ Como el compilador o el entorno de ejecución pueden estar usando algunas o toda
 `prctl(2)`
 
 Para más información, consulte el archivo fuente del núcleo `Documentation/arch/arm64/pointer-authentication.rst`.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -71,3 +71,9 @@ Linux procura que esta llamada sea lo más rápida posible. (En algunas arquitec
 ## Véase también
 
 `mbind(2)`, `sched_setaffinity(2)`, `set_mempolicy(2)`, `sched_getcpu(3)`, `cpuset(7)`, `vdso(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

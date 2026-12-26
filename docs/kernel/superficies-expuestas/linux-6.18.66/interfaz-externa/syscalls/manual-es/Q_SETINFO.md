@@ -67,3 +67,9 @@ Esta operación sustituye las operaciones `Q_SETGRACE` y `Q_SETFLAGS` en las int
 ## Véase también
 
 `quotactl(2)`, `quotactl_fd(2)`, `Q_GETINFO(2const)`, `dqinfo(2type)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

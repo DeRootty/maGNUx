@@ -575,3 +575,9 @@
 | [`sysfs-uevent`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/Documentation/ABI/testing/sysfs-uevent) | `0b6227706b35ed1b18acb086c41b05b83f4480d9` |
 | [`usb-charger-uevent`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/Documentation/ABI/testing/usb-charger-uevent) | `1db89b0cf80fe2c9e9f2caf97fdf75c0f44e6e72` |
 | [`usb-uevent`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/Documentation/ABI/testing/usb-uevent) | `2b8eca4bf2b1fde69a612311af44602630ee129a` |
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

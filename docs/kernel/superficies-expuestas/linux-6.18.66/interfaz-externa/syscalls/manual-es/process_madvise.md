@@ -87,3 +87,9 @@ Cuando se introdujo en Linux 5.10, el permiso para aplicar indicaciones a otro p
 ## Véase también
 
 `madvise(2)`, `pidfd_open(2)`, `process_vm_readv(2)`, `process_vm_writev(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

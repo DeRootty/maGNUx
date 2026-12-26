@@ -97,3 +97,9 @@ El efecto de `pidfd_getfd()` es similar al uso de mensajes `SCM_RIGHTS` descrito
 ## Véase también
 
 `clone3(2)`, `dup(2)`, `kcmp(2)`, `pidfd_open(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

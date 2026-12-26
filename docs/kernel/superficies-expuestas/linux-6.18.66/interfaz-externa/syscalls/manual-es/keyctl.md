@@ -480,3 +480,9 @@ main(int argc, char *argv[])
 `keyctl(1)`, `add_key(2)`, `request_key(2)`, `keyctl(3)`, `recursive_key_scan(3)`, `recursive_session_key_scan(3)`, `capabilities(7)`, `credentials(7)`, `keyrings(7)`, `keyutils(7)`, `persistent-keyring(7)`, `process-keyring(7)`, `session-keyring(7)`, `thread-keyring(7)`, `user-keyring(7)`, `user_namespaces(7)`, `user-session-keyring(7)`, `request-key(8)`
 
 Archivos del árbol de fuentes del núcleo en `Documentation/security/keys/`.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

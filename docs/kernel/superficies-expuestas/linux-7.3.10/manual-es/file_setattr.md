@@ -107,3 +107,9 @@ main(int argc, char *argv[])
 ## Véase también
 
 [file_getattr(2)](file_getattr.md), ioctl(2), ioctl_fs(2), openat(2), file_attr(2type), path_resolution(7), ioctl_xfs_fssetxattr(2).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md) · [Índice de sección](../README.md)
+
+<!-- magnux:navigation:end -->

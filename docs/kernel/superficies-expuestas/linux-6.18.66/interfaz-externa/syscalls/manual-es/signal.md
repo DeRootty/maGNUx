@@ -108,3 +108,9 @@ Véase `sigaction(2)` para conocer los efectos de establecer la disposición de 
 ## Véase también
 
 `kill(1)`, `alarm(2)`, `kill(2)`, `pause(2)`, `sigaction(2)`, `signalfd(2)`, `sigpending(2)`, `sigprocmask(2)`, `sigsuspend(2)`, `bsd_signal(3)`, `killpg(3)`, `raise(3)`, `siginterrupt(3)`, `sigqueue(3)`, `sigsetops(3)`, `sigvec(3)`, `sysv_signal(3)`, `signal(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -59,3 +59,9 @@ Linux 2.2.
 `in_pktinfo(2const)`, `IPPROTO_IP(2const)`, `setsockopt(2)`, `ip(7)`.
 
 Nota de cotejo: el original remite a `in_pktinfo(2type)` en Descripción, pero a `in_pktinfo(2const)` en Véase también. Se conserva esta discrepancia; la página catalogada de la estructura es [`in_pktinfo`](in_pktinfo.md).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

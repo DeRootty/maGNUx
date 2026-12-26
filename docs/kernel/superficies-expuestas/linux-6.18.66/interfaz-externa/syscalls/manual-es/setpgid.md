@@ -184,3 +184,9 @@ Si la terminación de un proceso deja huérfano a un grupo de procesos y algún 
 ## Véase también
 
 `getuid(2)`, `setsid(2)`, `tcgetpgrp(3)`, `tcsetpgrp(3)`, `termios(3type)`, `termios(7)`, `credentials(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

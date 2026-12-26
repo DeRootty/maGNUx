@@ -16,3 +16,9 @@ Se cotejaron los apartados completos de Linux man-pages 6.20 directamente en rof
 ## Reservas sobre la fuente
 
 Se conserva la distinción entre el comportamiento histórico de BSD y System V y el de Linux. En vfork se mantiene la referencia del original a _exit(3). Los ejemplos de fsmount y TCSETS se cotejaron como texto, sin compilarlos ni ejecutarlos.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

@@ -57,3 +57,9 @@ Las operaciones se llamaban originalmente `PR_TASK_PERF_COUNTERS_DISABLE` y `PR_
 `prctl(2)`
 
 Para obtener más información sobre contadores de rendimiento, consulte el archivo fuente del kernel de Linux `tools/perf/design.txt`.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

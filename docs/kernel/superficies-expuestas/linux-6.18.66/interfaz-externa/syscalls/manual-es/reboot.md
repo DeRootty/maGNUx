@@ -78,3 +78,9 @@ Linux.
 ## Véase también
 
 systemctl(1), systemd(1), kexec_load(2), sync(2), bootparam(7), capabilities(7), ctrlaltdel(8), halt(8), shutdown(8).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

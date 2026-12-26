@@ -16,3 +16,9 @@ Se cotejaron los apartados completos de Linux man-pages 6.20 directamente en rof
 ## Reservas sobre la fuente
 
 En process_madvise se corrige la referencia `process_vm_write(2)` a `process_vm_writev(2)` según el nombre y la sinopsis de process_vm_readv. En esta última se conserva la precisión de la edición cotejada sobre transferencias parciales dentro de un elemento remoto que abarca varias páginas. El ejemplo pasó `gcc -Wall -Wextra -fsyntax-only` sin ejecutarse.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

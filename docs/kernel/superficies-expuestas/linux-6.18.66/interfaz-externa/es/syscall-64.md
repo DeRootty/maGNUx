@@ -30,3 +30,9 @@ No utilice los números del 387 al 423; añada las nuevas llamadas después de l
 Debido a un error histórico de diseño, determinadas llamadas al sistema se numeran de manera diferente en x32 respecto de x86_64 nativo. Estas llamadas tienen los números 512-547. No añada llamadas nuevas en este intervalo. Los números 548 y superiores están disponibles para usos distintos de x32.
 
 Este es el final del intervalo histórico x32. Los números 548 y superiores no son especiales y no deben utilizarse para llamadas al sistema específicas de x32.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

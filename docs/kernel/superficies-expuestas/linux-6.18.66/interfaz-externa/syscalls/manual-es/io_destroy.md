@@ -67,3 +67,9 @@ Linux 2.5.
 ## Véase también
 
 `io_cancel(2)`, `io_getevents(2)`, `io_setup(2)`, `io_submit(2)`, `io_destroy(3)`, `aio(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

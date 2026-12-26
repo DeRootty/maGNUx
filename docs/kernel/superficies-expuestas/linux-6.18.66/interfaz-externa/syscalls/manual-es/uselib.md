@@ -61,3 +61,9 @@ Desde Linux 3.15, esta llamada al sistema está disponible sólo cuando el kerne
 ## Véase también
 
 `ar(1)`, `gcc(1)`, `ld(1)`, `ldd(1)`, `mmap(2)`, `open(2)`, `dlopen(3)`, `capabilities(7)`, `ld.so(8)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -92,3 +92,9 @@ En Linux, `sbrk()` se implementa como una función de biblioteca que utiliza la 
 ## Véase también
 
 `execve(2)`, `getrlimit(2)`, `end(3)`, `malloc(3)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

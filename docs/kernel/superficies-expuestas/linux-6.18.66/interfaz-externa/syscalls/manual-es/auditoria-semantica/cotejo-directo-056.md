@@ -26,3 +26,9 @@ Un programa de prueba utilizó dos palabras privadas de 32 bits con valor inicia
 GCC 14.2.0 no encontró `<stdcountof.h>` al comprobar el ejemplo del manual. En una copia temporal se sustituyó únicamente esa inclusión por `#define countof(a) (sizeof(a)/sizeof((a)[0]))`. La variante compiló, mostró resultados y terminó con un error de tiempo de espera al transcurrir un segundo sin resultados nuevos. El bloque publicado se conserva íntegro.
 
 Los 55 manifiestos anteriores contienen 434 páginas distintas. Se conservaron el original, la autoría y la licencia. Quedan pendientes la revisión humana y las pruebas en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

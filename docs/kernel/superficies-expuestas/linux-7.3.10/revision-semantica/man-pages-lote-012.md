@@ -41,3 +41,9 @@
 - [BPF loop](io-uring-bucle-bpf.md): bpf.2, prctl, seccomp y mmap sirven como referencias de carga, controles y memoria, pero no sustituyen la descripción BTF del tipo io_uring_bpf_ops. Los cambios de esa ficha no se atribuyen al texto 6.21 sin cotejo.
 
 La laguna nominal de io_uring_setup, io_uring_enter e io_uring_register en las 501 fichas se identificó en el lote 004. No se cuenta una traducción nueva de esos contratos únicamente por enlazar las dependencias ni se cambia el corpus histórico. Falta contraste textual de originales actualizados y verificación humana.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

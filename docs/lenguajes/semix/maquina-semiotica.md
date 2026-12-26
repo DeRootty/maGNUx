@@ -46,13 +46,12 @@ IDs de fichas de estudio, no ABI ni API ya disponible. El código portable puede
 Interpretación, AOT, JIT, compilación a C y objetivos intermedios existentes son alternativas de investigación. No se prescribe bytecode propio, recolector, modelo de memoria, tipos, ABI, FFI, lenguaje de implementación ni ubicación exacta. La equivalencia de comportamientos nativo/portable requiere pruebas. Si se permite FFI, se deben comprobar sus efectos y evitar que el código nativo eluda el control del runtime.
 
 Un objeto candidato podría acompañarse de versión de lenguaje, perfil, capacidades requeridas y ofrecidas, condiciones contractuales, dependencias, huella y evidencia de construcción. No incluir secretos ni dar a la declaración del propio objeto autoridad para conceder permisos. La especificación de formato vendrá después de demostrar una operación mínima.
+## Reporte de aplicaciones no Z
+
+El [desarrollo sobre dernelización](../../manifesto/horizonte-dernelizacion.md) distingue semiosis sistémica, participación nativa y revelación por Alfabeth a través de Alfa; no fija runtime ni topología.
 
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../README.md)
 
 <!-- magnux:navigation:end -->
-
-## Reporte de aplicaciones no Z
-
-El [desarrollo sobre dernelización](../../manifesto/horizonte-dernelizacion.md) distingue semiosis sistémica, participación nativa y revelación por Alfabeth a través de Alfa; no fija runtime ni topología.

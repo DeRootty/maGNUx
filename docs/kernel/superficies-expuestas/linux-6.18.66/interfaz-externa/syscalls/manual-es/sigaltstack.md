@@ -203,3 +203,9 @@ if (sigaction(SIGSEGV, &sa, NULL) == -1) {
 ## Véase también
 
 `execve(2)`, `setrlimit(2)`, `sigaction(2)`, `siglongjmp(3)`, `sigsetjmp(3)`, `signal(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

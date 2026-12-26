@@ -21,3 +21,9 @@ Se cotejaron los diez apartados del original (`NAME`, `LIBRARY`, `SYNOPSIS`, `DE
 | Traducción revisada | `622da8bfdd434317a5fd7cac331893326f0b9d87` | `8a932738f3efcbeb2f80726625ee1ae7a434b8a0c871b35084553627b4fd2046` |
 
 Se contrastaron los 108 manifiestos anteriores: sus 490 entradas corresponden a páginas únicas y ninguna corresponde a KEYCTL_SETPERM(2const). Se conservaron el roff, la autoría, la licencia y los comentarios históricos. Esta fase es documental. Quedan pendientes la revisión humana, la comprobación frente al código del núcleo y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

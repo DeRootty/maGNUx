@@ -21,3 +21,9 @@ Se cotejaron los once apartados del original (`NAME`, `LIBRARY`, `SYNOPSIS`, `DE
 | Traducción revisada | `aab04423b8929a304fde39ef2719558def4c9cb6` | `ddde8f8e15e9bd1806702e2d313cbf1f976359d263dc3dcc62ecf27df33aeeb2` |
 
 Se contrastó el inventario de los 113 manifiestos anteriores: sus 495 entradas corresponden a páginas únicas y ninguna corresponde a fcntl_locking(2). Se conservaron el roff, la autoría, la licencia, los comentarios históricos y las evidencias del cribado parcial. Esta fase es documental. Quedan pendientes la revisión humana, la comprobación frente al código del núcleo y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

@@ -120,3 +120,9 @@ Las versiones de glibc anteriores a glibc 2.2 tratan de manera distinta el caso 
 ## Véase también
 
 `hostname(1)`, `getdomainname(2)`, `setdomainname(2)`, `uname(2)`, `uts_namespaces(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

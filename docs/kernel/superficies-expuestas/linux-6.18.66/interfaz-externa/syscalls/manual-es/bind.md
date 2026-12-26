@@ -180,3 +180,9 @@ main(void)
 ## Véase también
 
 `accept(2)`, `connect(2)`, `getsockname(2)`, `listen(2)`, `socket(2)`, `getaddrinfo(3)`, `getifaddrs(3)`, `ip(7)`, `ipv6(7)`, `path_resolution(7)`, `socket(7)`, `unix(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

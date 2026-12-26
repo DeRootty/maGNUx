@@ -65,3 +65,9 @@ No es posible bloquear `SIGSTOP` o `SIGKILL`.
 ## Véase también
 
 `sigprocmask(2)`, `signal(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

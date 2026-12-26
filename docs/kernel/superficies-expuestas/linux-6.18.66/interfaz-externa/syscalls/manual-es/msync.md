@@ -84,3 +84,9 @@ En los sistemas `POSIX` en los que se encuentra disponible `msync()`, tanto `_PO
 `mmap(2)`
 
 B.O. Gallmeister, `POSIX.4`, O'Reilly, pp. 128–129 y 389–391.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

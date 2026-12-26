@@ -16,3 +16,9 @@ Se cotejaron todas las secciones con el roff de Linux man-pages 6.20. Se conserv
 ## Observaciones
 
 La sinopsis de Q_XGETQSTATV y la cabecera local linux/dqblk_xfs.h coinciden en FS_QSTATV_VERSION1. La descripción inglesa omite la V tras STAT. La cabecera local linux/vt.h confirma que VT_DISALLOCATE libera memoria. La previsión sobre O_NONBLOCK en delete_module se mantiene en su contexto histórico de Linux 3.7.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

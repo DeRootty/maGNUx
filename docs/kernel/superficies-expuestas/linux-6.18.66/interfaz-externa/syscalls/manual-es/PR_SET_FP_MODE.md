@@ -76,3 +76,9 @@ Linux 4.0 (`MIPS`).
 ## Véase también
 
 `prctl(2)`, `PR_GET_FP_MODE(2const)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

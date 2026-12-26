@@ -106,3 +106,9 @@ Fuentes de partida: [Binder](https://source.android.com/docs/core/architecture/i
 ## Especialización avanzada — 15-12-2026
 
 [Aula de constitución y protección de la RAM semiótica](ram-semiotica.md): decisión del autor de reservar las cuestiones de gobierno/servicio, relevo del PID 1 y protección de memoria a una materia equivalente a último curso. Temario propuesto, no calendario ni requisito de la semilla. Binder conserva su ruta de estudio; Artix es referente comparativo propuesto. Rings físicos 1 y 2 siguen en horizonte tecnológico.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -77,3 +77,9 @@ El archivo `/proc/ioports` muestra los puertos de E/S actualmente asignados en e
 ## Véase también
 
 `iopl(2)`, `outb(2)`, `capabilities(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

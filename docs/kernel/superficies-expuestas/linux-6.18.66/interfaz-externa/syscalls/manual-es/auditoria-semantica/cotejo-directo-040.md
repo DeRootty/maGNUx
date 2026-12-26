@@ -19,3 +19,9 @@ Se cotejaron los 12 apartados y los 4 bloques literales.
 En el segundo ejemplo de semget se conserva la referencia a `semctl(2)` de la prosa original, aunque el código de `t_semget.c` llama a `semget()`. Se cotejó el código con el roff descontando escapes y espacios. GCC aceptó su sintaxis con `-Wall -Wextra -Werror -fsyntax-only` sin ejecutar el programa. En accept se conserva la mención de SOCK_SEQPACKET en la descripción y la formulación específica de EOPNOTSUPP del original. Se cuenta accept4 dentro de la misma página canónica.
 
 Se conservaron los originales, comentarios, atribuciones y licencias. Los 39 manifiestos anteriores contienen 411 páginas distintas y ninguna coincide con este lote. Quedan pendientes la revisión humana y las pruebas de ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

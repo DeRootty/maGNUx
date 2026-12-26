@@ -92,3 +92,9 @@ Evidencia: [tracepoints Landlock](https://github.com/gregkh/linux/blob/ea5adf2e9
 - Superficie involucrada: autorización, credenciales, restricciones de ejecución, acceso a archivos y sockets, registro observable. No se decide aquí su atribución a ROOT, COMM, ADMIN o Trilobytes.
 - Pruebas upstream inspeccionadas como evidencia estática: [base](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/landlock/base_test.c), [TSYNC](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/landlock/tsync_test.c), [FS](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/landlock/fs_test.c), [red](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/landlock/net_test.c), [trazas FS](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/landlock/trace_fs_test.c).
 - Pendiente: ejecutar pruebas en ambos kernels con configuraciones equivalentes, verificar consultas de ABI/errata, tamaños, errores combinados, sincronización de hilos, matriz UDP/UNIX y REFER por capas, y comprobar en ejecución la observabilidad y compatibilidad de binarios preexistentes. No se ha compilado ni ejecutado el kernel. No se declara cerrado Landlock completo.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

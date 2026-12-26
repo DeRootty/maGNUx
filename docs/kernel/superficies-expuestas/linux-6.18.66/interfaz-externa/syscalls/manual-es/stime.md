@@ -71,3 +71,9 @@ Desde glibc 2.31, esta función ya no está disponible para aplicaciones recién
 ## Véase también
 
 `date(1)`, `settimeofday(2)`, `capabilities(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

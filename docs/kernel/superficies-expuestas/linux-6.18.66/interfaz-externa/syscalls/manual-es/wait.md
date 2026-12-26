@@ -244,3 +244,9 @@ main(int argc, char *argv[])
 ## Véase también
 
 clone(2), fork(2), kill(2), ptrace(2), sigaction(2), signal(2), wait4(2), _exit(3), pthread_create(3), core(5), credentials(7), signal(7).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

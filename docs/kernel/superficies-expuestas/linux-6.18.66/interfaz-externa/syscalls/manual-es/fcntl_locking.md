@@ -253,3 +253,9 @@ La implementación de los bloqueos obligatorios de Linux está sujeta a condicio
 `fcntl(2)`, `flock(2)`, `lockf(3)`, `lslocks(8)`
 
 `locks.txt`, `mandatory-locking.txt` y `dnotify.txt` en el directorio `Documentation/filesystems/` del árbol de fuentes del núcleo Linux (en núcleos más antiguos, estos archivos están directamente bajo el directorio `Documentation/`, y `mandatory-locking.txt` se llama `mandatory.txt`)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -41,3 +41,9 @@ Evidencia: [clases de conflicto](https://github.com/gregkh/linux/blob/ea5adf2e9e
 ## 5. Pendientes
 
 Probar F_GETDELEG/SETDELEG y F_SETLEASE en ambos kernels, archivos regulares/directorios, sistemas con y sin soporte explícito, propietario/idmap/CAP_LEASE, CONFIG_FILE_LOCKING, mezcla de flavors en el mismo objeto, notificación/ruptura y modificación concurrente de directorios. Se requiere matriz de errores, compatibilidad de userland y cobertura del resto de fcntl. No se han ejecutado pruebas.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

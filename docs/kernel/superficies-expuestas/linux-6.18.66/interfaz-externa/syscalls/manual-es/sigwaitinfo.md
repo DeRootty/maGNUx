@@ -105,3 +105,9 @@ POSIX deja sin especificar el significado de un valor `NULL` para el argumento `
 ## Véase también
 
 `kill(2)`, `sigaction(2)`, `signal(2)`, `signalfd(2)`, `sigpending(2)`, `sigprocmask(2)`, `sigqueue(3)`, `sigsetops(3)`, `sigwait(3)`, `timespec(3)`, `signal(7)`, `time(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

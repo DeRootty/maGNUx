@@ -471,3 +471,9 @@ Campos de destino: se reproducen sin interpretar el punto de entrada, su posible
 | SC-32-467 | [467](../original/arch/x86/entry/syscalls/syscall_32.tbl#L475) | `i386` | `open_tree_attr` | `sys_open_tree_attr` | Destino declarado |
 | SC-32-468 | [468](../original/arch/x86/entry/syscalls/syscall_32.tbl#L476) | `i386` | `file_getattr` | `sys_file_getattr` | Destino declarado |
 | SC-32-469 | [469](../original/arch/x86/entry/syscalls/syscall_32.tbl#L477) | `i386` | `file_setattr` | `sys_file_setattr` | Destino declarado |
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

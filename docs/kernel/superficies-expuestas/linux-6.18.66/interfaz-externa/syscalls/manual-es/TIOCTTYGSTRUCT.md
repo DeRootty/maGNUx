@@ -49,3 +49,9 @@ Esta operación fue eliminada en Linux 2.5.67.
 ## Véase también
 
 `ioctl(2)`, `ioctl_tty(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

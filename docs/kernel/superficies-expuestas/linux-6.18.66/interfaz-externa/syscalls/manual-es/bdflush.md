@@ -47,3 +47,9 @@ La cabecera y el prototipo fueron eliminados en glibc 2.23.
 ## Véase también
 
 `sync(1)`, `fsync(2)`, `sync(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -21,3 +21,9 @@ Un programa en C compilado con GCC reservó dos páginas anónimas privadas de 4
 Tras aplicar MADV_WIPEONFORK a la segunda página, el primer hijo leyó ceros. Tras MADV_KEEPONFORK, un segundo hijo leyó 42. El padre conservó el valor 42 en ambos casos. Se comprobaron todos los bytes y los estados de salida de ambos hijos. Estas pruebas no cubren Huge TLB.
 
 Los 63 manifiestos anteriores contienen 442 páginas distintas. Se conservaron el original, la autoría y la licencia. Quedan pendientes la revisión humana y las pruebas en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

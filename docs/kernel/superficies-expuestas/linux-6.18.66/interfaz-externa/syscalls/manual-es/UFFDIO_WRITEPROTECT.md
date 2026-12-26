@@ -95,3 +95,9 @@ Vea `userfaultfd(2)`.
 `ioctl(2)`, `ioctl_userfaultfd(2)`, `userfaultfd(2)`
 
 `Documentation/admin-guide/mm/userfaultfd.rst` en el árbol fuente del núcleo Linux
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -21,3 +21,9 @@ Se cotejaron los doce apartados del original (`NAME`, `LIBRARY`, `SYNOPSIS`, `DE
 | Traducción revisada | `ba03664006ebc39f71f620adf01eba52370e9799` | `499e35b830aee2270cfa925a13adf22c159ae7a06685cb53ef17b935bf42cb09` |
 
 Se contrastó el inventario de los 110 manifiestos anteriores: sus 492 entradas corresponden a páginas únicas y ninguna corresponde a UFFDIO_API(2const). Se conservaron el roff, la autoría, la licencia y los comentarios históricos. Esta fase es documental. Quedan pendientes la revisión humana, la comprobación frente al código del núcleo y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

@@ -16,3 +16,9 @@ Se cotejaron los apartados completos de Linux man-pages 6.20 directamente en rof
 ## Reservas sobre la fuente
 
 Las dos páginas de colas expresan el límite superior de tv_nsec en EINVAL mediante una comparación estricta. Se mantiene la formulación original sin inferir el tratamiento del valor exacto de mil millones. Se conserva también la declaración de msg_ptr en mq_timedreceive tal como figura en la sinopsis. F_GET_RW_HINT repite la operación de consulta en la cuarta línea de la sinopsis. La traducción lo señala y mantiene el bloque original.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

@@ -59,3 +59,9 @@ Evítese invocar `sched_yield()` innecesaria o inadecuadamente (por ejemplo, mie
 ## Véase también
 
 `sched(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

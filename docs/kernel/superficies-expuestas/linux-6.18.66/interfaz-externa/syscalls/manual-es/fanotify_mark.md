@@ -224,3 +224,9 @@ Antes de Linux 3.16 se daban los siguientes fallos.
 ## Véase también
 
 `fanotify_init(2)`, `fanotify(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

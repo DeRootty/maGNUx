@@ -58,3 +58,9 @@ Probar cancelación por selector inválido sin cancelar trabajo destinado a otra
 ## Continuación: lote 014
 
 [URING_CMD/NVMe](io-uring-cmd-nvme.md) contrasta el consumidor: administración no sondeada en IOPOLL, terminación directa sólo si batch y anillo propietario coinciden; otros casos conservan task_work. [ublk batch](ublk-batch.md) documenta entregas multishot y cancelación específica, no certificadas en ejecución.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

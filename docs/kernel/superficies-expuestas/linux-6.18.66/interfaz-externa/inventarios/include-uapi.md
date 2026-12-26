@@ -969,3 +969,9 @@
 | [`include/uapi/xen/gntalloc.h`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/xen/gntalloc.h) | `3109282672f33cecc00cd3f08e9dfd22e7991637` |
 | [`include/uapi/xen/gntdev.h`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/xen/gntdev.h) | `7a7145395c09c8767ef042853b877f4b9a478e04` |
 | [`include/uapi/xen/privcmd.h`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/xen/privcmd.h) | `8e2c8fd447645e6e32ae0fc7afdd992d0a2844e9` |
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

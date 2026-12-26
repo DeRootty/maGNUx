@@ -121,3 +121,9 @@ Toda la información proporcionada por esta llamada al sistema también está di
 ## Véase también
 
 `proc(5)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

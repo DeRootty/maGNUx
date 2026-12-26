@@ -30,3 +30,9 @@
 | [`sysfs-kernel-fadump_registered`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/Documentation/ABI/obsolete/sysfs-kernel-fadump_registered) | `dae880b1a5d5d8fdaefb6f4ab758a7793ea5a05a` |
 | [`sysfs-kernel-fadump_release_mem`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/Documentation/ABI/obsolete/sysfs-kernel-fadump_release_mem) | `ca2396edb5f105430246b270dff7deb5dfc110ea` |
 | [`sysfs-platform-ideapad-laptop`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/Documentation/ABI/obsolete/sysfs-platform-ideapad-laptop) | `c1dbd19c679c9681b65a76e3a3a8318bfe91f677` |
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

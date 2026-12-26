@@ -82,3 +82,9 @@ Para obtener información sobre soporte de biblioteca, consulte `numa(7)`.
 ## Véase también
 
 `getcpu(2)`, `mbind(2)`, `mmap(2)`, `set_mempolicy(2)`, `numa(3)`, `numa(7)`, `numactl(8)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

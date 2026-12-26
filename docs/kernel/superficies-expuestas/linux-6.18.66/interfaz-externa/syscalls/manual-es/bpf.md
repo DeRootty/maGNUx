@@ -778,3 +778,9 @@ En el directorio `samples/bpf` del árbol de fuentes del núcleo se pueden encon
 `seccomp(2)`, `bpf-helpers(7)`, `socket(7)`, `tc(8)`, `tc-bpf(8)`
 
 El archivo `Documentation/networking/filter.rst` del árbol de fuentes del núcleo explica tanto BPF clásico como BPF extendido.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

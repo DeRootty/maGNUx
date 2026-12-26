@@ -70,3 +70,9 @@ Linux.
 ## Véase también
 
 `llseek(3)`, `lseek(2)`, `open(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

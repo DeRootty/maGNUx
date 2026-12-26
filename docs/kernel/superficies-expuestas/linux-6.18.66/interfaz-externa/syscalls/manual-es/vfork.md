@@ -121,3 +121,9 @@ Los detalles del tratamiento de señales son poco claros y varían entre sistema
 ## Véase también
 
 `clone(2)`, `execve(2)`, `fork(2)`, `_Fork(3)`, `unshare(2)`, `wait(2)`, `_exit(3)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

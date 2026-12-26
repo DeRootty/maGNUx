@@ -96,3 +96,9 @@ Esta llamada está destinada principalmente al entorno de ejecución. Una llamad
 `prctl(2)`, `PR_SET_TAGGED_ADDR_CTRL(2const)`
 
 Para más información, consulte el archivo fuente del núcleo `Documentation/arm64/tagged-address-abi.rst`.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

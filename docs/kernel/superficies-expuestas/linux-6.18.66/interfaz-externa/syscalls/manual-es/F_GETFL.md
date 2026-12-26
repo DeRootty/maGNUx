@@ -78,3 +78,9 @@ No es posible utilizar `F_SETFL` para cambiar el estado de los indicadores `O_DS
 ## Véase también
 
 `fcntl(2)`, `open(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -130,3 +130,9 @@ En Linux, `wait3()` es una función de biblioteca implementada sobre la llamada 
 ## Véase también
 
 `fork(2)`, `getrusage(2)`, `sigaction(2)`, `signal(2)`, `wait(2)`, `signal(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -101,3 +101,9 @@ POSIX.1 también establece que cambiar `CLOCK_REALTIME` mediante `clock_settime(
 ## Véase también
 
 `clock_getres(2)`, `nanosleep(2)`, `restart_syscall(2)`, `timer_create(2)`, `sleep(3)`, `timespec(3)`, `usleep(3)`, `time(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -65,3 +65,9 @@ La llamada original del sistema Linux `setgid()` solo soportaba 16-bit IDs de gr
 ## Véase también
 
 `getgid(2)`, `setegid(2)`, `setregid(2)`, `capabilities(7)`, `credentials(7)`, `user_namespaces(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -281,3 +281,9 @@ main(int argc, char *argv[])
 `unshare(1)`, `clone(2)`, `fork(2)`, `kcmp(2)`, `setns(2)`, `vfork(2)`, `namespaces(7)`
 
 `Documentation/userspace-api/unshare.rst` en el árbol de fuentes del núcleo Linux
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

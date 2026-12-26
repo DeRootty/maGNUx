@@ -119,8 +119,16 @@ Linux.
 
 ## Notas
 
-La biblioteca [libcap](http://git.kernel.org/cgit/linux/kernel/git/morgan/libcap.git) proporciona la interfaz portable para consultar y modificar capacidades.
+La biblioteca [libcap](https://kernel.googlesource.com/pub/scm/libs/libcap/libcap.git/) proporciona la interfaz portable para consultar y modificar capacidades.
+
+**Nota editorial de navegación (26-12-2026):** el enlace histórico del original de man-pages 6.20, `http://git.kernel.org/cgit/linux/kernel/git/morgan/libcap.git`, devolvió HTTP 404. Se conserva literalmente aquí y en el original; el enlace operativo apunta al espejo del repositorio upstream de libcap identificado en su [README histórico de libcap 2.53](https://kernel.googlesource.com/pub/scm/linux/kernel/git/morgan/libcap/+/refs/tags/libcap-2.53/README). No se cambia el significado de la referencia ni se certifica una versión del software.
 
 ## Véase también
 
 `clone(2)`, `gettid(2)`, `capabilities(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

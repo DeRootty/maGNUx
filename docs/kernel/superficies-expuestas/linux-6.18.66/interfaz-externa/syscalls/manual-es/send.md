@@ -243,3 +243,9 @@ Se muestra un ejemplo de uso de `sendto()` en `getaddrinfo(3)`.
 ## Véase también
 
 `fcntl(2)`, `getsockopt(2)`, `recv(2)`, `select(2)`, `sendfile(2)`, `sendmmsg(2)`, `shutdown(2)`, `socket(2)`, `write(2)`, `cmsg(3)`, `ip(7)`, `ipv6(7)`, `socket(7)`, `tcp(7)`, `udp(7)`, `unix(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

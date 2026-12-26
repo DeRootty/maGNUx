@@ -147,3 +147,9 @@ main(int argc, char *argv[])
 `keyctl(1)`, `keyctl(2)`, `request_key(2)`, `keyctl(3)`, `keyrings(7)`, `keyutils(7)`, `persistent-keyring(7)`, `process-keyring(7)`, `session-keyring(7)`, `thread-keyring(7)`, `user-keyring(7)`, `user-session-keyring(7)`
 
 Los archivos fuente del núcleo `Documentation/security/keys/core.rst` y `Documentation/keys/request-key.rst`.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

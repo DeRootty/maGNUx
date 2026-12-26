@@ -75,3 +75,9 @@ Linux.
 ## Véase también
 
 `quotactl(2)`, `quotactl_fd(2)`, `Q_XQUOTAOFF(2const)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

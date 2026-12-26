@@ -87,3 +87,9 @@ Linux 3.17.
 ## Véase también
 
 `fcntl(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

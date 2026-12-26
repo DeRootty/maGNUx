@@ -137,3 +137,9 @@ Los 119 manifiestos contienen 501 entradas únicas, correspondientes exactamente
 El [cotejo parcial de perf_event_open(2)](perf_event_open-parcial.md) conserva el fragmento ya cotejado y las huellas de las versiones utilizadas. El fragmento queda integrado en el [lote final CD-20261222-119](cotejo-directo-119.md). El documento parcial se conserva sin modificaciones como evidencia histórica.
 
 El [método del primer lote](cotejo-directo-001.md#procedimiento-reproducible) exige comparar todas las secciones y unidades de sentido, incluyendo las que no produjeron alertas automáticas. Revisar originales y versiones publicadas, conservar historial de rectificaciones y comprobar hashes y enlaces. El índice muestra el estado de cada página. No contar nuevamente aliases ni páginas con revisión previa vigente. Al modificar una página revisada, verificar su huella y cotejar el cambio antes de certificar el estado. Las estadísticas del cribado automático son históricas, no se suman al cotejo directo.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

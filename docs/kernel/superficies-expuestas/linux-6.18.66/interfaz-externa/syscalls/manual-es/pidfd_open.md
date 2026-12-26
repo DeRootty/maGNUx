@@ -170,3 +170,9 @@ main(int argc, char *argv[])
 ## Véase también
 
 `clone(2)`, `kill(2)`, `pidfd_getfd(2)`, `pidfd_send_signal(2)`, `poll(2)`, `process_madvise(2)`, `select(2)`, `setns(2)`, `waitid(2)`, `epoll(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

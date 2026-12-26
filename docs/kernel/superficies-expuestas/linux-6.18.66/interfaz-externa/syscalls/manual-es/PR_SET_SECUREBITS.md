@@ -56,3 +56,9 @@ Linux 2.6.26.
 ## Véase también
 
 `prctl(2)`, `PR_GET_SECUREBITS(2const)`, `capabilities(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

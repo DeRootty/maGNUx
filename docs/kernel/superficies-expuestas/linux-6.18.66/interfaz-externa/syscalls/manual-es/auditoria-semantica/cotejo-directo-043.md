@@ -19,3 +19,9 @@ Se cotejaron los 10 apartados y los 2 bloques literales.
 Se comprobó el orden de las 19 operaciones de `quotactl(2)` y las 31 de `fcntl(2)` frente a las referencias `2const` del original.
 
 Se conservaron los originales, comentarios, atribuciones y licencias. Los 42 manifiestos anteriores contienen 416 páginas distintas y ninguna coincide con este lote. Quedan pendientes la revisión humana y las pruebas de ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

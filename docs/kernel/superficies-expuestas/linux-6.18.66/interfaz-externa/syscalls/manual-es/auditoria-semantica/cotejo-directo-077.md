@@ -34,3 +34,9 @@ Se incluyeron los dos inicializadores del manual en funciones separadas. Sus tre
 | Traducción revisada | `647e80b7e948880f26af27101ac7dea9baeeef73` | `eb9de6cbf684e60565b09265c0f787de599742b87c5beac015e3c429a14938f6` |
 
 Se han conservado los originales, los comentarios históricos, la autoría y las licencias. Quedan pendientes la revisión humana y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

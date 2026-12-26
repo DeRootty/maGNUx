@@ -48,3 +48,9 @@ Linux.
 ## Véase también
 
 `exit_group(2)`, `_exit(3)`, `exit(3)`, `pthread_exit(3)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

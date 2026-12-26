@@ -33,3 +33,9 @@ Se compilaron ambos ejemplos con GCC y `-Wall -Werror`. Con los argumentos `my_m
 El original incluye la combinación de MFD_HUGETLB y MFD_ALLOW_SEALING entre las causas de EINVAL sin acotar la versión. En la descripción admite la combinación desde Linux 4.16. En este entorno se pudo crear el archivo con ambos indicadores, tamaño 0 y sin sellos. No se asignaron ni se mapearon páginas enormes.
 
 Se conservaron el original, la autoría y la licencia. Quedan pendientes la revisión humana y las pruebas en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

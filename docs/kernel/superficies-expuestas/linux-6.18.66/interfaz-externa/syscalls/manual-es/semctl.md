@@ -329,3 +329,9 @@ Véase `shmop(2)`.
 ## Véase también
 
 `ipc(2)`, `semget(2)`, `semop(2)`, `capabilities(7)`, `sem_overview(7)`, `sysvipc(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

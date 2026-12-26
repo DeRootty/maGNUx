@@ -310,3 +310,9 @@ main(int argc, char *argv[])
 ## Véase también
 
 `ls(1)`, `stat(1)`, `access(2)`, `chmod(2)`, `chown(2)`, `readlink(2)`, `statx(2)`, `utime(2)`, `stat(3type)`, `capabilities(7)`, `inode(7)`, `symlink(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

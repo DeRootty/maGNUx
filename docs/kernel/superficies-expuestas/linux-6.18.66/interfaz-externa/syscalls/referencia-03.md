@@ -595,5 +595,8 @@ Envía señal a un hilo identificado por TID; interfaz antigua.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:666`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L666) — `asmlinkage long sys_tkill(pid_t pid, int sig);`.
 - **[Manual completo en castellano (borrador automático)](manual-es/tkill.md)**.
 
+<!-- magnux:navigation:start -->
 
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
 
+<!-- magnux:navigation:end -->

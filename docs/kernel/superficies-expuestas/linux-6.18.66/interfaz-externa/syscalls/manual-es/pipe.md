@@ -234,3 +234,9 @@ main(int argc, char *argv[])
 ## Véase también
 
 `fork(2)`, `read(2)`, `socketpair(2)`, `splice(2)`, `tee(2)`, `vmsplice(2)`, `write(2)`, `popen(3)`, `pipe(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

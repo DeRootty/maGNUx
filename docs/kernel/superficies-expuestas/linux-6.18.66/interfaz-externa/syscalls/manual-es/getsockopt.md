@@ -90,3 +90,9 @@ Varias opciones de socket deberían gestionarse a niveles inferiores del sistema
 ## Véase también
 
 `ioctl(2)`, `socket(2)`, `getprotoent(3)`, `protocols(5)`, `ip(7)`, `packet(7)`, `socket(7)`, `tcp(7)`, `udp(7)`, `unix(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

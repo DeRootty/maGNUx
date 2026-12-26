@@ -23,3 +23,9 @@
 | [`sysfs-selinux-disable`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/Documentation/ABI/removed/sysfs-selinux-disable) | `cb783c64cab31497668730684795308b3dfc094d` |
 | [`sysfs-selinux-user`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/Documentation/ABI/removed/sysfs-selinux-user) | `8ab7557f283fe3182f8a2c1c488d1159a8e690de` |
 | [`video1394`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/Documentation/ABI/removed/video1394) | `1905d35a66198724489837b440503a5824231f0b` |
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

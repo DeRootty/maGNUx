@@ -29,3 +29,9 @@ El primer bloque de terminal ya borra `cecilia.txt` y el segundo empieza consult
 | Traducción revisada | `4fcb47c6eddb39933a5df999402322b7ee4ac813` | `97dffe6d695b0a4bcf7995f81218d112660d56a94794aa721137886e3edc895a` |
 
 Se han conservado los originales, los comentarios históricos, la autoría y las licencias. Quedan pendientes la revisión humana y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

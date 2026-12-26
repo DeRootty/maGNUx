@@ -26,3 +26,9 @@ Comparación directa de todos los apartados visibles del original roff y de su t
 ## Límites
 
 Se conserva la sinopsis de SO_PEERSEC e IP_TOS tal como está recogida en los originales fijados; el cotejo no corrige posibles inconsistencias de las firmas con las declaraciones reales. En SO_PEERSEC se restituye el significado de peer socket pese al error tipográfico socker en el nombre del original. PR_GET_SECCOMP reproduce el comportamiento descrito por la fuente, sin extrapolarlo a todas las configuraciones de filtro. No se atribuye aprobación al autor ni se modifican postulados constitutivos.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

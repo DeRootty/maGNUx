@@ -303,3 +303,9 @@ main(void)
 ## Véase también
 
 `eventfd(2)`, `poll(2)`, `read(2)`, `select(2)`, `sigaction(2)`, `sigprocmask(2)`, `sigwaitinfo(2)`, `timerfd_create(2)`, `sigsetops(3)`, `sigwait(3)`, `epoll(7)`, `signal(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -100,3 +100,9 @@ La comparación de cabeceras por blob y de sus definiciones proporciona evidenci
 | [ublk datos](revision-semantica/ublk-datos.md) | SHMEM_ZC e integridad; nuevo significado de addr y offset. | Lote 014; pruebas pendientes. |
 
 Estas fichas no convierten los símbolos internos `sys_*` en una API pública de C; documentan la frontera de invocación. Ninguna prueba de ejecución ha sido realizada.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../README.md)
+
+<!-- magnux:navigation:end -->

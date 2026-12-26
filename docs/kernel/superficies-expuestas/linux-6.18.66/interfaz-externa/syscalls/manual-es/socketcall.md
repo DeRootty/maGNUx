@@ -72,3 +72,9 @@ En x86-32, `socketcall()` era históricamente el único punto de entrada de la A
 ## Véase también
 
 `accept(2)`, `bind(2)`, `connect(2)`, `getpeername(2)`, `getsockname(2)`, `getsockopt(2)`, `listen(2)`, `recv(2)`, `recvfrom(2)`, `recvmsg(2)`, `send(2)`, `sendmsg(2)`, `sendto(2)`, `setsockopt(2)`, `shutdown(2)`, `socket(2)`, `socketpair(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -14,3 +14,9 @@
 [Cotejo semántico posterior (17-12-2026)](auditoria-semantica/README.md): se compararon automáticamente unidades de prosa y encabezados de las 501 páginas, se registraron alertas y se corrigieron 206 pasajes con contraste directo; la validación técnica íntegra no se declara cerrada. La huella original de publicación permanece consignada para las páginas modificadas.
 
 **Límite:** estas traducciones automáticas son borradores, no una revisión semántica ni una certificación de la ABI. La totalidad de los apartados de una página no garantiza exactitud de cada frase, equivalencia de terminología, ni disponibilidad de la llamada, operación, tipo o constante en Linux 6.18.66. Para una decisión sobre el código o los privilegios se contrasta el original inglés, el árbol fijado y la configuración efectiva. No se declara cerrado el catálogo de suboperaciones, UAPI, ABI, sysfs/procfs ni otras superficies; no se traduce glibc en general ni se documenta ensamblador.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

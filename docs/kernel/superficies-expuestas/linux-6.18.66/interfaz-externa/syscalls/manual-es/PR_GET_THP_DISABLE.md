@@ -58,3 +58,9 @@ Linux 3.15.
 ## Véase también
 
 `prctl(2)`, `PR_SET_THP_DISABLE(2const)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

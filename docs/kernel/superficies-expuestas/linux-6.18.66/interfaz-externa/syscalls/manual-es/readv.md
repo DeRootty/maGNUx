@@ -240,3 +240,9 @@ nwritten = writev(STDOUT_FILENO, iov, 2);
 ## Véase también
 
 `pread(2)`, `read(2)`, `write(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -36,3 +36,9 @@ Comparación directa de todos los apartados visibles del original roff y de su t
 ## Límites
 
 Se conserva la formulación de retorno de FUTEX_REQUEUE del roff, sin extrapolarla de otras operaciones. PR_SET_MM_EXE_FILE mantiene EBUSY en Errores y EPERM en Historia hasta 4.9: no se presume que describan la misma versión. KEYCTL_DESCRIBE separa el comentario FIXME del texto visible respecto a los puntos y coma. El error tipográfico de UFFDIO_UNREGISTER se corrige en castellano, no en la fuente inglesa. No se atribuye aprobación al autor ni se modifican postulados constitutivos.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

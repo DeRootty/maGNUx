@@ -99,3 +99,9 @@ Linux.
 ## Véase también
 
 `Q_XGETQUOTA(2const)`, `Q_XGETNEXTQUOTA(2const)`, `Q_XSETQLIM(2const)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

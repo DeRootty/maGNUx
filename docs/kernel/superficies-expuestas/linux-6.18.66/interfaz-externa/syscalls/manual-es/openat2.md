@@ -189,3 +189,9 @@ Para determinar qué extensiones admite el núcleo en ejecución, una aplicació
 ## Véase también
 
 `openat(2)`, `open_how(2type)`, `path_resolution(7)`, `symlink(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

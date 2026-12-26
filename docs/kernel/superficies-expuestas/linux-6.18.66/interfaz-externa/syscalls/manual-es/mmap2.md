@@ -71,3 +71,9 @@ Linux 2.3.31.
 ## Véase también
 
 `getpagesize(2)`, `mmap(2)`, `mremap(2)`, `msync(2)`, `shm_open(3)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

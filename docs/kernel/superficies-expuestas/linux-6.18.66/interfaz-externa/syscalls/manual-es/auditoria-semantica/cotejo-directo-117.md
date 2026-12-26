@@ -21,3 +21,9 @@ Se cotejaron los doce apartados del original (`NAME`, `LIBRARY`, `SYNOPSIS`, `DE
 | Traducción revisada | `14f473419fc3883bdf4f1aa7f594e687c4931cc7` | `79bdf52743a29dc7f21158f86a6138f346a2793b52bda6991dcc6f6803cd1d78` |
 
 Se contrastó el inventario de los 116 manifiestos anteriores: sus 498 entradas corresponden a páginas únicas y ninguna corresponde a userfaultfd(2). Se conservaron el roff, la autoría, la licencia, los comentarios históricos y las evidencias del cribado parcial. Esta fase es documental. Quedan pendientes la revisión humana, la comprobación frente al código del núcleo y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

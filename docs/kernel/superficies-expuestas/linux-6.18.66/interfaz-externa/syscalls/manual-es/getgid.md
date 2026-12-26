@@ -54,3 +54,9 @@ Las llamadas originales de Linux `getgid()` y `getegid()` solo soportaban 16-bit
 ## Véase también
 
 `getresgid(2)`, `setgid(2)`, `setregid(2)`, `credentials(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

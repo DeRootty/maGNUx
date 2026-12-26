@@ -53,3 +53,9 @@ Desde el espacio de usuario, la operación de `restart_syscall()` es en gran med
 ## Véase también
 
 `sigaction(2)`, `sigreturn(2)`, `signal(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

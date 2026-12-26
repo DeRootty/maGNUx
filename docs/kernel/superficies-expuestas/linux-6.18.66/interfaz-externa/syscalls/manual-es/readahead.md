@@ -71,3 +71,9 @@ Linux 2.4.13, glibc 2.3.
 ## Véase también
 
 `lseek(2)`, `madvise(2)`, `mmap(2)`, `posix_fadvise(2)`, `read(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

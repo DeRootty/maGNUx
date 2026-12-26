@@ -100,3 +100,9 @@ El manual señala un fallo en Linux 3.19. Según la carga de CPU, `getrandom()` 
 ## Véase también
 
 `getentropy(3)`, `random(4)`, `urandom(4)`, `random(7)`, `signal(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

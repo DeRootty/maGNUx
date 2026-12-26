@@ -40,3 +40,9 @@ Comparación directa de todos los apartados visibles del original roff y de su t
 - modify_ldt usa base en prosa frente a base_addr en la estructura; get_robust_list menciona head en EFAULT frente a head_ptr en sinopsis y usa genéricamente código de error en retorno. Se mantienen los enunciados con aclaraciones documentales, sin asumir que una firma de roff sea una declaración C compilable. PR_SET_DUMPABLE conserva su referencia final autocitada, tal como está en la fuente.
 - En vmsplice se conserva el requisito visible de alineación en SPLICE_F_GIFT; un FIXME del roff cuestiona su vigencia tras un cambio del kernel, y el texto de retorno habla de bytes transferidos a la tubería aunque describe ambas direcciones. No se armonizan sin cotejar implementación. En recvmmsg se mantiene la advertencia del bloqueo indefinido y la pérdida del error posterior.
 - No se atribuye aprobación al autor ni se modifican postulados constitutivos.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

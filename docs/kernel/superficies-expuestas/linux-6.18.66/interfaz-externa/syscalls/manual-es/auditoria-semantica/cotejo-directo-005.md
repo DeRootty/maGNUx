@@ -26,3 +26,9 @@ Comparación directa de todos los apartados visibles del original roff y de su t
 ## Límites
 
 Se conserva la formulación de origen en la nota final de `symlink` sobre eliminación de un nombre; debe leerse junto con `unlink(2)` para el caso de descriptores aún abiertos. Se conserva asimismo la repetición de EBADF/EINVAL de `truncate` y las declaraciones de tamaño con sintaxis de la fuente de `readlink`; no se corrige unilateralmente la fuente. El cotejo documental no demuestra que Linux 6.18.66 implemente todas las funciones descritas ni que estas páginas cubran todas las suboperaciones de las interfaces. Ninguna corrección implica aprobación del autor ni cambios de postulados constitutivos.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

@@ -21,3 +21,9 @@ Se cotejaron los once apartados del original (`NAME`, `LIBRARY`, `SYNOPSIS`, `DE
 | Traducción revisada | `5fd7b10bae0f231a954d09a585608768c2392d07` | `b2e3d6d855bd35fe63f9811e4c52006be02b5eb90c9b42efc5181fde0508a76d` |
 
 Se contrastaron los 95 manifiestos anteriores: sus 477 entradas corresponden a páginas únicas y ninguna corresponde a socket(2). Se conservaron el roff, la autoría, la licencia, los comentarios históricos y la evidencia del cribado parcial. Esta fase es documental. Quedan pendientes la revisión humana, la comprobación frente al código del núcleo y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

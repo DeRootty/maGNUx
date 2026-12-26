@@ -282,3 +282,9 @@ En los sistemas de archivos NFS no se puede suponer que, si la operación ha fal
 ## Véase también
 
 `mv(1)`, `rename(1)`, `chmod(2)`, `link(2)`, `symlink(2)`, `unlink(2)`, `path_resolution(7)`, `symlink(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

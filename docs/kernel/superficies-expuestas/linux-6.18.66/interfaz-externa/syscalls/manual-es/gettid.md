@@ -56,3 +56,9 @@ En un nuevo grupo de hilos creado por una llamada `clone(2)` que no especifica e
 ## Véase también
 
 `capget(2)`, `clone(2)`, `fcntl(2)`, `fork(2)`, `get_robust_list(2)`, `getpid(2)`, `ioprio_set(2)`, `perf_event_open(2)`, `sched_setaffinity(2)`, `sched_setparam(2)`, `sched_setscheduler(2)`, `tgkill(2)`, `timer_create(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -80,3 +80,9 @@ Linux 3.13.
 ## Véase también
 
 `keyctl(2)`, `keyctl_get_persistent(3)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

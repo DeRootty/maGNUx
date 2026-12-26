@@ -21,3 +21,9 @@ Se cotejaron los catorce apartados del original (`NAME`, `LIBRARY`, `SYNOPSIS`, 
 | Traducción revisada | `65f6d30f3b01461616b3f56fc54f1f95cf76f267` | `f1e4ee7988a2a435e99729564aab147fa0d59ea0df7ea27c637bd652b83385f8` |
 
 Se contrastó el inventario de los 105 manifiestos anteriores: sus 487 entradas corresponden a páginas únicas y ninguna corresponde a getcwd(3). Se conservaron el roff, la autoría, la licencia, los comentarios históricos y las evidencias del cribado parcial. Esta fase es documental. Quedan pendientes la revisión humana, la comprobación frente al código del núcleo y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

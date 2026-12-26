@@ -84,3 +84,9 @@ Linux 5.11 (x86).
 `prctl(2)`
 
 Para más información, consulte el archivo fuente del núcleo `Documentation/admin-guide/syscall-user-dispatch.rst`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -51,3 +51,9 @@ Linux 2.2.
 ## Véase también
 
 `IPPROTO_IP(2const)`, `getsockopt(2)`, `ip(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -88,3 +88,9 @@ En esta operación de `futex(2)`, a diferencia de otras, el plazo se mide con el
 ## Véase también
 
 `futex(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

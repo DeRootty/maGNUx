@@ -20,3 +20,9 @@ Fecha: 17-12-2026. Fuente: Linux vanilla 6.18.66, commit `2c7bb1d0212c23234a9f85
 - Las listas UAPI contienen rutas fijadas y hashes de objeto, no un análisis de contenidos ni su traducción. Hay documentación adicional de subsistemas fuera de estos directorios; se mantiene abierta su extracción.
 - ioctl, Netlink, sysfs, procfs, io_uring y otros mecanismos amplían el repertorio de operaciones más allá de las syscalls. No basta con enumerar sus números de syscall para acreditar cobertura.
 - No se modifica la ingeniería del kernel ni se documenta glibc o ensamblador en esta fase.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

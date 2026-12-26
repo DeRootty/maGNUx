@@ -34,3 +34,9 @@
 - [Otros consumidores](io-uring-cmd-consumidores.md): getsockname y getpeername permanecen idénticos por hash, pero ahora existe selector de socket asíncrono (ya descrito en lote 004), con su SQE.
 
 No se han localizado fichas nominales NVMe/ublk dentro de las 501 seleccionadas; no confundir esta selección con la documentación Linux completa. La laguna de io_uring_setup/enter/register se registró en lote 004. Queda el cotejo textual de fcntl, memfd_create y mmap, avisos de atribución que correspondan y revisión humana; conservar corpus histórico, sin inventar una traducción de 6.21.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -216,3 +216,9 @@ main(int argc, char *argv[])
 ## Véase también
 
 `semctl(2)`, `semop(2)`, `ftok(3)`, `capabilities(7)`, `sem_overview(7)`, `sysvipc(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -48,3 +48,9 @@ Linux 5.6.
 ## Véase también
 
 `prctl(2)`, `PR_SET_IO_FLUSHER(2const)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

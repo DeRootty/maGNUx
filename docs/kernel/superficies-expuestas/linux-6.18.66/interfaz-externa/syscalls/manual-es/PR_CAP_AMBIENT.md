@@ -64,3 +64,9 @@ Linux 4.3.
 ## Véase también
 
 `prctl(2)`, `PR_CAP_AMBIENT_RAISE(2const)`, `PR_CAP_AMBIENT_LOWER(2const)`, `PR_CAP_AMBIENT_IS_SET(2const)`, `PR_CAP_AMBIENT_CLEAR_ALL(2const)`, `libcap(3)`, `cap_get_ambient(3)`, `cap_set_ambient(3)`, `cap_reset_ambient(3)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -79,3 +79,9 @@ Los sistemas `POSIX` en los que `sched_rr_get_interval()` está disponible defin
 ## Véase también
 
 `timespec(3)`, `sched(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

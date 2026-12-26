@@ -87,3 +87,9 @@ El nombre `IPC_PRIVATE` quizá sea poco acertado. `IPC_NEW` indicaría con mayor
 ## Véase también
 
 `msgctl(2)`, `msgrcv(2)`, `msgsnd(2)`, `ftok(3)`, `capabilities(7)`, `mq_overview(7)`, `sysvipc(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

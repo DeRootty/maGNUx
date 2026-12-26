@@ -107,3 +107,9 @@ Sin embargo, la imposibilidad de establecer ese indicador significa que el descr
 ## Véase también
 
 `execve(2)`, `openat(2)`, `fexecve(3)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

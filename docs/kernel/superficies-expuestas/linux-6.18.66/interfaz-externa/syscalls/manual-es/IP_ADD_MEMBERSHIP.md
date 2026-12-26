@@ -51,3 +51,9 @@ Por compatibilidad, la antigua estructura `ip_mreq` sigue admitiéndose. El kern
 ## Véase también
 
 `IPPROTO_IP(2const)`, `ip_mreqn(2type)`, `setsockopt(2)`, `ip(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -125,3 +125,9 @@ Según POSIX.1-2001, `setitimer()` debería fallar si un valor de `tv_usec` qued
 ## Véase también
 
 `gettimeofday(2)`, `sigaction(2)`, `signal(2)`, `timer_create(2)`, `timerfd_create(2)`, `time(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

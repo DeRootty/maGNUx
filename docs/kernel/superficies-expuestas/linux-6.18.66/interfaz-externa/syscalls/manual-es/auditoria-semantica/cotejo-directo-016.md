@@ -39,3 +39,9 @@ Comparación directa de todos los apartados visibles del original roff y de su t
 - UFFDIO_WRITEPROTECT contiene `ufdio_range` en prosa del original; se documenta la errata y se usa `uffdio_range` como en su propia sinopsis. PR_SET_UNALIGN usa arg2 en prosa y flag en sinopsis; se conserva la referencia explicada.
 - remap_file_pages está obsoleta y emulada según su historia; lookup_dcookie se traduce según la fuente y no se presume disponibilidad. No se han corregido declaraciones literales del original ni se ha compilado el ejemplo RISC-V.
 - No se atribuye aprobación al autor ni se modifican postulados constitutivos.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

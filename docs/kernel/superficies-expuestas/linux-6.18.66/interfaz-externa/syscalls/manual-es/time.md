@@ -75,3 +75,9 @@ El argumento `tloc` está en desuso y debería ser siempre `NULL` en código nue
 ## Véase también
 
 `date(1)`, `gettimeofday(2)`, `ctime(3)`, `ftime(3)`, `time(7)`, `vdso(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

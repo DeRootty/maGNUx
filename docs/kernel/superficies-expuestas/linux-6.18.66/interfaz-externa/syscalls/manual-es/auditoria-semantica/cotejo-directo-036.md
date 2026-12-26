@@ -21,3 +21,9 @@ Se cotejó la fuente roff íntegra de Linux man-pages 6.20 con cada traducción 
 - pivot_root: se cotejaron las seis restricciones, los errores, las notas históricas citadas, los pasos del ejemplo y la lista de referencias; no se realizaron cambios de montaje.
 
 El cotejo mide cobertura documental por página, no ausencia absoluta de errores ni certificación de la ABI del kernel.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

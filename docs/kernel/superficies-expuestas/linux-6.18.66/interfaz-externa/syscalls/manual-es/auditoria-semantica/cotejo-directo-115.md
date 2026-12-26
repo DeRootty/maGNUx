@@ -21,3 +21,9 @@ Se cotejaron los diez apartados del original (`NAME`, `LIBRARY`, `SYNOPSIS`, `DE
 | Traducción revisada | `4082045635fa0f8b2146a254d2b9b803d2e540c4` | `cb80178dd2be97915e9962fc9024bc4d53e3c7fc3ce2fa0817a0b392f46e0682` |
 
 Se contrastó el inventario de los 114 manifiestos anteriores: sus 496 entradas corresponden a páginas únicas y ninguna corresponde a ioctl_fsmap(2). Se conservaron el roff, la autoría, la licencia, los comentarios históricos y las evidencias del cribado parcial. Esta fase es documental. Quedan pendientes la revisión humana, la comprobación frente al código del núcleo y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

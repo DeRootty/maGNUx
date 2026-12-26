@@ -29,4 +29,4 @@ Linux puede reiniciar después de panic mediante su configuración existente; el
 
 La encapsulación lúdica de diagnóstico es un artefacto independiente opcional, no parte de panic_shut, ni del kernel comprometido. [Colección distributiva](../../zalty/zalackware/encapsulaciones-testigo.md).
 
-Referencias de contraste: [Linux: No working init found](https://docs.kernel.org/admin-guide/init.html), [parámetros del kernel](https://docs.kernel.org/admin-guide/kernel-parameters.html), [GNU GRUB: autenticación y autorización](https://www.gnu.org/software/grub/manual/grub/html_node/Authentication-and-authorisation.html). Fijar fuentes y versiones para los ensayos.
+Referencias de contraste: [Linux: No working init found](https://docs.kernel.org/admin-guide/init.html), [parámetros del kernel](https://docs.kernel.org/admin-guide/kernel-parameters.html), [GNU GRUB: manual, apartado de autenticación y autorización (19.1 en 2.12)](https://www.gnu.org/software/grub/manual/grub/grub.pdf). Fijar fuentes y versiones para los ensayos.

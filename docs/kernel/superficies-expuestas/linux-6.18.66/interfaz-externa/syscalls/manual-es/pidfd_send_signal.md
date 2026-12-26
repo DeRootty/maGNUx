@@ -207,3 +207,9 @@ main(int argc, char *argv[])
 ## Véase también
 
 `clone(2)`, `kill(2)`, `pidfd_open(2)`, `rt_sigqueueinfo(2)`, `sigaction(2)`, `pid_namespaces(7)`, `signal(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -21,3 +21,9 @@ Se cotejaron los once apartados del original (`NAME`, `LIBRARY`, `SYNOPSIS`, `DE
 | Traducción revisada | `3b11279e0fb09824cf050d3c9c16a70e9963c5ad` | `890197fc03def3ee94e1ea3f76c2d1840bcab1047568b10dd2165a727e2de74f` |
 
 Se contrastaron los 89 manifiestos anteriores: sus 471 entradas corresponden a páginas únicas y ninguna corresponde a shmctl(2). Se conservaron el original roff, la autoría, la licencia y los comentarios históricos. Esta fase es documental. Quedan pendientes la revisión humana, la comprobación frente al código del núcleo y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

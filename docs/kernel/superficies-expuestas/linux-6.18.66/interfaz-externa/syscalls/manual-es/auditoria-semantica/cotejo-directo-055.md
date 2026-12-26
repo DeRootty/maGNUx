@@ -25,3 +25,9 @@ En el entorno Linux 6.18.64 se probó una palabra de 32 bits con valor 1, valor 
 El ejemplo original, compilado con GCC, produjo la alternancia esperada entre padre e hijo con 5 y 100 iteraciones por proceso. Estas pruebas no cubren la herencia de prioridad.
 
 Los 54 manifiestos anteriores contienen 433 páginas distintas. Se conservaron el original, la autoría y el permiso de redistribución. Quedan pendientes la revisión humana y las pruebas en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

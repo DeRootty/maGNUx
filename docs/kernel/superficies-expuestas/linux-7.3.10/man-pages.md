@@ -113,3 +113,9 @@ Clasificación preliminar de los pasajes que no se igualan tras el cribado. No s
 - [namei.c base](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/namei.c) y [destino](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/namei.c): las combinaciones de flags de rename se comprueban en ambos; la eliminación de una frase relativa a CAP_MKNOD en el manual no basta para una conclusión sobre permisos.
 
 **Siguiente corte:** completar revisión de 137 cambios (empezar por adiciones/error/permisos, después referencias/licencias/formato) y vincular cada operación afectada a los deltas de UAPI/ABI. Las cuatro nuevas fichas se incorporan separadas de la colección 6.20; no se aumenta artificialmente el antiguo contador 501.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../README.md)
+
+<!-- magnux:navigation:end -->

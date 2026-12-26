@@ -468,3 +468,9 @@ main(int argc, char *argv[])
 Véanse también en `proc(5)` las descripciones de `/proc/<pid>/maps`, `/proc/<pid>/map_files` y `/proc/<pid>/smaps`.
 
 B. O. Gallmeister, POSIX.4, O'Reilly, págs. 128–129 y 389–391.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

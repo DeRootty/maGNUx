@@ -82,3 +82,9 @@ Mientras haya usuarios activos de `memfd_secret()`, se impide la hibernación pa
 ## Véase también
 
 `fcntl(2)`, `ftruncate(2)`, `mlock(2)`, `memfd_create(2)`, `mmap(2)`, `setrlimit(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

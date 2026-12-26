@@ -11,3 +11,9 @@ La traducción calificaba de «no estables» los relojes de CPU que Linux no per
 Se cotejaron los 12 apartados y los 7 bloques literales. Se conservaron el código, su aviso de licencia y la salida de ejemplo. En Linux 6.18.64 se compiló el ejemplo con GCC (-std=gnu2x -Wall -Wextra) y se ejecutó con y sin argumento. Las dos ejecuciones mostraron cuatro relojes y solo la primera imprimió las resoluciones. No se modificó ningún reloj.
 
 Los 48 manifiestos anteriores contienen 425 páginas distintas. Ninguna se repite en este lote. Se conservaron los originales roff con sus comentarios, las atribuciones, las licencias y el historial de correcciones. El manifiesto recoge las secciones, los identificadores de blob de Git y las huellas SHA-256 del original, del borrador y de la traducción revisada. Quedan pendientes la revisión humana y la comprobación en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

@@ -89,3 +89,9 @@ En Solaris existe una llamada al sistema similar.
 ## Véase también
 
 `stat(2)`, `utimensat(2)`, `utimes(2)`, `futimes(3)`, `path_resolution(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

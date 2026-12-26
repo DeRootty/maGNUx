@@ -85,3 +85,9 @@ Véase `landlock(7)`.
 ## Véase también
 
 `landlock_create_ruleset(2)`, `landlock_add_rule(2)`, `landlock(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

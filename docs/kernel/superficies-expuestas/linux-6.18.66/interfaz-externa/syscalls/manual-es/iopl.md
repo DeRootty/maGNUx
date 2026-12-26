@@ -69,3 +69,9 @@ Antes de Linux 3.7, en algunas arquitecturas (como i386), los permisos se hereda
 ## Véase también
 
 `ioperm(2)`, `outb(2)`, `capabilities(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -74,3 +74,9 @@ Los lotes fijan evidencia de las dos revisiones exactas del kernel. Se mantienen
 [Manifiesto de evidencia del lote 014](lote-014.json) · [Manifiesto de evidencia del lote 013](lote-013.json) · [Manifiesto de evidencia del lote 012](lote-012.json) · [Manifiesto de evidencia del lote 011](lote-011.json) · [Manifiesto de evidencia del lote 010](lote-010.json) · [Manifiesto de evidencia del lote 009](lote-009.json) · [Manifiesto de evidencia del lote 008](lote-008.json) · [Manifiesto de evidencia del lote 007](lote-007.json) · [Manifiesto de evidencia del lote 006](lote-006.json) · [Manifiesto de evidencia del lote 005](lote-005.json) · [Manifiesto de evidencia del lote 004](lote-004.json) · [Manifiesto de evidencia del lote 003](lote-003.json) · [Manifiesto de evidencia del lote 002](lote-002.json) · [Manifiesto de evidencia del lote 001](lote-001.json).
 
 Siguiente: lote 015, revisar MM/VFS, MADVISE y process_madvise, FADVISE y dependencias de mapeos; después ioctl epoll, dispositivos/FS, red, namespaces y demás interfaces. Quedan consumidores específicos de URING_CMD por cotejar en su familia. No se expresa un porcentaje de cierre semántico usando el número de rutas cambiadas como sustituto de la cobertura por contrato.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

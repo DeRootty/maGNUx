@@ -21,3 +21,9 @@ Se cotejaron los doce apartados del original (`NAME`, `LIBRARY`, `SYNOPSIS`, `DE
 | Traducción revisada | `1f0ac0cc3e3d269665aef3ee8a860407a728ed32` | `e1c1c3db6950364c93ae7e3148f05ae1c85d7f8e0996f49521660affcbd7f05b` |
 
 Se contrastaron los 85 manifiestos anteriores: sus 467 entradas corresponden a páginas únicas y ninguna corresponde a semctl(2). Se conservaron el original roff, la autoría, la licencia y los comentarios históricos. Esta fase es documental. Quedan pendientes la revisión humana, la comprobación frente al código del núcleo y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

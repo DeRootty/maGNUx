@@ -195,3 +195,9 @@ Linux 6.7.
 ## Véase también
 
 `ioctl(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

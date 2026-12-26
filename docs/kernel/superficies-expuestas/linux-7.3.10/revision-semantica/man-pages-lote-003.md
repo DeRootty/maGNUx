@@ -29,3 +29,9 @@ La documentación kernel y el corpus de manuales evolucionan de forma independie
 **Desfase confirmado:** open_tree(2), fsmount(2), statmount(2), openat2(2), mkdir(2), unlink(2) y chdir(2) permanecen idénticas en las dos ediciones del corpus aunque los contratos del kernel asociados se amplían o cambian (chdir(2) incluye fchdir). El cribado de pivot_root(2) no detectó diferencia textual residual. No se infiere que el manual tenga una afirmación errónea específica sin leer la cláusula correspondiente: se constata la necesidad de adendas vinculadas a la fuente del kernel. Fcntl, mount y rename conservan la revisión textual y de equivalencia inglés-castellano pendiente.
 
 Se mantiene el corpus español histórico. Este documento no sustituye las traducciones ni una revisión directa de cada nueva edición.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

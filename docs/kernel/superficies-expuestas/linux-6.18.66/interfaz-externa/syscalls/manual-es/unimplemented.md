@@ -35,3 +35,9 @@ Algunas llamadas al sistema, como `ipc(2)`, `create_module(2)`, `init_module(2)`
 ## Véase también
 
 `syscalls(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

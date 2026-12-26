@@ -21,3 +21,9 @@ Se cotejaron los siete apartados del original (`NAME`, `SYNOPSIS`, `DESCRIPTION`
 | Traducción revisada | `c1910719892359fa2ef125fe3ffb9fe1016c59e3` | `4ff1bb13d5447135d6f18d26e5cf8f08c446bb3dbc0650a27e1f1b051f4a46de` |
 
 Se contrastó el inventario de los 112 manifiestos anteriores: sus 494 entradas corresponden a páginas únicas y ninguna corresponde a TIOCLINUX(2const). Se conservaron el roff, la autoría, la licencia, los comentarios históricos y las evidencias del cribado parcial. Esta fase es documental. Quedan pendientes la revisión humana, la comprobación frente al código del núcleo y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

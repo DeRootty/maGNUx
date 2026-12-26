@@ -83,3 +83,9 @@ En caso de éxito, `sched_setparam()` y `sched_getparam()` devuelven 0. En caso 
 ## Véase también
 
 `getpriority(2)`, `gettid(2)`, `nice(2)`, `sched_get_priority_max(2)`, `sched_get_priority_min(2)`, `sched_getaffinity(2)`, `sched_getscheduler(2)`, `sched_setaffinity(2)`, `sched_setattr(2)`, `sched_setscheduler(2)`, `setpriority(2)`, `capabilities(7)`, `sched(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

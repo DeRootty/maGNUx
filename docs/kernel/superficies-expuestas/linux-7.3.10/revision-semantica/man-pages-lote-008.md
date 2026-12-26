@@ -24,3 +24,9 @@ Cribado del [manifiesto de 501 originales](../man-pages.json), sin traducción n
 No aparecen variaciones de avisos SPDX ni de atribución en esas entradas según el cribado. No se infiere de hash igual que no haya diferencias en el kernel. El corpus seleccionado no tiene entradas literales sendmsg.2, recvmsg.2, setsockopt.2 o waitid.2 con esas rutas; revisar alias y cobertura en los originales, no catalogarlos como funciones ausentes. El protocolo AUDIT_SET y el formato AUDIT_NETFILTER_PKT no quedan descritos por una simple ficha de socket(2); cotejar documentación especializada de audit y netlink. No se afirma aún discrepancia manual-código de 6.21 sin lectura específica de texto.
 
 Se preservan SHA-256 en lote-008.json y el manifiesto general. Revisión humana y equivalencia lingüística, pendientes.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

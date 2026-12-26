@@ -68,3 +68,9 @@ Debido a que estaba sujeto intrínsecamente a condiciones de carrera, `FUTEX_FD`
 ## Véase también
 
 `futex(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

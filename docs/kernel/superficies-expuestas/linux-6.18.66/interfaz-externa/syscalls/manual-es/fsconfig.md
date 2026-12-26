@@ -308,3 +308,9 @@ fsconfig(fsfd, FSCONFIG_CMD_RECONFIGURE, NULL, NULL, 0);
 ## Véase también
 
 `fsmount(2)`, `fsopen(2)`, `fspick(2)`, `mount(2)`, `mount_setattr(2)`, `move_mount(2)`, `open_tree(2)`, `mount_namespaces(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -155,3 +155,9 @@ Antes de Linux 3.19, los registros de segmento DS y ES no debían hacer referenc
 ## Véase también
 
 `arch_prctl(2)`, `modify_ldt(2)`, `ptrace(2)` (`PTRACE_GET_THREAD_AREA` y `PTRACE_SET_THREAD_AREA`)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -49,3 +49,9 @@
 - La laguna de fichas nominales io_uring_setup, io_uring_enter e io_uring_register en las 501 históricas se documentó en el lote 004. No se cuenta una nueva traducción de dichas operaciones por enlazar una syscall relacionada.
 
 Conservar las 501 fichas originales y avisos. El conjunto en revisión textual para este lote es fcntl, madvise, rename e ioctl_eventpoll; falta comparar frase a frase 6.21 y revisión humana; no se deduce equivalencia semántica de la normalización.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

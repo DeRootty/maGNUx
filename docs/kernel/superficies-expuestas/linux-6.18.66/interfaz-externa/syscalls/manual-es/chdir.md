@@ -124,3 +124,9 @@ Un proceso hijo creado mediante `fork(2)` hereda el directorio de trabajo actual
 ## Véase también
 
 `chroot(2)`, `getcwd(3)`, `path_resolution(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -26,3 +26,9 @@ Comparación directa de todos los apartados visibles del original roff y de su t
 ## Límites y reservas documentales
 
 El original de PR_SET_TAGGED_ADDR_CTRL cambia de nombre de argumento (support/mode); IP_MTU_DISCOVER emplea una expresión ambigua sobre cabeceras de hasta 64 kilobytes; el retorno de getpriority alude al hilo invocante, aunque la descripción abarca otros ámbitos de consulta. Se dejan explícitas estas reservas sin alterar el original ni resolverlas por conjetura. El porcentaje mide cobertura de este cotejo documental por página, no certificación individual de equivalencia de todas las frases ni ausencia de errores. No se atribuye aprobación al autor ni se modifican postulados constitutivos.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

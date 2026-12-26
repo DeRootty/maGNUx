@@ -15,3 +15,9 @@ Se cotejaron 11 apartados, 1 subapartado y 6 bloques literales. Se verificaron e
 En el entorno Linux 6.18.64, GCC aceptó con `-Wall -Werror -fsyntax-only` referencias a SYS_keyctl y a las 25 constantes del manual en las cabeceras locales. No se compiló ni ejecutó el programa de ejemplo. No se consultaron ni modificaron claves y no se sustituyó request-key.
 
 Los 61 manifiestos anteriores contienen 440 páginas distintas. Se conservaron el original, la autoría y la licencia. Quedan pendientes la revisión humana y las pruebas en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

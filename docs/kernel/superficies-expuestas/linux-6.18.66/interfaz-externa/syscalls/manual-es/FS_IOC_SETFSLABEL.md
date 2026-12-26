@@ -73,3 +73,9 @@ La longitud máxima de cadena de esta interfaz es `FSLABEL_MAX`, incluido el byt
 ## Véase también
 
 `ioctl(2)`, `blkid(8)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

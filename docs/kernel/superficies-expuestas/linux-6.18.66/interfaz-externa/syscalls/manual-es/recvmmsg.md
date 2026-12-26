@@ -212,3 +212,9 @@ main(void)
 ## Véase también
 
 `clock_gettime(2)`, `recvmsg(2)`, `sendmmsg(2)`, `sendmsg(2)`, `socket(2)`, `socket(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

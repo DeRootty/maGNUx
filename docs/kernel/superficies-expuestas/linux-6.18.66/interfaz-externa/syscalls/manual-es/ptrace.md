@@ -969,3 +969,9 @@ Contrariamente a las reglas habituales, la función envolvente de glibc para `pt
 ## Véase también
 
 `gdb(1)`, `ltrace(1)`, `strace(1)`, `clone(2)`, `execve(2)`, `fork(2)`, `gettid(2)`, `prctl(2)`, `seccomp(2)`, `sigaction(2)`, `tgkill(2)`, `vfork(2)`, `waitpid(2)`, `exec(3)`, `capabilities(7)`, `signal(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

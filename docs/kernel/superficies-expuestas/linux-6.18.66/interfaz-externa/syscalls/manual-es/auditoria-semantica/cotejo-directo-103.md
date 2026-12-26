@@ -21,3 +21,9 @@ Se cotejaron los doce apartados del original (`NAME`, `LIBRARY`, `SYNOPSIS`, `DE
 | Traducción revisada | `4dab35e0115547fb9511f120d56563f2fb25a8a3` | `66660b2f5a43ad1073773fda10d7f6456fcfb28ec4761ebed1c38efa035029f7` |
 
 Se contrastó el inventario de los 102 manifiestos anteriores: sus 484 entradas corresponden a páginas únicas y ninguna corresponde a timerfd_create(2). Se conservaron el roff, la autoría, la licencia y los comentarios históricos. Esta fase es documental. Quedan pendientes la revisión humana, la comprobación frente al código del núcleo y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

@@ -68,3 +68,9 @@ En Linux 4.9 y anteriores, la operación `PR_SET_MM_EXE_FILE` solo podía realiz
 ## Véase también
 
 `prctl(2)`, `PR_SET_MM(2const)`, `proc_pid_exe(5)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

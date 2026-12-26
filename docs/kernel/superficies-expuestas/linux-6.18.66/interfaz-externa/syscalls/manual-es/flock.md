@@ -125,3 +125,9 @@ La liberación de un bloqueo al cerrar un descriptor no está ordenada necesaria
 `flock(1)`, `close(2)`, `dup(2)`, `execve(2)`, `fcntl(2)`, `fork(2)`, `open(2)`, `lockf(3)`, `lslocks(8)`
 
 `Documentation/filesystems/locks.rst` en el árbol fuente del núcleo Linux
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

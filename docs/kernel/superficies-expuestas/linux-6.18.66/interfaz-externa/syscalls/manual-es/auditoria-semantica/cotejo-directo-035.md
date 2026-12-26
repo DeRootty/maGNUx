@@ -21,3 +21,9 @@ Se cotejó la fuente roff íntegra de Linux man-pages 6.20 con cada traducción 
 - pidfd_send_signal: se conservan los cinco valores implícitos de siginfo_t y los tres indicadores desde Linux 6.9. No se ejecutó el ejemplo que envía una señal.
 
 El cotejo mide cobertura documental por página, no ausencia absoluta de errores ni certificación de la ABI del kernel.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

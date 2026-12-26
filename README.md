@@ -201,6 +201,13 @@ Zalackware es la identidad pública en construcción; el cierre constitutivo acr
 ## Horizonte SEMIX — 05-12-2026
 
 [SEMIX](docs/lenguajes/semix/README.md) · [Máquina semiótica](docs/lenguajes/semix/maquina-semiotica.md) · [Compatibilidad](docs/lenguajes/semix/compatibilidad.md) · [Aplicaciones y servicios sistémicos](zalty/components/Dernel/zamework/ambitos-ingenieria.md) · [Pendientes](docs/notas/PENDIENTES.md). Horizonte de investigación; no lenguaje ni runtime implementados.
+## Cuaderno de inferencias del asistente
+
+[Notas del asistente](docs/notas/notas-del-asistente.md): control de avance, conexiones documentales, hipótesis y rectificaciones de la asistencia, separado de las declaraciones del autor.
+
+## Continuidad del ecosistema — 9 de diciembre de 2026
+
+[Dernelización del kernel, homeostasis y evidencia semiótica](docs/manifesto/horizonte-dernelizacion.md): aplicaciones no Z, reporte distribuido, fronteras COMM y hélice. Desarrollo conceptual; realización pendiente.
 
 <!-- magnux:navigation:start -->
 
@@ -212,11 +219,3 @@ Zalackware es la identidad pública en construcción; el cierre constitutivo acr
 - [tools/traduccion-gcc/README.md](tools/traduccion-gcc/README.md)
 
 <!-- magnux:navigation:end -->
-
-## Cuaderno de inferencias del asistente
-
-[Notas del asistente](docs/notas/notas-del-asistente.md): control de avance, conexiones documentales, hipótesis y rectificaciones de la asistencia, separado de las declaraciones del autor.
-
-## Continuidad del ecosistema — 9 de diciembre de 2026
-
-[Dernelización del kernel, homeostasis y evidencia semiótica](docs/manifesto/horizonte-dernelizacion.md): aplicaciones no Z, reporte distribuido, fronteras COMM y hélice. Desarrollo conceptual; realización pendiente.

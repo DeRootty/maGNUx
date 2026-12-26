@@ -67,3 +67,9 @@ Linux 4.17.
 ## Véase también
 
 `prctl(2)`, `PR_GET_SPECULATION_CTRL(2const)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

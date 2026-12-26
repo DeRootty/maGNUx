@@ -60,3 +60,9 @@ Linux 3.4.
 `prctl(2)`
 
 Para más información, consulte el archivo fuente del núcleo `Documentation/admin-guide/LSM/Yama.rst`.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

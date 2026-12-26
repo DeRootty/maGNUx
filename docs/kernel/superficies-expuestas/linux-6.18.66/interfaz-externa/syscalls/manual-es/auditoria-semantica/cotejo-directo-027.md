@@ -16,3 +16,9 @@ Se cotejaron los apartados completos de Linux man-pages 6.20 directamente en rof
 ## Reservas sobre la fuente
 
 La fuente sitúa F_GETDELEG en Linux 6.19, posterior al 6.18.66 del catálogo. En FUTEX_WAIT_BITSET se conserva uaddr2 en EINVAL aunque las dos firmas muestran NULL en esa posición. En landlock_restrict_self la descripción presenta CAP_SYS_ADMIN y no_new_privs como alternativas, pero EPERM enumera por separado la ausencia de cada una. Se conserva la redacción de ambos apartados y queda pendiente comprobar esa diferencia antes de deducir una condición de autorización.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

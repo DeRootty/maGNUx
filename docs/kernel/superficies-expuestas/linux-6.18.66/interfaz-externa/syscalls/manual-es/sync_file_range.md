@@ -105,3 +105,9 @@ El código que toma la dirección de `sync_file_range` debe definir `_FILE_OFFSE
 ## Véase también
 
 `fdatasync(2)`, `fsync(2)`, `msync(2)`, `sync(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

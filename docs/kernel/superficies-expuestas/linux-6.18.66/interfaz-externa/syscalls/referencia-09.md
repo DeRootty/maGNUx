@@ -140,5 +140,8 @@ Nombres históricos o reservados; remitidos a unimplemented(2). No acreditar una
 - **Declaración:** sin coincidencia directa en las tres cabeceras cotejadas; consultar destino de tabla y fuente aplicable.
 - **[Manual completo en castellano (borrador automático)](manual-es/unimplemented.md)**.
 
+<!-- magnux:navigation:start -->
 
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
 
+<!-- magnux:navigation:end -->

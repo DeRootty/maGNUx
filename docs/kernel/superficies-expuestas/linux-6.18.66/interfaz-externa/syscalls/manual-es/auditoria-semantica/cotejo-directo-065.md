@@ -26,3 +26,9 @@ El original indica que con maxnode = 0 se ignora nodemask. Sin embargo, con un p
 Cada EINVAL corresponde a un retorno de -1 con errno = 22. Se mantiene la formulación del original en la traducción. La tabla documenta los resultados de este entorno y deja abierta la causa de la discrepancia. No se midió la ubicación física de las páginas ni se probó la migración entre nodos.
 
 Se conservaron el original, la autoría y la licencia. Quedan pendientes la revisión humana y las pruebas en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

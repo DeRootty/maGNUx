@@ -62,3 +62,9 @@ En este caso, se considera «padre» al hilo que creó este proceso. En otras pa
 ## Véase también
 
 `prctl(2)`, `PR_GET_PDEATHSIG(2const)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

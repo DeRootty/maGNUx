@@ -98,3 +98,9 @@ Según POSIX, el valor nice es una configuración por proceso. Sin embargo, en l
 `nice(1)`, `renice(1)`, `fork(2)`, `capabilities(7)`, `sched(7)`
 
 `Documentation/scheduler/sched-nice-design.rst` en el árbol fuente del núcleo Linux (desde Linux 2.6.23)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

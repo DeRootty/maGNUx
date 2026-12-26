@@ -53,3 +53,9 @@ Corresponde al desarrollador situar sus interfaces en la categoría en la que de
 
 - Kconfig. El espacio de usuario no debe depender de la presencia o ausencia de ningún símbolo Kconfig concreto ni en `/proc/config.gz`, ni en la copia de `.config` que se instala habitualmente en `/boot`, ni en ninguna invocación del proceso de construcción del kernel.
 - Símbolos internos del kernel. No se debe depender de la presencia, ausencia, ubicación o tipo de ningún símbolo del kernel, ni en los archivos `System.map` ni en el propio binario del kernel. Véase [Documentation/process/stable-api-nonsense.rst](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/Documentation/process/stable-api-nonsense.rst).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

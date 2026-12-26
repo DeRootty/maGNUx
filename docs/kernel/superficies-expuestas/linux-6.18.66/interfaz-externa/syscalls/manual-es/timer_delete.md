@@ -61,3 +61,9 @@ Linux 2.6. `POSIX.1`-2001.
 ## Véase también
 
 `clock_gettime(2)`, `timer_create(2)`, `timer_getoverrun(2)`, `timer_settime(2)`, `time(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

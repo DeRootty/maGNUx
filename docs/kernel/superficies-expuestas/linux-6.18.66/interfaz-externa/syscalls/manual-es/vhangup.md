@@ -67,3 +67,9 @@ Linux.
 ## Véase también
 
 `init(1)`, `capabilities(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

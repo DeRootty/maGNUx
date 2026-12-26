@@ -74,3 +74,9 @@ Los detalles que se proporcionan aquí son válidos desde Linux 2.5.49.
 ## Véase también
 
 `clone(2)`, `futex(2)`, `gettid(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

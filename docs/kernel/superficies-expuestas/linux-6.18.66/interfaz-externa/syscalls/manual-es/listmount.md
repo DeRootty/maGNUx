@@ -99,3 +99,9 @@ Linux.
 ## Véase también
 
 `statmount(2)`, `statx(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

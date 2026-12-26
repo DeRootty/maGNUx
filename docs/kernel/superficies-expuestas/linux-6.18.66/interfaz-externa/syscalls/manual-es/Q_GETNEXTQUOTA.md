@@ -86,3 +86,9 @@ Linux 4.6.
 ## Véase también
 
 `quotactl(2)`, `quotactl_fd(2)`, `Q_GETQUOTA(2const)`, `dqblk(2type)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

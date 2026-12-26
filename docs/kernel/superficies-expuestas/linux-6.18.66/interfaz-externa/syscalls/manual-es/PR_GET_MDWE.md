@@ -46,3 +46,9 @@ Linux 6.3.
 ## Véase también
 
 `prctl(2)`, `PR_SET_MDWE(2const)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

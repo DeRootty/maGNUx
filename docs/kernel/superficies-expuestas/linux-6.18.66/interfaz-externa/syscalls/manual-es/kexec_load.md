@@ -176,3 +176,9 @@ Linux.
 `reboot(2)`, `syscall(2)`, `kexec(8)`
 
 Archivos del árbol de fuentes del núcleo `Documentation/kdump/kdump.rst` y `Documentation/admin-guide/kernel-parameters.txt`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

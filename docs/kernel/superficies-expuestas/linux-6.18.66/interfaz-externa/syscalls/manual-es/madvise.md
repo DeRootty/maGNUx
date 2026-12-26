@@ -374,3 +374,9 @@ Desde Linux 3.18, la disponibilidad de esta llamada es opcional y depende de `CO
 ## Véase también
 
 `getrlimit(2)`, `memfd_secret(2)`, `mincore(2)`, `mmap(2)`, `mprotect(2)`, `msync(2)`, `munmap(2)`, `prctl(2)`, `process_madvise(2)`, `posix_madvise(3)`, `core(5)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

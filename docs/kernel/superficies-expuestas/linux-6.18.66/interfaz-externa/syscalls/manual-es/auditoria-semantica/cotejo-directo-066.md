@@ -32,3 +32,9 @@ Otra prueba en C usó `syscall(SYS_membarrier, cmd, flags, cpu_id)` en el orden 
 La afirmación sobre un retorno constante hasta el reinicio con `flags = 0` requiere cautela. Los mismos argumentos de PRIVATE_EXPEDITED dieron resultados distintos al cambiar el estado de registro. Además, la entrada EINVAL generaliza el rechazo de valores de flags distintos de cero. La descripción de RSEQ admite explícitamente el indicador de CPU y la prueba confirmó que se aceptó. La llamada exitosa no demuestra que se reiniciara una sección crítica activa.
 
 Se conservaron el original, la autoría y la licencia. Las dos advertencias se identifican como notas de cotejo en la traducción. Quedan pendientes la revisión humana y las pruebas en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

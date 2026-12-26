@@ -223,3 +223,9 @@ Varios errores afectan a `utimensat()` y `futimens()` antes de Linux 2.6.26. Est
 ## Véase también
 
 `chattr(1)`, `touch(1)`, `futimesat(2)`, `openat(2)`, `stat(2)`, `utimes(2)`, `futimes(3)`, `timespec(3)`, `inode(7)`, `path_resolution(7)`, `symlink(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

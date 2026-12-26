@@ -16,3 +16,9 @@ Se cotejaron los apartados completos de Linux man-pages 6.20 directamente en rof
 ## Reservas sobre la fuente
 
 En swapon se conserva la referencia a dos entradas reservadas por CONFIG_MIGRATION junto con la reducción de tres desde Linux 5.19. En memfd_secret el original utiliza `secretmem_enable=1` en errores y `secretmem.enable=y` en historia. Se conservan ambas grafías sin dar por comprobada su equivalencia.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

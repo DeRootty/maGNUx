@@ -75,3 +75,9 @@ Linux.
 ## Véase también
 
 `prctl(2)`, `pthread_setname_np(3)`, `pthread_getname_np(3)`, `proc_pid_comm(5)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

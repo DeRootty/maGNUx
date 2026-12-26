@@ -59,3 +59,9 @@ Como siempre, los retrasos de la planificación de procesos pueden demorar la ej
 ## Véase también
 
 `gettimeofday(2)`, `pause(2)`, `select(2)`, `setitimer(2)`, `sigaction(2)`, `signal(2)`, `timer_create(2)`, `timerfd_create(2)`, `sleep(3)`, `time(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

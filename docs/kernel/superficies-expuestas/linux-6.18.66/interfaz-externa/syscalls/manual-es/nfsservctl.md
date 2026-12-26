@@ -91,3 +91,9 @@ Eliminada en Linux 3.1 y en glibc 2.28.
 ## Véase también
 
 `nfsd(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

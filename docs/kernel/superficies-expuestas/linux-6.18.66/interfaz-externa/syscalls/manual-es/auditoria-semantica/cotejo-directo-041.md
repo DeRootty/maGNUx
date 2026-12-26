@@ -19,3 +19,9 @@ Se cotejaron los 10 apartados y los 4 bloques literales.
 Se contrastaron la sesión de shell, el ejemplo C y las dos estructuras con el roff tras normalizar escapes, espacios y macros de presentación. Se conservó la notación de la sinopsis de add_key. Las referencias de Landlock a las versiones 4 y 10 de la ABI proceden de Linux man-pages 6.20 y no acreditan su disponibilidad en Linux 6.18.66.
 
 Se conservaron los originales, comentarios, atribuciones y licencias. Los 40 manifiestos anteriores contienen 413 páginas distintas y ninguna coincide con este lote. Quedan pendientes la revisión humana y las pruebas de ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

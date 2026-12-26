@@ -66,3 +66,9 @@ Linux 2.6.0.
 ## Véase también
 
 `futex(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

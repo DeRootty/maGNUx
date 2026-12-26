@@ -40,3 +40,9 @@ Se comparó gcc/doc/gcc.texi y sus 22 inclusiones directas. 21 blobs iguales, 2 
 [Árbol 16.1.0](https://github.com/gcc-mirror/gcc/tree/releases/gcc-16.1.0/gcc/doc) · [Árbol 16.2.0](https://github.com/gcc-mirror/gcc/tree/releases/gcc-16.2.0/gcc/doc).
 
 Siguiente fase: inventario transitivo y diff por sección, correspondencia con bloques españoles, revisión de índices y traducción diferencial. No se ha modificado la traducción ni cerrado GCC-R01. El acceso Git directo desde el entorno local falló por DNS; las consultas de blobs por conector sí funcionaron. [Política de continuidad](versiones-estables.md).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../README.md) · [Índice de sección](../README.md)
+
+<!-- magnux:navigation:end -->

@@ -19,3 +19,9 @@ Se cotejaron los 11 apartados y los 5 bloques literales.
 Se contrastaron los cuatro ejemplos con el roff tras normalizar escapes y espacios. En Linux 6.18.64 se compiló con GCC el ejemplo de `copy_file_range(2)` y se verificó la igualdad byte a byte del origen y el destino para archivos de 0 y 1 048 832 bytes. No se ejecutaron montajes.
 
 Se conservaron los originales, comentarios, atribuciones y licencias. Los 43 manifiestos anteriores contienen 418 páginas distintas y ninguna coincide con este lote. Quedan pendientes la revisión humana y las pruebas de ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

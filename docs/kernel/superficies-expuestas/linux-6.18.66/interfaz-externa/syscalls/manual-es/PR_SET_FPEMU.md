@@ -52,3 +52,9 @@ Linux 2.4.18, 2.5.9. (ia64)
 ## Véase también
 
 `prctl(2)`, `PR_GET_FPEMU(2const)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

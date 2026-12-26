@@ -85,3 +85,9 @@ Para más detalles sobre el valor nice, consulte `sched(7)`.
 ## Véase también
 
 `nice(1)`, `renice(1)`, `fork(2)`, `getpriority(2)`, `getrlimit(2)`, `setpriority(2)`, `capabilities(7)`, `sched(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

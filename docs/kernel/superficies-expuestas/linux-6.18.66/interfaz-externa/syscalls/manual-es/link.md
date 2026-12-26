@@ -245,3 +245,9 @@ En NFS, el código de retorno puede ser incorrecto si el servidor crea el enlace
 ## Véase también
 
 `ln(1)`, `open(2)`, `rename(2)`, `stat(2)`, `symlink(2)`, `unlink(2)`, `path_resolution(7)`, `symlink(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

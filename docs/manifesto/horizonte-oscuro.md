@@ -53,3 +53,9 @@ La [ruta de estudio](../laboratorios/aula-estudios/README.md), el [horizonte tec
 **Máxima editorial inferida:** el horizonte tecnológico recoge aquello cuya pertinencia podemos justificar; el Horizonte Oscuro, aquello cuya pertinencia todavía no estamos en condiciones de juzgar.
 
 No hay evidencia experimental propia para las ideas aquí expuestas. Su conservación documental no constituye aprobación científica, tecnológica o arquitectónica.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

@@ -60,3 +60,9 @@ Véase también [mapeos y redimensionado](io-uring-memoria-colas.md) y [operacio
 ## Continuación: lote 013
 
 [Instalación, actualización y cierre de archivos fijos](io-uring-archivos-fijos.md): nuevo EBADF para FMODE_PATH al instalar directamente. [Lectura vectorial y buffers seleccionados](io-uring-es-archivo.md): nueva validación de longitud del iovec en preparación; tratamiento del resultado al devolver buffers. No equivale a cambios de valor de opcode.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

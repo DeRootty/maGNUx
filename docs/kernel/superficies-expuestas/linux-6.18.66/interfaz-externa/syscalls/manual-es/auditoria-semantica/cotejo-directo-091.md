@@ -21,3 +21,9 @@ Se cotejaron los doce apartados del original (`NAME`, `LIBRARY`, `SYNOPSIS`, `DE
 | Traducción revisada | `94bb15dc189bc810c4717a5042177b167aac6769` | `0a1dd1011622c4fd58270ea3fce039073e2afe6680c0441b4e919f7400bfe14f` |
 
 Se contrastaron los 90 manifiestos anteriores: sus 472 entradas corresponden a páginas únicas y ninguna corresponde a shmget(2). Se conservaron el original roff, la autoría, la licencia y los comentarios históricos. Esta fase es documental. Quedan pendientes la revisión humana, la comprobación frente al código del núcleo y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

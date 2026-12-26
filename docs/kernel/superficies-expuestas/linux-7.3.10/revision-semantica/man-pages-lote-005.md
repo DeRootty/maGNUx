@@ -27,3 +27,9 @@ Se cruzan las entradas seleccionadas del manifiesto previo; los hashes se reprod
 - Las fichas nominales de mseal.2 y proc_pid_pagemap.5 no están en las entradas seleccionadas de este cruce; no inferir ausencia de toda la distribución man-pages ni cobertura mediante un alias sin comprobar el índice.
 
 Se mantienen separados incorporación técnica, cribado de man-pages y posterior actualización de traducción con licencia de cada original. Pendiente cotejo textual de las páginas modificadas y ampliar cobertura específica si procede.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

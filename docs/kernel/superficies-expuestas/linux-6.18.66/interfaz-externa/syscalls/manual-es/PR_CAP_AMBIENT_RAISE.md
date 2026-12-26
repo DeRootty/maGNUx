@@ -62,3 +62,9 @@ Linux 4.3.
 ## Véase también
 
 `prctl(2)`, `PR_CAP_AMBIENT(2const)`, `libcap(3)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

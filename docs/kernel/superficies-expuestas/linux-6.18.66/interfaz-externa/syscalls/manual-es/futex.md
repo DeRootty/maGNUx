@@ -414,3 +414,9 @@ Hart, D. y Guniguntala, D., 2009. [*Requeue-PI: Making glibc Condvars PI-Aware*]
 Drepper, U., 2011. [*Futexes Are Tricky*](http://www.akkadia.org/drepper/futex.pdf).
 
 Biblioteca de ejemplo para futex, [futex-\*.tar.bz2](https://mirrors.kernel.org/pub/linux/kernel/people/rusty/).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

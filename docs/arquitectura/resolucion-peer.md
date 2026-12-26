@@ -40,3 +40,9 @@ La relación con la homeostasis es una inferencia: máquinas especializadas podr
 ## 4. Contraste propuesto
 
 Prototipo inocuo con instrucciones finitas y resultados conocidos: comprobar orden, admisión, depósito unitario, composición, retorno y trazabilidad; ensayar saturación, fallo, interrupción y ausencia de piezas. Medir pérdida, latencia y memoria. Contrastar la frontera con Linux y el frontend Dernel sin atribuir al prototipo protección integral ni compatibilidad universal. Se conserva la prioridad Linux vanilla + SysVinit hasta login.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../README.md)
+
+<!-- magnux:navigation:end -->

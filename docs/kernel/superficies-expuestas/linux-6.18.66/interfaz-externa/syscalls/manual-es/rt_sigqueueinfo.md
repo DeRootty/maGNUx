@@ -88,3 +88,9 @@ Al igual que con `kill(2)`, se puede utilizar la señal nula (0) para comprobar 
 ## Véase también
 
 `kill(2)`, `pidfd_send_signal(2)`, `sigaction(2)`, `sigprocmask(2)`, `tgkill(2)`, `pthread_sigqueue(3)`, `sigqueue(3)`, `signal(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -19,3 +19,9 @@ Se cotejaron los diez apartados del original (`NAME`, `LIBRARY`, `SYNOPSIS`, `DE
 | Traducción revisada | `16227d91721e3ec76caf6dfc34aef38a3629ed37` | `bf60c647ddfacacde6b3658ead00af42c2214ca1242af32cffe35dd6eca85a12` |
 
 Se contrastaron los 80 manifiestos anteriores y el nuevo manifiesto 081, publicado en la base de este lote: sus 463 entradas corresponden a páginas únicas y ninguna corresponde a request_key(2). Se conservaron los originales roff, autoría, licencia y comentarios históricos. Esta fase es documental. Quedan pendientes la revisión humana, la comprobación frente al código del núcleo y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

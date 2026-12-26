@@ -148,3 +148,9 @@ main(void)
 ## Véase también
 
 `proc(5)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

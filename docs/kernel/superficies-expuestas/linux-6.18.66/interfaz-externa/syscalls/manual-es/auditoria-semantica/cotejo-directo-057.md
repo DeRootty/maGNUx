@@ -21,3 +21,9 @@ Se compiló el ejemplo original con GCC y se ejecutó tres veces en procesos ind
 | `0 10 5` | La llamada rechazó el límite blando superior al duro con «Invalid argument». |
 
 No se probaron los permisos sobre otros procesos ni la entrega de señales por agotamiento de CPU. Los 56 manifiestos anteriores contienen 435 páginas distintas. Se conservaron el original, la autoría y la licencia. Quedan pendientes la revisión humana y las pruebas en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

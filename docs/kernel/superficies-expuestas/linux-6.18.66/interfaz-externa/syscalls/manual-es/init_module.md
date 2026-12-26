@@ -229,3 +229,9 @@ El archivo `include/linux/module.h` del código fuente de Linux ofrece informaci
 ## Véase también
 
 `create_module(2)`, `delete_module(2)`, `query_module(2)`, `lsmod(8)`, `modprobe(8)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

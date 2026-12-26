@@ -112,3 +112,9 @@ En kernels de 64 bits anteriores a Linux 3.19, activar el bit `lm` de `user_desc
 ## Véase también
 
 `arch_prctl(2)`, `set_thread_area(2)`, `vm86(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

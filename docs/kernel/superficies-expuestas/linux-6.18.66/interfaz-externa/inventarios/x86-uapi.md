@@ -56,3 +56,9 @@
 | [`arch/x86/include/uapi/asm/vm86.h`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/arch/x86/include/uapi/asm/vm86.h) | `18909b8050bc58e06e0d69e1127d843f44dc24bf` |
 | [`arch/x86/include/uapi/asm/vmx.h`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/arch/x86/include/uapi/asm/vmx.h) | `1baa86dfe029329a3f576eaa098c2aaf3e7bcc98` |
 | [`arch/x86/include/uapi/asm/vsyscall.h`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/arch/x86/include/uapi/asm/vsyscall.h) | `75275f5474449c8ff69591d9d9e721cb15fb1f0c` |
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

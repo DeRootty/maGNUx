@@ -37,3 +37,9 @@ Fuente: [manifestación de las 501 páginas originales](../man-pages.json) y [m�
 **Resultado:** 13 idénticas por SHA-256, 8 modificadas pero idénticas según la normalización del primer corte, 4 pendientes de revisión textual (capget, mount, ptrace y unshare). Según el manifiesto previo ninguna página modificada de esta selección registra cambio de licencia ni de atribución. No se ha repetido la descarga ni la traducción frase a frase de los manuales 6.21; no se certifican por ello las adendas. Que setns u open_by_handle_at no difieran tras normalización no elimina los deltas semánticos detectados en el código kernel.
 
 Sin ficha nominal listns.2 ni fchroot.2 en el corpus de destino según el [primer corte](../man-pages.md). Los contratos de ioctl nsfs, procfs y coredump exigen además revisar las entradas temáticas, incluidas las secciones distintas de 2; no se declaran cubiertas por el cribado seleccionado.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

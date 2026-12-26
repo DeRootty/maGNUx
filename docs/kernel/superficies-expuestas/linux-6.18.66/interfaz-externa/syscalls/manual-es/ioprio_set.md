@@ -128,3 +128,9 @@ glibc aún no proporciona una cabecera adecuada que defina los prototipos de fun
 `ionice(1)`, `getpriority(2)`, `open(2)`, `capabilities(7)`, `cgroups(7)`
 
 `Documentation/block/ioprio.rst` en el árbol fuente del núcleo Linux
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -116,3 +116,9 @@ La copia en escritura requiere asignar almacenamiento nuevo. Por ello, `fallocat
 ## Véase también
 
 `ioctl(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

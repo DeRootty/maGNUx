@@ -19,3 +19,9 @@ Se cotejaron los 11 apartados y los 4 bloques literales.
 Se conserva la expresión «cpuset actual» sin atribuirla a un proceso concreto, cuestión que el original deja abierta. En pidfd_open se mantienen las grafías del original, que usa CLONE_PIDFD en la recomendación y CLONE_PID en el apartado de usos. También se conserva EPOLLIN en la explicación y POLLIN en el código.
 
 Se contrastaron los dos ejemplos de pidfd_open descontando espacios y escapes de roff. Se conservaron los originales, comentarios, atribuciones y licencias. Los 37 manifiestos anteriores contienen 407 páginas distintas y ninguna coincide con estas dos. Quedan pendientes la revisión humana y las pruebas de ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

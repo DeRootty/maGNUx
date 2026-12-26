@@ -64,3 +64,9 @@ Linux 2.6.25.
 ## Véase también
 
 `prctl(2)`, `PR_CAPBSET_READ(2const)`, `libcap(3)`, `cap_drop_bound(3)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

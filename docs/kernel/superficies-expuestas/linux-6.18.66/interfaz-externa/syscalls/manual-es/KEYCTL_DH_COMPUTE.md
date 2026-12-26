@@ -128,3 +128,9 @@ Linux 4.7.
 ## Véase también
 
 `keyctl(2)`, `keyctl_dh_compute(3)`, `keyctl_dh_compute_alloc(3)`, `keyctl_dh_compute_kdf(3)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

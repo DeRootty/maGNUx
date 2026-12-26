@@ -70,3 +70,9 @@ En Linux 2.6 hasta Linux 2.6.7 inclusive había un fallo: al enviar señales a u
 ## Véase también
 
 kill(1), pidfd_send_signal(2), signal(2), tkill(2), _exit(3), exit(3), killpg(3), sigqueue(3), capabilities(7), credentials(7), signal(7).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

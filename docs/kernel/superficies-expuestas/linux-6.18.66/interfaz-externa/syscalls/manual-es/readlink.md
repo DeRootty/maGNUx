@@ -267,3 +267,9 @@ main(int argc, char *argv[])
 ## Véase también
 
 `readlink(1)`, `lstat(2)`, `stat(2)`, `symlink(2)`, `realpath(3)`, `path_resolution(7)`, `symlink(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -257,3 +257,9 @@ main(void)
 ## Véase también
 
 `mmap(2)`, `sysconf(3)`, `pkeys(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -313,3 +313,9 @@ main(int argc, char *argv[])
 ## Véase también
 
 `readdir(2)`, `readdir(3)`, `inode(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

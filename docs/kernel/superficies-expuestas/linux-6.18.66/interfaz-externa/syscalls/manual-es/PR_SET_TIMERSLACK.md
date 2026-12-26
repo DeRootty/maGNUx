@@ -54,3 +54,9 @@ Linux 2.6.28.
 ## Véase también
 
 `prctl(2)`, `PR_GET_TIMERSLACK(2const)`, `proc_pid_timerslack_ns(5)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

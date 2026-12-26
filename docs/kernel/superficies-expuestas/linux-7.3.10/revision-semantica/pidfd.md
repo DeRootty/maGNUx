@@ -48,3 +48,9 @@ Fuentes: cabecera ([base](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234
 Operaciones relacionadas: clone3, close, dup, fcntl, poll, wait, pidfd_open, pidfd_send_signal, ioctl. Los nuevos comportamientos pueden asociarse a recursos sin cambiar el número ni la firma de las syscalls que los consumen. El presente documento es una adenda de fuente kernel, no una traducción íntegra de man-pages 6.21.
 
 Pendiente: comprobar duplicación/transferencia y cierre de la última referencia, cierre por exec/terminación y liberación diferida, autoridad con y sin NNP, apertura separada, estados de salida y tamaños de ioctl 64/72/80/88 con datos disponibles y no disponibles, y la matriz de namespaces. No se han ejecutado selftests.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

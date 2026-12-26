@@ -52,3 +52,9 @@ Linux 2.6.26 (x86).
 ## Véase también
 
 `prctl(2)`, `PR_GET_TSC(2const)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

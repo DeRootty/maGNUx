@@ -80,3 +80,9 @@ En los sockets de flujo, una vez ejecutado `connect(2)`, cualquiera de los dos s
 ## Véase también
 
 `accept(2)`, `bind(2)`, `getsockname(2)`, `ip(7)`, `socket(7)`, `unix(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

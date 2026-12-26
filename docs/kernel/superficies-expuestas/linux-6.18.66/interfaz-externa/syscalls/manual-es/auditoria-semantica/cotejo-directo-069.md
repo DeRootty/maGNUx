@@ -36,3 +36,9 @@ El original incluye ETXTBSY para MAP_DENYWRITE y también documenta que el indic
 El apartado sobre glibc describe el uso de mmap2(2). Las cabeceras locales de x86_64 definieron SYS_mmap y no SYS_mmap2. El entorno denegó el trazado con strace, por lo que queda sin verificar la llamada interna de la biblioteca. Las pruebas tampoco cubren DAX ni páginas enormes.
 
 Se conservaron el original, la autoría y la licencia. Quedan pendientes la revisión humana y las pruebas en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

@@ -75,3 +75,9 @@ Vea `credentials(7)` para una descripción de las sesiones y los IDs de sesión.
 ## Véase también
 
 `getpgid(2)`, `setsid(2)`, `credentials(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

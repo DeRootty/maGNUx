@@ -84,3 +84,9 @@ Desde Linux 2.6.23, `remap_file_pages()` crea mapas no lineales solamente en sis
 ## Véase también
 
 `getpagesize(2)`, `mmap(2)`, `mmap2(2)`, `mprotect(2)`, `mremap(2)`, `msync(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

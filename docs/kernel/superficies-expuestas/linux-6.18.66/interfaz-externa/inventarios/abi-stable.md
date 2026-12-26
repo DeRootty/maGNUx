@@ -55,3 +55,9 @@
 | [`sysfs-transport-srp`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/Documentation/ABI/stable/sysfs-transport-srp) | `ec7af69fea0afd9fe57f6600adc6b9be8fceb90d` |
 | [`thermal-notification`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/Documentation/ABI/stable/thermal-notification) | `9723e8b7aeb3125b352b75bc54a0ad0ea7aa2474` |
 | [`vdso`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/Documentation/ABI/stable/vdso) | `85dbb6a160df8fd1660ec091d4e15c3720f89164` |
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

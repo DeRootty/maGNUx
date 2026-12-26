@@ -47,3 +47,9 @@ Si la operación tiene éxito se devuelve 0; en caso de error se devuelve -1 y s
 ## Véase también
 
 `ioctl(2)`, `ioctl_tty(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

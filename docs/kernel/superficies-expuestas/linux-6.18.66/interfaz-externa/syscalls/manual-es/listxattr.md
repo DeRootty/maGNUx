@@ -301,3 +301,9 @@ main(int argc, char *argv[])
 ## Véase también
 
 `getfattr(1)`, `setfattr(1)`, `getxattr(2)`, `open(2)`, `removexattr(2)`, `setxattr(2)`, `stat(2)`, `symlink(7)`, `xattr(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

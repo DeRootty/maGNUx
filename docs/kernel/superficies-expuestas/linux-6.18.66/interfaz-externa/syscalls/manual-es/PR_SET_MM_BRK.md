@@ -58,3 +58,9 @@ Linux 3.3.
 ## Véase también
 
 `prctl(2)`, `PR_SET_MM(2const)`, `PR_SET_MM_START_BRK(2const)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

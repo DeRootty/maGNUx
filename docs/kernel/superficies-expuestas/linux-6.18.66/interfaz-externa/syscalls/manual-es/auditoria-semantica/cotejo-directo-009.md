@@ -58,3 +58,9 @@ Comparación directa de todos los apartados visibles del original roff y de su t
 - Ocho páginas de opciones de sockets presentan `sizeof(...)` como último argumento de `getsockopt()`. Se conserva su sinopsis literal, con nota que remite a la firma general en [getsockopt(2)](../getsockopt.md) y su [original fijado](../original/getsockopt.2), que especifica `socklen_t *restrict optlen`.
 - [IP_HDRINCL](../IP_HDRINCL.md) conserva `IPPROTO_IP` en el nombre del original, discrepante respecto a la sinopsis; [IPV6_ADD_MEMBERSHIP](../IPV6_ADD_MEMBERSHIP.md) conserva las dos remisiones originales no catalogadas y señala las denominaciones existentes. Se preserva asimismo la autorreferencia del apartado Véase también de PR_GET_FP_MODE y `int opt` de IP_RECVTTL.
 - No se atribuye aprobación al autor ni se modifican postulados constitutivos.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

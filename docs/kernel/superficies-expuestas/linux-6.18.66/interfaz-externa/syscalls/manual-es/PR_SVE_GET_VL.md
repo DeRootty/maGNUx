@@ -60,3 +60,9 @@ No hay manera de determinar si hay un cambio de longitud vectorial pendiente que
 `prctl(2)`, `PR_SVE_SET_VL(2const)`
 
 Para más información, consulte el archivo fuente del núcleo `Documentation/arch/arm64/sve.rst`.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

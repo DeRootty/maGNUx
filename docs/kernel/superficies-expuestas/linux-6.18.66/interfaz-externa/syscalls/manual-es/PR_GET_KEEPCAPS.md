@@ -46,3 +46,9 @@ Linux 2.2.18.
 ## Véase también
 
 `signal(2)`, `PR_SET_KEEPCAPS(2const)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

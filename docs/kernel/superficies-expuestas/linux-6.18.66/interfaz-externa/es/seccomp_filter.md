@@ -204,3 +204,9 @@ Obsérvese que es poco probable que los sistemas modernos utilicen vsyscalls: so
 - La prosa original atribuye cinco miembros y una longitud de entrada a `struct seccomp_notif`, mientras que el ejemplo y la [cabecera UAPI del mismo commit](../original/include/uapi/linux/seccomp.h) declaran cuatro miembros (`id`, `pid`, `flags`, `data`). La discrepancia queda documentada sin corregir silenciosamente la fuente.
 - La misma cabecera contiene una [advertencia explícita sobre las notificaciones y la política de seguridad](seccomp-uapi.md#indicadores-válidos-para-struct-seccomp_notif_resp). No debe interpretarse la descripción del supervisor como garantía de exclusividad. Los ejemplos y afirmaciones históricas se conservan; no se han probado ni verificado experimentalmente.
 - La sección sobre incorporar soporte a una arquitectura se conserva por integridad de la traducción, pero no forma parte del alcance de modificación del kernel: este trabajo es documental.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

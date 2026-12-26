@@ -87,3 +87,9 @@ Linux 6.5.
 ## Advertencias
 
 El estado de una página puede cambiar después de que `cachestat()` lo consulte y antes de devolver los valores a la aplicación; por ello, los valores pueden estar ligeramente desactualizados.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

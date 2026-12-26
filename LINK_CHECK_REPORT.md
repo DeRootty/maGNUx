@@ -2,6 +2,34 @@
 
 > [🏠 Inicio](README.md)
 
+## AX-06 — Rectificación del grafo y referencias, 26-12-2026
+
+**Base:** [ad1743dc](https://github.com/DeRootty/maGNUx/commit/ad1743dc3c80693dbf9a2004def67038aca17e38), cierre de AX-05. Se ejecutaron sin cambios los generadores y auditores versionados, con Python y las dependencias fijadas en los workflows. El clone completo permite resolver también las referencias Git históricas. Se mantienen los tres controles separados: grafo de navegación, integridad interna y disponibilidad externa HTTP.
+
+| Comprobación | Base AX-05 | Tras regenerar (antes de incorporar esta memoria de seguimiento) |
+|---|---:|---:|
+| Markdown versionados y alcanzables desde raíz | 1080/1080 | 1080/1080 |
+| Huérfanos | 0 | 0 |
+| Retorno a raíz (incluida la raíz) | 1079 | 1079 |
+| Sin retorno directo obligatorio a raíz | 739 | 0 |
+| Sin retorno obligatorio al índice padre | 136 | 0 |
+| Sin entrada desde índice padre | 125 | 0 |
+| Relaciones dirigidas | 8259 | 10002 |
+| Destinos internos correctos | 12383 | 14126 |
+| Anclas internas correctas | 4685 | 4685 |
+| Referencias Git correctas | 14440 | 14440 |
+| Roturas / incertidumbres internas | 0 / 0 | 0 / 0 |
+
+El único original exento de retorno en texto es [Funding Free Software](docs/laboratorios/gentoo/aula-gcc/manual/originales/Funding-Free-Software.md); se inspeccionó su blob intacto `bec1a5948580039500e97ad88715c1d47ac3d09b`. Conserva entrada desde su padre y catálogo. El generador exigía actualizar 746 documentos; `--apply` produjo esas 746 modificaciones de navegación, incluido TREE.md. Se verificó que, aparte de TREE y las dos correcciones de enlaces descritas abajo, el contenido anterior y posterior es idéntico al eliminar los bloques generados y normalizar únicamente el espacio terminal. No hubo bajas, altas ni renombres. Esta memoria de seguimiento añade sus propias referencias; los recuentos se contrastarán en la comprobación del corte publicado.
+
+**HTTP:** la [ejecución sobre la base](https://github.com/DeRootty/maGNUx/actions/runs/51988241567) conservó 9886 ocurrencias HTTP correctas, dos roturas (404) y 3215 inciertas. No se declaran resueltas las incertidumbres de servidor, DNS, certificados o acceso sin una comprobación suficiente. Las dos referencias rotas de la base se sustituyeron por destinos localizados y contrastados, no por una supresión de información:
+
+- [KernelPanicShut](docs/arquitectura/kernel-panic-shut.md): el acceso HTML `https://www.gnu.org/software/grub/manual/grub/html_node/Authentication-and-authorisation.html` devolvió 404. La [referencia oficial GNU GRUB, manual PDF](https://www.gnu.org/software/grub/manual/grub/grub.pdf) contiene el apartado de autenticación y autorización (19.1 en la edición 2.12 consultada). Se conserva la exigencia de fijar la versión para el ensayo; no se acredita un mecanismo de arranque.
+- [capget(2)](docs/kernel/superficies-expuestas/linux-6.18.66/interfaz-externa/syscalls/manual-es/capget.md): se conserva literalmente la URL histórica de man-pages (404) en el original y en una nota editorial; se utiliza el [espejo de libcap en Gitiles](https://kernel.googlesource.com/pub/scm/libs/libcap/libcap.git/), identificado como réplica del repositorio upstream que documenta el README de libcap 2.53. No se modifica la traducción semántica ni el original roff. El control de hashes del cotejo histórico sigue refiriéndose a su revisión identificada, no a una nueva certificación lingüística.
+
+La rectificación previa de NA-0076 ya resolvió el ancla listns y las referencias a dos archivos ausentes en la revisión kernel base, como confirma la auditoría interna de esta base y la reducción de 404 de cuatro a dos. La auditoría estructural GCC local recorre 383/383 bloques, 0 incidencias y 0 candidatos en ambos sentidos de marcadores; no repite el cotejo bilingüe. El control externo futuro sigue abierto en T-005: no se acredita la disponibilidad universal de todos los destinos ni se ocultan fallos. [Nota AX-06](docs/notas/notas-del-asistente.md#na-0082--ax-06-navegación-integral-y-regresión-documental) y [política de navegación](docs/NAVIGATION.md).
+
+
 ## Pulido técnico — 6 de diciembre de 2026
 
 Base examinada: [35395a42](https://github.com/DeRootty/maGNUx/commit/35395a42d7e9fb7fd8ab7d1f4b61876a46ad6ac7). La [auditoría del grafo](https://github.com/DeRootty/maGNUx/actions/runs/47669448875) detectó el árbol desactualizado y falta de retorno directo a la raíz en el artículo de testigos, aunque los 332 Markdown eran alcanzables y no había huérfanos. La [auditoría de enlaces](https://github.com/DeRootty/maGNUx/actions/runs/47669448876) no detectó roturas confirmadas; registró 279 ocurrencias HTTP inciertas, de las cuales 261 eran nombres de archivos interpretados como URLs por escapes literales de las comillas de código en TREE.md. Se rectifica el generador, no se excluye el árbol del auditor; se exige un bloque literal de código, catálogo completo y ausencia de HTTP espurio en la generación. Las otras 18 ocurrencias correspondían a respuestas HTTP 403 o 429 de servidores externos; deben conservarse y contrastarse, no declararse resueltas.

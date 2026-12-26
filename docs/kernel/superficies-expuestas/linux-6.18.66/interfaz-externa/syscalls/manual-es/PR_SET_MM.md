@@ -90,3 +90,9 @@ Antes de Linux 3.10, esta función solo estaba disponible si el núcleo se habí
 ## Véase también
 
 `prctl(2)`, `PR_SET_MM_START_CODE(2const)`, `PR_SET_MM_END_CODE(2const)`, `PR_SET_MM_START_DATA(2const)`, `PR_SET_MM_END_DATA(2const)`, `PR_SET_MM_START_STACK(2const)`, `PR_SET_MM_START_BRK(2const)`, `PR_SET_MM_BRK(2const)`, `PR_SET_MM_ARG_START(2const)`, `PR_SET_MM_ARG_END(2const)`, `PR_SET_MM_ENV_START(2const)`, `PR_SET_MM_ENV_END(2const)`, `PR_SET_MM_EXE_FILE(2const)`, `PR_SET_MM_MAP(2const)`, `PR_SET_MM_MAP_SIZE(2const)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

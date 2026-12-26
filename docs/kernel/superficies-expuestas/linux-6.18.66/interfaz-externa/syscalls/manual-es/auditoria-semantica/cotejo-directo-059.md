@@ -15,3 +15,9 @@ Se cotejaron 10 apartados, 2 subapartados, 3 bloques literales, 3 indicadores y 
 En el entorno Linux 6.18.64, GCC aceptó con `-Wall -fsyntax-only` la estructura histórica y el prototipo reconstruido. El preprocesador confirmó la presencia de las constantes de ambas llamadas y de los tres indicadores en las cabeceras locales. No se invocaron las llamadas ni se cargaron módulos.
 
 Los 58 manifiestos anteriores contienen 437 páginas distintas. Se conservaron el original, la autoría y la licencia. Quedan pendientes la revisión humana y las pruebas en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

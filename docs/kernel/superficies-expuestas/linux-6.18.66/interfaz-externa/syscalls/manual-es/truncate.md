@@ -182,3 +182,9 @@ Un error de archivo de cabecera en glibc 2.12 significaba que el valor mínimo d
 ## Véase también
 
 `truncate(1)`, `open(2)`, `stat(2)`, `path_resolution(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

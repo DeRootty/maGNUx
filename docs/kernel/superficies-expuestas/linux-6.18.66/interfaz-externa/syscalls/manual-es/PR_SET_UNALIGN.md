@@ -80,3 +80,9 @@ Sólo en:
 ## Véase también
 
 `prctl(2)`, `PR_GET_UNALIGN(2const)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

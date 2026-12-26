@@ -94,3 +94,9 @@ Vea `timer_create(2)`.
 ## Véase también
 
 `timer_create(2)`, `timer_getoverrun(2)`, `timespec(3)`, `time(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

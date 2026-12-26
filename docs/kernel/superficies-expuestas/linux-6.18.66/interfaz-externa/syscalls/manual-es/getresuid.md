@@ -55,3 +55,9 @@ Las llamadas al sistema originales `getresuid()` y `getresgid()` de Linux solo a
 ## Véase también
 
 `getuid(2)`, `setresuid(2)`, `setreuid(2)`, `setuid(2)`, `credentials(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

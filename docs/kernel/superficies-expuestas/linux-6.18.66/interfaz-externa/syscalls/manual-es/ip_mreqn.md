@@ -69,3 +69,9 @@ struct ip_mreq {
 ## Véase también
 
 `IP_ADD_MEMBERSHIP(2const)`, `IP_DROP_MEMBERSHIP(2const)`, `IP_MULTICAST_IF(2const)`, `ip(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

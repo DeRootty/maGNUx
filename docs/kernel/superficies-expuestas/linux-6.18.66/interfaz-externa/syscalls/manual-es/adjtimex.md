@@ -262,3 +262,9 @@ El núcleo procesa los ajustes de segundo intercalar solicitados con `STA_INS` y
 `clock_gettime(2)`, `clock_settime(2)`, `settimeofday(2)`, `adjtime(3)`, `ntp_gettime(3)`, `capabilities(7)`, `time(7)`, `adjtimex(8)`, `hwclock(8)`
 
 [NTP "Kernel Application Program Interface"](http://www.slac.stanford.edu/comp/unix/package/rtems/src/ssrlApps/ntpNanoclock/api.htm)
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

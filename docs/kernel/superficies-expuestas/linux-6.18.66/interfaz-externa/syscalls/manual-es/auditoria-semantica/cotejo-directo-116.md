@@ -21,3 +21,9 @@ Se cotejaron los siete apartados del original (`NAME`, `SYNOPSIS`, `DESCRIPTION`
 | Traducción revisada | `62d701f0ee7814a5c981c308fa71470e75f00cc8` | `23e86e21e1714bdf41b6bf3965afe07f4a2548195728127cf54eb7878b2fe1a8` |
 
 Se contrastó el inventario de los 115 manifiestos anteriores: sus 497 entradas corresponden a páginas únicas y ninguna corresponde a ioctl_kd(2). Se conservaron el roff, la autoría, la licencia, los comentarios históricos y las evidencias del cribado parcial. Esta fase es documental. Quedan pendientes la revisión humana, la comprobación frente al código del núcleo y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

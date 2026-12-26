@@ -91,3 +91,9 @@ main(void)
 ## Véase también
 
 dup(2), fcntl(2), kcmp(2), open(2).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md) · [Índice de sección](../README.md)
+
+<!-- magnux:navigation:end -->

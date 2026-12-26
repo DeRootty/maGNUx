@@ -62,3 +62,9 @@ Linux 3.5.
 `prctl(2)`, `PR_GET_NO_NEW_PRIVS(2const)`, `seccomp(2)`
 
 Para más información, consulte el archivo fuente del núcleo `Documentation/userspace-api/no_new_privs.rst`.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

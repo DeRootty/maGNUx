@@ -62,3 +62,9 @@ Linux 2.6.2.
 ## Véase también
 
 `SOL_SOCKET(2const)`, `setsockopt(2)`, `socket(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -91,3 +91,9 @@ Linux 2.6.17, glibc 2.5.
 ## Véase también
 
 `splice(2)`, `tee(2)`, `pipe(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

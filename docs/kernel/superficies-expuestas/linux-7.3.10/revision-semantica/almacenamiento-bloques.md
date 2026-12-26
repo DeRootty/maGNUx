@@ -56,3 +56,9 @@ Comprobar informes V1 y V2 con ambas opciones de caché, descriptores, retornos 
 ## Continuación: lote 014
 
 [URING_CMD y NVMe](io-uring-cmd-nvme.md) conserva distinción de tipo/ordinal/estructura. [ublk control](ublk-control.md), [batch](ublk-batch.md) y [memoria e integridad](ublk-datos.md) documentan un protocolo independiente de bloques con seis comandos nuevos y nuevos flags negociables. No se extrapola BLOCK_URING_CMD_ZONE_RESET_ALL a los cmd_op de dichos controladores.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -27,3 +27,9 @@ Se creó con `memfd_create()` un archivo de memoria de 4096 bytes y se mapeó co
 | Traducción revisada | `13f9ab3b45af41561194abf4de9eb213706b079b` | `3dd646cea8b8ee005706aaae350e2debd3e39337211a177ca91a3c48f86d6d0f` |
 
 Se han conservado los originales, los comentarios históricos, la autoría y las licencias. Quedan pendientes la revisión humana y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

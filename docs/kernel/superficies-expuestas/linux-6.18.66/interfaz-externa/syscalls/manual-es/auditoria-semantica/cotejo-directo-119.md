@@ -25,3 +25,9 @@ Se cotejaron los doce apartados (`NAME`, `LIBRARY`, `SYNOPSIS`, `DESCRIPTION`, `
 Los 118 manifiestos anteriores contenían 500 entradas únicas. Con la presente entrada, las 501 páginas del índice se corresponden uno a uno con las entradas de los 119 manifiestos. Las 494 páginas registradas en metadatos tienen cotejo directo y sus huellas de fuente y traducción coinciden con las de los manifiestos correspondientes. Las siete traducciones previas (fork, execve, wait, kill, ioctl, mount, reboot) no se duplican ni se incorporan artificialmente a los metadatos de las 494 páginas nuevas: su evidencia permanece en los manifiestos correspondientes.
 
 Se conservan el roff, autoría, licencia, comentarios históricos y las evidencias del [cotejo parcial](perf_event_open-parcial.md) y del cribado automático previo. No se confunde el número de páginas documentales con el número de interfaces del kernel ni con la validación del ABI en Linux 6.18.66. La cobertura documental está completa; quedan pendientes la revisión humana, la comprobación frente al código del núcleo y la validación en ejecución.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

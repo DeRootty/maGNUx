@@ -104,3 +104,9 @@ Véase `userfaultfd(2)`.
 `ioctl(2)`, `ioctl_userfaultfd(2)`, `UFFDIO_UNREGISTER(2const)`, `userfaultfd(2)`
 
 `linux.git/Documentation/admin-guide/mm/userfaultfd.rst`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

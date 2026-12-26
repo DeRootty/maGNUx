@@ -639,3 +639,8 @@ Espera y obtiene estados de hijos: waitpid selecciona por PID/grupo; wait4 añad
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:1153`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L1153) — `asmlinkage long sys_waitpid(pid_t pid, int __user *stat_addr, int options);`.
 - **[Traducción de la página completa](manual-es/wait.md)**.
 
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

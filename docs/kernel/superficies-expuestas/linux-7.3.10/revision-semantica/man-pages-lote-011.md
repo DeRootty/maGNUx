@@ -35,3 +35,9 @@
 - [Cancelación y finalización](io-uring-cancelacion.md): poll, epoll_wait, futex, close e ioctl son contratos relacionados, no sustituyen ASYNC_CANCEL, MSG_RING o URING_CMD.
 
 La laguna nominal de io_uring_setup, io_uring_enter e io_uring_register en las fichas seleccionadas ya se registró en el lote 004. No se declaran cubiertas mediante sinónimos de syscalls ordinarias. Tampoco se incorporan traducciones nuevas de liburing ni se afirma que la versión de man-pages coincida con una versión de kernel. Las adendas se vinculan al registro diferencial; falta revisar el texto inglés actualizado y su traducción donde corresponda. Mantener el corpus histórico intacto.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

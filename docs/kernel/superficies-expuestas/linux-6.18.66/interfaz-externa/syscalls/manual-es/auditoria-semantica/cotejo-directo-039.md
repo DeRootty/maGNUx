@@ -19,3 +19,9 @@ Se cotejaron los 11 apartados y los 4 bloques literales.
 Los cuatro ejemplos se verificaron contra el roff normalizando el formato de las órdenes y los espacios. Se conserva la referencia histórica a CFQ en Linux 2.6.17. El original deja abierta la interpretación de who igual a cero para IOPRIO_WHO_USER. No se modificaron montajes ni planificadores.
 
 Se conservaron los originales, comentarios, atribuciones y licencias. Los 38 manifiestos anteriores contienen 409 páginas distintas y ninguna coincide con este lote. Quedan pendientes la revisión humana y las pruebas de ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

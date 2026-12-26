@@ -16,3 +16,9 @@ Se cotejaron los apartados completos de Linux man-pages 6.20 directamente en rof
 ## Reservas sobre la fuente
 
 En set_thread_area se señala que el original agrupa m68k, MIPS y C-SKY al explicar la recuperación del puntero, aunque solo enumera get_thread_area para m68k y x86. En arch_prctl se conserva el retorno específico de ARCH_GET_CPUID junto a la regla general. También se mantienen las menciones a x86 y x86-64 de la descripción y el alcance más restringido de las notas, sin resolver la diferencia por inferencia.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

@@ -183,3 +183,9 @@ Antes de Linux 3.14 no se comprobaba si `event_f_flags` contenía indicadores no
 ## Véase también
 
 `fanotify_mark(2)`, `fanotify(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

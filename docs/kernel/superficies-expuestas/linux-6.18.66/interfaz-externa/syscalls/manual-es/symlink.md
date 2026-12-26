@@ -188,3 +188,9 @@ Eliminar el nombre al que hace referencia un enlace simbólico eliminará el arc
 ## Véase también
 
 `ln(1)`, `namei(1)`, `lchown(2)`, `link(2)`, `lstat(2)`, `open(2)`, `readlink(2)`, `rename(2)`, `unlink(2)`, `path_resolution(7)`, `symlink(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

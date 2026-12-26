@@ -254,3 +254,9 @@ mntfd3 = open_tree_attr(mntfd1, "", OPEN_TREE_CLONE,
 ## Véase también
 
 `fsconfig(2)`, `fsmount(2)`, `fsopen(2)`, `fspick(2)`, `mount(2)`, `mount_setattr(2)`, `move_mount(2)`, `mount_namespaces(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

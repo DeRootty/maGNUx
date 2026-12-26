@@ -72,3 +72,9 @@ Para modificar los indicadores de inodo de un archivo con `FS_IOC_SETFLAGS`, el 
 ## Véase también
 
 `ioctl(2)`, `chattr(1)`, `lsattr(1)`, `mount(2)`, `btrfs(5)`, `ext4(5)`, `xfs(5)`, `xattr(7)`, `mount(8)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

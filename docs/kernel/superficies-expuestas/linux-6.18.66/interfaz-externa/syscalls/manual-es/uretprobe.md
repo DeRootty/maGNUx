@@ -51,3 +51,9 @@ Linux 6.11.
 ## Advertencias
 
 `uretprobe()` existe solamente para permitir la invocación de consumidores de uprobe de retorno. Nunca debe invocarse directamente.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

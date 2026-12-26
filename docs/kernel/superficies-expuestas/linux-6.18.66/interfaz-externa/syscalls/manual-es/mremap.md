@@ -131,3 +131,9 @@ Antes de Linux 4.14, si `old_size` era cero y `old_address` hacía referencia a 
 `brk(2)`, `getpagesize(2)`, `getrlimit(2)`, `mlock(2)`, `mmap(2)`, `sbrk(2)`, `malloc(3)`, `realloc(3)`
 
 Para más información sobre la memoria paginada, consulte su manual de sistemas operativos preferido. Algunos ejemplos son *Modern Operating Systems*, de Andrew S. Tanenbaum, *Inside Linux*, de Randolph Bentson, y *The Design of the UNIX Operating System*, de Maurice J. Bach.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

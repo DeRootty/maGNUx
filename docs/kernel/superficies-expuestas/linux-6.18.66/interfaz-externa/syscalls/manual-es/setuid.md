@@ -87,3 +87,9 @@ Si `uid` difiere del UID efectivo anterior, se impedirá al proceso generar volc
 ## Véase también
 
 `getuid(2)`, `seteuid(2)`, `setfsuid(2)`, `setreuid(2)`, `capabilities(7)`, `credentials(7)`, `user_namespaces(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

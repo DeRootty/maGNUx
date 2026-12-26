@@ -1551,5 +1551,8 @@ Lee o escribe usando un vector de búferes, respectivamente.
 - **Declaración fuente (no API C de usuario):** [`include/linux/syscalls.h:492`](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/syscalls.h#L492) — `asmlinkage long sys_writev(unsigned long fd, const struct iovec __user *vec, unsigned long vlen);`.
 - **[Manual completo en castellano (borrador automático)](manual-es/readv.md)**.
 
+<!-- magnux:navigation:start -->
 
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
 
+<!-- magnux:navigation:end -->

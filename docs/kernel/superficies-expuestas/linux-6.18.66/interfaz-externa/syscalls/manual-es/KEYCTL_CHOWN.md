@@ -62,3 +62,9 @@ Linux 2.6.10.
 ## Véase también
 
 `keyctl(2)`, `keyctl_chown(3)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

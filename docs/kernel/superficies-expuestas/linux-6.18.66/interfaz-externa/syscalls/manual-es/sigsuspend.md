@@ -79,3 +79,9 @@ Vea `sigsetops(3)` para más detalles sobre la manipulación de conjuntos de se�
 ## Véase también
 
 `kill(2)`, `pause(2)`, `sigaction(2)`, `signal(2)`, `sigprocmask(2)`, `sigwaitinfo(2)`, `sigsetops(3)`, `sigwait(3)`, `signal(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

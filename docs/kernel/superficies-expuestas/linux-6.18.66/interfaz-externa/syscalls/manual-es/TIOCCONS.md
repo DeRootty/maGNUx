@@ -56,3 +56,9 @@ Antes de Linux 2.6.10, cualquiera podía hacerlo siempre que la salida aún no e
 ## Véase también
 
 `ioctl(2)`, `ioctl_tty(2)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

@@ -23,3 +23,9 @@ Un programa en C compilado con GCC invocó la interfaz del núcleo mediante sysc
 | Descriptor no válido en el primer bloque | −1 con EBADF |
 
 No se probaron libaio ni los indicadores opcionales. Los 59 manifiestos anteriores contienen 438 páginas distintas. Se conservaron el original, la autoría y la licencia. Quedan pendientes la revisión humana y las pruebas en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

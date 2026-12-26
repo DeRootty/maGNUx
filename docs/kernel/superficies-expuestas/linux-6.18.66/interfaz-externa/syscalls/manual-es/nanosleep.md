@@ -98,3 +98,9 @@ En Linux 2.4, si `nanosleep()` es detenido por una señal (por ejemplo, `SIGTSTP
 ## Véase también
 
 `clock_nanosleep(2)`, `restart_syscall(2)`, `sched_setscheduler(2)`, `timer_create(2)`, `sleep(3)`, `timespec(3)`, `usleep(3)`, `time(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

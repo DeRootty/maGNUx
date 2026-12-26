@@ -71,3 +71,9 @@ Ni libc ni glibc ofrecen soporte para esta llamada. No hay forma de determinar e
 ## Véase también
 
 `proc(5)`, `sysfs(5)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

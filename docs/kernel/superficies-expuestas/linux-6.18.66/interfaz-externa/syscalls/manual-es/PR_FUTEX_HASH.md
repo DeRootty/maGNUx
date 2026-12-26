@@ -56,3 +56,9 @@ Linux 6.17.
 ## Véase también
 
 `prctl(2)`, `futex(2)`, `PR_FUTEX_HASH_GET_SLOTS(2const)`, `PR_FUTEX_HASH_SET_SLOTS(2const)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

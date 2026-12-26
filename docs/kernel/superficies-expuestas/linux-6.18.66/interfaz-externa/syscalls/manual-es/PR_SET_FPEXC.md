@@ -92,3 +92,9 @@ Linux 2.4.21, 2.5.32. (PowerPC)
 ## Véase también
 
 `prctl(2)`, `PR_GET_FPEXC(2const)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

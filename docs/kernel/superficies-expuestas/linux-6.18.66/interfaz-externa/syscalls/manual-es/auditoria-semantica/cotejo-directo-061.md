@@ -17,3 +17,9 @@ En el entorno Linux 6.18.64, GCC aceptó con `-Wall -fsyntax-only` una inicializ
 En `/usr/include/linux/kexec.h`, los campos `buf` y `mem` son de tipo `const void *` y las longitudes son de tipo `__kernel_size_t`. El manual muestra `void *` y `size_t`. El bloque publicado conserva la forma del original. No se invocaron las llamadas ni se reinició el sistema.
 
 Los 60 manifiestos anteriores contienen 439 páginas distintas. Se conservaron el original, la autoría y la licencia. Quedan pendientes la revisión humana y las pruebas en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

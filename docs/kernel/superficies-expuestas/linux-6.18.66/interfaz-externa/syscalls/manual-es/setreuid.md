@@ -104,3 +104,9 @@ En el kernel, los identificadores de usuario y grupo son atributos de cada hilo.
 ## Véase también
 
 `getgid(2)`, `getuid(2)`, `seteuid(2)`, `setgid(2)`, `setresuid(2)`, `setuid(2)`, `capabilities(7)`, `credentials(7)`, `user_namespaces(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

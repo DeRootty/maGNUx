@@ -19,3 +19,9 @@ Se cotejaron los once apartados del original (`NAME`, `LIBRARY`, `SYNOPSIS`, `DE
 | Traducción revisada | `22cf4b59d2bd7610d7d457ff5e43a8289d94176e` | `de621cdb6ec4be4184b46023cccba69f35e960b98b6ac586b5852a3c01e623f7` |
 
 Se contrastaron los 82 manifiestos anteriores: sus 464 entradas corresponden a páginas únicas y ninguna corresponde a sched_setattr(2). Se conservaron los originales roff, autoría, licencia y comentarios históricos. Esta fase es documental. Quedan pendientes la revisión humana, la comprobación frente al código del núcleo y la validación en ejecución en Linux 6.18.66.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../../README.md) · [Índice de sección](README.md)
+
+<!-- magnux:navigation:end -->

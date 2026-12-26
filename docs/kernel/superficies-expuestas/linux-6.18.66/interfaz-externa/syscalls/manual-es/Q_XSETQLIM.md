@@ -66,3 +66,9 @@ Linux.
 ## Véase también
 
 `quotactl(2)`, `quotactl_fd(2)`, `fs_disk_quota(2type)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

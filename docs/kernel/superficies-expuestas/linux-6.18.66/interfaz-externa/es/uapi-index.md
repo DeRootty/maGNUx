@@ -56,3 +56,9 @@ Aunque gran parte de la API del kernel para el espacio de usuario está document
 ## Índices
 
 Solo en la compilación HTML como subproyecto: índice general (la referencia Sphinx original es `genindex`).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

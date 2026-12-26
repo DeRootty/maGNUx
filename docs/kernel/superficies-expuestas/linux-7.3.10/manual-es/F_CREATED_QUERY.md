@@ -86,3 +86,9 @@ main(int argc, char *argv[])
 ## Véase también
 
 creat(2), fcntl(2), open(2).
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md) · [Índice de sección](../README.md)
+
+<!-- magnux:navigation:end -->

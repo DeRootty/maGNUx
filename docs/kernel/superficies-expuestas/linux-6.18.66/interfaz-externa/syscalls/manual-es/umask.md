@@ -81,3 +81,9 @@ La umask también afecta a los permisos asignados a los objetos IPC POSIX (`mq_o
 ## Véase también
 
 `chmod(2)`, `mkdir(2)`, `open(2)`, `stat(2)`, `acl(5)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

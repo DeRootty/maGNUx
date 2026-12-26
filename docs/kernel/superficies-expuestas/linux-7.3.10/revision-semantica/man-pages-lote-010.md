@@ -36,3 +36,9 @@ Fuente: [manifestación de las 501 páginas originales](../man-pages.json) y [m�
 **Resultado:** 7 idénticas, 10 modificadas pero normalizadas idénticas, 7 requieren revisión del contenido. Según el manifiesto sin cambios de licencia ni de atribución detectados en estas páginas modificadas. El cribado no es una traducción nueva frase a frase. Execve y execveat son ejemplos de que un manual idéntico o editorialmente distinto no acredita ausencia de cambios semánticos del kernel.
 
 Se requiere revisión temática más allá de sección 2 (auxv, elf, proc, getauxval, binfmt_misc e interfaces de control, BPF, core y sysctl). La guía kernel de binfmt_misc se contrastó directamente en la ficha [registro](binfmt-misc.md), [BPF](binfmt-misc-bpf.md) e [identidad](exec-identidad.md). No se afirma que la selección nominal cubra todas las interfaces observables ni que todas las adendas del corpus 6.21 estén terminadas.
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

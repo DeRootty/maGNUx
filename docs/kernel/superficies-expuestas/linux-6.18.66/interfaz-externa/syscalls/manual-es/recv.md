@@ -294,3 +294,9 @@ En `getaddrinfo(3)` se muestra un ejemplo del uso de `recvfrom()`.
 ## Véase también
 
 `fcntl(2)`, `getsockopt(2)`, `read(2)`, `recvmmsg(2)`, `select(2)`, `shutdown(2)`, `socket(2)`, `cmsg(3)`, `sockatmark(3)`, `ip(7)`, `ipv6(7)`, `socket(7)`, `tcp(7)`, `udp(7)`, `unix(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

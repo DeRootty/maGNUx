@@ -73,3 +73,9 @@ Entre Linux 2.6.13 y Linux 2.6.17 se permitía además `2L`, que hacía que cual
 ## Véase también
 
 `prctl(2)`, `PR_SET_DUMPABLE(2const)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->

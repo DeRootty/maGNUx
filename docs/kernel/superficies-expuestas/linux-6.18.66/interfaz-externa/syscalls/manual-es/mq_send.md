@@ -98,3 +98,9 @@ En Linux, `mq_timedsend()` es una llamada al sistema y `mq_send()` es una funci�
 ## Véase también
 
 `mq_close(3)`, `mq_getattr(3)`, `mq_notify(3)`, `mq_open(3)`, `mq_receive(3)`, `mq_unlink(3)`, `timespec(3)`, `mq_overview(7)`, `time(7)`
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../../../README.md)
+
+<!-- magnux:navigation:end -->
