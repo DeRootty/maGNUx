@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 1936 entradas: 1820 archivos, 116 directorios y 0 submódulos. 1080 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `c5a578d52da05a80a959e97961928d60f181582400123acb3906d54da2c3ecbb`.
+**Inventario generado de las rutas versionadas.** 1942 entradas: 1826 archivos, 116 directorios y 0 submódulos. 1085 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `07c442ed7090dd326017edda8d5f61802638ab0530c898d5137de46e8acbd55f`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1545,6 +1545,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── elf-coredump.md
 │   │       │   │   ├── exec-identidad.md
 │   │       │   │   ├── f2fs-alias.md
+│   │       │   │   ├── fadvise-vfs.md
 │   │       │   │   ├── fuse.md
 │   │       │   │   ├── io-uring-archivos-fijos.md
 │   │       │   │   ├── io-uring-bucle-bpf.md
@@ -1578,6 +1579,9 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-012.json
 │   │       │   │   ├── lote-013.json
 │   │       │   │   ├── lote-014.json
+│   │       │   │   ├── lote-015.json
+│   │       │   │   ├── madvise-efectos.md
+│   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── man-pages-lote-002.md
 │   │       │   │   ├── man-pages-lote-003.md
 │   │       │   │   ├── man-pages-lote-005.md
@@ -1590,6 +1594,8 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-012.md
 │   │       │   │   ├── man-pages-lote-013.md
 │   │       │   │   ├── man-pages-lote-014.md
+│   │       │   │   ├── man-pages-lote-015.md
+│   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── memoria.md
 │   │       │   │   ├── montajes.md
 │   │       │   │   ├── namespaces-visibilidad.md
@@ -2848,6 +2854,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [elf-coredump.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/elf-coredump.md)
 - [exec-identidad.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/exec-identidad.md)
 - [f2fs-alias.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/f2fs-alias.md)
+- [fadvise-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/fadvise-vfs.md)
 - [fuse.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/fuse.md)
 - [io-uring-archivos-fijos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/io-uring-archivos-fijos.md)
 - [io-uring-bucle-bpf.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/io-uring-bucle-bpf.md)
@@ -2867,6 +2874,8 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [io-uring-zcrx.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/io-uring-zcrx.md)
 - [io-uring.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/io-uring.md)
 - [landlock.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/landlock.md)
+- [madvise-efectos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/madvise-efectos.md)
+- [madvise-validacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/madvise-validacion.md)
 - [man-pages-lote-002.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-002.md)
 - [man-pages-lote-003.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-003.md)
 - [man-pages-lote-005.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-005.md)
@@ -2879,6 +2888,8 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-012.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-012.md)
 - [man-pages-lote-013.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-013.md)
 - [man-pages-lote-014.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-014.md)
+- [man-pages-lote-015.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-015.md)
+- [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memoria.md)
 - [montajes.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/montajes.md)
 - [namespaces-visibilidad.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/namespaces-visibilidad.md)

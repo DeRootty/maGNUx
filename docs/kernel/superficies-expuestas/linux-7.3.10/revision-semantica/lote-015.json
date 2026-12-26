@@ -1,0 +1,615 @@
+{
+  "lote": "015",
+  "fecha": "2026-12-26",
+  "base": {
+    "version": "6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+  },
+  "destino": {
+    "version": "7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "estado": "cotejo-estatico-focalizado",
+  "fuentes": [
+    {
+      "path": "include/linux/leafops.h",
+      "base_blob": null,
+      "target_blob": "4c1476ae323435778ebf4af83b60cd3e00178603"
+    },
+    {
+      "path": "include/linux/mm.h",
+      "base_blob": "bc5771e26e1db736e201f3b8c295194b435cfdc2",
+      "target_blob": "8f55e9abc91e60c2572643ff8daf1b33e4d99788"
+    },
+    {
+      "path": "include/linux/mm_types.h",
+      "base_blob": "74ecc8f04d295494deb0472f3cfbbbf2bb9a1340",
+      "target_blob": "3f2a7a0d3470b460be606054ef0e25db6e7c83fe"
+    },
+    {
+      "path": "include/linux/pagemap.h",
+      "base_blob": "e16576e3763a18e147d21211a6c77f28f6c5fbd4",
+      "target_blob": "0adfa6605653db23c9b325758271421e0e1a29bd"
+    },
+    {
+      "path": "include/linux/swapops.h",
+      "base_blob": "1966b4890d469e5c92f978a17e9bc45f75123865",
+      "target_blob": "e7d0d529f3e0f9823cd16649e2de466ee1555172"
+    },
+    {
+      "path": "include/uapi/asm-generic/mman-common.h",
+      "base_blob": "ef1c27fa3c570fa4ff06fc6f742914925f8b02c8",
+      "target_blob": "ef1c27fa3c570fa4ff06fc6f742914925f8b02c8"
+    },
+    {
+      "path": "include/uapi/asm-generic/mman.h",
+      "base_blob": "5e3d61ddbd8c12cda03a48cb79bbe5b70ad3f77b",
+      "target_blob": "5e3d61ddbd8c12cda03a48cb79bbe5b70ad3f77b"
+    },
+    {
+      "path": "include/uapi/linux/fadvise.h",
+      "base_blob": "0862b87434c2b5ab15ca419883759c1d866b5ef3",
+      "target_blob": "0862b87434c2b5ab15ca419883759c1d866b5ef3"
+    },
+    {
+      "path": "include/uapi/linux/mman.h",
+      "base_blob": "e89d00528f2fb4de695e7fc163b3f7aadc53f72f",
+      "target_blob": "e89d00528f2fb4de695e7fc163b3f7aadc53f72f"
+    },
+    {
+      "path": "io_uring/advise.c",
+      "base_blob": "0073f74e3658c527af43f240d039c7462b3347b7",
+      "target_blob": "0073f74e3658c527af43f240d039c7462b3347b7"
+    },
+    {
+      "path": "mm/fadvise.c",
+      "base_blob": "588fe76c5a142ef982c77be0def7c33ca785db8a",
+      "target_blob": "b63fe21416ff21f305a6010520db0f074bbeb10b"
+    },
+    {
+      "path": "mm/filemap.c",
+      "base_blob": "ee6594e6914561bf31c13fd2a05176d081086af6",
+      "target_blob": "398bbdb1683b8c5b3b15c756fb7a5b6f72f1a456"
+    },
+    {
+      "path": "mm/huge_memory.c",
+      "base_blob": "b1a63681412dd5d0e8eef80a9c43bbd423daeebb",
+      "target_blob": "15946bc5b14271cf52e081d5fddcfd6a610ad7a7"
+    },
+    {
+      "path": "mm/internal.h",
+      "base_blob": "7504592042b236757068299e0bda6e147303441a",
+      "target_blob": "62dd480fcc5022898f66912b1e621cf946680939"
+    },
+    {
+      "path": "mm/madvise.c",
+      "base_blob": "c500f1cbd498726b1188eae964a94b2b13332cb2",
+      "target_blob": "302bf7fbd495faed566de2c76c00de3120efe255"
+    },
+    {
+      "path": "mm/memory.c",
+      "base_blob": "2dc764e898fac9c788226e36e5ac1fbaeceb937a",
+      "target_blob": "082cbf84443724d0958a56874ccfd164aeea2782"
+    },
+    {
+      "path": "mm/mincore.c",
+      "base_blob": "2cf2667bca7e53e71d5e8ffda3e04c4277311ce4",
+      "target_blob": "ff4ac8281768371603994c7a7e8493619884548b"
+    },
+    {
+      "path": "mm/mlock.c",
+      "base_blob": "20061dd2815020cb036bae2f1023749278f38b8b",
+      "target_blob": "d88683ca2a6fe56265d03bd08213afae6e0384e2"
+    },
+    {
+      "path": "mm/mmap.c",
+      "base_blob": "9bf16cc92f18532c3c53ac47e16d612aa9c1ce6b",
+      "target_blob": "6f22cd76be4f38a287fc6ab975dc8bdf6edeee98"
+    },
+    {
+      "path": "mm/mprotect.c",
+      "base_blob": "fa818cd582018aa3f7bc1b9178cd48c28c69ea26",
+      "target_blob": "e923a3bf4f6801eb872fd4413a1605e2b0e07a4d"
+    },
+    {
+      "path": "mm/mremap.c",
+      "base_blob": "8ac23a56e210e85bb6b28e9eca39e16e8ef49548",
+      "target_blob": "23498d0783c432595f84cc4883494ce3e9ee05c5"
+    },
+    {
+      "path": "mm/mseal.c",
+      "base_blob": "3d2f06046e90b3c106fa7360c9a9334cae5a3492",
+      "target_blob": "7a8ac66dc215f3f748f9dded2cdfcaf52da0606e"
+    },
+    {
+      "path": "mm/msync.c",
+      "base_blob": "ac4c9bfea2e7faff18c3cf3bd8b74766cdbee166",
+      "target_blob": "90b491a27a14bc2c59e1da389588a088b33885aa"
+    },
+    {
+      "path": "mm/nommu.c",
+      "base_blob": "be977f0dd0c1021d1eccea3ddf30fcb08b2d7954",
+      "target_blob": "6e0f9c7da2364beffad72bb3a68233206de06f50"
+    },
+    {
+      "path": "mm/pagewalk.c",
+      "base_blob": "47befc414adcb02541e2db976116aaa1ac90d651",
+      "target_blob": "cc07fcf50e87b38dee5dbcf15e14b3b7c2595913"
+    },
+    {
+      "path": "mm/vma.c",
+      "base_blob": "d4146631eb3fe06c1d83a9009cd185d27eec5bb4",
+      "target_blob": "7fc18f0732f9555b57847fc464667f94109a0978"
+    }
+  ],
+  "control_fuentes": {
+    "rutas": 26,
+    "blobs_recuperados": 51,
+    "identicos": 5,
+    "modificados": 20,
+    "incorporados": 1,
+    "metodo": "Blob Git calculado del contenido obtenido por revisión y contrastado con los árboles Git exactos; ausencia comprobada por ls-tree. No firma criptográfica."
+  },
+  "contratos": [
+    {
+      "id": "L015-A",
+      "descripcion": "process_madvise valida consejo antes de recorrido; vector vacío inválido",
+      "ficha": "madvise-validacion.md",
+      "estado": "cambio-de-validación-confirmado",
+      "fuentes": [
+        "mm/madvise.c",
+        "include/uapi/asm-generic/mman-common.h"
+      ]
+    },
+    {
+      "id": "L015-B",
+      "descripcion": "autoridad, lista remota, prefijo consumido y huecos",
+      "ficha": "madvise-validacion.md",
+      "estado": "equivalencia-localizada-y-límites",
+      "fuentes": [
+        "mm/madvise.c"
+      ]
+    },
+    {
+      "id": "L015-C",
+      "descripcion": "DOFORK rechaza VM_SPECIAL en lugar de VM_IO",
+      "ficha": "madvise-validacion.md",
+      "estado": "cambio-de-admisión-confirmado",
+      "fuentes": [
+        "mm/madvise.c",
+        "include/linux/mm.h"
+      ]
+    },
+    {
+      "id": "L015-D",
+      "descripcion": "adaptador IORING_OP_MADVISE idéntico, depende de do_madvise",
+      "ficha": "madvise-validacion.md",
+      "estado": "identidad-blob-dependencia-semantica",
+      "fuentes": [
+        "io_uring/advise.c",
+        "mm/madvise.c"
+      ]
+    },
+    {
+      "id": "L015-E",
+      "descripcion": "guardas intentan bloqueo por VMA; condiciones y fallback",
+      "ficha": "madvise-efectos.md",
+      "estado": "cambio-de-concurrencia",
+      "fuentes": [
+        "mm/madvise.c",
+        "mm/pagewalk.c",
+        "mm/memory.c"
+      ]
+    },
+    {
+      "id": "L015-F",
+      "descripcion": "COLD/PAGEOUT: filtro folios PMD y zone-device",
+      "ficha": "madvise-efectos.md",
+      "estado": "cambio-de-elegibilidad",
+      "fuentes": [
+        "mm/madvise.c",
+        "mm/memory.c"
+      ]
+    },
+    {
+      "id": "L015-G",
+      "descripcion": "FREE: elegibilidad THP completa y parcial; swap y folios",
+      "ficha": "madvise-efectos.md",
+      "estado": "cambio-de-elegibilidad-y-dependencias-pendientes",
+      "fuentes": [
+        "mm/madvise.c",
+        "mm/huge_memory.c",
+        "include/linux/leafops.h",
+        "include/linux/swapops.h"
+      ]
+    },
+    {
+      "id": "L015-H",
+      "descripcion": "DONTNEED mantiene descarte COW en helper; REMOVE/WILLNEED offset",
+      "ficha": "madvise-efectos.md",
+      "estado": "equivalencia-localizada-de-convención",
+      "fuentes": [
+        "mm/madvise.c",
+        "mm/memory.c",
+        "mm/internal.h",
+        "include/linux/mm.h"
+      ]
+    },
+    {
+      "id": "L015-I",
+      "descripcion": "FADVISE genérico: offset negativo EINVAL; callback VFS y anillo",
+      "ficha": "fadvise-vfs.md",
+      "estado": "cambio-de-admisión-confirmado",
+      "fuentes": [
+        "mm/fadvise.c",
+        "include/uapi/linux/fadvise.h",
+        "io_uring/advise.c"
+      ]
+    },
+    {
+      "id": "L015-J",
+      "descripcion": "DONTNEED: nuevo helper conserva WB_SYNC_NONE y rango",
+      "ficha": "fadvise-vfs.md",
+      "estado": "equivalencia-localizada-de-política",
+      "fuentes": [
+        "mm/fadvise.c",
+        "mm/filemap.c"
+      ]
+    },
+    {
+      "id": "L015-K",
+      "descripcion": "mremap: umbrales preventivos y momento de comprobación",
+      "ficha": "mapeos-mm-vfs.md",
+      "estado": "cambio-de-admisión-confirmado",
+      "fuentes": [
+        "mm/mremap.c"
+      ]
+    },
+    {
+      "id": "L015-L",
+      "descripcion": "RWP en remap/mprotect, sellos y representación VMA",
+      "ficha": "mapeos-mm-vfs.md",
+      "estado": "cambio-condicionado-y-equivalencias-localizadas",
+      "fuentes": [
+        "mm/mremap.c",
+        "mm/mprotect.c",
+        "mm/mmap.c",
+        "mm/mseal.c",
+        "mm/vma.c",
+        "include/linux/mm_types.h",
+        "include/uapi/linux/mman.h",
+        "include/uapi/asm-generic/mman.h"
+      ]
+    },
+    {
+      "id": "L015-M",
+      "descripcion": "mincore: nueva callback PUD y límites de observación",
+      "ficha": "mapeos-mm-vfs.md",
+      "estado": "cambio-de-recorrido-confirmado",
+      "fuentes": [
+        "mm/mincore.c",
+        "mm/pagewalk.c"
+      ]
+    },
+    {
+      "id": "L015-N",
+      "descripcion": "NOMMU: límite mmap y manejo de errores; msync, mlock, brk",
+      "ficha": "mapeos-mm-vfs.md",
+      "estado": "cambio-de-admisión-NOMMU-y-equivalencias-localizadas",
+      "fuentes": [
+        "mm/nommu.c",
+        "mm/mmap.c",
+        "mm/msync.c",
+        "mm/mlock.c",
+        "include/linux/pagemap.h",
+        "include/linux/mm.h"
+      ]
+    }
+  ],
+  "manual": {
+    "selection": [
+      {
+        "path": "man/man2/brk.2",
+        "translation": "brk.md",
+        "old_sha256": "2d90180f70cbe71d2c951a5ecb2310b4827af4ccdfff5929c0b603eac74c8696",
+        "new_sha256": "4426c78d0267371c2a5447783697dd46aaae860626ceb010ce0e645a08350311",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "GPL-2.0-or-later"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/fallocate.2",
+        "translation": "fallocate.md",
+        "old_sha256": "340a69f0dbaccb634ff9981c8af57ea1306f35774de414edc3558d361f55e29e",
+        "new_sha256": "340a69f0dbaccb634ff9981c8af57ea1306f35774de414edc3558d361f55e29e",
+        "status": "identical",
+        "new_license": "GPL-2.0-only"
+      },
+      {
+        "path": "man/man2/madvise.2",
+        "translation": "madvise.md",
+        "old_sha256": "bcdd1a7aace056ac91ca843d974b33c0354134aebee23123bbdc1a41bb276269",
+        "new_sha256": "75f53930bc4a832fd2bd10a99032b49190141c291088fa8b5e464337973ba6e4",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/memfd_create.2",
+        "translation": "memfd_create.md",
+        "old_sha256": "0460566981b17925a43b01b943a5ff40d93851476dc02c0550a0daed31cc7962",
+        "new_sha256": "de92c54ee042e5e64bdea129a09331a1bd0803db55eedc57f88c41df784c9a01",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "GPL-2.0-or-later"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/mincore.2",
+        "translation": "mincore.md",
+        "old_sha256": "7f116fa8d1301257ea293d3edba257a69ab1359f4cd158646bb1c4ce0f73c040",
+        "new_sha256": "e0707181f6c12e62e12e2c9a72751151b99e45c375f7d0781695451d1aee8e23",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/mlock.2",
+        "translation": "mlock.md",
+        "old_sha256": "6e72edb4e7efe7cdda04de608e2458536ffa69954acde03d701bf34d37b94184",
+        "new_sha256": "8cc2646a46b65181ebabcdba873b4461c7e1bedba0aa26412e0756fcda83eeea",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "GPL-2.0-or-later"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/mmap.2",
+        "translation": "mmap.md",
+        "old_sha256": "8446f9f8951047c799c484662a38bcac83b57a2b25524ae308046502856969c5",
+        "new_sha256": "7bce2d74f79812712a5aa3b727215eb7339ff9681f92661ef294a1ed98855ce6",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/mmap2.2",
+        "translation": "mmap2.md",
+        "old_sha256": "796c4676824c27b251e64847d2dabb33bbbcc1ed5e80c202020cd52e6f5b2f5f",
+        "new_sha256": "796c4676824c27b251e64847d2dabb33bbbcc1ed5e80c202020cd52e6f5b2f5f",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/mprotect.2",
+        "translation": "mprotect.md",
+        "old_sha256": "1f3d731407e64134cec717734201484952b190405a975a6c660a7820218efb00",
+        "new_sha256": "3f8db0627b6cdd7d0e5c488eeee70ef56a37139374f89ccc4fcf7da3855e4a93",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/mremap.2",
+        "translation": "mremap.md",
+        "old_sha256": "92ba9596864920e47a3d6f50c64a3323e16230970cd2a72f8577729f462cbdda",
+        "new_sha256": "c11539c32f987f376f0160ac9db6936921fd698924c44f80e5d6d029eb6d30d3",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "GPL-2.0-or-later"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/msync.2",
+        "translation": "msync.md",
+        "old_sha256": "bcc4f0e32233431b7b486b1202bc6a3a123218b73eadc2588ad45c3dd071c959",
+        "new_sha256": "fc67dd83825cfedf29e2bd0e83bda98e0d2a4dac602df19be536442939981af8",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/pkey_alloc.2",
+        "translation": "pkey_alloc.md",
+        "old_sha256": "a00436d54fa2adc81f32d45391ac1056c55a151139023f68203909862c3ace3a",
+        "new_sha256": "a00436d54fa2adc81f32d45391ac1056c55a151139023f68203909862c3ace3a",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/posix_fadvise.2",
+        "translation": "posix_fadvise.md",
+        "old_sha256": "f13c0ac89b71c73d891ce7c61da6ac3339062e067a6a77474bac425dbb5d4fd2",
+        "new_sha256": "f13c0ac89b71c73d891ce7c61da6ac3339062e067a6a77474bac425dbb5d4fd2",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/process_madvise.2",
+        "translation": "process_madvise.md",
+        "old_sha256": "ea9e23ff5b5225868d932194ba3b1b783ae81930d514218a952e6401c6c3fb14",
+        "new_sha256": "ea9e23ff5b5225868d932194ba3b1b783ae81930d514218a952e6401c6c3fb14",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/readahead.2",
+        "translation": "readahead.md",
+        "old_sha256": "0e734bcba8ece20565fb30c6b88226c3ab05c0c7a8b89bd08c521657da4f85aa",
+        "new_sha256": "0e734bcba8ece20565fb30c6b88226c3ab05c0c7a8b89bd08c521657da4f85aa",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/remap_file_pages.2",
+        "translation": "remap_file_pages.md",
+        "old_sha256": "bc947bb69a0cfa48c43bba8959a973d072235a085dbeaf3825a7acb622c5c344",
+        "new_sha256": "1c5da9b2110c5b469c576aaca25f38570fb195c0d52d38f1ee2b068801615414",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/userfaultfd.2",
+        "translation": "userfaultfd.md",
+        "old_sha256": "b11b11e570081a69077914e51e8d9bc1c7fa50c30a2883d2a38539c0738203a1",
+        "new_sha256": "7226aad589bc5478c07bfb5fb46ba08ffb8574121cca197575d56504973b9a52",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      }
+    ],
+    "counts": {
+      "normalized-identical": 7,
+      "identical": 6,
+      "requires-content-review": 4
+    }
+  },
+  "limitaciones": [
+    "No compilación, ejecución, medición de rendimiento, prueba de concurrencia ni firma criptográfica de tags.",
+    "Cruce 6.20/6.21 reutiliza manifiesto; falta cotejo textual, traducción diferencial y revisión humana.",
+    "No revisión exhaustiva de swap/reclaim/THP, callbacks VFS, fsync, drivers de mmap, compat ni perfiles de arquitectura.",
+    "Contrato localizado; los 14 registros no son 14 syscalls nuevas ni porcentaje de cierre. No asignación de autoridad maGNUx."
+  ],
+  "siguiente": "016: ioctl y epoll (epoll_ctl, epoll_wait/pwait/pwait2 y dependencias de notificación); después dispositivos/FS, red, namespaces y demás interfaces; conservar pendientes de URING_CMD y pruebas."
+}

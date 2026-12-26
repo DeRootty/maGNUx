@@ -51,6 +51,8 @@
 
 - Lote 014: [URING_CMD y NVMe](revision-semantica/io-uring-cmd-nvme.md), [ublk control/descriptores](revision-semantica/ublk-control.md), [batch](revision-semantica/ublk-batch.md), [memoria e integridad](revision-semantica/ublk-datos.md), [otros consumidores](revision-semantica/io-uring-cmd-consumidores.md) y [cruce con man-pages](revision-semantica/man-pages-lote-014.md). Seis features y seis comandos nuevos ublk, stride negociado, entregas por lotes y discriminación de addr; NVMe mantiene UAPI pero cambia admisión/terminación en IOPOLL y expone diagnóstico.
 
+- Lote 015: [validación MADVISE/process_madvise](revision-semantica/madvise-validacion.md), [guardas, folios y swap](revision-semantica/madvise-efectos.md), [FADVISE y writeback](revision-semantica/fadvise-vfs.md), [mapeos MM/VFS](revision-semantica/mapeos-mm-vfs.md) y [cruce con man-pages](revision-semantica/man-pages-lote-015.md). Cambios de dominio de argumentos, umbrales de VMA y recorrido; equivalencias acotadas y pruebas pendientes. [Evidencia](revision-semantica/lote-015.json).
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.
