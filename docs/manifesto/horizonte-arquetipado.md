@@ -84,6 +84,8 @@ Hardware vivo no equivale a hardware simplemente instalado, detectado o encendid
 
 Las capacidades efectivas dependen también del kernel, los controladores, la configuración y las interfaces disponibles. Las opciones `CONFIG_*` y las pruebas de ejecución permiten estudiar la distancia entre la capacidad potencial del silicio y la capacidad realmente expuesta al sistema.
 
+Antes de construir sobre esa capacidad se necesita una referencia de su comportamiento esperado: qué reconoce el instrumento, cómo lo abstrae, qué actuaciones permite y bajo qué condiciones. No es aún una asignación de competencias de maGNUx. Esta distinción prepara la [base axiomática de idoneidad instrumental](base-axiomatica-idoneidad-instrumental.md), que se desarrolla dentro del método de investigación.
+
 Saber lo que el sistema puede hacer no basta. Importa conocer **en qué condición se encuentra su identidad** mientras actúa.
 
 ### 5. Estado: integridad y transformaciones de la identidad
@@ -191,7 +193,7 @@ Tampoco convierten Trilobytes en una cuarta soberanía: su eventual intermediaci
 
 El arquetipo permite formular preguntas antes de construir: qué identidad tendrá esta máquina; qué competencias se concederán; cuáles son sus contratos; qué capacidades materiales estarán vivas; qué estados se admitirán; qué evidencias se exigirán; y cómo se observará su continuidad.
 
-La arquitectura de estratos es una respuesta propuesta a esas preguntas. [Zalty](../../zalty/readme.md) constituye el terreno experimental donde parte de la respuesta puede confrontarse con Linux real.
+La arquitectura de estratos es una respuesta propuesta a esas preguntas. Para pasar de la maqueta a su materialización conviene precisar primero el [método de investigación](../notas/metodologia-investigacion.md) y la referencia instrumental que este desarrolla: el comportamiento esperado de la herramienta y el contraste con lo observado. [Zalty](../../zalty/readme.md) constituye el terreno experimental donde parte de la respuesta puede confrontarse con Linux real.
 
 ---
 

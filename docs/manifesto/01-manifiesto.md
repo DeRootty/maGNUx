@@ -300,7 +300,7 @@ Kernel (fundamento instrumental)
               → Trilobytes / Alfa / Userland / derusertty
 ```
 
-**Cada escalón habilita las condiciones de constitución del siguiente sin sustituir al componente que capacita su identidad ni transferirle necesariamente su propia autoridad.** Los cuatro dominios son funcionales y semióticos, no cuatro niveles de privilegios nativos de Linux ni cuatro soberanías. La secuencia expresa precedencia constitutiva, no un calendario rígido de procesos. Su realización queda pendiente de acreditación experimental. Véase la [base axiomática de idoneidad instrumental](base-axiomatica-idoneidad-instrumental.md).
+**Cada escalón habilita las condiciones de constitución del siguiente sin sustituir al componente que capacita su identidad ni transferirle necesariamente su propia autoridad.** Los cuatro dominios son funcionales y semióticos, no cuatro niveles de privilegios nativos de Linux ni cuatro soberanías. La secuencia expresa precedencia constitutiva, no un calendario rígido de procesos. Su realización queda pendiente de acreditación experimental. Para poder examinar esa realización habrá que distinguir lo que se espera de los instrumentos que se reciben (en particular, del kernel) de lo que declara la arquitectura de maGNUx. Esa cuestión se desarrolla, después del arquetipado y del método, en la [base axiomática de idoneidad instrumental](base-axiomatica-idoneidad-instrumental.md).
 
 La distinción se desarrolla en [los tres estratos](../arquitectura/03-estratos.md) y [el inicio estratificado](../arquitectura/04-inicio-sistema.md).
 

@@ -40,7 +40,8 @@ Una sola lectura, con diferentes niveles de profundidad. No es un calendario de 
 | Nivel | Pregunta y entrada |
 |---|---|
 | 1. Comprensión | ¿Qué problema aborda? [Resumen ejecutivo](docs/propuesta-tecnica/00-resumen-ejecutivo.md) |
-| 2. Fundamentación | ¿Por qué identidad, autoridad y contrato? [Manifiesto](docs/manifesto/01-manifiesto.md) |
+| 2. Fundamentación | ¿Por qué identidad, autoridad y contrato? [Manifiesto](docs/manifesto/01-manifiesto.md) · [Hipótesis central](docs/manifesto/02-hipotesis-central.md) |
+| 2.1 Método | ¿Qué esperamos de los instrumentos antes de construir? [Arquetipado](docs/manifesto/horizonte-arquetipado.md) · [Método de investigación](docs/notas/metodologia-investigacion.md) · [Base axiomática](docs/manifesto/base-axiomatica-idoneidad-instrumental.md) |
 | 3. Arquitectura | ¿Cómo se organizan las competencias? [Estratos](docs/arquitectura/03-estratos.md) |
 | 4. Ingeniería | ¿Cómo se ensaya y acredita? [Zalackware](zalty/zalackware/README.md) |
 | 5. Especialización | ¿Cómo proteger dominios de ejecución? [Aula avanzada de RAM](docs/laboratorios/aula-estudios/ram-semiotica.md) |
@@ -59,6 +60,7 @@ La numeración es editorial y local a cada índice. Las ampliaciones temáticas 
 | 1 | [Documentación maGNUx](docs/README.md) |
 | 2 | [Resumen ejecutivo](docs/propuesta-tecnica/00-resumen-ejecutivo.md) |
 | 3 | [Manifiesto](docs/manifesto/01-manifiesto.md) |
+| 3.1 | [Hipótesis central](docs/manifesto/02-hipotesis-central.md) |
 | 4 | [Horizonte tecnológico — Arquetipar sistemas operativos](docs/manifesto/horizonte-arquetipado.md) |
 | 4.1 | [Hélice, Alfa y evidencia del sistema vivo](docs/manifesto/04-helice-alfa-continuidad.md) |
 | 4.2 | [Identidad en transformación e IPU](docs/manifesto/05-horizonte-identidad-temporal.md) |

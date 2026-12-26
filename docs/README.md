@@ -10,6 +10,8 @@ La documentación nueva funciona como columna vertebral. Los conceptos del corpu
 
 ## Lectura principal única
 
+El resumen ejecutivo permite una primera orientación; las especificaciones iniciales se ofrecen como consulta, no como conocimientos previos exigidos. Para adquirir los fundamentos, se continúa con el manifiesto y la hipótesis central, el arquetipado, el método y la base axiomática; con esas referencias se vuelve a las especificaciones y se estudia la arquitectura antes de pasar al ensayo en Zalty.
+
 La numeración es editorial y local a cada índice. Las ampliaciones temáticas se ordenan como 4.1, 4.2, 4.3… (antes bis, ter, quater); no son números de archivo, anillos, PIDs, releases ni IDs de rectificación. Se mantienen los números de los apartados principales y las rutas históricas.
 
 | Orden | Plano | Entrada | Función |
@@ -27,6 +29,7 @@ La numeración es editorial y local a cada índice. Las ampliaciones temáticas 
 | 6.4 | Horizonte | [Soberanía intercomputacional: monarquía y federación](manifesto/horizonte-soberania-intercomputacional.md) | Redes y política contractual. |
 | 6.5 | Horizonte | [Factorización de ingenierías y no fragmentación constitutiva](manifesto/horizonte-factorizacion-ingenierias.md) | NixOS y Kubernetes; investigación por release. |
 | 6.6 | Horizonte | [Método de investigación y maduración](notas/metodologia-investigacion.md) | Arquetipado, acreditación y camino crítico. |
+| 6.6.1 | Método | [Base axiomática de idoneidad instrumental](manifesto/base-axiomatica-idoneidad-instrumental.md) | Fija el comportamiento esperado de los instrumentos y cómo contrastarlo antes de atribuir desviaciones a la ingeniería. |
 | 6.7 | Horizonte | [SEMIX y máquina semiótica](lenguajes/semix/README.md) | Lenguaje y horizonte de compatibilidad. |
 | 6.8 | Horizonte | [Alfabeth: el ábaco semiótico y el nudo gordiano](manifesto/horizonte-alfabeth-hal9000.md) | Curiosidad divulgativa; no requisito. |
 | 6.9 | Horizonte | [Soberanía contributiva y reciprocidad económica](manifesto/03-reciprocidad-economica-computacional.md) | Hipótesis de financiación verificable. |

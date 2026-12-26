@@ -12,13 +12,17 @@ La coherencia estructural de competencias discretas permite deducir nuevas parte
 
 ~~~text
 Hipótesis → fundamentación → postulado / pregunta de laboratorio
-          → diseño → ejecución → evidencia (positiva, negativa, inconcluyente)
+          → referencia instrumental → diseño → ejecución → evidencia (positiva, negativa, inconcluyente)
           → contraste y reproducción → integración o revisión del corpus
           → formalización de regularidades → automatización contrastada
           → observación de ejecución → propuestas de mejora → nuevo ciclo
 ~~~
 
 No es un embudo lineal: un postulado arquitectónico expresa una decisión de diseño, no la conclusión de una prueba; una prueba negativa puede obligar a corregir hipótesis o delimitar una teoría. El corpus teórico no es una colección de éxitos sino un cuerpo de relaciones y límites fundamentados, capaz de orientar y explicar el comportamiento de un sistema. El número de pruebas no sustituye calidad, independencia, cobertura, reproducibilidad ni capacidad explicativa. Una hipótesis con fuentes documentales sigue siendo hipótesis; una prueba propuesta no es evidencia.
+
+<a id="referencia-metodológica--24-12-2026"></a>
+
+Al trasladar el arquetipo a una maqueta que emplea herramientas ya existentes, la primera referencia del ensayo es lo que se espera de esos instrumentos. La [base axiomática de idoneidad instrumental](../manifesto/base-axiomatica-idoneidad-instrumental.md) desarrolla esta parte del método: separar actuación, mando y condición, formular expectativas antes de ejecutar, caracterizar el instrumento cuando sea viable y contrastar la mecánica teorizada con la observada. Así una discrepancia no se atribuye de antemano ni a nuestra ingeniería ni a la herramienta. Se trata de asunciones revisables, no de garantías comprobadas o competencias asignadas.
 
 ## 2. Dos ejes de clasificación
 
@@ -102,7 +106,3 @@ Las iniciativas de NixOS (especificaciones contractuales del metal) y Kubernetes
 ## Estabilidad del ensayo y contraste externo — 15-12-2026
 
 Fijar protocolo, fuentes, configuración y criterios antes de ejecutar; separar nuevas inferencias del ensayo activo. Toda revisión de criterio se versiona, justifica y contrasta de nuevo cuando proceda. No congelar el vocabulario de investigación ni convertir horizontes en requisitos. La revisión asistida por otra IA es contraste documental, no acreditación independiente de ejecución ni autoridad constitutiva. [Registro del contraste](contraste-externo-ia-20261215.md).
-
-## Referencia metodológica — 24-12-2026
-
-[Base axiomática de idoneidad instrumental](../manifesto/base-axiomatica-idoneidad-instrumental.md): asunciones de laboratorio y contraste entre mecánica teorizada y observada, sin asignación de competencias ni acreditación experimental.

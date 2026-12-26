@@ -1,10 +1,12 @@
 # Base axiomática de idoneidad instrumental
 
-[Manifiesto](01-manifiesto.md) · [Método de investigación](../notas/metodologia-investigacion.md) · [Inicio](../../README.md)
+[Índice del manifiesto](README.md) · [Índice docs](../README.md) · [Manifiesto](01-manifiesto.md) · [Método de investigación](../notas/metodologia-investigacion.md) · [Inicio](../../README.md)
 
 **Fecha:** 24-12-2026. **Estado:** fundamento metodológico aprobado por el autor para publicación; asunciones de laboratorio pendientes de contraste. Redacción asistida a partir del razonamiento del autor. No acredita implementación ni asigna competencias arquitectónicas.
 
 ## 1. El origen de referencia
+
+El [arquetipado](horizonte-arquetipado.md) permite formular qué relaciones debe satisfacer la maqueta; el [método de investigación](../notas/metodologia-investigacion.md) ordena su contraste. Aquí se delimita el punto de partida instrumental de esa maqueta, antes de entrar en las propuestas de arquitectura y en su ensayo.
 
 Antes de desplegar una ingeniería sobre herramientas suministradas por terceros, maGNUx establece qué comportamiento espera de ellas. La perfección instrumental es una idealización de laboratorio, no una afirmación de ausencia de defectos ni de suficiencia universal. Los axiomas de trabajo son revisables: delimitan el modelo esperado y permiten reconocer desviaciones sin prejuzgar su origen.
 
@@ -50,4 +52,4 @@ La secuencia editorial y experimental es fundamentación, arquetipado, método, 
 
 **Principio:** antes de atribuir una desviación a la ingeniería aplicada, establecer y contrastar el comportamiento esperado de los instrumentos que la sustentan.
 
-[Zalackware: construcción y acreditación](../../zalty/zalackware/README.md) · [Dernel y kernel](../identidad/09-dernel.md).
+Siguiente paso: [Estratos de arquitectura](../arquitectura/03-estratos.md) · [Inicio del sistema](../arquitectura/04-inicio-sistema.md). Aplicación experimental: [Zalackware: construcción y acreditación](../../zalty/zalackware/README.md) · [Dernel y kernel](../identidad/09-dernel.md).

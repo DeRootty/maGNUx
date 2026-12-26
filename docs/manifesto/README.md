@@ -10,9 +10,11 @@ El manifiesto no es todavía una implementación. Es la declaración de por qué
 
 ## Comprensión gradual
 
-El [principio de gradualidad](01-manifiesto.md#gradualidad-en-la-comprensión-y-constitución-de-magnux--15-12-2026) distingue divulgación, fundamentos, arquitectura y acreditación. La [entrada gradual](../../README.md#entrada-gradual-al-proyecto) orienta al lector; el [aula avanzada](../laboratorios/aula-estudios/ram-semiotica.md) reserva las hipótesis de memoria y ejecución para la especialización, sin alterar los postulados vigentes.
+El [principio de gradualidad](01-manifiesto.md#gradualidad-en-la-comprensión-y-constitución-de-magnux--15-12-2026) distingue divulgación, fundamentos, arquitectura y acreditación. El arquetipo formula qué relaciones debe satisfacer el sistema; el método y la idoneidad instrumental establecen cómo contrastarlas sobre herramientas existentes, para que la arquitectura pueda examinarse sin confundir su diseño con los mecanismos que la sustentan. La [entrada gradual](../../README.md#entrada-gradual-al-proyecto) orienta al lector; el [aula avanzada](../laboratorios/aula-estudios/ram-semiotica.md) reserva las hipótesis de memoria y ejecución para la especialización, sin alterar los postulados vigentes.
 
 ## Lectura única del manifiesto
+
+<a id="referencia-metodológica--24-12-2026"></a>
 
 La numeración es editorial y local a cada índice. Las ampliaciones temáticas se ordenan como 4.1, 4.2, 4.3… (antes bis, ter, quater); no son números de archivo, anillos, PIDs, releases ni IDs de rectificación. Se mantienen los números de los apartados principales y las rutas históricas.
 
@@ -27,6 +29,7 @@ La numeración es editorial y local a cada índice. Las ampliaciones temáticas 
 | 3.4 | [Soberanía intercomputacional: monarquía y federación](horizonte-soberania-intercomputacional.md) | Redes y política contractual. |
 | 3.5 | [Factorización de ingenierías y no fragmentación constitutiva](horizonte-factorizacion-ingenierias.md) | NixOS y Kubernetes; investigación por release. |
 | 3.6 | [Método de investigación y maduración](../notas/metodologia-investigacion.md) | Arquetipado, acreditación y camino crítico. |
+| 3.6.1 | [Base axiomática de idoneidad instrumental](base-axiomatica-idoneidad-instrumental.md) | Asunciones de laboratorio sobre los instrumentos, contraste y atribución de desviaciones antes del ensayo de la arquitectura. |
 | 3.7 | [SEMIX y máquina semiótica](../lenguajes/semix/README.md) | Lenguaje y horizonte de compatibilidad. |
 | 3.8 | [Alfabeth: el ábaco semiótico y el nudo gordiano](horizonte-alfabeth-hal9000.md) | Curiosidad divulgativa; no requisito. |
 | 4 | [03 — Soberanía contributiva y reciprocidad económica](03-reciprocidad-economica-computacional.md) | Artículo académico: trazabilidad de aportaciones, valoración asistida por IA, gobernanza y sostenibilidad del software libre. |
@@ -113,7 +116,3 @@ La continuidad se desarrolla mediante [resolución peer](../arquitectura/resoluc
 ## Horizonte Oscuro
 
 [Horizonte Oscuro de maGNUx](horizonte-oscuro.md): exposición de ideas en la frontera entre ciencia ficción y ciencia en sus límites, incluida la economía semiótica de comunicación entre IA. No constituye programa de investigación ni desarrollo.
-
-## Referencia metodológica — 24-12-2026
-
-[Base axiomática de idoneidad instrumental](base-axiomatica-idoneidad-instrumental.md): asunciones de laboratorio y contraste entre mecánica teorizada y observada, sin asignación de competencias ni acreditación experimental.

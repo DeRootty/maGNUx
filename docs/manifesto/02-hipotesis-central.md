@@ -354,6 +354,8 @@ Las siete dimensiones —identidad, autoridad, contrato, capacidades, estado, ev
 
 Este paso está desarrollado en [Horizonte tecnológico — Arquetipar sistemas operativos](horizonte-arquetipado.md). La maqueta no sustituye a los estratos ROOT, COMM y ADMIN: prepara su lectura como una respuesta arquitectónica a esas preguntas.
 
+Para materializar la maqueta sobre herramientas existentes habrá que identificar qué comportamiento cabe esperar de ellas y cómo se comprobará. El arquetipado conduce así al método de investigación y, dentro de este, a la idoneidad instrumental, sin confundir todavía las capacidades nativas de Linux con las competencias que maGNUx propone.
+
 ---
 
 ## Criterio de aceptación conceptual

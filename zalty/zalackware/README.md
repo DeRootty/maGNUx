@@ -8,6 +8,10 @@
 
 Zalackware es la versión de estudio y construcción —el «Frankenstein» del autor— que aspira a ser Zalty OS. Se reconstruye una base de filosofía Slackware mediante el método de LFS, inicialmente hasta login TTY reproducible. Se estudia el kernel Linux vanilla y las interfaces efectivamente consumidas; solo tras comprender la constitución tradicional se interviene. Slackware es semilla, LFS método, maGNUx patrón arquitectónico. No se afirma filiación oficial con esas comunidades ni se adopta sin contraste toda su configuración.
 
+<a id="referencia-metodológica--24-12-2026"></a>
+
+Esta semilla es la primera aplicación experimental de la [base axiomática de idoneidad instrumental](../../docs/manifesto/base-axiomatica-idoneidad-instrumental.md): estudiar qué puede esperarse de Linux vanilla y SysVinit bajo condiciones identificadas, observar el arranque convencional y disponer de una referencia para contrastar las intervenciones posteriores. No se presupone que los instrumentos sean perfectos en la práctica ni se anticipan competencias o acreditaciones.
+
 ## Madurez pública Rn
 
 El autor aprueba la nomenclatura Zalackware R1, R2, … Rn. Rn mide el grado de constitución funcional acreditado, no una versión de paquete ni un número de PID o de privilegio físico. Los anillos lógicos publicados conservan sus índices 0–3.
@@ -50,7 +54,3 @@ No se modifica el estado de traducción GCC ni se anticipa la acreditación de u
 ## Encapsulaciones testigo — horizonte distributivo del 08-12-2026
 
 El autor propone que cada Rn pueda ofrecer un artefacto descargable autónomo, construido a partir de su ingeniería acreditada: juego en primer plano, pruebas de las competencias de la release en segundo plano e informe independiente. [Colección R1–R4](encapsulaciones-testigo.md): hardware, comunicación/criptografía, contratos/cuentas y sesiones/IA/delegación. La ingeniería de initramfs semiótico y los juegos son realizaciones posteriores opcionales, no puertas de acreditación de Rn. No hay nuevas imágenes disponibles. [Recuperación basal](../../docs/arquitectura/kernel-panic-shut.md).
-
-## Referencia metodológica — 24-12-2026
-
-[Base axiomática de idoneidad instrumental](../../docs/manifesto/base-axiomatica-idoneidad-instrumental.md): asunciones de laboratorio y contraste entre mecánica teorizada y observada, sin asignación de competencias ni acreditación experimental.
