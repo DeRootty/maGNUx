@@ -4,6 +4,12 @@
 
 **Corte:** 05-12-2026. Base anterior: [0f9bd5d2](https://github.com/DeRootty/maGNUx/commit/0f9bd5d28313e6db620f3e1ccd9f7ce686a4a331). Registro iniciado por propuesta asistida y autorizado con la integración del corpus. Conserva IDs P-001 a P-016 de esta conversación y no pretende reconstruir exhaustivamente todas las salas históricas. Las nuevas entradas deben mantener ID, origen, fecha, destino y estado. No borrar al cerrar: registrar destino y commit. El commit que introduce este registro constituye la referencia histórica de integración; no se inventa su hash dentro del propio commit.
 
+## Prioridad documental vigente — 26-12-2026
+
+| ID | Tarea | Estado y referencia |
+|---|---|---|
+| T-014 | **Auditoría integral de la base axiomática de idoneidad instrumental** (prioridad máxima por instrucción del autor) | Inventario y cribado del corte completos; contraste sustantivo, rectificaciones AX-01 a AX-06 y revisión de cierre pendientes. [NA-0076](notas-del-asistente.md#na-0076--auditoría-axiomática-integral-cobertura-de-inventario-contraste-y-rectificaciones). T-005 es dependencia documental; no se adelantan otras derivaciones. La semilla Linux vanilla + SysVinit hasta login conserva su prioridad práctica. |
+
 ## Estados independientes
 
 - Pendiente de publicación: formulación aún no integrada.

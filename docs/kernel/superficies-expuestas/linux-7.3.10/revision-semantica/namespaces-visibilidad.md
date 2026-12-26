@@ -10,7 +10,7 @@ En userns_install de kernel/user_namespace.c, 7.3.10 incorpora una comprobación
 
 ## 2. listns y el identificador público
 
-Complemento del [contrato inicial de listns](../syscalls.md#listns). El enum init_ns_id añade valores públicos de namespace inicial: IPC=1, UTS=2, USER=3, PID=4, CGROUP=5, TIME=6, NET=7, MNT=8. Son IDs, no números de inode init_ns_ino ni credenciales de autorización. Se utiliza un espacio común de IDs; no se acredita persistencia entre arranques.
+Complemento del [contrato inicial de listns](../syscalls.md#listns-470). El enum init_ns_id añade valores públicos de namespace inicial: IPC=1, UTS=2, USER=3, PID=4, CGROUP=5, TIME=6, NET=7, MNT=8. Son IDs, no números de inode init_ns_ino ni credenciales de autorización. Se utiliza un espacio común de IDs; no se acredita persistencia entre arranques.
 
 ns_id_req ocupa 32 bytes en VER0. El kernel verifica spare==0, pero en copy_ns_id_req y prepare_klistns no valida expresamente ni utiliza spare2, declarado reservado. El cliente debe inicializar ambos a cero; la aceptación de spare2 no nulo no es compromiso de compatibilidad. La selección por user_ns_id recorre namespaces poseídos directamente por el user namespace seleccionado, no una enumeración recursiva de todos los descendientes. LISTNS_CURRENT_USER designa el actual. El filtro no sustituye la decisión de visibilidad: solo la condición global (PID namespace inicial y CAP_SYS_ADMIN en su user namespace, sin auditoría en ese helper) habilita la vista general; de otro modo se aplican las comprobaciones de namespace actual de la ruta.
 
