@@ -13,8 +13,9 @@
   "recuperacion": {
     "checkpoint_commit": "2eaa7dc23f1bf3bafe78b8c1c998ef79f6220c38",
     "rama": "recuperacion/T-002-lote-025",
-    "estado_checkpoint": "incompleto-no-contabilizar",
-    "reutilizado": "205 blobs recomprobados y 19 contratos redactados; completados cruce, manifiesto, índices y auditorías; conservar limitaciones"
+    "estado_checkpoint": "incompleto-no-contabilizar (antecedente histórico de recuperación, no dependencia vigente)",
+    "reutilizado": "205 blobs recomprobados y 19 contratos redactados; completados cruce, manifiesto, índices y auditorías; conservar limitaciones",
+    "politica_cierre": "Retirar rama y borradores provisionales después de verificar la integración definitiva y ausencia de evidencia exclusiva; conservar manifiesto, fichas, auditorías y pendientes publicados."
   },
   "fuentes": [
     {
