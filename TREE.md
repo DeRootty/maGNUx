@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 1942 entradas: 1826 archivos, 116 directorios y 0 submódulos. 1085 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `07c442ed7090dd326017edda8d5f61802638ab0530c898d5137de46e8acbd55f`.
+**Inventario generado de las rutas versionadas.** 1949 entradas: 1833 archivos, 116 directorios y 0 submódulos. 1091 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `1c683fc62880ec3d63f0b029aa29d4b1ca82a75f25f2dec28dc70bfd105f1fa6`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1543,6 +1543,8 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── credenciales-dumpability.md
 │   │       │   │   ├── delegaciones.md
 │   │       │   │   ├── elf-coredump.md
+│   │       │   │   ├── epoll-control.md
+│   │       │   │   ├── epoll-espera.md
 │   │       │   │   ├── exec-identidad.md
 │   │       │   │   ├── f2fs-alias.md
 │   │       │   │   ├── fadvise-vfs.md
@@ -1564,6 +1566,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── io-uring-task-work.md
 │   │       │   │   ├── io-uring-zcrx.md
 │   │       │   │   ├── io-uring.md
+│   │       │   │   ├── ioctl-despacho.md
 │   │       │   │   ├── landlock.md
 │   │       │   │   ├── lote-001.json
 │   │       │   │   ├── lote-002.json
@@ -1580,6 +1583,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-013.json
 │   │       │   │   ├── lote-014.json
 │   │       │   │   ├── lote-015.json
+│   │       │   │   ├── lote-016.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── man-pages-lote-002.md
@@ -1595,10 +1599,13 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-013.md
 │   │       │   │   ├── man-pages-lote-014.md
 │   │       │   │   ├── man-pages-lote-015.md
+│   │       │   │   ├── man-pages-lote-016.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── memoria.md
 │   │       │   │   ├── montajes.md
 │   │       │   │   ├── namespaces-visibilidad.md
+│   │       │   │   ├── notificacion-descriptores.md
+│   │       │   │   ├── notificacion-poll.md
 │   │       │   │   ├── perf-event.md
 │   │       │   │   ├── pidfd.md
 │   │       │   │   ├── prctl.md
@@ -2852,6 +2859,8 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [credenciales-dumpability.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/credenciales-dumpability.md)
 - [delegaciones.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/delegaciones.md)
 - [elf-coredump.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/elf-coredump.md)
+- [epoll-control.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/epoll-control.md)
+- [epoll-espera.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/epoll-espera.md)
 - [exec-identidad.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/exec-identidad.md)
 - [f2fs-alias.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/f2fs-alias.md)
 - [fadvise-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/fadvise-vfs.md)
@@ -2873,6 +2882,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [io-uring-task-work.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/io-uring-task-work.md)
 - [io-uring-zcrx.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/io-uring-zcrx.md)
 - [io-uring.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/io-uring.md)
+- [ioctl-despacho.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/ioctl-despacho.md)
 - [landlock.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/landlock.md)
 - [madvise-efectos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/madvise-efectos.md)
 - [madvise-validacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/madvise-validacion.md)
@@ -2889,10 +2899,13 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-013.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-013.md)
 - [man-pages-lote-014.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-014.md)
 - [man-pages-lote-015.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-015.md)
+- [man-pages-lote-016.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-016.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memoria.md)
 - [montajes.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/montajes.md)
 - [namespaces-visibilidad.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/namespaces-visibilidad.md)
+- [notificacion-descriptores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/notificacion-descriptores.md)
+- [notificacion-poll.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/notificacion-poll.md)
 - [perf-event.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/perf-event.md)
 - [pidfd.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/pidfd.md)
 - [prctl.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/prctl.md)

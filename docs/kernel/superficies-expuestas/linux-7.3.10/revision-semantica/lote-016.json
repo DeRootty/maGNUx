@@ -1,0 +1,675 @@
+{
+  "lote": "016",
+  "fecha": "2026-12-27",
+  "base": {
+    "version": "6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+  },
+  "destino": {
+    "version": "7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "estado": "cotejo-estatico-focalizado",
+  "fuentes": [
+    {
+      "path": "arch/x86/entry/syscalls/syscall_32.tbl",
+      "base_blob": "4877e16da69a50f2225088e556661051dbe3c7a3",
+      "target_blob": "2c172ef48dfd336ef823b97e4caed21314b06891"
+    },
+    {
+      "path": "arch/x86/entry/syscalls/syscall_64.tbl",
+      "base_blob": "ced2a1deecd7ce082b786a8e7a7b094f6b74904c",
+      "target_blob": "d5b6045b0090cce8f4fe91d113b53d6b814fde45"
+    },
+    {
+      "path": "fs/eventfd.c",
+      "base_blob": "af42b2c7d2358c42841b6ea83a8e04866ab5750b",
+      "target_blob": "9d33a02757d52bbee81e0907f6d6cf1eac43904f"
+    },
+    {
+      "path": "fs/eventpoll.c",
+      "base_blob": "25eaddff35700c7a66c6d3fea9bb4a181cd4fa03",
+      "target_blob": "c6e1d683e247fc1721bebe412dba1cd6338d1388"
+    },
+    {
+      "path": "fs/fcntl.c",
+      "base_blob": "80236993b404dcd0c197d1cbe137ad248f7ad5f3",
+      "target_blob": "9b71bc9d71d1591c16ed106384d6f07a18883d05"
+    },
+    {
+      "path": "fs/file.c",
+      "base_blob": "a02de41c6a18c92abbb2c9eb85318e04b8cf0c45",
+      "target_blob": "4364cfe38efc6a0a6bbe2b3177e085441b294406"
+    },
+    {
+      "path": "fs/file_attr.c",
+      "base_blob": "9d3e177ad7d1d01dcb2876f67f50ff401944a23b",
+      "target_blob": "6e771b6eaa2c07f22611c94a06e212c5ac1109ac"
+    },
+    {
+      "path": "fs/file_table.c",
+      "base_blob": "987e01da993894af9655d670cefc25dc57eef832",
+      "target_blob": "e2665eaa6f8c2ac063ebe6da062d278cc1a3b25a"
+    },
+    {
+      "path": "fs/ioctl.c",
+      "base_blob": "1c152c2b1b67deb7c156ce513dea072aaa0ebdea",
+      "target_blob": "1c152c2b1b67deb7c156ce513dea072aaa0ebdea"
+    },
+    {
+      "path": "fs/notify/fdinfo.c",
+      "base_blob": "9cc7eb863643774b83da8b6228c38db16d0dbed1",
+      "target_blob": "0f731eddeb8be74113361f45aa4fca2943395e9d"
+    },
+    {
+      "path": "fs/pipe.c",
+      "base_blob": "ec1742bad3e794fada814fa409659fa77dc97f9e",
+      "target_blob": "61806a013fdecacc656853c4805c58c7a303c10a"
+    },
+    {
+      "path": "fs/remap_range.c",
+      "base_blob": "26afbbbfb10c2ece89ff65f7c78a2fa319574fa2",
+      "target_blob": "26afbbbfb10c2ece89ff65f7c78a2fa319574fa2"
+    },
+    {
+      "path": "fs/select.c",
+      "base_blob": "082cf60c7e2357dfd419c2128e38da95e3ef2ef3",
+      "target_blob": "95d76531015aa71de5c6dcd626d59703c4b83409"
+    },
+    {
+      "path": "fs/signalfd.c",
+      "base_blob": "0aa1657bbedf63707fc3bf0eec03f95415048f8e",
+      "target_blob": "22bc0870a824d8114f55f5c3c860d81d6c067cd3"
+    },
+    {
+      "path": "fs/super.c",
+      "base_blob": "0877e043a09c65c87d4a662ba6c20d1f7a708396",
+      "target_blob": "c5a0658f7aaf303908c4e37d55e0beff4955d637"
+    },
+    {
+      "path": "fs/timerfd.c",
+      "base_blob": "c68f28d9c426f4ec21957b951ec621161e472ca7",
+      "target_blob": "fe845af0b74e68cc402656fb099e743bfb248aa0"
+    },
+    {
+      "path": "include/linux/compat.h",
+      "base_blob": "8da0a15c95f4e0f335a3220b0c8f6debf5ac593c",
+      "target_blob": "8da0a15c95f4e0f335a3220b0c8f6debf5ac593c"
+    },
+    {
+      "path": "include/linux/eventpoll.h",
+      "base_blob": "ccb478eb174bc2e4454cee59f805f10cfd5bb5fb",
+      "target_blob": "de1c738aa8ad9ee1b9408214be9c7304ab914a88"
+    },
+    {
+      "path": "include/linux/fdtable.h",
+      "base_blob": "c45306a9f00723f971692aef26ecbe4b3bc75449",
+      "target_blob": "c45306a9f00723f971692aef26ecbe4b3bc75449"
+    },
+    {
+      "path": "include/linux/file.h",
+      "base_blob": "27484b444d3155685cdbb89f546f26ef66e3e1b4",
+      "target_blob": "27484b444d3155685cdbb89f546f26ef66e3e1b4"
+    },
+    {
+      "path": "include/linux/file_ref.h",
+      "base_blob": "31551e4cb8f34c04dafca97a21846df58960e524",
+      "target_blob": "31551e4cb8f34c04dafca97a21846df58960e524"
+    },
+    {
+      "path": "include/linux/fs.h",
+      "base_blob": "e5e36d0bc9c48318e6949be04cc4b3862d2aa4ed",
+      "target_blob": "0296f1f98986ea0be41e58aad7f15e72130e2446"
+    },
+    {
+      "path": "include/linux/poll.h",
+      "base_blob": "12bb18e8b978bebc90eeed7b0cd06bc6b4718482",
+      "target_blob": "12bb18e8b978bebc90eeed7b0cd06bc6b4718482"
+    },
+    {
+      "path": "include/linux/restart_block.h",
+      "base_blob": "7e50bbc94e476c599eb1185e02b6e87854fc3eb8",
+      "target_blob": "9b262109726d25ca1d7871d916280a7bf336355a"
+    },
+    {
+      "path": "include/linux/uaccess.h",
+      "base_blob": "6973fee49f091c50c0de1bd79399fd6a41fd9e32",
+      "target_blob": "eddbbb65ccc4f81c58cdcb58a695e377c60805e0"
+    },
+    {
+      "path": "include/uapi/asm-generic/ioctl.h",
+      "base_blob": "e3290a5824c901a43c0332e0d7e06dbda6428f9d",
+      "target_blob": "e3290a5824c901a43c0332e0d7e06dbda6428f9d"
+    },
+    {
+      "path": "include/uapi/asm-generic/ioctls.h",
+      "base_blob": "cdc9f4ca8c27504d7058903a2f8fc4de877a82bd",
+      "target_blob": "cdc9f4ca8c27504d7058903a2f8fc4de877a82bd"
+    },
+    {
+      "path": "include/uapi/linux/eventpoll.h",
+      "base_blob": "4f4b948ef38113894862fddf7c3ec48a87734f96",
+      "target_blob": "4f4b948ef38113894862fddf7c3ec48a87734f96"
+    },
+    {
+      "path": "include/uapi/linux/fs.h",
+      "base_blob": "beb4c2d1e41cb1bb3f97ea626eeefb7bfb1b777c",
+      "target_blob": "34c6f219462a592b75156ecc06ca19a6e5fbe0db"
+    },
+    {
+      "path": "include/uapi/linux/io_uring.h",
+      "base_blob": "ef5b734b5a419ed99bc8c078e779237a29dd8dc0",
+      "target_blob": "909fb7aea638eb0714ca4d91f58b6d419725f1b6"
+    },
+    {
+      "path": "io_uring/epoll.c",
+      "base_blob": "8d4610246ba0aaa352315daa046c4933eccd39d9",
+      "target_blob": "b9db8bde27ec8c708a3e0b5e7b176e4201599a84"
+    },
+    {
+      "path": "io_uring/poll.c",
+      "base_blob": "2594c1f04e705bcf0c088b99e5b04845ed8a5525",
+      "target_blob": "fc1800c7097b539e86acc03bdf8e60c6eadef59a"
+    },
+    {
+      "path": "kernel/time/alarmtimer.c",
+      "base_blob": "525df334b15a79959c9c8ad7ca2d7c3c5141f563",
+      "target_blob": "ea5be5870e515b015cc68e7f6cc039b89bfb7805"
+    },
+    {
+      "path": "kernel/time/hrtimer.c",
+      "base_blob": "1f602deeb09a4e3ec9be98bdbcbe181c1cf1c36e",
+      "target_blob": "12e136d5691f4a56eaa3a981511d2ca2ac5d6e5a"
+    },
+    {
+      "path": "security/security.c",
+      "base_blob": "a611a63af574b5c8416d8031ffa93f2f361b6d08",
+      "target_blob": "cf1862b5720ef905f692e92ce0c0cb8ca65f8ec9"
+    }
+  ],
+  "control_fuentes": {
+    "rutas": 35,
+    "blobs_recuperados": 70,
+    "identicos": 10,
+    "modificados": 25,
+    "incorporados": 0,
+    "metodo": "SHA Git recalculado del contenido obtenido por ruta y revisión exacta y coincidente con SHA retornado en la consulta. Sin verificación independiente del árbol completo ni firma criptográfica."
+  },
+  "contratos": [
+    {
+      "id": "L016-A",
+      "descripcion": "Despacho nativo/compat, hooks y fallback",
+      "ficha": "ioctl-despacho.md",
+      "estado": "equivalencia-localizada",
+      "fuentes": [
+        "fs/ioctl.c",
+        "include/uapi/asm-generic/ioctl.h",
+        "include/uapi/asm-generic/ioctls.h",
+        "include/linux/compat.h",
+        "security/security.c",
+        "arch/x86/entry/syscalls/syscall_64.tbl",
+        "arch/x86/entry/syscalls/syscall_32.tbl"
+      ]
+    },
+    {
+      "id": "L016-B",
+      "descripcion": "Autoridad por operación, callbacks y efectos",
+      "ficha": "ioctl-despacho.md",
+      "estado": "equivalencia-localizada-y-dependencias-pendientes",
+      "fuentes": [
+        "fs/ioctl.c",
+        "fs/file_attr.c",
+        "fs/super.c",
+        "fs/remap_range.c",
+        "include/uapi/linux/fs.h"
+      ]
+    },
+    {
+      "id": "L016-C",
+      "descripcion": "EPIOCSPARAMS/EPIOCGPARAMS y NAPI",
+      "ficha": "ioctl-despacho.md",
+      "estado": "equivalencia-localizada",
+      "fuentes": [
+        "fs/eventpoll.c",
+        "include/uapi/linux/eventpoll.h"
+      ]
+    },
+    {
+      "id": "L016-D",
+      "descripcion": "Entradas ABI epoll, creación y clave de registro",
+      "ficha": "epoll-control.md",
+      "estado": "ABI-localizada-refactor-confirmado",
+      "fuentes": [
+        "arch/x86/entry/syscalls/syscall_64.tbl",
+        "arch/x86/entry/syscalls/syscall_32.tbl",
+        "fs/eventpoll.c",
+        "include/uapi/linux/eventpoll.h",
+        "include/linux/file.h"
+      ]
+    },
+    {
+      "id": "L016-E",
+      "descripcion": "Validaciones y contexto de anidamiento",
+      "ficha": "epoll-control.md",
+      "estado": "cambio-interno-confirmado",
+      "fuentes": [
+        "fs/eventpoll.c",
+        "include/linux/eventpoll.h"
+      ]
+    },
+    {
+      "id": "L016-F",
+      "descripcion": "Referencias y retirada concurrente",
+      "ficha": "epoll-control.md",
+      "estado": "cambio-concurrencia-confirmado",
+      "fuentes": [
+        "fs/eventpoll.c",
+        "include/linux/file_ref.h",
+        "fs/file.c",
+        "fs/file_table.c"
+      ]
+    },
+    {
+      "id": "L016-G",
+      "descripcion": "Plazo absoluto y recálculo de slack",
+      "ficha": "epoll-espera.md",
+      "estado": "cambio-espera-confirmado",
+      "fuentes": [
+        "fs/eventpoll.c",
+        "fs/select.c"
+      ]
+    },
+    {
+      "id": "L016-H",
+      "descripcion": "Copia de eventos y retornos parciales",
+      "ficha": "epoll-espera.md",
+      "estado": "cambio-copia-confirmado",
+      "fuentes": [
+        "fs/eventpoll.c",
+        "include/linux/eventpoll.h",
+        "include/linux/uaccess.h"
+      ]
+    },
+    {
+      "id": "L016-I",
+      "descripcion": "Representación de ino en fdinfo y kcmp",
+      "ficha": "epoll-espera.md",
+      "estado": "cambio-representacion-confirmado",
+      "fuentes": [
+        "fs/eventpoll.c",
+        "include/linux/fs.h",
+        "fs/notify/fdinfo.c",
+        "include/linux/eventpoll.h"
+      ]
+    },
+    {
+      "id": "L016-J",
+      "descripcion": "Rechazo de timeval negativo en select nativo",
+      "ficha": "notificacion-poll.md",
+      "estado": "cambio-validacion-confirmado",
+      "fuentes": [
+        "fs/select.c"
+      ]
+    },
+    {
+      "id": "L016-K",
+      "descripcion": "Retirada de espera poll/io_uring y sincronización",
+      "ficha": "notificacion-poll.md",
+      "estado": "cambio-concurrencia-confirmado",
+      "fuentes": [
+        "fs/select.c",
+        "include/linux/restart_block.h",
+        "io_uring/poll.c",
+        "io_uring/epoll.c",
+        "fs/pipe.c",
+        "include/linux/poll.h",
+        "include/uapi/linux/io_uring.h"
+      ]
+    },
+    {
+      "id": "L016-L",
+      "descripcion": "Creación de descriptores de notificación",
+      "ficha": "notificacion-descriptores.md",
+      "estado": "refactor-confirmado",
+      "fuentes": [
+        "fs/eventfd.c",
+        "fs/signalfd.c",
+        "fs/timerfd.c",
+        "include/linux/file.h",
+        "include/linux/fdtable.h",
+        "fs/fcntl.c"
+      ]
+    },
+    {
+      "id": "L016-M",
+      "descripcion": "Vencimiento y rearme timerfd",
+      "ficha": "notificacion-descriptores.md",
+      "estado": "cambio-efecto-confirmado",
+      "fuentes": [
+        "fs/timerfd.c",
+        "kernel/time/alarmtimer.c",
+        "kernel/time/hrtimer.c"
+      ]
+    }
+  ],
+  "manual": {
+    "selection": [
+      {
+        "path": "man/man2/close.2",
+        "translation": "close.md",
+        "old_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "new_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/close_range.2",
+        "translation": "close_range.md",
+        "old_sha256": "3d06dc2fca9496d677ba9335d2881dfc3371e21e760539fed88b185f28726fc5",
+        "new_sha256": "10c361058548f9610f37961e03604530afe2e2ffcfa29145c80d4a6ed5a9ff2a",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/dup.2",
+        "translation": "dup.md",
+        "old_sha256": "15c3141bc6d7bca96d0823d289e85df3b3cd9059ba8c46ddada890e87a77ade3",
+        "new_sha256": "15c3141bc6d7bca96d0823d289e85df3b3cd9059ba8c46ddada890e87a77ade3",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/epoll_create.2",
+        "translation": "epoll_create.md",
+        "old_sha256": "255c560eafa071106b8b1bf7e867beb9a29225b4a6fa1f20b4f69b87c5413b66",
+        "new_sha256": "255c560eafa071106b8b1bf7e867beb9a29225b4a6fa1f20b4f69b87c5413b66",
+        "status": "identical",
+        "new_license": "GPL-2.0-or-later"
+      },
+      {
+        "path": "man/man2/epoll_ctl.2",
+        "translation": "epoll_ctl.md",
+        "old_sha256": "70ded9e2303bc1df155f881c5cea1178816d320b32f0de3189bb4a3f7fc1bd06",
+        "new_sha256": "ea2c98a1617950549a4bfcee70f4443226f570772a10c33b94e787a698de6396",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "GPL-2.0-or-later"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later"
+          ],
+          "license_changed": false,
+          "attribution_changed": true,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/epoll_wait.2",
+        "translation": "epoll_wait.md",
+        "old_sha256": "60f3ef8c85a711c54667f0ed21acfc5e00c1595588db966ce7b279aef4ccb95e",
+        "new_sha256": "7a7ddefe33ae5076f4d333b7928c04f17e04169275aebddbf962547a7eb5ad08",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "GPL-2.0-or-later"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/eventfd.2",
+        "translation": "eventfd.md",
+        "old_sha256": "930949b511a032c5a3fef3354e62dfa7a5d404b461e285e2c928c2e479bbee92",
+        "new_sha256": "cf23c3e68f1894d0255847badf04bef8446c00525297b882d26450b5b42ec2fc",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "GPL-2.0-or-later"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/fcntl.2",
+        "translation": "fcntl.md",
+        "old_sha256": "b3e3b0d231a19c02c83a274287826e6c4f591df33ecf96ee0c2c64403e9c0be7",
+        "new_sha256": "71cdcea55575846c987ad5af326a06842d622a63af4cb7722049c5e0a5839045",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/ioctl.2",
+        "translation": "ioctl.md",
+        "old_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "new_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC"
+      },
+      {
+        "path": "man/man2/kcmp.2",
+        "translation": "kcmp.md",
+        "old_sha256": "5d73aaf4c21be7af8c97db0b89b748f5eb2349a2ce57f1ef73de1b122bc649a7",
+        "new_sha256": "1f12329d4d1ea0401c39e391564abc66c0e555707d1d6276974011e12d3fa3d4",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/pipe.2",
+        "translation": "pipe.md",
+        "old_sha256": "5487e60b12c4bc629dd4299c7778278a76a563c8f402648a14e737b6b9f4b6ef",
+        "new_sha256": "bad444d7b3cb98cc868cddca4090f85a52a51203fdfce3fcd997cea5cbf404ba",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/poll.2",
+        "translation": "poll.md",
+        "old_sha256": "5b25095965996ebe6d115af4d4086892bd1774a0dc3215fa223630359b081b57",
+        "new_sha256": "d6e65ced5ca8dbdb41b1ee0cb546b3821993913dcbc7213fc32bfe2c0040863f",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/select.2",
+        "translation": "select.md",
+        "old_sha256": "df79b108d6d8d02b36a2eea013f73f1488f5c7efb20ed2d682c687ea91041673",
+        "new_sha256": "be77b13ed9901e5cb30318bb44df2ca913105fd0610ddee6028047bf315131d4",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": true,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/signalfd.2",
+        "translation": "signalfd.md",
+        "old_sha256": "48187dadc19bddca815628f56ba6ec594a17ed45cc7090e20360faa47c0a41cc",
+        "new_sha256": "48187dadc19bddca815628f56ba6ec594a17ed45cc7090e20360faa47c0a41cc",
+        "status": "identical",
+        "new_license": "GPL-2.0-or-later"
+      },
+      {
+        "path": "man/man2/timerfd_create.2",
+        "translation": "timerfd_create.md",
+        "old_sha256": "585e8b842ff9ba52317d97e0b49a4f05ae6bcc649a6541ac871fd983c5ee0522",
+        "new_sha256": "4e831f0b388c851e72c201af5cb9dad075b1f4474b5dd034a4c05e7df7012a25",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "GPL-2.0-or-later"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/fcntl_locking.2",
+        "translation": "fcntl_locking.md",
+        "old_sha256": "49311c3e63fe8a5988efecdc1c2cec7aec73935563bf992c160044ae52561b1f",
+        "new_sha256": "d2de350cd663c1e546f53d76c024ee094c7bdbc7fc79ee911b7ecf5934f69761",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/ioctl_eventpoll.2",
+        "translation": "ioctl_eventpoll.md",
+        "old_sha256": "a1c4418740dd04ec7edc10dd87c52ce9216ddf6e9090485466bd9910af742362",
+        "new_sha256": "573ce54ef0d551f8640889dbb7a6bb7874bd05f8fc6de9d4a6869b5464c6530f",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      }
+    ],
+    "counts": {
+      "identical": 5,
+      "normalized-identical": 8,
+      "requires-content-review": 4
+    }
+  },
+  "limitaciones": [
+    "No compilación, ejecución, medición, pruebas de concurrencia, validación de firma ni certificación de todas las arquitecturas.",
+    "No todas las operaciones ioctl ni dependencias/consumidores se han cotejado exhaustivamente.",
+    "Cruce 6.20/6.21 reutiliza manifiesto; falta cotejo textual, traducción diferencial y revisión humana.",
+    "13 registros no equivalen a 13 nuevas syscalls ni a porcentaje de cierre; no asignación de autoridad maGNUx."
+  ],
+  "siguiente": "017: dispositivos/FS, TTY/terminales y comandos ioctl restantes en alcance focalizado; después red, namespaces y demás interfaces. Conservar pendientes de URING_CMD, MM/VFS, epoll y pruebas."
+}
