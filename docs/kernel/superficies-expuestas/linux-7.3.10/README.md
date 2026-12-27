@@ -59,6 +59,8 @@
 
 - Lote 019: [Red: identidad de namespace, NSID y autoridad](revision-semantica/red-namespaces-nsid.md), [Rtnetlink: inventario de enlaces, consultas y eventos](revision-semantica/red-rtnetlink-enlaces.md), [Direccionamiento IPv4/IPv6, reglas y retirada de rutas](revision-semantica/red-rutas-direcciones.md), [Bridge: STP, VLAN y propagación de vecinos](revision-semantica/red-bridge-vecinos.md), [Dispositivos virtuales: TUN/TAP, netkit y Geneve](revision-semantica/red-dispositivos-virtuales.md), [Cruce con man-pages](revision-semantica/man-pages-lote-019.md). NSID, consultas reducidas, evidencia de retirada de rutas, bridge y dispositivos virtuales; pruebas pendientes. [Evidencia](revision-semantica/lote-019.json).
 
+- Lote 020: [Ethtool](revision-semantica/red-ethtool.md), [Devlink](revision-semantica/red-devlink.md), [Netdev Generic Netlink](revision-semantica/red-netdev-genl.md), [Socket diagnostics](revision-semantica/red-sock-diag.md), [XFRM](revision-semantica/red-xfrm.md), [Cruce con man-pages](revision-semantica/man-pages-lote-020.md). Administración/diagnóstico de red, identidad, cesión, migración y observación; pruebas pendientes. [Evidencia](revision-semantica/lote-020.json).
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.

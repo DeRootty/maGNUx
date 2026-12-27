@@ -122,6 +122,10 @@ Clasificación preliminar de los pasajes que no se igualan tras el cribado. No s
 
 [Contraste directo](revision-semantica/man-pages-lote-019.md): unshare.2 cambia presentación, fecha y referencia del árbol en el delta leído, no la condición CLONE_NEWNET. Rtnetlink.7, fuera de las 501 fichas, permanece idéntica por hash pero no recoge los nuevos RTA_DEL_REASON y RTEXT_FILTER_NAME_ONLY; es falta de cobertura complementaria, no contradicción textual demostrada. Conservamos ambos avisos/originales, la selección histórica y el cotejo bilingüe integral pendiente.
 
+## Adenda: diagnóstico y administración de red (lote 020)
+
+[Contraste directo](revision-semantica/man-pages-lote-020.md): sock_diag.7, fuera de las 501 fichas, corrige en 6.21 el orden de campos UNIX_DIAG_VFS sin modificación del layout UAPI entre los kernels; ambas ediciones omiten el nuevo valor DELACK=5. Una corrección textual de origen y un vacío de cobertura, no errores de traducción acreditados. Se conservan originales, traducciones y cotejo integral pendiente.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../README.md)

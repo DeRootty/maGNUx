@@ -1,0 +1,1691 @@
+{
+  "lote": "020",
+  "fecha": "2026-12-27",
+  "base": {
+    "version": "6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+  },
+  "destino": {
+    "version": "7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "estado": "cotejo-estatico-focalizado",
+  "fuentes": [
+    {
+      "path": "Documentation/netlink/specs/devlink.yaml",
+      "base_blob": "426d5aa7d95512879deff54e2bda4600c6e3721b",
+      "target_blob": "31667f43b848870f080ae7c59b9de8634ac93c0b",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "Documentation/netlink/specs/ethtool.yaml",
+      "base_blob": "6a0fb19745138516f4cdaecfae067fd53e611413",
+      "target_blob": "5dd4d1b5d94bbbac193b5b2770c123b3af7d542b",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "Documentation/netlink/specs/netdev.yaml",
+      "base_blob": "e00d3fa1c152d7165e9485d6d383a2cc9cef7cfd",
+      "target_blob": "0562ba1f567aa5ed54fca3af5fab28700122b73f",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/linux/ethtool.h",
+      "base_blob": "8c850fb53530bbf1260134f9847e44bbd3028d36",
+      "target_blob": "c4c9ce0386111b17f6b80c96f69fc341608f2922",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/linux/phy.h",
+      "base_blob": "0bc00a4cceb241e84af4dbcc8fa99f5c8d04418b",
+      "target_blob": "5f8d65868e0ff558c163421cfea5a6f3bd73a53e",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/net/devlink.h",
+      "base_blob": "f24e1332bcb2401122db772bee64228ec810fe5f",
+      "target_blob": "7abd23376319bcadad5cff7bbbf5435e3b564204",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/net/inet_connection_sock.h",
+      "base_blob": "24e0b62143f59df7e107172f5e8ab3e5013356bf",
+      "target_blob": "562e12033a5d3fdfa6626b75c5b824cd8b342266",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/net/netdev_queues.h",
+      "base_blob": "feca25131930b898e73f428a78b1386503ec2fc2",
+      "target_blob": "70c9fe9e83cc4ed17baaa6be6d967e9aeca43c37",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/net/netdev_rx_queue.h",
+      "base_blob": "cfa72c4853876c6fcb84b5c551580d9205f7b29d",
+      "target_blob": "9415a94d333dd898b2d4e538db8ceacacafc789f",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/net/netlink.h",
+      "base_blob": "1a8356ca4b786fbac95dbfbba4409939d7001dff",
+      "target_blob": "b5048dd1d5115dc94e9ea18b3b6d1822c878a75d",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/net/xfrm.h",
+      "base_blob": "7479fe2ca5f5efecb20e587b06f3d0a3efd8c106",
+      "target_blob": "47aae21ea1cb161d841ae27e2fcd673a9cdf2c80",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/uapi/linux/devlink.h",
+      "base_blob": "157f11d3fb72f1ac1e2a7a57bb645147d651461c",
+      "target_blob": "a6801feb77445784127059d138414e9ade7dc9f4",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/uapi/linux/ethtool.h",
+      "base_blob": "8bd5ea5469d98332c26039358284b80b06dccd14",
+      "target_blob": "986d70caec33508132f684502fcaf506dc717d53",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/uapi/linux/ethtool_netlink.h",
+      "base_blob": "fa5d645140a47b786d79ed659406d5c6acd0cc68",
+      "target_blob": "fa5d645140a47b786d79ed659406d5c6acd0cc68",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "include/uapi/linux/ethtool_netlink_generated.h",
+      "base_blob": "0e8ac0d974e20d73ce138c6bde0dd8e51b004a72",
+      "target_blob": "8134baf7860f3cfb015b323ce8a73dc2ee226788",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/uapi/linux/inet_diag.h",
+      "base_blob": "86bb2e8b17c9f197fd49cf7996d5e4f555a9b8e8",
+      "target_blob": "21f0d735fbae206cf2e1e573912a324bb2eb64d9",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/uapi/linux/net_tstamp.h",
+      "base_blob": "a93e6ea37fb3a69f331b1c90851d4e68cb659a83",
+      "target_blob": "a93e6ea37fb3a69f331b1c90851d4e68cb659a83",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/uapi/linux/netdev.h",
+      "base_blob": "48eb49aa03d41cfd8ba04303099553c562ef2d7c",
+      "target_blob": "35ff083221c719b4b7335f18061f25400a2854d2",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/uapi/linux/netlink.h",
+      "base_blob": "f87aaf28a6491d3367aed72b02b5f610d71bb2de",
+      "target_blob": "f87aaf28a6491d3367aed72b02b5f610d71bb2de",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "include/uapi/linux/sock_diag.h",
+      "base_blob": "5f74a5f6091d01c81700914c5cd53ce4cdfac61c",
+      "target_blob": "5f74a5f6091d01c81700914c5cd53ce4cdfac61c",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/uapi/linux/unix_diag.h",
+      "base_blob": "a1988576fa8afb38fa093a5da6e729fc8fcf68da",
+      "target_blob": "a1988576fa8afb38fa093a5da6e729fc8fcf68da",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/uapi/linux/xfrm.h",
+      "base_blob": "a23495c0e0a109c428080d207f59f7581336537f",
+      "target_blob": "051f8066efd1b8f6f2b4d9c3b0e2ab81ece51b74",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "lib/nlattr.c",
+      "base_blob": "be9c576b6e2dc6d35d67d31f15014ab747f478ce",
+      "target_blob": "be9c576b6e2dc6d35d67d31f15014ab747f478ce",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/core/Makefile",
+      "base_blob": "9ef2099c5426336f135f2889a6a8dba71d274a47",
+      "target_blob": "c20e520358b8e1da7cfd6036996951e426dc5f7c",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/core/dev.c",
+      "base_blob": "91da33c29aa1822103d91afe4751cef3a8c121da",
+      "target_blob": "e47aa25354bba454b326cc938fd4fb9624903651",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/core/dev_api.c",
+      "base_blob": "437947dd08ed536add5a01c9224fd6d178a0121a",
+      "target_blob": "437947dd08ed536add5a01c9224fd6d178a0121a",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/core/dev_ioctl.c",
+      "base_blob": "7840033142556c53e772f460f95bd602e3bdcae2",
+      "target_blob": "f6029f60c1dc96cfd76e725d81ccfae227b69478",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/core/devmem.c",
+      "base_blob": "9b937d426cb9a471cbc14c9fa93fe9a523385df9",
+      "target_blob": "87f238020c9119845ec5160fdb567f3688c72912",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/core/netdev-genl-gen.c",
+      "base_blob": "e9a2a6f26cb7d8b1b4451553127fe451571fe5e8",
+      "target_blob": "f83790341eae68e6d550d8e979527acaf602a2c0",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/core/netdev-genl.c",
+      "base_blob": "d42e4c4d7a7d3791274a61a846e045edeb6bf0a8",
+      "target_blob": "2f772fc124ab01210689c1d38747402a97906c95",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/core/netdev_config.c",
+      "base_blob": null,
+      "target_blob": "f14af365d5cd7022bc180d3b5c0efc4fc09fc21d",
+      "scope": "fuente de contrato",
+      "observacion": "HTTP 404 en base, ausencia contrastada por listado completo del directorio fijado y Makefile"
+    },
+    {
+      "path": "net/core/netdev_queues.c",
+      "base_blob": "251f27a8307f59fd745dd7984aa189435ff06046",
+      "target_blob": "f5558b12877c528b6698df7ea6f71df8c1a96d00",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/core/netdev_rx_queue.c",
+      "base_blob": "485bdb7447b99acac846c46cadecaaa0c66a660c",
+      "target_blob": "00a7011eb4d5789234cefc8f641d1761ac8ce923",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/core/page_pool_user.c",
+      "base_blob": "ee5060d8eec0eb7bab7c2262933de0d6fd19bd34",
+      "target_blob": "ef4261c0e8eaf4e20ee4d7a872a657c025ba3670",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/core/sock_diag.c",
+      "base_blob": "026ce9bd9e5e63efd98a8303df53c6fb443044d8",
+      "target_blob": "f67accd606753251d4164a0afc531c9d4dd5ca02",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/core/timestamping.c",
+      "base_blob": "a50a7ef49ae894bfd23462f2a9eb3c762483af26",
+      "target_blob": "a50a7ef49ae894bfd23462f2a9eb3c762483af26",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/devlink/core.c",
+      "base_blob": "0a31f28c8128cf13b076b7c0c4ffa7830640cfc5",
+      "target_blob": "bddbbbf000fe1e8760f477e6a2c384607dfb8bbc",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/devlink/dev.c",
+      "base_blob": "ed442c1bed8db69901214bf2b490b49d899d8de3",
+      "target_blob": "55959b0ff5ab4d107c3753f498e63162833d1b01",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/devlink/devl_internal.h",
+      "base_blob": "14eaad9cfe35718f38c401ad1b01df9595f58c85",
+      "target_blob": "cdf894ba5a9d7e18058fb36d9e15fe330f7f65b3",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/devlink/health.c",
+      "base_blob": "0798c82096bdc837c7627609528c9b842b4c4c65",
+      "target_blob": "8ce6cd399cb7d400e4a16c9a390a36eb9517ccab",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/devlink/netlink.c",
+      "base_blob": "593605c1b1ef4d32eab50c7701b329936b447351",
+      "target_blob": "75fe1074609c8e93f93e7c750983fdece19773a2",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/devlink/netlink_gen.c",
+      "base_blob": "5ad435aee29de15156e3aff8233a3e663009721e",
+      "target_blob": "dec00133178d12cedf8881e80f6228b4e63b9147",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/devlink/param.c",
+      "base_blob": "70e69523412cb632611c4d7313a0d2d3c90ac514",
+      "target_blob": "95ac9db8c993d321336dee767f0d7a7d20d53daf",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/devlink/port.c",
+      "base_blob": "21c72f1af9259c54da19b4324c55b2bf7e791e1d",
+      "target_blob": "1528f2d148dfc6cac77a4b7f50aed23b40c20b36",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/devlink/rate.c",
+      "base_blob": "de13b9818dfcc945ee3c4585394fe16609e9660d",
+      "target_blob": "e727c8b8b33ea0bea6ca88dbb3decee034233879",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/devlink/resource.c",
+      "base_blob": "dc9a55e443c210bfec5cf1612fe28b8f6b7a62fa",
+      "target_blob": "c3cfda7ea070391b353442916a1e1c88654f07b1",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/ethtool/Makefile",
+      "base_blob": "1e493553b97773e0e5df557c1d4151427f4f4f54",
+      "target_blob": "629c10916670ecc2dc5f3dbb7091c1c126679975",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/ethtool/channels.c",
+      "base_blob": "ca4f80282448b680543e1b579adb1de6d67ade11",
+      "target_blob": "64ef8cff20051ac29704f03b39b1a4eb947d8dad",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/ethtool/coalesce.c",
+      "base_blob": "cace02d964cb210e1dce60e0625c3d9e62c80028",
+      "target_blob": "e73fc3e5a02ba7f928f860aa01a19a1173b92b24",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/ethtool/common.c",
+      "base_blob": "146c7eaedc5acf3fa423c5ab32643b111a4faee5",
+      "target_blob": "23db40618fed147c4fa3de754b100cda1f98f5cd",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/ethtool/ioctl.c",
+      "base_blob": "cb5d9108445893ecdb122522561582c4722e6b6b",
+      "target_blob": "b2820f02ca2790a8a3c13395e20040ee6976006f",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/ethtool/module.c",
+      "base_blob": "8a313c975e2f582346b20cd8214b353a5815a4f1",
+      "target_blob": "9cf670e089f2be07640160e4f739ce7d5b43650a",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/ethtool/mse.c",
+      "base_blob": null,
+      "target_blob": "e91b74430f763f0bb86400e19ea0bfaa7711c9a5",
+      "scope": "fuente de contrato",
+      "observacion": "HTTP 404 en base, ausencia contrastada por listado completo del directorio fijado y Makefile"
+    },
+    {
+      "path": "net/ethtool/netlink.c",
+      "base_blob": "28577b878fd5b5986ccd10f206094051657304d5",
+      "target_blob": "1af395b54330e263d606198bd79b2b60db6ba1ba",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/ethtool/netlink.h",
+      "base_blob": "3923188097ac0a582cb75c798bd81dd5ad9bd563",
+      "target_blob": "3e969a070f9fe4aa2f56579d0ed708c80db6d826",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/ethtool/pause.c",
+      "base_blob": "0f9af1e6654842cbdbfd49983dc2956e68e201cb",
+      "target_blob": "ccaec8e878b2b6cf59dc9d8a180b02e1ba6d2a7a",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/ethtool/phy.c",
+      "base_blob": "98392a3c34b5b58266df78df7db6206a13ca30a2",
+      "target_blob": "018b0412be862afaa93209bc5721c7d0b6499c26",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/ethtool/rings.c",
+      "base_blob": "aeedd5ec6b8cdfc298042587172d78d0ef3d36a3",
+      "target_blob": "9054c89c5d7bb26551890528968e4149be058815",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/ethtool/rss.c",
+      "base_blob": "b122f67dbde1d6057dd22a8deeea6996a69887e7",
+      "target_blob": "d4a1a4724b67537576776e014cc4e6e5fff6fb97",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/ethtool/ts.h",
+      "base_blob": "d901a879a67100ad8bed922c4f3c682325ccefc2",
+      "target_blob": "d901a879a67100ad8bed922c4f3c682325ccefc2",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/ethtool/tsconfig.c",
+      "base_blob": "a121928038b0552c876574d03354639ad4d1ad34",
+      "target_blob": "2db0e7ba8b9f568d25e7c39e7eaf43d5a251781c",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/ethtool/tsinfo.c",
+      "base_blob": "53f12128a1a580b560f01be8cd34fc68abb4cabe",
+      "target_blob": "c9b680a9cc3fd080f032e3b38dd6afc4999eed14",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/ipv4/inet_diag.c",
+      "base_blob": "3f5b1418a6109bd4e398fb2a7d95013044e75f08",
+      "target_blob": "34b77aa87d0a48bcbceb7f2935a210a347812cc6",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/ipv4/tcp_diag.c",
+      "base_blob": "7935702e394b26d1ea2f2a990f645e0a681c6fbd",
+      "target_blob": "ba1fdbe9807fd2942460d71744f2147fa4638313",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/ipv4/udp_diag.c",
+      "base_blob": "6e491c720c9075bcef9d5daf9bc852fab3412231",
+      "target_blob": "f4b24e628cf8ded821d0c1887dd6ca5b83c4c8e2",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/netlink/genetlink.c",
+      "base_blob": "7925a7913bc4f69e7747752c6020d79d6560cdf2",
+      "target_blob": "e5d4f3c4e22ac11b3117bf0faaf965741550a2b1",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/unix/diag.c",
+      "base_blob": "c9c1e51c4419693cf22ea5bb26e666393c2fe832",
+      "target_blob": "cca7dea05370946b14e838d8ad3f080ffa49cf8e",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/xfrm/Kconfig",
+      "base_blob": "f0157702718ff630d0eb055b899b4589a8e43b6d",
+      "target_blob": "4a62817a88f8feec82b14e5ca119d65a3602fffb",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/xfrm/xfrm_compat.c",
+      "base_blob": "b8d2e6930041a9e2894c62d225e207b70b0b24c7",
+      "target_blob": "af5cb36d691ea9d2b0dc9a2435bcc8b027800805",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/xfrm/xfrm_device.c",
+      "base_blob": "4719aba331cd6608d1fa77cfedbec0e8e112ffa3",
+      "target_blob": "3bbb970cd337f6ea663597f6f582325dcf98e94f",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/xfrm/xfrm_output.c",
+      "base_blob": "262eea7bdea302a41b5b9d4069f74b1a7c2305bd",
+      "target_blob": "60ffe9549c0946196a34351f72b28d15199f7e09",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/xfrm/xfrm_policy.c",
+      "base_blob": "b737139b3fc63209c81e2ba8392fc62bd633707e",
+      "target_blob": "0ca47a5f553e7feaf06fd87dbd2521275503d8bb",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/xfrm/xfrm_state.c",
+      "base_blob": "f0dd25bdd5d090ccdf4a93361904697a7b18401e",
+      "target_blob": "a1284fecea7a077302596514b0c84f72e82f8b77",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/xfrm/xfrm_user.c",
+      "base_blob": "2560f3653bd38fc9a0f68f610263ea1114a081da",
+      "target_blob": "0ef896d196e9e77d4366cafc814b8c50d78c12d3",
+      "scope": "fuente de contrato"
+    }
+  ],
+  "control_fuentes": {
+    "rutas": 74,
+    "rutas_pareadas": 72,
+    "rutas_unilaterales": 2,
+    "blobs_recuperados": 146,
+    "identicos": 9,
+    "modificados": 63,
+    "metodo": "Por ruta/revisión exacta: git hash-object recalculado sobre contenido y comparado con SHA retornado en consulta. Los pares idénticos no acreditan equivalencia de comportamiento. Las fuentes marcadas cribado no se declaran revisadas exhaustivamente.",
+    "consultas_fallidas": [
+      {
+        "path": "net/ethtool/mse.c",
+        "revision": "base",
+        "resultado": "HTTP 404; ausencia contrastada con listado de directorio"
+      },
+      {
+        "path": "net/core/netdev_config.c",
+        "revision": "base",
+        "resultado": "HTTP 404; ausencia contrastada con listado de directorio"
+      }
+    ]
+  },
+  "listados_base": {
+    "net/ethtool": {
+      "base_ref": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+      "entries": [
+        {
+          "name": "Makefile",
+          "sha": "1e493553b97773e0e5df557c1d4151427f4f4f54",
+          "type": "file"
+        },
+        {
+          "name": "bitset.c",
+          "sha": "4691d6d0f2b7543c8d7cb781af7a494e42bd906a",
+          "type": "file"
+        },
+        {
+          "name": "bitset.h",
+          "sha": "c2c2e0051d004665756ffcdf3f78fc481bddeca3",
+          "type": "file"
+        },
+        {
+          "name": "cabletest.c",
+          "sha": "0364b8fb577bc3ade49d5937b176dc08c1a02dc5",
+          "type": "file"
+        },
+        {
+          "name": "channels.c",
+          "sha": "ca4f80282448b680543e1b579adb1de6d67ade11",
+          "type": "file"
+        },
+        {
+          "name": "cmis.h",
+          "sha": "778783a0f23c0bfba518666bf07220c145a12b64",
+          "type": "file"
+        },
+        {
+          "name": "cmis_cdb.c",
+          "sha": "b39c7d47580dadd75d763a471fe374f324609d5f",
+          "type": "file"
+        },
+        {
+          "name": "cmis_fw_update.c",
+          "sha": "dff83807e975c520dd4045818d626c9ee6c4618f",
+          "type": "file"
+        },
+        {
+          "name": "coalesce.c",
+          "sha": "cace02d964cb210e1dce60e0625c3d9e62c80028",
+          "type": "file"
+        },
+        {
+          "name": "common.c",
+          "sha": "146c7eaedc5acf3fa423c5ab32643b111a4faee5",
+          "type": "file"
+        },
+        {
+          "name": "common.h",
+          "sha": "1609cf4e53ebbd74026cba4fc35dcb1e467e0ed9",
+          "type": "file"
+        },
+        {
+          "name": "debug.c",
+          "sha": "0b2dea56d46171b9adf471f47cf7e007f58403c5",
+          "type": "file"
+        },
+        {
+          "name": "eee.c",
+          "sha": "bf398973eb8a0d825261e35324aba55a7133d22f",
+          "type": "file"
+        },
+        {
+          "name": "eeprom.c",
+          "sha": "80af38a6c76acf65ceebe6d4f40baadffd541ebf",
+          "type": "file"
+        },
+        {
+          "name": "features.c",
+          "sha": "f2217983be2bdb59800849e2b6898bf9c7b73dc7",
+          "type": "file"
+        },
+        {
+          "name": "fec.c",
+          "sha": "4669e74cbcaaa0b4335449f32bd4ff729e617e92",
+          "type": "file"
+        },
+        {
+          "name": "ioctl.c",
+          "sha": "cb5d9108445893ecdb122522561582c4722e6b6b",
+          "type": "file"
+        },
+        {
+          "name": "linkinfo.c",
+          "sha": "2d729acdaf031ae23f4f3096a6c86474149f320d",
+          "type": "file"
+        },
+        {
+          "name": "linkmodes.c",
+          "sha": "4ce4f29d2a7a07cfe08d43ecc8c3e3d9ec7467fc",
+          "type": "file"
+        },
+        {
+          "name": "linkstate.c",
+          "sha": "3dc52a39d345252172b8b2d128948a35e0d265d8",
+          "type": "file"
+        },
+        {
+          "name": "mm.c",
+          "sha": "29bbbc149375d467a6a40c3f26dd93892b3809e8",
+          "type": "file"
+        },
+        {
+          "name": "module.c",
+          "sha": "8a313c975e2f582346b20cd8214b353a5815a4f1",
+          "type": "file"
+        },
+        {
+          "name": "module_fw.h",
+          "sha": "634543a12d0c1c8a6109de0c0c718de151780a86",
+          "type": "file"
+        },
+        {
+          "name": "netlink.c",
+          "sha": "28577b878fd5b5986ccd10f206094051657304d5",
+          "type": "file"
+        },
+        {
+          "name": "netlink.h",
+          "sha": "3923188097ac0a582cb75c798bd81dd5ad9bd563",
+          "type": "file"
+        },
+        {
+          "name": "pause.c",
+          "sha": "0f9af1e6654842cbdbfd49983dc2956e68e201cb",
+          "type": "file"
+        },
+        {
+          "name": "phc_vclocks.c",
+          "sha": "cadaabed60bd96be2c4c81560d916df5f607b0c9",
+          "type": "file"
+        },
+        {
+          "name": "phy.c",
+          "sha": "98392a3c34b5b58266df78df7db6206a13ca30a2",
+          "type": "file"
+        },
+        {
+          "name": "plca.c",
+          "sha": "e1f7820a6158f489c8ad55b6c1a3e77dca600ed4",
+          "type": "file"
+        },
+        {
+          "name": "privflags.c",
+          "sha": "297be6a13ab9a8af7b0bdee14fe5bb3b84117d59",
+          "type": "file"
+        },
+        {
+          "name": "pse-pd.c",
+          "sha": "aa4514333d13bda2dea0c1443d8b57aa2c754cec",
+          "type": "file"
+        },
+        {
+          "name": "rings.c",
+          "sha": "aeedd5ec6b8cdfc298042587172d78d0ef3d36a3",
+          "type": "file"
+        },
+        {
+          "name": "rss.c",
+          "sha": "b122f67dbde1d6057dd22a8deeea6996a69887e7",
+          "type": "file"
+        },
+        {
+          "name": "stats.c",
+          "sha": "3ca8eb2a3b314ae675beb37106a45a8c97cf4309",
+          "type": "file"
+        },
+        {
+          "name": "strset.c",
+          "sha": "872ca593b97668c422c2f751f2ce2bf354079fa0",
+          "type": "file"
+        },
+        {
+          "name": "ts.h",
+          "sha": "d901a879a67100ad8bed922c4f3c682325ccefc2",
+          "type": "file"
+        },
+        {
+          "name": "tsconfig.c",
+          "sha": "a121928038b0552c876574d03354639ad4d1ad34",
+          "type": "file"
+        },
+        {
+          "name": "tsinfo.c",
+          "sha": "53f12128a1a580b560f01be8cd34fc68abb4cabe",
+          "type": "file"
+        },
+        {
+          "name": "tunnels.c",
+          "sha": "b4ce47dd2aa6015dc1f64172abc7631799bab666",
+          "type": "file"
+        },
+        {
+          "name": "wol.c",
+          "sha": "a39d8000d808ae4cd60dae268afdee5a436c5215",
+          "type": "file"
+        }
+      ]
+    },
+    "net/core": {
+      "base_ref": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+      "entries": [
+        {
+          "name": "Makefile",
+          "sha": "9ef2099c5426336f135f2889a6a8dba71d274a47",
+          "type": "file"
+        },
+        {
+          "name": "bpf_sk_storage.c",
+          "sha": "26966996082992e1040d327ff1949e883f340226",
+          "type": "file"
+        },
+        {
+          "name": "datagram.c",
+          "sha": "173b5d97bd409aaa84b49324ab6d6b14ae66d701",
+          "type": "file"
+        },
+        {
+          "name": "dev.c",
+          "sha": "91da33c29aa1822103d91afe4751cef3a8c121da",
+          "type": "file"
+        },
+        {
+          "name": "dev.h",
+          "sha": "6a84413e673ae5361aa2b2b66af1ea2c1ca32901",
+          "type": "file"
+        },
+        {
+          "name": "dev_addr_lists.c",
+          "sha": "056bca6fce1238470cab1323ec43ffb1af4e2201",
+          "type": "file"
+        },
+        {
+          "name": "dev_addr_lists_test.c",
+          "sha": "fba926d5ec0d8477263689316d50b321b674dd26",
+          "type": "file"
+        },
+        {
+          "name": "dev_api.c",
+          "sha": "437947dd08ed536add5a01c9224fd6d178a0121a",
+          "type": "file"
+        },
+        {
+          "name": "dev_ioctl.c",
+          "sha": "7840033142556c53e772f460f95bd602e3bdcae2",
+          "type": "file"
+        },
+        {
+          "name": "devmem.c",
+          "sha": "9b937d426cb9a471cbc14c9fa93fe9a523385df9",
+          "type": "file"
+        },
+        {
+          "name": "devmem.h",
+          "sha": "674279180dc8d5423c0748849a38c975aa082293",
+          "type": "file"
+        },
+        {
+          "name": "drop_monitor.c",
+          "sha": "996ae451af628d1fc240055f0ff3c036abe91dd6",
+          "type": "file"
+        },
+        {
+          "name": "dst.c",
+          "sha": "1dae26c51ebec0bd4fc088284ce7165606d5eaf6",
+          "type": "file"
+        },
+        {
+          "name": "dst_cache.c",
+          "sha": "9ab4902324e196dbed807d5da34d368e17676cc5",
+          "type": "file"
+        },
+        {
+          "name": "failover.c",
+          "sha": "7fc3b9d8ab2a64289848bb1c9e7c6e01444df308",
+          "type": "file"
+        },
+        {
+          "name": "fib_notifier.c",
+          "sha": "5cdca49b1d7c1cc9097c6a9fe93fae701c54eaca",
+          "type": "file"
+        },
+        {
+          "name": "fib_rules.c",
+          "sha": "cf374c208732588d03f115b1e0f42ab9683acad9",
+          "type": "file"
+        },
+        {
+          "name": "filter.c",
+          "sha": "8b76dd12010387b01888f2cd88259f26974fe78d",
+          "type": "file"
+        },
+        {
+          "name": "flow_dissector.c",
+          "sha": "1be6c739e3c718b4561195a20e49cc3911874af1",
+          "type": "file"
+        },
+        {
+          "name": "flow_offload.c",
+          "sha": "bc5169482710b4c26352fdcc979e8f7665d95e17",
+          "type": "file"
+        },
+        {
+          "name": "gen_estimator.c",
+          "sha": "f112156db587ba54a995a68ead5a35fe0cb16230",
+          "type": "file"
+        },
+        {
+          "name": "gen_stats.c",
+          "sha": "b71ccaec0991461333dbe465ee619bca4a06e75b",
+          "type": "file"
+        },
+        {
+          "name": "gro.c",
+          "sha": "87ccc393721e807203aef5aa7227e80f5d6c8842",
+          "type": "file"
+        },
+        {
+          "name": "gro_cells.c",
+          "sha": "ca82da018be933b95aa3aae930cf5131fdd605b5",
+          "type": "file"
+        },
+        {
+          "name": "gso.c",
+          "sha": "e96ef63500648742aa03483949461ab16ac8c71e",
+          "type": "file"
+        },
+        {
+          "name": "hotdata.c",
+          "sha": "95d0a4df10069e4529fb9e5b58e8391574085cf1",
+          "type": "file"
+        },
+        {
+          "name": "hwbm.c",
+          "sha": "ac1a66df9adc03c4624604bb15dfbabdbe32c74c",
+          "type": "file"
+        },
+        {
+          "name": "ieee8021q_helpers.c",
+          "sha": "669b357b73b2d7746e4856afdc8187cbaa4f9a6d",
+          "type": "file"
+        },
+        {
+          "name": "link_watch.c",
+          "sha": "25c455c10a01cf535d6a7d2952d51434fe462690",
+          "type": "file"
+        },
+        {
+          "name": "lock_debug.c",
+          "sha": "9e9fb25314b9c3cffbd66b6714b95b2d03e021ec",
+          "type": "file"
+        },
+        {
+          "name": "lwt_bpf.c",
+          "sha": "6d29da9f5460b2c152a516ae1d37f294f288ac58",
+          "type": "file"
+        },
+        {
+          "name": "lwtunnel.c",
+          "sha": "b01a395d9a96609b29365a8fdfe7b0b22914919c",
+          "type": "file"
+        },
+        {
+          "name": "mp_dmabuf_devmem.h",
+          "sha": "67cd0dd7319c347489d34d1004716b37ad8731c1",
+          "type": "file"
+        },
+        {
+          "name": "neighbour.c",
+          "sha": "ce537eca1640982d52b3f833524a3ae579e002fa",
+          "type": "file"
+        },
+        {
+          "name": "net-procfs.c",
+          "sha": "7dbfa6109f0b871d4c98cb3bad81dddfe7f32f40",
+          "type": "file"
+        },
+        {
+          "name": "net-sysfs.c",
+          "sha": "e408f0b6786b7f284c9cc3836bc807e46a996835",
+          "type": "file"
+        },
+        {
+          "name": "net-sysfs.h",
+          "sha": "e938f25e8e86f9dfd8f710a08922c4cabf662c2e",
+          "type": "file"
+        },
+        {
+          "name": "net-traces.c",
+          "sha": "f2fa34b1d78d8dc3599b7536ebc0f3587845e46c",
+          "type": "file"
+        },
+        {
+          "name": "net_namespace.c",
+          "sha": "757d387820ccf52bc086b2a176563874b487be7e",
+          "type": "file"
+        },
+        {
+          "name": "net_test.c",
+          "sha": "9c3a590865d2691b92417c64bd6d41f64e6b9bdc",
+          "type": "file"
+        },
+        {
+          "name": "netclassid_cgroup.c",
+          "sha": "dff66d8fb325d28bb15f42641b9ec738b0022353",
+          "type": "file"
+        },
+        {
+          "name": "netdev-genl-gen.c",
+          "sha": "e9a2a6f26cb7d8b1b4451553127fe451571fe5e8",
+          "type": "file"
+        },
+        {
+          "name": "netdev-genl-gen.h",
+          "sha": "cf3fad74511f5b623af171b7819f633fb4890035",
+          "type": "file"
+        },
+        {
+          "name": "netdev-genl.c",
+          "sha": "d42e4c4d7a7d3791274a61a846e045edeb6bf0a8",
+          "type": "file"
+        },
+        {
+          "name": "netdev_queues.c",
+          "sha": "251f27a8307f59fd745dd7984aa189435ff06046",
+          "type": "file"
+        },
+        {
+          "name": "netdev_rx_queue.c",
+          "sha": "485bdb7447b99acac846c46cadecaaa0c66a660c",
+          "type": "file"
+        },
+        {
+          "name": "netevent.c",
+          "sha": "5bb615e963cc974645e811308f6cf00a4ff94411",
+          "type": "file"
+        },
+        {
+          "name": "netmem_priv.h",
+          "sha": "cd95394399b40c3604934ba7898eeeeacb8aee99",
+          "type": "file"
+        },
+        {
+          "name": "netpoll.c",
+          "sha": "a22de992c80243e0e5dab84bf3dc53ddb8c2b5d9",
+          "type": "file"
+        },
+        {
+          "name": "netprio_cgroup.c",
+          "sha": "8456dfbe2eb40b371901c1e753acf8513262ac41",
+          "type": "file"
+        },
+        {
+          "name": "of_net.c",
+          "sha": "93ea425b9248a23f4f95a336e9cdbf0053248e32",
+          "type": "file"
+        },
+        {
+          "name": "page_pool.c",
+          "sha": "e2a169d6f7b0ec0722698d9725822c9c37131bca",
+          "type": "file"
+        },
+        {
+          "name": "page_pool_priv.h",
+          "sha": "2fb06d5f6d559920610e646f61b92769197eb747",
+          "type": "file"
+        },
+        {
+          "name": "page_pool_user.c",
+          "sha": "ee5060d8eec0eb7bab7c2262933de0d6fd19bd34",
+          "type": "file"
+        },
+        {
+          "name": "pktgen.c",
+          "sha": "a180c061a02d954f0b1d152372a02a11744b2bd9",
+          "type": "file"
+        },
+        {
+          "name": "ptp_classifier.c",
+          "sha": "598041b0499e391e53c69712f8e6442414170974",
+          "type": "file"
+        },
+        {
+          "name": "request_sock.c",
+          "sha": "897a8f01a67b4e09197da2241bc5c33ea3d90c29",
+          "type": "file"
+        },
+        {
+          "name": "rtnetlink.c",
+          "sha": "27abc0af8e73586265bc388a76641be9a286fc3b",
+          "type": "file"
+        },
+        {
+          "name": "scm.c",
+          "sha": "938f9616a59c730afaff0be2cf1c90809b5f0ca7",
+          "type": "file"
+        },
+        {
+          "name": "secure_seq.c",
+          "sha": "6a6f2cda5aaef82074718439920c75a75592e967",
+          "type": "file"
+        },
+        {
+          "name": "selftests.c",
+          "sha": "cdff8c310f82522ef05201b658e4a219f3479980",
+          "type": "file"
+        },
+        {
+          "name": "skb_fault_injection.c",
+          "sha": "4235db6bdfad55a9d7ed814542888b8319356c8e",
+          "type": "file"
+        },
+        {
+          "name": "skbuff.c",
+          "sha": "07df2030ccf2af4b948fdfbee58d03016644f964",
+          "type": "file"
+        },
+        {
+          "name": "skmsg.c",
+          "sha": "f5c12ef68675ce1f5834bfd8c4f70cbb0c0f22e4",
+          "type": "file"
+        },
+        {
+          "name": "sock.c",
+          "sha": "857790b478e97ebf2ad86abca2c0563f0466b687",
+          "type": "file"
+        },
+        {
+          "name": "sock_destructor.h",
+          "sha": "2f396e6bfba5a364727f98b160bf2fd3a3731958",
+          "type": "file"
+        },
+        {
+          "name": "sock_diag.c",
+          "sha": "026ce9bd9e5e63efd98a8303df53c6fb443044d8",
+          "type": "file"
+        },
+        {
+          "name": "sock_map.c",
+          "sha": "ebe8e166b6a73a2410a9ba22ae9a386acf167218",
+          "type": "file"
+        },
+        {
+          "name": "sock_reuseport.c",
+          "sha": "eb8d24964e2f6015d84ee80ed8d428c425a00ac5",
+          "type": "file"
+        },
+        {
+          "name": "stream.c",
+          "sha": "7a37e7dd2c43e388a503595cb4de60a7ad9dcd8f",
+          "type": "file"
+        },
+        {
+          "name": "sysctl_net_core.c",
+          "sha": "8cf04b57ade1e0bf61ad4ac219ab4eccf638658a",
+          "type": "file"
+        },
+        {
+          "name": "timestamping.c",
+          "sha": "a50a7ef49ae894bfd23462f2a9eb3c762483af26",
+          "type": "file"
+        },
+        {
+          "name": "tso.c",
+          "sha": "6df997b9076e9842f3de7bb3e34599d8ff4e4fd4",
+          "type": "file"
+        },
+        {
+          "name": "utils.c",
+          "sha": "5e63b0ea21f3fb667b45dc069c67ce6f97ef01d6",
+          "type": "file"
+        },
+        {
+          "name": "xdp.c",
+          "sha": "7a28900c52c6c7a041bbf075dab3de14a5583822",
+          "type": "file"
+        }
+      ]
+    }
+  },
+  "contratos": [
+    {
+      "id": "L020-A",
+      "descripcion": "MSE_GET: calidad de señal PHY",
+      "estado": "ampliacion-de-observacion-confirmada",
+      "fuentes": [
+        "include/uapi/linux/ethtool_netlink_generated.h",
+        "Documentation/netlink/specs/ethtool.yaml",
+        "net/ethtool/mse.c",
+        "net/ethtool/Makefile",
+        "net/ethtool/netlink.c",
+        "include/linux/phy.h"
+      ],
+      "ficha": "red-ethtool.md"
+    },
+    {
+      "id": "L020-B",
+      "descripcion": "Coalescencia CQE y contadores de pausa",
+      "estado": "ampliacion-de-control-y-observacion",
+      "fuentes": [
+        "include/uapi/linux/ethtool_netlink_generated.h",
+        "Documentation/netlink/specs/ethtool.yaml",
+        "include/linux/ethtool.h",
+        "net/ethtool/coalesce.c",
+        "net/ethtool/pause.c"
+      ],
+      "ficha": "red-ethtool.md"
+    },
+    {
+      "id": "L020-C",
+      "descripcion": "RSS: dominio del hash y persistencia de tabla solicitada",
+      "estado": "cambio-de-validacion-confirmado",
+      "fuentes": [
+        "net/ethtool/rss.c",
+        "net/ethtool/ioctl.c",
+        "net/core/netdev_queues.c",
+        "net/ethtool/netlink.h",
+        "Documentation/netlink/specs/ethtool.yaml"
+      ],
+      "ficha": "red-ethtool.md"
+    },
+    {
+      "id": "L020-D",
+      "descripcion": "Reducción de canales y colas ocupadas",
+      "estado": "cambio-de-admision-confirmado",
+      "fuentes": [
+        "net/ethtool/channels.c",
+        "net/ethtool/ioctl.c",
+        "net/core/netdev_queues.c",
+        "include/net/netdev_queues.h"
+      ],
+      "ficha": "red-ethtool.md"
+    },
+    {
+      "id": "L020-E",
+      "descripcion": "TSCONFIG: cardinalidad de bitsets y selección de proveedor",
+      "estado": "cambio-de-admision-y-disponibilidad",
+      "fuentes": [
+        "net/ethtool/tsconfig.c",
+        "net/ethtool/tsinfo.c",
+        "net/ethtool/ts.h",
+        "net/core/timestamping.c",
+        "net/core/dev_ioctl.c",
+        "include/uapi/linux/net_tstamp.h",
+        "net/ethtool/netlink.c"
+      ],
+      "ficha": "red-ethtool.md"
+    },
+    {
+      "id": "L020-F",
+      "descripcion": "Estadísticas legacy y velocidades nuevas: comentario frente a ABI",
+      "estado": "aclaracion-de-contrato-y-ampliacion-nominal",
+      "fuentes": [
+        "include/uapi/linux/ethtool.h",
+        "net/ethtool/ioctl.c",
+        "net/ethtool/common.c"
+      ],
+      "ficha": "red-ethtool.md"
+    },
+    {
+      "id": "L020-G",
+      "descripcion": "Secuenciación de notificaciones Ethtool",
+      "estado": "cambio-de-publicacion-confirmado",
+      "fuentes": [
+        "net/ethtool/netlink.c",
+        "net/ethtool/netlink.h"
+      ],
+      "ficha": "red-ethtool.md"
+    },
+    {
+      "id": "L020-H",
+      "descripcion": "DEVLINK_ATTR_INDEX: identidad alternativa y representación",
+      "estado": "ampliacion-de-identidad-y-discrepancia-representacional",
+      "fuentes": [
+        "include/uapi/linux/devlink.h",
+        "Documentation/netlink/specs/devlink.yaml",
+        "net/devlink/netlink_gen.c",
+        "net/devlink/netlink.c",
+        "net/devlink/devl_internal.h",
+        "net/devlink/core.c",
+        "lib/nlattr.c",
+        "include/net/netlink.h"
+      ],
+      "ficha": "red-devlink.md"
+    },
+    {
+      "id": "L020-I",
+      "descripcion": "Valores por defecto y restablecimiento de parámetros",
+      "estado": "ampliacion-de-estado-y-control-confirmada",
+      "fuentes": [
+        "include/uapi/linux/devlink.h",
+        "Documentation/netlink/specs/devlink.yaml",
+        "net/devlink/param.c",
+        "include/net/devlink.h",
+        "net/devlink/netlink_gen.c"
+      ],
+      "ficha": "red-devlink.md"
+    },
+    {
+      "id": "L020-J",
+      "descripcion": "Parámetros U64_ARRAY e identificadores genéricos",
+      "estado": "ampliacion-de-tipo-confirmada",
+      "fuentes": [
+        "include/uapi/linux/devlink.h",
+        "Documentation/netlink/specs/devlink.yaml",
+        "include/net/devlink.h",
+        "net/devlink/param.c",
+        "net/devlink/netlink_gen.c"
+      ],
+      "ficha": "red-devlink.md"
+    },
+    {
+      "id": "L020-K",
+      "descripcion": "Volcado de recursos por dispositivo o puerto",
+      "estado": "ampliacion-de-ambito-de-consulta",
+      "fuentes": [
+        "include/uapi/linux/devlink.h",
+        "Documentation/netlink/specs/devlink.yaml",
+        "net/devlink/resource.c",
+        "net/devlink/netlink_gen.c",
+        "net/devlink/port.c"
+      ],
+      "ficha": "red-devlink.md"
+    },
+    {
+      "id": "L020-L",
+      "descripcion": "Padres de nodos de tasa entre dispositivos",
+      "estado": "ampliacion-de-topologia-condicionada",
+      "fuentes": [
+        "include/uapi/linux/devlink.h",
+        "Documentation/netlink/specs/devlink.yaml",
+        "net/devlink/rate.c",
+        "net/devlink/netlink_gen.c",
+        "net/devlink/core.c",
+        "include/net/devlink.h"
+      ],
+      "ficha": "red-devlink.md"
+    },
+    {
+      "id": "L020-M",
+      "descripcion": "QUEUE_CREATE: cesión RX física a dispositivo virtual",
+      "estado": "ampliacion-de-recurso-y-autoridad-confirmada",
+      "fuentes": [
+        "include/uapi/linux/netdev.h",
+        "Documentation/netlink/specs/netdev.yaml",
+        "net/core/netdev-genl.c",
+        "net/core/netdev-genl-gen.c",
+        "net/core/netdev_rx_queue.c",
+        "net/core/netdev_queues.c",
+        "include/net/netdev_rx_queue.h",
+        "net/netlink/genetlink.c"
+      ],
+      "ficha": "red-netdev-genl.md"
+    },
+    {
+      "id": "L020-N",
+      "descripcion": "QUEUE_GET: observación de cesión e identidad relativa",
+      "estado": "ampliacion-de-observacion-confirmada",
+      "fuentes": [
+        "include/uapi/linux/netdev.h",
+        "Documentation/netlink/specs/netdev.yaml",
+        "net/core/netdev-genl.c",
+        "net/core/netdev-genl-gen.c",
+        "net/core/netdev_rx_queue.c"
+      ],
+      "ficha": "red-netdev-genl.md"
+    },
+    {
+      "id": "L020-O",
+      "descripcion": "BIND_RX: tamaño de página DMA-BUF",
+      "estado": "ampliacion-de-configuracion-condicionada",
+      "fuentes": [
+        "include/uapi/linux/netdev.h",
+        "Documentation/netlink/specs/netdev.yaml",
+        "net/core/netdev-genl.c",
+        "net/core/netdev-genl-gen.c",
+        "net/core/devmem.c",
+        "net/core/netdev_config.c",
+        "net/core/Makefile",
+        "net/core/netdev_rx_queue.c"
+      ],
+      "ficha": "red-netdev-genl.md"
+    },
+    {
+      "id": "L020-P",
+      "descripcion": "BIND_TX: proveedor físico detrás de virtual",
+      "estado": "cambio-de-disponibilidad-confirmado",
+      "fuentes": [
+        "net/core/netdev-genl.c",
+        "net/core/netdev-genl-gen.c",
+        "net/core/devmem.c",
+        "net/core/netdev_rx_queue.c",
+        "include/uapi/linux/netdev.h"
+      ],
+      "ficha": "red-netdev-genl.md"
+    },
+    {
+      "id": "L020-Q",
+      "descripcion": "NAPI threaded busy poll y filtros page-pool",
+      "estado": "ampliacion-de-control-y-observacion",
+      "fuentes": [
+        "include/uapi/linux/netdev.h",
+        "Documentation/netlink/specs/netdev.yaml",
+        "net/core/netdev-genl-gen.c",
+        "net/core/netdev-genl.c",
+        "net/core/dev.c",
+        "net/core/dev_api.c",
+        "net/core/page_pool_user.c"
+      ],
+      "ficha": "red-netdev-genl.md"
+    },
+    {
+      "id": "L020-R",
+      "descripcion": "INET_DIAG: temporizador de ACK diferido",
+      "estado": "ampliacion-de-observacion-confirmada",
+      "fuentes": [
+        "include/uapi/linux/inet_diag.h",
+        "net/ipv4/inet_diag.c",
+        "net/ipv4/tcp_diag.c",
+        "include/net/inet_connection_sock.h"
+      ],
+      "ficha": "red-sock-diag.md"
+    },
+    {
+      "id": "L020-S",
+      "descripcion": "UDP-Lite diag: retirada del proveedor y autoridad de destroy",
+      "estado": "retirada-de-proveedor-confirmada",
+      "fuentes": [
+        "net/ipv4/udp_diag.c",
+        "net/ipv4/inet_diag.c",
+        "net/core/sock_diag.c",
+        "include/uapi/linux/sock_diag.h"
+      ],
+      "ficha": "red-sock-diag.md"
+    },
+    {
+      "id": "L020-T",
+      "descripcion": "UNIX_DIAG_VFS: corrección de documentación, no cambio de ABI",
+      "estado": "correccion-textual-de-origen-confirmada",
+      "fuentes": [
+        "include/uapi/linux/unix_diag.h",
+        "net/unix/diag.c"
+      ],
+      "ficha": "red-sock-diag.md"
+    },
+    {
+      "id": "L020-U",
+      "descripcion": "MARK exacto en búsqueda de asociaciones por SPI",
+      "estado": "cambio-de-seleccion-confirmado",
+      "fuentes": [
+        "include/uapi/linux/xfrm.h",
+        "net/xfrm/xfrm_user.c",
+        "net/xfrm/xfrm_state.c",
+        "include/net/xfrm.h"
+      ],
+      "ficha": "red-xfrm.md"
+    },
+    {
+      "id": "L020-V",
+      "descripcion": "XFRM_MSG_MIGRATE_STATE: traslado individual de SA",
+      "estado": "ampliacion-de-mutacion-condicionada",
+      "fuentes": [
+        "include/uapi/linux/xfrm.h",
+        "net/xfrm/xfrm_user.c",
+        "net/xfrm/xfrm_state.c",
+        "net/xfrm/xfrm_compat.c",
+        "net/xfrm/Kconfig",
+        "include/net/xfrm.h"
+      ],
+      "ficha": "red-xfrm.md"
+    },
+    {
+      "id": "L020-W",
+      "descripcion": "Migración: efecto, fallo de instalación y notificación",
+      "estado": "cambio-de-efecto-y-publicacion-confirmado",
+      "fuentes": [
+        "net/xfrm/xfrm_user.c",
+        "net/xfrm/xfrm_state.c",
+        "net/xfrm/xfrm_device.c",
+        "net/xfrm/xfrm_policy.c",
+        "include/uapi/linux/xfrm.h"
+      ],
+      "ficha": "red-xfrm.md"
+    },
+    {
+      "id": "L020-X",
+      "descripcion": "TFC padding y actualización de estadísticas de SA",
+      "estado": "cambio-de-validacion-y-observacion-confirmado",
+      "fuentes": [
+        "net/xfrm/xfrm_user.c",
+        "net/xfrm/xfrm_state.c",
+        "net/xfrm/xfrm_output.c",
+        "net/xfrm/xfrm_device.c"
+      ],
+      "ficha": "red-xfrm.md"
+    }
+  ],
+  "man_pages": {
+    "archivos_sha256": {
+      "6.20": "180f0d16a2142dd9671760ac0afeadcc25e861f695eb420293e1206a87ca083f",
+      "6.21": "074b40760c7cf9ad5c8c26e92616435d433870a5d78cbaf6269aeea11b833aa6"
+    },
+    "firma_verificada": false,
+    "originales_seleccionados": 12,
+    "identicos": 4,
+    "normalizados_identicos_cribado": 8,
+    "residuos_contenido_cribado": 0,
+    "paginas": [
+      {
+        "path": "man/man2/close.2",
+        "translation": "close.md",
+        "old_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "new_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "verificacion": "bytes de los dos tarballs y original histórico coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/getsockopt.2",
+        "translation": "getsockopt.md",
+        "old_sha256": "14a25b55a4b98e08908042ac026e2885d30c5ccc7a072dbf19fd1d154b217b77",
+        "new_sha256": "f526940bdc76883822984cbe5cc14a0c2e3485419c6de0dfbf4b6e35284384ce",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de los dos tarballs y original histórico coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/ioctl.2",
+        "translation": "ioctl.md",
+        "old_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "new_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "bytes de los dos tarballs y original histórico coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/poll.2",
+        "translation": "poll.md",
+        "old_sha256": "5b25095965996ebe6d115af4d4086892bd1774a0dc3215fa223630359b081b57",
+        "new_sha256": "d6e65ced5ca8dbdb41b1ee0cb546b3821993913dcbc7213fc32bfe2c0040863f",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de los dos tarballs y original histórico coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/read.2",
+        "translation": "read.md",
+        "old_sha256": "338ffacab563d4ba3b5a13918a108bc564f8d285d7a06eca15e487447202d697",
+        "new_sha256": "8b97a7009d27f23b331d7d46c15fffbcacd660ccb11f802b8ab1d89552e6d4dc",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de los dos tarballs y original histórico coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/recv.2",
+        "translation": "recv.md",
+        "old_sha256": "84ce49863514a05a9ef076b50bb1f2fefb878c7757e4688c21b458a41ab9593f",
+        "new_sha256": "808c11ae2737f4603ee488d9c3cee24da043d3b5727d293a27af2358563d3d65",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de los dos tarballs y original histórico coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/recvmmsg.2",
+        "translation": "recvmmsg.md",
+        "old_sha256": "afcd1479eb7c3d6d8a466627ba94dbe8b0931306a9af0ab3f8f1f19fd057894f",
+        "new_sha256": "455042a4dbfe83f131db924750580a79574d1e51a1226c261d041b681b4865a3",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de los dos tarballs y original histórico coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/send.2",
+        "translation": "send.md",
+        "old_sha256": "e94809fae5e60c5cf288b232ab3f76c64b1beb920b5fd55d444ea74e270ec508",
+        "new_sha256": "93c10d96586648f6984a883bb9adb15289eb52d394ca6cd5bbac2a11770a92ee",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de los dos tarballs y original histórico coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/sendmmsg.2",
+        "translation": "sendmmsg.md",
+        "old_sha256": "424de542fcda4218f81efc13298843aef23c352aa318854c10e75352924bf399",
+        "new_sha256": "16be06f64d7e437bdd43e80739ae1bdf75fe8b6b23f602300ccba0fdfa6e8cec",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de los dos tarballs y original histórico coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/socket.2",
+        "translation": "socket.md",
+        "old_sha256": "24c3e05fe0d95a1079e47df7d2a5f777335f0418cc0b0ee507f6772e50108f54",
+        "new_sha256": "24c3e05fe0d95a1079e47df7d2a5f777335f0418cc0b0ee507f6772e50108f54",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "bytes de los dos tarballs y original histórico coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/socketcall.2",
+        "translation": "socketcall.md",
+        "old_sha256": "54fe50bd90962c1e66eff7c97e853f950dca9274ab2961efe170e78a18073303",
+        "new_sha256": "54fe50bd90962c1e66eff7c97e853f950dca9274ab2961efe170e78a18073303",
+        "status": "identical",
+        "new_license": "GPL-2.0-or-later",
+        "verificacion": "bytes de los dos tarballs y original histórico coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/write.2",
+        "translation": "write.md",
+        "old_sha256": "4bec21b46f12e201aa448bd637bdd2301f3a9a687462c21c6647e5a3c138e4d0",
+        "new_sha256": "ee1deb458d54a57ea5f0ad0b3e6ff734d05fc5030c340b374e89bb5aec2f496a",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de los dos tarballs y original histórico coinciden con SHA-256 del manifiesto"
+      }
+    ],
+    "complementarias_fuera_501": [
+      {
+        "path": "man/man7/sock_diag.7",
+        "old_sha256": "f163fa400cd093fe34a6ecde77a28bd79153938307db16373b8b7c004685802d",
+        "new_sha256": "5fad723af1f9dd4e9e487d054c150ac1962ecae9c4f76b2c8ff4edf2acf7c3ba",
+        "status": "changed",
+        "scope": "complementaria fuera de 501; cotejo de bytes y búsqueda de términos concreta, no traducción"
+      },
+      {
+        "path": "man/man7/netlink.7",
+        "old_sha256": "793e11f12da410152a387abb28349a38db8f8d500494bfdd4eaf0c638aefb8df",
+        "new_sha256": "fdbe6e2f3431c9d4e2d985bc4834e32a685952616cef1c923dc03e1da0c3ef70",
+        "status": "changed",
+        "scope": "complementaria fuera de 501; cotejo de bytes y búsqueda de términos concreta, no traducción"
+      },
+      {
+        "path": "man/man7/rtnetlink.7",
+        "old_sha256": "99c0f115ac2d22c315194614a6c946e02ec58bcaeb0c50f6986dfb2027a34e15",
+        "new_sha256": "99c0f115ac2d22c315194614a6c946e02ec58bcaeb0c50f6986dfb2027a34e15",
+        "status": "identical",
+        "scope": "complementaria fuera de 501; cotejo de bytes y búsqueda de términos concreta, no traducción"
+      },
+      {
+        "path": "man/man7/tcp.7",
+        "old_sha256": "a41d87e58d85c3c2043063049b2064b6dae8333fe78721708e6ce5657afceed9",
+        "new_sha256": "7ac7af23a1b462a59d12493fac3f3262b6650d7b559cd6d43da9e16e4a1df3a0",
+        "status": "changed",
+        "scope": "complementaria fuera de 501; cotejo de bytes y búsqueda de términos concreta, no traducción"
+      },
+      {
+        "path": "man/man7/packet.7",
+        "old_sha256": "c9d47bfa2bd0f6b311ae24d0b5860150ae5829cd69781453a2b8dd7b2df643d7",
+        "new_sha256": "5342ca5a388dbb2dde4d1ab1e4a70494428c85b717b38a3e8f938a742249f767",
+        "status": "changed",
+        "scope": "complementaria fuera de 501; cotejo de bytes y búsqueda de términos concreta, no traducción"
+      },
+      {
+        "path": "man/man7/capabilities.7",
+        "old_sha256": "d538bbde855178c9043157e575acca18791407b7ad0c893629e9b10745ec4740",
+        "new_sha256": "270043252dd0874d3a7036c4110b7be6d3318cfd855a6780279747b839e44ae0",
+        "status": "changed",
+        "scope": "complementaria fuera de 501; cotejo de bytes y búsqueda de términos concreta, no traducción"
+      },
+      {
+        "path": "man/man7/netdevice.7",
+        "old_sha256": "d76f3b811daf81e52690c12a7291135eb450cd714532cc27d77c646ad55b145e",
+        "new_sha256": "d76f3b811daf81e52690c12a7291135eb450cd714532cc27d77c646ad55b145e",
+        "status": "identical",
+        "scope": "complementaria fuera de 501; cotejo de bytes y búsqueda de términos concreta, no traducción"
+      },
+      {
+        "path": "man/man7/unix.7",
+        "old_sha256": "c2b7696e91b209906bc22461afdd9c6a4375426fb724109d3e76681d5d72e692",
+        "new_sha256": "2293af52650cad28b0c1f725cf0abd6a3ec09ef486932365d1695cd43b6165e0",
+        "status": "changed",
+        "scope": "complementaria fuera de 501; cotejo de bytes y búsqueda de términos concreta, no traducción"
+      }
+    ],
+    "textual_localizado": [
+      "sock_diag.7: corrección de orden ino/dev de UNIX_DIAG_VFS en 6.21 sin cambio de layout UAPI",
+      "sock_diag.7: ausencia del nuevo valor de idiag_timer DELACK=5 en ambas ediciones"
+    ],
+    "pendiente": "Cotejo textual integral, revisión de avisos y fidelidad bilingüe; no sumar solapamientos ni fuentes complementarias como fichas."
+  },
+  "incertidumbres": [
+    "L020-H: representación NLA_UINT de 8 bytes dentro del rango u32 frente a lectura nla_get_u32 en búsqueda Devlink: contrastar little/big-endian, longitud, selección de objeto y efectos; hallazgo estático, no prueba de ejecución ni vulnerabilidad demostrada."
+  ],
+  "limites": [
+    "Sin ejecución de kernels, pruebas semilla, firma criptográfica, cobertura exhaustiva de red, o revisión humana/bilingüe.",
+    "Pruebas compat/x32 y otras arquitecturas; autoridad, drivers/configuración, offload, concurrencia, entrega, latencias.",
+    "No sustituir base Zalackware ni asignar competencias maGNUx."
+  ],
+  "siguiente": "021: Netfilter, nftables, conntrack; acotar según evidencia y conservar BPF/XDP, control de tráfico/qdisc, otros protocolos/drivers, cotejo textual y pruebas."
+}
