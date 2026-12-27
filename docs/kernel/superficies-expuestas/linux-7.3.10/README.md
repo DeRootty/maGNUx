@@ -61,6 +61,8 @@
 
 - Lote 020: [Ethtool](revision-semantica/red-ethtool.md), [Devlink](revision-semantica/red-devlink.md), [Netdev Generic Netlink](revision-semantica/red-netdev-genl.md), [Socket diagnostics](revision-semantica/red-sock-diag.md), [XFRM](revision-semantica/red-xfrm.md), [Cruce con man-pages](revision-semantica/man-pages-lote-020.md). Administración/diagnóstico de red, identidad, cesión, migración y observación; pruebas pendientes. [Evidencia](revision-semantica/lote-020.json).
 
+- Lote 021: [Netfilter y nftables](revision-semantica/netfilter-nftables.md), [Conntrack](revision-semantica/netfilter-conntrack.md), [Helpers y objetos CT](revision-semantica/netfilter-helpers.md), [NFQUEUE y NFLOG](revision-semantica/netfilter-nfqueue-nflog.md), [Flowtable y connlimit](revision-semantica/netfilter-flowtable.md), [Cruce con man-pages](revision-semantica/man-pages-lote-021.md). Netfilter, validación, transacciones, límites, referencias, colas, evidencia y flowtable; pruebas pendientes. [Evidencia](revision-semantica/lote-021.json).
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.

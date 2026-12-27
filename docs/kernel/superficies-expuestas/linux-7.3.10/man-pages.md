@@ -126,6 +126,10 @@ Clasificación preliminar de los pasajes que no se igualan tras el cribado. No s
 
 [Contraste directo](revision-semantica/man-pages-lote-020.md): sock_diag.7, fuera de las 501 fichas, corrige en 6.21 el orden de campos UNIX_DIAG_VFS sin modificación del layout UAPI entre los kernels; ambas ediciones omiten el nuevo valor DELACK=5. Una corrección textual de origen y un vacío de cobertura, no errores de traducción acreditados. Se conservan originales, traducciones y cotejo integral pendiente.
 
+## Adenda: Netfilter y conntrack (lote 021)
+
+[Contraste directo](revision-semantica/man-pages-lote-021.md): netlink.7 mantiene la descripción general de NETLINK_NETFILTER y declara falta de detalle, sin describir los atributos nuevos de validación estudiados. Delta textual localizado en fecha y referencia del conector. No es contradicción ni error de traducción acreditado. Se conserva el hallazgo complementario UDP-Lite del lote 018, sin duplicarlo, y el cotejo integral pendiente.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../README.md)
