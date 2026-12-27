@@ -65,6 +65,8 @@
 
 - Lote 022: [BTF](revision-semantica/bpf-btf-formato.md), [bpffs y autoridad](revision-semantica/bpf-bpffs-autoridad.md), [Programas, links y TEST_RUN](revision-semantica/bpf-programas-observacion.md), [Arena](revision-semantica/bpf-arena-memoria.md), [AF_XDP](revision-semantica/bpf-af-xdp.md), [Cruce con man-pages](revision-semantica/man-pages-lote-022.md). BTF, bpffs, programa y link, test_run, arena, AF_XDP; pruebas pendientes. [Evidencia](revision-semantica/lote-022.json).
 
+- Lote 023: [Control RTNL y qdisc](revision-semantica/tc-qdisc-control.md), [Observación de qdisc](revision-semantica/tc-qdisc-observacion.md), [CAKE multicolas](revision-semantica/tc-cake-multicola.md), [Netem, FQ y DualPI2](revision-semantica/tc-netem-fq-temporizacion.md), [Acciones TC](revision-semantica/tc-acciones-clasificadores.md), [Cruce con man-pages](revision-semantica/man-pages-lote-023.md). RTNL qdisc, descartes, GSO, cake_mq, netem, FQ, DualPI2 y acciones TC; pruebas pendientes. [Evidencia](revision-semantica/lote-023.json).
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.

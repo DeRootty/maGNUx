@@ -1,0 +1,1008 @@
+{
+  "lote": "023",
+  "fecha": "2026-12-27",
+  "base": {
+    "version": "6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+  },
+  "destino": {
+    "version": "7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "estado": "cotejo-estatico-focalizado",
+  "fuentes": [
+    {
+      "path": "include/linux/netdevice.h",
+      "base_blob": "d367760b902f147e908b7ade428d39d83d938b6f",
+      "target_blob": "98522648b86efa457c38b9e166b5a8101a96eeb1",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/linux/skbuff.h",
+      "base_blob": "1ce81b7028928066370e148d861824df44b59abc",
+      "target_blob": "23a741877f121afa6544c3072ac1dfecd890076f",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/net/act_api.h",
+      "base_blob": "bac933abcd4cc17f2ffd7b95619f3e1b0693423c",
+      "target_blob": "fd03f6319e8807b64c87523e1d191bbf8140311c",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "include/net/dropreason-core.h",
+      "base_blob": "811057ae8ed2551fd3af76d4e1970c6ba1f01144",
+      "target_blob": "ad2b9745aa2fb1c1df1e39e62966b4c74ecfc263",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/net/dropreason-qdisc.h",
+      "base_blob": null,
+      "target_blob": "fb151cd31751bf2248debbf2f9a05d7ad650abba",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/net/dropreason.h",
+      "base_blob": "7d3b1a2a6feca00ed65c46351e3f7d170cf1c2bb",
+      "target_blob": "1df60645fb2787162f23480cdd79813140ffb36e",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/net/inet_ecn.h",
+      "base_blob": "827b87a95dab3f1f02f966fa7f9346da73ff70a3",
+      "target_blob": "827b87a95dab3f1f02f966fa7f9346da73ff70a3",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "include/net/net_namespace.h",
+      "base_blob": "9a1d7ef17c4e992209ef5d35adcabcd4b94b3e97",
+      "target_blob": "119df9dac7507680538ee05f2e97c77a67ddf61e",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "include/net/pkt_cls.h",
+      "base_blob": "7f0c422307f455bf5b971b26fe000617fe373ffa",
+      "target_blob": "5f5cb36439fe26d940632e845d11e1d64b0b8df9",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/net/pkt_sched.h",
+      "base_blob": "f3649ae8cab63e6f0c67fe6b48f6c5beda713196",
+      "target_blob": "90d3e7943b19abc64f17af87519d2b42f128c158",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "include/net/sch_generic.h",
+      "base_blob": "7d62fde583bd0bb6c629f69a07f8b12531e7ec7a",
+      "target_blob": "1acaadb3e2cf08827bb0d94e1649cfeb9e9c85ac",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/net/sch_priv.h",
+      "base_blob": null,
+      "target_blob": "4789f668ae8743a9acd1769e25b61e8d2a0d9e69",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "include/trace/events/qdisc.h",
+      "base_blob": "ff33f41a9db7066eea30fe9b88d1949140f6c9ab",
+      "target_blob": "d8a5c26774708adfcca63f1cd7d6fde3378cf38a",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/uapi/linux/gen_stats.h",
+      "base_blob": "852f234f1fd634b5d4d5444fc8e2f2e45c4f0839",
+      "target_blob": "852f234f1fd634b5d4d5444fc8e2f2e45c4f0839",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/uapi/linux/if_link.h",
+      "base_blob": "857b83a04b28e1653a2643b06a09ecc50293c049",
+      "target_blob": "43cecca49f017a7c4131d2ff47434f8cba227224",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "include/uapi/linux/pkt_cls.h",
+      "base_blob": "28d94b11d1aa1688d78c7bfbe4559b3496d4cf40",
+      "target_blob": "28d94b11d1aa1688d78c7bfbe4559b3496d4cf40",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/uapi/linux/pkt_sched.h",
+      "base_blob": "c2da76e78badebbdf7d5482cef1a3132aec99fe1",
+      "target_blob": "490efd288526797636ec14b71712815418533343",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/uapi/linux/rtnetlink.h",
+      "base_blob": "dab9493c791b8465c6476990f42c4ee5ae82da2d",
+      "target_blob": "3988b51db539fe4fe8b9b46009b48793c2904a9e",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/core/dev.c",
+      "base_blob": "91da33c29aa1822103d91afe4751cef3a8c121da",
+      "target_blob": "e47aa25354bba454b326cc938fd4fb9624903651",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/core/dev.h",
+      "base_blob": "6a84413e673ae5361aa2b2b66af1ea2c1ca32901",
+      "target_blob": "471bf63607d04e1159cf1f65d88c193178016baf",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/core/gen_stats.c",
+      "base_blob": "b71ccaec0991461333dbe465ee619bca4a06e75b",
+      "target_blob": "9468bc5ca3f46d09c267514bef62e88851c9040b",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/core/rtnetlink.c",
+      "base_blob": "27abc0af8e73586265bc388a76641be9a286fc3b",
+      "target_blob": "9ce9f5c71a15455545ba79a359f1cc3848a8bda2",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/core/skbuff.c",
+      "base_blob": "07df2030ccf2af4b948fdfbee58d03016644f964",
+      "target_blob": "cd3e24a05d8b360fc34a35efb8dc912cf7444308",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/core/sysctl_net_core.c",
+      "base_blob": "8cf04b57ade1e0bf61ad4ac219ab4eccf638658a",
+      "target_blob": "aa3dcc289e29f83a7260a05aa7c25ef874993f7f",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/netlink/af_netlink.c",
+      "base_blob": "9e1f64f18e3f890e3a9f9f5222a0fd5f314e0898",
+      "target_blob": "f88bc34d60b717822405e2e0e394ed07b269d773",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/sched/Kconfig",
+      "base_blob": "6ddff028b81a41d308774a93e38d385c2b0f98c2",
+      "target_blob": "6ddff028b81a41d308774a93e38d385c2b0f98c2",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/sched/Makefile",
+      "base_blob": "5078ea84e6ad7ace33e685ba2ea21f9df6aab77c",
+      "target_blob": "5078ea84e6ad7ace33e685ba2ea21f9df6aab77c",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/sched/act_api.c",
+      "base_blob": "6f9ad397050fa45cd0b45ce6a6599763dc5104f9",
+      "target_blob": "3918e277464f1ecf4d41e4c461140dd42202f4e2",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/sched/act_bpf.c",
+      "base_blob": "06d8f78b73683a70169d2abeab4271246ee6f4dc",
+      "target_blob": "06d8f78b73683a70169d2abeab4271246ee6f4dc",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/sched/act_csum.c",
+      "base_blob": "b6873f393aa33aae3c1f84661b3149cfd4b80f4e",
+      "target_blob": "64002a4bebac34c9762372219748cfcc86f406d6",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/sched/act_ct.c",
+      "base_blob": "9309dca79bf45fe98f7141c71c8d3ad1e15ac6db",
+      "target_blob": "b48e6d2bb5a7b869fcec3f9e715c3eade4a48378",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/sched/act_gate.c",
+      "base_blob": "e21f72c0fc45cbd8d5c7818818e8cf88a0a9e50d",
+      "target_blob": "58cd8264dc66e505c17d0bd68d53e0514f0c6c1f",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/sched/act_mirred.c",
+      "base_blob": "18d9378a9c113447d0105f9cedeeeb5b880b724d",
+      "target_blob": "553342c55cf7c672a11a9a938532f47a1465301b",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/sched/act_mpls.c",
+      "base_blob": "758a13f53213fadec3ae194c66e51052a7501741",
+      "target_blob": "4ea8b2e08c3a4dddfe1670af72a5d487a5219f5e",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/sched/act_pedit.c",
+      "base_blob": "7ce50e303575e3f8749c44f29b1a69675feb8ed0",
+      "target_blob": "99d7e36510bd08d59c1ac517cb5bd0038d08fe87",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/sched/act_police.c",
+      "base_blob": "e5fb45ad76bfed152aba37f9d7d5422835c7bd14",
+      "target_blob": "3f8147f3754933dfed2473d1274559a6be244826",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/sched/act_sample.c",
+      "base_blob": "44319a159b55d5f43762c11bccbde0bb6c7cdf53",
+      "target_blob": "44319a159b55d5f43762c11bccbde0bb6c7cdf53",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/sched/act_skbedit.c",
+      "base_blob": "c52f25e0c0a09bcacfc8ea1219bf032c0545b956",
+      "target_blob": "26258b353cdeec48063413770439878d27ed60cf",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/sched/act_tunnel_key.c",
+      "base_blob": "ff401ace4f3daeee6748cb19983fcc329d1b99b5",
+      "target_blob": "5038348533060ae943cdf6adc40eeee937a20b2b",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/sched/act_vlan.c",
+      "base_blob": "a74621797d6957d68674b18241e817561bc01e26",
+      "target_blob": "6a375fdc63dd066ab73b4d55a8125d5c23f38e42",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/sched/cls_api.c",
+      "base_blob": "975d22dcf6b81d09a1a9214f2cad24f244b61e4d",
+      "target_blob": "a9f54988561f2f423770d7786e9b31c089bd86f2",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/sched/cls_basic.c",
+      "base_blob": "d5ef0a66a73fa9f9c270b8a69086e8d19b2a58a1",
+      "target_blob": "e2a94ba9fba76a734c38ebe632c312e9c1356d32",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/sched/cls_bpf.c",
+      "base_blob": "1c7589e91f31bdee5ac1c5c327141a8b5e90e009",
+      "target_blob": "07ad9556889d4f799ad1136b9ded8ea58c6e396d",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/sched/cls_flower.c",
+      "base_blob": "3ebda12ecf2e136eee05d4d6be42771cc327d6f4",
+      "target_blob": "92a7f2d6efc0216f87ee51c3865e65b41afe548a",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/sched/cls_fw.c",
+      "base_blob": "e32eecdf675fe08090ca0f7d40be82c794d56bb7",
+      "target_blob": "a462b262719c30527819eec5a2cccc229f059a7b",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/sched/cls_matchall.c",
+      "base_blob": "762ba74aa7be016122ce2777625e5b20dfd42240",
+      "target_blob": "c14899b935bfdcd2304b6cbb411cffc8a2f88253",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/sched/cls_u32.c",
+      "base_blob": "ac344aabe8595a34fdd7b89e8bda8f26eae312e6",
+      "target_blob": "76ce2d124079d56ab7b3ec6413f2def639220087",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/sched/sch_api.c",
+      "base_blob": "df271cbc2d9f21e661bde12d5cc110fc5fd202aa",
+      "target_blob": "463ededcdcfe0c517a74dfbf07e33663f1283d18",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/sched/sch_cake.c",
+      "base_blob": "9e89300d5aa22cd26ceb6bd6078cb728c3d7a5b9",
+      "target_blob": "bc26afdd9be2def47ff46144e5d0d4f04311f80b",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/sched/sch_codel.c",
+      "base_blob": "4a639555de79d25a7346341f0bb75281fb5e331f",
+      "target_blob": "a1ba2e355f2d183e5706e0442158f8527770927f",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/sched/sch_drr.c",
+      "base_blob": "8035ffeef2e929bc5c74cd5b029d7062cfbfe3db",
+      "target_blob": "8621d057edd9f9885829a645176c7555f91913c5",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/sched/sch_dualpi2.c",
+      "base_blob": "4642549f2f524f2680ee44a727df98b518e31751",
+      "target_blob": "79eba7209e3d60c9276b8236fb247c9d2ecbc236",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/sched/sch_etf.c",
+      "base_blob": "c4bf7dc3ec86f3816c8a8e386e038bec3bfd65c8",
+      "target_blob": "aaafcf640bc7e8df8738d8b9a9722c3a0379e5fa",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/sched/sch_ets.c",
+      "base_blob": "03f5bb812a274221b27c936d67f46972111e0aff",
+      "target_blob": "6cc902a03838769ad0c764ec77690e1ba88bf767",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/sched/sch_fq.c",
+      "base_blob": "7599a4f7a3e2ad8facf76a03ff323757121fbee5",
+      "target_blob": "35f940b2205df1f20cfa5528dd7b01edbcc9f514",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/sched/sch_fq_codel.c",
+      "base_blob": "4d32fd90f590a7204590b3dc64343e816b7b6355",
+      "target_blob": "e6c87a32950f9b1915fa56ba22ff191a3881e196",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/sched/sch_fq_pie.c",
+      "base_blob": "0d09c7e9f7549e51ceb5f88222476ce853e8a1be",
+      "target_blob": "a5e2a83efb6798db52396c65bdf483a985de0dc4",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/sched/sch_generic.c",
+      "base_blob": "e2dc86758888ab6736278f4622a50d853836d5f5",
+      "target_blob": "d2e0d20f3ba1cddb82987a559d49f6685a756cc1",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/sched/sch_hfsc.c",
+      "base_blob": "b7c7121c361149947d54dcec9c58b54de711795b",
+      "target_blob": "284490fd6ca91e857e9ffd3b16f372249c590687",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/sched/sch_htb.c",
+      "base_blob": "ae1bb2834c744165015eae56bbad192ba86b7120",
+      "target_blob": "1ba67b121de475256f2994cc55a2c5f62cb8a459",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/sched/sch_ingress.c",
+      "base_blob": "c3e18bae8fbfc70cdcee70217e50a5b6d3c109d3",
+      "target_blob": "c3e18bae8fbfc70cdcee70217e50a5b6d3c109d3",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/sched/sch_mq.c",
+      "base_blob": "c860119a8f091c68c64932dee48465f4bca6f901",
+      "target_blob": "5a6b14557d85fdc6c2462ee9e926155438f597b8",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/sched/sch_mqprio.c",
+      "base_blob": "f3e5ef9a9592569db984c27dfa64d23946bf93d0",
+      "target_blob": "6ced7008ef5c8413c76c3122c9d1d4b824702e99",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/sched/sch_mqprio_lib.c",
+      "base_blob": "b3a5572c167b719f96e2947fa4267f1f93077814",
+      "target_blob": "888935e34d4381f85aaf4c97cf9c4bacb93e13f1",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/sched/sch_netem.c",
+      "base_blob": "84356f302bf60ef3eafb31c773b33e63c5594957",
+      "target_blob": "8a1b89a289d8ff3adcfbc106236f6887db60fd44",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/sched/sch_pie.c",
+      "base_blob": "b85726b2896e1e232c1638390c90e1c25901aec6",
+      "target_blob": "3b7863ffd284c97d86d07c1d3475beb18552bbeb",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/sched/sch_prio.c",
+      "base_blob": "6f4388cf104889c3895ddebfa19b7a4dc5a87e19",
+      "target_blob": "79437c587e7ed2e02b73bd6d20a446fb2f4b7516",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/sched/sch_qfq.c",
+      "base_blob": "d82b04827c2c4f30d5dcc7b1ec28e885081bcec1",
+      "target_blob": "e900890e9c54454dcc5d8869aa3dd88e30c35910",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/sched/sch_red.c",
+      "base_blob": "86651a68d401503335e325cb37b2d1f32a8ffcb7",
+      "target_blob": "d7598214270b8e5b6b818be37f1519f64ad537c4",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/sched/sch_sfq.c",
+      "base_blob": "123c0d199b0bfcaa3256b1199dd9e6741ed45bde",
+      "target_blob": "8bbcfc9e85d94b59c840f88f4d289a3d4b3eedcd",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/sched/sch_skbprio.c",
+      "base_blob": "f485f62ab721ab8cde21230c60514708fb479982",
+      "target_blob": "52abfb4015a36408046d96b349497419ab5dacf8",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/sched/sch_taprio.c",
+      "base_blob": "289b3d66cef0331edb582753e8e267ca7acc71f6",
+      "target_blob": "324c02fa23455dc186a94cb960604eea82b11869",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/sched/sch_tbf.c",
+      "base_blob": "4c977f049670a600eafd219c898e5f29597be2c1",
+      "target_blob": "58c9687efb0fd87aaa8c5666ab004fe40c23ba1f",
+      "scope": "fuente de contrato"
+    }
+  ],
+  "control_fuentes": {
+    "rutas": 73,
+    "rutas_pareadas": 71,
+    "rutas_unilaterales": 2,
+    "blobs_recuperados": 144,
+    "identicos": 8,
+    "modificados": 63,
+    "consultas_fallidas": [
+      {
+        "path": "include/net/dropreason-qdisc.h",
+        "revision": "base",
+        "resultado": "HTTP 404; no se usa como prueba aislada de ausencia ni como contrato"
+      },
+      {
+        "path": "include/net/sch_priv.h",
+        "revision": "base",
+        "resultado": "HTTP 404; no se usa como prueba aislada de ausencia ni como contrato"
+      }
+    ],
+    "metodo": "Por ruta/revisión exacta: hash de blob Git recalculado sobre 144 contenidos y comparado con SHA de consulta registrado. Selección de rutas, no inventario exhaustivo de directorios; pares idénticos no acreditan equivalencia de comportamiento. Fuentes marcadas cribado no se declaran revisadas exhaustivamente."
+  },
+  "contratos": [
+    {
+      "id": "L023-A",
+      "descripcion": "Filtro por interfaz y handle en volcado RTM_GETQDISC",
+      "estado": "cambio-de-seleccion-confirmado",
+      "fuentes": [
+        "net/sched/sch_api.c",
+        "include/uapi/linux/rtnetlink.h",
+        "include/uapi/linux/pkt_sched.h",
+        "net/core/dev.h"
+      ],
+      "ficha": "tc-qdisc-control.md"
+    },
+    {
+      "id": "L023-B",
+      "descripcion": "Tamaño de mensajes y propagación de errores de clase",
+      "estado": "cambio-de-error-confirmado",
+      "fuentes": [
+        "net/sched/sch_api.c",
+        "net/netlink/af_netlink.c",
+        "net/core/gen_stats.c"
+      ],
+      "ficha": "tc-qdisc-control.md"
+    },
+    {
+      "id": "L023-C",
+      "descripcion": "Diagnóstico extack de injerto offload",
+      "estado": "cambio-de-diagnostico-confirmado",
+      "fuentes": [
+        "net/sched/sch_api.c",
+        "net/core/rtnetlink.c"
+      ],
+      "ficha": "tc-qdisc-control.md"
+    },
+    {
+      "id": "L023-D",
+      "descripcion": "Desactivación temporal sin reiniciar todas las colas",
+      "estado": "cambio-de-ciclo-de-vida-confirmado",
+      "fuentes": [
+        "net/sched/sch_generic.c",
+        "net/sched/sch_api.c",
+        "net/core/dev.c",
+        "net/sched/sch_mq.c",
+        "net/sched/sch_mqprio.c",
+        "net/sched/sch_taprio.c"
+      ],
+      "ficha": "tc-qdisc-control.md"
+    },
+    {
+      "id": "L023-E",
+      "descripcion": "Evento qdisc:qdisc_drop y nuevo espacio de motivos",
+      "estado": "cambio-de-representacion-de-traza",
+      "fuentes": [
+        "include/trace/events/qdisc.h",
+        "include/net/dropreason-core.h",
+        "include/net/dropreason.h",
+        "include/net/dropreason-qdisc.h",
+        "net/sched/sch_generic.c"
+      ],
+      "ficha": "tc-qdisc-observacion.md"
+    },
+    {
+      "id": "L023-F",
+      "descripcion": "Descarte durante dequeue y atribución diferida",
+      "estado": "cambio-de-observacion-y-ciclo-de-vida",
+      "fuentes": [
+        "include/net/sch_generic.h",
+        "net/sched/sch_generic.c",
+        "net/core/dev.c",
+        "net/sched/sch_dualpi2.c",
+        "net/sched/sch_cake.c"
+      ],
+      "ficha": "tc-qdisc-observacion.md"
+    },
+    {
+      "id": "L023-G",
+      "descripcion": "Validación GSO de longitud/segmentos y resultado de transmisión",
+      "estado": "cambio-de-validacion-y-error-confirmado",
+      "fuentes": [
+        "net/core/dev.c",
+        "include/net/sch_generic.h",
+        "include/linux/skbuff.h",
+        "net/sched/sch_netem.c",
+        "net/sched/sch_cake.c",
+        "net/sched/sch_tbf.c"
+      ],
+      "ficha": "tc-qdisc-observacion.md"
+    },
+    {
+      "id": "L023-H",
+      "descripcion": "Encolado diferido por contención y sysctl qdisc_max_burst",
+      "estado": "incorporacion-de-control-y-resultado",
+      "fuentes": [
+        "net/core/dev.c",
+        "net/core/sysctl_net_core.c",
+        "include/net/sch_generic.h",
+        "include/net/dropreason-core.h"
+      ],
+      "ficha": "tc-qdisc-observacion.md"
+    },
+    {
+      "id": "L023-I",
+      "descripcion": "Registro de cake_mq y requisitos de topología",
+      "estado": "incorporacion-de-proveedor-confirmada",
+      "fuentes": [
+        "net/sched/sch_cake.c",
+        "net/sched/sch_mq.c",
+        "net/sched/Kconfig",
+        "net/sched/Makefile",
+        "include/uapi/linux/pkt_sched.h"
+      ],
+      "ficha": "tc-cake-multicola.md"
+    },
+    {
+      "id": "L023-J",
+      "descripcion": "Configuración común, injerto y autorate",
+      "estado": "cambio-de-admision-confirmado",
+      "fuentes": [
+        "net/sched/sch_cake.c",
+        "net/sched/sch_mq.c",
+        "include/uapi/linux/pkt_sched.h"
+      ],
+      "ficha": "tc-cake-multicola.md"
+    },
+    {
+      "id": "L023-K",
+      "descripcion": "Reparto de tasa y atributo ACTIVE_QUEUES",
+      "estado": "ampliacion-de-estadistica-y-comportamiento",
+      "fuentes": [
+        "include/uapi/linux/pkt_sched.h",
+        "net/sched/sch_cake.c",
+        "net/sched/sch_mq.c"
+      ],
+      "ficha": "tc-cake-multicola.md"
+    },
+    {
+      "id": "L023-L",
+      "descripcion": "Agregación de estadísticas de MQ y MQPRIO por cola",
+      "estado": "cambio-de-contabilidad-y-observacion",
+      "fuentes": [
+        "net/sched/sch_mq.c",
+        "net/sched/sch_mqprio.c",
+        "net/core/gen_stats.c",
+        "include/net/sch_generic.h",
+        "include/linux/netdevice.h"
+      ],
+      "ficha": "tc-cake-multicola.md"
+    },
+    {
+      "id": "L023-M",
+      "descripcion": "Nueva representación tc_netem_xstats",
+      "estado": "ampliacion-de-uapi-confirmada",
+      "fuentes": [
+        "include/uapi/linux/pkt_sched.h",
+        "include/uapi/linux/gen_stats.h",
+        "net/sched/sch_netem.c",
+        "net/core/gen_stats.c",
+        "net/sched/sch_api.c"
+      ],
+      "ficha": "tc-netem-fq-temporizacion.md"
+    },
+    {
+      "id": "L023-N",
+      "descripcion": "Contadores de eventos netem y corrección de ECN",
+      "estado": "cambio-de-contabilidad-confirmado",
+      "fuentes": [
+        "net/sched/sch_netem.c",
+        "include/uapi/linux/pkt_sched.h"
+      ],
+      "ficha": "tc-netem-fq-temporizacion.md"
+    },
+    {
+      "id": "L023-O",
+      "descripcion": "Corrupción sobre skb completo y errores netem por extack",
+      "estado": "cambio-de-proveedor-y-diagnostico",
+      "fuentes": [
+        "net/sched/sch_netem.c"
+      ],
+      "ficha": "tc-netem-fq-temporizacion.md"
+    },
+    {
+      "id": "L023-P",
+      "descripcion": "Normalización de timestamps en FQ y ajuste de horizonte",
+      "estado": "cambio-de-temporizacion-confirmado",
+      "fuentes": [
+        "net/sched/sch_fq.c",
+        "include/linux/skbuff.h"
+      ],
+      "ficha": "tc-netem-fq-temporizacion.md"
+    },
+    {
+      "id": "L023-Q",
+      "descripcion": "Reajuste del temporizador FQ y cabeza de DualPI2",
+      "estado": "cambio-de-comportamiento-confirmado",
+      "fuentes": [
+        "net/sched/sch_fq.c",
+        "net/sched/sch_dualpi2.c"
+      ],
+      "ficha": "tc-netem-fq-temporizacion.md"
+    },
+    {
+      "id": "L023-R",
+      "descripcion": "Mirred: bucles y profundidad de reenvío",
+      "estado": "cambio-de-admision-y-diagnostico",
+      "fuentes": [
+        "net/sched/act_mirred.c",
+        "include/linux/netdevice.h",
+        "include/linux/skbuff.h",
+        "net/core/dev.c",
+        "include/net/pkt_cls.h"
+      ],
+      "ficha": "tc-acciones-clasificadores.md"
+    },
+    {
+      "id": "L023-S",
+      "descripcion": "Mirred: resultado de redirect sin destino efectivo",
+      "estado": "cambio-de-veredicto-confirmado",
+      "fuentes": [
+        "net/sched/act_mirred.c",
+        "include/uapi/linux/pkt_cls.h"
+      ],
+      "ficha": "tc-acciones-clasificadores.md"
+    },
+    {
+      "id": "L023-T",
+      "descripcion": "Gate: rango temporal y reanudación tras vencer el cierre",
+      "estado": "cambio-de-validacion-y-temporizacion",
+      "fuentes": [
+        "net/sched/act_gate.c",
+        "include/uapi/linux/pkt_cls.h"
+      ],
+      "ficha": "tc-acciones-clasificadores.md"
+    },
+    {
+      "id": "L023-U",
+      "descripcion": "CSUM: longitud de capa no confiable y descarte",
+      "estado": "cambio-de-validacion-confirmado",
+      "fuentes": [
+        "net/sched/act_csum.c",
+        "include/uapi/linux/pkt_cls.h"
+      ],
+      "ficha": "tc-acciones-clasificadores.md"
+    },
+    {
+      "id": "L023-V",
+      "descripcion": "Estado interno post-CT y selección de clasificador",
+      "estado": "cambio-interno-sin-nuevo-formato-uapi",
+      "fuentes": [
+        "include/net/sch_generic.h",
+        "net/sched/act_ct.c",
+        "net/sched/cls_api.c",
+        "net/core/dev.c",
+        "include/uapi/linux/pkt_cls.h",
+        "net/sched/cls_flower.c",
+        "net/sched/cls_u32.c"
+      ],
+      "ficha": "tc-acciones-clasificadores.md"
+    }
+  ],
+  "man_pages": {
+    "archivos_sha256": {
+      "6.20": "180f0d16a2142dd9671760ac0afeadcc25e861f695eb420293e1206a87ca083f",
+      "6.21": "074b40760c7cf9ad5c8c26e92616435d433870a5d78cbaf6269aeea11b833aa6"
+    },
+    "firma_verificada": false,
+    "originales_seleccionados": 11,
+    "identicos": 3,
+    "normalizados_identicos_cribado": 6,
+    "residuos_contenido_cribado": 2,
+    "paginas": [
+      {
+        "path": "man/man2/bind.2",
+        "translation": "bind.md",
+        "old_sha256": "abeb928055d935a0913d14cd196f644cced1804482ccf5f703144754de4e7f01",
+        "new_sha256": "35d197fc49544275cd496ff8e422acafea9bd943c9b188b6c5b3db6aa99e4e10",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft",
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later",
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": true,
+          "attribution_changed": false,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de los dos tarballs y original histórico coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/bpf.2",
+        "translation": "bpf.md",
+        "old_sha256": "cb489fcc275c06b348f80777428eabae85e13b96cae72d310af7fd05919661de",
+        "new_sha256": "b47575cb9ddbd7e835e62830549ba43134701d2c3df087608c433cf9dca2198b",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de los dos tarballs y original histórico coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/close.2",
+        "translation": "close.md",
+        "old_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "new_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "verificacion": "bytes de los dos tarballs y original histórico coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/getsockopt.2",
+        "translation": "getsockopt.md",
+        "old_sha256": "14a25b55a4b98e08908042ac026e2885d30c5ccc7a072dbf19fd1d154b217b77",
+        "new_sha256": "f526940bdc76883822984cbe5cc14a0c2e3485419c6de0dfbf4b6e35284384ce",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de los dos tarballs y original histórico coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/ioctl.2",
+        "translation": "ioctl.md",
+        "old_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "new_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "bytes de los dos tarballs y original histórico coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/poll.2",
+        "translation": "poll.md",
+        "old_sha256": "5b25095965996ebe6d115af4d4086892bd1774a0dc3215fa223630359b081b57",
+        "new_sha256": "d6e65ced5ca8dbdb41b1ee0cb546b3821993913dcbc7213fc32bfe2c0040863f",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de los dos tarballs y original histórico coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/recv.2",
+        "translation": "recv.md",
+        "old_sha256": "84ce49863514a05a9ef076b50bb1f2fefb878c7757e4688c21b458a41ab9593f",
+        "new_sha256": "808c11ae2737f4603ee488d9c3cee24da043d3b5727d293a27af2358563d3d65",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de los dos tarballs y original histórico coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/recvmmsg.2",
+        "translation": "recvmmsg.md",
+        "old_sha256": "afcd1479eb7c3d6d8a466627ba94dbe8b0931306a9af0ab3f8f1f19fd057894f",
+        "new_sha256": "455042a4dbfe83f131db924750580a79574d1e51a1226c261d041b681b4865a3",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de los dos tarballs y original histórico coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/send.2",
+        "translation": "send.md",
+        "old_sha256": "e94809fae5e60c5cf288b232ab3f76c64b1beb920b5fd55d444ea74e270ec508",
+        "new_sha256": "93c10d96586648f6984a883bb9adb15289eb52d394ca6cd5bbac2a11770a92ee",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de los dos tarballs y original histórico coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/sendmmsg.2",
+        "translation": "sendmmsg.md",
+        "old_sha256": "424de542fcda4218f81efc13298843aef23c352aa318854c10e75352924bf399",
+        "new_sha256": "16be06f64d7e437bdd43e80739ae1bdf75fe8b6b23f602300ccba0fdfa6e8cec",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de los dos tarballs y original histórico coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/socket.2",
+        "translation": "socket.md",
+        "old_sha256": "24c3e05fe0d95a1079e47df7d2a5f777335f0418cc0b0ee507f6772e50108f54",
+        "new_sha256": "24c3e05fe0d95a1079e47df7d2a5f777335f0418cc0b0ee507f6772e50108f54",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "bytes de los dos tarballs y original histórico coinciden con SHA-256 del manifiesto"
+      }
+    ],
+    "complementarias_fuera_501": [
+      {
+        "path": "man/man7/rtnetlink.7",
+        "old_sha256": "99c0f115ac2d22c315194614a6c946e02ec58bcaeb0c50f6986dfb2027a34e15",
+        "new_sha256": "99c0f115ac2d22c315194614a6c946e02ec58bcaeb0c50f6986dfb2027a34e15",
+        "status": "identical",
+        "scope": "complementaria fuera de 501; cotejo de bytes y búsqueda de términos concreta, no traducción"
+      },
+      {
+        "path": "man/man7/netlink.7",
+        "old_sha256": "793e11f12da410152a387abb28349a38db8f8d500494bfdd4eaf0c638aefb8df",
+        "new_sha256": "fdbe6e2f3431c9d4e2d985bc4834e32a685952616cef1c923dc03e1da0c3ef70",
+        "status": "changed",
+        "scope": "complementaria fuera de 501; cotejo de bytes y búsqueda de términos concreta, no traducción"
+      },
+      {
+        "path": "man/man7/capabilities.7",
+        "old_sha256": "d538bbde855178c9043157e575acca18791407b7ad0c893629e9b10745ec4740",
+        "new_sha256": "270043252dd0874d3a7036c4110b7be6d3318cfd855a6780279747b839e44ae0",
+        "status": "changed",
+        "scope": "complementaria fuera de 501; cotejo de bytes y búsqueda de términos concreta, no traducción"
+      },
+      {
+        "path": "man/man7/packet.7",
+        "old_sha256": "c9d47bfa2bd0f6b311ae24d0b5860150ae5829cd69781453a2b8dd7b2df643d7",
+        "new_sha256": "5342ca5a388dbb2dde4d1ab1e4a70494428c85b717b38a3e8f938a742249f767",
+        "status": "changed",
+        "scope": "complementaria fuera de 501; cotejo de bytes y búsqueda de términos concreta, no traducción"
+      },
+      {
+        "path": "man/man7/socket.7",
+        "old_sha256": "fe1706001b00b1b2e0cf5bb49ce563bdee49a8d5350970cd3a228f9b2f600ecb",
+        "new_sha256": "c379f32f79a0527613247086ca855de0fc1063702ef8c34a8b04f8b7f7774025",
+        "status": "changed",
+        "scope": "complementaria fuera de 501; cotejo de bytes y búsqueda de términos concreta, no traducción"
+      }
+    ],
+    "textual_localizado": [
+      "rtnetlink.7 idéntico, describe tcmsg y estadísticas pero no cambios de filtros ni nuevos seis identificadores contrastados; no contradicción acreditada",
+      "bind.2, bpf.2: conservar residuos previos"
+    ],
+    "pendiente": "Cotejo textual integral, revisión de avisos y fidelidad bilingüe; no sumar solapamientos ni fuentes complementarias como fichas."
+  },
+  "limites": [
+    "Sin ejecución de kernels, pruebas semilla, firma criptográfica, cobertura exhaustiva de qdisc/TC ni revisión humana/bilingüe.",
+    "Sin afirmar atomicidad contadores o entrega, valor inicial sysctl, compat, cobertura de offload, iproute2, todas las clases/acciones/clasificadores y drivers.",
+    "Conservar incertidumbre Devlink L020-H, compat TCP_INFO, pendientes de BPF/verificador/JIT y demás lotes.",
+    "No sustituir base Zalackware ni asignar competencias maGNUx."
+  ],
+  "siguiente": "024: extensiones Netfilter, ipset e IPVS; acotar según evidencia y conservar pendientes BPF, otras superficies, cotejo textual y pruebas."
+}

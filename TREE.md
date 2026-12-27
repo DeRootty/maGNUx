@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 1993 entradas: 1877 archivos, 116 directorios y 0 submódulos. 1129 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `c7bf941b15218dc5c68ec3dbc28be449e590b8582f82fec46619924b028a1bee`.
+**Inventario generado de las rutas versionadas.** 2000 entradas: 1884 archivos, 116 directorios y 0 submódulos. 1135 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `63b9c394e963ed217f9db9721f950656bcd8e1350be365fbc1975dd6d8aed820`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1599,6 +1599,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-020.json
 │   │       │   │   ├── lote-021.json
 │   │       │   │   ├── lote-022.json
+│   │       │   │   ├── lote-023.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── man-pages-lote-002.md
@@ -1621,6 +1622,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-020.md
 │   │       │   │   ├── man-pages-lote-021.md
 │   │       │   │   ├── man-pages-lote-022.md
+│   │       │   │   ├── man-pages-lote-023.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── memoria.md
 │   │       │   │   ├── montajes.md
@@ -1657,6 +1659,11 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── sockets-packet-can.md
 │   │       │   │   ├── sockets-tcp-recursos.md
 │   │       │   │   ├── sockets-unix.md
+│   │       │   │   ├── tc-acciones-clasificadores.md
+│   │       │   │   ├── tc-cake-multicola.md
+│   │       │   │   ├── tc-netem-fq-temporizacion.md
+│   │       │   │   ├── tc-qdisc-control.md
+│   │       │   │   ├── tc-qdisc-observacion.md
 │   │       │   │   ├── tty-consolas.md
 │   │       │   │   ├── tty-serie.md
 │   │       │   │   ├── ublk-batch.md
@@ -2959,6 +2966,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-020.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-020.md)
 - [man-pages-lote-021.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-021.md)
 - [man-pages-lote-022.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-022.md)
+- [man-pages-lote-023.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-023.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memoria.md)
 - [montajes.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/montajes.md)
@@ -2995,6 +3003,11 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [sockets-packet-can.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-packet-can.md)
 - [sockets-tcp-recursos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-tcp-recursos.md)
 - [sockets-unix.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-unix.md)
+- [tc-acciones-clasificadores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/tc-acciones-clasificadores.md)
+- [tc-cake-multicola.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/tc-cake-multicola.md)
+- [tc-netem-fq-temporizacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/tc-netem-fq-temporizacion.md)
+- [tc-qdisc-control.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/tc-qdisc-control.md)
+- [tc-qdisc-observacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/tc-qdisc-observacion.md)
 - [tty-consolas.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/tty-consolas.md)
 - [tty-serie.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/tty-serie.md)
 - [ublk-batch.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/ublk-batch.md)

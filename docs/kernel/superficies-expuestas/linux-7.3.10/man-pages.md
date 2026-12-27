@@ -134,6 +134,10 @@ Clasificación preliminar de los pasajes que no se igualan tras el cribado. No s
 
 [Contraste directo](revision-semantica/man-pages-lote-022.md): bpf.2 conserva sinopsis de tres argumentos y cambia fecha, separador roff y referencia al árbol Linux. Omite atributos comunes y comandos/tipos recientes contrastados; la forma de tres argumentos sin bit común continúa siendo válida según el lote 007. Se preserva clasificación de residuo, originales y traducciones; no se acredita contradicción ni error de traducción por la cobertura incompleta, y se mantiene pendiente cotejo integral.
 
+## Adenda: control de tráfico y qdisc (lote 023)
+
+[Contraste directo](revision-semantica/man-pages-lote-023.md): rtnetlink.7 permanece idéntica entre 6.20 y 6.21, sin detallar el nuevo filtro de volcado ni los identificadores específicos de cake_mq/netem/tracepoint/sysctl contrastados. Es cobertura parcial, no discrepancia semántica acreditada. Se preservan originales, traducciones y residuos de cribado.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../README.md)
