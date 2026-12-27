@@ -67,6 +67,8 @@
 
 - Lote 023: [Control RTNL y qdisc](revision-semantica/tc-qdisc-control.md), [Observación de qdisc](revision-semantica/tc-qdisc-observacion.md), [CAKE multicolas](revision-semantica/tc-cake-multicola.md), [Netem, FQ y DualPI2](revision-semantica/tc-netem-fq-temporizacion.md), [Acciones TC](revision-semantica/tc-acciones-clasificadores.md), [Cruce con man-pages](revision-semantica/man-pages-lote-023.md). RTNL qdisc, descartes, GSO, cake_mq, netem, FQ, DualPI2 y acciones TC; pruebas pendientes. [Evidencia](revision-semantica/lote-023.json).
 
+- Lote 024: [ipset](revision-semantica/netfilter-ipset.md), [IPVS administración](revision-semantica/netfilter-ipvs-control.md), [IPVS tráfico y sincronización](revision-semantica/netfilter-ipvs-datapath.md), [Extensiones xtables](revision-semantica/netfilter-xtables-extensiones.md), [Extensiones NFNETLINK](revision-semantica/netfilter-nfnetlink-extensiones.md), [Cruce con man-pages](revision-semantica/man-pages-lote-024.md). ipset, IPVS, xtables y NFNETLINK complementario; L024-E/H y compat pendientes. [Evidencia](revision-semantica/lote-024.json).
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.

@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2000 entradas: 1884 archivos, 116 directorios y 0 submódulos. 1135 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `63b9c394e963ed217f9db9721f950656bcd8e1350be365fbc1975dd6d8aed820`.
+**Inventario generado de las rutas versionadas.** 2007 entradas: 1891 archivos, 116 directorios y 0 submódulos. 1141 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `6f8854e98ecc02175484e83b4ca345784e809cde4f53172d0427f61478084fd1`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1600,6 +1600,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-021.json
 │   │       │   │   ├── lote-022.json
 │   │       │   │   ├── lote-023.json
+│   │       │   │   ├── lote-024.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── man-pages-lote-002.md
@@ -1623,6 +1624,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-021.md
 │   │       │   │   ├── man-pages-lote-022.md
 │   │       │   │   ├── man-pages-lote-023.md
+│   │       │   │   ├── man-pages-lote-024.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── memoria.md
 │   │       │   │   ├── montajes.md
@@ -1630,8 +1632,13 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── netfilter-conntrack.md
 │   │       │   │   ├── netfilter-flowtable.md
 │   │       │   │   ├── netfilter-helpers.md
+│   │       │   │   ├── netfilter-ipset.md
+│   │       │   │   ├── netfilter-ipvs-control.md
+│   │       │   │   ├── netfilter-ipvs-datapath.md
+│   │       │   │   ├── netfilter-nfnetlink-extensiones.md
 │   │       │   │   ├── netfilter-nfqueue-nflog.md
 │   │       │   │   ├── netfilter-nftables.md
+│   │       │   │   ├── netfilter-xtables-extensiones.md
 │   │       │   │   ├── notificacion-descriptores.md
 │   │       │   │   ├── notificacion-poll.md
 │   │       │   │   ├── perf-event.md
@@ -2967,6 +2974,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-021.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-021.md)
 - [man-pages-lote-022.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-022.md)
 - [man-pages-lote-023.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-023.md)
+- [man-pages-lote-024.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-024.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memoria.md)
 - [montajes.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/montajes.md)
@@ -2974,8 +2982,13 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [netfilter-conntrack.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/netfilter-conntrack.md)
 - [netfilter-flowtable.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/netfilter-flowtable.md)
 - [netfilter-helpers.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/netfilter-helpers.md)
+- [netfilter-ipset.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/netfilter-ipset.md)
+- [netfilter-ipvs-control.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/netfilter-ipvs-control.md)
+- [netfilter-ipvs-datapath.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/netfilter-ipvs-datapath.md)
+- [netfilter-nfnetlink-extensiones.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/netfilter-nfnetlink-extensiones.md)
 - [netfilter-nfqueue-nflog.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/netfilter-nfqueue-nflog.md)
 - [netfilter-nftables.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/netfilter-nftables.md)
+- [netfilter-xtables-extensiones.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/netfilter-xtables-extensiones.md)
 - [notificacion-descriptores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/notificacion-descriptores.md)
 - [notificacion-poll.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/notificacion-poll.md)
 - [perf-event.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/perf-event.md)

@@ -138,6 +138,10 @@ Clasificación preliminar de los pasajes que no se igualan tras el cribado. No s
 
 [Contraste directo](revision-semantica/man-pages-lote-023.md): rtnetlink.7 permanece idéntica entre 6.20 y 6.21, sin detallar el nuevo filtro de volcado ni los identificadores específicos de cake_mq/netem/tracepoint/sysctl contrastados. Es cobertura parcial, no discrepancia semántica acreditada. Se preservan originales, traducciones y residuos de cribado.
 
+## Adenda: ipset, IPVS y extensiones Netfilter (lote 024)
+
+[Contraste directo](revision-semantica/man-pages-lote-024.md): las complementarias ip.7, netlink.7, proc_net.5 y proc_sys_net.5 no detallan los cuatro identificadores IPVS contrastados; no es contradicción. La documentación kernel ipvs-sysctl.rst (fuera de la selección de 501) da defaults de factores de carga sin delimitar namespace; L024-H documenta el contraste con código. Se preservan originales, traducciones y residuos del manual general.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../README.md)
