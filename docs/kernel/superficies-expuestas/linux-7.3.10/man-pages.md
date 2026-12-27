@@ -114,6 +114,10 @@ Clasificación preliminar de los pasajes que no se igualan tras el cribado. No s
 
 **Siguiente corte:** completar revisión de 137 cambios (empezar por adiciones/error/permisos, después referencias/licencias/formato) y vincular cada operación afectada a los deltas de UAPI/ABI. Las cuatro nuevas fichas se incorporan separadas de la colección 6.20; no se aumenta artificialmente el antiguo contador 501.
 
+## Adenda: hallazgos que no detecta la igualdad del original (lote 018)
+
+[Contraste directo de red y sockets](revision-semantica/man-pages-lote-018.md). Los originales **IPV6_ADDRFORM.2const** de 6.20 y 6.21 tienen idéntico SHA-256 y siguen describiendo la conversión de socket, pero 7.3.10 retira sus dos ramas get/set estándar; permanece el número de opción. Esta discrepancia se registra como cambio de contrato del kernel destino, no como error de la traducción histórica. El delta de EACCES de bind.2 se contrasta en ambas fuentes de kernel: el permiso de escritura/búsqueda del directorio ya se comprobaba en base; se trata de precisión del manual. Su aviso SPDX cambia y sigue pendiente revisión editorial/legal y equivalencia bilingüe integral. No se alteran los originales ni se añaden páginas a la selección de 501; la documentación udplite.7, fuera de la selección, conserva el contrato de creación/opciones (diff de fecha y referencia) aunque se retiran los proveedores estándar UDP-Lite; es otra discrepancia localizada. Las opciones y familias no se acreditan por número, hash o texto único.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../README.md)

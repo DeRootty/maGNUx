@@ -1,0 +1,1425 @@
+{
+  "lote": "018",
+  "fecha": "2026-12-27",
+  "base": {
+    "version": "6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+  },
+  "destino": {
+    "version": "7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "estado": "cotejo-estatico-focalizado",
+  "fuentes": [
+    {
+      "path": "fs/namei.c",
+      "base_blob": "39169df7bcaeabef2b4ed4d36a533c2b16a5f9d1",
+      "target_blob": "2f877ed843dbd93f36fc46f15307f4a6a06d43e5",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/linux/can/dev.h",
+      "base_blob": "dbf9684c1a9da890f26de10fdcaf01a395a97756",
+      "target_blob": "346faddee02ebdad766e276e0b6fa9e945f58d30",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/linux/can/skb.h",
+      "base_blob": "1f0c3e8cde907b8e41634e35a06ff703e4c2c01e",
+      "target_blob": "87ace09c0d8bd7429c051bbbc71adf6a8c88be5b",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/linux/file.h",
+      "base_blob": "27484b444d3155685cdbb89f546f26ef66e3e1b4",
+      "target_blob": "27484b444d3155685cdbb89f546f26ef66e3e1b4",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/linux/ktime.h",
+      "base_blob": "383ed99858024838e6554c09644eb79a22eb4c34",
+      "target_blob": "f247e564602fcc0614d8f1cf08e340dfa280c381",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/linux/lsm_hook_defs.h",
+      "base_blob": "b4958167e38196b4ab79fa0231e1b43a60d8fb79",
+      "target_blob": "65c9609ec20770759c08afa862e9988e89a1f0f4",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/linux/net.h",
+      "base_blob": "ec09620f40f709df3663148e4d470594b3593941",
+      "target_blob": "470100ae7107733a687f9c3c4bcec3c9fcee1b5a",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/linux/security.h",
+      "base_blob": "e540253624268deff56ea53d42d5626687b76ec5",
+      "target_blob": "153e9043058f884feaf525a5b2d55adbc9d2a442",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/linux/socket.h",
+      "base_blob": "3b262487ec06032b885cad017ec828cc6a4142db",
+      "target_blob": "5a5eb12501032630f79b0714caab7cdfffdc351a",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/linux/uaccess.h",
+      "base_blob": "6973fee49f091c50c0de1bd79399fd6a41fd9e32",
+      "target_blob": "eddbbb65ccc4f81c58cdcb58a695e377c60805e0",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/net/af_unix.h",
+      "base_blob": "bb1b3dee02e829248ab13385698c452b7be1243c",
+      "target_blob": "bb1b3dee02e829248ab13385698c452b7be1243c",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/net/can.h",
+      "base_blob": null,
+      "target_blob": "2b8af2598732c016174fdfa31dfabd24f1d2dec4",
+      "scope": "fuente de contrato",
+      "observacion": "HTTP 404 en base, sin verificar ausencia por árbol del directorio"
+    },
+    {
+      "path": "include/net/netns/core.h",
+      "base_blob": "9b36f0ff0c200c9cf89753f2c78a3ee0fe5256b7",
+      "target_blob": "9ef3d70e5e9c0b955110f101643cfc568de5a5f6",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/net/sock.h",
+      "base_blob": "dd728a89c10f07ee0f901068a7d1267ac3466a75",
+      "target_blob": "14772519824b47016a4111c3c9df3ee4d192dcf5",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/net/tcp.h",
+      "base_blob": "3bf508ceae7b0031730367d8a75efe2ca01f7d01",
+      "target_blob": "4a1d3fef6beccb4c88dbc8c16d5b517df2b90082",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/uapi/asm-generic/socket.h",
+      "base_blob": "84ea7b92936e2236edcb0a0b718b3a78416dde89",
+      "target_blob": "84ea7b92936e2236edcb0a0b718b3a78416dde89",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/uapi/linux/can.h",
+      "base_blob": "42abf0679fb4854cfa4f29a575e49527461a20f3",
+      "target_blob": "42abf0679fb4854cfa4f29a575e49527461a20f3",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/uapi/linux/can/raw.h",
+      "base_blob": "e024d896e2787ffd6165c8398019239d3870cfd7",
+      "target_blob": "e024d896e2787ffd6165c8398019239d3870cfd7",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/uapi/linux/if_packet.h",
+      "base_blob": "6cd1d7a41dfb7acda837ef0f629c5e67eaee3a7c",
+      "target_blob": "6cd1d7a41dfb7acda837ef0f629c5e67eaee3a7c",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/uapi/linux/in.h",
+      "base_blob": "ced0fc3c3aa5343ad4a62afde46924f8d2665775",
+      "target_blob": "ced0fc3c3aa5343ad4a62afde46924f8d2665775",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/uapi/linux/in6.h",
+      "base_blob": "5a47339ef7d7688f3ca50f574d1fa62783fc56fe",
+      "target_blob": "5a47339ef7d7688f3ca50f574d1fa62783fc56fe",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/uapi/linux/io_uring.h",
+      "base_blob": "ef5b734b5a419ed99bc8c078e779237a29dd8dc0",
+      "target_blob": "909fb7aea638eb0714ca4d91f58b6d419725f1b6",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "include/uapi/linux/landlock.h",
+      "base_blob": "3a7debc21b52ed3bc3a832219cddf328e4cf43f3",
+      "target_blob": "abcc4da38f66492defe67cdfcfae25c937e18755",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/uapi/linux/net.h",
+      "base_blob": "4dabec6bd957d604dd3f18f7b9896c82a789eb87",
+      "target_blob": "4dabec6bd957d604dd3f18f7b9896c82a789eb87",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "include/uapi/linux/netlink.h",
+      "base_blob": "f87aaf28a6491d3367aed72b02b5f610d71bb2de",
+      "target_blob": "f87aaf28a6491d3367aed72b02b5f610d71bb2de",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/uapi/linux/netlink_diag.h",
+      "base_blob": "ff28200204bbb09d7e8b1e4f80adcf9a5b5631ac",
+      "target_blob": "ff28200204bbb09d7e8b1e4f80adcf9a5b5631ac",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/uapi/linux/sock_diag.h",
+      "base_blob": "5f74a5f6091d01c81700914c5cd53ce4cdfac61c",
+      "target_blob": "5f74a5f6091d01c81700914c5cd53ce4cdfac61c",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "include/uapi/linux/tcp.h",
+      "base_blob": "dce3113787a71bbfc2f2674cdfbd61d7cad40029",
+      "target_blob": "03772dd4d39927f460681dd9ce71431abb8e76a5",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/uapi/linux/udp.h",
+      "base_blob": "edca3e430305a6bffc34e617421f1f3071582e69",
+      "target_blob": "877fb02df8fba888f75c4e067ca68ece767a3f9f",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/uapi/linux/un.h",
+      "base_blob": "0ad59dc8b6864601c06d3a1b8af5d8dd0c3bc1f4",
+      "target_blob": "0ad59dc8b6864601c06d3a1b8af5d8dd0c3bc1f4",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "io_uring/net.c",
+      "base_blob": "e8d5d17fc754ba77c857fb4544c5d95c59613db2",
+      "target_blob": "7ba978b36d0f07adfbc55291562e451a0f8e434b",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "io_uring/uring_cmd.c",
+      "base_blob": "526fdf1034993d269c6710445ffd7c1fb983863d",
+      "target_blob": "3baf6459c1c856746d67c41d807bd53a75fc5a78",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "lib/nlattr.c",
+      "base_blob": "be9c576b6e2dc6d35d67d31f15014ab747f478ce",
+      "target_blob": "be9c576b6e2dc6d35d67d31f15014ab747f478ce",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/Kconfig",
+      "base_blob": "1d3f757d4b07e0ac9640d9cf5871f6a9f9c97e90",
+      "target_blob": "76ab44aa439a6fa24fc3c0f8998871a25d94dbe7",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/Makefile",
+      "base_blob": "90e3d72bf58b2cb9b199433594b3d1963858dacd",
+      "target_blob": "5b2dd7f07a85e9e78064ddba896d091557107500",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/can/af_can.c",
+      "base_blob": "c1e0569f777b2fb3127f6b11ff9ea7ba2fb20508",
+      "target_blob": "0f3051a61aab5331f24aa730176cbf82deb43273",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/can/raw.c",
+      "base_blob": "1e357783292b55fd1be3eedd3ec9122d0a767891",
+      "target_blob": "b69eaadc5e93ae3fb1c40e7c733c6725d5497dd4",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/core/datagram.c",
+      "base_blob": "173b5d97bd409aaa84b49324ab6d6b14ae66d701",
+      "target_blob": "173b5d97bd409aaa84b49324ab6d6b14ae66d701",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/core/scm.c",
+      "base_blob": "938f9616a59c730afaff0be2cf1c90809b5f0ca7",
+      "target_blob": "f0d44ecdb11fcaca396642eeca2e8d4c8fb0569f",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/core/sock.c",
+      "base_blob": "857790b478e97ebf2ad86abca2c0563f0466b687",
+      "target_blob": "4e109878b042ce4528c4b18ffed36582c814c7c3",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/core/sock_diag.c",
+      "base_blob": "026ce9bd9e5e63efd98a8303df53c6fb443044d8",
+      "target_blob": "f67accd606753251d4164a0afc531c9d4dd5ca02",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/core/sysctl_net_core.c",
+      "base_blob": "8cf04b57ade1e0bf61ad4ac219ab4eccf638658a",
+      "target_blob": "aa3dcc289e29f83a7260a05aa7c25ef874993f7f",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/ipv4/Makefile",
+      "base_blob": "ec36d2ec059e800ec840e61a9e480e17c4c585ba",
+      "target_blob": "06e21c26b76f2edf8123d5219c539fc4fbdc13e8",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/ipv4/af_inet.c",
+      "base_blob": "72cb7d9aee91002635bcae47801b7d26353c90c8",
+      "target_blob": "74f6e6e4778378f48e7f45063e66b4bde3049df2",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/ipv4/ip_sockglue.c",
+      "base_blob": "7af607f329ac362daabf5a8d20ac4d353541ed32",
+      "target_blob": "a55ef327ec932c6c9cabc268514472c2c98e19ee",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/ipv4/tcp.c",
+      "base_blob": "4d41f16bd6103ae154e89232a8de7286419c9706",
+      "target_blob": "42132bcc5da1c6f5e125a1d535029b50caccfeff",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/ipv4/tcp_input.c",
+      "base_blob": "41db56f936f0624057ef37cef2ab2e48c84b57b3",
+      "target_blob": "9cbdbabbdf0f6a58aacf00826f168e815e9c724a",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/ipv4/tcp_ipv4.c",
+      "base_blob": "09ef6012ab149fb14861a65617460113647c7cd3",
+      "target_blob": "12626baed0a34e39fb87e4d4029377122a2961dc",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/ipv4/tcp_output.c",
+      "base_blob": "b39ab081e3a66e091a9cdb2259e7bd9515aa2a47",
+      "target_blob": "fffae85f8b3887e8bad813cddec928c02a133dd3",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/ipv4/udp.c",
+      "base_blob": "62cdc8d8f9fb219bd1d3c0775a063907183fd36e",
+      "target_blob": "5ddab3cf763efd79d670a9c09c6944a4db3df21a",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/ipv4/udplite.c",
+      "base_blob": "826e9e79eb19ca3f9093b05302d60caa82614a82",
+      "target_blob": null,
+      "scope": "fuente de contrato",
+      "observacion": "Ausencia destino confirmada por árbol net/ipv4 o net/ipv6 no truncado y Makefile"
+    },
+    {
+      "path": "net/ipv6/Kconfig",
+      "base_blob": "b8f9a8c0302ee816fd0affb36eac05db047914a6",
+      "target_blob": "c3806c6ac96f95681d78781c4e9c827915006976",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/ipv6/Makefile",
+      "base_blob": "d283c59df4c1c421bc043056fe11e5437cc4aece",
+      "target_blob": "cf5e01f83ce3d050eea3b497087afcb86896b2d6",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/ipv6/af_inet6.c",
+      "base_blob": "1c45e1d15506c4c82148201c1fdf615b0243108d",
+      "target_blob": "99b2a182a42cd6b9a6c193c433b97e074aed3950",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/ipv6/ipv6_sockglue.c",
+      "base_blob": "d784a8644ff20e6008925b3d9b8e13c380318657",
+      "target_blob": "1f68fb64a43efe7fe0adfa84a84f4688ae019be5",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/ipv6/tcp_ipv6.c",
+      "base_blob": "490fc17a782c96568dbbc175cb177b5d80aebab9",
+      "target_blob": "79a7825b324046da82bf27c9f6f4300a6cbfc163",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "net/ipv6/udp.c",
+      "base_blob": "1cc143ef7b9c7cfb0a604f579d22e16a5443254a",
+      "target_blob": "fdc5d56594fb30c087667c9a149821df770bb03c",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/ipv6/udplite.c",
+      "base_blob": "e867721cda4d3e662cb58a4a21817d32c9435a7f",
+      "target_blob": null,
+      "scope": "fuente de contrato",
+      "observacion": "Ausencia destino confirmada por árbol net/ipv4 o net/ipv6 no truncado y Makefile"
+    },
+    {
+      "path": "net/netlink/af_netlink.c",
+      "base_blob": "9e1f64f18e3f890e3a9f9f5222a0fd5f314e0898",
+      "target_blob": "f88bc34d60b717822405e2e0e394ed07b269d773",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/netlink/diag.c",
+      "base_blob": "b8e58132e8af1287c284a9c3171b19e63e52dd81",
+      "target_blob": "7979bd9b26060ea1812a7b4ac09f74ea74ff0759",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/netlink/genetlink.c",
+      "base_blob": "7925a7913bc4f69e7747752c6020d79d6560cdf2",
+      "target_blob": "e5d4f3c4e22ac11b3117bf0faaf965741550a2b1",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/packet/af_packet.c",
+      "base_blob": "7b8ba1690d543e5dc176112235f47e4538559730",
+      "target_blob": "710e65c02ed2bfd88eff81e02a9c6a352e80ef6d",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/socket.c",
+      "base_blob": "fcf86543b2d497d5de4268a89ecd495bbe881cfe",
+      "target_blob": "13b4755d655170d70e00881b28353f91b2cacf6c",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/unix/af_unix.c",
+      "base_blob": "9c92d13aa6363bcec5124835eb668ad5814f5e03",
+      "target_blob": "b34c733a3c5b13c614e10ea0199b5964b763f015",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/unix/garbage.c",
+      "base_blob": "fc1828e01bdbc26b68690796d551627f0f0aedb2",
+      "target_blob": "fbeabfb0db34e8ac5fe9867ccdbe07d3e4eca2ee",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "security/apparmor/lsm.c",
+      "base_blob": "9e82e4c0b0433890bfc4031845ccf7d4b1ab3d2a",
+      "target_blob": "de6633e238f3fe417060c7fef3d5aad6d847247a",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "security/landlock/fs.c",
+      "base_blob": "4fa57e255dde8cf737f711fe3287679edc798ccd",
+      "target_blob": "2ab67bcad1983300f1215a31a70d52b32c35dd39",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "security/landlock/net.c",
+      "base_blob": "9224d9b26429f13e5645ffb83f249af1bb6fd4ac",
+      "target_blob": "8fd73cf4bd15b403cee5e9d20054b9e1e038633a",
+      "scope": "cribado complementario; no cierre contractual"
+    },
+    {
+      "path": "security/security.c",
+      "base_blob": "a611a63af574b5c8416d8031ffa93f2f361b6d08",
+      "target_blob": "cf1862b5720ef905f692e92ce0c0cb8ca65f8ec9",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "security/selinux/hooks.c",
+      "base_blob": "03ecfc6de2c3eb8494984c9d74d9e31f9788f54e",
+      "target_blob": "f59e2479dff0222c1009bfaf9a5ce6881df3668c",
+      "scope": "fuente de contrato"
+    }
+  ],
+  "control_fuentes": {
+    "rutas": 70,
+    "rutas_pareadas": 67,
+    "rutas_unilaterales": 3,
+    "blobs_recuperados": 137,
+    "identicos": 15,
+    "modificados": 52,
+    "metodo": "Por ruta/revisión exacta: git hash-object recalculado para cada contenido y comparado con SHA retornado en consulta. Los pares idénticos no acreditan equivalencia de comportamiento. Las fuentes marcadas cribado no se declaran revisadas exhaustivamente.",
+    "consultas_fallidas": [
+      {
+        "path": "arch/x86/include/uapi/asm/socket.h",
+        "revision": "base",
+        "resultado": "HTTP 404; ausencia demostrada solo si consta árbol no truncado"
+      },
+      {
+        "path": "arch/x86/include/uapi/asm/socket.h",
+        "revision": "target",
+        "resultado": "HTTP 404; ausencia demostrada solo si consta árbol no truncado"
+      },
+      {
+        "path": "net/core/Kconfig",
+        "revision": "base",
+        "resultado": "HTTP 404; ausencia demostrada solo si consta árbol no truncado"
+      },
+      {
+        "path": "net/core/Kconfig",
+        "revision": "target",
+        "resultado": "HTTP 404; ausencia demostrada solo si consta árbol no truncado"
+      },
+      {
+        "path": "net/ipv4/udplite.c",
+        "revision": "target",
+        "resultado": "HTTP 404; ausencia demostrada solo si consta árbol no truncado"
+      },
+      {
+        "path": "net/ipv6/udplite.c",
+        "revision": "target",
+        "resultado": "HTTP 404; ausencia demostrada solo si consta árbol no truncado"
+      },
+      {
+        "path": "include/net/can.h",
+        "revision": "base",
+        "resultado": "HTTP 404; ausencia demostrada solo si consta árbol no truncado"
+      }
+    ]
+  },
+  "arboles_red": [
+    {
+      "v": "base",
+      "root": "3ebbbcd249af17b2945c9934a7ed886c3c984c88",
+      "net": "ec7716ea9a4797a4168463bf4cd75e4b514935e5",
+      "truncated": false,
+      "dirs": [
+        {
+          "path": "appletalk",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "27e186d53b8eb3fe3cf8e855a22ee2316d0bd56c",
+          "url": "https://api.github.com/repos/gregkh/linux/git/trees/27e186d53b8eb3fe3cf8e855a22ee2316d0bd56c"
+        },
+        {
+          "path": "ax25",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a7e4c162a08e09b1da3a6f767a2172ce6f3ea34f",
+          "url": "https://api.github.com/repos/gregkh/linux/git/trees/a7e4c162a08e09b1da3a6f767a2172ce6f3ea34f"
+        },
+        {
+          "path": "caif",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b7dfb2ce9eafa069950ce61c1c1ff8309ac375b8",
+          "url": "https://api.github.com/repos/gregkh/linux/git/trees/b7dfb2ce9eafa069950ce61c1c1ff8309ac375b8"
+        },
+        {
+          "path": "ipv4",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "9321f2a401e719384e8ba8d25f5340aaa872cb8a",
+          "url": "https://api.github.com/repos/gregkh/linux/git/trees/9321f2a401e719384e8ba8d25f5340aaa872cb8a"
+        },
+        {
+          "path": "ipv6",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a22c3fa956d6471e7f8b187a2057222bb5d9e606",
+          "url": "https://api.github.com/repos/gregkh/linux/git/trees/a22c3fa956d6471e7f8b187a2057222bb5d9e606"
+        },
+        {
+          "path": "netrom",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "84a4332f83f349f32a6dbe55471ebb8d7701b361",
+          "url": "https://api.github.com/repos/gregkh/linux/git/trees/84a4332f83f349f32a6dbe55471ebb8d7701b361"
+        },
+        {
+          "path": "rose",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ae5613c3d3a1eee56be1b9142448d0e423528deb",
+          "url": "https://api.github.com/repos/gregkh/linux/git/trees/ae5613c3d3a1eee56be1b9142448d0e423528deb"
+        }
+      ],
+      "ipv4": {
+        "tree": "9321f2a401e719384e8ba8d25f5340aaa872cb8a",
+        "truncated": false,
+        "udplite": {
+          "path": "udplite.c",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "826e9e79eb19ca3f9093b05302d60caa82614a82",
+          "size": 3383,
+          "url": "https://api.github.com/repos/gregkh/linux/git/blobs/826e9e79eb19ca3f9093b05302d60caa82614a82"
+        }
+      },
+      "ipv6": {
+        "tree": "a22c3fa956d6471e7f8b187a2057222bb5d9e606",
+        "truncated": false,
+        "udplite": {
+          "path": "udplite.c",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e867721cda4d3e662cb58a4a21817d32c9435a7f",
+          "size": 3488,
+          "url": "https://api.github.com/repos/gregkh/linux/git/blobs/e867721cda4d3e662cb58a4a21817d32c9435a7f"
+        }
+      }
+    },
+    {
+      "v": "target",
+      "root": "3885360b34e5b55697408e8e8b7227adde310ed4",
+      "net": "d55f18a938f47b8dc7667150090261eb990d3c6d",
+      "truncated": false,
+      "dirs": [
+        {
+          "path": "ipv4",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "63ebb3f49edec50df6bb56a5c9e4f66098fecd14",
+          "url": "https://api.github.com/repos/gregkh/linux/git/trees/63ebb3f49edec50df6bb56a5c9e4f66098fecd14"
+        },
+        {
+          "path": "ipv6",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e46ded15ce3408a73f7424abbada6e7bd6a2225a",
+          "url": "https://api.github.com/repos/gregkh/linux/git/trees/e46ded15ce3408a73f7424abbada6e7bd6a2225a"
+        }
+      ],
+      "ipv4": {
+        "tree": "63ebb3f49edec50df6bb56a5c9e4f66098fecd14",
+        "truncated": false,
+        "udplite": null
+      },
+      "ipv6": {
+        "tree": "e46ded15ce3408a73f7424abbada6e7bd6a2225a",
+        "truncated": false,
+        "udplite": null
+      }
+    }
+  ],
+  "contratos": [
+    {
+      "id": "L018-A",
+      "descripcion": "connect, accept4 y nombres local/par",
+      "estado": "equivalencia-localizada-y-nuevo-consumidor",
+      "fuentes": [
+        "net/socket.c",
+        "include/linux/net.h",
+        "include/linux/socket.h",
+        "include/linux/file.h",
+        "include/linux/uaccess.h"
+      ],
+      "ficha": "sockets-despacho.md"
+    },
+    {
+      "id": "L018-B",
+      "descripcion": "GETSOCKOPT por iteradores: orden de copia y cambio de ruta",
+      "estado": "cambio-copia-y-precedencia-confirmado",
+      "fuentes": [
+        "net/socket.c",
+        "include/linux/net.h",
+        "net/netlink/af_netlink.c",
+        "net/packet/af_packet.c",
+        "net/can/raw.c",
+        "include/uapi/linux/netlink.h",
+        "include/uapi/linux/if_packet.h",
+        "include/uapi/linux/can/raw.h"
+      ],
+      "ficha": "sockets-despacho.md"
+    },
+    {
+      "id": "L018-C",
+      "descripcion": "SO_PEERPIDFD: longitud mínima y publicación",
+      "estado": "cambio-dominio-y-efecto-confirmado",
+      "fuentes": [
+        "net/core/sock.c",
+        "net/socket.c",
+        "include/uapi/asm-generic/socket.h"
+      ],
+      "ficha": "sockets-despacho.md"
+    },
+    {
+      "id": "L018-D",
+      "descripcion": "Timestamping SCM: representación intermedia",
+      "estado": "equivalencia-localizada-y-dependencias",
+      "fuentes": [
+        "net/socket.c",
+        "net/core/scm.c",
+        "include/linux/socket.h",
+        "include/linux/ktime.h"
+      ],
+      "ficha": "sockets-despacho.md"
+    },
+    {
+      "id": "L018-E",
+      "descripcion": "bind de nombre en FS: permiso del directorio",
+      "estado": "equivalencia-localizada-documento-precisado",
+      "fuentes": [
+        "net/unix/af_unix.c",
+        "fs/namei.c",
+        "net/socket.c",
+        "include/uapi/linux/un.h"
+      ],
+      "ficha": "sockets-unix.md"
+    },
+    {
+      "id": "L018-F",
+      "descripcion": "Conexiones a socket de ruta: nuevo hook unix_find",
+      "estado": "cambio-autoridad-confirmado",
+      "fuentes": [
+        "net/unix/af_unix.c",
+        "security/security.c",
+        "include/linux/lsm_hook_defs.h",
+        "include/linux/security.h",
+        "security/landlock/fs.c",
+        "include/uapi/linux/landlock.h",
+        "security/apparmor/lsm.c",
+        "security/selinux/hooks.c"
+      ],
+      "ficha": "sockets-unix.md"
+    },
+    {
+      "id": "L018-G",
+      "descripcion": "SO_INQ y SO_RIGHTS_NOTRUNC: extensión de despacho",
+      "estado": "cambio-admision-confirmado",
+      "fuentes": [
+        "net/unix/af_unix.c",
+        "net/core/scm.c",
+        "net/core/sock.c",
+        "net/socket.c",
+        "include/uapi/asm-generic/socket.h"
+      ],
+      "ficha": "sockets-unix.md"
+    },
+    {
+      "id": "L018-H",
+      "descripcion": "SCM_RIGHTS en vuelo: desconexión y GC",
+      "estado": "cambio-contabilidad-y-planificacion-confirmado",
+      "fuentes": [
+        "net/unix/af_unix.c",
+        "net/unix/garbage.c",
+        "net/core/scm.c",
+        "include/net/af_unix.h"
+      ],
+      "ficha": "sockets-unix.md"
+    },
+    {
+      "id": "L018-I",
+      "descripcion": "UDP-Lite: retirada de registro estándar y persistencia de identificador",
+      "estado": "retirada-contrato-estandar-confirmada",
+      "fuentes": [
+        "net/ipv4/udplite.c",
+        "net/ipv6/udplite.c",
+        "net/ipv4/Makefile",
+        "net/ipv6/Makefile",
+        "net/ipv4/af_inet.c",
+        "net/ipv6/af_inet6.c",
+        "net/ipv4/udp.c",
+        "net/ipv6/udp.c",
+        "include/uapi/linux/in.h",
+        "include/uapi/linux/udp.h"
+      ],
+      "ficha": "sockets-familias-ip.md"
+    },
+    {
+      "id": "L018-J",
+      "descripcion": "IPV6_ADDRFORM: opción conservada nominalmente, implementación retirada",
+      "estado": "retirada-contrato-confirmada",
+      "fuentes": [
+        "include/uapi/linux/in6.h",
+        "net/ipv6/ipv6_sockglue.c",
+        "net/ipv4/af_inet.c",
+        "net/ipv6/af_inet6.c"
+      ],
+      "ficha": "sockets-familias-ip.md"
+    },
+    {
+      "id": "L018-K",
+      "descripcion": "IPv6 incorporado o ausente, y otras familias retiradas del árbol net",
+      "estado": "cambio-configuracion-y-cobertura-confirmado",
+      "fuentes": [
+        "net/ipv6/Kconfig",
+        "net/ipv6/Makefile",
+        "net/ipv6/af_inet6.c",
+        "net/ipv4/af_inet.c",
+        "net/Kconfig",
+        "net/Makefile",
+        "include/linux/socket.h",
+        "net/socket.c"
+      ],
+      "ficha": "sockets-familias-ip.md"
+    },
+    {
+      "id": "L018-L",
+      "descripcion": "TCP_INFO: redistribución ABI de la cola de tcp_info",
+      "estado": "cambio-representacion-confirmado-y-sondeo-local",
+      "fuentes": [
+        "include/uapi/linux/tcp.h",
+        "net/ipv4/tcp.c",
+        "include/net/tcp.h",
+        "net/ipv4/tcp_input.c",
+        "net/ipv4/tcp_output.c"
+      ],
+      "ficha": "sockets-tcp-recursos.md"
+    },
+    {
+      "id": "L018-M",
+      "descripcion": "SO_RCVBUF/SO_RCVBUFFORCE: efecto en ventana TCP",
+      "estado": "cambio-efecto-confirmado",
+      "fuentes": [
+        "net/core/sock.c",
+        "net/ipv4/tcp.c",
+        "net/ipv4/af_inet.c",
+        "net/ipv6/af_inet6.c",
+        "include/linux/net.h",
+        "include/net/tcp.h",
+        "include/uapi/asm-generic/socket.h"
+      ],
+      "ficha": "sockets-tcp-recursos.md"
+    },
+    {
+      "id": "L018-N",
+      "descripcion": "Contabilidad de memoria y aceptación: política por namespace",
+      "estado": "cambio-recursos-confirmado",
+      "fuentes": [
+        "net/core/sock.c",
+        "net/core/sysctl_net_core.c",
+        "include/net/netns/core.h",
+        "include/net/sock.h",
+        "net/ipv4/af_inet.c",
+        "net/ipv4/tcp.c"
+      ],
+      "ficha": "sockets-tcp-recursos.md"
+    },
+    {
+      "id": "L018-O",
+      "descripcion": "Bind IP: deshacer reserva ante rechazo BPF y notificación de escritura",
+      "estado": "cambio-orden-y-concurrencia",
+      "fuentes": [
+        "net/ipv4/af_inet.c",
+        "net/ipv6/af_inet6.c",
+        "net/core/sock.c",
+        "include/net/sock.h",
+        "net/ipv4/udp.c",
+        "net/ipv6/udp.c"
+      ],
+      "ficha": "sockets-tcp-recursos.md"
+    },
+    {
+      "id": "L018-P",
+      "descripcion": "Multicast de Generic Netlink: grupos sin propietario",
+      "estado": "cambio-admision-y-efecto-confirmado",
+      "fuentes": [
+        "net/netlink/af_netlink.c",
+        "net/netlink/genetlink.c",
+        "include/uapi/linux/netlink.h"
+      ],
+      "ficha": "sockets-netlink.md"
+    },
+    {
+      "id": "L018-Q",
+      "descripcion": "Crecimiento del bitmap de grupos, /proc y diag",
+      "estado": "cambio-publicacion-y-dependencia-confirmado",
+      "fuentes": [
+        "net/netlink/af_netlink.c",
+        "net/netlink/diag.c",
+        "include/uapi/linux/netlink_diag.h",
+        "net/core/sock_diag.c"
+      ],
+      "ficha": "sockets-netlink.md"
+    },
+    {
+      "id": "L018-R",
+      "descripcion": "Generic Netlink: política reject-all y atributos",
+      "estado": "cambio-validacion-confirmado-condicional",
+      "fuentes": [
+        "net/netlink/genetlink.c",
+        "lib/nlattr.c",
+        "include/uapi/linux/netlink.h"
+      ],
+      "ficha": "sockets-netlink.md"
+    },
+    {
+      "id": "L018-S",
+      "descripcion": "TPACKET_V3 y protocolo de transmisión",
+      "estado": "cambio-concurrencia-y-efecto-confirmado",
+      "fuentes": [
+        "net/packet/af_packet.c",
+        "include/uapi/linux/if_packet.h"
+      ],
+      "ficha": "sockets-packet-can.md"
+    },
+    {
+      "id": "L018-T",
+      "descripcion": "CAN RAW: admisión por capacidad y read-only",
+      "estado": "cambio-admision-y-representacion-confirmado",
+      "fuentes": [
+        "net/can/raw.c",
+        "net/can/af_can.c",
+        "include/linux/can/dev.h",
+        "include/linux/can/skb.h",
+        "include/net/can.h",
+        "include/uapi/linux/can.h",
+        "include/uapi/linux/can/raw.h"
+      ],
+      "ficha": "sockets-packet-can.md"
+    }
+  ],
+  "sondeo_tcp_info": {
+    "ambito": "compilación local de cabeceras, no kernel arrancado; x86_64 little-endian, GCC Debian 14.2.0-19 14.2.0; dependencias de tipos host",
+    "programa": "#include <stdio.h>\n#include <stddef.h>\n#include <string.h>\n#include \"linux/tcp.h\"\nint main(void) {\n struct tcp_info info = {0};\n unsigned char *p = (unsigned char *)&info;\n info.tcpi_accecn_fail_mode=5; info.tcpi_accecn_opt_seen=2;\n#ifdef TARGET\n info.tcpi_ecn_mode=3;\n#endif\n size_t off=offsetof(struct tcp_info,tcpi_received_ce_bytes)+sizeof(info.tcpi_received_ce_bytes);\n printf(\"sizeof=%zu preceding_end=%zu bytes=\",sizeof(info),off);\n for(size_t i=off;i<off+4;i++) printf(\"%02x\",p[i]); puts(\"\");\n return 0;\n}\n",
+    "comandos": [
+      "cc -std=gnu11 -I sources18/base/include/uapi probe-tcp18.c -o probe-tcp18-base && ./probe-tcp18-base",
+      "cc -std=gnu11 -DTARGET -I sources18/target/include/uapi probe-tcp18.c -o probe-tcp18-target && ./probe-tcp18-target"
+    ],
+    "resultado_base": "sizeof=280 preceding_end=276 bytes=05000200",
+    "resultado_destino": "sizeof=280 preceding_end=276 bytes=5b000000"
+  },
+  "man_pages": {
+    "archivos_sha256": {
+      "6.20": "180f0d16a2142dd9671760ac0afeadcc25e861f695eb420293e1206a87ca083f",
+      "6.21": "074b40760c7cf9ad5c8c26e92616435d433870a5d78cbaf6269aeea11b833aa6"
+    },
+    "firma_verificada": false,
+    "originales_seleccionados": 34,
+    "identicos": 23,
+    "normalizados_identicos_cribado": 10,
+    "residuos_contenido_cribado": 1,
+    "paginas": [
+      {
+        "path": "man/man2/accept.2",
+        "translation": "accept.md",
+        "old_sha256": "3d139d1c47692d99278f7d206001bb6da4d0b9b5814a32be3dc143f10eaf8f42",
+        "new_sha256": "e0a35af85e3a441a7e639972094ac9961868054ecf8c7781b4e77a490f09c425",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/bind.2",
+        "translation": "bind.md",
+        "old_sha256": "abeb928055d935a0913d14cd196f644cced1804482ccf5f703144754de4e7f01",
+        "new_sha256": "35d197fc49544275cd496ff8e422acafea9bd943c9b188b6c5b3db6aa99e4e10",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft",
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later",
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": true,
+          "attribution_changed": false,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/connect.2",
+        "translation": "connect.md",
+        "old_sha256": "e7d84d39d3e0ff5bd779e3e86431f3110023cf8bce118a6915e3055ad7704c07",
+        "new_sha256": "4a25af0a7ae6823867080ff7f3899ad3cfc03fe25ed480e319e5c685a69ec0fd",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft",
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later",
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": true,
+          "attribution_changed": false,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/epoll_ctl.2",
+        "translation": "epoll_ctl.md",
+        "old_sha256": "70ded9e2303bc1df155f881c5cea1178816d320b32f0de3189bb4a3f7fc1bd06",
+        "new_sha256": "ea2c98a1617950549a4bfcee70f4443226f570772a10c33b94e787a698de6396",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "GPL-2.0-or-later"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later"
+          ],
+          "license_changed": false,
+          "attribution_changed": true,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/epoll_wait.2",
+        "translation": "epoll_wait.md",
+        "old_sha256": "60f3ef8c85a711c54667f0ed21acfc5e00c1595588db966ce7b279aef4ccb95e",
+        "new_sha256": "7a7ddefe33ae5076f4d333b7928c04f17e04169275aebddbf962547a7eb5ad08",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "GPL-2.0-or-later"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/getpeername.2",
+        "translation": "getpeername.md",
+        "old_sha256": "af27de4c3088c0cf79993707c4631c3524e93e0ae2b29165808f7610d78640d7",
+        "new_sha256": "af27de4c3088c0cf79993707c4631c3524e93e0ae2b29165808f7610d78640d7",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/getsockname.2",
+        "translation": "getsockname.md",
+        "old_sha256": "a0edb6539150033b8e665bab175c5ef624ff5028aa00b1ed5646890cabcf7f32",
+        "new_sha256": "a0edb6539150033b8e665bab175c5ef624ff5028aa00b1ed5646890cabcf7f32",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/getsockopt.2",
+        "translation": "getsockopt.md",
+        "old_sha256": "14a25b55a4b98e08908042ac026e2885d30c5ccc7a072dbf19fd1d154b217b77",
+        "new_sha256": "f526940bdc76883822984cbe5cc14a0c2e3485419c6de0dfbf4b6e35284384ce",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/ioctl.2",
+        "translation": "ioctl.md",
+        "old_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "new_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/listen.2",
+        "translation": "listen.md",
+        "old_sha256": "e8039207f16b2507b2873a714054329920042b4cee407aaef6fafa88c5d17cab",
+        "new_sha256": "e8039207f16b2507b2873a714054329920042b4cee407aaef6fafa88c5d17cab",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/poll.2",
+        "translation": "poll.md",
+        "old_sha256": "5b25095965996ebe6d115af4d4086892bd1774a0dc3215fa223630359b081b57",
+        "new_sha256": "d6e65ced5ca8dbdb41b1ee0cb546b3821993913dcbc7213fc32bfe2c0040863f",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/recv.2",
+        "translation": "recv.md",
+        "old_sha256": "84ce49863514a05a9ef076b50bb1f2fefb878c7757e4688c21b458a41ab9593f",
+        "new_sha256": "808c11ae2737f4603ee488d9c3cee24da043d3b5727d293a27af2358563d3d65",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/recvmmsg.2",
+        "translation": "recvmmsg.md",
+        "old_sha256": "afcd1479eb7c3d6d8a466627ba94dbe8b0931306a9af0ab3f8f1f19fd057894f",
+        "new_sha256": "455042a4dbfe83f131db924750580a79574d1e51a1226c261d041b681b4865a3",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/send.2",
+        "translation": "send.md",
+        "old_sha256": "e94809fae5e60c5cf288b232ab3f76c64b1beb920b5fd55d444ea74e270ec508",
+        "new_sha256": "93c10d96586648f6984a883bb9adb15289eb52d394ca6cd5bbac2a11770a92ee",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/sendmmsg.2",
+        "translation": "sendmmsg.md",
+        "old_sha256": "424de542fcda4218f81efc13298843aef23c352aa318854c10e75352924bf399",
+        "new_sha256": "16be06f64d7e437bdd43e80739ae1bdf75fe8b6b23f602300ccba0fdfa6e8cec",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/shutdown.2",
+        "translation": "shutdown.md",
+        "old_sha256": "4f119617fd5e3b2d734189fc977baba4f289f74a19ae8031712311ff9d011dfa",
+        "new_sha256": "4f119617fd5e3b2d734189fc977baba4f289f74a19ae8031712311ff9d011dfa",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/socket.2",
+        "translation": "socket.md",
+        "old_sha256": "24c3e05fe0d95a1079e47df7d2a5f777335f0418cc0b0ee507f6772e50108f54",
+        "new_sha256": "24c3e05fe0d95a1079e47df7d2a5f777335f0418cc0b0ee507f6772e50108f54",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/socketcall.2",
+        "translation": "socketcall.md",
+        "old_sha256": "54fe50bd90962c1e66eff7c97e853f950dca9274ab2961efe170e78a18073303",
+        "new_sha256": "54fe50bd90962c1e66eff7c97e853f950dca9274ab2961efe170e78a18073303",
+        "status": "identical",
+        "new_license": "GPL-2.0-or-later",
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2/socketpair.2",
+        "translation": "socketpair.md",
+        "old_sha256": "b180e7907329cf451ed4f8f2460542ca1beb26099f63cab279b12f4731ff8254",
+        "new_sha256": "b180e7907329cf451ed4f8f2460542ca1beb26099f63cab279b12f4731ff8254",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2const/IP_BIND_ADDRESS_NO_PORT.2const",
+        "translation": "IP_BIND_ADDRESS_NO_PORT.md",
+        "old_sha256": "5e01b4f5d0217d479d2c22158c5261e2d58a2e7efe1c640b0f15301a0bb1d094",
+        "new_sha256": "5e01b4f5d0217d479d2c22158c5261e2d58a2e7efe1c640b0f15301a0bb1d094",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2const/IP_FREEBIND.2const",
+        "translation": "IP_FREEBIND.md",
+        "old_sha256": "f91153c658e24f1a27988cc01f55c0f7184fb1069da2f0584cd6f9f9da8206ae",
+        "new_sha256": "f91153c658e24f1a27988cc01f55c0f7184fb1069da2f0584cd6f9f9da8206ae",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2const/IPV6_ADD_MEMBERSHIP.2const",
+        "translation": "IPV6_ADD_MEMBERSHIP.md",
+        "old_sha256": "39d7d3d61c1d7896ac93872bafb5d1e56543b4ebb4cc14004c050f71f1a2f871",
+        "new_sha256": "39d7d3d61c1d7896ac93872bafb5d1e56543b4ebb4cc14004c050f71f1a2f871",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2const/IPV6_ADDRFORM.2const",
+        "translation": "IPV6_ADDRFORM.md",
+        "old_sha256": "94157e84e5e27ed043bfec4ed3a719aa8b518987c244c2694ec574d0ddc53abf",
+        "new_sha256": "94157e84e5e27ed043bfec4ed3a719aa8b518987c244c2694ec574d0ddc53abf",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2const/IPV6_MTU_DISCOVER.2const",
+        "translation": "IPV6_MTU_DISCOVER.md",
+        "old_sha256": "cb75c3af03dc3e7852d5ecf5e2b8381822fa6e340afffd80958e0d76a3ffdd2c",
+        "new_sha256": "cb75c3af03dc3e7852d5ecf5e2b8381822fa6e340afffd80958e0d76a3ffdd2c",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2const/IPV6_MTU.2const",
+        "translation": "IPV6_MTU.md",
+        "old_sha256": "fb20e4bea342bb33a098b3742cd11b4980ed99ced52775c438bbef3ed5fe0efe",
+        "new_sha256": "fb20e4bea342bb33a098b3742cd11b4980ed99ced52775c438bbef3ed5fe0efe",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2const/IPV6_MULTICAST_HOPS.2const",
+        "translation": "IPV6_MULTICAST_HOPS.md",
+        "old_sha256": "05a1ae5a8fef24c099efd58e044ef596b5223fbcd1e1314665358562b7cb7e2f",
+        "new_sha256": "05a1ae5a8fef24c099efd58e044ef596b5223fbcd1e1314665358562b7cb7e2f",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2const/IPV6_MULTICAST_IF.2const",
+        "translation": "IPV6_MULTICAST_IF.md",
+        "old_sha256": "d029d24052f7796e15a82e742f67702271dfbfbb7eb860806213f62ade14d477",
+        "new_sha256": "d029d24052f7796e15a82e742f67702271dfbfbb7eb860806213f62ade14d477",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2const/IPV6_MULTICAST_LOOP.2const",
+        "translation": "IPV6_MULTICAST_LOOP.md",
+        "old_sha256": "9dc3c565b54995646a02ab894cd7e8a5f5ce0a36dfca50d229e100c6bea72286",
+        "new_sha256": "9dc3c565b54995646a02ab894cd7e8a5f5ce0a36dfca50d229e100c6bea72286",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2const/IPV6_RECVERR.2const",
+        "translation": "IPV6_RECVERR.md",
+        "old_sha256": "39c3920f85f8216d6a445e04f201a0ccc61d00963595338889ac1356fee6b581",
+        "new_sha256": "39c3920f85f8216d6a445e04f201a0ccc61d00963595338889ac1356fee6b581",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2const/IPV6_RECVPKTINFO.2const",
+        "translation": "IPV6_RECVPKTINFO.md",
+        "old_sha256": "398b324731982bd8b3de3e64acfc504113e78cf912886055a31799a5d7432187",
+        "new_sha256": "398b324731982bd8b3de3e64acfc504113e78cf912886055a31799a5d7432187",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2const/IPV6_ROUTER_ALERT.2const",
+        "translation": "IPV6_ROUTER_ALERT.md",
+        "old_sha256": "0cf3448e4acdb360d92e48c76f93f294150e86e534b704f199d1280a99d24d7f",
+        "new_sha256": "0cf3448e4acdb360d92e48c76f93f294150e86e534b704f199d1280a99d24d7f",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2const/IPV6_RTHDR.2const",
+        "translation": "IPV6_RTHDR.md",
+        "old_sha256": "9ef9073ba3f7ffc1fc5186f92fada5d4425ea98aafb3196936cf41fe95994d73",
+        "new_sha256": "9ef9073ba3f7ffc1fc5186f92fada5d4425ea98aafb3196936cf41fe95994d73",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2const/IPV6_UNICAST_HOPS.2const",
+        "translation": "IPV6_UNICAST_HOPS.md",
+        "old_sha256": "2bf3bc177d455896271d2145aacca270c89025cd4a2eac454dc6acea2adbb27b",
+        "new_sha256": "2bf3bc177d455896271d2145aacca270c89025cd4a2eac454dc6acea2adbb27b",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      },
+      {
+        "path": "man/man2const/IPV6_V6ONLY.2const",
+        "translation": "IPV6_V6ONLY.md",
+        "old_sha256": "6a2890effaa79de6df2b8173a34247c23adc8efb0b62a686039862f79890185e",
+        "new_sha256": "6a2890effaa79de6df2b8173a34247c23adc8efb0b62a686039862f79890185e",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto"
+      }
+    ],
+    "complementarias_fuera_501": [
+      {
+        "path": "man/man7/ipv6.7",
+        "old_sha256": "10638769121971769ef95221d5322a0d3c9aeea1cf383356ebe2467e9ae78a56",
+        "new_sha256": "10638769121971769ef95221d5322a0d3c9aeea1cf383356ebe2467e9ae78a56",
+        "status": "identical",
+        "scope": "fuera de selección 501; presencia y bytes, no revisión textual integral"
+      },
+      {
+        "path": "man/man7/netlink.7",
+        "old_sha256": "793e11f12da410152a387abb28349a38db8f8d500494bfdd4eaf0c638aefb8df",
+        "new_sha256": "fdbe6e2f3431c9d4e2d985bc4834e32a685952616cef1c923dc03e1da0c3ef70",
+        "status": "changed",
+        "scope": "fuera de selección 501; presencia y bytes, no revisión textual integral"
+      },
+      {
+        "path": "man/man7/packet.7",
+        "old_sha256": "c9d47bfa2bd0f6b311ae24d0b5860150ae5829cd69781453a2b8dd7b2df643d7",
+        "new_sha256": "5342ca5a388dbb2dde4d1ab1e4a70494428c85b717b38a3e8f938a742249f767",
+        "status": "changed",
+        "scope": "fuera de selección 501; presencia y bytes, no revisión textual integral"
+      },
+      {
+        "path": "man/man7/socket.7",
+        "old_sha256": "fe1706001b00b1b2e0cf5bb49ce563bdee49a8d5350970cd3a228f9b2f600ecb",
+        "new_sha256": "c379f32f79a0527613247086ca855de0fc1063702ef8c34a8b04f8b7f7774025",
+        "status": "changed",
+        "scope": "fuera de selección 501; presencia y bytes, no revisión textual integral"
+      },
+      {
+        "path": "man/man7/tcp.7",
+        "old_sha256": "a41d87e58d85c3c2043063049b2064b6dae8333fe78721708e6ce5657afceed9",
+        "new_sha256": "7ac7af23a1b462a59d12493fac3f3262b6650d7b559cd6d43da9e16e4a1df3a0",
+        "status": "changed",
+        "scope": "fuera de selección 501; presencia y bytes, no revisión textual integral"
+      },
+      {
+        "path": "man/man7/udp.7",
+        "old_sha256": "12add65c6fab40aa2c29decdb5d9a0014961e43dcef11dd1f07efe745a92a242",
+        "new_sha256": "008fa57f678276e9f9bf204788b3fb28c517f262ea30320a10d24df0da868d5a",
+        "status": "changed",
+        "scope": "fuera de selección 501; presencia y bytes, no revisión textual integral"
+      },
+      {
+        "path": "man/man7/udplite.7",
+        "old_sha256": "5e30df24f15b52ace440239b274f301c8217cf1623cd46952f8a1570efe0cb8c",
+        "new_sha256": "a67fbd6dda907242327d86058570b1c97d306efb0e6f6da2bba5dc53018fd1f1",
+        "status": "changed",
+        "scope": "fuera de selección 501; cotejo directo de diff de originales (fecha/referencia); discrepancia de contrato con kernel destino"
+      },
+      {
+        "path": "man/man7/unix.7",
+        "old_sha256": "c2b7696e91b209906bc22461afdd9c6a4375426fb724109d3e76681d5d72e692",
+        "new_sha256": "2293af52650cad28b0c1f725cf0abd6a3ec09ef486932365d1695cd43b6165e0",
+        "status": "changed",
+        "scope": "fuera de selección 501; presencia y bytes, no revisión textual integral"
+      }
+    ],
+    "textual_localizado": [
+      "bind.2: EACCES de directorio, aviso SPDX",
+      "IPV6_ADDRFORM.2const: contradicción con destino pese a igualdad byte a byte; conservar ficha histórica",
+      "udplite.7, fuera de 501: diff completo de originales solo cambia fecha y referencia; conserva creación y opciones pese a retirar proveedores estándar"
+    ],
+    "pendiente": "Cotejo textual integral, revisión de avisos y fidelidad bilingüe; no sumar solapamientos ni sección 7 como fichas."
+  },
+  "limites": [
+    "No ejecución de kernels, pruebas semilla, firma criptográfica, cobertura exhaustiva de familias, drivers, filtros y operaciones de red, ni revisión humana.",
+    "Pruebas de ABI compat/x32 y demás arquitecturas, dependencias de configuración y autoridad, concurrencia y tiempos; preservar controles anteriores.",
+    "La retirada de implementaciones estándar se distingue de la reserva del identificador y de módulos externos.",
+    "No sustituir base Zalackware ni asignar competencias maGNUx."
+  ],
+  "siguiente": "019: namespaces, interfaces/familias de red pendientes y dependencias, sin reabrir automáticamente el cotejo ya hecho; conservar revisión textual y pruebas."
+}
