@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 1965 entradas: 1849 archivos, 116 directorios y 0 submódulos. 1105 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `5a66085ad0f8c0de39e494922fea1752027cb88fc8044ab004925217f44d5bcc`.
+**Inventario generado de las rutas versionadas.** 1972 entradas: 1856 archivos, 116 directorios y 0 submódulos. 1111 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `fe6390f1a897bfafc4e65525b784831e18ab50a41c79ce875ed40a85db5c4e6b`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1590,6 +1590,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-016.json
 │   │       │   │   ├── lote-017.json
 │   │       │   │   ├── lote-018.json
+│   │       │   │   ├── lote-019.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── man-pages-lote-002.md
@@ -1608,6 +1609,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-016.md
 │   │       │   │   ├── man-pages-lote-017.md
 │   │       │   │   ├── man-pages-lote-018.md
+│   │       │   │   ├── man-pages-lote-019.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── memoria.md
 │   │       │   │   ├── montajes.md
@@ -1622,6 +1624,11 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── ptrace.md
 │   │       │   │   ├── raiz-vfs.md
 │   │       │   │   ├── README.md
+│   │       │   │   ├── red-bridge-vecinos.md
+│   │       │   │   ├── red-dispositivos-virtuales.md
+│   │       │   │   ├── red-namespaces-nsid.md
+│   │       │   │   ├── red-rtnetlink-enlaces.md
+│   │       │   │   ├── red-rutas-direcciones.md
 │   │       │   │   ├── seccomp.md
 │   │       │   │   ├── sockets-despacho.md
 │   │       │   │   ├── sockets-familias-ip.md
@@ -2922,6 +2929,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-016.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-016.md)
 - [man-pages-lote-017.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-017.md)
 - [man-pages-lote-018.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-018.md)
+- [man-pages-lote-019.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-019.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memoria.md)
 - [montajes.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/montajes.md)
@@ -2936,6 +2944,11 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [ptrace.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/ptrace.md)
 - [raiz-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/raiz-vfs.md)
 - [README.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/README.md)
+- [red-bridge-vecinos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-bridge-vecinos.md)
+- [red-dispositivos-virtuales.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-dispositivos-virtuales.md)
+- [red-namespaces-nsid.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-namespaces-nsid.md)
+- [red-rtnetlink-enlaces.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-rtnetlink-enlaces.md)
+- [red-rutas-direcciones.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-rutas-direcciones.md)
 - [seccomp.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/seccomp.md)
 - [sockets-despacho.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-despacho.md)
 - [sockets-familias-ip.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-familias-ip.md)
