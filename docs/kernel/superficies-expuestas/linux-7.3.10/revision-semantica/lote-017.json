@@ -1,0 +1,844 @@
+{
+  "lote": "017",
+  "fecha": "2026-12-27",
+  "base": {
+    "version": "6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+  },
+  "destino": {
+    "version": "7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "estado": "cotejo-estatico-focalizado",
+  "fuentes": [
+    {
+      "path": "block/blk-crypto.c",
+      "base_blob": "9792e7273110ba16d1cda80bbf7c85e8aeb9342b",
+      "target_blob": "bc3a9f59574b12318a7eb0a44610bc55af8f4194"
+    },
+    {
+      "path": "drivers/hid/hidraw.c",
+      "base_blob": "bbd6f23bce78951c7d667ff5c1c923cee3509e3f",
+      "target_blob": "9129fabed181358336f707cc005e155707d76455"
+    },
+    {
+      "path": "drivers/input/evdev.c",
+      "base_blob": "d3cf1a0d33900408cf11444f5688823bb7729a04",
+      "target_blob": "8bfaaa45e0b951da244a12b996914c09f0919dc1"
+    },
+    {
+      "path": "drivers/tty/n_tty.c",
+      "base_blob": "6af3f3a0b53149765438f7b14ea9422b76a84197",
+      "target_blob": "e6a0f5b40d0a56e3b31ffb2a3cf1b4ce50a48e44"
+    },
+    {
+      "path": "drivers/tty/pty.c",
+      "base_blob": "8bb1a01fef2a1e6a011b5d3b5c03ad24ade2825c",
+      "target_blob": "cc7f7091ed9a205c66b64083d87cede45b350871"
+    },
+    {
+      "path": "drivers/tty/serial/8250/8250_port.c",
+      "base_blob": "4f50e83254f871408fa59e285bfe65d47ee6bf2e",
+      "target_blob": "434ba234eb9fb9b66888bc5b387218a589dfda31"
+    },
+    {
+      "path": "drivers/tty/serial/serial_core.c",
+      "base_blob": "ae42a067f20da126e8b86f2b308dc9da1eb8879c",
+      "target_blob": "d13812e795cb2582b955f8354715ea950826b6ca"
+    },
+    {
+      "path": "drivers/tty/tty_buffer.c",
+      "base_blob": "67271fc0b223b815220a9d64bece58a3cbe2018b",
+      "target_blob": "96be90db53b799b81db5ac4399345074786e3cfc"
+    },
+    {
+      "path": "drivers/tty/tty_io.c",
+      "base_blob": "b9f9f731dda0a10c212a888e87e29a9ba32fd515",
+      "target_blob": "913484fcf8f5af3a28761b32fde470074d0149dc"
+    },
+    {
+      "path": "drivers/tty/tty_ioctl.c",
+      "base_blob": "90c70d8d14e3a0a64e4c070499d885d90698f08e",
+      "target_blob": "90c70d8d14e3a0a64e4c070499d885d90698f08e"
+    },
+    {
+      "path": "drivers/tty/tty_jobctrl.c",
+      "base_blob": "ef8741c3e662960cc69c7463bad4021d26be8bd0",
+      "target_blob": "37929fb56174896df32edf8d0f0e0e79f429f18b"
+    },
+    {
+      "path": "drivers/tty/tty_ldisc.c",
+      "base_blob": "d80e9d4c974b4f94dcef36963f03c4c7b1ff020b",
+      "target_blob": "27fe8236f66230d9ceaad63f26948f30671b0d9b"
+    },
+    {
+      "path": "drivers/tty/tty_port.c",
+      "base_blob": "6c3055e179ee3788e542756e4dd0461613267f86",
+      "target_blob": "b22ff9eb77784c1601fbdc20928b03626dc2c241"
+    },
+    {
+      "path": "drivers/tty/vt/vt_ioctl.c",
+      "base_blob": "deb3b3f934616f07da686394fe8d8d0292d11100",
+      "target_blob": "ecefe4a666f266960540528c46f5d26270f684fc"
+    },
+    {
+      "path": "drivers/usb/core/devio.c",
+      "base_blob": "53dcd0019e111368c65bb1cb4f74b9355a170be0",
+      "target_blob": "101cb94254809bff38d35e361b4e8460801586f8"
+    },
+    {
+      "path": "fs/btrfs/ioctl.c",
+      "base_blob": "84305ed0dc70e95781177d7aec7230d31e53ea60",
+      "target_blob": "37ffee9c06bd9356ea53a507c2103db2392b4e4e"
+    },
+    {
+      "path": "fs/crypto/Kconfig",
+      "base_blob": "464b54610fd3468321cd35cf4cbf93473bfca9f8",
+      "target_blob": "cd934e31dec40b5c54cee8ff544361aac9c23c6a"
+    },
+    {
+      "path": "fs/crypto/Makefile",
+      "base_blob": "652c7180ec6de942611ff550652548f05c6af666",
+      "target_blob": "b03e02f0f09d95bfcecdd5d9f9818e3fb4e875a2"
+    },
+    {
+      "path": "fs/crypto/block.c",
+      "base_blob": null,
+      "target_blob": "5193f8ba3ee09b07d45c8803edf0e0afcf4a1147",
+      "observacion": "Solo destino consultado; base no consultada. No se afirma incorporación por ausencia de ruta."
+    },
+    {
+      "path": "fs/crypto/crypto.c",
+      "base_blob": "07f9cbfe3ea4115b8fcc881ae5154b3c3e898c04",
+      "target_blob": "5286a124b0d982e7895e58f4a31d18bae3955ee8"
+    },
+    {
+      "path": "fs/crypto/fscrypt_private.h",
+      "base_blob": "886ea39e924df05152d8358748db1e5aa867e01d",
+      "target_blob": "74329e0953d1479bcc36a8166bb3f61bab43b2d2"
+    },
+    {
+      "path": "fs/crypto/hooks.c",
+      "base_blob": "b97de0d1430fd6ec764f4a758dffe00263496118",
+      "target_blob": "a7a8a3f581a0460537f5ff955bc8b5d30573a033"
+    },
+    {
+      "path": "fs/crypto/inline_crypt.c",
+      "base_blob": "500397ca8a26fa20f9d4766716450dc5b93cf655",
+      "target_blob": null,
+      "observacion": "Solo base recuperada; consulta de destino HTTP 404. No prueba ausencia por árbol completo."
+    },
+    {
+      "path": "fs/crypto/keyring.c",
+      "base_blob": "4ea4ee5cfc64b5800f1ea650025124f40563981a",
+      "target_blob": "76e28d1e00640d11536897095e450ea9f066dd7a"
+    },
+    {
+      "path": "fs/crypto/keysetup.c",
+      "base_blob": "707552228ed62490eee4d5d17649cbe9c881e22d",
+      "target_blob": "0beec01c041850cd1bafd4a6a525429b9aebeb83"
+    },
+    {
+      "path": "fs/crypto/policy.c",
+      "base_blob": "254a251f94bcd9f47741ed8fe002634aaca04384",
+      "target_blob": "6dd510f93e6d690469c496677f179684cfbcb16c"
+    },
+    {
+      "path": "fs/ext4/ext4.h",
+      "base_blob": "9c67a2c28faf5e6648838e5e388cfd036478ad04",
+      "target_blob": "5cd3360a784a8d624fd0929dcb37149be9374489"
+    },
+    {
+      "path": "fs/ext4/ioctl.c",
+      "base_blob": "cc85786be2704efe4729ef16d02f85efa3af5e2c",
+      "target_blob": "b68394db0471a878c39229d5a1207893bbdb4ec8"
+    },
+    {
+      "path": "fs/f2fs/f2fs.h",
+      "base_blob": "82c3c4ebcb3e672fdaaa79120fd07ea634259513",
+      "target_blob": "f0024647153ddbb4d3420aed61f4cac6b7e61eb9"
+    },
+    {
+      "path": "fs/f2fs/file.c",
+      "base_blob": "d6798d795e3d3865f16944190ba57b9517cfed9e",
+      "target_blob": "c477e6d15314500b4bbdca845f13e83d1e3fcf73"
+    },
+    {
+      "path": "fs/quota/dquot.c",
+      "base_blob": "c91076c3f05e79db6f072a7146c6b1f79d9aea72",
+      "target_blob": "cd142c9cc7e0c49a6a7c9df14b8fb843f7e708db"
+    },
+    {
+      "path": "fs/verity/enable.c",
+      "base_blob": "05fbcae57e5db8f4b06fd55bd37ed95970a73faf",
+      "target_blob": "82032c87e5a300e4876926156c2bc20dda134adb"
+    },
+    {
+      "path": "fs/verity/fsverity_private.h",
+      "base_blob": "0a2ddca3c838de42741c6db41509096bef4b8f80",
+      "target_blob": "2c41428d484b3ab5cfdf9ccedab482b29030a617"
+    },
+    {
+      "path": "fs/verity/measure.c",
+      "base_blob": "5ec36d845008bba0191f815ec100a2bea638a464",
+      "target_blob": "0c75616dca0117b4a8d82d34506de5dcd5b05330"
+    },
+    {
+      "path": "fs/verity/open.c",
+      "base_blob": "dbc2a25e9158e9f0412be37aef8d837999da93de",
+      "target_blob": "69d7512e48429c967973febc44cb6a5b5ef333ef"
+    },
+    {
+      "path": "fs/verity/verify.c",
+      "base_blob": "86067c8b40cf3207d0cc274852f635b9cc90d61e",
+      "target_blob": "4004a1d428751fdde86cbc61ff28b2f298ee9546"
+    },
+    {
+      "path": "fs/xfs/libxfs/xfs_fs.h",
+      "base_blob": "12463ba766da053530e19b34c6a8344c67da3cd8",
+      "target_blob": "185f09f327c00c33fbb58aee03770107d31cb028"
+    },
+    {
+      "path": "fs/xfs/libxfs/xfs_rtgroup.c",
+      "base_blob": "9186c58e83d50c0ab80f1e850d2114e0715075e5",
+      "target_blob": "fe7222bbe449d989ef58ebf9fb820f5cd0210b09"
+    },
+    {
+      "path": "fs/xfs/xfs_ioctl.c",
+      "base_blob": "7084311ace79992881a5ba23ed55fbe08005749e",
+      "target_blob": "96ca3e480cb9fe5902acb5085ec2346b0bd56d61"
+    },
+    {
+      "path": "include/linux/blk-crypto.h",
+      "base_blob": "58b0c5254a678a296483bfaa72f069bc219b0d94",
+      "target_blob": "938ff536838c7f418119b2e1eecc0879c849b040"
+    },
+    {
+      "path": "include/linux/fscrypt.h",
+      "base_blob": "c009d4afe91857042732afcacb7a5f56c123c9b0",
+      "target_blob": "28f2108e29f3976ebe861c425b129ac0acec479b"
+    },
+    {
+      "path": "include/linux/fsverity.h",
+      "base_blob": "86fb1708676bac9482308ab6337ae05cc286dfad",
+      "target_blob": "a9a45f3f85dc65f9a0f20699b15d02896336bbf7"
+    },
+    {
+      "path": "include/linux/serial_core.h",
+      "base_blob": "bdc214386e4a58b955de70e4a3c7b56291c009ad",
+      "target_blob": "4eeb8253752aa08b27829e80a259c7db65728e8e"
+    },
+    {
+      "path": "include/linux/slab.h",
+      "base_blob": "a12601cc93a1bef3136010608f1ffef2c3cb3f80",
+      "target_blob": "cda126def67afd81b2fbfd3ed878e932863ded7f"
+    },
+    {
+      "path": "include/linux/tty.h",
+      "base_blob": "ad4e4a835f90af574b6c2010f4d97608e85f5754",
+      "target_blob": "833bb7b97cebbbe63514cc69cd701aee3c49d070"
+    },
+    {
+      "path": "include/linux/tty_driver.h",
+      "base_blob": "77d078964239438f19ca538018d5da59c2bbeeb0",
+      "target_blob": "40ae3bb13e11a22390906d6307bcd52ab7f98c76"
+    },
+    {
+      "path": "include/linux/tty_flip.h",
+      "base_blob": "af4fce98f64e5d4fe042d93684fe332e6d1c7f8c",
+      "target_blob": "af4fce98f64e5d4fe042d93684fe332e6d1c7f8c"
+    },
+    {
+      "path": "include/uapi/asm-generic/ioctls.h",
+      "base_blob": "cdc9f4ca8c27504d7058903a2f8fc4de877a82bd",
+      "target_blob": "cdc9f4ca8c27504d7058903a2f8fc4de877a82bd"
+    },
+    {
+      "path": "include/uapi/asm-generic/termbits.h",
+      "base_blob": "890ef29053e2ee2d2e9ceb86e8c73249e73674f0",
+      "target_blob": "890ef29053e2ee2d2e9ceb86e8c73249e73674f0"
+    },
+    {
+      "path": "include/uapi/linux/btrfs.h",
+      "base_blob": "fb89c5c37eb045f3c8b726db13ca13bac5eb6e29",
+      "target_blob": "0a13baf3d8d1446d5a51a9cfecd8087e8ce3d2da"
+    },
+    {
+      "path": "include/uapi/linux/ext4.h",
+      "base_blob": "9c683991c32f967d9992797c25fcf1223326ab0a",
+      "target_blob": "9c683991c32f967d9992797c25fcf1223326ab0a"
+    },
+    {
+      "path": "include/uapi/linux/fscrypt.h",
+      "base_blob": "3aff99f2696a05cb60950ba421cd36e285a2fa94",
+      "target_blob": "84507280b3ead5ed643d5d1308a7b4f340cd9eb8"
+    },
+    {
+      "path": "include/uapi/linux/fsverity.h",
+      "base_blob": "15384e22e331e8738cf05c971f00b3fe6fdfcbb6",
+      "target_blob": "15384e22e331e8738cf05c971f00b3fe6fdfcbb6"
+    },
+    {
+      "path": "include/uapi/linux/hidraw.h",
+      "base_blob": "ebd701b3c18d9d7465880199091933f13f2e1128",
+      "target_blob": "ebd701b3c18d9d7465880199091933f13f2e1128"
+    },
+    {
+      "path": "include/uapi/linux/input.h",
+      "base_blob": "6aa703fcfcfb740aa25a6240b02d2ecab7956108",
+      "target_blob": "6aa703fcfcfb740aa25a6240b02d2ecab7956108"
+    },
+    {
+      "path": "include/uapi/linux/kd.h",
+      "base_blob": "6b384065c01356efbe8db490fd3f85c9cebbe6d3",
+      "target_blob": "6b384065c01356efbe8db490fd3f85c9cebbe6d3"
+    },
+    {
+      "path": "include/uapi/linux/serial.h",
+      "base_blob": "de9b4733607e6b61b08ff7089ff90070168ff4a2",
+      "target_blob": "e6f61538fc2837a264d27942afaaf3f12e743445"
+    },
+    {
+      "path": "include/uapi/linux/tty.h",
+      "base_blob": "68aeae2addeca00db3fb162488db15be3ebdbb0c",
+      "target_blob": "68aeae2addeca00db3fb162488db15be3ebdbb0c"
+    },
+    {
+      "path": "include/uapi/linux/usbdevice_fs.h",
+      "base_blob": "74a84e02422ab8df36b702a9b1c434235338382b",
+      "target_blob": "74a84e02422ab8df36b702a9b1c434235338382b"
+    },
+    {
+      "path": "include/uapi/linux/vt.h",
+      "base_blob": "714483d68c696f13f7c4da8fce3f899350bf2bee",
+      "target_blob": "714483d68c696f13f7c4da8fce3f899350bf2bee"
+    }
+  ],
+  "control_fuentes": {
+    "rutas": 60,
+    "rutas_pareadas": 58,
+    "rutas_unilaterales": 2,
+    "blobs_recuperados": 118,
+    "identicos": 12,
+    "modificados": 46,
+    "metodo": "SHA Git recalculado del contenido obtenido por ruta y revisión exacta y coincidente con SHA retornado en la consulta. Clasificación idéntico/modificado solo para rutas pares. Los dos objetos unilaterales de fscrypt están conectados por los Makefiles; sin ausencia verificada por árbol completo ni firma criptográfica."
+  },
+  "contratos": [
+    {
+      "id": "L017-A",
+      "descripcion": "VT_SETACTIVATE valida VT_AUTO/VT_PROCESS",
+      "ficha": "tty-consolas.md",
+      "estado": "cambio-validacion-confirmado",
+      "fuentes": [
+        "drivers/tty/vt/vt_ioctl.c",
+        "include/uapi/linux/vt.h",
+        "include/uapi/linux/kd.h",
+        "include/uapi/linux/tty.h",
+        "include/uapi/asm-generic/ioctls.h",
+        "include/uapi/asm-generic/termbits.h"
+      ]
+    },
+    {
+      "id": "L017-B",
+      "descripcion": "Reapertura de ldisc, control de sesión y packet mode",
+      "ficha": "tty-consolas.md",
+      "estado": "cambio-recuperacion-y-equivalencia-localizada",
+      "fuentes": [
+        "drivers/tty/tty_io.c",
+        "drivers/tty/tty_ioctl.c",
+        "drivers/tty/tty_ldisc.c",
+        "drivers/tty/tty_jobctrl.c",
+        "drivers/tty/n_tty.c",
+        "drivers/tty/pty.c",
+        "include/linux/tty.h"
+      ]
+    },
+    {
+      "id": "L017-C",
+      "descripcion": "TIOCGPTPEER y colas de flip buffers",
+      "ficha": "tty-consolas.md",
+      "estado": "cambio-recursos-planificacion-confirmado",
+      "fuentes": [
+        "drivers/tty/pty.c",
+        "drivers/tty/tty_buffer.c",
+        "drivers/tty/tty_port.c",
+        "drivers/tty/tty_io.c",
+        "include/linux/tty_driver.h",
+        "include/linux/tty_flip.h"
+      ]
+    },
+    {
+      "id": "L017-D",
+      "descripcion": "TIOCSSERIAL/autoconfiguración/break con estado de puerto",
+      "ficha": "tty-serie.md",
+      "estado": "cambio-admision-confirmado",
+      "fuentes": [
+        "drivers/tty/serial/serial_core.c",
+        "drivers/tty/serial/8250/8250_port.c",
+        "include/uapi/linux/serial.h",
+        "include/linux/serial_core.h"
+      ]
+    },
+    {
+      "id": "L017-E",
+      "descripcion": "TIOCMIWAIT, drenaje y B0",
+      "ficha": "tty-serie.md",
+      "estado": "cambio-espera-y-configuracion-confirmado",
+      "fuentes": [
+        "drivers/tty/serial/serial_core.c",
+        "include/uapi/asm-generic/termbits.h"
+      ]
+    },
+    {
+      "id": "L017-F",
+      "descripcion": "Tipo SERIAL_IO_BUS y formato de puerto",
+      "ficha": "tty-serie.md",
+      "estado": "cambio-uapi-y-observabilidad-confirmado",
+      "fuentes": [
+        "drivers/tty/serial/serial_core.c",
+        "include/uapi/linux/serial.h",
+        "include/linux/serial_core.h",
+        "drivers/tty/serial/8250/8250_port.c"
+      ]
+    },
+    {
+      "id": "L017-G",
+      "descripcion": "USBDEVFS_IOCTL: nueva precedencia EHOSTUNREACH/EINVAL",
+      "ficha": "ioctl-dispositivos.md",
+      "estado": "cambio-validacion-confirmado",
+      "fuentes": [
+        "drivers/usb/core/devio.c",
+        "include/uapi/linux/usbdevice_fs.h"
+      ]
+    },
+    {
+      "id": "L017-H",
+      "descripcion": "hidraw/evdev: asignación de buffers, sin delta de comandos",
+      "ficha": "ioctl-dispositivos.md",
+      "estado": "equivalencia-localizada-refactor",
+      "fuentes": [
+        "drivers/hid/hidraw.c",
+        "drivers/input/evdev.c",
+        "drivers/usb/core/devio.c",
+        "include/uapi/linux/hidraw.h",
+        "include/uapi/linux/input.h",
+        "include/linux/slab.h"
+      ]
+    },
+    {
+      "id": "L017-I",
+      "descripcion": "Btrfs GET_SUBVOL_INFO_32: codificación y conversión compat",
+      "ficha": "ioctl-fs-compat.md",
+      "estado": "cambio-compat-confirmado",
+      "fuentes": [
+        "fs/btrfs/ioctl.c",
+        "include/uapi/linux/btrfs.h"
+      ]
+    },
+    {
+      "id": "L017-J",
+      "descripcion": "EXT4 GROUP_ADD: tamaño de copia; FORCE_FSCK y aviso shutdown",
+      "ficha": "ioctl-fs-compat.md",
+      "estado": "cambio-copia-y-efecto-confirmado",
+      "fuentes": [
+        "fs/ext4/ioctl.c",
+        "fs/ext4/ext4.h",
+        "include/uapi/linux/ext4.h"
+      ]
+    },
+    {
+      "id": "L017-K",
+      "descripcion": "F2FS FITRIM y guardas sobre device alias",
+      "ficha": "ioctl-fs-compat.md",
+      "estado": "cambio-validacion-y-efecto-confirmado",
+      "fuentes": [
+        "fs/f2fs/file.c",
+        "fs/f2fs/f2fs.h"
+      ]
+    },
+    {
+      "id": "L017-L",
+      "descripcion": "XFS FS_CASEFOLD_FL en ASCIICI",
+      "ficha": "ioctl-fs-compat.md",
+      "estado": "cambio-admision-confirmado",
+      "fuentes": [
+        "fs/xfs/xfs_ioctl.c",
+        "fs/xfs/libxfs/xfs_fs.h",
+        "fs/xfs/libxfs/xfs_rtgroup.c"
+      ]
+    },
+    {
+      "id": "L017-M",
+      "descripcion": "SET_ENCRYPTION_POLICY: restricción IV_INO_LBLK_32 y copia",
+      "ficha": "fscrypt-politica.md",
+      "estado": "cambio-dominio-confirmado",
+      "fuentes": [
+        "fs/crypto/policy.c",
+        "include/uapi/linux/fscrypt.h",
+        "fs/crypto/inline_crypt.c",
+        "fs/crypto/fscrypt_private.h"
+      ]
+    },
+    {
+      "id": "L017-N",
+      "descripcion": "FS_ENCRYPTION: selección de blk-crypto, hardware y fallback",
+      "ficha": "fscrypt-politica.md",
+      "estado": "cambio-seleccion-implementacion-confirmado",
+      "fuentes": [
+        "fs/crypto/Kconfig",
+        "fs/crypto/Makefile",
+        "fs/crypto/inline_crypt.c",
+        "fs/crypto/block.c",
+        "fs/crypto/crypto.c",
+        "fs/crypto/hooks.c",
+        "fs/crypto/keysetup.c",
+        "fs/crypto/fscrypt_private.h",
+        "include/linux/fscrypt.h",
+        "block/blk-crypto.c",
+        "include/linux/blk-crypto.h"
+      ]
+    },
+    {
+      "id": "L017-O",
+      "descripcion": "Preparación, publicación y limpieza de claves",
+      "ficha": "fscrypt-politica.md",
+      "estado": "cambio-ciclo-vida-confirmado",
+      "fuentes": [
+        "fs/crypto/keysetup.c",
+        "fs/crypto/keyring.c",
+        "fs/crypto/fscrypt_private.h"
+      ]
+    },
+    {
+      "id": "L017-P",
+      "descripcion": "ENABLE_VERITY: tabla hash, inserción y retirada RCU",
+      "ficha": "fsverity-integridad.md",
+      "estado": "cambio-ciclo-vida-y-error-confirmado",
+      "fuentes": [
+        "fs/verity/enable.c",
+        "fs/verity/open.c",
+        "fs/verity/fsverity_private.h",
+        "include/linux/fsverity.h",
+        "include/uapi/linux/fsverity.h"
+      ]
+    },
+    {
+      "id": "L017-Q",
+      "descripcion": "MEASURE_VERITY, copia, verificación y readahead",
+      "ficha": "fsverity-integridad.md",
+      "estado": "equivalencia-localizada-y-dependencias",
+      "fuentes": [
+        "fs/verity/measure.c",
+        "fs/verity/open.c",
+        "fs/verity/verify.c",
+        "include/linux/fsverity.h",
+        "include/uapi/linux/fsverity.h"
+      ]
+    },
+    {
+      "id": "L017-R",
+      "descripcion": "Retirada de aviso directo de cuota a TTY",
+      "ficha": "fsverity-integridad.md",
+      "estado": "cambio-canal-observable-confirmado",
+      "fuentes": [
+        "fs/quota/dquot.c",
+        "drivers/tty/tty_io.c",
+        "include/linux/tty.h"
+      ]
+    }
+  ],
+  "manual": {
+    "selection": [
+      {
+        "path": "man/man2/close.2",
+        "translation": "close.md",
+        "old_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "new_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/fallocate.2",
+        "translation": "fallocate.md",
+        "old_sha256": "340a69f0dbaccb634ff9981c8af57ea1306f35774de414edc3558d361f55e29e",
+        "new_sha256": "340a69f0dbaccb634ff9981c8af57ea1306f35774de414edc3558d361f55e29e",
+        "status": "identical",
+        "new_license": "GPL-2.0-only"
+      },
+      {
+        "path": "man/man2/fcntl.2",
+        "translation": "fcntl.md",
+        "old_sha256": "b3e3b0d231a19c02c83a274287826e6c4f591df33ecf96ee0c2c64403e9c0be7",
+        "new_sha256": "71cdcea55575846c987ad5af326a06842d622a63af4cb7722049c5e0a5839045",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/fsync.2",
+        "translation": "fsync.md",
+        "old_sha256": "1fca7b666dfb1bc4b840a5d1b36f010602abd2ad644b450c96cbaabf2461f5fb",
+        "new_sha256": "1fca7b666dfb1bc4b840a5d1b36f010602abd2ad644b450c96cbaabf2461f5fb",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/ioctl.2",
+        "translation": "ioctl.md",
+        "old_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "new_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC"
+      },
+      {
+        "path": "man/man2/mmap.2",
+        "translation": "mmap.md",
+        "old_sha256": "8446f9f8951047c799c484662a38bcac83b57a2b25524ae308046502856969c5",
+        "new_sha256": "7bce2d74f79812712a5aa3b727215eb7339ff9681f92661ef294a1ed98855ce6",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/open.2",
+        "translation": "open.md",
+        "old_sha256": "145a6f784af3c7dbeb92dd3905e8f2bd202a456d3d0207b8705e5d4a6c7d591e",
+        "new_sha256": "79370d9a92723f1ef29f4163e94ed35a49fb1db722a02e6e912347b830d66956",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/poll.2",
+        "translation": "poll.md",
+        "old_sha256": "5b25095965996ebe6d115af4d4086892bd1774a0dc3215fa223630359b081b57",
+        "new_sha256": "d6e65ced5ca8dbdb41b1ee0cb546b3821993913dcbc7213fc32bfe2c0040863f",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/quotactl.2",
+        "translation": "quotactl.md",
+        "old_sha256": "574bfb3ef3d128426ecbcaa72391d1624a0571f0f607285a7daf546bbe38c3da",
+        "new_sha256": "574bfb3ef3d128426ecbcaa72391d1624a0571f0f607285a7daf546bbe38c3da",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/read.2",
+        "translation": "read.md",
+        "old_sha256": "338ffacab563d4ba3b5a13918a108bc564f8d285d7a06eca15e487447202d697",
+        "new_sha256": "8b97a7009d27f23b331d7d46c15fffbcacd660ccb11f802b8ab1d89552e6d4dc",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/select.2",
+        "translation": "select.md",
+        "old_sha256": "df79b108d6d8d02b36a2eea013f73f1488f5c7efb20ed2d682c687ea91041673",
+        "new_sha256": "be77b13ed9901e5cb30318bb44df2ca913105fd0610ddee6028047bf315131d4",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": true,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/stat.2",
+        "translation": "stat.md",
+        "old_sha256": "59683cf949320f4f1c72d878ed5a0fc7b2dbb94cf208701afa02abe8ee068ecb",
+        "new_sha256": "66129a5d4ab0bd66e92060bb6fbf05f6f70265e5794635c4938f1f3e23efbf07",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/statx.2",
+        "translation": "statx.md",
+        "old_sha256": "dba127075902b48124c1007257046eaee61468b21b38c16db3008dd78d7a944c",
+        "new_sha256": "dba127075902b48124c1007257046eaee61468b21b38c16db3008dd78d7a944c",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/truncate.2",
+        "translation": "truncate.md",
+        "old_sha256": "55a407806d3fb375958fc00583adcf480f2b3c1743f364b47003eb51f275b3a8",
+        "new_sha256": "55a407806d3fb375958fc00583adcf480f2b3c1743f364b47003eb51f275b3a8",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC"
+      },
+      {
+        "path": "man/man2/write.2",
+        "translation": "write.md",
+        "old_sha256": "4bec21b46f12e201aa448bd637bdd2301f3a9a687462c21c6647e5a3c138e4d0",
+        "new_sha256": "ee1deb458d54a57ea5f0ad0b3e6ff734d05fc5030c340b374e89bb5aec2f496a",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/fcntl_locking.2",
+        "translation": "fcntl_locking.md",
+        "old_sha256": "49311c3e63fe8a5988efecdc1c2cec7aec73935563bf992c160044ae52561b1f",
+        "new_sha256": "d2de350cd663c1e546f53d76c024ee094c7bdbc7fc79ee911b7ecf5934f69761",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/ioctl_fsmap.2",
+        "translation": "ioctl_fsmap.md",
+        "old_sha256": "19da39fdd40b366cc37775fec17cd80c923998d8ffa021f6a2e21d268da06b3f",
+        "new_sha256": "19da39fdd40b366cc37775fec17cd80c923998d8ffa021f6a2e21d268da06b3f",
+        "status": "identical",
+        "new_license": "GPL-2.0-or-later"
+      },
+      {
+        "path": "man/man2/ioctl_kd.2",
+        "translation": "ioctl_kd.md",
+        "old_sha256": "c29936564f65069c713e0ae66f693b49869978621ede712e6fa6c477fe516bf2",
+        "new_sha256": "c29936564f65069c713e0ae66f693b49869978621ede712e6fa6c477fe516bf2",
+        "status": "identical",
+        "new_license": "GPL-2.0-or-later"
+      },
+      {
+        "path": "man/man2/ioctl_vt.2",
+        "translation": "ioctl_vt.md",
+        "old_sha256": "c761069b79bfff9483c1e6b613eb53ac02141b57ae00eebbb3d33e8e385b6ed4",
+        "new_sha256": "c761069b79bfff9483c1e6b613eb53ac02141b57ae00eebbb3d33e8e385b6ed4",
+        "status": "identical",
+        "new_license": "GPL-2.0-or-later"
+      }
+    ],
+    "counts": {
+      "identical": 10,
+      "requires-content-review": 3,
+      "normalized-identical": 6
+    }
+  },
+  "limitaciones": [
+    "No compilación, ejecución, medición, pruebas de concurrencia, validación de firma ni certificación de todas las arquitecturas; sizeof/offsetof de los ejemplos son deducciones de los campos, no medidas compiladas.",
+    "Alcance focalizado de rutas y ramas expuestas, no todas las líneas/consumidores, comandos, drivers ni configuraciones. Bloques/TTY/USB/HID/FS y dependencias restantes pendientes.",
+    "Cruce 6.20/6.21 reutiliza manifiesto; falta cotejo textual, traducción diferencial y revisión humana.",
+    "18 registros no equivalen a 18 syscalls nuevas ni porcentaje de cierre; no asignación de autoridad maGNUx."
+  ],
+  "siguiente": "018: red, sockets (familias y opciones) y dependencias de notificación/red en alcance focalizado; después interfaces de namespaces y familias pendientes. Conservar pendientes de dispositivos/FS, URING_CMD, MM/VFS, epoll y pruebas."
+}

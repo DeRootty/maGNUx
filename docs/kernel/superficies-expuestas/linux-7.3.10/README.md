@@ -53,6 +53,7 @@
 
 - Lote 015: [validación MADVISE/process_madvise](revision-semantica/madvise-validacion.md), [guardas, folios y swap](revision-semantica/madvise-efectos.md), [FADVISE y writeback](revision-semantica/fadvise-vfs.md), [mapeos MM/VFS](revision-semantica/mapeos-mm-vfs.md) y [cruce con man-pages](revision-semantica/man-pages-lote-015.md). Cambios de dominio de argumentos, umbrales de VMA y recorrido; equivalencias acotadas y pruebas pendientes. [Evidencia](revision-semantica/lote-015.json).
 - Lote 016: [ioctl](revision-semantica/ioctl-despacho.md), [control epoll](revision-semantica/epoll-control.md), [espera y entrega](revision-semantica/epoll-espera.md), [poll/select](revision-semantica/notificacion-poll.md), [descriptores de notificación](revision-semantica/notificacion-descriptores.md) y [cruce man-pages](revision-semantica/man-pages-lote-016.md). Control de referencias, validación de select, espera y vencimientos; pruebas pendientes. [Evidencia](revision-semantica/lote-016.json).
+- Lote 017: [TTY y consolas](revision-semantica/tty-consolas.md), [UART](revision-semantica/tty-serie.md), [USB/HID/input](revision-semantica/ioctl-dispositivos.md), [ioctl FS/compat](revision-semantica/ioctl-fs-compat.md), [fscrypt](revision-semantica/fscrypt-politica.md), [fs-verity/cuota](revision-semantica/fsverity-integridad.md) y [cruce man-pages](revision-semantica/man-pages-lote-017.md). Cambios de validación, representación, compatibilidad y mecanismo de ejecución; pruebas pendientes. [Evidencia](revision-semantica/lote-017.json).
 
 ## Método y criterio de cierre
 

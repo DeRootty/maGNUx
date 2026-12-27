@@ -81,10 +81,17 @@ Los lotes fijan evidencia de las dos revisiones exactas del kernel. Se mantienen
 | 016 | [poll/select e io_uring](notificacion-poll.md) | Rechazo localizado de timeval negativo; sincronización pendiente de ensayo |
 | 016 | [eventfd, signalfd y timerfd](notificacion-descriptores.md) | Gestión de descriptores y vencimientos; pruebas pendientes |
 | 016 | [Cruce con man-pages](man-pages-lote-016.md) | Cribado por hash; revisión textual pendiente |
+| 017 | [TTY, PTY y consolas](tty-consolas.md) | Validación de VT, reapertura y colas; pruebas pendientes |
+| 017 | [UART y puerto serie](tty-serie.md) | Estado de puerto, espera y SERIAL_IO_BUS; pruebas pendientes |
+| 017 | [USB, HID y entrada](ioctl-dispositivos.md) | Validación USB y equivalencia localizada de despacho; pruebas pendientes |
+| 017 | [ioctl FS y compatibilidad](ioctl-fs-compat.md) | Btrfs compat, copia ext4, F2FS y XFS; pruebas pendientes |
+| 017 | [fscrypt](fscrypt-politica.md) | Política, implementación y ciclo de claves; pruebas pendientes |
+| 017 | [fs-verity y cuota](fsverity-integridad.md) | Publicación, medida, avisos TTY; pruebas pendientes |
+| 017 | [Cruce con man-pages](man-pages-lote-017.md) | Cribado por hash; revisión textual pendiente |
 
-[Manifiesto de evidencia del lote 016](lote-016.json) · [Manifiesto de evidencia del lote 015](lote-015.json) · [Manifiesto de evidencia del lote 014](lote-014.json) · [Manifiesto de evidencia del lote 013](lote-013.json) · [Manifiesto de evidencia del lote 012](lote-012.json) · [Manifiesto de evidencia del lote 011](lote-011.json) · [Manifiesto de evidencia del lote 010](lote-010.json) · [Manifiesto de evidencia del lote 009](lote-009.json) · [Manifiesto de evidencia del lote 008](lote-008.json) · [Manifiesto de evidencia del lote 007](lote-007.json) · [Manifiesto de evidencia del lote 006](lote-006.json) · [Manifiesto de evidencia del lote 005](lote-005.json) · [Manifiesto de evidencia del lote 004](lote-004.json) · [Manifiesto de evidencia del lote 003](lote-003.json) · [Manifiesto de evidencia del lote 002](lote-002.json) · [Manifiesto de evidencia del lote 001](lote-001.json).
+[Manifiesto de evidencia del lote 017](lote-017.json) · [Manifiesto de evidencia del lote 016](lote-016.json) · [Manifiesto de evidencia del lote 015](lote-015.json) · [Manifiesto de evidencia del lote 014](lote-014.json) · [Manifiesto de evidencia del lote 013](lote-013.json) · [Manifiesto de evidencia del lote 012](lote-012.json) · [Manifiesto de evidencia del lote 011](lote-011.json) · [Manifiesto de evidencia del lote 010](lote-010.json) · [Manifiesto de evidencia del lote 009](lote-009.json) · [Manifiesto de evidencia del lote 008](lote-008.json) · [Manifiesto de evidencia del lote 007](lote-007.json) · [Manifiesto de evidencia del lote 006](lote-006.json) · [Manifiesto de evidencia del lote 005](lote-005.json) · [Manifiesto de evidencia del lote 004](lote-004.json) · [Manifiesto de evidencia del lote 003](lote-003.json) · [Manifiesto de evidencia del lote 002](lote-002.json) · [Manifiesto de evidencia del lote 001](lote-001.json).
 
-Siguiente: lote 017: dispositivos/FS, TTY/terminales y comandos ioctl restantes en alcance focalizado; después red, namespaces y demás interfaces. Conservar pendientes de URING_CMD, MM/VFS, epoll y pruebas. No se expresa un porcentaje de cierre semántico usando el número de rutas cambiadas como sustituto de la cobertura por contrato.
+Siguiente: lote 018: red, sockets (familias y opciones) y dependencias de notificación/red en alcance focalizado; después interfaces de namespaces y familias pendientes. Conservar pendientes de dispositivos/FS, URING_CMD, MM/VFS, epoll y pruebas. No se expresa un porcentaje de cierre semántico usando el número de rutas cambiadas como sustituto de la cobertura por contrato.
 
 <!-- magnux:navigation:start -->
 
