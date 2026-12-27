@@ -63,6 +63,8 @@
 
 - Lote 021: [Netfilter y nftables](revision-semantica/netfilter-nftables.md), [Conntrack](revision-semantica/netfilter-conntrack.md), [Helpers y objetos CT](revision-semantica/netfilter-helpers.md), [NFQUEUE y NFLOG](revision-semantica/netfilter-nfqueue-nflog.md), [Flowtable y connlimit](revision-semantica/netfilter-flowtable.md), [Cruce con man-pages](revision-semantica/man-pages-lote-021.md). Netfilter, validación, transacciones, límites, referencias, colas, evidencia y flowtable; pruebas pendientes. [Evidencia](revision-semantica/lote-021.json).
 
+- Lote 022: [BTF](revision-semantica/bpf-btf-formato.md), [bpffs y autoridad](revision-semantica/bpf-bpffs-autoridad.md), [Programas, links y TEST_RUN](revision-semantica/bpf-programas-observacion.md), [Arena](revision-semantica/bpf-arena-memoria.md), [AF_XDP](revision-semantica/bpf-af-xdp.md), [Cruce con man-pages](revision-semantica/man-pages-lote-022.md). BTF, bpffs, programa y link, test_run, arena, AF_XDP; pruebas pendientes. [Evidencia](revision-semantica/lote-022.json).
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.

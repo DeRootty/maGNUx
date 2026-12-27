@@ -130,6 +130,10 @@ Clasificación preliminar de los pasajes que no se igualan tras el cribado. No s
 
 [Contraste directo](revision-semantica/man-pages-lote-021.md): netlink.7 mantiene la descripción general de NETLINK_NETFILTER y declara falta de detalle, sin describir los atributos nuevos de validación estudiados. Delta textual localizado en fecha y referencia del conector. No es contradicción ni error de traducción acreditado. Se conserva el hallazgo complementario UDP-Lite del lote 018, sin duplicarlo, y el cotejo integral pendiente.
 
+## Adenda: BPF/XDP (lote 022)
+
+[Contraste directo](revision-semantica/man-pages-lote-022.md): bpf.2 conserva sinopsis de tres argumentos y cambia fecha, separador roff y referencia al árbol Linux. Omite atributos comunes y comandos/tipos recientes contrastados; la forma de tres argumentos sin bit común continúa siendo válida según el lote 007. Se preserva clasificación de residuo, originales y traducciones; no se acredita contradicción ni error de traducción por la cobertura incompleta, y se mantiene pendiente cotejo integral.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../README.md)
