@@ -69,6 +69,8 @@
 
 - Lote 024: [ipset](revision-semantica/netfilter-ipset.md), [IPVS administración](revision-semantica/netfilter-ipvs-control.md), [IPVS tráfico y sincronización](revision-semantica/netfilter-ipvs-datapath.md), [Extensiones xtables](revision-semantica/netfilter-xtables-extensiones.md), [Extensiones NFNETLINK](revision-semantica/netfilter-nfnetlink-extensiones.md), [Cruce con man-pages](revision-semantica/man-pages-lote-024.md). ipset, IPVS, xtables y NFNETLINK complementario; L024-E/H y compat pendientes. [Evidencia](revision-semantica/lote-024.json).
 
+- Lote 025: [AF_VSOCK identidad](revision-semantica/sockets-vsock-namespace.md), [AF_VSOCK transporte](revision-semantica/sockets-vsock-transporte.md), [TIPC sockets](revision-semantica/sockets-tipc.md), [TIPC proveedores](revision-semantica/sockets-tipc-proveedores.md), [Cruce con man-pages](revision-semantica/man-pages-lote-025.md). Nuevos modos AF_VSOCK y cambios de selección de transportes; TIPC validación, grupos y medios. L025-D/E/T y ensayos pendientes. [Evidencia](revision-semantica/lote-025.json) · [Protocolo de recuperación](revision-semantica/recuperacion-lotes.md).
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.

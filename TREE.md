@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2007 entradas: 1891 archivos, 116 directorios y 0 submódulos. 1141 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `6f8854e98ecc02175484e83b4ca345784e809cde4f53172d0427f61478084fd1`.
+**Inventario generado de las rutas versionadas.** 2014 entradas: 1898 archivos, 116 directorios y 0 submódulos. 1147 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `b9913c592c6f3fdb5b4ac320c20950273772a53e8fe8b7208c161d119fc8909a`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1601,6 +1601,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-022.json
 │   │       │   │   ├── lote-023.json
 │   │       │   │   ├── lote-024.json
+│   │       │   │   ├── lote-025.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── man-pages-lote-002.md
@@ -1625,6 +1626,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-022.md
 │   │       │   │   ├── man-pages-lote-023.md
 │   │       │   │   ├── man-pages-lote-024.md
+│   │       │   │   ├── man-pages-lote-025.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── memoria.md
 │   │       │   │   ├── montajes.md
@@ -1649,6 +1651,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── ptrace.md
 │   │       │   │   ├── raiz-vfs.md
 │   │       │   │   ├── README.md
+│   │       │   │   ├── recuperacion-lotes.md
 │   │       │   │   ├── red-bridge-vecinos.md
 │   │       │   │   ├── red-devlink.md
 │   │       │   │   ├── red-dispositivos-virtuales.md
@@ -1665,7 +1668,11 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── sockets-netlink.md
 │   │       │   │   ├── sockets-packet-can.md
 │   │       │   │   ├── sockets-tcp-recursos.md
+│   │       │   │   ├── sockets-tipc-proveedores.md
+│   │       │   │   ├── sockets-tipc.md
 │   │       │   │   ├── sockets-unix.md
+│   │       │   │   ├── sockets-vsock-namespace.md
+│   │       │   │   ├── sockets-vsock-transporte.md
 │   │       │   │   ├── tc-acciones-clasificadores.md
 │   │       │   │   ├── tc-cake-multicola.md
 │   │       │   │   ├── tc-netem-fq-temporizacion.md
@@ -2975,6 +2982,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-022.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-022.md)
 - [man-pages-lote-023.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-023.md)
 - [man-pages-lote-024.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-024.md)
+- [man-pages-lote-025.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-025.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memoria.md)
 - [montajes.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/montajes.md)
@@ -2999,6 +3007,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [ptrace.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/ptrace.md)
 - [raiz-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/raiz-vfs.md)
 - [README.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/README.md)
+- [recuperacion-lotes.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/recuperacion-lotes.md)
 - [red-bridge-vecinos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-bridge-vecinos.md)
 - [red-devlink.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-devlink.md)
 - [red-dispositivos-virtuales.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-dispositivos-virtuales.md)
@@ -3015,7 +3024,11 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [sockets-netlink.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-netlink.md)
 - [sockets-packet-can.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-packet-can.md)
 - [sockets-tcp-recursos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-tcp-recursos.md)
+- [sockets-tipc-proveedores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-tipc-proveedores.md)
+- [sockets-tipc.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-tipc.md)
 - [sockets-unix.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-unix.md)
+- [sockets-vsock-namespace.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-vsock-namespace.md)
+- [sockets-vsock-transporte.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-vsock-transporte.md)
 - [tc-acciones-clasificadores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/tc-acciones-clasificadores.md)
 - [tc-cake-multicola.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/tc-cake-multicola.md)
 - [tc-netem-fq-temporizacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/tc-netem-fq-temporizacion.md)

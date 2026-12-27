@@ -142,6 +142,10 @@ Clasificación preliminar de los pasajes que no se igualan tras el cribado. No s
 
 [Contraste directo](revision-semantica/man-pages-lote-024.md): las complementarias ip.7, netlink.7, proc_net.5 y proc_sys_net.5 no detallan los cuatro identificadores IPVS contrastados; no es contradicción. La documentación kernel ipvs-sysctl.rst (fuera de la selección de 501) da defaults de factores de carga sin delimitar namespace; L024-H documenta el contraste con código. Se preservan originales, traducciones y residuos del manual general.
 
+## Adenda: AF_VSOCK y TIPC (lote 025)
+
+[Cruce recuperado](revision-semantica/man-pages-lote-025.md): se recalculan los SHA-256 de los 19 originales históricos 6.20 y se reutiliza el cribado de destino ya publicado. Los tarballs no estaban accesibles tras la interrupción; nuevo contraste de miembros 6.21 y complementarias pendiente L025-T. net.rst del kernel incorpora modos de VSOCK y fallback G2H con condiciones de proveedor; tipc.rst no cambia por hash. No se alteran originales ni traducciones; no se contabilizan como fichas nuevas.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../README.md)
