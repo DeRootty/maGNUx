@@ -81,7 +81,7 @@ Se revisó el historial Git mediante la comparación bidireccional con master, n
 
 - El PR [#47](https://github.com/DeRootty/maGNUx/pull/47) fue fusionado con éxito.
 - En el corte inicial de la auditoría (punta de master **ec41af921f0b82384c5b46120620f8d07d7869d8**), su rama estaba **39 commits por detrás y 0 por delante**. Las incorporaciones posteriores a master incrementan esa distancia.
-- Comparación: https://github.com/DeRootty/maGNUx/compare/master...docs/nav-final-candidate
+- Comparación del corte inicial (referencias fijas por commit): https://github.com/DeRootty/maGNUx/compare/ec41af921f0b82384c5b46120620f8d07d7869d8...a294ae8eb60b760c3aaabdb86a79d4256389100e
 - **Decisión:** no abrir una fusión redundante.
 
 ### La rama de archivo no debe fusionarse sin revisión selectiva
