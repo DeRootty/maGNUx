@@ -1,0 +1,2712 @@
+{
+  "lote": "033",
+  "fecha": "2026-12-28",
+  "base": {
+    "version": "6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+  },
+  "destino": {
+    "version": "7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "estado": "cotejo-estatico-focalizado",
+  "base_maGNUx": "a44705c0725bcf7d6be654ae3f6e559f937f820d",
+  "recuperacion": {
+    "protocolo": "recuperacion-lotes.md",
+    "inicio": "master 032 confirmado; ausencia de ramas 032 y 033 antes de iniciar; objeto commit base local reconstruido de metadatos Git y comprobado por SHA exacto",
+    "checkpoints": "inventario, adquisición parcial/completa, complementarias, TLS, A–F, G–M, N–Q, R–S y candidato integrado antes de auditoría; no contabilizables",
+    "evidencia": "blobs mantenidos por SHA Git y SHA-256 con refs exactos; artefactos publicados autosuficientes"
+  },
+  "fuentes": [
+    {
+      "path": "Documentation/networking/ax25.rst",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "89c79dd6c6f9ed07511d99ae9d3ce8a0a011974a",
+      "base_sha256": "86c6f69fdaed70f992f3d7047c1295a525e21d5d1ac53e84473232e6ffeaecfd",
+      "target_blob": null,
+      "target_sha256": null,
+      "acreditacion_previa": []
+    },
+    {
+      "path": "Documentation/networking/index.rst",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "c775cababc8c172237701be818ef3c0a741535a5",
+      "base_sha256": "e15ec811bc6a12e70ee31e3ecc694fdc7765ae716e4346610ade7e3e98e4e449",
+      "target_blob": "44a422ad3b055384cb595d9dbd9268624bec685c",
+      "target_sha256": "3618a8d421bebd6133a61e53c7880250a543caf178a47808bd515a814e90f2de",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "Documentation/networking/kcm.rst",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "71f44d0beaa36856c99bf85d962c2897aceb380c",
+      "base_sha256": "4e7f20913353c97d483d35dd340260d30d49e5fe7e7460ca0487202bf5f635a9",
+      "target_blob": "07778f29211c42d8a8b18b3dc3504034e366b336",
+      "target_sha256": "942c31b731be82e6acba0c245adc5aea260d4926353dab5ffdf7900905b305a7",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "Documentation/networking/x25-iface.rst",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "285cefcfce8761fd3f1e37f3b0a03dd7b53f4e33",
+      "base_sha256": "7e635bed757ad283c9f2971b4850a48746cf33d61de2ab2bed9459330fdfe179",
+      "target_blob": "285cefcfce8761fd3f1e37f3b0a03dd7b53f4e33",
+      "target_sha256": "7e635bed757ad283c9f2971b4850a48746cf33d61de2ab2bed9459330fdfe179",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "Documentation/networking/x25.rst",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "e11d9ebdf9a39ffa533057020136e1f3b0e5f0e2",
+      "base_sha256": "943f56f18ba2ab168858c7ccb44e986a3059799a0909589822392a5f26f3a2d7",
+      "target_blob": "e11d9ebdf9a39ffa533057020136e1f3b0e5f0e2",
+      "target_sha256": "943f56f18ba2ab168858c7ccb44e986a3059799a0909589822392a5f26f3a2d7",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/net/Kconfig",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "ac12eaf11755dd19123f7fa98672ec5e3030dbad",
+      "base_sha256": "3307d16995afa9ac4b1d6bc9ed6a3c53e78a789098ccf7bf92abe8b59f764749",
+      "target_blob": "ff79c466712df78a5f4b0a2c1a9b388e2e7edc14",
+      "target_sha256": "b0100ba1b77d170abae9eb7a09f2ce8f2c02781e620ac4bf65d035c743bc274e",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/net/Makefile",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "73bc63ecd65ff45c9458a31d7f67447b37e18cdb",
+      "base_sha256": "6c23a9ad7fe8add2dba970de813a58343fe75a3f7469459fbe594ad21adda3af",
+      "target_blob": "88e4c485d6b2ff6aba20617ad3b5d1a3be1ec9cc",
+      "target_sha256": "e8753b50ba8b5435a18f811fcc849c90b0ac8a947e26d19ffdcdd548dd1f3a2e",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/net/hamradio/6pack.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "549bd79d76365b6577aa64ce1dc8a02268702f38",
+      "base_sha256": "e9461423d77460bc01fb87e0b3930c57198b408440be450b3538ef170103bd92",
+      "target_blob": null,
+      "target_sha256": null,
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/net/hamradio/Kconfig",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "36a9aade9f3380bbb25d77a244ec83c1aa5acca8",
+      "base_sha256": "a1da9471b0e755efdee919265abd1518f538a7b30820ad9f9a70c48714c44884",
+      "target_blob": null,
+      "target_sha256": null,
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/net/hamradio/Makefile",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "25fc400369bace8fc30fac836941742944c8d594",
+      "base_sha256": "5b11e25bc12c7afb17c2d543779e67ffec63a3895c2c16c774e1cafb288c7be6",
+      "target_blob": null,
+      "target_sha256": null,
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/net/hamradio/bpqether.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "202bdfc15cc61b869ac309ca14976bb0a0d54a00",
+      "base_sha256": "d902f47c30947cf24b4b15e3b1c5fb989fba7d38414afe0bf848585807597220",
+      "target_blob": null,
+      "target_sha256": null,
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/net/hamradio/hdlcdrv.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "dc4e2c45e2d1117b887ab4ec315caf3fe04c1da0",
+      "base_sha256": "2ff5aacf6985095840ca8c6917601b42822e7359a3686ff044d348b6dc9767f2",
+      "target_blob": null,
+      "target_sha256": null,
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/net/hamradio/mkiss.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "8b0e2ca5d0ea32a6200834d2b4859ffe8efbf967",
+      "base_sha256": "4aa228adde41a1b885afdff560af5acc2f963eee30eda6c889dc086cbc3f0a1e",
+      "target_blob": null,
+      "target_sha256": null,
+      "acreditacion_previa": []
+    },
+    {
+      "path": "include/linux/file.h",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "27484b444d3155685cdbb89f546f26ef66e3e1b4",
+      "base_sha256": "33a3333977ffcffb0cb22290b9718c4359cf3939e77ea9876341fc5d664d2637",
+      "target_blob": "27484b444d3155685cdbb89f546f26ef66e3e1b4",
+      "target_sha256": "33a3333977ffcffb0cb22290b9718c4359cf3939e77ea9876341fc5d664d2637",
+      "acreditacion_previa": [
+        "lote-013",
+        "lote-016",
+        "lote-018"
+      ]
+    },
+    {
+      "path": "include/linux/fs.h",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "e5e36d0bc9c48318e6949be04cc4b3862d2aa4ed",
+      "base_sha256": "4659efc2fd751adf85778f2bcbe762a2d22466b8764aae889bf5eb8b6dbc8b07",
+      "target_blob": "0296f1f98986ea0be41e58aad7f15e72130e2446",
+      "target_sha256": "6def74ebab45e42fe0ef053bae24a8747604c3bc8e87386bc0ceaaa5ddea7eae",
+      "acreditacion_previa": [
+        "lote-009",
+        "lote-013",
+        "lote-016"
+      ]
+    },
+    {
+      "path": "include/linux/hdlcdrv.h",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "5d70c3f98f5b29fec9f888eb675e6685842c0761",
+      "base_sha256": "6f13a4b8411ccfd1b40c1bbd0553cf92a3c887f9aa8ad23d84fca287ebf76650",
+      "target_blob": null,
+      "target_sha256": null,
+      "acreditacion_previa": []
+    },
+    {
+      "path": "include/linux/net.h",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "ec09620f40f709df3663148e4d470594b3593941",
+      "base_sha256": "295efa9a9e601a6b219eec48721e4464d1013d80c103b35a1b96a79674a79c6d",
+      "target_blob": "470100ae7107733a687f9c3c4bcec3c9fcee1b5a",
+      "target_sha256": "e1c989e11440688b70156fd95a8a3de2ed974937624135d2d07ffb2f059a80fa",
+      "acreditacion_previa": [
+        "lote-018",
+        "lote-026",
+        "lote-028",
+        "lote-029",
+        "lote-032"
+      ]
+    },
+    {
+      "path": "include/linux/security.h",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "e540253624268deff56ea53d42d5626687b76ec5",
+      "base_sha256": "86bc0a97e816779d2f8e5400eaf326811aeab7d82cedaf238457b14513c8a583",
+      "target_blob": "153e9043058f884feaf525a5b2d55adbc9d2a442",
+      "target_sha256": "263740c965f34f9363fc8d2a673b0826e27a21376e896ac2ed5b8859f4fecfcf",
+      "acreditacion_previa": [
+        "lote-018"
+      ]
+    },
+    {
+      "path": "include/linux/slab.h",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "a12601cc93a1bef3136010608f1ffef2c3cb3f80",
+      "base_sha256": "d3a7999286cbba4e0bb51db023dd5926ce13a355a574e4bbe86d638e6183fed1",
+      "target_blob": "cda126def67afd81b2fbfd3ed878e932863ded7f",
+      "target_sha256": "337952d0d5b16edc62f1b6c039e4fc5f298bd9a5cc2fc6975d2a7914639e3051",
+      "acreditacion_previa": [
+        "lote-017",
+        "lote-028",
+        "lote-029",
+        "lote-031",
+        "lote-032"
+      ]
+    },
+    {
+      "path": "include/linux/socket.h",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "3b262487ec06032b885cad017ec828cc6a4142db",
+      "base_sha256": "be4fced57587c50436643cdcdafc786e4d5628a1dc8992ac0aa552ae6a9bd18e",
+      "target_blob": "5a5eb12501032630f79b0714caab7cdfffdc351a",
+      "target_sha256": "a6c9762c97d1ccb4ccb031ee1d9fa7cd46afccf1f9396f3377f2e6a900526348",
+      "acreditacion_previa": [
+        "lote-018"
+      ]
+    },
+    {
+      "path": "include/linux/tcp.h",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "7cc2ddcd9bc0dbc41e8a03fc0ce04c30ad55a98a",
+      "base_sha256": "e9901ea652cb08f788be6a13351ae9c4e39235f81503bef810561f59824f99bd",
+      "target_blob": "0fc7379d1a4f971af975073a1720abdcaeb08115",
+      "target_sha256": "dd576a1c06094dcbe58f6a719cdee7be6a44d4cb197ed737653008be69be68be",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "include/net/ax25.h",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "e3c10a9395944b94a8e7c48c5b50739cea145af5",
+      "base_sha256": "39f9d3fd135cc56aa5b464fe5379597a003d2a10629f4967688897fb678381cd",
+      "target_blob": "6b2f518facdbcca2817851ed1abade32d0ef0739",
+      "target_sha256": "f71b7ca89461673b339bc6e597f978c38479845e0da26dcb5ba9ad6f49a87779",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "include/net/inet_connection_sock.h",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "24e0b62143f59df7e107172f5e8ab3e5013356bf",
+      "base_sha256": "de89b5456bcd1b2d6df748f2ff75f6e4e360116de5c655be08a905187adbc916",
+      "target_blob": "562e12033a5d3fdfa6626b75c5b824cd8b342266",
+      "target_sha256": "fa3ac41167fe590bcb56a8e724eda503983058d992e10c0697135613c4eff024",
+      "acreditacion_previa": [
+        "lote-020"
+      ]
+    },
+    {
+      "path": "include/net/kcm.h",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "d9c35e71ecea40a8e9d62661dd0fc1bb9d8612d7",
+      "base_sha256": "87159b64f7acb46b3660cf4f8603cd96f409aced19eb63a854d66d3a204d0de1",
+      "target_blob": "d9c35e71ecea40a8e9d62661dd0fc1bb9d8612d7",
+      "target_sha256": "87159b64f7acb46b3660cf4f8603cd96f409aced19eb63a854d66d3a204d0de1",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "include/net/netrom.h",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "3f6fd2f8943448bc62d9435961a0ab7838694e37",
+      "base_sha256": "f60a55d1d158f6a98272afc87fd6b35036572963ee2217b3aae59e174af6cd21",
+      "target_blob": null,
+      "target_sha256": null,
+      "acreditacion_previa": []
+    },
+    {
+      "path": "include/net/rose.h",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "30b0809dd0a656ecc2ad1c3aef9a1121c231d9b1",
+      "base_sha256": "845c14a4c388e1cbb0f0a62e31a8085f1300d0bc80f058041606158337139ca4",
+      "target_blob": "41bfcb224f0bebb1baa1428b3430cac26643fed8",
+      "target_sha256": "1f7faa4e7d99840f059a1eeca17cf272cde4fef3a3fada7984bf8bd554c6e32f",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "include/net/sock.h",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "dd728a89c10f07ee0f901068a7d1267ac3466a75",
+      "base_sha256": "8303ec134726b526effc63a256c6354cfa02defe4f66723f0ba4021c37f0c729",
+      "target_blob": "14772519824b47016a4111c3c9df3ee4d192dcf5",
+      "target_sha256": "f49b38b3ceae91dd463b45a9a20554154b057dde93531567bbc9127cfdeaff3f",
+      "acreditacion_previa": [
+        "lote-018"
+      ]
+    },
+    {
+      "path": "include/net/tcp.h",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "3bf508ceae7b0031730367d8a75efe2ca01f7d01",
+      "base_sha256": "4096877ca4f377b8614c9706fdd9cfbacc4a22144d82fbd99d16b604225c0368",
+      "target_blob": "4a1d3fef6beccb4c88dbc8c16d5b517df2b90082",
+      "target_sha256": "bafd4e10c83979f464719f470f1967344a17fdeb45aeba490e684ce43c4692fe",
+      "acreditacion_previa": [
+        "lote-018"
+      ]
+    },
+    {
+      "path": "include/net/x25.h",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "414f3fd99345455dd30f0cc827736fbce61fd99a",
+      "base_sha256": "ccf3623aa12d6c43745861aedb303977d39ab61e90f9914293aaec72b99c211c",
+      "target_blob": "414f3fd99345455dd30f0cc827736fbce61fd99a",
+      "target_sha256": "ccf3623aa12d6c43745861aedb303977d39ab61e90f9914293aaec72b99c211c",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "include/uapi/linux/ax25.h",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "b496b9d8452ff29b7959964e386e33f6656b5c70",
+      "base_sha256": "68f68d73372c5bb56d462d5b66fc646c5263a34fbc56e2613e048248ae03daac",
+      "target_blob": "b496b9d8452ff29b7959964e386e33f6656b5c70",
+      "target_sha256": "68f68d73372c5bb56d462d5b66fc646c5263a34fbc56e2613e048248ae03daac",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "include/uapi/linux/hdlcdrv.h",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "9fe9499403a61ef58ff853107e60062c8a8de7dd",
+      "base_sha256": "7b4bf0ba93c60cebfb40ab732ee8345337f4d1810b95554c930fecbf971029c0",
+      "target_blob": null,
+      "target_sha256": null,
+      "acreditacion_previa": []
+    },
+    {
+      "path": "include/uapi/linux/if_arp.h",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "4783af9fe5200225044b221cd4499359900669cd",
+      "base_sha256": "be4336c5d79350d74609a48266d106e0c003f6ae8047e5878ba5b274f58912be",
+      "target_blob": "4783af9fe5200225044b221cd4499359900669cd",
+      "target_sha256": "be4336c5d79350d74609a48266d106e0c003f6ae8047e5878ba5b274f58912be",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "include/uapi/linux/if_ether.h",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "69e0457eb2000dfda7b96fd4b1daff93f7970f9f",
+      "base_sha256": "4a352ac1313b891cf8028eab09077baba664a99cdf33025ccd8ba548e19f02a5",
+      "target_blob": "1ffac52c39df654d6ddbc2b33f682152bfa760e4",
+      "target_sha256": "3b8e80de0d836b872edf92a63e1c9cf3db0a6faf65637c56fb3210ce0afc895b",
+      "acreditacion_previa": [
+        "lote-019"
+      ]
+    },
+    {
+      "path": "include/uapi/linux/kcm.h",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "01361ea359c4b6cf5f145adf1e6fb788ca08f722",
+      "base_sha256": "8a16ec6a2c5fb80e4f52d7362e30efc5c45e7c6c6d67e20d2da2e614d9a947e2",
+      "target_blob": "01361ea359c4b6cf5f145adf1e6fb788ca08f722",
+      "target_sha256": "8a16ec6a2c5fb80e4f52d7362e30efc5c45e7c6c6d67e20d2da2e614d9a947e2",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "include/uapi/linux/net.h",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "4dabec6bd957d604dd3f18f7b9896c82a789eb87",
+      "base_sha256": "7a3044c1910301b969d43b181208e702d6c6174f2aa07fbc0789020078fcd3de",
+      "target_blob": "4dabec6bd957d604dd3f18f7b9896c82a789eb87",
+      "target_sha256": "7a3044c1910301b969d43b181208e702d6c6174f2aa07fbc0789020078fcd3de",
+      "acreditacion_previa": [
+        "lote-018"
+      ]
+    },
+    {
+      "path": "include/uapi/linux/netrom.h",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "7498ea3c3940520c12b274e68b0f71d906e96984",
+      "base_sha256": "6be579fd180dc918b4f8a26883ba79e985b866aaf1b6b35a01329454dab469c1",
+      "target_blob": null,
+      "target_sha256": null,
+      "acreditacion_previa": []
+    },
+    {
+      "path": "include/uapi/linux/rose.h",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "19aa4693c8fc2327bb20c5f4df3d65968cfde361",
+      "base_sha256": "ee7c437af7805024a6f8d091bf94c470a0292591726c8cd0b65c2940b7cab321",
+      "target_blob": null,
+      "target_sha256": null,
+      "acreditacion_previa": []
+    },
+    {
+      "path": "include/uapi/linux/tty.h",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "68aeae2addeca00db3fb162488db15be3ebdbb0c",
+      "base_sha256": "eddeed5efe6fa37c91960da9a90e8d0349ddcc7f00e98d07c97492a2e397dd3c",
+      "target_blob": "68aeae2addeca00db3fb162488db15be3ebdbb0c",
+      "target_sha256": "eddeed5efe6fa37c91960da9a90e8d0349ddcc7f00e98d07c97492a2e397dd3c",
+      "acreditacion_previa": [
+        "lote-017"
+      ]
+    },
+    {
+      "path": "include/uapi/linux/x25.h",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "034b7dc5593a49ef90da2413096583f87733f375",
+      "base_sha256": "8994646c0aeadacb39d6b0c37c62d7faa55a61fdeb90bb7743149f07b722f44e",
+      "target_blob": "034b7dc5593a49ef90da2413096583f87733f375",
+      "target_sha256": "8994646c0aeadacb39d6b0c37c62d7faa55a61fdeb90bb7743149f07b722f44e",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/Kconfig",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "1d3f757d4b07e0ac9640d9cf5871f6a9f9c97e90",
+      "base_sha256": "612f1b1aa72662d2f806807e211ed9dad34c8e569a568878a203f6f8da115e20",
+      "target_blob": "76ab44aa439a6fa24fc3c0f8998871a25d94dbe7",
+      "target_sha256": "1c0b9c9e69faeb549fe3bf5d0228ec43a34b7406ae02fd0e9544a620066e0618",
+      "acreditacion_previa": [
+        "lote-018"
+      ]
+    },
+    {
+      "path": "net/Makefile",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "90e3d72bf58b2cb9b199433594b3d1963858dacd",
+      "base_sha256": "58f3d0339530be8a8dd04585f68abbd754bc5810d6ec0ab167870c1b1a2d5552",
+      "target_blob": "5b2dd7f07a85e9e78064ddba896d091557107500",
+      "target_sha256": "639261748f1ad0470c0dae760676dc41df8c4303b981dc9fbc71bd101d91eabb",
+      "acreditacion_previa": [
+        "lote-018"
+      ]
+    },
+    {
+      "path": "net/ax25/Kconfig",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "e23a3dc14b9315aab9a9913d0d2bb4120bbec818",
+      "base_sha256": "cbb4148598ca7198dc32efc30d098140074f46ee9ca3a1793e7775e0e595d8a0",
+      "target_blob": null,
+      "target_sha256": null,
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/ax25/Makefile",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "2e53affc85685556a0fd39f7dccce62d024d6fc2",
+      "base_sha256": "4617a4329838e6ec2ce0cb9281b3783c44e72e0d0f2930fe203b3405f9f9c69d",
+      "target_blob": null,
+      "target_sha256": null,
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/ax25/af_ax25.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "d0ac09cc46e74cd1e23248ab3329ed4467225f3c",
+      "base_sha256": "e9bb029624cfc73d76e3657c48a07a5d7f2d7ba5186f960753ae32f28f032013",
+      "target_blob": null,
+      "target_sha256": null,
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/ax25/ax25_dev.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "3733c0254a50842fed496bfd983d9d5633ea8ea4",
+      "base_sha256": "154da1acb0a15a75d34994b33b92a392d07e26ba23ab7d8127b68df61df268cf",
+      "target_blob": null,
+      "target_sha256": null,
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/ax25/ax25_route.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "10577434f40bf7a6ce2712bf4136ea9f228a904f",
+      "base_sha256": "31048ac4363bd7c3211d49b3f6863685adc3c1df91fd49ffdcac36e8f2276265",
+      "target_blob": null,
+      "target_sha256": null,
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/ax25/ax25_uid.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "241e4680ecb1a642b83169df499f2241d8a9e7e7",
+      "base_sha256": "42861ced932d7c1b7882a385ae7bc62e4774fa8212679ae9a6104031ca5a3131",
+      "target_blob": null,
+      "target_sha256": null,
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/ax25/sysctl_net_ax25.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "41a83e3a7e55855448ddaaffc9c2496d083b549e",
+      "base_sha256": "807a227685e5412b2c0e099ce03924368f6642dcc097dab71f620ac686234d52",
+      "target_blob": null,
+      "target_sha256": null,
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/ipv4/tcp_ulp.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "b58045df101e5a4878ca6c41092a89b33fdb9168",
+      "base_sha256": "3c57bbe7a61522747e474c9f2d46e743bf28486b6b467d264cf7b89e19d7f6b6",
+      "target_blob": "b58045df101e5a4878ca6c41092a89b33fdb9168",
+      "target_sha256": "3c57bbe7a61522747e474c9f2d46e743bf28486b6b467d264cf7b89e19d7f6b6",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/kcm/Kconfig",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "16f39f2565d91b37a70cfd7e6f10b9fd2d977096",
+      "base_sha256": "84ad562ef409dcfa6cbd87471439ea17b56275633891ed15b525ad2ba5f847bf",
+      "target_blob": "66660a06cacf69f57749a52a5bbe07ee732df0ce",
+      "target_sha256": "b714bc0329cab4e185c5ed4db089f498fb696684d74d612e95d4607ee2ea09bc",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/kcm/Makefile",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "6c4569221da8ab1f1d11ac7af89a7f30774bb20c",
+      "base_sha256": "75befa0fd69c5457ede9385d63c07e0aa03897e600f5fc6763285dab31ec85d1",
+      "target_blob": "6c4569221da8ab1f1d11ac7af89a7f30774bb20c",
+      "target_sha256": "75befa0fd69c5457ede9385d63c07e0aa03897e600f5fc6763285dab31ec85d1",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/kcm/kcmproc.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "25c1007f1098d997c63a2c828592f9289c1d1ecf",
+      "base_sha256": "1ba6e71046bda003859d437616ed8749ffa9e8e168a523815cce858779fc7203",
+      "target_blob": "25c1007f1098d997c63a2c828592f9289c1d1ecf",
+      "target_sha256": "1ba6e71046bda003859d437616ed8749ffa9e8e168a523815cce858779fc7203",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/kcm/kcmsock.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "0753af2a5128b1d6a2cf938b573f86d12b291846",
+      "base_sha256": "117241e7830ebde3927fc19fe4435bd1122427be6630adb5bfabfe3f705d3ad4",
+      "target_blob": "22160e78a03c4067f74c61f04abbaefb0d75d332",
+      "target_sha256": "19de794362be62c74eaa1ec9737c4d063e250bf9a04954cc5215d681df59a024",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/netrom/Makefile",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "603e36c9af2e0e6c115415b51e8c408f2d006990",
+      "base_sha256": "7a782d29fca081eef162eddfb8e71b27221b094e26de646fc6a278308f6079dd",
+      "target_blob": null,
+      "target_sha256": null,
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/netrom/af_netrom.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "86c0fca7790513d69ff3575db8c8b6af2575441a",
+      "base_sha256": "e4ed361410ac0d30929e22a7c6f930e4483db353c8b2946734463e223d7ccd02",
+      "target_blob": null,
+      "target_sha256": null,
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/netrom/nr_dev.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "2c34389c3ce6f16acf669fa14c7b38a7d63dda4b",
+      "base_sha256": "82c97b598474f8ae78fcb0af33a813872de3f6f333e6c9e43ea25a275148ed9b",
+      "target_blob": null,
+      "target_sha256": null,
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/netrom/nr_route.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "7fbacc5fee84f42963532120e3617ba8abdf3ea6",
+      "base_sha256": "bb52cfb6262be742be9b3a3624f7ccb751852cf3fd83f8fb2660a6dd5700fc68",
+      "target_blob": null,
+      "target_sha256": null,
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/netrom/sysctl_net_netrom.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "bccc165a4a2ece5fe2c218790b9ffdd9456f0457",
+      "base_sha256": "36860571051e91c352605421cdf1afdab46f11c13393947eafb0661bf39a0559",
+      "target_blob": null,
+      "target_sha256": null,
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/rose/Makefile",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "3e6638f5ba578b9245eb8c8b8ad3f57de8bdf0e3",
+      "base_sha256": "a3fce6d231dfceeaa3767b951e733637f6bac6bc959f83559b0f2df4044ba32a",
+      "target_blob": null,
+      "target_sha256": null,
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/rose/af_rose.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "916b8aad03d4039decfcfd80a4c0fd500036654f",
+      "base_sha256": "17fa3e12b74e6e22e6b50432d01b06ca8e4f6ca5aa6e6d6e5e4b4497b243d13d",
+      "target_blob": null,
+      "target_sha256": null,
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/rose/rose_dev.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "f1a76a5820f1e0914ef6c541ae7361124711a722",
+      "base_sha256": "fdd648d26b747b2b15d60fca7aab5461851354d450da2eff3477fe9e46e7525a",
+      "target_blob": null,
+      "target_sha256": null,
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/rose/rose_route.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "d23f8d30067ba34812ffad4edac9fbfaebaac703",
+      "base_sha256": "d8c04189895ee19445f938d5d1f12f091cff483c8aa88b58dc58f692064bf49b",
+      "target_blob": null,
+      "target_sha256": null,
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/rose/sysctl_net_rose.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "a82735c34871c0f6473579207d1e11085451965d",
+      "base_sha256": "53869228c6da7b73ca4a96794065d742d2c1f14eab75d5a43164c0050324b835",
+      "target_blob": null,
+      "target_sha256": null,
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/socket.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "fcf86543b2d497d5de4268a89ecd495bbe881cfe",
+      "base_sha256": "ac121df7539504560e85241e6371d0f41887b541091e3eb3d9740cb98155a3ec",
+      "target_blob": "13b4755d655170d70e00881b28353f91b2cacf6c",
+      "target_sha256": "9eb9b0c1eb5c43be8805bfa81c3aefbfd8a89e7c98566e8686a51e25f4438b7f",
+      "acreditacion_previa": [
+        "lote-013",
+        "lote-014",
+        "lote-018",
+        "lote-026",
+        "lote-027",
+        "lote-028",
+        "lote-029",
+        "lote-032"
+      ]
+    },
+    {
+      "path": "net/tls/tls_main.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "2def86a236f8db9254c845b093edc18876a68562",
+      "base_sha256": "b9dac769a365f5b05ed03eff7a1c0eb5a238cbeb90ff5373b73f49c283a1e4b9",
+      "target_blob": "09809bbcc6e06750d5f6dd17e18206208b7c5adc",
+      "target_sha256": "237bfe87ad60b39996adfe54b666692d6250c4810b01be6b3911baa0efdcabac",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/x25/Kconfig",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "dc72302cbd07921c7468e3ac80cbaa7f9ab07536",
+      "base_sha256": "ee23ebf5867d2f0a05a441b4d2a39ed53995bd866bb74b6f379b06c02a9155ae",
+      "target_blob": "dc72302cbd07921c7468e3ac80cbaa7f9ab07536",
+      "target_sha256": "ee23ebf5867d2f0a05a441b4d2a39ed53995bd866bb74b6f379b06c02a9155ae",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/x25/Makefile",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "5dd544a231f232f33ab4699bdae4f758f63f28bf",
+      "base_sha256": "2cfec543f8e380ab61d3e9d4ce06b9cfc1e5c74b0ad26c70afe76ae04a53fb06",
+      "target_blob": "5dd544a231f232f33ab4699bdae4f758f63f28bf",
+      "target_sha256": "2cfec543f8e380ab61d3e9d4ce06b9cfc1e5c74b0ad26c70afe76ae04a53fb06",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/x25/af_x25.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "13ba76effe5d67d9b61f45b7c1e2930c1e4acc1a",
+      "base_sha256": "c3885a8def8ac1d880ac952705fa8cbf8b1f3df688f5906173f3be1d02e88f7f",
+      "target_blob": "879cac95e913ca2bc98700fbb7c825db66cb900e",
+      "target_sha256": "c514f68260670383666c62935289224b7a1ef4bc592ae23fe2de6eb9c2906414",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/x25/sysctl_net_x25.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "643f50874dfe6b972a1161af70f486d948608b7c",
+      "base_sha256": "88bb65419c6f792da5790c4a8bdf462cdb49a03a28384c939552639d3a923e09",
+      "target_blob": "643f50874dfe6b972a1161af70f486d948608b7c",
+      "target_sha256": "88bb65419c6f792da5790c4a8bdf462cdb49a03a28384c939552639d3a923e09",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/x25/x25_dev.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "fb8ac1aa582695f906540a0bfb2c15af5971d7b1",
+      "base_sha256": "8fc094eec16ff504bfd38cfb89f15d54898850def0c53580c6faa2ce84b8d9b4",
+      "target_blob": "fb8ac1aa582695f906540a0bfb2c15af5971d7b1",
+      "target_sha256": "8fc094eec16ff504bfd38cfb89f15d54898850def0c53580c6faa2ce84b8d9b4",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/x25/x25_facilities.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "6dadb217e101b179c7af8c41b909866d04258b66",
+      "base_sha256": "d17ced463f75ac79367fee37df20af722b491fee64bc64f7ac3bb7990f455dba",
+      "target_blob": "6dadb217e101b179c7af8c41b909866d04258b66",
+      "target_sha256": "d17ced463f75ac79367fee37df20af722b491fee64bc64f7ac3bb7990f455dba",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/x25/x25_forward.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "21b30b56e889cd46a3c9cc439a4acf5542f22f4a",
+      "base_sha256": "9431a425929eaec8cc39e2c9cbc536e73df4176aaaed546d95c61715915ee18e",
+      "target_blob": "3b406906eb9eff84f94e631cbd27452c20494e18",
+      "target_sha256": "286c9a8c4c130737758d8de61da8ad82d3933fc092257e0a2800cc3303ba03d2",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/x25/x25_in.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "e47ebd8acd21bff8d8fa1f5f48163145e9ac00f2",
+      "base_sha256": "dae52bc3533e41d70e7f04d7f88e8cab2005d564fb18ec24bc5e93bb84b81d02",
+      "target_blob": "e47ebd8acd21bff8d8fa1f5f48163145e9ac00f2",
+      "target_sha256": "dae52bc3533e41d70e7f04d7f88e8cab2005d564fb18ec24bc5e93bb84b81d02",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/x25/x25_link.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "4608aa5b4f318c3bf136badc6744df941803fea8",
+      "base_sha256": "82d726963402d1404697c13659d4a9346c51ca63ce32bc72608f07ace1a90e3c",
+      "target_blob": "d1e8cd81c2143a83843ae4479cfd6e93bf216c2f",
+      "target_sha256": "d52bc628f96d7779fae46a3a85f09c2c4e3d0b715007fa568bbc22c38542731d",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/x25/x25_out.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "f8922b0e23a4f17c1f5f74aa24806a35325e92dd",
+      "base_sha256": "2d5a696e25acbe8b7afed323094b21e50a348647c03045a2e2dc33f391ec5586",
+      "target_blob": "f8922b0e23a4f17c1f5f74aa24806a35325e92dd",
+      "target_sha256": "2d5a696e25acbe8b7afed323094b21e50a348647c03045a2e2dc33f391ec5586",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/x25/x25_proc.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "0412814a2295bba5e26f4c95697ef7b7ba5fb34f",
+      "base_sha256": "bce7d221ecaba5b26719c4cdbee6c288ec0f95c7c872ede6d3656516fa65cb6e",
+      "target_blob": "7e0dbff8f538f2682665b78e89ce87d56326655c",
+      "target_sha256": "b09309aeeac5c06324d6b7a2f081f7e6f9ba2de5350cfce22c0f5b408f9defc7",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/x25/x25_route.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "647f325ed867913c7bdec393bc319788b73400e1",
+      "base_sha256": "2f7ce1a03815c06382ab1fb321be549dfa40198bfa363bc49342ae8ae4f352c2",
+      "target_blob": "b28055f852df47dc91f697ef0bf206adf2b660e7",
+      "target_sha256": "adbf2979e817f17c3f7e1ab0886f8975ef142a61a819da5a337075cde011788c",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/x25/x25_subr.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "159708d9ad20cb2e6db24ead67daf1e9d6258f64",
+      "base_sha256": "0c183505515142b6b9e0e14d95184f14bf8b29fcbf6b518d07a65f060009fe69",
+      "target_blob": "159708d9ad20cb2e6db24ead67daf1e9d6258f64",
+      "target_sha256": "0c183505515142b6b9e0e14d95184f14bf8b29fcbf6b518d07a65f060009fe69",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "net/x25/x25_timer.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "7896cd43f1cc1e9be8f3e3e58d76fc12eda3444a",
+      "base_sha256": "b8ab10f571266218fa7e844668f8072e03eed5e2a8989f952fb38b885ff95f7c",
+      "target_blob": "7896cd43f1cc1e9be8f3e3e58d76fc12eda3444a",
+      "target_sha256": "b8ab10f571266218fa7e844668f8072e03eed5e2a8989f952fb38b885ff95f7c",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "security/security.c",
+      "scope": "fuente de contrato/cribado focalizado",
+      "base_blob": "a611a63af574b5c8416d8031ffa93f2f361b6d08",
+      "base_sha256": "99c687f5723ab8e81b0dc334f657dd337b1c265f558c9b1a7e7432889ba4b74f",
+      "target_blob": "cf1862b5720ef905f692e92ce0c0cb8ca65f8ec9",
+      "target_sha256": "32f75e063f68afa4cb13b6b8618f0fae35511f913c34285804f651fb708798ae",
+      "acreditacion_previa": [
+        "lote-016",
+        "lote-018"
+      ]
+    }
+  ],
+  "control_fuentes": {
+    "rutas_seleccionadas": 80,
+    "pareadas": 51,
+    "identicas": 23,
+    "modificadas": 28,
+    "retiradas_unilaterales": 29,
+    "blobs_verificados": 131,
+    "rutas_nuevas": 64,
+    "rutas_nuevas_identicas": 20,
+    "rutas_nuevas_modificadas": 15,
+    "rutas_nuevas_retiradas_unilaterales": 29,
+    "blobs_nuevos": 99,
+    "rutas_comunes_revalidadas_localmente": 2,
+    "blobs_comunes_revalidados_localmente": 4,
+    "rutas_comunes_recuperadas_por_ausencia_local": 13,
+    "blobs_comunes_recuperados": 26,
+    "rutas_comunes_reconsultadas_pese_a_cache": 1,
+    "blobs_comunes_reconsultados_pese_a_cache": 2,
+    "consultas_fallidas": [],
+    "ausencias_esperadas": [
+      "404 de net/ax25, net/rose, net/netrom, drivers/net/hamradio en destino corroboradas por listados de padres; 404 específica include/linux/hdlcdrv.h; include/linux listado limitado a 1000, no se presume ausencia de otros archivos."
+    ],
+    "contratos_nuevos": 19
+  },
+  "inventarios_de_directorios": [
+    {
+      "ruta": "net/kcm",
+      "entradas_base": 4,
+      "entradas_destino": 4,
+      "metodo": "Inventario completo de directorio; ausencia corroborada en raíz padre y 404 específico.",
+      "sha_por_entrada": [
+        {
+          "nombre": "Kconfig",
+          "base": "16f39f2565d91b37a70cfd7e6f10b9fd2d977096",
+          "destino": "66660a06cacf69f57749a52a5bbe07ee732df0ce"
+        },
+        {
+          "nombre": "Makefile",
+          "base": "6c4569221da8ab1f1d11ac7af89a7f30774bb20c",
+          "destino": "6c4569221da8ab1f1d11ac7af89a7f30774bb20c"
+        },
+        {
+          "nombre": "kcmproc.c",
+          "base": "25c1007f1098d997c63a2c828592f9289c1d1ecf",
+          "destino": "25c1007f1098d997c63a2c828592f9289c1d1ecf"
+        },
+        {
+          "nombre": "kcmsock.c",
+          "base": "0753af2a5128b1d6a2cf938b573f86d12b291846",
+          "destino": "22160e78a03c4067f74c61f04abbaefb0d75d332"
+        }
+      ]
+    },
+    {
+      "ruta": "net/x25",
+      "entradas_base": 14,
+      "entradas_destino": 14,
+      "metodo": "Inventario completo de directorio; ausencia corroborada en raíz padre y 404 específico.",
+      "sha_por_entrada": [
+        {
+          "nombre": "Kconfig",
+          "base": "dc72302cbd07921c7468e3ac80cbaa7f9ab07536",
+          "destino": "dc72302cbd07921c7468e3ac80cbaa7f9ab07536"
+        },
+        {
+          "nombre": "Makefile",
+          "base": "5dd544a231f232f33ab4699bdae4f758f63f28bf",
+          "destino": "5dd544a231f232f33ab4699bdae4f758f63f28bf"
+        },
+        {
+          "nombre": "af_x25.c",
+          "base": "13ba76effe5d67d9b61f45b7c1e2930c1e4acc1a",
+          "destino": "879cac95e913ca2bc98700fbb7c825db66cb900e"
+        },
+        {
+          "nombre": "sysctl_net_x25.c",
+          "base": "643f50874dfe6b972a1161af70f486d948608b7c",
+          "destino": "643f50874dfe6b972a1161af70f486d948608b7c"
+        },
+        {
+          "nombre": "x25_dev.c",
+          "base": "fb8ac1aa582695f906540a0bfb2c15af5971d7b1",
+          "destino": "fb8ac1aa582695f906540a0bfb2c15af5971d7b1"
+        },
+        {
+          "nombre": "x25_facilities.c",
+          "base": "6dadb217e101b179c7af8c41b909866d04258b66",
+          "destino": "6dadb217e101b179c7af8c41b909866d04258b66"
+        },
+        {
+          "nombre": "x25_forward.c",
+          "base": "21b30b56e889cd46a3c9cc439a4acf5542f22f4a",
+          "destino": "3b406906eb9eff84f94e631cbd27452c20494e18"
+        },
+        {
+          "nombre": "x25_in.c",
+          "base": "e47ebd8acd21bff8d8fa1f5f48163145e9ac00f2",
+          "destino": "e47ebd8acd21bff8d8fa1f5f48163145e9ac00f2"
+        },
+        {
+          "nombre": "x25_link.c",
+          "base": "4608aa5b4f318c3bf136badc6744df941803fea8",
+          "destino": "d1e8cd81c2143a83843ae4479cfd6e93bf216c2f"
+        },
+        {
+          "nombre": "x25_out.c",
+          "base": "f8922b0e23a4f17c1f5f74aa24806a35325e92dd",
+          "destino": "f8922b0e23a4f17c1f5f74aa24806a35325e92dd"
+        },
+        {
+          "nombre": "x25_proc.c",
+          "base": "0412814a2295bba5e26f4c95697ef7b7ba5fb34f",
+          "destino": "7e0dbff8f538f2682665b78e89ce87d56326655c"
+        },
+        {
+          "nombre": "x25_route.c",
+          "base": "647f325ed867913c7bdec393bc319788b73400e1",
+          "destino": "b28055f852df47dc91f697ef0bf206adf2b660e7"
+        },
+        {
+          "nombre": "x25_subr.c",
+          "base": "159708d9ad20cb2e6db24ead67daf1e9d6258f64",
+          "destino": "159708d9ad20cb2e6db24ead67daf1e9d6258f64"
+        },
+        {
+          "nombre": "x25_timer.c",
+          "base": "7896cd43f1cc1e9be8f3e3e58d76fc12eda3444a",
+          "destino": "7896cd43f1cc1e9be8f3e3e58d76fc12eda3444a"
+        }
+      ]
+    },
+    {
+      "ruta": "net/ax25",
+      "entradas_base": 20,
+      "entradas_destino": 0,
+      "metodo": "Inventario completo de directorio; ausencia corroborada en raíz padre y 404 específico.",
+      "sha_por_entrada": [
+        {
+          "nombre": "Kconfig",
+          "base": "e23a3dc14b9315aab9a9913d0d2bb4120bbec818",
+          "destino": null
+        },
+        {
+          "nombre": "Makefile",
+          "base": "2e53affc85685556a0fd39f7dccce62d024d6fc2",
+          "destino": null
+        },
+        {
+          "nombre": "af_ax25.c",
+          "base": "d0ac09cc46e74cd1e23248ab3329ed4467225f3c",
+          "destino": null
+        },
+        {
+          "nombre": "ax25_addr.c",
+          "base": "f68865a4d0abad9d744a482adbf60b74448eb756",
+          "destino": null
+        },
+        {
+          "nombre": "ax25_dev.c",
+          "base": "3733c0254a50842fed496bfd983d9d5633ea8ea4",
+          "destino": null
+        },
+        {
+          "nombre": "ax25_ds_in.c",
+          "base": "b78a577760c6fe5feda9e0464407a42cb88ca87e",
+          "destino": null
+        },
+        {
+          "nombre": "ax25_ds_subr.c",
+          "base": "f00e27df3c76db0b1126900d0f98be293e3c40ec",
+          "destino": null
+        },
+        {
+          "nombre": "ax25_ds_timer.c",
+          "base": "a0d6e9c5ec9f3415ef08e6e30a5c4877ddf9da6f",
+          "destino": null
+        },
+        {
+          "nombre": "ax25_iface.c",
+          "base": "979bc4b828a007f60a8992d8171e9d0a6a2bfb6b",
+          "destino": null
+        },
+        {
+          "nombre": "ax25_in.c",
+          "base": "068f0c6c54ceff2cdce61dbed55cabbb4a577fe7",
+          "destino": null
+        },
+        {
+          "nombre": "ax25_ip.c",
+          "base": "b24cb88d75de74c6e5dfb07e3de5e3369cb4b603",
+          "destino": null
+        },
+        {
+          "nombre": "ax25_out.c",
+          "base": "50b014f7b0df5de85eb3b35348ffc996aeeb9619",
+          "destino": null
+        },
+        {
+          "nombre": "ax25_route.c",
+          "base": "10577434f40bf7a6ce2712bf4136ea9f228a904f",
+          "destino": null
+        },
+        {
+          "nombre": "ax25_std_in.c",
+          "base": "92d89d4df0f83dcb81e02e600620e26bbad4d1c8",
+          "destino": null
+        },
+        {
+          "nombre": "ax25_std_subr.c",
+          "base": "4c36f134255869b364b8d257b0c0d09aec5f2c55",
+          "destino": null
+        },
+        {
+          "nombre": "ax25_std_timer.c",
+          "base": "05ff1032748f62178b52c0766877f84c731c4f50",
+          "destino": null
+        },
+        {
+          "nombre": "ax25_subr.c",
+          "base": "a1e33092e6d8838da1bc4db959d512fa1f4f33dd",
+          "destino": null
+        },
+        {
+          "nombre": "ax25_timer.c",
+          "base": "a69bfbc8b6790db057f3e947c71e86750aef66f5",
+          "destino": null
+        },
+        {
+          "nombre": "ax25_uid.c",
+          "base": "241e4680ecb1a642b83169df499f2241d8a9e7e7",
+          "destino": null
+        },
+        {
+          "nombre": "sysctl_net_ax25.c",
+          "base": "41a83e3a7e55855448ddaaffc9c2496d083b549e",
+          "destino": null
+        }
+      ]
+    },
+    {
+      "ruta": "net/rose",
+      "entradas_base": 11,
+      "entradas_destino": 0,
+      "metodo": "Inventario completo de directorio; ausencia corroborada en raíz padre y 404 específico.",
+      "sha_por_entrada": [
+        {
+          "nombre": "Makefile",
+          "base": "3e6638f5ba578b9245eb8c8b8ad3f57de8bdf0e3",
+          "destino": null
+        },
+        {
+          "nombre": "af_rose.c",
+          "base": "916b8aad03d4039decfcfd80a4c0fd500036654f",
+          "destino": null
+        },
+        {
+          "nombre": "rose_dev.c",
+          "base": "f1a76a5820f1e0914ef6c541ae7361124711a722",
+          "destino": null
+        },
+        {
+          "nombre": "rose_in.c",
+          "base": "b58f3b2700a6905406ec3f985dd9254a5d9aa9d5",
+          "destino": null
+        },
+        {
+          "nombre": "rose_link.c",
+          "base": "7fbdf9c97cc68b9db9f81f9a51a294eb564d325d",
+          "destino": null
+        },
+        {
+          "nombre": "rose_loopback.c",
+          "base": "efd4a719ab2ca7e36684b7dbd55903d5fc94fde1",
+          "destino": null
+        },
+        {
+          "nombre": "rose_out.c",
+          "base": "6672fc65a76516407449118a0e55876b51277aa8",
+          "destino": null
+        },
+        {
+          "nombre": "rose_route.c",
+          "base": "d23f8d30067ba34812ffad4edac9fbfaebaac703",
+          "destino": null
+        },
+        {
+          "nombre": "rose_subr.c",
+          "base": "4dbc437a9e22974e4c39c2be1c442a891dd30de4",
+          "destino": null
+        },
+        {
+          "nombre": "rose_timer.c",
+          "base": "4130ddf848504f34b73ebdf10cd161933231e511",
+          "destino": null
+        },
+        {
+          "nombre": "sysctl_net_rose.c",
+          "base": "a82735c34871c0f6473579207d1e11085451965d",
+          "destino": null
+        }
+      ]
+    },
+    {
+      "ruta": "net/netrom",
+      "entradas_base": 10,
+      "entradas_destino": 0,
+      "metodo": "Inventario completo de directorio; ausencia corroborada en raíz padre y 404 específico.",
+      "sha_por_entrada": [
+        {
+          "nombre": "Makefile",
+          "base": "603e36c9af2e0e6c115415b51e8c408f2d006990",
+          "destino": null
+        },
+        {
+          "nombre": "af_netrom.c",
+          "base": "86c0fca7790513d69ff3575db8c8b6af2575441a",
+          "destino": null
+        },
+        {
+          "nombre": "nr_dev.c",
+          "base": "2c34389c3ce6f16acf669fa14c7b38a7d63dda4b",
+          "destino": null
+        },
+        {
+          "nombre": "nr_in.c",
+          "base": "805881e5d6c0100e13a471fe090609941d3dbbdb",
+          "destino": null
+        },
+        {
+          "nombre": "nr_loopback.c",
+          "base": "7a9d765b30c037db64014e3ba4ceb0bb683124a9",
+          "destino": null
+        },
+        {
+          "nombre": "nr_out.c",
+          "base": "1c6b4386c86b4da3dc661e566e70d025b0577214",
+          "destino": null
+        },
+        {
+          "nombre": "nr_route.c",
+          "base": "7fbacc5fee84f42963532120e3617ba8abdf3ea6",
+          "destino": null
+        },
+        {
+          "nombre": "nr_subr.c",
+          "base": "144d9c5ea5b17dfd2ad31639c116bfac8810c5cf",
+          "destino": null
+        },
+        {
+          "nombre": "nr_timer.c",
+          "base": "0be44b88f89485e05c94bc715ed6994acd42f42c",
+          "destino": null
+        },
+        {
+          "nombre": "sysctl_net_netrom.c",
+          "base": "bccc165a4a2ece5fe2c218790b9ffdd9456f0457",
+          "destino": null
+        }
+      ]
+    },
+    {
+      "ruta": "drivers/net/hamradio",
+      "entradas_base": 13,
+      "entradas_destino": 0,
+      "metodo": "Inventario completo de directorio; ausencia corroborada en raíz padre y 404 específico.",
+      "sha_por_entrada": [
+        {
+          "nombre": "6pack.c",
+          "base": "549bd79d76365b6577aa64ce1dc8a02268702f38",
+          "destino": null
+        },
+        {
+          "nombre": "Kconfig",
+          "base": "36a9aade9f3380bbb25d77a244ec83c1aa5acca8",
+          "destino": null
+        },
+        {
+          "nombre": "Makefile",
+          "base": "25fc400369bace8fc30fac836941742944c8d594",
+          "destino": null
+        },
+        {
+          "nombre": "baycom_epp.c",
+          "base": "5fda7a0fcce061c2a3ab48281917fe036d6023d8",
+          "destino": null
+        },
+        {
+          "nombre": "baycom_par.c",
+          "base": "f03797103c6a252ca279d562afbe7f8ec8fb902e",
+          "destino": null
+        },
+        {
+          "nombre": "baycom_ser_fdx.c",
+          "base": "ee5bd3c120400a5bfed5f243d9216f275e2910d4",
+          "destino": null
+        },
+        {
+          "nombre": "baycom_ser_hdx.c",
+          "base": "05bdad2147999cecc30087231f0dc1d0372709c2",
+          "destino": null
+        },
+        {
+          "nombre": "bpqether.c",
+          "base": "202bdfc15cc61b869ac309ca14976bb0a0d54a00",
+          "destino": null
+        },
+        {
+          "nombre": "hdlcdrv.c",
+          "base": "dc4e2c45e2d1117b887ab4ec315caf3fe04c1da0",
+          "destino": null
+        },
+        {
+          "nombre": "mkiss.c",
+          "base": "8b0e2ca5d0ea32a6200834d2b4859ffe8efbf967",
+          "destino": null
+        },
+        {
+          "nombre": "scc.c",
+          "base": "ae5048efde686afd25eb0e4a9f8c26f603f05b79",
+          "destino": null
+        },
+        {
+          "nombre": "yam.c",
+          "base": "f29997b20fd791ded5efd74ed1de0215c2a3cc9e",
+          "destino": null
+        },
+        {
+          "nombre": "z8530.h",
+          "base": "1655901d713b1babc74bb1f86d2b3c52f99935b7",
+          "destino": null
+        }
+      ]
+    },
+    {
+      "ruta": "net",
+      "entradas_base": 78,
+      "entradas_destino": 73,
+      "metodo": "Inventario completo de directorio; ausencia corroborada en raíz padre y 404 específico.",
+      "sha_por_entrada": [
+        {
+          "nombre": "6lowpan",
+          "base": "dc9010e917cc7bac588d5a53b5403db3c1f140f1",
+          "destino": "017225592547a86091ec4a280524c5a696891cdc"
+        },
+        {
+          "nombre": "802",
+          "base": "cf7e72b8a175b3a86d02c29f493397c914cb19d6",
+          "destino": "c46469976bf8eda5f2c2895f83c413c70460e771"
+        },
+        {
+          "nombre": "8021q",
+          "base": "ed87ba1617c6012aa9cec2c848c8a9b8cde4688c",
+          "destino": "6e4730e880786ff70ce850eaa26841a6bedebe74"
+        },
+        {
+          "nombre": "9p",
+          "base": "d1ea8e28b0d089563ef661f88108311a6ad26824",
+          "destino": "15d41af793a254c493aac322dec8afb433b6ea0d"
+        },
+        {
+          "nombre": "Kconfig",
+          "base": "1d3f757d4b07e0ac9640d9cf5871f6a9f9c97e90",
+          "destino": "76ab44aa439a6fa24fc3c0f8998871a25d94dbe7"
+        },
+        {
+          "nombre": "Kconfig.debug",
+          "base": "277fab8c4d77ca3642c76019838df3277d61d174",
+          "destino": "277fab8c4d77ca3642c76019838df3277d61d174"
+        },
+        {
+          "nombre": "Makefile",
+          "base": "90e3d72bf58b2cb9b199433594b3d1963858dacd",
+          "destino": "5b2dd7f07a85e9e78064ddba896d091557107500"
+        },
+        {
+          "nombre": "appletalk",
+          "base": "27e186d53b8eb3fe3cf8e855a22ee2316d0bd56c",
+          "destino": null
+        },
+        {
+          "nombre": "atm",
+          "base": "fd128f1a58fe3bd15c540ffdfa1145763b334805",
+          "destino": "bc47c89b7afe1f0755e330e413e0cfad6e72ec71"
+        },
+        {
+          "nombre": "ax25",
+          "base": "a7e4c162a08e09b1da3a6f767a2172ce6f3ea34f",
+          "destino": null
+        },
+        {
+          "nombre": "batman-adv",
+          "base": "2239186f6f338907b319eddc521d70c1c5904956",
+          "destino": "b03d754a8ad0f8bbb716bc40565152d9af2d69af"
+        },
+        {
+          "nombre": "bluetooth",
+          "base": "5136576442b3a0f6fdb43da3f36cfc2b0986b582",
+          "destino": "fbe82595d773f2a2d49822591e10e61d91506796"
+        },
+        {
+          "nombre": "bpf",
+          "base": "c8d5c0641bad133428fedad9354b4c131188922f",
+          "destino": "ab5e4961518f8c9fc4b9e199a7915059a0e89dd2"
+        },
+        {
+          "nombre": "bridge",
+          "base": "d59d0b5703e27911761a2cd574deef63cfd01e39",
+          "destino": "1c0ab859f057bafcdd00bee44876792b40c95ea5"
+        },
+        {
+          "nombre": "caif",
+          "base": "b7dfb2ce9eafa069950ce61c1c1ff8309ac375b8",
+          "destino": null
+        },
+        {
+          "nombre": "can",
+          "base": "fbf08e566ec2d75a2fc5d91bfdc06012bfbedf8b",
+          "destino": "41050aa73f9939e3c5a41a28f5fc89db2966ffbf"
+        },
+        {
+          "nombre": "ceph",
+          "base": "e8a33cfc2213f79e3c89b896bb7843dae967529b",
+          "destino": "c79ac764b8fb157a5e1b1d8e0a1b7b24f10b3219"
+        },
+        {
+          "nombre": "compat.c",
+          "base": "996a8110b3c95cbf43b0fa4ea44406ec14abcfc2",
+          "destino": "6bdf4a2c9077d5d4f94dbd5380ef40b05cff114e"
+        },
+        {
+          "nombre": "core",
+          "base": "db404b2fde43d16d2f72f6d0e2b99eec62d4c8d6",
+          "destino": "efa8b4c0c6892d5ab95c0d6a85b9d7ae92b9b7e7"
+        },
+        {
+          "nombre": "dcb",
+          "base": "7043d5b917946bacac5815b1c4ec43d3df9fde6e",
+          "destino": "03d2457f7243c72647c7d1a310cddb401a98a561"
+        },
+        {
+          "nombre": "devlink",
+          "base": "1a89d25605701d86e40bcea60f6c811b95013a4a",
+          "destino": "97f5f2975158a20387d52f314fcd692d456985ca"
+        },
+        {
+          "nombre": "devres.c",
+          "base": "5ccf6ca311dcfe9f6fd17222d8479f6338de906f",
+          "destino": "5ccf6ca311dcfe9f6fd17222d8479f6338de906f"
+        },
+        {
+          "nombre": "dns_resolver",
+          "base": "a89515205e74dd9058698d700b5c1c6b4227279d",
+          "destino": "e19e296dd855ef4883ed3d0b44985257961904d5"
+        },
+        {
+          "nombre": "dsa",
+          "base": "2077dbaaafcd30a4e62ff4e9763a344d53979b61",
+          "destino": "a206a6e9a925302e828352ffabe0b75bbecbb21a"
+        },
+        {
+          "nombre": "ethernet",
+          "base": "d1aa3b08ba5d3bbe243cc3812da78c130f730ff1",
+          "destino": "413b455d99bb41ae762b9cf35aa92d6e46ca3827"
+        },
+        {
+          "nombre": "ethtool",
+          "base": "91d401d2a409574b77c355f86f527a693613be5e",
+          "destino": "98ef8be5b45b5d8807bbaf4abb3c256d87709f60"
+        },
+        {
+          "nombre": "handshake",
+          "base": "23090746cf837355ca560891414a296c43583ffa",
+          "destino": "28aa334a7c206335a2301b891f0bac66c3427179"
+        },
+        {
+          "nombre": "hsr",
+          "base": "3e230d1ff125290d519256277c749130f1f5f055",
+          "destino": "5cd13acaf3e900de0ecb88d6323f21e708a61eba"
+        },
+        {
+          "nombre": "ieee802154",
+          "base": "e59538488535dba39f1fd560241fa009681331b8",
+          "destino": "abc89c6e9dceb5e38705d3f5409dac98e4650b70"
+        },
+        {
+          "nombre": "ife",
+          "base": "b234d048dad8c97e78e6c9bad42c2441d13db08b",
+          "destino": "b234d048dad8c97e78e6c9bad42c2441d13db08b"
+        },
+        {
+          "nombre": "ipv4",
+          "base": "9321f2a401e719384e8ba8d25f5340aaa872cb8a",
+          "destino": "63ebb3f49edec50df6bb56a5c9e4f66098fecd14"
+        },
+        {
+          "nombre": "ipv6",
+          "base": "a22c3fa956d6471e7f8b187a2057222bb5d9e606",
+          "destino": "e46ded15ce3408a73f7424abbada6e7bd6a2225a"
+        },
+        {
+          "nombre": "iucv",
+          "base": "b506a5cb85254863ee20b811af22db023ced45ef",
+          "destino": "ac651997ca5d85e7e5d56c31fc772693488a2bcf"
+        },
+        {
+          "nombre": "kcm",
+          "base": "b2ca5a97e287a8e709aac3261094ed4fa051187b",
+          "destino": "f7817854df565d358353fed9a00579cb490b1141"
+        },
+        {
+          "nombre": "key",
+          "base": "b34966ffec51329e4bb5f8c7a5d91a255c8c3044",
+          "destino": "f98920ef490d1049fdab5d0862fc054b6040e173"
+        },
+        {
+          "nombre": "l2tp",
+          "base": "2a7499f7acc2965b239671480b449e83ddd295d0",
+          "destino": "f485d36f64020af418d6da17cc6bfc1ec72b1f77"
+        },
+        {
+          "nombre": "l3mdev",
+          "base": "51cc4877852d46afb8377b75a3ede1b82d6d853d",
+          "destino": "51cc4877852d46afb8377b75a3ede1b82d6d853d"
+        },
+        {
+          "nombre": "lapb",
+          "base": "5dc21a1560ee8a2f9279e07e0aa0d469a33c4a5b",
+          "destino": "09e4b8a20e47f3ff7fe8855ef89ccc47e460c2c6"
+        },
+        {
+          "nombre": "llc",
+          "base": "ad825b4cfa8a3a3bdbb31ac7dde90d4ca25efc4b",
+          "destino": "c5bc16322be0439c0e289b52cf88b45594327de9"
+        },
+        {
+          "nombre": "mac80211",
+          "base": "8267ed2fc25af523342511bbe7c15cec952df346",
+          "destino": "33e54a5d7ea3977ed4285f175b08170d025df3bc"
+        },
+        {
+          "nombre": "mac802154",
+          "base": "2e75e2b8e864242ea3ddd403532d6c8cfe03fcfe",
+          "destino": "3a72e0bd0fa2c50a42e5305ccf4180dc52c6b1fa"
+        },
+        {
+          "nombre": "mctp",
+          "base": "cb749e0ddca18e81defa321dc3c6a022f0960c4b",
+          "destino": "b6508f90c1504b808cd2f0e6009db677934b1404"
+        },
+        {
+          "nombre": "mpls",
+          "base": "196d1ef10b4cea9796c3cbf82697119c7e3e88de",
+          "destino": "d79b1440bef62fab25fb9e06dfacf3f501afc714"
+        },
+        {
+          "nombre": "mptcp",
+          "base": "8669f5c60c8a1bc9710e53ee0ad1f7649866c122",
+          "destino": "6d175d7425f0d30c5e993555c7de5589e534775f"
+        },
+        {
+          "nombre": "ncsi",
+          "base": "80a85ac603d0bca4c3baa96cc024eef8d20baec0",
+          "destino": "55ef3042b62456804c9c6e76f702ea3ca437fbd4"
+        },
+        {
+          "nombre": "netfilter",
+          "base": "8690755c613c22e4a4b722623b253d37aa1fea09",
+          "destino": "442259aeaf631048f42bfc0c60ba90e6dcdca407"
+        },
+        {
+          "nombre": "netlabel",
+          "base": "fc516d62cb883bed5553e6622e91ef6802ee026d",
+          "destino": "80b0e4ec40a995d713d80b1f7007fd530a395b31"
+        },
+        {
+          "nombre": "netlink",
+          "base": "44ae34d66eacfbf8bde70a976a68799865fabc7a",
+          "destino": "9e53bce9b00163ef8c70a7fafaa0394914963037"
+        },
+        {
+          "nombre": "netrom",
+          "base": "84a4332f83f349f32a6dbe55471ebb8d7701b361",
+          "destino": null
+        },
+        {
+          "nombre": "nfc",
+          "base": "a6ce84604fc962e9eae4197153bff7998b276c83",
+          "destino": "1bbf71a39c143fe3d2d9009c666a97644482ac23"
+        },
+        {
+          "nombre": "nsh",
+          "base": "2cd8e38fdf24f2f97e6fee492ec27ba66b14a17e",
+          "destino": "2cd8e38fdf24f2f97e6fee492ec27ba66b14a17e"
+        },
+        {
+          "nombre": "openvswitch",
+          "base": "55f4a10ade6de8617b3c1fd6fc943bdaf88ee2e2",
+          "destino": "2d6ce8af3ff642b3799b3467369ed3c261db7fe0"
+        },
+        {
+          "nombre": "packet",
+          "base": "64d0fa6aa781982dc49c523c10c51307dcc05294",
+          "destino": "6a2e29fbaea442c64cd6c223d6bb876b2a8baff3"
+        },
+        {
+          "nombre": "phonet",
+          "base": "6ae73dd4ba356062fdaa07b108454ae474b15f3b",
+          "destino": "4a2a1e85b39e317a512c6bf54ed6c2f64e109d8b"
+        },
+        {
+          "nombre": "psample",
+          "base": "28052709b4f6e11f1ef5121b3efb11fa8316588e",
+          "destino": "8c9741534bfe25efede96c3b86f1e508918fcd6f"
+        },
+        {
+          "nombre": "psp",
+          "base": "289ab73d7dd7e996c2a6243ab59320bf4e6bf036",
+          "destino": "3f017e6878d8f2d7e8b1c0744e773fb56d7ca2bd"
+        },
+        {
+          "nombre": "qrtr",
+          "base": "378e2b80c537ddb4d98a4086b4a96ff26acf579c",
+          "destino": "25c4ad4a3f915f8d5ec4a511fc2343f60b1cf3b9"
+        },
+        {
+          "nombre": "rds",
+          "base": "9c67ce443142e95a0894305b772a846fce9bc0f4",
+          "destino": "da1e2e120f3e4391b5ed63494e0967417bf42adf"
+        },
+        {
+          "nombre": "rfkill",
+          "base": "aeedd2352b813e98a9d3acf3aadbff1d7fdf0cb7",
+          "destino": "ae269e46439e2e6058d7cc7609aca88154670dfa"
+        },
+        {
+          "nombre": "rose",
+          "base": "ae5613c3d3a1eee56be1b9142448d0e423528deb",
+          "destino": null
+        },
+        {
+          "nombre": "rxrpc",
+          "base": "d1c5b776a513c948da594fefeb3d1b3aef8270e7",
+          "destino": "984f17b3348ab87fe92c9518d7a3f8e5bea051f7"
+        },
+        {
+          "nombre": "sched",
+          "base": "ac395d350bc6cb9041fc28045e140053ddb3daf1",
+          "destino": "d17e17368843026efe174edc5a48737921aee715"
+        },
+        {
+          "nombre": "sctp",
+          "base": "68954259ad6eb0e7a2a322146be0d2fa42cd339f",
+          "destino": "482c917c9e433dd74df87f92a6795d6a7cd2aaf0"
+        },
+        {
+          "nombre": "shaper",
+          "base": "3e870355a6949da53c61ac170775af0ca2cac897",
+          "destino": "cebe43f48e2f8c96fa12c9ee5c69edaa9f6b6d61"
+        },
+        {
+          "nombre": "smc",
+          "base": "ff471b32f551ae1ef2a35507de1bb3a31dcbda77",
+          "destino": "d2e0448ad1073989fcca47d918b1c257cf2a5097"
+        },
+        {
+          "nombre": "socket.c",
+          "base": "fcf86543b2d497d5de4268a89ecd495bbe881cfe",
+          "destino": "13b4755d655170d70e00881b28353f91b2cacf6c"
+        },
+        {
+          "nombre": "strparser",
+          "base": "24ed5e8abd9617025cf095464ec29f07c241cedf",
+          "destino": "fb06f97694cf00e9737c823a317905e203c17d8f"
+        },
+        {
+          "nombre": "sunrpc",
+          "base": "b2f56ccd1c942e89a5589e2aaf5c0ad9b48a7448",
+          "destino": "c99bb6601066b0e3236a5d9f3da2f2fd4ac0229f"
+        },
+        {
+          "nombre": "switchdev",
+          "base": "b38b837e80dd2cc2eaa22a52316b6be4584f2f3e",
+          "destino": "f2d449f55fb3267feadf3578f3d4a712221be19b"
+        },
+        {
+          "nombre": "sysctl_net.c",
+          "base": "19e8048241bacb18de853d3b904d0f97fd2fe78a",
+          "destino": "e190a639eef2f6929c4aed85ad625aaf8a6ebd6a"
+        },
+        {
+          "nombre": "tipc",
+          "base": "b6e83c9d8057da810d5fc13623eea3e52687299e",
+          "destino": "3f62fdc98f3eccb4624ea0a3600b3150212e6a9a"
+        },
+        {
+          "nombre": "tls",
+          "base": "96c5817a069d9408ae6237814a1dd4bc2989edcc",
+          "destino": "b59e4918a55aeb47dca4ba5f5c1cabac48e3f28a"
+        },
+        {
+          "nombre": "unix",
+          "base": "50679b9ba660b408d3273453a82d19a72cee2180",
+          "destino": "baf5561ac7b9e6afd577f2c48554a81b4006abd3"
+        },
+        {
+          "nombre": "vmw_vsock",
+          "base": "6d1afd74791626ea9fdb26aa6640799800c1a9be",
+          "destino": "23132bbf51c608b477fec58dfb5fd378927b431e"
+        },
+        {
+          "nombre": "wireless",
+          "base": "90faee53bf3c4bf04e8033e737270da71e63cb0e",
+          "destino": "fb7d3c72392010de165c04f9e97c336812add3d9"
+        },
+        {
+          "nombre": "x25",
+          "base": "22a147a51ea4d434040523c52097d77e47fd9d78",
+          "destino": "5632ab65c5b9f5be35c77597a3e8539c489e4bc3"
+        },
+        {
+          "nombre": "xdp",
+          "base": "62f21889c94739a2d80b437fb10acafa81332a0b",
+          "destino": "051ff48e49c953277b3a88047f7ef7e28c487710"
+        },
+        {
+          "nombre": "xfrm",
+          "base": "5fff76b0c84b47c0d1e970a7b45610698e64ab9a",
+          "destino": "c6e34beb0f85e8de7c28d0f4b761192afabe3c1f"
+        }
+      ]
+    },
+    {
+      "ruta": "drivers/net",
+      "entradas_base": 68,
+      "entradas_destino": 64,
+      "metodo": "Inventario completo de directorio; ausencia corroborada en raíz padre y 404 específico.",
+      "sha_por_entrada": [
+        {
+          "nombre": "Kconfig",
+          "base": "ac12eaf11755dd19123f7fa98672ec5e3030dbad",
+          "destino": "ff79c466712df78a5f4b0a2c1a9b388e2e7edc14"
+        },
+        {
+          "nombre": "LICENSE.SRC",
+          "base": "72c44e730c7ae5a2421c800aec9838cf00b18adf",
+          "destino": "72c44e730c7ae5a2421c800aec9838cf00b18adf"
+        },
+        {
+          "nombre": "Makefile",
+          "base": "73bc63ecd65ff45c9458a31d7f67447b37e18cdb",
+          "destino": "88e4c485d6b2ff6aba20617ad3b5d1a3be1ec9cc"
+        },
+        {
+          "nombre": "Space.c",
+          "base": "c01e2c2f7d6c7f619960cdaba02257db250d609e",
+          "destino": null
+        },
+        {
+          "nombre": "amt.c",
+          "base": "e577b205f37b17b77b66f688832bde1bf9240f55",
+          "destino": "89c4b61fbc3bd5da7d2c4e8960b7aab36ef7d51b"
+        },
+        {
+          "nombre": "arcnet",
+          "base": "1c3eb14958cf8e07e2d80f1fcc60f341c5de9ed1",
+          "destino": "08e3d883ab47b52750806a5c55094bc78a529460"
+        },
+        {
+          "nombre": "bareudp.c",
+          "base": "da5866ba06999524ba4e9dbff022b7adbda6b4f3",
+          "destino": "b9fe54151e1a74388ce5535cf04e08fef71d98e3"
+        },
+        {
+          "nombre": "bonding",
+          "base": "0091920a90c4d744a0f26d4cc39436f6c722c906",
+          "destino": "56a4762e5f20180d7a121337e2ce2d1026a2dbfb"
+        },
+        {
+          "nombre": "caif",
+          "base": "8d994f5eb950e4f9eb31c637f65c22b62c0c90dc",
+          "destino": null
+        },
+        {
+          "nombre": "can",
+          "base": "b53af3c2d48af67b03188c13ea3b659bf19ac968",
+          "destino": "048ad8f0c638620e16b4df25695656cddbacafad"
+        },
+        {
+          "nombre": "dsa",
+          "base": "515e199321f99bbd86bf5293ae8fcba4cc07649d",
+          "destino": "0e81fa924045e08e6a4558fd80bff3509db64947"
+        },
+        {
+          "nombre": "dummy.c",
+          "base": "d6bdad4baadd803157b1f04e48f77c474b6584d9",
+          "destino": "36a4e85c6668ea71beb40f716b6843668c28446c"
+        },
+        {
+          "nombre": "eql.c",
+          "base": "9ba10efd3794911eb5770d704f9f5417119163fb",
+          "destino": "06083b9841bacd8dfae277e2babf014617111e2d"
+        },
+        {
+          "nombre": "ethernet",
+          "base": "4859f77861bdcdf80d73498942a2919b19233349",
+          "destino": "73903960e7bf5f08194bbbe1350563cdcbc6a1a7"
+        },
+        {
+          "nombre": "fddi",
+          "base": "97de5b175e56a50ea31a264e0beeffca9d735ff9",
+          "destino": "907f6efbea64b1233af72374de2689ad597a7fe5"
+        },
+        {
+          "nombre": "fjes",
+          "base": "2a85d9029d283ab41c731f4594064cba15b5385c",
+          "destino": "a9b7194bcd7ce297ac1162a3e598b3fcf064c7b9"
+        },
+        {
+          "nombre": "geneve.c",
+          "base": "73e020270b989a6aa00b705d001ad74f6d145b19",
+          "destino": "0ab729f055ea0ec07b2e34713a3f03d02b852c81"
+        },
+        {
+          "nombre": "gtp.c",
+          "base": "52e68ce50bc88c6ac73243a530c21e0878333dc0",
+          "destino": "4fff66288e9494ceada8c68d51e55f261318b719"
+        },
+        {
+          "nombre": "hamradio",
+          "base": "5be0f6feca72c2547c93d3bb9ff99176b9d5d1ac",
+          "destino": null
+        },
+        {
+          "nombre": "hippi",
+          "base": "c8193fd0519992b5f4a0b978e0605c633e0b5961",
+          "destino": null
+        },
+        {
+          "nombre": "hyperv",
+          "base": "c69e090fb76582e2fbfcac9fdf10aad3ab8e920f",
+          "destino": "7de6928934c29488c86be8e9559ad88b7988fbd2"
+        },
+        {
+          "nombre": "ieee802154",
+          "base": "74ee4f7c7951eaa2a43edfd924fa7f7ea7e504ff",
+          "destino": "ebfd5a8df4b3594d64157f1c9e8e87f2fe7f01c2"
+        },
+        {
+          "nombre": "ifb.c",
+          "base": "0534d2471e61746fd33f78c572601decdb9afc8b",
+          "destino": "43aa1bfd41cff23a02d67346ce8139b15c98e331"
+        },
+        {
+          "nombre": "ipa",
+          "base": "1e205635d48f9c29a26d915bc1caf315af7abfe2",
+          "destino": "5c61caf27889e9236129249a9ebc4e0365afc143"
+        },
+        {
+          "nombre": "ipvlan",
+          "base": "1399006ec1c2a02a58603cfbacfd713dd1f29206",
+          "destino": "d020b4bef814e476bd891158da6dd8f4440c17cf"
+        },
+        {
+          "nombre": "loopback.c",
+          "base": "6d16d6040401d567c236631930cb16cf23018e84",
+          "destino": "6d16d6040401d567c236631930cb16cf23018e84"
+        },
+        {
+          "nombre": "macsec.c",
+          "base": "c05b9e778a2702b42e5446bf5f211b32e15455e9",
+          "destino": "34eaea102d353b299eab589c8b4e474c1757c509"
+        },
+        {
+          "nombre": "macvlan.c",
+          "base": "c38989009c76f549c65916b47ab6999ab222ff7a",
+          "destino": "a48c9e662fe9f1ea64e27bc12a4a2405564596a1"
+        },
+        {
+          "nombre": "macvtap.c",
+          "base": "cc975dfb738051cd43d70e6b95d7499400e345aa",
+          "destino": "cc975dfb738051cd43d70e6b95d7499400e345aa"
+        },
+        {
+          "nombre": "mctp",
+          "base": "7c162241795c7d81c795176d090db8264b635e38",
+          "destino": "f03886be32a57382d0a1de3c6f726ca67babd642"
+        },
+        {
+          "nombre": "mdio",
+          "base": "bbc3deb37df3c8691d83fc38e5905ce079a37202",
+          "destino": "60e71635bf631c616652e936d018e8784c754c6e"
+        },
+        {
+          "nombre": "mdio.c",
+          "base": "f67a4d4005e7f7e69275b3d6fb5ac150bfd87b5d",
+          "destino": "f67a4d4005e7f7e69275b3d6fb5ac150bfd87b5d"
+        },
+        {
+          "nombre": "mhi_net.c",
+          "base": "ae169929a9d8e449b5a427993abf68e8d032fae2",
+          "destino": "5eb6b461f50b0a26403b2cef52881959c2277e28"
+        },
+        {
+          "nombre": "mii.c",
+          "base": "37bc3131d31a8d46fea9da6619734b496fc6857a",
+          "destino": "37bc3131d31a8d46fea9da6619734b496fc6857a"
+        },
+        {
+          "nombre": "net_failover.c",
+          "base": "ee9bfc96f0b3e3bb48e5517688c8e47b8f4173af",
+          "destino": "1b5213e8707034e30c48839927a27a16cdbf5b79"
+        },
+        {
+          "nombre": "netconsole.c",
+          "base": "fec111d64f611cfdb485f80f05d6a0d40d5d6b12",
+          "destino": "b358e5c36735102aa8ebd8eefe0c01102df63be3"
+        },
+        {
+          "nombre": "netdevsim",
+          "base": "00032c12b8b3b93878fb00012e678b82bb4eae66",
+          "destino": "390fa04d642f7e5122e8fea5608468c2e51f1d62"
+        },
+        {
+          "nombre": "netkit.c",
+          "base": "492be60f2e70f758b1da678f0a97817a83dd0a41",
+          "destino": "a3931cd821321c3e4888edf86efc414199127bcf"
+        },
+        {
+          "nombre": "nlmon.c",
+          "base": "8bfd4ee5a8c4fb0175b4feec6d366308213f3ccb",
+          "destino": "8bfd4ee5a8c4fb0175b4feec6d366308213f3ccb"
+        },
+        {
+          "nombre": "ntb_netdev.c",
+          "base": "6b107e0f2cce26e94767c95c03e64b7f7be622fb",
+          "destino": "7a0d5e892a1a5565cbdd552c2e2073e717d89436"
+        },
+        {
+          "nombre": "ovpn",
+          "base": "22317643b984c371dcbc12ef5877ded15f864b92",
+          "destino": "0046de52a0f33a4e5312885506aee57f2792b962"
+        },
+        {
+          "nombre": "pcs",
+          "base": "540801aeb729368f9fd27cca875269cc1e74382e",
+          "destino": "95e42e2b0db0a2463a94af65ada364878bc92d13"
+        },
+        {
+          "nombre": "pfcp.c",
+          "base": "e61bf33c4ce6b4319be1e271535e1015739af452",
+          "destino": "dc9b5a60fbee5313656676975888a89441b02fd9"
+        },
+        {
+          "nombre": "phy",
+          "base": "c9b40454366dfaba5e76b3968cccf50d12dd43a3",
+          "destino": "7a3bd9cfea3648a91394e19191076edefd4389a6"
+        },
+        {
+          "nombre": "plip",
+          "base": "db75a13b7a94292caafdd4a67bcd38f045af00fc",
+          "destino": "db75a13b7a94292caafdd4a67bcd38f045af00fc"
+        },
+        {
+          "nombre": "ppp",
+          "base": "0b58c6ab4786d64940cdb1b8455c8ddcb1058d8f",
+          "destino": "ca800aadce6839ab27fbb2756b3811d99edfbaa4"
+        },
+        {
+          "nombre": "pse-pd",
+          "base": "af752698db8fad12ca45f5b471380199c8697dfb",
+          "destino": "ddab1e57722abe56656da2e26b5f4f9cdccdec9b"
+        },
+        {
+          "nombre": "rionet.c",
+          "base": "318a0ef1af50da306c80b63265cca1dee26d1840",
+          "destino": "64b5d0a8ae4a4dee099f3e371fdbb9b6ddfbe74c"
+        },
+        {
+          "nombre": "slip",
+          "base": "ea802051da1ae689728b5b9fba7fb02e1bbb34e4",
+          "destino": "31395251fa1249fd1d6931896f8ae1f3c7014e9e"
+        },
+        {
+          "nombre": "sungem_phy.c",
+          "base": "55aa8d0c8e1f27e9babc202c422c9bf201d14e0f",
+          "destino": "c10198d44576eb4a710427e07950e40dc62cf3dc"
+        },
+        {
+          "nombre": "tap.c",
+          "base": "9eea418afe2fca9f9595d018262597341c05a112",
+          "destino": "f22c45a76b80a20a185e4456fccd8aad0783e3c4"
+        },
+        {
+          "nombre": "team",
+          "base": "eb042ab3ff6e67c935d396a0600354b60104b9fe",
+          "destino": "fdc712761a1c90721da245459acbef51dee5440b"
+        },
+        {
+          "nombre": "thunderbolt",
+          "base": "870cdbc264d2a2d5ec45b2c0f3d2463a15f3d612",
+          "destino": "7bd5595a1007070ede6808c2ffca25937bca5b35"
+        },
+        {
+          "nombre": "tun.c",
+          "base": "b244ae7f4d5eb2080b18b0f23feff50c38b07162",
+          "destino": "2f8118418224c39963ac2fa6df043917d69b8481"
+        },
+        {
+          "nombre": "tun_vnet.h",
+          "base": "7fff1ae89cacb1468913dd8422a54a299fdc2762",
+          "destino": "3364e08dd6e0881bafaa43704c076d56d8cf58a5"
+        },
+        {
+          "nombre": "usb",
+          "base": "b83585c10a4579fa4539cf5287d2b31faa549574",
+          "destino": "25a94a9539f6c9fca50c95a3af08fee20239806b"
+        },
+        {
+          "nombre": "veth.c",
+          "base": "39acd0ac76c9fd11f1f516edc9ffd05700c0132b",
+          "destino": "2b28448cf9a431fe28cd754eee260a97c15492c6"
+        },
+        {
+          "nombre": "virtio_net.c",
+          "base": "254f7ff304399b2fc7fef90fd70de941eb77c6cf",
+          "destino": "4566715df1ebecc800d50c909243524446351072"
+        },
+        {
+          "nombre": "vmxnet3",
+          "base": "695170ef57e65f2a751c853ea78f9d5276461636",
+          "destino": "4da8484325bb9a5ffd17a94ffb475fabf9c03921"
+        },
+        {
+          "nombre": "vrf.c",
+          "base": "7ac320da3ba20fa32d6fd7589e59a2001d988f20",
+          "destino": "d4dc6d690a751ad92638def83b8432a63d5aa2b2"
+        },
+        {
+          "nombre": "vsockmon.c",
+          "base": "53fb76d574c6e2d17f57ba375a2510ea01637ce7",
+          "destino": "53fb76d574c6e2d17f57ba375a2510ea01637ce7"
+        },
+        {
+          "nombre": "vxlan",
+          "base": "0289ff5c269c349d673ca8263728941128c8837d",
+          "destino": "1c8dbd1c7c5f22e538dc6dc8e0f47830af034a6a"
+        },
+        {
+          "nombre": "wan",
+          "base": "b62147d02d152d4bf908e2c7386ecd3fa3ccc1e3",
+          "destino": "58e5cacab75a9f664767b04e333bd42b8b6d4abc"
+        },
+        {
+          "nombre": "wireguard",
+          "base": "9eabb5ba5d0d2e14ad8e6fcffc500b533aeb1294",
+          "destino": "44b09060f045be3f79cf8595210ffaac07b3422e"
+        },
+        {
+          "nombre": "wireless",
+          "base": "2605d2bc9681560c7fc200a58d91b23a50292c4b",
+          "destino": "1c56ae1e02c1f90b22472b4da161da2b3e51a63d"
+        },
+        {
+          "nombre": "wwan",
+          "base": "1b2f1d6e0d1cdbb41fda70fc64fd7b087d7ba5f4",
+          "destino": "5b76ff10828070999a974217a11c015bab54c049"
+        },
+        {
+          "nombre": "xen-netback",
+          "base": "b386b58106715900f049e286d1cea264d663a5f4",
+          "destino": "d53d27ef63220e909db714cd22835574755801fd"
+        },
+        {
+          "nombre": "xen-netfront.c",
+          "base": "5be8d977d07512a8c52e686e04ca917f2d252175",
+          "destino": "b82b3bdb2fb319a66b0f125260786668bf437e17"
+        }
+      ]
+    },
+    {
+      "ruta": "include/net",
+      "entradas_base": 239,
+      "entradas_destino": 237,
+      "metodo": "Extracto de entradas seleccionadas del listado; include/linux limitado a 1000, no inferir ausencia general; corroborar cada ausencia seleccionada por ruta si es necesario.",
+      "sha_por_entrada": [
+        {
+          "nombre": "ax25.h",
+          "base": "e3c10a9395944b94a8e7c48c5b50739cea145af5",
+          "destino": "6b2f518facdbcca2817851ed1abade32d0ef0739"
+        },
+        {
+          "nombre": "kcm.h",
+          "base": "d9c35e71ecea40a8e9d62661dd0fc1bb9d8612d7",
+          "destino": "d9c35e71ecea40a8e9d62661dd0fc1bb9d8612d7"
+        },
+        {
+          "nombre": "netrom.h",
+          "base": "3f6fd2f8943448bc62d9435961a0ab7838694e37",
+          "destino": null
+        },
+        {
+          "nombre": "rose.h",
+          "base": "30b0809dd0a656ecc2ad1c3aef9a1121c231d9b1",
+          "destino": "41bfcb224f0bebb1baa1428b3430cac26643fed8"
+        },
+        {
+          "nombre": "x25.h",
+          "base": "414f3fd99345455dd30f0cc827736fbce61fd99a",
+          "destino": "414f3fd99345455dd30f0cc827736fbce61fd99a"
+        }
+      ]
+    },
+    {
+      "ruta": "include/uapi/linux",
+      "entradas_base": 605,
+      "entradas_destino": 597,
+      "metodo": "Extracto de entradas seleccionadas del listado; include/linux limitado a 1000, no inferir ausencia general; corroborar cada ausencia seleccionada por ruta si es necesario.",
+      "sha_por_entrada": [
+        {
+          "nombre": "ax25.h",
+          "base": "b496b9d8452ff29b7959964e386e33f6656b5c70",
+          "destino": "b496b9d8452ff29b7959964e386e33f6656b5c70"
+        },
+        {
+          "nombre": "hdlcdrv.h",
+          "base": "9fe9499403a61ef58ff853107e60062c8a8de7dd",
+          "destino": null
+        },
+        {
+          "nombre": "if_arp.h",
+          "base": "4783af9fe5200225044b221cd4499359900669cd",
+          "destino": "4783af9fe5200225044b221cd4499359900669cd"
+        },
+        {
+          "nombre": "if_ether.h",
+          "base": "69e0457eb2000dfda7b96fd4b1daff93f7970f9f",
+          "destino": "1ffac52c39df654d6ddbc2b33f682152bfa760e4"
+        },
+        {
+          "nombre": "kcm.h",
+          "base": "01361ea359c4b6cf5f145adf1e6fb788ca08f722",
+          "destino": "01361ea359c4b6cf5f145adf1e6fb788ca08f722"
+        },
+        {
+          "nombre": "net.h",
+          "base": "4dabec6bd957d604dd3f18f7b9896c82a789eb87",
+          "destino": "4dabec6bd957d604dd3f18f7b9896c82a789eb87"
+        },
+        {
+          "nombre": "netrom.h",
+          "base": "7498ea3c3940520c12b274e68b0f71d906e96984",
+          "destino": null
+        },
+        {
+          "nombre": "rose.h",
+          "base": "19aa4693c8fc2327bb20c5f4df3d65968cfde361",
+          "destino": null
+        },
+        {
+          "nombre": "tty.h",
+          "base": "68aeae2addeca00db3fb162488db15be3ebdbb0c",
+          "destino": "68aeae2addeca00db3fb162488db15be3ebdbb0c"
+        },
+        {
+          "nombre": "x25.h",
+          "base": "034b7dc5593a49ef90da2413096583f87733f375",
+          "destino": "034b7dc5593a49ef90da2413096583f87733f375"
+        }
+      ]
+    },
+    {
+      "ruta": "include/linux",
+      "entradas_base": 1000,
+      "entradas_destino": 1000,
+      "metodo": "Extracto de entradas seleccionadas del listado; include/linux limitado a 1000, no inferir ausencia general; corroborar cada ausencia seleccionada por ruta si es necesario.",
+      "sha_por_entrada": [
+        {
+          "nombre": "hdlcdrv.h",
+          "base": "5d70c3f98f5b29fec9f888eb675e6685842c0761",
+          "destino": null
+        },
+        {
+          "nombre": "net.h",
+          "base": "ec09620f40f709df3663148e4d470594b3593941",
+          "destino": "470100ae7107733a687f9c3c4bcec3c9fcee1b5a"
+        }
+      ]
+    },
+    {
+      "ruta": "Documentation/networking",
+      "entradas_base": 134,
+      "entradas_destino": 129,
+      "metodo": "Extracto de entradas seleccionadas del listado; include/linux limitado a 1000, no inferir ausencia general; corroborar cada ausencia seleccionada por ruta si es necesario.",
+      "sha_por_entrada": [
+        {
+          "nombre": "ax25.rst",
+          "base": "89c79dd6c6f9ed07511d99ae9d3ce8a0a011974a",
+          "destino": null
+        },
+        {
+          "nombre": "index.rst",
+          "base": "c775cababc8c172237701be818ef3c0a741535a5",
+          "destino": "44a422ad3b055384cb595d9dbd9268624bec685c"
+        },
+        {
+          "nombre": "kcm.rst",
+          "base": "71f44d0beaa36856c99bf85d962c2897aceb380c",
+          "destino": "07778f29211c42d8a8b18b3dc3504034e366b336"
+        },
+        {
+          "nombre": "x25-iface.rst",
+          "base": "285cefcfce8761fd3f1e37f3b0a03dd7b53f4e33",
+          "destino": "285cefcfce8761fd3f1e37f3b0a03dd7b53f4e33"
+        },
+        {
+          "nombre": "x25.rst",
+          "base": "e11d9ebdf9a39ffa533057020136e1f3b0e5f0e2",
+          "destino": "e11d9ebdf9a39ffa533057020136e1f3b0e5f0e2"
+        }
+      ]
+    }
+  ],
+  "contratos": [
+    {
+      "id": "L033-A",
+      "descripcion": "Disponibilidad KCM y formato público",
+      "estado": "equivalencia-localizada-de-registro",
+      "fuentes": [
+        "net/kcm/Kconfig",
+        "net/kcm/Makefile",
+        "net/kcm/kcmsock.c",
+        "net/kcm/kcmproc.c",
+        "include/uapi/linux/kcm.h",
+        "include/net/kcm.h"
+      ],
+      "ficha": "sockets-kcm.md"
+    },
+    {
+      "id": "L033-B",
+      "descripcion": "Admisión del transporte TCP",
+      "estado": "cambio-de-validacion-confirmado",
+      "fuentes": [
+        "net/kcm/kcmsock.c",
+        "include/net/sock.h",
+        "include/uapi/linux/kcm.h"
+      ],
+      "ficha": "sockets-kcm.md"
+    },
+    {
+      "id": "L033-C",
+      "descripcion": "Exclusión KCM frente a ULP/TLS",
+      "estado": "cambio-de-admision-bidireccional-confirmado-para-TLS",
+      "fuentes": [
+        "net/kcm/kcmsock.c",
+        "include/net/inet_connection_sock.h",
+        "include/net/tcp.h",
+        "include/linux/tcp.h",
+        "net/ipv4/tcp_ulp.c",
+        "net/tls/tls_main.c",
+        "Documentation/networking/kcm.rst"
+      ],
+      "ficha": "sockets-kcm.md"
+    },
+    {
+      "id": "L033-D",
+      "descripcion": "Estado de asociación y propiedad de callbacks",
+      "estado": "cambio-de-estado-confirmado",
+      "fuentes": [
+        "net/kcm/kcmsock.c",
+        "include/linux/tcp.h",
+        "include/net/tcp.h",
+        "include/net/kcm.h"
+      ],
+      "ficha": "sockets-kcm.md"
+    },
+    {
+      "id": "L033-E",
+      "descripcion": "Clonado de socket y publicación del descriptor",
+      "estado": "equivalencia-localizada-de-secuencia-y-cleanup",
+      "fuentes": [
+        "net/kcm/kcmsock.c",
+        "include/linux/file.h",
+        "include/uapi/linux/kcm.h"
+      ],
+      "ficha": "sockets-kcm.md"
+    },
+    {
+      "id": "L033-F",
+      "descripcion": "KCM_RECV_DISABLE: longitud y efectos de copia",
+      "estado": "cambio-de-despacho-y-error-observable",
+      "fuentes": [
+        "net/kcm/kcmsock.c",
+        "include/uapi/linux/kcm.h",
+        "net/socket.c",
+        "include/linux/net.h"
+      ],
+      "ficha": "sockets-kcm.md"
+    },
+    {
+      "id": "L033-G",
+      "descripcion": "Creación y dirección X.25",
+      "estado": "equivalencia-localizada-de-frontera",
+      "fuentes": [
+        "net/x25/Kconfig",
+        "net/x25/Makefile",
+        "net/x25/af_x25.c",
+        "include/net/x25.h",
+        "include/uapi/linux/x25.h",
+        "Documentation/networking/x25.rst",
+        "Documentation/networking/x25-iface.rst"
+      ],
+      "ficha": "sockets-x25.md"
+    },
+    {
+      "id": "L033-H",
+      "descripcion": "Referencia de ruta en conexión no bloqueante",
+      "estado": "cambio-de-ciclo-de-vida-confirmado",
+      "fuentes": [
+        "net/x25/af_x25.c",
+        "net/x25/x25_route.c",
+        "include/net/x25.h",
+        "net/x25/x25_timer.c"
+      ],
+      "ficha": "sockets-x25.md"
+    },
+    {
+      "id": "L033-I",
+      "descripcion": "Clonado de estado LSM del socket entrante",
+      "estado": "cambio-de-invocacion-de-seguridad-confirmado",
+      "fuentes": [
+        "net/x25/af_x25.c",
+        "include/linux/security.h",
+        "security/security.c",
+        "include/net/x25.h"
+      ],
+      "ficha": "sockets-x25.md"
+    },
+    {
+      "id": "L033-J",
+      "descripcion": "X25_QBITINCL: longitud y despacho",
+      "estado": "cambio-de-despacho-y-error-observable",
+      "fuentes": [
+        "net/x25/af_x25.c",
+        "include/uapi/linux/x25.h",
+        "net/socket.c",
+        "include/linux/net.h"
+      ],
+      "ficha": "sockets-x25.md"
+    },
+    {
+      "id": "L033-K",
+      "descripcion": "Asignación tipada de rutas, vecinos y forwarding",
+      "estado": "equivalencia-localizada-de-asignacion",
+      "fuentes": [
+        "net/x25/x25_forward.c",
+        "net/x25/x25_link.c",
+        "net/x25/x25_route.c",
+        "include/net/x25.h",
+        "include/linux/slab.h"
+      ],
+      "ficha": "sockets-x25.md"
+    },
+    {
+      "id": "L033-L",
+      "descripcion": "Inodo mostrado por proc X.25",
+      "estado": "cambio-de-representacion-confirmado",
+      "fuentes": [
+        "net/x25/x25_proc.c",
+        "include/linux/fs.h",
+        "net/x25/af_x25.c"
+      ],
+      "ficha": "sockets-x25.md"
+    },
+    {
+      "id": "L033-M",
+      "descripcion": "Controles y proc/sysctl de X.25 conservados",
+      "estado": "equivalencia-localizada-de-superficie",
+      "fuentes": [
+        "net/x25/af_x25.c",
+        "net/x25/x25_proc.c",
+        "net/x25/sysctl_net_x25.c",
+        "net/x25/x25_facilities.c",
+        "net/x25/x25_dev.c",
+        "net/x25/x25_in.c",
+        "net/x25/x25_out.c",
+        "net/x25/x25_timer.c",
+        "net/x25/x25_subr.c",
+        "include/uapi/linux/x25.h"
+      ],
+      "ficha": "sockets-x25.md"
+    },
+    {
+      "id": "L033-N",
+      "descripcion": "Retirada de construcción del conjunto de radio",
+      "estado": "retirada-de-proveedores-confirmada-en-arbol",
+      "fuentes": [
+        "net/Kconfig",
+        "net/Makefile",
+        "net/ax25/Kconfig",
+        "net/ax25/Makefile",
+        "net/rose/Makefile",
+        "net/netrom/Makefile",
+        "drivers/net/Makefile",
+        "drivers/net/hamradio/Kconfig",
+        "drivers/net/hamradio/Makefile"
+      ],
+      "ficha": "sockets-radio-retirada.md"
+    },
+    {
+      "id": "L033-O",
+      "descripcion": "AX.25: registro, bind y controles retirados",
+      "estado": "retirada-de-proveedor-confirmada-en-arbol",
+      "fuentes": [
+        "net/ax25/af_ax25.c",
+        "net/ax25/ax25_dev.c",
+        "net/ax25/ax25_route.c",
+        "net/ax25/ax25_uid.c",
+        "net/ax25/sysctl_net_ax25.c",
+        "net/ax25/Makefile",
+        "include/uapi/linux/ax25.h",
+        "include/net/ax25.h"
+      ],
+      "ficha": "sockets-radio-retirada.md"
+    },
+    {
+      "id": "L033-P",
+      "descripcion": "ROSE: socket y plano de administración retirados",
+      "estado": "retirada-de-proveedor-confirmada-en-arbol",
+      "fuentes": [
+        "net/rose/af_rose.c",
+        "net/rose/rose_dev.c",
+        "net/rose/rose_route.c",
+        "net/rose/sysctl_net_rose.c",
+        "net/rose/Makefile",
+        "include/uapi/linux/rose.h",
+        "include/net/rose.h",
+        "net/ax25/Kconfig"
+      ],
+      "ficha": "sockets-radio-retirada.md"
+    },
+    {
+      "id": "L033-Q",
+      "descripcion": "NET/ROM: registro y control retirados",
+      "estado": "retirada-de-proveedor-confirmada-en-arbol",
+      "fuentes": [
+        "net/netrom/af_netrom.c",
+        "net/netrom/nr_route.c",
+        "net/netrom/nr_dev.c",
+        "net/netrom/sysctl_net_netrom.c",
+        "net/netrom/Makefile",
+        "include/net/netrom.h",
+        "include/uapi/linux/netrom.h",
+        "net/ax25/Kconfig"
+      ],
+      "ficha": "sockets-radio-retirada.md"
+    },
+    {
+      "id": "L033-R",
+      "descripcion": "Drivers hamradio y disciplinas TTY",
+      "estado": "retirada-de-proveedor-confirmada-en-arbol",
+      "fuentes": [
+        "drivers/net/hamradio/Kconfig",
+        "drivers/net/hamradio/Makefile",
+        "drivers/net/hamradio/mkiss.c",
+        "drivers/net/hamradio/6pack.c",
+        "drivers/net/hamradio/bpqether.c",
+        "drivers/net/hamradio/hdlcdrv.c",
+        "include/uapi/linux/tty.h",
+        "include/linux/hdlcdrv.h",
+        "include/uapi/linux/hdlcdrv.h"
+      ],
+      "ficha": "sockets-radio-identificadores.md"
+    },
+    {
+      "id": "L033-S",
+      "descripcion": "Identificadores conservados frente a familia registrada",
+      "estado": "diferencia-de-disponibilidad-confirmada-con-limites",
+      "fuentes": [
+        "include/linux/socket.h",
+        "net/socket.c",
+        "include/net/ax25.h",
+        "include/uapi/linux/ax25.h",
+        "include/uapi/linux/if_arp.h",
+        "include/uapi/linux/if_ether.h",
+        "include/uapi/linux/rose.h",
+        "include/uapi/linux/netrom.h",
+        "Documentation/networking/ax25.rst",
+        "Documentation/networking/index.rst",
+        "net/Kconfig",
+        "net/Makefile"
+      ],
+      "ficha": "sockets-radio-identificadores.md"
+    }
+  ],
+  "man_pages": {
+    "manifiesto_previo_sha256": "cf108b92b2f47a050c5c7d3046b663918005db1d2d2b8bc255c2f0155b6784df",
+    "archivos_sha256_registrados_previamente": {
+      "6.20": "180f0d16a2142dd9671760ac0afeadcc25e861f695eb420293e1206a87ca083f",
+      "6.21": "074b40760c7cf9ad5c8c26e92616435d433870a5d78cbaf6269aeea11b833aa6"
+    },
+    "tarballs_revalidados_en_lote": false,
+    "firma_verificada": false,
+    "originales_seleccionados": 13,
+    "originales_base_verificados_localmente": 0,
+    "originales_comunes_reutilizados": 13,
+    "identicos_cribado_previo": 5,
+    "normalizados_identicos_cribado_previo": 7,
+    "residuos_contenido_cribado_previo": 1,
+    "paginas": [
+      {
+        "path": "man/man2/bind.2",
+        "translation": "bind.md",
+        "old_sha256": "abeb928055d935a0913d14cd196f644cced1804482ccf5f703144754de4e7f01",
+        "new_sha256": "35d197fc49544275cd496ff8e422acafea9bd943c9b188b6c5b3db6aa99e4e10",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft",
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later",
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": true,
+          "attribution_changed": false,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 032 (originalmente 018/019)",
+        "estado_lote_033": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/close.2",
+        "translation": "close.md",
+        "old_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "new_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 032 (originalmente 018/019)",
+        "estado_lote_033": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/connect.2",
+        "translation": "connect.md",
+        "old_sha256": "e7d84d39d3e0ff5bd779e3e86431f3110023cf8bce118a6915e3055ad7704c07",
+        "new_sha256": "4a25af0a7ae6823867080ff7f3899ad3cfc03fe25ed480e319e5c685a69ec0fd",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft",
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later",
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": true,
+          "attribution_changed": false,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 032 (originalmente 018/019)",
+        "estado_lote_033": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/getsockopt.2",
+        "translation": "getsockopt.md",
+        "old_sha256": "14a25b55a4b98e08908042ac026e2885d30c5ccc7a072dbf19fd1d154b217b77",
+        "new_sha256": "f526940bdc76883822984cbe5cc14a0c2e3485419c6de0dfbf4b6e35284384ce",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 032 (originalmente 018/019)",
+        "estado_lote_033": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/ioctl.2",
+        "translation": "ioctl.md",
+        "old_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "new_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 032 (originalmente 018/019)",
+        "estado_lote_033": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/poll.2",
+        "translation": "poll.md",
+        "old_sha256": "5b25095965996ebe6d115af4d4086892bd1774a0dc3215fa223630359b081b57",
+        "new_sha256": "d6e65ced5ca8dbdb41b1ee0cb546b3821993913dcbc7213fc32bfe2c0040863f",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 032 (originalmente 018/019)",
+        "estado_lote_033": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/read.2",
+        "translation": "read.md",
+        "old_sha256": "338ffacab563d4ba3b5a13918a108bc564f8d285d7a06eca15e487447202d697",
+        "new_sha256": "8b97a7009d27f23b331d7d46c15fffbcacd660ccb11f802b8ab1d89552e6d4dc",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 032 (originalmente 018/019)",
+        "estado_lote_033": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/recv.2",
+        "translation": "recv.md",
+        "old_sha256": "84ce49863514a05a9ef076b50bb1f2fefb878c7757e4688c21b458a41ab9593f",
+        "new_sha256": "808c11ae2737f4603ee488d9c3cee24da043d3b5727d293a27af2358563d3d65",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 032 (originalmente 018/019)",
+        "estado_lote_033": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/send.2",
+        "translation": "send.md",
+        "old_sha256": "e94809fae5e60c5cf288b232ab3f76c64b1beb920b5fd55d444ea74e270ec508",
+        "new_sha256": "93c10d96586648f6984a883bb9adb15289eb52d394ca6cd5bbac2a11770a92ee",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 032 (originalmente 018/019)",
+        "estado_lote_033": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/shutdown.2",
+        "translation": "shutdown.md",
+        "old_sha256": "4f119617fd5e3b2d734189fc977baba4f289f74a19ae8031712311ff9d011dfa",
+        "new_sha256": "4f119617fd5e3b2d734189fc977baba4f289f74a19ae8031712311ff9d011dfa",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 032 (originalmente 018/019)",
+        "estado_lote_033": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/socket.2",
+        "translation": "socket.md",
+        "old_sha256": "24c3e05fe0d95a1079e47df7d2a5f777335f0418cc0b0ee507f6772e50108f54",
+        "new_sha256": "24c3e05fe0d95a1079e47df7d2a5f777335f0418cc0b0ee507f6772e50108f54",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 032 (originalmente 018/019)",
+        "estado_lote_033": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/socketcall.2",
+        "translation": "socketcall.md",
+        "old_sha256": "54fe50bd90962c1e66eff7c97e853f950dca9274ab2961efe170e78a18073303",
+        "new_sha256": "54fe50bd90962c1e66eff7c97e853f950dca9274ab2961efe170e78a18073303",
+        "status": "identical",
+        "new_license": "GPL-2.0-or-later",
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 032 (originalmente 018/019)",
+        "estado_lote_033": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/write.2",
+        "translation": "write.md",
+        "old_sha256": "4bec21b46f12e201aa448bd637bdd2301f3a9a687462c21c6647e5a3c138e4d0",
+        "new_sha256": "ee1deb458d54a57ea5f0ad0b3e6ff734d05fc5030c340b374e89bb5aec2f496a",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 032 (originalmente 018/019)",
+        "estado_lote_033": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      }
+    ],
+    "complementarias_reutilizadas_fuera_501": [
+      {
+        "path": "man/man7/netlink.7",
+        "old_sha256": "793e11f12da410152a387abb28349a38db8f8d500494bfdd4eaf0c638aefb8df",
+        "new_sha256": "fdbe6e2f3431c9d4e2d985bc4834e32a685952616cef1c923dc03e1da0c3ef70",
+        "status": "changed",
+        "scope": "fuera de selección 501; presencia y bytes, no revisión textual integral"
+      },
+      {
+        "path": "man/man7/socket.7",
+        "old_sha256": "fe1706001b00b1b2e0cf5bb49ce563bdee49a8d5350970cd3a228f9b2f600ecb",
+        "new_sha256": "c379f32f79a0527613247086ca855de0fc1063702ef8c34a8b04f8b7f7774025",
+        "status": "changed",
+        "scope": "fuera de selección 501; presencia y bytes, no revisión textual integral"
+      }
+    ],
+    "pendiente": "L033-T: conservar todos los cruces anteriores, tarballs/firma, revisión textual de bind.2, complementarias (específicas KCM/X25/AX25/ROSE/NETROM y TTY si existen) y avisos/licencias/traducción; no cambiar selección 501."
+  },
+  "incertidumbres_abiertas": [
+    "L033-A–F: KCM BPF, perfil, autoridad, admisión raw/stream, concurrencia de callbacks, exclusión TLS y otros ULP, fd/copyout, longitud/compat y pruebas.",
+    "L033-G–M: X25 bind, ruta/vecino en EINPROGRESS, LSM y accept, copia de opciones, asignaciones, representación inode y proc, drivers/LAPB, controles y compat.",
+    "L033-N–Q: retirada AX25/ROSE/NETROM, configuración base/destino, cabezas de registro, autoridad/compat, interfaces, toolchain y módulos externos; no certificar ejecución de proveedor.",
+    "L033-R–S: drivers hamradio, disciplinas TTY, UAPI remanente o retirada, libc, error de apertura condicionado, consumidores/hardware; demás proveedores de retirada detectados no cotejados.",
+    "L033-T: recuperar tarballs/firmas, revisión textual y páginas específicas si existen, traducción/licencias, revisión humana y ensayos.",
+    "L032-A–G: Kconfig, BPF/verificador, permisos/namespace, herencia/RCU, SYN/SYN-ACK y fallback, precedencias, errores de conexión asíncrona, compat y ejecución.",
+    "L032-H–L: valores efectivos WR/QP, ENOMEM, unidades y tallas de buffers, perfil de memoria, RDMA/PNET/ISM, concurrencia, hardware y documentación.",
+    "L032-M–O: longitudes, autoridad, copyout y errores, compat, tags/ioctl, filtros, extensiones y entrega MCTP.",
+    "L032-P–S: cambios de EID, rutas/gateway, refcount/RCU, destino nulo, umbrales MTU, errores parciales y KUnit no ejecutado.",
+    "L032-T: recuperación de tarballs/firma, cotejo textual, avisos/licencias/traducción y páginas específicas si existen; contraste humano y pruebas.",
+    "L031-A–C: disponibilidad, permisos, compat, copia parcial y estado posterior de sesión BNEP.",
+    "L031-D–G: compat HIDP, descarga concurrente, dev_init, semáforo y refs, recepción de orden por par, compilación CONTEXT_ANALYSIS y asignaciones.",
+    "L031-H–K: propiedad skb, errores, créditos y contadores, orden de locks, RCU, cierre listener, debugfs y autoridad/hardware.",
+    "L031-L–N: identidad de dispositivo y autoconfiguración, warning de longitud UDP y extremos, fragmentos duplicados/desordenados, cuotas, vencimiento y pruebas.",
+    "L031-O–R: asignación y registro de proveedores NFC, TTY/ldisc, drivers, SE/LLCP, perfil/compat, firmware y hardware.",
+    "L031-T: revisión textual, firmas, licencias y referencias específicas; pruebas y contraste humano.",
+    "L030-A–C: autoridad y compat, discrepancia de descubrimiento READ_COMMANDS, SCI, éxito parcial de carga y resultado asíncrono.",
+    "L030-D–E: destinatarios, nivel/tipo, orden de eventos, errores y desconexión, seguridad efectiva y controladores.",
+    "L030-F–J: rangos y autoridad de configuración, creación de parámetros, identidad, Mesh handles y carreras, anuncios y hardware.",
+    "L030-K–N: HCI comandos, correlación de handle, PHY/PAST, features, debugfs y autoridad, hardware y ensayos.",
+    "L030-O–S: proveedor AES/CMAC, ECDH, claves, OOB, RCU, registro BR/EDR, autoensayos sin ejecutar, perfiles de seguridad y validación por controlador/par.",
+    "L030-T: cruce textual y firma, complementarias, revisión humana integral; rectificación L029-B pendiente ejecución y compat de anchura/optlen.",
+    "Conservar L029-A–R/T, HCI/Management restantes, SMP y otros proveedores, BNEP/HIDP/6LoWPAN/NFC; L028-A–R/T, FIPS/Kconfig, KUnit y otros; L027-A–T, SCTP restante, L026-C/D, H/I, R/T, L025-D/E/T e I/O, L024-E/H y compat Q/R, BPF/verificador/JIT, TC/offloads, L020-H, TCP_INFO compat, dispositivos/FS, URING_CMD, MM/VFS, epoll y otros."
+  ],
+  "limites": [
+    "Cotejo estático localizado: no ejecución, compat certificada, autoridad, hardware, driver o prueba de rendimiento.",
+    "No cerrar exhaustivamente KCM/TLS/ULP, X25/LAPB, retirada de radio, demás familias o pendientes. Las 54 entradas de cuatro directorios retirados son evidencia de inventario, no 54 blobs descargados ni 54 contratos. No extrapolar a módulos externos ni a todo HDLC/TTY/AX25 en userspace.",
+    "No cambiar T-001/GCC-R01, semilla ni asignar anillos; no porcentaje semántico por rutas, no repetir man-pages acreditadas. 16 rutas comunes no contabilizadas como nuevas; dos blobs slab reconsultados pese a disponer de caché, sin doble acreditación."
+  ],
+  "siguiente": "034: cribado de otros proveedores detectados como retirados en construcción, inicialmente AF_APPLETALK, AF_CAIF y drivers HIPPI como candidatos (acotar por evidencia; distinguir familia y soporte de enlace), conservar pendientes de los lotes anteriores y protocolo."
+}

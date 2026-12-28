@@ -85,6 +85,8 @@
 
 - Lote 032: [negociación SMC](revision-semantica/sockets-smc-negociacion.md), [recursos SMC](revision-semantica/sockets-smc-recursos.md), [control MCTP](revision-semantica/sockets-mctp-control.md), [rutas MCTP](revision-semantica/sockets-mctp-rutas.md) y [cruce man-pages](revision-semantica/man-pages-lote-032.md). Política de handshake, recursos QP frente a asignación, errores y longitud de opciones, identidad/rutas nulas y fragmentación. [Evidencia](revision-semantica/lote-032.json). L032-A–S/T, ejecución y revisión integral pendientes.
 
+- Lote 033: [KCM](revision-semantica/sockets-kcm.md), [X25](revision-semantica/sockets-x25.md), [AX25/ROSE/NETROM](revision-semantica/sockets-radio-retirada.md), [radio: drivers e identificadores](revision-semantica/sockets-radio-identificadores.md) y [cruce man-pages](revision-semantica/man-pages-lote-033.md). Transporte TCP/ULP/TLS, liberación de ruta, hook LSM, retirada de proveedores y permanencia de identificadores. [Evidencia](revision-semantica/lote-033.json). L033-A–S/T, ejecución y revisión integral pendientes.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.

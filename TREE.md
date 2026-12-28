@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2057 entradas: 1941 archivos, 116 directorios y 0 submódulos. 1183 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `af8801df6a1ce94254d5da1289ef5f244300432e8fb37e5c275f1770235a2ed9`.
+**Inventario generado de las rutas versionadas.** 2063 entradas: 1947 archivos, 116 directorios y 0 submódulos. 1188 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `1d5f04e24dc707e924df2d58b70e4564d86bb4435736da1b62ddc140eb54f3c7`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1615,6 +1615,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-030.json
 │   │       │   │   ├── lote-031.json
 │   │       │   │   ├── lote-032.json
+│   │       │   │   ├── lote-033.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── man-pages-lote-002.md
@@ -1647,6 +1648,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-030.md
 │   │       │   │   ├── man-pages-lote-031.md
 │   │       │   │   ├── man-pages-lote-032.md
+│   │       │   │   ├── man-pages-lote-033.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── memoria.md
 │   │       │   │   ├── montajes.md
@@ -1693,6 +1695,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── sockets-despacho.md
 │   │       │   │   ├── sockets-familias-ip.md
 │   │       │   │   ├── sockets-ieee802154.md
+│   │       │   │   ├── sockets-kcm.md
 │   │       │   │   ├── sockets-llc.md
 │   │       │   │   ├── sockets-mctp-control.md
 │   │       │   │   ├── sockets-mctp-rutas.md
@@ -1702,6 +1705,8 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── sockets-netlink.md
 │   │       │   │   ├── sockets-nfc.md
 │   │       │   │   ├── sockets-packet-can.md
+│   │       │   │   ├── sockets-radio-identificadores.md
+│   │       │   │   ├── sockets-radio-retirada.md
 │   │       │   │   ├── sockets-rds-control.md
 │   │       │   │   ├── sockets-rds-multipath.md
 │   │       │   │   ├── sockets-rds-rdma.md
@@ -1716,6 +1721,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── sockets-unix.md
 │   │       │   │   ├── sockets-vsock-namespace.md
 │   │       │   │   ├── sockets-vsock-transporte.md
+│   │       │   │   ├── sockets-x25.md
 │   │       │   │   ├── tc-acciones-clasificadores.md
 │   │       │   │   ├── tc-cake-multicola.md
 │   │       │   │   ├── tc-netem-fq-temporizacion.md
@@ -3039,6 +3045,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-030.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-030.md)
 - [man-pages-lote-031.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-031.md)
 - [man-pages-lote-032.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-032.md)
+- [man-pages-lote-033.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-033.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memoria.md)
 - [montajes.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/montajes.md)
@@ -3085,6 +3092,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [sockets-despacho.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-despacho.md)
 - [sockets-familias-ip.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-familias-ip.md)
 - [sockets-ieee802154.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-ieee802154.md)
+- [sockets-kcm.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-kcm.md)
 - [sockets-llc.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-llc.md)
 - [sockets-mctp-control.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-mctp-control.md)
 - [sockets-mctp-rutas.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-mctp-rutas.md)
@@ -3094,6 +3102,8 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [sockets-netlink.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-netlink.md)
 - [sockets-nfc.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-nfc.md)
 - [sockets-packet-can.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-packet-can.md)
+- [sockets-radio-identificadores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-radio-identificadores.md)
+- [sockets-radio-retirada.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-radio-retirada.md)
 - [sockets-rds-control.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-rds-control.md)
 - [sockets-rds-multipath.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-rds-multipath.md)
 - [sockets-rds-rdma.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-rds-rdma.md)
@@ -3108,6 +3118,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [sockets-unix.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-unix.md)
 - [sockets-vsock-namespace.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-vsock-namespace.md)
 - [sockets-vsock-transporte.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-vsock-transporte.md)
+- [sockets-x25.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-x25.md)
 - [tc-acciones-clasificadores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/tc-acciones-clasificadores.md)
 - [tc-cake-multicola.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/tc-cake-multicola.md)
 - [tc-netem-fq-temporizacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/tc-netem-fq-temporizacion.md)
