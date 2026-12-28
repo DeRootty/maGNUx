@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2084 entradas: 1968 archivos, 116 directorios y 0 submódulos. 1206 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `c9a809fb2a91051fef13d76e027bcf30d1651beba4c4e1dc9c9709a9c47bf304`.
+**Inventario generado de las rutas versionadas.** 2091 entradas: 1975 archivos, 116 directorios y 0 submódulos. 1212 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `a3932d7a37c5a8922ac1f6845912424d77a72c8a667adb8c9f917991c69f9b35`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1619,6 +1619,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-034.json
 │   │       │   │   ├── lote-035.json
 │   │       │   │   ├── lote-036.json
+│   │       │   │   ├── lote-037.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── man-pages-lote-002.md
@@ -1655,6 +1656,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-034.md
 │   │       │   │   ├── man-pages-lote-035.md
 │   │       │   │   ├── man-pages-lote-036.md
+│   │       │   │   ├── man-pages-lote-037.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── memoria.md
 │   │       │   │   ├── montajes.md
@@ -1682,9 +1684,12 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── README.md
 │   │       │   │   ├── recuperacion-lotes.md
 │   │       │   │   ├── red-6lowpan-proveedores.md
+│   │       │   │   ├── red-atm-documentacion-qdisc.md
 │   │       │   │   ├── red-atm-ioctl-observacion.md
 │   │       │   │   ├── red-atm-pppoatm-br2684.md
 │   │       │   │   ├── red-atm-proveedores-retirada.md
+│   │       │   │   ├── red-atm-usb-nucleo.md
+│   │       │   │   ├── red-atm-usb-proveedores.md
 │   │       │   │   ├── red-bridge-vecinos.md
 │   │       │   │   ├── red-devlink.md
 │   │       │   │   ├── red-dispositivos-virtuales.md
@@ -1693,7 +1698,9 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── red-l2tp.md
 │   │       │   │   ├── red-namespaces-nsid.md
 │   │       │   │   ├── red-netdev-genl.md
+│   │       │   │   ├── red-ppp-compresores.md
 │   │       │   │   ├── red-ppp-proveedor.md
+│   │       │   │   ├── red-ppp-tty.md
 │   │       │   │   ├── red-rtnetlink-enlaces.md
 │   │       │   │   ├── red-rutas-direcciones.md
 │   │       │   │   ├── red-sock-diag.md
@@ -3070,6 +3077,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-034.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-034.md)
 - [man-pages-lote-035.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-035.md)
 - [man-pages-lote-036.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-036.md)
+- [man-pages-lote-037.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-037.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memoria.md)
 - [montajes.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/montajes.md)
@@ -3097,9 +3105,12 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [README.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/README.md)
 - [recuperacion-lotes.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/recuperacion-lotes.md)
 - [red-6lowpan-proveedores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-6lowpan-proveedores.md)
+- [red-atm-documentacion-qdisc.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-atm-documentacion-qdisc.md)
 - [red-atm-ioctl-observacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-atm-ioctl-observacion.md)
 - [red-atm-pppoatm-br2684.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-atm-pppoatm-br2684.md)
 - [red-atm-proveedores-retirada.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-atm-proveedores-retirada.md)
+- [red-atm-usb-nucleo.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-atm-usb-nucleo.md)
+- [red-atm-usb-proveedores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-atm-usb-proveedores.md)
 - [red-bridge-vecinos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-bridge-vecinos.md)
 - [red-devlink.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-devlink.md)
 - [red-dispositivos-virtuales.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-dispositivos-virtuales.md)
@@ -3108,7 +3119,9 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [red-l2tp.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-l2tp.md)
 - [red-namespaces-nsid.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-namespaces-nsid.md)
 - [red-netdev-genl.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-netdev-genl.md)
+- [red-ppp-compresores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-ppp-compresores.md)
 - [red-ppp-proveedor.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-ppp-proveedor.md)
+- [red-ppp-tty.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-ppp-tty.md)
 - [red-rtnetlink-enlaces.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-rtnetlink-enlaces.md)
 - [red-rutas-direcciones.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-rutas-direcciones.md)
 - [red-sock-diag.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-sock-diag.md)

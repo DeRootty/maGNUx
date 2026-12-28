@@ -93,6 +93,8 @@
 
 - Lote 036: [ATM PVC](revision-semantica/sockets-atm-pvc.md), [SVC retirado](revision-semantica/sockets-atm-svc-retirada.md), [proveedores ATM retirados](revision-semantica/red-atm-proveedores-retirada.md), [PPPoATM/BR2684](revision-semantica/red-atm-pppoatm-br2684.md), [ioctl y observación](revision-semantica/red-atm-ioctl-observacion.md) y [cruce man-pages](revision-semantica/man-pages-lote-036.md). Renegociación QoS, AAL3/4, copy-out, señalización, proveedores, orden de error y observación. [Evidencia](revision-semantica/lote-036.json). L036-A–S/T, ejecución y revisión integral pendientes.
 
+- Lote 037: [USB ATM núcleo](revision-semantica/red-atm-usb-nucleo.md), [proveedores USB ATM](revision-semantica/red-atm-usb-proveedores.md), [documentación y sch_atm](revision-semantica/red-atm-documentacion-qdisc.md), [PPP TTY](revision-semantica/red-ppp-tty.md), [PPP compresores](revision-semantica/red-ppp-compresores.md) y [cruce man-pages](revision-semantica/man-pages-lote-037.md). Cancelación de polling, límite de sync_wait, ausencia bilateral sch_atm, composición de nombre CMV, error de canal y proveedores CCP/FIPS. [Evidencia](revision-semantica/lote-037.json). L037-A–S/T, ejecución y revisión integral pendientes.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.
