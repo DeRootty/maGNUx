@@ -1,0 +1,1577 @@
+{
+  "lote": "026",
+  "fecha": "2026-12-28",
+  "base": {
+    "version": "6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+  },
+  "destino": {
+    "version": "7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "estado": "cotejo-estatico-focalizado",
+  "recuperacion": {
+    "rama": "recuperacion/T-002-lote-026",
+    "estado_checkpoint": "antecedente histórico de recuperación, no contabilizable ni dependencia vigente",
+    "procedimiento": "fijación inicial, adquisición y comprobación de fuentes, análisis AF_ALG, análisis RDS, integración provisional y auditorías; publicar solo tras verificar el árbol candidato",
+    "politica_cierre": "Retirar rama y borradores provisionales después de comprobar publicación y ausencia de evidencia exclusiva; si el conector no permite borrado, comunicar retirada pendiente."
+  },
+  "fuentes": [
+    {
+      "path": "Documentation/admin-guide/sysctl/crypto.rst",
+      "base_blob": null,
+      "target_blob": "9a1bd53287f473f57eb1cf2ce4e7d71f602c5930",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "Documentation/crypto/userspace-if.rst",
+      "base_blob": "4630d3d74913b90e8a1494176e504c1998652618",
+      "target_blob": "d6194346e3664d1490d063a4bc694135cbc5a463",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "Documentation/networking/rds.rst",
+      "base_blob": "4261146e9d92e9d2be585ca683b5426d2ce0b499",
+      "target_blob": "4261146e9d92e9d2be585ca683b5426d2ce0b499",
+      "scope": "cribado de inventario, sin cierre por contrato"
+    },
+    {
+      "path": "crypto/Kconfig",
+      "base_blob": "a04595f9d0ca4b4c54a787cc58b8f6ef80f68dea",
+      "target_blob": "981d5dc422d4c89c743b5724aeacd6aa5120c009",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "crypto/Makefile",
+      "base_blob": "ef963cc03a038d60e0ce32faf435bdfe7bb1a533",
+      "target_blob": "8386d55a9755e7675e42adbbde8ca3dcd45ff369",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "crypto/af_alg.c",
+      "base_blob": "3c3cb965fd74eb5b504e819f32a7e3f69fd50713",
+      "target_blob": "ab84c4488a15fcd774653436f17e07c9ea1c0b11",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "crypto/algif_aead.c",
+      "base_blob": "c6c2ce21895dd7df51dc825ed886ba7e1aa37130",
+      "target_blob": "5574e2d70539ebcf5012247c1f7c8a055697e007",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "crypto/algif_hash.c",
+      "base_blob": "4d3dfc60a16a6d8b677d903d209df18d67202c98",
+      "target_blob": "6e8b5fb82a7f1545ebcbe6a074a6c45a43440737",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "crypto/algif_rng.c",
+      "base_blob": "1a86e40c8372e569a9008a5025bfc8406d18d24d",
+      "target_blob": "bd522915d56d71e9c826f7f4a4e4bcb67be50a79",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "crypto/algif_skcipher.c",
+      "base_blob": "b245d37db76b70c00e8c560a6f96adaecc10b1cb",
+      "target_blob": "291dbd69893257be9ef9046c24e245a4bd276165",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/crypto/if_alg.h",
+      "base_blob": "0cc8fa749f68d2356789f72771c9e550b79e0b3d",
+      "target_blob": "0d51428c1da43f7457f635b652541306f3f7ea54",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/linux/net.h",
+      "base_blob": "ec09620f40f709df3663148e4d470594b3593941",
+      "target_blob": "470100ae7107733a687f9c3c4bcec3c9fcee1b5a",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/uapi/linux/if_alg.h",
+      "base_blob": "b35871cbeed7de1dbbaecf54045fb6285df37a7c",
+      "target_blob": "4f51e198ac2ed016019c0b666858415661f0ca4b",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "include/uapi/linux/rds.h",
+      "base_blob": "c21edb966c196bbe608829aff4d93e29626c3334",
+      "target_blob": "c21edb966c196bbe608829aff4d93e29626c3334",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/rds/Kconfig",
+      "base_blob": "f007730aa2bb67843615922ef5342a260da31df5",
+      "target_blob": "f007730aa2bb67843615922ef5342a260da31df5",
+      "scope": "cribado de inventario, sin cierre por contrato"
+    },
+    {
+      "path": "net/rds/Makefile",
+      "base_blob": "3af1ca1d965ce5ce65296a0db762273153ae08ac",
+      "target_blob": "3af1ca1d965ce5ce65296a0db762273153ae08ac",
+      "scope": "cribado de inventario, sin cierre por contrato"
+    },
+    {
+      "path": "net/rds/af_rds.c",
+      "base_blob": "1412cd329d301d82b344cf62ce3b451474379bd2",
+      "target_blob": "2e4d7888c9851e886ba8b73d1c3757302d8ecd17",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/rds/bind.c",
+      "base_blob": "70237a3243f029405677629255a6a3beb6dd727c",
+      "target_blob": "3ac59cd512a2178cc725e7c227386372206f05d3",
+      "scope": "cribado de inventario, sin cierre por contrato"
+    },
+    {
+      "path": "net/rds/cong.c",
+      "base_blob": "c85af56e42e73f73b780f05bf2df4e6c51d081cd",
+      "target_blob": "f7634ce3ffc1058342cdd83a597a44bf4f7ff1f2",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/rds/connection.c",
+      "base_blob": "e9c6a7dd830378438d7490d0476f9e35b7cee1b6",
+      "target_blob": "c752a8623cfca03c3ebee7d6ad3d67e9ab1627ec",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/rds/ib.c",
+      "base_blob": "1061bcf7d13151990e61d8921280abf5ce7ca6be",
+      "target_blob": "786f39169bc14583b3dc24915743b4f03126e60b",
+      "scope": "cribado de inventario, sin cierre por contrato"
+    },
+    {
+      "path": "net/rds/ib.h",
+      "base_blob": "5ff346a1e8baa6ff46c17c376434d7422cc71620",
+      "target_blob": "5ff346a1e8baa6ff46c17c376434d7422cc71620",
+      "scope": "cribado de inventario, sin cierre por contrato"
+    },
+    {
+      "path": "net/rds/ib_cm.c",
+      "base_blob": "c8771aa7df53a6695417a6d53f8794006b1bef0a",
+      "target_blob": "5c717120eab562f6561c1e2d28ae1c235aaf6488",
+      "scope": "cribado de inventario, sin cierre por contrato"
+    },
+    {
+      "path": "net/rds/ib_frmr.c",
+      "base_blob": "8397aa4a17ac879da1b60b4bcacc6e2765515c63",
+      "target_blob": "8397aa4a17ac879da1b60b4bcacc6e2765515c63",
+      "scope": "cribado de inventario, sin cierre por contrato"
+    },
+    {
+      "path": "net/rds/ib_mr.h",
+      "base_blob": "5884de8c6f45bcc7a72e5fbc05843bb96da9c451",
+      "target_blob": "5884de8c6f45bcc7a72e5fbc05843bb96da9c451",
+      "scope": "cribado de inventario, sin cierre por contrato"
+    },
+    {
+      "path": "net/rds/ib_rdma.c",
+      "base_blob": "36fd8dedbce56fd2071df697057357125e3ff391",
+      "target_blob": "db7e92e7bd29f9a1599f666dfb230f936b591966",
+      "scope": "cribado de inventario, sin cierre por contrato"
+    },
+    {
+      "path": "net/rds/ib_recv.c",
+      "base_blob": "ad4ff441bc983e5e53cfc3d6ca500e69398fe97c",
+      "target_blob": "aa50b85b0f994ebcec078bbc01f2cd452209ee1a",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/rds/ib_ring.c",
+      "base_blob": "006b2e4414188026cfe80f9bf00685674e6d454f",
+      "target_blob": "006b2e4414188026cfe80f9bf00685674e6d454f",
+      "scope": "cribado de inventario, sin cierre por contrato"
+    },
+    {
+      "path": "net/rds/ib_send.c",
+      "base_blob": "1909cd440a4b665a4e25b007f14c0cad8a593909",
+      "target_blob": "d6be95542119f65e5839637c5c6f01685c6757bc",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/rds/ib_stats.c",
+      "base_blob": "ac46d8961b61a199032fbed88337558a713a1845",
+      "target_blob": "ac46d8961b61a199032fbed88337558a713a1845",
+      "scope": "cribado de inventario, sin cierre por contrato"
+    },
+    {
+      "path": "net/rds/ib_sysctl.c",
+      "base_blob": "bc97a3eecad6912488f53cf6c31e0f3de0c003b4",
+      "target_blob": "bc97a3eecad6912488f53cf6c31e0f3de0c003b4",
+      "scope": "cribado de inventario, sin cierre por contrato"
+    },
+    {
+      "path": "net/rds/info.c",
+      "base_blob": "b3ee5f8238c44dd279eca095320336211a698935",
+      "target_blob": "a57f81a05c87852f42edfc0c3ee79a944724697c",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/rds/info.h",
+      "base_blob": "a069b51c467941018fc745fbeddd78305411e941",
+      "target_blob": "1aab62ab6d00460a963b18cd886b4d187c9d8e45",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/rds/loop.c",
+      "base_blob": "1d73ad79c847bb7d918ba4ec358a4920a8e55c1c",
+      "target_blob": "e6b0750bbedab0bcb98e5e04b2c389bdd148ab6f",
+      "scope": "cribado de inventario, sin cierre por contrato"
+    },
+    {
+      "path": "net/rds/loop.h",
+      "base_blob": "bbc8cdd030df3137ea250578cb3d429a86fd68f2",
+      "target_blob": "bbc8cdd030df3137ea250578cb3d429a86fd68f2",
+      "scope": "cribado de inventario, sin cierre por contrato"
+    },
+    {
+      "path": "net/rds/message.c",
+      "base_blob": "bdd340f4cce658b6e5d2b718015b08e0c62b0c60",
+      "target_blob": "47d5e9ab9b1094d64ca9c798d1debe03e3d84773",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/rds/page.c",
+      "base_blob": "afb151eac271c04ef3714823a84e7047c8ebc0b0",
+      "target_blob": "afb151eac271c04ef3714823a84e7047c8ebc0b0",
+      "scope": "cribado de inventario, sin cierre por contrato"
+    },
+    {
+      "path": "net/rds/rdma.c",
+      "base_blob": "8c13a0e4d8dff27f90e1982f37fae7e16ae43b8a",
+      "target_blob": "71b57abb96c42447b3d8f2b24a1a006d0023c25f",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/rds/rdma_transport.c",
+      "base_blob": "cc6a7d29791ae0bca97ea2189c1a3f4711724607",
+      "target_blob": "cc6a7d29791ae0bca97ea2189c1a3f4711724607",
+      "scope": "cribado de inventario, sin cierre por contrato"
+    },
+    {
+      "path": "net/rds/rdma_transport.h",
+      "base_blob": "d2fdb15295856a3337616133969d3aed62aabeb1",
+      "target_blob": "d2fdb15295856a3337616133969d3aed62aabeb1",
+      "scope": "cribado de inventario, sin cierre por contrato"
+    },
+    {
+      "path": "net/rds/rds.h",
+      "base_blob": "9396eda4c3ff7c194db5827529bbafe3c58e9861",
+      "target_blob": "e3937c1ff3a1a662ee8e94b5c722eca99cfc42e6",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/rds/rds_single_path.h",
+      "base_blob": "9521f6e99bef4dc75f7367778420bb3caef73e57",
+      "target_blob": "9521f6e99bef4dc75f7367778420bb3caef73e57",
+      "scope": "cribado de inventario, sin cierre por contrato"
+    },
+    {
+      "path": "net/rds/recv.c",
+      "base_blob": "c279791041c6c55d5fec5612e81d8952e7eeb14a",
+      "target_blob": "00ab60f2d996994451d1358d71d3eca24f9ebcf4",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/rds/send.c",
+      "base_blob": "5a5d21b9a3ca8ebd147ffcd2d37e70524a8ab3dd",
+      "target_blob": "f38967f65af188568c2f6073703917f9d8818fdb",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/rds/stats.c",
+      "base_blob": "cb2e3d2cdf73836b204e0afc2c9cf832cfb98543",
+      "target_blob": "24ee22d09e8cfe3e86d96ce2400ff9249a9977df",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/rds/sysctl.c",
+      "base_blob": "968d6279bbd3699ce0a062e9f8d512afd137ceb1",
+      "target_blob": "968d6279bbd3699ce0a062e9f8d512afd137ceb1",
+      "scope": "cribado de inventario, sin cierre por contrato"
+    },
+    {
+      "path": "net/rds/tcp.c",
+      "base_blob": "73b587660b3ac6d7620b248e1b490342a0e40544",
+      "target_blob": "c1ad37505417d4504f339f3cdb8731434a43e50b",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/rds/tcp.h",
+      "base_blob": "053aa7da87efa63011280fdf9d5c2b0ca7e0e885",
+      "target_blob": "2bdff97c815be3cc537606d0e089ea8deea35829",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/rds/tcp_connect.c",
+      "base_blob": "a0046e99d6df71987707a655cee0def985328b01",
+      "target_blob": "b77c88ffb1993833fe32c4bfaa0bd015a63f9ae3",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/rds/tcp_listen.c",
+      "base_blob": "93e8ee10bc8d7aff4a8fad721b9d9111953f6cdb",
+      "target_blob": "13fa60c1985bb77d3df0ed7cd1d66dc2ab6f4f47",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/rds/tcp_recv.c",
+      "base_blob": "7997a19d1da30670625ef483c90b70ec13d5a542",
+      "target_blob": "372218e5ab76e7ff7b241f2340cb290c07d94773",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/rds/tcp_send.c",
+      "base_blob": "7d284ac7e81a5b6bb11d547ef35348bb4f4f387b",
+      "target_blob": "7c52acc749cf4d4003c749a2646c2b4f87f207fe",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/rds/tcp_stats.c",
+      "base_blob": "f8a7954f1f59ad093f236dab9cb4a79caf17cb87",
+      "target_blob": "f8a7954f1f59ad093f236dab9cb4a79caf17cb87",
+      "scope": "cribado de inventario, sin cierre por contrato"
+    },
+    {
+      "path": "net/rds/threads.c",
+      "base_blob": "1f424cbfcbb47d18245af0c2cce528324649baf2",
+      "target_blob": "639302bab51ef2f8b509719b6b39376bfc5d8a70",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "net/rds/transport.c",
+      "base_blob": "f8001ec808671b84cc8aa04328d155c97d5fd99e",
+      "target_blob": "f8001ec808671b84cc8aa04328d155c97d5fd99e",
+      "scope": "cribado de inventario, sin cierre por contrato"
+    },
+    {
+      "path": "net/socket.c",
+      "base_blob": "fcf86543b2d497d5de4268a89ecd495bbe881cfe",
+      "target_blob": "13b4755d655170d70e00881b28353f91b2cacf6c",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "tools/testing/selftests/net/Makefile",
+      "base_blob": "b5127e9681083493230833ef1c06aac44b8b501d",
+      "target_blob": "590b33e16d9fb73fa3e7000cd1ca7a63bbeb7678",
+      "scope": "cribado de inventario, sin cierre por contrato"
+    },
+    {
+      "path": "tools/testing/selftests/net/rds/.gitignore",
+      "base_blob": "1c6f04e2aa11c6ac2ff11aa0f8ecf52d2e8c919e",
+      "target_blob": "7ca4b1440f517625fcd8930d2b868808469dc175",
+      "scope": "cribado de inventario, sin cierre por contrato"
+    },
+    {
+      "path": "tools/testing/selftests/net/rds/Makefile",
+      "base_blob": "762845cc973c3d9680238b36d9d2ee3973122f52",
+      "target_blob": "ab9e92399a6d7bfd2d21304c3fdfd2bf9c356437",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "tools/testing/selftests/net/rds/README.txt",
+      "base_blob": "cbde2951ab13bc98dc298d788eb25dc07c94c171",
+      "target_blob": "8aa41148b1b5cfc74ff3be2cac8e144bf10d8f70",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "tools/testing/selftests/net/rds/config",
+      "base_blob": null,
+      "target_blob": "97db7ecb892aa9d4d24e9c7bd6ada5b28fb2cf65",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "tools/testing/selftests/net/rds/config.sh",
+      "base_blob": "791c8dbe1095eb6646acee6884f24803a25f81e4",
+      "target_blob": "2df2226310efe547a1f31f700ed06c7c16272b3e",
+      "scope": "cribado de inventario, sin cierre por contrato"
+    },
+    {
+      "path": "tools/testing/selftests/net/rds/getsockopt.c",
+      "base_blob": null,
+      "target_blob": "93ff252c69b8cd70d9b4b6c8b353d484b94d9d0e",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "tools/testing/selftests/net/rds/rds_run.sh",
+      "base_blob": null,
+      "target_blob": "cdf487ec97dcc6526fa9cd3e3ee08caad0e55d38",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "tools/testing/selftests/net/rds/run.sh",
+      "base_blob": "8aee244f582a3eac34f53651125fb43a25e0b8f1",
+      "target_blob": null,
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "tools/testing/selftests/net/rds/settings",
+      "base_blob": null,
+      "target_blob": "8cb41e6a83cca65f033d52180d2862d4f7772efe",
+      "scope": "fuente de contrato"
+    },
+    {
+      "path": "tools/testing/selftests/net/rds/test.py",
+      "base_blob": "4a7178d11193f1a51a9871e58df0ae1bd6db6e44",
+      "target_blob": "9e4df01cb0d4b441626523efbac6b486a6e1e39f",
+      "scope": "fuente de contrato"
+    }
+  ],
+  "control_fuentes": {
+    "rutas": 67,
+    "rutas_pareadas": 61,
+    "rutas_unilaterales": 6,
+    "blobs_recuperados": 128,
+    "identicos": 18,
+    "modificados": 43,
+    "unilaterales_confirmados_por_inventario": {
+      "tools/testing/selftests/net/rds/run.sh": "base",
+      "tools/testing/selftests/net/rds/settings": "target",
+      "tools/testing/selftests/net/rds/rds_run.sh": "target",
+      "tools/testing/selftests/net/rds/getsockopt.c": "target",
+      "tools/testing/selftests/net/rds/config": "target",
+      "Documentation/admin-guide/sysctl/crypto.rst": "target"
+    },
+    "consultas_de_blob_fallidas": [],
+    "metodo": "Recalcular hash Git de cada contenido fijado, comparar con SHA de consulta y cuando disponible el inventario directo. 41/41 entradas net/rds y 6/9 selftests recuperadas; selección de 7 ficheros crypto y cabeceras/documentación; otros directorios no exhaustivos. Cribado no equivale a contratos revisados exhaustivamente."
+  },
+  "inventarios_de_directorios": [
+    {
+      "ruta": "crypto",
+      "entradas_base": 148,
+      "entradas_destino": 139,
+      "incorporadas": [],
+      "retiradas": [],
+      "modificadas": [
+        "crypto/Kconfig",
+        "crypto/Makefile",
+        "crypto/af_alg.c",
+        "crypto/algif_aead.c",
+        "crypto/algif_hash.c",
+        "crypto/algif_rng.c",
+        "crypto/algif_skcipher.c"
+      ],
+      "metodo": "API contents por commit; directorio directo, solo entradas seleccionadas",
+      "sha_por_entrada": [
+        {
+          "path": "crypto/Kconfig",
+          "base": "a04595f9d0ca4b4c54a787cc58b8f6ef80f68dea",
+          "destino": "981d5dc422d4c89c743b5724aeacd6aa5120c009"
+        },
+        {
+          "path": "crypto/Makefile",
+          "base": "ef963cc03a038d60e0ce32faf435bdfe7bb1a533",
+          "destino": "8386d55a9755e7675e42adbbde8ca3dcd45ff369"
+        },
+        {
+          "path": "crypto/af_alg.c",
+          "base": "3c3cb965fd74eb5b504e819f32a7e3f69fd50713",
+          "destino": "ab84c4488a15fcd774653436f17e07c9ea1c0b11"
+        },
+        {
+          "path": "crypto/algif_aead.c",
+          "base": "c6c2ce21895dd7df51dc825ed886ba7e1aa37130",
+          "destino": "5574e2d70539ebcf5012247c1f7c8a055697e007"
+        },
+        {
+          "path": "crypto/algif_hash.c",
+          "base": "4d3dfc60a16a6d8b677d903d209df18d67202c98",
+          "destino": "6e8b5fb82a7f1545ebcbe6a074a6c45a43440737"
+        },
+        {
+          "path": "crypto/algif_rng.c",
+          "base": "1a86e40c8372e569a9008a5025bfc8406d18d24d",
+          "destino": "bd522915d56d71e9c826f7f4a4e4bcb67be50a79"
+        },
+        {
+          "path": "crypto/algif_skcipher.c",
+          "base": "b245d37db76b70c00e8c560a6f96adaecc10b1cb",
+          "destino": "291dbd69893257be9ef9046c24e245a4bd276165"
+        }
+      ]
+    },
+    {
+      "ruta": "net/rds",
+      "entradas_base": 41,
+      "entradas_destino": 41,
+      "incorporadas": [],
+      "retiradas": [],
+      "modificadas": [
+        "net/rds/af_rds.c",
+        "net/rds/bind.c",
+        "net/rds/cong.c",
+        "net/rds/connection.c",
+        "net/rds/ib.c",
+        "net/rds/ib_cm.c",
+        "net/rds/ib_rdma.c",
+        "net/rds/ib_recv.c",
+        "net/rds/ib_send.c",
+        "net/rds/info.c",
+        "net/rds/info.h",
+        "net/rds/loop.c",
+        "net/rds/message.c",
+        "net/rds/rdma.c",
+        "net/rds/rds.h",
+        "net/rds/recv.c",
+        "net/rds/send.c",
+        "net/rds/stats.c",
+        "net/rds/tcp.c",
+        "net/rds/tcp.h",
+        "net/rds/tcp_connect.c",
+        "net/rds/tcp_listen.c",
+        "net/rds/tcp_recv.c",
+        "net/rds/tcp_send.c",
+        "net/rds/threads.c"
+      ],
+      "metodo": "API contents por commit; directorio directo, todas las entradas",
+      "sha_por_entrada": [
+        {
+          "path": "net/rds/Kconfig",
+          "base": "f007730aa2bb67843615922ef5342a260da31df5",
+          "destino": "f007730aa2bb67843615922ef5342a260da31df5"
+        },
+        {
+          "path": "net/rds/Makefile",
+          "base": "3af1ca1d965ce5ce65296a0db762273153ae08ac",
+          "destino": "3af1ca1d965ce5ce65296a0db762273153ae08ac"
+        },
+        {
+          "path": "net/rds/af_rds.c",
+          "base": "1412cd329d301d82b344cf62ce3b451474379bd2",
+          "destino": "2e4d7888c9851e886ba8b73d1c3757302d8ecd17"
+        },
+        {
+          "path": "net/rds/bind.c",
+          "base": "70237a3243f029405677629255a6a3beb6dd727c",
+          "destino": "3ac59cd512a2178cc725e7c227386372206f05d3"
+        },
+        {
+          "path": "net/rds/cong.c",
+          "base": "c85af56e42e73f73b780f05bf2df4e6c51d081cd",
+          "destino": "f7634ce3ffc1058342cdd83a597a44bf4f7ff1f2"
+        },
+        {
+          "path": "net/rds/connection.c",
+          "base": "e9c6a7dd830378438d7490d0476f9e35b7cee1b6",
+          "destino": "c752a8623cfca03c3ebee7d6ad3d67e9ab1627ec"
+        },
+        {
+          "path": "net/rds/ib.c",
+          "base": "1061bcf7d13151990e61d8921280abf5ce7ca6be",
+          "destino": "786f39169bc14583b3dc24915743b4f03126e60b"
+        },
+        {
+          "path": "net/rds/ib.h",
+          "base": "5ff346a1e8baa6ff46c17c376434d7422cc71620",
+          "destino": "5ff346a1e8baa6ff46c17c376434d7422cc71620"
+        },
+        {
+          "path": "net/rds/ib_cm.c",
+          "base": "c8771aa7df53a6695417a6d53f8794006b1bef0a",
+          "destino": "5c717120eab562f6561c1e2d28ae1c235aaf6488"
+        },
+        {
+          "path": "net/rds/ib_frmr.c",
+          "base": "8397aa4a17ac879da1b60b4bcacc6e2765515c63",
+          "destino": "8397aa4a17ac879da1b60b4bcacc6e2765515c63"
+        },
+        {
+          "path": "net/rds/ib_mr.h",
+          "base": "5884de8c6f45bcc7a72e5fbc05843bb96da9c451",
+          "destino": "5884de8c6f45bcc7a72e5fbc05843bb96da9c451"
+        },
+        {
+          "path": "net/rds/ib_rdma.c",
+          "base": "36fd8dedbce56fd2071df697057357125e3ff391",
+          "destino": "db7e92e7bd29f9a1599f666dfb230f936b591966"
+        },
+        {
+          "path": "net/rds/ib_recv.c",
+          "base": "ad4ff441bc983e5e53cfc3d6ca500e69398fe97c",
+          "destino": "aa50b85b0f994ebcec078bbc01f2cd452209ee1a"
+        },
+        {
+          "path": "net/rds/ib_ring.c",
+          "base": "006b2e4414188026cfe80f9bf00685674e6d454f",
+          "destino": "006b2e4414188026cfe80f9bf00685674e6d454f"
+        },
+        {
+          "path": "net/rds/ib_send.c",
+          "base": "1909cd440a4b665a4e25b007f14c0cad8a593909",
+          "destino": "d6be95542119f65e5839637c5c6f01685c6757bc"
+        },
+        {
+          "path": "net/rds/ib_stats.c",
+          "base": "ac46d8961b61a199032fbed88337558a713a1845",
+          "destino": "ac46d8961b61a199032fbed88337558a713a1845"
+        },
+        {
+          "path": "net/rds/ib_sysctl.c",
+          "base": "bc97a3eecad6912488f53cf6c31e0f3de0c003b4",
+          "destino": "bc97a3eecad6912488f53cf6c31e0f3de0c003b4"
+        },
+        {
+          "path": "net/rds/info.c",
+          "base": "b3ee5f8238c44dd279eca095320336211a698935",
+          "destino": "a57f81a05c87852f42edfc0c3ee79a944724697c"
+        },
+        {
+          "path": "net/rds/info.h",
+          "base": "a069b51c467941018fc745fbeddd78305411e941",
+          "destino": "1aab62ab6d00460a963b18cd886b4d187c9d8e45"
+        },
+        {
+          "path": "net/rds/loop.c",
+          "base": "1d73ad79c847bb7d918ba4ec358a4920a8e55c1c",
+          "destino": "e6b0750bbedab0bcb98e5e04b2c389bdd148ab6f"
+        },
+        {
+          "path": "net/rds/loop.h",
+          "base": "bbc8cdd030df3137ea250578cb3d429a86fd68f2",
+          "destino": "bbc8cdd030df3137ea250578cb3d429a86fd68f2"
+        },
+        {
+          "path": "net/rds/message.c",
+          "base": "bdd340f4cce658b6e5d2b718015b08e0c62b0c60",
+          "destino": "47d5e9ab9b1094d64ca9c798d1debe03e3d84773"
+        },
+        {
+          "path": "net/rds/page.c",
+          "base": "afb151eac271c04ef3714823a84e7047c8ebc0b0",
+          "destino": "afb151eac271c04ef3714823a84e7047c8ebc0b0"
+        },
+        {
+          "path": "net/rds/rdma.c",
+          "base": "8c13a0e4d8dff27f90e1982f37fae7e16ae43b8a",
+          "destino": "71b57abb96c42447b3d8f2b24a1a006d0023c25f"
+        },
+        {
+          "path": "net/rds/rdma_transport.c",
+          "base": "cc6a7d29791ae0bca97ea2189c1a3f4711724607",
+          "destino": "cc6a7d29791ae0bca97ea2189c1a3f4711724607"
+        },
+        {
+          "path": "net/rds/rdma_transport.h",
+          "base": "d2fdb15295856a3337616133969d3aed62aabeb1",
+          "destino": "d2fdb15295856a3337616133969d3aed62aabeb1"
+        },
+        {
+          "path": "net/rds/rds.h",
+          "base": "9396eda4c3ff7c194db5827529bbafe3c58e9861",
+          "destino": "e3937c1ff3a1a662ee8e94b5c722eca99cfc42e6"
+        },
+        {
+          "path": "net/rds/rds_single_path.h",
+          "base": "9521f6e99bef4dc75f7367778420bb3caef73e57",
+          "destino": "9521f6e99bef4dc75f7367778420bb3caef73e57"
+        },
+        {
+          "path": "net/rds/recv.c",
+          "base": "c279791041c6c55d5fec5612e81d8952e7eeb14a",
+          "destino": "00ab60f2d996994451d1358d71d3eca24f9ebcf4"
+        },
+        {
+          "path": "net/rds/send.c",
+          "base": "5a5d21b9a3ca8ebd147ffcd2d37e70524a8ab3dd",
+          "destino": "f38967f65af188568c2f6073703917f9d8818fdb"
+        },
+        {
+          "path": "net/rds/stats.c",
+          "base": "cb2e3d2cdf73836b204e0afc2c9cf832cfb98543",
+          "destino": "24ee22d09e8cfe3e86d96ce2400ff9249a9977df"
+        },
+        {
+          "path": "net/rds/sysctl.c",
+          "base": "968d6279bbd3699ce0a062e9f8d512afd137ceb1",
+          "destino": "968d6279bbd3699ce0a062e9f8d512afd137ceb1"
+        },
+        {
+          "path": "net/rds/tcp.c",
+          "base": "73b587660b3ac6d7620b248e1b490342a0e40544",
+          "destino": "c1ad37505417d4504f339f3cdb8731434a43e50b"
+        },
+        {
+          "path": "net/rds/tcp.h",
+          "base": "053aa7da87efa63011280fdf9d5c2b0ca7e0e885",
+          "destino": "2bdff97c815be3cc537606d0e089ea8deea35829"
+        },
+        {
+          "path": "net/rds/tcp_connect.c",
+          "base": "a0046e99d6df71987707a655cee0def985328b01",
+          "destino": "b77c88ffb1993833fe32c4bfaa0bd015a63f9ae3"
+        },
+        {
+          "path": "net/rds/tcp_listen.c",
+          "base": "93e8ee10bc8d7aff4a8fad721b9d9111953f6cdb",
+          "destino": "13fa60c1985bb77d3df0ed7cd1d66dc2ab6f4f47"
+        },
+        {
+          "path": "net/rds/tcp_recv.c",
+          "base": "7997a19d1da30670625ef483c90b70ec13d5a542",
+          "destino": "372218e5ab76e7ff7b241f2340cb290c07d94773"
+        },
+        {
+          "path": "net/rds/tcp_send.c",
+          "base": "7d284ac7e81a5b6bb11d547ef35348bb4f4f387b",
+          "destino": "7c52acc749cf4d4003c749a2646c2b4f87f207fe"
+        },
+        {
+          "path": "net/rds/tcp_stats.c",
+          "base": "f8a7954f1f59ad093f236dab9cb4a79caf17cb87",
+          "destino": "f8a7954f1f59ad093f236dab9cb4a79caf17cb87"
+        },
+        {
+          "path": "net/rds/threads.c",
+          "base": "1f424cbfcbb47d18245af0c2cce528324649baf2",
+          "destino": "639302bab51ef2f8b509719b6b39376bfc5d8a70"
+        },
+        {
+          "path": "net/rds/transport.c",
+          "base": "f8001ec808671b84cc8aa04328d155c97d5fd99e",
+          "destino": "f8001ec808671b84cc8aa04328d155c97d5fd99e"
+        }
+      ]
+    },
+    {
+      "ruta": "include/crypto",
+      "entradas_base": 62,
+      "entradas_destino": 67,
+      "incorporadas": [],
+      "retiradas": [],
+      "modificadas": [
+        "include/crypto/if_alg.h"
+      ],
+      "metodo": "API contents por commit; directorio directo, solo entradas seleccionadas",
+      "sha_por_entrada": [
+        {
+          "path": "include/crypto/if_alg.h",
+          "base": "0cc8fa749f68d2356789f72771c9e550b79e0b3d",
+          "destino": "0d51428c1da43f7457f635b652541306f3f7ea54"
+        }
+      ]
+    },
+    {
+      "ruta": "include/uapi/linux",
+      "entradas_base": 605,
+      "entradas_destino": 597,
+      "incorporadas": [],
+      "retiradas": [],
+      "modificadas": [
+        "include/uapi/linux/if_alg.h"
+      ],
+      "metodo": "API contents por commit; directorio directo, solo entradas seleccionadas",
+      "sha_por_entrada": [
+        {
+          "path": "include/uapi/linux/if_alg.h",
+          "base": "b35871cbeed7de1dbbaecf54045fb6285df37a7c",
+          "destino": "4f51e198ac2ed016019c0b666858415661f0ca4b"
+        },
+        {
+          "path": "include/uapi/linux/rds.h",
+          "base": "c21edb966c196bbe608829aff4d93e29626c3334",
+          "destino": "c21edb966c196bbe608829aff4d93e29626c3334"
+        }
+      ]
+    },
+    {
+      "ruta": "Documentation/crypto",
+      "entradas_base": 21,
+      "entradas_destino": 29,
+      "incorporadas": [],
+      "retiradas": [],
+      "modificadas": [
+        "Documentation/crypto/userspace-if.rst"
+      ],
+      "metodo": "API contents por commit; directorio directo, solo entradas seleccionadas",
+      "sha_por_entrada": [
+        {
+          "path": "Documentation/crypto/userspace-if.rst",
+          "base": "4630d3d74913b90e8a1494176e504c1998652618",
+          "destino": "d6194346e3664d1490d063a4bc694135cbc5a463"
+        }
+      ]
+    },
+    {
+      "ruta": "Documentation/networking",
+      "entradas_base": 134,
+      "entradas_destino": 129,
+      "incorporadas": [],
+      "retiradas": [],
+      "modificadas": [],
+      "metodo": "API contents por commit; directorio directo, solo entradas seleccionadas",
+      "sha_por_entrada": [
+        {
+          "path": "Documentation/networking/rds.rst",
+          "base": "4261146e9d92e9d2be585ca683b5426d2ce0b499",
+          "destino": "4261146e9d92e9d2be585ca683b5426d2ce0b499"
+        }
+      ]
+    },
+    {
+      "ruta": "tools/testing/selftests/net",
+      "entradas_base": 200,
+      "entradas_destino": 215,
+      "incorporadas": [],
+      "retiradas": [],
+      "modificadas": [
+        "tools/testing/selftests/net/Makefile",
+        "tools/testing/selftests/net/rds"
+      ],
+      "metodo": "API contents por commit; directorio directo, solo entradas seleccionadas",
+      "sha_por_entrada": [
+        {
+          "path": "tools/testing/selftests/net/Makefile",
+          "base": "b5127e9681083493230833ef1c06aac44b8b501d",
+          "destino": "590b33e16d9fb73fa3e7000cd1ca7a63bbeb7678"
+        },
+        {
+          "path": "tools/testing/selftests/net/rds",
+          "base": "ab6729d9c87ac663402ff86e4cbb90ee5c124608",
+          "destino": "92c915fe72e5f011686f271ae9236f46f368029b"
+        }
+      ]
+    },
+    {
+      "ruta": "tools/testing/selftests/net/rds",
+      "entradas_base": 6,
+      "entradas_destino": 9,
+      "incorporadas": [
+        "tools/testing/selftests/net/rds/config",
+        "tools/testing/selftests/net/rds/getsockopt.c",
+        "tools/testing/selftests/net/rds/rds_run.sh",
+        "tools/testing/selftests/net/rds/settings"
+      ],
+      "retiradas": [
+        "tools/testing/selftests/net/rds/run.sh"
+      ],
+      "modificadas": [
+        "tools/testing/selftests/net/rds/.gitignore",
+        "tools/testing/selftests/net/rds/Makefile",
+        "tools/testing/selftests/net/rds/README.txt",
+        "tools/testing/selftests/net/rds/config.sh",
+        "tools/testing/selftests/net/rds/test.py"
+      ],
+      "metodo": "API contents por commit; directorio directo, todas las entradas",
+      "sha_por_entrada": [
+        {
+          "path": "tools/testing/selftests/net/rds/.gitignore",
+          "base": "1c6f04e2aa11c6ac2ff11aa0f8ecf52d2e8c919e",
+          "destino": "7ca4b1440f517625fcd8930d2b868808469dc175"
+        },
+        {
+          "path": "tools/testing/selftests/net/rds/Makefile",
+          "base": "762845cc973c3d9680238b36d9d2ee3973122f52",
+          "destino": "ab9e92399a6d7bfd2d21304c3fdfd2bf9c356437"
+        },
+        {
+          "path": "tools/testing/selftests/net/rds/README.txt",
+          "base": "cbde2951ab13bc98dc298d788eb25dc07c94c171",
+          "destino": "8aa41148b1b5cfc74ff3be2cac8e144bf10d8f70"
+        },
+        {
+          "path": "tools/testing/selftests/net/rds/config.sh",
+          "base": "791c8dbe1095eb6646acee6884f24803a25f81e4",
+          "destino": "2df2226310efe547a1f31f700ed06c7c16272b3e"
+        },
+        {
+          "path": "tools/testing/selftests/net/rds/run.sh",
+          "base": "8aee244f582a3eac34f53651125fb43a25e0b8f1",
+          "destino": null
+        },
+        {
+          "path": "tools/testing/selftests/net/rds/test.py",
+          "base": "4a7178d11193f1a51a9871e58df0ae1bd6db6e44",
+          "destino": "9e4df01cb0d4b441626523efbac6b486a6e1e39f"
+        },
+        {
+          "path": "tools/testing/selftests/net/rds/config",
+          "base": null,
+          "destino": "97db7ecb892aa9d4d24e9c7bd6ada5b28fb2cf65"
+        },
+        {
+          "path": "tools/testing/selftests/net/rds/getsockopt.c",
+          "base": null,
+          "destino": "93ff252c69b8cd70d9b4b6c8b353d484b94d9d0e"
+        },
+        {
+          "path": "tools/testing/selftests/net/rds/rds_run.sh",
+          "base": null,
+          "destino": "cdf487ec97dcc6526fa9cd3e3ee08caad0e55d38"
+        },
+        {
+          "path": "tools/testing/selftests/net/rds/settings",
+          "base": null,
+          "destino": "8cb41e6a83cca65f033d52180d2862d4f7772efe"
+        }
+      ]
+    },
+    {
+      "ruta": "Documentation/admin-guide/sysctl",
+      "entradas_base": 8,
+      "entradas_destino": 11,
+      "incorporadas": [
+        "Documentation/admin-guide/sysctl/crypto.rst",
+        "Documentation/admin-guide/sysctl/debug.rst",
+        "Documentation/admin-guide/sysctl/xen.rst"
+      ],
+      "retiradas": [],
+      "modificadas": [
+        "Documentation/admin-guide/sysctl/index.rst",
+        "Documentation/admin-guide/sysctl/kernel.rst",
+        "Documentation/admin-guide/sysctl/net.rst",
+        "Documentation/admin-guide/sysctl/vm.rst"
+      ],
+      "metodo": "API contents por commit; directorio directo, todas las entradas",
+      "sha_por_entrada": [
+        {
+          "path": "Documentation/admin-guide/sysctl/abi.rst",
+          "base": "4e6db0a2a4c0f88cfc5ad9f28efe96c8ac73378b",
+          "destino": "4e6db0a2a4c0f88cfc5ad9f28efe96c8ac73378b"
+        },
+        {
+          "path": "Documentation/admin-guide/sysctl/fs.rst",
+          "base": "9b7f65c3efd8020d62df5b00388c48f2435da3e3",
+          "destino": "9b7f65c3efd8020d62df5b00388c48f2435da3e3"
+        },
+        {
+          "path": "Documentation/admin-guide/sysctl/index.rst",
+          "base": "4dd2c9b5d75255b7730be44430388dd0fa34cd5f",
+          "destino": "50f00514f0ffd4d6976a5747d91afeae1551e4b5"
+        },
+        {
+          "path": "Documentation/admin-guide/sysctl/kernel.rst",
+          "base": "f3ee807b5d8b3ce25dcabbdca3638f0691854144",
+          "destino": "ffea61d448ebb1a8359fa3c6dad81f382b90ddc7"
+        },
+        {
+          "path": "Documentation/admin-guide/sysctl/net.rst",
+          "base": "2ef50828aff16b01baf32f5ded9b75a6e699b184",
+          "destino": "e586e17fc7a582dde95b7a17bba439963019323e"
+        },
+        {
+          "path": "Documentation/admin-guide/sysctl/sunrpc.rst",
+          "base": "09780a682afdc23d5d65dfcf45f53149f760b763",
+          "destino": "09780a682afdc23d5d65dfcf45f53149f760b763"
+        },
+        {
+          "path": "Documentation/admin-guide/sysctl/user.rst",
+          "base": "c4582458933953e1efaa7dec2f3a85ba44b08bd3",
+          "destino": "c4582458933953e1efaa7dec2f3a85ba44b08bd3"
+        },
+        {
+          "path": "Documentation/admin-guide/sysctl/vm.rst",
+          "base": "4d71211fdad8d061ccdef57477ce3dca5c78741d",
+          "destino": "5b318d17aa4b4474cd505031eba4a8165604e2d4"
+        },
+        {
+          "path": "Documentation/admin-guide/sysctl/crypto.rst",
+          "base": null,
+          "destino": "9a1bd53287f473f57eb1cf2ce4e7d71f602c5930"
+        },
+        {
+          "path": "Documentation/admin-guide/sysctl/debug.rst",
+          "base": null,
+          "destino": "506bd5e48594a51e28e41e939cd7d3b3f3ce5c93"
+        },
+        {
+          "path": "Documentation/admin-guide/sysctl/xen.rst",
+          "base": null,
+          "destino": "6c5edc3e5e4c035cedbefb2bc2c642f5d9f9d7a0"
+        }
+      ]
+    }
+  ],
+  "contratos": [
+    {
+      "id": "L026-A",
+      "descripcion": "Restricción global y admisión de socket/bind",
+      "estado": "cambio-de-politica-confirmado",
+      "fuentes": [
+        "crypto/af_alg.c",
+        "crypto/algif_aead.c",
+        "crypto/algif_hash.c",
+        "crypto/algif_rng.c",
+        "crypto/algif_skcipher.c",
+        "Documentation/admin-guide/sysctl/crypto.rst"
+      ],
+      "ficha": "sockets-af-alg-politica.md"
+    },
+    {
+      "id": "L026-B",
+      "descripcion": "Autoridad en namespace inicial y listas por tipo",
+      "estado": "cambio-de-autorizacion-confirmado",
+      "fuentes": [
+        "crypto/af_alg.c",
+        "crypto/algif_hash.c",
+        "crypto/algif_skcipher.c",
+        "crypto/algif_aead.c",
+        "crypto/algif_rng.c",
+        "include/crypto/if_alg.h",
+        "Documentation/admin-guide/sysctl/crypto.rst"
+      ],
+      "ficha": "sockets-af-alg-politica.md"
+    },
+    {
+      "id": "L026-C",
+      "descripcion": "Campos UAPI conservados pero selección de proveedor modificada",
+      "estado": "cambio-de-semantica-confirmado",
+      "fuentes": [
+        "include/uapi/linux/if_alg.h",
+        "include/crypto/if_alg.h",
+        "crypto/af_alg.c",
+        "crypto/algif_hash.c",
+        "crypto/algif_rng.c",
+        "crypto/algif_aead.c",
+        "crypto/algif_skcipher.c"
+      ],
+      "ficha": "sockets-af-alg-politica.md"
+    },
+    {
+      "id": "L026-D",
+      "descripcion": "Política de admisión y descriptores previamente abiertos",
+      "estado": "incertidumbre-de-revocacion-y-configuracion",
+      "fuentes": [
+        "crypto/af_alg.c",
+        "crypto/algif_hash.c",
+        "crypto/algif_skcipher.c",
+        "crypto/algif_aead.c",
+        "crypto/algif_rng.c",
+        "Documentation/admin-guide/sysctl/crypto.rst"
+      ],
+      "ficha": "sockets-af-alg-politica.md"
+    },
+    {
+      "id": "L026-E",
+      "descripcion": "Eliminación de vía AIO específica en AEAD",
+      "estado": "cambio-de-completitud-confirmado",
+      "fuentes": [
+        "crypto/algif_aead.c",
+        "crypto/af_alg.c",
+        "include/crypto/if_alg.h",
+        "crypto/algif_skcipher.c"
+      ],
+      "ficha": "sockets-af-alg-operaciones.md"
+    },
+    {
+      "id": "L026-F",
+      "descripcion": "Deprecación explícita de configuración y documentación",
+      "estado": "cambio-de-disponibilidad-y-documentacion",
+      "fuentes": [
+        "crypto/Kconfig",
+        "crypto/Makefile",
+        "Documentation/crypto/userspace-if.rst",
+        "Documentation/admin-guide/sysctl/crypto.rst",
+        "crypto/af_alg.c",
+        "include/crypto/if_alg.h"
+      ],
+      "ficha": "sockets-af-alg-operaciones.md"
+    },
+    {
+      "id": "L026-G",
+      "descripcion": "Límites de equivalencia de datos y clave",
+      "estado": "continuidad-localizada",
+      "fuentes": [
+        "crypto/af_alg.c",
+        "crypto/algif_hash.c",
+        "crypto/algif_rng.c",
+        "crypto/algif_skcipher.c",
+        "crypto/algif_aead.c",
+        "include/uapi/linux/if_alg.h"
+      ],
+      "ficha": "sockets-af-alg-operaciones.md"
+    },
+    {
+      "id": "L026-H",
+      "descripcion": "Opciones escalares y despachador iterado",
+      "estado": "continuidad-localizada-y-cambio-de-despacho",
+      "fuentes": [
+        "include/uapi/linux/rds.h",
+        "net/rds/af_rds.c",
+        "net/socket.c",
+        "include/linux/net.h"
+      ],
+      "ficha": "sockets-rds-control.md"
+    },
+    {
+      "id": "L026-I",
+      "descripcion": "Consulta de tamaño de RDS_INFO y respaldo de páginas",
+      "estado": "cambio-de-validacion-y-retorno-confirmado",
+      "fuentes": [
+        "net/rds/info.c",
+        "net/rds/info.h",
+        "net/rds/af_rds.c",
+        "net/socket.c",
+        "include/linux/net.h",
+        "include/uapi/linux/rds.h",
+        "tools/testing/selftests/net/rds/getsockopt.c"
+      ],
+      "ficha": "sockets-rds-control.md"
+    },
+    {
+      "id": "L026-J",
+      "descripcion": "Registro y retirada de productores de información",
+      "estado": "cambio-de-ciclo-de-vida-confirmado",
+      "fuentes": [
+        "net/rds/info.c",
+        "net/rds/info.h",
+        "net/rds/stats.c",
+        "net/rds/af_rds.c"
+      ],
+      "ficha": "sockets-rds-control.md"
+    },
+    {
+      "id": "L026-K",
+      "descripcion": "Notificaciones de copia cero y vida del descriptor",
+      "estado": "cambio-de-liberacion-confirmado",
+      "fuentes": [
+        "net/rds/af_rds.c",
+        "net/rds/message.c",
+        "net/rds/rds.h"
+      ],
+      "ficha": "sockets-rds-control.md"
+    },
+    {
+      "id": "L026-L",
+      "descripcion": "Negociación sin espera y activación coordinada de rutas",
+      "estado": "cambio-de-temporizacion-y-seleccion-confirmado",
+      "fuentes": [
+        "net/rds/send.c",
+        "net/rds/recv.c",
+        "net/rds/connection.c",
+        "net/rds/rds.h",
+        "net/rds/stats.c"
+      ],
+      "ficha": "sockets-rds-multipath.md"
+    },
+    {
+      "id": "L026-M",
+      "descripcion": "Identificación de ruta TCP y conexión aceptada retenida",
+      "estado": "cambio-de-identidad-y-ciclo-de-vida-confirmado",
+      "fuentes": [
+        "net/rds/tcp_connect.c",
+        "net/rds/tcp_listen.c",
+        "net/rds/tcp.c",
+        "net/rds/tcp.h",
+        "net/rds/recv.c",
+        "net/rds/send.c",
+        "net/rds/rds.h"
+      ],
+      "ficha": "sockets-rds-multipath.md"
+    },
+    {
+      "id": "L026-N",
+      "descripcion": "Trabajo ordenado por camino y fallback de recursos",
+      "estado": "cambio-de-planificacion-confirmado",
+      "fuentes": [
+        "net/rds/connection.c",
+        "net/rds/threads.c",
+        "net/rds/cong.c",
+        "net/rds/ib_send.c",
+        "net/rds/ib_recv.c",
+        "net/rds/tcp_recv.c",
+        "net/rds/tcp_send.c",
+        "net/rds/rds.h"
+      ],
+      "ficha": "sockets-rds-multipath.md"
+    },
+    {
+      "id": "L026-O",
+      "descripcion": "Cierre interno TCP y drenado de recepción",
+      "estado": "cambio-de-ciclo-de-vida-confirmado",
+      "fuentes": [
+        "net/rds/tcp_connect.c",
+        "net/rds/tcp_recv.c",
+        "net/rds/tcp.c",
+        "net/rds/send.c"
+      ],
+      "ficha": "sockets-rds-multipath.md"
+    },
+    {
+      "id": "L026-P",
+      "descripcion": "Límite de recepción y selección de copia TCP",
+      "estado": "cambio-de-validacion-y-recursos-confirmado",
+      "fuentes": [
+        "net/rds/tcp_recv.c",
+        "net/rds/rds.h",
+        "net/rds/send.c"
+      ],
+      "ficha": "sockets-rds-multipath.md"
+    },
+    {
+      "id": "L026-Q",
+      "descripcion": "Validación de mensaje auxiliar RDMA",
+      "estado": "cambio-de-validacion-confirmado",
+      "fuentes": [
+        "net/rds/send.c",
+        "net/rds/rdma.c",
+        "include/uapi/linux/rds.h"
+      ],
+      "ficha": "sockets-rds-rdma.md"
+    },
+    {
+      "id": "L026-R",
+      "descripcion": "Extensiones múltiples y anuncio de bytes RDMA",
+      "estado": "cambio-de-protocolo-e-incertidumbre-de-observacion",
+      "fuentes": [
+        "net/rds/message.c",
+        "net/rds/rds.h",
+        "net/rds/ib_send.c",
+        "net/rds/recv.c",
+        "net/rds/send.c",
+        "net/rds/stats.c",
+        "include/uapi/linux/rds.h"
+      ],
+      "ficha": "sockets-rds-rdma.md"
+    },
+    {
+      "id": "L026-S",
+      "descripcion": "Regresiones RDS de options, tráfico y topología",
+      "estado": "evidencia-de-pruebas-no-ejecutadas",
+      "fuentes": [
+        "tools/testing/selftests/net/rds/getsockopt.c",
+        "tools/testing/selftests/net/rds/test.py",
+        "tools/testing/selftests/net/rds/README.txt",
+        "tools/testing/selftests/net/rds/Makefile",
+        "tools/testing/selftests/net/rds/rds_run.sh",
+        "tools/testing/selftests/net/rds/run.sh",
+        "tools/testing/selftests/net/rds/config",
+        "tools/testing/selftests/net/rds/settings"
+      ],
+      "ficha": "sockets-rds-rdma.md"
+    }
+  ],
+  "man_pages": {
+    "manifiesto_previo_sha256": "cf108b92b2f47a050c5c7d3046b663918005db1d2d2b8bc255c2f0155b6784df",
+    "archivos_sha256_registrados_previamente": {
+      "6.20": "180f0d16a2142dd9671760ac0afeadcc25e861f695eb420293e1206a87ca083f",
+      "6.21": "074b40760c7cf9ad5c8c26e92616435d433870a5d78cbaf6269aeea11b833aa6"
+    },
+    "tarballs_revalidados_en_lote": false,
+    "firma_verificada": false,
+    "originales_seleccionados": 17,
+    "originales_base_verificados_localmente": 17,
+    "identicos_cribado_previo": 6,
+    "normalizados_identicos_cribado_previo": 10,
+    "residuos_contenido_cribado_previo": 1,
+    "paginas": [
+      {
+        "path": "man/man2/accept.2",
+        "translation": "accept.md",
+        "old_sha256": "3d139d1c47692d99278f7d206001bb6da4d0b9b5814a32be3dc143f10eaf8f42",
+        "new_sha256": "e0a35af85e3a441a7e639972094ac9961868054ecf8c7781b4e77a490f09c425",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/bind.2",
+        "translation": "bind.md",
+        "old_sha256": "abeb928055d935a0913d14cd196f644cced1804482ccf5f703144754de4e7f01",
+        "new_sha256": "35d197fc49544275cd496ff8e422acafea9bd943c9b188b6c5b3db6aa99e4e10",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft",
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later",
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": true,
+          "attribution_changed": false,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/close.2",
+        "translation": "close.md",
+        "old_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "new_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/connect.2",
+        "translation": "connect.md",
+        "old_sha256": "e7d84d39d3e0ff5bd779e3e86431f3110023cf8bce118a6915e3055ad7704c07",
+        "new_sha256": "4a25af0a7ae6823867080ff7f3899ad3cfc03fe25ed480e319e5c685a69ec0fd",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft",
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later",
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": true,
+          "attribution_changed": false,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/getsockopt.2",
+        "translation": "getsockopt.md",
+        "old_sha256": "14a25b55a4b98e08908042ac026e2885d30c5ccc7a072dbf19fd1d154b217b77",
+        "new_sha256": "f526940bdc76883822984cbe5cc14a0c2e3485419c6de0dfbf4b6e35284384ce",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/poll.2",
+        "translation": "poll.md",
+        "old_sha256": "5b25095965996ebe6d115af4d4086892bd1774a0dc3215fa223630359b081b57",
+        "new_sha256": "d6e65ced5ca8dbdb41b1ee0cb546b3821993913dcbc7213fc32bfe2c0040863f",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/read.2",
+        "translation": "read.md",
+        "old_sha256": "338ffacab563d4ba3b5a13918a108bc564f8d285d7a06eca15e487447202d697",
+        "new_sha256": "8b97a7009d27f23b331d7d46c15fffbcacd660ccb11f802b8ab1d89552e6d4dc",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/recv.2",
+        "translation": "recv.md",
+        "old_sha256": "84ce49863514a05a9ef076b50bb1f2fefb878c7757e4688c21b458a41ab9593f",
+        "new_sha256": "808c11ae2737f4603ee488d9c3cee24da043d3b5727d293a27af2358563d3d65",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/recvmmsg.2",
+        "translation": "recvmmsg.md",
+        "old_sha256": "afcd1479eb7c3d6d8a466627ba94dbe8b0931306a9af0ab3f8f1f19fd057894f",
+        "new_sha256": "455042a4dbfe83f131db924750580a79574d1e51a1226c261d041b681b4865a3",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/send.2",
+        "translation": "send.md",
+        "old_sha256": "e94809fae5e60c5cf288b232ab3f76c64b1beb920b5fd55d444ea74e270ec508",
+        "new_sha256": "93c10d96586648f6984a883bb9adb15289eb52d394ca6cd5bbac2a11770a92ee",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/sendfile.2",
+        "translation": "sendfile.md",
+        "old_sha256": "c106e7cc438e27f0c2d68c74af3d0bb258851cbbdb8a63938610a9f842b4d3a3",
+        "new_sha256": "c106e7cc438e27f0c2d68c74af3d0bb258851cbbdb8a63938610a9f842b4d3a3",
+        "status": "identical",
+        "new_license": "Linux-man-pages-1-para"
+      },
+      {
+        "path": "man/man2/sendmmsg.2",
+        "translation": "sendmmsg.md",
+        "old_sha256": "424de542fcda4218f81efc13298843aef23c352aa318854c10e75352924bf399",
+        "new_sha256": "16be06f64d7e437bdd43e80739ae1bdf75fe8b6b23f602300ccba0fdfa6e8cec",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/shutdown.2",
+        "translation": "shutdown.md",
+        "old_sha256": "4f119617fd5e3b2d734189fc977baba4f289f74a19ae8031712311ff9d011dfa",
+        "new_sha256": "4f119617fd5e3b2d734189fc977baba4f289f74a19ae8031712311ff9d011dfa",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC"
+      },
+      {
+        "path": "man/man2/socket.2",
+        "translation": "socket.md",
+        "old_sha256": "24c3e05fe0d95a1079e47df7d2a5f777335f0418cc0b0ee507f6772e50108f54",
+        "new_sha256": "24c3e05fe0d95a1079e47df7d2a5f777335f0418cc0b0ee507f6772e50108f54",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC"
+      },
+      {
+        "path": "man/man2/splice.2",
+        "translation": "splice.md",
+        "old_sha256": "f3c832e9ce611078d7f44c386dd7798bd2ec47f96e79be01bededa4a49e72ad8",
+        "new_sha256": "f3c832e9ce611078d7f44c386dd7798bd2ec47f96e79be01bededa4a49e72ad8",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/vmsplice.2",
+        "translation": "vmsplice.md",
+        "old_sha256": "3b8eb4a66616fadb4e00cc77fe529ddf9d91ea1f5ae74e08a0342ea84f2fcd44",
+        "new_sha256": "3b8eb4a66616fadb4e00cc77fe529ddf9d91ea1f5ae74e08a0342ea84f2fcd44",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/write.2",
+        "translation": "write.md",
+        "old_sha256": "4bec21b46f12e201aa448bd637bdd2301f3a9a687462c21c6647e5a3c138e4d0",
+        "new_sha256": "ee1deb458d54a57ea5f0ad0b3e6ff734d05fc5030c340b374e89bb5aec2f496a",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      }
+    ],
+    "complementarias_candidatas_no_comprobadas": [
+      "socket.7",
+      "af_alg.7",
+      "rds.7",
+      "capabilities.7",
+      "proc_sys.5"
+    ]
+  },
+  "incertidumbres_abiertas": [
+    "L026-C/D: proveedor efectivo, efecto de campos salg_feat/mask, alcance de excepción, revocación de descriptores previos, configuración y LSM",
+    "L026-E/G: temporización, resultados, compat y proveedores de criptografía; pruebas no ejecutadas",
+    "L026-H/I/J/K: precedencia de errores, compat, sonda y páginas de usuario, retirada de productor y notificaciones en vuelo",
+    "L026-L/M/N/O/P: negociación entre versiones, reconexión/entrega, temporización, presión y vida útil de rutas",
+    "L026-Q/R/S: CMSG, observación remota de RDMA_BYTES, compatibilidad de pares y selftests no ejecutados",
+    "L026-T: tarballs no disponibles, destino y complementarias sin nuevo cotejo, revisión textual y bilingüe integral"
+  ],
+  "limites": [
+    "No ejecución del kernel, autoensayos, pruebas de hardware/transportes ni certificación de autoridad efectiva, ABI compat o rendimiento.",
+    "No revisión de todas las ramas del código ni de todos los proveedores. No se cierra T-002, ni se equipara conteo de rutas con porcentaje de cobertura semántica.",
+    "No duplicar páginas seleccionadas ni modificar originales/traducciones; cotejo integral y revisión humana pendientes."
+  ],
+  "siguiente": "027: otras superficies pendientes de transporte (SCTP/MPTCP como candidatos iniciales, acotar según evidencia y continuidad); conservar todos los pendientes previos y aplicar recuperación intermedia."
+}

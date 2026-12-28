@@ -146,6 +146,10 @@ Clasificación preliminar de los pasajes que no se igualan tras el cribado. No s
 
 [Cruce recuperado](revision-semantica/man-pages-lote-025.md): se recalculan los SHA-256 de los 19 originales históricos 6.20 y se reutiliza el cribado de destino ya publicado. Los tarballs no estaban accesibles tras la interrupción; nuevo contraste de miembros 6.21 y complementarias pendiente L025-T. net.rst del kernel incorpora modos de VSOCK y fallback G2H con condiciones de proveedor; tipc.rst no cambia por hash. No se alteran originales ni traducciones; no se contabilizan como fichas nuevas.
 
+## Adenda: AF_ALG y RDS (lote 026)
+
+[Cruce localizado](revision-semantica/man-pages-lote-026.md): 17 originales históricos 6.20 revalidados; destino según cribado previo, tarballs no accesibles, L026-T pendiente. userspace-if.rst y nuevo crypto.rst documentan restricción AF_ALG; rds.rst conserva hash mientras cambia la implementación. No se atribuye error de traducción ni equivalencia integral; originales y traducciones intactos.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../README.md)

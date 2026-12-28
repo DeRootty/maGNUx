@@ -71,6 +71,8 @@
 
 - Lote 025: [AF_VSOCK identidad](revision-semantica/sockets-vsock-namespace.md), [AF_VSOCK transporte](revision-semantica/sockets-vsock-transporte.md), [TIPC sockets](revision-semantica/sockets-tipc.md), [TIPC proveedores](revision-semantica/sockets-tipc-proveedores.md), [Cruce con man-pages](revision-semantica/man-pages-lote-025.md). Nuevos modos AF_VSOCK y cambios de selección de transportes; TIPC validación, grupos y medios. L025-D/E/T y ensayos pendientes. [Evidencia](revision-semantica/lote-025.json) · [Protocolo de recuperación](revision-semantica/recuperacion-lotes.md).
 
+- Lote 026: [AF_ALG política](revision-semantica/sockets-af-alg-politica.md), [AF_ALG operaciones](revision-semantica/sockets-af-alg-operaciones.md), [RDS control](revision-semantica/sockets-rds-control.md), [RDS multipath](revision-semantica/sockets-rds-multipath.md), [RDS RDMA y pruebas](revision-semantica/sockets-rds-rdma.md), [Cruce con man-pages](revision-semantica/man-pages-lote-026.md). AF_ALG incorpora restricción y filtros de proveedor; RDS cambia consulta de información, coordinación de rutas y extensiones internas. Pruebas y revisión integral pendientes.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.
