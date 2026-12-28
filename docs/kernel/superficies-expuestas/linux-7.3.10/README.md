@@ -91,6 +91,8 @@
 
 - Lote 035: [IUCV](revision-semantica/sockets-iucv.md), [Phonet](revision-semantica/sockets-phonet.md), [L2TP](revision-semantica/red-l2tp.md), [PPPoL2TP](revision-semantica/sockets-pppol2tp.md), [PPPoX/PPPoE/PPTP](revision-semantica/sockets-pppox-pppoe-pptp.md), [PPP genérico](revision-semantica/red-ppp-proveedor.md) y [cruce man-pages](revision-semantica/man-pages-lote-035.md). Copia de opciones, ámbito de notificación, límite IPv6, reserva, retirada relay PPPoE, offload, recepción y ciclo de canales. [Evidencia](revision-semantica/lote-035.json). L035-A–S/T, ejecución y revisión integral pendientes.
 
+- Lote 036: [ATM PVC](revision-semantica/sockets-atm-pvc.md), [SVC retirado](revision-semantica/sockets-atm-svc-retirada.md), [proveedores ATM retirados](revision-semantica/red-atm-proveedores-retirada.md), [PPPoATM/BR2684](revision-semantica/red-atm-pppoatm-br2684.md), [ioctl y observación](revision-semantica/red-atm-ioctl-observacion.md) y [cruce man-pages](revision-semantica/man-pages-lote-036.md). Renegociación QoS, AAL3/4, copy-out, señalización, proveedores, orden de error y observación. [Evidencia](revision-semantica/lote-036.json). L036-A–S/T, ejecución y revisión integral pendientes.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.

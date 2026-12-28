@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2077 entradas: 1961 archivos, 116 directorios y 0 submódulos. 1200 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `d3f29e628472f8d5e11f618deccf6ae9e85394213429fdf6de4e4224d876d4ee`.
+**Inventario generado de las rutas versionadas.** 2084 entradas: 1968 archivos, 116 directorios y 0 submódulos. 1206 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `c9a809fb2a91051fef13d76e027bcf30d1651beba4c4e1dc9c9709a9c47bf304`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1618,6 +1618,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-033.json
 │   │       │   │   ├── lote-034.json
 │   │       │   │   ├── lote-035.json
+│   │       │   │   ├── lote-036.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── man-pages-lote-002.md
@@ -1653,6 +1654,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-033.md
 │   │       │   │   ├── man-pages-lote-034.md
 │   │       │   │   ├── man-pages-lote-035.md
+│   │       │   │   ├── man-pages-lote-036.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── memoria.md
 │   │       │   │   ├── montajes.md
@@ -1680,6 +1682,9 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── README.md
 │   │       │   │   ├── recuperacion-lotes.md
 │   │       │   │   ├── red-6lowpan-proveedores.md
+│   │       │   │   ├── red-atm-ioctl-observacion.md
+│   │       │   │   ├── red-atm-pppoatm-br2684.md
+│   │       │   │   ├── red-atm-proveedores-retirada.md
 │   │       │   │   ├── red-bridge-vecinos.md
 │   │       │   │   ├── red-devlink.md
 │   │       │   │   ├── red-dispositivos-virtuales.md
@@ -1697,6 +1702,8 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── sockets-af-alg-operaciones.md
 │   │       │   │   ├── sockets-af-alg-politica.md
 │   │       │   │   ├── sockets-appletalk-retirada.md
+│   │       │   │   ├── sockets-atm-pvc.md
+│   │       │   │   ├── sockets-atm-svc-retirada.md
 │   │       │   │   ├── sockets-bluetooth-control.md
 │   │       │   │   ├── sockets-bluetooth-iso-rfcomm.md
 │   │       │   │   ├── sockets-bluetooth-l2cap.md
@@ -3062,6 +3069,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-033.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-033.md)
 - [man-pages-lote-034.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-034.md)
 - [man-pages-lote-035.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-035.md)
+- [man-pages-lote-036.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-036.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memoria.md)
 - [montajes.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/montajes.md)
@@ -3089,6 +3097,9 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [README.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/README.md)
 - [recuperacion-lotes.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/recuperacion-lotes.md)
 - [red-6lowpan-proveedores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-6lowpan-proveedores.md)
+- [red-atm-ioctl-observacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-atm-ioctl-observacion.md)
+- [red-atm-pppoatm-br2684.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-atm-pppoatm-br2684.md)
+- [red-atm-proveedores-retirada.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-atm-proveedores-retirada.md)
 - [red-bridge-vecinos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-bridge-vecinos.md)
 - [red-devlink.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-devlink.md)
 - [red-dispositivos-virtuales.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-dispositivos-virtuales.md)
@@ -3106,6 +3117,8 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [sockets-af-alg-operaciones.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-af-alg-operaciones.md)
 - [sockets-af-alg-politica.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-af-alg-politica.md)
 - [sockets-appletalk-retirada.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-appletalk-retirada.md)
+- [sockets-atm-pvc.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-atm-pvc.md)
+- [sockets-atm-svc-retirada.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-atm-svc-retirada.md)
 - [sockets-bluetooth-control.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-bluetooth-control.md)
 - [sockets-bluetooth-iso-rfcomm.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-bluetooth-iso-rfcomm.md)
 - [sockets-bluetooth-l2cap.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-bluetooth-l2cap.md)
