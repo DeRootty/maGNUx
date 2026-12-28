@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2039 entradas: 1923 archivos, 116 directorios y 0 submódulos. 1168 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `1c3eb63d71a78071aea7ec7b1d60a420a4c4517e30f4a0f4be57abff8ec4b5c6`.
+**Inventario generado de las rutas versionadas.** 2045 entradas: 1929 archivos, 116 directorios y 0 submódulos. 1173 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `93cc68256bb8380f48610f078256a900617d9384967db1cbbe9bf7a0dbcff37b`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1534,6 +1534,10 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── audit.md
 │   │       │   │   ├── binfmt-misc-bpf.md
 │   │       │   │   ├── binfmt-misc.md
+│   │       │   │   ├── bluetooth-hci-operaciones.md
+│   │       │   │   ├── bluetooth-mgmt-configuracion.md
+│   │       │   │   ├── bluetooth-mgmt-contratos.md
+│   │       │   │   ├── bluetooth-smp-seguridad.md
 │   │       │   │   ├── bpf-af-xdp.md
 │   │       │   │   ├── bpf-arena-memoria.md
 │   │       │   │   ├── bpf-bpffs-autoridad.md
@@ -1606,6 +1610,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-027.json
 │   │       │   │   ├── lote-028.json
 │   │       │   │   ├── lote-029.json
+│   │       │   │   ├── lote-030.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── man-pages-lote-002.md
@@ -1635,6 +1640,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-027.md
 │   │       │   │   ├── man-pages-lote-028.md
 │   │       │   │   ├── man-pages-lote-029.md
+│   │       │   │   ├── man-pages-lote-030.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── memoria.md
 │   │       │   │   ├── montajes.md
@@ -2940,6 +2946,10 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [audit.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/audit.md)
 - [binfmt-misc-bpf.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/binfmt-misc-bpf.md)
 - [binfmt-misc.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/binfmt-misc.md)
+- [bluetooth-hci-operaciones.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/bluetooth-hci-operaciones.md)
+- [bluetooth-mgmt-configuracion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/bluetooth-mgmt-configuracion.md)
+- [bluetooth-mgmt-contratos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/bluetooth-mgmt-contratos.md)
+- [bluetooth-smp-seguridad.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/bluetooth-smp-seguridad.md)
 - [bpf-af-xdp.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/bpf-af-xdp.md)
 - [bpf-arena-memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/bpf-arena-memoria.md)
 - [bpf-bpffs-autoridad.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/bpf-bpffs-autoridad.md)
@@ -3012,6 +3022,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-027.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-027.md)
 - [man-pages-lote-028.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-028.md)
 - [man-pages-lote-029.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-029.md)
+- [man-pages-lote-030.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-030.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memoria.md)
 - [montajes.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/montajes.md)

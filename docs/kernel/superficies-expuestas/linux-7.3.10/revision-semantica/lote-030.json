@@ -1,0 +1,1107 @@
+{
+  "lote": "030",
+  "fecha": "2026-12-28",
+  "base": {
+    "version": "6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+  },
+  "destino": {
+    "version": "7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "estado": "cotejo-estatico-focalizado",
+  "base_maGNUx": "5ded22cbb0e2146ee6ada950d9db11ccaf00e8a0",
+  "recuperacion": {
+    "rama": "recuperacion/T-002-lote-030",
+    "estado_checkpoint": "antecedente histórico de recuperación, no contabilizable ni dependencia vigente",
+    "procedimiento": "fijación inicial, adquisición y reutilización, análisis incremental A–E/A–J/A–N/A–S, rectificación no contabilizable, integración provisional y auditoría del árbol limpio antes de publicación",
+    "politica_cierre": "retirar rama tras confirmar publicación y ausencia de evidencia exclusiva; si el conector no permite borrado, comunicar retirada pendiente."
+  },
+  "fuentes": [
+    {
+      "path": "arch/x86/include/asm/uaccess.h",
+      "base_blob": "269879b9323bd0ab131cc0e003a1be6a1f6e5d84",
+      "target_blob": "3a0dd3c2b233e4dbcf134d3ad0e469a3dcc2f09e",
+      "base_sha256": "d2750acb42056d0f7f4e911deac5810e85ef905f2645a4b12891ea0385a65d31",
+      "target_sha256": "1ebd96b364c9d61e2521d506217afb37943b8136f1ba3f4e15b1e5260b4df7aa",
+      "scope": "fuente adicional de contrato/cribado focalizado"
+    },
+    {
+      "path": "include/net/bluetooth/bluetooth.h",
+      "base_blob": "737554de0b662d8462e3ba4887681f926865a674",
+      "target_blob": "cd918924456668f7e589b0be50d0bc1c85870de0",
+      "base_sha256": "d694e258351ba8ac8db41270cffba585a5705442dabd257c22100c5b2e7129b5",
+      "target_sha256": "86380ca5ef0f85b4a0fa7ac0a1879616cd40d500e470caa279badcecba31e401",
+      "scope": "evidencia de fuente reutilizada de lote 029 para contratos nuevos, no nueva adquisición"
+    },
+    {
+      "path": "include/net/bluetooth/hci.h",
+      "base_blob": "87b3f99e6ebf1648820ec7a580b81db60d2346b2",
+      "target_blob": "25b541acef48e8e32760efc78e15f0e69f7a5ab3",
+      "base_sha256": "e30db0aa52226344ebd087df8882da691b2b518f8383883e9f253449afad8707",
+      "target_sha256": "556b6549f5662b74961699b890eb7066e6e9c8512d073b7a52ef5e7af8b58a9d",
+      "scope": "evidencia de fuente reutilizada de lote 029 para contratos nuevos, no nueva adquisición"
+    },
+    {
+      "path": "include/net/bluetooth/hci_core.h",
+      "base_blob": "d244fd50345ece73aabf8477039061d0835cc01f",
+      "target_blob": "6f9baac86bbe79befd1058b69c01ea317658d48e",
+      "base_sha256": "b2db104ceac4d5ae5018cdba6cf26ab7faa09de591898d783c30ac17d1b1eb2b",
+      "target_sha256": "a0ad3146af88726ed0cbf5dcb29c60038ac5542cdcb32ba27872cbec9f625734",
+      "scope": "evidencia de fuente reutilizada de lote 029 para contratos nuevos, no nueva adquisición"
+    },
+    {
+      "path": "include/net/bluetooth/hci_mon.h",
+      "base_blob": "bbd752494ef9149d9280ee86b581b4cdd90f999c",
+      "target_blob": "4b2a0af4ed58b417a57ddb506f5fffa2f1fe589a",
+      "base_sha256": "8a1091f7fb3446cf1ace7e8f323be38a1e95a2720c7bce2ddb900fa7c1275eb3",
+      "target_sha256": "e9845d672a6551d305374af8c7e7b9f2b2e11153846b16d38449a20189445999",
+      "scope": "fuente adicional de contrato/cribado focalizado"
+    },
+    {
+      "path": "include/net/bluetooth/hci_sock.h",
+      "base_blob": "13e8cd4414a11791b91a3c5aac9410108d13174d",
+      "target_blob": "16f150b861be662ee1f109fb2415a0b7194c6fd9",
+      "base_sha256": "711468dbe5bd3a0f64a16e7a8fab0fc360748214e15b3c6c30b4b4e2fd85bd7e",
+      "target_sha256": "4f87044650776a018a10ed2e1771e033943d0c557aec11d2f78ac2695a91112b",
+      "scope": "evidencia de fuente reutilizada de lote 029 para contratos nuevos, no nueva adquisición"
+    },
+    {
+      "path": "include/net/bluetooth/hci_sync.h",
+      "base_blob": "d6552b5790872c506472a8e921198f39ae2e5e95",
+      "target_blob": "26333d27bd96b5211844d807b38eec7b4bc3f2da",
+      "base_sha256": "6b399b5c8b8dff183d0fbaf5052171819a6eced353afb043e5476d5636845a24",
+      "target_sha256": "e0bba302b3d2241c1471b0045dd483a72eba416ef11ca1a69439e67dea9fa71d",
+      "scope": "fuente adicional de contrato/cribado focalizado"
+    },
+    {
+      "path": "include/net/bluetooth/mgmt.h",
+      "base_blob": "8234915854b682c0d5ae2c1dfde24d93fcef4c20",
+      "target_blob": "b02e915bb44cd800b4945cfaa908bccd5311f9dc",
+      "base_sha256": "a6a46b3d674a194e03edc19fcb8841d34fafa2ce47b75470c7b29a530dab034e",
+      "target_sha256": "00f3483a15ec8a8a030eb95bced7b1ee51cd17df74e0e94090e8c316fdf351a8",
+      "scope": "evidencia de fuente reutilizada de lote 029 para contratos nuevos, no nueva adquisición"
+    },
+    {
+      "path": "net/bluetooth/Kconfig",
+      "base_blob": "86618afb855d3477403908ac6dc782147a3e6c41",
+      "target_blob": "1cda01614efec4ab53aa1e3cc0dfab19e9ddb813",
+      "base_sha256": "54d7ec059a378cf101397f1df61aa04eef8780a56f290a0bd44f22dafdfa1af1",
+      "target_sha256": "cf49b6becb0a34174f5dcec2e69893e0438d29d7261d78f0e334e4b2004993ac",
+      "scope": "evidencia de fuente reutilizada de lote 029 para contratos nuevos, no nueva adquisición"
+    },
+    {
+      "path": "net/bluetooth/Makefile",
+      "base_blob": "a7eede7616d85623f5f09dedde769f29f251580c",
+      "target_blob": "b78ad98864d4f6083b4a8cff110ff9cccbbb4ef3",
+      "base_sha256": "073eda958778919894b44d59e277066d00bbb0ac59e13404028a0b1043a37831",
+      "target_sha256": "3be13bfc8239fcb18b16527934848881c779aa07e42b84638a2459be95d1b316",
+      "scope": "evidencia de fuente reutilizada de lote 029 para contratos nuevos, no nueva adquisición"
+    },
+    {
+      "path": "net/bluetooth/ecdh_helper.c",
+      "base_blob": "0efc93fdae8a4b275a702efcbc954312f652cb2d",
+      "target_blob": "1938e5559d886d301450b56015ac213b9bfb346f",
+      "base_sha256": "d9a7be2732aeced06539d7f9588202d6856fb6935288dcb454fd11e9a17e94ef",
+      "target_sha256": "27a83dfd25206b40518d70272c964b17344b3e70e50c23e6e96c03a61d90b1c8",
+      "scope": "fuente adicional de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/bluetooth/ecdh_helper.h",
+      "base_blob": "830723971cf831057816145c19aaeb804de4aef7",
+      "target_blob": "9d787d3c87974be38e5c59bc8ad03c8f47f71797",
+      "base_sha256": "b2830536d03b4a88dc93ef1d8d8f95e7485306b4d99eb6da92dbc80479330e57",
+      "target_sha256": "83aa875bac281025cd55080b1f01d9d94be9ce31cf60323595d0b65af4227a44",
+      "scope": "fuente adicional de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/bluetooth/hci_conn.c",
+      "base_blob": "29e13da009505add58f2c4bcd1dcdfd60b34a274",
+      "target_blob": "54ef17b0764a0b4f8aad64cab6e03909d25bf47a",
+      "base_sha256": "546a5554a6a585aee1bd3ab01c53ff240f93d5ca4d5d8c5647bef5b4a2d1f1e4",
+      "target_sha256": "d894875339142dfd75a70ac11bd3103ddb902c1897057a026ef59edf5e975d9d",
+      "scope": "evidencia de fuente reutilizada de lote 029 para contratos nuevos, no nueva adquisición"
+    },
+    {
+      "path": "net/bluetooth/hci_core.c",
+      "base_blob": "54a8942a022ecc78928402fd1c506ea64638b0a9",
+      "target_blob": "ac18c32de4ed19aa31867dd53fcb60be40a8df0a",
+      "base_sha256": "bb2c4c499306b17dbeb558c65771cf97f1e76780d12203514e115b236b14a0f3",
+      "target_sha256": "172aa5fd2fd89fbb0919bf628a1e3a8e7baf0d43cb9a3edee7e6a3d238c4f97c",
+      "scope": "evidencia de fuente reutilizada de lote 029 para contratos nuevos, no nueva adquisición"
+    },
+    {
+      "path": "net/bluetooth/hci_debugfs.c",
+      "base_blob": "807c9e0e212c9f0763104da793f305c4510706d8",
+      "target_blob": "1af68bfc2257ade1656cf48ddbe201f70e62c961",
+      "base_sha256": "3b1d1c04afcb6ca17c140ceda0a0311869a0d7dee542bce0d6d0da21a8ce74d4",
+      "target_sha256": "87318ebcadd87663ef1a570dd4a2b46c2b3d95a6237a81e154e0df8166e9b9bd",
+      "scope": "fuente adicional de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/bluetooth/hci_debugfs.h",
+      "base_blob": "9a8a7c93bb12a379d6b7b13f96f8fbabfe35a72e",
+      "target_blob": "92365cbc922a527afcdb28612ee2571d0c9950cf",
+      "base_sha256": "7b04cd79de8b5b31c0e1a52750fad154c083d23de1ce55badca743974ff4ae56",
+      "target_sha256": "d8171879a5c25e664adcb338a88a6eaecada16b9f989f71726b77291778c99c3",
+      "scope": "fuente adicional de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/bluetooth/hci_event.c",
+      "base_blob": "797b86f57c6db9ce714fd668773ec2ef239b1a9e",
+      "target_blob": "0b6473b1613b012ef1e1820458534f4d1992d92e",
+      "base_sha256": "03e465a00a28cce06ed1ba13fb53b822417489e5cd051b9e823a91e33311cb6e",
+      "target_sha256": "4a50c301477dc8defa866ce904ca9dcb2ae73792c068768746b107e8d7c36ab2",
+      "scope": "fuente adicional de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/bluetooth/hci_sock.c",
+      "base_blob": "42e9d9101f617f9d9c69741709e6d23a4ac7f673",
+      "target_blob": "81068b585764e8a6d55e82eb7d034b7afec28b15",
+      "base_sha256": "0dce50dfdc4823c1138c82b3a8bafd7b5aa5cf43e64fa8fbeddf7a72694a5047",
+      "target_sha256": "ae5a5a7274799e45dc835a16defb753f019aae525765a81e28f3bd1c9c1bb206",
+      "scope": "evidencia de fuente reutilizada de lote 029 para contratos nuevos, no nueva adquisición"
+    },
+    {
+      "path": "net/bluetooth/hci_sync.c",
+      "base_blob": "ba5add3292e3366db8b6be9e5ad4b087d8246c33",
+      "target_blob": "ad37a4a304cbec539d24e7afff24e5240c4f890b",
+      "base_sha256": "3ac3595c5ee5cf2a09b5fe8a2fb28caf6a37fcd0cd910470ee939cd16f8ece59",
+      "target_sha256": "eadbfeadb862010a7ec7d1da79996cd08101d6c02fe11d5606940fd52026251b",
+      "scope": "fuente adicional de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/bluetooth/mgmt.c",
+      "base_blob": "b16b70a3cab61ded4b36deff42e88cd88eb0ca33",
+      "target_blob": "2237f5063acaec433087821dcaeeb76a537a8fd5",
+      "base_sha256": "dab222953936b7f2ca1962192aa5726051c9f36462f34f76202c07f32d91e9ad",
+      "target_sha256": "dc9481d8aa322c7e9983270e0e1d0797803b5a6242cd7ff1662ce824addcc6a7",
+      "scope": "fuente adicional de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/bluetooth/mgmt_config.c",
+      "base_blob": "c4063d200c0a6e473e8a769289c1d546ccd3fc4a",
+      "target_blob": "1ed6a07abad04684f136463645f0e27e82cbd789",
+      "base_sha256": "5bd73f3abf9ef1be18360aea295de47b5835d281bf1ce0b4f75dcddf52539f0d",
+      "target_sha256": "0ca6f48744e02905089b1795e494ae152583f817335254ea8676b722b6d1116f",
+      "scope": "fuente adicional de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/bluetooth/mgmt_config.h",
+      "base_blob": "a4965f1078915889bfd8d673fbb3b66687356550",
+      "target_blob": "a4965f1078915889bfd8d673fbb3b66687356550",
+      "base_sha256": "65199868fe6d2a41bd2360014875305b94c6deeec46696e1cb7f2a0e66d4c189",
+      "target_sha256": "65199868fe6d2a41bd2360014875305b94c6deeec46696e1cb7f2a0e66d4c189",
+      "scope": "fuente adicional de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/bluetooth/mgmt_util.c",
+      "base_blob": "aa7b5585cb268b8d18626c6c38333198c16a28ef",
+      "target_blob": "d502e6b933e8116547379b55eb129cd4ad936701",
+      "base_sha256": "93546dfdcf29791ccdb62f1137834c9c4864df1fd9253f7465d3f1fb60e0601a",
+      "target_sha256": "87ae82bd4688a5d418d500a4f524542e282714b4d4f55af5b4b614581f4a4442",
+      "scope": "fuente adicional de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/bluetooth/mgmt_util.h",
+      "base_blob": "bcba8c9d895285751dc6a532c35d5b967f938188",
+      "target_blob": "20810cf06e81557705bc2bc7e25e2807451e04b0",
+      "base_sha256": "8c899a3481da674f264d91da2d30212c5ad738594b2d8a04df0fc6df2b9d764d",
+      "target_sha256": "489b1783146acf0abf1ed6658df2c89e923d31c4804f71e9fab84ba24568a80d",
+      "scope": "fuente adicional de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/bluetooth/smp.c",
+      "base_blob": "e4cdbb7df16a7507a71f41f633f3bae70b8d6a00",
+      "target_blob": "0d7eedcca13b6fa4108c5dd597e73b9b1201b171",
+      "base_sha256": "7af3f10777b7d1ce8ec49f38c475c48692c87bfe205d3b0ee655221d6d81daa7",
+      "target_sha256": "9f805facfb9bb710b4c3cc64d8c25e681ff11ff56820bfefbc3539ef153e7771",
+      "scope": "fuente adicional de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/bluetooth/smp.h",
+      "base_blob": "c5da53dfab04f2339f854c7797e79337ae23bd5f",
+      "target_blob": "c86c4638900782c30cb4194b9d83bedef7cb65bc",
+      "base_sha256": "65b9784c562a7393dac85ed1e9aff352ef46e8164ea1616d7c67f2382637ea6c",
+      "target_sha256": "a25f901c3332eb09676b88e05a5114bd4565733f375a2e8af59d1b9d7af9c01c",
+      "scope": "fuente adicional de contrato/cribado focalizado"
+    }
+  ],
+  "control_fuentes": {
+    "rutas": 16,
+    "rutas_pareadas": 16,
+    "rutas_unilaterales": 0,
+    "blobs_recuperados": 32,
+    "identicos": 1,
+    "modificados": 15,
+    "fuentes_comunes_reutilizadas": [
+      "include/net/bluetooth/bluetooth.h",
+      "include/net/bluetooth/hci.h",
+      "include/net/bluetooth/hci_core.h",
+      "include/net/bluetooth/hci_sock.h",
+      "include/net/bluetooth/mgmt.h",
+      "net/bluetooth/Kconfig",
+      "net/bluetooth/Makefile",
+      "net/bluetooth/hci_conn.c",
+      "net/bluetooth/hci_core.c",
+      "net/bluetooth/hci_sock.c"
+    ],
+    "blobs_comunes_reutilizados": 20,
+    "consultas_de_blob_fallidas": [],
+    "metodo": "Git SHA-1/SHA-256 recalculados de cada blob UTF-8; inventario directo de net/bluetooth e include/net/bluetooth reutilizado por revisiones exactas de 029; arch/x86/include/asm/uaccess.h verificadas por blob fijado. Las rutas comunes revalidadas localmente no se contabilizan como adquisición nueva. No se acredita cobertura recursiva ni exhaustiva."
+  },
+  "inventarios_de_directorios": [
+    {
+      "ruta": "net/bluetooth",
+      "entradas_base": 44,
+      "entradas_destino": 44,
+      "metodo": "Inventario directo fijado en lote 029; reutilizado en las mismas revisiones, no repetida consulta.",
+      "sha_por_entrada": [
+        {
+          "path": "net/bluetooth/6lowpan.c",
+          "base": "9515b82cda688ddfcb7f06d8267cb2f573935369",
+          "destino": "28e45ddfac5e3fdd3107c2c48025da020b487214",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/Kconfig",
+          "base": "86618afb855d3477403908ac6dc782147a3e6c41",
+          "destino": "1cda01614efec4ab53aa1e3cc0dfab19e9ddb813",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/Makefile",
+          "base": "a7eede7616d85623f5f09dedde769f29f251580c",
+          "destino": "b78ad98864d4f6083b4a8cff110ff9cccbbb4ef3",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/af_bluetooth.c",
+          "base": "6a72ddcd3d70429fe1399e046bb5644f2f7e38b8",
+          "destino": "411d66f24393dd493de4250332aaadc6d94ddd3a",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/aosp.c",
+          "base": "59025771af53ac86a35d9a365cffbd9fa5afe15f",
+          "destino": "59025771af53ac86a35d9a365cffbd9fa5afe15f",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/aosp.h",
+          "base": "2fd8886d51b26a9fbffa09a626c5cad501e8b781",
+          "destino": "2fd8886d51b26a9fbffa09a626c5cad501e8b781",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/bnep",
+          "base": "598e79c960408544d735a1dce44a7d8860420054",
+          "destino": "4c853e77986c1498acf1efc9d5b68b2d592d8375",
+          "tipo": "dir"
+        },
+        {
+          "path": "net/bluetooth/cmtp",
+          "base": "aef6b78c929fc3abc6b077cdc6b273d7a355f67e",
+          "destino": null,
+          "tipo": "dir"
+        },
+        {
+          "path": "net/bluetooth/coredump.c",
+          "base": "b15971ad78a8f0143bca9f22e614f9cd6f83b6bc",
+          "destino": "71fc8dab40047b25feddd5d4dfafbcef0dd178f0",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/ecdh_helper.c",
+          "base": "0efc93fdae8a4b275a702efcbc954312f652cb2d",
+          "destino": "1938e5559d886d301450b56015ac213b9bfb346f",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/ecdh_helper.h",
+          "base": "830723971cf831057816145c19aaeb804de4aef7",
+          "destino": "9d787d3c87974be38e5c59bc8ad03c8f47f71797",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/eir.c",
+          "base": "ee0136bfae40b5cda59a37dd7624e9fd308b3caf",
+          "destino": "ee0136bfae40b5cda59a37dd7624e9fd308b3caf",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/eir.h",
+          "base": "9372db83f912fae1e797fce043216ecfa789a113",
+          "destino": "9372db83f912fae1e797fce043216ecfa789a113",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/hci_codec.c",
+          "base": "7a7e813dcdda58f46a89a4806b09843b030502e5",
+          "destino": "7a7e813dcdda58f46a89a4806b09843b030502e5",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/hci_codec.h",
+          "base": "a2751930f1235e23f5b2c18061cc4a9aaa14a433",
+          "destino": "a2751930f1235e23f5b2c18061cc4a9aaa14a433",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/hci_conn.c",
+          "base": "29e13da009505add58f2c4bcd1dcdfd60b34a274",
+          "destino": "54ef17b0764a0b4f8aad64cab6e03909d25bf47a",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/hci_core.c",
+          "base": "54a8942a022ecc78928402fd1c506ea64638b0a9",
+          "destino": "ac18c32de4ed19aa31867dd53fcb60be40a8df0a",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/hci_debugfs.c",
+          "base": "807c9e0e212c9f0763104da793f305c4510706d8",
+          "destino": "1af68bfc2257ade1656cf48ddbe201f70e62c961",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/hci_debugfs.h",
+          "base": "9a8a7c93bb12a379d6b7b13f96f8fbabfe35a72e",
+          "destino": "92365cbc922a527afcdb28612ee2571d0c9950cf",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/hci_drv.c",
+          "base": "3dd2d8a006b9e60c861e395de838f484a5345533",
+          "destino": "3dd2d8a006b9e60c861e395de838f484a5345533",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/hci_event.c",
+          "base": "797b86f57c6db9ce714fd668773ec2ef239b1a9e",
+          "destino": "0b6473b1613b012ef1e1820458534f4d1992d92e",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/hci_h4.c",
+          "base": null,
+          "destino": "ae0224b36acebc54fb1b57f44880fc1ab84e52e2",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/hci_sock.c",
+          "base": "42e9d9101f617f9d9c69741709e6d23a4ac7f673",
+          "destino": "81068b585764e8a6d55e82eb7d034b7afec28b15",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/hci_sync.c",
+          "base": "ba5add3292e3366db8b6be9e5ad4b087d8246c33",
+          "destino": "ad37a4a304cbec539d24e7afff24e5240c4f890b",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/hci_sysfs.c",
+          "base": "c2065abf753e08792f0ab360e368b903b71ba80f",
+          "destino": "c2065abf753e08792f0ab360e368b903b71ba80f",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/hidp",
+          "base": "80b6a40d9de576c6d8c83213c55947d30be6479b",
+          "destino": "6fc9f660d346ae63c469cc7cb6062a102715a4e6",
+          "tipo": "dir"
+        },
+        {
+          "path": "net/bluetooth/iso.c",
+          "base": "228b3821d1d50d3d9d1daa9368b812d7afbdd2cd",
+          "destino": "06f1e7ba2cb1b422cd85679db2e2f124a420e462",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/l2cap_core.c",
+          "base": "eef49a65084b4db028700a1dbe3124a9e1f58ec6",
+          "destino": "94bf24f103bc92bb7b9a2472e48b4bef6a926d5d",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/l2cap_sock.c",
+          "base": "39580db38fec4642628115926abd732481631810",
+          "destino": "cb353703103003763d517d6dfc8cfa53d6e737a7",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/leds.c",
+          "base": "6e349704efe4713b30a32466081a43799bf9ddcb",
+          "destino": "6e349704efe4713b30a32466081a43799bf9ddcb",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/leds.h",
+          "base": "bb5e0920443635b593ec9eb068f6057966b3d0b6",
+          "destino": "bb5e0920443635b593ec9eb068f6057966b3d0b6",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/lib.c",
+          "base": "305044a8447833cd57d318ece6487ee838ee0c01",
+          "destino": "cea21a4c49a0255146def6f49bb5d36d1b4fd368",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/mgmt.c",
+          "base": "b16b70a3cab61ded4b36deff42e88cd88eb0ca33",
+          "destino": "2237f5063acaec433087821dcaeeb76a537a8fd5",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/mgmt_config.c",
+          "base": "c4063d200c0a6e473e8a769289c1d546ccd3fc4a",
+          "destino": "1ed6a07abad04684f136463645f0e27e82cbd789",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/mgmt_config.h",
+          "base": "a4965f1078915889bfd8d673fbb3b66687356550",
+          "destino": "a4965f1078915889bfd8d673fbb3b66687356550",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/mgmt_util.c",
+          "base": "aa7b5585cb268b8d18626c6c38333198c16a28ef",
+          "destino": "d502e6b933e8116547379b55eb129cd4ad936701",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/mgmt_util.h",
+          "base": "bcba8c9d895285751dc6a532c35d5b967f938188",
+          "destino": "20810cf06e81557705bc2bc7e25e2807451e04b0",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/msft.c",
+          "base": "1407225ac752002e7b7342b518aaf8d5567d290b",
+          "destino": "db7b40ab5fc16415aaa70ea2be50a286d154403a",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/msft.h",
+          "base": "fe538e9c91c0194db03c0dd32e664a4cd20d5d98",
+          "destino": "fe538e9c91c0194db03c0dd32e664a4cd20d5d98",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/rfcomm",
+          "base": "53f213faa69b07149a342c6ff1d4e07a2ca8cff6",
+          "destino": "b8328784d1e1dae56d946415dd4c99e7c33dd738",
+          "tipo": "dir"
+        },
+        {
+          "path": "net/bluetooth/sco.c",
+          "base": "40386023c4cfc9c23db411cfb9a6ebfb3e53cc34",
+          "destino": "8be48ca9f4c5b60b98a1422209abe3939f6a3eae",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/selftest.c",
+          "base": "6abf70c14f5988015ddedd5e3bd49615a6bfc5df",
+          "destino": "cdfc40e0016b4eb40f0cdd8e1ca132d1cdf1a44a",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/selftest.h",
+          "base": "2aa0a346a913e564417a0e0e776f138171e8bac7",
+          "destino": "34d684ee84fda3d46184c1cb6236efaa337bb114",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/smp.c",
+          "base": "e4cdbb7df16a7507a71f41f633f3bae70b8d6a00",
+          "destino": "0d7eedcca13b6fa4108c5dd597e73b9b1201b171",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/smp.h",
+          "base": "c5da53dfab04f2339f854c7797e79337ae23bd5f",
+          "destino": "c86c4638900782c30cb4194b9d83bedef7cb65bc",
+          "tipo": "file"
+        }
+      ]
+    },
+    {
+      "ruta": "include/net/bluetooth",
+      "entradas_base": 13,
+      "entradas_destino": 14,
+      "metodo": "Inventario directo fijado en lote 029; reutilizado en las mismas revisiones, no repetida consulta.",
+      "sha_por_entrada": [
+        {
+          "path": "include/net/bluetooth/bluetooth.h",
+          "base": "737554de0b662d8462e3ba4887681f926865a674",
+          "destino": "cd918924456668f7e589b0be50d0bc1c85870de0",
+          "tipo": "file"
+        },
+        {
+          "path": "include/net/bluetooth/coredump.h",
+          "base": "00c12c7ac042f00469202cffa7ee7706086d154c",
+          "destino": "acc1849f66c0fd1d02f901d445e24e971164fce5",
+          "tipo": "file"
+        },
+        {
+          "path": "include/net/bluetooth/hci.h",
+          "base": "87b3f99e6ebf1648820ec7a580b81db60d2346b2",
+          "destino": "25b541acef48e8e32760efc78e15f0e69f7a5ab3",
+          "tipo": "file"
+        },
+        {
+          "path": "include/net/bluetooth/hci_core.h",
+          "base": "d244fd50345ece73aabf8477039061d0835cc01f",
+          "destino": "6f9baac86bbe79befd1058b69c01ea317658d48e",
+          "tipo": "file"
+        },
+        {
+          "path": "include/net/bluetooth/hci_drv.h",
+          "base": "3fd6fdbdb02e8faedaefe6e6abf4f100b8753031",
+          "destino": "3fd6fdbdb02e8faedaefe6e6abf4f100b8753031",
+          "tipo": "file"
+        },
+        {
+          "path": "include/net/bluetooth/hci_h4.h",
+          "base": null,
+          "destino": "a37e7df8c9ce8d51f79c563c225028ffb4db147f",
+          "tipo": "file"
+        },
+        {
+          "path": "include/net/bluetooth/hci_mon.h",
+          "base": "bbd752494ef9149d9280ee86b581b4cdd90f999c",
+          "destino": "4b2a0af4ed58b417a57ddb506f5fffa2f1fe589a",
+          "tipo": "file"
+        },
+        {
+          "path": "include/net/bluetooth/hci_sock.h",
+          "base": "13e8cd4414a11791b91a3c5aac9410108d13174d",
+          "destino": "16f150b861be662ee1f109fb2415a0b7194c6fd9",
+          "tipo": "file"
+        },
+        {
+          "path": "include/net/bluetooth/hci_sync.h",
+          "base": "d6552b5790872c506472a8e921198f39ae2e5e95",
+          "destino": "26333d27bd96b5211844d807b38eec7b4bc3f2da",
+          "tipo": "file"
+        },
+        {
+          "path": "include/net/bluetooth/iso.h",
+          "base": "3f4fe8b78e1b21e79cc9875846139edb4c957608",
+          "destino": "3f4fe8b78e1b21e79cc9875846139edb4c957608",
+          "tipo": "file"
+        },
+        {
+          "path": "include/net/bluetooth/l2cap.h",
+          "base": "d56db97d45c5d7baf1ca8c789256d14f20fcb431",
+          "destino": "9dc7fc5b2a275e95bde437110835c50e31ac0c9d",
+          "tipo": "file"
+        },
+        {
+          "path": "include/net/bluetooth/mgmt.h",
+          "base": "8234915854b682c0d5ae2c1dfde24d93fcef4c20",
+          "destino": "b02e915bb44cd800b4945cfaa908bccd5311f9dc",
+          "tipo": "file"
+        },
+        {
+          "path": "include/net/bluetooth/rfcomm.h",
+          "base": "e8e82869b28129cc0e39b327610ef7aec69464cb",
+          "destino": "2e2cd873dd33226666de08d21d7431508791c3d5",
+          "tipo": "file"
+        },
+        {
+          "path": "include/net/bluetooth/sco.h",
+          "base": "f40ddb4264fc3c18fa59e86e24f9c2c1bc9b1522",
+          "destino": "214409527b35654a04966a3fe6f5283e5bb8a3e2",
+          "tipo": "file"
+        }
+      ]
+    }
+  ],
+  "contratos": [
+    {
+      "id": "L030-A",
+      "descripcion": "LOAD_CONN_SUBRATE: incorporación, despacho y autoridad",
+      "estado": "incorporacion-de-operacion-y-admision-confirmada",
+      "fuentes": [
+        "include/net/bluetooth/mgmt.h",
+        "net/bluetooth/mgmt.c",
+        "net/bluetooth/hci_sock.c",
+        "include/net/bluetooth/hci_core.h"
+      ],
+      "ficha": "bluetooth-mgmt-contratos.md"
+    },
+    {
+      "id": "L030-B",
+      "descripcion": "SCI: descubrimiento de capacidad y discrepancia de enumeración",
+      "estado": "discrepancia-de-descubrimiento-confirmada",
+      "fuentes": [
+        "include/net/bluetooth/mgmt.h",
+        "include/net/bluetooth/hci_core.h",
+        "include/net/bluetooth/hci.h",
+        "net/bluetooth/mgmt.c",
+        "net/bluetooth/hci_sock.c"
+      ],
+      "ficha": "bluetooth-mgmt-contratos.md"
+    },
+    {
+      "id": "L030-C",
+      "descripcion": "Carga de subrate, actualización asíncrona y notificación de resultado",
+      "estado": "incorporacion-de-parametros-y-evento-confirmada",
+      "fuentes": [
+        "net/bluetooth/mgmt.c",
+        "net/bluetooth/hci_sync.c",
+        "net/bluetooth/hci_event.c",
+        "include/net/bluetooth/hci.h",
+        "include/net/bluetooth/mgmt.h"
+      ],
+      "ficha": "bluetooth-mgmt-contratos.md"
+    },
+    {
+      "id": "L030-D",
+      "descripcion": "SECURITY_LEVEL_CHANGED: representación y destinatarios",
+      "estado": "incorporacion-de-evento-confirmada",
+      "fuentes": [
+        "include/net/bluetooth/mgmt.h",
+        "net/bluetooth/mgmt.c",
+        "net/bluetooth/mgmt_util.c",
+        "net/bluetooth/hci_event.c",
+        "include/net/bluetooth/hci_core.h"
+      ],
+      "ficha": "bluetooth-mgmt-contratos.md"
+    },
+    {
+      "id": "L030-E",
+      "descripcion": "Seguridad y desconexión: downgrade, razón y reset",
+      "estado": "cambio-de-estado-y-observacion-confirmado",
+      "fuentes": [
+        "net/bluetooth/hci_event.c",
+        "net/bluetooth/mgmt.c",
+        "net/bluetooth/hci_conn.c",
+        "include/net/bluetooth/hci_core.h"
+      ],
+      "ficha": "bluetooth-mgmt-contratos.md"
+    },
+    {
+      "id": "L030-F",
+      "descripcion": "Configuración por TLV: idle_timeout, page timeout y duración",
+      "estado": "cambio-de-parametros-y-validacion-confirmado",
+      "fuentes": [
+        "net/bluetooth/mgmt_config.c",
+        "net/bluetooth/mgmt_config.h",
+        "net/bluetooth/hci_sync.c",
+        "net/bluetooth/hci_conn.c",
+        "net/bluetooth/hci_debugfs.c"
+      ],
+      "ficha": "bluetooth-mgmt-configuracion.md"
+    },
+    {
+      "id": "L030-G",
+      "descripcion": "SET_DEVICE_FLAGS: materialización de parámetros LE ausentes",
+      "estado": "cambio-de-admision-y-efecto-confirmado",
+      "fuentes": [
+        "net/bluetooth/mgmt.c",
+        "net/bluetooth/hci_core.c",
+        "include/net/bluetooth/hci_core.h"
+      ],
+      "ficha": "bluetooth-mgmt-configuracion.md"
+    },
+    {
+      "id": "L030-H",
+      "descripcion": "ADD_ADVERTISING y ADD_EXT_ADV_DATA: identidad solicitada vs programada",
+      "estado": "cambio-de-identidad-y-programacion-confirmado",
+      "fuentes": [
+        "net/bluetooth/mgmt.c",
+        "net/bluetooth/hci_sync.c",
+        "net/bluetooth/hci_core.c",
+        "include/net/bluetooth/mgmt.h"
+      ],
+      "ficha": "bluetooth-mgmt-configuracion.md"
+    },
+    {
+      "id": "L030-I",
+      "descripcion": "MESH_SEND: unicidad de handle y admisión al apagar",
+      "estado": "cambio-de-identidad-y-admision-confirmado",
+      "fuentes": [
+        "net/bluetooth/mgmt_util.c",
+        "net/bluetooth/mgmt.c",
+        "include/net/bluetooth/mgmt.h",
+        "net/bluetooth/hci_sync.c"
+      ],
+      "ficha": "bluetooth-mgmt-configuracion.md"
+    },
+    {
+      "id": "L030-J",
+      "descripcion": "Mesh: cancelación, vida útil de transmisión y apagado",
+      "estado": "cambio-de-ciclo-de-vida-confirmado",
+      "fuentes": [
+        "net/bluetooth/mgmt.c",
+        "net/bluetooth/mgmt_util.c",
+        "net/bluetooth/hci_sync.c",
+        "net/bluetooth/hci_core.c"
+      ],
+      "ficha": "bluetooth-mgmt-configuracion.md"
+    },
+    {
+      "id": "L030-K",
+      "descripcion": "BT_PHY: rutas de comando HCI y confirmación de estado",
+      "estado": "cambio-de-entrega-y-observacion-confirmado",
+      "fuentes": [
+        "net/bluetooth/hci_sync.c",
+        "net/bluetooth/hci_event.c",
+        "net/bluetooth/hci_conn.c",
+        "include/net/bluetooth/hci.h",
+        "include/net/bluetooth/hci_sync.h"
+      ],
+      "ficha": "bluetooth-hci-operaciones.md"
+    },
+    {
+      "id": "L030-L",
+      "descripcion": "PAST: capacidad de emisor y trabajo diferido según rol",
+      "estado": "incorporacion-de-ruta-hci-confirmada",
+      "fuentes": [
+        "net/bluetooth/hci_sync.c",
+        "net/bluetooth/hci_conn.c",
+        "include/net/bluetooth/hci.h",
+        "include/net/bluetooth/hci_sync.h"
+      ],
+      "ficha": "bluetooth-hci-operaciones.md"
+    },
+    {
+      "id": "L030-M",
+      "descripcion": "Lectura de características LE extendidas y tiempo de vida durante consulta",
+      "estado": "cambio-de-capacidad-y-ruta-de-confirmacion-confirmado",
+      "fuentes": [
+        "net/bluetooth/hci_sync.c",
+        "net/bluetooth/hci_event.c",
+        "net/bluetooth/hci_conn.c",
+        "include/net/bluetooth/hci.h",
+        "include/net/bluetooth/hci_core.h"
+      ],
+      "ficha": "bluetooth-hci-operaciones.md"
+    },
+    {
+      "id": "L030-N",
+      "descripcion": "debugfs HCI: petición de estado explícita y modo DUT",
+      "estado": "cambio-de-sincronizacion-y-estado-confirmado",
+      "fuentes": [
+        "net/bluetooth/hci_debugfs.c",
+        "net/bluetooth/hci_debugfs.h",
+        "net/bluetooth/hci_sync.c",
+        "include/net/bluetooth/hci_core.h"
+      ],
+      "ficha": "bluetooth-hci-operaciones.md"
+    },
+    {
+      "id": "L030-O",
+      "descripcion": "SMP: cambio de proveedor AES/CMAC y disponibilidad",
+      "estado": "cambio-de-proveedor-y-rutas-de-error-confirmado",
+      "fuentes": [
+        "net/bluetooth/Kconfig",
+        "net/bluetooth/smp.c",
+        "net/bluetooth/smp.h",
+        "net/bluetooth/ecdh_helper.c"
+      ],
+      "ficha": "bluetooth-smp-seguridad.md"
+    },
+    {
+      "id": "L030-P",
+      "descripcion": "Negociación de tamaño mínimo de clave LE",
+      "estado": "cambio-de-validacion-confirmado",
+      "fuentes": [
+        "net/bluetooth/smp.c",
+        "net/bluetooth/hci_debugfs.c",
+        "net/bluetooth/hci_core.c",
+        "net/bluetooth/smp.h"
+      ],
+      "ficha": "bluetooth-smp-seguridad.md"
+    },
+    {
+      "id": "L030-Q",
+      "descripcion": "Comparación de clave pública y disponibilidad de OOB",
+      "estado": "cambio-de-validacion-y-orden-confirmado",
+      "fuentes": [
+        "net/bluetooth/smp.c",
+        "net/bluetooth/smp.h",
+        "net/bluetooth/ecdh_helper.c",
+        "net/bluetooth/hci_event.c"
+      ],
+      "ficha": "bluetooth-smp-seguridad.md"
+    },
+    {
+      "id": "L030-R",
+      "descripcion": "Reutilización de LTK y vida útil durante consulta",
+      "estado": "cambio-de-vida-util-confirmado",
+      "fuentes": [
+        "net/bluetooth/smp.c",
+        "net/bluetooth/hci_core.c",
+        "net/bluetooth/hci_conn.c",
+        "include/net/bluetooth/hci_core.h"
+      ],
+      "ficha": "bluetooth-smp-seguridad.md"
+    },
+    {
+      "id": "L030-S",
+      "descripcion": "SMP BR/EDR: ciclo de registro con controlador apagado",
+      "estado": "cambio-de-admision-y-ciclo-de-vida-confirmado",
+      "fuentes": [
+        "net/bluetooth/smp.c",
+        "net/bluetooth/hci_debugfs.c",
+        "net/bluetooth/hci_core.c",
+        "include/net/bluetooth/hci_core.h"
+      ],
+      "ficha": "bluetooth-smp-seguridad.md"
+    }
+  ],
+  "rectificacion_no_contabilizable": {
+    "contrato_previo": "L029-B",
+    "ficha": "sockets-bluetooth-control.md",
+    "evidencia": "bluetooth-hci-operaciones.md",
+    "fuentes": [
+      "net/bluetooth/hci_sock.c",
+      "arch/x86/include/asm/uaccess.h"
+    ],
+    "descripcion": "En x86 base put_user(opt,optval) escribe un byte porque optval es char __user *; destino copia sizeof(int) (cuatro bytes) mediante iterador. No se recontabiliza contrato; preservar manifiesto histórico 029 y registrar corrección explícita."
+  },
+  "man_pages": {
+    "manifiesto_previo_sha256": "cf108b92b2f47a050c5c7d3046b663918005db1d2d2b8bc255c2f0155b6784df",
+    "archivos_sha256_registrados_previamente": {
+      "6.20": "180f0d16a2142dd9671760ac0afeadcc25e861f695eb420293e1206a87ca083f",
+      "6.21": "074b40760c7cf9ad5c8c26e92616435d433870a5d78cbaf6269aeea11b833aa6"
+    },
+    "tarballs_revalidados_en_lote": false,
+    "firma_verificada": false,
+    "originales_seleccionados": 10,
+    "originales_base_verificados_localmente": 0,
+    "originales_comunes_reutilizados": 10,
+    "identicos_cribado_previo": 4,
+    "normalizados_identicos_cribado_previo": 5,
+    "residuos_contenido_cribado_previo": 1,
+    "paginas": [
+      {
+        "path": "man/man2/bind.2",
+        "translation": "bind.md",
+        "old_sha256": "abeb928055d935a0913d14cd196f644cced1804482ccf5f703144754de4e7f01",
+        "new_sha256": "35d197fc49544275cd496ff8e422acafea9bd943c9b188b6c5b3db6aa99e4e10",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft",
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later",
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": true,
+          "attribution_changed": false,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto",
+        "estado_lote_030": "evidencia de 018 reutilizada también en 029; huellas coincidentes con manifiesto general"
+      },
+      {
+        "path": "man/man2/connect.2",
+        "translation": "connect.md",
+        "old_sha256": "e7d84d39d3e0ff5bd779e3e86431f3110023cf8bce118a6915e3055ad7704c07",
+        "new_sha256": "4a25af0a7ae6823867080ff7f3899ad3cfc03fe25ed480e319e5c685a69ec0fd",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft",
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later",
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": true,
+          "attribution_changed": false,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto",
+        "estado_lote_030": "evidencia de 018 reutilizada también en 029; huellas coincidentes con manifiesto general"
+      },
+      {
+        "path": "man/man2/getsockopt.2",
+        "translation": "getsockopt.md",
+        "old_sha256": "14a25b55a4b98e08908042ac026e2885d30c5ccc7a072dbf19fd1d154b217b77",
+        "new_sha256": "f526940bdc76883822984cbe5cc14a0c2e3485419c6de0dfbf4b6e35284384ce",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto",
+        "estado_lote_030": "evidencia de 018 reutilizada también en 029; huellas coincidentes con manifiesto general"
+      },
+      {
+        "path": "man/man2/ioctl.2",
+        "translation": "ioctl.md",
+        "old_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "new_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto",
+        "estado_lote_030": "evidencia de 018 reutilizada también en 029; huellas coincidentes con manifiesto general"
+      },
+      {
+        "path": "man/man2/poll.2",
+        "translation": "poll.md",
+        "old_sha256": "5b25095965996ebe6d115af4d4086892bd1774a0dc3215fa223630359b081b57",
+        "new_sha256": "d6e65ced5ca8dbdb41b1ee0cb546b3821993913dcbc7213fc32bfe2c0040863f",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto",
+        "estado_lote_030": "evidencia de 018 reutilizada también en 029; huellas coincidentes con manifiesto general"
+      },
+      {
+        "path": "man/man2/recv.2",
+        "translation": "recv.md",
+        "old_sha256": "84ce49863514a05a9ef076b50bb1f2fefb878c7757e4688c21b458a41ab9593f",
+        "new_sha256": "808c11ae2737f4603ee488d9c3cee24da043d3b5727d293a27af2358563d3d65",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto",
+        "estado_lote_030": "evidencia de 018 reutilizada también en 029; huellas coincidentes con manifiesto general"
+      },
+      {
+        "path": "man/man2/send.2",
+        "translation": "send.md",
+        "old_sha256": "e94809fae5e60c5cf288b232ab3f76c64b1beb920b5fd55d444ea74e270ec508",
+        "new_sha256": "93c10d96586648f6984a883bb9adb15289eb52d394ca6cd5bbac2a11770a92ee",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto",
+        "estado_lote_030": "evidencia de 018 reutilizada también en 029; huellas coincidentes con manifiesto general"
+      },
+      {
+        "path": "man/man2/shutdown.2",
+        "translation": "shutdown.md",
+        "old_sha256": "4f119617fd5e3b2d734189fc977baba4f289f74a19ae8031712311ff9d011dfa",
+        "new_sha256": "4f119617fd5e3b2d734189fc977baba4f289f74a19ae8031712311ff9d011dfa",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto",
+        "estado_lote_030": "evidencia de 018 reutilizada también en 029; huellas coincidentes con manifiesto general"
+      },
+      {
+        "path": "man/man2/socket.2",
+        "translation": "socket.md",
+        "old_sha256": "24c3e05fe0d95a1079e47df7d2a5f777335f0418cc0b0ee507f6772e50108f54",
+        "new_sha256": "24c3e05fe0d95a1079e47df7d2a5f777335f0418cc0b0ee507f6772e50108f54",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto",
+        "estado_lote_030": "evidencia de 018 reutilizada también en 029; huellas coincidentes con manifiesto general"
+      },
+      {
+        "path": "man/man2/socketcall.2",
+        "translation": "socketcall.md",
+        "old_sha256": "54fe50bd90962c1e66eff7c97e853f950dca9274ab2961efe170e78a18073303",
+        "new_sha256": "54fe50bd90962c1e66eff7c97e853f950dca9274ab2961efe170e78a18073303",
+        "status": "identical",
+        "new_license": "GPL-2.0-or-later",
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto",
+        "estado_lote_030": "evidencia de 018 reutilizada también en 029; huellas coincidentes con manifiesto general"
+      }
+    ],
+    "complementarias_reutilizadas_fuera_501": [
+      {
+        "path": "man/man7/netlink.7",
+        "old_sha256": "793e11f12da410152a387abb28349a38db8f8d500494bfdd4eaf0c638aefb8df",
+        "new_sha256": "fdbe6e2f3431c9d4e2d985bc4834e32a685952616cef1c923dc03e1da0c3ef70",
+        "status": "changed",
+        "scope": "fuera de selección 501; presencia y bytes, no revisión textual integral"
+      },
+      {
+        "path": "man/man7/socket.7",
+        "old_sha256": "fe1706001b00b1b2e0cf5bb49ce563bdee49a8d5350970cd3a228f9b2f600ecb",
+        "new_sha256": "c379f32f79a0527613247086ca855de0fc1063702ef8c34a8b04f8b7f7774025",
+        "status": "changed",
+        "scope": "fuera de selección 501; presencia y bytes, no revisión textual integral"
+      }
+    ],
+    "pendiente": "L030-T: conservar L029-T y anteriores, tarballs/firma, revisión textual de bind.2, complementarias (específicas HCI, Management, SMP si existen) y avisos/licencias/traducción; no cambiar selección 501."
+  },
+  "incertidumbres_abiertas": [
+    "L030-A–C: autoridad y compat, discrepancia de descubrimiento READ_COMMANDS, SCI, éxito parcial de carga y resultado asíncrono.",
+    "L030-D–E: destinatarios, nivel/tipo, orden de eventos, errores y desconexión, seguridad efectiva y controladores.",
+    "L030-F–J: rangos y autoridad de configuración, creación de parámetros, identidad, Mesh handles y carreras, anuncios y hardware.",
+    "L030-K–N: HCI comandos, correlación de handle, PHY/PAST, features, debugfs y autoridad, hardware y ensayos.",
+    "L030-O–S: proveedor AES/CMAC, ECDH, claves, OOB, RCU, registro BR/EDR, autoensayos sin ejecutar, perfiles de seguridad y validación por controlador/par.",
+    "L030-T: cruce textual y firma, complementarias, revisión humana integral; rectificación L029-B pendiente ejecución y compat de anchura/optlen.",
+    "Conservar L029-A–R/T, HCI/Management restantes, SMP y otros proveedores, BNEP/HIDP/6LoWPAN/NFC; L028-A–R/T, FIPS/Kconfig, KUnit y otros; L027-A–T, SCTP restante, L026-C/D, H/I, R/T, L025-D/E/T e I/O, L024-E/H y compat Q/R, BPF/verificador/JIT, TC/offloads, L020-H, TCP_INFO compat, dispositivos/FS, URING_CMD, MM/VFS, epoll y otros."
+  ],
+  "limites": [
+    "Cotejo estático localizado, no ejecución, compat certificada ni prueba de autoridad, claves, hardware o rendimiento.",
+    "No se acredita totalidad de HCI (incluidos drivers, monitor, timestamping, quirks y transportes), Management, SMP, proveedores criptográficos. BNEP/HIDP/6LoWPAN y NFC restante preservados.",
+    "No cambiar T-001/GCC-R01, semilla, ni asignar anillos; no porcentaje semántico por rutas, no repetir man-pages acreditadas."
+  ],
+  "siguiente": "031: continuar proveedores Bluetooth BNEP/HIDP/6LoWPAN y NFC restantes, acotar según evidencia y conservar HCI/Management/SMP pendientes y anteriores; aplicar protocolo."
+}
