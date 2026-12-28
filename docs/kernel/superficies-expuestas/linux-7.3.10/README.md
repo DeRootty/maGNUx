@@ -73,6 +73,8 @@
 
 - Lote 026: [AF_ALG política](revision-semantica/sockets-af-alg-politica.md), [AF_ALG operaciones](revision-semantica/sockets-af-alg-operaciones.md), [RDS control](revision-semantica/sockets-rds-control.md), [RDS multipath](revision-semantica/sockets-rds-multipath.md), [RDS RDMA y pruebas](revision-semantica/sockets-rds-rdma.md), [Cruce con man-pages](revision-semantica/man-pages-lote-026.md). AF_ALG incorpora restricción y filtros de proveedor; RDS cambia consulta de información, coordinación de rutas y extensiones internas. Pruebas y revisión integral pendientes.
 
+- Lote 027: [SCTP autenticación](revision-semantica/sockets-sctp-auth.md), [SCTP ciclo de vida](revision-semantica/sockets-sctp-ciclo.md), [MPTCP gestión](revision-semantica/sockets-mptcp-gestion.md), [MPTCP datos](revision-semantica/sockets-mptcp-datos.md), [MPTCP ciclo de vida](revision-semantica/sockets-mptcp-ciclo.md), [Cruce con man-pages](revision-semantica/man-pages-lote-027.md). SCTP modifica validación y ciclo de asociación; MPTCP modifica límites, información, visibilidad diagnóstica, splice y tratamiento de datos. Pruebas y revisión integral pendientes.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.

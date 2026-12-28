@@ -150,6 +150,10 @@ Clasificación preliminar de los pasajes que no se igualan tras el cribado. No s
 
 [Cruce localizado](revision-semantica/man-pages-lote-026.md): 17 originales históricos 6.20 revalidados; destino según cribado previo, tarballs no accesibles, L026-T pendiente. userspace-if.rst y nuevo crypto.rst documentan restricción AF_ALG; rds.rst conserva hash mientras cambia la implementación. No se atribuye error de traducción ni equivalencia integral; originales y traducciones intactos.
 
+## Adenda: SCTP y MPTCP (lote 027)
+
+[Cruce localizado](revision-semantica/man-pages-lote-027.md): 19 originales históricos 6.20 revalidados; destino según cribado previo, tarballs no accesibles, L027-T pendiente. sctp.rst y mptcp.rst conservan hash; mptcp-sysctl.rst incorpora control de timestamps en ADD_ADDR. No se atribuye error de traducción ni equivalencia integral; originales y traducciones intactos.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../README.md)
