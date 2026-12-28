@@ -77,6 +77,8 @@
 
 - Lote 028: [AF_RXRPC: consultas, seguridad y transporte](revision-semantica/sockets-rxrpc.md), [AF_LLC: conexión y opciones](revision-semantica/sockets-llc.md), [IEEE 802.15.4: autoridad e identidad](revision-semantica/sockets-ieee802154.md), [Cruce con man-pages](revision-semantica/man-pages-lote-028.md). RXKAD/FIPS y proveedor criptográfico, cambios de retorno y copia, autoridad y namespace, seguridad y asociación WPAN. [Evidencia](revision-semantica/lote-028.json). L028-A–R/T, ejecución y revisión integral pendientes.
 
+- Lote 029: [Bluetooth control y PHY](revision-semantica/sockets-bluetooth-control.md), [L2CAP](revision-semantica/sockets-bluetooth-l2cap.md), [ISO/SCO/RFCOMM y TTY](revision-semantica/sockets-bluetooth-iso-rfcomm.md), [NFC](revision-semantica/sockets-nfc.md), [Cruce con man-pages](revision-semantica/man-pages-lote-029.md). Retirada CMTP, opciones, señalización, identidad, rebind y vida útil; cambios localizados de NFC. [Evidencia](revision-semantica/lote-029.json). L029-A–R/T, HCI/Management y proveedores restantes, ejecución y revisión integral pendientes.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.

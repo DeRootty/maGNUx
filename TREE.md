@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2033 entradas: 1917 archivos, 116 directorios y 0 submódulos. 1163 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `4de1d2cc7dceeaa69a5c396c3da676bd61d02a890b7347cb5ac091841c642650`.
+**Inventario generado de las rutas versionadas.** 2039 entradas: 1923 archivos, 116 directorios y 0 submódulos. 1168 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `1c3eb63d71a78071aea7ec7b1d60a420a4c4517e30f4a0f4be57abff8ec4b5c6`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1605,6 +1605,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-026.json
 │   │       │   │   ├── lote-027.json
 │   │       │   │   ├── lote-028.json
+│   │       │   │   ├── lote-029.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── man-pages-lote-002.md
@@ -1633,6 +1634,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-026.md
 │   │       │   │   ├── man-pages-lote-027.md
 │   │       │   │   ├── man-pages-lote-028.md
+│   │       │   │   ├── man-pages-lote-029.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── memoria.md
 │   │       │   │   ├── montajes.md
@@ -1671,6 +1673,9 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── seccomp.md
 │   │       │   │   ├── sockets-af-alg-operaciones.md
 │   │       │   │   ├── sockets-af-alg-politica.md
+│   │       │   │   ├── sockets-bluetooth-control.md
+│   │       │   │   ├── sockets-bluetooth-iso-rfcomm.md
+│   │       │   │   ├── sockets-bluetooth-l2cap.md
 │   │       │   │   ├── sockets-despacho.md
 │   │       │   │   ├── sockets-familias-ip.md
 │   │       │   │   ├── sockets-ieee802154.md
@@ -1679,6 +1684,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── sockets-mptcp-datos.md
 │   │       │   │   ├── sockets-mptcp-gestion.md
 │   │       │   │   ├── sockets-netlink.md
+│   │       │   │   ├── sockets-nfc.md
 │   │       │   │   ├── sockets-packet-can.md
 │   │       │   │   ├── sockets-rds-control.md
 │   │       │   │   ├── sockets-rds-multipath.md
@@ -3005,6 +3011,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-026.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-026.md)
 - [man-pages-lote-027.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-027.md)
 - [man-pages-lote-028.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-028.md)
+- [man-pages-lote-029.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-029.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memoria.md)
 - [montajes.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/montajes.md)
@@ -3043,6 +3050,9 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [seccomp.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/seccomp.md)
 - [sockets-af-alg-operaciones.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-af-alg-operaciones.md)
 - [sockets-af-alg-politica.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-af-alg-politica.md)
+- [sockets-bluetooth-control.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-bluetooth-control.md)
+- [sockets-bluetooth-iso-rfcomm.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-bluetooth-iso-rfcomm.md)
+- [sockets-bluetooth-l2cap.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-bluetooth-l2cap.md)
 - [sockets-despacho.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-despacho.md)
 - [sockets-familias-ip.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-familias-ip.md)
 - [sockets-ieee802154.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-ieee802154.md)
@@ -3051,6 +3061,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [sockets-mptcp-datos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-mptcp-datos.md)
 - [sockets-mptcp-gestion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-mptcp-gestion.md)
 - [sockets-netlink.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-netlink.md)
+- [sockets-nfc.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-nfc.md)
 - [sockets-packet-can.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-packet-can.md)
 - [sockets-rds-control.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-rds-control.md)
 - [sockets-rds-multipath.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-rds-multipath.md)
