@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2051 entradas: 1935 archivos, 116 directorios y 0 submódulos. 1178 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `cccc18eef5a2c211e873256de4e23f5ca45c44ed6de85a4c0895264f09d30501`.
+**Inventario generado de las rutas versionadas.** 2057 entradas: 1941 archivos, 116 directorios y 0 submódulos. 1183 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `af8801df6a1ce94254d5da1289ef5f244300432e8fb37e5c275f1770235a2ed9`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1614,6 +1614,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-029.json
 │   │       │   │   ├── lote-030.json
 │   │       │   │   ├── lote-031.json
+│   │       │   │   ├── lote-032.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── man-pages-lote-002.md
@@ -1645,6 +1646,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-029.md
 │   │       │   │   ├── man-pages-lote-030.md
 │   │       │   │   ├── man-pages-lote-031.md
+│   │       │   │   ├── man-pages-lote-032.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── memoria.md
 │   │       │   │   ├── montajes.md
@@ -1692,6 +1694,8 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── sockets-familias-ip.md
 │   │       │   │   ├── sockets-ieee802154.md
 │   │       │   │   ├── sockets-llc.md
+│   │       │   │   ├── sockets-mctp-control.md
+│   │       │   │   ├── sockets-mctp-rutas.md
 │   │       │   │   ├── sockets-mptcp-ciclo.md
 │   │       │   │   ├── sockets-mptcp-datos.md
 │   │       │   │   ├── sockets-mptcp-gestion.md
@@ -1704,6 +1708,8 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── sockets-rxrpc.md
 │   │       │   │   ├── sockets-sctp-auth.md
 │   │       │   │   ├── sockets-sctp-ciclo.md
+│   │       │   │   ├── sockets-smc-negociacion.md
+│   │       │   │   ├── sockets-smc-recursos.md
 │   │       │   │   ├── sockets-tcp-recursos.md
 │   │       │   │   ├── sockets-tipc-proveedores.md
 │   │       │   │   ├── sockets-tipc.md
@@ -3032,6 +3038,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-029.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-029.md)
 - [man-pages-lote-030.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-030.md)
 - [man-pages-lote-031.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-031.md)
+- [man-pages-lote-032.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-032.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memoria.md)
 - [montajes.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/montajes.md)
@@ -3079,6 +3086,8 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [sockets-familias-ip.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-familias-ip.md)
 - [sockets-ieee802154.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-ieee802154.md)
 - [sockets-llc.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-llc.md)
+- [sockets-mctp-control.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-mctp-control.md)
+- [sockets-mctp-rutas.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-mctp-rutas.md)
 - [sockets-mptcp-ciclo.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-mptcp-ciclo.md)
 - [sockets-mptcp-datos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-mptcp-datos.md)
 - [sockets-mptcp-gestion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-mptcp-gestion.md)
@@ -3091,6 +3100,8 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [sockets-rxrpc.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-rxrpc.md)
 - [sockets-sctp-auth.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-sctp-auth.md)
 - [sockets-sctp-ciclo.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-sctp-ciclo.md)
+- [sockets-smc-negociacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-smc-negociacion.md)
+- [sockets-smc-recursos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-smc-recursos.md)
 - [sockets-tcp-recursos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-tcp-recursos.md)
 - [sockets-tipc-proveedores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-tipc-proveedores.md)
 - [sockets-tipc.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-tipc.md)

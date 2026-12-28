@@ -83,6 +83,8 @@
 
 - Lote 031: [BNEP/HIDP](revision-semantica/bluetooth-bnep-hidp.md), [Bluetooth 6LoWPAN](revision-semantica/bluetooth-6lowpan.md), [6LoWPAN común y IEEE802154](revision-semantica/red-6lowpan-proveedores.md), [NFC HCI/NCI](revision-semantica/nfc-proveedores-hci-nci.md) y [cruce man-pages](revision-semantica/man-pages-lote-031.md). Retirada coordinada HIDP, consumo y retorno L2CAP, identidad de interfaz y cotas de fragmentos; equivalencias acotadas BNEP/NFC. [Evidencia](revision-semantica/lote-031.json). L031-A–R/T, ejecución y revisión integral pendientes.
 
+- Lote 032: [negociación SMC](revision-semantica/sockets-smc-negociacion.md), [recursos SMC](revision-semantica/sockets-smc-recursos.md), [control MCTP](revision-semantica/sockets-mctp-control.md), [rutas MCTP](revision-semantica/sockets-mctp-rutas.md) y [cruce man-pages](revision-semantica/man-pages-lote-032.md). Política de handshake, recursos QP frente a asignación, errores y longitud de opciones, identidad/rutas nulas y fragmentación. [Evidencia](revision-semantica/lote-032.json). L032-A–S/T, ejecución y revisión integral pendientes.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.
