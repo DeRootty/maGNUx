@@ -75,6 +75,8 @@
 
 - Lote 027: [SCTP autenticación](revision-semantica/sockets-sctp-auth.md), [SCTP ciclo de vida](revision-semantica/sockets-sctp-ciclo.md), [MPTCP gestión](revision-semantica/sockets-mptcp-gestion.md), [MPTCP datos](revision-semantica/sockets-mptcp-datos.md), [MPTCP ciclo de vida](revision-semantica/sockets-mptcp-ciclo.md), [Cruce con man-pages](revision-semantica/man-pages-lote-027.md). SCTP modifica validación y ciclo de asociación; MPTCP modifica límites, información, visibilidad diagnóstica, splice y tratamiento de datos. Pruebas y revisión integral pendientes.
 
+- Lote 028: [AF_RXRPC: consultas, seguridad y transporte](revision-semantica/sockets-rxrpc.md), [AF_LLC: conexión y opciones](revision-semantica/sockets-llc.md), [IEEE 802.15.4: autoridad e identidad](revision-semantica/sockets-ieee802154.md), [Cruce con man-pages](revision-semantica/man-pages-lote-028.md). RXKAD/FIPS y proveedor criptográfico, cambios de retorno y copia, autoridad y namespace, seguridad y asociación WPAN. [Evidencia](revision-semantica/lote-028.json). L028-A–R/T, ejecución y revisión integral pendientes.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.

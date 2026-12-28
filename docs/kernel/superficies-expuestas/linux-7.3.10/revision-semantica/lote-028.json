@@ -1,0 +1,1820 @@
+{
+  "lote": "028",
+  "fecha": "2026-12-28",
+  "base": {
+    "version": "6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+  },
+  "destino": {
+    "version": "7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "estado": "cotejo-estatico-focalizado",
+  "base_maGNUx": "bd585bd326acca32ce8040d9156b821de2cbca9a",
+  "recuperacion": {
+    "rama": "recuperacion/T-002-lote-028",
+    "estado_checkpoint": "antecedente histórico de recuperación, no contabilizable ni dependencia vigente",
+    "procedimiento": "fijación inicial, adquisición y comprobación de fuentes, análisis AF_RXRPC, LLC, IEEE 802.15.4, integración provisional y auditoría de candidato limpio; publicación solo tras comprobar el árbol",
+    "politica_cierre": "retirar rama tras confirmar publicación y ausencia de evidencia exclusiva; si el conector no permite borrado, comunicar retirada pendiente."
+  },
+  "fuentes": [
+    {
+      "path": "Documentation/networking/ieee802154.rst",
+      "base_blob": "743c0a80e3096887b29bff22ef5a84e7818c7878",
+      "target_blob": "743c0a80e3096887b29bff22ef5a84e7818c7878",
+      "base_sha256": "e79447a750236dabbead9dc05d52598a9bbb9d2d8ebd6ad60c4bb03e9140ecab",
+      "target_sha256": "e79447a750236dabbead9dc05d52598a9bbb9d2d8ebd6ad60c4bb03e9140ecab",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "Documentation/networking/rxrpc.rst",
+      "base_blob": "eca055a536aa1b9a6be89abc1ff9947bda25c592",
+      "target_blob": "eca055a536aa1b9a6be89abc1ff9947bda25c592",
+      "base_sha256": "eac6bcfc9495be54b0fed74793583c51ca6358ddd2ae65beec30412656c02257",
+      "target_sha256": "eac6bcfc9495be54b0fed74793583c51ca6358ddd2ae65beec30412656c02257",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "include/linux/net.h",
+      "base_blob": "ec09620f40f709df3663148e4d470594b3593941",
+      "target_blob": "470100ae7107733a687f9c3c4bcec3c9fcee1b5a",
+      "base_sha256": "295efa9a9e601a6b219eec48721e4464d1013d80c103b35a1b96a79674a79c6d",
+      "target_sha256": "e1c989e11440688b70156fd95a8a3de2ed974937624135d2d07ffb2f059a80fa",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "include/linux/slab.h",
+      "base_blob": "a12601cc93a1bef3136010608f1ffef2c3cb3f80",
+      "target_blob": "cda126def67afd81b2fbfd3ed878e932863ded7f",
+      "base_sha256": "d3a7999286cbba4e0bb51db023dd5926ce13a355a574e4bbe86d638e6183fed1",
+      "target_sha256": "337952d0d5b16edc62f1b6c039e4fc5f298bd9a5cc2fc6975d2a7914639e3051",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "include/net/af_ieee802154.h",
+      "base_blob": "c16be82b97966ccb9174be239881d2206a31efab",
+      "target_blob": "c16be82b97966ccb9174be239881d2206a31efab",
+      "base_sha256": "0e73074ca9e1f26f9a619c353f1dfd705dfb7e955db4e1e1d09f91dad57797c8",
+      "target_sha256": "0e73074ca9e1f26f9a619c353f1dfd705dfb7e955db4e1e1d09f91dad57797c8",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "include/net/af_rxrpc.h",
+      "base_blob": "f3980348ed343e7b761c61462ee780751e22bfe1",
+      "target_blob": "f3980348ed343e7b761c61462ee780751e22bfe1",
+      "base_sha256": "a8248ddd025cf6ab8926f649a766c991d0d75d2e99c1d92b557cf515504966c4",
+      "target_sha256": "a8248ddd025cf6ab8926f649a766c991d0d75d2e99c1d92b557cf515504966c4",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "include/net/ieee802154_netdev.h",
+      "base_blob": "4de858f9929e3d48833bf0582d73e60ebb5dc23f",
+      "target_blob": "4de858f9929e3d48833bf0582d73e60ebb5dc23f",
+      "base_sha256": "9e6980e288580cb62e63c82c685d125417d7ec9e999f321954960d063369d9b1",
+      "target_sha256": "9e6980e288580cb62e63c82c685d125417d7ec9e999f321954960d063369d9b1",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "include/net/llc_conn.h",
+      "base_blob": "374411b3066ca52e7391c80493dfc6c6be9d73da",
+      "target_blob": "e1a30269672349417d097faa1ddc17f420d94d78",
+      "base_sha256": "ff42a39c2250a73d0f0a3edec546a192a5885062703e485125cdf23d813f910e",
+      "target_sha256": "d810ec893243451bb5cb394817ec21794ecf46754ccd8415e50c27fe1ea5a259",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "include/net/llc_pdu.h",
+      "base_blob": "86681f29bda7af89e59cc0625032456e83194c2c",
+      "target_blob": "f165237a3723ff28b034e2b40ca9fc230f347376",
+      "base_sha256": "d7ca4995ba59c31d6a7be47cf806284b6b6716f09890586f3643d3b6f3b3570d",
+      "target_sha256": "d2d25854f2a8982ff167d16add4b63f882c595c29054164102b40680ab2e1c09",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "include/net/nl802154.h",
+      "base_blob": "a994dea74596640407c9384861300f3444eb29f8",
+      "target_blob": "442822746e9246c6765065a43de05325a6913f5b",
+      "base_sha256": "792a072c6393dff82541e068f8fa1ea8ab84ceba8c2a3b4d888101a96dd17521",
+      "target_sha256": "b838a035647c04bf51dcd30f534d599e503e24d9a69fbcc927cfc77345ad6dd9",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "include/uapi/linux/llc.h",
+      "base_blob": "cf8806b14d5fc9497a8d139591fff8a044c4bd38",
+      "target_blob": "2ffd81f9cc01aaec6317026c62fdea0e37f7bc90",
+      "base_sha256": "a9f69849456e65da5791443bda8a1752657a33eb2914eabcc5d0dacaf58b6575",
+      "target_sha256": "cf46fc667a19265fe1c290b95e507eb1dd3a92701c2c1072aa2e562bf2f2b9bd",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "include/uapi/linux/rxrpc.h",
+      "base_blob": "d9735abd4c79107b0cc5c9f103ad7afeb644ce09",
+      "target_blob": "d9735abd4c79107b0cc5c9f103ad7afeb644ce09",
+      "base_sha256": "664a87138d31290dacf10e3f5305769ffc8c3350a7be287b1a21857e7903b79f",
+      "target_sha256": "664a87138d31290dacf10e3f5305769ffc8c3350a7be287b1a21857e7903b79f",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/ieee802154/core.c",
+      "base_blob": "c0b8712018a16d5ae3322591139a93270d7c6c4d",
+      "target_blob": "f471744175182974e3d2018666cca7bc21b6e3e2",
+      "base_sha256": "911d9e0d0988acf2fee828e099d782f1b58e87b5ad15527649562efb20e2d5e0",
+      "target_sha256": "cfe5aa8c7663201fb5424e0c20844db22e33dc1c29c9084b272efa678b2f26b5",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/ieee802154/Kconfig",
+      "base_blob": "bcb05ba9768617a2c3b9d1ca884c74b4283c6b38",
+      "target_blob": "bcb05ba9768617a2c3b9d1ca884c74b4283c6b38",
+      "base_sha256": "8e375f1b9074571fdb2631e59a5a0afe876be30a1d378a93ad142c30e5dcb370",
+      "target_sha256": "8e375f1b9074571fdb2631e59a5a0afe876be30a1d378a93ad142c30e5dcb370",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/ieee802154/nl802154.c",
+      "base_blob": "5a024ca60d3590d9378b03e1cf0912c531c9e760",
+      "target_blob": "fae5c413fa600ad9afb4cba63e8599670e80a744",
+      "base_sha256": "e9b5c0b96021014790e2a791dcdc0365d43bc8d765051f72bc18f6de2e518486",
+      "target_sha256": "1ba77cf7751fb4eaa4d977b059b0d3ec7e70a4748fdb5869cdf9b8ba04282778",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/ieee802154/pan.c",
+      "base_blob": "249df7364b3ead925318b7fe6b7ad674cba4f337",
+      "target_blob": "249df7364b3ead925318b7fe6b7ad674cba4f337",
+      "base_sha256": "c281f74d982dec64462a9d84312985581319b19f3033a1656738820639c8252f",
+      "target_sha256": "c281f74d982dec64462a9d84312985581319b19f3033a1656738820639c8252f",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/ieee802154/socket.c",
+      "base_blob": "dc0de5ae6afbdbb0cfb52729ebee51b5fc118d40",
+      "target_blob": "ea1d5e8a3f31f284d6d074f23fe05721a236b7d2",
+      "base_sha256": "4dccc5910e4409e2dea5de28a289c2b3e99c74c212bd0d1c15ce40abe9b66d6f",
+      "target_sha256": "668cf7867a4a0b63b10834b0f4a0583ff6b624c75214caf5f529a0fda680e6df",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/llc/af_llc.c",
+      "base_blob": "1863cacc63a875cdf35229f9f29be6f89bfe92c3",
+      "target_blob": "b0447c33dbf096b40d0a79fee4bf34f9e8b44e15",
+      "base_sha256": "43d3fd1b78c99b9a98f871e5944564b3f48f6969e5969e5311b424e137255a48",
+      "target_sha256": "449b0044e3d5d77a7511cc216ac1aeee9fc1c542617ba8ef4b4253c98cabb601",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/llc/Kconfig",
+      "base_blob": "7f79f5e134f9bd49c766db72ea230ba7904208ed",
+      "target_blob": "7f79f5e134f9bd49c766db72ea230ba7904208ed",
+      "base_sha256": "9a13a35f13329306b74c7cba8a4701f85a15ce2f6e0604254d4690aabb37ac46",
+      "target_sha256": "9a13a35f13329306b74c7cba8a4701f85a15ce2f6e0604254d4690aabb37ac46",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/llc/llc_c_ac.c",
+      "base_blob": "a9e0341f4d210a718d26b10705f255fbb5794594",
+      "target_blob": "1aa7fe28acddb2368ff0fce3cac5c2dab75c57a4",
+      "base_sha256": "046242ae080b0dc777b9efda085573d5933e0ea201ee5f7723c20be1b864a31d",
+      "target_sha256": "3d81172db480257647b72b80395169918a1e4121d8822777fd41622a09fe1738",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/llc/llc_c_ev.c",
+      "base_blob": "d6627a80cb459b2e8ffaa19b6e387e2248272e02",
+      "target_blob": "beb2836c7db04f30d01375fe4ffb5bbbce9f1c9e",
+      "base_sha256": "3b02536aa5cfda3fa02c26445e9e25911fec82e3856c002e1ecf6c1cdf25611a",
+      "target_sha256": "d5c606af173e2f6cccc1156e6d33dcbb279dd79e66ec95662996ac6851b615fe",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/llc/llc_c_st.c",
+      "base_blob": "1c267db304df8dff411e9d28a70128e14837050a",
+      "target_blob": "5fbd8d19c6c407bf7d1bbaf0698c0a4552938eba",
+      "base_sha256": "cb946d850bafe6d73a3de1737c782f715bf70382389d98651b56b7065db87be9",
+      "target_sha256": "6ec9cd84601f1d3ff9cdb13ec19c269f302ed34f687f62f0e9f4297d4d70bce7",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/llc/llc_conn.c",
+      "base_blob": "b4d732baafb8970856026a98feaecf4e9cd89b53",
+      "target_blob": "260460d50f54c4bdb0de72d766f589e3443a33c2",
+      "base_sha256": "7aeb297f0dd4d19d1aa8ed5b4d3d53acf867d66ee5a42467ff78bf09b430e38d",
+      "target_sha256": "cece2724a7e695a9a11f5143c2035b33a6d0e4c5104934e93842f9b1c1d3fd6d",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/llc/llc_core.c",
+      "base_blob": "4f16d9c88350b4481805c145887df23c681a159d",
+      "target_blob": "5b0f1986bddc924a416521fe7eeb79bdd9ed1243",
+      "base_sha256": "62d751c2fb4ae2bae8fa98155209224c66efdb204dadb4945ea26684dbc286fd",
+      "target_sha256": "4975c04cbc70f01a49c3fa9580c901f9052177e18b1bcbb0de030428238990a7",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/llc/llc_if.c",
+      "base_blob": "58a5f419adc6b8906b3d47ce708c557dadf0c9ff",
+      "target_blob": "1514362e613d134c5c77ce35aaee6109af29a095",
+      "base_sha256": "2380640d40a048cef69fc2eb3537c3753c3fd154a256d0955be16c325c718d2e",
+      "target_sha256": "204636c967a41e58fad62c8e19461e762f5e9d83790ee3561220080a3f00d9eb",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/llc/llc_input.c",
+      "base_blob": "61b0159b2fbee60bdc2623b6c73ed1651b17a050",
+      "target_blob": "8eb3d73c39d12e4a7b0ebee5d18311eade5eb3ab",
+      "base_sha256": "d3f96e31e184cbc16f94e8c139226d662438bbdbc6102874479194143f13995e",
+      "target_sha256": "d7e9ea676e72546491e50cee2bddd957bc2bb268a6a2dff422af56870f3be74d",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/llc/llc_pdu.c",
+      "base_blob": "63749dde542f863a277a4e8cd4988e7f43093359",
+      "target_blob": "c1938fa24a3f40be18540ee609c5e53d6d8a85d3",
+      "base_sha256": "2144805ba591108eaf15873fda54f672b7f8fb54945315bd91a97e7ab7c6c6bc",
+      "target_sha256": "6cdb37ba458c1d218fb4f3c1dcc3d3a80a8bc83a946e7484af30f5f004182574",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/llc/llc_proc.c",
+      "base_blob": "aa81c67b24a1566149fca5652f95ad4ba226552d",
+      "target_blob": "4804a08c249006ac4f115fdfacd2eedef1635e5e",
+      "base_sha256": "4145a2101ffad5e03daac91c3b8710b4a97c818e0c53c1b8af3f91a8996fdb9a",
+      "target_sha256": "979993afd6810c0f48015e69bd555faaa8a6719596b8d39817144dacb821fb75",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/llc/llc_s_ac.c",
+      "base_blob": "cc6fb29a9510a1afd841bb40d3dc4f44a36a3a72",
+      "target_blob": "831998211b52eeaf70532f08d86e8a1eb8b03c1c",
+      "base_sha256": "5e9c8a1b2654739e24d15e55b4a42149cb5624a72eb4f7c63d889773201cb5a4",
+      "target_sha256": "7d3c7a21421d24524ae81f12ee5eed67955acdbb237a3e6a775334f5ce14340c",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/llc/llc_s_ev.c",
+      "base_blob": "a74d2a1d658135ede739363b66e2b6883865e09b",
+      "target_blob": "cfbecba589e70d95eb4706564c0615b06f44da27",
+      "base_sha256": "b2f9de5a7c93dd0ef305e8c3791b6049d6e429aa0602e6c7d36443f70731c7b3",
+      "target_sha256": "f04d46ea86d4bbe571088f05b4b9474b51ab5a3a19ea137487f38e141b58b00d",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/llc/llc_s_st.c",
+      "base_blob": "acccc827c5629225c68500588bc81703c0a62fbf",
+      "target_blob": "e14d4f52032728123f5ee6caa18730b6d90f1908",
+      "base_sha256": "b49ea77e3dcfc3cf494bec51a97bafe94090a515da148005d515ba0dd895a16c",
+      "target_sha256": "95c5784c1fc94d80ed2f104f60a956ec7e42b719ce46c5b84dd37aa8d245019a",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/llc/llc_sap.c",
+      "base_blob": "5d51ead8a2b3db66e9c2d97e5099e30adacb633d",
+      "target_blob": "3904a1b4ba8445098435b64ddc7877985212b4bf",
+      "base_sha256": "51287a6e13ed153c4f6e686103f6b5823ae81ca637c0e4623de3df06984d3208",
+      "target_sha256": "b40428fff2f353cd031fdfbfdcdf967af4ef2f9b3a5aa6eefd7f7d66bf7be63d",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/llc/llc_station.c",
+      "base_blob": "f5065429251095a116b9abbd5f0ba1df4d881142",
+      "target_blob": "77fd0ac752638b11134c4a3ddc38b0a29b7e287a",
+      "base_sha256": "193988c62ae4716c8adfd15fbf47d3f4574c71089a7132b5f2aadb4a42c244f8",
+      "target_sha256": "97b2e4e7f215e0f1cd5b0864b3e3ca4ca538adbdc884a04b2da8edf24508ceb4",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/llc/Makefile",
+      "base_blob": "5e0ef436daaefbb623c056bffc8cee765b160c59",
+      "target_blob": "46b1cd905ffd5b7ed2bc4e13aab64ce145f2c35f",
+      "base_sha256": "2be313d491985c418dea9572c31861f902e93322a5f913c2eebcfd84a408c3c6",
+      "target_sha256": "997c81dc9fe34df6dda8ceec863fd1b7d4ff897b648290bd64c0bc1080b33a8a",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/llc/sysctl_net_llc.c",
+      "base_blob": "c8d88e2508fce00054d3718af022e46f8df8d606",
+      "target_blob": "15f1e5d88f208d8a4759055ff4d782c9cdc95b4b",
+      "base_sha256": "bc3f5971223245e931c725e08eed90ab11787287ee4bdd607d064d71b3e28d0b",
+      "target_sha256": "9f8c27e204a35062167d5867f584c0fe211563b5af8cf9a823c9a6e68ab1faf4",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/mac802154/cfg.c",
+      "base_blob": "ef7f23af043f87e2526e5f808508fc41a9ec0f90",
+      "target_blob": "e8484031a39050a3d32724ddc1f843a10140453e",
+      "base_sha256": "65dd5c4ee2a9d8290fb8d06edcf2f21dd9eb1a22db2b534adcaaccd6a37fd0bd",
+      "target_sha256": "f2b93086cee0ff27e7108c5972574b432f83c2c63c6ba01780ab76c8400c333f",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/mac802154/iface.c",
+      "base_blob": "31353795fa240a07c85bee2a3b400c6c7f2e3037",
+      "target_blob": "bdd0e8753b0ffe98765fd59a043d0cdbad82dfa8",
+      "base_sha256": "095bc2d6d3b7dfba94bf921c9c91686ca7321bdda12ef61d737c2c5ac50849ef",
+      "target_sha256": "3c4c6283b91cbc4e103236d4f83185c134f8163bdb0cb26c471395a07f96d8cd",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/mac802154/Kconfig",
+      "base_blob": "901167b1e6f5ffef123e153a1ac94157d8d30232",
+      "target_blob": "901167b1e6f5ffef123e153a1ac94157d8d30232",
+      "base_sha256": "67655b7d631e5d5008fb8c777744949ee6c23e4cd9e915285779bfecaea811dc",
+      "target_sha256": "67655b7d631e5d5008fb8c777744949ee6c23e4cd9e915285779bfecaea811dc",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/mac802154/llsec.c",
+      "base_blob": "a55fa5017e93017f52bcca9afc80ee4226ed12ed",
+      "target_blob": "32565f18897e569d789a8f628128577ba5691f1f",
+      "base_sha256": "c670a1218cce543be1d5c5a569ab3b0feccad95c8d9dd63e143609f2a4e52ced",
+      "target_sha256": "4594d3e7a6ddf7eb792b74206d893226e22520830fe221de5bb92cd3294f1194",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/mac802154/main.c",
+      "base_blob": "8ed6de111f5afe13ecd5656255428949378b5b89",
+      "target_blob": "ba6311e98c8b8353d90d544b2121328af9209e6b",
+      "base_sha256": "5177ab9f66e0a9dc203b0958d2e30f1c781d28446177882639668197e25c9f8e",
+      "target_sha256": "f67ab537913639ecf7070fb9c56db0b21d182eae8105825c8ec0bc63bb4f203b",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/mac802154/rx.c",
+      "base_blob": "21e9dbfba14a9fc6d85f3f2036a524c5a3c1d34c",
+      "target_blob": "ad602d222e8610ea51c70512af41ed4f2ebcb996",
+      "base_sha256": "1a9edef886264b8a054171f6dc7c5e9f507d0f457611020536b9bb81d24d5684",
+      "target_sha256": "20f2728431e952b43b694c071ee8f1f52c7c8832655802ce1125207ad5d71314",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/mac802154/scan.c",
+      "base_blob": "fb63a2e9068d63a537313033578d1f5755a99ac4",
+      "target_blob": "b590cfb70dac3313cdfadf5e217434ae7b630b7d",
+      "base_sha256": "2e76c74899b4959c5d542c9ab7c1034c4ad9907dd2ce1049856e493570cd3efc",
+      "target_sha256": "9942608136629d359a52487319e42f92a8c31a8a40aa02b3a2a297207f11d19d",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/mac802154/tx.c",
+      "base_blob": "4d13f18f6f2ca263e83f7e08b7c5b28824a60838",
+      "target_blob": "4d13f18f6f2ca263e83f7e08b7c5b28824a60838",
+      "base_sha256": "283e0e6db48165c2c39930d53f855bb70edbbc7510e98b255c03c3d0b92669bd",
+      "target_sha256": "283e0e6db48165c2c39930d53f855bb70edbbc7510e98b255c03c3d0b92669bd",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/mac802154/util.c",
+      "base_blob": "ebc9a8521765faf90201f7804d0d231c1b708f5f",
+      "target_blob": "ebc9a8521765faf90201f7804d0d231c1b708f5f",
+      "base_sha256": "56b2ae8a02438d712ba2e23b3bc7b6a7d4a98516e07a49556a05bd30f8fd8a76",
+      "target_sha256": "56b2ae8a02438d712ba2e23b3bc7b6a7d4a98516e07a49556a05bd30f8fd8a76",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/rxrpc/.kunitconfig",
+      "base_blob": null,
+      "target_blob": "44e4a909ff074c8b12272212892a98f343f07142",
+      "base_sha256": null,
+      "target_sha256": "ff001303e19760a51f68abecf3e25f528138012663ca37d5b67b89c56770cce3",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/rxrpc/af_rxrpc.c",
+      "base_blob": "885a28e3afc5ba0d9606ba03ae79f0be557bbc4e",
+      "target_blob": "9ab0f22c881ec57a29a807b3affe1b8b458439fb",
+      "base_sha256": "67bc8e8ddc850c43e0ca7a95fc5e03bcd8ff5ac53ba6206dae4d769ef07e3416",
+      "target_sha256": "54d29de0781b55499eac45efbfc3cc7a3dba569f4e7fe3a211e26149bb93ea6b",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/rxrpc/ar-internal.h",
+      "base_blob": "38b0997ce0cb3a925b9d13f5536b669d6d90bcfb",
+      "target_blob": "865f05fe37ab963306ee6004c82b2c5ebce2a134",
+      "base_sha256": "8a99d6956ed638a094702ead37c3e9f738dfc5c00a001d9742156e77b2dfabc2",
+      "target_sha256": "3200afc62715ce962d29e2c6735dcac3f2346c6fe4dad11c5ff57d10631e2489",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/rxrpc/call_accept.c",
+      "base_blob": "eccd13f425ea26afd54c1bc369120606150cc51c",
+      "target_blob": "47824120f1da18ee5cc8e12d2b6ae2b595c0a0cb",
+      "base_sha256": "16d84962c869aea7d4d3273527a1fa90888c3018e55469890b5f8ccd64ab69a7",
+      "target_sha256": "3de3aff9e7f4066114cdb075bea3f196c44ba478cb07005236293f517397893a",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/rxrpc/conn_client.c",
+      "base_blob": "ef8df142c16da68e396f9edcb13d4be5a0fb2bfd",
+      "target_blob": "48519f0de1853974b771f3a4393988c433e00e65",
+      "base_sha256": "7ea7b92acf6d3d5365d84e45e5d5690b9b574cb865bc6a20382d802ad5477fd5",
+      "target_sha256": "51eff65bde755928f2ee5ce98b396b0c6201ce1ec7bf08904aaa31990649d650",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/rxrpc/conn_object.c",
+      "base_blob": "37340becb224d0771e0981d0fc3bb3d6e4a058d1",
+      "target_blob": "0ece717db0f85f0e2605147ce076bae61b645e24",
+      "base_sha256": "37e58d74353d198210fbc3ed3dd2fc82cab8f715b35ceecc35d4e7c71447d659",
+      "target_sha256": "3beaa1bb6d844b0489e6dd52c9131c5fbc973b485a58d892d4fe3676bdf6e9ac",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/rxrpc/fcrypt.c",
+      "base_blob": null,
+      "target_blob": "a919e7598765a7ec18c1ba7ef16225a18b26f675",
+      "base_sha256": null,
+      "target_sha256": "90c5a7d1303f5915f16863dd09eb62e27e3ce7433bfdfacb2255f10bb469ee2e",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/rxrpc/Kconfig",
+      "base_blob": "f60b81c66078920f898c83fa557dc2b7feace79a",
+      "target_blob": "2cebb666dc071144802240350def0b33c480faa2",
+      "base_sha256": "0ffad29ff1ca675e1e12f7b15ddbf5cd287f9ac364eeb049d4414252f0decabe",
+      "target_sha256": "ca66a4d07c4602a5ae569a0a5e396ba951a77c5466e37e06bcaee3cb78d64459",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/rxrpc/key.c",
+      "base_blob": "b0e05c827dac4bef6e25ccb6a3c29683183c684a",
+      "target_blob": "cbd26da44951078bd2427b70fd03d2bede92627f",
+      "base_sha256": "1b52082841d052811b3b2aa4b189a7ddcef545e51d28ec1659923d2ba39d67a4",
+      "target_sha256": "b38ad8caff55d1bacad39de01102d04dbe1146244a4faa91a0d7611fbbcedc2f",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/rxrpc/local_object.c",
+      "base_blob": "a74a4b43904fb14025da1991e7833b4ebc217ec3",
+      "target_blob": "169f9dfdaa77f929d1cff9a2f14d966b4b9b0afb",
+      "base_sha256": "493543d9f3207a3f5356b656ecf3e0033c7381100ba5e3c8be2ddc3bd5a3b9b3",
+      "target_sha256": "d650ab2aa4a952bdf0c039c3498ca3a02bea7bc6677d8684e5293089cc1be27b",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/rxrpc/Makefile",
+      "base_blob": "c0542bae719e3f9ee213ae9f929f9cf273e5cb52",
+      "target_blob": "f994f9f30a29d446c0d28b55754f746983de45c4",
+      "base_sha256": "5499a1ffedcf84c03c27eacd5d1bbd49b48033c1cb3818156366ce4f85ad6855",
+      "target_sha256": "dd20296bacf6dbddb1f7629a08b5257d02cacbb03139978721a86e25a0e91546",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/rxrpc/output.c",
+      "base_blob": "870e59bf06af2b234134faf5ae45c2ed206ed06a",
+      "target_blob": "57fae49e9ce84b23173d01ffa55aa96b4b727151",
+      "base_sha256": "12cf0edc51def3adaea287496ab6533bb86d6722ffbbe3046627f90c2506f16d",
+      "target_sha256": "128866c681b33aa59581411f01afa1f54826c4bf81bed0bdb73683e61d956f72",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/rxrpc/peer_object.c",
+      "base_blob": "366431b0736cd1e6b5b06e3db5f9bf42f67da510",
+      "target_blob": "310fe94d9f6c180cc18ab71bb547ef6e5e97c742",
+      "base_sha256": "d5d818542311c402ccf47a49f466511ebe0f4bf366706ea7c3009622b570a830",
+      "target_sha256": "42abedf06e3b6b422922c090bf2de77acee49698af44802ba18e1d2f63412462",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/rxrpc/recvmsg.c",
+      "base_blob": "0c960f13b5fc48d8cb31a711a9438829a693c27c",
+      "target_blob": "0c960f13b5fc48d8cb31a711a9438829a693c27c",
+      "base_sha256": "c2d80113ed3a1087d2a2eadf2bb43dbc277770678c4e942fcdb90825730e5b19",
+      "target_sha256": "c2d80113ed3a1087d2a2eadf2bb43dbc277770678c4e942fcdb90825730e5b19",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/rxrpc/rxgk_kdf.c",
+      "base_blob": "b4db5aa30e5b95e2fd964d2af281ac9e9a8e3ff6",
+      "target_blob": "677981d1ad792d1b7019c062fb27db9bf106c93f",
+      "base_sha256": "e90c08a3451d9f7f9a04793b9f2b06161a8b9fb81cc14392accedbe41c11137e",
+      "target_sha256": "3822effd52cf67ee764fc4ee264672eaa015795e99a113c154cbf230f81162d1",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/rxrpc/rxgk.c",
+      "base_blob": "3c2bfded7fcc364943f02a23f268b7b345290936",
+      "target_blob": "77a67ace1d2481397658f9d57c58d463a9862192",
+      "base_sha256": "eb6c5674c6a03fe97e36be26a1378228a727fbe5b26c72c062e36ccd38e6780c",
+      "target_sha256": "495fb34c386829eaec8e44a26d6a59c7bf04ab279826b85b7d2ebc2dc972bdef",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/rxrpc/rxkad.c",
+      "base_blob": "6fbd883401acdfa7e8fd0a50799b4b5a90d572fc",
+      "target_blob": "ca9f0e82cb9ac7995e1c2d90e5084c52370c1879",
+      "base_sha256": "e19210d9c747a75224f7ca3321f4221b6334f8f895f3ca23c05f141ed2809ac0",
+      "target_sha256": "ffa585f7abe66e94de18b2fc02fafaf3e4d03f8efcb7f8231ee080b397b493b8",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/rxrpc/rxperf.c",
+      "base_blob": "4e7ae130f36b50889dd44f8de060a283a4ada030",
+      "target_blob": "0bc3de061b938ee738624fec8549097c4a135e83",
+      "base_sha256": "fc8f9fb751e2c39005c012e6e5784735b3be2f24c8a462e19186e63beacc5697",
+      "target_sha256": "1d067ef3d7983ae191414c29849548bde834379e5a0d083f69e221d6c9f9cd05",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/rxrpc/security.c",
+      "base_blob": "2bfbf2b2bb37a90b4d586582426dfcb32ce711e8",
+      "target_blob": "2bfbf2b2bb37a90b4d586582426dfcb32ce711e8",
+      "base_sha256": "4647ebd160053776eea9566db211afca8f9ab9fdfe398e440b49e225d4cf5c79",
+      "target_sha256": "4647ebd160053776eea9566db211afca8f9ab9fdfe398e440b49e225d4cf5c79",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/rxrpc/sendmsg.c",
+      "base_blob": "291ff8788ebcb2ee87589f5dbce5f58ec19e24da",
+      "target_blob": "312be27ca75b50099981b65637b0cf5ae8884626",
+      "base_sha256": "6a9fae4fd8319dc05ec616bb9218a977446e1f2cd16b061560cb8ad47afcffc8",
+      "target_sha256": "9ebc6a3e22aba80abeac9b8cae12dcca8729d0c6d1d0f04c5ef0b43113fd05a4",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/rxrpc/server_key.c",
+      "base_blob": "27491f1e12736699cb7b44a1c6936553ffe369c6",
+      "target_blob": "3efe104b1930cb11e3e333c733a8b72fe8a62d29",
+      "base_sha256": "9388412ff77344510eec01f73f6b738b2e9e28a9428f2137529e5d1e9734beec",
+      "target_sha256": "d58a6733b303894d3df5181861d1061d9f3ab2440907a616f49f0fa662a3bc52",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/rxrpc/sysctl.c",
+      "base_blob": "46a20cf4c4027fca7dfb866fbe3ae7fef1d6c67a",
+      "target_blob": "46a20cf4c4027fca7dfb866fbe3ae7fef1d6c67a",
+      "base_sha256": "14de16d0976c01366515bbc5f40e0c6c3cf14a1d3bf90e5e282d70a3a744a147",
+      "target_sha256": "14de16d0976c01366515bbc5f40e0c6c3cf14a1d3bf90e5e282d70a3a744a147",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/rxrpc/tests/Makefile",
+      "base_blob": null,
+      "target_blob": "4f51008800b41e8c267fe2cb439fdd8e251e8dcf",
+      "base_sha256": null,
+      "target_sha256": "6ce7a9527a171c8e07be386eb59f7a520d14661f4a319ffbaf2b25bc171cc1c5",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/rxrpc/tests/rxrpc_kunit.c",
+      "base_blob": null,
+      "target_blob": "95fd05a07d17a60291b7e6398535bc2ef0c0ef86",
+      "base_sha256": null,
+      "target_sha256": "097ea65085e81a4b854be2b3b0c7f62fb785665eab424d6696361378b271807c",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/rxrpc/txbuf.c",
+      "base_blob": "29767038691adecc55ceb4dd75717b35e0947c01",
+      "target_blob": "55ef7a04852eb21b680b09963c85fab2ba73f39f",
+      "base_sha256": "673753740ff3c8fed079b7ebcb369d63b64cd6f05c7a43878515b6b1819dcb9d",
+      "target_sha256": "624df1f66d55a548ad06adc6aaccf1b7cf623ae279016bf9d65d32bc7c85e67c",
+      "scope": "fuente de contrato/cribado focalizado"
+    },
+    {
+      "path": "net/socket.c",
+      "base_blob": "fcf86543b2d497d5de4268a89ecd495bbe881cfe",
+      "target_blob": "13b4755d655170d70e00881b28353f91b2cacf6c",
+      "base_sha256": "ac121df7539504560e85241e6371d0f41887b541091e3eb3d9740cb98155a3ec",
+      "target_sha256": "9eb9b0c1eb5c43be8805bfa81c3aefbfd8a89e7c98566e8686a51e25f4438b7f",
+      "scope": "fuente de contrato/cribado focalizado"
+    }
+  ],
+  "control_fuentes": {
+    "rutas": 70,
+    "rutas_pareadas": 66,
+    "rutas_unilaterales": 4,
+    "blobs_recuperados": 136,
+    "identicos": 15,
+    "modificados": 51,
+    "unilaterales_confirmados_por_inventario": {
+      "net/rxrpc/.kunitconfig": "target",
+      "net/rxrpc/fcrypt.c": "target",
+      "net/rxrpc/tests/Makefile": "target",
+      "net/rxrpc/tests/rxrpc_kunit.c": "target"
+    },
+    "consultas_de_blob_fallidas": [
+      {
+        "path": "include/net/ieee802154.h",
+        "i": 1,
+        "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+      },
+      {
+        "path": "include/net/ieee802154.h",
+        "i": 0,
+        "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+      }
+    ],
+    "metodo": "SHA-1 Git recalculado desde cada blob UTF-8 y SHA-256; confrontación de las entradas disponibles del inventario. API contents por commit, listados directos sin recursión; dos consultas 404 de include/net/ieee802154.h no prueban retirada ni incorporación.",
+    "cobertura_directorios": [
+      {
+        "ruta": "net/rxrpc",
+        "base": 21,
+        "destino": 23,
+        "total_base": 42,
+        "total_destino": 44
+      },
+      {
+        "ruta": "net/llc",
+        "base": 18,
+        "destino": 18,
+        "total_base": 19,
+        "total_destino": 19
+      },
+      {
+        "ruta": "net/ieee802154",
+        "base": 5,
+        "destino": 5,
+        "total_base": 19,
+        "total_destino": 19
+      },
+      {
+        "ruta": "net/mac802154",
+        "base": 9,
+        "destino": 9,
+        "total_base": 18,
+        "total_destino": 18
+      },
+      {
+        "ruta": "net/rxrpc/tests",
+        "base": 0,
+        "destino": 2,
+        "total_base": 0,
+        "total_destino": 2
+      }
+    ]
+  },
+  "inventarios_de_directorios": [
+    {
+      "ruta": "net/rxrpc",
+      "entradas_base": 42,
+      "entradas_destino": 45,
+      "metodo": "API contents por commit; directorio directo, sin recursión",
+      "sha_por_entrada": [
+        {
+          "path": "net/rxrpc/.kunitconfig",
+          "base": null,
+          "destino": "44e4a909ff074c8b12272212892a98f343f07142",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/Kconfig",
+          "base": "f60b81c66078920f898c83fa557dc2b7feace79a",
+          "destino": "2cebb666dc071144802240350def0b33c480faa2",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/Makefile",
+          "base": "c0542bae719e3f9ee213ae9f929f9cf273e5cb52",
+          "destino": "f994f9f30a29d446c0d28b55754f746983de45c4",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/af_rxrpc.c",
+          "base": "885a28e3afc5ba0d9606ba03ae79f0be557bbc4e",
+          "destino": "9ab0f22c881ec57a29a807b3affe1b8b458439fb",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/ar-internal.h",
+          "base": "38b0997ce0cb3a925b9d13f5536b669d6d90bcfb",
+          "destino": "865f05fe37ab963306ee6004c82b2c5ebce2a134",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/call_accept.c",
+          "base": "eccd13f425ea26afd54c1bc369120606150cc51c",
+          "destino": "47824120f1da18ee5cc8e12d2b6ae2b595c0a0cb",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/call_event.c",
+          "base": "21be9c86d7a74fd0500d88a149a81826a2d36b50",
+          "destino": "21be9c86d7a74fd0500d88a149a81826a2d36b50",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/call_object.c",
+          "base": "817ed9acb91e6116b92ec10cd7992f3b29235a13",
+          "destino": "817ed9acb91e6116b92ec10cd7992f3b29235a13",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/call_state.c",
+          "base": "6afb54373ebbf9207889c44de4faac06a2157d52",
+          "destino": "6afb54373ebbf9207889c44de4faac06a2157d52",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/conn_client.c",
+          "base": "ef8df142c16da68e396f9edcb13d4be5a0fb2bfd",
+          "destino": "48519f0de1853974b771f3a4393988c433e00e65",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/conn_event.c",
+          "base": "611c790bc6d0ce8aabfd79dbf3015fe15f2a3e0d",
+          "destino": "611c790bc6d0ce8aabfd79dbf3015fe15f2a3e0d",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/conn_object.c",
+          "base": "37340becb224d0771e0981d0fc3bb3d6e4a058d1",
+          "destino": "0ece717db0f85f0e2605147ce076bae61b645e24",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/conn_service.c",
+          "base": "39c908a3ca6e89682b566a704b2dc088943bafbe",
+          "destino": "39c908a3ca6e89682b566a704b2dc088943bafbe",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/fcrypt.c",
+          "base": null,
+          "destino": "a919e7598765a7ec18c1ba7ef16225a18b26f675",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/input.c",
+          "base": "73cafe6bfa9f54765f47c5ab2662f2eef4adb9af",
+          "destino": "73cafe6bfa9f54765f47c5ab2662f2eef4adb9af",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/input_rack.c",
+          "base": "9eb109ffba56e8f485b42e6a8b3d37b0c42fe0c4",
+          "destino": "9eb109ffba56e8f485b42e6a8b3d37b0c42fe0c4",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/insecure.c",
+          "base": "0b39046bdc616a759832ac45e114c17f7ff8d85f",
+          "destino": "0b39046bdc616a759832ac45e114c17f7ff8d85f",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/io_thread.c",
+          "base": "dc5184a2fa9d1ac9d4e12624d4740b24176b421a",
+          "destino": "dc5184a2fa9d1ac9d4e12624d4740b24176b421a",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/key.c",
+          "base": "b0e05c827dac4bef6e25ccb6a3c29683183c684a",
+          "destino": "cbd26da44951078bd2427b70fd03d2bede92627f",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/local_event.c",
+          "base": "993c69f97488ccc3efac58def58fc8be8e89a7fc",
+          "destino": "993c69f97488ccc3efac58def58fc8be8e89a7fc",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/local_object.c",
+          "base": "a74a4b43904fb14025da1991e7833b4ebc217ec3",
+          "destino": "169f9dfdaa77f929d1cff9a2f14d966b4b9b0afb",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/misc.c",
+          "base": "8fcc8139d771744b9a8c2857b6ae61c221313855",
+          "destino": "8fcc8139d771744b9a8c2857b6ae61c221313855",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/net_ns.c",
+          "base": "9a9834145e81e6ab8f13c06123f05810a9c716a2",
+          "destino": "9a9834145e81e6ab8f13c06123f05810a9c716a2",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/oob.c",
+          "base": "c80ee2487d09410fe67957ed0097031b09e21990",
+          "destino": "c80ee2487d09410fe67957ed0097031b09e21990",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/output.c",
+          "base": "870e59bf06af2b234134faf5ae45c2ed206ed06a",
+          "destino": "57fae49e9ce84b23173d01ffa55aa96b4b727151",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/peer_event.c",
+          "base": "9d02448ac062c77b8428f4e4d9429c62640780a4",
+          "destino": "9d02448ac062c77b8428f4e4d9429c62640780a4",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/peer_object.c",
+          "base": "366431b0736cd1e6b5b06e3db5f9bf42f67da510",
+          "destino": "310fe94d9f6c180cc18ab71bb547ef6e5e97c742",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/proc.c",
+          "base": "e9a27fa7b25d8b3027e6dbb68a003b127e18c2b4",
+          "destino": "e9a27fa7b25d8b3027e6dbb68a003b127e18c2b4",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/protocol.h",
+          "base": "f8bfec12bc7e0699d8aebabc63a5264a38e7f173",
+          "destino": "f8bfec12bc7e0699d8aebabc63a5264a38e7f173",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/recvmsg.c",
+          "base": "0c960f13b5fc48d8cb31a711a9438829a693c27c",
+          "destino": "0c960f13b5fc48d8cb31a711a9438829a693c27c",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/rtt.c",
+          "base": "7474f88d7b18068697215ceaa5252217991374af",
+          "destino": "7474f88d7b18068697215ceaa5252217991374af",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/rxgk.c",
+          "base": "3c2bfded7fcc364943f02a23f268b7b345290936",
+          "destino": "77a67ace1d2481397658f9d57c58d463a9862192",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/rxgk_app.c",
+          "base": "200a30064fae1f114454ecd87f49aa499f1c1207",
+          "destino": "200a30064fae1f114454ecd87f49aa499f1c1207",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/rxgk_common.h",
+          "base": "3deed5863f5aae9402096452d3a628ec8b8d662c",
+          "destino": "3deed5863f5aae9402096452d3a628ec8b8d662c",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/rxgk_kdf.c",
+          "base": "b4db5aa30e5b95e2fd964d2af281ac9e9a8e3ff6",
+          "destino": "677981d1ad792d1b7019c062fb27db9bf106c93f",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/rxkad.c",
+          "base": "6fbd883401acdfa7e8fd0a50799b4b5a90d572fc",
+          "destino": "ca9f0e82cb9ac7995e1c2d90e5084c52370c1879",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/rxperf.c",
+          "base": "4e7ae130f36b50889dd44f8de060a283a4ada030",
+          "destino": "0bc3de061b938ee738624fec8549097c4a135e83",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/security.c",
+          "base": "2bfbf2b2bb37a90b4d586582426dfcb32ce711e8",
+          "destino": "2bfbf2b2bb37a90b4d586582426dfcb32ce711e8",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/sendmsg.c",
+          "base": "291ff8788ebcb2ee87589f5dbce5f58ec19e24da",
+          "destino": "312be27ca75b50099981b65637b0cf5ae8884626",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/server_key.c",
+          "base": "27491f1e12736699cb7b44a1c6936553ffe369c6",
+          "destino": "3efe104b1930cb11e3e333c733a8b72fe8a62d29",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/skbuff.c",
+          "base": "e2169d1a14b5fd0b947be96020f195a6960c7ac6",
+          "destino": "e2169d1a14b5fd0b947be96020f195a6960c7ac6",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/sysctl.c",
+          "base": "46a20cf4c4027fca7dfb866fbe3ae7fef1d6c67a",
+          "destino": "46a20cf4c4027fca7dfb866fbe3ae7fef1d6c67a",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/tests",
+          "base": null,
+          "destino": "a657c07f6de56a09b6bf970c25d912afd396870a",
+          "tipo": "dir"
+        },
+        {
+          "path": "net/rxrpc/txbuf.c",
+          "base": "29767038691adecc55ceb4dd75717b35e0947c01",
+          "destino": "55ef7a04852eb21b680b09963c85fab2ba73f39f",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/utils.c",
+          "base": "2e4b9d86e8992644881d9a4ccee233b334baadb1",
+          "destino": "2e4b9d86e8992644881d9a4ccee233b334baadb1",
+          "tipo": "file"
+        }
+      ]
+    },
+    {
+      "ruta": "net/llc",
+      "entradas_base": 19,
+      "entradas_destino": 19,
+      "metodo": "API contents por commit; directorio directo, sin recursión",
+      "sha_por_entrada": [
+        {
+          "path": "net/llc/Kconfig",
+          "base": "7f79f5e134f9bd49c766db72ea230ba7904208ed",
+          "destino": "7f79f5e134f9bd49c766db72ea230ba7904208ed",
+          "tipo": "file"
+        },
+        {
+          "path": "net/llc/Makefile",
+          "base": "5e0ef436daaefbb623c056bffc8cee765b160c59",
+          "destino": "46b1cd905ffd5b7ed2bc4e13aab64ce145f2c35f",
+          "tipo": "file"
+        },
+        {
+          "path": "net/llc/af_llc.c",
+          "base": "1863cacc63a875cdf35229f9f29be6f89bfe92c3",
+          "destino": "b0447c33dbf096b40d0a79fee4bf34f9e8b44e15",
+          "tipo": "file"
+        },
+        {
+          "path": "net/llc/llc_c_ac.c",
+          "base": "a9e0341f4d210a718d26b10705f255fbb5794594",
+          "destino": "1aa7fe28acddb2368ff0fce3cac5c2dab75c57a4",
+          "tipo": "file"
+        },
+        {
+          "path": "net/llc/llc_c_ev.c",
+          "base": "d6627a80cb459b2e8ffaa19b6e387e2248272e02",
+          "destino": "beb2836c7db04f30d01375fe4ffb5bbbce9f1c9e",
+          "tipo": "file"
+        },
+        {
+          "path": "net/llc/llc_c_st.c",
+          "base": "1c267db304df8dff411e9d28a70128e14837050a",
+          "destino": "5fbd8d19c6c407bf7d1bbaf0698c0a4552938eba",
+          "tipo": "file"
+        },
+        {
+          "path": "net/llc/llc_conn.c",
+          "base": "b4d732baafb8970856026a98feaecf4e9cd89b53",
+          "destino": "260460d50f54c4bdb0de72d766f589e3443a33c2",
+          "tipo": "file"
+        },
+        {
+          "path": "net/llc/llc_core.c",
+          "base": "4f16d9c88350b4481805c145887df23c681a159d",
+          "destino": "5b0f1986bddc924a416521fe7eeb79bdd9ed1243",
+          "tipo": "file"
+        },
+        {
+          "path": "net/llc/llc_if.c",
+          "base": "58a5f419adc6b8906b3d47ce708c557dadf0c9ff",
+          "destino": "1514362e613d134c5c77ce35aaee6109af29a095",
+          "tipo": "file"
+        },
+        {
+          "path": "net/llc/llc_input.c",
+          "base": "61b0159b2fbee60bdc2623b6c73ed1651b17a050",
+          "destino": "8eb3d73c39d12e4a7b0ebee5d18311eade5eb3ab",
+          "tipo": "file"
+        },
+        {
+          "path": "net/llc/llc_output.c",
+          "base": "5a6466fc626a72af33ea7ba6a5521f2196e9af5d",
+          "destino": "5a6466fc626a72af33ea7ba6a5521f2196e9af5d",
+          "tipo": "file"
+        },
+        {
+          "path": "net/llc/llc_pdu.c",
+          "base": "63749dde542f863a277a4e8cd4988e7f43093359",
+          "destino": "c1938fa24a3f40be18540ee609c5e53d6d8a85d3",
+          "tipo": "file"
+        },
+        {
+          "path": "net/llc/llc_proc.c",
+          "base": "aa81c67b24a1566149fca5652f95ad4ba226552d",
+          "destino": "4804a08c249006ac4f115fdfacd2eedef1635e5e",
+          "tipo": "file"
+        },
+        {
+          "path": "net/llc/llc_s_ac.c",
+          "base": "cc6fb29a9510a1afd841bb40d3dc4f44a36a3a72",
+          "destino": "831998211b52eeaf70532f08d86e8a1eb8b03c1c",
+          "tipo": "file"
+        },
+        {
+          "path": "net/llc/llc_s_ev.c",
+          "base": "a74d2a1d658135ede739363b66e2b6883865e09b",
+          "destino": "cfbecba589e70d95eb4706564c0615b06f44da27",
+          "tipo": "file"
+        },
+        {
+          "path": "net/llc/llc_s_st.c",
+          "base": "acccc827c5629225c68500588bc81703c0a62fbf",
+          "destino": "e14d4f52032728123f5ee6caa18730b6d90f1908",
+          "tipo": "file"
+        },
+        {
+          "path": "net/llc/llc_sap.c",
+          "base": "5d51ead8a2b3db66e9c2d97e5099e30adacb633d",
+          "destino": "3904a1b4ba8445098435b64ddc7877985212b4bf",
+          "tipo": "file"
+        },
+        {
+          "path": "net/llc/llc_station.c",
+          "base": "f5065429251095a116b9abbd5f0ba1df4d881142",
+          "destino": "77fd0ac752638b11134c4a3ddc38b0a29b7e287a",
+          "tipo": "file"
+        },
+        {
+          "path": "net/llc/sysctl_net_llc.c",
+          "base": "c8d88e2508fce00054d3718af022e46f8df8d606",
+          "destino": "15f1e5d88f208d8a4759055ff4d782c9cdc95b4b",
+          "tipo": "file"
+        }
+      ]
+    },
+    {
+      "ruta": "net/ieee802154",
+      "entradas_base": 20,
+      "entradas_destino": 20,
+      "metodo": "API contents por commit; directorio directo, sin recursión",
+      "sha_por_entrada": [
+        {
+          "path": "net/ieee802154/6lowpan",
+          "base": "be8333f74a81d9a394e41d0087196a309cd1b893",
+          "destino": "9e9a03fba1fa8202bfe522b927019cbcd3384646",
+          "tipo": "dir"
+        },
+        {
+          "path": "net/ieee802154/Kconfig",
+          "base": "bcb05ba9768617a2c3b9d1ca884c74b4283c6b38",
+          "destino": "bcb05ba9768617a2c3b9d1ca884c74b4283c6b38",
+          "tipo": "file"
+        },
+        {
+          "path": "net/ieee802154/Makefile",
+          "base": "7bce67673e83abe8c7183eb4df071b304e8d658c",
+          "destino": "7bce67673e83abe8c7183eb4df071b304e8d658c",
+          "tipo": "file"
+        },
+        {
+          "path": "net/ieee802154/core.c",
+          "base": "c0b8712018a16d5ae3322591139a93270d7c6c4d",
+          "destino": "f471744175182974e3d2018666cca7bc21b6e3e2",
+          "tipo": "file"
+        },
+        {
+          "path": "net/ieee802154/core.h",
+          "base": "1c19f575d574d051784ac6070c6b9e651c57f4cd",
+          "destino": "1c19f575d574d051784ac6070c6b9e651c57f4cd",
+          "tipo": "file"
+        },
+        {
+          "path": "net/ieee802154/header_ops.c",
+          "base": "a9f0c8df5ae4acab5bbfce57c37a56034e7307df",
+          "destino": "a9f0c8df5ae4acab5bbfce57c37a56034e7307df",
+          "tipo": "file"
+        },
+        {
+          "path": "net/ieee802154/ieee802154.h",
+          "base": "e765adc4b88f27881c3eb5e4417fc9151b7c32d6",
+          "destino": "e765adc4b88f27881c3eb5e4417fc9151b7c32d6",
+          "tipo": "file"
+        },
+        {
+          "path": "net/ieee802154/netlink.c",
+          "base": "cacad21347eca198e35395173e7eb83790cdc981",
+          "destino": "cacad21347eca198e35395173e7eb83790cdc981",
+          "tipo": "file"
+        },
+        {
+          "path": "net/ieee802154/nl-mac.c",
+          "base": "74ef0a310afbb3a0754a15144a0df531d05743b9",
+          "destino": "74ef0a310afbb3a0754a15144a0df531d05743b9",
+          "tipo": "file"
+        },
+        {
+          "path": "net/ieee802154/nl-phy.c",
+          "base": "4c07a475c567ec466e1a90fb2a0372afb284e922",
+          "destino": "4c07a475c567ec466e1a90fb2a0372afb284e922",
+          "tipo": "file"
+        },
+        {
+          "path": "net/ieee802154/nl802154.c",
+          "base": "5a024ca60d3590d9378b03e1cf0912c531c9e760",
+          "destino": "fae5c413fa600ad9afb4cba63e8599670e80a744",
+          "tipo": "file"
+        },
+        {
+          "path": "net/ieee802154/nl802154.h",
+          "base": "d69d950f9a6aecf2b9990fd80bda3d589518a11a",
+          "destino": "d69d950f9a6aecf2b9990fd80bda3d589518a11a",
+          "tipo": "file"
+        },
+        {
+          "path": "net/ieee802154/nl_policy.c",
+          "base": "0672b2f01586f195e1439610b3154b15282cdd2b",
+          "destino": "0672b2f01586f195e1439610b3154b15282cdd2b",
+          "tipo": "file"
+        },
+        {
+          "path": "net/ieee802154/pan.c",
+          "base": "249df7364b3ead925318b7fe6b7ad674cba4f337",
+          "destino": "249df7364b3ead925318b7fe6b7ad674cba4f337",
+          "tipo": "file"
+        },
+        {
+          "path": "net/ieee802154/rdev-ops.h",
+          "base": "64071ef6f57bea23eb6fdc1a9884f86bacbd22bf",
+          "destino": "64071ef6f57bea23eb6fdc1a9884f86bacbd22bf",
+          "tipo": "file"
+        },
+        {
+          "path": "net/ieee802154/socket.c",
+          "base": "dc0de5ae6afbdbb0cfb52729ebee51b5fc118d40",
+          "destino": "ea1d5e8a3f31f284d6d074f23fe05721a236b7d2",
+          "tipo": "file"
+        },
+        {
+          "path": "net/ieee802154/sysfs.c",
+          "base": "6708160ebf9f61afeb2373e063ee26dd07e1af9b",
+          "destino": "6708160ebf9f61afeb2373e063ee26dd07e1af9b",
+          "tipo": "file"
+        },
+        {
+          "path": "net/ieee802154/sysfs.h",
+          "base": "69961e1662575791e72b929a907d7453638b83cd",
+          "destino": "69961e1662575791e72b929a907d7453638b83cd",
+          "tipo": "file"
+        },
+        {
+          "path": "net/ieee802154/trace.c",
+          "base": "95f997fad7550439d86880358710eb26c5579ab8",
+          "destino": "95f997fad7550439d86880358710eb26c5579ab8",
+          "tipo": "file"
+        },
+        {
+          "path": "net/ieee802154/trace.h",
+          "base": "591ce0a16fc0ddeec1fe89b50e925f59282912de",
+          "destino": "591ce0a16fc0ddeec1fe89b50e925f59282912de",
+          "tipo": "file"
+        }
+      ]
+    },
+    {
+      "ruta": "net/mac802154",
+      "entradas_base": 18,
+      "entradas_destino": 18,
+      "metodo": "API contents por commit; directorio directo, sin recursión",
+      "sha_por_entrada": [
+        {
+          "path": "net/mac802154/Kconfig",
+          "base": "901167b1e6f5ffef123e153a1ac94157d8d30232",
+          "destino": "901167b1e6f5ffef123e153a1ac94157d8d30232",
+          "tipo": "file"
+        },
+        {
+          "path": "net/mac802154/Makefile",
+          "base": "43d1347b37ee833bac79c88f1b913ae8170b621d",
+          "destino": "43d1347b37ee833bac79c88f1b913ae8170b621d",
+          "tipo": "file"
+        },
+        {
+          "path": "net/mac802154/cfg.c",
+          "base": "ef7f23af043f87e2526e5f808508fc41a9ec0f90",
+          "destino": "e8484031a39050a3d32724ddc1f843a10140453e",
+          "tipo": "file"
+        },
+        {
+          "path": "net/mac802154/cfg.h",
+          "base": "3bb089685500cf99fd068e1dec7e537ed317a455",
+          "destino": "3bb089685500cf99fd068e1dec7e537ed317a455",
+          "tipo": "file"
+        },
+        {
+          "path": "net/mac802154/driver-ops.h",
+          "base": "a7af3f0ddb3ef787405700b0a3f13f62ddc103b0",
+          "destino": "a7af3f0ddb3ef787405700b0a3f13f62ddc103b0",
+          "tipo": "file"
+        },
+        {
+          "path": "net/mac802154/ieee802154_i.h",
+          "base": "992ce6698c2067ba17837f8b72103183d2197c11",
+          "destino": "992ce6698c2067ba17837f8b72103183d2197c11",
+          "tipo": "file"
+        },
+        {
+          "path": "net/mac802154/iface.c",
+          "base": "31353795fa240a07c85bee2a3b400c6c7f2e3037",
+          "destino": "bdd0e8753b0ffe98765fd59a043d0cdbad82dfa8",
+          "tipo": "file"
+        },
+        {
+          "path": "net/mac802154/llsec.c",
+          "base": "a55fa5017e93017f52bcca9afc80ee4226ed12ed",
+          "destino": "32565f18897e569d789a8f628128577ba5691f1f",
+          "tipo": "file"
+        },
+        {
+          "path": "net/mac802154/llsec.h",
+          "base": "ddeb792282040db2acf4cd209880011cb9b43d2a",
+          "destino": "ddeb792282040db2acf4cd209880011cb9b43d2a",
+          "tipo": "file"
+        },
+        {
+          "path": "net/mac802154/mac_cmd.c",
+          "base": "8ea5b6402f5d1954e46cbb6bcad95748b8344503",
+          "destino": "8ea5b6402f5d1954e46cbb6bcad95748b8344503",
+          "tipo": "file"
+        },
+        {
+          "path": "net/mac802154/main.c",
+          "base": "8ed6de111f5afe13ecd5656255428949378b5b89",
+          "destino": "ba6311e98c8b8353d90d544b2121328af9209e6b",
+          "tipo": "file"
+        },
+        {
+          "path": "net/mac802154/mib.c",
+          "base": "81666e1d779d14affad5c5a32100f6b34a861cd0",
+          "destino": "81666e1d779d14affad5c5a32100f6b34a861cd0",
+          "tipo": "file"
+        },
+        {
+          "path": "net/mac802154/rx.c",
+          "base": "21e9dbfba14a9fc6d85f3f2036a524c5a3c1d34c",
+          "destino": "ad602d222e8610ea51c70512af41ed4f2ebcb996",
+          "tipo": "file"
+        },
+        {
+          "path": "net/mac802154/scan.c",
+          "base": "fb63a2e9068d63a537313033578d1f5755a99ac4",
+          "destino": "b590cfb70dac3313cdfadf5e217434ae7b630b7d",
+          "tipo": "file"
+        },
+        {
+          "path": "net/mac802154/trace.c",
+          "base": "c36e3d541a428f3967cd31e208c16879655a8448",
+          "destino": "c36e3d541a428f3967cd31e208c16879655a8448",
+          "tipo": "file"
+        },
+        {
+          "path": "net/mac802154/trace.h",
+          "base": "1574ecc4807546820b46815b9b497e0194882c33",
+          "destino": "1574ecc4807546820b46815b9b497e0194882c33",
+          "tipo": "file"
+        },
+        {
+          "path": "net/mac802154/tx.c",
+          "base": "4d13f18f6f2ca263e83f7e08b7c5b28824a60838",
+          "destino": "4d13f18f6f2ca263e83f7e08b7c5b28824a60838",
+          "tipo": "file"
+        },
+        {
+          "path": "net/mac802154/util.c",
+          "base": "ebc9a8521765faf90201f7804d0d231c1b708f5f",
+          "destino": "ebc9a8521765faf90201f7804d0d231c1b708f5f",
+          "tipo": "file"
+        }
+      ]
+    },
+    {
+      "ruta": "net/rxrpc/tests",
+      "entradas_base": 0,
+      "entradas_destino": 2,
+      "metodo": "ausente en inventario directo de net/rxrpc base, API contents de subdirectorio destino",
+      "sha_por_entrada": [
+        {
+          "path": "net/rxrpc/tests/Makefile",
+          "base": null,
+          "destino": "4f51008800b41e8c267fe2cb439fdd8e251e8dcf",
+          "tipo": "file"
+        },
+        {
+          "path": "net/rxrpc/tests/rxrpc_kunit.c",
+          "base": null,
+          "destino": "95fd05a07d17a60291b7e6398535bc2ef0c0ef86",
+          "tipo": "file"
+        }
+      ]
+    }
+  ],
+  "contratos": [
+    {
+      "id": "L028-A",
+      "descripcion": "AF_RXRPC: identidad de UAPI y consulta RXRPC_SUPPORTED_CMSG",
+      "estado": "cambio-de-validacion-y-copia-confirmado",
+      "fuentes": [
+        "include/uapi/linux/rxrpc.h",
+        "Documentation/networking/rxrpc.rst",
+        "net/rxrpc/af_rxrpc.c",
+        "net/socket.c",
+        "include/linux/net.h"
+      ],
+      "ficha": "sockets-rxrpc.md"
+    },
+    {
+      "id": "L028-B",
+      "descripcion": "RXKAD: sustitución del proveedor criptográfico y admisión de claves",
+      "estado": "cambio-de-proveedor-y-rutas-de-error-confirmado",
+      "fuentes": [
+        "net/rxrpc/Kconfig",
+        "net/rxrpc/Makefile",
+        "net/rxrpc/rxkad.c",
+        "net/rxrpc/ar-internal.h",
+        "net/rxrpc/fcrypt.c",
+        "net/rxrpc/server_key.c",
+        "net/rxrpc/key.c"
+      ],
+      "ficha": "sockets-rxrpc.md"
+    },
+    {
+      "id": "L028-C",
+      "descripcion": "RXKAD: FIPS y disponibilidad de la familia",
+      "estado": "condicion-de-inicializacion-confirmada",
+      "fuentes": [
+        "net/rxrpc/rxkad.c",
+        "net/rxrpc/security.c",
+        "net/rxrpc/af_rxrpc.c",
+        "net/rxrpc/Kconfig"
+      ],
+      "ficha": "sockets-rxrpc.md"
+    },
+    {
+      "id": "L028-D",
+      "descripcion": "RXKAD: preparación, datos y validación de ticket",
+      "estado": "cambio-de-rutas-internas-confirmado",
+      "fuentes": [
+        "net/rxrpc/rxkad.c",
+        "net/rxrpc/fcrypt.c",
+        "net/rxrpc/ar-internal.h"
+      ],
+      "ficha": "sockets-rxrpc.md"
+    },
+    {
+      "id": "L028-E",
+      "descripcion": "RxRPC: MTU y límite de relleno de sondeo",
+      "estado": "cambio-de-limite-y-efecto-confirmado",
+      "fuentes": [
+        "net/rxrpc/peer_object.c",
+        "net/rxrpc/output.c"
+      ],
+      "ficha": "sockets-rxrpc.md"
+    },
+    {
+      "id": "L028-F",
+      "descripcion": "AF_RXRPC: perfil IPv6 y nuevos KUnit",
+      "estado": "cambio-configuracion-y-presencia-de-pruebas-confirmados",
+      "fuentes": [
+        "net/rxrpc/Kconfig",
+        "net/rxrpc/Makefile",
+        "net/rxrpc/.kunitconfig",
+        "net/rxrpc/tests/Makefile",
+        "net/rxrpc/tests/rxrpc_kunit.c",
+        "net/rxrpc/local_object.c",
+        "net/rxrpc/recvmsg.c",
+        "net/rxrpc/sendmsg.c"
+      ],
+      "ficha": "sockets-rxrpc.md"
+    },
+    {
+      "id": "L028-G",
+      "descripcion": "LLC: conexión pendiente y retorno EINPROGRESS",
+      "estado": "cambio-de-retorno-confirmado",
+      "fuentes": [
+        "net/llc/af_llc.c",
+        "include/uapi/linux/llc.h"
+      ],
+      "ficha": "sockets-llc.md"
+    },
+    {
+      "id": "L028-H",
+      "descripcion": "LLC: getsockopt de tamaño exacto y precedencia de escritura",
+      "estado": "cambio-de-validacion-y-orden-de-copia-confirmado",
+      "fuentes": [
+        "net/llc/af_llc.c",
+        "net/socket.c",
+        "include/linux/net.h",
+        "include/uapi/linux/llc.h"
+      ],
+      "ficha": "sockets-llc.md"
+    },
+    {
+      "id": "L028-I",
+      "descripcion": "LLC: identidad UAPI y ventana de secuencia",
+      "estado": "equivalencia-localizada-y-editorial",
+      "fuentes": [
+        "include/uapi/linux/llc.h",
+        "include/net/llc_pdu.h",
+        "net/llc/llc_c_ac.c",
+        "net/llc/llc_c_st.c",
+        "net/llc/llc_core.c"
+      ],
+      "ficha": "sockets-llc.md"
+    },
+    {
+      "id": "L028-J",
+      "descripcion": "IEEE 802.15.4: autoridad en SIOCSIFADDR",
+      "estado": "cambio-de-permiso-confirmado",
+      "fuentes": [
+        "net/ieee802154/socket.c",
+        "net/mac802154/iface.c",
+        "include/net/af_ieee802154.h"
+      ],
+      "ficha": "sockets-ieee802154.md"
+    },
+    {
+      "id": "L028-K",
+      "descripcion": "IEEE 802.15.4: filtro de dump por ifindex",
+      "estado": "cambio-de-ambito-de-identidad-confirmado",
+      "fuentes": [
+        "net/ieee802154/nl802154.c",
+        "include/net/nl802154.h"
+      ],
+      "ficha": "sockets-ieee802154.md"
+    },
+    {
+      "id": "L028-L",
+      "descripcion": "IEEE 802.15.4: propagación de error en cambio de netns",
+      "estado": "cambio-de-retorno-confirmado",
+      "fuentes": [
+        "net/ieee802154/core.c",
+        "net/ieee802154/nl802154.c"
+      ],
+      "ficha": "sockets-ieee802154.md"
+    },
+    {
+      "id": "L028-M",
+      "descripcion": "IEEE 802.15.4: consulta de opciones DGRAM y longitud negativa",
+      "estado": "cambio-de-validacion-y-orden-de-copia-confirmado",
+      "fuentes": [
+        "net/ieee802154/socket.c",
+        "include/linux/net.h",
+        "net/socket.c",
+        "include/net/af_ieee802154.h"
+      ],
+      "ficha": "sockets-ieee802154.md"
+    },
+    {
+      "id": "L028-N",
+      "descripcion": "mac802154: coherencia de cabecera y política de seguridad de emisión",
+      "estado": "cambio-de-inicializacion-y-decision-confirmado",
+      "fuentes": [
+        "net/mac802154/iface.c",
+        "net/ieee802154/socket.c",
+        "net/mac802154/llsec.c"
+      ],
+      "ficha": "sockets-ieee802154.md"
+    },
+    {
+      "id": "L028-O",
+      "descripcion": "mac802154: recepción de cabecera con nivel NONE",
+      "estado": "cambio-de-validacion-confirmado",
+      "fuentes": [
+        "net/mac802154/llsec.c",
+        "net/mac802154/rx.c",
+        "Documentation/networking/ieee802154.rst"
+      ],
+      "ficha": "sockets-ieee802154.md"
+    },
+    {
+      "id": "L028-P",
+      "descripcion": "mac802154: propiedad de recepción diferida y retirada",
+      "estado": "cambio-de-vida-util-confirmado",
+      "fuentes": [
+        "net/mac802154/rx.c",
+        "net/mac802154/main.c",
+        "net/mac802154/scan.c"
+      ],
+      "ficha": "sockets-ieee802154.md"
+    },
+    {
+      "id": "L028-Q",
+      "descripcion": "mac802154: beacon bajo RTNL y cancelación",
+      "estado": "cambio-de-validacion-y-sincronizacion-confirmado",
+      "fuentes": [
+        "net/mac802154/scan.c",
+        "net/mac802154/tx.c",
+        "net/mac802154/iface.c"
+      ],
+      "ficha": "sockets-ieee802154.md"
+    },
+    {
+      "id": "L028-R",
+      "descripcion": "mac802154: identidad y contabilidad de asociaciones",
+      "estado": "cambio-de-identidad-y-contabilidad-confirmado",
+      "fuentes": [
+        "net/mac802154/scan.c",
+        "net/ieee802154/pan.c"
+      ],
+      "ficha": "sockets-ieee802154.md"
+    }
+  ],
+  "man_pages": {
+    "manifiesto_previo_sha256": "cf108b92b2f47a050c5c7d3046b663918005db1d2d2b8bc255c2f0155b6784df",
+    "archivos_sha256_registrados_previamente": {
+      "6.20": "180f0d16a2142dd9671760ac0afeadcc25e861f695eb420293e1206a87ca083f",
+      "6.21": "074b40760c7cf9ad5c8c26e92616435d433870a5d78cbaf6269aeea11b833aa6"
+    },
+    "tarballs_revalidados_en_lote": false,
+    "firma_verificada": false,
+    "originales_seleccionados": 12,
+    "originales_base_verificados_localmente": 3,
+    "originales_comunes_reutilizados": 9,
+    "identicos_cribado_previo": 3,
+    "normalizados_identicos_cribado_previo": 5,
+    "residuos_contenido_cribado_previo": 4,
+    "paginas": [
+      {
+        "path": "man/man2/add_key.2",
+        "translation": "add_key.md",
+        "old_sha256": "4b8db726635f92517f73be7ceb8472f4acfe76b5f81b1aab555e93e02abe315b",
+        "new_sha256": "2c59b613f70f00230a6cfac0baf04839b235dfb537fdb4d6a29f0c7f11d20c5a",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "GPL-2.0-or-later"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "original_repo_blob": "ae09649c206f2c2bda943eb22b46cec73448ff22",
+        "recalculado_sha256": "4b8db726635f92517f73be7ceb8472f4acfe76b5f81b1aab555e93e02abe315b",
+        "verificado": true,
+        "estado_lote_028": "original base revalidado; destino según manifiesto previo"
+      },
+      {
+        "path": "man/man2/bind.2",
+        "translation": "bind.md",
+        "old_sha256": "abeb928055d935a0913d14cd196f644cced1804482ccf5f703144754de4e7f01",
+        "new_sha256": "35d197fc49544275cd496ff8e422acafea9bd943c9b188b6c5b3db6aa99e4e10",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft",
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later",
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": true,
+          "attribution_changed": false,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto",
+        "estado_lote_028": "evidencia reutilizada de lote 018"
+      },
+      {
+        "path": "man/man2/connect.2",
+        "translation": "connect.md",
+        "old_sha256": "e7d84d39d3e0ff5bd779e3e86431f3110023cf8bce118a6915e3055ad7704c07",
+        "new_sha256": "4a25af0a7ae6823867080ff7f3899ad3cfc03fe25ed480e319e5c685a69ec0fd",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft",
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later",
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": true,
+          "attribution_changed": false,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto",
+        "estado_lote_028": "evidencia reutilizada de lote 018"
+      },
+      {
+        "path": "man/man2/getsockopt.2",
+        "translation": "getsockopt.md",
+        "old_sha256": "14a25b55a4b98e08908042ac026e2885d30c5ccc7a072dbf19fd1d154b217b77",
+        "new_sha256": "f526940bdc76883822984cbe5cc14a0c2e3485419c6de0dfbf4b6e35284384ce",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto",
+        "estado_lote_028": "evidencia reutilizada de lote 018"
+      },
+      {
+        "path": "man/man2/ioctl.2",
+        "translation": "ioctl.md",
+        "old_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "new_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto",
+        "estado_lote_028": "evidencia reutilizada de lote 018"
+      },
+      {
+        "path": "man/man2/keyctl.2",
+        "translation": "keyctl.md",
+        "old_sha256": "78c76d70eeda2d279cf6874a548b31e34119ee55384c852c1e5574a2646d740e",
+        "new_sha256": "23db5ca85682fb811f053fe7beee212dfc9e6c0e99c7393693b8d3b4f143b7c6",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "original_repo_blob": "185760616e58007578769036ae457d8e91a3f7f7",
+        "recalculado_sha256": "78c76d70eeda2d279cf6874a548b31e34119ee55384c852c1e5574a2646d740e",
+        "verificado": true,
+        "estado_lote_028": "original base revalidado; destino según manifiesto previo"
+      },
+      {
+        "path": "man/man2/poll.2",
+        "translation": "poll.md",
+        "old_sha256": "5b25095965996ebe6d115af4d4086892bd1774a0dc3215fa223630359b081b57",
+        "new_sha256": "d6e65ced5ca8dbdb41b1ee0cb546b3821993913dcbc7213fc32bfe2c0040863f",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto",
+        "estado_lote_028": "evidencia reutilizada de lote 018"
+      },
+      {
+        "path": "man/man2/recv.2",
+        "translation": "recv.md",
+        "old_sha256": "84ce49863514a05a9ef076b50bb1f2fefb878c7757e4688c21b458a41ab9593f",
+        "new_sha256": "808c11ae2737f4603ee488d9c3cee24da043d3b5727d293a27af2358563d3d65",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto",
+        "estado_lote_028": "evidencia reutilizada de lote 018"
+      },
+      {
+        "path": "man/man2/request_key.2",
+        "translation": "request_key.md",
+        "old_sha256": "dfc23e166d78fa98a70ab3da036a9261bf797c2a9db3f3d02f2329c094dd2b02",
+        "new_sha256": "e24a526516c2d2ced12c7f6a1e56c4f8ef4cb0d97018b3f6c58c8474db036aa5",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "GPL-2.0-or-later"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "original_repo_blob": "7dc8d3c85ca5f9ffb39c70fedcd6bb9069d9cd98",
+        "recalculado_sha256": "dfc23e166d78fa98a70ab3da036a9261bf797c2a9db3f3d02f2329c094dd2b02",
+        "verificado": true,
+        "estado_lote_028": "original base revalidado; destino según manifiesto previo"
+      },
+      {
+        "path": "man/man2/send.2",
+        "translation": "send.md",
+        "old_sha256": "e94809fae5e60c5cf288b232ab3f76c64b1beb920b5fd55d444ea74e270ec508",
+        "new_sha256": "93c10d96586648f6984a883bb9adb15289eb52d394ca6cd5bbac2a11770a92ee",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto",
+        "estado_lote_028": "evidencia reutilizada de lote 018"
+      },
+      {
+        "path": "man/man2/socket.2",
+        "translation": "socket.md",
+        "old_sha256": "24c3e05fe0d95a1079e47df7d2a5f777335f0418cc0b0ee507f6772e50108f54",
+        "new_sha256": "24c3e05fe0d95a1079e47df7d2a5f777335f0418cc0b0ee507f6772e50108f54",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto",
+        "estado_lote_028": "evidencia reutilizada de lote 018"
+      },
+      {
+        "path": "man/man2/socketcall.2",
+        "translation": "socketcall.md",
+        "old_sha256": "54fe50bd90962c1e66eff7c97e853f950dca9274ab2961efe170e78a18073303",
+        "new_sha256": "54fe50bd90962c1e66eff7c97e853f950dca9274ab2961efe170e78a18073303",
+        "status": "identical",
+        "new_license": "GPL-2.0-or-later",
+        "verificacion": "bytes de ambos tarballs y original histórico de repositorio coinciden con SHA-256 del manifiesto",
+        "estado_lote_028": "evidencia reutilizada de lote 018"
+      }
+    ],
+    "complementarias_candidatas_no_comprobadas": [
+      "rxrpc.7",
+      "llc.7",
+      "ieee802154.7",
+      "keyrings.7",
+      "netdevice.7",
+      "socket.7",
+      "capabilities.7",
+      "netlink.7"
+    ]
+  },
+  "incertidumbres_abiertas": [
+    "L028-A–F: pruebas de consultas/errores parciales, compat/LSM/BPF, FIPS/perfiles Kconfig, expansión de claves, interoperabilidad, proveedores RXKAD/RXGK/AFS restantes y PMTU; KUnit no ejecutado.",
+    "L028-G–I: conexión pendiente, eventos/errores, longitud/copia, ventanas y otros contratos LLC; prueba de runtime y compat.",
+    "L028-J–M: capacidad en user namespace propietario, visibilidad netlink, resultado y restitución de netns, opciones y bytes parciales.",
+    "L028-N–R: coherencia de cabecera y recepción, asociación a nivel de cupo, vida útil, cancelación, drivers, hardware, 6LoWPAN y proveedores restantes.",
+    "L028-T: tarballs/destino y complementarias sin nuevo cotejo, residuos y avisos, traducción/revisión humana integral.",
+    "Conservar todos los pendientes anteriores; no cerrar L027-A–T ni SCTP restante, L026-C/D, H/I, R/T, L025-D/E/T e I/O, L024-E/H y compat Q/R, BPF/verificador/JIT, TC/offloads, L020-H, TCP_INFO compat, dispositivos/FS, URING_CMD, MM/VFS, epoll y otros."
+  ],
+  "limites": [
+    "No ejecución, pruebas KUnit ni certificación de autoridad, claves, ABI compat/arquitecturas, hardware o rendimiento.",
+    "Inventarios directos y fuentes focalizadas; no equivalencia de todos los proveedores ni recorridos; no se usa porcentaje por rutas.",
+    "No se modifica el corpus histórico, no se duplica cruce ya acreditado; la verificación de tarballs/firmas, revisión textual y humana integral quedan pendientes. No se asignan anillos ni altera prioridad de T-001 o semilla."
+  ],
+  "siguiente": "029: otras familias de sockets pendientes; AF_BLUETOOTH y NFC como candidatos iniciales, acotar según evidencia y continuidad. Conservar 6LoWPAN, proveedores y todos los pendientes anteriores; aplicar protocolo de recuperación."
+}
