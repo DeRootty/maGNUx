@@ -89,6 +89,8 @@
 
 - Lote 034: [AppleTalk](revision-semantica/sockets-appletalk-retirada.md), [CAIF](revision-semantica/sockets-caif-retirada.md), [transportes CAIF](revision-semantica/sockets-caif-transportes.md), [HIPPI](revision-semantica/red-hippi-retirada.md) y [cruce man-pages](revision-semantica/man-pages-lote-034.md). Retirada de proveedores, transportes y controles; permanencia de identificadores frente a registro y disponibilidad. [Evidencia](revision-semantica/lote-034.json). L034-A–S/T, ejecución y revisión integral pendientes.
 
+- Lote 035: [IUCV](revision-semantica/sockets-iucv.md), [Phonet](revision-semantica/sockets-phonet.md), [L2TP](revision-semantica/red-l2tp.md), [PPPoL2TP](revision-semantica/sockets-pppol2tp.md), [PPPoX/PPPoE/PPTP](revision-semantica/sockets-pppox-pppoe-pptp.md), [PPP genérico](revision-semantica/red-ppp-proveedor.md) y [cruce man-pages](revision-semantica/man-pages-lote-035.md). Copia de opciones, ámbito de notificación, límite IPv6, reserva, retirada relay PPPoE, offload, recepción y ciclo de canales. [Evidencia](revision-semantica/lote-035.json). L035-A–S/T, ejecución y revisión integral pendientes.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.

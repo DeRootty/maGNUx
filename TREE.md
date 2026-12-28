@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2069 entradas: 1953 archivos, 116 directorios y 0 submódulos. 1193 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `f0ac5e88a19375ccea6e50e636c03fc7c33a8b020fdf81cf215add22bbf9515b`.
+**Inventario generado de las rutas versionadas.** 2077 entradas: 1961 archivos, 116 directorios y 0 submódulos. 1200 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `d3f29e628472f8d5e11f618deccf6ae9e85394213429fdf6de4e4224d876d4ee`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1617,6 +1617,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-032.json
 │   │       │   │   ├── lote-033.json
 │   │       │   │   ├── lote-034.json
+│   │       │   │   ├── lote-035.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── man-pages-lote-002.md
@@ -1651,6 +1652,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-032.md
 │   │       │   │   ├── man-pages-lote-033.md
 │   │       │   │   ├── man-pages-lote-034.md
+│   │       │   │   ├── man-pages-lote-035.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── memoria.md
 │   │       │   │   ├── montajes.md
@@ -1683,8 +1685,10 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── red-dispositivos-virtuales.md
 │   │       │   │   ├── red-ethtool.md
 │   │       │   │   ├── red-hippi-retirada.md
+│   │       │   │   ├── red-l2tp.md
 │   │       │   │   ├── red-namespaces-nsid.md
 │   │       │   │   ├── red-netdev-genl.md
+│   │       │   │   ├── red-ppp-proveedor.md
 │   │       │   │   ├── red-rtnetlink-enlaces.md
 │   │       │   │   ├── red-rutas-direcciones.md
 │   │       │   │   ├── red-sock-diag.md
@@ -1701,6 +1705,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── sockets-despacho.md
 │   │       │   │   ├── sockets-familias-ip.md
 │   │       │   │   ├── sockets-ieee802154.md
+│   │       │   │   ├── sockets-iucv.md
 │   │       │   │   ├── sockets-kcm.md
 │   │       │   │   ├── sockets-llc.md
 │   │       │   │   ├── sockets-mctp-control.md
@@ -1711,6 +1716,9 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── sockets-netlink.md
 │   │       │   │   ├── sockets-nfc.md
 │   │       │   │   ├── sockets-packet-can.md
+│   │       │   │   ├── sockets-phonet.md
+│   │       │   │   ├── sockets-pppol2tp.md
+│   │       │   │   ├── sockets-pppox-pppoe-pptp.md
 │   │       │   │   ├── sockets-radio-identificadores.md
 │   │       │   │   ├── sockets-radio-retirada.md
 │   │       │   │   ├── sockets-rds-control.md
@@ -3053,6 +3061,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-032.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-032.md)
 - [man-pages-lote-033.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-033.md)
 - [man-pages-lote-034.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-034.md)
+- [man-pages-lote-035.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-035.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memoria.md)
 - [montajes.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/montajes.md)
@@ -3085,8 +3094,10 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [red-dispositivos-virtuales.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-dispositivos-virtuales.md)
 - [red-ethtool.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-ethtool.md)
 - [red-hippi-retirada.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-hippi-retirada.md)
+- [red-l2tp.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-l2tp.md)
 - [red-namespaces-nsid.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-namespaces-nsid.md)
 - [red-netdev-genl.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-netdev-genl.md)
+- [red-ppp-proveedor.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-ppp-proveedor.md)
 - [red-rtnetlink-enlaces.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-rtnetlink-enlaces.md)
 - [red-rutas-direcciones.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-rutas-direcciones.md)
 - [red-sock-diag.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-sock-diag.md)
@@ -3103,6 +3114,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [sockets-despacho.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-despacho.md)
 - [sockets-familias-ip.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-familias-ip.md)
 - [sockets-ieee802154.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-ieee802154.md)
+- [sockets-iucv.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-iucv.md)
 - [sockets-kcm.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-kcm.md)
 - [sockets-llc.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-llc.md)
 - [sockets-mctp-control.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-mctp-control.md)
@@ -3113,6 +3125,9 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [sockets-netlink.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-netlink.md)
 - [sockets-nfc.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-nfc.md)
 - [sockets-packet-can.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-packet-can.md)
+- [sockets-phonet.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-phonet.md)
+- [sockets-pppol2tp.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-pppol2tp.md)
+- [sockets-pppox-pppoe-pptp.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-pppox-pppoe-pptp.md)
 - [sockets-radio-identificadores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-radio-identificadores.md)
 - [sockets-radio-retirada.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-radio-retirada.md)
 - [sockets-rds-control.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-rds-control.md)

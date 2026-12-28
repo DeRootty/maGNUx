@@ -1,0 +1,1589 @@
+{
+  "lote": "035",
+  "fecha": "2026-12-28",
+  "base": {
+    "version": "6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+  },
+  "destino": {
+    "version": "7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "estado": "cotejo-estatico-focalizado",
+  "base_maGNUx": "b9aeb54f53c1f626be58266cd465d724fa62c59f",
+  "recuperacion": {
+    "protocolo": "recuperacion-lotes.md",
+    "inicio": "master 034 confirmado; ausencia de rama 034; rama 035 existente en inventario/selección de 55 rutas. Selección local coincidente; 62 instancias antiguas recuperadas y comprobadas por SHA Git/SHA-256; solo las 48 restantes recuperadas (37 consultas de objetos únicos); 11 rutas complementarias (22 instancias) fijadas y verificadas; 12 rutas comunes identificadas sin doble acreditación.",
+    "checkpoints": "inventario, adquisición parcial recuperada, adquisición completa, complementarias, A–H, complementarias L2TP, I–O, P–S e integración candidata antes de auditoría; no contabilizables",
+    "evidencia": "blobs mantenidos por SHA Git y SHA-256 con refs exactos; artefactos publicados autosuficientes"
+  },
+  "fuentes": [
+    {
+      "path": "Documentation/networking/l2tp.rst",
+      "base_blob": "e8cf8b3e60ac963beb1239e582e04998659ebbff",
+      "target_blob": "e8cf8b3e60ac963beb1239e582e04998659ebbff",
+      "acreditacion_previa": [],
+      "base_sha256": "c69882901770636070c64f4f4ab8e130b0deb632a574b3f6880e57acf5f495f4",
+      "target_sha256": "c69882901770636070c64f4f4ab8e130b0deb632a574b3f6880e57acf5f495f4",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "Documentation/networking/phonet.rst",
+      "base_blob": "d705cc5b09fcf6b32cc4c1140de1e145f9167dd0",
+      "target_blob": "d705cc5b09fcf6b32cc4c1140de1e145f9167dd0",
+      "acreditacion_previa": [],
+      "base_sha256": "797d4815e1fd9dc541b93a46d534307aef30f728925b9ab4b751ae084cac8957",
+      "target_sha256": "797d4815e1fd9dc541b93a46d534307aef30f728925b9ab4b751ae084cac8957",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "Documentation/networking/ppp_generic.rst",
+      "base_blob": "5a10abce596437543ce2a3042b27d67816237f87",
+      "target_blob": "5a10abce596437543ce2a3042b27d67816237f87",
+      "acreditacion_previa": [],
+      "base_sha256": "af9eab34d4902d01497b95fd6ce1c51d737f5ab918d0d53a6ecd433148562d77",
+      "target_sha256": "af9eab34d4902d01497b95fd6ce1c51d737f5ab918d0d53a6ecd433148562d77",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/ppp/Kconfig",
+      "base_blob": "a1806b4b84beb257ad47ba34f3c7f0aff9758e68",
+      "target_blob": "4047f13b83dc09c7066803c02edc3f7cbd9ab43c",
+      "acreditacion_previa": [],
+      "base_sha256": "772d7e12b8782c1911d0602bfce67ea96bb775dc10679869723fb02590e6e869",
+      "target_sha256": "9dbcca206c94fab03eff6c87fd982b2380ba60cf6b874497242295c7b273f39c",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/ppp/Makefile",
+      "base_blob": "16c457d6b3244cd579897074d91749421b449f42",
+      "target_blob": "a815e14971799b02dc54e4febde6a444c4543df3",
+      "acreditacion_previa": [],
+      "base_sha256": "d7e78a8b0ba93b61c72ed20533c4e035fa262c5c8f2693d7c25ed38dae42adb0",
+      "target_sha256": "8630ab6d9e4d9451b40a1a4ff7dc54e5bedb3969935be08ebfe445700f036a83",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/ppp/ppp_generic.c",
+      "base_blob": "3148e1aff43e343e1c4620526871f759b968add8",
+      "target_blob": "29847dc4bb454987842fb11ee5e38e1db7cea2ed",
+      "acreditacion_previa": [],
+      "base_sha256": "03b384fb61bf16e7ecf6af19339bf1b496d21bc537b2ef1535f3ee41115e9e37",
+      "target_sha256": "bf9f204851e3989983c354b19920faf47716bffdf1a0c5149ba38016bbf0fa12",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/ppp/pppoe.c",
+      "base_blob": "f45163e7ce680fc6dc337a76b4d403e4173d3b62",
+      "target_blob": "67c28ac763efd449a09fbae84ec3e0e63c104c65",
+      "acreditacion_previa": [],
+      "base_sha256": "87e0686fa2b751015b6d8af94856a151ee33be064cf55c8723f23ab1dc4ed96f",
+      "target_sha256": "15442bf08984bfb2ebe517b39e59427884d10e3c002acff4f20f0ec7383dc1ea",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/ppp/pppox.c",
+      "base_blob": "61b3453469dce33eeee22b910bde6ed522763d8e",
+      "target_blob": "a6f72c813bef951714b499fe134d42504fa35cc3",
+      "acreditacion_previa": [],
+      "base_sha256": "f576087f902542062ae9cfa9e41be3432a5c050bc067dfec520bf76aba5db14e",
+      "target_sha256": "ade714f5e149b224c88eb168820912d9e2b6c8f79718bba724c44f7d197be60f",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/ppp/pptp.c",
+      "base_blob": "90737cb718928a2dddacdc098f1d48d4430d6ddd",
+      "target_blob": "a797a0606f6b4d74fe7c03aa4852cde2bea92e29",
+      "acreditacion_previa": [],
+      "base_sha256": "cee2e19a7de8dd438d6df760ee61ff4320cb1bb9490294e0ea0d124556e536a0",
+      "target_sha256": "2334de955250762b00e1b2eb183f6ccb3d2193f26bd9a4d2b566faa3dbd33a18",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/linux/net.h",
+      "base_blob": "ec09620f40f709df3663148e4d470594b3593941",
+      "target_blob": "470100ae7107733a687f9c3c4bcec3c9fcee1b5a",
+      "acreditacion_previa": [
+        "lote-018",
+        "lote-026",
+        "lote-028",
+        "lote-029",
+        "lote-032",
+        "lote-033"
+      ],
+      "base_sha256": "295efa9a9e601a6b219eec48721e4464d1013d80c103b35a1b96a79674a79c6d",
+      "target_sha256": "e1c989e11440688b70156fd95a8a3de2ed974937624135d2d07ffb2f059a80fa",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/linux/slab.h",
+      "base_blob": "a12601cc93a1bef3136010608f1ffef2c3cb3f80",
+      "target_blob": "cda126def67afd81b2fbfd3ed878e932863ded7f",
+      "acreditacion_previa": [
+        "lote-017",
+        "lote-028",
+        "lote-029",
+        "lote-031",
+        "lote-032",
+        "lote-033",
+        "lote-034"
+      ],
+      "base_sha256": "d3a7999286cbba4e0bb51db023dd5926ce13a355a574e4bbe86d638e6183fed1",
+      "target_sha256": "337952d0d5b16edc62f1b6c039e4fc5f298bd9a5cc2fc6975d2a7914639e3051",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/linux/socket.h",
+      "base_blob": "3b262487ec06032b885cad017ec828cc6a4142db",
+      "target_blob": "5a5eb12501032630f79b0714caab7cdfffdc351a",
+      "acreditacion_previa": [
+        "lote-018",
+        "lote-033",
+        "lote-034"
+      ],
+      "base_sha256": "be4fced57587c50436643cdcdafc786e4d5628a1dc8992ac0aa552ae6a9bd18e",
+      "target_sha256": "a6c9762c97d1ccb4ccb031ee1d9fa7cd46afccf1f9396f3377f2e6a900526348",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/net/iucv/af_iucv.h",
+      "base_blob": "df85d19fbf8492dc087d96aa0b3e33ee3762c575",
+      "target_blob": "df85d19fbf8492dc087d96aa0b3e33ee3762c575",
+      "acreditacion_previa": [],
+      "base_sha256": "6014ce2e824288c345fcbc9cba1b79e364a4ab290ce52683cb16b5b27ce2f06f",
+      "target_sha256": "6014ce2e824288c345fcbc9cba1b79e364a4ab290ce52683cb16b5b27ce2f06f",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/net/iucv/iucv.h",
+      "base_blob": "9804fa5d9c677bee262120f11995d6e5c73ce7b7",
+      "target_blob": "18f511da9a09848eead922a9c40a1a6be2d6064d",
+      "acreditacion_previa": [],
+      "base_sha256": "1dbb458dab478751849961be98942f86d39e24ee7702c919780bb5122c55a974",
+      "target_sha256": "682dba58acbc0d7eccf07682da8472cb21d71cd0da55bbead024da6182076da7",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/net/phonet/gprs.h",
+      "base_blob": "6b7f57b2f92c99e45e538e9b5fa75a72f4988cd7",
+      "target_blob": "6b7f57b2f92c99e45e538e9b5fa75a72f4988cd7",
+      "acreditacion_previa": [],
+      "base_sha256": "b0d4b1537abd5a00ba438a1de3f9904aea8bffb0f522b9a677e4bfdda4ad9461",
+      "target_sha256": "b0d4b1537abd5a00ba438a1de3f9904aea8bffb0f522b9a677e4bfdda4ad9461",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/net/phonet/pep.h",
+      "base_blob": "645dddf5ce77b0eb72948f22bbab93c224442fa8",
+      "target_blob": "645dddf5ce77b0eb72948f22bbab93c224442fa8",
+      "acreditacion_previa": [],
+      "base_sha256": "8c94fe2eadeba2d169262258ab477fec59137d69d91cf6c527ccd041b85e9851",
+      "target_sha256": "8c94fe2eadeba2d169262258ab477fec59137d69d91cf6c527ccd041b85e9851",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/net/phonet/phonet.h",
+      "base_blob": "cf5ecae4a2fcd70c45b5d27e05283ae6ae6ee2cc",
+      "target_blob": "cf5ecae4a2fcd70c45b5d27e05283ae6ae6ee2cc",
+      "acreditacion_previa": [],
+      "base_sha256": "04b444882f6ad47ed35d56829a7194d930b10ef8ebe75b1440c73a8ddf313d96",
+      "target_sha256": "04b444882f6ad47ed35d56829a7194d930b10ef8ebe75b1440c73a8ddf313d96",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/net/phonet/pn_dev.h",
+      "base_blob": "37a3e83531c63471ac59a34ac7dfeb70afea783c",
+      "target_blob": "37a3e83531c63471ac59a34ac7dfeb70afea783c",
+      "acreditacion_previa": [],
+      "base_sha256": "7177ef72b7c1fc62176609bc93bdd6ccc91938d9c16c8b943f2cfbe9f824696b",
+      "target_sha256": "7177ef72b7c1fc62176609bc93bdd6ccc91938d9c16c8b943f2cfbe9f824696b",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/net/sock.h",
+      "base_blob": "dd728a89c10f07ee0f901068a7d1267ac3466a75",
+      "target_blob": "14772519824b47016a4111c3c9df3ee4d192dcf5",
+      "acreditacion_previa": [
+        "lote-018",
+        "lote-033"
+      ],
+      "base_sha256": "8303ec134726b526effc63a256c6354cfa02defe4f66723f0ba4021c37f0c729",
+      "target_sha256": "f49b38b3ceae91dd463b45a9a20554154b057dde93531567bbc9127cfdeaff3f",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/uapi/linux/if_phonet.h",
+      "base_blob": "9c22c969ec69ec3ccc0165b38b2a61e80c12461f",
+      "target_blob": "9c22c969ec69ec3ccc0165b38b2a61e80c12461f",
+      "acreditacion_previa": [],
+      "base_sha256": "9535182054d85e96ff9ad4105465577c10d4100f9a5d81ba5915d45a6591812a",
+      "target_sha256": "9535182054d85e96ff9ad4105465577c10d4100f9a5d81ba5915d45a6591812a",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/uapi/linux/if_ppp.h",
+      "base_blob": "9048fabb7a4ea98fd91586089a984487dfc536d2",
+      "target_blob": "9048fabb7a4ea98fd91586089a984487dfc536d2",
+      "acreditacion_previa": [],
+      "base_sha256": "28b8a18cc917e23ddf4826b543e76752e718cd7eeefbef5593fb7598009e8887",
+      "target_sha256": "28b8a18cc917e23ddf4826b543e76752e718cd7eeefbef5593fb7598009e8887",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/uapi/linux/if_pppol2tp.h",
+      "base_blob": "a91044328bc90627f4fd240e29c5a20ce7bfc2a7",
+      "target_blob": "a91044328bc90627f4fd240e29c5a20ce7bfc2a7",
+      "acreditacion_previa": [],
+      "base_sha256": "78d3b13c9007fd22b8f302a532d74e65b4820b61b632b7b0cbf6004d4cb21f08",
+      "target_sha256": "78d3b13c9007fd22b8f302a532d74e65b4820b61b632b7b0cbf6004d4cb21f08",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/uapi/linux/if_pppox.h",
+      "base_blob": "9abd80dcc46f981c882aba11a9c46fcc54691516",
+      "target_blob": "7ae044d71fb725de2266a6de395717d5ec962b70",
+      "acreditacion_previa": [],
+      "base_sha256": "5fb6c8b685ffdf4e256d7890af9c4ee9c5677e2f273c9c59cb65582f534fa13d",
+      "target_sha256": "f2e93329afb571751373401b2bead13f6630ed157ab9fe448d230f64f598457e",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/uapi/linux/l2tp.h",
+      "base_blob": "7d81c3e1ec29aabd374e94f70ec1161e9f5f78ad",
+      "target_blob": "7d81c3e1ec29aabd374e94f70ec1161e9f5f78ad",
+      "acreditacion_previa": [],
+      "base_sha256": "36bfa86f1cc6ac3fdf218da3b72c3246e08a9f1ceb37b135e0745ff1dcf942aa",
+      "target_sha256": "36bfa86f1cc6ac3fdf218da3b72c3246e08a9f1ceb37b135e0745ff1dcf942aa",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/uapi/linux/net.h",
+      "base_blob": "4dabec6bd957d604dd3f18f7b9896c82a789eb87",
+      "target_blob": "4dabec6bd957d604dd3f18f7b9896c82a789eb87",
+      "acreditacion_previa": [
+        "lote-018",
+        "lote-033",
+        "lote-034"
+      ],
+      "base_sha256": "7a3044c1910301b969d43b181208e702d6c6174f2aa07fbc0789020078fcd3de",
+      "target_sha256": "7a3044c1910301b969d43b181208e702d6c6174f2aa07fbc0789020078fcd3de",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/uapi/linux/phonet.h",
+      "base_blob": "a2f6b37a593723c4186ed553238d808471761a9d",
+      "target_blob": "a2f6b37a593723c4186ed553238d808471761a9d",
+      "acreditacion_previa": [],
+      "base_sha256": "ce4826859cb1ce07314404ac8c7d576ddfe606753579821a5fe68ddd5ee09510",
+      "target_sha256": "ce4826859cb1ce07314404ac8c7d576ddfe606753579821a5fe68ddd5ee09510",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/uapi/linux/ppp-ioctl.h",
+      "base_blob": "1cc5ce0ae062ec179d7badb3c9006dbef689cb21",
+      "target_blob": "1cc5ce0ae062ec179d7badb3c9006dbef689cb21",
+      "acreditacion_previa": [],
+      "base_sha256": "92983e66097901ff10731249df4b1affd4d70e3c468796570a0fad090cec548f",
+      "target_sha256": "92983e66097901ff10731249df4b1affd4d70e3c468796570a0fad090cec548f",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/iucv/af_iucv.c",
+      "base_blob": "a8601a8782409fedec98c8e915c6636e2c916a96",
+      "target_blob": "b02c865c71fa5f9c9b435be42a56c34f22cd9907",
+      "acreditacion_previa": [],
+      "base_sha256": "537440ed6a392442feb9dc59ff160319277c80758f0b058a2620a18e689901a9",
+      "target_sha256": "6d52f74a4d3bb2b0c3832d77448a3b9fc6929152d16f7ca6bcdaf13b1d8a5b8c",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/iucv/iucv.c",
+      "base_blob": "473a7847d80bba36d838cfd99f82e707db46f149",
+      "target_blob": "e03bc4a74f6753198b07deba85b47c5e5d02b88e",
+      "acreditacion_previa": [],
+      "base_sha256": "bfac6ee5312a45c73d6943267519a7235ee868b940693983af0da04aac8a0e64",
+      "target_sha256": "71f3459cf5d6325edd7cc422f120df07af5050f657a4ebc1655fce544b256052",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/iucv/Kconfig",
+      "base_blob": "5cfddc9c6498369be6ed27217aaff15c63822016",
+      "target_blob": "5cfddc9c6498369be6ed27217aaff15c63822016",
+      "acreditacion_previa": [],
+      "base_sha256": "52b38669b4e16cb906169b3f3b86c518240cbfc372b6e7616ca5feaf92e9c02e",
+      "target_sha256": "52b38669b4e16cb906169b3f3b86c518240cbfc372b6e7616ca5feaf92e9c02e",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/iucv/Makefile",
+      "base_blob": "984d7ff056ed318ffe5611e1495fe1a2a718ee04",
+      "target_blob": "984d7ff056ed318ffe5611e1495fe1a2a718ee04",
+      "acreditacion_previa": [],
+      "base_sha256": "db785fdb73ba68f291015adaa246feda3ca0b29ff89a398af488d62d347dc90d",
+      "target_sha256": "db785fdb73ba68f291015adaa246feda3ca0b29ff89a398af488d62d347dc90d",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/Kconfig",
+      "base_blob": "1d3f757d4b07e0ac9640d9cf5871f6a9f9c97e90",
+      "target_blob": "76ab44aa439a6fa24fc3c0f8998871a25d94dbe7",
+      "acreditacion_previa": [
+        "lote-018",
+        "lote-033",
+        "lote-034"
+      ],
+      "base_sha256": "612f1b1aa72662d2f806807e211ed9dad34c8e569a568878a203f6f8da115e20",
+      "target_sha256": "1c0b9c9e69faeb549fe3bf5d0228ec43a34b7406ae02fd0e9544a620066e0618",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/l2tp/Kconfig",
+      "base_blob": "b7856748e9605d6af394481d7121c88e3db935cc",
+      "target_blob": "0de178d5baba417979dee9d683b3b396a8eb292e",
+      "acreditacion_previa": [],
+      "base_sha256": "c8715f637a054b78c4e9891d52ead2f1d65ee7e9f5e1a6c6676bc13c3ee5fb17",
+      "target_sha256": "0734ebc3b1de8c201e9fad396be218fbac0fcb517c669011f178028c444d5e23",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/l2tp/l2tp_core.c",
+      "base_blob": "1d575005a58e20f0c63728ef808292b523d001ab",
+      "target_blob": "0cd3e38bf662fc393ff5764ba0fbd9990343cde8",
+      "acreditacion_previa": [],
+      "base_sha256": "6ac956417191e80356769da8859146ad8194ddbc8205bca747e3c165bb4c9238",
+      "target_sha256": "9f03771c9622a9e095181dff52f675ca3a8ccc8b51fc7a7fd40acc94d79054d6",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/l2tp/l2tp_core.h",
+      "base_blob": "25ae4c25d3efff1c20bfa3278cb64a37b01e1b34",
+      "target_blob": "25ae4c25d3efff1c20bfa3278cb64a37b01e1b34",
+      "acreditacion_previa": [],
+      "base_sha256": "69601828688ee143bee1181a0dacfa6dbf4831061d5acf770fb01ea6c48db794",
+      "target_sha256": "69601828688ee143bee1181a0dacfa6dbf4831061d5acf770fb01ea6c48db794",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/l2tp/l2tp_debugfs.c",
+      "base_blob": "17c3a6db4c227424223db22d0813995e37d3008e",
+      "target_blob": "58d1d6a7768ef1946fe7915f19da7183a3a06513",
+      "acreditacion_previa": [],
+      "base_sha256": "c0b80393d6a4563e0f151ca8b174ba69ed103fbdd7540d129b396a04fc25f4c6",
+      "target_sha256": "15e8ea9fff3f44877a553c9088d96f2e545dbd1cd83e01d1e1b56618d7f201ea",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/l2tp/l2tp_eth.c",
+      "base_blob": "cf0b66f4fb29b6c0337a5f90d940b078c86895a4",
+      "target_blob": "a4956ef9574ccd879c7ed1705804dabe1630f7c8",
+      "acreditacion_previa": [],
+      "base_sha256": "03bbb805fc8b7dece11c042205a58ef6a5a02e38cd303cf2bee7e9fcaa18cac9",
+      "target_sha256": "5f9407bd26aadcdab516ee170f1f66d05f3b766fd2e21e4ee822185611433dd3",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/l2tp/l2tp_ip.c",
+      "base_blob": "e9565bbdc4f629dcf86312a05ed67b3a02db8380",
+      "target_blob": "acb2570c11f6aa924478ee3562d409bb5fd081e7",
+      "acreditacion_previa": [],
+      "base_sha256": "f90f9cc6f187e90695a7c9663b80ad9caef7c2d9d4bf9d14cc535e67b4895aa2",
+      "target_sha256": "f993923333c0fd9dc607b9f98bac0b2903e4ad1eacd878cf9fb36d4eaaa554cc",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/l2tp/l2tp_ip6.c",
+      "base_blob": "2d26d10b66125482f3fefe0a58e23cedbe85c0ff",
+      "target_blob": "be1fd51581bc34b5d4498fce278d88b1104a09ce",
+      "acreditacion_previa": [],
+      "base_sha256": "b1adb54ab9512c9634f7600b7bed5153061bc67859dea985ce1621732b1e1b70",
+      "target_sha256": "49a666c3aa42e1341e2f5ee9ce291e3e02d5155ff732d603d503dd39b0c0f494",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/l2tp/l2tp_netlink.c",
+      "base_blob": "a9221c7360b7047789a34e5af72f30d69908abcb",
+      "target_blob": "a07009d4cb0099b1454067fe4e83f7e3ba00b87e",
+      "acreditacion_previa": [],
+      "base_sha256": "b36a4267d6a868af7b63c6eab27165e8949f279d5e28bb75aa0fd1dce0ad86d8",
+      "target_sha256": "93350f8c25ad330a8ff40b630d67f8d72349716e8392c7fca26ed13f160ea20a",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/l2tp/l2tp_ppp.c",
+      "base_blob": "dda3d123378024fcd8fec72d103513c4b7759423",
+      "target_blob": "4f311d473a646b18b2cacd0304eea16a5621415d",
+      "acreditacion_previa": [],
+      "base_sha256": "e99861e995b1415c5c669232e0a68938a33d49c439c2bafda5fd64cd0a3e0258",
+      "target_sha256": "e567be2f8bd348fb388b755a98e79b3c5c299d7b728ab85882caf95ee21dc11f",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/l2tp/Makefile",
+      "base_blob": "cf8f27071d3f758af0bc1fbd1c0a055722650dea",
+      "target_blob": "cf8f27071d3f758af0bc1fbd1c0a055722650dea",
+      "acreditacion_previa": [],
+      "base_sha256": "09bc443d118989ce0a2525a4edf0707b182997e9a69e154b58dc342d15e66cf6",
+      "target_sha256": "09bc443d118989ce0a2525a4edf0707b182997e9a69e154b58dc342d15e66cf6",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/l2tp/trace.h",
+      "base_blob": "8596eaa12a2e6694d338a5e966830a08c594a861",
+      "target_blob": "8596eaa12a2e6694d338a5e966830a08c594a861",
+      "acreditacion_previa": [],
+      "base_sha256": "d98f14e28e452f6ea82efce78cf980ec163edfc1dc754daf8f3bae694d877816",
+      "target_sha256": "d98f14e28e452f6ea82efce78cf980ec163edfc1dc754daf8f3bae694d877816",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/Makefile",
+      "base_blob": "90e3d72bf58b2cb9b199433594b3d1963858dacd",
+      "target_blob": "5b2dd7f07a85e9e78064ddba896d091557107500",
+      "acreditacion_previa": [
+        "lote-018",
+        "lote-033",
+        "lote-034"
+      ],
+      "base_sha256": "58f3d0339530be8a8dd04585f68abbd754bc5810d6ec0ab167870c1b1a2d5552",
+      "target_sha256": "639261748f1ad0470c0dae760676dc41df8c4303b981dc9fbc71bd101d91eabb",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/phonet/af_phonet.c",
+      "base_blob": "d89225d6bfd3bf7668edf3d0fe563f7bbc97de2c",
+      "target_blob": "e70ade97bf17ec976a58011ff1fc95572bf6c465",
+      "acreditacion_previa": [],
+      "base_sha256": "d4908c2d08edad6266823011b7bc96b7da76080aea3e575da7a0e4fddb7bfb3e",
+      "target_sha256": "6b48b4ddefbe3f88492ed57f0a5f4b1f4b393b1fd9983018aa6e3d2fa5fae4d6",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/phonet/datagram.c",
+      "base_blob": "22cf23f068328ebed36cf2040434fac64696158c",
+      "target_blob": "22cf23f068328ebed36cf2040434fac64696158c",
+      "acreditacion_previa": [],
+      "base_sha256": "d220131b7d372d3a1a6304b71f10068ad4c486a7774913180070a6c658971fcf",
+      "target_sha256": "d220131b7d372d3a1a6304b71f10068ad4c486a7774913180070a6c658971fcf",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/phonet/Kconfig",
+      "base_blob": "07f2c217210ba6695c2e7424c10920c9217e8aed",
+      "target_blob": "07f2c217210ba6695c2e7424c10920c9217e8aed",
+      "acreditacion_previa": [],
+      "base_sha256": "4c35901f713c6002ab5dd9e96f6fa80e7b9223a5aad65a49ce9bed6cf625480c",
+      "target_sha256": "4c35901f713c6002ab5dd9e96f6fa80e7b9223a5aad65a49ce9bed6cf625480c",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/phonet/Makefile",
+      "base_blob": "444f875932b989f5d338411a004885d0706fbe0f",
+      "target_blob": "444f875932b989f5d338411a004885d0706fbe0f",
+      "acreditacion_previa": [],
+      "base_sha256": "be9886fc770763d3b645357ff4260ba5017f1fe5618e292ccd6ddd646314322c",
+      "target_sha256": "be9886fc770763d3b645357ff4260ba5017f1fe5618e292ccd6ddd646314322c",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/phonet/pep-gprs.c",
+      "base_blob": "7f68d8662cfb03cabb7f184ff0944eb8cebcbde5",
+      "target_blob": "7f68d8662cfb03cabb7f184ff0944eb8cebcbde5",
+      "acreditacion_previa": [],
+      "base_sha256": "09d0c35ec8a8841d30c82136df1f0f2223f3c80cffb74a433f9016804e6c93f5",
+      "target_sha256": "09d0c35ec8a8841d30c82136df1f0f2223f3c80cffb74a433f9016804e6c93f5",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/phonet/pep.c",
+      "base_blob": "36c85811fd08b1570696c9c4daf141e6db7664f5",
+      "target_blob": "bd1cdd00edfa55b55abcb8294d6b4c1b52854f66",
+      "acreditacion_previa": [],
+      "base_sha256": "47facc544317506836a0c265815c92f9904f3de9066b4b63330a6c6f0049fa33",
+      "target_sha256": "fa6ec18ac69515724f56964d8cef13211e724abfc146134e0e6d20253ed1998d",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/phonet/pn_dev.c",
+      "base_blob": "4bf8f63d45a9a0a3e85dca412c3d1673e3bc1a1e",
+      "target_blob": "1272d49cd0385f879bf6b95d6680a43a5ffc5f30",
+      "acreditacion_previa": [],
+      "base_sha256": "ea8f403dea8dcd1a53f5c0205215008bd05adeee2e8e31f14a8b26330cbe6d28",
+      "target_sha256": "f4e3705917bc10bb618817c943a21117b3f6f4d4e2e98c767304dc045726f3d4",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/phonet/pn_netlink.c",
+      "base_blob": "b9043c92dc246f8c5c313b262eb3ec4afad47ecb",
+      "target_blob": "b9043c92dc246f8c5c313b262eb3ec4afad47ecb",
+      "acreditacion_previa": [],
+      "base_sha256": "8dba068478edc88f43b7fed5ba3cadb57e0cf788c7e5b8195d252ce5207d24c1",
+      "target_sha256": "8dba068478edc88f43b7fed5ba3cadb57e0cf788c7e5b8195d252ce5207d24c1",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/phonet/socket.c",
+      "base_blob": "f0e2a8bf8fdc7cf62cbcde579468a0a8522cd600",
+      "target_blob": "631a99cdbd006b9f7d865768e9fc191f8dbf989b",
+      "acreditacion_previa": [],
+      "base_sha256": "7726f3331c26feecaf2b2e0710c7f7c581ec55ed7651bbda415b7f15372a1f63",
+      "target_sha256": "173eb474efef45bec5603698ac4aef6a6b548a4968b6b12a828451f32076755d",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/phonet/sysctl.c",
+      "base_blob": "463a74a27d3e85ff413892c151e21883bf12cd6d",
+      "target_blob": "463a74a27d3e85ff413892c151e21883bf12cd6d",
+      "acreditacion_previa": [],
+      "base_sha256": "8891f5d12a947bc7387d998755f40e937d00860e81f501416b5cb09eb32eff4b",
+      "target_sha256": "8891f5d12a947bc7387d998755f40e937d00860e81f501416b5cb09eb32eff4b",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/socket.c",
+      "base_blob": "fcf86543b2d497d5de4268a89ecd495bbe881cfe",
+      "target_blob": "13b4755d655170d70e00881b28353f91b2cacf6c",
+      "acreditacion_previa": [
+        "lote-013",
+        "lote-014",
+        "lote-018",
+        "lote-026",
+        "lote-027",
+        "lote-028",
+        "lote-029",
+        "lote-032",
+        "lote-033",
+        "lote-034"
+      ],
+      "base_sha256": "ac121df7539504560e85241e6371d0f41887b541091e3eb3d9740cb98155a3ec",
+      "target_sha256": "9eb9b0c1eb5c43be8805bfa81c3aefbfd8a89e7c98566e8686a51e25f4438b7f",
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/linux/if_pppox.h",
+      "base_blob": "db45d6f1c4f49c0ff5c0da09b71fc3bbe7e4ff5e",
+      "target_blob": "594d6dc3f4c9e5824873b6ec0a0682a577c14281",
+      "base_sha256": "6736c3e8dc5de20dc511cc36294af9b7da5919e09976e12af3856a9cf04bcf14",
+      "target_sha256": "bbd5ce741424a5f9ff16956d78df1a48b8eff50ca8187e5679f06ddc11f77e71",
+      "acreditacion_previa": [],
+      "scope": "fuente complementaria seleccionada de contrato"
+    },
+    {
+      "path": "include/linux/ppp_channel.h",
+      "base_blob": "d0646c2518b2a3503bef64c15e6a52309568448b",
+      "target_blob": "15bc3aa4f1715c265a5808fcc1cc2b93cc44c519",
+      "base_sha256": "01fde14ef2e9f2f8e75c1b3d2a9b58649a4c9f725eb8fb354d75f05e7f4a5f85",
+      "target_sha256": "30e3c9388dfda0743cdd0d545a899e465267e5b29ce615f9c127724e28569b18",
+      "acreditacion_previa": [],
+      "scope": "fuente complementaria seleccionada de contrato"
+    },
+    {
+      "path": "include/linux/string.h",
+      "base_blob": "fdd3442c6bcbd786e177b6e87358e1065a0ffafc",
+      "target_blob": "5702daca4326b7ebbfcecf6a84f710fe75ef8542",
+      "base_sha256": "6dad7c9cb1d6adf132da850f32fc7c3fbb263086925393db7fe1ef02d4f18881",
+      "target_sha256": "4dbc380b35f81d4e3992abae48fbb23b4f392fd28f633d0d96114be166d5dfd5",
+      "acreditacion_previa": [],
+      "scope": "fuente complementaria seleccionada de contrato"
+    },
+    {
+      "path": "include/net/genetlink.h",
+      "base_blob": "7b84f2cef8b1f9134931394a358fb40b0c6cf98f",
+      "target_blob": "d70510ac31ab54888926c98f08b1ea3afce172a2",
+      "base_sha256": "8d0e268cf11a8cbfff6ee166e47dc7b2c36fc29b55f329666b63914d2207db2d",
+      "target_sha256": "c6e481d22a8e0791e334547b63b85f93d492f2b31e4d7e678b565725f5ab1051",
+      "acreditacion_previa": [],
+      "scope": "fuente complementaria seleccionada de contrato"
+    },
+    {
+      "path": "include/net/gro.h",
+      "base_blob": "e3b8ac573f73c325ce6b9311f6ac54d0d17044f6",
+      "target_blob": "7a19d448645636efc28a89506f5f755a09a3fa0c",
+      "base_sha256": "e84ab3351a6b11e5635be936575db27f9a6b5dc1ef2eaa2a91b55bb6b5327735",
+      "target_sha256": "7ee2ccbacda214797184f96e7398895a9a969b51ea710f22c9a57b6a783169a3",
+      "acreditacion_previa": [],
+      "scope": "fuente complementaria seleccionada de contrato"
+    },
+    {
+      "path": "include/net/netlink.h",
+      "base_blob": "1a8356ca4b786fbac95dbfbba4409939d7001dff",
+      "target_blob": "b5048dd1d5115dc94e9ea18b3b6d1822c878a75d",
+      "base_sha256": "c43108f86579b9d0ff285626667437e7d3108df8e118284f65e0c59712e3afb6",
+      "target_sha256": "a250752a467d09072cc202c30e99be30235068847fa92f2d847be71a6ad1a9ae",
+      "acreditacion_previa": [
+        "lote-019",
+        "lote-020"
+      ],
+      "scope": "fuente complementaria seleccionada de contrato"
+    },
+    {
+      "path": "include/net/udp.h",
+      "base_blob": "cffedb3e40f24513e44fb7598c0ad917fd15b616",
+      "target_blob": "1fee17274745f0b52837b7eb2498dbc423a450fd",
+      "base_sha256": "c23d10463d4f4b1297334cd506a9a77f24efab9c5e3a1034514973601383ce06",
+      "target_sha256": "a7af69273c985bb15bc8b685b9753f6d959618dfa96e6dd58be0ffc4894c1eb4",
+      "acreditacion_previa": [
+        "lote-021",
+        "lote-031"
+      ],
+      "scope": "fuente complementaria seleccionada de contrato"
+    },
+    {
+      "path": "include/net/udp_tunnel.h",
+      "base_blob": "d97ee26ba4f66f5e04fd18dc51135070c7717134",
+      "target_blob": "498b7b262fa94330bd70b3211ab809fe5bf58add",
+      "base_sha256": "e0f09864b4d56579c8dd308422e7d2740045fb64bc567f07af890f8b181a449f",
+      "target_sha256": "96897f64b7fa9efdfbfe136f14ef8bc45d547b7a0edc91ae9591e9261ddf3ada",
+      "acreditacion_previa": [],
+      "scope": "fuente complementaria seleccionada de contrato"
+    },
+    {
+      "path": "net/ipv4/udp_tunnel_core.c",
+      "base_blob": "4f7e7d24594aa431c212cde7950f9dbebdb82ca4",
+      "target_blob": "29581c94fdcf80bc042e8c9fb5200ac3f4118484",
+      "base_sha256": "fc9e933911f489ab23593c11803290dd784cce86c150ea4cb093cff4ffe56b7b",
+      "target_sha256": "f3c17a0a854da3431c5babddf5778dd3f3b60173d183add01620e0c7c94c8a17",
+      "acreditacion_previa": [],
+      "scope": "fuente complementaria seleccionada de contrato"
+    },
+    {
+      "path": "include/linux/udp.h",
+      "base_blob": "58795688a18636ea79aa1f5d06eacc676a2e7849",
+      "target_blob": "998906ec3b32add4652bde3ee9c28e8b2b98ce51",
+      "base_sha256": "4fdf2399c47520b308c6b87e2faa4130533c1b1d003a2346ae197d546149be56",
+      "target_sha256": "e12bc72145c198065c100ec2de0a05d3e230e91ccd02a2e84fec04294ffd274e",
+      "acreditacion_previa": [
+        "lote-021",
+        "lote-031"
+      ],
+      "scope": "fuente complementaria seleccionada de contrato"
+    },
+    {
+      "path": "lib/nlattr.c",
+      "base_blob": "be9c576b6e2dc6d35d67d31f15014ab747f478ce",
+      "target_blob": "be9c576b6e2dc6d35d67d31f15014ab747f478ce",
+      "base_sha256": "f0f72da82496244583173cd27d46bc0a69113d89a3853adc5247dd24a06aa762",
+      "target_sha256": "f0f72da82496244583173cd27d46bc0a69113d89a3853adc5247dd24a06aa762",
+      "acreditacion_previa": [
+        "lote-018",
+        "lote-019",
+        "lote-020",
+        "lote-021",
+        "lote-024"
+      ],
+      "scope": "fuente complementaria seleccionada de contrato"
+    }
+  ],
+  "control_fuentes": {
+    "rutas_seleccionadas": 66,
+    "pareadas": 66,
+    "identicas": 27,
+    "modificadas": 39,
+    "retiradas_unilaterales": 0,
+    "blobs_verificados": 132,
+    "objetos_git_distintos": 105,
+    "rutas_nuevas": 54,
+    "rutas_nuevas_identicas": 25,
+    "rutas_nuevas_modificadas": 29,
+    "rutas_nuevas_retiradas_unilaterales": 0,
+    "blobs_nuevos": 108,
+    "rutas_comunes": 12,
+    "blobs_comunes": 24,
+    "instancias_recuperadas_cache_y_verificadas": 62,
+    "instancias_restantes_adquiridas": 48,
+    "consultas_deduplicadas_restantes": 37,
+    "instancias_complementarias": 22,
+    "consultas_fallidas": [],
+    "contratos_nuevos": 19
+  },
+  "inventarios_de_directorios": [
+    {
+      "ruta": "net/iucv",
+      "entradas_base": 4,
+      "entradas_destino": 4,
+      "metodo": "Inventario completo de directorio",
+      "sha_por_entrada": [
+        {
+          "nombre": "Kconfig",
+          "base": "5cfddc9c6498369be6ed27217aaff15c63822016",
+          "destino": "5cfddc9c6498369be6ed27217aaff15c63822016"
+        },
+        {
+          "nombre": "Makefile",
+          "base": "984d7ff056ed318ffe5611e1495fe1a2a718ee04",
+          "destino": "984d7ff056ed318ffe5611e1495fe1a2a718ee04"
+        },
+        {
+          "nombre": "af_iucv.c",
+          "base": "a8601a8782409fedec98c8e915c6636e2c916a96",
+          "destino": "b02c865c71fa5f9c9b435be42a56c34f22cd9907"
+        },
+        {
+          "nombre": "iucv.c",
+          "base": "473a7847d80bba36d838cfd99f82e707db46f149",
+          "destino": "e03bc4a74f6753198b07deba85b47c5e5d02b88e"
+        }
+      ]
+    },
+    {
+      "ruta": "net/phonet",
+      "entradas_base": 10,
+      "entradas_destino": 10,
+      "metodo": "Inventario completo de directorio",
+      "sha_por_entrada": [
+        {
+          "nombre": "Kconfig",
+          "base": "07f2c217210ba6695c2e7424c10920c9217e8aed",
+          "destino": "07f2c217210ba6695c2e7424c10920c9217e8aed"
+        },
+        {
+          "nombre": "Makefile",
+          "base": "444f875932b989f5d338411a004885d0706fbe0f",
+          "destino": "444f875932b989f5d338411a004885d0706fbe0f"
+        },
+        {
+          "nombre": "af_phonet.c",
+          "base": "d89225d6bfd3bf7668edf3d0fe563f7bbc97de2c",
+          "destino": "e70ade97bf17ec976a58011ff1fc95572bf6c465"
+        },
+        {
+          "nombre": "datagram.c",
+          "base": "22cf23f068328ebed36cf2040434fac64696158c",
+          "destino": "22cf23f068328ebed36cf2040434fac64696158c"
+        },
+        {
+          "nombre": "pep-gprs.c",
+          "base": "7f68d8662cfb03cabb7f184ff0944eb8cebcbde5",
+          "destino": "7f68d8662cfb03cabb7f184ff0944eb8cebcbde5"
+        },
+        {
+          "nombre": "pep.c",
+          "base": "36c85811fd08b1570696c9c4daf141e6db7664f5",
+          "destino": "bd1cdd00edfa55b55abcb8294d6b4c1b52854f66"
+        },
+        {
+          "nombre": "pn_dev.c",
+          "base": "4bf8f63d45a9a0a3e85dca412c3d1673e3bc1a1e",
+          "destino": "1272d49cd0385f879bf6b95d6680a43a5ffc5f30"
+        },
+        {
+          "nombre": "pn_netlink.c",
+          "base": "b9043c92dc246f8c5c313b262eb3ec4afad47ecb",
+          "destino": "b9043c92dc246f8c5c313b262eb3ec4afad47ecb"
+        },
+        {
+          "nombre": "socket.c",
+          "base": "f0e2a8bf8fdc7cf62cbcde579468a0a8522cd600",
+          "destino": "631a99cdbd006b9f7d865768e9fc191f8dbf989b"
+        },
+        {
+          "nombre": "sysctl.c",
+          "base": "463a74a27d3e85ff413892c151e21883bf12cd6d",
+          "destino": "463a74a27d3e85ff413892c151e21883bf12cd6d"
+        }
+      ]
+    },
+    {
+      "ruta": "net/l2tp",
+      "entradas_base": 11,
+      "entradas_destino": 11,
+      "metodo": "Inventario completo de directorio",
+      "sha_por_entrada": [
+        {
+          "nombre": "Kconfig",
+          "base": "b7856748e9605d6af394481d7121c88e3db935cc",
+          "destino": "0de178d5baba417979dee9d683b3b396a8eb292e"
+        },
+        {
+          "nombre": "Makefile",
+          "base": "cf8f27071d3f758af0bc1fbd1c0a055722650dea",
+          "destino": "cf8f27071d3f758af0bc1fbd1c0a055722650dea"
+        },
+        {
+          "nombre": "l2tp_core.c",
+          "base": "1d575005a58e20f0c63728ef808292b523d001ab",
+          "destino": "0cd3e38bf662fc393ff5764ba0fbd9990343cde8"
+        },
+        {
+          "nombre": "l2tp_core.h",
+          "base": "25ae4c25d3efff1c20bfa3278cb64a37b01e1b34",
+          "destino": "25ae4c25d3efff1c20bfa3278cb64a37b01e1b34"
+        },
+        {
+          "nombre": "l2tp_debugfs.c",
+          "base": "17c3a6db4c227424223db22d0813995e37d3008e",
+          "destino": "58d1d6a7768ef1946fe7915f19da7183a3a06513"
+        },
+        {
+          "nombre": "l2tp_eth.c",
+          "base": "cf0b66f4fb29b6c0337a5f90d940b078c86895a4",
+          "destino": "a4956ef9574ccd879c7ed1705804dabe1630f7c8"
+        },
+        {
+          "nombre": "l2tp_ip.c",
+          "base": "e9565bbdc4f629dcf86312a05ed67b3a02db8380",
+          "destino": "acb2570c11f6aa924478ee3562d409bb5fd081e7"
+        },
+        {
+          "nombre": "l2tp_ip6.c",
+          "base": "2d26d10b66125482f3fefe0a58e23cedbe85c0ff",
+          "destino": "be1fd51581bc34b5d4498fce278d88b1104a09ce"
+        },
+        {
+          "nombre": "l2tp_netlink.c",
+          "base": "a9221c7360b7047789a34e5af72f30d69908abcb",
+          "destino": "a07009d4cb0099b1454067fe4e83f7e3ba00b87e"
+        },
+        {
+          "nombre": "l2tp_ppp.c",
+          "base": "dda3d123378024fcd8fec72d103513c4b7759423",
+          "destino": "4f311d473a646b18b2cacd0304eea16a5621415d"
+        },
+        {
+          "nombre": "trace.h",
+          "base": "8596eaa12a2e6694d338a5e966830a08c594a861",
+          "destino": "8596eaa12a2e6694d338a5e966830a08c594a861"
+        }
+      ]
+    },
+    {
+      "ruta": "drivers/net/ppp",
+      "entradas_base": 12,
+      "entradas_destino": 12,
+      "metodo": "Inventario de entradas seleccionadas",
+      "sha_por_entrada": [
+        {
+          "nombre": "Kconfig",
+          "base": "a1806b4b84beb257ad47ba34f3c7f0aff9758e68",
+          "destino": "4047f13b83dc09c7066803c02edc3f7cbd9ab43c"
+        },
+        {
+          "nombre": "Makefile",
+          "base": "16c457d6b3244cd579897074d91749421b449f42",
+          "destino": "a815e14971799b02dc54e4febde6a444c4543df3"
+        },
+        {
+          "nombre": "ppp_generic.c",
+          "base": "3148e1aff43e343e1c4620526871f759b968add8",
+          "destino": "29847dc4bb454987842fb11ee5e38e1db7cea2ed"
+        },
+        {
+          "nombre": "pppoe.c",
+          "base": "f45163e7ce680fc6dc337a76b4d403e4173d3b62",
+          "destino": "67c28ac763efd449a09fbae84ec3e0e63c104c65"
+        },
+        {
+          "nombre": "pppox.c",
+          "base": "61b3453469dce33eeee22b910bde6ed522763d8e",
+          "destino": "a6f72c813bef951714b499fe134d42504fa35cc3"
+        },
+        {
+          "nombre": "pptp.c",
+          "base": "90737cb718928a2dddacdc098f1d48d4430d6ddd",
+          "destino": "a797a0606f6b4d74fe7c03aa4852cde2bea92e29"
+        }
+      ]
+    },
+    {
+      "ruta": "include/net/iucv",
+      "entradas_base": 2,
+      "entradas_destino": 2,
+      "metodo": "Inventario completo de directorio",
+      "sha_por_entrada": [
+        {
+          "nombre": "af_iucv.h",
+          "base": "df85d19fbf8492dc087d96aa0b3e33ee3762c575",
+          "destino": "df85d19fbf8492dc087d96aa0b3e33ee3762c575"
+        },
+        {
+          "nombre": "iucv.h",
+          "base": "9804fa5d9c677bee262120f11995d6e5c73ce7b7",
+          "destino": "18f511da9a09848eead922a9c40a1a6be2d6064d"
+        }
+      ]
+    },
+    {
+      "ruta": "include/net/phonet",
+      "entradas_base": 4,
+      "entradas_destino": 4,
+      "metodo": "Inventario completo de directorio",
+      "sha_por_entrada": [
+        {
+          "nombre": "gprs.h",
+          "base": "6b7f57b2f92c99e45e538e9b5fa75a72f4988cd7",
+          "destino": "6b7f57b2f92c99e45e538e9b5fa75a72f4988cd7"
+        },
+        {
+          "nombre": "pep.h",
+          "base": "645dddf5ce77b0eb72948f22bbab93c224442fa8",
+          "destino": "645dddf5ce77b0eb72948f22bbab93c224442fa8"
+        },
+        {
+          "nombre": "phonet.h",
+          "base": "cf5ecae4a2fcd70c45b5d27e05283ae6ae6ee2cc",
+          "destino": "cf5ecae4a2fcd70c45b5d27e05283ae6ae6ee2cc"
+        },
+        {
+          "nombre": "pn_dev.h",
+          "base": "37a3e83531c63471ac59a34ac7dfeb70afea783c",
+          "destino": "37a3e83531c63471ac59a34ac7dfeb70afea783c"
+        }
+      ]
+    },
+    {
+      "ruta": "include/uapi/linux",
+      "entradas_base": 605,
+      "entradas_destino": 597,
+      "metodo": "Inventario de entradas seleccionadas",
+      "sha_por_entrada": [
+        {
+          "nombre": "if_phonet.h",
+          "base": "9c22c969ec69ec3ccc0165b38b2a61e80c12461f",
+          "destino": "9c22c969ec69ec3ccc0165b38b2a61e80c12461f"
+        },
+        {
+          "nombre": "phonet.h",
+          "base": "a2f6b37a593723c4186ed553238d808471761a9d",
+          "destino": "a2f6b37a593723c4186ed553238d808471761a9d"
+        },
+        {
+          "nombre": "if_pppox.h",
+          "base": "9abd80dcc46f981c882aba11a9c46fcc54691516",
+          "destino": "7ae044d71fb725de2266a6de395717d5ec962b70"
+        },
+        {
+          "nombre": "if_pppol2tp.h",
+          "base": "a91044328bc90627f4fd240e29c5a20ce7bfc2a7",
+          "destino": "a91044328bc90627f4fd240e29c5a20ce7bfc2a7"
+        },
+        {
+          "nombre": "l2tp.h",
+          "base": "7d81c3e1ec29aabd374e94f70ec1161e9f5f78ad",
+          "destino": "7d81c3e1ec29aabd374e94f70ec1161e9f5f78ad"
+        },
+        {
+          "nombre": "ppp-ioctl.h",
+          "base": "1cc5ce0ae062ec179d7badb3c9006dbef689cb21",
+          "destino": "1cc5ce0ae062ec179d7badb3c9006dbef689cb21"
+        },
+        {
+          "nombre": "if_ppp.h",
+          "base": "9048fabb7a4ea98fd91586089a984487dfc536d2",
+          "destino": "9048fabb7a4ea98fd91586089a984487dfc536d2"
+        }
+      ]
+    },
+    {
+      "ruta": "Documentation/networking",
+      "entradas_base": 134,
+      "entradas_destino": 129,
+      "metodo": "Inventario de entradas seleccionadas",
+      "sha_por_entrada": [
+        {
+          "nombre": "l2tp.rst",
+          "base": "e8cf8b3e60ac963beb1239e582e04998659ebbff",
+          "destino": "e8cf8b3e60ac963beb1239e582e04998659ebbff"
+        },
+        {
+          "nombre": "phonet.rst",
+          "base": "d705cc5b09fcf6b32cc4c1140de1e145f9167dd0",
+          "destino": "d705cc5b09fcf6b32cc4c1140de1e145f9167dd0"
+        },
+        {
+          "nombre": "ppp_generic.rst",
+          "base": "5a10abce596437543ce2a3042b27d67816237f87",
+          "destino": "5a10abce596437543ce2a3042b27d67816237f87"
+        }
+      ]
+    }
+  ],
+  "contratos": [
+    {
+      "id": "L035-A",
+      "descripcion": "Construcción, registro y admisión de AF_IUCV",
+      "estado": "equivalencia-estatica-localizada",
+      "fuentes": [
+        "net/iucv/Kconfig",
+        "net/iucv/Makefile",
+        "net/iucv/af_iucv.c",
+        "include/net/iucv/af_iucv.h",
+        "include/linux/socket.h",
+        "net/socket.c"
+      ],
+      "ficha": "sockets-iucv.md"
+    },
+    {
+      "id": "L035-B",
+      "descripcion": "Bind, autobind, dirección y selección de transporte",
+      "estado": "equivalencia-localizada-con-adaptacion-interna",
+      "fuentes": [
+        "net/iucv/af_iucv.c",
+        "net/iucv/iucv.c",
+        "include/net/iucv/af_iucv.h",
+        "include/linux/net.h",
+        "include/linux/socket.h"
+      ],
+      "ficha": "sockets-iucv.md"
+    },
+    {
+      "id": "L035-C",
+      "descripcion": "SOL_IUCV getsockopt: copia, longitud y error observable",
+      "estado": "cambio-semantico-localizado",
+      "fuentes": [
+        "net/iucv/af_iucv.c",
+        "include/net/iucv/af_iucv.h",
+        "include/linux/net.h",
+        "net/socket.c"
+      ],
+      "ficha": "sockets-iucv.md"
+    },
+    {
+      "id": "L035-D",
+      "descripcion": "Proveedor CP, paths, mensajes y asignación",
+      "estado": "equivalencia-estatica-localizada-con-limites",
+      "fuentes": [
+        "net/iucv/iucv.c",
+        "include/net/iucv/iucv.h",
+        "net/iucv/af_iucv.c",
+        "include/linux/slab.h"
+      ],
+      "ficha": "sockets-iucv.md"
+    },
+    {
+      "id": "L035-E",
+      "descripcion": "Registro, admisión y bind/connect Phonet",
+      "estado": "equivalencia-estatica-localizada",
+      "fuentes": [
+        "net/phonet/Kconfig",
+        "net/phonet/Makefile",
+        "net/phonet/af_phonet.c",
+        "net/phonet/socket.c",
+        "net/phonet/pep.c",
+        "net/phonet/datagram.c",
+        "include/uapi/linux/phonet.h",
+        "include/linux/net.h"
+      ],
+      "ficha": "sockets-phonet.md"
+    },
+    {
+      "id": "L035-F",
+      "descripcion": "Respuesta de error y estabilidad de puntero a cabecera",
+      "estado": "cambio-semantico-en-proveedor-localizado",
+      "fuentes": [
+        "net/phonet/af_phonet.c",
+        "include/net/phonet/phonet.h",
+        "include/uapi/linux/phonet.h",
+        "Documentation/networking/phonet.rst"
+      ],
+      "ficha": "sockets-phonet.md"
+    },
+    {
+      "id": "L035-G",
+      "descripcion": "PNPIPE getsockopt transitorio y orden de copia",
+      "estado": "cambio-semantico-localizado",
+      "fuentes": [
+        "net/phonet/pep.c",
+        "net/phonet/socket.c",
+        "net/phonet/pep-gprs.c",
+        "include/linux/net.h",
+        "include/uapi/linux/phonet.h",
+        "net/socket.c"
+      ],
+      "ficha": "sockets-phonet.md"
+    },
+    {
+      "id": "L035-H",
+      "descripcion": "Proc de sockets/recursos, anchura de inode y controles",
+      "estado": "cambio-de-representacion-localizado",
+      "fuentes": [
+        "net/phonet/socket.c",
+        "include/net/sock.h",
+        "net/phonet/pn_dev.c",
+        "net/phonet/pn_netlink.c",
+        "net/phonet/sysctl.c",
+        "include/linux/slab.h",
+        "include/uapi/linux/if_phonet.h"
+      ],
+      "ficha": "sockets-phonet.md"
+    },
+    {
+      "id": "L035-I",
+      "descripcion": "Configuración de L2TP y encapsulación UDP",
+      "estado": "cambio-de-disponibilidad-y-adaptacion-localizada",
+      "fuentes": [
+        "net/l2tp/Kconfig",
+        "net/l2tp/Makefile",
+        "net/l2tp/l2tp_core.c",
+        "include/linux/udp.h",
+        "include/net/udp_tunnel.h",
+        "net/ipv4/udp_tunnel_core.c",
+        "include/linux/slab.h"
+      ],
+      "ficha": "red-l2tp.md"
+    },
+    {
+      "id": "L035-J",
+      "descripcion": "Multicast de eventos L2TP por namespace",
+      "estado": "cambio-semantico-confirmado-en-codigo",
+      "fuentes": [
+        "net/l2tp/l2tp_netlink.c",
+        "net/l2tp/l2tp_core.c",
+        "net/l2tp/l2tp_core.h",
+        "include/net/genetlink.h",
+        "include/uapi/linux/l2tp.h"
+      ],
+      "ficha": "red-l2tp.md"
+    },
+    {
+      "id": "L035-K",
+      "descripcion": "Política de tamaños de direcciones IPv6 en Generic Netlink",
+      "estado": "cambio-semantico-confirmado-en-codigo",
+      "fuentes": [
+        "net/l2tp/l2tp_netlink.c",
+        "net/l2tp/l2tp_core.c",
+        "include/net/netlink.h",
+        "lib/nlattr.c",
+        "include/uapi/linux/l2tp.h"
+      ],
+      "ficha": "red-l2tp.md"
+    },
+    {
+      "id": "L035-L",
+      "descripcion": "L2TP/IP v4/v6 y revalidación flowlabel",
+      "estado": "cambio-semantico-localizado",
+      "fuentes": [
+        "net/l2tp/l2tp_ip.c",
+        "net/l2tp/l2tp_ip6.c",
+        "net/l2tp/l2tp_core.c",
+        "include/uapi/linux/l2tp.h",
+        "include/linux/net.h"
+      ],
+      "ficha": "red-l2tp.md"
+    },
+    {
+      "id": "L035-M",
+      "descripcion": "Debugfs de estadísticas y nombre del pseudowire Ethernet",
+      "estado": "cambio-de-representacion-y-adaptacion-localizada",
+      "fuentes": [
+        "net/l2tp/l2tp_debugfs.c",
+        "net/l2tp/l2tp_eth.c",
+        "include/linux/string.h",
+        "net/l2tp/l2tp_core.h",
+        "Documentation/networking/l2tp.rst"
+      ],
+      "ficha": "red-l2tp.md"
+    },
+    {
+      "id": "L035-N",
+      "descripcion": "Reserva de cabecera y cambio de secuenciación",
+      "estado": "cambio-semantico-confirmado-en-codigo",
+      "fuentes": [
+        "net/l2tp/l2tp_ppp.c",
+        "net/l2tp/l2tp_core.c",
+        "drivers/net/ppp/ppp_generic.c",
+        "include/linux/ppp_channel.h",
+        "include/uapi/linux/if_pppol2tp.h"
+      ],
+      "ficha": "sockets-pppol2tp.md"
+    },
+    {
+      "id": "L035-O",
+      "descripcion": "SOL_PPPOL2TP getsockopt: túnel o sesión y copia-out",
+      "estado": "cambio-semantico-localizado",
+      "fuentes": [
+        "net/l2tp/l2tp_ppp.c",
+        "include/uapi/linux/if_pppol2tp.h",
+        "include/linux/net.h",
+        "net/socket.c",
+        "include/linux/if_pppox.h"
+      ],
+      "ficha": "sockets-pppol2tp.md"
+    },
+    {
+      "id": "L035-P",
+      "descripcion": "Construcción PPPoX y retirada de reenvío PPPoE de socket a socket",
+      "estado": "retirada-de-operacion-y-cambio-de-construccion-confirmados",
+      "fuentes": [
+        "drivers/net/ppp/Kconfig",
+        "drivers/net/ppp/Makefile",
+        "drivers/net/ppp/pppox.c",
+        "drivers/net/ppp/pppoe.c",
+        "include/linux/if_pppox.h",
+        "include/uapi/linux/if_pppox.h"
+      ],
+      "ficha": "sockets-pppox-pppoe-pptp.md"
+    },
+    {
+      "id": "L035-Q",
+      "descripcion": "PPPoE: GRO/GSO, longitud y representación de cabecera",
+      "estado": "incorporacion-de-proveedor-y-cambio-semantico-localizados",
+      "fuentes": [
+        "drivers/net/ppp/pppoe.c",
+        "include/uapi/linux/if_pppox.h",
+        "include/linux/if_pppox.h",
+        "include/net/gro.h",
+        "drivers/net/ppp/Kconfig"
+      ],
+      "ficha": "sockets-pppox-pppoe-pptp.md"
+    },
+    {
+      "id": "L035-R",
+      "descripcion": "PPTP: recepción previa a conexión y cola",
+      "estado": "cambio-semantico-confirmado-en-codigo",
+      "fuentes": [
+        "drivers/net/ppp/pptp.c",
+        "drivers/net/ppp/pppox.c",
+        "include/linux/if_pppox.h",
+        "include/uapi/linux/if_pppox.h"
+      ],
+      "ficha": "sockets-pppox-pppoe-pptp.md"
+    },
+    {
+      "id": "L035-S",
+      "descripcion": "Desregistro de canal, locks, indicación de error y contrato interno de proveedor",
+      "estado": "cambio-semantico-en-proveedor-localizado",
+      "fuentes": [
+        "drivers/net/ppp/ppp_generic.c",
+        "include/linux/ppp_channel.h",
+        "include/uapi/linux/ppp-ioctl.h",
+        "include/uapi/linux/if_ppp.h",
+        "Documentation/networking/ppp_generic.rst",
+        "drivers/net/ppp/Kconfig"
+      ],
+      "ficha": "red-ppp-proveedor.md"
+    }
+  ],
+  "man_pages": {
+    "manifiesto_previo_sha256": "cf108b92b2f47a050c5c7d3046b663918005db1d2d2b8bc255c2f0155b6784df",
+    "archivos_sha256_registrados_previamente": {
+      "6.20": "180f0d16a2142dd9671760ac0afeadcc25e861f695eb420293e1206a87ca083f",
+      "6.21": "074b40760c7cf9ad5c8c26e92616435d433870a5d78cbaf6269aeea11b833aa6"
+    },
+    "tarballs_revalidados_en_lote": false,
+    "firma_verificada": false,
+    "originales_seleccionados": 13,
+    "originales_base_verificados_localmente": 0,
+    "originales_comunes_reutilizados": 13,
+    "identicos_cribado_previo": 5,
+    "normalizados_identicos_cribado_previo": 7,
+    "residuos_contenido_cribado_previo": 1,
+    "paginas": [
+      {
+        "path": "man/man2/bind.2",
+        "translation": "bind.md",
+        "old_sha256": "abeb928055d935a0913d14cd196f644cced1804482ccf5f703144754de4e7f01",
+        "new_sha256": "35d197fc49544275cd496ff8e422acafea9bd943c9b188b6c5b3db6aa99e4e10",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft",
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later",
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": true,
+          "attribution_changed": false,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 034 (originalmente 018/019)",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/close.2",
+        "translation": "close.md",
+        "old_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "new_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 034 (originalmente 018/019)",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/connect.2",
+        "translation": "connect.md",
+        "old_sha256": "e7d84d39d3e0ff5bd779e3e86431f3110023cf8bce118a6915e3055ad7704c07",
+        "new_sha256": "4a25af0a7ae6823867080ff7f3899ad3cfc03fe25ed480e319e5c685a69ec0fd",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft",
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later",
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": true,
+          "attribution_changed": false,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 034 (originalmente 018/019)",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/getsockopt.2",
+        "translation": "getsockopt.md",
+        "old_sha256": "14a25b55a4b98e08908042ac026e2885d30c5ccc7a072dbf19fd1d154b217b77",
+        "new_sha256": "f526940bdc76883822984cbe5cc14a0c2e3485419c6de0dfbf4b6e35284384ce",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 034 (originalmente 018/019)",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/ioctl.2",
+        "translation": "ioctl.md",
+        "old_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "new_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 034 (originalmente 018/019)",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/poll.2",
+        "translation": "poll.md",
+        "old_sha256": "5b25095965996ebe6d115af4d4086892bd1774a0dc3215fa223630359b081b57",
+        "new_sha256": "d6e65ced5ca8dbdb41b1ee0cb546b3821993913dcbc7213fc32bfe2c0040863f",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 034 (originalmente 018/019)",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/read.2",
+        "translation": "read.md",
+        "old_sha256": "338ffacab563d4ba3b5a13918a108bc564f8d285d7a06eca15e487447202d697",
+        "new_sha256": "8b97a7009d27f23b331d7d46c15fffbcacd660ccb11f802b8ab1d89552e6d4dc",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 034 (originalmente 018/019)",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/recv.2",
+        "translation": "recv.md",
+        "old_sha256": "84ce49863514a05a9ef076b50bb1f2fefb878c7757e4688c21b458a41ab9593f",
+        "new_sha256": "808c11ae2737f4603ee488d9c3cee24da043d3b5727d293a27af2358563d3d65",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 034 (originalmente 018/019)",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/send.2",
+        "translation": "send.md",
+        "old_sha256": "e94809fae5e60c5cf288b232ab3f76c64b1beb920b5fd55d444ea74e270ec508",
+        "new_sha256": "93c10d96586648f6984a883bb9adb15289eb52d394ca6cd5bbac2a11770a92ee",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 034 (originalmente 018/019)",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/shutdown.2",
+        "translation": "shutdown.md",
+        "old_sha256": "4f119617fd5e3b2d734189fc977baba4f289f74a19ae8031712311ff9d011dfa",
+        "new_sha256": "4f119617fd5e3b2d734189fc977baba4f289f74a19ae8031712311ff9d011dfa",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 034 (originalmente 018/019)",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/socket.2",
+        "translation": "socket.md",
+        "old_sha256": "24c3e05fe0d95a1079e47df7d2a5f777335f0418cc0b0ee507f6772e50108f54",
+        "new_sha256": "24c3e05fe0d95a1079e47df7d2a5f777335f0418cc0b0ee507f6772e50108f54",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 034 (originalmente 018/019)",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/socketcall.2",
+        "translation": "socketcall.md",
+        "old_sha256": "54fe50bd90962c1e66eff7c97e853f950dca9274ab2961efe170e78a18073303",
+        "new_sha256": "54fe50bd90962c1e66eff7c97e853f950dca9274ab2961efe170e78a18073303",
+        "status": "identical",
+        "new_license": "GPL-2.0-or-later",
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 034 (originalmente 018/019)",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/write.2",
+        "translation": "write.md",
+        "old_sha256": "4bec21b46f12e201aa448bd637bdd2301f3a9a687462c21c6647e5a3c138e4d0",
+        "new_sha256": "ee1deb458d54a57ea5f0ad0b3e6ff734d05fc5030c340b374e89bb5aec2f496a",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 034 (originalmente 018/019)",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      }
+    ],
+    "complementarias_reutilizadas_fuera_501": [
+      {
+        "path": "man/man7/netlink.7",
+        "old_sha256": "793e11f12da410152a387abb28349a38db8f8d500494bfdd4eaf0c638aefb8df",
+        "new_sha256": "fdbe6e2f3431c9d4e2d985bc4834e32a685952616cef1c923dc03e1da0c3ef70",
+        "status": "changed",
+        "scope": "fuera de selección 501; presencia y bytes, no revisión textual integral"
+      },
+      {
+        "path": "man/man7/socket.7",
+        "old_sha256": "fe1706001b00b1b2e0cf5bb49ce563bdee49a8d5350970cd3a228f9b2f600ecb",
+        "new_sha256": "c379f32f79a0527613247086ca855de0fc1063702ef8c34a8b04f8b7f7774025",
+        "status": "changed",
+        "scope": "fuera de selección 501; presencia y bytes, no revisión textual integral"
+      }
+    ],
+    "pendiente": "L035-T: conservar todos los cruces anteriores, tarballs/firma, revisión textual de bind.2, complementarias (IUCV, Phonet, PPPoX/L2TP, PPPoE, PPTP y PPP si existen) y avisos/licencias/traducción; no cambiar selección 501."
+  },
+  "incertidumbres_abiertas": [
+    "L035-A–D: AF_IUCV, z/VM, HiperSockets, Kconfig/registro, autoridad CP, netns, opciones y longitud/copia/errores, compat, DMA/referencias/IRQ, hardware y ensayos.",
+    "L035-E–H: AF_PHONET/PEP, admisión, GPRS, tramas, tamaños, copia parcial, inode, netlink/proc, autoridad, compat, dispositivos y ensayos.",
+    "L035-I–M: L2TP, Kconfig, UDP, multicast y escucha inter-netns, política IPv6, flowlabel, debugfs parsers, nombres y dispositivos, autoridad y ejecución.",
+    "L035-N–S: PPPoL2TP (headroom y opciones), PPPoX Kconfig, reenvío PPPoE retirado, GRO/GSO, cola PPTP, PPP /dev/ppp y proveedores externos, carreras/RCU/locks/refcount, compat, HW y ensayos; pendiente PPPoATM, TTY, compresión y multilink no exhaustivos.",
+    "L035-T: recuperar tarballs y firmas, revisión textual de bind.2, complementarias y originales específicos si existen, traducción/licencias; revisión humana y ensayos.",
+    "L034-A–G: AppleTalk, autoridad histórica y compat frente a comprobación nativa, efectos, configuración, namespace, identificadores, soporte SNAP y hardware; contrastar errores según proveedor, módulos externos y ejecución.",
+    "L034-H–M: CAIF, autoridad, conexión/flujo, protocolo/opciones, RTNL, namespace, cabeceras exportadas, efectos y compat; ensayos.",
+    "L034-N–O: transportes CAIF TTY/virtio/USB, registros, configuración, módulos externos, consumidores y hardware; compat y pruebas.",
+    "L034-P–S: HIPPI, tipo de dispositivo, RoadRunner, firmware y controles privados, auxiliares, identificadores UAPI remanentes, libc/toolchain, módulos externos, hardware, compat y ejecución; no inventar familia AF.",
+    "L034-T: recuperar tarballs y firmas, revisión textual de bind.2, complementarias y originales específicos si existen, traducción/licencias; revisión humana y ensayos.",
+    "L033-A–F: KCM BPF, perfil, autoridad, admisión raw/stream, concurrencia de callbacks, exclusión TLS y otros ULP, fd/copyout, longitud/compat y pruebas.",
+    "L033-G–M: X25 bind, ruta/vecino en EINPROGRESS, LSM y accept, copia de opciones, asignaciones, representación inode y proc, drivers/LAPB, controles y compat.",
+    "L033-N–Q: retirada AX25/ROSE/NETROM, configuración base/destino, cabezas de registro, autoridad/compat, interfaces, toolchain y módulos externos; no certificar ejecución de proveedor.",
+    "L033-R–S: drivers hamradio, disciplinas TTY, UAPI remanente o retirada, libc, error de apertura condicionado, consumidores/hardware; demás proveedores de retirada detectados no cotejados.",
+    "L033-T: recuperar tarballs/firmas, revisión textual y páginas específicas si existen, traducción/licencias, revisión humana y ensayos.",
+    "L032-A–G: Kconfig, BPF/verificador, permisos/namespace, herencia/RCU, SYN/SYN-ACK y fallback, precedencias, errores de conexión asíncrona, compat y ejecución.",
+    "L032-H–L: valores efectivos WR/QP, ENOMEM, unidades y tallas de buffers, perfil de memoria, RDMA/PNET/ISM, concurrencia, hardware y documentación.",
+    "L032-M–O: longitudes, autoridad, copyout y errores, compat, tags/ioctl, filtros, extensiones y entrega MCTP.",
+    "L032-P–S: cambios de EID, rutas/gateway, refcount/RCU, destino nulo, umbrales MTU, errores parciales y KUnit no ejecutado.",
+    "L032-T: recuperación de tarballs/firma, cotejo textual, avisos/licencias/traducción y páginas específicas si existen; contraste humano y pruebas.",
+    "L031-A–C: disponibilidad, permisos, compat, copia parcial y estado posterior de sesión BNEP.",
+    "L031-D–G: compat HIDP, descarga concurrente, dev_init, semáforo y refs, recepción de orden por par, compilación CONTEXT_ANALYSIS y asignaciones.",
+    "L031-H–K: propiedad skb, errores, créditos y contadores, orden de locks, RCU, cierre listener, debugfs y autoridad/hardware.",
+    "L031-L–N: identidad de dispositivo y autoconfiguración, warning de longitud UDP y extremos, fragmentos duplicados/desordenados, cuotas, vencimiento y pruebas.",
+    "L031-O–R: asignación y registro de proveedores NFC, TTY/ldisc, drivers, SE/LLCP, perfil/compat, firmware y hardware.",
+    "L031-T: revisión textual, firmas, licencias y referencias específicas; pruebas y contraste humano.",
+    "L030-A–C: autoridad y compat, discrepancia de descubrimiento READ_COMMANDS, SCI, éxito parcial de carga y resultado asíncrono.",
+    "L030-D–E: destinatarios, nivel/tipo, orden de eventos, errores y desconexión, seguridad efectiva y controladores.",
+    "L030-F–J: rangos y autoridad de configuración, creación de parámetros, identidad, Mesh handles y carreras, anuncios y hardware.",
+    "L030-K–N: HCI comandos, correlación de handle, PHY/PAST, features, debugfs y autoridad, hardware y ensayos.",
+    "L030-O–S: proveedor AES/CMAC, ECDH, claves, OOB, RCU, registro BR/EDR, autoensayos sin ejecutar, perfiles de seguridad y validación por controlador/par.",
+    "L030-T: cruce textual y firma, complementarias, revisión humana integral; rectificación L029-B pendiente ejecución y compat de anchura/optlen.",
+    "Conservar L029-A–R/T, HCI/Management restantes, SMP y otros proveedores, BNEP/HIDP/6LoWPAN/NFC; L028-A–R/T, FIPS/Kconfig, KUnit y otros; L027-A–T, SCTP restante, L026-C/D, H/I, R/T, L025-D/E/T e I/O, L024-E/H y compat Q/R, BPF/verificador/JIT, TC/offloads, L020-H, TCP_INFO compat, dispositivos/FS, URING_CMD, MM/VFS, epoll y otros."
+  ],
+  "limites": [
+    "Cotejo estático localizado: no ejecución, compat certificada, autoridad efectiva, hardware, driver o prueba de rendimiento.",
+    "No cerrar exhaustivamente IUCV, Phonet, L2TP, PPPoX, PPPoE, PPTP o PPP; distinguidos proveedores, despacho común, representación y efectos. PPP compresión, multilink, ATM/TTY y demás consumidores pendientes de alcance; documentación y UAPI idénticas no prueban comportamiento.",
+    "No cambiar T-001/GCC-R01, semilla ni asignar anillos; no porcentaje semántico por rutas, no repetir man-pages acreditadas. 12 rutas comunes no contabilizadas como nuevas."
+  ],
+  "siguiente": "036: AF_ATMPVC/AF_ATMSVC, ATM y PPPoATM candidatos; delimitar por inventario y evidencia (no repetir PPP genérico ni otras acreditaciones); conservar pendientes y protocolo."
+}
