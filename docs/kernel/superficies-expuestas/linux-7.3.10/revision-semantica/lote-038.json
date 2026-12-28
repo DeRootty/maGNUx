@@ -1,0 +1,2770 @@
+{
+  "lote": "038",
+  "fecha": "2026-12-28",
+  "base": {
+    "version": "6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+  },
+  "destino": {
+    "version": "7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "estado": "cotejo-estatico-focalizado",
+  "base_maGNUx": "65f4a3541eb3cbdd7d06615bea90ab148ba53a48",
+  "recuperacion": {
+    "protocolo": "recuperacion-lotes.md",
+    "inicio": "master 037 y ausencia rama 037 confirmados; árbol local exacto 351c4f4de18894160d409620aa3cc87affe4535c. Rama 038 creada desde master; inventario y selección inicial 95 rutas; ampliación por evidencia directa.",
+    "checkpoints": "inventario, fuentes verificadas, fuentes complementarias, A–E, F–I, J–M, N–P, Q–S e integración candidata anterior a auditorías; no contabilizables.",
+    "evidencia": "blobs mantenidos por SHA Git y SHA-256 con refs exactos; artefactos publicados autosuficientes"
+  },
+  "fuentes": [
+    {
+      "path": "Documentation/netlink/specs/fou.yaml",
+      "base_blob": "331f1b342b3adbcbbae6af1261624fda3ea5f9ff",
+      "target_blob": "331f1b342b3adbcbbae6af1261624fda3ea5f9ff",
+      "base_sha256": "5bbebdae5d26f6ce69d072ae8ae5702be07ffe77d3acdef32fba75a7e20bc007",
+      "target_sha256": "5bbebdae5d26f6ce69d072ae8ae5702be07ffe77d3acdef32fba75a7e20bc007",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "Documentation/netlink/specs/rt-link.yaml",
+      "base_blob": "64db9c0b446e430b4a402002f46423b071df1659",
+      "target_blob": "99f6fba456ccc5d3b160d8479bcd6bb387267867",
+      "base_sha256": "bad42664efd4d7e09aaf6d0f49d1fec8e12879b1057d87a8d9dfe3b2577362d7",
+      "target_sha256": "1eb1140c4c245b2b60b560f8898b544cd48069905b35d271d033c1be9478bbec",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "Documentation/netlink/specs/wireguard.yaml",
+      "base_blob": null,
+      "target_blob": "30479fc6bb697d5857d7191fac3fef6ce1d67d67",
+      "base_sha256": null,
+      "target_sha256": "7c3993e741750b65d56e4ed41570001304d74374ef8f4092941618fef16be514",
+      "estado": "incorporada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/Kconfig",
+      "base_blob": "ac12eaf11755dd19123f7fa98672ec5e3030dbad",
+      "target_blob": "ff79c466712df78a5f4b0a2c1a9b388e2e7edc14",
+      "base_sha256": "3307d16995afa9ac4b1d6bc9ed6a3c53e78a789098ccf7bf92abe8b59f764749",
+      "target_sha256": "b0100ba1b77d170abae9eb7a09f2ce8f2c02781e620ac4bf65d035c743bc274e",
+      "estado": "modificada",
+      "acreditacion_previa": [
+        "lote-033",
+        "lote-034",
+        "lote-037"
+      ],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/Makefile",
+      "base_blob": "73bc63ecd65ff45c9458a31d7f67447b37e18cdb",
+      "target_blob": "88e4c485d6b2ff6aba20617ad3b5d1a3be1ec9cc",
+      "base_sha256": "6c23a9ad7fe8add2dba970de813a58343fe75a3f7469459fbe594ad21adda3af",
+      "target_sha256": "e8753b50ba8b5435a18f811fcc849c90b0ac8a947e26d19ffdcdd548dd1f3a2e",
+      "estado": "modificada",
+      "acreditacion_previa": [
+        "lote-033",
+        "lote-034",
+        "lote-037"
+      ],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/Makefile",
+      "base_blob": "dbe1f8514efc3df1175762c62d71f88fe6327835",
+      "target_blob": "00cbcc9ab69da136736dd977dd9676a6c3de7d27",
+      "base_sha256": "ecd2d30f5d728bacdd2e4bfeaa7400dbcd08b13f30799077c3a227445bd71a35",
+      "target_sha256": "22b4416503bbe2382e57b5e3aa358e245112c6bd15fc4325c3794b6bb2575362",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/allowedips.c",
+      "base_blob": "09f7fcd7da78bb29ab4436e0c6188215e12bea69",
+      "target_blob": "5ece9acad64d81c2347457199c3fb4acf3284473",
+      "base_sha256": "3d2e35390961fb2679be83e11d7fe8a8d7a9cdcf005a2d83e67c80909a1c3942",
+      "target_sha256": "ef773ab2b32c6bba5c31e84ae991b53af89ba10e1b20e94bd9eab305084e2510",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/allowedips.h",
+      "base_blob": "931958cb6e100c99c71d66e03e2ba4ffb199f07d",
+      "target_blob": "931958cb6e100c99c71d66e03e2ba4ffb199f07d",
+      "base_sha256": "f0c6b04fecdec4c044184fe487f4ea4e4895a5b36ccf3726465a34d0d94b9dfe",
+      "target_sha256": "f0c6b04fecdec4c044184fe487f4ea4e4895a5b36ccf3726465a34d0d94b9dfe",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/cookie.c",
+      "base_blob": "94d0a7206084e861ba7a8601ab27426a48edbb63",
+      "target_blob": "08731b3fa32b7864ba8eca55012a4ff623ce12fb",
+      "base_sha256": "4bd6543d73ad6246170f8ab935bd3d1e7d3ebd9dac71243104287484393ff543",
+      "target_sha256": "e2d31240bc998a9bf3c54d8debb4073f66d00d17c4e9d024d87a7e9a4d8c3742",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/cookie.h",
+      "base_blob": "c4bd61ca03f24230fd0f0cdaae231cb7a6aa29b8",
+      "target_blob": "c4bd61ca03f24230fd0f0cdaae231cb7a6aa29b8",
+      "base_sha256": "592744de6e0a3ac2a0b37915024300e063bcfdc9628e163cdc39e95512c00173",
+      "target_sha256": "592744de6e0a3ac2a0b37915024300e063bcfdc9628e163cdc39e95512c00173",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/device.c",
+      "base_blob": "67b07ee2d66003d7a7f964e6fd41b59fff867cee",
+      "target_blob": "67b07ee2d66003d7a7f964e6fd41b59fff867cee",
+      "base_sha256": "b31a61ad10143e7edd95e03cf925b978717c3fdae77c3ea7292b0559f438e61b",
+      "target_sha256": "b31a61ad10143e7edd95e03cf925b978717c3fdae77c3ea7292b0559f438e61b",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/device.h",
+      "base_blob": "43c7cebbf50b08f2a1868f0017d0bee8aee700f8",
+      "target_blob": "43c7cebbf50b08f2a1868f0017d0bee8aee700f8",
+      "base_sha256": "c161c36776cd718ea7f9ff23db7648c836665769f0ba5b3ea8b9bf6aacd4e280",
+      "target_sha256": "c161c36776cd718ea7f9ff23db7648c836665769f0ba5b3ea8b9bf6aacd4e280",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/generated/netlink.c",
+      "base_blob": null,
+      "target_blob": "3ef8c29908c2813740336864fc8ae2c23f331932",
+      "base_sha256": null,
+      "target_sha256": "c7f7cc1b3fe195a9102f5827f6205c50e3c649eb4a736439444d756ebe836531",
+      "estado": "incorporada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/generated/netlink.h",
+      "base_blob": null,
+      "target_blob": "5dc977ee9e7c9ba60678faeee8f243952acfaf31",
+      "base_sha256": null,
+      "target_sha256": "79cf0b77ca9013fb3d94c79af1bfdd4a00d09d6de1adcbe69c40d4b6be59e029",
+      "estado": "incorporada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/main.c",
+      "base_blob": "a00671b58701f5bbbcc499eed34abceda11aefa1",
+      "target_blob": "a00671b58701f5bbbcc499eed34abceda11aefa1",
+      "base_sha256": "d0fec47bb470bd465d2f116f2593fb40f7eb7380444c865b6be1b0b17243dab5",
+      "target_sha256": "d0fec47bb470bd465d2f116f2593fb40f7eb7380444c865b6be1b0b17243dab5",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/messages.h",
+      "base_blob": "208da72673fc020f6d91e68fb7e69c597768b662",
+      "target_blob": "208da72673fc020f6d91e68fb7e69c597768b662",
+      "base_sha256": "4dd6d05cca2d03205b872dd82117d72b6e11155cf70682a3c72426a51640a91f",
+      "target_sha256": "4dd6d05cca2d03205b872dd82117d72b6e11155cf70682a3c72426a51640a91f",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/netlink.c",
+      "base_blob": "67f962eb8b46d77a949877a018d0f6790890662a",
+      "target_blob": "1da7e98d0d5094331dadb73fd61852c9d7ea681b",
+      "base_sha256": "9820ed788f16c2f900571d378d184cd2e284cdd95c37ff2445acf2050ab7856e",
+      "target_sha256": "d3d717be5f22c7dc8731b0e29ee0323913d6672506f7f6a766732513b473c752",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/netlink.h",
+      "base_blob": "15100d92e2e327bbc36ec42bcc298b34529e8bad",
+      "target_blob": "15100d92e2e327bbc36ec42bcc298b34529e8bad",
+      "base_sha256": "43c3f202bc7f6726b01fad580525b3104c1e83556705b432ed661969ab7ecb4c",
+      "target_sha256": "43c3f202bc7f6726b01fad580525b3104c1e83556705b432ed661969ab7ecb4c",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/noise.c",
+      "base_blob": "7eca02e603fbe4ed3bd3a564b829d26bd3cf5e08",
+      "target_blob": "ec2513d6dfab35ffb8428ce346d5a45e003e433a",
+      "base_sha256": "ffd7b417bd09d919d08f32582316258edb9fa4091fc4ad3d991a39d5c3ff0811",
+      "target_sha256": "2c3cf3db8be9558096e72d278354a673b2683be95e577f28f07da8c0e844940b",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/noise.h",
+      "base_blob": "c527253dba80e8c3f7328656e01dac7dc330846a",
+      "target_blob": "c527253dba80e8c3f7328656e01dac7dc330846a",
+      "base_sha256": "5f3016fd6a3ee2863a32acab5aa26068145f22563ec0f53dadd1a5a87de1710a",
+      "target_sha256": "5f3016fd6a3ee2863a32acab5aa26068145f22563ec0f53dadd1a5a87de1710a",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/peer.c",
+      "base_blob": "1cb502a932e07c16ecf91121a294ccafc7005516",
+      "target_blob": "1cb502a932e07c16ecf91121a294ccafc7005516",
+      "base_sha256": "b6c8cec56849d644c105a86e5d35ac6ba9c9d24984541670daa34c704ff70432",
+      "target_sha256": "b6c8cec56849d644c105a86e5d35ac6ba9c9d24984541670daa34c704ff70432",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/peer.h",
+      "base_blob": "718fb42bdac7e36438461abf59704eb60515a5fa",
+      "target_blob": "718fb42bdac7e36438461abf59704eb60515a5fa",
+      "base_sha256": "27bdbf7cda4116dda09f065655f6763bcb56036526f9d227a82d369d2951047f",
+      "target_sha256": "27bdbf7cda4116dda09f065655f6763bcb56036526f9d227a82d369d2951047f",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/peerlookup.c",
+      "base_blob": "f2783aa7a88f110d36790b5dd6bfb8e41a83e065",
+      "target_blob": "99651a86ac9531c50cb6a65186b8d45040c60b59",
+      "base_sha256": "485c2160c81c940395241debab01d31f65396578d8202f87c1664c9bfe73cf59",
+      "target_sha256": "d3deecc810925640fbb0546f2a31f72877aadbf351fc72cd0f7a50781d43370d",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/peerlookup.h",
+      "base_blob": "ced81179768006c1858fca52d8dc4990c18d8f75",
+      "target_blob": "ced81179768006c1858fca52d8dc4990c18d8f75",
+      "base_sha256": "b66762a9e5f0a5569d55670039686cfe931d12d447959b43e43187d00ace9b44",
+      "target_sha256": "b66762a9e5f0a5569d55670039686cfe931d12d447959b43e43187d00ace9b44",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/queueing.c",
+      "base_blob": "26d235d152352f8b0b28a61b45d83f72db4f0b5d",
+      "target_blob": "26d235d152352f8b0b28a61b45d83f72db4f0b5d",
+      "base_sha256": "91f96b12aed183fc62b2b448ce91b75a304456d5c1b75a5cfa0e08da01883cff",
+      "target_sha256": "91f96b12aed183fc62b2b448ce91b75a304456d5c1b75a5cfa0e08da01883cff",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/queueing.h",
+      "base_blob": "663b19b78395338b80fe51381876d91ea0f87c17",
+      "target_blob": "663b19b78395338b80fe51381876d91ea0f87c17",
+      "base_sha256": "60bb3ec34ac281c5eea08937566d3ae12015571874a85a0b5a5c92c4d42122a1",
+      "target_sha256": "60bb3ec34ac281c5eea08937566d3ae12015571874a85a0b5a5c92c4d42122a1",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/ratelimiter.c",
+      "base_blob": "dd55e5c26f468f71518cc5956f4b84480af5d9c8",
+      "target_blob": "2b3867f692abeefc29ae013447d7a62cde28f1c8",
+      "base_sha256": "8d04c0e1a06853eaf1fe21c7b8c87e3faf936ee3ac0a52b401dfbd84626b2569",
+      "target_sha256": "f42f1067bc442add701757e6c7b718c3783489a368986108358d8d3cd8ce5433",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/ratelimiter.h",
+      "base_blob": "83067f71ea99ed4ea50b40f6738eb5909b5fab8f",
+      "target_blob": "83067f71ea99ed4ea50b40f6738eb5909b5fab8f",
+      "base_sha256": "8117fd61d9395ae0d53d88dcc0d71d60ef7eb4d46de72c5db64b2b76af820a35",
+      "target_sha256": "8117fd61d9395ae0d53d88dcc0d71d60ef7eb4d46de72c5db64b2b76af820a35",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/receive.c",
+      "base_blob": "eb8851113654f5332219ffde63b61c8c470df759",
+      "target_blob": "824bbefce61c784f28875d5eefccee7288218143",
+      "base_sha256": "f9d5ef648552eba08fc17020922ca11141d5ba8aab0b0fcef0f1672113ca1f88",
+      "target_sha256": "4ce4388a8b168695db0cd79a275e0478c6e20964ede6eb4b2fb1173ea64cdda8",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/selftest/allowedips.c",
+      "base_blob": "41837efa70cbbdcc477fc33ab87b7f69cd1c0f9f",
+      "target_blob": "3e857e6fb627be801edc39e90165da3d3d2a33e6",
+      "base_sha256": "56d74d5a10aca5cadf1bbcee34088f9ff8347d10b8aa8f836033e87db15b6d34",
+      "target_sha256": "957860bd80b783299cd8bd3f980abb21d2abddb2a9c1d8ca3469cc3a1d257ce6",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/selftest/counter.c",
+      "base_blob": "ec3c156bf91bab2fa386394f4708c3d2ab6cde05",
+      "target_blob": "8595ab6978695a5fd74d5861280fa5e13a47fe09",
+      "base_sha256": "2c6922b035665c26a6b351e6a03692d70ded8c65077a05fe86db633071b393f0",
+      "target_sha256": "c090f8a6894eb1abfd4c2bee2ef18858b4119ac6374eeafe95b5d81c5f4b7f76",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/selftest/ratelimiter.c",
+      "base_blob": "d4bb40a695ab6785968babc1060a8b1010651e8b",
+      "target_blob": "d4bb40a695ab6785968babc1060a8b1010651e8b",
+      "base_sha256": "735318c87940bbcb7198e92ce59aea0f08e1fea05981150988e13ffb49706c7b",
+      "target_sha256": "735318c87940bbcb7198e92ce59aea0f08e1fea05981150988e13ffb49706c7b",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/send.c",
+      "base_blob": "67d01478eb76dd202bdd860f7caff083b6acbb0a",
+      "target_blob": "67d01478eb76dd202bdd860f7caff083b6acbb0a",
+      "base_sha256": "c8acf0badf496f52b036d95c98a6ae53d79ffef35a71511a18dbe121f2f2bfc7",
+      "target_sha256": "c8acf0badf496f52b036d95c98a6ae53d79ffef35a71511a18dbe121f2f2bfc7",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/socket.c",
+      "base_blob": "253488f8c00f887d68b5c592e9f09e1a1777d9cc",
+      "target_blob": "0028ef17dc716dd9a92980ac2582c0ce8e4b9062",
+      "base_sha256": "2613d46210e7c7b9847d44d2503406b0741bcf1bf4bc9903bf6b1d46eeb25fba",
+      "target_sha256": "dc43f890fb1a659dedb8afba1f1c76ee96654445b189098f3f6eb1d1c84e03d3",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/socket.h",
+      "base_blob": "bab5848efbcdfe59056115c132caa0f618148288",
+      "target_blob": "bab5848efbcdfe59056115c132caa0f618148288",
+      "base_sha256": "62add5d3bdc42bba0bae9d470e76868bb7beb7621cd9cbfe14200d53584195b4",
+      "target_sha256": "62add5d3bdc42bba0bae9d470e76868bb7beb7621cd9cbfe14200d53584195b4",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/timers.c",
+      "base_blob": "4016a306560205ccfd63cca4f07a8d364ad0f83b",
+      "target_blob": "4016a306560205ccfd63cca4f07a8d364ad0f83b",
+      "base_sha256": "366766d46e5b3e7b87bffeb30a6e9c731e852b4348418612b31dc303f817638a",
+      "target_sha256": "366766d46e5b3e7b87bffeb30a6e9c731e852b4348418612b31dc303f817638a",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/timers.h",
+      "base_blob": "f0653dcb13266bca8efb27a0a41dcef2e38ba5cd",
+      "target_blob": "f0653dcb13266bca8efb27a0a41dcef2e38ba5cd",
+      "base_sha256": "9a6f8be630cccd86a2a8eef4c58e83fb6884db992ba0f88901f7a5aae44c2d6f",
+      "target_sha256": "9a6f8be630cccd86a2a8eef4c58e83fb6884db992ba0f88901f7a5aae44c2d6f",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "drivers/net/wireguard/version.h",
+      "base_blob": "a1a269a116344167dc06bbc263ef3377204561f0",
+      "target_blob": "a1a269a116344167dc06bbc263ef3377204561f0",
+      "base_sha256": "f888cf2c2fe10db2799b21342b4745f68992cd1c57b3e454091aea6be2543aa4",
+      "target_sha256": "f888cf2c2fe10db2799b21342b4745f68992cd1c57b3e454091aea6be2543aa4",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/linux/netdevice.h",
+      "base_blob": "d367760b902f147e908b7ade428d39d83d938b6f",
+      "target_blob": "98522648b86efa457c38b9e166b5a8101a96eeb1",
+      "base_sha256": "fda5203d1a894306d749b76ac363a0d03724c7623fa8c6283ca3e4309599fff1",
+      "target_sha256": "aaf11cc646737611cb5820cb309a8729249c7becbea75572396839ec222c9dbb",
+      "estado": "modificada",
+      "acreditacion_previa": [
+        "lote-019",
+        "lote-022",
+        "lote-023"
+      ],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/linux/slab.h",
+      "base_blob": "a12601cc93a1bef3136010608f1ffef2c3cb3f80",
+      "target_blob": "cda126def67afd81b2fbfd3ed878e932863ded7f",
+      "base_sha256": "d3a7999286cbba4e0bb51db023dd5926ce13a355a574e4bbe86d638e6183fed1",
+      "target_sha256": "337952d0d5b16edc62f1b6c039e4fc5f298bd9a5cc2fc6975d2a7914639e3051",
+      "estado": "modificada",
+      "acreditacion_previa": [
+        "lote-017",
+        "lote-028",
+        "lote-029",
+        "lote-031",
+        "lote-032",
+        "lote-033",
+        "lote-034",
+        "lote-035",
+        "lote-036",
+        "lote-037"
+      ],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/linux/udp.h",
+      "base_blob": "58795688a18636ea79aa1f5d06eacc676a2e7849",
+      "target_blob": "998906ec3b32add4652bde3ee9c28e8b2b98ce51",
+      "base_sha256": "4fdf2399c47520b308c6b87e2faa4130533c1b1d003a2346ae197d546149be56",
+      "target_sha256": "e12bc72145c198065c100ec2de0a05d3e230e91ccd02a2e84fec04294ffd274e",
+      "estado": "modificada",
+      "acreditacion_previa": [
+        "lote-021",
+        "lote-031",
+        "lote-035"
+      ],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/net/dst_metadata.h",
+      "base_blob": "02fffbb8509987ce6f515169a3e029daaba0b451",
+      "target_blob": "02fffbb8509987ce6f515169a3e029daaba0b451",
+      "base_sha256": "6ad1351020bfa3675cfb670984b47cc046a9c2d70108dfe567465717dc2bf5cb",
+      "target_sha256": "6ad1351020bfa3675cfb670984b47cc046a9c2d70108dfe567465717dc2bf5cb",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/net/genetlink.h",
+      "base_blob": "7b84f2cef8b1f9134931394a358fb40b0c6cf98f",
+      "target_blob": "d70510ac31ab54888926c98f08b1ea3afce172a2",
+      "base_sha256": "8d0e268cf11a8cbfff6ee166e47dc7b2c36fc29b55f329666b63914d2207db2d",
+      "target_sha256": "c6e481d22a8e0791e334547b63b85f93d492f2b31e4d7e678b565725f5ab1051",
+      "estado": "modificada",
+      "acreditacion_previa": [
+        "lote-035"
+      ],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/net/gre.h",
+      "base_blob": "ccd29320328444759a50cc1a6d4caad9c1a5c6db",
+      "target_blob": "b55f67ecd2fc4b62cf7f1250564a0ebdd13971f8",
+      "base_sha256": "9a1da26345dfb2250e3f96d5a132b2ded0da81d065d9336241e5d19d7bf7a359",
+      "target_sha256": "0856abb3ef52276091e9b6c83f1c1d660f1b36cf44b102c4aefecc9e325d6aa7",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/net/gro.h",
+      "base_blob": "e3b8ac573f73c325ce6b9311f6ac54d0d17044f6",
+      "target_blob": "7a19d448645636efc28a89506f5f755a09a3fa0c",
+      "base_sha256": "e84ab3351a6b11e5635be936575db27f9a6b5dc1ef2eaa2a91b55bb6b5327735",
+      "target_sha256": "7ee2ccbacda214797184f96e7398895a9a969b51ea710f22c9a57b6a783169a3",
+      "estado": "modificada",
+      "acreditacion_previa": [
+        "lote-035"
+      ],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/net/ip.h",
+      "base_blob": "1fcbdb3bfbbb474d060e8b55806cf28311b6220c",
+      "target_blob": "b7e3b8e27071eb8c2a2c1029b94c139c1034f18a",
+      "base_sha256": "bd25f95ca15bb26bc26d1031c41d982ed5ba6f2f748f1c3ea116fa890f1a34c5",
+      "target_sha256": "c31c969a28f91854a000fa20223bbf3af99e9a203f0bbe65378d6ce7a45d927d",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/net/ip6_tunnel.h",
+      "base_blob": "b99805ee2fd14bef6c7bc4daa6e8dfbc34984e4e",
+      "target_blob": "b99805ee2fd14bef6c7bc4daa6e8dfbc34984e4e",
+      "base_sha256": "332dc2949ea7da201af365495f4aa55ab6b879482bbed2a0222e14277f3ff53d",
+      "target_sha256": "332dc2949ea7da201af365495f4aa55ab6b879482bbed2a0222e14277f3ff53d",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/net/ip_tunnels.h",
+      "base_blob": "85e3455cea259dc134cf1680d5b36e808db23ae1",
+      "target_blob": "7c9aadfe8fe396da10a47e93499a97141ac04f4c",
+      "base_sha256": "29ab8d79beef48ba9560ed6df2b9b40be2e60977a668f6e63452df9ce391c177",
+      "target_sha256": "51bdd02a75a6838ce17d29aa1f8df45d704976e54081da220299cc575e951c96",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/net/ipv6.h",
+      "base_blob": "d001d6046c280333fedd037d74737a53911be60d",
+      "target_blob": "10785721b013d7ad54df4eb71666cbb8173dd901",
+      "base_sha256": "c3a77fe897eb91a34fe082b5ff87020573976db7d0d2fa11e31c04ebdec5d5a0",
+      "target_sha256": "3e952bff95842535ed187e381144f858ab5c027e75068dcfb0e52d3b265f8b1e",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/net/netlink.h",
+      "base_blob": "1a8356ca4b786fbac95dbfbba4409939d7001dff",
+      "target_blob": "b5048dd1d5115dc94e9ea18b3b6d1822c878a75d",
+      "base_sha256": "c43108f86579b9d0ff285626667437e7d3108df8e118284f65e0c59712e3afb6",
+      "target_sha256": "a250752a467d09072cc202c30e99be30235068847fa92f2d847be71a6ad1a9ae",
+      "estado": "modificada",
+      "acreditacion_previa": [
+        "lote-019",
+        "lote-020",
+        "lote-035"
+      ],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/net/udp.h",
+      "base_blob": "cffedb3e40f24513e44fb7598c0ad917fd15b616",
+      "target_blob": "1fee17274745f0b52837b7eb2498dbc423a450fd",
+      "base_sha256": "c23d10463d4f4b1297334cd506a9a77f24efab9c5e3a1034514973601383ce06",
+      "target_sha256": "a7af69273c985bb15bc8b685b9753f6d959618dfa96e6dd58be0ffc4894c1eb4",
+      "estado": "modificada",
+      "acreditacion_previa": [
+        "lote-021",
+        "lote-031",
+        "lote-035"
+      ],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/net/udp_tunnel.h",
+      "base_blob": "d97ee26ba4f66f5e04fd18dc51135070c7717134",
+      "target_blob": "498b7b262fa94330bd70b3211ab809fe5bf58add",
+      "base_sha256": "e0f09864b4d56579c8dd308422e7d2740045fb64bc567f07af890f8b181a449f",
+      "target_sha256": "96897f64b7fa9efdfbfe136f14ef8bc45d547b7a0edc91ae9591e9261ddf3ada",
+      "estado": "modificada",
+      "acreditacion_previa": [
+        "lote-035"
+      ],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/uapi/linux/fou.h",
+      "base_blob": "b5cd3e7b3775a61690ce5998b6fe379de34b9e01",
+      "target_blob": "bb6bef74d2d159c4a0d8003b9e121d7a790ce735",
+      "base_sha256": "631f4d24a0825f767e2c1491fe61d562716f0f566ee9492536ba49a6257dc8c7",
+      "target_sha256": "607898ea6a48276e09f7fecc4d0c5869fea3e4d3f9a2df6e006f60a3313232cf",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/uapi/linux/genetlink.h",
+      "base_blob": "ddba3ca01e39aedd09ee86d1e9145bb66fe09b35",
+      "target_blob": "ddba3ca01e39aedd09ee86d1e9145bb66fe09b35",
+      "base_sha256": "1f2469ec331c8975e3c9643be7e23f085e1b95bef12b1b5df413d46ade3fc778",
+      "target_sha256": "1f2469ec331c8975e3c9643be7e23f085e1b95bef12b1b5df413d46ade3fc778",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/uapi/linux/if_arp.h",
+      "base_blob": "4783af9fe5200225044b221cd4499359900669cd",
+      "target_blob": "4783af9fe5200225044b221cd4499359900669cd",
+      "base_sha256": "be4336c5d79350d74609a48266d106e0c003f6ae8047e5878ba5b274f58912be",
+      "target_sha256": "be4336c5d79350d74609a48266d106e0c003f6ae8047e5878ba5b274f58912be",
+      "estado": "idéntica",
+      "acreditacion_previa": [
+        "lote-033",
+        "lote-034"
+      ],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/uapi/linux/if_ether.h",
+      "base_blob": "69e0457eb2000dfda7b96fd4b1daff93f7970f9f",
+      "target_blob": "1ffac52c39df654d6ddbc2b33f682152bfa760e4",
+      "base_sha256": "4a352ac1313b891cf8028eab09077baba664a99cdf33025ccd8ba548e19f02a5",
+      "target_sha256": "3b8e80de0d836b872edf92a63e1c9cf3db0a6faf65637c56fb3210ce0afc895b",
+      "estado": "modificada",
+      "acreditacion_previa": [
+        "lote-019",
+        "lote-033",
+        "lote-034"
+      ],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/uapi/linux/if_link.h",
+      "base_blob": "857b83a04b28e1653a2643b06a09ecc50293c049",
+      "target_blob": "43cecca49f017a7c4131d2ff47434f8cba227224",
+      "base_sha256": "39e4683142ae154756c5e55177e92dc48fda6ba50c4cded952a78159c0ed834c",
+      "target_sha256": "7e1c008353f58124bfd4d7dc193e1412b4d20c684515201f3b214abca28c58d1",
+      "estado": "modificada",
+      "acreditacion_previa": [
+        "lote-019",
+        "lote-022",
+        "lote-023",
+        "lote-034"
+      ],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/uapi/linux/if_tunnel.h",
+      "base_blob": "e1a246dd8c620b51f2c5f2100e6883d255d8a48c",
+      "target_blob": "e1a246dd8c620b51f2c5f2100e6883d255d8a48c",
+      "base_sha256": "c8e1a9d3ae015491e3126e095dd1ec1f9c5b651e521a2e3a566164e2207fd147",
+      "target_sha256": "c8e1a9d3ae015491e3126e095dd1ec1f9c5b651e521a2e3a566164e2207fd147",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/uapi/linux/ip.h",
+      "base_blob": "5bd7ce934d746f2d51e3d689f42793d95d969bc6",
+      "target_blob": "5bd7ce934d746f2d51e3d689f42793d95d969bc6",
+      "base_sha256": "5e7a49c1cf04ebae8577ec0b6c9c715200307a5a37750b01a8b68e6111efb0cb",
+      "target_sha256": "5e7a49c1cf04ebae8577ec0b6c9c715200307a5a37750b01a8b68e6111efb0cb",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/uapi/linux/ipv6.h",
+      "base_blob": "d4d3ae774b269237bce020d51f526bcd97c0a8f1",
+      "target_blob": "d4d3ae774b269237bce020d51f526bcd97c0a8f1",
+      "base_sha256": "e9b68c92b6011fc5118e8218a73db7892695c6137ae676550cb0da9fe5cb26eb",
+      "target_sha256": "e9b68c92b6011fc5118e8218a73db7892695c6137ae676550cb0da9fe5cb26eb",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/uapi/linux/netlink.h",
+      "base_blob": "f87aaf28a6491d3367aed72b02b5f610d71bb2de",
+      "target_blob": "f87aaf28a6491d3367aed72b02b5f610d71bb2de",
+      "base_sha256": "f2b9dec9eb74c84239d345a9bb3aceb187caeab761579b7b58e6834a5ec64070",
+      "target_sha256": "f2b9dec9eb74c84239d345a9bb3aceb187caeab761579b7b58e6834a5ec64070",
+      "estado": "idéntica",
+      "acreditacion_previa": [
+        "lote-018",
+        "lote-020"
+      ],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/uapi/linux/openvswitch.h",
+      "base_blob": "3092c2c6f1d244c5790dd25716622bbd0e342825",
+      "target_blob": "440825e658371485027bdb681be2d694e13ad7b9",
+      "base_sha256": "4f68eda580ee09508aad38f94374c87c70b33aa5bc61714308adad936ab4a3ee",
+      "target_sha256": "827d089ce18cb6ca6ab3bd71744a0a9f877bc19fb6a994fb8f55ca8386d7b001",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "include/uapi/linux/wireguard.h",
+      "base_blob": "8c26391196d50fbbd32e1a2c2b335ad51d360872",
+      "target_blob": "a100b9715b083d332ecaab51c801a03f5c06feb8",
+      "base_sha256": "f4358de6b3645f6afd8f06011887598b4595254d5c2896630f1c11a8cec9cb0e",
+      "target_sha256": "1cbb408a41b0a86518463c7a3e807d80028b763b1218a889e7f3fcb4003f43f6",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "lib/nlattr.c",
+      "base_blob": "be9c576b6e2dc6d35d67d31f15014ab747f478ce",
+      "target_blob": "be9c576b6e2dc6d35d67d31f15014ab747f478ce",
+      "base_sha256": "f0f72da82496244583173cd27d46bc0a69113d89a3853adc5247dd24a06aa762",
+      "target_sha256": "f0f72da82496244583173cd27d46bc0a69113d89a3853adc5247dd24a06aa762",
+      "estado": "idéntica",
+      "acreditacion_previa": [
+        "lote-018",
+        "lote-019",
+        "lote-020",
+        "lote-021",
+        "lote-024",
+        "lote-035"
+      ],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/ipv4/Kconfig",
+      "base_blob": "06cb9c9c5b9e7e0c394529e8b85d3ba4d45f160b",
+      "target_blob": "301b47660305b098352a9e2df8a1c00b3fbbefd4",
+      "base_sha256": "e2816ae1b7d08cebb0c59d638fe3c5913046b5894713aba5f544e198d67ffa08",
+      "target_sha256": "ef4c03f613908b9c3da7a5baea9b99161025108861cc51acf66d793796710706",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/ipv4/Makefile",
+      "base_blob": "ec36d2ec059e800ec840e61a9e480e17c4c585ba",
+      "target_blob": "06e21c26b76f2edf8123d5219c539fc4fbdc13e8",
+      "base_sha256": "6779b1a5678513b6ecfaeee947811e5ebc263b399ae2950b4e5164db26f31b7e",
+      "target_sha256": "2c190e73aedd38d77a07be02395e8d30ff25870bb64ec7e507ba0670c99dd9e6",
+      "estado": "modificada",
+      "acreditacion_previa": [
+        "lote-018"
+      ],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/ipv4/fou_bpf.c",
+      "base_blob": "54984f3170a808f1d10f96a872e959b94ea374aa",
+      "target_blob": "54984f3170a808f1d10f96a872e959b94ea374aa",
+      "base_sha256": "59af0432bd9a2eaecf7d63c3b0294bf09637762becb751f8a1cd0d735b6f9324",
+      "target_sha256": "59af0432bd9a2eaecf7d63c3b0294bf09637762becb751f8a1cd0d735b6f9324",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/ipv4/fou_core.c",
+      "base_blob": "ab0f337b59fa0be3695d7596ef6bef09598db8c3",
+      "target_blob": "19d8714aac3bbe6991e921fca3ad4e03e7f423de",
+      "base_sha256": "6a7f2dab48c2f833252f2855e7132f8a2f6a31550709d80aefa5372becba6b53",
+      "target_sha256": "01e1ea9e9c27f67433c9df202b0f50f376f8ee72b55442e380178b9fbafe0364",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/ipv4/fou_nl.c",
+      "base_blob": "9ff7797ef7c4f9a5c5b70ade9696db60f2c49263",
+      "target_blob": "309d5ba983d04e191c4bfd72c0266fd536824535",
+      "base_sha256": "33463dac1f9e08a9c201c2278d45936f989f6d1da24c1708585615b50c9a7b41",
+      "target_sha256": "03ffd9819df6a80aaade0c6e90b8c1bb568a8974eb79c8beb65076bab17cdaf7",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/ipv4/fou_nl.h",
+      "base_blob": "63a6c4ed803d81427febcf1c1d52e583bc86d972",
+      "target_blob": "438342dc8507791ab325cc69cd5b598632425fa4",
+      "base_sha256": "87ef2a12a132e99872c3820058b3ea31fdba1bffb29f198a1a099d9bd57e2c1c",
+      "target_sha256": "b09c3efa39f1401630057a0ee5a9223f235b1a9db6205febcae8ce4db252f738",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/ipv4/gre_demux.c",
+      "base_blob": "dafd68f3436a2c3d294ba701fa57e66c4ccc9a75",
+      "target_blob": "96fd7dc6d82dd0b6ff75315857906ee665db7069",
+      "base_sha256": "bf0ad583aef51f6036305749a4a166db0ccdfbbbbf89daced81252d883d0d95c",
+      "target_sha256": "b53705bae8cbc4937f4a98cb8860ba27a885d1ac4d3a9c6277192114e072cf4a",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/ipv4/ip_gre.c",
+      "base_blob": "7df1ada13c2a107b6a806e85a1342941d4bc5224",
+      "target_blob": "f01e0a7d585120e030a1d57ec2579ff81b646e1d",
+      "base_sha256": "cd47a6abecebdd485b116a4989bc9a696da72f15cb8945aacd9bb97c85127a5e",
+      "target_sha256": "6f097693c62a9c04d2cdedba32f17e3a85a04cb22d3d108acba0e2705afd9865",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/ipv4/ip_tunnel.c",
+      "base_blob": "3b3b51b82da4be9058ab3686cacae23f646e9b8b",
+      "target_blob": "d30edab7bba7e576d889a01c1eb850d4739e8a06",
+      "base_sha256": "6b2694caaf61384048eb3eb271f29f44757842929bc95100969ac8e7a6da8f0e",
+      "target_sha256": "e827957fbf822caed93c9fa18a6b404177b3cf3b140932a381d00c27c8e2d6a0",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/ipv4/ip_tunnel_core.c",
+      "base_blob": "ee181fe9995f1179fdd1c237b95d97bed4a52b30",
+      "target_blob": "bab42b9e277f7a603090c105e9da793af1698541",
+      "base_sha256": "bcf409c5617a6b8dbe36363d89752fec4601aeea05b8c1e23069c4cbd1f76894",
+      "target_sha256": "5df9a4a35704a40ccc214e6e13131672ffbaad0a6af5e03cac1fec0631a1eb81",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/ipv4/ipip.c",
+      "base_blob": "4c2447d770e45d699d68be15f488c682413305e2",
+      "target_blob": "f684baf8e58f7848c4262208fbc7bc1bd2e45360",
+      "base_sha256": "67cd857c6ae9da155e6758853490e246e239ef76f97701c845b0f1c671ea1ac2",
+      "target_sha256": "ba5f049bada45215d4df4c054f1afd982cdcd759ad5a049a1bb0e838444c0fdf",
+      "estado": "modificada",
+      "acreditacion_previa": [
+        "lote-021"
+      ],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/ipv4/udp_tunnel_core.c",
+      "base_blob": "4f7e7d24594aa431c212cde7950f9dbebdb82ca4",
+      "target_blob": "29581c94fdcf80bc042e8c9fb5200ac3f4118484",
+      "base_sha256": "fc9e933911f489ab23593c11803290dd784cce86c150ea4cb093cff4ffe56b7b",
+      "target_sha256": "f3c17a0a854da3431c5babddf5778dd3f3b60173d183add01620e0c7c94c8a17",
+      "estado": "modificada",
+      "acreditacion_previa": [
+        "lote-035"
+      ],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/ipv4/udp_tunnel_nic.c",
+      "base_blob": "4360d159ee8a7715a7abc60931daf80a8e55bde5",
+      "target_blob": "53a1a9c1f8bff01674481e8d88238f2af61d8bb1",
+      "base_sha256": "7b38acd55404e2dce92b76d3443b2e10930d49deb25d88a404081b542258aca5",
+      "target_sha256": "e400d8c96d5cca3a7f7f6a5aed0a8bfdba425fa4efb56e1e99799a481e760b2d",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/ipv4/udp_tunnel_stub.c",
+      "base_blob": "c4b2888f5fef1d5b007008c9e065bf065214aff0",
+      "target_blob": "c4b2888f5fef1d5b007008c9e065bf065214aff0",
+      "base_sha256": "012794a55bf9089bd3eeb05e7b014f7c1a16693f33b2d88e413964c08e001c5c",
+      "target_sha256": "012794a55bf9089bd3eeb05e7b014f7c1a16693f33b2d88e413964c08e001c5c",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/ipv6/Kconfig",
+      "base_blob": "b8f9a8c0302ee816fd0affb36eac05db047914a6",
+      "target_blob": "c3806c6ac96f95681d78781c4e9c827915006976",
+      "base_sha256": "f761cc3702b47663dfb339015af5a968dcc2643be4fe06d03e63da5bce9e3282",
+      "target_sha256": "f9ce5e6d0b972ed990c1a77e48916d5532c922550d4a40d10b80ce3a2baa209e",
+      "estado": "modificada",
+      "acreditacion_previa": [
+        "lote-018",
+        "lote-025",
+        "lote-027"
+      ],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/ipv6/Makefile",
+      "base_blob": "d283c59df4c1c421bc043056fe11e5437cc4aece",
+      "target_blob": "cf5e01f83ce3d050eea3b497087afcb86896b2d6",
+      "base_sha256": "cf95cce686247b1db71a19ec2677fe276451766b7dc02cb18335647e535c2e00",
+      "target_sha256": "b1157c2928546f9bd897284f28d421e714e597973a82a6d063576c741150b852",
+      "estado": "modificada",
+      "acreditacion_previa": [
+        "lote-018",
+        "lote-019"
+      ],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/ipv6/fou6.c",
+      "base_blob": "430518ae26fa1e23f8beb7a61023ceaac9bb8b4e",
+      "target_blob": "4b659ca60ba9a85a404d9821be49bb742526959d",
+      "base_sha256": "4575e48a806cd1686676e8a8027293d8814ba37f859d42e4b8e959ec35ea0403",
+      "target_sha256": "9f535f7273e4b00df75ec6aedaec2146c0528edec5af2b8e9ee0d03504e1d5ba",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/ipv6/ip6_gre.c",
+      "base_blob": "17c5e9440bfa33a8ab2dbfce942cdc2d0612fcd5",
+      "target_blob": "d0adc4acf686f6753227e3f1b15d57be0da9e416",
+      "base_sha256": "c12f360022695c1507155b55d47ba525d872255276b9ae56c1fa26962304c517",
+      "target_sha256": "b498bc2aa6e2b427d6b4aba6d239cd090b521511443beab1c49caf30862fa48e",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/ipv6/ip6_offload.c",
+      "base_blob": "1682e1af9fab3982370f36206e2e6fb0d93707fb",
+      "target_blob": "01642900c0fa332b695977395cccc4460bf8a6dc",
+      "base_sha256": "28888d33f6798a567c91d63c50190d010fd696130db32be49df33201be04cb44",
+      "target_sha256": "180c3443c0b771992e207587c1bc8990b4b37b5e28586f337ae6ea3bc429bc3b",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/ipv6/ip6_tunnel.c",
+      "base_blob": "a6499f654e85adde90e5afc36f242b6bd7567e18",
+      "target_blob": "d5ff50a2ac01760acd1cb176c952f7113f733288",
+      "base_sha256": "28be5e6cf6942420ab0a05eb9ee2ccab319733a47106c96805205397161ab0a0",
+      "target_sha256": "0d243a6fdc0f0e052abcd6d4c61a639202f91ae2b84081b798c1f14263c911d4",
+      "estado": "modificada",
+      "acreditacion_previa": [
+        "lote-021"
+      ],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/ipv6/ip6_udp_tunnel.c",
+      "base_blob": "0ff547a4bff71d31c3b3323f64aabf4fd1d598d2",
+      "target_blob": "32525a051a6f08ce97900f60b98658c7609559c0",
+      "base_sha256": "6ccf24a7c2bb76ea761d20258346008e0e90caad51b54dc72019f1873b3b90ee",
+      "target_sha256": "d20ed0fbc5b9492ed089aa9063df9a4cf219a9efcc9da5697abac804e1271351",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/ipv6/sit.c",
+      "base_blob": "d7d166cd54f88ac1a942a4953bad430201a14690",
+      "target_blob": "9a2bbd76d3794849cd11c6530ba1303bf53fa388",
+      "base_sha256": "ee2dcaffc2ba24f419a5c882f4c6d150d142b0817031d818e6021ccd8b10c163",
+      "target_sha256": "c2fefc3c4707525d87e7a91b7b7be77420cf016f11dcbed0503d9ffbb3996375",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/netlink/af_netlink.c",
+      "base_blob": "9e1f64f18e3f890e3a9f9f5222a0fd5f314e0898",
+      "target_blob": "f88bc34d60b717822405e2e0e394ed07b269d773",
+      "base_sha256": "cbc1221fc945942672a08e9c239a0ec6b608ec797a7006c66b8e6c63ca3b2ef9",
+      "target_sha256": "3018023e13253e214e58c07249867e3170279b7a91691ab023fd7adebb296f1e",
+      "estado": "modificada",
+      "acreditacion_previa": [
+        "lote-018",
+        "lote-023"
+      ],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/netlink/genetlink.c",
+      "base_blob": "7925a7913bc4f69e7747752c6020d79d6560cdf2",
+      "target_blob": "e5d4f3c4e22ac11b3117bf0faaf965741550a2b1",
+      "base_sha256": "0e12dd1f6df00e8adcde703fd23c2391daa49a66b5cacce5544d1b4611cbaa3f",
+      "target_sha256": "874cb18588d8658b87da3fb68500dbe86fa81ae8e960d68a6d2d7acec24c010b",
+      "estado": "modificada",
+      "acreditacion_previa": [
+        "lote-018",
+        "lote-020"
+      ],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/openvswitch/Kconfig",
+      "base_blob": "e6aaee92dba4833cdc8ca4ea6c14cb5fe18dbc25",
+      "target_blob": "19ac9ae18f1e7d0a6ad802e82a0400bf50b9088a",
+      "base_sha256": "2db61598f1450eea4a195a340df0cd12e6c8a1978f0c93c048440b8e00c08370",
+      "target_sha256": "930e6a07c3eaa6966fbc252407fff227eb36d354a33e1470cb66fae56f8be664",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/openvswitch/Makefile",
+      "base_blob": "28982630bef32819ebb08fb369acda8c2b459852",
+      "target_blob": "46a27ab369f905d81bd0d3968536ab9b246a29e6",
+      "base_sha256": "8efac5e2f8a913e5ece10bcf32ff5e3aef34ae4cd10f10686c3e1bc1bca62e7d",
+      "target_sha256": "3a7e5658465bb8073e2b0e49cac9340c5e71a145827ad93a5b28cc0a6ee1eef0",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/openvswitch/vport-gre.c",
+      "base_blob": "4014c9b5eb7987202eacde6229975081e44d7d9c",
+      "target_blob": null,
+      "base_sha256": "19e5bd8488934e8312582ea9b273fb5a4529c4a2a5a6743395cb40c841277e2e",
+      "target_sha256": null,
+      "estado": "retirada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/openvswitch/vport-netdev.c",
+      "base_blob": "a1df551e915bca0a98f00e973a792a3c9d342007",
+      "target_blob": "44808cd0fcfff211576c883bd780f99c6abd55ea",
+      "base_sha256": "cb803dff0a5e808a9c62edf5f2ccdcb630675ed3c63e9f49b2b46966edf7f0c7",
+      "target_sha256": "1e7e741bb4c73a6a4c320afe705eec59a0523a4392a37e2864b01647de988fa6",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "net/openvswitch/vport.c",
+      "base_blob": "7470f43d31ea8cae47e5ae3764fda2b8325576cd",
+      "target_blob": "083f7a8d9d4e4c38a9da80568cb4cb978dc11a6d",
+      "base_sha256": "54eaf182443c227d9885f7f5a57e3bda2d33e3c24db534f3ba6154ff2720465f",
+      "target_sha256": "c95f2a85ef1e5b7ea5bad4f0584fca9eda5c29464ba48256e2ad28dcda35d443",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "tools/testing/selftests/net/forwarding/gre_multipath.sh",
+      "base_blob": "57531c1d884d9d72f97ec2dac8f8a54bd0facc72",
+      "target_blob": "ce4ae74843d9159b244f47addc2063e8efa1d5e3",
+      "base_sha256": "043b2b524f378de309fdf86c7cd857f17255da5abc6010808d1507ff4d4c5ebd",
+      "target_sha256": "1222fd208273ee48b1857692664e4877b1f138014c396836b3c13ae19e4e81c9",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "tools/testing/selftests/net/forwarding/gre_multipath_nh.sh",
+      "base_blob": "7d5b2b9cc1335933690e14ce3043a420461ced52",
+      "target_blob": "c667b81da37fe3521f33118608bd61444e6dab07",
+      "base_sha256": "6633eb4d98b2e7410714588011cd56345830cb4707d36b5a5c89d2759f26e3ec",
+      "target_sha256": "4cff0e4594f2ab0e98cd17c2a899679eae54845f9db35bb915d315f9170bd464",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "tools/testing/selftests/net/forwarding/gre_multipath_nh_res.sh",
+      "base_blob": "370f9925302dd8449d48591d288cb911d816f38a",
+      "target_blob": "d04bad58a96a4b6aa559fa39f962347a005a967a",
+      "base_sha256": "ec15e01a9987c9a37056ec5f45235dcb477818b985455610d8189a5e840ac428",
+      "target_sha256": "8b3abe7ea9b8d4035b39d2aba43dc24970ca985865cec37981aacbaad7dd8d01",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "tools/testing/selftests/net/forwarding/ip6gre_lib.sh",
+      "base_blob": "2d91281dc5b7765e70cc9ea1e094ff1283bb465b",
+      "target_blob": "2d91281dc5b7765e70cc9ea1e094ff1283bb465b",
+      "base_sha256": "eaa980d0cea7f5acdad0030fada7491725e07db30a9563bb8f4b90a7000d977e",
+      "target_sha256": "eaa980d0cea7f5acdad0030fada7491725e07db30a9563bb8f4b90a7000d977e",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "tools/testing/selftests/net/forwarding/ipip_lib.sh",
+      "base_blob": "01e62c4ac94ddc602317254e98a726544cede880",
+      "target_blob": "b255646b737a0806864ed7754bb676822d3273db",
+      "base_sha256": "94162727115e8d34bfcb316571d790c5ea2c1ae70100366a0cf4c9191d9b4799",
+      "target_sha256": "3b3c2ac0dc3e2bdd9a1c7a3ffd7465e9ea1f33eed05ca8e8c8176754283144c6",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "tools/testing/selftests/net/fou_mcast_encap.sh",
+      "base_blob": null,
+      "target_blob": "70210d39fba33dbef6f96192bb85ba7a538de17f",
+      "base_sha256": null,
+      "target_sha256": "c9d7ce5ec6c7d05e2b31cb844fd887b121a8ec969e39932ecd9ef38262c57d70",
+      "estado": "incorporada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "tools/testing/selftests/net/gre_gso.sh",
+      "base_blob": "5100d90f92d2143baef13e41b643687ccdda89e9",
+      "target_blob": "5100d90f92d2143baef13e41b643687ccdda89e9",
+      "base_sha256": "be0f46040e4d8affd3522cd33d1639643560fff5b10192a540709bd69bb9d1a7",
+      "target_sha256": "be0f46040e4d8affd3522cd33d1639643560fff5b10192a540709bd69bb9d1a7",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "tools/testing/selftests/net/gre_ipv6_lladdr.sh",
+      "base_blob": "48eb999a3120f87e61e676ccbaafd66c77947711",
+      "target_blob": "48eb999a3120f87e61e676ccbaafd66c77947711",
+      "base_sha256": "0e73dc32c36b4d1f45f6de92f550c5fea7c7d5ad635f875dd30544d4ce93a808",
+      "target_sha256": "0e73dc32c36b4d1f45f6de92f550c5fea7c7d5ad635f875dd30544d4ce93a808",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "tools/testing/selftests/net/ip6_gre_headroom.sh",
+      "base_blob": "5b41e8bb6e2d952c4ea7e727c276e9b8ce415c80",
+      "target_blob": "5b41e8bb6e2d952c4ea7e727c276e9b8ce415c80",
+      "base_sha256": "11fa5b0961939975ba153cf5b8dc4109210656c3609eb3f1398fce5c32b07c3b",
+      "target_sha256": "11fa5b0961939975ba153cf5b8dc4109210656c3609eb3f1398fce5c32b07c3b",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "tools/testing/selftests/net/ip6_tunnel.sh",
+      "base_blob": null,
+      "target_blob": "fe081a5218199c7ab7d23cb127a7f8033c338be4",
+      "base_sha256": null,
+      "target_sha256": "566a633cb590038712c7e1f0b988373d5044731681822affc062e7b313385f35",
+      "estado": "incorporada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "tools/testing/selftests/wireguard/netns.sh",
+      "base_blob": "a8f550aecb35d324ea39aad4b40bbafc8ae91dee",
+      "target_blob": "a8f550aecb35d324ea39aad4b40bbafc8ae91dee",
+      "base_sha256": "acc7cf7cca13b6fc1bf540a633cfccd7149b777cf29babf13c2b5ada0954725f",
+      "target_sha256": "acc7cf7cca13b6fc1bf540a633cfccd7149b777cf29babf13c2b5ada0954725f",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "tools/testing/selftests/wireguard/qemu/Makefile",
+      "base_blob": "791d21b736a56a0d0b38cde623f1f01fa7a29827",
+      "target_blob": "791d21b736a56a0d0b38cde623f1f01fa7a29827",
+      "base_sha256": "03c825829af61284322eedca6e003bf61948bb451b299db2b790997d9d9e1a65",
+      "target_sha256": "03c825829af61284322eedca6e003bf61948bb451b299db2b790997d9d9e1a65",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    },
+    {
+      "path": "tools/testing/selftests/wireguard/qemu/kernel.config",
+      "base_blob": "936b18be07cfc275f55931a94d445f31ae7078f8",
+      "target_blob": "368fd9d600c834594268f75ce481eb536fc6f6c8",
+      "base_sha256": "11be9904bf20b70142194478549cff186c041ae9099d800258a021c656aacb23",
+      "target_sha256": "f7ab4416f0a6cc6f79b2412c5e540135834483fdaa295c92d4a05b13805b6e43",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato o cribado"
+    }
+  ],
+  "control_fuentes": {
+    "rutas_seleccionadas": 106,
+    "pareadas": 100,
+    "identicas": 38,
+    "modificadas": 62,
+    "retiradas_unilaterales": 1,
+    "incorporadas_unilaterales": 5,
+    "blobs_verificados": 206,
+    "objetos_git_distintos": 168,
+    "rutas_nuevas": 83,
+    "rutas_nuevas_identicas": 35,
+    "rutas_nuevas_modificadas": 42,
+    "rutas_nuevas_retiradas_unilaterales": 1,
+    "rutas_nuevas_incorporadas_unilaterales": 5,
+    "blobs_nuevos": 160,
+    "rutas_comunes": 23,
+    "blobs_comunes": 46,
+    "objetos_git_distintos_cache_verificados": 22,
+    "objetos_git_distintos_adquiridos": 146,
+    "detalle_adquisicion": "13 objetos cache inicial, 135 adquiridos; cinco fuentes comunes complementarias recuperadas por huellas previas (9 objetos), 11 objetos OVS complementarios encargados al conector. Sin doble acreditación.",
+    "consultas_fallidas": [
+      "net/ipv4/gre: 404 bilateral exploratorio; drivers/net/wireguard/generated: 404 base acreditado por listado padre; net/openvswitch/vport-gre.c 404 destino corroborado por inventario, se verifica blob base."
+    ],
+    "contratos_nuevos": 19
+  },
+  "inventarios_de_directorios": [
+    {
+      "ruta": "net/ipv4/gre",
+      "entradas_base": 0,
+      "entradas_destino": 0,
+      "metodo": "Consulta exploratoria 404 bilateral; ningún archivo contabilizado.",
+      "sha_por_entrada": []
+    },
+    {
+      "ruta": "drivers/net/wireguard",
+      "entradas_base": 29,
+      "entradas_destino": 30,
+      "metodo": "Inventario completo de directorio; no se seleccionan subdirectorios como blobs. generated ausente base corroborado por padre y 404.",
+      "sha_por_entrada": [
+        {
+          "nombre": "Makefile",
+          "base": "dbe1f8514efc3df1175762c62d71f88fe6327835",
+          "destino": "00cbcc9ab69da136736dd977dd9676a6c3de7d27"
+        },
+        {
+          "nombre": "allowedips.c",
+          "base": "09f7fcd7da78bb29ab4436e0c6188215e12bea69",
+          "destino": "5ece9acad64d81c2347457199c3fb4acf3284473"
+        },
+        {
+          "nombre": "allowedips.h",
+          "base": "931958cb6e100c99c71d66e03e2ba4ffb199f07d",
+          "destino": "931958cb6e100c99c71d66e03e2ba4ffb199f07d"
+        },
+        {
+          "nombre": "cookie.c",
+          "base": "94d0a7206084e861ba7a8601ab27426a48edbb63",
+          "destino": "08731b3fa32b7864ba8eca55012a4ff623ce12fb"
+        },
+        {
+          "nombre": "cookie.h",
+          "base": "c4bd61ca03f24230fd0f0cdaae231cb7a6aa29b8",
+          "destino": "c4bd61ca03f24230fd0f0cdaae231cb7a6aa29b8"
+        },
+        {
+          "nombre": "device.c",
+          "base": "67b07ee2d66003d7a7f964e6fd41b59fff867cee",
+          "destino": "67b07ee2d66003d7a7f964e6fd41b59fff867cee"
+        },
+        {
+          "nombre": "device.h",
+          "base": "43c7cebbf50b08f2a1868f0017d0bee8aee700f8",
+          "destino": "43c7cebbf50b08f2a1868f0017d0bee8aee700f8"
+        },
+        {
+          "nombre": "generated",
+          "base": null,
+          "destino": "2f6ef4027a0a447f137364577ab453140b0b059c"
+        },
+        {
+          "nombre": "main.c",
+          "base": "a00671b58701f5bbbcc499eed34abceda11aefa1",
+          "destino": "a00671b58701f5bbbcc499eed34abceda11aefa1"
+        },
+        {
+          "nombre": "messages.h",
+          "base": "208da72673fc020f6d91e68fb7e69c597768b662",
+          "destino": "208da72673fc020f6d91e68fb7e69c597768b662"
+        },
+        {
+          "nombre": "netlink.c",
+          "base": "67f962eb8b46d77a949877a018d0f6790890662a",
+          "destino": "1da7e98d0d5094331dadb73fd61852c9d7ea681b"
+        },
+        {
+          "nombre": "netlink.h",
+          "base": "15100d92e2e327bbc36ec42bcc298b34529e8bad",
+          "destino": "15100d92e2e327bbc36ec42bcc298b34529e8bad"
+        },
+        {
+          "nombre": "noise.c",
+          "base": "7eca02e603fbe4ed3bd3a564b829d26bd3cf5e08",
+          "destino": "ec2513d6dfab35ffb8428ce346d5a45e003e433a"
+        },
+        {
+          "nombre": "noise.h",
+          "base": "c527253dba80e8c3f7328656e01dac7dc330846a",
+          "destino": "c527253dba80e8c3f7328656e01dac7dc330846a"
+        },
+        {
+          "nombre": "peer.c",
+          "base": "1cb502a932e07c16ecf91121a294ccafc7005516",
+          "destino": "1cb502a932e07c16ecf91121a294ccafc7005516"
+        },
+        {
+          "nombre": "peer.h",
+          "base": "718fb42bdac7e36438461abf59704eb60515a5fa",
+          "destino": "718fb42bdac7e36438461abf59704eb60515a5fa"
+        },
+        {
+          "nombre": "peerlookup.c",
+          "base": "f2783aa7a88f110d36790b5dd6bfb8e41a83e065",
+          "destino": "99651a86ac9531c50cb6a65186b8d45040c60b59"
+        },
+        {
+          "nombre": "peerlookup.h",
+          "base": "ced81179768006c1858fca52d8dc4990c18d8f75",
+          "destino": "ced81179768006c1858fca52d8dc4990c18d8f75"
+        },
+        {
+          "nombre": "queueing.c",
+          "base": "26d235d152352f8b0b28a61b45d83f72db4f0b5d",
+          "destino": "26d235d152352f8b0b28a61b45d83f72db4f0b5d"
+        },
+        {
+          "nombre": "queueing.h",
+          "base": "663b19b78395338b80fe51381876d91ea0f87c17",
+          "destino": "663b19b78395338b80fe51381876d91ea0f87c17"
+        },
+        {
+          "nombre": "ratelimiter.c",
+          "base": "dd55e5c26f468f71518cc5956f4b84480af5d9c8",
+          "destino": "2b3867f692abeefc29ae013447d7a62cde28f1c8"
+        },
+        {
+          "nombre": "ratelimiter.h",
+          "base": "83067f71ea99ed4ea50b40f6738eb5909b5fab8f",
+          "destino": "83067f71ea99ed4ea50b40f6738eb5909b5fab8f"
+        },
+        {
+          "nombre": "receive.c",
+          "base": "eb8851113654f5332219ffde63b61c8c470df759",
+          "destino": "824bbefce61c784f28875d5eefccee7288218143"
+        },
+        {
+          "nombre": "selftest",
+          "base": "d22dc27ae6306d87edde365d07945be0306418c1",
+          "destino": "a5aabf0dae734d7cd2011c9a28c70a2a571a6865"
+        },
+        {
+          "nombre": "send.c",
+          "base": "67d01478eb76dd202bdd860f7caff083b6acbb0a",
+          "destino": "67d01478eb76dd202bdd860f7caff083b6acbb0a"
+        },
+        {
+          "nombre": "socket.c",
+          "base": "253488f8c00f887d68b5c592e9f09e1a1777d9cc",
+          "destino": "0028ef17dc716dd9a92980ac2582c0ce8e4b9062"
+        },
+        {
+          "nombre": "socket.h",
+          "base": "bab5848efbcdfe59056115c132caa0f618148288",
+          "destino": "bab5848efbcdfe59056115c132caa0f618148288"
+        },
+        {
+          "nombre": "timers.c",
+          "base": "4016a306560205ccfd63cca4f07a8d364ad0f83b",
+          "destino": "4016a306560205ccfd63cca4f07a8d364ad0f83b"
+        },
+        {
+          "nombre": "timers.h",
+          "base": "f0653dcb13266bca8efb27a0a41dcef2e38ba5cd",
+          "destino": "f0653dcb13266bca8efb27a0a41dcef2e38ba5cd"
+        },
+        {
+          "nombre": "version.h",
+          "base": "a1a269a116344167dc06bbc263ef3377204561f0",
+          "destino": "a1a269a116344167dc06bbc263ef3377204561f0"
+        }
+      ]
+    },
+    {
+      "ruta": "net/ipv6",
+      "entradas_base": 75,
+      "entradas_destino": 74,
+      "metodo": "Inventario filtrado a entradas pertinentes; no lectura de la totalidad del directorio.",
+      "sha_por_entrada": [
+        {
+          "nombre": "Kconfig",
+          "base": "b8f9a8c0302ee816fd0affb36eac05db047914a6",
+          "destino": "c3806c6ac96f95681d78781c4e9c827915006976"
+        },
+        {
+          "nombre": "Makefile",
+          "base": "d283c59df4c1c421bc043056fe11e5437cc4aece",
+          "destino": "cf5e01f83ce3d050eea3b497087afcb86896b2d6"
+        },
+        {
+          "nombre": "fou6.c",
+          "base": "430518ae26fa1e23f8beb7a61023ceaac9bb8b4e",
+          "destino": "4b659ca60ba9a85a404d9821be49bb742526959d"
+        },
+        {
+          "nombre": "ip6_gre.c",
+          "base": "17c5e9440bfa33a8ab2dbfce942cdc2d0612fcd5",
+          "destino": "d0adc4acf686f6753227e3f1b15d57be0da9e416"
+        },
+        {
+          "nombre": "ip6_offload.c",
+          "base": "1682e1af9fab3982370f36206e2e6fb0d93707fb",
+          "destino": "01642900c0fa332b695977395cccc4460bf8a6dc"
+        },
+        {
+          "nombre": "ip6_tunnel.c",
+          "base": "a6499f654e85adde90e5afc36f242b6bd7567e18",
+          "destino": "d5ff50a2ac01760acd1cb176c952f7113f733288"
+        },
+        {
+          "nombre": "ip6_udp_tunnel.c",
+          "base": "0ff547a4bff71d31c3b3323f64aabf4fd1d598d2",
+          "destino": "32525a051a6f08ce97900f60b98658c7609559c0"
+        },
+        {
+          "nombre": "sit.c",
+          "base": "d7d166cd54f88ac1a942a4953bad430201a14690",
+          "destino": "9a2bbd76d3794849cd11c6530ba1303bf53fa388"
+        }
+      ]
+    },
+    {
+      "ruta": "net/ipv4",
+      "entradas_base": 112,
+      "entradas_destino": 108,
+      "metodo": "Inventario filtrado a entradas pertinentes; no lectura de la totalidad del directorio.",
+      "sha_por_entrada": [
+        {
+          "nombre": "Kconfig",
+          "base": "06cb9c9c5b9e7e0c394529e8b85d3ba4d45f160b",
+          "destino": "301b47660305b098352a9e2df8a1c00b3fbbefd4"
+        },
+        {
+          "nombre": "Makefile",
+          "base": "ec36d2ec059e800ec840e61a9e480e17c4c585ba",
+          "destino": "06e21c26b76f2edf8123d5219c539fc4fbdc13e8"
+        },
+        {
+          "nombre": "fou_bpf.c",
+          "base": "54984f3170a808f1d10f96a872e959b94ea374aa",
+          "destino": "54984f3170a808f1d10f96a872e959b94ea374aa"
+        },
+        {
+          "nombre": "fou_core.c",
+          "base": "ab0f337b59fa0be3695d7596ef6bef09598db8c3",
+          "destino": "19d8714aac3bbe6991e921fca3ad4e03e7f423de"
+        },
+        {
+          "nombre": "fou_nl.c",
+          "base": "9ff7797ef7c4f9a5c5b70ade9696db60f2c49263",
+          "destino": "309d5ba983d04e191c4bfd72c0266fd536824535"
+        },
+        {
+          "nombre": "fou_nl.h",
+          "base": "63a6c4ed803d81427febcf1c1d52e583bc86d972",
+          "destino": "438342dc8507791ab325cc69cd5b598632425fa4"
+        },
+        {
+          "nombre": "gre_demux.c",
+          "base": "dafd68f3436a2c3d294ba701fa57e66c4ccc9a75",
+          "destino": "96fd7dc6d82dd0b6ff75315857906ee665db7069"
+        },
+        {
+          "nombre": "ip_gre.c",
+          "base": "7df1ada13c2a107b6a806e85a1342941d4bc5224",
+          "destino": "f01e0a7d585120e030a1d57ec2579ff81b646e1d"
+        },
+        {
+          "nombre": "ip_tunnel.c",
+          "base": "3b3b51b82da4be9058ab3686cacae23f646e9b8b",
+          "destino": "d30edab7bba7e576d889a01c1eb850d4739e8a06"
+        },
+        {
+          "nombre": "ip_tunnel_core.c",
+          "base": "ee181fe9995f1179fdd1c237b95d97bed4a52b30",
+          "destino": "bab42b9e277f7a603090c105e9da793af1698541"
+        },
+        {
+          "nombre": "ipip.c",
+          "base": "4c2447d770e45d699d68be15f488c682413305e2",
+          "destino": "f684baf8e58f7848c4262208fbc7bc1bd2e45360"
+        },
+        {
+          "nombre": "udp_tunnel_core.c",
+          "base": "4f7e7d24594aa431c212cde7950f9dbebdb82ca4",
+          "destino": "29581c94fdcf80bc042e8c9fb5200ac3f4118484"
+        },
+        {
+          "nombre": "udp_tunnel_nic.c",
+          "base": "4360d159ee8a7715a7abc60931daf80a8e55bde5",
+          "destino": "53a1a9c1f8bff01674481e8d88238f2af61d8bb1"
+        },
+        {
+          "nombre": "udp_tunnel_stub.c",
+          "base": "c4b2888f5fef1d5b007008c9e065bf065214aff0",
+          "destino": "c4b2888f5fef1d5b007008c9e065bf065214aff0"
+        }
+      ]
+    },
+    {
+      "ruta": "Documentation/networking",
+      "entradas_base": 134,
+      "entradas_destino": 129,
+      "metodo": "Inventario filtrado a entradas pertinentes; no lectura de la totalidad del directorio.",
+      "sha_por_entrada": []
+    },
+    {
+      "ruta": "include/uapi/linux",
+      "entradas_base": 605,
+      "entradas_destino": 597,
+      "metodo": "Inventario filtrado a entradas pertinentes; no lectura de la totalidad del directorio.",
+      "sha_por_entrada": [
+        {
+          "nombre": "fou.h",
+          "base": "b5cd3e7b3775a61690ce5998b6fe379de34b9e01",
+          "destino": "bb6bef74d2d159c4a0d8003b9e121d7a790ce735"
+        },
+        {
+          "nombre": "genetlink.h",
+          "base": "ddba3ca01e39aedd09ee86d1e9145bb66fe09b35",
+          "destino": "ddba3ca01e39aedd09ee86d1e9145bb66fe09b35"
+        },
+        {
+          "nombre": "if_arp.h",
+          "base": "4783af9fe5200225044b221cd4499359900669cd",
+          "destino": "4783af9fe5200225044b221cd4499359900669cd"
+        },
+        {
+          "nombre": "if_ether.h",
+          "base": "69e0457eb2000dfda7b96fd4b1daff93f7970f9f",
+          "destino": "1ffac52c39df654d6ddbc2b33f682152bfa760e4"
+        },
+        {
+          "nombre": "if_link.h",
+          "base": "857b83a04b28e1653a2643b06a09ecc50293c049",
+          "destino": "43cecca49f017a7c4131d2ff47434f8cba227224"
+        },
+        {
+          "nombre": "if_tunnel.h",
+          "base": "e1a246dd8c620b51f2c5f2100e6883d255d8a48c",
+          "destino": "e1a246dd8c620b51f2c5f2100e6883d255d8a48c"
+        },
+        {
+          "nombre": "ip.h",
+          "base": "5bd7ce934d746f2d51e3d689f42793d95d969bc6",
+          "destino": "5bd7ce934d746f2d51e3d689f42793d95d969bc6"
+        },
+        {
+          "nombre": "ipv6.h",
+          "base": "d4d3ae774b269237bce020d51f526bcd97c0a8f1",
+          "destino": "d4d3ae774b269237bce020d51f526bcd97c0a8f1"
+        },
+        {
+          "nombre": "netlink.h",
+          "base": "f87aaf28a6491d3367aed72b02b5f610d71bb2de",
+          "destino": "f87aaf28a6491d3367aed72b02b5f610d71bb2de"
+        },
+        {
+          "nombre": "wireguard.h",
+          "base": "8c26391196d50fbbd32e1a2c2b335ad51d360872",
+          "destino": "a100b9715b083d332ecaab51c801a03f5c06feb8"
+        }
+      ]
+    },
+    {
+      "ruta": "Documentation/netlink/specs",
+      "entradas_base": 29,
+      "entradas_destino": 34,
+      "metodo": "Inventario filtrado a entradas pertinentes; no lectura de la totalidad del directorio.",
+      "sha_por_entrada": [
+        {
+          "nombre": "fou.yaml",
+          "base": "331f1b342b3adbcbbae6af1261624fda3ea5f9ff",
+          "destino": "331f1b342b3adbcbbae6af1261624fda3ea5f9ff"
+        },
+        {
+          "nombre": "rt-link.yaml",
+          "base": "64db9c0b446e430b4a402002f46423b071df1659",
+          "destino": "99f6fba456ccc5d3b160d8479bcd6bb387267867"
+        },
+        {
+          "nombre": "wireguard.yaml",
+          "base": null,
+          "destino": "30479fc6bb697d5857d7191fac3fef6ce1d67d67"
+        }
+      ]
+    },
+    {
+      "ruta": "include/net",
+      "entradas_base": 239,
+      "entradas_destino": 237,
+      "metodo": "Inventario filtrado a entradas pertinentes; no lectura de la totalidad del directorio.",
+      "sha_por_entrada": [
+        {
+          "nombre": "dst_metadata.h",
+          "base": "02fffbb8509987ce6f515169a3e029daaba0b451",
+          "destino": "02fffbb8509987ce6f515169a3e029daaba0b451"
+        },
+        {
+          "nombre": "genetlink.h",
+          "base": "7b84f2cef8b1f9134931394a358fb40b0c6cf98f",
+          "destino": "d70510ac31ab54888926c98f08b1ea3afce172a2"
+        },
+        {
+          "nombre": "gre.h",
+          "base": "ccd29320328444759a50cc1a6d4caad9c1a5c6db",
+          "destino": "b55f67ecd2fc4b62cf7f1250564a0ebdd13971f8"
+        },
+        {
+          "nombre": "gro.h",
+          "base": "e3b8ac573f73c325ce6b9311f6ac54d0d17044f6",
+          "destino": "7a19d448645636efc28a89506f5f755a09a3fa0c"
+        },
+        {
+          "nombre": "ip.h",
+          "base": "1fcbdb3bfbbb474d060e8b55806cf28311b6220c",
+          "destino": "b7e3b8e27071eb8c2a2c1029b94c139c1034f18a"
+        },
+        {
+          "nombre": "ip6_tunnel.h",
+          "base": "b99805ee2fd14bef6c7bc4daa6e8dfbc34984e4e",
+          "destino": "b99805ee2fd14bef6c7bc4daa6e8dfbc34984e4e"
+        },
+        {
+          "nombre": "ip_tunnels.h",
+          "base": "85e3455cea259dc134cf1680d5b36e808db23ae1",
+          "destino": "7c9aadfe8fe396da10a47e93499a97141ac04f4c"
+        },
+        {
+          "nombre": "ipv6.h",
+          "base": "d001d6046c280333fedd037d74737a53911be60d",
+          "destino": "10785721b013d7ad54df4eb71666cbb8173dd901"
+        },
+        {
+          "nombre": "netlink.h",
+          "base": "1a8356ca4b786fbac95dbfbba4409939d7001dff",
+          "destino": "b5048dd1d5115dc94e9ea18b3b6d1822c878a75d"
+        },
+        {
+          "nombre": "udp_tunnel.h",
+          "base": "d97ee26ba4f66f5e04fd18dc51135070c7717134",
+          "destino": "498b7b262fa94330bd70b3211ab809fe5bf58add"
+        }
+      ]
+    },
+    {
+      "ruta": "tools/testing/selftests/wireguard",
+      "entradas_base": 2,
+      "entradas_destino": 2,
+      "metodo": "Inventario completo de directorio; no se seleccionan subdirectorios como blobs. generated ausente base corroborado por padre y 404.",
+      "sha_por_entrada": [
+        {
+          "nombre": "netns.sh",
+          "base": "a8f550aecb35d324ea39aad4b40bbafc8ae91dee",
+          "destino": "a8f550aecb35d324ea39aad4b40bbafc8ae91dee"
+        },
+        {
+          "nombre": "qemu",
+          "base": "2eab9d6b0444a6e07b758ea04fcf0e6525022a69",
+          "destino": "0153ce59f5a221a4ddbc3aa5e1f8b51966afab33"
+        }
+      ]
+    },
+    {
+      "ruta": "drivers/net",
+      "entradas_base": 68,
+      "entradas_destino": 64,
+      "metodo": "Inventario filtrado a entradas pertinentes; no lectura de la totalidad del directorio.",
+      "sha_por_entrada": [
+        {
+          "nombre": "Kconfig",
+          "base": "ac12eaf11755dd19123f7fa98672ec5e3030dbad",
+          "destino": "ff79c466712df78a5f4b0a2c1a9b388e2e7edc14"
+        },
+        {
+          "nombre": "Makefile",
+          "base": "73bc63ecd65ff45c9458a31d7f67447b37e18cdb",
+          "destino": "88e4c485d6b2ff6aba20617ad3b5d1a3be1ec9cc"
+        },
+        {
+          "nombre": "wireguard",
+          "base": "9eabb5ba5d0d2e14ad8e6fcffc500b533aeb1294",
+          "destino": "44b09060f045be3f79cf8595210ffaac07b3422e"
+        }
+      ]
+    },
+    {
+      "ruta": "tools/testing/selftests/net",
+      "entradas_base": 200,
+      "entradas_destino": 215,
+      "metodo": "Inventario filtrado a entradas pertinentes; no lectura de la totalidad del directorio.",
+      "sha_por_entrada": [
+        {
+          "nombre": "fou_mcast_encap.sh",
+          "base": null,
+          "destino": "70210d39fba33dbef6f96192bb85ba7a538de17f"
+        },
+        {
+          "nombre": "gre_gso.sh",
+          "base": "5100d90f92d2143baef13e41b643687ccdda89e9",
+          "destino": "5100d90f92d2143baef13e41b643687ccdda89e9"
+        },
+        {
+          "nombre": "gre_ipv6_lladdr.sh",
+          "base": "48eb999a3120f87e61e676ccbaafd66c77947711",
+          "destino": "48eb999a3120f87e61e676ccbaafd66c77947711"
+        },
+        {
+          "nombre": "ip6_gre_headroom.sh",
+          "base": "5b41e8bb6e2d952c4ea7e727c276e9b8ce415c80",
+          "destino": "5b41e8bb6e2d952c4ea7e727c276e9b8ce415c80"
+        },
+        {
+          "nombre": "ip6_tunnel.sh",
+          "base": null,
+          "destino": "fe081a5218199c7ab7d23cb127a7f8033c338be4"
+        }
+      ]
+    },
+    {
+      "ruta": "net/netlink",
+      "entradas_base": 8,
+      "entradas_destino": 8,
+      "metodo": "Inventario filtrado a entradas pertinentes; no lectura de la totalidad del directorio.",
+      "sha_por_entrada": [
+        {
+          "nombre": "af_netlink.c",
+          "base": "9e1f64f18e3f890e3a9f9f5222a0fd5f314e0898",
+          "destino": "f88bc34d60b717822405e2e0e394ed07b269d773"
+        },
+        {
+          "nombre": "genetlink.c",
+          "base": "7925a7913bc4f69e7747752c6020d79d6560cdf2",
+          "destino": "e5d4f3c4e22ac11b3117bf0faaf965741550a2b1"
+        }
+      ]
+    },
+    {
+      "ruta": "drivers/net/wireguard/generated",
+      "entradas_base": 0,
+      "entradas_destino": 2,
+      "metodo": "Inventario completo de directorio; no se seleccionan subdirectorios como blobs. generated ausente base corroborado por padre y 404.",
+      "sha_por_entrada": [
+        {
+          "nombre": "netlink.c",
+          "base": null,
+          "destino": "3ef8c29908c2813740336864fc8ae2c23f331932"
+        },
+        {
+          "nombre": "netlink.h",
+          "base": null,
+          "destino": "5dc977ee9e7c9ba60678faeee8f243952acfaf31"
+        }
+      ]
+    },
+    {
+      "ruta": "drivers/net/wireguard/selftest",
+      "entradas_base": 3,
+      "entradas_destino": 3,
+      "metodo": "Inventario completo de directorio; no se seleccionan subdirectorios como blobs. generated ausente base corroborado por padre y 404.",
+      "sha_por_entrada": [
+        {
+          "nombre": "allowedips.c",
+          "base": "41837efa70cbbdcc477fc33ab87b7f69cd1c0f9f",
+          "destino": "3e857e6fb627be801edc39e90165da3d3d2a33e6"
+        },
+        {
+          "nombre": "counter.c",
+          "base": "ec3c156bf91bab2fa386394f4708c3d2ab6cde05",
+          "destino": "8595ab6978695a5fd74d5861280fa5e13a47fe09"
+        },
+        {
+          "nombre": "ratelimiter.c",
+          "base": "d4bb40a695ab6785968babc1060a8b1010651e8b",
+          "destino": "d4bb40a695ab6785968babc1060a8b1010651e8b"
+        }
+      ]
+    },
+    {
+      "ruta": "tools/testing/selftests/wireguard/qemu",
+      "entradas_base": 6,
+      "entradas_destino": 6,
+      "metodo": "Inventario completo de directorio; no se seleccionan subdirectorios como blobs. generated ausente base corroborado por padre y 404.",
+      "sha_por_entrada": [
+        {
+          "nombre": ".gitignore",
+          "base": "42ab9d72b37b301083fcff237d1acf8173aaebaa",
+          "destino": "42ab9d72b37b301083fcff237d1acf8173aaebaa"
+        },
+        {
+          "nombre": "Makefile",
+          "base": "791d21b736a56a0d0b38cde623f1f01fa7a29827",
+          "destino": "791d21b736a56a0d0b38cde623f1f01fa7a29827"
+        },
+        {
+          "nombre": "arch",
+          "base": "f1dee9b617ec6995a824fe98867ce877f94f6c40",
+          "destino": "f1dee9b617ec6995a824fe98867ce877f94f6c40"
+        },
+        {
+          "nombre": "debug.config",
+          "base": "5d39f43dd667904a40936f21f3ddb22bd502770e",
+          "destino": "5d39f43dd667904a40936f21f3ddb22bd502770e"
+        },
+        {
+          "nombre": "init.c",
+          "base": "3e49924dd77e8feb24afa0e5da5c1a6781c38691",
+          "destino": "3e49924dd77e8feb24afa0e5da5c1a6781c38691"
+        },
+        {
+          "nombre": "kernel.config",
+          "base": "936b18be07cfc275f55931a94d445f31ae7078f8",
+          "destino": "368fd9d600c834594268f75ce481eb536fc6f6c8"
+        }
+      ]
+    },
+    {
+      "ruta": "tools/testing/selftests/net/forwarding",
+      "entradas_base": 134,
+      "entradas_destino": 135,
+      "metodo": "Inventario filtrado a entradas pertinentes; no lectura de la totalidad del directorio.",
+      "sha_por_entrada": [
+        {
+          "nombre": "gre_custom_multipath_hash.sh",
+          "base": "b4f17a5bbc61423d5726078d67756cacf0454c65",
+          "destino": "b4f17a5bbc61423d5726078d67756cacf0454c65"
+        },
+        {
+          "nombre": "gre_inner_v4_multipath.sh",
+          "base": "efca6114a3ce5a55da76b901ad0fa51e1692c081",
+          "destino": "efca6114a3ce5a55da76b901ad0fa51e1692c081"
+        },
+        {
+          "nombre": "gre_inner_v6_multipath.sh",
+          "base": "a71ad39fc0c3508c0fe43417c40c141df5b091cb",
+          "destino": "a71ad39fc0c3508c0fe43417c40c141df5b091cb"
+        },
+        {
+          "nombre": "gre_multipath.sh",
+          "base": "57531c1d884d9d72f97ec2dac8f8a54bd0facc72",
+          "destino": "ce4ae74843d9159b244f47addc2063e8efa1d5e3"
+        },
+        {
+          "nombre": "gre_multipath_nh.sh",
+          "base": "7d5b2b9cc1335933690e14ce3043a420461ced52",
+          "destino": "c667b81da37fe3521f33118608bd61444e6dab07"
+        },
+        {
+          "nombre": "gre_multipath_nh_res.sh",
+          "base": "370f9925302dd8449d48591d288cb911d816f38a",
+          "destino": "d04bad58a96a4b6aa559fa39f962347a005a967a"
+        },
+        {
+          "nombre": "ip6gre_custom_multipath_hash.sh",
+          "base": "b24acfa52a3a7ba04737d0301fd1d0b4e3e40c7c",
+          "destino": "b24acfa52a3a7ba04737d0301fd1d0b4e3e40c7c"
+        },
+        {
+          "nombre": "ip6gre_flat.sh",
+          "base": "becc7c3fc809f07d3bfc071b0180bef1f6aec2c7",
+          "destino": "becc7c3fc809f07d3bfc071b0180bef1f6aec2c7"
+        },
+        {
+          "nombre": "ip6gre_flat_key.sh",
+          "base": "e5335116a2fdde14f42595ed22ea961c7c078809",
+          "destino": "e5335116a2fdde14f42595ed22ea961c7c078809"
+        },
+        {
+          "nombre": "ip6gre_flat_keys.sh",
+          "base": "7e0cbfdefab0e15378f2d375154eb20deb8b177d",
+          "destino": "7e0cbfdefab0e15378f2d375154eb20deb8b177d"
+        },
+        {
+          "nombre": "ip6gre_hier.sh",
+          "base": "e0844495f3d1cf435d3b0736b5bf8ab58c6595c0",
+          "destino": "e0844495f3d1cf435d3b0736b5bf8ab58c6595c0"
+        },
+        {
+          "nombre": "ip6gre_hier_key.sh",
+          "base": "741bc9c928eb2c15d54a65770c1e2b95d8b11a4e",
+          "destino": "741bc9c928eb2c15d54a65770c1e2b95d8b11a4e"
+        },
+        {
+          "nombre": "ip6gre_hier_keys.sh",
+          "base": "ad9eab4b1367bce04270472d20e52c2cc2a68b8f",
+          "destino": "ad9eab4b1367bce04270472d20e52c2cc2a68b8f"
+        },
+        {
+          "nombre": "ip6gre_inner_v4_multipath.sh",
+          "base": "32d1461f37b783ba042774ad300ce31470b9272e",
+          "destino": "32d1461f37b783ba042774ad300ce31470b9272e"
+        },
+        {
+          "nombre": "ip6gre_inner_v6_multipath.sh",
+          "base": "e1a4b50505f5146f57b1657a475a2e3af6def98c",
+          "destino": "e1a4b50505f5146f57b1657a475a2e3af6def98c"
+        },
+        {
+          "nombre": "ip6gre_lib.sh",
+          "base": "2d91281dc5b7765e70cc9ea1e094ff1283bb465b",
+          "destino": "2d91281dc5b7765e70cc9ea1e094ff1283bb465b"
+        },
+        {
+          "nombre": "ipip_flat_gre.sh",
+          "base": "abb694397b867ff59756752c7adb7d1ed06910f3",
+          "destino": "abb694397b867ff59756752c7adb7d1ed06910f3"
+        },
+        {
+          "nombre": "ipip_flat_gre_key.sh",
+          "base": "c4f373337e482ad7b0d517b51dd5de16992e2f3c",
+          "destino": "c4f373337e482ad7b0d517b51dd5de16992e2f3c"
+        },
+        {
+          "nombre": "ipip_flat_gre_keys.sh",
+          "base": "a811130c0627acac9effd21377927cc6fc5853d1",
+          "destino": "a811130c0627acac9effd21377927cc6fc5853d1"
+        },
+        {
+          "nombre": "ipip_hier_gre.sh",
+          "base": "05c5b3cf2f783433ab8720cdbccf00d31aeb3986",
+          "destino": "05c5b3cf2f783433ab8720cdbccf00d31aeb3986"
+        },
+        {
+          "nombre": "ipip_hier_gre_key.sh",
+          "base": "9b105dbca32a2425845dda58c883d3528c8f8bce",
+          "destino": "9b105dbca32a2425845dda58c883d3528c8f8bce"
+        },
+        {
+          "nombre": "ipip_hier_gre_keys.sh",
+          "base": "e275d25bd83af74e4f989d8ff59673d1a39bafb5",
+          "destino": "e275d25bd83af74e4f989d8ff59673d1a39bafb5"
+        },
+        {
+          "nombre": "ipip_lib.sh",
+          "base": "01e62c4ac94ddc602317254e98a726544cede880",
+          "destino": "b255646b737a0806864ed7754bb676822d3273db"
+        }
+      ]
+    },
+    {
+      "ruta": "net/openvswitch",
+      "entradas_base": 28,
+      "entradas_destino": 25,
+      "metodo": "Inventario de directorio con nombres vport/Kconfig/Makefile retenidos; vport-gre.c ausencia destino corroborada por 404; Geneve/VXLAN cuerpos no seleccionados.",
+      "sha_por_entrada": [
+        {
+          "nombre": "Kconfig",
+          "base": "e6aaee92dba4833cdc8ca4ea6c14cb5fe18dbc25",
+          "destino": "19ac9ae18f1e7d0a6ad802e82a0400bf50b9088a"
+        },
+        {
+          "nombre": "Makefile",
+          "base": "28982630bef32819ebb08fb369acda8c2b459852",
+          "destino": "46a27ab369f905d81bd0d3968536ab9b246a29e6"
+        },
+        {
+          "nombre": "vport-geneve.c",
+          "base": "b10e1602c6b14710396388438bfee78468bd2034",
+          "destino": null
+        },
+        {
+          "nombre": "vport-gre.c",
+          "base": "4014c9b5eb7987202eacde6229975081e44d7d9c",
+          "destino": null
+        },
+        {
+          "nombre": "vport-internal_dev.c",
+          "base": "06a363df81556fadd55025dc8e7724ec91a6b020",
+          "destino": "06a363df81556fadd55025dc8e7724ec91a6b020"
+        },
+        {
+          "nombre": "vport-internal_dev.h",
+          "base": "0112d1b09d4bf5d252ccab976d40ef66c74ce10e",
+          "destino": "0112d1b09d4bf5d252ccab976d40ef66c74ce10e"
+        },
+        {
+          "nombre": "vport-netdev.c",
+          "base": "a1df551e915bca0a98f00e973a792a3c9d342007",
+          "destino": "44808cd0fcfff211576c883bd780f99c6abd55ea"
+        },
+        {
+          "nombre": "vport-netdev.h",
+          "base": "c5d83a43bfc49bc28e3662623a5a737cce27ab24",
+          "destino": "880506f8317eb72122636012060f0bc0ae1db9d3"
+        },
+        {
+          "nombre": "vport-vxlan.c",
+          "base": "0b881b043bcf4abe0610ed8008f4e0673d08b621",
+          "destino": null
+        },
+        {
+          "nombre": "vport.c",
+          "base": "7470f43d31ea8cae47e5ae3764fda2b8325576cd",
+          "destino": "083f7a8d9d4e4c38a9da80568cb4cb978dc11a6d"
+        },
+        {
+          "nombre": "vport.h",
+          "base": "9f67b9dd49f98eb936370d8fb8ff84ad448a47b4",
+          "destino": "930f1ccc85581d72019b891aba68d037c233ba47"
+        }
+      ]
+    }
+  ],
+  "contratos": [
+    {
+      "id": "L038-A",
+      "descripcion": "Especificación YNL, identificadores y disponibilidad",
+      "estado": "incorporacion-documental-y-codigo-generado",
+      "fuentes": [
+        "drivers/net/Kconfig",
+        "drivers/net/Makefile",
+        "drivers/net/wireguard/Makefile",
+        "drivers/net/wireguard/netlink.c",
+        "drivers/net/wireguard/generated/netlink.c",
+        "drivers/net/wireguard/generated/netlink.h",
+        "Documentation/netlink/specs/wireguard.yaml",
+        "include/uapi/linux/wireguard.h"
+      ],
+      "ficha": "red-wireguard-netlink.md"
+    },
+    {
+      "id": "L038-B",
+      "descripcion": "GET_DEVICE: política de solicitud y cabecera",
+      "estado": "cambio-de-validacion-confirmado-estaticamente",
+      "fuentes": [
+        "drivers/net/wireguard/netlink.c",
+        "drivers/net/wireguard/generated/netlink.c",
+        "include/uapi/linux/wireguard.h",
+        "net/netlink/genetlink.c",
+        "include/net/genetlink.h",
+        "lib/nlattr.c",
+        "include/net/netlink.h"
+      ],
+      "ficha": "red-wireguard-netlink.md"
+    },
+    {
+      "id": "L038-C",
+      "descripcion": "SET_DEVICE: validación anidada antes de mutar",
+      "estado": "cambio-de-validacion-y-orden-confirmado-estaticamente",
+      "fuentes": [
+        "drivers/net/wireguard/netlink.c",
+        "drivers/net/wireguard/generated/netlink.c",
+        "Documentation/netlink/specs/wireguard.yaml",
+        "include/uapi/linux/wireguard.h",
+        "lib/nlattr.c",
+        "net/netlink/genetlink.c",
+        "include/net/netlink.h"
+      ],
+      "ficha": "red-wireguard-netlink.md"
+    },
+    {
+      "id": "L038-D",
+      "descripcion": "Autoridad, búsqueda y vida del dump",
+      "estado": "equivalencia-estatica-localizada-con-delta-de-admision",
+      "fuentes": [
+        "drivers/net/wireguard/netlink.c",
+        "drivers/net/wireguard/generated/netlink.c",
+        "drivers/net/wireguard/device.c",
+        "net/netlink/genetlink.c",
+        "net/netlink/af_netlink.c",
+        "include/uapi/linux/wireguard.h"
+      ],
+      "ficha": "red-wireguard-netlink.md"
+    },
+    {
+      "id": "L038-E",
+      "descripcion": "SET: cambios de identidad, peers y AllowedIPs",
+      "estado": "equivalencia-localizada-con-orden-parcial",
+      "fuentes": [
+        "drivers/net/wireguard/netlink.c",
+        "drivers/net/wireguard/allowedips.c",
+        "drivers/net/wireguard/peer.c",
+        "drivers/net/wireguard/socket.c",
+        "drivers/net/wireguard/noise.c",
+        "include/uapi/linux/wireguard.h"
+      ],
+      "ficha": "red-wireguard-netlink.md"
+    },
+    {
+      "id": "L038-F",
+      "descripcion": "AllowedIPs: retirada individual mediante kfree_rcu",
+      "estado": "cambio-de-liberacion-confirmado-estaticamente",
+      "fuentes": [
+        "drivers/net/wireguard/allowedips.c",
+        "drivers/net/wireguard/allowedips.h",
+        "drivers/net/wireguard/peer.c",
+        "drivers/net/wireguard/selftest/allowedips.c",
+        "include/linux/slab.h"
+      ],
+      "ficha": "red-wireguard-datos.md"
+    },
+    {
+      "id": "L038-G",
+      "descripcion": "Noise y cookies: adaptación a interfaz BLAKE2s",
+      "estado": "adaptacion-interna-confirmada-estaticamente",
+      "fuentes": [
+        "drivers/net/wireguard/cookie.c",
+        "drivers/net/wireguard/noise.c",
+        "drivers/net/wireguard/noise.h",
+        "drivers/net/wireguard/messages.h",
+        "drivers/net/wireguard/peerlookup.c",
+        "drivers/net/wireguard/ratelimiter.c",
+        "drivers/net/wireguard/peer.c",
+        "drivers/net/wireguard/send.c",
+        "drivers/net/wireguard/timers.c",
+        "include/linux/slab.h"
+      ],
+      "ficha": "red-wireguard-datos.md"
+    },
+    {
+      "id": "L038-H",
+      "descripcion": "Socket UDP, ruta IPv6 y longitud de recepción",
+      "estado": "adaptacion-de-proveedor-con-equivalencia-localizada",
+      "fuentes": [
+        "drivers/net/wireguard/socket.c",
+        "drivers/net/wireguard/socket.h",
+        "drivers/net/wireguard/receive.c",
+        "drivers/net/wireguard/send.c",
+        "include/linux/udp.h",
+        "include/net/udp_tunnel.h",
+        "include/net/ipv6.h",
+        "net/ipv4/udp_tunnel_core.c",
+        "net/ipv6/ip6_udp_tunnel.c"
+      ],
+      "ficha": "red-wireguard-datos.md"
+    },
+    {
+      "id": "L038-I",
+      "descripcion": "Pruebas del proveedor y configuración",
+      "estado": "equivalencia-de-pruebas-localizada-sin-ejecucion",
+      "fuentes": [
+        "drivers/net/wireguard/selftest/allowedips.c",
+        "drivers/net/wireguard/selftest/counter.c",
+        "drivers/net/wireguard/selftest/ratelimiter.c",
+        "tools/testing/selftests/wireguard/netns.sh",
+        "tools/testing/selftests/wireguard/qemu/Makefile",
+        "tools/testing/selftests/wireguard/qemu/kernel.config",
+        "drivers/net/wireguard/device.c",
+        "drivers/net/wireguard/main.c",
+        "drivers/net/wireguard/queueing.c",
+        "drivers/net/wireguard/queueing.h",
+        "drivers/net/wireguard/timers.h"
+      ],
+      "ficha": "red-wireguard-datos.md"
+    },
+    {
+      "id": "L038-J",
+      "descripcion": "IPIP/GRE y control de túnel: disponibilidad y MTU",
+      "estado": "cambio-de-helper-interno-confirmado-estaticamente",
+      "fuentes": [
+        "net/ipv4/Kconfig",
+        "net/ipv4/Makefile",
+        "net/ipv4/ipip.c",
+        "net/ipv4/ip_gre.c",
+        "net/ipv4/ip_tunnel.c",
+        "include/net/ip_tunnels.h",
+        "include/uapi/linux/if_tunnel.h",
+        "include/uapi/linux/if_link.h"
+      ],
+      "ficha": "red-tuneles-ipv4-gre.md"
+    },
+    {
+      "id": "L038-K",
+      "descripcion": "IPIP y GRE: contadores ICMP y ruta de envío",
+      "estado": "cambio-de-acceso-concurrente-confirmado-estaticamente",
+      "fuentes": [
+        "net/ipv4/ipip.c",
+        "net/ipv4/ip_gre.c",
+        "net/ipv4/ip_tunnel.c",
+        "net/ipv4/ip_tunnel_core.c",
+        "include/linux/netdevice.h",
+        "include/net/ip_tunnels.h"
+      ],
+      "ficha": "red-tuneles-ipv4-gre.md"
+    },
+    {
+      "id": "L038-L",
+      "descripcion": "Demultiplexación GRE, cabecera y estadísticas de recepción",
+      "estado": "cambio-de-observabilidad-y-representacion-confirmado-estaticamente",
+      "fuentes": [
+        "net/ipv4/gre_demux.c",
+        "net/ipv4/ip_gre.c",
+        "include/net/gre.h",
+        "include/uapi/linux/if_tunnel.h",
+        "include/linux/netdevice.h"
+      ],
+      "ficha": "red-tuneles-ipv4-gre.md"
+    },
+    {
+      "id": "L038-M",
+      "descripcion": "Open vSwitch: retirada de proveedor GRE heredado",
+      "estado": "retirada-de-proveedor-y-migracion-confirmadas-estaticamente",
+      "fuentes": [
+        "net/ipv4/ip_gre.c",
+        "include/net/gre.h",
+        "net/ipv4/ip_tunnel.c",
+        "net/openvswitch/vport-gre.c",
+        "net/openvswitch/Kconfig",
+        "net/openvswitch/Makefile",
+        "net/openvswitch/vport.c",
+        "net/openvswitch/vport-netdev.c",
+        "include/uapi/linux/openvswitch.h"
+      ],
+      "ficha": "red-tuneles-ipv4-gre.md"
+    },
+    {
+      "id": "L038-N",
+      "descripcion": "SIT: PRL, 6rd, nombres y sincronización de error",
+      "estado": "adaptacion-y-equivalencia-localizada",
+      "fuentes": [
+        "net/ipv6/sit.c",
+        "net/ipv6/Kconfig",
+        "net/ipv6/Makefile",
+        "include/uapi/linux/if_tunnel.h",
+        "include/net/ip_tunnels.h",
+        "include/linux/slab.h"
+      ],
+      "ficha": "red-tuneles-ipv6-sit.md"
+    },
+    {
+      "id": "L038-O",
+      "descripcion": "ip6tnl: límite de opciones y corrección de familia PMTU",
+      "estado": "cambio-de-validacion-y-despacho-confirmado-estaticamente",
+      "fuentes": [
+        "net/ipv6/ip6_tunnel.c",
+        "include/net/ipv6.h",
+        "include/net/ip6_tunnel.h",
+        "include/net/ip_tunnels.h",
+        "include/net/ip.h",
+        "include/uapi/linux/if_tunnel.h",
+        "include/linux/netdevice.h"
+      ],
+      "ficha": "red-tuneles-ipv6-sit.md"
+    },
+    {
+      "id": "L038-P",
+      "descripcion": "GRE IPv6: tamaño de cabecera y recepción",
+      "estado": "cambio-de-representacion-y-observabilidad-confirmado-estaticamente",
+      "fuentes": [
+        "net/ipv6/ip6_gre.c",
+        "net/ipv6/ip6_tunnel.c",
+        "include/net/ip6_tunnel.h",
+        "include/net/gre.h",
+        "include/uapi/linux/if_tunnel.h",
+        "tools/testing/selftests/net/ip6_gre_headroom.sh"
+      ],
+      "ficha": "red-tuneles-ipv6-sit.md"
+    },
+    {
+      "id": "L038-Q",
+      "descripcion": "FOU/GUE: política de control y socket del túnel",
+      "estado": "adaptacion-interna-con-equivalencia-localizada",
+      "fuentes": [
+        "Documentation/netlink/specs/fou.yaml",
+        "include/uapi/linux/fou.h",
+        "net/ipv4/fou_core.c",
+        "net/ipv4/fou_nl.c",
+        "net/ipv4/fou_nl.h",
+        "net/ipv4/udp_tunnel_core.c",
+        "net/ipv4/udp_tunnel_nic.c",
+        "net/ipv6/ip6_udp_tunnel.c",
+        "include/net/udp_tunnel.h",
+        "include/linux/slab.h",
+        "net/netlink/genetlink.c"
+      ],
+      "ficha": "red-tuneles-fou-pruebas.md"
+    },
+    {
+      "id": "L038-R",
+      "descripcion": "FOU/GUE: skb compartido y representación de longitud UDP",
+      "estado": "cambio-de-recepcion-y-representacion-confirmado-estaticamente",
+      "fuentes": [
+        "net/ipv4/fou_core.c",
+        "net/ipv6/fou6.c",
+        "net/ipv4/udp_tunnel_core.c",
+        "net/ipv6/ip6_udp_tunnel.c",
+        "include/linux/udp.h",
+        "include/net/udp.h",
+        "net/ipv6/ip6_offload.c",
+        "include/net/ipv6.h",
+        "include/net/gro.h"
+      ],
+      "ficha": "red-tuneles-fou-pruebas.md"
+    },
+    {
+      "id": "L038-S",
+      "descripcion": "Pruebas incorporadas y cribado de topología",
+      "estado": "incorporacion-de-pruebas-sin-ejecucion",
+      "fuentes": [
+        "tools/testing/selftests/net/fou_mcast_encap.sh",
+        "tools/testing/selftests/net/ip6_tunnel.sh",
+        "tools/testing/selftests/net/gre_gso.sh",
+        "tools/testing/selftests/net/gre_ipv6_lladdr.sh",
+        "tools/testing/selftests/net/ip6_gre_headroom.sh",
+        "tools/testing/selftests/net/forwarding/gre_multipath.sh",
+        "tools/testing/selftests/net/forwarding/gre_multipath_nh.sh",
+        "tools/testing/selftests/net/forwarding/gre_multipath_nh_res.sh",
+        "tools/testing/selftests/net/forwarding/ipip_lib.sh",
+        "tools/testing/selftests/net/forwarding/ip6gre_lib.sh",
+        "Documentation/netlink/specs/rt-link.yaml",
+        "include/uapi/linux/if_link.h"
+      ],
+      "ficha": "red-tuneles-fou-pruebas.md"
+    }
+  ],
+  "man_pages": {
+    "manifiesto_previo_sha256": "cf108b92b2f47a050c5c7d3046b663918005db1d2d2b8bc255c2f0155b6784df",
+    "archivos_sha256_registrados_previamente": {
+      "6.20": "180f0d16a2142dd9671760ac0afeadcc25e861f695eb420293e1206a87ca083f",
+      "6.21": "074b40760c7cf9ad5c8c26e92616435d433870a5d78cbaf6269aeea11b833aa6"
+    },
+    "tarballs_revalidados_en_lote": false,
+    "firma_verificada": false,
+    "originales_seleccionados": 15,
+    "originales_base_verificados_localmente": 0,
+    "originales_comunes_reutilizados": 15,
+    "identicos_cribado_previo": 7,
+    "normalizados_identicos_cribado_previo": 7,
+    "residuos_contenido_cribado_previo": 1,
+    "paginas": [
+      {
+        "path": "man/man2/bind.2",
+        "translation": "bind.md",
+        "old_sha256": "abeb928055d935a0913d14cd196f644cced1804482ccf5f703144754de4e7f01",
+        "new_sha256": "35d197fc49544275cd496ff8e422acafea9bd943c9b188b6c5b3db6aa99e4e10",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft",
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later",
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": true,
+          "attribution_changed": false,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 036 (originalmente 018/019)",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_036": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_038": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/close.2",
+        "translation": "close.md",
+        "old_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "new_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 036 (originalmente 018/019)",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_036": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_038": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/connect.2",
+        "translation": "connect.md",
+        "old_sha256": "e7d84d39d3e0ff5bd779e3e86431f3110023cf8bce118a6915e3055ad7704c07",
+        "new_sha256": "4a25af0a7ae6823867080ff7f3899ad3cfc03fe25ed480e319e5c685a69ec0fd",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft",
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later",
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": true,
+          "attribution_changed": false,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 036 (originalmente 018/019)",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_036": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_038": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/getpeername.2",
+        "translation": "getpeername.md",
+        "old_sha256": "af27de4c3088c0cf79993707c4631c3524e93e0ae2b29165808f7610d78640d7",
+        "new_sha256": "af27de4c3088c0cf79993707c4631c3524e93e0ae2b29165808f7610d78640d7",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "estado_lote_029": "evidencia reutilizada de lote 018, huellas coincidentes con manifiesto general",
+        "procedencia": "lote 036 (originalmente 018/019)",
+        "estado_lote_036": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_038": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/getsockname.2",
+        "translation": "getsockname.md",
+        "old_sha256": "a0edb6539150033b8e665bab175c5ef624ff5028aa00b1ed5646890cabcf7f32",
+        "new_sha256": "a0edb6539150033b8e665bab175c5ef624ff5028aa00b1ed5646890cabcf7f32",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "estado_lote_029": "evidencia reutilizada de lote 018, huellas coincidentes con manifiesto general",
+        "procedencia": "lote 036 (originalmente 018/019)",
+        "estado_lote_036": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_038": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/getsockopt.2",
+        "translation": "getsockopt.md",
+        "old_sha256": "14a25b55a4b98e08908042ac026e2885d30c5ccc7a072dbf19fd1d154b217b77",
+        "new_sha256": "f526940bdc76883822984cbe5cc14a0c2e3485419c6de0dfbf4b6e35284384ce",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 036 (originalmente 018/019)",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_036": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_038": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/ioctl.2",
+        "translation": "ioctl.md",
+        "old_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "new_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 036 (originalmente 018/019)",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_036": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_038": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/poll.2",
+        "translation": "poll.md",
+        "old_sha256": "5b25095965996ebe6d115af4d4086892bd1774a0dc3215fa223630359b081b57",
+        "new_sha256": "d6e65ced5ca8dbdb41b1ee0cb546b3821993913dcbc7213fc32bfe2c0040863f",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 036 (originalmente 018/019)",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_036": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_038": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/read.2",
+        "translation": "read.md",
+        "old_sha256": "338ffacab563d4ba3b5a13918a108bc564f8d285d7a06eca15e487447202d697",
+        "new_sha256": "8b97a7009d27f23b331d7d46c15fffbcacd660ccb11f802b8ab1d89552e6d4dc",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 036 (originalmente 018/019)",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_036": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_038": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/recv.2",
+        "translation": "recv.md",
+        "old_sha256": "84ce49863514a05a9ef076b50bb1f2fefb878c7757e4688c21b458a41ab9593f",
+        "new_sha256": "808c11ae2737f4603ee488d9c3cee24da043d3b5727d293a27af2358563d3d65",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 036 (originalmente 018/019)",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_036": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_038": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/send.2",
+        "translation": "send.md",
+        "old_sha256": "e94809fae5e60c5cf288b232ab3f76c64b1beb920b5fd55d444ea74e270ec508",
+        "new_sha256": "93c10d96586648f6984a883bb9adb15289eb52d394ca6cd5bbac2a11770a92ee",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 036 (originalmente 018/019)",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_036": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_038": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/shutdown.2",
+        "translation": "shutdown.md",
+        "old_sha256": "4f119617fd5e3b2d734189fc977baba4f289f74a19ae8031712311ff9d011dfa",
+        "new_sha256": "4f119617fd5e3b2d734189fc977baba4f289f74a19ae8031712311ff9d011dfa",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 036 (originalmente 018/019)",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_036": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_038": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/socket.2",
+        "translation": "socket.md",
+        "old_sha256": "24c3e05fe0d95a1079e47df7d2a5f777335f0418cc0b0ee507f6772e50108f54",
+        "new_sha256": "24c3e05fe0d95a1079e47df7d2a5f777335f0418cc0b0ee507f6772e50108f54",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 036 (originalmente 018/019)",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_036": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_038": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/socketcall.2",
+        "translation": "socketcall.md",
+        "old_sha256": "54fe50bd90962c1e66eff7c97e853f950dca9274ab2961efe170e78a18073303",
+        "new_sha256": "54fe50bd90962c1e66eff7c97e853f950dca9274ab2961efe170e78a18073303",
+        "status": "identical",
+        "new_license": "GPL-2.0-or-later",
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 036 (originalmente 018/019)",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_036": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_038": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/write.2",
+        "translation": "write.md",
+        "old_sha256": "4bec21b46f12e201aa448bd637bdd2301f3a9a687462c21c6647e5a3c138e4d0",
+        "new_sha256": "ee1deb458d54a57ea5f0ad0b3e6ff734d05fc5030c340b374e89bb5aec2f496a",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 036 (originalmente 018/019)",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_036": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_038": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      }
+    ],
+    "complementarias_reutilizadas_fuera_501": [
+      {
+        "path": "man/man7/netlink.7",
+        "old_sha256": "793e11f12da410152a387abb28349a38db8f8d500494bfdd4eaf0c638aefb8df",
+        "new_sha256": "fdbe6e2f3431c9d4e2d985bc4834e32a685952616cef1c923dc03e1da0c3ef70",
+        "status": "changed",
+        "scope": "fuera de selección 501; presencia y bytes, no revisión textual integral"
+      },
+      {
+        "path": "man/man7/socket.7",
+        "old_sha256": "fe1706001b00b1b2e0cf5bb49ce563bdee49a8d5350970cd3a228f9b2f600ecb",
+        "new_sha256": "c379f32f79a0527613247086ca855de0fc1063702ef8c34a8b04f8b7f7774025",
+        "status": "changed",
+        "scope": "fuera de selección 501; presencia y bytes, no revisión textual integral"
+      }
+    ],
+    "pendiente": "L038-T: cotejo textual integral, avisos/licencias/traducción, residuo bind.2, netlink.7/socket.7 y existencia de páginas específicas WireGuard, OVS, GRE/IPIP/SIT/FOU; tarballs/firma según disponibilidad, revisión humana y ensayos; preservar todos los anteriores."
+  },
+  "correccion_referencias_historicas": {
+    "motivo": "SHA de URLs de fuentes transcritos incorrectamente en cinco fichas de 036 y cinco 037; corregidos a los commits exactos de sus manifiestos históricos, sin alterar contratos ni hashes fuente ni contabilizar nuevo mérito.",
+    "fichas": [
+      {
+        "lote": "036",
+        "ficha": "red-atm-ioctl-observacion.md",
+        "enlaces_corregidos": 40,
+        "sha256_anterior": "3f9afc504c656f4c57c0dea85cb451387db2c6a6f699f1112e40887f39f1b60f",
+        "sha256_corregido_pre_navegacion": "63799ee763c5d0caadf919f17e7a3ddf23bfaf9c574826d6938326ec8e3847bd"
+      },
+      {
+        "lote": "036",
+        "ficha": "red-atm-pppoatm-br2684.md",
+        "enlaces_corregidos": 28,
+        "sha256_anterior": "20ab73fdca330c800a80afefb9c642c8bf664ae3474b9919d4d980f0bc66e467",
+        "sha256_corregido_pre_navegacion": "e86c84bb2bef21f32c998eff3526750bb3e3520abaa1124a42d99f0e68bdd976"
+      },
+      {
+        "lote": "036",
+        "ficha": "red-atm-proveedores-retirada.md",
+        "enlaces_corregidos": 40,
+        "sha256_anterior": "9988a85ab030ad13af0811cdb5f7c585b478d7bf631673ade6c8560b1769d9de",
+        "sha256_corregido_pre_navegacion": "8fcab2c40b4b704e44115d626760157e6f732a9805f17ba5c5f4cb0e729d2381"
+      },
+      {
+        "lote": "036",
+        "ficha": "sockets-atm-pvc.md",
+        "enlaces_corregidos": 30,
+        "sha256_anterior": "319d6378f8dd2fe2c51ab90c932c7e9e9d03b59bdef79aae87b3f688b4db2223",
+        "sha256_corregido_pre_navegacion": "4a21bfa53287b5bc1ab5c61c3ec3ed00ad67d49c9d392b5879e68e79f0bae779"
+      },
+      {
+        "lote": "036",
+        "ficha": "sockets-atm-svc-retirada.md",
+        "enlaces_corregidos": 26,
+        "sha256_anterior": "1564d58566ddae4006d2def896ecb7a29bcbd12e76ad4664d287888a2b972360",
+        "sha256_corregido_pre_navegacion": "ff1ef7ed1b6ef3cb26315a7391953d8e0b3987cb4aa0d48db91653122a0148b1"
+      },
+      {
+        "lote": "037",
+        "ficha": "red-atm-documentacion-qdisc.md",
+        "enlaces_corregidos": 18,
+        "sha256_anterior": "a64dc56650e2af4b74dce65bff9a40e4ac2931782614707a8ab51dcfb7d51abd",
+        "sha256_corregido_pre_navegacion": "c2212f45f82e221f6028a2f21ded258827d71bdfbc141214805fcfd2d8fc20f9"
+      },
+      {
+        "lote": "037",
+        "ficha": "red-atm-usb-nucleo.md",
+        "enlaces_corregidos": 30,
+        "sha256_anterior": "f1c570197461c48cbbd4d86c29dca1fbc127dfd8675182e049b61e11db66693c",
+        "sha256_corregido_pre_navegacion": "76f30d41d4c11a3dcad02cdf910d784ba7635a291dc33fcecff6e329513a621d"
+      },
+      {
+        "lote": "037",
+        "ficha": "red-atm-usb-proveedores.md",
+        "enlaces_corregidos": 22,
+        "sha256_anterior": "eb3ac98d4c734f2118726c6f0d8004b03d3801d35cd2a05b110b264bb6a88e45",
+        "sha256_corregido_pre_navegacion": "1b0f465fad964122c9a98258458aeccab58cd29531e63f3c9c2d7f1254e855ec"
+      },
+      {
+        "lote": "037",
+        "ficha": "red-ppp-compresores.md",
+        "enlaces_corregidos": 22,
+        "sha256_anterior": "dafe27f4f41eea2703d3f06c8ffdb09dc9122a785f1946d7499c221924e028f4",
+        "sha256_corregido_pre_navegacion": "1f91200d061b28a189c219dfd45357b7f40148d566866fe8c7805a31cc218fa2"
+      },
+      {
+        "lote": "037",
+        "ficha": "red-ppp-tty.md",
+        "enlaces_corregidos": 32,
+        "sha256_anterior": "d2478c11a46aab6f49addb164800bc4253665ba7d73c235d736027bde5351ae2",
+        "sha256_corregido_pre_navegacion": "94a9b96930949ba6cefc00f014fbff516804b57c524c41d699d6d8d37fa0795e"
+      }
+    ],
+    "total_enlaces_corregidos": 288,
+    "incidencia_recuperada": "Una primera sustitución no corrigió todas las referencias base de 037; la verificación detectó el fallo antes de publicación, registrado en checkpoint; corregidas mediante mapping exacto de ambos SHA."
+  },
+  "incertidumbres_abiertas": [
+    "L038-A–E: regeneración YNL, compatibilidad de símbolos UAPI y clientes, GET/SET y validación de cabecera/anidados, extack, permisos de red receptora/creación, coherencia, claves, efectos parciales y ensayos.",
+    "L038-F–I: WireGuard AllowedIPs/RCU, vida de peer/sockets, proveedor BLAKE2s/Noise, perfiles, memoria, estados, compat y ejecución de selftests.",
+    "L038-J–M: IPIP/GRE, MTU, contadores ICMP/recepción, cabeceras, migración OVS GRE legacy, herramientas, autoridad, compat, módulos externos y ejecución; no reabrir L021.",
+    "L038-N–P: SIT/PRL/6rd, TLV, PMTU, cabeceras GRE IPv6 y ERSPAN, nombres, headroom, contadores, concurrencia, perfiles y ensayos.",
+    "L038-Q–S: FOU/GUE+UDP, skb, multicast, longitudes grandes, GRO/GSO, checksum, NIC, herramientas, autoridad, capacidades y pruebas no ejecutadas; proveedores restantes.",
+    "L038-T: preservar revisión textual integral, avisos/licencias/traducción, bind.2, netlink.7/socket.7 y presencia de originales específicos, tarballs/firma según disponibilidad, revisión humana y ensayos.",
+    "L037-A–D: ATM USB, configuración, selección de dispositivo/firmware, AAL5, VCC, URB, memoria, errores/copyout, vida de referencia, hot-unplug, autoridad, compat, hardware y ensayos.",
+    "L037-E–J: CXACRU cancelación y sysfs, SpeedTouch firmware, UEagle índice sync_wait y nombre CMV, XUSBATM parámetros y selección de interfaz; efectos parciales, permisos, concurrencia, hardware/firmware y ensayos.",
+    "L037-K/L: documentos retirados FORE200E/Interphase; sch_atm ausencia bilateral, identificadores TC/CAKE, consumidores externos y documentos específicos; no retirada diferencial de sch_atm ni nuevo cotejo CAKE.",
+    "L037-M–P: TTY PPP sync/async, TIOCSETD, ldisc y autoridad, ioctls de canal, MRU, framing/error, compat, scheduling y hardware/ensayos; preservar controles PPP previos.",
+    "L037-Q–S: PPP BSD/Deflate/MPPE, CCP, FIPS y dependencias, errores de admisión, estado y buffers, compat, autoridad y pruebas; no cierre criptográfico, ni de todos los proveedores PPP.",
+    "L037-T: preservar revisión textual integral, avisos/licencias/traducción, bind.2, socket.7 y originales específicos, tarballs y firma según disponibilidad, revisión humana y ensayos.",
+    "L036-A–E: AF_ATMPVC, perfil, autoridad/LSM, dirección, VPI/VCI, disponibilidad, QoS/AAL3/4, copy-out SO_SETCLP int/long y compat, errores parciales, poll, referencias, memoria, concurrencia, hardware y ensayos.",
+    "L036-F–I: retirada AF_ATMSVC, as_connect/listen/accept, señalización, dirección, multipunto, autoridad histórica y compat, posibles módulos externos, migración y pruebas.",
+    "L036-J–M: retirada CLIP/LANE/MPOA, dummy/ATMTCP y drivers seleccionados; verificar consumidores, módulos y perfiles, hardware/firmware, ejecución y otros proveedores ATM (USB, sch_atm); no cotejados cuerpos de otros drivers retirados.",
+    "L036-N–P: PPPoATM y BR2684, canal, filtros, autoridad, MTU, encapsulación, buffers, compat, concurrencia, perfiles y hardware; resto PPP no cerrado.",
+    "L036-Q–S: ioctl nativo/compat y precedencia de error sioc_len, SONET, proveedores, callbacks, proc/sysfs, UAPI/identificadores supervivientes; herramientas, permisos y ejecución.",
+    "L036-T: conservar revisión textual bilingüe, avisos/licencias y traducción, bind.2, complementarias, alias y originales específicos, tarballs y firma según disponibilidad, revisión humana y ensayos.",
+    "L035-A–D: AF_IUCV, z/VM, HiperSockets, Kconfig/registro, autoridad CP, netns, opciones y longitud/copia/errores, compat, DMA/referencias/IRQ, hardware y ensayos.",
+    "L035-E–H: AF_PHONET/PEP, admisión, GPRS, tramas, tamaños, copia parcial, inode, netlink/proc, autoridad, compat, dispositivos y ensayos.",
+    "L035-I–M: L2TP, Kconfig, UDP, multicast y escucha inter-netns, política IPv6, flowlabel, debugfs parsers, nombres y dispositivos, autoridad y ejecución.",
+    "L035-N–S: PPPoL2TP (headroom y opciones), PPPoX Kconfig, reenvío PPPoE retirado, GRO/GSO, cola PPTP, PPP /dev/ppp y proveedores externos, carreras/RCU/locks/refcount, compat, HW y ensayos; pendiente PPPoATM, TTY, compresión y multilink no exhaustivos.",
+    "L035-T: recuperar tarballs y firmas, revisión textual de bind.2, complementarias y originales específicos si existen, traducción/licencias; revisión humana y ensayos.",
+    "L034-A–G: AppleTalk, autoridad histórica y compat frente a comprobación nativa, efectos, configuración, namespace, identificadores, soporte SNAP y hardware; contrastar errores según proveedor, módulos externos y ejecución.",
+    "L034-H–M: CAIF, autoridad, conexión/flujo, protocolo/opciones, RTNL, namespace, cabeceras exportadas, efectos y compat; ensayos.",
+    "L034-N–O: transportes CAIF TTY/virtio/USB, registros, configuración, módulos externos, consumidores y hardware; compat y pruebas.",
+    "L034-P–S: HIPPI, tipo de dispositivo, RoadRunner, firmware y controles privados, auxiliares, identificadores UAPI remanentes, libc/toolchain, módulos externos, hardware, compat y ejecución; no inventar familia AF.",
+    "L034-T: recuperar tarballs y firmas, revisión textual de bind.2, complementarias y originales específicos si existen, traducción/licencias; revisión humana y ensayos.",
+    "L033-A–F: KCM BPF, perfil, autoridad, admisión raw/stream, concurrencia de callbacks, exclusión TLS y otros ULP, fd/copyout, longitud/compat y pruebas.",
+    "L033-G–M: X25 bind, ruta/vecino en EINPROGRESS, LSM y accept, copia de opciones, asignaciones, representación inode y proc, drivers/LAPB, controles y compat.",
+    "L033-N–Q: retirada AX25/ROSE/NETROM, configuración base/destino, cabezas de registro, autoridad/compat, interfaces, toolchain y módulos externos; no certificar ejecución de proveedor.",
+    "L033-R–S: drivers hamradio, disciplinas TTY, UAPI remanente o retirada, libc, error de apertura condicionado, consumidores/hardware; demás proveedores de retirada detectados no cotejados.",
+    "L033-T: recuperar tarballs/firmas, revisión textual y páginas específicas si existen, traducción/licencias, revisión humana y ensayos.",
+    "L032-A–G: Kconfig, BPF/verificador, permisos/namespace, herencia/RCU, SYN/SYN-ACK y fallback, precedencias, errores de conexión asíncrona, compat y ejecución.",
+    "L032-H–L: valores efectivos WR/QP, ENOMEM, unidades y tallas de buffers, perfil de memoria, RDMA/PNET/ISM, concurrencia, hardware y documentación.",
+    "L032-M–O: longitudes, autoridad, copyout y errores, compat, tags/ioctl, filtros, extensiones y entrega MCTP.",
+    "L032-P–S: cambios de EID, rutas/gateway, refcount/RCU, destino nulo, umbrales MTU, errores parciales y KUnit no ejecutado.",
+    "L032-T: recuperación de tarballs/firma, cotejo textual, avisos/licencias/traducción y páginas específicas si existen; contraste humano y pruebas.",
+    "L031-A–C: disponibilidad, permisos, compat, copia parcial y estado posterior de sesión BNEP.",
+    "L031-D–G: compat HIDP, descarga concurrente, dev_init, semáforo y refs, recepción de orden por par, compilación CONTEXT_ANALYSIS y asignaciones.",
+    "L031-H–K: propiedad skb, errores, créditos y contadores, orden de locks, RCU, cierre listener, debugfs y autoridad/hardware.",
+    "L031-L–N: identidad de dispositivo y autoconfiguración, warning de longitud UDP y extremos, fragmentos duplicados/desordenados, cuotas, vencimiento y pruebas.",
+    "L031-O–R: asignación y registro de proveedores NFC, TTY/ldisc, drivers, SE/LLCP, perfil/compat, firmware y hardware.",
+    "L031-T: revisión textual, firmas, licencias y referencias específicas; pruebas y contraste humano.",
+    "L030-A–C: autoridad y compat, discrepancia de descubrimiento READ_COMMANDS, SCI, éxito parcial de carga y resultado asíncrono.",
+    "L030-D–E: destinatarios, nivel/tipo, orden de eventos, errores y desconexión, seguridad efectiva y controladores.",
+    "L030-F–J: rangos y autoridad de configuración, creación de parámetros, identidad, Mesh handles y carreras, anuncios y hardware.",
+    "L030-K–N: HCI comandos, correlación de handle, PHY/PAST, features, debugfs y autoridad, hardware y ensayos.",
+    "L030-O–S: proveedor AES/CMAC, ECDH, claves, OOB, RCU, registro BR/EDR, autoensayos sin ejecutar, perfiles de seguridad y validación por controlador/par.",
+    "L030-T: cruce textual y firma, complementarias, revisión humana integral; rectificación L029-B pendiente ejecución y compat de anchura/optlen.",
+    "Conservar L029-A–R/T, HCI/Management restantes, SMP y otros proveedores, BNEP/HIDP/6LoWPAN/NFC; L028-A–R/T, FIPS/Kconfig, KUnit y otros; L027-A–T, SCTP restante, L026-C/D, H/I, R/T, L025-D/E/T e I/O, L024-E/H y compat Q/R, BPF/verificador/JIT, TC/offloads, L020-H, TCP_INFO compat, dispositivos/FS, URING_CMD, MM/VFS, epoll y otros."
+  ],
+  "limites": [
+    "Cotejo estático localizado sin compilación, ejecución, compat certificada, autoridad efectiva, hardware, rendimiento ni certificación criptográfica. No afirmar vulnerabilidad por una diferencia localizada.",
+    "Inventario WireGuard completo y selecciones IP/FOU/OVS/pruebas; subdirectorios de pruebas QEMU arch y otros proveedores no examinados íntegramente; no se ejecutó YNL, wg, ip ni selftests. Ausencia de los vports legacy VXLAN/Geneve por listado únicamente, análisis propio pendiente. Una retirada acreditada vport-gre.c, tres incorporaciones WireGuard/YNL y dos de pruebas.",
+    "23 rutas comunes sin doble acreditación; IPIP/ip6tnl forward path ya L021. Sin nueva lectura de tarballs, firma ni revisión textual/humana. No cambio de T-001/GCC-R01, semilla, postulados o anillos; no porcentaje semántico por número de rutas."
+  ],
+  "siguiente": "039: VXLAN, retirada de vports heredados OVS VXLAN/Geneve y otros túneles UDP (GTP/BareUDP candidatos); delimitar por inventario y evidencia; incorporar solo cambios no acreditados, no repetir Geneve 019 ni OVS GRE 038. Conservar pendientes y protocolo."
+}

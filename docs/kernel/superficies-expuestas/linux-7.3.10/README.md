@@ -95,6 +95,8 @@
 
 - Lote 037: [USB ATM núcleo](revision-semantica/red-atm-usb-nucleo.md), [proveedores USB ATM](revision-semantica/red-atm-usb-proveedores.md), [documentación y sch_atm](revision-semantica/red-atm-documentacion-qdisc.md), [PPP TTY](revision-semantica/red-ppp-tty.md), [PPP compresores](revision-semantica/red-ppp-compresores.md) y [cruce man-pages](revision-semantica/man-pages-lote-037.md). Cancelación de polling, límite de sync_wait, ausencia bilateral sch_atm, composición de nombre CMV, error de canal y proveedores CCP/FIPS. [Evidencia](revision-semantica/lote-037.json). L037-A–S/T, ejecución y revisión integral pendientes.
 
+- Lote 038: [WireGuard control](revision-semantica/red-wireguard-netlink.md), [datos](revision-semantica/red-wireguard-datos.md), [IPIP/GRE y OVS](revision-semantica/red-tuneles-ipv4-gre.md), [SIT/IPv6](revision-semantica/red-tuneles-ipv6-sit.md), [FOU y pruebas](revision-semantica/red-tuneles-fou-pruebas.md) y [cruce man-pages](revision-semantica/man-pages-lote-038.md). YNL, validación previa de estructura, MTU y cabeceras, retirada de vport GRE legacy, límite TLV, PMTU, recepción FOU; [evidencia](revision-semantica/lote-038.json). L038-A–S/T y revisión integral pendientes. Corrección exclusiva de referencias upstream de diez fichas 036/037 consignada en manifiesto 038.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.

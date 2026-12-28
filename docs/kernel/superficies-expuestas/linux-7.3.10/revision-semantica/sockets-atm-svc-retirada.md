@@ -40,22 +40,22 @@ Fuentes: `net/atm/svc.c`, `net/atm/resources.c`, `net/atm/addr.c`, `net/atm/ioct
 
 | Ruta | Base | Destino |
 |---|---|---|
-| `include/linux/socket.h` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23236a9f85123eb7a36eecc76776/include/linux/socket.h) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773360ee0cc0/include/linux/socket.h) |
-| `include/uapi/linux/atm.h` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23236a9f85123eb7a36eecc76776/include/uapi/linux/atm.h) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773360ee0cc0/include/uapi/linux/atm.h) |
-| `include/uapi/linux/atmdev.h` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23236a9f85123eb7a36eecc76776/include/uapi/linux/atmdev.h) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773360ee0cc0/include/uapi/linux/atmdev.h) |
-| `include/uapi/linux/atmsap.h` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23236a9f85123eb7a36eecc76776/include/uapi/linux/atmsap.h) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773360ee0cc0/include/uapi/linux/atmsap.h) |
-| `include/uapi/linux/atmsvc.h` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23236a9f85123eb7a36eecc76776/include/uapi/linux/atmsvc.h) | Ausente según inventario de directorio o consulta específica |
-| `net/atm/Makefile` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23236a9f85123eb7a36eecc76776/net/atm/Makefile) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773360ee0cc0/net/atm/Makefile) |
-| `net/atm/addr.c` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23236a9f85123eb7a36eecc76776/net/atm/addr.c) | Ausente según inventario de directorio o consulta específica |
-| `net/atm/addr.h` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23236a9f85123eb7a36eecc76776/net/atm/addr.h) | Ausente según inventario de directorio o consulta específica |
-| `net/atm/common.c` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23236a9f85123eb7a36eecc76776/net/atm/common.c) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773360ee0cc0/net/atm/common.c) |
-| `net/atm/ioctl.c` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23236a9f85123eb7a36eecc76776/net/atm/ioctl.c) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773360ee0cc0/net/atm/ioctl.c) |
-| `net/atm/pvc.c` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23236a9f85123eb7a36eecc76776/net/atm/pvc.c) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773360ee0cc0/net/atm/pvc.c) |
-| `net/atm/resources.c` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23236a9f85123eb7a36eecc76776/net/atm/resources.c) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773360ee0cc0/net/atm/resources.c) |
-| `net/atm/signaling.c` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23236a9f85123eb7a36eecc76776/net/atm/signaling.c) | Ausente según inventario de directorio o consulta específica |
-| `net/atm/signaling.h` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23236a9f85123eb7a36eecc76776/net/atm/signaling.h) | Ausente según inventario de directorio o consulta específica |
-| `net/atm/svc.c` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23236a9f85123eb7a36eecc76776/net/atm/svc.c) | Ausente según inventario de directorio o consulta específica |
-| `net/socket.c` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23236a9f85123eb7a36eecc76776/net/socket.c) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773360ee0cc0/net/socket.c) |
+| `include/linux/socket.h` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/socket.h) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/linux/socket.h) |
+| `include/uapi/linux/atm.h` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/atm.h) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/atm.h) |
+| `include/uapi/linux/atmdev.h` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/atmdev.h) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/atmdev.h) |
+| `include/uapi/linux/atmsap.h` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/atmsap.h) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/atmsap.h) |
+| `include/uapi/linux/atmsvc.h` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/atmsvc.h) | Ausente según inventario de directorio o consulta específica |
+| `net/atm/Makefile` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/atm/Makefile) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/net/atm/Makefile) |
+| `net/atm/addr.c` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/atm/addr.c) | Ausente según inventario de directorio o consulta específica |
+| `net/atm/addr.h` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/atm/addr.h) | Ausente según inventario de directorio o consulta específica |
+| `net/atm/common.c` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/atm/common.c) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/net/atm/common.c) |
+| `net/atm/ioctl.c` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/atm/ioctl.c) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/net/atm/ioctl.c) |
+| `net/atm/pvc.c` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/atm/pvc.c) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/net/atm/pvc.c) |
+| `net/atm/resources.c` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/atm/resources.c) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/net/atm/resources.c) |
+| `net/atm/signaling.c` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/atm/signaling.c) | Ausente según inventario de directorio o consulta específica |
+| `net/atm/signaling.h` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/atm/signaling.h) | Ausente según inventario de directorio o consulta específica |
+| `net/atm/svc.c` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/atm/svc.c) | Ausente según inventario de directorio o consulta específica |
+| `net/socket.c` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/socket.c) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/net/socket.c) |
 
 <!-- magnux:navigation:start -->
 
