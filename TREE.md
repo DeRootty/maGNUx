@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2063 entradas: 1947 archivos, 116 directorios y 0 submódulos. 1188 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `1d5f04e24dc707e924df2d58b70e4564d86bb4435736da1b62ddc140eb54f3c7`.
+**Inventario generado de las rutas versionadas.** 2069 entradas: 1953 archivos, 116 directorios y 0 submódulos. 1193 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `f0ac5e88a19375ccea6e50e636c03fc7c33a8b020fdf81cf215add22bbf9515b`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1616,6 +1616,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-031.json
 │   │       │   │   ├── lote-032.json
 │   │       │   │   ├── lote-033.json
+│   │       │   │   ├── lote-034.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── man-pages-lote-002.md
@@ -1649,6 +1650,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-031.md
 │   │       │   │   ├── man-pages-lote-032.md
 │   │       │   │   ├── man-pages-lote-033.md
+│   │       │   │   ├── man-pages-lote-034.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── memoria.md
 │   │       │   │   ├── montajes.md
@@ -1680,6 +1682,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── red-devlink.md
 │   │       │   │   ├── red-dispositivos-virtuales.md
 │   │       │   │   ├── red-ethtool.md
+│   │       │   │   ├── red-hippi-retirada.md
 │   │       │   │   ├── red-namespaces-nsid.md
 │   │       │   │   ├── red-netdev-genl.md
 │   │       │   │   ├── red-rtnetlink-enlaces.md
@@ -1689,9 +1692,12 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── seccomp.md
 │   │       │   │   ├── sockets-af-alg-operaciones.md
 │   │       │   │   ├── sockets-af-alg-politica.md
+│   │       │   │   ├── sockets-appletalk-retirada.md
 │   │       │   │   ├── sockets-bluetooth-control.md
 │   │       │   │   ├── sockets-bluetooth-iso-rfcomm.md
 │   │       │   │   ├── sockets-bluetooth-l2cap.md
+│   │       │   │   ├── sockets-caif-retirada.md
+│   │       │   │   ├── sockets-caif-transportes.md
 │   │       │   │   ├── sockets-despacho.md
 │   │       │   │   ├── sockets-familias-ip.md
 │   │       │   │   ├── sockets-ieee802154.md
@@ -3046,6 +3052,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-031.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-031.md)
 - [man-pages-lote-032.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-032.md)
 - [man-pages-lote-033.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-033.md)
+- [man-pages-lote-034.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-034.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memoria.md)
 - [montajes.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/montajes.md)
@@ -3077,6 +3084,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [red-devlink.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-devlink.md)
 - [red-dispositivos-virtuales.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-dispositivos-virtuales.md)
 - [red-ethtool.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-ethtool.md)
+- [red-hippi-retirada.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-hippi-retirada.md)
 - [red-namespaces-nsid.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-namespaces-nsid.md)
 - [red-netdev-genl.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-netdev-genl.md)
 - [red-rtnetlink-enlaces.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-rtnetlink-enlaces.md)
@@ -3086,9 +3094,12 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [seccomp.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/seccomp.md)
 - [sockets-af-alg-operaciones.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-af-alg-operaciones.md)
 - [sockets-af-alg-politica.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-af-alg-politica.md)
+- [sockets-appletalk-retirada.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-appletalk-retirada.md)
 - [sockets-bluetooth-control.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-bluetooth-control.md)
 - [sockets-bluetooth-iso-rfcomm.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-bluetooth-iso-rfcomm.md)
 - [sockets-bluetooth-l2cap.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-bluetooth-l2cap.md)
+- [sockets-caif-retirada.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-caif-retirada.md)
+- [sockets-caif-transportes.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-caif-transportes.md)
 - [sockets-despacho.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-despacho.md)
 - [sockets-familias-ip.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-familias-ip.md)
 - [sockets-ieee802154.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-ieee802154.md)

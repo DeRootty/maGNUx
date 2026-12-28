@@ -87,6 +87,8 @@
 
 - Lote 033: [KCM](revision-semantica/sockets-kcm.md), [X25](revision-semantica/sockets-x25.md), [AX25/ROSE/NETROM](revision-semantica/sockets-radio-retirada.md), [radio: drivers e identificadores](revision-semantica/sockets-radio-identificadores.md) y [cruce man-pages](revision-semantica/man-pages-lote-033.md). Transporte TCP/ULP/TLS, liberación de ruta, hook LSM, retirada de proveedores y permanencia de identificadores. [Evidencia](revision-semantica/lote-033.json). L033-A–S/T, ejecución y revisión integral pendientes.
 
+- Lote 034: [AppleTalk](revision-semantica/sockets-appletalk-retirada.md), [CAIF](revision-semantica/sockets-caif-retirada.md), [transportes CAIF](revision-semantica/sockets-caif-transportes.md), [HIPPI](revision-semantica/red-hippi-retirada.md) y [cruce man-pages](revision-semantica/man-pages-lote-034.md). Retirada de proveedores, transportes y controles; permanencia de identificadores frente a registro y disponibilidad. [Evidencia](revision-semantica/lote-034.json). L034-A–S/T, ejecución y revisión integral pendientes.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.
