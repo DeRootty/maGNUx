@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2045 entradas: 1929 archivos, 116 directorios y 0 submódulos. 1173 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `93cc68256bb8380f48610f078256a900617d9384967db1cbbe9bf7a0dbcff37b`.
+**Inventario generado de las rutas versionadas.** 2051 entradas: 1935 archivos, 116 directorios y 0 submódulos. 1178 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `cccc18eef5a2c211e873256de4e23f5ca45c44ed6de85a4c0895264f09d30501`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1534,6 +1534,8 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── audit.md
 │   │       │   │   ├── binfmt-misc-bpf.md
 │   │       │   │   ├── binfmt-misc.md
+│   │       │   │   ├── bluetooth-6lowpan.md
+│   │       │   │   ├── bluetooth-bnep-hidp.md
 │   │       │   │   ├── bluetooth-hci-operaciones.md
 │   │       │   │   ├── bluetooth-mgmt-configuracion.md
 │   │       │   │   ├── bluetooth-mgmt-contratos.md
@@ -1611,6 +1613,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-028.json
 │   │       │   │   ├── lote-029.json
 │   │       │   │   ├── lote-030.json
+│   │       │   │   ├── lote-031.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── man-pages-lote-002.md
@@ -1641,6 +1644,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-028.md
 │   │       │   │   ├── man-pages-lote-029.md
 │   │       │   │   ├── man-pages-lote-030.md
+│   │       │   │   ├── man-pages-lote-031.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── memoria.md
 │   │       │   │   ├── montajes.md
@@ -1655,6 +1659,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── netfilter-nfqueue-nflog.md
 │   │       │   │   ├── netfilter-nftables.md
 │   │       │   │   ├── netfilter-xtables-extensiones.md
+│   │       │   │   ├── nfc-proveedores-hci-nci.md
 │   │       │   │   ├── notificacion-descriptores.md
 │   │       │   │   ├── notificacion-poll.md
 │   │       │   │   ├── perf-event.md
@@ -1666,6 +1671,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── raiz-vfs.md
 │   │       │   │   ├── README.md
 │   │       │   │   ├── recuperacion-lotes.md
+│   │       │   │   ├── red-6lowpan-proveedores.md
 │   │       │   │   ├── red-bridge-vecinos.md
 │   │       │   │   ├── red-devlink.md
 │   │       │   │   ├── red-dispositivos-virtuales.md
@@ -2946,6 +2952,8 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [audit.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/audit.md)
 - [binfmt-misc-bpf.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/binfmt-misc-bpf.md)
 - [binfmt-misc.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/binfmt-misc.md)
+- [bluetooth-6lowpan.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/bluetooth-6lowpan.md)
+- [bluetooth-bnep-hidp.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/bluetooth-bnep-hidp.md)
 - [bluetooth-hci-operaciones.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/bluetooth-hci-operaciones.md)
 - [bluetooth-mgmt-configuracion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/bluetooth-mgmt-configuracion.md)
 - [bluetooth-mgmt-contratos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/bluetooth-mgmt-contratos.md)
@@ -3023,6 +3031,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-028.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-028.md)
 - [man-pages-lote-029.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-029.md)
 - [man-pages-lote-030.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-030.md)
+- [man-pages-lote-031.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-031.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memoria.md)
 - [montajes.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/montajes.md)
@@ -3037,6 +3046,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [netfilter-nfqueue-nflog.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/netfilter-nfqueue-nflog.md)
 - [netfilter-nftables.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/netfilter-nftables.md)
 - [netfilter-xtables-extensiones.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/netfilter-xtables-extensiones.md)
+- [nfc-proveedores-hci-nci.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/nfc-proveedores-hci-nci.md)
 - [notificacion-descriptores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/notificacion-descriptores.md)
 - [notificacion-poll.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/notificacion-poll.md)
 - [perf-event.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/perf-event.md)
@@ -3048,6 +3058,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [raiz-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/raiz-vfs.md)
 - [README.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/README.md)
 - [recuperacion-lotes.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/recuperacion-lotes.md)
+- [red-6lowpan-proveedores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-6lowpan-proveedores.md)
 - [red-bridge-vecinos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-bridge-vecinos.md)
 - [red-devlink.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-devlink.md)
 - [red-dispositivos-virtuales.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-dispositivos-virtuales.md)

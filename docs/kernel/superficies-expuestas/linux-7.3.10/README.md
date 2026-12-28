@@ -81,6 +81,8 @@
 
 - Lote 030: [Management: contratos SCI y seguridad](revision-semantica/bluetooth-mgmt-contratos.md), [Management: configuración y colas](revision-semantica/bluetooth-mgmt-configuracion.md), [HCI: operaciones](revision-semantica/bluetooth-hci-operaciones.md), [SMP: seguridad](revision-semantica/bluetooth-smp-seguridad.md), [Cruce con man-pages](revision-semantica/man-pages-lote-030.md). Descubrimiento no exhaustivo de subrate, eventos, identidad y proveedores; rectificación no contabilizable de anchura x86 L029-B. [Evidencia](revision-semantica/lote-030.json). L030-A–T, ejecución y revisión integral pendientes.
 
+- Lote 031: [BNEP/HIDP](revision-semantica/bluetooth-bnep-hidp.md), [Bluetooth 6LoWPAN](revision-semantica/bluetooth-6lowpan.md), [6LoWPAN común y IEEE802154](revision-semantica/red-6lowpan-proveedores.md), [NFC HCI/NCI](revision-semantica/nfc-proveedores-hci-nci.md) y [cruce man-pages](revision-semantica/man-pages-lote-031.md). Retirada coordinada HIDP, consumo y retorno L2CAP, identidad de interfaz y cotas de fragmentos; equivalencias acotadas BNEP/NFC. [Evidencia](revision-semantica/lote-031.json). L031-A–R/T, ejecución y revisión integral pendientes.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.

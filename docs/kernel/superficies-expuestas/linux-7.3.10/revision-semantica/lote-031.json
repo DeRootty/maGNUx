@@ -1,0 +1,1900 @@
+{
+  "lote": "031",
+  "fecha": "2026-12-28",
+  "base": {
+    "version": "6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+  },
+  "destino": {
+    "version": "7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "estado": "cotejo-estatico-focalizado",
+  "base_maGNUx": "1bd48c473839667075abb5802fe8039d2f5680f0",
+  "recuperacion": {
+    "protocolo": "recuperacion-lotes.md",
+    "inicio": "master 030 confirmado; no rama de recuperación previa presente",
+    "checkpoints": "adquisición, A–G, H–K, L–N, O–R y candidato antes de auditoría; no contabilizables",
+    "evidencia": "blobs mantenidos por SHA Git y SHA-256 con refs exactos; artefactos publicados autosuficientes"
+  },
+  "fuentes": [
+    {
+      "path": "Documentation/networking/6lowpan.rst",
+      "scope": "fuente nueva, cotejo focalizado",
+      "base_blob": "e70a6520cc33dc94c01633fc903050e2b3bed366",
+      "base_sha256": "fffff205c15c03a928c3c09e2b1f2f220b28dfe0e5bc94ea29d19933705778a3",
+      "target_blob": "e70a6520cc33dc94c01633fc903050e2b3bed366",
+      "target_sha256": "fffff205c15c03a928c3c09e2b1f2f220b28dfe0e5bc94ea29d19933705778a3"
+    },
+    {
+      "path": "Documentation/networking/nfc.rst",
+      "base_blob": "9aab3a88c9b2983fe53e366308bf1d278830cac5",
+      "target_blob": "4017350061433285131ec17407c765ef8880d653",
+      "base_sha256": "5adc1e344e6a5fdea64247e4423574db64de98d07feb69dce1f82abaea2222c5",
+      "target_sha256": "8b18aa8019d863f9255ff4e179278b36c6df713bf0c517b7ea36b44d9126dd47",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "include/linux/slab.h",
+      "base_blob": "a12601cc93a1bef3136010608f1ffef2c3cb3f80",
+      "target_blob": "cda126def67afd81b2fbfd3ed878e932863ded7f",
+      "base_sha256": "d3a7999286cbba4e0bb51db023dd5926ce13a355a574e4bbe86d638e6183fed1",
+      "target_sha256": "337952d0d5b16edc62f1b6c039e4fc5f298bd9a5cc2fc6975d2a7914639e3051",
+      "scope": "evidencia común lote 028, revalidada localmente, macro de asignación"
+    },
+    {
+      "path": "include/linux/udp.h",
+      "scope": "evidencia común lote 021: bytes recuperados por ausencia local, SHA Git previo coincidente; solo dependencia localizada",
+      "base_blob": "58795688a18636ea79aa1f5d06eacc676a2e7849",
+      "base_sha256": "4fdf2399c47520b308c6b87e2faa4130533c1b1d003a2346ae197d546149be56",
+      "target_blob": "998906ec3b32add4652bde3ee9c28e8b2b98ce51",
+      "target_sha256": "e12bc72145c198065c100ec2de0a05d3e230e91ccd02a2e84fec04294ffd274e"
+    },
+    {
+      "path": "include/net/6lowpan.h",
+      "scope": "fuente nueva, cotejo focalizado",
+      "base_blob": "c80539be15426c7f8afbefdb7caa3b6e435d553d",
+      "base_sha256": "bfc11ae2a83722064391b6a3f4a4ab8d705b3932accde7f58a7bca6e2b5333f5",
+      "target_blob": "c80539be15426c7f8afbefdb7caa3b6e435d553d",
+      "target_sha256": "bfc11ae2a83722064391b6a3f4a4ab8d705b3932accde7f58a7bca6e2b5333f5"
+    },
+    {
+      "path": "include/net/bluetooth/bluetooth.h",
+      "base_blob": "737554de0b662d8462e3ba4887681f926865a674",
+      "target_blob": "cd918924456668f7e589b0be50d0bc1c85870de0",
+      "base_sha256": "d694e258351ba8ac8db41270cffba585a5705442dabd257c22100c5b2e7129b5",
+      "target_sha256": "86380ca5ef0f85b4a0fa7ac0a1879616cd40d500e470caa279badcecba31e401",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "include/net/bluetooth/l2cap.h",
+      "base_blob": "d56db97d45c5d7baf1ca8c789256d14f20fcb431",
+      "target_blob": "9dc7fc5b2a275e95bde437110835c50e31ac0c9d",
+      "base_sha256": "47fe3a6a31a15612b1d8ad571e19a94d9100c952aaa70ee3812ff64d5af29d33",
+      "target_sha256": "51ef28719d2c12b32356fc1a12ee2495daa5b378f95440475d816db3fb2a61aa",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "include/net/nfc/digital.h",
+      "base_blob": "bb3e8fdc06929b2bc88002c16e29d3c8bb69c6dd",
+      "target_blob": "bb3e8fdc06929b2bc88002c16e29d3c8bb69c6dd",
+      "base_sha256": "7b10a0bca5eff5d09ff89b6e9443d81a433e53619335705b1b45f93518c84204",
+      "target_sha256": "7b10a0bca5eff5d09ff89b6e9443d81a433e53619335705b1b45f93518c84204",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "include/net/nfc/hci.h",
+      "base_blob": "86ed63e5d5334a4f8105fa3cb95d54469d8a07d8",
+      "target_blob": "86ed63e5d5334a4f8105fa3cb95d54469d8a07d8",
+      "base_sha256": "092d5b81cfa04912550007745fbc431ae38a531a032923007ba2eae85b044d2d",
+      "target_sha256": "092d5b81cfa04912550007745fbc431ae38a531a032923007ba2eae85b044d2d",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "include/net/nfc/llc.h",
+      "base_blob": "1f699cb178ca4efd927e36c4527a55ff1ef1c731",
+      "target_blob": "1f699cb178ca4efd927e36c4527a55ff1ef1c731",
+      "base_sha256": "7e5e76a033ab5acb677aa4510520b430b7fc3371762d88456d44640338834923",
+      "target_sha256": "7e5e76a033ab5acb677aa4510520b430b7fc3371762d88456d44640338834923",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "include/net/nfc/nci.h",
+      "base_blob": "09efcaed7c3f65b9b8cc13e96fadddabd21668ae",
+      "target_blob": "09efcaed7c3f65b9b8cc13e96fadddabd21668ae",
+      "base_sha256": "df7b61d6115b83d8a5a72caa9ef4d1d282b8a9a8aeee3a5f814f00894efba6d5",
+      "target_sha256": "df7b61d6115b83d8a5a72caa9ef4d1d282b8a9a8aeee3a5f814f00894efba6d5",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "include/net/nfc/nci_core.h",
+      "base_blob": "664d5058e66e0140d57b16325b76e6ba36ad7e73",
+      "target_blob": "664d5058e66e0140d57b16325b76e6ba36ad7e73",
+      "base_sha256": "d8a9c01078d551dbc47e2558af31b009383ac148ba9dddbd226fb297fd5f9699",
+      "target_sha256": "d8a9c01078d551dbc47e2558af31b009383ac148ba9dddbd226fb297fd5f9699",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "include/net/nfc/nfc.h",
+      "base_blob": "bcafab5c53e51a4a7efd6b58f5ace664ac0967d4",
+      "target_blob": "bcafab5c53e51a4a7efd6b58f5ace664ac0967d4",
+      "base_sha256": "f0c077a772974d464096927c281672369b59cfb42b65196f99372c16f7c62281",
+      "target_sha256": "f0c077a772974d464096927c281672369b59cfb42b65196f99372c16f7c62281",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "include/net/udp.h",
+      "scope": "evidencia común lote 021: bytes recuperados por ausencia local, SHA Git previo coincidente; solo dependencia localizada",
+      "base_blob": "cffedb3e40f24513e44fb7598c0ad917fd15b616",
+      "base_sha256": "c23d10463d4f4b1297334cd506a9a77f24efab9c5e3a1034514973601383ce06",
+      "target_blob": "1fee17274745f0b52837b7eb2498dbc423a450fd",
+      "target_sha256": "a7af69273c985bb15bc8b685b9753f6d959618dfa96e6dd58be0ffc4894c1eb4"
+    },
+    {
+      "path": "include/uapi/linux/nfc.h",
+      "base_blob": "2f5b4be252619d909fb3fa6843bd58ba288a57bf",
+      "target_blob": "82805eee435748f15c2b62b3a001561c4a475899",
+      "base_sha256": "b8fef32f2794d848ae4435a6ae44eb7eb916ab54f66706837abc7ef9283eb3f4",
+      "target_sha256": "0bed611618037a5bb2534e4a515a7e3f2fc68db46d8bf70eb2f8365a32de5225",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "include/uapi/linux/udp.h",
+      "scope": "evidencia común lote 018: bytes recuperados por ausencia local, SHA Git previo coincidente; solo dependencia localizada",
+      "base_blob": "edca3e430305a6bffc34e617421f1f3071582e69",
+      "base_sha256": "9b749191394fa846a4c8ab8109290947bd8bb142c59f53b394bc425c1a9c408d",
+      "target_blob": "877fb02df8fba888f75c4e067ca68ece767a3f9f",
+      "target_sha256": "047b9232471566bbc5322b4a942f0d0e3d40df8781529115eeb48ce270a7e2f4"
+    },
+    {
+      "path": "net/6lowpan/6lowpan_i.h",
+      "scope": "fuente nueva, cotejo focalizado",
+      "base_blob": "01853cec0209ef5d0cf66f558e0e3fca0fef09d0",
+      "base_sha256": "91a80e32125549fe6989b7ce831310309ba9580009573bc7bcd6822a5bff4d8c",
+      "target_blob": "07f11d4dde6edf59900e61e0a09f7df1b892779b",
+      "target_sha256": "f18e3d6ff2ed125c6471b26f9b90104bcfe59f37ddfa59897345de2926fac164"
+    },
+    {
+      "path": "net/6lowpan/core.c",
+      "scope": "fuente nueva, cotejo focalizado",
+      "base_blob": "850d4a185f55f87f70a5e0a5112d1ab20d3eb070",
+      "base_sha256": "cb532c6ae8eea4901d30c867b89de701dae505a249c41e25ef0f390a9986a78f",
+      "target_blob": "748103d37e311cbcedb325fb102898788cbe4712",
+      "target_sha256": "4efc1cacc6388de9917b61a9ed5eac625126e5c21649ff943dec47e63514e549"
+    },
+    {
+      "path": "net/6lowpan/debugfs.c",
+      "scope": "fuente nueva, cotejo focalizado",
+      "base_blob": "600b9563bfc534a7a1b71c56e5abeda77336a7c8",
+      "base_sha256": "502fd5a30cc70d05582ed6771f0736bf10d817b120ec8b55c3d79470a2d7abb9",
+      "target_blob": "600b9563bfc534a7a1b71c56e5abeda77336a7c8",
+      "target_sha256": "502fd5a30cc70d05582ed6771f0736bf10d817b120ec8b55c3d79470a2d7abb9"
+    },
+    {
+      "path": "net/6lowpan/iphc.c",
+      "scope": "fuente nueva, cotejo focalizado",
+      "base_blob": "37eaff3f7b6940b73924c38c360adf482d6cceab",
+      "base_sha256": "31ad35220e8e30a562be90b0f8a02adca5fa2ce582fd8195e5a785b0a1ab52d8",
+      "target_blob": "37eaff3f7b6940b73924c38c360adf482d6cceab",
+      "target_sha256": "31ad35220e8e30a562be90b0f8a02adca5fa2ce582fd8195e5a785b0a1ab52d8"
+    },
+    {
+      "path": "net/6lowpan/nhc.c",
+      "scope": "fuente nueva, cotejo focalizado",
+      "base_blob": "a4dde85664f2f8ec52a403a94f85422dccf63367",
+      "base_sha256": "fded08d5c8f45c4d945e470a8e45997537f041409f3630c451478fe5d79061fc",
+      "target_blob": "a4dde85664f2f8ec52a403a94f85422dccf63367",
+      "target_sha256": "fded08d5c8f45c4d945e470a8e45997537f041409f3630c451478fe5d79061fc"
+    },
+    {
+      "path": "net/6lowpan/nhc.h",
+      "scope": "fuente nueva, cotejo focalizado",
+      "base_blob": "ab7b4977c32be41d2797797316184db589417fda",
+      "base_sha256": "4b95a37b8c0a3b86fb1138ce6f851551213589228ec51c1826ac22c74dcb3d95",
+      "target_blob": "c995029696d0ecf2283f9dbf9a428cb0ea21b32c",
+      "target_sha256": "9149967e421b9c28299d09bfb20f3d5e790430931abf9ff3122232663a3fb1b8"
+    },
+    {
+      "path": "net/6lowpan/nhc_udp.c",
+      "scope": "fuente nueva, cotejo focalizado",
+      "base_blob": "0a506c77283dded62c7b316ef0430313f596b0a8",
+      "base_sha256": "f399b1d919d6582688ced23836fb64f9053e5845743ebeabebd2aaa0e5a0d6c7",
+      "target_blob": "ed4227e6db7442d19728ab91f21dac43a634d3c6",
+      "target_sha256": "842514b990addfd813890d04c82dd79d3617a1e29a701cb7636737392d5f0b02"
+    },
+    {
+      "path": "net/bluetooth/6lowpan.c",
+      "scope": "fuente nueva, cotejo focalizado",
+      "base_blob": "9515b82cda688ddfcb7f06d8267cb2f573935369",
+      "base_sha256": "86b5444c3b0e6c04cae43dc31ab2fbc92c09ff9666a49d5d251612e684f78f04",
+      "target_blob": "28e45ddfac5e3fdd3107c2c48025da020b487214",
+      "target_sha256": "99a6f50cafc3c0ce2272cf7cfcf27e2bbb554ead3b7828a825cea34e4d2b0c22"
+    },
+    {
+      "path": "net/bluetooth/Kconfig",
+      "base_blob": "86618afb855d3477403908ac6dc782147a3e6c41",
+      "target_blob": "1cda01614efec4ab53aa1e3cc0dfab19e9ddb813",
+      "base_sha256": "54d7ec059a378cf101397f1df61aa04eef8780a56f290a0bd44f22dafdfa1af1",
+      "target_sha256": "cf49b6becb0a34174f5dcec2e69893e0438d29d7261d78f0e334e4b2004993ac",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/bluetooth/Makefile",
+      "base_blob": "a7eede7616d85623f5f09dedde769f29f251580c",
+      "target_blob": "b78ad98864d4f6083b4a8cff110ff9cccbbb4ef3",
+      "base_sha256": "073eda958778919894b44d59e277066d00bbb0ac59e13404028a0b1043a37831",
+      "target_sha256": "3be13bfc8239fcb18b16527934848881c779aa07e42b84638a2459be95d1b316",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/bluetooth/af_bluetooth.c",
+      "base_blob": "6a72ddcd3d70429fe1399e046bb5644f2f7e38b8",
+      "target_blob": "411d66f24393dd493de4250332aaadc6d94ddd3a",
+      "base_sha256": "1e25e1b2502aaba16d1edc1b3c0de91ccab410efcd28eb7832d1dad355e1e520",
+      "target_sha256": "ecf0a8b816fdc3ef1b71444f75edb7d65da16b5cbefbfdedd461c141f8f68743",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/bluetooth/bnep/Makefile",
+      "base_blob": "8af9d56bb0125a9b6022b65fed1cf603c4e2a8bf",
+      "target_blob": "f42015cc324515cace92026f8e3c61376f7c6020",
+      "base_sha256": "d526838debc375c39f805e855c3dd11609eb118f1acd98e55e36ab20a1baf668",
+      "target_sha256": "e596ee9fa708a165018a0eea274e16068f5bf912791f2e6d3d3b82d359ff4ed5",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/bluetooth/bnep/bnep.h",
+      "base_blob": "9680473ed7efa0da9eaebb4a0e98e1892bf29dd1",
+      "target_blob": "9680473ed7efa0da9eaebb4a0e98e1892bf29dd1",
+      "base_sha256": "81c842fc91e0cf92a78ed2a65145fca31164391b08a7774dcf2ab64dd835f2b7",
+      "target_sha256": "81c842fc91e0cf92a78ed2a65145fca31164391b08a7774dcf2ab64dd835f2b7",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/bluetooth/bnep/core.c",
+      "base_blob": "e93c79982abcc825a728e28623f02cc083a8c34c",
+      "target_blob": "ad24d2486665a9970770b9deb32311c78c65bef9",
+      "base_sha256": "0a48df13f14a33623c26bebad51614e68e93e1c796a71c639d99dbddb35018b9",
+      "target_sha256": "8ef861af48ed02d6eaeeb2c54a2c5f63ce09ab8f285891cfa742e060dfd4a863",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/bluetooth/bnep/netdev.c",
+      "base_blob": "5d9d851db926f4d65c2b7b814cf3de3707c273d6",
+      "target_blob": "b451ef457741f2fd5e8af11237651d73de9acd77",
+      "base_sha256": "f690d5e8443dfff8d1a04cef3f19f819636387e91199ddbbd1070d9722b5365e",
+      "target_sha256": "3781d05d246eb28dd5f784dec510cc9dd5dd191265feb33d643ad9265c2923ba",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/bluetooth/bnep/sock.c",
+      "base_blob": "00d47bcf4d7dce5abb6b43d81b6985061372d532",
+      "target_blob": "f3fe818d0e4ced6ae61939a2a9d87b1148f3603e",
+      "base_sha256": "86ff3d24e4b9b8d4e3e2bbb872229d1c852707283a63282d81f5f72d8e6bd035",
+      "target_sha256": "632fb81a3f016b64e28e41e7f50de016f22025e36f73a1f62d280c9e576cd615",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/bluetooth/hidp/Makefile",
+      "base_blob": "f41b0aa02b235e284c57380756b2f19615cdbcb0",
+      "target_blob": "53e139e41bdc11026a08652073258f2e7e55fb7f",
+      "base_sha256": "2d4fc8b1e0d8c6622d7b8c40db641442ea73dcad5642817ee63a715ed6026f27",
+      "target_sha256": "41d7e8d5c3084d63d7ad9e1bcf13fa8b88ce1276d6901cb0dd6279131f694f87",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/bluetooth/hidp/core.c",
+      "base_blob": "4c32191ec83028feeeb21512e674a58e31f14d16",
+      "target_blob": "f5bdf9f1ca6381abdd027a5c534926d8fbf07789",
+      "base_sha256": "e59ebdbdf4f4b341d275212176509f7401e15897c1fb268be2cc9e3efcc15a44",
+      "target_sha256": "0d0db69708059e9f1270c78ae1cfebc6cd63e16a33e06200fe7c37b11acf088a",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/bluetooth/hidp/hidp.h",
+      "base_blob": "6ef88d0a19194d000744bd8550e3217e7b702bbb",
+      "target_blob": "959b745bb770c6da241babb509d7f5cc2fcac533",
+      "base_sha256": "adae71ac1c7833a0347eabbd287701d5f44634f00f8c5ca3bac73f3de67ce14a",
+      "target_sha256": "6b8f19ac512c4676f996934c3cf7fc1d9cc33de861ec237a9149cf8e41ca8ae1",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/bluetooth/hidp/sock.c",
+      "base_blob": "c93aaeb3a3fadb91b63f5aab55af566e16ed221d",
+      "target_blob": "b75bea3cf4226bad8cc9390c29121921891e2775",
+      "base_sha256": "eea04ca59b46a9f9fad695cef1b24fc9f8b8b16577eb7b7bba52b5c414445304",
+      "target_sha256": "2e40977d1527eee2555ef8b5e33b37385bc385da6e56b1701c4ec97d1a6e022c",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/bluetooth/l2cap_core.c",
+      "base_blob": "eef49a65084b4db028700a1dbe3124a9e1f58ec6",
+      "target_blob": "94bf24f103bc92bb7b9a2472e48b4bef6a926d5d",
+      "base_sha256": "19fa9f9d05da4309519d4438894025b3721569023926a3675e8a548969e02d2a",
+      "target_sha256": "71c89a38c4ab7390c21c268f37e3221456fa50122c3444b32e5d165f8eb29e8e",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/bluetooth/l2cap_sock.c",
+      "base_blob": "39580db38fec4642628115926abd732481631810",
+      "target_blob": "cb353703103003763d517d6dfc8cfa53d6e737a7",
+      "base_sha256": "7dcdcdbab1e6cce16c18dda1863645998f1f20b1f08dbfba01117772446fe0b9",
+      "target_sha256": "58a2e7d9bdbfec9b8db48f1334de23a1c013e5964e28824c31aa40c962278d2d",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/ieee802154/6lowpan/core.c",
+      "scope": "fuente nueva, cotejo focalizado",
+      "base_blob": "6a8d6852cb93057305a1a6c5398a3c072bde9f0f",
+      "base_sha256": "3e2c90d52a9de69d6df7aac828e2e8044bcb6ec53da0a4f1060fa4bfba9c9f57",
+      "target_blob": "6a8d6852cb93057305a1a6c5398a3c072bde9f0f",
+      "target_sha256": "3e2c90d52a9de69d6df7aac828e2e8044bcb6ec53da0a4f1060fa4bfba9c9f57"
+    },
+    {
+      "path": "net/ieee802154/6lowpan/reassembly.c",
+      "scope": "fuente nueva, cotejo focalizado",
+      "base_blob": "ddb6a5817d098eda6b22d802b5f59604b2145ff2",
+      "base_sha256": "c1fe5b449a43632f6b4b23505728e475bb22af9cf991cf81cfbd8493bad8cd39",
+      "target_blob": "4edd307000c88eeb9de83c0d6853f44b72810ebf",
+      "target_sha256": "d90d3cbe1aae441d0e274c78c20e2dd610f910332dbf331b53a7c930634f4642"
+    },
+    {
+      "path": "net/nfc/Kconfig",
+      "base_blob": "466a0279b93e1373e4a442fa5c748a1eac5a0379",
+      "target_blob": "466a0279b93e1373e4a442fa5c748a1eac5a0379",
+      "base_sha256": "dd81c83b4e5469f4caef1301333d3b7e0cbeae074ca8498f1fed0e76af9a3fce",
+      "target_sha256": "dd81c83b4e5469f4caef1301333d3b7e0cbeae074ca8498f1fed0e76af9a3fce",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/nfc/af_nfc.c",
+      "base_blob": "dda323e0a4730b2eca2a7c5516ee01eb1cdd7c6e",
+      "target_blob": "dda323e0a4730b2eca2a7c5516ee01eb1cdd7c6e",
+      "base_sha256": "5c98b37fea468b840fb81f046c154fb808414d57d22a0a1ff3b0c2f320389a14",
+      "target_sha256": "5c98b37fea468b840fb81f046c154fb808414d57d22a0a1ff3b0c2f320389a14",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/nfc/core.c",
+      "base_blob": "1d6961c090fb9a9a6bbba76d9639af34ed5ba6e6",
+      "target_blob": "f521669293f05fca19df31887e0c616571d85ff7",
+      "base_sha256": "cbc2331b1e6fcc7d64fe29c9501b0697b4bec288c730ae1c03ac0e2f909207a2",
+      "target_sha256": "1b3d79b06912ead04306036a0339490cac6b415ebdd27bc106ffbb45bd4104af",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/nfc/digital_core.c",
+      "base_blob": "b1802125322437d8ff31e566c811ffbe66d44b87",
+      "target_blob": "18236221d898820b50dea8b9c8ba4ca4e532b584",
+      "base_sha256": "ef832f7b8b6d5f509e4e34b01b9240ca0e6761c7a067ede3eeddc85e18ef843b",
+      "target_sha256": "7b455765e7ffc85b03b0dec13bd30b268039f97269659b6e6d7d1af594f52fbc",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/nfc/digital_technology.c",
+      "base_blob": "3c2d225d694a5976c899a16ace421a2388bb1009",
+      "target_blob": "ae6487c10a25467730c733b5929d538a068d927a",
+      "base_sha256": "e1121a9560bee28b3bb642a7268e91c2e10a2b38dd8bb1e07a14b03512b34f22",
+      "target_sha256": "896164e7b07ae28f0f5fdd8f831c81a46fc8f1ca87c0f383a5e7e83f9fecccc8",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/nfc/hci/core.c",
+      "base_blob": "a8418528ca2b8bddbaf8d31e65d30cbe0aa1a36c",
+      "target_blob": "ba6f0310ffd7cd747d93de25994c3128da469a82",
+      "base_sha256": "2267b113d5fa86ed7290c07888a6a3503e692eb7485ab7b74558cee2dfc00db0",
+      "target_sha256": "5feffbd26ad707ffbd89a16f5076cb4818e12154e3c123bfe3ba5608f3519c9f",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/nfc/hci/hcp.c",
+      "base_blob": "4902f5064098168d07076dc7db1502a051f1c722",
+      "target_blob": "4d19c697d6ec6b908b0563b8c5e00b6b3d4c2821",
+      "base_sha256": "8d2a598170af1cc42abf3bec3ccc30c54752bfd5eaee6bae8a7d49222cb6955b",
+      "target_sha256": "b692a9f1b6ea99106b4165098143b6a3b1e6a74cc84e659cfb2869a6259d8bf0",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/nfc/hci/llc.c",
+      "base_blob": "e6cf4eb06b46c7a4c10c4b01e2bb7d6913727102",
+      "target_blob": "51dfa0d5dfa2ed451e4fecb7b4b5eb78ac5be673",
+      "base_sha256": "cbd80c0d6aba0addbbae3d42fda40512e8ff297cb12df1d3dbeb787f2a71993c",
+      "target_sha256": "f17fda7de8a3948ecd6648018cc5715db997656b5b75fd0236efde8d521d627a",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/nfc/hci/llc_nop.c",
+      "base_blob": "a58716f16954d3b612a5d98788b64fa749680a6f",
+      "target_blob": "f9c826a138e5f2d4e5233f2de4df94c5a8fd80d5",
+      "base_sha256": "ed592ff23d0f0e76264d77eee1808782c52ca41062ac9459d44495195bbc9f35",
+      "target_sha256": "4af8bdaa671ca7a267521f64798963d1eaa66ab7c04724cfe4a35c3784234b05",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/nfc/hci/llc_shdlc.c",
+      "base_blob": "08c8aa1530d8a09d9213aef326ca797372586053",
+      "target_blob": "6819695d993c3a776d620b6abcecb8cd5d51f315",
+      "base_sha256": "1f018298f5099edbc1fc753dda1305681c978a618491d7d7f1ccaa699eaefc12",
+      "target_sha256": "997f742fccab9272e0cdb7b73fded1ae69bbefd711f01d2c6232e9dfe11348c6",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/nfc/llcp.h",
+      "base_blob": "23ae7a0112d37d6310eb95a96332c548a439ae93",
+      "target_blob": "23ae7a0112d37d6310eb95a96332c548a439ae93",
+      "base_sha256": "2a79d09faa02e537343f2c855f2fdd7676c8ec0e6236f92ccee4d39d8ad97d25",
+      "target_sha256": "2a79d09faa02e537343f2c855f2fdd7676c8ec0e6236f92ccee4d39d8ad97d25",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/nfc/llcp_commands.c",
+      "base_blob": "2d9e0925b1cc7e6072e3a5c8f0b73585ec22baba",
+      "target_blob": "80a00938c86965d0359680c43d56a3ff4667fa9e",
+      "base_sha256": "76812b3104706294962c3a9de7c49681db58e86724a332e197825fbfff25f114",
+      "target_sha256": "211d2105f95d88ee8ee93233b9e6bffa255dbe82737af18105e477b7d9dcbd5d",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/nfc/llcp_core.c",
+      "base_blob": "ee5043da0c8afb63123f4d5fb18639ef57ed0a02",
+      "target_blob": "74bf817007cf278328fc509677cb8bce381be281",
+      "base_sha256": "866a80ddfb4aa14e658a56a159237a4bf04c30de9aea61c2bfd68877a46d2094",
+      "target_sha256": "1ef747ba4e56032d89faf61ebf4d3c9139bf04f328581875b76a6de44eca4175",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/nfc/llcp_sock.c",
+      "base_blob": "0601ddb4304aa6fe97415e4662d8af1c5f81ff49",
+      "target_blob": "1e5ee4bcde684f6aab196be5d98b077102bfd202",
+      "base_sha256": "8f964ddbcf5562b1af6e0e930be156f569a5369d306a436f21ecef64a4b46ab5",
+      "target_sha256": "5b5a67dec04e9e5e47f174c217cfe30bd7fa973d8222d89bc545ca9603647b02",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/nfc/nci/core.c",
+      "base_blob": "93fa0250a551b19ef2967efd49765e5e0304dced",
+      "target_blob": "73e3a96470ace740d97b10c1b983af204dacec45",
+      "base_sha256": "a2a591c0492419601960efa4c996e971daee9629ce771de9c2f24892a8a98ae2",
+      "target_sha256": "4cd2987d79d078e24c49537bd86847219e90cb063bbf7f760b0a72221805c2c4",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/nfc/nci/hci.c",
+      "base_blob": "7f3b4fffb3d68a417970fd1810f4a19bbe9a2422",
+      "target_blob": "c03e8a0bd3bd641d1209dbf06f6e73b981244fa7",
+      "base_sha256": "3f5bccec27d5a39e965c66f314d717bc31fc82704cefb95025ab63cc8197445d",
+      "target_sha256": "7b2aef98d34ddc94ae87d4a12a06beae2bca19d5049ab8474958b378421ebd13",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/nfc/nci/uart.c",
+      "base_blob": "aab107727f186ee4cde33b644f96ed72cfedbed6",
+      "target_blob": "aa20e8603f3270fd8b63891ea1f5e35f067ede2c",
+      "base_sha256": "fbe970a3f32099cd4774c645736417c9e2a3eb696f7112c4c4f12feb510ad76d",
+      "target_sha256": "d48882b1b48a174c505110c9ce75d41b756bb090b39b0e463bf345f1070c6d39",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/nfc/netlink.c",
+      "base_blob": "3c599435c99e9c22b2565ffd87ee92f37feb95c4",
+      "target_blob": "224bdfa2dd0dc660060d165a97b413eb2ed3a50c",
+      "base_sha256": "c65a83137df0f010c0bab2efb21bf011cd0622e7d5993600b345fe917347bf03",
+      "target_sha256": "7547ef1cea74ee9f3d6f0f7670d61c52718ca9b3c45ffd963d69addaed5d0fe9",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/nfc/nfc.h",
+      "base_blob": "82c5dfdad10e248897d6cb849ddb9ba5ea86d84f",
+      "target_blob": "82c5dfdad10e248897d6cb849ddb9ba5ea86d84f",
+      "base_sha256": "2cdae905033b3cd4b801e5f4fc501e1c9f755d2ac4b1386e08de0565b999a3ef",
+      "target_sha256": "2cdae905033b3cd4b801e5f4fc501e1c9f755d2ac4b1386e08de0565b999a3ef",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    },
+    {
+      "path": "net/nfc/rawsock.c",
+      "base_blob": "028b4daafaf832acf178135c44efe190c4128afb",
+      "target_blob": "f7d7a599fade772bf8b91e602f6baeed1ed294a3",
+      "base_sha256": "22cc174476a758946416d0836da36d57cec66126d3412b2e5b9f7fb0ddfe3aa1",
+      "target_sha256": "7a8e60092013ee93122281a1e57c3112bbd20d878a2453d4528104be5c55103b",
+      "scope": "blob acreditado 029, revalidado localmente; nuevo cotejo de contrato no cubierto o contexto"
+    }
+  ],
+  "control_fuentes": {
+    "rutas_seleccionadas": 60,
+    "pareadas": 60,
+    "identicas": 17,
+    "modificadas": 43,
+    "blobs_verificados": 120,
+    "rutas_nuevas": 12,
+    "rutas_nuevas_identicas": 6,
+    "rutas_nuevas_modificadas": 6,
+    "blobs_nuevos": 24,
+    "rutas_comunes_revalidadas_localmente": 45,
+    "blobs_comunes_revalidados_localmente": 90,
+    "rutas_comunes_recuperadas_por_ausencia_local": 3,
+    "blobs_comunes_recuperados": 6,
+    "consultas_fallidas": [
+      "Primer intento de persistencia local del conjunto nuevo superó límite del argumento; recuperación por fichero y comprobación Git SHA-1/SHA-256; no quedó material sin recuperar. Consulta de metadatos de dos archivos resuelta mediante fetch_file."
+    ],
+    "contratos_nuevos": 18
+  },
+  "inventarios_de_directorios": [
+    {
+      "ruta": "net/6lowpan",
+      "entradas_base": 22,
+      "entradas_destino": 22,
+      "metodo": "Inventario directo de cada revisión, sin paginación necesaria (menos de 1000 entradas).",
+      "sha_por_entrada": [
+        {
+          "path": "net/6lowpan/6lowpan_i.h",
+          "base": "01853cec0209ef5d0cf66f558e0e3fca0fef09d0",
+          "destino": "07f11d4dde6edf59900e61e0a09f7df1b892779b",
+          "tipo": "file"
+        },
+        {
+          "path": "net/6lowpan/Kconfig",
+          "base": "d8fc459492b0dd2903f77406ffbaceced3be2dcb",
+          "destino": "d8fc459492b0dd2903f77406ffbaceced3be2dcb",
+          "tipo": "file"
+        },
+        {
+          "path": "net/6lowpan/Makefile",
+          "base": "2247b96dbc7504a57c8c48b1df9d69564f6f45bd",
+          "destino": "2247b96dbc7504a57c8c48b1df9d69564f6f45bd",
+          "tipo": "file"
+        },
+        {
+          "path": "net/6lowpan/core.c",
+          "base": "850d4a185f55f87f70a5e0a5112d1ab20d3eb070",
+          "destino": "748103d37e311cbcedb325fb102898788cbe4712",
+          "tipo": "file"
+        },
+        {
+          "path": "net/6lowpan/debugfs.c",
+          "base": "600b9563bfc534a7a1b71c56e5abeda77336a7c8",
+          "destino": "600b9563bfc534a7a1b71c56e5abeda77336a7c8",
+          "tipo": "file"
+        },
+        {
+          "path": "net/6lowpan/iphc.c",
+          "base": "37eaff3f7b6940b73924c38c360adf482d6cceab",
+          "destino": "37eaff3f7b6940b73924c38c360adf482d6cceab",
+          "tipo": "file"
+        },
+        {
+          "path": "net/6lowpan/ndisc.c",
+          "base": "868d28583c0aec5481b0606f2347ef3818e05c0b",
+          "destino": "868d28583c0aec5481b0606f2347ef3818e05c0b",
+          "tipo": "file"
+        },
+        {
+          "path": "net/6lowpan/nhc.c",
+          "base": "a4dde85664f2f8ec52a403a94f85422dccf63367",
+          "destino": "a4dde85664f2f8ec52a403a94f85422dccf63367",
+          "tipo": "file"
+        },
+        {
+          "path": "net/6lowpan/nhc.h",
+          "base": "ab7b4977c32be41d2797797316184db589417fda",
+          "destino": "c995029696d0ecf2283f9dbf9a428cb0ea21b32c",
+          "tipo": "file"
+        },
+        {
+          "path": "net/6lowpan/nhc_dest.c",
+          "base": "0cbcc7806469d965cdec8b78b07d23205f4ea416",
+          "destino": "0cbcc7806469d965cdec8b78b07d23205f4ea416",
+          "tipo": "file"
+        },
+        {
+          "path": "net/6lowpan/nhc_fragment.c",
+          "base": "9414552df0ace72be9603d0cd1a164f43d56fdbd",
+          "destino": "9414552df0ace72be9603d0cd1a164f43d56fdbd",
+          "tipo": "file"
+        },
+        {
+          "path": "net/6lowpan/nhc_ghc_ext_dest.c",
+          "base": "e4745ddd10a86a96516fb3582144a294f21a8db6",
+          "destino": "e4745ddd10a86a96516fb3582144a294f21a8db6",
+          "tipo": "file"
+        },
+        {
+          "path": "net/6lowpan/nhc_ghc_ext_frag.c",
+          "base": "220e5abfa946060391e62914a9480216b5316dac",
+          "destino": "220e5abfa946060391e62914a9480216b5316dac",
+          "tipo": "file"
+        },
+        {
+          "path": "net/6lowpan/nhc_ghc_ext_hop.c",
+          "base": "9b0de4da7379497ea1a4168628079b456a52a1ba",
+          "destino": "9b0de4da7379497ea1a4168628079b456a52a1ba",
+          "tipo": "file"
+        },
+        {
+          "path": "net/6lowpan/nhc_ghc_ext_route.c",
+          "base": "3e86faec59c919a0f16c87204cddf35c09431862",
+          "destino": "3e86faec59c919a0f16c87204cddf35c09431862",
+          "tipo": "file"
+        },
+        {
+          "path": "net/6lowpan/nhc_ghc_icmpv6.c",
+          "base": "1634f3eb0be801b0a195b17ca3b53ce56ffbafc0",
+          "destino": "1634f3eb0be801b0a195b17ca3b53ce56ffbafc0",
+          "tipo": "file"
+        },
+        {
+          "path": "net/6lowpan/nhc_ghc_udp.c",
+          "base": "4ac4813b77ad434056582572f87e76a6b23b90f3",
+          "destino": "4ac4813b77ad434056582572f87e76a6b23b90f3",
+          "tipo": "file"
+        },
+        {
+          "path": "net/6lowpan/nhc_hop.c",
+          "base": "182087dfd09d0e7700990676751cd4af115c081c",
+          "destino": "182087dfd09d0e7700990676751cd4af115c081c",
+          "tipo": "file"
+        },
+        {
+          "path": "net/6lowpan/nhc_ipv6.c",
+          "base": "20242360b1d4dc1beb55deb5aa490ab43c4e8c72",
+          "destino": "20242360b1d4dc1beb55deb5aa490ab43c4e8c72",
+          "tipo": "file"
+        },
+        {
+          "path": "net/6lowpan/nhc_mobility.c",
+          "base": "1c31d872c804c867ffae7cb0814400946acb5be2",
+          "destino": "1c31d872c804c867ffae7cb0814400946acb5be2",
+          "tipo": "file"
+        },
+        {
+          "path": "net/6lowpan/nhc_routing.c",
+          "base": "dae03ebf702136579d449b5bedb7c7fe641667ea",
+          "destino": "dae03ebf702136579d449b5bedb7c7fe641667ea",
+          "tipo": "file"
+        },
+        {
+          "path": "net/6lowpan/nhc_udp.c",
+          "base": "0a506c77283dded62c7b316ef0430313f596b0a8",
+          "destino": "ed4227e6db7442d19728ab91f21dac43a634d3c6",
+          "tipo": "file"
+        }
+      ]
+    },
+    {
+      "ruta": "net/ieee802154/6lowpan",
+      "entradas_base": 7,
+      "entradas_destino": 7,
+      "metodo": "Inventario directo de cada revisión, sin paginación necesaria (menos de 1000 entradas).",
+      "sha_por_entrada": [
+        {
+          "path": "net/ieee802154/6lowpan/6lowpan_i.h",
+          "base": "44a7e16bf3b5e14c03b99a806145203fc2a4af01",
+          "destino": "44a7e16bf3b5e14c03b99a806145203fc2a4af01",
+          "tipo": "file"
+        },
+        {
+          "path": "net/ieee802154/6lowpan/Kconfig",
+          "base": "e808e4db26782ef1d6fbc5ccdf516dd00d08c515",
+          "destino": "e808e4db26782ef1d6fbc5ccdf516dd00d08c515",
+          "tipo": "file"
+        },
+        {
+          "path": "net/ieee802154/6lowpan/Makefile",
+          "base": "f11d6376a89166be91887bec59b7b7381bebc754",
+          "destino": "f11d6376a89166be91887bec59b7b7381bebc754",
+          "tipo": "file"
+        },
+        {
+          "path": "net/ieee802154/6lowpan/core.c",
+          "base": "6a8d6852cb93057305a1a6c5398a3c072bde9f0f",
+          "destino": "6a8d6852cb93057305a1a6c5398a3c072bde9f0f",
+          "tipo": "file"
+        },
+        {
+          "path": "net/ieee802154/6lowpan/reassembly.c",
+          "base": "ddb6a5817d098eda6b22d802b5f59604b2145ff2",
+          "destino": "4edd307000c88eeb9de83c0d6853f44b72810ebf",
+          "tipo": "file"
+        },
+        {
+          "path": "net/ieee802154/6lowpan/rx.c",
+          "base": "517e6493f5d14f4d6187d9b7746370e06894a4a6",
+          "destino": "517e6493f5d14f4d6187d9b7746370e06894a4a6",
+          "tipo": "file"
+        },
+        {
+          "path": "net/ieee802154/6lowpan/tx.c",
+          "base": "4df76ff50699ede5c187c9cca6f0cc10b19d2123",
+          "destino": "4df76ff50699ede5c187c9cca6f0cc10b19d2123",
+          "tipo": "file"
+        }
+      ]
+    },
+    {
+      "ruta": "net/bluetooth",
+      "entradas_base": 44,
+      "entradas_destino": 44,
+      "metodo": "Inventario ya fijado en lote 029; reutilizado para las mismas revisiones sin nueva consulta.",
+      "sha_por_entrada": [
+        {
+          "path": "net/bluetooth/6lowpan.c",
+          "base": "9515b82cda688ddfcb7f06d8267cb2f573935369",
+          "destino": "28e45ddfac5e3fdd3107c2c48025da020b487214",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/Kconfig",
+          "base": "86618afb855d3477403908ac6dc782147a3e6c41",
+          "destino": "1cda01614efec4ab53aa1e3cc0dfab19e9ddb813",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/Makefile",
+          "base": "a7eede7616d85623f5f09dedde769f29f251580c",
+          "destino": "b78ad98864d4f6083b4a8cff110ff9cccbbb4ef3",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/af_bluetooth.c",
+          "base": "6a72ddcd3d70429fe1399e046bb5644f2f7e38b8",
+          "destino": "411d66f24393dd493de4250332aaadc6d94ddd3a",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/aosp.c",
+          "base": "59025771af53ac86a35d9a365cffbd9fa5afe15f",
+          "destino": "59025771af53ac86a35d9a365cffbd9fa5afe15f",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/aosp.h",
+          "base": "2fd8886d51b26a9fbffa09a626c5cad501e8b781",
+          "destino": "2fd8886d51b26a9fbffa09a626c5cad501e8b781",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/bnep",
+          "base": "598e79c960408544d735a1dce44a7d8860420054",
+          "destino": "4c853e77986c1498acf1efc9d5b68b2d592d8375",
+          "tipo": "dir"
+        },
+        {
+          "path": "net/bluetooth/cmtp",
+          "base": "aef6b78c929fc3abc6b077cdc6b273d7a355f67e",
+          "destino": null,
+          "tipo": "dir"
+        },
+        {
+          "path": "net/bluetooth/coredump.c",
+          "base": "b15971ad78a8f0143bca9f22e614f9cd6f83b6bc",
+          "destino": "71fc8dab40047b25feddd5d4dfafbcef0dd178f0",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/ecdh_helper.c",
+          "base": "0efc93fdae8a4b275a702efcbc954312f652cb2d",
+          "destino": "1938e5559d886d301450b56015ac213b9bfb346f",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/ecdh_helper.h",
+          "base": "830723971cf831057816145c19aaeb804de4aef7",
+          "destino": "9d787d3c87974be38e5c59bc8ad03c8f47f71797",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/eir.c",
+          "base": "ee0136bfae40b5cda59a37dd7624e9fd308b3caf",
+          "destino": "ee0136bfae40b5cda59a37dd7624e9fd308b3caf",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/eir.h",
+          "base": "9372db83f912fae1e797fce043216ecfa789a113",
+          "destino": "9372db83f912fae1e797fce043216ecfa789a113",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/hci_codec.c",
+          "base": "7a7e813dcdda58f46a89a4806b09843b030502e5",
+          "destino": "7a7e813dcdda58f46a89a4806b09843b030502e5",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/hci_codec.h",
+          "base": "a2751930f1235e23f5b2c18061cc4a9aaa14a433",
+          "destino": "a2751930f1235e23f5b2c18061cc4a9aaa14a433",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/hci_conn.c",
+          "base": "29e13da009505add58f2c4bcd1dcdfd60b34a274",
+          "destino": "54ef17b0764a0b4f8aad64cab6e03909d25bf47a",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/hci_core.c",
+          "base": "54a8942a022ecc78928402fd1c506ea64638b0a9",
+          "destino": "ac18c32de4ed19aa31867dd53fcb60be40a8df0a",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/hci_debugfs.c",
+          "base": "807c9e0e212c9f0763104da793f305c4510706d8",
+          "destino": "1af68bfc2257ade1656cf48ddbe201f70e62c961",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/hci_debugfs.h",
+          "base": "9a8a7c93bb12a379d6b7b13f96f8fbabfe35a72e",
+          "destino": "92365cbc922a527afcdb28612ee2571d0c9950cf",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/hci_drv.c",
+          "base": "3dd2d8a006b9e60c861e395de838f484a5345533",
+          "destino": "3dd2d8a006b9e60c861e395de838f484a5345533",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/hci_event.c",
+          "base": "797b86f57c6db9ce714fd668773ec2ef239b1a9e",
+          "destino": "0b6473b1613b012ef1e1820458534f4d1992d92e",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/hci_h4.c",
+          "base": null,
+          "destino": "ae0224b36acebc54fb1b57f44880fc1ab84e52e2",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/hci_sock.c",
+          "base": "42e9d9101f617f9d9c69741709e6d23a4ac7f673",
+          "destino": "81068b585764e8a6d55e82eb7d034b7afec28b15",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/hci_sync.c",
+          "base": "ba5add3292e3366db8b6be9e5ad4b087d8246c33",
+          "destino": "ad37a4a304cbec539d24e7afff24e5240c4f890b",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/hci_sysfs.c",
+          "base": "c2065abf753e08792f0ab360e368b903b71ba80f",
+          "destino": "c2065abf753e08792f0ab360e368b903b71ba80f",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/hidp",
+          "base": "80b6a40d9de576c6d8c83213c55947d30be6479b",
+          "destino": "6fc9f660d346ae63c469cc7cb6062a102715a4e6",
+          "tipo": "dir"
+        },
+        {
+          "path": "net/bluetooth/iso.c",
+          "base": "228b3821d1d50d3d9d1daa9368b812d7afbdd2cd",
+          "destino": "06f1e7ba2cb1b422cd85679db2e2f124a420e462",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/l2cap_core.c",
+          "base": "eef49a65084b4db028700a1dbe3124a9e1f58ec6",
+          "destino": "94bf24f103bc92bb7b9a2472e48b4bef6a926d5d",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/l2cap_sock.c",
+          "base": "39580db38fec4642628115926abd732481631810",
+          "destino": "cb353703103003763d517d6dfc8cfa53d6e737a7",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/leds.c",
+          "base": "6e349704efe4713b30a32466081a43799bf9ddcb",
+          "destino": "6e349704efe4713b30a32466081a43799bf9ddcb",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/leds.h",
+          "base": "bb5e0920443635b593ec9eb068f6057966b3d0b6",
+          "destino": "bb5e0920443635b593ec9eb068f6057966b3d0b6",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/lib.c",
+          "base": "305044a8447833cd57d318ece6487ee838ee0c01",
+          "destino": "cea21a4c49a0255146def6f49bb5d36d1b4fd368",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/mgmt.c",
+          "base": "b16b70a3cab61ded4b36deff42e88cd88eb0ca33",
+          "destino": "2237f5063acaec433087821dcaeeb76a537a8fd5",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/mgmt_config.c",
+          "base": "c4063d200c0a6e473e8a769289c1d546ccd3fc4a",
+          "destino": "1ed6a07abad04684f136463645f0e27e82cbd789",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/mgmt_config.h",
+          "base": "a4965f1078915889bfd8d673fbb3b66687356550",
+          "destino": "a4965f1078915889bfd8d673fbb3b66687356550",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/mgmt_util.c",
+          "base": "aa7b5585cb268b8d18626c6c38333198c16a28ef",
+          "destino": "d502e6b933e8116547379b55eb129cd4ad936701",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/mgmt_util.h",
+          "base": "bcba8c9d895285751dc6a532c35d5b967f938188",
+          "destino": "20810cf06e81557705bc2bc7e25e2807451e04b0",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/msft.c",
+          "base": "1407225ac752002e7b7342b518aaf8d5567d290b",
+          "destino": "db7b40ab5fc16415aaa70ea2be50a286d154403a",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/msft.h",
+          "base": "fe538e9c91c0194db03c0dd32e664a4cd20d5d98",
+          "destino": "fe538e9c91c0194db03c0dd32e664a4cd20d5d98",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/rfcomm",
+          "base": "53f213faa69b07149a342c6ff1d4e07a2ca8cff6",
+          "destino": "b8328784d1e1dae56d946415dd4c99e7c33dd738",
+          "tipo": "dir"
+        },
+        {
+          "path": "net/bluetooth/sco.c",
+          "base": "40386023c4cfc9c23db411cfb9a6ebfb3e53cc34",
+          "destino": "8be48ca9f4c5b60b98a1422209abe3939f6a3eae",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/selftest.c",
+          "base": "6abf70c14f5988015ddedd5e3bd49615a6bfc5df",
+          "destino": "cdfc40e0016b4eb40f0cdd8e1ca132d1cdf1a44a",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/selftest.h",
+          "base": "2aa0a346a913e564417a0e0e776f138171e8bac7",
+          "destino": "34d684ee84fda3d46184c1cb6236efaa337bb114",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/smp.c",
+          "base": "e4cdbb7df16a7507a71f41f633f3bae70b8d6a00",
+          "destino": "0d7eedcca13b6fa4108c5dd597e73b9b1201b171",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/smp.h",
+          "base": "c5da53dfab04f2339f854c7797e79337ae23bd5f",
+          "destino": "c86c4638900782c30cb4194b9d83bedef7cb65bc",
+          "tipo": "file"
+        }
+      ]
+    },
+    {
+      "ruta": "net/nfc",
+      "entradas_base": 17,
+      "entradas_destino": 17,
+      "metodo": "Inventario ya fijado en lote 029; reutilizado para las mismas revisiones sin nueva consulta.",
+      "sha_por_entrada": [
+        {
+          "path": "net/nfc/Kconfig",
+          "base": "466a0279b93e1373e4a442fa5c748a1eac5a0379",
+          "destino": "466a0279b93e1373e4a442fa5c748a1eac5a0379",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/Makefile",
+          "base": "2ffc69b473fc252214765d4d24cd441cf498ea27",
+          "destino": "2ffc69b473fc252214765d4d24cd441cf498ea27",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/af_nfc.c",
+          "base": "dda323e0a4730b2eca2a7c5516ee01eb1cdd7c6e",
+          "destino": "dda323e0a4730b2eca2a7c5516ee01eb1cdd7c6e",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/core.c",
+          "base": "1d6961c090fb9a9a6bbba76d9639af34ed5ba6e6",
+          "destino": "f521669293f05fca19df31887e0c616571d85ff7",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/digital.h",
+          "base": "c33b2f7e1072115b2a4666705fadbaf98338ba9f",
+          "destino": "c33b2f7e1072115b2a4666705fadbaf98338ba9f",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/digital_core.c",
+          "base": "b1802125322437d8ff31e566c811ffbe66d44b87",
+          "destino": "18236221d898820b50dea8b9c8ba4ca4e532b584",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/digital_dep.c",
+          "base": "968547c306a5d81a4e1881d911905c5c493f0d20",
+          "destino": "968547c306a5d81a4e1881d911905c5c493f0d20",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/digital_technology.c",
+          "base": "3c2d225d694a5976c899a16ace421a2388bb1009",
+          "destino": "ae6487c10a25467730c733b5929d538a068d927a",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/hci",
+          "base": "c8fd003fbab45301f55eaa8b094c202709758756",
+          "destino": "a7f4e2bb8906446513f3dbe0318fd22ec44de010",
+          "tipo": "dir"
+        },
+        {
+          "path": "net/nfc/llcp.h",
+          "base": "23ae7a0112d37d6310eb95a96332c548a439ae93",
+          "destino": "23ae7a0112d37d6310eb95a96332c548a439ae93",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/llcp_commands.c",
+          "base": "2d9e0925b1cc7e6072e3a5c8f0b73585ec22baba",
+          "destino": "80a00938c86965d0359680c43d56a3ff4667fa9e",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/llcp_core.c",
+          "base": "ee5043da0c8afb63123f4d5fb18639ef57ed0a02",
+          "destino": "74bf817007cf278328fc509677cb8bce381be281",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/llcp_sock.c",
+          "base": "0601ddb4304aa6fe97415e4662d8af1c5f81ff49",
+          "destino": "1e5ee4bcde684f6aab196be5d98b077102bfd202",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/nci",
+          "base": "d6f8dd49c1d658a410f4c1b8d155bb1670e251fd",
+          "destino": "91685b43abf2d2e0758aa9fd45002c2bca5d6d14",
+          "tipo": "dir"
+        },
+        {
+          "path": "net/nfc/netlink.c",
+          "base": "3c599435c99e9c22b2565ffd87ee92f37feb95c4",
+          "destino": "224bdfa2dd0dc660060d165a97b413eb2ed3a50c",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/nfc.h",
+          "base": "82c5dfdad10e248897d6cb849ddb9ba5ea86d84f",
+          "destino": "82c5dfdad10e248897d6cb849ddb9ba5ea86d84f",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/rawsock.c",
+          "base": "028b4daafaf832acf178135c44efe190c4128afb",
+          "destino": "f7d7a599fade772bf8b91e602f6baeed1ed294a3",
+          "tipo": "file"
+        }
+      ]
+    },
+    {
+      "ruta": "net/nfc/nci",
+      "entradas_base": 10,
+      "entradas_destino": 10,
+      "metodo": "Inventario ya fijado en lote 029; reutilizado para las mismas revisiones sin nueva consulta.",
+      "sha_por_entrada": [
+        {
+          "path": "net/nfc/nci/Kconfig",
+          "base": "ff1f295fef5a8cd0e3ce9da40a4081a980198802",
+          "destino": "ff1f295fef5a8cd0e3ce9da40a4081a980198802",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/nci/Makefile",
+          "base": "c3362c499281efc5e473429ca4af12d6607de964",
+          "destino": "c3362c499281efc5e473429ca4af12d6607de964",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/nci/core.c",
+          "base": "93fa0250a551b19ef2967efd49765e5e0304dced",
+          "destino": "73e3a96470ace740d97b10c1b983af204dacec45",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/nci/data.c",
+          "base": "4253edea5c8dbd2ad2adfa956b95f4962574a9e3",
+          "destino": "4253edea5c8dbd2ad2adfa956b95f4962574a9e3",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/nci/hci.c",
+          "base": "7f3b4fffb3d68a417970fd1810f4a19bbe9a2422",
+          "destino": "c03e8a0bd3bd641d1209dbf06f6e73b981244fa7",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/nci/lib.c",
+          "base": "473323f8067b7cacf95d48034251522c7a480132",
+          "destino": "473323f8067b7cacf95d48034251522c7a480132",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/nci/ntf.c",
+          "base": "f5c9a8ab7ec100e95f5be91f2d3957753008398d",
+          "destino": "f5c9a8ab7ec100e95f5be91f2d3957753008398d",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/nci/rsp.c",
+          "base": "b0ab4f5acbce8807d96faab6626e32de2306a274",
+          "destino": "b0ab4f5acbce8807d96faab6626e32de2306a274",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/nci/spi.c",
+          "base": "6a93533c480e656914d83278068ebf10b4189b24",
+          "destino": "6a93533c480e656914d83278068ebf10b4189b24",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/nci/uart.c",
+          "base": "aab107727f186ee4cde33b644f96ed72cfedbed6",
+          "destino": "aa20e8603f3270fd8b63891ea1f5e35f067ede2c",
+          "tipo": "file"
+        }
+      ]
+    },
+    {
+      "ruta": "net/nfc/hci",
+      "entradas_base": 10,
+      "entradas_destino": 10,
+      "metodo": "Inventario ya fijado en lote 029; reutilizado para las mismas revisiones sin nueva consulta.",
+      "sha_por_entrada": [
+        {
+          "path": "net/nfc/hci/Kconfig",
+          "base": "9500b8a27475e5b907909de6b0de9c9624c250eb",
+          "destino": "9500b8a27475e5b907909de6b0de9c9624c250eb",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/hci/Makefile",
+          "base": "5a0aaae6fc3a4b129b4badd64049155b9c132682",
+          "destino": "5a0aaae6fc3a4b129b4badd64049155b9c132682",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/hci/command.c",
+          "base": "af6bacb3ba9866b1de62afcde3b8c3cf9bfe524a",
+          "destino": "af6bacb3ba9866b1de62afcde3b8c3cf9bfe524a",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/hci/core.c",
+          "base": "a8418528ca2b8bddbaf8d31e65d30cbe0aa1a36c",
+          "destino": "ba6f0310ffd7cd747d93de25994c3128da469a82",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/hci/hci.h",
+          "base": "a59c96fcfa5d1864377a91b7d0b496e528a11bc9",
+          "destino": "a59c96fcfa5d1864377a91b7d0b496e528a11bc9",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/hci/hcp.c",
+          "base": "4902f5064098168d07076dc7db1502a051f1c722",
+          "destino": "4d19c697d6ec6b908b0563b8c5e00b6b3d4c2821",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/hci/llc.c",
+          "base": "e6cf4eb06b46c7a4c10c4b01e2bb7d6913727102",
+          "destino": "51dfa0d5dfa2ed451e4fecb7b4b5eb78ac5be673",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/hci/llc.h",
+          "base": "09914608ec43e36d804ee0211070dfab2a0dc16b",
+          "destino": "09914608ec43e36d804ee0211070dfab2a0dc16b",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/hci/llc_nop.c",
+          "base": "a58716f16954d3b612a5d98788b64fa749680a6f",
+          "destino": "f9c826a138e5f2d4e5233f2de4df94c5a8fd80d5",
+          "tipo": "file"
+        },
+        {
+          "path": "net/nfc/hci/llc_shdlc.c",
+          "base": "08c8aa1530d8a09d9213aef326ca797372586053",
+          "destino": "6819695d993c3a776d620b6abcecb8cd5d51f315",
+          "tipo": "file"
+        }
+      ]
+    },
+    {
+      "ruta": "include/net/nfc",
+      "entradas_base": 6,
+      "entradas_destino": 6,
+      "metodo": "Inventario ya fijado en lote 029; reutilizado para las mismas revisiones sin nueva consulta.",
+      "sha_por_entrada": [
+        {
+          "path": "include/net/nfc/digital.h",
+          "base": "bb3e8fdc06929b2bc88002c16e29d3c8bb69c6dd",
+          "destino": "bb3e8fdc06929b2bc88002c16e29d3c8bb69c6dd",
+          "tipo": "file"
+        },
+        {
+          "path": "include/net/nfc/hci.h",
+          "base": "86ed63e5d5334a4f8105fa3cb95d54469d8a07d8",
+          "destino": "86ed63e5d5334a4f8105fa3cb95d54469d8a07d8",
+          "tipo": "file"
+        },
+        {
+          "path": "include/net/nfc/llc.h",
+          "base": "1f699cb178ca4efd927e36c4527a55ff1ef1c731",
+          "destino": "1f699cb178ca4efd927e36c4527a55ff1ef1c731",
+          "tipo": "file"
+        },
+        {
+          "path": "include/net/nfc/nci.h",
+          "base": "09efcaed7c3f65b9b8cc13e96fadddabd21668ae",
+          "destino": "09efcaed7c3f65b9b8cc13e96fadddabd21668ae",
+          "tipo": "file"
+        },
+        {
+          "path": "include/net/nfc/nci_core.h",
+          "base": "664d5058e66e0140d57b16325b76e6ba36ad7e73",
+          "destino": "664d5058e66e0140d57b16325b76e6ba36ad7e73",
+          "tipo": "file"
+        },
+        {
+          "path": "include/net/nfc/nfc.h",
+          "base": "bcafab5c53e51a4a7efd6b58f5ace664ac0967d4",
+          "destino": "bcafab5c53e51a4a7efd6b58f5ace664ac0967d4",
+          "tipo": "file"
+        }
+      ]
+    },
+    {
+      "ruta": "net/bluetooth/bnep",
+      "entradas_base": 6,
+      "entradas_destino": 6,
+      "metodo": "Inventario ya fijado en lote 029; reutilizado para las mismas revisiones sin nueva consulta.",
+      "sha_por_entrada": [
+        {
+          "path": "net/bluetooth/bnep/Kconfig",
+          "base": "f8087e2d2c00e9869b0b4367d0ceaea8dd4328c6",
+          "destino": "f8087e2d2c00e9869b0b4367d0ceaea8dd4328c6",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/bnep/Makefile",
+          "base": "8af9d56bb0125a9b6022b65fed1cf603c4e2a8bf",
+          "destino": "f42015cc324515cace92026f8e3c61376f7c6020",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/bnep/bnep.h",
+          "base": "9680473ed7efa0da9eaebb4a0e98e1892bf29dd1",
+          "destino": "9680473ed7efa0da9eaebb4a0e98e1892bf29dd1",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/bnep/core.c",
+          "base": "e93c79982abcc825a728e28623f02cc083a8c34c",
+          "destino": "ad24d2486665a9970770b9deb32311c78c65bef9",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/bnep/netdev.c",
+          "base": "5d9d851db926f4d65c2b7b814cf3de3707c273d6",
+          "destino": "b451ef457741f2fd5e8af11237651d73de9acd77",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/bnep/sock.c",
+          "base": "00d47bcf4d7dce5abb6b43d81b6985061372d532",
+          "destino": "f3fe818d0e4ced6ae61939a2a9d87b1148f3603e",
+          "tipo": "file"
+        }
+      ]
+    },
+    {
+      "ruta": "net/bluetooth/hidp",
+      "entradas_base": 5,
+      "entradas_destino": 5,
+      "metodo": "Inventario ya fijado en lote 029; reutilizado para las mismas revisiones sin nueva consulta.",
+      "sha_por_entrada": [
+        {
+          "path": "net/bluetooth/hidp/Kconfig",
+          "base": "ba52c7296f18f038f82bf5dd781e20cc21962059",
+          "destino": "ba52c7296f18f038f82bf5dd781e20cc21962059",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/hidp/Makefile",
+          "base": "f41b0aa02b235e284c57380756b2f19615cdbcb0",
+          "destino": "53e139e41bdc11026a08652073258f2e7e55fb7f",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/hidp/core.c",
+          "base": "4c32191ec83028feeeb21512e674a58e31f14d16",
+          "destino": "f5bdf9f1ca6381abdd027a5c534926d8fbf07789",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/hidp/hidp.h",
+          "base": "6ef88d0a19194d000744bd8550e3217e7b702bbb",
+          "destino": "959b745bb770c6da241babb509d7f5cc2fcac533",
+          "tipo": "file"
+        },
+        {
+          "path": "net/bluetooth/hidp/sock.c",
+          "base": "c93aaeb3a3fadb91b63f5aab55af566e16ed221d",
+          "destino": "b75bea3cf4226bad8cc9390c29121921891e2775",
+          "tipo": "file"
+        }
+      ]
+    }
+  ],
+  "contratos": [
+    {
+      "id": "L031-A",
+      "descripcion": "BNEP: disponibilidad y despacho de control",
+      "estado": "equivalencia-localizada",
+      "fuentes": [
+        "net/bluetooth/bnep/bnep.h",
+        "net/bluetooth/bnep/core.c",
+        "net/bluetooth/bnep/netdev.c",
+        "net/bluetooth/bnep/sock.c",
+        "net/bluetooth/af_bluetooth.c",
+        "net/bluetooth/Kconfig"
+      ],
+      "ficha": "bluetooth-bnep-hidp.md"
+    },
+    {
+      "id": "L031-B",
+      "descripcion": "BNEP: alta/baja, autoridad y resultado de copia",
+      "estado": "equivalencia-localizada",
+      "fuentes": [
+        "net/bluetooth/bnep/sock.c",
+        "net/bluetooth/bnep/core.c",
+        "net/bluetooth/bnep/bnep.h"
+      ],
+      "ficha": "bluetooth-bnep-hidp.md"
+    },
+    {
+      "id": "L031-C",
+      "descripcion": "BNEP: enumeración, diagnóstico y compat",
+      "estado": "equivalencia-localizada",
+      "fuentes": [
+        "net/bluetooth/bnep/bnep.h",
+        "net/bluetooth/bnep/sock.c",
+        "net/bluetooth/bnep/core.c"
+      ],
+      "ficha": "bluetooth-bnep-hidp.md"
+    },
+    {
+      "id": "L031-D",
+      "descripcion": "HIDP: creación, admisión y compat",
+      "estado": "equivalencia-localizada",
+      "fuentes": [
+        "net/bluetooth/hidp/hidp.h",
+        "net/bluetooth/hidp/sock.c",
+        "net/bluetooth/hidp/core.c",
+        "net/bluetooth/l2cap_core.c"
+      ],
+      "ficha": "bluetooth-bnep-hidp.md"
+    },
+    {
+      "id": "L031-E",
+      "descripcion": "HIDP: apropiación única de la referencia L2CAP al retirar",
+      "estado": "cambio-de-ciclo-de-vida-confirmado",
+      "fuentes": [
+        "net/bluetooth/hidp/core.c",
+        "net/bluetooth/hidp/hidp.h",
+        "net/bluetooth/l2cap_core.c",
+        "include/net/bluetooth/l2cap.h"
+      ],
+      "ficha": "bluetooth-bnep-hidp.md"
+    },
+    {
+      "id": "L031-F",
+      "descripcion": "HIDP: desconexión lógica frente a orden al par",
+      "estado": "cambio-de-delegacion-confirmado",
+      "fuentes": [
+        "net/bluetooth/hidp/core.c",
+        "net/bluetooth/hidp/sock.c",
+        "net/bluetooth/l2cap_core.c"
+      ],
+      "ficha": "bluetooth-bnep-hidp.md"
+    },
+    {
+      "id": "L031-G",
+      "descripcion": "BNEP/HIDP: compilación y asignación del objeto",
+      "estado": "diferencia-localizada-de-compilacion-y-asignacion",
+      "fuentes": [
+        "net/bluetooth/bnep/Makefile",
+        "net/bluetooth/hidp/Makefile",
+        "net/bluetooth/hidp/core.c",
+        "include/linux/slab.h"
+      ],
+      "ficha": "bluetooth-bnep-hidp.md"
+    },
+    {
+      "id": "L031-H",
+      "descripcion": "Recepción Bluetooth: descarte y propiedad del skb",
+      "estado": "cambio-de-propiedad-confirmado",
+      "fuentes": [
+        "net/bluetooth/6lowpan.c",
+        "net/6lowpan/iphc.c",
+        "include/net/6lowpan.h"
+      ],
+      "ficha": "bluetooth-6lowpan.md"
+    },
+    {
+      "id": "L031-I",
+      "descripcion": "Callback L2CAP: retorno de propiedad frente a entrega IPv6",
+      "estado": "cambio-de-retorno-y-propiedad-confirmado",
+      "fuentes": [
+        "net/bluetooth/6lowpan.c",
+        "net/bluetooth/l2cap_core.c",
+        "include/net/bluetooth/l2cap.h"
+      ],
+      "ficha": "bluetooth-6lowpan.md"
+    },
+    {
+      "id": "L031-J",
+      "descripcion": "Cierre de canal: orden de bloqueos y referencia",
+      "estado": "cambio-de-sincronizacion-confirmado",
+      "fuentes": [
+        "net/bluetooth/6lowpan.c",
+        "net/bluetooth/l2cap_core.c",
+        "include/net/bluetooth/l2cap.h"
+      ],
+      "ficha": "bluetooth-6lowpan.md"
+    },
+    {
+      "id": "L031-K",
+      "descripcion": "Control debugfs y apagado de listener",
+      "estado": "cambio-de-limpieza-y-observacion-confirmado",
+      "fuentes": [
+        "net/bluetooth/6lowpan.c",
+        "net/bluetooth/l2cap_core.c",
+        "net/bluetooth/Kconfig",
+        "net/bluetooth/Makefile"
+      ],
+      "ficha": "bluetooth-6lowpan.md"
+    },
+    {
+      "id": "L031-L",
+      "descripcion": "Identificación de interfaz y notificación IPv6",
+      "estado": "cambio-de-admision-confirmado",
+      "fuentes": [
+        "net/6lowpan/6lowpan_i.h",
+        "net/6lowpan/core.c",
+        "include/net/6lowpan.h",
+        "Documentation/networking/6lowpan.rst",
+        "net/ieee802154/6lowpan/core.c"
+      ],
+      "ficha": "red-6lowpan-proveedores.md"
+    },
+    {
+      "id": "L031-M",
+      "descripcion": "NHC UDP: reconstrucción de longitud corta",
+      "estado": "equivalencia-localizada-con-diagnostico-adicional",
+      "fuentes": [
+        "net/6lowpan/nhc_udp.c",
+        "net/6lowpan/nhc.h",
+        "include/linux/udp.h",
+        "include/net/udp.h",
+        "include/uapi/linux/udp.h"
+      ],
+      "ficha": "red-6lowpan-proveedores.md"
+    },
+    {
+      "id": "L031-N",
+      "descripcion": "Fragmentos IEEE802154: cotas antes de insertar",
+      "estado": "cambio-de-validacion-confirmado",
+      "fuentes": [
+        "net/ieee802154/6lowpan/reassembly.c",
+        "net/ieee802154/6lowpan/core.c",
+        "include/net/6lowpan.h"
+      ],
+      "ficha": "red-6lowpan-proveedores.md"
+    },
+    {
+      "id": "L031-O",
+      "descripcion": "HCI/HCP y LLC: asignaciones de proveedores",
+      "estado": "equivalencia-localizada-de-asignacion",
+      "fuentes": [
+        "net/nfc/hci/core.c",
+        "net/nfc/hci/hcp.c",
+        "net/nfc/hci/llc.c",
+        "net/nfc/hci/llc_nop.c",
+        "net/nfc/hci/llc_shdlc.c",
+        "include/net/nfc/hci.h",
+        "include/net/nfc/llc.h",
+        "include/linux/slab.h"
+      ],
+      "ficha": "nfc-proveedores-hci-nci.md"
+    },
+    {
+      "id": "L031-P",
+      "descripcion": "NCI: creación de dispositivo y adaptación UART",
+      "estado": "equivalencia-localizada-de-asignacion-y-registro",
+      "fuentes": [
+        "net/nfc/nci/core.c",
+        "net/nfc/nci/hci.c",
+        "net/nfc/nci/uart.c",
+        "include/net/nfc/nci.h",
+        "include/net/nfc/nci_core.h",
+        "include/linux/slab.h"
+      ],
+      "ficha": "nfc-proveedores-hci-nci.md"
+    },
+    {
+      "id": "L031-Q",
+      "descripcion": "NCI UART: admisión del ioctl frente a interfaz de datos",
+      "estado": "equivalencia-localizada",
+      "fuentes": [
+        "net/nfc/nci/uart.c",
+        "net/nfc/Kconfig",
+        "include/net/nfc/nci_core.h"
+      ],
+      "ficha": "nfc-proveedores-hci-nci.md"
+    },
+    {
+      "id": "L031-R",
+      "descripcion": "NFC digital, descubrimiento LLCP y elemento seguro: asignación",
+      "estado": "equivalencia-localizada-de-asignacion",
+      "fuentes": [
+        "net/nfc/digital_technology.c",
+        "net/nfc/llcp_commands.c",
+        "net/nfc/llcp_core.c",
+        "net/nfc/core.c",
+        "include/net/nfc/digital.h",
+        "include/net/nfc/nfc.h",
+        "include/linux/slab.h"
+      ],
+      "ficha": "nfc-proveedores-hci-nci.md"
+    }
+  ],
+  "man_pages": {
+    "manifiesto_previo_sha256": "cf108b92b2f47a050c5c7d3046b663918005db1d2d2b8bc255c2f0155b6784df",
+    "archivos_sha256_registrados_previamente": {
+      "6.20": "180f0d16a2142dd9671760ac0afeadcc25e861f695eb420293e1206a87ca083f",
+      "6.21": "074b40760c7cf9ad5c8c26e92616435d433870a5d78cbaf6269aeea11b833aa6"
+    },
+    "tarballs_revalidados_en_lote": false,
+    "firma_verificada": false,
+    "originales_seleccionados": 13,
+    "originales_base_verificados_localmente": 0,
+    "originales_comunes_reutilizados": 13,
+    "identicos_cribado_previo": 5,
+    "normalizados_identicos_cribado_previo": 7,
+    "residuos_contenido_cribado_previo": 1,
+    "paginas": [
+      {
+        "path": "man/man2/bind.2",
+        "translation": "bind.md",
+        "old_sha256": "abeb928055d935a0913d14cd196f644cced1804482ccf5f703144754de4e7f01",
+        "new_sha256": "35d197fc49544275cd496ff8e422acafea9bd943c9b188b6c5b3db6aa99e4e10",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft",
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later",
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": true,
+          "attribution_changed": false,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 030 (originalmente 018/019)",
+        "estado_lote_031": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/close.2",
+        "translation": "close.md",
+        "old_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "new_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 019 (originalmente 018/019)",
+        "estado_lote_031": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/connect.2",
+        "translation": "connect.md",
+        "old_sha256": "e7d84d39d3e0ff5bd779e3e86431f3110023cf8bce118a6915e3055ad7704c07",
+        "new_sha256": "4a25af0a7ae6823867080ff7f3899ad3cfc03fe25ed480e319e5c685a69ec0fd",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft",
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later",
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": true,
+          "attribution_changed": false,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 030 (originalmente 018/019)",
+        "estado_lote_031": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/getsockopt.2",
+        "translation": "getsockopt.md",
+        "old_sha256": "14a25b55a4b98e08908042ac026e2885d30c5ccc7a072dbf19fd1d154b217b77",
+        "new_sha256": "f526940bdc76883822984cbe5cc14a0c2e3485419c6de0dfbf4b6e35284384ce",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 030 (originalmente 018/019)",
+        "estado_lote_031": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/ioctl.2",
+        "translation": "ioctl.md",
+        "old_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "new_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 030 (originalmente 018/019)",
+        "estado_lote_031": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/poll.2",
+        "translation": "poll.md",
+        "old_sha256": "5b25095965996ebe6d115af4d4086892bd1774a0dc3215fa223630359b081b57",
+        "new_sha256": "d6e65ced5ca8dbdb41b1ee0cb546b3821993913dcbc7213fc32bfe2c0040863f",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 030 (originalmente 018/019)",
+        "estado_lote_031": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/read.2",
+        "translation": "read.md",
+        "old_sha256": "338ffacab563d4ba3b5a13918a108bc564f8d285d7a06eca15e487447202d697",
+        "new_sha256": "8b97a7009d27f23b331d7d46c15fffbcacd660ccb11f802b8ab1d89552e6d4dc",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 019 (originalmente 018/019)",
+        "estado_lote_031": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/recv.2",
+        "translation": "recv.md",
+        "old_sha256": "84ce49863514a05a9ef076b50bb1f2fefb878c7757e4688c21b458a41ab9593f",
+        "new_sha256": "808c11ae2737f4603ee488d9c3cee24da043d3b5727d293a27af2358563d3d65",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 030 (originalmente 018/019)",
+        "estado_lote_031": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/send.2",
+        "translation": "send.md",
+        "old_sha256": "e94809fae5e60c5cf288b232ab3f76c64b1beb920b5fd55d444ea74e270ec508",
+        "new_sha256": "93c10d96586648f6984a883bb9adb15289eb52d394ca6cd5bbac2a11770a92ee",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 030 (originalmente 018/019)",
+        "estado_lote_031": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/shutdown.2",
+        "translation": "shutdown.md",
+        "old_sha256": "4f119617fd5e3b2d734189fc977baba4f289f74a19ae8031712311ff9d011dfa",
+        "new_sha256": "4f119617fd5e3b2d734189fc977baba4f289f74a19ae8031712311ff9d011dfa",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 030 (originalmente 018/019)",
+        "estado_lote_031": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/socket.2",
+        "translation": "socket.md",
+        "old_sha256": "24c3e05fe0d95a1079e47df7d2a5f777335f0418cc0b0ee507f6772e50108f54",
+        "new_sha256": "24c3e05fe0d95a1079e47df7d2a5f777335f0418cc0b0ee507f6772e50108f54",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 030 (originalmente 018/019)",
+        "estado_lote_031": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/socketcall.2",
+        "translation": "socketcall.md",
+        "old_sha256": "54fe50bd90962c1e66eff7c97e853f950dca9274ab2961efe170e78a18073303",
+        "new_sha256": "54fe50bd90962c1e66eff7c97e853f950dca9274ab2961efe170e78a18073303",
+        "status": "identical",
+        "new_license": "GPL-2.0-or-later",
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 030 (originalmente 018/019)",
+        "estado_lote_031": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      },
+      {
+        "path": "man/man2/write.2",
+        "translation": "write.md",
+        "old_sha256": "4bec21b46f12e201aa448bd637bdd2301f3a9a687462c21c6647e5a3c138e4d0",
+        "new_sha256": "ee1deb458d54a57ea5f0ad0b3e6ff734d05fc5030c340b374e89bb5aec2f496a",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 019 (originalmente 018/019)",
+        "estado_lote_031": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo"
+      }
+    ],
+    "complementarias_reutilizadas_fuera_501": [
+      {
+        "path": "man/man7/netlink.7",
+        "old_sha256": "793e11f12da410152a387abb28349a38db8f8d500494bfdd4eaf0c638aefb8df",
+        "new_sha256": "fdbe6e2f3431c9d4e2d985bc4834e32a685952616cef1c923dc03e1da0c3ef70",
+        "status": "changed",
+        "scope": "fuera de selección 501; presencia y bytes, no revisión textual integral"
+      },
+      {
+        "path": "man/man7/socket.7",
+        "old_sha256": "fe1706001b00b1b2e0cf5bb49ce563bdee49a8d5350970cd3a228f9b2f600ecb",
+        "new_sha256": "c379f32f79a0527613247086ca855de0fc1063702ef8c34a8b04f8b7f7774025",
+        "status": "changed",
+        "scope": "fuera de selección 501; presencia y bytes, no revisión textual integral"
+      }
+    ],
+    "pendiente": "L031-T: conservar todos los cruces anteriores, tarballs/firma, revisión textual de bind.2, complementarias (específicas BNEP/HIDP, 6LoWPAN, NFC/NCI si existen) y avisos/licencias/traducción; no cambiar selección 501."
+  },
+  "incertidumbres_abiertas": [
+    "L031-A–C: disponibilidad, permisos, compat, copia parcial y estado posterior de sesión BNEP.",
+    "L031-D–G: compat HIDP, descarga concurrente, dev_init, semáforo y refs, recepción de orden por par, compilación CONTEXT_ANALYSIS y asignaciones.",
+    "L031-H–K: propiedad skb, errores, créditos y contadores, orden de locks, RCU, cierre listener, debugfs y autoridad/hardware.",
+    "L031-L–N: identidad de dispositivo y autoconfiguración, warning de longitud UDP y extremos, fragmentos duplicados/desordenados, cuotas, vencimiento y pruebas.",
+    "L031-O–R: asignación y registro de proveedores NFC, TTY/ldisc, drivers, SE/LLCP, perfil/compat, firmware y hardware.",
+    "L031-T: revisión textual, firmas, licencias y referencias específicas; pruebas y contraste humano.",
+    "L030-A–C: autoridad y compat, discrepancia de descubrimiento READ_COMMANDS, SCI, éxito parcial de carga y resultado asíncrono.",
+    "L030-D–E: destinatarios, nivel/tipo, orden de eventos, errores y desconexión, seguridad efectiva y controladores.",
+    "L030-F–J: rangos y autoridad de configuración, creación de parámetros, identidad, Mesh handles y carreras, anuncios y hardware.",
+    "L030-K–N: HCI comandos, correlación de handle, PHY/PAST, features, debugfs y autoridad, hardware y ensayos.",
+    "L030-O–S: proveedor AES/CMAC, ECDH, claves, OOB, RCU, registro BR/EDR, autoensayos sin ejecutar, perfiles de seguridad y validación por controlador/par.",
+    "L030-T: cruce textual y firma, complementarias, revisión humana integral; rectificación L029-B pendiente ejecución y compat de anchura/optlen.",
+    "Conservar L029-A–R/T, HCI/Management restantes, SMP y otros proveedores, BNEP/HIDP/6LoWPAN/NFC; L028-A–R/T, FIPS/Kconfig, KUnit y otros; L027-A–T, SCTP restante, L026-C/D, H/I, R/T, L025-D/E/T e I/O, L024-E/H y compat Q/R, BPF/verificador/JIT, TC/offloads, L020-H, TCP_INFO compat, dispositivos/FS, URING_CMD, MM/VFS, epoll y otros."
+  ],
+  "limites": [
+    "Cotejo estático localizado: no ejecución, compat certificada, autoridad, hardware, driver o prueba de rendimiento.",
+    "No cerrar exhaustivamente proveedores BNEP/HIDP/6LoWPAN, NFC, HCI/Management/SMP, criptografía ni demás pendientes. No equivalencia de núcleo por coincidencia de cabeceras; no contabilizar fuentes comunes como nuevos contratos anteriores.",
+    "No cambiar T-001/GCC-R01, semilla ni asignar anillos; no porcentaje semántico por rutas, no repetir man-pages acreditadas."
+  ],
+  "siguiente": "032: cribado de otras familias y proveedores de sockets no cotejados, inicialmente AF_SMC y AF_MCTP (candidatos; acotar según evidencia y no repetir bloques anteriores); conservar HCI/Management/SMP restantes, BNEP/HIDP/6LoWPAN/NFC restantes, demás pendientes y protocolo."
+}
