@@ -107,6 +107,18 @@ Fuentes de partida: [Binder](https://source.android.com/docs/core/architecture/i
 
 [Aula de constitución y protección de la RAM semiótica](ram-semiotica.md): decisión del autor de reservar las cuestiones de gobierno/servicio, relevo del PID 1 y protección de memoria a una materia equivalente a último curso. Temario propuesto, no calendario ni requisito de la semilla. Binder conserva su ruta de estudio; Artix es referente comparativo propuesto. Rings físicos 1 y 2 siguen en horizonte tecnológico.
 
+## Línea docente progresiva y reutilizable — 29-12-2026
+
+Por mandato del autor, las aulas de maGNUx deben permitir a cualquier estudiante progresar de manera asequible, tanto leyendo el corpus por sí mismo como trabajando con una IA conectada al repositorio. La ruta docente es transversal y escalable a cualquier ingeniería emergente; no exige acceso a un asistente concreto ni sustituye la revisión humana o el laboratorio.
+
+- **Fundamentos:** conceptos, vocabulario, dependencias y lecturas previas; declarar qué se presupone y ofrecer una entrada desde conocimientos básicos.
+- **Lectura técnica:** fuentes y versiones exactas, explicación gradual del contrato y de sus mecanismos, ejemplos acotados, diferencias entre evidencia e hipótesis; remitir a los manuales y al código sin confundirlos con pruebas realizadas.
+- **Factorización:** identificar capacidades y límites de ingeniería preexistente, factores FIE candidatos y relaciones, no imponerlos como diseño. El registro `investigacion/ingenieria-emergente` conserva la trazabilidad y los PLE propuestos.
+- **Laboratorio progresivo:** objetivos, requisitos, configuración, procedimiento reproducible, observables, criterios de éxito, fallo e inconclusión, resultados y preguntas de autoevaluación. Los casos no ejecutados quedan expresamente como tales.
+- **Lectura autónoma o asistida:** navegación por niveles y referencias, identificadores estables, estados explícitos y enlaces a evidencia exacta; una IA puede ayudar a localizar, explicar y contrastar, no dar por demostrado lo que permanece abierto.
+
+Primer itinerario de aplicación: superficie dernelizable Linux → cribado T-015 ([registro de pendientes](../../notas/PENDIENTES.md), [NA-0120](../../notas/notas-del-asistente.md#na-0120--t-015-cribado-integral-previo-a-la-revisión-humana)) → revisión humana → operaciones de laboratorio autorizadas → resultados y combinaciones candidatas. Este mandato no crea todavía un temario completo ni adelanta T-002, ni altera la prioridad de la semilla Linux vanilla + SysVinit.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../README.md)
