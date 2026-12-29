@@ -2,7 +2,7 @@
 
 > [Seguimiento](README.md) · [Ingeniería emergente](../README.md) · [Aula de estudios](../../laboratorios/aula-estudios/README.md)
 
-**Mandato:** 29-12-2026, autorizado por el autor. **Estado:** programado, bloqueado hasta cierre documental explícito de T-002; no ejecutado. **Orden:** T-002 → T-015 → revisión humana → operaciones de laboratorio autorizadas. La extracción colateral por nuevos lotes puede seguir durante T-002. No reabrir ni repetir sus méritos.
+**Mandato:** 29-12-2026, autorizado por el autor. **Estado:** programado, bloqueado hasta cierre documental explícito de T-002; no ejecutado. **Registro en master:** [T-015 en PENDIENTES.md](https://github.com/DeRootty/maGNUx/blob/ba42733c59917ede357c632225fb5bd25cf6d10c/docs/notas/PENDIENTES.md) y [línea docente de las aulas](https://github.com/DeRootty/maGNUx/blob/ba42733c59917ede357c632225fb5bd25cf6d10c/docs/laboratorios/aula-estudios/README.md#línea-docente-progresiva-y-reutilizable--29-12-2026). **Orden:** T-002 → T-015 → revisión humana → operaciones de laboratorio autorizadas. La extracción colateral por nuevos lotes puede seguir durante T-002. No reabrir ni repetir sus méritos.
 
 ## Unidad y denominador
 

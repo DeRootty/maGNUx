@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2165 entradas: 2040 archivos, 125 directorios y 0 submódulos. 1271 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `82ea9998a29f9a799ad5ddc7029fed53d78de20ba0988c0a2d0af7a9d576152a`.
+**Inventario generado de las rutas versionadas.** 2167 entradas: 2042 archivos, 125 directorios y 0 submódulos. 1273 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `bda3f6ee78d7698da0e3dd8f095262326c740b25ab5f1bd63802f43ab13b2f91`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -132,6 +132,8 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │   │   │   │   ├── FIE-DER-0006.md
 │   │   │   │   │   ├── FIE-DER-0007.md
 │   │   │   │   │   ├── FIE-DER-0008.md
+│   │   │   │   │   ├── FIE-DER-0009.md
+│   │   │   │   │   ├── FIE-DER-0010.md
 │   │   │   │   │   └── README.md
 │   │   │   │   ├── laboratorio/
 │   │   │   │   │   └── README.md
@@ -2348,6 +2350,8 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [FIE-DER-0006.md](docs/ingenieria-emergente/ambitos/dernelizacion/factores/FIE-DER-0006.md)
 - [FIE-DER-0007.md](docs/ingenieria-emergente/ambitos/dernelizacion/factores/FIE-DER-0007.md)
 - [FIE-DER-0008.md](docs/ingenieria-emergente/ambitos/dernelizacion/factores/FIE-DER-0008.md)
+- [FIE-DER-0009.md](docs/ingenieria-emergente/ambitos/dernelizacion/factores/FIE-DER-0009.md)
+- [FIE-DER-0010.md](docs/ingenieria-emergente/ambitos/dernelizacion/factores/FIE-DER-0010.md)
 - [README.md](docs/ingenieria-emergente/ambitos/dernelizacion/factores/README.md)
 
 ### docs/ingenieria-emergente/ambitos/dernelizacion/laboratorio/

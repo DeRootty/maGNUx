@@ -10,8 +10,8 @@
       "ruta": "ambitos/dernelizacion/README.md",
       "estado": "activo-documental",
       "siguiente_identificador": {
-        "FIE": 9,
-        "PLE": 9,
+        "FIE": 11,
+        "PLE": 11,
         "CIE": 3,
         "EIE": 1
       }
@@ -323,6 +323,89 @@
         "PLE-DER-0008"
       ],
       "evidencias": []
+    },
+    {
+      "id": "FIE-DER-0009",
+      "titulo": "Materialidad del proveedor y equivalencia de observables",
+      "ambito_origen": "DER",
+      "ambitos": [
+        "DER"
+      ],
+      "ruta": "ambitos/dernelizacion/factores/FIE-DER-0009.md",
+      "tipo": "I",
+      "fundamento": "D",
+      "origen": {
+        "estudio": "T-002",
+        "lote": "043",
+        "contrato": "L043-E",
+        "commit_maGNUx": "f0cbc8376c750bc7357d2a8bb83772113e803102",
+        "manifiesto": "docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-043.json",
+        "manifiesto_sha256": "19759daa035e29181c412da0071bae69fb0bc324a8572c9b97c2b469cf5a2c99",
+        "ficha": "docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-netdevsim-datos.md",
+        "fuentes": [
+          "drivers/net/netdevsim/tc.c",
+          "drivers/net/netdevsim/Makefile",
+          "drivers/net/netdevsim/bpf.c",
+          "drivers/net/netdevsim/netdev.c",
+          "drivers/net/netdevsim/netdevsim.h"
+        ],
+        "base_upstream": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+        "destino_upstream": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+      },
+      "suficiencia_documental": "pendiente-de-protocolo",
+      "revision": "candidata",
+      "experimental": "no-ejecutado",
+      "incorporacion": "pendiente",
+      "primo": "indeterminado",
+      "exponente": "indeterminado",
+      "propuestas": [
+        "PLE-DER-0009"
+      ],
+      "evidencias": [],
+      "relaciones": [
+        "FIE-DER-0003",
+        "FIE-DER-0007"
+      ]
+    },
+    {
+      "id": "FIE-DER-0010",
+      "titulo": "Progreso condicionado por señal explícita de reanudación",
+      "ambito_origen": "DER",
+      "ambitos": [
+        "DER"
+      ],
+      "ruta": "ambitos/dernelizacion/factores/FIE-DER-0010.md",
+      "tipo": "I",
+      "fundamento": "D",
+      "origen": {
+        "estudio": "T-002",
+        "lote": "043",
+        "contrato": "L043-J",
+        "commit_maGNUx": "f0cbc8376c750bc7357d2a8bb83772113e803102",
+        "manifiesto": "docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-043.json",
+        "manifiesto_sha256": "19759daa035e29181c412da0071bae69fb0bc324a8572c9b97c2b469cf5a2c99",
+        "ficha": "docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-virtio-net-control.md",
+        "fuentes": [
+          "drivers/net/virtio_net.c",
+          "include/uapi/linux/virtio_net.h"
+        ],
+        "base_upstream": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+        "destino_upstream": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+      },
+      "suficiencia_documental": "pendiente-de-protocolo",
+      "revision": "candidata",
+      "experimental": "no-ejecutado",
+      "incorporacion": "pendiente",
+      "primo": "indeterminado",
+      "exponente": "indeterminado",
+      "propuestas": [
+        "PLE-DER-0010"
+      ],
+      "evidencias": [],
+      "relaciones": [
+        "FIE-DER-0003",
+        "FIE-DER-0008"
+      ]
     }
   ],
   "propuestas_laboratorio": [
@@ -405,6 +488,26 @@
       "ruta": "ambitos/dernelizacion/laboratorio/README.md#ple-der-0008",
       "estado": "pregunta-preliminar-no-ejecutada",
       "evidencias": []
+    },
+    {
+      "id": "PLE-DER-0009",
+      "factores": [
+        "FIE-DER-0009"
+      ],
+      "tipo": "P",
+      "ruta": "ambitos/dernelizacion/laboratorio/README.md#ple-der-0009",
+      "estado": "pregunta-preliminar-no-ejecutada",
+      "evidencias": []
+    },
+    {
+      "id": "PLE-DER-0010",
+      "factores": [
+        "FIE-DER-0010"
+      ],
+      "tipo": "P",
+      "ruta": "ambitos/dernelizacion/laboratorio/README.md#ple-der-0010",
+      "estado": "pregunta-preliminar-no-ejecutada",
+      "evidencias": []
     }
   ],
   "composiciones": [
@@ -439,10 +542,11 @@
       "estudio": "T-002",
       "ambito": "DER",
       "ruta": "seguimiento/T-002.md",
-      "corte_lote": 42,
+      "corte_lote": 43,
       "lotes_parciales": [
         41,
-        42
+        42,
+        43
       ],
       "lotes_pendientes_extraccion": [
         1,
@@ -487,8 +591,40 @@
         40
       ],
       "lotes_extraccion_exhaustiva": [],
-      "siguiente_lote_publicacion": 43,
-      "estado": "extraccion-inicial-parcial"
+      "siguiente_lote_publicacion": 44,
+      "estado": "extraccion-parcial-colateral",
+      "relaciones_colaterales": [
+        {
+          "lote": 43,
+          "commit_maGNUx": "f0cbc8376c750bc7357d2a8bb83772113e803102",
+          "contrato": "L043-M",
+          "factores": [
+            "FIE-DER-0006",
+            "FIE-DER-0007"
+          ]
+        },
+        {
+          "lote": 43,
+          "commit_maGNUx": "f0cbc8376c750bc7357d2a8bb83772113e803102",
+          "contratos": [
+            "L043-H",
+            "L043-I",
+            "L043-N"
+          ],
+          "factores": [
+            "FIE-DER-0005"
+          ]
+        },
+        {
+          "lote": 43,
+          "commit_maGNUx": "f0cbc8376c750bc7357d2a8bb83772113e803102",
+          "contrato": "L043-P",
+          "factores": [
+            "FIE-DER-0003",
+            "FIE-DER-0008"
+          ]
+        }
+      ]
     },
     {
       "estudio": "T-015",
@@ -514,6 +650,7 @@
   ],
   "limites": [
     "Primera selección parcial de 041/042; no se repite mérito de T-002.",
-    "No ejecución de laboratorio, no decisión de incorporación, no nuevo postulado ni cambio de master."
+    "No ejecución de laboratorio, no decisión de incorporación, no nuevo postulado ni cambio de master.",
+    "Captura parcial 043 posterior a la apertura; revisión exhaustiva T-015 bloqueada hasta cierre T-002."
   ]
 }

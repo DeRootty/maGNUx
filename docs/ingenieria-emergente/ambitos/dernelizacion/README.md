@@ -13,4 +13,4 @@
 | [Composiciones](composiciones/README.md) | Relaciones y combinaciones candidatas, no soluciones implementadas. |
 | [Evidencias](evidencias/README.md) | Referencias a ejecuciones contrastables, cuando existan. |
 
-[Seguimiento retrospectivo T-002](../../seguimiento/T-002.md). No relegar ni anticipar ensayos respecto de la semilla. No se asignan competencias ROOT/COMM/ADMIN/USER ni se altera la prioridad de las pruebas de ingeniería. Las ocho fichas iniciales son una muestra deliberada de 041–042; no una extracción exhaustiva.
+[Seguimiento retrospectivo T-002](../../seguimiento/T-002.md). No relegar ni anticipar ensayos respecto de la semilla. No se asignan competencias ROOT/COMM/ADMIN/USER ni se altera la prioridad de las pruebas de ingeniería. Las ocho fichas iniciales son una muestra deliberada de 041–042; dos adicionales derivan de la captura 043. No es extracción exhaustiva.

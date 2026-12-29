@@ -2,7 +2,7 @@
 
 > [Índice](../README.md) · [Ingeniería emergente](../../../README.md) · [Inicio de maGNUx](../../../../../README.md)
 
-Ocho candidatos bajo clase I, con fundamento D extraído de 041/042. No son ocho primos, componentes nuevos, decisiones de diseño ni operaciones acreditadas. Mantener granularidad y trazabilidad; evitar doble cómputo en la revisión T-002.
+Diez candidatos bajo clase I, con fundamento D extraído de 041–043. No son diez primos, componentes nuevos, decisiones de diseño ni operaciones acreditadas. Mantener granularidad y trazabilidad; evitar doble cómputo en la revisión T-002.
 
 | ID | Sensibilidad | Contrato de origen | Propuesta de estudio |
 |---|---|---|---|
@@ -14,5 +14,7 @@ Ocho candidatos bajo clase I, con fundamento D extraído de 041/042. No son ocho
 | [FIE-DER-0006](FIE-DER-0006.md) | Separación de validación, actuación y restitución | L042-G | [PLE-DER-0006](../laboratorio/README.md#ple-der-0006) |
 | [FIE-DER-0007](FIE-DER-0007.md) | Identidad nominal frente a semántica admitida | L042-I | [PLE-DER-0007](../laboratorio/README.md#ple-der-0007) |
 | [FIE-DER-0008](FIE-DER-0008.md) | Continuidad condicionada por memoria y caducidad | L042-L | [PLE-DER-0008](../laboratorio/README.md#ple-der-0008) |
+| [FIE-DER-0009](FIE-DER-0009.md) | Materialidad del proveedor y equivalencia de observables | L043-E | [PLE-DER-0009](../laboratorio/README.md#ple-der-0009) |
+| [FIE-DER-0010](FIE-DER-0010.md) | Progreso condicionado por señal explícita de reanudación | L043-J | [PLE-DER-0010](../laboratorio/README.md#ple-der-0010) |
 
 El registro se ampliará por sensibilidad justificada y no por número de archivos. Una nueva propuesta puede ampliar o rectificar una ficha existente, sin crear un segundo ID si la identidad del factor permanece. [Seguimiento de lotes](../../../seguimiento/T-002.md).

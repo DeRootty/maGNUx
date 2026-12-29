@@ -70,4 +70,20 @@ Contrastar orden, repetición, reordenamiento, caducidad, evicción y reinicio; 
 
 **Precondiciones pendientes de cierre:** fuente, versión, perfil, entorno, autoridad, variables, controles, límites y umbrales. **Resultado:** no disponible. **Criterio de interpretación:** No identificar deduplicación de paquetes con soberanía o continuidad semiótica.
 
+## PLE-DER-0009
+
+**Factor:** [FIE-DER-0009 — Materialidad del proveedor y equivalencia de observables](../factores/FIE-DER-0009.md). **Estado:** propuesta preliminar P, no ejecutada.
+
+Comparar misma intención de control en simulador y proveedor real si autorizado, correlacionar retorno, configuración observable y efecto externo. Éxito del contraste: distinguir de forma reproducible el estado simulado del efecto observado. Fallo: confusión de observables; inconclusión si no hay perfil físico o control independiente.
+
+**Precondiciones pendientes de cierre:** fuente, versión, perfil, entorno, autoridad, variables, controles, límites y umbrales. **Resultado:** no disponible. **Criterio de interpretación:** No atribuir idoneidad universal ni que un resultado simulado carezca de valor; no trasplantar proveedor o política.
+
+## PLE-DER-0010
+
+**Factor:** [FIE-DER-0010 — Progreso condicionado por señal explícita de reanudación](../factores/FIE-DER-0010.md). **Estado:** propuesta preliminar P, no ejecutada.
+
+En perfiles controlados, comparar cola con buffers, agotada, recuperación espontánea y wakeup autorizado; observar evento, actividad, latencia, continuidad y CPU. Éxito: distinguir mecanismos de reintento y despertar; fallo: no progreso en condición esperada; inconclusión: no hay control de eventos o perfil reproducible.
+
+**Precondiciones pendientes de cierre:** fuente, versión, perfil, entorno, autoridad, variables, controles, límites y umbrales. **Resultado:** no disponible. **Criterio de interpretación:** No prometer progreso ilimitado o garantía temporal; no fijar estrategia de Dernel ni ejecutar el ensayo.
+
 Una eventual ejecución se documentará bajo un EIE único con vínculo muchos a muchos a las propuestas y factores; conservar resultados negativos e inconcluyentes. [Evidencias](../evidencias/README.md).
