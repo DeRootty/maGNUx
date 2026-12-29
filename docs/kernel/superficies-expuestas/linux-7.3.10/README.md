@@ -101,6 +101,8 @@
 
 - Lote 040: [OVS UAPI/datapath/flows](revision-semantica/red-ovs-datapath-flows.md), [acciones IP](revision-semantica/red-ovs-acciones-ip.md), [conntrack/meter](revision-semantica/red-ovs-ct-meter.md), [psample](revision-semantica/red-ovs-psample.md), [clientes y pruebas](revision-semantica/red-ovs-clientes-control.md) y [cruce man-pages](revision-semantica/man-pages-lote-040.md). Offset de transporte, escrituras y checksum, referencias CT, recursos, representación UAPI y precisión de pruebas; [evidencia](revision-semantica/lote-040.json). L040-A–N/T y revisión integral pendientes.
 
+- Lote 041: [MACVLAN/MACVTAP](revision-semantica/red-macvlan-macvtap.md), [IPVLAN/IPVTAP y TAP](revision-semantica/red-ipvlan-ipvtap.md), [bonding control](revision-semantica/red-bonding-control.md), [bonding datos](revision-semantica/red-bonding-datos.md), [team](revision-semantica/red-team-control-datos.md), [VRF](revision-semantica/red-vrf-recursos.md), [pruebas](revision-semantica/red-virtuales-pruebas.md) y [cruce man-pages](revision-semantica/man-pages-lote-041.md). Autoridad de lowerdev, multicast, vida de recursos, RX/TX nominales independientes, [evidencia](revision-semantica/lote-041.json). L041-A–Q/T y revisión integral pendientes.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.
