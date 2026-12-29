@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2098 entradas: 1982 archivos, 116 directorios y 0 submódulos. 1218 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `06f3e297b7260fd380937cd6d9aeefdf0e894ce75c962b9bd2203eaa7387e0ed`.
+**Inventario generado de las rutas versionadas.** 2106 entradas: 1990 archivos, 116 directorios y 0 submódulos. 1225 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `42e885bc5a035e62a4e95e5e4b7863143ce953d96acd08454e3909b9a9911381`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1621,6 +1621,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-036.json
 │   │       │   │   ├── lote-037.json
 │   │       │   │   ├── lote-038.json
+│   │       │   │   ├── lote-039.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── man-pages-lote-002.md
@@ -1659,6 +1660,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-036.md
 │   │       │   │   ├── man-pages-lote-037.md
 │   │       │   │   ├── man-pages-lote-038.md
+│   │       │   │   ├── man-pages-lote-039.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── memoria.md
 │   │       │   │   ├── montajes.md
@@ -1692,14 +1694,17 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── red-atm-proveedores-retirada.md
 │   │       │   │   ├── red-atm-usb-nucleo.md
 │   │       │   │   ├── red-atm-usb-proveedores.md
+│   │       │   │   ├── red-bareudp.md
 │   │       │   │   ├── red-bridge-vecinos.md
 │   │       │   │   ├── red-devlink.md
 │   │       │   │   ├── red-dispositivos-virtuales.md
 │   │       │   │   ├── red-ethtool.md
+│   │       │   │   ├── red-gtp.md
 │   │       │   │   ├── red-hippi-retirada.md
 │   │       │   │   ├── red-l2tp.md
 │   │       │   │   ├── red-namespaces-nsid.md
 │   │       │   │   ├── red-netdev-genl.md
+│   │       │   │   ├── red-ovs-vports-legacy.md
 │   │       │   │   ├── red-ppp-compresores.md
 │   │       │   │   ├── red-ppp-proveedor.md
 │   │       │   │   ├── red-ppp-tty.md
@@ -1709,6 +1714,9 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── red-tuneles-fou-pruebas.md
 │   │       │   │   ├── red-tuneles-ipv4-gre.md
 │   │       │   │   ├── red-tuneles-ipv6-sit.md
+│   │       │   │   ├── red-vxlan-mdb-vni.md
+│   │       │   │   ├── red-vxlan-ovs-pruebas.md
+│   │       │   │   ├── red-vxlan-socket-datos.md
 │   │       │   │   ├── red-wireguard-datos.md
 │   │       │   │   ├── red-wireguard-netlink.md
 │   │       │   │   ├── red-xfrm.md
@@ -3086,6 +3094,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-036.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-036.md)
 - [man-pages-lote-037.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-037.md)
 - [man-pages-lote-038.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-038.md)
+- [man-pages-lote-039.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-039.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memoria.md)
 - [montajes.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/montajes.md)
@@ -3119,14 +3128,17 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [red-atm-proveedores-retirada.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-atm-proveedores-retirada.md)
 - [red-atm-usb-nucleo.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-atm-usb-nucleo.md)
 - [red-atm-usb-proveedores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-atm-usb-proveedores.md)
+- [red-bareudp.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-bareudp.md)
 - [red-bridge-vecinos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-bridge-vecinos.md)
 - [red-devlink.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-devlink.md)
 - [red-dispositivos-virtuales.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-dispositivos-virtuales.md)
 - [red-ethtool.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-ethtool.md)
+- [red-gtp.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-gtp.md)
 - [red-hippi-retirada.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-hippi-retirada.md)
 - [red-l2tp.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-l2tp.md)
 - [red-namespaces-nsid.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-namespaces-nsid.md)
 - [red-netdev-genl.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-netdev-genl.md)
+- [red-ovs-vports-legacy.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-ovs-vports-legacy.md)
 - [red-ppp-compresores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-ppp-compresores.md)
 - [red-ppp-proveedor.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-ppp-proveedor.md)
 - [red-ppp-tty.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-ppp-tty.md)
@@ -3136,6 +3148,9 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [red-tuneles-fou-pruebas.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-tuneles-fou-pruebas.md)
 - [red-tuneles-ipv4-gre.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-tuneles-ipv4-gre.md)
 - [red-tuneles-ipv6-sit.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-tuneles-ipv6-sit.md)
+- [red-vxlan-mdb-vni.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-vxlan-mdb-vni.md)
+- [red-vxlan-ovs-pruebas.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-vxlan-ovs-pruebas.md)
+- [red-vxlan-socket-datos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-vxlan-socket-datos.md)
 - [red-wireguard-datos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-wireguard-datos.md)
 - [red-wireguard-netlink.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-wireguard-netlink.md)
 - [red-xfrm.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-xfrm.md)

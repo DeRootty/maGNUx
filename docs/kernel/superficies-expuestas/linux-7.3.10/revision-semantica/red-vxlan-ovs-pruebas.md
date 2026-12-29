@@ -1,0 +1,53 @@
+# VXLAN y OVS: cambios en cobertura de pruebas y límites
+
+> [Índice semántico](README.md) · [Manifiesto lote 039](lote-039.json) · [Cruce man-pages](man-pages-lote-039.md)
+
+**Corte:** Linux 6.18.66 → 7.3.10. Evidencia estática de casos de prueba, sin ejecución; la incorporación de un test no implica que la función sea nueva ni que pase. Cotejo estático focalizado; sin ejecución, certificación de compat ni validación de hardware.
+
+## L039-R — VXLAN: puerto por nexthop y selección de tráfico multicast en pruebas
+
+**Estado:** ampliacion-de-cobertura-estatica-sin-ejecucion.
+
+test_vxlan_nh añade grupo FDB con destino UDP por nexthop distinto del puerto del dispositivo y dos observaciones (contador de grupo y filtro TC), cambia condición de SKIP por soporte dst_port de herramienta. El cambio semántico NHA_DST_PORT ya L019-L, no se recontabiliza. vxlan_bridge_1q_mc_ul cambia filtros flower a u32 que seleccionan campos de cabecera externa e interna para reducir tráfico ajeno al ensayo y elimina espera fija de 10 s y wrappers; esto cambia metodología/tiempo, no prueba equivalencia de mediciones. test_vxlan_vnifilter_notify incorporado en F, no duplicar mérito; FDB changelink, MDB, nolocalbypass, VRF, vnifiltering y restantes scripts seleccionados idénticos. Pendiente herramientas ip/bridge/tc, perfiles/HW, errores, reproducibilidad y ejecución.
+
+Fuentes: `tools/testing/selftests/net/test_vxlan_nh.sh`, `tools/testing/selftests/net/forwarding/vxlan_bridge_1q_mc_ul.sh`, `tools/testing/selftests/net/test_vxlan_fdb_changelink.sh`, `tools/testing/selftests/net/test_vxlan_mdb.sh`, `tools/testing/selftests/net/test_vxlan_nolocalbypass.sh`, `tools/testing/selftests/net/test_vxlan_under_vrf.sh`, `tools/testing/selftests/net/test_vxlan_vnifiltering.sh`, `tools/testing/selftests/net/forwarding/vxlan_reserved.sh`, `tools/testing/selftests/net/forwarding/vxlan_symmetric.sh`, `tools/testing/selftests/net/forwarding/vxlan_symmetric_ipv6.sh`, `tools/testing/selftests/net/Makefile`.
+
+## L039-S — Open vSwitch: selftests y herramientas de control restantes
+
+**Estado:** ampliacion-de-cobertura-estatica-sin-ejecucion.
+
+openvswitch.sh incorpora casos pop_vlan, dec_ttl, flow_set, action_set, trunc, icmpv6, sctp_connect_v4; ovs-dpctl.py amplía parser/acciones/controles de flow (por ejemplo actions opcional en modificación), elimina mecanismo de vport legacy (P). Config añade IP_SCTP y retira opciones OVS tunnel legacy; Makefile/settings de test OVS idénticos, documentación networking/openvswitch.rst idéntica. No extrapolar que cada operación de datapath sea nueva, ni atribuir ejecución a código de prueba. ovs_datapath/ovs_flow YAML idénticos no certifican proveedores ni compat; revisión de acciones, claves, flows, upcalls, muestras y efectos pendientes para siguiente alcance. BareUDP test idéntico; no se localizó nombre GTP en listado de selftests net, no ausencia global de tests GTP. Pendiente entorno, dependencias pyroute2, namespaces, política y ejemplos.
+
+Fuentes: `tools/testing/selftests/net/openvswitch/openvswitch.sh`, `tools/testing/selftests/net/openvswitch/ovs-dpctl.py`, `tools/testing/selftests/net/openvswitch/config`, `tools/testing/selftests/net/openvswitch/Makefile`, `tools/testing/selftests/net/openvswitch/settings`, `Documentation/networking/openvswitch.rst`, `Documentation/netlink/specs/ovs_datapath.yaml`, `Documentation/netlink/specs/ovs_flow.yaml`, `tools/testing/selftests/net/config`, `tools/testing/selftests/net/bareudp.sh`.
+
+## Fuentes fijadas
+
+| Ruta | Base | Destino |
+|---|---|---|
+| `Documentation/netlink/specs/ovs_datapath.yaml` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/Documentation/netlink/specs/ovs_datapath.yaml) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/Documentation/netlink/specs/ovs_datapath.yaml) |
+| `Documentation/netlink/specs/ovs_flow.yaml` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/Documentation/netlink/specs/ovs_flow.yaml) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/Documentation/netlink/specs/ovs_flow.yaml) |
+| `Documentation/networking/openvswitch.rst` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/Documentation/networking/openvswitch.rst) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/Documentation/networking/openvswitch.rst) |
+| `tools/testing/selftests/net/Makefile` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/net/Makefile) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/net/Makefile) |
+| `tools/testing/selftests/net/bareudp.sh` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/net/bareudp.sh) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/net/bareudp.sh) |
+| `tools/testing/selftests/net/config` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/net/config) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/net/config) |
+| `tools/testing/selftests/net/forwarding/vxlan_bridge_1q_mc_ul.sh` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/net/forwarding/vxlan_bridge_1q_mc_ul.sh) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/net/forwarding/vxlan_bridge_1q_mc_ul.sh) |
+| `tools/testing/selftests/net/forwarding/vxlan_reserved.sh` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/net/forwarding/vxlan_reserved.sh) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/net/forwarding/vxlan_reserved.sh) |
+| `tools/testing/selftests/net/forwarding/vxlan_symmetric.sh` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/net/forwarding/vxlan_symmetric.sh) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/net/forwarding/vxlan_symmetric.sh) |
+| `tools/testing/selftests/net/forwarding/vxlan_symmetric_ipv6.sh` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/net/forwarding/vxlan_symmetric_ipv6.sh) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/net/forwarding/vxlan_symmetric_ipv6.sh) |
+| `tools/testing/selftests/net/openvswitch/Makefile` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/net/openvswitch/Makefile) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/net/openvswitch/Makefile) |
+| `tools/testing/selftests/net/openvswitch/config` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/net/openvswitch/config) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/net/openvswitch/config) |
+| `tools/testing/selftests/net/openvswitch/openvswitch.sh` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/net/openvswitch/openvswitch.sh) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/net/openvswitch/openvswitch.sh) |
+| `tools/testing/selftests/net/openvswitch/ovs-dpctl.py` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/net/openvswitch/ovs-dpctl.py) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/net/openvswitch/ovs-dpctl.py) |
+| `tools/testing/selftests/net/openvswitch/settings` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/net/openvswitch/settings) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/net/openvswitch/settings) |
+| `tools/testing/selftests/net/test_vxlan_fdb_changelink.sh` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/net/test_vxlan_fdb_changelink.sh) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/net/test_vxlan_fdb_changelink.sh) |
+| `tools/testing/selftests/net/test_vxlan_mdb.sh` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/net/test_vxlan_mdb.sh) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/net/test_vxlan_mdb.sh) |
+| `tools/testing/selftests/net/test_vxlan_nh.sh` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/net/test_vxlan_nh.sh) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/net/test_vxlan_nh.sh) |
+| `tools/testing/selftests/net/test_vxlan_nolocalbypass.sh` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/net/test_vxlan_nolocalbypass.sh) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/net/test_vxlan_nolocalbypass.sh) |
+| `tools/testing/selftests/net/test_vxlan_under_vrf.sh` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/net/test_vxlan_under_vrf.sh) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/net/test_vxlan_under_vrf.sh) |
+| `tools/testing/selftests/net/test_vxlan_vnifiltering.sh` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/net/test_vxlan_vnifiltering.sh) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/net/test_vxlan_vnifiltering.sh) |
+
+<!-- magnux:navigation:start -->
+
+> Navegación: [Inicio de maGNUx](../../../../../README.md)
+
+<!-- magnux:navigation:end -->

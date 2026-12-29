@@ -97,6 +97,8 @@
 
 - Lote 038: [WireGuard control](revision-semantica/red-wireguard-netlink.md), [datos](revision-semantica/red-wireguard-datos.md), [IPIP/GRE y OVS](revision-semantica/red-tuneles-ipv4-gre.md), [SIT/IPv6](revision-semantica/red-tuneles-ipv6-sit.md), [FOU y pruebas](revision-semantica/red-tuneles-fou-pruebas.md) y [cruce man-pages](revision-semantica/man-pages-lote-038.md). YNL, validación previa de estructura, MTU y cabeceras, retirada de vport GRE legacy, límite TLV, PMTU, recepción FOU; [evidencia](revision-semantica/lote-038.json). L038-A–S/T y revisión integral pendientes. Corrección exclusiva de referencias upstream de diez fichas 036/037 consignada en manifiesto 038.
 
+- Lote 039: [VXLAN sockets/datos](revision-semantica/red-vxlan-socket-datos.md), [MDB/VNI](revision-semantica/red-vxlan-mdb-vni.md), [BareUDP](revision-semantica/red-bareudp.md), [GTP](revision-semantica/red-gtp.md), [OVS vports legacy](revision-semantica/red-ovs-vports-legacy.md), [pruebas](revision-semantica/red-vxlan-ovs-pruebas.md) y [cruce man-pages](revision-semantica/man-pages-lote-039.md). RCU, vecinos IPv6, GSO, VNI, metadato de protocolo, recepción Echo, retirada de vports VXLAN/Geneve, diferencia esquema/proveedor y ampliación de pruebas; [evidencia](revision-semantica/lote-039.json). L039-A–S/T y revisión integral pendientes.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.
