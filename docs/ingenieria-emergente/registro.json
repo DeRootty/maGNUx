@@ -489,6 +489,27 @@
       "lotes_extraccion_exhaustiva": [],
       "siguiente_lote_publicacion": 43,
       "estado": "extraccion-inicial-parcial"
+    },
+    {
+      "estudio": "T-015",
+      "ambito": "DER",
+      "ruta": "seguimiento/retrospectiva-T-015.md",
+      "fecha_programacion": "2026-12-29",
+      "estado": "programada-bloqueada-T-002",
+      "dependencia": "cierre-documental-explicito-T-002",
+      "precede": "revision-humana",
+      "corte_definitivo": null,
+      "universos": [
+        "syscalls-originales-6.18.66",
+        "syscalls-destino-7.3.10",
+        "superficies-y-contratos-asociados",
+        "lotes-diferenciales-completos",
+        "capacidades-sin-delta"
+      ],
+      "denominadores": null,
+      "unidades_evaluadas": 0,
+      "criterio": "matriz-reconciliada-con-estado-y-trazabilidad-por-unidad",
+      "docencia": "lectura-autonoma-o-asistida-y-ruta-progresiva-a-laboratorio"
     }
   ],
   "limites": [

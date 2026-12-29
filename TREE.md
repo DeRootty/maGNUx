@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2164 entradas: 2039 archivos, 125 directorios y 0 submódulos. 1270 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `a0e1d49c4b9fd5dc4e0067aad89271c5e5a17e24c3b29b96bd30737947a48211`.
+**Inventario generado de las rutas versionadas.** 2165 entradas: 2040 archivos, 125 directorios y 0 submódulos. 1271 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `82ea9998a29f9a799ad5ddc7029fed53d78de20ba0988c0a2d0af7a9d576152a`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -149,6 +149,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │   ├── registro.json
 │   │   └── seguimiento/
 │   │       ├── README.md
+│   │       ├── retrospectiva-T-015.md
 │   │       └── T-002.md
 │   ├── init_pid1/
 │   │   ├── initKernelDeps-dinit.md
@@ -2364,6 +2365,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 ### docs/ingenieria-emergente/seguimiento/
 
 - [README.md](docs/ingenieria-emergente/seguimiento/README.md)
+- [retrospectiva-T-015.md](docs/ingenieria-emergente/seguimiento/retrospectiva-T-015.md)
 - [T-002.md](docs/ingenieria-emergente/seguimiento/T-002.md)
 
 ### docs/init_pid1/

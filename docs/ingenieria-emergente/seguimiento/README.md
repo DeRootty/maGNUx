@@ -8,4 +8,6 @@ Este registro permite continuar por fuentes y contratos ya acreditados sin repet
 |---|---|---|---|
 | T-002: diferencial Linux 6.18.66 → 7.3.10 | DER | Lotes 001–042 | [Estado de extracción](T-002.md) |
 
+| T-015: cribado integral previo a revisión humana | DER | Programado; bloqueado por cierre T-002 | [Procedimiento](retrospectiva-T-015.md) |
+
 Cuando exista otro estudio autorizado, añadir su propio seguimiento. No se crea una tarea nueva para cada sensibilidad si una ficha existente puede actualizarse.

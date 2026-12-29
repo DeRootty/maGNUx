@@ -22,6 +22,7 @@ El ámbito inaugural es la dernelización del kernel, pero la estructura es inde
 | [Dernelización del kernel](ambitos/dernelizacion/README.md) | Primer ámbito activo documentalmente. |
 | [Plantillas](plantillas/README.md) | Fichas reutilizables para cualquier tecnología emergente. |
 | [Seguimiento](seguimiento/README.md) | Cola y trazabilidad de extracción, sin repetir cotejo. |
+| [T-015: cribado integral](seguimiento/retrospectiva-T-015.md) | Programado tras T-002, antes de revisión humana; inventarios completos y ruta docente. |
 | [Registro estructurado](registro.json) | IDs estables, rutas, vínculos y estados. |
 
 ## Separación de funciones
