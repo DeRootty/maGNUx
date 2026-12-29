@@ -86,6 +86,7 @@ La numeración es editorial y local a cada índice. Las ampliaciones temáticas 
 | [Filosofía](filosofia/README.md) | Marco cultural, hardware y maduración. |
 | [GCC ES Técnico](gcc/README.md) | Portal de la traducción directa de GCC 16.1.0 y de la guía comentada histórica. |
 | [Laboratorios de investigación](laboratorios/README.md) | Gentoo, Slackware, Arch Linux y LFS (kernel). |
+| [Ingeniería emergente](ingenieria-emergente/README.md) | Registro de factores y propuestas del asistente, rama de investigación independiente; no modifica el manifiesto. |
 | [Corpus absorbido](legacy/README.md) | Mapa de documentos históricos absorbidos por la lectura principal. |
 
 ## Base constitutiva de la Commonwealth del silicio

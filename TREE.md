@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2130 entradas: 2014 archivos, 116 directorios y 0 submódulos. 1246 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `087fa8cead9c9f7a096bd96dc157bcd37b8cc32ac9cb6914b96a3e2561d70926`.
+**Inventario generado de las rutas versionadas.** 2164 entradas: 2039 archivos, 125 directorios y 0 submódulos. 1270 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `a0e1d49c4b9fd5dc4e0067aad89271c5e5a17e24c3b29b96bd30737947a48211`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -116,6 +116,40 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │   ├── 11-root-dominios.md
 │   │   ├── 12-usuario-alfa.md
 │   │   └── README.md
+│   ├── ingenieria-emergente/
+│   │   ├── ambitos/
+│   │   │   ├── dernelizacion/
+│   │   │   │   ├── composiciones/
+│   │   │   │   │   └── README.md
+│   │   │   │   ├── evidencias/
+│   │   │   │   │   └── README.md
+│   │   │   │   ├── factores/
+│   │   │   │   │   ├── FIE-DER-0001.md
+│   │   │   │   │   ├── FIE-DER-0002.md
+│   │   │   │   │   ├── FIE-DER-0003.md
+│   │   │   │   │   ├── FIE-DER-0004.md
+│   │   │   │   │   ├── FIE-DER-0005.md
+│   │   │   │   │   ├── FIE-DER-0006.md
+│   │   │   │   │   ├── FIE-DER-0007.md
+│   │   │   │   │   ├── FIE-DER-0008.md
+│   │   │   │   │   └── README.md
+│   │   │   │   ├── laboratorio/
+│   │   │   │   │   └── README.md
+│   │   │   │   └── README.md
+│   │   │   └── README.md
+│   │   ├── gobierno.md
+│   │   ├── metodo.md
+│   │   ├── plantillas/
+│   │   │   ├── composicion.md
+│   │   │   ├── evidencia.md
+│   │   │   ├── factor.md
+│   │   │   ├── laboratorio.md
+│   │   │   └── README.md
+│   │   ├── README.md
+│   │   ├── registro.json
+│   │   └── seguimiento/
+│   │       ├── README.md
+│   │       └── T-002.md
 │   ├── init_pid1/
 │   │   ├── initKernelDeps-dinit.md
 │   │   ├── initKernelDeps-openrc.md
@@ -2280,6 +2314,57 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [11-root-dominios.md](docs/identidad/11-root-dominios.md)
 - [12-usuario-alfa.md](docs/identidad/12-usuario-alfa.md)
 - [README.md](docs/identidad/README.md)
+
+### docs/ingenieria-emergente/
+
+- [gobierno.md](docs/ingenieria-emergente/gobierno.md)
+- [metodo.md](docs/ingenieria-emergente/metodo.md)
+- [README.md](docs/ingenieria-emergente/README.md)
+
+### docs/ingenieria-emergente/ambitos/
+
+- [README.md](docs/ingenieria-emergente/ambitos/README.md)
+
+### docs/ingenieria-emergente/ambitos/dernelizacion/
+
+- [README.md](docs/ingenieria-emergente/ambitos/dernelizacion/README.md)
+
+### docs/ingenieria-emergente/ambitos/dernelizacion/composiciones/
+
+- [README.md](docs/ingenieria-emergente/ambitos/dernelizacion/composiciones/README.md)
+
+### docs/ingenieria-emergente/ambitos/dernelizacion/evidencias/
+
+- [README.md](docs/ingenieria-emergente/ambitos/dernelizacion/evidencias/README.md)
+
+### docs/ingenieria-emergente/ambitos/dernelizacion/factores/
+
+- [FIE-DER-0001.md](docs/ingenieria-emergente/ambitos/dernelizacion/factores/FIE-DER-0001.md)
+- [FIE-DER-0002.md](docs/ingenieria-emergente/ambitos/dernelizacion/factores/FIE-DER-0002.md)
+- [FIE-DER-0003.md](docs/ingenieria-emergente/ambitos/dernelizacion/factores/FIE-DER-0003.md)
+- [FIE-DER-0004.md](docs/ingenieria-emergente/ambitos/dernelizacion/factores/FIE-DER-0004.md)
+- [FIE-DER-0005.md](docs/ingenieria-emergente/ambitos/dernelizacion/factores/FIE-DER-0005.md)
+- [FIE-DER-0006.md](docs/ingenieria-emergente/ambitos/dernelizacion/factores/FIE-DER-0006.md)
+- [FIE-DER-0007.md](docs/ingenieria-emergente/ambitos/dernelizacion/factores/FIE-DER-0007.md)
+- [FIE-DER-0008.md](docs/ingenieria-emergente/ambitos/dernelizacion/factores/FIE-DER-0008.md)
+- [README.md](docs/ingenieria-emergente/ambitos/dernelizacion/factores/README.md)
+
+### docs/ingenieria-emergente/ambitos/dernelizacion/laboratorio/
+
+- [README.md](docs/ingenieria-emergente/ambitos/dernelizacion/laboratorio/README.md)
+
+### docs/ingenieria-emergente/plantillas/
+
+- [composicion.md](docs/ingenieria-emergente/plantillas/composicion.md)
+- [evidencia.md](docs/ingenieria-emergente/plantillas/evidencia.md)
+- [factor.md](docs/ingenieria-emergente/plantillas/factor.md)
+- [laboratorio.md](docs/ingenieria-emergente/plantillas/laboratorio.md)
+- [README.md](docs/ingenieria-emergente/plantillas/README.md)
+
+### docs/ingenieria-emergente/seguimiento/
+
+- [README.md](docs/ingenieria-emergente/seguimiento/README.md)
+- [T-002.md](docs/ingenieria-emergente/seguimiento/T-002.md)
 
 ### docs/init_pid1/
 

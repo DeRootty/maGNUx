@@ -1,0 +1,498 @@
+{
+  "version_esquema": 1,
+  "rama": "investigacion/ingenieria-emergente",
+  "fecha_apertura": "2026-12-29",
+  "base_master": "ace805e0c2b4d9415ebd572b3c92f9c9b710c314",
+  "ambitos": [
+    {
+      "codigo": "DER",
+      "nombre": "Dernelización del kernel",
+      "ruta": "ambitos/dernelizacion/README.md",
+      "estado": "activo-documental",
+      "siguiente_identificador": {
+        "FIE": 9,
+        "PLE": 9,
+        "CIE": 3,
+        "EIE": 1
+      }
+    }
+  ],
+  "factores": [
+    {
+      "id": "FIE-DER-0001",
+      "titulo": "Autoridad en vínculos y objetos compartidos",
+      "ambito_origen": "DER",
+      "ambitos": [
+        "DER"
+      ],
+      "ruta": "ambitos/dernelizacion/factores/FIE-DER-0001.md",
+      "tipo": "I",
+      "fundamento": "D",
+      "origen": {
+        "estudio": "T-002",
+        "lote": "041",
+        "contrato": "L041-A",
+        "commit_maGNUx": "ace805e0c2b4d9415ebd572b3c92f9c9b710c314",
+        "manifiesto": "docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-041.json",
+        "manifiesto_sha256": "aa5e3dbf6f00e34a333db0751e4d419504e2757854015a3cdf2b9fd62d6c06fc",
+        "ficha": "docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-macvlan-macvtap.md",
+        "fuentes": [
+          "drivers/net/macvlan.c",
+          "drivers/net/macvtap.c",
+          "include/uapi/linux/if_link.h"
+        ],
+        "base_upstream": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+        "destino_upstream": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+      },
+      "suficiencia_documental": "pendiente-de-protocolo",
+      "revision": "candidata",
+      "experimental": "no-ejecutado",
+      "incorporacion": "pendiente",
+      "primo": "indeterminado",
+      "exponente": "indeterminado",
+      "propuestas": [
+        "PLE-DER-0001"
+      ],
+      "evidencias": []
+    },
+    {
+      "id": "FIE-DER-0002",
+      "titulo": "Granularidad direccional de la acción",
+      "ambito_origen": "DER",
+      "ambitos": [
+        "DER"
+      ],
+      "ruta": "ambitos/dernelizacion/factores/FIE-DER-0002.md",
+      "tipo": "I",
+      "fundamento": "D",
+      "origen": {
+        "estudio": "T-002",
+        "lote": "041",
+        "contrato": "L041-M",
+        "commit_maGNUx": "ace805e0c2b4d9415ebd572b3c92f9c9b710c314",
+        "manifiesto": "docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-041.json",
+        "manifiesto_sha256": "aa5e3dbf6f00e34a333db0751e4d419504e2757854015a3cdf2b9fd62d6c06fc",
+        "ficha": "docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-team-control-datos.md",
+        "fuentes": [
+          "drivers/net/team/team_core.c",
+          "drivers/net/team/team_nl.c",
+          "include/linux/if_team.h",
+          "include/uapi/linux/if_team.h",
+          "Documentation/netlink/specs/team.yaml",
+          "tools/testing/selftests/drivers/net/team/options.sh"
+        ],
+        "base_upstream": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+        "destino_upstream": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+      },
+      "suficiencia_documental": "pendiente-de-protocolo",
+      "revision": "candidata",
+      "experimental": "no-ejecutado",
+      "incorporacion": "pendiente",
+      "primo": "indeterminado",
+      "exponente": "indeterminado",
+      "propuestas": [
+        "PLE-DER-0002"
+      ],
+      "evidencias": []
+    },
+    {
+      "id": "FIE-DER-0003",
+      "titulo": "Separación temporal de acción, reacción y efecto",
+      "ambito_origen": "DER",
+      "ambitos": [
+        "DER"
+      ],
+      "ruta": "ambitos/dernelizacion/factores/FIE-DER-0003.md",
+      "tipo": "I",
+      "fundamento": "D",
+      "origen": {
+        "estudio": "T-002",
+        "lote": "042",
+        "contrato": "L042-A",
+        "commit_maGNUx": "ace805e0c2b4d9415ebd572b3c92f9c9b710c314",
+        "manifiesto": "docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-042.json",
+        "manifiesto_sha256": "5d4ec3e9eb1804c834b6216a5d69b57555e0d763c339eaf150f26e7db57be220",
+        "ficha": "docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-vlan-control.md",
+        "fuentes": [
+          "net/8021q/vlan.c",
+          "net/8021q/vlan_dev.c",
+          "net/8021q/vlan.h",
+          "include/linux/netdevice.h",
+          "tools/testing/selftests/drivers/net/bonding/bond_vlan_real_dev.sh"
+        ],
+        "base_upstream": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+        "destino_upstream": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+      },
+      "suficiencia_documental": "pendiente-de-protocolo",
+      "revision": "candidata",
+      "experimental": "no-ejecutado",
+      "incorporacion": "pendiente",
+      "primo": "indeterminado",
+      "exponente": "indeterminado",
+      "propuestas": [
+        "PLE-DER-0003"
+      ],
+      "evidencias": []
+    },
+    {
+      "id": "FIE-DER-0004",
+      "titulo": "Distinción entre ausencia, valor y residuo material",
+      "ambito_origen": "DER",
+      "ambitos": [
+        "DER"
+      ],
+      "ruta": "ambitos/dernelizacion/factores/FIE-DER-0004.md",
+      "tipo": "I",
+      "fundamento": "D",
+      "origen": {
+        "estudio": "T-002",
+        "lote": "042",
+        "contrato": "L042-B",
+        "commit_maGNUx": "ace805e0c2b4d9415ebd572b3c92f9c9b710c314",
+        "manifiesto": "docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-042.json",
+        "manifiesto_sha256": "5d4ec3e9eb1804c834b6216a5d69b57555e0d763c339eaf150f26e7db57be220",
+        "ficha": "docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-vlan-control.md",
+        "fuentes": [
+          "net/8021q/vlan_dev.c",
+          "net/8021q/vlan_netlink.c",
+          "net/8021q/vlanproc.c",
+          "include/linux/if_vlan.h",
+          "include/uapi/linux/if_vlan.h",
+          "include/uapi/linux/if_link.h"
+        ],
+        "base_upstream": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+        "destino_upstream": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+      },
+      "suficiencia_documental": "pendiente-de-protocolo",
+      "revision": "candidata",
+      "experimental": "no-ejecutado",
+      "incorporacion": "pendiente",
+      "primo": "indeterminado",
+      "exponente": "indeterminado",
+      "propuestas": [
+        "PLE-DER-0004"
+      ],
+      "evidencias": []
+    },
+    {
+      "id": "FIE-DER-0005",
+      "titulo": "Vida lógica y vida material de un recurso",
+      "ambito_origen": "DER",
+      "ambitos": [
+        "DER"
+      ],
+      "ruta": "ambitos/dernelizacion/factores/FIE-DER-0005.md",
+      "tipo": "I",
+      "fundamento": "D",
+      "origen": {
+        "estudio": "T-002",
+        "lote": "042",
+        "contrato": "L042-F",
+        "commit_maGNUx": "ace805e0c2b4d9415ebd572b3c92f9c9b710c314",
+        "manifiesto": "docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-042.json",
+        "manifiesto_sha256": "5d4ec3e9eb1804c834b6216a5d69b57555e0d763c339eaf150f26e7db57be220",
+        "ficha": "docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-macsec.md",
+        "fuentes": [
+          "drivers/net/macsec.c",
+          "include/net/macsec.h"
+        ],
+        "base_upstream": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+        "destino_upstream": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+      },
+      "suficiencia_documental": "pendiente-de-protocolo",
+      "revision": "candidata",
+      "experimental": "no-ejecutado",
+      "incorporacion": "pendiente",
+      "primo": "indeterminado",
+      "exponente": "indeterminado",
+      "propuestas": [
+        "PLE-DER-0005"
+      ],
+      "evidencias": []
+    },
+    {
+      "id": "FIE-DER-0006",
+      "titulo": "Separación de validación, actuación y restitución",
+      "ambito_origen": "DER",
+      "ambitos": [
+        "DER"
+      ],
+      "ruta": "ambitos/dernelizacion/factores/FIE-DER-0006.md",
+      "tipo": "I",
+      "fundamento": "D",
+      "origen": {
+        "estudio": "T-002",
+        "lote": "042",
+        "contrato": "L042-G",
+        "commit_maGNUx": "ace805e0c2b4d9415ebd572b3c92f9c9b710c314",
+        "manifiesto": "docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-042.json",
+        "manifiesto_sha256": "5d4ec3e9eb1804c834b6216a5d69b57555e0d763c339eaf150f26e7db57be220",
+        "ficha": "docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-macsec.md",
+        "fuentes": [
+          "drivers/net/macsec.c",
+          "include/net/macsec.h",
+          "include/uapi/linux/if_macsec.h",
+          "include/uapi/linux/if_link.h"
+        ],
+        "base_upstream": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+        "destino_upstream": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+      },
+      "suficiencia_documental": "pendiente-de-protocolo",
+      "revision": "candidata",
+      "experimental": "no-ejecutado",
+      "incorporacion": "pendiente",
+      "primo": "indeterminado",
+      "exponente": "indeterminado",
+      "propuestas": [
+        "PLE-DER-0006"
+      ],
+      "evidencias": []
+    },
+    {
+      "id": "FIE-DER-0007",
+      "titulo": "Identidad nominal frente a semántica admitida",
+      "ambito_origen": "DER",
+      "ambitos": [
+        "DER"
+      ],
+      "ruta": "ambitos/dernelizacion/factores/FIE-DER-0007.md",
+      "tipo": "I",
+      "fundamento": "D",
+      "origen": {
+        "estudio": "T-002",
+        "lote": "042",
+        "contrato": "L042-I",
+        "commit_maGNUx": "ace805e0c2b4d9415ebd572b3c92f9c9b710c314",
+        "manifiesto": "docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-042.json",
+        "manifiesto_sha256": "5d4ec3e9eb1804c834b6216a5d69b57555e0d763c339eaf150f26e7db57be220",
+        "ficha": "docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-hsr-prp-control.md",
+        "fuentes": [
+          "net/hsr/hsr_netlink.c",
+          "net/hsr/hsr_device.c",
+          "net/hsr/hsr_framereg.c",
+          "include/uapi/linux/if_link.h",
+          "include/uapi/linux/hsr_netlink.h"
+        ],
+        "base_upstream": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+        "destino_upstream": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+      },
+      "suficiencia_documental": "pendiente-de-protocolo",
+      "revision": "candidata",
+      "experimental": "no-ejecutado",
+      "incorporacion": "pendiente",
+      "primo": "indeterminado",
+      "exponente": "indeterminado",
+      "propuestas": [
+        "PLE-DER-0007"
+      ],
+      "evidencias": []
+    },
+    {
+      "id": "FIE-DER-0008",
+      "titulo": "Continuidad condicionada por memoria y caducidad",
+      "ambito_origen": "DER",
+      "ambitos": [
+        "DER"
+      ],
+      "ruta": "ambitos/dernelizacion/factores/FIE-DER-0008.md",
+      "tipo": "I",
+      "fundamento": "D",
+      "origen": {
+        "estudio": "T-002",
+        "lote": "042",
+        "contrato": "L042-L",
+        "commit_maGNUx": "ace805e0c2b4d9415ebd572b3c92f9c9b710c314",
+        "manifiesto": "docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-042.json",
+        "manifiesto_sha256": "5d4ec3e9eb1804c834b6216a5d69b57555e0d763c339eaf150f26e7db57be220",
+        "ficha": "docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-hsr-prp-duplicados.md",
+        "fuentes": [
+          "net/hsr/hsr_framereg.c",
+          "net/hsr/hsr_framereg.h",
+          "net/hsr/hsr_main.h"
+        ],
+        "base_upstream": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+        "destino_upstream": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+      },
+      "suficiencia_documental": "pendiente-de-protocolo",
+      "revision": "candidata",
+      "experimental": "no-ejecutado",
+      "incorporacion": "pendiente",
+      "primo": "indeterminado",
+      "exponente": "indeterminado",
+      "propuestas": [
+        "PLE-DER-0008"
+      ],
+      "evidencias": []
+    }
+  ],
+  "propuestas_laboratorio": [
+    {
+      "id": "PLE-DER-0001",
+      "factores": [
+        "FIE-DER-0001"
+      ],
+      "tipo": "P",
+      "ruta": "ambitos/dernelizacion/laboratorio/README.md#ple-der-0001",
+      "estado": "pregunta-preliminar-no-ejecutada",
+      "evidencias": []
+    },
+    {
+      "id": "PLE-DER-0002",
+      "factores": [
+        "FIE-DER-0002"
+      ],
+      "tipo": "P",
+      "ruta": "ambitos/dernelizacion/laboratorio/README.md#ple-der-0002",
+      "estado": "pregunta-preliminar-no-ejecutada",
+      "evidencias": []
+    },
+    {
+      "id": "PLE-DER-0003",
+      "factores": [
+        "FIE-DER-0003"
+      ],
+      "tipo": "P",
+      "ruta": "ambitos/dernelizacion/laboratorio/README.md#ple-der-0003",
+      "estado": "pregunta-preliminar-no-ejecutada",
+      "evidencias": []
+    },
+    {
+      "id": "PLE-DER-0004",
+      "factores": [
+        "FIE-DER-0004"
+      ],
+      "tipo": "P",
+      "ruta": "ambitos/dernelizacion/laboratorio/README.md#ple-der-0004",
+      "estado": "pregunta-preliminar-no-ejecutada",
+      "evidencias": []
+    },
+    {
+      "id": "PLE-DER-0005",
+      "factores": [
+        "FIE-DER-0005"
+      ],
+      "tipo": "P",
+      "ruta": "ambitos/dernelizacion/laboratorio/README.md#ple-der-0005",
+      "estado": "pregunta-preliminar-no-ejecutada",
+      "evidencias": []
+    },
+    {
+      "id": "PLE-DER-0006",
+      "factores": [
+        "FIE-DER-0006"
+      ],
+      "tipo": "P",
+      "ruta": "ambitos/dernelizacion/laboratorio/README.md#ple-der-0006",
+      "estado": "pregunta-preliminar-no-ejecutada",
+      "evidencias": []
+    },
+    {
+      "id": "PLE-DER-0007",
+      "factores": [
+        "FIE-DER-0007"
+      ],
+      "tipo": "P",
+      "ruta": "ambitos/dernelizacion/laboratorio/README.md#ple-der-0007",
+      "estado": "pregunta-preliminar-no-ejecutada",
+      "evidencias": []
+    },
+    {
+      "id": "PLE-DER-0008",
+      "factores": [
+        "FIE-DER-0008"
+      ],
+      "tipo": "P",
+      "ruta": "ambitos/dernelizacion/laboratorio/README.md#ple-der-0008",
+      "estado": "pregunta-preliminar-no-ejecutada",
+      "evidencias": []
+    }
+  ],
+  "composiciones": [
+    {
+      "id": "CIE-DER-0001",
+      "ruta": "ambitos/dernelizacion/composiciones/README.md#cie-der-0001",
+      "tipo": "posible-composicion",
+      "factores": [
+        "FIE-DER-0001",
+        "FIE-DER-0003",
+        "FIE-DER-0007"
+      ],
+      "estado": "candidata-no-ejecutada",
+      "evidencias": []
+    },
+    {
+      "id": "CIE-DER-0002",
+      "ruta": "ambitos/dernelizacion/composiciones/README.md#cie-der-0002",
+      "tipo": "posible-composicion",
+      "factores": [
+        "FIE-DER-0004",
+        "FIE-DER-0005",
+        "FIE-DER-0006"
+      ],
+      "estado": "candidata-no-ejecutada",
+      "evidencias": []
+    }
+  ],
+  "evidencias": [],
+  "seguimientos": [
+    {
+      "estudio": "T-002",
+      "ambito": "DER",
+      "ruta": "seguimiento/T-002.md",
+      "corte_lote": 42,
+      "lotes_parciales": [
+        41,
+        42
+      ],
+      "lotes_pendientes_extraccion": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "lotes_extraccion_exhaustiva": [],
+      "siguiente_lote_publicacion": 43,
+      "estado": "extraccion-inicial-parcial"
+    }
+  ],
+  "limites": [
+    "Primera selección parcial de 041/042; no se repite mérito de T-002.",
+    "No ejecución de laboratorio, no decisión de incorporación, no nuevo postulado ni cambio de master."
+  ]
+}
