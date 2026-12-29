@@ -86,4 +86,12 @@ En perfiles controlados, comparar cola con buffers, agotada, recuperación espon
 
 **Precondiciones pendientes de cierre:** fuente, versión, perfil, entorno, autoridad, variables, controles, límites y umbrales. **Resultado:** no disponible. **Criterio de interpretación:** No prometer progreso ilimitado o garantía temporal; no fijar estrategia de Dernel ni ejecutar el ensayo.
 
+## PLE-DER-0011
+
+**Factor:** [FIE-DER-0011 — Efecto constitutivo de la negociación y consulta de capacidades](../factores/FIE-DER-0011.md). **Estado:** propuesta preliminar P, no ejecutada.
+
+Proponer una matriz de secuencias en entorno de laboratorio autorizado: creación sin consulta, consulta previa, selección explícita de versión, capacidades soportadas/no seleccionadas y consulta cuya copia al usuario falla; observar versión efectiva, estado tras fallo, respuesta y disponibilidad comprobable. Éxito del contraste: distinguir de modo reproducible consulta pasiva de acto constitutivo y soporte de habilitación. Inconclusión si no se controla el estado por cada sesión o perfil; fallo si la evidencia confunde estado con retorno. Para docencia, partir de leer/seleccionar, pasar a transición y terminar en testigo independiente.
+
+**Precondiciones pendientes de cierre:** fuente, versión, perfil, entorno, autoridad, variables, controles, límites y umbrales. **Resultado:** no disponible. **Criterio de interpretación:** No derivar política de Dernel, no prometer compatibilidad, aislamiento o atomicidad; no atribuir a todas las consultas efecto constitutivo ni ejecutar ensayos.
+
 Una eventual ejecución se documentará bajo un EIE único con vínculo muchos a muchos a las propuestas y factores; conservar resultados negativos e inconcluyentes. [Evidencias](../evidencias/README.md).

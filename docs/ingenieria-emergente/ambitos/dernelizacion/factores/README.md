@@ -2,7 +2,7 @@
 
 > [Índice](../README.md) · [Ingeniería emergente](../../../README.md) · [Inicio de maGNUx](../../../../../README.md)
 
-Diez candidatos bajo clase I, con fundamento D extraído de 041–043. No son diez primos, componentes nuevos, decisiones de diseño ni operaciones acreditadas. Mantener granularidad y trazabilidad; evitar doble cómputo en la revisión T-002.
+Once candidatos bajo clase I, con fundamento D extraído de 041–044. No son once primos, componentes nuevos, decisiones de diseño ni operaciones acreditadas. Mantener granularidad y trazabilidad; evitar doble cómputo en la revisión T-002.
 
 | ID | Sensibilidad | Contrato de origen | Propuesta de estudio |
 |---|---|---|---|
@@ -16,5 +16,6 @@ Diez candidatos bajo clase I, con fundamento D extraído de 041–043. No son di
 | [FIE-DER-0008](FIE-DER-0008.md) | Continuidad condicionada por memoria y caducidad | L042-L | [PLE-DER-0008](../laboratorio/README.md#ple-der-0008) |
 | [FIE-DER-0009](FIE-DER-0009.md) | Materialidad del proveedor y equivalencia de observables | L043-E | [PLE-DER-0009](../laboratorio/README.md#ple-der-0009) |
 | [FIE-DER-0010](FIE-DER-0010.md) | Progreso condicionado por señal explícita de reanudación | L043-J | [PLE-DER-0010](../laboratorio/README.md#ple-der-0010) |
+| [FIE-DER-0011](FIE-DER-0011.md) | Efecto constitutivo de la negociación y consulta de capacidades | L044-A | [PLE-DER-0011](../laboratorio/README.md#ple-der-0011) |
 
 El registro se ampliará por sensibilidad justificada y no por número de archivos. Una nueva propuesta puede ampliar o rectificar una ficha existente, sin crear un segundo ID si la identidad del factor permanece. [Seguimiento de lotes](../../../seguimiento/T-002.md).

@@ -10,8 +10,8 @@
       "ruta": "ambitos/dernelizacion/README.md",
       "estado": "activo-documental",
       "siguiente_identificador": {
-        "FIE": 11,
-        "PLE": 11,
+        "FIE": 12,
+        "PLE": 12,
         "CIE": 3,
         "EIE": 1
       }
@@ -406,6 +406,49 @@
         "FIE-DER-0003",
         "FIE-DER-0008"
       ]
+    },
+    {
+      "id": "FIE-DER-0011",
+      "titulo": "Efecto constitutivo de la negociación y consulta de capacidades",
+      "ambito_origen": "DER",
+      "ambitos": [
+        "DER"
+      ],
+      "ruta": "ambitos/dernelizacion/factores/FIE-DER-0011.md",
+      "tipo": "I",
+      "fundamento": "D",
+      "origen": {
+        "estudio": "T-002",
+        "lote": "044",
+        "contrato": "L044-A",
+        "commit_maGNUx": "4e3d047acf6463dbb4052ea6dd06e8e5df3f1abb",
+        "manifiesto": "docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-044.json",
+        "manifiesto_sha256": "6a3a89ef2b2d712f758d4b0da7009582ea9c464192f386e7336b01190c0e2136",
+        "ficha": "docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/virt-vduse-version-control.md",
+        "fuentes": [
+          "drivers/vdpa/vdpa_user/vduse_dev.c",
+          "include/uapi/linux/vduse.h",
+          "Documentation/userspace-api/vduse.rst",
+          "include/linux/vdpa.h"
+        ],
+        "base_upstream": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+        "destino_upstream": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+      },
+      "suficiencia_documental": "pendiente-de-protocolo",
+      "revision": "candidata",
+      "experimental": "no-ejecutado",
+      "incorporacion": "pendiente",
+      "primo": "indeterminado",
+      "exponente": "indeterminado",
+      "propuestas": [
+        "PLE-DER-0011"
+      ],
+      "evidencias": [],
+      "relaciones": [
+        "FIE-DER-0003",
+        "FIE-DER-0006",
+        "FIE-DER-0007"
+      ]
     }
   ],
   "propuestas_laboratorio": [
@@ -508,6 +551,16 @@
       "ruta": "ambitos/dernelizacion/laboratorio/README.md#ple-der-0010",
       "estado": "pregunta-preliminar-no-ejecutada",
       "evidencias": []
+    },
+    {
+      "id": "PLE-DER-0011",
+      "factores": [
+        "FIE-DER-0011"
+      ],
+      "tipo": "P",
+      "ruta": "ambitos/dernelizacion/laboratorio/README.md#ple-der-0011",
+      "estado": "pregunta-preliminar-no-ejecutada",
+      "evidencias": []
     }
   ],
   "composiciones": [
@@ -542,11 +595,12 @@
       "estudio": "T-002",
       "ambito": "DER",
       "ruta": "seguimiento/T-002.md",
-      "corte_lote": 43,
+      "corte_lote": 44,
       "lotes_parciales": [
         41,
         42,
-        43
+        43,
+        44
       ],
       "lotes_pendientes_extraccion": [
         1,
@@ -591,7 +645,7 @@
         40
       ],
       "lotes_extraccion_exhaustiva": [],
-      "siguiente_lote_publicacion": 44,
+      "siguiente_lote_publicacion": 45,
       "estado": "extraccion-parcial-colateral",
       "relaciones_colaterales": [
         {
@@ -623,6 +677,58 @@
             "FIE-DER-0003",
             "FIE-DER-0008"
           ]
+        },
+        {
+          "lote": 44,
+          "commit_maGNUx": "4e3d047acf6463dbb4052ea6dd06e8e5df3f1abb",
+          "contratos": [
+            "L044-C",
+            "L044-D",
+            "L044-E",
+            "L044-F"
+          ],
+          "factores": [
+            "FIE-DER-0001",
+            "FIE-DER-0005",
+            "FIE-DER-0006",
+            "FIE-DER-0007"
+          ]
+        },
+        {
+          "lote": 44,
+          "commit_maGNUx": "4e3d047acf6463dbb4052ea6dd06e8e5df3f1abb",
+          "contratos": [
+            "L044-G",
+            "L044-H",
+            "L044-K"
+          ],
+          "factores": [
+            "FIE-DER-0003",
+            "FIE-DER-0006",
+            "FIE-DER-0009"
+          ]
+        },
+        {
+          "lote": 44,
+          "commit_maGNUx": "4e3d047acf6463dbb4052ea6dd06e8e5df3f1abb",
+          "contratos": [
+            "L044-O",
+            "L044-P",
+            "L044-R"
+          ],
+          "factores": [
+            "FIE-DER-0003",
+            "FIE-DER-0005",
+            "FIE-DER-0010"
+          ]
+        },
+        {
+          "lote": 44,
+          "commit_maGNUx": "4e3d047acf6463dbb4052ea6dd06e8e5df3f1abb",
+          "contrato": "L044-B",
+          "factores": [
+            "FIE-DER-0011"
+          ]
         }
       ]
     },
@@ -651,6 +757,7 @@
   "limites": [
     "Primera selección parcial de 041/042; no se repite mérito de T-002.",
     "No ejecución de laboratorio, no decisión de incorporación, no nuevo postulado ni cambio de master.",
-    "Captura parcial 043 posterior a la apertura; revisión exhaustiva T-015 bloqueada hasta cierre T-002."
+    "Captura parcial 043 posterior a la apertura; revisión exhaustiva T-015 bloqueada hasta cierre T-002.",
+    "Captura parcial 044; revisión exhaustiva T-015 bloqueada hasta cierre T-002."
   ]
 }
